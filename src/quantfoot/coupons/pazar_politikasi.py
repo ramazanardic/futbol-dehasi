@@ -72,6 +72,9 @@ def policy_reason(name: str | None, p: float | None, league: str | None = None, 
     why = user_removed_reason(name)
     if why:
         return why
+    from quantfoot.coupons.coupon_rules import TEAM_OVER_MIN_P, team_over_allowed
+    if team_over_allowed(name) and p is not None and float(p) + 1e-12 < TEAM_OVER_MIN_P:
+        return f"takım golü Üst: her modda P ≥ %{100 * TEAM_OVER_MIN_P:.0f} (P %{100 * float(p):.1f})"
     e = policy_entry(name, policy)
     if not e:
         return None

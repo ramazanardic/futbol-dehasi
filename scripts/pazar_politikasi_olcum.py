@@ -241,6 +241,11 @@ def main() -> None:
                 tb = 0.70  # banko ölçülemedi, hedef ölçüldü: banko'da mevcut kural
             if st_h == "az_ornek" and th is None:
                 th = 0.60
+        from quantfoot.coupons.coupon_rules import TEAM_OVER_MIN_P, team_over_allowed
+        if team_over_allowed(name) and karar.startswith(("tut", "eşik")):
+            # Ramazan onayı (29 Kas, t285): takım golü Üst her modda P ≥ 0,70 (ölçülen eşik daha yüksekse o)
+            tb = max(tb or TEAM_OVER_MIN_P, TEAM_OVER_MIN_P)
+            th = max(th or TEAM_OVER_MIN_P, TEAM_OVER_MIN_P)
         row.update({"banko_min_p": tb, "hedef_min_p": th, "karar": karar, "banko_yasak": bb, "durum": [st_b, st_h],
                     "neden_banko": why_b, "neden_hedef": why_h, "ligler": lig_rows, "kapali_ligler": closed})
         if karar.startswith("az örnek"):

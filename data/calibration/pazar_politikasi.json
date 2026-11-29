@@ -46,14 +46,14 @@
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
    "kapali_ligler": [],
-   "banko_yasak": "çifte şans bacağı yasak"
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): ÇŞ 1X"
   },
   "ÇŞ 12": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
    "kapali_ligler": [],
-   "banko_yasak": "çifte şans bacağı yasak"
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): ÇŞ 12"
   },
   "ÇŞ X2": {
    "banko_min_p": null,
@@ -62,7 +62,7 @@
    "kapali_ligler": [
     "SC3"
    ],
-   "banko_yasak": "çifte şans bacağı yasak"
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): ÇŞ X2"
   },
   "0.5 Üst": {
    "banko_min_p": 0.7,
@@ -100,7 +100,7 @@
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
    "kapali_ligler": [],
-   "banko_yasak": "çifte şans bacağı yasak"
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): İY ÇŞ 1X"
   },
   "İY ÇŞ X2": {
    "banko_min_p": null,
@@ -110,7 +110,7 @@
     "SC0",
     "SC3"
    ],
-   "banko_yasak": "çifte şans bacağı yasak"
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): İY ÇŞ X2"
   },
   "İY 0.5 Üst": {
    "banko_min_p": 0.7,
@@ -171,38 +171,34 @@
    "banko_yasak": "handikap bacağı yasak"
   },
   "Ev 0.5 Üst": {
-   "banko_min_p": null,
-   "hedef_min_p": 0.6,
+   "banko_min_p": 0.7,
+   "hedef_min_p": 0.7,
    "karar": "tut",
-   "kapali_ligler": [],
-   "banko_yasak": "takım golü bacağı yasak"
+   "kapali_ligler": []
   },
   "Ev 1.5 Üst": {
-   "banko_min_p": null,
-   "hedef_min_p": 0.6,
+   "banko_min_p": 0.7,
+   "hedef_min_p": 0.7,
    "karar": "tut",
    "kapali_ligler": [
     "G1"
-   ],
-   "banko_yasak": "takım golü bacağı yasak"
+   ]
   },
   "Dep 0.5 Üst": {
-   "banko_min_p": null,
-   "hedef_min_p": 0.6,
+   "banko_min_p": 0.7,
+   "hedef_min_p": 0.7,
    "karar": "tut",
-   "kapali_ligler": [],
-   "banko_yasak": "takım golü bacağı yasak"
+   "kapali_ligler": []
   },
   "Dep 1.5 Üst": {
-   "banko_min_p": null,
-   "hedef_min_p": 0.6,
+   "banko_min_p": 0.7,
+   "hedef_min_p": 0.7,
    "karar": "tut",
    "kapali_ligler": [
     "F1",
     "G1",
     "SC0"
-   ],
-   "banko_yasak": "takım golü bacağı yasak"
+   ]
   },
   "Ev İY 0.5 Üst": {
    "banko_min_p": null,
@@ -248,25 +244,29 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 1.5 Alt"
   },
   "İY 0 & İY 1.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 1.5 Alt"
   },
   "0.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 0.5 Alt"
   },
   "1.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 1.5 Alt"
   },
   "2.5 Alt": {
    "banko_min_p": 0.7,
@@ -308,27 +308,29 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 0.5 Alt"
   },
   "Ev 0.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
    "kapali_ligler": [],
-   "banko_yasak": "takım golü bacağı yasak"
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Ev 0.5 Alt"
   },
   "Dep 0.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
    "kapali_ligler": [],
-   "banko_yasak": "takım golü bacağı yasak"
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Dep 0.5 Alt"
   },
   "İY 1.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 1.5 Alt"
   },
   "Ev 1.5 Alt": {
    "banko_min_p": null,
@@ -337,14 +339,14 @@
    "kapali_ligler": [
     "SC1"
    ],
-   "banko_yasak": "takım golü bacağı yasak"
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Ev 1.5 Alt"
   },
   "Dep 1.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
    "kapali_ligler": [],
-   "banko_yasak": "takım golü bacağı yasak"
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Dep 1.5 Alt"
   },
   "İY 2.5 Alt": {
    "banko_min_p": 0.7,
@@ -370,13 +372,15 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 2Y 0.5 Alt"
   },
   "2Y 1.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "kapali_ligler": []
+   "kapali_ligler": [],
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 2Y 1.5 Alt"
   },
   "KG Yok": {
    "banko_min_p": null,

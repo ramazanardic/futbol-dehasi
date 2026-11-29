@@ -81,11 +81,8 @@ def context_note(leg: dict) -> str:
 
 
 def allowed(leg: dict) -> str | None:
-    from quantfoot.coupons.coupon_rules import hard_banned_reason, is_draw_leg
-    name = leg.get("name") or ""
-    if is_draw_leg(name):
-        return "beraberlik"
-    return hard_banned_reason(name)
+    from quantfoot.coupons.coupon_rules import mode_banned_reason
+    return mode_banned_reason(leg.get("name") or "", banko=False)  # KG Var tekli listede P ≥ 0,60 ile açık (t287u)
 
 
 def build_list(pools: list[list[dict]], min_odds: float, n: int) -> list[dict]:
