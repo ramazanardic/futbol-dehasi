@@ -45,6 +45,7 @@ def candidates(m: dict, n: int, calibration: dict | None = None) -> list[dict]:
     from quantfoot.evaluation.auto_learn import calibrated_probability
     from quantfoot.markets.market_diagnosis import diagnose_selection
     from gunluk_analiz import main_pick_floor
+    from quantfoot.coupons.pazar_politikasi import user_removed_reason
     min_p, _ = main_pick_floor(m)
     if min_p is None:
         return []
@@ -94,8 +95,8 @@ def candidates(m: dict, n: int, calibration: dict | None = None) -> list[dict]:
     }
     sels = []
     for s in m.get("selections") or []:
-        if not s.get("direct") or s.get("name") in _NOISE_MARKETS:
-            continue
+        if not s.get("direct") or s.get("name") in _NOISE_MARKETS or user_removed_reason(s.get("name")):
+            continue  # 29 Kas: çifte şans, 0.5 Alt, 1.5 Alt sistemden kaldırıldı
         p = calibrated_probability(s["fair_prob"], True, cal)
         if has_diag:
             diag = diagnose_selection(s.get("name"), p, diag_ctx, for_coupon=False)

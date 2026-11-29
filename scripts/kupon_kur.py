@@ -5,6 +5,7 @@ coupon is given.
     python scripts/kupon_kur.py --hedef 10 --bacak 5
     python scripts/kupon_kur.py --hedef 10 --en-fazla-bacak 5 --mod risk
     python scripts/kupon_kur.py --hedef 10 -- --min-mac 4 --hic-kullanilmamis --mac-limit 2
+    python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5     # tekli liste (maç başına en yüksek P'li seçim)
 
 Each round runs scripts/nesine_kupon.py (direct-price legs by default; maç öncesi sakat/kadro veto/uyarı notu
 P'yi değiştirmeden eler), then scripts/derin_arastirma.py's checks on every leg. Team history comes from ESPN, else API-Football (scripts/api_gecmis.py), else the Wikipedia season table
@@ -157,7 +158,11 @@ def check(legs: list[dict], analysis: dict[str, dict], evidence: bool = True,
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--hedef", type=float, required=True)
+    ap.add_argument("--hedef", type=float, default=None, help="Hedef toplam oran (kupon modu; --tekli ile gerekmez)")
+    ap.add_argument("--tekli", action="store_true",
+                    help="Tekli liste: maç başına oranı ≥ --min-oran olan en yüksek kalibre P'li izinli seçim, en iyi --adet")
+    ap.add_argument("--min-oran", type=float, default=1.50, help="Tekli liste: seçim başına en düşük Nesine oranı")
+    ap.add_argument("--adet", type=int, default=5, help="Tekli liste: kaç maç")
     ap.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
     ap.add_argument("--tur", type=int, default=8, help="En çok yeniden kurma turu")
     ap.add_argument("--mod", choices=("banko", "risk"), default="banko",
@@ -167,6 +172,14 @@ def main() -> None:
     ap.add_argument("--en-fazla-bacak", type=int, default=None, help="En fazla N bacak")
     ap.add_argument("ekstra", nargs="*", help="nesine_kupon.py'ye aynen geçen seçenekler ('--' sonrası)")
     args = ap.parse_args()
+    if args.tekli:
+        import tekli_liste
+        if args.min_oran < 1.20:
+            ap.error("--min-oran en az 1,20")
+        tekli_liste.run(args.tarih, args.min_oran, max(1, args.adet))
+        return
+    if args.hedef is None:
+        ap.error("--hedef gerekli (ya da --tekli)")
     try:
         fixtures = af.day_fixtures(args.tarih)
     except (af.ApiError, OSError, ValueError) as e:

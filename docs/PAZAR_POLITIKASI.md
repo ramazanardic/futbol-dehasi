@@ -1,0 +1,52 @@
+# Pazar politikası ve güncel bilgi (29 Kasım 2026)
+
+Ramazan'ın 29 Kas istekleri (t277u, t278u, t279u, t281u). Rakamlar: `reports/research/pazar_politikasi_2026-11-29.md`
+ve `reports/research/form_etki_2026-11-29.md`.
+
+## 1. Kaldırılan pazarlar
+
+Çifte şans (ÇŞ 1X/12/X2, İY ÇŞ, `DEĞİL(MS x)`), **0.5 Alt** ve **1.5 Alt** (maç, İY, 2Y, Ev/Dep, kombine parça) hiçbir
+çıktıda yok: ana seçim (`gunluk_analiz.best_pick`, `derin_tahmin`), en yüksek 5 tablosu, banko, hedef oranlı kupon,
+risk, tekli liste. `ai_cikti_dogrula` görürse çıkış 1. Kod: `quantfoot.coupons.pazar_politikasi.user_removed_reason`.
+
+## 2. Ölçüme dayalı eşikler
+
+`scripts/pazar_politikasi_olcum.py` → `data/calibration/pazar_politikasi.json`. Kaynak: üretim fiyatlama hattının
+2024-07-01 .. 2026-11-16 arası 16.786 arşiv maçı için verdiği P ve gerçek sonuç. Eşik 2024/25'te seçilir, 2025-07+'da
+doğrulanır (iki dönemde de P ≥ eşik diliminde n ≥ 150 ve gerçekleşen ≥ tahmin − 2 puan). Politika yalnız sıkılaştırır.
+
+- **3.5 Alt:** banko P ≥ 0,75, hedef P ≥ 0,70; banko'da yalnız arşivde ölçülen liglerde; P1, SP2, SC0'da kapalı.
+- **Korner Alt (10.5–13.5):** banko'da yok. 12.5/13.5 Alt hedef kuponda P ≥ 0,80. Korner Üst (6.5/7.5/8.5) P ≥ 0,70.
+- 2.5 Üst banko P ≥ 0,75; MS 1 & 1.5 Üst banko P ≥ 0,75; 2.5 Alt hedef P ≥ 0,65; MS 2 hedef P ≥ 0,65.
+- Ölçülemeyen (örnek az) seçimlerde mevcut kural (banko 0,70, hedef 0,60).
+
+## 3. Güncel bilgi mi, arşiv mi? (sade dille)
+
+Bir maçın P'si **o günün piyasa fiyatlarından** (keskin bürolar/borsalar) hesaplanır. Piyasa fiyatı sakatlığı, formu,
+motivasyonu ve kadroyu zaten içerir; fiyat maç saatine kadar güncellenir. Arşiv yalnız **iki iş** için kullanılır:
+(1) bu fiyattan çıkan P'nin geçmişte gerçekten tutup tutmadığını ölçmek (kalibrasyon), (2) hangi pazar/lig/eşikte
+güvenilir olduğunu bulmak (bu politika). Yani karar mantığı maç gününün bilgisidir; arşiv bekçidir.
+
+Maç günü katmanları:
+
+| Katman | Durum | Etki |
+|---|---|---|
+| Sakat/ceza/kadro (`kadro_karar`, API-Football + ücretsiz kaynaklar) | **açık** | kesin kritik eksikte bacak **elenir** (veto), belirsizde uyarı |
+| Araştırma notu (muhtemel 11, motivasyon, zemin, hakem; `mac_web_arastirma.py`) | **açık** | veto/uyarı |
+| Ölü maç / motivasyon (`dead_rubber`, `assess_motivation_risk`) | **açık** | teşhis kalkanı (P düşürür ya da eler) |
+| Son-120-gün form öncülü (`QF_RECENT_FORM`) | kapalı | 18–28 Kas ölçümünde kazanç yok |
+| Sezon içi son-6 maç formu (bu PR'da yeniden test) | **eklenmedi** | aşağıda |
+
+**Sezon içi son-6 maç formu testi** (`scripts/form_etki_olcum.py`, 14.391 maç; kurulum 2024/25, test 2025-07+):
+14 pazarın **hiçbirinde** formu eklemek log-loss'u anlamlı iyileştirmedi (%95 GA hep sıfırı kesiyor). 3.5 Alt'ta form
+katsayısı ters yönde (+0,13): son maçlarında çok gol olan takımların maçında 3.5 Alt piyasanın dediğinden **biraz daha
+sık** tuttu (ortalamaya dönüş). Yani "son 6 maç çok gollü, 3.5 Alt oynama" kuralı veride doğrulanmadı. Bu yüzden form
+ağırlığı artırılmadı; form rakamları kupon/tekli listede **bilgi notu** olarak yazılır. Motivasyon ve kadro arşivde
+ölçülemez (geçmiş maçlar için kayıt yok); canlıda 50+ sonuçlu bacak birikince `scripts/arastirma_etki_olcumu.py` ile ölçülür.
+
+## 4. Tekli liste
+
+`python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5 --tarih YYYY-AA-GG` → `tahminler/<ai>/<gün>/tekli_<oran>_<adet>.md`.
+Her maçta oranı ≥ min-oran olan izinli bütün pazar ve kombinasyonlar arasından en yüksek kalibre P'li tek seçim (P ≥ 0,60);
+maçlar P'ye göre sıralanır. Satırda P, oran, aynı maçtaki en iyi 3 alternatif, form ve kadro/motivasyon notu yazılır.
+Kombinasyon P'si ortak skor dağılımından gelir (çarpım değil), hiçbir bileşenden yüksek olamaz.

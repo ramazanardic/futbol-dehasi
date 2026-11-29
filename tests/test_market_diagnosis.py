@@ -165,7 +165,8 @@ def test_hidden_traps_inside_allowed_families_are_caught():
 
     # İY 1.5 Alt: düşük tempolu maçta geçer
     iy15_good = {**iy15_trap, "mu_home": 1.15, "mu_away": 0.78}
-    assert CR.leg_decision(iy15_good).ok
+    assert diagnose_selection("İY 1.5 Alt", iy15_good["p"], iy15_good, for_coupon=True).ok
+    assert not CR.leg_decision(iy15_good).ok  # 29 Kas: 1.5 Alt sistemden kaldırıldı
 
     # Yarı özel ailesi içindeki gizli tuzak: Ev En Az Bir Yarıyı Kazanır (%48.1, -14.3p) reddedilir
     yari_trap = {
@@ -480,7 +481,8 @@ def test_v3_strong_steam_shields_ms_and_unders():
         "league": "İspanya La Liga",
         "flags": [],
     }
-    assert CR.leg_decision(iy15_clean).ok
+    assert diagnose_selection("İY 1.5 Alt", 0.75, iy15_clean, for_coupon=True).ok
+    assert not CR.leg_decision(iy15_clean).ok  # 29 Kas: 1.5 Alt sistemden kaldırıldı
     iy15_steam = {**iy15_clean, "flags": ["keskin steam +5.8p"]}
     assert not diagnose_selection("İY 1.5 Alt", 0.75, iy15_steam, for_coupon=True).ok
     assert not CR.leg_decision(iy15_steam).ok

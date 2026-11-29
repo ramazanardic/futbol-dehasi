@@ -284,6 +284,10 @@ def hard_banned_reason(name: str) -> str | None:
     n = normalize_leg_name(name).strip()
     if not n:
         return None
+    from quantfoot.coupons.pazar_politikasi import user_removed_reason  # 29 Kas: ÇŞ, 0.5 Alt, 1.5 Alt tamamen kalktı
+    removed = user_removed_reason(n)
+    if removed:
+        return removed
     parts = [x.strip() for x in re.split(r"\s*&\s*|\s+ve\s+", n) if x.strip()]
     if len(parts) > 1:  # kombine: her parça ayrı denetlenir ("MS 1 & 2Y KG Yok" izinli, "MS 1 & KG Var" yasak)
         for part in parts:

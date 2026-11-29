@@ -57,7 +57,7 @@ def test_dry_run_lists_full_pipeline_and_validator(capsys, monkeypatch):
 
 def test_hard_validate_clean_coupon_passes(tmp_path):
     _write(tmp_path / "kuponlar.csv", DOGRULA.COUPON_COLS,
-           _coupon_rows([("İY 1.5 Alt", 1.30, 0.80), ("MS 1", 1.35, 0.78), ("2Y KG Yok", 1.25, 0.82)]))
+           _coupon_rows([("İY 0.5 Üst", 1.30, 0.80), ("MS 1", 1.35, 0.78), ("2Y KG Yok", 1.25, 0.82)]))
     _write(tmp_path / "mac_tahminleri.csv", DOGRULA.MATCH_COLS, [])
     assert KUPON.main(["--dogrula-klasor", str(tmp_path)]) == 0
     code, rep = KUPON.hard_validate(tmp_path)

@@ -34,7 +34,7 @@ def _load(name: str):
     return mod
 
 
-def _leg(i: int, name: str = "İY 1.5 Alt", odds: float = 1.30, p: float = 0.78, **kw):
+def _leg(i: int, name: str = "İY 0.5 Üst", odds: float = 1.30, p: float = 0.78, **kw):
     return {"code": i, "match": f"Ev{i} - Dep{i}", "name": name, "odds": odds, "p": p, **kw}
 
 
@@ -68,7 +68,7 @@ def test_settings_odds_window():
 # ---------------------------------------------------------------- 3) maç başına tek bacak
 
 def test_one_leg_per_match_in_coupon():
-    cands = [_leg(1, "İY 1.5 Alt", p=0.80), _leg(1, "3.5 Alt", p=0.82), _leg(2), _leg(3)]
+    cands = [_leg(1, "İY 0.5 Üst", p=0.80), _leg(1, "3.5 Alt", p=0.82), _leg(2), _leg(3)]
     c = R.build_rules_coupon(cands)
     ids = [L.match_id for L in c.legs]
     assert len(ids) == len(set(ids)) == 3
@@ -77,7 +77,7 @@ def test_one_leg_per_match_in_coupon():
 def test_daily_audit_flags_two_legs_from_same_match():
     G = _load("gunluk_tahmin")
     rows = [{"kupon": "k", "kupon_no": "1", "nesine_kodu": "1", "mac": "A - B", "secim_adi": n,
-             "nesine_oran": "1.30", "olasilik": "0.80"} for n in ("İY 1.5 Alt", "3.5 Alt")]
+             "nesine_oran": "1.30", "olasilik": "0.80"} for n in ("İY 0.5 Üst", "3.5 Alt")]
     audit = G.audit_coupons(rows)
     assert any("aynı maçtan" in x for x in audit["coupons"][0]["ihlaller"])
 
@@ -110,7 +110,7 @@ def test_banned_leg_cannot_be_rehabilitated(name):
     assert not dec.ok, (name, dec.reasons)
 
 
-ALLOWED = ["MS 1", "2.5 Alt", "3.5 Alt", "İY 1.5 Alt",
+ALLOWED = ["MS 1", "2.5 Alt", "3.5 Alt", "İY 0.5 Üst",
            "2Y KG Yok", "2. Yarı KG Yok", "MS 1 & 2Y KG Yok",                       # 2Y KG Yok izinli (28 Kas)
            "Ev En Az Bir Yarıyı Kazanır", "Dep Herhangi Bir Yarıyı Kazanır",         # yarı kazanma izinli
            "DEĞİL(Ev En Az Bir Yarıyı Kazanır)", "Dep En Az Bir Yarıyı Kazanamaz",
@@ -346,6 +346,6 @@ def test_weak_ref_asian_lower_league_is_not_banko():
 
 def test_match_cannot_appear_in_two_banko_coupons():
     c1 = [_leg(10, "MS 1", 1.30, 0.80), _leg(11, "3.5 Alt", 1.25, 0.80)]
-    c2 = [_leg(10, "İY 1.5 Alt", 1.28, 0.80), _leg(12, "2.5 Alt", 1.30, 0.80)]
+    c2 = [_leg(10, "İY 0.5 Üst", 1.28, 0.80), _leg(12, "2.5 Alt", 1.30, 0.80)]
     assert R.match_in_multiple_coupons_reason([c1, c2])
     assert R.match_in_multiple_coupons_reason([c1, [_leg(12, "2.5 Alt", 1.30, 0.80)]]) is None

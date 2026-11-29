@@ -1,0 +1,363 @@
+{
+ "n_mac": 14391,
+ "satirlar": [
+  {
+   "secim": "3.5 Alt",
+   "ozellik": "toplam",
+   "n_test": 8061,
+   "katsayi_form": 0.1265,
+   "ll_fark": 6.5e-05,
+   "ga": [
+    -0.00051,
+    0.00071
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 1466,
+     "isabet": 0.7776,
+     "ort_p": 0.7647
+    },
+    "nötr": {
+     "n": 1466,
+     "isabet": 0.7483,
+     "ort_p": 0.7585
+    },
+    "form lehte": {
+     "n": 1466,
+     "isabet": 0.7428,
+     "ort_p": 0.7513
+    }
+   }
+  },
+  {
+   "secim": "2.5 Alt",
+   "ozellik": "toplam",
+   "n_test": 8061,
+   "katsayi_form": 0.1289,
+   "ll_fark": -0.000145,
+   "ga": [
+    -0.000803,
+    0.000514
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {}
+  },
+  {
+   "secim": "2.5 Üst",
+   "ozellik": "toplam",
+   "n_test": 8061,
+   "katsayi_form": -0.1289,
+   "ll_fark": -0.000145,
+   "ga": [
+    -0.000752,
+    0.00042
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 85,
+     "isabet": 0.7412,
+     "ort_p": 0.7469
+    },
+    "nötr": {
+     "n": 85,
+     "isabet": 0.7294,
+     "ort_p": 0.7451
+    },
+    "form lehte": {
+     "n": 85,
+     "isabet": 0.7176,
+     "ort_p": 0.7393
+    }
+   }
+  },
+  {
+   "secim": "1.5 Üst",
+   "ozellik": "toplam",
+   "n_test": 8061,
+   "katsayi_form": -0.0469,
+   "ll_fark": -0.000129,
+   "ga": [
+    -0.000329,
+    6e-05
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 2232,
+     "isabet": 0.8073,
+     "ort_p": 0.7902
+    },
+    "nötr": {
+     "n": 2232,
+     "isabet": 0.776,
+     "ort_p": 0.7712
+    },
+    "form lehte": {
+     "n": 2232,
+     "isabet": 0.7661,
+     "ort_p": 0.7678
+    }
+   }
+  },
+  {
+   "secim": "3.5 Üst",
+   "ozellik": "toplam",
+   "n_test": 8061,
+   "katsayi_form": -0.1265,
+   "ll_fark": 6.5e-05,
+   "ga": [
+    -0.000483,
+    0.000638
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {}
+  },
+  {
+   "secim": "KG Var",
+   "ozellik": "min_gol",
+   "n_test": 8061,
+   "katsayi_form": 0.1678,
+   "ll_fark": 0.000162,
+   "ga": [
+    -0.000334,
+    0.000642
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {}
+  },
+  {
+   "secim": "Ev 0.5 Üst",
+   "ozellik": "ev",
+   "n_test": 8061,
+   "katsayi_form": -0.0472,
+   "ll_fark": -3.5e-05,
+   "ga": [
+    -0.00016,
+    8.6e-05
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 2119,
+     "isabet": 0.8674,
+     "ort_p": 0.8433
+    },
+    "nötr": {
+     "n": 2117,
+     "isabet": 0.7922,
+     "ort_p": 0.7928
+    },
+    "form lehte": {
+     "n": 2119,
+     "isabet": 0.782,
+     "ort_p": 0.777
+    }
+   }
+  },
+  {
+   "secim": "Ev 1.5 Üst",
+   "ozellik": "ev",
+   "n_test": 8061,
+   "katsayi_form": -0.1323,
+   "ll_fark": -0.000107,
+   "ga": [
+    -0.000533,
+    0.00039
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 124,
+     "isabet": 0.7903,
+     "ort_p": 0.797
+    },
+    "nötr": {
+     "n": 124,
+     "isabet": 0.7339,
+     "ort_p": 0.7605
+    },
+    "form lehte": {
+     "n": 124,
+     "isabet": 0.7903,
+     "ort_p": 0.7472
+    }
+   }
+  },
+  {
+   "secim": "Dep 0.5 Üst",
+   "ozellik": "dep",
+   "n_test": 8061,
+   "katsayi_form": -0.1369,
+   "ll_fark": -0.000255,
+   "ga": [
+    -0.000652,
+    0.000179
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 1295,
+     "isabet": 0.8108,
+     "ort_p": 0.8052
+    },
+    "nötr": {
+     "n": 1293,
+     "isabet": 0.7966,
+     "ort_p": 0.7728
+    },
+    "form lehte": {
+     "n": 1295,
+     "isabet": 0.7405,
+     "ort_p": 0.7581
+    }
+   }
+  },
+  {
+   "secim": "Dep 1.5 Üst",
+   "ozellik": "dep",
+   "n_test": 8061,
+   "katsayi_form": -0.1965,
+   "ll_fark": -4e-06,
+   "ga": [
+    -0.000729,
+    0.000652
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 32,
+     "isabet": 0.5625,
+     "ort_p": 0.7591
+    },
+    "nötr": {
+     "n": 32,
+     "isabet": 0.875,
+     "ort_p": 0.7484
+    },
+    "form lehte": {
+     "n": 32,
+     "isabet": 0.7188,
+     "ort_p": 0.7449
+    }
+   }
+  },
+  {
+   "secim": "MS 1",
+   "ozellik": "fark",
+   "n_test": 8061,
+   "katsayi_form": -0.186,
+   "ll_fark": -0.000387,
+   "ga": [
+    -0.001174,
+    0.000504
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 172,
+     "isabet": 0.8488,
+     "ort_p": 0.815
+    },
+    "nötr": {
+     "n": 170,
+     "isabet": 0.7412,
+     "ort_p": 0.7723
+    },
+    "form lehte": {
+     "n": 172,
+     "isabet": 0.7791,
+     "ort_p": 0.7549
+    }
+   }
+  },
+  {
+   "secim": "MS 2",
+   "ozellik": "fark",
+   "n_test": 8061,
+   "katsayi_form": 0.1911,
+   "ll_fark": 0.000396,
+   "ga": [
+    -0.000469,
+    0.001206
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 43,
+     "isabet": 0.7442,
+     "ort_p": 0.7754
+    },
+    "nötr": {
+     "n": 43,
+     "isabet": 0.8372,
+     "ort_p": 0.757
+    },
+    "form lehte": {
+     "n": 43,
+     "isabet": 0.814,
+     "ort_p": 0.7471
+    }
+   }
+  },
+  {
+   "secim": "İY 0.5 Üst",
+   "ozellik": "toplam",
+   "n_test": 8061,
+   "katsayi_form": -0.0088,
+   "ll_fark": -3.2e-05,
+   "ga": [
+    -6.8e-05,
+    8e-06
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 1239,
+     "isabet": 0.7764,
+     "ort_p": 0.7459
+    },
+    "nötr": {
+     "n": 1238,
+     "isabet": 0.7577,
+     "ort_p": 0.7351
+    },
+    "form lehte": {
+     "n": 1239,
+     "isabet": 0.7328,
+     "ort_p": 0.7312
+    }
+   }
+  },
+  {
+   "secim": "MS 1 & 1.5 Üst",
+   "ozellik": "fark",
+   "n_test": 8061,
+   "katsayi_form": -0.2108,
+   "ll_fark": -2.6e-05,
+   "ga": [
+    -0.000898,
+    0.000978
+   ],
+   "kazandiriyor": false,
+   "banko_dilimi": {
+    "form aleyhte": {
+     "n": 66,
+     "isabet": 0.7727,
+     "ort_p": 0.776
+    },
+    "nötr": {
+     "n": 66,
+     "isabet": 0.7727,
+     "ort_p": 0.7555
+    },
+    "form lehte": {
+     "n": 66,
+     "isabet": 0.6515,
+     "ort_p": 0.7487
+    }
+   }
+  }
+ ]
+}

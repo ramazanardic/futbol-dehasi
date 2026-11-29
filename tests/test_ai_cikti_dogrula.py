@@ -55,7 +55,7 @@ def test_schema_matches_shared_ai_tahmin_columns():
 def test_clean_output_passes(tmp_path):
     mod = _load()
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS,
-           _coupon_rows(mod, [("İY 1.5 Alt", 1.30, 0.80), ("MS 1", 1.35, 0.78), ("2Y KG Yok", 1.25, 0.82)]))
+           _coupon_rows(mod, [("İY 0.5 Üst", 1.30, 0.80), ("MS 1", 1.35, 0.78), ("2Y KG Yok", 1.25, 0.82)]))
     _write(tmp_path / "mac_tahminleri.csv", mod.MATCH_COLS, [])
     rep = mod.validate_dir(tmp_path)
     assert rep["ok"], rep
@@ -65,7 +65,7 @@ def test_clean_output_passes(tmp_path):
 def test_self_written_results_are_rejected(tmp_path):
     mod = _load()
     cols = [*mod.COUPON_COLS, "bacak_sonucu", "kupon_sonucu"]
-    rows = _coupon_rows(mod, [("İY 1.5 Alt", 1.30, 0.80), ("MS 1", 1.35, 0.78)])
+    rows = _coupon_rows(mod, [("İY 0.5 Üst", 1.30, 0.80), ("MS 1", 1.35, 0.78)])
     for r in rows:
         r.update(bacak_sonucu="KAZANDI (2-0)", kupon_sonucu="KAZANDI")
     _write(tmp_path / "kuponlar.csv", cols, rows)
@@ -77,7 +77,7 @@ def test_self_written_results_are_rejected(tmp_path):
 
 def test_result_text_inside_allowed_column_is_rejected(tmp_path):
     mod = _load()
-    rows = _coupon_rows(mod, [("İY 1.5 Alt", 1.30, 0.80), ("MS 1", 1.35, 0.78)])
+    rows = _coupon_rows(mod, [("İY 0.5 Üst", 1.30, 0.80), ("MS 1", 1.35, 0.78)])
     rows[0]["kupon_turu"] = "banko — TUTTU"
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS, rows)
     assert any("kendi sonucunu" in e for e in mod.validate_dir(tmp_path)["hatalar"])
@@ -113,7 +113,7 @@ def test_single_leg_and_20_plus_total_rejected(tmp_path):
 
 def test_same_match_twice_rejected(tmp_path):
     mod = _load()
-    rows = _coupon_rows(mod, [("İY 1.5 Alt", 1.30, 0.80), ("MS 1", 1.35, 0.78)])
+    rows = _coupon_rows(mod, [("İY 0.5 Üst", 1.30, 0.80), ("MS 1", 1.35, 0.78)])
     rows[1]["nesine_kodu"] = rows[0]["nesine_kodu"]
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS, rows)
     assert any("aynı maçtan" in x for x in mod.validate_dir(tmp_path)["kuponlar"][0]["ihlaller"])
