@@ -961,7 +961,7 @@ def analyze_day(
         n_spec = len(events) - len(real_events)
         spec_s = f" (+{n_spec} özel bahis)" if n_spec else ""
         print(f"Nesine {day}: {len(real_events)} futbol maçı{spec_s}")
-        print(f"Global (Pinnacle/Smarkets/Betfair): {len(sharp)} referans (oluşturulma {generated or 'yok'})")
+        print(f"Global (Smarkets/Matchbook/Betfair; Pinnacle 2026/27 anlıkta yok): {len(sharp)} referans (oluşturulma {generated or 'yok'})")
         if generated:
             try:
                 ref_age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(generated)).total_seconds() / 3600.0
@@ -1415,7 +1415,7 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
         stale = mins > MAX_PRICE_AGE_H * 60
         age = (f"**Global veri {mins:.0f} dakika önce çekildi**"
                + (" — ESKİ (>" + f"{MAX_PRICE_AGE_H:g} saat); analiz fiyatlar, kupon/bahis kullanmaz." if stale else ".")
-               + " (yurt dışı sunucu: istek üzerine global-odds iş akışı)")
+               + " (yurt dışı sunucu: global-odds iş akışı, her gün 05:00/08:00/13:00/17:00 TSİ ve istek üzerine)")
     priced_sharp = sum(1 for m in out if classify_price_tier(m["status"], m.get("reference")) == "keskin")
     priced_book = sum(1 for m in out if classify_price_tier(m["status"], m.get("reference")) == "global_buro")
     real_total = sum(1 for m in out if classify_price_tier(m["status"], m.get("reference")) != "ozel_bahis")
@@ -1424,10 +1424,11 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
         if (m.get("research") or {}).get("teams") or (m.get("research") or {}).get("tm_absences")
     )
     md = [f"# {date} — Nesine bülteni, global referans fiyatına göre", "", age, "",
-          f"Referans önceliği: Pinnacle → Smarkets / Matchbook (ikisi varsa ortalaması) → Betfair / OddsMath (BetInAsia-Pinnacle) "
+          f"Referans önceliği: Smarkets / Matchbook (ikisi varsa ortalaması) → Betfair (football-data BFE*) / OddsMath (BetInAsia-Pinnacle). "
+          f"Kod Pinnacle (PSH/PH) görürse onu öne alır; 2026/27 football-data anlığında bu sütunlar yok (PPH = Paddy Power, Pinnacle değil). "
           f"→ Global Büro (OddsMath Marathonbet/1XBET) → ESPN. "
           f"**{real_total}** gerçek maçın **{priced_sharp + priced_book}**'i global fiyatlı "
-          f"(**{priced_sharp}** keskin borsa/Pinnacle + **{priced_book}** global büro orta güven); "
+          f"(**{priced_sharp}** keskin borsa + **{priced_book}** global büro orta güven); "
           f"**{researched_n}** maçta canlı araştırma (ESPN / Transfermarkt) var.", "",
           "> EV = global adil olasılık × Nesine oranı − 1. Türev pazarlar (İY/MS, KG, aralık, kombine…) referans 1X2 + Alt/Üst'ten "
           "kalibre edilmiş ortak gol dağılımıyla hesaplanır. DraftKings keskin bir büro değildir: küçük artı EV'ler gürültü olabilir.", ""]

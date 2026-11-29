@@ -1,11 +1,23 @@
 name: global-odds
 
-# Fetches sharp global prices (Pinnacle via football-data.co.uk, Smarkets exchange) from GitHub's
-# servers, because these sources are not reachable from Turkey. Results are committed to
-# data/global_odds/latest/ and read locally by scripts/nesine_global.py after `git pull`.
+# Fetches sharp global prices from GitHub's servers, because these sources are not
+# reachable from Turkey. Results are committed to data/global_odds/latest/ and read
+# locally by scripts/nesine_global.py after `git pull`.
+#
+# Live snapshot sources (measured 2026-11-29): Matchbook, Smarkets, and Betfair
+# Exchange (football-data BFE*). Pinnacle PS*/P* columns are absent or empty in
+# 2026/27 football-data fixture files; PPH is Paddy Power, not Pinnacle.
+# Club Elo is attempted after the odds commit and is monitored if missing/stale.
 
-# Runs ONLY on request (user rule, 20 Nov): the AI that is asked starts it with `gh workflow run global-odds.yml`.
 on:
+  # 05:00, 08:00, 13:00, 17:00 TSİ (Turkey is permanently UTC+3).
+  # Daily: the global bulletin has matches on most days; GitHub cron can lag a few minutes.
+  # Manual runs still work (optional light window).
+  schedule:
+    - cron: "0 2 * * *"   # 05:00 TSİ
+    - cron: "0 5 * * *"   # 08:00 TSİ
+    - cron: "0 10 * * *"  # 13:00 TSİ
+    - cron: "0 14 * * *"  # 17:00 TSİ
   workflow_dispatch:
     inputs:
       light:
@@ -74,3 +86,16 @@ jobs:
           git commit -q -m "data(club-elo): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
           echo "elo push failed (data commit already pushed)"
+      - name: Club Elo monitor
+        if: always()
+        timeout-minutes: 2
+        continue-on-error: true
+        run: |
+          git config user.name "global-odds-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/clubelo_izle.py --annotate
+          git add data/global_odds/latest/clubelo_status.json
+          if git diff --cached --quiet; then echo "no clubelo status change"; exit 0; fi
+          git commit -q -m "data(club-elo-status): $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
+          echo "clubelo status push failed (odds commit already pushed)"

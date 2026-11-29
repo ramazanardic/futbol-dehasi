@@ -1,8 +1,9 @@
 # QuantFoot — futbol tahmin ve kupon sistemi (futbol-dehası)
 
-Nesine bülteninin her seçimini **keskin global referans fiyata** (Pinnacle, Smarkets, Matchbook, BetInAsia, OddsMath)
-göre fiyatlar, olasılığı arşivle kalibre eder ve Ramazan'ın kurallarına uyan **banko kuponu** kurar. Kurallara uyan
-kupon yoksa sonuç dürüstçe "kupon yok"tur; kural gevşetilmez. Kullanıcı onayı olmadan bahis oynanmaz.
+Nesine bülteninin her seçimini **keskin global referans fiyata** (canlı anlıkta Smarkets, Matchbook ve Betfair borsası;
+ayrıntı ve Pinnacle'ın 2026/27'de neden olmadığı: [docs/nesine.md](docs/nesine.md)) göre fiyatlar, olasılığı arşivle
+kalibre eder ve Ramazan'ın kurallarına uyan **banko kuponu** kurar. Kurallara uyan kupon yoksa sonuç dürüstçe
+"kupon yok"tur; kural gevşetilmez. Kullanıcı onayı olmadan bahis oynanmaz.
 
 Bağlayıcı kurallar tek yerdedir: **[KURALLAR.md](KURALLAR.md)** (P ≥ 0,70 · oran 1,20–1,80 · maç başına tek bacak ·
 2–5 bacak · yasak aileler). Yapay zekâ çalışma sözleşmesi: [AGENTS.md](AGENTS.md) ve [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).
@@ -47,7 +48,7 @@ Tek tek adımlar: `scripts/nesine_global.py --date D` (fiyatlama), `scripts/gunl
 ## Veri
 
 `data/matches.csv` (kulüp maçları, Elo/form özellikli, 2000–bugün), `data/international_results.csv` (milli maçlar),
-`data/global_odds/latest/` (keskin fiyatlar; GitHub iş akışı `global-odds.yml` ile istek üzerine yenilenir),
+`data/global_odds/latest/` (keskin fiyatlar; GitHub iş akışı `global-odds.yml` her gün 05:00, 08:00, 13:00, 17:00 TSİ'de ve istek üzerine yenilenir),
 `data/calibration/` (kalibrasyon dosyaları), `data/arsiv/` (ek arşiv), `data/gfi/`, `data/form/`.
 Arşiv `python scripts/arsiv_guncelle.py` ile güncellenir (yalnız yeni maçlar eklenir). **Veri ve tahmin arşivleri silinmez.**
 
