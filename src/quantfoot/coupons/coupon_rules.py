@@ -15,6 +15,9 @@ Bu modül banko kupon bacaklarını şu kurallarla süzgeçler:
 * Bacak oranı ≥ 1.20 (Nesine tabanı); banko kurulumunda üst sınır 1.80.
 * 2–5 bacak (gerekçeliyse açıkça 6). P(kupon) düzeltilmiş P'lerin çarpımıdır;
   2 kurala uygun bacak bile yoksa kupon boş döner ve dürüst not yazılır (kural gevşetilmez).
+* 29 Kas post-mortem: aynı pazar + aynı kickoff penceresinde iki yazı-tura (P < 0,50) bacak yok;
+  aynı maçta çelişen bacak yok; korner çizgisi beklentiden en az 1,5 uzak; kupon başına en çok 2 korner;
+  banko'da bir maç en çok bir kupona girer; Asya/alt lig zayıf referans "zayıf ref, banko değil".
 
 Üretim yolu: ``scripts/nesine_kupon.py`` banko modunda havuzu bu süzgeçten geçirir
 (eski ``filter_pools_for_mode`` 0.65 tabanı durur; bu kurallar daha sıkıdır).
@@ -22,6 +25,7 @@ Bu modül banko kupon bacaklarını şu kurallarla süzgeçler:
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import math
 import re
@@ -47,6 +51,27 @@ HARD_MAX_LEGS = 6      # hiçbir banko kupon 6 bacağı aşmaz
 HONEST_EMPTY_NOTE = ("Banko kurallarına (düzeltilmiş P ≥ %70, oran 1,20–1,80, maç başına tek bacak, yasak aile yok) "
                      "uyan yeterli bacak yok; kupon kurulmadı, kural gevşetilmedi.")
 DEFAULT_CALIBRATION_PATH = REPO_ROOT / "data/calibration/coupon_family_calibration.json"
+
+# 29 Kas 2026 post-mortem kuralları (Faz 1)
+COIN_FLIP_P = 0.50
+KICKOFF_WINDOW_MINUTES = 60
+CORNER_MIN_DISTANCE = 1.5
+MAX_CORNER_LEGS = 2
+WEAK_REF_REASON = "zayıf ref, banko değil"
+
+# Asya ve alt ligler: eğitim/kalibrasyon setinde yok veya referanslar ince (29 Kas sabah kuponları).
+# "Japonya" tek başına J1'i (matches.csv'de var) işaretlemesin; yalnız J2/J3 ve açıkça zayıf ligler.
+_THIN_LEAGUE_TOKENS: tuple[str, ...] = (
+    "hong kong", "hongkong",
+    "endonezya", "indonesia", "indonezya",
+    "tayvan", "taiwan",
+    "guney kore", "güney kore", "k-league", "k league", "kore 2", "kore k-league",
+    "japonya 2", "japonya 3", "j-league 2", "j-league 3", "j2 lig", "j3 lig",
+    "japan football league", "jfl",
+    "vietnam", "tayland", "thailand", "malezya", "malaysia",
+    "singapur", "singapore", "hindistan", "filipin", "philippines",
+    "kambocya", "kamboçya", "myanmar", "laos",
+)
 
 BANNED_FAMILIES = frozenset({
     "Karşılıklı gol",
@@ -427,6 +452,13 @@ def leg_decision(obj: Any, cal: Calibration | None = None, *,
         reasons.append("olasılık yok")
     elif p_cal + 1e-12 < min_p:
         reasons.append(f"düzeltilmiş P %{100 * p_cal:.1f} < %{100 * min_p:.0f}")
+    wr = weak_ref_banko_reason(_get(obj, "league", "lg", default=None),
+                               _get(obj, "reference", "ref", "kaynak", default=None))
+    if wr:
+        reasons.append(wr)
+    cr = corner_distance_reason(name, corner_expected(obj), require=False)
+    if cr:
+        reasons.append(cr)
     # unique reasons, keep order
     seen: set[str] = set()
     uniq = []
@@ -514,6 +546,255 @@ def _to_rule_leg(obj: Any, dec: RuleDecision) -> RuleLeg:
     )
 
 
+
+def _ascii_league(name: str) -> str:
+    tr = str.maketrans("İIıŞşĞğÜüÖöÇç", "iiissgguuoocc")
+    return " ".join((name or "").translate(tr).lower().split())
+
+
+def is_thin_coverage_league(league: str | None) -> bool:
+    """Asya/alt lig: model arşivinde yok ya da referansları ince. J1 ('Japonya J Ligi' vb.) dahil değil."""
+    if not league:
+        return False
+    low = _ascii_league(league)
+    return any(tok in low for tok in _THIN_LEAGUE_TOKENS)
+
+
+def is_weak_reference(reference: str | None) -> bool:
+    """Keskin borsa/Pinnacle dışı veya Nesine yedeği."""
+    ref = str(reference or "").strip()
+    if not ref:
+        return True
+    if ref.startswith("Nesine"):
+        return True
+    sharp = ("Pinnacle", "Smarkets", "Matchbook", "Betfair", "OddsMath (BetInAsia", "OddsMath (Borsa")
+    return not ref.startswith(sharp)
+
+
+def weak_ref_banko_reason(league: str | None, reference: str | None) -> str | None:
+    """Asya/alt lig + zayıf referans (veya ince ligin kendisi) banko bacağı olamaz."""
+    if not is_thin_coverage_league(league):
+        return None
+    # İnce ligde tek borsa kotası bile zayıf sayılır (HK/Endonezya/Tayvan 29 Kas).
+    return WEAK_REF_REASON
+
+
+def parse_kickoff(ko: Any) -> dt.datetime | None:
+    """ISO, 'YYYY-MM-DD HH:MM' veya yalnız saat ('14:15') → datetime (saatsiz None)."""
+    if ko is None:
+        return None
+    if isinstance(ko, dt.datetime):
+        return ko
+    s = str(ko).strip()
+    if not s:
+        return None
+    try:
+        return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        pass
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%d.%m.%Y %H:%M", "%H:%M", "%H:%M:%S"):
+        try:
+            parsed = dt.datetime.strptime(s[:19] if len(s) > 8 and fmt.startswith("%Y") else s, fmt)
+            if fmt.startswith("%H"):
+                parsed = parsed.replace(year=2000, month=1, day=1)
+            return parsed
+        except ValueError:
+            continue
+    return None
+
+
+def same_kickoff_window(a: Any, b: Any, minutes: int = KICKOFF_WINDOW_MINUTES) -> bool:
+    """İki kickoff aynı pencerede mi (varsayılan 60 dk — 'aynı saat')."""
+    ta, tb = parse_kickoff(a), parse_kickoff(b)
+    if ta is None or tb is None:
+        return False
+    # Biri timezone'lu, diğeri değilse karşılaştırmak için tz'yi düşür.
+    if (ta.tzinfo is None) != (tb.tzinfo is None):
+        ta = ta.replace(tzinfo=None)
+        tb = tb.replace(tzinfo=None)
+    return abs((ta - tb).total_seconds()) <= minutes * 60 + 1e-6
+
+
+def _leg_p(obj: Any) -> float | None:
+    v = _get(obj, "p", "p_cal", "probability", "olasilik", default=None)
+    try:
+        p = float(v)
+    except (TypeError, ValueError):
+        return None
+    return p if math.isfinite(p) else None
+
+
+def _leg_name(obj: Any) -> str:
+    raw = _get(obj, "name", "sel", "selection", "secim_adi", "secim", default="") or ""
+    return canonical_name(normalize_leg_name(raw)) or str(raw).strip()
+
+
+def _leg_market_key(obj: Any) -> str:
+    name = _leg_name(obj)
+    fam = classify_family(name)
+    return fam or name
+
+
+def _leg_kickoff(obj: Any) -> Any:
+    return _get(obj, "ko", "kickoff", "kickoff_tsi", "kickoff_iso", "saat", default=None)
+
+
+def _leg_match_id(obj: Any) -> str:
+    return str(_get(obj, "code", "match_id", "event_id", "nesine_kodu", default="") or "")
+
+
+def is_corner_name(name: str | None) -> bool:
+    n = canonical_name(normalize_leg_name(name or ""))
+    return n.startswith("Korner ") or classify_family(n) == "Korner"
+
+
+def corner_expected(obj: Any) -> float | None:
+    v = _get(obj, "korner_beklenen", "corner_expected", "expected_corners", default=None)
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def corner_line_distance(name: str | None, expected: float | None) -> float | None:
+    """|çizgi − beklenti|; seçim korner değilse veya beklenti yoksa None."""
+    from quantfoot.markets.korner_banko import parse_selection
+
+    sel = parse_selection(canonical_name(normalize_leg_name(name or "")))
+    if sel is None or expected is None:
+        return None
+    line, _side = sel
+    return abs(float(line) - float(expected))
+
+
+def corner_distance_reason(name: str | None, expected: float | None, *, require: bool = False) -> str | None:
+    """Banko korner: çizgi beklentiden en az 1,5 uzak olmalı. ``require`` ve beklenti yoksa ret."""
+    if not is_corner_name(name):
+        return None
+    d = corner_line_distance(name, expected)
+    if d is None:
+        return "korner beklentisi yok (çizgi mesafesi ölçülememedi)" if require else None
+    if d + 1e-12 < CORNER_MIN_DISTANCE:
+        return (f"korner çizgisi beklentiden {d:.2f} uzak (en az {CORNER_MIN_DISTANCE:g} gerekli; "
+                f"beklenti {float(expected):.2f})")
+    return None
+
+
+def stacked_coinflip_reason(legs: Sequence[Any], minutes: int = KICKOFF_WINDOW_MINUTES) -> str | None:
+    """Aynı pazar ve aynı kickoff penceresinde iki P < 0,50 bacak varsa gerekçe."""
+    items: list[tuple[Any, str, float, Any]] = []
+    for leg in legs:
+        p = _leg_p(leg)
+        if p is None or p >= COIN_FLIP_P - 1e-12:
+            continue
+        items.append((leg, _leg_market_key(leg), p, _leg_kickoff(leg)))
+    for i, (a, ka, pa, koa) in enumerate(items):
+        for b, kb, pb, kob in items[i + 1 :]:
+            if ka != kb:
+                continue
+            if same_kickoff_window(koa, kob, minutes=minutes):
+                return (f"aynı pazarda ({ka}) ve aynı saatte iki yazı-tura bacak "
+                        f"(P < {COIN_FLIP_P:.2f}: {pa:.2f} ve {pb:.2f})")
+    return None
+
+
+def selections_compatible(a: str, b: str) -> bool:
+    """True if some 90-minute + HT score settles both names; unknown syntax assumed compatible."""
+    from quantfoot.evaluation.settlement import settle_selection
+    from itertools import product
+
+    def win(name: str, h1: int, a1: int, h2: int, a2: int) -> bool | None:
+        neg = name.startswith("DEĞİL(")
+        base = name[6:-1] if neg else name
+        try:
+            v = settle_selection(base, (h1, a1), (h1 + h2, a1 + a2))
+        except (KeyError, ValueError):
+            return None
+        return None if v is None else (not v if neg else v)
+
+    na, nb = canonical_name(normalize_leg_name(a)), canonical_name(normalize_leg_name(b))
+    for h1, a1, h2, a2 in product(range(5), repeat=4):
+        wa, wb = win(na, h1, a1, h2, a2), win(nb, h1, a1, h2, a2)
+        if wa is None or wb is None:
+            return True
+        if wa and wb:
+            return True
+    return False
+
+
+def contradiction_reason(legs: Sequence[Any]) -> str | None:
+    """Aynı maçta hiç birlikte tutmayan (çelişen) iki bacak."""
+    from quantfoot.strategy.coupon_builder import _conflicting_selections
+
+    by: dict[str, list[Any]] = {}
+    for leg in legs:
+        mid = _leg_match_id(leg)
+        if not mid:
+            mid = str(_get(leg, "match", default="") or "")
+        if mid:
+            by.setdefault(mid, []).append(leg)
+    for mid, group in by.items():
+        for i, a in enumerate(group):
+            na = _leg_name(a)
+            for b in group[i + 1 :]:
+                nb = _leg_name(b)
+                if na in _conflicting_selections(nb) or nb in _conflicting_selections(na):
+                    return f"aynı maçta çelişen bacaklar: {na} ve {nb}"
+                if not selections_compatible(na, nb):
+                    return f"aynı maçta çelişen bacaklar: {na} ve {nb}"
+    return None
+
+
+def corner_count_reason(legs: Sequence[Any], max_n: int = MAX_CORNER_LEGS) -> str | None:
+    n = sum(1 for leg in legs if is_corner_name(_leg_name(leg)))
+    if n > max_n:
+        return f"kuponda {n} korner bacağı var (en çok {max_n})"
+    return None
+
+
+def match_in_multiple_coupons_reason(
+    coupons: Sequence[Sequence[Any]],
+    max_n: int = S.BANKO_MAX_COUPONS_PER_MATCH,
+) -> str | None:
+    """Aynı maç birden çok kupona girdiyse (banko: en çok 1)."""
+    seen: dict[str, int] = {}
+    for c in coupons:
+        ids = {_leg_match_id(leg) or str(_get(leg, "match", default="") or "") for leg in c}
+        for mid in ids:
+            if not mid:
+                continue
+            seen[mid] = seen.get(mid, 0) + 1
+            if seen[mid] > max_n:
+                return f"maç {mid} {seen[mid]} kuponda (banko'da en çok {max_n})"
+    return None
+
+
+def portfolio_violations(legs: Sequence[Any], *, require_corner_distance: bool = False) -> list[str]:
+    """Bir kuponun post-mortem portföy ihlalleri (sırayla, tekrarsız)."""
+    issues: list[str] = []
+    for fn in (
+        lambda: stacked_coinflip_reason(legs),
+        lambda: contradiction_reason(legs),
+        lambda: corner_count_reason(legs),
+    ):
+        r = fn()
+        if r:
+            issues.append(r)
+    if require_corner_distance:
+        for leg in legs:
+            r = corner_distance_reason(_leg_name(leg), corner_expected(leg), require=True)
+            if r:
+                issues.append(f"{_leg_name(leg)}: {r}")
+    return issues
+
+
+def would_violate(chosen: Sequence[Any], new_leg: Any, *, require_corner_distance: bool = False) -> str | None:
+    """``new_leg`` mevcut kuponun yanına eklenirse ilk ihlal."""
+    issues = portfolio_violations([*chosen, new_leg], require_corner_distance=require_corner_distance)
+    return issues[0] if issues else None
+
+
 def build_rules_coupon(
     candidates: Iterable[Any],
     cal: Calibration | None = None,
@@ -552,7 +833,14 @@ def build_rules_coupon(
     n_take = prefer_n if len(ranked) >= prefer_n else min(max_legs, len(ranked))
     if n_take > max_legs:
         n_take = max_legs
-    chosen = tuple(ranked[:n_take])
+    picked: list[RuleLeg] = []
+    for L in ranked:
+        if would_violate(picked, L):
+            continue
+        picked.append(L)
+        if len(picked) >= n_take:
+            break
+    chosen = tuple(picked)
     short = len(chosen) < min_legs
     if short:
         # Dürüst ret (Ramazan'ın kuralı): asgari bacak sayısına ulaşılamıyorsa kupon UYDURULMAZ, boş döner.

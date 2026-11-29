@@ -43,6 +43,9 @@ from quantfoot.coupons.coupon_rules import (
     classify_family,
     hard_banned_reason,
     is_draw_leg,
+    match_in_multiple_coupons_reason,
+    portfolio_violations,
+    weak_ref_banko_reason,
 )
 
 # scripts/ai_tahmin.py ile birebir aynı olmalı (tests/test_ai_cikti_dogrula.py denetler)
@@ -161,8 +164,31 @@ def audit_coupon_rows(rows: list[Mapping[str, str]]) -> list[dict]:
             p_total *= p if p is not None else 0.0
         if total >= MAX_TOTAL_ODDS - 1e-9:
             issues.append(f"toplam oran {total:.2f} ≥ {MAX_TOTAL_ODDS:g} (20+ oranlı kupon yok)")
+        port_legs = []
+        for leg in legs:
+            port_legs.append({
+                "code": leg.get("nesine_kodu") or leg.get("mac_no") or "",
+                "match": leg.get("mac") or "",
+                "name": (leg.get("secim_adi") or leg.get("secim") or "").strip(),
+                "p": _p(leg.get("olasilik") or leg.get("kural_oncesi_olasilik")),
+                "kickoff": leg.get("saat") or "",
+                "league": leg.get("lig") or "",
+                "reference": leg.get("fiyat_kaynagi") or "",
+            })
+        for x in portfolio_violations(port_legs):
+            issues.append(x)
+        for leg in port_legs:
+            wr = weak_ref_banko_reason(leg.get("league"), leg.get("reference"))
+            if wr:
+                issues.append(f"{leg.get('match') or '?'} — {leg.get('name')}: {wr}")
         out.append({"kupon": cid, "bacak": n, "toplam_oran": round(total, 2),
-                    "tutma_olasiligi": round(p_total, 4), "ihlaller": issues})
+                    "tutma_olasiligi": round(p_total, 4), "ihlaller": issues, "_port": port_legs})
+    # banko: aynı maç birden çok kuponda
+    multi = match_in_multiple_coupons_reason([c["_port"] for c in out], max_n=S.BANKO_MAX_COUPONS_PER_MATCH)
+    if multi:
+        out[0]["ihlaller"].append(multi)
+    for c in out:
+        c.pop("_port", None)
     return out
 
 

@@ -458,6 +458,8 @@ def motivation(rec: dict, league_slug: str | None) -> str | None:
     if not rank or not size or size < 8 or not re.fullmatch(r"[a-z]{3}\.\d", league_slug or ""):
         return None
     band = max(2, round(size * 0.2))  # top / bottom fifth of the table
+    # "orta sıralar" = tablo konumu, ölü maç değil. assess_motivation_risk bunu dead rubber saymamalı
+    # (29 Kas denetimi: "orta sıra" token'ı "orta sıralar"ı yakalıyordu).
     zone = "zirve yarışı" if rank <= band else "küme hattı" if rank > size - band else "orta sıralar"
     return f"{int(rank)}./{size} ({zone}, {int(t.get('points') or 0)} puan)"
 
