@@ -1,8 +1,8 @@
 # Model adayları (Faz 7, 29 Kas 2026)
 
-Amaç: literatürde ve pratikte işe yaradığı iddia edilen model iyileştirmelerini incelemek; **yalnız** kısa walk-forward'da 95 % CI log-loss kazancı < 0 **ve** banko dilimi (P ≥ 0,70, oran 1,20–1,80) kötüleşmeyen adayları koda almak. Ölçülmeyen aday üretime girmez.
+Amaç: literatürde ve pratikte işe yaradığı iddia edilen model iyileştirmelerini incelemek; **yalnız** sabit holdout walk-forward'da 95 % CI log-loss kazancı < 0 **ve** Brier ile (varsa) banko dilimi kötüleşmeyen adayları üretime almak. Ölçülmeyen aday üretime girmez.
 
-Bu turda ağır walk-forward koşulmadı (kısa hesap bütçesi; mevcut ölçümler ve literatür taraması yeterli ret/bekletme kararı verdi). Hiçbir aday `matches.csv` eğitim setine veya canlı P hattına eklenmedi.
+Bu kural `scripts/kabul_kapisi.py` ve `src/quantfoot/evaluation/kabul_kapisi.py` içinde kodludur. Yalnız özet istatistik varsa güven aralığı kurulamaz; terfi yoktur.
 
 ## Daha önce ölçülmüş (üretime alınmayan)
 
@@ -23,6 +23,16 @@ Bu turda ağır walk-forward koşulmadı (kısa hesap bütçesi; mevcut ölçüm
 | Sıralı / harmanlanmış piyasalar (Heckman, implied-prob shrinkage) | Kalibrasyonu sıkılaştırabilir | Mevcut kalibrasyon + market reliability ayrı duruyor; dokunulmadı (`pazar_guvenilirlik` bu fazın dışı) |
 | Sinir ağı / gradient boosting ham özellik | Bazı yarışmalarda log-loss düşer | Sızıntısız kısa WF + banko dilimi şart; bu turda eğitilmedi. Overfit riski yüksek |
 | Asya alt ligleri (HK / IDN / KOR / TPE / J2) modele | Kapsam artar | Temiz tarihli otomatik kaynak yoktu (Faz 6). Toplanırsa **yalnız son 2 sezon**, modele ancak walk-forward sonrası |
+
+
+## 29 Kas 2026 — kabul kapısı ve yarı KG walk-forward
+
+| Aday | Kanıt | Karar |
+|---|---|---|
+| GFI öncül karışımları (`p_lig`, `p_form`, `p_lig_gol`, `p_lig_w08`) | Mevcut `gfi_etki_2026-11-28.json` özeti, kapıya verildi. Dördünde de banko dilimi (P≥0,70) log-loss kötüleşiyor | **Ret** (üretime alınmadı; bayrak kapalı kaldı) |
+| 2Y KG / iki yarıda KG: yarı-Poisson ve EB karışımı, gün-bazlı sızıntısız WF | `reports/research/yari_kg_walkforward_2026-11-29.md`. Holdout 2026, n=9.376. En yakın aday (iki yarıda KG, EB): log-loss farkı −0,000794, GA [−0,001739, +0,000221] (sıfırı kesiyor). 2Y KG Poisson ligden biraz kötü; EB'nin farkı −0,000214 ve GA sıfırı kesiyor | **Ret** — üretime alınmadı |
+
+Lig/yıl envanteri: `reports/research/lig_yil_envanter_2026-11-29.md`. Takım adı kuyruğu (220 eşleşmeyen yazım): `data/quarantine/`.
 
 ## Ne zaman yeniden bakılır
 

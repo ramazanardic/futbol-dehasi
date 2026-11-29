@@ -67,6 +67,8 @@ Arşiv `python scripts/arsiv_guncelle.py` ile güncellenir (yalnız yeni maçlar
 
 ## Test ve CI
 
+Yeni model/katman yalnız `python scripts/kabul_kapisi.py` kapısından geçerse üretime alınır (holdout log-loss %95 GA < 0). Ölçülmeyen aday açılmaz.
+
 `pytest -q` yerelde ve GitHub'da (`ci-tests`: tam test paketi + salt-okunur yapay zekâ geçmişi denetimi) çalışır.
 Kural testleri (`tests/test_ramazan_kurallari.py`, `tests/test_ai_cikti_dogrula.py`) KURALLAR.md'ye kilitlidir;
 bunları gevşeten değişiklik birleştirilmez. Değişiklik için dal + PR açın, CI yeşilken birleştirin; force-push yok.
