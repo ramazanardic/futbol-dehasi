@@ -119,9 +119,35 @@ def max_legs_for(target: float) -> int:
 MAX_PRICE_AGE_H = SETTINGS_MAX_PRICE_AGE_H  # global price older than this is not used in coupons
 
 
+MAX_PRICE_AGE_OVERRIDE_CAP_H = 24.0  # --max-fiyat-yasi üst sınırı (global_references zaten 30 saatten eskiyi yüklemez)
+
+
 def price_age_hours(m: dict, now: dt.datetime) -> float | None:
     t = m.get("ref_fetched_utc")
-    return None if not t else (now - dt.datetime.fromisoformat(t)).total_seconds() / 3600
+    return None if not t else (now - dt.datetime.fromisoformat(str(t).replace("Z", "+00:00"))).total_seconds() / 3600
+
+
+def fmt_ref_age(age_h: float | None) -> str:
+    if age_h is None:
+        return "?"
+    txt = f"{age_h:.1f} sa"
+    return f"⚠ {txt}" if age_h > MAX_PRICE_AGE_H + 1e-9 else txt
+
+
+def reference_age_line(matches: list[dict], now: dt.datetime, max_age: float) -> str:
+    """Fiyatlı maçların keskin referans yaşı özeti (en genç / en yaşlı) ve kullanılan sınır."""
+    ages = [a for m in matches if m.get("status") == "fiyatlandı" and (a := price_age_hours(m, now)) is not None]
+    if not ages:
+        return f"Referans fiyat yaşı: bilinmiyor (sınır {max_age:g} saat)."
+    return (f"Referans (keskin) fiyat yaşı: en genç {min(ages):.1f} sa, en yaşlı {max(ages):.1f} sa; kupon sınırı "
+            f"{max_age:g} sa (varsayılan {MAX_PRICE_AGE_H:g}). {sum(a <= max_age for a in ages)}/{len(ages)} maç sınır içinde.")
+
+
+def stale_override_warning(max_age: float) -> str:
+    return (f"⚠⚠ BAYAT REFERANS İZNİ: --max-fiyat-yasi {max_age:g} saat (varsayılan {MAX_PRICE_AGE_H:g}). "
+            f"{MAX_PRICE_AGE_H:g} saatten eski keskin fiyatlar sakatlık/kadro/piyasa hareketinden önce kalmış olabilir; "
+            "P'ler bu yüzden daha az güvenilir. Yalnız kullanıcı açıkça istediyse kullan; önce fiyatı tazele "
+            "(KUPON_REHBERI §1: gh workflow run global-odds.yml -f light=6 → git pull → nesine_global.py).")
 
 
 def match_context(m: dict) -> str:
@@ -308,6 +334,7 @@ def candidates(
     keep_all: bool = False,
     mode: str | None = None,
     notes: dict | None = None,
+    max_price_age_h: float | None = None,
 ) -> list[list[dict]]:
     """Per match: non-dominated legs (higher Nesine odds AND higher global probability dominates).
 
@@ -344,8 +371,8 @@ def candidates(
         if m.get("research_block"):
             continue  # important absence announced after the global price was fetched
         age = price_age_hours(m, now)
-        if age is not None and age > MAX_PRICE_AGE_H:
-            continue  # stale global price (GitHub's scheduler skipped runs)
+        if age is not None and age > (MAX_PRICE_AGE_H if max_price_age_h is None else max_price_age_h):
+            continue  # stale global price (GitHub's scheduler skipped runs); --max-fiyat-yasi yalnız açıkça genişletir
         legs = []
         context = match_context(m)
         researched = bool(res.get("teams") or res.get("user_absences") or res.get("tm_absences"))
@@ -419,6 +446,8 @@ def candidates(
                 "home_gk1_out": home_gk1_out, "away_gk1_out": away_gk1_out,
                 "home_top_scorer_out": home_top_scorer_out, "away_top_scorer_out": away_top_scorer_out,
                 "dead_rubber": dead_rubber, "referee_card_zscore": ref_card_z,
+                "ref_age_h": None if age is None else round(age, 2),
+                "odds_morning": s.get("odds_morning"),
             }
             if has_diag_ctx:
                 diag = diagnose_selection(s.get("name", ""), p_cal, leg_obj, for_coupon=True)
@@ -716,6 +745,7 @@ def build_Pool_fallback_pools(
     banko_min_ev: float | None,
     notes: dict | None = None,
     keep_all: bool | None = None,
+    max_price_age_h: float | None = None,
 ) -> list[list[dict]]:
     """Build candidate match pools; in banko mode progressively widen safe tiers if strict pool has <5 matches."""
     # (d_only, sharp_only_flag, no_cups, ev_floor, p_floor, rule_min_p, tier_min_odds)
@@ -747,6 +777,7 @@ def build_Pool_fallback_pools(
             keep_all=(pol.name == "banko" if keep_all is None else keep_all),
             mode=pol.name,
             notes=notes,
+            max_price_age_h=max_price_age_h,
         )
         pol_use = pol if idx == 0 else KM.ModePolicy(
             pol.name, p_floor, t_min_odds, pol.max_leg_odds, pol.min_legs, pol.max_legs, sharp_only_flag, pol.guard,
@@ -882,22 +913,51 @@ def read_bulletin_odds(reads: int = RECHECK_READS, gap_s: float = RECHECK_GAP_S
     return low, flicker
 
 
-def apply_live_odds(matches: list[dict], live: dict[int, dict[str, float]]) -> None:
-    """Lower each selection's odds to the live (lowest-read) bulletin odds and drop selections that are no longer
-    offered, so the optimiser never reaches the target on a price Nesine is not paying now."""
+def apply_live_odds(matches: list[dict], live: dict[int, dict[str, float]]) -> dict:
+    """Set each selection's odds to the LIVE Nesine bulletin odds (the lowest of the bulletin reads, see
+    read_bulletin_odds) and drop selections Nesine no longer offers.
+
+    29 Kas düzeltmesi: eskiden canlı oran sabah oranından YÜKSEKSE sabah oranı tutuluyordu ("yalnız düşür").
+    Nesine'de kupon oynandığı andaki oranla ödenir; sabah oranı artık oynanamaz. Sallanan fiyata karşı koruma
+    zaten iki okumanın DÜŞÜĞÜNÜ almakla sağlanıyor. Bu yüzden canlı oran her iki yönde de esastır; sabah oranı
+    ``odds_morning`` alanında iz olarak kalır.
+
+    Canlıda anahtarı olmayan seçim (29 Kas ölçümü: anahtar biçimi aynı — ``market_id|ad|negate``; eşleşmeyenler
+    Nesine'de kapanmış pazar (MS=0), oranı 1,00'e çekilmiş/askıya alınmış tek sonuç, değişmiş handikap çizgisi
+    ya da bültenden kalkmış maç) kupondan düşer: sabah oranıyla oynanamaz.
+
+    Returns counts: {"live_read", "kept", "lowered", "raised", "dropped", "dropped_examples"}."""
+    stats = {"live_read": bool(live), "kept": 0, "lowered": 0, "raised": 0, "dropped": 0, "dropped_examples": []}
     if not live:
-        return
+        return stats
     for m in matches:
         book = live.get(int(m["code"]), {})
         kept = []
         for s in m.get("selections", []):
             o = book.get(s.get("key"))
             if o is None:
-                continue  # suspended / withdrawn since the analysis
-            if o < s["odds"]:
+                stats["dropped"] += 1
+                if len(stats["dropped_examples"]) < 8:
+                    stats["dropped_examples"].append(f"{m['code']}|{s.get('key')}")
+                continue  # closed / suspended / line changed since the analysis: not playable
+            s.setdefault("odds_morning", s["odds"])
+            if abs(o - s["odds"]) > 1e-9:
+                stats["lowered" if o < s["odds"] else "raised"] += 1
                 s["odds"], s["ev"] = o, s["fair_prob"] * o - 1
             kept.append(s)
+        stats["kept"] += len(kept)
         m["selections"] = kept
+    return stats
+
+
+def live_odds_note(stats: dict) -> str:
+    """Kullanıcıya/rapora tek satır: canlı bülten eşleşmesi."""
+    if not stats.get("live_read"):
+        return ("⚠ Canlı Nesine bülteni okunamadı: oranlar analiz anındaki bültenden. Bu durumda kupon son kontrolde "
+                "bacakları doğrulayamaz; oynamadan önce Nesine'de her oranı kontrol et.")
+    return (f"Canlı Nesine bülteni: {stats['kept']} seçim eşleşti ({stats['lowered']} oran düştü, {stats['raised']} yükseldi — "
+            f"canlı oran esas); {stats['dropped']} seçim Nesine'de artık yok (kapalı pazar / askıda sonuç / değişen çizgi / "
+            "bültenden kalkan maç) ve kupondan düşürüldü.")
 
 
 def recheck_odds(coupons: list[dict], current: dict | None = None, flicker: dict | None = None) -> list[str]:
@@ -1005,11 +1065,21 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     ap.add_argument("--max-ortak", type=int, default=-1,
                     help="İsteğe bağlı: bugünkü farklı hedefli ana kuponla paylaşılabilecek en çok maç (-1 = sınır yok, "
                          "varsayılan; aynı tercih zaten hiçbir kuponda tekrar edilmez)")
+    ap.add_argument("--max-fiyat-yasi", type=float, default=None, metavar="SAAT",
+                    help=f"Keskin referans fiyatının kupona girebileceği en büyük yaş (saat). Varsayılan {MAX_PRICE_AGE_H:g}. "
+                         f"Yalnız kullanıcı açıkça isterse büyütülür (en çok {MAX_PRICE_AGE_OVERRIDE_CAP_H:g}); çıktıda büyük uyarı "
+                         "ve her bacağın referans yaşı yazılır. Önce fiyatı tazele: KUPON_REHBERI §1")
     ap.add_argument("--pull", action="store_true", help="Kupon öncesi git pull (isteğe bağlı; varsayılan: kapalı)")
     ap.add_argument("--no-pull", action="store_true", help="Kupon öncesi git pull yapma (varsayılan; kupon_kur uyumu)")
     args = ap.parse_args(argv)
     if args.min_oran is not None and args.min_oran < MIN_LEG_ODDS:
         ap.error("Bacak başına oran en az 1,20 olmalıdır.")
+    max_age = MAX_PRICE_AGE_H if args.max_fiyat_yasi is None else float(args.max_fiyat_yasi)
+    if not (0 < max_age <= MAX_PRICE_AGE_OVERRIDE_CAP_H):
+        ap.error(f"--max-fiyat-yasi 0 ile {MAX_PRICE_AGE_OVERRIDE_CAP_H:g} saat arasında olmalı")
+    age_override = max_age > MAX_PRICE_AGE_H + 1e-9
+    if age_override:
+        print(stale_override_warning(max_age))
     pol = KM.policy(args.mod)
     if args.ayri_mac:
         args.mac_limit = 1  # old behaviour: every match in one coupon only
@@ -1075,7 +1145,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         for m in matches:
             m["selections"] = [] if str(m["code"]) in whole else                 [x for x in m.get("selections") or [] if (str(m["code"]), x.get("key")) not in drop]
     live, _ = read_bulletin_odds()
-    apply_live_odds(matches, live)
+    live_stats = apply_live_odds(matches, live)
+    print(live_odds_note(live_stats))
     rebuilt = False
     last_plans: list[dict] = []
     # Build with a margin over the minimum: Nesine lowers odds towards kick-off and flickers between two prices
@@ -1100,14 +1171,17 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             banko_min_ev=banko_min_ev,
             notes=notes,
             keep_all=True if (args.bacak or args.en_fazla_bacak or args.aile == "karma") else None,
+            max_price_age_h=max_age,
         )
         n_mid_pools = sum(1 for p in pools if p[0].get("tier") == "orta")
         if attempt == 0:
             print(f"{sum(1 for m in matches if m.get('status') == 'fiyatlandı')} maç global fiyatlı; {len(pools)} maç kupona uygun "
                   f"({len(pools) - n_mid_pools} keskin + {n_mid_pools} araştırmalı orta güven).")
-        stale = sum(1 for m in matches if m.get("status") == "fiyatlandı" and (price_age_hours(m, now) or 0) > MAX_PRICE_AGE_H)
+        stale = sum(1 for m in matches if m.get("status") == "fiyatlandı" and (price_age_hours(m, now) or 0) > max_age)
+        if attempt == 0:
+            print(reference_age_line(matches, now, max_age))
         if stale and attempt == 0:
-            print(f"⚠ {stale} maçın global fiyatı {MAX_PRICE_AGE_H:g} saatten eski: kupona alınmadı (GitHub verisi yenilenmeli).")
+            print(f"⚠ {stale} maçın global fiyatı {max_age:g} saatten eski: kupona alınmadı (KUPON_REHBERI §1: fiyatı tazele).")
 
         max_legs = min(pol.max_legs, args.max_mac or max_legs_for(args.hedef)) if pol.name == "banko" else (args.max_mac or max_legs_for(args.hedef))
         prior = prior_coupon_codes(args.tarih, args.hedef, args.aile) if args.max_ortak >= 0 else set()
@@ -1134,11 +1208,9 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             def build(pl):
                 use_opt = args.bacak is not None or args.en_fazla_bacak is not None or pol.name != "banko"
                 if use_opt and args.yontem != "guvenli":
-                    def _best(ps, tgt, mn, mx):
-                        return best_coupon(ps, tgt, mx, mn)
                     plan = plan_target_coupon(
                         pl, build_target, args.min_mac, max_legs,
-                        exact=args.bacak is not None, banko=pol.name == "banko", best_fn=_best,
+                        exact=args.bacak is not None, banko=pol.name == "banko", best_fn=best_coupon,
                     )
                     last_plans.append(plan)
                     if plan.get("warning"):
@@ -1208,8 +1280,11 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
              "**birleşik tutma olasılığı en yüksek** olan.")
           + " Oranlar maç saatine kadar değişebilir; oynamadan önce Nesine'de kontrol edin.", ""]
     md += research_notes_section(notes, matches)
+    if age_override:
+        md += [f"> {stale_override_warning(max_age)}", ""]
+    md += [f"> {reference_age_line(matches, now, max_age)}", "", f"> {live_odds_note(live_stats)}", ""]
     if stale:
-        md += [f"> ⚠ {stale} maçın global fiyatı {MAX_PRICE_AGE_H:g} saatten eski olduğu için kupona alınmadı "
+        md += [f"> ⚠ {stale} maçın global fiyatı {max_age:g} saatten eski olduğu için kupona alınmadı "
                "(eski fiyat sakatlık / kadro haberinden önce kalmış olabilir).", ""]
     if coupons:
         md += [f"> **Oran kontrolü {coupons[0]['odds_checked_at']} TSİ:** kupon kurulduktan sonra Nesine bülteni yeniden "
@@ -1229,12 +1304,13 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                f"uzun vadede ortalama {c['probability'] * c['nesine_odds'] * 100 - 100:+.0f} TL getirir "
                "(eksi = Nesine bu kuponu gerçek olasılığın altında ödüyor; yalnız --min-ev 0 ile kurulan kuponlar artıda).",
                "",
-               "| Saat | Maç | Pazar | Seçim | Nesine oranı | Global olasılık | Global adil oran | Uyumlu skor | MBS | Referans | Fiyat | Araştırma |",
-               "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+               "| Saat | Maç | Pazar | Seçim | Nesine oranı | Global olasılık | Global adil oran | Uyumlu skor | MBS | Referans | Ref. yaşı | Fiyat | Araştırma |",
+               "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for leg in c["legs"]:
             md.append(f"| {leg['kickoff'][11:]} | {leg['match']} | {leg['market']} | {leg['selection']} | {leg['odds']:.2f} | "
                       f"%{leg['p'] * 100:.1f} | {1 / leg['p']:.2f} | "
                       f"{(leg['scores'][0][0] + ' (%' + format(leg['scores'][0][1] * 100, '.1f') + ')') if leg.get('scores') else '-'} | {leg['mbs']} | {leg['reference']} | "
+                      f"{fmt_ref_age(leg.get('ref_age_h'))} | "
                       f"{'doğrudan' if leg.get('direct') else 'model'} | {'var' if leg.get('researched') else 'yok'}"
                       + (" · ⚠ NOT UYARI" if (leg.get("arastirma") or {}).get("durum") == "uyari"
                          else " · not yok" if (leg.get("arastirma") or {}).get("durum", "not_yok") == "not_yok" else "") + " |"

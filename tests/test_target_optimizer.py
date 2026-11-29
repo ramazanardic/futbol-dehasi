@@ -32,7 +32,7 @@ def _leg(code, name, p, odds, home="A", away="B", market=None):
             "match": f"{home} - {away}", "home": home, "away": away, "ev": p * odds - 1}
 
 
-def _best(pools, target, min_legs, max_legs):
+def _best(pools, target, *, max_legs, min_legs=1):
     return NK.best_coupon(pools, target, max_legs, min_legs)
 
 

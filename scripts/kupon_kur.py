@@ -170,13 +170,16 @@ def main() -> None:
     ap.add_argument("--kanitsiz", action="store_true", help="Takım geçmişiyle test edilemeyen bacaklara da izin ver")
     ap.add_argument("--bacak", type=int, default=None, help="Tam bacak sayısı (ör. 5); nesine_kupon --bacak")
     ap.add_argument("--en-fazla-bacak", type=int, default=None, help="En fazla N bacak")
+    ap.add_argument("--max-fiyat-yasi", type=float, default=None, metavar="SAAT",
+                    help="Keskin referans fiyatının en büyük yaşı (varsayılan 3 saat; yalnız kullanıcı açıkça isterse "
+                         "büyüt, çıktı büyük uyarı ve bacak başı referans yaşı yazar). nesine_kupon --max-fiyat-yasi")
     ap.add_argument("ekstra", nargs="*", help="nesine_kupon.py'ye aynen geçen seçenekler ('--' sonrası)")
     args = ap.parse_args()
     if args.tekli:
         import tekli_liste
         if args.min_oran < 1.20:
             ap.error("--min-oran en az 1,20")
-        tekli_liste.run(args.tarih, args.min_oran, max(1, args.adet))
+        tekli_liste.run(args.tarih, args.min_oran, max(1, args.adet), max_price_age_h=args.max_fiyat_yasi)
         return
     if args.hedef is None:
         ap.error("--hedef gerekli (ya da --tekli)")
@@ -205,6 +208,8 @@ def main() -> None:
             options += ["--bacak", str(args.bacak)]
         if args.en_fazla_bacak is not None:
             options += ["--en-fazla-bacak", str(args.en_fazla_bacak)]
+        if args.max_fiyat_yasi is not None:
+            options += ["--max-fiyat-yasi", f"{args.max_fiyat_yasi:g}"]
         if haric:
             options.extend(["--haric", *haric])
         f = nesine_kupon.main(options, review=review)

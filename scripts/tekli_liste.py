@@ -121,7 +121,8 @@ def to_markdown(date: str, min_odds: float, rows: list[dict], n: int) -> str:
     return "\n".join(L) + "\n"
 
 
-def run(date: str, min_odds: float, n: int) -> Path | None:
+def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = None,
+        live_odds: bool = True) -> Path | None:
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
     import nesine_kupon as NK
@@ -130,8 +131,16 @@ def run(date: str, min_odds: float, n: int) -> Path | None:
     matches, _, _ = analyze_day(dt.date.fromisoformat(date), verbose=False)
     notes = AN.load_day(date, root=NK.AI_AREA / "arastirma")
     now = dt.datetime.now(NK.TSI)
+    max_age = NK.MAX_PRICE_AGE_H if max_price_age_h is None else float(max_price_age_h)
+    if max_age > NK.MAX_PRICE_AGE_H + 1e-9:
+        print(NK.stale_override_warning(max_age))
+    print(NK.reference_age_line(matches, now, max_age))
+    if live_odds:
+        # 29 Kas: tekli liste de canlı Nesine oranıyla kurulur; kapanmış pazar/askıdaki seçim listeye girmez.
+        live, _ = NK.read_bulletin_odds()
+        print(NK.live_odds_note(NK.apply_live_odds(matches, live)))
     pools = NK.candidates(matches, now, max(1.20, min_odds), HARD_MIN_P, allow_espn=False, keep_all=True,
-                          mode="tekli", notes=notes)
+                          mode="tekli", notes=notes, max_price_age_h=max_age)
     rows = build_list(pools, min_odds, n)
     out = NK.AI_AREA / date / f"tekli_{min_odds:.2f}_{n}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
