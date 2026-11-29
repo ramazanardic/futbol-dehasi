@@ -74,6 +74,21 @@ python scripts/kupon_kur.py --hedef 2.5 --tarih YYYY-AA-GG --mod banko
 
 Varsayılan hedef 2,5. Daha yüksek hedef kurulamıyorsa kuralları gevşetme; "kupon kurulamadı, kural gevşetilmedi" de. Risk modu veya model türevi bacak yalnız kullanıcı açıkça isterse.
 
+Kullanıcı "10 oran, 5 bacak" (veya "en fazla 5 bacak") derse **hedef oranlı eniyileyici** kullanılır — banko kuralları gevşetilmez:
+
+```bash
+python scripts/kupon_kur.py --hedef 10 --bacak 5 --tarih YYYY-AA-GG --mod risk
+python scripts/kupon_kur.py --hedef 10 --en-fazla-bacak 5 --tarih YYYY-AA-GG --mod risk
+python scripts/nesine_kupon.py --hedef 10 --bacak 5 --tarih YYYY-AA-GG --mod risk
+```
+
+- Tam `--bacak N` veya `--en-fazla-bacak N`. Günün fiyatlı bütün izinli maçları taranır; hedefe ulaşan kombinasyonlar arasında **birleşik tutma olasılığı (kalibre P çarpımı) en yüksek** olan seçilir (knapsack / Σ log P).
+- Banko modunda bacak tabanı **P ≥ 0,70** kalır.
+- Banko dışı hedef oranlı kuponda sert taban **P ≥ 0,60**, tercih **P ≥ 0,65**. Önce 0,65 ile kurulur; olmazsa 0,60 denenir. Yine olmazsa kupon **yazılmaz**. Uyarı çıktının **önünde** durur; daha düşük hedef veya daha geniş zaman penceresi önerilir. 29 Kas sabah dersi: Ev İY 0.5 Alt (~%55) ve Iwaki Ev 1.5 Alt (~%53) yattı.
+- Her maçta izinli **bütün** fiyatlı aileler yarışır (MS, takım golü değil yasaklar, yarı, korner, kart, İY/2Y, Alt/Üst, …). Varsayılan Alt/Üst yoktur. Raporda "pazar çeşitliliği" hangi ailelerin değerlendirildiği yazar.
+- 4 / 5 / 6 bacak karşılaştırması ve her birinin toplam P'si rapora yazılır.
+- Maç başına tek bacak, çelişki yok, yazı-tura yığılması yok, yasak aileler dışarıda — KURALLAR.md olduğu gibi.
+
 ### 6. Doğrulama (zorunlu, sert başarısızlık)
 
 Hattın `denetim` ve `dogrula` adımları + `gunluk_kupon.py` son kilidi:
@@ -128,7 +143,7 @@ Paylaşmadan önce doğrulayıcı çıkış 0 olmalı. Her kupon için şunları
 - **Toplam oran**, **toplam tutma olasılığı**, EV uyarısı, portföy yoğunlaşması
 - "Bu bir öneridir; sen onaylamadan bahis oynanmaz."
 
-Kupon kurulamadıysa: **"Kupon kurulamadı, kural gevşetilmedi."** ve kısa gerekçe (eşik, yasak aile, evrensel bacak yok, fiyat eski, …). Boş kabuk notları "araştırıldı" diye sayma.
+Kupon kurulamadıysa: **"Kupon kurulamadı, kural gevşetilmedi."** ve kısa gerekçe (eşik, yasak aile, evrensel bacak yok, fiyat eski, …). Hedef oranlı eniyileyicide taban yüzünden hedefe ulaşılamazsa uyarı **çıktıdan önce** yazar; kupon dosyası oluşmaz. Boş kabuk notları "araştırıldı" diye sayma.
 
 Dosyalar (yalnız kendi klasörün): `mac_tahminleri.csv`, `kuponlar.csv`, `kupon_denetim.md`, `arastirma_ozet.md`.
 

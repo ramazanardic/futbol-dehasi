@@ -237,7 +237,7 @@ def test_rules_document_exists_and_states_core_rules():
     txt = (ROOT / "KURALLAR.md").read_text(encoding="utf-8").lower()
     for needle in ("0,70", "1,20", "1,80", "maç başına tek bacak", "2–5", "dürüst", "20",
                    "kendi sonucunu yazma yasak", "zayıf ref, banko değil", "yazı-tura",
-                   "en az 1,5", "en çok 2", "tek kupona"):
+                   "en az 1,5", "en çok 2", "tek kupona", "0,60", "hedef oranlı"):
         assert needle in txt, needle
     for f in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
         assert "KURALLAR.md" in (ROOT / f).read_text(encoding="utf-8"), f

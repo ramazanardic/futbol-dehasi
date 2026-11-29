@@ -55,7 +55,7 @@ Tek tek adımlar: `scripts/nesine_global.py --date D` (fiyatlama), `scripts/gunl
 `data/matches.csv` (kulüp maçları, Elo/form özellikli, 2000–bugün), `data/international_results.csv` (milli maçlar),
 `data/global_odds/latest/` (keskin fiyatlar; GitHub iş akışı `global-odds.yml` her gün 05:00, 08:00, 13:00, 17:00 TSİ'de ve istek üzerine yenilenir),
 `data/calibration/` (kalibrasyon dosyaları), `data/arsiv/` (ek arşiv), `data/gfi/`, `data/form/`.
-Arşiv `python scripts/arsiv_guncelle.py` ile güncellenir (yalnız yeni maçlar eklenir; `--espn-gun 14` son günlerin ESPN skorunu tazeler, `--dry-run` yazmaz). HK/IDN/KOR/TPE/J2 modele eklenmedi (gerekçe: [data/arsiv/BENIOKU.md](data/arsiv/BENIOKU.md)). **Veri ve tahmin arşivleri silinmez.**
+Arşiv `python scripts/arsiv_guncelle.py` ile güncellenir (yalnız yeni maçlar eklenir; `--espn-gun 14` son günlerin ESPN skorunu tazeler, `--dry-run` yazmaz). HK/IDN/KOR/TPE/J2 modele eklenmedi; toplanırsa yalnız son 2 sezon (`scripts/arsiv_eksik_ligler.py`, gerekçe: [data/arsiv/BENIOKU.md](data/arsiv/BENIOKU.md)). Model adayları: [docs/MODEL_ADAYLARI.md](docs/MODEL_ADAYLARI.md). **Veri ve tahmin arşivleri silinmez.**
 
 ## Depo düzeni
 

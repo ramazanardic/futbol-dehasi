@@ -16,7 +16,7 @@ Kural:
 
 Not: Aynı hedef oran için daha az maç genellikle daha yüksek tutma olasılığı verir, çünkü her ek maç
 Nesine marjını yeniden ekler. Kombine isteniyorsa --min-mac ve --min-olasilik ile sınırlanır
-(ör. --min-mac 4 --min-olasilik 0.55: en az 4 maç, her bacak en az %55).
+(ör. --min-mac 4 --min-olasilik 0.60: en az 4 maç, her bacak en az %60).
 
 Uyarı: Nesine marjı pazarların çoğunda ~%20'dir; kupon EV'si bu yüzden genellikle negatiftir.
 Bu araç kayıp beklentisini en aza indirir, kazanç garanti etmez.
@@ -54,6 +54,14 @@ from quantfoot.markets.market_diagnosis import diagnose_selection  # noqa: E402
 from quantfoot.markets.families import family_rule, leg_min_ev  # noqa: E402
 from quantfoot.settings import BANKO_MAX_COUPONS_PER_MATCH, HARD_MARKET_MIN_EV, HARD_MARKET_SIGMA_ADD  # noqa: E402
 from quantfoot.coupons.coupon_rules import MIN_CALIBRATED_P, would_violate  # noqa: E402
+from quantfoot.coupons.target_optimizer import (  # noqa: E402
+    TARGET_ODDS_HARD_MIN_P,
+    TARGET_ODDS_PREFER_MIN_P,
+    comparison_markdown,
+    diversity_markdown,
+    plan_target_coupon,
+    unreachable_message,
+)
 from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 from quantfoot.strategy.coupon_builder import (  # noqa: E402
     _conflicting_selections,
@@ -702,6 +710,7 @@ def build_Pool_fallback_pools(
     family_ev: bool,
     banko_min_ev: float | None,
     notes: dict | None = None,
+    keep_all: bool | None = None,
 ) -> list[list[dict]]:
     """Build candidate match pools; in banko mode progressively widen safe tiers if strict pool has <5 matches."""
     # (d_only, sharp_only_flag, no_cups, ev_floor, p_floor, rule_min_p, tier_min_odds)
@@ -730,7 +739,7 @@ def build_Pool_fallback_pools(
             family=family,
             calibration=calibration,
             family_ev=family_ev,
-            keep_all=pol.name == "banko",
+            keep_all=(pol.name == "banko" if keep_all is None else keep_all),
             mode=pol.name,
             notes=notes,
         )
@@ -942,10 +951,14 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                          "referans; risk: YALNIZ kullanıcı banko ile ulaşılamayan bir hedef isterse — bacak oranı ≤ 2.10, "
                          "dürüst tutma ihtimali yazılır")
     ap.add_argument("--min-mac", type=int, default=None, help="Kupondaki en az maç sayısı (varsayılan: banko 5, risk 3)")
+    ap.add_argument("--bacak", type=int, default=None,
+                    help="Tam bacak sayısı (ör. --hedef 10 --bacak 5). min=max bu sayıya eşitlenir")
+    ap.add_argument("--en-fazla-bacak", type=int, default=None,
+                    help="En fazla N bacak (kullanıcı 'en fazla 5' derse). Birleşik P en yüksek kombinasyon seçilir")
     ap.add_argument("--min-oran", type=float, default=None,
                     help="Bacak başına en düşük Nesine oranı (varsayılan 1.25 — oynayana kadar 1.20 altına kaymasın; taban 1.20)")
     ap.add_argument("--min-olasilik", type=float, default=None,
-                    help="Bacak başına en düşük global olasılık (optimum: 0.55, guvenli: 0.60)")
+                    help="Bacak başına en düşük kalibre olasılık (banko: 0.70; hedef oranlı: sert 0.60, tercih 0.65)")
     ap.add_argument("--espn", action="store_true", help="Keskin olmayan global büro/ESPN referanslı maçları da kullan")
     ap.add_argument("--aile", choices=tuple(FAMILIES), default="karma",
                     help="Kupon ailesi: " + "; ".join(f"{k} = {v}" for k, v in FAMILIES.items()))
@@ -1003,6 +1016,16 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         args.min_mac = pol.min_legs
     if args.max_mac is None:
         args.max_mac = pol.max_legs
+    if args.bacak is not None:
+        if args.bacak < 2:
+            ap.error("--bacak en az 2 olmalıdır")
+        args.min_mac = args.max_mac = args.bacak
+    elif args.en_fazla_bacak is not None:
+        if args.en_fazla_bacak < 2:
+            ap.error("--en-fazla-bacak en az 2 olmalıdır")
+        args.max_mac = args.en_fazla_bacak
+        if args.min_mac > args.max_mac:
+            args.min_mac = min(pol.min_legs, args.max_mac)
     if pol.sharp_only:
         args.yalniz_keskin = True
     if args.mod == "banko" and not KM.target_reachable(args.hedef, "banko"):
@@ -1029,7 +1052,13 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     # Araştırma notları (tahminler/grokbottahmin/arastirma/<gün>/): yalnız veto (elenir) ve uyarı (işaret); P'ye dokunmaz.
     notes = AN.load_day(args.tarih, root=AI_AREA / "arastirma")
     now = dt.datetime.now(TSI)
-    min_prob = args.min_olasilik if args.min_olasilik is not None else pol.min_prob
+    if pol.name == "banko":
+        min_prob = args.min_olasilik if args.min_olasilik is not None else pol.min_prob
+    else:
+        # hedef oranlı / risk: sert taban 0,60 (Ramazan, 29 Kas); tercih eşiği plan_target_coupon içinde 0,65
+        if args.min_olasilik is not None and args.min_olasilik + 1e-12 < TARGET_ODDS_HARD_MIN_P:
+            print(f"⚠ --min-olasilik {args.min_olasilik:g} sert tabanın (%{TARGET_ODDS_HARD_MIN_P * 100:.0f}) altında; taban uygulandı.")
+        min_prob = max(TARGET_ODDS_HARD_MIN_P, args.min_olasilik if args.min_olasilik is not None else TARGET_ODDS_HARD_MIN_P)
     live_cal = load_live_calibration()
     # Build on the LOWER of two bulletin reads (the feed can serve two prices for one selection), re-read after
     # building, and rebuild once if a coupon fell under the target on the re-read odds.
@@ -1043,6 +1072,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     live, _ = read_bulletin_odds()
     apply_live_odds(matches, live)
     rebuilt = False
+    last_plans: list[dict] = []
     # Build with a margin over the minimum: Nesine lowers odds towards kick-off and flickers between two prices
     # (20 Nov: coupons built at 5.00-5.04 were 4.86-4.93 minutes later). The minimum itself stays the hard floor.
     build_target = args.hedef * (1 + max(args.tampon, 0.0))
@@ -1064,6 +1094,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             family_ev=not args.aile_ev_kapali,
             banko_min_ev=banko_min_ev,
             notes=notes,
+            keep_all=True if (args.bacak or args.en_fazla_bacak or args.aile == "karma") else None,
         )
         n_mid_pools = sum(1 for p in pools if p[0].get("tier") == "orta")
         if attempt == 0:
@@ -1096,6 +1127,20 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             free = drop_conflicts([p for p in pools if n_used.get(p[0]["code"], 0) < args.mac_limit], chosen)
 
             def build(pl):
+                use_opt = args.bacak is not None or args.en_fazla_bacak is not None or pol.name != "banko"
+                if use_opt and args.yontem != "guvenli":
+                    def _best(ps, tgt, mn, mx):
+                        return best_coupon(ps, tgt, mx, mn)
+                    plan = plan_target_coupon(
+                        pl, build_target, args.min_mac, max_legs,
+                        exact=args.bacak is not None, banko=pol.name == "banko", best_fn=_best,
+                    )
+                    last_plans.append(plan)
+                    if plan.get("warning"):
+                        print(plan["warning"])
+                    if plan["unreachable"]:
+                        return None
+                    return plan["coupon"]
                 return (safest_first_coupon(pl, build_target, max_legs, partial=not coupons) if args.yontem == "guvenli"
                         else best_coupon(pl, build_target, max_legs, args.min_mac))
 
@@ -1135,7 +1180,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     change_notes += guard_notes
     if not coupons:
         # Kullanıcı kuralı (Ramazan, 22 Kas; kural onarımı 28 Kas): banko bacaklarla kurulamıyorsa kupon UYDURULMAZ.
-        print(HONEST_NO_COUPON)
+        plan = next((p for p in reversed(last_plans) if p.get("unreachable") or p.get("warning")), None)
+        print(plan["warning"] if plan and plan.get("warning") else HONEST_NO_COUPON)
         return None
     for c in coupons:  # scores consistent with each leg + 100 TL tek-bacak sigortalı sistem alternatifi
         for leg in c["legs"]:
@@ -1145,7 +1191,11 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             attach_insured_system(c, budget_tl=100.0)
     stamp = now.strftime("%H%M")
     fam_txt = "" if args.aile == "karma" else f" — {FAMILIES[args.aile]}"
-    md = [f"# {args.tarih} — Nesine en az {args.hedef:g} oranlık kupon{fam_txt} ({now:%H:%M} TSİ)", "",
+    plan_md = next((p for p in last_plans if p.get("coupon")), None) or next((p for p in reversed(last_plans) if p.get("warning")), None)
+    md = [f"# {args.tarih} — Nesine en az {args.hedef:g} oranlık kupon{fam_txt} ({now:%H:%M} TSİ)", ""]
+    if plan_md and plan_md.get("warning"):
+        md += [f"> {plan_md['warning']}", ""]
+    md += [
           "Olasılıklar global keskin fiyattan (Pinnacle / Smarkets / Matchbook / Betfair borsası), oranlar Nesine'den. "
           + ("Yöntem: her maçın en olası seçimi alınır, maçlar **%100'e en yakından** başlayarak sıralanır ve Nesine "
              "oranı hedefe ulaşana kadar eklenir." if args.yontem == "guvenli" else
@@ -1203,6 +1253,12 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             md += [f"- **100 TL Tek-Bacak Sigorta Alternatifi (`Sistem {sz_s}`):** {ins['n_cols']} kolon × {ins['stake_per_col']:.0f} TL = "
                    f"**{ins['total_cost']:.0f} TL** · En az {len(c['legs']) - 1}/{len(c['legs'])} isabet: **%{100 * ins['p_at_least_n_minus_1']:.1f}** "
                    f"(1 firede **{lo_m:.0f}–{hi_m:.0f} TL** kurtarma vs düzde 0 TL · tam isabette **{ins['max_payout']:.0f} TL**)", ""]
+    if plan_md:
+        if plan_md.get("used_floor") is not None and pol.name != "banko":
+            md += [f"> Bacak tabanı: kalibre P ≥ %{100 * plan_md['used_floor']:.0f} "
+                   f"(tercih %{TARGET_ODDS_PREFER_MIN_P * 100:.0f}, sert %{TARGET_ODDS_HARD_MIN_P * 100:.0f}; banko %{MIN_CALIBRATED_P * 100:.0f}).", ""]
+        md += comparison_markdown(plan_md.get("alternatives") or [])
+        md += diversity_markdown(plan_md.get("diversity") or [])
     if args.yontem == "guvenli" and coupons:
         ref = best_coupon(pools, args.hedef, max_legs)
         if ref:

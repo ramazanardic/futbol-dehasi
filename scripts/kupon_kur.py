@@ -2,6 +2,8 @@
 coupon is given.
 
     python scripts/kupon_kur.py --hedef 5
+    python scripts/kupon_kur.py --hedef 10 --bacak 5
+    python scripts/kupon_kur.py --hedef 10 --en-fazla-bacak 5 --mod risk
     python scripts/kupon_kur.py --hedef 10 -- --min-mac 4 --hic-kullanilmamis --mac-limit 2
 
 Each round runs scripts/nesine_kupon.py (direct-price legs by default; maç öncesi sakat/kadro veto/uyarı notu
@@ -161,6 +163,8 @@ def main() -> None:
     ap.add_argument("--mod", choices=("banko", "risk"), default="banko",
                     help="Kupon modu (nesine_kupon.py --mod): banko varsayılan; risk yalnız kullanıcı açıkça isterse")
     ap.add_argument("--kanitsiz", action="store_true", help="Takım geçmişiyle test edilemeyen bacaklara da izin ver")
+    ap.add_argument("--bacak", type=int, default=None, help="Tam bacak sayısı (ör. 5); nesine_kupon --bacak")
+    ap.add_argument("--en-fazla-bacak", type=int, default=None, help="En fazla N bacak")
     ap.add_argument("ekstra", nargs="*", help="nesine_kupon.py'ye aynen geçen seçenekler ('--' sonrası)")
     args = ap.parse_args()
     try:
@@ -184,6 +188,10 @@ def main() -> None:
     for rnd in range(1, args.tur + 1):
         bad, rows = [], []
         options = [*args.ekstra, "--hedef", f"{args.hedef:g}", "--tarih", args.tarih, "--adet", "1", "--kupasiz", "--no-pull", "--mod", args.mod]
+        if args.bacak is not None:
+            options += ["--bacak", str(args.bacak)]
+        if args.en_fazla_bacak is not None:
+            options += ["--en-fazla-bacak", str(args.en_fazla_bacak)]
         if haric:
             options.extend(["--haric", *haric])
         f = nesine_kupon.main(options, review=review)

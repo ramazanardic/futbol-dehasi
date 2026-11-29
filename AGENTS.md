@@ -2,7 +2,7 @@
 
 > **ÖNCE [KURALLAR.md](KURALLAR.md):** Ramazan'ın kupon kuralları (P ≥ 0,70 · oran 1,20–1,80 · maç başına tek bacak ·
 > 2–5 bacak, en çok 6 · yasak aileler · banko yoksa dürüst ret · 20+ oranlı kupon yok · kendi sonucunu yazma yasak).
-> Bu belgeyle çelişirse KURALLAR.md geçerlidir. Adım adım kupon rehberi: [KUPON_REHBERI.md](KUPON_REHBERI.md). Tek komut: `python scripts/gunluk_kupon.py --tarih <gün>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`.
+> Bu belgeyle çelişirse KURALLAR.md geçerlidir. Adım adım kupon rehberi: [KUPON_REHBERI.md](KUPON_REHBERI.md). Hedef oranlı kupon: `python scripts/kupon_kur.py --hedef 10 --bacak 5` (sert P ≥ 0,60, tercih 0,65; banko 0,70; ulaşılamazsa kurulmaz). Tek komut: `python scripts/gunluk_kupon.py --tarih <gün>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`.
 
 > **TÜM YAPAY ZEKÂLAR AYNI ORTAK SİSTEMDEN, AYNI ŞEKİLDE ÇALIŞIR (kullanıcı kuralı, 23 Kasım 2026):**
 > Bağlanır bağlanmaz [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md)'yi oku ve tahmin, araştırma, kupon, kasa koruma,

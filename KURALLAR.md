@@ -38,6 +38,23 @@
 Varsayılan olarak bacaklar doğrudan Nesine fiyatlıdır. Model türevi bacaklar yalnız `--model-bacak` ile, açık istek
 üzerine eklenir; tek istisna 6b'deki doğrulanmış toplam korner Alt/Üst modelidir. Risk modu (`--mod risk`) yalnız kullanıcı açıkça isterse çalışır; o durumda tutma ihtimali dürüstçe yazılır.
 
+## Hedef oranlı kupon (optimizer; banko değil)
+
+Kullanıcı "10 oran, 5 bacak" / "en fazla 5 bacak" gibi bir **hedef toplam oran + bacak sayısı** istediğinde
+(`scripts/kupon_kur.py --hedef 10 --bacak 5` veya `--en-fazla-bacak 5`; `--mod risk` banko ile ulaşılamayan hedefte):
+
+| # | Kural | Değer | Kodda |
+|---|---|---|---|
+| T1 | Sert bacak tabanı | Kalibre **P ≥ 0,60** (altına inilmez) | `TARGET_ODDS_HARD_MIN_P` |
+| T2 | Tercih eşiği | Önce **P ≥ 0,65** ile kur; olmazsa sert tabana in | `TARGET_ODDS_PREFER_MIN_P` |
+| T3 | Ulaşılamazsa | Kupon **yazılmaz**; daha düşük hedef veya daha geniş zaman penceresi öner | `plan_target_coupon` |
+| T4 | Amaç | Hedefe (toplam oran ≥ hedef) **tam** (veya en fazla N) bacakla ulaşan kombinasyonlar arasında **birleşik tutma olasılığı (Π kalibre P) en yüksek** olan | `best_coupon` (Σ log P) |
+| T5 | Aileler | Her maçta izinli **bütün** fiyatlı aileler yarışır (MS, yarı, Alt/Üst, toplam korner, 2Y KG Yok, …). Varsayılan Alt/Üst yok. Yasak aileler (KURALLAR banko §6) girmez | `keep_all`, `family_diversity` |
+| T6 | Diğer kısıtlar | Maç başına tek bacak, yazı-tura yığılması yok, çelişen bacak yok, zayıf ref işaretli, banko değilse de KURALLAR yasakları geçerli | `would_violate` |
+
+29 Kas sabah: Ev İY 0.5 Alt (~%55) ve Iwaki Ev 1.5 Alt (~%53) yattı — bu yüzden %60 sert taban kondu.
+**Banko kuponun P ≥ 0,70 kuralı değişmez.** Bankoda "0,65'e in" hâlâ kabul edilmez.
+
 ## Çıktı ve sonuç kuralları (her yapay zekâ, Gemini dahil)
 
 1. **Ortak şema:** `mac_tahminleri.csv` ve `kuponlar.csv`, `scripts/ai_tahmin.py` sütunlarıyla yazılır (`MATCH_COLS`,
@@ -68,4 +85,4 @@ testler kırılır:
 - `tests/test_ramazan_kurallari.py`;
 - ilgili sabitler.
 
-"Kuponu her koşulda kur", "kural gevşet", "0,65'e in" gibi değişiklikler **kabul edilmez**.
+"Kuponu her koşulda kur", "kural gevşet", banko için "0,65'e in" gibi değişiklikler **kabul edilmez**. Banko P eşiği 0,70'in altına inmez. Hedef oranlı kuponun ayrı tabanı (P ≥ 0,60, tercih 0,65) 29 Kasım 2026'da Ramazan tarafından onaylanmıştır.
