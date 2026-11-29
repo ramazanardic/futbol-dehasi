@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ai_tahmin import clv_summary
 from quantfoot.data.nesine import fetch_results  # noqa: E402
-from quantfoot.evaluation.settlement import settle_selection  # noqa: E402
+from quantfoot.evaluation.settlement import enrich_results_stats, is_known_selection, settle_selection  # noqa: E402
 
 TAHMIN = ROOT / "tahminler"
 OUT = ROOT / "degerlendirme"
@@ -116,7 +116,7 @@ def row_name(row: dict, market_key: str, sel_key: str, lookup: dict[tuple[str, s
     if labels and ((row.get(market_key) or "").strip(), sel) in labels:
         return labels[((row.get(market_key) or "").strip(), sel)]
     try:
-        return sel if sel and settle_selection(sel, (0, 0), (0, 0)) is not None else None
+        return sel if sel and is_known_selection(sel) else None
     except (ValueError, KeyError, IndexError):
         return None
 
@@ -125,9 +125,24 @@ def _settle(name: str | None, res: dict) -> bool | None:
     if not name or not res.get("completed"):
         return None
     try:
-        return settle_selection(name, tuple(res["ht"]), tuple(res["ft90"]))
+        return settle_selection(name, tuple(res["ht"]), tuple(res["ft90"]), stats=res)
     except (ValueError, KeyError):
         return None
+
+
+def _result_index(date: str, files: dict) -> list[dict]:
+    """(kod, ev, dep, tarih, espn_id?) — korner/kart istatistiği doldurmak için."""
+    out: dict[str, dict] = {}
+    for rows, _legs in files.values():
+        for row in rows:
+            code = str(row.get("nesine_kodu") or "").strip()
+            mac = (row.get("mac") or "").strip()
+            if not code.isdigit() or " - " not in mac or code in out:
+                continue
+            home, away = mac.split(" - ", 1)
+            out[code] = {"code": int(code), "home": home.strip(), "away": away.strip(),
+                         "date": date}
+    return list(out.values())
 
 
 VERDICT_CLASSES = (("✓", "geçmiş destekliyor"), ("~", "geçmiş zayıf destekliyor"), ("⚠", "geçmiş desteklemiyor"),
@@ -211,6 +226,7 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
         results = fetch_results([d0.isoformat(), (d0 + dt.timedelta(days=1)).isoformat()], strict=True)
         if not any(result["completed"] for result in results.values()):
             raise RuntimeError("Nesine sonuçlarında doğrulanmış bitmiş maç yok")
+        enrich_results_stats(results, _result_index(date, files))
     matches: dict[str, dict] = {}
     report = {"date": date, "built": dt.datetime.now(TSI).isoformat(timespec="minutes"), "ais": {}, "matches": matches}
     for ai, (rows, legs) in files.items():

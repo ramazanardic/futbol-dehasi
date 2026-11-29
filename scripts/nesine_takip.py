@@ -26,7 +26,8 @@ from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI, _match  # 
 
 from quantfoot.data.match_research import espn_events  # noqa: E402
 from quantfoot.data.nesine import fetch_results as fetch_nesine_results  # noqa: E402
-from quantfoot.evaluation.settlement import fetch_espn_result, settle_selection  # noqa: E402
+from quantfoot.evaluation.settlement import (  # noqa: E402
+    enrich_results_stats, fetch_espn_result, merge_stats, settle_selection)
 
 RESULTS_FILE = "takip_sonuc.json"
 OUT = DAILY / "takip" / "ozet.md"  # the AI's own folder
@@ -76,17 +77,44 @@ def settle_day(day: str) -> dict:
             results[code] = {"completed": False, "status": r.get("status")}
             continue
         ht, ft = tuple(r["ht"]), tuple(r["ft90"])
+        rec = {"completed": True, "ht": list(ht), "ft90": list(ft)}
+        merge_stats(rec, r)
         won = {}
         for name in store[code]["s"]:
-            neg = name.startswith("DEĞİL(")
-            base = name[6:-1] if neg else name
             try:
-                v = settle_selection(base, ht, ft)
+                v = settle_selection(name, ht, ft, stats=rec)
             except (ValueError, KeyError):
                 v = None
             if v is not None:
-                won[name] = (not v) if neg else v
-        results[code] = {"completed": True, "ht": list(ht), "ft90": list(ft), "won": won}
+                won[name] = v
+        rec["won"] = won
+        results[code] = rec
+    index = []
+    for code, rec in store.items():
+        item = {"code": code, "home": rec.get("home"), "away": rec.get("away"),
+                "date": rec.get("kickoff_iso", day)[:10]}
+        index.append(item)
+    ids = _event_ids(day, store)
+    for item in index:
+        if item["code"] in ids:
+            item["espn_id"] = ids[item["code"]]
+    enrich_results_stats(results, index, fetch_espn=fetch_espn_result)
+    # Re-settle corner/card names that were left out before stats arrived.
+    for code, rec in results.items():
+        if not rec.get("completed") or code not in store:
+            continue
+        won = dict(rec.get("won") or {})
+        ht, ft = tuple(rec["ht"]), tuple(rec["ft90"])
+        for name in store[code]["s"]:
+            if name in won:
+                continue
+            try:
+                v = settle_selection(name, ht, ft, stats=rec)
+            except (ValueError, KeyError):
+                v = None
+            if v is not None:
+                won[name] = v
+        rec["won"] = won
     res_path.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     done = sum(1 for v in results.values() if v.get("completed"))
     print(f"{day}: {len(store)} maç kayıtlı, {done} sonuçlandı")
@@ -99,6 +127,10 @@ def _family(name: str) -> str:
         return "İY/MS"
     if "&" in n:
         return "Kombine (A & B)"
+    if "Korner" in n:
+        return "Korner"
+    if "Kart" in n:
+        return "Kart"
     for prefix, fam in (("MS ", "Maç sonucu"), ("ÇŞ ", "Çifte şans"), ("KG", "Karşılıklı gol"), ("İY KG", "İY karşılıklı gol"),
                         ("2Y KG", "2Y karşılıklı gol"), ("İY ", "İlk yarı"), ("2Y ", "İkinci yarı"), ("Ev ", "Ev sahibi golleri"),
                         ("Dep ", "Deplasman golleri"), ("Hnd", "Handikap"), ("İlk Gol", "İlk gol"), ("Tek", "Tek/Çift"), ("Çift", "Tek/Çift")):
@@ -156,10 +188,10 @@ def _settle_leg(sel: str, res: dict | None) -> bool | None:
     neg = sel.startswith("DEĞİL(")
     base = sel[6:-1] if neg else sel
     try:
-        v = settle_selection(base, tuple(res["ht"]), tuple(res["ft90"]))
+        v = settle_selection(sel, tuple(res["ht"]), tuple(res["ft90"]), stats=res)
     except (KeyError, ValueError):
         return None
-    return None if v is None else (v != neg)
+    return v
 
 
 def _system_prob(code: str, sel: str, kickoff: str) -> float | None:
