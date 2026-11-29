@@ -48,3 +48,6 @@ tahminler/*/*
 # ESPN responses cached by scripts/derin_arastirma.py
 data/cache/
 data/xg/
+
+# ESPN son gün tazeleme önbelleği (arsiv_guncelle --espn-gun)
+data/arsiv/espn_son_gunler.jsonl.gz
