@@ -45,6 +45,34 @@ Not: CC BY-SA kaynaklar (jfjelstul, Wikipedia) yalnız `kaynak` sütunuyla işar
 * Wikipedia matrisi satırları başka kaynaktaki aynı maçla takım adı farkı yüzünden çakışabilir; tarihsiz oldukları için en iyi çaba (sezon+takım+skor) ayıklaması yapılır, kalıntı yinelenme olasıdır.
 * Maç tarihi/saati olmayan eski turnuvalar ve Wikipedia matrisleri `tarih` boş kalır.
 
+## matches.csv ESPN doldurma rutini (29 Kas 2026)
+
+`data/matches.csv` football-data.co.uk gecikince (hafta sonu lag) ESPN skorlarıyla tamamlanır:
+
+```
+python scripts/arsiv_guncelle.py                 # indirilmiş sezon CSV + mevcut ESPN arşivi
+python scripts/arsiv_guncelle.py --espn-gun 14   # son 14 gün site.api.espn.com/soccer/all (günde 1 istek) + doldur
+python scripts/arsiv_guncelle.py --dry-run       # say, matches.csv yazma
+```
+
+Yalnız football-data 38 liginden ESPN slug'ı olanlar doldurulur (`ESPN_FILL`). Takım adı eşleşmezse satır **yazılmaz** (uydurma yok). Oran / İY / şut boş kalır, `Source=espn`. Aynı maç sonra football-data'da çıkarsa ESPN satırı silinip oranlı satır yazılır. ESPN'de olmayan arşiv ligleri (İrlanda, İsviçre, Finlandiya, Polonya, Romanya, İskoçya 3–4. lig) bu ruble doldurulamaz.
+
+Günlük tazeleme önbelleği `data/arsiv/espn_son_gunler.jsonl.gz` git'e girmez.
+
+## Asya alt ligleri (HK / IDN / KOR / TPE / J2) — modele eklenmedi
+
+KURALLAR.md zaten bu ligleri zayıf referans ("zayıf ref, banko değil") sayar. Modele (`data/matches.csv`, 38 lig) **eklenmedi**; walk-forward ölçülmedi çünkü temiz, tarihli, otomatik ve yeniden dağıtılabilir bir kaynak yok:
+
+| Lig | Bakılan kaynak | Neden eklenmedi |
+|---|---|---|
+| J2 (Japonya 2.) | ESPN `espn_ligler.csv` (220 lig) yalnız `jpn.1` (J1, zaten `JAP`) | J2 listede yok; football-data new-leagues yalnız J1 (`JPN`→`JAP`) |
+| K League (KOR) | Wikipedia `wiki/guney_kore` arşivde 629 maç | **Tarihsiz** matris (walk-forward / tarih eşlemesi yapılamaz). ESPN'de `kor.1` yok |
+| Hong Kong (HK) | ESPN `hon.1` Honduras'tır, HK değildir. FootyStats giriş ister. MatchDaySync "11 Ekim yedeği, güncel bağlı değil" | Temiz ücretsiz otomatik kaynak yok |
+| Endonezya (IDN) | ESPN `ind.1` **Hindistan**'dır, Endonezya değil. FootyStats giriş ister | Temiz ücretsiz otomatik kaynak yok |
+| Tayvan (TPE) | ESPN 220 ligde yok; FootyStats giriş ister | Temiz ücretsiz otomatik kaynak yok |
+
+TheSportsDB ve benzeri kısmi CSV'ler doğrulanmamış / eksik kalite; FBref / Sofascore / Transfermarkt zaten yasak. Kaynak tarihli, lisanslı ve tekrar üretilebilir olursa önce walk-forward (log-loss, banko dilimi) ölçülür, sonra karar verilir.
+
 ## Yeniden kurma
 Ham veri repoya girmez. Ham klasör düzeni `scripts/arsiv_kur.py` başlığında. Adımlar:
 ```

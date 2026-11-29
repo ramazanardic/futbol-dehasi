@@ -85,3 +85,90 @@ def test_banko_band_check_runs_on_tiny_archive(tmp_path):
     rep = bb.market_check(arch, since="2026-07-01")
     tot = next(r for r in rep["ms_1_2"] if r["bant"].startswith("≥0.70"))
     assert tot["n"] == 3 and tot["isabet"] == 1.0
+
+
+def test_resolve_espn_team_unique_core_and_no_guess():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("ag_res", Path(__file__).resolve().parents[1] / "scripts" / "arsiv_guncelle.py")
+    ag = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ag)
+    known = {"Doncaster", "Huddersfield", "Chelsea", "Nott'm Forest", "Heidenheim", "Nurnberg", "Inter Miami"}
+    assert ag.resolve_espn_team("Doncaster Rovers", known) == "Doncaster"
+    assert ag.resolve_espn_team("Huddersfield Town", known) == "Huddersfield"
+    assert ag.resolve_espn_team("1. FC Heidenheim 1846", known) == "Heidenheim"
+    assert ag.resolve_espn_team("1. FC Nürnberg", known) == "Nurnberg"
+    assert ag.resolve_espn_team("Inter Miami CF", known) == "Inter Miami"
+    # alias still wins
+    assert ag.resolve_espn_team("Zenit St Petersburg", {"Zenit", "Zenit-2"}, {"Zenit St Petersburg": "Zenit"}) == "Zenit"
+    # ambiguous / unknown: no guess
+    assert ag.resolve_espn_team("Unknown FC", known) is None
+    assert ag.resolve_espn_team("United", {"Man United", "Newcastle United", "Sheffield United"}) is None
+
+
+def test_espn_fill_expanded_leagues_from_recent_cache(tmp_path):
+    import importlib.util
+    import json
+    from pathlib import Path
+    import gzip
+    import pandas as pd
+    spec = importlib.util.spec_from_file_location("ag_fill", Path(__file__).resolve().parents[1] / "scripts" / "arsiv_guncelle.py")
+    ag = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ag)
+    cols = ["Division", "MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "FTResult", "OddHome", "Source"]
+    base = pd.DataFrame([
+        {"Division": "E2", "MatchDate": "2026-11-24", "HomeTeam": "Doncaster", "AwayTeam": "Huddersfield",
+         "FTHome": 1, "FTAway": 0, "FTResult": "H", "OddHome": 1.8, "Source": ""},
+        {"Division": "E2", "MatchDate": "2026-11-20", "HomeTeam": "Barnsley", "AwayTeam": "Reading",
+         "FTHome": 0, "FTAway": 0, "FTResult": "D", "OddHome": 2.0, "Source": ""},
+    ], columns=cols)
+    son = tmp_path / "espn_son.jsonl.gz"
+    with gzip.open(son, "wt", encoding="utf-8") as g:
+        g.write(json.dumps({"d": "2026-11-26", "l": "eng.3", "h": "Doncaster Rovers", "a": "Huddersfield Town",
+                            "hg": 2, "ag": 1, "st": "FT"}) + "\n")
+        g.write(json.dumps({"d": "2026-11-26", "l": "eng.3", "h": "Mystery United", "a": "Ghost FC",
+                            "hg": 1, "ag": 1, "st": "FT"}) + "\n")
+    filled = ag.espn_fill(base, cols, maclar=tmp_path / "yok.csv.gz", son=son)
+    assert len(filled) == 1
+    row = filled.iloc[0]
+    assert (row.Division, row.MatchDate, row.HomeTeam, row.AwayTeam, int(row.FTHome), int(row.FTAway), row.Source) == (
+        "E2", "2026-11-26", "Doncaster", "Huddersfield", 2, 1, "espn")
+    assert pd.isna(row.OddHome)
+
+
+def test_refresh_espn_days_mocked_and_dry_run_does_not_write(tmp_path):
+    import importlib.util
+    import json
+    import gzip
+    from pathlib import Path
+    import pandas as pd
+    spec = importlib.util.spec_from_file_location("ag_dry", Path(__file__).resolve().parents[1] / "scripts" / "arsiv_guncelle.py")
+    ag = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ag)
+    lig = tmp_path / "espn_ligler.csv"
+    lig.write_text("id,slug,ad,kisa,turnuva\n3915,eng.3,League One,EFL,False\n", encoding="utf-8")
+    calls = []
+
+    def fake_fetch(day, session=None):
+        calls.append(str(day))
+        return [{"d": str(day), "l": "3915", "h": "Doncaster Rovers", "a": "Huddersfield Town", "hg": 2, "ag": 0, "st": "FT"}]
+
+    son = tmp_path / "son.jsonl.gz"
+    n = ag.refresh_espn_days(2, out=son, fetch_day=fake_fetch, ligler=lig)
+    assert n == 2 and len(calls) == 2
+    with gzip.open(son, "rt", encoding="utf-8") as g:
+        rows = [json.loads(x) for x in g]
+    assert rows[0]["l"] == "eng.3"  # id mapped to slug
+    # dry-run: expanded fill would add, archive bytes unchanged
+    arch = tmp_path / "matches.csv"
+    cols = ["Division", "MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "FTResult", "OddHome", "Source"]
+    pd.DataFrame([{"Division": "E2", "MatchDate": "2026-11-20", "HomeTeam": "Doncaster", "AwayTeam": "Huddersfield",
+                   "FTHome": 1, "FTAway": 0, "FTResult": "H", "OddHome": 1.8, "Source": ""}], columns=cols).to_csv(
+        arch, index=False, lineterminator="\n")
+    before = arch.read_text(encoding="utf-8")
+    added = ag.update(arch, tmp_path / "latest", maclar=tmp_path / "yok.csv.gz", son=son, dry_run=True)
+    assert added == 2  # two refreshed days, both after 11-20
+    assert arch.read_text(encoding="utf-8") == before
+    added2 = ag.update(arch, tmp_path / "latest", maclar=tmp_path / "yok.csv.gz", son=son, dry_run=False)
+    assert added2 == 2 and arch.read_text(encoding="utf-8").startswith(before)
+    assert "espn" in arch.read_text(encoding="utf-8")

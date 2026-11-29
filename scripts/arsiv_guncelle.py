@@ -14,7 +14,9 @@ Form (Form3/5 Home/Away) yeni satırlar için arşivin kendi tanımıyla dolduru
 topladığı puan (G=3, B=1, M=0; ev/deplasman ayrımı yok) — eski satırlarla %98/%94 birebir uyumlu. Elo sütunları boş
 kalır (maç öncesi Club Elo geçmişi bu kaynakta yok); arşivi kullanan her betik bunları isteğe bağlı sayar.
 
-    python scripts/arsiv_guncelle.py            # after git pull / fetch_global_odds.py --season-history
+    python scripts/arsiv_guncelle.py                      # football-data sezon + ESPN doldurma
+    python scripts/arsiv_guncelle.py --espn-gun 14        # son 14 gün ESPN scoreboard'u tazele, sonra doldur
+    python scripts/arsiv_guncelle.py --dry-run            # say, matches.csv yazma
 """
 
 from __future__ import annotations
@@ -154,19 +156,143 @@ ESPN_ALIAS = {
             "Gazovik Orenburg": "Orenburg", "Krylia Sovetov": "Krylya Sovetov", "Nizhny Novgorod": "Pari NN",
             "Rostov": "FK Rostov", "Zenit St Petersburg": "Zenit"},
 }
-ESPN_FILL = {"P1": "espn/por.1", "RUS": "espn/rus.1"}
+# football-data 38 liginin ESPN karşılığı (espn_ligler.csv + maclar.csv.gz'de olan slug'lar).
+# ESPN'de olmayan arşiv ligleri (IRL, SUI, FIN, POL, ROM, SC2, SC3) doldurulamaz — belge: data/arsiv/BENIOKU.md.
+ESPN_FILL = {
+    "E0": "espn/eng.1", "E1": "espn/eng.2", "E2": "espn/eng.3", "E3": "espn/eng.4", "EC": "espn/eng.5",
+    "SP1": "espn/esp.1", "SP2": "espn/esp.2", "D1": "espn/ger.1", "D2": "espn/ger.2",
+    "I1": "espn/ita.1", "I2": "espn/ita.2", "F1": "espn/fra.1", "F2": "espn/fra.2",
+    "N1": "espn/ned.1", "B1": "espn/bel.1", "P1": "espn/por.1", "T1": "espn/tur.1", "G1": "espn/gre.1",
+    "SC0": "espn/sco.1", "SC1": "espn/sco.2", "AUT": "espn/aut.1", "DEN": "espn/den.1",
+    "NOR": "espn/nor.1", "SWE": "espn/swe.1", "RUS": "espn/rus.1", "ARG": "espn/arg.1",
+    "BRA": "espn/bra.1", "CHN": "espn/chn.1", "MEX": "espn/mex.1", "USA": "espn/usa.1", "JAP": "espn/jpn.1",
+}
+ESPN_RECENT = ROOT / "data" / "arsiv" / "espn_son_gunler.jsonl.gz"  # günlük tazeleme önbelleği (git'te yok)
+ESPN_LIGLER = ROOT / "data" / "arsiv" / "espn_ligler.csv"
 
 
 def _source(df: pd.DataFrame) -> pd.Series:
     return df["Source"].astype("string").fillna("").astype(str) if "Source" in df.columns else pd.Series("", index=df.index)
 
 
-def espn_fill(base: pd.DataFrame, columns: list[str], maclar: Path = ARSIV_MACLAR) -> pd.DataFrame:
+def _norm_team(name: str) -> str:
+    import re
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+_TEAM_AFFIX = (
+    "footballclub", "soccerclub", "deportivo", "sporting", "athletic", "hotspur", "wanderers", "rovers",
+    "united", "town", "city", "albion", "county", "calcio", "club", "afc", "cfc", "sfc", "rfc",
+    "vfl", "vfb", "vfr", "bsc", "tsv", "sv", "fc", "cf", "sc", "fk", "bk", "if", "sk", "ac", "as", "cd", "rc",
+    "ud", "rcd", "the",
+)
+
+
+def _core_team(name: str) -> str:
+    import re
+    n = _norm_team(name)
+    n = re.sub(r"^\d+", "", n)  # "1. FC Heidenheim 1846" -> fcheidenheim1846
+    changed = True
+    while changed and n:
+        changed = False
+        for a in _TEAM_AFFIX:
+            if n.startswith(a) and len(n) - len(a) >= 4:
+                n, changed = n[len(a):], True
+                break
+            if n.endswith(a) and len(n) - len(a) >= 4:
+                n, changed = n[:-len(a)], True
+                break
+    n = re.sub(r"\d+$", "", n)
+    return n
+
+
+def resolve_espn_team(name: str, known: set[str], alias: dict[str, str] | None = None) -> str | None:
+    """ESPN takım adını arşiv adına çevir. Eşleşme yoksa veya birden fazla adaya düşerse None (uydurma yok)."""
+    if not name:
+        return None
+    if alias and name in alias and alias[name] in known:
+        return alias[name]
+    if name in known:
+        return name
+    n = _norm_team(name)
+    hits = [k for k in known if _norm_team(k) == n]
+    if len(hits) == 1:
+        return hits[0]
+    core = _core_team(name)
+    if len(core) >= 5:
+        hits = [k for k in known if _core_team(k) == core]
+        if len(hits) == 1:
+            return hits[0]
+        # "Doncaster Rovers" -> "Doncaster": arşiv adı ESPN adının çekirdeği (eşsiz)
+        hits = [k for k in known if _norm_team(k) == core or _core_team(k) == core]
+        if len(hits) == 1:
+            return hits[0]
+    return None
+
+
+def _espn_rows_from_maclar(maclar: Path, comps: set[str]) -> pd.DataFrame:
+    cols = ["tarih", "yarisma", "ev", "dep", "hg", "ag", "durum"]
+    if not maclar.exists():
+        return pd.DataFrame(columns=cols)
+    a = pd.read_csv(maclar, low_memory=False, usecols=cols)
+    return a[a.yarisma.isin(comps) & a.durum.isin(["FT", "AET", "PEN"])].dropna(subset=["hg", "ag"])
+
+
+def _espn_rows_from_recent(son: Path, comps: set[str]) -> pd.DataFrame:
+    """espn_lig_tara / tazeleme biçimi: {d,l,h,a,hg,ag,st} (l = slug)."""
+    import gzip
+    import json
+    cols = ["tarih", "yarisma", "ev", "dep", "hg", "ag", "durum"]
+    if not son or not Path(son).exists():
+        return pd.DataFrame(columns=cols)
+    rows = []
+    opener = gzip.open if str(son).endswith(".gz") else open
+    with opener(son, "rt", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            slug = str(r.get("l") or r.get("slug") or "")
+            yarisma = slug if slug.startswith("espn/") else (f"espn/{slug}" if slug else "")
+            st = str(r.get("st") or r.get("durum") or "FT")
+            st = "AET" if "AET" in st.upper() or "ET" == st.upper() else "PEN" if "PEN" in st.upper() else "FT"
+            if yarisma not in comps or st not in ("FT", "AET", "PEN"):
+                continue
+            try:
+                rows.append({"tarih": str(r.get("d") or r.get("tarih") or ""), "yarisma": yarisma,
+                             "ev": r.get("h") or r.get("ev"), "dep": r.get("a") or r.get("dep"),
+                             "hg": int(r.get("hg")), "ag": int(r.get("ag")),
+                             "durum": st})
+            except (KeyError, TypeError, ValueError):
+                continue
+    return pd.DataFrame(rows, columns=cols) if rows else pd.DataFrame(columns=cols)
+
+
+def load_espn_results(maclar: Path = ARSIV_MACLAR, son: Path | None = ESPN_RECENT) -> pd.DataFrame:
+    comps = set(ESPN_FILL.values())
+    parts = [_espn_rows_from_maclar(maclar, comps), _espn_rows_from_recent(son, comps)]
+    parts = [p for p in parts if len(p)]
+    if not parts:
+        return _espn_rows_from_maclar(maclar, comps)
+    a = pd.concat(parts, ignore_index=True)
+    a = a.dropna(subset=["tarih", "ev", "dep", "hg", "ag"])
+    return a.drop_duplicates(["yarisma", "tarih", "ev", "dep"], keep="last")
+
+
+def espn_fill(base: pd.DataFrame, columns: list[str], maclar: Path = ARSIV_MACLAR,
+              son: Path | None = ESPN_RECENT) -> pd.DataFrame:
     """football-data'nın son gününden sonraki ESPN skorları (yalnız eşlenen takımlar) arşiv düzeninde."""
-    if "Source" not in columns or not maclar.exists():
+    if "Source" not in columns:
         return pd.DataFrame(columns=columns)
-    a = pd.read_csv(maclar, low_memory=False, usecols=["tarih", "yarisma", "ev", "dep", "hg", "ag", "durum"])
-    a = a[a.yarisma.isin(set(ESPN_FILL.values())) & a.durum.isin(["FT", "AET", "PEN"])].dropna(subset=["hg", "ag"])
+    a = load_espn_results(maclar, son)
+    if a.empty:
+        return pd.DataFrame(columns=columns)
     fd = base[_source(base) == ""]
     out = []
     for div, comp in ESPN_FILL.items():
@@ -179,13 +305,66 @@ def espn_fill(base: pd.DataFrame, columns: list[str], maclar: Path = ARSIV_MACLA
         alias = ESPN_ALIAS.get(div, {})
         x = a[(a.yarisma == comp) & (a.tarih.astype(str) > last)]
         for t, ev, dep, hg, ag in zip(x.tarih, x.ev, x.dep, x.hg, x.ag):
-            h, w = alias.get(ev, ev), alias.get(dep, dep)
-            if h not in known or w not in known:
+            h, w = resolve_espn_team(ev, known, alias), resolve_espn_team(dep, known, alias)
+            if not h or not w:
                 continue  # eşlenemeyen takım: satır yazılmaz (uydurma eşleşme yok)
             hg, ag = int(hg), int(ag)
             out.append({"Division": div, "MatchDate": str(t), "HomeTeam": h, "AwayTeam": w, "FTHome": hg, "FTAway": ag,
                         "FTResult": "H" if hg > ag else "A" if hg < ag else "D", "Source": "espn"})
     return pd.DataFrame(out, columns=columns) if out else pd.DataFrame(columns=columns)
+
+
+def refresh_espn_days(days: int, out: Path = ESPN_RECENT, fetch_day=None, ligler: Path = ESPN_LIGLER) -> int:
+    """Son ``days`` günün ESPN /soccer/all scoreboard'unu indirir (günde 1 istek), ``out`` jsonl.gz yazar."""
+    import datetime as dt
+    import gzip
+    import json
+    import time
+
+    if days <= 0:
+        return 0
+    if fetch_day is None:
+        import importlib.util
+        import requests
+        ev = ROOT / "scripts" / "arsiv_espn_tara.py"
+        spec = importlib.util.spec_from_file_location("arsiv_espn_tara_rutin", ev)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        sess = requests.Session()
+        sess.headers.update({"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)"})
+
+        def fetch_day(day, session=sess):  # noqa: N803
+            return mod.fetch_day(day, session)
+    id_to_slug = {}
+    if Path(ligler).exists():
+        import csv
+        with Path(ligler).open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                if row.get("id") and row.get("slug"):
+                    id_to_slug[str(row["id"])] = row["slug"]
+    today = dt.date.today()
+    rows = []
+    for i in range(days, 0, -1):
+        day = today - dt.timedelta(days=i - 1)
+        payload = fetch_day(day)
+        events = payload if isinstance(payload, list) else []
+        # fetch_day in arsiv_espn_tara returns compact list already
+        for r in events or []:
+            lid = str(r.get("l") or "")
+            slug = lid if lid and not lid.isdigit() else id_to_slug.get(lid, "")
+            if not slug:
+                continue
+            rec = dict(r)
+            rec["l"] = slug
+            rec["d"] = rec.get("d") or str(day)
+            rows.append(rec)
+        time.sleep(0.15)
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out, "wt", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return len(rows)
 
 
 def _near_keys(df: pd.DataFrame) -> pd.Series:
@@ -210,7 +389,7 @@ def _drop_lines(archive: Path, drop: set[int]) -> None:
 
 
 def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: bool = True,
-           maclar: Path = ARSIV_MACLAR) -> int:
+           maclar: Path = ARSIV_MACLAR, son: Path | None = ESPN_RECENT, dry_run: bool = False) -> int:
     base = pd.read_csv(archive, low_memory=False)
     src = _source(base)
     is_espn = src == "espn"
@@ -259,7 +438,7 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
         new.append(_take(convert(fd, list(base.columns))))
     # ESPN: football-data'da olmayan, mevcut ESPN satırı da olmayan maçlar
     kept_base = base.drop(index=list(replaced))
-    es = espn_fill(kept_base, list(base.columns), maclar)
+    es = espn_fill(kept_base, list(base.columns), maclar, son=son)
     if len(es):
         fd_pairs = defaultdict(list)
         for x in [kept_base[_source(kept_base) == ""], *[y for y in new if len(y)]]:
@@ -273,6 +452,8 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
         new.append(es[ok])
     new = [x for x in new if len(x)]
     add = pd.concat(new, ignore_index=True) if new else pd.DataFrame(columns=base.columns)
+    if dry_run:
+        return len(add)
     if replaced:
         _drop_lines(archive, {base.index.get_loc(i) for i in replaced})
     if len(add):  # appended at the end, the existing rows stay byte for byte as they are
@@ -284,11 +465,17 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
     return len(add)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.parse_args()
-    n = update()
-    print(f"arşiv: {n} yeni maç eklendi -> {ARCHIVE}")
+    ap.add_argument("--espn-gun", type=int, default=0, metavar="N",
+                    help="Son N gün ESPN scoreboard'unu tazele (data/arsiv/espn_son_gunler.jsonl.gz), sonra doldur")
+    ap.add_argument("--dry-run", action="store_true", help="Yeni satır sayısını yaz, matches.csv'ye dokunma")
+    args = ap.parse_args(argv)
+    if args.espn_gun:
+        k = refresh_espn_days(args.espn_gun)
+        print(f"ESPN tazeleme: {k} skor satırı -> {ESPN_RECENT}")
+    n = update(dry_run=args.dry_run)
+    print(f"arşiv: {n} yeni maç {'adayı (yazılmadı)' if args.dry_run else 'eklendi'} -> {ARCHIVE}")
 
 
 if __name__ == "__main__":
