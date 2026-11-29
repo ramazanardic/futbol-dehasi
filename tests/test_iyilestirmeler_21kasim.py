@@ -206,7 +206,7 @@ def test_top_five_ranks_distinct_families_and_keeps_full_table():
         for name, p in options
     ]}
     top = ba.top_five(match, {})
-    assert [x["name"] for x in top] == ["3.5 Alt", "MS 1", "İY 1.5 Alt", "KG Var", "2Y KG Yok"]
+    assert [x["name"] for x in top] == ["3.5 Alt", "MS 1", "KG Var", "2Y KG Yok", "Hnd(+1) 1"]  # 29 Kas: 1.5 Alt kaldırıldı
     assert len({x["family"] for x in top}) == 5
     assert sum(len(x["suitable"]) for x in ba.family_table(match)) == len(options)
     assert len(ba.top_five({"selections": match["selections"][:2]}, {})) == 1

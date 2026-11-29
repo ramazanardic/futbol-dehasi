@@ -173,7 +173,7 @@ def test_hard_markets_need_a_real_margin_but_are_not_banned():
     kw = dict(now=now, min_odds=1.2, min_prob=0.55, allow_espn=False, calibration={}, market_calibration=None)
     thin = nk.candidates([_match("2.5 Üst", 1.70, 0.60)], **kw)            # EV +0.02 < +0.03 -> not taken
     fat = nk.candidates([_match("2.5 Üst", 1.75, 0.60)], **kw)             # EV +0.05 -> taken, with wider sigma
-    plain = nk.candidates([_match("2.5 Alt", 1.70, 0.60)], **kw)           # not a hard market: unchanged rule
+    plain = nk.candidates([_match("2.5 Alt", 1.70, 0.66)], **kw)  # pazar politikası: 2.5 Alt hedef P≥0,65           # not a hard market: unchanged rule
     assert thin == [] and len(fat) == 1 and fat[0][0]["hard"] and len(plain) == 1 and not plain[0][0]["hard"]
     assert fat[0][0]["sigma"] > plain[0][0]["sigma"]
 

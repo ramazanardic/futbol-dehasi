@@ -100,7 +100,7 @@ def test_leg_decision_rejects_banned_draw_low_odds_and_low_calibrated_p():
 
 def test_leg_decision_accepts_good_families_at_high_calibrated_p():
     ok_legs = [
-        {"code": 2, "match": "C - D", "name": "İY 1.5 Alt", "odds": 1.40, "p": 0.75},
+        {"code": 2, "match": "C - D", "name": "İY 0.5 Üst", "odds": 1.40, "p": 0.75},
         {"code": 3, "match": "E - F", "name": "MS 1", "odds": 1.28, "p": 0.73},
         {"code": 5, "match": "I - J", "name": "3.5 Alt", "odds": 1.32, "p": 0.75},
     ]
@@ -129,22 +129,22 @@ def test_calibrate_p_uses_name_pattern_instead_of_family_for_25_over():
 def test_filter_and_one_leg_per_match_highest_calibrated_p():
     cands = [
         {"code": 1, "match": "A - B", "name": "MS 1", "odds": 1.30, "p": 0.73},
-        {"code": 1, "match": "A - B", "name": "İY 1.5 Alt", "odds": 1.35, "p": 0.78},
+        {"code": 1, "match": "A - B", "name": "İY 0.5 Üst", "odds": 1.35, "p": 0.78},
         {"code": 2, "match": "C - D", "name": "KG Var", "odds": 1.40, "p": 0.80},
         {"code": 3, "match": "E - F", "name": "3.5 Alt", "odds": 1.33, "p": 0.76},
     ]
     kept = filter_legs(cands)
-    assert {x["name"] for x in kept} == {"MS 1", "İY 1.5 Alt", "3.5 Alt"}
+    assert {x["name"] for x in kept} == {"MS 1", "İY 0.5 Üst", "3.5 Alt"}
     coupon = build_rules_coupon(cands, min_legs=2, prefer_n=2, max_legs=2)
     assert not coupon.short
     assert [L.match_id for L in coupon.legs] == ["1", "3"]
-    assert coupon.legs[0].name == "İY 1.5 Alt"  # aynı maçtan daha yüksek p_cal
+    assert coupon.legs[0].name == "İY 0.5 Üst"  # aynı maçtan daha yüksek p_cal
     assert coupon.total_odds == pytest.approx(1.35 * 1.33)
     assert coupon.p_win == pytest.approx(math.prod(L.p_cal for L in coupon.legs))
 
 
 def test_build_rules_coupon_prefers_five_legs_and_reports_shortfall_honestly():
-    def leg(i, p=0.76, name="İY 1.5 Alt"):
+    def leg(i, p=0.76, name="İY 0.5 Üst"):
         return {"code": i, "match": f"Ev{i} - Dep{i}", "name": name, "odds": 1.30, "p": p}
 
     five = build_rules_coupon([leg(i) for i in range(5)])

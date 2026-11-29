@@ -89,6 +89,16 @@ python scripts/nesine_kupon.py --hedef 10 --bacak 5 --tarih YYYY-AA-GG --mod ris
 - 4 / 5 / 6 bacak karşılaştırması ve her birinin toplam P'si rapora yazılır.
 - Maç başına tek bacak, çelişki yok, yazı-tura yığılması yok, yasak aileler dışarıda — KURALLAR.md olduğu gibi.
 
+### 5b. Kaldırılan pazarlar, pazar politikası ve tekli liste (29 Kas)
+
+- **Çifte şans, 0.5 Alt ve 1.5 Alt** (maç, İY/2Y, Ev/Dep, kombine parça dahil) hiçbir çıktıda yok; doğrulayıcı görürse çıkış 1.
+- Pazar eşikleri ve kapalı ligler `data/calibration/pazar_politikasi.json` dosyasındadır (`scripts/pazar_politikasi_olcum.py`, son 2 sezon ileri-yürüyen). 3.5 Alt banko'da P ≥ 0,75 ve yalnız arşivde ölçülen liglerde; korner Alt çizgileri banko'da yok.
+- Tekli liste (maç başına en yüksek P'li tek seçim):
+
+```bash
+python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5 --tarih YYYY-AA-GG
+```
+
 ### 6. Doğrulama (zorunlu, sert başarısızlık)
 
 Hattın `denetim` ve `dogrula` adımları + `gunluk_kupon.py` son kilidi:

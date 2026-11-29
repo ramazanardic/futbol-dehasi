@@ -100,6 +100,9 @@ def main_pick_floor(m: dict) -> tuple[float | None, str]:
     return min_p, ("" if is_sharp else "orta güven · araştırmalı")
 
 
+from quantfoot.coupons.pazar_politikasi import user_removed_reason  # noqa: E402
+
+
 def best_pick(m: dict) -> tuple[dict | None, str]:
     """Rank eligible selections using the same validated market curves and root-cause diagnostics as the coupon engine."""
     min_p, reason = main_pick_floor(m)
@@ -134,6 +137,7 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
         direct = bool(selection.get("direct"))
         if ("Skor" in name or name.startswith("İki Yarıda") or (not direct and name.startswith(EXCLUDED_MODEL))
                 or name in ("Tek", "Çift", "İY Tek", "İY Çift", "2Y Tek", "2Y Çift", "İY ÇŞ 12")
+                or user_removed_reason(name)  # 29 Kas: çifte şans, 0.5 Alt, 1.5 Alt ana seçimde de yok
                 or selection["odds"] < 1.20 or selection["ev"] > 0.25):
             continue
         p = calibrate_market_probability(name, selection["fair_prob"], m.get("league"), calibration, direct=direct)

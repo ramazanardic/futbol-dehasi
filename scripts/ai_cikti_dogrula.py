@@ -106,6 +106,10 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None) -> list[str]
             issues.append(f"{fam} ailesi yasak: {part}")
         if re.search(r"çifte\s*şans|^çş\b|^ÇŞ\b|handikap|^h\s*\d", part, re.IGNORECASE):
             issues.append(f"çifte şans/handikap yasak: {part}")
+    from quantfoot.coupons.pazar_politikasi import policy_reason
+    pol = policy_reason(raw, p, None, banko=True)  # 29 Kas pazar politikası (banko eşikleri; lig bilinmiyor)
+    if pol:
+        issues.append(pol)
     if odds is None:
         issues.append("oran yok")
     elif not (MIN_ODDS - 1e-9 <= odds <= MAX_ODDS + 1e-9):
@@ -115,6 +119,22 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None) -> list[str]
     elif p < MIN_LEG_P - 1e-9:
         issues.append(f"P %{100 * p:.1f} < %70")
     return list(dict.fromkeys(issues))
+
+
+def removed_pick_errors(rows: list[Mapping[str, str]]) -> list[str]:
+    """29 Kas (Ramazan): çifte şans, 0.5 Alt, 1.5 Alt ana seçim olarak da yazılamaz."""
+    from quantfoot.coupons.pazar_politikasi import user_removed_reason
+    out = []
+    for r in rows:
+        for col in ("secim_adi", "ana_secim"):
+            name = (r.get(col) or "").strip()
+            if col == "ana_secim" and (r.get("ana_secim_pazar") or "").strip():
+                name = name if user_removed_reason(name) else f"{r.get('ana_secim_pazar', '')} {name}"
+            why = user_removed_reason(name) if name else None
+            if why:
+                out.append(f"mac_tahminleri.csv: {r.get('mac', '?')} ana seçim kaldırılan pazar ({why})")
+                break
+    return out
 
 
 def check_schema(fieldnames: Iterable[str] | None, required: list[str], label: str) -> list[str]:
@@ -208,6 +228,7 @@ def validate_dir(day: Path) -> dict:
     if mp.exists():
         f, rows = _read(mp)
         errors += check_schema(f, MATCH_COLS, "mac_tahminleri.csv") + check_result_cells(rows, "mac_tahminleri.csv")
+        errors += removed_pick_errors(rows)
     if kp.exists():
         f, rows = _read(kp)
         errors += check_schema(f, COUPON_COLS, "kuponlar.csv") + check_result_cells(rows, "kuponlar.csv")
