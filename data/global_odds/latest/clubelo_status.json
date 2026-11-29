@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "status": "missing",
+  "path": "data/global_odds/latest/clubelo.csv",
+  "n_clubs": 0,
+  "from": null,
+  "to": null,
+  "age_days": null,
+  "reason": "clubelo.csv yok",
+  "max_age_days": 2,
+  "checked_utc": "2026-11-29T11:02:13+00:00"
+}
