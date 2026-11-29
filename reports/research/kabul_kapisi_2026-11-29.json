@@ -1,0 +1,290 @@
+{
+  "title": "Kabul kapısı — mevcut ölçümler ve 2026 holdout (29 Kas 2026)",
+  "any_promote": false,
+  "decisions": [
+    {
+      "promote": false,
+      "reason": "özet: banko diliminde log-loss kötüleşiyor (+0.011500); terfi yok",
+      "n": 1164,
+      "logloss": null,
+      "brier": null,
+      "banko": {
+        "n": 337,
+        "logloss_diff": 0.011500000000000066,
+        "baseline": {
+          "n": 337,
+          "logloss": 0.5769,
+          "brier": 0.1937,
+          "ort_p": 0.727,
+          "isabet": 0.742
+        },
+        "candidate": {
+          "n": 337,
+          "logloss": 0.5884,
+          "brier": 0.1991,
+          "ort_p": 0.693,
+          "isabet": 0.742
+        }
+      },
+      "source": "gfi_etki_2026-11-28:p_lig",
+      "extra": {
+        "baseline": {
+          "n": 1164,
+          "logloss": 0.6236,
+          "brier": 0.2162,
+          "ort_p": 0.663,
+          "isabet": 0.667
+        },
+        "candidate": {
+          "n": 1164,
+          "logloss": 0.6316,
+          "brier": 0.2201,
+          "ort_p": 0.635,
+          "isabet": 0.667
+        }
+      }
+    },
+    {
+      "promote": false,
+      "reason": "özet: banko diliminde log-loss kötüleşiyor (+0.011600); terfi yok",
+      "n": 1164,
+      "logloss": null,
+      "brier": null,
+      "banko": {
+        "n": 337,
+        "logloss_diff": 0.011600000000000055,
+        "baseline": {
+          "n": 337,
+          "logloss": 0.5769,
+          "brier": 0.1937,
+          "ort_p": 0.727,
+          "isabet": 0.742
+        },
+        "candidate": {
+          "n": 337,
+          "logloss": 0.5885,
+          "brier": 0.1992,
+          "ort_p": 0.693,
+          "isabet": 0.742
+        }
+      },
+      "source": "gfi_etki_2026-11-28:p_form",
+      "extra": {
+        "baseline": {
+          "n": 1164,
+          "logloss": 0.6236,
+          "brier": 0.2162,
+          "ort_p": 0.663,
+          "isabet": 0.667
+        },
+        "candidate": {
+          "n": 1164,
+          "logloss": 0.6314,
+          "brier": 0.2199,
+          "ort_p": 0.636,
+          "isabet": 0.667
+        }
+      }
+    },
+    {
+      "promote": false,
+      "reason": "özet: banko diliminde log-loss kötüleşiyor (+0.002500); terfi yok",
+      "n": 1164,
+      "logloss": null,
+      "brier": null,
+      "banko": {
+        "n": 337,
+        "logloss_diff": 0.0025000000000000577,
+        "baseline": {
+          "n": 337,
+          "logloss": 0.5769,
+          "brier": 0.1937,
+          "ort_p": 0.727,
+          "isabet": 0.742
+        },
+        "candidate": {
+          "n": 337,
+          "logloss": 0.5794,
+          "brier": 0.1949,
+          "ort_p": 0.722,
+          "isabet": 0.742
+        }
+      },
+      "source": "gfi_etki_2026-11-28:p_lig_gol",
+      "extra": {
+        "baseline": {
+          "n": 1164,
+          "logloss": 0.6236,
+          "brier": 0.2162,
+          "ort_p": 0.663,
+          "isabet": 0.667
+        },
+        "candidate": {
+          "n": 1164,
+          "logloss": 0.6219,
+          "brier": 0.2155,
+          "ort_p": 0.659,
+          "isabet": 0.667
+        }
+      }
+    },
+    {
+      "promote": false,
+      "reason": "özet: banko diliminde log-loss kötüleşiyor (+0.003600); terfi yok",
+      "n": 1164,
+      "logloss": null,
+      "brier": null,
+      "banko": {
+        "n": 337,
+        "logloss_diff": 0.0036000000000000476,
+        "baseline": {
+          "n": 337,
+          "logloss": 0.5769,
+          "brier": 0.1937,
+          "ort_p": 0.727,
+          "isabet": 0.742
+        },
+        "candidate": {
+          "n": 337,
+          "logloss": 0.5805,
+          "brier": 0.1954,
+          "ort_p": 0.71,
+          "isabet": 0.742
+        }
+      },
+      "source": "gfi_etki_2026-11-28:p_lig_w08",
+      "extra": {
+        "baseline": {
+          "n": 1164,
+          "logloss": 0.6236,
+          "brier": 0.2162,
+          "ort_p": 0.663,
+          "isabet": 0.667
+        },
+        "candidate": {
+          "n": 1164,
+          "logloss": 0.6259,
+          "brier": 0.2173,
+          "ort_p": 0.649,
+          "isabet": 0.667
+        }
+      }
+    },
+    {
+      "promote": false,
+      "reason": "log-loss GA sıfırı kesiyor veya iyileşmiyor (fark +0.000286, GA [-0.001055, +0.001683])",
+      "n": 9376,
+      "logloss": {
+        "n": 9376,
+        "baseline": 0.5978986159925348,
+        "candidate": 0.5981844187408911,
+        "diff": 0.0002858027483563188,
+        "ci_low": -0.0010549081099981066,
+        "ci_high": 0.0016827833965449477
+      },
+      "brier": {
+        "n": 9376,
+        "baseline": 0.20387076566720566,
+        "candidate": 0.20394088601539093,
+        "diff": 7.0120348185254e-05,
+        "ci_low": -0.00042628386848987654,
+        "ci_high": 0.0006016354639585893
+      },
+      "banko": {
+        "n": 0,
+        "logloss": null,
+        "brier": null,
+        "not": "dilim yetersiz, şart değil"
+      },
+      "source": "holdout_2026:second_half_btts:poisson_split",
+      "extra": {}
+    },
+    {
+      "promote": false,
+      "reason": "log-loss GA sıfırı kesiyor veya iyileşmiyor (fark -0.000214, GA [-0.001297, +0.000986])",
+      "n": 9376,
+      "logloss": {
+        "n": 9376,
+        "baseline": 0.5978986159925348,
+        "candidate": 0.5976843826091573,
+        "diff": -0.00021423338337733734,
+        "ci_low": -0.0012967180584156678,
+        "ci_high": 0.0009860560907346916
+      },
+      "brier": {
+        "n": 9376,
+        "baseline": 0.20387076566720566,
+        "candidate": 0.2037528452469941,
+        "diff": -0.00011792042021157262,
+        "ci_low": -0.0005453200622470697,
+        "ci_high": 0.00031311305943574583
+      },
+      "banko": {
+        "n": 0,
+        "logloss": null,
+        "brier": null,
+        "not": "dilim yetersiz, şart değil"
+      },
+      "source": "holdout_2026:second_half_btts:eb_poisson_blend",
+      "extra": {}
+    },
+    {
+      "promote": false,
+      "reason": "log-loss GA sıfırı kesiyor veya iyileşmiyor (fark -0.000241, GA [-0.001295, +0.000868])",
+      "n": 9376,
+      "logloss": {
+        "n": 9376,
+        "baseline": 0.22955085955745255,
+        "candidate": 0.2293103402615002,
+        "diff": -0.00024051929595230533,
+        "ci_low": -0.0012948426515812207,
+        "ci_high": 0.0008675916921892836
+      },
+      "brier": {
+        "n": 9376,
+        "baseline": 0.05726440359448537,
+        "candidate": 0.05718167679075596,
+        "diff": -8.272680372941239e-05,
+        "ci_low": -0.0002076698197884668,
+        "ci_high": 3.322212693496173e-05
+      },
+      "banko": {
+        "n": 0,
+        "logloss": null,
+        "brier": null,
+        "not": "dilim yetersiz, şart değil"
+      },
+      "source": "holdout_2026:both_halves_btts:poisson_split",
+      "extra": {}
+    },
+    {
+      "promote": false,
+      "reason": "log-loss GA sıfırı kesiyor veya iyileşmiyor (fark -0.000794, GA [-0.001739, +0.000221])",
+      "n": 9376,
+      "logloss": {
+        "n": 9376,
+        "baseline": 0.22955085955745255,
+        "candidate": 0.22875643032445425,
+        "diff": -0.0007944292329982884,
+        "ci_low": -0.0017386017434954722,
+        "ci_high": 0.00022134669798569946
+      },
+      "brier": {
+        "n": 9376,
+        "baseline": 0.05726440359448537,
+        "candidate": 0.057131362408140166,
+        "diff": -0.00013304118634521587,
+        "ci_low": -0.00024238025613895314,
+        "ci_high": -2.7209477637287482e-05
+      },
+      "banko": {
+        "n": 0,
+        "logloss": null,
+        "brier": null,
+        "not": "dilim yetersiz, şart değil"
+      },
+      "source": "holdout_2026:both_halves_btts:eb_poisson_blend",
+      "extra": {}
+    }
+  ]
+}
