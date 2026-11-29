@@ -224,3 +224,36 @@ def test_note_decision_survives_into_coupon_legs():
     c = kupon.best_coupon(pools, 2.0, max_legs=3)
     assert c and {leg["arastirma"]["durum"] for leg in c["legs"]} <= {"uyari", "karar_yok", "not_yok"}
     assert all("arastirma" in leg for leg in c["legs"])
+
+
+def test_empty_shell_is_not_researched_and_counts_as_no_note():
+    shell = AN.empty_note("2026-11-28", 1, "A", "B", "2026-11-28T20:00:00+03:00", "L")
+    assert AN.is_researched(shell) is False
+    assert AN.leg_verdict(shell, "MS 1")["durum"] == "not_yok"
+    shell["dolduran"] = ["auto"]
+    assert AN.is_researched(shell) is False
+    filled = AN.merge_patch(shell, {"bacak_kararlari": [{"secim": "MS 1", "karar": "veto", "gerekce": "kaleci yok"}]},
+                            who="yapay_zeka")
+    assert AN.is_researched(filled) is True
+    assert AN.leg_verdict(filled, "MS 1")["durum"] == "veto"
+    only_writer = AN.merge_patch(AN.empty_note("2026-11-28", 2, "C", "D", None, "L"),
+                                 {"haber_ozeti": "yaralama haberi"}, who="yapay_zeka")
+    assert AN.is_researched(only_writer) is True
+    assert AN.leg_verdict(only_writer, "MS 1")["durum"] == "karar_yok"
+    summ = AN.research_summary({"1": shell, "2": filled, "3": only_writer})
+    assert summ["toplam"] == 3 and summ["arastirilan"] == 2 and summ["bos_kabuk"] == 1
+    md = AN.checklist_markdown("2026-11-28", summ)
+    assert "boş kabuk (araştırılmış sayılmaz): **1**" in md
+    assert "--not-yaz" in md
+
+
+def test_not_uret_empty_pool_is_zero_not_error(tmp_path, capsys):
+    day = "2026-11-28"
+    src = tmp_path / "nesine_global.json"
+    src.write_text('{"date": "%s", "matches": []}' % day, encoding="utf-8")
+    arastirma.cmd_not_uret(Namespace(tarih=day, girdi=str(src), mac=None, bulten=False, lig=None,
+                                     en_fazla=20, not_klasoru=str(tmp_path)))
+    out = capsys.readouterr().out
+    data = json.loads(out)
+    assert data["notlar"] == [] and data["arastirilan"] == 0 and data["bos_kabuk"] == 0
+    assert data["uyari"] == "eşleşen maç yok"

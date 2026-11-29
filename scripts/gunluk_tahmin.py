@@ -11,10 +11,13 @@ Bağlayıcı belge: docs/ORTAK_SISTEM.md. Adımlar (sırayla, mevcut betikler ye
                                                        marjsız adil fiyatlar, piyasa kalibrasyonu
   2. tahmin   scripts/ai_tahmin.py --tarih D           mac_tahminleri.csv (ortak biçim, başlamış maç satırı dondurulur)
   3. derin    scripts/derin_tahmin.py --tarih D        her maç için takım geçmişiyle sınanmış ana tercih
-  4. kupon    scripts/kupon_kur.py --hedef H --mod banko   nesine_kupon.py + coupon_rules (P_düz ≥ %70, aile beyaz
+  4. not      scripts/mac_web_arastirma.py --not-uret  aday maçlara araştırma notu kabuğu; boş kabuk araştırılmış sayılmaz.
+                                                       Kalanlar ``--not-yaz`` ile doldurulur, sonra kupon yeniden.
+  5. kupon    scripts/kupon_kur.py --hedef H --mod banko   nesine_kupon.py + coupon_rules (P_düz ≥ %70, aile beyaz
                                                        listesi, beraberlik/KG/gol yasağı) + bacak bacak derin araştırma;
                                                        kuponlar.csv'yi yazar
-  5. denetim  kuponlar.csv bu dosyadaki ``audit_coupons`` ile ortak kurallara göre denetlenir -> kupon_denetim.md
+  6. denetim  kuponlar.csv bu dosyadaki ``audit_coupons`` ile ortak kurallara göre denetlenir -> kupon_denetim.md
+  7. dogrula  scripts/ai_cikti_dogrula.py              paylaşmadan önce kural kilidi; ihlalde çıkış 1, kupon önerilmez
 
 Çıktılar yalnız tahminler/<QUANTFOOT_AI>/<tarih>/ altına yazılır; başka bir yapay zekânın klasörü okunmaz.
 Bahis OYNANMAZ: kupon yalnız öneridir, kullanıcı onayı olmadan Nesine'de kupon yapılmaz.
@@ -40,13 +43,17 @@ from quantfoot.data.nesine import betting_day
 from quantfoot.paths import VALID_AIS, QuantfootAIError, ai_name  # noqa: E402
 
 TSI = dt.timezone(dt.timedelta(hours=3))
-STEPS = ("bulten", "tahmin", "derin", "kupon", "denetim")
+STEPS = ("bulten", "tahmin", "derin", "not", "kupon", "denetim", "dogrula")
 DEFAULT_TARGET = 2.5  # banko: 5 bacak × ~1,21–1,25 ≈ 2,6–3,0; daha yüksek hedef banko kurallarıyla genelde kurulamaz
 
 
-def step_commands(date: str, targets: list[float], py: str = sys.executable) -> dict[str, list[list[str]]]:
-    """Each step's subprocess command lines (the denetim step runs in-process)."""
+def step_commands(date: str, targets: list[float], py: str = sys.executable,
+                  ai: str | None = None) -> dict[str, list[list[str]]]:
+    """Each step's subprocess command lines (denetim and the note checklist run in-process too)."""
     s = str(ROOT / "scripts")
+    dogrula = [py, f"{s}/ai_cikti_dogrula.py", "--tarih", date]
+    if ai:
+        dogrula += ["--ai", ai]
     return {
         "bulten": [[py, f"{s}/nesine_global.py", "--date", date]],
         "tahmin": [[py, f"{s}/ai_tahmin.py", "--tarih", date]],
@@ -55,8 +62,10 @@ def step_commands(date: str, targets: list[float], py: str = sys.executable) -> 
             [py, f"{s}/simulasyon.py", "--tarih", date],
             [py, f"{s}/ekstrem_gol_analiz.py", "--tarih", date],
         ],
+        "not": [[py, f"{s}/mac_web_arastirma.py", "--tarih", date, "--not-uret", "--en-fazla", "200"]],
         "kupon": [[py, f"{s}/kupon_kur.py", "--hedef", f"{t:g}", "--tarih", date, "--mod", "banko"] for t in targets],
         "denetim": [],
+        "dogrula": [dogrula],
     }
 
 
@@ -323,7 +332,7 @@ def main(argv: list[str] | None = None) -> int:
     dt.date.fromisoformat(args.tarih)
     load_env_keys()
     steps = [s for s in (args.yalniz or STEPS) if s not in args.atla]
-    cmds = step_commands(args.tarih, list(args.hedef))
+    cmds = step_commands(args.tarih, list(args.hedef), ai=ai)
     if "bulten" in steps and "tahmin" in steps[steps.index("bulten") + 1:]:
         cmds["tahmin"][0].append("--hazir-bulten")
     if args.derin_veri:
@@ -350,6 +359,22 @@ def main(argv: list[str] | None = None) -> int:
             if r.returncode != 0:
                 print(f"[{step}] çıkış kodu {r.returncode}", file=sys.stderr)
                 return r.returncode
+        if step == "not" and not args.kuru:
+            try:
+                from quantfoot.data import arastirma_notu as AN
+                notes = AN.load_day(args.tarih, AN.default_root())
+                summ = AN.research_summary(notes)
+                coupon_day.mkdir(parents=True, exist_ok=True)
+                (coupon_day / "arastirma_ozet.md").write_text(
+                    AN.checklist_markdown(args.tarih, summ), encoding="utf-8")
+                print(f"  araştırma notu: {summ['arastirilan']} araştırılmış, "
+                      f"{summ['bos_kabuk']} boş kabuk (araştırılmış sayılmaz), {summ['toplam']} not "
+                      f"→ {coupon_day / 'arastirma_ozet.md'}")
+                if summ["bos_kabuk"]:
+                    print("  boş kabuklar --not-yaz ile doldurulmalı; kupon veto için notu yeniden çalıştırın "
+                          "(--yalniz kupon denetim dogrula).")
+            except Exception as exc:  # noqa: BLE001 — özet bilgi amaçlı, hattı durdurmaz
+                print(f"  araştırma notu özeti yazılamadı: {exc}", file=sys.stderr)
         if step == "denetim" and not args.kuru:
             try:
                 current = None if before is None else {

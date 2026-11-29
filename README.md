@@ -24,8 +24,9 @@ API anahtarları (API-Football, Telegram) yalnızca git'e girmeyen `.env` dosyas
 
 ```bash
 export QUANTFOOT_AI=<klasörün>
-python scripts/gunluk_tahmin.py --tarih YYYY-AA-GG     # bülten → tahmin → derin araştırma → banko kupon → denetim (--kuru: yalnız komutları göster)
-python scripts/ai_cikti_dogrula.py --ai $QUANTFOOT_AI --tarih YYYY-AA-GG   # paylaşmadan önce; çıkış 1 ise önerme
+python scripts/gunluk_tahmin.py --tarih YYYY-AA-GG     # bülten → tahmin → derin → not (--not-uret) → kupon → denetim → dogrula (--kuru: yalnız komutları göster)
+python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-oku --bos   # boş kabuklar; --not-yaz ile doldur (boş not araştırılmış sayılmaz)
+python scripts/ai_cikti_dogrula.py --ai $QUANTFOOT_AI --tarih YYYY-AA-GG   # hattın son adımı da bunu çalıştırır; çıkış 1 ise önerme
 python scripts/gun_degerlendirme.py --tarih YYYY-AA-GG # ertesi gün ortak nesnel karne → degerlendirme/
 python scripts/kasa_koruma.py --tarih YYYY-AA-GG --kasa <TL>   # 3 maçlık düşük marjlı plan
 python scripts/oz_gelistirme.py                        # kendi klasörünün çok-günlük öz-denetimi

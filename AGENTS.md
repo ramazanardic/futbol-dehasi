@@ -9,7 +9,7 @@
 > denetim ile öz-geliştirme işlemlerinin **tamamını** yalnızca oradaki tek ortak hattan yürüt:
 >
 > 1. **Günlük tek ortak üretim hattı:** `QUANTFOOT_AI=<klasörün> python scripts/gunluk_tahmin.py --tarih <YYYY-AA-GG>`
->    (bülten + keskin referans → tahmin → derin araştırma + ekstrem gol taraması → banko kupon + 100 TL tek-bacak sigorta → kural & portföy denetimi).
+>    (bülten + keskin referans → tahmin → derin araştırma + ekstrem gol taraması → araştırma notu (`--not-uret` / `--not-yaz`; boş kabuk araştırılmış sayılmaz) → banko kupon + 100 TL tek-bacak sigorta → kural & portföy denetimi → `ai_cikti_dogrula`).
 > 2. **Kasa koruma 3 maçlık düşük-marjlı değer planı (v4):** `QUANTFOOT_AI=<klasörün> python scripts/kasa_koruma.py --tarih <YYYY-AA-GG> --kasa <TL>`
 >    (`EV ≥ −%10`, `P ≥ %70`, v4 temiz, sıfır ortak maç, kupon başı maks %3 / günlük maks %10 risk; değer yoksa **PAS**).
 > 3. **Kendi çok-günlük kalibrasyon öz-denetimi:** `QUANTFOOT_AI=<klasörün> python scripts/oz_gelistirme.py`

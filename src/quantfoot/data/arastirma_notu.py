@@ -235,6 +235,62 @@ def empty_fields(note: dict[str, Any]) -> list[str]:
     return out
 
 
+AUTO_WRITERS = frozenset({"", "auto", "otomatik"})
+
+
+def is_researched(note: dict[str, Any] | None) -> bool:
+    """Boş kabuk not araştırılmış sayılmaz.
+
+    ``--not-uret`` yalnızca otomatik alanları doldurur. Not, ancak ``bacak_kararlari``
+    doluysa ya da otomatik olmayan bir yazar (``--not-yaz`` / ``dolduran``) işlediyse
+    araştırılmış kabul edilir. Dosyanın varlığı yetmez.
+    """
+    if not note:
+        return False
+    if any(d.get("karar") in DECISIONS for d in (note.get("bacak_kararlari") or [])):
+        return True
+    writers = {str(x).strip() for x in (note.get("dolduran") or []) if str(x).strip()}
+    return bool(writers - AUTO_WRITERS)
+
+
+def research_summary(notes: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Gün notlarını araştırılmış / boş kabuk diye ayırır."""
+    researched: list[dict[str, Any]] = []
+    empty: list[dict[str, Any]] = []
+    for code, n in notes.items():
+        mac = n.get("mac") or {}
+        row = {"kod": str(code), "mac": f"{mac.get('ev') or ''} - {mac.get('dep') or ''}".strip(" -"),
+               "bos_alanlar": empty_fields(n)}
+        (researched if is_researched(n) else empty).append(row)
+    return {"toplam": len(notes), "arastirilan": len(researched), "bos_kabuk": len(empty),
+            "arastirilan_notlar": researched, "bos_notlar": empty}
+
+
+def checklist_markdown(day: str, summary: dict[str, Any]) -> str:
+    """Günlük kontrol listesi: boş kabuklar --not-yaz ister; sayıya girmez."""
+    lines = [f"# Araştırma notu özeti — {day}", "",
+             f"Toplam not: **{summary['toplam']}** · araştırılmış: **{summary['arastirilan']}** · "
+             f"boş kabuk (araştırılmış sayılmaz): **{summary['bos_kabuk']}**", ""]
+    if summary["bos_notlar"]:
+        lines += ["Boş kabuklar ``--not-yaz`` ile doldurulmalı; sonra "
+                  "``python scripts/gunluk_tahmin.py --tarih "
+                  f"{day} --yalniz kupon denetim dogrula`` yeniden çalıştırılsın.", ""]
+        for r in summary["bos_notlar"]:
+            bos = ", ".join(r["bos_alanlar"]) or "-"
+            lines.append(f"- `{r['kod']}` {r['mac']} — boş: {bos}")
+            lines.append(f"  `python scripts/mac_web_arastirma.py --tarih {day} --not-yaz --mac {r['kod']} --json '...'`")
+        lines.append("")
+    if summary["arastirilan_notlar"]:
+        lines.append("Araştırılmış notlar:")
+        for r in summary["arastirilan_notlar"]:
+            lines.append(f"- `{r['kod']}` {r['mac']}")
+        lines.append("")
+    if summary["toplam"] == 0:
+        lines.append("Bu gün için araştırma notu yok (önce `--not-uret`).")
+        lines.append("")
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- birleştirme / saklama
 def _merge(dst: Any, patch: Any) -> Any:
     if isinstance(dst, dict) and isinstance(patch, dict):
@@ -318,7 +374,7 @@ def leg_verdict(note: dict[str, Any] | None, leg_name: str) -> dict[str, Any]:
 
     Öncelik: veto > uyari > onay (kesin ad ya da ``*``). Not yoksa ``not_yok``; not var ama bu bacak için karar yoksa
     ``karar_yok`` (davranış değişmez). Bu fonksiyon olasılığa/orana dokunmaz."""
-    if not note:
+    if not is_researched(note):
         return {"durum": "not_yok", "gerekce": None}
     name = normalize_selection(leg_name)
     hits = [d for d in note.get("bacak_kararlari") or []
