@@ -91,7 +91,8 @@ def test_guide_is_linked_and_covers_daily_flow():
     guide = (root / "KUPON_REHBERI.md").read_text(encoding="utf-8")
     low = guide.lower()
     for needle in ("gunluk_kupon.py", "--not-yaz", "ai_cikti_dogrula", "p ≥ 0,70", "1,20–1,80",
-                   "boş kabuk", "dürüst", "yüksek oran", "60 istek", "kurallar.md"):
+                   "boş kabuk", "dürüst", "yüksek oran", "60 istek", "kurallar.md",
+                   "--bacak", "0,60", "0,65", "pazar çeşitliliği"):
         assert needle in low, needle
     for rel in ("AGENTS.md", "README.md", "GEMINI.md", "CLAUDE.md", ".github/copilot-instructions.md",
                 ".agent/rules/kupon.md"):
