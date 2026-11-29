@@ -39,6 +39,13 @@
 | 15 | Kaldırılan pazarlar (29 Kas, t277u) | **Çifte şans** (ÇŞ 1X/12/X2, İY ÇŞ, `DEĞİL(MS x)`), **0.5 Alt** ve **1.5 Alt** — maç toplamı, İY/2Y, Ev/Dep takım golü ve kombine parça ("MS 1 & 1.5 Alt") dahil — **hiçbir modda yok**: ana seçim, banko, hedef oranlı kupon, risk, tekli liste. `ai_cikti_dogrula` bunları görürse çıkış 1. | `pazar_politikasi.user_removed_reason`, `coupon_rules.hard_banned_reason` |
 | 16 | Pazar politikası (29 Kas) | Son 2 sezon ileri-yürüyen ölçüm (`scripts/pazar_politikasi_olcum.py` → `data/calibration/pazar_politikasi.json`): her seçim için banko ve hedef-oran P eşiği ve kapalı ligler. Politika **yalnız sıkılaştırır**, yasak açamaz; ölçülmeyen seçimde mevcut kural. **3.5 Alt:** banko P ≥ 0,75, hedef P ≥ 0,70, yalnız arşivde ölçülen liglerde banko, P1/SP2/SC0'da kapalı. **Korner Alt (10.5–13.5):** banko'da yok (28–29 Kas canlı 27/57); 12.5/13.5 Alt yalnız hedef kuponda P ≥ 0,80. | `pazar_politikasi.policy_reason`, `nesine_kupon.candidates` |
 
+**Fiyat tazeliği ve canlı oran (29 Kas, araç düzeltmesi — kural gevşetmez):** keskin referans fiyatı **3 saatten** eski
+maç kupona girmez (`settings.MAX_PRICE_AGE_H`). Bu sınır yalnız kullanıcı açıkça isterse `--max-fiyat-yasi SAAT` (en çok 24)
+ile genişler; o zaman çıktının başında "BAYAT REFERANS İZNİ" uyarısı ve her bacağın referans yaşı yazılır. Kupon oranı
+**canlı Nesine oranıdır** (iki bülten okumasının düşüğü); sabah analizindeki oran yalnız iz olarak tutulur. Canlıda
+olmayan seçim (kapanmış pazar, askıdaki sonuç, değişen handikap çizgisi) kupona girmez ve sayısı raporlanır.
+Kodda: `nesine_kupon.candidates(max_price_age_h=)`, `apply_live_odds`, `live_odds_note`, `reference_age_line`.
+
 Varsayılan olarak bacaklar doğrudan Nesine fiyatlıdır. Model türevi bacaklar yalnız `--model-bacak` ile, açık istek
 üzerine eklenir; tek istisna 6b'deki doğrulanmış toplam korner Alt/Üst modelidir. Risk modu (`--mod risk`) yalnız kullanıcı açıkça isterse çalışır; o durumda tutma ihtimali dürüstçe yazılır.
 

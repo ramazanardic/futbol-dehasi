@@ -20,7 +20,22 @@ SABAH_DERS = ("29 Kas sabah dersi: Ev İY 0.5 Alt (~%55) ve Iwaki Ev 1.5 Alt (~%
               "kalibre P < %60 bacak hedef oranlı kupona girmez.")
 
 
-BestFn = Callable[[list[list[dict]], float, int, int], dict | None]
+# Sözleşme (29 Kas düzeltmesi): ``best_fn(pools, target, *, max_legs=..., min_legs=...)`` — yani
+# ``nesine_kupon.best_coupon`` imzası ``(pools, target, max_legs, min_legs=1)`` ile birebir. Eskiden burada
+# konumsal ``(pools, target, min_legs, max_legs)`` çağrılıyordu; ``best_coupon`` doğrudan verilince en çok
+# bacak = min_legs (ör. 2) okunuyor ve 20 hedefi "ULAŞILAMADI" dönüyordu. Artık yalnız anahtar sözcükle çağrılır.
+BestFn = Callable[..., dict | None]
+
+
+def _call_best(best_fn: BestFn, pools: list[list[dict]], target: float, min_legs: int, max_legs: int) -> dict | None:
+    """best_fn'i anahtar sözcükle çağır ve dönen kuponun bacak sayısını [min_legs, max_legs] içinde doğrula."""
+    coupon = best_fn(pools, target, max_legs=max_legs, min_legs=min_legs)
+    if coupon is not None:
+        n = len(coupon.get("legs") or [])
+        if not (min_legs <= n <= max_legs):
+            raise ValueError(f"best_fn {n} bacaklı kupon döndürdü; beklenen {min_legs}–{max_legs} "
+                             "(argüman sırası/sözleşme hatası: best_fn(pools, target, max_legs=, min_legs=))")
+    return coupon
 
 
 def filter_pools(pools: Sequence[Sequence[dict]], min_p: float) -> list[list[dict]]:
@@ -76,7 +91,7 @@ def compare_leg_counts(pools: list[list[dict]], target: float, counts: Sequence[
     for n in counts:
         if n < 1:
             continue
-        c = best_fn(pools, target, n, n)
+        c = _call_best(best_fn, pools, target, n, n)
         if c is None:
             out.append({"bacak": n, "kuruldu": False, "oran": None, "p": None})
         else:
@@ -132,7 +147,7 @@ def plan_target_coupon(
     work = pools
     for fl in floors:
         work = filter_pools(pools, fl)
-        coupon = best_fn(work, target, min_legs, max_legs)
+        coupon = _call_best(best_fn, work, target, min_legs, max_legs)
         if coupon is not None:
             used_floor = fl
             if not banko and fl < prefer_p - 1e-12:

@@ -42,6 +42,12 @@ python scripts/nesine_global.py --date YYYY-AA-GG
 - Keskin referans: Smarkets / Matchbook → Betfair (`BFE*`) / OddsMath. 2026/27 anlığında Pinnacle `PSH`/`PH` **yok**; `PPH` Paddy Power'dır, Pinnacle değildir.
 - Global odds iş akışı her gün **05:00, 08:00, 13:00, 17:00 TSİ** (Europe/Istanbul) ve istek üzerine yenilenir.
 - Referans **3 saatten** eskiyse analiz olur, kupon/bahis **kullanmaz** (`betting_ok` false).
+- **Referans eskiyse önce tazele** (sessizce eski fiyat kullanma):
+  1. `git pull --ff-only origin main` — global-odds iş akışının son çekimini al (05:00/08:00/13:00/17:00 TSİ; ör. 29 Kas'ta 08:17 TSİ verisi vardı ama sabah 05:42 dosyası yeniden üretilmemişti).
+  2. Gerekirse elle hafif çekim: `gh workflow run global-odds.yml -f light=6` (yalnız önümüzdeki 6 saatin maçları, ~birkaç dk), bitince yine `git pull`.
+  3. `python scripts/nesine_global.py --date YYYY-AA-GG` — günün dosyasını yeni referansla yeniden üret.
+- Acil durumda kullanıcı **açıkça** isterse: `kupon_kur.py ... --max-fiyat-yasi 8` (veya `nesine_kupon.py --max-fiyat-yasi 8`, en çok 24). Varsayılan 3 saat değişmez; çıktı "BAYAT REFERANS İZNİ" uyarısı, referans yaşı özeti (en genç/en yaşlı) ve her bacakta "Ref. yaşı" sütunu yazar. Kullanıcıya bunu mutlaka söyle.
+- Kupon oranları **canlı Nesine bülteninden** alınır (iki okumanın düşüğü; canlı oran sabahtan yüksek de olsa düşük de olsa esas). Canlıda olmayan seçimler (kapanmış pazar `MS=0`, oranı 1,00'e çekilmiş/askıdaki sonuç, değişmiş handikap çizgisi, bültenden kalkan maç) kupondan düşer; çıktıda "Canlı Nesine bülteni: … seçim eşleşti … düşürüldü" satırı yazar. Bülten okunamazsa büyük uyarı çıkar.
 - Nesine oranından adil fiyat türetilmez.
 
 ### 2. Tahmin ve derin araştırma (`tahmin`, `derin`)
@@ -87,6 +93,8 @@ python scripts/nesine_kupon.py --hedef 10 --bacak 5 --tarih YYYY-AA-GG --mod ris
 - Banko dışı hedef oranlı kuponda sert taban **P ≥ 0,60**, tercih **P ≥ 0,65**. Önce 0,65 ile kurulur; olmazsa 0,60 denenir. Yine olmazsa kupon **yazılmaz**. Uyarı çıktının **önünde** durur; daha düşük hedef veya daha geniş zaman penceresi önerilir. 29 Kas sabah dersi: Ev İY 0.5 Alt (~%55) ve Iwaki Ev 1.5 Alt (~%53) yattı.
 - Her maçta izinli **bütün** fiyatlı aileler yarışır (MS, takım golü değil yasaklar, yarı, korner, kart, İY/2Y, Alt/Üst, …). Varsayılan Alt/Üst yoktur. Raporda "pazar çeşitliliği" hangi ailelerin değerlendirildiği yazar.
 - 4 / 5 / 6 bacak karşılaştırması ve her birinin toplam P'si rapora yazılır.
+- Kodda eniyileyiciyi elle çağırırken: `plan_target_coupon(pools, hedef, min_bacak, max_bacak, exact=..., banko=..., best_fn=nesine_kupon.best_coupon)`. `best_fn` artık **anahtar sözcükle** (`max_legs=`, `min_legs=`) çağrılır; 29 Kas'ta konumsal sıra karışıp 20x hedef yanlışlıkla "ULAŞILAMADI" dönüyordu. Dönen kuponun bacak sayısı sınır dışındaysa `ValueError`.
+- Not: risk modunun koruyucusu en çok **6 bacak** kabul eder (`kupon_modu` risk `max_legs=6`); 20x gibi hedefler ~1,3'lük bacaklarla 10+ bacak ister ve araçla kurulamaz — bu kural, hata değil. Kullanıcıya dürüst P ile daha düşük hedef öner.
 - Maç başına tek bacak, çelişki yok, yazı-tura yığılması yok, yasak aileler dışarıda — KURALLAR.md olduğu gibi.
 
 ### 5b. Kaldırılan pazarlar, pazar politikası ve tekli liste (29 Kas)

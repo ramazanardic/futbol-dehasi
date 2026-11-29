@@ -108,12 +108,25 @@ def test_apply_live_odds_lowers_and_drops_suspended():
         {"key": "b", "odds": 1.30, "fair_prob": 0.70, "ev": 0.0},
         {"key": "c", "odds": 2.00, "fair_prob": 0.40, "ev": 0.0}]},
         {"code": 8, "selections": [{"key": "x", "odds": 1.5, "fair_prob": 0.6, "ev": 0.0}]}]
-    kupon.apply_live_odds(matches, {7: {"a": 1.65, "b": 1.35}})
+    stats = kupon.apply_live_odds(matches, {7: {"a": 1.65, "b": 1.35}})
     sel = {s["key"]: s for s in matches[0]["selections"]}
     assert sel["a"]["odds"] == 1.65 and abs(sel["a"]["ev"] - (0.58 * 1.65 - 1)) < 1e-12
-    assert sel["b"]["odds"] == 1.30          # a higher live price is not used
+    # 29 Kas: Nesine oynandığı andaki oranla öder; canlı oran yüksekse de canlı oran esas (sabah oranı iz olarak kalır).
+    # Sallanan fiyata karşı koruma read_bulletin_odds'un iki okumanın düşüğünü almasıdır.
+    assert sel["b"]["odds"] == 1.35 and sel["b"]["odds_morning"] == 1.30
+    assert abs(sel["b"]["ev"] - (0.70 * 1.35 - 1)) < 1e-12
     assert "c" not in sel                    # no longer offered
     assert matches[1]["selections"] == []  # unavailable matches cannot supply coupon legs
+    assert stats == {"live_read": True, "kept": 2, "lowered": 1, "raised": 1, "dropped": 2,
+                     "dropped_examples": ["7|c", "8|x"]}
+    assert "2 seçim Nesine'de artık yok" in kupon.live_odds_note(stats)
+
+
+def test_apply_live_odds_without_live_read_keeps_and_warns():
+    matches = [{"code": 7, "selections": [{"key": "a", "odds": 1.71, "fair_prob": 0.58, "ev": 0.0}]}]
+    stats = kupon.apply_live_odds(matches, {})
+    assert matches[0]["selections"][0]["odds"] == 1.71 and stats["live_read"] is False
+    assert "okunamadı" in kupon.live_odds_note(stats)
 
 
 def test_prior_legs_block_same_selection_but_allow_other_selection_on_same_match(tmp_path, monkeypatch):
