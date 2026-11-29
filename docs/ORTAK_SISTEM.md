@@ -17,10 +17,11 @@ dürüst olsun.
 1. `AGENTS.md`'yi ve bu belgeyi oku. Kendi klasörünü bil: `QUANTFOOT_AI` = `claudetahmin` · `geminitahmin` ·
    `antigravitytahmin` · `chatgbttahmin` · `grokbottahmin`. Başka bir yapay zekânın klasörünü açma.
 2. `git pull` → `pip install -e .` (gerekirse) → `pytest -q` yeşil olmalı.
-3. Kullanıcı günlük tahmin/kupon isterse **tek ortak komut**:
+3. Kullanıcı günlük tahmin/kupon isterse **tek ortak komut** ([KUPON_REHBERI.md](../KUPON_REHBERI.md)):
 
    ```bash
-   QUANTFOOT_AI=<klasörün> python scripts/gunluk_tahmin.py --tarih <YYYY-AA-GG>
+   QUANTFOOT_AI=<klasörün> python scripts/gunluk_kupon.py --tarih <YYYY-AA-GG>
+   # aynı hat, sarmalayıcısız: python scripts/gunluk_tahmin.py --tarih <YYYY-AA-GG>
    # Windows: $env:QUANTFOOT_AI="<klasörün>"; .\.venv\Scripts\python.exe scripts\gunluk_tahmin.py --tarih <gün>
    ```
 

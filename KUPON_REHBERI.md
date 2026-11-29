@@ -1,0 +1,144 @@
+# Kupon rehberi — tüm yapay zekâlar için tek yol
+
+Bu belge **araçtan bağımsızdır**: Gemini, Google Antigravity, Claude, ChatGPT, Grok Bot ve başka bir ajan aynı adımları izler. Bağlayıcı kural kaynağı **[KURALLAR.md](KURALLAR.md)**'dir; burası onun uygulama rehberidir. Çelişki olursa KURALLAR.md geçerlidir.
+
+**Tek komut** (oran yenileme, kadro kontrolü, araştırma notu, kupon, kural kilidi):
+
+```bash
+export QUANTFOOT_AI=<klasörün>    # geminitahmin | antigravitytahmin | claudetahmin | chatgbttahmin | grokbottahmin
+python scripts/gunluk_kupon.py --tarih YYYY-AA-GG
+```
+
+| Çıkış | Anlamı | Ne yaparsın |
+|---|---|---|
+| **0** | Temiz kupon *veya* dürüst "kupon yok" (kural gevşetilmedi) | Kullanıcıya aşağıdaki çıktı formatıyla bildir |
+| **1** | Kural ihlali (sert başarısızlık) | **Önerme, oynama, kuralları gevşetme** |
+| **2** | Klasör veya beklenen dosya yok | Hattı eksik adım olmadan yeniden çalıştır |
+
+`--kuru` yalnız komutları yazdırır, çalıştırmaz. Ayrıntılı ortak hat: [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md). Sözleşme: [AGENTS.md](AGENTS.md).
+
+---
+
+## 0. Başlamadan önce (her ajan, her gün)
+
+1. Kendi klasörünü bil. Başka bir yapay zekânın `tahminler/*tahmin/` klasörünü **açma**, arama, silme, üzerine yazma.
+2. Kullanıcı açıkça onaylamadan **bahis oynama**, para yatırma/çekme, kupon bozdurma. Öneri ≠ bahis.
+3. Tahmin ve kupon dosyalarına **kendi sonucunu yazma** (KAZANDI/KAYBETTİ, skor sütunları yok). Bilinmeyen sonuç "belirsiz"dir; uydurma.
+4. API-Football günde en çok **60 istek** (yalnız maç öncesi). Testlerde ağı ve canlı kotayı kullanma.
+5. "Kuponu her koşulda kur", "P'yi 0,65'e indir", "kuralı gevşet" **kabul edilmez**.
+
+---
+
+## 1. Günlük akış (adım adım)
+
+`gunluk_kupon.py` aşağıdaki hattı `scripts/gunluk_tahmin.py` ile çalıştırır, sonda doğrulayıcıyı **tekrar** koşar ve ihlalde çıkış 1 verir.
+
+### 1. Oranları tazele (`bulten`)
+
+```bash
+python scripts/nesine_global.py --date YYYY-AA-GG
+```
+
+- Keskin referans: Smarkets / Matchbook → Betfair (`BFE*`) / OddsMath. 2026/27 anlığında Pinnacle `PSH`/`PH` **yok**; `PPH` Paddy Power'dır, Pinnacle değildir.
+- Global odds iş akışı her gün **05:00, 08:00, 13:00, 17:00 TSİ** (Europe/Istanbul) ve istek üzerine yenilenir.
+- Referans **3 saatten** eskiyse analiz olur, kupon/bahis **kullanmaz** (`betting_ok` false).
+- Nesine oranından adil fiyat türetilmez.
+
+### 2. Tahmin ve derin araştırma (`tahmin`, `derin`)
+
+Ortak şema: `tahminler/<AI>/<gün>/mac_tahminleri.csv`. Başlamış maç satırı dondurulur. Derin adım ana tercihi takım geçmişiyle sınar; ekstrem gol taraması banko kupona **girmez**.
+
+### 3. Oyuncu / kadro kontrolü (otomatik)
+
+Maç öncesi sakatlık (API-Football, günde 1 istek) ve yakındaki adaylarda ilk 11, günlük ≤60 istek bütçesiyle **varsayılan açıktır**. `kadro_karar` bağlı tarafın 1. kalecisi yoksa bacağı **veto** eder, diğer ciddi eksikler **uyarı**dır. **Olasılık, oran ve eşik değişmez.** Veri yoksa bacak elenmez. Kapatmak: `QF_FREE_ABSENCES=0` / `QF_WEB_AF=0`.
+
+### 4. Araştırma notu (`not`)
+
+```bash
+python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-uret
+python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-oku --bos
+# kalanlar (WebSearch ile bulduklarını yaz):
+python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-yaz --mac KOD --json '{...}'
+```
+
+- `--not-uret` yalnız otomatik kabuk üretir. **Boş kabuk araştırılmış sayılmaz** (`bacak_kararlari` yok, yalnız otomatik dolduran).
+- `--not-yaz` veto / uyarı / onay yazar. Not **P'yi yükseltmez**, eşiği gevşetmez; yalnız eleyebilir veya işaretler.
+- Özet: `tahminler/<AI>/<gün>/arastirma_ozet.md`. Notu doldurduktan sonra kuponu yeniden kur:
+  `python scripts/gunluk_kupon.py --tarih YYYY-AA-GG --yalniz kupon denetim dogrula`
+
+### 5. Banko kupon (`kupon`)
+
+```bash
+python scripts/kupon_kur.py --hedef 2.5 --tarih YYYY-AA-GG --mod banko
+```
+
+Varsayılan hedef 2,5. Daha yüksek hedef kurulamıyorsa kuralları gevşetme; "kupon kurulamadı, kural gevşetilmedi" de. Risk modu veya model türevi bacak yalnız kullanıcı açıkça isterse.
+
+### 6. Doğrulama (zorunlu, sert başarısızlık)
+
+Hattın `denetim` ve `dogrula` adımları + `gunluk_kupon.py` son kilidi:
+
+```bash
+python scripts/ai_cikti_dogrula.py --ai $QUANTFOOT_AI --tarih YYYY-AA-GG
+```
+
+Çıkış 1 ise çıktı **önerilmez**. `gunluk_kupon.py` bu kilit başarısız olursa her zaman 1 döner. Kurala uyan kupon yoksa bu bir ihlal değildir (çıkış 0, dürüst ret).
+
+---
+
+## 2. Banko kuralları (KURALLAR.md özeti — gevşetilmez)
+
+Ayrıntı ve yasak aile listesi için her zaman [KURALLAR.md](KURALLAR.md)'ye bak.
+
+1. Düzeltilmiş **P ≥ 0,70** (0,65 kademesi yok).
+2. Nesine oranı **1,20–1,80**.
+3. **Maç başına tek bacak**; bir maç en çok **tek kupona** girer.
+4. **2–5 bacak** (gerekçeliyse en çok 6); tek maçlık banko yok.
+5. Toplam oran **< 20**; 20+ ("loto") kupon yok.
+6. **Yasak:** beraberlik; maç geneli KG/BTTS (Var ve Yok) ve 2Y KG Var, İY KG; ilk gol; takım golü (Ev/Dep gol, Alt-Üst, "iki yarıda gol atar/atamaz"); İY/MS; İY/2Y; skor; çifte şans; handikap; tek/çift. İY korneri ve kart bankoya girmez.
+7. **İzinli istisnalar:** 2Y KG Yok (aynı P ve oran bandı). Takımın yarı kazanma pazarları takım golü sayılmaz. Toplam korner Alt/Üst banko ailesidir (kalibrasyonu geçen çizgi, çizgi modelden en az 1,5 uzak, kuponda en çok 2 korner bacağı). Kombine bacakta her parça ayrı denetlenir.
+8. Kalibrasyon / "rehabilite" yasak bir bacağı **açamaz**.
+9. Uyan kupon yoksa **dürüst ret**; yedek kademe veya son çare kupon yok.
+10. Her kuponda bacaklar, toplam oran ve **toplam tutma olasılığı** (düzeltilmiş P çarpımı) yazılır.
+11. Aynı pazar ve 60 dk kickoff penceresinde iki P < 0,50 bacak yok (yazı-tura yığılması).
+12. Aynı maçtan çelişen bacaklar yok.
+13. Asya ve alt liglerde (HK, IDN, TPE, KOR, J2/J3 …) zayıf referanslı bacak **banko değildir** ("zayıf ref, banko değil").
+
+---
+
+## 3. Yüksek oranlı pazarlar (bankoya girmez)
+
+Kesin skor, İY skoru, İY/MS, 2Y KG Var ve benzeri **yalnız analiz**dir:
+
+```bash
+python scripts/yuksek_oran_pazarlar.py backtest
+python scripts/yuksek_oran_pazarlar.py tahmin --lig E0 --ev A --dep B --oran 1 X 2
+```
+
+Bunları banko kupona **ekleme**. Kullanıcı açıkça sistem / ekstrem gol isterse ortak modüller (`system_builder`, `ekstrem_gol_analiz.py`) kullanılır; yine KURALLAR ve onay şartı durur.
+
+---
+
+## 4. Kullanıcıya çıktı formatı
+
+Paylaşmadan önce doğrulayıcı çıkış 0 olmalı. Her kupon için şunları yaz (uydurma, skor, "kesin biter" yok):
+
+- Maç, seçim, Nesine oranı, düzeltilmiş P, doğrudan/model, referans (ve yaşının 3 saat içinde olup olmadığı)
+- Araştırma notu ve kadro kontrolü (veto zaten elenmiş olmalı; uyarı açık yazılır)
+- **Toplam oran**, **toplam tutma olasılığı**, EV uyarısı, portföy yoğunlaşması
+- "Bu bir öneridir; sen onaylamadan bahis oynanmaz."
+
+Kupon kurulamadıysa: **"Kupon kurulamadı, kural gevşetilmedi."** ve kısa gerekçe (eşik, yasak aile, evrensel bacak yok, fiyat eski, …). Boş kabuk notları "araştırıldı" diye sayma.
+
+Dosyalar (yalnız kendi klasörün): `mac_tahminleri.csv`, `kuponlar.csv`, `kupon_denetim.md`, `arastirma_ozet.md`.
+
+---
+
+## 5. Sık düşülen hatalar
+
+- Çıktıya KAZANDI/skor yazmak veya başka AI klasörünü okumak
+- Boş araştırma kabuğunu "araştırıldı" saymak
+- Eski global orandan kupon kurmak (> 3 saat)
+- Yüksek oranlı / yasak aileyi "bu maç özel" diye bankoya almak
+- Doğrulayıcıyı atlayıp paylaşmak
+- API-Football kotasını testte veya canlı takipte yakmak
