@@ -1,6 +1,6 @@
 # GitHub Copilot çalışma kuralları
 
-[AGENTS.md](../AGENTS.md) ve [ortak sistem](../docs/ORTAK_SISTEM.md) bağlayıcıdır.
+[AGENTS.md](../AGENTS.md), [ortak sistem](../docs/ORTAK_SISTEM.md) ve adım adım [KUPON_REHBERI.md](../KUPON_REHBERI.md) bağlayıcıdır. Tek komut: `python scripts/gunluk_kupon.py --tarih YYYY-AA-GG` (ihlalde çıkış 1).
 
 ## GitHub Copilot / Codex / ChatGPT / Grok Bot için
 

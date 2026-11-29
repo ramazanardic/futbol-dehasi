@@ -2,13 +2,13 @@
 
 > **ÖNCE [KURALLAR.md](KURALLAR.md):** Ramazan'ın kupon kuralları (P ≥ 0,70 · oran 1,20–1,80 · maç başına tek bacak ·
 > 2–5 bacak, en çok 6 · yasak aileler · banko yoksa dürüst ret · 20+ oranlı kupon yok · kendi sonucunu yazma yasak).
-> Bu belgeyle çelişirse KURALLAR.md geçerlidir. Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`.
+> Bu belgeyle çelişirse KURALLAR.md geçerlidir. Adım adım kupon rehberi: [KUPON_REHBERI.md](KUPON_REHBERI.md). Tek komut: `python scripts/gunluk_kupon.py --tarih <gün>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`.
 
 > **TÜM YAPAY ZEKÂLAR AYNI ORTAK SİSTEMDEN, AYNI ŞEKİLDE ÇALIŞIR (kullanıcı kuralı, 23 Kasım 2026):**
 > Bağlanır bağlanmaz [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md)'yi oku ve tahmin, araştırma, kupon, kasa koruma,
 > denetim ile öz-geliştirme işlemlerinin **tamamını** yalnızca oradaki tek ortak hattan yürüt:
 >
-> 1. **Günlük tek ortak üretim hattı:** `QUANTFOOT_AI=<klasörün> python scripts/gunluk_tahmin.py --tarih <YYYY-AA-GG>`
+> 1. **Günlük tek ortak üretim hattı:** `QUANTFOOT_AI=<klasörün> python scripts/gunluk_kupon.py --tarih <YYYY-AA-GG>` (sarmalayıcı: `scripts/gunluk_tahmin.py` + sert kural kilidi; ihlalde çıkış 1). Aynı hat doğrudan: `python scripts/gunluk_tahmin.py --tarih <YYYY-AA-GG>`
 >    (bülten + keskin referans → tahmin → derin araştırma + ekstrem gol taraması → araştırma notu (`--not-uret` / `--not-yaz`; boş kabuk araştırılmış sayılmaz) → banko kupon + 100 TL tek-bacak sigorta → kural & portföy denetimi → `ai_cikti_dogrula`).
 > 2. **Kasa koruma 3 maçlık düşük-marjlı değer planı (v4):** `QUANTFOOT_AI=<klasörün> python scripts/kasa_koruma.py --tarih <YYYY-AA-GG> --kasa <TL>`
 >    (`EV ≥ −%10`, `P ≥ %70`, v4 temiz, sıfır ortak maç, kupon başı maks %3 / günlük maks %10 risk; değer yoksa **PAS**).

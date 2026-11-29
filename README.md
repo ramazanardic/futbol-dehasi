@@ -22,9 +22,12 @@ API anahtarları (API-Football, Telegram) yalnızca git'e girmeyen `.env` dosyas
 
 ## Günlük akış (yalnız kullanıcı isteyince)
 
+Adım adım, araçtan bağımsız rehber: [KUPON_REHBERI.md](KUPON_REHBERI.md). Tek komut (hattı çalıştırır, kural ihlalinde çıkış 1):
+
 ```bash
 export QUANTFOOT_AI=<klasörün>
-python scripts/gunluk_tahmin.py --tarih YYYY-AA-GG     # bülten → tahmin → derin → not (--not-uret) → kupon → denetim → dogrula (--kuru: yalnız komutları göster)
+python scripts/gunluk_kupon.py --tarih YYYY-AA-GG     # bülten → … → dogrula + sert kilit (--kuru: yalnız komutları göster)
+python scripts/gunluk_tahmin.py --tarih YYYY-AA-GG     # aynı hat, sarmalayıcısız
 python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-oku --bos   # boş kabuklar; --not-yaz ile doldur (boş not araştırılmış sayılmaz)
 python scripts/ai_cikti_dogrula.py --ai $QUANTFOOT_AI --tarih YYYY-AA-GG   # hattın son adımı da bunu çalıştırır; çıkış 1 ise önerme
 python scripts/gun_degerlendirme.py --tarih YYYY-AA-GG # ertesi gün ortak nesnel karne → degerlendirme/

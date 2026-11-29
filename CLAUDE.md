@@ -1,7 +1,8 @@
 # Claude çalışma kuralları
 
-**[KURALLAR.md](KURALLAR.md)** (Ramazan'ın kupon kuralları — her şeyden önce gelir), [AGENTS.md](AGENTS.md) ve
-[ortak sistem](docs/ORTAK_SISTEM.md) bağlayıcıdır. Çıktını paylaşmadan önce
+**[KURALLAR.md](KURALLAR.md)** (Ramazan'ın kupon kuralları — her şeyden önce gelir), [AGENTS.md](AGENTS.md),
+[ortak sistem](docs/ORTAK_SISTEM.md) ve adım adım [KUPON_REHBERI.md](KUPON_REHBERI.md) bağlayıcıdır.
+Tek komut: `python scripts/gunluk_kupon.py --tarih <YYYY-AA-GG>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce
 `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <YYYY-AA-GG>` çalıştır; çıkış kodu 1 ise önerme.
 
 ## Claude için
