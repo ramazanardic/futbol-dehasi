@@ -3,6 +3,9 @@
 from quantfoot.coupons.coupon_rules import (
     MIN_CALIBRATED_P,
     BANNED_FAMILIES,
+    MAX_CORNER_LEGS,
+    CORNER_MIN_DISTANCE,
+    WEAK_REF_REASON,
     Calibration,
     RuleCoupon,
     RuleDecision,
@@ -15,6 +18,11 @@ from quantfoot.coupons.coupon_rules import (
     filter_legs,
     is_draw_leg,
     leg_decision,
+    stacked_coinflip_reason,
+    contradiction_reason,
+    corner_distance_reason,
+    weak_ref_banko_reason,
+    portfolio_violations,
 )
 
 __all__ = [
@@ -32,4 +40,12 @@ __all__ = [
     "filter_legs",
     "is_draw_leg",
     "leg_decision",
+    "MAX_CORNER_LEGS",
+    "CORNER_MIN_DISTANCE",
+    "WEAK_REF_REASON",
+    "stacked_coinflip_reason",
+    "contradiction_reason",
+    "corner_distance_reason",
+    "weak_ref_banko_reason",
+    "portfolio_violations",
 ]

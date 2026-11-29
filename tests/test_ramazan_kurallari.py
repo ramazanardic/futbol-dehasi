@@ -235,7 +235,9 @@ def test_unified_engine_removed():
 
 def test_rules_document_exists_and_states_core_rules():
     txt = (ROOT / "KURALLAR.md").read_text(encoding="utf-8").lower()
-    for needle in ("0,70", "1,20", "1,80", "maç başına tek bacak", "2–5", "dürüst", "20", "kendi sonucunu yazma yasak"):
+    for needle in ("0,70", "1,20", "1,80", "maç başına tek bacak", "2–5", "dürüst", "20",
+                   "kendi sonucunu yazma yasak", "zayıf ref, banko değil", "yazı-tura",
+                   "en az 1,5", "en çok 2", "tek kupona"):
         assert needle in txt, needle
     for f in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
         assert "KURALLAR.md" in (ROOT / f).read_text(encoding="utf-8"), f
@@ -245,3 +247,105 @@ def test_2y_kg_yok_still_needs_p070_and_odds_band():
     assert R.leg_decision(_leg(1, name="2Y KG Yok", odds=1.35, p=0.86)).ok
     assert not R.leg_decision(_leg(1, name="2Y KG Yok", odds=1.35, p=0.62)).ok
     assert not R.leg_decision(_leg(1, name="2Y KG Yok", odds=1.95, p=0.86)).ok
+
+
+# ---------------------------------------------------------------- 29 Kas post-mortem / Faz 1
+
+def test_settings_one_banko_coupon_per_match():
+    assert S.BANKO_MAX_COUPONS_PER_MATCH == 1
+
+
+def test_dead_rubber_does_not_fire_on_mid_table_production_strings():
+    from quantfoot.markets.lineup_xg import assess_motivation_risk
+
+    # Como 1907 – Juventus (29 Kas 2026 notu)
+    como = assess_motivation_risk("5./20 (orta sıralar, 26 puan)", "7./20 (orta sıralar, 21 puan)")
+    assert como.dead_rubber is False and como.regime != "dead_rubber"
+    # Fenerbahçe – Erzurumspor FK
+    fb = assess_motivation_risk("6./18 (orta sıralar, 20 puan)", "12./18 (orta sıralar, 14 puan)")
+    assert fb.dead_rubber is False
+    # R. Sociedad – Sevilla
+    soc = assess_motivation_risk("5./20 (orta sıralar, 22 puan)", "9./20 (orta sıralar, 19 puan)")
+    assert soc.dead_rubber is False
+    # gerçek ölü maç dilimi hâlâ çalışır
+    dead = assess_motivation_risk("elendi, hedefsiz", "garantiledi (hedefsiz)")
+    assert dead.dead_rubber is True and dead.regime == "dead_rubber"
+
+
+def test_no_two_coinflip_legs_same_market_and_window():
+    a = _leg(1, "MS 2", 2.10, 0.40, kickoff="2026-11-29T09:00:00+03:00")
+    b = _leg(2, "MS 2", 2.08, 0.40, kickoff="2026-11-29T09:00:00+03:00")
+    c = _leg(3, "MS 2", 2.08, 0.40, kickoff="2026-11-29T17:00:00+03:00")
+    assert R.stacked_coinflip_reason([a, b])
+    assert R.stacked_coinflip_reason([a, c]) is None  # farklı saat
+    # P ≥ 0,50 yığılmaz
+    d = _leg(4, "MS 2", 1.79, 0.50, kickoff="2026-11-29T09:00:00+03:00")
+    assert R.stacked_coinflip_reason([a, d]) is None
+
+
+def test_same_match_contradiction_is_detected():
+    # MS 1 ve ÇŞ X2 aynı maçta birlikte tutamaz
+    a = _leg(1, "MS 1", 1.70, 0.80)
+    b = _leg(1, "ÇŞ X2", 1.50, 0.75)
+    reason = R.contradiction_reason([a, b])
+    assert reason and "çelişen" in reason
+    # aynı maçta uyumlu çift (MS 1 + 3.5 Alt) çelişki değil
+    assert R.contradiction_reason([_leg(2, "MS 1", 1.40, 0.80), _leg(2, "3.5 Alt", 1.30, 0.80)]) is None
+
+
+def test_corner_line_must_be_at_least_1_5_from_expectation(monkeypatch):
+    from quantfoot.markets import korner_banko as K
+    monkeypatch.setattr(K, "load_params", lambda path=None: {"etkin": True, "gecerli": ["Korner 11.5 Alt", "Korner 10.5 Alt"]})
+    monkeypatch.setenv("QF_KORNER_BANKO", "1")
+    far = _leg(1, "Korner 11.5 Alt", 1.21, 0.76, korner_beklenen=9.54)  # mesafe 1.96
+    near = _leg(2, "Korner 10.5 Alt", 1.21, 0.76, korner_beklenen=9.54)  # mesafe 0.96
+    assert R.leg_decision(far).ok
+    assert not R.leg_decision(near).ok
+    assert "1,5" in " ".join(R.leg_decision(near).reasons) or "1.5" in " ".join(R.leg_decision(near).reasons)
+    # beklenti yokken tek bacak kararı geçebilir; banko havuz süzgeci require=True ile eledilir
+    missing = _leg(3, "Korner 11.5 Alt", 1.21, 0.76)
+    assert R.leg_decision(missing).ok
+    assert R.corner_distance_reason("Korner 11.5 Alt", None, require=True)
+
+
+def test_max_two_corner_legs_per_coupon(monkeypatch):
+    from quantfoot.markets import korner_banko as K
+    monkeypatch.setattr(K, "load_params", lambda path=None: {
+        "etkin": True, "gecerli": ["Korner 11.5 Alt", "Korner 8.5 Üst", "Korner 7.5 Üst"],
+    })
+    monkeypatch.setenv("QF_KORNER_BANKO", "1")
+    corners = [
+        _leg(1, "Korner 11.5 Alt", 1.21, 0.80, korner_beklenen=9.5),
+        _leg(2, "Korner 8.5 Üst", 1.22, 0.79, korner_beklenen=10.2),
+        _leg(3, "Korner 7.5 Üst", 1.23, 0.78, korner_beklenen=9.5),
+        _leg(4, "MS 1", 1.30, 0.80),
+        _leg(5, "3.5 Alt", 1.25, 0.80),
+    ]
+    c = R.build_rules_coupon(corners)
+    n_corner = sum(1 for L in c.legs if L.name.startswith("Korner"))
+    assert n_corner <= 2
+    assert len(c.legs) >= 2
+    assert R.corner_count_reason(corners[:3])  # 3 korner ham hali ihlal
+
+
+def test_weak_ref_asian_lower_league_is_not_banko():
+    hk = _leg(1, "MS 2", 1.77, 0.80, league="Hong Kong Premier Lig", reference="Matchbook (borsa)")
+    idn = _leg(2, "MS 2", 1.80, 0.80, league="Endonezya Super Lig", reference="Nesine (yerel)")
+    tw = _leg(3, "MS 1", 2.03, 0.80, league="Tayvan Premier Lig", reference="")
+    j1 = _leg(4, "MS 1", 1.79, 0.80, league="Japonya J1 Ligi", reference="Matchbook (borsa)")
+    e0 = _leg(5, "MS 1", 1.40, 0.80, league="İngiltere Premier Lig", reference="Pinnacle")
+    assert not R.leg_decision(hk).ok
+    assert R.WEAK_REF_REASON in R.leg_decision(hk).reasons
+    assert not R.leg_decision(idn).ok
+    assert not R.leg_decision(tw).ok
+    # J1 ve büyük ligler ince lig listesinde değil
+    assert R.weak_ref_banko_reason("Japonya J1 Ligi", "Matchbook (borsa)") is None
+    assert R.leg_decision(j1).ok
+    assert R.leg_decision(e0).ok
+
+
+def test_match_cannot_appear_in_two_banko_coupons():
+    c1 = [_leg(10, "MS 1", 1.30, 0.80), _leg(11, "3.5 Alt", 1.25, 0.80)]
+    c2 = [_leg(10, "İY 1.5 Alt", 1.28, 0.80), _leg(12, "2.5 Alt", 1.30, 0.80)]
+    assert R.match_in_multiple_coupons_reason([c1, c2])
+    assert R.match_in_multiple_coupons_reason([c1, [_leg(12, "2.5 Alt", 1.30, 0.80)]]) is None

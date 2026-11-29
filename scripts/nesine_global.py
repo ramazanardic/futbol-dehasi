@@ -530,9 +530,8 @@ def shrink_local_probability(prob: float, weight: float = 0.78) -> float:
     return float(max(0.01, min(0.99, 0.5 + weight * (float(prob) - 0.5))))
 
 
-def _korner_model_probability(event, name: str) -> float | None:
-    """Total-corner Alt/Üst probability from the walk-forward corner model; None when the selection is not a validated
-    banko corner line, the teams are not in the corner archive (same league), or the flag/calibration is off."""
+def _korner_model_quote(event, name: str) -> tuple[float, float] | None:
+    """(P, toplam korner beklentisi) or None when the line is not a validated banko corner / teams don't resolve."""
     from quantfoot.markets import korner_banko
 
     if not korner_banko.banko_name_allowed(name):
@@ -540,7 +539,18 @@ def _korner_model_probability(event, name: str) -> float | None:
     model = korner_banko.default_model()
     if model is None:
         return None
-    return model.probability(getattr(event, "home", ""), getattr(event, "away", ""), name)
+    home, away = getattr(event, "home", ""), getattr(event, "away", "")
+    p = model.probability(home, away, name)
+    et = model.expected_total(home, away)
+    if p is None or et is None:
+        return None
+    return float(p), float(et[1])
+
+
+def _korner_model_probability(event, name: str) -> float | None:
+    """Total-corner Alt/Üst probability from the walk-forward corner model; None when unpriced."""
+    q = _korner_model_quote(event, name)
+    return None if q is None else q[0]
 
 
 def price_event(
@@ -650,9 +660,10 @@ def price_event(
         if "Korner" in s.name and s.name not in quoted:
             # Corners are never extrapolated from the goal grid. Total-corner Alt/Üst may be priced by the validated
             # walk-forward corner model (markets/korner_banko.py, banko family); anything else stays unpriced.
-            p = None if s.negate else _korner_model_probability(event, s.name)
-            if p is None:
+            quote = None if s.negate else _korner_model_quote(event, s.name)
+            if quote is None:
                 continue
+            p, corner_expected = quote
             corner_model = True
         elif s.name in quoted:
             p = quoted[s.name]
@@ -682,7 +693,7 @@ def price_event(
         rows.append({"key": selection_key(s), "market": market, "selection": label, "name": s.name if not s.negate else f"DEĞİL({s.name})",
                      "odds": s.odds, "fair_prob": round(p, 5), "fair_odds": round(1 / p, 3) if p > 1e-9 else None,
                      "ev": round(p * s.odds - 1.0, 4), "mbs": s.mbs, "direct": direct,
-                     **({"korner_modeli": True} if corner_model else {})})
+                     **({"korner_modeli": True, "korner_beklenen": round(corner_expected, 3)} if corner_model else {})})
     rows.sort(key=lambda r: r["ev"], reverse=True)
     nesine_ms = [event.odds_of(f"MS {c}") for c in "102"]
     margin = sum(1 / o for o in nesine_ms) - 1 if all(nesine_ms) else None

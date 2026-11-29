@@ -339,7 +339,10 @@ def build_referee_profiles(
 
 
 _HIGH_STAKES_TOKENS = ("şampiyon", "title", "küme", "relegation", "avrupa", "europe", "play-off", "playoff", "final")
-_LOW_STAKES_TOKENS = ("hedefsiz", "dead rubber", "orta sıra", "mid-table", "garantiledi", "secured", "elendi", "eliminated")
+# "orta sıra" / "mid-table" buraya GİRMEZ: production metni "orta sıralar" (match_research.motivation)
+# bunları alt dizgi olarak yakalıyor ve sezon ortası orta sıra–orta sıra maçlarını yanlışlıkla dead rubber
+# yapıyordu (Como–Juventus, Fenerbahçe–Erzurumspor, Sociedad–Sevilla, 29 Kas 2026 denetimi).
+_LOW_STAKES_TOKENS = ("hedefsiz", "dead rubber", "garantiledi", "secured", "elendi", "eliminated")
 
 
 def assess_motivation_risk(

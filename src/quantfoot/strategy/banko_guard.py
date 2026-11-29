@@ -1,13 +1,14 @@
 """Banko/garanti kupon koruması — 21 Kasım 2026 denetiminden çıkan kurallar.
 
-Kullanıcı kuralı (t57u): varsayılan banko kupon; her bacak yüksek olasılıklı (P ≥ %65, oran ≈1.20–1.80),
-tek bir yüksek oranlı riskli bacakla toplam şişirilmez. Denetimde görülen hatalar ve karşılık gelen kural:
+Kullanıcı kuralı (t57u, 28 Kas onarımı): varsayılan banko kupon; her bacak düzeltilmiş P ≥ %70
+(bu guard ön süzgeç olarak BANKO_MIN_PROB = %65 kullanır; kupon süzgeci coupon_rules ile %70),
+oran 1.20–1.80, tek bir yüksek oranlı riskli bacakla toplam şişirilmez. Denetimde görülen hatalar:
 
 * Kupon 1–6 (≈20–26 oran) 2.3–4.1 oranlı beraberlik/İY bacaklarıyla kuruldu, P(kupon) %2.5–3.5 → ``LOTTERY_P_WIN``.
 * Pécs "Dep 0,5 Alt" Nesine bülteninde yoktu, kupon kurulamadı → ``offered`` zorunlu.
 * 1.20–1.21'lik bacaklar oynarken 1.17/1.19'a düştü → seçim anında ``BANKO_SELECT_MIN_ODDS`` tamponu.
 * Canlı bacaklar doğrulanmamış canlı modelin P'siyle seçildi (piyasadan +14 puan) → canlıda piyasa P'si zorunlu.
-* Aynı maç birden çok kuponda (Linfield, Catanzaro, Elche B, Coleraine) → ``BANKO_MAX_COUPONS_PER_MATCH``.
+* Aynı maç birden çok kuponda (Linfield, Catanzaro, Elche B, Coleraine) → ``BANKO_MAX_COUPONS_PER_MATCH`` (banko'da 1; bir maç tek kupona girer).
 
 Akşam denetimi (21 Kas, ~320 bitmiş maç, tek gün — küçük örnek; ``reports/research/kalibrasyon_dersleri_21kasim.md``):
 

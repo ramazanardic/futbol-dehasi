@@ -29,6 +29,11 @@
 | 7 | Rehabilitasyon | Kalibrasyon ya da "rehabilite" işareti yasak bir bacağı **açamaz** | `leg_decision` |
 | 8 | Dürüst ret | Kurallara uyan banko kupon yoksa sonuç **boş** ve açık mesaj verilir: "kupon kurulamadı, kural gevşetilmedi". Yedek kademe, model türevi zorlaması ya da kuralsız "son çare" kupon **yok**. | `nesine_kupon.HONEST_NO_COUPON`, `kupon_kur.py` |
 | 9 | Şeffaflık | Her kuponda bacaklar, toplam oran ve **toplam tutma olasılığı** (düzeltilmiş P'lerin çarpımı) yazılır | `honest_line`, `audit_markdown` |
+| 10 | Yazı-tura yığılması (29 Kas post-mortem) | Aynı pazar ve aynı kickoff penceresinde (60 dk) **iki P < 0,50 bacak yok** | `coupon_rules.stacked_coinflip_reason` |
+| 11 | Aynı maç çelişkisi | Aynı maçtan birlikte tutması imkânsız bacaklar (ör. MS 1 ile ÇŞ X2) **yok** | `coupon_rules.contradiction_reason`, `drop_conflicts` |
+| 12 | Korner mesafesi ve adet | Toplam korner çizgisi model beklentisinden **en az 1,5** uzak; bir kuponda **en çok 2** korner bacağı | `coupon_rules.corner_distance_reason`, `MAX_CORNER_LEGS` |
+| 13 | Maç × kupon | Banko'da **bir maç en çok tek kupona** girer (`BANKO_MAX_COUPONS_PER_MATCH = 1`) | `settings.BANKO_MAX_COUPONS_PER_MATCH`, `nesine_kupon --mac-limit` |
+| 14 | Zayıf referans | Asya ve alt liglerde (HK, Endonezya, Tayvan, Kore, J2/J3 vb.) zayıf/ince referanslı bacak **banko değildir**; işaret: "zayıf ref, banko değil" | `coupon_rules.weak_ref_banko_reason` |
 
 Varsayılan olarak bacaklar doğrudan Nesine fiyatlıdır. Model türevi bacaklar yalnız `--model-bacak` ile, açık istek
 üzerine eklenir; tek istisna 6b'deki doğrulanmış toplam korner Alt/Üst modelidir. Risk modu (`--mod risk`) yalnız kullanıcı açıkça isterse çalışır; o durumda tutma ihtimali dürüstçe yazılır.

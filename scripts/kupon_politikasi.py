@@ -92,7 +92,7 @@ def risk_lines(coupons, stakes, kasa: float) -> list[str]:
 
 
 def mode_guard(coupons, mode: str) -> None:
-    """Kupon modu kurallarını (banko: P ≥ %65, oran 1.20–1.80, 5–6 maç; risk: oran ≤ 2.10) politika nedenlerine
+    """Kupon modu kurallarını (banko: düzeltilmiş P ≥ %70, oran 1.20–1.80, 2–5 maç; risk: oran ≤ 2.10) politika nedenlerine
     ekle: kuralı çiğneyen kupon "OYNAMA" kararı alır (pay 0 TL)."""
     from quantfoot.strategy import kupon_modu as KM
     from quantfoot.paths import ai_area

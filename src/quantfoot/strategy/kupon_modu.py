@@ -1,7 +1,8 @@
 """Kupon modları — her kupon kurma yolunun ortak kapısı (21 Kasım 2026 denetimi, kullanıcı kuralı t69u/t70u/t73u).
 
-* ``banko`` (VARSAYILAN): her bacak kalibre P ≥ %65, Nesine oranı 1.20–1.80 (kurarken ≥ 1.25 tercih, 1.22 altı uyarı),
-  keskin referans zorunlu, kupon 2–5 maç (gerekçeliyse 6), toplam oran < 20, P(kupon) < %5 ise ret; kurulamazsa dürüst ret.
+* ``banko`` (VARSAYILAN): her bacak düzeltilmiş P ≥ %70 (ön süzgeç BANKO_MIN_PROB = %65), Nesine oranı 1.20–1.80
+  (kurarken ≥ 1.25 tercih, 1.22 altı uyarı), keskin referans zorunlu, kupon 2–5 maç (gerekçeliyse 6), toplam oran < 20,
+  P(kupon) < %5 ise ret; kurulamazsa dürüst ret.
 * ``yuksek_oran``: İY/MS, İY/2Y sonucu, iki yarıda KG, skor (t100u). Keskin fiyat varsa model uyumu (≤ %15), EV
   ikisinin küçüğüyle ≥ %6; keskin yoksa yalnız arşivde sınanmış pazar ve P × 0.90. En çok 2 maç.
 * ``risk``: YALNIZ kullanıcı banko ile ulaşılamayan bir hedefi açıkça isterse (ör. "300 TL'den en az 2.000 TL").
@@ -9,8 +10,8 @@
 
 Ek kontroller (her iki modda):
 * seçim Nesine bülteninde birebir açık olmalı (``offered``) — Pécs "Dep 0,5 Alt" bültende yoktu;
-* aynı maç en çok ``BANKO_MAX_COUPONS_PER_MATCH`` açık kuponda — oynanan kuponlar ``oynanan_kuponlar.json``
-  kaydından okunur (``scripts/sonuc_defteri.py kaydet``).
+* banko'da aynı maç en çok ``BANKO_MAX_COUPONS_PER_MATCH`` (1) açık kupona girer — oynanan kuponlar
+  ``oynanan_kuponlar.json`` kaydından okunur (``scripts/sonuc_defteri.py kaydet``). Risk modu varsayılanı 2'dir.
 """
 
 from __future__ import annotations

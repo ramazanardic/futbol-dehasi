@@ -51,7 +51,8 @@ from quantfoot.evaluation.settlement import settle_selection  # noqa: E402
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration  # noqa: E402
 from quantfoot.markets.market_diagnosis import diagnose_selection  # noqa: E402
 from quantfoot.markets.families import family_rule, leg_min_ev  # noqa: E402
-from quantfoot.settings import HARD_MARKET_MIN_EV, HARD_MARKET_SIGMA_ADD  # noqa: E402
+from quantfoot.settings import BANKO_MAX_COUPONS_PER_MATCH, HARD_MARKET_MIN_EV, HARD_MARKET_SIGMA_ADD  # noqa: E402
+from quantfoot.coupons.coupon_rules import MIN_CALIBRATED_P, would_violate  # noqa: E402
 from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 from quantfoot.strategy.coupon_builder import (  # noqa: E402
     _conflicting_selections,
@@ -382,6 +383,7 @@ def candidates(
                 "market": s["market"], "selection": s["selection"], "odds": s["odds"], "p": p_cal, "p_raw": s["fair_prob"],
                 "ev": s["ev"], "mbs": int(s["mbs"] or 1), "reference": ref_lbl,
                 "direct": bool(s.get("direct")), "korner_modeli": bool(s.get("korner_modeli")),
+                "korner_beklenen": s.get("korner_beklenen"),
                 "context": context, "key": s.get("key"),
                 "name": s.get("name", ""), "researched": researched, "tier": "keskin" if is_sharp else "orta",
                 "ev_cal": round(p_cal * s["odds"] - 1.0, 4), "hard": hard,
@@ -452,6 +454,8 @@ def best_coupon(pools: list[list[dict]], target: float, max_legs: int, min_legs:
             if n >= max_legs:
                 continue
             for leg in pool:
+                if would_violate(legs, leg):
+                    continue
                 nlo = lo + math.log(leg["odds"])
                 key = (n + 1, max(mbs, leg["mbs"]), _bucket(nlo))
                 val = lp + math.log(leg.get("p_low", leg["p"]))
@@ -536,6 +540,8 @@ def safest_first_coupon(pools: list[list[dict]], target: float, max_legs: int, p
     for leg in best:
         if len(legs) >= max_legs:
             break
+        if would_violate(legs, leg):
+            continue
         legs.append(leg)
         if math.prod(x["odds"] for x in legs) >= target and len(legs) >= max(x["mbs"] for x in legs):
             return {**_summary(legs), "reached": True}
@@ -639,13 +645,19 @@ def apply_coupon_rules_to_pools(
     """
     if mode != "banko":
         return pools
-    from quantfoot.coupons.coupon_rules import MIN_CALIBRATED_P, leg_decision
+    from quantfoot.coupons.coupon_rules import (
+        MIN_CALIBRATED_P, corner_distance_reason, is_corner_name, leg_decision,
+    )
     eff_min_p = MIN_CALIBRATED_P if min_p is None else min_p
     out: list[list[dict]] = []
     for pool in pools:
         kept = []
         for leg in pool:
             decision = leg_decision(leg, min_p=eff_min_p, min_odds=MIN_LEG_ODDS)
+            if decision.ok and is_corner_name(decision.name):
+                dist = corner_distance_reason(decision.name, leg.get("korner_beklenen"), require=True)
+                if dist:
+                    continue
             if decision.ok:
                 p = decision.p_cal
                 ev_cal = round(p * leg["odds"] - 1, 4)
@@ -970,7 +982,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     if args.ayri_mac:
         args.mac_limit = 1  # old behaviour: every match in one coupon only
     elif args.mac_limit is None:
-        args.mac_limit = 1 if pol.name == "banko" else 2  # banko: 1 maç = en çok 1 kupon (çapraz çöküş koruması)
+        args.mac_limit = BANKO_MAX_COUPONS_PER_MATCH if pol.name == "banko" else 2  # banko: bir maç = 1 kupon
     banko_min_ev = BANKO_DEFAULT_MIN_EV if (pol.name == "banko" and args.min_ev is None) else args.min_ev
     args.min_oran = max(MIN_LEG_ODDS, args.min_oran if args.min_oran is not None else pol.prefer_min_odds)
     if args.min_mac is None:
@@ -980,7 +992,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     if pol.sharp_only:
         args.yalniz_keskin = True
     if args.mod == "banko" and not KM.target_reachable(args.hedef, "banko"):
-        print(f"⚠ {args.hedef:g} oran banko kurallarıyla (bacak P ≥ %{pol.min_prob * 100:.0f}, en çok {pol.max_legs} maç) "
+        print(f"⚠ {args.hedef:g} oran banko kurallarıyla (bacak P ≥ %{MIN_CALIBRATED_P * 100:.0f}, en çok {pol.max_legs} maç) "
               "ulaşılamaz; kullanıcı açıkça isterse --mod risk ile kurulur (tutma ihtimali dürüstçe yazılır).")
     if args.mod == "banko":
         # Ramazan'ın kuralı (kural onarımı 28 Kas): banko modda 6 bacak üstü ve 20+ oranlı kupon YOK.
@@ -1001,7 +1013,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     )
     kickoff = {int(m["code"]): dt.datetime.fromisoformat(m["kickoff_iso"]) for m in matches}
     # Araştırma notları (tahminler/grokbottahmin/arastirma/<gün>/): yalnız veto (elenir) ve uyarı (işaret); P'ye dokunmaz.
-    notes = AN.load_day(args.tarih)
+    notes = AN.load_day(args.tarih, root=AI_AREA / "arastirma")
     now = dt.datetime.now(TSI)
     min_prob = args.min_olasilik if args.min_olasilik is not None else pol.min_prob
     live_cal = load_live_calibration()
@@ -1054,8 +1066,10 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         earlier = all_coupon_legs_today(args.tarih) if args.hic_kullanilmamis else [] if (args.yeni_set or args.tekrar_serbest) else prior_coupon_legs(
             args.tarih, args.hedef, args.aile)
         if earlier and attempt == 0:
+            mac_msg = ("banko'da bir maç en çok 1 kupona girer" if pol.name == "banko"
+                       else f"bir maç setin en çok {args.mac_limit} kuponunda, farklı tercihle yer alabilir")
             print(f"Setin diğer kuponlarında {len(earlier)} tercih ({len({x['code'] for x in earlier})} maç) var: aynı tercih "
-                  f"tekrar edilmez; bir maç setin en çok {args.mac_limit} kuponunda, farklı tercihle yer alabilir.")
+                  f"tekrar edilmez; {mac_msg}.")
         coupons, used = [], set()
         for _ in range(args.adet):
             chosen = earlier + [leg for c in coupons for leg in c["legs"]]
