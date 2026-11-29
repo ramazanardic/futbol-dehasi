@@ -40,6 +40,7 @@ from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, sel
 from kupon_dosyalari import coupon_group as coupon_group, latest_coupons  # noqa: E402
 
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
+from quantfoot.data.kadro_kontrol import kadro_karar  # noqa: E402
 from quantfoot.data.nesine import fetch_bulletin, parse_bulletin  # noqa: E402
 from quantfoot.evaluation.auto_learn import calibrated_probability, calibration_sigma_adjustment, load_live_calibration  # noqa: E402
 from quantfoot.settings import HIGH_TARGET as SETTINGS_HIGH_TARGET  # noqa: E402
@@ -181,12 +182,21 @@ def research_note_text(leg: dict) -> str:
     v = leg.get("arastirma") or {"durum": "not_yok"}
     d = v.get("durum")
     if d == "uyari":
-        return f" · ⚠ ARAŞTIRMA NOTU UYARI: {v.get('gerekce')}"
-    if d == "onay":
-        return f" · araştırma notu: onay ({v.get('gerekce') or 'gerekçe yok'}; eşikleri gevşetmez)"
-    if d == "karar_yok":
-        return " · araştırma notu var, bu bacak için karar yok"
-    return " · araştırma notu yok"
+        text = f" · ⚠ ARAŞTIRMA NOTU UYARI: {v.get('gerekce')}"
+    elif d == "onay":
+        text = f" · araştırma notu: onay ({v.get('gerekce') or 'gerekçe yok'}; eşikleri gevşetmez)"
+    elif d == "karar_yok":
+        text = " · araştırma notu var, bu bacak için karar yok"
+    else:
+        text = " · araştırma notu yok"
+    k = leg.get("kadro") or {}
+    if k.get("karar") == "uyari":
+        text += f" · ⚠ KADRO UYARI: {k.get('gerekce')}"
+    elif k.get("karar") == "onay" and k.get("kaynak"):
+        text += f" · kadro kontrolü: temiz ({k.get('kaynak')})"
+    elif k.get("karar") == "veri_yok":
+        text += " · kadro kontrolü: veri yok"
+    return text
 
 
 def consistent_scores(joint, name: str, top: int = 3) -> list[tuple[str, float]]:
@@ -405,6 +415,10 @@ def candidates(
             if verdict["durum"] == "veto":
                 continue  # araştırma notu veto: bacak kupona giremez (P/eşik gevşemez, yalnız elenir)
             leg_obj["arastirma"] = verdict
+            kadro = kadro_karar(res, s.get("name", ""))
+            if kadro["karar"] == "veto":
+                continue  # maç öncesi sakat/kadro veto: P değişmez, bacak elenir
+            leg_obj["kadro"] = kadro
             sig = leg_sigma(
                 s.get("name", ""), bool(s.get("direct")), m["reference"], researched, flagged,
                 calibration=calibration, consensus_kl=consensus_kl, n_books=n_books,

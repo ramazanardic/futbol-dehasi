@@ -13,7 +13,7 @@ Toplananlar (her biri ``kaynak`` + ``zaman`` damgalı, bulunamayan ``"bilinmiyor
 Sofascore, FBref, Understat bot korumalı/kapalı olduğundan atlanır (docs/WEB_ARASTIRMA.md).
 
 Çıktı ``research["web"]`` altına yazılır; ``research["teams"][taraf]`` içinde eksik alanlar (form, last5, table) doldurulur
-(mevcut ESPN değerlerinin üzerine YAZILMAZ). Sakatlık kalkanına etkisi ``settings.FREE_ABSENCES_ENABLED`` bayrağına bağlı.
+(mevcut ESPN değerlerinin üzerine YAZILMAZ). Sakatlık kalkanı ve kadro veto/uyarı notu ``settings.FREE_ABSENCES_ENABLED`` (varsayılan açık) ile bağlanır; P değişmez.
 """
 
 from __future__ import annotations
@@ -471,13 +471,13 @@ class Ctx:
     """Bir günlük araştırma için ortak durum: havuz, indeks, tablolar, sakatlık kaynakları, Wikipedia önbelleği."""
 
     def __init__(self, asof: str, http: Http, pool: list[dict] | None = None, fpl: dict | None = None, af: dict | None = None,
-                 wiki: Callable[[str, str, Http], dict | None] = wiki_league):
+                 wiki: Callable[[str, str, Http], dict | None] = wiki_league, lineups: dict | None = None):
         self.asof, self.http = asof, http
         self.pool = pool if pool is not None else refresh_pool(asof, http)[0]
         self.idx = RF.build_index(self.pool)
         self.cache: dict = {}
         self.om_tables = {lg: table_from_pool(self.pool, lg, asof) for lg in {r.get("league") for r in self.pool if r.get("league")}}
-        self.fpl, self.af = fpl, af
+        self.fpl, self.af, self.lineups = fpl, af, lineups or {}
         self._wiki, self._wiki_cache = wiki, {}
         self._lock = threading.Lock()
 
@@ -539,13 +539,18 @@ def research_match(m: dict, ctx: Ctx) -> dict:
         lu = lineup_from_espn(m[side], espn_rec)
         if lu:
             recs.append(lu)
+        alu = (getattr(ctx, "lineups", None) or {}).get(m.get("code"), {}).get(side)
+        if not alu:
+            alu = (getattr(ctx, "lineups", None) or {}).get(str(m.get("code") or ""), {}).get(side)
+        if alu:
+            recs.append(alu)
         ab = FA.merge_records(*recs)
         if ab:
             blk["sakat_cezali"] = ab
         else:
             blk["sakat_cezali"] = UNKNOWN
             web["bilinmiyor"].append(f"{side}.sakat_cezali")
-        blk["ilk11"] = ("açıklandı" if (espn_rec or {}).get("lineup_announced") else
+        blk["ilk11"] = ("açıklandı" if (espn_rec or {}).get("lineup_announced") or (alu or {}).get("lineup_confirmed") else
                         "bilinmiyor (açıklanmamış ya da kaynakta yok)")
         if blk["ilk11"] != "açıklandı":
             web["bilinmiyor"].append(f"{side}.ilk11")
@@ -631,12 +636,17 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
         except Exception:  # noqa: BLE001
             fpl = {}
         af = {}
+        lineups: dict = {}
         if af_enabled():
             try:
                 af = FA.fetch_af_injuries(asof)
             except Exception:  # noqa: BLE001
                 af = {}
-        ctx = Ctx(asof, http, fpl=fpl, af=af)
+            try:
+                lineups = FA.fetch_candidate_lineups(cands, af)
+            except Exception:  # noqa: BLE001
+                lineups = {}
+        ctx = Ctx(asof, http, fpl=fpl, af=af, lineups=lineups)
     summary["havuz_hazirlik_sn"] = round(time.time() - t0, 1)
     per = []
     for m in cands:

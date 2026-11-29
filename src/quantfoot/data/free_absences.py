@@ -11,8 +11,9 @@ değişmeden okur. Kaynaklar:
 * **ESPN maç özeti kadroları**: ilk 11 + mevki. Düzenli oyuncular (son maçlarda ilk 11 payı >= %60) ilk 11'de yoksa
   ``gk1_out`` / ``def_core_out`` / ``att_core_out``. ESPN'in kapsadığı liglerle sınırlıdır.
 
-Hepsi varsayılan KAPALI (``settings.FREE_ABSENCES_ENABLED``, ortam ``QF_FREE_ABSENCES=1``): 18–28 Kas ölçümü
-(reports/research/kaynak_etki_2026-11-28.md, kalkan: kalkan_etki_2026-11-28.json) yeterli kanıt vermedikçe olasılıklara dokunmaz.
+Varsayılan AÇIK (``settings.FREE_ABSENCES_ENABLED``; kapatmak: ``QF_FREE_ABSENCES=0``). 18–28 Kas ölçümü
+olasılığa katınca kazanç göstermedi; bu yüzden P değişmez, sonuç veto/uyarı notu ve banko kalkanıdır
+(``kadro_kontrol.kadro_karar``, ``tm_absences``). pytest altında .env anahtarı ve canlı kota kullanılmaz.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ import json
 import os
 import re
 from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -35,6 +37,10 @@ FPL_BOOTSTRAP = "https://fantasy.premierleague.com/api/bootstrap-static/"
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary"
 ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
 AF_INJURIES = "https://v3.football.api-sports.io/injuries"
+AF_LINEUPS = "https://v3.football.api-sports.io/fixtures/lineups"
+AF_FIXTURES = "https://v3.football.api-sports.io/fixtures"
+LINEUP_HORIZON_H = 8
+MAX_LINEUP_FETCH = 20
 REGULAR_SHARE = 0.60
 MIN_PREV_MATCHES = 3
 MIN_TEAM_SIM = 0.80
@@ -45,6 +51,40 @@ def enabled() -> bool:
 
     env = os.environ.get("QF_FREE_ABSENCES")
     return env == "1" if env is not None else bool(getattr(settings, "FREE_ABSENCES_ENABLED", False))
+
+
+def _in_pytest() -> bool:
+    return bool(os.environ.get("PYTEST_CURRENT_TEST"))
+
+
+def _live_key(key: str | None) -> str:
+    """Return the API key to use for a live request.
+
+    Tests must pass ``key=`` explicitly. The repo ``.env`` is never read under pytest,
+    so today's quota cannot be burned by the test suite.
+    """
+    if key is not None:
+        return key.strip()
+    if _in_pytest():
+        return ""
+    key = os.environ.get("API_FOOTBALL_KEY", "").strip()
+    if key:
+        return key
+    envf = REPO_ROOT / ".env"
+    if envf.exists():
+        for line in envf.read_text(encoding="utf-8").splitlines():
+            if line.startswith("API_FOOTBALL_KEY="):
+                return line.split("=", 1)[1].strip().strip("\"'")
+    return ""
+
+
+def _budget_or_none(budget):
+    if budget is not None:
+        return budget
+    if _in_pytest():
+        return None
+    from quantfoot.data.api_budget import default_budget
+    return default_budget()
 
 
 def _empty_rec(name: str, source: str) -> dict[str, Any]:
@@ -119,34 +159,166 @@ def af_injury_records(payload: dict) -> dict[str, dict[str, Any]]:
     return out
 
 
-def fetch_af_injuries(day: str, budget=None, key: str | None = None) -> dict[str, dict[str, Any]]:
+def fetch_af_injuries(day: str, budget=None, key: str | None = None,
+                     cache_dir=None) -> dict[str, dict[str, Any]]:
     """Günün sakat listesi: günde 1 istek, kalıcı önbellek, ``api_budget`` kotası. Anahtar yoksa / kota doluysa {}."""
-    f = CACHE / f"af_injuries_{day}.json"
+    cache_dir = Path(cache_dir) if cache_dir is not None else CACHE
+    f = cache_dir / f"af_injuries_{day}.json"
     if f.exists():
         return af_injury_records(json.loads(f.read_text(encoding="utf-8")))
-    from quantfoot.data.api_budget import default_budget
-
-    key = key or os.environ.get("API_FOOTBALL_KEY", "").strip()
-    if not key:
-        envf = REPO_ROOT / ".env"
-        if envf.exists():
-            for line in envf.read_text(encoding="utf-8").splitlines():
-                if line.startswith("API_FOOTBALL_KEY="):
-                    key = line.split("=", 1)[1].strip().strip("\"'")
-    budget = budget or default_budget()
-    if not key or not budget.spend(1, f"injuries?date={day}"):
+    key = _live_key(key)
+    budget = _budget_or_none(budget)
+    if not key or budget is None or not budget.spend(1, f"injuries?date={day}"):
         return {}
     r = requests.get(AF_INJURIES, params={"date": day}, headers={"x-apisports-key": key}, timeout=40)
     r.raise_for_status()
     j = r.json()
     if j.get("errors"):
         return {}
-    CACHE.mkdir(parents=True, exist_ok=True)
+    cache_dir.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
     return af_injury_records(j)
 
 
-# ---------------------------------------------------------------- ESPN kadroları
+def af_lineup_records(payload: dict, injuries_by_team: dict[str, dict] | None = None) -> dict[str, dict[str, Any]]:
+    """``/fixtures/lineups`` yanıtı -> {takım: kayıt}. Açıklanmış ilk 11 kalecisi sakat listesindeyse ``gk1_out``."""
+    injuries_by_team = injuries_by_team or {}
+    out: dict[str, dict[str, Any]] = {}
+    rows = payload.get("response") if isinstance(payload, dict) else payload
+    for team_row in rows or []:
+        team = ((team_row.get("team") or {}).get("name")) or ""
+        if not team:
+            continue
+        rec = _empty_rec(team, "api-football-kadro")
+        rec["lineup_confirmed"] = True
+        xi = []
+        for slot in team_row.get("startXI") or []:
+            pl = slot.get("player") or slot
+            xi.append({"name": pl.get("name"), "pos": pl.get("pos") or pl.get("position")})
+        rec["start_xi"] = [pl["name"] for pl in xi if pl.get("name")]
+        gk = next((pl for pl in xi if str(pl.get("pos") or "").upper() in ("G", "GK")), None)
+        inj = injuries_by_team.get(team) or {}
+        out_names = {x.get("name") for x in (inj.get("injuries") or []) if x.get("state") == "out" and x.get("name")}
+        if gk and gk.get("name") in out_names:
+            rec["gk1_out"] = True
+            row = {"name": gk["name"], "importance": "GK1", "reason": "açıklanan ilk 11 kalecisi sakat/cezalı",
+                   "state": "out", "pos": "GK"}
+            rec["injuries"].append(row)
+            rec["critical_absences"].append(row)
+        out[team] = rec
+    return out
+
+
+def fetch_af_lineups(fixture_id: int, budget=None, key: str | None = None, cache_dir=None,
+                    injuries_by_team: dict | None = None) -> dict[str, dict[str, Any]]:
+    """Bir maçın ilk 11'i: 1 istek, önbellek, kota. Anahtar/kota yoksa {}."""
+    cache_dir = Path(cache_dir) if cache_dir is not None else CACHE
+    f = cache_dir / f"af_lineups_{int(fixture_id)}.json"
+    if f.exists():
+        raw = json.loads(f.read_text(encoding="utf-8"))
+    else:
+        key = _live_key(key)
+        budget = _budget_or_none(budget)
+        if not key or budget is None or not budget.spend(1, f"lineups?fixture={fixture_id}"):
+            return {}
+        r = requests.get(AF_LINEUPS, params={"fixture": int(fixture_id)}, headers={"x-apisports-key": key}, timeout=40)
+        r.raise_for_status()
+        raw = r.json()
+        if raw.get("errors"):
+            return {}
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+    return af_lineup_records(raw, injuries_by_team)
+
+
+def fetch_af_fixtures(day: str, budget=None, key: str | None = None, cache_dir=None) -> list[dict]:
+    """Günün fikstür kimlikleri (1 istek, önbellek). Testte / anahtarsız / kota doluysa []."""
+    cache_dir = Path(cache_dir) if cache_dir is not None else CACHE
+    f = cache_dir / f"af_fixtures_{day}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    key = _live_key(key)
+    budget = _budget_or_none(budget)
+    if not key or budget is None or not budget.spend(1, f"fixtures?date={day}"):
+        return []
+    r = requests.get(AF_FIXTURES, params={"date": day}, headers={"x-apisports-key": key}, timeout=40)
+    r.raise_for_status()
+    j = r.json()
+    rows = [{"id": x["fixture"]["id"], "home": x["teams"]["home"]["name"], "away": x["teams"]["away"]["name"],
+             "kickoff": x["fixture"].get("date")} for x in j.get("response") or [] if (x.get("fixture") or {}).get("id")]
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    return rows
+
+
+def _hours_to_kickoff(m: dict, now=None) -> float | None:
+    raw = m.get("kickoff_iso") or m.get("kickoff") or ""
+    if not raw:
+        return None
+    try:
+        ko = dt.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if ko.tzinfo is None:
+        ko = ko.replace(tzinfo=dt.timezone(dt.timedelta(hours=3)))
+    now = now or dt.datetime.now(ko.tzinfo)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=ko.tzinfo)
+    return (ko - now).total_seconds() / 3600.0
+
+
+def fetch_candidate_lineups(candidates: list[dict], af: dict | None = None, *, budget=None, key: str | None = None,
+                            cache_dir=None, now=None, horizon_h: float = LINEUP_HORIZON_H,
+                            max_fetch: int = MAX_LINEUP_FETCH, fixtures: list[dict] | None = None
+                            ) -> dict:
+    """Aday ve yakında başlayacak maçlar için ilk 11 (kalan kota, en yakın maç önce)."""
+    from quantfoot.data.oddsmath import _team_sim
+
+    af = af or {}
+    out: dict = {}
+    pending: list[tuple[float, dict, int]] = []
+    for m in candidates:
+        hours = _hours_to_kickoff(m, now)
+        if hours is None or hours <= 0 or hours > horizon_h:
+            continue
+        fid = m.get("af_fixture")
+        if not fid:
+            ids = set()
+            for side in ("home", "away"):
+                k = _match_key(m.get(side) or "", af) if af else None
+                if k:
+                    ids |= {x.get("fixture") for x in (af[k].get("injuries") or []) if x.get("fixture")}
+            if len(ids) == 1:
+                fid = next(iter(ids))
+        if not fid and fixtures:
+            hits = [x for x in fixtures
+                    if _team_sim(m.get("home") or "", x.get("home") or "") >= MIN_TEAM_SIM
+                    and _team_sim(m.get("away") or "", x.get("away") or "") >= MIN_TEAM_SIM]
+            if len(hits) == 1:
+                fid = hits[0]["id"]
+        if fid:
+            pending.append((hours, m, int(fid)))
+    pending.sort(key=lambda x: x[0])
+    fetched = 0
+    for _hours, m, fid in pending:
+        if fetched >= max_fetch:
+            break
+        recs = fetch_af_lineups(fid, budget=budget, key=key, cache_dir=cache_dir, injuries_by_team=af)
+        if not recs:
+            if budget is not None and budget.remaining() <= 0:
+                break
+            continue
+        pair: dict = {}
+        for side in ("home", "away"):
+            k = _match_key(m.get(side) or "", recs)
+            if k:
+                pair[side] = recs[k]
+        if pair:
+            out[m.get("code")] = pair
+        fetched += 1
+    return out
+
+
 def _pos_group(pos: str | None) -> str:
     p = (pos or "").upper()
     if p == "G":

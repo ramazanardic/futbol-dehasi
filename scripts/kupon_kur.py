@@ -4,8 +4,8 @@ coupon is given.
     python scripts/kupon_kur.py --hedef 5
     python scripts/kupon_kur.py --hedef 10 -- --min-mac 4 --hic-kullanilmamis --mac-limit 2
 
-Each round runs scripts/nesine_kupon.py (direct-price legs by default), then scripts/derin_arastirma.py's checks on
-every leg. Team history comes from ESPN, else API-Football (scripts/api_gecmis.py), else the Wikipedia season table
+Each round runs scripts/nesine_kupon.py (direct-price legs by default; maç öncesi sakat/kadro veto/uyarı notu
+P'yi değiştirmeden eler), then scripts/derin_arastirma.py's checks on every leg. Team history comes from ESPN, else API-Football (scripts/api_gecmis.py), else the Wikipedia season table
 (scripts/wiki_gecmis.py). A leg is ruled out and the coupon rebuilt (up to --tur rounds) when
 
 * the leg's own bet clearly failed in both teams' games (verdict ⚠; on 20 Nov 3 of 4 ⚠ legs lost), or
