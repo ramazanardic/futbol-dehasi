@@ -5,7 +5,7 @@ python scripts/nesine_global.py --date 2026-11-19
 ```
 
 Çıktı: `tahminler/<yapay zekâ>/<tarih>/nesine_global.md` ve `.json` (`QUANTFOOT_AI`, Claude için `claudetahmin`).
-Yalnız kullanıcı istediğinde çalıştırılır (20 Kasım: zamanlanmış görev yok); ayrıntı: [../AGENTS.md](../AGENTS.md).
+Yerel analiz yalnız kullanıcı istediğinde çalıştırılır. Keskin fiyat anlığı GitHub `global-odds` iş akışıyla her gün 05:00, 08:00, 13:00, 17:00 TSİ'de (ve istek üzerine) yenilenir; ayrıntı: [../AGENTS.md](../AGENTS.md).
 
 ## Nasıl çalışır
 
@@ -13,20 +13,27 @@ Yalnız kullanıcı istediğinde çalıştırılır (20 Kasım: zamanlanmış g�
    (`quantfoot.data.nesine`). Pazar kodları (MTID) Nesine'nin kendi tanım tablosuyla çözülür
    (`src/quantfoot/data/nesine_markets.json`, sitenin `CCAll.min.js` dosyasından; 599 pazar) —
    tahmin edilmez.
-2. **Global referans fiyat** — maç başına en iyisi seçilir (3 katmanlı güven sınıflandırması):
-   1. **Pinnacle** (football-data.co.uk fikstür dosyaları, 1X2 + O/U 2.5 + Asya Handikap `AHh/PAHH/PAHA`) — *keskin*
-   2. **Smarkets / Matchbook borsası** — alış/satış ortası; alış-satış farkı 4 puandan geniş (likit olmayan)
+2. **Global referans fiyat** — maç başına en iyisi seçilir (katmanlı güven sınıflandırması).
+   Kod hâlâ Pinnacle'ı (`PSH`/`PH` / `P>2.5`) birinci sıraya alır, **ama 2026/27 football-data
+   fikstür ve sezon dosyalarında bu sütunlar yok veya boştur**; `PPH`/`PPD`/`PPA` **Paddy Power**'dır
+   (notes.txt), Pinnacle değildir ve referans sayılmaz. 29 Kasım 2026 anlığında `references.json`
+   kaynakları yalnız **Matchbook**, **Smarkets** ve **Betfair Borsası (football-data `BFE*`)** idi
+   (Pinnacle = 0). Canlı Pinnacle ancak isteğe bağlı anahtarlı kaynaklardan (The Odds API, API-Football)
+   veya OddsMath'teki BetInAsia/Pinnacle etiketinden gelebilir; bunlar GitHub anlığında yoktur ve
+   kota/anahtar ister. Eski sezon dosyaları ve `matches.csv` `PS*` sütunları araştırma/kalibrasyon
+   içindir, kuponun canlı referansı değildir.
+   1. **Smarkets / Matchbook borsası** — alış/satış ortası; alış-satış farkı 4 puandan geniş (likit olmayan)
       pazarlar referans sayılmaz. Bir maç hem Smarkets'te hem Matchbook'ta likitse iki borsanın marjsız
       olasılıkları ortalanır ("Matchbook + Smarkets"); fark `consensus_gap` olarak kaydedilir — *keskin*
-   3. **Betfair borsası** (football-data.co.uk `BFE*`) ve **OddsMath (`BetInAsia/Pinnacle`, `Borsa`)** —
-      Türkiye'den doğrudan erişilebilir; açılıştan canlıya sharp olasılık kayması (`steam_1x2`) ve
-      doğrudan doğrulanmış O/U 1.5 / 2.5 / 3.5 çizgileri dahil — *keskin*
-   4. **Global Büro (Orta Güven):** **OddsMath (`Marathonbet / 1XBET / Bet365`)** ve **ESPN (DraftKings)** —
+   2. **Betfair borsası** (football-data.co.uk `BFE*`) ve **OddsMath (`BetInAsia/Pinnacle`, `Borsa`)** —
+      OddsMath Türkiye'den erişilebilir (isteğe bağlı canlı katman); açılıştan canlıya sharp olasılık kayması (`steam_1x2`) ve
+      doğrudan doğrulanmış O/U 1.5 / 2.5 / 3.5 çizgileri dahil — *keskin*. Betfair `BFE*` GitHub anlığındadır.
+   3. **Global Büro (Orta Güven):** **OddsMath (`Marathonbet / 1XBET / Bet365`)** ve **ESPN (DraftKings)** —
       küçük/egzotik ligler için Nesine'den bağımsız global fiyat ve skor dağılımı üretir (`price_tier = "global_buro"`).
       OddsMath orta güven maçları, **her iki takımın da canlı araştırması (ESPN/Transfermarkt) varsa, risk/steam
       uyarısı yoksa ve olasılık ≥ %62 ise** `+2` puan ek belirsizlik payıyla (`sigma += 0.020`) kupona aday
       olabilir (`--yalniz-keskin` ile tamamen kapatılabilir).
-   5. **Düşük Güven:** Hiçbir global kaynakta bulunmayan ultra-niş maçlar yalnızca bilgi amaçlı Nesine
+   4. **Düşük Güven:** Hiçbir global kaynakta bulunmayan ultra-niş maçlar yalnızca bilgi amaçlı Nesine
       oranından tahmin edilir (`price_tier = "dusuk_guven"`, kupona asla girmez).
 
    OddsMath varsayılan olarak açıktır (`--no-oddsmath` ile kapanır). Transfermarkt kullanım koşulları nedeniyle varsayılan olarak **kapalıdır**; yalnız `--tm` ile açılır.
@@ -73,7 +80,9 @@ için Actions dakikası sınırsız ve ücretsiz. Kapsam: ESPN'in yayınladığ�
 Şampiyonlar Ligi…); küçük liglerde veri yok.
 
 Denenip alınmayanlar: Polymarket ve Kalshi (erişilebilir, ama futbolda neredeyse yalnız uzun vadeli
-pazarlar), ClubElo (sunucu yurt dışından da 502 veriyor).
+pazarlar). Club Elo (`api.clubelo.com`) yurt dışından da sık 502 verir; fiyat commit'ini bekletmez.
+Durum `scripts/clubelo_izle.py` ile `data/global_odds/latest/clubelo_status.json` dosyasına yazılır
+(eksik/eskiyse Actions uyarısı).
 
 ## Borsa hareket etti, Nesine güncellemedi
 
@@ -82,10 +91,15 @@ Her analiz çalıştırması doğrudan borsa fiyatlı seçimlerin (Nesine oranı
 saatte borsa olasılığı **en az 3 puan artan** ama Nesine'nin **aynı oranı** vermeye devam ettiği seçimleri
 listeler. Elle çalıştırılan her analiz yeni gözlemi kaydeder.
 
-## Tetikleme (istek üzerine)
+## Tetikleme (zamanlanmış + istek üzerine)
 
-Global çekimi istek üzerine `gh workflow run global-odds.yml` veya GitHub Actions’taki **Run workflow** düğmesiyle başlat. İş bitince `git pull` ile veriyi al. Kupon 3 saatten eski global fiyatı kullanmaz. Aynı anda biten iki çalıştırma JSON dosyalarını satır satır birleştirmez:
-geç kalan, en yeni veriyi alıp kendi sonucunu onun üzerine yeniden kurar. Raporların başında verinin yaşı yazar.
+`global-odds` iş akışı her gün **05:00, 08:00, 13:00, 17:00 TSİ** (UTC: 02:00, 05:00, 10:00, 14:00) çalışır.
+Türkiye saati kalıcı UTC+3'tür; GitHub cron birkaç dakika gecikebilir. Global bültende neredeyse her gün maç
+olduğu için takvim günü süzülmez. İstek üzerine hâlâ `gh workflow run global-odds.yml` veya Actions’taki
+**Run workflow** düğmesiyle başlatılabilir (isteğe bağlı `--light` penceresi). İş bitince `git pull` ile veriyi al.
+Kupon 3 saatten eski global fiyatı kullanmaz (`MAX_PRICE_AGE_H`). Aynı anda biten iki çalıştırma JSON dosyalarını
+satır satır birleştirmez: geç kalan, en yeni veriyi alıp kendi sonucunu onun üzerine yeniden kurar. Raporların başında
+verinin yaşı yazar.
 
 ## Sizin sağladığınız sakatlık / ceza dosyası
 

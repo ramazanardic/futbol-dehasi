@@ -2,6 +2,8 @@
 
 * Ratings: api.clubelo.com (free, Europe's top ~2 divisions, daily) is not reachable from Turkey, so the global-odds
   workflow saves today's table to data/global_odds/latest/clubelo.csv (``fetch`` below, run on GitHub's servers).
+  The API often returns 502 even from abroad; missing or stale files are recorded by ``scripts/clubelo_izle.py``
+  into data/global_odds/latest/clubelo_status.json after the Elo step (odds commit is not blocked).
 * Elo difference -> probability: measured, not assumed — on the archive data/matches.csv (pre-match HomeElo /
   AwayElo and results of ~240k matches) the home-win / draw / away-win frequencies are tabulated per 25-point bin of
   (home Elo - away Elo) and smoothed; ``python scripts/elo_gorus.py --kalibre`` writes data/calibration/elo_1x2.json.

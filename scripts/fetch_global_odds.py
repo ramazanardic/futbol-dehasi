@@ -3,11 +3,14 @@
 Runs in .github/workflows/global-odds.yml; the local morning job does `git pull` and
 scripts/nesine_global.py reads data/global_odds/latest/references.json.
 
-Sources (free, no key, no quota; both are blocked from Turkey, hence the remote runner):
-  * football-data.co.uk fixtures files — Pinnacle 1X2 and O/U 2.5 prices for upcoming matches
+Sources (free, no key, no quota; blocked from Turkey, hence the remote runner):
+  * football-data.co.uk fixtures files — Betfair Exchange 1X2 / O/U (`BFE*`) for upcoming matches
     (fixtures.csv: main European leagues; new_league_fixtures.csv: ARG, BRA, JPN, MEX, USA ...).
-  * Smarkets exchange public API v3 — live back/lay quotes; the bid/offer mid of an exchange is a
-    low-margin estimate of the market probability.
+    The parser still prefers Pinnacle (`PSH`/`PH`, `P>2.5`) when those columns are present, but in
+    2026/27 fixture and season files they are missing or empty. `PPH`/`PPD`/`PPA` are Paddy Power,
+    not Pinnacle, and are not used as the sharp anchor.
+  * Smarkets and Matchbook exchange public APIs — live back/lay quotes; the bid/offer mid of a
+    liquid book (spread ≤ 4 percentage points) is a low-margin estimate of the market probability.
 
 Output (per run):
   data/global_odds/latest/references.json   normalised list used by nesine_global.py

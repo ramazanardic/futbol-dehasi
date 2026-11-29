@@ -52,7 +52,9 @@ Bu depoda beş yapay zekâ çalışır ve tahminleri eşit koşullarda yarışt�
    yazılmaz. Sistemi çalıştırmadan önce `QUANTFOOT_AI=<klasörünüz>` açıkça ayarlanır.
 5. **Sistem yalnız kullanıcı sorduğunda çalışır**; kullanıcı hangi yapay zekâya sorduysa yalnız o yapay zekâ
    araştırır ve kendi klasörüne yazar. Sabah raporu, Windows kupon izleyicisi ve diğer zamanlanmış futbol işleri
-   emekliye ayrılmıştır. Analiz, oran yenileme, kupon kontrolü ve sonuç arşivi istek üzerine başlatılır.
+   emekliye ayrılmıştır. Analiz, kupon kontrolü ve sonuç arşivi istek üzerine başlatılır. Tek veri istisnası:
+   GitHub `global-odds` iş akışı her gün 05:00, 08:00, 13:00, 17:00 TSİ'de (ve istek üzerine) keskin fiyat
+   anlığını yeniler; kupon veya analiz üretmez.
 6. **Tek istisna — ertesi gün değerlendirmesi:** kullanıcı isteyince önceki günün tahminleri yalnız
    `scripts/gun_degerlendirme.py --tarih <gün>` ile, bitmiş maçlar üzerinden değerlendirilir ve sonuç ortak
    `degerlendirme/<gün>.md` dosyasına yazılır. Bu araç dışında öteki klasörlerin içeriği açılmaz.
