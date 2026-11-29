@@ -160,15 +160,17 @@ KORNER_BANKO_ENABLED = True
 
 
 # Maç başına web-araştırma adımı (data/web_research.py): kupona aday maçlar için ESPN/Open Matchday/FPL/Wikipedia'dan
-# form, puan durumu, xG, sakat/cezalı, ilk 11, hoca değişikliği. YALNIZ bilgi kaydı (research["web"]) yazar; olasılığa
-# ve kupon uygunluğuna dokunmaz. Kalkan etkisi FREE_ABSENCES_ENABLED'e bağlıdır. QF_WEB_RESEARCH=0 ile kapanır.
+# form, puan durumu, xG, sakat/cezalı, ilk 11, hoca değişikliği. Olasılığa dokunmaz. Kadro kalkanı ve veto/uyarı
+# notu FREE_ABSENCES_ENABLED (varsayılan açık) ile bağlanır. QF_WEB_RESEARCH=0 ile kapanır.
 WEB_RESEARCH_ENABLED = True
-# API-Football /injuries?date= günde 1 istek (kota: api_budget). Varsayılan kapalı; QF_WEB_AF=1 ile açılır.
-WEB_RESEARCH_AF = False
+# API-Football /injuries?date= günde 1 istek + aday maç /fixtures/lineups (kota: api_budget, ≤60/gün).
+# Faz 4 (29 Kas): varsayılan AÇIK; QF_WEB_AF=0 ile kapanır. Testler ağı ve günlük kotayı kullanmaz.
+WEB_RESEARCH_AF = True
 
 # Ücretsiz kaynaklardan (FPL / API-Football / ESPN ilk 11) sakat-kadro verisinin banko kalkanına (tm_absences yedeği)
-# girmesi. 18–28 Kas ölçümü kanıt vermediği için varsayılan KAPALI; QF_FREE_ABSENCES=1 ile açılır.
-FREE_ABSENCES_ENABLED = False
+# ve kupon veto/uyarı notuna girmesi. P/oran/eşik değişmez. QF_FREE_ABSENCES=0 ile kapanır.
+# 18–28 Kas ölçümü olasılığa katınca kazanç göstermedi; bu yüzden yalnız not/kalkan olarak açıldı.
+FREE_ABSENCES_ENABLED = True
 
 # Son-120-gün takım formu öncülü (markets/form_priors.py): gol aileleri için 0.6·P + 0.4·öncül. Ölçüm anlamlı kazanç
 # göstermediği için varsayılan KAPALI; QF_RECENT_FORM=1 ile açılır (QF_RECENT_FORM_XG=1: xG vekili).

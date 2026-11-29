@@ -123,6 +123,8 @@ def test_af_injury_records_have_unknown_importance():
     assert r["injuries"][0]["importance"] == "UNKNOWN" and r["gk1_out"] is False  # mevki bilinmiyor: kalkan tetiklenmez
 
 
-def test_free_absences_disabled_by_default(monkeypatch):
+def test_free_absences_enabled_by_default(monkeypatch):
     monkeypatch.delenv("QF_FREE_ABSENCES", raising=False)
+    assert FA.enabled() is True
+    monkeypatch.setenv("QF_FREE_ABSENCES", "0")
     assert FA.enabled() is False

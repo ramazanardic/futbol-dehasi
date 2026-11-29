@@ -7,7 +7,7 @@ Elle: `python scripts/mac_web_arastirma.py --tarih 2026-11-22`. Kapatmak: `QF_WE
 Sonuç `research["web"]` altına yazılır (bilgi kaydı). **Olasılığa ve kupon uygunluğuna dokunmaz**; mevcut ESPN `teams[taraf]`
 kaydının boş alanları (form, last5, table) tamamlanır, üzerine yazılmaz, ESPN kaydı olmayan maça yeni `teams` açılmaz
 (`teams` varlığı `_has_full_research` ile kupon uygunluğunu belirler). Banko kalkanına etkisi `FREE_ABSENCES_ENABLED`
-(`QF_FREE_ABSENCES=1`) bayrağına bağlıdır; açıkken Transfermarkt yoksa `tm_absences` aynı şekilde yazılır.
+(`QF_FREE_ABSENCES=0` ile kapanır, varsayılan açık) bayrağına bağlıdır; açıkken Transfermarkt yoksa `tm_absences` yazılır ve `nesine_kupon` veto/uyarı notu ekler (P değişmez).
 
 ## Kayıt şeması
 
@@ -34,7 +34,7 @@ kaynak çökerse eski kopya (`eski: true`, kendi zamanıyla), robots.txt denetim
 | Open Matchday CSV (GitHub, 75 yarışma) | skor, bazı ligde şut → xG vekili, puan durumu hesabı | 2026/27 sezonu, günlük | ticari olmayan kullanım + atıf |
 | Nesine `GetUnliveMatches` | son ~14 günün sonuçları (havuza ek) | Nesine ligleri | mevcut kaynak |
 | FPL bootstrap-static | Premier Lig sakat/cezalı/şüpheli, oynama şansı, önem | yalnız PL, saatlik | herkese açık |
-| API-Football `injuries?date=` | günlük sakat listesi (mevki/dakika yok → önem UNKNOWN) | büyük 12 lig, bugün ±1 | günde 1 istek (kota); varsayılan KAPALI (`QF_WEB_AF=1`) |
+| API-Football `injuries?date=` + aday `fixtures/lineups` | günlük sakat listesi; yakındaki adaylarda ilk 11 (kaleci sakatsa `gk1_out`) | büyük ligler, bugün ±1; ilk 11 maça ~8 sa | kota ≤60/gün, varsayılan AÇIK (`QF_WEB_AF=0` kapatır); testler ağı kullanmaz |
 | Wikipedia sezon sayfaları (`/wiki/` HTML, robots.txt izinli) | puan durumu, "Managerial changes" (hoca değişikliği, son 90 gün) | ~37 haritalı lig (`WIKI_TITLES`) | CC BY-SA, atıf; `/w/` ve `/api/` kullanılmaz |
 
 Kullanılmayan / erişilemeyen: **Google Haberler RSS** (robots.txt `Disallow: /`, akış şartı yalnız kişisel okuyucu),
