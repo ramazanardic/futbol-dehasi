@@ -22,8 +22,12 @@ def test_step_order_and_banko_mode():
     assert cmds["bulten"][0][1].endswith("nesine_global.py")
     assert cmds["tahmin"][0][1].endswith("ai_tahmin.py")
     assert cmds["derin"][0][1].endswith("derin_tahmin.py")
+    assert cmds["not"][0][1].endswith("mac_web_arastirma.py")
+    assert "--not-uret" in cmds["not"][0]
+    assert cmds["dogrula"][0][1].endswith("ai_cikti_dogrula.py")
     assert len(cmds["kupon"]) == 2
     assert all("--mod" in c and c[c.index("--mod") + 1] == "banko" for c in cmds["kupon"])
+    assert G.STEPS == ("bulten", "tahmin", "derin", "not", "kupon", "denetim", "dogrula")
 
 
 def test_clean_five_leg_coupon_passes_and_reports_probability():

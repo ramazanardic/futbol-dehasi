@@ -96,7 +96,9 @@ def cmd_not_uret(a) -> None:
         pool = _bulletin_matches(a.tarih, codes, a.lig)[: a.en_fazla]
         kaynak = "canlı Nesine bülteni"
     if not pool:
-        sys.exit("eşleşen maç yok")
+        print(json.dumps({"kaynak": kaynak, "ozet": {"islenen": 0}, "notlar": [],
+                            "arastirilan": 0, "bos_kabuk": 0, "uyari": "eşleşen maç yok"}, ensure_ascii=False, indent=1))
+        return
     ozet = _collect_web(pool, a.tarih)
     root = Path(a.not_klasoru) if a.not_klasoru else None
     rows = []
@@ -107,8 +109,13 @@ def cmd_not_uret(a) -> None:
         if old and old.name != AN.note_filename(m["code"], m["home"], m["away"]):
             old.unlink()
         p = AN.save(note, a.tarih, root)
-        rows.append({"kod": m["code"], "mac": f"{m['home']} - {m['away']}", "dosya": str(p), "bos_alanlar": note["bos_alanlar"]})
-    print(json.dumps({"kaynak": kaynak, "ozet": ozet, "notlar": rows}, ensure_ascii=False, indent=1, default=str))
+        rows.append({"kod": m["code"], "mac": f"{m['home']} - {m['away']}", "dosya": str(p), "bos_alanlar": note["bos_alanlar"],
+                     "arastirildi": AN.is_researched(note)})
+    notes = {str(r["kod"]): AN.load(Path(r["dosya"])) for r in rows}
+    summ = AN.research_summary({k: v for k, v in notes.items() if v})
+    print(json.dumps({"kaynak": kaynak, "ozet": ozet, "notlar": rows,
+                      "arastirilan": summ["arastirilan"], "bos_kabuk": summ["bos_kabuk"]},
+                     ensure_ascii=False, indent=1, default=str))
 
 
 def cmd_not_oku(a) -> None:
@@ -128,7 +135,10 @@ def cmd_not_oku(a) -> None:
     for c, n in notes.items():
         m = n["mac"]
         kar = collections.Counter(d["karar"] for d in n.get("bacak_kararlari") or [])
-        print(f"{c}\t{m['ev']} - {m['dep']}\t{m.get('lig')}\tkarar={dict(kar) or '-'}\tbos={len(AN.empty_fields(n))}")
+        flag = "arastirildi" if AN.is_researched(n) else "bos_kabuk"
+        print(f"{c}\t{m['ev']} - {m['dep']}\t{m.get('lig')}\t{flag}\tkarar={dict(kar) or '-'}\tbos={len(AN.empty_fields(n))}")
+    summ = AN.research_summary(notes)
+    print(f"{a.tarih}: {summ['arastirilan']} araştırılmış / {summ['bos_kabuk']} boş kabuk (araştırılmış sayılmaz) / {summ['toplam']} not")
     if not notes:
         print(f"{a.tarih} için not yok")
 

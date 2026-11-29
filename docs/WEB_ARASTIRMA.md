@@ -4,6 +4,8 @@
 **yalnız kupona aday maçlar** için (fiyatlanmış, özel bahis değil, en az bir seçimi P ≥ 0,62 ve oran ≥ 1,20) çalışır.
 Elle: `python scripts/mac_web_arastirma.py --tarih 2026-11-22`. Kapatmak: `QF_WEB_RESEARCH=0`.
 
+Günlük hatta `gunluk_tahmin.py` adımı `not` `scripts/mac_web_arastirma.py --not-uret` çalıştırır; kalan boş alanlar `--not-yaz` ile doldurulur. **Yalnız `--not-uret` ile üretilmiş boş kabuk araştırılmış sayılmaz.** Özet: `tahminler/<AI>/<gün>/arastirma_ozet.md`. Not olasılığı değiştirmez, yalnız veto/uyarı yazar.
+
 Sonuç `research["web"]` altına yazılır (bilgi kaydı). **Olasılığa ve kupon uygunluğuna dokunmaz**; mevcut ESPN `teams[taraf]`
 kaydının boş alanları (form, last5, table) tamamlanır, üzerine yazılmaz, ESPN kaydı olmayan maça yeni `teams` açılmaz
 (`teams` varlığı `_has_full_research` ile kupon uygunluğunu belirler). Banko kalkanına etkisi `FREE_ABSENCES_ENABLED`
