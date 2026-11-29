@@ -53,7 +53,7 @@ from quantfoot.markets.market_calibration import calibrate_market_probability, l
 from quantfoot.markets.market_diagnosis import diagnose_selection  # noqa: E402
 from quantfoot.markets.families import family_rule, leg_min_ev  # noqa: E402
 from quantfoot.settings import BANKO_MAX_COUPONS_PER_MATCH, HARD_MARKET_MIN_EV, HARD_MARKET_SIGMA_ADD  # noqa: E402
-from quantfoot.coupons.coupon_rules import MIN_CALIBRATED_P, would_violate  # noqa: E402
+from quantfoot.coupons.coupon_rules import MIN_CALIBRATED_P, mode_banned_reason, would_violate  # noqa: E402
 from quantfoot.coupons.pazar_politikasi import policy_reason  # noqa: E402
 from quantfoot.coupons.target_optimizer import (  # noqa: E402
     TARGET_ODDS_HARD_MIN_P,
@@ -379,6 +379,8 @@ def candidates(
             p_cal = calibrated_probability(s["fair_prob"], bool(s.get("direct")), calibration)  # settled-history correction
             p_cal = calibrate_market_probability(s.get("name", ""), p_cal, m.get("league"), mcal, direct=bool(s.get("direct")))  # archive walk-forward curve
             hard = is_hard_market(s.get("name", ""), s["odds"])
+            if mode in ("risk", "tekli") and family != "iyms" and mode_banned_reason(s.get("name", ""), banko=False):
+                continue  # KURALLAR T6: banko dışı kuponda da yasaklar geçerli (KG Var hariç, t287u)
             if policy_reason(s.get("name", ""), p_cal, m.get("league"), banko=(mode == "banko")):
                 continue  # pazar politikası (29 Kas): kaldırılan pazar, ölçüme dayalı eşik ya da kapalı lig
             if s["odds"] < min_odds or p_cal < eff_min_prob or s["ev"] > MAX_PLAUSIBLE_EV:

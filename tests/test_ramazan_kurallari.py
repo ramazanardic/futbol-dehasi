@@ -88,7 +88,8 @@ BANNED = [
     "MS X", "MS 0", "İY X", "2Y 0",                              # beraberlik
     "KG Var", "KG Yok", "2Y KG Var", "İY KG Var",                # maç geneli KG / BTTS, 2Y KG Var
     "İlk Gol Ev", "Ev İlk Golü Atar",                            # ilk gol
-    "Ev 0.5 Üst", "Dep 1.5 Alt", "Ev Gol Atar", "Dep Gol Atamaz",  # takım golü
+    "Ev 2.5 Alt", "Dep 1.5 Alt", "Ev Gol Atar", "Dep Gol Atamaz",  # takım golü (Üst çizgileri 29 Kas'ta açıldı)
+    "Ev İY 0.5 Üst", "MS 1 & Ev 1.5 Üst",                         # İY takım golü ve kombine parça yasak kalır
     "Ev İki Yarıda Gol Atar", "Ev İki Yarıda Gol Atamaz", "DEĞİL(Ev İki Yarıda Gol)",
     "İY/MS 1/1", "İY/MS 2/2", "İY/2Y 1/1",                       # İY/MS, İY/2Y
     "Skor 2-1", "Skor 1-0",                                      # skor

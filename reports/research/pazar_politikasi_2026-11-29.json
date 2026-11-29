@@ -552,7 +552,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "çifte şans bacağı yasak",
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): ÇŞ 1X",
    "durum": [
     "gecti",
     "gecti"
@@ -807,7 +807,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "çifte şans bacağı yasak",
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): ÇŞ 12",
    "durum": [
     "gecti",
     "gecti"
@@ -1062,7 +1062,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "çifte şans bacağı yasak",
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): ÇŞ X2",
    "durum": [
     "gecti",
     "gecti"
@@ -2751,7 +2751,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "çifte şans bacağı yasak",
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): İY ÇŞ 1X",
    "durum": [
     "gecti",
     "gecti"
@@ -3006,7 +3006,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "çifte şans bacağı yasak",
+   "banko_yasak": "çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): İY ÇŞ X2",
    "durum": [
     "gecti",
     "gecti"
@@ -8093,9 +8093,9 @@
     "anlamli": false
    },
    "banko_min_p": 0.7,
-   "hedef_min_p": 0.6,
+   "hedef_min_p": 0.7,
    "karar": "tut",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": null,
    "durum": [
     "gecti",
     "gecti"
@@ -8348,9 +8348,9 @@
     "anlamli": false
    },
    "banko_min_p": 0.7,
-   "hedef_min_p": 0.6,
+   "hedef_min_p": 0.7,
    "karar": "tut",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": null,
    "durum": [
     "gecti",
     "gecti"
@@ -8547,7 +8547,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "az örnek (mevcut kural)",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": null,
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -8657,9 +8657,9 @@
     "anlamli": false
    },
    "banko_min_p": 0.7,
-   "hedef_min_p": 0.6,
+   "hedef_min_p": 0.7,
    "karar": "tut",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": null,
    "durum": [
     "gecti",
     "gecti"
@@ -8912,9 +8912,9 @@
     "anlamli": false
    },
    "banko_min_p": 0.7,
-   "hedef_min_p": 0.6,
+   "hedef_min_p": 0.7,
    "karar": "tut",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": null,
    "durum": [
     "az_ornek",
     "gecti"
@@ -9095,7 +9095,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "az örnek (mevcut kural)",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": null,
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -13417,7 +13417,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 1.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -13489,7 +13489,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 1.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -13561,7 +13561,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 0.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -13633,7 +13633,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 1.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -14604,7 +14604,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 0.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -14692,7 +14692,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Ev 0.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -14784,7 +14784,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Dep 0.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -14896,7 +14896,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): İY 1.5 Alt",
    "durum": [
     "gecti",
     "gecti"
@@ -15144,7 +15144,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Ev 1.5 Alt",
    "durum": [
     "gecti",
     "gecti"
@@ -15394,7 +15394,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": "takım golü bacağı yasak",
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): Dep 1.5 Alt",
    "durum": [
     "kotu",
     "gecti"
@@ -16379,7 +16379,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "0.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 2Y 0.5 Alt",
    "durum": [
     "az_ornek",
     "az_ornek"
@@ -16475,7 +16475,7 @@
    "banko_min_p": null,
    "hedef_min_p": null,
    "karar": "kaldırıldı (Ramazan)",
-   "banko_yasak": null,
+   "banko_yasak": "1.5 Alt sistemden kaldırıldı (Ramazan, 29 Kas): 2Y 1.5 Alt",
    "durum": [
     "az_ornek",
     "gecti"

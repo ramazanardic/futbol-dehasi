@@ -112,7 +112,7 @@ def test_team_goals_rehabilitate_strong_slices_and_catch_first_half_low_block_tr
         "direct": True,
         "league": "Almanya Bundesliga",
     }
-    assert not CR.leg_decision(dep05_ust).ok
+    assert CR.leg_decision(dep05_ust).ok  # 29 Kas (Ramazan t285): takım golü Üst çizgileri açıldı
 
     # Ev İY 0.5 Üst: ilk yarı düşük blok tuzağı (%43.3 isabet, -17.2p) yakalanır
     ev_iy_trap = {

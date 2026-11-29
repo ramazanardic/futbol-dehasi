@@ -91,7 +91,7 @@ def test_tekli_list_picks_highest_p_per_match_and_respects_bans():
         [_leg(1, "1.5 Alt", 0.95, 1.60), _leg(1, "ÇŞ 1X", 0.90, 1.55), _leg(1, "2.5 Üst", 0.66, 1.70),
          _leg(1, "MS 1 & 1.5 Üst", 0.71, 1.52)],
         [_leg(2, "MS 2", 0.80, 1.45), _leg(2, "3.5 Alt", 0.74, 1.50)],  # 1.45 < 1.50: MS 2 dışarıda
-        [_leg(3, "MS 0", 0.90, 3.00), _leg(3, "KG Var", 0.80, 1.60)],    # beraberlik + KG yasak → maç düşer
+        [_leg(3, "MS 0", 0.90, 3.00), _leg(3, "KG Yok", 0.80, 1.60)],    # beraberlik + KG Yok yasak → maç düşer
         [_leg(4, "İY 0.5 Üst", 0.59, 1.55)],                           # P < 0,60 sert taban
     ]
     rows = TL.build_list(pools, 1.50, 5)
@@ -116,3 +116,71 @@ def test_validator_applies_market_policy_to_banko_legs():
     assert any("pazar politikası" in x for x in mod.leg_rule_issues("Korner 11.5 Alt", 1.30, 0.80))
     assert any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.72))
     assert not any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.78))
+
+
+# ---------------------------------------------------------------- 29 Kas t285: takım golü Üst açıldı
+TEAM_OVER = ["Ev 0.5 Üst", "Ev 1.5 Üst", "Ev 2.5 Üst", "Dep 0.5 Üst", "Dep 1.5 Üst", "Dep 2.5 Üst"]
+STILL_BANNED = ["Ev 2.5 Alt", "Dep 2.5 Alt", "Ev Gol Atar", "Dep Gol Atamaz", "Ev İY 0.5 Üst", "Dep İY 0.5 Üst",
+                "MS 1 & Ev 1.5 Üst", "KG Var", "KG Yok", "DEĞİL(Ev İki Yarıda Gol)", "Ev İki Yarıda Gol",
+                "İlk Gol Ev", "Hnd(-1) 1", "MS 0", "ÇŞ 1X", "Ev 1.5 Alt", "Dep 0.5 Alt"]
+
+
+@pytest.mark.parametrize("name", TEAM_OVER)
+def test_team_over_open_at_070(name):
+    assert hard_banned_reason(name) is None
+    assert leg_decision({"name": name, "p": 0.80, "odds": 1.40}).ok
+    assert not leg_decision({"name": name, "p": 0.80, "odds": 1.85}).ok  # banko oran 1,20–1,80
+    for banko in (True, False):
+        assert PP.policy_reason(name, 0.69, banko=banko)  # her modda P ≥ 0,70
+        assert PP.policy_reason(name, 0.80, banko=banko) is None
+
+
+@pytest.mark.parametrize("name", STILL_BANNED)
+def test_other_team_goal_and_bans_unchanged(name):
+    from quantfoot.coupons.coupon_rules import is_draw_leg
+    assert hard_banned_reason(name) or is_draw_leg(name) or not leg_decision({"name": name, "p": 0.95, "odds": 1.40}).ok
+
+
+def test_team_over_policy_thresholds_and_closed_leagues():
+    pol = json.loads((ROOT / "data" / "calibration" / "pazar_politikasi.json").read_text(encoding="utf-8"))["secimler"]
+    for n in ("Ev 0.5 Üst", "Ev 1.5 Üst", "Dep 0.5 Üst", "Dep 1.5 Üst"):
+        assert pol[n]["banko_min_p"] >= 0.70 and pol[n]["hedef_min_p"] >= 0.70
+    assert "G1" in pol["Ev 1.5 Üst"]["kapali_ligler"]
+    assert "Ev 2.5 Üst" not in pol and "Dep 2.5 Üst" not in pol  # az örnek: mevcut kural (P ≥ 0,70)
+    assert PP.policy_reason("Ev 1.5 Üst", 0.80, "Yunanistan Süper Lig", banko=True)  # G1 kapalı
+    assert PP.policy_reason("Ev 1.5 Üst", 0.80, "İngiltere Premier Lig", banko=True) is None
+
+
+def test_validator_accepts_team_over_rejects_low_p():
+    mod = importlib.import_module("ai_cikti_dogrula")
+    assert mod.leg_rule_issues("Ev 1.5 Üst", 1.40, 0.78) == []
+    assert mod.leg_rule_issues("Ev 1.5 Üst", 1.40, 0.66)
+    assert mod.leg_rule_issues("Ev 2.5 Alt", 1.40, 0.80)
+
+
+
+# ---------------------------------------------------------------- 29 Kas t287u: KG Var banko dışı P ≥ 0,60
+def test_kg_var_open_outside_banko_only():
+    from quantfoot.coupons.coupon_rules import mode_banned_reason
+    assert mode_banned_reason("KG Var", banko=False) is None
+    assert mode_banned_reason("KG Var", banko=True)
+    assert not leg_decision({"name": "KG Var", "p": 0.90, "odds": 1.40}).ok  # banko yasak
+    for n in ("KG Yok", "MS 1 & KG Var", "2.5 Üst & KG Var", "2Y KG Var", "İY KG Var", "MS 0", "ÇŞ 1X", "Hnd(-1) 1"):
+        assert mode_banned_reason(n, banko=False), n
+    assert PP.policy_reason("KG Var", 0.59, banko=False)
+    assert PP.policy_reason("KG Var", 0.62, banko=False) is None
+    mod = importlib.import_module("ai_cikti_dogrula")
+    assert mod.leg_rule_issues("KG Var", 1.50, 0.80)  # banko doğrulayıcısı: yasak
+
+
+def test_tekli_list_allows_kg_var():
+    TL = importlib.import_module("tekli_liste")
+    rows = TL.build_list([[_leg(7, "KG Var", 0.64, 1.60), _leg(7, "2.5 Üst", 0.61, 1.65)]], 1.50, 3)
+    assert rows[0]["name"] == "KG Var"
+
+
+def test_banko_guard_lets_direct_team_over_through_at_070():
+    from quantfoot.strategy import kupon_modu as KM
+    leg = {"name": "Ev 1.5 Üst", "p": 0.71, "odds": 1.50, "market": "Ev Alt/Üst", "selection": "1.5 Üst", "direct": True}
+    assert KM.leg_mode_ok(leg, "banko")
+    assert not KM.leg_mode_ok({**leg, "direct": False}, "banko")  # banko'da yalnız doğrudan fiyatla (21 Kas kuralı)

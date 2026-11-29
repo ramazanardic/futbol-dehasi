@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from nesine_global import is_sharp_source  # noqa: E402
 from quantfoot import settings as S  # noqa: E402
-from quantfoot.coupons.coupon_rules import BANNED_FAMILIES, calibrate_p, hard_banned_reason, is_draw_leg  # noqa: E402
+from quantfoot.coupons.coupon_rules import BANNED_FAMILIES, calibrate_p, hard_banned_reason, is_draw_leg, team_over_allowed  # noqa: E402
 from quantfoot.coupons.system_builder import CapitalShieldPlan, SystemLeg, build_capital_shield_plan  # noqa: E402
 from quantfoot.evaluation.self_improve import _build_diag_ctx  # noqa: E402
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration  # noqa: E402
@@ -99,7 +99,7 @@ def run(
             cname = canonical_name(s.get("name"))
             if not cname or is_draw_leg(cname):
                 continue
-            if classify_family(cname) in BANNED_FAMILIES or hard_banned_reason(cname):
+            if (classify_family(cname) in BANNED_FAMILIES and not team_over_allowed(cname)) or hard_banned_reason(cname):
                 continue
             direct = bool(s.get("direct"))
             p = calibrate_market_probability(cname, raw_p, m.get("league"), calibration, direct=direct)

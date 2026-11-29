@@ -42,6 +42,7 @@ from quantfoot.coupons.coupon_rules import (
     canonical_name,
     classify_family,
     hard_banned_reason,
+    team_over_allowed,
     is_draw_leg,
     match_in_multiple_coupons_reason,
     portfolio_violations,
@@ -102,7 +103,7 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None) -> list[str]
         if hard:
             issues.append(f"{hard}: {part}")
         fam = classify_family(n)
-        if fam in BANNED_FAMILIES:
+        if fam in BANNED_FAMILIES and not team_over_allowed(n):
             issues.append(f"{fam} ailesi yasak: {part}")
         if re.search(r"çifte\s*şans|^çş\b|^ÇŞ\b|handikap|^h\s*\d", part, re.IGNORECASE):
             issues.append(f"çifte şans/handikap yasak: {part}")

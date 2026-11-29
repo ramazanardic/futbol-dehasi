@@ -99,6 +99,10 @@ python scripts/nesine_kupon.py --hedef 10 --bacak 5 --tarih YYYY-AA-GG --mod ris
 python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5 --tarih YYYY-AA-GG
 ```
 
+- 29 Kas (Ramazan onayı): **Ev/Dep 0.5/1.5/2.5 Üst** kuponlara açık — her modda P ≥ 0,70, banko oranı 1,20–1,80, `pazar_politikasi.json` eşik/kapalı lig (Ev 1.5 Üst G1; Dep 1.5 Üst F1/G1/SC0). Takım golü Alt, Gol Atar/Atamaz, İY takım golü, kombine parça, KG Var/Yok ve diğer yasaklar aynen.
+
+- 29 Kas (t287u): **KG Var** banko DIŞI (hedef oranlı kupon, tekli liste) P ≥ 0,60 ile açık; banko'da yasak. KG Yok, kombine parça olarak KG ve diğer yasaklar aynen.
+
 ### 6. Doğrulama (zorunlu, sert başarısızlık)
 
 Hattın `denetim` ve `dogrula` adımları + `gunluk_kupon.py` son kilidi:

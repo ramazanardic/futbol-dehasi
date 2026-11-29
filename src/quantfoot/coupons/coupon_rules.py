@@ -82,6 +82,22 @@ BANNED_FAMILIES = frozenset({
     "Handikap",
 })
 
+# Ramazan onayı (29 Kas, t285): takım golü ÜST çizgileri (Ev/Dep 0.5/1.5/2.5 Üst) kupona açık — P ≥ 0,70 ve
+# data/calibration/pazar_politikasi.json eşik/kapalı lig. Takım golü Alt, "Gol Atar/Atamaz", İY takım golü ve kombine
+# parça olarak takım golü yasak kalır.
+TEAM_OVER_ALLOWED = re.compile(r"^(Ev|Dep)\s+[012]\.5\s+Üst$")
+TEAM_OVER_MIN_P = 0.70
+
+
+def team_over_allowed(name: str | None) -> bool:
+    return bool(TEAM_OVER_ALLOWED.match(" ".join((name or "").split())))
+
+
+def family_banned(family: str, name: str | None = None) -> bool:
+    """Yasak aile mi? (izinli takım golü Üst çizgileri hariç)"""
+    return family in BANNED_FAMILIES and not team_over_allowed(name)
+
+
 # 2Y KG ailesi bugün yalnız "Yok" ile ölçüldü; "Var" aynı ailede olsa da yasak.
 FAMILY_NAME_ALLOW = {
     "2Y karşılıklı gol": frozenset({"2Y KG Yok"}),
@@ -300,7 +316,7 @@ def hard_banned_reason(name: str) -> str | None:
         n = normalize_leg_name(m.group(2)).strip()
         if _DC_NEGATED_DRAW.match(n):
             return f"çifte şans bacağı yasak (DEĞİL(MS {n.split()[-1]}) = çifte şans)"
-    if n == "2Y KG Yok":
+    if n == "2Y KG Yok" or team_over_allowed(n):
         return None
     for pat, why in _HARD_BANNED_PATTERNS:
         if pat.search(n):
@@ -310,6 +326,22 @@ def hard_banned_reason(name: str) -> str | None:
     if _TEAM_PREFIX.search(n) and re.search(r"gol|üst|alt|\d", n, re.IGNORECASE):
         return "takım golü bacağı yasak"
     return None
+
+
+# Ramazan onayı (29 Kas, t287u): maç geneli "KG Var" banko DIŞI (hedef oranlı kupon, tekli liste) P ≥ 0,60 ile açık
+# (2025-07+ doğrulama P ≥ 0,60: 1469 maç, %61,8, −1,6 puan). Banko'da yasak kalır (P ≥ 0,70: 50 maç, %58, −14,2).
+NONBANKO_ALLOWED = frozenset({"KG Var"})
+NONBANKO_KG_VAR_MIN_P = 0.60
+
+
+def mode_banned_reason(name: str | None, *, banko: bool) -> str | None:
+    """Moda göre kesin yasak: banko'da ``hard_banned_reason`` + beraberlik; banko dışında KG Var açık."""
+    n = " ".join((name or "").split())
+    if not banko and n in NONBANKO_ALLOWED:
+        return None
+    if is_draw_leg(n):
+        return "beraberlik bacağı yasak"
+    return hard_banned_reason(n)
 
 
 @dataclass(frozen=True)
@@ -427,9 +459,10 @@ def leg_decision(obj: Any, cal: Calibration | None = None, *,
     hard = hard_banned_reason(name)
     if hard:
         reasons.append(hard)
-    if family in BANNED_FAMILIES:
+    if family_banned(family, name):
         reasons.append(f"{family} ailesi yasak")
-    elif not is_rehabilitated and not family_allowed(family, cal) and not _korner_banko_ok(family, name):
+    elif (not is_rehabilitated and not family_allowed(family, cal) and not _korner_banko_ok(family, name)
+          and not team_over_allowed(name)):
         reasons.append(f"{family} ailesi kupon beyaz listesinde değil")
     allowed_names = FAMILY_NAME_ALLOW.get(family)
     if allowed_names is not None and name not in allowed_names:
