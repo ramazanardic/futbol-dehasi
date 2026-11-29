@@ -60,6 +60,14 @@ def grade(p: dict, r: dict) -> bool | None:
     ht, ft = r.get('ht'), r.get('ft')
     if r['state'] != 'bitti' or ft is None:
         return None
+    if 'Korner' in nm or 'Kart' in nm or 'Korner' in mk or 'Kart' in mk:
+        if ht is None:
+            return None
+        from quantfoot.evaluation.settlement import settle_selection
+        try:
+            return settle_selection(nm or sel, tuple(ht), tuple(ft), stats=r)
+        except (ValueError, KeyError):
+            return None
     if ht is None and re.search(r'İY|1\. Yarı|2Y|2\. Yarı|İlk Yarı|İkinci Yarı|Evet/Evet|Dep İY|Ev İY', name):
         return None
     h, a = ft; h1, a1 = ht if ht else (None, None)
@@ -330,6 +338,14 @@ def early_decide(p: dict, r: dict) -> bool | None:
             if ht:
                 both = h1 > 0 and a1 > 0
                 return both if ('Var' in (sel + nm) or 'Evet' in sel) else (not both)
+    if ht is not None:
+        from quantfoot.evaluation.settlement import settle_selection
+        try:
+            v = settle_selection(nm or sel, tuple(ht), tuple(ft), stats=r)
+        except (ValueError, KeyError):
+            v = None
+        if v is not None:
+            return v
     return None
 
 
@@ -381,6 +397,15 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
             else:
                 r["ft"] = None
             r["reason"] = (st.get("reason") or {}).get("short")
+            hs, aws = (pd.get("stats") or {}).get("home") or {}, (pd.get("stats") or {}).get("away") or {}
+            if hs.get("corners") is not None and aws.get("corners") is not None:
+                r["corners"] = [int(hs["corners"]), int(aws["corners"])]
+            if hs.get("yellows") is not None and aws.get("yellows") is not None:
+                r["yellows"] = [int(hs["yellows"]), int(aws["yellows"])]
+            if pd.get("red") and len(pd["red"]) >= 2:
+                r["reds"] = [int(pd["red"][0] or 0), int(pd["red"][1] or 0)]
+            if r.get("corners") is not None or r.get("yellows") is not None or r.get("reds") is not None:
+                r["stats_source"] = "fotmob"
             if st.get("finished") or mm["finished"]:
                 r["state"], r["score"], r["minute"] = "bitti", r.get("ft") or r["score"], None
             elif st.get("ongoing") or mm["ongoing"]:

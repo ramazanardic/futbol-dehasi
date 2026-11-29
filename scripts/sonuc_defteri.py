@@ -2,13 +2,13 @@
 
     python scripts/sonuc_defteri.py kaydet --dosya tahminler/<ai>/<gün>/kupon_5x_1930.json --id A5 --tutar 100
     python scripts/sonuc_defteri.py kaydet --dosya ... --id K2000 --tutar 300 --oran 7.21 --oranlar 3319685=1.69
-    python scripts/sonuc_defteri.py notla                # açık kuponların bacaklarını FotMob sonucuyla notla
+    python scripts/sonuc_defteri.py notla                # açık kuponların bacaklarını FotMob sonucuyla notla (gol + korner/kart)
     python scripts/sonuc_defteri.py ozet                 # defterden kalibrasyon: aile aile tahmin vs gerçekleşen
 
 21 Kasım denetiminin (denetim_topla / denetim_rapor) genelleştirilmiş, repodaki hali. Dosyalar yalnız bu yapay
 zekânın klasöründe (``QUANTFOOT_AI``): ``oynanan_kuponlar.json`` (kayıt — kupon modlarının açık maç maruziyeti de
 buradan okunur) ve ``defter/bacaklar.csv`` (her sonuçlanan bacak bir kez; kalibrasyon zamanla bununla iyileşir).
-Sonuç uydurulmaz: eşleşmeyen maç "eşleşmedi", bitmeyen "bekliyor" kalır. API-Football kullanılmaz.
+Sonuç uydurulmaz: eşleşmeyen maç "eşleşmedi", bitmeyen "bekliyor" kalır. Korner ve kart, FotMob ayrıntısındaki sayılarla notlanır; sayı yoksa bacak belirsiz kalır. API-Football kullanılmaz.
 """
 
 from __future__ import annotations

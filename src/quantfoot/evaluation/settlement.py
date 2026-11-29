@@ -1,31 +1,144 @@
 """Result fetching and bet settlement shared by the daily pipeline and the bet ledger.
 
-Settlement reuses the exact selection parser used for pricing (`goal_markets.goal_event_mask`)
-on a one-state distribution, so a market can never be priced one way and settled another.
+Settlement reuses the exact selection parser used for pricing (`goal_markets.goal_event_mask`,
+and for corners/cards `corners_cards` event masks) on a one-state distribution, so a market
+can never be priced one way and settled another.
 Bets settle on the 90-minute score: ESPN period line scores give HT = 1st period and
 90' = 1st + 2nd period, so extra time and penalties are excluded.
+Corner and card markets are settled only when a source actually reports the counts
+(ESPN boxscore, FotMob details, or local football-data.co.uk season CSVs). Missing
+stats stay unknown (None); they are never assumed to be zero.
 """
 
 from __future__ import annotations
 
+import csv
+import datetime as dt
+import re
+from pathlib import Path
+
 import numpy as np
 import requests
 
+from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution
 from quantfoot.markets.goal_markets import goal_probability
 
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
+ROOT = Path(__file__).resolve().parents[3]
+FD_SEASON = ROOT / "data" / "global_odds" / "latest" / "season_2627"
+_ESPN_STAT = {"wonCorners": "corners", "yellowCards": "yellows", "redCards": "reds"}
+_IY_CORNER = re.compile(r"^İY Korner (\d+\.5) (Üst|Alt)$")
+_STAT_KEYS = ("corners", "corners_ht", "yellows", "reds")
 
 
-def settle_selection(name: str, ht: tuple[int, int], ft90: tuple[int, int]) -> bool | None:
-    """True / False for a goal-based selection given HT and 90-minute scores; None if unknown."""
-    if name.startswith("DEĞİL(") and name.endswith(")"):  # the complement Nesine offers as "Hayır" (nesine_global)
-        inner = settle_selection(name[len("DEĞİL("):-1], ht, ft90)
-        return None if inner is None else not inner
+def _unwrap(name: str) -> tuple[str, bool]:
+    if name.startswith("DEĞİL(") and name.endswith(")"):
+        return name[len("DEĞİL("):-1], True
+    return name, False
+
+
+def _pair(value) -> tuple[int, int] | None:
+    if value is None or len(value) < 2 or value[0] is None or value[1] is None:
+        return None
+    try:
+        return int(value[0]), int(value[1])
+    except (TypeError, ValueError):
+        return None
+
+
+def stats_from(res: dict | None, **override) -> dict:
+    """Collect corner/card counts from a result dict and/or explicit kwargs (None means missing)."""
+    res = res or {}
+    out = {}
+    for key in _STAT_KEYS:
+        raw = override[key] if key in override and override[key] is not None else res.get(key)
+        out[key] = _pair(raw)
+    return out
+
+
+def is_known_selection(name: str) -> bool:
+    """True if the name is a goal, corner, or card market this module can settle (when stats exist)."""
+    core, _ = _unwrap(name or "")
+    if not core:
+        return False
+    if _IY_CORNER.fullmatch(core) or core.startswith("İlk Korner"):
+        return True
+    try:
+        CornerDistribution(np.ones((2, 2)) / 4).event_mask(core)
+        return True
+    except KeyError:
+        pass
+    try:
+        CardDistribution(np.ones((2, 2, 2, 2)) / 16).event_mask(core)
+        return True
+    except KeyError:
+        pass
+    try:
+        return settle_selection(core, (0, 0), (0, 0)) is not None
+    except (ValueError, KeyError, IndexError):
+        return False
+
+
+def _settle_corner(name: str, corners: tuple[int, int] | None, corners_ht: tuple[int, int] | None) -> bool | None:
+    iy = _IY_CORNER.fullmatch(name)
+    if iy:
+        if corners_ht is None:
+            return None
+        total = corners_ht[0] + corners_ht[1]
+        line, side = float(iy.group(1)), iy.group(2)
+        return total > line if side == "Üst" else total < line
+    if name == "İlk Korner Yok":
+        if corners is None:
+            return None
+        return corners[0] + corners[1] == 0
+    if name.startswith("İlk Korner"):
+        return None  # first-corner side cannot be read from totals
+    if corners is None:
+        return None
+    h, a = corners
+    pmf = np.zeros((h + 1, a + 1))
+    pmf[h, a] = 1.0
+    try:
+        return bool(CornerDistribution(pmf).event_mask(name)[h, a])
+    except KeyError:
+        return None
+
+
+def _settle_card(name: str, yellows: tuple[int, int] | None, reds: tuple[int, int] | None) -> bool | None:
+    if yellows is None or reds is None:
+        return None
+    yh, ya = yellows
+    rh, ra = reds
+    pmf = np.zeros((yh + 1, ya + 1, rh + 1, ra + 1))
+    pmf[yh, ya, rh, ra] = 1.0
+    try:
+        return bool(CardDistribution(pmf).event_mask(name)[yh, ya, rh, ra])
+    except KeyError:
+        return None
+
+
+def settle_selection(
+    name: str,
+    ht: tuple[int, int],
+    ft90: tuple[int, int],
+    corners=None,
+    corners_ht=None,
+    yellows=None,
+    reds=None,
+    stats: dict | None = None,
+) -> bool | None:
+    """True / False for a selection; None if the market or a required stat is unknown.
+
+    Goal markets need only HT and 90-minute scores. Corner/card markets also need
+    the corresponding counts (see ``stats`` / kwargs). Counts are never invented.
+    """
+    core, neg = _unwrap(name)
+    st = stats_from(stats, corners=corners, corners_ht=corners_ht, yellows=yellows, reds=reds)
     h1, a1 = int(ht[0]), int(ht[1])
     h2, a2 = int(ft90[0]) - h1, int(ft90[1]) - a1
     if min(h1, a1, h2, a2) < 0:
         raise ValueError(f"İY skoru maç sonu skorunu aşamaz: İY {ht}, MS {ft90}")
-    if name in ("İlk Gol Ev", "İlk Gol Dep", "İlk Gol Yok"):
+    if core in ("İlk Gol Ev", "İlk Gol Dep", "İlk Gol Yok"):
         # First scorer from the scores alone: only one side scored (in the match, or in the first half);
         # both sides scoring in the same half leaves the order unknown.
         if h1 + a1 + h2 + a2 == 0:
@@ -36,18 +149,68 @@ def settle_selection(name: str, ht: tuple[int, int], ft90: tuple[int, int]) -> b
             first = "Ev" if h2 > 0 else "Dep"
         else:
             return None
-        return name.endswith(first)
+        won = core.endswith(first)
+        return (not won) if neg else won
     g = max(h1, a1, h2, a2) + 1
     joint = np.zeros((g, g, g, g))
     joint[h1, a1, h2, a2] = 1.0
     try:
-        return goal_probability(name, joint) > 0.5
+        won = goal_probability(core, joint) > 0.5
+        return (not won) if neg else won
     except KeyError:
+        pass
+    won = _settle_corner(core, st["corners"], st["corners_ht"])
+    if won is None:
+        won = _settle_card(core, st["yellows"], st["reds"])
+    if won is None:
         return None
+    return (not won) if neg else won
+
+
+def parse_espn_boxscore(payload: dict) -> dict:
+    """Extract [home, away] corner / yellow / red totals from an ESPN summary payload."""
+    teams = ((payload or {}).get("boxscore") or {}).get("teams") or []
+    sides: dict[str, dict] = {}
+    for team in teams:
+        side = team.get("homeAway")
+        vals: dict[str, int] = {}
+        for stat in team.get("statistics") or []:
+            key = _ESPN_STAT.get(stat.get("name"))
+            if not key:
+                continue
+            raw = stat.get("displayValue")
+            if raw is None:
+                raw = stat.get("value")
+            try:
+                vals[key] = int(float(raw))
+            except (TypeError, ValueError):
+                continue
+        if side:
+            sides[side] = vals
+    home, away = sides.get("home") or {}, sides.get("away") or {}
+    out: dict = {}
+    for key in ("corners", "yellows", "reds"):
+        if key in home and key in away:
+            out[key] = [home[key], away[key]]
+    if out:
+        out["stats_source"] = "espn"
+    return out
+
+
+def merge_stats(target: dict, source: dict | None) -> dict:
+    """Copy missing corner/card counts onto ``target`` without touching scores."""
+    if not source:
+        return target
+    for key in _STAT_KEYS:
+        if target.get(key) is None and source.get(key) is not None:
+            target[key] = list(source[key]) if not isinstance(source[key], list) else source[key]
+    if target.get("stats_source") is None and source.get("stats_source"):
+        target["stats_source"] = source["stats_source"]
+    return target
 
 
 def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 15.0) -> dict:
-    """Fetch {'completed', 'status', 'ht', 'ft90'} for one ESPN event (ht / ft90 only when completed)."""
+    """Fetch score and, when the boxscore has them, corner/card totals for one ESPN event."""
     rec: dict = {"completed": False, "status": None}
     if not str(event_id).isdigit():
         rec["status"] = "ESPN dışı maç (manuel sonuç gerekli)"
@@ -57,7 +220,8 @@ def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 1
             r = requests.get(ESPN_SUMMARY.format(slug=s), params={"event": event_id}, timeout=timeout)
             if r.status_code != 200:
                 continue
-            comp = r.json()["header"]["competitions"][0]
+            data = r.json()
+            comp = data["header"]["competitions"][0]
         except Exception as exc:  # network error or unexpected payload: leave pending
             rec["status"] = f"hata: {exc}"
             continue
@@ -70,5 +234,101 @@ def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 1
         rec["status"] = st.get("detail")
         if st.get("completed") and len(h) >= 2 and len(a) >= 2:
             rec.update(completed=True, ht=[h[0], a[0]], ft90=[h[0] + h[1], a[0] + a[1]])
+            rec.update(parse_espn_boxscore(data))
         return rec
     return rec
+
+
+def _norm_team(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+
+
+def _fd_date(value: str) -> dt.date | None:
+    text = (value or "").strip()
+    for fmt in ("%d/%m/%Y", "%d/%m/%y"):
+        try:
+            return dt.datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def football_data_stats(
+    home: str,
+    away: str,
+    day: dt.date | str,
+    *,
+    data_dir: Path | None = None,
+) -> dict | None:
+    """Look up HC/AC/HY/AY/HR/AR in local football-data season CSVs. None if not uniquely matched."""
+    if isinstance(day, str):
+        day = dt.date.fromisoformat(day)
+    folder = data_dir or FD_SEASON
+    if not folder.exists():
+        return None
+    h_key, a_key = _norm_team(home), _norm_team(away)
+    if not h_key or not a_key:
+        return None
+    hits: list[dict] = []
+    for path in sorted(folder.glob("*.csv")):
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as fh:
+                for row in csv.DictReader(fh):
+                    if _fd_date(row.get("Date") or "") != day:
+                        continue
+                    if _norm_team(row.get("HomeTeam") or row.get("Home") or "") != h_key:
+                        continue
+                    if _norm_team(row.get("AwayTeam") or row.get("Away") or "") != a_key:
+                        continue
+                    hits.append(row)
+        except OSError:
+            continue
+    if len(hits) != 1:
+        return None
+    row = hits[0]
+    try:
+        corners = [int(row["HC"]), int(row["AC"])]
+        yellows = [int(row["HY"]), int(row["AY"])]
+        reds = [int(row.get("HR") or 0), int(row.get("AR") or 0)]
+    except (KeyError, TypeError, ValueError):
+        return None
+    return {"corners": corners, "yellows": yellows, "reds": reds, "stats_source": "football-data"}
+
+
+def enrich_results_stats(
+    results: dict,
+    matches: list[dict],
+    *,
+    fetch_espn=fetch_espn_result,
+    fd_lookup=football_data_stats,
+) -> int:
+    """Fill missing corner/card stats on already-scored results. Returns how many records gained stats.
+
+    ``matches`` items: ``{code, home, away, date, espn_id?}``. Scores are not overwritten.
+    Fetchers are injectable so tests never hit the network.
+    """
+    filled = 0
+    by_code = {}
+    for item in matches:
+        code = item.get("code")
+        if code is None:
+            continue
+        by_code[code] = item
+        by_code[str(code)] = item
+    for code, rec in list(results.items()):
+        if not rec.get("completed") or rec.get("corners") is not None:
+            continue
+        info = by_code.get(code) or by_code.get(str(code)) or {}
+        if info.get("espn_id") and fetch_espn is not None:
+            try:
+                merge_stats(rec, fetch_espn(str(info["espn_id"])))
+            except Exception:
+                pass
+        if rec.get("corners") is None and info.get("home") and info.get("away") and info.get("date"):
+            try:
+                merge_stats(rec, fd_lookup(info["home"], info["away"], info["date"]))
+            except Exception:
+                pass
+        if rec.get("corners") is not None or rec.get("yellows") is not None:
+            filled += 1
+    return filled
