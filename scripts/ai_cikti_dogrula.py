@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from collections.abc import Iterable, Mapping
@@ -69,21 +70,26 @@ def _p(x) -> float | None:
     """Olasılık: 0.74, "0,74" ya da "%74" / "74" kabul edilir."""
     if x is None:
         return None
-    s = str(x).strip().replace("%", "").replace(",", ".")
-    if not s:
-        return None
+    s = str(x).strip().replace(",", ".")
+    pct = s.startswith("%") or s.endswith("%")
+    if pct:
+        s = s[1:].strip() if s.startswith("%") else s[:-1].strip()
     try:
         v = float(s)
     except ValueError:
         return None
-    return v / 100.0 if v > 1.0 else v
+    if not math.isfinite(v):
+        return None
+    p = v / 100.0 if pct or v > 1.0 else v
+    return p if 0.0 <= p <= 1.0 else None
 
 
 def _odds(x) -> float | None:
     if x is None or not str(x).strip():
         return None
     try:
-        return float(str(x).strip().replace(",", "."))
+        v = float(str(x).strip().replace(",", "."))
+        return v if math.isfinite(v) else None
     except ValueError:
         return None
 
@@ -108,15 +114,16 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None) -> list[str]
         if re.search(r"çifte\s*şans|^çş\b|^ÇŞ\b|handikap|^h\s*\d", part, re.IGNORECASE):
             issues.append(f"çifte şans/handikap yasak: {part}")
     from quantfoot.coupons.pazar_politikasi import policy_reason
-    pol = policy_reason(raw, p, None, banko=True)  # 29 Kas pazar politikası (banko eşikleri; lig bilinmiyor)
+    valid_p = p is not None and math.isfinite(p) and 0.0 <= p <= 1.0
+    pol = policy_reason(raw, p if valid_p else None, None, banko=True)  # 29 Kas pazar politikası (banko eşikleri; lig bilinmiyor)
     if pol:
         issues.append(pol)
     if odds is None:
         issues.append("oran yok")
     elif not (MIN_ODDS - 1e-9 <= odds <= MAX_ODDS + 1e-9):
         issues.append(f"oran {odds:.2f} (kural {MIN_ODDS:.2f}–{MAX_ODDS:.2f})")
-    if p is None:
-        issues.append("olasılık yok (P yazılmadan bacak önerilmez)")
+    if not valid_p:
+        issues.append("olasılık yok veya geçersiz (P sonlu ve 0–1 aralığında olmalı)")
     elif p < MIN_LEG_P - 1e-9:
         issues.append(f"P %{100 * p:.1f} < %70")
     return list(dict.fromkeys(issues))

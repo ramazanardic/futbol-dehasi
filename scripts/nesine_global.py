@@ -97,6 +97,25 @@ def _sim(a: str, b: str) -> float:
     return max(ratio, jacc, 0.85 * pref)
 
 
+def _fixture_traits(league: str, home: str, away: str) -> tuple[bool, bool, str]:
+    comp = " ".join((league or "").casefold().split())
+    return is_women_match(league, home, away), is_youth_or_reserve_match(league, home, away), comp
+
+
+def _fixture_rank(event, ref: dict, ev_traits: tuple[bool, bool, str], ref_traits: tuple[bool, bool, str],
+                  max_hours: float, threshold: float) -> tuple[float, float, bool] | None:
+    distance = abs((ref["kickoff"] - event.kickoff).total_seconds())
+    if distance > max_hours * 3600 or ev_traits[:2] != ref_traits[:2]:
+        return None
+    sh, sa = _sim(event.home, ref["home"]), _sim(event.away, ref["away"])
+    score = (sh + sa) / 2
+    if score < threshold and distance <= 900 and max(sh, sa) >= 0.85 and min(sh, sa) >= 0.20:
+        # Existing narrow fallback for a renamed team at almost the same kickoff.
+        score = threshold
+    same_comp = bool(ev_traits[2]) and ev_traits[2] == ref_traits[2]
+    return score, -distance, same_comp
+
+
 def _match(
     event,
     candidates: list[dict],
@@ -104,26 +123,37 @@ def _match(
     threshold: float = 0.62,
     league: str = "",
 ) -> tuple[dict | None, float]:
-    best, score = None, 0.0
-    ev_w = is_women_match(league, event.home, event.away)
-    ev_y = is_youth_or_reserve_match(league, event.home, event.away)
+    best_rank = (0.0, float("-inf"), False)
+    best: dict[int, dict] = {}
+    traits = _fixture_traits(league, event.home, event.away)
     for c in candidates:
-        dt_sec = abs((c["kickoff"] - event.kickoff).total_seconds())
-        if dt_sec > max_hours * 3600:
+        c_traits = _fixture_traits(c.get("league", ""), c["home"], c["away"])
+        rank = _fixture_rank(event, c, traits, c_traits, max_hours, threshold)
+        if rank is None:
             continue
-        if is_women_match(c.get("league", ""), c["home"], c["away"]) != ev_w:
-            continue
-        if is_youth_or_reserve_match(c.get("league", ""), c["home"], c["away"]) != ev_y:
-            continue
-        sh, sa = _sim(event.home, c["home"]), _sim(event.away, c["away"])
-        s = (sh + sa) / 2
-        if s < threshold and dt_sec <= 900 and max(sh, sa) >= 0.85 and min(sh, sa) >= 0.20:
-            # same kick-off and one team clearly the same, the other only renamed (e.g. 'R. Wien (Amt)' = 'SK Rapid II',
-            # 'Admira Wacker' = 'Trenkwalder Admira', 'TNS' = 'The New Saints'); analyze_day still checks _consistent
-            s = threshold
-        if s > score:
-            best, score = c, s
-    return (best, score) if score >= threshold else (None, score)
+        if rank > best_rank:
+            best_rank, best = rank, {id(c): c}
+        elif rank == best_rank:
+            best[id(c)] = c
+    score = best_rank[0]
+    if score < threshold or not best:
+        return None, score
+    if len(best) == 1:
+        return next(iter(best.values())), score
+
+    # Independent books may quote the exact same identifiable fixture. An equal rank
+    # for different kickoffs, different named competitions or duplicate rows from
+    # one book is not enough to identify a fixture; do not choose by feed order.
+    tied = list(best.values())
+    sources = {c.get("source") for c in tied}
+    leagues = {" ".join((c.get("league") or "").casefold().split()) for c in tied}
+    leagues.discard("")
+    kickoff = tied[0]["kickoff"]
+    same_teams = all((_norm(c["home"]), _norm(c["away"])) == (_norm(event.home), _norm(event.away)) for c in tied)
+    if same_teams and len(leagues) <= 1 and None not in sources and "" not in sources \
+            and len(sources) == len(tied) and all(c["kickoff"] == kickoff for c in tied):
+        return min(tied, key=lambda c: (_source_rank(c["source"]), c["source"])), score
+    return None, score
 
 
 # ---- reference sources ------------------------------------------------------------------
@@ -744,23 +774,22 @@ def _consistent(event, ref: dict) -> bool:
 
 
 def _owners(events: list, refs: list[dict], leagues: dict | None = None) -> dict[int, object]:
-    """Each reference belongs to the one Nesine event it resembles most (no reference priced twice)."""
-    best: dict[int, tuple[float, object]] = {}
+    """Assign each reference to at most one unambiguously ranked Nesine event."""
+    ref_traits = [(r, _fixture_traits(r.get("league", ""), r["home"], r["away"])) for r in refs]
+    best: dict[int, tuple[tuple[float, float, bool], set]] = {}
     for e in events:
         lg = (leagues or {}).get(getattr(e, "league_code", None), "")
-        ev_w = is_women_match(lg, e.home, e.away)
-        ev_y = is_youth_or_reserve_match(lg, e.home, e.away)
-        for r in refs:
-            if abs((r["kickoff"] - e.kickoff).total_seconds()) > 3 * 3600:
+        traits = _fixture_traits(lg, e.home, e.away)
+        for r, r_traits in ref_traits:
+            rank = _fixture_rank(e, r, traits, r_traits, max_hours=3.0, threshold=0.62)
+            if rank is None or rank[0] < 0.62:
                 continue
-            if is_women_match(r.get("league", ""), r["home"], r["away"]) != ev_w:
-                continue
-            if is_youth_or_reserve_match(r.get("league", ""), r["home"], r["away"]) != ev_y:
-                continue
-            sc = (_sim(e.home, r["home"]) + _sim(e.away, r["away"])) / 2
-            if sc > best.get(id(r), (0.0, None))[0]:
-                best[id(r)] = (sc, e.code)
-    return {k: v[1] for k, v in best.items()}
+            key = id(r)
+            if key not in best or rank > best[key][0]:
+                best[key] = rank, {e.code}
+            elif rank == best[key][0]:
+                best[key][1].add(e.code)
+    return {key: next(iter(codes)) for key, (_, codes) in best.items() if len(codes) == 1}
 
 
 def _absent(r: dict, side: str) -> str:

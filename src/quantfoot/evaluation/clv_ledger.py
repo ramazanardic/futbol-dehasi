@@ -328,9 +328,19 @@ def settle_ledger(
 def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
     """Compute CLV significance, CORP reliability, steam-direction split, and family metrics."""
     all_records = list(load_ledger(ledger_path).values())
-    records = [r for r in all_records if _verified(r)]
-    clvs = [float(r["clv"]) for r in records if r.get("clv") is not None]
-    clv_rep = clv_significance(clvs)
+    verified = [r for r in all_records if _verified(r)]
+    # Keep both source files in the audit ledger but count the first decision
+    # per fixture and selection only once in metrics, regardless of outcome.
+    unique = {}
+    for r in sorted(verified, key=lambda r: (r["recorded_at"], r["id"])):
+        key = (r["code"], r["kickoff_utc"], r["market_key"], r["selection"])
+        unique.setdefault(key, r)
+    records = list(unique.values())
+    closing = [r for r in records if r.get("clv") is not None]
+    clv_rep = clv_significance(
+        [float(r["clv"]) for r in closing],
+        groups=[(r["code"], r["kickoff_utc"]) for r in closing],
+    )
 
     settled = [r for r in records if r.get("won") is not None]
     if settled:
@@ -371,9 +381,10 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
 
     return {
         "total_entries": len(all_records),
-        "n_verified": len(records),
-        "n_unverified": len(all_records) - len(records),
-        "n_with_closing_clv": len(clvs),
+        "n_verified": len(verified),
+        "n_unverified": len(all_records) - len(verified),
+        "n_duplicate_verified": len(verified) - len(records),
+        "n_with_closing_clv": len(closing),
         "n_settled": len(settled),
         "hit_rate": hit_rate,
         "flat_roi": flat_roi,

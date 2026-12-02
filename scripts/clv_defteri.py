@@ -88,9 +88,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"=== {active} CLV Defteri Özeti (kayıt={s['total_entries']}, CLV={s['n_with_closing_clv']}, bitmiş={s['n_settled']}, kanıtsız={s['n_unverified']}) ===")
         if clv["n"] > 0:
             print(
-                f"  CLV: ort={clv['mean_clv']*100:+.2f}%, medyan={clv['median_clv']*100:+.2f}%, "
-                f"t={clv['t_stat']:.2f}, p={clv['p_value_one_sided']:.4f}"
+                f"  CLV: ort={clv['mean_clv']*100:+.2f}%, medyan={clv['median_clv']*100:+.2f}% "
+                f"(benzersiz seçim={clv['n']}, maç={clv['n_units']}, tekrar={s['n_duplicate_verified']})"
             )
+            if clv["p_value_one_sided"] is None:
+                print("  İstatistiksel çıkarım yok: farklı maç sayısı veya değişkenlik yetersiz.")
+            else:
+                print(f"  Maç bazında t={clv['t_stat']:.2f}, p={clv['p_value_one_sided']:.4g}")
+                if clv["ci_95_low"] is not None:
+                    print(f"  %95 GA=[{clv['ci_95_low']*100:+.2f}%, {clv['ci_95_high']*100:+.2f}%]")
         if s["corp_calibration"]:
             cc = s["corp_calibration"]
             print(

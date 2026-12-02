@@ -292,21 +292,47 @@ def market_overrounds(payload: dict, codes: set[int] | None = None, defs: dict[i
     return {k: {"n": len(v), "margin": sum(v) / len(v)} for k, v in acc.items()}
 
 
+def _score_integer(value: object) -> int | None:
+    """Accept explicit nonnegative integers, not nulls, booleans or rounded values."""
+    if type(value) is int:
+        return value if value >= 0 else None
+    if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+        try:
+            return int(value)
+        except ValueError:
+            pass
+    return None
+
+
 def parse_results(payload: dict) -> dict[int, dict]:
     """Nesine event code -> {'completed', 'status', 'ht', 'ft90'} from the live-score feed.
-    Score types: 2 = half time, 3 = 90 minutes (what Nesine settles on), 1 = final incl. extra time."""
+
+    Score types: 2 = half time, 3 = 90 minutes (what Nesine settles on), 1 = final incl. extra time.
+    Invalid or contradictory score records leave that match ungraded, without aborting the day.
+    """
     out: dict[int, dict] = {}
     for m in payload.get("d") or []:
-        try:
-            code = int(m["C"])
-        except (KeyError, TypeError, ValueError):
+        if not isinstance(m, dict) or (code := _score_integer(m.get("C"))) is None:
             continue
-        sc = {e.get("T"): (int(e.get("H", 0)), int(e.get("A", 0))) for e in m.get("ES") or []}
-        rec = {"completed": False, "status": m.get("ST")}
-        ft90 = sc.get(3, sc.get(1) if m.get("ST") == "MS" else None)
-        if m.get("ST") in FINISHED and 2 in sc and ft90 is not None:
-            rec.update(completed=True, ht=list(sc[2]), ft90=list(ft90))
+        status = m.get("ST")
+        rec = {"completed": False, "status": status}
         out[code] = rec
+        scores = m.get("ES")
+        if not isinstance(status, str) or status not in FINISHED or not isinstance(scores, (list, tuple)):
+            continue
+
+        sc: dict[int, tuple[int, int] | None] = {}
+        for e in scores:
+            if not isinstance(e, dict) or (kind := _score_integer(e.get("T"))) not in (1, 2, 3):
+                continue
+            home, away = _score_integer(e.get("H")), _score_integer(e.get("A"))
+            pair = (home, away) if home is not None and away is not None else None
+            # Reject disagreement, including a malformed duplicate of an otherwise valid score.
+            sc[kind] = None if kind in sc and sc[kind] != pair else pair
+        ht = sc.get(2)
+        ft90 = sc.get(3, sc.get(1) if status == "MS" else None)
+        if ht is not None and ft90 is not None and all(h <= f for h, f in zip(ht, ft90)):
+            rec.update(completed=True, ht=list(ht), ft90=list(ft90))
     return out
 
 
