@@ -11,8 +11,7 @@ Kural:
     log P(kupon) = Σ log(1 + EV_i) − log(Nesine oranı) olduğundan bu, Nesine'nin en az kestiği
     (global fiyata en yakın ya da üstünde ödediği) bacakları seçmek demektir.
   * Maç başına tek seçim; Nesine MBS kuralı (kupondaki maç sayısı ≥ bacakların en büyük MBS'i).
-  * Arama dinamik programlamayla kesindir (açgözlü değil): maç başına baskın olmayan adaylar, Nesine
-    oranının logaritması 0.005'lik dilimlerle.
+  * Logaritmik hedef ve olasılıkla tamsayılı optimizasyon. Dilimleme yok; geçersiz kupon yayımlanmaz.
 
 Not: Aynı hedef oran için daha az maç genellikle daha yüksek tutma olasılığı verir, çünkü her ek maç
 Nesine marjını yeniden ekler. Kombine isteniyorsa --min-mac ve --min-olasilik ile sınırlanır
@@ -82,7 +81,6 @@ def _has_full_research(m: dict) -> bool:
     teams = r.get("teams") or {}
     tm = r.get("tm_absences") or {}
     return bool((teams.get("home") and teams.get("away")) or (tm.get("home") and tm.get("away")) or r.get("user_absences"))
-RES = 0.002  # log-odds bucket width
 MIN_LEG_ODDS = SETTINGS_MIN_LEG_ODDS  # user rule: never a selection below 1.20
 MAX_LEGS = SETTINGS_MAX_LEGS  # user rule (19 Nov): at most 7 matches per coupon
 HIGH_TARGET = SETTINGS_HIGH_TARGET   # user rule (20 Nov): from a 20x minimum upwards a coupon may have up to 8 matches
@@ -124,19 +122,27 @@ MAX_PRICE_AGE_OVERRIDE_CAP_H = 24.0  # --max-fiyat-yasi üst sınırı (global_r
 
 def price_age_hours(m: dict, now: dt.datetime) -> float | None:
     t = m.get("ref_fetched_utc")
-    return None if not t else (now - dt.datetime.fromisoformat(str(t).replace("Z", "+00:00"))).total_seconds() / 3600
+    if not t:
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(str(t).replace("Z", "+00:00"))
+        if stamp.utcoffset() is None or now.utcoffset() is None:
+            return None
+        return (now - stamp).total_seconds() / 3600
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 def fmt_ref_age(age_h: float | None) -> str:
-    if age_h is None:
-        return "?"
+    if age_h is None or age_h < 0:
+        return "doğrulanamadı"
     txt = f"{age_h:.1f} sa"
     return f"⚠ {txt}" if age_h > MAX_PRICE_AGE_H + 1e-9 else txt
 
 
 def reference_age_line(matches: list[dict], now: dt.datetime, max_age: float) -> str:
     """Fiyatlı maçların keskin referans yaşı özeti (en genç / en yaşlı) ve kullanılan sınır."""
-    ages = [a for m in matches if m.get("status") == "fiyatlandı" and (a := price_age_hours(m, now)) is not None]
+    ages = [a for m in matches if m.get("status") == "fiyatlandı" and (a := price_age_hours(m, now)) is not None and a >= 0]
     if not ages:
         return f"Referans fiyat yaşı: bilinmiyor (sınır {max_age:g} saat)."
     return (f"Referans (keskin) fiyat yaşı: en genç {min(ages):.1f} sa, en yaşlı {max(ages):.1f} sa; kupon sınırı "
@@ -371,6 +377,8 @@ def candidates(
         if m.get("research_block"):
             continue  # important absence announced after the global price was fetched
         age = price_age_hours(m, now)
+        if mode is not None and (age is None or age < 0):
+            continue  # canlı öneri için kaynağın alınma zamanı kanıtlanmalı
         if age is not None and age > (MAX_PRICE_AGE_H if max_price_age_h is None else max_price_age_h):
             continue  # stale global price (GitHub's scheduler skipped runs); --max-fiyat-yasi yalnız açıkça genişletir
         legs = []
@@ -493,38 +501,105 @@ def candidates(
     return pools
 
 
-def best_coupon(pools: list[list[dict]], target: float, max_legs: int, min_legs: int = 1) -> dict | None:
-    """Maximise Σ log p subject to Π Nesine odds ≥ target, ≤ max_legs, one leg per match, MBS rule."""
-    log_t = math.log(target)
-    tb = math.ceil(log_t / RES)
+def best_coupon(pools: list[list[dict]], target: float, max_legs: int, min_legs: int = 1,
+                *, max_total_odds: float | None = None,
+                probability_fn: Callable[[dict], float] | None = None) -> dict | None:
+    """Maximize calibrated joint probability (independent-match estimate).
 
-    def _bucket(lo: float) -> int:
-        # Reaching the target collapses to one bucket; below it, never round up into the target bucket.
-        return tb if lo >= log_t - 1e-12 else min(int(lo / RES), tb - 1)
+    Binary selection with exact log-odds coefficients instead of rounded bins.
+    Preserve the production portfolio guard with cuts on violating subsets.
+    Fail closed if optimum cannot be verified within the solver budget.
+    """
+    import time
 
-    # state key: (n_legs, max_mbs, bucket) -> (sum_logp, exact_sum_log_odds, legs)
-    states: dict[tuple[int, int, int], tuple[float, float, tuple]] = {(0, 1, 0): (0.0, 0.0, ())}
-    for pool in pools:
-        new = dict(states)
-        for (n, mbs, _), (lp, lo, legs) in states.items():
-            if n >= max_legs:
-                continue
-            for leg in pool:
-                if would_violate(legs, leg):
-                    continue
-                nlo = lo + math.log(leg["odds"])
-                key = (n + 1, max(mbs, leg["mbs"]), _bucket(nlo))
-                val = lp + math.log(leg.get("p_low", leg["p"]))
-                old = new.get(key)
-                # Keep the more probable state; on (near) ties keep the one with the higher odds.
-                if old is None or val > old[0] + 1e-12 or (abs(val - old[0]) <= 1e-12 and nlo > old[1]):
-                    new[key] = (val, nlo, legs + (leg,))
-        states = new
-    finals = [(lp, legs) for (n, mbs, b), (lp, lo, legs) in states.items() if b == tb and n >= max(mbs, min_legs, 1)]
-    if not finals:
+    import numpy as np
+    from scipy.optimize import Bounds, LinearConstraint, milp
+    from scipy.sparse import csr_matrix
+    from quantfoot.coupons.coupon_rules import MAX_CORNER_LEGS, is_corner_name
+
+    max_legs, min_legs = int(max_legs), max(int(min_legs), 1)
+    if max_legs < min_legs or not math.isfinite(target) or target < 1:
         return None
-    _, legs = max(finals, key=lambda x: (x[0], -len(x[1])))
-    return _summary(list(legs))
+    if max_total_odds is not None and (not math.isfinite(max_total_odds) or target >= max_total_odds):
+        return None
+    groups: dict[object, list[int]] = {}
+    legs, values, log_odds, mbs = [], [], [], []
+    for pool_i, pool in enumerate(pools):
+        for leg in pool:
+            try:
+                prob = float(probability_fn(leg) if probability_fn else leg["p"])
+                odd = float(leg["odds"])
+                required = max(1, int(leg.get("mbs", 1)))
+            except (KeyError, TypeError, ValueError, OverflowError):
+                continue
+            if not (0 < prob <= 1 and math.isfinite(odd) and odd > 1 and required <= max_legs):
+                continue
+            idx = len(legs)
+            groups.setdefault(leg.get("code") if leg.get("code") is not None else ("pool", pool_i), []).append(idx)
+            legs.append(leg)
+            values.append(-math.log(prob))
+            log_odds.append(math.log(odd))
+            mbs.append(required)
+    n = len(legs)
+    if len(groups) < min_legs:
+        return None
+
+    rr, cc, vv, lo, hi = [], [], [], [], []
+
+    def row(indices, coefficients, lower=-np.inf, upper=np.inf):
+        rr.extend([len(lo)] * len(indices))
+        cc.extend(indices)
+        vv.extend(coefficients)
+        lo.append(lower)
+        hi.append(upper)
+
+    all_indices = list(range(n))
+    aux = {k: n + i for i, k in enumerate(sorted(set(mbs) - {1}))}
+    dimension = n + len(aux)
+    row(all_indices, [1] * n, min_legs, max_legs)
+    row(all_indices, log_odds, math.log(target),
+        math.log(max_total_odds) if max_total_odds is not None else np.inf)
+    for idxs in groups.values():
+        if len(idxs) > 1:
+            row(idxs, [1] * len(idxs), upper=1)
+    for required, marker in aux.items():
+        # x_i from this MBS group requires marker=1, which requires total legs >= MBS.
+        required_idxs = [i for i, req in enumerate(mbs) if req == required]
+        row(required_idxs + [marker], [1]*len(required_idxs) + [-max_legs], upper=0)
+        row(all_indices + [marker], [1]*n + [-required], lower=0)
+    corners = [i for i, leg in enumerate(legs) if is_corner_name(leg.get("name", ""))]
+    if len(corners) > MAX_CORNER_LEGS:
+        row(corners, [1] * len(corners), upper=MAX_CORNER_LEGS)
+
+    deadline = time.monotonic() + 5.0
+    while (remaining := deadline - time.monotonic()) > 0:
+        ans = milp(c=np.asarray(values + [0]*len(aux)), integrality=np.ones(dimension), bounds=Bounds(0, 1),
+                   constraints=LinearConstraint(csr_matrix((vv, (rr, cc)), shape=(len(lo), dimension)), lo, hi),
+                   options={"mip_rel_gap": 0.0, "time_limit": remaining})
+        if ans.status == 2:
+            return None  # infeasible
+        if ans.status != 0 or ans.x is None:
+            raise RuntimeError("Kupon optimizasyonu tamamlanamadı; en iyi kupon doğrulanmadan önerilmez.")
+        ids = np.flatnonzero(ans.x[:n] > 0.5).tolist()
+        selected = [legs[i] for i in ids]
+        if selected:
+            odd = math.prod(float(l["odds"]) for l in selected)
+            count_ok = min_legs <= len(ids) <= max_legs and len(ids) >= max(mbs[i] for i in ids)
+            if (count_ok and odd >= target - 1e-10
+                    and (max_total_odds is None or odd < max_total_odds - 1e-10)
+                    and not would_violate(selected[:-1], selected[-1])):
+                result = _summary(selected)
+                if probability_fn is not None:
+                    result["probability_model"] = result["probability"]
+                    result["probability"] = math.exp(-sum(values[i] for i in ids))
+                    result["ev"] = result["probability"] * odd - 1.0
+                return result
+        if not ids:
+            return None
+        # Exact no-good cut (also excludes this assignment when min-odds tolerance caused it).
+        chosen = set(ids)
+        row(all_indices, [1 if i in chosen else -1 for i in all_indices], upper=len(ids) - 1)
+    raise RuntimeError("Kupon optimizasyonu zaman sınırında kaldı; doğrulanmamış sonuç önerilmez.")
 
 
 def _summary(legs: list[dict]) -> dict:
@@ -887,27 +962,27 @@ def read_bulletin_odds(reads: int = RECHECK_READS, gap_s: float = RECHECK_GAP_S
     import time
     low: dict[int, dict[str, float]] = {}
     high: dict[tuple[int, str], float] = {}
-    for r in range(reads):
+    for r in range(max(1, reads)):
         if r:
             time.sleep(gap_s)
-        current = {}
+        current: dict[int, dict[str, float]] = {}
         try:
             events = parse_bulletin(fetch_bulletin())
         except Exception:
-            events = []
-        if not events:
-            continue
+            return {}, {}
         for e in events:
             code = int(e.code)
-            book = current.setdefault(code, {})
-            for s in e.selections:
-                k = selection_key(s)
-                if r and low and k not in low.get(code, {}):
+            for selection in e.selections:
+                k = selection_key(selection)
+                odd = selection.odds
+                if not math.isfinite(odd) or odd <= 1 or (r and k not in low.get(code, {})):
                     continue
-                book[k] = min(book.get(k, s.odds), low.get(code, {}).get(k, s.odds), s.odds)
-                high[(code, k)] = max(high.get((code, k), s.odds), s.odds)
-        if current:
-            low = current
+                book = current.setdefault(code, {})
+                book[k] = min(book.get(k, odd), low.get(code, {}).get(k, odd), odd)
+                high[(code, k)] = max(high.get((code, k), odd), odd)
+        if not current:
+            return {}, {}
+        low = current
     flicker = {ck: (low[ck[0]][ck[1]], hi) for ck, hi in high.items()
                if ck[1] in low.get(ck[0], {}) and hi - low[ck[0]][ck[1]] > 1e-9}
     return low, flicker
@@ -953,8 +1028,7 @@ def apply_live_odds(matches: list[dict], live: dict[int, dict[str, float]]) -> d
 def live_odds_note(stats: dict) -> str:
     """Kullanıcıya/rapora tek satır: canlı bülten eşleşmesi."""
     if not stats.get("live_read"):
-        return ("⚠ Canlı Nesine bülteni okunamadı: oranlar analiz anındaki bültenden. Bu durumda kupon son kontrolde "
-                "bacakları doğrulayamaz; oynamadan önce Nesine'de her oranı kontrol et.")
+        return "⚠ Canlı Nesine bülteni okunamadı veya doğrulanamadı; arşiv oranı ile öneri yapılmaz."
     return (f"Canlı Nesine bülteni: {stats['kept']} seçim eşleşti ({stats['lowered']} oran düştü, {stats['raised']} yükseldi — "
             f"canlı oran esas); {stats['dropped']} seçim Nesine'de artık yok (kapalı pazar / askıda sonuç / değişen çizgi / "
             "bültenden kalkan maç) ve kupondan düşürüldü.")
@@ -1027,7 +1101,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     ap.add_argument("--espn", action="store_true", help="Keskin olmayan global büro/ESPN referanslı maçları da kullan")
     ap.add_argument("--aile", choices=tuple(FAMILIES), default="karma",
                     help="Kupon ailesi: " + "; ".join(f"{k} = {v}" for k, v in FAMILIES.items()))
-    ap.add_argument("--tampon", type=float, default=0.05,
+    ap.add_argument("--tampon", type=float, default=0.0,
                     help="Kupon minimumun bu oranda üstüne kurulur (varsayılan 0.05 = %%5: 5x için en az 5,25); "
                          "minimumun altı yine asla verilmez")
     ap.add_argument("--mac-limit", type=int, default=None,
@@ -1124,6 +1198,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         use_tm=bool(args.tm) and not args.no_tm,
     )
     kickoff = {int(m["code"]): dt.datetime.fromisoformat(m["kickoff_iso"]) for m in matches}
+    by_code = {int(m["code"]): m for m in matches}
     # Araştırma notları (tahminler/grokbottahmin/arastirma/<gün>/): yalnız veto (elenir) ve uyarı (işaret); P'ye dokunmaz.
     notes = AN.load_day(args.tarih, root=AI_AREA / "arastirma")
     now = dt.datetime.now(TSI)
@@ -1147,9 +1222,12 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     live, _ = read_bulletin_odds()
     live_stats = apply_live_odds(matches, live)
     print(live_odds_note(live_stats))
+    if not live_stats["live_read"]:
+        print("Canlı oranlar doğrulanamadı; kupon önerilmedi.")
+        return None
     rebuilt = False
     last_plans: list[dict] = []
-    # Build with a margin over the minimum: Nesine lowers odds towards kick-off and flickers between two prices
+    # Optional user-selected margin over the minimum: Nesine odds can flicker between reads
     # (20 Nov: coupons built at 5.00-5.04 were 4.86-4.93 minutes later). The minimum itself stays the hard floor.
     build_target = args.hedef * (1 + max(args.tampon, 0.0))
     for attempt in range(MAX_BUILD_ATTEMPTS):
@@ -1183,7 +1261,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         if stale and attempt == 0:
             print(f"⚠ {stale} maçın global fiyatı {max_age:g} saatten eski: kupona alınmadı (KUPON_REHBERI §1: fiyatı tazele).")
 
-        max_legs = min(pol.max_legs, args.max_mac or max_legs_for(args.hedef)) if pol.name == "banko" else (args.max_mac or max_legs_for(args.hedef))
+        max_legs = min(KM.S.BANKO_HARD_MAX_LEGS if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS else pol.max_legs, args.max_mac or max_legs_for(args.hedef))
         prior = prior_coupon_codes(args.tarih, args.hedef, args.aile) if args.max_ortak >= 0 else set()
         if prior and attempt == 0:
             print(f"Bugünkü diğer kuponlarda {len(prior)} maç var: her kupon bunlardan en çok {args.max_ortak} tanesini paylaşır.")
@@ -1205,12 +1283,17 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                 n_used[leg["code"]] = n_used.get(leg["code"], 0) + 1
             free = drop_conflicts([p for p in pools if n_used.get(p[0]["code"], 0) < args.mac_limit], chosen)
 
+            def solve(pl, target, *, max_legs, min_legs=1):
+                cap = KM.S.BANKO_MAX_TOTAL_ODDS if pol.name == "banko" else None
+                return best_coupon(pl, target, max_legs, min_legs, max_total_odds=cap,
+                                   probability_fn=lambda leg: KM.leg_effective_prob(leg, pol.name))
+
             def build(pl):
                 use_opt = args.bacak is not None or args.en_fazla_bacak is not None or pol.name != "banko"
                 if use_opt and args.yontem != "guvenli":
                     plan = plan_target_coupon(
                         pl, build_target, args.min_mac, max_legs,
-                        exact=args.bacak is not None, banko=pol.name == "banko", best_fn=best_coupon,
+                        exact=args.bacak is not None, banko=pol.name == "banko", best_fn=solve,
                     )
                     last_plans.append(plan)
                     if plan.get("warning"):
@@ -1219,14 +1302,22 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                         return None
                     return plan["coupon"]
                 return (safest_first_coupon(pl, build_target, max_legs, partial=not coupons) if args.yontem == "guvenli"
-                        else best_coupon(pl, build_target, max_legs, args.min_mac))
+                        else solve(pl, build_target, max_legs=max_legs, min_legs=args.min_mac))
 
-            c = build(free)
+            try:
+                c = build(free)
+            except RuntimeError as exc:
+                print(exc)
+                return None
             shared = [leg for leg in (c or {}).get("legs", []) if leg["code"] in prior]
             if c is not None and args.max_ortak >= 0 and len(shared) > args.max_ortak:
                 # keep the most reliable shared legs' matches, drop the other earlier-coupon matches and rebuild
                 keep = {leg["code"] for leg in sorted(shared, key=lambda x: -x["p_low"])[:args.max_ortak]}
-                c = build([p for p in free if p[0]["code"] not in prior or p[0]["code"] in keep])
+                try:
+                    c = build([p for p in free if p[0]["code"] not in prior or p[0]["code"] in keep])
+                except RuntimeError as exc:
+                    print(exc)
+                    return None
             if c is None:
                 break
             coupons.append(c)
@@ -1239,12 +1330,26 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         change_notes = recheck_odds(coupons, live, flicker) if coupons else []
         eff_min_odds = MIN_LEG_ODDS if pol.name == "banko" else args.min_oran
         invalid = [c for c in coupons if any(kickoff[int(x["code"])] <= now
-                   or live.get(int(x["code"]), {}).get(x["key"], 0) < eff_min_odds for x in c["legs"])
-                   or (c.get("reached") is not False and math.prod(x["odds"] for x in c["legs"]) < args.hedef - 1e-9)]
-        if attempt < MAX_BUILD_ATTEMPTS - 1 and invalid:
-            apply_live_odds(matches, live)
-            rebuilt = True
-            continue
+                   or live.get(int(x["code"]), {}).get(x["key"], 0) < eff_min_odds
+                   or (age := price_age_hours(by_code[int(x["code"])], now)) is None or not 0 <= age <= max_age
+                   for x in c["legs"])
+                   or (c.get("reached") is not False and math.prod(x["odds"] for x in c["legs"]) < args.hedef - 1e-9)
+                   or (pol.name == "banko" and (math.prod(x["odds"] for x in c["legs"]) >= KM.S.BANKO_MAX_TOTAL_ODDS - 1e-9
+                       or any(x["odds"] > pol.max_leg_odds + 1e-9 for x in c["legs"])))]
+        if coupons and not live:
+            print("Son canlı kontrol başarısız; kupon önerilmedi.")
+            return None
+        if coupons:
+            # Do not fail every live run because an unrelated quote moves. Re-optimize
+            # when a selected price differs or a selected leg fails the final checks.
+            changed = any(x.get("status") != "kontrol edildi" for c in coupons for x in c["legs"])
+            if attempt < MAX_BUILD_ATTEMPTS - 1 and (invalid or changed):
+                apply_live_odds(matches, live)
+                rebuilt = True
+                continue
+            if changed and not invalid:
+                print("Seçilen oranlar kararlı değil; en iyi kupon yeniden doğrulanamadı, öneri yok.")
+                return None
         break
     if rebuilt:
         change_notes.insert(0, "Son bülten kontrolünden sonra kupon güncel oranlarla yeniden kuruldu")

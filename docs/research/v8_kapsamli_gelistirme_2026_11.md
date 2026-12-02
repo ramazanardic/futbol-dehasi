@@ -150,6 +150,8 @@ ortak ve eşittir.
 
 ## 7. Keskin–Yumuşak (Sharp-vs-Soft) Gecikme ve Steam Yönü Motoru (v8.5)
 
+> **Giriş anı ROI uyarısı:** Aşağıdaki yön kırılımı, açılıştan sonra oluşan kapanış hareketiyle geriye dönük gruplamadır. Aynı anda Nesine’de alınabilir fiyatlarla yapılmış ileriye dönük bir test değildir; +%19,18 bu şekilde yorumlanmamalıdır.
+
 - **Kod:** `src/quantfoot/markets/line_movement.py` (`analyze_line_movement`, `sharp_soft_edge`, `backtest_sharp_soft_and_steam`) ve `scripts/clv_analiz.py --steam`.
 - **Gerçek Veri Doğrulaması (`data/tipsaudit.csv`, `n = 7.348` maç, açılış Pinnacle Power-devig vs `best_soft_*`, maç başına en fazla 1 bacak):**
 

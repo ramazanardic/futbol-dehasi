@@ -85,44 +85,55 @@ def allowed(leg: dict) -> str | None:
     return mode_banned_reason(leg.get("name") or "", banko=False)  # KG Var tekli listede P ≥ 0,60 ile açık (t287u)
 
 
-def build_list(pools: list[list[dict]], min_odds: float, n: int) -> list[dict]:
+def build_list(pools: list[list[dict]], min_odds: float, n: int, *,
+               strict_odds: bool = False, ms12_only: bool = False) -> list[dict]:
     rows = []
     for pool in pools:
-        ok = [x for x in pool if x["odds"] + 1e-9 >= min_odds and float(x["p"]) + 1e-12 >= HARD_MIN_P and not allowed(x)]
+        ok = [x for x in pool if (x["odds"] > min_odds if strict_odds else x["odds"] >= min_odds)
+              and float(x["p"]) + 1e-12 >= HARD_MIN_P and not allowed(x)
+              and x.get("diagnosis_ok", True)
+              and (not ms12_only or x["name"] in ("MS 1", "MS 2"))]
         if not ok:
             continue
-        ok.sort(key=lambda x: -float(x["p"]))
+        ok.sort(key=lambda x: (-float(x["p"]), -x["odds"], x["name"]))
         best = ok[0]
         alts = []
         for x in ok[1:]:
-            if x["name"] not in {a["name"] for a in alts}:
+            if x["name"] != best["name"] and x["name"] not in {a["name"] for a in alts}:
                 alts.append(x)
             if len(alts) == 3:
                 break
         rows.append({**best, "alternatifler": [{"name": a["name"], "p": a["p"], "odds": a["odds"]} for a in alts]})
-    rows.sort(key=lambda r: -float(r["p"]))
+    rows.sort(key=lambda r: (-float(r["p"]), -r["odds"], str(r["code"])))
     return rows[:n]
 
 
-def to_markdown(date: str, min_odds: float, rows: list[dict], n: int) -> str:
-    L = [f"# Tekli liste — {date}, oran ≥ {min_odds:.2f}, en iyi {n}", "",
-         f"Üretim: {dt.datetime.now().strftime('%Y-%m-%d %H:%M')} TSİ. Maç başına 1 seçim; her maçta oranı ≥ {min_odds:.2f} olan "
-         "izinli bütün pazar/kombinasyonlar arasından en yüksek kalibre P. Çifte şans ve 0.5/1.5 Alt yasak. "
-         "Oynamadan önce oranı yeniden kontrol et. Garanti yok; Nesine payı yüzünden uzun vadede beklenen değer negatiftir.", "",
-         "| # | Saat | Maç | Lig | Seçim | Oran | P | Neden (aynı maçta en iyi 3 alternatif) | Form | Kadro/motivasyon |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+def to_markdown(date: str, min_odds: float, rows: list[dict], n: int, *,
+                strict_odds: bool = False, ms12_only: bool = False, candidate_count: int | None = None,
+                live_verified: bool = True, as_of: dt.datetime | None = None) -> str:
+    op = ">" if strict_odds else "≥"
+    ts = as_of or dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
+    L = [f"# Tekli liste — {date}, oran {op} {min_odds:.2f}, en iyi {n}", "",
+         f"Üretim: {ts:%Y-%m-%d %H:%M} TSİ. Maç başına 1 seçim; her maçta oranı {op} {min_odds:.2f} olan "
+         + ("MS 1/MS 2 arasından " if ms12_only else "izinli bütün pazarlardan ")
+         + "en yüksek kalibre P seçildi. Başa baş P = 1 / oran; EV gerçekleşmiş getiri değildir.", "",
+         f"Kurala uyan maç: {candidate_count if candidate_count is not None else len(rows)}. Gösterilen: {len(rows)}/{n}.", "",
+         "| # | Saat | Maç | Lig | Seçim | Oran | Model P | Başa baş P | EV | Diğer uygun seçimler | Form | Kadro/motivasyon |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    if not live_verified:
+        L[2:2] = ["> Canlı Nesine bülteni doğrulanamadı; oynanabilir öneri yok.", ""]
     for i, r in enumerate(rows, 1):
         alts = "; ".join(f"{a['name']} %{100 * a['p']:.0f} @ {a['odds']:.2f}" for a in r["alternatifler"]) or "başka uygun seçim yok"
         home, away = (r["match"].split(" - ", 1) + [""])[:2]
         L.append(f"| {i} | {r['kickoff'][11:16]} | {r['match']} | {r['league']} | {r['name']} | {r['odds']:.2f} | %{100 * r['p']:.1f} | "
-                 f"{alts} | {form_note(home, away)} | {context_note(r)} |")
+                 f"%{100/r['odds']:.1f} | %{100*(r['p']*r['odds']-1):+.1f} | {alts} | {form_note(home, away)} | {context_note(r)} |")
     if not rows:
-        L.append("| — | — | Kurala uyan seçim yok (kural gevşetilmedi) | | | | | | | |")
+        L.append("| — | — | Kurala uyan seçim yok (kural gevşetilmedi) | | | | | | | | | |")
     return "\n".join(L) + "\n"
 
 
 def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = None,
-        live_odds: bool = True) -> Path | None:
+        live_odds: bool = True, strict_odds: bool = False, ms12_only: bool = False) -> Path | None:
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
     import nesine_kupon as NK
@@ -135,16 +146,21 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
     if max_age > NK.MAX_PRICE_AGE_H + 1e-9:
         print(NK.stale_override_warning(max_age))
     print(NK.reference_age_line(matches, now, max_age))
+    verified = False
     if live_odds:
         # 29 Kas: tekli liste de canlı Nesine oranıyla kurulur; kapanmış pazar/askıdaki seçim listeye girmez.
         live, _ = NK.read_bulletin_odds()
+        verified = bool(live)
         print(NK.live_odds_note(NK.apply_live_odds(matches, live)))
     pools = NK.candidates(matches, now, max(1.20, min_odds), HARD_MIN_P, allow_espn=False, keep_all=True,
-                          mode="tekli", notes=notes, max_price_age_h=max_age)
-    rows = build_list(pools, min_odds, n)
-    out = NK.AI_AREA / date / f"tekli_{min_odds:.2f}_{n}.md"
+                          mode="tekli", notes=notes, max_price_age_h=max_age) if verified else []
+    ranked = build_list(pools, min_odds, len(pools), strict_odds=strict_odds, ms12_only=ms12_only)
+    rows = ranked[:n]
+    suffix = ("_ust" if strict_odds else "") + ("_ms12" if ms12_only else "")
+    out = NK.AI_AREA / date / f"tekli_{min_odds:.2f}_{n}{suffix}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(to_markdown(date, min_odds, rows, n), encoding="utf-8")
+    out.write_text(to_markdown(date, min_odds, rows, n, strict_odds=strict_odds, ms12_only=ms12_only,
+                               candidate_count=len(ranked), live_verified=verified, as_of=now), encoding="utf-8")
     print(out.read_text(encoding="utf-8"))
     print(f"-> {out}")
     return out

@@ -47,13 +47,19 @@ def load_matches(path: Path | None = None, since: str = "2018-07-01") -> pd.Data
     return df
 
 
-def gfi_share_prior() -> dict[str, float]:
+def gfi_share_prior(*, as_of: str | pd.Timestamp | None = None) -> dict[str, float]:
+    """External aggregates must use only matches strictly earlier than as_of."""
     f = ROOT / "data" / "gfi" / "lig_yari_dakika_gfi.csv"
     if not f.exists():
         return {}
     t = pd.read_csv(f, comment="#")
+    if as_of is not None:
+        if "son" not in t:
+            return {}
+        t = t[pd.to_datetime(t["son"], errors="coerce") < pd.Timestamp(as_of)]
     m = dict(zip(t.lig, t.iy_payi))
-    return {div: float(m[code]) for div, code in ym.DIV_TO_GFI.items() if code in m} | {"_genel": float(m.get("_genel", ym.DEFAULT_FIRST_HALF_SHARE))}
+    return ({div: float(m[code]) for div, code in ym.DIV_TO_GFI.items() if code in m}
+            | ({"_genel": float(m["_genel"])} if "_genel" in m else {}))
 
 
 # ----------------------------------------------------------------------------------------------
@@ -72,8 +78,6 @@ class FeatureConfig:
 
 def build_features(df: pd.DataFrame, cfg: FeatureConfig | None = None, progress: bool = False) -> pd.DataFrame:
     cfg = cfg or FeatureConfig()
-    prior = gfi_share_prior()
-    g_prior = prior.get("_genel", ym.DEFAULT_FIRST_HALF_SHARE)
     out_cols = ["lam_m", "mu_m", "s_h", "s_a", "s_lig", "ch_m", "ca_m", "c_vm"]
     feats = np.full((len(df), len(out_cols)), np.nan)
     dates = df.MatchDate.to_numpy()
@@ -86,6 +90,8 @@ def build_features(df: pd.DataFrame, cfg: FeatureConfig | None = None, progress:
     HH, HA = df.HTHome.to_numpy(float), df.HTAway.to_numpy(float)
     CH, CA = df.HomeCorners.to_numpy(float), df.AwayCorners.to_numpy(float)
     for wi, D in enumerate(week_starts):
+        prior = gfi_share_prior(as_of=D)
+        g_prior = prior.get("_genel", ym.DEFAULT_FIRST_HALF_SHARE)
         D64, E64 = np.datetime64(D), np.datetime64(D + pd.Timedelta(days=7))
         lo64 = np.datetime64(D - pd.Timedelta(days=cfg.window_days))
         for div, idx in by_div.items():

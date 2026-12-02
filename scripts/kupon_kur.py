@@ -163,6 +163,8 @@ def main() -> None:
                     help="Tekli liste: maç başına oranı ≥ --min-oran olan en yüksek kalibre P'li izinli seçim, en iyi --adet")
     ap.add_argument("--min-oran", type=float, default=1.50, help="Tekli liste: seçim başına en düşük Nesine oranı")
     ap.add_argument("--adet", type=int, default=5, help="Tekli liste: kaç maç")
+    ap.add_argument("--kesin-ust", action="store_true", help="Tekli liste: alt sınırla aynı oranı dahil etme")
+    ap.add_argument("--ms12", action="store_true", help="Tekli liste: yalnız MS 1 ve MS 2")
     ap.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
     ap.add_argument("--tur", type=int, default=8, help="En çok yeniden kurma turu")
     ap.add_argument("--mod", choices=("banko", "risk"), default="banko",
@@ -179,7 +181,8 @@ def main() -> None:
         import tekli_liste
         if args.min_oran < 1.20:
             ap.error("--min-oran en az 1,20")
-        tekli_liste.run(args.tarih, args.min_oran, max(1, args.adet), max_price_age_h=args.max_fiyat_yasi)
+        tekli_liste.run(args.tarih, args.min_oran, max(1, args.adet), max_price_age_h=args.max_fiyat_yasi,
+                        strict_odds=args.kesin_ust, ms12_only=args.ms12)
         return
     if args.hedef is None:
         ap.error("--hedef gerekli (ya da --tekli)")

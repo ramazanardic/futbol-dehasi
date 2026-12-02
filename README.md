@@ -74,3 +74,6 @@ Kural testleri (`tests/test_ramazan_kurallari.py`, `tests/test_ai_cikti_dogrula.
 bunları gevşeten değişiklik birleştirilmez. Değişiklik için dal + PR açın, CI yeşilken birleştirin; force-push yok.
 
 Eski ayrıntılı komut kataloğu ve çalışma notları: [docs/REHBER.md](docs/REHBER.md).
+
+Kupon araması, 1,40 üstü tekli ve dokuz yönlü özel pazar taraması:
+[Seçim ve doğrulama rehberi](docs/SECIM_DOGRULAMA.md).
