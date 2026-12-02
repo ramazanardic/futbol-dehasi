@@ -18,7 +18,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 import math
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Hashable, Iterable, Mapping, Sequence
 
 import numpy as np
 from scipy.optimize import minimize_scalar
@@ -37,11 +37,12 @@ class CLVReport:
     median_clv: float
     std_clv: float
     positive_rate: float
-    t_stat: float
-    p_value_one_sided: float
-    ci_95_low: float
-    ci_95_high: float
+    t_stat: float | None
+    p_value_one_sided: float | None
+    ci_95_low: float | None
+    ci_95_high: float | None
     min_n_for_95pct_power: int | None
+    n_units: int
 
 
 @dataclass(frozen=True)
@@ -117,56 +118,68 @@ def compute_clv(
     raise ValueError("Either closing_fair_prob or closing_odds must be provided.")
 
 
+# Require enough distinct fixtures (or other supplied blocks) before printing inferential statistics.
+MIN_CLV_INFERENCE_UNITS = 10
+
+
 def clv_significance(
     clv_values: Sequence[float],
     *,
+    groups: Sequence[Hashable] | None = None,
     n_bootstrap: int = 2000,
     seed: int = 42,
 ) -> CLVReport:
-    """Evaluate statistical significance of observed CLV values with Student-t & bootstrap CI."""
-    arr = np.asarray([float(x) for x in clv_values if x is not None and math.isfinite(float(x))], dtype=float)
-    n = int(arr.size)
-    if n == 0:
-        return CLVReport(0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, None)
+    """Describe all picks; infer only over equally weighted independent units.
 
-    mean_v = float(np.mean(arr))
-    med_v = float(np.median(arr))
-    std_v = float(np.std(arr, ddof=1)) if n > 1 else 0.0
-    pos_rate = float(np.mean(arr > 0.0))
+    Supply a fixture/block id for every value when picks share a fixture/block.
+    Within a group we average picks, so a fixture with more legs has no extra
+    inferential weight. The t-test and bootstrap apply to these group means,
+    while `mean_clv` and the other descriptive fields apply to the picks.
+    """
+    keys = range(len(clv_values)) if groups is None else groups
+    by_group: dict[Hashable, list[float]] = defaultdict(list)
+    values = []
+    for value, key in zip(clv_values, keys, strict=True):
+        if value is not None and math.isfinite(float(value)):
+            values.append(float(value))
+            by_group[key].append(float(value))
 
-    if n > 1 and std_v > 1e-12:
-        t_stat = mean_v / (std_v / math.sqrt(n))
-        p_one = float(student_t.sf(t_stat, df=n - 1))
-    else:
-        t_stat = 0.0
-        p_one = 0.5 if mean_v == 0.0 else (0.0 if mean_v > 0.0 else 1.0)
-
-    if n > 1 and n_bootstrap > 0:
-        rng = np.random.default_rng(seed)
-        idx = rng.integers(0, n, size=(int(n_bootstrap), n))
-        boot_means = np.mean(arr[idx], axis=1)
-        ci_lo = float(np.quantile(boot_means, 0.025))
-        ci_hi = float(np.quantile(boot_means, 0.975))
-    else:
-        ci_lo, ci_hi = mean_v, mean_v
-
-    # One-sided alpha=0.05, power=0.95 => (z_0.95 + z_0.95)^2 = (1.6449 + 1.6449)^2 ≈ 10.822
-    if mean_v > 1e-6 and std_v > 1e-12:
-        min_n = int(math.ceil(10.822 * ((std_v / mean_v) ** 2)))
-    else:
-        min_n = None
+    n = len(values)
+    n_units = len(by_group)
+    t_stat = p_one = ci_lo = ci_hi = min_n = None
+    if n_units >= MIN_CLV_INFERENCE_UNITS:
+        units = np.asarray([np.mean(v) for v in by_group.values()])
+        unit_std = float(np.std(units, ddof=1))
+        if unit_std > 1e-12:
+            unit_mean = float(np.mean(units))
+            t_stat = unit_mean / (unit_std / math.sqrt(n_units))
+            p_one = float(student_t.sf(t_stat, df=n_units - 1))
+            if n_bootstrap > 0:
+                rng = np.random.default_rng(seed)
+                # Bound memory independently of ledger size.
+                batch = max(1, 1_000_000 // n_units)
+                boot_means = np.empty(n_bootstrap)
+                for start in range(0, n_bootstrap, batch):
+                    stop = min(n_bootstrap, start + batch)
+                    idx = rng.integers(0, n_units, size=(stop - start, n_units))
+                    boot_means[start:stop] = np.mean(units[idx], axis=1)
+                ci_lo, ci_hi = map(float, np.quantile(boot_means, (.025, .975)))
+            # One-sided alpha=.05 and power=.95; approximate count of independent units.
+            if unit_mean > 1e-6:
+                min_n = math.ceil(10.822 * (unit_std / unit_mean) ** 2)
 
     return CLVReport(
         n=n,
-        mean_clv=round(mean_v, 6),
-        median_clv=round(med_v, 6),
-        std_clv=round(std_v, 6),
-        positive_rate=round(pos_rate, 5),
-        t_stat=round(t_stat, 4),
-        p_value_one_sided=round(p_one, 6),
-        ci_95_low=round(ci_lo, 6),
-        ci_95_high=round(ci_hi, 6),
+        mean_clv=round(float(np.mean(values)), 6) if n else 0.0,
+        median_clv=round(float(np.median(values)), 6) if n else 0.0,
+        std_clv=round(float(np.std(values, ddof=1)), 6) if n > 1 else 0.0,
+        positive_rate=round(sum(x > 0 for x in values) / n, 5) if n else 0.0,
+        t_stat=round(t_stat, 4) if t_stat is not None else None,
+        p_value_one_sided=p_one,
+        ci_95_low=ci_lo,
+        ci_95_high=ci_hi,
         min_n_for_95pct_power=min_n,
+        n_units=n_units,
     )
 
 
@@ -430,6 +443,7 @@ def evaluate_tipsaudit_csv(
     open_odds: list[list[float]] = []
     outcomes: list[int] = []
     clvs: list[float] = []
+    clv_fixtures: list[tuple[str, str, str]] = []
     won_flags: list[int] = []
     res_map = {"1": 0, "X": 1, "2": 2}
 
@@ -452,8 +466,11 @@ def evaluate_tipsaudit_csv(
             clv_raw = row.get("prediction_clv_pct")
             if clv_raw not in (None, ""):
                 try:
-                    clvs.append(float(clv_raw) / 100.0)
-                    won_flags.append(int(row.get("prediction_won") or 0))
+                    clv = float(clv_raw) / 100.0
+                    won = int(row.get("prediction_won") or 0)
+                    clvs.append(clv)
+                    clv_fixtures.append((row.get("kickoff_utc", ""), row.get("home", ""), row.get("away", "")))
+                    won_flags.append(won)
                 except ValueError:
                     pass
 
@@ -491,7 +508,7 @@ def evaluate_tipsaudit_csv(
     return {
         "n_matches": n,
         "devig_benchmark": devig_bench,
-        "clv_report": clv_significance(clvs),
+        "clv_report": clv_significance(clvs, groups=clv_fixtures),
         "open_vs_close_pool": open_vs_close,
         "prediction_hit_rate": round(float(np.mean(won_flags)), 5) if won_flags else None,
     }

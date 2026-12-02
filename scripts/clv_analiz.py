@@ -92,9 +92,14 @@ def main(argv: list[str] | None = None) -> int:
         clv = tb["clv_report"]
         print(
             f"  CLV (n={clv['n']}): mean={clv['mean_clv']*100:+.2f}%, median={clv['median_clv']*100:+.2f}%, "
-            f"pos={clv['positive_rate']*100:.1f}%, t={clv['t_stat']:.2f}, p={clv['p_value_one_sided']:.4f}, "
-            f"95% CI=[{clv['ci_95_low']*100:+.2f}%, {clv['ci_95_high']*100:+.2f}%]"
+            f"pos={clv['positive_rate']*100:.1f}% (maç={clv['n_units']})"
         )
+        if clv["p_value_one_sided"] is None:
+            print("  İstatistiksel çıkarım yok: farklı maç sayısı veya değişkenlik yetersiz.")
+        else:
+            print(f"  Maç bazında t={clv['t_stat']:.2f}, p={clv['p_value_one_sided']:.4g}")
+            if clv["ci_95_low"] is not None:
+                print(f"  %95 GA=[{clv['ci_95_low']*100:+.2f}%, {clv['ci_95_high']*100:+.2f}%]")
     if "sharp_soft_steam" in out:
         ss = out["sharp_soft_steam"]
         print(f"\n=== Sharp-vs-Soft EV & Steam Yönü Backtesti (n={ss['n_matches']}, devig={ss['devig_method']}) ===")

@@ -172,14 +172,14 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                         kickoff = kickoff.replace(tzinfo=TSI)
                     if kickoff <= now:
                         issues.append(f"{leg.get('mac')} — maç başladı")
-                    if live_odds:
+                    if not live_odds:
+                        issues.append(f"{leg.get('mac')} — canlı Nesine oranı doğrulanamadı")
+                    else:
                         current = live_odds.get(int(saved["code"]), {}).get(saved["key"])
                         if current is None:
                             issues.append(f"{leg.get('mac')} — seçim bültende açık değil")
                         elif checked_odds is None or abs(current - checked_odds) > 1e-9:
                             issues.append(f"{leg.get('mac')} — Nesine oranı değişti ({current:.2f})")
-                    elif saved.get("status") not in ("kontrol edildi", None):
-                        issues.append(f"{leg.get('mac')} — {saved.get('status')}")
                     # Reuse the same diagnosis inputs the builder used.
                     payload = {**saved, "name": name, "odds": checked_odds, "p": _f(before_rules)}
             dec = leg_decision(payload)
@@ -206,7 +206,7 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
     pa = guard.audit()
     return {
         "coupons": out,
-        "ok": all(not c["ihlaller"] for c in out),
+        "ok": pa.ok and all(not c["ihlaller"] for c in out),
         "portfolio": {
             "ok": pa.ok,
             "n_coupons": pa.n_coupons,
@@ -232,6 +232,8 @@ def audit_markdown(date: str, ai: str, audit: dict) -> str:
     port = audit.get("portfolio") or {}
     if port.get("n_coupons", 0) > 1:
         lines.append("## Çapraz Kupon Portföy Yoğunlaşması")
+        if not port.get("ok", True):
+            lines.append("- **KURAL DIŞI:** portföyün tamamı onaylanmadı.")
         lines.append(
             f"- Yoğunlaşma skoru: **%{port.get('concentration_score', 0.0):.1f}** · "
             f"Tekrarlı tercih: **{len(port.get('duplicate_selections') or [])}** · "
