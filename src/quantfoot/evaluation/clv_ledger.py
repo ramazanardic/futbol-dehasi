@@ -20,10 +20,16 @@ from collections import defaultdict
 import csv
 import datetime as dt
 import json
+import hashlib
+from functools import wraps
+import os
+import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any, Mapping
 
 import numpy as np
+from filelock import FileLock
 
 from quantfoot.evaluation.auto_learn import market_family
 from quantfoot.evaluation.clv_tracker import (
@@ -38,7 +44,55 @@ def _canonical_name(name: str | None) -> str:
     from quantfoot.markets.market_diagnosis import canonical_name
     return canonical_name(name)
 
-TSI = dt.timezone(dt.timedelta(hours=3))
+UTC = dt.timezone.utc
+CLOSING_WINDOW = dt.timedelta(minutes=30)
+MAX_NESINE_AGE = dt.timedelta(minutes=15)
+MAX_REF_AGE = dt.timedelta(hours=4)
+_EVIDENCE_FIELDS = (
+    "id", "kickoff_utc", "recorded_at", "snapshot_at", "nesine_captured_at",
+    "market_key", "match", "p_model", "odds_taken", "p_open_sharp", "ref_source",
+    "opening_quote_at", "model_revision", "inputs_sha256",
+)
+
+
+def _utc(value: Any) -> dt.datetime | None:
+    try:
+        stamp = value if isinstance(value, dt.datetime) else dt.datetime.fromisoformat(str(value))
+        return stamp.astimezone(UTC) if stamp.utcoffset() is not None else None
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def _fingerprint(value: Any) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def _evidence_hash(row: Mapping[str, Any]) -> str:
+    return _fingerprint({k: row.get(k) for k in _EVIDENCE_FIELDS})
+
+
+def _verified(row: Mapping[str, Any]) -> bool:
+    return row.get("evidence_v") == 1 and row.get("forecast_sha256") == _evidence_hash(row)
+
+
+def _model_revision() -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[3],
+            stderr=subprocess.DEVNULL, text=True, timeout=2,
+        ).strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _serial_ledger(fn):
+    @wraps(fn)
+    def wrapper(ledger_path, *args, **kwargs):
+        ledger_path = Path(ledger_path)
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        with FileLock(str(ledger_path) + ".lock", timeout=10):
+            return fn(ledger_path, *args, **kwargs)
+    return wrapper
 
 
 def _flt(val: Any) -> float | None:
@@ -67,6 +121,8 @@ def load_ledger(ledger_path: Path) -> dict[str, dict[str, Any]]:
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if not isinstance(rec, dict):
+            continue
         key = rec.get("id")
         if key:
             records[str(key)] = rec
@@ -76,49 +132,76 @@ def load_ledger(ledger_path: Path) -> dict[str, dict[str, Any]]:
 def save_ledger(ledger_path: Path, records: Mapping[str, Mapping[str, Any]]) -> None:
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [json.dumps(records[k], ensure_ascii=False) for k in sorted(records.keys())]
-    ledger_path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    # Replace atomically; readers see either the previous or the complete new ledger.
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=ledger_path.parent, delete=False, mode="w", encoding="utf-8") as fh:
+            temp = Path(fh.name)
+            fh.write("\n".join(lines) + ("\n" if lines else ""))
+        os.replace(temp, ledger_path)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
 
 
-def _index_ng_selections(ng_payload: Mapping[str, Any]) -> dict[tuple[int, str], dict[str, Any]]:
+def _index_ng_selections(payload: Mapping[str, Any]) -> dict[tuple[int, str], dict[str, Any]]:
     out: dict[tuple[int, str], dict[str, Any]] = {}
-    for m in ng_payload.get("matches") or []:
+    ambiguous: set[tuple[int, str]] = set()
+    for m in payload.get("matches") or []:
         try:
             code = int(m["code"])
         except (KeyError, TypeError, ValueError):
             continue
-        ref = m.get("reference")
-        if isinstance(ref, Mapping):
-            ref_src = ref.get("source") or m.get("source")
-        else:
-            ref_src = (str(ref) if ref else None) or m.get("source")
+        match = f"{m['home']} - {m['away']}" if m.get("home") and m.get("away") else ""
         for sel in m.get("selections") or []:
             cname = _canonical_name(sel.get("name"))
             if not cname:
                 continue
-            out[(code, cname)] = {
+            key = (code, cname)
+            if key in out:
+                ambiguous.add(key)
+                continue
+            out[key] = {
                 "fair_prob": _flt(sel.get("fair_prob")),
                 "odds": _flt(sel.get("odds")),
-                "direct": bool(sel.get("direct")),
-                "ref_source": ref_src,
+                "market_key": sel.get("key"),
+                "ref_source": sel.get("clv_ref_source") if sel.get("direct") is True
+                and sel.get("clv_ref_source") == m.get("reference") else None,
+                "quote_at": _utc(m.get("ref_fetched_utc")),
+                "nesine_at": _utc(m.get("nesine_captured_utc")),
+                "kickoff": _utc(m.get("kickoff_iso")),
+                "match": match,
             }
-    return out
+    return {k: v for k, v in out.items() if k not in ambiguous}
 
 
-def record_daily_picks(ai_dir: Path, date_str: str, *, ledger_path: Path | None = None) -> dict[str, Any]:
-    """Snapshot an AI's daily `mac_tahminleri.csv` and `kuponlar.csv` picks into its own CLV ledger."""
+def _reference_quote(info: Mapping[str, Any], snapshot_at: dt.datetime, kickoff: dt.datetime) -> bool:
+    p, quote_at, source = (info.get(k) for k in ("fair_prob", "quote_at", "ref_source"))
+    return bool(isinstance(source, str) and source and p is not None and 0 < p < 1 and quote_at is not None
+                and quote_at <= snapshot_at < kickoff and snapshot_at - quote_at <= MAX_REF_AGE)
+
+
+def record_daily_picks(ai_dir: Path, date_str: str, *, ledger_path: Path | None = None,
+                       now: dt.datetime | None = None) -> dict[str, Any]:
+    """Freeze first observed decision for each fixture, market and output before kickoff."""
+    if dt.date.fromisoformat(date_str).isoformat() != date_str:
+        raise ValueError("date_str must be YYYY-MM-DD")
     ai_root = Path(ai_dir).resolve()
-    day_dir = ai_root / date_str
-    lpath = ledger_path or (ai_root / "clv_defteri.jsonl")
+    return _record_picks(ledger_path or (ai_root / "clv_defteri.jsonl"), ai_root / date_str, date_str, now)
+
+
+@_serial_ledger
+def _record_picks(lpath: Path, day_dir: Path, date_str: str, now: dt.datetime | None) -> dict[str, Any]:
     records = load_ledger(lpath)
-
     ng_path = day_dir / "nesine_global.json"
-    ng_idx: dict[tuple[int, str], dict[str, Any]] = {}
-    if ng_path.exists():
-        ng_idx = _index_ng_selections(json.loads(ng_path.read_text(encoding="utf-8")))
-
+    payload = json.loads(ng_path.read_text(encoding="utf-8")) if ng_path.exists() else {}
+    now = _utc(now if now is not None else dt.datetime.now(UTC))
+    snapshot_at = _utc(payload.get("generated_at"))
     added = 0
-    now_iso = dt.datetime.now(TSI).isoformat(timespec="minutes")
-
+    if not (now and snapshot_at and snapshot_at <= now and now - snapshot_at <= MAX_NESINE_AGE):
+        return {"ledger_path": str(lpath), "added": 0, "total_entries": len(records)}
+    ng_idx = _index_ng_selections(payload)
+    revision = _model_revision()
     for fname in ("mac_tahminleri.csv", "kuponlar.csv"):
         csv_path = day_dir / fname
         if not csv_path.exists():
@@ -131,76 +214,79 @@ def record_daily_picks(ai_dir: Path, date_str: str, *, ledger_path: Path | None 
                 code = int(code_s)
                 cname = _canonical_name(row.get("secim_adi") or row.get("secim") or row.get("selection"))
                 odds = _flt(row.get("nesine_oran") or row.get("odds"))
-                p_open = _flt(row.get("olasilik") or row.get("p"))
-                if not cname or odds is None or odds <= 1.01 or p_open is None or not (0.0 < p_open < 1.0):
+                p_model = _flt(row.get("olasilik") or row.get("p"))
+                if not cname or odds is None or odds <= 1 or p_model is None or not 0 < p_model < 1:
                     continue
-                key = _entry_key(date_str, code, cname, fname)
+                info = ng_idx.get((code, cname), {})
+                kickoff, captured, market_key, match = (info.get(k) for k in ("kickoff", "nesine_at", "market_key", "match"))
+                if not (kickoff and captured and market_key and match and row.get("mac") == match
+                        and captured <= snapshot_at <= now < kickoff and now - captured <= MAX_NESINE_AGE
+                        and info.get("odds") == odds):
+                    continue
+                key = "v1|" + _entry_key(date_str, code, cname, fname)
                 if key in records:
                     continue
-                ng_info = ng_idx.get((code, cname)) or {}
-                p_sharp_open = ng_info.get("fair_prob") or p_open
-                records[key] = {
-                    "id": key,
-                    "date": date_str,
-                    "code": code,
-                    "match": row.get("mac") or "",
-                    "source_file": fname,
-                    "selection": cname,
-                    "family": market_family(cname),
-                    "odds_taken": round(odds, 4),
-                    "p_model": round(p_open, 5),
-                    "p_open_sharp": round(float(p_sharp_open), 5),
-                    "ev_open": round(float(p_sharp_open) * odds - 1.0, 5),
-                    "direct": bool(ng_info.get("direct")),
-                    "ref_source": ng_info.get("ref_source") or row.get("fiyat_kaynagi") or "",
-                    "recorded_at": now_iso,
-                    "p_close_sharp": None,
-                    "clv": None,
-                    "steam_delta_p": None,
-                    "won": None,
-                    "flat_pnl": None,
+                valid_ref = _reference_quote(info, snapshot_at, kickoff)
+                p_open = info["fair_prob"] if valid_ref else None
+                rec = {
+                    "id": key, "evidence_v": 1, "date": date_str, "code": code, "match": match,
+                    "source_file": fname, "selection": cname, "family": market_family(cname),
+                    "market_key": market_key, "odds_taken": odds, "p_model": p_model,
+                    "p_open_sharp": p_open, "ev_open": round(p_open * odds - 1, 5) if p_open is not None else None,
+                    "direct": valid_ref, "ref_source": info["ref_source"] if valid_ref else None,
+                    "opening_quote_at": info["quote_at"].isoformat() if valid_ref else None,
+                    "recorded_at": now.isoformat(), "snapshot_at": snapshot_at.isoformat(),
+                    "nesine_captured_at": captured.isoformat(), "kickoff_utc": kickoff.isoformat(),
+                    "model_revision": revision,
+                    "inputs_sha256": _fingerprint({"row": row, "snapshot": payload["generated_at"], "quote": {
+                        k: (v.isoformat() if isinstance(v, dt.datetime) else v) for k, v in info.items()
+                    }}),
+                    "p_close_sharp": None, "clv": None, "steam_delta_p": None, "won": None, "flat_pnl": None,
                 }
+                rec["forecast_sha256"] = _evidence_hash(rec)
+                records[key] = rec
                 added += 1
-
-    save_ledger(lpath, records)
+    if added:
+        save_ledger(lpath, records)
     return {"ledger_path": str(lpath), "added": added, "total_entries": len(records)}
 
 
+@_serial_ledger
 def update_closing_lines(
-    ledger_path: Path,
-    closing_ng_payload: Mapping[str, Any],
-    *,
-    date_filter: str | None = None,
+    ledger_path: Path, closing_ng_payload: Mapping[str, Any], *, date_filter: str | None = None,
+    now: dt.datetime | None = None,
 ) -> dict[str, Any]:
-    """Match pre-kickoff sharp closing probabilities from a closing `nesine_global.json` snapshot."""
+    """Use the latest observed direct quote in the last 30 minutes; never a live/post-match quote."""
     records = load_ledger(ledger_path)
     close_idx = _index_ng_selections(closing_ng_payload)
+    snapshot_at = _utc(closing_ng_payload.get("generated_at"))
+    now = _utc(now if now is not None else dt.datetime.now(UTC))
     updated = 0
-    now_iso = dt.datetime.now(TSI).isoformat(timespec="minutes")
-
-    for rec in records.values():
-        if date_filter and rec.get("date") != date_filter:
-            continue
-        code = int(rec["code"])
-        cname = str(rec["selection"])
-        info = close_idx.get((code, cname))
-        if not info or info.get("fair_prob") is None:
-            continue
-        p_close = float(info["fair_prob"])
-        if not (0.0 < p_close < 1.0):
-            continue
-        odds_taken = float(rec["odds_taken"])
-        p_open = float(rec["p_open_sharp"])
-        rec["p_close_sharp"] = round(p_close, 5)
-        rec["clv"] = round(compute_clv(odds_taken, closing_fair_prob=p_close), 5)
-        rec["steam_delta_p"] = round(p_close - p_open, 5)
-        rec["closed_at"] = now_iso
-        updated += 1
-
-    save_ledger(ledger_path, records)
+    if snapshot_at is not None and now is not None and snapshot_at <= now:
+        for rec in records.values():
+            if not _verified(rec) or rec.get("p_open_sharp") is None or (date_filter and rec.get("date") != date_filter):
+                continue
+            info = close_idx.get((int(rec["code"]), str(rec["selection"])), {})
+            kickoff = _utc(rec.get("kickoff_utc"))
+            quote_at = info.get("quote_at")
+            previous = _utc(rec.get("closing_quote_at") or rec.get("recorded_at"))
+            if not (kickoff and previous and info.get("kickoff") == kickoff and info.get("match") == rec["match"]
+                    and info.get("market_key") == rec["market_key"] and info.get("ref_source") == rec["ref_source"]
+                    and _reference_quote(info, snapshot_at, kickoff) and quote_at > previous
+                    and kickoff - CLOSING_WINDOW <= quote_at):
+                continue
+            p_close = info["fair_prob"]
+            rec.update(p_close_sharp=p_close,
+                       clv=round(compute_clv(rec["odds_taken"], closing_fair_prob=p_close), 5),
+                       steam_delta_p=round(p_close - rec["p_open_sharp"], 5),
+                       closing_quote_at=quote_at.isoformat(), closed_at=now.isoformat())
+            updated += 1
+    if updated:
+        save_ledger(ledger_path, records)
     return {"updated_closing": updated, "total_entries": len(records)}
 
 
+@_serial_ledger
 def settle_ledger(
     ledger_path: Path,
     results_by_code: Mapping[int, Mapping[str, Any]],
@@ -214,13 +300,18 @@ def settle_ledger(
     for rec in records.values():
         if date_filter and rec.get("date") != date_filter:
             continue
-        if rec.get("won") is not None:
+        if not _verified(rec) or rec.get("won") is not None:
             continue
         res = results_by_code.get(int(rec["code"]))
-        if not res or not res.get("completed"):
+        if not res or res.get("completed") is not True:
+            continue
+        ht, ft = res.get("ht"), res.get("ft90")
+        if (not isinstance(ht, (tuple, list)) or not isinstance(ft, (tuple, list))
+                or len(ht) != 2 or len(ft) != 2 or not all(type(g) is int and g >= 0 for g in (*ht, *ft))
+                or any(h > f for h, f in zip(ht, ft))):
             continue
         try:
-            won = settle_selection(str(rec["selection"]), tuple(res["ht"]), tuple(res["ft90"]))
+            won = settle_selection(str(rec["selection"]), tuple(ht), tuple(ft))
         except (ValueError, KeyError, IndexError):
             won = None
         if won is None:
@@ -236,7 +327,8 @@ def settle_ledger(
 
 def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
     """Compute CLV significance, CORP reliability, steam-direction split, and family metrics."""
-    records = list(load_ledger(ledger_path).values())
+    all_records = list(load_ledger(ledger_path).values())
+    records = [r for r in all_records if _verified(r)]
     clvs = [float(r["clv"]) for r in records if r.get("clv") is not None]
     clv_rep = clv_significance(clvs)
 
@@ -278,7 +370,9 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
         }
 
     return {
-        "total_entries": len(records),
+        "total_entries": len(all_records),
+        "n_verified": len(records),
+        "n_unverified": len(all_records) - len(records),
         "n_with_closing_clv": len(clvs),
         "n_settled": len(settled),
         "hit_rate": hit_rate,

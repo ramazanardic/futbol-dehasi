@@ -17,6 +17,8 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import re
+import hashlib
 import sys
 from datetime import date
 from pathlib import Path
@@ -94,9 +96,17 @@ def _selection_reliability(name: str, p: np.ndarray, y: np.ndarray, labels: list
 def backtest(args: argparse.Namespace) -> None:
     df = bt.load_matches()
     hls = [float(x) for x in args.half_lives.split(",")]
+    cache_rev = ""
+    if args.cache:
+        digest = hashlib.sha256()
+        for f in (ROOT / "data/matches.csv", ROOT / "data/gfi/lig_yari_dakika_gfi.csv",
+                  Path(bt.__file__), Path(ym.__file__)):
+            if f.is_file():
+                digest.update(f.read_bytes())
+        cache_rev = digest.hexdigest()[:16]
     feats = {}
     for hl in hls:
-        cache = Path(args.cache) / f"feat_{int(hl)}.pkl" if args.cache else None
+        cache = Path(args.cache) / f"feat_{hl:g}_{cache_rev}.pkl" if args.cache else None
         if cache and cache.exists():
             f = pd.read_pickle(cache)
         else:
@@ -193,10 +203,14 @@ def backtest(args: argparse.Namespace) -> None:
            "pazarlar": markets, "alt_kumeler": subsets, "secim_guvenilirligi": sel,
            "roi": "Hesaplanamadı: data/matches.csv'de yalnız 1X2 ve 2.5 Alt/Üst oranı var; İY/MS, skor, İY skoru, "
                   "2Y KG oranı yok. Uydurma ROI yazılmadı."}
-    out_dir = ROOT / "reports" / "research"
+    out_dir = args.rapor_dizini or ROOT / "reports" / "research"
+    out_dir.mkdir(parents=True, exist_ok=True)
     stamp = args.stamp or str(date.today())
     (out_dir / f"yuksek_oran_pazarlar_{stamp}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    ym.PARAMS_PATH.write_text(json.dumps(params, ensure_ascii=False, indent=1), encoding="utf-8")
+    candidate_path = out_dir / f"yuksek_oran_parametre_adayi_{stamp}.json"
+    candidate_path.write_text(json.dumps(params, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.yayimla_parametre:
+        ym.PARAMS_PATH.write_text(candidate_path.read_text(encoding="utf-8"), encoding="utf-8")
     (out_dir / f"yuksek_oran_pazarlar_{stamp}.md").write_text(render_md(res), encoding="utf-8")
     print(render_md(res))
 
@@ -312,6 +326,114 @@ def tahmin(args: argparse.Namespace) -> None:
         print(json.dumps(out, ensure_ascii=False))
 
 
+HTFT_GROUPS = tuple(f"İY/MS {a}/{b}" for a in (1, 2, 0) for b in (1, 2, 0))
+
+
+def rank_specials(matches: list[dict], live: dict, now, *, top: int = 10,
+                  history: dict | None = None, max_age_h: float = 3.0) -> dict:
+    """Analiz only. Compare canonical pazar names; never backfill a stale offer as live."""
+    import datetime as dt
+    import math
+
+    from nesine_kupon import price_age_hours
+    from quantfoot.markets.extreme_goals import score_6plus_match, score_both_halves_btts_match
+
+    names = (*HTFT_GROUPS, "Skor", "İY Skor", "İki Yarıda KG Var", "6+ Gol")
+    groups = {n: {"priced": {}, "watch": {}} for n in names}
+    for m in matches:
+        if m.get("status") != "fiyatlandı":
+            continue
+        try:
+            ko = dt.datetime.fromisoformat(m["kickoff_iso"])
+            code = int(m["code"])
+            if ko <= now:
+                continue
+        except (KeyError, ValueError, TypeError):
+            continue
+        age = price_age_hours(m, now)
+        book = live.get(code, {}) if age is not None and 0 <= age <= max_age_h else {}
+        hist = (history or {}).get(code) or {}
+        ext = {}
+        # Tail estimates use the existing specialist, not a product of marginal KG probabilities.
+        if m.get("ref_ou") or m.get("derivatives_priced") is True:
+            for name, fn in (("6+ Gol", score_6plus_match), ("İki Yarıda KG Var", score_both_halves_btts_match)):
+                candidate = fn(m, hist)
+                if candidate is not None:
+                    ext[name] = candidate
+        options = list(m.get("selections") or ())
+        for name, v in ext.items():
+            if not any(x.get("name") in (name, "5.5 Üst" if name == "6+ Gol" else name) for x in options):
+                options.append({"name": name, "fair_prob": v.p_tail})
+        for s in options:
+            name = str(s.get("name") or "").replace("X", "0")
+            if name in HTFT_GROUPS:
+                group = name
+            elif re.fullmatch(r"İY Skor \d+-\d+", name):
+                group = "İY Skor"
+            elif re.fullmatch(r"Skor \d+-\d+", name):
+                group = "Skor"
+            elif name in ("6+ Gol", "5.5 Üst", "İki Yarıda KG Var"):
+                group = "6+ Gol" if name == "5.5 Üst" else name
+            else:
+                continue
+            model = ext.get(group)
+            try:
+                p = float(model.p_tail if model is not None else s.get("fair_prob"))
+            except (TypeError, ValueError):
+                continue
+            if not 0 < p <= 1:
+                continue
+            odd = book.get(s.get("key"))
+            odd = float(odd) if odd is not None and math.isfinite(odd) and odd > 1 else None
+            mode = "priced" if odd is not None else "watch"
+            r = {"code": code, "match": f"{m.get('home','')} - {m.get('away','')}",
+                 "kickoff": m.get("kickoff") or m["kickoff_iso"], "league": m.get("league"),
+                 "name": name, "p": p, "odds": odd, "breakeven": 1 / odd if odd else None,
+                 "ev": p * odd - 1 if odd else None, "ref_age_h": age,
+                 "source": m.get("reference"), "research": (list(model.reasons[:2]) + list(model.warnings[:1])) if model else [],
+                 "model": "uzman kuyruk modeli" if model else "bağımsız referans / ortak fiyatlama"}
+            old = groups[group][mode].get(code)
+            if old is None or (p, odd or 0) > (old["p"], old["odds"] or 0):
+                groups[group][mode][code] = r
+    # An event with a verified price ranks in the priced list only. Separate endpoint status is public in the CLI.
+    return {name: {
+        "priced": sorted(g["priced"].values(), key=lambda r:(-r["p"], -r["odds"], r["code"]))[:top],
+        "watch": sorted((x for c,x in g["watch"].items() if c not in g["priced"]),
+                        key=lambda r:(-r["p"], r["code"]))[:top],
+        "priced_count": len(g["priced"]),
+        "watch_count": len(g["watch"].keys() - g["priced"].keys()),
+    } for name,g in groups.items()}
+
+
+def scan_day(args: argparse.Namespace) -> None:
+    from nesine_kupon import AI_AREA, TSI, read_bulletin_odds
+    import datetime as dt
+
+    day = AI_AREA / args.tarih
+    source = args.bulten or day / "nesine_global.json"
+    if not source.is_file():
+        raise SystemExit("Önce ilgili günün Nesine analiz dosyasını üret (scripts/nesine_global.py).")
+    data = json.loads(source.read_text(encoding="utf-8"))
+    research = day / "derin_tahminler.json"
+    raw = json.loads(research.read_text(encoding="utf-8")) if research.is_file() else []
+    hist = {int(row["code"]): row for row in raw if str(row.get("code","")).isdigit()}
+    live, _ = ({}, {}) if args.arsiv else read_bulletin_odds()
+    now = dt.datetime.now(TSI)
+    groups = rank_specials(data.get("matches", []), live, now, top=max(args.top, 1), history=hist)
+    if args.json:
+        print(json.dumps({"as_of":now.isoformat(),"live_verified": bool(live), "groups":groups}, ensure_ascii=False))
+        return
+    print(f"{now:%Y-%m-%d %H:%M} TSİ · Özel pazar analizi; normal kupona girmez.")
+    if not live:
+        print("Canlı bülten doğrulanmadı; yalnız izleme adayları.")
+    for name, result in groups.items():
+        print(f"\n{name}: {result['priced_count']} doğrulanmış oran, {result['watch_count']} izleme adayı")
+        for key, label in (("priced","Oranlı"),("watch","İzleme")):
+            for r in result[key]:
+                price = f" @ {r['odds']:.2f} | başa baş {r['breakeven']:.1%} | EV {r['ev']:+.1%}" if r["odds"] else ""
+                print(f"  {label}: {r['match']} · {r['name']} · P {r['p']:.1%}{price}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -323,6 +445,14 @@ def main() -> None:
     b.add_argument("--min-subset", type=int, default=300)
     b.add_argument("--cache", default="", help="özellik önbellek klasörü (repo dışı)")
     b.add_argument("--stamp", default="")
+    b.add_argument("--rapor-dizini", type=Path)
+    b.add_argument("--yayimla-parametre", action="store_true", help="Adayı yalnız ayrı değerlendirme ve onaydan sonra etkinleştir")
+    sc = sub.add_parser("tara", help="İY/MS dokuz yön, kesin skor ve kuyruk pazarları")
+    sc.add_argument("--tarih", required=True)
+    sc.add_argument("--bulten", type=Path)
+    sc.add_argument("--top", type=int, default=10)
+    sc.add_argument("--arsiv", action="store_true", help="Canlı çağrı yok; yalnız izleme adayları")
+    sc.add_argument("--json", action="store_true")
     t = sub.add_parser("tahmin")
     t.add_argument("--lig", required=True, help="football-data bölüm kodu, ör. E0, T1, SP1")
     t.add_argument("--ev", required=True)
@@ -332,7 +462,7 @@ def main() -> None:
     t.add_argument("--top", type=int, default=6)
     t.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    {"backtest": backtest, "tahmin": tahmin}[args.cmd](args)
+    {"backtest": backtest, "tahmin": tahmin, "tara": scan_day}[args.cmd](args)
 
 
 if __name__ == "__main__":

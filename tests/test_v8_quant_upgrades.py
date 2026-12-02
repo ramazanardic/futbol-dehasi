@@ -595,27 +595,29 @@ def test_clv_ledger_record_close_settle_and_summarize(tmp_path: Path):
         "2026-11-26,20:00,EPL,Liverpool - Spurs,1002,Alt/Üst,2.5 Üst,1.75,0.62,2.5 Üst\n",
         encoding="utf-8",
     )
-    open_ng = {
-        "matches": [
-            {"code": 1001, "reference": {"source": "Pinnacle"}, "selections": [{"name": "MS 1", "fair_prob": 0.56, "odds": 1.95, "direct": True}]},
-            {"code": 1002, "reference": {"source": "Pinnacle"}, "selections": [{"name": "2.5 Üst", "fair_prob": 0.62, "odds": 1.75, "direct": True}]},
-        ]
-    }
+    from datetime import datetime
+    day = "2026-11-26"
+
+    def snapshot(clock, p1, p2):
+        stamp = f"{day}T{clock}:00+03:00"
+        matches = []
+        for code, home, away, name, price, prob in [
+            (1001, "Arsenal", "Chelsea", "MS 1", 1.95, p1),
+            (1002, "Liverpool", "Spurs", "2.5 Üst", 1.75, p2),
+        ]:
+            matches.append({"code": code, "home": home, "away": away, "kickoff_iso": f"{day}T20:00:00+03:00",
+                            "nesine_captured_utc": stamp, "ref_fetched_utc": stamp, "reference": "Pinnacle",
+                            "selections": [{"name": name, "key": name, "fair_prob": prob, "odds": price,
+                                            "direct": True, "clv_ref_source": "Pinnacle"}]})
+        return {"matches": matches, "generated_at": stamp}
+
+    open_ng = snapshot("18:00", .56, .62)
     (day_dir / "nesine_global.json").write_text(__import__("json").dumps(open_ng), encoding="utf-8")
-
     lpath = ai_dir / "clv_defteri.jsonl"
-    rec = record_daily_picks(ai_dir, "2026-11-26", ledger_path=lpath)
+    rec = record_daily_picks(ai_dir, day, ledger_path=lpath, now=datetime.fromisoformat(open_ng["generated_at"]))
     assert rec["added"] == 2
-
-    # Closing snapshot: Arsenal steamed UP (0.56 -> 0.60 -> positive CLV & steam aligned),
-    # Liverpool steamed DOWN (0.62 -> 0.55 -> negative CLV & steam against).
-    close_ng = {
-        "matches": [
-            {"code": 1001, "selections": [{"name": "MS 1", "fair_prob": 0.60}]},
-            {"code": 1002, "selections": [{"name": "2.5 Üst", "fair_prob": 0.55}]},
-        ]
-    }
-    upd = update_closing_lines(lpath, close_ng, date_filter="2026-11-26")
+    close_ng = snapshot("19:55", .60, .55)
+    upd = update_closing_lines(lpath, close_ng, date_filter=day)
     assert upd["updated_closing"] == 2
 
     stl = settle_ledger(

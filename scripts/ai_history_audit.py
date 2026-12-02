@@ -360,7 +360,7 @@ def audit_market_prices(root, refs, nameindex, day, path):
     games = data.get("matches") or []
     match_count = len(games)
     counters = Counter()
-    buckets = defaultdict(lambda: {"n": 0, "settled": 0, "won": 0, "p_sum": 0.0,
+    buckets = defaultdict(lambda: {"n": 0, "settled": 0, "won": 0, "p_sum": 0.0, "paired_won": 0,
                                     "p_n": 0, "priced": 0, "units": 0.0,
                                     "negative_ev_winners": 0, "positive_ev_losers": 0,
                                     "match_ids": set()})
@@ -391,11 +391,12 @@ def audit_market_prices(root, refs, nameindex, day, path):
             for key in (family, "DIRECT:" + direct):
                 group = buckets[key]
                 group["n"] += 1
+                if w is None:
+                    continue
                 if p is not None:
                     group["p_sum"] += p
                     group["p_n"] += 1
-                if w is None:
-                    continue
+                    group["paired_won"] += int(w)
                 group["settled"] += 1
                 group["won"] += bool(w)
                 group["match_ids"].add(str(code) if code is not None else normal(match_name))
@@ -420,6 +421,8 @@ def audit_market_prices(root, refs, nameindex, day, path):
             "hits": group["won"],
             "hit_rate": round(group["won"] / n, 6) if n else None,
             "avg_predicted": round(group["p_sum"] / group["p_n"], 6) if group["p_n"] else None,
+            "paired_probability_n": group["p_n"],
+            "paired_hit_rate": round(group["paired_won"] / group["p_n"], 6) if group["p_n"] else None,
             "flat_roi": round(group["units"] / priced, 6) if priced else None,
             "negative_ev_winners": group["negative_ev_winners"],
             "positive_ev_losers": group["positive_ev_losers"],
@@ -510,12 +513,14 @@ def audit_placed_ledger(root):
                 key = str(leg.get("nesine_code") or leg.get("event_id") or normal(leg.get("match")))
                 if key and key not in ("None", "nan"):
                     reused[key].add(cid)
-            stake = next((number(r.get("stake_tl")) for r in legs if number(r.get("stake_tl")) is not None), None)
+            stakes_by_leg = {n for r in legs if (n := number(r.get("stake_tl"))) is not None}
+            stake = next(iter(stakes_by_leg)) if len(stakes_by_leg) == 1 else None
             payout_values = {number(r.get("payout_tl")) for r in legs if number(r.get("payout_tl")) is not None}
             payout = next(iter(payout_values)) if len(payout_values) == 1 else None
-            recorded_leg_count = number(legs[0].get("n_legs"))
-            coherent = (recorded_leg_count is not None and int(recorded_leg_count) == len(legs)
-                        and all(r.get("selection") not in ("", "?") for r in legs))
+            counts = {n for r in legs if (n := number(r.get("n_legs"))) is not None}
+            recorded_leg_count = next(iter(counts)) if len(counts) == 1 else None
+            coherent = (recorded_leg_count is not None and recorded_leg_count == len(legs)
+                        and all(str(r.get("selection") or "").strip() not in ("", "?") for r in legs))
             screen_states = {str(r.get("coupon_screen") or "").casefold().strip()
                              for r in legs if str(r.get("coupon_screen") or "").strip()}
             # An unfinalized ticket can have a zero/blank interim payout.
@@ -525,7 +530,9 @@ def audit_placed_ledger(root):
             all_odds = (math.prod(odds) if odds and all(o is not None and o > 1 for o in odds)
                         else None)
             screen_status = "/".join(sorted(screen_states)) if screen_states else "unknown"
-            is_verified_record = coherent and stake is not None and payout is not None and not unsettled
+            terminal = {"kazandı", "kazandi", "tuttu", "yattı", "yatti", "kaybetti", "iade", "iptal", "kısmi iade"}
+            is_verified_record = (coherent and stake is not None and stake > 0 and payout is not None and payout >= 0
+                                  and len(screen_states) == 1 and screen_states <= terminal and not unsettled)
             details = {"ticket": cid, "legs": len(legs), "expected_legs": recorded_leg_count,
                        "stake_tl": stake, "recorded_payout_tl": payout,
                        "recorded_total_odds": number(legs[0].get("total_odds")),

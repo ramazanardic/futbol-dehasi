@@ -389,12 +389,16 @@ def main(argv: list[str] | None = None) -> int:
                 return 3
     if not args.kuru and any(s in steps for s in ("tahmin", "kupon")):
         try:
-            from quantfoot.evaluation.clv_ledger import record_daily_picks
+            from quantfoot.evaluation.clv_ledger import record_daily_picks, update_closing_lines
             clv_info = record_daily_picks(ROOT / "tahminler" / ai, args.tarih)
             if clv_info.get("added", 0) > 0:
                 print(f"[clv] {clv_info['added']} yeni seçim CLV defterine işlendi (toplam {clv_info['total_entries']})")
-        except Exception:  # noqa: BLE001 — CLV kaydı bilgi/takip amaçlı, ana hattı durdurmaz
-            pass
+            snap = coupon_day / "nesine_global.json"
+            if snap.is_file():
+                update_closing_lines(Path(clv_info["ledger_path"]), json.loads(snap.read_text(encoding="utf-8")),
+                                     date_filter=args.tarih)
+        except Exception as exc:  # noqa: BLE001 — ölçüm hatası görünür; kupon üretimi bundan bağımsız
+            print(f"[clv] maç önü kayıt/güncelleme tamamlanamadı: {exc}", file=sys.stderr)
     if b is not None and not args.kuru:
         print(f"API-Football bu çalıştırmada: {b.used() - api_before} istek (bugün toplam {b.used()}/{b.limit})")
     return 0

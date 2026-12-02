@@ -33,7 +33,7 @@ def _render_section(title: str, items: list[ExtremeGoalCandidate]) -> list[str]:
         lines += ["_Bu eşikte Nesine'de açık aday bulunamadı._", ""]
         return lines
     lines += [
-        "| Saat | Lig | Maç | Arketip | xG (Ev-Dep) | DNA | Kuyruk P | Nesine Oran | EV | Güvenli Merdiven (%64+) | Neden / Uyarı |",
+        "| Saat | Lig | Maç | Arketip | xG (Ev-Dep) | DNA | Kuyruk P | Nesine Oran | EV | Tamamlayıcı olasılıklar | Neden / Uyarı |",
         "|---|---|---|---|---|---:|---:|---:|---:|---|---|",
     ]
     for c in items:
@@ -98,7 +98,7 @@ def run(date: str, *, only_offered: bool = True, top_n: int = 10, min_dna: float
         f"# {date} — 6+ Gol ve İki Yarıda KG Var Uzman Analizi ({now:%H:%M} TSİ)",
         "",
         "İki katmanlı çıktı: (1) Yüksek oranlı **6+ Gol / 5,5 Üst** ve **İki Yarıda KG Var** değer adayları "
-        "(hedef: %18–30 isabetle pozitif ROI), (2) Aynı yüksek-DNA maçların **%64–70+ güvenli gol merdiveni**.",
+        "(model tahmini; pozitif ROI iddiası değil), (2) Aynı maçlar için tamamlayıcı gol pazarı olasılıkları.",
         "",
         *_render_section("6+ Gol / 5,5 Üst Adayları", scanned["6plus"]),
         *_render_section("İki Yarıda KG Var Adayları", scanned["both_halves_btts"]),

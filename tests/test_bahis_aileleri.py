@@ -236,6 +236,7 @@ def test_candidates_family_floor_only_on_derived_legs():
     ]
     m = {"status": "fiyatlandı", "reference": "Smarkets (borsa)", "kickoff_iso": "2026-11-19T20:00:00+03:00",
          "kickoff": "2026-11-19 20:00", "code": 1, "league": "L", "home": "A", "away": "B", "selections": sels}
+    m["ref_fetched_utc"] = (now - dt.timedelta(minutes=15)).isoformat()
     kw = {"min_odds": 1.2, "min_prob": 0.5, "allow_espn": False, "market_calibration": None}
     names = {x["name"] for pool in kupon.candidates([m], now, **kw) for x in pool}
     assert "2-3 Gol" not in names and "ÇŞ 1X" not in names  # 29 Kas: çifte şans sistemden kaldırıldı

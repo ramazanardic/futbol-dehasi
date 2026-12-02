@@ -159,31 +159,44 @@ def _write(path: Path, cols: list[str], rows: list[dict]) -> None:
 
 
 def record_clv(out: Path, picks: list[dict], matches: list[dict], now: dt.datetime) -> dict:
-    """Measure movement between pre-match quotes from the same market source."""
+    """Record verified market probability movement (not monetary CLV)."""
+    from quantfoot.evaluation.clv_ledger import CLOSING_WINDOW, MAX_REF_AGE, _utc
+
     path = out / "tahmin_clv.json"
     clv = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     by = {str(m["code"]): m for m in matches}
+    now = _utc(now)
+    if now is None:
+        return clv
     for r in picks:
         name, code = (r.get("secim_adi") or "").strip(), str(r.get("nesine_kodu") or "")
         m = by.get(code)
-        if not name or not m or not r.get("olasilik") or dt.datetime.fromisoformat(m["kickoff_iso"]) <= now:
+        kickoff = _utc(m.get("kickoff_iso")) if m else None
+        if not (name and kickoff and now < kickoff and r.get("olasilik") and r.get("mac") == f"{m.get('home')} - {m.get('away')}"):
             continue
-        s = next((x for x in m.get("selections") or [] if x.get("name") == name), None)
-        rec = clv.setdefault(f"{code}|{name}", {"match": r.get("mac"), "pick": name, "p_pick": float(r["olasilik"]),
-                                                "first_seen": now.isoformat(timespec="minutes")})
+        picks_for_market = [s for s in (m.get("selections") or []) if s.get("name") == name]
+        if len(picks_for_market) != 1:
+            continue
+        s = picks_for_market[0]
         stamp = m.get("ref_fetched_utc")
-        source = m.get("reference")
-        if not s or m.get("status") != "fiyatlandı" or not stamp or not ng.is_sharp_source(source):
+        source = s.get("clv_ref_source")
+        quote_time = _utc(stamp)
+        p = s.get("fair_prob")
+        if not (m.get("status") == "fiyatlandı" and s.get("direct") is True and s.get("key")
+                and ng.is_sharp_source(source) and source == m.get("reference") and quote_time
+                and dt.timedelta(0) <= now - quote_time <= MAX_REF_AGE
+                and isinstance(p, (float, int)) and 0 < p < 1):
             continue
-        quote_time = dt.datetime.fromisoformat(stamp)
-        if quote_time > now or quote_time >= dt.datetime.fromisoformat(m["kickoff_iso"]):
-            continue
-        if "p_market_open" not in rec:
-            rec.pop("p_close", None)
-            rec.pop("close_seen", None)
-            rec.update(p_market_open=s["fair_prob"], market_open_at=stamp, market_source=source)
-        elif source == rec["market_source"] and quote_time > dt.datetime.fromisoformat(rec.get("close_seen") or rec["market_open_at"]):
-            rec.update(p_close=s["fair_prob"], close_seen=stamp)
+        key = f"{code}|{name}"
+        rec = clv.get(key, {})
+        if rec.get("provenance_v") != 1:
+            clv[key] = dict(provenance_v=1, match=r["mac"], pick=name, p_pick=float(r["olasilik"]),
+                            first_seen=now.astimezone(TSI).isoformat(timespec="seconds"), kickoff_utc=kickoff.isoformat(),
+                            p_market_open=p, market_open_at=stamp, market_source=source, market_key=s["key"])
+        elif (rec["market_source"] == source and rec["market_key"] == s["key"] and rec["match"] == r["mac"]
+              and _utc(rec["kickoff_utc"]) == kickoff and kickoff - CLOSING_WINDOW <= quote_time
+              and quote_time > max(_utc(rec["first_seen"]), _utc(rec.get("close_seen") or rec["market_open_at"]))):
+            rec.update(p_close=p, close_seen=stamp)
     out.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(clv, ensure_ascii=False, indent=1), encoding="utf-8")
     return clv
@@ -191,7 +204,7 @@ def record_clv(out: Path, picks: list[dict], matches: list[dict], now: dt.dateti
 
 def clv_summary(clv: dict) -> dict:
     d = [v["p_close"] - v["p_market_open"] for v in clv.values()
-         if v.get("p_close") is not None and v.get("p_market_open") is not None]
+         if v.get("provenance_v") == 1 and v.get("p_close") is not None and v.get("p_market_open") is not None]
     return {"n": len(d), "mean": sum(d) / len(d) if d else None, "positive": sum(1 for x in d if x > 0)}
 
 
@@ -209,7 +222,7 @@ def export(date: str, matches: list[dict] | None = None, area: Path = AREA,
     if area == AREA:
         apply_research_picks(date)
         m = _read(out / "mac_tahminleri.csv")
-    record_clv(out, before + m, matches, now or dt.datetime.now(TSI))
+    record_clv(out, m, matches, now or dt.datetime.now(TSI))
     return len(m), len(c)
 
 

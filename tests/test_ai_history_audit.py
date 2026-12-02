@@ -116,9 +116,9 @@ def test_coupons_are_unverified_if_one_result_missing(tmp_path):
 
 def test_placed_ticket_payout_is_counted_once_and_missing_legs_excluded(tmp_path):
     path = tmp_path / "reports/ledger/placed_bets_2026_11_19.csv"
-    _csv(path, ["coupon_id", "stake_tl", "payout_tl", "n_legs", "selection"],
-         [{"coupon_id": "A", "stake_tl": "100", "payout_tl": "320", "n_legs": "2", "selection": "MS 1"},
-          {"coupon_id": "A", "stake_tl": "100", "payout_tl": "320", "n_legs": "2", "selection": "MS 2"},
+    _csv(path, ["coupon_id", "stake_tl", "payout_tl", "n_legs", "selection", "coupon_screen"],
+         [{"coupon_id": "A", "stake_tl": "100", "payout_tl": "320", "n_legs": "2", "selection": "MS 1", "coupon_screen": "kazandı"},
+          {"coupon_id": "A", "stake_tl": "100", "payout_tl": "320", "n_legs": "2", "selection": "MS 2", "coupon_screen": "kazandı"},
           {"coupon_id": "B", "stake_tl": "100", "payout_tl": "0", "n_legs": "3", "selection": "MS 1"}])
     ledger = audit_placed_ledger(tmp_path)[path.name]
     assert ledger["ticket_ids"] == 2

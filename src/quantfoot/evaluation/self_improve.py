@@ -507,6 +507,8 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         ]
 
     clv = report.get("clv_summary")
+    if isinstance(clv, Mapping) and clv.get("n_unverified", 0):
+        lines += ["", f"- **CLV Defteri:** {clv['n_unverified']} eski/kanıtsız satır ölçüme katılmadı."]
     if isinstance(clv, Mapping) and clv.get("n_with_closing_clv", 0) > 0:
         clv_rep = clv.get("clv_report") or {}
         lines += [

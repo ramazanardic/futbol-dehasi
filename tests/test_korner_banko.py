@@ -156,6 +156,7 @@ def test_corner_leg_passes_direct_only_candidates(monkeypatch):
     ]
     m = {"status": "fiyatlandı", "reference": "Smarkets (borsa)", "kickoff_iso": "2026-11-28T20:00:00+03:00",
          "kickoff": "2026-11-28 20:00", "code": 1, "league": "L", "home": "Alpha", "away": "Beta", "selections": sels}
+    m["ref_fetched_utc"] = (now - dt.timedelta(minutes=15)).isoformat()
     kw = {"min_odds": 1.2, "min_prob": 0.5, "allow_espn": False, "market_calibration": None, "direct_only": True}
     names = {x["name"] for pool in kupon.candidates([m], now, mode="banko", **kw) for x in pool}
     assert names == {"Korner 8.5 Üst"}

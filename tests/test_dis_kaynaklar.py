@@ -63,10 +63,11 @@ def test_archive_update_appends_only_new_matches(tmp_path):
 
 def test_record_clv_keeps_pick_price_and_updates_close(tmp_path):
     at = _load("ai_tahmin")
-    m = {"code": 1, "kickoff_iso": "2026-11-20T22:00:00+03:00", "status": "fiyatlandı",
-         "selections": [{"name": "2.5 Üst", "fair_prob": 0.66}]}
+    m = {"code": 1, "home": "A", "away": "B", "kickoff_iso": "2026-11-20T22:00:00+03:00", "status": "fiyatlandı",
+         "selections": [{"name": "2.5 Üst", "fair_prob": 0.66, "key": "ou|2.5|over", "direct": True,
+                         "clv_ref_source": "Pinnacle (test)"}]}
     picks = [{"nesine_kodu": "1", "mac": "A - B", "secim_adi": "2.5 Üst", "olasilik": "0.6300"}]
-    t1, t2 = dt.datetime(2026, 11, 20, 18, 0, tzinfo=TSI), dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
+    t1, t2 = dt.datetime(2026, 11, 20, 18, 0, tzinfo=TSI), dt.datetime(2026, 11, 20, 21, 45, tzinfo=TSI)
     m.update(reference="Pinnacle (test)", ref_fetched_utc=t1.isoformat())
     assert at.clv_summary(at.record_clv(tmp_path, picks, [m], t1))["n"] == 0
     assert at.clv_summary(at.record_clv(tmp_path, picks, [m], t2))["n"] == 0
@@ -94,7 +95,8 @@ def test_export_records_first_pick_and_omits_new_started_matches(tmp_path, monke
     at = _load("ai_tahmin")
     date = "2026-11-20"
     now = dt.datetime(2026, 11, 20, 18, tzinfo=TSI)
-    pick = dict(name="MS 1", market="MS", selection="1", odds=1.25, fair_prob=.8)
+    pick = dict(name="MS 1", market="MS", selection="1", odds=1.25, fair_prob=.8,
+                direct=True, clv_ref_source="Pinnacle (test)", key="ms|1")
     monkeypatch.setattr(at, "best_pick", lambda m: (pick, ""))
     match = dict(code=1, kickoff="2026-11-20 22:00", kickoff_iso="2026-11-20T22:00:00+03:00",
                  status="fiyatlandı", price_tier="keskin", league="L", home="A", away="B", selections=[pick],

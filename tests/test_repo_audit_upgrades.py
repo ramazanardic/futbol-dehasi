@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import json
 from pathlib import Path
 import sys
@@ -30,12 +31,16 @@ def test_clv_ledger_handles_string_reference_from_real_nesine_global(tmp_path: P
     day_dir = ai_dir / "2026-11-26"
     day_dir.mkdir(parents=True)
     # Real nesine_global.json stores `reference` as a string, not a dict!
+    stamp = "2026-11-26T18:00:00+03:00"
     ng = {
+        "generated_at": stamp,
         "matches": [
             {
-                "code": 5001,
+                "code": 5001, "home": "A", "away": "B", "kickoff_iso": "2026-11-26T20:00:00+03:00",
+                "ref_fetched_utc": stamp, "nesine_captured_utc": stamp,
                 "reference": "Pinnacle (football-data)",
-                "selections": [{"name": "MS 1", "odds": 1.65, "fair_prob": 0.62, "direct": True}],
+                "selections": [{"name": "MS 1", "key": "1|MS 1|0", "odds": 1.65, "fair_prob": 0.62,
+                                "direct": True, "clv_ref_source": "Pinnacle (football-data)"}],
             }
         ]
     }
@@ -45,7 +50,7 @@ def test_clv_ledger_handles_string_reference_from_real_nesine_global(tmp_path: P
         w.writeheader()
         w.writerow({"nesine_kodu": "5001", "mac": "A - B", "secim_adi": "MS 1", "nesine_oran": "1.65", "olasilik": "0.62"})
 
-    res = record_daily_picks(ai_dir, "2026-11-26")
+    res = record_daily_picks(ai_dir, "2026-11-26", now=dt.datetime.fromisoformat(stamp))
     assert res["added"] == 1
     row = json.loads((ai_dir / "clv_defteri.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert row["ref_source"] == "Pinnacle (football-data)"
@@ -246,8 +251,8 @@ def test_self_improve_reports_corp_calibration_and_isolated_clv_summary(tmp_path
     corp = rep["corp_calibration"]
     assert corp is not None and corp["n"] == 6 and corp["corp_ece"] >= 0.0
     assert corp["brier"] == pytest.approx(corp["mcb"] - corp["dsc"] + corp["unc"], abs=1e-4)
-    assert rep["clv_summary"] is not None and rep["clv_summary"]["n_with_closing_clv"] == 1
-    assert rep["clv_summary"]["clv_report"]["mean_clv"] > 0.0
+    assert rep["clv_summary"] is not None and rep["clv_summary"]["n_with_closing_clv"] == 0
+    assert rep["clv_summary"]["n_unverified"] == 1
     md = render_markdown(rep)
     assert "CORP Kutusuz Kalibrasyon" in md
     assert "CLV Defteri" in md
