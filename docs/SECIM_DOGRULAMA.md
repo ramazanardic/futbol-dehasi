@@ -7,10 +7,9 @@
   Mevcut bacak eşikleri, MBS, tekrar, portföy, pazar ve banko oran kısıtları korunur.
   Hedefin üzerinde otomatik %5 tampon yok; istenirse açıkça eklenebilir.
   Süre sınırı ve uygun çözüm yokluğu farklıdır; doğrulanamayan optimum yayımlanmaz.
-- 1,40 **üstü** on tekli: `python scripts/kupon_kur.py --tekli --min-oran 1.40 --kesin-ust --adet 10`.
-  Sadece ev/deplasman galibiyeti isteniyorsa `--ms12` ekle. Alt sınır dahil istenirse
-  `--kesin-ust` kullanma. Bir maç en çok bir kez; N bir üst sınırdır. Model P
-  sıralaması ile başa baş P ve model EV ayrı gösterilir.
+- Tekli listede mevcut, isteğe bağlı `--min-oran` filtresi alt sınırı dahil eder.
+  Bir maç en çok bir kez; istenen sayı bir üst sınırdır. Model P sıralaması ile
+  başa baş P ve model EV ayrı gösterilir.
 - Özel pazar: günün `nesine_global.json` dosyası hazırsa
   `python scripts/yuksek_oran_pazarlar.py tara --tarih YYYY-AA-GG --top 10`.
   İY/MS'nin dokuz yönü ayrı, ilk yarı ve tam maç skoru ayrı; ayrıca 6+ gol ve iki

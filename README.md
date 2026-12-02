@@ -75,5 +75,5 @@ bunları gevşeten değişiklik birleştirilmez. Değişiklik için dal + PR aç
 
 Eski ayrıntılı komut kataloğu ve çalışma notları: [docs/REHBER.md](docs/REHBER.md).
 
-Kupon araması, 1,40 üstü tekli ve dokuz yönlü özel pazar taraması:
+Kupon araması ve dokuz yönlü özel pazar taraması:
 [Seçim ve doğrulama rehberi](docs/SECIM_DOGRULAMA.md).

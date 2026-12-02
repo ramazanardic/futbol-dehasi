@@ -85,14 +85,12 @@ def allowed(leg: dict) -> str | None:
     return mode_banned_reason(leg.get("name") or "", banko=False)  # KG Var tekli listede P ≥ 0,60 ile açık (t287u)
 
 
-def build_list(pools: list[list[dict]], min_odds: float, n: int, *,
-               strict_odds: bool = False, ms12_only: bool = False) -> list[dict]:
+def build_list(pools: list[list[dict]], min_odds: float, n: int) -> list[dict]:
     rows = []
     for pool in pools:
-        ok = [x for x in pool if (x["odds"] > min_odds if strict_odds else x["odds"] >= min_odds)
+        ok = [x for x in pool if x["odds"] + 1e-9 >= min_odds
               and float(x["p"]) + 1e-12 >= HARD_MIN_P and not allowed(x)
-              and x.get("diagnosis_ok", True)
-              and (not ms12_only or x["name"] in ("MS 1", "MS 2"))]
+              and x.get("diagnosis_ok", True)]
         if not ok:
             continue
         ok.sort(key=lambda x: (-float(x["p"]), -x["odds"], x["name"]))
@@ -109,14 +107,12 @@ def build_list(pools: list[list[dict]], min_odds: float, n: int, *,
 
 
 def to_markdown(date: str, min_odds: float, rows: list[dict], n: int, *,
-                strict_odds: bool = False, ms12_only: bool = False, candidate_count: int | None = None,
+                candidate_count: int | None = None,
                 live_verified: bool = True, as_of: dt.datetime | None = None) -> str:
-    op = ">" if strict_odds else "≥"
     ts = as_of or dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
-    L = [f"# Tekli liste — {date}, oran {op} {min_odds:.2f}, en iyi {n}", "",
-         f"Üretim: {ts:%Y-%m-%d %H:%M} TSİ. Maç başına 1 seçim; her maçta oranı {op} {min_odds:.2f} olan "
-         + ("MS 1/MS 2 arasından " if ms12_only else "izinli bütün pazarlardan ")
-         + "en yüksek kalibre P seçildi. Başa baş P = 1 / oran; EV gerçekleşmiş getiri değildir.", "",
+    L = [f"# Tekli liste — {date}, oran ≥ {min_odds:.2f}, en iyi {n}", "",
+         f"Üretim: {ts:%Y-%m-%d %H:%M} TSİ. Maç başına 1 seçim; her maçta oranı ≥ {min_odds:.2f} olan "
+         "izinli bütün pazarlardan en yüksek kalibre P seçildi. Başa baş P = 1 / oran; EV gerçekleşmiş getiri değildir.", "",
          f"Kurala uyan maç: {candidate_count if candidate_count is not None else len(rows)}. Gösterilen: {len(rows)}/{n}.", "",
          "| # | Saat | Maç | Lig | Seçim | Oran | Model P | Başa baş P | EV | Diğer uygun seçimler | Form | Kadro/motivasyon |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -133,7 +129,7 @@ def to_markdown(date: str, min_odds: float, rows: list[dict], n: int, *,
 
 
 def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = None,
-        live_odds: bool = True, strict_odds: bool = False, ms12_only: bool = False) -> Path | None:
+        live_odds: bool = True) -> Path | None:
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
     import nesine_kupon as NK
@@ -154,12 +150,11 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
         print(NK.live_odds_note(NK.apply_live_odds(matches, live)))
     pools = NK.candidates(matches, now, max(1.20, min_odds), HARD_MIN_P, allow_espn=False, keep_all=True,
                           mode="tekli", notes=notes, max_price_age_h=max_age) if verified else []
-    ranked = build_list(pools, min_odds, len(pools), strict_odds=strict_odds, ms12_only=ms12_only)
+    ranked = build_list(pools, min_odds, len(pools))
     rows = ranked[:n]
-    suffix = ("_ust" if strict_odds else "") + ("_ms12" if ms12_only else "")
-    out = NK.AI_AREA / date / f"tekli_{min_odds:.2f}_{n}{suffix}.md"
+    out = NK.AI_AREA / date / f"tekli_{min_odds:.2f}_{n}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(to_markdown(date, min_odds, rows, n, strict_odds=strict_odds, ms12_only=ms12_only,
+    out.write_text(to_markdown(date, min_odds, rows, n,
                                candidate_count=len(ranked), live_verified=verified, as_of=now), encoding="utf-8")
     print(out.read_text(encoding="utf-8"))
     print(f"-> {out}")

@@ -33,11 +33,10 @@ def test_optimizer_ranks_calibrated_probability_and_enforces_total_maximum():
     assert c["probability"] == pytest.approx(.86*.8)
 
 
-def test_strict_singles_and_explicit_result_only_filter():
-    pools = [[leg(1, .84, 1.40), leg(1, .72, 1.41, name="MS 2"),
-              leg(1, .95, 1.60, name="2.5 Üst")], [leg(2, .79, 1.45)]]
-    r = tl.build_list(pools, 1.40, 10, strict_odds=True, ms12_only=True)
-    assert [(x["code"], x["name"]) for x in r] == [(2, "MS 1"), (1, "MS 2")]
+def test_single_list_preserves_existing_inclusive_minimum():
+    pools = [[leg(1, .84, 1.50), leg(1, .95, 1.49, name="2.5 Üst")],
+             [leg(2, .79, 1.60, name="MS 2")]]
+    assert [(x["code"], x["odds"]) for x in tl.build_list(pools, 1.50, 10)] == [(1, 1.50), (2, 1.60)]
 
 
 @pytest.mark.parametrize("stamp", [None, "bozuk", "2026-12-02T18:01:00+00:00", "2026-12-02T18:00:00"])
