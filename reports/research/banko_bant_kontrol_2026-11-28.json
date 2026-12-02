@@ -547,8 +547,8 @@
         "ort_p": null,
         "isabet": null,
         "ci95": [
-          NaN,
-          NaN
+          null,
+          null
         ],
         "fark": null
       },

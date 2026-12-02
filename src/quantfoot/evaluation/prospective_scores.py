@@ -87,11 +87,15 @@ def freeze_batch(ledger_path: Path, matches, priced, *, now: dt.datetime | None 
         ko, price, captured = (_utc(m.get(k)) for k in ("kickoff_iso", "ref_fetched_utc", "nesine_captured_utc"))
         if not (m.get("status") == "fiyatlandı" and code in priced and m.get("reference") and m.get("home")
                 and m.get("away") and ko and price and captured and price <= now < ko and captured <= now
-                and now - price <= MAX_REF_AGE and now - captured <= MAX_NESINE_AGE):
+                and now - price <= MAX_REF_AGE and now - captured <= MAX_NESINE_AGE
+                and m.get("derivatives_priced") is not False):
             continue
-        members = m.get("reference_members") or [{"source": m["reference"], "at": price.isoformat()}]
-        if any(not member.get("source") or (at := _utc(member.get("at"))) is None
-               or not dt.timedelta(0) <= now - at <= MAX_REF_AGE for member in members):
+        members = m.get("reference_members", [{"source": m["reference"], "at": price.isoformat()}])
+        inputs = [members] + [m[market] for market in ("ref_1x2_members", "ref_ou_members") if market in m]
+        if any(not isinstance(group, list) or not group for group in inputs):
+            continue
+        if any(not isinstance(member, dict) or not member.get("source") or (at := _utc(member.get("at"))) is None
+               or not dt.timedelta(0) <= now - at <= MAX_REF_AGE for group in inputs for member in group):
             continue
         key = f"{code}|{ko.isoformat()}|{m['home']}|{m['away']}"
         if key in records:
@@ -112,6 +116,7 @@ def freeze_batch(ledger_path: Path, matches, priced, *, now: dt.datetime | None 
         row = {"id": key, "schema": 1, "code": code, "home": m["home"], "away": m["away"],
                "kickoff_utc": ko.isoformat(), "decision_utc": now.isoformat(),
                "reference": m["reference"], "reference_members": members, "reference_captured_utc": price.isoformat(),
+               "ref_1x2_members": m.get("ref_1x2_members"), "ref_ou_members": m.get("ref_ou_members"),
                "nesine_captured_at": captured.isoformat(), "model_revision": revision,
                "calibration_sha256": calibration,
                "inputs": {"ref_1x2": x12.tolist(), "ref_ou25": totals.tolist(), "share": share,

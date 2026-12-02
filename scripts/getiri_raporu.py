@@ -14,6 +14,8 @@ from __future__ import annotations
 import collections
 import csv
 import json
+import math
+from dataclasses import dataclass
 from pathlib import Path
 import re
 import sys
@@ -52,7 +54,7 @@ def selection_returns(days: list[Path]) -> dict[str, dict[str, list[float]]]:
                 if not v:
                     continue
                 p, odds, direct = float(v[0]), float(v[1]), bool(v[2])
-                if odds < 1.20 or p < 0.50:
+                if type(won) is not bool or not 1.20 <= odds < math.inf or not 0.50 <= p <= 1.0:
                     continue
                 ret = (odds - 1) if won else -1.0
                 lo = int(p * 10) * 10
@@ -64,32 +66,79 @@ def selection_returns(days: list[Path]) -> dict[str, dict[str, list[float]]]:
     return out
 
 
-def ledger(area: Path) -> tuple[int, int, float, float]:
-    n = won = 0
-    stake = payout = 0.0
+@dataclass
+class LedgerSummary:
+    n: int = 0
+    settled_n: int = 0
+    won: int = 0
+    stake: float = 0.0
+    payout: float = 0.0
+    open_n: int = 0
+    open_stake: float = 0.0
+    unknown_n: int = 0
+    unknown_stake: float = 0.0
+
+
+def ledger(area: Path) -> LedgerSummary:
+    out = LedgerSummary()
+    status_key = lambda v: (v or "").strip().casefold().replace("i\u0307", "i").replace("ı", "i")
+    def amount(v):
+        try:
+            n = float(str(v).replace(",", "."))
+            return n if math.isfinite(n) and n >= 0 else None
+        except (TypeError, ValueError):
+            return None
+
     for f in sorted((area / "defter").glob("placed_bets_*.csv")):
-        with f.open(encoding="utf-8") as fh:
-            coupons = {}
+        coupons = collections.defaultdict(list)
+        with f.open(encoding="utf-8-sig") as fh:
             for row in csv.DictReader(fh):
-                coupons.setdefault(row["coupon_id"], row)
-        for c in coupons.values():
-            n += 1
-            stake += float(c.get("stake_tl") or 0)
-            if c.get("coupon_screen") in ("tuttu", "kazandı"):
-                won += 1
-                payout += float(c.get("payout_tl") or 0)
-    return n, won, stake, payout
+                if row.get("coupon_id"):
+                    coupons[row["coupon_id"]].append(row)
+        for rows in coupons.values():
+            out.n += 1
+            def status(v):
+                v = status_key(v)
+                if v in {"tuttu", "kazandi"}: return "won"
+                if v in {"yatti", "kaybetti"}: return "lost"
+                if v in {"iade", "iptal", "void"}: return "refund"
+                if v in {"bekliyor", "açik", "open", "pending"}: return "open"
+                return "unknown"
+            statuses = {status(r["coupon_screen"]) for r in rows if (r.get("coupon_screen") or "").strip()}
+            stakes = {n for r in rows if (n := amount(r.get("stake_tl"))) is not None and n > 0}
+            payments = {n for r in rows if (n := amount(r.get("payout_tl"))) is not None}
+            s = next(iter(stakes)) if len(stakes) == 1 else None
+            pay = next(iter(payments)) if len(payments) == 1 else None
+            st = next(iter(statuses)) if len(statuses) == 1 else "unknown"
+            if st == "open" and len(payments) <= 1 and pay in (None, 0):
+                out.open_n += 1
+                out.open_stake += s or 0
+            elif s is not None and len(payments) <= 1 and (
+                (st == "lost" and pay in (None, 0)) or
+                (st == "won" and pay is not None and pay > 0) or
+                (st == "refund" and pay is not None and math.isclose(pay, s, abs_tol=.01))
+            ):
+                out.settled_n += 1
+                out.won += st == "won"
+                out.stake += s
+                out.payout += pay or 0
+            else:
+                out.unknown_n += 1
+                out.unknown_stake += s or 0
+    return out
 
 
-def to_markdown(days: list[Path], sel: dict, led: tuple) -> str:
+def to_markdown(days: list[Path], sel: dict, led: LedgerSummary) -> str:
     names = {"ev": "Beklenen değere göre", "p": "Olasılığa göre", "fiyat": "Fiyat türüne göre"}
     md = ["# Getiri raporu — hangi bahis gerçekten kazandırıyor?", "",
           f"Sonuçlanmış günler: {', '.join(d.name for d in days)}. Her seçim 1 birim, Nesine oranıyla (oran ≥ 1,20, "
           "olasılık ≥ %50).", ""]
-    n, won, stake, payout = led
-    if n:
-        md += [f"**Oynanan kuponlar (defter):** {n} kupon, {won} tuttu · yatırılan {stake:,.0f} TL · geri gelen "
-               f"{payout:,.0f} TL · net **{payout - stake:+,.0f} TL**", ""]
+    if led.n:
+        md += [f"**Oynanan kuponlar (defter):** {led.n} kupon; {led.settled_n} kesin sonuç, {led.won} kazanç · "
+               f"kesin sonuç tutarı {led.stake:,.2f} TL · geri gelen {led.payout:,.2f} TL · "
+               f"gerçekleşen net **{led.payout - led.stake:+,.2f} TL**",
+               f"Açık: {led.open_n} kupon ({led.open_stake:,.2f} TL bilinen tutar); "
+               f"sonuç/ödeme belirsiz: {led.unknown_n} kupon ({led.unknown_stake:,.2f} TL bilinen tutar).", ""]
     for view in ("ev", "p", "fiyat"):
         md += [f"## {names[view]}", "", "| Grup | Seçim | İsabet | Birim başına getiri |", "|---|---:|---:|---:|"]
         order = [lbl for _, lbl in BANDS] if view == "ev" else sorted(sel[view])

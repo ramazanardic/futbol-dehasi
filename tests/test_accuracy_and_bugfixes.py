@@ -250,16 +250,16 @@ def test_kasa_koruma_rejects_stale_nonsharp_draws_and_banned_families(tmp_path, 
             "mu_away": 0.90,
             "fair_1x2": [0.48, 0.28, 0.24],
             "selections": [
-                {"name": sel_name, "odds": odds, "fair_prob": prob, "direct": True, "mbs": 1}
+                {"name": sel_name, "key": f"k{code}", "odds": odds, "fair_prob": prob, "direct": True, "mbs": 1}
             ],
         }
 
     payload = {
         "matches": [
             # Valid sharp + fresh + allowed family (3 matches needed for 1 ticket of 3 legs)
-            make_match(1, "Pinnacle", fresh_utc, "3.5 Alt", 1.32, 0.74),
-            make_match(2, "Smarkets (borsa)", fresh_utc, "3.5 Alt", 1.34, 0.73),
-            make_match(3, "Pinnacle", fresh_utc, "3.5 Alt", 1.35, 0.72),
+            make_match(1, "Pinnacle", fresh_utc, "3.5 Alt", 1.32, 0.84),
+            make_match(2, "Smarkets (borsa)", fresh_utc, "3.5 Alt", 1.34, 0.83),
+            make_match(3, "Pinnacle", fresh_utc, "3.5 Alt", 1.35, 0.82),
             # Should be REJECTED: stale price (10h old)
             make_match(4, "Pinnacle", stale_utc, "3.5 Alt", 1.45, 0.76),
             # Should be REJECTED: non-sharp bookmaker
@@ -272,7 +272,9 @@ def test_kasa_koruma_rejects_stale_nonsharp_draws_and_banned_families(tmp_path, 
     }
     (day_dir / "nesine_global.json").write_text(json.dumps(payload), encoding="utf-8")
 
-    plan, _, _ = kk.run("2026-11-26", bankroll_tl=1000.0, legs_per_ticket=3, min_ev=-0.10, min_p=0.60)
+    live = {m["code"]: {f"k{m['code']}": m["selections"][0]["odds"]} for m in payload["matches"]}
+    monkeypatch.setattr(kk.NK, "read_bulletin_odds", lambda: (live, {}))
+    plan, _, _ = kk.run("2026-11-26", bankroll_tl=1000.0, legs_per_ticket=3, min_ev=-0.10)
     assert len(plan.tickets) == 1
     chosen_ids = {lg_item.match_id for lg_item in plan.tickets[0].legs}
     assert chosen_ids == {"1", "2", "3"}

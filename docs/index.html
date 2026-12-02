@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuantFoot — Canlı Futbol İstihbarat & Öz-Öğrenme Paneli</title>
+  <title>QuantFoot — Geçmiş Futbol Analizleri ve Kalibrasyon Arşivi</title>
   <style>
     :root {
       --bg: #0b101b;
@@ -228,17 +228,24 @@
       return bits.join(" · ") || "-";
     }
 
+    function archiveTime(value) {
+      if (typeof value !== "string" || !/(Z|[+-]\d{2}:\d{2})$/i.test(value)) return "bilinmiyor";
+      const time = new Date(value);
+      if (!Number.isFinite(time.getTime())) return "bilinmiyor";
+      return new Intl.DateTimeFormat("tr-TR", {timeZone: "Europe/Istanbul", dateStyle: "short", timeStyle: "short"}).format(time) + " TSİ";
+    }
+
     function renderKPIs() {
       const s = CURRENT_DAY.summary;
       const cal = ROOT_DATA.calibration || {};
       const ov = cal.overall || {};
       document.getElementById("metaLine").textContent =
-        `Seçili gün: ${CURRENT_DAY.date} · Son analiz: ${(CURRENT_DAY.generated_at || "").slice(0, 16).replace("T", " ")} TSİ · Panel derleme: ${(ROOT_DATA.built_tsi || "").slice(0, 16).replace("T", " ")} TSİ`;
+        `Arşiv günü: ${CURRENT_DAY.date} · Analiz kaydı: ${archiveTime(CURRENT_DAY.generated_at)} · Arşiv derlemesi: ${archiveTime(ROOT_DATA.built_utc || ROOT_DATA.built_tsi)} · Canlı veri değildir`;
       document.getElementById("kpiGrid").innerHTML = `
         <div class="kpi"><div class="lbl">Global Fiyat Kapsamı</div><div class="val">${s.global_priced}/${s.real_matches}</div><div class="sub">%${s.global_pct} global · ${s.dusuk_guven} yalnız Nesine</div></div>
         <div class="kpi"><div class="lbl">Keskin / Orta Güven</div><div class="val">${s.keskin} / ${s.global_buro}</div><div class="sub">Pinnacle·Borsa·BetInAsia / Büro</div></div>
-        <div class="kpi"><div class="lbl">Canlı Araştırma</div><div class="val">${s.researched}/${s.real_matches}</div><div class="sub">ESPN + Transfermarkt 2026/27</div></div>
-        <div class="kpi"><div class="lbl">Canlı Uyarılar</div><div class="val">⚡${s.steam_alerts} · 🩺${s.tm_alerts}</div><div class="sub">Sharp steam · Kritik eksik · 🌧️${s.weather_alerts || 0}</div></div>
+        <div class="kpi"><div class="lbl">Kayıtlı Araştırma</div><div class="val">${s.researched}/${s.real_matches}</div><div class="sub">ESPN + Transfermarkt 2026/27</div></div>
+        <div class="kpi"><div class="lbl">Analiz Anındaki Uyarılar</div><div class="val">⚡${s.steam_alerts} · 🩺${s.tm_alerts}</div><div class="sub">Sharp steam · Kritik eksik · 🌧️${s.weather_alerts || 0}</div></div>
         <div class="kpi"><div class="lbl">Öz-Öğrenme (Brier)</div><div class="val">${ov.brier != null ? ov.brier.toFixed(4) : "-"}</div><div class="sub">${ov.n || 0} sonuçlanan seçim (${(cal.days || []).length} gün)</div></div>
       `;
     }
@@ -414,10 +421,12 @@
     }
 
     async function loadDay(dateStr) {
+      if (!(ROOT_DATA.dates || []).some((row) => row.date === dateStr)) return;
       if (ROOT_DATA.latest && ROOT_DATA.latest.date === dateStr) {
         CURRENT_DAY = ROOT_DATA.latest;
       } else {
         const res = await fetch(`./data/${dateStr}.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error("Arşiv günü yüklenemedi.");
         CURRENT_DAY = await res.json();
       }
       renderKPIs();
@@ -429,9 +438,16 @@
     async function init() {
       try {
         const res = await fetch(`./data/dashboard.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error("Arşiv dizini yüklenemedi.");
         ROOT_DATA = await res.json();
         const ds = document.getElementById("dateSelect");
         ds.innerHTML = (ROOT_DATA.dates || []).map((d) => `<option value="${d.date}">${d.date} (${d.summary.global_priced}/${d.summary.real_matches})</option>`).join("");
+        ds.disabled = !(ROOT_DATA.dates || []).length;
+        if (ds.disabled) {
+          document.getElementById("metaLine").textContent = "Resmî sonuçları doğrulanmış arşiv günü yok. Canlı veri gösterilmez.";
+          renderLearning();
+          return;
+        }
         if (ROOT_DATA.default_date) ds.value = ROOT_DATA.default_date;
         ds.addEventListener("change", () => loadDay(ds.value));
         await loadDay(ds.value || ROOT_DATA.default_date);

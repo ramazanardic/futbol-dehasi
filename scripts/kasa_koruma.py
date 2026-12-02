@@ -11,9 +11,10 @@ ASLA bahis oynamaz, para yatırmaz/çekmez; yalnızca kasa disiplinli öneri ür
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -22,9 +23,11 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from nesine_global import is_sharp_source  # noqa: E402
+import nesine_kupon as NK  # noqa: E402
 from quantfoot import settings as S  # noqa: E402
-from quantfoot.coupons.coupon_rules import BANNED_FAMILIES, calibrate_p, hard_banned_reason, is_draw_leg, team_over_allowed  # noqa: E402
-from quantfoot.coupons.system_builder import CapitalShieldPlan, SystemLeg, build_capital_shield_plan  # noqa: E402
+from quantfoot.coupons.coupon_rules import BANNED_FAMILIES, banko_shape_violations, calibrate_p, corner_distance_reason, hard_banned_reason, is_draw_leg, portfolio_violations, team_over_allowed, weak_ref_banko_reason  # noqa: E402
+from quantfoot.coupons.pazar_politikasi import policy_reason  # noqa: E402
+from quantfoot.coupons.system_builder import CapitalShieldPlan, PortfolioExposureGuard, SystemLeg, build_capital_shield_plan  # noqa: E402
 from quantfoot.evaluation.self_improve import _build_diag_ctx  # noqa: E402
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration  # noqa: E402
 from quantfoot.markets.market_diagnosis import canonical_name, classify_family, diagnose_selection  # noqa: E402
@@ -40,16 +43,8 @@ TSI = dt.timezone(dt.timedelta(hours=3))
 
 
 def _price_is_stale(ref_fetched_utc: str | None, now: dt.datetime, max_age_h: float) -> bool:
-    if not ref_fetched_utc or max_age_h <= 0:
-        return False
-    try:
-        fetched = dt.datetime.fromisoformat(str(ref_fetched_utc).replace("Z", "+00:00"))
-        if fetched.tzinfo is None:
-            fetched = fetched.replace(tzinfo=dt.timezone.utc)
-        age_h = (now.astimezone(dt.timezone.utc) - fetched.astimezone(dt.timezone.utc)).total_seconds() / 3600.0
-        return age_h > max_age_h
-    except ValueError:
-        return False
+    age = NK.price_age_hours({"ref_fetched_utc": ref_fetched_utc}, now)
+    return age is None or not 0 <= age <= max_age_h
 
 
 def run(
@@ -64,27 +59,37 @@ def run(
     max_price_age_h: float = S.MAX_PRICE_AGE_H,
     drawdown_pct: float = 0.0,
 ) -> tuple[CapitalShieldPlan, Path, Path]:
+    date = dt.date.fromisoformat(date).isoformat()
     day_dir = ai_area(ROOT) / date
     ng = json.loads((day_dir / "nesine_global.json").read_text(encoding="utf-8"))
+    if not math.isfinite(min_p) or not math.isfinite(min_ev) or not 0 < max_price_age_h <= S.MAX_PRICE_AGE_H:
+        raise ValueError("Kasa koruma eşikleri sonlu ve referans fiyat yaşı varsayılan sınır içinde olmalıdır.")
+    # No archived-only or unverifiable live snapshot may carry a suggested stake.
+    live, _ = NK.read_bulletin_odds() if only_upcoming else ({}, {})
     now = dt.datetime.now(TSI)
+    min_p = max(.70, min_p)
+    candidates_by_key = {}
+    open_exposure = NK.KM.open_exposure(ai_area(ROOT))
     calibration = load_market_calibration()
 
     candidates: list[SystemLeg] = []
-    for m in ng.get("matches") or []:
+    for m in (ng.get("matches") or []) if live else []:
         if m.get("status") != "fiyatlandı":
             continue
         if is_uncalibrated_competition(m.get("league")):
             continue
         ref = m.get("reference")
-        if ref and not is_sharp_source(ref) and m.get("price_tier") != "keskin":
+        if not isinstance(ref, str) or not is_sharp_source(ref) or open_exposure.get(str(m.get("code")), 0):
             continue
         if only_upcoming:
             try:
-                if dt.datetime.fromisoformat(m["kickoff_iso"]) <= now + dt.timedelta(minutes=5):
+                ko = dt.datetime.fromisoformat(m["kickoff_iso"])
+                if ko.utcoffset() is None or ko <= now + dt.timedelta(minutes=5):
                     continue
-            except (KeyError, ValueError):
+            except (KeyError, TypeError, ValueError):
                 continue
-            if _price_is_stale(m.get("ref_fetched_utc"), now, max_price_age_h):
+            age = NK.price_age_hours(m, now)
+            if age is None or not 0 <= age <= max_price_age_h:
                 continue
         if m.get("research_block"):
             continue
@@ -92,16 +97,26 @@ def run(
         f1x2 = m.get("fair_1x2")
         p_draw = float(f1x2[1]) if isinstance(f1x2, (list, tuple)) and len(f1x2) == 3 and f1x2[1] is not None else None
         for s in m.get("selections") or []:
-            o = float(s.get("odds") or 0.0)
-            raw_p = float(s.get("fair_prob") or 0.0)
-            if o < S.MIN_LEG_ODDS or o > S.BANKO_MAX_LEG_ODDS or raw_p <= 0.0:
+            age = NK.price_age_hours(m, now, s)
+            if age is None or not 0 <= age <= max_price_age_h:
+                continue
+            try:
+                o = float(live.get(int(m["code"]), {}).get(s.get("key"), 0.0))
+                raw_p = float(s.get("fair_prob") or 0.0)
+            except (KeyError, ValueError, TypeError):
+                continue
+            if not math.isfinite(o) or not S.MIN_LEG_ODDS <= o <= S.BANKO_MAX_LEG_ODDS or not 0 < raw_p <= 1:
                 continue
             cname = canonical_name(s.get("name"))
-            if not cname or is_draw_leg(cname):
+            if not cname or is_draw_leg(cname) or weak_ref_banko_reason(m.get("league"), ref):
                 continue
             if (classify_family(cname) in BANNED_FAMILIES and not team_over_allowed(cname)) or hard_banned_reason(cname):
                 continue
             direct = bool(s.get("direct"))
+            if not direct and not s.get("korner_modeli"):
+                continue
+            if corner_distance_reason(cname, s.get("korner_beklenen"), require=True):
+                continue
             p = calibrate_market_probability(cname, raw_p, m.get("league"), calibration, direct=direct)
             p = tail_adjust(cname, p)
             if is_match_result_side(cname) and p_draw is not None:
@@ -114,11 +129,11 @@ def run(
             if diag.residual_adjustment < 0:
                 p = min(1.0, max(0.0, p + float(diag.residual_adjustment)))
             ev = p * o - 1.0
-            if p < min_p or ev > S.MAX_PLAUSIBLE_EV:
+            if not 0 <= p <= 1 or p < min_p or ev > S.MAX_PLAUSIBLE_EV or policy_reason(cname, p, m.get("league"), banko=True):
                 continue
             cons_disp = m.get("consensus_dispersion") or {}
             disp_std = float(cons_disp.get("max_prob_std") or 0.0) if isinstance(cons_disp, dict) else 0.0
-            candidates.append(
+            leg = (
                 SystemLeg(
                     match_id=str(m["code"]),
                     match=f"{m.get('home', '')} - {m.get('away', '')}",
@@ -131,6 +146,8 @@ def run(
                     consensus_dispersion=disp_std,
                 )
             )
+            candidates.append(leg)
+            candidates_by_key[leg] = (m, s, ko)
 
     plan = build_capital_shield_plan(
         candidates,
@@ -141,6 +158,29 @@ def run(
         min_p=min_p,
         drawdown_pct=drawdown_pct,
     )
+
+    if not live:
+        reason = "Canlı Nesine fiyatları doğrulanamadı." if only_upcoming else "Arşiv incelemesi: canlı öneri ve kasa payı yok."
+        plan = replace(plan, notes=(*plan.notes, reason))
+    if plan.tickets:
+        confirmation, _ = NK.read_bulletin_odds()
+        verified_at = dt.datetime.now(TSI)
+        guard = PortfolioExposureGuard(max_coupons_per_match=1, max_coupons_per_selection=1)
+        failed = not confirmation
+        for ticket in plan.tickets:
+            failed |= bool(banko_shape_violations(len(ticket.legs), ticket.total_odds))
+            failed |= bool(portfolio_violations(ticket.legs))
+            failed |= bool(guard.register_coupon(str(ticket.ticket_no), ticket.legs))
+            for leg in ticket.legs:
+                m, s, ko = candidates_by_key[leg]
+                current = confirmation.get(int(leg.match_id), {}).get(s.get("key"))
+                age = NK.price_age_hours(m, verified_at, s)
+                failed |= (current is None or not math.isfinite(current) or abs(current - leg.odds) > 1e-9
+                           or ko <= verified_at + dt.timedelta(minutes=5)
+                           or age is None or not 0 <= age <= max_price_age_h)
+        if failed or not guard.audit().ok:
+            plan = replace(plan, tickets=(), total_staked_tl=0.0, daily_risk_pct=0.0,
+                           notes=(*plan.notes, "Son canlı fiyat veya portföy doğrulanamadı; öneri ve kasa payı yok."))
 
     lines = [
         f"# {date} — Kasa Koruma Planı ({now:%H:%M} TSİ)",

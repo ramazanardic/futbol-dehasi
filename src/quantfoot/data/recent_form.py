@@ -20,6 +20,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
+from quantfoot.data.nesine import finished_score_pairs
 from quantfoot.data.oddsmath import _norm_team, _team_sim
 from quantfoot.paths import REPO_ROOT
 
@@ -76,12 +77,21 @@ def parse_nesine_day(payload: dict, day: str) -> list[dict]:
     """Nesine GetUnliveMatches yanıtı -> biten maçlar (90 dk skoru, Nesine'nin kendi lig adıyla)."""
     out = []
     for m in payload.get("d") or []:
-        sc = {e.get("T"): (int(e.get("H", 0)), int(e.get("A", 0))) for e in m.get("ES") or []}
-        ft = sc.get(3, sc.get(1) if m.get("ST") == "MS" else None)
-        if m.get("ST") in ("MS", "UZT", "PEN") and ft is not None:
-            d = str(m.get("D") or "")
-            dd = f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 else day
-            out.append(_row(dd, m["HT"], m["AT"], ft[0], ft[1], "nesine", league=m.get("L", "")))
+        if not isinstance(m, dict):
+            continue
+        home, away = m.get("HT"), m.get("AT")
+        if not all(isinstance(name, str) and name.strip() for name in (home, away)):
+            continue
+        ht, ft = finished_score_pairs(m)
+        if ft is None or (ht is not None and any(h > f for h, f in zip(ht, ft))):
+            continue
+        raw_date = str(m.get("D") or "")
+        try:
+            date = (dt.datetime.strptime(raw_date, "%Y%m%d").date().isoformat() if len(raw_date) == 8
+                    else dt.date.fromisoformat(raw_date).isoformat() if raw_date else day)
+        except ValueError:
+            continue
+        out.append(_row(date, home, away, ft[0], ft[1], "nesine", league=m.get("L", "")))
     return out
 
 
@@ -91,7 +101,7 @@ def dedupe(rows: Iterable[dict]) -> list[dict]:
     seen: dict[tuple, dict] = {}
     for r in sorted(rows, key=lambda r: rank.get(r["src"], 9)):
         d = dt.date.fromisoformat(r["day"])
-        keys = [((d + dt.timedelta(days=k)).isoformat(), r["nh"][:7], r["na"][:7], r["hg"], r["ag"]) for k in (-1, 0, 1)]
+        keys = [((d + dt.timedelta(days=k)).isoformat(), r["nh"], r["na"], r["hg"], r["ag"]) for k in (-1, 0, 1)]
         if any(k in seen for k in keys):
             continue
         seen[keys[1]] = r

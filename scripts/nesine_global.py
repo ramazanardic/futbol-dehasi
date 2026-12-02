@@ -28,6 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import difflib
 import json
+import math
 from pathlib import Path
 import re
 import unicodedata
@@ -52,7 +53,7 @@ from quantfoot.data.oddsmath import (
     is_youth_or_reserve_match,
 )
 from quantfoot.data.oddspapi import fetch_oddspapi_references
-from quantfoot.data.sharp_sources import fetch_the_odds_api_references
+from quantfoot.data.sharp_sources import fetch_the_odds_api_references, quote_time
 from quantfoot.data.weather import fetch_matchday_weather
 from quantfoot.markets.club_half_dna import club_omni_adjustments
 from quantfoot.markets.consensus import BookmakerQuote, check_synthetic_coherence, precision_weighted_consensus
@@ -63,7 +64,8 @@ from quantfoot.markets import form_priors, gfi_priors
 from quantfoot.markets.league_halves import blend_with_league, league_first_half_share
 from quantfoot.markets.match_intelligence import build_half_split_view, enrich_match_record
 from quantfoot.markets.omni_markets import compute_omni_markets
-from quantfoot.markets.tail_goals import fit_tail_rates_from_markets, league_tail_regime, rake_score_matrix_to_markets
+from quantfoot.markets.tail_goals import (MarketConstraintError, fit_tail_rates_from_markets,
+                                         league_tail_regime, rake_score_matrix_to_markets)
 from quantfoot.strategy.coupon_builder import is_uncalibrated_competition
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,7 +100,7 @@ def _sim(a: str, b: str) -> float:
 
 
 def _fixture_traits(league: str, home: str, away: str) -> tuple[bool, bool, str]:
-    comp = " ".join((league or "").casefold().split())
+    comp = " ".join(str(league or "").casefold().split())
     return is_women_match(league, home, away), is_youth_or_reserve_match(league, home, away), comp
 
 
@@ -146,7 +148,7 @@ def _match(
     # one book is not enough to identify a fixture; do not choose by feed order.
     tied = list(best.values())
     sources = {c.get("source") for c in tied}
-    leagues = {" ".join((c.get("league") or "").casefold().split()) for c in tied}
+    leagues = {" ".join(str(c.get("league") or "").casefold().split()) for c in tied}
     leagues.discard("")
     kickoff = tied[0]["kickoff"]
     same_teams = all((_norm(c["home"]), _norm(c["away"])) == (_norm(event.home), _norm(event.away)) for c in tied)
@@ -214,6 +216,107 @@ def _source_rank(source: str) -> int:
 MAX_CONSENSUS_GAP = 0.08  # two sharp exchanges disagreeing by > 8 pts on one outcome = one of them is wrong
 
 
+def _quote_members(ref: dict) -> list[dict]:
+    if "quote_members" in ref:
+        return ref["quote_members"]
+    receipt = quote_time(ref.get("fetched_utc"))
+    if "book_updated_utc" in ref:
+        update = quote_time(ref["book_updated_utc"])
+        receipt = update if receipt and update and update <= receipt else None
+    return [{"source": ref.get("source"), "at": receipt.isoformat() if receipt else None}]
+
+
+def _market_members(ref: dict, key: str, market: str | None = None) -> list[dict]:
+    if market is not None:
+        return (ref.get("market_quote_members") or {}).get(market, _quote_members(ref))
+    return ref.get(f"{key}_quote_members", _quote_members(ref))
+
+
+def _combined_members(*groups: list[dict]) -> list[dict]:
+    unique = {}
+    for group in groups:
+        for member in (group or []):
+            unique[(member.get("source"), member.get("at"))] = member
+    return list(unique.values())
+
+
+def _validated_members(members: list[dict], now: dt.datetime) -> list[dict] | None:
+    if not isinstance(members, list) or not members:
+        return None
+    validated = []
+    for member in members:
+        if not isinstance(member, dict):
+            return None
+        source, timestamp = member.get("source"), quote_time(member.get("at"))
+        if not isinstance(source, str) or not source.strip() or timestamp is None:
+            return None
+        age = now - timestamp
+        if not dt.timedelta(0) <= age <= dt.timedelta(hours=MAX_PRICE_AGE_H):
+            return None
+        validated.append({"source": source, "at": timestamp.isoformat()})
+    return validated
+
+
+def _oldest_member(members: list[dict]) -> str | None:
+    stamps = [quote_time(member.get("at")) for member in members or []]
+    return min(stamps).isoformat() if stamps and all(stamps) else None
+
+
+def _fresh_reference_pool(refs: list[dict], now: dt.datetime) -> list[dict]:
+    """Keep only authenticated-age input quotes before ranking and consensus."""
+    eligible = []
+    for raw in refs:
+        try:
+            ko = raw["kickoff"]
+            valid = (isinstance(ko, dt.datetime) and ko.utcoffset() is not None
+                     and ko > now and len(raw["x12"]) == 3
+                     and all(math.isfinite(float(o)) and float(o) > 1 for o in raw["x12"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not valid:
+            continue
+        members = _validated_members(_quote_members(raw), now)
+        receipt = quote_time(raw.get("fetched_utc"))
+        if not members or (raw.get("fetched_utc") is not None and (receipt is None or receipt > now)):
+            continue
+        ref = dict(raw, quote_members=members, fetched_utc=_oldest_member(members))
+        # Earlier Odds API cache entries pooled derivatives by book without provenance.
+        # Preserve their independently timestamped 1X2, never those ambiguous derivatives.
+        legacy_odds_api = "book_updated_utc" in raw and "quote_members" not in raw
+        for key in ("ou", "ah"):
+            selected = _validated_members(_market_members(raw, key), now) if raw.get(key) and not legacy_odds_api else None
+            ref[f"{key}_quote_members"] = selected or []
+            if not selected:
+                ref[key] = None
+        market_members, markets = {}, {}
+        for market, outcomes in (raw.get("markets") or {}).items():
+            selected = _validated_members(_market_members(raw, "markets", market), now) if not legacy_odds_api else None
+            if selected:
+                market_members[market], markets[market] = selected, outcomes
+        ref.update(market_quote_members=market_members, markets=markets)
+        eligible.append(ref)
+    return eligible
+
+
+def _annotate_consensus(out: dict, refs: list[dict]) -> None:
+    out["quote_members"] = _combined_members(*(_quote_members(r) for r in refs))
+    out["fetched_utc"] = _oldest_member(out["quote_members"])
+    for key in ("ou", "ah"):
+        if out.get(key):
+            line = out[key][0]
+            out[f"{key}_quote_members"] = _combined_members(*(
+                _market_members(r, key) for r in refs if r.get(key) and r[key][0] == line
+            ))
+        else:
+            out[f"{key}_quote_members"] = []
+    out["market_quote_members"] = {
+        market: _combined_members(*(_market_members(r, "markets", market)
+                                    for r in refs if market in (r.get("markets") or {})))
+        for market in (out.get("markets") or {})
+    }
+
+
+
 def _gap(x: list[float], y: list[float]) -> float:
     return max(abs(u - v) for u, v in zip(devig(x, method="power").probabilities, devig(y, method="power").probabilities))
 
@@ -229,7 +332,6 @@ def consensus(a: dict, b: dict) -> dict | None:
         return None  # exchanges contradict each other: do not price this match
     out = dict(a, source=" + ".join(sorted({a["source"].split(" ")[0], b["source"].split(" ")[0]})) + " (borsa)")
     out["clv_composite"] = True
-    out["quote_members"] = [{"source": r["source"], "at": r.get("fetched_utc")} for r in (a, b)]
     out["x12"] = _avg(a["x12"], b["x12"])
     if a.get("ou") and b.get("ou") and a["ou"][0] == b["ou"][0]:
         # contradictory totals -> use neither (fit on 1X2 only) rather than a possibly wrong line
@@ -240,8 +342,9 @@ def consensus(a: dict, b: dict) -> dict | None:
         out["ah"] = [a["ah"][0], _avg(a["ah"][1], b["ah"][1])] if _gap(a["ah"][1], b["ah"][1]) <= MAX_CONSENSUS_GAP else None
     else:
         out["ah"] = a.get("ah") or b.get("ah")
-    out["markets"] = _merge_direct_markets(a.get("markets"), b.get("markets"))
-    out["fetched_utc"] = min(filter(None, [a.get("fetched_utc"), b.get("fetched_utc")]), default=None)
+    out["markets"], conflicts = _collect_direct_markets([a, b])
+    out["goal_market_conflict"] = _has_goal_conflict(out, [a, b], conflicts)
+    _annotate_consensus(out, [a, b])
     out["consensus_gap"] = round(_gap(a["x12"], b["x12"]), 4)
     try:
         sc = precision_weighted_consensus([
@@ -286,6 +389,9 @@ def consensus_multi(refs: list[dict]) -> dict | None:
             return None
         max_gap = max(max_gap, g)
         agreeing.append(other)
+    for i, lhs in enumerate(agreeing):
+        if any(_gap(lhs["x12"], rhs["x12"]) > MAX_CONSENSUS_GAP for rhs in agreeing[i+1:]):
+            return None
     quotes = [
         BookmakerQuote(bookmaker=r.get("source", f"book_{i}"), odds=tuple(float(x) for x in r["x12"]))
         for i, r in enumerate(agreeing)
@@ -294,7 +400,6 @@ def consensus_multi(refs: list[dict]) -> dict | None:
     out = dict(base)
     out["source"] = _sharp_source_label(agreeing)
     out["clv_composite"] = True
-    out["quote_members"] = [{"source": r["source"], "at": r.get("fetched_utc")} for r in agreeing]
     out["x12"] = [round(1.0 / max(p, 1e-6), 4) for p in sc.probabilities]
     # Merge O/U and AH on matching lines via log-pool consensus
     ou_line = next((r["ou"][0] for r in agreeing if r.get("ou")), None)
@@ -329,11 +434,9 @@ def consensus_multi(refs: list[dict]) -> dict | None:
                 out["ah"] = None
         elif ah_quotes:
             out["ah"] = [ah_line, list(ah_quotes[0].odds)]
-    merged_mkts: dict = {}
-    for r in agreeing:
-        merged_mkts = _merge_direct_markets(merged_mkts, r.get("markets"))
-    out["markets"] = merged_mkts
-    out["fetched_utc"] = min(filter(None, [r.get("fetched_utc") for r in agreeing]), default=None)
+    out["markets"], conflicts = _collect_direct_markets(agreeing)
+    out["goal_market_conflict"] = _has_goal_conflict(out, agreeing, conflicts)
+    _annotate_consensus(out, agreeing)
     out["consensus_gap"] = round(max_gap, 4)
     out["consensus_dispersion"] = {
         "max_prob_std": round(max(sc.prob_std), 5),
@@ -378,33 +481,56 @@ def fuse_sharp_references(event, primary_ref: dict, mine: list[dict], league: st
     return primary_ref, False
 
 
+def _valid_prob(raw) -> float | None:
+    try:
+        p = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return p if math.isfinite(p) and 0.0 < p < 1.0 else None
+
+
+def _collect_direct_markets(refs: list[dict]) -> tuple[dict, set[str]]:
+    """Aggregate all observations together; a third provider cannot undo a contradiction."""
+    observed: dict[str, dict[str, list[float]]] = {}
+    for ref in refs:
+        for name, values in (ref.get("markets") or {}).items():
+            if not isinstance(values, dict):
+                continue
+            observed.setdefault(name, {})
+            for label, raw in values.items():
+                if (p := _valid_prob(raw)) is not None:
+                    # Provider display text may differ, but supported selections have a
+                    # stable contract type. Keep the legacy text only on unsupported rows.
+                    key = _direct_name(name, label) or label
+                    observed.setdefault(name, {}).setdefault(key, []).append(p)
+    merged = {}
+    conflicts = set()
+    for name, outcomes in observed.items():
+        if any(max(quoted) - min(quoted) > MAX_CONSENSUS_GAP for quoted in outcomes.values()):
+            conflicts.add(name)
+            continue
+        labels = {}
+        for ref in refs:
+            for label in (ref.get("markets") or {}).get(name, {}):
+                labels.setdefault(_direct_name(name, label) or label, label)
+        merged[name] = {labels[key]: round(sum(values) / len(values), 5) for key, values in outcomes.items()}
+    return merged, conflicts
+
+
+def _has_goal_conflict(out: dict, refs: list[dict], conflicts: set[str]) -> bool:
+    if any(ref.get("goal_market_conflict") for ref in refs):
+        return True
+    if any(re.fullmatch(r"over/under \d+\.5", market.lower()) or market.lower() == "both teams to score"
+           for market in conflicts):
+        return True
+    return any(not out.get(key) and len([ref for ref in refs if ref.get(key)]) > 1 for key in ("ou", "ah"))
+
+
 def _merge_direct_markets(ma: dict | None, mb: dict | None) -> dict:
-    """Merge direct exchange market probability dicts; average agreeing overlaps and drop contradicting ones."""
-    if not ma:
-        return dict(mb or {})
-    if not mb:
-        return dict(ma)
-    merged: dict[str, dict[str, float]] = {}
-    for mkt in set(ma) | set(mb):
-        ca, cb = ma.get(mkt), mb.get(mkt)
-        if not ca:
-            merged[mkt] = dict(cb)
-        elif not cb:
-            merged[mkt] = dict(ca)
-        else:
-            out_c: dict[str, float] = {}
-            for k in set(ca) | set(cb):
-                if k in ca and k in cb:
-                    pa, pb = float(ca[k]), float(cb[k])
-                    if abs(pa - pb) <= MAX_CONSENSUS_GAP:
-                        out_c[k] = round(0.5 * (pa + pb), 5)
-                elif k in ca:
-                    out_c[k] = float(ca[k])
-                else:
-                    out_c[k] = float(cb[k])
-            if out_c:
-                merged[mkt] = out_c
-    return merged
+    """Compatibility helper for direct-market comparisons."""
+    return _collect_direct_markets([{"markets": ma}, {"markets": mb}])[0]
+
+
 GLOBAL_FILE = ROOT / "data" / "global_odds" / "latest" / "references.json"
 
 
@@ -414,20 +540,24 @@ def global_references(max_age_hours: float = REFERENCE_LOAD_AGE_H) -> tuple[list
     Analysis may call this with a large cap to still render a report. Betting paths must refuse
     references older than MAX_PRICE_AGE_H hours.
     """
-    if not GLOBAL_FILE.exists():
+    try:
+        data = json.loads(GLOBAL_FILE.read_text(encoding="utf-8"))
+        generated = data.get("generated_utc")
+        stamp = quote_time(generated)
+    except (OSError, ValueError, AttributeError):
         return [], None
-    data = json.loads(GLOBAL_FILE.read_text(encoding="utf-8"))
-    generated = data.get("generated_utc")
-    if generated:
-        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(generated)
-        if age.total_seconds() > max_age_hours * 3600:
-            return [], generated
+    if stamp is None:
+        return [], None
+    age = (dt.datetime.now(dt.timezone.utc) - stamp).total_seconds()
+    if not 0 <= age <= max_age_hours * 3600:
+        return [], generated
     refs = []
-    for r in data.get("references", []):
-        try:
-            refs.append({**r, "kickoff": dt.datetime.fromisoformat(r["kickoff_utc"].replace("Z", "+00:00"))})
-        except (KeyError, TypeError, ValueError):
-            continue
+    raw_refs = data.get("references")
+    if not isinstance(raw_refs, list):
+        return [], generated
+    for r in raw_refs:
+        if isinstance(r, dict) and (kickoff := quote_time(r.get("kickoff_utc"))) is not None:
+            refs.append({**r, "kickoff": kickoff})
     return refs, generated
 
 
@@ -515,8 +645,8 @@ def direct_probabilities(ref: dict) -> dict[str, float]:
     for market, contracts in (ref.get("markets") or {}).items():
         for label, p in contracts.items():
             name = _direct_name(market, label)
-            if name:
-                out[name] = float(p)
+            if name and (value := _valid_prob(p)) is not None:
+                out[name] = value
     return out
 
 
@@ -597,6 +727,13 @@ def price_event(
     is_local_fallback = str(ref.get("source", "")).startswith("Nesine")
     p1x2 = devig(ref["x12"], method="power").probabilities
     quoted = direct_probabilities(ref)
+    base_members = _quote_members(ref)
+    quoted_members = {
+        name: _market_members(ref, "markets", mkt)
+        for mkt, outcomes in (ref.get("markets") or {}).items()
+        for lab in outcomes
+        if (name := _direct_name(mkt, lab)) is not None
+    }
 
     ou_line, p_over = None, None
     ou_lines_map: dict[float, float] = {}
@@ -611,6 +748,12 @@ def price_event(
             ou_lines_map[line_val] = float(quoted[over_key])
         elif under_key in quoted and line_val not in ou_lines_map:
             ou_lines_map[line_val] = max(0.0, min(1.0, 1.0 - float(quoted[under_key])))
+    # Multiprovider direct O/U prices served below must be the very same constraints
+    # used by the goal model. Fall back to the complementary side where needed.
+    for name, value in quoted.items():
+        hit = re.fullmatch(r"(\d+\.5) (Üst|Alt)", name)
+        if hit and (hit[2] == "Üst" or f"{hit[1]} Üst" not in quoted):
+            ou_lines_map[float(hit[1])] = value if hit[2] == "Üst" else 1.0 - value
     ou_lines = sorted(ou_lines_map.items())
     p_btts_direct = quoted.get("KG Var")
     if p_btts_direct is None and "KG Yok" in quoted:
@@ -643,22 +786,26 @@ def price_event(
         com_nu=nu,
         fund_weight=0.0,
     )
-    # Two goal rates cannot reproduce 1X2 + O/U (+ AH / KG) at once; rake the score matrix onto the quotes so every
-    # derived market agrees with them (21 Nov audit: the unraked joint under-priced draws by 0.8 pp; v8 adds |AH|>=0.75
-    # goal-margin raking so Hnd(-1/+1) and multi-goal margins reflect sharp Asian Handicap quotes directly).
-    ft_mat = rake_score_matrix_to_markets(fit_mat, p_1x2=p1x2, ou_lines=ou_lines, p_btts=p_btts_direct,
-                                          ah_lines=ah_lines or None, margin_tilt=MARGIN_TILT)
-    # League's own first-half goal share (data/lig_yari_oranlari.csv) + 1Y urgency shifts: this season's team half
-    # split (build_half_split_view) when it has evidence, else the club's long-run 1Y/2Y DNA. Never both, so the same
-    # tendency is not counted twice. Club DNA comeback multipliers always apply.
-    dna_h, dna_a, club_mults = club_omni_adjustments(getattr(event, "home", None), getattr(event, "away", None))
-    season = (float(half_shifts[0]), float(half_shifts[1]))
-    h_shift, a_shift = season if any(abs(x) > 1e-9 for x in season) else (dna_h, dna_a)
-    joint = compute_omni_markets(mu_h, mu_a, league=regime_key, ft_matrix=ft_mat,
-                                 first_half_share=league_first_half_share(league),
-                                 home_1h_urgency_shift=h_shift, away_1h_urgency_shift=a_shift,
-                                 state_mults=club_mults).joint
-    timing = GoalTimingModel.from_joint(joint).markets()["İlk Golü Atan Takım"]
+    # Do not keep a score grid from a prior invocation after a failed recalculation.
+    PRICED.pop(event.code, None)
+    joint, timing = None, {}
+    constraint_error = "Direct goal reference sources disagree." if ref.get("goal_market_conflict") else None
+    if ou_lines and constraint_error is None:
+        try:
+            ft_mat = rake_score_matrix_to_markets(fit_mat, p_1x2=p1x2, ou_lines=ou_lines,
+                                                  p_btts=p_btts_direct, ah_lines=ah_lines or None,
+                                                  margin_tilt=MARGIN_TILT, strict=True)
+            # Use the season-specific half profile when present, otherwise club DNA.
+            dna_h, dna_a, club_mults = club_omni_adjustments(getattr(event, "home", None), getattr(event, "away", None))
+            season = (float(half_shifts[0]), float(half_shifts[1]))
+            h_shift, a_shift = season if any(abs(x) > 1e-9 for x in season) else (dna_h, dna_a)
+            joint = compute_omni_markets(mu_h, mu_a, league=regime_key, ft_matrix=ft_mat,
+                                         first_half_share=league_first_half_share(league),
+                                         home_1h_urgency_shift=h_shift, away_1h_urgency_shift=a_shift,
+                                         state_mults=club_mults, strict=True).joint
+            timing = GoalTimingModel.from_joint(joint).markets()["İlk Golü Atan Takım"]
+        except MarketConstraintError as exc:
+            constraint_error = str(exc)
 
     exact_direct: dict[str, float] = {
         "MS 1": float(p1x2[0]),
@@ -678,19 +825,34 @@ def price_event(
     inputs = {"MS 1", "MS 0", "MS X", "MS 2", "ÇŞ 10", "ÇŞ 1X", "ÇŞ 12", "ÇŞ 02", "ÇŞ X2"} | (
         {f"{ou_line:.1f} Üst", f"{ou_line:.1f} Alt"} if ou_line is not None else set()
     )
-    PRICED[event.code] = {"joint": joint, "timing": timing, "quoted": quoted, "inputs": inputs}
-    derivatives_ok = not is_uncalibrated_competition(league)
+    derivatives_ok = joint is not None and not is_uncalibrated_competition(league)
+    if derivatives_ok:
+        PRICED[event.code] = {"joint": joint, "timing": timing, "quoted": quoted, "inputs": inputs}
     # Without any quoted total the goal level is extrapolated from 1X2 alone (it overshoots for big favourites):
     # then only pure result markets are priced from the model.
-    totals_known = bool(ou_lines) or any("Üst" in k or "Alt" in k for k in quoted)
+    totals_known = bool(ou_lines)
+    goal_members = _combined_members(base_members,
+                                     _market_members(ref, "ou") if ref.get("ou") else [],
+                                     _market_members(ref, "ah") if ref.get("ah") else [],
+                                     *(members for name, members in quoted_members.items()
+                                       if name in {"KG Var", "KG Yok"} or re.fullmatch(r"\d+\.5 (Alt|Üst)", name)))
     rows = []
     for s in event.selections:
         direct = s.name in exact_direct or s.name in quoted
+        independent_of_goals = s.name in {"MS 1", "MS 0", "MS X", "MS 2", "ÇŞ 10", "ÇŞ 1X", "ÇŞ 12", "ÇŞ 02", "ÇŞ X2"} or "Korner" in s.name
+        if constraint_error and not independent_of_goals:
+            continue  # conflicting goal references must not publish model or incompatible direct goals
         if not direct and not derivatives_ok:
             continue  # derivative distribution not calibrated for this competition
         if not direct and not totals_known and not (s.name.startswith(("MS ", "ÇŞ ")) and "&" not in s.name):
             continue  # goal-count market with no global total to anchor it
         corner_model = False
+        members = quoted_members.get(s.name, goal_members)
+        if s.name in exact_direct and s.name not in quoted:
+            if ou_line is not None and s.name in {f"{ou_line:.1f} Üst", f"{ou_line:.1f} Alt"}:
+                members = _market_members(ref, "ou")
+            else:
+                members = base_members
         if "Korner" in s.name and s.name not in quoted:
             # Corners are never extrapolated from the goal grid. Total-corner Alt/Üst may be priced by the validated
             # walk-forward corner model (markets/korner_banko.py, banko family); anything else stays unpriced.
@@ -727,8 +889,10 @@ def price_event(
         rows.append({"key": selection_key(s), "market": market, "selection": label, "name": s.name if not s.negate else f"DEĞİL({s.name})",
                      "odds": s.odds, "fair_prob": round(p, 5), "fair_odds": round(1 / p, 3) if p > 1e-9 else None,
                      "ev": round(p * s.odds - 1.0, 4), "mbs": s.mbs, "direct": direct,
+                     "reference_members": members, "ref_fetched_utc": _oldest_member(members),
                      "clv_ref_source": ref["source"] if direct and not s.negate and is_sharp_source(ref["source"])
-                     and not ref.get("clv_composite") else None,
+                     and not ref.get("clv_composite") and len(members) == 1
+                     and members[0] == (base_members or [None])[0] else None,
                      **({"korner_modeli": True, "korner_beklenen": round(corner_expected, 3)} if corner_model else {})})
     rows.sort(key=lambda r: r["ev"], reverse=True)
     nesine_ms = [event.odds_of(f"MS {c}") for c in "102"]
@@ -750,14 +914,17 @@ def price_event(
             except (ValueError, ZeroDivisionError):
                 synthetic_coherence = None
     return {"mu_home": round(float(mu_h), 3), "mu_away": round(float(mu_a), 3), "reference": ref["source"],
-            "ref_fetched_utc": ref.get("fetched_utc"),
-            "reference_members": ref.get("quote_members") or [{"source": ref["source"], "at": ref.get("fetched_utc")}],
+            "ref_fetched_utc": _oldest_member(goal_members),
+            "reference_members": goal_members,
             "consensus_gap": ref.get("consensus_gap"),
             "consensus_dispersion": ref.get("consensus_dispersion"),
             "synthetic_coherence": synthetic_coherence,
-            "ref_1x2": ref["x12"], "ref_ou": ref.get("ou"), "ref_ah": ref.get("ah"),
+            "ref_1x2": ref["x12"], "ref_1x2_members": base_members,
+            "ref_ou": ref.get("ou"), "ref_ou_members": _market_members(ref, "ou") if ref.get("ou") else [],
+            "ref_ah": ref.get("ah"), "ref_ah_members": _market_members(ref, "ah") if ref.get("ah") else [],
             "steam_1x2": ref.get("steam_1x2"), "fair_1x2": [round(float(x), 4) for x in p1x2],
-            "nesine_ms_margin": None if margin is None else round(margin, 4), "derivatives_priced": derivatives_ok, "selections": rows}
+            "nesine_ms_margin": None if margin is None else round(margin, 4), "derivatives_priced": derivatives_ok,
+            "goal_constraint_error": constraint_error, "selections": rows}
 
 
 MAX_PAIRING_GAP = 0.15  # Nesine's own 1X2, devigged, vs the reference: a bigger gap means a wrong pairing
@@ -855,7 +1022,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
         extra = all_upcoming and rec.get("price_tier") != "ozel_bahis" and event.kickoff > now
         if not (priced or extra):
             continue
-        hit, _ = _match(event, pool)
+        hit, _ = _match(event, pool, league=rec.get("league", ""))
         if hit:
             jobs[rec["code"]] = hit["id"]
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -885,7 +1052,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
         res["flags"] = flags
         rec["research"] = res
         # Important absence in a line-up published after our price was fetched -> keep out of coupons.
-        rec["research_block"] = bool(flags) and flags[-1].startswith("global fiyat")
+        rec["research_block"] = any(flag.startswith("global fiyat") for flag in flags)
     # User-supplied injury / suspension file, matched on the Nesine event code.
     user_abs, user_src = load_user_absences()
     for rec in out:
@@ -1017,7 +1184,7 @@ def analyze_day(
         if af_refs:
             print(f"API-Football (1100+ lig): {len(af_refs)} maçta oran bulundu")
         print(f"ESPN: {len(espn)} maçta oran bulundu")
-    refs = sharp + toa_refs + op_refs + om_refs + af_refs + espn
+    refs = _fresh_reference_pool(sharp + toa_refs + op_refs + om_refs + af_refs + espn, dt.datetime.now(dt.timezone.utc))
     owner = _owners(real_events, refs, leagues=leagues)
     out = []
     for e in sorted(events, key=lambda x: x.kickoff):
@@ -1325,29 +1492,51 @@ def _history(d: Path) -> list[dict]:
     return rows
 
 
+def _line_observation(match: dict, selection: dict, now: dt.datetime) -> tuple | None:
+    if not selection.get("direct") or not selection.get("key"):
+        return None
+    raw = selection.get("reference_members", match.get("reference_members"))
+    members = _validated_members(raw, now)
+    ko = quote_time(match.get("kickoff_iso"))
+    if not members or not ko or now >= ko:
+        return None
+    source = tuple(sorted({member["source"] for member in members}))
+    if len(source) != 1:  # a changing blend is not a directly observed provider movement
+        return None
+    at = _oldest_member(members)
+    if at is None or quote_time(at) >= ko:
+        return None
+    return selection["odds"], selection["fair_prob"], source[0], at
+
+
 def lagging_selections(history: list[dict], out: list[dict], hours: float = 8.0) -> list[tuple[dict, dict, float, str]]:
-    """Directly quoted selections whose exchange probability rose >= MIN_MOVE since an earlier run while
-    Nesine still pays the same odds: the bookmaker has not (yet) followed the market move."""
+    """Same-provider, same-market movement with an unchanged Nesine price."""
     now = dt.datetime.now(TSI)
     hits = []
     for m in out:
         if m.get("status") != "fiyatlandı":
             continue
         for s in m["selections"]:
-            if not s.get("direct"):
+            current = _line_observation(m, s, now)
+            if not current:
                 continue
             best = None
             for snap in history:
-                ts = dt.datetime.fromisoformat(snap["ts"])
-                if now - ts > dt.timedelta(hours=hours):
+                if not isinstance(snap, dict):
                     continue
-                rec = (snap.get("m") or {}).get(str(m["code"]))
-                if not rec or rec.get("ref_t") == m.get("ref_fetched_utc"):
-                    continue  # same exchange snapshot: nothing moved
-                then = (rec.get("s") or {}).get(s["name"])
-                if not then or abs(then[0] - s["odds"]) > 1e-9:
-                    continue  # Nesine changed its price meanwhile
-                move = s["fair_prob"] - then[1]
+                ts = quote_time(snap.get("ts"))
+                if not ts or not dt.timedelta(0) <= now - ts <= dt.timedelta(hours=hours):
+                    continue
+                rec = (snap.get("m") or {}).get(str(m["code"])) or {}
+                if rec.get("kickoff_iso") != m.get("kickoff_iso"):
+                    continue
+                then = (rec.get("s") or {}).get(s["key"])
+                if not isinstance(then, list) or len(then) != 4 or then[2] != current[2]:
+                    continue
+                then_at = quote_time(then[3])
+                if not then_at or then_at > ts or then_at >= quote_time(current[3]) or abs(then[0] - current[0]) > 1e-9:
+                    continue
+                move = current[1] - then[1]
                 if move >= MIN_MOVE and (best is None or move > best[0]):
                     best = (move, then[1], snap["ts"])
             if best:
@@ -1357,14 +1546,15 @@ def lagging_selections(history: list[dict], out: list[dict], hours: float = 8.0)
 
 
 def record_history(d: Path, out: list[dict]) -> None:
-    """Append this run's directly quoted prices (Nesine odds + exchange probability) for move detection."""
-    snap = {"ts": dt.datetime.now(TSI).isoformat(timespec="seconds"), "m": {}}
+    """Append auditable, pre-kickoff single-provider prices for move detection."""
+    now = dt.datetime.now(TSI)
+    snap = {"ts": now.isoformat(timespec="seconds"), "m": {}}
     for m in out:
         if m.get("status") != "fiyatlandı":
             continue
-        sel = {s["name"]: [s["odds"], s["fair_prob"]] for s in m["selections"] if s.get("direct")}
+        sel = {s["key"]: observation for s in m["selections"] if (observation := _line_observation(m, s, now))}
         if sel:
-            snap["m"][str(m["code"])] = {"ref_t": m.get("ref_fetched_utc"), "s": sel}
+            snap["m"][str(m["code"])] = {"kickoff_iso": m["kickoff_iso"], "s": sel}
     with (d / HISTORY_FILE).open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(snap, ensure_ascii=False) + "\n")
 
@@ -1441,12 +1631,15 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
     except (OSError, ValueError, TimeoutError) as exc:
         print(f"Skor gölge kaydı yazılamadı: {exc}", file=sys.stderr)
     _, generated = global_references(max_age_hours=1e9)
-    ref_age_h = None
-    if generated:
-        ref_age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(generated)).total_seconds() / 3600
-        for m in out:
-            m["ref_age_hours"] = round(ref_age_h, 2)
-            m["betting_ok"] = ref_age_h <= MAX_PRICE_AGE_H
+    now = dt.datetime.now(dt.timezone.utc)
+    generated_at = quote_time(generated)
+    ref_age_h = (now - generated_at).total_seconds() / 3600 if generated_at else None
+    for m in out:
+        stamp = quote_time(m.get("ref_fetched_utc"))
+        age = (now - stamp).total_seconds() / 3600 if stamp else None
+        m["ref_age_hours"] = round(age, 2) if age is not None else None
+        m["betting_ok"] = (m.get("status") == "fiyatlandı" and
+                           bool(_validated_members(m.get("reference_members"), now)))
     (d / "nesine_global.json").write_text(json.dumps({"date": date, "generated_at": dt.datetime.now(TSI).isoformat(timespec="seconds"),
                                                       "ref_age_hours": None if ref_age_h is None else round(ref_age_h, 2),
                                                       "max_price_age_hours": MAX_PRICE_AGE_H,
@@ -1454,8 +1647,8 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
                                                       "matches": out}, ensure_ascii=False, indent=2, default=str),
                                           encoding="utf-8")
     age = ""
-    if generated:
-        mins = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(generated)).total_seconds() / 60
+    if ref_age_h is not None:
+        mins = ref_age_h * 60
         stale = mins > MAX_PRICE_AGE_H * 60
         age = (f"**Global veri {mins:.0f} dakika önce çekildi**"
                + (" — ESKİ (>" + f"{MAX_PRICE_AGE_H:g} saat); analiz fiyatlar, kupon/bahis kullanmaz." if stale else ".")

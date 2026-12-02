@@ -14,6 +14,7 @@ import re
 from typing import Any
 
 from quantfoot.data.match_dossier import team_match_score
+from quantfoot.data.nesine import _score_integer
 from quantfoot.markets import inplay
 
 NESINE_LIVE_URL = "https://bulten.nesine.com/api/bulten/getlivebultenfull"
@@ -154,6 +155,9 @@ def parse_espn_scoreboard(payload: dict) -> list[dict]:
         teams = {c.get("homeAway"): c for c in comp.get("competitors") or []}
         if "home" not in teams or "away" not in teams:
             continue
+        hg, ag = (_score_integer(teams[side].get("score")) for side in ("home", "away"))
+        if hg is None or ag is None:
+            continue
         hid, aid = str(teams["home"]["team"]["id"]), str(teams["away"]["team"]["id"])
         reds = {"home": 0, "away": 0}
         last_goal_minute: float | None = None
@@ -189,7 +193,7 @@ def parse_espn_scoreboard(payload: dict) -> list[dict]:
         out.append({"event_id": str(e.get("id")), "home": teams["home"]["team"].get("displayName"),
                     "away": teams["away"]["team"].get("displayName"), "home_id": hid, "away_id": aid,
                     "minute": parse_minute(st.get("displayClock"), st.get("period")), "period": st.get("period"),
-                    "hg": int(float(teams["home"].get("score") or 0)), "ag": int(float(teams["away"].get("score") or 0)),
+                    "hg": hg, "ag": ag, "kickoff_ms": _kickoff_ms({"utc": e.get("date") or comp.get("date")}),
                     "home_red": reds["home"], "away_red": reds["away"],
                     "last_goal_minute": last_goal_minute, "last_goal_side": last_goal_side, "espn_odds": odds})
     return out
@@ -215,13 +219,44 @@ def parse_espn_summary(payload: dict, home_id: str, away_id: str) -> dict[str, d
     return out
 
 
+_MAX_KICKOFF_DRIFT_MS = 90 * 60 * 1000
+
+
+def _kickoff_ms(match: dict) -> int | None:
+    if (ms := _score_integer(match.get("kickoff_ms"))) is not None and ms > 0:
+        return ms
+    raw = match.get("utc")
+    if not isinstance(raw, str):
+        return None
+    try:
+        when = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return round(when.timestamp() * 1000) if when.utcoffset() is not None else None
+    except (ValueError, OverflowError, OSError):
+        return None
+
+
+def _match_at_kickoff(nes: dict, records, min_score: float) -> dict | None:
+    kickoff = _kickoff_ms(nes)
+    if kickoff is None:
+        return None  # a name-only cross-provider match is not safe for live pricing
+    best, rank, tied = None, None, False
+    for rec in records:
+        when = _kickoff_ms(rec)
+        if when is None or (drift := abs(kickoff - when)) > _MAX_KICKOFF_DRIFT_MS:
+            continue
+        score = min(team_match_score(nes.get(side) or "", rec.get(side) or "") for side in ("home", "away"))
+        if score < min_score:
+            continue
+        candidate = (score, -drift)
+        if rank is None or candidate > rank:
+            best, rank, tied = rec, candidate, False
+        elif candidate == rank:
+            tied = True
+    return None if tied else best
+
+
 def match_live(nes: dict, espn_live: list[dict], min_score: float = 0.72) -> dict | None:
-    best, score = None, 0.0
-    for e in espn_live:
-        s = min(team_match_score(nes["home"] or "", e["home"] or ""), team_match_score(nes["away"] or "", e["away"] or ""))
-        if s > score:
-            best, score = e, s
-    return best if score >= min_score else None
+    return _match_at_kickoff(nes, espn_live, min_score)
 
 
 def _fotmob_last_goal(details: dict | None) -> tuple[float | None, str | None]:
@@ -252,28 +287,35 @@ def _fotmob_last_goal(details: dict | None) -> tuple[float | None, str | None]:
     return last_min, last_side
 
 
-def live_from_fotmob(m: dict, details: dict | None) -> dict:
+def live_from_fotmob(m: dict, details: dict | None) -> dict | None:
     """FotMob canlı listesi + maç ayrıntısı → evaluate() ile uyumlu canlı durum."""
     from quantfoot.data.fotmob import parse_details
     d = parse_details(details or {}) if details else {"red": [0, 0], "stats": {}}
-    score = d.get("score") or [m.get("hg"), m.get("ag")]
+    scores = (d.get("score"), [m.get("hg"), m.get("ag")])
+    for candidate in scores:
+        if isinstance(candidate, (tuple, list)) and len(candidate) == 2:
+            hg, ag = map(_score_integer, candidate)
+            if hg is not None and ag is not None:
+                break
+    else:
+        return None
     reds = red_cards(d.get("red"), d.get("stats"))
     lg_min, lg_side = _fotmob_last_goal(details)
     return {"source": "FotMob", "fotmob_id": m["id"], "home": m["home"], "away": m["away"], "minute": m.get("minute"),
-            "hg": int(score[0] or 0), "ag": int(score[1] or 0), "home_red": reds[0],
+            "hg": hg, "ag": ag, "home_red": reds[0],
             "away_red": reds[1], "last_goal_minute": lg_min, "last_goal_side": lg_side,
             "espn_odds": {}, "stats": d.get("stats") or {}}
 
 
 def match_prematch(nes: dict, pre: dict[int, dict]) -> dict | None:
-    if nes.get("code") in pre:
-        return pre[nes["code"]]
-    best, score = None, 0.0
-    for rec in pre.values():
-        s = min(team_match_score(nes["home"] or "", rec["home"] or ""), team_match_score(nes["away"] or "", rec["away"] or ""))
-        if s > score:
-            best, score = rec, s
-    return best if score >= 0.8 else None
+    code = _score_integer(nes.get("code"))
+    if code in pre:
+        rec = pre[code]
+        before, live = _kickoff_ms(rec), _kickoff_ms(nes)
+        if before is not None and live is not None and abs(before - live) > _MAX_KICKOFF_DRIFT_MS:
+            return None
+        return rec
+    return _match_at_kickoff(nes, pre.values(), 0.8)
 
 
 def prematch_lambdas(pre: dict | None, espn_odds: dict | None) -> tuple[float, float, str] | None:

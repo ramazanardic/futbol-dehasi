@@ -349,13 +349,60 @@ def team_stats(slug: str, year: int, team_id: str) -> dict[str, str]:
     return out
 
 
+def _aware_datetime(raw: object) -> dt.datetime | None:
+    if not isinstance(raw, str):
+        return None
+    try:
+        value = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return value if value.utcoffset() is not None else None
+    except ValueError:
+        return None
+
+
+_HISTORY_FINAL_NAMES = (
+    "STATUS_FULL_TIME", "STATUS_FINAL", "STATUS_FINAL_AET", "STATUS_FINAL_PEN",
+)
+
+
+def _eligible_history(games: list, event_id: str, kickoff: dt.datetime | None) -> list[dict]:
+    """Only earlier results with completion evidence can shape target-match research."""
+    if kickoff is None:
+        return []
+    eligible = []
+    for game in games:
+        if not isinstance(game, dict) or str(game.get("id")) == str(event_id):
+            continue
+        at = _aware_datetime(game.get("gameDate"))
+        if at is None or at >= kickoff:
+            continue
+        status = game.get("status")
+        if isinstance(status, dict):
+            state = status.get("type") if isinstance(status.get("type"), dict) else status
+            if state.get("completed") is False or state.get("state") in ("pre", "in"):
+                continue
+            status_name = state.get("name")
+            if status_name and status_name not in _HISTORY_FINAL_NAMES:
+                continue
+            explicit_final = state.get("completed") is True or status_name in _HISTORY_FINAL_NAMES
+        else:
+            if status and status not in _HISTORY_FINAL_NAMES:
+                continue
+            explicit_final = bool(status)
+        # ESPN's lastFiveGames compact format omits status but does supply a completed score and result.
+        score = game.get("score")
+        if explicit_final or (game.get("gameResult") in ("W", "D", "L", "T")
+                              and isinstance(score, str) and re.fullmatch(r"\s*[0-9]+\s*[-–:]\s*[0-9]+\s*", score)):
+            eligible.append(game)
+    return eligible
+
+
 def research(event_id: str) -> dict | None:
     """Research record for one ESPN event, or None when ESPN has no summary for it."""
     s = _summary(event_id)
     if not s:
         return None
     header = (s.get("header") or {}).get("competitions", [{}])[0]
-    kickoff = header.get("date")
+    kickoff = _aware_datetime(header.get("date"))
     teams = {c.get("homeAway"): c.get("team", {}) for c in header.get("competitors", [])}
     out: dict = {"espn_event": event_id, "league_slug": ((s.get("header") or {}).get("league") or {}).get("slug"), "teams": {}}
 
@@ -382,19 +429,18 @@ def research(event_id: str) -> dict | None:
         side = next((k for k, t in teams.items() if str(t.get("id")) == tid), None)
         if side is None:
             continue
-        games = block.get("events", [])
+        games = _eligible_history(block.get("events") or [], event_id, kickoff)
         rec = {"name": block["team"].get("displayName"), "form": "".join(g.get("gameResult", "?") for g in games),
                "last5": [f"{g.get('gameResult')} {g.get('score')} {g.get('atVs')} {(g.get('opponent') or {}).get('displayName')}"
                          for g in games],
                "table": table.get(tid), "top_scorer": leaders.get(tid)}
-        dates = sorted(g.get("gameDate") for g in games if g.get("gameDate"))
-        if dates and kickoff:
-            last = dt.datetime.fromisoformat(dates[-1].replace("Z", "+00:00"))
-            rec["rest_days"] = round((dt.datetime.fromisoformat(kickoff.replace("Z", "+00:00")) - last).total_seconds() / 86400, 1)
+        if games and kickoff is not None:
+            last = max(_aware_datetime(g["gameDate"]) for g in games)
+            rec["rest_days"] = round((kickoff - last).total_seconds() / 86400, 1)
         # regular starters from the previous five games (same team id)
         counts: dict[str, dict] = {}
         squads = []
-        for g in sorted(games, key=lambda x: x.get("gameDate") or ""):  # oldest first
+        for g in sorted(games, key=lambda x: _aware_datetime(x["gameDate"])):  # oldest first
             gs = _summary(str(g.get("id"))) if g.get("id") else None
             for p in _starters(gs, tid) if gs else []:
                 c = counts.setdefault(p["id"], {**p, "starts": 0})

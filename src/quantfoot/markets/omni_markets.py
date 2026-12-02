@@ -8,6 +8,8 @@ import numpy as np
 from quantfoot.markets.halves_btts import half_model_params
 from quantfoot.markets.tail_goals import (
     DEFAULT_RHO,
+    MARKET_RESIDUAL_LIMIT,
+    MarketConstraintError,
     _apply_dixon_coles_low_scores,
     com_poisson_pmf,
     league_tail_regime,
@@ -56,8 +58,7 @@ class OmniMarketBundle:
     top3_score_cluster: dict[str, float | list[str]]
     score_entropy: float
     # Coherent joint goal distribution J[h1, a1, h2, a2] (1st-half and 2nd-half goals per team).
-    # Its full-time score marginal equals the FT matrix and its 1H marginal equals the HT matrix,
-    # so every goal-based market and same-game combination can be priced exactly from it.
+    # Every displayed goal market is derived from these actual joint probabilities.
     joint: np.ndarray | None = field(default=None, repr=False, compare=False)
 
     def all_probabilities(self) -> dict[str, float]:
@@ -141,12 +142,15 @@ def compute_omni_markets(
     max_half_goals: int = 7,
     max_ft_goals: int = 14,
     state_mults: dict[str, tuple[float, float]] | None = None,
+    *,
+    strict: bool = False,
 ) -> OmniMarketBundle:
     """Compute unified probabilities across all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets.
 
     Uses empirically calibrated (184,276 matches) first-half goal shares, mean-conserving
     second-half game-state elasticity (trailing team urgency & 0-0 tactical lock), and
-    15x15 tail-preserving full-time matrices.
+    15x15 tail-preserving full-time matrices. In strict mode, incompatible
+    half-/full-time input targets raise MarketConstraintError instead of pricing.
     """
     mu_h = float(max(0.05, mu_home))
     mu_a = float(max(0.05, mu_away))
@@ -169,6 +173,8 @@ def compute_omni_markets(
     # 1. Full-Time 15x15 score matrix (preserving tail goals 0..14 and Dixon-Coles low-score rho)
     if ft_matrix is not None:
         mat_ft = np.asarray(ft_matrix, dtype=float)
+        if mat_ft.ndim != 2 or np.any(mat_ft < 0) or not np.isfinite(mat_ft).all() or mat_ft.sum() <= 0:
+            raise MarketConstraintError("Invalid full-time matrix for joint projection.")
         mat_ft = mat_ft / mat_ft.sum()
     else:
         mat_ft = regime_score_matrix(
@@ -255,16 +261,25 @@ def compute_omni_markets(
     target_ft[:k_ft, :k_ft] = mat_ft[:k_ft, :k_ft]
     joint = rake_joint_to_margins(joint, target_ft, mat_1h)
 
+    if not np.isfinite(joint).all() or joint.sum() <= 0:
+        raise MarketConstraintError("Joint projection does not have finite positive mass.")
     mat_2h = joint.sum(axis=(0, 1))
     i1g, j1g, i2g, j2g = np.indices(joint.shape)
+    ft_idx = ((i1g + i2g) * n_ft + j1g + j2g).ravel()
+    mat_ft = np.bincount(ft_idx, weights=joint.ravel(), minlength=n_ft * n_ft).reshape(n_ft, n_ft)
+    actual_ht = joint.sum(axis=(2, 3))
+    residual = max(float(np.max(np.abs(mat_ft - target_ft / target_ft.sum()))),
+                   float(np.max(np.abs(actual_ht - mat_1h))))
+    if strict and residual > MARKET_RESIDUAL_LIMIT:
+        raise MarketConstraintError(f"HT/FT joint projection residual {residual:.6g} exceeds {MARKET_RESIDUAL_LIMIT:g}.")
+    mat_1h = actual_ht
     ht_code = np.sign(i1g - j1g)
     ft_code = np.sign((i1g + i2g) - (j1g + j2g))
     order = (1, 0, -1)  # rows/cols: '1', '0', '2'
     htft_aligned = np.array(
         [[float(joint[(ht_code == r) & (ft_code == c)].sum()) for c in order] for r in order]
     )
-    # FT markets below read the raked joint's FT margin (identical to mat_ft up to truncation).
-    mat_ft = target_ft / target_ft.sum()
+    # FT and HT markets below all read the actual fitted joint, not its input targets.
     p_ft_1 = float(np.sum(np.tril(mat_ft, k=-1)))
     p_ft_0 = float(np.trace(mat_ft))
     p_ft_2 = float(np.sum(np.triu(mat_ft, k=1)))

@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import math
 import re
 import hashlib
 import sys
@@ -257,7 +258,7 @@ def render_md(res: dict) -> str:
                                                 for r in m["modeller"]["sonra"]["kalibrasyon"]))
         L.append("")
     good = [s for s in res["alt_kumeler"] if s["guvenilir"]]
-    L += ["## Güvenilir alt kümeler (lig × pazar)", "",
+    L += ["## Kıyas ölçütünü geçen alt kümeler (lig × pazar)", "",
           ("Ölçüt: test n ≥ eşik, sonra log-loss'u kıyas modelinden (piyasa türevi) anlamlı düşük "
            "(t ≤ −2) ve kalibrasyon hatası (ECE) da düşük."), ""]
     if good:
@@ -270,18 +271,24 @@ def render_md(res: dict) -> str:
     sel = [r for r in res["secim_guvenilirligi"] if r["tahmin"] < 0.35 and r["n"] >= 100 and r["secim"] != "diğer"]
     trusted = [r for r in sel if abs(r["z"]) < 2]
     L += ["", "## Yüksek oranlı seçimlerde kalibrasyon (sonra, test)", "",
-          ("Model bir seçime bu bantta olasılık verdiğinde gerçekte ne kadar çıktı. |z| < 2 ise olasılık güvenilir; "
-           "'adil oran' = 1/olasılık. Nesine oranı bunun **üstündeyse** değer olabilir; altındaysa yok."), "",
+          ("Bant bazında tahmin ile gerçekleşen frekans. |z| < 2 belirgin sapma saptanmadığı anlamına gelir, kalibrasyonu kanıtlamaz. "
+           "'adil oran' = 1/model olasılığı; tek başına piyasa avantajı kanıtı değildir."), "",
           "| Pazar | Seçim | Bant | n | tahmin | gerçek | z | adil oran |", "|---|---|---|---|---|---|---|---|"]
     for r in sel:
         L.append(f"| {r['pazar']} | {r['secim']} | {r['bant']} | {r['n']} | {r['tahmin']:.3f} | {r['gercek']:.3f} | {r['z']} | {r['adil_oran']} |")
-    L += ["", f"Güvenilir (|z| < 2, n ≥ 100) yüksek oran seçim bandı: {len(trusted)} / {len(sel)}.", "",
+    L += ["", f"Belirgin sapma saptanmayan (|z| < 2, n ≥ 100) seçim bandı: {len(trusted)} / {len(sel)}.", "",
           "## ROI", "", res["roi"],
           "Bu pazarlarda bahis şirketi kesintisi 1X2'den genelde yüksektir; kalibre olasılık tek başına kâr garantisi değildir.", ""]
     return "\n".join(L)
 
 
 def tahmin(args: argparse.Namespace) -> None:
+    if args.ust_alt is not None and args.oran is None:
+        raise SystemExit("--ust-alt için --oran da gerekli.")
+    for supplied, count in ((args.oran, 3), (args.ust_alt, 2)):
+        if supplied is not None and (len(supplied) != count or
+                                     not all(math.isfinite(x) and x > 1.0 for x in supplied)):
+            raise SystemExit("Oranlar sonlu ve 1,00'ın üzerinde olmalı.")
     params = ym.load_params()
     if not params:
         sys.exit("Önce: python scripts/yuksek_oran_pazarlar.py backtest")
@@ -296,7 +303,7 @@ def tahmin(args: argparse.Namespace) -> None:
         H, A = tr.HomeTeam.to_numpy(), tr.AwayTeam.to_numpy()
         ft = ym.fit_maher(H, A, tr.FTHome.to_numpy(float), tr.FTAway.to_numpy(float), w)
         lam, mu = ft.expect(args.ev, args.dep)
-        h = tr.HTHome.notna().to_numpy()
+        h = tr[["HTHome", "HTAway"]].notna().all(axis=1).to_numpy()
         if h.sum() >= 150:
             t2 = tr[h]
             f1 = ym.fit_maher(H[h], A[h], t2.HTHome.to_numpy(float), t2.HTAway.to_numpy(float), w[h], 6.0)
@@ -316,14 +323,18 @@ def tahmin(args: argparse.Namespace) -> None:
             mu = float(np.exp(wm * np.log(mp[0]) + (1 - wm) * np.log(mu)))
     if lam is None:
         sys.exit("Bu lig için arşiv yok ve oran verilmedi.")
+    if not all(x is not None and math.isfinite(x) and x > 0 for x in (lam, mu)):
+        raise SystemExit("Geçerli gol beklentisi hesaplanamadı.")
     out = ym.predict_markets(lam, mu, division=div, team_share_h=sh, team_share_a=sa, params=params)
+    if not all(math.isfinite(p) and 0 <= p <= 1 for group in out.values() for p in group.values()):
+        raise SystemExit("Model geçerli olasılık üretmedi; tahmin yayımlanmadı.")
     print(f"{args.ev} - {args.dep} ({div}) λ={lam:.2f} μ={mu:.2f}  [analiz; banko kupona girmez]")
     for grp, sel in out.items():
         print(f"\n{grp}:")
         for k, v in sorted(sel.items(), key=lambda kv: -kv[1])[: args.top]:
             print(f"  {k:<22} P={v:6.1%}  adil oran {1 / max(v, 1e-6):6.2f}")
     if args.json:
-        print(json.dumps(out, ensure_ascii=False))
+        print(json.dumps(out, ensure_ascii=False, allow_nan=False))
 
 
 HTFT_GROUPS = tuple(f"İY/MS {a}/{b}" for a in (1, 2, 0) for b in (1, 2, 0))
@@ -355,7 +366,7 @@ def rank_specials(matches: list[dict], live: dict, now, *, top: int = 10,
         hist = (history or {}).get(code) or {}
         ext = {}
         # Tail estimates use the existing specialist, not a product of marginal KG probabilities.
-        if m.get("ref_ou") or m.get("derivatives_priced") is True:
+        if m.get("derivatives_priced") is True:
             for name, fn in (("6+ Gol", score_6plus_match), ("İki Yarıda KG Var", score_both_halves_btts_match)):
                 candidate = fn(m, hist)
                 if candidate is not None:
@@ -383,13 +394,14 @@ def rank_specials(matches: list[dict], live: dict, now, *, top: int = 10,
                 continue
             if not 0 < p <= 1:
                 continue
-            odd = book.get(s.get("key"))
+            quote_age = price_age_hours(m, now, s)
+            odd = book.get(s.get("key")) if quote_age is not None and 0 <= quote_age <= max_age_h else None
             odd = float(odd) if odd is not None and math.isfinite(odd) and odd > 1 else None
             mode = "priced" if odd is not None else "watch"
             r = {"code": code, "match": f"{m.get('home','')} - {m.get('away','')}",
                  "kickoff": m.get("kickoff") or m["kickoff_iso"], "league": m.get("league"),
                  "name": name, "p": p, "odds": odd, "breakeven": 1 / odd if odd else None,
-                 "ev": p * odd - 1 if odd else None, "ref_age_h": age,
+                 "ev": p * odd - 1 if odd else None, "ref_age_h": quote_age,
                  "source": m.get("reference"), "research": (list(model.reasons[:2]) + list(model.warnings[:1])) if model else [],
                  "model": "uzman kuyruk modeli" if model else "bağımsız referans / ortak fiyatlama"}
             old = groups[group][mode].get(code)
@@ -421,7 +433,7 @@ def scan_day(args: argparse.Namespace) -> None:
     now = dt.datetime.now(TSI)
     groups = rank_specials(data.get("matches", []), live, now, top=max(args.top, 1), history=hist)
     if args.json:
-        print(json.dumps({"as_of":now.isoformat(),"live_verified": bool(live), "groups":groups}, ensure_ascii=False))
+        print(json.dumps({"as_of":now.isoformat(),"live_verified": bool(live), "groups":groups}, ensure_ascii=False, allow_nan=False))
         return
     print(f"{now:%Y-%m-%d %H:%M} TSİ · Özel pazar analizi; normal kupona girmez.")
     if not live:

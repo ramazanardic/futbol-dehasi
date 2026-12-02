@@ -30,18 +30,34 @@ def payout_curve(p: np.ndarray, imp_over_p: np.ndarray):
 
 
 def simulate_coupons(df: pd.DataFrame, pcol: str, hitcol: str, odds_fn, k: int, thr: float,
-                     date_col: str = "MatchDate") -> dict | None:
+                     date_col: str = "MatchDate", *, match_cols: tuple[str, ...] | None = None) -> dict | None:
     """Her gün P'si ≥ thr olan bacakları P'ye göre sırala, k'lı ayrık kuponlara böl (maç başı tek bacak).
 
     Dönen: kupon sayısı, çarpım tahmini, gerçek tutma, ortalama oran, sentetik ROI ve standart hatası.
     """
+    if k < 1:
+        raise ValueError("k must be >= 1")
+    identity = match_cols
+    if identity is None:
+        identity = next(((x,) for x in ("fixture_id", "nesine_kodu", "match_id", "MatchID", "event_id") if x in df), ())
+        if not identity and {"HomeTeam", "AwayTeam"} <= set(df.columns):
+            identity = tuple(x for x in ("Division", "HomeTeam", "AwayTeam") if x in df)
+    if identity:
+        df = df.dropna(subset=list(identity))
+    probability = pd.to_numeric(df[pcol], errors="coerce")
+    valid = probability.ge(thr) & probability.gt(0) & probability.le(1) & df[hitcol].isin([0, 1])
     rows = []
-    for _, g in df.groupby(date_col):
-        g = g[g[pcol] >= thr].sort_values(pcol, ascending=False)
+    for _, g in df.loc[valid].assign(_simulation_probability=probability[valid]).groupby(date_col):
+        g = g.sort_values("_simulation_probability", ascending=False, kind="stable")
+        if identity:
+            g = g.drop_duplicates(subset=list(identity))
         for i in range(0, len(g) - k + 1, k):
             c = g.iloc[i:i + k]
-            p = c[pcol].to_numpy(float)
-            rows.append((float(np.prod(p)), int(c[hitcol].astype(bool).all()), float(np.prod(odds_fn(p)))))
+            p = c["_simulation_probability"].to_numpy(float)
+            odds = np.broadcast_to(np.asarray(odds_fn(p), dtype=float), p.shape)
+            if not np.all(np.isfinite(odds) & (odds >= 1)):
+                continue
+            rows.append((float(np.prod(p)), int(c[hitcol].astype(bool).all()), float(np.prod(odds))))
     if not rows:
         return None
     c = pd.DataFrame(rows, columns=["pp", "hit", "odds"])

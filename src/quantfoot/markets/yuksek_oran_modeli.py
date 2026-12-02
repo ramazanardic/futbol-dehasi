@@ -423,7 +423,11 @@ def predict_markets(lam: float, mu: float, *, division: str | None = None, team_
     """Tek maç için kalibre edilmiş yüksek oran pazar olasılıkları (analiz; banko kupona girmez).
 
     lam, mu: maç sonu gol beklentisi (piyasa/model harmanı). team_share_*: takımın İY gol payı (yoksa lig payı).
+    İY/MS hücre kalibrasyonu ortak dağılım üzerinde uygulanır. Eski ayrı pazar
+    çarpanları analiz arşivinde kalır; birbiriyle çelişen marjinler olarak yayımlanmaz.
     """
+    if not np.isfinite((lam, mu)).all() or min(lam, mu) <= 0:
+        raise ValueError("Goal rates must be finite and positive.")
     P = params if params is not None else load_params()
     hp = P.get("hiperparametre", {})
     rho1, rho2 = hp.get("rho_iy", 0.0), hp.get("rho_2y", 0.0)
@@ -433,26 +437,37 @@ def predict_markets(lam: float, mu: float, *, division: str | None = None, team_
     sh = share + g * ((team_share_h if team_share_h is not None else share) - share)
     sa = share + g * ((team_share_a if team_share_a is not None else share) - share)
     gsm = P.get("durum_carpani", {"ev": [1, 1, 1], "dep": [1, 1, 1]})
-    m1 = dc_matrix([lam * sh], [mu * sa], rho1)
-    gs = game_state_model(m1, np.array([lam * (1 - sh)]), np.array([mu * (1 - sa)]),
-                          np.array([gsm["ev"]], float), np.array([gsm["dep"]], float), rho2)
-    mf = gs["ft_matrix"]
-    i, j = np.indices(mf.shape[1:])
-    p_home, p_away = float((mf[0] * (i > j)).sum()), float((mf[0] * (i < j)).sum())
+    mh, ma = np.asarray(gsm["ev"], float), np.asarray(gsm["dep"], float)
+    if not (0 < sh < 1 and 0 < sa < 1 and mh.shape == (3,) and ma.shape == (3,)
+            and all(np.isfinite(x).all() and np.all(x > 0) for x in (mh, ma))
+            and np.isfinite((rho1, rho2)).all()):
+        raise ValueError("Invalid half shares, game-state multipliers or correlations.")
+    m1 = dc_matrix([lam * sh], [mu * sa], rho1)[0]
+    h1, a1, h2, a2 = np.indices((MAXG + 1,) * 4)
+    dh, df = h1 - a1, h1 + h2 - a1 - a2
+    state = np.where(dh > 0, 0, np.where(dh == 0, 1, 2))
+    end = np.where(df > 0, 0, np.where(df == 0, 1, 2))
+    labels = (state * 3 + end).ravel()
+    m2 = dc_matrix(lam * (1 - sh) * mh, mu * (1 - sa) * ma, rho2)
+    joint = m1[:, :, None, None] * m2[state, h2, a2]
+    if not np.isfinite(joint).all() or joint.sum() <= 0:
+        raise ValueError("Goal rates produced an invalid joint distribution.")
+    p_home, p_away = joint[df > 0].sum(), joint[df < 0].sum()
     b = int(fav_bucket(np.array([p_home]), np.array([p_away]))[0])
     cal = P.get("kalibrasyon", {})
-    htft = gs["htft"]
     if "htft" in cal:
-        htft = apply_cell_factors(htft, np.asarray(cal["htft"][str(b)]))
+        factors = np.asarray(cal["htft"][str(b)], float)
+        if factors.shape != (9,) or not np.isfinite(factors).all() or np.any(factors <= 0):
+            raise ValueError("Invalid HT/FT calibration weights.")
+        joint *= factors[state * 3 + end]
+    joint /= joint.sum()
+    htft = np.bincount(labels, weights=joint.ravel(), minlength=9)[None]
+    n_ft = 2 * MAXG + 1
+    ft_labels = ((h1 + h2) * n_ft + a1 + a2).ravel()
+    mf = np.bincount(ft_labels, weights=joint.ravel(), minlength=n_ft**2).reshape(1, n_ft, n_ft)
     ft = score_classes(mf, FT_SCORES)
-    if "skor" in cal:
-        ft = apply_cell_factors(ft, np.asarray(cal["skor"]))
-    ht = score_classes(m1, HT_SCORES)
-    if "iy_skor" in cal:
-        ht = apply_cell_factors(ht, np.asarray(cal["iy_skor"]))
-    kg2 = gs["kg2"]
-    if "kg2" in cal:
-        kg2 = apply_logit(kg2, tuple(cal["kg2"]))
+    ht = score_classes(joint.sum(axis=(2, 3))[None], HT_SCORES)
+    kg2 = [float(joint[:, :, 1:, 1:].sum())]
     out: dict[str, Any] = {
         "İY/MS": {f"İY/MS {lab}": float(v) for lab, v in zip(HTFT_LABELS, htft[0])},
         "Skor": {**{f"Skor {h}-{a}": float(v) for (h, a), v in zip(FT_SCORES, ft[0])}, "Skor Diğer": float(ft[0, -1])},

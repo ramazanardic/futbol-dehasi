@@ -24,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.evaluation.forecast_timing import forecast_timing  # noqa: E402
 from quantfoot.evaluation.settlement import settle_selection  # noqa: E402
 from quantfoot.markets.market_diagnosis import classify_family  # noqa: E402
 
@@ -263,6 +264,10 @@ def audit_prediction_file(root, refs, nameindex, ai, day, path):
             quality["published_after_kickoff" if pub_dt > ko else "file_published_before_kickoff"] += 1
         elif ko and not pub_dt:
             quality["no_git_provenance"] += 1
+        timing = forecast_timing(row, day)
+        quality["prediction_timing_" + timing] += 1
+        if timing == "late":
+            continue
         # Score the 1X2 probability triple even when the AI did not recommend
         # a main bet. Otherwise blank main picks hide model forecasting errors.
         vector = [number(row.get(k)) for k in ("olasilik_1", "olasilik_X", "olasilik_2")]
@@ -316,10 +321,11 @@ def audit_coupons(root, refs, nameindex, ai, day, path):
             key = "<unidentified>"
         ref, how = resolve_reference(refs, nameindex, day, r)
         name = canonical_selection(r, coupon=True)
-        won = evaluate_selection(name, ref)
+        timing = forecast_timing(r, day)
+        won = None if timing == "late" else evaluate_selection(name, ref)
         match_id = str(r.get("nesine_kodu") or normal(r.get("mac")))
         coupons[key].append({"match": r.get("mac"), "selection": name,
-                             "won": won, "reference_status": how,
+                             "won": won, "reference_status": how, "prediction_timing": timing,
                              "odds": number(r.get("nesine_oran")),
                              "p": number(r.get("olasilik")),
                              "claimed_status": r.get("ayak_durumu"),

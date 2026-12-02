@@ -168,17 +168,25 @@ def test_lagging_nesine_price_is_detected():
 
     import nesine_global as ng
 
-    earlier = (dt.datetime.now(ng.TSI) - dt.timedelta(hours=2)).isoformat(timespec="seconds")
-    history = [{"ts": earlier, "m": {"7": {"ref_t": "2026-11-19T08:00:00+00:00",
-                                          "s": {"KG Var": [1.80, 0.50], "MS 1": [2.10, 0.45], "2.5 Üst": [1.90, 0.50]}}}}]
-    match = {"status": "fiyatlandı", "code": 7, "ref_fetched_utc": "2026-11-19T11:00:00+00:00", "selections": [
-        {"name": "KG Var", "odds": 1.80, "fair_prob": 0.56, "direct": True},   # exchange +6 pts, Nesine unchanged -> hit
-        {"name": "MS 1", "odds": 1.95, "fair_prob": 0.52, "direct": True},     # Nesine already moved
-        {"name": "2.5 Üst", "odds": 1.90, "fair_prob": 0.51, "direct": True},  # move below 3 pts
+    now = dt.datetime.now(ng.TSI)
+    earlier = (now - dt.timedelta(hours=2)).isoformat(timespec="seconds")
+    recent = (now - dt.timedelta(minutes=5)).isoformat(timespec="seconds")
+    kickoff = (now + dt.timedelta(hours=2)).isoformat(timespec="seconds")
+    source = "Smarkets (borsa)"
+    history = [{"ts": earlier, "m": {"7": {"kickoff_iso": kickoff, "s": {
+        "btts": [1.80, 0.50, source, earlier],
+        "win": [2.10, 0.45, source, earlier],
+        "total": [1.90, 0.50, source, earlier],
+    }}}}]
+    match = {"status": "fiyatlandı", "code": 7, "kickoff_iso": kickoff,
+             "reference_members": [{"source": source, "at": recent}], "selections": [
+        {"key": "btts", "name": "KG Var", "odds": 1.80, "fair_prob": 0.56, "direct": True},
+        {"key": "win", "name": "MS 1", "odds": 1.95, "fair_prob": 0.52, "direct": True},
+        {"key": "total", "name": "2.5 Üst", "odds": 1.90, "fair_prob": 0.51, "direct": True},
     ]}
     hits = ng.lagging_selections(history, [match])
     assert [(s["name"], round(p0, 2)) for _, s, p0, _ in hits] == [("KG Var", 0.50)]
-    same_snapshot = dict(match, ref_fetched_utc="2026-11-19T08:00:00+00:00")
+    same_snapshot = dict(match, reference_members=[{"source": source, "at": earlier}])
     assert ng.lagging_selections(history, [same_snapshot]) == []
 
 

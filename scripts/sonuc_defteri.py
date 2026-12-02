@@ -2,7 +2,7 @@
 
     python scripts/sonuc_defteri.py kaydet --dosya tahminler/<ai>/<gün>/kupon_5x_1930.json --id A5 --tutar 100
     python scripts/sonuc_defteri.py kaydet --dosya ... --id K2000 --tutar 300 --oran 7.21 --oranlar 3319685=1.69
-    python scripts/sonuc_defteri.py notla                # açık kuponların bacaklarını FotMob sonucuyla notla (gol + korner/kart)
+    python scripts/sonuc_defteri.py notla                # biten maçları Nesine ile doğrula; FotMob canlı gösterge/korner/kart desteği
     python scripts/sonuc_defteri.py ozet                 # defterden kalibrasyon: aile aile tahmin vs gerçekleşen
 
 21 Kasım denetiminin (denetim_topla / denetim_rapor) genelleştirilmiş, repodaki hali. Dosyalar yalnız bu yapay
@@ -18,6 +18,8 @@ import csv
 import datetime as dt
 import json
 import math
+import os
+import tempfile
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -25,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.evaluation.leg_grading import decide, fetch_result, market_family  # noqa: E402
+from quantfoot.evaluation.leg_grading import early_decide, fetch_result, grade, market_family  # noqa: E402
 from quantfoot.paths import ai_area  # noqa: E402
 from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 
@@ -39,28 +41,58 @@ def ledger_path(area: Path) -> Path:
     return Path(area) / "defter" / "bacaklar.csv"
 
 
+def _valid_score(score) -> bool:
+    return isinstance(score, (list, tuple)) and len(score) == 2 and all(type(g) is int and g >= 0 for g in score)
+
+
+def _has_final_score(row: dict) -> bool:
+    try:
+        ft = row.get("ft")
+        return _valid_score(json.loads(ft) if isinstance(ft, str) else ft)
+    except (TypeError, ValueError):
+        return False
+
+
+def _needs_result(leg: dict) -> bool:
+    # Old live decisions wrote won without a final FT score. Never trust those as settled.
+    return leg.get("won") is None or not _has_final_score(leg) or leg.get("state") != "bitti"
+
+
 def read_ledger(area: Path) -> list[dict]:
     f = ledger_path(area)
     if not f.exists():
         return []
     with f.open(encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+        return [r for r in csv.DictReader(fh) if _has_final_score(r)]
 
 
 def append_ledger(area: Path, rows: list[dict]) -> int:
     """Yeni sonuçlanan bacakları ekle; (kupon, maç, seçim) zaten defterdeyse tekrar yazma. Eklenen satır sayısı."""
     f = ledger_path(area)
     f.parent.mkdir(parents=True, exist_ok=True)
-    have = {(r["coupon_id"], str(r["code"]), r["name"]) for r in read_ledger(area)}
-    new = [r for r in rows if (r["coupon_id"], str(r["code"]), r["name"]) not in have]
+    key = lambda r: (r["coupon_id"], str(r["code"]), r["name"])
+    raw = []
+    if f.exists():
+        with f.open(encoding="utf-8", newline="") as fh:
+            raw = list(csv.DictReader(fh))
+    have = {key(r) for r in raw if _has_final_score(r)}
+    new = {}
+    for row in rows:
+        if key(row) not in have and _has_final_score(row):
+            new.setdefault(key(row), row)
     if not new:
         return 0
-    write_header = not f.exists()
-    with f.open("a", encoding="utf-8", newline="") as fh:
+    # Replace a legacy live row only after confirmed final evidence is available.
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", dir=f.parent, delete=False) as fh:
+        temp = Path(fh.name)
         w = csv.DictWriter(fh, fieldnames=LEDGER_COLS, extrasaction="ignore")
-        if write_header:
-            w.writeheader()
-        w.writerows(new)
+        w.writeheader()
+        w.writerows(r for r in raw if key(r) not in new)
+        w.writerows(new.values())
+    try:
+        os.replace(temp, f)
+    finally:
+        temp.unlink(missing_ok=True)
     return len(new)
 
 
@@ -120,16 +152,28 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
     rows = []
     for c in coupons:
         for leg in c.get("legs") or []:
-            if leg.get("won") is not None:
+            if not _needs_result(leg):
                 continue
+            # Quarantine known old live decisions even if a final has not arrived yet.
+            if leg.get("won") is not None:
+                leg["provisional_won"] = leg.pop("won")
             r = results.get(leg.get("code")) or results.get(str(leg.get("code")))
             if not r:
                 continue
-            w = decide(leg, r)
             leg["state"] = r.get("state")
+            if r.get("state") == "canlı":
+                leg["provisional_won"] = early_decide(leg, r)
+                continue
+            ft, ht = r.get("ft"), r.get("ht")
+            if r.get("state") != "bitti" or not _valid_score(ft):
+                continue
+            if ht is not None and (not _valid_score(ht) or any(h > f for h, f in zip(ht, ft))):
+                continue
+            w = grade(leg, r)
             if w is None:
                 continue
-            leg.update(won=w, ht=r.get("ht"), ft=r.get("ft"))
+            leg.pop("provisional_won", None)
+            leg.update(won=w, ht=ht, ft=ft)
             rows.append({"graded_at": now, "date": c.get("date") or str(leg.get("ko", ""))[:10], "coupon_id": c["id"],
                          "mode": c.get("mode", ""), "code": leg.get("code"), "match": leg.get("match"),
                          "league": leg.get("league"), "ko": leg.get("ko"), "market": leg.get("market"), "sel": leg.get("sel"),
@@ -144,9 +188,10 @@ def summary_lines(coupons: list[dict]) -> list[str]:
     out, staked, back, open_stake = [], 0.0, 0.0, 0.0
     for c in coupons:
         legs = c.get("legs") or []
-        s = c.get("status") or "açık"
-        won = sum(1 for leg in legs if leg.get("won") is True)
-        lost = sum(1 for leg in legs if leg.get("won") is False)
+        verified = [leg if not _needs_result(leg) else {} for leg in legs]
+        s = coupon_status(verified)
+        won = sum(1 for leg in verified if leg.get("won") is True)
+        lost = sum(1 for leg in verified if leg.get("won") is False)
         p = math.prod(float(leg.get("p") or 0) for leg in legs)
         staked += float(c.get("stake") or 0)
         if s == "kazandı":
@@ -163,14 +208,15 @@ def summary_lines(coupons: list[dict]) -> list[str]:
 
 def cmd_notla(args: argparse.Namespace, area: Path) -> None:
     from quantfoot.data.fotmob import FotMob, parse_matches
+    from quantfoot.data.nesine import fetch_results
     from quantfoot.data.match_dossier import CachedHttp
     coupons = KM.load_placed(area)
-    todo = [c for c in coupons if c.get("status") in KM.OPEN_STATES]
+    todo = [c for c in coupons if any(_needs_result(leg) for leg in c.get("legs", []))]
     if not todo:
         print("Açık kupon yok.")
         print("\n".join(summary_lines(coupons)))
         return
-    days = sorted({str(leg.get("ko", ""))[:10] for c in todo for leg in c["legs"] if leg.get("won") is None and leg.get("ko")})
+    days = sorted({str(leg.get("ko", ""))[:10] for c in todo for leg in c["legs"] if _needs_result(leg) and leg.get("ko")})
     fm = FotMob(CachedHttp(area / "defter" / "fotmob_cache"), delay_s=0.7)
     fm_list: list[dict] = []
     seen_days = set()
@@ -181,14 +227,24 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
                 fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
     overrides = {int(k): v for k, v in (json.loads(args.eslesme) if args.eslesme else {}).items()}
     cache: dict = {}
+    official = fetch_results(sorted(day.isoformat() for day in seen_days)) if seen_days else {}
     results = {}
     for c in todo:
         for leg in c["legs"]:
-            if leg.get("won") is None:
-                results[leg["code"]] = fetch_result(leg, fm, fm_list, overrides, cache)
+            if _needs_result(leg):
+                code = leg["code"]
+                official_result = official.get(int(code)) if str(code).isdigit() else None
+                observed = fetch_result(leg, fm, fm_list, overrides, cache)
+                if official_result and official_result.get("completed") is True:
+                    # Official Nesine supplies HT and regulation FT; FotMob optionally enriches stats.
+                    results[code] = {**observed, "state": "bitti", "ht": official_result["ht"],
+                                     "ft": official_result["ft90"]}
+                else:
+                    results[code] = (observed if observed.get("state") != "bitti"
+                                     else {"state": "resmi sonuç bekleniyor"})
     rows = grade_coupons(todo, results)
-    KM.save_placed(area, coupons)
     n = append_ledger(area, rows)
+    KM.save_placed(area, coupons)
     unmatched = sorted({leg.get("match") for c in todo for leg in c["legs"] if (results.get(leg["code"]) or {}).get("state") == "eşleşmedi"})
     print(f"{len(rows)} bacak sonuçlandı, deftere {n} yeni satır ({ledger_path(area).relative_to(ROOT) if ledger_path(area).is_relative_to(ROOT) else ledger_path(area)}).")
     if unmatched:

@@ -71,6 +71,7 @@ def paired_diff_ci(
     y: np.ndarray,
     *,
     kind: str = "logloss",
+    fixtures=None,
     n_boot: int = N_BOOT,
     seed: int = SEED,
 ) -> MetricCI:
@@ -79,6 +80,13 @@ def paired_diff_ci(
     fn = logloss_vec if kind == "logloss" else brier_vec
     loss_b = fn(p_base, y)
     loss_c = fn(p_cand, y)
+    if fixtures is not None:
+        groups = {}
+        for fixture, b, c in zip(fixtures, loss_b, loss_c, strict=True):
+            groups.setdefault(fixture, set()).add((float(b), float(c)))
+        means = np.asarray([np.mean(sorted(vals), axis=0) for vals in groups.values()])
+        if len(means):
+            loss_b, loss_c = means.T
     delta = loss_c - loss_b
     n = int(delta.size)
     if n == 0:
@@ -90,7 +98,11 @@ def paired_diff_ci(
     if n == 1:
         return MetricCI(n=1, baseline=mean_b, candidate=mean_c, diff=diff, ci_low=diff, ci_high=diff)
     rng = np.random.default_rng(seed)
-    boots = rng.choice(delta, size=(n_boot, n), replace=True).mean(axis=1)
+    boots = np.empty(n_boot)
+    batch = max(1, 1_000_000 // n)
+    for start in range(0, n_boot, batch):
+        stop = min(start + batch, n_boot)
+        boots[start:stop] = rng.choice(delta, size=(stop - start, n), replace=True).mean(axis=1)
     return MetricCI(
         n=n,
         baseline=mean_b,
@@ -123,28 +135,38 @@ def decide(
     y: np.ndarray,
     *,
     min_n: int = MIN_N,
+    fixtures=None,
     banko_min_n: int = BANKO_MIN_N,
     banko_p: float = BANKO_P,
     n_boot: int = N_BOOT,
     seed: int = SEED,
     source: str = "",
 ) -> GateDecision:
-    """Ham (p, y) çiftlerinden terfi kararı."""
-    p_base = _clip(p_base)
-    p_cand = _clip(p_cand)
+    """Ham (p, y) çiftlerinden yalnız kimliği doğrulanabilir farklı maçlarla terfi kararı."""
+    p_base = np.asarray(p_base, dtype=float)
+    p_cand = np.asarray(p_cand, dtype=float)
     y = np.asarray(y, dtype=float)
-    if p_base.shape != p_cand.shape or p_base.shape != y.shape:
-        raise ValueError("p_base, p_cand ve y aynı uzunlukta olmalı.")
-    n = int(y.size)
-    if n < min_n:
+    if p_base.ndim != 1 or p_base.shape != p_cand.shape or p_base.shape != y.shape:
+        raise ValueError("p_base, p_cand ve y aynı uzunlukta 1B olmalı.")
+    groups = tuple(str(g).strip() if g is not None else "" for g in fixtures) if fixtures is not None else ()
+    invalid_id = {"", "nan", "none", "null"}
+    if len(groups) != y.size or not all(g.casefold() not in invalid_id for g in groups):
+        return GateDecision(False, "maç kimliği kanıtı yetersiz; satır sayısı maç sayısı değil", 0, source=source)
+    n = len(set(groups))
+    extra = {"inference_unit": "fixture", "n_fixtures": n, "n_rows": int(y.size)}
+    if (not (np.isfinite(p_base).all() and np.isfinite(p_cand).all() and np.isin(y, [0., 1.]).all())
+            or np.any((p_base < 0) | (p_base > 1) | (p_cand < 0) | (p_cand > 1))):
+        return GateDecision(False, "geçersiz tahmin veya sonuç olasılığı", n, source=source, extra=extra)
+    p_base, p_cand = _clip(p_base), _clip(p_cand)
+    if n < max(2, min_n) or n_boot <= 0:
         return GateDecision(
             promote=False,
-            reason=f"örneklem yetersiz (n={n} < {min_n})",
+            reason=f"bağımsız maç veya bootstrap sayısı yetersiz (n={n}, eşik={max(2, min_n)})",
             n=n,
-            source=source,
+            source=source, extra=extra,
         )
-    ll = paired_diff_ci(p_base, p_cand, y, kind="logloss", n_boot=n_boot, seed=seed)
-    br = paired_diff_ci(p_base, p_cand, y, kind="brier", n_boot=n_boot, seed=seed + 1)
+    ll = paired_diff_ci(p_base, p_cand, y, kind="logloss", fixtures=groups, n_boot=n_boot, seed=seed)
+    br = paired_diff_ci(p_base, p_cand, y, kind="brier", fixtures=groups, n_boot=n_boot, seed=seed + 1)
     reasons: list[str] = []
     if not ll.improved_ci:
         reasons.append(
@@ -157,10 +179,13 @@ def decide(
         )
     banko_info: dict | None = None
     mask = p_base >= banko_p
-    n_banko = int(mask.sum())
-    if n_banko >= banko_min_n:
-        ll_b = paired_diff_ci(p_base[mask], p_cand[mask], y[mask], kind="logloss", n_boot=n_boot, seed=seed + 2)
-        br_b = paired_diff_ci(p_base[mask], p_cand[mask], y[mask], kind="brier", n_boot=n_boot, seed=seed + 3)
+    banko_groups = [g for g, eligible in zip(groups, mask, strict=True) if eligible]
+    n_banko = len(set(banko_groups))
+    if n_banko >= max(2, banko_min_n):
+        ll_b = paired_diff_ci(p_base[mask], p_cand[mask], y[mask], kind="logloss", fixtures=banko_groups,
+                              n_boot=n_boot, seed=seed + 2)
+        br_b = paired_diff_ci(p_base[mask], p_cand[mask], y[mask], kind="brier", fixtures=banko_groups,
+                              n_boot=n_boot, seed=seed + 3)
         banko_info = {"n": n_banko, "logloss": asdict(ll_b), "brier": asdict(br_b)}
         if ll_b.confidently_worse or br_b.confidently_worse:
             reasons.append(
@@ -177,7 +202,7 @@ def decide(
             logloss=ll,
             brier=br,
             banko=banko_info,
-            source=source,
+            source=source, extra=extra,
         )
     return GateDecision(
         promote=True,
@@ -189,7 +214,7 @@ def decide(
         logloss=ll,
         brier=br,
         banko=banko_info,
-        source=source,
+        source=source, extra=extra,
     )
 
 

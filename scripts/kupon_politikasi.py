@@ -161,14 +161,15 @@ def main() -> None:
         mode_guard(coupons, args.mod)
     stakes = allocate_budget(coupons, oyun_kasasi, cfg, fill_budget=not args.kelly)
     kelly = allocate_budget(coupons, oyun_kasasi, cfg, fill_budget=False)
+    print("ÇEVRİMDIŞI POLİTİKA SİMÜLASYONU — canlı Nesine oranı doğrulanmadı, bahis önerisi değil.")
     print(f"Kasa {kasa:.0f} TL · canlı rezerv {args.canli_rezerv:.0f} TL · maç öncesi bütçe "
           f"{min(args.gunluk_limit_oran * kasa, oyun_kasasi):.0f} TL · kupon başı en çok {args.kupon_limit_oran * kasa:.0f} TL")
     for ev, name, st, kl in zip(coupons, names, stakes, kelly):
         print("\n".join(describe(ev, name)))
         if st > 0:
-            print(f"   KARAR: OYNANABİLİR — önerilen pay {st:.0f} TL (yalnız kesirli Kelly: {kl:.0f} TL)")
+            print(f"   SİMÜLASYON: kurallı aday — varsayımsal pay {st:.0f} TL (yalnız kesirli Kelly: {kl:.0f} TL)")
         else:
-            print("   KARAR: OYNAMA" if ev.reasons or ev.ev < cfg.min_coupon_ev else "   KARAR: pay 5 TL altında → oynama")
+            print("   SİMÜLASYON: aday elendi" if ev.reasons or ev.ev < cfg.min_coupon_ev else "   SİMÜLASYON: pay 5 TL altında → aday elendi")
             for w in ev.reasons:
                 print(f"   - {w}")
     if not any(s > 0 for s in stakes):

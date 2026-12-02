@@ -160,7 +160,7 @@ def _write(path: Path, cols: list[str], rows: list[dict]) -> None:
 
 def record_clv(out: Path, picks: list[dict], matches: list[dict], now: dt.datetime) -> dict:
     """Record verified market probability movement (not monetary CLV)."""
-    from quantfoot.evaluation.clv_ledger import CLOSING_WINDOW, MAX_REF_AGE, _utc
+    from quantfoot.evaluation.clv_ledger import CLOSING_WINDOW, MAX_REF_AGE, _utc, direct_quote_identity
 
     path = out / "tahmin_clv.json"
     clv = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -178,19 +178,18 @@ def record_clv(out: Path, picks: list[dict], matches: list[dict], now: dt.dateti
         if len(picks_for_market) != 1:
             continue
         s = picks_for_market[0]
-        stamp = m.get("ref_fetched_utc")
-        source = s.get("clv_ref_source")
-        quote_time = _utc(stamp)
+        source, quote_time = direct_quote_identity(m, s)
+        stamp = quote_time.isoformat() if quote_time else None
         p = s.get("fair_prob")
         if not (m.get("status") == "fiyatlandı" and s.get("direct") is True and s.get("key")
-                and ng.is_sharp_source(source) and source == m.get("reference") and quote_time
+                and ng.is_sharp_source(source) and quote_time
                 and dt.timedelta(0) <= now - quote_time <= MAX_REF_AGE
                 and isinstance(p, (float, int)) and 0 < p < 1):
             continue
         key = f"{code}|{name}"
         rec = clv.get(key, {})
-        if rec.get("provenance_v") != 1:
-            clv[key] = dict(provenance_v=1, match=r["mac"], pick=name, p_pick=float(r["olasilik"]),
+        if rec.get("provenance_v") != 2:
+            clv[key] = dict(provenance_v=2, match=r["mac"], pick=name, p_pick=float(r["olasilik"]),
                             first_seen=now.astimezone(TSI).isoformat(timespec="seconds"), kickoff_utc=kickoff.isoformat(),
                             p_market_open=p, market_open_at=stamp, market_source=source, market_key=s["key"])
         elif (rec["market_source"] == source and rec["market_key"] == s["key"] and rec["match"] == r["mac"]
@@ -204,7 +203,7 @@ def record_clv(out: Path, picks: list[dict], matches: list[dict], now: dt.dateti
 
 def clv_summary(clv: dict) -> dict:
     d = [v["p_close"] - v["p_market_open"] for v in clv.values()
-         if v.get("provenance_v") == 1 and v.get("p_close") is not None and v.get("p_market_open") is not None]
+         if v.get("provenance_v") == 2 and v.get("p_close") is not None and v.get("p_market_open") is not None]
     return {"n": len(d), "mean": sum(d) / len(d) if d else None, "positive": sum(1 for x in d if x > 0)}
 
 

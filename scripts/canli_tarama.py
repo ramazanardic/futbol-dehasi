@@ -95,7 +95,7 @@ def scan_once(args: argparse.Namespace, folder: Path, fetch=_get, now: dt.dateti
             if fm_live is None:
                 fm_live = fmb.parse_matches(fotmob.matches_on(now.date(), ttl_s=60) or {}, live_only=True)
                 stats["fotmob_live"] = len(fm_live)
-            m = fmb.find_match(fm_live, e["home"] or "", e["away"] or "")
+            m = ls.match_live(e, fm_live)
             if m:
                 lv = {"fotmob": m}
         if not lv:
@@ -111,6 +111,8 @@ def scan_once(args: argparse.Namespace, folder: Path, fetch=_get, now: dt.dateti
                 det = fotmob.details(lv["fotmob"]["id"], ttl_s=240)
                 detail_calls += 1
             lv = ls.live_from_fotmob(lv["fotmob"], det)
+            if lv is None:
+                continue
             st = lv["stats"]
         else:
             summ = fetch(ls.ESPN_SUMMARY, {"event": lv["event_id"]}, 10.0)

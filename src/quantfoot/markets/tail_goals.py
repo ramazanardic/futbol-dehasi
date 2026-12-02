@@ -9,6 +9,14 @@ import numpy as np
 from scipy.optimize import brentq, minimize
 from scipy.special import gammaln, roots_genlaguerre
 
+
+# Under 0.05 percentage points; more error is not an eligible live fit.
+MARKET_RESIDUAL_LIMIT = 5e-4
+
+
+class MarketConstraintError(ValueError):
+    """Reference probabilities cannot be represented by a trustworthy joint."""
+
 # Regime parameters: (token, (com_nu, alpha_nb, shared_kappa))
 # Club leagues follow empirical 34,463-match holdout COM-Poisson underdispersion (nu=1.10);
 # International / youth / friendly mismatches retain Gamma-Poisson overdispersion
@@ -249,15 +257,12 @@ def matrix_over_probability(score_matrix: np.ndarray, line: float) -> float:
     tot = h_idx + a_idx
 
     frac = round(line % 1.0, 2)
-    if np.isclose(frac, 0.25) or np.isclose(frac, 0.75):
-        sub1 = matrix_over_probability(score_matrix, line - 0.25)
-        sub2 = matrix_over_probability(score_matrix, line + 0.25)
-        return 0.5 * (sub1 + sub2)
-
-    p_over = float(score_matrix[tot > line + 1e-9].sum())
-    p_push = float(score_matrix[np.isclose(tot, line)].sum()) if np.isclose(frac, 0.0) else 0.0
-    denom = max(1.0 - p_push, 1e-12)
-    return float(np.clip(p_over / denom, 0.0, 1.0))
+    sublines = (line - .25, line + .25) if frac in (.25, .75) else (line,)
+    # Pool the two half-stakes before conditioning out pushes. Averaging
+    # already conditioned shares is biased when only one sub-line can push.
+    win = sum(float(score_matrix[tot > subline + 1e-9].sum()) for subline in sublines)
+    loss = sum(float(score_matrix[tot < subline - 1e-9].sum()) for subline in sublines)
+    return float(np.clip(win / max(win + loss, 1e-12), 0.0, 1.0))
 
 
 def _ah_payoff_weights(n_h: int, n_a: int, ah_line: float) -> tuple[np.ndarray, np.ndarray]:
@@ -568,8 +573,12 @@ def rake_score_matrix_to_markets(
     max_iter: int = 200,
     tol: float = 1e-10,
     margin_tilt: float = 0.0,
+    *,
+    strict: bool = False,
 ) -> np.ndarray:
-    """Minimum-KL adjustment of a model score matrix so it reproduces the quoted market probabilities EXACTLY.
+    """Approximate minimum-KL adjustment to the supplied constraints.
+
+    If strict, raise MarketConstraintError when eligible live residual stays above 0.05 pp.
 
     A two-parameter goal model (mu_h, mu_a) cannot hit three market facts at once (1X2 has two degrees of freedom,
     each O/U line one more), so every derived market inherited the misfit — on 77,503 archive matches the joint's
@@ -585,6 +594,8 @@ def rake_score_matrix_to_markets(
     ``margin_tilt`` (θ >= 0) multiplies the prior by exp(−θ·max(|h−a|−1, 0)) before the projection: it thins the
     big-margin tail without touching draws / one-goal wins (the 1X2 constraint then restores the H/D/A totals)."""
     mat = np.asarray(score_matrix, dtype=float).copy()
+    if mat.ndim != 2 or not np.isfinite(mat).all() or np.any(mat < 0) or mat.sum() <= 0:
+        raise MarketConstraintError("Invalid score matrix for market projection.")
     mat /= mat.sum()
     n_h, n_a = mat.shape
     gi, gj = np.meshgrid(np.arange(n_h), np.arange(n_a), indexing="ij")
@@ -620,6 +631,7 @@ def rake_score_matrix_to_markets(
 
     if not parts and not ah_specs:
         return mat
+    worst = float("inf")
     for _ in range(max_iter):
         for part_masks, targets in parts:
             for m, t in zip(part_masks, targets):
@@ -637,6 +649,10 @@ def rake_score_matrix_to_markets(
             e_a = float(np.sum(mat * w_a))
             if e_h + e_a > 1e-12:
                 worst = max(worst, abs(e_h / (e_h + e_a) - target_home))
+            else:
+                worst = float("inf")
         if worst < tol:
             break
+    if strict and (not np.isfinite(mat).all() or not np.isfinite(worst) or worst > MARKET_RESIDUAL_LIMIT):
+        raise MarketConstraintError(f"Score market projection residual {worst:.6g} exceeds {MARKET_RESIDUAL_LIMIT:g}.")
     return mat

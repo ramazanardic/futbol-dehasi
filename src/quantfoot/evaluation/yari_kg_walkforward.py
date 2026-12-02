@@ -104,6 +104,7 @@ def evaluate(df: pd.DataFrame) -> dict:
         for cohort in ("dev_2016_2025", "holdout_2026")
     }
     warmup = 0
+    holdout_fixtures = []
     evaluated = {"dev_2016_2025": 0, "holdout_2026": 0}
 
     days = df["day"].to_numpy()
@@ -130,6 +131,8 @@ def evaluate(df: pd.DataFrame) -> dict:
                 # 2016 öncesi yalnız ısınma (sayaç güncellemesi aşağıda).
                 continue
             evaluated[cohort] += 1
+            if cohort == "holdout_2026":
+                holdout_fixtures.append((day, lg, str(home), str(away)))
             lg_rates = [c / ln for c in lg_mk[lg]]
             lg_means = [s / ln for s in lg_g[lg]]
             hn_h, an_a = tm_side_n["h"][hk], tm_side_n["a"][ak]
@@ -212,6 +215,7 @@ def evaluate(df: pd.DataFrame) -> dict:
                 np.asarray(p_base),
                 np.asarray([t[0] for t in cand]),
                 np.asarray(y),
+                fixtures=holdout_fixtures,
                 source=f"holdout_2026:{mkt}:{mdl}",
             )
             gates.append(d.to_dict())

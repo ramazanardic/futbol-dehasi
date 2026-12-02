@@ -223,6 +223,7 @@ def test_telegram_and_dashboard_builder(tmp_path, monkeypatch):
     # Test dashboard builder
     bd = _load_script("build_dashboard")
     out_dir = tmp_path / "docs_data"
+    monkeypatch.setattr(bd, "fetch_results", lambda *a, **k: {9001: {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0]}})
     dash_path = bd.build_dashboard_data(daily_dir=daily, calibration_path=tmp_path / "none.json", out_dir=out_dir,
                                         open_from="2026-11-21")  # the 20th is a settled day here
     dash = json.loads(dash_path.read_text(encoding="utf-8"))

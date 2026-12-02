@@ -202,9 +202,9 @@ def check_leg(leg: BankoLeg, cfg: GuardConfig = DEFAULT, at_selection: bool = Tr
             r = MR.draw_risk(leg.p_draw, leg.p_over25)
             if r is not None and cfg.draw_risk_max is not None and r >= cfg.draw_risk_max:
                 err.append(f"{leg.label}: beraberlik riski %{100 * r:.0f} ≥ %{100 * cfg.draw_risk_max:.0f} "
-                           f"(düşük toplamlı maç) — MS yerine ÇŞ / Hnd(+1) düşün")
+                           f"(düşük toplamlı maç) — izinli başka pazar veya PAS")
             elif r is not None and cfg.draw_risk_warn is not None and r >= cfg.draw_risk_warn:
-                warn.append(f"{leg.label}: beraberlik riski %{100 * r:.0f} — ÇŞ / Hnd(+1) daha güvenli")
+                warn.append(f"{leg.label}: beraberlik riski %{100 * r:.0f} — izinli başka pazar veya PAS")
         elif cfg.draw_pick_filter and MR.normalize_name(leg.name) in ("MS 0", "Maç Sonucu: 0", "MS X"):
             ok, why = MR.draw_pick_ok(leg.p_draw, leg.p_over25, leg.odds)
             if not ok:

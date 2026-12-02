@@ -304,6 +304,22 @@ def _score_integer(value: object) -> int | None:
     return None
 
 
+def finished_score_pairs(match: dict) -> tuple[tuple[int, int] | None, tuple[int, int] | None]:
+    """Return independent explicit HT and regulation scores from a finished fixture."""
+    status, scores = match.get("ST"), match.get("ES")
+    if not isinstance(status, str) or status not in FINISHED or not isinstance(scores, (list, tuple)):
+        return None, None
+    sc: dict[int, tuple[int, int] | None] = {}
+    for e in scores:
+        if not isinstance(e, dict) or (kind := _score_integer(e.get("T"))) not in (1, 2, 3):
+            continue
+        home, away = _score_integer(e.get("H")), _score_integer(e.get("A"))
+        pair = (home, away) if home is not None and away is not None else None
+        # Reject disagreement, including a malformed duplicate of an otherwise valid score.
+        sc[kind] = None if kind in sc and sc[kind] != pair else pair
+    return sc.get(2), sc.get(3, sc.get(1) if status == "MS" else None)
+
+
 def parse_results(payload: dict) -> dict[int, dict]:
     """Nesine event code -> {'completed', 'status', 'ht', 'ft90'} from the live-score feed.
 
@@ -317,20 +333,7 @@ def parse_results(payload: dict) -> dict[int, dict]:
         status = m.get("ST")
         rec = {"completed": False, "status": status}
         out[code] = rec
-        scores = m.get("ES")
-        if not isinstance(status, str) or status not in FINISHED or not isinstance(scores, (list, tuple)):
-            continue
-
-        sc: dict[int, tuple[int, int] | None] = {}
-        for e in scores:
-            if not isinstance(e, dict) or (kind := _score_integer(e.get("T"))) not in (1, 2, 3):
-                continue
-            home, away = _score_integer(e.get("H")), _score_integer(e.get("A"))
-            pair = (home, away) if home is not None and away is not None else None
-            # Reject disagreement, including a malformed duplicate of an otherwise valid score.
-            sc[kind] = None if kind in sc and sc[kind] != pair else pair
-        ht = sc.get(2)
-        ft90 = sc.get(3, sc.get(1) if status == "MS" else None)
+        ht, ft90 = finished_score_pairs(m)
         if ht is not None and ft90 is not None and all(h <= f for h, f in zip(ht, ft90)):
             rec.update(completed=True, ht=list(ht), ft90=list(ft90))
     return out

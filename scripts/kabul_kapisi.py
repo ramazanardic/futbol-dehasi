@@ -56,16 +56,20 @@ def run_from_walkforward(path: Path) -> list[GateDecision]:
                 item["p_base"],
                 item["p_cand"],
                 item["y"],
+                fixtures=item.get("fixtures"),
                 source=item.get("source", path.name),
             )
         )
     # If compact decisions already computed by the walk-forward script:
     if not decisions and payload.get("gate"):
         for g in payload["gate"]:
+            extra = g.get("extra") or {}
+            evidence = extra.get("inference_unit") == "fixture" and extra.get("n_fixtures") == g.get("n")
             decisions.append(
                 GateDecision(
-                    promote=bool(g["promote"]),
-                    reason=g["reason"],
+                    promote=bool(g["promote"]) and evidence,
+                    reason=(g["reason"] if evidence or not g["promote"] else
+                            "eski raporun maç kimliği kanıtı yetersiz; yeniden hesapla"),
                     n=int(g["n"]),
                     source=g.get("source", path.name),
                 )

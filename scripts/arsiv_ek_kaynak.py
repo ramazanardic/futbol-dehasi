@@ -92,7 +92,7 @@ def _keys(df: pd.DataFrame) -> pd.Series:
 
 
 def _ext_key(r) -> tuple:
-    return (r.tarih, team_key(r.ev)[:8], team_key(r.dep)[:8], (int(r.hg), int(r.ag)))
+    return (r.tarih, team_key(r.ev), team_key(r.dep), (int(r.hg), int(r.ag)))
 
 
 def merge(arsiv: Path, ham: Path, dis_anahtar: set | None = None) -> dict:

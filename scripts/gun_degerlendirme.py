@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ai_tahmin import clv_summary
 from quantfoot.data.nesine import fetch_results  # noqa: E402
+from quantfoot.evaluation.forecast_timing import forecast_timing  # noqa: E402
 from quantfoot.evaluation.settlement import enrich_results_stats, is_known_selection, settle_selection  # noqa: E402
 
 TAHMIN = ROOT / "tahminler"
@@ -233,6 +234,7 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
         lookup = _lookup_for(TAHMIN / ai / date)
         labels = label_names(TAHMIN / ai / date)
         picks, brier, logloss, misses = [], [], [], []
+        prematch_picks, prematch_brier, prematch_ll = [], [], []
         expected_columns = {"nesine_kodu", "ana_secim", "olasilik_1", "olasilik_X", "olasilik_2"}
         columns = set(rows[0]) if rows else set()
         quality = {
@@ -243,10 +245,19 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
             "missing_main_pick": sum(not (x.get("ana_secim") or x.get("secim_adi")) for x in rows),
             "unmatched_or_open": 0, "ungradeable_selection": 0,
             "invalid_1x2_distribution": 0,
+            "post_kickoff_predictions": 0,
+            "post_kickoff_coupon_legs": 0,
+            "unknown_prediction_timing": 0,
         }
         # Keep the last explicitly recorded pick per Nesine event; blank duplicates never erase a pick.
         by_code = {}
         for r in rows:
+            timing = forecast_timing(r, date)
+            if timing == "late":
+                quality["post_kickoff_predictions"] += 1
+                continue
+            if timing == "unknown":
+                quality["unknown_prediction_timing"] += 1
             code = str(r.get("nesine_kodu") or "")
             if code not in by_code or r.get("secim_adi") or r.get("ana_secim"):
                 by_code[code] = r
@@ -256,6 +267,7 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                 quality["unmatched_or_open"] += 1
                 continue  # open / unknown match: never revealed
             ht, ft = res["ht"], res["ft90"]
+            prematch = forecast_timing(r, date) == "prematch"
             mrec = matches.setdefault(code, {"match": r.get("mac"), "league": r.get("lig"), "kickoff": r.get("saat"),
                                              "ht": ht, "ft": ft, "picks": {}})
             p1, px, p2 = (_f(r.get(k)) for k in ("olasilik_1", "olasilik_X", "olasilik_2"))
@@ -265,6 +277,9 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                     outcome = (1, 0, 0) if ft[0] > ft[1] else ((0, 1, 0) if ft[0] == ft[1] else (0, 0, 1))
                     brier.append(sum((p - o) ** 2 for p, o in zip((p1, px, p2), outcome)))
                     logloss.append(-math.log(max(1e-6, (p1, px, p2)[outcome.index(1)])))
+                    if prematch:
+                        prematch_brier.append(brier[-1])
+                        prematch_ll.append(logloss[-1])
                 else:
                     quality["invalid_1x2_distribution"] += 1
             name = row_name(r, "ana_secim_pazar", "ana_secim", lookup.get(code), labels)
@@ -274,16 +289,23 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                     quality["ungradeable_selection"] += 1
                 continue
             p, odds = _f(r.get("olasilik")), _f(r.get("nesine_oran"))
+            p = p if p is not None and math.isfinite(p) and 0 <= p <= 1 else None
+            odds = odds if odds is not None and math.isfinite(odds) and odds > 1 else None
             picks.append((won, p, odds))
+            if prematch:
+                prematch_picks.append(picks[-1])
             mrec["picks"][ai] = {"pick": f"{r.get('ana_secim_pazar')}: {r.get('ana_secim')}", "p": p, "odds": odds, "won": won}
             if not won and p is not None:
                 misses.append((p, r.get("mac"), f"{r.get('ana_secim_pazar')}: {r.get('ana_secim')}", f"{ht[0]}-{ht[1]} / {ft[0]}-{ft[1]}"))
         coupons: dict[tuple[str, str], list] = {}
         for leg in legs:
+            timing = forecast_timing(leg, date)
+            if timing == "late":
+                quality["post_kickoff_coupon_legs"] += 1
             code = str(leg.get("nesine_kodu") or "")
             res = results.get(int(code)) if code.isdigit() else None
             lookup_c = lookup.get(code)
-            won = _settle(row_name(leg, "pazar", "secim", lookup_c, labels), res or {})
+            won = None if timing == "late" else _settle(row_name(leg, "pazar", "secim", lookup_c, labels), res or {})
             coupons.setdefault((leg.get("kupon"), leg.get("kupon_no")), []).append(
                 {"match": leg.get("mac"), "sel": f"{leg.get('pazar')}: {leg.get('secim')}", "won": won,
                  "odds": _f(leg.get("kupon_toplam_oran")), "p": _f(leg.get("kupon_tutma_olasiligi")),
@@ -298,6 +320,14 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
             "flat_return": sum(((o - 1) if w else -1) for w, _, o in picks if o) if n else 0.0,
             "brier_1x2": sum(brier) / len(brier) if brier else None, "logloss_1x2": sum(logloss) / len(logloss) if logloss else None,
             "n_1x2": len(brier),
+            "reported_prematch": {
+                "main_picks": len(prematch_picks),
+                "hits": sum(w for w, _, _ in prematch_picks),
+                "flat_return": sum((o - 1 if w else -1) for w, _, o in prematch_picks if o is not None),
+                "n_1x2": len(prematch_brier),
+                "brier_1x2": sum(prematch_brier) / len(prematch_brier) if prematch_brier else None,
+                "logloss_1x2": sum(prematch_ll) / len(prematch_ll) if prematch_ll else None,
+            },
             "coupons": [{"coupon": f"{k[0]} #{k[1]}", "type": v[0]["type"], "odds": v[0]["odds"], "p": v[0]["p"],
                          "won": all(x["won"] for x in v), "legs_won": sum(1 for x in v if x["won"]), "legs": len(v),
                          "lost_legs": [f"{x['match']} — {x['sel']}" for x in v if not x["won"]]} for k, v in sorted(settled.items())],
@@ -315,7 +345,7 @@ def to_markdown(rep: dict) -> str:
     md = [f"# {rep['date']} — bütün yapay zekâların tahmin değerlendirmesi ({rep['built'][11:16]} TSİ)", "",
           "Yalnız **bitmiş** maçlar değerlendirilir; açık maçlar hiçbir zaman yazılmaz. Tahminler her yapay zekânın kendi "
           "(paylaşılmayan) klasöründen, sonuçlar Nesine'nin sonuç akışından (aynı maç kodu).", "",
-          "## Karne", "",
+          "## Arşiv karnesi (zamanı bilinmeyen kayıtlar dahil)", "",
           "| Yapay zekâ | Ana tercih (tutan/değerlendirilen) | İsabet | Ortalama tahmin | 1 birim sabit bahis | 1X2 Brier | 1X2 log-loss | Tutan kupon |",
           "|---|---|---|---|---|---|---|---|"]
     for ai, a in rep["ais"].items():
@@ -324,18 +354,27 @@ def to_markdown(rep: dict) -> str:
                   f"{pct(a['avg_pred'])} | {a['flat_return']:+.2f} | "
                   f"{_fmt3(a['brier_1x2'])} | {_fmt3(a['logloss_1x2'])} | "
                   f"{won_c}/{len(a['coupons'])}" + (f" (+{a['coupons_open']} açık)" if a["coupons_open"] else "") + " |")
+    md += ["", "## Zaman damgası maç önünü gösteren satırlar", "",
+           "| Yapay zekâ | Tutan / ana seçim | 1X2 sayısı | Brier | Log-loss |",
+           "|---|---:|---:|---:|---:|"]
+    for ai, a in rep["ais"].items():
+        p = a.get("reported_prematch", {})
+        md.append(f"| {ai} | {p.get('hits', 0)}/{p.get('main_picks', 0)} | {p.get('n_1x2', 0)} | "
+                  f"{_fmt3(p.get('brier_1x2'))} | {_fmt3(p.get('logloss_1x2'))} |")
     md += ["", "Brier ve log-loss: düşük olan daha iyi. Sabit bahis: her ana tercihe 1 birim, Nesine oranıyla.", "",
            "## Girdi kapsamı / eksik kayıt uyarıları", "",
-           "| Yapay zekâ | CSV satırı | Şema | Kimliksiz | Ana seçim yok | Sonuçsuz/eşleşmeyen | Puanlanamayan seçim | Hatalı 1X2 |",
-           "|---|---:|---|---:|---:|---:|---:|---:|"]
+           "| Yapay zekâ | CSV satırı | Şema | Kimliksiz | Ana seçim yok | Sonuçsuz/eşleşmeyen | Puanlanamayan seçim | Hatalı 1X2 | Geç tahmin / bacak (hariç) | Zamanı bilinmeyen tahmin |",
+           "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     for ai, a in rep["ais"].items():
         q = a.get("data_quality") or {}
         md.append(f"| {ai} | {q.get('prediction_rows', 0)} | {q.get('schema', 'belirsiz')} | "
                   f"{q.get('missing_nesine_code', 0)} | {q.get('missing_main_pick', 0)} | "
                   f"{q.get('unmatched_or_open', 0)} | {q.get('ungradeable_selection', 0)} | "
-                  f"{q.get('invalid_1x2_distribution', 0)} |")
+                  f"{q.get('invalid_1x2_distribution', 0)} | "
+                  f"{q.get('post_kickoff_predictions', 0)} / {q.get('post_kickoff_coupon_legs', 0)} | "
+                  f"{q.get('unknown_prediction_timing', 0)} |")
     md += ["", "Şeması uyumsuz dosyalar 0 başarı olarak yorumlanmaz. Sonuçsuz/eşleşmeyen sayısı açık maçları da içerir.",
-           "Skor kaynağı ve ilk yayımlanma zamanı ayrı geçmiş denetiminde kontrol edilir.", ""]
+           "Zamanı bilinmeyen eski kayıtlar arşiv istatistiğidir; doğrulanmış maç önü başarısı sayılmaz.", ""]
     for ai, a in rep["ais"].items():
         md += [f"## {ai}", ""]
         if a.get("clv"):
