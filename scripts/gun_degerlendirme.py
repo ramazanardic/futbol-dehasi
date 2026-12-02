@@ -185,7 +185,7 @@ def _count(out: dict[str, dict], legs: list[dict], res: dict | None) -> None:
 
 
 def clv_of(ai_dir: Path) -> dict | None:
-    """Closing-price summary of the AI's main picks (tahmin_clv.json, written by scripts/ai_tahmin.py)."""
+    """Verified market probability movement on the AI's main picks (tahmin_clv.json, written by scripts/ai_tahmin.py)."""
     path = ai_dir / "tahmin_clv.json"
     if not path.exists():
         return None
@@ -340,7 +340,7 @@ def to_markdown(rep: dict) -> str:
         md += [f"## {ai}", ""]
         if a.get("clv"):
             c = a["clv"]
-            md += [f"Kapanış fiyatı (CLV): {c['n']} ana tercih, ortalama {100 * c['mean']:+.1f} puan, "
+            md += [f"Maç önü piyasa hareketi: {c['n']} ana tercih, ortalama {100 * c['mean']:+.1f} puan, "
                    f"{c['positive']}/{c['n']} tercihte piyasa tercihe doğru kaydı.", ""]
         if a["coupons"]:
             md += ["| Kupon | Tür | Oran | Tahmini tutma | Sonuç | Tutan bacak | Yatan bacaklar |", "|---|---|---|---|---|---|---|"]

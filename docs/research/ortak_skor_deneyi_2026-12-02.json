@@ -1,0 +1,631 @@
+{
+  "n": 17992,
+  "start": "2024-07-26",
+  "end": "2026-11-25",
+  "divisions": [
+    "B1",
+    "D1",
+    "D2",
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "EC",
+    "F1",
+    "F2",
+    "G1",
+    "I1",
+    "I2",
+    "N1",
+    "P1",
+    "SC0",
+    "SC1",
+    "SC2",
+    "SC3",
+    "SP1",
+    "SP2",
+    "T1"
+  ],
+  "source_sha256": "43c828fbfd6a892151ff9385c1c8fac0603027fa3688bf5c79e1c05726de0bb7",
+  "notes": [
+    "Arşiv 1X2/2.5 alt-üst fiyatları: karar saatinde alınmış canlı fiyatlar değildir.",
+    "Ayrı kalibrasyon araştırma hattının kronolojik benzetimidir, tüm canlı boru hattı değildir.",
+    "Skor isabeti: ortak tam-skor kod listesi; diğer kategorisi isabet sayılmaz.",
+    "6+ ve iki yarıda KG için ayrı kalibrasyon kıyası yok. Bu deney ROI veya canlı üstünlük göstermez."
+  ],
+  "metrics": {
+    "ms_result": {
+      "ayri_kalibrasyon": {
+        "n": 17992,
+        "logloss": 0.99903,
+        "brier": 0.59727,
+        "top1": 0.5077812361049355,
+        "event_rates": [
+          {
+            "secim": "1",
+            "tahmin": 0.4336,
+            "gercek": 0.4357
+          },
+          {
+            "secim": "0",
+            "tahmin": 0.2607,
+            "gercek": 0.2587
+          },
+          {
+            "secim": "2",
+            "tahmin": 0.3057,
+            "gercek": 0.3056
+          }
+        ],
+        "joint_minus_this_logloss": {
+          "delta": 0.0006920828108102528,
+          "low95": -1.8226442692059315e-05,
+          "high95": 0.001407656308199789,
+          "weeks": 108
+        }
+      },
+      "dogrudan_piyasa_1x2": {
+        "n": 17992,
+        "logloss": 0.99935,
+        "brier": 0.59731,
+        "top1": 0.5086149399733215,
+        "event_rates": [
+          {
+            "secim": "1",
+            "tahmin": 0.4323,
+            "gercek": 0.4357
+          },
+          {
+            "secim": "0",
+            "tahmin": 0.2565,
+            "gercek": 0.2587
+          },
+          {
+            "secim": "2",
+            "tahmin": 0.3112,
+            "gercek": 0.3056
+          }
+        ],
+        "joint_minus_this_logloss": {
+          "delta": 0.00037246778211165633,
+          "low95": -8.857134928037503e-06,
+          "high95": 0.0007628002436861512,
+          "weeks": 108
+        }
+      },
+      "ortak_durum": {
+        "n": 17992,
+        "logloss": 0.99972,
+        "brier": 0.59751,
+        "top1": 0.509115162294353,
+        "event_rates": [
+          {
+            "secim": "1",
+            "tahmin": 0.4371,
+            "gercek": 0.4357
+          },
+          {
+            "secim": "0",
+            "tahmin": 0.2498,
+            "gercek": 0.2587
+          },
+          {
+            "secim": "2",
+            "tahmin": 0.3131,
+            "gercek": 0.3056
+          }
+        ]
+      },
+      "piyasa_turevi": {
+        "n": 17992,
+        "logloss": 1.0006,
+        "brier": 0.59791,
+        "top1": 0.5087261004891063,
+        "event_rates": [
+          {
+            "secim": "1",
+            "tahmin": 0.4403,
+            "gercek": 0.4357
+          },
+          {
+            "secim": "0",
+            "tahmin": 0.2404,
+            "gercek": 0.2587
+          },
+          {
+            "secim": "2",
+            "tahmin": 0.3193,
+            "gercek": 0.3056
+          }
+        ],
+        "joint_minus_this_logloss": {
+          "delta": -0.0008858786110954318,
+          "low95": -0.0012416554802419477,
+          "high95": -0.0005353886916159991,
+          "weeks": 108
+        }
+      },
+      "basit_takim": {
+        "n": 17992,
+        "logloss": 1.01962,
+        "brier": 0.61102,
+        "top1": 0.4914406402845709,
+        "event_rates": [
+          {
+            "secim": "1",
+            "tahmin": 0.4362,
+            "gercek": 0.4357
+          },
+          {
+            "secim": "0",
+            "tahmin": 0.2454,
+            "gercek": 0.2587
+          },
+          {
+            "secim": "2",
+            "tahmin": 0.3184,
+            "gercek": 0.3056
+          }
+        ],
+        "joint_minus_this_logloss": {
+          "delta": -0.019898113240074386,
+          "low95": -0.022237441833155777,
+          "high95": -0.017574074770942832,
+          "weeks": 108
+        }
+      }
+    },
+    "ht": {
+      "ayri_kalibrasyon": {
+        "n": 17992,
+        "logloss": 1.91337,
+        "brier": 0.81509,
+        "top1": 0.29746554024010674,
+        "top3": 0.6651289461983103,
+        "joint_minus_this_logloss": {
+          "delta": 0.0002656057704917771,
+          "low95": -0.0002476709609702858,
+          "high95": 0.0007524996094483139,
+          "weeks": 108
+        }
+      },
+      "ortak_durum": {
+        "n": 17992,
+        "logloss": 1.91363,
+        "brier": 0.81515,
+        "top1": 0.29702089817696753,
+        "top3": 0.664517563361494
+      },
+      "piyasa_turevi": {
+        "n": 17992,
+        "logloss": 1.91338,
+        "brier": 0.8151,
+        "top1": 0.2965762561138284,
+        "top3": 0.6641285015562473,
+        "joint_minus_this_logloss": {
+          "delta": 0.00025098184451803217,
+          "low95": -5.224134887677467e-05,
+          "high95": 0.0005615895897577313,
+          "weeks": 108
+        }
+      },
+      "basit_takim": {
+        "n": 17992,
+        "logloss": 1.92811,
+        "brier": 0.81915,
+        "top1": 0.2965762561138284,
+        "top3": 0.6624610938194754,
+        "joint_minus_this_logloss": {
+          "delta": -0.014478767064908415,
+          "low95": -0.016970266261911313,
+          "high95": -0.011989456865213301,
+          "weeks": 108
+        }
+      }
+    },
+    "ft": {
+      "ayri_kalibrasyon": {
+        "n": 17992,
+        "logloss": 2.79651,
+        "brier": 0.92472,
+        "top1": 0.13194753223654956,
+        "top3": 0.3425967096487328,
+        "joint_minus_this_logloss": {
+          "delta": 0.0011332067479843191,
+          "low95": 0.00032545607197856456,
+          "high95": 0.0018920574476345886,
+          "weeks": 108
+        }
+      },
+      "ortak_durum": {
+        "n": 17992,
+        "logloss": 2.79764,
+        "brier": 0.92482,
+        "top1": 0.13272565584704313,
+        "top3": 0.3409848821698533
+      },
+      "piyasa_turevi": {
+        "n": 17992,
+        "logloss": 2.79908,
+        "brier": 0.92501,
+        "top1": 0.13250333481547355,
+        "top3": 0.339261894175189,
+        "joint_minus_this_logloss": {
+          "delta": -0.0014392300221137226,
+          "low95": -0.002017016412945267,
+          "high95": -0.0008413031372229151,
+          "weeks": 108
+        }
+      },
+      "basit_takim": {
+        "n": 17992,
+        "logloss": 2.83526,
+        "brier": 0.92888,
+        "top1": 0.12583370386838594,
+        "top3": 0.3241996442863495,
+        "joint_minus_this_logloss": {
+          "delta": -0.03761713403784864,
+          "low95": -0.04137357486034709,
+          "high95": -0.033553762918329545,
+          "weeks": 108
+        }
+      }
+    },
+    "htft": {
+      "ayri_kalibrasyon": {
+        "n": 17992,
+        "logloss": 1.88508,
+        "brier": 0.80879,
+        "event_rates": [
+          {
+            "secim": "1/1",
+            "tahmin": 0.2593,
+            "gercek": 0.2635
+          },
+          {
+            "secim": "1/0",
+            "tahmin": 0.0551,
+            "gercek": 0.0542
+          },
+          {
+            "secim": "1/2",
+            "tahmin": 0.0243,
+            "gercek": 0.0228
+          },
+          {
+            "secim": "0/1",
+            "tahmin": 0.1449,
+            "gercek": 0.1442
+          },
+          {
+            "secim": "0/0",
+            "tahmin": 0.1522,
+            "gercek": 0.1501
+          },
+          {
+            "secim": "0/2",
+            "tahmin": 0.1079,
+            "gercek": 0.1108
+          },
+          {
+            "secim": "2/1",
+            "tahmin": 0.0294,
+            "gercek": 0.028
+          },
+          {
+            "secim": "2/0",
+            "tahmin": 0.0535,
+            "gercek": 0.0544
+          },
+          {
+            "secim": "2/2",
+            "tahmin": 0.1736,
+            "gercek": 0.172
+          }
+        ],
+        "joint_minus_this_logloss": {
+          "delta": 0.0007145573485281242,
+          "low95": -0.00021218613763428697,
+          "high95": 0.0016116154533519058,
+          "weeks": 108
+        }
+      },
+      "ortak_durum": {
+        "n": 17992,
+        "logloss": 1.88579,
+        "brier": 0.80884,
+        "event_rates": [
+          {
+            "secim": "1/1",
+            "tahmin": 0.2629,
+            "gercek": 0.2635
+          },
+          {
+            "secim": "1/0",
+            "tahmin": 0.0502,
+            "gercek": 0.0542
+          },
+          {
+            "secim": "1/2",
+            "tahmin": 0.0214,
+            "gercek": 0.0228
+          },
+          {
+            "secim": "0/1",
+            "tahmin": 0.1468,
+            "gercek": 0.1442
+          },
+          {
+            "secim": "0/0",
+            "tahmin": 0.1499,
+            "gercek": 0.1501
+          },
+          {
+            "secim": "0/2",
+            "tahmin": 0.1116,
+            "gercek": 0.1108
+          },
+          {
+            "secim": "2/1",
+            "tahmin": 0.0274,
+            "gercek": 0.028
+          },
+          {
+            "secim": "2/0",
+            "tahmin": 0.0496,
+            "gercek": 0.0544
+          },
+          {
+            "secim": "2/2",
+            "tahmin": 0.1801,
+            "gercek": 0.172
+          }
+        ]
+      },
+      "piyasa_turevi": {
+        "n": 17992,
+        "logloss": 1.88812,
+        "brier": 0.80909,
+        "event_rates": [
+          {
+            "secim": "1/1",
+            "tahmin": 0.2685,
+            "gercek": 0.2635
+          },
+          {
+            "secim": "1/0",
+            "tahmin": 0.0468,
+            "gercek": 0.0542
+          },
+          {
+            "secim": "1/2",
+            "tahmin": 0.0186,
+            "gercek": 0.0228
+          },
+          {
+            "secim": "0/1",
+            "tahmin": 0.1484,
+            "gercek": 0.1442
+          },
+          {
+            "secim": "0/0",
+            "tahmin": 0.1468,
+            "gercek": 0.1501
+          },
+          {
+            "secim": "0/2",
+            "tahmin": 0.1143,
+            "gercek": 0.1108
+          },
+          {
+            "secim": "2/1",
+            "tahmin": 0.0234,
+            "gercek": 0.028
+          },
+          {
+            "secim": "2/0",
+            "tahmin": 0.0468,
+            "gercek": 0.0544
+          },
+          {
+            "secim": "2/2",
+            "tahmin": 0.1864,
+            "gercek": 0.172
+          }
+        ],
+        "joint_minus_this_logloss": {
+          "delta": -0.00232359435738425,
+          "low95": -0.003022052959506946,
+          "high95": -0.001590181113539395,
+          "weeks": 108
+        }
+      },
+      "basit_takim": {
+        "n": 17992,
+        "logloss": 1.90909,
+        "brier": 0.81649,
+        "event_rates": [
+          {
+            "secim": "1/1",
+            "tahmin": 0.2649,
+            "gercek": 0.2635
+          },
+          {
+            "secim": "1/0",
+            "tahmin": 0.0466,
+            "gercek": 0.0542
+          },
+          {
+            "secim": "1/2",
+            "tahmin": 0.0183,
+            "gercek": 0.0228
+          },
+          {
+            "secim": "0/1",
+            "tahmin": 0.1483,
+            "gercek": 0.1442
+          },
+          {
+            "secim": "0/0",
+            "tahmin": 0.1522,
+            "gercek": 0.1501
+          },
+          {
+            "secim": "0/2",
+            "tahmin": 0.115,
+            "gercek": 0.1108
+          },
+          {
+            "secim": "2/1",
+            "tahmin": 0.023,
+            "gercek": 0.028
+          },
+          {
+            "secim": "2/0",
+            "tahmin": 0.0466,
+            "gercek": 0.0544
+          },
+          {
+            "secim": "2/2",
+            "tahmin": 0.1851,
+            "gercek": 0.172
+          }
+        ],
+        "joint_minus_this_logloss": {
+          "delta": -0.023292264208443155,
+          "low95": -0.02595008234550376,
+          "high95": -0.020767604355540346,
+          "weeks": 108
+        }
+      }
+    },
+    "kg2": {
+      "ayri_kalibrasyon": {
+        "n": 17992,
+        "logloss": 0.57641,
+        "brier": 0.19409,
+        "ort_tahmin": 0.26,
+        "gercek": 0.2655,
+        "positive_matches": 4776,
+        "joint_minus_this_logloss": {
+          "delta": 0.00011503572665071794,
+          "low95": -0.0001221072600663638,
+          "high95": 0.0003487391051835646,
+          "weeks": 108
+        }
+      },
+      "ortak_durum": {
+        "n": 17992,
+        "logloss": 0.57652,
+        "brier": 0.19413,
+        "ort_tahmin": 0.2638,
+        "gercek": 0.2655,
+        "positive_matches": 4776
+      },
+      "piyasa_turevi": {
+        "n": 17992,
+        "logloss": 0.57652,
+        "brier": 0.19413,
+        "ort_tahmin": 0.2656,
+        "gercek": 0.2655,
+        "positive_matches": 4776,
+        "joint_minus_this_logloss": {
+          "delta": -9.238792568544336e-07,
+          "low95": -0.00021594447569818476,
+          "high95": 0.00022624300068702747,
+          "weeks": 108
+        }
+      },
+      "basit_takim": {
+        "n": 17992,
+        "logloss": 0.58038,
+        "brier": 0.19558,
+        "ort_tahmin": 0.2622,
+        "gercek": 0.2655,
+        "positive_matches": 4776,
+        "joint_minus_this_logloss": {
+          "delta": -0.003858339217845422,
+          "low95": -0.005217085057193802,
+          "high95": -0.0024001830887498206,
+          "weeks": 108
+        }
+      }
+    },
+    "both_kg": {
+      "ortak_durum": {
+        "n": 17992,
+        "logloss": 0.20905,
+        "brier": 0.05104,
+        "ort_tahmin": 0.0522,
+        "gercek": 0.0541,
+        "positive_matches": 974
+      },
+      "piyasa_turevi": {
+        "n": 17992,
+        "logloss": 0.209,
+        "brier": 0.05104,
+        "ort_tahmin": 0.0528,
+        "gercek": 0.0541,
+        "positive_matches": 974,
+        "joint_minus_this_logloss": {
+          "delta": 5.216068440252736e-05,
+          "low95": -3.1000565743147058e-06,
+          "high95": 0.000108424733113738,
+          "weeks": 108
+        }
+      },
+      "basit_takim": {
+        "n": 17992,
+        "logloss": 0.21157,
+        "brier": 0.05133,
+        "ort_tahmin": 0.0529,
+        "gercek": 0.0541,
+        "positive_matches": 974,
+        "joint_minus_this_logloss": {
+          "delta": -0.0025199798134568846,
+          "low95": -0.0036513538183301514,
+          "high95": -0.001436917625328423,
+          "weeks": 108
+        }
+      }
+    },
+    "six": {
+      "ortak_durum": {
+        "n": 17992,
+        "logloss": 0.21505,
+        "brier": 0.05424,
+        "ort_tahmin": 0.0651,
+        "gercek": 0.0589,
+        "positive_matches": 1059
+      },
+      "piyasa_turevi": {
+        "n": 17992,
+        "logloss": 0.21501,
+        "brier": 0.05424,
+        "ort_tahmin": 0.0647,
+        "gercek": 0.0589,
+        "positive_matches": 1059,
+        "joint_minus_this_logloss": {
+          "delta": 4.015357888975783e-05,
+          "low95": -2.1025315902594532e-05,
+          "high95": 0.00010133901432601292,
+          "weeks": 108
+        }
+      },
+      "basit_takim": {
+        "n": 17992,
+        "logloss": 0.21908,
+        "brier": 0.05492,
+        "ort_tahmin": 0.0649,
+        "gercek": 0.0589,
+        "positive_matches": 1059,
+        "joint_minus_this_logloss": {
+          "delta": -0.004027589032145426,
+          "low95": -0.005439249079004654,
+          "high95": -0.0025749311655715095,
+          "weeks": 108
+        }
+      }
+    }
+  }
+}

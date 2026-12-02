@@ -198,6 +198,8 @@ def consensus(a: dict, b: dict) -> dict | None:
     if _gap(a["x12"], b["x12"]) > MAX_CONSENSUS_GAP:
         return None  # exchanges contradict each other: do not price this match
     out = dict(a, source=" + ".join(sorted({a["source"].split(" ")[0], b["source"].split(" ")[0]})) + " (borsa)")
+    out["clv_composite"] = True
+    out["quote_members"] = [{"source": r["source"], "at": r.get("fetched_utc")} for r in (a, b)]
     out["x12"] = _avg(a["x12"], b["x12"])
     if a.get("ou") and b.get("ou") and a["ou"][0] == b["ou"][0]:
         # contradictory totals -> use neither (fit on 1X2 only) rather than a possibly wrong line
@@ -261,6 +263,8 @@ def consensus_multi(refs: list[dict]) -> dict | None:
     sc = precision_weighted_consensus(quotes, method="goto")
     out = dict(base)
     out["source"] = _sharp_source_label(agreeing)
+    out["clv_composite"] = True
+    out["quote_members"] = [{"source": r["source"], "at": r.get("fetched_utc")} for r in agreeing]
     out["x12"] = [round(1.0 / max(p, 1e-6), 4) for p in sc.probabilities]
     # Merge O/U and AH on matching lines via log-pool consensus
     ou_line = next((r["ou"][0] for r in agreeing if r.get("ou")), None)
@@ -693,6 +697,8 @@ def price_event(
         rows.append({"key": selection_key(s), "market": market, "selection": label, "name": s.name if not s.negate else f"DEĞİL({s.name})",
                      "odds": s.odds, "fair_prob": round(p, 5), "fair_odds": round(1 / p, 3) if p > 1e-9 else None,
                      "ev": round(p * s.odds - 1.0, 4), "mbs": s.mbs, "direct": direct,
+                     "clv_ref_source": ref["source"] if direct and not s.negate and is_sharp_source(ref["source"])
+                     and not ref.get("clv_composite") else None,
                      **({"korner_modeli": True, "korner_beklenen": round(corner_expected, 3)} if corner_model else {})})
     rows.sort(key=lambda r: r["ev"], reverse=True)
     nesine_ms = [event.odds_of(f"MS {c}") for c in "102"]
@@ -714,7 +720,9 @@ def price_event(
             except (ValueError, ZeroDivisionError):
                 synthetic_coherence = None
     return {"mu_home": round(float(mu_h), 3), "mu_away": round(float(mu_a), 3), "reference": ref["source"],
-            "ref_fetched_utc": ref.get("fetched_utc"), "consensus_gap": ref.get("consensus_gap"),
+            "ref_fetched_utc": ref.get("fetched_utc"),
+            "reference_members": ref.get("quote_members") or [{"source": ref["source"], "at": ref.get("fetched_utc")}],
+            "consensus_gap": ref.get("consensus_gap"),
             "consensus_dispersion": ref.get("consensus_dispersion"),
             "synthetic_coherence": synthetic_coherence,
             "ref_1x2": ref["x12"], "ref_ou": ref.get("ou"), "ref_ah": ref.get("ah"),
@@ -939,8 +947,10 @@ def analyze_day(
 
     Returns (match records, raw bulletin payload, parsed events). Used by main() and nesine_kupon.py.
     """
+    PRICED.clear()  # no score grid from an earlier bulletin run may be attributed to this one
     nxt = day + dt.timedelta(days=1)
     payload = fetch_bulletin()
+    nesine_captured_utc = dt.datetime.now(dt.timezone.utc).isoformat()
     leagues = league_names(payload)
     # Betting day = 07:00–07:00 TSİ, so consecutive days never share a match.
     date = day.isoformat()
@@ -985,7 +995,7 @@ def analyze_day(
         league = leagues.get(e.league_code, str(e.league_code))
         rec = {"code": e.code, "kickoff": e.kickoff.strftime("%Y-%m-%d %H:%M"), "kickoff_iso": e.kickoff.isoformat(),
                "league": league, "home": e.home, "away": e.away,
-               "nesine_ms": [e.odds_of(f"MS {c}") for c in "102"], "n_nesine_selections": len(e.selections)}
+               "nesine_captured_utc": nesine_captured_utc, "nesine_ms": [e.odds_of(f"MS {c}") for c in "102"], "n_nesine_selections": len(e.selections)}
         rec["offered_selections"] = [
             {"key": selection_key(s), "name": s.name if not s.negate else f"DEĞİL({s.name})",
              "market": s.market_title, "selection": s.label, "odds": s.odds}
@@ -1396,6 +1406,11 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
     lagging = lagging_selections(_history(d), out)
     record_history(d, out)
     record_predictions(d, out)
+    from quantfoot.evaluation.prospective_scores import FILE as SCORE_SHADOW_FILE, freeze_batch
+    try:
+        freeze_batch(d / SCORE_SHADOW_FILE, out, PRICED)
+    except (OSError, ValueError, TimeoutError) as exc:
+        print(f"Skor gölge kaydı yazılamadı: {exc}", file=sys.stderr)
     _, generated = global_references(max_age_hours=1e9)
     ref_age_h = None
     if generated:

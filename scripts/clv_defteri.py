@@ -3,12 +3,14 @@
 Usage:
     QUANTFOOT_AI=<klasörün> python scripts/clv_defteri.py --kaydet --tarih 2026-11-26
     QUANTFOOT_AI=<klasörün> python scripts/clv_defteri.py --kapanis-guncelle --tarih 2026-11-26
+    QUANTFOOT_AI=<klasörün> python scripts/clv_defteri.py --sonuclandir --tarih 2026-11-26
     QUANTFOOT_AI=<klasörün> python scripts/clv_defteri.py --ozet
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 from pathlib import Path
 import sys
@@ -19,9 +21,11 @@ if str(ROOT / "src") not in sys.path:
 
 from quantfoot.evaluation.clv_ledger import (
     record_daily_picks,
+    settle_ledger,
     summarize_clv_ledger,
     update_closing_lines,
 )
+from quantfoot.data.nesine import fetch_results
 from quantfoot.paths import ai_area, ai_name
 
 
@@ -30,10 +34,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tarih", default="", help="Gün klasörü (YYYY-AA-GG)")
     ap.add_argument("--kaydet", action="store_true", help="Günlük tahmin ve kuponları CLV defterine kaydet")
     ap.add_argument("--kapanis-guncelle", action="store_true", help="Günün nesine_global.json kapanış olasılıklarıyla CLV güncelle")
+    ap.add_argument("--sonuclandir", action="store_true", help="Resmi tamamlanmış sonuçları getir ve kayıtları değerlendir")
     ap.add_argument("--ozet", action="store_true", help="CLV anlamlılık, CORP ve steam özeti yazdır")
     ap.add_argument("--json", action="store_true", help="JSON çıktısı ver")
     args = ap.parse_args(argv)
 
+    if args.tarih and dt.date.fromisoformat(args.tarih).isoformat() != args.tarih:
+        ap.error("--tarih YYYY-AA-GG olmalıdır.")
     active = ai_name()
     root = ai_area()
     lpath = root / "clv_defteri.jsonl"
@@ -53,7 +60,14 @@ def main(argv: list[str] | None = None) -> int:
         payload = json.loads(ng_path.read_text(encoding="utf-8"))
         out["closing"] = update_closing_lines(lpath, payload, date_filter=args.tarih)
 
-    if args.ozet or (not args.kaydet and not args.kapanis_guncelle):
+    if args.sonuclandir:
+        if not args.tarih:
+            ap.error("--sonuclandir için --tarih YYYY-AA-GG gereklidir.")
+        day = dt.date.fromisoformat(args.tarih)
+        results = fetch_results([day.isoformat(), (day + dt.timedelta(days=1)).isoformat()], strict=True)
+        out["settlement"] = settle_ledger(lpath, results, date_filter=args.tarih)
+
+    if args.ozet or not any((args.kaydet, args.kapanis_guncelle, args.sonuclandir)):
         out["summary"] = summarize_clv_ledger(lpath)
 
     if args.json:
@@ -66,10 +80,12 @@ def main(argv: list[str] | None = None) -> int:
     if "closing" in out:
         c = out["closing"]
         print(f"[{active}] Kapanış CLV güncellendi: {c['updated_closing']} kayıt.")
+    if "settlement" in out:
+        print(f"[{active}] Resmi bitmiş sonuçla {out['settlement']['settled']} kayıt değerlendirildi.")
     if "summary" in out:
         s = out["summary"]
         clv = s["clv_report"]
-        print(f"=== {active} CLV Defteri Özeti (kayıt={s['total_entries']}, CLV={s['n_with_closing_clv']}, bitmiş={s['n_settled']}) ===")
+        print(f"=== {active} CLV Defteri Özeti (kayıt={s['total_entries']}, CLV={s['n_with_closing_clv']}, bitmiş={s['n_settled']}, kanıtsız={s['n_unverified']}) ===")
         if clv["n"] > 0:
             print(
                 f"  CLV: ort={clv['mean_clv']*100:+.2f}%, medyan={clv['median_clv']*100:+.2f}%, "
