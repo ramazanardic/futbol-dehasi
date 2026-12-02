@@ -105,7 +105,7 @@ def build_features(df: pd.DataFrame, cfg: FeatureConfig | None = None, progress:
             age = (D64 - dates[tr]).astype("timedelta64[D]").astype(float)
             w = 0.5 ** (age / cfg.half_life)
             ft = ym.fit_maher(H[tr], A[tr], FH[tr], FA[tr], w, cfg.k_goals)
-            hm = np.isfinite(HH[tr])
+            hm = np.isfinite(HH[tr]) & np.isfinite(HA[tr]) & (HH[tr] >= 0) & (HA[tr] >= 0) & (HH[tr] <= FH[tr]) & (HA[tr] <= FA[tr])
             h1 = h2 = None
             s_lig = prior.get(div, g_prior)
             if hm.sum() >= 150:
@@ -166,8 +166,8 @@ def add_market_lambdas(df: pd.DataFrame, inverter: ym.MarketInverter | None = No
 def outcomes(df: pd.DataFrame) -> dict[str, np.ndarray]:
     fh, fa = df.FTHome.to_numpy(int), df.FTAway.to_numpy(int)
     hh, ha = df.HTHome.to_numpy(float), df.HTAway.to_numpy(float)
-    ht_ok = np.isfinite(hh)
-    hhi, hai = np.nan_to_num(hh).astype(int), np.nan_to_num(ha).astype(int)
+    ht_ok = np.isfinite(hh) & np.isfinite(ha) & (hh >= 0) & (ha >= 0) & (hh <= fh) & (ha <= fa)
+    hhi, hai = np.where(ht_ok, hh, 0).astype(int), np.where(ht_ok, ha, 0).astype(int)
     r_ht = np.where(hhi > hai, 0, np.where(hhi == hai, 1, 2))
     r_ft = np.where(fh > fa, 0, np.where(fh == fa, 1, 2))
     htft = r_ht * 3 + r_ft
@@ -177,7 +177,7 @@ def outcomes(df: pd.DataFrame) -> dict[str, np.ndarray]:
     ht_cls = np.full(len(df), len(ym.HT_SCORES))
     for c, (h, a) in enumerate(ym.HT_SCORES):
         ht_cls[(hhi == h) & (hai == a)] = c
-    kg2 = ((fh - hhi) > 0) & ((fa - hai) > 0)
+    kg2 = ht_ok & ((fh - hhi) > 0) & ((fa - hai) > 0)
     ch, ca = df.HomeCorners.to_numpy(float), df.AwayCorners.to_numpy(float)
     return {"ht_ok": ht_ok, "htft": htft, "ft": ft_cls, "ht": ht_cls, "kg2": kg2.astype(int),
             "c_ok": np.isfinite(ch) & np.isfinite(ca), "ctot": ch + ca, "ch": ch, "ca": ca}
@@ -211,7 +211,8 @@ def game_state_multipliers(df: pd.DataFrame, cfg: ProbConfig, prior_goals: float
     e2h, e2a = lam * (1 - sh), mu * (1 - sa)
     hh, ha = df.HTHome.to_numpy(float), df.HTAway.to_numpy(float)
     o2h, o2a = df.FTHome.to_numpy(float) - hh, df.FTAway.to_numpy(float) - ha
-    ok = np.isfinite(hh) & np.isfinite(e2h)
+    ok = (np.isfinite(hh) & np.isfinite(ha) & np.isfinite(e2h) & np.isfinite(e2a)
+          & (hh >= 0) & (ha >= 0) & np.isfinite(o2h) & np.isfinite(o2a) & (o2h >= 0) & (o2a >= 0))
     state = np.where(hh > ha, 0, np.where(hh == ha, 1, 2))
     months = df.MatchDate.dt.to_period("M").to_numpy()
     mh, ma = np.ones((len(df), 3)), np.ones((len(df), 3))

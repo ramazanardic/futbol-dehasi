@@ -807,6 +807,20 @@ def match_in_multiple_coupons_reason(
     return None
 
 
+def banko_shape_violations(n: int, total_odds: float, *, six_leg_approved: bool = False) -> list[str]:
+    """Common banko coupon sizing/odds gate for live and CSV validation."""
+    maximum = HARD_MAX_LEGS if six_leg_approved else DEFAULT_MAX_LEGS
+    issues = []
+    if not DEFAULT_MIN_LEGS <= n <= maximum:
+        extra = " (6 bacak için açık gerekçe yok)" if n == HARD_MAX_LEGS and not six_leg_approved else ""
+        issues.append(f"{n} bacak (kural {DEFAULT_MIN_LEGS}–{maximum}){extra}")
+    if not math.isfinite(total_odds):
+        issues.append("geçersiz toplam oran")
+    elif total_odds >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
+        issues.append(f"toplam oran {total_odds:.2f} ≥ {S.BANKO_MAX_TOTAL_ODDS:g} (20+ oranlı kupon yok)")
+    return issues
+
+
 def portfolio_violations(legs: Sequence[Any], *, require_corner_distance: bool = False) -> list[str]:
     """Bir kuponun post-mortem portföy ihlalleri (sırayla, tekrarsız)."""
     issues: list[str] = []

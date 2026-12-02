@@ -28,13 +28,13 @@ yerel terminalde indirilen araştırma JSON dosyasını gösterir. Canlı araşt
 
 ## Çalışma düzeni
 
-- **Futbol işlemleri yalnız kullanıcı istediğinde başlatılır.** [Ortak komut ve kurallar](docs/ORTAK_SISTEM.md).
+- **Futbol işlemleri yalnız kullanıcı istediğinde başlatılır.** [Ortak komut ve kurallar](ORTAK_SISTEM.md).
   Gerekirse oran verisi elle yenilenir (`gh workflow run global-odds.yml`), kupon kontrolü
   `python scripts/kupon_kontrol.py kontrol` ve sonuç arşivi `python scripts/api_gecmis.py --arsiv` ile çalıştırılır.
   Kod testleri GitHub'da değişiklik gönderildiğinde veya elle başlatıldığında çalışır.
 - **Her yapay zekâ yalnız kendi klasörüne yazar:** `tahminler/<klasör>/<tarih>/` (Claude `claudetahmin`, Gemini
   `geminitahmin`, Antigravity `antigravitytahmin`, ChatGPT `chatgbttahmin`, Grok Bot `grokbottahmin`).
-  Kod bunu zorunlu `QUANTFOOT_AI=<klasör>` ile yapar (varsayılan yoktur). Başka bir yapay zekânın klasörü açılmaz, okunmaz; bağlayıcı kural: [AGENTS.md](AGENTS.md).
+  Kod bunu zorunlu `QUANTFOOT_AI=<klasör>` ile yapar (varsayılan yoktur). Başka bir yapay zekânın klasörü açılmaz, okunmaz; bağlayıcı kural: [AGENTS.md](../AGENTS.md).
 - **GitHub ortak ana depodur.** Kod değişiklikleri için PR açın ve `ci-tests` sonucunu kontrol edin.
   ChatGPT, istek üzerine hazırlanan günlük `mac_tahminleri.csv` ve `kuponlar.csv` dosyalarını
   `tahminler/chatgbttahmin/<tarih>/` yolunda da yayımlar. Depo herkese açıktır.
@@ -60,7 +60,7 @@ yerel terminalde indirilen araştırma JSON dosyasını gösterir. Canlı araşt
   derin araştırma tercihi. Simülasyon piyasadan bağımsızdır (lig modeli + form + eksikler + maçın ilk yarı gol payı);
   kupon kurucu simülasyonun "çelişki" dediği bacağı almaz. Tarayıcıyla elle okunan maç önizleme sitelerinin kullanım
   koşulları doğrulanmadığı için bunlar otomatik toplanmaz; yalnız elle, notu tahmin dosyasına yazılarak kullanılır.
-- **Kupon (24 Kasım — v5):** `scripts/kupon_kur.py` bacakları takım geçmişi (`derin_arastirma.py`), 20.000 bağımsız simülasyon (`simulasyon.py` — `çelişki` olanlar elenir) ve 19 katmanlı v5 teşhis kalkanı (`src/quantfoot/markets/market_diagnosis.py`) ile denetler. Kullanıcı kupon istediğinde **2–5 bacaklık (en çok 6)** kupon kurulur; kurallara uyan kupon yoksa dürüstçe "kupon yok" denir ([KURALLAR.md](KURALLAR.md)). Bacak olasılıkları bitmiş günlerden öğrenilen düzeltmeyle (`prob_shift` ve `market_calibration.json`) kullanılır. Sabah raporu, Windows kupon izleyicisi (`QuantFoot\KuponIzle`) ve diğer zamanlanmış futbol işleri emekliye ayrılmıştır; tüm işlemler yalnız kullanıcı istediğinde çalışır.
+- **Kupon (24 Kasım — v5):** `scripts/kupon_kur.py` bacakları takım geçmişi (`derin_arastirma.py`), 20.000 bağımsız simülasyon (`simulasyon.py` — `çelişki` olanlar elenir) ve 19 katmanlı v5 teşhis kalkanı (`src/quantfoot/markets/market_diagnosis.py`) ile denetler. Kullanıcı kupon istediğinde **2–5 bacaklık (en çok 6)** kupon kurulur; kurallara uyan kupon yoksa dürüstçe "kupon yok" denir ([KURALLAR.md](../KURALLAR.md)). Bacak olasılıkları bitmiş günlerden öğrenilen düzeltmeyle (`prob_shift` ve `market_calibration.json`) kullanılır. Sabah raporu, Windows kupon izleyicisi (`QuantFoot\KuponIzle`) ve diğer zamanlanmış futbol işleri emekliye ayrılmıştır; tüm işlemler yalnız kullanıcı istediğinde çalışır.
 
 ## Güncel Durum (24 Kasım 2026 — QuantFoot v5)
 
@@ -68,11 +68,11 @@ yerel terminalde indirilen araştırma JSON dosyasını gösterir. Canlı araşt
   - `scripts/gunluk_tahmin.py --tarih <YYYY-AA-GG>` tek komutta 5 adımı yürütür: `nesine_global.py` (Nesine bülteni + keskin referanslar) → `ai_tahmin.py` (`mac_tahminleri.csv`) → `derin_tahmin.py` + `simulasyon.py` (20.000 bağımsız simülasyon) + `ekstrem_gol_analiz.py` (`6+ Gol` & `İki Yarıda KG Var` DNA taraması) → `kupon_kur.py` (`<= 5` maçlık v5 banko kupon + 100 TL `Sistem n-1, n` tek-bacak sigortası) → `kupon_denetim.md`.
   - **19 Katmanlı v5 Post-Mortem Teşhis Kalkanı (`market_diagnosis.py` & `banko_guard.py`):** 22 Kasım 453 maçlık kök-neden denetiminden öğrenilen kalkanlar (`İY ÇŞ 12` koşulsuz yasağı, sert steam `MS 1/2` & `Alt`, Tier-3 alt lig `3.5 Alt` dengeli hücum kalkanı, `4.5 Alt` yüksek toplam kalkanı, `Ev/Dep İY 0.5 Alt` & `İY 0.5 Üst` steam kalkanı, `DEĞİL(Ev/Dep En Az Bir Yarıyı Kazanır)` tehdit kalkanı, `İY ÇŞ 1X/X2` & `İY KG Yok` ve `Hnd(-2) 2` kalkanları) hem kupon kurucuda hem de `gunluk_analiz.py`, `derin_tahmin.py` ve `bahis_aileleri.py` üzerinde aktiftir (453 maçlık geri testte `gunluk_analiz` ana tercih isabeti **%70,2**, v5 banko havuzu **20/20 = %100,0**).
 - **Modeller tek başına keskin piyasayı yenmiyor; kanıtı olan yöntem keskin–yumuşak oran farkı + bağımsız simülasyon/geçmiş doğrulamasıdır:**
-  16.423 maçlık ileri-yürüyen testte saf istatistiksel modeller marjsız keskin borsa fiyatına ek bilgi katmadı ([docs/research/experiments_2026_11.md](docs/research/experiments_2026_11.md)). Canlıda temel olasılık keskin referanstan (Pinnacle / BetInAsia / Smarkets / Matchbook) alınır; bağımsız 20.000 simülasyon ve takım geçmişi ise piyasanın şişirdiği tuzak favorileri (`çelişki`) elemek için kullanılır.
-- **20 pazar ailesi + Bet Builder** tek tutarlı dağılımdan: [docs/markets.md](docs/markets.md). Kulüp gol
+  16.423 maçlık ileri-yürüyen testte saf istatistiksel modeller marjsız keskin borsa fiyatına ek bilgi katmadı ([docs/research/experiments_2026_11.md](research/experiments_2026_11.md)). Canlıda temel olasılık keskin referanstan (Pinnacle / BetInAsia / Smarkets / Matchbook) alınır; bağımsız 20.000 simülasyon ve takım geçmişi ise piyasanın şişirdiği tuzak favorileri (`çelişki`) elemek için kullanılır.
+- **20 pazar ailesi + Bet Builder** tek tutarlı dağılımdan: [docs/markets.md](markets.md). Kulüp gol
   rejimi piyasaya sabitlenmiş türev pazarlarda yeniden kalibre edildi (ν = 1.0, ρ = −0.03).
-- **Nesine analizi ve kuponu:** `scripts/nesine_global.py --date <gün>` ([docs/nesine.md](docs/nesine.md)) ve `scripts/kupon_kur.py --hedef 2.5 --tarih <gün> --mod banko` (maksimum en garanti 5 maç, her bacak `≥ 1,20`).
-- Yol haritası: [docs/research/roadmap_2026_11.md](docs/research/roadmap_2026_11.md).
+- **Nesine analizi ve kuponu:** `scripts/nesine_global.py --date <gün>` ([docs/nesine.md](nesine.md)) ve `scripts/kupon_kur.py --hedef 2.5 --tarih <gün> --mod banko` (maksimum en garanti 5 maç, her bacak `≥ 1,20`).
+- Yol haritası: [docs/research/roadmap_2026_11.md](research/roadmap_2026_11.md).
 
 ---
 
@@ -209,5 +209,5 @@ Günlük akış (tarihe bağlı eski betiklerin yerine tek betik; çıktılar `t
 .\.venv\Scripts\python.exe scripts\ledger_report.py --date 2026_11_18   # gerçekten oynanan bahislerin defteri
 ```
 
-Pazar modelleri, veri kalibrasyonu ve kaynaklar: [docs/markets.md](docs/markets.md) ·
-bileşen bazlı literatür taraması: [docs/research/literature_review_2026_11.md](docs/research/literature_review_2026_11.md)
+Pazar modelleri, veri kalibrasyonu ve kaynaklar: [docs/markets.md](markets.md) ·
+bileşen bazlı literatür taraması: [docs/research/literature_review_2026_11.md](research/literature_review_2026_11.md)

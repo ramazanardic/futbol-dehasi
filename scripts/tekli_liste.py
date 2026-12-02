@@ -12,6 +12,7 @@ Her satırda P, oran, neden (aynı maçta en iyi 3 alternatif), form ve kadro/mo
 from __future__ import annotations
 
 import csv
+import math
 import datetime as dt
 import re
 from pathlib import Path
@@ -135,10 +136,14 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
     import nesine_kupon as NK
     from nesine_global import analyze_day
     from quantfoot.data import arastirma_notu as AN
+    if not math.isfinite(min_odds) or min_odds < NK.MIN_LEG_ODDS:
+        raise ValueError("En düşük oran sonlu ve en az 1,20 olmalıdır.")
+    max_age = NK.MAX_PRICE_AGE_H if max_price_age_h is None else float(max_price_age_h)
+    if not 0 < max_age <= NK.MAX_PRICE_AGE_OVERRIDE_CAP_H:
+        raise ValueError("Referans fiyat yaşı sınır dışı.")
     matches, _, _ = analyze_day(dt.date.fromisoformat(date), verbose=False)
     notes = AN.load_day(date, root=NK.AI_AREA / "arastirma")
     now = dt.datetime.now(NK.TSI)
-    max_age = NK.MAX_PRICE_AGE_H if max_price_age_h is None else float(max_price_age_h)
     if max_age > NK.MAX_PRICE_AGE_H + 1e-9:
         print(NK.stale_override_warning(max_age))
     print(NK.reference_age_line(matches, now, max_age))

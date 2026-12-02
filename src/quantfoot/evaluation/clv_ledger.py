@@ -68,7 +68,10 @@ def _fingerprint(value: Any) -> str:
 
 
 def _evidence_hash(row: Mapping[str, Any]) -> str:
-    return _fingerprint({k: row.get(k) for k in _EVIDENCE_FIELDS})
+    fields = {k: row.get(k) for k in _EVIDENCE_FIELDS}
+    if "quote_provenance_v" in row:
+        fields["quote_provenance_v"] = row["quote_provenance_v"]
+    return _fingerprint(fields)
 
 
 def _verified(row: Mapping[str, Any]) -> bool:
@@ -144,6 +147,25 @@ def save_ledger(ledger_path: Path, records: Mapping[str, Mapping[str, Any]]) -> 
             temp.unlink(missing_ok=True)
 
 
+def direct_quote_identity(match: Mapping[str, Any], selection: Mapping[str, Any]) -> tuple[str | None, dt.datetime | None]:
+    """Resolve the source and effective stamp of a direct price, never a consensus."""
+    source = selection.get("clv_ref_source")
+    if selection.get("direct") is not True or not isinstance(source, str) or not source:
+        return None, None
+    if any(k in selection for k in ("reference_members", "ref_fetched_utc")) or "reference_members" in match:
+        members = selection.get("reference_members")
+        quote_at = _utc(selection.get("ref_fetched_utc"))
+        if (isinstance(members, list) and len(members) == 1 and isinstance(members[0], Mapping)
+                and members[0].get("source") == source and quote_at and _utc(members[0].get("at")) == quote_at):
+            return source, quote_at
+        return None, None
+    # Older single-source data can only be reused when the known mixed-book
+    # parser was not involved and no composite evidence was advertised.
+    if source == match.get("reference") and "theoddsapi" not in source.lower() and " + " not in source:
+        return source, _utc(match.get("ref_fetched_utc"))
+    return None, None
+
+
 def _index_ng_selections(payload: Mapping[str, Any]) -> dict[tuple[int, str], dict[str, Any]]:
     out: dict[tuple[int, str], dict[str, Any]] = {}
     ambiguous: set[tuple[int, str]] = set()
@@ -161,13 +183,13 @@ def _index_ng_selections(payload: Mapping[str, Any]) -> dict[tuple[int, str], di
             if key in out:
                 ambiguous.add(key)
                 continue
+            source, quote_at = direct_quote_identity(m, sel)
             out[key] = {
                 "fair_prob": _flt(sel.get("fair_prob")),
                 "odds": _flt(sel.get("odds")),
                 "market_key": sel.get("key"),
-                "ref_source": sel.get("clv_ref_source") if sel.get("direct") is True
-                and sel.get("clv_ref_source") == m.get("reference") else None,
-                "quote_at": _utc(m.get("ref_fetched_utc")),
+                "ref_source": source,
+                "quote_at": quote_at,
                 "nesine_at": _utc(m.get("nesine_captured_utc")),
                 "kickoff": _utc(m.get("kickoff_iso")),
                 "match": match,
@@ -229,7 +251,7 @@ def _record_picks(lpath: Path, day_dir: Path, date_str: str, now: dt.datetime | 
                 valid_ref = _reference_quote(info, snapshot_at, kickoff)
                 p_open = info["fair_prob"] if valid_ref else None
                 rec = {
-                    "id": key, "evidence_v": 1, "date": date_str, "code": code, "match": match,
+                    "id": key, "evidence_v": 1, "quote_provenance_v": 2, "date": date_str, "code": code, "match": match,
                     "source_file": fname, "selection": cname, "family": market_family(cname),
                     "market_key": market_key, "odds_taken": odds, "p_model": p_model,
                     "p_open_sharp": p_open, "ev_open": round(p_open * odds - 1, 5) if p_open is not None else None,
@@ -264,7 +286,8 @@ def update_closing_lines(
     updated = 0
     if snapshot_at is not None and now is not None and snapshot_at <= now:
         for rec in records.values():
-            if not _verified(rec) or rec.get("p_open_sharp") is None or (date_filter and rec.get("date") != date_filter):
+            if (not _verified(rec) or rec.get("quote_provenance_v") != 2 or rec.get("p_open_sharp") is None
+                    or (date_filter and rec.get("date") != date_filter)):
                 continue
             info = close_idx.get((int(rec["code"]), str(rec["selection"])), {})
             kickoff = _utc(rec.get("kickoff_utc"))
@@ -336,7 +359,7 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
         key = (r["code"], r["kickoff_utc"], r["market_key"], r["selection"])
         unique.setdefault(key, r)
     records = list(unique.values())
-    closing = [r for r in records if r.get("clv") is not None]
+    closing = [r for r in records if r.get("clv") is not None and r.get("quote_provenance_v") == 2]
     clv_rep = clv_significance(
         [float(r["clv"]) for r in closing],
         groups=[(r["code"], r["kickoff_utc"]) for r in closing],
@@ -358,7 +381,7 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
     by_family: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in records:
         by_family[str(r.get("family") or "Diğer")].append(r)
-        dp = r.get("steam_delta_p")
+        dp = r.get("steam_delta_p") if r.get("quote_provenance_v") == 2 else None
         if dp is not None:
             if float(dp) >= 0.02:
                 by_steam["steam_aligned (>=+2pp)"].append(r)
@@ -368,7 +391,7 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
                 by_steam["steam_neutral (-2pp..+2pp)"].append(r)
 
     def _bucket_stats(items: list[dict[str, Any]]) -> dict[str, Any]:
-        c_vals = [float(x["clv"]) for x in items if x.get("clv") is not None]
+        c_vals = [float(x["clv"]) for x in items if x.get("clv") is not None and x.get("quote_provenance_v") == 2]
         s_items = [x for x in items if x.get("won") is not None]
         return {
             "n": len(items),
@@ -385,6 +408,7 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
         "n_unverified": len(all_records) - len(verified),
         "n_duplicate_verified": len(verified) - len(records),
         "n_with_closing_clv": len(closing),
+        "n_legacy_clv_excluded": sum(r.get("clv") is not None and r.get("quote_provenance_v") != 2 for r in records),
         "n_settled": len(settled),
         "hit_rate": hit_rate,
         "flat_roi": flat_roi,

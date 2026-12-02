@@ -169,6 +169,7 @@ def main() -> None:
                     help="Kupon modu (nesine_kupon.py --mod): banko varsayılan; risk yalnız kullanıcı açıkça isterse")
     ap.add_argument("--kanitsiz", action="store_true", help="Takım geçmişiyle test edilemeyen bacaklara da izin ver")
     ap.add_argument("--bacak", type=int, default=None, help="Tam bacak sayısı (ör. 5); nesine_kupon --bacak")
+    ap.add_argument("--alti-bacak-gerekce", default="", help="Açık kullanıcı gerekçesi (banko --bacak 6 için)")
     ap.add_argument("--en-fazla-bacak", type=int, default=None, help="En fazla N bacak")
     ap.add_argument("--max-fiyat-yasi", type=float, default=None, metavar="SAAT",
                     help="Keskin referans fiyatının en büyük yaşı (varsayılan 3 saat; yalnız kullanıcı açıkça isterse "
@@ -206,6 +207,8 @@ def main() -> None:
         options = [*args.ekstra, "--hedef", f"{args.hedef:g}", "--tarih", args.tarih, "--adet", "1", "--kupasiz", "--no-pull", "--mod", args.mod]
         if args.bacak is not None:
             options += ["--bacak", str(args.bacak)]
+        if args.alti_bacak_gerekce:
+            options += ["--alti-bacak-gerekce", args.alti_bacak_gerekce]
         if args.en_fazla_bacak is not None:
             options += ["--en-fazla-bacak", str(args.en_fazla_bacak)]
         if args.max_fiyat_yasi is not None:

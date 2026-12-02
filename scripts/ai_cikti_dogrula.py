@@ -47,6 +47,7 @@ from quantfoot.coupons.coupon_rules import (
     is_draw_leg,
     match_in_multiple_coupons_reason,
     portfolio_violations,
+    banko_shape_violations,
     weak_ref_banko_reason,
 )
 
@@ -166,7 +167,8 @@ def check_result_cells(rows: list[Mapping[str, str]], label: str) -> list[str]:
     return [f"{label}: kendi sonucunu yazma yasak — {hits} hücrede KAZANDI/KAYBETTİ benzeri sonuç var"] if hits else []
 
 
-def audit_coupon_rows(rows: list[Mapping[str, str]]) -> list[dict]:
+def audit_coupon_rows(rows: list[Mapping[str, str]], *, six_leg_stems: set[str] | None = None,
+                      metadata_by_stem: dict[str, dict] | None = None) -> list[dict]:
     coupons: dict[str, list[Mapping[str, str]]] = {}
     for r in rows:
         cid = f"{r.get('kupon') or r.get('kupon_id') or ''}#{r.get('kupon_no') or ''}"
@@ -175,8 +177,6 @@ def audit_coupon_rows(rows: list[Mapping[str, str]]) -> list[dict]:
     for cid, legs in coupons.items():
         issues: list[str] = []
         n = len(legs)
-        if not DEFAULT_MIN_LEGS <= n <= HARD_MAX_LEGS:
-            issues.append(f"{n} bacak (kural {DEFAULT_MIN_LEGS}–5, en çok {HARD_MAX_LEGS})")
         matches = [str(x.get("nesine_kodu") or x.get("mac_no") or x.get("mac") or "") for x in legs]
         if len(set(matches)) < len(matches):
             issues.append("aynı maçtan birden çok bacak")
@@ -190,8 +190,11 @@ def audit_coupon_rows(rows: list[Mapping[str, str]]) -> list[dict]:
                 issues.append(f"{leg.get('mac', '?')} — {name}: {x}")
             total *= odds or 1.0
             p_total *= p if p is not None else 0.0
-        if total >= MAX_TOTAL_ODDS - 1e-9:
-            issues.append(f"toplam oran {total:.2f} ≥ {MAX_TOTAL_ODDS:g} (20+ oranlı kupon yok)")
+        stem = legs[0].get("kupon") or legs[0].get("kupon_id") or ""
+        issues.extend(banko_shape_violations(n, total, six_leg_approved=stem in (six_leg_stems or set())))
+        from kupon_dosyalari import recorded_floor_violations
+        issues.extend(recorded_floor_violations((metadata_by_stem or {}).get(stem, {}), total,
+                                               [_odds(r.get("nesine_oran") or r.get("oran")) or 0.0 for r in legs]))
         port_legs = []
         for leg in legs:
             port_legs.append({
@@ -240,7 +243,10 @@ def validate_dir(day: Path) -> dict:
     if kp.exists():
         f, rows = _read(kp)
         errors += check_schema(f, COUPON_COLS, "kuponlar.csv") + check_result_cells(rows, "kuponlar.csv")
-        coupons = audit_coupon_rows(rows)
+        from kupon_dosyalari import coupon_metadata, six_leg_exception
+        stems = {r.get("kupon", "") for r in rows}
+        coupons = audit_coupon_rows(rows, six_leg_stems={stem for stem in stems if six_leg_exception(day, stem)},
+                                     metadata_by_stem={stem: coupon_metadata(day, stem) for stem in stems})
     ok = not errors and all(not c["ihlaller"] for c in coupons)
     return {"klasor": str(day), "ok": ok, "hatalar": errors, "kuponlar": coupons, "eksik": False}
 

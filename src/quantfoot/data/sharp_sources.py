@@ -18,6 +18,7 @@ from typing import Any, Iterable
 import requests
 
 from quantfoot.markets.devig import devig
+from quantfoot.settings import MAX_PRICE_AGE_H
 
 THE_ODDS_API_BASE = "https://api.the-odds-api.com/v4"
 
@@ -69,6 +70,30 @@ def _clean_2way_odds(o1: float | None, o2: float | None, max_vig: float = 0.14) 
     return [round(float(o1), 4), round(float(o2), 4)]
 
 
+def quote_time(raw: Any) -> dt.datetime | None:
+    """Strict aware quote timestamp; never assume UTC for an unstamped local time."""
+    if not isinstance(raw, str):
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed.astimezone(dt.timezone.utc) if parsed.utcoffset() is not None else None
+
+
+def _book_quote_time(receipt: str, book_update: Any, market_update: Any = None) -> str | None:
+    received = quote_time(receipt)
+    update = quote_time(market_update if market_update is not None else book_update)
+    # A market's own revision is preferred to the entire bookmaker's revision.
+    # Both timestamps must be legitimate at the instant this response was observed.
+    if received is None or update is None or update > received:
+        return None
+    if received - update > dt.timedelta(hours=MAX_PRICE_AGE_H):
+        return None
+    return update.isoformat()
+
+
+
 def parse_the_odds_api_events(
     events: Iterable[dict[str, Any]],
     *,
@@ -95,19 +120,22 @@ def parse_the_odds_api_events(
         except ValueError:
             continue
 
-        x12_cands: list[tuple[int, float, str, list[float], str]] = []
-        ou_by_line: dict[float, list[tuple[int, float, list[float]]]] = {}
-        ah_cands: list[tuple[int, float, float, list[float]]] = []
+        x12_cands = []
+        ou_by_line: dict[float, list[tuple]] = {}
+        ah_cands = []
 
         for bk in ev.get("bookmakers") or []:
             meta = _book_meta(str(bk.get("key") or ""))
             if meta is None:
                 continue
             src_lbl, rk = meta
-            last_upd = str(bk.get("last_update") or ts)
+            last_upd = bk.get("last_update")
             for mkt in bk.get("markets") or []:
                 mkey = str(mkt.get("key") or "").lower()
                 outcomes = mkt.get("outcomes") or []
+                raw_updated = mkt.get("last_update", last_upd)
+                at = _book_quote_time(ts, raw_updated)
+                member = {"source": src_lbl, "at": at}
                 if mkey == "h2h":
                     mp = {str(o.get("name")): o.get("price") for o in outcomes}
                     try:
@@ -117,7 +145,7 @@ def parse_the_odds_api_events(
                     if min(o1x2) > 1.01:
                         vig = sum(1.0 / x for x in o1x2) - 1.0
                         if -0.02 <= vig <= 0.14:
-                            x12_cands.append((rk, vig, src_lbl, o1x2, last_upd))
+                            x12_cands.append((rk, vig, src_lbl, o1x2, raw_updated, member))
                 elif mkey == "totals":
                     by_pt: dict[float, dict[str, float]] = {}
                     for o in outcomes:
@@ -134,7 +162,7 @@ def parse_the_odds_api_events(
                         pair = _clean_2way_odds(sides.get("over"), sides.get("under"))
                         if pair and abs(pt % 1.0 - 0.5) < 1e-6:
                             vig = (1.0 / pair[0]) + (1.0 / pair[1]) - 1.0
-                            ou_by_line.setdefault(pt, []).append((rk, vig, pair))
+                            ou_by_line.setdefault(pt, []).append((rk, vig, pair, member))
                 elif mkey == "spreads":
                     home_pts: dict[float, float] = {}
                     away_pts: dict[float, float] = {}
@@ -159,34 +187,42 @@ def parse_the_odds_api_events(
                             vig = (1.0 / pair[0]) + (1.0 / pair[1]) - 1.0
                             # Prefer balanced lines closest to even money (|oh - oa| small).
                             bal = abs(pair[0] - pair[1])
-                            ah_cands.append((rk, bal, h_line, pair))
+                            ah_cands.append((rk, bal, h_line, pair, member))
 
         if not x12_cands:
             continue
-        x12_cands.sort(key=lambda x: (x[0], x[1]))
-        _, _, src_lbl, x12, last_upd = x12_cands[0]
+        x12_cands.sort(key=lambda x: (x[5]["at"] is None, x[0], x[1]))
+        _, _, src_lbl, x12, last_upd, x12_member = x12_cands[0]
 
         ou_main = None
+        ou_members = []
+        market_members = {}
         direct_markets: dict[str, dict[str, float]] = {}
         for pt in sorted(ou_by_line):
-            cands = sorted(ou_by_line[pt], key=lambda x: (x[0], x[1]))
-            pair = cands[0][2]
+            cands = sorted(ou_by_line[pt], key=lambda x: (x[3]["at"] is None, x[0], x[1]))
+            _, _, pair, member = cands[0]
             if abs(pt - 2.5) < 1e-6:
                 ou_main = [2.5, pair]
+                ou_members = [member]
             probs = devig(pair, method="power").probabilities
-            direct_markets[f"Over/Under {pt:.1f}"] = {
+            market_name = f"Over/Under {pt:.1f}"
+            market_members[market_name] = [member]
+            direct_markets[market_name] = {
                 "OVER|Over": round(float(probs[0]), 5),
                 "UNDER|Under": round(float(probs[1]), 5),
             }
         if ou_main is None and ou_by_line:
             best_pt = min(ou_by_line, key=lambda x: abs(x - 2.5))
-            cands = sorted(ou_by_line[best_pt], key=lambda x: (x[0], x[1]))
+            cands = sorted(ou_by_line[best_pt], key=lambda x: (x[3]["at"] is None, x[0], x[1]))
             ou_main = [best_pt, cands[0][2]]
+            ou_members = [cands[0][3]]
 
         ah_main = None
+        ah_members = []
         if ah_cands:
-            ah_cands.sort(key=lambda x: (x[0], x[1]))
+            ah_cands.sort(key=lambda x: (x[4]["at"] is None, x[0], x[1]))
             ah_main = [ah_cands[0][2], ah_cands[0][3]]
+            ah_members = [ah_cands[0][4]]
 
         refs.append(
             {
@@ -202,6 +238,10 @@ def parse_the_odds_api_events(
                 "markets": direct_markets,
                 "fetched_utc": ts,
                 "book_updated_utc": last_upd,
+                "quote_members": [x12_member],
+                "ou_quote_members": ou_members,
+                "ah_quote_members": ah_members,
+                "market_quote_members": market_members,
             }
         )
     return refs

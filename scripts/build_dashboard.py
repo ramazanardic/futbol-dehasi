@@ -1,4 +1,4 @@
-"""Build the live static GitHub Pages dashboard payload (`docs/data/dashboard.json`).
+"""Build the historical GitHub Pages dashboard payload (`docs/data/dashboard.json`).
 
     python scripts/build_dashboard.py
 
@@ -12,15 +12,19 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 from pathlib import Path
 import sys
+import tempfile
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from gunluk_analiz import best_pick  # noqa: E402
-from nesine_global import DAILY, PREDICTIONS_FILE, TSI, classify_price_tier  # noqa: E402
-from quantfoot.paths import QuantfootAIError, ai_area
+from nesine_global import PREDICTIONS_FILE, TSI, classify_price_tier  # noqa: E402
+from quantfoot.data.nesine import FINISHED, betting_day, fetch_results
+
+DAILY = ROOT / "reports" / "daily"  # public staging only; never assume an AI workspace is publishable
 from quantfoot.data.absences import format_tm_absence_brief  # noqa: E402
 
 
@@ -52,18 +56,58 @@ def _compact_team_research(r: dict[str, Any] | None, side: str) -> dict[str, Any
     return out
 
 
+def _official_final(record: object) -> bool:
+    if not isinstance(record, dict) or record.get("completed") is not True:
+        return False
+    status = record.get("status")
+    if not isinstance(status, str) or status not in FINISHED:
+        return False
+    ht, ft = record.get("ht"), record.get("ft90")
+    return (isinstance(ht, (list, tuple)) and isinstance(ft, (list, tuple))
+            and len(ht) == len(ft) == 2
+            and all(type(n) is int and n >= 0 for n in (*ht, *ft))
+            and all(h <= f for h, f in zip(ht, ft)))
+
+
+def _code(raw: object) -> int | None:
+    if isinstance(raw, str) and re.fullmatch(r"[0-9]{1,19}", raw):
+        raw = int(raw)
+    return raw if type(raw) is int and raw > 0 else None
+
+
+def _public_input(path: Path) -> bool:
+    return not path.resolve().is_relative_to((ROOT / "tahminler").resolve())
+
+
 def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
     ng_path = day_dir / "nesine_global.json"
-    if not ng_path.exists():
+    if not ng_path.exists() or not _public_input(day_dir) or not _public_input(ng_path):
         return None
     try:
         data = json.loads(ng_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return None
 
+    if not isinstance(data, dict) or not isinstance(data.get("matches"), list):
+        return None
+    if any(not isinstance(m, dict) for m in data["matches"]):
+        return None
+    real = [m for m in data["matches"] if (m.get("price_tier") or classify_price_tier(m.get("status", ""), m.get("reference"))) != "ozel_bahis"]
+    codes = {_code(match.get("code")) for match in real}
+    if not codes or None in codes:
+        return None
+    try:
+        date = dt.date.fromisoformat(day_dir.name)
+        official = fetch_results([date.isoformat(), (date + dt.timedelta(days=1)).isoformat()], timeout=5, strict=True)
+    except (ValueError, RuntimeError) as exc:
+        print(f"{day_dir.name}: Resmî sonuç doğrulanamadı; arşivlenmedi ({exc}).", file=sys.stderr)
+        return None
+    if not isinstance(official, dict) or not all(_official_final(official.get(code)) for code in codes):
+        return None
+
     store_path = day_dir / PREDICTIONS_FILE
     store = {}
-    if store_path.exists():
+    if store_path.exists() and _public_input(store_path):
         try:
             store = json.loads(store_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
@@ -161,28 +205,24 @@ def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
         )
 
     coupons_out: list[dict[str, Any]] = []
-    coupon_files = list(day_dir.glob("kupon_*.json"))
-    # Optional extra look in this AI's own folder when day_dir is a legacy/shared path.
-    # Never opens another AI's folder. If QUANTFOOT_AI is unset, only day_dir is used.
-    try:
-        own_dir = ai_area() / day_dir.name
-    except QuantfootAIError:
-        own_dir = day_dir
-    if Path(own_dir).resolve() != day_dir.resolve():
-        coupon_files += list(Path(own_dir).glob("kupon_*x_*.json"))
+    coupon_files = [p for p in day_dir.glob("kupon_*.json") if _public_input(p)]
     for kf in sorted(coupon_files, key=lambda f: f.name, reverse=True)[:8]:
         try:
             kd = json.loads(kf.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        coupons_out.append(
-            {
-                "file": kf.name,
-                "target": kd.get("target"),
-                "created": kd.get("created"),
-                "coupons": kd.get("coupons") or [],
-            }
-        )
+        if not isinstance(kd, dict) or not isinstance(kd.get("coupons"), list):
+            continue
+        coupons = []
+        for coupon in kd["coupons"]:
+            legs = coupon.get("legs") if isinstance(coupon, dict) else None
+            if not isinstance(legs, list) or not legs:
+                continue
+            if all(isinstance(leg, dict) and _code(leg.get("code")) in codes for leg in legs):
+                coupons.append(coupon)
+        if coupons:
+            coupons_out.append({"file": kf.name, "target": kd.get("target"),
+                                "created": kd.get("created"), "coupons": coupons})
 
     real_total = len(matches_out)
     global_total = tiers["keskin"] + tiers["global_buro"]
@@ -211,8 +251,7 @@ def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
 
 def current_betting_day(now: dt.datetime | None = None) -> str:
     """The Nesine betting day runs 07:00-07:00 TSİ; before 07:00 the current slate is still yesterday's."""
-    now = now or dt.datetime.now(TSI)
-    return (now.date() if now.hour >= 7 else now.date() - dt.timedelta(days=1)).isoformat()
+    return betting_day(now)
 
 def build_dashboard_data(
     *,
@@ -223,12 +262,16 @@ def build_dashboard_data(
     open_from: str | None = None,
 ) -> Path:
     """Export per-day compact JSON files + main ``docs/data/dashboard.json`` index for GitHub Pages."""
+    if not all(_public_input(p) for p in (daily_dir, calibration_path, out_dir)):
+        raise ValueError("Özel AI çalışma alanı ortak arşive aktarılamaz.")
     out_dir.mkdir(parents=True, exist_ok=True)
     # Only settled betting days are published (user, 20 Nov): today's and future predictions must not be visible on
     # GitHub, where other AIs look; a day appears here once the next morning's settlement has run.
-    open_from = open_from or current_betting_day()
+    active_date = current_betting_day()
+    open_from = min(dt.date.fromisoformat(open_from).isoformat(), active_date) if open_from is not None else active_date
     day_dirs = sorted(
-        [p for p in daily_dir.iterdir() if p.is_dir() and (p / "nesine_global.json").exists() and p.name < open_from],
+        [p for p in daily_dir.iterdir() if p.is_dir() and _public_input(p) and (p / "nesine_global.json").exists()
+         and len(p.name) == 10 and p.name < open_from],
         reverse=True,
     ) if daily_dir.exists() else []
 
@@ -239,14 +282,23 @@ def build_dashboard_data(
         day_payload = build_day_payload(d)
         if not day_payload:
             continue
-        (out_dir / f"{d.name}.json").write_text(
-            json.dumps(day_payload, ensure_ascii=False, separators=(",", ":")),
-            encoding="utf-8",
-        )
+        _write_json(out_dir / f"{d.name}.json", day_payload)
         available_dates.append({"date": d.name, "summary": day_payload["summary"]})
         if latest_payload is None:
             latest_payload = day_payload
 
+    # Only remove files belonging to this date-indexed output format; keep unrelated files.
+    current = {row["date"] + ".json" for row in available_dates}
+    for f in out_dir.glob("????-??-??.json"):
+        if f.name in current or f.is_symlink() or not f.is_file():
+            continue
+        try:
+            previous = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        if (isinstance(previous, dict) and previous.get("date") == f.stem
+                and {"matches", "summary", "coupons"} <= previous.keys()):
+            f.unlink()
 
     calibration = {}
     if calibration_path.exists():
@@ -264,8 +316,20 @@ def build_dashboard_data(
         "calibration": calibration,
     }
     target = out_dir / "dashboard.json"
-    target.write_text(json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    _write_json(target, dashboard)
     return target
+
+
+def _write_json(path: Path, payload: dict[str, Any]) -> None:
+    temp: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8", delete=False) as stream:
+            temp = Path(stream.name)
+            json.dump(payload, stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        temp.replace(path)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
 
 
 def main() -> None:

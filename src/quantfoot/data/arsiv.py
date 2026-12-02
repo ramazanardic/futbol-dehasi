@@ -280,7 +280,7 @@ def dedupe(rows: Iterable[dict], rank: dict[str, int], seen_extra: set | None = 
     seen: dict[tuple, bool] = {}
     out, dup, ext = [], 0, 0
     for r in rows:
-        h, a = team_key(r["ev"])[:8], team_key(r["dep"])[:8]
+        h, a = team_key(r["ev"]), team_key(r["dep"])
         sc = (r["hg"], r["ag"]) if r["hg"] is not None else (r["ham_skor"] or "")[:5]
         if r["tarih"]:
             d = dt.date.fromisoformat(r["tarih"])

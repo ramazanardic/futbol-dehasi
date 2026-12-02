@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import difflib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -47,15 +48,39 @@ from quantfoot.strategy.value import bayesian_log_odds_blend, evaluate_1x2_value
 
 
 def _resolve_team_name(name: str, known_teams: list[str]) -> str:
-    if name in known_teams:
-        return name
-    lower_map = {t.lower(): t for t in known_teams}
-    if name.lower() in lower_map:
-        return lower_map[name.lower()]
-    matches = difflib.get_close_matches(name, known_teams, n=3, cutoff=0.5)
-    if matches:
-        return matches[0]
+    key = " ".join(name.casefold().split())
+    if not key:
+        raise ValueError("Team name must not be empty.")
+    normalized: dict[str, list[str]] = {}
+    for team in known_teams:
+        normalized.setdefault(" ".join(team.casefold().split()), []).append(team)
+    exact = normalized.get(key)
+    if exact and len(set(exact)) == 1:
+        return exact[0]
+    prefix = [team for candidate, teams in normalized.items() if candidate.startswith(key + " ") for team in teams]
+    if len(set(prefix)) > 1 or exact:
+        choices = ", ".join(sorted(set(exact or prefix)))
+        raise ValueError(f"Ambiguous team '{name}'. Use a full team name: {choices}")
+    if prefix:
+        return prefix[0]
+    ranked = sorted((difflib.SequenceMatcher(None, key, candidate).ratio(), team)
+                    for candidate, names in normalized.items() for team in set(names))
+    if ranked and ranked[-1][0] >= .75:
+        if len(ranked) == 1 or ranked[-1][0] - ranked[-2][0] >= .10:
+            return ranked[-1][1]
+        choices = ", ".join(team for _, team in reversed(ranked[-3:]))
+        raise ValueError(f"Ambiguous team '{name}'. Use a full team name: {choices}")
     raise ValueError(f"Unknown team '{name}'. Sample teams in league: {sorted(known_teams)[:12]}")
+
+
+def _expected_goals(value: str | float) -> float:
+    try:
+        value = float(value)
+    except (TypeError, ValueError) as exc:
+        raise argparse.ArgumentTypeError("Expected goals must be a finite, non-negative number.") from exc
+    if not math.isfinite(value) or value < 0:
+        raise argparse.ArgumentTypeError("Expected goals must be a finite, non-negative number.")
+    return value
 
 
 def _cmd_backtest(args: argparse.Namespace) -> None:
@@ -649,7 +674,7 @@ def _cmd_markets(args: argparse.Namespace) -> None:
 
     players = [_parse_player(p) for p in (args.player or [])]
     book = build_market_book(
-        args.mu_home, args.mu_away, league=args.league, division=args.division,
+        _expected_goals(args.mu_home), _expected_goals(args.mu_away), league=args.league, division=args.division,
         corners=tuple(args.corners) if args.corners else None,
         yellows=tuple(args.yellows) if args.yellows else None,
         players=players or None,
@@ -956,8 +981,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_sl.set_defaults(func=_cmd_slate)
 
     p_mk = sub.add_parser("markets", help="Price all 20 market families (and an optional Bet Builder) for one match")
-    p_mk.add_argument("--mu-home", type=float, required=True, help="Expected home goals")
-    p_mk.add_argument("--mu-away", type=float, required=True, help="Expected away goals")
+    p_mk.add_argument("--mu-home", type=_expected_goals, required=True, help="Expected home goals")
+    p_mk.add_argument("--mu-away", type=_expected_goals, required=True, help="Expected away goals")
     p_mk.add_argument("--league", default=None, help="Competition slug for goal regimes (e.g. eng.1, uefa.nations)")
     p_mk.add_argument("--division", default=None, help="Division code for corner/card baselines (e.g. E0, T1)")
     p_mk.add_argument("--corners", nargs=2, type=float, default=None, metavar=("HOME", "AWAY"), help="Expected corners")

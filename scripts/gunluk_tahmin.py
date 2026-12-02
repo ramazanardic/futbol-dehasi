@@ -37,7 +37,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantfoot.coupons.coupon_rules import HARD_MAX_LEGS, DEFAULT_MIN_LEGS, canonical_name, leg_decision  # noqa: E402
+from quantfoot.coupons.coupon_rules import HARD_MAX_LEGS, DEFAULT_MIN_LEGS, banko_shape_violations, canonical_name, leg_decision, portfolio_violations  # noqa: E402
 from quantfoot.coupons.system_builder import PortfolioExposureGuard, SystemLeg  # noqa: E402
 from quantfoot.data.nesine import betting_day
 from quantfoot.paths import VALID_AIS, QuantfootAIError, ai_name  # noqa: E402
@@ -129,7 +129,8 @@ def _match_diag_context(m: dict, name: str) -> dict:
 
 def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = None,
                   *, live_legs: dict | None = None, live_odds: dict | None = None,
-                  now: dt.datetime | None = None) -> dict:
+                  now: dt.datetime | None = None, six_leg_stems: set[str] | None = None,
+                  require_ref_age: bool = False, metadata_by_stem: dict[str, dict] | None = None) -> dict:
     """Ortak kupon kurallarını kuponlar.csv satırlarına uygula (docs/ORTAK_SISTEM.md §3).
 
     Kurallar: her bacak coupon_rules.leg_decision'dan geçer (düzeltilmiş P ≥ %70, oran ≥ 1,20 ve ≤ 1,80, izinli
@@ -146,8 +147,6 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
     for cid, legs in coupons.items():
         issues: list[str] = []
         n = len(legs)
-        if not DEFAULT_MIN_LEGS <= n <= HARD_MAX_LEGS:
-            issues.append(f"{n} bacak (kural: {DEFAULT_MIN_LEGS}–{HARD_MAX_LEGS})")
         codes = [str(leg.get("nesine_kodu") or leg.get("mac")) for leg in legs]
         if len(set(codes)) < len(codes):
             issues.append("aynı maçtan birden çok bacak")
@@ -157,10 +156,9 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
             name = (leg.get("secim_adi") or leg.get("secim") or "").strip()
             before_rules = leg.get("kural_oncesi_olasilik") or leg.get("olasilik")
             payload: dict = {"name": name, "odds": _f(leg.get("nesine_oran")), "p": _f(before_rules)}
-            if analysis_by_code:
-                m = analysis_by_code.get(str(leg.get("nesine_kodu") or ""))
-                if m is not None:
-                    payload.update(_match_diag_context(m, name))
+            m = (analysis_by_code or {}).get(str(leg.get("nesine_kodu") or ""))
+            if m is not None:
+                payload.update(_match_diag_context(m, name))
             checked_odds = _f(leg.get("nesine_oran"))
             if live_legs is not None:
                 saved = live_legs.get((leg["kupon"], str(leg["kupon_no"]), str(leg["nesine_kodu"]), name))
@@ -180,6 +178,12 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                             issues.append(f"{leg.get('mac')} — seçim bültende açık değil")
                         elif checked_odds is None or abs(current - checked_odds) > 1e-9:
                             issues.append(f"{leg.get('mac')} — Nesine oranı değişti ({current:.2f})")
+                    if require_ref_age:
+                        from nesine_kupon import MAX_PRICE_AGE_H, price_age_hours
+                        evidence = saved if "ref_fetched_utc" in saved or "reference_members" in saved else (m or {})
+                        age = price_age_hours(evidence, now, saved)
+                        if age is None or not 0 <= age <= MAX_PRICE_AGE_H:
+                            issues.append(f"{leg.get('mac')} — taze referans fiyatı doğrulanamadı")
                     # Reuse the same diagnosis inputs the builder used.
                     payload = {**saved, "name": name, "odds": checked_odds, "p": _f(before_rules)}
             dec = leg_decision(payload)
@@ -200,6 +204,11 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
             if key in seen_legs and seen_legs[key] != cid:
                 issues.append(f"{leg.get('mac')} — {name}: aynı tercih {seen_legs[key]} kuponunda da var")
             seen_legs.setdefault(key, cid)
+        issues.extend(banko_shape_violations(n, odds_total, six_leg_approved=legs[0].get("kupon") in (six_leg_stems or set())))
+        from kupon_dosyalari import recorded_floor_violations
+        metadata = (metadata_by_stem or {}).get(legs[0].get("kupon"), {})
+        issues.extend(recorded_floor_violations(metadata, odds_total, [x.odds for x in sys_legs]))
+        issues.extend(portfolio_violations(sys_legs))
         guard.register_coupon(cid, sys_legs)
         out.append({"kupon": cid, "bacak": n, "toplam_oran": round(odds_total, 2),
                     "tutma_olasiligi": round(p_total, 4), "ihlaller": issues})
@@ -281,7 +290,11 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
                     live_legs[stem, str(index), str(leg["code"]), leg["name"]] = leg
         live_odds, _ = read_bulletin_odds()
         now = dt.datetime.now(TSI)
-    audit = audit_coupons(rows, analysis_by_code=analysis_by_code, live_legs=live_legs, live_odds=live_odds, now=now)
+    from kupon_dosyalari import coupon_metadata, six_leg_exception
+    stems = {r.get("kupon", "") for r in rows}
+    audit = audit_coupons(rows, analysis_by_code=analysis_by_code, live_legs=live_legs, live_odds=live_odds,
+                          now=now, six_leg_stems={stem for stem in stems if six_leg_exception(day, stem)}, require_ref_age=live,
+                          metadata_by_stem={stem: coupon_metadata(day, stem) for stem in stems})
     day.mkdir(parents=True, exist_ok=True)
     (day / "kupon_denetim.md").write_text(audit_markdown(date, ai, audit), encoding="utf-8")
     for c in audit["coupons"]:

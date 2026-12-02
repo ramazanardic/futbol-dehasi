@@ -31,6 +31,7 @@ import json
 import math
 import sys
 from pathlib import Path
+import tempfile
 import time
 
 import requests
@@ -557,7 +558,7 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
             ko = dt.datetime.fromisoformat(ev["start"].replace("Z", "+00:00"))
         except (KeyError, ValueError):
             continue
-        if ko > horizon or " vs " not in ev.get("name", ""):
+        if not now < ko <= horizon or ev.get("in-running-flag") is True or " vs " not in ev.get("name", ""):
             continue
         home, away = (x.strip() for x in ev["name"].split(" vs ", 1))
         rec = {"source": "Matchbook (borsa)", "home": home, "away": away, "kickoff_utc": ev["start"], "x12": None, "ou": None,
@@ -592,16 +593,53 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
     return out
 
 
-def _write(refs: list[dict], full_utc: str | None = None) -> None:
-    """full_utc: time of the last FULL fetch (a light run keeps the previous one, so the PC still sees how old
-    the prices outside the light window are)."""
-    LOG["counts"]["references_total"] = len(refs)
-    LOG["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    (OUT / "references.json").write_text(json.dumps({"generated_utc": LOG["finished_utc"],
-                                                     "full_utc": full_utc or LOG["finished_utc"], "references": refs},
-                                                    ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT / "fetch_log.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+def _atomic_json(path: Path, value) -> None:
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8", delete=False) as fd:
+        tmp = Path(fd.name)
+        try:
+            json.dump(value, fd, ensure_ascii=False, indent=1, default=str)
+            fd.flush()
+        except Exception:
+            tmp.unlink(missing_ok=True)
+            raise
+    try:
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _usable_fresh(refs: list[dict], now: dt.datetime) -> int:
+    """Count timestamped main odds on upcoming fixtures, not just returned rows."""
+    count = 0
+    for ref in refs:
+        try:
+            stamp = dt.datetime.fromisoformat(str(ref["fetched_utc"]).replace("Z", "+00:00"))
+            kickoff = dt.datetime.fromisoformat(str(ref["kickoff_utc"]).replace("Z", "+00:00"))
+            odds = list(map(float, ref["x12"]))
+            count += (len(odds) == 3 and all(math.isfinite(o) and o > 1 for o in odds)
+                      and kickoff > now and dt.timedelta(0) <= now - stamp <= dt.timedelta(hours=3))
+        except (KeyError, ValueError, TypeError):
+            continue
+    return count
+
+
+def _write(refs: list[dict], full_utc: str | None = None, *, fresh: list[dict] | None = None) -> bool:
+    """Publish atomically only if at least one usable quote was refreshed."""
+    now = dt.datetime.now(dt.timezone.utc)
+    accepted = _usable_fresh(refs if fresh is None else fresh, now)
+    LOG["counts"].update(references_total=len(refs), usable_refreshed=accepted)
+    LOG["finished_utc"] = now.isoformat(timespec="seconds")
+    if accepted:
+        _atomic_json(OUT / "references.json", {"generated_utc": LOG["finished_utc"],
+                     "full_utc": (full_utc or LOG["finished_utc"]) if fresh is None else full_utc,
+                     "references": refs})
+        LOG["refresh_status"] = "published"
+    else:
+        LOG["refresh_status"] = "no_usable_quotes_snapshot_preserved"
+        LOG["errors"].append("no fresh timestamped prices; previous odds snapshot unchanged")
+    _atomic_json(OUT / "fetch_log.json", LOG)
     _say(json.dumps(LOG["counts"]) + f" errors: {len(LOG['errors'])}")
+    return bool(accepted)
 
 
 def _key(r: dict) -> tuple:
@@ -628,7 +666,7 @@ def light(window_hours: float) -> None:
         LOG["errors"].append(f"light matchbook: {type(exc).__name__}: {exc}")
         logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
     keys = {_key(r) for r in fresh}
-    _write([r for r in old if _key(r) not in keys] + fresh, full_utc=full_utc)
+    _write([r for r in old if _key(r) not in keys] + fresh, full_utc=full_utc, fresh=fresh)
 
 
 def main() -> None:
@@ -651,16 +689,19 @@ def main() -> None:
             LOG["errors"].append(f"{fn.__name__}: {type(exc).__name__}: {exc}")
             logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
             _say(f"{fn.__name__} failed: {type(exc).__name__}: {exc}")
-        _write(refs)
-        if fn is football_data:
-            _say(f"--- fetch_season_history (time left {_time_left():.0f}s)")
-            try:
-                fetch_season_history()
-                fetch_new_league_history()
-            except Exception as exc:
-                LOG["errors"].append(f"fetch_season_history: {type(exc).__name__}: {exc}")
-                logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
-                _say(f"fetch_season_history failed: {type(exc).__name__}: {exc}")
+    # Give the live providers the first use of the time budget; publish only the
+    # completed collection, then update optional historical inputs separately.
+    _write(refs)
+    _say(f"--- fetch_season_history (time left {_time_left():.0f}s)")
+    try:
+        fetch_season_history()
+        fetch_new_league_history()
+    except Exception as exc:
+        LOG["errors"].append(f"fetch_season_history: {type(exc).__name__}: {exc}")
+        logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
+        _say(f"fetch_season_history failed: {type(exc).__name__}: {exc}")
+    _atomic_json(OUT / "fetch_log.json", LOG)
+
 
 
 if __name__ == "__main__":

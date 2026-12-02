@@ -102,12 +102,12 @@ def existing_keys(repo: Path) -> set:
         for r in csv.DictReader(f):
             if r["FTHome"] == "" or r["FTAway"] == "" or r.get("Source") == "espn":  # ESPN dolgusu kaynak sayılmaz
                 continue
-            keys.add((r["MatchDate"], A.team_key(r["HomeTeam"])[:8], A.team_key(r["AwayTeam"])[:8], (int(float(r["FTHome"])), int(float(r["FTAway"])))))
+            keys.add((r["MatchDate"], A.team_key(r["HomeTeam"]), A.team_key(r["AwayTeam"]), (int(float(r["FTHome"])), int(float(r["FTAway"])))))
     with (repo / "data" / "international_results.csv").open(encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             if r["home_score"] in ("", "NA"):
                 continue
-            keys.add((r["date"], A.team_key(r["home_team"])[:8], A.team_key(r["away_team"])[:8], (int(r["home_score"]), int(r["away_score"]))))
+            keys.add((r["date"], A.team_key(r["home_team"]), A.team_key(r["away_team"]), (int(r["home_score"]), int(r["away_score"]))))
     ext = set()
     for d, h, a, sc in keys:
         day = dt.date.fromisoformat(d)
