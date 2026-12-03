@@ -6,7 +6,7 @@ kalibre eder ve Ramazan'ın kurallarına uyan **banko kuponu** kurar. Kurallara 
 "kupon yok"tur; kural gevşetilmez. Kullanıcı onayı olmadan bahis oynanmaz.
 
 Bağlayıcı kurallar tek yerdedir: **[KURALLAR.md](KURALLAR.md)** (P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak ·
-2–5 bacak · yasak aileler). Yapay zekâ çalışma sözleşmesi: [AGENTS.md](AGENTS.md) ve [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).
+2–5 bacak · bütün bahis aileleri değerlendirilir). Yapay zekâ çalışma sözleşmesi: [AGENTS.md](AGENTS.md) ve [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).
 Beş yapay zekâ (`claudetahmin`, `geminitahmin`, `antigravitytahmin`, `chatgbttahmin`, `grokbottahmin`) aynı koddan
 çalışır ve yalnız kendi `tahminler/<klasör>/` dizinine yazar (`QUANTFOOT_AI` zorunlu).
 

@@ -61,7 +61,7 @@ from quantfoot.markets.market_calibration import calibrate_market_probability, l
 from quantfoot.markets.market_diagnosis import diagnose_selection  # noqa: E402
 from quantfoot.markets.families import family_rule, leg_min_ev  # noqa: E402
 from quantfoot.settings import BANKO_MAX_COUPONS_PER_MATCH, HARD_MARKET_MIN_EV, HARD_MARKET_SIGMA_ADD  # noqa: E402
-from quantfoot.coupons.coupon_rules import MIN_CALIBRATED_P, mode_banned_reason, would_violate  # noqa: E402
+from quantfoot.coupons.coupon_rules import MIN_CALIBRATED_P, would_violate  # noqa: E402
 from quantfoot.coupons.pazar_politikasi import policy_reason  # noqa: E402
 from quantfoot.coupons.target_optimizer import (  # noqa: E402
     TARGET_ODDS_HARD_MIN_P,
@@ -446,10 +446,8 @@ def candidates(
             p_cal = calibrated_probability(s["fair_prob"], bool(s.get("direct")), calibration)  # settled-history correction
             p_cal = calibrate_market_probability(s.get("name", ""), p_cal, m.get("league"), mcal, direct=bool(s.get("direct")))  # archive walk-forward curve
             hard = is_hard_market(s.get("name", ""), s["odds"])
-            if mode in ("risk", "tekli") and family != "iyms" and mode_banned_reason(s.get("name", ""), banko=False):
-                continue  # KURALLAR T6: banko dışı kuponda da yasaklar geçerli (KG Var hariç, t287u)
             if policy_reason(s.get("name", ""), p_cal, m.get("league"), banko=(mode == "banko")):
-                continue  # pazar politikası (29 Kas): kaldırılan pazar, ölçüme dayalı eşik ya da kapalı lig
+                continue  # pazar politikası (29 Kas): ölçüme dayalı sayısal eşik
             if not math.isfinite(s["odds"]) or not 0 <= p_cal <= 1 or s["odds"] < min_odds or p_cal < eff_min_prob:
                 continue
             if s["ev"] > MAX_PLAUSIBLE_EV:
@@ -810,7 +808,7 @@ def filter_pools_for_mode(pools: list[list[dict]], pol: "KM.ModePolicy") -> list
     return out
 
 
-HONEST_NO_COUPON = ("Bu hedefe banko kurallarına (bacak P ≥ %70, oran ≥ 1,20, maç başına tek bacak, yasak aile yok) "
+HONEST_NO_COUPON = ("Bu hedefe banko kurallarına (bacak P ≥ %70, oran ≥ 1,20, maç başına tek bacak, veri ve oran doğrulanmış) "
                     "uyan kupon kurulamadı. Kural gevşetilmedi; daha düşük hedef ya da daha az bacak dene.")
 BANKO_DEFAULT_MIN_EV = -0.115  # 22 Kas 428 maç: EV < -%14 bacaklar -%17,3 ROI (-%61 5'li kayıp); -%11,5 üstü marj koruma sınırı
 
@@ -822,7 +820,7 @@ def apply_coupon_rules_to_pools(
     min_ev: float | None = None,
     min_p: float | None = None,
 ) -> list[list[dict]]:
-    """21–24 Kas kupon kuralları (aile beyaz listesi, düzeltilmiş P ≥ %70, v5 teşhis kalkanları ve EV marj freni).
+    """Kupon kuralları (aile yasağı yok; düzeltilmiş P ≥ %70, teşhis kalkanları ve EV marj freni).
 
     Yalnız banko modunda uygulanır; risk/yüksek oran süzgecine dokunulmaz. ``min_ev`` verilirse
     düzeltilmiş olasılıkla ``p_cal * odds - 1 < min_ev`` olan ağır Nesine marjı bacakları elenir.
@@ -914,7 +912,7 @@ def build_Pool_fallback_pools(
         )
         filtered = filter_pools_for_mode(raw, pol_use)
         if pol.name == "banko":
-            # Kural onarımı (28 Kas): her kademede kurallı süzgeç (düzeltilmiş P ≥ 0.70, yasak aile yok);
+            # Kural onarımı (28 Kas): her kademede kurallı süzgeç (düzeltilmiş P ≥ 0.70, veri ve oran doğrulanmış);
             # 0.68 / 0.65 kademeleri ve kuralsız "son kademe" kaldırıldı.
             filtered = apply_coupon_rules_to_pools(filtered, pol.name, min_ev=ev_floor, min_p=rule_min_p)
         if len(filtered) > len(best_pools):

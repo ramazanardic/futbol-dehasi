@@ -98,7 +98,7 @@ def test_rule_violations_reported(tmp_path):
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS, _coupon_rows(mod, legs))
     rep = mod.validate_dir(tmp_path)
     issues = " | ".join(rep["kuponlar"][0]["ihlaller"])
-    for needle in ("KG", "beraberlik", "oran 1.19 < 1.20", "< %70", "takım golü", "İY/MS", "skor", "7 bacak"):
+    for needle in ("oran 1.19 < 1.20", "< %70", "7 bacak"):
         assert needle in issues, needle
 
 

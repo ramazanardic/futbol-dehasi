@@ -84,7 +84,7 @@ def test_daily_audit_flags_two_legs_from_same_match():
 
 # ---------------------------------------------------------------- 4) yasak aileler
 
-BANNED = [
+REOPENED = [
     "MS X", "MS 0", "İY X", "2Y 0",                              # beraberlik
     "KG Var", "KG Yok", "2Y KG Var", "İY KG Var",                # maç geneli KG / BTTS, 2Y KG Var
     "İlk Gol Ev", "Ev İlk Golü Atar",                            # ilk gol
@@ -99,16 +99,16 @@ BANNED = [
 ]
 
 
-@pytest.mark.parametrize("name", BANNED)
-def test_banned_leg_never_passes_even_at_high_probability(name):
+@pytest.mark.parametrize("name", REOPENED)
+def test_reopened_leg_eligible_at_high_probability(name):
     dec = R.leg_decision(_leg(1, name=name, odds=1.40, p=0.95))
-    assert not dec.ok, (name, dec.reasons)
+    assert dec.ok, (name, dec.reasons)
 
 
-@pytest.mark.parametrize("name", BANNED)
-def test_banned_leg_cannot_be_rehabilitated(name):
-    dec = R.leg_decision(_leg(1, name=name, odds=1.40, p=0.95, rehabilitated=True))
-    assert not dec.ok, (name, dec.reasons)
+@pytest.mark.parametrize("name", REOPENED)
+def test_reopened_leg_keeps_probability_floor_even_after_rehabilitation(name):
+    dec = R.leg_decision(_leg(1, name=name, odds=1.40, p=0.60, rehabilitated=True))
+    assert not dec.ok and any("düzeltilmiş P" in r for r in dec.reasons), (name, dec.reasons)
 
 
 ALLOWED = ["MS 1", "2.5 Alt", "3.5 Alt", "İY 0.5 Üst",
@@ -130,36 +130,18 @@ def test_total_corner_is_allowed_banko_family_under_same_rules(monkeypatch):
 
     monkeypatch.setattr(K, "load_params", lambda path=None: {"etkin": True, "gecerli": ["Korner 8.5 Üst", "Korner 12.5 Alt"]})
     monkeypatch.setenv("QF_KORNER_BANKO", "1")
-    assert not R.leg_decision(_leg(1, name="Korner 12.5 Alt", odds=1.40, p=0.85)).ok
-    for name in ("Korner 8.5 Üst",):
-        assert R.leg_decision(_leg(1, name=name, odds=1.40, p=0.76)).ok, name
-        assert not R.leg_decision(_leg(1, name=name, odds=1.40, p=0.69)).ok       # P ≥ 0,70
-        assert not R.leg_decision(_leg(1, name=name, odds=1.19, p=0.80)).ok       # oran ≥ 1,20
-        assert R.leg_decision(_leg(1, name=name, odds=2.40, p=0.80)).ok
-    # ölçümde doğrulanmamış çizgi, ilk yarı korneri ve diğer aileler beyaz listede kalmaz
-    assert not R.leg_decision(_leg(1, name="Korner 9.5 Üst", odds=1.40, p=0.80)).ok
-    assert not R.leg_decision(_leg(1, name="İY Korner 4.5 Üst", odds=1.40, p=0.80)).ok
-    assert not R.leg_decision(_leg(1, name="Kart 3.5 Üst", odds=1.40, p=0.80)).ok
-    # kapalıyken (ortam ya da etkin=false) hiçbir korner bacağı geçmez
+    assert R.leg_decision(_leg(1, name="Korner 12.5 Alt", odds=1.40, p=.85)).ok
+    for name in ("Korner 8.5 Üst", "Korner 9.5 Üst", "İY Korner 4.5 Üst", "Kart 3.5 Üst"):
+        assert R.leg_decision(_leg(1, name=name, odds=1.40, p=.85)).ok, name
+        assert not R.leg_decision(_leg(1, name=name, odds=1.40, p=.69)).ok
+        assert not R.leg_decision(_leg(1, name=name, odds=1.19, p=.85)).ok
     monkeypatch.setenv("QF_KORNER_BANKO", "0")
-    assert not R.leg_decision(_leg(1, name="Korner 8.5 Üst", odds=1.40, p=0.80)).ok
-    monkeypatch.setenv("QF_KORNER_BANKO", "1")
-    monkeypatch.setattr(K, "load_params", lambda path=None: {"etkin": False, "gecerli": ["Korner 8.5 Üst"]})
-    assert not R.leg_decision(_leg(1, name="Korner 8.5 Üst", odds=1.40, p=0.80)).ok
+    assert not K.banko_name_allowed("Korner 8.5 Üst")  # Model kapalı; doğrulanmış doğrudan pazar hâlâ açık.
+    assert R.leg_decision(_leg(1, name="Korner 8.5 Üst", odds=1.40, p=.85)).ok
 
 
-def test_corner_exception_does_not_open_banned_families(monkeypatch):
-    from quantfoot.markets import korner_banko as K
-
-    monkeypatch.setattr(K, "load_params", lambda path=None: {"etkin": True, "gecerli": ["Korner 8.5 Üst"]})
-    monkeypatch.setenv("QF_KORNER_BANKO", "1")
-    for name in BANNED:
-        assert not R.leg_decision(_leg(1, name=name, odds=1.40, p=0.95)).ok, name
-    assert not R.leg_decision(_leg(1, name="Korner 8.5 Üst & KG Var", odds=1.60, p=0.90)).ok  # kombine: yasak parça
-
-
-def test_combo_leg_with_banned_part_rejected():
-    assert not R.leg_decision(_leg(1, name="MS 1 & KG Var", odds=1.60, p=0.90)).ok
+def test_combo_leg_with_reopened_part_eligible():
+    assert R.leg_decision(_leg(1, name="MS 1 & KG Var", odds=1.60, p=.90)).ok
 
 
 # ---------------------------------------------------------------- 5) 2–5 bacak, en çok 6
@@ -186,7 +168,7 @@ def test_guard_rejects_single_and_seven_leg_banko():
 # ---------------------------------------------------------------- 6) banko yoksa boş + dürüst mesaj
 
 def test_no_banko_returns_empty_coupon_with_honest_note():
-    c = R.build_rules_coupon([_leg(1), _leg(2, "KG Var"), _leg(3, "MS X"), _leg(4, p=0.60)])
+    c = R.build_rules_coupon([_leg(1), _leg(2, "KG Var", p=.60), _leg(3, "MS X", p=.60), _leg(4, p=0.60)])
     assert c.legs == () and c.short and c.p_win == 0.0
     assert any("kural gevşetilmedi" in n for n in c.notes)
 

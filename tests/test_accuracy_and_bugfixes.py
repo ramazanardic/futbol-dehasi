@@ -102,7 +102,7 @@ def test_kupon_kur_has_no_rule_relaxing_fallback_and_refuses_honestly(tmp_path, 
     assert not list(day_dir.glob("kupon_*_derin.md"))
 
 
-def test_nesine_kupon_fallback_tier_never_leaks_banned_families():
+def test_nesine_kupon_fallback_tier_still_rejects_low_probability():
     nk = _load_script("nesine_kupon")
     now = dt.datetime(2026, 11, 26, 10, 0, tzinfo=dt.timezone(dt.timedelta(hours=3)))
     matches = [
@@ -120,13 +120,13 @@ def test_nesine_kupon_fallback_tier_never_leaks_banned_families():
             "mu_away": 1.32,
             "fair_1x2": [0.42, 0.27, 0.31],
             "selections": [
-                # KG Var is in BANNED_FAMILIES even when diagnosis_ok is True!
+                # This candidate still must meet banko probability limits.
                 {
                     "name": "KG Var",
                     "market": "Karşılıklı Gol",
                     "selection": "Var",
                     "odds": 1.45,
-                    "fair_prob": 0.72,
+                    "fair_prob": 0.61,
                     "ev": 0.044,
                     "mbs": 1,
                     "direct": True,
@@ -152,7 +152,7 @@ def test_nesine_kupon_fallback_tier_never_leaks_banned_families():
         family_ev=True,
         banko_min_ev=-0.115,
     )
-    assert pools == [], "Banned family KG Var must never leak through final banko fallback tier"
+    assert pools == [], "Low-probability candidates must never leak through fallback"
 
 
 @pytest.mark.parametrize(

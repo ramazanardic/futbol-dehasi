@@ -65,15 +65,15 @@ def test_hard_validate_clean_coupon_passes(tmp_path):
 
 
 def test_hard_validate_rule_violation_fails(tmp_path):
-    # yasak aile + düşük P + bant dışı oran: paylaşılamaz
+    # Düşük P ve oran hâlâ yayımlanamaz.
     _write(tmp_path / "kuponlar.csv", DOGRULA.COUPON_COLS,
-           _coupon_rows([("KG Var", 1.40, 0.80), ("MS X", 1.30, 0.80), ("MS 1", 2.10, 0.80)]))
+           _coupon_rows([("KG Var", 1.40, 0.60), ("MS X", 1.19, 0.80), ("MS 1", 2.10, 0.80)]))
     _write(tmp_path / "mac_tahminleri.csv", DOGRULA.MATCH_COLS, [])
     assert KUPON.main(["--dogrula-klasor", str(tmp_path)]) == 1
     code, rep = KUPON.hard_validate(tmp_path)
     assert code == 1 and not rep["ok"]
     issues = " | ".join(rep["kuponlar"][0]["ihlaller"])
-    assert "KG" in issues and "beraberlik" in issues
+    assert "< %70" in issues and "1.19 < 1.20" in issues
 
 
 def test_honest_empty_coupon_is_not_a_violation(tmp_path):

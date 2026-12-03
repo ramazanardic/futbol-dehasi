@@ -26,25 +26,11 @@ from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 
 
 @pytest.mark.parametrize("name", ["Korner 9,5 üst", "KORNER 9.5 ÜST", "korner 9,5 Üst", "Korner 11,5 alt"])
-def test_v31_closed_corner_casing_rejected_everywhere(name):
+def test_v31_corner_spellings_have_no_categorical_ban(name):
     assert KB.parse_selection(name) is not None
-    assert PP.policy_reason(name, 0.85, "İngiltere Premier Lig", banko=True)
-    if "9" in name:
-        assert PP.policy_reason(name, 0.85, "İngiltere Premier Lig", banko=False)
-    dec = leg_decision({"name": name, "odds": 1.35, "p": 0.85, "league": "İngiltere Premier Lig"})
-    assert not dec.ok
-    res = KM.guard_legs(
-        [
-            {"code": 1, "match": "A - B", "name": name, "odds": 1.35, "p": 0.85, "league": "İngiltere Premier Lig",
-             "offered": True, "tier": "keskin"},
-            {"code": 2, "match": "C - D", "name": "MS 1", "odds": 1.35, "p": 0.80, "league": "İngiltere Premier Lig",
-             "offered": True, "tier": "keskin"},
-        ],
-        "banko",
-    )
-    assert not res.ok
-    mod = importlib.import_module("ai_cikti_dogrula")
-    assert mod.leg_rule_issues(name, 1.35, 0.85, league="İngiltere Premier Lig")
+    assert PP.policy_reason(name, .85, "E0", banko=True) is None
+    assert leg_decision({"name": name, "odds": 1.35, "p": .85, "league": "E0"}).ok
+
 
 
 def test_v31_korner_parse_selection_canonical_side():
@@ -56,26 +42,14 @@ def test_v31_korner_parse_selection_canonical_side():
 
 
 @pytest.mark.parametrize("league", ["Almanya Bundesliga 2", "D2"])
-def test_v31_under35_unmeasured_known_league_rejected_in_banko(league):
-    assert PP.policy_reason("3.5 Alt", 0.80, league, banko=True)
-    assert not leg_decision({"name": "3.5 Alt", "odds": 1.35, "p": 0.80, "league": league}).ok
-    res = KM.guard_legs(
-        [
-            {"code": 1, "match": "A - B", "name": "3.5 Alt", "odds": 1.35, "p": 0.80, "league": league,
-             "offered": True, "tier": "keskin"},
-            {"code": 2, "match": "C - D", "name": "MS 1", "odds": 1.35, "p": 0.80, "league": "İngiltere Premier Lig",
-             "offered": True, "tier": "keskin"},
-        ],
-        "banko",
-    )
-    assert not res.ok and any("ölçülen liglerde" in e for e in res.errors)
-    mod = importlib.import_module("ai_cikti_dogrula")
-    assert any("ölçülen liglerde" in e for e in mod.leg_rule_issues("3.5 Alt", 1.35, 0.80, league=league))
+def test_v31_under35_unmeasured_league_uses_same_numeric_floor(league):
+    assert PP.policy_reason("3.5 Alt", .80, league, banko=True) is None
+    assert PP.policy_reason("3.5 Alt", .72, league, banko=True)
 
 
 def test_v31_under35_measured_open_vs_closed_league():
     assert PP.policy_reason("3.5 Alt", 0.80, "İngiltere Premier Lig", banko=True) is None
-    assert PP.policy_reason("3.5 Alt", 0.80, "İspanya LaLiga 2", banko=True) is not None  # SP2 kapalı
+    assert PP.policy_reason("3.5 Alt", 0.80, "İspanya LaLiga 2", banko=True) is None  # Aynı sayısal eşik
 
 
 # 3. Missing offered / sharp reference confirmation fails closed in kupon_modu

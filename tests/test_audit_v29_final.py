@@ -202,24 +202,13 @@ def test_o36_o38_o40_shared_devig_and_red_xg_constants():
     assert inplay_engine.RED_OPP_ATTACK_MULT == inplay.RED_OPP
 
 
-def test_v30_comma_closed_corner_and_empty_league_35_under():
-    ai_cikti_dogrula = importlib.import_module("ai_cikti_dogrula")
-    from quantfoot.coupons.coupon_rules import leg_decision
+def test_v30_comma_policy_preserves_numeric_thresholds_without_league_bans():
     from quantfoot.coupons.pazar_politikasi import policy_reason
 
-    # 1) Closed corner market rejects both dot and comma forms in every gate
     for name in ("Korner 9.5 Üst", "Korner 9,5 Üst"):
-        assert policy_reason(name, 0.85, "İngiltere Premier Lig", banko=True)
-        assert policy_reason(name, 0.85, "İngiltere Premier Lig", banko=False)
-        assert not leg_decision({"code": 1, "match": "A - B", "name": name, "odds": 1.35, "p": 0.85,
-                                 "league": "İngiltere Premier Lig"}).ok
-        assert ai_cikti_dogrula.leg_rule_issues(name, 1.35, 0.85, league="İngiltere Premier Lig")
-
-    # 2) Empty/None/unknown league must reject 3.5 Alt in banko; measured league accepts
+        assert policy_reason(name, .85, "E0", banko=True) is None
     for name in ("3.5 Alt", "3,5 Alt"):
-        for bad_league in (None, "", "Bilinmeyen Lig"):
-            assert policy_reason(name, 0.85, bad_league, banko=True)
-            assert not leg_decision({"code": 2, "match": "C - D", "name": name, "odds": 1.35, "p": 0.85,
-                                     "league": bad_league}).ok
-            assert ai_cikti_dogrula.leg_rule_issues(name, 1.35, 0.85, league=bad_league)
-        assert policy_reason(name, 0.85, "İngiltere Premier Lig", banko=True) is None
+        for league in (None, "", "Bilinmeyen Lig", "E0"):
+            assert policy_reason(name, .85, league, banko=True) is None
+            assert policy_reason(name, .72, league, banko=True)
+

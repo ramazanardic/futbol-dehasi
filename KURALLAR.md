@@ -14,6 +14,8 @@
 - "Asla hayır deme" yedeği, 0,65 kademesi ve birleşik motor, kuralları sessizce gevşetiyordu.
 - Gemini'nin kendi yazdığı sonuçlar 112 tercihin 17'sinde Nesine sonucuyla çelişti.
 
+> **4 Aralık 2026, Ramazan kararı:** Bahis ailesi bazında yasak yok; fiyatı ve verisi doğrulanabilen tüm aileler değerlendirilir. Oran ve olasılık tabanları, canlı fiyat ve veri kontrolleri, kupon boyutu ve portföy kuralları değişmedi.
+
 ## Banko kupon (varsayılan ve zorunlu mod)
 
 | # | Kural | Değer | Kodda |
@@ -23,12 +25,8 @@
 | 3 | Maç | **Maç başına tek bacak**; bir maç en çok tek kupona girer (`mac_limit = 1`) | `build_rules_coupon`, `audit_coupons` |
 | 4 | Bacak sayısı | **2–5 bacak**; gerekçeliyse açıkça **en çok 6**; tek maçlık banko kupon yok | `DEFAULT_MIN_LEGS=2`, `DEFAULT_MAX_LEGS=5`, `HARD_MAX_LEGS=6` |
 | 5 | Toplam oran | Banko kupon toplam oranı **< 20**; varsayılan olarak 20+ oranlı ("loto") kupon üretilmez | `settings.BANKO_MAX_TOTAL_ODDS` |
-| 6 | Yasak bacaklar | Beraberlik (MS 0/X, İY 0/X, 2Y 0 …) · **maç geneli KG / BTTS** (Var ve Yok), **2Y KG Var**, İY KG · **ilk gol** · **takım golü** (Ev/Dep gol, Ev/Dep Alt — Üst çizgileri 6c ile açık —, "iki yarıda gol atar/atamaz", `DEĞİL(Ev İki Yarıda Gol)`) · **İY/MS** · İY/2Y · **skor** · **çifte şans** (`DEĞİL(MS 0)` = 12, `DEĞİL(MS 1)`, `DEĞİL(MS 2)` dahil) · handikap · tek/çift |
-| 6a | İzinli istisnalar (28 Kas ince ayar) | **2Y KG Yok** (2. Yarı KG Yok) — P ≥ 0,70 ve oran ≥ 1,20 ile. 28 Kasım denetiminde 13'te 10. **Takımın yarı kazanma pazarları** ("Ev/Dep En Az Bir (Herhangi Bir) Yarıyı Kazanır/Kazanamaz", "Her İki Yarıyı Kazanır") — takım golü sayılmaz. Kombine bacakta her parça ayrı denetlenir ("MS 1 & 2Y KG Yok" izinli, "MS 1 & KG Var" yasak). | `coupon_rules.hard_banned_reason`, `BANNED_FAMILIES`, `is_draw_leg` |
-| 6c | İzinli ekleme (29 Kas, Ramazan onayı t285) | **Takım golü Üst çizgileri: Ev 0.5/1.5/2.5 Üst, Dep 0.5/1.5/2.5 Üst** banko ve hedef kuponlarda açık: her modda **P ≥ 0,70**, banko oranı ≥ 1,20, `data/calibration/pazar_politikasi.json` eşiği ve kapalı ligleri (Ev 1.5 Üst: G1; Dep 1.5 Üst: F1, G1, SC0). Ev/Dep 2.5 Üst ölçümde örnek az → mevcut kural (P ≥ 0,70). Takım golü **Alt**, "Gol Atar/Atamaz", "iki yarıda gol", İY takım golü ve kombine parça olarak takım golü **yasak kalır**; KG Yok yasak, KG Var yalnız banko dışı (6d). | `coupon_rules.team_over_allowed`, `TEAM_OVER_MIN_P`, `pazar_politikasi.policy_reason` |
-| 6d | Banko dışı ekleme (29 Kas, Ramazan onayı t287u) | Maç geneli **KG Var** yalnız **hedef oranlı kupon ve tekli listede** P ≥ 0,60 ile açık (2025-07+ doğrulama P ≥ 0,60: 1469 maç, %61,8, −1,6 puan). **Banko'da yasak kalır** (P ≥ 0,70: 50 maç, %58, −14,2). KG Yok, "MS x & KG Var" gibi kombine parça, 2Y/İY KG Var yasak kalır. | `coupon_rules.mode_banned_reason`, `NONBANKO_ALLOWED` |
-| 6b | İzinli ekleme (28 Kas, t179u) | **Toplam korner Alt/Üst** ("Korner 10.5 Alt" gibi) normal banko ailesidir: P ≥ 0,70, oran ≥ 1,20, maç başına tek bacak kuralları aynen geçerli. Yalnız ileri-yürüyen ölçümde P ≥ 0,70 diliminde gerçekleşmesi tahminden en çok 5 puan düşük olan çizgi/yön çiftleri girer (`data/calibration/korner_kalibrasyon.json` → `gecerli`; ölçüm `scripts/korner_olcum.py`). İlk yarı korneri ve kart yasak/beyaz liste dışı kalır. Nesine o korner seçimini sunmuyorsa ya da takım arşivle eşleşmiyorsa bacak çıkmaz. Kapatmak: `QF_KORNER_BANKO=0` ya da dosyada `etkin=false`. **29 Kas: Alt çizgileri banko'dan çıktı (§16).** | `coupon_rules._korner_banko_ok`, `markets/korner_banko.py`, `settings.KORNER_BANKO_ENABLED` |
-| 7 | Rehabilitasyon | Kalibrasyon ya da "rehabilite" işareti yasak bir bacağı **açamaz** | `leg_decision` |
+| 6 | Pazar kapsamı | Pazar ailesi, adı veya lig/pazar çifti tek başına veto değildir. Tüm aileler ve fiyatlanabilen kombine seçimler değerlendirilebilir. | `coupon_rules.leg_decision` |
+| 7 | Değerlendirme | Kalibrasyon, sayısal pazar eşikleri ve maçın verisine bağlı risk kontrolleri uygulanır. Doğrulanmış toplam korner modeli için veri şartı sürer. | `leg_decision`, `markets/korner_banko.py` |
 | 8 | Dürüst ret | Kurallara uyan banko kupon yoksa sonuç **boş** ve açık mesaj verilir: "kupon kurulamadı, kural gevşetilmedi". Yedek kademe, model türevi zorlaması ya da kuralsız "son çare" kupon **yok**. | `nesine_kupon.HONEST_NO_COUPON`, `kupon_kur.py` |
 | 9 | Şeffaflık | Her kuponda bacaklar, toplam oran ve **toplam tutma olasılığı** (düzeltilmiş P'lerin çarpımı) yazılır | `honest_line`, `audit_markdown` |
 | 10 | Yazı-tura yığılması (29 Kas post-mortem) | Aynı pazar ve aynı kickoff penceresinde (60 dk) **iki P < 0,50 bacak yok** | `coupon_rules.stacked_coinflip_reason` |
@@ -36,8 +34,7 @@
 | 12 | Korner mesafesi ve adet | Toplam korner çizgisi model beklentisinden **en az 1,5** uzak; bir kuponda **en çok 2** korner bacağı | `coupon_rules.corner_distance_reason`, `MAX_CORNER_LEGS` |
 | 13 | Maç × kupon | Banko'da **bir maç en çok tek kupona** girer (`BANKO_MAX_COUPONS_PER_MATCH = 1`) | `settings.BANKO_MAX_COUPONS_PER_MATCH`, `nesine_kupon --mac-limit` |
 | 14 | Zayıf referans | Asya ve alt liglerde (HK, Endonezya, Tayvan, Kore, J2/J3 vb.) zayıf/ince referanslı bacak **banko değildir**; işaret: "zayıf ref, banko değil" | `coupon_rules.weak_ref_banko_reason` |
-| 15 | Kaldırılan pazarlar (29 Kas, t277u) | **Çifte şans** (ÇŞ 1X/12/X2, İY ÇŞ, `DEĞİL(MS x)`), **0.5 Alt** ve **1.5 Alt** — maç toplamı, İY/2Y, Ev/Dep takım golü ve kombine parça ("MS 1 & 1.5 Alt") dahil — **hiçbir modda yok**: ana seçim, banko, hedef oranlı kupon, risk, tekli liste. `ai_cikti_dogrula` bunları görürse çıkış 1. | `pazar_politikasi.user_removed_reason`, `coupon_rules.hard_banned_reason` |
-| 16 | Pazar politikası (29 Kas) | Son 2 sezon ileri-yürüyen ölçüm (`scripts/pazar_politikasi_olcum.py` → `data/calibration/pazar_politikasi.json`): her seçim için banko ve hedef-oran P eşiği ve kapalı ligler. Politika **yalnız sıkılaştırır**, yasak açamaz; ölçülmeyen seçimde mevcut kural. **3.5 Alt:** banko P ≥ 0,75, hedef P ≥ 0,70, yalnız arşivde ölçülen liglerde banko, P1/SP2/SC0'da kapalı. **Korner Alt (10.5–13.5):** banko'da yok (28–29 Kas canlı 27/57); 12.5/13.5 Alt yalnız hedef kuponda P ≥ 0,80. | `pazar_politikasi.policy_reason`, `nesine_kupon.candidates` |
+| 16 | Sayısal pazar eşikleri | Mevcut sayısal eşikler korunur (ör. 3.5 Alt banko P ≥ 0,75, hedef P ≥ 0,70). Eski kapalı liste alanları araştırma geçmişidir; pazar/lig veto nedeni değildir. | `pazar_politikasi.policy_reason` |
 
 **Fiyat tazeliği ve canlı oran (29 Kas, araç düzeltmesi — kural gevşetmez):** keskin referans fiyatı **3 saatten** eski
 maç kupona girmez (`settings.MAX_PRICE_AGE_H`). Bu sınır yalnız kullanıcı açıkça isterse `--max-fiyat-yasi SAAT` (en çok 24)
@@ -47,7 +44,7 @@ olmayan seçim (kapanmış pazar, askıdaki sonuç, değişen handikap çizgisi)
 Kodda: `nesine_kupon.candidates(max_price_age_h=)`, `apply_live_odds`, `live_odds_note`, `reference_age_line`.
 
 Varsayılan olarak bacaklar doğrudan Nesine fiyatlıdır. Model türevi bacaklar yalnız `--model-bacak` ile, açık istek
-üzerine eklenir; tek istisna 6b'deki doğrulanmış toplam korner Alt/Üst modelidir. Risk modu (`--mod risk`) yalnız kullanıcı açıkça isterse çalışır; o durumda tutma ihtimali dürüstçe yazılır.
+üzerine eklenir; tek istisna doğrulanmış toplam korner Alt/Üst modelidir. Risk modu (`--mod risk`) yalnız kullanıcı açıkça isterse çalışır; o durumda tutma ihtimali dürüstçe yazılır.
 
 Yüksek pozitif beklenen değer referans uyuşmazlığına işaret edebilir. Bankoda bu durumda
 aynı seçim için kaynağı ve gözlem zamanı doğrulanmış doğrudan keskin referans aranır.
@@ -63,11 +60,10 @@ Kullanıcı "10 oran, 5 bacak" / "en fazla 5 bacak" gibi bir **hedef toplam oran
 | T2 | Tercih eşiği | Önce **P ≥ 0,65** ile kur; olmazsa sert tabana in | `TARGET_ODDS_PREFER_MIN_P` |
 | T3 | Ulaşılamazsa | Kupon **yazılmaz**; daha düşük hedef veya daha geniş zaman penceresi öner | `plan_target_coupon` |
 | T4 | Amaç | Hedefe (toplam oran ≥ hedef) **tam** (veya en fazla N) bacakla ulaşan kombinasyonlar arasında **birleşik tutma olasılığı (Π kalibre P) en yüksek** olan | `best_coupon` (Σ log P) |
-| T5 | Aileler | Her maçta izinli **bütün** fiyatlı aileler yarışır (MS, yarı, Alt/Üst, toplam korner, 2Y KG Yok, …). Varsayılan Alt/Üst yok. Yasak aileler (KURALLAR banko §6) girmez | `keep_all`, `family_diversity` |
-| T6 | Diğer kısıtlar | Maç başına tek bacak, yazı-tura yığılması yok, çelişen bacak yok, zayıf ref işaretli, banko değilse de KURALLAR yasakları geçerli | `would_violate` |
-| T6a | KG Var (29 Kas, t287u) | Hedef oranlı kuponda ve tekli listede KG Var P ≥ 0,60 ile izinli (6d); diğer yasaklar `mode_banned_reason` ile havuzda uygulanır | `nesine_kupon.candidates` |
+| T5 | Aileler | Bütün fiyatlanabilen bahis aileleri ve kombine seçimler değerlendirilir. Varsayılan Alt/Üst yok. | `keep_all`, `family_diversity` |
+| T6 | Diğer kısıtlar | Maç başına tek bacak, yazı-tura yığılması yok, çelişen bacak yok, zayıf ref işaretli; maç verisi ve fiyat doğrulaması geçerli | `would_violate` |
 
-| T7 | Tekli liste | `kupon_kur.py --tekli --min-oran X --adet N`: maç başına oranı ≥ X olan izinli bütün pazar/kombinasyonlar arasından en yüksek kalibre P'li tek seçim (P ≥ 0,60), P'ye göre ilk N; yasaklar ve pazar politikası aynen | `scripts/tekli_liste.py` |
+| T7 | Tekli liste | `kupon_kur.py --tekli --min-oran X --adet N`: maç başına oranı ≥ X olan izinli bütün pazar/kombinasyonlar arasından en yüksek kalibre P'li tek seçim (P ≥ 0,60), P'ye göre ilk N; sayısal pazar eşikleri aynen | `scripts/tekli_liste.py` |
 
 Kombinasyon P'si ("MS 1 & 1.5 Üst") ortak skor dağılımından hesaplanır, bileşenlerin çarpımı değildir ve hiçbir bileşenden yüksek olamaz.
 

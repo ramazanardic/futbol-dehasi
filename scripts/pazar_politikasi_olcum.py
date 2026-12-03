@@ -46,8 +46,6 @@ BANKO_ESIK = (0.70, 0.75, 0.80, 0.85)
 HEDEF_ESIK = (0.60, 0.65, 0.70, 0.75, 0.80, 0.85)
 BANDS = (0.60, 0.65, 0.70, 0.75, 0.80)
 
-# Ramazan (29 Kas, t277u): sistemden TAMAMEN kaldırıldı — ölçülür ama politika "kaldirildi".
-KALDIRILAN = ("çifte şans", "0.5 Alt", "1.5 Alt")
 
 def _derived(sel: list[str], P: np.ndarray, Y: np.ndarray, goals: np.ndarray) -> tuple[list[str], np.ndarray, np.ndarray]:
     ix = {s: i for i, s in enumerate(sel)}
@@ -92,9 +90,7 @@ def removed(name: str) -> bool:
 
 
 def banko_banned(name: str) -> str | None:
-    from quantfoot.coupons.coupon_rules import hard_banned_reason, is_draw_leg
-    if is_draw_leg(name):
-        return "beraberlik bacağı yasak"
+    from quantfoot.coupons.coupon_rules import hard_banned_reason
     return hard_banned_reason(name)
 
 

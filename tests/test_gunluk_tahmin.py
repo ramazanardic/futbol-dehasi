@@ -42,14 +42,14 @@ def test_clean_five_leg_coupon_passes_and_reports_probability():
     assert 0 < c["tutma_olasiligi"] <= 0.80 ** 5 + 1e-4
 
 
-def test_banned_and_weak_legs_are_flagged():
+def test_low_probability_and_low_odds_are_flagged():
     rows = [_leg(0, "MS 0", odds=3.2, p=0.30), _leg(1, "KG Var", p=0.75), _leg(2, "İY 0.5 Üst", p=0.60),
             _leg(3, "İY 0.5 Üst", odds=1.10), _leg(4, "İY 0.5 Üst")]
     audit = G.audit_coupons(rows)
     assert not audit["ok"]
     text = " | ".join(audit["coupons"][0]["ihlaller"])
-    assert "beraberlik" in text
-    assert "Karşılıklı gol" in text
+    assert "MS 0" in text
+    assert "KG Var" not in text
     assert "düzeltilmiş P" in text
     assert "1.10" in text
 

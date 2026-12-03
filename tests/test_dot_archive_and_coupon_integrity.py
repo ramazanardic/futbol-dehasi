@@ -82,13 +82,13 @@ def test_risk_filter_rejects_a_diagnosed_trap_even_if_all_other_limits_pass():
     assert filter_pools_for_mode([[dict(leg, diagnosis_ok=True)]], policy)
 
 
-def test_banko_csv_uses_supplied_league_for_policy():
+def test_banko_csv_does_not_veto_league_by_name():
     from ai_cikti_dogrula import audit_coupon_rows
     legs = [dict(kupon="kupon_X", kupon_no="1", nesine_kodu=str(i), secim_adi="3.5 Alt",
                  mac=f"Match {i}", nesine_oran="1.45", olasilik=".83",
                  lig="Portekiz Liga Portugal", fiyat_kaynagi="Pinnacle") for i in range(2)]
     issues = audit_coupon_rows(legs)[0]["ihlaller"]
-    assert any("P1" in issue and "kapalı" in issue for issue in issues)
+    assert not any("kapalı" in issue for issue in issues)
 
 
 def test_archive_csv_ingestion_ignores_non_playable_prices_but_keeps_handicap_line():

@@ -35,7 +35,7 @@ def test_btts_rehabilitated_in_balanced_match_and_blocked_in_lopsided_match():
     diag_good = diagnose_selection("KG Var", 0.74, good_ctx, for_coupon=True)
     assert diag_good.ok and diag_good.rehabilitated
     dec_good = CR.leg_decision(good_ctx)
-    assert not dec_good.ok and any("ailesi yasak" in r for r in dec_good.reasons)
+    assert dec_good.ok
 
     # Tek taraflı maç (min(mu) < 0.90): KG Var tuzağı yakalanır ve reddedilir
     bad_ctx = {
@@ -63,7 +63,7 @@ def test_btts_no_rehabilitated_in_low_total_sharp_and_blocked_in_blowout_or_gk_o
     }
     diag = diagnose_selection("KG Yok", 0.74, good_no, for_coupon=True)
     assert diag.ok and diag.rehabilitated
-    assert not CR.leg_decision(good_no).ok
+    assert CR.leg_decision(good_no).ok
 
     # Yüksek toplamlı fark maçında teselli golü tuzağı (Vihren 6-1 / GS 2-1 tipi)
     blowout_no = {**good_no, "mu_home": 2.40, "mu_away": 0.70}
@@ -88,7 +88,7 @@ def test_team_goals_rehabilitate_strong_slices_and_catch_first_half_low_block_tr
         "direct": False,
         "league": "İspanya La Liga",
     }
-    assert not CR.leg_decision(dep25_alt).ok
+    assert CR.leg_decision(dep25_alt).ok
 
     ev25_alt = {
         "name": "Ev 2.5 Alt",
@@ -100,7 +100,7 @@ def test_team_goals_rehabilitate_strong_slices_and_catch_first_half_low_block_tr
         "direct": False,
         "league": "İspanya La Liga",
     }
-    assert not CR.leg_decision(ev25_alt).ok
+    assert CR.leg_decision(ev25_alt).ok
 
     dep05_ust = {
         "name": "Dep 0.5 Üst",
@@ -141,7 +141,7 @@ def test_team_goals_rehabilitate_strong_slices_and_catch_first_half_low_block_tr
         "direct": False,
         "league": "Fransa Ligue 1",
     }
-    assert not CR.leg_decision(dep_iy_good).ok
+    assert CR.leg_decision(dep_iy_good).ok
 
     dep_iy_youth = {**dep_iy_good, "league": "Almanya U19 Gençlik Ligi"}
     assert not CR.leg_decision(dep_iy_youth).ok
@@ -166,7 +166,7 @@ def test_hidden_traps_inside_allowed_families_are_caught():
     # İY 1.5 Alt: düşük tempolu maçta geçer
     iy15_good = {**iy15_trap, "mu_home": 1.15, "mu_away": 0.78}
     assert diagnose_selection("İY 1.5 Alt", iy15_good["p"], iy15_good, for_coupon=True).ok
-    assert not CR.leg_decision(iy15_good).ok  # 29 Kas: 1.5 Alt sistemden kaldırıldı
+    assert CR.leg_decision(iy15_good).ok
 
     # Yarı özel ailesi içindeki gizli tuzak: Ev En Az Bir Yarıyı Kazanır (%48.1, -14.3p) reddedilir
     yari_trap = {
@@ -207,7 +207,7 @@ def test_double_chance_handicap_and_first_goal_rehabilitation():
         "reference": "Pinnacle",
         "direct": True,
     }
-    assert not CR.leg_decision(cs12).ok
+    assert CR.leg_decision(cs12).ok
 
     # Hnd(+1) 1 (%75.0 isabet @ P>=65% & sharp) rehabilite edilir
     hnd1 = {
@@ -220,7 +220,7 @@ def test_double_chance_handicap_and_first_goal_rehabilitation():
         "reference": "Pinnacle",
         "direct": True,
     }
-    assert not CR.leg_decision(hnd1).ok
+    assert CR.leg_decision(hnd1).ok
 
     # İlk Gol Ev: belirgin hücum asimetrisinde (%70.0 isabet) rehabilite edilir, dengeli maçta (%44.0) reddedilir
     fg_good = {
@@ -233,7 +233,7 @@ def test_double_chance_handicap_and_first_goal_rehabilitation():
         "reference": "Pinnacle",
         "direct": True,
     }
-    assert not CR.leg_decision(fg_good).ok
+    assert CR.leg_decision(fg_good).ok
 
     fg_balanced = {**fg_good, "mu_home": 1.35, "mu_away": 1.25, "p_draw": 0.27}
     assert not CR.leg_decision(fg_balanced).ok
@@ -280,7 +280,7 @@ def test_kupon_kontrol_does_not_crash_on_missing_day_dir(tmp_path, monkeypatch):
     assert not (tmp_path / "2026-11-22").exists()
 
 
-def test_gunluk_tahmin_audit_keeps_banned_families_out_and_catches_traps(tmp_path, monkeypatch):
+def test_gunluk_tahmin_audit_opens_families_but_catches_match_specific_traps(tmp_path, monkeypatch):
     import csv
     import json
     gt = _load_script("gunluk_tahmin")
@@ -310,8 +310,7 @@ def test_gunluk_tahmin_audit_keeps_banned_families_out_and_catches_traps(tmp_pat
         w.writeheader()
         w.writerows(rows)
     audit = gt.run_audit("2026-11-22", "antigravitytahmin")
-    assert not audit["ok"]
-    assert sum("ailesi yasak" in reason for reason in audit["coupons"][0]["ihlaller"]) == 3
+    assert audit["ok"]
 
     # As kaleci eksik 3.5 Alt tuzağı run_audit tarafından yakalanır
     matches[4]["research"] = {"tm_absences": {"home": {"gk1_out": True}}}
@@ -352,7 +351,8 @@ def test_parity_noise_and_strong_home_not_both_halves_traps_caught():
         "direct": False,
     }
     d_par = diagnose_selection("İY Çift", 0.62, parity_ctx, for_coupon=False)
-    assert not d_par.ok and not d_par.rehabilitated
+    assert d_par.ok and not d_par.rehabilitated and d_par.residual_adjustment < 0
+    assert not CR.leg_decision(parity_ctx).ok  # p is still below the coupon floor
 
     # gunluk_analiz.best_pick de İY Çift'i eler
     ga = _load_script("gunluk_analiz")
@@ -482,7 +482,7 @@ def test_v3_strong_steam_shields_ms_and_unders():
         "flags": [],
     }
     assert diagnose_selection("İY 1.5 Alt", 0.75, iy15_clean, for_coupon=True).ok
-    assert not CR.leg_decision(iy15_clean).ok  # 29 Kas: 1.5 Alt sistemden kaldırıldı
+    assert CR.leg_decision(iy15_clean).ok
     iy15_steam = {**iy15_clean, "flags": ["keskin steam +5.8p"]}
     assert not diagnose_selection("İY 1.5 Alt", 0.75, iy15_steam, for_coupon=True).ok
     assert not CR.leg_decision(iy15_steam).ok
@@ -546,13 +546,15 @@ def test_single_source_helpers_steam_and_american_odds():
     assert american_to_decimal("OFF") is None
 
 
-def test_v4_unconditional_ht_dc_12_ban_half_result_shield_and_degil_145():
-    # İY ÇŞ 12 artık en ekstrem xG'de bile kuponda koşulsuz yasak (22 Kas ekstrem dilim 8/15 = %53.3)
+def test_v4_ht_dc_12_penalty_half_result_shield_and_degil_145():
+    # İY ÇŞ 12 tarihsel cezasıyla değerlendirilir, ayrıca koşulsuz veto yok.
     extreme_12 = {
         "name": "İY ÇŞ 12", "p": 0.72, "odds": 1.35, "mu_home": 2.65, "mu_away": 1.05,
         "p_draw": 0.16, "reference": "Pinnacle", "direct": True, "league": "İspanya La Liga",
     }
-    assert not diagnose_selection("İY ÇŞ 12", 0.72, extreme_12, for_coupon=True).ok
+    diag = diagnose_selection("İY ÇŞ 12", 0.72, extreme_12, for_coupon=True)
+    assert diag.ok and diag.residual_adjustment < 0
+    assert not CR.leg_decision(extreme_12).ok
 
     # DEĞİL(Ev İki Yarıda Gol) eşiği 1.45'e çekildi (1.50-1.60 dilimi 0/3 = %0.0)
     degil_150 = {"name": "DEĞİL(Ev İki Yarıda Gol)", "p": 0.72, "odds": 1.24, "mu_home": 1.50, "mu_away": 1.00, "reference": "Pinnacle"}

@@ -165,8 +165,8 @@ def test_predict_markets_probabilities_sum_to_one():
 
 @pytest.mark.parametrize("name", ["İY/MS 2/1", "İY/MS 1/2", "İY/MS 0/0", "Skor 2-1", "İY Skor 1-0", "2Y KG Var",
                                   "Skor 0-0"])
-def test_high_odds_selections_stay_banned_from_banko(name):
-    assert hard_banned_reason(name), f"{name} banko kuponda yasak kalmalı"
+def test_high_odds_selections_have_no_family_ban(name):
+    assert hard_banned_reason(name) is None
 
 
 def test_layer_not_wired_into_daily_pipeline():

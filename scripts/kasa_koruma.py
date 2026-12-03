@@ -27,7 +27,7 @@ import nesine_kupon as NK  # noqa: E402
 from quantfoot.data import arastirma_notu as AN
 from quantfoot.data.kadro_kontrol import kadro_karar
 from quantfoot import settings as S  # noqa: E402
-from quantfoot.coupons.coupon_rules import BANNED_FAMILIES, banko_shape_violations, calibrate_p, corner_distance_reason, hard_banned_reason, is_draw_leg, portfolio_violations, team_over_allowed, weak_ref_banko_reason  # noqa: E402
+from quantfoot.coupons.coupon_rules import banko_shape_violations, calibrate_p, corner_distance_reason, portfolio_violations, weak_ref_banko_reason  # noqa: E402
 from quantfoot.coupons.pazar_politikasi import policy_reason  # noqa: E402
 from quantfoot.coupons.system_builder import CapitalShieldPlan, PortfolioExposureGuard, SystemLeg, build_capital_shield_plan  # noqa: E402
 from quantfoot.evaluation.self_improve import _build_diag_ctx  # noqa: E402
@@ -114,13 +114,11 @@ def run(
             if not math.isfinite(o) or o < S.MIN_LEG_ODDS or not 0 < raw_p <= 1:
                 continue
             cname = canonical_name(s.get("name"))
-            if not cname or is_draw_leg(cname) or weak_ref_banko_reason(m.get("league"), ref):
+            if not cname or weak_ref_banko_reason(m.get("league"), ref):
                 continue
             if AN.leg_verdict(notes.get(str(m.get("code"))), cname)["durum"] == "veto":
                 continue
             if kadro_karar(m.get("research"), cname)["karar"] == "veto":
-                continue
-            if (classify_family(cname) in BANNED_FAMILIES and not team_over_allowed(cname)) or hard_banned_reason(cname):
                 continue
             direct = bool(s.get("direct"))
             if not direct and not s.get("korner_modeli"):

@@ -10,8 +10,7 @@ kural dışı bacaklar (%48 isabet) kuralına uyanların (%68) çok altında kal
    ya da KAZANDI/KAYBETTİ/TUTTU/YATTI hücresi olamaz. Sonuçlar yalnız ortak sonuç defterinden (Nesine) gelir;
    bilinmeyen sonuç "belirsiz"dir, uydurulmaz.
 3. **Kupon kuralları (KURALLAR.md):** bacak P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak · 2–5 bacak (en çok 6) ·
-   toplam oran < 20 · yasak: beraberlik, maç geneli KG/BTTS ve 2Y KG Var (2Y KG Yok izinli), ilk gol, takım golü (iki yarıda gol atar/atamaz dahil), İY/MS,
-   İY/2Y, skor, çifte şans, handikap.
+   toplam oran < 20 · bahis ailesi tek başına veto değildir.
 
 Kullanım::
 
@@ -37,14 +36,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot import settings as S
 from quantfoot.coupons.coupon_rules import (
-    BANNED_FAMILIES,
     DEFAULT_MIN_LEGS,
     HARD_MAX_LEGS,
     canonical_name,
-    classify_family,
-    hard_banned_reason,
-    team_over_allowed,
-    is_draw_leg,
     match_in_multiple_coupons_reason,
     portfolio_violations,
     banko_shape_violations,
@@ -102,19 +96,6 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None, *, league: s
     raw = (name or "").strip()
     if not raw:
         return ["seçim adı yok"]
-    parts = [x.strip() for x in re.split(r"\s*&\s*|\s+ve\s+", raw) if x.strip()] or [raw]
-    for part in parts:
-        n = canonical_name(part) or part
-        if is_draw_leg(n):
-            issues.append(f"beraberlik yasak: {part}")
-        hard = hard_banned_reason(n)
-        if hard:
-            issues.append(f"{hard}: {part}")
-        fam = classify_family(n)
-        if fam in BANNED_FAMILIES and not team_over_allowed(n):
-            issues.append(f"{fam} ailesi yasak: {part}")
-        if re.search(r"çifte\s*şans|^çş\b|^ÇŞ\b|handikap|^h\s*\d", part, re.IGNORECASE):
-            issues.append(f"çifte şans/handikap yasak: {part}")
     from quantfoot.coupons.pazar_politikasi import policy_reason
     valid_p = p is not None and math.isfinite(p) and 0.0 <= p <= 1.0
     pol = policy_reason(canonical_name(raw) or raw, p if valid_p else None, league, banko=True)
@@ -132,7 +113,7 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None, *, league: s
 
 
 def removed_pick_errors(rows: list[Mapping[str, str]]) -> list[str]:
-    """29 Kas (Ramazan): çifte şans, 0.5 Alt, 1.5 Alt ana seçim olarak da yazılamaz."""
+    """Eski çıktı sözleşmesiyle uyumlu pazar yasağı denetimi."""
     from quantfoot.coupons.pazar_politikasi import user_removed_reason
     out = []
     for r in rows:

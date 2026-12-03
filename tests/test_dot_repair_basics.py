@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize("name", ["0,5 Alt", "İY 1,5 Alt", "MS 1 & 1,5 Alt"])
-def test_removed_goal_market_handles_comma(name):
-    assert user_removed_reason(name)
+def test_formerly_removed_goal_market_handles_comma(name):
+    assert user_removed_reason(name) is None
 
 
 def test_division_accepts_code_and_dated_label_only():
@@ -26,12 +26,12 @@ def test_division_accepts_code_and_dated_label_only():
 
 
 @pytest.mark.parametrize("line", [9.5, 10.5, 13.5])
-def test_corner_under_stays_closed_even_if_old_calibration_allows(line, monkeypatch):
+def test_corner_under_is_available_if_calibration_allows(line, monkeypatch):
     name = f"Korner {line} Alt"
     monkeypatch.setattr(korner_banko, "flag_on", lambda: True)
     monkeypatch.setattr(korner_banko, "valid_selections", lambda: frozenset({name}))
-    assert not korner_banko.banko_name_allowed(name)
-    assert policy_reason(name, .85, "E0", banko=True, policy={})
+    assert korner_banko.banko_name_allowed(name)
+    assert policy_reason(name, .85, "E0", banko=True, policy={}) is None
 
 
 @pytest.mark.parametrize("a,b", [("Real Madrid", "Atletico Madrid"), ("PSV Eindhoven", "FC Eindhoven"),

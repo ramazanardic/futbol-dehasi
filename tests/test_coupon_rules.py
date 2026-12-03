@@ -76,20 +76,15 @@ def test_default_allowlist_is_data_driven():
     assert family_shrunk_residual("Handikap", cal) < cal.max_negative_residual
 
 
-def test_leg_decision_rejects_banned_draw_low_odds_and_low_calibrated_p():
+def test_leg_decision_allows_all_families_but_rejects_bad_odds_and_probability():
     def d(**kw):
         base = {"code": 1, "match": "Ev - Dep", "odds": 1.35, "p": 0.80}
         base.update(kw)
         return leg_decision(base)
 
-    assert d(name="MS 0").ok is False and any("beraberlik" in r for r in d(name="MS 0").reasons)
-    assert d(name="KG Var").ok is False and any("yasak" in r for r in d(name="KG Var").reasons)
-    assert d(name="Ev 1.5 Alt").ok is False
-    assert d(name="Dep İY 0.5 Alt").ok is False
-    assert d(name="İlk Gol Ev").ok is False
-    assert d(name="ÇŞ 1X").ok is False
-    assert d(name="2Y KG Var").ok is False
-    assert d(name="2.5 Üst & KG Yok").ok is False
+    for name in ("MS 0", "KG Var", "Ev 1.5 Alt", "Dep İY 0.5 Alt", "İlk Gol Ev", "ÇŞ 1X",
+                 "2Y KG Var", "2.5 Üst & KG Yok"):
+        assert d(name=name, p=.95).ok, name
     assert d(name="MS 1", odds=1.15).ok is False
     assert d(name="MS 1", odds=2.40).ok
     # %70 ham P, 0.70–0.75 bandı ~1.6 puan kırpılır → tabanın altında
@@ -108,9 +103,9 @@ def test_leg_decision_accepts_good_families_at_high_calibrated_p():
         dec = leg_decision(leg)
         assert dec.ok, (leg["name"], dec.reasons, dec.p_cal)
         assert dec.p_cal >= MIN_CALIBRATED_P
-    # Ramazan'ın kuralı (28 Kas): maç geneli KG, 2Y KG Var ve takım golü ("iki yarıda gol atamaz") yüksek P'de bile yasak
+    # Aile yasağı yok; ham olasılık yerine kalibre P korunur.
     for name in ("KG Yok", "2Y KG Var", "DEĞİL(Ev İki Yarıda Gol)", "DEĞİL(MS 0)"):
-        assert not leg_decision({"code": 7, "match": "K - L", "name": name, "odds": 1.35, "p": 0.80}).ok, name
+        assert leg_decision({"code": 7, "match": "K - L", "name": name, "odds": 1.35, "p": 0.95}).ok, name
     # 2.5 Üst bugün −11 puan; isim kalıbı aile residualinin yerine geçer, yüksek P gerek
     weak_ou = leg_decision({"code": 9, "match": "U - V", "name": "2.5 Üst", "odds": 1.40, "p": 0.70})
     assert weak_ou.ok is False and weak_ou.p_cal < 0.70
@@ -134,12 +129,12 @@ def test_filter_and_one_leg_per_match_highest_calibrated_p():
         {"code": 3, "match": "E - F", "name": "3.5 Alt", "odds": 1.33, "p": 0.76, "league": "İngiltere Premier Lig"},
     ]
     kept = filter_legs(cands)
-    assert {x["name"] for x in kept} == {"MS 1", "İY 0.5 Üst", "3.5 Alt"}
+    assert {x["name"] for x in kept} == {"MS 1", "İY 0.5 Üst", "3.5 Alt", "KG Var"}
     coupon = build_rules_coupon(cands, min_legs=2, prefer_n=2, max_legs=2)
     assert not coupon.short
-    assert [L.match_id for L in coupon.legs] == ["1", "3"]
-    assert coupon.legs[0].name == "İY 0.5 Üst"  # aynı maçtan daha yüksek p_cal
-    assert coupon.total_odds == pytest.approx(1.35 * 1.33)
+    assert {L.match_id for L in coupon.legs} == {"1", "2"}
+    assert next(L.name for L in coupon.legs if L.match_id == "1") == "İY 0.5 Üst"  # aynı maçtan daha yüksek p_cal
+    assert coupon.total_odds == pytest.approx(1.35 * 1.40)
     assert coupon.p_win == pytest.approx(math.prod(L.p_cal for L in coupon.legs))
 
 
@@ -166,7 +161,7 @@ def test_build_rules_coupon_prefers_five_legs_and_reports_shortfall_honestly():
     short = build_rules_coupon([leg(1)])
     assert short.short and short.legs == () and short.p_win == 0.0
     assert any("yalnızca 1 bacak" in n and "kural gevşetilmedi" in n for n in short.notes)
-    empty = build_rules_coupon([leg(1, name="MS 0"), leg(2, name="KG Var")])
+    empty = build_rules_coupon([leg(1, p=.60, name="MS 0"), leg(2, p=.60, name="KG Var")])
     assert empty.short and empty.legs == () and empty.p_win == 0.0
 
 
