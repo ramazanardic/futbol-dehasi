@@ -41,3 +41,17 @@ def test_research_keeps_extra_time_for_rest_but_not_regulation_form():
     assert not match_research._regulation_history(et)
     assert not match_research._regulation_history(compact_tie_win)
     assert match_research._regulation_history(game)
+
+
+def test_daily_archive_collector_uses_explicit_phase_without_shortdetail():
+    import importlib.util
+    from pathlib import Path
+    file = Path(__file__).resolve().parents[1] / 'scripts' / 'arsiv_espn_tara.py'
+    spec = importlib.util.spec_from_file_location('espn_collector_test', file)
+    collector = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(collector)
+    events = [_event('STATUS_FINAL_AET'), _event('STATUS_FINAL_PEN'),
+              _event('STATUS_ABANDONED'), _event(None), _event('STATUS_FULL_TIME')]
+    for e in events:
+        e['uid'] = 's:600~l:123~e:55'
+    assert [r['st'] for r in collector.compact({'events': events})] == ['AET', 'PEN', 'FT']

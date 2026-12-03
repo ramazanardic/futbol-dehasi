@@ -20,7 +20,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from quantfoot.data.arsiv import espn_score_status
+from quantfoot.data.arsiv import espn_completed_phase
 from quantfoot.data.nesine import finished_score_pairs
 from quantfoot.data.oddsmath import _norm_team, _team_sim
 from quantfoot.paths import REPO_ROOT
@@ -45,13 +45,8 @@ def parse_espn_day(payload: dict) -> list[dict]:
     for e in payload.get("events") or []:
         comp = (e.get("competitions") or [{}])[0]
         status = (comp.get("status") or {}).get("type") or {}
-        if status.get("completed") is not True or status.get("state") in ("pre", "in"):
+        if espn_completed_phase(status) != "FT":
             continue
-        name, abbreviation = status.get("name"), status.get("abbreviation")
-        if espn_score_status(name or abbreviation) != "FT":
-            continue
-        if abbreviation and espn_score_status(abbreviation) != "FT":
-            continue  # contradictory phase evidence; no explicit 90-minute score
         slug = (e.get("season") or {}).get("slug", "")
         if "ncaa" in slug or "women" in slug or "womens" in slug:
             continue

@@ -19,6 +19,10 @@ from pathlib import Path
 
 import requests
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.arsiv import espn_completed_phase
+
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
 UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)"}
 SKIP = ("ncaa", "women", "womens", "-w-", "nwsl", "wsl")
@@ -29,7 +33,7 @@ def compact(payload: dict) -> list[dict]:
     for e in payload.get("events") or []:
         comp = (e.get("competitions") or [{}])[0]
         st = (comp.get("status") or {}).get("type", {})
-        if not st.get("completed"):
+        if (phase := espn_completed_phase(st)) is None:
             continue
         slug = (e.get("season") or {}).get("slug", "")
         if any(s in slug for s in SKIP):
@@ -39,7 +43,7 @@ def compact(payload: dict) -> list[dict]:
             h, a = cs["home"], cs["away"]
             lid = e["uid"].split("~")[1].replace("l:", "")
             out.append({"d": e["date"][:10], "l": lid, "s": slug, "h": h["team"]["displayName"], "a": a["team"]["displayName"],
-                        "hg": int(h["score"]), "ag": int(a["score"]), "st": st.get("shortDetail", "FT")[:8], "id": e.get("id")})
+                        "hg": int(h["score"]), "ag": int(a["score"]), "st": phase, "id": e.get("id")})
         except (KeyError, ValueError, TypeError, IndexError):
             continue
     return out

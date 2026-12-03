@@ -49,6 +49,18 @@ def espn_score_status(status: str | None) -> str | None:
     return None
 
 
+def espn_completed_phase(status: dict) -> str | None:
+    """Require explicit, consistent settlement phase from a completed ESPN event."""
+    if status.get("completed") is not True or status.get("state") in ("pre", "in"):
+        return None
+    name = status.get("name")
+    if name and espn_score_status(name) is None:
+        return None  # generic provider completion also covers void/awarded cases
+    phases = {phase for key in ("name", "abbreviation", "shortDetail")
+              if (phase := espn_score_status(status.get(key))) is not None}
+    return phases.pop() if len(phases) == 1 else None
+
+
 # Some openfootball lines place phase annotations after the away team, not the score.
 _PHASE_AFTER_TEAM = re.compile(r"\s+(\([^()]*\b(?:aet|a\.e\.t|pen(?:alties)?|extra time)[^()]*\))\s*$", re.I)
 
