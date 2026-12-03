@@ -205,6 +205,15 @@ Maç önü uyarıları `kupon_kontrol_durum.json` dosyasında ayrıdır. Eski `k
 kanıtsız olasılık farkları yeni özete katılmaz.
 `kupon_kontrol.py ozet` bütün günleri `tahminler/<yapay zekâ>/clv.md`'de toplar.
 
+**CLV raporu (4 Aralık):** `QUANTFOOT_AI=<klasör> python scripts/clv_rapor.py` geçmiş bütün seçimleri (CLV defteri,
+günlük `mac_tahminleri.csv`/`kuponlar.csv`, `degerlendirme/` içindeki yalnız kendi seçimlerin) maç başlangıcına en
+yakın keskin fiyatla karşılaştırır ve `tahminler/<yapay zekâ>/takip/clv_raporu.md` (+ `.json`) yazar. Kapanış:
+günün `nesine_history.jsonl`'u, `references.json`'un git geçmişindeki her anlık görüntüsü ve football-data Betfair
+borsası kapanışı (BFEC). İki ölçü: **keskin CLV** = p_kapanış / p_seçim − 1 (aynı kaynak, Nesine marjından bağımsız)
+ve **Nesine CLV** = Nesine oranı × p_kapanış − 1. Yalnız doğrudan fiyatlanan pazarlar; son keskin fiyat maçtan 6
+saatten eskiyse (`--max-kapanis-saat`) kapanış sayılmaz. Ağ kullanmaz; `gunluk_tahmin.py` her çalıştırmanın sonunda
+çağırır, hatası kupon sonucunu değiştirmez.
+
 
 ```bash
 python scripts/nesine_kupon.py --hedef 10                                   # matematiksel en iyi
