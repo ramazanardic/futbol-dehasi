@@ -142,6 +142,13 @@ def test_fpl_short_names_match_and_alerts(tmp_path):
     assert "Ev: 1. kaleci eksik" in w["alerts"]
 
 
+def test_verified_aliases_select_the_right_squad():
+    teams = {"Paris FC": {}, "Paris Saint-Germain": {}, "Çaykur Rizespor": {}}
+    assert W.match_any("Paris SG", teams) == "Paris Saint-Germain"
+    assert W.match_any("Paris SG", {"Paris FC": {}}) is None
+    assert W.match_any("Rizespor", teams) == "Çaykur Rizespor"
+
+
 def test_normalize_does_not_create_teams_or_overwrite_espn(tmp_path):
     ctx = _ctx(tmp_path)
     rec = {"home": "Alpha FC", "away": "Beta FC", "research": {"teams": {}, "flags": []}}

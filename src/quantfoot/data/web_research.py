@@ -381,7 +381,8 @@ ALIAS = {"man utd": "manchester united", "man united": "manchester united", "man
          "sheffield utd": "sheffield united", "sheff utd": "sheffield united", "sheff wed": "sheffield wednesday",
          "west brom": "west bromwich albion", "qpr": "queens park rangers", "leicester": "leicester city",
          "norwich": "norwich city", "stoke": "stoke city", "swansea": "swansea city", "cardiff": "cardiff city",
-         "hull": "hull city", "coventry": "coventry city", "ipswich": "ipswich town", "luton": "luton town"}
+         "hull": "hull city", "coventry": "coventry city", "ipswich": "ipswich town", "luton": "luton town",
+         "paris sg": "paris saint germain", "rizespor": "çaykur rizespor"}
 
 
 def variants(name: str) -> list[str]:
