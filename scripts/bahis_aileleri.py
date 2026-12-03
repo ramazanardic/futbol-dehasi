@@ -248,7 +248,10 @@ def build_day(date: str, *, window: str | None = None) -> Path:
             continue
         row = by_code.get(code)
         if row is None:
-            row = {"code": m["code"], "kickoff": m["kickoff"], "match": f"{m['home']} - {m['away']}", "league": m["league"]}
+            # Same shape as a derin_tahmin row, so later readers (update_table, simulasyon) never hit a missing key.
+            row = {"code": m["code"], "kickoff": m["kickoff"], "kickoff_iso": m.get("kickoff_iso"),
+                   "match": f"{m['home']} - {m['away']}", "league": m["league"], "legs": [], "pick": None,
+                   "dropped": [], "espn": False}
             rows.append(row)
             by_code[code] = row
         games, ft_only = games_for(m, row) if m.get("status") == "fiyatlandı" else (None, False)

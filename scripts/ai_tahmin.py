@@ -28,6 +28,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from quantfoot.data.nesine import betting_day
 from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
 from kupon_dosyalari import coupon_group, latest_coupons

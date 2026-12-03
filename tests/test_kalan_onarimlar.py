@@ -49,3 +49,40 @@ def test_k14_timed_scorer_respects_minutes_on_pitch():
     combo = price_bet_builder(["Yedek: İlk Golü Atar"], j, players={"Yedek": sub}).probability
     assert combo == pytest.approx(single, rel=0.05)  # eskiden ~14× şişiyordu
     assert math.isfinite(combo)
+
+
+def test_ai_tahmin_runs_without_pythonpath():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    env["QUANTFOOT_AI"] = "claudetahmin"
+    res = subprocess.run([sys.executable, str(root / "scripts" / "ai_tahmin.py"), "--help"],
+                         cwd=str(root.parent), env=env, capture_output=True, timeout=60)
+    assert res.returncode == 0, res.stderr.decode(errors="replace")[-400:]
+
+
+def test_update_table_tolerates_family_only_rows(tmp_path, monkeypatch):
+    import csv
+    import datetime as dt
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    monkeypatch.setenv("QUANTFOOT_AI", "claudetahmin")
+    import derin_tahmin as dtah
+
+    day = "2099-01-01"
+    monkeypatch.setattr(dtah, "AREA", tmp_path)
+    (tmp_path / day).mkdir()
+    ko = dt.datetime(2099, 1, 1, 20, 0, tzinfo=dtah.TSI)
+    with (tmp_path / day / "mac_tahminleri.csv").open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["nesine_kodu", "kickoff_iso", "secim_adi", "not"])
+        w.writeheader()
+        w.writerow({"nesine_kodu": "7", "kickoff_iso": ko.isoformat(), "secim_adi": "", "not": ""})
+    family_only = {"code": "7", "kickoff": ko.strftime("%Y-%m-%d %H:%M"), "kickoff_iso": ko.isoformat(),
+                   "match": "A - B", "league": "X", "families": []}
+    dtah.update_table(day, [family_only])  # eskiden KeyError: 'pick'

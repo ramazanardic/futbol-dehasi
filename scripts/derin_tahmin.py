@@ -246,7 +246,7 @@ def update_table(date: str, rows: list[dict]) -> int:
                 continue
         if kickoff <= dt.datetime.now(TSI):
             continue
-        pk = r["pick"]
+        pk = r.get("pick")
         if pk:
             hist = "-" if pk.get("mean") is None else f"%{100 * pk['mean']:.0f}"
             t.update({"ana_secim_pazar": pk["market"], "ana_secim": pk["sel"], "nesine_oran": pk["odds"], "secim_adi": pk["name"],
