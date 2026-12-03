@@ -19,6 +19,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -81,6 +82,50 @@ def _get(obj: Any, *names: str, default: Any = None) -> Any:
 Offered = Callable[..., bool | None]
 
 
+def _parse_opt_bool(val: Any) -> bool | None:
+    if val is None:
+        return None
+    if isinstance(val, bool) or type(val).__name__ == "bool_":
+        return bool(val)
+    if isinstance(val, (int, float)):
+        if isinstance(val, float) and math.isnan(val):
+            return None
+        if val == 0:
+            return False
+        if val == 1:
+            return True
+        return None
+    s = str(val).strip().lower()
+    if not s:
+        return None
+    if s in {"1", "1.0", "true", "evet", "yes"}:
+        return True
+    if s in {"0", "0.0", "false", "hayir", "hayır", "no"}:
+        return False
+    return None
+
+
+def _safe_float(val: Any, default: float) -> float:
+    if val is None:
+        return default
+    if isinstance(val, bool) or type(val).__name__ == "bool_":
+        return math.nan
+    try:
+        s = str(val).strip().replace(",", ".") if isinstance(val, str) else val
+        if s == "":
+            return default
+        return float(s)
+    except (TypeError, ValueError):
+        return math.nan
+
+
+def _opt_finite_float(val: Any) -> float | None:
+    if val is None:
+        return None
+    f = _safe_float(val, math.nan)
+    return f if math.isfinite(f) else None
+
+
 def bulletin_offered(bulletin: Mapping[Any, Mapping[str, float]] | None) -> Offered:
     """Nesine bülten okuması ({kod: {seçim anahtarı: oran}}) → (kod, anahtar) açık mı? Bülten yoksa None (bilinmiyor)."""
     if bulletin is None:
@@ -89,12 +134,14 @@ def bulletin_offered(bulletin: Mapping[Any, Mapping[str, float]] | None) -> Offe
 
         unknown.odds_of = lambda code, key, name=None: None  # type: ignore[attr-defined]
         return unknown
-    norm = {str(k): v for k, v in bulletin.items()}
+    norm = {str(k): v for k, v in bulletin.items()} if isinstance(bulletin, Mapping) else {}
 
     def _lookup(code: Any, key: Any, name: str | None = None) -> tuple[bool | None, float | None]:
         sel = norm.get(str(code))
         if sel is None:
             return False, None    # maç bültende yok (başlamış / kaldırılmış)
+        if not isinstance(sel, Mapping) or not sel:
+            return False, None
         lookup_key = key
         if lookup_key is None:
             if not name or not any(str(k).startswith("name:") for k in sel):
@@ -103,9 +150,9 @@ def bulletin_offered(bulletin: Mapping[Any, Mapping[str, float]] | None) -> Offe
         elif lookup_key not in sel and name and f"name:{name}" in sel:
             lookup_key = f"name:{name}"
         o = sel.get(lookup_key)
-        if o is None:
+        if o is None or isinstance(o, bool):
             return False, None
-        val = float(o)
+        val = _safe_float(o, math.nan)
         if math.isfinite(val) and val > 1.01:
             return True, val
         return False, None
@@ -128,32 +175,78 @@ def bulletin_book(events: Iterable[Any], key_fn: Callable[[Any], str] | None = N
     for e in events:
         book = out.setdefault(str(e.code), {})
         for s in e.selections:
-            book[f"name:{s.name}"] = min(book.get(f"name:{s.name}", s.odds), s.odds)
+            val = _safe_float(getattr(s, "odds", None), math.nan)
+            if not (math.isfinite(val) and val > 1.01):
+                book.setdefault(f"name:{s.name}", 0.0)
+                if key_fn is not None:
+                    book.setdefault(key_fn(s), 0.0)
+                continue
+            prev = book.get(f"name:{s.name}")
+            book[f"name:{s.name}"] = val if (prev is None or prev <= 1.01) else min(prev, val)
             if key_fn is not None:
-                book[key_fn(s)] = s.odds
+                book[key_fn(s)] = val
     return out
 
 
-_SHARP_REF_PREFIXES = (
-    "PINNACLE",
-    "SMARKETS",
-    "MATCHBOOK",
-    "BETFAIR",
-    "BETINASIA",
-    "ODDSMATH (BETINASIA",
-    "ODDSMATH (BORSA",
-)
+_SHARP_BASE_NAMES = frozenset({
+    "pinnacle",
+    "smarkets",
+    "matchbook",
+    "betfair",
+    "betfair exchange",
+    "betfair borsası",
+    "betfair borsasi",
+    "betinasia",
+})
+_SHARP_EXACT_SOURCES = _SHARP_BASE_NAMES | frozenset({
+    "oddsmath (betinasia/pinnacle)",
+    "oddsmath (betinasia)",
+    "oddsmath (borsa)",
+})
+_SHARP_ALLOWED_TAGS = frozenset({
+    "borsa",
+    "football-data",
+    "theoddsapi",
+    "exchange",
+    "keskin konsensüs",
+    "keskin konsensus",
+})
+
+
+def _single_sharp(part: str) -> bool:
+    p = part.strip().lower()
+    if p in _SHARP_EXACT_SOURCES:
+        return True
+    m = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", p)
+    if m:
+        head, tag = m.group(1).strip(), m.group(2).strip()
+        return head in _SHARP_BASE_NAMES and tag in _SHARP_ALLOWED_TAGS
+    return False
 
 
 def _is_known_sharp_ref(ref: str) -> bool:
-    s = ref.strip()
+    s = " ".join((ref or "").split())
     if not s:
         return False
-    u = s.upper()
-    if "[ORTA]" in u or u.startswith(("ESPN", "MODEL", "NESINE", "NESİNE")):
+    low = s.lower()
+    if "[orta]" in low:
         return False
-    parts = [p.strip().upper() for p in s.split("+") if p.strip()]
-    return bool(parts) and all(part.startswith(_SHARP_REF_PREFIXES) for part in parts)
+    if _single_sharp(low):
+        return True
+    if "+" in low:
+        m = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", low)
+        if m and m.group(2).strip() in _SHARP_ALLOWED_TAGS:
+            tag = m.group(2).strip()
+            tokens = [t.strip() for t in m.group(1).split("+")]
+            if len(tokens) >= 2 and all(tokens):
+                if tag in {"keskin konsensüs", "keskin konsensus"}:
+                    return all(t in (_SHARP_BASE_NAMES | {"oddsmath"}) for t in tokens) and any(
+                        t in _SHARP_BASE_NAMES for t in tokens
+                    )
+                return all(t in _SHARP_BASE_NAMES for t in tokens)
+        parts = [t.strip() for t in low.split("+")]
+        return len(parts) >= 2 and all(_single_sharp(p) for p in parts)
+    return False
 
 
 def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
@@ -164,20 +257,25 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
     if match is None and _get(obj, "home") is not None:
         match = f"{_get(obj, 'home')} - {_get(obj, 'away')}"
     label = f"{match or code} {name}".strip()
-    odds = float(_get(obj, "odds", "offered_odds", "nesine_odds", default=0.0))
-    p = float(_get(obj, "p", "probability", "prob", "fair_prob", "P", default=0.0))
-    p_sharp, p_model = _get(obj, "p_sharp", default=None), _get(obj, "p_model", "model_p", default=None)
-    if p_sharp is not None and p_model is not None and not _get(obj, "live", default=False):
+    odds = _safe_float(_get(obj, "odds", "offered_odds", "nesine_odds", default=0.0), 0.0)
+    p = _safe_float(_get(obj, "p", "probability", "prob", "fair_prob", "P", default=0.0), 0.0)
+    live = bool(_parse_opt_bool(_get(obj, "live", default=None)))
+    p_sharp = _opt_finite_float(_get(obj, "p_sharp", default=None))
+    p_model = _opt_finite_float(_get(obj, "p_model", "model_p", default=None))
+    if p_sharp is not None and p_model is not None and not live:
         # model ile keskin fiyat ayrı verilmişse aile ağırlığıyla karıştır (çoğu ailede w = 0 → piyasa) ve
         # bacağın kendi P'sinden iyimser olanını değil, düşüğünü kullan
         from quantfoot.markets.blend import blend_probability, family_of
-        pb = blend_probability(family_of(str(name)), float(p_model), float(p_sharp))
+        pb = blend_probability(family_of(str(name)), p_model, p_sharp)
         if pb is not None:
-            p = min(p, pb) if p > 0 else pb
+            p = min(p, pb) if (math.isfinite(p) and p > 0) else pb
     ref = str(_get(obj, "reference", default="") or "").strip()
     tier = _get(obj, "tier", default=None)
-    sharp = _get(obj, "sharp_ref", default=None)
-    if sharp is None:
+    raw_sharp = _get(obj, "sharp_ref", default=None)
+    if raw_sharp is not None:
+        parsed_sharp = _parse_opt_bool(raw_sharp)
+        sharp = False if parsed_sharp is None else parsed_sharp
+    else:
         # nesine_kupon: tier "keskin"/"orta"; doğrulama alanı boş ya da tanınmayan kaynaksa fail-closed (False)
         if tier is not None:
             sharp = str(tier).strip().lower() == "keskin"
@@ -187,7 +285,12 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
             sharp = _is_known_sharp_ref(ref)
         else:
             sharp = False
-    off = _get(obj, "offered", default=None)
+    raw_off = _get(obj, "offered", default=None)
+    if raw_off is not None:
+        parsed_off = _parse_opt_bool(raw_off)
+        off: bool | None = False if parsed_off is None else parsed_off
+    else:
+        off = None
     if offered is not None:
         code_key = _get(obj, "key", default=None)
         sel_name = str(name) if name else None
@@ -200,26 +303,27 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
             if live_odds is not None and math.isfinite(float(live_odds)) and float(live_odds) > 1.01:
                 odds = float(live_odds)
     flags = tuple(_get(obj, "red_flags", default=()) or ())
-    est = _get(obj, "odds_is_estimated", default=None)
+    est = _parse_opt_bool(_get(obj, "odds_is_estimated", default=None))
     if est is True:
         off = False
     elif off is None and est is False:
         off = True
-    direct = _get(obj, "direct", default=None)
+    direct = _parse_opt_bool(_get(obj, "direct", default=None))
     league = _get(obj, "league", "lig", default=None)
-    p_draw = _get(obj, "p_draw", default=None)
+    p_draw = _opt_finite_float(_get(obj, "p_draw", default=None))
     f1x2 = _get(obj, "fair_1x2", default=None)
     if p_draw is None and isinstance(f1x2, (list, tuple)) and len(f1x2) == 3:
-        p_draw = f1x2[1]
-    p_over25 = _get(obj, "p_over25", default=None)
+        p_draw = _opt_finite_float(f1x2[1])
+    p_over25 = _opt_finite_float(_get(obj, "p_over25", default=None))
+    p_market = _opt_finite_float(_get(obj, "p_market", "market_prob", default=None))
     return BankoLeg(match_id=str(code), label=label, odds=odds, p=p, offered=bool(off),
-                    sharp_ref=bool(sharp), live=bool(_get(obj, "live", default=False)),
-                    p_market=_get(obj, "p_market", "market_prob", default=None), red_flags=flags,
-                    direct=None if direct is None else bool(direct), league=str(league) if league else None,
+                    sharp_ref=bool(sharp), live=live,
+                    p_market=p_market, red_flags=flags,
+                    direct=direct, league=str(league) if league else None,
                     family=selection_family(str(name)) if name else None, name=str(name) if name else None,
-                    p_draw=None if p_draw is None else float(p_draw), p_over25=None if p_over25 is None else float(p_over25),
-                    p_model=None if p_model is None else float(p_model), p_sharp=None if p_sharp is None else float(p_sharp),
-                    rehabilitated=bool(_get(obj, "rehabilitated", default=False)))
+                    p_draw=p_draw, p_over25=p_over25,
+                    p_model=p_model, p_sharp=p_sharp,
+                    rehabilitated=bool(_parse_opt_bool(_get(obj, "rehabilitated", default=None))))
 
 
 def guard_legs(legs: Iterable[Any], mode: str = DEFAULT_MODE, *, open_exposure: Mapping[Any, int] | None = None,

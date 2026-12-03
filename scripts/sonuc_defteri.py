@@ -143,12 +143,14 @@ def _ticket_legs(ticket: dict) -> list[dict]:
     out = []
     for leg in legs:
         ko = recorded_kickoff(leg)
+        raw_p = leg.get("p") if leg.get("p") is not None else leg.get("probability")
         row = {"code": leg.get("code"), "match": leg.get("match"), "home": leg.get("home"), "away": leg.get("away"),
                "league": leg.get("league"), "ko": ko.astimezone(ISTANBUL).strftime("%Y-%m-%d %H:%M") if ko else "",
                "kickoff_iso": ko.isoformat() if ko else None, "market": leg.get("market"),
                "sel": leg.get("sel") or leg.get("selection"), "name": leg.get("name") or leg.get("selection"),
-               "odds": float(leg["odds"]), "p": float(leg.get("p") or leg.get("probability") or 0),
-               "p_market": leg.get("p_market") or leg.get("market_prob"), "live": bool(leg.get("live"))}
+               "odds": KM._safe_float(leg.get("odds"), math.nan), "p": KM._safe_float(raw_p, 0.0),
+               "p_market": leg.get("p_market") or leg.get("market_prob"),
+               "live": bool(KM._parse_opt_bool(leg.get("live")))}
         for k in ("offered", "tier", "reference", "sharp_ref", "direct", "key",
                   "p_draw", "p_over25", "p_model", "p_sharp", "red_flags"):
             if k in leg:
