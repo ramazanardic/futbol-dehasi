@@ -274,9 +274,14 @@ def fetch_api_football_references(
             continue
         try:
             rf = requests.get(f"{API_FOOTBALL_BASE}/fixtures", params={"date": day_str}, headers=headers, timeout=timeout)
+            if rf.status_code == 429:
+                return all_refs
             if rf.status_code != 200:
                 continue
-            fx_list = (rf.json() or {}).get("response") or []
+            rf_json = rf.json() or {}
+            if rf_json.get("errors"):
+                return all_refs
+            fx_list = rf_json.get("response") or []
         except (requests.RequestException, ValueError):
             continue
 
@@ -287,8 +292,8 @@ def fetch_api_football_references(
         }
         if not fx_by_id:
             if cached is not None:  # e.g. a date the free plan does not serve: do not ask again within the TTL
-                cached.parent.mkdir(parents=True, exist_ok=True)
-                cached.write_text("[]", encoding="utf-8")
+                from quantfoot.paths import atomic_write_text
+                atomic_write_text(cached, "[]")
             continue
 
         odds_items: list[dict[str, Any]] = []
@@ -302,9 +307,13 @@ def fetch_api_football_references(
                     headers=headers,
                     timeout=timeout,
                 )
+                if ro.status_code == 429:
+                    return all_refs
                 if ro.status_code != 200:
                     break
                 js = ro.json() or {}
+                if js.get("errors"):
+                    return all_refs
             except (requests.RequestException, ValueError):
                 break
             odds_items.extend(js.get("response") or [])
@@ -315,7 +324,7 @@ def fetch_api_football_references(
         day_refs = parse_api_football_odds(fx_by_id, odds_items, fetched_utc=ts)
         all_refs.extend(day_refs)
         if cached is not None and odds_items:
-            cached.parent.mkdir(parents=True, exist_ok=True)
-            cached.write_text(json.dumps(day_refs, ensure_ascii=False, default=str), encoding="utf-8")
+            from quantfoot.paths import atomic_write_json
+            atomic_write_json(cached, day_refs, default=str)
 
     return all_refs

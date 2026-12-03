@@ -1,14 +1,28 @@
 """The timestamp prototype uses a disposable local signer, never a real network service."""
 import datetime as dt
+from pathlib import Path
 import shutil
 import subprocess
 
 import pytest
 
 
+def _find_openssl() -> str | None:
+    found = shutil.which("openssl")
+    if found:
+        return found
+    for candidate in (
+        Path(r"C:\Program Files\Git\usr\bin\openssl.exe"),
+        Path(r"C:\Program Files\OpenSSL-Win64\bin\openssl.exe"),
+    ):
+        if candidate.exists():
+            return str(candidate)
+    return None
+
+
 @pytest.fixture
 def authority(tmp_path):
-    openssl = shutil.which("openssl")
+    openssl = _find_openssl()
     if not openssl:
         pytest.skip("OpenSSL unavailable")
 

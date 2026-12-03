@@ -100,7 +100,7 @@ def parse_details(payload: dict) -> dict[str, Any]:
     c = (payload or {}).get("content") or {}
     header = (payload or {}).get("header") or {}
     st = header.get("status") or {}
-    out: dict[str, Any] = {"red": [st.get("numberOfHomeRedCards") or 0, st.get("numberOfAwayRedCards") or 0],
+    out: dict[str, Any] = {"red": [st.get("numberOfHomeRedCards"), st.get("numberOfAwayRedCards")],
                            "stats": {"home": {}, "away": {}}}
     teams = header.get("teams") or []
     if len(teams) == 2:
@@ -112,6 +112,9 @@ def parse_details(payload: dict) -> dict[str, Any]:
             vals = s.get("stats") or []
             if k and len(vals) == 2 and vals[0] is not None and k not in out["stats"]["home"]:
                 out["stats"]["home"][k], out["stats"]["away"][k] = _num(vals[0]), _num(vals[1])
+    for idx, side in enumerate(("home", "away")):
+        if out["red"][idx] is None and out["stats"][side].get("red") is not None:
+            out["red"][idx] = int(out["stats"][side]["red"])
     info = ((c.get("matchFacts") or {}).get("infoBox")) or {}
     if info.get("Referee"):
         out["referee"] = info["Referee"].get("text")

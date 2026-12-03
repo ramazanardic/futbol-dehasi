@@ -29,6 +29,7 @@ import math
 import os
 from pathlib import Path
 import re
+import threading
 import time
 import unicodedata
 from typing import Any, Callable
@@ -38,7 +39,7 @@ import requests
 from quantfoot.data.api_budget import ApiBudget, cap
 from quantfoot.data.weather import evaluate_hourly_weather
 from quantfoot.evaluation.forecast_timing import aware_timestamp
-from quantfoot.paths import REPO_ROOT
+from quantfoot.paths import REPO_ROOT, atomic_write_json
 
 AF_BASE = "https://v3.football.api-sports.io"
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
@@ -146,12 +147,19 @@ class CachedHttp:
                  fetch: Callable[[str, dict, dict], tuple[int, Any]] | None = None) -> None:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self._local = threading.local()
         self._fetch = fetch or self._requests_fetch
         self.errors: list[str] = []
 
-    @staticmethod
-    def _requests_fetch(url: str, params: dict, headers: dict) -> tuple[int, Any]:
-        r = requests.get(url, params=params, headers=headers, timeout=15)
+    def _session(self) -> requests.Session:
+        sess = getattr(self._local, "session", None)
+        if sess is None:
+            sess = requests.Session()
+            self._local.session = sess
+        return sess
+
+    def _requests_fetch(self, url: str, params: dict, headers: dict) -> tuple[int, Any]:
+        r = self._session().get(url, params=params, headers=headers, timeout=15)
         ctype = r.headers.get("content-type", "")
         return r.status_code, (r.json() if "json" in ctype else r.text)
 
@@ -164,9 +172,12 @@ class CachedHttp:
         params = params or {}
         p = self._path(url, params)
         if p.exists():
-            rec = json.loads(p.read_text(encoding="utf-8"))
-            if ttl_s is None or time.time() - rec["t"] < ttl_s:
-                return rec["body"]
+            try:
+                rec = json.loads(p.read_text(encoding="utf-8"))
+                if ttl_s is None or time.time() - rec["t"] < ttl_s:
+                    return rec["body"]
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
         if before_fetch:
             before_fetch()
         try:
@@ -178,7 +189,10 @@ class CachedHttp:
             self.errors.append(f"{url}: HTTP {status}")
             return None
         if not (isinstance(body, dict) and body.get("errors")):  # plan/kota hataları önbelleğe alınmaz
-            p.write_text(json.dumps({"t": time.time(), "url": url, "params": params, "body": body}), encoding="utf-8")
+            try:
+                atomic_write_json(p, {"t": time.time(), "url": url, "params": params, "body": body})
+            except OSError:
+                pass
         return body
 
     def peek(self, url: str, params: dict | None = None, *, before: dt.datetime | None = None) -> Any:

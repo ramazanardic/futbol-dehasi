@@ -20,21 +20,12 @@ from scipy.special import gammaln
 
 def devig2(odds: tuple[float, float] | list[float]) -> float:
     """Power devig of a two-way quote; returns the fair probability of the first outcome."""
+    from quantfoot.markets.devig import devig
+
     a, b = float(odds[0]), float(odds[1])
     if a <= 1.0 or b <= 1.0:
         raise ValueError(f"Odds must exceed 1.0, got {odds!r}")
-    lo, hi = 0.1, 10.0
-    k = 1.0
-    for _ in range(70):
-        k = (lo + hi) / 2
-        s = (1 / a) ** k + (1 / b) ** k
-        if s > 1:
-            lo = k
-        else:
-            hi = k
-    p = (1 / a) ** k
-    q = (1 / b) ** k
-    return p / (p + q)
+    return float(devig([a, b], method="power").probabilities[0])
 
 
 def com_pmf(lam: float, nu: float, n: int = 20) -> np.ndarray:

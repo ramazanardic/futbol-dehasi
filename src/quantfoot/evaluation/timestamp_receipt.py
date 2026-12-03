@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import shutil
 import subprocess
 import tempfile
 from typing import Mapping
@@ -46,8 +47,21 @@ def _read_limited(path: Path) -> bytes:
     return data
 
 
+def _openssl_exe() -> str:
+    found = shutil.which("openssl")
+    if found:
+        return found
+    for candidate in (
+        Path(r"C:\Program Files\Git\usr\bin\openssl.exe"),
+        Path(r"C:\Program Files\OpenSSL-Win64\bin\openssl.exe"),
+    ):
+        if candidate.exists():
+            return str(candidate)
+    return "openssl"
+
+
 def _openssl(*opts: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["openssl", "ts", *opts], capture_output=True, timeout=10, check=True,
+    return subprocess.run([_openssl_exe(), "ts", *opts], capture_output=True, timeout=10, check=True,
                           env={**os.environ, "LC_ALL": "C"})
 
 

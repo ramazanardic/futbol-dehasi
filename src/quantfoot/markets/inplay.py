@@ -22,7 +22,7 @@ from scipy.optimize import minimize
 from scipy.stats import poisson
 
 INTENSITY_SLOPE = 0.4
-RED_SELF, RED_OPP = 0.75, 1.20
+RED_SELF, RED_OPP = 0.72, 1.34
 TRAIL_BOOST, LEAD_DAMP = 1.10, 0.95
 TRAIL_BOOST_2, LEAD_DAMP_2 = 1.18, 0.90  # Maia et al. (2023): 2+ goal deficit urgency
 HAWKES_ALPHA_SCORER = 0.14               # Ayana et al. (2025): short-term post-goal burst
@@ -240,18 +240,9 @@ def devig_power(odds: list[float]) -> list[float] | None:
         return None
     if prices.ndim != 1 or not prices.size or not (np.isfinite(prices) & (prices > 1.0)).all():
         return None
-    inv = 1.0 / prices
-    if inv.sum() <= 1.0:
-        return list(inv / inv.sum())
-    lo, hi = 1.0, 10.0
-    for _ in range(80):
-        k = (lo + hi) / 2
-        if (inv ** k).sum() > 1.0:
-            lo = k
-        else:
-            hi = k
-    p = inv ** ((lo + hi) / 2)
-    return list(p / p.sum())
+    from quantfoot.markets.devig import devig
+
+    return list(float(x) for x in devig(prices, method="power").probabilities)
 
 
 def kelly_stake(prob: float, odds: float, bankroll: float, multiplier: float = 0.25, cap_frac: float = 0.2,

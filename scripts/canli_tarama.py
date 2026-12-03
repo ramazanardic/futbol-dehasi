@@ -26,10 +26,20 @@ from quantfoot import settings as S  # noqa: E402
 from quantfoot.data import fotmob as fmb  # noqa: E402
 from quantfoot.data import live_scan as ls  # noqa: E402
 from quantfoot.data.match_dossier import CachedHttp  # noqa: E402
-from quantfoot.paths import ai_area  # noqa: E402
+from quantfoot.paths import ai_area, atomic_write_json  # noqa: E402
 
 UA = {"User-Agent": "QuantFoot/3.0 (kisisel arastirma; okuma)", "Accept": "application/json"}
 PRE_REFRESH_S = 30 * 60
+
+
+def _read_json(path: Path, default: dict) -> dict:
+    if not path.exists():
+        return dict(default)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else dict(default)
+    except (OSError, ValueError):
+        return dict(default)
 
 
 def _get(url: str, params: dict | None = None, timeout: float = 12.0) -> dict | None:
@@ -43,18 +53,20 @@ def _get(url: str, params: dict | None = None, timeout: float = 12.0) -> dict | 
 def load_prematch(folder: Path, now: float, fetch=_get) -> dict[int, dict]:
     """Maç öncesi Nesine fiyatlarını önbellekte tut: başlayan maç bültenden düşse de son fiyatı kalır."""
     f = folder / "on_bulten.json"
-    data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"t": 0, "events": {}}
-    if now - data.get("t", 0) > PRE_REFRESH_S:
+    data = _read_json(f, {"t": 0, "events": {}})
+    events_raw = data.get("events") if isinstance(data.get("events"), dict) else {}
+    if now - (data.get("t") or 0) > PRE_REFRESH_S:
         payload = fetch(ls.NESINE_PRE_URL, None, 25.0)
         if payload:
             fresh = ls.parse_nesine_prematch(payload)
-            ev = {int(k): v for k, v in data["events"].items()}
+            ev = {int(k): v for k, v in events_raw.items()}
             ev.update(fresh)
             cutoff = (now - 36 * 3600) * 1000
             ev = {k: v for k, v in ev.items() if (v.get("kickoff_ms") or 0) >= cutoff}
             data = {"t": now, "events": {str(k): v for k, v in ev.items()}}
-            f.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    return {int(k): v for k, v in data["events"].items()}
+            atomic_write_json(f, data)
+            events_raw = data["events"]
+    return {int(k): v for k, v in events_raw.items()}
 
 
 def annotate_banko(ops: list[dict]) -> None:
@@ -124,9 +136,9 @@ def scan_once(args: argparse.Namespace, folder: Path, fetch=_get, now: dt.dateti
     annotate_banko(ops)
     stats["opportunities"] = len(ops)
     sf = folder / "durum.json"
-    state = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
+    state = _read_json(sf, {})
     fresh = ls.dedupe(ops, state, now)
-    sf.write_text(json.dumps(state), encoding="utf-8")
+    atomic_write_json(sf, state)
     stats["new"] = len(fresh)
     if fresh:
         day = now.strftime("%Y-%m-%d")

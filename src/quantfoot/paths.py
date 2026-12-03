@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
+import tempfile
+from typing import Any
 
 VALID_AIS = frozenset({
     "claudetahmin",
@@ -142,3 +145,34 @@ class LazyAiName:
 
     def __getattr__(self, name):
         return getattr(ai_name(), name)
+
+
+def atomic_write_text(path: Path | str, text: str, encoding: str = "utf-8") -> None:
+    """Write text atomically via a temporary file in the same directory."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding=encoding, dir=target.parent, delete=False) as fh:
+            tmp = Path(fh.name)
+            fh.write(text)
+        os.replace(tmp, target)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
+def atomic_write_json(
+    path: Path | str,
+    data: Any,
+    *,
+    ensure_ascii: bool = False,
+    indent: int | None = None,
+    default: Any = None,
+    trailing_newline: bool = False,
+) -> None:
+    """Serialize JSON and write atomically."""
+    payload = json.dumps(data, ensure_ascii=ensure_ascii, indent=indent, default=default)
+    if trailing_newline:
+        payload += "\n"
+    atomic_write_text(path, payload, encoding="utf-8")

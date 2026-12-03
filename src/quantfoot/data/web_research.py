@@ -77,12 +77,30 @@ class Http:
     def __init__(self, cache_dir: Path = CACHE, timeout: float = TIMEOUT_S, min_gap: float = 0.15,
                  session: requests.Session | None = None, now: Callable[[], float] = time.time):
         self.dir, self.timeout, self.min_gap, self.now = Path(cache_dir), timeout, min_gap, now
-        self.s = session or requests.Session()
-        self.s.headers["User-Agent"] = UA
+        self._fixed_session = session
+        if self._fixed_session is not None:
+            self._fixed_session.headers["User-Agent"] = UA
+        self._local = threading.local()
         self.log: list[dict] = []
         self._lock = threading.Lock()
         self._last: dict[str, float] = {}
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+
+    @property
+    def s(self) -> requests.Session:
+        if self._fixed_session is not None:
+            return self._fixed_session
+        sess = getattr(self._local, "session", None)
+        if sess is None:
+            sess = requests.Session()
+            sess.headers["User-Agent"] = UA
+            self._local.session = sess
+        return sess
+
+    @s.setter
+    def s(self, value: requests.Session) -> None:
+        self._fixed_session = value
+        self._fixed_session.headers["User-Agent"] = UA
 
     def _path(self, url: str, params: dict | None) -> Path:
         h = hashlib.sha1(json.dumps([url, params or {}], sort_keys=True).encode()).hexdigest()[:20]
@@ -147,8 +165,8 @@ class Http:
                          "zaman": _iso(t0), **({"hata": err} if err else {})})
         if data is not None or err == "HTTP 404":
             try:
-                self.dir.mkdir(parents=True, exist_ok=True)
-                f.write_text(json.dumps({"t": t0, "data": data}, ensure_ascii=False), encoding="utf-8")
+                from quantfoot.paths import atomic_write_json
+                atomic_write_json(f, {"t": t0, "data": data})
             except OSError:
                 pass
         return data

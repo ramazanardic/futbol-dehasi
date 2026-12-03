@@ -5,20 +5,33 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.stats import norm
+from scipy.stats import t as student_t
 from sklearn.metrics import log_loss
 
 from quantfoot.strategy.kelly import kelly_fraction
 
 
+def _normalize_probs(probs: np.ndarray) -> np.ndarray:
+    arr = np.asarray(probs, dtype=float)
+    if arr.ndim != 2 or arr.shape[1] == 0:
+        return arr
+    arr = np.nan_to_num(arr, nan=0.0, posinf=0.0, neginf=0.0)
+    arr = np.clip(arr, 0.0, None)
+    sums = arr.sum(axis=1, keepdims=True)
+    k = arr.shape[1]
+    return np.where(sums > 0.0, arr / np.where(sums > 0.0, sums, 1.0), 1.0 / k)
+
+
 def multiclass_log_loss(probs: np.ndarray, y_idx: np.ndarray) -> float:
     """Compute multi-class cross-entropy log-loss."""
-    labels = list(range(probs.shape[1]))
-    return float(log_loss(y_idx, probs, labels=labels))
+    probs_n = _normalize_probs(probs)
+    labels = list(range(probs_n.shape[1]))
+    return float(log_loss(y_idx, probs_n, labels=labels))
 
 
 def ranked_probability_score(probs: np.ndarray, y_idx: np.ndarray) -> float:
     """Compute Ranked Probability Score (Constantinou & Fenton, 2012) for ordinal outcomes."""
+    probs = _normalize_probs(probs)
     n, k = probs.shape
     y_oh = np.zeros((n, k), dtype=float)
     y_oh[np.arange(n), y_idx] = 1.0
@@ -29,6 +42,7 @@ def ranked_probability_score(probs: np.ndarray, y_idx: np.ndarray) -> float:
 
 def multiclass_brier(probs: np.ndarray, y_idx: np.ndarray) -> float:
     """Compute multi-class Brier score."""
+    probs = _normalize_probs(probs)
     n, k = probs.shape
     y_oh = np.zeros((n, k), dtype=float)
     y_oh[np.arange(n), y_idx] = 1.0
@@ -37,6 +51,7 @@ def multiclass_brier(probs: np.ndarray, y_idx: np.ndarray) -> float:
 
 def classwise_ece(probs: np.ndarray, y_idx: np.ndarray, n_bins: int = 10) -> float:
     """Compute mean classwise Expected Calibration Error (ECE)."""
+    probs = _normalize_probs(probs)
     bins = np.linspace(0.0, 1.0, n_bins + 1)
     ece_total = 0.0
     for c in range(probs.shape[1]):
@@ -62,8 +77,12 @@ def betting_metrics(returns: np.ndarray, odds_taken: np.ndarray | None = None) -
 
     roi = float(np.mean(returns))
     std = float(np.std(returns, ddof=1)) if n > 1 else 0.0
-    t_stat = (roi / (std / math.sqrt(n))) if std > 1e-12 else 0.0
-    p_val = float(1.0 - norm.cdf(t_stat)) if std > 1e-12 else 1.0
+    if n > 1 and std > 1e-12:
+        t_stat = roi / (std / math.sqrt(n))
+        p_val = float(student_t.sf(t_stat, df=n - 1))
+    else:
+        t_stat = 0.0
+        p_val = 1.0
     sharpe = (roi / std) if std > 1e-12 else 0.0
     avg_odd = float(np.mean(odds_taken)) if odds_taken is not None and len(odds_taken) == n else 0.0
 

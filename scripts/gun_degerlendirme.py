@@ -505,11 +505,13 @@ def main() -> None:
                     raise RuntimeError(f"{ai} için önceki tahminler eksik, mevcut karne korundu")
     except (RuntimeError, OSError, ValueError) as exc:
         ap.exit(2, f"Değerlendirme tamamlanamadı: {exc}\n")
+    from quantfoot.paths import atomic_write_json, atomic_write_text
+
     OUT.mkdir(exist_ok=True)
-    (OUT / f"{args.tarih}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
-    (OUT / f"{args.tarih}.md").write_text(to_markdown(rep), encoding="utf-8")
-    (OUT / "derin_arastirma_ozet.md").write_text(cumulative_verdicts(), encoding="utf-8")
-    VERDICT_STATS.write_text(json.dumps(verdict_totals()[1], ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_write_json(OUT / f"{args.tarih}.json", rep, indent=1)
+    atomic_write_text(OUT / f"{args.tarih}.md", to_markdown(rep))
+    atomic_write_text(OUT / "derin_arastirma_ozet.md", cumulative_verdicts())
+    atomic_write_json(VERDICT_STATS, verdict_totals()[1], indent=1)
     print(f"{args.tarih}: {len(rep['ais'])} yapay zekâ, {len(rep['matches'])} bitmiş maç -> degerlendirme/{args.tarih}.md")
 
 

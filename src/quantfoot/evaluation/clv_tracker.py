@@ -217,7 +217,9 @@ def brier_decomposition(
         w = cnt / n
         p_bar = float(np.mean(yp[mask]))
         o_bar = float(np.mean(yt[mask]))
-        mcb += w * ((p_bar - o_bar) ** 2)
+        var_p = float(np.var(yp[mask]))
+        cov_py = float(np.mean((yp[mask] - p_bar) * (yt[mask] - o_bar)))
+        mcb += w * ((p_bar - o_bar) ** 2 + var_p - 2.0 * cov_py)
         dsc += w * ((o_bar - base_rate) ** 2)
         ece += w * abs(p_bar - o_bar)
 

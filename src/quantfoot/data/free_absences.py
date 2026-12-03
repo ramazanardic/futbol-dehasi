@@ -165,18 +165,23 @@ def fetch_af_injuries(day: str, budget=None, key: str | None = None,
     cache_dir = Path(cache_dir) if cache_dir is not None else CACHE
     f = cache_dir / f"af_injuries_{day}.json"
     if f.exists():
-        return af_injury_records(json.loads(f.read_text(encoding="utf-8")))
+        try:
+            return af_injury_records(json.loads(f.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            pass
     key = _live_key(key)
     budget = _budget_or_none(budget)
     if not key or budget is None or not budget.spend(1, f"injuries?date={day}"):
         return {}
     r = requests.get(AF_INJURIES, params={"date": day}, headers={"x-apisports-key": key}, timeout=40)
+    if r.status_code == 429:
+        return {}
     r.raise_for_status()
     j = r.json()
-    if j.get("errors"):
+    if not isinstance(j, dict) or j.get("errors"):
         return {}
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+    from quantfoot.paths import atomic_write_json
+    atomic_write_json(f, j)
     return af_injury_records(j)
 
 
@@ -227,12 +232,16 @@ def fetch_af_lineups(fixture_id: int, budget=None, key: str | None = None, cache
     if not key or budget is None or not budget.spend(1, f"lineups?fixture={fixture_id}"):
         return {}
     r = requests.get(AF_LINEUPS, params={"fixture": int(fixture_id)}, headers={"x-apisports-key": key}, timeout=40)
+    if r.status_code == 429:
+        return {}
     r.raise_for_status()
     raw = r.json()
+    if isinstance(raw, dict) and raw.get("errors"):
+        return {}
     records = af_lineup_records(raw, injuries_by_team)
     if complete(records):
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+        from quantfoot.paths import atomic_write_json
+        atomic_write_json(f, raw)
     return records
 
 
@@ -241,18 +250,27 @@ def fetch_af_fixtures(day: str, budget=None, key: str | None = None, cache_dir=N
     cache_dir = Path(cache_dir) if cache_dir is not None else CACHE
     f = cache_dir / f"af_fixtures_{day}.json"
     if f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
+        try:
+            loaded = json.loads(f.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                return loaded
+        except (OSError, ValueError):
+            pass
     key = _live_key(key)
     budget = _budget_or_none(budget)
     if not key or budget is None or not budget.spend(1, f"fixtures?date={day}"):
         return []
     r = requests.get(AF_FIXTURES, params={"date": day}, headers={"x-apisports-key": key}, timeout=40)
+    if r.status_code == 429:
+        return []
     r.raise_for_status()
     j = r.json()
+    if isinstance(j, dict) and j.get("errors"):
+        return []
     rows = [{"id": x["fixture"]["id"], "home": x["teams"]["home"]["name"], "away": x["teams"]["away"]["name"],
-             "kickoff": x["fixture"].get("date")} for x in j.get("response") or [] if (x.get("fixture") or {}).get("id")]
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+             "kickoff": x["fixture"].get("date")} for x in (j.get("response") or []) if (x.get("fixture") or {}).get("id")]
+    from quantfoot.paths import atomic_write_json
+    atomic_write_json(f, rows)
     return rows
 
 
@@ -463,8 +481,8 @@ def fetch_fpl(timeout: int = 30) -> dict[str, dict[str, Any]]:
     if not (f.exists() and (dt.datetime.now().timestamp() - f.stat().st_mtime) < 3600):
         r = requests.get(FPL_BOOTSTRAP, headers=UA, timeout=timeout)
         r.raise_for_status()
-        CACHE.mkdir(parents=True, exist_ok=True)
-        f.write_text(r.text, encoding="utf-8")
+        from quantfoot.paths import atomic_write_text
+        atomic_write_text(f, r.text)
     return fpl_club_records(json.loads(f.read_text(encoding="utf-8")))
 
 

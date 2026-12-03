@@ -19,6 +19,11 @@ from typing import Any
 
 import numpy as np
 
+from quantfoot.markets.inplay import (
+    RED_OPP as RED_OPP_ATTACK_MULT,
+    RED_SELF as RED_OWN_ATTACK_MULT,
+    xg_proxy as _inplay_xg_proxy,
+)
 from quantfoot.markets.tail_goals import DEFAULT_RHO, league_tail_regime, regime_score_matrix
 
 # Cumulative goal fraction by minute checkpoints (empirical club football: 1H ~43.8%, 2H ~56.2%, surge at 75-90+)
@@ -32,9 +37,6 @@ _CUM_CHECKPOINTS: tuple[tuple[float, float], ...] = (
     (90.0, 0.960),
     (95.0, 1.000),
 )
-
-RED_OWN_ATTACK_MULT = 0.72
-RED_OPP_ATTACK_MULT = 1.34
 
 
 def _clip(x: float, lo: float, hi: float) -> float:
@@ -136,9 +138,9 @@ def reprice_inplay(state: InPlayState) -> InPlayPricing:
     live_h = _flt(state.live_xg_home)
     live_a = _flt(state.live_xg_away)
     if live_h is None and state.live_sot_home is not None:
-        live_h = 0.30 * max(0, int(state.live_sot_home))
+        live_h = _inplay_xg_proxy({"sot": max(0, int(state.live_sot_home))})
     if live_a is None and state.live_sot_away is not None:
-        live_a = 0.30 * max(0, int(state.live_sot_away))
+        live_a = _inplay_xg_proxy({"sot": max(0, int(state.live_sot_away))})
 
     if m >= 12.0 and live_h is not None and live_a is not None:
         # Pace-implied full-match xG, capped against early small-sample spikes

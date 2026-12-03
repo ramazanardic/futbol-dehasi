@@ -13,14 +13,33 @@ from typing import Any
 def _sides_for(selection: str) -> set[str]:
     """Which teams the selection leans on for a keeper/core absence veto.
 
-    Overs (gol/korner Üst) are not vetoed for a missing keeper (that can raise totals);
-    unders, clean-sheet-style and the supported side of 1X2 / 'yarıyı kazanır' are.
+    Handles ``DEĞİL(...)`` negation (reverses lean: e.g. ``DEĞİL(MS 1)`` leans away/draw,
+    ``DEĞİL(2.5 Üst)`` leans under -> both keepers matter) and combined ``A & B`` legs.
     """
     n = (selection or "").strip()
-    if n.startswith("DEĞİL(") and n.endswith(")"):
-        n = n[6:-1].strip()
     if not n:
         return {"home", "away"}
+    if n.startswith("DEĞİL(") and n.endswith(")"):
+        inner = n[6:-1].strip()
+        if not inner or "&" in inner:
+            return {"home", "away"}
+        if "Alt" in inner and "Üst" not in inner:
+            return set()
+        if "Üst" in inner and "Alt" not in inner:
+            if inner.startswith("Ev "):
+                return {"away"}
+            if inner.startswith("Dep "):
+                return {"home"}
+            return {"home", "away"}
+        inner_sides = _sides_for(inner)
+        if inner_sides == {"home"}:
+            return {"away"}
+        if inner_sides == {"away"}:
+            return {"home"}
+        return {"home", "away"}
+    if "&" in n:
+        parts = [p.strip() for p in n.split("&") if p.strip()]
+        return set().union(*(_sides_for(part) for part in parts)) if parts else {"home", "away"}
     over = "Üst" in n and "Alt" not in n
     if over:
         return set()

@@ -362,9 +362,9 @@ def save(note: dict[str, Any], day: str, root: Path | None = None) -> Path:
         raise ValueError("; ".join(errs))
     note["bos_alanlar"] = empty_fields(note)
     m = note["mac"]
+    from quantfoot.paths import atomic_write_json
     p = note_path(day, m["kod"], m["ev"], m["dep"], root)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(note, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    atomic_write_json(p, note, indent=1, trailing_newline=True)
     return p
 
 

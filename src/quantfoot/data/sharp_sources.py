@@ -296,9 +296,9 @@ def fetch_the_odds_api_references(
         parsed = parse_the_odds_api_events(payload if isinstance(payload, list) else [], fetched_utc=ts)
         if cached is not None:
             try:
-                cached.parent.mkdir(parents=True, exist_ok=True)
+                from quantfoot.paths import atomic_write_json
                 serializable = [{k: v for k, v in r.items() if k != "kickoff"} for r in parsed]
-                cached.write_text(json.dumps(serializable, ensure_ascii=False), encoding="utf-8")
+                atomic_write_json(cached, serializable)
             except OSError:
                 pass
         all_refs.extend(parsed)
