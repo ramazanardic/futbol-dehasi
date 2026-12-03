@@ -129,14 +129,14 @@ def test_report_measures_open_to_close_and_nesine_value(tmp_path):
     g = rows[(102, "2.5 Alt")]
     assert g["close_source"] == "Matchbook (borsa)" and g["close_gap_h"] == pytest.approx(1.0)
     assert g["close_p"] == pytest.approx(0.6, abs=1e-6)  # fetched_utc'siz bozuk satır (Alt 0.09) kullanılmadı
-    assert g["clv_nesine"] == pytest.approx(1.40 * 0.6 - 1, abs=1e-5)
+    assert g["clv_nesine"] is None and "seçim zamanı" in g["reason"]
     assert g["won"] is True and g["source"] == "mac_tahminleri.csv"
 
     assert rows[(103, "MS 2")]["reason"] == "maç henüz başlamadı" and rows[(103, "MS 2")]["close_p"] is None
     assert rows[(104, "MS 1")]["close_p"] is None and "16 sa" in rows[(104, "MS 1")]["reason"]
 
     assert rep["by_role"]["Kupon bacakları"]["n"] == 1
-    assert rep["overall"]["n_kapanis"] == 2 and rep["overall"]["n_keskin"] == 1
+    assert rep["overall"]["n_kapanis"] == 1 and rep["overall"]["n_keskin"] == 1
     assert rep["by_prob"]["%55–65"]["n"] == 3
     md = R.render_markdown(rep)
     assert "Kupon bacakları" in md and "Alpha - Beta" in md and "Later - Match" not in md.split("## Kapanışlı")[1]
@@ -173,3 +173,60 @@ def test_daily_pipeline_ignores_clv_report_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(G.subprocess, "run", fake_run)
     assert G.main(["--ai", "claudetahmin", "--tarih", "2026-11-21", "--yalniz", "bulten"]) == 0
     assert any(str(c[-1]).endswith("clv_rapor.py") for c in calls)
+
+
+@pytest.mark.parametrize("decision", [None, NOW - dt.timedelta(hours=1), NOW])
+def test_no_clv_without_a_prematch_decision(decision):
+    kickoff = NOW - dt.timedelta(hours=1)
+    observed = kickoff - dt.timedelta(hours=1)
+    pick = R._pick(code=1, selection="MS 1", kickoff=kickoff, decision_at=decision, odds_taken=2.0)
+    hist = {(1, "MS 1"): [
+        {"p": p, "at": at, "seen": at, "kickoff": kickoff, "source": "Smarkets (borsa)",
+         "via": "nesine_history", "nesine_odds": 1 / p}
+        for p, at in [(0.5, observed - dt.timedelta(hours=1)), (0.6, observed)]
+    ]}
+    row = R.evaluate_pick(pick, hist, R.RefIndex([]), max_close_hours=6, now=NOW)
+    assert row["close_p"] == 0.6
+    assert row["clv_sharp"] is None
+    assert row["clv_nesine"] is None
+    assert row["nesine_move"] is None
+    assert "seçim zamanı" in row["reason"]
+
+
+@pytest.mark.parametrize("open_at", [None, NOW - dt.timedelta(hours=2)])
+def test_ledger_opening_requires_timestamp_at_or_before_decision(open_at):
+    kickoff = NOW - dt.timedelta(hours=1)
+    pick = R._pick(code=1, selection="MS 1", kickoff=kickoff, decision_at=NOW - dt.timedelta(hours=3),
+                   odds_taken=2.0, p_open_ledger=0.5, open_source_ledger="Smarkets (borsa)", open_at_ledger=open_at)
+    close_at = kickoff - dt.timedelta(minutes=10)
+    hist = {(1, "MS 1"): [{"p": 0.6, "at": close_at, "seen": close_at, "kickoff": kickoff,
+                          "source": "Smarkets (borsa)", "via": "nesine_history", "nesine_odds": 1.7}]}
+    row = R.evaluate_pick(pick, hist, R.RefIndex([]), max_close_hours=6, now=NOW)
+    assert row["clv_sharp"] is None
+    assert row["clv_nesine"] == pytest.approx(0.2)  # seçim oranı ile kapanış karşılaştırması bağımsız
+
+
+def test_open_quote_must_have_been_observed_by_decision():
+    kickoff = NOW - dt.timedelta(hours=1)
+    decision = NOW - dt.timedelta(hours=3)
+    pick = R._pick(code=1, selection="MS 1", kickoff=kickoff, decision_at=decision, odds_taken=2.0)
+    hist = {(1, "MS 1"): [
+        {"p": p, "at": at, "seen": seen, "kickoff": kickoff, "source": "Smarkets (borsa)",
+         "via": "nesine_history", "nesine_odds": 1 / p}
+        for p, at, seen in [
+            (0.5, decision - dt.timedelta(minutes=10), decision + dt.timedelta(minutes=10)),
+            (0.6, kickoff - dt.timedelta(minutes=10), kickoff - dt.timedelta(minutes=5)),
+        ]
+    ]}
+    row = R.evaluate_pick(pick, hist, R.RefIndex([]), max_close_hours=6, now=NOW)
+    assert row["clv_sharp"] is None
+    assert row["clv_nesine"] == pytest.approx(0.2)
+
+
+def test_merge_does_not_borrow_decision_time_from_another_price():
+    base = R._pick(date="2026-11-20", code=1, selection="MS 1", odds_taken=2.0)
+    other = dict(base, odds_taken=1.5, decision_at=NOW, p_open_ledger=0.5, open_at_ledger=NOW)
+    merged, = R.merge_picks([base], [other])
+    assert merged["odds_taken"] == 2.0
+    assert merged["decision_at"] is None
+    assert merged["p_open_ledger"] is None
