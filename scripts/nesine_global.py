@@ -1150,6 +1150,8 @@ def analyze_day(
     use_tm: bool = False,
     use_weather: bool = True,
     all_upcoming_research: bool = False,
+    match_codes: set[int] | None = None,
+    with_web_research: bool = True,
 ) -> tuple[list[dict], dict, list]:
     """Fetch the live Nesine bulletin and price every match of `day` against the best global reference.
 
@@ -1164,10 +1166,15 @@ def analyze_day(
     date = day.isoformat()
     events = [e for e in parse_bulletin(payload) if betting_day(e.kickoff) == date]
     real_events = [e for e in events if not is_synthetic_special(leagues.get(e.league_code, ""), e.home)]
+    target_events = (events if match_codes is None else
+                     [e for e in real_events if e.code in match_codes and dt.datetime.now(TSI) < e.kickoff])
+    if match_codes is not None and not target_events:
+        return [], payload, []
+    target_real = real_events if match_codes is None else target_events
     sharp, generated = global_references()
-    espn = espn_references(_espn_date_keys(real_events))
+    espn = espn_references(_espn_date_keys(target_real))
     om_refs = (
-        fetch_oddsmath_references(real_events, [day.isoformat(), nxt.isoformat()], league_lookup=leagues)
+        fetch_oddsmath_references(target_real, [day.isoformat(), nxt.isoformat()], league_lookup=leagues)
         if use_oddsmath
         else []
     )
@@ -1199,7 +1206,7 @@ def analyze_day(
     refs = _fresh_reference_pool(sharp + toa_refs + op_refs + om_refs + af_refs + espn, dt.datetime.now(dt.timezone.utc))
     owner = _owners(real_events, refs, leagues=leagues)
     out = []
-    for e in sorted(events, key=lambda x: x.kickoff):
+    for e in sorted(target_events, key=lambda x: x.kickoff):
         league = leagues.get(e.league_code, str(e.league_code))
         rec = {"code": e.code, "kickoff": e.kickoff.strftime("%Y-%m-%d %H:%M"), "kickoff_iso": e.kickoff.isoformat(),
                "league": league, "home": e.home, "away": e.away,
@@ -1251,9 +1258,9 @@ def analyze_day(
         out.append(rec)
     if with_research:
         if all_upcoming_research:
-            attach_research(out, events, day, generated, all_upcoming=True)
+            attach_research(out, target_events, day, generated, all_upcoming=True)
         else:
-            attach_research(out, events, day, generated)
+            attach_research(out, target_events, day, generated)
     if use_tm:
         tm_map = fetch_matchday_absences([m for m in out if m.get("price_tier") != "ozel_bahis"])
         if not tm_map:
@@ -1279,7 +1286,7 @@ def analyze_day(
                     tag = f"TM: {al}"
                     if tag not in res["flags"]:
                         res["flags"].append(tag)
-    if web_research.enabled():
+    if with_web_research and web_research.enabled():
         # Form, puan durumu, xG, sakatlık, ilk 11 ve hoca değişiklikleri research["web"] altında tutulur.
         try:
             ws = web_research.attach(out, day, all_upcoming=all_upcoming_research,
@@ -1307,7 +1314,7 @@ def analyze_day(
     for rec in out:
         if rec.get("price_tier") != "ozel_bahis":
             enrich_match_record(rec, as_of=day)
-    return out, payload, events
+    return out, payload, target_events
 
 
 def main() -> None:
