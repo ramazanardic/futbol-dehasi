@@ -93,7 +93,7 @@ def test_global_odds_workflow_is_scheduled_and_monitors_clubelo():
     assert "timeout-minutes: 25" in wf
     assert "clubelo_izle.py" in wf
     assert "schedule:" in wf
-    for cron in ('"0 2 * * *"', '"0 5 * * *"', '"0 10 * * *"', '"0 14 * * *"'):
+    for cron in ('"0 2 * * *"', '"0 5 * * *"', '"0 14 * * *"', '"23 9-21/2 * * *"'):
         assert cron in wf, cron
     # keep manual trigger
     assert "workflow_dispatch:" in wf

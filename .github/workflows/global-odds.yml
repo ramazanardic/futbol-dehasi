@@ -10,18 +10,18 @@ name: global-odds
 # Club Elo is attempted after the odds commit and is monitored if missing/stale.
 
 on:
-  # 05:00, 08:00, 13:00, 17:00 TSİ (Turkey is permanently UTC+3).
+  # 05:00, 08:00, 17:00 TSİ (Turkey is permanently UTC+3).
+  # 3 Ara: repo private -> 2,000 Actions min/month. 13:00 full run dropped (light runs cover it), light every 2 h.
   # Daily: the global bulletin has matches on most days; GitHub cron can lag a few minutes.
   # Manual runs still work (optional light window).
   schedule:
     - cron: "0 2 * * *"   # 05:00 TSİ
     - cron: "0 5 * * *"   # 08:00 TSİ
-    - cron: "0 10 * * *"  # 13:00 TSİ
     - cron: "0 14 * * *"  # 17:00 TSİ
     # 3 Ara: scheduled runs started ~2.5 h late (14:00Z ran 16:24Z), so evening kick-offs missed the 3 h
-    # reference-freshness rule. Hourly light refresh (Smarkets + Matchbook, matches within 4 h) 12:23-00:23 TSİ;
+    # reference-freshness rule. Light refresh every 2 h (Smarkets + Matchbook, matches within 4 h) 12:23-00:23 TSİ;
     # off the top of the hour, where GitHub's cron queue is most congested.
-    - cron: "23 9-21 * * *"
+    - cron: "23 9-21/2 * * *"
   workflow_dispatch:
     inputs:
       light:
@@ -43,7 +43,7 @@ jobs:
     # Sınır 25 dk; veri Club Elo'dan ÖNCE commit edilir, Elo ayrı ve süre sınırlı adımdır.
     timeout-minutes: 25
     env:
-      LIGHT_WINDOW: ${{ github.event.inputs.light || (github.event.schedule == '23 9-21 * * *' && '4' || '') }}
+      LIGHT_WINDOW: ${{ github.event.inputs.light || (github.event.schedule == '23 9-21/2 * * *' && '4' || '') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
