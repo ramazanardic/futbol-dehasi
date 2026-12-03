@@ -67,9 +67,12 @@ def own_analysis(date: str) -> list[dict]:
 
 def _top_score(code, m: dict | None = None) -> str:
     priced = ng.PRICED.get(int(code))
-    if not priced:
-        return ""
-    ft = ng.score_distributions(priced["joint"])["ft"]
+    if priced:
+        ft = ng.score_distributions(priced["joint"])["ft"]
+    else:  # separate process (--hazir-bulten): the bulletin step saved the grid in nesine_global.json
+        ft = ((m or {}).get("score_dist") or {}).get("ft")
+        if not ft:
+            return ""
     if m is not None:
         sels = {s["name"]: float(s["fair_prob"]) for s in m.get("selections") or [] if "name" in s and "fair_prob" in s}
         hit = macro_coherent_top_score(ft, m.get("fair_1x2"), sels.get("2.5 Üst"), sels.get("KG Var"),

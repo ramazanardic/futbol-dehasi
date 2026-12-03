@@ -1621,6 +1621,8 @@ def record_predictions(d: Path, out: list[dict]) -> None:
         }
         if m["code"] in PRICED:
             store[str(m["code"])]["dist"] = score_distributions(PRICED[m["code"]]["joint"])
+        elif m.get("score_dist"):  # a later process (kupon, ai_tahmin) has no in-memory grid; use the saved one
+            store[str(m["code"])]["dist"] = m["score_dist"]
     path.write_text(json.dumps(store, ensure_ascii=False), encoding="utf-8")
 
 
@@ -1647,6 +1649,8 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
     generated_at = quote_time(generated)
     ref_age_h = (now - generated_at).total_seconds() / 3600 if generated_at else None
     for m in out:
+        if m.get("code") in PRICED:  # persist the score grid so later steps (ai_tahmin --hazir-bulten) can read it
+            m["score_dist"] = score_distributions(PRICED[m["code"]]["joint"])
         stamp = quote_time(m.get("ref_fetched_utc"))
         age = (now - stamp).total_seconds() / 3600 if stamp else None
         m["ref_age_hours"] = round(age, 2) if age is not None else None

@@ -86,3 +86,21 @@ def test_update_table_tolerates_family_only_rows(tmp_path, monkeypatch):
     family_only = {"code": "7", "kickoff": ko.strftime("%Y-%m-%d %H:%M"), "kickoff_iso": ko.isoformat(),
                    "match": "A - B", "league": "X", "families": []}
     dtah.update_table(day, [family_only])  # eskiden KeyError: 'pick'
+
+
+def test_top_score_uses_saved_grid_in_a_separate_process(monkeypatch):
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    monkeypatch.setenv("QUANTFOOT_AI", "claudetahmin")
+    import ai_tahmin
+    import nesine_global as ng
+
+    monkeypatch.setattr(ng, "PRICED", {})
+    joint = compute_omni_markets(1.4, 0.9, league="e0").joint
+    m = {"code": 1, "mu_home": 1.4, "mu_away": 0.9, "selections": [],
+         "score_dist": ng.score_distributions(joint)}
+    top = ai_tahmin._top_score(1, m)  # eskiden PRICED boşken hep "" dönüyordu
+    assert top and "-" in top.split(" ")[0]
+    assert ai_tahmin._top_score(2, {"code": 2}) == ""
