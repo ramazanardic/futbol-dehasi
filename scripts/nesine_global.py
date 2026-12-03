@@ -1280,10 +1280,10 @@ def analyze_day(
                     if tag not in res["flags"]:
                         res["flags"].append(tag)
     if web_research.enabled():
-        # Maç başına web-araştırma (yalnız kupona aday maçlar): form, puan durumu, xG, sakat/ilk 11, hoca değişikliği.
-        # Bilgi kaydı (research["web"]); olasılığa dokunmaz. Hata/zaman aşımı ana bülteni bozmaz.
+        # Form, puan durumu, xG, sakatlık, ilk 11 ve hoca değişiklikleri research["web"] altında tutulur.
         try:
-            ws = web_research.attach(out, day, budget_s=240.0)
+            ws = web_research.attach(out, day, all_upcoming=all_upcoming_research,
+                                     budget_s=None if all_upcoming_research else 240.0)
             if verbose:
                 print(f"Web-araştırma: {ws.get('islenen', 0)}/{ws.get('aday', 0)} aday maç, "
                       f"{ws.get('sure_sn')} sn (maç başı {ws.get('mac_basi_sn')} sn)")

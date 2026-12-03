@@ -1,4 +1,4 @@
-"""Maç başına web-araştırma adımı: kupona aday maçlar için herkese açık kaynaklardan takım bilgisi toplar.
+"""Maç başına web-araştırma adımı: herkese açık kaynaklardan takım bilgisi toplar.
 
 Toplananlar (her biri ``kaynak`` + ``zaman`` damgalı, bulunamayan ``"bilinmiyor"``; hiçbir şey uydurulmaz):
   * son 5–10 maç ve skor (ESPN scoreboard + Open Matchday + Nesine sonuç havuzu: ``recent_form``),
@@ -34,6 +34,8 @@ import requests
 
 from quantfoot.data import free_absences as FA
 from quantfoot.data import recent_form as RF
+from quantfoot.data.fixture_time import recorded_kickoff
+from quantfoot.data.match_dossier import name_similarity
 from quantfoot.data.oddsmath import _norm_team, _team_sim
 from quantfoot.paths import REPO_ROOT
 
@@ -379,7 +381,8 @@ ALIAS = {"man utd": "manchester united", "man united": "manchester united", "man
          "sheffield utd": "sheffield united", "sheff utd": "sheffield united", "sheff wed": "sheffield wednesday",
          "west brom": "west bromwich albion", "qpr": "queens park rangers", "leicester": "leicester city",
          "norwich": "norwich city", "stoke": "stoke city", "swansea": "swansea city", "cardiff": "cardiff city",
-         "hull": "hull city", "coventry": "coventry city", "ipswich": "ipswich town", "luton": "luton town"}
+         "hull": "hull city", "coventry": "coventry city", "ipswich": "ipswich town", "luton": "luton town",
+         "paris sg": "paris saint germain", "rizespor": "çaykur rizespor"}
 
 
 def variants(name: str) -> list[str]:
@@ -393,28 +396,29 @@ def variants(name: str) -> list[str]:
     return out
 
 
-def resolve_any(name: str, idx: dict, cache: dict) -> str | None:
-    for v in variants(name):
-        k = RF.resolve_team(v, idx, cache)
-        if k:
-            return k
-    return None
+def team_history(name: str, idx: dict) -> list[dict]:
+    """Keep only records matching the full team identity or an explicit alias."""
+    names = variants(name)
+    for k in dict.fromkeys(_norm_team(v) for v in names):
+        games = [g for g in idx.get(k, []) if any(name_similarity(g["team"], v) == 1.0 for v in names)]
+        if games:
+            return games
+    return []
 
 
 def match_any(name: str, names: dict | None) -> str | None:
-    for v in variants(name):
-        k = FA._match_key(v, names) if names else None
-        if k:
-            return k
-    return None
+    names = names or {}
+    if name in names:
+        return name
+    aliases = variants(name)
+    matches = [k for k in names if any(name_similarity(k, v) == 1.0 for v in aliases)]
+    return matches[0] if len(matches) == 1 else None
 
 
 # ---------------------------------------------------------------------------- takım kaydı
-def last_games(key: str | None, idx: dict, asof: str, n: int = 10) -> list[dict]:
-    if not key:
-        return []
+def last_games(history: list[dict], asof: str, n: int = 10) -> list[dict]:
     lo = (dt.date.fromisoformat(asof) - dt.timedelta(days=RF.WINDOW_DAYS)).isoformat()
-    g = [m for m in idx.get(key, []) if lo <= m["day"] < asof][-n:]
+    g = [m for m in history if lo <= m["day"] < asof][-n:]
     return [{"tarih": m["day"], "rakip": m.get("opp", UNKNOWN), "saha": m["venue"], "skor": f"{m['gf']}-{m['ga']}",
              "sonuc": "G" if m["gf"] > m["ga"] else "M" if m["gf"] < m["ga"] else "B", "kaynak": m["src"],
              **({"xg_vekil": round(m["xf"], 2)} if m.get("xf") is not None else {})} for m in g]
@@ -437,21 +441,30 @@ def _espn_xg(team_stats: dict | None) -> dict | None:
 def team_block(name: str, side: str, ctx: Ctx, espn_rec: dict | None) -> tuple[dict, list[str]]:
     """Tek takım için normalize kayıt + bilinmeyen alan listesi."""
     unknown: list[str] = []
-    key = resolve_any(name, ctx.idx, ctx.cache)
-    games = last_games(key, ctx.idx, ctx.asof, 10)
+    history = team_history(name, ctx.idx)
+    games = last_games(history, ctx.asof)
     blk: dict[str, Any] = {"name": name}
     if games:
         blk["son_maclar"] = games
         blk["form"] = "".join(g["sonuc"] for g in games[-5:])
         blk["gol_ort"] = {"n": len(games), "atilan": round(sum(int(g["skor"].split("-")[0]) for g in games) / len(games), 2),
                           "yenen": round(sum(int(g["skor"].split("-")[1]) for g in games) / len(games), 2)}
-        f = RF.team_form(key, ctx.idx, ctx.asof)
+        f = RF.team_form(name, {name: history}, ctx.asof)
         if f and f["n_xg"] >= 3:
             blk["xg_vekil"] = {"xf": round(f["xf"], 2), "xa": round(f["xa"], 2), "n": f["n_xg"],
                                "kaynak": "şut tabanlı Poisson vekili (gerçek xG değil)"}
         league = (f or {}).get("lig") or ""
+        blk["ev_dep_formu"] = {}
+        for venue in ("ev", "dep"):
+            recent = last_games([g for g in history if g["venue"] == venue], ctx.asof, 5)
+            if recent:
+                form = "".join(g["sonuc"] for g in recent)
+                blk["ev_dep_formu"][venue] = {"n": len(recent), "form": form,
+                                             "beraberlik": form.count("B")}
+            else:
+                unknown.append(f"{side}.{venue}_formu")
     else:
-        unknown.append(f"{side}.son_maclar")
+        unknown += [f"{side}.son_maclar", f"{side}.ev_formu", f"{side}.dep_formu"]
         league = ""
     blk["lig_kodu"] = league or None
     xg = _espn_xg((espn_rec or {}).get("team_stats"))
@@ -493,7 +506,6 @@ class Ctx:
         self.asof, self.http = asof, http
         self.pool = pool if pool is not None else refresh_pool(asof, http)[0]
         self.idx = RF.build_index(self.pool)
-        self.cache: dict = {}
         self.om_tables = {lg: table_from_pool(self.pool, lg, asof) for lg in {r.get("league") for r in self.pool if r.get("league")}}
         self.fpl, self.af, self.lineups = fpl, af, lineups or {}
         self.tm: dict = {}  # Transfermarkt (data/sakatlar, Firecrawl ile GitHub'da çekilir)
@@ -636,12 +648,16 @@ def summarize_log(log: list[dict]) -> dict[str, dict]:
     return agg
 
 
-def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: Http | None = None, budget_s: float = 240.0,
-           max_matches: int = 80, ctx: Ctx | None = None, verbose: bool = False) -> dict:
-    """Aday maçlara web-araştırma adımını uygular (yalnız kupona aday maçlar). Toplam süre ``budget_s`` ile sınırlı;
-    sınır aşılırsa kalan maçlar atlanır. Dönüş: özet (maç sayısı, ortalama sn/maç, kaynak sayıları)."""
+def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: Http | None = None, budget_s: float | None = 240.0,
+           max_matches: int = 80, ctx: Ctx | None = None, verbose: bool = False, all_upcoming: bool = False) -> dict:
+    """Research all unstarted matches or the bounded coupon candidate pool."""
     shield = FA.enabled() if shield is None else shield
-    cands = [m for m in out if is_candidate(m)][:max_matches]
+    if all_upcoming:
+        now = dt.datetime.now(dt.timezone.utc)
+        cands = [m for m in out if m.get("price_tier") != "ozel_bahis"
+                 and (ko := recorded_kickoff(m)) is not None and ko > now]
+    else:
+        cands = [m for m in out if is_candidate(m)][:max_matches]
     summary = {"aday": len(cands), "islenen": 0, "atlanan_sure": 0, "sure_sn": 0.0}
     if not cands:
         return summary
@@ -674,7 +690,7 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
     summary["havuz_hazirlik_sn"] = round(time.time() - t0, 1)
     per = []
     for m in cands:
-        if time.time() - t0 > budget_s:
+        if budget_s is not None and time.time() - t0 > budget_s:
             summary["atlanan_sure"] += 1
             continue
         w = research_match(m, ctx)

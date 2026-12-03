@@ -56,10 +56,10 @@ def step_commands(date: str, targets: list[float], py: str = sys.executable,
     if ai:
         dogrula += ["--ai", ai]
     return {
-        "bulten": [[py, f"{s}/nesine_global.py", "--date", date]],
+        "bulten": [[py, f"{s}/nesine_global.py", "--date", date, "--tum-istatistikler"]],
         "tahmin": [[py, f"{s}/ai_tahmin.py", "--tarih", date]],
         "derin": [
-            [py, f"{s}/derin_tahmin.py", "--tarih", date],
+            [py, f"{s}/derin_tahmin.py", "--tarih", date, "--tum-istatistikler"],
             [py, f"{s}/simulasyon.py", "--tarih", date],
             [py, f"{s}/ekstrem_gol_analiz.py", "--tarih", date],
         ],
@@ -355,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hedef", type=float, nargs="*", default=[DEFAULT_TARGET],
                     help="Banko kupon hedef toplam oranları (varsayılan 2,5; boş verilirse kupon kurulmaz)")
     ap.add_argument("--yalniz", nargs="*", choices=STEPS, help="Yalnız bu adımlar (varsayılan: hepsi)")
-    ap.add_argument("--derin-veri", action="store_true", help="Başlamamış tüm maçlarda fiyat durumundan bağımsız takım araştırması")
+    ap.add_argument("--derin-veri", action="store_true", help="Başlamamış tüm maçlarda takım araştırması (varsayılan)")
     ap.add_argument("--atla", nargs="*", choices=STEPS, default=[], help="Bu adımları atla")
     ap.add_argument("--kuru", action="store_true", help="Komutları yazdır, çalıştırma")
     args = ap.parse_args(argv)
@@ -376,9 +376,6 @@ def main(argv: list[str] | None = None) -> int:
     cmds = step_commands(args.tarih, list(args.hedef), ai=ai)
     if "bulten" in steps and "tahmin" in steps[steps.index("bulten") + 1:]:
         cmds["tahmin"][0].append("--hazir-bulten")
-    if args.derin_veri:
-        cmds["bulten"][0].append("--tum-istatistikler")
-        cmds["derin"][0].append("--tum-istatistikler")
     print(f"Ortak sistem — {ai} — {args.tarih}: {', '.join(steps)}")
     try:
         from quantfoot.data.api_budget import default_budget

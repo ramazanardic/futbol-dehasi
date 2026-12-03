@@ -22,6 +22,8 @@ def test_step_order_and_banko_mode():
     assert cmds["bulten"][0][1].endswith("nesine_global.py")
     assert cmds["tahmin"][0][1].endswith("ai_tahmin.py")
     assert cmds["derin"][0][1].endswith("derin_tahmin.py")
+    assert "--tum-istatistikler" in cmds["bulten"][0]
+    assert "--tum-istatistikler" in cmds["derin"][0]
     assert cmds["not"][0][1].endswith("mac_web_arastirma.py")
     assert "--not-uret" in cmds["not"][0]
     assert cmds["dogrula"][0][1].endswith("ai_cikti_dogrula.py")

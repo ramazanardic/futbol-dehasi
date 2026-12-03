@@ -334,7 +334,8 @@ def main() -> None:
         row["en_yuksek_5"] = top_five(ms[str(row["code"])], calibration)
     (out / "derin_tahminler.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     (out / "derin_tahminler.md").write_text(to_markdown(args.tarih, rows), encoding="utf-8")
-    (out / "derin_tahminler_ayrinti.md").write_text(dr.to_markdown(args.tarih, [r for r in rows if r["legs"]]), encoding="utf-8")
+    detail_rows = rows if args.tum_istatistikler else [r for r in rows if r["legs"]]
+    (out / "derin_tahminler_ayrinti.md").write_text(dr.to_markdown(args.tarih, detail_rows), encoding="utf-8")
     n = update_table(args.tarih, rows)
     import bahis_aileleri
     bahis_aileleri.build_day(args.tarih, window=args.saat)  # every bet family of every match, with probabilities -> bahis_aileleri.md

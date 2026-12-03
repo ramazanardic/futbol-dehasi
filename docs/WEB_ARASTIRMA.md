@@ -1,7 +1,7 @@
 # Maç başına web-araştırma adımı
 
-`src/quantfoot/data/web_research.py` — günlük analizde (`nesine_global.build`) fiyatlama ve ESPN araştırmasından sonra,
-**yalnız kupona aday maçlar** için (fiyatlanmış, özel bahis değil, en az bir seçimi P ≥ 0,62 ve oran ≥ 1,20) çalışır.
+`src/quantfoot/data/web_research.py` günlük analizde fiyatlama ve ESPN araştırmasından sonra başlamamış
+gerçek maçların tamamını tarar. Kupon yenilemesinin aday taraması kendi kapsamıyla çalışabilir.
 Elle: `python scripts/mac_web_arastirma.py --tarih 2026-11-22`. Kapatmak: `QF_WEB_RESEARCH=0`.
 
 Günlük hatta `gunluk_tahmin.py` adımı `not` `scripts/mac_web_arastirma.py --not-uret` çalıştırır; kalan boş alanlar `--not-yaz` ile doldurulur. **Yalnız `--not-uret` ile üretilmiş boş kabuk araştırılmış sayılmaz.** Özet: `tahminler/<AI>/<gün>/arastirma_ozet.md`. Not olasılığı değiştirmez, yalnız veto/uyarı yazar.
@@ -16,6 +16,7 @@ kaydının boş alanları (form, last5, table) tamamlanır, üzerine yazılmaz, 
 ```
 research.web = {surum, tarih, sure_sn,
   takimlar.{home,away} = {name, son_maclar[{tarih,rakip,saha,skor,sonuc,kaynak,xg_vekil?}] (≤10), form (son 5), gol_ort,
+      ev_dep_formu.{ev,dep} = {n, form, beraberlik},
       xg {xg,xga,kaynak} | xg_vekil {xf,xa,n,kaynak}, puan_durumu {rank,points,played,…,kaynak},
       hoca_degisikligi [ ... ] | "son 90 günde kayıt yok" | "bilinmiyor", sakat_cezali {..tm_absences şekli..} | "bilinmiyor",
       ilk11 "açıklandı" | "bilinmiyor (…)"},
@@ -24,8 +25,10 @@ research.web = {surum, tarih, sure_sn,
 ```
 
 Her istek `Http` sınıfından geçer: disk önbelleği (TTL), 12 sn zaman aşımı, ana makine başına en az 0,15 sn ara,
-kaynak çökerse eski kopya (`eski: true`, kendi zamanıyla), robots.txt denetimi (Wikipedia). Bulunamayan alan uydurulmaz,
-`"bilinmiyor"` yazılır ve `bilinmiyor[]` listesine eklenir. Toplam süre bütçesi 240 sn; aşılırsa kalan maçlar atlanır.
+kaynak çökerse eski kopya (`eski: true`, kendi zamanıyla), robots.txt denetimi (Wikipedia). Bulunamayan alan
+`"bilinmiyor"` olarak işaretlenir ve `bilinmiyor[]` listesine eklenir. Takım geçmişi ve eksik kaydı için tam takım adı
+veya açıkça tanımlanmış eş ad gerekir. Günlük taramada maç sayısı sınırı uygulanmaz. Kaynak bazındaki zaman aşımı ve
+API kotaları geçerlidir.
 
 ## Kaynaklar: ne alınabildi
 

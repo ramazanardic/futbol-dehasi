@@ -106,11 +106,27 @@ def test_research_match_marks_unknown_and_never_invents(tmp_path):
     w = W.research_match({"home": "Alpha FC", "away": "Nowhere United"}, ctx)
     home, away = w["takimlar"]["home"], w["takimlar"]["away"]
     assert home["form"] and len(home["son_maclar"]) == 4 and home["son_maclar"][0]["rakip"]
+    assert home["ev_dep_formu"] == {
+        "ev": {"n": 2, "form": "GG", "beraberlik": 0},
+        "dep": {"n": 2, "form": "BM", "beraberlik": 1},
+    }
     assert "son_maclar" not in away and "away.son_maclar" in w["bilinmiyor"]
     assert away["sakat_cezali"] == W.UNKNOWN and away["hoca_degisikligi"] == W.UNKNOWN
     assert w["haber"] == W.UNKNOWN and "home.xg" in w["bilinmiyor"]  # xG: ESPN yok + şut verisi yok -> bilinmiyor
     assert home["puan_durumu"]["kaynak"].startswith("Open Matchday")
     assert all("kaynak" in k and "zaman" in k for k in w["kaynaklar"])
+
+
+def test_club_history_and_absences_do_not_inherit_national_team(tmp_path):
+    h = _http(tmp_path, _Resp(404))
+    pool = [_row("2026-11-01", "Ethiopia", "Sudan", 0, 1, src="espn")]
+    af = {"Ethiopia": {**FA._empty_rec("Ethiopia", "fixture"), "gk1_out": True}}
+    ctx = W.Ctx("2026-11-22", h, pool=pool, af=af, wiki=lambda *args: None)
+    result = W.research_match({"home": "Ethiopia Electricity", "away": "Wolaita Dicha"}, ctx)
+    home = result["takimlar"]["home"]
+    assert "son_maclar" not in home
+    assert home["sakat_cezali"] == W.UNKNOWN
+    assert not result["alerts"]
 
 
 def test_espn_zero_xg_is_unknown():
@@ -124,6 +140,13 @@ def test_fpl_short_names_match_and_alerts(tmp_path):
     ctx = _ctx(tmp_path, fpl=fpl)
     w = W.research_match({"home": "Manchester United", "away": "Alpha FC"}, ctx)
     assert "Ev: 1. kaleci eksik" in w["alerts"]
+
+
+def test_verified_aliases_select_the_right_squad():
+    teams = {"Paris FC": {}, "Paris Saint-Germain": {}, "Çaykur Rizespor": {}}
+    assert W.match_any("Paris SG", teams) == "Paris Saint-Germain"
+    assert W.match_any("Paris SG", {"Paris FC": {}}) is None
+    assert W.match_any("Rizespor", teams) == "Çaykur Rizespor"
 
 
 def test_normalize_does_not_create_teams_or_overwrite_espn(tmp_path):
@@ -197,6 +220,23 @@ def test_attach_limits_to_candidates_and_respects_budget(tmp_path):
     out2 = [{"home": "Alpha FC", "away": "Beta FC", **cand}]
     s2 = W.attach(out2, dt.date(2026, 11, 22), shield=False, http=ctx.http, ctx=ctx, budget_s=-1)
     assert s2["islenen"] == 0 and s2["atlanan_sure"] == 1
+
+
+def test_full_web_research_covers_unpriced_fixtures_without_candidate_cap(tmp_path):
+    import datetime as dt
+
+    ctx = _ctx(tmp_path)
+    today = dt.datetime.now(dt.timezone.utc)
+    future = (today + dt.timedelta(hours=1)).isoformat()
+    past = (today - dt.timedelta(hours=1)).isoformat()
+    unpriced = {"home": "Alpha FC", "away": "Beta FC", "status": "fiyat yok", "kickoff_iso": future}
+    rows = [unpriced, {**unpriced, "home": "Gamma FC"}, {**unpriced, "kickoff_iso": past},
+            {**unpriced, "price_tier": "ozel_bahis"}]
+    summary = W.attach(rows, today.date(), all_upcoming=True, max_matches=1, budget_s=None,
+                       ctx=ctx, http=ctx.http, shield=False)
+    assert summary["aday"] == summary["islenen"] == 2
+    assert all("web" in r["research"] for r in rows[:2])
+    assert all("research" not in r for r in rows[2:])
 
 
 def test_refresh_pool_degrades_when_all_sources_down(tmp_path):
