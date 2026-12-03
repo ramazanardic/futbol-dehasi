@@ -36,6 +36,11 @@ from pathlib import Path
 import sys
 from typing import NamedTuple
 
+# Windows: a redirected stdout uses the ANSI code page (cp1254), where "≥" in the help text and messages crashes.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure") and (_stream.encoding or "").lower().replace("-", "") != "utf8":
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_sharp_source, selection_key  # noqa: E402
 from kupon_dosyalari import coupon_group as coupon_group, latest_coupons  # noqa: E402

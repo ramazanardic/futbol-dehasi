@@ -244,3 +244,23 @@ def test_refresh_pool_degrades_when_all_sources_down(tmp_path):
     t0 = time.time()
     pool, st = W.refresh_pool("2026-11-22", h, window=3)
     assert pool == [] and st["espn_gun"] == 0 and time.time() - t0 < 5
+
+
+def test_scoped_history_does_not_mix_clubs_sharing_a_name():
+    from quantfoot.data import recent_form as RF
+    from quantfoot.data.web_research import scoped_history
+
+    def g(day, home, away, league, hg, ag, nh=None, na=None):
+        return {"day": day, "home": home, "away": away, "league": league, "hg": hg, "ag": ag, "src": "t",
+                "nh": nh or home.lower().replace(" fc", ""), "na": na or away.lower().replace(" fc", "")}
+
+    pool = [g("2026-11-10", "Aurora", "Vinto", "BOL", 0, 1, nh="aurora"),
+            g("2026-11-21", "ABB", "Aurora", "BOL", 1, 2, na="aurora"),
+            g("2026-11-21", "Academia del Balompie", "Aurora", "BOL", 1, 2, na="aurora"),  # same game, second name
+            g("2026-11-12", "Aurora FC", "Mixco", "GUA", 0, 1, nh="aurora"),
+            g("2026-11-23", "Marquense", "Aurora FC", "GUA", 2, 1, na="aurora"),
+            g("2026-11-15", "Independiente", "Vinto", "BOL", 1, 1)]
+    idx = RF.build_index(pool)
+    bol = scoped_history("Aurora", "Independiente", idx)
+    assert {x["league"] for x in bol} == {"BOL"} and len(bol) == 2  # Guatemalan club dropped, duplicate kept once
+    assert scoped_history("Aurora", "Unknown Club", idx) == []  # cannot tell the two clubs apart -> unknown

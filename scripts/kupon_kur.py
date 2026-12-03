@@ -31,6 +31,11 @@ import sys
 from quantfoot.markets import korner_banko as kb
 from quantfoot.paths import ai_name
 
+# Windows: a redirected stdout uses the ANSI code page (cp1254), where "≥" in the help text and messages crashes.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure") and (_stream.encoding or "").lower().replace("-", "") != "utf8":
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import api_gecmis as af  # noqa: E402

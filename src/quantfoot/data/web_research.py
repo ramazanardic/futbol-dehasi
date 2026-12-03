@@ -407,6 +407,28 @@ def team_history(name: str, idx: dict) -> list[dict]:
     return []
 
 
+def scoped_history(name: str, opponent: str | None, idx: dict) -> list[dict]:
+    """``team_history`` limited to one club. Different clubs can share a normalized name (Bolivian "Aurora" and
+    Guatemalan "Aurora FC"): when the records carry more than one team spelling across more than one league, only the
+    leagues the opponent also plays in are kept; with no shared league the history is unknown (empty) rather than mixed.
+    The same game listed twice by one source (same day, league, score and venue) is kept once."""
+    games = team_history(name, idx)
+    leagues = {g.get("league") or "" for g in games}
+    if len(leagues) > 1 and len({g["team"] for g in games}) > 1:
+        shared = leagues & {g.get("league") or "" for g in (team_history(opponent, idx) if opponent else [])}
+        if not shared:
+            return []
+        games = [g for g in games if (g.get("league") or "") in shared]
+    seen: set[tuple] = set()
+    out = []
+    for g in games:
+        key = (g["day"], g.get("league"), g["gf"], g["ga"], g["venue"])
+        if key not in seen:
+            seen.add(key)
+            out.append(g)
+    return out
+
+
 def match_any(name: str, names: dict | None) -> str | None:
     names = names or {}
     if name in names:
@@ -457,10 +479,11 @@ def _espn_xg(team_stats: dict | None) -> dict | None:
     return {"xg": x, "xga": xa, "kaynak": "ESPN takım sezon istatistiği"} if x and xa else None
 
 
-def team_block(name: str, side: str, ctx: Ctx, espn_rec: dict | None) -> tuple[dict, list[str]]:
+def team_block(name: str, side: str, ctx: Ctx, espn_rec: dict | None,
+               opponent: str | None = None) -> tuple[dict, list[str]]:
     """Tek takım için normalize kayıt + bilinmeyen alan listesi."""
     unknown: list[str] = []
-    history = team_history(name, ctx.idx)
+    history = scoped_history(name, opponent, ctx.idx)
     games = last_games(history, ctx.asof)
     blk: dict[str, Any] = {"name": name}
     if games:
@@ -572,7 +595,7 @@ def research_match(m: dict, ctx: Ctx) -> dict:
     for side in ("home", "away"):
         espn_rec = (res.get("teams") or {}).get(side)
         try:
-            blk, unk = team_block(m[side], side, ctx, espn_rec)
+            blk, unk = team_block(m[side], side, ctx, espn_rec, m["away" if side == "home" else "home"])
         except Exception as e:  # noqa: BLE001 — tek takımın hatası bültenin geri kalanını bozmasın
             blk, unk = {"name": m[side], "hata": type(e).__name__}, [f"{side}.hepsi"]
         web["bilinmiyor"] += unk
