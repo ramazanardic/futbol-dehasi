@@ -55,3 +55,26 @@ def test_parse_minimal_payload():
     assert ev.odds_of("MS 1") == 2.0 and ev.odds_of("2.5 Üst") == 1.9
     m = market_overrounds(payload)
     assert m["Maç Sonucu"]["margin"] == pytest.approx(1 / 2.0 + 1 / 3.2 + 1 / 3.6 - 1)
+
+def _bulletin_odds_fixture(bad, *, status=1, duplicate=False):
+    def event(code, prices, market_status=1):
+        outcomes = [{"N": n, "O": odd} for n, odd in zip((1, 2, 2 if duplicate and code == 10 else 3), prices)]
+        return {"TYPE": 1, "C": code, "ESD": 1796394000000, "HN": "Home", "AN": "Away",
+                "MA": [{"MTID": 1, "MS": market_status, "OCA": outcomes}]}
+    return {"sg": {"EA": [event(10, [bad, 3.5, 4.5], status), event(11, [2.0, 3.2, 3.6])]}}
+
+
+@pytest.mark.parametrize("bad", [None, "", "askıda", "NaN", "Infinity", float("nan"), float("inf"), True, 1.0])
+def test_invalid_odds_do_not_interrupt_other_bulletin_selections_or_events(bad):
+    payload = _bulletin_odds_fixture(bad)
+    events = parse_bulletin(payload, DEFS)
+    assert [event.code for event in events] == [10, 11]
+    assert [s.odds for s in events[0].selections] == [3.5, 4.5]
+    assert [s.odds for s in events[1].selections] == [2.0, 3.2, 3.6]
+    data = market_overrounds(payload, defs=DEFS)["Maç Sonucu"]
+    assert data == {"n": 1, "margin": pytest.approx(1/2 + 1/3.2 + 1/3.6 - 1)}
+
+
+def test_closed_or_duplicate_outcomes_are_not_counted_in_market_margin():
+    assert market_overrounds(_bulletin_odds_fixture(1.5, status=0), defs=DEFS)["Maç Sonucu"]["n"] == 1
+    assert market_overrounds(_bulletin_odds_fixture(1.5, duplicate=True), defs=DEFS)["Maç Sonucu"]["n"] == 1

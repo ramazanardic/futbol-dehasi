@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import re
 
@@ -236,6 +237,17 @@ def translate(
     return None
 
 
+def _decimal_odds(value: object) -> float | None:
+    """Return an available finite decimal price without inventing a missing quote."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        return None
+    try:
+        odds = float(value)
+    except (ValueError, OverflowError):
+        return None
+    return odds if math.isfinite(odds) and odds > 1.0 else None
+
+
 def parse_bulletin(payload: dict, defs: dict[int, dict] | None = None) -> list[NesineEvent]:
     """Football events (TYPE 1) with translated selections."""
     defs = defs or load_market_definitions()
@@ -252,8 +264,8 @@ def parse_bulletin(payload: dict, defs: dict[int, dict] | None = None) -> list[N
                 # carries its last odds (20 Nov: Sumgayit - Sabah 2,5 Alt/Üst had MS 0 and still entered a coupon)
                 continue
             for oc in m.get("OCA", []):
-                odds = float(oc.get("O", 0))
-                if odds <= 1.0:
+                odds = _decimal_odds(oc.get("O")) if isinstance(oc, dict) else None
+                if odds is None:
                     continue
                 on_label = oc.get("ON")
                 tr = translate(mtid, int(oc["N"]), m.get("SOV"), defs, outcome_name=on_label)
@@ -289,11 +301,27 @@ def market_overrounds(payload: dict, codes: set[int] | None = None, defs: dict[i
         if e.get("TYPE") != 1 or (codes is not None and int(e["C"]) not in codes):
             continue
         for m in e.get("MA", []):
-            d = defs.get(int(m["MTID"]))
-            oca = [o for o in m.get("OCA", []) if float(o.get("O", 0)) > 1.0]
-            if not d or len(oca) != len(d["outcomes"]) or len(oca) < 2:
+            if m.get("MS", 1) != 1:
                 continue
-            acc.setdefault(d["title"].replace("{{handicap}}", "X"), []).append(sum(1.0 / float(o["O"]) for o in oca) - 1.0)
+            d = defs.get(int(m["MTID"]))
+            if not d or len(d["outcomes"]) < 2:
+                continue
+            prices: dict[int, float] = {}
+            for oc in m.get("OCA", []):
+                odds = _decimal_odds(oc.get("O")) if isinstance(oc, dict) else None
+                if odds is None:
+                    break
+                try:
+                    outcome = int(oc["N"])
+                except (KeyError, ValueError, TypeError, OverflowError):
+                    break
+                if outcome in prices or outcome not in d["outcomes"]:
+                    break
+                prices[outcome] = odds
+            else:
+                if prices.keys() == d["outcomes"].keys():
+                    margin = sum(1.0 / odds for odds in prices.values()) - 1.0
+                    acc.setdefault(d["title"].replace("{{handicap}}", "X"), []).append(margin)
     return {k: {"n": len(v), "margin": sum(v) / len(v)} for k, v in acc.items()}
 
 
