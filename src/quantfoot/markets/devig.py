@@ -28,12 +28,14 @@ def book_overround(odds: np.ndarray | list[float]) -> float:
 
 
 def _solve_power(inv: np.ndarray) -> tuple[np.ndarray, float]:
-    fn = lambda exp_k: float(np.sum(inv**exp_k) - 1.0)  # noqa: E731
-    upper = 4.0
-    while fn(upper) > 0.0 and upper < 1024.0:
-        upper *= 2.0
-    k = brentq(fn, 0.25, upper, xtol=1e-10)
-    probs = inv**k
+    logs = np.log(inv)
+    fav = int(np.argmax(logs))
+    others = np.delete(logs, fav)
+    def residual(k):
+        return float(np.expm1(k * logs[fav]) + np.exp(k * others).sum())
+    upper = (np.log(inv.size) + 1.0) / -logs[fav]
+    k = brentq(residual, 1.0, upper, xtol=1e-10)
+    probs = np.exp(k * logs)
     return probs / np.sum(probs), float(k)
 
 
@@ -134,7 +136,7 @@ def _solve_ensemble(inv: np.ndarray) -> tuple[np.ndarray, float]:
 def devig(odds: np.ndarray | list[float], method: DevigMethod = "power") -> DevigResult:
     """Strip bookmaker margin from decimal odds using the requested method."""
     arr = np.asarray(odds, dtype=float)
-    if np.any(arr <= 1.0):
+    if not np.isfinite(arr).all() or np.any(arr <= 1.0):
         raise ValueError(f"All decimal odds must exceed 1.0, got {arr}.")
 
     inv = 1.0 / arr
@@ -164,7 +166,7 @@ def devig_batch(odds_matrix: np.ndarray, method: DevigMethod = "power") -> np.nd
     arr = np.asarray(odds_matrix, dtype=float)
     if arr.ndim != 2:
         raise ValueError("odds_matrix must be 2D of shape (N, K).")
-    if np.any(arr <= 1.0):
+    if not np.isfinite(arr).all() or np.any(arr <= 1.0):
         raise ValueError("All decimal odds must exceed 1.0.")
     if method == "multiplicative":
         inv = 1.0 / arr

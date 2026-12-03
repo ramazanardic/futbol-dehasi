@@ -55,3 +55,90 @@ def test_terminal_requires_same_origin_and_serves_own_reports(tmp_path, monkeypa
             connection.close()
             server.shutdown()
             thread.join()
+
+
+def test_terminal_serves_published_archive_snapshot_without_other_profiles(tmp_path):
+    with TerminalServer(0, tmp_path / "chatgbttahmin") as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        connection = HTTPConnection("127.0.0.1", server.server_port, timeout=4)
+        try:
+            for route, content_type, marker in [
+                ("tahmin-2026-11-21.csv", "text/csv", b"nesine_kodu"),
+                ("kupon-2026-11-21.csv", "text/csv", b"kupon_no"),
+                ("arena-2026-11-20.json", "application/json", b'"2026-11-20"'),
+                ("arena-2026-11-21.json", "application/json", b'"2026-11-21"'),
+                ("arena-2026-11-22.json", "application/json", b'"2026-11-22"'),
+            ]:
+                connection.request("GET", "/terminal/archive/" + route)
+                response = connection.getresponse()
+                assert response.status == 200 and response.getheader("Content-Type").startswith(content_type)
+                assert marker in response.read()
+            connection.request("GET", "/terminal/archive/other.json")
+            response = connection.getresponse()
+            assert response.status == 404
+            response.read()
+        finally:
+            connection.close()
+            server.shutdown()
+            thread.join()
+
+
+def test_terminal_releases_busy_state_if_worker_progress_stream_fails(tmp_path, monkeypatch):
+    import terminal
+
+    class BrokenWorker:
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+        @property
+        def stdout(self):
+            raise RuntimeError("progress stream broke")
+
+    monkeypatch.setattr(terminal.subprocess, "Popen", lambda *args, **kwargs: BrokenWorker())
+    with TerminalServer(0, tmp_path / "chatgbttahmin") as server:
+        server.run = {"state": "running"}
+        server.execute("2026-11-21", "analiz")
+        assert server.run["state"] == "error"
+
+
+def test_terminal_child_runs_with_repo_source_on_pythonpath(tmp_path, monkeypatch):
+    import terminal
+    captured = {}
+    class Worker:
+        stdout = iter(["[bulten] test fixture\n"])
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def wait(self): return 0
+
+    def launch(*args, **kwargs):
+        captured.update(kwargs)
+        return Worker()
+
+    monkeypatch.setattr(terminal.subprocess, "Popen", launch)
+    monkeypatch.delenv("PYTHONPATH", raising=False)
+    with TerminalServer(0, tmp_path / "chatgbttahmin") as server:
+        server.execute("2026-11-21", "analiz")
+        assert server.run["state"] == "finished"
+    assert str(terminal.ROOT / "src") in captured["env"].get("PYTHONPATH", "")
+
+
+def test_terminal_does_not_expose_another_profiles_historical_coupon(tmp_path):
+    with TerminalServer(0, tmp_path / "other-profile") as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        connection = HTTPConnection("127.0.0.1", server.server_port, timeout=4)
+        try:
+            connection.request("GET", "/terminal/archive/kupon-2026-11-21.csv")
+            response = connection.getresponse()
+            assert response.status == 404
+            response.read()
+            connection.request("GET", "/terminal/archive/arena-2026-11-21.json")
+            response = connection.getresponse()
+            assert response.status == 200
+            response.read()
+        finally:
+            connection.close()
+            server.shutdown()
+            thread.join()

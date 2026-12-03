@@ -160,3 +160,24 @@ def test_gun_degerlendirme_settles_corners_when_stats_present():
     assert G.row_name({"secim_adi": ""}, "pazar", "secim", None, {("Korner", "11,5 Alt"): "x"}) is None
     assert G.is_known_selection("Korner 11.5 Alt")
     assert G.row_name({"secim_adi": "", "secim": "Korner 11.5 Alt", "pazar": ""}, "pazar", "secim", None) == "Korner 11.5 Alt"
+
+
+def test_missing_red_card_counts_do_not_become_zero(tmp_path):
+    from quantfoot.evaluation.settlement import football_data_stats
+
+    (tmp_path / "E0.csv").write_text(
+        "Date,HomeTeam,AwayTeam,HC,AC,HY,AY,HR,AR\n21/08/2026,Arsenal,Coventry,8,2,1,1,,0\n",
+        encoding="utf-8",
+    )
+    rec = football_data_stats("Arsenal", "Coventry", "2026-08-21", data_dir=tmp_path)
+    assert rec["corners"] == [8, 2]
+    assert "reds" not in rec
+
+
+def test_extra_time_total_corners_do_not_settle_regulation_market():
+    import gun_degerlendirme as G
+
+    result = {"completed": True, "status": "UZT", "ht": [0, 0], "ft90": [1, 1], "corners": [8, 4]}
+    assert G._settle("Korner 11.5 Üst", result) is None
+    assert G._settle("MS 0", result) is True
+    assert G._settle("Korner 11.5 Üst", {**result, "stats_regulation": True}) is True

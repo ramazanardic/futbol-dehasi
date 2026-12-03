@@ -59,13 +59,14 @@ def _day(tmp_path, kick_iso, p_now, odds_now=1.50, flags=None):
     leg = {"code": 1, "key": "13|3.5 Alt|0", "kickoff": kick_iso[:16].replace("T", " "), "match": "A - B",
            "market": "3,5 Gol Alt/Üst", "selection": "3,5 Alt", "odds": 1.50, "p": 0.62}
     (day / "kupon_5x_0851.json").write_text(json.dumps({"coupons": [{"legs": [leg]}]}), encoding="utf-8")
-    match = {"code": 1, "kickoff_iso": kick_iso, "status": "fiyatlandı", "reference": "Matchbook + Smarkets",
+    match = {"code": 1, "home": "A", "away": "B", "kickoff_iso": kick_iso, "status": "fiyatlandı",
+             "nesine_captured_utc": "2026-11-20T20:59:00+03:00", "reference": "Matchbook + Smarkets",
              "research": {"flags": flags or []},
              "selections": [{"key": "13|3.5 Alt|0", "fair_prob": p_now, "odds": odds_now}]}
-    (day / "nesine_global.json").write_text(json.dumps({"matches": [match]}), encoding="utf-8")
+    (day / "nesine_global.json").write_text(json.dumps({"generated_at": "2026-11-20T21:00:00+03:00", "matches": [match]}), encoding="utf-8")
 
 
-def test_check_warns_on_probability_drop_and_records_closing_price(tmp_path, monkeypatch):
+def test_check_warns_on_probability_drop_without_recording_fake_clv(tmp_path, monkeypatch):
     monkeypatch.setattr(kontrol, "DAILY", tmp_path)
     monkeypatch.setattr(kontrol, "AREA", tmp_path)
     _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.56)
@@ -73,8 +74,8 @@ def test_check_warns_on_probability_drop_and_records_closing_price(tmp_path, mon
     rows, clv = kontrol.check("2026-11-20", now)
     assert rows[0]["warn"] == ["olasılık 6 puan düştü"]
     assert rows[0]["new_warn"] == rows[0]["warn"]
-    rec = clv["1|13|3.5 Alt|0"]
-    assert rec["p_pick"] == 0.62 and rec["p_close"] == 0.56
+    assert clv == {}
+    assert not (tmp_path / "2026-11-20" / "kupon_clv.json").exists()
     # a second run does not re-alert the same warning
     rows, _ = kontrol.check("2026-11-20", now)
     assert rows[0]["warn"] and not rows[0]["new_warn"]
@@ -89,17 +90,18 @@ def test_check_floor_odds_and_flags(tmp_path, monkeypatch):
     assert any("%55 altına" in x for x in w) and any("1,20 altında" in x for x in w) and "uyarı: TM: golcü eksik" in w
 
 
-def test_closing_price_frozen_after_kickoff_and_clv_stats(tmp_path, monkeypatch):
+def test_watcher_ignores_legacy_clv_even_after_kickoff(tmp_path, monkeypatch):
     monkeypatch.setattr(kontrol, "DAILY", tmp_path)
     monkeypatch.setattr(kontrol, "AREA", tmp_path)
-    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.65)
-    kontrol.check("2026-11-20", dt.datetime(2026, 11, 20, 21, 40, tzinfo=TSI))
-    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.40)  # in-play price after kick-off must not count
+    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.40)
+    old = tmp_path / "2026-11-20" / "kupon_clv.json"
+    payload = '{"old":{"p_close":0.65,"p_pick":0.62}}'
+    old.write_text(payload)
     after = dt.datetime(2026, 11, 20, 22, 30, tzinfo=TSI)
     rows, clv = kontrol.check("2026-11-20", after)
-    assert rows[0]["started"] and clv["1|13|3.5 Alt|0"]["p_close"] == 0.65
-    st = kontrol.clv_stats(clv, after)
-    assert st["n"] == 1 and st["pos"] == 1 and abs(st["mean"] - 0.03) < 1e-9
+    assert rows[0]["started"] and clv == {} and old.read_text() == payload
+    kontrol.cmd_ozet()
+    assert "doğrulanmış kapanış kaydı yok" in (tmp_path / "clv.md").read_text()
 
 
 def test_apply_live_odds_lowers_and_drops_suspended():
@@ -174,7 +176,7 @@ def test_coupon_total_under_minimum_is_flagged(tmp_path, monkeypatch):
     _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.62, odds_now=1.40)  # leg built at 1.50
     day = tmp_path / "2026-11-20"
     leg = json.loads((day / "kupon_5x_0851.json").read_text(encoding="utf-8"))["coupons"][0]["legs"][0]
-    other = {**leg, "code": 2, "key": "x", "odds": 3.40}  # not in the analysis: keeps its built odds
+    other = {**leg, "code": 2, "key": "x", "odds": 3.40, "kickoff": "2026-11-20 20:00"}
     (day / "kupon_5x_0851.json").write_text(json.dumps(
         {"target": 5, "coupons": [{"nesine_odds": 5.10, "legs": [leg, other]}]}), encoding="utf-8")
     rows, _ = kontrol.check("2026-11-20", dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI))
@@ -221,10 +223,18 @@ def test_check_uses_live_odds_over_analysis_odds(tmp_path, monkeypatch):
     monkeypatch.setattr(kontrol, "AREA", tmp_path)
     _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.62, odds_now=1.40)  # stale analysis odds
     now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
-    rows, _ = kontrol.check("2026-11-20", now, live={1: {"13|3.5 Alt|0": 1.55}})
+    live = kupon.BulletinOdds()
+    key = "13|3.5 Alt|0"
+    live[1] = {key: 1.55}
+    kickoff = dt.datetime(2026, 11, 20, 19, tzinfo=dt.timezone.utc)
+    live.quotes[(1, key)] = kupon.BulletinQuote(1.55, now, kickoff)
+    rows, _ = kontrol.check("2026-11-20", now, live=live)
     assert rows[0]["odds_now"] == 1.55 and not rows[0]["warn"]
+    live.quotes[(1, key)] = kupon.BulletinQuote(1.55, now, kickoff + dt.timedelta(days=1))
+    rows, _ = kontrol.check("2026-11-20", now, live=live)
+    assert rows[0]["odds_now"] is None
     rows, _ = kontrol.check("2026-11-20", now, live={1: {}})  # suspended on Nesine now
-    assert "Nesine'de yok / askıda" in rows[0]["warn"]
+    assert any("Nesine'de yok / askıda" in w for w in rows[0]["warn"])
 
 
 def test_set_rule_same_match_other_selection_at_most_twice():
@@ -474,8 +484,51 @@ def test_kupon_kontrol_reads_single_custom_and_system_coupon_schemas_and_skips_m
     (day / "kupon_clv.json").write_text(json.dumps({"11|k1": {"p_pick": 0.65}}), encoding="utf-8")
 
     legs = kontrol.coupon_legs("2026-11-22")
-    assert set(legs) == {"11|k1", "12|k2", "13|İY/MS 2/1"}
-    assert legs["12|k2"]["p"] == 0.72
+    by_code = {leg["code"]: leg for leg in legs.values()}
+    assert set(by_code) == {11, 12, 13}
+    assert by_code[12]["p"] == 0.72 and by_code[13]["selection"] == "İY/MS 2/1"
     act = kontrol.active_coupons("2026-11-22")
     assert act == {"kupon_10x_17sonrasi", "kupon_en_emin_17sonrasi", "kupon_sistem_21_12_100tl"}
 
+
+
+def test_watcher_rejects_reused_code_and_naive_snapshot_kickoff(tmp_path, monkeypatch):
+    monkeypatch.setattr(kontrol, "DAILY", tmp_path)
+    monkeypatch.setattr(kontrol, "AREA", tmp_path)
+    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.50)
+    day = tmp_path / "2026-11-20"
+    path = day / "nesine_global.json"
+    now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
+    for match in ({"home": "X", "away": "Y"}, {"kickoff_iso": "2026-11-20T22:00:00"},
+                  {"kickoff_iso": "2026-11-21T22:00:00+03:00"}):
+        data = json.loads(path.read_text())
+        data["matches"][0].update({"home": "A", "away": "B", "kickoff_iso": "2026-11-20T22:00:00+03:00", **match})
+        path.write_text(json.dumps(data))
+        rows, _ = kontrol.check(day.name, now)
+        assert rows[0]["p_now"] is None and rows[0]["odds_now"] is None
+        assert not rows[0]["started"] and any("doğrulanamadı" in w for w in rows[0]["warn"])
+
+
+def test_same_market_coupon_revisions_keep_their_own_prices(tmp_path, monkeypatch):
+    monkeypatch.setattr(kontrol, "AREA", tmp_path)
+    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=.63)
+    day = tmp_path / "2026-11-20"
+    data = json.loads((day / "kupon_5x_0851.json").read_text())
+    data["coupons"][0]["legs"][0]["odds"] = 1.67
+    (day / "kupon_10x_1001.json").write_text(json.dumps(data))
+    assert sorted(leg["odds"] for leg in kontrol.coupon_legs(day.name).values()) == [1.5, 1.67]
+
+
+def test_watcher_never_uses_stale_or_duplicate_analysis(tmp_path, monkeypatch):
+    monkeypatch.setattr(kontrol, "DAILY", tmp_path)
+    monkeypatch.setattr(kontrol, "AREA", tmp_path)
+    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=.51, odds_now=1.11)
+    day = tmp_path / "2026-11-20"
+    snap = day / "nesine_global.json"
+    payload = json.loads(snap.read_text())
+    rows, _ = kontrol.check(day.name, dt.datetime(2026, 11, 20, 21, 16, tzinfo=TSI))
+    assert rows[0]["p_now"] is None and rows[0]["odds_now"] is None and any("güncel" in w for w in rows[0]["warn"])
+    payload["matches"] *= 2
+    snap.write_text(json.dumps(payload))
+    rows, _ = kontrol.check(day.name, dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI))
+    assert rows[0]["p_now"] is None and rows[0]["odds_now"] is None and any("kimliği" in w for w in rows[0]["warn"])

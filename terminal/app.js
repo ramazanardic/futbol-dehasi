@@ -457,14 +457,30 @@ function importFile(id, apply, target) {
   });
 }
 
-function archive(button, url, handler, label, target) {
+let archiveManifest;
+async function archiveText(name) {
+  const path = "/terminal/archive/" + name;
+  try {
+    return await readText(path,"Bu arşiv kaydı bulunamadı.");
+  } catch (error) {
+    if (localRuntime) throw error;
+    // GitHub Pages can only serve static files. Use the same exact allowlist
+    // when the archive route is not available on that deployment.
+    archiveManifest ??= readText("archive-sources.json","Arşiv listesi bulunamadı.")
+      .then(JSON.parse).catch(err => { archiveManifest = undefined; throw err; });
+    const manifest = await archiveManifest;
+    const source = Object.hasOwn(manifest, name) ? manifest[name]?.[0] : null;
+    if (!source) throw error;
+    return readText(rawRoot + source,"GitHub’da bu arşiv kaydı bulunamadı.");
+  }
+}
+
+function archive(button, load, handler, label, target) {
   get(button).addEventListener("click", async event => {
     const control = event.currentTarget;
     control.disabled = true;
     try {
-      const result = await fetch(url);
-      if (!result.ok) throw new Error("Arşiv dosyası açılmadı.");
-      handler(await result.text(),label);
+      handler(await load(),label);
     } catch (error) {
       notice(target,error.message,true);
     } finally {
@@ -490,9 +506,22 @@ get("local-date").textContent = new Intl.DateTimeFormat("tr-TR",{dateStyle:"full
 importFile("bulletin-file",useMatchSource,"bulletin");
 importFile("coupons-file",renderCoupons,"coupons");
 importFile("arena-file",useArena,"arena");
-archive("load-archive","arsiv-maclar.csv",useMatchSource,"21 Kasım 2026 · ChatGPT arşivi","bulletin");
-archive("load-coupons","arsiv-kuponlar.csv",renderCoupons,"21 Kasım 2026 · ChatGPT arşivi","coupons");
-archive("load-arena","arsiv-arena.txt",useArena,"Ortak GitHub değerlendirme arşivi","arena");
+archive("load-archive",()=>archiveText("tahmin-2026-11-21.csv"),useMatchSource,"21 Kasım 2026 · ChatGPT arşivi","bulletin");
+archive("load-coupons",()=>archiveText("kupon-2026-11-21.csv"),renderCoupons,
+  "21 Kasım 2026 · Geçmiş kuponlar, güncel öneri değil","coupons");
+archive("load-arena",async ()=>{
+  const days = ["2026-11-20","2026-11-21","2026-11-22"];
+  const results = await Promise.allSettled(days.map(day=>archiveText("arena-" + day + ".json")
+    .then(JSON.parse).then(value=>{
+      if (value?.date !== day || !value.ais || typeof value.ais !== "object" || Array.isArray(value.ais)) {
+        throw new Error("Karne tarihi veya biçimi geçersiz.");
+      }
+      return value;
+    })));
+  const entries = results.filter(result=>result.status === "fulfilled").map(result=>result.value);
+  if (!entries.length) throw new Error("20–22 Kasım değerlendirme kayıtları açılamadı.");
+  return JSON.stringify(entries);
+},useArena,"Ortak değerlendirme arşivi (20–22 Kasım)","arena");
 renderBulletin();
 
 const repo = "ramazanardic/futbol-dehasi";
@@ -643,14 +672,16 @@ fromGithub("github-arena",day=>"degerlendirme/"+day+".json",useArena,"arena");
 
 let engineAvailable = false;
 if (localRuntime) {
-  statusFromEngine().then(({day,run})=>{
+  statusFromEngine().then(({day,run,profile})=>{
     engineAvailable = true;
     get("engine-date").value = day;
     get("local-actions").hidden = false;
     get("local-coupons").hidden = false;
     get("hosted-research").hidden = true;
     get("hosted-explanation").hidden = true;
-    for (const id of ["load-archive","load-coupons","github-coupons","load-arena"]) get(id).hidden = true;
+    get("github-coupons").hidden = true;
+    get("load-archive").hidden = profile !== "chatgbttahmin";
+    get("load-coupons").hidden = profile !== "chatgbttahmin";
     if (run.state === "running") {
       get("deep-panel").hidden = false;
       watchRun();

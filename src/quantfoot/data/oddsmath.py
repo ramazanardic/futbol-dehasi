@@ -51,6 +51,8 @@ def _pooled_session(pool_size: int = 20) -> requests.Session:
 
 #: Common club abbreviations / rebrands between Turkish Nesine bulletins and global feeds.
 TEAM_ALIASES: dict[str, str] = {
+    "r wien reserve": "rapid wien reserve",
+    "rapid reserve": "rapid wien reserve",
     "tns": "the new saints",
     "ura": "uganda revenue authority",
     "agmk": "olmaliq",
@@ -92,8 +94,8 @@ BOOK_PRIORITY: tuple[tuple[str, int], ...] = (
 _STOP_RE = re.compile(
     r"\b(fc|cf|sc|ac|sk|fk|nk|cd|ca|club|de|da|the|utd|united|sv|vfb|tsg|rc|ud|ad|sd|sp|bk|"
     r"if|ik|afc|ssc|as|us|ss|uc|cs|cr|al|el|gnk|hnk|pfc|cska|bsc|tsv|sg|fsv|spvgg|rv|vv|vvv|"
-    r"rkc|nac|az|psv|pec|ado|nec|kvc|kv|ksc|rsc|krc|ogc|osc|aj|sm|ea|stade|olympique|"
-    r"sporting|real|atletico|deportivo)\b"
+    r"rkc|nac|az|pec|ado|nec|kvc|kv|ksc|rsc|krc|ogc|osc|aj|sm|ea|stade|olympique|"
+    r"sporting|deportivo)\b"
 )
 
 
@@ -105,9 +107,15 @@ def _book_rank(name: str) -> tuple[int, str]:
     return 9, str(name)
 
 
+_RESERVE_END = re.compile(r"\s+(?:b|ii|reserves?|\(amt\.?\))\s*$", re.IGNORECASE)
+_SQUAD_TOKEN = re.compile(r"\b(?:women|reserve|u\d{2})\b")
+
+
 def _norm_team(name: str) -> str:
-    s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode("ascii").lower()
-    s = re.sub(r"\(k\)|\(kol\)|\(w\)|\(u\d+\)", " ", s)
+    s = unicodedata.normalize("NFKD", str(name).replace("ı", "i")).encode("ascii", "ignore").decode("ascii").lower()
+    s = _RESERVE_END.sub(" reserve", s)
+    s = re.sub(r"\((?:k|kol|w)\)|\b(?:women'?s?|ladies|frauen|damen|vrouwen|kadinlar)\b", " women ", s)
+    s = re.sub(r"\bu[\s-]*(\d{2})\b", r"u\1", s)
     s = re.sub(r"[^a-z0-9]+", " ", s)
     raw_clean = " ".join(s.split())
     if raw_clean in TEAM_ALIASES:
@@ -120,6 +128,13 @@ def _norm_team(name: str) -> str:
 def _team_sim(a: str, b: str) -> float:
     na, nb = _norm_team(a), _norm_team(b)
     if not na or not nb:
+        return 0.0
+    if set(_SQUAD_TOKEN.findall(na)) != set(_SQUAD_TOKEN.findall(nb)):
+        return 0.0
+    ta, tb = set(na.split()), set(nb.split())
+    if "madrid" in ta & tb and (("real" in ta and "atletico" in tb) or ("atletico" in ta and "real" in tb)):
+        return 0.0
+    if "eindhoven" in ta & tb and (("psv" in ta) != ("psv" in tb)):
         return 0.0
     if na == nb:
         return 1.0
@@ -140,7 +155,11 @@ def is_women_match(league: str, home: str, away: str) -> bool:
 def is_youth_or_reserve_match(league: str, home: str, away: str) -> bool:
     """Return True for explicit U17–U23 youth competitions/teams so youth never cross-matches senior sides."""
     txt = f"{league} {home} {away}".lower()
-    return bool(re.search(r"\bu17\b|\bu18\b|\bu19\b|\bu20\b|\bu21\b|\bu23\b|gen[çc]ler|beloften|youth|primavera", txt))
+    return bool(
+        re.search(r"\bu[\s-]*(?:1[7-9]|2[0-3])\b|\bgen[çc]ler\b|\bbeloften\b|\byouth\b|\bprimavera\b", txt)
+        or any(_RESERVE_END.search(str(team)) or re.search(r"\b(?:jong|castilla)\b", str(team), re.I)
+               for team in (home, away))
+    )
 
 
 # ---- Pure JSON parsers (100% testable offline) -----------------------------------------------

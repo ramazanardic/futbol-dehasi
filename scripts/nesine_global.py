@@ -26,28 +26,28 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
-import difflib
 import json
 import math
 from pathlib import Path
 import re
-import unicodedata
 
 from quantfoot.paths import LazyAiArea, LazyAiName
 from quantfoot.settings import MAX_PLAUSIBLE_EV as SETTINGS_MAX_PLAUSIBLE_EV
 from quantfoot.settings import MAX_PRICE_AGE_H, REFERENCE_LOAD_AGE_H
-from quantfoot.settings import MARGIN_TILT
+from quantfoot.settings import MARGIN_TILT, SHARP_SOURCE_PREFIXES
 from quantfoot.data import fotmob
+from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates
 from quantfoot.data.absences import fetch_matchday_absences, format_tm_absence_brief
 from quantfoot.data import web_research
 from quantfoot.data.api_football import fetch_api_football_references
 from quantfoot.data.api_budget import DEFAULT_DIR as API_BUDGET_DIR, default_budget
 from quantfoot.data.live_espn import fetch_espn_slate
-from quantfoot.data.match_dossier import CachedHttp
+from quantfoot.data.match_dossier import CachedHttp, select_named_fixture
 from quantfoot.data.match_research import espn_events, fpl_availability, motivation, research, staleness_flags
 from quantfoot.data.nesine import TSI, betting_day, fetch_bulletin, league_names, market_overrounds, parse_bulletin
 from quantfoot.data.oddsmath import (
-    TEAM_ALIASES,
+    _norm_team,
+    _team_sim,
     fetch_oddsmath_references,
     is_women_match,
     is_youth_or_reserve_match,
@@ -74,29 +74,12 @@ ROOT = Path(__file__).resolve().parents[1]
 AI_NAME = LazyAiName()
 DAILY = LazyAiArea()
 LEGACY_DAILY = ROOT / "reports" / "daily"
-_STOP = r"\b(fc|cf|sc|ac|sk|fk|nk|cd|ca|club|de|da|the|utd|united|k|w|women|kadinlar|u\d+|bk|if|ik|afc|scc|sp|ba)\b"
-
-
 def _norm(name: str) -> str:
-    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"\(k\)|\(kol\)", " ", s)
-    raw = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    if raw in TEAM_ALIASES:
-        raw = TEAM_ALIASES[raw]
-    s = re.sub(_STOP, " ", raw)
-    cleaned = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    return TEAM_ALIASES.get(cleaned, cleaned)
+    return _norm_team(name)
 
 
 def _sim(a: str, b: str) -> float:
-    na, nb = _norm(a), _norm(b)
-    if not na or not nb:
-        return 0.0
-    ratio = difflib.SequenceMatcher(None, na, nb).ratio()
-    ta, tb = set(na.split()), set(nb.split())
-    jacc = len(ta & tb) / max(1, len(ta | tb))
-    pref = 1.0 if (na[:5] == nb[:5] and len(na) >= 5) else 0.0
-    return max(ratio, jacc, 0.85 * pref)
+    return _team_sim(a, b)
 
 
 def _fixture_traits(league: str, home: str, away: str) -> tuple[bool, bool, str]:
@@ -106,10 +89,15 @@ def _fixture_traits(league: str, home: str, away: str) -> tuple[bool, bool, str]
 
 def _fixture_rank(event, ref: dict, ev_traits: tuple[bool, bool, str], ref_traits: tuple[bool, bool, str],
                   max_hours: float, threshold: float) -> tuple[float, float, bool] | None:
-    distance = abs((ref["kickoff"] - event.kickoff).total_seconds())
+    expected, observed = fixture_time(event.kickoff), fixture_time(ref.get("kickoff"))
+    if expected is None or observed is None:
+        return None
+    distance = abs((observed - expected).total_seconds())
     if distance > max_hours * 3600 or ev_traits[:2] != ref_traits[:2]:
         return None
     sh, sa = _sim(event.home, ref["home"]), _sim(event.away, ref["away"])
+    if min(sh, sa) <= 0.0 or (ev_traits[1] and distance > 900 and min(sh, sa) < 0.95):
+        return None
     score = (sh + sa) / 2
     if score < threshold and distance <= 900 and max(sh, sa) >= 0.85 and min(sh, sa) >= 0.20:
         # Existing narrow fallback for a renamed team at almost the same kickoff.
@@ -170,14 +158,6 @@ SOURCE_RANK = {
     "ESPN (DraftKings/ESPN BET)": 4,
 }
 EXCHANGES = ("Smarkets (borsa)", "Matchbook (borsa)")
-SHARP_SOURCE_PREFIXES = (
-    "Pinnacle",
-    "Smarkets",
-    "Matchbook",
-    "Betfair",
-    "OddsMath (BetInAsia",
-    "OddsMath (Borsa",
-)
 
 
 def is_sharp_source(source: str | None) -> bool:
@@ -255,6 +235,13 @@ def _validated_members(members: list[dict], now: dt.datetime) -> list[dict] | No
             return None
         validated.append({"source": source, "at": timestamp.isoformat()})
     return validated
+
+
+def _snapshot_betting_ok(match: dict, now: dt.datetime) -> bool:
+    kickoff = quote_time(match.get("kickoff_iso"))
+    return bool(match.get("status") == "fiyatlandı" and not match.get("research_block")
+                and kickoff is not None and now < kickoff
+                and _validated_members(match.get("reference_members"), now))
 
 
 def _oldest_member(members: list[dict]) -> str | None:
@@ -561,16 +548,32 @@ def global_references(max_age_hours: float = REFERENCE_LOAD_AGE_H) -> tuple[list
     return refs, generated
 
 
+def _espn_date_keys(events: list) -> list[str]:
+    # Date buckets can be US Eastern rather than UTC. Prices still match on absolute kickoff.
+    return [day.isoformat() for day in provider_dates((e.kickoff for e in events), (UTC, EASTERN))]
+
+
+def _fotmob_research_pool(fm, events: list) -> list[dict]:
+    dates = provider_dates((e.kickoff for e in events), (ISTANBUL, UTC))
+    return [match for day in dates for match in fotmob.parse_matches(fm.matches_on(day, ttl_s=1800))]
+
+
 def espn_references(dates: list[str]) -> list[dict]:
     refs = []
+    seen = set()
     for d in dates:
         for f in fetch_espn_slate(d.replace("-", "")):
-            if not f.cur_1x2:
+            kickoff = fixture_time(f.date_utc)
+            if not f.cur_1x2 or kickoff is None:
                 continue
+            key = (str(f.event_id), f.home_team, f.away_team, kickoff)
+            if key in seen:
+                continue
+            seen.add(key)
             refs.append({
                 "source": "ESPN (DraftKings/ESPN BET)",
                 "home": f.home_team, "away": f.away_team,
-                "kickoff": dt.datetime.fromisoformat(f.date_utc.replace("Z", "+00:00")),
+                "kickoff": kickoff,
                 "x12": list(f.cur_1x2),
                 "ou": (float(f.ou_line), list(f.ou_odds)) if f.ou_line is not None and f.ou_odds and float(f.ou_line) % 1 == 0.5 else None,
             })
@@ -1011,8 +1014,13 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                     *, all_upcoming: bool = False) -> None:
     """Add ESPN research (form, table, rest, line-ups, absences) to priced matches; flag stale prices."""
     pool = []
-    for d in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
-        pool += [{**x, "source": "ESPN"} for x in espn_events(d.strftime("%Y%m%d"))]
+    seen = set()
+    for d in _espn_date_keys(events):
+        for x in espn_events(d.replace("-", "")):
+            key = (x.get("id"), x.get("home"), x.get("away"), x.get("kickoff"))
+            if key not in seen:
+                seen.add(key)
+                pool.append({**x, "source": "ESPN"})
     by_code = {e.code: e for e in events}
     jobs = {}
     now = dt.datetime.now(TSI)
@@ -1022,7 +1030,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
         extra = all_upcoming and rec.get("price_tier") != "ozel_bahis" and event.kickoff > now
         if not (priced or extra):
             continue
-        hit, _ = _match(event, pool, league=rec.get("league", ""))
+        hit = select_named_fixture(pool, event.home, event.away, kickoff=event.kickoff)
         if hit:
             jobs[rec["code"]] = hit["id"]
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -1078,8 +1086,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
     if fotmob.enabled():
         try:
             fm = fotmob.FotMob(CachedHttp(ROOT / "data" / "cache" / "fotmob"), delay_s=0.45)
-            fm_day = fm.matches_on(day, ttl_s=1800)
-            fm_list = fotmob.parse_matches(fm_day) if fm_day else []
+            fm_list = _fotmob_research_pool(fm, events)
             if fm_list:
                 fetched_fm = 0
                 for rec in out:
@@ -1093,7 +1100,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                     near_kickoff = -10.0 <= mins_to_ko <= 120.0
                     if has_espn and not near_kickoff:
                         continue
-                    hit = fotmob.find_match(fm_list, rec["home"], rec["away"], min_score=0.72)
+                    hit = fotmob.find_match(fm_list, rec["home"], rec["away"], min_score=0.72, kickoff=rec.get("kickoff_iso"))
                     if not hit or not hit.get("id"):
                         continue
                     raw_det = fm.details(hit["id"], ttl_s=900 if near_kickoff else 3600)
@@ -1153,7 +1160,7 @@ def analyze_day(
     events = [e for e in parse_bulletin(payload) if betting_day(e.kickoff) == date]
     real_events = [e for e in events if not is_synthetic_special(leagues.get(e.league_code, ""), e.home)]
     sharp, generated = global_references()
-    espn = espn_references([day.isoformat(), nxt.isoformat()])
+    espn = espn_references(_espn_date_keys(real_events))
     om_refs = (
         fetch_oddsmath_references(real_events, [day.isoformat(), nxt.isoformat()], league_lookup=leagues)
         if use_oddsmath
@@ -1638,8 +1645,7 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
         stamp = quote_time(m.get("ref_fetched_utc"))
         age = (now - stamp).total_seconds() / 3600 if stamp else None
         m["ref_age_hours"] = round(age, 2) if age is not None else None
-        m["betting_ok"] = (m.get("status") == "fiyatlandı" and
-                           bool(_validated_members(m.get("reference_members"), now)))
+        m["betting_ok"] = _snapshot_betting_ok(m, now)
     (d / "nesine_global.json").write_text(json.dumps({"date": date, "generated_at": dt.datetime.now(TSI).isoformat(timespec="seconds"),
                                                       "ref_age_hours": None if ref_age_h is None else round(ref_age_h, 2),
                                                       "max_price_age_hours": MAX_PRICE_AGE_H,

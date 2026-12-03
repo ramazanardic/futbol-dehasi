@@ -8,7 +8,7 @@ division, date and teams).
 Ek ligler (28 Kas 2026): football-data.co.uk "new leagues" dosyaları (ARG, BRA, JPN, USA …) fetch_global_odds.py ile
 data/global_odds/latest/new_leagues/ altına iner; kapanış ortalama/maks 1X2 oranlarıyla (AvgC*/MaxC*) arşive eklenir.
 Arşivin eski ek lig satırlarında tarih bazen gün/ay ters okunmuş (12/08 → 12 Ara); çift kayıt olmasın diye eşleşmede
-gün/ay ters tarih de denenir.
+gün/ay ters tarih ancak aynı takım, skor ve dakika ile ve kaynak iki günü de doğrulamıyorsa denenir.
 
 Form (Form3/5 Home/Away) yeni satırlar için arşivin kendi tanımıyla doldurulur: takımın aynı ligdeki son 3/5 maçından
 topladığı puan (G=3, B=1, M=0; ev/deplasman ayrımı yok) — eski satırlarla %98/%94 birebir uyumlu. Elo sütunları boş
@@ -24,10 +24,16 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from pathlib import Path
+import sys
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.archive_quality import read_regulation_archive
+from quantfoot.data.archive_team_aliases import TEAM_ALIASES
+from quantfoot.data.arsiv import espn_score_status
 ARCHIVE = ROOT / "data" / "matches.csv"
 SEASONS = ROOT / "data" / "global_odds" / "latest"
 # archive column <- football-data column(s), first one present wins
@@ -74,7 +80,8 @@ def convert_new_league(fd: pd.DataFrame, division: str, columns: list[str]) -> p
     fd = fd.dropna(subset=["HG", "AG"])
     out = pd.DataFrame(index=fd.index, columns=columns)
     out["Division"] = division
-    out["MatchDate"] = pd.to_datetime(fd["Date"], dayfirst=True, errors="coerce").dt.strftime("%Y-%m-%d")
+    out["MatchDate"] = pd.to_datetime(fd["Date"].astype("string").str.strip(), format="%d/%m/%Y",
+                                      errors="coerce").dt.strftime("%Y-%m-%d")
     for col, src in NEW_MAP.items():
         have = next((s for s in src if s in fd.columns and fd[s].notna().any()), None)
         if have and col in out.columns:
@@ -91,11 +98,19 @@ NUMERIC_COLS = ("FTHome", "FTAway", "HTHome", "HTAway", "HomeShots", "AwayShots"
                 "PSCAway", "PSOver25", "PSUnder25", "PSCOver25", "PSCUnder25")
 
 
+ODDS_COLS = frozenset(("OddHome", "OddDraw", "OddAway", "MaxHome", "MaxDraw", "MaxAway",
+                        "Over25", "Under25", "MaxOver25", "MaxUnder25", "HandiHome", "HandiAway",
+                        "PSHome", "PSDraw", "PSAway", "PSCHome", "PSCDraw", "PSCAway",
+                        "PSOver25", "PSUnder25", "PSCOver25", "PSCUnder25"))
+
+
 def _numeric(out: pd.DataFrame) -> pd.DataFrame:
-    """Kaynak dosyadaki bozuk hücreler (ör. oran yerine 'x') boş bırakılır; sayısal sütunlara metin girmez."""
+    """Parse numeric inputs; invalid decimal prices are missing, not playable odds."""
     for c in NUMERIC_COLS:
         if c in out.columns:
             out[c] = pd.to_numeric(out[c], errors="coerce")
+            if c in ODDS_COLS:
+                out[c] = out[c].where(np.isfinite(out[c]) & out[c].gt(1.0))
     return out
 
 
@@ -119,8 +134,8 @@ def fill_form(base: pd.DataFrame, add: pd.DataFrame) -> pd.DataFrame:
     hist = hist.sort_values(["MatchDate", "_t"], kind="stable")
     pts: dict[tuple[str, str], list[int]] = defaultdict(list)
     vals = {c: [None] * len(add) for c in FORM_COLS}
-    for div, h, a, fh, fa, new in zip(hist["Division"].astype(str), hist["HomeTeam"].astype(str),
-                                      hist["AwayTeam"].astype(str), pd.to_numeric(hist["FTHome"], errors="coerce"),
+    for div, h, a, fh, fa, new in zip(hist["Division"].astype(str), _team_col(hist, "HomeTeam"),
+                                      _team_col(hist, "AwayTeam"), pd.to_numeric(hist["FTHome"], errors="coerce"),
                                       pd.to_numeric(hist["FTAway"], errors="coerce"), hist["_new"]):
         if new >= 0:
             ph, pa = pts[(div, h)], pts[(div, a)]
@@ -138,9 +153,40 @@ def fill_form(base: pd.DataFrame, add: pd.DataFrame) -> pd.DataFrame:
     return add
 
 
+def _team_col(df: pd.DataFrame, column: str) -> pd.Series:
+    names = df[column].astype(str).str.strip()
+    for division, aliases in TEAM_ALIASES.items():
+        mask = df["Division"].eq(division)
+        if mask.any():
+            names.loc[mask] = names.loc[mask].replace(aliases)
+    return names
+
+
 def key(df: pd.DataFrame) -> pd.Series:
-    return df["Division"].astype(str) + "|" + df["MatchDate"].astype(str) + "|" + df["HomeTeam"].astype(str) + "|" + \
-        df["AwayTeam"].astype(str)
+    return (df["Division"].astype(str) + "|" + df["MatchDate"].astype(str) + "|" +
+            _team_col(df, "HomeTeam") + "|" + _team_col(df, "AwayTeam"))
+
+
+def _fixture_key(df: pd.DataFrame) -> pd.Series:
+    """Exact provider minute and score; missing data cannot suppress a new result."""
+    clock = df.get("MatchTime", pd.Series(index=df.index, dtype="string")).astype("string").str.strip().str.extract(r"^([0-2]\d:[0-5]\d)(?::00)?$", expand=False)
+    h, a = (pd.to_numeric(df[k], errors="coerce") for k in ("FTHome", "FTAway"))
+    valid = (clock.notna() & h.ge(0) & a.ge(0) & np.isfinite(h) & np.isfinite(a) &
+             h.eq(np.floor(h)) & a.eq(np.floor(a)))
+    return (key(df).astype("string") + "|" + clock + "|" + h.astype("float64").astype(str) + ":" + a.astype("float64").astype(str)).where(valid)
+
+
+def _legacy_date_keys(ext: pd.DataFrame) -> dict:
+    """Map a unique old transposition to the old archival date/fixture key."""
+    # The legacy cohort ends in 2024. Never try date transposition for fresh rows.
+    ext = ext.loc[ext["MatchDate"].astype(str).lt("2025-01-01")].copy()
+    alt = _swap_day_month(ext["MatchDate"])
+    ext = ext.loc[alt.ne(ext["MatchDate"].astype(str))]
+    found = defaultdict(list)
+    for candidate, old in zip(_fixture_key(ext.assign(MatchDate=alt.loc[ext.index])), key(ext)):
+        if pd.notna(candidate):
+            found[candidate].append(old)
+    return {fixture: old[0] for fixture, old in found.items() if len(old) == 1}
 
 
 # ESPN skor doldurma (28 Kas 2026): football-data bazı ligleri haftalarca güncellemiyor (P1 08 Kas'ta, RUS 02 Ağu'da
@@ -236,8 +282,7 @@ def _espn_rows_from_maclar(maclar: Path, comps: set[str]) -> pd.DataFrame:
     cols = ["tarih", "yarisma", "ev", "dep", "hg", "ag", "durum"]
     if not maclar.exists():
         return pd.DataFrame(columns=cols)
-    a = pd.read_csv(maclar, low_memory=False, usecols=cols)
-    return a[a.yarisma.isin(comps) & a.durum.isin(["FT", "AET", "PEN"])].dropna(subset=["hg", "ag"])
+    return read_regulation_archive(maclar, competitions=comps)[cols]
 
 
 def _espn_rows_from_recent(son: Path, comps: set[str]) -> pd.DataFrame:
@@ -260,9 +305,8 @@ def _espn_rows_from_recent(son: Path, comps: set[str]) -> pd.DataFrame:
                 continue
             slug = str(r.get("l") or r.get("slug") or "")
             yarisma = slug if slug.startswith("espn/") else (f"espn/{slug}" if slug else "")
-            st = str(r.get("st") or r.get("durum") or "FT")
-            st = "AET" if "AET" in st.upper() or "ET" == st.upper() else "PEN" if "PEN" in st.upper() else "FT"
-            if yarisma not in comps or st not in ("FT", "AET", "PEN"):
+            st = espn_score_status(r.get("st") or r.get("durum"))
+            if yarisma not in comps or st != "FT":
                 continue
             try:
                 rows.append({"tarih": str(r.get("d") or r.get("tarih") or ""), "yarisma": yarisma,
@@ -370,7 +414,7 @@ def refresh_espn_days(days: int, out: Path = ESPN_RECENT, fetch_day=None, ligler
 def _near_keys(df: pd.DataFrame) -> pd.Series:
     """±1 gün toleranslı eşleşme için (lig, ev, dep, gün sayısı)."""
     d = pd.to_datetime(df["MatchDate"], errors="coerce")
-    return df["Division"].astype(str) + "|" + df["HomeTeam"].astype(str) + "|" + df["AwayTeam"].astype(str), d
+    return df["Division"].astype(str) + "|" + _team_col(df, "HomeTeam") + "|" + _team_col(df, "AwayTeam"), d
 
 
 def _drop_lines(archive: Path, drop: set[int]) -> None:
@@ -395,9 +439,7 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
     is_espn = src == "espn"
     seen = set(key(base[~is_espn]))
     ext = base[base["Division"].isin(set(NEW_LEAGUES.values())) & ~is_espn]
-    if len(ext):  # eski ek lig satırlarında gün/ay ters okunmuş tarihler
-        seen |= set(ext["Division"].astype(str) + "|" + _swap_day_month(ext["MatchDate"]) + "|" +
-                    ext["HomeTeam"].astype(str) + "|" + ext["AwayTeam"].astype(str))
+    legacy_dates = _legacy_date_keys(ext) if len(ext) else {}
     espn_rows = base[is_espn]
     ek, ed = _near_keys(espn_rows)
     espn_by_pair: dict[str, list[tuple[int, pd.Timestamp]]] = defaultdict(list)
@@ -405,7 +447,11 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
         espn_by_pair[k].append((i, d))
     replaced: set[int] = set()
 
-    def _take(rows: pd.DataFrame) -> pd.DataFrame:
+    def _take(rows: pd.DataFrame, *, reconcile_legacy: bool = False) -> pd.DataFrame:
+        if reconcile_legacy and legacy_dates:
+            provider_days = set(key(rows))
+            old = _fixture_key(rows).map(legacy_dates)
+            rows = rows[~(old.notna() & ~old.isin(provider_days))]
         rows = rows[~key(rows).isin(seen)]
         rows = rows[~key(rows).duplicated()]
         seen.update(key(rows))
@@ -427,7 +473,7 @@ def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: 
             continue
         if not {"Date", "Home", "Away", "HG", "AG"} <= set(fd.columns):
             continue
-        new.append(_take(convert_new_league(fd, div, list(base.columns))))
+        new.append(_take(convert_new_league(fd, div, list(base.columns)), reconcile_legacy=True))
     for f in sorted(seasons.glob("season_*/*.csv")):
         try:
             fd = pd.read_csv(f, encoding="utf-8", on_bad_lines="skip")

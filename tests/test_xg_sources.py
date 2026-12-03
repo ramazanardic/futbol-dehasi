@@ -53,3 +53,18 @@ def test_api_football_fixture_xg_rows():
     rows = mod.parse_fixture_xg(json.loads((FIX / "af_fixture_finished.json").read_text()))
     assert len(rows) == 2 and {r["venue"] for r in rows} == {"home", "away"}
     assert all(isinstance(r["xg"], float) for r in rows)
+
+
+def test_understat_cutoff_uses_only_valid_previous_days_in_chronological_order():
+    import datetime as dt
+
+    def row(when, xg):
+        return {"date": when, "xG": xg, "xGA": .8, "scored": 1, "missed": 0}
+
+    teams = {"1": {"title": "Manchester City", "history": [
+        row("2026-11-20 15:00:00", 3), row("2026-11-22", 99),
+        row("2026-11-21 11:00:00", 99), row("2026-11-18", 5),
+        row("2026-11-19", 1), row("2026-11-20 xx", 99),
+        row("2026-11-20 17:00:00", "nan"), row(None, 99)]}}
+    out = understat.team_xg_form(teams, "Man City", last_n=2, before_day=dt.date(2026, 11, 21))
+    assert out["n"] == 2 and out["xg"] == 2

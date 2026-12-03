@@ -98,3 +98,70 @@ def test_invalid_final_score_does_not_settle_or_lower_roi(forecast):
     assert record_daily_picks(root, DAY, now=OPEN)["added"] == 1
     assert settle_ledger(ledger, {42: {"completed": True, "ht": [3, 0], "ft90": [2, 1]}})["settled"] == 0
     assert summarize_clv_ledger(ledger)["flat_roi"] is None
+
+
+def _write_coupon(root, *, quote=1.85, csv_odds=None, decision=None, observed=None, source="Pinnacle"):
+    day = root / DAY
+    stem = "kupon_2x_2200"
+    decision = decision or OPEN.isoformat()
+    observed = observed or (OPEN - dt.timedelta(seconds=4)).isoformat()
+    leg = dict(code=42, match="A - B", name="MS 1", key="ms:1", odds=quote, p=.57,
+               kickoff_iso=KICK, odds_observed_at=observed, odds_source="nesine_bulletin",
+               opening_reference={"source":source, "at":DAY + "T18:55:00+00:00", "fair_prob":.55})
+    (day / (stem + ".json")).write_text(json.dumps(dict(decision_utc=decision, coupons=[{"legs":[leg]}])))
+    with (day / "kuponlar.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["nesine_kodu", "secim_adi", "nesine_oran", "olasilik", "mac",
+                    "kupon", "kupon_no", "decision_utc", "kickoff_iso", "odds_observed_at", "odds_source"])
+        w.writerow([42, "MS 1", quote if csv_odds is None else csv_odds, .57, "A - B",
+                    stem, 1, decision, KICK, observed, "nesine_bulletin"])
+
+
+def test_actual_coupon_quote_can_differ_from_earlier_snapshot(forecast):
+    root, _, ledger = forecast
+    _write_coupon(root)
+    assert record_daily_picks(root, DAY, now=OPEN)["added"] == 2
+    ticket = next(r for r in load_ledger(ledger).values() if r["source_file"] == "kuponlar.csv")
+    assert ticket["odds_taken"] == 1.85 and ticket["p_open_sharp"] == .55
+    assert update_closing_lines(ledger, payload(DAY + "T19:55:00+00:00", p=.62))["updated_closing"] == 2
+    assert load_ledger(ledger)[ticket["id"]]["clv"] == pytest.approx(.147)
+
+
+@pytest.mark.parametrize("mode", ["legacy", "csv_changed", "post_decision"])
+def test_coupon_never_borrows_unrelated_snapshot_odds(forecast, mode):
+    root, _, ledger = forecast
+    if mode == "legacy":
+        (root / DAY / "kuponlar.csv").write_bytes((root / DAY / "mac_tahminleri.csv").read_bytes())
+    elif mode == "csv_changed":
+        _write_coupon(root, csv_odds=2.0)
+    else:
+        _write_coupon(root, quote=2.0, observed=(OPEN + dt.timedelta(seconds=1)).isoformat())
+    assert record_daily_picks(root, DAY, now=OPEN)["added"] == 1
+    assert all(row["source_file"] != "kuponlar.csv" for row in load_ledger(ledger).values())
+
+
+def test_closing_summary_rejects_changed_probability_after_capture(forecast):
+    root, _, ledger = forecast
+    assert record_daily_picks(root, DAY, now=OPEN)["added"] == 1
+    assert update_closing_lines(ledger, payload(DAY + "T19:55:00+00:00", p=.62))["updated_closing"] == 1
+    from quantfoot.evaluation.clv_ledger import save_ledger
+    recs = load_ledger(ledger)
+    next(iter(recs.values())).update(p_close_sharp=.8, clv=.6, steam_delta_p=.25)
+    save_ledger(ledger, recs)
+    assert summarize_clv_ledger(ledger)["n_with_closing_clv"] == 0
+
+def test_coupon_does_not_need_early_nesine_snapshot_to_record_real_quote(forecast):
+    root, ng, ledger = forecast
+    ng.write_text("[malformed snapshot")
+    _write_coupon(root, source="ESPN (DraftKings)")
+    assert record_daily_picks(root, DAY, now=OPEN)["added"] == 1
+    ticket = next(iter(load_ledger(ledger).values()))
+    assert ticket["p_open_sharp"] is None and ticket["odds_taken"] == 1.85
+
+def test_abandoned_fixture_cannot_create_a_win_in_clv_ledger(forecast):
+    from quantfoot.evaluation.clv_ledger import settle_ledger
+    root, _, ledger = forecast
+    assert record_daily_picks(root, DAY, now=OPEN)["added"] == 1
+    fixture = {"completed": True, "status": "Ksl.", "ht": [0, 0], "ft90": [1, 0]}
+    assert settle_ledger(ledger, {42: fixture})["settled"] == 0
+    assert summarize_clv_ledger(ledger)["flat_roi"] is None

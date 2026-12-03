@@ -37,6 +37,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.evaluation.forecast_timing import aware_timestamp  # noqa: E402
 from quantfoot.coupons.coupon_rules import HARD_MAX_LEGS, DEFAULT_MIN_LEGS, banko_shape_violations, canonical_name, leg_decision, portfolio_violations  # noqa: E402
 from quantfoot.coupons.system_builder import PortfolioExposureGuard, SystemLeg  # noqa: E402
 from quantfoot.data.nesine import betting_day
@@ -155,7 +156,8 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
         for leg in legs:
             name = (leg.get("secim_adi") or leg.get("secim") or "").strip()
             before_rules = leg.get("kural_oncesi_olasilik") or leg.get("olasilik")
-            payload: dict = {"name": name, "odds": _f(leg.get("nesine_oran")), "p": _f(before_rules)}
+            payload: dict = {"name": name, "odds": _f(leg.get("nesine_oran")), "p": _f(before_rules),
+                             "league": leg.get("lig") or None, "reference": leg.get("fiyat_kaynagi") or None}
             m = (analysis_by_code or {}).get(str(leg.get("nesine_kodu") or ""))
             if m is not None:
                 payload.update(_match_diag_context(m, name))
@@ -165,17 +167,39 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                 if not saved or not saved.get("key") or not saved.get("kickoff"):
                     issues.append(f"{leg.get('mac')} — canlı kontrol için kupon kaydı eksik")
                 else:
-                    kickoff = dt.datetime.fromisoformat(saved["kickoff"])
-                    if kickoff.tzinfo is None:
-                        kickoff = kickoff.replace(tzinfo=TSI)
-                    if kickoff <= now:
+                    try:
+                        kickoff = dt.datetime.fromisoformat(saved["kickoff"])
+                        if kickoff.tzinfo is None:
+                            kickoff = kickoff.replace(tzinfo=TSI)
+                    except (ValueError, TypeError):
+                        kickoff = None
+                    if kickoff is None:
+                        issues.append(f"{leg.get('mac')} — başlama saati doğrulanamadı")
+                    elif kickoff <= now:
                         issues.append(f"{leg.get('mac')} — maç başladı")
+                    evidence_fields = ("kickoff_iso", "decision_utc", "odds_observed_at", "odds_source")
+                    if saved.get("decision_utc") or leg.get("decision_utc") or saved.get("odds_source"):
+                        feed_kickoff = aware_timestamp(saved.get("kickoff_iso"))
+                        decision = aware_timestamp(saved.get("decision_utc"))
+                        observed = aware_timestamp(saved.get("odds_observed_at"))
+                        if not (feed_kickoff is not None and decision is not None and observed is not None
+                                and observed <= decision <= now and decision < feed_kickoff
+                                and saved.get("odds_source") == "nesine_bulletin"
+                                and checked_odds == _f(saved.get("odds"))
+                                and all(leg.get(k) == saved.get(k) for k in evidence_fields)):
+                            issues.append(f"{leg.get('mac')} — maç öncesi oran kaydı JSON ve CSV arasında doğrulanamadı")
                     if not live_odds:
                         issues.append(f"{leg.get('mac')} — canlı Nesine oranı doğrulanamadı")
                     else:
-                        current = live_odds.get(int(saved["code"]), {}).get(saved["key"])
-                        if current is None:
+                        try:
+                            raw_price = live_odds.get(int(saved["code"]), {}).get(saved["key"])
+                        except (KeyError, ValueError, TypeError):
+                            raw_price = None
+                        current = _f(raw_price)
+                        if raw_price is None:
                             issues.append(f"{leg.get('mac')} — seçim bültende açık değil")
+                        elif current is None or current <= 1.0:
+                            issues.append(f"{leg.get('mac')} — güncel Nesine oranı doğrulanamadı")
                         elif checked_odds is None or abs(current - checked_odds) > 1e-9:
                             issues.append(f"{leg.get('mac')} — Nesine oranı değişti ({current:.2f})")
                     if require_ref_age:
@@ -185,7 +209,8 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                         if age is None or not 0 <= age <= MAX_PRICE_AGE_H:
                             issues.append(f"{leg.get('mac')} — taze referans fiyatı doğrulanamadı")
                     # Reuse the same diagnosis inputs the builder used.
-                    payload = {**saved, "name": name, "odds": checked_odds, "p": _f(before_rules)}
+                    payload.update({k: value for k, value in saved.items() if value is not None})
+                    payload.update(name=name, odds=checked_odds, p=_f(before_rules))
             dec = leg_decision(payload)
             if not dec.ok:
                 issues.append(f"{leg.get('mac')} — {name}: " + "; ".join(dec.reasons))
@@ -287,7 +312,8 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
             data = json.loads((day / f"{stem}.json").read_text(encoding="utf-8"))
             for index, coupon in enumerate(data.get("coupons", []), 1):
                 for leg in coupon["legs"]:
-                    live_legs[stem, str(index), str(leg["code"]), leg["name"]] = leg
+                    live_legs[stem, str(index), str(leg["code"]), leg["name"]] = {
+                        **leg, "decision_utc": data.get("decision_utc")}
         live_odds, _ = read_bulletin_odds()
         now = dt.datetime.now(TSI)
     from kupon_dosyalari import coupon_metadata, six_leg_exception
@@ -357,8 +383,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         from quantfoot.data.api_budget import default_budget
         b = default_budget()
+        budget_day = b.today
         api_before = b.used()
-        print(f"API-Football bugün: {api_before}/{b.limit} istek kullanılmış")
+        print(f"API-Football bugün: {api_before if api_before is not None else 'bilinmiyor'}/{b.limit} istek")
     except Exception:  # noqa: BLE001 — bütçe yalnız bilgi amaçlı
         b, api_before = None, 0
     coupon_day = ROOT / "tahminler" / ai / args.tarih
@@ -415,7 +442,13 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:  # noqa: BLE001 — ölçüm hatası görünür; kupon üretimi bundan bağımsız
             print(f"[clv] maç önü kayıt/güncelleme tamamlanamadı: {exc}", file=sys.stderr)
     if b is not None and not args.kuru:
-        print(f"API-Football bu çalıştırmada: {b.used() - api_before} istek (bugün toplam {b.used()}/{b.limit})")
+        used = b.used()
+        if used is None:
+            print("API-Football ortak kota kaydı okunamadı.")
+        elif api_before is None or b.today != budget_day or used < api_before:
+            print(f"API-Football bugün ortak toplam: {used}/{b.limit} istek")
+        else:
+            print(f"API-Football çalışma sırasında ortak sayaç artışı: {used - api_before} (bugün {used}/{b.limit})")
     return 0
 
 

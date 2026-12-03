@@ -115,6 +115,8 @@ def translate(
         return None
     label = d["outcomes"][outcome]
     title = d["title"]
+    if re.search(r'\b(?:uzt|uzatma\w*)\b', title, re.I):
+        return None
     # Variable goal line from SOV; only non-negative half-goal lines settle as plain Alt/Üst.
     L = _line(sov) if sov is not None and float(sov) >= 0 and abs(float(sov) % 1 - 0.5) < 1e-9 else None
     au = "Alt" if "Alt" in label else ("Üst" if "Üst" in label else None)
@@ -219,11 +221,14 @@ def translate(
         line = f"{value:.1f}"
         if "Korner" in title or "Kart" in title:
             return None
-        scope = ""
-        if title.startswith("1. Yarı") or "1.Y" in title:
-            scope = "İY "
-        elif title.startswith("2. Yarı") or "2.Y" in title:
-            scope = "2Y "
+        periods = {
+            digit or ("1" if word.casefold() == "ilk" else "2")
+            for digit, word in re.findall(r'\b([12])\s*\.\s*y(?:arı)?\b|\b(ilk|ikinci)\s+yarı\b',
+                                          title.replace("İ", "i"), re.I)
+        }
+        if len(periods) > 1:
+            return None
+        scope = "İY " if periods == {"1"} else "2Y " if periods == {"2"} else ""
         team = "Ev " if title.startswith("Ev Sahibi") else ("Dep " if title.startswith("Deplasman") else "")
         if team and scope:
             return None  # team-half totals are not in the goal parser
@@ -317,7 +322,40 @@ def finished_score_pairs(match: dict) -> tuple[tuple[int, int] | None, tuple[int
         pair = (home, away) if home is not None and away is not None else None
         # Reject disagreement, including a malformed duplicate of an otherwise valid score.
         sc[kind] = None if kind in sc and sc[kind] != pair else pair
+    if status == "MS" and sc.get(3) is not None and sc.get(1) is not None and sc[1] != sc[3]:
+        return sc.get(2), None
     return sc.get(2), sc.get(3, sc.get(1) if status == "MS" else None)
+
+
+def confirmed_result_scores(result: dict | None) -> tuple[tuple[int, int], tuple[int, int]] | None:
+    """Validate a canonical Nesine result before using it in any metric."""
+    if not isinstance(result, dict) or result.get("completed") is not True or result.get("result_conflict"):
+        return None
+    status = result.get("status")
+    if status is not None and (not isinstance(status, str) or status not in FINISHED):
+        return None
+    ht, ft = result.get("ht"), result.get("ft90")
+    if (not all(isinstance(x, (list, tuple)) and len(x) == 2 for x in (ht, ft))
+            or not all(type(g) is int and g >= 0 for g in (*ht, *ft))
+            or any(h > f for h, f in zip(ht, ft))):
+        return None
+    return tuple(ht), tuple(ft)
+
+
+def _merge_score_result(previous: dict | None, incoming: dict) -> dict:
+    """Keep genuine conflicts unresolved, independent of fetch order or repetitions."""
+    if previous is None:
+        return incoming
+    prior = confirmed_result_scores(previous)
+    current = confirmed_result_scores(incoming)
+    if previous.get("result_conflict") or incoming.get("result_conflict") or (prior and current and prior != current):
+        return {"completed": False, "status": "çelişkili", "result_conflict": True}
+    if prior and current:
+        # Identical regulation scores can coexist with different final-state labels.
+        # The stricter state prevents whole-match stats leaking extra time into 90' grading.
+        rank = {"MS": 0, "UZT": 1, "PEN": 2}
+        return max((previous, incoming), key=lambda r: rank.get(r.get("status"), -1))
+    return previous if prior else incoming
 
 
 def parse_results(payload: dict) -> dict[int, dict]:
@@ -327,15 +365,18 @@ def parse_results(payload: dict) -> dict[int, dict]:
     Invalid or contradictory score records leave that match ungraded, without aborting the day.
     """
     out: dict[int, dict] = {}
-    for m in payload.get("d") or []:
+    rows = payload.get("d")
+    if not isinstance(rows, (list, tuple)):
+        return out
+    for m in rows:
         if not isinstance(m, dict) or (code := _score_integer(m.get("C"))) is None:
             continue
         status = m.get("ST")
         rec = {"completed": False, "status": status}
-        out[code] = rec
         ht, ft90 = finished_score_pairs(m)
         if ht is not None and ft90 is not None and all(h <= f for h, f in zip(ht, ft90)):
             rec.update(completed=True, ht=list(ht), ft90=list(ft90))
+        out[code] = _merge_score_result(out.get(code), rec)
     return out
 
 
@@ -351,8 +392,7 @@ def fetch_results(dates: list[str], timeout: float = 30.0, *, strict: bool = Fal
             if not isinstance(payload, dict) or not isinstance(payload.get("d"), list):
                 raise ValueError("Beklenmeyen Nesine yanıtı")
             for code, result in parse_results(payload).items():
-                if result["completed"] or not out.get(code, {}).get("completed"):
-                    out[code] = result
+                out[code] = _merge_score_result(out.get(code), result)
         except (requests.RequestException, ValueError, TypeError) as exc:
             if strict:
                 raise RuntimeError(f"{d} Nesine sonuçları alınamadı: {exc}") from exc

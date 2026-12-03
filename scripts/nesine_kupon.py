@@ -33,9 +33,10 @@ from functools import lru_cache
 from itertools import product
 from pathlib import Path
 import sys
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, selection_key  # noqa: E402
+from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_sharp_source, selection_key  # noqa: E402
 from kupon_dosyalari import coupon_group as coupon_group, latest_coupons  # noqa: E402
 
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
@@ -48,6 +49,7 @@ from quantfoot.settings import MAX_LEGS_HIGH as SETTINGS_MAX_LEGS_HIGH  # noqa: 
 from quantfoot.settings import MAX_PRICE_AGE_H as SETTINGS_MAX_PRICE_AGE_H  # noqa: E402
 from quantfoot.settings import MIN_LEG_ODDS as SETTINGS_MIN_LEG_ODDS  # noqa: E402
 from quantfoot.evaluation.settlement import settle_selection  # noqa: E402
+from quantfoot.evaluation.forecast_timing import aware_timestamp  # noqa: E402
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration  # noqa: E402
 from quantfoot.markets.market_diagnosis import diagnose_selection  # noqa: E402
 from quantfoot.markets.families import family_rule, leg_min_ev  # noqa: E402
@@ -373,6 +375,8 @@ def candidates(
     for m in matches:
         if m.get("status") != "fiyatlandı":
             continue
+        if mode is not None and is_uncalibrated_competition(m.get("league")):
+            continue
         is_sharp = m["reference"].startswith(SHARP_SOURCES)
         res = m.get("research") or {}
         flagged = bool(res.get("flags"))
@@ -482,6 +486,8 @@ def candidates(
                 diag = diagnose_selection(s.get("name", ""), p_cal, leg_obj, for_coupon=True)
                 leg_obj["rehabilitated"] = bool(diag.rehabilitated)
                 leg_obj["diagnosis_ok"] = bool(diag.ok)
+                if mode in ("risk", "tekli") and not diag.ok:
+                    continue
             verdict = AN.leg_verdict((notes or {}).get(str(m["code"])), s.get("name", ""))
             if verdict["durum"] == "veto":
                 continue  # araştırma notu veto: bacak kupona giremez (P/eşik gevşemez, yalnız elenir)
@@ -771,6 +777,7 @@ def filter_pools_for_mode(pools: list[list[dict]], pol: "KM.ModePolicy") -> list
     out = []
     for pool in pools:
         kept = [leg for leg in pool if leg["odds"] <= pol.max_leg_odds + 1e-9
+                and (pol.name != "risk" or leg.get("diagnosis_ok") is not False)
                 and (not pol.sharp_only or leg.get("tier", "keskin") == "keskin")
                 and KM.leg_mode_ok(leg, pol.name)]  # P tabanı büzülmüş P ile; zayıf aileler (21 Kas akşam denetimi)
         if kept:
@@ -977,38 +984,92 @@ MAX_BUILD_ATTEMPTS = 3  # build, re-read the bulletin, rebuild on the lower odds
 RECHECK_GAP_S = 4.0
 
 
+class BulletinQuote(NamedTuple):
+    price: float
+    observed_at: dt.datetime
+    kickoff: dt.datetime | None
+
+
+class BulletinOdds(dict[int, dict[str, float]]):
+    """Compatible with existing odds-map readers; observations are tied to the chosen price."""
+
+    def __init__(self):
+        super().__init__()
+        self.quotes: dict[tuple[int, str], BulletinQuote] = {}
+
+
+def _utc_now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc)
+
+
 def read_bulletin_odds(reads: int = RECHECK_READS, gap_s: float = RECHECK_GAP_S
                        ) -> tuple[dict[int, dict[str, float]], dict[tuple[int, str], tuple[float, float]]]:
     """Read the Nesine bulletin several times and keep the LOWEST odds per selection: on 20 Nov the feed served
     1.65 and 1.71 for the same selection within minutes, so one read can overstate a coupon's total odds.
     Returns (odds by code and key, {(code, key): (low, high)} for selections whose reads disagreed)."""
     import time
-    low: dict[int, dict[str, float]] = {}
+    low = BulletinOdds()
     high: dict[tuple[int, str], float] = {}
     for r in range(max(1, reads)):
         if r:
             time.sleep(gap_s)
-        current: dict[int, dict[str, float]] = {}
+        current = BulletinOdds()
         try:
-            events = parse_bulletin(fetch_bulletin())
+            raw = fetch_bulletin()
+            observed_at = _utc_now()  # local receipt, not a provider timestamp or time of placement
+            events = parse_bulletin(raw)
         except Exception:
             return {}, {}
+        kickoff_by_code = {}
+        conflicted_codes = set()
         for e in events:
             code = int(e.code)
+            event_kickoff = aware_timestamp(getattr(e, "kickoff", None))
+            if kickoff_by_code.setdefault(code, event_kickoff) != event_kickoff:
+                conflicted_codes.add(code)
             for selection in e.selections:
                 k = selection_key(selection)
                 odd = selection.odds
-                if not math.isfinite(odd) or odd <= 1 or (r and k not in low.get(code, {})):
+                identity = (code, k)
+                prior = low.quotes.get(identity)
+                if not math.isfinite(odd) or odd <= 1 or (r and (prior is None or prior.kickoff != event_kickoff)):
                     continue
-                book = current.setdefault(code, {})
-                book[k] = min(book.get(k, odd), low.get(code, {}).get(k, odd), odd)
-                high[(code, k)] = max(high.get((code, k), odd), odd)
+                winner = min((q for q in (prior, current.quotes.get(identity),
+                                          BulletinQuote(odd, observed_at, event_kickoff)) if q is not None),
+                             key=lambda q: (q.price, q.observed_at))
+                current.setdefault(code, {})[k] = winner.price
+                current.quotes[identity] = winner
+                high[identity] = max(high.get(identity, odd), odd)
+        if conflicted_codes:
+            for code in conflicted_codes:
+                for key in current.pop(code, {}):
+                    current.quotes.pop((code, key), None)
         if not current:
             return {}, {}
         low = current
     flicker = {ck: (low[ck[0]][ck[1]], hi) for ck, hi in high.items()
                if ck[1] in low.get(ck[0], {}) and hi - low[ck[0]][ck[1]] > 1e-9}
     return low, flicker
+
+
+def confirmed_quote(live: dict, code: int, key: str, expected_kickoff,
+                    now: dt.datetime) -> BulletinQuote | None:
+    """Require the exact offered price, same kickoff and a pre-match observation."""
+    if not isinstance(live, BulletinOdds):
+        return None
+    quote = live.quotes.get((code, key))
+    kickoff = aware_timestamp(expected_kickoff)
+    if (quote and kickoff and quote.kickoff == kickoff and quote.observed_at <= now
+            and now + dt.timedelta(minutes=5) < kickoff
+            and math.isfinite(quote.price) and quote.price > 1
+            and live.get(code, {}).get(key) == quote.price):
+        return quote
+    return None
+
+
+def quote_fields(quote: BulletinQuote) -> dict[str, str]:
+    return {"odds_source": "nesine_bulletin", "odds_observed_at": quote.observed_at.astimezone(dt.timezone.utc).isoformat(),
+            "kickoff_iso": quote.kickoff.astimezone(dt.timezone.utc).isoformat()}
 
 
 def apply_live_odds(matches: list[dict], live: dict[int, dict[str, float]]) -> dict:
@@ -1064,10 +1125,20 @@ def recheck_odds(coupons: list[dict], current: dict | None = None, flicker: dict
         current, flicker = read_bulletin_odds()
     flicker = flicker or {}
     notes = []
+    quotes = current.quotes if isinstance(current, BulletinOdds) else {}
     for i, c in enumerate(coupons, 1):
         for leg in c["legs"]:
-            now_odds = current.get(int(leg["code"]), {}).get(leg.get("key"))
-            pair = flicker.get((int(leg["code"]), leg.get("key")))
+            identity = (int(leg["code"]), leg.get("key"))
+            now_odds = current.get(identity[0], {}).get(identity[1])
+            quote = quotes.get(identity)
+            for field in ("odds_observed_at", "odds_source", "kickoff_iso", "flicker"):
+                leg.pop(field, None)
+            if quote is not None and quote.price == now_odds:
+                leg["odds_observed_at"] = quote.observed_at.isoformat()
+                leg["odds_source"] = "nesine_bulletin"
+                if quote.kickoff is not None:
+                    leg["kickoff_iso"] = quote.kickoff.isoformat()
+            pair = flicker.get(identity)
             if pair:
                 leg["flicker"] = list(pair)
                 notes.append(f"Kupon {i}: {leg['match']} {leg['selection']} — Nesine iki okumada farklı oran verdi "
@@ -1081,7 +1152,7 @@ def recheck_odds(coupons: list[dict], current: dict | None = None, flicker: dict
                              + (" (1,20 altına düştü: oynamayın / değiştirin)" if low else ""))
                 leg["odds"], leg["status"] = now_odds, ("oran 1,20 altına düştü" if low else "oran değişti")
             else:
-                leg["status"] = "kontrol edildi"
+                leg["odds"], leg["status"] = now_odds, "kontrol edildi"
         available = all(x["status"] != "bültende yok / askıda" for x in c["legs"])
         odds = math.prod(x["odds"] for x in c["legs"]) if available else 0.0
         c["nesine_odds"] = round(odds, 2)
@@ -1092,11 +1163,32 @@ def recheck_odds(coupons: list[dict], current: dict | None = None, flicker: dict
 
 
 def refresh_global_data() -> str:
-    """Pull the newest sharp prices fetched abroad (GitHub Actions) before building a coupon."""
+    """Update clean main without rebasing or stashing a working branch."""
     import subprocess
-    r = subprocess.run(["git", "pull", "--rebase", "--autostash", "-q", "origin", "main"], cwd=DAILY.parents[1],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
-    return "güncel" if r.returncode == 0 else f"çekilemedi ({r.stderr.strip()[:80]})"
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=DAILY.parents[1], capture_output=True,
+                              text=True, encoding="utf-8", errors="replace", timeout=180)
+
+    try:
+        branch = git("branch", "--show-current")
+        if branch.returncode or branch.stdout.strip() != "main":
+            return "atlanıldı (yalnız temiz main çalışma kopyası otomatik güncellenir)"
+        status = git("status", "--porcelain=v1")
+        if status.returncode or status.stdout.strip():
+            return "atlanıldı (yerel değişiklikler korunuyor)"
+        fetched = git("fetch", "-q", "origin", "main")
+        if fetched.returncode:
+            return f"çekilemedi ({fetched.stderr.strip()[:80]})"
+        # Re-check since fetching may take time and an edit could arrive meanwhile.
+        branch = git("branch", "--show-current")
+        status = git("status", "--porcelain=v1")
+        if branch.returncode or branch.stdout.strip() != "main" or status.returncode or status.stdout.strip():
+            return "atlanıldı (çalışma kopyası güncelleme sırasında değişti)"
+        merged = git("merge", "--ff-only", "-q", "FETCH_HEAD")
+        return "güncel" if merged.returncode == 0 else "atlanıldı (main ayrışmış; otomatik birleştirilmedi)"
+    except (OSError, subprocess.TimeoutExpired):
+        return "çekilemedi (Git çalışmadı veya zaman aşımına uğradı)"
 
 
 def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[dict]], bool] | None = None) -> Path | None:
@@ -1401,8 +1493,32 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         plan = next((p for p in reversed(last_plans) if p.get("unreachable") or p.get("warning")), None)
         print(plan["warning"] if plan and plan.get("warning") else HONEST_NO_COUPON)
         return None
+    decision = _utc_now()
+    retained = []
+    for c in coupons:
+        if all((observed := aware_timestamp(leg.get("odds_observed_at"))) is not None
+               and (feed_kickoff := aware_timestamp(leg.get("kickoff_iso"))) is not None
+               and feed_kickoff == kickoff[int(leg["code"])]
+               and observed <= decision < feed_kickoff for leg in c["legs"]):
+            retained.append(c)
+    if len(retained) != len(coupons):
+        change_notes.append(f"{len(coupons) - len(retained)} kuponun oran zamanı veya bülten başlama saati doğrulanamadı")
+    coupons = retained
+    if not coupons:
+        print("Son bülten oranı ve maçın başlama saati birlikte doğrulanamadı; kupon önerilmedi.")
+        return None
+    from quantfoot.evaluation.clv_ledger import MAX_REF_AGE, direct_quote_identity
     for c in coupons:  # scores consistent with each leg + 100 TL tek-bacak sigortalı sistem alternatifi
         for leg in c["legs"]:
+            m = by_code[int(leg["code"])]
+            matching = [s for s in m.get("selections", []) if s.get("key") == leg.get("key")]
+            if len(matching) == 1:
+                selection = matching[0]
+                source, observed_at = direct_quote_identity(m, selection)
+                fair = selection.get("fair_prob")
+                if (is_sharp_source(source) and observed_at and dt.timedelta(0) <= decision - observed_at <= MAX_REF_AGE
+                        and isinstance(fair, (float, int)) and 0 < fair < 1):
+                    leg["opening_reference"] = {"source": source, "at": observed_at.isoformat(), "fair_prob": fair}
             priced = PRICED.get(int(leg["code"]))
             leg["scores"] = consistent_scores(priced["joint"], leg.get("name", "")) if priced else []
         if pol.name == "banko":
@@ -1497,6 +1613,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         (d / SET_FILE).write_text(now.isoformat(timespec="seconds") + "\n", encoding="utf-8")
     base.with_suffix(".json").write_text(json.dumps({"target": args.hedef, "family": args.aile, "mode": args.mod, "hard_min_odds": hard_min_odds,
                                                      "created": now.isoformat(timespec="seconds"),
+                                                     "decision_utc": decision.isoformat(),
                                                      **({"six_leg_reason": args.alti_bacak_gerekce.strip()} if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS else {}),
                                                      "coupons": coupons}, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\n".join(md))

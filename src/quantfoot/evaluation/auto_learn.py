@@ -25,6 +25,7 @@ import re
 from typing import Any
 
 from quantfoot.paths import ai_area
+from quantfoot.evaluation.coupon_history import LEGACY_LAST_DAY, recorded_outcomes, settled_coupon_history, valid_number
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 
@@ -165,12 +166,14 @@ def analyze_settled_history(daily_dir: Path) -> dict[str, Any]:
     """Scan all settled days under ``daily_dir`` and build a full calibration & learning snapshot."""
     # the AI's own folder (tahminler/<ai>) plus the old shared archive (reports/daily, days up to 19 Nov)
     found: dict[str, Path] = {}
-    for base in (daily_dir.parents[1] / "reports" / "daily", daily_dir):
+    shared = daily_dir.parents[1] / "reports" / "daily"
+    for base in (shared, daily_dir):
         if base.exists():
             for p in base.iterdir():
                 # only day folders (YYYY-MM-DD): an archived copy of a day (e.g. a set of withdrawn predictions kept
                 # under another name) must not count that day twice
                 if (re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name) and p.is_dir()
+                        and (base != shared or p.name <= LEGACY_LAST_DAY)
                         and (p / "takip_sonuc.json").exists() and (p / "takip_kayit.json").exists()):
                     found[p.name] = p  # the own folder wins for the same day
     day_dirs = [found[k] for k in sorted(found)]
@@ -209,31 +212,36 @@ def analyze_settled_history(daily_dir: Path) -> dict[str, Any]:
         except (OSError, json.JSONDecodeError):
             continue
 
+        if not isinstance(store, dict) or not isinstance(results, dict):
+            continue
         day_rows: list[tuple[float, bool]] = []
         day_matches = 0
         day_safest: list[tuple[float, bool]] = []
 
         for code, res in results.items():
-            if not res.get("completed") or code not in store:
+            rec = store.get(code)
+            won_map = recorded_outcomes(res)
+            sels = rec.get("s") if isinstance(rec, dict) else None
+            if not isinstance(sels, dict) or not won_map:
                 continue
-            rec = store[code]
-            sels = rec.get("s") or {}
-            won_map = res.get("won") or {}
-            if not won_map:
+            usable = []
+            for name, won in won_map.items():
+                value = sels.get(name)
+                if not isinstance(value, (list, tuple)) or len(value) < 3:
+                    continue
+                p, odds = valid_number(value[0]), valid_number(value[1])
+                if p is not None and odds is not None and 0 <= p <= 1 and odds > 1:
+                    usable.append((name, won, p, odds, bool(value[2])))
+            if not usable:
                 continue
             day_matches += 1
             total_matches_settled += 1
             src = _canonical_source(rec.get("reference"))
             lg = str(rec.get("league") or "Bilinmeyen")
-
-            eligible_safest = [(float(v[0]), n) for n, v in sels.items() if float(v[1]) >= 1.20 and n in won_map]
+            eligible_safest = [(p, name) for name, _, p, odds, _ in usable if odds >= 1.20]
             safest_name = max(eligible_safest)[1] if eligible_safest else None
 
-            for sel_name, won in won_map.items():
-                if sel_name not in sels:
-                    continue
-                p_val, odds_val, direct_flag = float(sels[sel_name][0]), float(sels[sel_name][1]), bool(sels[sel_name][2])
-                w_bool = bool(won)
+            for sel_name, w_bool, p_val, odds_val, direct_flag in usable:
                 pair = (p_val, w_bool)
 
                 all_rows.append(pair)
@@ -276,30 +284,9 @@ def analyze_settled_history(daily_dir: Path) -> dict[str, Any]:
                 }
             )
 
-        claude_dir = daily_dir / day_name  # the AI's own coupons (20 Nov+)
-        for kf in sorted([*d.glob("kupon_*.json"), *claude_dir.glob("kupon_*x_*.json")]):
-            try:
-                kdata = json.loads(kf.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            for c in kdata.get("coupons", []):
-                statuses = []
-                for leg in c.get("legs", []):
-                    nm = leg.get("name") or (leg.get("key") or "||").split("|")[1]
-                    r_m = results.get(str(leg.get("code"))) or {}
-                    statuses.append(r_m.get("won", {}).get(nm) if r_m.get("completed") else None)
-                if statuses and all(x is not None for x in statuses):
-                    coupons_settled.append(
-                        {
-                            "date": day_name,
-                            "file": kf.name,
-                            "odds": round(float(c.get("nesine_odds") or 0.0), 2),
-                            "prob": round(float(c.get("probability") or 0.0), 4),
-                            "won": all(statuses),
-                            "legs_won": sum(1 for x in statuses if x),
-                            "legs_total": len(statuses),
-                        }
-                    )
+        for coupon in settled_coupon_history(d, daily_dir / day_name, results):
+            coupons_settled.append({**coupon, "date": day_name, "odds": round(coupon["odds"], 2),
+                                    "prob": round(coupon["prob"], 4)})
 
     source_summary: dict[str, dict[str, Any]] = {}
     source_sigma_delta: dict[str, float] = {}

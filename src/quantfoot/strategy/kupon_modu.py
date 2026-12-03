@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from quantfoot import settings as S
+from quantfoot.evaluation.leg_grading import recorded_leg_result
 from quantfoot.strategy.banko_guard import (BankoLeg, GuardConfig, GuardResult, check_coupon,
                                             effective_prob, selection_family)
 
@@ -166,6 +167,20 @@ def guard_legs(legs: Iterable[Any], mode: str = DEFAULT_MODE, *, open_exposure: 
     bl = [to_leg(x, offered) for x in legs]
     exp = {str(k): v for k, v in (open_exposure or {}).items()}
     res = check_coupon(bl, exp, pol.guard, at_selection=at_selection)
+    from quantfoot.coupons.pazar_politikasi import policy_reason
+    for leg in bl:
+        strict_p = effective_prob(leg, pol.guard.shrink)
+        if (not math.isfinite(leg.odds) or not math.isfinite(leg.p) or not 0.0 <= leg.p <= 1.0
+                or not math.isfinite(strict_p) or not 0.0 <= strict_p <= 1.0):
+            res.errors.append(f"{leg.label}: son fiyat veya olasılık doğrulanamadı")
+            continue
+        # Market policy is calibrated on the leg's model probability, not a
+        # second shrink of that probability. check_coupon enforces its own floor.
+        why = policy_reason(leg.name, leg.p, leg.league, banko=(pol.name == "banko"))
+        if why:
+            res.errors.append(f"{leg.label}: {why}")
+    if res.errors:
+        res.ok = False
     if pol.name == "banko" and res.total_odds >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
         # Ramazan'ın kuralı (kural onarımı 28 Kas): banko modda 20+ oranlı kupon yok.
         res = replace(res, ok=False, errors=[*res.errors,
@@ -244,23 +259,33 @@ def open_exposure(area: Path | None = None, coupons: Sequence[dict] | None = Non
     """Maç kodu → bu maçı içeren AÇIK (sonuçlanmamış) oynanmış kupon sayısı. Maçı çoktan bitmiş bacaklar sayılmaz."""
     rows = coupons if coupons is not None else (load_placed(area) if area is not None else [])
     now = now or dt.datetime.now(S.TSI)
+    if now.utcoffset() is None:
+        now = now.replace(tzinfo=S.TSI)
     out: dict[str, int] = {}
     for c in rows:
         if c.get("status") not in OPEN_STATES:
             continue
+        current_matches = set()
         for leg in c.get("legs") or []:
-            if leg.get("won") is not None:
+            if recorded_leg_result(leg) is not None:
                 continue
-            ko = leg.get("ko") or leg.get("kickoff")
-            if ko:
+            times = []
+            for field in ("kickoff_iso", "kickoff_utc", "ko", "kickoff"):
+                stamp = str(leg.get(field) or "").strip()
+                if len(stamp) < 16 or stamp[10] not in (" ", "T"):
+                    continue  # date-only and missing kickoff stay unknown
                 try:
-                    t = dt.datetime.strptime(str(ko)[:16], "%Y-%m-%d %H:%M").replace(tzinfo=S.TSI)
-                    if t + dt.timedelta(hours=horizon_h) < now:
-                        continue
-                except ValueError:
-                    pass
-            k = str(leg.get("code"))
-            out[k] = out.get(k, 0) + 1
+                    t = dt.datetime.fromisoformat(stamp)
+                except (ValueError, TypeError):
+                    continue
+                times.append(t if t.utcoffset() is not None else t.replace(tzinfo=S.TSI))
+            if times and max(times) + dt.timedelta(hours=horizon_h) < now:
+                continue
+            code = str(leg.get("code") or "").strip()
+            if code:
+                current_matches.add(code)
+        for code in current_matches:
+            out[code] = out.get(code, 0) + 1
     return out
 
 

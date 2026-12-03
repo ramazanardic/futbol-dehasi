@@ -172,3 +172,42 @@ def test_refresh_espn_days_mocked_and_dry_run_does_not_write(tmp_path):
     added2 = ag.update(arch, tmp_path / "latest", maclar=tmp_path / "yok.csv.gz", son=son, dry_run=False)
     assert added2 == 2 and arch.read_text(encoding="utf-8").startswith(before)
     assert "espn" in arch.read_text(encoding="utf-8")
+
+
+def test_transposed_date_with_different_result_is_not_a_duplicate(tmp_path):
+    ag = _load("arsiv_guncelle")
+    arch = tmp_path / "matches.csv"
+    _archive(arch, [{"Division":"ARG", "MatchDate":"2024-08-12", "MatchTime":"23:00",
+                     "HomeTeam":"A", "AwayTeam":"B", "FTHome":2, "FTAway":0}])
+    nl = tmp_path / "latest" / "new_leagues"
+    nl.mkdir(parents=True)
+    (nl / "ARG.csv").write_text("Date,Time,Home,Away,HG,AG,Res\n08/12/2024,23:00,A,B,1,1,D\n")
+    assert ag.update(arch, nl.parent) == 1
+    assert set(pd.read_csv(arch).MatchDate) == {"2024-08-12","2024-12-08"}
+
+
+def test_provider_authoritative_dates_keep_both_fixtures_even_with_equal_score_and_minute(tmp_path):
+    ag = _load("arsiv_guncelle")
+    arch = tmp_path / "matches.csv"
+    _archive(arch, [{"Division":"ARG", "MatchDate":"2024-08-12", "MatchTime":"23:00",
+                     "HomeTeam":"A", "AwayTeam":"B", "FTHome":2, "FTAway":0}])
+    nl = tmp_path / "latest" / "new_leagues"
+    nl.mkdir(parents=True)
+    (nl / "ARG.csv").write_text("Date,Time,Home,Away,HG,AG,Res\n"
+                               "12/08/2024,23:00,A,B,2,0,H\n08/12/2024,23:00,A,B,2,0,H\n")
+    assert ag.update(arch, nl.parent) == 1
+
+
+def test_mexican_alias_is_not_reimported_and_prior_form_transfers(tmp_path):
+    ag = _load("arsiv_guncelle")
+    arch = tmp_path / "matches.csv"
+    _archive(arch, [{"Division":"MEX", "MatchDate":"2024-09-02", "MatchTime":"01:30",
+                     "HomeTeam":"U.N.A.M.- Pumas", "AwayTeam":"A", "FTHome":2, "FTAway":0}])
+    nl = tmp_path / "latest" / "new_leagues"
+    nl.mkdir(parents=True)
+    (nl / "MEX.csv").write_text("Date,Time,Home,Away,HG,AG,Res\n"
+                               "02/09/2024,01:30,UNAM Pumas,A,2,0,H\n"
+                               "10/09/2024,01:30,UNAM Pumas,B,1,1,D\n")
+    assert ag.update(arch, nl.parent) == 1
+    d = pd.read_csv(arch)
+    assert d.iloc[-1].Form3Home == 3 and d.iloc[0].HomeTeam == "U.N.A.M.- Pumas"

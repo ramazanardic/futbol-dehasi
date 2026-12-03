@@ -254,8 +254,9 @@ def fetch_api_football_references(
     all_refs: list[dict[str, Any]] = []
     ts = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
-    def _spend(what: str) -> bool:
-        return budget is None or budget.spend(1, what)
+    if budget is None:
+        from quantfoot.data.api_budget import default_budget
+        budget = default_budget()
 
     for day_str in dates:
         cached = Path(cache_dir) / f"odds_refs_{day_str}.json" if cache_dir is not None else None
@@ -269,7 +270,7 @@ def fetch_api_football_references(
             except (ValueError, KeyError, TypeError, AttributeError):
                 pass  # unreadable cache: fetch the day again
         day_refs: list[dict[str, Any]] = []
-        if not _spend(f"fixtures {day_str}"):
+        if not budget.spend(1, f"fixtures {day_str}"):
             continue
         try:
             rf = requests.get(f"{API_FOOTBALL_BASE}/fixtures", params={"date": day_str}, headers=headers, timeout=timeout)
@@ -292,7 +293,7 @@ def fetch_api_football_references(
 
         odds_items: list[dict[str, Any]] = []
         for page in range(1, max_odds_pages + 1):
-            if not _spend(f"odds {day_str} p{page}"):
+            if not budget.spend(1, f"odds {day_str} p{page}"):
                 break
             try:
                 ro = requests.get(

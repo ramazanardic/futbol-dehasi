@@ -13,7 +13,7 @@ import re
 import time
 from typing import Any
 
-from quantfoot.data.match_dossier import CachedHttp, team_match_score
+from quantfoot.data.match_dossier import CachedHttp, select_named_fixture
 from quantfoot.paths import VALID_AIS
 
 BASE = "https://www.fotmob.com/api/data"
@@ -87,13 +87,8 @@ def parse_matches(payload: dict, live_only: bool = False) -> list[dict]:
     return out
 
 
-def find_match(matches: list[dict], home: str, away: str, min_score: float = 0.72) -> dict | None:
-    best, score = None, 0.0
-    for m in matches:
-        s = min(team_match_score(home, m["home"] or ""), team_match_score(away, m["away"] or ""))
-        if s > score:
-            best, score = m, s
-    return best if score >= min_score else None
+def find_match(matches: list[dict], home: str, away: str, min_score: float = 0.72, *, kickoff=None) -> dict | None:
+    return select_named_fixture(matches, home, away, min_score, kickoff=kickoff)
 
 
 _STAT_KEYS = {"expected_goals": "xg", "total_shots": "shots", "ShotsOnTarget": "sot", "corners": "corners",

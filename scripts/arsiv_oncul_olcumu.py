@@ -27,6 +27,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.archive_quality import read_regulation_archive
 from quantfoot.data.oddsmath import _norm_team
 from quantfoot.markets import league_halves as lh
 from quantfoot.markets.market_calibration import NESINE_TO_DIVISION
@@ -35,8 +36,8 @@ SIM = 0.82
 
 
 def load_hist() -> pd.DataFrame:
-    a = pd.read_csv(ROOT / "data/arsiv/maclar.csv.gz", low_memory=False,
-                    usecols=["tarih", "yarisma", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep"])
+    cols = ["tarih", "yarisma", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep"]
+    a = read_regulation_archive(ROOT / "data/arsiv/maclar.csv.gz")[cols]
     a = a[a.tarih.notna() & (a.tarih >= "2023-01-01")]
     m = pd.read_csv(ROOT / "data/matches.csv", low_memory=False,
                     usecols=["Division", "MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway"])

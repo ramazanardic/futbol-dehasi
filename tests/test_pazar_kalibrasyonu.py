@@ -203,3 +203,34 @@ def test_taper_off_and_untested_regimes_reverted():
     assert tail_goals.HIGH_TOTAL_RHO_TAPER is False and tail_goals.BTTS_FIT_WEIGHT == 2.0
     assert tail_goals.league_tail_regime("uae.1") == tail_goals.CLUB_REGIME
     assert tail_goals.league_tail_regime("egy.1") == tail_goals.CLUB_REGIME
+
+
+def test_price_experiment_does_not_change_default_taper(monkeypatch):
+    import pazar_kalibrasyonu as pk
+    import numpy as np
+    from quantfoot.markets import tail_goals
+    from quantfoot.markets import omni_markets
+
+    calls = []
+    def fit(**kw):
+        assert tail_goals.HIGH_TOTAL_RHO_TAPER is False
+        calls.append(("fit", kw.get("high_total_rho_taper")))
+        return 2., 1.5, np.ones((2, 2)) / 4
+
+    def omni(*_, **kw):
+        calls.append(("omni", kw.get("high_total_rho_taper")))
+        return type("Output", (), {"joint": np.ones((6, 6, 6, 6)) / 1296.})()
+
+    monkeypatch.setattr(tail_goals, "fit_tail_rates_from_markets", fit)
+    monkeypatch.setattr(omni_markets, "compute_omni_markets", omni)
+    monkeypatch.setattr("quantfoot.markets.goal_markets.goal_probability", lambda *a: .5)
+    task = ("E0", 2., 3.5, 4., 1.85, 2.1)
+    assert pk._price(task) is not None
+    assert calls == [("fit", True), ("omni", True), ("fit", False), ("omni", False)]
+    assert tail_goals.HIGH_TOTAL_RHO_TAPER is False
+
+    def fail(**_):
+        raise RuntimeError("test")
+    monkeypatch.setattr(tail_goals, "fit_tail_rates_from_markets", fail)
+    assert pk._price(task) is None
+    assert tail_goals.HIGH_TOTAL_RHO_TAPER is False

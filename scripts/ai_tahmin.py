@@ -29,6 +29,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from quantfoot.data.nesine import betting_day
+from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
 from kupon_dosyalari import coupon_group, latest_coupons
 from gunluk_analiz import best_pick  # noqa: E402
 from quantfoot.markets.market_diagnosis import macro_coherent_top_score  # noqa: E402
@@ -40,9 +41,10 @@ AREA = ng.DAILY  # tahminler/<QUANTFOOT_AI>/ (required)
 
 MATCH_COLS = ["tarih", "saat", "lig", "mac", "nesine_kodu", "olasilik_1", "olasilik_X", "olasilik_2",
               "beklenen_gol_ev", "beklenen_gol_dep", "en_olasi_skor", "ana_secim_pazar", "ana_secim",
-              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik"]
+              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso"]
 COUPON_COLS = ["tarih", "kupon_turu", "kupon", "kupon_no", "kupon_toplam_oran", "kupon_tutma_olasiligi", "saat", "mac",
-               "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik"]
+               "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik",
+               "kickoff_iso", "decision_utc", "odds_observed_at", "odds_source"]
 
 
 def _pct(x) -> str:
@@ -113,7 +115,7 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
         pick, why = best_pick(m) if priced else (None, "global fiyat yok")
         rows.append({
             "tarih": kickoff_date(m["kickoff"], date), "saat": m["kickoff"][11:16], "lig": m["league"], "mac": f"{m['home']} - {m['away']}",
-            "nesine_kodu": m["code"], "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
+            "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
             "beklenen_gol_ev": m.get("mu_home") if priced else "", "beklenen_gol_dep": m.get("mu_away") if priced else "",
             "en_olasi_skor": _top_score(m["code"], m) if priced else "",
             "ana_secim_pazar": pick["market"] if pick else "", "ana_secim": pick["selection"] if pick else "",
@@ -146,7 +148,9 @@ def coupon_rows(date: str, area: Path = AREA) -> list[dict]:
                              "kupon_tutma_olasiligi": _pct(c["probability"]), "saat": leg["kickoff"][11:16],
                              "mac": leg["match"], "nesine_kodu": leg["code"], "pazar": leg["market"],
                              "secim": leg["selection"], "nesine_oran": leg["odds"], "olasilik": _pct(leg["p"]),
-                             "kural_oncesi_olasilik": leg.get("p_before_rules", ""), "secim_adi": leg.get("name", "")})
+                             "kural_oncesi_olasilik": leg.get("p_before_rules", ""), "secim_adi": leg.get("name", ""),
+                             "kickoff_iso": leg.get("kickoff_iso", ""), "decision_utc": data.get("decision_utc", ""),
+                             "odds_observed_at": leg.get("odds_observed_at", ""), "odds_source": leg.get("odds_source", "")})
     return rows
 
 
@@ -221,6 +225,7 @@ def export(date: str, matches: list[dict] | None = None, area: Path = AREA,
     if area == AREA:
         apply_research_picks(date)
         m = _read(out / "mac_tahminleri.csv")
+    capture_match_forecasts(out, m, now=now)
     record_clv(out, m, matches, now or dt.datetime.now(TSI))
     return len(m), len(c)
 

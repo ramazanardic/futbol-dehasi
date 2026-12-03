@@ -20,6 +20,15 @@ def _timestamp(value) -> dt.datetime | None:
         return None
 
 
+def aware_timestamp(value) -> dt.datetime | None:
+    """Parse evidence timestamps only when the timezone is explicit."""
+    try:
+        stamp = value if isinstance(value, dt.datetime) else dt.datetime.fromisoformat(str(value))
+        return stamp.astimezone(dt.timezone.utc) if stamp.utcoffset() is not None else None
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
 def forecast_timing(row: Mapping, day: str) -> str:
     kickoff = next((t for key in ("kickoff_iso", "kickoff_utc", "kickoff", "baslama_zamani", "ko")
                     if (t := _timestamp(row.get(key))) is not None), None)

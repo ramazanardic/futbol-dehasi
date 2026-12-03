@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import math
+import unicodedata
 from typing import Sequence
 
 from quantfoot.markets.omni_markets import OmniMarketBundle
@@ -14,7 +15,7 @@ MIN_ALLOWED_ODDS: float = 1.20
 # Model probabilities there are unreliable, so no recommendation is produced by default.
 _UNCALIBRATED_TOKENS: tuple[str, ...] = (
     "women", "wchampions", "eng.w.", "reina", "frauen", "féminine", "feminine",
-    "femenina", "femminile", "nwsl", "w-league", "(k)", "kadın",
+    "femenina", "femminile", "nwsl", "w-league", "(k)", "kadın", "kadin",
 )
 
 
@@ -22,7 +23,7 @@ def is_uncalibrated_competition(league: str | None) -> bool:
     """Return True for competitions outside the models' calibration domain (e.g. women's football)."""
     if not league:
         return False
-    low = league.lower()
+    low = unicodedata.normalize("NFC", league.casefold()).replace("i\u0307", "i")
     return any(tok in low for tok in _UNCALIBRATED_TOKENS)
 
 

@@ -8,7 +8,9 @@ Ligler: EPL, La_liga, Bundesliga, Serie_A, Ligue_1, RFPL.
 from __future__ import annotations
 
 import codecs
+import datetime as dt
 import json
+import math
 import re
 from typing import Any
 
@@ -32,23 +34,42 @@ def extract_json_blobs(html: str) -> dict[str, Any]:
     return out
 
 
-def team_xg_form(teams_data: dict, team: str, last_n: int = 6) -> dict[str, Any] | None:
-    """teamsData'dan takımın son ``last_n`` maç xG / xGA ortalaması (gerçek şut bazlı xG)."""
-    best, score = None, 0.0
-    for t in (teams_data or {}).values():
-        s = team_match_score(team, t.get("title", ""))
-        if s > score:
-            best, score = t, s
-    if not best or score < 0.72:
+def team_xg_form(teams_data: dict, team: str, last_n: int = 6, *,
+                 before_day: dt.date | None = None) -> dict[str, Any] | None:
+    """Son geçerli maçlar; saat dilimi güvenilir değilse kesim gününün tamamını dışla."""
+    if last_n <= 0 or not isinstance(teams_data, dict):
         return None
-    hist = best.get("history") or []
-    recent = hist[-last_n:]
+    ranked = sorted(
+        ((team_match_score(team, t.get("title", "")), t) for t in teams_data.values() if isinstance(t, dict)),
+        key=lambda item: item[0], reverse=True,
+    )
+    if not ranked or ranked[0][0] < .72 or (len(ranked) > 1 and ranked[0][0] == ranked[1][0]):
+        return None
+    best = ranked[0][1]
+    valid = []
+    for h in best.get("history") or []:
+        try:
+            stamp = h.get("date") or h.get("datetime")
+            day = None
+            if stamp:
+                timestamp = dt.datetime.fromisoformat(stamp)
+                day = timestamp.date()
+                if timestamp.tzinfo is not None:
+                    # Uncertain provider day boundary: both interpretations must be earlier.
+                    day = max(day, timestamp.astimezone(dt.timezone.utc).date())
+            if before_day is not None and (day is None or day >= before_day):
+                continue
+            vals = tuple(float(h[k]) for k in ("xG", "xGA", "scored", "missed"))
+        except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+            continue
+        if all(math.isfinite(v) and v >= 0 for v in vals):
+            valid.append((day, vals))
+    if before_day is not None:
+        valid.sort(key=lambda entry: entry[0])
+    recent = valid[-last_n:]
     if not recent:
         return None
-    xg = [float(h.get("xG", 0)) for h in recent]
-    xga = [float(h.get("xGA", 0)) for h in recent]
-    goals = [float(h.get("scored", 0)) for h in recent]
-    conc = [float(h.get("missed", 0)) for h in recent]
+    xg, xga, goals, conc = zip(*(vals for _, vals in recent))
     n = len(recent)
     return {"team": best.get("title"), "n": n, "xg": round(sum(xg) / n, 2), "xga": round(sum(xga) / n, 2),
             "goals": round(sum(goals) / n, 2), "conceded": round(sum(conc) / n, 2),

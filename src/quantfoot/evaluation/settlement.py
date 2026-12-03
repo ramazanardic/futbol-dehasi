@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+from enum import Enum
+import math
 import re
 from pathlib import Path
 
@@ -29,6 +31,13 @@ FD_SEASON = ROOT / "data" / "global_odds" / "latest" / "season_2627"
 _ESPN_STAT = {"wonCorners": "corners", "yellowCards": "yellows", "redCards": "reds"}
 _IY_CORNER = re.compile(r"^İY Korner (\d+\.5) (Üst|Alt)$")
 _STAT_KEYS = ("corners", "corners_ht", "yellows", "reds")
+_LINE = r"([+-]?\d{1,2}(?:[.,]\d{1,2})?)"
+_AH = re.compile(rf"(?:(?:AH|Asya Handikabı)\s+)?(Ev|Dep)\s+{_LINE}", re.IGNORECASE)
+_DNB = re.compile(r"(?:DNB|Beraberlikte İade)\s+(Ev|Dep|1|2)", re.IGNORECASE)
+_ASIAN_TOTAL = re.compile(rf"(?:(Asya)\s+)?{_LINE}\s+(Üst|Alt)", re.IGNORECASE)
+_UNSETTLED = {"ABD", "CANC", "PST", "SUSP", "AWD", "WO", "VOID", "İPT", "TATİL", "LIVE", "KSL.",
+              "STATUS_IN_PROGRESS", "STATUS_SCHEDULED", "STATUS_POSTPONED", "STATUS_CANCELED",
+              "STATUS_ABANDONED", "STATUS_SUSPENDED"}
 
 
 def _unwrap(name: str) -> tuple[str, bool]:
@@ -38,12 +47,19 @@ def _unwrap(name: str) -> tuple[str, bool]:
 
 
 def _pair(value) -> tuple[int, int] | None:
-    if value is None or len(value) < 2 or value[0] is None or value[1] is None:
+    if not isinstance(value, (list, tuple, np.ndarray)) or (isinstance(value, np.ndarray) and value.ndim != 1) or len(value) != 2:
         return None
-    try:
-        return int(value[0]), int(value[1])
-    except (TypeError, ValueError):
-        return None
+    counts = []
+    for item in value:
+        if isinstance(item, str) and re.fullmatch(r"[0-9]+", item.strip()):
+            try:
+                item = int(item)
+            except ValueError:
+                return None
+        if isinstance(item, (bool, np.bool_)) or not isinstance(item, (int, np.integer)) or item < 0:
+            return None
+        counts.append(int(item))
+    return counts[0], counts[1]
 
 
 def stats_from(res: dict | None, **override) -> dict:
@@ -56,11 +72,167 @@ def stats_from(res: dict | None, **override) -> dict:
     return out
 
 
+class BetResult(str, Enum):
+    """Economic result for one unit of stake, separate from binary prediction accuracy."""
+
+    WIN = "win"
+    HALF_WIN = "half_win"
+    PUSH = "push"
+    HALF_LOSS = "half_loss"
+    LOSS = "loss"
+
+    @property
+    def binary(self) -> bool | None:
+        return True if self is BetResult.WIN else False if self is BetResult.LOSS else None
+
+    def gross_return(self, odds: float | None) -> float | None:
+        if self is BetResult.PUSH:
+            return 1.0
+        if self is BetResult.LOSS:
+            return 0.0
+        if self is BetResult.HALF_LOSS:
+            return 0.5
+        price = decimal_odds(odds)
+        if price is None:
+            return None
+        return price if self is BetResult.WIN else (price + 1.0) / 2.0
+
+    def net_return(self, odds: float | None) -> float | None:
+        gross = self.gross_return(odds)
+        return gross - 1.0 if gross is not None else None
+
+
+def decimal_odds(value) -> float | None:
+    if isinstance(value, (bool, np.bool_)):
+        return None
+    try:
+        odds = float(str(value).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+    return odds if math.isfinite(odds) and odds > 1.0 else None
+
+
+def _quarter(line: str) -> int | None:
+    q = float(line.replace(",", ".")) * 4
+    return int(q) if q.is_integer() else None
+
+
+def _stake_market(name: str) -> tuple[str, int, int] | None:
+    """Return (type, selection-side sign, signed line in quarters); do not round invalid lines."""
+    name = " ".join(name.split())
+    if m := _DNB.fullmatch(name):
+        return "handicap", 1 if m[1].lower() in {"ev", "1"} else -1, 0
+    if (m := _AH.fullmatch(name)) and (q := _quarter(m[2])) is not None:
+        return "handicap", 1 if m[1].lower() == "ev" else -1, q
+    if (m := _ASIAN_TOTAL.fullmatch(name)) and (q := _quarter(m[2])) is not None and q >= 0:
+        if m[1] or q % 4 != 2:  # 2.5 and other ordinary half-goal lines keep the binary path
+            return "total", 1 if m[3].lower() == "üst" else -1, q
+    return None
+
+
+def stake_sensitive_market(name: str) -> bool:
+    """Whether this label belongs to explicit Asian/DNB accounting rather than plain hit-rate scoring."""
+    return _stake_market(name) is not None
+
+
+def settle_bet(name: str, ht, ft90, *, stats: dict | None = None) -> BetResult | None:
+    """Grade an unambiguous 90-minute selection including quarter-lines and stake refunds."""
+    core = " ".join((name or "").split())
+    ft, half = _pair(ft90), _pair(ht)
+    if ft is None or (ht is not None and half is None) or (half and any(h > f for h, f in zip(half, ft))):
+        return None
+    parsed = _stake_market(core)
+    if parsed:
+        kind, sign, q = parsed
+        # For AH the line is relative to the SELECTED team (not always the home team).
+        margin = (sign * (ft[0] - ft[1]) * 4 + q if kind == "handicap"
+                  else sign * (sum(ft) * 4 - q))
+        def sign(value: int) -> int:
+            return (value > 0) - (value < 0)
+
+        grade = sign(margin - 1) + sign(margin + 1) if q % 2 else 2 * sign(margin)
+        return {2: BetResult.WIN, 1: BetResult.HALF_WIN, 0: BetResult.PUSH,
+                -1: BetResult.HALF_LOSS, -2: BetResult.LOSS}[grade]
+    win = settle_selection(core, half, ft, stats=stats)
+    return BetResult.WIN if win is True else BetResult.LOSS if win is False else None
+
+
+def settle_result(name: str, result: dict | None) -> BetResult | None:
+    """Use only an explicitly completed, non-conflicting result with an actual 90-minute score."""
+    if not result or result.get("completed") is not True or result.get("result_conflict"):
+        return None
+    if str(result.get("status") or "").upper() in _UNSETTLED:
+        return None
+    return settle_bet(name, result.get("ht"), result.get("ft90"), stats=result)
+
+
+def accumulator_return(legs: list[tuple[BetResult | None, float | None]], expected: int,
+                       *, quoted_total: float | None = None) -> float | None:
+    """Gross per unit for a standard accumulator, not a system ticket or confirmed cash payout."""
+    if any(result is BetResult.LOSS for result, _ in legs):
+        return 0.0
+    if not legs or len(legs) != expected or any(result is None for result, _ in legs):
+        return None
+    if all(result is BetResult.WIN for result, _ in legs) and (quoted := decimal_odds(quoted_total)) is not None:
+        return quoted
+    factors = [result.gross_return(odds) for result, odds in legs]
+    return math.prod(factors) if all(f is not None for f in factors) else None
+
+
+def money_amount(value) -> float | None:
+    """Non-negative, finite amount from a receipt field; blank is not zero."""
+    if isinstance(value, (bool, np.bool_)):
+        return None
+    try:
+        amount = float(str(value).replace(",", "."))
+    except (ValueError, TypeError):
+        return None
+    return amount if math.isfinite(amount) and amount >= 0 else None
+
+
+def receipt_status(value: str | None) -> str | None:
+    key = (value or "").strip().casefold().replace("i̇", "i").replace("ı", "i")
+    for status, choices in {
+        "win": {"kazandi", "tuttu"}, "loss": {"kaybetti", "yatti"},
+        "refund": {"iade", "iptal", "void"}, "open": {"bekliyor", "açik", "open", "pending"},
+        "partial": {"yarim kazanç", "yarim kayip", "kismi iade", "kismi sonuç", "partial"},
+    }.items():
+        if key in choices:
+            return status
+    return None
+
+
+def recorded_coupon_payout(rows: list[dict]) -> tuple[str, float, float] | None:
+    """Amounts supported by a consistent receipt, not by multiplying the original odds."""
+    states = {receipt_status(r.get("coupon_screen")) for r in rows if (r.get("coupon_screen") or "").strip()}
+    def values(key):
+        return {money_amount(value) for r in rows if (value := r.get(key)) is not None and str(value).strip()}
+
+    stakes = values("stake_tl")
+    payments = values("payout_tl")
+    if len(states) != 1 or len(stakes) != 1 or len(payments) > 1 or None in stakes or None in payments:
+        return None
+    state, stake = next(iter(states)), next(iter(stakes))
+    pay = next(iter(payments), None)
+    if stake <= 0:
+        return None
+    if state == "loss" and pay in (None, 0.0):
+        return state, stake, 0.0
+    if pay is None:
+        return None
+    if ((state in {"win", "partial"} and pay > 0)
+            or (state == "refund" and math.isclose(pay, stake, rel_tol=0.0, abs_tol=.01))):
+        return state, stake, pay
+    return None
+
+
 def is_known_selection(name: str) -> bool:
     """True if the name is a goal, corner, or card market this module can settle (when stats exist)."""
     core, _ = _unwrap(name or "")
     if not core:
         return False
+    if _stake_market(name or ""):
+        return True
     if _IY_CORNER.fullmatch(core) or core.startswith("İlk Korner"):
         return True
     try:
@@ -117,9 +289,15 @@ def _settle_card(name: str, yellows: tuple[int, int] | None, reds: tuple[int, in
         return None
 
 
+def needs_halftime_score(name: str) -> bool:
+    """Identify canonical markets whose outcome cannot be determined from FT alone."""
+    normalized = name.upper().replace("İ", "I").replace("̇", "")
+    return bool(re.search(r"\b(?:IY|1Y|2Y|HT|HTFT)\b|YARI|KGKG|EN ÇOK GOL", normalized))
+
+
 def settle_selection(
     name: str,
-    ht: tuple[int, int],
+    ht: tuple[int, int] | None,
     ft90: tuple[int, int],
     corners=None,
     corners_ht=None,
@@ -127,44 +305,54 @@ def settle_selection(
     reds=None,
     stats: dict | None = None,
 ) -> bool | None:
-    """True / False for a selection; None if the market or a required stat is unknown.
-
-    Goal markets need only HT and 90-minute scores. Corner/card markets also need
-    the corresponding counts (see ``stats`` / kwargs). Counts are never invented.
-    """
+    """Grade a verified regulation result. Missing HT is not a 0–0 half."""
     core, neg = _unwrap(name)
-    st = stats_from(stats, corners=corners, corners_ht=corners_ht, yellows=yellows, reds=reds)
-    h1, a1 = int(ht[0]), int(ht[1])
-    h2, a2 = int(ft90[0]) - h1, int(ft90[1]) - a1
-    if min(h1, a1, h2, a2) < 0:
+    if any(_stake_market(part) for part in re.split(r"\s*&\s*|\s+ve\s+", core)):
+        return None  # caller needs the typed financial outcome, not a boolean substitute
+    if core == "KGKG":
+        core = "İki Yarıda KG Var"
+    ft, half = _pair(ft90), _pair(ht)
+    if ft is None or (ht is not None and half is None):
+        return None
+    if half is not None and any(i > f for i, f in zip(half, ft)):
         raise ValueError(f"İY skoru maç sonu skorunu aşamaz: İY {ht}, MS {ft90}")
+    if stats and str(stats.get("status", "")).upper() in ("UZT", "AET", "PEN", "AP") and stats.get("stats_regulation") is not True:
+        stats = {**stats, "corners": None, "yellows": None, "reds": None}
+        corners = yellows = reds = None
+    st = stats_from(stats, corners=corners, corners_ht=corners_ht, yellows=yellows, reds=reds)
     if core in ("İlk Gol Ev", "İlk Gol Dep", "İlk Gol Yok"):
-        # First scorer from the scores alone: only one side scored (in the match, or in the first half);
-        # both sides scoring in the same half leaves the order unknown.
-        if h1 + a1 + h2 + a2 == 0:
-            first = "Yok"
-        elif (h1 > 0) != (a1 > 0):
-            first = "Ev" if h1 > 0 else "Dep"
-        elif h1 + a1 == 0 and (h2 > 0) != (a2 > 0):
-            first = "Ev" if h2 > 0 else "Dep"
+        if core == "İlk Gol Yok":
+            won = sum(ft) == 0
+        elif sum(ft) == 0:
+            won = False
+        elif (ft[0] > 0) != (ft[1] > 0):
+            won = core.endswith("Ev" if ft[0] > 0 else "Dep")
+        elif half and (half[0] > 0) != (half[1] > 0):
+            won = core.endswith("Ev" if half[0] > 0 else "Dep")
         else:
             return None
-        won = core.endswith(first)
         return (not won) if neg else won
+    if "Korner" in core or "Kart" in core:
+        won = _settle_corner(core, st["corners"], st["corners_ht"])
+        if won is None:
+            won = _settle_card(core, st["yellows"], st["reds"])
+        return (not won if neg else won) if won is not None else None
+    if half is None and needs_halftime_score(core):
+        return None
+    # FT-only markets depend on team totals, not the partition between halves.
+    # Use a singleton score event represented as the FT score when HT is absent.
+    h1, a1 = half if half is not None else (0, 0)
+    h2, a2 = ft[0] - h1, ft[1] - a1
     g = max(h1, a1, h2, a2) + 1
+    if g > 30:  # refuse impossible/garbled score scales before allocating a 4D grid
+        return None
     joint = np.zeros((g, g, g, g))
     joint[h1, a1, h2, a2] = 1.0
     try:
         won = goal_probability(core, joint) > 0.5
         return (not won) if neg else won
     except KeyError:
-        pass
-    won = _settle_corner(core, st["corners"], st["corners_ht"])
-    if won is None:
-        won = _settle_card(core, st["yellows"], st["reds"])
-    if won is None:
         return None
-    return (not won) if neg else won
 
 
 def parse_espn_boxscore(payload: dict) -> dict:
@@ -202,8 +390,9 @@ def merge_stats(target: dict, source: dict | None) -> dict:
     if not source:
         return target
     for key in _STAT_KEYS:
-        if target.get(key) is None and source.get(key) is not None:
-            target[key] = list(source[key]) if not isinstance(source[key], list) else source[key]
+        pair = _pair(source.get(key))
+        if _pair(target.get(key)) is None and pair is not None:
+            target[key] = list(pair)
     if target.get("stats_source") is None and source.get("stats_source"):
         target["stats_source"] = source["stats_source"]
     return target
@@ -286,13 +475,11 @@ def football_data_stats(
     if len(hits) != 1:
         return None
     row = hits[0]
-    try:
-        corners = [int(row["HC"]), int(row["AC"])]
-        yellows = [int(row["HY"]), int(row["AY"])]
-        reds = [int(row.get("HR") or 0), int(row.get("AR") or 0)]
-    except (KeyError, TypeError, ValueError):
-        return None
-    return {"corners": corners, "yellows": yellows, "reds": reds, "stats_source": "football-data"}
+    out = {}
+    for key, codes in {"corners": ("HC", "AC"), "yellows": ("HY", "AY"), "reds": ("HR", "AR")}.items():
+        if (counts := _pair([row.get(k) for k in codes])) is not None:
+            out[key] = list(counts)
+    return {**out, "stats_source": "football-data"} if out else None
 
 
 def enrich_results_stats(

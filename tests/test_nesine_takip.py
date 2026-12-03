@@ -109,3 +109,47 @@ def test_score_distributions_and_quality_section(tmp_path, monkeypatch):
     monkeypatch.setattr(takip, "score_baseline", lambda: {"n": 10, "ft": {"2-0": 0.1}, "ht": {"1-0": 0.3}, "htft": {"1/1": 0.3}})
     text = "\n".join(takip._score_section(["2026-11-19"]))
     assert "| Maç sonu skoru | 1 |" in text and "+1.609" in text  # log(0.5) - log(0.1)
+
+
+def test_official_result_conflict_does_not_fall_back_or_keep_cached_win(tmp_path, monkeypatch):
+    day = tmp_path / "2026-11-19"
+    day.mkdir()
+    (day / "takip_kayit.json").write_text(json.dumps({
+        "7": {"home": "A", "away": "B", "espn_event": "123", "s": {"MS 1": [.7, 1.5, 1]}}
+    }))
+    (day / "takip_sonuc.json").write_text(json.dumps({
+        "7": {"completed": True, "ht": [0, 0], "ft90": [1, 0], "won": {"MS 1": True}}
+    }))
+    monkeypatch.setattr(takip, "DAILY", tmp_path)
+    monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {
+        7: {"completed": False, "status": "çelişkili", "result_conflict": True}})
+    monkeypatch.setattr(takip, "fetch_espn_result", lambda *args: {
+        "completed": True, "ht": [0, 0], "ft90": [1, 0]})
+    result = takip.settle_day("2026-11-19")["7"]
+    assert not result["completed"] and result["result_conflict"]
+    assert not result.get("won")
+
+
+def test_played_coupon_uses_receipt_not_original_odds_after_refund(tmp_path, monkeypatch):
+    (tmp_path / "placed_bets_2026_11_19.csv").write_text(
+        "coupon_id,placed_at,stake_tl,total_odds,n_legs,event_id,match,selection,odds,nesine_code,kickoff,leg_screen,coupon_screen,payout_tl\n"
+        "R,2026-11-19 12:00,100,4.4,2,,A - B,DNB Ev,2.20,11,2026-11-19 20:00,,KAZANDI,190\n"
+        "R,2026-11-19 12:00,100,4.4,2,,C - D,MS 1,2.00,12,2026-11-19 21:00,,KAZANDI,190\n"
+        "I,2026-11-19 12:00,100,2.2,1,,A - B,DNB Ev,2.20,11,2026-11-19 20:00,,İADE,100\n"
+        "M,2026-11-19 12:00,100,2.2,1,,A - B,AH Ev +0.25,2.20,11,2026-11-19 20:00,,KAZANDI,\n"
+        "C,2026-11-19 12:00,100,2.2,2,,A - B,DNB Ev,2.20,11,2026-11-19 20:00,,KAZANDI,100\n"
+        "C,2026-11-19 12:00,100,2.2,2,,B - C,DNB Ev,2.20,13,2026-11-19 21:00,,KAZANDI,200\n",
+        encoding="utf-8")
+    monkeypatch.setattr(takip, "LEDGER", tmp_path)
+    monkeypatch.setattr(takip, "NESINE_CACHE", tmp_path / "results_nesine.json")
+    monkeypatch.setattr(takip, "DAILY", tmp_path / "daily")
+    monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {
+        11: {"completed": True, "status": "MS", "ft90": [1, 1]},
+        12: {"completed": True, "status": "MS", "ft90": [2, 0]}})
+    out = {x["id"]: x for x in takip.played_coupons()}
+    assert (out["R"]["payout"], out["R"]["projected_payout"]) == (190, 200)
+    assert out["R"]["legs"][0]["settlement"] == "push"
+    assert out["I"]["payout"] == 100 and out["I"]["status"] == "iade"
+    assert out["M"]["payout"] is None and out["M"]["projected_payout"] == 160
+    assert out["C"]["payout"] is None and out["C"]["projected_payout"] is None
+    assert "net **+90.00 TL**" in "\n".join(takip._played_section())

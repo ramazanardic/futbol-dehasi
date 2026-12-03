@@ -1,0 +1,17 @@
+physical_line,division,match_date,home,away,price_column,old_value,reason
+20985,I1,2004-04-10,Brescia,Modena,HandiAway,-0.5,invalid_decimal_odds
+21630,SP1,2004-05-09,Santander,Ath Madrid,HandiHome,0.9,invalid_decimal_odds
+55399,I2,2009-05-23,Frosinone,Cittadella,HandiHome,0.0,invalid_decimal_odds
+84172,E3,2013-01-12,Chesterfield,Northampton,OddHome,0.0,invalid_decimal_odds
+88164,E1,2013-04-27,Blackpool,Derby,OddHome,0.0,invalid_decimal_odds
+110733,E2,2015-03-28,Sheffield United,Crewe,OddHome,0.0,invalid_decimal_odds
+157311,E1,2019-02-02,Brentford,Blackburn,OddHome,0.0,invalid_decimal_odds
+157340,SC1,2019-02-02,Inverness C,Partick,OddHome,0.0,invalid_decimal_odds
+158082,E2,2019-02-19,Portsmouth,Bristol Rvs,OddHome,0.0,invalid_decimal_odds
+158793,SC3,2019-03-09,Elgin,Clyde,OddHome,0.0,invalid_decimal_odds
+166190,BRA,2019-10-27,Cruzeiro,Fortaleza,MaxAway,0.0,invalid_decimal_odds
+230303,T1,2025-05-11,Sivasspor,Bodrumspor,HandiHome,0.0,invalid_decimal_odds
+230303,T1,2025-05-11,Sivasspor,Bodrumspor,HandiAway,0.0,invalid_decimal_odds
+230515,T1,2025-05-25,Kayserispor,Bodrumspor,HandiHome,0.0,invalid_decimal_odds
+230515,T1,2025-05-25,Kayserispor,Bodrumspor,HandiAway,0.0,invalid_decimal_odds
+239025,N1,2026-09-08,Utrecht,Go Ahead Eagles,Under25,-0.25,invalid_decimal_odds

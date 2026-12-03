@@ -47,7 +47,9 @@ import numpy as np
 
 from quantfoot.data.live_espn import fetch_league_slate
 from quantfoot.evaluation.market_benchmark import fair_clv, mean_with_ci, pooling_test, raw_clv
-from quantfoot.evaluation.settlement import fetch_espn_result, settle_selection
+from quantfoot.evaluation.settlement import (
+    BetResult, _pair, accumulator_return, fetch_espn_result, settle_result, stake_sensitive_market,
+)
 from quantfoot.markets.devig import devig
 from quantfoot.markets.goal_markets import asian_handicap, price_goal_markets
 from quantfoot.markets.omni_markets import compute_omni_markets
@@ -393,9 +395,9 @@ def _collect_day(date: str) -> dict:
     for m in matches:
         eid = str(m["event_id"])
         res = results.get(eid, {})
-        if not res.get("completed"):
+        if settle_result("MS 0", res) is None:
             continue
-        ht, ft = tuple(res["ht"]), tuple(res["ft90"])
+        ht, ft = _pair(res.get("ht")), _pair(res.get("ft90"))
         probs = _match_probs(m)
         k = 0 if ft[0] > ft[1] else (1 if ft[0] == ft[1] else 2)
         close_fair = _fair_probs(closing[eid]["odds"]) if eid in closing else {}
@@ -412,9 +414,13 @@ def _collect_day(date: str) -> dict:
             p_mod_rows.append([probs["MS 1"], probs["MS 0"], probs["MS 2"]])
             ys.append(k)
         best = (m.get("value") or [None])[0] if "value" in m else m.get("best_valid_bet")
-        hit = settle_selection(best["selection"], ht, ft) if best and not best["selection"].startswith("AH ") else None
-        rows.append({"event_id": eid, "match": f"{m['home']} - {m['away']}", "score": f"{ft[0]}-{ft[1]} (İY {ht[0]}-{ht[1]})",
-                     "best_selection": best["selection"] if best else None, "hit_best": hit, "market_source": mkt_src})
+        name = best["selection"] if best else None
+        outcome = settle_result(name, res) if name else None
+        hit = outcome.binary if outcome and not stake_sensitive_market(name) else None
+        score = f"{ft[0]}-{ft[1]}" + (f" (İY {ht[0]}-{ht[1]})" if ht is not None else "")
+        rows.append({"event_id": eid, "match": f"{m['home']} - {m['away']}", "score": score,
+                     "best_selection": name, "hit_best": hit, "market_source": mkt_src,
+                     "settlement": outcome.value if outcome else None})
 
     singles = (_read_json(d / "coupons.json") or {}).get("value_singles", [])
     clv_rows = []
@@ -423,16 +429,17 @@ def _collect_day(date: str) -> dict:
         res = results.get(eid, {})
         close_odds = (closing.get(eid) or {}).get("odds", {})
         close_fair = _fair_probs(close_odds) if close_odds else {}
-        won = None
-        if res.get("completed") and not sgl["selection"].startswith("AH "):
-            won = settle_selection(sgl["selection"], tuple(res["ht"]), tuple(res["ft90"]))
         sel = sgl["selection"]
+        outcome = settle_result(sel, res)
+        binary_market = not stake_sensitive_market(sel)
+        won = outcome.binary if outcome and binary_market else None
         clv_rows.append({
             "event_id": eid, "selection": sel, "taken_odds": sgl["odds"], "model_ev": sgl["ev"],
             "closing_odds": close_odds.get(sel),
             "raw_clv": raw_clv(sgl["odds"], close_odds[sel]) if sel in close_odds else None,
-            "fair_clv": fair_clv(sgl["odds"], close_fair[sel]) if sel in close_fair else None,
-            "won": won, "profit": None if won is None else (sgl["odds"] - 1.0 if won else -1.0),
+            "fair_clv": fair_clv(sgl["odds"], close_fair[sel]) if binary_market and sel in close_fair else None,
+            "won": won, "settlement": outcome.value if outcome else None,
+            "profit": outcome.net_return(sgl["odds"]) if outcome else None,
         })
     return {"rows": rows, "p_market": p_mkt_rows, "p_model": p_mod_rows, "y": ys, "clv": clv_rows}
 
@@ -482,9 +489,22 @@ def cmd_verify(args: argparse.Namespace) -> None:
         legs = []
         for leg in c["legs"]:
             res = results.get(str(leg["event_id"]), {})
-            legs.append(settle_selection(leg["selection"], tuple(res["ht"]), tuple(res["ft90"])) if res.get("completed") else None)
-        status = "KAYBETTİ" if False in legs else ("KAZANDI" if legs and all(legs) else "BEKLİYOR")
-        coupon_rows.append({"title": c["title"], "legs_hit": sum(1 for x in legs if x), "legs": len(legs), "status": status})
+            legs.append((settle_result(leg["selection"], res), leg.get("odds", leg.get("nesine_odds"))))
+        gross = accumulator_return(legs, len(c["legs"]))
+        outcomes = [outcome for outcome, _ in legs]
+        if BetResult.LOSS in outcomes:
+            status = "KAYBETTİ"
+        elif not outcomes or None in outcomes:
+            status = "BEKLİYOR"
+        elif all(x is BetResult.WIN for x in outcomes):
+            status = "KAZANDI"
+        elif all(x is BetResult.PUSH for x in outcomes):
+            status = "İADE"
+        else:
+            status = "DÜZELTİLMİŞ SONUÇ"
+        coupon_rows.append({"title": c["title"], "legs_hit": outcomes.count(BetResult.WIN), "legs": len(legs),
+                            "status": status, "gross_return_per_unit": gross,
+                            "leg_settlements": [x.value if x else None for x in outcomes]})
     bench, bench_md = _benchmark_lines(day["p_market"], day["p_model"], day["y"], day["clv"])
     summary = {
         "settled_matches": len(rows),
@@ -500,7 +520,8 @@ def cmd_verify(args: argparse.Namespace) -> None:
     md += [f"- {c['title']}: {c['legs_hit']}/{c['legs']} bacak tuttu — **{c['status']}**" for c in coupon_rows] or ["_Kupon yok._"]
     md += ["", "## Maçlar", "", "| Maç | Skor | En iyi seçim | Sonuç | Piyasa kaynağı |", "|---|---|---|---|---|"]
     for r in rows:
-        mark = "✓" if r["hit_best"] else ("✗" if r["hit_best"] is False else "-")
+        mark = {"win": "✓", "loss": "✗", "push": "İade", "half_win": "Yarım kazanç",
+                "half_loss": "Yarım kayıp"}.get(r["settlement"], "-")
         md.append(f"| {r['match']} | {r['score']} | {r['best_selection'] or '-'} | {mark} | {r['market_source'] or '-'} |")
     (d / "verify.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(bench_md[2:4]))

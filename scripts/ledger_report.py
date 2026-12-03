@@ -23,7 +23,10 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from quantfoot.evaluation.settlement import fetch_espn_result, settle_selection
+from quantfoot.evaluation.settlement import (
+    BetResult, _pair, accumulator_return, decimal_odds, fetch_espn_result, money_amount,
+    recorded_coupon_payout, settle_result, stake_sensitive_market,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "reports" / "ledger"
@@ -34,9 +37,9 @@ def model_prob(sel: str, pred: dict | None) -> float | None:
     if not pred:
         return None
     if sel.startswith("MS "):
-        return pred["ft_1x2"].get(sel[3:])
+        return pred.get("ft_1x2", {}).get(sel[3:])
     if sel.startswith("İY/MS "):
-        return pred["ht_ft"].get(sel[6:])
+        return pred.get("ht_ft", {}).get(sel[6:])
     for group in ("ht_1x2", "ht_ou", "ft_ou", "goal_bands", "btts", "combos"):
         if sel in pred.get(group, {}):
             return pred[group][sel]
@@ -76,12 +79,16 @@ def main() -> None:
     for r in rows:
         res = cache.get(r["event_id"], {})
         sel = r["selection"]
-        odds = float(r["odds"]) if r["odds"] else None
-        won = settle_selection(sel, tuple(res["ht"]), tuple(res["ft90"])) if res.get("completed") and sel != "?" else None
-        p = model_prob(sel, preds.get(r["event_id"]))
-        score = f"{res['ft90'][0]}-{res['ft90'][1]} (İY {res['ht'][0]}-{res['ht'][1]})" if res.get("completed") else (res.get("status") or "-")
-        legs.append({**r, "odds_f": odds, "won": won, "p": p, "score": score,
-                     "ev": (p * odds - 1.0) if (p is not None and odds) else None})
+        odds = decimal_odds(r.get("odds"))
+        outcome = settle_result(sel, res) if sel and sel != "?" else None
+        special = stake_sensitive_market(sel)
+        p = model_prob(sel, preds.get(r["event_id"])) if not special else None
+        ft, ht = _pair(res.get("ft90")), _pair(res.get("ht"))
+        score = f"{ft[0]}-{ft[1]}" if ft and res.get("completed") and not res.get("result_conflict") else (res.get("status") or "-")
+        if ht and ft and res.get("completed") and not res.get("result_conflict"):
+            score += f" (İY {ht[0]}-{ht[1]})"
+        legs.append({**r, "odds_f": odds, "outcome": outcome, "won": outcome.binary if outcome and not special else None,
+                     "p": p, "score": score, "ev": (p * odds - 1.0) if p is not None and odds else None})
 
     # ---- Coupon settlement ----
     coupons: dict[str, list[dict]] = defaultdict(list)
@@ -90,23 +97,30 @@ def main() -> None:
 
     lines = [f"# Oynanan Bahisler Defteri — {args.date.replace('_', '-')}", "",
              "Skorlar ESPN'den: İY = 1. devre, uzlaşma skoru = 90 dakika (uzatma/penaltı hariç).",
-             "EV = model olasılığı × verilen oran − 1. Kupon olasılığı bacakların bağımsız olduğunu varsayar.", "",
+             "Gerçek nete yalnız tutarlı ekran kayıtları girer. Hesaplanan tutar standart kombine varsayımıdır; "
+             "resmî ödeme değildir. EV ve isabet yalnız ikili pazarlar için gösterilir.", "",
              "## Kuponlar", "",
-             "| Kupon | Saat | Yatırım | Oran | Bacak (görünen) | Durum | Getiri | Model P(kupon) | Model EV |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| Kupon | Saat | Yatırım | Oran | Bacak (görünen) | Durum | Kayıtlı ödeme | Hesaplanan | Model P(kupon) | Model EV |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     tot_stake = tot_return = 0.0
     settled_stake = 0.0
     for cid, cl in sorted(coupons.items(), key=lambda kv: kv[1][0]["placed_at"]):
         head = cl[0]
-        stake = float(head["stake_tl"]) if head["stake_tl"] else None
-        odds = float(head["total_odds"]) if head["total_odds"] else None
-        n_total = int(head["n_legs"]) if head["n_legs"] else None
-        if any(lg["won"] is False for lg in cl):
-            status, ret = "KAYBETTİ", 0.0
-        elif n_total == len(cl) and all(lg["won"] is True for lg in cl):
-            status, ret = "KAZANDI", (stake or 0.0) * (odds or 0.0)
+        stake = money_amount(head.get("stake_tl"))
+        odds = decimal_odds(head.get("total_odds"))
+        n_total = int(head["n_legs"]) if str(head.get("n_legs") or "").isdigit() else 0
+        outcomes = [(lg["outcome"], lg["odds_f"]) for lg in cl if lg.get("match")]
+        gross = accumulator_return(outcomes, n_total, quoted_total=odds)
+        projected = gross * stake if gross is not None and stake is not None else None
+        receipt = recorded_coupon_payout(cl)
+        ret = None
+        if receipt:
+            screen, stake, ret = receipt
+            status = {"win": "KAZANDI", "loss": "KAYBETTİ", "refund": "İADE", "partial": "KISMİ SONUÇ"}[screen]
+        elif projected is not None:
+            status = "ÖDEME DOĞRULANMADI"
         else:
-            status, ret = "BEKLİYOR / EKSİK", None
+            status = "BEKLİYOR / EKSİK"
         ps = [lg["p"] for lg in cl]
         joint = math.prod(ps) if ps and all(p is not None for p in ps) and n_total == len(cl) else None
         c_ev = f"{joint * odds - 1:+.0%}" if joint is not None and odds else "-"
@@ -117,8 +131,8 @@ def main() -> None:
                 tot_return += ret
         lines.append(
             f"| {cid} | {head['placed_at']} | {head['stake_tl'] or '?'} | {head['total_odds'] or '?'} | "
-            f"{len(cl)}/{head['n_legs'] or '?'} | {status} | {'-' if ret is None else f'{ret:.2f}'} | "
-            f"{'-' if joint is None else f'{joint:.2%}'} | {c_ev} |"
+            f"{len(outcomes)}/{head['n_legs'] or '?'} | {status} | {'-' if ret is None else f'{ret:.2f}'} | "
+            f"{'-' if projected is None else f'{projected:.2f}'} | {'-' if joint is None else f'{joint:.2%}'} | {c_ev} |"
         )
     pl = tot_return - settled_stake
     lines += ["", f"**Toplam yatırım (başlığı görünen kuponlar):** {tot_stake:.2f} TL  ",
@@ -139,7 +153,8 @@ def main() -> None:
         if key in shown:
             continue
         shown.add(key)
-        res = "✓" if lg["won"] else ("✗" if lg["won"] is False else "?")
+        res = {BetResult.WIN: "✓", BetResult.LOSS: "✗", BetResult.PUSH: "İADE", BetResult.HALF_WIN: "YARIM KAZANÇ",
+               BetResult.HALF_LOSS: "YARIM KAYIP"}.get(lg["outcome"], "?")
         p = "-" if lg["p"] is None else f"{lg['p']:.1%}"
         ev = "-" if lg["ev"] is None else f"{lg['ev']:+.1%}"
         lines.append(f"| {lg['match']} | {lg['selection']} | {lg['odds'] or '?'} | {p} | {ev} | {lg['score']} | {res} |")
@@ -162,7 +177,7 @@ def main() -> None:
 
     out = LEDGER / f"placed_bets_report_{args.date}.md"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    pending = sorted({lg["match"] for lg in legs if lg["won"] is None and lg["selection"] != "?"})
+    pending = sorted({lg["match"] for lg in legs if lg["outcome"] is None and lg["selection"] != "?"})
     print(f"Rapor: {out.relative_to(ROOT)}")
     print(f"Sonuçlanan kuponlarda kâr/zarar: {pl:+.2f} TL (yatırım {settled_stake:.2f} TL)")
     if pending:

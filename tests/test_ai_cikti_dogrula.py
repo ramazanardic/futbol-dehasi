@@ -122,3 +122,12 @@ def test_same_match_twice_rejected(tmp_path):
 def test_missing_dir_exit_code(tmp_path):
     mod = _load()
     assert mod.main(["--klasor", str(tmp_path / "yok")]) == 2
+
+
+def test_legacy_coupon_without_quote_provenance_columns_is_still_valid(tmp_path):
+    mod = _load()
+    legacy = ["tarih", "kupon_turu", "kupon", "kupon_no", "kupon_toplam_oran", "kupon_tutma_olasiligi",
+              "saat", "mac", "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi",
+              "kural_oncesi_olasilik"]
+    _write(tmp_path / "kuponlar.csv", legacy, [])
+    assert mod.validate_dir(tmp_path)["ok"]

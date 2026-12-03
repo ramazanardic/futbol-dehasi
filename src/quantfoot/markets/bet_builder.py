@@ -54,7 +54,10 @@ def _multinomial_condition(k: int, conds: list[tuple[float, int]]) -> float:
     if not conds:
         return 1.0
     qs = [q for q, _ in conds]
-    rest = max(0.0, 1.0 - sum(qs))
+    share = sum(qs)
+    if not all(np.isfinite(q) and 0.0 <= q <= 1.0 for q in qs) or share > 1.0 + 1e-12:
+        raise ValueError("Bir takımın golcü olasılık payları toplamı 1'i aşamaz.")
+    rest = max(0.0, 1.0 - share)
     need = [n for _, n in conds]
     if sum(need) > k:
         return 0.0
@@ -93,7 +96,8 @@ def price_bet_builder(
     offered_odds: float | None = None,
 ) -> BetBuilderQuote:
     """Price an AND-combination of selections from one match."""
-    if not selections:
+    selections = list(dict.fromkeys(sel.strip() for sel in selections))
+    if not selections or not all(selections):
         raise ValueError("En az bir seçim gerekli.")
     players = players or {}
     timing = timing or GoalTimingModel.from_joint(joint)
@@ -103,7 +107,18 @@ def price_bet_builder(
     corner_legs: list[str] = []
     card_legs: list[str] = []
     indep_factor = 1.0
-    scorer_conds: dict[str, list[tuple[float, int]]] = {"Ev": [], "Dep": []}
+    scorer_conds: dict[str, dict[str, tuple[float, int]]] = {"Ev": {}, "Dep": {}}
+    timing_conds: dict[str, tuple[str, str | None]] = {}
+    incompatible = False
+
+    def add_timing(phase, team, name=None):
+        nonlocal incompatible
+        prior = timing_conds.get(phase)
+        if prior and (prior[0] != team or (prior[1] and name and prior[1] != name)):
+            incompatible = True
+        elif not prior or name:
+            timing_conds[phase] = (team, name)
+
     assist_q: dict[str, list[float]] = {"Ev": [], "Dep": []}
     player_book: dict[str, dict[str, float]] | None = None
 
@@ -122,11 +137,12 @@ def price_bet_builder(
             singles.append(player_book[name][prop])
             q = pl.goal_share * on_pitch_fraction(pl, timing)
             if prop in _SCORER_MIN:
-                scorer_conds[pl.team].append((q, _SCORER_MIN[prop]))
+                previous = scorer_conds[pl.team].get(name, (q, 0))
+                scorer_conds[pl.team][name] = (q, max(previous[1], _SCORER_MIN[prop]))
             elif prop == "İlk Golü Atar":
-                weight = weight * goal_order_share(g, "İlk", pl.team) * pl.goal_share
+                add_timing("İlk", pl.team, name)
             elif prop == "Son Golü Atar":
-                weight = weight * goal_order_share(g, "Son", pl.team) * pl.goal_share
+                add_timing("Son", pl.team, name)
             elif prop == "Asist Yapar":
                 assist_q[pl.team].append(pl.assist_share * on_pitch_fraction(pl, timing))
             else:  # shots / passes / player cards / goal-or-assist: independent of the score
@@ -134,7 +150,7 @@ def price_bet_builder(
             continue
         m = re.fullmatch(r"(İlk|Son) Gol (Ev|Dep)", sel)
         if m:
-            weight = weight * goal_order_share(g, m.group(1), m.group(2))
+            add_timing(m.group(1), m.group(2))
             singles.append(float(timing.markets()[f"{m.group(1)} Golü Atan Takım"][sel]))
             continue
         if "Korner" in sel:
@@ -152,13 +168,22 @@ def price_bet_builder(
         weight = weight * goal_event_mask(sel, g)
         singles.append(goal_probability(sel, joint))
 
+    if set(timing_conds) == {"İlk", "Son"}:
+        raise ValueError("İlk ve son golün ortak sırası bu modelde doğrulanmış değil.")
+    if timing_conds and any(scorer_conds.values()):
+        raise ValueError("Zamanlı golcü ile gol adedi ortak olayı bu modelde doğrulanmış değil.")
+    for phase, (team, player) in timing_conds.items():
+        weight *= goal_order_share(g, phase, team) * (players[player].goal_share if player else 1.0)
+    if incompatible:
+        weight.fill(0.0)
+
     # Scorer / assist conditions depend on the team's goal count in each joint state.
     for team, goals in (("Ev", g.fh), ("Dep", g.fa)):
         if scorer_conds[team] or assist_q[team]:
             kmax = int(goals.max())
             table = np.ones(kmax + 1)
             for k in range(kmax + 1):
-                table[k] = _multinomial_condition(k, scorer_conds[team])
+                table[k] = _multinomial_condition(k, list(scorer_conds[team].values()))
                 for qa in assist_q[team]:
                     table[k] *= 1.0 - (1.0 - qa) ** k
             weight = weight * table[goals]

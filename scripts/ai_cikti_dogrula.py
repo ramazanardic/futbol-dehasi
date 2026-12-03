@@ -54,9 +54,11 @@ from quantfoot.coupons.coupon_rules import (
 # scripts/ai_tahmin.py ile birebir aynı olmalı (tests/test_ai_cikti_dogrula.py denetler)
 MATCH_COLS = ["tarih", "saat", "lig", "mac", "nesine_kodu", "olasilik_1", "olasilik_X", "olasilik_2",
               "beklenen_gol_ev", "beklenen_gol_dep", "en_olasi_skor", "ana_secim_pazar", "ana_secim",
-              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik"]
+              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso"]
 COUPON_COLS = ["tarih", "kupon_turu", "kupon", "kupon_no", "kupon_toplam_oran", "kupon_tutma_olasiligi", "saat", "mac",
-               "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik"]
+               "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik",
+               "kickoff_iso", "decision_utc", "odds_observed_at", "odds_source"]
+OPTIONAL_QUOTE_COLS = {"kickoff_iso", "decision_utc", "odds_observed_at", "odds_source"}
 
 MIN_LEG_P = 0.70
 MIN_ODDS = S.MIN_LEG_ODDS
@@ -95,7 +97,7 @@ def _odds(x) -> float | None:
         return None
 
 
-def leg_rule_issues(name: str, odds: float | None, p: float | None) -> list[str]:
+def leg_rule_issues(name: str, odds: float | None, p: float | None, *, league: str | None = None) -> list[str]:
     """Tek bacağın Ramazan kurallarına aykırılıkları (boş liste = uygun)."""
     issues: list[str] = []
     raw = (name or "").strip()
@@ -116,7 +118,7 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None) -> list[str]
             issues.append(f"çifte şans/handikap yasak: {part}")
     from quantfoot.coupons.pazar_politikasi import policy_reason
     valid_p = p is not None and math.isfinite(p) and 0.0 <= p <= 1.0
-    pol = policy_reason(raw, p if valid_p else None, None, banko=True)  # 29 Kas pazar politikası (banko eşikleri; lig bilinmiyor)
+    pol = policy_reason(canonical_name(raw) or raw, p if valid_p else None, league, banko=True)
     if pol:
         issues.append(pol)
     if odds is None:
@@ -186,7 +188,7 @@ def audit_coupon_rows(rows: list[Mapping[str, str]], *, six_leg_stems: set[str] 
             name = (leg.get("secim_adi") or leg.get("secim") or leg.get("tercih") or "").strip()
             odds = _odds(leg.get("nesine_oran") or leg.get("oran"))
             p = _p(leg.get("olasilik") or leg.get("kural_oncesi_olasilik"))
-            for x in leg_rule_issues(name, odds, p):
+            for x in leg_rule_issues(name, odds, p, league=(leg.get("lig") or "").strip() or None):
                 issues.append(f"{leg.get('mac', '?')} — {name}: {x}")
             total *= odds or 1.0
             p_total *= p if p is not None else 0.0
@@ -236,13 +238,20 @@ def validate_dir(day: Path) -> dict:
     if not kp.exists() and not mp.exists():
         return {"klasor": str(day), "ok": False, "hatalar": ["kuponlar.csv / mac_tahminleri.csv yok"], "kuponlar": [],
                 "eksik": True}
+    match_meta = {}
     if mp.exists():
         f, rows = _read(mp)
-        errors += check_schema(f, MATCH_COLS, "mac_tahminleri.csv") + check_result_cells(rows, "mac_tahminleri.csv")
+        for row in rows:
+            code = row.get("nesine_kodu")
+            if code and code not in match_meta:
+                match_meta[code] = row
+        errors += check_schema(f, [c for c in MATCH_COLS if c != "kickoff_iso"], "mac_tahminleri.csv") + check_result_cells(rows, "mac_tahminleri.csv")
         errors += removed_pick_errors(rows)
     if kp.exists():
         f, rows = _read(kp)
-        errors += check_schema(f, COUPON_COLS, "kuponlar.csv") + check_result_cells(rows, "kuponlar.csv")
+        errors += check_schema(f, [c for c in COUPON_COLS if c not in OPTIONAL_QUOTE_COLS], "kuponlar.csv") + check_result_cells(rows, "kuponlar.csv")
+        rows = [{**row, **{key: row.get(key) or match_meta.get(row.get("nesine_kodu"), {}).get(key)
+                           for key in ("lig", "fiyat_kaynagi")}} for row in rows]
         from kupon_dosyalari import coupon_metadata, six_leg_exception
         stems = {r.get("kupon", "") for r in rows}
         coupons = audit_coupon_rows(rows, six_leg_stems={stem for stem in stems if six_leg_exception(day, stem)},

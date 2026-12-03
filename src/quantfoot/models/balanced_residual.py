@@ -99,14 +99,14 @@ def fit_balanced_residual(
     y_tr = train_df["target"].to_numpy(dtype=int)
     p_tr = np.clip(train_df[["p_mkt_h", "p_mkt_d", "p_mkt_a"]].to_numpy(dtype=float), 0.02, 0.96)
     p_tr = p_tr / p_tr.sum(axis=1, keepdims=True)
-    init_tr = np.log(p_tr).ravel(order="C")
+    init_tr = np.log(p_tr)
 
     x_va = val_df[feat_cols].to_numpy(dtype=float)
     y_va = val_df["target"].to_numpy(dtype=int)
     p_va = np.clip(val_df[["p_mkt_h", "p_mkt_d", "p_mkt_a"]].to_numpy(dtype=float), 0.02, 0.96)
     p_va = p_va / p_va.sum(axis=1, keepdims=True)
     log_p_va = np.log(p_va)
-    init_va = log_p_va.ravel(order="C")
+    init_va = log_p_va
 
     dtrain = lgb.Dataset(x_tr, label=y_tr, init_score=init_tr, feature_name=feat_cols, free_raw_data=False)
     dval = lgb.Dataset(x_va, label=y_va, init_score=init_va, feature_name=feat_cols, reference=dtrain, free_raw_data=False)

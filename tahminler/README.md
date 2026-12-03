@@ -70,6 +70,10 @@ Her gün için `tahminler/<klasör>/<YYYY-AA-GG>/` altında iki CSV (UTF-8, virg
 | fiyat_kaynagi, guven, not | Serbest |
 | secim_adi | İsteğe bağlı ama önerilir (21 Kasım): tercihin sonuçlandırma adı (örn. `Dep İY 0.5 Alt`, `MS 1 & 2.5 Üst`, `2Y KG Yok`). Doluysa değerlendirme bunu kullanır; boşsa pazar/seçim adından çıkarmaya çalışır ve takım golü, yarı KG, kombine gibi pazarlarda başarısız olabilir |
 
+Yeni maç satırlarında `kickoff_iso` saat dilimiyle birlikte yer alır. Ortak maç önü karnesi,
+yayımlama sırasında ayrı kaydedilen `mac_onu_tahmin_kaniti.jsonl` verisini kullanır; eski CSV'lere geriye
+dönük kanıt eklenmez.
+
 **`kuponlar.csv`** — kupon bacağı başına bir satır
 
 | Sütun | Açıklama |
@@ -78,6 +82,8 @@ Her gün için `tahminler/<klasör>/<YYYY-AA-GG>/` altında iki CSV (UTF-8, virg
 | kupon_toplam_oran, kupon_tutma_olasiligi | Nesine toplam oranı ve tahmin edilen tutma olasılığı (0–1) |
 | saat, mac, nesine_kodu, pazar, secim, nesine_oran, olasilik | Bacak bilgisi |
 | secim_adi | Bacağın sonuçlandırma adı (yukarıdaki gibi, önerilir) |
+| kickoff_iso, decision_utc | Yeni üretimlerde UTC ile bültendeki başlama ve kupon karar zamanı; eski kayıtlarda boş kalabilir |
+| odds_observed_at, odds_source | Kullanılan fiyatın Nesine bülteninden alındığı UTC an ve kaynak. Bahsin oynandığını göstermez |
 
 Karşılaştırmada ölçütler: ana tercih isabeti (%), olasılık kalitesi (Brier / log-loss, 1X2), tutan kupon / bacak
 oranı ve 1 birim sabit bahisle kâr/zarar (ROI).

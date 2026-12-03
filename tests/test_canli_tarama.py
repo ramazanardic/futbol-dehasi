@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from quantfoot.data import fotmob as fm
@@ -127,3 +128,54 @@ def test_scan_once_offline(tmp_path):
     assert again == []                                         # aynı fırsat tekrar gönderilmez
     if fresh:
         assert (tmp_path / "2026-11-21.jsonl").exists() and (tmp_path / "2026-11-21.md").exists()
+
+
+@pytest.mark.parametrize("draw", ["MS 0", "MS X", "0", "X"])
+def test_live_price_fit_accepts_both_engines_draw_notation(draw):
+    p = inplay.final_probabilities(2.05, 0.78)
+    targets = {"MS 1": p["MS 1"], draw: p["MS X"], "2,5 Üst": p["2.5 Üst"]}
+    assert inplay.fit_lambdas(targets) == pytest.approx((2.05, 0.78), abs=0.003)
+
+
+def test_live_price_fit_refuses_unknown_only_or_conflicting_targets():
+    with pytest.raises(ValueError):
+        inplay.fit_lambdas({"İY 0": 0.4})
+    with pytest.raises(ValueError):
+        inplay.fit_lambdas({"MS 0": 0.30, "MS X": 0.40})
+
+
+def test_live_market_fair_probs_accepts_canonical_draw_without_double_counting():
+    prices = ls.market_fair_probs({"MS 1": 2.0, "MS 0": 3.0, "MS 2": 4.0})
+    assert tuple(prices) == ("MS 1", "MS X", "MS 2")
+    assert sum(prices.values()) == pytest.approx(1)
+    assert ls.market_fair_probs({"MS 1": 2.0, "MS 0": 3.0, "MS X": 3.5, "MS 2": 4.0}) == {}
+
+
+def test_corrupt_pre_prices_fall_back_and_corrupt_total_pair_is_ignored():
+    valid = {"ms": [2.1, 3.1, 4.1]}
+    assert ls.prematch_lambdas({"ms": [2.2, float("nan"), 4.1]}, valid)[2].startswith("ESPN")
+    assert ls.prematch_lambdas({**valid, "ou25": [2.1, 1.0]}, None) == ls.prematch_lambdas(valid, None)
+    assert ls.prematch_lambdas({"ms": [2.2, 1.0]}, None) is None
+
+
+def test_final_score_zero_remaining_goals_is_a_point_mass():
+    p = inplay.final_probabilities(0.0, 0.0, 1, 0)
+    assert (p["MS 1"], p["MS X"], p["MS 2"], p["KG Var"]) == (1.0, 0.0, 0.0, 0.0)
+
+
+def test_next_goal_uses_conditional_goal_share_in_same_score_grid():
+    g = inplay._grid(1.9, 0.4)
+    mass = sum(g[i, j] * i / (i + j) for i, j in np.ndindex(g.shape) if i + j)
+    p = inplay.next_goal_probabilities(1.9, 0.4)
+    assert p["Sıradaki Gol Ev"] == pytest.approx(mass, abs=1e-10)
+    assert sum(p.values()) == pytest.approx(1.0)
+
+
+def test_live_draw_alert_rejects_conflicting_alias_and_invalid_selection_price():
+    nes = {"code": 1, "home": "A", "away": "B",
+           "markets": {"MS 0": 2.0, "MS X": 2.1, "2.5 Üst": float("nan")}}
+    live = {"minute": 75, "hg": 0, "ag": 0}
+    kwargs = dict(min_ev=-1, reserve=100, kelly_mult=0.25, cap_frac=0.2, step=5, min_stake=5)
+    assert ls.evaluate(nes, live, (1.25, 1.25, "test"), {}, **kwargs) == []
+    nes["markets"] = {"MS 0": 2.0, "MS X": 2.0}
+    assert [x["market"] for x in ls.evaluate(nes, live, (1.25, 1.25, "test"), {}, **kwargs)] == ["MS X"]

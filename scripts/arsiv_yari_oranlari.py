@@ -30,6 +30,8 @@ import gfi_yari_oranlari as gy
 
 from quantfoot.markets import league_halves as lh
 
+from quantfoot.data.archive_quality import read_regulation_archive
+
 ARSIV = ROOT / "data" / "arsiv" / "maclar.csv.gz"
 OUT = ROOT / "data" / "lig_yari_oranlari.csv"
 # arsiv kodu -> (arşiv yarışmaları, Nesine adı). Aynı lig iki kaynakta varsa sezon başına tek kaynak (ilk sıradaki).
@@ -51,9 +53,8 @@ SERIEC = ("italy/3-seriec_a", "italy/3-seriec_b", "italy/3-seriec_c")
 
 
 def load(arsiv: Path = ARSIV) -> pd.DataFrame:
-    a = pd.read_csv(arsiv, low_memory=False, usecols=["tarih", "sezon", "yarisma", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep"])
     want = {y for ys, _ in CODES.values() for y in ys}
-    a = a[a.yarisma.isin(want)].dropna(subset=["hg", "ag", "iy_ev", "iy_dep"]).copy()
+    a = read_regulation_archive(arsiv, half_required=True, competitions=want).copy()
     for c in ("hg", "ag", "iy_ev", "iy_dep"):
         a[c] = a[c].astype(int)
     rows = []
@@ -68,7 +69,7 @@ def load(arsiv: Path = ARSIV) -> pd.DataFrame:
         best = x.groupby("sezon")["_o"].min()
         x = x[x["_o"] == x.sezon.map(best)]
         rows.append(x.assign(kod=code))
-    return pd.concat(rows, ignore_index=True)
+    return pd.concat(rows, ignore_index=True) if rows else a.assign(kod=pd.Series(dtype=str))
 
 
 def rates(df: pd.DataFrame) -> dict[str, dict]:

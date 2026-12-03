@@ -3,7 +3,7 @@
     QUANTFOOT_AI=grokbottahmin python scripts/xg_doldur.py --butce 10     # günde en çok 10 istek
 
 Yalnız önbellekteki dün/bugün fikstürlerinden (tam_analiz.py doldurur) seçilen liglerin biten maçları. Ortak
-kota koruması (data/cache/dossier/af_quota.json) aşılmaz; maç öncesi analiz için yer bırakır.
+kota koruması (data/cache/api_football/butce_<TSİ gün>.json) aşılmaz; maç öncesi analiz için yer bırakır.
 Çıktı: data/xg/api_football_xg.csv (takım-maç satırı: tarih, lig, takım, rakip, ev/dep, gol, xG, şut, isabetli).
 """
 
@@ -42,7 +42,7 @@ def parse_fixture_xg(fx: dict) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--butce", type=int, default=10)
-    ap.add_argument("--kota", type=int, default=80, help="ortak günlük koruma sınırı (maç öncesine yer bırak)")
+    ap.add_argument("--kota", type=int, default=None, help="ortak kota için isteğe bağlı daha düşük sınır")
     args = ap.parse_args()
     for env in (ROOT / ".env", Path("/workspace/futbol-dehasi/.env")):
         if env.exists():
@@ -81,7 +81,7 @@ def main() -> None:
                 for r in parse_fixture_xg(fx):
                     w.writerow(r)
                     new += 1
-    print(f"Aday {len(cands)}, yazılan takım-maç satırı {new}, bugün kullanılan API-Football (bu araçlarla) {api.used_today()}")
+    print(f"Aday {len(cands)}, yazılan takım-maç satırı {new}, bugün kullanılan API-Football (ortak) {api.used_today()}")
 
 
 if __name__ == "__main__":

@@ -27,13 +27,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.evaluation.leg_grading import early_decide, fetch_result, grade, market_family  # noqa: E402
+from quantfoot.evaluation.leg_grading import (  # noqa: E402
+    early_decide, fetch_result, grade_outcome, market_family, recorded_leg_result, regulation_score, stake_sensitive_leg,
+)
+from quantfoot.evaluation.settlement import (  # noqa: E402
+    BetResult, _pair, accumulator_return, decimal_odds, money_amount,
+)
+from quantfoot.data.fixture_time import ISTANBUL, UTC, provider_dates, recorded_kickoff  # noqa: E402
 from quantfoot.paths import ai_area  # noqa: E402
 from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 LEDGER_COLS = ["graded_at", "date", "coupon_id", "mode", "code", "match", "league", "ko", "market", "sel", "name",
-               "family", "odds", "p", "p_market", "live", "won", "ht", "ft"]
+               "family", "odds", "p", "p_market", "live", "won", "ht", "ft", "settlement", "flat_pnl"]
 BUCKETS = (0.0, 0.40, 0.55, 0.65, 0.75, 0.85, 1.01)
 
 
@@ -54,8 +60,27 @@ def _has_final_score(row: dict) -> bool:
 
 
 def _needs_result(leg: dict) -> bool:
-    # Old live decisions wrote won without a final FT score. Never trust those as settled.
-    return leg.get("won") is None or not _has_final_score(leg) or leg.get("state") != "bitti"
+    return recorded_leg_result(leg) is None
+
+
+def _archived_result(row: dict) -> BetResult | None:
+    if not _has_final_score(row):
+        return None
+    raw = row.get("settlement")
+    if raw:
+        try:
+            outcome = BetResult(raw)
+        except (ValueError, TypeError):
+            return None
+        return outcome if outcome.binary is not None or stake_sensitive_leg(row) else None
+    if stake_sensitive_leg(row):
+        return None
+    won = row.get("won")
+    if won == "1" or won is True or (type(won) is int and won == 1):
+        return BetResult.WIN
+    if won == "0" or won is False or (type(won) is int and won == 0):
+        return BetResult.LOSS
+    return None
 
 
 def read_ledger(area: Path) -> list[dict]:
@@ -63,7 +88,7 @@ def read_ledger(area: Path) -> list[dict]:
     if not f.exists():
         return []
     with f.open(encoding="utf-8", newline="") as fh:
-        return [r for r in csv.DictReader(fh) if _has_final_score(r)]
+        return [r for r in csv.DictReader(fh) if _archived_result(r) is not None]
 
 
 def append_ledger(area: Path, rows: list[dict]) -> int:
@@ -75,10 +100,10 @@ def append_ledger(area: Path, rows: list[dict]) -> int:
     if f.exists():
         with f.open(encoding="utf-8", newline="") as fh:
             raw = list(csv.DictReader(fh))
-    have = {key(r) for r in raw if _has_final_score(r)}
+    have = {key(r) for r in raw if _archived_result(r) is not None}
     new = {}
     for row in rows:
-        if key(row) not in have and _has_final_score(row):
+        if key(row) not in have and _archived_result(row) is not None:
             new.setdefault(key(row), row)
     if not new:
         return 0
@@ -98,20 +123,29 @@ def append_ledger(area: Path, rows: list[dict]) -> int:
 
 # ------------------------------------------------------------------------------------------------ kaydet
 
-def legs_from_file(path: Path, index: int = 0) -> list[dict]:
-    """Bilinen kupon dosyası biçimleri: {"legs": [...]}, {"coupons": [{"legs": [...]}]} (nesine_kupon)."""
+def _source_ticket(path: Path, index: int) -> dict:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data.get("legs"), list):
-        legs = data["legs"]
-    elif isinstance(data.get("coupons"), list) and data["coupons"]:
-        legs = data["coupons"][index]["legs"]
-    else:
-        raise ValueError(f"{path}: bacak listesi bulunamadı")
+        return data
+    if isinstance(data.get("coupons"), list) and data["coupons"]:
+        ticket = data["coupons"][index]
+        return {**{k: data[k] for k in ("system", "system_sizes") if k in data}, **ticket}
+    raise ValueError(f"{path}: bacak listesi bulunamadı")
+
+
+def legs_from_file(path: Path, index: int = 0) -> list[dict]:
+    """Bilinen kupon dosyası biçimleri: {"legs": [...]}, {"coupons": [{"legs": [...]}]} (nesine_kupon)."""
+    return _ticket_legs(_source_ticket(path, index))
+
+
+def _ticket_legs(ticket: dict) -> list[dict]:
+    legs = ticket["legs"]
     out = []
     for leg in legs:
-        ko = leg.get("ko") or leg.get("kickoff") or ""
+        ko = recorded_kickoff(leg)
         out.append({"code": leg.get("code"), "match": leg.get("match"), "home": leg.get("home"), "away": leg.get("away"),
-                    "league": leg.get("league"), "ko": str(ko)[:16], "market": leg.get("market"),
+                    "league": leg.get("league"), "ko": ko.astimezone(ISTANBUL).strftime("%Y-%m-%d %H:%M") if ko else "",
+                    "kickoff_iso": ko.isoformat() if ko else None, "market": leg.get("market"),
                     "sel": leg.get("sel") or leg.get("selection"), "name": leg.get("name") or leg.get("selection"),
                     "odds": float(leg["odds"]), "p": float(leg.get("p") or leg.get("probability") or 0),
                     "p_market": leg.get("p_market") or leg.get("market_prob"), "live": bool(leg.get("live"))})
@@ -119,7 +153,11 @@ def legs_from_file(path: Path, index: int = 0) -> list[dict]:
 
 
 def cmd_kaydet(args: argparse.Namespace, area: Path) -> None:
-    legs = legs_from_file(args.dosya, args.kupon_no - 1)
+    source = _source_ticket(args.dosya, args.kupon_no - 1)
+    legs = _ticket_legs(source)
+    system = {key: source[key] for key in ("system", "system_sizes") if key in source}
+    if "system_sizes" not in system and source.get("n_cols") and source.get("sizes"):
+        system["system_sizes"] = source["sizes"]
     for item in args.oranlar or []:
         code, o = item.split("=", 1)
         for leg in legs:
@@ -129,81 +167,135 @@ def cmd_kaydet(args: argparse.Namespace, area: Path) -> None:
     c = KM.register_placed(area, {"id": args.id, "date": args.tarih, "placed_at": dt.datetime.now(TSI).isoformat(timespec="minutes"),
                                   "stake": args.tutar, "odds": args.oran or round(math.prod(l["odds"] for l in legs), 2),
                                   "mode": args.mod, "source": str(args.dosya), "legs": legs,
-                                  "guard_ok": res.ok, "guard_errors": res.errors})
-    print(f"{c['id']} kaydedildi: {len(legs)} maç, oran {c['odds']:.2f}, {c['stake']:g} TL · {KM.honest_line(res, c['stake'])}")
+                                  "guard_ok": res.ok, "guard_errors": res.errors, **system})
+    detail = ("sistem ödeme hesabı doğrulanmadı" if _is_system(c) else
+              "iade/yarım sonuç içeren kupona basit kazanç tahmini uygulanmaz" if any(stake_sensitive_leg(leg) for leg in legs)
+              else KM.honest_line(res, c["stake"]))
+    print(f"{c['id']} kaydedildi: {len(legs)} maç, oran {c['odds']:.2f}, {c['stake']:g} TL · {detail}")
     if not res.ok:
         print("⚠ Bu kupon kurallara uymuyor: " + "; ".join(res.errors))
 
 
 # ------------------------------------------------------------------------------------------------ notla
 
-def coupon_status(legs: list[dict]) -> str:
-    st = [leg.get("won") for leg in legs]
-    if any(x is False for x in st):
+def _is_system(coupon: dict) -> bool:
+    return (coupon.get("system") is True or bool(coupon.get("system_sizes")) or
+            str(coupon.get("mode") or "").lower() in {"system", "sistem", "banko_sigorta"})
+
+
+def coupon_status(legs: list[dict], *, system: bool = False) -> str:
+    states = [recorded_leg_result(leg) for leg in legs]
+    if system:
+        return "sistem ödemesi belirsiz" if states and None not in states else "açık"
+    if BetResult.LOSS in states:
         return "kaybetti"
-    if st and all(x is True for x in st):
+    if not states or None in states:
+        return "açık"
+    if all(x is BetResult.WIN for x in states):
         return "kazandı"
-    return "açık"
+    if all(x is BetResult.PUSH for x in states):
+        return "iade"
+    return "düzeltilmiş sonuç"
 
 
 def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
-    """Kayıttaki açık bacakları ``results`` (kod → FotMob sonucu) ile notla; yeni sonuçlanan defter satırlarını döndür."""
+    """Grade only official final scores; save provisional observations without ledger rows."""
     now = dt.datetime.now(TSI).isoformat(timespec="minutes")
     rows = []
     for c in coupons:
         for leg in c.get("legs") or []:
             if not _needs_result(leg):
                 continue
-            # Quarantine known old live decisions even if a final has not arrived yet.
             if leg.get("won") is not None:
                 leg["provisional_won"] = leg.pop("won")
             r = results.get(leg.get("code")) or results.get(str(leg.get("code")))
             if not r:
                 continue
+            # Stale or contradictory financial grades may not survive a pending result.
+            for key in ("settlement", "flat_pnl"):
+                leg.pop(key, None)
             leg["state"] = r.get("state")
             if r.get("state") == "canlı":
                 leg["provisional_won"] = early_decide(leg, r)
                 continue
-            ft, ht = r.get("ft"), r.get("ht")
-            if r.get("state") != "bitti" or not _valid_score(ft):
-                continue
-            if ht is not None and (not _valid_score(ht) or any(h > f for h, f in zip(ht, ft))):
-                continue
-            w = grade(leg, r)
-            if w is None:
-                continue
             leg.pop("provisional_won", None)
-            leg.update(won=w, ht=ht, ft=ft)
+            ft, ht = regulation_score(r), _pair(r.get("ht"))
+            if r.get("state") != "bitti" or ft is None:
+                continue
+            if r.get("ht") is not None and (ht is None or any(h > f for h, f in zip(ht, ft))):
+                continue
+            outcome = grade_outcome(leg, r)
+            if outcome is None:
+                continue
+            won = None if stake_sensitive_leg(leg) else outcome.binary
+            pnl = outcome.net_return(leg.get("odds"))
+            pnl = round(pnl, 8) if pnl is not None else None
+            leg.update(won=won, ht=list(ht) if ht is not None else None, ft=list(ft),
+                       settlement=outcome.value, flat_pnl=pnl)
             rows.append({"graded_at": now, "date": c.get("date") or str(leg.get("ko", ""))[:10], "coupon_id": c["id"],
                          "mode": c.get("mode", ""), "code": leg.get("code"), "match": leg.get("match"),
                          "league": leg.get("league"), "ko": leg.get("ko"), "market": leg.get("market"), "sel": leg.get("sel"),
                          "name": leg.get("name") or leg.get("sel"), "family": market_family(leg), "odds": leg.get("odds"),
                          "p": leg.get("p"), "p_market": leg.get("p_market"), "live": bool(leg.get("live")),
-                         "won": int(bool(w)), "ht": json.dumps(r.get("ht")), "ft": json.dumps(r.get("ft"))})
-        c["status"] = coupon_status(c.get("legs") or [])
+                         "won": int(won) if won is not None else None, "ht": json.dumps(ht), "ft": json.dumps(ft),
+                         "settlement": outcome.value, "flat_pnl": pnl})
+        c["status"] = coupon_status(c.get("legs") or [], system=_is_system(c))
     return rows
 
 
 def summary_lines(coupons: list[dict]) -> list[str]:
-    out, staked, back, open_stake = [], 0.0, 0.0, 0.0
+    out, staked, back, open_stake, unresolved, settled = [], 0., 0., 0., 0., 0.
     for c in coupons:
         legs = c.get("legs") or []
-        verified = [leg if not _needs_result(leg) else {} for leg in legs]
-        s = coupon_status(verified)
-        won = sum(1 for leg in verified if leg.get("won") is True)
-        lost = sum(1 for leg in verified if leg.get("won") is False)
-        p = math.prod(float(leg.get("p") or 0) for leg in legs)
-        staked += float(c.get("stake") or 0)
-        if s == "kazandı":
-            back += float(c["stake"]) * float(c["odds"])
-        elif s == "açık":
-            open_stake += float(c.get("stake") or 0)
-        out.append(f"- {c['id']} ({c.get('mode') or '-'}, {c.get('stake')} TL @ {float(c.get('odds') or 0):.2f}): {s.upper()} — "
-                   f"{won} tuttu, {lost} yattı, {len(legs) - won - lost} bekliyor; kurulurken tutma ihtimali %{100 * p:.1f}")
-    settled = staked - open_stake
-    out.append(f"Toplam yatırılan {staked:.0f} TL; sonuçlanan {settled:.0f} TL → geri dönen {back:.2f} TL "
-               f"(net {back - settled:+.2f} TL); açıkta {open_stake:.0f} TL.")
+        is_system = _is_system(c)
+        s = coupon_status(legs, system=is_system)
+        states = [recorded_leg_result(leg) for leg in legs]
+        odds, stake = decimal_odds(c.get("odds")), money_amount(c.get("stake"))
+        stake = stake or 0.
+        staked += stake
+        gross = None if is_system else accumulator_return(list(zip(states, [leg.get("odds") for leg in legs])),
+                                                           len(legs), quoted_total=odds)
+        if s == "açık":
+            open_stake += stake
+        elif gross is not None:
+            back += round(stake * gross, 2)
+            settled += stake
+        else:
+            unresolved += stake
+        shown = ", ".join(f"{states.count(outcome)} {label}" for outcome, label in (
+            (BetResult.WIN, "tuttu"), (BetResult.LOSS, "yattı"), (BetResult.PUSH, "iade"),
+            (BetResult.HALF_WIN, "yarım kazanç"), (BetResult.HALF_LOSS, "yarım kayıp"), (None, "bekliyor")))
+        out.append(f"- {c['id']} ({c.get('mode') or '-'}, {stake:g} TL @ {odds or 0:.2f}): {s.upper()} · {shown}")
+    out.append(f"Toplam yatırılan {staked:.0f} TL; hesaplanabilen {settled:.0f} TL → teorik geri dönüş {back:.2f} TL "
+               f"(net {back - settled:+.2f} TL); açıkta {open_stake:.0f} TL; ödeme veya türü belirsiz {unresolved:.2f} TL. "
+               "Bu hesap ödeme kaydı değildir.")
     return out
+
+
+def merge_tracking_result(observed: dict, official: dict | None) -> dict:
+    """Nesine is final authority; incompatible auxiliary stats cannot settle a leg."""
+    from quantfoot.data.nesine import FINISHED
+
+    if official and official.get("result_conflict"):
+        return {"state": "resmi sonuç çelişkili", "result_conflict": True}
+    status = (official or {}).get("status")
+    if status is not None and not isinstance(status, str):
+        return {"state": "resmi sonuç bekleniyor"}
+    if official and status in {"Ksl.", "ABD", "CANC", "PST", "SUSP", "AWD", "WO"}:
+        return {"state": "resmi sonuç bekleniyor", "status": status}
+    if official and official.get("completed") is True and (status is None or status in FINISHED):
+        ft = _pair(official.get("ft90"))
+        ht = _pair(official.get("ht"))
+        if ft and (official.get("ht") is None or ht is not None and all(h <= f for h, f in zip(ht, ft))):
+            obs_half = _pair(observed.get("ht"))
+            compatible = (observed.get("state") == "bitti" and not observed.get("result_conflict")
+                          and regulation_score(observed) == ft and (ht is None or obs_half in (None, ht)))
+            phase = status or "MS"
+            phase_compatible = observed.get("status") in ({None, "FT", "MS"} if phase == "MS" else {"UZT", "AET", "PEN", "AP"})
+            aux = dict(observed) if compatible and phase_compatible else {}
+            return {**aux, "state": "bitti", "status": phase, "ft": list(ft), "ft90": list(ft),
+                    "ht": list(ht) if ht is not None else None, "result_source": "Nesine"}
+    return observed if observed.get("state") != "bitti" else {"state": "resmi sonuç bekleniyor"}
 
 
 def cmd_notla(args: argparse.Namespace, area: Path) -> None:
@@ -216,18 +308,19 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
         print("Açık kupon yok.")
         print("\n".join(summary_lines(coupons)))
         return
-    days = sorted({str(leg.get("ko", ""))[:10] for c in todo for leg in c["legs"] if _needs_result(leg) and leg.get("ko")})
+    outstanding = [recorded_kickoff(leg) for c in todo for leg in c["legs"] if _needs_result(leg)]
+    days = provider_dates(outstanding, (ISTANBUL, UTC), tolerance_min=45)
     fm = FotMob(CachedHttp(area / "defter" / "fotmob_cache"), delay_s=0.7)
     fm_list: list[dict] = []
     seen_days = set()
-    for d in days:
-        for day in (dt.date.fromisoformat(d), dt.date.fromisoformat(d) + dt.timedelta(days=1)):
-            if day not in seen_days and day <= dt.date.today() + dt.timedelta(days=1):
-                seen_days.add(day)
-                fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
+    for day in days:
+        if day <= dt.datetime.now(ISTANBUL).date() + dt.timedelta(days=1):
+            seen_days.add(day)
+            fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
     overrides = {int(k): v for k, v in (json.loads(args.eslesme) if args.eslesme else {}).items()}
     cache: dict = {}
-    official = fetch_results(sorted(day.isoformat() for day in seen_days)) if seen_days else {}
+    official_days = provider_dates(outstanding, (ISTANBUL,))
+    official = fetch_results([day.isoformat() for day in official_days]) if official_days else {}
     results = {}
     for c in todo:
         for leg in c["legs"]:
@@ -235,13 +328,7 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
                 code = leg["code"]
                 official_result = official.get(int(code)) if str(code).isdigit() else None
                 observed = fetch_result(leg, fm, fm_list, overrides, cache)
-                if official_result and official_result.get("completed") is True:
-                    # Official Nesine supplies HT and regulation FT; FotMob optionally enriches stats.
-                    results[code] = {**observed, "state": "bitti", "ht": official_result["ht"],
-                                     "ft": official_result["ft90"]}
-                else:
-                    results[code] = (observed if observed.get("state") != "bitti"
-                                     else {"state": "resmi sonuç bekleniyor"})
+                results[code] = merge_tracking_result(observed, official_result)
     rows = grade_coupons(todo, results)
     n = append_ledger(area, rows)
     KM.save_placed(area, coupons)
@@ -264,7 +351,9 @@ def calibration_report(rows: list[dict]) -> list[str]:
         brier = sum((p - y) ** 2 for p, y in zip(ps, ys)) / n
         ll = -sum(y * math.log(p) + (1 - y) * math.log(1 - p) for p, y in zip(ps, ys)) / n
         return n, sum(ps) / n, sum(ys) / n, brier, ll
-    rows = [r for r in rows if r.get("p") not in (None, "", "None") and r.get("won") not in (None, "")]
+    economic_rows = [r for r in rows if stake_sensitive_leg(r) and _archived_result(r) is not None]
+    rows = [r for r in rows if not stake_sensitive_leg(r) and r.get("won") in (1, 0, "1", "0")
+            and r.get("p") not in (None, "", "None")]
     out = ["| Grup | n | Ort. tahmin | Gerçekleşen | Brier | Log-loss |", "|---|---|---|---|---|---|"]
     groups: dict[str, list] = defaultdict(list)
     for r in rows:
@@ -282,6 +371,13 @@ def calibration_report(rows: list[dict]) -> list[str]:
         out.append("")
         out.append(f"Not: {len(rows)} bacak az — kalibrasyon kararları için en az ~200 sonuçlanmış bacak gerekir; "
                    "o zamana kadar olasılıklar keskin piyasaya yaslanır (data/calibration/blend_weights.json).")
+    if economic_rows:
+        outcomes = [_archived_result(r) for r in economic_rows]
+        out.append("")
+        out.append("İkili isabet hesabına katılmayan pazarlar: " + ", ".join(
+            f"{outcomes.count(result)} {label}" for result, label in (
+                (BetResult.PUSH, "iade"), (BetResult.HALF_WIN, "yarım kazanç"), (BetResult.HALF_LOSS, "yarım kayıp"),
+                (BetResult.WIN, "tam kazanç"), (BetResult.LOSS, "tam kayıp"))))
     return out
 
 

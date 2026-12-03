@@ -10,6 +10,7 @@ Bu modül hiçbir zaman bahis yapmaz; yalnız uyarı üretir.
 from __future__ import annotations
 
 import datetime as dt
+import math
 import re
 from typing import Any
 
@@ -36,11 +37,13 @@ LIVE_MODEL_WEIGHT_NO_STATS = 0.3   # şut/xG istatistiği yoksa modele daha da a
 
 
 def _odd(x: Any) -> float | None:
+    if isinstance(x, bool):
+        return None
     try:
         o = float(x)
     except (TypeError, ValueError):
         return None
-    return o if o > 1.01 else None   # Nesine kapalı/askıdaki seçimi 1.00 gösterir
+    return o if math.isfinite(o) and o > 1.01 else None   # Nesine kapalı/askıdaki seçimi 1.00 gösterir
 
 
 def market_open(m: dict) -> bool:
@@ -63,14 +66,28 @@ def red_cards(status_red: Any, stats: dict | None) -> list[int]:
     return out
 
 
+def _normalized_market_prices(markets: dict[str, float]) -> dict[str, float]:
+    normalized: dict[str, float] = {}
+    conflicts: set[str] = set()
+    for k, raw_price in markets.items():
+        price = _odd(raw_price)
+        if price is None:
+            continue
+        label = inplay.live_market_name(k)
+        if label in normalized and normalized[label] != price:
+            conflicts.add(label)
+        normalized[label] = price
+    return {k: v for k, v in normalized.items() if k not in conflicts}
+
+
 def market_fair_probs(markets: dict[str, float]) -> dict[str, float]:
     """Nesine canlı oranlarından marjsız piyasa olasılığı (MS 1/X/2 üçlüsü ve her Alt/Üst çifti ayrı)."""
     out: dict[str, float] = {}
+    markets = _normalized_market_prices(markets)
     trio = [markets.get(k) for k in ("MS 1", "MS X", "MS 2")]
-    if all(trio):
-        p = inplay.devig_power(trio)
-        if p:
-            out.update({"MS 1": p[0], "MS X": p[1], "MS 2": p[2]})
+    p = inplay.devig_power(trio)
+    if p is not None:
+        out.update({"MS 1": p[0], "MS X": p[1], "MS 2": p[2]})
     for ln in sorted(set(LIVE_TOTALS.values())):
         a, u = markets.get(f"{ln} Alt"), markets.get(f"{ln} Üst")
         if a and u:
@@ -319,18 +336,20 @@ def match_prematch(nes: dict, pre: dict[int, dict]) -> dict | None:
 
 
 def prematch_lambdas(pre: dict | None, espn_odds: dict | None) -> tuple[float, float, str] | None:
-    if pre and pre.get("ms"):
-        p = inplay.devig_power(pre["ms"])
-        t = {"MS 1": p[0], "MS X": p[1], "MS 2": p[2]}
-        if pre.get("ou25"):
-            alt, ust = inplay.devig_power(pre["ou25"])
-            t["2.5 Üst"] = ust
-        lh, la = inplay.fit_lambdas(t)
-        return lh, la, "Nesine maç öncesi (marjsız)"
-    if espn_odds and espn_odds.get("ms"):
-        p = inplay.devig_power(espn_odds["ms"])
-        lh, la = inplay.fit_lambdas({"MS 1": p[0], "MS X": p[1], "MS 2": p[2]})
-        return lh, la, "ESPN/DraftKings maç öncesi (marjsız)"
+    for record, source in ((pre, "Nesine"), (espn_odds, "ESPN/DraftKings")):
+        if not record:
+            continue
+        trio = record.get("ms")
+        p = inplay.devig_power(trio) if isinstance(trio, (list, tuple)) and len(trio) == 3 else None
+        if p is None:
+            continue
+        targets = {"MS 1": p[0], "MS X": p[1], "MS 2": p[2]}
+        pair = record.get("ou25")
+        totals = inplay.devig_power(pair) if isinstance(pair, (list, tuple)) and len(pair) == 2 else None
+        if totals is not None:
+            targets["2.5 Üst"] = totals[1]
+        lh, la = inplay.fit_lambdas(targets)
+        return lh, la, f"{source} maç öncesi (marjsız)"
     return None
 
 
@@ -349,12 +368,13 @@ def evaluate(nes: dict, live: dict, lambdas: tuple[float, float, str], stats: di
     fair = inplay.final_probabilities(rh, ra, live["hg"], live["ag"])
     next_g = inplay.next_goal_probabilities(rh, ra)
     fair.update(next_g)
-    mkt = market_fair_probs(nes["markets"])
+    prices = _normalized_market_prices(nes["markets"])
+    mkt = market_fair_probs(prices)
     has_stats = bool((stats or {}).get("home"))
     w = model_weight if model_weight is not None else (LIVE_MODEL_WEIGHT if has_stats else LIVE_MODEL_WEIGHT_NO_STATS)
     live = {**live, "home_red": reds[0], "away_red": reds[1]}
     ops = []
-    for mk, odds in nes["markets"].items():
+    for mk, odds in prices.items():
         p_model = fair.get(mk)
         if p_model is None or p_model <= 0.0 or odds < 1.20:
             continue

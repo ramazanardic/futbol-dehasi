@@ -11,12 +11,10 @@ Output: tahminler/<QUANTFOOT_AI>/<date>/kupon_kontrol.md (+ optional Telegram; W
 
 Line-ups: in the 15-minute watcher (live odds), each not-started leg of a coupon in force whose kick-off is at most
 LINEUP_WINDOW_MIN away is re-checked on the announced ESPN line-up (regular goalkeeper / top scorer / 3+ regulars
-missing); until the line-up is out it is asked again on the next run, then the result is kept in kupon_clv.json.
+missing); until the line-up is out it is asked again on the next run, then the result is kept in kupon_kontrol_durum.json.
 
-The same run keeps, per leg, the last global probability seen before kick-off (kupon_clv.json). That is the
-closing price: CLV = closing probability - probability when the coupon was built. A system that picks well
-sees the sharp market move towards its picks (positive CLV) long before results prove anything.
-`ozet` aggregates every day into tahminler/<QUANTFOOT_AI>/clv.md.
+The watcher state keeps alerts separately from CLV. Both displays use the shared verified CLV ledger:
+frozen coupon odds × the same direct source's pre-kickoff fair probability − 1.
 """
 
 from __future__ import annotations
@@ -25,15 +23,21 @@ import argparse
 import datetime as dt
 import json
 import logging
+import math
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
+
+from filelock import FileLock
 
 ROOT = Path(__file__).resolve().parents[1]
 from kupon_dosyalari import latest_coupons
 from quantfoot.data.nesine import TSI, betting_day
+from quantfoot.evaluation.forecast_timing import aware_timestamp
+from quantfoot.evaluation import clv_ledger
 from quantfoot.paths import LazyAiArea  # noqa: E402
 
 AREA = LazyAiArea()  # the asking AI's own folder
@@ -84,7 +88,7 @@ def _extract_coupons(data: dict) -> list[dict]:
     if not isinstance(data, dict):
         return []
     if isinstance(data.get("coupons"), list):
-        return [c for c in data["coupons"] if isinstance(c, dict) and c.get("legs")]
+        return [c for c in data["coupons"] if isinstance(c, dict) and isinstance(c.get("legs"), list) and c["legs"]]
     if isinstance(data.get("legs"), list) and data["legs"]:
         return [data]
     ps = data.get("primary_system")
@@ -101,30 +105,61 @@ def active_coupons(date: str) -> set[str]:
     return standard | special
 
 
+def _number(value) -> float | None:
+    try:
+        n = float(value)
+        return n if not isinstance(value, bool) and math.isfinite(n) else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _kickoff(leg: dict) -> dt.datetime | None:
+    if "kickoff_iso" in leg:
+        return aware_timestamp(leg["kickoff_iso"])
+    raw = str(leg.get("kickoff") or "")
+    if (stamp := aware_timestamp(raw)) is not None:
+        return stamp
+    # Older displays explicitly used TSİ and a complete local calendar date.
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M"):
+        try:
+            return dt.datetime.strptime(raw, fmt).replace(tzinfo=TSI).astimezone(dt.timezone.utc)
+        except ValueError:
+            pass
+    return None
+
+
+def _normalize_leg(leg) -> dict | None:
+    if not isinstance(leg, dict) or not str(leg.get("code", "")).isdigit():
+        return None
+    o = _number(leg.get("odds"))
+    p = _number(next((leg[k] for k in ("p", "p_cal", "p_raw") if leg.get(k) is not None), None))
+    if o is None or o <= 1:
+        return None
+    return {**leg, "code": int(leg["code"]), "odds": o, "p": p if p is not None and 0 < p < 1 else None,
+            "match": str(leg.get("match") or ""), "market": str(leg.get("market") or ""),
+            "selection": str(leg.get("selection") or leg.get("name") or ""),
+            "kickoff": str(leg.get("kickoff") or leg.get("kickoff_iso") or "")}
+
+
+def _leg_key(leg: dict) -> str:
+    kick = _kickoff(leg)
+    return json.dumps([leg["code"], leg.get("key") or leg["selection"], leg["match"],
+                       kick.isoformat() if kick else leg["kickoff"], leg["odds"], leg["p"]],
+                      ensure_ascii=False, separators=(",", ":"))
+
+
 def coupon_legs(date: str) -> dict[str, dict]:
-    """Every leg of the day's coupon files, keyed by code|key (a leg in several coupons is checked once)."""
+    """Keep different fixture identities and different recommendation prices separate."""
     legs: dict[str, dict] = {}
     for f in _iter_coupon_files(date):
-        data = _load(f) or {}
-        for i, c in enumerate(_extract_coupons(data), 1):
-            for leg in c.get("legs", []):
-                if "code" not in leg:
+        for i, c in enumerate(_extract_coupons(_load(f)), 1):
+            for raw in c["legs"]:
+                if (leg := _normalize_leg(raw)) is None:
                     continue
-                key = leg.get("key")
-                lid = f"{leg['code']}|{key}" if key is not None else f"{leg['code']}|{leg.get('name') or leg.get('selection') or ''}"
-                p_val = leg.get("p")
-                if p_val is None:
-                    p_val = leg.get("p_cal", leg.get("p_raw", 0.0))
-                norm = {
-                    **leg,
-                    "p": float(p_val or 0.0),
-                    "odds": float(leg.get("odds") or 0.0),
-                    "market": str(leg.get("market") or ""),
-                    "selection": str(leg.get("selection") or leg.get("name") or ""),
-                    "kickoff": str(leg.get("kickoff") or ""),
-                }
-                e = legs.setdefault(lid, {**norm, "coupons": []})
-                e["coupons"].append(f"{f.stem} #{i}")
+                entry = legs.setdefault(_leg_key(leg), {**leg, "coupons": []})
+                label = f"{f.stem} #{i}"
+                if label not in entry["coupons"]:
+                    entry["coupons"].append(label)
     return legs
 
 
@@ -134,74 +169,127 @@ def live_odds() -> dict[int, dict[str, float]] | None:
     try:
         sys.path.insert(0, str(ROOT / "scripts"))
         from nesine_kupon import read_bulletin_odds  # noqa: PLC0415
-        return read_bulletin_odds()[0]
+        return read_bulletin_odds()[0] or None
     except Exception:  # noqa: BLE001 - fall back to the analysis odds
         return None
 
 
+def _match_index(payload: dict) -> dict:
+    out = {}
+    for m in payload.get("matches") or []:
+        if not isinstance(m, dict) or not str(m.get("code", "")).isdigit():
+            continue
+        code = int(m["code"])
+        out[code] = None if code in out else m
+    return out
+
+
+def _save_alert_state(path: Path, state: dict) -> None:
+    with tempfile.NamedTemporaryFile(dir=path.parent, encoding="utf-8", mode="w", delete=False) as fh:
+        temp = Path(fh.name)
+        try:
+            json.dump(state, fh, ensure_ascii=False, indent=1)
+            fh.close()
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
 def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
           lineups=None, active: set[str] | None = None) -> tuple[list[dict], dict]:
-    """``live``: {code: {key: odds}} from the Nesine bulletin now; None = odds of the analysis file.
-    ``lineups``: match -> line-up warnings or None (not announced); called for legs of ``active`` coupons only."""
-    now = now or dt.datetime.now(TSI)
-    analysis = _load(DAILY / date / "nesine_global.json") or {}
-    by_code = {int(m["code"]): m for m in analysis.get("matches", [])}
-    clv_path = AREA / date / "kupon_clv.json"
-    clv = _load(clv_path) or {}
+    """Show fixture-verified watcher observations; never write standalone CLV estimates."""
+    if dt.date.fromisoformat(date).isoformat() != date:
+        raise ValueError("date must be YYYY-MM-DD")
+    now = aware_timestamp(now if now is not None else dt.datetime.now(TSI))
+    if now is None:
+        raise ValueError("watcher clock must have a timezone")
+    raw = _load(DAILY / date / "nesine_global.json")
+    analysis = raw if isinstance(raw, dict) else {}
+    by_code = _match_index(analysis)
+    snap = aware_timestamp(analysis.get("generated_at"))
+    fresh = snap is not None and dt.timedelta() <= now - snap <= clv_ledger.MAX_NESINE_AGE
+    legs = coupon_legs(date)
+    if not legs:
+        return [], {}
+    state_path = Path(AREA / date / "kupon_kontrol_durum.json")
     rows = []
-    for lid, leg in coupon_legs(date).items():
-        m = by_code.get(int(leg["code"]))
-        kick = dt.datetime.fromisoformat(m["kickoff_iso"]) if m else None
-        rec = clv.setdefault(lid, {"match": leg["match"], "market": leg["market"], "selection": leg["selection"],
-                                   "kickoff": leg["kickoff"], "p_pick": leg["p"], "odds_pick": leg["odds"],
-                                   "direct": leg.get("direct"), "reference": leg.get("reference"), "alerted": []})
-        rec["coupons"] = leg["coupons"]
-        started = kick is None or kick <= now
-        s = next((x for x in (m or {}).get("selections", []) if x.get("key") == leg.get("key")), None)
-        row = {"lid": lid, "leg": leg, "started": started, "p_now": None, "odds_now": None, "warn": []}
-        if not started:
-            res = m.get("research") or {}
-            if m.get("status") != "fiyatlandı":
-                row["warn"].append("global fiyat yok")
-            odds = s["odds"] if s else None
-            if live is not None:
-                odds = (live.get(int(leg["code"])) or {}).get(leg.get("key"))
-            if s is None or odds is None:
-                row["warn"].append("Nesine'de yok / askıda")
-            else:
-                s = {**s, "odds": odds}
-                row["p_now"], row["odds_now"] = s["fair_prob"], odds
-                if m.get("status") == "fiyatlandı":
-                    rec.update(p_close=s["fair_prob"], odds_close=s["odds"],
-                               close_seen=now.isoformat(timespec="minutes"), close_ref=m.get("reference"))
-                if s["fair_prob"] < MIN_PROB:
-                    row["warn"].append(f"olasılık %{100 * s['fair_prob']:.0f}: %55 altına düştü")
-                elif leg["p"] - s["fair_prob"] >= DROP_ALERT:
-                    row["warn"].append(f"olasılık {100 * (leg['p'] - s['fair_prob']):.0f} puan düştü")
-                if s["odds"] < MIN_ODDS:
-                    row["warn"].append(f"Nesine oranı {s['odds']:.2f}: 1,20 altında")
-            if m.get("research_block"):
-                row["warn"].append(f"önemli eksik: {m['research_block']}")
-            for fl in res.get("flags") or []:
-                row["warn"].append(f"uyarı: {fl}")
-            in_force = active is None or any(c.split(" #")[0] in active for c in leg["coupons"])
-            if lineups and in_force and "lineup" not in rec and kick - now <= dt.timedelta(minutes=LINEUP_WINDOW_MIN):
-                try:
-                    fl = lineups(m)
-                except Exception as e:  # noqa: BLE001 — a failed line-up fetch must not stop the coupon check
-                    fl = None
-                    print(f"ilk 11 alınamadı ({leg['match']}): {type(e).__name__}")
-                if fl is not None:
-                    rec["lineup"] = fl
-            for fl in rec.get("lineup") or []:
-                row["warn"].append(f"ilk 11: {fl}")
-        row["new_warn"] = [w for w in row["warn"] if w not in rec["alerted"]]
-        rec["alerted"] = sorted(set(rec["alerted"]) | set(row["warn"]))
-        rows.append(row)
-    if rows or clv:
-        clv_path.parent.mkdir(parents=True, exist_ok=True)
-        clv_path.write_text(json.dumps(clv, ensure_ascii=False, indent=1), encoding="utf-8")
-    return rows, clv
+    with FileLock(str(state_path) + ".lock", timeout=15):
+        raw_state = _load(state_path)
+        state = raw_state if isinstance(raw_state, dict) else {}
+        for lid, leg in legs.items():
+            code, kick = int(leg["code"]), _kickoff(leg)
+            m = by_code.get(code)
+            same_fixture = bool(m and kick and aware_timestamp(m.get("kickoff_iso")) == kick
+                                and m.get("home") and m.get("away")
+                                and f"{m['home']} - {m['away']}" == leg["match"])
+            started = kick is not None and kick <= now
+            row = {"lid": lid, "leg": leg, "started": started, "p_now": None, "odds_now": None, "warn": []}
+            rec = state.get(lid)
+            if not isinstance(rec, dict):
+                rec = state[lid] = {}
+            if not started:
+                warn = row["warn"]
+                if not same_fixture:
+                    warn.append("maç kimliği veya başlama saati doğrulanamadı")
+                elif not fresh or m.get("status") != "fiyatlandı":
+                    warn.append("güncel analiz fiyatı doğrulanamadı")
+                else:
+                    key = leg.get("key")
+                    picks = [x for x in m.get("selections") or []
+                             if isinstance(x, dict) and key and x.get("key") == key]
+                    s = picks[0] if len(picks) == 1 else None
+                    if s is None:
+                        warn.append("pazar anahtarı doğrulanamadı")
+                    else:
+                        p = _number(s.get("fair_prob"))
+                        if p is not None and 0 < p < 1:
+                            row["p_now"] = p
+                            if p < MIN_PROB:
+                                warn.append(f"olasılık %{100 * p:.0f}: %55 altına düştü")
+                            elif leg["p"] is not None and leg["p"] - p >= DROP_ALERT - 1e-12:
+                                warn.append(f"olasılık {100 * (leg['p'] - p):.0f} puan düştü")
+                        else:
+                            warn.append("olasılık doğrulanamadı")
+                        if live is not None:
+                            quotes = getattr(live, "quotes", {})
+                            quote = quotes.get((code, key))
+                            observed = aware_timestamp(getattr(quote, "observed_at", None))
+                            if (aware_timestamp(getattr(quote, "kickoff", None)) == kick
+                                    and observed and dt.timedelta() <= now - observed <= clv_ledger.MAX_NESINE_AGE
+                                    and _number(getattr(quote, "price", None)) == _number((live.get(code) or {}).get(key))):
+                                o = _number(quote.price)
+                            else:
+                                o = None
+                        else:
+                            observed = aware_timestamp(m.get("nesine_captured_utc"))
+                            o = _number(s.get("odds")) if observed and dt.timedelta() <= now - observed <= clv_ledger.MAX_NESINE_AGE else None
+                        if o is not None and o > 1:
+                            row["odds_now"] = o
+                            if o < MIN_ODDS:
+                                warn.append(f"Nesine oranı {o:.2f}: 1,20 altında")
+                        else:
+                            warn.append("Nesine'de yok / askıda veya oran doğrulanamadı")
+                    if m.get("research_block"):
+                        warn.append(f"önemli eksik: {m['research_block']}")
+                    res = m.get("research") or {}
+                    warn.extend(f"uyarı: {fl}" for fl in res.get("flags") or [])
+                    in_force = active is None or any(c.split(" #")[0] in active for c in leg["coupons"])
+                    if lineups and in_force and "lineup" not in rec and kick - now <= dt.timedelta(minutes=LINEUP_WINDOW_MIN):
+                        try:
+                            flags = lineups(m)
+                        except Exception as exc:  # noqa: BLE001
+                            flags = None
+                            print(f"ilk 11 alınamadı ({leg['match']}): {type(exc).__name__}")
+                        if flags is not None:
+                            rec["lineup"] = flags
+                    warn.extend(f"ilk 11: {fl}" for fl in rec.get("lineup") or [])
+            alerted = set(rec.get("alerted") or [])
+            row["new_warn"] = [w for w in row["warn"] if w not in alerted]
+            rec["alerted"] = sorted(alerted | set(row["warn"]))
+            rows.append(row)
+        _save_alert_state(state_path, state)
+    closes = clv_ledger.verified_coupon_closings(Path(AREA / "clv_defteri.jsonl"), now=now, date=date)
+    return rows, {r["id"]: r for r in closes}
 
 
 def coupon_totals(date: str, rows: list[dict]) -> list[dict]:
@@ -217,49 +305,48 @@ def coupon_totals(date: str, rows: list[dict]) -> list[dict]:
             raw_tgt = m_tgt.group(1)
         if raw_tgt is None:
             continue
-        try:
-            target = float(raw_tgt)
-        except (TypeError, ValueError):
+        target = _number(raw_tgt)
+        if target is None or target <= 1:
             continue
         for i, c in enumerate(_extract_coupons(data), 1):
-            built = c.get("nesine_odds", c.get("total_odds"))
-            if built is None:
+            built = _number(c.get("nesine_odds", c.get("total_odds")))
+            if built is None or built <= 1:
                 continue
             total, missing = 1.0, False
-            for leg in c.get("legs", []):
-                if "code" not in leg:
+            for raw in c["legs"]:
+                if (leg := _normalize_leg(raw)) is None:
+                    missing = True
                     continue
-                key = leg.get("key")
-                lid = f"{leg['code']}|{key}" if key is not None else f"{leg['code']}|{leg.get('name') or leg.get('selection') or ''}"
-                o = now_odds[lid] if lid in now_odds else leg.get("odds")
-                if o is None:
-                    missing, o = True, float(leg.get("odds") or 1.0)
-                total *= float(o)
-            out.append({"coupon": f"{f.stem} #{i}", "target": target, "built": float(built), "now": round(total, 2),
-                        "below": total < target - 1e-9, "missing": missing})
+                lid = _leg_key(leg)
+                if lid in now_odds and now_odds[lid] is None:
+                    missing = True
+                total *= now_odds.get(lid) or leg["odds"]
+            out.append({"coupon": f"{f.stem} #{i}", "target": target, "built": built, "now": round(total, 2),
+                        "below": not missing and total < target - 1e-9, "missing": missing})
     return out
 
 
-def clv_stats(clv: dict, now: dt.datetime) -> dict:
-    """Legs whose match has started and whose closing probability was seen."""
-    done = []
-    for r in clv.values():
-        try:
-            kick = dt.datetime.fromisoformat(r["kickoff"]).replace(tzinfo=TSI)
-        except (KeyError, ValueError):
-            continue
-        if kick <= now and r.get("p_close") is not None:
-            done.append(r["p_close"] - r["p_pick"])
-    n = len(done)
-    return {"n": n, "mean": sum(done) / n if n else None, "pos": sum(d > 0.0005 for d in done),
-            "neg": sum(d < -0.0005 for d in done)}
+def _clv_stats(verified: list[dict]) -> dict:
+    vals = [float(r["clv"]) for r in verified]
+    n = len(vals)
+    return {"n": n, "mean": sum(vals) / n if n else None, "pos": sum(x > .0005 for x in vals),
+            "neg": sum(x < -.0005 for x in vals)}
 
 
 def _fmt_stats(st: dict) -> str:
     if not st["n"]:
-        return "henüz kapanış fiyatı görülen başlamış maç yok"
-    return (f"{st['n']} bacak · ortalama CLV **{100 * st['mean']:+.1f} puan** · lehimize {st['pos']}, "
+        return "doğrulanmış kapanış kaydı yok"
+    return (f"{st['n']} bacak · ortalama CLV **{st['mean']:+.2%}** · lehimize {st['pos']}, "
             f"aleyhimize {st['neg']}, değişmeyen {st['n'] - st['pos'] - st['neg']}")
+
+
+def _closing_for_leg(closes, leg: dict) -> dict | None:
+    kick = _kickoff(leg)
+    filenames = {c.partition(" #")[0] + ".json" for c in leg["coupons"]}
+    matching = [r for r in closes if r["code"] == leg["code"] and r["market_key"] == leg.get("key")
+                and r["match"] == leg["match"] and aware_timestamp(r["kickoff_utc"]) == kick
+                and float(r["odds_taken"]) == leg["odds"] and r["coupon_file"] in filenames]
+    return matching[0] if len(matching) == 1 else None
 
 
 def _notify(text: str) -> None:
@@ -277,8 +364,15 @@ def _notify(text: str) -> None:
 
 
 def cmd_kontrol(date: str, notify: bool = True) -> None:
+    if dt.date.fromisoformat(date).isoformat() != date:
+        raise ValueError("date must be YYYY-MM-DD")
+    live = live_odds()
     now = dt.datetime.now(TSI)
-    rows, clv = check(date, now, live_odds(), lineups=lineup_flags, active=active_coupons(date))
+    lpath = Path(AREA / "clv_defteri.jsonl")
+    payload = _load(DAILY / date / "nesine_global.json")
+    if isinstance(payload, dict) and lpath.is_file():
+        clv_ledger.update_closing_lines(lpath, payload, date_filter=date, now=now)
+    rows, clv = check(date, now, live, lineups=lineup_flags, active=active_coupons(date))
     if not rows:
         print(f"{date}: kupon yok")
         return
@@ -290,14 +384,15 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
     for r in sorted(rows, key=lambda x: x["leg"]["kickoff"]):
         leg = r["leg"]
         if r["started"]:
-            rec = clv.get(r["lid"], {})
-            pc = rec.get("p_close")
-            durum = "başladı" + (f" · kapanış %{100 * pc:.1f} (CLV {100 * (pc - leg['p']):+.1f})" if pc is not None else "")
-            odds, prob = f"{leg['odds']:.2f}", f"%{100 * leg['p']:.1f}"
+            rec = _closing_for_leg(clv.values(), leg)
+            durum = "başladı" + (f" · doğrulanmış CLV {float(rec['clv']):+.2%}" if rec else "")
+            odds, prob = f"{leg['odds']:.2f}", f"%{100 * leg['p']:.1f}" if leg["p"] is not None else "-"
         else:
             durum = "⚠ " + "; ".join(r["warn"]) if r["warn"] else "✓ uygun"
             odds = f"{leg['odds']:.2f} → {r['odds_now']:.2f}" if r["odds_now"] else f"{leg['odds']:.2f} → -"
-            prob = f"%{100 * leg['p']:.1f} → %{100 * r['p_now']:.1f}" if r["p_now"] is not None else f"%{100 * leg['p']:.1f} → -"
+            p_then = f"%{100 * leg['p']:.1f}" if leg["p"] is not None else "-"
+            p_now = f"%{100 * r['p_now']:.1f}" if r["p_now"] is not None else "-"
+            prob = f"{p_then} → {p_now}"
         md.append(f"| {leg['kickoff'][-5:]} | {leg['match']} | {leg['market']}: {leg['selection']} | {odds} | {prob} | "
                   f"{durum} | {', '.join(leg['coupons'])} |")
     totals = coupon_totals(date, rows)
@@ -305,9 +400,10 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
         md += ["", "**Kupon toplam oranları (bilgi için; kupon kurulduğu andaki oranlarla verildi, sonradan yeniden kurulmaz):**", "",
                "| Kupon | En az | Kurulduğunda | Şimdi | Durum |", "|---|---|---|---|---|"]
         md += [f"| {t['coupon']} | {t['target']:g} | {t['built']:.2f} | {t['now']:.2f} | "
-               + ("⚠ minimumun altına düştü" if t["below"] else "✓") + (" · askıda bacak var" if t["missing"] else "") + " |"
+               + ("⚠ oranı doğrulanamayan bacak var" if t["missing"] else
+                  "⚠ minimumun altına düştü" if t["below"] else "✓") + " |"
                for t in totals]
-    md += ["", f"**Kapanış fiyatı (CLV), bugün:** {_fmt_stats(clv_stats(clv, now))}", ""]
+    md += ["", f"**Kapanış fiyatı (CLV), bugün:** {_fmt_stats(_clv_stats(list(clv.values())))}", ""]
     out = AREA / date / "kupon_kontrol.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(md), encoding="utf-8")
@@ -325,18 +421,16 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
 
 def cmd_ozet() -> None:
     now = dt.datetime.now(TSI)
-    md = ["# Kupon bacakları — kapanış fiyatı (CLV) takibi", "",
-          "CLV = maç başlamadan önce görülen son global olasılık − kupon kurulurkenki global olasılık. "
-          "Sürekli pozitif CLV, sonuçlar kanıtlamadan önce seçimlerin piyasadan önde olduğunu gösterir.", "",
+    verified = clv_ledger.verified_coupon_closings(Path(AREA / "clv_defteri.jsonl"), now=now)
+    md = ["# Kupon bacakları: doğrulanmış kapanış oranı (CLV)", "",
+          "CLV = kupondaki Nesine oranı × doğrulanmış kapanış olasılığı − 1. "
+          "Eski kupon takip dosyasındaki zaman ve kaynak kanıtı olmayan sayılar bu özete girmez.", "",
           "| Gün | Bacak | Ortalama CLV | Lehimize | Aleyhimize |", "|---|---|---|---|---|"]
-    allc: dict = {}
-    for d in sorted(p.parent.name for p in AREA.glob("*/kupon_clv.json")):
-        clv = _load(AREA / d / "kupon_clv.json") or {}
-        st = clv_stats(clv, now)
-        allc.update({f"{d}|{k}": v for k, v in clv.items()})
-        if st["n"]:
-            md.append(f"| {d} | {st['n']} | {100 * st['mean']:+.1f} puan | {st['pos']} | {st['neg']} |")
-    md += ["", f"**Toplam:** {_fmt_stats(clv_stats(allc, now))}", ""]
+    days = sorted({r["date"] for r in verified})
+    for day in days:
+        st = _clv_stats([r for r in verified if r["date"] == day])
+        md.append(f"| {day} | {st['n']} | {st['mean']:+.2%} | {st['pos']} | {st['neg']} |")
+    md += ["", f"**Toplam:** {_fmt_stats(_clv_stats(verified))}", ""]
     out = AREA / "clv.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(md), encoding="utf-8")

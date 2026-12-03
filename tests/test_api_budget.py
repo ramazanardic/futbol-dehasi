@@ -88,3 +88,41 @@ def test_concurrent_reservations_share_one_limit(tmp_path):
     with ThreadPoolExecutor(8) as workers:
         assert sum(workers.map(reserve, range(8))) == 1
     assert ApiBudget(tmp_path).used() == 1
+
+
+def test_dossier_and_default_references_share_cap_and_cache_hits_are_free(tmp_path, monkeypatch):
+    from quantfoot.data import api_budget, match_dossier as md
+    import pytest
+
+    monkeypatch.setattr(api_budget, "DEFAULT_DIR", tmp_path / "budget")
+    monkeypatch.setenv("API_FOOTBALL_MAX_REQ", "2")
+    calls = []
+    monkeypatch.setattr(AF.requests, "get", lambda *a, **kw: calls.append("refs") or _Resp({"response": []}))
+    http = md.CachedHttp(tmp_path / "http", fetch=lambda *a: (200, {"response": [calls.append("dossier")]}))
+    api = md.ApiFootball(http, key="k", daily_limit=90)
+    AF.fetch_api_football_references(["2026-11-22"], api_key="k")
+    api.get("injuries", {"fixture": 1}, 60)
+    api.get("injuries", {"fixture": 1}, 60)
+    with pytest.raises(md.QuotaExceeded):
+        api.get("injuries", {"fixture": 2}, 60)
+    assert calls == ["refs", "dossier"] and api.used_today() == 2
+
+
+def test_malformed_counter_does_not_reopen_quota(tmp_path):
+    budget = ApiBudget(tmp_path, limit=10, today="2026-11-22")
+    for payload in ('{', '[]', '{"used":-3}', '{"used":true}', '{"used":1,"log":"wrong"}'):
+        budget.path.write_text(payload)
+        assert budget.remaining() == 0
+        assert not budget.spend()
+        assert budget.path.read_text() == payload
+
+
+def test_retained_budget_switches_at_istanbul_midnight(tmp_path, monkeypatch):
+    import datetime as dt
+    from quantfoot.data import api_budget
+
+    days = iter((dt.date(2026, 11, 22), dt.date(2026, 11, 23)))
+    monkeypatch.setattr(api_budget, "_today_tsi", lambda: next(days))
+    budget = ApiBudget(tmp_path, limit=1)
+    assert budget.spend() and budget.spend()
+    assert len(list(tmp_path.glob("butce_*.json"))) == 2

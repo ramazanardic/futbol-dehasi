@@ -468,7 +468,7 @@ def evaluate_match_lineup_shock(
     if not (h_gk or h_ts or h_ex or a_gk or a_ts or a_ex):
         return None
 
-    news_fresher = bool(research_block) or any("global fiyat ilk 11" in str(f).lower() for f in flags)
+    news_fresher = bool(research_block) or any("global fiyat ilk 11" in str(f).casefold().replace("i\u0307", "i") for f in flags)
     return compute_lineup_shock(
         float(mu_home),
         float(mu_away),
@@ -591,13 +591,14 @@ def compute_team_half_profiles(
         ftag = _flt(r.get("FTAG"))
         hthg = _flt(r.get("HTHG"))
         htag = _flt(r.get("HTAG"))
-        if not h or not a or fthg is None or ftag is None or hthg is None or htag is None:
+        scores = (fthg, ftag, hthg, htag)
+        if not h or not a or h == a or any(v is None or v < 0 or not v.is_integer() for v in scores):
             continue
-        hg, ag, h1, a1 = int(fthg), int(ftag), int(hthg), int(htag)
+        hg, ag, h1, a1 = map(int, scores)
         if h1 > hg or a1 > ag or h1 < 0 or a1 < 0:
             continue
         d = _parse_csv_date(r.get("Date"))
-        if as_of is not None and d is not None and d >= as_of:
+        if as_of is not None and (d is None or d >= as_of):
             continue
         if d is not None and (max_date is None or d > max_date):
             max_date = d

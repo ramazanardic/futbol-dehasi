@@ -50,13 +50,11 @@ def _price(task: tuple) -> list[float] | None:
         nu, alpha, kappa = tail_goals.league_tail_regime(div.lower())
         out = [float(p1x2[0]), float(p1x2[1]), float(p1x2[2]), p_ov]
         for taper in (True, False):
-            tail_goals.HIGH_TOTAL_RHO_TAPER = taper
             mu_h, mu_a, _ = tail_goals.fit_tail_rates_from_markets(
                 p_1x2=p1x2, ou_line=2.5, p_over=p_ov, seed_rates=(1.45, 1.15), alpha_nb=alpha, shared_kappa=kappa,
-                com_nu=nu, fund_weight=0.0)
-            joint = compute_omni_markets(mu_h, mu_a, league=div.lower()).joint
+                com_nu=nu, fund_weight=0.0, high_total_rho_taper=taper)
+            joint = compute_omni_markets(mu_h, mu_a, league=div.lower(), high_total_rho_taper=taper).joint
             out += [mu_h, mu_a] + [goal_probability(m, joint) for m in ("3.5 Üst", "KG Var", "2.5 Üst", "Skor 0-0", "Skor 1-1")]
-        tail_goals.HIGH_TOTAL_RHO_TAPER = True
         return out
     except Exception:
         return None

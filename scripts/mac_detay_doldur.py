@@ -21,7 +21,6 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
-import difflib
 import gzip
 import io
 import json
@@ -32,7 +31,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantfoot.data.oddsmath import _norm_team
+from quantfoot.data.archive_quality import read_regulation_archive
+from quantfoot.data.arsiv import espn_score_status
+from quantfoot.data.oddsmath import _team_sim
 
 ARCHIVE = ROOT / "data" / "matches.csv"
 ARSIV = ROOT / "data" / "arsiv" / "maclar.csv.gz"
@@ -54,12 +55,7 @@ ESPN_FIELDS = {"ht_h": "HTHome", "ht_a": "HTAway", "c_h": "HomeCorners", "c_a": 
 
 
 def _sim(a: str, b: str) -> float:
-    a, b = _norm_team(a), _norm_team(b)
-    if not a or not b:
-        return 0.0
-    if a == b or a in b or b in a:
-        return 1.0
-    return difflib.SequenceMatcher(None, a, b).ratio()
+    return _team_sim(a, b)
 
 
 def load_source(kaynak: str, ham: Path | None, esle: dict[str, str] | None) -> list[dict]:
@@ -69,8 +65,7 @@ def load_source(kaynak: str, ham: Path | None, esle: dict[str, str] | None) -> l
         rev = {y: div for div, ys in ARSIV_MAP.items() for y in ys}
         if esle:
             rev = {y: div for y, div in esle.items()}
-        a = pd.read_csv(ARSIV, low_memory=False, usecols=["tarih", "yarisma", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep"])
-        a = a[a.yarisma.isin(set(rev)) & a.tarih.notna() & a.iy_ev.notna() & a.hg.notna()]
+        a = read_regulation_archive(ARSIV, half_required=True, competitions=rev)
         for t, y, h, w, hg, ag, ih, ia in zip(a.tarih, a.yarisma, a.ev, a.dep, a.hg, a.ag, a.iy_ev, a.iy_dep):
             out.append({"div": rev[y], "d": t, "h": h, "a": w, "hg": int(hg), "ag": int(ag),
                         "alanlar": {"HTHome": int(ih), "HTAway": int(ia)}})
@@ -83,6 +78,8 @@ def load_source(kaynak: str, ham: Path | None, esle: dict[str, str] | None) -> l
             with gzip.open(f, "rt", encoding="utf-8") as g:
                 for ln in g:
                     r = json.loads(ln)
+                    if ("st" in r or "durum" in r) and espn_score_status(r.get("st") or r.get("durum")) != "FT":
+                        continue
                     al = {col: r[k] for k, col in ESPN_FIELDS.items() if r.get(k) is not None}
                     out.append({"div": div, "d": r["d"], "h": r["h"], "a": r["a"], "hg": r["hg"], "ag": r["ag"], "alanlar": al})
     return out

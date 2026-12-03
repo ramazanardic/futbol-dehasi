@@ -144,6 +144,7 @@ def compute_omni_markets(
     state_mults: dict[str, tuple[float, float]] | None = None,
     *,
     strict: bool = False,
+    high_total_rho_taper: bool | None = None,
 ) -> OmniMarketBundle:
     """Compute unified probabilities across all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets.
 
@@ -185,6 +186,7 @@ def compute_omni_markets(
             shared_kappa=shared_kappa,
             com_nu=com_nu,
             max_goals=max_ft_goals,
+            high_total_rho_taper=high_total_rho_taper,
         )
 
     # 2. First-Half score matrix (0..max_half_goals)

@@ -325,13 +325,18 @@ def _parse_signed_float(raw: Any) -> float | None:
 
 
 def _parse_fd_kickoff(date_s: str, time_s: str) -> dt.datetime | None:
-    ds = (date_s or "").strip()
-    ts = (time_s or "12:00").strip() or "12:00"
+    from quantfoot.data.fixture_time import LONDON, wall_clock_utc
+
+    ds, ts = (date_s or "").strip(), (time_s or "").strip()
+    if not ds or not ts:
+        return None
+    # Football-Data's archived English and Spanish fixtures both use UK wall time.
     for fmt in ("%d/%m/%Y %H:%M", "%d/%m/%y %H:%M", "%Y-%m-%d %H:%M"):
         try:
-            return dt.datetime.strptime(f"{ds} {ts}", fmt).replace(tzinfo=dt.timezone.utc)
+            naive = dt.datetime.strptime(f"{ds} {ts}", fmt)
         except ValueError:
             continue
+        return wall_clock_utc(naive, LONDON)
     return None
 
 

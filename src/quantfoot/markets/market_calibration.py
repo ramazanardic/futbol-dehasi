@@ -15,6 +15,7 @@ and a league missing from the archive (most Nesine leagues) uses the global curv
 from __future__ import annotations
 
 import json
+import re
 import math
 from pathlib import Path
 from typing import Any
@@ -143,7 +144,15 @@ def nesine_league_to_division(league: str | None) -> str | None:
     """Exact-name mapping; None for leagues the archive does not cover (→ global curve only)."""
     if not league:
         return None
-    return NESINE_TO_DIVISION.get(_ascii(league))
+    key = _ascii(league)
+    if key.upper() in NESINE_TO_DIVISION.values():
+        return key.upper()
+    if key in NESINE_TO_DIVISION:
+        return NESINE_TO_DIVISION[key]
+    head, sep, suffix = key.partition(",")
+    if sep and re.fullmatch(r"\s*\d{4}\s*[/\-]\s*\d{2,4}\s*", suffix):
+        return NESINE_TO_DIVISION.get(head.strip())
+    return None
 
 
 _CACHE: dict[str, Any] = {}

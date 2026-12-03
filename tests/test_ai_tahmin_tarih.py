@@ -52,3 +52,21 @@ def test_frozen_row_keeps_content_but_gets_correct_date(at):
     rows = at.match_rows("2026-11-22", [_m(2, "2026-11-23 00:00")], frozen=frozen, now=now)
     assert rows[0]["tarih"] == "2026-11-23"
     assert rows[0]["ana_secim"] == "1,5 Alt" and rows[0]["olasilik"] == "0.7"
+
+
+def test_real_export_captures_timestamp_once_and_freezes_at_kickoff(at, tmp_path, monkeypatch):
+    from quantfoot.evaluation.forecast_evidence import FILE, latest_match_forecasts
+    date = "2026-11-22"
+    before = dt.datetime(2026, 11, 22, 22, 0, tzinfo=TSI)
+    match = {**_m(2, "2026-11-23 00:00"), "status": "fiyatlandı", "price_tier": "keskin",
+             "fair_1x2": [.6, .25, .15]}
+    monkeypatch.setattr(at, "best_pick", lambda m: (None, ""))
+    at.export(date, [match], area=tmp_path, now=before)
+    proof = latest_match_forecasts(tmp_path / date)
+    assert proof["2"]["kickoff_iso"] == "2026-11-23T00:00:00+03:00"
+    assert proof["2"]["olasilik_1"] == "0.6000"
+    log = tmp_path / date / FILE
+    original = log.read_bytes()
+    at.export(date, [match], area=tmp_path, now=before + dt.timedelta(minutes=10))
+    at.export(date, [{**match, "fair_1x2": [.1, .1, .8]}], area=tmp_path, now=before + dt.timedelta(hours=3))
+    assert log.read_bytes() == original

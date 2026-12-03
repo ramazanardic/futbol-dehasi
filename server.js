@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const archiveSources = require("./terminal/archive-sources.json");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -14,15 +15,23 @@ app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "quantfoot-dashboard" });
 });
 
+app.use("/api", (_req, res) => {
+  res.status(404).json({ error: "API endpoint not found" });
+});
+
+for (const [name, [filename, mime]] of Object.entries(archiveSources)) {
+  app.get("/terminal/archive/" + name, (_req, res) => {
+    res.type(mime).sendFile(path.join(__dirname, filename));
+  });
+}
+
 app.use("/terminal", express.static(terminalDir, { extensions: ["html"] }));
 app.use(express.static(docsDir, { extensions: ["html"] }));
 
-app.get("/terminal/*", (_req, res) => {
-  res.sendFile(path.join(terminalDir, "index.html"));
-});
-
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(docsDir, "index.html"));
+// Both entry points are served by express.static. A missing script, stylesheet
+// or archive is not a successful HTML response.
+app.use((_req, res) => {
+  res.status(404).type("text").send("Not found");
 });
 
 app.listen(PORT, HOST, () => {

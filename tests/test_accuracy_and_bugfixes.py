@@ -272,7 +272,12 @@ def test_kasa_koruma_rejects_stale_nonsharp_draws_and_banned_families(tmp_path, 
     }
     (day_dir / "nesine_global.json").write_text(json.dumps(payload), encoding="utf-8")
 
-    live = {m["code"]: {f"k{m['code']}": m["selections"][0]["odds"]} for m in payload["matches"]}
+    live = kk.NK.BulletinOdds()
+    for m in payload["matches"]:
+        code = m["code"]
+        s = m["selections"][0]
+        live[code] = {s["key"]: s["odds"]}
+        live.quotes[code, s["key"]] = kk.NK.BulletinQuote(s["odds"], now, dt.datetime.fromisoformat(future_ko))
     monkeypatch.setattr(kk.NK, "read_bulletin_odds", lambda: (live, {}))
     plan, _, _ = kk.run("2026-11-26", bankroll_tl=1000.0, legs_per_ticket=3, min_ev=-0.10)
     assert len(plan.tickets) == 1

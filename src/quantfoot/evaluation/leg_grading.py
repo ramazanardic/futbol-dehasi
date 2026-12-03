@@ -13,6 +13,9 @@ import datetime as dt
 import re
 from typing import Any
 
+from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
+from quantfoot.evaluation.settlement import BetResult, _pair, _stake_market, settle_result
+
 TSI = dt.timezone(dt.timedelta(hours=3))
 
 
@@ -46,7 +49,82 @@ def market_family(leg: dict) -> str:
 
 
 def _line(s):
-    m = re.search(r'(\d+)[.,](5)', s); return float(f"{m.group(1)}.5") if m else None
+    lines = {float(value.replace(',', '.')) for value in re.findall(r'(?<![\d.,])\d+[.,]5(?!\d)', s)}
+    return next(iter(lines)) if len(lines) == 1 else None
+
+
+def _total_text(sel, nm, mk):
+    sides = set(re.findall(r'\b(?:Alt|Üst)\b', sel)) or set(re.findall(r'\b(?:Alt|Üst)\b', nm))
+    if len(sides) != 1:
+        return ''
+    line = _line(sel) if re.search(r'\d+[.,]\d+', sel) else _line(f'{nm} {mk}')
+    return f'{line} {next(iter(sides))}' if line is not None else ''
+
+def _extra_time_market(text: str) -> bool:
+    name = text.upper().replace("İ", "I").replace("̇", "")
+    return bool(re.search(r"\bUZT\b|UZATMA|EXTRA TIME", name))
+
+
+def _half_scopes(text: str) -> set[int]:
+    name = text.upper().replace("İ", "I").replace("̇", "")
+    scopes = set()
+    if re.search(r"\b(?:IY|1Y)\b|1\.\s*YARI|ILK YARI", name):
+        scopes.add(1)
+    if re.search(r"\b(?:2Y)\b|2\.\s*YARI|IKINCI YARI", name):
+        scopes.add(2)
+    return scopes
+
+
+def _stake_labels(leg: dict) -> dict[tuple[str, int, int], str]:
+    labels = {}
+    for value in (leg.get("name"), leg.get("sel")):
+        label = str(value or "").strip()
+        parsed = _stake_market(label)
+        if parsed:
+            labels.setdefault(parsed, label)
+    return labels
+
+
+def stake_sensitive_leg(leg: dict) -> bool:
+    return bool(_stake_labels(leg))
+
+
+def regulation_score(result: dict) -> tuple[int, int] | None:
+    """Prefer the explicit 90-minute score; legacy FT is unsafe after extra time/penalties."""
+    extra = str(result.get("status") or "").upper() in {"UZT", "AET", "PEN", "AP"}
+    return _pair(result.get("ft90", None if extra else result.get("ft")))
+
+
+def grade_outcome(leg: dict, result: dict) -> BetResult | None:
+    """Financial result of a final leg; live decisions remain provisional and separate."""
+    labels = _stake_labels(leg)
+    if not labels:
+        verdict = grade(leg, result)
+        return BetResult.WIN if verdict is True else BetResult.LOSS if verdict is False else None
+    scope = " ".join(str(leg.get(k) or "") for k in ("market", "name", "sel"))
+    if len(labels) != 1 or _extra_time_market(scope) or _half_scopes(scope) or result.get("state") != "bitti":
+        return None
+    return settle_result(next(iter(labels.values())), {**result, "completed": True, "ft90": regulation_score(result)})
+
+
+def recorded_leg_result(leg: dict) -> BetResult | None:
+    """Read saved final grades only; do not use historical boolean rows for Asian/DNB."""
+    if leg.get("state") != "bitti" or leg.get("result_conflict") or _pair(leg.get("ft")) is None:
+        return None
+    raw = leg.get("settlement")
+    if raw is not None:
+        try:
+            outcome = BetResult(raw)
+        except (TypeError, ValueError):
+            return None
+        if outcome.binary is None and not stake_sensitive_leg(leg):
+            return None
+        return outcome
+    if stake_sensitive_leg(leg):
+        return None
+    won = leg.get("won")
+    return BetResult.WIN if won is True else BetResult.LOSS if won is False else None
+
 
 def grade(p: dict, r: dict) -> bool | None:
     """True/False/None (None = belirlenemez/bekliyor). Kapanmış yarı marketleri canlıda karara bağlanabilir."""
@@ -57,18 +135,28 @@ def grade(p: dict, r: dict) -> bool | None:
         inner = grade({**p, 'name': nm[6:-1].strip()}, r)
         return None if inner is None else (not inner)
     name = f"{mk} | {sel} | {nm}"
-    ht, ft = r.get('ht'), r.get('ft')
-    if r['state'] != 'bitti' or ft is None:
+    if r.get("state") != "bitti" or r.get("result_conflict") or _extra_time_market(name):
         return None
-    if 'Korner' in nm or 'Kart' in nm or 'Korner' in mk or 'Kart' in mk:
-        if ht is None:
+    status = str(r.get("status") or "").upper()
+    if status in {"ABD", "CANC", "PST", "SUSP", "AWD", "WO", "VOID", "İPT", "TATİL", "LIVE"}:
+        return None
+    extra = status in {"AET", "UZT", "PEN", "AP"}
+    from quantfoot.evaluation.settlement import _pair, needs_halftime_score, settle_selection
+    ft = _pair(r.get("ft90", None if extra else r.get("ft")))
+    ht = _pair(r.get("ht"))
+    if ft is None or (r.get("ht") is not None and ht is None) or (ht and any(h > f for h, f in zip(ht, ft))):
+        return None
+    canonical = nm or sel
+    raw_scopes, short_scopes = _half_scopes(mk), _half_scopes(canonical)
+    if raw_scopes and short_scopes and raw_scopes.isdisjoint(short_scopes):
+        return None
+    if canonical and (not raw_scopes or raw_scopes <= short_scopes):
+        verdict = settle_selection(canonical, ht, ft, stats=r)
+        if verdict is not None:
+            return verdict
+        if "Korner" in name or "Kart" in name or canonical.startswith("İlk Gol"):
             return None
-        from quantfoot.evaluation.settlement import settle_selection
-        try:
-            return settle_selection(nm or sel, tuple(ht), tuple(ft), stats=r)
-        except (ValueError, KeyError):
-            return None
-    if ht is None and re.search(r'İY|1\. Yarı|2Y|2\. Yarı|İlk Yarı|İkinci Yarı|Evet/Evet|Dep İY|Ev İY', name):
+    if ht is None and needs_halftime_score(name):
         return None
     h, a = ft; h1, a1 = ht if ht else (None, None)
     h2, a2 = (h - h1, a - a1) if ht else (None, None)
@@ -100,7 +188,7 @@ def grade(p: dict, r: dict) -> bool | None:
         return None
 
     if nm == 'KGKG':
-        return h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
+        return None if ht is None else h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
     # Yarı özel pazarlar (28 Kas post-mortem: önceden None dönüyordu, notlanmıyordu)
     m_half = re.fullmatch(r'(Ev|Dep) (Her İki Yarıyı Kazanır|En Az Bir Yarıyı Kazanır|Herhangi Bir Yarıyı Kazanır|İki Yarıda Gol)', nm)
     if m_half and ht is None:
@@ -134,14 +222,19 @@ def grade(p: dict, r: dict) -> bool | None:
                 v = btts(h1, a1, part)
             elif part.startswith('2Y KG'):
                 v = btts(h2, a2, part)
+            elif re.search(r'\b(?:Alt|Üst)\b', part):
+                tokens = part.split()
+                phase = next((t for t in ('İY', '2Y') if t in tokens), None)
+                hh, aa = {'İY': (h1, a1), '2Y': (h2, a2), None: (h, a)}[phase]
+                if hh is None or aa is None:
+                    return None
+                v = ou(hh if 'Ev' in tokens else aa if 'Dep' in tokens else hh + aa, part)
             elif part.startswith('İY '):
                 v = ms(part.split()[1], h1, a1)
             elif part.startswith('2Y '):
                 v = ms(part.split()[1], h2, a2)
             elif part.startswith('KG'):
                 v = btts(h, a, part)
-            elif 'Alt' in part or 'Üst' in part:
-                v = ou(h + a, part)
             else:
                 return None
             if v is None:
@@ -164,7 +257,7 @@ def grade(p: dict, r: dict) -> bool | None:
         return btts(h2, a2, f"{sel} {nm}")
 
     # Half-scoped Odd/Even (Tek/Çift) BEFORE FT parity or 2Y result
-    if any(tok in (sel, nm) or tok in f" {sel} {nm} " for tok in ('Tek', 'Çift')):
+    if re.search(r'\b(?:Tek|Çift)\b', f'{sel} {nm}'):
         is_odd = 'Tek' in (sel + ' ' + nm) and 'Çift' not in sel
         if 'Çift' in sel or (not sel and 'Çift' in nm) or nm.endswith('Çift'):
             is_odd = False
@@ -176,19 +269,19 @@ def grade(p: dict, r: dict) -> bool | None:
 
     # Half-scoped team goals BEFORE general half totals or FT team goals
     if 'Deplasman 1. Yarı' in mk or nm.startswith('Dep İY'):
-        return ou(a1, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(a1, _total_text(sel, nm, mk))
     if 'Ev Sahibi 1. Yarı' in mk or nm.startswith('Ev İY'):
-        return ou(h1, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h1, _total_text(sel, nm, mk))
     if 'Deplasman 2. Yarı' in mk or nm.startswith('Dep 2Y'):
-        return ou(a2, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(a2, _total_text(sel, nm, mk))
     if 'Ev Sahibi 2. Yarı' in mk or nm.startswith('Ev 2Y'):
-        return ou(h2, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h2, _total_text(sel, nm, mk))
 
     # Half-scoped total goals BEFORE 1Y/2Y match result
     if (mk.startswith('1. Yarı') or nm.startswith('İY ')) and ('Alt' in sel or 'Üst' in sel or 'Alt' in nm or 'Üst' in nm):
-        return ou(h1 + a1, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h1 + a1, _total_text(sel, nm, mk))
     if (mk.startswith('2. Yarı') or nm.startswith('2Y ')) and ('Alt' in sel or 'Üst' in sel or 'Alt' in nm or 'Üst' in nm):
-        return ou(h2 + a2, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h2 + a2, _total_text(sel, nm, mk))
 
     if mk == 'Maç Sonucu' or mk == 'Canlı Maç Sonucu' or re.fullmatch(r'MS [102X]', nm):
         tok = sel if sel in ('1', '0', '2', 'X') else nm.split()[-1]
@@ -210,18 +303,18 @@ def grade(p: dict, r: dict) -> bool | None:
         return ms(tok, h2, a2)
     if mk.startswith('Deplasman') or 'Ev Sahibi' in mk or mk.startswith('Canlı Ev') or nm.startswith(('Dep ', 'Ev ')):
         g = a if (mk.startswith('Deplasman') or nm.startswith('Dep')) else h
-        return ou(g, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(g, _total_text(sel, nm, mk))
     if 'Karşılıklı' in mk or nm.startswith('KG'):
         return btts(h, a, f"{sel} {nm}")
     if 'Alt' in sel or 'Üst' in sel or 'Alt' in nm or 'Üst' in nm:
-        return ou(h + a, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h + a, _total_text(sel, nm, mk))
     return None
 
 
 def early_decide(p: dict, r: dict) -> bool | None:
     """Canlı maçta zaten kesinleşmiş bacaklar (ör. Üst geçti, ya da İY bitmiş).
     Yalnız matematiksel olarak kesin sonuç döner; aksi halde None."""
-    if r['state'] != 'canlı':
+    if r.get('state') != 'canlı' or r.get("result_conflict") or stake_sensitive_leg(p) or _extra_time_market(f"{p.get('market') or ''} {p.get('name') or ''} {p.get('sel') or ''}"):
         return None
     nm = (p.get('name') or '').strip()
     if nm.startswith('DEĞİL(') and nm.endswith(')'):
@@ -234,6 +327,14 @@ def early_decide(p: dict, r: dict) -> bool | None:
     sel = str(p.get('sel') or '').strip()
     mk = (p.get('market') or '').strip()
     ht = r.get('ht')
+    if '&' in f'{mk} {sel} {nm}' or ' ve ' in sel:
+        return None
+    if nm == 'KGKG':
+        if ht is None:
+            return None
+        if 0 in ht:
+            return False
+        return True if h > ht[0] and a > ht[1] else None
     # 1. yarı skoru: devre bittiyse HT, aksi halde (hâlâ ilk yarıdaysak) anlık skor
     h1 = a1 = None
     if ht:
@@ -261,7 +362,7 @@ def early_decide(p: dict, r: dict) -> bool | None:
 
     if not is_half_market:
         if mk in ('1,5 Gol Alt/Üst', '2,5 Gol Alt/Üst', '3,5 Gol Alt/Üst', '4,5 Gol Alt/Üst') or re.fullmatch(r'\d\.5 (Alt|Üst)', nm):
-            s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+            s = _total_text(sel, nm, mk)
             g = ou_decided(h + a, s)
             if g is not None:
                 return g
@@ -272,12 +373,12 @@ def early_decide(p: dict, r: dict) -> bool | None:
 
         # Team full-time totals: always parse exact line (never assume 0.5 for Ev Sahibi 1,5 Üst!)
         if mk.startswith('Deplasman') or nm.startswith('Dep '):
-            s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+            s = _total_text(sel, nm, mk)
             g = ou_decided(a, s)
             if g is not None:
                 return g
         if mk.startswith('Ev Sahibi') or mk.startswith('Canlı Ev') or nm.startswith('Ev '):
-            s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+            s = _total_text(sel, nm, mk)
             g = ou_decided(h, s)
             if g is not None:
                 return g
@@ -286,9 +387,6 @@ def early_decide(p: dict, r: dict) -> bool | None:
             return True
         if ('Karşılıklı' in mk or nm.startswith('KG')) and ('Yok' in (sel + nm) or 'Hayır' in sel) and h > 0 and a > 0:
             return False
-
-    if nm == 'KGKG' and ht and (ht[0] == 0 or ht[1] == 0):
-        return False
 
     if ht and (mk.startswith('1. Yarı Sonucu') or re.fullmatch(r'İY [102X]', nm)):
         x = sel if sel in ('1', '0', '2', 'X') else nm.split()[-1]
@@ -305,7 +403,7 @@ def early_decide(p: dict, r: dict) -> bool | None:
             return False
 
     if h1 is not None:
-        iy_s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+        iy_s = _total_text(sel, nm, mk)
         if mk.startswith('1. Yarı 0,5') or nm.startswith('İY 0.5'):
             g = ou_decided(h1 + a1, iy_s)
             if g is not None:
@@ -338,14 +436,28 @@ def early_decide(p: dict, r: dict) -> bool | None:
             if ht:
                 both = h1 > 0 and a1 > 0
                 return both if ('Var' in (sel + nm) or 'Evet' in sel) else (not both)
-    if ht is not None:
-        from quantfoot.evaluation.settlement import settle_selection
-        try:
-            v = settle_selection(nm or sel, tuple(ht), tuple(ft), stats=r)
-        except (ValueError, KeyError):
-            v = None
-        if v is not None:
-            return v
+    return None
+
+
+def _fotmob_final_phase(status: dict) -> str | None:
+    if any(status.get(k) is True for k in ("cancelled", "awarded", "abandoned", "postponed")):
+        return "VOID"
+    reason = status.get("reason")
+    reason = reason if isinstance(reason, dict) else {}
+    tag = str(reason.get("short") or "").strip().upper()
+    details = " ".join(str(reason.get(k) or "").upper() for k in ("shortKey", "longKey", "long"))
+    if tag in {"ABD", "CANC", "PST", "AWD", "WO"} or re.search(r"CANCEL|ABANDON|POSTPON|AWARD", details):
+        return "VOID"
+    penalty_loser = status.get("whoLostOnPenalties")
+    if (tag in {"PEN", "AP", "FT_PEN"} or "PENALT" in details
+            or (not isinstance(penalty_loser, bool) and penalty_loser not in (None, ""))):
+        return "PEN"
+    halves = status.get("halfs") or {}
+    if (tag in {"AET", "ET", "FT_ET"} or re.search(r"EXTRA[ _-]?TIME", details)
+            or (isinstance(halves, dict) and (halves.get("firstExtraHalfStarted") or halves.get("secondExtraHalfStarted")))):
+        return "AET"
+    if tag in {"FT", "MS"}:
+        return "FT"
     return None
 
 
@@ -355,23 +467,25 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
     from quantfoot.data.fotmob import find_match, parse_details
     cache = {} if cache is None else cache
     code = leg.get("code")
-    if code in cache:
-        return cache[code]
-    ko = None
-    if leg.get("ko"):
-        try:
-            ko = dt.datetime.strptime(str(leg["ko"])[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TSI)
-        except ValueError:
-            ko = None
-    cand = fm_list
-    if ko:
-        cand = [m for m in fm_list if m.get("utc") and abs((dt.datetime.fromisoformat(m["utc"].replace("Z", "+00:00")) - ko).total_seconds()) <= window_h * 3600]
-    ov = (overrides or {}).get(code) or (overrides or {}).get(str(code))
-    mm = next((m for m in fm_list if m["id"] == ov), None) if ov else None
+    ko = recorded_kickoff(leg)
     home, away = leg.get("home"), leg.get("away")
     if (not home or not away) and leg.get("match") and " - " in leg["match"]:
         home, away = leg["match"].split(" - ", 1)
-    mm = mm or find_match(cand, home or "", away or "", 0.6)
+    key = (code, ko, home, away)
+    if key in cache:
+        return cache[key]
+    r_unmatched = {"fotmob_id": None, "state": "eşleşmedi"}
+    if ko is None:
+        return r_unmatched  # explicit time is needed for course of a specific match
+    cand = [m for m in fm_list if (when := fixture_time(m.get("utc"))) is not None
+            and abs((when - ko).total_seconds()) <= window_h * 3600]
+    ov = (overrides or {}).get(code) or (overrides or {}).get(str(code))
+    if ov:
+        matches = [m for m in cand if str(m["id"]) == str(ov)]
+        distinct = {(m.get("utc"), m.get("home"), m.get("away")) for m in matches}
+        mm = matches[0] if len(distinct) == 1 else None
+    else:
+        mm = find_match(cand, home or "", away or "", 0.72, kickoff=ko)
     r: dict = dict(fotmob_id=None, state="eşleşmedi")
     if mm:
         r.update(fotmob_id=mm["id"], fm_match=f"{mm['home']} - {mm['away']}",
@@ -384,33 +498,50 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
                 d = fotmob.details(mm["id"], ttl_s=0) or d
                 st = (d.get("header") or {}).get("status") or {}
             ev = ((d.get("content") or {}).get("matchFacts") or {}).get("events", {}).get("events") or []
-            ht = [e for e in ev if e.get("type") == "Half" and e.get("halfStrShort") == "HT"]
-            ft = [e for e in ev if e.get("type") == "Half" and e.get("halfStrShort") == "FT"]
+            from quantfoot.evaluation.settlement import _pair
+            phase = _fotmob_final_phase(st)
+            r["status"] = phase
+            reason = st.get("reason")
+            r["reason"] = reason.get("short") if isinstance(reason, dict) else None
+            if phase == "VOID":
+                r["state"] = "iptal"
+                cache[key] = r
+                return r
+
+            def marker(tags):
+                scores = {
+                    score for e in ev if isinstance(e, dict) and e.get("type") == "Half"
+                    and e.get("halfStrShort") in tags and (score := _pair([e.get("homeScore"), e.get("awayScore")]))
+                }
+                return (next(iter(scores)) if len(scores) == 1 else None), len(scores) > 1
+
+            ht, ht_conflict = marker({"HT"})
+            ft90, ft_conflict = marker({"90", "90M", "FT90"} if phase in {"AET", "PEN"} else {"FT", "90", "90M", "FT90"})
             pd = parse_details(d)
-            r["ht"] = [ht[0]["homeScore"], ht[0]["awayScore"]] if ht else None
-            if ft:
-                r["ft"] = [ft[0]["homeScore"], ft[0]["awayScore"]]
-            elif st.get("finished") and pd.get("score"):
-                r["ft"] = pd.get("score")
-            elif mm["finished"]:
-                r["ft"] = [mm["hg"], mm["ag"]]
-            else:
-                r["ft"] = None
-            r["reason"] = (st.get("reason") or {}).get("short")
+            r["ht"] = list(ht) if ht else None
+            explicitly_live = st.get("ongoing") is True and st.get("finished") is not True
+            fallback = _pair(pd.get("score") if st.get("finished") and pd.get("score") else [mm["hg"], mm["ag"]])
+            if explicitly_live or ht_conflict or ft_conflict:
+                ft90 = None
+            elif ft90 is None and phase == "FT":
+                ft90 = fallback
+            if ht_conflict or ft_conflict:
+                r["result_conflict"] = True
+            r["ft"] = r["ft90"] = list(ft90) if ft90 else None
             hs, aws = (pd.get("stats") or {}).get("home") or {}, (pd.get("stats") or {}).get("away") or {}
             if hs.get("corners") is not None and aws.get("corners") is not None:
                 r["corners"] = [int(hs["corners"]), int(aws["corners"])]
             if hs.get("yellows") is not None and aws.get("yellows") is not None:
                 r["yellows"] = [int(hs["yellows"]), int(aws["yellows"])]
-            if pd.get("red") and len(pd["red"]) >= 2:
-                r["reds"] = [int(pd["red"][0] or 0), int(pd["red"][1] or 0)]
+            if (rc := _pair([st.get("numberOfHomeRedCards"), st.get("numberOfAwayRedCards")])) is not None:
+                r["reds"] = list(rc)
             if r.get("corners") is not None or r.get("yellows") is not None or r.get("reds") is not None:
                 r["stats_source"] = "fotmob"
-            if st.get("finished") or mm["finished"]:
+            if not explicitly_live and (st.get("finished") or mm["finished"]):
                 r["state"], r["score"], r["minute"] = "bitti", r.get("ft") or r["score"], None
             elif st.get("ongoing") or mm["ongoing"]:
                 r["state"], r["score"] = "canlı", pd.get("score") or r["score"]
-    cache[code] = r
+    cache[key] = r
     return r
 
 

@@ -33,6 +33,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_time import EASTERN, UTC, fixture_time, provider_dates, recorded_kickoff  # noqa: E402
+from quantfoot.data.match_dossier import select_named_fixture  # noqa: E402
 from quantfoot.evaluation.settlement import settle_selection  # noqa: E402
 from quantfoot.markets.market_diagnosis import diagnose_selection  # noqa: E402
 from quantfoot.paths import LazyAiArea  # noqa: E402
@@ -269,35 +271,45 @@ def european_fixture(team_id: str, kickoff: dt.datetime, days: int = 6) -> str |
 
 # Nesine league name prefix -> ESPN slug, for matches the analysis could not link to ESPN (e.g. renamed clubs:
 # Hyderabad FC is "Sporting Club Delhi" on ESPN). Only slugs that ESPN actually serves with fixtures.
-LEAGUE_SLUGS = {"Hindistan Süper Ligi": "ind.1", "İngiltere Ulusal Lig": "eng.5", "Hollanda 1. Lig": "ned.2",
+LEAGUE_SLUGS = {"İngiltere Premier Lig": "eng.1", "Hindistan Süper Ligi": "ind.1", "İngiltere Ulusal Lig": "eng.5", "Hollanda 1. Lig": "ned.2",
                 "Norveç Eliteserien": "nor.1", "İsviçre Challenge Ligi": "sui.2", "Romanya 1. Lig": "rou.1",
                 "Kuzey İrlanda Premiership": "nir.1", "Türkiye 1. Lig": "tur.2", "Galler Premier Lig": "wal.1",
                 "Almanya Bundesliga 2": "ger.2", "Uruguay Prmr Ligi": "uru.1", "Portekiz Kupası": "por.taca.portugal",
                 "Fransa Kadınlar 1. Lig": "fra.w.1"}
 
 
-def _tokens(name: str) -> set[str]:
-    return {t for t in name.lower().replace(".", " ").replace("-", " ").split() if len(t) > 3}
-
-
 def find_espn_event(m: dict) -> tuple[str, str] | None:
-    """(slug, event id) by league slug, kick-off time (±20 min) and a shared word in the home team's name."""
-    slug = next((v for k, v in LEAGUE_SLUGS.items() if m["league"].startswith(k)), None)
-    if not slug:
+    """Require both ordered team identities and a unique kickoff-near event."""
+    slug = next((v for k, v in LEAGUE_SLUGS.items() if str(m.get("league") or "").startswith(k)), None)
+    kick = recorded_kickoff(m)
+    if not slug or kick is None or not (m.get("home") and m.get("away")):
         return None
-    kick = dt.datetime.fromisoformat(m["kickoff_iso"])
-    sb = espn(f"{slug}/scoreboard", 1.0, dates=kick.astimezone(dt.timezone.utc).strftime("%Y%m%d")) or {}
-    for e in sb.get("events") or []:
-        t = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
-        home = next((c["team"]["displayName"] for c in e["competitions"][0]["competitors"] if c["homeAway"] == "home"), "")
-        if abs((t - kick).total_seconds()) <= 1200 and _tokens(home) & _tokens(m["home"]):
-            return slug, e["id"]
-    return None
+
+    def team(name):
+        # Official ISL confirmed Hyderabad FC's move and rebranding; not a generic fuzzy fallback.
+        if slug == "ind.1" and kick.date() >= dt.date(2026, 2, 14) and str(name).casefold().strip() in {
+            "hyderabad", "hyderabad fc", "sporting club delhi", "sc delhi",
+        }:
+            return "Sporting Club Delhi"
+        return name
+
+    pool = []
+    for day in provider_dates([kick], (UTC, EASTERN), tolerance_min=20):
+        sb = espn(f"{slug}/scoreboard", 1.0, dates=day.strftime("%Y%m%d")) or {}
+        for e in sb.get("events") or []:
+            comps = e.get("competitions") or [{}]
+            when = fixture_time(e.get("date"))
+            if not when or abs((when - kick).total_seconds()) > 1200:
+                continue
+            sides = {c.get("homeAway"): (c.get("team") or {}).get("displayName") for c in comps[0].get("competitors") or []}
+            pool.append({"id": e.get("id"), "utc": when, "home": team(sides.get("home")), "away": team(sides.get("away"))})
+    hit = select_named_fixture(pool, team(m["home"]), team(m["away"]), kickoff=kick)
+    return (slug, str(hit["id"])) if hit else None
 
 
 def research_match(m: dict, legs: list[dict]) -> dict:
     r = m.get("research") or {}
-    out = {"code": m["code"], "match": f"{m['home']} - {m['away']}", "kickoff": m["kickoff"], "league": m["league"],
+    out = {"code": m["code"], "match": f"{m['home']} - {m['away']}", "kickoff": m["kickoff"], "kickoff_iso": m.get("kickoff_iso"), "league": m["league"],
            "reference": m.get("reference"), "mu": [m.get("mu_home"), m.get("mu_away")], "flags": r.get("flags") or [],
            "weather": r.get("weather"), "motivation": r.get("motivation"), "teams": {}, "legs": [], "h2h": [], "europe": {},
            "espn": bool(r.get("espn_event") and r.get("league_slug"))}
@@ -308,14 +320,14 @@ def research_match(m: dict, legs: list[dict]) -> dict:
                               "absent": [x["name"] for x in t.get("likely_absent") or []][:4],
                               "gk1_out": bool(tm.get("gk1_out")), "top_scorer_out": bool(tm.get("top_scorer_out"))}
     games = {"home": [], "away": []}
-    link = (r["league_slug"], r["espn_event"]) if out["espn"] else find_espn_event(m)
+    kickoff = recorded_kickoff(m)
+    link = ((r["league_slug"], r["espn_event"]) if out["espn"] else find_espn_event(m)) if kickoff else None
     out["espn"] = bool(link)
     if link:
         slug, ev = link
         s = espn(f"{slug}/summary", SCHEDULE_TTL_H, event=ev) or {}
         comps = ((s.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []
         ids = {c["homeAway"]: c["team"]["id"] for c in comps}
-        kickoff = dt.datetime.fromisoformat(m["kickoff_iso"])
         for side in ("home", "away"):
             if side in ids:
                 games[side] = team_games(slug, ids[side], kickoff, summary=s)

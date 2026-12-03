@@ -30,8 +30,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from ai_tahmin import clv_summary
-from quantfoot.data.nesine import fetch_results  # noqa: E402
-from quantfoot.evaluation.forecast_timing import forecast_timing  # noqa: E402
+from quantfoot.data.nesine import confirmed_result_scores, fetch_results  # noqa: E402
+from quantfoot.evaluation.forecast_evidence import latest_match_forecasts, score_fields  # noqa: E402
+from quantfoot.evaluation.forecast_timing import aware_timestamp, forecast_timing  # noqa: E402
 from quantfoot.evaluation.settlement import enrich_results_stats, is_known_selection, settle_selection  # noqa: E402
 
 TAHMIN = ROOT / "tahminler"
@@ -123,27 +124,35 @@ def row_name(row: dict, market_key: str, sel_key: str, lookup: dict[tuple[str, s
 
 
 def _settle(name: str | None, res: dict) -> bool | None:
-    if not name or not res.get("completed"):
+    scores = confirmed_result_scores(res)
+    if not name or scores is None:
         return None
     try:
-        return settle_selection(name, tuple(res["ht"]), tuple(res["ft90"]), stats=res)
+        return settle_selection(name, *scores, stats=res)
     except (ValueError, KeyError):
         return None
 
 
 def _result_index(date: str, files: dict) -> list[dict]:
-    """(kod, ev, dep, tarih, espn_id?) — korner/kart istatistiği doldurmak için."""
+    """Use each fixture's local calendar date, not the output's overnight betting day."""
     out: dict[str, dict] = {}
-    for rows, _legs in files.values():
-        for row in rows:
+    conflicts = set()
+    for rows, legs in files.values():
+        for row in (*rows, *legs):
             code = str(row.get("nesine_kodu") or "").strip()
             mac = (row.get("mac") or "").strip()
-            if not code.isdigit() or " - " not in mac or code in out:
+            if not code.isdigit() or " - " not in mac:
                 continue
             home, away = mac.split(" - ", 1)
-            out[code] = {"code": int(code), "home": home.strip(), "away": away.strip(),
-                         "date": date}
-    return list(out.values())
+            kickoff = aware_timestamp(row.get("kickoff_iso"))
+            try:
+                local_date = kickoff.astimezone(TSI).date() if kickoff else dt.date.fromisoformat(row.get("tarih") or date)
+            except (ValueError, TypeError):
+                continue
+            rec = {"code": int(code), "home": home.strip(), "away": away.strip(), "date": local_date.isoformat()}
+            if out.setdefault(code, rec) != rec:
+                conflicts.add(code)
+    return [v for k, v in out.items() if k not in conflicts]
 
 
 VERDICT_CLASSES = (("✓", "geçmiş destekliyor"), ("~", "geçmiş zayıf destekliyor"), ("⚠", "geçmiş desteklemiyor"),
@@ -219,13 +228,41 @@ def simulation_verdicts(ai_dir: Path, results: dict[int, dict]) -> dict[str, dic
     return out
 
 
+def _one_x_two(row: dict, ft: tuple[int, int]) -> tuple[float, float] | None:
+    ps = tuple(_f(row.get(k)) for k in ("olasilik_1", "olasilik_X", "olasilik_2"))
+    if any(p is None or not math.isfinite(p) or not 0 <= p <= 1 for p in ps):
+        return None
+    mass = math.fsum(ps)
+    if abs(mass - 1) > .02 + 1e-12:
+        return None
+    i = 0 if ft[0] > ft[1] else 2 if ft[0] < ft[1] else 1
+    probs = tuple(p / mass for p in ps)
+    return sum((p - (j == i)) ** 2 for j, p in enumerate(probs)), -math.log(max(1e-6, probs[i]))
+
+
+def _verified_metrics(proof: dict, results: dict) -> dict:
+    outcomes, errors = [], []
+    for code, row in proof.items():
+        result = results.get(int(code))
+        scores = confirmed_result_scores(result)
+        if scores is None:
+            continue
+        if (scored := _one_x_two(row, scores[1])) is not None:
+            errors.append(scored)
+        if (won := _settle(row.get("secim_adi"), result)) is not None:
+            outcomes.append(won)
+    return {"main_picks": len(outcomes), "hits": sum(outcomes), "flat_return": None,
+            "n_1x2": len(errors), "brier_1x2": sum(p[0] for p in errors) / len(errors) if errors else None,
+            "logloss_1x2": sum(p[1] for p in errors) / len(errors) if errors else None}
+
+
 def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
     ais = sorted(p.name for p in TAHMIN.iterdir() if (p / date).is_dir()) if TAHMIN.exists() else []
     files = {ai: (_read(TAHMIN / ai / date / "mac_tahminleri.csv"), _read(TAHMIN / ai / date / "kuponlar.csv")) for ai in ais}
     if results is None:
         d0 = dt.date.fromisoformat(date)
         results = fetch_results([d0.isoformat(), (d0 + dt.timedelta(days=1)).isoformat()], strict=True)
-        if not any(result["completed"] for result in results.values()):
+        if not any(confirmed_result_scores(result) for result in results.values()):
             raise RuntimeError("Nesine sonuçlarında doğrulanmış bitmiş maç yok")
         enrich_results_stats(results, _result_index(date, files))
     matches: dict[str, dict] = {}
@@ -234,7 +271,7 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
         lookup = _lookup_for(TAHMIN / ai / date)
         labels = label_names(TAHMIN / ai / date)
         picks, brier, logloss, misses = [], [], [], []
-        prematch_picks, prematch_brier, prematch_ll = [], [], []
+        proof = latest_match_forecasts(TAHMIN / ai / date)
         expected_columns = {"nesine_kodu", "ana_secim", "olasilik_1", "olasilik_X", "olasilik_2"}
         columns = set(rows[0]) if rows else set()
         quality = {
@@ -243,7 +280,7 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                       ("incompatible" if rows else "no_prediction_rows"),
             "missing_nesine_code": sum(not str(x.get("nesine_kodu") or "").isdigit() for x in rows),
             "missing_main_pick": sum(not (x.get("ana_secim") or x.get("secim_adi")) for x in rows),
-            "unmatched_or_open": 0, "ungradeable_selection": 0,
+            "unmatched_or_open": 0, "invalid_result": 0, "ungradeable_selection": 0,
             "invalid_1x2_distribution": 0,
             "post_kickoff_predictions": 0,
             "post_kickoff_coupon_legs": 0,
@@ -263,25 +300,21 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                 by_code[code] = r
         for code, r in by_code.items():
             res = results.get(int(code)) if code.isdigit() else None
-            if not res or not res.get("completed"):
-                quality["unmatched_or_open"] += 1
-                continue  # open / unknown match: never revealed
-            ht, ft = res["ht"], res["ft90"]
-            prematch = forecast_timing(r, date) == "prematch"
+            scores = confirmed_result_scores(res)
+            if scores is None:
+                malformed = res is not None and (not isinstance(res, dict) or res.get("completed") or res.get("result_conflict"))
+                issue = "invalid_result" if malformed else "unmatched_or_open"
+                quality[issue] += 1
+                continue  # open / unknown / conflicted match: never revealed
+            ht, ft = scores
             mrec = matches.setdefault(code, {"match": r.get("mac"), "league": r.get("lig"), "kickoff": r.get("saat"),
-                                             "ht": ht, "ft": ft, "picks": {}})
-            p1, px, p2 = (_f(r.get(k)) for k in ("olasilik_1", "olasilik_X", "olasilik_2"))
-            if None not in (p1, px, p2):
-                # Do not score impossible/non-normalized distributions as if they were valid forecasts.
-                if all(math.isfinite(p) and 0 <= p <= 1 for p in (p1, px, p2)) and abs(p1 + px + p2 - 1) <= 0.02:
-                    outcome = (1, 0, 0) if ft[0] > ft[1] else ((0, 1, 0) if ft[0] == ft[1] else (0, 0, 1))
-                    brier.append(sum((p - o) ** 2 for p, o in zip((p1, px, p2), outcome)))
-                    logloss.append(-math.log(max(1e-6, (p1, px, p2)[outcome.index(1)])))
-                    if prematch:
-                        prematch_brier.append(brier[-1])
-                        prematch_ll.append(logloss[-1])
-                else:
-                    quality["invalid_1x2_distribution"] += 1
+                                             "ht": list(ht), "ft": list(ft), "picks": {}})
+            measured = _one_x_two(r, ft)
+            if measured is not None:
+                brier.append(measured[0])
+                logloss.append(measured[1])
+            elif all(_f(r.get(k)) is not None for k in ("olasilik_1", "olasilik_X", "olasilik_2")):
+                quality["invalid_1x2_distribution"] += 1
             name = row_name(r, "ana_secim_pazar", "ana_secim", lookup.get(code), labels)
             won = _settle(name, res)
             if won is None:
@@ -292,8 +325,6 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
             p = p if p is not None and math.isfinite(p) and 0 <= p <= 1 else None
             odds = odds if odds is not None and math.isfinite(odds) and odds > 1 else None
             picks.append((won, p, odds))
-            if prematch:
-                prematch_picks.append(picks[-1])
             mrec["picks"][ai] = {"pick": f"{r.get('ana_secim_pazar')}: {r.get('ana_secim')}", "p": p, "odds": odds, "won": won}
             if not won and p is not None:
                 misses.append((p, r.get("mac"), f"{r.get('ana_secim_pazar')}: {r.get('ana_secim')}", f"{ht[0]}-{ht[1]} / {ft[0]}-{ft[1]}"))
@@ -311,6 +342,8 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                  "odds": _f(leg.get("kupon_toplam_oran")), "p": _f(leg.get("kupon_tutma_olasiligi")),
                  "type": leg.get("kupon_turu") or "karma"})
         settled = {k: v for k, v in coupons.items() if all(x["won"] is not None for x in v)}
+        quality["csv_differs_from_proof"] = sum(
+            code not in by_code or score_fields(by_code[code]) != frozen for code, frozen in proof.items())
         n = len(picks)
         report["ais"][ai] = {
             "main_picks": n, "hits": sum(1 for w, *_ in picks if w),
@@ -320,14 +353,7 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
             "flat_return": sum(((o - 1) if w else -1) for w, _, o in picks if o) if n else 0.0,
             "brier_1x2": sum(brier) / len(brier) if brier else None, "logloss_1x2": sum(logloss) / len(logloss) if logloss else None,
             "n_1x2": len(brier),
-            "reported_prematch": {
-                "main_picks": len(prematch_picks),
-                "hits": sum(w for w, _, _ in prematch_picks),
-                "flat_return": sum((o - 1 if w else -1) for w, _, o in prematch_picks if o is not None),
-                "n_1x2": len(prematch_brier),
-                "brier_1x2": sum(prematch_brier) / len(prematch_brier) if prematch_brier else None,
-                "logloss_1x2": sum(prematch_ll) / len(prematch_ll) if prematch_ll else None,
-            },
+            "reported_prematch": _verified_metrics(proof, results),
             "coupons": [{"coupon": f"{k[0]} #{k[1]}", "type": v[0]["type"], "odds": v[0]["odds"], "p": v[0]["p"],
                          "won": all(x["won"] for x in v), "legs_won": sum(1 for x in v if x["won"]), "legs": len(v),
                          "lost_legs": [f"{x['match']} — {x['sel']}" for x in v if not x["won"]]} for k, v in sorted(settled.items())],
@@ -354,7 +380,7 @@ def to_markdown(rep: dict) -> str:
                   f"{pct(a['avg_pred'])} | {a['flat_return']:+.2f} | "
                   f"{_fmt3(a['brier_1x2'])} | {_fmt3(a['logloss_1x2'])} | "
                   f"{won_c}/{len(a['coupons'])}" + (f" (+{a['coupons_open']} açık)" if a["coupons_open"] else "") + " |")
-    md += ["", "## Zaman damgası maç önünü gösteren satırlar", "",
+    md += ["", "## Yayımlanırken kayda alınan maç önü tahminleri", "",
            "| Yapay zekâ | Tutan / ana seçim | 1X2 sayısı | Brier | Log-loss |",
            "|---|---:|---:|---:|---:|"]
     for ai, a in rep["ais"].items():
@@ -363,18 +389,18 @@ def to_markdown(rep: dict) -> str:
                   f"{_fmt3(p.get('brier_1x2'))} | {_fmt3(p.get('logloss_1x2'))} |")
     md += ["", "Brier ve log-loss: düşük olan daha iyi. Sabit bahis: her ana tercihe 1 birim, Nesine oranıyla.", "",
            "## Girdi kapsamı / eksik kayıt uyarıları", "",
-           "| Yapay zekâ | CSV satırı | Şema | Kimliksiz | Ana seçim yok | Sonuçsuz/eşleşmeyen | Puanlanamayan seçim | Hatalı 1X2 | Geç tahmin / bacak (hariç) | Zamanı bilinmeyen tahmin |",
-           "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
+           "| Yapay zekâ | CSV satırı | Şema | Kimliksiz | Ana seçim yok | Sonuçsuz/eşleşmeyen | Hatalı sonuç | Puanlanamayan seçim | Hatalı 1X2 | Geç tahmin / bacak (hariç) | Zamanı bilinmeyen tahmin | Kanıtla uyuşmayan CSV |",
+           "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for ai, a in rep["ais"].items():
         q = a.get("data_quality") or {}
         md.append(f"| {ai} | {q.get('prediction_rows', 0)} | {q.get('schema', 'belirsiz')} | "
                   f"{q.get('missing_nesine_code', 0)} | {q.get('missing_main_pick', 0)} | "
-                  f"{q.get('unmatched_or_open', 0)} | {q.get('ungradeable_selection', 0)} | "
+                  f"{q.get('unmatched_or_open', 0)} | {q.get('invalid_result', 0)} | {q.get('ungradeable_selection', 0)} | "
                   f"{q.get('invalid_1x2_distribution', 0)} | "
                   f"{q.get('post_kickoff_predictions', 0)} / {q.get('post_kickoff_coupon_legs', 0)} | "
-                  f"{q.get('unknown_prediction_timing', 0)} |")
+                  f"{q.get('unknown_prediction_timing', 0)} | {q.get('csv_differs_from_proof', 0)} |")
     md += ["", "Şeması uyumsuz dosyalar 0 başarı olarak yorumlanmaz. Sonuçsuz/eşleşmeyen sayısı açık maçları da içerir.",
-           "Zamanı bilinmeyen eski kayıtlar arşiv istatistiğidir; doğrulanmış maç önü başarısı sayılmaz.", ""]
+           "Sadece CSV üzerinde yazan saat kanıt sayılmaz. Doğrulanmış bölüm, son maç önü kaydını kullanır; CSV değişse de bu kayıt korunur.", ""]
     for ai, a in rep["ais"].items():
         md += [f"## {ai}", ""]
         if a.get("clv"):

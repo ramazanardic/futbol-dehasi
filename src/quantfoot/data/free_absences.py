@@ -181,30 +181,28 @@ def fetch_af_injuries(day: str, budget=None, key: str | None = None,
 
 
 def af_lineup_records(payload: dict, injuries_by_team: dict[str, dict] | None = None) -> dict[str, dict[str, Any]]:
-    """``/fixtures/lineups`` yanıtı -> {takım: kayıt}. Açıklanmış ilk 11 kalecisi sakat listesindeyse ``gk1_out``."""
-    injuries_by_team = injuries_by_team or {}
+    """Parse officially published starters; this feed does not rank absent players."""
     out: dict[str, dict[str, Any]] = {}
     rows = payload.get("response") if isinstance(payload, dict) else payload
-    for team_row in rows or []:
-        team = ((team_row.get("team") or {}).get("name")) or ""
-        if not team:
+    if not isinstance(rows, list) or (isinstance(payload, dict) and payload.get("errors")):
+        return out
+    for team_row in rows:
+        if not isinstance(team_row, dict) or not isinstance(team_row.get("team"), dict):
+            continue
+        team = team_row["team"].get("name")
+        if not isinstance(team, str) or not team.strip():
             continue
         rec = _empty_rec(team, "api-football-kadro")
-        rec["lineup_confirmed"] = True
-        xi = []
-        for slot in team_row.get("startXI") or []:
-            pl = slot.get("player") or slot
-            xi.append({"name": pl.get("name"), "pos": pl.get("pos") or pl.get("position")})
-        rec["start_xi"] = [pl["name"] for pl in xi if pl.get("name")]
-        gk = next((pl for pl in xi if str(pl.get("pos") or "").upper() in ("G", "GK")), None)
-        inj = injuries_by_team.get(team) or {}
-        out_names = {x.get("name") for x in (inj.get("injuries") or []) if x.get("state") == "out" and x.get("name")}
-        if gk and gk.get("name") in out_names:
-            rec["gk1_out"] = True
-            row = {"name": gk["name"], "importance": "GK1", "reason": "açıklanan ilk 11 kalecisi sakat/cezalı",
-                   "state": "out", "pos": "GK"}
-            rec["injuries"].append(row)
-            rec["critical_absences"].append(row)
+        slots = team_row.get("startXI")
+        names = []
+        for slot in slots if isinstance(slots, list) else []:
+            player = (slot.get("player") or slot) if isinstance(slot, dict) else None
+            name = player.get("name") if isinstance(player, dict) else None
+            if isinstance(name, str) and name.strip():
+                names.append(name.strip())
+        rec["lineup_confirmed"] = (isinstance(slots, list) and len(slots) == len(names) == 11
+                                   and len({name.casefold() for name in names}) == 11)
+        rec["start_xi"] = names
         out[team] = rec
     return out
 
@@ -214,21 +212,28 @@ def fetch_af_lineups(fixture_id: int, budget=None, key: str | None = None, cache
     """Bir maçın ilk 11'i: 1 istek, önbellek, kota. Anahtar/kota yoksa {}."""
     cache_dir = Path(cache_dir) if cache_dir is not None else CACHE
     f = cache_dir / f"af_lineups_{int(fixture_id)}.json"
+    def complete(records):
+        return len(records) == 2 and all(row["lineup_confirmed"] for row in records.values())
+
     if f.exists():
-        raw = json.loads(f.read_text(encoding="utf-8"))
-    else:
-        key = _live_key(key)
-        budget = _budget_or_none(budget)
-        if not key or budget is None or not budget.spend(1, f"lineups?fixture={fixture_id}"):
-            return {}
-        r = requests.get(AF_LINEUPS, params={"fixture": int(fixture_id)}, headers={"x-apisports-key": key}, timeout=40)
-        r.raise_for_status()
-        raw = r.json()
-        if raw.get("errors"):
-            return {}
+        try:
+            records = af_lineup_records(json.loads(f.read_text(encoding="utf-8")), injuries_by_team)
+        except (OSError, ValueError):
+            records = {}
+        if complete(records):
+            return records
+    key = _live_key(key)
+    budget = _budget_or_none(budget)
+    if not key or budget is None or not budget.spend(1, f"lineups?fixture={fixture_id}"):
+        return {}
+    r = requests.get(AF_LINEUPS, params={"fixture": int(fixture_id)}, headers={"x-apisports-key": key}, timeout=40)
+    r.raise_for_status()
+    raw = r.json()
+    records = af_lineup_records(raw, injuries_by_team)
+    if complete(records):
         cache_dir.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
-    return af_lineup_records(raw, injuries_by_team)
+    return records
 
 
 def fetch_af_fixtures(day: str, budget=None, key: str | None = None, cache_dir=None) -> list[dict]:

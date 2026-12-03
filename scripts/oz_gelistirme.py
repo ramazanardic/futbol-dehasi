@@ -36,7 +36,7 @@ def main() -> None:
     ap.add_argument(
         "--sinyal-kalibrasyon",
         action="store_true",
-        help="2026/27 verisinde sinyal katmanı Brier/LogLoss katkısını ölçüp Empirical-Bayes ağırlıklarını güncelle",
+        help="Sinyal katkılarını araştırma olarak ölç; canlı ağırlıkları değiştirme",
     )
     args = ap.parse_args()
 
@@ -68,13 +68,14 @@ def main() -> None:
         )
 
         attr = run_causal_signal_attribution()
-        w_path = save_signal_weights(attr)
+        w_path = save_signal_weights(attr, area / "sinyal_kalibrasyon.json")
         attr_md = area / "sinyal_kalibrasyon.md"
         attr_md.write_text(render_attribution_markdown(attr), encoding="utf-8")
-        print(
-            f"[sinyal-kalibrasyon] {attr.evaluated_matches} maç | Brier: {attr.overall_market_brier:.5f} -> "
-            f"{attr.overall_model_brier:.5f} ({attr.overall_brier_gain:+.5f}) -> {w_path}"
-        )
+        if attr.overall_model_brier is None:
+            print(f"[sinyal-kalibrasyon] Geçerli açılış kanıtı yok, ölçüm yapılmadı -> {w_path}")
+        else:
+            print(f"[sinyal-kalibrasyon] {attr.evaluated_matches} maç | Brier: {attr.overall_market_brier:.5f} -> "
+                  f"{attr.overall_model_brier:.5f} ({attr.overall_brier_gain:+.5f}) -> {w_path}")
 
 
 if __name__ == "__main__":

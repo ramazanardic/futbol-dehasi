@@ -22,12 +22,15 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI, _match  # noqa: E402
+from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI  # noqa: E402
 
+from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates, recorded_kickoff  # noqa: E402
 from quantfoot.data.match_research import espn_events  # noqa: E402
-from quantfoot.data.nesine import fetch_results as fetch_nesine_results  # noqa: E402
+from quantfoot.data.nesine import betting_day, confirmed_result_scores, fetch_results as fetch_nesine_results  # noqa: E402
+from quantfoot.evaluation.coupon_history import LEGACY_LAST_DAY, recorded_outcomes, settled_coupon_history, valid_number  # noqa: E402
 from quantfoot.evaluation.settlement import (  # noqa: E402
-    enrich_results_stats, fetch_espn_result, merge_stats, settle_selection)
+    BetResult, accumulator_return, decimal_odds, enrich_results_stats, fetch_espn_result, merge_stats,
+    money_amount, receipt_status, recorded_coupon_payout, settle_result, settle_selection, stake_sensitive_market)
 
 RESULTS_FILE = "takip_sonuc.json"
 OUT = DAILY / "takip" / "ozet.md"  # the AI's own folder
@@ -38,19 +41,21 @@ OUT = DAILY / "takip" / "ozet.md"  # the AI's own folder
 def day_dir(day: str) -> Path:
     """The AI's own folder for the day; days up to 19 Nov 2026 were written to the old shared reports/daily."""
     own = DAILY / day
-    return own if own.exists() or not (LEGACY_DAILY / day).exists() else LEGACY_DAILY / day
+    return own if own.exists() or day > LEGACY_LAST_DAY or not (LEGACY_DAILY / day).exists() else LEGACY_DAILY / day
 
 def _event_ids(day: str, store: dict) -> dict[str, str]:
     """ESPN event id per recorded match: from the research, else by name/kick-off matching."""
     ids = {code: rec["espn_event"] for code, rec in store.items() if rec.get("espn_event")}
     missing = {c: r for c, r in store.items() if c not in ids}
     if missing:
-        d = dt.date.fromisoformat(day)
-        pool = [x for k in (-1, 0, 1) for x in espn_events((d + dt.timedelta(days=k)).strftime("%Y%m%d"))]
+        from quantfoot.data.match_dossier import select_named_fixture
+        kickoffs = {c: recorded_kickoff(r) for c, r in missing.items()}
+        dates = provider_dates(kickoffs.values(), (UTC, EASTERN), tolerance_min=45)
+        pool = [x for d in dates for x in espn_events(d.strftime("%Y%m%d"))]
         for code, rec in missing.items():
-            ev = type("E", (), {"home": rec["home"], "away": rec["away"],
-                                "kickoff": dt.datetime.fromisoformat(rec["kickoff_iso"])})
-            hit, _ = _match(ev, pool)
+            if kickoffs[code] is None:
+                continue
+            hit = select_named_fixture(pool, rec["home"], rec["away"], kickoff=kickoffs[code])
             if hit:
                 ids[code] = hit["id"]
     return ids
@@ -67,17 +72,27 @@ def settle_day(day: str) -> dict:
     # Nesine's own results first (keyed by the same event code: covers every Nesine match), ESPN for the rest.
     d0 = dt.date.fromisoformat(day)
     nesine = fetch_nesine_results([d0.isoformat(), (d0 + dt.timedelta(days=1)).isoformat()])
-    fetched = {c: nesine[int(c)] for c in store if not (results.get(c) or {}).get("completed") and int(c) in nesine}
-    left = {c: r for c, r in store.items() if not (results.get(c) or {}).get("completed")
-            and not (fetched.get(c) or {}).get("completed")}
-    for code, eid in _event_ids(day, left).items():
-        fetched[code] = fetch_espn_result(eid)
+    official = {c: nesine[int(c)] for c in store if str(c).isdigit() and int(c) in nesine}
+    fetched = {c: r for c, r in official.items() if not (results.get(c) or {}).get("completed")
+               or r.get("result_conflict") or r.get("status") == "Ksl."}
+    left = {c: r for c, r in store.items() if c not in official and not (results.get(c) or {}).get("completed")
+            and not (results.get(c) or {}).get("result_conflict")}
+    if left:
+        for code, eid in _event_ids(day, left).items():
+            fetched[code] = fetch_espn_result(eid)
     for code, r in fetched.items():
-        if not r.get("completed"):
-            results[code] = {"completed": False, "status": r.get("status")}
+        source_result = r if code in official else {**r, "status": None}
+        scores = confirmed_result_scores(source_result)
+        if scores is None:
+            conflict = bool(r.get("result_conflict") or (results.get(code) or {}).get("result_conflict"))
+            results[code] = {"completed": False, "status": "çelişkili" if conflict else r.get("status")}
+            if conflict:
+                results[code]["result_conflict"] = True
             continue
-        ht, ft = tuple(r["ht"]), tuple(r["ft90"])
-        rec = {"completed": True, "ht": list(ht), "ft90": list(ft)}
+        ht, ft = scores
+        rec = {"completed": True, "ht": list(ht), "ft90": list(ft), "status": r.get("status")}
+        if r.get("stats_regulation") is True:
+            rec["stats_regulation"] = True
         merge_stats(rec, r)
         won = {}
         for name in store[code]["s"]:
@@ -91,30 +106,36 @@ def settle_day(day: str) -> dict:
         results[code] = rec
     index = []
     for code, rec in store.items():
+        ko = recorded_kickoff(rec)
         item = {"code": code, "home": rec.get("home"), "away": rec.get("away"),
-                "date": rec.get("kickoff_iso", day)[:10]}
+                "date": ko.astimezone(ISTANBUL).date().isoformat() if ko else day}
         index.append(item)
     ids = _event_ids(day, store)
     for item in index:
         if item["code"] in ids:
             item["espn_id"] = ids[item["code"]]
     enrich_results_stats(results, index, fetch_espn=fetch_espn_result)
-    # Re-settle corner/card names that were left out before stats arrived.
+    # Re-settle after stats enrichment; financial grades have a separate field, never a boolean surrogate.
     for code, rec in results.items():
         if not rec.get("completed") or code not in store:
             continue
         won = dict(rec.get("won") or {})
-        ht, ft = tuple(rec["ht"]), tuple(rec["ft90"])
+        special = {}
         for name in store[code]["s"]:
-            if name in won:
-                continue
-            try:
-                v = settle_selection(name, ht, ft, stats=rec)
-            except (ValueError, KeyError):
-                v = None
-            if v is not None:
-                won[name] = v
+            if stake_sensitive_market(name):
+                won.pop(name, None)
+                outcome = settle_result(name, rec)
+                if outcome:
+                    special[name] = outcome.value
+            elif name not in won:
+                outcome = settle_result(name, rec)
+                if outcome is not None and outcome.binary is not None:
+                    won[name] = outcome.binary
         rec["won"] = won
+        if special:
+            rec["stake_settlements"] = special
+        else:
+            rec.pop("stake_settlements", None)
     res_path.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     done = sum(1 for v in results.values() if v.get("completed"))
     print(f"{day}: {len(store)} maç kayıtlı, {done} sonuçlandı")
@@ -153,26 +174,24 @@ def _rows(days: list[str]) -> tuple[list[tuple], list[dict]]:
         store = json.loads((d / PREDICTIONS_FILE).read_text(encoding="utf-8"))
         results = json.loads((d / RESULTS_FILE).read_text(encoding="utf-8"))
         for code, res in results.items():
-            if not res.get("completed") or code not in store:
+            if code not in store:
                 continue
-            sels = store[code]["s"]
-            eligible = [(v[0], n) for n, v in sels.items() if v[1] >= 1.20 and n in res["won"]]
+            sels = store[code].get("s") or {}
+            usable = []
+            for name, won in recorded_outcomes(res).items():
+                v = sels.get(name)
+                if not isinstance(v, (list, tuple)) or len(v) < 3:
+                    continue
+                p, odds = valid_number(v[0]), valid_number(v[1])
+                if p is not None and odds is not None and 0 <= p <= 1 and odds > 1:
+                    usable.append((name, p, odds, bool(v[2]), won))
+            eligible = [(p, n) for n, p, o, _, _ in usable if o >= 1.20]
             safest = max(eligible)[1] if eligible else None
-            for name, won in res["won"].items():
-                p, odds, direct = sels[name]
-                rows.append((p, bool(won), _family(name), bool(direct), name == safest, odds))
-        # older days: shared reports; from 20 Nov coupons live only in tahminler/<QUANTFOOT_AI>/<day>
-        for f in sorted({*d.glob("kupon_*.json"), *(DAILY / day).glob("kupon_*x_*.json")}):
-            data = json.loads(f.read_text(encoding="utf-8"))
-            for c in data.get("coupons", []):
-                status = []
-                for leg in c["legs"]:
-                    name = leg.get("name") or (leg.get("key") or "||").split("|")[1]
-                    res = results.get(str(leg["code"])) or {}
-                    status.append(res.get("won", {}).get(name) if res.get("completed") else None)
-                if status and all(s is not None for s in status):
-                    coupons.append({"file": f"{day}/{f.name}", "odds": c["nesine_odds"], "p": c["probability"],
-                                    "won": all(status), "legs_won": sum(status), "legs": len(status)})
+            rows.extend((p, won, _family(name), direct, name == safest, odds)
+                        for name, p, odds, direct, won in usable)
+        for c in settled_coupon_history(d, DAILY / day, results):
+            coupons.append({"file": f"{day}/{c['file']}", "odds": c["odds"], "p": c["prob"],
+                            "won": c["won"], "legs_won": c["legs_won"], "legs": c["legs_total"]})
     return rows, coupons
 
 
@@ -181,30 +200,20 @@ NESINE_CACHE = LEDGER / "results_nesine.json"
 ALIASES = {"+6 Gol": "6+ Gol"}
 
 
-def _settle_leg(sel: str, res: dict | None) -> bool | None:
-    if not res or not res.get("completed") or not sel or sel == "?":
-        return None
-    sel = ALIASES.get(sel, sel)
-    neg = sel.startswith("DEĞİL(")
-    base = sel[6:-1] if neg else sel
-    try:
-        v = settle_selection(sel, tuple(res["ht"]), tuple(res["ft90"]), stats=res)
-    except (KeyError, ValueError):
-        return None
-    return v
-
-
 def _system_prob(code: str, sel: str, kickoff: str) -> float | None:
     """The system's last pre-kick-off probability for a played leg (betting day 07:00-07:00)."""
-    try:
-        ko = dt.datetime.fromisoformat(kickoff.strip())
-    except ValueError:
+    ko = fixture_time(kickoff, legacy_istanbul=True)
+    if ko is None:
         return None
-    day = (ko.date() if ko.hour >= 7 else ko.date() - dt.timedelta(days=1)).isoformat()
+    day = betting_day(ko)
     path = day_dir(day) / PREDICTIONS_FILE
     if not code or not path.exists():
         return None
     rec = json.loads(path.read_text(encoding="utf-8")).get(code) or {}
+    if any(rec.get(field) for field in ("kickoff_iso", "kickoff_utc", "ko", "kickoff")):
+        saved = recorded_kickoff(rec)
+        if saved is None or abs((saved - ko).total_seconds()) >= 60:
+            return None
     v = (rec.get("s") or {}).get(sel)
     return v[0] if v else None
 
@@ -220,8 +229,9 @@ def played_coupons() -> list[dict]:
         espn_cache = json.loads(espn_path.read_text(encoding="utf-8")) if espn_path.exists() else {}
         rows = list(csv.DictReader(f.open(encoding="utf-8")))
         codes = {r.get("nesine_code") for r in rows if r.get("nesine_code")}
-        need = sorted({r["kickoff"][:10] for r in rows if r.get("nesine_code") and r.get("kickoff")
-                       and not (cache.get(r["nesine_code"]) or {}).get("completed")})
+        need = sorted({ko.astimezone(ISTANBUL).date().isoformat() for r in rows if r.get("nesine_code")
+                       and not (cache.get(r["nesine_code"]) or {}).get("completed")
+                       and (ko := recorded_kickoff(r)) is not None})
         if need:
             cache.update({str(k): v for k, v in fetch_nesine_results(need).items() if str(k) in codes})
         for r in rows:
@@ -232,34 +242,47 @@ def played_coupons() -> list[dict]:
                 res = espn_cache.get(r["event_id"])
                 if not (res or {}).get("completed"):
                     res = espn_cache[r["event_id"]] = fetch_espn_result(r["event_id"])
-            won = _settle_leg(r.get("selection", ""), res)
-            if won is None and r.get("leg_screen") in ("✓", "✗"):
-                won = r["leg_screen"] == "✓"
+            selection = r.get("selection", "")
+            outcome = settle_result(ALIASES.get(selection, selection), res)
+            special = stake_sensitive_market(selection)
+            if outcome is None and not special and r.get("leg_screen") in ("✓", "✗"):
+                outcome = BetResult.WIN if r["leg_screen"] == "✓" else BetResult.LOSS
             c = by.setdefault((f.stem, r["coupon_id"]), {
                 "day": f.stem.replace("placed_bets_", "").replace("_", "-"), "id": r["coupon_id"], "placed": r["placed_at"],
-                "stake": float(r["stake_tl"]) if r["stake_tl"] else None, "odds": float(r["total_odds"]) if r["total_odds"] else None,
-                "n": int(r["n_legs"] or 0), "screen": r.get("coupon_screen") or "", "legs": []})
+                "stake": money_amount(r.get("stake_tl")), "odds": decimal_odds(r.get("total_odds")),
+                "n": int(r["n_legs"]) if str(r.get("n_legs") or "").isdigit() else 0, "screen": r.get("coupon_screen") or "", "legs": [], "receipt_rows": []})
+            c["receipt_rows"].append(r)
             if r.get("match"):
-                c["legs"].append({"match": r["match"], "sel": r["selection"], "won": won,
-                                  "p": _system_prob(r.get("nesine_code") or "", r["selection"], r.get("kickoff") or "")})
+                c["legs"].append({"match": r["match"], "sel": selection,
+                                  "won": outcome.binary if outcome and not special else None,
+                                  "settlement": outcome.value if outcome else None,
+                                  "odds": decimal_odds(r.get("odds")), "stake_sensitive": special,
+                                  "p": _system_prob(r.get("nesine_code") or "", selection, r.get("kickoff") or "")})
         if espn_cache:
             espn_path.write_text(json.dumps(espn_cache, ensure_ascii=False, indent=1), encoding="utf-8")
     if cache:
         NESINE_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
     out = []
     for c in by.values():
-        st = [leg["won"] for leg in c["legs"]]
-        if False in st:
-            c["status"] = "yattı"
-        elif st and all(st) and len(st) >= c["n"]:
-            c["status"] = "TUTTU"
-        elif c["screen"] in ("KAZANDI", "yattı"):
-            c["status"] = "TUTTU" if c["screen"] == "KAZANDI" else "yattı"
+        grades = [(BetResult(leg["settlement"]) if leg["settlement"] else None, leg["odds"]) for leg in c["legs"]]
+        factor = accumulator_return(grades, c["n"], quoted_total=c["odds"])
+        verified = recorded_coupon_payout(c.pop("receipt_rows"))
+        official = receipt_status(c["screen"])
+        labels = {"win": "TUTTU", "loss": "yattı", "refund": "iade", "partial": "kısmi sonuç"}
+        c["payout"] = None
+        if verified:
+            state, c["stake"], c["payout"] = verified
+            c["status"] = labels[state]
+        elif official in labels:
+            c["status"] = f"{labels[official]} (ödeme belirsiz)"
+        elif factor is not None:
+            c["status"] = "hesaplandı (ödeme doğrulanmadı)"
         else:
             c["status"] = "bekliyor"
-        c["payout"] = round(c["stake"] * c["odds"], 2) if c["status"] == "TUTTU" and c["stake"] and c["odds"] else 0.0
+        c["projected_payout"] = round(c["stake"] * factor, 2) if c["stake"] is not None and factor is not None else None
         ps = [leg["p"] for leg in c["legs"]]
-        c["p"] = float(np.prod(ps)) if ps and all(p is not None for p in ps) and len(ps) >= c["n"] else None
+        c["p"] = (float(np.prod(ps)) if ps and all(p is not None for p in ps) and len(ps) == c["n"]
+                  and not any(leg["stake_sensitive"] for leg in c["legs"]) else None)
         out.append(c)
     return out
 
@@ -268,9 +291,9 @@ def _played_section() -> list[str]:
     coupons = played_coupons()
     if not coupons:
         return []
-    done = [c for c in coupons if c["status"] != "bekliyor" and c["stake"]]
+    done = [c for c in coupons if c["payout"] is not None and c["stake"]]
     lines = ["", "## Oynanan kuponlar (gerçek para)", "",
-             "Kaynak: reports/ledger/placed_bets_*.csv (Nesine ekran görüntülerinden). Kazanç = tutar × toplam oran.", ""]
+             "Gerçek nete yalnız tutarlı ekran kayıtları girer; standart kombine hesabı ayrı gösterilir.", ""]
     if done:
         stake, pay = sum(c["stake"] for c in done), sum(c["payout"] for c in done)
         lines += [f"**Toplam:** {len(done)} kupon · yatırılan {stake:,.0f} TL · dönen {pay:,.2f} TL · net **{pay - stake:+,.2f} TL** · "
@@ -287,13 +310,18 @@ def _played_section() -> list[str]:
                 st, py = sum(c["stake"] for c in b), sum(c["payout"] for c in b)
                 lines.append(f"| {lab} | {len(b)} | {sum(c['status'] == 'TUTTU' for c in b)} | {st:,.0f} TL | {py - st:+,.2f} TL |")
     lines += ["", "### Kupon kupon", "",
-              "| Gün | Kupon | Saat | Oran | Tutar | Sistemin ihtimali | Sonuç | Tutan bacak | Yatıran bacaklar |",
-              "|---|---|---|---|---|---|---|---|---|"]
+              "| Gün | Kupon | Saat | Oran | Tutar | Sistemin ihtimali | Sonuç | Kayıtlı ödeme | Hesaplanan* | İade/yarım/kayıp bacaklar |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
     for c in sorted(coupons, key=lambda c: (c["day"], c["placed"])):
-        bad = "; ".join(f"{leg['match']} {leg['sel']}" for leg in c["legs"] if leg["won"] is False)
+        labels = {"loss": "kayıp", "push": "iade", "half_win": "yarım kazanç", "half_loss": "yarım kayıp"}
+        bad = "; ".join(f"{leg['match']} {leg['sel']} ({labels[leg['settlement']]})"
+                        for leg in c["legs"] if leg["settlement"] in labels)
+        actual = "-" if c["payout"] is None else f"{c['payout']:,.2f}"
+        projected = "-" if c["projected_payout"] is None else f"{c['projected_payout']:,.2f}"
         prob = f"%{c['p'] * 100:.2f}" if c["p"] is not None else "-"
         lines.append(f"| {c['day']} | {c['id']} | {c['placed'][11:]} | {c['odds'] or '?'} | {c['stake'] or '?'} | {prob} | "
-                     f"{c['status']} | {sum(1 for leg in c['legs'] if leg['won'])}/{c['n']} | {bad or '-'} |")
+                     f"{c['status']} | {actual} | {projected} | {bad or '-'} |")
+    lines.append("* Hesaplanan tutar yalnız standart kombine varsayımıdır; gerçek ödemenin yerini tutmaz.")
     legs = [(leg["p"], leg["won"]) for c in coupons for leg in c["legs"] if leg["p"] is not None and leg["won"] is not None]
     if legs:
         lines += ["", f"Sistemin olasılığı bilinen {len(legs)} oynanan bacak: ortalama tahmin "
