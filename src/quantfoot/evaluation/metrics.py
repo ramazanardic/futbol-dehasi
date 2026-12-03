@@ -25,19 +25,38 @@ def _normalize_probs(probs: np.ndarray) -> np.ndarray:
     return arr / sums
 
 
+def _validate_targets(y_idx: np.ndarray, n: int, k: int) -> np.ndarray:
+    arr = np.asarray(y_idx)
+    if arr.ndim != 1 or arr.shape[0] != n:
+        raise ValueError(f"Geçersiz hedef sınıf vektörü: beklenen uzunluk {n}, gelen şekil {arr.shape}.")
+    if n == 0:
+        return arr.astype(np.int64)
+    if arr.dtype.kind == "b" or arr.dtype.kind not in ("i", "u", "f"):
+        raise ValueError("Geçersiz sınıf etiketi: tam sayı sınıf indeksleri bekleniyor.")
+    if arr.dtype.kind == "f":
+        if not np.all(np.isfinite(arr)) or not np.all(arr == np.floor(arr)):
+            raise ValueError("Geçersiz sınıf etiketi: NaN/sonsuz veya tam sayı olmayan değer içeriyor.")
+    y = arr.astype(np.int64)
+    if np.any((y < 0) | (y >= k)):
+        raise ValueError(f"Geçersiz sınıf etiketi: indeksler [0, {k - 1}] aralığında olmalıdır.")
+    return y
+
+
 def multiclass_log_loss(probs: np.ndarray, y_idx: np.ndarray) -> float:
     """Compute multi-class cross-entropy log-loss."""
     probs_n = _normalize_probs(probs)
+    y = _validate_targets(y_idx, probs_n.shape[0], probs_n.shape[1])
     labels = list(range(probs_n.shape[1]))
-    return float(log_loss(y_idx, probs_n, labels=labels))
+    return float(log_loss(y, probs_n, labels=labels))
 
 
 def ranked_probability_score(probs: np.ndarray, y_idx: np.ndarray) -> float:
     """Compute Ranked Probability Score (Constantinou & Fenton, 2012) for ordinal outcomes."""
     probs = _normalize_probs(probs)
     n, k = probs.shape
+    y = _validate_targets(y_idx, n, k)
     y_oh = np.zeros((n, k), dtype=float)
-    y_oh[np.arange(n), y_idx] = 1.0
+    y_oh[np.arange(n), y] = 1.0
     cum_p = np.cumsum(probs, axis=1)[:, :-1]
     cum_y = np.cumsum(y_oh, axis=1)[:, :-1]
     return float(np.mean(0.5 * np.sum((cum_p - cum_y) ** 2, axis=1)))
@@ -47,19 +66,21 @@ def multiclass_brier(probs: np.ndarray, y_idx: np.ndarray) -> float:
     """Compute multi-class Brier score."""
     probs = _normalize_probs(probs)
     n, k = probs.shape
+    y = _validate_targets(y_idx, n, k)
     y_oh = np.zeros((n, k), dtype=float)
-    y_oh[np.arange(n), y_idx] = 1.0
+    y_oh[np.arange(n), y] = 1.0
     return float(np.mean(np.sum((probs - y_oh) ** 2, axis=1)))
 
 
 def classwise_ece(probs: np.ndarray, y_idx: np.ndarray, n_bins: int = 10) -> float:
     """Compute mean classwise Expected Calibration Error (ECE)."""
     probs = _normalize_probs(probs)
+    y = _validate_targets(y_idx, probs.shape[0], probs.shape[1])
     bins = np.linspace(0.0, 1.0, n_bins + 1)
     ece_total = 0.0
     for c in range(probs.shape[1]):
         p_c = probs[:, c]
-        y_c = (y_idx == c).astype(float)
+        y_c = (y == c).astype(float)
         ece_c = 0.0
         for b in range(n_bins):
             if b == n_bins - 1:

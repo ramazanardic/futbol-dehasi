@@ -68,20 +68,23 @@ def selection_name(line: float, side: str) -> str:
     return f"Korner {line:.1f} {side}"
 
 
+_TR_ASCII = str.maketrans("çğıöşüÇĞİIÖŞÜ", "cgiosucgiiosu")
+
+
 def parse_selection(name: str) -> tuple[float, str] | None:
-    """"Korner 9.5 Üst" / "Korner 9,5 Üst" -> (9.5, "Üst"). İlk yarı ("İY Korner ...") ve başka adlar None."""
+    """"Korner 9.5 Üst" / "Korner 9,5 Üst" / "Korner 9.5 Ust" -> (9.5, "Üst"). İlk yarı ("İY Korner ...") ve başka adlar None."""
     parts = (name or "").split()
     if len(parts) != 3:
         return None
-    head = parts[0].replace("İ", "i").replace("I", "ı").lower()
-    side = parts[2].replace("İ", "i").replace("I", "ı").lower()
-    if head != "korner" or side not in ("üst", "alt"):
+    head = parts[0].translate(_TR_ASCII).lower()
+    side = parts[2].translate(_TR_ASCII).lower()
+    if head != "korner" or side not in ("ust", "alt"):
         return None
     try:
         line = float(parts[1].replace(",", "."))
     except ValueError:
         return None
-    return (line, "Üst" if side == "üst" else "Alt") if abs(line % 1 - 0.5) < 1e-9 else None
+    return (line, "Üst" if side == "ust" else "Alt") if abs(line % 1 - 0.5) < 1e-9 else None
 
 
 def load_params(path: Path | None = None) -> dict[str, Any]:

@@ -84,19 +84,41 @@ Offered = Callable[..., bool | None]
 def bulletin_offered(bulletin: Mapping[Any, Mapping[str, float]] | None) -> Offered:
     """Nesine bülten okuması ({kod: {seçim anahtarı: oran}}) → (kod, anahtar) açık mı? Bülten yoksa None (bilinmiyor)."""
     if bulletin is None:
-        return lambda code, key: None
+        def unknown(code: Any, key: Any, name: str | None = None) -> bool | None:
+            return None
+
+        unknown.odds_of = lambda code, key, name=None: None  # type: ignore[attr-defined]
+        return unknown
     norm = {str(k): v for k, v in bulletin.items()}
 
-    def f(code: Any, key: Any, name: str | None = None) -> bool | None:
+    def _lookup(code: Any, key: Any, name: str | None = None) -> tuple[bool | None, float | None]:
         sel = norm.get(str(code))
         if sel is None:
-            return False          # maç bültende yok (başlamış / kaldırılmış)
-        if key is None:
+            return False, None    # maç bültende yok (başlamış / kaldırılmış)
+        lookup_key = key
+        if lookup_key is None:
             if not name or not any(str(k).startswith("name:") for k in sel):
-                return None       # seçim anahtarı ya da adı yok: bilinmiyor
-            key = f"name:{name}"
-        o = sel.get(key)
-        return bool(o and float(o) > 1.01)
+                return None, None  # seçim anahtarı ya da adı yok: bilinmiyor
+            lookup_key = f"name:{name}"
+        elif lookup_key not in sel and name and f"name:{name}" in sel:
+            lookup_key = f"name:{name}"
+        o = sel.get(lookup_key)
+        if o is None:
+            return False, None
+        val = float(o)
+        if math.isfinite(val) and val > 1.01:
+            return True, val
+        return False, None
+
+    def f(code: Any, key: Any, name: str | None = None) -> bool | None:
+        ok, _ = _lookup(code, key, name)
+        return ok
+
+    def odds_of(code: Any, key: Any, name: str | None = None) -> float | None:
+        ok, val = _lookup(code, key, name)
+        return val if ok else None
+
+    f.odds_of = odds_of  # type: ignore[attr-defined]
     return f
 
 
@@ -110,6 +132,28 @@ def bulletin_book(events: Iterable[Any], key_fn: Callable[[Any], str] | None = N
             if key_fn is not None:
                 book[key_fn(s)] = s.odds
     return out
+
+
+_SHARP_REF_PREFIXES = (
+    "PINNACLE",
+    "SMARKETS",
+    "MATCHBOOK",
+    "BETFAIR",
+    "BETINASIA",
+    "ODDSMATH (BETINASIA",
+    "ODDSMATH (BORSA",
+)
+
+
+def _is_known_sharp_ref(ref: str) -> bool:
+    s = ref.strip()
+    if not s:
+        return False
+    u = s.upper()
+    if "[ORTA]" in u or u.startswith(("ESPN", "MODEL", "NESINE", "NESİNE")):
+        return False
+    parts = [p.strip().upper() for p in s.split("+") if p.strip()]
+    return bool(parts) and all(part.startswith(_SHARP_REF_PREFIXES) for part in parts)
 
 
 def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
@@ -134,23 +178,27 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
     tier = _get(obj, "tier", default=None)
     sharp = _get(obj, "sharp_ref", default=None)
     if sharp is None:
-        # nesine_kupon: tier "keskin"/"orta"; doğrulama alanı tamamen boşsa fail-closed (False)
+        # nesine_kupon: tier "keskin"/"orta"; doğrulama alanı boş ya da tanınmayan kaynaksa fail-closed (False)
         if tier is not None:
             sharp = str(tier).strip().lower() == "keskin"
+            if sharp and ref and not _is_known_sharp_ref(ref):
+                sharp = False
         elif ref:
-            ref_u = ref.upper()
-            sharp = not (
-                ref.endswith("[orta]")
-                or "[ORTA]" in ref_u
-                or ref_u.startswith(("ESPN", "MODEL", "NESINE", "NESİNE"))
-            )
+            sharp = _is_known_sharp_ref(ref)
         else:
             sharp = False
     off = _get(obj, "offered", default=None)
     if offered is not None:
-        o2 = offered(code, _get(obj, "key", default=None), str(name) if name else None)
+        code_key = _get(obj, "key", default=None)
+        sel_name = str(name) if name else None
+        o2 = offered(code, code_key, sel_name)
         if o2 is not None:
             off = o2
+        odds_fn = getattr(offered, "odds_of", None)
+        if callable(odds_fn):
+            live_odds = odds_fn(code, code_key, sel_name)
+            if live_odds is not None and math.isfinite(float(live_odds)) and float(live_odds) > 1.01:
+                odds = float(live_odds)
     flags = tuple(_get(obj, "red_flags", default=()) or ())
     est = _get(obj, "odds_is_estimated", default=None)
     if est is True:

@@ -55,8 +55,20 @@ def audit_history(path: Path) -> str:
     return "\n".join(lines)
 
 
+_META_STR_COLS = {
+    "match_id": str,
+    "selection": str,
+    "offered": str,
+    "sharp_ref": str,
+    "direct": str,
+    "tier": str,
+    "reference": str,
+    "league": str,
+}
+
+
 def read_legs(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path, dtype={"match_id": str, "selection": str}, keep_default_na=False)
+    df = pd.read_csv(path, dtype=_META_STR_COLS, keep_default_na=False)
     missing = {"match_id", "selection", "odds", "prob"} - set(df.columns)
     if missing:
         raise SystemExit(f"{path}: eksik sütun {sorted(missing)}")
@@ -113,12 +125,23 @@ def _active_exposure() -> dict:
 
 
 def _parse_opt_bool(val: Any) -> bool | None:
-    s = str(val or "").strip().lower()
+    if val is None:
+        return None
+    if isinstance(val, bool) or type(val).__name__ == "bool_":
+        return bool(val)
+    if isinstance(val, (int, float)):
+        if isinstance(val, float) and math.isnan(val):
+            return None
+        if val == 0:
+            return False
+        if val == 1:
+            return True
+    s = str(val).strip().lower()
     if not s:
         return None
-    if s in {"1", "true", "evet", "yes"}:
+    if s in {"1", "1.0", "true", "evet", "yes"}:
         return True
-    if s in {"0", "false", "hayir", "hayır", "no"}:
+    if s in {"0", "0.0", "false", "hayir", "hayır", "no"}:
         return False
     return None
 

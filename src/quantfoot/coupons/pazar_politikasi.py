@@ -18,9 +18,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[3]
 POLICY_PATH = ROOT / "data" / "calibration" / "pazar_politikasi.json"
 
+_TR_ASCII = str.maketrans("çğıöşüÇĞİIÖŞÜ", "cgiosucgiiosu")
 _REMOVED_ALT = re.compile(r"(?<![\d.,])[01][.,]5\s*Alt\b", re.IGNORECASE)
-_REMOVED_DC = re.compile(r"çifte\s*şans|cifte\s*sans|(^|[\s&(])(İY\s*|IY\s*|2Y\s*)?ÇŞ\b|^CS\s", re.IGNORECASE)
-_NEG_MS = re.compile(r"^(DEĞİL|DEGIL|NOT)\s*\(\s*(İY\s+|2Y\s+)?(MS\s*)?(0|X|1|2)\s*\)$", re.IGNORECASE)
+_REMOVED_DC = re.compile(r"çifte\s*şans|cifte\s*sans|(^|[\s&(])(İY\s*|IY\s*|2Y\s*)?(ÇŞ|CS|CŞ)\b|^CS\s", re.IGNORECASE)
+_NEG_MS = re.compile(r"^(DEĞİL|DEGIL|NOT)\s*\(\s*(İY\s+|IY\s+|2Y\s+)?(MS\s*)?(0|X|1|2)\s*\)$", re.IGNORECASE)
 
 
 def _canon(name: str | None) -> str:
@@ -41,7 +42,9 @@ def user_removed_reason(name: str | None) -> str | None:
         return None
     for part in [x.strip() for x in re.split(r"\s*&\s*|\s+ve\s+", n) if x.strip()]:
         cp = _canon(part)
-        for cand in (part, cp):
+        for cand in (part, cp, _fold_key(part), _fold_key(cp)):
+            if not cand:
+                continue
             if _REMOVED_DC.search(cand) or _NEG_MS.match(cand):
                 return f"çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): {part}"
             m = _REMOVED_ALT.search(cand)
@@ -86,7 +89,7 @@ def _fold_key(name: str | None) -> str:
     if not raw:
         return ""
     dot = re.sub(r"(\d),(\d)", r"\1.\2", raw)
-    return dot.replace("İ", "i").replace("I", "ı").lower()
+    return dot.translate(_TR_ASCII).lower()
 
 
 def _policy_keys(name: str | None) -> tuple[str, ...]:
