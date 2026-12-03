@@ -94,10 +94,22 @@ function legacyTop(text) {
   });
 }
 
-function kickoffFromCsv(date, hour) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(hour)) return null;
-  const stamp = Date.parse(date + "T" + hour + ":00+03:00");
-  return Number.isFinite(stamp) ? stamp + (hour < "07:00" ? 86400000 : 0) : null;
+function zonedTimestamp(value) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/i.test(value || "")) {
+    return null;
+  }
+  const stamp = Date.parse(value);
+  return Number.isFinite(stamp) ? stamp : null;
+}
+
+function kickoffFromCsv(date, hour, kickoffIso) {
+  const explicit = zonedTimestamp(kickoffIso);
+  if (explicit !== null) return explicit;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(hour)) {
+    return null;
+  }
+  // CSV export already records the Istanbul calendar date, not the betting day.
+  return zonedTimestamp(date + "T" + hour + ":00+03:00");
 }
 
 function parseBulletin(text) {
@@ -132,7 +144,7 @@ function parseBulletin(text) {
     });
   }
   return parseCsv(text, ["tarih","saat","mac","nesine_kodu"]).map(m => ({
-    code:m.nesine_kodu, name:m.mac, league:m.lig || "Lig belirtilmemiş", timestamp:kickoffFromCsv(m.tarih,m.saat),
+    code:m.nesine_kodu, name:m.mac, league:m.lig || "Lig belirtilmemiş", timestamp:kickoffFromCsv(m.tarih,m.saat,m.kickoff_iso),
     clock:m.saat, xg:[num(m.beklenen_gol_ev),num(m.beklenen_gol_dep)], outcome:[m.olasilik_1,m.olasilik_X,m.olasilik_2].map(probability),
     source:m.fiyat_kaynagi, primary:m.secim_adi || m.ana_secim, primaryP:probability(m.olasilik),
     top:legacyTop(m.en_yuksek_5_olasilik), adjusted:true, other:[], complete:false
@@ -385,17 +397,20 @@ function renderCoupons(text, source) {
   const legs = parseCsv(text, ["kupon","kupon_no","mac","secim","nesine_oran"], true);
   const groups = new Map();
   for (const leg of legs) {
-    const key = [leg.tarih,leg.kupon,leg.kupon_no].join("|");
+    // A coupon can contain matches on different calendar dates.
+    const key = JSON.stringify([leg.kupon,leg.kupon_no,zonedTimestamp(leg.decision_utc)]);
     if (!groups.has(key)) groups.set(key,[]);
     groups.get(key).push(leg);
   }
   notice("coupons", source + " · " + groups.size + " kupon · " + legs.length + " bacak");
   get("coupon-list").innerHTML = [...groups.values()].map(lines => {
     const first = lines[0];
+    const dates = [...new Set(lines.map(l => l.tarih).filter(Boolean))].sort();
+    const dateRange = dates.length > 1 ? dates[0] + " – " + dates.at(-1) : dates[0] || "";
     const rows = lines.map(l => '<tr><td>' + escapeHtml(l.mac) + '<p>' + escapeHtml(l.saat) + '</p></td><td>' + escapeHtml(l.secim_adi || l.secim) +
       '</td><td class="num">' + display(num(l.nesine_oran)) + '</td><td class="num">' + pct(probability(l.olasilik)) + '</td></tr>').join("");
     return '<article class="panel"><div class="panel-head"><h2>' + escapeHtml(first.kupon) + '</h2><span class="source">Kupon ' + escapeHtml(first.kupon_no) + '</span></div>' +
-      '<div class="padded"><p class="muted">' + escapeHtml(first.tarih) + ' · ' + lines.length + ' bacak</p><div class="tags"><span class="tag">Toplam oran ' +
+      '<div class="padded"><p class="muted">' + escapeHtml(dateRange) + ' · ' + lines.length + ' bacak</p><div class="tags"><span class="tag">Toplam oran ' +
       display(num(first.kupon_toplam_oran)) + '</span><span class="tag">Tutma olasılığı ' + pct(probability(first.kupon_tutma_olasiligi)) + '</span></div></div>' +
       '<div class="scroll"><table><thead><tr><th>Maç</th><th>Seçim</th><th>Oran</th><th>Olasılık</th></tr></thead><tbody>' + rows + '</tbody></table></div></article>';
   }).join("");
