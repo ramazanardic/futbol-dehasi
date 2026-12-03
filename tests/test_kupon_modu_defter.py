@@ -31,7 +31,8 @@ def _load(name: str):
 
 
 def _leg(code, odds, p, name="2.5 Alt", **kw):
-    return {"code": code, "match": f"Ev{code} - Dep{code}", "name": name, "odds": odds, "p": p, "tier": "keskin", **kw}
+    return {"code": code, "match": f"Ev{code} - Dep{code}", "name": name, "odds": odds, "p": p,
+            "offered": True, "tier": "keskin", **kw}
 
 
 BANKO5 = [_leg(i, 1.28, 0.70) for i in range(5)]

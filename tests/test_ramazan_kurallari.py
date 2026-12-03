@@ -176,7 +176,7 @@ def test_leg_count_limits():
 
 
 def test_guard_rejects_single_and_seven_leg_banko():
-    good = [_leg(i, "2.5 Alt", 1.28, 0.80, tier="keskin") for i in range(7)]
+    good = [_leg(i, "2.5 Alt", 1.28, 0.80, tier="keskin", offered=True) for i in range(7)]
     assert not KM.guard_legs(good[:1]).ok
     assert KM.guard_legs(good[:2]).ok
     assert KM.guard_legs(good[:6]).ok
@@ -209,7 +209,7 @@ def test_kupon_kur_does_not_force_model_legs_or_fallback_rounds():
 # ---------------------------------------------------------------- 7) varsayılan 20+ oranlı kupon yok
 
 def test_banko_guard_rejects_20_plus_total_odds():
-    legs = [_leg(i, "2.5 Alt", 1.80, 0.95, tier="keskin") for i in range(6)]  # 1,8^6 ≈ 34
+    legs = [_leg(i, "2.5 Alt", 1.80, 0.95, tier="keskin", offered=True) for i in range(6)]  # 1,8^6 ≈ 34
     res = KM.guard_legs(legs)
     assert not res.ok and any("20+" in e for e in res.errors)
     assert S.BANKO_MAX_TOTAL_ODDS == 20.0

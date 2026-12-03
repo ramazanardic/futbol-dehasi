@@ -130,20 +130,33 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
         pb = blend_probability(family_of(str(name)), float(p_model), float(p_sharp))
         if pb is not None:
             p = min(p, pb) if p > 0 else pb
-    ref = str(_get(obj, "reference", default="") or "")
+    ref = str(_get(obj, "reference", default="") or "").strip()
     tier = _get(obj, "tier", default=None)
     sharp = _get(obj, "sharp_ref", default=None)
     if sharp is None:
-        # nesine_kupon: tier "keskin"/"orta"; diğer kaynaklar: "[orta]" etiketi ya da ESPN/model referansı keskin değil
-        sharp = (tier == "keskin") if tier is not None else not (ref.endswith("[orta]") or ref.upper().startswith(("ESPN", "MODEL")))
+        # nesine_kupon: tier "keskin"/"orta"; doğrulama alanı tamamen boşsa fail-closed (False)
+        if tier is not None:
+            sharp = str(tier).strip().lower() == "keskin"
+        elif ref:
+            ref_u = ref.upper()
+            sharp = not (
+                ref.endswith("[orta]")
+                or "[ORTA]" in ref_u
+                or ref_u.startswith(("ESPN", "MODEL", "NESINE", "NESİNE"))
+            )
+        else:
+            sharp = False
     off = _get(obj, "offered", default=None)
     if offered is not None:
         o2 = offered(code, _get(obj, "key", default=None), str(name) if name else None)
         if o2 is not None:
             off = o2
     flags = tuple(_get(obj, "red_flags", default=()) or ())
-    if _get(obj, "odds_is_estimated", default=False):
+    est = _get(obj, "odds_is_estimated", default=None)
+    if est is True:
         off = False
+    elif off is None and est is False:
+        off = True
     direct = _get(obj, "direct", default=None)
     league = _get(obj, "league", "lig", default=None)
     p_draw = _get(obj, "p_draw", default=None)
@@ -151,7 +164,7 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
     if p_draw is None and isinstance(f1x2, (list, tuple)) and len(f1x2) == 3:
         p_draw = f1x2[1]
     p_over25 = _get(obj, "p_over25", default=None)
-    return BankoLeg(match_id=str(code), label=label, odds=odds, p=p, offered=True if off is None else bool(off),
+    return BankoLeg(match_id=str(code), label=label, odds=odds, p=p, offered=bool(off),
                     sharp_ref=bool(sharp), live=bool(_get(obj, "live", default=False)),
                     p_market=_get(obj, "p_market", "market_prob", default=None), red_flags=flags,
                     direct=None if direct is None else bool(direct), league=str(league) if league else None,
@@ -216,7 +229,8 @@ def honest_line(res: GuardResult, stake: float | None = None) -> str:
 def target_reachable(target: float, mode: str = DEFAULT_MODE, leg_margin: float = 0.12) -> bool:
     """Bu mod bu hedef orana kaba olarak ulaşabilir mi (her bacak min_prob'da, Nesine payı ≈ %12)."""
     pol = policy(mode)
-    leg = min(pol.max_leg_odds, 1.0 / (pol.min_prob * (1.0 + leg_margin)))
+    denom = pol.min_prob * (1.0 + leg_margin)
+    leg = pol.max_leg_odds if denom <= 0.0 else min(pol.max_leg_odds, 1.0 / denom)
     return leg ** pol.max_legs >= target - 1e-9
 
 

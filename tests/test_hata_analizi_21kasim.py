@@ -158,8 +158,10 @@ def test_select_high_odds_orders_by_ev():
 def test_yuksek_oran_mode_guard():
     pol = KM.policy("yuksek_oran")
     assert "yuksek_oran" in KM.MODES and pol.max_legs == S.HIGH_ODDS_MAX_LEGS
-    good = {"code": 1, "match": "A - B", "name": "İY/MS 1/1", "odds": 3.6, "p": 0.30, "direct": True}
-    bad = {"code": 2, "match": "C - D", "name": "MS 1", "odds": 1.9, "p": 0.6, "direct": True}
+    good = {"code": 1, "match": "A - B", "name": "İY/MS 1/1", "odds": 3.6, "p": 0.30, "direct": True,
+            "offered": True, "tier": "keskin"}
+    bad = {"code": 2, "match": "C - D", "name": "MS 1", "odds": 1.9, "p": 0.6, "direct": True,
+           "offered": True, "tier": "keskin"}
     assert KM.leg_mode_ok(good, "yuksek_oran")
     assert not KM.leg_mode_ok(bad, "yuksek_oran")
     res = KM.guard_legs([good], "yuksek_oran")

@@ -15,11 +15,14 @@ def _normalize_probs(probs: np.ndarray) -> np.ndarray:
     arr = np.asarray(probs, dtype=float)
     if arr.ndim != 2 or arr.shape[1] == 0:
         return arr
-    arr = np.nan_to_num(arr, nan=0.0, posinf=0.0, neginf=0.0)
-    arr = np.clip(arr, 0.0, None)
+    if not np.all(np.isfinite(arr)):
+        raise ValueError("Geçersiz olasılık dağılımı: NaN veya sonsuz değer içeriyor.")
+    if np.any(arr < 0.0):
+        raise ValueError("Geçersiz olasılık dağılımı: negatif olasılık içeriyor.")
     sums = arr.sum(axis=1, keepdims=True)
-    k = arr.shape[1]
-    return np.where(sums > 0.0, arr / np.where(sums > 0.0, sums, 1.0), 1.0 / k)
+    if np.any(sums <= 0.0):
+        raise ValueError("Geçersiz olasılık dağılımı: satır toplamı sıfır.")
+    return arr / sums
 
 
 def multiclass_log_loss(probs: np.ndarray, y_idx: np.ndarray) -> float:

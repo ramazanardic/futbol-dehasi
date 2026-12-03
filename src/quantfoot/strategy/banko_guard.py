@@ -254,7 +254,8 @@ def check_coupon(legs: Sequence[BankoLeg], open_exposure: Mapping[str | int, int
 
 def max_banko_total(n_legs: int, cfg: GuardConfig = DEFAULT, leg_margin: float = 0.12) -> float:
     """P ≥ min_prob bacaklarla ulaşılabilecek kaba en yüksek toplam oran (Nesine bacak başı pay ≈ %8–13)."""
-    leg = min(cfg.max_leg_odds, 1.0 / (cfg.min_prob * (1.0 + leg_margin)))
+    denom = cfg.min_prob * (1.0 + leg_margin)
+    leg = cfg.max_leg_odds if denom <= 0.0 else min(cfg.max_leg_odds, 1.0 / denom)
     return leg ** n_legs
 
 

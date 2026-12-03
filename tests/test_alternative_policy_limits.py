@@ -15,11 +15,11 @@ def test_target_plan_enforces_cash_caps_and_unique_matches():
     assert sum(plan.stakes) <= 150 and max(plan.stakes) <= 50
 
 
-def _inputs(tmp_path, rows):
+def _inputs(tmp_path, rows, extra_cols=None):
     f = tmp_path / "legs.csv"
     with f.open("w", newline="") as fh:
         writer = csv.writer(fh)
-        writer.writerow(["match_id", "selection", "odds", "prob"])
+        writer.writerow(["match_id", "selection", "odds", "prob", *(extra_cols or ())])
         writer.writerows(rows)
     return f
 
@@ -64,7 +64,8 @@ def test_positive_target_simulation_reports_actual_limits_and_preserves_reserve_
     monkeypatch.setattr(paths, "ai_area", lambda: tmp_path)
     monkeypatch.setattr(kp.KM, "open_exposure", lambda area: {})
     monkeypatch.setattr(kp, "risk_lines", lambda *args: [])
-    f = _inputs(tmp_path, [(f"M{i}", "MS 1", 1.40, .82) for i in range(6)])
+    f = _inputs(tmp_path, [(f"M{i}", "MS 1", 1.40, .82, "true", "keskin") for i in range(6)],
+                extra_cols=("offered", "tier"))
     monkeypatch.setattr(sys, "argv", ["kp", "--adaylar", str(f), "--kasa", "500", "--hedef-kat", "1.1",
                                       "--canli-rezerv", "100", "--gunluk-limit-oran", ".30", "--kupon-limit-oran", ".10"])
     kp.main()

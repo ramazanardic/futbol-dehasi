@@ -471,6 +471,7 @@ def candidates(
                 "korner_beklenen": s.get("korner_beklenen"),
                 "context": context, "key": s.get("key"),
                 "name": s.get("name", ""), "researched": researched, "tier": "keskin" if is_sharp else "orta",
+                "offered": True,
                 "ev_cal": round(p_cal * s["odds"] - 1.0, 4), "hard": hard,
                 "p1": p1, "p2": p2, "p_draw": p_draw, "p_over25": p_over25,
                 "mu_home": mu_home, "mu_away": mu_away,

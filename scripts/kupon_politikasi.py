@@ -112,11 +112,54 @@ def _active_exposure() -> dict:
         return {}
 
 
-def _guard_payload(leg: Leg) -> dict:
-    return {"code": leg.match_id, "name": leg.selection, "odds": leg.odds, "p": leg.prob}
+def _parse_opt_bool(val: Any) -> bool | None:
+    s = str(val or "").strip().lower()
+    if not s:
+        return None
+    if s in {"1", "true", "evet", "yes"}:
+        return True
+    if s in {"0", "false", "hayir", "hayır", "no"}:
+        return False
+    return None
 
 
-def mode_guard(coupons, mode: str, *, exposure=None) -> None:
+def _extract_leg_meta(df: pd.DataFrame) -> dict[tuple[str, str], dict[str, Any]]:
+    meta: dict[tuple[str, str], dict[str, Any]] = {}
+    bool_cols = ("offered", "sharp_ref", "direct")
+    str_cols = ("tier", "reference", "league")
+    present_bool = [c for c in bool_cols if c in df.columns]
+    present_str = [c for c in str_cols if c in df.columns]
+    if not present_bool and not present_str:
+        return meta
+    for r in df.itertuples(index=False):
+        code = str(getattr(r, "match_id", "")).strip()
+        sel = str(getattr(r, "selection", "")).strip()
+        if not (code and sel):
+            continue
+        info: dict[str, Any] = {}
+        for c in present_bool:
+            b = _parse_opt_bool(getattr(r, c, None))
+            if b is not None:
+                info[c] = b
+        for c in present_str:
+            v = str(getattr(r, c, "") or "").strip()
+            if v:
+                info[c] = v
+        if info:
+            meta[(code, sel)] = info
+    return meta
+
+
+def _guard_payload(leg: Leg, leg_meta: dict[tuple[str, str], dict[str, Any]] | None = None) -> dict:
+    payload = {"code": leg.match_id, "name": leg.selection, "odds": leg.odds, "p": leg.prob}
+    if leg_meta:
+        extra = leg_meta.get((leg.match_id, leg.selection))
+        if extra:
+            payload.update(extra)
+    return payload
+
+
+def mode_guard(coupons, mode: str, *, exposure=None, leg_meta=None) -> None:
     """Use the same gate for standard and target candidates before allocating."""
     exposure = _active_exposure() if exposure is None else exposure
     for ev in coupons:
@@ -124,7 +167,7 @@ def mode_guard(coupons, mode: str, *, exposure=None) -> None:
             if why := user_removed_reason(leg.selection):
                 ev.reasons.append(f"{mode} kuralı: {why}")
         if mode != "kapali":
-            res = KM.guard_legs([_guard_payload(l) for l in ev.legs], mode, open_exposure=exposure)
+            res = KM.guard_legs([_guard_payload(l, leg_meta) for l in ev.legs], mode, open_exposure=exposure)
             ev.reasons.extend(f"{mode} kuralı: {e}" for e in res.errors)
 
 
@@ -173,17 +216,20 @@ def main() -> None:
                        max_daily_frac=daily_tl / oyun_kasasi if oyun_kasasi else 0.0)
     exposure = _active_exposure()
 
+    leg_meta: dict[tuple[str, str], dict] = {}
+
     def eligible(c):
-        mode_guard([c], args.mod, exposure=exposure)
+        mode_guard([c], args.mod, exposure=exposure, leg_meta=leg_meta)
         return not c.reasons
 
     def allowed(leg):
         return not user_removed_reason(leg.selection) and (pol is None or (
-            leg.odds <= pol.max_leg_odds and KM.leg_mode_ok(_guard_payload(leg), args.mod)))
+            leg.odds <= pol.max_leg_odds and KM.leg_mode_ok(_guard_payload(leg, leg_meta), args.mod)))
 
     try:
         if args.bacaklar:
             df = read_legs(args.bacaklar)
+            leg_meta = _extract_leg_meta(df)
             groups = df.groupby("coupon", sort=False) if "coupon" in df.columns else [("kupon", df)]
             book = ExposureBook(oyun_kasasi, cfg)
             coupons, names = [], []
@@ -198,9 +244,11 @@ def main() -> None:
                 coupons.append(ev)
                 names.append(str(name))
         else:
-            cands = [leg for leg in to_legs(read_legs(args.adaylar)) if allowed(leg)]
+            df = read_legs(args.adaylar)
+            leg_meta = _extract_leg_meta(df)
+            cands = [leg for leg in to_legs(df) if allowed(leg)]
             coupons = [c for c, _ in build_daily_portfolio(cands, oyun_kasasi, n_coupons=args.adet, cfg=cfg)]
-            mode_guard(coupons, args.mod, exposure=exposure)
+            mode_guard(coupons, args.mod, exposure=exposure, leg_meta=leg_meta)
             names = [f"kupon {i + 1}" for i in range(len(coupons))]
     except (ValueError, OSError) as exc:
         ap.error(str(exc))

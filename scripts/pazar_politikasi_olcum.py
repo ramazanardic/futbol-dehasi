@@ -259,11 +259,14 @@ def main() -> None:
             tb, th = 0.75, 0.70
             lig_rows, closed = league_breakdown(p[a], y[a], dv[a], 0.75)
             closed = sorted({x["lig"] for x in lig_rows if x["n"] >= 150 and x["fark"] <= -0.03} | set(closed))
-            extra = {"yalniz_olculen_lig": True, "canli_28_29": {"n": 63, "tutan": 43, "ort_p": 0.748},
-                     "esik_kaynagi": "önceden tanımlı güvenlik kuralı"}
+            measured = sorted({x["lig"] for x in lig_rows})
             if not lig_rows:
                 previous_under = previous.get(name, {})
                 closed = previous_under.get("kapali_ligler", [])
+                measured = previous_under.get("olculen_ligler", [])
+            extra = {"yalniz_olculen_lig": True, "olculen_ligler": measured,
+                     "canli_28_29": {"n": 63, "tutan": 43, "ort_p": 0.748},
+                     "esik_kaynagi": "önceden tanımlı güvenlik kuralı"}
         if rm:
             karar = "kaldırıldı (Ramazan)"
             tb = th = None

@@ -71,13 +71,17 @@ def selection_name(line: float, side: str) -> str:
 def parse_selection(name: str) -> tuple[float, str] | None:
     """"Korner 9.5 Üst" / "Korner 9,5 Üst" -> (9.5, "Üst"). İlk yarı ("İY Korner ...") ve başka adlar None."""
     parts = (name or "").split()
-    if len(parts) != 3 or parts[0] != "Korner" or parts[2] not in ("Üst", "Alt"):
+    if len(parts) != 3:
+        return None
+    head = parts[0].replace("İ", "i").replace("I", "ı").lower()
+    side = parts[2].replace("İ", "i").replace("I", "ı").lower()
+    if head != "korner" or side not in ("üst", "alt"):
         return None
     try:
         line = float(parts[1].replace(",", "."))
     except ValueError:
         return None
-    return (line, parts[2]) if abs(line % 1 - 0.5) < 1e-9 else None
+    return (line, "Üst" if side == "üst" else "Alt") if abs(line % 1 - 0.5) < 1e-9 else None
 
 
 def load_params(path: Path | None = None) -> dict[str, Any]:

@@ -81,6 +81,14 @@ def _division(league: str | None) -> str | None:
         return None
 
 
+def _fold_key(name: str | None) -> str:
+    raw = " ".join((name or "").split())
+    if not raw:
+        return ""
+    dot = re.sub(r"(\d),(\d)", r"\1.\2", raw)
+    return dot.replace("İ", "i").replace("I", "ı").lower()
+
+
 def _policy_keys(name: str | None) -> tuple[str, ...]:
     raw = " ".join((name or "").split())
     if not raw:
@@ -94,9 +102,15 @@ def _policy_keys(name: str | None) -> tuple[str, ...]:
 def policy_entry(name: str | None, policy: dict[str, Any] | None = None) -> dict[str, Any] | None:
     pol = load_policy() if policy is None else policy
     sec = pol.get("secimler") or {}
-    for k in _policy_keys(name):
+    keys = _policy_keys(name)
+    for k in keys:
         if k in sec:
             return sec[k]
+    folded_sec = {_fold_key(sk): sv for sk, sv in sec.items()}
+    for k in keys:
+        fk = _fold_key(k)
+        if fk in folded_sec:
+            return folded_sec[fk]
     return None
 
 
@@ -125,8 +139,12 @@ def policy_reason(name: str | None, p: float | None, league: str | None = None, 
     div = _division(league)
     if div is not None and div in closed:
         return f"pazar politikası: {name} {div} liginde ölçümde zayıf (kapalı)"
-    if div is None and e.get("yalniz_olculen_lig") and banko:
-        return f"pazar politikası: {name} banko'da yalnız arşivde ölçülen liglerde"
+    if e.get("yalniz_olculen_lig") and banko:
+        if div is None:
+            return f"pazar politikası: {name} banko'da yalnız arşivde ölçülen liglerde"
+        measured = e.get("olculen_ligler")
+        if isinstance(measured, list) and div not in measured:
+            return f"pazar politikası: {name} banko'da yalnız arşivde ölçülen liglerde ({div} ölçülmedi)"
     return None
 
 
