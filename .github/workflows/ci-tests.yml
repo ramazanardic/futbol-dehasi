@@ -15,6 +15,11 @@ on:
       - "AGENTS.md"
       - "CLAUDE.md"
       - "GEMINI.md"
+      - "KURALLAR.md"
+      - "KUPON_REHBERI.md"
+      - "server.js"
+      - "package.json"
+      - "docs/index.html"
       - "docs/ORTAK_SISTEM.md"
   pull_request:
     branches: [main]
@@ -38,6 +43,13 @@ jobs:
           pip install -e . pytest lxml
       - name: Run full test suite
         run: pytest -q
+      - name: Syntax check and test JS/server
+        run: |
+          if command -v node >/dev/null 2>&1; then
+            node --check server.js
+            node --check terminal/app.js
+            node --test tests/js/test_terminal_archives.cjs
+          fi
       - name: Audit all accessible AI predictions and coupons (read-only)
         run: |
           python scripts/ai_history_audit.py --out /tmp/quantfoot-ai-audit

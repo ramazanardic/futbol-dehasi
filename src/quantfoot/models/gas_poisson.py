@@ -53,20 +53,40 @@ class GASPoissonModel:
             self.att[team] = self.att.get(team, 0.0) * self.offseason_reversion
             self.defn[team] = self.defn.get(team, 0.0) * self.offseason_reversion
 
-    def expected_goals(self, home: str, away: str, neutral: bool = False) -> tuple[float, float]:
+    def expected_goals(
+        self,
+        home: str,
+        away: str,
+        neutral: bool = False,
+        match_date: pd.Timestamp | None = None,
+    ) -> tuple[float, float]:
         """Return pre-match expected goals (lambda_home, mu_away)."""
         ah = self.att.get(home, 0.0)
         dh = self.defn.get(home, 0.0)
         aa = self.att.get(away, 0.0)
         da = self.defn.get(away, 0.0)
+        if match_date is not None:
+            if home in self.last_date and (match_date - self.last_date[home]).days >= self.offseason_days:
+                ah *= self.offseason_reversion
+                dh *= self.offseason_reversion
+            if away in self.last_date and (match_date - self.last_date[away]).days >= self.offseason_days:
+                aa *= self.offseason_reversion
+                da *= self.offseason_reversion
         hfa = 0.0 if neutral else self.home_adv
         lam = math.exp(float(np.clip(self.mu0 + hfa + ah - da, -2.5, 2.0)))
         mu = math.exp(float(np.clip(self.mu0 + aa - dh, -2.5, 2.0)))
         return lam, mu
 
-    def score_matrix(self, home: str, away: str, neutral: bool = False, max_goals: int = 8) -> np.ndarray:
+    def score_matrix(
+        self,
+        home: str,
+        away: str,
+        neutral: bool = False,
+        max_goals: int = 8,
+        match_date: pd.Timestamp | None = None,
+    ) -> np.ndarray:
         """Compute normalized (M+1, M+1) Dixon-Coles-adjusted score matrix."""
-        lam, mu = self.expected_goals(home, away, neutral=neutral)
+        lam, mu = self.expected_goals(home, away, neutral=neutral, match_date=match_date)
         g = np.arange(max_goals + 1)
         px = np.exp(-lam + g * math.log(lam) - gammaln(g + 1))
         py = np.exp(-mu + g * math.log(mu) - gammaln(g + 1))
@@ -78,9 +98,9 @@ class GASPoissonModel:
         mat /= np.sum(mat)
         return mat
 
-    def predict_1x2(self, home: str, away: str, neutral: bool = False) -> np.ndarray:
+    def predict_1x2(self, home: str, away: str, neutral: bool = False, match_date: pd.Timestamp | None = None) -> np.ndarray:
         """Return [P(H), P(D), P(A)] from the GAS score matrix."""
-        mat = self.score_matrix(home, away, neutral=neutral)
+        mat = self.score_matrix(home, away, neutral=neutral, match_date=match_date)
         return np.array(
             [
                 float(np.sum(np.tril(mat, -1))),

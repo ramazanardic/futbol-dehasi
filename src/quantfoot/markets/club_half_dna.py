@@ -63,10 +63,13 @@ _TEAM_ALIASES = {
 }
 
 
+_TR_MAP = str.maketrans("İIıŞşĞğÜüÖöÇç", "iiissgguuoocc")
+
+
 def normalize_club_name(name: str | None) -> str:
     if not name:
         return ""
-    s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode("ascii").lower()
+    s = unicodedata.normalize("NFKD", str(name).translate(_TR_MAP)).encode("ascii", "ignore").decode("ascii").lower()
     s = re.sub(r"\(k\)|\(kol\)|\(w\)|\(u\d+\)", " ", s)
     raw = " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
     if raw in _TEAM_ALIASES:

@@ -77,7 +77,7 @@ def load_season_history_overrides(
             if league_set is not None and div_code not in league_set:
                 continue
             try:
-                raw = pd.read_csv(csv_path, encoding="utf-8-sig", low_memory=False)
+                raw = pd.read_csv(csv_path, encoding="utf-8-sig", encoding_errors="replace", low_memory=False)
             except Exception:
                 logging.getLogger(__name__).warning("Sezon CSV okunamadı: %s", csv_path, exc_info=True)
                 continue
@@ -122,7 +122,7 @@ def load_matches(
     target_dir = Path(data_dir) if data_dir is not None else default_data_dir()
     csv_path = ensure_file(target_dir / "matches.csv", MATCHES_URL, refresh=refresh)
 
-    df = pd.read_csv(csv_path, low_memory=False)
+    df = pd.read_csv(csv_path, encoding="utf-8-sig", encoding_errors="replace", low_memory=False)
     df["MatchDate"] = pd.to_datetime(df["MatchDate"], errors="coerce")
     df = df.dropna(subset=["MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "FTResult"]).copy()
 
@@ -168,7 +168,7 @@ def load_tipsaudit(data_dir: Path | None = None, refresh: bool = False) -> pd.Da
     target_dir = Path(data_dir) if data_dir is not None else default_data_dir()
     csv_path = ensure_file(target_dir / "tipsaudit.csv", TIPSAUDIT_URL, refresh=refresh)
 
-    df = pd.read_csv(csv_path)
+    df = pd.read_csv(csv_path, encoding="utf-8-sig", encoding_errors="replace")
     df["kickoff_utc"] = pd.to_datetime(df["kickoff_utc"], errors="coerce")
     df["y"] = df["result"].astype(str).map(_TIPSAUDIT_RES_MAP)
 

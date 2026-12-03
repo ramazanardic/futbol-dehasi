@@ -210,8 +210,15 @@ def _make_soup(html: str) -> BeautifulSoup:
         return BeautifulSoup(html, "html.parser")
 
 
+_TR_MAP = str.maketrans("İIıŞşĞğÜüÖöÇç", "iiissgguuoocc")
+
+
+def _tr_lower(text: str) -> str:
+    return str(text or "").strip().translate(_TR_MAP).lower()
+
+
 def _norm_name(name: str) -> str:
-    s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode("ascii").lower()
+    s = unicodedata.normalize("NFKD", str(name).translate(_TR_MAP)).encode("ascii", "ignore").decode("ascii").lower()
     s = re.sub(r"\(k\)|\(kol\)|\(amt\)|\(w\)", " ", s)
     s = re.sub(r"[^a-z0-9]+", " ", s)
     s = _STOP_RE.sub(" ", s)
@@ -256,7 +263,7 @@ def extract_club_id(href: str | None) -> str | None:
 
 
 def _normalized_league_lookup() -> dict[str, list[str]]:
-    return {k.strip().lower(): v for k, v in TM_LEAGUE_MAP.items()}
+    return {_tr_lower(k): v for k, v in TM_LEAGUE_MAP.items()}
 
 
 _LEAGUE_MAP_LOWER = _normalized_league_lookup()
@@ -269,7 +276,7 @@ def resolve_tm_league_codes(league: str | None) -> list[str]:
     key = str(league).strip()
     if key in TM_LEAGUE_MAP:
         return list(TM_LEAGUE_MAP[key])
-    low = key.lower()
+    low = _tr_lower(key)
     if low in _LEAGUE_MAP_LOWER:
         return list(_LEAGUE_MAP_LOWER[low])
     upper = key.upper()
@@ -583,12 +590,14 @@ def annotate_club_absences(
     rec["def_core_out"] = sum(
         1
         for a in rec["critical_absences"]
-        if any(w in (a.get("pos") or "").lower() for w in ("stoper", "bek", "defans", "libero", "back", "defen"))
+        if (pos_l := _tr_lower(a.get("pos") or ""))
+        and "on libero" not in pos_l
+        and any(w in pos_l for w in ("stoper", "bek", "defans", "libero", "back", "defen"))
     )
     rec["att_core_out"] = sum(
         1
         for a in rec["critical_absences"]
-        if any(w in (a.get("pos") or "").lower() for w in ("santrafor", "forvet", "kanat", "on numara", "hücum", "wing", "forward"))
+        if any(w in _tr_lower(a.get("pos") or "") for w in ("santrafor", "forvet", "kanat", "on numara", "hucum", "wing", "forward"))
         or "TOP_SCORER" in a.get("importance", "")
     )
     return rec

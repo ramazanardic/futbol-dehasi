@@ -73,6 +73,23 @@ def build_telegram_message(
     lines: list[str] = []
     if mode == "alerts":
         lines.append(f"⚡ QuantFoot Canlı Uyarılar ({date_str})")
+    elif mode == "settle":
+        lines.append(f"✅ QuantFoot Sonuç Özeti ({date_str})")
+        sonuc_path = daily_dir / date_str / "takip_sonuc.json"
+        if sonuc_path.exists():
+            try:
+                sdata = json.loads(sonuc_path.read_text(encoding="utf-8"))
+                legs = sdata.get("legs") or sdata.get("results") or []
+                if isinstance(legs, list) and legs:
+                    hits = sum(1 for x in legs if str(x.get("result") or x.get("status") or "").lower() in ("win", "tuttu", "won"))
+                    lines.append(f"Sonuçlanan bacak: {hits}/{len(legs)} tuttu")
+                else:
+                    lines.append("Sonuç dosyası mevcut; özet bacak verisi yok.")
+            except (OSError, ValueError):
+                lines.append("Sonuç dosyası okunamadı.")
+        else:
+            lines.append("Bu gün için sonuç özeti henüz oluşturulmadı.")
+        lines.append("")
     else:
         lines += [
             f"📊 QuantFoot Günlük Bülten ({date_str})",

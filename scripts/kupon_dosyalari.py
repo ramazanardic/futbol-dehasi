@@ -4,13 +4,18 @@ import datetime as dt
 import json
 import math
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data.nesine import BETTING_DAY_START, TSI
 
 
 def coupon_group(path: Path) -> tuple[str, str]:
     parts = path.stem.split("_")
-    return parts[1], parts[2] if len(parts) >= 4 else "karma"
+    return parts[1], "_".join(parts[2:-1]) if len(parts) >= 4 else "karma"
 
 
 def latest_coupons(day: Path) -> dict[tuple[str, str], Path]:

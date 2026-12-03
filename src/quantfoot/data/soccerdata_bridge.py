@@ -447,12 +447,22 @@ def normalize_match_history_df(
         out["Division"] = "UNK"
 
     out["MatchDate"] = dt_series.dt.normalize()
-    out["MatchTime"] = dt_series.dt.strftime("%H:%M").where(dt_series.notna(), "")
+    match_time = dt_series.dt.strftime("%H:%M").where(dt_series.notna(), "")
+    if "Time" in df.columns:
+        raw_t = df["Time"].fillna("").astype(str).str.strip()
+        valid_t = raw_t.where(raw_t.str.match(r"^\d{1,2}:\d{2}"), "")
+        match_time = match_time.where(match_time.isin(["", "00:00"]) == False, valid_t).where(valid_t == "", valid_t).where(match_time == "", match_time)
+        # Prefer explicit Time column when dt_series had no time component (00:00 or empty)
+        use_time_col = (match_time.isin(["", "00:00"])) & (valid_t != "")
+        match_time = match_time.where(~use_time_col, valid_t)
+    out["MatchTime"] = match_time
 
     home_col = "home_team" if "home_team" in df.columns else "HomeTeam"
     away_col = "away_team" if "away_team" in df.columns else "AwayTeam"
-    out["HomeTeam"] = df[home_col].astype(str).map(lambda x: normalize_club_team(x, known_teams))
-    out["AwayTeam"] = df[away_col].astype(str).map(lambda x: normalize_club_team(x, known_teams))
+    home_raw = df[home_col].where(df[home_col].notna())
+    away_raw = df[away_col].where(df[away_col].notna())
+    out["HomeTeam"] = home_raw.map(lambda x: normalize_club_team(str(x), known_teams) if pd.notna(x) and str(x).strip() else np.nan)
+    out["AwayTeam"] = away_raw.map(lambda x: normalize_club_team(str(x), known_teams) if pd.notna(x) and str(x).strip() else np.nan)
 
     out["FTHome"] = _pick_first_col(df, ("FTHG", "HG", "FTHome"))
     out["FTAway"] = _pick_first_col(df, ("FTAG", "AG", "FTAway"))
@@ -538,7 +548,7 @@ def merge_match_history(base_df: pd.DataFrame, extra_df: pd.DataFrame) -> pd.Dat
     return combined
 
 
-def summarize_understat_teams(team_match_df: pd.DataFrame) -> pd.DataFrame:
+def summarize_understat_teams(team_match_df: pd.DataFrame, *, asof: str | dt.date | None = None) -> pd.DataFrame:
     """Aggregate ``Understat.read_team_match_stats()`` into per-team season xG/PPDA/deep summaries."""
     if team_match_df is None or team_match_df.empty:
         return pd.DataFrame(
@@ -560,6 +570,12 @@ def summarize_understat_teams(team_match_df: pd.DataFrame) -> pd.DataFrame:
         )
 
     df = team_match_df.reset_index().copy()
+    if asof is not None and "date" in df.columns:
+        cutoff = pd.Timestamp(asof)
+        m_dates = pd.to_datetime(df["date"], errors="coerce")
+        df = df[m_dates.notna() & (m_dates.dt.normalize() < cutoff.normalize())]
+        if df.empty:
+            return pd.DataFrame()
     rows: list[dict[str, Any]] = []
     for _, r in df.iterrows():
         for side, opp in (("home", "away"), ("away", "home")):
@@ -586,8 +602,11 @@ def summarize_understat_teams(team_match_df: pd.DataFrame) -> pd.DataFrame:
     if long_df.empty:
         return pd.DataFrame()
 
+    grp_cols = [c for c in ("league", "season", "team") if long_df[c].notna().any()] or ["team"]
+    if len(long_df[["season"]].dropna().drop_duplicates()) <= 1 and len(long_df[["league"]].dropna().drop_duplicates()) <= 1:
+        grp_cols = ["team"]
     grp = (
-        long_df.groupby("team", as_index=False)
+        long_df.groupby(grp_cols, as_index=False)
         .agg(
             matches=("gf", "count"),
             goals_for=("gf", "sum"),
@@ -730,12 +749,14 @@ def parse_espn_summary_matchsheet(
         if not team_name:
             continue
 
+        ha = teams_block[idx].get("homeAway") if idx < len(teams_block) else None
+        is_home = (ha == "home") if ha in ("home", "away") else (idx == 0)
         rec: dict[str, Any] = {
             "league": league,
             "season": season,
             "game": game,
             "team": team_name,
-            "is_home": idx == 0,
+            "is_home": is_home,
             "venue": venue_info.get("fullName"),
             "attendance": game_info.get("attendance"),
             "capacity": venue_info.get("capacity"),
@@ -767,6 +788,8 @@ def parse_espn_summary_lineup(
         team_name = (roster_block.get("team") or {}).get("displayName")
         if not team_name and idx < len(box_teams):
             team_name = (box_teams[idx].get("team") or {}).get("displayName")
+        ha = roster_block.get("homeAway") or (box_teams[idx].get("homeAway") if idx < len(box_teams) else None)
+        is_home = (ha == "home") if ha in ("home", "away") else (idx == 0)
         for p in roster_block.get("roster") or []:
             athlete = p.get("athlete") or {}
             player_name = athlete.get("displayName")
@@ -777,7 +800,7 @@ def parse_espn_summary_lineup(
                 "season": season,
                 "game": game,
                 "team": team_name or f"team_{idx}",
-                "is_home": idx == 0,
+                "is_home": is_home,
                 "player": player_name,
                 "position": (p.get("position") or {}).get("name"),
                 "position_abbr": (p.get("position") or {}).get("abbreviation"),
@@ -1180,7 +1203,7 @@ class SoccerDataClient:
 
         frames: list[pd.DataFrame] = []
         for _, m in sched.iterrows():
-            url = f"http://site.api.espn.com/apis/site/v2/sports/soccer/{m['league_id']}/summary?event={m['game_id']}"
+            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{m['league_id']}/summary?event={m['game_id']}"
             filepath = reader.data_dir / f"Summary_{m['game_id']}.json"
             raw = reader.get(url, filepath)
             payload = json.load(raw)

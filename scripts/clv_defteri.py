@@ -99,9 +99,10 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  %95 GA=[{clv['ci_95_low']*100:+.2f}%, {clv['ci_95_high']*100:+.2f}%]")
         if s["corp_calibration"]:
             cc = s["corp_calibration"]
+            roi_txt = f"{s['flat_roi']*100:+.2f}%" if s.get("flat_roi") is not None else "yok"
             print(
                 f"  CORP Kalibrasyon: Brier={cc['brier']:.5f}, MCB={cc['mcb']:.5f}, "
-                f"DSC={cc['dsc']:.5f}, CORP_ECE={cc['corp_ece']:.5f}, ROI={s['flat_roi']*100:+.2f}%"
+                f"DSC={cc['dsc']:.5f}, CORP_ECE={cc['corp_ece']:.5f}, ROI={roi_txt}"
             )
     return 0
 

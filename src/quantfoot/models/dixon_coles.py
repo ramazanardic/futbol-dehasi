@@ -134,8 +134,8 @@ class TimeDecayedDixonColes:
         mu0 = params[2 * n_teams + 2]
         home_ind = 1.0 if is_home is None else is_home
 
-        eta_h = np.clip(mu0 + att_c[h_idx] - defn_c[a_idx] + h_adv * home_ind, -4.0, 3.0)
-        eta_a = np.clip(mu0 + att_c[a_idx] - defn_c[h_idx], -4.0, 3.0)
+        eta_h = np.clip(mu0 + att_c[h_idx] - defn_c[a_idx] + h_adv * home_ind, -3.0, 2.5)
+        eta_a = np.clip(mu0 + att_c[a_idx] - defn_c[h_idx], -3.0, 2.5)
         lam = np.exp(eta_h)
         mu = np.exp(eta_a)
 
@@ -144,14 +144,15 @@ class TimeDecayedDixonColes:
         tau[m01] = 1.0 + lam[m01] * rho
         tau[m10] = 1.0 + mu[m10] * rho
         tau[m11] = 1.0 - rho
-        if np.any(tau <= 1e-6):
-            return 1e9, np.zeros_like(params)
+        bad = tau <= 1e-6
+        tau_safe = np.where(bad, 1e-6, tau)
 
-        ll = w * (hg_eff * eta_h - lam + ag_eff * eta_a - mu + np.log(tau))
+        ll = w * (hg_eff * eta_h - lam + ag_eff * eta_a - mu + np.log(tau_safe))
+        barrier = np.sum(w[bad] * ((1e-6 - tau[bad]) ** 2) * 1e6) if np.any(bad) else 0.0
         reg = 0.5 * self.l2_reg * (np.sum(att**2) + np.sum(defn**2)) + 10.0 * (
             np.mean(att) ** 2 + np.mean(defn) ** 2
         )
-        nll = -np.sum(ll) + reg
+        nll = -np.sum(ll) + reg + barrier
 
         d_nll_d_eta_h = w * (lam - hg_eff)
         d_nll_d_eta_a = w * (mu - ag_eff)
@@ -160,17 +161,21 @@ class TimeDecayedDixonColes:
         d_tau_mu = np.zeros_like(mu)
         d_tau_rho = np.zeros_like(lam)
 
-        d_tau_lam[m00] = -mu[m00] * rho / tau[m00]
-        d_tau_mu[m00] = -lam[m00] * rho / tau[m00]
-        d_tau_rho[m00] = -lam[m00] * mu[m00] / tau[m00]
+        inv_tau = 1.0 / tau_safe
+        # Barrier derivative pushes tau upward whenever tau <= 1e-6; otherwise exact -d(log tau)/dtau.
+        g_scale = np.where(bad, 2e6 * (1e-6 - tau), inv_tau)
 
-        d_tau_lam[m01] = rho / tau[m01]
-        d_tau_rho[m01] = lam[m01] / tau[m01]
+        d_tau_lam[m00] = -mu[m00] * rho * g_scale[m00]
+        d_tau_mu[m00] = -lam[m00] * rho * g_scale[m00]
+        d_tau_rho[m00] = -lam[m00] * mu[m00] * g_scale[m00]
 
-        d_tau_mu[m10] = rho / tau[m10]
-        d_tau_rho[m10] = mu[m10] / tau[m10]
+        d_tau_lam[m01] = rho * g_scale[m01]
+        d_tau_rho[m01] = lam[m01] * g_scale[m01]
 
-        d_tau_rho[m11] = -1.0 / tau[m11]
+        d_tau_mu[m10] = rho * g_scale[m10]
+        d_tau_rho[m10] = mu[m10] * g_scale[m10]
+
+        d_tau_rho[m11] = -g_scale[m11]
 
         d_nll_d_eta_h -= w * d_tau_lam * lam
         d_nll_d_eta_a -= w * d_tau_mu * mu

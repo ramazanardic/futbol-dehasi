@@ -21,6 +21,7 @@ türetilir. openfootball CC0, openligadb (ODbL) — yine yalnız agregat yazıl�
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -33,7 +34,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data.oddsmath import _norm_team
 
 OUT = ROOT / "data" / "gfi"
-DEFAULT_DIR = Path("/workspace/gfi_import")
+DEFAULT_DIR = Path(os.environ.get("GFI_IMPORT_DIR") or (ROOT / "data" / "gfi" / "import"))
 FT_SINCE = "2023-07-01"  # FT taban oranı penceresi (son ~3 sezon)
 MIN_N = 60
 NOTE = ("# Kaynak: GLOBAL FOOTBALL INTELLIGENCE dışa aktarımı (28 Kas 2026). openfootball/football.json CC0; "
@@ -153,7 +154,7 @@ def archive_overlap(df: pd.DataFrame, matches_csv: Path) -> dict:
     k = df.day.astype(str) + "|" + df.nh.str[:6] + "|" + df.fh.astype(str) + "-" + df.fa.astype(str)
     inarch = k.isin(keys)
     arch_comps = set(ARCHIVE_COMP.values())
-    df = df.assign(arsivde=inarch | df.comp.isin(arch_comps) & False)
+    df = df.assign(arsivde=inarch)
     new = df[~inarch]
     return {"arsivde_var": int(inarch.sum()), "arsivde_yok": int((~inarch).sum()),
             "arsivde_yok_iy_skorlu": int(new.hh.notna().sum()),

@@ -125,15 +125,18 @@ def rates(row: dict, m: dict, league: dict | None = None, *, home_adv: bool = Fa
     w_sum = sum(weights)
     mh = sum(w * v[0] for w, v in zip(weights, views)) / w_sum
     ma = sum(w * v[1] for w, v in zip(weights, views)) / w_sum
+    scout = res.get("squad_scouting") or {}
+    scout_active = isinstance(scout, dict) and float(scout.get("confidence") or 0.0) >= 0.35
     flags = " ".join(res.get("flags") or []) + " " + " ".join(row.get("flags") or [])
-    for side, me in (("home", "Ev"), ("away", "Dep")):
-        t = th if side == "home" else ta
-        if t.get("top_scorer_out") or f"{me}: gol kralı" in flags or f"{me}: golcü eksik" in flags:
-            mh, ma = (mh * (1 - ABSENCE), ma) if side == "home" else (mh, ma * (1 - ABSENCE))
-            why.append(f"{me} golcüsü yok")
-        if t.get("gk1_out") or f"{me}: düzenli kaleci" in flags:
-            mh, ma = (mh, ma * (1 + ABSENCE)) if side == "home" else (mh * (1 + ABSENCE), ma)
-            why.append(f"{me} kalecisi yok")
+    if (not home_adv) or (not scout_active):
+        for side, me in (("home", "Ev"), ("away", "Dep")):
+            t = th if side == "home" else ta
+            if t.get("top_scorer_out") or f"{me}: gol kralı" in flags or f"{me}: golcü eksik" in flags:
+                mh, ma = (mh * (1 - ABSENCE), ma) if side == "home" else (mh, ma * (1 - ABSENCE))
+                why.append(f"{me} golcüsü yok")
+            if t.get("gk1_out") or f"{me}: düzenli kaleci" in flags:
+                mh, ma = (mh, ma * (1 + ABSENCE)) if side == "home" else (mh * (1 + ABSENCE), ma)
+                why.append(f"{me} kalecisi yok")
     if home_adv:
         w_mult = weather_goal_multiplier(res.get("weather") or row.get("weather"))
         if w_mult < 0.999:
@@ -145,8 +148,7 @@ def rates(row: dict, m: dict, league: dict | None = None, *, home_adv: bool = Fa
             mh *= float(fat.get("home_mult", 1.0))
             ma *= float(fat.get("away_mult", 1.0))
             why.append(fat.get("flag") or f"yorgunluk ({fat['fatigued_side']})")
-        scout = res.get("squad_scouting") or {}
-        if isinstance(scout, dict) and float(scout.get("confidence") or 0.0) >= 0.35:
+        if scout_active:
             gm = scout.get("scouting_goal_mult") or {}
             sh = float(gm.get("home", 1.0))
             sa = float(gm.get("away", 1.0))

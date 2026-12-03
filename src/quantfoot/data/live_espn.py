@@ -167,8 +167,11 @@ class LiveFixture:
     event_id: str | None = None
 
 
+_TR_MAP = str.maketrans("İIıŞşĞğÜüÖöÇç", "iiissgguuoocc")
+
+
 def _ascii_key(name: str) -> str:
-    norm = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    norm = unicodedata.normalize("NFKD", str(name).translate(_TR_MAP)).encode("ascii", "ignore").decode("ascii")
     cleaned = "".join(ch if ch.isalnum() else " " for ch in norm.lower())
     return " ".join(cleaned.split())
 
@@ -375,11 +378,18 @@ def sync_club_recent_results(
     if hist_df.empty:
         return hist_df
     known_teams = set(hist_df["HomeTeam"]).union(set(hist_df["AwayTeam"]))
-    max_csv_date = pd.to_datetime(hist_df["MatchDate"]).max()
+    dates_series = pd.to_datetime(hist_df["MatchDate"])
+    global_max_date = dates_series.max()
+    div_max_dates = (
+        hist_df.assign(_dt=dates_series).groupby("Division")["_dt"].max().to_dict()
+        if "Division" in hist_df.columns
+        else {}
+    )
     target_divs = [d for d in (divisions or ["E0", "E1", "SP1", "D1", "I1", "F1", "T1", "N1", "P1"]) if d in ESPN_CLUB_LEAGUES]
 
     def _sync_div(div_code: str) -> list[dict]:
         slug = ESPN_CLUB_LEAGUES[div_code]
+        max_csv_date = div_max_dates.get(div_code, global_max_date)
         rows: list[dict] = []
         try:
             t_resp = requests.get(f"{ESPN_LEAGUE_BASE}/{slug}/teams", timeout=10)
@@ -475,8 +485,15 @@ def load_international_history(
         ]
         if date_strs:
             extra_rows = []
+
+            def _safe_fetch_day(d_str: str) -> list[dict]:
+                try:
+                    return _fetch_espn_day(d_str)
+                except Exception:  # noqa: BLE001
+                    return []
+
             with ThreadPoolExecutor(max_workers=8) as pool:
-                for day_events in pool.map(_fetch_espn_day, date_strs):
+                for day_events in pool.map(_safe_fetch_day, date_strs):
                     for ev in day_events:
                         if ev["status"]["type"]["name"] != "STATUS_FULL_TIME":
                             continue

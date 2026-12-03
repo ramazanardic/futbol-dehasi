@@ -21,16 +21,20 @@ from scipy.special import gammaln
 def devig2(odds: tuple[float, float] | list[float]) -> float:
     """Power devig of a two-way quote; returns the fair probability of the first outcome."""
     a, b = float(odds[0]), float(odds[1])
-    lo, hi = 0.5, 3.0
+    if a <= 1.0 or b <= 1.0:
+        raise ValueError(f"Odds must exceed 1.0, got {odds!r}")
+    lo, hi = 0.1, 10.0
     k = 1.0
-    for _ in range(60):
+    for _ in range(70):
         k = (lo + hi) / 2
         s = (1 / a) ** k + (1 / b) ** k
         if s > 1:
             lo = k
         else:
             hi = k
-    return (1 / a) ** k
+    p = (1 / a) ** k
+    q = (1 / b) ** k
+    return p / (p + q)
 
 
 def com_pmf(lam: float, nu: float, n: int = 20) -> np.ndarray:
@@ -102,7 +106,11 @@ def fit_market(ou: dict) -> dict | None:
         if best is None or r.fun < best.fun:
             best = r
     mu, nu = math.exp(best.x[0]), min(max(math.exp(best.x[1]), 0.7), 1.4)
+    if abs(nu - math.exp(best.x[1])) > 1e-12:
+        mu, _ = fit_mean(tg, lambda m: com_from_mean(m, nu))
+    pmf_fit = com_from_mean(mu, nu)
+    rmse_fit = math.sqrt(sum((tail(pmf_fit, k) - v) ** 2 for k, v in tg.items()) / len(tg))
     mu1, _ = fit_mean(tg, lambda m: com_from_mean(m, 1.0))
-    return dict(targets=tg, mu=mu, nu=nu, rmse=math.sqrt(best.fun / len(tg)), mu_pois=mu1,
-                p6_com=tail(com_from_mean(mu, nu), 6), p6_pois=tail(com_from_mean(mu1, 1.0), 6),
-                p5_com=tail(com_from_mean(mu, nu), 5))
+    return dict(targets=tg, mu=mu, nu=nu, rmse=rmse_fit, mu_pois=mu1,
+                p6_com=tail(pmf_fit, 6), p6_pois=tail(com_from_mean(mu1, 1.0), 6),
+                p5_com=tail(pmf_fit, 5))

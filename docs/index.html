@@ -132,7 +132,7 @@
     <div class="brand">
       <div class="brand-dot"></div>
       <div>
-        <h1>QuantFoot — 7/24 Otonom Futbol İstihbarat Paneli</h1>
+        <h1>QuantFoot — Futbol Analiz ve Kalibrasyon Paneli</h1>
         <small id="metaLine">Yükleniyor...</small>
       </div>
     </div>
@@ -202,8 +202,14 @@
     let CURRENT_DAY = null;
     let ACTIVE_FILTER = "all";
 
-    const fmtPct = (v) => (v == null ? "-" : "%" + Math.round(v * 100));
-    const fmtPct1 = (v) => (v == null ? "-" : "%" + (v * 100).toFixed(1));
+    const fmtPct = (v) => (v == null || !Number.isFinite(Number(v)) ? "-" : "%" + Math.round(Number(v) * 100));
+    const fmtPct1 = (v) => (v == null || !Number.isFinite(Number(v)) ? "-" : "%" + (Number(v) * 100).toFixed(1));
+    const fmtNum = (v, d = 2) => (v == null || !Number.isFinite(Number(v)) ? "-" : Number(v).toFixed(d));
+    const fmtSignedPct1 = (v) => {
+      if (v == null || !Number.isFinite(Number(v))) return "-";
+      const pct = Number(v) * 100;
+      return (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+    };
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     function tierBadge(m) {
@@ -280,14 +286,14 @@
       }
       body.innerHTML = rows.map((m) => {
         const f1x2 = m.fair_1x2 ? `${fmtPct(m.fair_1x2[0])} / ${fmtPct(m.fair_1x2[1])} / ${fmtPct(m.fair_1x2[2])}` : "-";
-        const xg = m.mu_home != null ? `${m.mu_home.toFixed(2)}-${m.mu_away.toFixed(2)}` : "-";
+        const xg = m.mu_home != null && m.mu_away != null ? `${fmtNum(m.mu_home, 2)}-${fmtNum(m.mu_away, 2)}` : "-";
         const ouKg = `${fmtPct(m.p_o25)} / ${fmtPct(m.p_btts)}`;
-        const sc = (m.top_scores || []).slice(0, 2).map((x) => `${x[0]} ${fmtPct(x[1])}`).join(", ") || "-";
+        const sc = (m.top_scores || []).slice(0, 2).map((x) => `${esc(x[0])} ${fmtPct(x[1])}`).join(", ") || "-";
         const pk = m.best_pick
-          ? `<span class="pick-hi">${esc(m.best_pick.name || m.best_pick.selection)}</span> ${fmtPct(m.best_pick.prob)} @${m.best_pick.odds.toFixed(2)}`
+          ? `<span class="pick-hi">${esc(m.best_pick.name || m.best_pick.selection)}</span> ${fmtPct(m.best_pick.prob)} @${fmtNum(m.best_pick.odds, 2)}`
           : `<span class="muted">${esc(m.best_pick_note || "-")}</span>`;
-        const resTxt = `${fmtSideBrief(m.research?.home)} | ${fmtSideBrief(m.research?.away)}`;
-        return `<tr data-code="${m.code}">
+        const resTxt = esc(`${fmtSideBrief(m.research?.home)} | ${fmtSideBrief(m.research?.away)}`);
+        return `<tr data-code="${esc(m.code)}">
           <td>${esc((m.kickoff || "").slice(11, 16))}</td>
           <td class="muted">${esc(m.league)}</td>
           <td><strong>${esc(m.home)}</strong> - ${esc(m.away)}</td>
@@ -309,19 +315,19 @@
       const m = CURRENT_DAY.matches.find((x) => x.code === code);
       if (!m) return;
       const r = m.research || {};
-      const dossierUrl = `https://github.com/ramazanardic/futbol-dehasi/blob/main/reports/daily/${CURRENT_DAY.date}/mac_dosyalari/${m.code}.md`;
+      const dossierUrl = `https://github.com/ramazanardic/futbol-dehasi/blob/main/reports/daily/${encodeURIComponent(CURRENT_DAY.date)}/mac_dosyalari/${encodeURIComponent(m.code)}.md`;
       const flagsHtml = (m.flags || []).length
         ? `<div style="margin:10px 0;padding:10px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.84rem;">⚠ ${m.flags.map(esc).join(" · ")}</div>`
         : "";
       const selsRows = (m.top_selections || []).map((s) =>
-        `<tr><td>${esc(s.market)}</td><td><strong>${esc(s.selection)}</strong></td><td>${fmtPct1(s.prob)}</td><td>${s.odds.toFixed(2)}</td><td>${(s.ev * 100 >= 0 ? "+" : "") + (s.ev * 100).toFixed(1)}%</td><td>${s.direct ? "doğrudan" : "model"}</td></tr>`
+        `<tr><td>${esc(s.market)}</td><td><strong>${esc(s.selection)}</strong></td><td>${fmtPct1(s.prob)}</td><td>${fmtNum(s.odds, 2)}</td><td>${fmtSignedPct1(s.ev)}</td><td>${s.direct ? "doğrudan" : "model"}</td></tr>`
       ).join("");
       document.getElementById("modalContent").innerHTML = `
         <div class="modal-hdr">
           <div>
             <div class="muted" style="font-size:0.8rem;">${esc(m.kickoff)} · ${esc(m.league)}</div>
             <h2 style="margin:4px 0;">${esc(m.home)} - ${esc(m.away)}</h2>
-            <div>${tierBadge(m)} · xG: <strong>${m.mu_home != null ? `${m.mu_home.toFixed(2)} - ${m.mu_away.toFixed(2)}` : "-"}</strong> · <a href="${dossierUrl}" target="_blank" rel="noopener">Tam Maç Dosyası (GitHub) ↗</a></div>
+            <div>${tierBadge(m)} · xG: <strong>${m.mu_home != null && m.mu_away != null ? `${fmtNum(m.mu_home, 2)} - ${fmtNum(m.mu_away, 2)}` : "-"}</strong> · <a href="${esc(dossierUrl)}" target="_blank" rel="noopener">Tam Maç Dosyası (GitHub) ↗</a></div>
           </div>
           <button class="close-btn" id="closeModalBtn">Kapat</button>
         </div>
@@ -368,11 +374,11 @@
       box.innerHTML = files.flatMap((f) =>
         (f.coupons || []).map((c, idx) => `
           <div class="card">
-            <h3>${esc(f.file)} · Kupon ${idx + 1} (${c.nesine_odds}x · Tutma ${fmtPct1(c.probability)})</h3>
-            <div class="muted" style="font-size:0.8rem;margin-bottom:10px;">Alt sınır: ${fmtPct1(c.probability_low ?? c.probability)} · ${c.legs.length} maç (MBS ${c.min_mbs})</div>
-            ${c.legs.map((l) => `
+            <h3>${esc(f.file)} · Kupon ${idx + 1} (${esc(c.nesine_odds)}x · Tutma ${fmtPct1(c.probability)})</h3>
+            <div class="muted" style="font-size:0.8rem;margin-bottom:10px;">Alt sınır: ${fmtPct1(c.probability_low ?? c.probability)} · ${(c.legs || []).length} maç (MBS ${esc(c.min_mbs)})</div>
+            ${(c.legs || []).map((l) => `
               <div style="padding:7px 0;border-top:1px solid var(--border);font-size:0.84rem;">
-                <div><strong>${esc(l.match)}</strong> — <span class="pick-hi">${esc(l.selection)}</span> @${Number(l.odds).toFixed(2)} (${fmtPct(l.p)})</div>
+                <div><strong>${esc(l.match)}</strong> — <span class="pick-hi">${esc(l.selection)}</span> @${fmtNum(l.odds, 2)} (${fmtPct(l.p)})</div>
                 <div class="muted" style="font-size:0.76rem;">${esc(l.market)} · ${esc(l.reference)} · ${l.direct ? "doğrudan" : "model"}</div>
               </div>
             `).join("")}
@@ -392,22 +398,24 @@
         if (!st.n) return "";
         const realW = Math.min(100, Math.round((st.realized || 0) * 100));
         const predPos = Math.min(100, Math.round((st.mean_pred || 0) * 100));
-        return `<div class="bar-row"><span>${lbl} (${st.n})</span><div class="bar-track"><div class="bar-fill" style="width:${realW}%"></div><div class="bar-mark" style="left:${predPos}%"></div></div><span>${fmtPct1(st.realized)} / ${fmtPct1(st.mean_pred)}</span></div>`;
+        return `<div class="bar-row"><span>${esc(lbl)} (${st.n})</span><div class="bar-track"><div class="bar-fill" style="width:${realW}%"></div><div class="bar-mark" style="left:${predPos}%"></div></div><span>${fmtPct1(st.realized)} / ${fmtPct1(st.mean_pred)}</span></div>`;
       }).join("");
 
+      const fmtDelta = (v) => (v == null || !Number.isFinite(Number(v)) ? "-" : (Number(v) >= 0 ? "+" : "") + Number(v).toFixed(4));
+
       const srcRows = Object.entries(cal.sources || {}).map(([k, st]) =>
-        `<tr><td>${esc(k)}</td><td>${st.n}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${st.brier?.toFixed(4) ?? "-"}</td><td>${(st.sigma_delta >= 0 ? "+" : "") + st.sigma_delta.toFixed(4)}</td></tr>`
+        `<tr><td>${esc(k)}</td><td>${st.n ?? 0}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${fmtNum(st.brier, 4)}</td><td>${fmtDelta(st.sigma_delta)}</td></tr>`
       ).join("");
 
       const famRows = Object.entries(cal.families || {}).slice(0, 12).map(([k, st]) =>
-        `<tr><td>${esc(k)}${st.auto_block_warn ? " ⚠" : ""}</td><td>${st.n}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${st.brier?.toFixed(4) ?? "-"}</td><td>${(st.sigma_delta >= 0 ? "+" : "") + st.sigma_delta.toFixed(4)}</td></tr>`
+        `<tr><td>${esc(k)}${st.auto_block_warn ? " ⚠" : ""}</td><td>${st.n ?? 0}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${fmtNum(st.brier, 4)}</td><td>${fmtDelta(st.sigma_delta)}</td></tr>`
       ).join("");
 
       box.innerHTML = `
         <div class="card">
           <h3>Olasılık Kalibrasyonu (Çubuk: Gerçekleşen · Sarı Çizgi: Tahmin)</h3>
           ${bandsHtml}
-          <div class="muted" style="font-size:0.78rem;margin-top:10px;">Toplam: ${cal.total_matches_settled} maç, ${cal.overall.n} seçim · Brier: ${cal.overall.brier.toFixed(4)}</div>
+          <div class="muted" style="font-size:0.78rem;margin-top:10px;">Toplam: ${cal.total_matches_settled ?? 0} maç, ${cal.overall.n ?? 0} seçim · Brier: ${fmtNum(cal.overall.brier, 4)}</div>
         </div>
         <div class="card">
           <h3>Kaynak Bazlı Öğrenme & Dinamik Δσ</h3>
@@ -441,7 +449,7 @@
         if (!res.ok) throw new Error("Arşiv dizini yüklenemedi.");
         ROOT_DATA = await res.json();
         const ds = document.getElementById("dateSelect");
-        ds.innerHTML = (ROOT_DATA.dates || []).map((d) => `<option value="${d.date}">${d.date} (${d.summary.global_priced}/${d.summary.real_matches})</option>`).join("");
+        ds.innerHTML = (ROOT_DATA.dates || []).map((d) => `<option value="${esc(d.date)}">${esc(d.date)} (${d.summary.global_priced}/${d.summary.real_matches})</option>`).join("");
         ds.disabled = !(ROOT_DATA.dates || []).length;
         if (ds.disabled) {
           document.getElementById("metaLine").textContent = "Resmî sonuçları doğrulanmış arşiv günü yok. Canlı veri gösterilmez.";

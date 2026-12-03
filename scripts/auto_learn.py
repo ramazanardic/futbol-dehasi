@@ -11,11 +11,14 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.evaluation.auto_learn import run_auto_learn
 from quantfoot.paths import ai_area
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:

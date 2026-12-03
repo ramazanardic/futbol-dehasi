@@ -30,6 +30,11 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.paths import LazyAiArea, LazyAiName
 from quantfoot.settings import MAX_PLAUSIBLE_EV as SETTINGS_MAX_PLAUSIBLE_EV
@@ -1110,7 +1115,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                     parsed = fotmob.parse_details(raw_det)
                     res = rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
                     res["fotmob"] = parsed
-                    if parsed.get("lineup_type") == "official":
+                    if parsed.get("lineup_type") in ("official", "confirmed", "standard"):
                         for side in ("home", "away"):
                             lu_side = parsed.get(f"{side}_lineup") or {}
                             if lu_side.get("starters"):

@@ -6,11 +6,7 @@
  "gecerli": [
   "Korner 6.5 Üst",
   "Korner 7.5 Üst",
-  "Korner 8.5 Üst",
-  "Korner 10.5 Alt",
-  "Korner 11.5 Alt",
-  "Korner 12.5 Alt",
-  "Korner 13.5 Alt"
+  "Korner 8.5 Üst"
  ],
  "katsayi": [
   4.1331,
@@ -42,8 +38,12 @@
   "Korner 9.5 Üst": "doğrulama: P≥0,70 diliminde yalnız 39 maç; test: P≥0,70 diliminde yalnız 39 maç",
   "Korner 9.5 Alt": "doğrulama: P≥0,70 diliminde yalnız 2 maç; test: P≥0,70 diliminde yalnız 5 maç",
   "Korner 10.5 Üst": "doğrulama: P≥0,70 diliminde yalnız 1 maç; test: P≥0,70 diliminde yalnız 1 maç",
+  "Korner 10.5 Alt": "29 Kas canlı denetim (11/25, P %59,8) — Korner Alt bankodan çıkarıldı (KURALLAR §16)",
   "Korner 11.5 Üst": "doğrulama: P≥0,70 diliminde yalnız 0 maç; test: P≥0,70 diliminde yalnız 0 maç",
+  "Korner 11.5 Alt": "29 Kas canlı denetim (12/22, P %69,0) — Korner Alt bankodan çıkarıldı (KURALLAR §16)",
   "Korner 12.5 Üst": "doğrulama: P≥0,70 diliminde yalnız 0 maç; test: P≥0,70 diliminde yalnız 0 maç",
-  "Korner 13.5 Üst": "doğrulama: P≥0,70 diliminde yalnız 0 maç; test: P≥0,70 diliminde yalnız 0 maç"
+  "Korner 12.5 Alt": "29 Kas canlı denetim (4/10, P %74,5) — Korner Alt bankodan çıkarıldı (KURALLAR §16)",
+  "Korner 13.5 Üst": "doğrulama: P≥0,70 diliminde yalnız 0 maç; test: P≥0,70 diliminde yalnız 0 maç",
+  "Korner 13.5 Alt": "29 Kas canlı denetim (Alt serisi 27/57) — Korner Alt bankodan çıkarıldı (KURALLAR §16)"
  }
 }

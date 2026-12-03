@@ -93,7 +93,7 @@ def find_match(matches: list[dict], home: str, away: str, min_score: float = 0.7
 
 _STAT_KEYS = {"expected_goals": "xg", "total_shots": "shots", "ShotsOnTarget": "sot", "corners": "corners",
               "yellow_cards": "yellows", "YellowCards": "yellows", "yellowCards": "yellows",
-              "BallPossesion": "possession", "big_chance": "big_chances", "red_cards": "red"}
+              "BallPossesion": "possession", "BallPossession": "possession", "big_chance": "big_chances", "red_cards": "red"}
 
 
 def parse_details(payload: dict) -> dict[str, Any]:

@@ -133,12 +133,24 @@ def family_table(m: dict, games: dict | None = None, ft_only: bool = False, cali
     fams: dict[str, list[dict]] = {}
     priced = priced_selections(m, calibration)
     quotes = {s["key"]: s for s in priced if "key" in s}
-    for offer in m.get("offered_selections", priced):
-        selection = quotes.get(offer.get("key"), offer)
+    quotes_fb = {(s.get("name"), s.get("market"), s.get("selection")): s for s in priced}
+    seen_offers: set[tuple[Any, Any, Any, Any]] = set()
+    offers = list(m.get("offered_selections", priced))
+    for offer in offers:
+        sig = (offer.get("key"), offer.get("name"), offer.get("market"), offer.get("selection"))
+        seen_offers.add(sig)
+        fb = (offer.get("name"), offer.get("market"), offer.get("selection"))
+        selection = quotes.get(offer.get("key")) or quotes_fb.get(fb) or offer
         if "p" not in selection:
             selection = {**selection, "p": None}
-        family = selection.get("family") or market_family(selection["name"])
+        family = selection.get("family") or market_family(selection.get("name") or "")
         fams.setdefault(family, []).append(selection)
+    if "offered_selections" in m:
+        for s in priced:
+            sig = (s.get("key"), s.get("name"), s.get("market"), s.get("selection"))
+            if sig not in seen_offers:
+                family = s.get("family") or market_family(s.get("name") or "")
+                fams.setdefault(family, []).append(s)
     for label in m.get("untranslated_selections") or []:
         fams.setdefault("Eşlenemeyen Nesine pazarları", []).append(
             {"market": "", "selection": label, "p": None, "odds": None}
@@ -194,26 +206,29 @@ def to_markdown(date: str, items: list[tuple[dict, list[dict]]]) -> str:
           "Nesine’deki açık seçimler ailelerine göre listelenir. Takım geçmişi testi için oran ≥ 1,20 ve olasılık ≥ %55 gerekir. "
           "Takım geçmişi aynı bahsin iki takımın son maçlarında tutma oranını gösterir (ev sahibi evinde, "
           "deplasman deplasmanda). Borsa = doğrudan global fiyat, model = gol modelinden türetilmiş.", ""]
+    def _cell(val: Any) -> str:
+        return str(val).replace("|", "/").replace("\r", " ").replace("\n", " ")
+
     ev = lambda p, odds: "—" if p is None or odds is None else f"%{100 * (p * odds - 1):+.1f}"  # noqa: E731
     for row, table in items:
         if not table:
             continue
-        md += [f"## {row['kickoff'][11:16]} {row['match']} — {row['league']}", ""]
+        md += [f"## {_cell(row['kickoff'][11:16])} {_cell(row['match'])} — {_cell(row['league'])}", ""]
         md += [f"**En yüksek 5 aile olasılığı** · {format_top_five(row.get('en_yuksek_5'))}", ""]
         best = best_families(table)
         if best:
-            md += ["**En uygun aileler:** " + " · ".join(f"{fam}: {r['label']} ({pct(r['p'])}, {r['odds']:.2f}, {r['verdict']})"
+            md += ["**En uygun aileler:** " + " · ".join(f"{_cell(fam)}: {_cell(r['label'])} ({pct(r['p'])}, {r['odds']:.2f}, {_cell(r['verdict'])})"
                                                           for fam, r in best), ""]
         md += ["| Aile | Seçim | Olasılık | Oran | Beklenen değer | Fiyat | Takım geçmişi | İşaret |", "|---|---|---|---|---|---|---|---|"]
         for f in table:
             if f["suitable"]:
                 for i, r in enumerate(f["suitable"]):
-                    md.append(f"| {f['family'] if i == 0 else ''} | {r['label']} | {pct(r['p'])} | {r['odds']:.2f} | {ev(r['p'], r['odds'])} | "
-                              f"{'borsa' if r['direct'] else 'model'} | {pct(r['hist'])} ({r['n']}) | {r['verdict']} |")
+                    md.append(f"| {_cell(f['family']) if i == 0 else ''} | {_cell(r['label'])} | {pct(r['p'])} | {r['odds']:.2f} | {ev(r['p'], r['odds'])} | "
+                              f"{'borsa' if r['direct'] else 'model'} | {pct(r['hist'])} ({r['n']}) | {_cell(r['verdict'])} |")
             for i, r in enumerate(f["other"]):
                 odds = f"{r['odds']:.2f}" if r["odds"] is not None else "—"
-                md.append(f"| {f['family'] if i == 0 and not f['suitable'] else ''} | {r['label']} | "
-                          f"{pct(r['p'])} | {odds} | {ev(r['p'], r['odds'])} | | | {r['reason']} |")
+                md.append(f"| {_cell(f['family']) if i == 0 and not f['suitable'] else ''} | {_cell(r['label'])} | "
+                          f"{pct(r['p'])} | {odds} | {ev(r['p'], r['odds'])} | | | {_cell(r['reason'])} |")
         md.append("")
     return "\n".join(md)
 
@@ -231,7 +246,11 @@ def build_day(date: str, *, window: str | None = None) -> Path:
         if (m.get("price_tier") == "ozel_bahis" or dt.datetime.fromisoformat(m["kickoff_iso"]) <= now
                 or not in_window(m["kickoff"], window)):
             continue
-        row = by_code.get(code) or {"kickoff": m["kickoff"], "match": f"{m['home']} - {m['away']}", "league": m["league"]}
+        row = by_code.get(code)
+        if row is None:
+            row = {"code": m["code"], "kickoff": m["kickoff"], "match": f"{m['home']} - {m['away']}", "league": m["league"]}
+            rows.append(row)
+            by_code[code] = row
         games, ft_only = games_for(m, row) if m.get("status") == "fiyatlandı" else (None, False)
         table = family_table(m, games, ft_only, cal)
         row["families"] = table

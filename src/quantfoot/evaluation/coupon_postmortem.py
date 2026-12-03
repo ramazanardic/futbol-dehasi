@@ -115,7 +115,7 @@ def legs_bucket(n: int) -> str:
 
 
 def parse_tl(text) -> float:
-    """'1.010,09 TL' / '5,72' / 1.5 -> float (Turkish thousands '.' and decimal ',')."""
+    """'1.010,09 TL' / '5,72' / '1.50' / 1.5 -> float."""
     if text is None:
         return 0.0
     if isinstance(text, (int, float)):
@@ -123,7 +123,11 @@ def parse_tl(text) -> float:
     s = str(text).replace("TL", "").strip()
     if not s or s.lower() == "nan":
         return 0.0
-    return float(s.replace(".", "").replace(",", "."))
+    if "," in s:
+        return float(s.replace(".", "").replace(",", "."))
+    if re.fullmatch(r"[+-]?\d{1,3}(?:\.\d{3})+", s):
+        return float(s.replace(".", ""))
+    return float(s)
 
 
 def implied_prob(odds: float, overround: float) -> float:

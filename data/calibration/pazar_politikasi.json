@@ -448,6 +448,18 @@
    "karar": "tut (P≥%70)",
    "gerekce": "arşiv testi (2024-07+) P≥0,70'te kalibre (fark −0,5..−1,8 puan); canlıda kötü sinyal yok (7.5 Üst 3/3). P<0,70 ölçülmedi → hedef kuponda da P≥%70"
   },
+  "Korner 9.5 Üst": {
+   "banko_min_p": null,
+   "hedef_min_p": null,
+   "karar": "az örnek (kapalı)",
+   "gerekce": "korner_olcum.py testinde P≥0,70 diliminde yetersiz örnek (39/39)"
+  },
+  "Korner 9.5 Alt": {
+   "banko_min_p": null,
+   "hedef_min_p": null,
+   "karar": "az örnek (kapalı)",
+   "gerekce": "korner_olcum.py testinde P≥0,70 diliminde yetersiz örnek (2/5)"
+  },
   "Korner 10.5 Alt": {
    "banko_min_p": null,
    "hedef_min_p": null,

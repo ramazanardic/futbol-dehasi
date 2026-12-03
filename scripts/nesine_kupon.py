@@ -28,6 +28,7 @@ from collections.abc import Callable
 import datetime as dt
 import json
 import math
+import os
 import re
 from functools import lru_cache
 from itertools import product
@@ -227,7 +228,10 @@ def research_notes_section(notes: dict, matches: list[dict]) -> list[str]:
     day_codes = {str(m["code"]) for m in matches}
     mine = {c: n for c, n in (notes or {}).items() if c in day_codes}
     if not mine:
-        return ["> Bu gün için araştırma notu yok (tahminler/grokbottahmin/arastirma/): bacaklar yalnız modelle seçildi; not yoksa kural değişmez.", ""]
+        return [
+            f"> Bu gün için araştırma notu yok (tahminler/{os.environ.get('QUANTFOOT_AI') or '<ai>'}/arastirma/): bacaklar yalnız modelle seçildi; not yoksa kural değişmez.",
+            "",
+        ]
     out = [f"> Araştırma notu: {len(mine)} maç için var (veto = bacak kupona girmez, uyarı = işaretlenir; not olasılığı yükseltemez)."]
     for c, n in mine.items():
         for d in n.get("bacak_kararlari") or []:
@@ -1321,7 +1325,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     )
     kickoff = {int(m["code"]): dt.datetime.fromisoformat(m["kickoff_iso"]) for m in matches}
     by_code = {int(m["code"]): m for m in matches}
-    # Araştırma notları (tahminler/grokbottahmin/arastirma/<gün>/): yalnız veto (elenir) ve uyarı (işaret); P'ye dokunmaz.
+    # Araştırma notları (tahminler/<ai>/arastirma/<gün>/): yalnız veto (elenir) ve uyarı (işaret); P'ye dokunmaz.
     notes = AN.load_day(args.tarih, root=AI_AREA / "arastirma")
     now = dt.datetime.now(TSI)
     if pol.name == "banko":

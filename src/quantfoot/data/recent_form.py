@@ -164,20 +164,20 @@ def build_index(pool: list[dict]) -> dict[str, list[dict]]:
     return idx
 
 
-_TOK_CACHE: dict[int, dict[str, set[str]]] = {}
+_TOK_CACHE: dict[tuple[int, int, tuple[str, ...]], dict[str, set[str]]] = {}
 
 
 def _token_index(idx: dict[str, list[dict]]) -> dict[str, set[str]]:
-    tid = id(idx)
-    if tid not in _TOK_CACHE:
+    sig = (id(idx), len(idx), tuple(sorted(idx)[:6]))
+    if sig not in _TOK_CACHE:
         t: dict[str, set[str]] = {}
         for k in idx:
             for w in k.split():
                 if len(w) >= 4:
                     t.setdefault(w, set()).add(k)
         _TOK_CACHE.clear()
-        _TOK_CACHE[tid] = t
-    return _TOK_CACHE[tid]
+        _TOK_CACHE[sig] = t
+    return _TOK_CACHE[sig]
 
 
 def resolve_team(name: str, idx: dict[str, list[dict]], cache: dict | None = None) -> str | None:

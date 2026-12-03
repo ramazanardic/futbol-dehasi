@@ -9,6 +9,7 @@ Turkish weather warnings only when kick-off conditions exceed severe thresholds.
 from __future__ import annotations
 
 import datetime as dt
+import re
 from typing import Any
 
 import requests
@@ -149,16 +150,25 @@ CITY_COORDS: dict[str, tuple[float, float]] = {
 }
 
 
+_TR_LOWER_MAP = str.maketrans("İIıŞşĞğÜüÖöÇç", "iiissgguuoocc")
+
+
+def _tr_ascii_lower(text: str) -> str:
+    return str(text or "").strip().translate(_TR_LOWER_MAP).lower()
+
+
 def resolve_coords(league: str = "", city: str | None = None) -> tuple[float, float] | None:
     """Resolve approximate stadium/league coordinates for Open-Meteo lookup."""
     if city:
-        low_c = str(city).strip().lower()
+        low_c = _tr_ascii_lower(city)
         for k, coords in CITY_COORDS.items():
-            if k in low_c:
+            ak = _tr_ascii_lower(k)
+            if re.search(rf"(?<![a-z0-9]){re.escape(ak)}(?![a-z0-9])", low_c):
                 return coords
-    low_l = str(league).replace("İ", "i").replace("I", "i").lower()
+    low_l = _tr_ascii_lower(league)
     for country, coords in COUNTRY_COORDS.items():
-        if country in low_l:
+        ac = _tr_ascii_lower(country)
+        if re.search(rf"(?<![a-z0-9]){re.escape(ac)}(?![a-z0-9])", low_l):
             return coords
     return None
 

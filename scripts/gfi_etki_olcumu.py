@@ -61,7 +61,7 @@ def _s(d: dict) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dir", type=Path, default=gt.DEFAULT_DIR)
-    ap.add_argument("--rows", type=Path, default=ROOT / "tahminler/grokbottahmin/2026-11-28/surum_denetimi/rows.json")
+    ap.add_argument("--rows", type=Path, required=True, help="Ölçülecek satır JSON dosyası (ör. tahminler/<ai>/<tarih>/surum_denetimi/rows.json)")
     ap.add_argument("--sonuc", type=Path, default=Path("/workspace/fd_denetim_2026-11-28/sonuc"))
     ap.add_argument("--out", type=Path, default=ROOT / "reports/research/gfi_etki_2026-11-28.json")
     args = ap.parse_args()

@@ -101,36 +101,53 @@ def evaluate_system(
     # Her alt-küme boyutu m için min/max ödeme + n <= 12 için kesin p_profit hesabı
     hit_table: dict[int, tuple[float, float]] = {}
     p_profit = 0.0
-    for m in range(min(clean_sizes), n + 1):
-        lo = float("inf")
-        hi = 0.0
-        for sub in itertools.combinations(range(n), m):
-            sub_pay = 0.0
-            for k in clean_sizes:
-                if k <= m:
-                    for comb in itertools.combinations(sub, k):
-                        sub_pay += math.prod(odds[i] for i in comb) * stake_per_col
-            if sub_pay < lo:
-                lo = sub_pay
-            if sub_pay > hi:
-                hi = sub_pay
-            if n <= 12 and sub_pay > total_cost + 1e-9:
-                sub_set = set(sub)
-                p_sub = math.prod(probs[i] if i in sub_set else (1.0 - probs[i]) for i in range(n))
-                p_profit += p_sub
-        hit_table[m] = (round(lo, 2), round(hi, 2))
+    if n <= 12:
+        for m in range(min(clean_sizes), n + 1):
+            lo = float("inf")
+            hi = 0.0
+            for sub in itertools.combinations(range(n), m):
+                sub_pay = 0.0
+                for k in clean_sizes:
+                    if k <= m:
+                        for comb in itertools.combinations(sub, k):
+                            sub_pay += math.prod(odds[i] for i in comb) * stake_per_col
+                if sub_pay < lo:
+                    lo = sub_pay
+                if sub_pay > hi:
+                    hi = sub_pay
+                if sub_pay > total_cost + 1e-9:
+                    sub_set = set(sub)
+                    p_sub = math.prod(probs[i] if i in sub_set else (1.0 - probs[i]) for i in range(n))
+                    p_profit += p_sub
+            hit_table[m] = (round(lo, 2), round(hi, 2))
+        exp_ret = 0.0
+        for k in clean_sizes:
+            for comb in itertools.combinations(range(n), k):
+                exp_ret += math.prod(probs[i] * odds[i] for i in comb) * stake_per_col
+    else:
+        # O(n * k): tüm olasılıklar > 0 iken en düşük m-ödemesi en küçük m orandan, en yüksek m-ödemesi en büyük m orandan gelir.
+        def _esf_sum(vals: list[float], max_k: int) -> list[float]:
+            dp = [1.0] + [0.0] * max_k
+            for v in vals:
+                for k in range(max_k, 0, -1):
+                    dp[k] += dp[k - 1] * v
+            return dp
 
-    # Eğer n > 12 ise p_profit alt sınırı: min ödeme > maliyet olan ilk m'nin kuyruk olasılığı
-    if n > 12:
+        asc_odds = sorted(odds)
+        desc_odds = asc_odds[::-1]
+        max_k = max(clean_sizes)
+        for m in range(min(clean_sizes), n + 1):
+            dp_lo = _esf_sum(asc_odds[:m], min(max_k, m))
+            dp_hi = _esf_sum(desc_odds[:m], min(max_k, m))
+            lo = sum(dp_lo[k] * stake_per_col for k in clean_sizes if k <= m)
+            hi = sum(dp_hi[k] * stake_per_col for k in clean_sizes if k <= m)
+            hit_table[m] = (round(lo, 2), round(hi, 2))
         for m in range(min(clean_sizes), n + 1):
             if hit_table[m][0] > total_cost + 1e-9:
                 p_profit = p_tail[m]
                 break
-
-    exp_ret = 0.0
-    for k in clean_sizes:
-        for comb in itertools.combinations(range(n), k):
-            exp_ret += math.prod(probs[i] * odds[i] for i in comb) * stake_per_col
+        dp_exp = _esf_sum([probs[i] * odds[i] for i in range(n)], max_k)
+        exp_ret = sum(dp_exp[k] * stake_per_col for k in clean_sizes)
 
     max_payout = hit_table[n][1]
     return SystemEvaluation(

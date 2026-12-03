@@ -52,13 +52,15 @@ def nb_over(mean: np.ndarray | float, var_mean: np.ndarray | float, line: float)
     mean = np.atleast_1d(np.asarray(mean, float))
     vm = np.broadcast_to(np.asarray(var_mean, float), mean.shape)
     k = math.floor(line)
-    out = np.empty_like(mean)
-    nbm = vm > 1.0 + 1e-6
+    out = np.zeros_like(mean)
+    pos = mean > 0.0
+    nbm = pos & (vm > 1.0 + 1e-6)
+    pm = pos & ~nbm
     if nbm.any():
         r = mean[nbm] / (vm[nbm] - 1.0)
         out[nbm] = nbinom.sf(k, r, r / (r + mean[nbm]))
-    if (~nbm).any():
-        out[~nbm] = poisson.sf(k, mean[~nbm])
+    if pm.any():
+        out[pm] = poisson.sf(k, mean[pm])
     return out
 
 
@@ -67,12 +69,12 @@ def selection_name(line: float, side: str) -> str:
 
 
 def parse_selection(name: str) -> tuple[float, str] | None:
-    """"Korner 9.5 Üst" -> (9.5, "Üst"). İlk yarı ("İY Korner ...") ve başka adlar None."""
+    """"Korner 9.5 Üst" / "Korner 9,5 Üst" -> (9.5, "Üst"). İlk yarı ("İY Korner ...") ve başka adlar None."""
     parts = (name or "").split()
     if len(parts) != 3 or parts[0] != "Korner" or parts[2] not in ("Üst", "Alt"):
         return None
     try:
-        line = float(parts[1])
+        line = float(parts[1].replace(",", "."))
     except ValueError:
         return None
     return (line, parts[2]) if abs(line % 1 - 0.5) < 1e-9 else None
@@ -273,9 +275,17 @@ def leg_history(model: CornerBankoModel, df: pd.DataFrame, home: str, away: str,
     return out
 
 
-@lru_cache(maxsize=1)
-def default_model() -> CornerBankoModel | None:
-    """Günlük akış için tek örnek; kapalıysa / veri yoksa None."""
+@lru_cache(maxsize=4)
+def _default_model_cached(asof_iso: str) -> CornerBankoModel | None:
     if not banko_enabled() or not MATCHES_PATH.exists():
         return None
-    return CornerBankoModel.from_repo()
+    return CornerBankoModel.from_repo(asof=asof_iso)
+
+
+def default_model(asof: date | datetime | str | None = None) -> CornerBankoModel | None:
+    """Günlük akış için gün anahtarlı örnek; kapalıysa / veri yoksa None."""
+    day_iso = (date.today() if asof is None else pd.Timestamp(asof).date()).isoformat()
+    return _default_model_cached(day_iso)
+
+
+default_model.cache_clear = _default_model_cached.cache_clear  # type: ignore[attr-defined]

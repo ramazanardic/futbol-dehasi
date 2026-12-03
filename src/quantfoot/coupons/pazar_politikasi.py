@@ -23,32 +23,52 @@ _REMOVED_DC = re.compile(r"çifte\s*şans|cifte\s*sans|(^|[\s&(])(İY\s*|IY\s*|2
 _NEG_MS = re.compile(r"^(DEĞİL|DEGIL|NOT)\s*\(\s*(İY\s+|2Y\s+)?(MS\s*)?(0|X|1|2)\s*\)$", re.IGNORECASE)
 
 
+def _canon(name: str | None) -> str:
+    raw = " ".join((name or "").split())
+    if not raw:
+        return ""
+    try:
+        from quantfoot.coupons.coupon_rules import canonical_name, normalize_leg_name
+        return canonical_name(normalize_leg_name(raw)) or raw
+    except Exception:  # noqa: BLE001
+        return raw
+
+
 def user_removed_reason(name: str | None) -> str | None:
     """Ramazan'ın 29 Kas kararıyla sistemden tamamen kaldırılan seçim mi? (kombine parçalar dahil)"""
     n = " ".join((name or "").split())
     if not n:
         return None
     for part in [x.strip() for x in re.split(r"\s*&\s*|\s+ve\s+", n) if x.strip()]:
-        if _REMOVED_DC.search(part) or _NEG_MS.match(part):
-            return f"çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): {part}"
-        m = _REMOVED_ALT.search(part)
-        if m and not re.match(r"^(Korner|Kart)\b", part, re.IGNORECASE):  # gol çizgileri; korner/kart ayrı aile
-            return f"{m.group(0)} sistemden kaldırıldı (Ramazan, 29 Kas): {part}"
+        cp = _canon(part)
+        for cand in (part, cp):
+            if _REMOVED_DC.search(cand) or _NEG_MS.match(cand):
+                return f"çifte şans sistemden kaldırıldı (Ramazan, 29 Kas): {part}"
+            m = _REMOVED_ALT.search(cand)
+            if m and not re.match(r"^(Korner|Kart)\b", cand, re.IGNORECASE):  # gol çizgileri; korner/kart ayrı aile
+                return f"{m.group(0)} sistemden kaldırıldı (Ramazan, 29 Kas): {part}"
     return None
 
 
-_CACHE: dict[str, Any] = {}
+_CACHE: dict[str, tuple[int, dict[str, Any]]] = {}
 
 
 def load_policy(path: Path | str | None = None) -> dict[str, Any]:
     p = Path(path) if path else POLICY_PATH
     key = str(p)
-    if key not in _CACHE:
-        try:
-            _CACHE[key] = json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            _CACHE[key] = {}
-    return _CACHE[key]
+    try:
+        mtime_ns = p.stat().st_mtime_ns
+    except OSError:
+        mtime_ns = -1
+    cached = _CACHE.get(key)
+    if cached is not None and cached[0] == mtime_ns:
+        return cached[1]
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    _CACHE[key] = (mtime_ns, data)
+    return data
 
 
 def _division(league: str | None) -> str | None:

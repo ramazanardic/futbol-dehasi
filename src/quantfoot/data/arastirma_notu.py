@@ -130,6 +130,19 @@ def from_match(m: dict, day: str) -> dict[str, Any]:
             if ab.get("lineup_confirmed"):
                 t["muhtemel_11"] = {"durum": "aciklandi", "kaynak": ab.get("source"), "oyuncular": []}
         rt = (res.get("teams") or {}).get(side) or {}
+        tm_side = (res.get("tm_absences") or {}).get(side) or {}
+        if not t["kesin_eksik"] and isinstance(tm_side, dict):
+            tm_rows = _player_rows(tm_side.get("critical_absences") or tm_side.get("injuries") or [])
+            if tm_rows:
+                seen_tm = set()
+                t["kesin_eksik"] = [x for x in tm_rows if x.get("oyuncu") and not (x["oyuncu"] in seen_tm or seen_tm.add(x["oyuncu"]))]
+        fm_lu = (res.get("fotmob") or {}).get(f"{side}_lineup") or {}
+        if not t["muhtemel_11"] and isinstance(fm_lu, dict) and fm_lu.get("starters"):
+            t["muhtemel_11"] = {
+                "durum": "aciklandi" if (res.get("fotmob") or {}).get("lineup_type") in ("official", "confirmed", "standard") else "tahmini",
+                "kaynak": "FotMob",
+                "oyuncular": list(fm_lu["starters"])[:11],
+            }
         if rt.get("rest_days") is not None:
             t["rotasyon"]["dinlenme_gun"] = rt["rest_days"]
         mot = (res.get("motivation") or {}).get(side)
@@ -313,10 +326,15 @@ def merge_patch(note: dict[str, Any], patch: dict[str, Any], who: str = "yapay_z
         if mac.get(k):
             out["mac"][k] = mac[k]
     if decisions is not None:
-        cur = {d["secim"]: d for d in out.get("bacak_kararlari") or []}
+        cur: dict[str, dict[str, Any]] = {}
+        for old_d in out.get("bacak_kararlari") or []:
+            k_old = normalize_selection(old_d.get("secim"))
+            if k_old:
+                cur[k_old] = {**old_d, "secim": k_old}
         for d in decisions:
-            d = {**d, "kaynak": d.get("kaynak") or who, "zaman": _now()}
-            cur[normalize_selection(d.get("secim"))] = {**d, "secim": normalize_selection(d.get("secim"))}
+            k_new = normalize_selection(d.get("secim"))
+            if k_new:
+                cur[k_new] = {**d, "secim": k_new, "kaynak": d.get("kaynak") or who, "zaman": _now()}
         out["bacak_kararlari"] = list(cur.values())
     for side in SIDES:
         for fld in ("kesin_eksik", "supheli"):

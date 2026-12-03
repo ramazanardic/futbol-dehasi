@@ -62,10 +62,10 @@ def _pos_group(pos: str) -> str:
         return "U"
     if p.startswith(("G", "KAL")):
         return "G"
-    if p.startswith(("D", "CB", "LB", "RB", "WB", "SW", "FB", "DEF", "STOPER", "BEK")):
-        return "D"
     if p.startswith(("M", "CM", "DM", "AM", "LM", "RM", "ORTA", "MID")):
         return "M"
+    if p.startswith(("D", "CB", "LB", "RB", "WB", "SW", "FB", "DEF", "STOPER", "BEK")):
+        return "D"
     if p.startswith(("F", "ST", "CF", "LW", "RW", "SS", "W", "FORV", "KANAT", "ATT", "STR")):
         return "F"
     return "U"
@@ -127,9 +127,12 @@ def _team_matches_token(norm_team: str, token: str) -> bool:
         return True
     # Boundary-aware match so "inter" does not match "internacional" falsely
     if token == "inter":
-        return "inter" in norm_team.split() and "internacional" not in norm_team and "miami" not in norm_team
+        words = norm_team.split()
+        return ("inter" in words or "internazionale" in words) and "internacional" not in norm_team and "miami" not in norm_team
+    if token == "psg":
+        return "psg" in norm_team.split() or "paris saint" in norm_team
     if token == "milan":
-        return "milan" in norm_team.split() and "inter" not in norm_team.split()
+        return "milan" in norm_team.split() and "inter" not in norm_team.split() and "internazionale" not in norm_team.split()
     return token in norm_team
 
 

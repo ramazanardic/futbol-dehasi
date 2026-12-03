@@ -99,6 +99,8 @@ class GoalTimingModel:
 
     def p_goal_between(self, t0: float, t1: float, team: str | None = None) -> float:
         """P(at least one goal between minute t0 and t1), stoppage folded into minute 45 / 90."""
+        if t1 <= t0:
+            return 0.0
         return float(1.0 - np.exp(-(self.cumulative_hazard(t1, team) - self.cumulative_hazard(t0, team))))
 
     def first_goal_team_bins(self, team: str) -> np.ndarray:

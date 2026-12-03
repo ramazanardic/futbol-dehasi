@@ -274,12 +274,37 @@ def _haversine_km(c1: tuple[float, float], c2: tuple[float, float]) -> float:
     return round(2 * r * math.asin(math.sqrt(min(1.0, a))), 1)
 
 
+_CLUB_ALIASES: dict[str, str] = {
+    "fc internazionale": "inter",
+    "internazionale": "inter",
+    "inter milan": "inter",
+    "ac milan": "milan",
+    "paris saint germain": "psg",
+    "paris sg": "psg",
+    "sporting cp": "sporting",
+    "sporting lisbon": "sporting",
+    "sporting clube de portugal": "sporting",
+}
+
+_AMBIGUOUS_SINGLE_TOKENS = {"inter", "sporting"}
+_AMBIGUOUS_FALSE_PARENTS = ("internacional", "inter miami", "inter turku", "sporting kansas", "sporting gijon", "sporting crystal")
+
+
 def _lookup_coords(team: str) -> tuple[float, float] | None:
     nt = _norm(team)
     if nt in _CLUB_COORDS:
         return _CLUB_COORDS[nt]
+    if nt in _CLUB_ALIASES:
+        return _CLUB_COORDS[_CLUB_ALIASES[nt]]
+    for alias, canon in _CLUB_ALIASES.items():
+        if re.search(rf"\b{re.escape(alias)}\b", nt):
+            return _CLUB_COORDS[canon]
+    if any(fp in nt for fp in _AMBIGUOUS_FALSE_PARENTS):
+        return None
     for tok, coord in _CLUB_COORDS.items():
-        if tok in nt:
+        if tok in _AMBIGUOUS_SINGLE_TOKENS:
+            continue
+        if re.search(rf"\b{re.escape(tok)}\b", nt):
             return coord
     return None
 

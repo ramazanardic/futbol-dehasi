@@ -126,7 +126,9 @@ def precision_weighted_consensus(
         raise ValueError("No valid bookmaker quotes provided for consensus.")
 
     total_prec = sum(v[2] for v in valid)
-    weights = {name: prec / total_prec for name, _, prec, _ in valid}
+    weights: dict[str, float] = {}
+    for name, _, prec, _ in valid:
+        weights[name] = weights.get(name, 0.0) + (prec / total_prec)
     w_vec = np.array([prec / total_prec for _, _, prec, _ in valid], dtype=float)
     p_mat = np.vstack([probs for _, probs, _, _ in valid])
 
@@ -247,8 +249,8 @@ def check_synthetic_coherence(
 
     # Exact synthetic DNB odds via Dutching (backing Home + hedging Draw stake return):
     # Stake 1/ox on X returns 1 on draw; remaining (1 - 1/ox) on 1 returns (1 - 1/ox)*o1 on win.
-    syn_dnb_1 = max(1.01, (1.0 - 1.0 / ox) * o1) if ox > 1.01 else 1.01
-    syn_dnb_2 = max(1.01, (1.0 - 1.0 / ox) * o2) if ox > 1.01 else 1.01
+    syn_dnb_1 = max(0.0, (1.0 - 1.0 / ox) * o1) if ox > 1.0 else 0.0
+    syn_dnb_2 = max(0.0, (1.0 - 1.0 / ox) * o2) if ox > 1.0 else 0.0
 
     cheapest: list[dict[str, Any]] = []
     if double_chance:

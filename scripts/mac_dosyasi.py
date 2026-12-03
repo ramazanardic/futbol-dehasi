@@ -118,7 +118,7 @@ def dossier(m: dict) -> str:
     tier = m.get("price_tier") or ng.classify_price_tier(m["status"], m.get("reference"))
     reliability = {
         "keskin": "keskin global borsa/Pinnacle fiyatı",
-        "global_buro": "GLOBAL BÜRO — ORTA GÜVEN (iki takım da araştırılmış, uyarısız ve ≥%62 ise +2 puan belirsizlik payıyla kupona aday)",
+        "global_buro": "GLOBAL BÜRO — ORTA GÜVEN (iki takım da araştırılmış, uyarısız ve ≥%70 ise +2 puan belirsizlik payıyla kupona aday)",
         "dusuk_guven": "DÜŞÜK GÜVEN (global fiyat yok, Nesine oranından)",
     }.get(tier, "DÜŞÜK GÜVEN")
     lines = [f"# {m['kickoff']} · {m['home']} - {m['away']} ({m['league']})", "",
@@ -172,7 +172,7 @@ def dossier(m: dict) -> str:
                 )
                 lines.append(f"- **İY/MS Geri Dönüş (1/2 & 2/1):** {cb_str}")
             lines.append("")
-    except Exception:  # noqa: BLE001 — özet bölümü ana dosyayı bozmaz
+    except (ImportError, KeyError, TypeError, ValueError, OSError):
         pass
 
     # Oyuncu Gol Atar / Kart Görür & Seyahat / Avrupa Bağlamı
@@ -180,7 +180,7 @@ def dossier(m: dict) -> str:
         from quantfoot.markets.player_props import assess_match_props_and_context, render_player_props_markdown
         props = r.get("player_props") or assess_match_props_and_context(m)
         lines += render_player_props_markdown(props, m["home"], m["away"])
-    except Exception:  # noqa: BLE001
+    except (ImportError, KeyError, TypeError, ValueError, OSError):
         pass
 
     # Derin 6-Periyotlu Simülasyon & 21 Bahis Ailesi Akıllı Tarama
@@ -195,7 +195,7 @@ def dossier(m: dict) -> str:
         sim_res = simulate_deep_match(cfg, n=12000, seed=int(m["code"]) % 2**32)
         rep21 = evaluate_21_families(m, sim_res)
         lines += render_21_families_markdown(rep21, sim_res)
-    except Exception:  # noqa: BLE001
+    except (ImportError, KeyError, TypeError, ValueError, OSError):
         pass
 
     rows = []

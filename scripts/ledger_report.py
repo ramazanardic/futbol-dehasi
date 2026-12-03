@@ -22,13 +22,16 @@ import json
 import math
 from collections import defaultdict
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.evaluation.settlement import (
     BetResult, _pair, accumulator_return, decimal_odds, fetch_espn_result, money_amount,
     recorded_coupon_payout, settle_result, stake_sensitive_market,
 )
-
-ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "reports" / "ledger"
 
 

@@ -39,6 +39,11 @@ import datetime as dt
 import json
 import logging
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.paths import LazyAiArea
 from quantfoot.settings import MODEL_ONLY_MAX_LEGS, MODEL_ONLY_MIN_EV, MODEL_ONLY_TARGETS, TSI

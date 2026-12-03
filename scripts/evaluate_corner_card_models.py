@@ -10,13 +10,16 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 import numpy as np
 import pandas as pd
 
 from quantfoot.markets.corners_cards import CardDistribution, CornerCardRatings, CornerDistribution, league_baseline
-
-ROOT = Path(__file__).resolve().parents[1]
 CORNER_LINES = ["Korner 8.5 Üst", "Korner 9.5 Üst", "Korner 10.5 Üst", "Ev Korner 4.5 Üst", "Dep Korner 4.5 Üst", "Korner 1"]
 CARD_LINES = ["Kart 3.5 Üst", "Kart 4.5 Üst", "Ev Kart 1.5 Üst", "Kırmızı Kart Var"]
 

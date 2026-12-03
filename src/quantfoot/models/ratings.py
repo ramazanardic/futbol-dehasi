@@ -49,12 +49,23 @@ class CausalRatingEngine:
             self.pi_h[team] = self.reversion_factor * ph
             self.pi_a[team] = self.reversion_factor * pa
 
-    def get_elo(self, team: str, div: str | None = None) -> float:
+    def get_elo(self, team: str, div: str | None = None, match_date: pd.Timestamp | None = None) -> float:
         raw = self.elo.get(team)
-        return regress_elo_for_division(raw, self.last_div.get(team), div, fallback=1500.0)
+        val = regress_elo_for_division(raw, self.last_div.get(team), div, fallback=1500.0)
+        if match_date is not None:
+            recs = self.hist.get(team)
+            if recs and (match_date - recs[-1]["date"]).days >= self.offseason_days:
+                center = TIER_ELO_CENTERS.get(div, 1500.0) if div is not None else 1500.0
+                val = center + self.reversion_factor * (val - center)
+        return val
 
-    def get_pi(self, team: str) -> tuple[float, float]:
-        return self.pi_h.get(team, 0.0), self.pi_a.get(team, 0.0)
+    def get_pi(self, team: str, match_date: pd.Timestamp | None = None) -> tuple[float, float]:
+        ph, pa = self.pi_h.get(team, 0.0), self.pi_a.get(team, 0.0)
+        if match_date is not None:
+            recs = self.hist.get(team)
+            if recs and (match_date - recs[-1]["date"]).days >= self.offseason_days:
+                return self.reversion_factor * ph, self.reversion_factor * pa
+        return ph, pa
 
     def _pi_expected_gd(self, rating: float) -> float:
         sign = 1.0 if rating >= 0.0 else -1.0
@@ -115,10 +126,10 @@ class CausalRatingEngine:
         div: str | None = None,
     ) -> dict[str, float]:
         """Extract strictly pre-match causal ratings and form differentials."""
-        e_h = self.get_elo(home, div=div)
-        e_a = self.get_elo(away, div=div)
-        pi_hh, pi_ha = self.get_pi(home)
-        pi_ah, pi_aa = self.get_pi(away)
+        e_h = self.get_elo(home, div=div, match_date=match_date)
+        e_a = self.get_elo(away, div=div, match_date=match_date)
+        pi_hh, pi_ha = self.get_pi(home, match_date=match_date)
+        pi_ah, pi_aa = self.get_pi(away, match_date=match_date)
 
         rh = self.team_rolling(home, 10)
         ra = self.team_rolling(away, 10)
@@ -186,7 +197,8 @@ class CausalRatingEngine:
         actual_h = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
         gd = abs(hg - ag)
         mult = math.log1p(gd) * (2.2 / ((abs(e_h - e_a) * 0.001) + 2.2)) if gd > 0 else 1.0
-        delta = self.elo_k * max(mult, 0.8) * (actual_h - exp_h)
+        min_mult = 1.0 if gd >= 1 else 0.8
+        delta = self.elo_k * max(mult, min_mult) * (actual_h - exp_h)
         self.elo[home] = e_h + delta
         self.elo[away] = e_a - delta
 

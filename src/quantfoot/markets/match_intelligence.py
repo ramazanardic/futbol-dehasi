@@ -245,10 +245,11 @@ def lookup_referee_profile(
     for name, prof in profiles.items():
         p_init, p_last = _referee_key(name)
         if p_last == q_last:
-            if not q_init or not p_init or q_init == p_init:
+            if q_init and p_init and q_init == p_init:
                 return prof
-            surname_hits.append(prof)
-    if len(surname_hits) == 1 and not q_init:
+            if not q_init or not p_init:
+                surname_hits.append(prof)
+    if len(surname_hits) == 1:
         return surname_hits[0]
     return None
 

@@ -95,7 +95,7 @@ def metrics(df: pd.DataFrame, col: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--rows", type=Path, default=ROOT / "tahminler/grokbottahmin/2026-11-28/surum_denetimi/rows.json")
+    ap.add_argument("--rows", type=Path, required=True, help="Ölçülecek satır JSON dosyası")
     ap.add_argument("--sonuc", type=Path, default=Path("/workspace/fd_denetim_2026-11-28/sonuc"))
     ap.add_argument("--out", type=Path, default=ROOT / "reports/research/arsiv_oncul_olcumu_2026-11-28.json")
     a = ap.parse_args()

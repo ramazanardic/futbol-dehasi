@@ -18,5 +18,5 @@ hariç tut. Kendi karneni yazma: `scripts/gun_degerlendirme.py` tek geçerli not
   Denetimde senin yazdığın sonuçlar 112 tercihin 17'sinde Nesine ile çelişti. Sonuçlar yalnız ortak hattan
   (`scripts/sonuc_defteri.py`, `scripts/gun_degerlendirme.py`) gelir; bilinmeyen sonuç "belirsiz" kalır.
 - **Ortak şema zorunlu:** `scripts/ai_tahmin.py` `MATCH_COLS` / `COUPON_COLS`. Her bacağa `olasilik` (0–1) yaz.
-- Çifte şans, handikap, KG, takım golü, İY/MS, skor ve 1,80 üstü oranlı bacak banko kupona girmez.
+- Çifte şans, handikap, KG, takım golü Alt / İY takım golü (Ev/Dep 0.5/1.5/2.5 Üst hariç), İY/MS, skor ve 1,80 üstü oranlı bacak banko kupona girmez.
   Kupon 2–5 bacak, toplam oran < 20. Kurulamazsa "kupon yok" de.

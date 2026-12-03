@@ -18,11 +18,12 @@ import argparse
 import collections
 import csv
 import json
+import os
 from pathlib import Path
 import sqlite3
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = Path.home() / "Desktop" / "GLOBAL FOOTBALL INTELLIGENCE" / "state" / "gfi.sqlite3"
+DEFAULT_DB = Path(os.environ.get("GFI_DB") or (ROOT / "data" / "gfi" / "gfi.sqlite3"))
 OUT = ROOT / "data" / "lig_yari_oranlari.csv"
 RES = ("1", "0", "2")
 

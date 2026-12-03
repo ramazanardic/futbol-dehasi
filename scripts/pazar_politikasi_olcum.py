@@ -197,6 +197,14 @@ def corner_policy() -> dict:
             w, t, p = canli[n]
             res[n]["canli"] = {"n": t, "tutan": w, "ort_p": p}
     res["Korner 10.5 Alt"]["gerekce"] += " Arşiv testinde de P≥0,70 diliminde −2,3 puan (n=765)."
+    for line in ("9.5",):
+        for side in ("Üst", "Alt"):
+            res[f"Korner {line} {side}"] = {
+                "banko_min_p": None,
+                "hedef_min_p": None,
+                "karar": "az örnek (kapalı)",
+                "gerekce": "kalibrasyon aralığı dışında; arşivde ve canlıda yeterli örnek yok.",
+            }
     return res
 
 

@@ -62,10 +62,14 @@ def settle_asian_handicap(goal_diff: float, line: float, odds: float, is_home: b
 
 def expected_ah_ev(score_matrix: np.ndarray, line: float, odds: float, is_home: bool = True) -> float:
     """Compute exact Expected Value of an Asian Handicap line from a joint score matrix."""
-    n_h, n_a = score_matrix.shape
+    mat = np.asarray(score_matrix, dtype=float)
+    total = float(np.sum(mat))
+    if total > 0.0:
+        mat = mat / total
+    n_h, n_a = mat.shape
     gi, gj = np.meshgrid(np.arange(n_h), np.arange(n_a), indexing="ij")
     gd = (gi - gj).ravel()
-    probs = score_matrix.ravel()
+    probs = mat.ravel()
     lines = _sub_lines(line)
     ev = 0.0
     for sub_line in lines:
@@ -78,10 +82,14 @@ def expected_ah_ev(score_matrix: np.ndarray, line: float, odds: float, is_home: 
 
 def fair_ah_odds(score_matrix: np.ndarray, line: float, is_home: bool = True) -> float:
     """Compute exact zero-margin fair decimal odds for an Asian Handicap line."""
-    n_h, n_a = score_matrix.shape
+    mat = np.asarray(score_matrix, dtype=float)
+    total = float(np.sum(mat))
+    if total > 0.0:
+        mat = mat / total
+    n_h, n_a = mat.shape
     gi, gj = np.meshgrid(np.arange(n_h), np.arange(n_a), indexing="ij")
     gd = (gi - gj).ravel()
-    probs = score_matrix.ravel()
+    probs = mat.ravel()
     lines = _sub_lines(line)
 
     win_eff = 0.0
@@ -134,8 +142,9 @@ def price_all_markets(score_matrix: np.ndarray, top_scores: int = 5) -> dict[str
 
     ah_fair_odds = {}
     for line in (-1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5):
+        away_line = 0.0 if abs(line) < 1e-9 else -line
         ah_fair_odds[f"home_{line:+.2f}"] = fair_ah_odds(mat, line, is_home=True)
-        ah_fair_odds[f"away_{-line:+.2f}"] = fair_ah_odds(mat, line, is_home=False)
+        ah_fair_odds[f"away_{away_line:+.2f}"] = fair_ah_odds(mat, line, is_home=False)
 
     flat_idx = np.argsort(mat.ravel())[::-1][:top_scores]
     exact_scores = []

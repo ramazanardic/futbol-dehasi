@@ -808,7 +808,7 @@ def render_markdown(d: dict[str, Any]) -> str:
                   f"{r['fouls']} faul, {r['goals']} gol (lig {r['league_goals']})"]
     fm = d.get("fotmob") or {}
     if fm:
-        L += ["", f"## FotMob ({'kesin ilk 11' if fm.get('lineup_type') == 'standard' else 'tahmini/eksik ilk 11'})"]
+        L += ["", f"## FotMob ({'kesin ilk 11' if fm.get('lineup_type') in ('official', 'confirmed', 'standard') else 'tahmini/eksik ilk 11'})"]
         for s in ("home", "away"):
             lu = fm.get(f"{s}_lineup") or {}
             if lu:

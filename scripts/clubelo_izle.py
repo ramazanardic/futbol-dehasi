@@ -50,7 +50,7 @@ def inspect(path: Path = RATINGS, today: dt.date | None = None) -> dict:
     base = {
         "ok": False,
         "status": "missing",
-        "path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+        "path": path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix(),
         "n_clubs": 0,
         "from": None,
         "to": None,

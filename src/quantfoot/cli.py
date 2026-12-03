@@ -274,12 +274,15 @@ def _cmd_analyze(args: argparse.Namespace) -> None:
     print(f"  {away:18s} | Elo={e_a:.0f} | Glicko2={gl_a:.0f}+/-{rda:.0f} | Pi(H/A)=({pi_ah:+.2f}/{pi_aa:+.2f}) | L10 xGF={ra['xgf']:.2f} xGA={ra['xga']:.2f} | Luck={ra['gf']-ra['xgf']:+.2f}")
     print(f"  Expected Goals: {home} {priced['expected_home_goals']:.2f} - {priced['expected_away_goals']:.2f} {away} | Wheatcroft GAP SOT={exp_sot_h:.1f}-{exp_sot_a:.1f} (DC rho={dc_g.rho:+.3f}, Kal HFA={kalman._env(args.league)[1]:+.2f}, DIBP lam3={dibp.lambda3:.3f})")
 
+    def _fair_str(p: float) -> str:
+        return f"{1.0 / p:.2f}" if p > 1e-9 else "inf"
+
     p1 = priced["1x2"]
-    print(f"\nFundamental Fair 1X2:  1={p1['H']:.1%} ({1/p1['H']:.2f}) | X={p1['D']:.1%} ({1/p1['D']:.2f}) | 2={p1['A']:.1%} ({1/p1['A']:.2f})")
+    print(f"\nFundamental Fair 1X2:  1={p1['H']:.1%} ({_fair_str(p1['H'])}) | X={p1['D']:.1%} ({_fair_str(p1['D'])}) | 2={p1['A']:.1%} ({_fair_str(p1['A'])})")
     dc = priced["double_chance"]
-    print(f"Double Chance:         1X={dc['1X']:.1%} ({1/dc['1X']:.2f}) | X2={dc['X2']:.1%} ({1/dc['X2']:.2f}) | 12={dc['12']:.1%} ({1/dc['12']:.2f})")
+    print(f"Double Chance:         1X={dc['1X']:.1%} ({_fair_str(dc['1X'])}) | X2={dc['X2']:.1%} ({_fair_str(dc['X2'])}) | 12={dc['12']:.1%} ({_fair_str(dc['12'])})")
     ou = priced["over_under"]
-    print(f"Totals & BTTS:         O2.5={ou['over_2.5']:.1%} ({1/ou['over_2.5']:.2f}) | U2.5={ou['under_2.5']:.1%} ({1/ou['under_2.5']:.2f}) | BTTS Yes={priced['btts']['yes']:.1%} ({1/priced['btts']['yes']:.2f})")
+    print(f"Totals & BTTS:         O2.5={ou['over_2.5']:.1%} ({_fair_str(ou['over_2.5'])}) | U2.5={ou['under_2.5']:.1%} ({_fair_str(ou['under_2.5'])}) | BTTS Yes={priced['btts']['yes']:.1%} ({_fair_str(priced['btts']['yes'])})")
     top_sc = ", ".join(f"{s['score']} ({s['prob']:.1%})" for s in priced["top_exact_scores"])
     print(f"Top Exact Scores:      {top_sc}")
 
@@ -422,7 +425,8 @@ def _score_live_fixture(
         p_over, p_under = over_under_probability(mat, fx.ou_line)
         p_push = max(0.0, 1.0 - p_over - p_under)
         # two-way market shares exclude the push (whole-goal line): blend conditional shares, settle with the push below
-        p_over, p_under = p_over / max(p_over + p_under, 1e-12), p_under / max(p_over + p_under, 1e-12)
+        denom_ou = p_over + p_under
+        p_over, p_under = (p_over / denom_ou, p_under / denom_ou) if denom_ou > 1e-12 else (0.5, 0.5)
         sub_ou = np.array([_ou_share(m, fx.ou_line) for m in sub_mats])
         ou_std = float(np.std(sub_ou) * args.fund_weight + 0.015)
         p_mkt_ou = devig(list(fx.ou_odds), method=args.devig).probabilities
@@ -433,7 +437,8 @@ def _score_live_fixture(
         ):
             ev = (1.0 - p_push) * (p_val * o_val - 1.0)  # a push refunds the stake
             if 1.25 <= o_val <= args.max_odds and ev >= args.min_ev:
-                match_opps.append((f"O/U {fx.ou_line}", label, p_val, o_val, float(ev), ou_std, False))
+                p_kelly = max(0.0, min(1.0, (ev + 1.0) / o_val))
+                match_opps.append((f"O/U {fx.ou_line}", label, p_kelly, o_val, float(ev), ou_std * (1.0 - p_push), False))
 
     if fx.ah_line is not None and fx.ah_odds is not None:
         p_mkt_ah = devig(list(fx.ah_odds), method=args.devig).probabilities

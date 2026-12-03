@@ -32,11 +32,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from quantfoot.data import arastirma_notu as AN
 from quantfoot.data import web_research as W
+from quantfoot.paths import ai_area
 
 
 def _find(day: str) -> Path | None:
-    c = sorted(ROOT.glob(f"tahminler/*/{day}/nesine_global.json"), key=lambda p: p.stat().st_mtime)
-    return c[-1] if c else None
+    p = ai_area(ROOT) / day / "nesine_global.json"
+    return p if p.exists() else None
 
 
 def _bulletin_matches(day: str, codes: set[str], league: str | None) -> list[dict]:

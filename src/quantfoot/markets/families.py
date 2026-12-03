@@ -41,13 +41,13 @@ def bet_family(name: str) -> str:
         return "Maç Sonucu"
     if n.startswith("ÇŞ "):
         return "Çifte Şans"
-    if n.startswith("Hnd("):
+    if n.startswith("Hnd(") or re.fullmatch(r"(?:DNB|Beraberlikte İade) [12]|(?:Ev|Dep) (?:DNB|[+-]\d+(?:[.,]\d+)?)", n):
         return "Handikap"
     if n.startswith("Fark "):
         return "Fark"
     if re.fullmatch(r"(?:İY |2Y )?Skor \d+-\d+|(?:İY )?Skor Diğer", n):
         return "Doğru Skor"
-    if n == "İki Yarıda KG Var" or re.fullmatch(r"(?:İY|2Y) KG (?:Var|Yok)", n):
+    if re.fullmatch(r"(?:1\. Yarı|2\. Yarı|1Y ve 2Y|İY|2Y|İki Yarıda) KG (?:Var|Yok)", n):
         return "Yarı KG"
     if re.fullmatch(r"KG (?:Var|Yok)", n):
         return "Karşılıklı Gol"
@@ -59,7 +59,7 @@ def bet_family(name: str) -> str:
         return "Tek/Çift"
     if re.fullmatch(r"İY (?:ÇŞ )?[10X2x]{1,2}", n):
         return "İY Sonucu"
-    if re.fullmatch(r"2Y [10X2x]", n):
+    if re.fullmatch(r"2Y (?:ÇŞ )?[10X2x]{1,2}", n):
         return "2Y Sonucu"
     if re.fullmatch(r"İY \d+\.5 (?:Alt|Üst)", n):
         return "İY Alt/Üst"

@@ -460,9 +460,7 @@ def fit_tail_rates_from_markets(
 
     # Smart initialization if a main O/U line and 1X2 exist.
     init_h, init_a = seed_h, seed_a
-    if ou_constraints and not has_ou_or_ah:
-        pass
-    elif ou_constraints and p1x2_arr is not None:
+    if ou_constraints and p1x2_arr is not None:
         highest_line, highest_over = max(ou_constraints, key=lambda x: x[0])
         approx_tot = max(0.8, highest_line + (highest_over - 0.5) * 1.4)
         home_share = float(np.clip(p1x2_arr[0] + 0.5 * p1x2_arr[1], 0.08, 0.92))

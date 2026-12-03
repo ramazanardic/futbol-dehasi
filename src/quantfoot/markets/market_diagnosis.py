@@ -129,6 +129,12 @@ def parse_steam_pp(ctx: Mapping[str, Any] | Any, extra_flags: Any = None) -> flo
     flag_text = " ".join(str(x) for x in raw_flags) if isinstance(raw_flags, (list, tuple)) else str(raw_flags or "")
     if "steam" not in flag_text.lower():
         return 0.0
+    steam_vals = [
+        abs(float(x.replace(",", ".")))
+        for x in re.findall(r"(?:steam[^0-9+-]{0,24})([+-]?\d+(?:[.,]\d+)?)p\b", flag_text, flags=re.I)
+    ]
+    if steam_vals:
+        return max(steam_vals)
     mags = [abs(float(x.replace(",", "."))) for x in re.findall(r"([+-]?\d+(?:[.,]\d+)?)p\b", flag_text)]
     return max(mags) if mags else 0.0
 
@@ -413,27 +419,30 @@ def diagnose_selection(
 
     # ------------------------------------------------------------------ 3. İlk Gol (İlk Gol Ev / İlk Gol Dep)
     elif family == "İlk gol":
-        is_home_first = "1" in cname or "Ev" in cname
-        my_mu = mu_h if is_home_first else mu_a
-        opp_mu = mu_a if is_home_first else mu_h
-        my_sc_out = h_sc_out if is_home_first else a_sc_out
-        my_s1 = h_s1 if is_home_first else a_s1
-        opp_s1 = a_s1 if is_home_first else h_s1
-        if not sharp or lg_tier in ("other", "3"):
-            reasons.append("İlk Gol yalnız 1. ve 2. kademe keskin liglerde güvenilir (diğer/alt ligde %45,8)")
-        if min_mu is not None and min_mu >= 0.90:
-            reasons.append(f"İlk Gol dengeli maç tuzağı: rakip xG {min_mu:.2f} ≥ 0.90 (21 Kas: dengeli maçta %44,0 yazı-tura)")
-        if my_mu is not None and opp_mu is not None and (my_mu - opp_mu) < 1.05:
-            reasons.append("İlk Gol için net xG üstünlüğü (≥1.05 fark) şart")
-        if p_draw is not None and p_draw >= 0.25:
-            reasons.append(f"İlk Gol beraberlik/0-0 riski yüksek (P(X)={p_draw:.2f} ≥ 0.25)")
-        if my_sc_out:
-            reasons.append("İlk Gol beklenen takımın 1. golcüsü eksik")
-        if (my_s1 is not None and my_s1 < 0.55) or (opp_s1 is not None and opp_s1 > 0.38):
-            reasons.append("İlk Gol: takımın ilk yarı gol bulma hızı düşük veya rakip erken gol atıyor")
-        if not reasons and sharp and (min_mu is not None and min_mu < 0.90) and (my_mu is not None and my_mu >= 1.85):
-            rehabilitated = True
-            strengths.append("İlk Gol rehabilite: net asimetrik favori (rakip xG < 0.90) + üst/orta kademe keskin lig")
+        if "Yok" in cname or re.search(r"\d+\s*-\s*\d+", cname):
+            pass  # "İlk Gol Yok" ve zaman aralığı ("İlk Gol 1-15") ev/dep yön kuralına girmez
+        else:
+            is_home_first = cname.endswith("Ev") or cname.endswith(" 1") or " Ev " in f" {cname} "
+            my_mu = mu_h if is_home_first else mu_a
+            opp_mu = mu_a if is_home_first else mu_h
+            my_sc_out = h_sc_out if is_home_first else a_sc_out
+            my_s1 = h_s1 if is_home_first else a_s1
+            opp_s1 = a_s1 if is_home_first else h_s1
+            if not sharp or lg_tier in ("other", "3"):
+                reasons.append("İlk Gol yalnız 1. ve 2. kademe keskin liglerde güvenilir (diğer/alt ligde %45,8)")
+            if min_mu is not None and min_mu >= 0.90:
+                reasons.append(f"İlk Gol dengeli maç tuzağı: rakip xG {min_mu:.2f} ≥ 0.90 (21 Kas: dengeli maçta %44,0 yazı-tura)")
+            if my_mu is not None and opp_mu is not None and (my_mu - opp_mu) < 1.05:
+                reasons.append("İlk Gol için net xG üstünlüğü (≥1.05 fark) şart")
+            if p_draw is not None and p_draw >= 0.25:
+                reasons.append(f"İlk Gol beraberlik/0-0 riski yüksek (P(X)={p_draw:.2f} ≥ 0.25)")
+            if my_sc_out:
+                reasons.append("İlk Gol beklenen takımın 1. golcüsü eksik")
+            if (my_s1 is not None and my_s1 < 0.55) or (opp_s1 is not None and opp_s1 > 0.38):
+                reasons.append("İlk Gol: takımın ilk yarı gol bulma hızı düşük veya rakip erken gol atıyor")
+            if not reasons and sharp and (min_mu is not None and min_mu < 0.90) and (my_mu is not None and my_mu >= 1.85):
+                rehabilitated = True
+                strengths.append("İlk Gol rehabilite: net asimetrik favori (rakip xG < 0.90) + üst/orta kademe keskin lig")
 
     # ------------------------------------------------------------------ 4. Çifte Şans ve Handikap
     elif family in ("Çifte şans", "Handikap"):
@@ -448,8 +457,8 @@ def diagnose_selection(
             if not reasons and sharp and (mu_tot is not None and mu_tot >= 2.75) and (p_draw is not None and p_draw < 0.24):
                 rehabilitated = True
                 strengths.append("ÇŞ 12 rehabilite: yüksek tempo (xG ≥ 2.75) ve düşük beraberlik riski (<%24)")
-        elif cname in ("ÇŞ 1X", "ÇŞ 10", "ÇŞ X2", "ÇŞ 02", "Hnd(+1) 1", "Hnd(-1) 2", "Hnd(-2) 2"):
-            backing_home = cname in ("ÇŞ 1X", "ÇŞ 10", "Hnd(+1) 1")
+        elif cname in ("ÇŞ 1X", "ÇŞ 10", "ÇŞ X2", "ÇŞ 02", "Hnd(+1) 1", "Hnd(+2) 1", "Hnd(-1) 2", "Hnd(-2) 2"):
+            backing_home = cname in ("ÇŞ 1X", "ÇŞ 10", "Hnd(+1) 1", "Hnd(+2) 1")
             my_gk = h_gk_out if backing_home else a_gk_out
             my_sc = h_sc_out if backing_home else a_sc_out
             if my_gk or my_sc:
@@ -473,13 +482,16 @@ def diagnose_selection(
                     reasons.append(f"ÇŞ 1X: deplasman güçlü ({p2:.2f} ≥ 0.36), ev çifte şansı kırılgan")
                 if mu_a is not None and mu_a >= 1.30:
                     reasons.append(f"ÇŞ 1X: deplasman gol beklentisi yüksek ({mu_a:.2f} ≥ 1.30)")
-            if lg_tier in ("2", "other") and not direct and cname != "Hnd(-2) 2" and (min_side is None or min_side < 0.70):
+            if lg_tier in ("2", "other") and not direct and cname not in ("Hnd(-2) 2", "Hnd(+2) 1") and (min_side is None or min_side < 0.70):
                 reasons.append(f"{cname}: 2. kademe/diğer ligde doğrudan borsa kotasyonu veya ≥%70 çift taraflı geçmiş şart")
-            if not reasons and sharp and (direct or lg_tier == "1" or cname in ("Hnd(+1) 1", "Hnd(-2) 2")) and (min_side is None or min_side >= 0.68):
+            if not reasons and sharp and (direct or lg_tier == "1" or cname in ("Hnd(+1) 1", "Hnd(+2) 1", "Hnd(-2) 2")) and (min_side is None or min_side >= 0.68):
                 rehabilitated = True
                 strengths.append(f"{cname} rehabilite: keskin referans + sağlam savunma/geçmiş profili")
+        elif cname.endswith((" 0", " X")):
+            if not sharp:
+                reasons.append(f"{cname}: handikap beraberliği için keskin referans şart")
         else:
-            # Hnd(-1) 1 vb. 2+ fark gerektiren handikaplar
+            # Hnd(-1) 1, Hnd(+2) 2 vb. 2+ fark gerektiren handikaplar
             backing_home = "1" in cname.split()[-1]
             my_mu = mu_h if backing_home else mu_a
             opp_mu = mu_a if backing_home else mu_h
@@ -949,9 +961,7 @@ def rank_macro_coherent_scores(
     if not scored:
         return []
     scored.sort(key=lambda x: (-x[0], -x[1]))
-    top1 = (scored[0][2], scored[0][1])
-    rest = sorted(scored[1:], key=lambda x: (-x[1], -x[0]))
-    return [top1] + [(sc, p_m) for _, p_m, sc in rest]
+    return [(sc, p_m) for _, p_m, sc in scored]
 
 
 def macro_coherent_top_score(

@@ -146,7 +146,8 @@ def optimize_correlated_kelly(
     init = np.minimum((p_sub * o_sub - 1.0) / (o_sub - 1.0), 0.15) / max(m, 1)
 
     res = minimize(_neg_log_growth, init, method="SLSQP", bounds=bounds, constraints=constraints, options={"ftol": 1e-9, "maxiter": 600})
-    f_full_sub = np.clip(res.x, 0.0, 1.0)
+    raw_x = res.x if (getattr(res, "success", False) and res.x is not None and np.all(np.isfinite(res.x))) else init
+    f_full_sub = np.clip(raw_x, 0.0, 1.0)
     f_scaled_sub = np.minimum(multiplier * f_full_sub, max_per_bet)
     if float(np.sum(f_scaled_sub)) > max_total:
         f_scaled_sub *= max_total / float(np.sum(f_scaled_sub))

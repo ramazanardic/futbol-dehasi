@@ -173,17 +173,23 @@ _COMPLEMENT = {"2.5 Alt": "2.5 Üst", "3.5 Alt": "3.5 Üst", "KG Yok": "KG Var"}
 
 
 def _complement_key(name: str) -> str | None:
-    """Binary complement of a selection whose curve is stored on the other side (Alt↔Üst, Yok↔Var, Çift↔Tek).
-
-    21 Nov: only three fixed pairs were mapped, so e.g. a stored '4.5 Üst' curve left '4.5 Alt' raw and the two sides of
-    one market no longer summed to 1. Combinations ('A & B') have no single-selection complement."""
+    """Binary complement of a selection whose curve is stored on the other side (Alt↔Üst, Yok↔Var, Çift↔Tek)."""
     if name in _COMPLEMENT:
         return _COMPLEMENT[name]
+    for k, v in _COMPLEMENT.items():
+        if name == v:
+            return k
     if "&" in name:
         return None
-    for a, b in ((" Alt", " Üst"), (" Yok", " Var"), ("Çift", "Tek")):
-        if name.endswith(a.strip()) and name[: len(name) - len(a.strip())] + b.strip() != name:
-            return name[: len(name) - len(a.strip())] + b.strip()
+    for a, b in ((" Alt", " Üst"), (" Yok", " Var"), (" Çift", " Tek")):
+        if name.endswith(a):
+            return name[: -len(a)] + b
+        if name.endswith(b):
+            return name[: -len(b)] + a
+    if name == "Çift":
+        return "Tek"
+    if name == "Tek":
+        return "Çift"
     return None
 
 
@@ -194,6 +200,7 @@ def calibrate_market_probability(
     calibration: dict[str, Any] | None = None,
     home_odds: float | None = None,
     direct: bool = False,
+    extra: float | None = None,
 ) -> float:
     """Calibrated probability of one selection; identity when the market has no kept calibrator.
 
@@ -203,7 +210,7 @@ def calibrate_market_probability(
         return p
     markets = calibration.get("markets") or {}
     if name.startswith("DEĞİL(") and name.endswith(")"):  # Nesine outcome = complement of the engine event
-        inner = calibrate_market_probability(name[6:-1], 1.0 - p, league, calibration, home_odds, direct)
+        inner = calibrate_market_probability(name[6:-1], 1.0 - p, league, calibration, home_odds, direct, extra=extra)
         return 1.0 - inner
     flip = False
     key = name
@@ -220,6 +227,7 @@ def calibrate_market_probability(
     if rng and (home_odds is None or not (rng[0] <= home_odds <= rng[1])):
         return p
     q = 1.0 - p if flip else p
-    q_cal = float(apply_platt_league(params, [q], [nesine_league_to_division(league) or "__global__"])[0])
+    extra_arr = [extra] if extra is not None else None
+    q_cal = float(apply_platt_league(params, [q], [nesine_league_to_division(league) or "__global__"], extra=extra_arr)[0])
     q_cal = min(0.99, max(0.01, q_cal))
     return 1.0 - q_cal if flip else q_cal
