@@ -20,6 +20,7 @@ frozen coupon odds × the same direct source's pre-kickoff fair probability − 
 from __future__ import annotations
 
 import argparse
+from contextlib import redirect_stdout
 import datetime as dt
 import json
 import logging
@@ -419,6 +420,65 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
             f"{r['leg']['kickoff'][-5:]} {r['leg']['match']} {r['leg']['selection']}: {'; '.join(r['new_warn'])}" for r in fresh))
 
 
+def cmd_ilk11(date: str) -> list[dict]:
+    """Opt-in check: confirmed ESPN line-ups trigger one targeted, in-memory pricing batch."""
+    if dt.date.fromisoformat(date).isoformat() != date:
+        raise ValueError("date must be YYYY-MM-DD")
+    from nesine_global import analyze_day
+    from post_lineup_recheck import compare_leg, confirmed_xi, first_seen
+    from quantfoot.data import match_research as mr
+
+    now = dt.datetime.now(dt.timezone.utc)
+    index = _match_index(_load(DAILY / date / "nesine_global.json") or {})
+    active = active_coupons(date)
+    eligible, reports, observed = [], [], {}
+    for leg in coupon_legs(date).values():
+        if not any(c.split(" #")[0] in active for c in leg["coupons"]):
+            continue
+        kickoff, m = _kickoff(leg), index.get(leg["code"])
+        if (kickoff is None or not dt.timedelta() < kickoff - now <= dt.timedelta(minutes=LINEUP_WINDOW_MIN)
+                or not m or aware_timestamp(m.get("kickoff_iso")) != kickoff
+                or f"{m.get('home')} - {m.get('away')}" != leg["match"]):
+            continue
+        event = str((m.get("research") or {}).get("espn_event") or "")
+        cache_key = (leg["code"], event, kickoff)
+        if cache_key not in observed:
+            try:
+                xi = confirmed_xi(mr._summary(event), event, kickoff, mr._starters) if event else None
+            except Exception as exc:
+                logging.getLogger(__name__).warning("İlk 11 doğrulanamadı: %s", type(exc).__name__)
+                xi = None
+            observed[cache_key] = xi, dt.datetime.now(dt.timezone.utc)
+        xi, checked = observed[cache_key]
+        if xi is None or checked >= kickoff:
+            reports.append({"code": leg["code"], "match": leg["match"], "selection": leg["selection"],
+                            "status": "lineup_unverified"})
+        else:
+            eligible.append((leg, kickoff, m, xi, checked))
+    if not eligible:
+        return reports
+
+    state_path = Path(AREA / date / "kupon_kontrol_ilk11.json")
+    with FileLock(str(state_path) + ".lock", timeout=15):
+        old = _load(state_path)
+        state = old if isinstance(old, dict) else {}
+        checked = [(leg, kickoff, first_seen(state, m, kickoff, xi, seen))
+                   for leg, kickoff, m, xi, seen in eligible]
+        _save_alert_state(state_path, state)
+    try:
+        with redirect_stdout(sys.stderr):
+            new_rows, _, _ = analyze_day(dt.date.fromisoformat(date), verbose=False, with_research=False,
+                                         match_codes={leg["code"] for leg, _, _ in checked},
+                                         use_weather=False, with_web_research=False)
+    except Exception as exc:
+        logging.getLogger(__name__).warning("İlk 11 sonrası fiyat alınamadı: %s", type(exc).__name__)
+        new_rows = []
+    current = dt.datetime.now(dt.timezone.utc)
+    fresh = _match_index({"matches": new_rows})
+    return reports + [compare_leg(leg, kickoff, seen, current, fresh.get(leg["code"]))
+                      for leg, kickoff, seen in checked]
+
+
 def cmd_ozet() -> None:
     now = dt.datetime.now(TSI)
     verified = clv_ledger.verified_coupon_closings(Path(AREA / "clv_defteri.jsonl"), now=now)
@@ -443,10 +503,14 @@ def main() -> None:
     k = sub.add_parser("kontrol")
     k.add_argument("--date", default=betting_day())
     k.add_argument("--sessiz", action="store_true", help="Pop-up / Telegram uyarısı gönderme")
+    lineup = sub.add_parser("ilk11", help="Teyitli ilk 11 sonrası oranları kuponu değiştirmeden yeniden hesapla")
+    lineup.add_argument("--date", default=betting_day())
     sub.add_parser("ozet")
     args = ap.parse_args()
     if args.cmd == "kontrol":
         cmd_kontrol(args.date, notify=not args.sessiz)
+    elif args.cmd == "ilk11":
+        print(json.dumps({"checks": cmd_ilk11(args.date)}, ensure_ascii=True))
     else:
         cmd_ozet()
 

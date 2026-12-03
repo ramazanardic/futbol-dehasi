@@ -205,6 +205,14 @@ Maç önü uyarıları `kupon_kontrol_durum.json` dosyasında ayrıdır. Eski `k
 kanıtsız olasılık farkları yeni özete katılmaz.
 `kupon_kontrol.py ozet` bütün günleri `tahminler/<yapay zekâ>/clv.md`'de toplar.
 
+**İlk 11 sonrası sessiz yeniden fiyatlama:** `python scripts/kupon_kontrol.py ilk11 --date YYYY-MM-DD`.
+Komut yalnız etkin, başlamamış ve son 75 dakikadaki kupon maçlarını kontrol eder. Eşleşen ESPN maçında
+iki farklı takımın eksiksiz ilk 11'i görüldüğünde, ilgili maçları tek grupta yeniden fiyatlar. İki kadronun
+ilk gözlem zamanını ayrı bir kontrol dosyasında saklar. Aynı seçim için Nesine ve doğrudan keskin
+fiyatlardan herhangi biri bu gözlemden önceyse, eksikse veya 10 dakikadan eskiyse karşılaştırma yayımlamaz. Eski **ham** olasılığı
+yeni ham olasılıkla karşılaştırır; fark, kadronun tek başına etkisi değildir. JSON çıktısı verir,
+kuponu değiştirmez ve bildirim göndermez. Destekli ESPN eşleşmesi yoksa yeni olasılık uydurulmaz.
+
 **CLV raporu (4 Aralık):** `QUANTFOOT_AI=<klasör> python scripts/clv_rapor.py` geçmiş bütün seçimleri (CLV defteri,
 günlük `mac_tahminleri.csv`/`kuponlar.csv`, `degerlendirme/` içindeki yalnız kendi seçimlerin) maç başlangıcına en
 yakın keskin fiyatla karşılaştırır ve `tahminler/<yapay zekâ>/takip/clv_raporu.md` (+ `.json`) yazar. Kapanış:
