@@ -47,6 +47,11 @@ dürüst olsun.
 (`PYTHONIOENCODING=utf-8`, `TZ=Europe/Istanbul`) sırayla çalıştırır (`--yalniz` / `--atla` ile tek adım, `--kuru` ile
 yalnız komutları görürsün):
 
+Günlük hatta bülten ve derin araştırma `--tum-istatistikler` ile çalışır. Başlamamış her gerçek maçta iki takımın yakın
+formu, ev/deplasman sonuçları, ikili geçmişi, sakat ve cezalı durumu ile ilk 11 bilgisi aranır. Uygun kaynak bulunduğunda
+dinlenme, puan durumu, hakem, hava, xG, şut, kart ve korner verisi de kaydedilir.
+`derin_tahminler_ayrinti.md` fiyat veya aday seçim bulunmayan maçları da gösterir. Eksik bilgiler bilinmiyor olarak belirtilir.
+
 | # | Adım | Komut | Ne yapar |
 |---|---|---|---|
 | 1 | `bulten` | `scripts/nesine_global.py --date D` | Nesine bülteni + keskin referanslar (canlı anlıkta Smarkets, Matchbook, Betfair `BFE*`; OddsMath/BetInAsia ve ESPN ek/zayıf katman). 2026/27 football-data fikstürlerinde Pinnacle `PSH`/`PH` yok; `PPH` Paddy Power'dır, Pinnacle sayılmaz. Ayrıntı: [nesine.md](nesine.md). Marj güç yöntemiyle kaldırılır, gol oranları referansa uydurulur (Dixon-Coles), bütün Nesine pazarları fiyatlanır, arşiv Platt (`market_calibration`) + kuyruk düzeltmeleri (`market_tail_calibration.json`, `market_reliability.py`) uygulanır. Nesine oranından adil fiyat türetilmez. |

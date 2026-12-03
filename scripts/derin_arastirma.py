@@ -313,6 +313,9 @@ def research_match(m: dict, legs: list[dict]) -> dict:
            "reference": m.get("reference"), "mu": [m.get("mu_home"), m.get("mu_away")], "flags": r.get("flags") or [],
            "weather": r.get("weather"), "motivation": r.get("motivation"), "teams": {}, "legs": [], "h2h": [], "europe": {},
            "espn": bool(r.get("espn_event") and r.get("league_slug"))}
+    out["sources"] = {k: r[k] for k in ("web", "teams", "tm_absences", "user_absences", "referee",
+                                        "referee_profile", "xg_intelligence", "boxscore_profile", "half_split", "fatigue")
+                      if r.get(k)}
     for side in ("home", "away"):
         t = (r.get("teams") or {}).get(side) or {}
         tm = (r.get("tm_absences") or {}).get(side) or {}
@@ -418,33 +421,65 @@ def to_markdown(date: str, rows: list[dict]) -> str:
 
     pct = lambda x: "-" if x is None else f"%{100 * x:.0f}"  # noqa: E731
     md = [f"# {date} — derin araştırma ({dt.datetime.now(TSI):%H:%M} TSİ)", "",
-          "Takım geçmişi: ESPN, her takımın son ~15 bitmiş maçı (yarı skorlarıyla). Bacak testi: aynı bahis o "
-          "takımların kendi maçlarında ne sıklıkla tuttu (ev sahibi evde, deplasman deplasmanda tutularak).", ""]
+          "Takım profilleri doğrulanmış geçmiş maçlardan ve maç önü kaynaklarından alınır. "
+          "Bacak tablosu, seçimin geçmişteki isabetini ve model olasılığını gösterir.", ""]
     for r in sorted(rows, key=lambda x: x["kickoff"]):
         md += [f"## {r['kickoff'][11:16]} {r['match']} ({r['league']})", "",
-               f"Fiyat: {r['reference']} · gol beklentisi {r['mu'][0]}-{r['mu'][1]}"
+               f"Fiyat kaynağı {r['reference'] or 'bilinmiyor'} · gol beklentisi {r['mu'][0]}-{r['mu'][1]}"
                + (f" · ⚠ {'; '.join(r['flags'])}" if r["flags"] else ""), ""]
         if "en_yuksek_5" in r:
             md += [f"**En yüksek 5 aile olasılığı** · {format_top_five(r['en_yuksek_5'])}", ""]
-        if not r["espn"]:
-            md += ["_ESPN takım verisi yok; koşulları otomatik veriye izin veren ücretsiz başka kaynak da yok — bu bacak yalnız piyasa fiyatına ve analizdeki araştırmaya dayanıyor._", ""]
-        else:
+        if any(t.get("n") and "score1H" in t for t in r["teams"].values()):
             md += ["| Takım | Maç | Form | Puan/maç | Attı/Yedi | İY atar / yer | 2Y atar / yer | KG | 2,5Ü | İki yarı KG |",
                    "|---|---|---|---|---|---|---|---|---|---|"]
             for side in ("home", "away"):
                 t = r["teams"][side]
-                if t.get("n"):
+                if t.get("n") and "score1H" in t:
                     md.append(f"| {t['name']} | {t['n']} | {t['form']} | {t['ppg']:.2f} | {t['gf']:.2f} / {t['ga']:.2f} | "
                               f"{pct(t['score1H'])} / {pct(t['concede1H'])} | {pct(t['score2H'])} / {pct(t['concede2H'])} | "
                               f"{pct(t['btts'])} | {pct(t['over25'])} | {pct(t['both_halves_btts'])} |")
             md.append("")
         ctx = []
+        sources = r.get("sources") or {}
+        web_teams = (sources.get("web") or {}).get("takimlar") or {}
         for side in ("home", "away"):
             t = r["teams"][side]
-            bits = ([f"eksik: {', '.join(t['absent'])}"] if t["absent"] else []) + (["1. kaleci yok"] if t["gk1_out"] else []) \
-                + (["golcü yok"] if t["top_scorer_out"] else []) + ([f"Avrupa maçı: {r['europe'][side]}"] if side in r["europe"] else [])
-            if bits:
-                ctx.append(f"{t['name']}: " + "; ".join(bits))
+            w = web_teams.get(side) or {}
+            team = (sources.get("teams") or {}).get(side) or {}
+            bits = [f"son maç formu {w.get('form') or t.get('form') or team.get('form') or 'bilinmiyor'}"]
+            for venue in ("ev", "dep"):
+                sample = (w.get("ev_dep_formu") or {}).get(venue)
+                bits.append(f"{venue} formu {sample['form']} ({sample['beraberlik']}/{sample['n']} beraberlik)"
+                            if sample else f"{venue} formu bilinmiyor")
+            table = w.get("puan_durumu") or team.get("table") or {}
+            if table.get("rank") is not None and table.get("points") is not None:
+                bits.append(f"lig sırası {table['rank']}, {table['points']} puan ({table.get('kaynak', 'ESPN')})")
+            if team.get("rest_days") is not None:
+                bits.append(f"dinlenme {team['rest_days']} gün")
+            bits.append("ilk 11 açıklandı" if team.get("lineup_announced") or w.get("ilk11") == "açıklandı"
+                        else "ilk 11 bilinmiyor")
+            absences = (sources.get("user_absences") or {}).get(side) or (sources.get("tm_absences") or {}).get(side)
+            absences = absences or w.get("sakat_cezali")
+            if isinstance(absences, dict):
+                names = list(dict.fromkeys(p["name"] for group in ("injuries", "suspensions", "critical_absences")
+                                           for p in absences.get(group) or [] if isinstance(p, dict) and p.get("name")))
+                if names:
+                    bits.append(f"eksikler ({absences.get('source', 'maç önü kaydı')}) {', '.join(names)}")
+                else:
+                    bits.append("kaynakta isimli sakat/cezalı kaydı yok")
+            elif t["absent"]:
+                bits.append("ESPN olası eksikler " + ", ".join(t["absent"]))
+            else:
+                bits.append("sakat/cezalı bilgisi bilinmiyor")
+            if t["gk1_out"]:
+                bits.append("birinci kaleci eksik")
+            if t["top_scorer_out"]:
+                bits.append("golcü eksik")
+            if side in r["europe"]:
+                bits.append(f"yakın Avrupa maçı {r['europe'][side]}")
+            ctx.append(f"{t['name']} · " + " · ".join(bits))
+        if sources.get("referee"):
+            ctx.append(f"Hakem {sources['referee']}")
         if r["h2h"]:
             ctx.append("Aralarında (son maçlar): " + " · ".join(r["h2h"]))
         if r.get("weather"):

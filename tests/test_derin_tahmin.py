@@ -302,3 +302,19 @@ def test_deep_statistics_include_unpriced_upcoming_matches(tmp_path, monkeypatch
 
     assert module.research_day(day, 5) == []
     assert [r["code"] for r in module.research_day(day, 5, all_upcoming=True)] == [1]
+
+
+def test_detailed_research_shows_evidence_without_a_priced_pick():
+    module = _load("derin_tahmin")
+    match = {"code": 1, "home": "Alpha", "away": "Beta", "league": "Test Ligi",
+             "kickoff": "2026-12-04 20:00", "kickoff_iso": "2026-12-04T20:00:00+03:00",
+             "research": {"web": {"takimlar": {"home": {"form": "GBB", "ev_dep_formu": {
+                 "ev": {"n": 3, "form": "GBB", "beraberlik": 2},
+             }, "sakat_cezali": {"source": "test verisi", "injuries": [{"name": "A Oyuncusu"}]}}}}}}
+    row = module.dr.research_match(match, [])
+    report = module.dr.to_markdown("2026-12-04", [row])
+    assert "Alpha - Beta" in report
+    assert "ev formu GBB (2/3 beraberlik)" in report
+    assert "eksikler (test verisi) A Oyuncusu" in report
+    assert "Beta · son maç formu bilinmiyor" in report
+    assert not row["legs"]
