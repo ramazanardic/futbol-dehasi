@@ -12,6 +12,7 @@ Her satırda P, oran, neden (aynı maçta en iyi 3 alternatif), form ve kadro/mo
 from __future__ import annotations
 
 import csv
+import json
 import math
 import datetime as dt
 import re
@@ -102,7 +103,9 @@ def build_list(pools: list[list[dict]], min_odds: float, n: int) -> list[dict]:
                 alts.append(x)
             if len(alts) == 3:
                 break
-        rows.append({**best, "alternatifler": [{"name": a["name"], "p": a["p"], "odds": a["odds"]} for a in alts]})
+        rows.append({**best, "alternatifler": [
+            {k: a[k] for k in ("name", "p", "odds", "key", "odds_source", "odds_observed_at", "kickoff_iso") if k in a}
+            for a in alts]})
     rows.sort(key=lambda r: (-float(r["p"]), -r["odds"], str(r["code"])))
     return rows[:n]
 
@@ -147,20 +150,41 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
     if max_age > NK.MAX_PRICE_AGE_H + 1e-9:
         print(NK.stale_override_warning(max_age))
     print(NK.reference_age_line(matches, now, max_age))
-    verified = False
+    live = {}
     if live_odds:
         # 29 Kas: tekli liste de canlı Nesine oranıyla kurulur; kapanmış pazar/askıdaki seçim listeye girmez.
         live, _ = NK.read_bulletin_odds()
-        verified = bool(live)
         print(NK.live_odds_note(NK.apply_live_odds(matches, live)))
-    pools = NK.candidates(matches, now, max(1.20, min_odds), HARD_MIN_P, allow_espn=False, keep_all=True,
-                          mode="tekli", notes=notes, max_price_age_h=max_age) if verified else []
-    ranked = build_list(pools, min_odds, len(pools))
+    now = dt.datetime.now(NK.TSI)
+    by_code = {}
+    for m in matches:
+        ko = NK.aware_timestamp(m.get("kickoff_iso"))
+        if ko is not None:
+            by_code[int(m["code"])] = ko
+        else:
+            m["selections"] = []
+    pools = NK.candidates([m for m in matches if m.get("selections")], now, max(1.20, min_odds), HARD_MIN_P, allow_espn=False, keep_all=True,
+                          mode="tekli", notes=notes, max_price_age_h=max_age) if live else []
+    decision = dt.datetime.now(dt.timezone.utc)
+    confirmed = []
+    for pool in pools:
+        selected = []
+        for leg in pool:
+            code = int(leg["code"])
+            quote = NK.confirmed_quote(live, code, leg.get("key"), by_code.get(code), decision)
+            if quote is not None and quote.price == leg["odds"]:
+                selected.append({**leg, **NK.quote_fields(quote)})
+        if selected:
+            confirmed.append(selected)
+    ranked = build_list(confirmed, min_odds, len(confirmed))
     rows = ranked[:n]
     out = NK.AI_AREA / date / f"tekli_{min_odds:.2f}_{n}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(to_markdown(date, min_odds, rows, n,
-                               candidate_count=len(ranked), live_verified=verified, as_of=now), encoding="utf-8")
+                               candidate_count=len(ranked), live_verified=bool(live), as_of=decision.astimezone(NK.TSI)), encoding="utf-8")
+    fields = ("code", "match", "name", "key", "p", "odds", "kickoff_iso", "odds_source", "odds_observed_at", "alternatifler")
+    data = {"decision_utc": decision.isoformat(), "rows": [{k: row[k] for k in fields} for row in rows]}
+    out.with_suffix(".json").write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     print(out.read_text(encoding="utf-8"))
     print(f"-> {out}")
     return out

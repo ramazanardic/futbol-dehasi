@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import re
 
 import numpy as np
-from scipy.special import gammaln, roots_genlaguerre
+from .tail_goals import _gamma_scale_quadrature
 
 _HALF_MODEL_PROFILES: tuple[tuple[str, tuple[float, float, float, float, float]], ...] = (
     # (token, (first_half_share, match_kappa, half_alpha, fgm_1h, fgm_2h))
@@ -134,10 +134,7 @@ def compute_halves_btts(
         nodes_scale = np.array([1.0], dtype=float)
         weights_norm = np.array([1.0], dtype=float)
     else:
-        shape_k = 1.0 / float(match_kappa)
-        nodes, weights = roots_genlaguerre(16, shape_k - 1.0)
-        nodes_scale = nodes / shape_k
-        weights_norm = weights / np.exp(gammaln(shape_k))
+        nodes_scale, weights_norm = _gamma_scale_quadrature(float(match_kappa))
 
     p_1h = 0.0
     p_2h = 0.0

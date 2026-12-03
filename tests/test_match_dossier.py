@@ -93,6 +93,8 @@ def test_build_dossier_offline_with_fake_fetch(tmp_path, monkeypatch):
     fx = _fx(77, "Manchester City", "Fulham", 50, 36, "2026-11-21T12:30:00+00:00")
     prev = _fx(70, "Real Madrid", "Manchester City", 541, 50, "2026-11-18T20:00:00+00:00", "UEFA Champions League", 2)
 
+    prev["fixture"]["status"]["short"] = "FT"
+
     def fake(url, params, headers):
         calls.append((url, dict(params)))
         if url.endswith("/fixtures") and params.get("date") == "2026-11-21":
@@ -113,7 +115,7 @@ def test_build_dossier_offline_with_fake_fetch(tmp_path, monkeypatch):
             return 200, {"hourly": {"time": ["2026-11-21T12:00"], "precipitation": [5.0], "wind_speed_10m": [10],
                                     "snowfall": [0], "temperature_2m": [4]}}
         if "football-data" in url:
-            return 200, "Div,Referee,HY,AY,HR,AR,HF,AF,FTHG,FTAG\n" + "E0,P Bankes,4,4,0,0,10,10,1,1\n" * 6 + "E0,X Y,1,1,0,0,9,9,2,2\n" * 6
+            return 200, "Div,Date,Referee,HY,AY,HR,AR,HF,AF,FTHG,FTAG\n" + "E0,19/11/2026,P Bankes,4,4,0,0,10,10,1,1\n" * 6 + "E0,19/11/2026,X Y,1,1,0,0,9,9,2,2\n" * 6
         return 404, None
 
     http = md.CachedHttp(tmp_path, fetch=fake)
@@ -121,9 +123,10 @@ def test_build_dossier_offline_with_fake_fetch(tmp_path, monkeypatch):
     http._path(f"{md.AF_BASE}/fixtures", {"date": "2026-11-18"}).write_text(
         json.dumps({"t": 0, "url": "", "params": {}, "body": {"response": [prev]}}))
     monkeypatch.setattr(md, "espn_context", lambda *a, **k: None)
-    api = md.ApiFootball(http, key="k", daily_limit=50)
+    api = md.ApiFootball(http, key="k", budget=md.ApiBudget(tmp_path / "quota", limit=50))
     d = md.build_dossier(dt.date(2026, 11, 21), "Man City", "Fulham", http=http, api=api, history_days=4,
-                         future_days=1, today=dt.date(2026, 11, 21))
+                         future_days=1, today=dt.date(2026, 11, 21), now=dt.datetime(2026, 11, 21, 10, tzinfo=UTC),
+                         use_understat=False, use_fotmob=False)
     assert d["fixture_id"] == 77
     assert d["home_schedule"]["rest_days"] == 2.7  # Champions League midweek counted
     assert d["odds"]["1X2"]["sharp_book"] == "Pinnacle"
@@ -137,7 +140,7 @@ def test_build_dossier_offline_with_fake_fetch(tmp_path, monkeypatch):
 
 def test_quota_guard_stops_requests(tmp_path):
     http = md.CachedHttp(tmp_path, fetch=lambda u, p, h: (200, {"errors": [], "response": []}))
-    api = md.ApiFootball(http, key="k", daily_limit=1)
+    api = md.ApiFootball(http, key="k", budget=md.ApiBudget(tmp_path / "quota", limit=1))
     api.get("injuries", {"fixture": 1}, 60)
     try:
         api.get("injuries", {"fixture": 2}, 60)
@@ -145,3 +148,110 @@ def test_quota_guard_stops_requests(tmp_path):
         pass
     else:
         raise AssertionError("quota guard did not trigger")
+
+
+def test_dossier_rejects_short_substrings_rivals_and_squad_swaps():
+    assert md.team_match_score("AZ", "Lazio") < .72
+    assert md.team_match_score("AZ", "AZ Alkmaar") >= .95
+    assert md.team_match_score("Real Madrid", "Atletico Madrid") < .72
+    assert md.team_match_score("PSV Eindhoven", "FC Eindhoven") < .72
+    assert md.team_match_score("Manchester City", "Manchester United") < .72
+    assert md.team_match_score("Barcelona", "Barcelona Women") < .72
+    assert md.team_match_score("Barcelona U19", "Barcelona U21") < .72
+    assert md.team_match_score("Kasımpaşa", "Kasimpasa") >= .95
+
+
+def test_duplicate_fixtures_need_a_separate_kickoff_anchor():
+    early = _fx(5, "AZ Alkmaar", "Twente", 1, 2, "2026-11-21T12:00:00Z")
+    late = _fx(6, "AZ Alkmaar", "Twente", 1, 2, "2026-11-21T18:00:00+00:00")
+    fixtures = [early, late]
+    assert md.find_fixture(fixtures, "AZ Alkmaar", "Twente") is None
+    assert md.find_fixture([_fx(5, "AZ Alkmaar", "Twente", 1, 2, "?")], "AZ", "Twente") is None
+    assert md.find_fixture(fixtures, "AZ Alkmaar", "Twente",
+                           kickoff="2026-11-21T21:00:00+03:00") == late
+
+
+def test_fotmob_match_requires_same_fixture_time_if_supplied():
+    from quantfoot.data.fotmob import find_match
+
+    f1 = {"id": 1, "home": "Real Madrid", "away": "Valencia", "utc": "2026-11-21T12:00:00Z"}
+    f2 = {**f1, "id": 2, "utc": "2026-11-21T18:00:00Z"}
+    rows = [f1, f2]
+    assert find_match(rows, "Real Madrid", "Valencia") is None
+    assert find_match(rows, "Real Madrid", "Valencia", kickoff="2026-11-21T21:00:00+03:00") == f2
+    assert find_match(rows, "Real Madrid", "Valencia", kickoff="2026-11-21T23:00:00+03:00") is None
+
+
+def test_dossier_drops_bad_price_without_losing_other_bookmaker():
+    payload = _odds_resp()
+    payload[0]["bookmakers"][0]["bets"][0]["values"][0]["odd"] = "0"
+    report = md.summarize_odds(payload)
+    assert report["1X2"]["sharp_book"] is None
+    assert report["1X2"]["best_soft"] == [1.95, 3.5, 4.5]
+    assert report["2.5"]["sharp_book"] == "Pinnacle"
+
+
+def test_espn_research_uses_kickoff_and_never_calls_ambiguous_event(monkeypatch):
+    from quantfoot.data import match_research
+
+    events = [{"id": str(i), "home": "Real Madrid", "away": "Valencia",
+               "kickoff": dt.datetime(2026, 11, 21, hour, tzinfo=UTC)} for i, hour in ((7, 12), (8, 18))]
+    watched = []
+    monkeypatch.setattr(match_research, "espn_events", lambda day: events)
+    monkeypatch.setattr(match_research, "research", lambda eid: watched.append(eid) or {"teams": {}})
+    day = dt.date(2026, 11, 21)
+    assert md.espn_context(day, "Real Madrid", "Valencia") is None
+    assert watched == []
+    assert md.espn_context(day, "Real Madrid", "Valencia", kickoff="2026-11-21T21:00:00+03:00")["event"] == "8"
+    assert watched == ["8"]
+
+
+def test_historical_dossier_does_not_import_postkickoff_data(tmp_path, monkeypatch):
+    from quantfoot.data import understat
+
+    day = dt.date(2026, 11, 21)
+    fx = _fx(77, "Manchester City", "Fulham", 50, 36, "2026-11-21T12:30:00+00:00")
+    fx["fixture"]["status"]["short"] = "FT"
+    def fetch(url, params, headers):
+        if "football-data" in url:
+            return 200, ("Div,Date,Referee,HY,AY,HR,AR,HF,AF,FTHG,FTAG\n"
+                         "E0,20/11/2026,P Bankes,1,1,0,0,10,10,1,1\n"
+                         "E0,21/11/2026,P Bankes,8,8,0,0,10,10,3,3\n"
+                         "E0,22/11/2026,P Bankes,9,9,0,0,10,10,3,3\n")
+        raise AssertionError(f"historical mutable source called: {url}")
+
+    http = md.CachedHttp(tmp_path, fetch=fetch)
+    for endpoint, params, captured, response in (
+        ("fixtures", {"date": day.isoformat()}, dt.datetime(2026, 11, 22, tzinfo=UTC), [fx]),
+        ("odds", {"fixture": 77}, dt.datetime(2026, 11, 21, 12, 20, tzinfo=UTC), _odds_resp()),
+        ("fixtures/lineups", {"fixture": 77}, dt.datetime(2026, 11, 21, 12, 30, tzinfo=UTC), [{"team": {"name": "wrong"}}]),
+    ):
+        http._path(f"{md.AF_BASE}/{endpoint}", params).write_text(json.dumps(
+            {"t": captured.timestamp(), "body": {"response": response}}))
+    monkeypatch.setattr(md, "espn_context", lambda *a, **k: (_ for _ in ()).throw(AssertionError("historical ESPN")))
+    monkeypatch.setattr(understat, "league_teams", lambda *a: ({
+        "1": {"title": "Manchester City", "history": [
+            {"date": "2026-11-20", "xG": 1, "xGA": 1, "scored": 1, "missed": 1},
+            {"date": "2026-11-21", "xG": 99, "xGA": 1, "scored": 1, "missed": 1}]}}, "tamam"))
+    xg = tmp_path / "xg.csv"
+    xg.write_text("date,team,fixture_id,goals,xg\n"
+                  "2026-11-22,Manchester City,80,3,9\n2026-11-19,Manchester City,75,1,1.5\n"
+                  "2026-11-20,Manchester City,76,1,nan\n2026-11-21,Manchester City,77,2,9\n")
+    api = md.ApiFootball(http, key="", budget=md.ApiBudget(tmp_path / "quota"))
+    out = md.build_dossier(day, "Man City", "Fulham", http=http, api=api, xg_csv=xg, use_fotmob=True,
+                           now=dt.datetime(2026, 11, 22, 9, tzinfo=UTC))
+    assert out["analysis_mode"] == "historical"
+    assert {"weather", "fotmob", "lineups", "form", "espn", "odds_movement"}.isdisjoint(out)
+    assert "odds" in out and out["referee_profile"]["yellow"] == 2
+    assert out["xg_local"]["home"] == {"n": 1, "xg": 1.5, "goals": 1}
+    assert out["understat"]["home"]["xg"] == 1
+    assert api.used_today() == 0
+    assert "maç öncesinde yayımlanmış bir tahmin değildir" in md.render_markdown(out)
+
+    saved = http._path(f"{md.AF_BASE}/odds", {"fixture": 77})
+    rec = json.loads(saved.read_text())
+    rec["body"]["response"][0]["update"] = "2026-11-21T15:30:00+03:00"
+    saved.write_text(json.dumps(rec))
+    out = md.build_dossier(day, "Man City", "Fulham", http=http, api=api, xg_csv=xg, use_fotmob=True,
+                           now=dt.datetime(2026, 11, 22, 9, tzinfo=UTC))
+    assert "odds" not in out and api.used_today() == 0

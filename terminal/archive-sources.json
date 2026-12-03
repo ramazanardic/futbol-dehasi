@@ -1,0 +1,7 @@
+{
+  "tahmin-2026-11-21.csv": ["tahminler/chatgbttahmin/2026-11-21/mac_tahminleri.csv", "text/csv"],
+  "kupon-2026-11-21.csv": ["tahminler/chatgbttahmin/2026-11-21/kuponlar.csv", "text/csv"],
+  "arena-2026-11-20.json": ["degerlendirme/2026-11-20.json", "application/json"],
+  "arena-2026-11-21.json": ["degerlendirme/2026-11-21.json", "application/json"],
+  "arena-2026-11-22.json": ["degerlendirme/2026-11-22.json", "application/json"]
+}

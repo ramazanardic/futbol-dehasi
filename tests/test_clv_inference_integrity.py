@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from quantfoot.evaluation.clv_ledger import load_ledger, record_daily_picks, summarize_clv_ledger, update_closing_lines
+from quantfoot.evaluation.clv_ledger import load_ledger, record_daily_picks, summarize_clv_ledger, update_closing_lines, verified_coupon_closings
 from quantfoot.evaluation.clv_tracker import clv_significance
 
 
@@ -41,11 +41,24 @@ def test_same_pick_across_two_exports_counts_once_and_preserves_both_source_rows
     day = "2026-11-26"
     folder = tmp_path / day
     folder.mkdir()
-    for name in ("mac_tahminleri.csv", "kuponlar.csv"):
-        with (folder / name).open("w", newline="") as fh:
-            rows = csv.writer(fh)
-            rows.writerow(["nesine_kodu", "secim_adi", "nesine_oran", "olasilik", "mac"])
-            rows.writerow([42, "MS 1", 2.0, .57, "A - B"])
+    fields = ["nesine_kodu", "secim_adi", "nesine_oran", "olasilik", "mac"]
+    row = [42, "MS 1", 2.0, .57, "A - B"]
+    with (folder / "mac_tahminleri.csv").open("w", newline="") as fh:
+        rows = csv.writer(fh)
+        rows.writerow(fields)
+        rows.writerow(row)
+    stem = "kupon_2x_2200"
+    decision = f"{day}T19:00:00+00:00"
+    kickoff = f"{day}T20:00:00+00:00"
+    observed = f"{day}T18:59:00+00:00"
+    with (folder / "kuponlar.csv").open("w", newline="") as fh:
+        rows = csv.writer(fh)
+        rows.writerow(fields + ["kupon", "kupon_no", "decision_utc", "kickoff_iso", "odds_observed_at", "odds_source"])
+        rows.writerow(row + [stem, 1, decision, kickoff, observed, "nesine_bulletin"])
+    leg = dict(code=42, match=row[-1], name=row[1], key="ms|1", odds=2.0, p=.57, kickoff_iso=kickoff,
+               odds_observed_at=observed, odds_source="nesine_bulletin",
+               opening_reference={"source": "Pinnacle", "at": observed, "fair_prob": .55})
+    (folder / f"{stem}.json").write_text(json.dumps(dict(decision_utc=decision, coupons=[{"legs":[leg]}])))
 
     def snapshot(clock, prob):
         time = f"{day}T{clock}:00+00:00"
@@ -63,6 +76,16 @@ def test_same_pick_across_two_exports_counts_once_and_preserves_both_source_rows
     assert record_daily_picks(tmp_path, day, now=now)["added"] == 2
     close = snapshot("19:55", .62)
     assert update_closing_lines(ledger, close, now=dt.datetime.fromisoformat(f"{day}T20:00:00+00:00"))["updated_closing"] == 2
+    assert not verified_coupon_closings(ledger, now=dt.datetime.fromisoformat(f"{day}T22:59:59+03:00"))
+    closed = verified_coupon_closings(ledger, now=dt.datetime.fromisoformat(f"{day}T23:00:00+03:00"), date=day)
+    assert len(closed) == 1 and closed[0]["clv"] == pytest.approx(.24)
+    assert closed[0]["steam_delta_p"] == pytest.approx(.07)
+    records = load_ledger(ledger)
+    coupon = records[closed[0]["id"]]
+    coupon["clv"] = .99
+    from quantfoot.evaluation.clv_ledger import save_ledger
+    save_ledger(tmp_path / "tampered.jsonl", records)
+    assert not verified_coupon_closings(tmp_path / "tampered.jsonl", now=dt.datetime.fromisoformat(f"{day}T23:00:00+03:00"))
     summary = summarize_clv_ledger(ledger)
     assert summary["total_entries"] == summary["n_verified"] == len(load_ledger(ledger)) == 2
     assert summary["n_duplicate_verified"] == 1

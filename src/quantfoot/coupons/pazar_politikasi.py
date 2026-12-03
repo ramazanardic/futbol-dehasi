@@ -18,7 +18,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[3]
 POLICY_PATH = ROOT / "data" / "calibration" / "pazar_politikasi.json"
 
-_REMOVED_ALT = re.compile(r"(?<![\d.])[01]\.5\s*Alt\b", re.IGNORECASE)
+_REMOVED_ALT = re.compile(r"(?<![\d.,])[01][.,]5\s*Alt\b", re.IGNORECASE)
 _REMOVED_DC = re.compile(r"çifte\s*şans|cifte\s*sans|(^|[\s&(])(İY\s*|IY\s*|2Y\s*)?ÇŞ\b|^CS\s", re.IGNORECASE)
 _NEG_MS = re.compile(r"^(DEĞİL|DEGIL|NOT)\s*\(\s*(İY\s+|2Y\s+)?(MS\s*)?(0|X|1|2)\s*\)$", re.IGNORECASE)
 
@@ -75,6 +75,8 @@ def policy_reason(name: str | None, p: float | None, league: str | None = None, 
     from quantfoot.coupons.coupon_rules import TEAM_OVER_MIN_P, team_over_allowed
     if team_over_allowed(name) and p is not None and float(p) + 1e-12 < TEAM_OVER_MIN_P:
         return f"takım golü Üst: her modda P ≥ %{100 * TEAM_OVER_MIN_P:.0f} (P %{100 * float(p):.1f})"
+    if banko and re.fullmatch(r"Korner\s+\d+(?:[.,]\d+)?\s+Alt", (name or "").strip(), re.IGNORECASE):
+        return "pazar politikası: toplam korner Alt banko havuzunda kapalı"
     e = policy_entry(name, policy)
     if not e:
         return None

@@ -13,7 +13,7 @@ import json
 import os
 from pathlib import Path
 
-from filelock import FileLock
+from filelock import FileLock, Timeout
 
 from quantfoot.paths import REPO_ROOT
 
@@ -29,45 +29,68 @@ def cap() -> int:
         return DEFAULT_CAP
 
 
+def _today_tsi() -> dt.date:
+    return dt.datetime.now(TSI).date()
+
+
+def _read_state(path: Path) -> tuple[int, list]:
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return 0, []
+    if not isinstance(state, dict):
+        raise ValueError("Invalid API budget state")
+    used, log = state.get("used"), state.get("log", [])
+    if type(used) is not int or used < 0 or not isinstance(log, list):
+        raise ValueError("Invalid API budget state")
+    return used, log
+
+
 class ApiBudget:
     def __init__(self, directory: Path | None = None, limit: int | None = None, today: str | None = None):
         self.dir = Path(directory) if directory is not None else DEFAULT_DIR
-        self.limit = cap() if limit is None else limit
-        self.today = today or dt.datetime.now(TSI).date().isoformat()
+        self.limit = cap() if limit is None else max(0, limit)
+        self._fixed_day = dt.date.fromisoformat(today) if today is not None else None
+
+    @property
+    def today(self) -> str:
+        return (self._fixed_day or _today_tsi()).isoformat()
 
     @property
     def path(self) -> Path:
         return self.dir / f"butce_{self.today}.json"
 
-    def used(self) -> int:
+    def used(self) -> int | None:
         try:
-            return int(json.loads(self.path.read_text(encoding="utf-8")).get("used", 0))
-        except (FileNotFoundError, ValueError, json.JSONDecodeError):
-            return 0
+            return _read_state(self.path)[0]
+        except (OSError, ValueError):
+            return None  # unknown, not zero
 
     def remaining(self) -> int:
-        return max(0, self.limit - self.used())
+        used = self.used()
+        return max(0, self.limit - used) if used is not None else 0
 
     def spend(self, n: int = 1, what: str = "") -> bool:
-        """Reserve ``n`` requests; False (nothing reserved) when the cap would be exceeded."""
-        if n < 1:
-            raise ValueError("Request count must be positive")
-        self.dir.mkdir(parents=True, exist_ok=True)
-        with FileLock(str(self.path) + ".lock"):
-            try:
-                state = json.loads(self.path.read_text(encoding="utf-8"))
-            except FileNotFoundError:
-                state = {"used": 0, "log": []}
-            used = int(state["used"])
-            if used + n > self.limit:
-                return False
-            log = state.get("log", [])
-            log.append({"t": dt.datetime.now(TSI).isoformat(timespec="seconds"), "n": n, "what": what})
-            updated = {"used": used + n, "limit": self.limit, "log": log[-200:]}
-            temp = self.path.with_suffix(".tmp")
-            temp.write_text(json.dumps(updated, ensure_ascii=False), encoding="utf-8")
-            temp.replace(self.path)
-            return True
+        """Reserve requests; never contact the provider if the counter is unavailable."""
+        if type(n) is not int or n < 1:
+            raise ValueError("Request count must be a positive integer")
+        if n > self.limit:
+            return False
+        try:
+            self.dir.mkdir(parents=True, exist_ok=True)
+            path = self.path  # one day and one lock for the entire reservation
+            with FileLock(str(path) + ".lock", timeout=5):
+                used, log = _read_state(path)
+                if used + n > self.limit:
+                    return False
+                log.append({"t": dt.datetime.now(TSI).isoformat(timespec="seconds"), "n": n, "what": what})
+                updated = {"used": used + n, "limit": self.limit, "log": log[-200:]}
+                temp = path.with_suffix(".tmp")
+                temp.write_text(json.dumps(updated, ensure_ascii=False), encoding="utf-8")
+                temp.replace(path)
+                return True
+        except (OSError, ValueError, Timeout):
+            return False
 
 
 def default_budget() -> ApiBudget:

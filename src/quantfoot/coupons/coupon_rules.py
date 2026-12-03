@@ -489,8 +489,12 @@ def leg_decision(obj: Any, cal: Calibration | None = None, *,
         reasons.append("olasılık yok")
     elif p_cal + 1e-12 < min_p:
         reasons.append(f"düzeltilmiş P %{100 * p_cal:.1f} < %{100 * min_p:.0f}")
-    wr = weak_ref_banko_reason(_get(obj, "league", "lg", default=None),
-                               _get(obj, "reference", "ref", "kaynak", default=None))
+    league = _get(obj, "league", "lg", default=None)
+    from quantfoot.coupons.pazar_politikasi import policy_reason
+    policy_block = policy_reason(name, p_cal, league, banko=True)
+    if policy_block:
+        reasons.append(policy_block)
+    wr = weak_ref_banko_reason(league, _get(obj, "reference", "ref", "kaynak", default=None))
     if wr:
         reasons.append(wr)
     cr = corner_distance_reason(name, corner_expected(obj), require=False)
@@ -645,10 +649,13 @@ def same_kickoff_window(a: Any, b: Any, minutes: int = KICKOFF_WINDOW_MINUTES) -
     ta, tb = parse_kickoff(a), parse_kickoff(b)
     if ta is None or tb is None:
         return False
-    # Biri timezone'lu, diğeri değilse karşılaştırmak için tz'yi düşür.
-    if (ta.tzinfo is None) != (tb.tzinfo is None):
-        ta = ta.replace(tzinfo=None)
-        tb = tb.replace(tzinfo=None)
+    tsi = dt.timezone(dt.timedelta(hours=3))
+    ta = ta.replace(tzinfo=tsi) if ta.utcoffset() is None else ta.astimezone(tsi)
+    tb = tb.replace(tzinfo=tsi) if tb.utcoffset() is None else tb.astimezone(tsi)
+    if isinstance(a, str) and re.fullmatch(r"\d{1,2}:\d{2}(?::\d{2})?", a.strip()):
+        ta = ta.replace(year=tb.year, month=tb.month, day=tb.day)
+    if isinstance(b, str) and re.fullmatch(r"\d{1,2}:\d{2}(?::\d{2})?", b.strip()):
+        tb = tb.replace(year=ta.year, month=ta.month, day=ta.day)
     return abs((ta - tb).total_seconds()) <= minutes * 60 + 1e-6
 
 

@@ -11,7 +11,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import defaultdict, deque
 import datetime as dt
 import json
 import math
@@ -39,66 +39,74 @@ from quantfoot.markets.score_calibrator import (  # noqa: E402
     classify_score_regime,
 )
 from quantfoot.models.balanced_residual import fit_balanced_residual, _softmax  # noqa: E402
+from quantfoot.data.archive_team_aliases import archive_team_identity  # noqa: E402
 
 
 def _load_half_matches() -> pd.DataFrame:
-    """matches.csv (>=2022) + season_2627 CSV dosyalarını tek şemada birleştir ve deduplicate et."""
-    rows: list[dict] = []
-    seen: set[tuple[str, str, str]] = set()
+    """Join verified HT/FT scores without picking a winner between conflicting records."""
+    rows: dict[tuple[str, str, str, str], dict] = {}
+    conflicts = set()
 
-    # Önce güncel 2026/27 sezon dosyalarını yükle (öncelik)
+    def accept(day, division, home, away, raw):
+        if not all(isinstance(x, str) and x.strip() for x in (division, home, away)):
+            return
+        home, away, division = home.strip(), away.strip(), division.strip()
+        h = normalize_club_name(archive_team_identity(division, home))
+        a = normalize_club_name(archive_team_identity(division, away))
+        if not h or not a or h == a:
+            return
+        try:
+            numbers = [float(x) for x in raw]
+        except (TypeError, ValueError, OverflowError):
+            return
+        if not all(math.isfinite(x) and x.is_integer() and x >= 0 for x in numbers):
+            return
+        fh, fa, hh, ha = map(int, numbers)
+        if hh > fh or ha > fa:
+            return
+        key = (day, division, h, a)
+        fields = ("fh", "fa", "hh", "ha")
+        item = {"date": day, "home": home, "away": away, **dict(zip(fields, (fh, fa, hh, ha)))}
+        if key in rows:
+            if any(rows[key][field] != item[field] for field in fields):
+                conflicts.add(key)
+        else:
+            rows[key] = item
+
     s26_dir = ROOT / "data" / "global_odds" / "latest" / "season_2627"
-    if s26_dir.exists():
-        for csv_p in sorted(s26_dir.glob("*.csv")):
-            try:
-                d = pd.read_csv(csv_p)
-            except Exception:
-                continue
-            need = {"Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HTHG", "HTAG"}
-            if not need.issubset(d.columns):
-                continue
-            for _, r in d.dropna(subset=list(need)).iterrows():
-                ds = str(r["Date"]).strip()
-                try:
-                    dt_iso = dt.datetime.strptime(ds, "%d/%m/%Y" if len(ds.split("/")[-1]) == 4 else "%d/%m/%y").date().isoformat()
-                except ValueError:
-                    continue
-                h_team, a_team = str(r["HomeTeam"]).strip(), str(r["AwayTeam"]).strip()
-                key = (dt_iso, normalize_club_name(h_team), normalize_club_name(a_team))
-                if key in seen:
-                    continue
-                seen.add(key)
-                rows.append({
-                    "date": dt_iso, "home": h_team, "away": a_team,
-                    "fh": int(r["FTHG"]), "fa": int(r["FTAG"]),
-                    "hh": int(r["HTHG"]), "ha": int(r["HTAG"]),
-                })
-
-    df = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False)
-    sub = df[(df["MatchDate"] >= "2022-01-01") & df["FTHome"].notna() & df["FTAway"].notna() & df["HTHome"].notna() & df["HTAway"].notna()].copy()
-    for c in ("FTHome", "FTAway", "HTHome", "HTAway"):
-        sub[c] = pd.to_numeric(sub[c], errors="coerce")
-    sub = sub.dropna(subset=["FTHome", "FTAway", "HTHome", "HTAway"])
-    for _, r in sub.iterrows():
-        dt_iso = str(r["MatchDate"]).strip()[:10]
-        h_team, a_team = str(r["HomeTeam"]).strip(), str(r["AwayTeam"]).strip()
-        key = (dt_iso, normalize_club_name(h_team), normalize_club_name(a_team))
-        if key in seen:
+    for csv_p in sorted(s26_dir.glob("*.csv")):
+        try:
+            sheet = pd.read_csv(csv_p)
+        except (OSError, ValueError, pd.errors.ParserError):
             continue
-        seen.add(key)
-        rows.append({
-            "date": dt_iso, "home": h_team, "away": a_team,
-            "fh": int(r["FTHome"]), "fa": int(r["FTAway"]),
-            "hh": int(r["HTHome"]), "ha": int(r["HTAway"]),
-        })
+        need = {"Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HTHG", "HTAG"}
+        if not need.issubset(sheet.columns):
+            continue
+        for r in sheet.dropna(subset=list(need)).itertuples(index=False):
+            ds = str(r.Date).strip()
+            try:
+                day = dt.datetime.strptime(ds, "%d/%m/%Y" if len(ds.split("/")[-1]) == 4 else "%d/%m/%y").date()
+            except ValueError:
+                continue
+            accept(day.isoformat(), getattr(r, "Div", csv_p.stem), r.HomeTeam, r.AwayTeam,
+                   (r.FTHG, r.FTAG, r.HTHG, r.HTAG))
 
-    out = pd.DataFrame(rows)
-    out = out.sort_values("date").reset_index(drop=True)
-    return out
+    fields = ["MatchDate", "Division", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway"]
+    archive = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, usecols=fields)
+    days = pd.to_datetime(archive.MatchDate,format="%Y-%m-%d",errors="coerce")
+    selected = archive.loc[days.ge("2022-01-01")].copy()
+    selected["MatchDate"] = days.loc[selected.index].dt.strftime("%Y-%m-%d")
+    for r in selected.dropna(subset=fields).itertuples(index=False):
+        accept(r.MatchDate, r.Division, r.HomeTeam, r.AwayTeam, (r.FTHome, r.FTAway, r.HTHome, r.HTAway))
+    out = pd.DataFrame((item for k,item in rows.items() if k not in conflicts),
+                       columns=["date","home","away","fh","fa","hh","ha"])
+    return out.sort_values("date",kind="stable").reset_index(drop=True)
 
 
 def build_club_half_dna(half_df: pd.DataFrame) -> dict:
     """Zaman-ağırlıklı (half-life = 365 gün) Empirical Bayes kulüp 1Y/2Y DNA tablosu."""
+    if half_df.empty:
+        raise ValueError("cannot build a halftime table without verified scores")
     ref_date = dt.date.fromisoformat(str(half_df["date"].max()))
     acc: dict[str, dict[str, float | str]] = {}
 
@@ -179,68 +187,90 @@ def build_club_half_dna(half_df: pd.DataFrame) -> dict:
 
 
 def _causal_expanding_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Sıfır sızıntılı (causal) maç-bazlı öznitelik tablosu üret (2018-2026)."""
-    sub = df[(df["MatchDate"] >= "2018-01-01") & df["OddHome"].notna() & df["OddDraw"].notna() & df["OddAway"].notna() & df["FTResult"].notna()].copy()
-    for c in ("OddHome", "OddDraw", "OddAway", "Over25", "HandiSize", "HomeElo", "AwayElo", "Form5Home", "Form5Away", "FTHome", "FTAway", "HTHome", "HTAway"):
-        sub[c] = pd.to_numeric(sub[c], errors="coerce")
-    sub = sub.dropna(subset=["OddHome", "OddDraw", "OddAway", "FTHome", "FTAway"]).sort_values("MatchDate").reset_index(drop=True)
+    """Prepare pre-match features, with a conservative whole-day result embargo."""
+    sub = df.copy()
+    match_day = pd.to_datetime(sub["MatchDate"], format="%Y-%m-%d", errors="coerce")
+    sub = sub[match_day.ge(pd.Timestamp("2018-01-01"))].copy()
+    sub["MatchDate"] = match_day.loc[sub.index].dt.strftime("%Y-%m-%d")
+    num_cols = ("OddHome", "OddDraw", "OddAway", "Over25", "HandiSize", "HomeElo", "AwayElo",
+                "FTHome", "FTAway", "HTHome", "HTAway")
+    for c in num_cols:
+        sub[c] = pd.to_numeric(sub.get(c, pd.Series(index=sub.index, dtype=float)), errors="coerce")
+        sub[c] = sub[c].where(np.isfinite(sub[c]))
+    for c in ("OddHome", "OddDraw", "OddAway", "Over25"):
+        sub[c] = sub[c].where(sub[c].gt(1))
+    scores = sub[["FTHome", "FTAway"]]
+    sub = sub[(scores.ge(0) & scores.eq(np.floor(scores))).all(axis=1)].copy()
+    result = np.where(sub["FTHome"] > sub["FTAway"], "H",
+                      np.where(sub["FTHome"] < sub["FTAway"], "A", "D"))
+    implied_result = pd.Series(result, index=sub.index)
+    reported = sub["FTResult"].astype("string").str.strip()
+    consistent = reported.eq(implied_result).fillna(False)
+    # A valid scored row with no class label can inform form; a conflicting
+    # result label cannot. Neither can become a supervised task example.
+    sub["_target"] = reported.where(consistent).map({"H": 0, "D": 1, "A": 2})
+    sub = sub[consistent | reported.isna() | reported.eq("").fillna(False)].copy()
+    if "Division" not in sub:
+        sub["Division"] = ""
+    sub = sub.sort_values("MatchDate", kind="stable")
 
+    points = defaultdict(lambda: deque(maxlen=5))
+    g1_sum, gtot_sum = defaultdict(float), defaultdict(float)
+    cb_cnt, tr_cnt = defaultdict(float), defaultdict(float)
+    form, h1_list, a1_list, cbd_list = [], [], [], []
+    identity_ok = []
+    for _, frame in sub.groupby("MatchDate", sort=False):
+        completed = []
+        for r in frame.itertuples(index=False):
+            division = "" if pd.isna(r.Division) else str(r.Division)
+            safe_home, safe_away = [archive_team_identity(division, n) for n in (r.HomeTeam, r.AwayTeam)]
+            hk, ak = [(division, normalize_club_name(n)) if isinstance(n, str) and n.strip()
+                      else (division, "") for n in (safe_home, safe_away)]
+            valid_identity = bool(hk[1] and ak[1]) and hk != ak
+            identity_ok.append(valid_identity)
+            form.append(float(sum(points[hk]) - sum(points[ak])))
+            h1_list.append((g1_sum[hk] + 35.0 * PRIOR_1H_SHARE) / (gtot_sum[hk] + 35.0))
+            a1_list.append((g1_sum[ak] + 35.0 * PRIOR_1H_SHARE) / (gtot_sum[ak] + 35.0))
+            h_cb = (cb_cnt[hk] + 8.0 * PRIOR_COMEBACK) / (tr_cnt[hk] + 8.0)
+            a_cb = (cb_cnt[ak] + 8.0 * PRIOR_COMEBACK) / (tr_cnt[ak] + 8.0)
+            cbd_list.append(h_cb - a_cb)
+            if valid_identity:
+                completed.append((hk, ak, r.FTHome, r.FTAway, r.HTHome, r.HTAway))
+
+        # Release outcomes only after the entire day, even if multiple rows
+        # share a club and the original feed nominally contains kickoff times.
+        for hk, ak, fh, fa, hh, ha in completed:
+            hp, ap = (3, 0) if fh > fa else (0, 3) if fh < fa else (1, 1)
+            points[hk].append(hp)
+            points[ak].append(ap)
+            if not (pd.notna(hh) and pd.notna(ha) and float(hh).is_integer() and float(ha).is_integer()
+                    and 0 <= hh <= fh and 0 <= ha <= fa):
+                continue
+            for key in (hk, ak):
+                g1_sum[key] += hh + ha
+                gtot_sum[key] += fh + fa
+            if hh < ha:
+                tr_cnt[hk] += 1.0
+                cb_cnt[hk] += float(fh >= fa or (fh - hh) > (fa - ha))
+            if ha < hh:
+                tr_cnt[ak] += 1.0
+                cb_cnt[ak] += float(fa >= fh or (fa - ha) > (fh - hh))
+
+    sub["form5_diff"] = form
+    sub["club_h_1h"] = h1_list
+    sub["club_a_1h"] = a1_list
+    sub["club_cb_diff"] = cbd_list
+    sub = sub.loc[np.asarray(identity_ok, dtype=bool)].dropna(subset=["OddHome", "OddDraw", "OddAway", "_target"]).copy()
     inv = 1.0 / sub["OddHome"] + 1.0 / sub["OddDraw"] + 1.0 / sub["OddAway"]
-    sub["p_mkt_h"] = (1.0 / sub["OddHome"]) / inv
-    sub["p_mkt_d"] = (1.0 / sub["OddDraw"]) / inv
-    sub["p_mkt_a"] = (1.0 / sub["OddAway"]) / inv
+    for field, odd in (("p_mkt_h", "OddHome"), ("p_mkt_d", "OddDraw"), ("p_mkt_a", "OddAway")):
+        sub[field] = (1.0 / sub[odd]) / inv
     sub["p_gap_12"] = sub["p_mkt_h"] - sub["p_mkt_a"]
     sub["abs_gap"] = sub["p_gap_12"].abs()
     sub["p_over25"] = (1.0 / sub["Over25"]) / 1.06
     sub["handi_size"] = sub["HandiSize"]
     sub["elo_diff"] = sub["HomeElo"] - sub["AwayElo"]
-    sub["form5_diff"] = sub["Form5Home"] - sub["Form5Away"]
-    sub["target"] = sub["FTResult"].map({"H": 0, "D": 1, "A": 2})
-    sub = sub.dropna(subset=["target"]).copy()
-    sub["target"] = sub["target"].astype(int)
-
-    # Expanding kulüp 1Y/comeback geçmişi (maç öncesi kümülatif — gelecek yok!)
-    g1_sum = defaultdict(float)
-    gtot_sum = defaultdict(float)
-    cb_cnt = defaultdict(float)
-    tr_cnt = defaultdict(float)
-    h1_list = []
-    a1_list = []
-    cbd_list = []
-
-    for _, r in sub.iterrows():
-        hk, ak = normalize_club_name(r["HomeTeam"]), normalize_club_name(r["AwayTeam"])
-        h_1h = (g1_sum[hk] + 35.0 * PRIOR_1H_SHARE) / (gtot_sum[hk] + 35.0)
-        a_1h = (g1_sum[ak] + 35.0 * PRIOR_1H_SHARE) / (gtot_sum[ak] + 35.0)
-        h_cb = (cb_cnt[hk] + 8.0 * PRIOR_COMEBACK) / (tr_cnt[hk] + 8.0)
-        a_cb = (cb_cnt[ak] + 8.0 * PRIOR_COMEBACK) / (tr_cnt[ak] + 8.0)
-        h1_list.append(h_1h)
-        a1_list.append(a_1h)
-        cbd_list.append(h_cb - a_cb)
-
-        # Maç sonrası güncelle
-        if pd.notna(r["HTHome"]) and pd.notna(r["HTAway"]):
-            hh, ha = float(r["HTHome"]), float(r["HTAway"])
-            fh, fa = float(r["FTHome"]), float(r["FTAway"])
-            tot = fh + fa
-            g1 = hh + ha
-            g1_sum[hk] += g1
-            gtot_sum[hk] += tot
-            g1_sum[ak] += g1
-            gtot_sum[ak] += tot
-            if hh < ha:
-                tr_cnt[hk] += 1.0
-                if fh >= fa or (fh - hh) > (fa - ha):
-                    cb_cnt[hk] += 1.0
-            if ha < hh:
-                tr_cnt[ak] += 1.0
-                if fa >= fh or (fa - ha) > (fh - hh):
-                    cb_cnt[ak] += 1.0
-
-    sub["club_h_1h"] = h1_list
-    sub["club_a_1h"] = a1_list
-    sub["club_cb_diff"] = cbd_list
-    return sub
+    sub["target"] = sub.pop("_target").astype(int)
+    return sub.reset_index(drop=True)
 
 
 def _quick_score_matrix(p1: float, px: float, p2: float, p_o25: float | None) -> dict[str, float]:

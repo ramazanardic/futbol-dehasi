@@ -58,24 +58,44 @@ def calibrate_score_distribution(
     """Ham skor dağılımını rejim bazlı Empirical Bayes çarpanlarıyla kalibre et."""
     if not ft_dist:
         return {}
+    def finite(value, fallback):
+        try:
+            result = float(value)
+        except (ValueError, TypeError, OverflowError):
+            return fallback
+        return result if math.isfinite(result) else fallback
+
     cal = table if table is not None else load_score_calibration()
-    p1 = float(f1x2[0]) if f1x2 and len(f1x2) == 3 and f1x2[0] is not None else 0.34
-    px = float(f1x2[1]) if f1x2 and len(f1x2) == 3 and f1x2[1] is not None else 0.32
-    p2 = float(f1x2[2]) if f1x2 and len(f1x2) == 3 and f1x2[2] is not None else 0.34
-    regime = classify_score_regime(p1, px, p2, p_over25)
+    triplet = [0.34, 0.32, 0.34]
+    if f1x2 is not None and len(f1x2) == 3:
+        triplet = [finite(p, fallback) for p, fallback in zip(f1x2, triplet)]
+        if any(p < 0 or p > 1 for p in triplet) or sum(triplet) <= 0:
+            triplet = [0.34, 0.32, 0.34]
+    triplet = [p / sum(triplet) for p in triplet]
+    regime = classify_score_regime(*triplet, finite(p_over25, None))
     mult_map = ((cal.get("regimes") or {}).get(regime) or {}).get("multipliers") or {}
 
-    out: dict[str, float] = {}
-    tot = 0.0
+    valid: dict[str, float] = {}
     for sc, p in ft_dist.items():
         norm_sc = str(sc).replace(":", "-").strip()
-        val = max(0.0, float(p)) * float(mult_map.get(norm_sc, 1.0))
-        out[norm_sc] = val
-        tot += val
-    if tot <= 0:
-        return {str(k).replace(":", "-").strip(): float(v) for k, v in ft_dist.items()}
-    return {k: round(v / tot, 6) for k, v in out.items()}
-
+        value = finite(p, None)
+        if value is None or not 0 <= value <= 1:
+            continue
+        if norm_sc in valid and not math.isclose(valid[norm_sc], value, abs_tol=1e-12, rel_tol=0):
+            return {}  # conflicting aliases do not describe one unambiguous outcome
+        valid[norm_sc] = value
+    out = {}
+    for key, probability in valid.items():
+        multiplier = finite(mult_map.get(key), 1.0)
+        out[key] = probability * (multiplier if multiplier > 0 else 1.0)
+    # Rescale before summing to avoid overflow even if an external table has
+    # extreme finite weights; leave presentation rounding to its caller.
+    high = max(out.values(), default=0)
+    if high <= 0:
+        return {}
+    scaled = {key: value / high for key, value in out.items()}
+    total = math.fsum(scaled.values())
+    return {key: value / total for key, value in scaled.items()}
 
 @dataclass(frozen=True)
 class ScoreDutchingPlan:

@@ -57,6 +57,36 @@ yalnız komutları görürsün):
 | 6 | `denetim` | (aynı betikte `run_audit`) | `kuponlar.csv` §3 kurallarına ve `PortfolioExposureGuard` çapraz yoğunlaşma bekçisine göre yeniden denetlenir → `kupon_denetim.md`. İhlal varsa çıkış kodu 3: o kupon önerilmez. |
 | 7 | `dogrula` | `scripts/ai_cikti_dogrula.py --ai <klasör> --tarih D` | Paylaşmadan önce kural kilidi (KURALLAR.md + ortak şema). İhlalde çıkış 1: kupon önerilmez. |
 
+**Yeni standart kuponlarda oran izi:** Son Nesine kontrolündeki her bacağın kullanılan oranı için
+`odds_observed_at` (bültenin sistemce alındığı an), `odds_source`, `kickoff_iso` ve kuponun
+`decision_utc` zamanı ISO 8601/UTC olarak JSON ve CSV'de saklanır. İki okumada oran değişirse seçilen
+düşük oranın kendi saati, eşitse ilk gözlem kaydedilir. Bültenle analiz başlama saati aynı değilse kupon
+yayımlanmaz. Bu kayıt Nesine'nin sunucu saati, bahis işlemi veya gerçekleşen kazanç kanıtı değildir;
+eski kayıtlara dosya adından ya da son yazılma saatinden fiyat zamanı eklenmez.
+
+**Tekli ve Kasa Koruma:** Tekli öneri ve alternatiflerin oran izi aynı isimli `tekli_*.json` dosyasında,
+Kasa Koruma bacaklarının son teyit izi `kasa_koruma_plani.json` içinde saklanır. Başlama saati yanlış,
+fiyat gözlemi belirsiz veya başlama anına en çok beş dakika kalan seçim önerilmez. Kasa Koruma'da
+son teyit başarısızsa plan PAS verir ve önerilen risk sıfırlanır; bu plan bahis gerçekleştirmez.
+
+**Kapanış oranı (CLV):** Standart kupon bacakları için erken analizdeki Nesine fiyatı yerine son kontrolde
+kaydedilen gerçek öneri oranı kullanılır. Defter JSON ile CSV'deki kayıtların uyuşmasını ve fiyatın karar
+öncesi görülmesini arar. Kapanış karşılaştırması, aynı maç/pazar ve aynı doğrudan referans kaynağındaki
+son 30 dakikanın maç öncesi kaydıyla yapılır. Doğrulanamayan eski kapanışlar saklanır ancak özet
+istatistiklerine alınmaz. Bu ölçüm oynanmış bahis veya gerçekleşmiş kazanç değildir.
+
+**Sonuç doğrulama:** Günlük karne ve CLV defteri yalnız bitiş durumu ile İY ve 90 dakika skoru
+uyuşan karşılaşmaları puanlar. Aynı Nesine maç kodu için çelişkili sonuçlar günler arasında birleştirilse
+bile karne dışı kalır. Uzatma/penaltı maçlarında sadece normal süreye ait olduğu açıkça doğrulanmış maç
+toplamı kart/korner sayıları kullanılabilir. Eksik istatistik sıfır sayılmaz. Gece yarısından sonraki
+kupon bacaklarının istatistiği maçın TSİ takvim gününde aranır.
+
+**Doğrulanmış maç önü karnesi:** `mac_tahminleri.csv` hazırlanırken ana seçim ve 1X2 değerleri,
+tam başlama zamanı ile birlikte AI'ın kendi günlük `mac_onu_tahmin_kaniti.jsonl` dosyasına kaydedilir.
+Karne maçtan önceki son sağlam kaydı puanlar; sonradan düzenlenen CSV onu değiştirmez. Tarihî veya yalnız
+kendi saatini beyan eden CSV'ler sadece arşiv karnesine girebilir. Bu bir yerel tutarlılık kaydıdır,
+haricî zaman damgası değildir. Bu bölüm isabet/Brier/log-loss verir, gerçek bahis getirisi vermez.
+
 **Eşit veri erişimi:** Tüm 5 yapay zekâ aynı veri kaynaklarına (Nesine bülteni, `data/global_odds/latest/`, ESPN,
 API-Football ortak kota `quantfoot.data.api_budget`, FotMob `quantfoot.data.fotmob` — tüm geçerli `QUANTFOOT_AI` için
 varsayılan eşit açık — ve ortak kalibrasyon dosyaları) birebir eşit erişir.
@@ -145,7 +175,7 @@ Kod karşılığı: `src/quantfoot/coupons/coupon_rules.py`, `src/quantfoot/coup
 | Dosya | Zorunlu sütunlar (İngilizce karşılık) |
 |---|---|
 | `mac_tahminleri.csv` | `tarih, saat, lig, mac, nesine_kodu` (code), `olasilik_1, olasilik_X, olasilik_2`, `beklenen_gol_ev, beklenen_gol_dep, en_olasi_skor`, `ana_secim_pazar` (market), `ana_secim` (selection), `nesine_oran` (odds), `olasilik` (p), `fiyat_kaynagi, guven, not`, `secim_adi` (settlement name — doldur), `en_yuksek_5_olasilik` (beş farklı ailenin maç özeti) |
-| `kuponlar.csv` | `tarih, kupon_turu, kupon, kupon_no, kupon_toplam_oran, kupon_tutma_olasiligi, saat, mac, nesine_kodu` (code), `pazar` (market), `secim` (selection), `nesine_oran` (odds), `olasilik` (p), `secim_adi` |
+| `kuponlar.csv` | `tarih, kupon_turu, kupon, kupon_no, kupon_toplam_oran, kupon_tutma_olasiligi, saat, mac, nesine_kodu` (code), `pazar` (market), `secim` (selection), `nesine_oran` (odds), `olasilik` (p), `secim_adi`; yeni üretimde `kickoff_iso`, `decision_utc`, `odds_observed_at`, `odds_source` |
 | `kupon_denetim.md` | §3 bacak kuralları + `PortfolioExposureGuard` çapraz yoğunlaşma denetimi (hat yazar) |
 | `ekstrem_gol_analiz.md/.json` | 6+ Gol / İki Yarıda KG Var uzman taraması + güvenli merdiven (hat yazar) |
 
@@ -218,3 +248,39 @@ Yeni bir günün denetimi bu tabloyu değiştiriyorsa: kalibrasyon JSON'unu gün
 `tests/test_common_ai_parity.py` dahil), bu belgeyi ve gerekirse `coupon_rules.py` / `market_diagnosis.py`'yi aynı PR'da
 değiştir. Tüm yapay zekâ giriş dosyaları (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`)
 buraya işaret eder ve birebir eşgüdümlü kalır.
+
+### Çevrimdışı imzalı zaman damgası denemesi
+
+`python scripts/tahmin_zaman_damgasi.py hazirla --tarih YYYY-AA-GG --manifest manifest.json`
+kendi gün dosyasından tuzlanmış bir özet ve SHA-256 üretir, hiçbir hizmete istekte bulunmaz.
+`dogrula` kipi aynı seçeneklere ek olarak `--makbuz yanit.tsr --guvenilen-ca guven.pem` ister.
+Yerelde sağlanan RFC 3161 yanıtının imzası, veriye bağlanan özeti ve imzalı zamandaki hata payı
+denetlenir. Zamanın üst sınırı başlama anına yetişirse o maç doğrulanmış sayılmaz.
+Prototip canlı karneden ayrıdır. Test sertifikası bağımsız sağlayıcı değildir; gerçek sağlayıcı
+kullanılmadan önce güven zinciri, saat doğruluğu ve hizmet izni ayrıca doğrulanmalıdır.
+
+### Alternatif çevrimdışı kupon/kasa simülasyonu
+
+`scripts/kupon_politikasi.py` gerçek bahis veya canlı oran doğrulaması yapmaz. Banko modunda ortak bacak
+kuralları ve toplam oran <20 şartı, hedef-katlama dahil her bütçeli çıktıya uygulanır. Bir maç en çok bir
+kuponda yer alır. Maç öncesi bütçe, günlük limit ve rezervden sonra kalan tutarın küçüğüdür; kupon başı
+tavan kasa üzerinden ayrıca uygulanır. `--canli-rezerv` yalnız simülasyonu etkiler, canlı ayar dosyası yazmaz.
+
+### Geçmiş kupon sayımı ve açık maç maruziyeti
+
+Öz-denetim ve günlük takip, aynı maç/seçim ve fiyatlarla kopyalanan öneriyi bir kez ölçer. Farklı
+teklif fiyatı veya seçim aynı kupon sayılmaz. 20 Kasım ve sonrasında yalnız aktif AI'ın kendi günü
+kullanılır. Boş veya kesinleşmemiş sonuçlar kayıp olarak kalibrasyona eklenmez. Bu arşiv sayımı
+oynanmış bahis değildir.
+
+Oynanmış açık kupon maruziyetinde ISO UTC/saat dilimli ve eski TSİ başlama saatleri aynı zaman
+ekseninde karşılaştırılır. Aynı maç bir kuponda yalnız bir kez sayılır; başlangıcı bilinmeyen
+açık kayıt kendiliğinden düşmez. Resmî sonucu çelişkili maç, önbellekteki eski galibiyetle veya
+başka sağlayıcıyla kendiliğinden kapatılmaz.
+
+### Sağlayıcılar arası takım ve maç kimliği
+
+Maç dosyasındaki API-Football, ESPN ve FotMob eşleştirmelerinde kısa alt dizgi tek başına takım kimliği
+değildir. Açık yaş/rezerv/kadın takımı ayrımı ve doğrulanmış rakip adları korunur. Beklenen başlama anı
+verildiğinde karşı kaydın saat dilimli zamanı 45 dakika içinde olmalıdır; aynı adaylar ayırt edilemiyorsa
+başka maçın kadrosu/istatistiği eklenmez. FotMob kadro çağrısında Nesine başlama zamanı da gönderilir.

@@ -1,18 +1,15 @@
-"""Otomatik Öz-Öğrenme, Sinyal Katkı Ölçümü (Signal Attribution) ve Hata-Minimalize Ağırlık Kalibrasyonu.
-
-Her sinyal katmanının (xG yapısal farkı, bitiricilik/savunma şans gerilemesi, hat/kaleci eşleşmesi,
-derbi sıkılığı, beraberlik rejimi, keskin piyasa akışı) gerçekten Brier skoru, Log-Loss ve CLV
-iyileştirmesi üretip üretmediğini zamansal sızıntısız (causal) olarak ölçer; zayıf veya gürültülü
-sinyallerin ağırlığını Empirical-Bayes (L2 öncül daraltma) ile otomatik aşağı çeker.
-"""
+"""Chronological archive replay with paired leave-one-signal-out measurements."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 import datetime as dt
 import json
+from itertools import groupby
 import math
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -22,12 +19,16 @@ from quantfoot.markets.match_intelligence import (
     SEASON_DATA_DIR,
     _flt,
     _parse_csv_date,
-    enrich_match_record,
+    build_xg_match_view,
+    build_half_split_view,
     load_division_rows,
 )
 from quantfoot.paths import REPO_ROOT
 
 DEFAULT_WEIGHTS_PATH = REPO_ROOT / "data" / "calibration" / "signal_weights.json"
+ARCHIVE_SIGNALS = ("xg_structural", "finishing_luck", "draw_regime")
+NOT_MEASURABLE = ("directional_steam", "ah_anchor", "squad_unit_edge", "derby_tightening")
+METHOD = "opening_archive_paired_ablation_v2"
 
 BASELINE_SIGNAL_WEIGHTS: dict[str, float] = {
     "xg_weight_cap": 0.16,
@@ -67,14 +68,14 @@ def _logloss_1x2(probs: Sequence[float], actual_idx: int) -> float:
 
 @dataclass(frozen=True)
 class SignalPerformance:
-    """Empirical attribution of one signal family against the sharp market baseline."""
+    """Paired loss with one signal removed versus the full archive replay."""
 
     signal_name: str
     fired_count: int
-    market_brier: float
+    without_signal_brier: float
     model_brier: float
-    brier_improvement: float  # positive = model beat sharp market!
-    market_logloss: float
+    brier_improvement: float  # positive = lower loss with the signal
+    without_signal_logloss: float
     model_logloss: float
     logloss_improvement: float
     hit_rate: float
@@ -90,15 +91,18 @@ class AttributionReport:
 
     evaluated_matches: int
     close_matches: int
-    overall_market_brier: float
-    overall_model_brier: float
-    overall_brier_gain: float
+    overall_market_brier: float | None
+    overall_model_brier: float | None
+    overall_brier_gain: float | None
     signals: tuple[SignalPerformance, ...]
     recommended_weights: dict[str, float]
     generated_at: str
 
     def to_dict(self) -> dict[str, Any]:
         return {
+            "method": METHOD,
+            "research_only": True,
+            "not_measurable": list(NOT_MEASURABLE),
             "evaluated_matches": self.evaluated_matches,
             "close_matches": self.close_matches,
             "overall_market_brier": self.overall_market_brier,
@@ -108,26 +112,6 @@ class AttributionReport:
             "recommended_weights": self.recommended_weights,
             "generated_at": self.generated_at,
         }
-
-
-def _extract_fired_signals(cm_reasons: Sequence[str], res: Mapping[str, Any]) -> list[str]:
-    fired: list[str] = []
-    joined = " | ".join(cm_reasons)
-    if "Asya Handikap" in joined:
-        fired.append("ah_anchor")
-    if "xG yapısal üstünlüğü" in joined:
-        fired.append("xg_structural")
-    if "xG şans gerilemesi" in joined:
-        fired.append("finishing_luck")
-    if "Keskin piyasa akışı" in joined:
-        fired.append("directional_steam")
-    if "Hat eşleşmesi" in joined:
-        fired.append("squad_unit_edge")
-    if "Derbi bağlamı" in joined or (isinstance(res.get("squad_scouting"), Mapping) and res["squad_scouting"].get("derby")):
-        fired.append("derby_tightening")
-    if "beraberlik rejimi" in joined:
-        fired.append("draw_regime")
-    return fired
 
 
 def recommend_signal_weights(
@@ -163,91 +147,102 @@ def recommend_signal_weights(
     return updated
 
 
+def _archive_fixtures(rows) -> list[tuple[dt.date, dict]]:
+    indexed: dict[tuple, dict] = {}
+    ambiguous = set()
+    today = dt.datetime.now(dt.timezone.utc).date()
+    for row in rows:
+        day = _parse_csv_date(row.get("Date"))
+        home, away = row.get("HomeTeam"), row.get("AwayTeam")
+        hg, ag = _flt(row.get("FTHG")), _flt(row.get("FTAG"))
+        if not (day and day <= today and home and away and home != away
+                and all(g is not None and g >= 0 and float(g).is_integer() for g in (hg, ag))):
+            continue
+        ident = (day, home, away)
+        if ident in indexed and indexed[ident] != row:
+            ambiguous.add(ident)
+        indexed.setdefault(ident, row)
+    return [(key[0], row) for key, row in sorted(indexed.items()) if key not in ambiguous]
+
+
+def _as_probs(prediction) -> tuple[float, ...] | None:
+    if prediction is None:
+        return None
+    values = tuple(_flt(prediction.model_1x2.get(k)) for k in ("MS 1", "MS 0", "MS 2"))
+    if any(p is None or not 0 <= p <= 1 for p in values):
+        return None
+    total = sum(values)
+    return tuple(p / total for p in values) if abs(total - 1.0) <= 0.002 else None
+
+
+def _historical_research(league, home, away, day, data_dir):
+    evidence = {}
+    xg = build_xg_match_view(league, home, away, as_of=day, data_dir=data_dir)
+    if xg is not None:
+        evidence["xg_intelligence"] = xg.to_dict()
+    halves = build_half_split_view(league, home, away, as_of=day, data_dir=data_dir)
+    if halves is not None:
+        evidence["half_split"] = halves.to_dict()
+    return evidence
+
+
 def run_causal_signal_attribution(
     divisions: Sequence[str] = ("E0", "D1", "I1", "SP1", "F1", "T1", "N1", "P1"),
     *,
     min_prior_matches: int = 30,
     data_dir: str = str(SEASON_DATA_DIR),
 ) -> AttributionReport:
-    """Strictly causal 2026/27 walk-forward attribution measuring every signal's true Brier & Log-Loss gain."""
+    """Use only the complete opening 1X2 column family and earlier calendar-day team data.
+
+    The archive does not independently timestamp opening quotes or cross-market availability.
+    This replay does not estimate CLV, early market movement, or live squad effects.
+    """
+    if min_prior_matches < 0:
+        raise ValueError("min_prior_matches must be non-negative")
     sig_buckets: dict[str, list[tuple[float, float, float, float, int]]] = {}
     all_mkt_brier: list[float] = []
     all_mod_brier: list[float] = []
-    n_eval = 0
     n_close = 0
-
-    for div in divisions:
-        rows = load_division_rows(div, data_dir=data_dir)
-        if len(rows) <= min_prior_matches:
-            continue
+    for div in dict.fromkeys(divisions):
+        rows = _archive_fixtures(load_division_rows(div, data_dir=data_dir))
         league = _DIV_TO_LEAGUE.get(div, div)
-        for idx, r in enumerate(rows):
-            if idx < min_prior_matches:
+        prior = 0
+        for day, day_group in groupby(rows, key=lambda item: item[0]):
+            group = list(day_group)
+            if prior < min_prior_matches:
+                prior += len(group)
                 continue
-            d = _parse_csv_date(r.get("Date"))
-            if d is None:
-                continue
-            o1 = _flt(r.get("BFEH")) or _flt(r.get("AvgH"))
-            ox = _flt(r.get("BFED")) or _flt(r.get("AvgD"))
-            o2 = _flt(r.get("BFEA")) or _flt(r.get("AvgA"))
-            if not (o1 and ox and o2 and min(o1, ox, o2) > 1.01):
-                continue
-            hg, ag = _flt(r.get("FTHG")), _flt(r.get("FTAG"))
-            if hg is None or ag is None:
-                continue
-            actual = 0 if hg > ag else (1 if hg == ag else 2)
-
-            p_mkt = devig([o1, ox, o2], method="power").probabilities
-            # Opening -> closing sharp steam when both BFEH and BFECH exist
-            c1, cx, c2 = _flt(r.get("BFECH")), _flt(r.get("BFECD")), _flt(r.get("BFECA"))
-            steam = None
-            if c1 and cx and c2 and min(c1, cx, c2) > 1.01:
-                p_close = devig([c1, cx, c2], method="power").probabilities
-                steam = [float(p_close[i] - p_mkt[i]) for i in range(3)]
-
-            ah_h = _flt(r.get("AHh"))
-            ah_o1, ah_o2 = _flt(r.get("BFEAHH")) or _flt(r.get("AvgAHH")), _flt(r.get("BFEAHA")) or _flt(r.get("AvgAHA"))
-            ref_ah = [ah_h, [ah_o1, ah_o2]] if (ah_h is not None and ah_o1 and ah_o2 and min(ah_o1, ah_o2) > 1.01) else None
-
-            ou_o, ou_u = _flt(r.get("BFE>2.5")) or _flt(r.get("Avg>2.5")), _flt(r.get("BFE<2.5")) or _flt(r.get("Avg<2.5"))
-            p_o25 = float(devig([ou_o, ou_u], method="power").probabilities[0]) if (ou_o and ou_u and min(ou_o, ou_u) > 1.01) else 0.50
-
-            rec: dict[str, Any] = {
-                "code": idx + 1,
-                "league": league,
-                "home": r["HomeTeam"],
-                "away": r["AwayTeam"],
-                "kickoff_iso": f"{d.isoformat()}T18:00:00+03:00",
-                "fair_1x2": list(p_mkt),
-                "steam_1x2": steam,
-                "ref_ah": ref_ah,
-                "selections": [
-                    {"name": "MS 1", "odds": o1, "fair_prob": float(p_mkt[0])},
-                    {"name": "MS 0", "odds": ox, "fair_prob": float(p_mkt[1])},
-                    {"name": "MS 2", "odds": o2, "fair_prob": float(p_mkt[2])},
-                    {"name": "2.5 Üst", "odds": ou_o or 1.90, "fair_prob": p_o25},
-                ],
-            }
-            enrich_match_record(rec, as_of=d, data_dir=data_dir)
-            cm = analyze_close_match(rec)
-            if cm is None:
-                continue
-            n_eval += 1
-            if cm.is_close_match:
-                n_close += 1
-
-            mod_p = (cm.model_1x2["MS 1"], cm.model_1x2["MS 0"], cm.model_1x2["MS 2"])
-            mb = _brier_1x2(p_mkt, actual)
-            pb = _brier_1x2(mod_p, actual)
-            ml = _logloss_1x2(p_mkt, actual)
-            pl = _logloss_1x2(mod_p, actual)
-            hit = 1 if max(range(3), key=lambda i: mod_p[i]) == actual else 0
-
-            all_mkt_brier.append(mb)
-            all_mod_brier.append(pb)
-
-            for sig in _extract_fired_signals(cm.reasons, rec.get("research") or {}):
-                sig_buckets.setdefault(sig, []).append((mb, pb, ml, pl, hit))
+            prior += len(group)
+            for _, row in group:
+                odds = tuple(_flt(row.get(field)) for field in ("BFEH", "BFED", "BFEA"))
+                if any(o is None or o <= 1.01 for o in odds):
+                    continue
+                hg, ag = float(row["FTHG"]), float(row["FTAG"])
+                actual = 0 if hg > ag else (1 if hg == ag else 2)
+                p_mkt = devig(odds, method="power").probabilities
+                home, away = row["HomeTeam"], row["AwayTeam"]
+                rec = {
+                    "league": league, "home": home, "away": away,
+                    "fair_1x2": list(p_mkt),
+                    "research": _historical_research(league, home, away, day, data_dir),
+                }
+                cm = analyze_close_match(rec)
+                p = _as_probs(cm)
+                if p is None:
+                    continue
+                n_close += int(bool(cm.is_close_match))
+                pb, pl = _brier_1x2(p, actual), _logloss_1x2(p, actual)
+                hit = int(max(range(3), key=lambda i: p[i]) == actual)
+                all_mkt_brier.append(_brier_1x2(p_mkt, actual))
+                all_mod_brier.append(pb)
+                for name in ARCHIVE_SIGNALS:
+                    if name not in cm.applied_signals:
+                        continue
+                    without = _as_probs(analyze_close_match(rec, disabled_signals=frozenset({name})))
+                    if without is not None:
+                        sig_buckets.setdefault(name, []).append((
+                            _brier_1x2(without, actual), pb, _logloss_1x2(without, actual), pl, hit,
+                        ))
 
     sig_results: list[SignalPerformance] = []
     for sig_name, items in sorted(sig_buckets.items()):
@@ -264,10 +259,10 @@ def run_causal_signal_attribution(
             SignalPerformance(
                 signal_name=sig_name,
                 fired_count=cnt,
-                market_brier=round(mb_avg, 5),
+                without_signal_brier=round(mb_avg, 5),
                 model_brier=round(pb_avg, 5),
                 brier_improvement=round(b_gain, 5),
-                market_logloss=round(ml_avg, 5),
+                without_signal_logloss=round(ml_avg, 5),
                 model_logloss=round(pl_avg, 5),
                 logloss_improvement=round(l_gain, 5),
                 hit_rate=round(hr, 4),
@@ -275,63 +270,80 @@ def run_causal_signal_attribution(
             )
         )
 
-    om = round(sum(all_mkt_brier) / max(1, len(all_mkt_brier)), 5)
-    op = round(sum(all_mod_brier) / max(1, len(all_mod_brier)), 5)
+    n_eval = len(all_mkt_brier)
+    om = sum(all_mkt_brier) / n_eval if n_eval else None
+    op = sum(all_mod_brier) / n_eval if n_eval else None
     weights = recommend_signal_weights(sig_results)
 
     return AttributionReport(
         evaluated_matches=n_eval,
         close_matches=n_close,
-        overall_market_brier=om,
-        overall_model_brier=op,
-        overall_brier_gain=round(om - op, 5),
+        overall_market_brier=round(om, 5) if om is not None else None,
+        overall_model_brier=round(op, 5) if op is not None else None,
+        overall_brier_gain=round(om - op, 5) if n_eval else None,
         signals=tuple(sig_results),
         recommended_weights=weights,
         generated_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     )
 
 
-def save_signal_weights(report: AttributionReport, path: Path = DEFAULT_WEIGHTS_PATH) -> Path:
+def save_signal_weights(report: AttributionReport, path: Path) -> Path:
+    """Save a research artifact without overwriting the shared production calibration path."""
+    if path.resolve() == DEFAULT_WEIGHTS_PATH.resolve():
+        raise ValueError("signal attribution is research-only")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", encoding="utf-8", delete=False) as fp:
+            temp = Path(fp.name)
+            json.dump(report.to_dict(), fp, ensure_ascii=False, indent=2, allow_nan=False)
+        os.replace(temp, path)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
     return path
 
 
 def load_signal_weights(path: Path = DEFAULT_WEIGHTS_PATH) -> dict[str, float]:
-    if not path.exists():
-        return dict(BASELINE_SIGNAL_WEIGHTS)
+    """Read v2 research candidates explicitly; older, incomparable scores return the defaults."""
+    out = dict(BASELINE_SIGNAL_WEIGHTS)
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        w = data.get("recommended_weights") or {}
-        out = dict(BASELINE_SIGNAL_WEIGHTS)
-        for k in out:
-            if k in w and _flt(w[k]) is not None:
-                out[k] = float(w[k])
-        return out
+        if not isinstance(data, dict) or data.get("method") != METHOD or not data.get("research_only"):
+            return out
+        weights = data.get("recommended_weights")
+        if isinstance(weights, dict):
+            for k, base in BASELINE_SIGNAL_WEIGHTS.items():
+                val = _flt(weights.get(k))
+                if val is not None and base * .5 <= val <= base * 1.5:
+                    out[k] = val
     except (OSError, ValueError):
-        return dict(BASELINE_SIGNAL_WEIGHTS)
+        pass
+    return out
 
 
 def render_attribution_markdown(report: AttributionReport) -> str:
-    """Render readable Turkish Markdown report of per-signal Brier/Log-Loss contribution & weights."""
     lines = [
-        "# Otomatik Sinyal Katkı Ölçümü ve Ağırlık Kalibrasyonu",
+        "# Otomatik Sinyal Katkı Ölçümü",
         "",
-        f"- Değerlendirilen 2026/27 maçı: **{report.evaluated_matches}** (denk maç: **{report.close_matches}**)",
-        f"- Genel Brier Skoru: Piyasa **{report.overall_market_brier:.5f}** → Model **{report.overall_model_brier:.5f}** "
-        f"(Kazanç: **{report.overall_brier_gain:+.5f}**)",
-        "",
-        "| Sinyal Katmanı | Tetiklenme | Piyasa Brier | Model Brier | Brier Kazancı | LogLoss Kazancı | İsabet | Durum |",
-        "|---|---:|---:|---:|---:|---:|---:|---|",
+        f"- Değerlendirilen arşiv maçı: **{report.evaluated_matches}** (denk maç: **{report.close_matches}**)",
+        "- Baz: tam açılış 1X2 sütunları. Açılış fiyatının kesin gözlem saati bu arşivde yoktur.",
+        "- Kapanış hareketi, eşzamanlı Asya handikabı, canlı kadro ve derbi katkısı bu arşivden ölçülemedi.",
+        "- Her katkı aynı maçta, aynı modelden yalnız o sinyal çıkarılarak ölçülür. Katkılar toplanamaz.",
+        "- Sonuçlar araştırma içindir; CLV, ROI veya canlı ağırlık güncellemesi değildir.",
     ]
-    for s in report.signals:
-        lines.append(
-            f"| {s.signal_name} | {s.fired_count} | {s.market_brier:.5f} | {s.model_brier:.5f} | "
-            f"**{s.brier_improvement:+.5f}** | {s.logloss_improvement:+.5f} | %{100*s.hit_rate:.1f} | {s.status} |"
-        )
-    lines += ["", "## Empirical-Bayes Önerilen Sinyal Ağırlıkları", ""]
+    if report.overall_model_brier is not None:
+        lines.append(f"- Genel Brier: Açılış **{report.overall_market_brier:.5f}** → Model **{report.overall_model_brier:.5f}** "
+                     f"(Fark: **{report.overall_brier_gain:+.5f}**)")
+    else:
+        lines.append("- Geçerli açılış ve sonuç eşleşmediği için genel Brier ölçülemedi.")
+    if report.signals:
+        lines += ["", "| Sinyal | Maç | Sinyalsiz Brier | Tam model Brier | Brier farkı | Log-loss farkı | İsabet |",
+                  "|---|---:|---:|---:|---:|---:|---:|"]
+        for s in report.signals:
+            lines.append(f"| {s.signal_name} | {s.fired_count} | {s.without_signal_brier:.5f} | {s.model_brier:.5f} | "
+                         f"**{s.brier_improvement:+.5f}** | {s.logloss_improvement:+.5f} | %{100*s.hit_rate:.1f} |")
+    lines += ["", "## Araştırma aday ağırlıkları (canlıya uygulanmadı)", ""]
     for k, v in report.recommended_weights.items():
-        base = BASELINE_SIGNAL_WEIGHTS.get(k, v)
-        lines.append(f"- `{k}`: **{v:.4f}** (baz: {base:.4f})")
-    lines.append("")
-    return "\n".join(lines)
+        lines.append(f"- `{k}`: **{v:.4f}** (baz: {BASELINE_SIGNAL_WEIGHTS[k]:.4f})")
+    return "\n".join(lines) + "\n"

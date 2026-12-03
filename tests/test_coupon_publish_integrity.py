@@ -5,12 +5,13 @@ import sys
 from pathlib import Path
 
 import pytest
+from quantfoot.data.arastirma_notu import load_day as real_load_day
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 
 @pytest.fixture
-def source(tmp_path, monkeypatch):
+def source(tmp_path, monkeypatch, request):
     monkeypatch.setenv("QUANTFOOT_AI", "chatgbttahmin")
     import nesine_kupon as nk
     import ai_tahmin
@@ -28,8 +29,22 @@ def source(tmp_path, monkeypatch):
     monkeypatch.setattr(nk, "load_live_calibration", lambda: None)
     monkeypatch.setattr(nk.AN, "load_day", lambda *a, **k: {})
     monkeypatch.setattr(ai_tahmin, "export", lambda *a, **k: None)
-    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: ({i: {f"k{i}": 1.3} for i in range(1,4)}, {}))
+    if not getattr(request, "param", False):
+        monkeypatch.setattr(nk, "read_bulletin_odds", lambda: ({i: {f"k{i}": 1.3} for i in range(1,4)}, {}))
     return nk, rows, area
+
+
+def _book(nk, rows, *, price_override=None, shift_hours=0, observed_at=None):
+    book = nk.BulletinOdds()
+    observed_at = observed_at or dt.datetime.now(nk.TSI)
+    for m in rows:
+        s = m["selections"][0]
+        code, key = m["code"], s["key"]
+        price = (price_override or {}).get(code, s["odds"])
+        ko = dt.datetime.fromisoformat(m["kickoff_iso"]) + dt.timedelta(hours=shift_hours)
+        book[code] = {key: price}
+        book.quotes[code, key] = nk.BulletinQuote(price, observed_at, ko)
+    return book
 
 
 @pytest.mark.parametrize("args", [["--hedef","10","--yontem","guvenli"],["--hedef","2","--min-oran","1.5"]])
@@ -74,8 +89,8 @@ def test_kasa_abstains_if_second_live_check_changes_selection(source, monkeypatc
     nk, rows, area = source
     import kasa_koruma as kk
     monkeypatch.setattr(kk, "ai_area", lambda _: area)
-    initial = {i: {f"k{i}": 1.3} for i in range(1, 4)}
-    changed = {**initial, 1: {"k1": 1.25}}
+    initial = _book(nk, rows)
+    changed = _book(nk, rows, price_override={1: 1.25})
     reads = iter(((initial, {}), (changed, {})))
     monkeypatch.setattr(nk, "read_bulletin_odds", lambda: next(reads))
     day = area / dt.datetime.now(nk.TSI).date().isoformat()
@@ -110,3 +125,164 @@ def test_persisted_threshold_metadata_blocks_old_partial_coupon(source):
     csv = ad.audit_coupon_rows(rows, metadata_by_stem=meta)
     assert not daily["ok"]
     assert len(csv[0]["ihlaller"]) == 2
+
+
+def test_kasa_respects_active_ai_research_veto(source, monkeypatch):
+    nk, rows, area = source
+    import kasa_koruma as kk
+    monkeypatch.setattr(kk, "ai_area", lambda _: area)
+    monkeypatch.setattr(kk.AN, "load_day", real_load_day)
+    quote = _book(nk, rows)
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (quote, {}))
+    day = area / dt.datetime.now(nk.TSI).date().isoformat()
+    day.mkdir(parents=True)
+    notes = area / "arastirma" / day.name
+    notes.mkdir(parents=True)
+    for i in range(1, 4):
+        (notes / f"{i}.json").write_text(json.dumps({"mac": {"kod": i},
+            "bacak_kararlari": [{"secim": "*", "karar": "veto", "gerekce": "Doğrulanamadı"}]}))
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    plan, _, _ = kk.run(day.name)
+    assert not plan.tickets
+    assert plan.total_staked_tl == 0
+
+
+def test_common_banko_gate_blocks_measured_closed_league_without_csv_context():
+    from quantfoot.coupons.coupon_rules import leg_decision
+    leg = dict(name="3.5 Alt", odds=1.42, p=.87, league="Portekiz Liga Portugal", reference="Pinnacle")
+    result = leg_decision(leg)
+    assert not result.ok and any("P1" in reason and "kapalı" in reason for reason in result.reasons)
+
+
+def test_daily_live_audit_rejects_nonfinite_quote_and_handles_invalid_kickoff(source):
+    import gunluk_tahmin as gt
+    nk, _, _ = source
+    now = dt.datetime.now(nk.TSI)
+    rows = [dict(kupon="kupon_X", kupon_no="1", nesine_kodu=str(i), mac=f"M{i}",
+                 secim_adi="MS 1", nesine_oran="1.45", olasilik=".82") for i in (1, 2)]
+    key = lambda i: ("kupon_X", "1", str(i), "MS 1")
+    saved = {key(1): dict(key="s", kickoff=(now + dt.timedelta(hours=3)).isoformat(), code=1),
+             key(2): dict(key="s", kickoff="hatalı", code=2)}
+    odds = {1: {"s": float("nan")}, 2: {"s": 1.45}}
+    audit = gt.audit_coupons(rows, live_legs=saved, live_odds=odds, now=now)
+    issues = audit["coupons"][0]["ihlaller"]
+    assert not audit["ok"]
+    assert any("M1" in issue and "doğrulanamadı" in issue for issue in issues)
+    assert any("M2" in issue and "başlama saati" in issue for issue in issues)
+
+
+@pytest.mark.parametrize("branch,dirty", [("dot/test", ""), ("main", " M notes.txt")])
+def test_coupon_price_refresh_does_not_incorporate_updates_in_unrelated_worktree(monkeypatch, source, branch, dirty):
+    import subprocess
+    from types import SimpleNamespace
+    nk, _, _ = source
+    calls = []
+    def git(cmd, **kwargs):
+        calls.append(cmd)
+        if cmd[:3] == ["git", "branch", "--show-current"]:
+            return SimpleNamespace(returncode=0, stdout=branch + "\n", stderr="")
+        if cmd[:3] == ["git", "status", "--porcelain=v1"]:
+            return SimpleNamespace(returncode=0, stdout=dirty, stderr="")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+    monkeypatch.setattr(subprocess, "run", git)
+    reply = nk.refresh_global_data()
+    assert reply != "güncel"
+    assert calls and all(cmd[1] in ("branch", "status") for cmd in calls)
+
+
+def test_coupon_price_refresh_only_fast_forwards_clean_main(monkeypatch, source):
+    import subprocess
+    from types import SimpleNamespace
+    nk, _, _ = source
+    calls = []
+    def git(cmd, **kwargs):
+        calls.append(cmd)
+        return SimpleNamespace(returncode=0, stdout="main\n" if cmd[1] == "branch" else "", stderr="")
+    monkeypatch.setattr(subprocess, "run", git)
+    assert nk.refresh_global_data() == "güncel"
+    assert ["git", "fetch", "-q", "origin", "main"] in calls
+    assert ["git", "merge", "--ff-only", "-q", "FETCH_HEAD"] in calls
+    assert not any(cmd[1] == "pull" for cmd in calls)
+
+
+def test_final_publish_guard_uses_pazar_policy_for_closed_banko_league(source):
+    nk, _, _ = source
+    legs = [dict(code=i, name="3.5 Alt", odds=1.42, p=.87, direct=True, league="Portekiz Liga Portugal",
+                 reference="Pinnacle", match=f"M{i}") for i in (1, 2, 3)]
+    kept, notes = nk.apply_mode_guard([{"legs": legs}], "banko")
+    assert not kept
+    assert any("P1" in note and "kapalı" in note for note in notes)
+
+
+@pytest.mark.parametrize("source", [True], indirect=True)
+@pytest.mark.parametrize("shift_hours", [0, 1])
+def test_published_quote_must_match_the_feed_fixture_before_kickoff(source, monkeypatch, shift_hours):
+    nk, rows, _ = source
+    from quantfoot.data.nesine import NesineEvent, NesineSelection
+
+    event_rows = [NesineEvent(m["code"], m["home"], m["away"],
+                              dt.datetime.fromisoformat(m["kickoff_iso"]) + dt.timedelta(hours=shift_hours),
+                              1, [NesineSelection(1, "Maç Sonucu", "1", "MS 1", 1.3)]) for m in rows]
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    monkeypatch.setattr(nk, "fetch_bulletin", lambda: event_rows)
+    monkeypatch.setattr(nk, "parse_bulletin", lambda payload: payload)
+    monkeypatch.setattr(nk, "selection_key", lambda selection: "1|MS 1|0")
+    for m in rows:
+        m["selections"][0]["key"] = "1|MS 1|0"
+        m["selections"][0]["clv_ref_source"] = "Pinnacle"
+    date = dt.datetime.now(nk.TSI).date().isoformat()
+    path = nk.main(["--tarih", date, "--hedef", "1.60", "--adet", "1", "--no-pull"], review=lambda *_: True)
+    if shift_hours:
+        assert path is None
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    decision = dt.datetime.fromisoformat(data["decision_utc"])
+    for leg in data["coupons"][0]["legs"]:
+        assert leg["opening_reference"]["source"] == "Pinnacle"
+        assert leg["opening_reference"]["fair_prob"] == .83
+        assert leg["odds_source"] == "nesine_bulletin"
+        assert dt.datetime.fromisoformat(leg["odds_observed_at"]) <= decision < dt.datetime.fromisoformat(leg["kickoff_iso"])
+
+
+@pytest.mark.parametrize("path_kind", ["tekli", "kasa"])
+@pytest.mark.parametrize("shift_final", [False, True])
+def test_other_live_outputs_require_correct_fixture_quote(source, monkeypatch, path_kind, shift_final):
+    nk, rows, area = source
+    import kasa_koruma as kk
+    import nesine_global as ng
+    import tekli_liste as tl
+
+    start = dt.datetime.now(nk.TSI)
+    day = area / start.date().isoformat()
+    day.mkdir(parents=True)
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    monkeypatch.setattr(kk, "ai_area", lambda _: area)
+    monkeypatch.setattr(ng, "analyze_day", lambda *a, **kw: (copy.deepcopy(rows), {}, []))
+
+    final = (_book(nk, rows, shift_hours=int(shift_final)), {})
+    reads = iter([final] if path_kind == "tekli" else [(_book(nk, rows), {}), final])
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: next(reads))
+    if path_kind == "tekli":
+        result = tl.run(day.name, 1.20, 3)
+        assert bool("Ev1 - Dep1" in result.read_text()) is not shift_final
+        payload = json.loads(result.with_suffix(".json").read_text())
+        legs = payload["rows"]
+    else:
+        plan, _, path = kk.run(day.name)
+        assert bool(plan.tickets) is not shift_final
+        payload = json.loads(path.read_text())
+        legs = [leg for ticket in payload["tickets"] for leg in ticket["legs"]]
+        if shift_final:
+            assert plan.total_staked_tl == 0
+    assert bool(legs) is not shift_final
+    for leg in legs:
+        assert leg["odds_source"] == "nesine_bulletin"
+        assert (dt.datetime.fromisoformat(leg["odds_observed_at"])
+                <= dt.datetime.fromisoformat(payload["decision_utc"]) < dt.datetime.fromisoformat(leg["kickoff_iso"]))
+
+@pytest.mark.parametrize("minutes,expected", [(-1, True), (1, False)])
+def test_quote_cannot_come_from_the_future(source, minutes, expected):
+    nk, rows, _ = source
+    decision = dt.datetime.now(nk.TSI)
+    book = _book(nk, rows, observed_at=decision + dt.timedelta(minutes=minutes))
+    assert bool(nk.confirmed_quote(book, 1, "k1", rows[0]["kickoff_iso"], decision)) == expected

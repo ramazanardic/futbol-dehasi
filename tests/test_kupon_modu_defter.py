@@ -77,18 +77,23 @@ def test_banko_warns_below_1_22_buffer():
 
 def test_risk_mode_allows_target_coupon_but_caps_leg_odds_and_is_honest():
     # doğrudan keskin fiyatlı bacaklar: denetim büzmesi yok, dürüst P = keskin P çarpımı
-    k2000 = [_leg(i, o, p, direct=True) for i, o, p in ((1, 1.60, 0.60), (2, 1.42, 0.61), (3, 1.41, 0.65), (4, 1.46, 0.60), (5, 1.44, 0.63))]
+    # 2.5 Alt için lig/pazar politikası risk modunda dahi %65 taban ister.
+    k2000 = [_leg(i, o, p, direct=True) for i, o, p in ((1, 1.60, 0.65), (2, 1.42, 0.66), (3, 1.41, 0.65), (4, 1.46, 0.67), (5, 1.44, 0.68))]
     assert not KM.guard_legs(k2000, "banko").ok
     r = KM.guard_legs(k2000, "risk")
-    assert r.ok and r.p_win == pytest.approx(0.6 * 0.61 * 0.65 * 0.6 * 0.63)
+    assert r.ok and r.p_win == pytest.approx(0.65 * 0.66 * 0.65 * 0.67 * 0.68)
     line = KM.honest_line(r, 300)
-    assert "tutma ihtimali %9.0" in line and "11'de 1" in line and "beklenen değer" in line
+    assert "tutma ihtimali %12.7" in line and "8'de 1" in line and "beklenen değer" in line
     bad = k2000[:4] + [_leg(6, 2.30, 0.48)]
     assert any("> 2.10" in e for e in KM.guard_legs(bad, "risk").errors)
-    lottery = [_leg(i, 2.05, 0.46) for i in range(5)]
+    # The combined probability can fall below 5% even when each market
+    # individually meets its floor. Keep the combined-probability test legal.
+    lottery = [_leg(i, 2.05, 0.60, name="MS 1", direct=True) for i in range(6)]
     rl = KM.guard_legs(lottery, "risk")
     assert rl.ok and any("piyango" in w for w in rl.warnings)      # risk: uyarı, ret değil
     assert not KM.guard_legs(lottery, "banko").ok
+    below_market_floor = [_leg(i, 2.05, 0.46) for i in range(5)]
+    assert any("pazar politikası" in e for e in KM.guard_legs(below_market_floor, "risk").errors)
 
 
 def test_target_reachable():

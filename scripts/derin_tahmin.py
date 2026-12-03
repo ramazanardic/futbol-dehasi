@@ -221,6 +221,7 @@ def update_table(date: str, rows: list[dict]) -> int:
         table = list(csv.DictReader(fh))
     by = {str(r["code"]): r for r in rows}
     n = 0
+    changed = []
     for t in table:
         r = by.get(str(t.get("nesine_kodu")))
         if not r or not r.get("kickoff"):
@@ -251,6 +252,7 @@ def update_table(date: str, rows: list[dict]) -> int:
         else:
             t.update({"ana_secim_pazar": "", "ana_secim": "", "nesine_oran": "", "olasilik": "", "secim_adi": "",
                       "not": "derin araştırma: uygun borsa fiyatlı tercih yok ya da geçmiş çürüttü"})
+        changed.append(t)
         n += 1
     if not n:
         return 0
@@ -259,6 +261,8 @@ def update_table(date: str, rows: list[dict]) -> int:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(table)
+    from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
+    capture_match_forecasts(path.parent, changed)
     return n
 
 

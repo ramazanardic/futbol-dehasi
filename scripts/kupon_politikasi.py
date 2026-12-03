@@ -5,20 +5,20 @@ Hiçbir zaman bahis yapmaz. Olasılıklar keskin/marjsız kaynaktan gelmelidir (
     python scripts/kupon_politikasi.py --bacaklar kupon.csv --kasa 250 --gunluk-limit-oran 1.0 --kupon-limit-oran 0.2
     # adaylardan en çok 5 kupon kur (aynı maç tek kuponda) + dağıt
     python scripts/kupon_politikasi.py --adaylar adaylar.csv --kasa 250 --adet 5
-    # hedef katlama: P(gün sonu kasa ≥ 10 × 250) en yüksek plan, 100 TL canlıya ayrılır
+    # çevrimdışı hedef simülasyonu: bütçe hesabında 100 TL ayrılır
     python scripts/kupon_politikasi.py --adaylar adaylar.csv --kasa 250 --hedef-kat 10 --canli-rezerv 100
     # geçmiş kuponlarda çift maruziyet / bacak sayısı
     python scripts/kupon_politikasi.py --gecmis nesine_kupon_gecmisi.csv
 
 CSV sütunları: match_id,selection,odds,prob[,prob_sd][,coupon]  (odds = Nesine oranı, prob = adil olasılık)
---canli-rezerv verilirse tahminler/<QUANTFOOT_AI>/canli/rezerv.json'a yazılır; canli_tarama.py payları buradan hesaplar.
+--canli-rezerv yalnız bu çevrimdışı simülasyonun bütçesini ayırır; canlı ayarı değiştirmez.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
-import os
+import math
+from dataclasses import replace
 from pathlib import Path
 import sys
 
@@ -26,6 +26,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from quantfoot import settings as S  # noqa: E402
+from quantfoot.coupons.pazar_politikasi import user_removed_reason  # noqa: E402
+from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 from quantfoot.strategy.accumulator_policy import (  # noqa: E402
     CouponEvaluation,
     ExposureBook,
@@ -54,7 +56,7 @@ def audit_history(path: Path) -> str:
 
 
 def read_legs(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path)
+    df = pd.read_csv(path, dtype={"match_id": str, "selection": str}, keep_default_na=False)
     missing = {"match_id", "selection", "odds", "prob"} - set(df.columns)
     if missing:
         raise SystemExit(f"{path}: eksik sütun {sorted(missing)}")
@@ -62,8 +64,19 @@ def read_legs(path: Path) -> pd.DataFrame:
 
 
 def to_legs(df: pd.DataFrame) -> list[Leg]:
-    return [Leg(str(r.match_id), str(r.selection), float(r.odds), float(r.prob),
-                float(getattr(r, "prob_sd", 0.0) or 0.0)) for r in df.itertuples()]
+    out = []
+    for i, r in enumerate(df.itertuples(), start=2):
+        code, name = str(r.match_id).strip(), str(r.selection).strip()
+        try:
+            odds, prob = float(r.odds), float(r.prob)
+            sd = float(getattr(r, "prob_sd", 0.0) or 0.0)
+        except (ValueError, TypeError, OverflowError):
+            raise ValueError(f"CSV satır {i}: geçersiz oran veya olasılık") from None
+        if not (code and name and all(math.isfinite(x) for x in (odds, prob, sd))
+                and odds > 1 and 0 < prob < 1 and 0 <= sd <= 1):
+            raise ValueError(f"CSV satır {i}: geçersiz maç, seçim, oran veya olasılık")
+        out.append(Leg(code, name, odds, prob, sd))
+    return out
 
 
 def describe(ev: CouponEvaluation, name: str) -> list[str]:
@@ -91,19 +104,28 @@ def risk_lines(coupons, stakes, kasa: float) -> list[str]:
     return lines
 
 
-def mode_guard(coupons, mode: str) -> None:
-    """Kupon modu kurallarını (banko: düzeltilmiş P ≥ %70, oran 1.20–1.80, 2–5 maç; risk: oran ≤ 2.10) politika nedenlerine
-    ekle: kuralı çiğneyen kupon "OYNAMA" kararı alır (pay 0 TL)."""
-    from quantfoot.strategy import kupon_modu as KM
-    from quantfoot.paths import ai_area
+def _active_exposure() -> dict:
+    from quantfoot.paths import QuantfootAIError, ai_area
     try:
-        exposure = KM.open_exposure(ai_area())
-    except Exception:  # noqa: BLE001 - QUANTFOOT_AI yoksa maruziyet kontrolü atlanır
-        exposure = {}
+        return KM.open_exposure(ai_area())
+    except QuantfootAIError:  # explicitly offline, no active AI selected
+        return {}
+
+
+def _guard_payload(leg: Leg) -> dict:
+    return {"code": leg.match_id, "name": leg.selection, "odds": leg.odds, "p": leg.prob}
+
+
+def mode_guard(coupons, mode: str, *, exposure=None) -> None:
+    """Use the same gate for standard and target candidates before allocating."""
+    exposure = _active_exposure() if exposure is None else exposure
     for ev in coupons:
-        res = KM.guard_legs([{"code": l.match_id, "name": l.selection, "odds": l.odds, "p": l.prob} for l in ev.legs],
-                            mode, open_exposure=exposure)
-        ev.reasons.extend(f"{mode} kuralı: {e}" for e in res.errors)
+        for leg in ev.legs:
+            if why := user_removed_reason(leg.selection):
+                ev.reasons.append(f"{mode} kuralı: {why}")
+        if mode != "kapali":
+            res = KM.guard_legs([_guard_payload(l) for l in ev.legs], mode, open_exposure=exposure)
+            ev.reasons.extend(f"{mode} kuralı: {e}" for e in res.errors)
 
 
 def main() -> None:
@@ -127,43 +149,66 @@ def main() -> None:
     if args.gecmis:
         print(audit_history(args.gecmis))
         return
-    if not (args.bacaklar or args.adaylar):
-        ap.error("--bacaklar, --adaylar ya da --gecmis gerekli")
-    kasa = args.kasa or 1.0
-    if args.canli_rezerv and os.environ.get("QUANTFOOT_AI"):
-        from quantfoot.paths import ai_area
-        d = ai_area() / "canli"
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "rezerv.json").write_text(json.dumps({"canli_rezerv_tl": args.canli_rezerv, "kasa_tl": args.kasa}), encoding="utf-8")
-    oyun_kasasi = max(0.0, kasa - args.canli_rezerv)
-    cfg = PolicyConfig(max_legs=args.max_mac, min_coupon_ev=args.min_ev, max_coupon_odds=1000.0,
-                       max_stake_frac=args.kupon_limit_oran * kasa / oyun_kasasi if oyun_kasasi else 0.0,
-                       max_daily_frac=args.gunluk_limit_oran * min(1.0, oyun_kasasi / kasa) * kasa / oyun_kasasi if oyun_kasasi else 0.0)
-    if args.bacaklar:
-        df = read_legs(args.bacaklar)
-        groups = df.groupby("coupon", sort=False) if "coupon" in df.columns else [("kupon", df)]
-        book = ExposureBook(oyun_kasasi, cfg)
-        coupons, names = [], []
-        for name, part in groups:
-            ev = check_coupon(to_legs(part), cfg)
-            c = book.conflicts(ev.legs)
-            if c:
-                ev.reasons.append("aynı maç başka kuponda (korelasyonlu maruziyet): " + ", ".join(c))
-            for leg in ev.legs:
-                book.match_count[leg.match_id] = book.match_count.get(leg.match_id, 0) + 1
-            coupons.append(ev)
-            names.append(str(name))
-    else:
-        cands = to_legs(read_legs(args.adaylar))
-        coupons = [c for c, _ in build_daily_portfolio(cands, oyun_kasasi, n_coupons=args.adet, cfg=cfg)]
-        names = [f"kupon {i + 1}" for i in range(len(coupons))]
-    if args.mod != "kapali":
-        mode_guard(coupons, args.mod)
+    if bool(args.bacaklar) == bool(args.adaylar):
+        ap.error("--bacaklar veya --adaylar seçeneklerinden yalnız biri gerekli")
+    if args.hedef_kat and not args.adaylar:
+        ap.error("--hedef-kat yalnız --adaylar ile kullanılır")
+    kasa = args.kasa
+    if not (all(math.isfinite(x) for x in (kasa, args.canli_rezerv, args.hedef_kat,
+                                          args.gunluk_limit_oran, args.kupon_limit_oran, args.min_ev))
+            and kasa >= 0 and 0 <= args.canli_rezerv <= kasa and args.hedef_kat >= 0
+            and math.isfinite(kasa * args.hedef_kat)
+            and 0 <= args.gunluk_limit_oran <= 1 and 0 <= args.kupon_limit_oran <= 1
+            and 1 <= args.max_mac <= S.RISK_MAX_LEGS and 1 <= args.adet <= 50):
+        ap.error("geçersiz kasa, rezerv, oran sınırı veya adet")
+    oyun_kasasi = kasa - args.canli_rezerv
+    daily_tl = min(kasa * args.gunluk_limit_oran, oyun_kasasi)
+    ticket_tl = min(kasa * args.kupon_limit_oran, daily_tl)
+    pol = KM.policy(args.mod) if args.mod != "kapali" else None
+    max_legs = min(args.max_mac, pol.max_legs) if pol else args.max_mac
+    total_limit = S.BANKO_MAX_TOTAL_ODDS - 1e-9 if args.mod == "banko" else PolicyConfig().max_coupon_odds
+    cfg = PolicyConfig(max_legs=max_legs, min_legs=pol.min_legs if pol else 1,
+                       min_coupon_ev=args.min_ev, max_coupon_odds=total_limit,
+                       max_stake_frac=ticket_tl / oyun_kasasi if oyun_kasasi else 0.0,
+                       max_daily_frac=daily_tl / oyun_kasasi if oyun_kasasi else 0.0)
+    exposure = _active_exposure()
+
+    def eligible(c):
+        mode_guard([c], args.mod, exposure=exposure)
+        return not c.reasons
+
+    def allowed(leg):
+        return not user_removed_reason(leg.selection) and (pol is None or (
+            leg.odds <= pol.max_leg_odds and KM.leg_mode_ok(_guard_payload(leg), args.mod)))
+
+    try:
+        if args.bacaklar:
+            df = read_legs(args.bacaklar)
+            groups = df.groupby("coupon", sort=False) if "coupon" in df.columns else [("kupon", df)]
+            book = ExposureBook(oyun_kasasi, cfg)
+            coupons, names = [], []
+            for name, part in groups:
+                ev = check_coupon(to_legs(part), cfg)
+                repeats = book.conflicts(ev.legs)
+                if repeats:
+                    ev.reasons.append("aynı maç başka kuponda: " + ", ".join(repeats))
+                if eligible(ev):
+                    for leg in ev.legs:
+                        book.match_count[leg.match_id] = book.match_count.get(leg.match_id, 0) + 1
+                coupons.append(ev)
+                names.append(str(name))
+        else:
+            cands = [leg for leg in to_legs(read_legs(args.adaylar)) if allowed(leg)]
+            coupons = [c for c, _ in build_daily_portfolio(cands, oyun_kasasi, n_coupons=args.adet, cfg=cfg)]
+            mode_guard(coupons, args.mod, exposure=exposure)
+            names = [f"kupon {i + 1}" for i in range(len(coupons))]
+    except (ValueError, OSError) as exc:
+        ap.error(str(exc))
     stakes = allocate_budget(coupons, oyun_kasasi, cfg, fill_budget=not args.kelly)
     kelly = allocate_budget(coupons, oyun_kasasi, cfg, fill_budget=False)
     print("ÇEVRİMDIŞI POLİTİKA SİMÜLASYONU — canlı Nesine oranı doğrulanmadı, bahis önerisi değil.")
     print(f"Kasa {kasa:.0f} TL · canlı rezerv {args.canli_rezerv:.0f} TL · maç öncesi bütçe "
-          f"{min(args.gunluk_limit_oran * kasa, oyun_kasasi):.0f} TL · kupon başı en çok {args.kupon_limit_oran * kasa:.0f} TL")
+          f"{daily_tl:.0f} TL · kupon başı en çok {ticket_tl:.0f} TL")
     for ev, name, st, kl in zip(coupons, names, stakes, kelly):
         print("\n".join(describe(ev, name)))
         if st > 0:
@@ -179,9 +224,12 @@ def main() -> None:
         print("\n".join("  " + x for x in risk_lines(coupons, stakes, kasa)))
     if args.hedef_kat and args.adaylar:
         target = args.hedef_kat * kasa
-        plan = search_target_plan(cands, kasa, args.hedef_kat, reserve=args.canli_rezerv, cfg=cfg)
+        target_cfg = replace(cfg, max_daily_frac=daily_tl / kasa if kasa else 0,
+                             max_stake_frac=ticket_tl / kasa if kasa else 0)
+        plan = search_target_plan(cands, kasa, args.hedef_kat, reserve=args.canli_rezerv, cfg=target_cfg,
+                                  max_coupons=args.adet, coupon_guard=eligible)
         print(f"\n## Hedef katlama: {args.hedef_kat:g} kat → gün sonu kasa ≥ {target:.0f} TL "
-              f"(bu modda kupon başı tavan uygulanmaz; bütçe = kasa − canlı rezerv)")
+              f"(toplam tavan {daily_tl:.0f} TL, kupon başı tavan {ticket_tl:.0f} TL, rezerv hariç)")
         if plan is None:
             print("Uygun +EV kupon yok → hedef planı kurulamaz, pay 0 TL.")
             return
@@ -192,8 +240,7 @@ def main() -> None:
         kp = plan_metrics(coupons, kelly, kasa, target, args.canli_rezerv, n_sims=40000)
         print(f"Karşılaştırma — kesirli Kelly planı (toplam {sum(kelly):.0f} TL): hedefe ulaşma %{kp.p_reach * 100:.1f}, "
               f"hepsini kaybetme %{kp.p_lose_all * 100:.1f}, beklenen kasa {kp.exp_final:.0f} TL.")
-        print("Not: tek günde büyük kat hedefi, kasanın büyük kısmını kaybetme olasılığını da büyütür; Kelly planı "
-              "hedefi nadiren tutturur ama kasayı korur.")
+        print("Not: Bunlar model senaryolarıdır; sermaye güvenliği veya hedefe ulaşma garantisi yoktur.")
 
 
 if __name__ == "__main__":

@@ -33,6 +33,22 @@ _TIME = re.compile(r"^\s*(?:\d{1,2}[:.]\d{2}|\(\d+\))\s+")
 _COUNTRY = re.compile(r"\s*(?:›\s*[A-Z]{2,3}\s*)?\((?:[A-Z]{3}|[A-Z]{2}|\d+)\)\s*$|\s*›\s*[A-Z]{2,3}(?:\s*\(\d+\))?\s*$")
 
 
+NON_PLAYED = re.compile(r"\b(?:abandoned|awarded|walkover|postponed|cancelled|canceled|suspended|void|annulled|abd\.)\b"
+                        r"|\b(?:ABD|PST|CANC|SUSP|AWD)\b|\bw\.o\.", re.I)
+
+
+def espn_score_status(status: str | None) -> str | None:
+    """Normalize explicit finished phases without coercing unknown/live status to FT."""
+    text = re.sub(r"[^A-Z0-9]+", "", str(status or "").upper())
+    if text in {"FT", "FULLTIME", "FINAL", "STATUSFULLTIME"}:
+        return "FT"
+    if text in {"AET", "ET", "AFTEREXTRATIME", "STATUSFULLTIMEET"}:
+        return "AET"
+    if text in {"PEN", "FTPEN", "AETPEN", "STATUSFULLTIMEPEN"}:
+        return "PEN"
+    return None
+
+
 def _clean_team(t: str) -> str:
     t = _COUNTRY.sub("", t.strip())
     return re.sub(r"\s{2,}", " ", t).strip(" @")
@@ -144,7 +160,7 @@ def parse_football_txt(text: str, path_hint: str = "", yarisma: str = "", kaynak
             body = line[mn.end():]
         body = _TIME.sub("", body, count=1).strip()
         m = _P2.match(body) or _P1.match(body) or _P3.match(body)
-        if not m:
+        if not m or NON_PLAYED.search(body):
             continue
         sc = parse_score(m["rest"])
         if not sc:
@@ -231,8 +247,9 @@ def espn_rows(compact_rows: Iterable[dict], leagues: dict[str, tuple[str, str]] 
         m = re.match(r"^(\d{4})-?(?:(?:\d{2})?(\d{2}))?-(.*)$", r["s"])  # '2014-2015-…', '20142015-…', '2014-15-…', '2014-…'
         yr, yy, sname = (m[1], m[2], m[3]) if m else ("", None, r["s"])
         sezon = f"{yr}/{yy}" if yy else (yr or r["d"][:4])  # sezon adı yıl taşımıyorsa maç tarihinin yılı
-        st = (r.get("st") or "FT").upper()
-        durum = "PEN" if "PEN" in st else "AET" if "AET" in st else "FT"
+        st = r.get("st") or "FT"  # legacy compact files originated in a finished-only collector
+        if (durum := espn_score_status(st)) is None:
+            continue
         extra = durum != "FT"
         key = f"espn/{slug}" if slug else f"espn/{r['l']}/{sname}"
         out.append({"tarih": r["d"], "sezon": sezon, "yarisma": key, "ev": r["h"], "dep": r["a"],

@@ -25,6 +25,7 @@ import difflib
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -34,7 +35,9 @@ from typing import Any, Callable
 
 import requests
 
+from quantfoot.data.api_budget import ApiBudget, cap
 from quantfoot.data.weather import evaluate_hourly_weather
+from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.paths import REPO_ROOT
 
 AF_BASE = "https://v3.football.api-sports.io"
@@ -54,36 +57,80 @@ class QuotaExceeded(RuntimeError):
 
 
 def _norm(name: str) -> str:
-    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"\b(fc|cf|sc|ac|afc|sk|fk|cd|ud|sv|bk|if|club|de|calcio|s\.k\.|f\.k\.)\b", " ", s)
-    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    return " ".join(_ALIASES.get(t, t) for t in s.split())
+    s = unicodedata.normalize("NFKD", str(name or "").replace("ı", "i")).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\b([sfa])\s*\.\s*([kcf])\s*\.", r"\1\2", s)
+    s = re.sub(r"\((?:w|k)\)|\b(?:women'?s?|woman|ladies|frauen|damen|vrouwen|kadinlar?)\b", " women ", s)
+    s = re.sub(r"\bu[\s-]*(\d{2})\b", r"u\1", s)
+    s = re.sub(r"\b(?:jong|primavera|reserves?)\b|\s+(?:ii|b)\s*$", " reserve ", s)
+    s = re.sub(r"\b(fc|cf|sc|ac|afc|sk|fk|cd|ud|sv|bk|if|club|de|calcio)\b", " ", s)
+    tokens = re.sub(r"[^a-z0-9]+", " ", s).split()
+    result = " ".join(_ALIASES.get(t, t) for t in tokens)
+    return "az alkmaar" if result in ("az", "alkmaar") else result
 
 
 _ALIASES = {"man": "manchester", "utd": "united", "wolves": "wolverhampton", "spurs": "tottenham",
-            "psg": "paris saint germain", "inter": "inter", "gs": "galatasaray", "fb": "fenerbahce", "bjk": "besiktas"}
-
-_YOUTH = re.compile(r"\b(u ?1[5-9]|u ?2[0-3]|ii|b|w|women|woman|kadin|reserves?|youth|primavera|jong|sub ?\d+)\b")
+            "psg": "paris saint germain", "gs": "galatasaray", "fb": "fenerbahce", "bjk": "besiktas"}
+_SQUAD = re.compile(r"\b(?:u\d{2}|women|reserve|youth|sub ?\d+)\b")
 
 
 def team_match_score(query: str, candidate: str) -> float:
-    """Benzerlik; altyapı/kadın/rezerv takımı sorguda yoksa cezalı, tam eşleşme ödüllü."""
-    s = name_similarity(query, candidate)
-    nq, nc = _norm(query), _norm(candidate)
-    if bool(_YOUTH.search(nc)) != bool(_YOUTH.search(nq)):
-        s -= 0.3
-    if nq == nc:
-        s += 0.05
-    return s
+    """Use whole tokens and reject explicit youth/reserve/women or rival identity differences."""
+    return name_similarity(query, candidate)
 
 
 def name_similarity(a: str, b: str) -> float:
     na, nb = _norm(a), _norm(b)
-    if not na or not nb:
+    if not na or not nb or set(_SQUAD.findall(na)) != set(_SQUAD.findall(nb)):
         return 0.0
-    if na == nb or na in nb or nb in na:
+    ta, tb = set(na.split()), set(nb.split())
+    if "madrid" in ta & tb and (("real" in ta and "atletico" in tb) or ("atletico" in ta and "real" in tb)):
+        return 0.0
+    if "manchester" in ta & tb and (("city" in ta and "united" in tb) or ("united" in ta and "city" in tb)):
+        return 0.0
+    if "eindhoven" in ta & tb and (("psv" in ta) != ("psv" in tb)):
+        return 0.0
+    if na == nb:
         return 1.0
+    if min(len(na), len(nb)) < 4:
+        return 0.0
+    if ta < tb or tb < ta:
+        return .88  # a whole-token short name is evidence, not an exact identity
     return difflib.SequenceMatcher(None, na, nb).ratio()
+
+
+def select_named_fixture(matches: list[dict], home: str, away: str, min_score: float = .72,
+                         *, kickoff=None) -> dict | None:
+    """Pick a unique ordered home/away match; require provider time when a kickoff is supplied."""
+    expected = aware_timestamp(kickoff)
+    if kickoff is not None and expected is None:
+        return None
+    best_by_id = {}
+    conflicts = set()
+    for m in matches:
+        if not isinstance(m, dict) or not m.get("id"):
+            continue
+        score = min(team_match_score(home, m.get("home")), team_match_score(away, m.get("away")))
+        if score < min_score:
+            continue
+        when = aware_timestamp(m.get("utc") or m.get("kickoff"))
+        gap = abs((when - expected).total_seconds()) if expected and when else None
+        if expected and (gap is None or gap > 45 * 60):
+            continue
+        ident = str(m["id"])
+        rank = (score, -(gap or 0))
+        if ident in best_by_id and best_by_id[ident][2] != when:
+            conflicts.add(ident)
+        if ident not in best_by_id or rank > best_by_id[ident][0]:
+            best_by_id[ident] = (rank, m, when)
+    ranked = sorted((val for k, val in best_by_id.items() if k not in conflicts), key=lambda v: v[0], reverse=True)
+    if not ranked:
+        return None
+    best, rec, _ = ranked[0]
+    if len(ranked) > 1:
+        runner = ranked[1][0]
+        if best[0] - runner[0] < .04 and (expected is None or best[1] - runner[1] < 15 * 60):
+            return None
+    return rec
 
 
 class CachedHttp:
@@ -128,39 +175,45 @@ class CachedHttp:
             p.write_text(json.dumps({"t": time.time(), "url": url, "params": params, "body": body}), encoding="utf-8")
         return body
 
-    def peek(self, url: str, params: dict | None = None) -> Any:
-        """Yalnız önbellekten oku (ağ yok)."""
-        p = self._path(url, params or {})
-        return json.loads(p.read_text(encoding="utf-8"))["body"] if p.exists() else None
+    def peek(self, url: str, params: dict | None = None, *, before: dt.datetime | None = None) -> Any:
+        """Yalnız önbellekten oku, istenirse kayıt zamanını katı biçimde doğrula."""
+        try:
+            rec = json.loads(self._path(url, params or {}).read_text(encoding="utf-8"))
+            if before is not None:
+                ts = rec["t"]
+                if type(ts) not in (int, float) or not math.isfinite(ts) or not 0 < ts < before.timestamp():
+                    return None
+            return rec["body"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
 
 
 class ApiFootball:
-    """API-Football v3 istemcisi: önbellek + günlük kota koruması (varsayılan 90/100)."""
+    """API-Football v3: önbellek ve ortak, kilitli günlük kota."""
 
-    def __init__(self, http: CachedHttp, key: str | None = None, daily_limit: int = 90) -> None:
+    def __init__(self, http: CachedHttp, key: str | None = None, daily_limit: int | None = None,
+                 *, budget: ApiBudget | None = None) -> None:
         self.http = http
         self.key = key if key is not None else os.environ.get("API_FOOTBALL_KEY", "")
-        self.daily_limit = daily_limit
+        limit = cap() if daily_limit is None else min(cap(), daily_limit)
+        self.budget = budget if budget is not None else ApiBudget(limit=limit)
         self.free_window_days = int(os.environ.get("API_FOOTBALL_DATE_WINDOW", "1"))
-        self.quota_file = http.cache_dir / "af_quota.json"
 
-    def _spend(self) -> None:
-        today = dt.datetime.now(UTC).strftime("%Y-%m-%d")
-        q = json.loads(self.quota_file.read_text(encoding="utf-8")) if self.quota_file.exists() else {}
-        used = q.get(today, 0)
-        if used >= self.daily_limit:
-            raise QuotaExceeded(f"API-Football günlük koruma sınırı ({self.daily_limit}) doldu")
-        self.quota_file.write_text(json.dumps({today: used + 1}), encoding="utf-8")
+    def _spend(self, endpoint: str) -> None:
+        if not self.budget.spend(1, f"dossier {endpoint}"):
+            raise QuotaExceeded(f"API-Football ortak kota ({self.budget.limit}) dolu veya okunamıyor")
 
-    def used_today(self) -> int:
-        today = dt.datetime.now(UTC).strftime("%Y-%m-%d")
-        q = json.loads(self.quota_file.read_text(encoding="utf-8")) if self.quota_file.exists() else {}
-        return int(q.get(today, 0))
+    def used_today(self) -> int | None:
+        return self.budget.used()
+
+    def cached(self, endpoint: str, params: dict, *, before: dt.datetime) -> list:
+        body = self.http.peek(f"{AF_BASE}/{endpoint}", params, before=before)
+        return (body.get("response") or []) if isinstance(body, dict) and not body.get("errors") else []
 
     def get(self, endpoint: str, params: dict, ttl_s: float | None) -> list:
         if not self.key:
             raise QuotaExceeded("API_FOOTBALL_KEY yok")
-        body = self.http.get(f"{AF_BASE}/{endpoint}", params, {"x-apisports-key": self.key}, ttl_s, self._spend)
+        body = self.http.get(f"{AF_BASE}/{endpoint}", params, {"x-apisports-key": self.key}, ttl_s, lambda: self._spend(endpoint))
         if not isinstance(body, dict):
             return []
         if body.get("errors"):
@@ -168,11 +221,11 @@ class ApiFootball:
             return []
         return body.get("response") or []
 
-    def fixtures_on(self, day: dt.date, today: dt.date | None = None) -> list:
+    def fixtures_on(self, day: dt.date, today: dt.date | None = None, *, cache_only: bool = False) -> list:
         """Tarih bazlı fikstür. Ücretsiz plan yalnız dün/bugün/yarın'ı verir: o pencerenin dışındaki günler
         yalnız önbellekten okunur (her gün çalıştırıldıkça geçmiş birikir), istek harcanmaz."""
         today = today or dt.datetime.now(UTC).date()
-        if abs((day - today).days) > self.free_window_days:
+        if cache_only or abs((day - today).days) > self.free_window_days:
             body = self.http.peek(f"{AF_BASE}/fixtures", {"date": day.isoformat()})
             return (body or {}).get("response") or [] if isinstance(body, dict) else []
         ttl = None if day < today - dt.timedelta(days=1) else (1800 if day <= today else 6 * 3600)
@@ -181,13 +234,18 @@ class ApiFootball:
 
 # ---------------------------------------------------------------- saf hesaplar (test edilebilir)
 
-def find_fixture(fixtures: list, home: str, away: str, min_sim: float = 0.72) -> dict | None:
-    best, score = None, 0.0
+def find_fixture(fixtures: list, home: str, away: str, min_sim: float = 0.72, *, kickoff=None) -> dict | None:
+    rows = []
     for f in fixtures:
-        s = min(team_match_score(home, f["teams"]["home"]["name"]), team_match_score(away, f["teams"]["away"]["name"]))
-        if s > score:
-            best, score = f, s
-    return best if score >= min_sim else None
+        try:
+            when = aware_timestamp(f["fixture"]["date"])
+            if when is not None:
+                rows.append({"id": f["fixture"]["id"], "utc": when,
+                             "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"], "source": f})
+        except (KeyError, TypeError):
+            continue
+    hit = select_named_fixture(rows, home, away, min_sim, kickoff=kickoff)
+    return hit["source"] if hit else None
 
 
 def team_schedule(fixtures_by_day: dict[dt.date, list], team_id: int) -> list[tuple[dt.datetime, str, int]]:
@@ -219,7 +277,7 @@ def rest_and_congestion(schedule: list[tuple[dt.datetime, str, int]], kickoff: d
 
 
 def _devig(odds: list[float]) -> list[float] | None:
-    if not odds or any(o is None or o <= 1.0 for o in odds):
+    if not odds or any(o is None or not math.isfinite(o) or o <= 1.0 for o in odds):
         return None
     inv = [1.0 / o for o in odds]
     s = sum(inv)
@@ -235,7 +293,14 @@ def summarize_odds(response: list) -> dict[str, Any]:
     rows: dict[str, dict[str, list[float]]] = {}
     for b in books:
         for bet in b.get("bets") or []:
-            vals = {str(v["value"]): float(v["odd"]) for v in bet.get("values") or [] if v.get("odd")}
+            vals = {}
+            for v in bet.get("values") or []:
+                try:
+                    price = float(v["odd"])
+                except (ValueError, TypeError, KeyError, OverflowError):
+                    continue
+                if math.isfinite(price) and price > 1:
+                    vals[str(v.get("value"))] = price
             if bet.get("name") == "Match Winner" and {"Home", "Draw", "Away"} <= vals.keys():
                 rows.setdefault("1X2", {})[b["name"]] = [vals["Home"], vals["Draw"], vals["Away"]]
             if bet.get("name") == "Goals Over/Under" and {"Over 2.5", "Under 2.5"} <= vals.keys():
@@ -303,15 +368,58 @@ def summarize_prediction(response: list) -> dict[str, Any]:
             "api_advice": (p.get("predictions") or {}).get("advice"), "h2h": h2h}
 
 
-def referee_profile(rows: list[dict[str, str]], referee: str) -> dict[str, Any] | None:
+def _record_day(raw: object) -> dt.date | None:
+    if not isinstance(raw, str):
+        return None
+    for fmt in (None, "%d/%m/%Y", "%d/%m/%y"):
+        try:
+            return dt.date.fromisoformat(raw) if fmt is None else dt.datetime.strptime(raw, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def local_xg_form(rows: list[dict], team: str, before_day: dt.date) -> dict[str, Any] | None:
+    eligible = []
+    for row in rows:
+        day = _record_day(row.get("date"))
+        if day is None or day >= before_day or team_match_score(team, row.get("team") or "") < .9:
+            continue
+        try:
+            xg, goals = float(row["xg"]), float(row["goals"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        if all(math.isfinite(x) and x >= 0 for x in (xg, goals)):
+            eligible.append((day, row.get("fixture_id") or "", xg, goals))
+    recent = []
+    seen = set()
+    for day, fid, xg, goals in sorted(eligible, key=lambda r: r[0], reverse=True):
+        if fid and fid in seen:
+            continue
+        seen.add(fid)
+        recent.append((xg, goals))
+        if len(recent) == 6:
+            break
+    n = len(recent)
+    if n:
+        return {"n": n, "xg": round(sum(r[0] for r in recent) / n, 2),
+                "goals": round(sum(r[1] for r in recent) / n, 2)}
+    return None
+
+
+def referee_profile(rows: list[dict[str, str]], referee: str, *, before_day: dt.date | None = None) -> dict[str, Any] | None:
     """football-data sezon CSV satırlarından hakemin maç başı kart/faul ortalaması vs lig ortalaması."""
+    if before_day is not None:
+        rows = [r for r in rows if (day := _record_day(r.get("Date"))) is not None and day < before_day]
+
     def stats(rs: list[dict[str, str]]) -> dict[str, float] | None:
         vals = []
         for r in rs:
             try:
-                vals.append((float(r["HY"]) + float(r["AY"]), float(r["HR"]) + float(r["AR"]),
-                             float(r["HF"]) + float(r["AF"]), float(r["FTHG"]) + float(r["FTAG"])))
-            except (KeyError, ValueError):
+                values = [float(r[k]) for k in ("HY", "AY", "HR", "AR", "HF", "AF", "FTHG", "FTAG")]
+                if all(math.isfinite(v) and v >= 0 for v in values):
+                    vals.append(tuple(values[i] + values[i + 1] for i in range(0, 8, 2)))
+            except (KeyError, TypeError, ValueError):
                 continue
         if not vals:
             return None
@@ -347,17 +455,13 @@ def schedule_flags(side_label: str, rc: dict[str, Any]) -> list[str]:
     return flags
 
 
-def espn_context(day: dt.date, home: str, away: str) -> dict[str, Any] | None:
+def espn_context(day: dt.date, home: str, away: str, *, kickoff=None) -> dict[str, Any] | None:
     """ESPN yedeği: lig dinlenme günü, puan durumu, form. Ağ hatasında None."""
     try:
         from quantfoot.data import match_research as mr
         events = mr.espn_events(day.strftime("%Y%m%d"))
-        best, score = None, 0.0
-        for e in events:
-            sc = min(team_match_score(home, e["home"]), team_match_score(away, e["away"]))
-            if sc > score:
-                best, score = e, sc
-        if not best or score < 0.72:
+        best = select_named_fixture(events, home, away, kickoff=kickoff)
+        if not best:
             return None
         rec = mr.research(best["id"])
     except Exception:  # noqa: BLE001 — yedek kaynak; dosyanın geri kalanını düşürmemeli
@@ -401,17 +505,24 @@ def season_code(day: dt.date) -> str:
 def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None = None,
                   api: ApiFootball | None = None, history_days: int = 14, future_days: int = 4,
                   fetch_history: bool = True, today: dt.date | None = None, use_fotmob: bool | None = None,
-                  use_understat: bool = True, xg_csv: Path | None = None) -> dict[str, Any]:
+                  use_understat: bool = True, xg_csv: Path | None = None,
+                  now: dt.datetime | None = None) -> dict[str, Any]:
+    if now is None:
+        now = dt.datetime.now(UTC)
+    elif now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("Dossier clock requires an explicit timezone")
+    else:
+        now = now.astimezone(UTC)
     http = http or CachedHttp()
     api = api or ApiFootball(http)
-    today = today or dt.datetime.now(UTC).date()
+    today = today or now.date()
     dossier: dict[str, Any] = {"date": day.isoformat(), "query": f"{home} - {away}", "flags": [], "sources": {}}
 
     def note(src: str, ok: bool, msg: str = "") -> None:
         dossier["sources"][src] = "tamam" if ok else f"yok ({msg})" if msg else "yok"
 
     try:
-        fixtures = api.fixtures_on(day, today)
+        fixtures = api.fixtures_on(day, today, cache_only=day < today)
     except QuotaExceeded as exc:
         note("API-Football fikstür", False, str(exc))
         dossier["errors"] = http.errors
@@ -425,32 +536,50 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
     fid = fx["fixture"]["id"]
     hid, aid = fx["teams"]["home"]["id"], fx["teams"]["away"]["id"]
     kickoff = dt.datetime.fromisoformat(fx["fixture"]["date"].replace("Z", "+00:00")).astimezone(UTC)
+    status = fx["fixture"]["status"]["short"]
+    historical = now >= kickoff or status in {"1H", "HT", "2H", "ET", "BT", "P", "LIVE", "SUSP",
+                                               "INT", "FT", "AET", "PEN"}
+    cutoff = min(now, kickoff)
+    before_day = min(day, cutoff.date())
     venue = fx["fixture"].get("venue") or {}
+    dossier["analysis_mode"] = "historical" if historical else "prematch"
     dossier.update({
         "fixture_id": fid, "league": fx["league"]["name"], "country": fx["league"].get("country"),
         "league_id": fx["league"]["id"], "round": fx["league"].get("round"),
         "home": fx["teams"]["home"]["name"], "away": fx["teams"]["away"]["name"],
         "kickoff_utc": kickoff.isoformat(), "referee": fx["fixture"].get("referee"),
-        "venue": venue.get("name"), "city": venue.get("city"), "status": fx["fixture"]["status"]["short"],
+        "venue": venue.get("name"), "city": venue.get("city"), "status": status,
     })
 
     # Dinlenme / yoğunluk: bütün turnuvalar, tarih bazlı fikstürler
     by_day: dict[dt.date, list] = {day: fixtures}
     missing = 0
-    for off in list(range(-history_days, 0)) + list(range(1, future_days + 1)):
+    future_offsets = [] if historical else list(range(1, future_days + 1))
+    for off in list(range(-history_days, 0)) + future_offsets:
         d = day + dt.timedelta(days=off)
         try:
             if fetch_history:
-                by_day[d] = api.fixtures_on(d, today)
+                by_day[d] = api.fixtures_on(d, today, cache_only=historical)
         except QuotaExceeded:
             missing += 1
     sched_ok = missing == 0 and fetch_history
+    def in_schedule(f: dict) -> bool:
+        record = f.get("fixture") or {}
+        ko = aware_timestamp(record.get("date"))
+        st = (record.get("status") or {}).get("short")
+        if ko is None:
+            return False
+        if ko < cutoff:
+            return st in {"FT", "AET", "PEN"} and (not historical or ko.date() < before_day)
+        return not historical and ko >= kickoff and st in {"NS", "TBD"}
+
+    observed = {d: [f for f in fs if in_schedule(f)] for d, fs in by_day.items()}
     for side, tid in (("home", hid), ("away", aid)):
-        rc = rest_and_congestion(team_schedule(by_day, tid), kickoff, fid, window_days=history_days)
+        rc = rest_and_congestion(team_schedule(observed, tid), kickoff, fid, window_days=history_days)
         dossier[f"{side}_schedule"] = rc
         dossier["flags"] += schedule_flags(dossier[side], rc)
-    if any(dossier[f"{s}_schedule"].get("rest_days") is None for s in ("home", "away")):
-        espn = espn_context(day, dossier["home"], dossier["away"])
+    if not historical and any(dossier[f"{s}_schedule"].get("rest_days") is None for s in ("home", "away")):
+        espn = espn_context(day, dossier["home"], dossier["away"], kickoff=kickoff)
         if espn:
             dossier["espn"] = espn
             for s in ("home", "away"):
@@ -462,19 +591,34 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
             dossier["flags"] += table_flags(dossier, espn)
         note("ESPN (puan durumu, dinlenme)", bool(espn))
         sched_ok = sched_ok and all(dossier[f"{s}_schedule"].get("rest_days") is not None for s in ("home", "away"))
+    sched_ok = sched_ok and all(dossier[f"{s}_schedule"].get("rest_days") is not None for s in ("home", "away"))
     note("Dinlenme / fikstür yoğunluğu", sched_ok, f"{missing} gün eksik" if missing else ("" if fetch_history else "kapalı"))
 
-    for name, fn in (("Sakat / cezalı", lambda: summarize_injuries(api.get("injuries", {"fixture": fid}, 6 * 3600), hid, aid)),
-                     ("Form / karşılaşma geçmişi", lambda: summarize_prediction(api.get("predictions", {"fixture": fid}, 12 * 3600))),
-                     ("Oranlar", lambda: summarize_odds(api.get("odds", {"fixture": fid}, 1800)))):
+    def source(endpoint: str, ttl: float) -> list:
+        if historical:
+            return api.cached(endpoint, {"fixture": fid}, before=cutoff)
+        return api.get(endpoint, {"fixture": fid}, ttl)
+
+    def odds_source() -> dict:
+        response = source("odds", 1800)
+        if historical:
+            response = [r for r in response if isinstance(r, dict) and
+                        (updated := aware_timestamp(r.get("update"))) is not None and updated < cutoff]
+        return summarize_odds(response)
+
+    for name, fn in (("Sakat / cezalı", lambda: summarize_injuries(source("injuries", 6 * 3600), hid, aid)),
+                     ("Form / karşılaşma geçmişi", lambda: summarize_prediction(source("predictions", 12 * 3600))),
+                     ("Oranlar", odds_source)):
         try:
             val = fn()
         except QuotaExceeded as exc:
             note(name, False, str(exc))
             continue
         key = {"Sakat / cezalı": "injuries", "Form / karşılaşma geçmişi": "form", "Oranlar": "odds"}[name]
-        dossier[key] = val
-        note(name, bool(val))
+        available = any(val.values()) if key == "injuries" else bool(val)
+        if available:
+            dossier[key] = val
+        note(name, available, "maç öncesi kayıt yok" if historical else "")
     inj = dossier.get("injuries") or {}
     for side in ("home", "away"):
         out = [i for i in inj.get(side, []) if i.get("type") == "Missing Fixture"]
@@ -483,7 +627,7 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
 
     # Oran hareketi (anlık görüntü defteri)
     odds = dossier.get("odds")
-    if odds:
+    if odds and not historical:
         snap_file = http.cache_dir / f"odds_snapshots_{fid}.jsonl"
         lines = snap_file.read_text(encoding="utf-8").splitlines() if snap_file.exists() else []
         if not lines or json.loads(lines[-1]).get("update") != odds.get("update"):
@@ -497,19 +641,24 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
                 dossier["flags"].append(mv["flag"])
 
     # İlk 11 (genelde maçtan ~60 dk önce)
-    if kickoff - dt.datetime.now(UTC) < dt.timedelta(minutes=75):
+    if historical or dt.timedelta(0) < kickoff - now <= dt.timedelta(minutes=75):
         try:
-            lu = api.get("fixtures/lineups", {"fixture": fid}, 900)
-            dossier["lineups"] = [{"team": t["team"]["name"], "formation": t.get("formation"),
-                                   "start_xi": [p["player"]["name"] for p in t.get("startXI") or []]} for t in lu]
-            note("İlk 11", bool(lu))
+            lu = source("fixtures/lineups", 900)
+            if lu:
+                dossier["lineups"] = [{"team": t["team"]["name"], "formation": t.get("formation"),
+                                       "start_xi": [p["player"]["name"] for p in t.get("startXI") or []]} for t in lu]
+            note("İlk 11", bool(lu), "maç öncesi kayıt yok" if historical else "")
         except QuotaExceeded as exc:
             note("İlk 11", False, str(exc))
     else:
         note("İlk 11", False, "henüz açıklanmadı (maçtan ~1 saat önce)")
 
+    if historical:
+        for name in ("ESPN (puan durumu, dinlenme)", "Hava (Open-Meteo)", "FotMob (ilk 11, eksikler, hakem)"):
+            note(name, False, "geçmiş maç için zaman damgalı maç önü veri yok")
+
     # Hava
-    if venue.get("city"):
+    if venue.get("city") and not historical:
         geo = http.get(GEOCODE_URL, {"name": venue["city"].split(",")[0], "count": 1}, ttl_s=None)
         res = (geo or {}).get("results") if isinstance(geo, dict) else None
         if res:
@@ -531,7 +680,7 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
         text = http.get(FD_SEASON_URL.format(season=season_code(day), div=div), ttl_s=24 * 3600)
         if isinstance(text, str) and "Referee" in text[:500]:
             rows = list(csv.DictReader(io.StringIO(text.lstrip("\ufeff"))))
-            prof = referee_profile(rows, dossier["referee"])
+            prof = referee_profile(rows, dossier["referee"], before_day=before_day)
             if prof:
                 dossier["referee_profile"] = prof
                 if prof.get("flag"):
@@ -539,16 +688,16 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
         note("Hakem eğilimi (football-data)", "referee_profile" in dossier)
     # FotMob (kullanıcı onayı 21 Kasım): ilk 11 / eksikler / hakem / stat / xG — yalnız analiz edilen maç
     from quantfoot.data import fotmob as fmb
-    if use_fotmob if use_fotmob is not None else fmb.enabled():
+    if not historical and (use_fotmob if use_fotmob is not None else fmb.enabled()):
         fm = fmb.FotMob(http)
         mlist = fmb.parse_matches(fm.matches_on(day, ttl_s=3600) or {})
-        m = fmb.find_match(mlist, dossier["home"], dossier["away"])
+        m = fmb.find_match(mlist, dossier["home"], dossier["away"], kickoff=kickoff)
         if m:
-            det = fm.details(m["id"], ttl_s=1800 if kickoff - dt.datetime.now(UTC) < dt.timedelta(hours=2) else 6 * 3600)
+            det = fm.details(m["id"], ttl_s=1800 if kickoff - now < dt.timedelta(hours=2) else 6 * 3600)
             if det:
                 info = fmb.parse_details(det)
                 dossier["fotmob"] = {k: info.get(k) for k in ("referee", "stadium", "lineup_type", "home_lineup",
-                                                               "away_lineup", "weather", "stats")}
+                                                               "away_lineup", "weather")}
                 if not dossier.get("referee") and info.get("referee"):
                     dossier["referee"] = info["referee"]
         note("FotMob (ilk 11, eksikler, hakem)", "fotmob" in dossier, "" if m else "maç bulunamadı")
@@ -558,24 +707,22 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
         from quantfoot.data import understat
         teams, msg = understat.league_teams(http, dossier["league_id"], int(season_code(day)[:2]) + 2000)
         if teams:
-            dossier["understat"] = {s: understat.team_xg_form(teams, dossier[s]) for s in ("home", "away")}
+            dossier["understat"] = {s: understat.team_xg_form(teams, dossier[s], before_day=before_day) for s in ("home", "away")}
             for s in ("home", "away"):
                 f = dossier["understat"].get(s) or {}
                 if f.get("flag"):
                     dossier["flags"].append(f"{dossier[s]}: {f['flag']} (Understat xG)")
         if dossier["league_id"] in understat.LEAGUES:
-            note("Understat xG", bool(teams), msg)
+            valid_form = any((dossier.get("understat") or {}).values())
+            note("Understat xG", valid_form, msg if not teams else "uygun tarihli takım formu yok")
     xg_csv = xg_csv or (REPO_ROOT / "data" / "xg" / "api_football_xg.csv")
     if xg_csv.exists():
         with xg_csv.open(encoding="utf-8", newline="") as fh:
             rows = list(csv.DictReader(fh))
         for s in ("home", "away"):
-            mine = [r for r in rows if team_match_score(dossier[s], r["team"]) >= 0.9][-6:]
-            if mine:
-                n = len(mine)
-                dossier.setdefault("xg_local", {})[s] = {
-                    "n": n, "xg": round(sum(float(r["xg"]) for r in mine) / n, 2),
-                    "goals": round(sum(float(r["goals"] or 0) for r in mine) / n, 2)}
+            form = local_xg_form(rows, dossier[s], before_day)
+            if form:
+                dossier.setdefault("xg_local", {})[s] = form
 
     dossier["api_football_used_today"] = api.used_today()
     dossier["errors"] = http.errors
@@ -597,6 +744,9 @@ def render_markdown(d: dict[str, Any]) -> str:
     L = [f"# {d['home']} - {d['away']}", "",
          f"{d['league']} ({d.get('country')}) · {d.get('round') or ''} · {ko:%d.%m.%Y %H:%M} TSİ · "
          f"{d.get('venue') or '?'}, {d.get('city') or '?'} · Hakem: {d.get('referee') or 'açıklanmadı'}", ""]
+    if d.get("analysis_mode") == "historical":
+        L += ["> Geriye dönük dosya: maç öncesinde yayımlanmış bir tahmin değildir. "
+              "Fikstür bilgisi sonradan güncellenmiş olabilir; maç önü kaydı olmayan dinamik kaynaklar gösterilmez.", ""]
     L += ["## Risk bayrakları", ""] + ([f"- {f}" for f in d["flags"]] or ["- (yok)"]) + [""]
     L += ["## Dinlenme ve fikstür", "", "| | Dinlenme (gün) | Son maç | Son 14 günde maç | Sonraki maça (gün) |",
           "|---|---|---|---|---|"]
@@ -673,5 +823,6 @@ def render_markdown(d: dict[str, Any]) -> str:
     if d.get("lineups"):
         L += ["", "## İlk 11"] + [f"- {t['team']} ({t['formation']}): {', '.join(t['start_xi'])}" for t in d["lineups"]]
     L += ["", "## Kaynak durumu", ""] + [f"- {k}: {v}" for k, v in d["sources"].items()]
-    L += ["", f"API-Football bugün kullanılan istek (bu araçla): {d.get('api_football_used_today')}"]
+    quota = d.get("api_football_used_today")
+    L += ["", f"API-Football bugün kullanılan ortak istek: {quota if quota is not None else 'bilinmiyor'}"]
     return "\n".join(L) + "\n"

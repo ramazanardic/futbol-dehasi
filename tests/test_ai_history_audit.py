@@ -222,3 +222,70 @@ def test_all_1x2_predictions_scored_even_with_no_recommended_main_pick(tmp_path)
     assert scorecard["metrics"]["settled"] == 0
     assert scorecard["one_x_two"]["n"] == 1
     assert scorecard["one_x_two"]["brier"] == 0.14
+
+
+def test_iyms_notation_has_nine_strict_states_and_bare_requires_market():
+    assert canonical_selection({"pazar": "İlk Yarı / Maç Sonucu", "tercih": "1 / X"}, coupon=True) == "İY/MS 1/0"
+    assert canonical_selection({"selection": "İYMS 0/2"}, coupon=True) == "İY/MS 0/2"
+    assert canonical_selection({"selection": "0/2"}, coupon=True) == "0/2"
+    assert canonical_selection({"selection": "İY/MS 0/2 ekstra"}, coupon=True) is None
+
+
+def test_coupon_outcome_price_and_price_timestamp_are_separate(tmp_path):
+    refs = _refs()
+    path = tmp_path / "kuponlar.csv"
+    fields = ["kupon_id","kupon_no","nesine_kodu","mac","pazar","tercih","oran","saat","predicted_at","odds_observed_at"]
+    basic = {"nesine_kodu":"42","mac":"Ev - Dep","pazar":"İlk Yarı/Maç Sonucu","tercih":"1/1","saat":"18:00",
+             "predicted_at":"2026-11-21T17:30:00+03:00"}
+    _csv(path,fields,[dict(basic, kupon_id="priced", oran="6.2", odds_observed_at="2026-11-21T17:45:00+03:00"),
+                      dict(basic, kupon_id="unknown-time", oran="4"),
+                      dict(basic, kupon_id="late-price", oran="4", odds_observed_at="2026-11-21T18:00:00+03:00"),
+                      dict(basic, kupon_id="missing-price")])
+    out = audit_coupons(tmp_path, refs, index_reference(refs), "chatgbttahmin", "2026-11-21", path)
+    stats = out["summary"]
+    assert (stats["coupons"],stats["verified"],stats["won"]) == (4,4,4)
+    assert stats["outcome_and_prices_complete"] == 3 and stats["outcome_and_prematch_price_proven"] == 1
+    by_id = {r["coupon"]:r for r in out["coupons"]}
+    assert by_id["priced"]["odds_product"] == 6.2
+    assert by_id["late-price"]["price_timing"] == "late"
+    assert by_id["unknown-time"]["price_timing"] == "unknown"
+    assert by_id["missing-price"]["odds_product"] is None
+
+
+def test_cash_flow_excludes_status_payout_disagreement(tmp_path):
+    p = tmp_path / "reports/ledger/placed_bets_2026_11_19.csv"
+    header = ["coupon_id","stake_tl","payout_tl","n_legs","selection","coupon_screen"]
+    data = []
+    for k,status,pay in (("a","KAZANDI","0"),("b","YATTI","20"),("c","İADE","100"),
+                         ("d","YATTI","0"),("e","İPTAL","0"),("f","AÇIK","0")):
+        data.append(dict(coupon_id=k,stake_tl="100",payout_tl=pay,n_legs="1",selection="MS 1",coupon_screen=status))
+    _csv(p,header,data)
+    result = audit_placed_ledger(tmp_path)[p.name]
+    assert result["fully_specified_with_payout"] == 2
+    assert result["known_stakes_tl"] == 200 and result["known_payouts_tl"] == 100
+    assert {x["reason"] for x in result["excluded"]} >= {"payout_status_conflict","pending_settlement"}
+
+
+def test_fractional_or_invalid_halftime_never_becomes_iyms_score():
+    from ai_history_audit import evaluate_selection
+    out = {}
+    add_reference(out,"2026-11-21","99","Ev - Dep",[1.5,0],[2,0],"trusted")
+    ref = out[("2026-11-21","99")]
+    assert ref["ht"] is None
+    assert evaluate_selection("İY/MS 1/1",ref) is None and evaluate_selection("MS 1",ref) is True
+    add_reference(out,"2026-11-21","98","Ev - Dep",[1,0],[2.5,0],"trusted")
+    assert ("2026-11-21","98") not in out
+
+
+def test_shared_archive_does_not_override_explicit_live_or_extra_time(tmp_path):
+    from ai_history_audit import load_references
+    p = tmp_path / "degerlendirme/2026-11-21.json"
+    p.parent.mkdir()
+    p.write_text(json.dumps({"date":"2026-11-21","matches":{
+        "11":{"match":"A - B","ht":[1,0],"ft":[2,0],"is_live":True},
+        "12":{"match":"C - D","ht":[0,0],"ft":[2,1],"status":"AET"},
+        "13":{"match":"E - F","ht":[0,0],"ft":[1,1],"status":"FT"},
+        "14":{"match":"G - H","ht":[0,0],"ft":[2,0]},
+        "15":{"match":"I - J","ht":[0,0],"ft":[3,1],"is_finished":False},
+    }}))
+    assert set(load_references(tmp_path)) == {("2026-11-21","13"),("2026-11-21","14")}

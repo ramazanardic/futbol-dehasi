@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantfoot.evaluation.forecast_timing import forecast_timing  # noqa: E402
+from quantfoot.evaluation.forecast_timing import aware_timestamp, forecast_timing  # noqa: E402
 from quantfoot.evaluation.settlement import settle_selection  # noqa: E402
 from quantfoot.markets.market_diagnosis import classify_family  # noqa: E402
 
@@ -54,7 +54,7 @@ def rows(path):
 
 
 def normal(name):
-    s = unicodedata.normalize("NFKD", str(name or "").casefold())
+    s = unicodedata.normalize("NFKD", str(name or "").casefold().replace("ı", "i"))
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
@@ -74,9 +74,25 @@ def canonical_selection(row, coupon=False):
                  or row.get("pazar") or "").strip()
     if not raw:
         return None
+    htft_labels = {"iyms", "iy ms", "ht ft", "ilk yari mac sonucu"}
+    expressed = re.fullmatch(
+        r"(?:İY\s*/?\s*MS|IY\s*/?\s*MS|HT\s*/?\s*FT|İlk\s+Yarı\s*/?\s*Maç\s+Sonucu)\s+(.+)",
+        raw, re.I,
+    )
+    if expressed or normal(market) in htft_labels:
+        token = expressed.group(1) if expressed else raw
+        result = re.fullmatch(r"([012Xx])\s*/\s*([012Xx])", token.strip())
+        if not result:
+            return None
+        a,b = (x.upper().replace("X","0") for x in result.groups())
+        return f"İY/MS {a}/{b}"
     if raw in {"1", "2", "0", "X"} and market in ("Maç Sonucu", "MS"):
         return "MS " + ("0" if raw == "X" else raw)
     if raw in {"Var", "Yok"} and "Karşılıklı Gol" in market:
+        if re.search(r"(?:1\s*\.\s*Yarı|İlk Yarı)", market, re.I):
+            return "İY KG " + raw
+        if re.search(r"(?:2\s*\.\s*Yarı|İkinci Yarı)", market, re.I):
+            return "2Y KG " + raw
         return "KG " + raw
     if raw.startswith("ÇŞ"):
         return "ÇŞ " + re.sub(r"[^12X]", "", raw[2:])
@@ -102,21 +118,27 @@ def group_market(name):
         return "Gol alt/üst"
     if name.startswith(("Ev ", "Dep ")):
         return "Takım golü"
+    if name.startswith("İY/MS "):
+        return "İY/MS"
     if name.startswith(("İY ", "2Y ")):
         return "Yarı"
     return "Diğer"
 
 
 def add_reference(target, date, code, match, ht, ft, source):
-    if not (isinstance(ft, (list, tuple)) and len(ft) == 2):
+    def score_pair(raw):
+        if not isinstance(raw,(list,tuple)) or len(raw)!=2 or any(isinstance(v,bool) for v in raw):
+            return None
+        numeric = [number(v) for v in raw]
+        if any(v is None or v < 0 or not v.is_integer() for v in numeric):
+            return None
+        return list(map(int,numeric))
+
+    ft,ht = score_pair(ft),score_pair(ht)
+    if ft is None:
         return
-    try:
-        ft = [int(ft[0]), int(ft[1])]
-        ht = [int(ht[0]), int(ht[1])] if ht and len(ht) == 2 else None
-    except (TypeError, ValueError):
-        return
-    if min(ft) < 0 or (ht is not None and (min(ht) < 0 or ht[0] > ft[0] or ht[1] > ft[1])):
-        return
+    if ht is not None and (ht[0] > ft[0] or ht[1] > ft[1]):
+        ht = None
     target[(date, str(code))] = {"match": match, "ht": ht, "ft": ft, "source": source}
 
 
@@ -129,12 +151,19 @@ def load_references(root):
             continue
         day = data.get("date") or p.stem
         for code, m in (data.get("matches") or {}).items():
+            if not isinstance(m, dict) or m.get("is_live") is True or m.get("is_finished") is False:
+                continue
+            status = normal(m.get("status"))
+            if status and status not in {"ft", "full time", "bitti", "finished", "completed", "final"}:
+                continue
             add_reference(refs, day, code, m.get("match"), m.get("ht"), m.get("ft"), str(p.relative_to(root)))
     # Early historical results precede the cross-AI scoreboards.
     p = root / "reports/ledger/nov18_audit_results.json"
     if p.is_file():
         data = json.loads(p.read_text(encoding="utf-8"))
         for m in data.get("matches", []):
+            if not isinstance(m, dict) or m.get("is_finished") is not True or m.get("is_live") is True or m.get("status") != "FT":
+                continue
             ft = ([m["ft_h"], m["ft_a"]] if m.get("ft_h") is not None and m.get("ft_a") is not None else None)
             ht = ([m["ht_h"], m["ht_a"]] if m.get("ht_h") is not None and m.get("ht_a") is not None else None)
             if ft is not None:
@@ -178,6 +207,8 @@ def evaluate_selection(name, reference):
     ht, ft = reference["ht"], reference["ft"]
     if ht is None:
         # Never guess half-time/first-goal outcomes from the full-time result.
+        if re.search(r"\b(?:İY|2Y|İYMS|Yarı\w*)\b", name, re.I):
+            return None
         if group_market(name) not in {"MS", "KG", "Gol alt/üst", "Çifte şans", "Takım golü"}:
             return None
         ht = [0, 0]
@@ -309,47 +340,81 @@ def audit_prediction_file(root, refs, nameindex, ai, day, path):
             "predictions": predictions}
 
 
+def _quoted_price_timing(row, day):
+    observed = [row.get(key) for key in ("odds_observed_at", "nesine_odds_utc", "oran_zamani", "nesine_oran_zamani")
+                if row.get(key)]
+    if not observed:
+        return "unknown"
+    if row.get("odds_source") == "nesine_bulletin":
+        kickoff = aware_timestamp(row.get("kickoff_iso"))
+        decision = aware_timestamp(row.get("decision_utc"))
+        prices = [aware_timestamp(stamp) for stamp in observed]
+        if kickoff and any(t is not None and t >= kickoff for t in prices):
+            return "late"
+        if not (row.get("odds_observed_at") and kickoff and decision
+                and all(t is not None and t <= decision < kickoff for t in prices)):
+            return "unknown"
+        return "prematch"
+    clock = {key:row.get(key) for key in ("kickoff_iso","kickoff_utc","kickoff","baslama_zamani","ko","tarih","saat","saat_tsi")}
+    status = [forecast_timing({**clock,"recorded_at":stamp},day) for stamp in observed]
+    return "late" if "late" in status else "prematch" if all(x=="prematch" for x in status) else "unknown"
+
+
 def audit_coupons(root, refs, nameindex, ai, day, path):
     data = rows(path)
     coupons = defaultdict(list)
     used_match = defaultdict(set)
-    for r in data:
-        cid = str(r.get("kupon_adi") or r.get("kupon") or "").strip()
+    for number_in_file,r in enumerate(data,1):
+        cid = str(r.get("kupon_adi") or r.get("kupon") or r.get("kupon_id") or "").strip()
         cno = str(r.get("kupon_no") or "").strip()
-        key = cid + (" #" + cno if cno else "")
-        if not cid:
-            key = "<unidentified>"
+        key = cid + (" #" + cno if cno else "") if cid else f"<unidentified:{number_in_file}>"
         ref, how = resolve_reference(refs, nameindex, day, r)
         name = canonical_selection(r, coupon=True)
         timing = forecast_timing(r, day)
-        won = None if timing == "late" else evaluate_selection(name, ref)
+        won = None if timing == "late" or not cid else evaluate_selection(name, ref)
         match_id = str(r.get("nesine_kodu") or normal(r.get("mac")))
-        coupons[key].append({"match": r.get("mac"), "selection": name,
+        odds = number(r.get("nesine_oran") or r.get("oran"))
+        coupons[key].append({"match": str(r.get("mac") or ""), "selection": name,
                              "won": won, "reference_status": how, "prediction_timing": timing,
-                             "odds": number(r.get("nesine_oran")),
-                             "p": number(r.get("olasilik")),
+                             "price_timing": _quoted_price_timing(r,day),
+                             "odds": odds if odds is not None and odds>1 else None,
+                             "p": number(r.get("olasilik") or r.get("p_kalibre")),
+                             "declared_leg_count": number(r.get("toplam_bacak") or r.get("bacak_sayisi")),
                              "claimed_status": r.get("ayak_durumu"),
                              "source": ref["source"] if ref else None})
-        used_match[match_id].add(key)
+        if match_id:
+            used_match[match_id].add(key)
     out = []
     for cid, legs in sorted(coupons.items()):
         known = all(x["won"] is not None for x in legs)
+        declared = {x["declared_leg_count"] for x in legs if x["declared_leg_count"] is not None}
+        coherent = not declared or declared == {len(legs)}
+        known = known and coherent
         odds = [x["odds"] for x in legs]
         p = [x["p"] for x in legs]
         claimed = Counter(str(x.get("claimed_status") or "") for x in legs)
+        price_states = {x["price_timing"] for x in legs}
+        price_timing = "late" if "late" in price_states else "prematch" if price_states == {"prematch"} else "unknown"
+        product = math.prod(odds) if coherent and all(x is not None for x in odds) else None
+        if product is not None and not math.isfinite(product):
+            product = None
+        proved = known and product is not None and price_timing == "prematch" and all(
+            x["prediction_timing"] == "prematch" for x in legs)
         out.append({"coupon": cid, "legs": len(legs), "matched_legs": sum(x["won"] is not None for x in legs),
                     "status": ("won" if all(x["won"] for x in legs) else "lost") if known else "unverified",
-                    "odds_product": round(math.prod(odds), 4) if all(x and x > 1 for x in odds) else None,
-                    "independent_p_product": round(math.prod(p), 6) if all(x is not None and 0 <= x <= 1 for x in p) else None,
+                    "odds_product": round(product, 4) if product is not None else None,
+                    "independent_p_product": round(math.prod(p), 6) if coherent and all(x is not None and 0 <= x <= 1 for x in p) else None,
+                    "price_timing": price_timing, "prematch_price_proven": proved,
                     "claimed_leg_statuses": dict(claimed),
                     "losers": [x["match"] + " | " + str(x["selection"]) for x in legs if x["won"] is False]})
     n_cross = sum(1 for uses in used_match.values() if len(uses) > 1)
     return {"file": str(path.relative_to(root)), "rows": len(data), "coupons": out,
             "summary": {"coupons": len(out), "verified": sum(x["status"] != "unverified" for x in out),
                         "won": sum(x["status"] == "won" for x in out),
+                        "outcome_and_prices_complete": sum(x["status"] != "unverified" and x["odds_product"] is not None for x in out),
+                        "outcome_and_prematch_price_proven": sum(x["prematch_price_proven"] for x in out),
                         "reused_matches": n_cross,
                         "max_coupons_using_same_match": max((len(v) for v in used_match.values()), default=0)}}
-
 
 
 def audit_market_prices(root, refs, nameindex, day, path):
@@ -527,18 +592,29 @@ def audit_placed_ledger(root):
             recorded_leg_count = next(iter(counts)) if len(counts) == 1 else None
             coherent = (recorded_leg_count is not None and recorded_leg_count == len(legs)
                         and all(str(r.get("selection") or "").strip() not in ("", "?") for r in legs))
-            screen_states = {str(r.get("coupon_screen") or "").casefold().strip()
+            screen_states = {normal(r.get("coupon_screen"))
                              for r in legs if str(r.get("coupon_screen") or "").strip()}
             # An unfinalized ticket can have a zero/blank interim payout.
             # Do NOT treat this as a financial loss before settlement.
-            unsettled = bool(screen_states & {"bekliyor", "açık", "acik", "canlı", "canli"})
+            unsettled = bool(screen_states & {"bekliyor", "acik", "canli"})
             odds = [number(r.get("odds")) for r in legs]
             all_odds = (math.prod(odds) if odds and all(o is not None and o > 1 for o in odds)
                         else None)
             screen_status = "/".join(sorted(screen_states)) if screen_states else "unknown"
-            terminal = {"kazandı", "kazandi", "tuttu", "yattı", "yatti", "kaybetti", "iade", "iptal", "kısmi iade"}
-            is_verified_record = (coherent and stake is not None and stake > 0 and payout is not None and payout >= 0
-                                  and len(screen_states) == 1 and screen_states <= terminal and not unsettled)
+            terminal = {"kazandi", "tuttu", "yatti", "kaybetti", "iade", "iptal", "kismi iade"}
+            complete_record = (coherent and stake is not None and stake > 0 and payout is not None and payout >= 0
+                               and len(screen_states) == 1 and screen_states <= terminal and not unsettled)
+            consistent = True
+            if complete_record:
+                if screen_status in {"kazandi","tuttu"}:
+                    consistent = payout > 0
+                elif screen_status in {"yatti","kaybetti"}:
+                    consistent = payout == 0
+                elif screen_status in {"iade","iptal"}:
+                    consistent = math.isclose(payout,stake,rel_tol=0,abs_tol=.01)
+                else:
+                    consistent = 0 < payout < stake
+            is_verified_record = complete_record and consistent
             details = {"ticket": cid, "legs": len(legs), "expected_legs": recorded_leg_count,
                        "stake_tl": stake, "recorded_payout_tl": payout,
                        "recorded_total_odds": number(legs[0].get("total_odds")),
@@ -546,7 +622,8 @@ def audit_placed_ledger(root):
                        "status_from_screen": screen_status,
                        "settled_for_cash_flow": is_verified_record}
             if not is_verified_record:
-                reason = "pending_settlement" if unsettled else "incomplete_legs_or_stake_or_payout"
+                reason = ("pending_settlement" if unsettled else "payout_status_conflict" if complete_record
+                          else "incomplete_legs_or_stake_or_payout")
                 uncertain.append({"ticket": cid, "reason": reason,
                                   "rows": len(legs), "expected_legs": recorded_leg_count,
                                   "stake": stake, "payout": payout})
@@ -696,7 +773,8 @@ def render(report):
             if c:
                 cs = c["summary"]
                 out.append(f"  Kupon: {cs['coupons']} kupon, {cs['verified']} doğrulanabilir, "
-                           f"{cs['won']} kazanan, {cs['reused_matches']} kuponlar arası tekrarlanan maç.")
+                           f"{cs['won']} kazanan, {cs['reused_matches']} kuponlar arası tekrarlanan maç. "
+                           f"Maç önü karar ve fiyat zamanı kanıtı: {cs['outcome_and_prematch_price_proven']}.")
         out.append("")
     out += ["## Tüm fiyatlanan bahis pazarları (yalnız ana seçimler değil)", "",
             "Bu tarama nesine_global.json kayıtlarındaki bütün sunulan pazarları kapsar. "

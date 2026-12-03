@@ -7,7 +7,8 @@ from typing import Iterable, Sequence
 
 import numpy as np
 from scipy.optimize import brentq, minimize
-from scipy.special import gammaln, roots_genlaguerre
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import gammaln
 
 
 # Under 0.05 percentage points; more error is not an eligible live fit.
@@ -202,6 +203,14 @@ def _marginal_pmf(mu: float, alpha_nb: float, com_nu: float, goals: np.ndarray) 
     return _poisson_pmf(mu, goals)
 
 
+def _gamma_scale_quadrature(kappa: float, n: int = 16) -> tuple[np.ndarray, np.ndarray]:
+    """Normalized Gamma quadrature without computing an overflowing Gamma(shape)."""
+    j = np.arange(1, n, dtype=float)
+    nodes, vectors = eigh_tridiagonal(1.0 + 2.0 * kappa * np.arange(n),
+                                     np.sqrt(j * kappa * (1.0 + (j - 1.0) * kappa)))
+    return nodes, vectors[0, :] ** 2
+
+
 def negative_binomial_score_matrix(
     mu_h: float,
     mu_a: float,
@@ -210,6 +219,8 @@ def negative_binomial_score_matrix(
     shared_kappa: float = 0.10,
     max_goals: int = 14,
     com_nu: float = 1.0,
+    *,
+    high_total_rho_taper: bool | None = None,
 ) -> np.ndarray:
     """Build a (max_goals+1)x(max_goals+1) regime-calibrated bivariate goal score matrix.
 
@@ -227,10 +238,7 @@ def negative_binomial_score_matrix(
             _marginal_pmf(mu_a, alpha_nb, com_nu, goals),
         )
     else:
-        shape_k = 1.0 / float(shared_kappa)
-        nodes, weights = roots_genlaguerre(16, shape_k - 1.0)
-        norm_weights = weights / np.exp(gammaln(shape_k))
-        scale_factors = nodes / shape_k
+        scale_factors, norm_weights = _gamma_scale_quadrature(float(shared_kappa))
         mat = np.zeros((max_goals + 1, max_goals + 1), dtype=float)
         for s_val, w_val in zip(scale_factors, norm_weights):
             pmf_h = _marginal_pmf(mu_h * float(s_val), alpha_nb, com_nu, goals)
@@ -243,7 +251,8 @@ def negative_binomial_score_matrix(
     # Taper Dixon-Coles low-score (0-0 / 1-1) adjustment smoothly on high-total shootouts (tot > 2.8)
     # so 3.5-4.5 xG matches do not artificially elevate 1-1 / 0-0 above true shootout scorelines.
     tot_mu = mu_h + mu_a
-    eff_rho = float(rho * np.exp(-max(0.0, tot_mu - 2.8) / 1.2)) if HIGH_TOTAL_RHO_TAPER else float(rho)
+    taper = HIGH_TOTAL_RHO_TAPER if high_total_rho_taper is None else high_total_rho_taper
+    eff_rho = float(rho * np.exp(-max(0.0, tot_mu - 2.8) / 1.2)) if taper else float(rho)
     return _apply_dixon_coles_low_scores(mat, mu_h, mu_a, eff_rho)
 
 
@@ -351,6 +360,8 @@ def fit_tail_rates_from_markets(
     max_goals: int = 14,
     fund_weight: float = 0.15,
     com_nu: float = 1.0,
+    *,
+    high_total_rho_taper: bool | None = None,
 ) -> tuple[float, float, np.ndarray]:
     """Fit overdispersed scoring rates (mu_h, mu_a) jointly against live markets and seed prior."""
     seed_h = float(np.clip(seed_rates[0], 0.08, 7.5))
@@ -397,6 +408,7 @@ def fit_tail_rates_from_markets(
             shared_kappa=shared_kappa,
             max_goals=max_goals,
             com_nu=com_nu,
+            high_total_rho_taper=high_total_rho_taper,
         )
         loss_val = 0.0
 
@@ -442,6 +454,7 @@ def fit_tail_rates_from_markets(
             shared_kappa=shared_kappa,
             max_goals=max_goals,
             com_nu=com_nu,
+            high_total_rho_taper=high_total_rho_taper,
         )
         return seed_h, seed_a, mat
 
@@ -469,6 +482,7 @@ def fit_tail_rates_from_markets(
         shared_kappa=shared_kappa,
         max_goals=max_goals,
         com_nu=com_nu,
+        high_total_rho_taper=high_total_rho_taper,
     )
     return mu_h, mu_a, final_mat
 
@@ -603,9 +617,15 @@ def rake_score_matrix_to_markets(
         mat = mat * np.exp(-float(margin_tilt) * np.maximum(np.abs(gi - gj) - 1, 0))
         mat /= mat.sum()
     parts: list[tuple[list[np.ndarray], list[float]]] = []
-    has_1x2 = p_1x2 is not None and len(p_1x2) == 3
+    has_1x2 = p_1x2 is not None
     if has_1x2:
-        q = np.clip(np.asarray(p_1x2, dtype=float), 1e-6, 1.0)
+        try:
+            q = np.asarray(p_1x2, dtype=float)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise MarketConstraintError("Invalid 1X2 probabilities for market projection.") from exc
+        if q.shape != (3,) or not np.isfinite(q).all() or np.any((q < 0.0) | (q > 1.0)) or q.sum() <= 0:
+            raise MarketConstraintError("Invalid 1X2 probabilities for market projection.")
+        q = np.clip(q, 1e-6, 1.0)
         q = q / q.sum()
         parts.append(([gi > gj, gi == gj, gi < gj], [float(x) for x in q]))
     for line, p_over in ou_lines or ():

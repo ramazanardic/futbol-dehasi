@@ -1,0 +1,32 @@
+{
+  "source_sha256": "aa70e75a9f2db0525202340b2aa8abf23003a6c7d1de86a6419bea3e03443128",
+  "mls_rows": 6336,
+  "dates_corrected": 1837,
+  "corrections_by_year": {
+    "2012": 111,
+    "2013": 117,
+    "2014": 137,
+    "2015": 124,
+    "2016": 124,
+    "2017": 141,
+    "2018": 149,
+    "2019": 141,
+    "2020": 128,
+    "2021": 132,
+    "2022": 192,
+    "2023": 213,
+    "2024": 128
+  },
+  "rows_with_form_changes": 5226,
+  "total_rows_changed": 5230,
+  "missing_times_recovered": 4,
+  "unreconciled_physical_lines": [],
+  "source": "https://www.football-data.co.uk/new/USA.csv",
+  "checked_at_utc": "2026-12-03",
+  "date_basis": "Football-Data source date and time; not stadium-local date",
+  "checks": {
+    "idempotent": true,
+    "non_mls_rows_byte_identical": true,
+    "scores_and_odds_unchanged": true
+  }
+}

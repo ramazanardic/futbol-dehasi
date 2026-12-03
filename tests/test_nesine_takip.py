@@ -109,3 +109,22 @@ def test_score_distributions_and_quality_section(tmp_path, monkeypatch):
     monkeypatch.setattr(takip, "score_baseline", lambda: {"n": 10, "ft": {"2-0": 0.1}, "ht": {"1-0": 0.3}, "htft": {"1/1": 0.3}})
     text = "\n".join(takip._score_section(["2026-11-19"]))
     assert "| Maç sonu skoru | 1 |" in text and "+1.609" in text  # log(0.5) - log(0.1)
+
+
+def test_official_result_conflict_does_not_fall_back_or_keep_cached_win(tmp_path, monkeypatch):
+    day = tmp_path / "2026-11-19"
+    day.mkdir()
+    (day / "takip_kayit.json").write_text(json.dumps({
+        "7": {"home": "A", "away": "B", "espn_event": "123", "s": {"MS 1": [.7, 1.5, 1]}}
+    }))
+    (day / "takip_sonuc.json").write_text(json.dumps({
+        "7": {"completed": True, "ht": [0, 0], "ft90": [1, 0], "won": {"MS 1": True}}
+    }))
+    monkeypatch.setattr(takip, "DAILY", tmp_path)
+    monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {
+        7: {"completed": False, "status": "çelişkili", "result_conflict": True}})
+    monkeypatch.setattr(takip, "fetch_espn_result", lambda *args: {
+        "completed": True, "ht": [0, 0], "ft90": [1, 0]})
+    result = takip.settle_day("2026-11-19")["7"]
+    assert not result["completed"] and result["result_conflict"]
+    assert not result.get("won")

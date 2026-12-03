@@ -63,6 +63,12 @@ def test_pytest_guard_does_not_hit_network_or_default_budget(tmp_path, monkeypat
     assert FA.fetch_af_fixtures("2099-01-01", cache_dir=tmp_path) == []
 
 
+def _official_xi(keeper):
+    return [{"player": {"name": keeper, "pos": "G"}}] + [
+        {"player": {"name": f"Outfielder {i}", "pos": "D"}} for i in range(10)
+    ]
+
+
 def test_injuries_and_lineups_use_cache_and_budget(tmp_path, monkeypatch):
     calls = []
 
@@ -83,9 +89,8 @@ def test_injuries_and_lineups_use_cache_and_budget(tmp_path, monkeypatch):
                          "reason": "Knee"}, "fixture": {"id": 77}}]})
         if "lineups" in url:
             return _Resp({"response": [
-                {"team": {"name": "Alpha"}, "startXI": [{"player": {"name": "Keeper", "pos": "G"}},
-                                                       {"player": {"name": "Fwd", "pos": "F"}}]},
-                {"team": {"name": "Beta"}, "startXI": [{"player": {"name": "BGk", "pos": "G"}}]},
+                {"team": {"name": "Alpha"}, "startXI": _official_xi("Keeper")},
+                {"team": {"name": "Beta"}, "startXI": _official_xi("BGk")},
             ]})
         raise AssertionError(url)
 
@@ -98,7 +103,9 @@ def test_injuries_and_lineups_use_cache_and_budget(tmp_path, monkeypatch):
     assert inj2["Alpha"]["injuries"][0]["name"] == "Keeper" and b.used() == 1 and len(calls) == 1
 
     lu = FA.fetch_af_lineups(77, budget=b, key="k", cache_dir=tmp_path, injuries_by_team=inj)
-    assert lu["Alpha"]["gk1_out"] is True and lu["Beta"]["gk1_out"] is False
+    assert lu["Alpha"]["lineup_confirmed"] and lu["Beta"]["lineup_confirmed"]
+    assert not lu["Alpha"]["gk1_out"] and not lu["Beta"]["gk1_out"]
+    assert FA.fetch_af_lineups(77, budget=b, key="k", cache_dir=tmp_path) == lu
     assert b.used() == 2
     # cap blocks a new fixture
     assert FA.fetch_af_lineups(88, budget=b, key="k", cache_dir=tmp_path) == {}
@@ -112,8 +119,8 @@ def test_candidate_lineups_soonest_first_from_injury_fixture_ids(tmp_path, monke
         {"team": {"name": "Beta"}, "player": {"name": "X", "type": "Missing Fixture"}, "fixture": {"id": 77}},
     ]})
     payload = {"response": [
-        {"team": {"name": "Alpha"}, "startXI": [{"player": {"name": "Keeper", "pos": "G"}}]},
-        {"team": {"name": "Beta"}, "startXI": [{"player": {"name": "BGk", "pos": "G"}}]},
+        {"team": {"name": "Alpha"}, "startXI": _official_xi("Keeper")},
+        {"team": {"name": "Beta"}, "startXI": _official_xi("BGk")},
     ]}
     (tmp_path / "af_lineups_77.json").write_text(json.dumps(payload), encoding="utf-8")
     cands = [
@@ -125,7 +132,7 @@ def test_candidate_lineups_soonest_first_from_injury_fixture_ids(tmp_path, monke
     got = FA.fetch_candidate_lineups(cands, af, cache_dir=tmp_path, now=now, key="k",
                                      budget=ApiBudget(tmp_path, limit=5, today="2026-11-29"))
     assert set(got) == {1}
-    assert got[1]["home"]["gk1_out"] is True
+    assert got[1]["home"]["lineup_confirmed"] and not got[1]["home"]["gk1_out"]
 
 
 def test_nesine_kupon_drops_kadro_veto_and_flags_warning():

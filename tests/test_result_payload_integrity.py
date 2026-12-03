@@ -50,3 +50,30 @@ def test_halftime_cannot_exceed_regulation_and_conflicting_scores_stay_ungraded(
 def test_final_score_only_is_a_fallback_for_ordinary_full_time(status):
     item = _result(1, [{"T": 2, "H": "0", "A": "0"}, {"T": 1, "H": "2", "A": "1"}], status=status)
     assert parse_results({"d": [item]})[1]["completed"] == (status == "MS")
+
+
+@pytest.mark.parametrize("duplicate_in_one_day", [False, True])
+def test_conflicting_nesine_results_stay_ungraded_across_calendar_days(monkeypatch, duplicate_in_one_day):
+    from quantfoot.data import nesine
+
+    late = _result(2, [{"T": 2, "H": 0, "A": 0}, {"T": 3, "H": 0, "A": 1}])
+    payloads = ([{"d": [VALID, late]}, {"d": [VALID]}] if duplicate_in_one_day
+                else [{"d": [VALID]}, {"d": [late]}])
+    values = iter(payloads)
+
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return next(values)
+
+    monkeypatch.setattr(nesine.requests, "get", lambda *args, **kwargs: Response())
+    result = nesine.fetch_results(["2026-12-02", "2026-12-03"], strict=True)[2]
+    assert not result["completed"]
+    assert result["result_conflict"] is True
+
+
+def test_ordinary_finish_cannot_have_two_different_full_time_scores():
+    fixture = _result(1, [{"T": 2, "H": 0, "A": 0}, {"T": 3, "H": 0, "A": 1}, {"T": 1, "H": 1, "A": 0}])
+    assert not parse_results({"d": [fixture]})[1]["completed"]

@@ -1,0 +1,82 @@
+{
+  "train_through": "2022-12-31",
+  "validation_year": 2023,
+  "holdout_from": "2024-01-01",
+  "holdout_through": "2026-11-27",
+  "train_metadata": {
+    "feature_names": [
+      "p_mkt_h",
+      "p_mkt_d",
+      "p_mkt_a",
+      "p_gap_12",
+      "abs_gap",
+      "p_over25",
+      "handi_size",
+      "elo_diff",
+      "form5_diff",
+      "club_h_1h",
+      "club_a_1h",
+      "club_cb_diff"
+    ],
+    "best_alpha": 0.5,
+    "val_base_brier": 0.595799,
+    "val_best_brier": 0.595448,
+    "best_iteration": 75,
+    "n_train": 58951,
+    "n_val": 12712
+  },
+  "all": {
+    "n": 35408,
+    "market": {
+      "accuracy": 0.5040104,
+      "brier": 0.5997109,
+      "log_loss": 1.0028646
+    },
+    "residual": {
+      "accuracy": 0.5040104,
+      "brier": 0.5994983,
+      "log_loss": 1.0025146
+    },
+    "difference_95": {
+      "accuracy": [
+        -0.000862379742594389,
+        0.0009260778027289667
+      ],
+      "brier": [
+        -0.0003289639976392499,
+        -9.684039038886951e-05
+      ],
+      "log_loss": [
+        -0.000523399647940204,
+        -0.00017311229831835567
+      ]
+    }
+  },
+  "repaired_leagues": {
+    "n": 13512,
+    "market": {
+      "accuracy": 0.4963736,
+      "brier": 0.6040545,
+      "log_loss": 1.0092223
+    },
+    "residual": {
+      "accuracy": 0.4968176,
+      "brier": 0.6039171,
+      "log_loss": 1.0089831
+    },
+    "difference_95": {
+      "accuracy": [
+        -0.0009479403040814516,
+        0.0018459823140059054
+      ],
+      "brier": [
+        -0.00033563879676740826,
+        4.726293166650094e-05
+      ],
+      "log_loss": [
+        -0.0005387115625773105,
+        3.7238173709009184e-05
+      ]
+    }
+  }
+}

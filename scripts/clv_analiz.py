@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -35,10 +36,31 @@ def _load_shared_degerlendirme_rows(ai: str) -> list[dict]:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
+        seen = set()
+
+        def add(rec, code=None):
+            if not isinstance(rec, dict):
+                return
+            name = rec.get("pick") or rec.get("name") or rec.get("secim_adi") or rec.get("selection")
+            won = rec.get("won", rec.get("tuttu"))
+            try:
+                p = float(rec.get("p", rec.get("olasilik")))
+            except (TypeError, ValueError):
+                return
+            if not isinstance(name, str) or not name.strip() or type(won) is not bool or not math.isfinite(p) or not 0 < p < 1:
+                return
+            key = (str(code or rec.get("code") or rec.get("nesine_code") or ""), name.strip())
+            if key[0] and key in seen:
+                return
+            seen.add(key)
+            rows.append({"name": name.strip(), "p": p, "won": won})
+
+        for code, match in (payload.get("matches") or {}).items():
+            if isinstance(match, dict) and match.get("ft") is not None and not match.get("is_live"):
+                add((match.get("picks") or {}).get(ai), code)
         ai_block = (payload.get("ais") or {}).get(ai) or {}
         for rec in ai_block.get("rows") or ai_block.get("picks") or []:
-            if isinstance(rec, dict):
-                rows.append(rec)
+            add(rec)
     return rows
 
 

@@ -2,7 +2,7 @@
 
 Girdi: indirilmiş ``mmz_<sezon>_<div>.csv`` dosyaları (football-data.co.uk/mmz4281/<sezon>/<div>.csv; ücretsiz araştırma
 verisi, atıf: www.football-data.co.uk). Arşivde OLMAYAN maç = aynı lig, ±1 gün, harf/rakam dışı atılmış takım adları
-eşleşmiyor VE aynı gün aynı skorlu maç yok. Bunlar arsiv_guncelle.convert ile arşiv düzenine çevrilip sona eklenir
+eşleşmiyor (skor eşitliği tek başına maç kimliği değildir). Bunlar arsiv_guncelle.convert ile arşiv düzenine çevrilip sona eklenir
 (eski satırlar bayt bayt aynı); form arşivin kendi tanımıyla doldurulur, Elo boş kalır. 28 Kas tespiti: G1 2011/12,
 2022/23, 2023/24 tamamen; G1 2024/25 77, EC 2024/25 372, SC0–SC3 / T1 2024/25 sezon sonu maçları eksikti.
 
@@ -26,14 +26,12 @@ import pinnacle_doldur as pdl
 
 def missing_rows(base: pd.DataFrame, files: list[Path]) -> pd.DataFrame:
     d = pd.to_datetime(base["MatchDate"], errors="coerce")
-    keys, scores = set(), set()
-    for div, day, h, a, fh, fa in zip(base["Division"], d, base["HomeTeam"], base["AwayTeam"], base["FTHome"], base["FTAway"]):
+    keys, added = set(), set()
+    for div, day, h, a in zip(base["Division"], d, base["HomeTeam"], base["AwayTeam"]):
         if pd.isna(day):
             continue
         for k in (-1, 0, 1):
             keys.add((div, (day + pd.Timedelta(days=k)).strftime("%Y-%m-%d"), pdl.norm(h), pdl.norm(a)))
-        if pd.notna(fh) and pd.notna(fa):
-            scores.add((div, day.strftime("%Y-%m-%d"), int(fh), int(fa)))
     out = []
     for f in files:
         text = f.read_bytes().decode("utf-8-sig", errors="replace")
@@ -46,8 +44,13 @@ def missing_rows(base: pd.DataFrame, files: list[Path]) -> pd.DataFrame:
         fd = fd.dropna(subset=["Div", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"])
         fd["Date"] = fd["Date"].astype(str).map(lambda s: pdl._date(s) or "")
         fd = fd[fd["Date"] != ""]
-        miss = [not ((dv, dt_, pdl.norm(h), pdl.norm(a)) in keys or (dv, dt_, int(fh), int(fa)) in scores)
-                for dv, dt_, h, a, fh, fa in zip(fd["Div"], fd["Date"], fd["HomeTeam"], fd["AwayTeam"], fd["FTHG"], fd["FTAG"])]
+        miss = []
+        for dv, dt_, h, a in zip(fd["Div"], fd["Date"], fd["HomeTeam"], fd["AwayTeam"]):
+            key = (dv, dt_, pdl.norm(h), pdl.norm(a))
+            fresh = key not in keys and key not in added
+            miss.append(fresh)
+            if fresh:
+                added.add(key)
         fd = fd[miss]
         if len(fd):
             fd = fd.assign(Date=pd.to_datetime(fd["Date"]).dt.strftime("%d/%m/%Y"))

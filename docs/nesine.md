@@ -199,7 +199,10 @@ oranlarla bir kez yeniden kurulur.
 ardından `scripts/kupon_kontrol.py kontrol` günün bütün kupon bacaklarını yeni analizle ve canlı oranlarla karşılaştırır:
 olasılık %55 altı ya da 5+ puan düşüş, askıya alınan seçim, 1,20 altı oran, sonradan açıklanan önemli eksik ve
 risk/steam uyarısı → `tahminler/<yapay zekâ>/<tarih>/kupon_kontrol.md` (+ isteğe bağlı Windows/Telegram uyarısı).
-Aynı adım başlama öncesi son global olasılığı (kapanış) `kupon_clv.json`'a yazar; CLV = kapanış − kupon anı.
+Kapanış raporu ortak `clv_defteri.jsonl` dosyasını kullanır. Yalnız aynı maç, pazar ve doğrudan referans kaynağıyla
+kanıtlanan maç önü gözlemleri kullanılır: CLV = kupondaki Nesine oranı × marjsız kapanış olasılığı − 1.
+Maç önü uyarıları `kupon_kontrol_durum.json` dosyasında ayrıdır. Eski `kupon_clv.json` kayıtları değiştirilmez ve
+kanıtsız olasılık farkları yeni özete katılmaz.
 `kupon_kontrol.py ozet` bütün günleri `tahminler/<yapay zekâ>/clv.md`'de toplar.
 
 

@@ -46,7 +46,16 @@ def market_family(leg: dict) -> str:
 
 
 def _line(s):
-    m = re.search(r'(\d+)[.,](5)', s); return float(f"{m.group(1)}.5") if m else None
+    lines = {float(value.replace(',', '.')) for value in re.findall(r'(?<![\d.,])\d+[.,]5(?!\d)', s)}
+    return next(iter(lines)) if len(lines) == 1 else None
+
+
+def _total_text(sel, nm, mk):
+    sides = set(re.findall(r'\b(?:Alt|Üst)\b', sel)) or set(re.findall(r'\b(?:Alt|Üst)\b', nm))
+    if len(sides) != 1:
+        return ''
+    line = _line(sel) if re.search(r'\d+[.,]\d+', sel) else _line(f'{nm} {mk}')
+    return f'{line} {next(iter(sides))}' if line is not None else ''
 
 def grade(p: dict, r: dict) -> bool | None:
     """True/False/None (None = belirlenemez/bekliyor). Kapanmış yarı marketleri canlıda karara bağlanabilir."""
@@ -100,7 +109,7 @@ def grade(p: dict, r: dict) -> bool | None:
         return None
 
     if nm == 'KGKG':
-        return h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
+        return None if ht is None else h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
     # Yarı özel pazarlar (28 Kas post-mortem: önceden None dönüyordu, notlanmıyordu)
     m_half = re.fullmatch(r'(Ev|Dep) (Her İki Yarıyı Kazanır|En Az Bir Yarıyı Kazanır|Herhangi Bir Yarıyı Kazanır|İki Yarıda Gol)', nm)
     if m_half and ht is None:
@@ -134,14 +143,19 @@ def grade(p: dict, r: dict) -> bool | None:
                 v = btts(h1, a1, part)
             elif part.startswith('2Y KG'):
                 v = btts(h2, a2, part)
+            elif re.search(r'\b(?:Alt|Üst)\b', part):
+                tokens = part.split()
+                phase = next((t for t in ('İY', '2Y') if t in tokens), None)
+                hh, aa = {'İY': (h1, a1), '2Y': (h2, a2), None: (h, a)}[phase]
+                if hh is None or aa is None:
+                    return None
+                v = ou(hh if 'Ev' in tokens else aa if 'Dep' in tokens else hh + aa, part)
             elif part.startswith('İY '):
                 v = ms(part.split()[1], h1, a1)
             elif part.startswith('2Y '):
                 v = ms(part.split()[1], h2, a2)
             elif part.startswith('KG'):
                 v = btts(h, a, part)
-            elif 'Alt' in part or 'Üst' in part:
-                v = ou(h + a, part)
             else:
                 return None
             if v is None:
@@ -164,7 +178,7 @@ def grade(p: dict, r: dict) -> bool | None:
         return btts(h2, a2, f"{sel} {nm}")
 
     # Half-scoped Odd/Even (Tek/Çift) BEFORE FT parity or 2Y result
-    if any(tok in (sel, nm) or tok in f" {sel} {nm} " for tok in ('Tek', 'Çift')):
+    if re.search(r'\b(?:Tek|Çift)\b', f'{sel} {nm}'):
         is_odd = 'Tek' in (sel + ' ' + nm) and 'Çift' not in sel
         if 'Çift' in sel or (not sel and 'Çift' in nm) or nm.endswith('Çift'):
             is_odd = False
@@ -176,19 +190,19 @@ def grade(p: dict, r: dict) -> bool | None:
 
     # Half-scoped team goals BEFORE general half totals or FT team goals
     if 'Deplasman 1. Yarı' in mk or nm.startswith('Dep İY'):
-        return ou(a1, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(a1, _total_text(sel, nm, mk))
     if 'Ev Sahibi 1. Yarı' in mk or nm.startswith('Ev İY'):
-        return ou(h1, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h1, _total_text(sel, nm, mk))
     if 'Deplasman 2. Yarı' in mk or nm.startswith('Dep 2Y'):
-        return ou(a2, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(a2, _total_text(sel, nm, mk))
     if 'Ev Sahibi 2. Yarı' in mk or nm.startswith('Ev 2Y'):
-        return ou(h2, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h2, _total_text(sel, nm, mk))
 
     # Half-scoped total goals BEFORE 1Y/2Y match result
     if (mk.startswith('1. Yarı') or nm.startswith('İY ')) and ('Alt' in sel or 'Üst' in sel or 'Alt' in nm or 'Üst' in nm):
-        return ou(h1 + a1, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h1 + a1, _total_text(sel, nm, mk))
     if (mk.startswith('2. Yarı') or nm.startswith('2Y ')) and ('Alt' in sel or 'Üst' in sel or 'Alt' in nm or 'Üst' in nm):
-        return ou(h2 + a2, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h2 + a2, _total_text(sel, nm, mk))
 
     if mk == 'Maç Sonucu' or mk == 'Canlı Maç Sonucu' or re.fullmatch(r'MS [102X]', nm):
         tok = sel if sel in ('1', '0', '2', 'X') else nm.split()[-1]
@@ -210,11 +224,11 @@ def grade(p: dict, r: dict) -> bool | None:
         return ms(tok, h2, a2)
     if mk.startswith('Deplasman') or 'Ev Sahibi' in mk or mk.startswith('Canlı Ev') or nm.startswith(('Dep ', 'Ev ')):
         g = a if (mk.startswith('Deplasman') or nm.startswith('Dep')) else h
-        return ou(g, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(g, _total_text(sel, nm, mk))
     if 'Karşılıklı' in mk or nm.startswith('KG'):
         return btts(h, a, f"{sel} {nm}")
     if 'Alt' in sel or 'Üst' in sel or 'Alt' in nm or 'Üst' in nm:
-        return ou(h + a, sel if ('Alt' in sel or 'Üst' in sel) else nm)
+        return ou(h + a, _total_text(sel, nm, mk))
     return None
 
 
@@ -234,6 +248,14 @@ def early_decide(p: dict, r: dict) -> bool | None:
     sel = str(p.get('sel') or '').strip()
     mk = (p.get('market') or '').strip()
     ht = r.get('ht')
+    if '&' in f'{mk} {sel} {nm}' or ' ve ' in sel:
+        return None
+    if nm == 'KGKG':
+        if ht is None:
+            return None
+        if 0 in ht:
+            return False
+        return True if h > ht[0] and a > ht[1] else None
     # 1. yarı skoru: devre bittiyse HT, aksi halde (hâlâ ilk yarıdaysak) anlık skor
     h1 = a1 = None
     if ht:
@@ -261,7 +283,7 @@ def early_decide(p: dict, r: dict) -> bool | None:
 
     if not is_half_market:
         if mk in ('1,5 Gol Alt/Üst', '2,5 Gol Alt/Üst', '3,5 Gol Alt/Üst', '4,5 Gol Alt/Üst') or re.fullmatch(r'\d\.5 (Alt|Üst)', nm):
-            s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+            s = _total_text(sel, nm, mk)
             g = ou_decided(h + a, s)
             if g is not None:
                 return g
@@ -272,12 +294,12 @@ def early_decide(p: dict, r: dict) -> bool | None:
 
         # Team full-time totals: always parse exact line (never assume 0.5 for Ev Sahibi 1,5 Üst!)
         if mk.startswith('Deplasman') or nm.startswith('Dep '):
-            s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+            s = _total_text(sel, nm, mk)
             g = ou_decided(a, s)
             if g is not None:
                 return g
         if mk.startswith('Ev Sahibi') or mk.startswith('Canlı Ev') or nm.startswith('Ev '):
-            s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+            s = _total_text(sel, nm, mk)
             g = ou_decided(h, s)
             if g is not None:
                 return g
@@ -286,9 +308,6 @@ def early_decide(p: dict, r: dict) -> bool | None:
             return True
         if ('Karşılıklı' in mk or nm.startswith('KG')) and ('Yok' in (sel + nm) or 'Hayır' in sel) and h > 0 and a > 0:
             return False
-
-    if nm == 'KGKG' and ht and (ht[0] == 0 or ht[1] == 0):
-        return False
 
     if ht and (mk.startswith('1. Yarı Sonucu') or re.fullmatch(r'İY [102X]', nm)):
         x = sel if sel in ('1', '0', '2', 'X') else nm.split()[-1]
@@ -305,7 +324,7 @@ def early_decide(p: dict, r: dict) -> bool | None:
             return False
 
     if h1 is not None:
-        iy_s = sel if ('Alt' in sel or 'Üst' in sel) else nm
+        iy_s = _total_text(sel, nm, mk)
         if mk.startswith('1. Yarı 0,5') or nm.startswith('İY 0.5'):
             g = ou_decided(h1 + a1, iy_s)
             if g is not None:
@@ -338,14 +357,6 @@ def early_decide(p: dict, r: dict) -> bool | None:
             if ht:
                 both = h1 > 0 and a1 > 0
                 return both if ('Var' in (sel + nm) or 'Evet' in sel) else (not both)
-    if ht is not None:
-        from quantfoot.evaluation.settlement import settle_selection
-        try:
-            v = settle_selection(nm or sel, tuple(ht), tuple(ft), stats=r)
-        except (ValueError, KeyError):
-            v = None
-        if v is not None:
-            return v
     return None
 
 
@@ -388,7 +399,10 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
             ft = [e for e in ev if e.get("type") == "Half" and e.get("halfStrShort") == "FT"]
             pd = parse_details(d)
             r["ht"] = [ht[0]["homeScore"], ht[0]["awayScore"]] if ht else None
-            if ft:
+            explicitly_live = st.get("ongoing") is True and st.get("finished") is not True
+            if explicitly_live:
+                r["ft"] = None
+            elif ft:
                 r["ft"] = [ft[0]["homeScore"], ft[0]["awayScore"]]
             elif st.get("finished") and pd.get("score"):
                 r["ft"] = pd.get("score")
@@ -406,7 +420,7 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
                 r["reds"] = [int(pd["red"][0] or 0), int(pd["red"][1] or 0)]
             if r.get("corners") is not None or r.get("yellows") is not None or r.get("reds") is not None:
                 r["stats_source"] = "fotmob"
-            if st.get("finished") or mm["finished"]:
+            if not explicitly_live and (st.get("finished") or mm["finished"]):
                 r["state"], r["score"], r["minute"] = "bitti", r.get("ft") or r["score"], None
             elif st.get("ongoing") or mm["ongoing"]:
                 r["state"], r["score"] = "canlı", pd.get("score") or r["score"]

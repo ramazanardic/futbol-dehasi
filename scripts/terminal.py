@@ -14,13 +14,16 @@ import sys
 from threading import Lock, Thread
 from urllib.parse import urlsplit
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data.nesine import betting_day
 from quantfoot.paths import QuantfootAIError, ai_area
 
-ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "terminal"
+ARCHIVE = json.loads((STATIC / "archive-sources.json").read_text(encoding="utf-8"))
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-          "/style.css": ("style.css", "text/css")}
+          "/style.css": ("style.css", "text/css"),
+          "/archive-sources.json": ("archive-sources.json", "application/json")}
 REPORTS = {"bulten": ("nesine_global.json", "application/json"),
            "tahmin": ("mac_tahminleri.csv", "text/csv"),
            "kupon": ("kuponlar.csv", "text/csv"),
@@ -62,11 +65,15 @@ class TerminalServer(ThreadingHTTPServer):
         return True
 
     def execute(self, day: str, mode: str) -> None:
+        code = 1
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8",
+               "PYTHONPATH": os.pathsep.join(filter(None, (str(ROOT / "src"), os.environ.get("PYTHONPATH", ""))))}
         try:
             with subprocess.Popen(command(day, mode), cwd=ROOT, stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, text=True, encoding="utf-8",
+                                  stderr=subprocess.STDOUT, env=env, text=True, encoding="utf-8",
                                   errors="replace") as process:
-                assert process.stdout is not None
+                if process.stdout is None:
+                    raise RuntimeError("QuantFoot ilerleme akışı açılamadı.")
                 for line in process.stdout:
                     print(line, end="", file=sys.stderr, flush=True)
                     step = line.split("]", 1)[0].removeprefix("[") if line.startswith("[") else ""
@@ -78,11 +85,11 @@ class TerminalServer(ThreadingHTTPServer):
                             if progress:
                                 self.run["progress"] = [int(value) for value in progress.groups()]
                 code = process.wait()
-        except OSError as exc:
-            print(f"QuantFoot başlatılamadı: {exc}", file=sys.stderr)
-            code = 1
-        with self.lock:
-            self.run.update(state="finished" if code == 0 else "error", code=code)
+        except Exception as exc:
+            print(f"QuantFoot çalışması kesildi: {exc}", file=sys.stderr)
+        finally:
+            with self.lock:
+                self.run.update(state="finished" if code == 0 else "error", code=code)
 
 
 class TerminalHandler(BaseHTTPRequestHandler):
@@ -119,6 +126,12 @@ class TerminalHandler(BaseHTTPRequestHandler):
         if path in ASSETS:
             filename, mime = ASSETS[path]
             local = STATIC / filename
+        elif path.startswith("/terminal/archive/") and path.removeprefix("/terminal/archive/") in ARCHIVE:
+            filename, mime = ARCHIVE[path.removeprefix("/terminal/archive/")]
+            if filename.startswith("tahminler/") and filename.split("/", 2)[1] != self.server.area.name:
+                self.json(404, {"error": "Bu arşiv seçili profilde yok."})
+                return
+            local = ROOT / filename
         elif (m := re.fullmatch(r"/api/reports/(\d{4}-\d{2}-\d{2})/([a-z]+)", path)) and m[2] in REPORTS:
             try:
                 day = valid_date(m[1])

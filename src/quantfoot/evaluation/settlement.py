@@ -38,12 +38,19 @@ def _unwrap(name: str) -> tuple[str, bool]:
 
 
 def _pair(value) -> tuple[int, int] | None:
-    if value is None or len(value) < 2 or value[0] is None or value[1] is None:
+    if not isinstance(value, (list, tuple, np.ndarray)) or (isinstance(value, np.ndarray) and value.ndim != 1) or len(value) != 2:
         return None
-    try:
-        return int(value[0]), int(value[1])
-    except (TypeError, ValueError):
-        return None
+    counts = []
+    for item in value:
+        if isinstance(item, str) and re.fullmatch(r"[0-9]+", item.strip()):
+            try:
+                item = int(item)
+            except ValueError:
+                return None
+        if isinstance(item, (bool, np.bool_)) or not isinstance(item, (int, np.integer)) or item < 0:
+            return None
+        counts.append(int(item))
+    return counts[0], counts[1]
 
 
 def stats_from(res: dict | None, **override) -> dict:
@@ -132,6 +139,9 @@ def settle_selection(
     Goal markets need only HT and 90-minute scores. Corner/card markets also need
     the corresponding counts (see ``stats`` / kwargs). Counts are never invented.
     """
+    if stats and stats.get("status") in ("UZT", "PEN") and stats.get("stats_regulation") is not True:
+        stats = {**stats, "corners": None, "yellows": None, "reds": None}
+        corners = yellows = reds = None
     core, neg = _unwrap(name)
     st = stats_from(stats, corners=corners, corners_ht=corners_ht, yellows=yellows, reds=reds)
     h1, a1 = int(ht[0]), int(ht[1])
@@ -202,8 +212,9 @@ def merge_stats(target: dict, source: dict | None) -> dict:
     if not source:
         return target
     for key in _STAT_KEYS:
-        if target.get(key) is None and source.get(key) is not None:
-            target[key] = list(source[key]) if not isinstance(source[key], list) else source[key]
+        pair = _pair(source.get(key))
+        if _pair(target.get(key)) is None and pair is not None:
+            target[key] = list(pair)
     if target.get("stats_source") is None and source.get("stats_source"):
         target["stats_source"] = source["stats_source"]
     return target
@@ -286,13 +297,11 @@ def football_data_stats(
     if len(hits) != 1:
         return None
     row = hits[0]
-    try:
-        corners = [int(row["HC"]), int(row["AC"])]
-        yellows = [int(row["HY"]), int(row["AY"])]
-        reds = [int(row.get("HR") or 0), int(row.get("AR") or 0)]
-    except (KeyError, TypeError, ValueError):
-        return None
-    return {"corners": corners, "yellows": yellows, "reds": reds, "stats_source": "football-data"}
+    out = {}
+    for key, codes in {"corners": ("HC", "AC"), "yellows": ("HY", "AY"), "reds": ("HR", "AR")}.items():
+        if (counts := _pair([row.get(k) for k in codes])) is not None:
+            out[key] = list(counts)
+    return {**out, "stats_source": "football-data"} if out else None
 
 
 def enrich_results_stats(

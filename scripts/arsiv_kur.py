@@ -55,7 +55,7 @@ def load_footballcsv(root: Path) -> list[dict]:
         if not repo.is_dir() or repo.name in ("worldcup", "international_results", "cache.footballsquads"):
             continue
         for p in sorted(repo.rglob("*.csv")):
-            m = re.search(r"/(\d{4}(?:-\d{2})?)/([^/]+)\.csv$", str(p))
+            m = re.search(r"/(\d{4}(?:-\d{2})?)/([^/]+)\.csv$", p.as_posix())
             if not m:
                 continue
             sez = m[1] if "-" not in m[1] else f"{m[1][:4]}/{m[1][-2:]}"

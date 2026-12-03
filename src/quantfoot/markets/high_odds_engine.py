@@ -240,6 +240,7 @@ class CloseMatchAnalysis:
     stale_nesine_edge: bool
     reasons: tuple[str, ...] = ()
     warnings: tuple[str, ...] = ()
+    applied_signals: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -253,6 +254,7 @@ def analyze_close_match(
     luck_cap: float = 0.022,
     steam_weight: float = 0.30,
     min_close_odds: float = 1.80,
+    disabled_signals: frozenset[str] = frozenset(),
 ) -> CloseMatchAnalysis | None:
     """Resolve balanced / high-odds 1X2 matches (e.g. 2.20 / 3.30 / 2.55) using 6 independent evidence layers."""
     mkt_tuple = _extract_market_1x2(match)
@@ -271,6 +273,7 @@ def analyze_close_match(
     reasons: list[str] = []
     warnings: list[str] = []
     evidence_hits = 0
+    applied_signals: list[str] = []
 
     # Layer 1: Low-vig Asian Handicap + O/U 2.5 anchor (sharpest market on earth for coin-flip matches)
     ah_raw = match.get("ref_ah") or match.get("ah")
@@ -304,20 +307,22 @@ def analyze_close_match(
         ap = xg_info.get("away") or {}
         min_n = min(int(hp.get("matches") or 0), int(ap.get("matches") or 0))
         if xmh is not None and xma is not None and min_n >= 3:
-            xg_1, xg_x, xg_2 = _dixon_coles_1x2(xmh, xma, lg)
-            w_xg = xg_weight_cap * min(1.0, min_n / 12.0)
-            p1 = (1.0 - w_xg) * p1 + w_xg * xg_1
-            px = (1.0 - w_xg) * px + w_xg * xg_x
-            p2 = (1.0 - w_xg) * p2 + w_xg * xg_2
-            p1, px, p2 = _norm_simplex((p1, px, p2))
-            xg_gap = xmh - xma
-            if abs(xg_gap) >= 0.32:
-                leader = "Ev" if xg_gap > 0 else "Dep"
-                reasons.append(f"2026/27 xG yapısal üstünlüğü ({leader}: {xmh:.2f}–{xma:.2f} xG)")
-                evidence_hits += 1
+            if "xg_structural" not in disabled_signals and xg_weight_cap > 0:
+                xg_1, xg_x, xg_2 = _dixon_coles_1x2(xmh, xma, lg)
+                w_xg = xg_weight_cap * min(1.0, min_n / 12.0)
+                p1 = (1.0 - w_xg) * p1 + w_xg * xg_1
+                px = (1.0 - w_xg) * px + w_xg * xg_x
+                p2 = (1.0 - w_xg) * p2 + w_xg * xg_2
+                p1, px, p2 = _norm_simplex((p1, px, p2))
+                xg_gap = xmh - xma
+                if abs(xg_gap) >= 0.32:
+                    leader = "Ev" if xg_gap > 0 else "Dep"
+                    reasons.append(f"2026/27 xG yapısal üstünlüğü ({leader}: {xmh:.2f}–{xma:.2f} xG)")
+                    evidence_hits += 1
+                applied_signals.append("xg_structural")
 
             # Layer 3: Finishing-luck & defensive-luck regression (bubble fade / unlucky bounce)
-            if min_n >= 5:
+            if min_n >= 5 and "finishing_luck" not in disabled_signals and luck_cap > 0:
                 h_luck = (_flt(hp.get("finishing_luck")) or 0.0) + (_flt(hp.get("defensive_luck")) or 0.0)
                 a_luck = (_flt(ap.get("finishing_luck")) or 0.0) + (_flt(ap.get("defensive_luck")) or 0.0)
                 luck_diff = h_luck - a_luck  # positive => Home overperforming xG vs Away
@@ -326,6 +331,7 @@ def analyze_close_match(
                     p1 += shift
                     p2 -= shift
                     p1, px, p2 = _norm_simplex((p1, px, p2))
+                    applied_signals.append("finishing_luck")
                     unlucky = "Dep" if luck_diff > 0 else "Ev"
                     lucky = "Ev" if luck_diff > 0 else "Dep"
                     reasons.append(f"xG şans gerilemesi: {lucky} şişkin, {unlucky} lehine düzeltme ({luck_diff:+.2f})")
@@ -442,9 +448,10 @@ def analyze_close_match(
         draw_score += 8.0
     draw_score = round(_clip(draw_score, 0.0, 100.0), 1)
 
-    if draw_score >= 68.0:
+    if draw_score >= 68.0 and "draw_regime" not in disabled_signals:
         bump = _clip((draw_score - 65.0) * 0.0005, 0.0, 0.015)
         p1, px, p2 = _norm_simplex((p1 - 0.5 * bump, px + bump, p2 - 0.5 * bump))
+        applied_signals.append("draw_regime")
         reasons.append(f"Gerçek beraberlik rejimi güçlü (skor {draw_score:.0f}/100, toplam xG {mu_tot:.2f})")
 
     # Consensus dispersion risk warning
@@ -549,6 +556,7 @@ def analyze_close_match(
         draw_regime_score=draw_score,
         stale_nesine_edge=stale_edge,
         reasons=tuple(reasons),
+        applied_signals=tuple(applied_signals),
         warnings=tuple(warnings),
     )
 

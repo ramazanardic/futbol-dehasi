@@ -19,7 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import itertools
 import math
-from typing import Iterable, Sequence
+from typing import Callable, Iterable, Sequence
 
 import numpy as np
 
@@ -60,6 +60,7 @@ class PolicyConfig:
     stake_step: float = S.STAKE_STEP_TL
     min_stake: float = S.MIN_STAKE_TL
     max_plausible_leg_ev: float = 0.25  # bunun üstü referans hatası şüphesi
+    min_legs: int = 1
 
 
 @dataclass
@@ -142,6 +143,8 @@ def check_coupon(legs: Sequence[Leg], cfg: PolicyConfig = PolicyConfig(),
         ev_ = evaluate_coupon(legs, {**(joint_probs or {}), **naive})
     else:
         ev_ = evaluate_coupon(legs, joint_probs)
+    if len(legs) < cfg.min_legs:
+        reasons.append(f"{len(legs)} bacak < en az {cfg.min_legs}")
     if len(legs) > cfg.max_legs:
         reasons.append(f"{len(legs)} bacak > en çok {cfg.max_legs} (her ek bacak marjı yeniden ekler)")
     for leg in legs:
@@ -411,7 +414,7 @@ def _candidate_coupons(legs: Sequence[Leg], cfg: PolicyConfig, max_legs: int, to
             best[l.match_id] = l
     pool = sorted(best.values(), key=lambda l: -l.ev)[:top_n]
     out = []
-    for k in range(1, min(max_legs, len(pool)) + 1):
+    for k in range(cfg.min_legs, min(max_legs, len(pool)) + 1):
         for combo in itertools.combinations(pool, k):
             c = check_coupon(combo, cfg)
             if _eligible(c, cfg):
@@ -434,21 +437,31 @@ def plan_metrics(coupons: Sequence[CouponEvaluation], stakes: Sequence[float], b
 
 def search_target_plan(legs: Sequence[Leg], bankroll: float, target_multiple: float, reserve: float = 0.0,
                        cfg: PolicyConfig = PolicyConfig(), max_coupons: int = 5, max_legs: int | None = None,
-                       n_plans: int = 1500, n_sims: int = 6000, seed: int = 5) -> TargetPlan | None:
+                       n_plans: int = 1500, n_sims: int = 6000, seed: int = 5,
+                       coupon_guard: Callable[[CouponEvaluation], bool] | None = None) -> TargetPlan | None:
     """P(gün sonu kasa ≥ hedef) en yüksek planı ara (rastgele + açgözlü arama, ortak rastgele sayılar).
 
-    Kısıtlar: her bacak EV ≥ 0, her kupon politikayı geçer, paylar ``stake_step`` katı, toplam ≤ kasa − rezerv.
+    Kısıtlar: +EV, kupon ve maruziyet kuralları, günlük/kupon başı tavan, rezerv ve pay adımı.
     Not (Markov eşitsizliği): P(kasa ≥ hedef) ≤ E[kasa] / hedef — EV küçükken 10 kat hedefin olasılığı ≈ 1/10'u aşamaz.
     """
-    max_legs = max_legs or cfg.max_legs
+    if not (all(math.isfinite(x) for x in (bankroll, reserve, target_multiple, cfg.stake_step,
+                                          cfg.min_stake, cfg.max_daily_frac, cfg.max_stake_frac))
+            and 0 <= reserve < bankroll and target_multiple > 0 and cfg.stake_step > 0
+            and max_coupons >= 1 and 0 < cfg.max_daily_frac <= 1 and 0 < cfg.max_stake_frac <= 1):
+        return None
+    max_legs = min(max_legs or cfg.max_legs, cfg.max_legs)
     cands = _candidate_coupons(legs, cfg, max_legs)
+    if coupon_guard is not None:
+        cands = [c for c in cands if coupon_guard(c)]
     if not cands:
         return None
     target = bankroll * target_multiple
-    budget = max(0.0, bankroll - reserve)
+    budget = min(bankroll - reserve, bankroll * cfg.max_daily_frac)
+    stake_cap = min(budget, bankroll * cfg.max_stake_frac)
     step = cfg.stake_step
     units = int(budget // step)
-    if units < 1:
+    cap_units = int(stake_cap // step)
+    if units < 1 or cap_units * step < cfg.min_stake:
         return None
     rng = np.random.default_rng(seed)
     need_odds = target / max(budget, step)
@@ -468,8 +481,16 @@ def search_target_plan(legs: Sequence[Leg], bankroll: float, target_multiple: fl
         else:             # rastgele
             cuts = np.sort(rng.integers(0, units + 1, len(pick) - 1))
             split = np.diff(np.concatenate([[0], cuts, [units]])).tolist()
-        stakes = [u * step for u in split]
-        stakes = [s if s >= cfg.min_stake else 0.0 for s in stakes]
+        stakes = [min(u, cap_units) * step for u in split]
+        active = [(idx, s) for idx, s in zip(pick, stakes) if s >= cfg.min_stake and s > 0]
+        pick = [idx for idx, _ in active]
+        stakes = [s for _, s in active]
+        exposure: dict[str, int] = {}
+        for idx in pick:
+            for leg in cands[idx].legs:
+                exposure[leg.match_id] = exposure.get(leg.match_id, 0) + 1
+        if any(n > cfg.max_matches_per_day_exposure for n in exposure.values()):
+            continue
         key = (tuple(pick), tuple(stakes))
         if key in tried or sum(stakes) <= 0:
             continue

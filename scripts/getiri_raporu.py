@@ -79,7 +79,7 @@ class LedgerSummary:
     unknown_stake: float = 0.0
 
 
-def ledger(area: Path) -> LedgerSummary:
+def ledger(area: Path, shared_dir: Path | None = None) -> LedgerSummary:
     out = LedgerSummary()
     status_key = lambda v: (v or "").strip().casefold().replace("i\u0307", "i").replace("ı", "i")
     def amount(v):
@@ -89,7 +89,9 @@ def ledger(area: Path) -> LedgerSummary:
         except (TypeError, ValueError):
             return None
 
-    for f in sorted((area / "defter").glob("placed_bets_*.csv")):
+    sources = {f.name: f for f in sorted(shared_dir.glob("placed_bets_*.csv"))} if shared_dir else {}
+    sources.update({f.name: f for f in sorted((area / "defter").glob("placed_bets_*.csv"))})
+    for f in sources.values():
         coupons = collections.defaultdict(list)
         with f.open(encoding="utf-8-sig") as fh:
             for row in csv.DictReader(fh):
@@ -157,7 +159,7 @@ def main() -> None:
     days = day_dirs(area)
     out = area / "takip" / "getiri.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(to_markdown(days, selection_returns(days), ledger(area)), encoding="utf-8")
+    out.write_text(to_markdown(days, selection_returns(days), ledger(area, ROOT / "reports" / "ledger")), encoding="utf-8")
     print(f"{len(days)} gün -> {out}")
 
 

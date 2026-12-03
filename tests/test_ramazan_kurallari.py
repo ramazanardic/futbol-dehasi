@@ -130,7 +130,8 @@ def test_total_corner_is_allowed_banko_family_under_same_rules(monkeypatch):
 
     monkeypatch.setattr(K, "load_params", lambda path=None: {"etkin": True, "gecerli": ["Korner 8.5 Üst", "Korner 12.5 Alt"]})
     monkeypatch.setenv("QF_KORNER_BANKO", "1")
-    for name in ("Korner 8.5 Üst", "Korner 12.5 Alt"):
+    assert not R.leg_decision(_leg(1, name="Korner 12.5 Alt", odds=1.40, p=0.85)).ok
+    for name in ("Korner 8.5 Üst",):
         assert R.leg_decision(_leg(1, name=name, odds=1.40, p=0.76)).ok, name
         assert not R.leg_decision(_leg(1, name=name, odds=1.40, p=0.69)).ok       # P ≥ 0,70
         assert not R.leg_decision(_leg(1, name=name, odds=1.19, p=0.80)).ok       # oran 1,20–1,80
@@ -296,17 +297,17 @@ def test_same_match_contradiction_is_detected():
 
 def test_corner_line_must_be_at_least_1_5_from_expectation(monkeypatch):
     from quantfoot.markets import korner_banko as K
-    monkeypatch.setattr(K, "load_params", lambda path=None: {"etkin": True, "gecerli": ["Korner 11.5 Alt", "Korner 10.5 Alt"]})
+    monkeypatch.setattr(K, "load_params", lambda path=None: {"etkin": True, "gecerli": ["Korner 8.5 Üst", "Korner 9.5 Üst"]})
     monkeypatch.setenv("QF_KORNER_BANKO", "1")
-    far = _leg(1, "Korner 11.5 Alt", 1.21, 0.76, korner_beklenen=9.54)  # mesafe 1.96
-    near = _leg(2, "Korner 10.5 Alt", 1.21, 0.76, korner_beklenen=9.54)  # mesafe 0.96
+    far = _leg(1, "Korner 8.5 Üst", 1.21, 0.76, korner_beklenen=10.46)  # mesafe 1.96
+    near = _leg(2, "Korner 9.5 Üst", 1.21, 0.76, korner_beklenen=10.46)  # mesafe 0.96
     assert R.leg_decision(far).ok
     assert not R.leg_decision(near).ok
     assert "1,5" in " ".join(R.leg_decision(near).reasons) or "1.5" in " ".join(R.leg_decision(near).reasons)
     # beklenti yokken tek bacak kararı geçebilir; banko havuz süzgeci require=True ile eledilir
-    missing = _leg(3, "Korner 11.5 Alt", 1.21, 0.76)
+    missing = _leg(3, "Korner 8.5 Üst", 1.21, 0.76)
     assert R.leg_decision(missing).ok
-    assert R.corner_distance_reason("Korner 11.5 Alt", None, require=True)
+    assert R.corner_distance_reason("Korner 8.5 Üst", None, require=True)
 
 
 def test_max_two_corner_legs_per_coupon(monkeypatch):

@@ -26,17 +26,15 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
-import difflib
 import json
 import math
 from pathlib import Path
 import re
-import unicodedata
 
 from quantfoot.paths import LazyAiArea, LazyAiName
 from quantfoot.settings import MAX_PLAUSIBLE_EV as SETTINGS_MAX_PLAUSIBLE_EV
 from quantfoot.settings import MAX_PRICE_AGE_H, REFERENCE_LOAD_AGE_H
-from quantfoot.settings import MARGIN_TILT
+from quantfoot.settings import MARGIN_TILT, SHARP_SOURCE_PREFIXES
 from quantfoot.data import fotmob
 from quantfoot.data.absences import fetch_matchday_absences, format_tm_absence_brief
 from quantfoot.data import web_research
@@ -47,7 +45,8 @@ from quantfoot.data.match_dossier import CachedHttp
 from quantfoot.data.match_research import espn_events, fpl_availability, motivation, research, staleness_flags
 from quantfoot.data.nesine import TSI, betting_day, fetch_bulletin, league_names, market_overrounds, parse_bulletin
 from quantfoot.data.oddsmath import (
-    TEAM_ALIASES,
+    _norm_team,
+    _team_sim,
     fetch_oddsmath_references,
     is_women_match,
     is_youth_or_reserve_match,
@@ -74,29 +73,12 @@ ROOT = Path(__file__).resolve().parents[1]
 AI_NAME = LazyAiName()
 DAILY = LazyAiArea()
 LEGACY_DAILY = ROOT / "reports" / "daily"
-_STOP = r"\b(fc|cf|sc|ac|sk|fk|nk|cd|ca|club|de|da|the|utd|united|k|w|women|kadinlar|u\d+|bk|if|ik|afc|scc|sp|ba)\b"
-
-
 def _norm(name: str) -> str:
-    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"\(k\)|\(kol\)", " ", s)
-    raw = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    if raw in TEAM_ALIASES:
-        raw = TEAM_ALIASES[raw]
-    s = re.sub(_STOP, " ", raw)
-    cleaned = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    return TEAM_ALIASES.get(cleaned, cleaned)
+    return _norm_team(name)
 
 
 def _sim(a: str, b: str) -> float:
-    na, nb = _norm(a), _norm(b)
-    if not na or not nb:
-        return 0.0
-    ratio = difflib.SequenceMatcher(None, na, nb).ratio()
-    ta, tb = set(na.split()), set(nb.split())
-    jacc = len(ta & tb) / max(1, len(ta | tb))
-    pref = 1.0 if (na[:5] == nb[:5] and len(na) >= 5) else 0.0
-    return max(ratio, jacc, 0.85 * pref)
+    return _team_sim(a, b)
 
 
 def _fixture_traits(league: str, home: str, away: str) -> tuple[bool, bool, str]:
@@ -110,6 +92,8 @@ def _fixture_rank(event, ref: dict, ev_traits: tuple[bool, bool, str], ref_trait
     if distance > max_hours * 3600 or ev_traits[:2] != ref_traits[:2]:
         return None
     sh, sa = _sim(event.home, ref["home"]), _sim(event.away, ref["away"])
+    if min(sh, sa) <= 0.0 or (ev_traits[1] and distance > 900 and min(sh, sa) < 0.95):
+        return None
     score = (sh + sa) / 2
     if score < threshold and distance <= 900 and max(sh, sa) >= 0.85 and min(sh, sa) >= 0.20:
         # Existing narrow fallback for a renamed team at almost the same kickoff.
@@ -170,14 +154,6 @@ SOURCE_RANK = {
     "ESPN (DraftKings/ESPN BET)": 4,
 }
 EXCHANGES = ("Smarkets (borsa)", "Matchbook (borsa)")
-SHARP_SOURCE_PREFIXES = (
-    "Pinnacle",
-    "Smarkets",
-    "Matchbook",
-    "Betfair",
-    "OddsMath (BetInAsia",
-    "OddsMath (Borsa",
-)
 
 
 def is_sharp_source(source: str | None) -> bool:
@@ -255,6 +231,13 @@ def _validated_members(members: list[dict], now: dt.datetime) -> list[dict] | No
             return None
         validated.append({"source": source, "at": timestamp.isoformat()})
     return validated
+
+
+def _snapshot_betting_ok(match: dict, now: dt.datetime) -> bool:
+    kickoff = quote_time(match.get("kickoff_iso"))
+    return bool(match.get("status") == "fiyatlandı" and not match.get("research_block")
+                and kickoff is not None and now < kickoff
+                and _validated_members(match.get("reference_members"), now))
 
 
 def _oldest_member(members: list[dict]) -> str | None:
@@ -1093,7 +1076,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                     near_kickoff = -10.0 <= mins_to_ko <= 120.0
                     if has_espn and not near_kickoff:
                         continue
-                    hit = fotmob.find_match(fm_list, rec["home"], rec["away"], min_score=0.72)
+                    hit = fotmob.find_match(fm_list, rec["home"], rec["away"], min_score=0.72, kickoff=rec.get("kickoff_iso"))
                     if not hit or not hit.get("id"):
                         continue
                     raw_det = fm.details(hit["id"], ttl_s=900 if near_kickoff else 3600)
@@ -1638,8 +1621,7 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
         stamp = quote_time(m.get("ref_fetched_utc"))
         age = (now - stamp).total_seconds() / 3600 if stamp else None
         m["ref_age_hours"] = round(age, 2) if age is not None else None
-        m["betting_ok"] = (m.get("status") == "fiyatlandı" and
-                           bool(_validated_members(m.get("reference_members"), now)))
+        m["betting_ok"] = _snapshot_betting_ok(m, now)
     (d / "nesine_global.json").write_text(json.dumps({"date": date, "generated_at": dt.datetime.now(TSI).isoformat(timespec="seconds"),
                                                       "ref_age_hours": None if ref_age_h is None else round(ref_age_h, 2),
                                                       "max_price_age_hours": MAX_PRICE_AGE_H,

@@ -130,7 +130,8 @@ def compute_team_xg_profiles(
         if not (home and away) or hxg is None or axg is None:
             continue
         d = _parse_date(row.get("Date") if "Date" in row else row.get("date"))
-        if as_of is not None and d is not None and d > as_of:
+        # Date-only history cannot establish whether a same-day game had finished.
+        if as_of is not None and (d is None or d >= as_of):
             continue
         parsed.append((d, home, away, hxg, axg, hg if hg is not None else hxg, ag if ag is not None else axg))
 
@@ -350,8 +351,9 @@ def assess_motivation_risk(
     away_motivation: str | None,
 ) -> MotivationAssessment:
     """Classify matchday motivation regime from Turkish/English table-context strings."""
-    h_low = str(home_motivation or "").lower()
-    a_low = str(away_motivation or "").lower()
+    tr_i = str.maketrans("İIı", "iii")
+    h_low = str(home_motivation or "").translate(tr_i).casefold()
+    a_low = str(away_motivation or "").translate(tr_i).casefold()
 
     h_high = any(tok in h_low for tok in _HIGH_STAKES_TOKENS)
     a_high = any(tok in a_low for tok in _HIGH_STAKES_TOKENS)

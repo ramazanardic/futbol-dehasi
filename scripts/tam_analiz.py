@@ -43,7 +43,7 @@ def main() -> None:
     ap.add_argument("--ev", required=True)
     ap.add_argument("--dep", required=True)
     ap.add_argument("--gecmis-yok", action="store_true", help="dinlenme/yoğunluk için ek fikstür günü çekme")
-    ap.add_argument("--kota", type=int, default=90, help="API-Football günlük koruma sınırı")
+    ap.add_argument("--kota", type=int, default=None, help="Ortak kota için isteğe bağlı daha düşük sınır")
     args = ap.parse_args()
     _load_env()
     area = ai_area()

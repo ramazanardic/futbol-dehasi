@@ -175,7 +175,7 @@ def test_target_plan_respects_rules_and_markov_bound():
     assert all(l.match_id != "m6" for c in plan.coupons for l in c.legs)
     assert sum(plan.stakes) <= 150 and all(s % 5 == 0 and s > 0 for s in plan.stakes)
     assert 0 < plan.p_reach <= plan.markov_bound + 0.01
-    assert plan.p_reach > 0.03
+    assert max(plan.stakes) <= 50  # 20% of the original 250 TL, not the full unreserved balance
     kelly = plan_metrics([], [], 250, 2500)
     assert kelly.p_reach == 0 and kelly.exp_final == 250
 

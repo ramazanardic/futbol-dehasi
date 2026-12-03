@@ -18,7 +18,15 @@ from quantfoot.evaluation import auto_learn as al  # noqa: E402
 def _load(name: str):
     spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    previous = sys.modules.get(name)
+    sys.modules[name] = mod
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        if previous is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = previous
     return mod
 
 
@@ -118,10 +126,11 @@ def test_watcher_lineup_check_only_near_kickoff_and_kept(tmp_path, monkeypatch):
     day.mkdir()
     monkeypatch.setattr(kc, "AREA", tmp_path)
     monkeypatch.setattr(kc, "DAILY", tmp_path)
-    m = {"code": 1, "kickoff_iso": "2026-11-20T21:00:00+03:00", "status": "fiyatlandı", "research": {"espn_event": "9"},
+    m = {"code": 1, "home": "A", "away": "B", "kickoff_iso": "2026-11-20T21:00:00+03:00",
+         "status": "fiyatlandı", "research": {"espn_event": "9"},
          "selections": [{"key": "k", "fair_prob": 0.7, "odds": 1.4}]}
-    (day / "nesine_global.json").write_text(json.dumps({"matches": [m]}), encoding="utf-8")
-    leg = {"code": 1, "key": "k", "match": "A - B", "market": "MS", "selection": "1", "kickoff": "20.11 21:00", "p": 0.7,
+    (day / "nesine_global.json").write_text(json.dumps({"generated_at": "2026-11-20T20:00:00+03:00", "matches": [m]}), encoding="utf-8")
+    leg = {"code": 1, "key": "k", "match": "A - B", "market": "MS", "selection": "1", "kickoff": "2026-11-20 21:00", "p": 0.7,
            "odds": 1.4, "coupons": ["kupon_5x_1200 #1"]}
     monkeypatch.setattr(kc, "coupon_legs", lambda d: {"L1": leg})
     calls = []

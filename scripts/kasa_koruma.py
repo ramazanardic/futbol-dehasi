@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from nesine_global import is_sharp_source  # noqa: E402
 import nesine_kupon as NK  # noqa: E402
+from quantfoot.data import arastirma_notu as AN
+from quantfoot.data.kadro_kontrol import kadro_karar
 from quantfoot import settings as S  # noqa: E402
 from quantfoot.coupons.coupon_rules import BANNED_FAMILIES, banko_shape_violations, calibrate_p, corner_distance_reason, hard_banned_reason, is_draw_leg, portfolio_violations, team_over_allowed, weak_ref_banko_reason  # noqa: E402
 from quantfoot.coupons.pazar_politikasi import policy_reason  # noqa: E402
@@ -71,6 +73,7 @@ def run(
     candidates_by_key = {}
     open_exposure = NK.KM.open_exposure(ai_area(ROOT))
     calibration = load_market_calibration()
+    notes = AN.load_day(date, root=day_dir.parent / "arastirma")
 
     candidates: list[SystemLeg] = []
     for m in (ng.get("matches") or []) if live else []:
@@ -91,7 +94,7 @@ def run(
             age = NK.price_age_hours(m, now)
             if age is None or not 0 <= age <= max_price_age_h:
                 continue
-        if m.get("research_block"):
+        if m.get("research_block") or m.get("betting_ok") is False:
             continue
         p_over25 = next((float(x["fair_prob"]) for x in m.get("selections") or [] if x.get("name") == "2.5 Üst"), None)
         f1x2 = m.get("fair_1x2")
@@ -101,7 +104,10 @@ def run(
             if age is None or not 0 <= age <= max_price_age_h:
                 continue
             try:
-                o = float(live.get(int(m["code"]), {}).get(s.get("key"), 0.0))
+                quote = NK.confirmed_quote(live, int(m["code"]), s.get("key"), ko, now)
+                if quote is None:
+                    continue
+                o = quote.price
                 raw_p = float(s.get("fair_prob") or 0.0)
             except (KeyError, ValueError, TypeError):
                 continue
@@ -109,6 +115,10 @@ def run(
                 continue
             cname = canonical_name(s.get("name"))
             if not cname or is_draw_leg(cname) or weak_ref_banko_reason(m.get("league"), ref):
+                continue
+            if AN.leg_verdict(notes.get(str(m.get("code"))), cname)["durum"] == "veto":
+                continue
+            if kadro_karar(m.get("research"), cname)["karar"] == "veto":
                 continue
             if (classify_family(cname) in BANNED_FAMILIES and not team_over_allowed(cname)) or hard_banned_reason(cname):
                 continue
@@ -162,6 +172,8 @@ def run(
     if not live:
         reason = "Canlı Nesine fiyatları doğrulanamadı." if only_upcoming else "Arşiv incelemesi: canlı öneri ve kasa payı yok."
         plan = replace(plan, notes=(*plan.notes, reason))
+    evidence = {}
+    decision = None
     if plan.tickets:
         confirmation, _ = NK.read_bulletin_odds()
         verified_at = dt.datetime.now(TSI)
@@ -173,14 +185,17 @@ def run(
             failed |= bool(guard.register_coupon(str(ticket.ticket_no), ticket.legs))
             for leg in ticket.legs:
                 m, s, ko = candidates_by_key[leg]
-                current = confirmation.get(int(leg.match_id), {}).get(s.get("key"))
+                quote = NK.confirmed_quote(confirmation, int(leg.match_id), s.get("key"), ko, verified_at)
                 age = NK.price_age_hours(m, verified_at, s)
-                failed |= (current is None or not math.isfinite(current) or abs(current - leg.odds) > 1e-9
-                           or ko <= verified_at + dt.timedelta(minutes=5)
-                           or age is None or not 0 <= age <= max_price_age_h)
+                if quote is None or quote.price != leg.odds or age is None or not 0 <= age <= max_price_age_h:
+                    failed = True
+                else:
+                    evidence[leg] = {"key": s["key"], **NK.quote_fields(quote)}
         if failed or not guard.audit().ok:
             plan = replace(plan, tickets=(), total_staked_tl=0.0, daily_risk_pct=0.0,
                            notes=(*plan.notes, "Son canlı fiyat veya portföy doğrulanamadı; öneri ve kasa payı yok."))
+        else:
+            decision = verified_at.astimezone(dt.timezone.utc).isoformat()
 
     lines = [
         f"# {date} — Kasa Koruma Planı ({now:%H:%M} TSİ)",
@@ -216,7 +231,13 @@ def run(
     md_path = day_dir / "kasa_koruma_plani.md"
     json_path = day_dir / "kasa_koruma_plani.json"
     md_path.write_text("\n".join(lines), encoding="utf-8")
-    json_path.write_text(json.dumps(asdict(plan), ensure_ascii=False, indent=2), encoding="utf-8")
+    payload = asdict(plan)
+    if decision:
+        payload["decision_utc"] = decision
+        for ticket, record in zip(plan.tickets, payload["tickets"]):
+            for leg, row in zip(ticket.legs, record["legs"]):
+                row.update(evidence[leg])
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     return plan, md_path, json_path
 
 

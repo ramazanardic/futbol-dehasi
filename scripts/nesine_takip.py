@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI, _match  # noqa: E402
 
 from quantfoot.data.match_research import espn_events  # noqa: E402
-from quantfoot.data.nesine import fetch_results as fetch_nesine_results  # noqa: E402
+from quantfoot.data.nesine import confirmed_result_scores, fetch_results as fetch_nesine_results  # noqa: E402
+from quantfoot.evaluation.coupon_history import LEGACY_LAST_DAY, recorded_outcomes, settled_coupon_history, valid_number  # noqa: E402
 from quantfoot.evaluation.settlement import (  # noqa: E402
     enrich_results_stats, fetch_espn_result, merge_stats, settle_selection)
 
@@ -38,7 +39,7 @@ OUT = DAILY / "takip" / "ozet.md"  # the AI's own folder
 def day_dir(day: str) -> Path:
     """The AI's own folder for the day; days up to 19 Nov 2026 were written to the old shared reports/daily."""
     own = DAILY / day
-    return own if own.exists() or not (LEGACY_DAILY / day).exists() else LEGACY_DAILY / day
+    return own if own.exists() or day > LEGACY_LAST_DAY or not (LEGACY_DAILY / day).exists() else LEGACY_DAILY / day
 
 def _event_ids(day: str, store: dict) -> dict[str, str]:
     """ESPN event id per recorded match: from the research, else by name/kick-off matching."""
@@ -67,17 +68,27 @@ def settle_day(day: str) -> dict:
     # Nesine's own results first (keyed by the same event code: covers every Nesine match), ESPN for the rest.
     d0 = dt.date.fromisoformat(day)
     nesine = fetch_nesine_results([d0.isoformat(), (d0 + dt.timedelta(days=1)).isoformat()])
-    fetched = {c: nesine[int(c)] for c in store if not (results.get(c) or {}).get("completed") and int(c) in nesine}
-    left = {c: r for c, r in store.items() if not (results.get(c) or {}).get("completed")
-            and not (fetched.get(c) or {}).get("completed")}
-    for code, eid in _event_ids(day, left).items():
-        fetched[code] = fetch_espn_result(eid)
+    official = {c: nesine[int(c)] for c in store if str(c).isdigit() and int(c) in nesine}
+    fetched = {c: r for c, r in official.items() if not (results.get(c) or {}).get("completed")
+               or r.get("result_conflict") or r.get("status") == "Ksl."}
+    left = {c: r for c, r in store.items() if c not in official and not (results.get(c) or {}).get("completed")
+            and not (results.get(c) or {}).get("result_conflict")}
+    if left:
+        for code, eid in _event_ids(day, left).items():
+            fetched[code] = fetch_espn_result(eid)
     for code, r in fetched.items():
-        if not r.get("completed"):
-            results[code] = {"completed": False, "status": r.get("status")}
+        source_result = r if code in official else {**r, "status": None}
+        scores = confirmed_result_scores(source_result)
+        if scores is None:
+            conflict = bool(r.get("result_conflict") or (results.get(code) or {}).get("result_conflict"))
+            results[code] = {"completed": False, "status": "çelişkili" if conflict else r.get("status")}
+            if conflict:
+                results[code]["result_conflict"] = True
             continue
-        ht, ft = tuple(r["ht"]), tuple(r["ft90"])
-        rec = {"completed": True, "ht": list(ht), "ft90": list(ft)}
+        ht, ft = scores
+        rec = {"completed": True, "ht": list(ht), "ft90": list(ft), "status": r.get("status")}
+        if r.get("stats_regulation") is True:
+            rec["stats_regulation"] = True
         merge_stats(rec, r)
         won = {}
         for name in store[code]["s"]:
@@ -153,26 +164,24 @@ def _rows(days: list[str]) -> tuple[list[tuple], list[dict]]:
         store = json.loads((d / PREDICTIONS_FILE).read_text(encoding="utf-8"))
         results = json.loads((d / RESULTS_FILE).read_text(encoding="utf-8"))
         for code, res in results.items():
-            if not res.get("completed") or code not in store:
+            if code not in store:
                 continue
-            sels = store[code]["s"]
-            eligible = [(v[0], n) for n, v in sels.items() if v[1] >= 1.20 and n in res["won"]]
+            sels = store[code].get("s") or {}
+            usable = []
+            for name, won in recorded_outcomes(res).items():
+                v = sels.get(name)
+                if not isinstance(v, (list, tuple)) or len(v) < 3:
+                    continue
+                p, odds = valid_number(v[0]), valid_number(v[1])
+                if p is not None and odds is not None and 0 <= p <= 1 and odds > 1:
+                    usable.append((name, p, odds, bool(v[2]), won))
+            eligible = [(p, n) for n, p, o, _, _ in usable if o >= 1.20]
             safest = max(eligible)[1] if eligible else None
-            for name, won in res["won"].items():
-                p, odds, direct = sels[name]
-                rows.append((p, bool(won), _family(name), bool(direct), name == safest, odds))
-        # older days: shared reports; from 20 Nov coupons live only in tahminler/<QUANTFOOT_AI>/<day>
-        for f in sorted({*d.glob("kupon_*.json"), *(DAILY / day).glob("kupon_*x_*.json")}):
-            data = json.loads(f.read_text(encoding="utf-8"))
-            for c in data.get("coupons", []):
-                status = []
-                for leg in c["legs"]:
-                    name = leg.get("name") or (leg.get("key") or "||").split("|")[1]
-                    res = results.get(str(leg["code"])) or {}
-                    status.append(res.get("won", {}).get(name) if res.get("completed") else None)
-                if status and all(s is not None for s in status):
-                    coupons.append({"file": f"{day}/{f.name}", "odds": c["nesine_odds"], "p": c["probability"],
-                                    "won": all(status), "legs_won": sum(status), "legs": len(status)})
+            rows.extend((p, won, _family(name), direct, name == safest, odds)
+                        for name, p, odds, direct, won in usable)
+        for c in settled_coupon_history(d, DAILY / day, results):
+            coupons.append({"file": f"{day}/{c['file']}", "odds": c["odds"], "p": c["prob"],
+                            "won": c["won"], "legs_won": c["legs_won"], "legs": c["legs_total"]})
     return rows, coupons
 
 
