@@ -1,4 +1,4 @@
-"""Read-only replay of Nesine lag signals; no network, alerts, or coupon changes."""
+"""Offline replay or explicit local capture of Nesine lag evidence; no network or alerts."""
 
 from __future__ import annotations
 
@@ -105,9 +105,13 @@ def measure(snapshots: Iterable[dict]) -> dict:
                 elapsed = seen - signal.seen
                 same_gap = (quote.odds == signal.odds and quote.p - baseline.p >= MIN_MOVE - 1e-10
                             and quote.odds * quote.p > 1)
-                if event["status"] == "unobserved" and MIN_RECHECK <= elapsed <= MAX_RECHECK:
+                # An unchanged cached sharp tick cannot positively confirm persistence.
+                # A newly observed different Nesine price can disconfirm without a new sharp tick.
+                independent = quote.at > signal.seen or quote.odds != signal.odds
+                if event["status"] == "unobserved" and independent and MIN_RECHECK <= elapsed <= MAX_RECHECK:
                     event.update(status="persistent" if same_gap else "not_persistent",
-                                 check_at=seen.isoformat(), check_odds=quote.odds, check_p=quote.p,
+                                 check_at=seen.isoformat(), check_sharp_at=quote.at.isoformat(),
+                                 check_odds=quote.odds, check_p=quote.p,
                                  wait_seconds=int(elapsed.total_seconds()))
                 if same_gap:
                     prev = quote
@@ -121,7 +125,7 @@ def measure(snapshots: Iterable[dict]) -> dict:
                          "source": quote.source, "baseline_at": prev.seen.isoformat(), "baseline_p": prev.p,
                          "seen_at": seen.isoformat(), "sharp_at": quote.at.isoformat(),
                          "p": quote.p, "odds": quote.odds, "implied_edge": round(quote.odds * quote.p - 1, 6),
-                         "status": "unobserved", "check_at": None, "check_odds": None,
+                         "status": "unobserved", "check_at": None, "check_sharp_at": None, "check_odds": None,
                          "check_p": None, "wait_seconds": None}
                 events.append(event)
             prev = quote
@@ -131,10 +135,54 @@ def measure(snapshots: Iterable[dict]) -> dict:
                          for status in ("persistent", "not_persistent", "unobserved")}}}
 
 
+def _unique_object(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _capture(source: Path, destination: Path) -> dict:
+    """Save only eligible observations from one supplied snapshot; never refresh its clocks."""
+    snap = json.loads(source.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+    output = {"ts": snap.get("ts"), "m": {}} if isinstance(snap, dict) else {"m": {}}
+    when = _time(output.get("ts"))
+    count = 0
+    for (code, _kickoff, key), slots in _quotes([snap]).items():
+        if slots.get(when) is None:
+            continue
+        original = snap["m"][code]
+        match = output["m"].setdefault(code, {"kickoff_iso": original["kickoff_iso"], "s": {}})
+        match["s"][key] = original["s"][key]
+        count += 1
+    if not count:
+        raise ValueError("no eligible pre-kickoff observations")
+    payload = json.dumps(output, ensure_ascii=True, allow_nan=False) + "\n"
+    # Each invocation writes a new one-snapshot packet. Never append to arbitrary history files.
+    with destination.open("x", encoding="utf-8") as file:
+        file.write(payload)
+    return {"mode": "offline_capture", "observations": count, "snapshot_at": output["ts"]}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("history", type=Path, nargs="+", help="One or more existing nesine_history.jsonl files")
+    parser.add_argument("history", type=Path, nargs="*", help="Existing JSONL snapshot files for read-only replay")
+    parser.add_argument("--capture-from", type=Path, help="One authorized local JSON snapshot")
+    parser.add_argument("--capture-to", type=Path, help="New local JSONL packet; never overwritten")
     args = parser.parse_args(argv)
+    if args.capture_from is not None or args.capture_to is not None:
+        if args.history or args.capture_from is None or args.capture_to is None:
+            parser.error("capture requires both --capture-from and --capture-to, without replay files")
+        try:
+            report = _capture(args.capture_from, args.capture_to)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        print(json.dumps(report, ensure_ascii=True, allow_nan=False))
+        return 0
+    if not args.history:
+        parser.error("supply at least one replay file, or use explicit capture options")
     malformed = 0
 
     def snapshots():
@@ -145,7 +193,7 @@ def main(argv=None) -> int:
                     if not line.strip():
                         continue
                     try:
-                        snap = json.loads(line)
+                        snap = json.loads(line, object_pairs_hook=_unique_object)
                     except ValueError:
                         malformed += 1
                         continue

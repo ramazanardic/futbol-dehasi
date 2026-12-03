@@ -178,18 +178,37 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                     elif kickoff <= now:
                         issues.append(f"{leg.get('mac')} — maç başladı")
                     evidence_fields = ("kickoff_iso", "decision_utc", "odds_observed_at", "odds_source")
-                    if saved.get("decision_utc") or leg.get("decision_utc") or saved.get("odds_source"):
+                    if require_ref_age or saved.get("decision_utc") or leg.get("decision_utc") or saved.get("odds_source"):
                         feed_kickoff = aware_timestamp(saved.get("kickoff_iso"))
                         decision = aware_timestamp(saved.get("decision_utc"))
                         observed = aware_timestamp(saved.get("odds_observed_at"))
                         if not (feed_kickoff is not None and decision is not None and observed is not None
                                 and observed <= decision <= now and decision < feed_kickoff
+                                and kickoff == feed_kickoff
                                 and saved.get("odds_source") == "nesine_bulletin"
                                 and checked_odds == _f(saved.get("odds"))
                                 and all(leg.get(k) == saved.get(k) for k in evidence_fields)):
                             issues.append(f"{leg.get('mac')} — maç öncesi oran kaydı JSON ve CSV arasında doğrulanamadı")
+                    if require_ref_age:
+                        saved_input, saved_output = _f(saved.get("p_before_rules")), _f(saved.get("p"))
+                        csv_input = _f(leg.get("kural_oncesi_olasilik"))
+                        csv_output = _f(leg.get("olasilik"))
+                        if not (saved_input is not None and 0 <= saved_input <= 1
+                                and saved_output is not None and 0 <= saved_output <= 1
+                                and csv_input == saved_input and csv_output == float(f"{saved_output:.4f}")):
+                            issues.append(f"{leg.get('mac')} — olasılık kaydı JSON ve CSV arasında doğrulanamadı")
                     if not live_odds:
                         issues.append(f"{leg.get('mac')} — canlı Nesine oranı doğrulanamadı")
+                    elif require_ref_age:
+                        from nesine_kupon import confirmed_quote
+                        try:
+                            live_quote = confirmed_quote(live_odds, int(leg["nesine_kodu"]), saved["key"], kickoff, now)
+                        except (TypeError, ValueError):
+                            live_quote = None
+                        if live_quote is None:
+                            issues.append(f"{leg.get('mac')} — aynı maç ve başlama saati için canlı Nesine oranı doğrulanamadı")
+                        elif checked_odds is None or abs(live_quote.price - checked_odds) > 1e-9:
+                            issues.append(f"{leg.get('mac')} — Nesine oranı değişti ({live_quote.price:.2f})")
                     else:
                         try:
                             raw_price = live_odds.get(int(saved["code"]), {}).get(saved["key"])

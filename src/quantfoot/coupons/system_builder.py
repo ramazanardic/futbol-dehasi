@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from decimal import Decimal, ROUND_DOWN
 import itertools
 import math
 
@@ -356,8 +357,22 @@ def build_capital_shield_plan(
       * Drawdown (sermaye düşüşü) %25+ olduğunda devre kesici otomatik PAS geçer; ara düşüşlerde ve
         keskin büro dağılımı (consensus_dispersion) yüksek bacaklarda tutar otomatik kısılır.
     """
-    if bankroll_tl <= 0 or legs_per_ticket < 1 or max_tickets < 1:
-        return CapitalShieldPlan(bankroll_tl, 0.0, 0.0, (), 0, ("Geçersiz bütçe veya kupon parametresi.",))
+    if not (all(math.isfinite(x) for x in (bankroll_tl, min_ev, min_p, max_stake_frac, max_daily_frac,
+                                          step_tl, drawdown_pct, max_drawdown_stop))
+            and bankroll_tl > 0 and 0 <= min_p <= 1 and 0 < max_stake_frac <= 1
+            and 0 < max_daily_frac <= 1 and step_tl > 0 and 0 <= drawdown_pct <= 1
+            and 0 < max_drawdown_stop <= 1
+            and isinstance(legs_per_ticket, int) and legs_per_ticket >= 1
+            and isinstance(max_tickets, int) and max_tickets >= 1):
+        amount = bankroll_tl if math.isfinite(bankroll_tl) else 0.0
+        return CapitalShieldPlan(amount, 0.0, 0.0, (), 0, ("Geçersiz bütçe veya kupon parametresi.",))
+
+    def floor_stake(amount):
+        cents = Decimal(str(amount)) * 100
+        step = Decimal(str(step_tl)) * 100
+        if cents >= step:
+            cents = (cents / step).to_integral_value(rounding=ROUND_DOWN) * step
+        return float(cents.to_integral_value(rounding=ROUND_DOWN) / 100)
 
     dd = max(0.0, float(drawdown_pct))
     if dd >= max_drawdown_stop:
@@ -370,9 +385,12 @@ def build_capital_shield_plan(
     best_by_match: dict[str, SystemLeg] = {}
     skipped_low_ev = 0
     for lg in candidates:
-        ev = lg.p * lg.odds - 1.0
-        if lg.p < min_p or lg.odds < 1.20 or int(lg.mbs or 1) > legs_per_ticket:
+        if not (math.isfinite(lg.p) and min_p <= lg.p <= 1
+                and math.isfinite(lg.odds) and lg.odds >= 1.20
+                and math.isfinite(lg.consensus_dispersion) and lg.consensus_dispersion >= 0
+                and isinstance(lg.mbs, int) and 1 <= lg.mbs <= legs_per_ticket):
             continue
+        ev = lg.p * lg.odds - 1.0
         if ev < min_ev - 1e-9:
             skipped_low_ev += 1
             continue
@@ -386,7 +404,7 @@ def build_capital_shield_plan(
     dd_scale = max(0.25, 1.0 - dd / max(max_drawdown_stop + 0.05, 0.30)) if dd > 0.0 else 1.0
     max_daily_tl = bankroll_tl * max_daily_frac * dd_scale
     raw_per_ticket = min(bankroll_tl * max_stake_frac * dd_scale, max_daily_tl / max_tickets)
-    base_stake_tl = max(step_tl, math.floor(raw_per_ticket / step_tl) * step_tl) if raw_per_ticket >= step_tl else round(raw_per_ticket, 2)
+    base_stake_tl = floor_stake(raw_per_ticket)
 
     tickets: list[CapitalShieldTicket] = []
     total_staked = 0.0
@@ -405,11 +423,15 @@ def build_capital_shield_plan(
         if max_disp > 0.035:
             ticket_raw = base_stake_tl * 0.70
             throttled_dispersion += 1
-        stake_tl = max(step_tl, math.floor(ticket_raw / step_tl) * step_tl) if ticket_raw >= step_tl else round(ticket_raw, 2)
+        stake_tl = floor_stake(ticket_raw)
+        if stake_tl <= 0:
+            continue
         if total_staked + stake_tl > max_daily_tl + 1e-9:
             break
         tot_odds = round(math.prod(x.odds for x in batch), 2)
         p_win = round(math.prod(x.p for x in batch), 4)
+        if not math.isfinite(tot_odds * stake_tl):
+            continue
         ev = round(p_win * tot_odds - 1.0, 4)
         tickets.append(CapitalShieldTicket(
             ticket_no=tno,
