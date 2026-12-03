@@ -65,18 +65,16 @@ def hawkes_goal_boost(
 
 
 def next_goal_probabilities(lh_rem: float, la_rem: float, rho: float = DEFAULT_INPLAY_RHO) -> dict[str, float]:
-    """Exact competing-hazard next-goal probabilities consistent with the Dixon-Coles remaining grid."""
+    """Allocate first-goal mass by goal counts, assuming exchangeable goal order in the remaining period."""
     G = _grid(lh_rem, la_rem, rho=rho)
-    p_none = float(G[0, 0])
-    p_any = max(0.0, 1.0 - p_none)
-    tot_lam = max(float(lh_rem), 0.0) + max(float(la_rem), 0.0)
-    if tot_lam <= 1e-12:
-        return {"Sıradaki Gol Ev": 0.0, "Sıradaki Gol Dep": 0.0, "Sıradaki Gol Yok": 1.0}
-    share_h = max(float(lh_rem), 0.0) / tot_lam
+    h = np.arange(G.shape[0])[:, None]
+    a = np.arange(G.shape[1])[None, :]
+    total = h + a
+    denominator = np.maximum(total, 1)
     return {
-        "Sıradaki Gol Ev": p_any * share_h,
-        "Sıradaki Gol Dep": p_any * (1.0 - share_h),
-        "Sıradaki Gol Yok": p_none,
+        "Sıradaki Gol Ev": float((G * h / denominator).sum()),
+        "Sıradaki Gol Dep": float((G * a / denominator).sum()),
+        "Sıradaki Gol Yok": float(G[0, 0]),
     }
 
 
@@ -91,8 +89,8 @@ def remaining_share(minute: float, stoppage: float = 4.0, k: float = INTENSITY_S
 
 
 def _grid(lh: float, la: float, rho: float = DEFAULT_INPLAY_RHO) -> np.ndarray:
-    lh_safe = max(float(lh), 1e-9)
-    la_safe = max(float(la), 1e-9)
+    lh_safe = max(float(lh), 0.0)
+    la_safe = max(float(la), 0.0)
     g = np.arange(MAX_GOALS + 1)
     G = np.outer(poisson.pmf(g, lh_safe), poisson.pmf(g, la_safe))
     # Dixon-Coles low-score correlation scaled smoothly by remaining goal mass
@@ -106,10 +104,8 @@ def _grid(lh: float, la: float, rho: float = DEFAULT_INPLAY_RHO) -> np.ndarray:
         G[1, 0] *= tau10
         G[0, 1] *= tau01
         G[1, 1] *= tau11
-        tot = float(G.sum())
-        if tot > 0.0:
-            G /= tot
-    return G
+    tot = float(G.sum())
+    return G / tot if tot > 0.0 else G
 
 
 def final_probabilities(lh_rem: float, la_rem: float, hg: int = 0, ag: int = 0,
@@ -139,17 +135,36 @@ def final_probabilities(lh_rem: float, la_rem: float, hg: int = 0, ag: int = 0,
     return out
 
 
+def live_market_name(name: str) -> str:
+    """Use the scanner's legacy MS X label at the numerical-model boundary."""
+    key = " ".join(name.split()).replace(",", ".")
+    return {
+        "MS 0": "MS X", "MS 0 (beraberlik)": "MS X", "0": "MS X",
+        "X": "MS X", "1": "MS 1", "2": "MS 2",
+    }.get(key, key)
+
+
 def fit_lambdas(targets: dict[str, float], hg: int = 0, ag: int = 0, x0: tuple[float, float] = (1.4, 1.1)) -> tuple[float, float]:
     """Hedef olasılıklara (ör. {"MS 1":..,"MS X":..,"2.5 Üst":..}) en yakın (λ_ev, λ_dep)."""
-    keys = [k for k in targets if targets[k] is not None]
-    if not keys:
-        raise ValueError("hedef olasılık yok")
+    supported = final_probabilities(0.0, 0.0, hg, ag)
+    canonical: dict[str, float] = {}
+    for key, prob in targets.items():
+        label = live_market_name(key)
+        if label not in supported or prob is None:
+            continue
+        if isinstance(prob, (bool, np.bool_)) or not math.isfinite(prob) or not 0.0 <= prob <= 1.0:
+            raise ValueError(f"geçersiz hedef olasılık: {key}")
+        if label in canonical and not math.isclose(canonical[label], prob, rel_tol=0.0, abs_tol=1e-12):
+            raise ValueError(f"çelişen hedef olasılıklar: {label}")
+        canonical[label] = prob
+    if not canonical:
+        raise ValueError("desteklenen hedef olasılık yok")
 
     def loss(x: np.ndarray) -> float:
         xc = np.clip(x, -6.0, 2.5)
         lh, la = np.exp(xc)
         p = final_probabilities(lh, la, hg, ag)
-        return sum((p.get(k, 0.0) - targets[k]) ** 2 for k in keys)
+        return sum((p[k] - value) ** 2 for k, value in canonical.items())
 
     res = minimize(loss, np.log(np.maximum(x0, 0.05)), method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-9, "maxiter": 400})
     lh, la = np.exp(np.clip(res.x, -6.0, 2.5))
@@ -217,9 +232,15 @@ def remaining_lambdas(lh: float, la: float, s: LiveState) -> tuple[float, float,
 
 
 def devig_power(odds: list[float]) -> list[float] | None:
-    if not odds or any(o is None or o <= 1.0 for o in odds):
+    if any(isinstance(o, (bool, np.bool_)) for o in odds):
         return None
-    inv = np.array([1.0 / o for o in odds])
+    try:
+        prices = np.asarray(odds, dtype=float)
+    except (TypeError, ValueError):
+        return None
+    if prices.ndim != 1 or not prices.size or not (np.isfinite(prices) & (prices > 1.0)).all():
+        return None
+    inv = 1.0 / prices
     if inv.sum() <= 1.0:
         return list(inv / inv.sum())
     lo, hi = 1.0, 10.0

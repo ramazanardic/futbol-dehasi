@@ -10,8 +10,8 @@ maç oynanmadan önce hesaplanır (geleceği görmez). Yalnız son 2 sezon (2024
 Ileri-yürüyen eşik seçimi (sızıntısız):
   * Seçim dönemi = 2024/25 sezonu (2024-07-01 .. 2025-06-30), doğrulama dönemi = 2025-07-01 .. son maç.
   * Her seçim için aday eşikler (banko 0,70/0,75/0,80/0,85; hedef 0,60/0,65/0,70/0,75/0,80/0,85) içinde,
-    P ≥ eşik diliminde HER İKİ dönemde de n ≥ MIN_N ve gerçekleşme ≥ ort. P − AZAMI_EKSIK olan EN DÜŞÜK eşik seçilir.
-    Hiçbiri geçmezse o mod için pazar kapalı.
+    seçim döneminde n ≥ MIN_N ve gerçekleşme ≥ ort. P − AZAMI_EKSIK olan EN DÜŞÜK eşik seçilir.
+    Yalnız bu dondurulmuş eşik doğrulanır; doğrulama verisinde yeni eşik aranmaz. Örnek yoksa mevcut kural korunur.
   * Ayrıca seçim döneminde kurulan izotonik kalibratörün doğrulama döneminde log-loss kazancı (%95 bootstrap GA)
     raporlanır; GA üst ucu < 0 değilse "yeniden kalibrasyon gerekmez" denir (P'ye dokunulmaz).
   * Lig kırılımı: o eşik diliminde n ≥ LIG_MIN_N ve (gerçekleşme − ort. P) ≤ −LIG_EKSIK olan ligler o pazar için kapatılır.
@@ -49,10 +49,6 @@ BANDS = (0.60, 0.65, 0.70, 0.75, 0.80)
 # Ramazan (29 Kas, t277u): sistemden TAMAMEN kaldırıldı — ölçülür ama politika "kaldirildi".
 KALDIRILAN = ("çifte şans", "0.5 Alt", "1.5 Alt")
 
-# Banko'da KURALLAR §6 ile zaten yasak aileler (ölçülür, bilgi amaçlı; politika banko'yu açamaz).
-BANKO_YASAK_ON = ("KG", "Ev ", "Dep ", "MS 0", "İY 0", "Skor", "İY/MS")
-
-
 def _derived(sel: list[str], P: np.ndarray, Y: np.ndarray, goals: np.ndarray) -> tuple[list[str], np.ndarray, np.ndarray]:
     ix = {s: i for i, s in enumerate(sel)}
     names, ps, ys = [], [], []
@@ -60,7 +56,7 @@ def _derived(sel: list[str], P: np.ndarray, Y: np.ndarray, goals: np.ndarray) ->
     def add(n, p, y):
         names.append(n)
         ps.append(p.astype(np.float32))
-        ys.append(y.astype(np.int8))
+        ys.append(np.where((y == 0) | (y == 1), y, -1).astype(np.int8))
 
     for s in sel:
         add(s, P[:, ix[s]], Y[:, ix[s]])
@@ -77,10 +73,16 @@ def _derived(sel: list[str], P: np.ndarray, Y: np.ndarray, goals: np.ndarray) ->
     for a, b in comp.items():
         if b in ix:
             add(a, 1 - P[:, ix[b]], 1 - Y[:, ix[b]])
-    tot = goals[:, 2] + goals[:, 3]
+    ft = goals[:, 2:4]
+    score_ok = (np.isfinite(ft) & (ft >= 0) & (ft == np.floor(ft))).all(axis=1)
+    tot = ft.sum(axis=1)
     # toplam gol aralıkları (Nesine'de 0-1/2-3/4-5/6+ var; 1-3 ve 2-4 bilgi amaçlı)
-    add("1-3 Gol", P[:, ix["0.5 Üst"]] - P[:, ix["3.5 Üst"]], (tot >= 1) & (tot <= 3))
-    add("2-4 Gol", P[:, ix["1.5 Üst"]] - P[:, ix["4.5 Üst"]], (tot >= 2) & (tot <= 4))
+    for low, high in ((1, 3), (2, 4)):
+        a, b = f"{low - 0.5} Üst", f"{high + 0.5} Üst"
+        if a in ix and b in ix:
+            pa, pb = P[:, ix[a]], P[:, ix[b]]
+            valid = score_ok & np.isfinite(pa) & np.isfinite(pb) & (pa <= 1) & (pb >= 0) & (pa >= pb)
+            add(f"{low}-{high} Gol", pa - pb, np.where(valid, (tot >= low) & (tot <= high), -1))
     return names, np.stack(ps, 1), np.stack(ys, 1)
 
 
@@ -96,8 +98,12 @@ def banko_banned(name: str) -> str | None:
     return hard_banned_reason(name)
 
 
+def valid_rows(p: np.ndarray, y: np.ndarray) -> np.ndarray:
+    return np.isfinite(p) & (p >= 0) & (p <= 1) & ((y == 0) | (y == 1))
+
+
 def band_stats(p: np.ndarray, y: np.ndarray, t: float) -> dict:
-    m = p >= t - 1e-9
+    m = valid_rows(p, y) & (p >= t - 1e-9)
     n = int(m.sum())
     if n == 0:
         return {"n": 0}
@@ -126,20 +132,24 @@ def recal_gain(p_tr, y_tr, p_te, y_te, rng) -> dict:
 
 
 def pick_threshold(p1, y1, p2, y2, cands) -> tuple[float | None, list[str], str]:
-    """(eşik, gerekçeler, durum). durum: "gecti" | "kotu" (yeterli örnekle başarısız, üstünde örnek yok →
-    bir üst eşik, "az örnek" işaretli; en üstte de yoksa kapalı) | "az_ornek" (hiç yeterli örnek yok → mevcut kural)."""
+    """Choose on the first period alone, then verify the frozen threshold once."""
     why, failed = [], False
-    for i, t in enumerate(cands):
-        a, b = band_stats(p1, y1, t), band_stats(p2, y2, t)
-        if a["n"] < MIN_N or b["n"] < MIN_N:
-            why.append(f"P≥{t:.2f}: n {a['n']}/{b['n']} < {MIN_N}")
-            if failed:  # kötü dilimin üstü ölçülemiyor: muhafazakâr olarak bir üst eşik
-                return t, why, "kotu_ust_az_ornek"
+    for t in sorted(set(cands)):
+        a = band_stats(p1, y1, t)
+        if a["n"] < MIN_N:
+            why.append(f"P≥{t:.2f}: seçim n {a['n']} < {MIN_N}")
             continue
-        if a["fark"] < -AZAMI_EKSIK or b["fark"] < -AZAMI_EKSIK:
-            why.append(f"P≥{t:.2f}: fark {a['fark']:+.3f}/{b['fark']:+.3f}")
+        if a["fark"] < -AZAMI_EKSIK:
+            why.append(f"P≥{t:.2f}: seçim farkı {a['fark']:+.3f}")
             failed = True
             continue
+        b = band_stats(p2, y2, t)
+        if b["n"] < MIN_N:
+            why.append(f"P≥{t:.2f}: doğrulama n {b['n']} < {MIN_N}")
+            return None, why, "az_ornek"
+        if b["fark"] < -AZAMI_EKSIK:
+            why.append(f"P≥{t:.2f}: doğrulama farkı {b['fark']:+.3f}")
+            return None, why, "kotu"
         return t, why, "gecti"
     return None, why, ("kotu" if failed else "az_ornek")
 
@@ -190,6 +200,16 @@ def corner_policy() -> dict:
     return res
 
 
+def read_existing_policy() -> dict:
+    if not OUT_JSON.exists():
+        return {}
+    policy = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    entries = policy.get("secimler")
+    if not isinstance(entries, dict):
+        raise ValueError("Mevcut pazar politikası okunamadı; üzerine yazılmadı.")
+    return entries
+
+
 def main() -> None:
     from quantfoot.markets.market_calibration import NESINE_TO_DIVISION  # noqa: F401  (lig eşlemesi üretimde)
     z = np.load(CACHE, allow_pickle=False)
@@ -197,37 +217,50 @@ def main() -> None:
     keep = date >= START
     sel = [str(s) for s in z["sel"]]
     P, Y, goals, div, date = z["P"][keep], z["Y"][keep], z["goals"][keep], z["div"][keep], date[keep]
-    names, PP, YY = _derived(sel, P, Y, goals)
     s1 = date < SPLIT
     s2 = ~s1
+    if s1.sum() < MIN_N or s2.sum() < MIN_N:
+        raise ValueError(f"Politika yazılmadı: iki dönem de en az {MIN_N} maç gerektirir "
+                         f"(seçim={s1.sum()}, doğrulama={s2.sum()}).")
+    names, PP, YY = _derived(sel, P, Y, goals)
+    previous = read_existing_policy()
+    from quantfoot.coupons.coupon_rules import TEAM_OVER_MIN_P, team_over_allowed
     rng = np.random.default_rng(29)
     out, pol = [], {}
     for j, name in enumerate(names):
         p, y = PP[:, j].astype(float), YY[:, j].astype(float)
-        ok = np.isfinite(p)
+        ok = valid_rows(p, y)
         p, y, dv, a, b = p[ok], y[ok], div[ok], s1[ok], s2[ok]
-        row = {"secim": name, "n": int(len(p)), "isabet": round(float(y.mean()), 4), "ort_p": round(float(p.mean()), 4),
+        row = {"secim": name, "n": int(len(p)), "isabet": round(float(y.mean()), 4) if len(y) else None,
+               "ort_p": round(float(p.mean()), 4) if len(p) else None,
                "dilim": {f"{t:.2f}": band_stats(p[b], y[b], t) for t in BANDS},
                "dilim_secim": {f"{t:.2f}": band_stats(p[a], y[a], t) for t in BANDS}}
         row["yeniden_kalibrasyon"] = recal_gain(p[a], y[a], p[b], y[b], rng)
         rm = removed(name)
         bb = banko_banned(name)
+        target_cands = tuple(t for t in HEDEF_ESIK if not team_over_allowed(name) or t >= TEAM_OVER_MIN_P)
         tb, why_b, st_b = pick_threshold(p[a], y[a], p[b], y[b], BANKO_ESIK)
-        th, why_h, st_h = pick_threshold(p[a], y[a], p[b], y[b], HEDEF_ESIK)
+        th, why_h, st_h = pick_threshold(p[a], y[a], p[b], y[b], target_cands)
         lig_t = tb or th or 0.70
-        lig_rows, closed = league_breakdown(p, y, dv, lig_t)
+        lig_rows, closed = league_breakdown(p[a], y[a], dv[a], lig_t)
         extra = {}
         if name == "3.5 Alt":
             # Arşivde P≥0,70 kalibre (−0,3 puan) ama 28–29 Kas canlıda P≥0,70 diliminde 43/63 (%68,3, P %74,8).
             # Güvenlik payı: banko P≥0,75 (arşiv 2025-07+: n=2789, isabet %77,7), hedef P≥0,70; yalnız arşivde ölçülen
             # liglerde banko; P≥0,75 diliminde −3 puandan kötü ligler kapalı.
             tb, th = 0.75, 0.70
-            lig_rows, closed = league_breakdown(p, y, dv, 0.75)
+            lig_rows, closed = league_breakdown(p[a], y[a], dv[a], 0.75)
             closed = sorted({x["lig"] for x in lig_rows if x["n"] >= 150 and x["fark"] <= -0.03} | set(closed))
-            extra = {"yalniz_olculen_lig": True, "canli_28_29": {"n": 63, "tutan": 43, "ort_p": 0.748}}
+            extra = {"yalniz_olculen_lig": True, "canli_28_29": {"n": 63, "tutan": 43, "ort_p": 0.748},
+                     "esik_kaynagi": "önceden tanımlı güvenlik kuralı"}
+            if not lig_rows:
+                previous_under = previous.get(name, {})
+                closed = previous_under.get("kapali_ligler", [])
         if rm:
             karar = "kaldırıldı (Ramazan)"
             tb = th = None
+        elif extra:
+            karar = "mevcut güvenlik kuralı"
         elif st_b == "az_ornek" and st_h == "az_ornek":
             karar = "az örnek (mevcut kural)"
         elif tb is None and th is None:
@@ -236,25 +269,29 @@ def main() -> None:
             karar = "eşik"
         else:
             karar = "tut"
-        if not karar.startswith("az örnek") and not rm:
-            if st_b == "az_ornek" and tb is None:
-                tb = 0.70  # banko ölçülemedi, hedef ölçüldü: banko'da mevcut kural
-            if st_h == "az_ornek" and th is None:
-                th = 0.60
-        from quantfoot.coupons.coupon_rules import TEAM_OVER_MIN_P, team_over_allowed
-        if team_over_allowed(name) and karar.startswith(("tut", "eşik")):
-            # Ramazan onayı (29 Kas, t285): takım golü Üst her modda P ≥ 0,70 (ölçülen eşik daha yüksekse o)
-            tb = max(tb or TEAM_OVER_MIN_P, TEAM_OVER_MIN_P)
-            th = max(th or TEAM_OVER_MIN_P, TEAM_OVER_MIN_P)
+        prior = previous.get(name) or {}
+        if not rm and not extra:
+            if st_b == "az_ornek":
+                tb = prior.get("banko_min_p", 0.70)
+            if st_h == "az_ornek":
+                th = prior.get("hedef_min_p", target_cands[0])
+            if st_b == "az_ornek" or st_h == "az_ornek":
+                closed = sorted(set(closed) | set(prior.get("kapali_ligler") or []))
+                extra = {"esik_kaynagi": "yetersiz örnekte mevcut kural korundu"}
         row.update({"banko_min_p": tb, "hedef_min_p": th, "karar": karar, "banko_yasak": bb, "durum": [st_b, st_h],
-                    "neden_banko": why_b, "neden_hedef": why_h, "ligler": lig_rows, "kapali_ligler": closed})
-        if karar.startswith("az örnek"):
-            out.append(row)
-            continue  # politika dosyasına yazılmaz: mevcut kural (banko 0,70 / hedef 0,60) geçerli
+                    "neden_banko": why_b, "neden_hedef": why_h, "ligler": lig_rows, "kapali_ligler": closed, **extra})
         out.append(row)
+        if not rm and st_b == st_h == "az_ornek" and name != "3.5 Alt":
+            if prior:
+                pol[name] = prior
+            continue  # yeni, doğrulanmış eşik yok
         pol[name] = {"banko_min_p": None if bb else tb, "hedef_min_p": th, "karar": karar, "kapali_ligler": closed, **extra}
         if bb:
             pol[name]["banko_yasak"] = bb
+    # A partial historical cache cannot silently remove rules for absent markets.
+    for name, entry in previous.items():
+        if name not in names:
+            pol.setdefault(name, entry)
     pol.update(corner_policy())
     last = max(date.tolist())
     policy = {
@@ -262,15 +299,16 @@ def main() -> None:
         "uretim": dt.date.today().isoformat(),
         "kaynak": "scripts/pazar_politikasi_olcum.py (backtest_cache_bahis_aileleri.npz, son 2 sezon)",
         "pencere": [START, last],
-        "olcut": {"secim_donemi": [START, SPLIT], "dogrulama_donemi": [SPLIT, last], "min_n": MIN_N,
+        "olcut": {"secim_donemi": [START, (dt.date.fromisoformat(SPLIT) - dt.timedelta(days=1)).isoformat()],
+                  "dogrulama_donemi": [SPLIT, last], "min_n": MIN_N,
                   "azami_eksik": AZAMI_EKSIK, "lig_min_n": LIG_MIN_N, "lig_eksik": LIG_EKSIK},
         "kaldirilan": ["Çifte şans (ÇŞ 1X/12/X2, İY ÇŞ, DEĞİL(MS x))", "0.5 Alt (maç, İY, 2Y, Ev/Dep, kombine parça)",
                        "1.5 Alt (maç, İY, 2Y, Ev/Dep, kombine parça)"],
         "bilinmeyen": "ölçülmeyen seçim: mevcut kurallar (banko P≥0,70, hedef P≥0,60) aynen",
         "secimler": pol,
     }
-    OUT_JSON.write_text(json.dumps(policy, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    OUT_RAW.write_text(json.dumps({"pencere": [START, last], "satirlar": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    OUT_JSON.write_text(json.dumps(policy, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8")
+    OUT_RAW.write_text(json.dumps({"pencere": [START, last], "satirlar": out}, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
     OUT_MD.write_text(to_md(out, pol, last, int(keep.sum())), encoding="utf-8")
     print(f"{len(out)} seçim ölçüldü ({int(keep.sum())} maç, {START}..{last}) -> {OUT_JSON}, {OUT_MD}")
 
@@ -281,9 +319,10 @@ def _pct(x):
 
 def to_md(rows, pol, last, n) -> str:
     L = [f"# Pazar politikası — son 2 sezon ileri-yürüyen ölçüm ({START} .. {last}, {n} maç)", "",
-         f"Seçim dönemi {START}..{SPLIT}, doğrulama {SPLIT}..{last}. Eşik: iki dönemde de P ≥ eşik diliminde "
-         f"n ≥ {MIN_N} ve gerçekleşme ≥ ort. P − {100 * AZAMI_EKSIK:.0f} puan olan en düşük eşik. "
-         "Tablo doğrulama dönemi (2025-07+) rakamlarıdır. Fark = gerçekleşen − tahmin (puan).", "",
+         f"Seçim dönemi: {START} ≤ tarih < {SPLIT}; doğrulama: {SPLIT}..{last}. "
+         f"İlk dönemde n ≥ {MIN_N} ve gerçekleşme ≥ ort. P − {100 * AZAMI_EKSIK:.0f} puan koşulunu geçen "
+         "en düşük eşik seçilir, ikinci dönemde yalnız bu eşik sınanır. Yetersiz örnekte mevcut kural korunur. "
+         "Tablo doğrulama dönemi rakamlarıdır. Fark = gerçekleşen − tahmin (puan).", "",
          "| Seçim | P≥.60 n / isabet / fark | P≥.70 n / isabet / fark | P≥.75 n / isabet / fark | Banko eşik | Hedef eşik | Karar | Kapalı lig |",
          "|---|---|---|---|---|---|---|---|"]
 
@@ -308,11 +347,11 @@ def to_md(rows, pol, last, n) -> str:
     L += ["", "Anlamlı kazanç gösterenlere P düzeltmesi bu PR'da UYGULANMADI (yalnız eşik/kapama); ayrı ölçüm gerekir.", ""]
     for r in rows:
         if r["secim"] == "3.5 Alt":
-            L += ["## 3.5 Alt lig kırılımı (eşik diliminde, iki sezon)", "", "| Lig | n | isabet | ort. P | fark |", "|---|---|---|---|---|"]
+            L += ["## 3.5 Alt lig kırılımı (mevcut güvenlik eşiği, seçim dönemi)", "", "| Lig | n | isabet | ort. P | fark |", "|---|---|---|---|---|"]
             for x in sorted(r["ligler"], key=lambda x: x["fark"]):
                 L.append(f"| {x['lig']} | {x['n']} | %{100 * x['isabet']:.1f} | %{100 * x['ort_p']:.1f} | {100 * x['fark']:+.1f} |")
             L += ["", "Seçim dönemi dilimleri: " + "; ".join(f"P≥{k}: {cell(v)}" for k, v in r["dilim_secim"].items()),
-                  "", "Eşik gerekçesi (banko): " + ("; ".join(r["neden_banko"]) or "ilk aday geçti"), ""]
+                  "", "Ayrı banko arşiv testi: " + ("; ".join(r["neden_banko"]) or "ilk aday geçti"), ""]
     return "\n".join(L) + "\n"
 
 
