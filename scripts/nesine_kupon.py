@@ -73,7 +73,6 @@ from quantfoot.strategy.coupon_builder import (  # noqa: E402
     is_uncalibrated_competition,
 )
 
-SHARP_SOURCES = ("Pinnacle", "Smarkets", "Matchbook", "Betfair", "OddsMath (BetInAsia", "OddsMath (Borsa")
 MID_GLOBAL_PREFIXES = ("OddsMath (", "OddsPapi (", "API-Football (")
 MID_GLOBAL_MIN_PROB = 0.62  # researched mid-tier global books (e.g. Marathonbet/1XBET) must clear >= 62%
 
@@ -321,7 +320,7 @@ def leg_sigma(
         sigma = max(0.008, sigma - 0.003)
     if consensus_kl is not None and consensus_kl > 0.010:
         sigma += min(0.025, 0.012 + 0.5 * (consensus_kl - 0.010))
-    if not reference.startswith(SHARP_SOURCES):  # mid-tier global book (e.g. Marathonbet/1XBET) carries extra margin noise
+    if not KM.is_known_sharp_ref(reference):  # mid-tier global book (e.g. Marathonbet/1XBET) carries extra margin noise
         sigma += 0.020
     if not researched:
         sigma += 0.010
@@ -381,7 +380,7 @@ def candidates(
             continue
         if mode is not None and is_uncalibrated_competition(m.get("league")):
             continue
-        is_sharp = m["reference"].startswith(SHARP_SOURCES)
+        is_sharp = KM.is_known_sharp_ref(m["reference"])
         res = m.get("research") or {}
         flagged = bool(res.get("flags"))
         full_research = _has_full_research(m)
@@ -462,7 +461,7 @@ def candidates(
                 # model HT/FT is the weakest derived market (calibration: ~3x the error); model second-half result
                 # legs went 1/5 in the 19 Nov coupons (favourites: 46 % hit vs 62 % predicted): direct quotes only
                 continue
-            ref_lbl = m["reference"].split(" (")[0] if is_sharp else f"{m['reference']} [orta]"
+            ref_lbl = m["reference"] if is_sharp else f"{m['reference']} [orta]"
             leg_obj = {
                 "code": m["code"], "kickoff": m["kickoff"], "league": m["league"], "match": f"{m['home']} - {m['away']}",
                 "market": s["market"], "selection": s["selection"], "odds": s["odds"], "p": p_cal, "p_raw": s["fair_prob"],

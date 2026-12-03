@@ -224,7 +224,8 @@ def _single_sharp(part: str) -> bool:
     return False
 
 
-def _is_known_sharp_ref(ref: str) -> bool:
+def is_known_sharp_ref(ref: str) -> bool:
+    """Classify the complete provider label, not a display abbreviation."""
     s = " ".join((ref or "").split())
     if not s:
         return False
@@ -274,15 +275,15 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
     raw_sharp = _get(obj, "sharp_ref", default=None)
     if raw_sharp is not None:
         parsed_sharp = _parse_opt_bool(raw_sharp)
-        sharp = False if parsed_sharp is None else parsed_sharp
+        sharp = parsed_sharp is True and (not ref or is_known_sharp_ref(ref))
     else:
         # nesine_kupon: tier "keskin"/"orta"; doğrulama alanı boş ya da tanınmayan kaynaksa fail-closed (False)
         if tier is not None:
             sharp = str(tier).strip().lower() == "keskin"
-            if sharp and ref and not _is_known_sharp_ref(ref):
+            if sharp and ref and not is_known_sharp_ref(ref):
                 sharp = False
         elif ref:
-            sharp = _is_known_sharp_ref(ref)
+            sharp = is_known_sharp_ref(ref)
         else:
             sharp = False
     raw_off = _get(obj, "offered", default=None)

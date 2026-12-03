@@ -237,8 +237,10 @@ def test_ledger_grade_append_dedupe_and_report(tmp_path):
 def test_ledger_kaydet_from_coupon_file(tmp_path, monkeypatch):
     sd = _load("sonuc_defteri")
     f = tmp_path / "kupon.json"
-    f.write_text(json.dumps({"coupons": [{"legs": [dict(x, kickoff="2026-11-21 20:00", market="M", selection=x["name"]) for x in BANKO5]}]}),
-                 encoding="utf-8")
+    f.write_text(json.dumps({"coupons": [{"legs": [
+        dict(x, kickoff="2026-11-21 20:00", market="M", selection=x["name"], reference="Pinnacle")
+        for x in BANKO5
+    ]}]}), encoding="utf-8")
     monkeypatch.setattr(sd, "ai_area", lambda: tmp_path)
     sd.main(["kaydet", "--dosya", str(f), "--id", "Z", "--tutar", "100", "--oranlar", "0=1.35"])
     c = KM.load_placed(tmp_path)[0]

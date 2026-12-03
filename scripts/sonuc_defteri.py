@@ -155,6 +155,9 @@ def _ticket_legs(ticket: dict) -> list[dict]:
                   "p_draw", "p_over25", "p_model", "p_sharp", "red_flags"):
             if k in leg:
                 row[k] = leg[k]
+        # A file is not a trusted publisher: a supplied boolean cannot prove a source.
+        if not KM.is_known_sharp_ref(str(row.get("reference") or "")):
+            row["sharp_ref"] = False
         out.append(row)
     return out
 
