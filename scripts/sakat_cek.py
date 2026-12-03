@@ -20,6 +20,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 
 import requests
 
@@ -38,10 +39,20 @@ HORIZON_H = 40.0
 MIN_SIM = 0.72
 
 
-def scrape(url: str, key: str, timeout: int = 90) -> tuple[str, float]:
-    """rawHtml of ``url`` and the credits it cost. Raises on a failed scrape."""
-    r = requests.post(API, timeout=timeout, headers={"Authorization": f"Bearer {key}"},
-                      json={"url": url, "formats": ["rawHtml"], "proxy": "auto", "maxAge": 6 * 3600 * 1000})
+def scrape(url: str, key: str, timeout: int = 90, retries: int = 8, sleep=time.sleep) -> tuple[str, float]:
+    """rawHtml of ``url`` and the credits it cost. Raises on a failed scrape.
+
+    The free Firecrawl plan allows only a few requests a minute: a 429 waits (Retry-After, else 15 s) and retries."""
+    for attempt in range(retries + 1):
+        r = requests.post(API, timeout=timeout, headers={"Authorization": f"Bearer {key}"},
+                          json={"url": url, "formats": ["rawHtml"], "proxy": "auto", "maxAge": 6 * 3600 * 1000})
+        if r.status_code != 429 or attempt == retries:
+            break
+        try:
+            wait = float(r.headers.get("Retry-After") or 15)
+        except ValueError:
+            wait = 15.0
+        sleep(min(max(wait, 1.0), 60.0))
     r.raise_for_status()
     body = r.json()
     if not body.get("success"):

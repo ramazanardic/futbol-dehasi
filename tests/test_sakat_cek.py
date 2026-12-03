@@ -63,6 +63,9 @@ def test_scrape_sends_key_and_returns_html(monkeypatch):
     seen = {}
 
     class R:
+        status_code = 200
+        headers: dict = {}
+
         def raise_for_status(self):
             pass
 
@@ -83,3 +86,26 @@ def test_main_without_key_exits_2(monkeypatch):
     monkeypatch.delenv("FIRECRAWL_API_KEY", raising=False)
     monkeypatch.setattr(sys, "argv", ["sakat_cek.py"])
     assert SC.main() == 2
+
+
+def test_scrape_waits_and_retries_on_rate_limit(monkeypatch):
+    calls, waits = [], []
+
+    class R:
+        def __init__(self, code):
+            self.status_code, self.headers = code, {"Retry-After": "7"}
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise SC.requests.HTTPError(str(self.status_code))
+
+        def json(self):
+            return {"success": True, "data": {"rawHtml": "ok", "metadata": {"statusCode": 200, "creditsUsed": 1}}}
+
+    def post(url, timeout, headers, json):  # noqa: A002
+        calls.append(1)
+        return R(429 if len(calls) < 3 else 200)
+
+    monkeypatch.setattr(SC.requests, "post", post)
+    assert SC.scrape("u", "k", sleep=waits.append) == ("ok", 1.0)
+    assert waits == [7.0, 7.0] and len(calls) == 3
