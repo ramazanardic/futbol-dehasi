@@ -111,7 +111,7 @@ def run(
                 raw_p = float(s.get("fair_prob") or 0.0)
             except (KeyError, ValueError, TypeError):
                 continue
-            if not math.isfinite(o) or not S.MIN_LEG_ODDS <= o <= S.BANKO_MAX_LEG_ODDS or not 0 < raw_p <= 1:
+            if not math.isfinite(o) or o < S.MIN_LEG_ODDS or not 0 < raw_p <= 1:
                 continue
             cname = canonical_name(s.get("name"))
             if not cname or is_draw_leg(cname) or weak_ref_banko_reason(m.get("league"), ref):

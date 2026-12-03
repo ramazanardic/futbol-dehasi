@@ -2,7 +2,7 @@
 
 Kullanıcı kuralı (t57u, 28 Kas onarımı): varsayılan banko kupon; her bacak düzeltilmiş P ≥ %70
 (bu guard ön süzgeç olarak BANKO_MIN_PROB = %65 kullanır; kupon süzgeci coupon_rules ile %70),
-oran 1.20–1.80, tek bir yüksek oranlı riskli bacakla toplam şişirilmez. Denetimde görülen hatalar:
+bacak oranı en az 1.20. Denetimde görülen hatalar:
 
 * Kupon 1–6 (≈20–26 oran) 2.3–4.1 oranlı beraberlik/İY bacaklarıyla kuruldu, P(kupon) %2.5–3.5 → ``LOTTERY_P_WIN``.
 * Pécs "Dep 0,5 Alt" Nesine bülteninde yoktu, kupon kurulamadı → ``offered`` zorunlu.
@@ -144,7 +144,7 @@ class GuardConfig:
     min_prob: float = S.BANKO_MIN_PROB
     min_odds: float = S.MIN_LEG_ODDS
     select_min_odds: float = S.BANKO_SELECT_MIN_ODDS
-    max_leg_odds: float = S.BANKO_MAX_LEG_ODDS
+    max_leg_odds: float | None = S.BANKO_MAX_LEG_ODDS
     max_coupons_per_match: int = S.BANKO_MAX_COUPONS_PER_MATCH
     lottery_p_win: float = S.LOTTERY_P_WIN
     require_sharp: bool = True
@@ -179,11 +179,13 @@ def check_leg(leg: BankoLeg, cfg: GuardConfig = DEFAULT, at_selection: bool = Tr
     warn: list[str] = []
     if not leg.offered:
         err.append(f"{leg.label}: seçim Nesine bülteninde yok (türetilmiş fiyat)")
-    if leg.odds < cfg.min_odds:
+    if not math.isfinite(leg.odds):
+        err.append(f"{leg.label}: oran geçersiz")
+    elif leg.odds < cfg.min_odds:
         err.append(f"{leg.label}: oran {leg.odds:.2f} < {cfg.min_odds:.2f}")
     elif at_selection and leg.odds < cfg.select_min_odds:
         warn.append(f"{leg.label}: oran {leg.odds:.2f} tabana çok yakın, oynarken {cfg.min_odds:.2f} altına düşebilir")
-    if leg.odds > cfg.max_leg_odds:
+    if cfg.max_leg_odds is not None and leg.odds > cfg.max_leg_odds:
         err.append(f"{leg.label}: oran {leg.odds:.2f} > {cfg.max_leg_odds:.2f} (banko değil)")
     if leg.live and leg.p_market is None:
         err.append(f"{leg.label}: canlı bacakta piyasa olasılığı yok (model tek başına kullanılamaz)")
@@ -255,7 +257,9 @@ def check_coupon(legs: Sequence[BankoLeg], open_exposure: Mapping[str | int, int
 def max_banko_total(n_legs: int, cfg: GuardConfig = DEFAULT, leg_margin: float = 0.12) -> float:
     """P ≥ min_prob bacaklarla ulaşılabilecek kaba en yüksek toplam oran (Nesine bacak başı pay ≈ %8–13)."""
     denom = cfg.min_prob * (1.0 + leg_margin)
-    leg = cfg.max_leg_odds if denom <= 0.0 else min(cfg.max_leg_odds, 1.0 / denom)
+    leg = 1.0 / denom if denom > 0.0 else math.inf
+    if cfg.max_leg_odds is not None:
+        leg = min(leg, cfg.max_leg_odds)
     return leg ** n_legs
 
 

@@ -130,7 +130,7 @@ STILL_BANNED = ["Ev 2.5 Alt", "Dep 2.5 Alt", "Ev Gol Atar", "Dep Gol Atamaz", "E
 def test_team_over_open_at_070(name):
     assert hard_banned_reason(name) is None
     assert leg_decision({"name": name, "p": 0.80, "odds": 1.40}).ok
-    assert not leg_decision({"name": name, "p": 0.80, "odds": 1.85}).ok  # banko oran 1,20–1,80
+    assert leg_decision({"name": name, "p": 0.80, "odds": 2.40}).ok
     for banko in (True, False):
         assert PP.policy_reason(name, 0.69, banko=banko)  # her modda P ≥ 0,70
         assert PP.policy_reason(name, 0.80, banko=banko) is None

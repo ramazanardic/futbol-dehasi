@@ -9,7 +9,7 @@
 
 22–28 Kasım denetimi (`tahminler/grokbottahmin/2026-11-28/surum_denetimi/rapor.md`):
 
-- Kural dışı bacaklar %48 tuttu (250 bacak); kurala uyan bacaklar %68 (kurallar: P ≥ 0,70, oran 1,20–1,80, maç başına tek bacak, 2–5 bacak).
+- Kural dışı bacaklar %48 tuttu (250 bacak); kurala uyan bacaklar %68 (o tarihteki kurallar: P ≥ 0,70, oran ≥ 1,20, maç başına tek bacak, 2–5 bacak).
 - 15+ oranlı 25 kuponun **25'i de** yattı.
 - "Asla hayır deme" yedeği, 0,65 kademesi ve birleşik motor, kuralları sessizce gevşetiyordu.
 - Gemini'nin kendi yazdığı sonuçlar 112 tercihin 17'sinde Nesine sonucuyla çelişti.
@@ -19,15 +19,15 @@
 | # | Kural | Değer | Kodda |
 |---|---|---|---|
 | 1 | Bacak olasılığı | Düzeltilmiş **P ≥ 0,70** (0,65 kademesi yok) | `coupon_rules.MIN_CALIBRATED_P`, `kasa_koruma --min-p 0.70` |
-| 2 | Bacak oranı | Nesine **1,20 – 1,80** | `settings.MIN_LEG_ODDS`, `BANKO_MAX_LEG_ODDS` |
+| 2 | Bacak oranı | Nesine **en az 1,20** (3 Aralık, Ramazan onayı: bacak başına tavan kaldırıldı) | `settings.MIN_LEG_ODDS` |
 | 3 | Maç | **Maç başına tek bacak**; bir maç en çok tek kupona girer (`mac_limit = 1`) | `build_rules_coupon`, `audit_coupons` |
 | 4 | Bacak sayısı | **2–5 bacak**; gerekçeliyse açıkça **en çok 6**; tek maçlık banko kupon yok | `DEFAULT_MIN_LEGS=2`, `DEFAULT_MAX_LEGS=5`, `HARD_MAX_LEGS=6` |
 | 5 | Toplam oran | Banko kupon toplam oranı **< 20**; varsayılan olarak 20+ oranlı ("loto") kupon üretilmez | `settings.BANKO_MAX_TOTAL_ODDS` |
 | 6 | Yasak bacaklar | Beraberlik (MS 0/X, İY 0/X, 2Y 0 …) · **maç geneli KG / BTTS** (Var ve Yok), **2Y KG Var**, İY KG · **ilk gol** · **takım golü** (Ev/Dep gol, Ev/Dep Alt — Üst çizgileri 6c ile açık —, "iki yarıda gol atar/atamaz", `DEĞİL(Ev İki Yarıda Gol)`) · **İY/MS** · İY/2Y · **skor** · **çifte şans** (`DEĞİL(MS 0)` = 12, `DEĞİL(MS 1)`, `DEĞİL(MS 2)` dahil) · handikap · tek/çift |
-| 6a | İzinli istisnalar (28 Kas ince ayar) | **2Y KG Yok** (2. Yarı KG Yok) — P ≥ 0,70 ve oran 1,20–1,80 ile; denetimde 13'te 10. **Takımın yarı kazanma pazarları** ("Ev/Dep En Az Bir (Herhangi Bir) Yarıyı Kazanır/Kazanamaz", "Her İki Yarıyı Kazanır") — takım golü sayılmaz. Kombine bacakta her parça ayrı denetlenir ("MS 1 & 2Y KG Yok" izinli, "MS 1 & KG Var" yasak). | `coupon_rules.hard_banned_reason`, `BANNED_FAMILIES`, `is_draw_leg` |
-| 6c | İzinli ekleme (29 Kas, Ramazan onayı t285) | **Takım golü Üst çizgileri: Ev 0.5/1.5/2.5 Üst, Dep 0.5/1.5/2.5 Üst** banko ve hedef kuponlarda açık: her modda **P ≥ 0,70**, banko oranı 1,20–1,80, `data/calibration/pazar_politikasi.json` eşiği ve kapalı ligleri (Ev 1.5 Üst: G1; Dep 1.5 Üst: F1, G1, SC0). Ev/Dep 2.5 Üst ölçümde örnek az → mevcut kural (P ≥ 0,70). Takım golü **Alt**, "Gol Atar/Atamaz", "iki yarıda gol", İY takım golü ve kombine parça olarak takım golü **yasak kalır**; KG Yok yasak, KG Var yalnız banko dışı (6d). | `coupon_rules.team_over_allowed`, `TEAM_OVER_MIN_P`, `pazar_politikasi.policy_reason` |
+| 6a | İzinli istisnalar (28 Kas ince ayar) | **2Y KG Yok** (2. Yarı KG Yok) — P ≥ 0,70 ve oran ≥ 1,20 ile. 28 Kasım denetiminde 13'te 10. **Takımın yarı kazanma pazarları** ("Ev/Dep En Az Bir (Herhangi Bir) Yarıyı Kazanır/Kazanamaz", "Her İki Yarıyı Kazanır") — takım golü sayılmaz. Kombine bacakta her parça ayrı denetlenir ("MS 1 & 2Y KG Yok" izinli, "MS 1 & KG Var" yasak). | `coupon_rules.hard_banned_reason`, `BANNED_FAMILIES`, `is_draw_leg` |
+| 6c | İzinli ekleme (29 Kas, Ramazan onayı t285) | **Takım golü Üst çizgileri: Ev 0.5/1.5/2.5 Üst, Dep 0.5/1.5/2.5 Üst** banko ve hedef kuponlarda açık: her modda **P ≥ 0,70**, banko oranı ≥ 1,20, `data/calibration/pazar_politikasi.json` eşiği ve kapalı ligleri (Ev 1.5 Üst: G1; Dep 1.5 Üst: F1, G1, SC0). Ev/Dep 2.5 Üst ölçümde örnek az → mevcut kural (P ≥ 0,70). Takım golü **Alt**, "Gol Atar/Atamaz", "iki yarıda gol", İY takım golü ve kombine parça olarak takım golü **yasak kalır**; KG Yok yasak, KG Var yalnız banko dışı (6d). | `coupon_rules.team_over_allowed`, `TEAM_OVER_MIN_P`, `pazar_politikasi.policy_reason` |
 | 6d | Banko dışı ekleme (29 Kas, Ramazan onayı t287u) | Maç geneli **KG Var** yalnız **hedef oranlı kupon ve tekli listede** P ≥ 0,60 ile açık (2025-07+ doğrulama P ≥ 0,60: 1469 maç, %61,8, −1,6 puan). **Banko'da yasak kalır** (P ≥ 0,70: 50 maç, %58, −14,2). KG Yok, "MS x & KG Var" gibi kombine parça, 2Y/İY KG Var yasak kalır. | `coupon_rules.mode_banned_reason`, `NONBANKO_ALLOWED` |
-| 6b | İzinli ekleme (28 Kas, t179u) | **Toplam korner Alt/Üst** ("Korner 10.5 Alt" gibi) normal banko ailesidir: P ≥ 0,70, oran 1,20–1,80, maç başına tek bacak kuralları aynen geçerli. Yalnız ileri-yürüyen ölçümde P ≥ 0,70 diliminde gerçekleşmesi tahminden en çok 5 puan düşük olan çizgi/yön çiftleri girer (`data/calibration/korner_kalibrasyon.json` → `gecerli`; ölçüm `scripts/korner_olcum.py`). İlk yarı korneri ve kart yasak/beyaz liste dışı kalır. Nesine o korner seçimini sunmuyorsa ya da takım arşivle eşleşmiyorsa bacak çıkmaz. Kapatmak: `QF_KORNER_BANKO=0` ya da dosyada `etkin=false`. **29 Kas: Alt çizgileri banko'dan çıktı (§16).** | `coupon_rules._korner_banko_ok`, `markets/korner_banko.py`, `settings.KORNER_BANKO_ENABLED` |
+| 6b | İzinli ekleme (28 Kas, t179u) | **Toplam korner Alt/Üst** ("Korner 10.5 Alt" gibi) normal banko ailesidir: P ≥ 0,70, oran ≥ 1,20, maç başına tek bacak kuralları aynen geçerli. Yalnız ileri-yürüyen ölçümde P ≥ 0,70 diliminde gerçekleşmesi tahminden en çok 5 puan düşük olan çizgi/yön çiftleri girer (`data/calibration/korner_kalibrasyon.json` → `gecerli`; ölçüm `scripts/korner_olcum.py`). İlk yarı korneri ve kart yasak/beyaz liste dışı kalır. Nesine o korner seçimini sunmuyorsa ya da takım arşivle eşleşmiyorsa bacak çıkmaz. Kapatmak: `QF_KORNER_BANKO=0` ya da dosyada `etkin=false`. **29 Kas: Alt çizgileri banko'dan çıktı (§16).** | `coupon_rules._korner_banko_ok`, `markets/korner_banko.py`, `settings.KORNER_BANKO_ENABLED` |
 | 7 | Rehabilitasyon | Kalibrasyon ya da "rehabilite" işareti yasak bir bacağı **açamaz** | `leg_decision` |
 | 8 | Dürüst ret | Kurallara uyan banko kupon yoksa sonuç **boş** ve açık mesaj verilir: "kupon kurulamadı, kural gevşetilmedi". Yedek kademe, model türevi zorlaması ya da kuralsız "son çare" kupon **yok**. | `nesine_kupon.HONEST_NO_COUPON`, `kupon_kur.py` |
 | 9 | Şeffaflık | Her kuponda bacaklar, toplam oran ve **toplam tutma olasılığı** (düzeltilmiş P'lerin çarpımı) yazılır | `honest_line`, `audit_markdown` |
@@ -48,6 +48,9 @@ Kodda: `nesine_kupon.candidates(max_price_age_h=)`, `apply_live_odds`, `live_odd
 
 Varsayılan olarak bacaklar doğrudan Nesine fiyatlıdır. Model türevi bacaklar yalnız `--model-bacak` ile, açık istek
 üzerine eklenir; tek istisna 6b'deki doğrulanmış toplam korner Alt/Üst modelidir. Risk modu (`--mod risk`) yalnız kullanıcı açıkça isterse çalışır; o durumda tutma ihtimali dürüstçe yazılır.
+
+Yüksek pozitif beklenen değer referans uyuşmazlığına işaret edebilir. Bankoda bu durumda
+aynı seçim için kaynağı ve gözlem zamanı doğrulanmış doğrudan keskin referans aranır.
 
 ## Hedef oranlı kupon (optimizer; banko değil)
 

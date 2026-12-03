@@ -1,6 +1,6 @@
 """Toplam korner Alt/Üst — banko kupon ailesi için kalibre model (28 Kas 2026, t179u).
 
-Korner yüksek oran katmanından çıkarıldı; normal banko kurallarıyla (düzeltilmiş P ≥ 0,70, oran 1,20–1,80, maç
+Korner yüksek oran katmanından çıkarıldı; normal banko kurallarıyla (düzeltilmiş P ≥ 0,70, oran ≥ 1,20, maç
 başına tek bacak) kupona girebilir. Model:
 
 1. Takım korner beklentisi: zaman ağırlıklı Maher (``yuksek_oran_modeli.fit_maher``; son 3 yıl, yarı ömür 240 gün,

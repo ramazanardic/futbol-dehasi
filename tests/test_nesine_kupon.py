@@ -92,6 +92,37 @@ def test_candidates_keep_only_non_dominated_legs():
     assert {(leg["market"], leg["odds"]) for leg in complete[0]} == {("MS", 1.50), ("ÇŞ", 1.20), ("AÜ", 1.90)}
 
 
+def test_banko_builds_with_240_when_direct_reference_is_verified():
+    import datetime as dt
+
+    now = dt.datetime(2026, 12, 3, 9, tzinfo=dt.timezone.utc)
+    stamp = (now - dt.timedelta(minutes=10)).isoformat()
+    kickoff = (now + dt.timedelta(hours=3)).isoformat()
+    source = "Smarkets (borsa)"
+    members = [{"source": source, "at": stamp}]
+    match = {"status": "fiyatlandı", "reference": source, "reference_members": members, "ref_fetched_utc": stamp,
+             "kickoff_iso": kickoff, "kickoff": kickoff, "code": 1, "league": "İngiltere Premier Lig",
+             "home": "A", "away": "B"}
+    high = {"key": "1|MS 1|0", "name": "MS 1", "market": "MS", "selection": "1", "odds": 2.40,
+            "fair_prob": 0.80, "ev": 0.92, "mbs": 1, "direct": True, "clv_ref_source": source,
+            "reference_members": members, "ref_fetched_utc": stamp}
+    low = {"key": "2|2.5 Alt|0", "name": "2.5 Alt", "market": "AÜ", "selection": "Alt", "odds": 1.20,
+           "fair_prob": 0.80, "ev": -0.04, "mbs": 1, "direct": True}
+    matches = [dict(match, selections=[high]), dict(match, code=2, home="C", away="D", selections=[low])]
+    options = dict(min_odds=1.20, min_prob=0.70, allow_espn=False, direct_only=True,
+                   market_calibration=None, keep_all=True)
+
+    pools = kupon.candidates(matches, now, mode="banko", **options)
+    pools = kupon.filter_pools_for_mode(pools, kupon.KM.policy("banko"))
+    pools = kupon.apply_coupon_rules_to_pools(pools, "banko")
+    coupon = kupon.best_coupon(pools, 2.8, max_legs=2, min_legs=2, max_total_odds=20.0)
+    assert coupon["nesine_odds"] == pytest.approx(2.40 * 1.20)
+    assert kupon.KM.guard_legs(coupon["legs"], "banko").ok
+    assert len(kupon.candidates(matches, now, mode="risk", **options)) == 1
+
+    high["clv_ref_source"] = None
+    assert len(kupon.candidates(matches, now, mode="banko", **options)) == 1
+
 
 def test_direct_quote_names_map_to_nesine_selections():
     import nesine_global as ng

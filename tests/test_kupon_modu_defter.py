@@ -43,7 +43,7 @@ BANKO5 = [_leg(i, 1.28, 0.70) for i in range(5)]
 def test_banko_is_default_and_policy_values():
     assert KM.DEFAULT_MODE == "banko"
     b, r = KM.policy("banko"), KM.policy("risk")
-    assert (b.min_prob, b.max_leg_odds, b.min_legs, b.max_legs, b.prefer_min_odds) == (0.65, 1.80, 2, 5, 1.25)
+    assert (b.min_prob, b.max_leg_odds, b.min_legs, b.max_legs, b.prefer_min_odds) == (0.65, None, 2, 5, 1.25)
     assert b.guard.max_legs == 6  # 2–5 varsayılan, gerekçeliyse 6 (kural onarımı 28 Kas)
     assert r.max_leg_odds == 2.10 and r.sharp_only and b.sharp_only
     with pytest.raises(ValueError):
@@ -61,9 +61,9 @@ def test_banko_accepts_five_safe_legs_and_rejects_short_low_odds_coupons():
     assert not seven.ok and any("en çok 6" in e for e in seven.errors)
 
 
-def test_banko_rejects_weak_or_high_odds_or_soft_reference_leg():
-    legs = BANKO5[:4] + [_leg(9, 1.95, 0.70)]
-    assert any("> 1.80" in e for e in KM.guard_legs(legs).errors)
+def test_banko_accepts_higher_odds_and_rejects_weak_probability_or_reference():
+    legs = BANKO5[:4] + [_leg(9, 2.40, 0.80)]
+    assert KM.guard_legs(legs).ok
     legs = BANKO5[:4] + [_leg(9, 1.30, 0.60)]
     assert any("< %65" in e for e in KM.guard_legs(legs).errors)
     legs = BANKO5[:4] + [dict(_leg(9, 1.30, 0.70), tier="orta")]
@@ -99,6 +99,7 @@ def test_risk_mode_allows_target_coupon_but_caps_leg_odds_and_is_honest():
 
 def test_target_reachable():
     assert KM.target_reachable(3.3, "banko")
+    assert KM.target_reachable(19.99, "banko")
     assert not KM.target_reachable(20.0, "banko")
 
 
@@ -155,10 +156,10 @@ def test_registry_and_open_exposure(tmp_path):
 
 def test_nesine_kupon_mode_filters_and_guard():
     nk = _load("nesine_kupon")
-    pools = [[_leg(1, 1.95, 0.7), _leg(1, 1.30, 0.7)], [dict(_leg(2, 1.3, 0.7), tier="orta")], [_leg(3, 1.3, 0.7)]]
+    pools = [[_leg(1, 2.40, 0.7), _leg(1, 1.30, 0.7)], [dict(_leg(2, 1.3, 0.7), tier="orta")], [_leg(3, 1.3, 0.7)]]
     out = nk.filter_pools_for_mode(pools, KM.policy("banko"))
-    assert [[x["odds"] for x in p] for p in out] == [[1.30], [1.30]]
-    assert [x["odds"] for x in nk.filter_pools_for_mode(pools, KM.policy("risk"))[0]] == [1.95, 1.30]
+    assert [[x["odds"] for x in p] for p in out] == [[2.40, 1.30], [1.30]]
+    assert [x["odds"] for x in nk.filter_pools_for_mode(pools, KM.policy("risk"))[0]] == [1.30]
     good = {"legs": [dict(x, key=f"k{x['code']}") for x in BANKO5]}
     bad = {"legs": [_leg(i, 1.28, 0.70, key=f"k{i}") for i in range(7)]}
     live = {i: {f"k{i}": 1.28} for i in range(7)}

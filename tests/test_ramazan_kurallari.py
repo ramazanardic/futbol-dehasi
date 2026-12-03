@@ -1,7 +1,7 @@
 """Ramazan'ın kupon kuralları — kural onarımı (28 Kasım 2026).
 
 KURALLAR.md'deki her kural burada en az bir testle bağlanır. Bu testler kırılırsa kural gevşetilmiş demektir:
-PR birleştirilmez. Kurallar: bacak P ≥ 0,70 · oran 1,20–1,80 · maç başına tek bacak · 2–5 bacak (en çok 6) ·
+PR birleştirilmez. Kurallar: bacak P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak · 2–5 bacak (en çok 6) ·
 yasak aileler (beraberlik, maç geneli KG/BTTS, 2Y KG Var, ilk gol, takım golü, İY/MS, İY/2Y, skor, çifte şans
 — DEĞİL(MS 0) dahil —, handikap) · izinli: 2Y KG Yok, takımın yarı kazanma pazarları ve toplam korner Alt/Üst
 (ölçümle doğrulanmış çizgiler, aynı P/oran kurallarıyla) ·
@@ -54,15 +54,15 @@ def test_leg_below_070_rejected_even_if_everything_else_is_fine():
     assert R.leg_decision(_leg(1, p=0.80)).ok
 
 
-# ---------------------------------------------------------------- 2) oran 1,20–1,80
+# ---------------------------------------------------------------- 2) oran ≥ 1,20
 
-@pytest.mark.parametrize("odds,ok", [(1.19, False), (1.20, True), (1.55, True), (1.80, True), (1.81, False), (2.10, False)])
-def test_leg_odds_window(odds, ok):
+@pytest.mark.parametrize("odds,ok", [(1.19, False), (1.20, True), (1.81, True), (2.40, True), (float("inf"), False)])
+def test_leg_odds_floor(odds, ok):
     assert R.leg_decision(_leg(1, odds=odds, p=0.85)).ok is ok
 
 
-def test_settings_odds_window():
-    assert (S.MIN_LEG_ODDS, S.BANKO_MAX_LEG_ODDS) == (1.20, 1.80)
+def test_settings_banko_odds_floor():
+    assert (S.MIN_LEG_ODDS, S.BANKO_MAX_LEG_ODDS) == (1.20, None)
 
 
 # ---------------------------------------------------------------- 3) maç başına tek bacak
@@ -134,8 +134,8 @@ def test_total_corner_is_allowed_banko_family_under_same_rules(monkeypatch):
     for name in ("Korner 8.5 Üst",):
         assert R.leg_decision(_leg(1, name=name, odds=1.40, p=0.76)).ok, name
         assert not R.leg_decision(_leg(1, name=name, odds=1.40, p=0.69)).ok       # P ≥ 0,70
-        assert not R.leg_decision(_leg(1, name=name, odds=1.19, p=0.80)).ok       # oran 1,20–1,80
-        assert not R.leg_decision(_leg(1, name=name, odds=1.85, p=0.80)).ok
+        assert not R.leg_decision(_leg(1, name=name, odds=1.19, p=0.80)).ok       # oran ≥ 1,20
+        assert R.leg_decision(_leg(1, name=name, odds=2.40, p=0.80)).ok
     # ölçümde doğrulanmamış çizgi, ilk yarı korneri ve diğer aileler beyaz listede kalmaz
     assert not R.leg_decision(_leg(1, name="Korner 9.5 Üst", odds=1.40, p=0.80)).ok
     assert not R.leg_decision(_leg(1, name="İY Korner 4.5 Üst", odds=1.40, p=0.80)).ok
@@ -237,7 +237,7 @@ def test_unified_engine_removed():
 
 def test_rules_document_exists_and_states_core_rules():
     txt = (ROOT / "KURALLAR.md").read_text(encoding="utf-8").lower()
-    for needle in ("0,70", "1,20", "1,80", "maç başına tek bacak", "2–5", "dürüst", "20",
+    for needle in ("0,70", "en az 1,20", "bacak başına tavan kaldırıldı", "maç başına tek bacak", "2–5", "dürüst", "20",
                    "kendi sonucunu yazma yasak", "zayıf ref, banko değil", "yazı-tura",
                    "en az 1,5", "en çok 2", "tek kupona", "0,60", "hedef oranlı"):
         assert needle in txt, needle
@@ -245,10 +245,10 @@ def test_rules_document_exists_and_states_core_rules():
         assert "KURALLAR.md" in (ROOT / f).read_text(encoding="utf-8"), f
 
 
-def test_2y_kg_yok_still_needs_p070_and_odds_band():
+def test_2y_kg_yok_still_needs_p070_and_odds_floor():
     assert R.leg_decision(_leg(1, name="2Y KG Yok", odds=1.35, p=0.86)).ok
     assert not R.leg_decision(_leg(1, name="2Y KG Yok", odds=1.35, p=0.62)).ok
-    assert not R.leg_decision(_leg(1, name="2Y KG Yok", odds=1.95, p=0.86)).ok
+    assert R.leg_decision(_leg(1, name="2Y KG Yok", odds=2.40, p=0.86)).ok
 
 
 # ---------------------------------------------------------------- 29 Kas post-mortem / Faz 1

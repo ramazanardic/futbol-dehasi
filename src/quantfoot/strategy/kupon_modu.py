@@ -1,6 +1,6 @@
 """Kupon modları — her kupon kurma yolunun ortak kapısı (21 Kasım 2026 denetimi, kullanıcı kuralı t69u/t70u/t73u).
 
-* ``banko`` (VARSAYILAN): her bacak düzeltilmiş P ≥ %70 (ön süzgeç BANKO_MIN_PROB = %65), Nesine oranı 1.20–1.80
+* ``banko`` (VARSAYILAN): her bacak düzeltilmiş P ≥ %70 (ön süzgeç BANKO_MIN_PROB = %65), Nesine oranı ≥ 1.20
   (kurarken ≥ 1.25 tercih, 1.22 altı uyarı), keskin referans zorunlu, kupon 2–5 maç (gerekçeliyse 6), toplam oran < 20,
   P(kupon) < %5 ise ret; kurulamazsa dürüst ret.
 * ``yuksek_oran``: İY/MS, İY/2Y sonucu, iki yarıda KG, skor (t100u). Keskin fiyat varsa model uyumu (≤ %15), EV
@@ -28,7 +28,7 @@ from typing import Any
 from quantfoot import settings as S
 from quantfoot.evaluation.leg_grading import recorded_leg_result
 from quantfoot.strategy.banko_guard import (BankoLeg, GuardConfig, GuardResult, check_coupon,
-                                            effective_prob, selection_family)
+                                            effective_prob, max_banko_total, selection_family)
 
 MODES = ("banko", "risk", "yuksek_oran")
 DEFAULT_MODE = "banko"
@@ -41,7 +41,7 @@ class ModePolicy:
     name: str
     min_prob: float
     prefer_min_odds: float   # kurulum anında aday tabanı (oran kayması tamponu)
-    max_leg_odds: float
+    max_leg_odds: float | None
     min_legs: int
     max_legs: int
     sharp_only: bool
@@ -379,11 +379,11 @@ def honest_line(res: GuardResult, stake: float | None = None) -> str:
 
 
 def target_reachable(target: float, mode: str = DEFAULT_MODE, leg_margin: float = 0.12) -> bool:
-    """Bu mod bu hedef orana kaba olarak ulaşabilir mi (her bacak min_prob'da, Nesine payı ≈ %12)."""
+    """Banko hedefinde toplam kuralı, diğer modlarda kaba oran tahminini uygula."""
     pol = policy(mode)
-    denom = pol.min_prob * (1.0 + leg_margin)
-    leg = pol.max_leg_odds if denom <= 0.0 else min(pol.max_leg_odds, 1.0 / denom)
-    return leg ** pol.max_legs >= target - 1e-9
+    if mode == "banko":
+        return target < S.BANKO_MAX_TOTAL_ODDS - 1e-9
+    return max_banko_total(pol.max_legs, pol.guard, leg_margin) >= target - 1e-9
 
 
 # ---------------------------------------------------------------- oynanan kupon kaydı ve açık maruziyet

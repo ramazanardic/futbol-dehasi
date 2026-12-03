@@ -71,7 +71,7 @@ def load_prematch(folder: Path, now: float, fetch=_get) -> dict[int, dict]:
 
 def annotate_banko(ops: list[dict]) -> None:
     """Canlı fırsatı banko bacak kuralıyla işaretle (kupona girecekse): piyasa P'si zorunlu,
-    düzeltilmiş P ≥ %70 (guard ön süzgeci %65), oran 1.20–1.80. Canlı model doğrulanmadığı için kupon
+    düzeltilmiş P ≥ %70 (guard ön süzgeci %65), oran ≥ 1.20. Canlı model doğrulanmadığı için kupon
     kararında yalnız ``banko_ok`` olanlar kullanılır."""
     from quantfoot.strategy import banko_guard as bg
     from quantfoot.strategy import kupon_modu as KM
