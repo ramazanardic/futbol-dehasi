@@ -382,7 +382,8 @@ ALIAS = {"man utd": "manchester united", "man united": "manchester united", "man
          "west brom": "west bromwich albion", "qpr": "queens park rangers", "leicester": "leicester city",
          "norwich": "norwich city", "stoke": "stoke city", "swansea": "swansea city", "cardiff": "cardiff city",
          "hull": "hull city", "coventry": "coventry city", "ipswich": "ipswich town", "luton": "luton town",
-         "paris sg": "paris saint germain", "rizespor": "çaykur rizespor"}
+         "paris sg": "paris saint germain", "rizespor": "çaykur rizespor",
+         "sporting lizbon": "sporting cp"}
 
 
 def variants(name: str) -> list[str]:
@@ -413,6 +414,24 @@ def match_any(name: str, names: dict | None) -> str | None:
     aliases = variants(name)
     matches = [k for k in names if any(name_similarity(k, v) == 1.0 for v in aliases)]
     return matches[0] if len(matches) == 1 else None
+
+
+def tm_match(name: str, league: str | None, recs: dict | None) -> str | None:
+    """Transfermarkt club key for ``name``. TM names carry prefixes (AS Roma, Red Bull Salzburg, 1.FC Union Berlin), so
+    besides an exact/alias match a whole-token short name is accepted, but only among the clubs of the match's own TM
+    league(s) and only when exactly one club fits."""
+    if not recs:
+        return None
+    k = match_any(name, recs)
+    if k:
+        return k
+    from quantfoot.data.absences import resolve_tm_league_codes
+
+    codes = set(resolve_tm_league_codes(league))
+    aliases = variants(name)
+    hits = [k for k, r in recs.items() if r.get("league_code") in codes
+            and any(name_similarity(k, v) >= .88 for v in aliases)]
+    return hits[0] if len(hits) == 1 else None
 
 
 # ---------------------------------------------------------------------------- takım kaydı
@@ -563,10 +582,13 @@ def research_match(m: dict, ctx: Ctx) -> dict:
             web["haber"] += [{**n, "takim": side} for n in news]
         parts[side] = {}
         recs = []
-        for src in (ctx.fpl, ctx.af, getattr(ctx, "tm", None)):
+        for src in (ctx.fpl, ctx.af):
             k = match_any(m[side], src)
             if k:
                 recs.append(src[k])
+        k = tm_match(m[side], m.get("league"), getattr(ctx, "tm", None))
+        if k:
+            recs.append(ctx.tm[k])
         lu = lineup_from_espn(m[side], espn_rec)
         if lu:
             recs.append(lu)

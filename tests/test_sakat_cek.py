@@ -109,3 +109,19 @@ def test_scrape_waits_and_retries_on_rate_limit(monkeypatch):
     monkeypatch.setattr(SC.requests, "post", post)
     assert SC.scrape("u", "k", sleep=waits.append) == ("ok", 1.0)
     assert waits == [7.0, 7.0] and len(calls) == 3
+
+
+def test_tm_match_accepts_prefixed_names_only_inside_the_match_league():
+    from quantfoot.data.web_research import tm_match
+
+    recs = {"AS Roma": {"league_code": "IT1"}, "Bologna FC": {"league_code": "IT1"},
+            "Red Bull Salzburg": {"league_code": "A1"}, "Sporting CP": {"league_code": "PO1"},
+            "SC Braga": {"league_code": "PO1"}, "FC Barcelona": {"league_code": "ES1"},
+            "Espanyol Barcelona": {"league_code": "ES1"}}
+    assert tm_match("Roma", "İtalya Serie A", recs) == "AS Roma"
+    assert tm_match("Salzburg", "Avusturya Bundesliga", recs) == "Red Bull Salzburg"
+    assert tm_match("Sporting Lizbon", "Portekiz Premier Lig", recs) == "Sporting CP"
+    assert tm_match("Barcelona", "İspanya La Liga", recs) == "FC Barcelona"
+    assert tm_match("Espanyol", "İspanya La Liga", recs) == "Espanyol Barcelona"
+    assert tm_match("Roma", "Almanya Bundesliga", recs) is None  # other league: no loose match
+    assert tm_match("Roma", None, recs) is None
