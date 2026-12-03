@@ -13,6 +13,8 @@ import datetime as dt
 import re
 from typing import Any
 
+from quantfoot.evaluation.settlement import BetResult, _pair, _stake_market, settle_result
+
 TSI = dt.timezone(dt.timedelta(hours=3))
 
 
@@ -70,6 +72,57 @@ def _half_scopes(text: str) -> set[int]:
     if re.search(r"\b(?:2Y)\b|2\.\s*YARI|IKINCI YARI", name):
         scopes.add(2)
     return scopes
+
+
+def _stake_labels(leg: dict) -> dict[tuple[str, int, int], str]:
+    labels = {}
+    for value in (leg.get("name"), leg.get("sel")):
+        label = str(value or "").strip()
+        parsed = _stake_market(label)
+        if parsed:
+            labels.setdefault(parsed, label)
+    return labels
+
+
+def stake_sensitive_leg(leg: dict) -> bool:
+    return bool(_stake_labels(leg))
+
+
+def regulation_score(result: dict) -> tuple[int, int] | None:
+    """Prefer the explicit 90-minute score; legacy FT is unsafe after extra time/penalties."""
+    extra = str(result.get("status") or "").upper() in {"UZT", "AET", "PEN", "AP"}
+    return _pair(result.get("ft90", None if extra else result.get("ft")))
+
+
+def grade_outcome(leg: dict, result: dict) -> BetResult | None:
+    """Financial result of a final leg; live decisions remain provisional and separate."""
+    labels = _stake_labels(leg)
+    if not labels:
+        verdict = grade(leg, result)
+        return BetResult.WIN if verdict is True else BetResult.LOSS if verdict is False else None
+    scope = " ".join(str(leg.get(k) or "") for k in ("market", "name", "sel"))
+    if len(labels) != 1 or _extra_time_market(scope) or _half_scopes(scope) or result.get("state") != "bitti":
+        return None
+    return settle_result(next(iter(labels.values())), {**result, "completed": True, "ft90": regulation_score(result)})
+
+
+def recorded_leg_result(leg: dict) -> BetResult | None:
+    """Read saved final grades only; do not use historical boolean rows for Asian/DNB."""
+    if leg.get("state") != "bitti" or leg.get("result_conflict") or _pair(leg.get("ft")) is None:
+        return None
+    raw = leg.get("settlement")
+    if raw is not None:
+        try:
+            outcome = BetResult(raw)
+        except (TypeError, ValueError):
+            return None
+        if outcome.binary is None and not stake_sensitive_leg(leg):
+            return None
+        return outcome
+    if stake_sensitive_leg(leg):
+        return None
+    won = leg.get("won")
+    return BetResult.WIN if won is True else BetResult.LOSS if won is False else None
 
 
 def grade(p: dict, r: dict) -> bool | None:
@@ -260,7 +313,7 @@ def grade(p: dict, r: dict) -> bool | None:
 def early_decide(p: dict, r: dict) -> bool | None:
     """Canlı maçta zaten kesinleşmiş bacaklar (ör. Üst geçti, ya da İY bitmiş).
     Yalnız matematiksel olarak kesin sonuç döner; aksi halde None."""
-    if r.get('state') != 'canlı' or _extra_time_market(f"{p.get('market') or ''} {p.get('name') or ''} {p.get('sel') or ''}"):
+    if r.get('state') != 'canlı' or r.get("result_conflict") or stake_sensitive_leg(p) or _extra_time_market(f"{p.get('market') or ''} {p.get('name') or ''} {p.get('sel') or ''}"):
         return None
     nm = (p.get('name') or '').strip()
     if nm.startswith('DEĞİL(') and nm.endswith(')'):

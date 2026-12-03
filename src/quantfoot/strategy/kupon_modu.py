@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from quantfoot import settings as S
+from quantfoot.evaluation.leg_grading import recorded_leg_result
 from quantfoot.strategy.banko_guard import (BankoLeg, GuardConfig, GuardResult, check_coupon,
                                             effective_prob, selection_family)
 
@@ -266,7 +267,7 @@ def open_exposure(area: Path | None = None, coupons: Sequence[dict] | None = Non
             continue
         current_matches = set()
         for leg in c.get("legs") or []:
-            if leg.get("won") is not None:
+            if recorded_leg_result(leg) is not None:
                 continue
             times = []
             for field in ("kickoff_iso", "kickoff_utc", "ko", "kickoff"):
