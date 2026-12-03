@@ -438,6 +438,14 @@ def main(argv: list[str] | None = None) -> int:
                                      date_filter=args.tarih)
         except Exception as exc:  # noqa: BLE001 — ölçüm hatası görünür; kupon üretimi bundan bağımsız
             print(f"[clv] maç önü kayıt/güncelleme tamamlanamadı: {exc}", file=sys.stderr)
+    if not args.kuru:
+        try:  # CLV raporu (takip/clv_raporu.md): yalnız ölçüm; hatası ya da gecikmesi hattın sonucunu değiştirmez
+            r = subprocess.run([sys.executable, str(ROOT / "scripts" / "clv_rapor.py")], cwd=ROOT,
+                               env=os.environ.copy(), timeout=600)
+            if r.returncode != 0:
+                print(f"[clv] rapor üretilemedi (çıkış {r.returncode}); kupon etkilenmez.", file=sys.stderr)
+        except (OSError, subprocess.SubprocessError) as exc:
+            print(f"[clv] rapor üretilemedi: {exc}; kupon etkilenmez.", file=sys.stderr)
     if b is not None and not args.kuru:
         used = b.used()
         if used is None:
