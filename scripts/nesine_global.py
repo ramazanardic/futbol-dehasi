@@ -36,12 +36,13 @@ from quantfoot.settings import MAX_PLAUSIBLE_EV as SETTINGS_MAX_PLAUSIBLE_EV
 from quantfoot.settings import MAX_PRICE_AGE_H, REFERENCE_LOAD_AGE_H
 from quantfoot.settings import MARGIN_TILT, SHARP_SOURCE_PREFIXES
 from quantfoot.data import fotmob
+from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates
 from quantfoot.data.absences import fetch_matchday_absences, format_tm_absence_brief
 from quantfoot.data import web_research
 from quantfoot.data.api_football import fetch_api_football_references
 from quantfoot.data.api_budget import DEFAULT_DIR as API_BUDGET_DIR, default_budget
 from quantfoot.data.live_espn import fetch_espn_slate
-from quantfoot.data.match_dossier import CachedHttp
+from quantfoot.data.match_dossier import CachedHttp, select_named_fixture
 from quantfoot.data.match_research import espn_events, fpl_availability, motivation, research, staleness_flags
 from quantfoot.data.nesine import TSI, betting_day, fetch_bulletin, league_names, market_overrounds, parse_bulletin
 from quantfoot.data.oddsmath import (
@@ -88,7 +89,10 @@ def _fixture_traits(league: str, home: str, away: str) -> tuple[bool, bool, str]
 
 def _fixture_rank(event, ref: dict, ev_traits: tuple[bool, bool, str], ref_traits: tuple[bool, bool, str],
                   max_hours: float, threshold: float) -> tuple[float, float, bool] | None:
-    distance = abs((ref["kickoff"] - event.kickoff).total_seconds())
+    expected, observed = fixture_time(event.kickoff), fixture_time(ref.get("kickoff"))
+    if expected is None or observed is None:
+        return None
+    distance = abs((observed - expected).total_seconds())
     if distance > max_hours * 3600 or ev_traits[:2] != ref_traits[:2]:
         return None
     sh, sa = _sim(event.home, ref["home"]), _sim(event.away, ref["away"])
@@ -544,16 +548,32 @@ def global_references(max_age_hours: float = REFERENCE_LOAD_AGE_H) -> tuple[list
     return refs, generated
 
 
+def _espn_date_keys(events: list) -> list[str]:
+    # Date buckets can be US Eastern rather than UTC. Prices still match on absolute kickoff.
+    return [day.isoformat() for day in provider_dates((e.kickoff for e in events), (UTC, EASTERN))]
+
+
+def _fotmob_research_pool(fm, events: list) -> list[dict]:
+    dates = provider_dates((e.kickoff for e in events), (ISTANBUL, UTC))
+    return [match for day in dates for match in fotmob.parse_matches(fm.matches_on(day, ttl_s=1800))]
+
+
 def espn_references(dates: list[str]) -> list[dict]:
     refs = []
+    seen = set()
     for d in dates:
         for f in fetch_espn_slate(d.replace("-", "")):
-            if not f.cur_1x2:
+            kickoff = fixture_time(f.date_utc)
+            if not f.cur_1x2 or kickoff is None:
                 continue
+            key = (str(f.event_id), f.home_team, f.away_team, kickoff)
+            if key in seen:
+                continue
+            seen.add(key)
             refs.append({
                 "source": "ESPN (DraftKings/ESPN BET)",
                 "home": f.home_team, "away": f.away_team,
-                "kickoff": dt.datetime.fromisoformat(f.date_utc.replace("Z", "+00:00")),
+                "kickoff": kickoff,
                 "x12": list(f.cur_1x2),
                 "ou": (float(f.ou_line), list(f.ou_odds)) if f.ou_line is not None and f.ou_odds and float(f.ou_line) % 1 == 0.5 else None,
             })
@@ -994,8 +1014,13 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                     *, all_upcoming: bool = False) -> None:
     """Add ESPN research (form, table, rest, line-ups, absences) to priced matches; flag stale prices."""
     pool = []
-    for d in (day - dt.timedelta(days=1), day, day + dt.timedelta(days=1)):
-        pool += [{**x, "source": "ESPN"} for x in espn_events(d.strftime("%Y%m%d"))]
+    seen = set()
+    for d in _espn_date_keys(events):
+        for x in espn_events(d.replace("-", "")):
+            key = (x.get("id"), x.get("home"), x.get("away"), x.get("kickoff"))
+            if key not in seen:
+                seen.add(key)
+                pool.append({**x, "source": "ESPN"})
     by_code = {e.code: e for e in events}
     jobs = {}
     now = dt.datetime.now(TSI)
@@ -1005,7 +1030,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
         extra = all_upcoming and rec.get("price_tier") != "ozel_bahis" and event.kickoff > now
         if not (priced or extra):
             continue
-        hit, _ = _match(event, pool, league=rec.get("league", ""))
+        hit = select_named_fixture(pool, event.home, event.away, kickoff=event.kickoff)
         if hit:
             jobs[rec["code"]] = hit["id"]
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -1061,8 +1086,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
     if fotmob.enabled():
         try:
             fm = fotmob.FotMob(CachedHttp(ROOT / "data" / "cache" / "fotmob"), delay_s=0.45)
-            fm_day = fm.matches_on(day, ttl_s=1800)
-            fm_list = fotmob.parse_matches(fm_day) if fm_day else []
+            fm_list = _fotmob_research_pool(fm, events)
             if fm_list:
                 fetched_fm = 0
                 for rec in out:
@@ -1136,7 +1160,7 @@ def analyze_day(
     events = [e for e in parse_bulletin(payload) if betting_day(e.kickoff) == date]
     real_events = [e for e in events if not is_synthetic_special(leagues.get(e.league_code, ""), e.home)]
     sharp, generated = global_references()
-    espn = espn_references([day.isoformat(), nxt.isoformat()])
+    espn = espn_references(_espn_date_keys(real_events))
     om_refs = (
         fetch_oddsmath_references(real_events, [day.isoformat(), nxt.isoformat()], league_lookup=leagues)
         if use_oddsmath

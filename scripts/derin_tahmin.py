@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derin_arastirma as dr  # noqa: E402
 
 sys.path.insert(0, str(dr.ROOT / "src"))
+from quantfoot.data.fixture_time import fixture_time, recorded_kickoff  # noqa: E402
 
 AREA = dr.AREA
 TSI = dr.TSI
@@ -153,7 +154,10 @@ def in_window(kickoff: str, window: str | None) -> bool:
     if not window:
         return True
     lo, hi = parse_window(window).split("-")
-    t = kickoff[11:16]
+    stamp = fixture_time(kickoff, legacy_istanbul=True)
+    if stamp is None:
+        return False
+    t = stamp.astimezone(TSI).strftime("%H:%M")
     return lo <= t <= hi if lo <= hi else (t >= lo or t <= hi)
 
 
@@ -164,12 +168,13 @@ def research_day(date: str, n_cand: int, workers: int = 2, window: str | None = 
     cutoff = now if all_upcoming else now + dt.timedelta(minutes=5)
     todo = [m for m in data["matches"]
             if (m.get("status") == "fiyatlandı" or (all_upcoming and m.get("price_tier") != "ozel_bahis"))
-            and in_window(m["kickoff"], window) and dt.datetime.fromisoformat(m["kickoff_iso"]) > cutoff]
+            and (ko := recorded_kickoff(m)) is not None and ko > cutoff and in_window(ko, window)]
 
     def one(m):
         legs = candidates(m, n_cand) if m.get("status") == "fiyatlandı" else []
         row = dr.research_match(m, legs) if (legs or all_upcoming) else {"code": m["code"], "match": f"{m['home']} - {m['away']}",
-                                                         "kickoff": m["kickoff"], "league": m["league"], "legs": [], "espn": False}
+                                                         "kickoff": m["kickoff"], "kickoff_iso": m.get("kickoff_iso"),
+                                                         "league": m["league"], "legs": [], "espn": False}
         cand = {x["name"]: x for x in legs}
         for x in row["legs"]:
             c = cand[x["name"]]
@@ -224,14 +229,17 @@ def update_table(date: str, rows: list[dict]) -> int:
     changed = []
     for t in table:
         r = by.get(str(t.get("nesine_kodu")))
-        if not r or not r.get("kickoff"):
+        if not r or (kickoff := recorded_kickoff(r)) is None:
             continue
-        kickoff = dt.datetime.fromisoformat(r["kickoff"])
-        if kickoff.tzinfo is None:
-            kickoff = kickoff.replace(tzinfo=TSI)
-        # A replay can use research from before the fixture was rescheduled.
-        if t.get("saat"):
-            clock = dt.time.fromisoformat(t["saat"])
+        # Prefer an absolute schedule when available; legacy table clocks belong to the TSİ betting day.
+        if t.get("kickoff_iso") or t.get("kickoff_utc"):
+            if recorded_kickoff(t) != kickoff:
+                continue
+        elif t.get("saat"):
+            try:
+                clock = dt.time.fromisoformat(t["saat"])
+            except ValueError:
+                continue
             match_day = dt.date.fromisoformat(date) + dt.timedelta(days=int(clock.hour < 7))
             recorded = dt.datetime.combine(match_day, clock, tzinfo=TSI)
             if kickoff != recorded:

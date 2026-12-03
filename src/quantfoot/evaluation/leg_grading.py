@@ -13,6 +13,7 @@ import datetime as dt
 import re
 from typing import Any
 
+from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
 from quantfoot.evaluation.settlement import BetResult, _pair, _stake_market, settle_result
 
 TSI = dt.timezone(dt.timedelta(hours=3))
@@ -466,23 +467,25 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
     from quantfoot.data.fotmob import find_match, parse_details
     cache = {} if cache is None else cache
     code = leg.get("code")
-    if code in cache:
-        return cache[code]
-    ko = None
-    if leg.get("ko"):
-        try:
-            ko = dt.datetime.strptime(str(leg["ko"])[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TSI)
-        except ValueError:
-            ko = None
-    cand = fm_list
-    if ko:
-        cand = [m for m in fm_list if m.get("utc") and abs((dt.datetime.fromisoformat(m["utc"].replace("Z", "+00:00")) - ko).total_seconds()) <= window_h * 3600]
-    ov = (overrides or {}).get(code) or (overrides or {}).get(str(code))
-    mm = next((m for m in fm_list if m["id"] == ov), None) if ov else None
+    ko = recorded_kickoff(leg)
     home, away = leg.get("home"), leg.get("away")
     if (not home or not away) and leg.get("match") and " - " in leg["match"]:
         home, away = leg["match"].split(" - ", 1)
-    mm = mm or find_match(cand, home or "", away or "", 0.6)
+    key = (code, ko, home, away)
+    if key in cache:
+        return cache[key]
+    r_unmatched = {"fotmob_id": None, "state": "eşleşmedi"}
+    if ko is None:
+        return r_unmatched  # explicit time is needed for course of a specific match
+    cand = [m for m in fm_list if (when := fixture_time(m.get("utc"))) is not None
+            and abs((when - ko).total_seconds()) <= window_h * 3600]
+    ov = (overrides or {}).get(code) or (overrides or {}).get(str(code))
+    if ov:
+        matches = [m for m in cand if str(m["id"]) == str(ov)]
+        distinct = {(m.get("utc"), m.get("home"), m.get("away")) for m in matches}
+        mm = matches[0] if len(distinct) == 1 else None
+    else:
+        mm = find_match(cand, home or "", away or "", 0.72, kickoff=ko)
     r: dict = dict(fotmob_id=None, state="eşleşmedi")
     if mm:
         r.update(fotmob_id=mm["id"], fm_match=f"{mm['home']} - {mm['away']}",
@@ -502,7 +505,7 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
             r["reason"] = reason.get("short") if isinstance(reason, dict) else None
             if phase == "VOID":
                 r["state"] = "iptal"
-                cache[code] = r
+                cache[key] = r
                 return r
 
             def marker(tags):
@@ -538,7 +541,7 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
                 r["state"], r["score"], r["minute"] = "bitti", r.get("ft") or r["score"], None
             elif st.get("ongoing") or mm["ongoing"]:
                 r["state"], r["score"] = "canlı", pd.get("score") or r["score"]
-    cache[code] = r
+    cache[key] = r
     return r
 
 

@@ -12,6 +12,8 @@ from typing import Any, Iterable
 
 import requests
 
+from quantfoot.data.fixture_time import fixture_time
+
 ODDSPAPI_BASE = "https://api.oddspapi.io/v4"
 
 _SHARP_BOOKS: tuple[tuple[str, int, str], ...] = (
@@ -51,9 +53,8 @@ def parse_oddspapi_fixtures(
         lg = str(fx.get("tournamentName") or fx.get("league") or "")
         if not (home and away and ko_raw):
             continue
-        try:
-            ko = dt.datetime.fromisoformat(str(ko_raw).replace("Z", "+00:00"))
-        except ValueError:
+        ko = fixture_time(ko_raw)
+        if ko is None:
             continue
 
         books = fx.get("bookmakerOdds") or fx.get("odds") or {}

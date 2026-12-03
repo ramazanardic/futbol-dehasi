@@ -33,6 +33,7 @@ from quantfoot.evaluation.leg_grading import (  # noqa: E402
 from quantfoot.evaluation.settlement import (  # noqa: E402
     BetResult, _pair, accumulator_return, decimal_odds, money_amount,
 )
+from quantfoot.data.fixture_time import ISTANBUL, UTC, provider_dates, recorded_kickoff  # noqa: E402
 from quantfoot.paths import ai_area  # noqa: E402
 from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 
@@ -141,9 +142,10 @@ def _ticket_legs(ticket: dict) -> list[dict]:
     legs = ticket["legs"]
     out = []
     for leg in legs:
-        ko = leg.get("ko") or leg.get("kickoff") or ""
+        ko = recorded_kickoff(leg)
         out.append({"code": leg.get("code"), "match": leg.get("match"), "home": leg.get("home"), "away": leg.get("away"),
-                    "league": leg.get("league"), "ko": str(ko)[:16], "market": leg.get("market"),
+                    "league": leg.get("league"), "ko": ko.astimezone(ISTANBUL).strftime("%Y-%m-%d %H:%M") if ko else "",
+                    "kickoff_iso": ko.isoformat() if ko else None, "market": leg.get("market"),
                     "sel": leg.get("sel") or leg.get("selection"), "name": leg.get("name") or leg.get("selection"),
                     "odds": float(leg["odds"]), "p": float(leg.get("p") or leg.get("probability") or 0),
                     "p_market": leg.get("p_market") or leg.get("market_prob"), "live": bool(leg.get("live"))})
@@ -306,18 +308,19 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
         print("Açık kupon yok.")
         print("\n".join(summary_lines(coupons)))
         return
-    days = sorted({str(leg.get("ko", ""))[:10] for c in todo for leg in c["legs"] if _needs_result(leg) and leg.get("ko")})
+    outstanding = [recorded_kickoff(leg) for c in todo for leg in c["legs"] if _needs_result(leg)]
+    days = provider_dates(outstanding, (ISTANBUL, UTC), tolerance_min=45)
     fm = FotMob(CachedHttp(area / "defter" / "fotmob_cache"), delay_s=0.7)
     fm_list: list[dict] = []
     seen_days = set()
-    for d in days:
-        for day in (dt.date.fromisoformat(d), dt.date.fromisoformat(d) + dt.timedelta(days=1)):
-            if day not in seen_days and day <= dt.date.today() + dt.timedelta(days=1):
-                seen_days.add(day)
-                fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
+    for day in days:
+        if day <= dt.datetime.now(ISTANBUL).date() + dt.timedelta(days=1):
+            seen_days.add(day)
+            fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
     overrides = {int(k): v for k, v in (json.loads(args.eslesme) if args.eslesme else {}).items()}
     cache: dict = {}
-    official = fetch_results(sorted(day.isoformat() for day in seen_days)) if seen_days else {}
+    official_days = provider_dates(outstanding, (ISTANBUL,))
+    official = fetch_results([day.isoformat() for day in official_days]) if official_days else {}
     results = {}
     for c in todo:
         for leg in c["legs"]:

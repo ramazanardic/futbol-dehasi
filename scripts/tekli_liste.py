@@ -18,6 +18,8 @@ import datetime as dt
 import re
 from pathlib import Path
 
+from quantfoot.data.fixture_time import ISTANBUL, fixture_time, recorded_kickoff
+
 ROOT = Path(__file__).resolve().parents[1]
 FORM_CSV = ROOT / "data" / "form" / "takim_son120_form.csv"
 HARD_MIN_P = 0.60
@@ -113,7 +115,7 @@ def build_list(pools: list[list[dict]], min_odds: float, n: int) -> list[dict]:
 def to_markdown(date: str, min_odds: float, rows: list[dict], n: int, *,
                 candidate_count: int | None = None,
                 live_verified: bool = True, as_of: dt.datetime | None = None) -> str:
-    ts = as_of or dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
+    ts = (fixture_time(as_of, legacy_istanbul=True) or dt.datetime.now(ISTANBUL)).astimezone(ISTANBUL)
     L = [f"# Tekli liste — {date}, oran ≥ {min_odds:.2f}, en iyi {n}", "",
          f"Üretim: {ts:%Y-%m-%d %H:%M} TSİ. Maç başına 1 seçim; her maçta oranı ≥ {min_odds:.2f} olan "
          "izinli bütün pazarlardan en yüksek kalibre P seçildi. Başa baş P = 1 / oran; EV gerçekleşmiş getiri değildir.", "",
@@ -125,7 +127,9 @@ def to_markdown(date: str, min_odds: float, rows: list[dict], n: int, *,
     for i, r in enumerate(rows, 1):
         alts = "; ".join(f"{a['name']} %{100 * a['p']:.0f} @ {a['odds']:.2f}" for a in r["alternatifler"]) or "başka uygun seçim yok"
         home, away = (r["match"].split(" - ", 1) + [""])[:2]
-        L.append(f"| {i} | {r['kickoff'][11:16]} | {r['match']} | {r['league']} | {r['name']} | {r['odds']:.2f} | %{100 * r['p']:.1f} | "
+        kickoff = recorded_kickoff(r)
+        clock = kickoff.astimezone(ISTANBUL).strftime("%H:%M") if kickoff else "—"
+        L.append(f"| {i} | {clock} | {r['match']} | {r['league']} | {r['name']} | {r['odds']:.2f} | %{100 * r['p']:.1f} | "
                  f"%{100/r['odds']:.1f} | %{100*(r['p']*r['odds']-1):+.1f} | {alts} | {form_note(home, away)} | {context_note(r)} |")
     if not rows:
         L.append("| — | — | Kurala uyan seçim yok (kural gevşetilmedi) | | | | | | | | | |")

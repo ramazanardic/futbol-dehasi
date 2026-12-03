@@ -105,18 +105,24 @@ def select_named_fixture(matches: list[dict], home: str, away: str, min_score: f
     if kickoff is not None and expected is None:
         return None
     best_by_id = {}
+    claimed = {}
     conflicts = set()
     for m in matches:
         if not isinstance(m, dict) or not m.get("id"):
-            continue
-        score = min(team_match_score(home, m.get("home")), team_match_score(away, m.get("away")))
-        if score < min_score:
             continue
         when = aware_timestamp(m.get("utc") or m.get("kickoff"))
         gap = abs((when - expected).total_seconds()) if expected and when else None
         if expected and (gap is None or gap > 45 * 60):
             continue
         ident = str(m["id"])
+        if m.get("home") and m.get("away"):
+            previous = claimed.setdefault(ident, (m["home"], m["away"], when))
+            if when != previous[2] or min(team_match_score(previous[0], m["home"]),
+                                          team_match_score(previous[1], m["away"])) < .82:
+                conflicts.add(ident)
+        score = min(team_match_score(home, m.get("home")), team_match_score(away, m.get("away")))
+        if score < min_score:
+            continue
         rank = (score, -(gap or 0))
         if ident in best_by_id and best_by_id[ident][2] != when:
             conflicts.add(ident)

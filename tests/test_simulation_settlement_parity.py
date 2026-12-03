@@ -70,9 +70,9 @@ def test_provider_extra_time_finisher_does_not_promote_display_score(monkeypatch
     from quantfoot.evaluation.leg_grading import fetch_result
     from quantfoot.data import fotmob
 
-    monkeypatch.setattr(fotmob, "find_match", lambda *args: {
-        "id": 51, "home": "A", "away": "B", "finished": True, "ongoing": False, "hg": 2, "ag": 1
-    })
+    kickoff = "2026-11-28T19:00:00Z"
+    fixture = {"id": 51, "home": "A", "away": "B", "finished": True, "ongoing": False,
+               "hg": 2, "ag": 1, "utc": kickoff}
     monkeypatch.setattr(fotmob, "parse_details", lambda _: {"score": [2, 1], "red": [None, 0]})
     class Fake:
         def details(self, *a, **kw):
@@ -81,7 +81,7 @@ def test_provider_extra_time_finisher_does_not_promote_display_score(monkeypatch
                         {"type": "Half", "halfStrShort": "HT", "homeScore": 1, "awayScore": 1},
                         {"type": "Half", "halfStrShort": "FT", "homeScore": 2, "awayScore": 1},
                     ]}}}}
-    r = fetch_result({"code": 123, "home": "A", "away": "B"}, Fake(), [])
+    r = fetch_result({"code": 123, "home": "A", "away": "B", "kickoff_iso": kickoff}, Fake(), [fixture])
     assert r["status"] == "AET" and r.get("ft") is None and "reds" not in r
     assert grade({"name": "MS 1"}, r) is None
 

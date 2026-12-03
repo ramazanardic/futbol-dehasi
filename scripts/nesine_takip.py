@@ -22,10 +22,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI, _match  # noqa: E402
+from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI  # noqa: E402
 
+from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates, recorded_kickoff  # noqa: E402
 from quantfoot.data.match_research import espn_events  # noqa: E402
-from quantfoot.data.nesine import confirmed_result_scores, fetch_results as fetch_nesine_results  # noqa: E402
+from quantfoot.data.nesine import betting_day, confirmed_result_scores, fetch_results as fetch_nesine_results  # noqa: E402
 from quantfoot.evaluation.coupon_history import LEGACY_LAST_DAY, recorded_outcomes, settled_coupon_history, valid_number  # noqa: E402
 from quantfoot.evaluation.settlement import (  # noqa: E402
     BetResult, accumulator_return, decimal_odds, enrich_results_stats, fetch_espn_result, merge_stats,
@@ -47,12 +48,14 @@ def _event_ids(day: str, store: dict) -> dict[str, str]:
     ids = {code: rec["espn_event"] for code, rec in store.items() if rec.get("espn_event")}
     missing = {c: r for c, r in store.items() if c not in ids}
     if missing:
-        d = dt.date.fromisoformat(day)
-        pool = [x for k in (-1, 0, 1) for x in espn_events((d + dt.timedelta(days=k)).strftime("%Y%m%d"))]
+        from quantfoot.data.match_dossier import select_named_fixture
+        kickoffs = {c: recorded_kickoff(r) for c, r in missing.items()}
+        dates = provider_dates(kickoffs.values(), (UTC, EASTERN), tolerance_min=45)
+        pool = [x for d in dates for x in espn_events(d.strftime("%Y%m%d"))]
         for code, rec in missing.items():
-            ev = type("E", (), {"home": rec["home"], "away": rec["away"],
-                                "kickoff": dt.datetime.fromisoformat(rec["kickoff_iso"])})
-            hit, _ = _match(ev, pool)
+            if kickoffs[code] is None:
+                continue
+            hit = select_named_fixture(pool, rec["home"], rec["away"], kickoff=kickoffs[code])
             if hit:
                 ids[code] = hit["id"]
     return ids
@@ -103,8 +106,9 @@ def settle_day(day: str) -> dict:
         results[code] = rec
     index = []
     for code, rec in store.items():
+        ko = recorded_kickoff(rec)
         item = {"code": code, "home": rec.get("home"), "away": rec.get("away"),
-                "date": rec.get("kickoff_iso", day)[:10]}
+                "date": ko.astimezone(ISTANBUL).date().isoformat() if ko else day}
         index.append(item)
     ids = _event_ids(day, store)
     for item in index:
@@ -198,15 +202,18 @@ ALIASES = {"+6 Gol": "6+ Gol"}
 
 def _system_prob(code: str, sel: str, kickoff: str) -> float | None:
     """The system's last pre-kick-off probability for a played leg (betting day 07:00-07:00)."""
-    try:
-        ko = dt.datetime.fromisoformat(kickoff.strip())
-    except ValueError:
+    ko = fixture_time(kickoff, legacy_istanbul=True)
+    if ko is None:
         return None
-    day = (ko.date() if ko.hour >= 7 else ko.date() - dt.timedelta(days=1)).isoformat()
+    day = betting_day(ko)
     path = day_dir(day) / PREDICTIONS_FILE
     if not code or not path.exists():
         return None
     rec = json.loads(path.read_text(encoding="utf-8")).get(code) or {}
+    if any(rec.get(field) for field in ("kickoff_iso", "kickoff_utc", "ko", "kickoff")):
+        saved = recorded_kickoff(rec)
+        if saved is None or abs((saved - ko).total_seconds()) >= 60:
+            return None
     v = (rec.get("s") or {}).get(sel)
     return v[0] if v else None
 
@@ -222,8 +229,9 @@ def played_coupons() -> list[dict]:
         espn_cache = json.loads(espn_path.read_text(encoding="utf-8")) if espn_path.exists() else {}
         rows = list(csv.DictReader(f.open(encoding="utf-8")))
         codes = {r.get("nesine_code") for r in rows if r.get("nesine_code")}
-        need = sorted({r["kickoff"][:10] for r in rows if r.get("nesine_code") and r.get("kickoff")
-                       and not (cache.get(r["nesine_code"]) or {}).get("completed")})
+        need = sorted({ko.astimezone(ISTANBUL).date().isoformat() for r in rows if r.get("nesine_code")
+                       and not (cache.get(r["nesine_code"]) or {}).get("completed")
+                       and (ko := recorded_kickoff(r)) is not None})
         if need:
             cache.update({str(k): v for k, v in fetch_nesine_results(need).items() if str(k) in codes})
         for r in rows:
