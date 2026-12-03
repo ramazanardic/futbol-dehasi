@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Yüksek oranlı pazarlar: kesin skor, İY skoru, İY/MS, 2Y KG — ANALİZ katmanı (korner banko ailesine taşındı: scripts/korner_olcum.py).
 
-Banko kupona GİRMEZ (KURALLAR.md: İY/MS, skor, KG banko kuponda yasak). Günlük akışa bağlı değildir;
+Bu araştırma komutu kupon üretmez. Bu pazarlar genel kupon akışındaki sayısal/veri kurallarıyla değerlendirilebilir. Günlük akışa bağlı değildir;
 yalnız bu komut açıkça çalıştırılınca çalışır.
 
     # sızıntısız ileri-yürüyen test + rapor + kalibrasyon dosyası
@@ -218,7 +218,7 @@ def backtest(args: argparse.Namespace) -> None:
 
 def render_md(res: dict) -> str:
     L = [f"# Yüksek oranlı pazarlar — sızıntısız ileri-yürüyen test ({res['tarih']})", "",
-         ("Analiz katmanı: **banko kupona girmez** (KURALLAR.md, İY/MS-skor-KG yasak). Günlük akışta yok; yalnız "
+         ("Analiz katmanı: **kupon üretmez**. Bu pazarların kupon uygunluğu güncel KURALLAR.md eşiklerine bağlıdır. Yalnız "
           "`scripts/yuksek_oran_pazarlar.py` açıkça çalıştırılınca."), "",
          (f"- Doğrulama (hiperparametre seçimi): {res['dogrulama'][0]} – {res['dogrulama'][1]}; "
           f"**test: {res['test_baslangic']} sonrası** (son 2+ sezon). Takım oranları her hafta yalnız o tarihten önceki "

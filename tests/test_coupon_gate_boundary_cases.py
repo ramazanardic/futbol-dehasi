@@ -21,12 +21,13 @@ def test_policy_uses_the_same_market_for_equivalent_spellings(name, league):
     legs = _legs()
     legs[0].update(name=name, league=league)
     result = km.guard_legs(legs, at_selection=False)
-    assert not result.ok
+    assert result.ok
 
 
-def test_market_without_measured_league_list_stays_closed():
+def test_market_without_measured_league_list_keeps_numeric_floor():
     policy = {"secimler": {"3.5 Alt": {"banko_min_p": .75, "yalniz_olculen_lig": True}}}
-    assert policy_reason("3.5 Alt", .85, "İngiltere Premier Lig", banko=True, policy=policy)
+    assert policy_reason("3.5 Alt", .85, "İngiltere Premier Lig", banko=True, policy=policy) is None
+    assert policy_reason("3.5 Alt", .72, "İngiltere Premier Lig", banko=True, policy=policy)
 
 
 def test_exact_key_is_required_if_supplied():

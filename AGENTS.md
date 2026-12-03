@@ -1,7 +1,7 @@
 # Yapay zekâ çalışma kuralı (futbol-dehası) — her yapay zekâ için tek ortak sözleşme (v4)
 
 > **ÖNCE [KURALLAR.md](KURALLAR.md):** Ramazan'ın kupon kuralları (P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak ·
-> 2–5 bacak, en çok 6 · yasak aileler · banko yoksa dürüst ret · 20+ oranlı kupon yok · kendi sonucunu yazma yasak).
+> 2–5 bacak, en çok 6 · bütün bahis aileleri değerlendirilir · banko yoksa dürüst ret · 20+ oranlı kupon yok · kendi sonucunu yazma yasak).
 > Bu belgeyle çelişirse KURALLAR.md geçerlidir. Adım adım kupon rehberi: [KUPON_REHBERI.md](KUPON_REHBERI.md). Hedef oranlı kupon: `python scripts/kupon_kur.py --hedef 10 --bacak 5` (sert P ≥ 0,60, tercih 0,65; banko 0,70; ulaşılamazsa kurulmaz). Tek komut: `python scripts/gunluk_kupon.py --tarih <gün>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`. 29 Kas (Ramazan): **çifte şans, 0.5 Alt ve 1.5 Alt** (maç, İY/2Y, Ev/Dep, kombine parça) sistemden tamamen kalktı; pazar eşikleri `data/calibration/pazar_politikasi.json` (3.5 Alt banko P ≥ 0,75, korner Alt banko'da yok). Tekli liste: `python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5`. 29 Kas (Ramazan onayı): **Ev/Dep 0.5/1.5/2.5 Üst** kuponlara açık — her modda P ≥ 0,70, banko oranı ≥ 1,20, `pazar_politikasi.json` eşik/kapalı lig (Ev 1.5 Üst G1; Dep 1.5 Üst F1/G1/SC0). Takım golü Alt, Gol Atar/Atamaz, İY takım golü, kombine parça, KG Yok ve diğer yasaklar aynen. 29 Kas (t287u): **KG Var** banko DIŞI (hedef oranlı kupon, tekli liste) P ≥ 0,60 ile açık; banko'da yasak. KG Yok, kombine parça olarak KG ve diğer yasaklar aynen.
 
 > **TÜM YAPAY ZEKÂLAR AYNI ORTAK SİSTEMDEN, AYNI ŞEKİLDE ÇALIŞIR (kullanıcı kuralı, 23 Kasım 2026):**
@@ -17,7 +17,7 @@
 > 4. **Ertesi gün ortak nesnel karne:** `python scripts/gun_degerlendirme.py --tarih <YYYY-AA-GG>`
 >    (notu hiçbir yapay zekâ kendisi vermez).
 >
-> **Banko kupon kuralları tek yerde: [KURALLAR.md](KURALLAR.md)** (P, oran aralığı, bacak sayısı, yasak aileler, dürüst ret, sigorta). Burada tekrarlanmaz; çelişki olursa KURALLAR.md geçerlidir.
+> **Banko kupon kuralları tek yerde: [KURALLAR.md](KURALLAR.md)** (P, oran aralığı, bacak sayısı, bütün bahis aileleri değerlendirilir, dürüst ret, sigorta). Burada tekrarlanmaz; çelişki olursa KURALLAR.md geçerlidir.
 > Her kuponda toplam oran, toplam tutma olasılığı, EV uyarısı ve portföy yoğunlaşması yazılır; `market_diagnosis` kalkanları kodda aktiftir.
 > Kullanıcı açıkça isterse sistem kuponları `quantfoot.coupons.system_builder`, ekstrem gol taraması
 > `scripts/ekstrem_gol_analiz.py` ortak modülleriyle üretilir. Kullanıcı onayı olmadan bahis oynanmaz, para

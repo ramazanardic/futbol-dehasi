@@ -281,7 +281,6 @@ def diagnose_selection(
     if family == "Tek/Çift" or cname in ("Tek", "Çift", "İY Tek", "İY Çift", "2Y Tek", "2Y Çift"):
         # 22 Kas: İY Çift 26/58 (%44,8 vs P %56,4 = -11,6p); parite pazarları yüksek varyanslı gürültüdür
         p_adj = max(0.0, p_adj - 0.06)
-        reasons.append(f"{cname}: Tek/Çift yüksek varyanslı parite gürültüsüdür (22 Kas: İY Çift %44,8 vs P %56,4, -11,6p)")
 
     # ------------------------------------------------------------------ 1. Karşılıklı Gol (KG Var / KG Yok)
     elif family == "Karşılıklı gol":
@@ -507,14 +506,11 @@ def diagnose_selection(
     elif family == "İlk yarı":
         if cname == "İY ÇŞ 12":
             # 22 Kas 428 maç: İY ÇŞ 12 genel 48/99 (%48,5, -14,4p); en ekstrem xG≥3.20 dilimi bile 8/15 (%53,3, -11,9p, ROI -%33,3)!
-            # Kuponlarda koşulsuz yasak; analizde ağır ceza.
+            # Keep the historical penalty, not an unconditional family veto.
             p_adj = max(0.0, p_adj - 0.10)
-            if for_coupon:
-                reasons.append("İY ÇŞ 12 kupon katili (22 Kas: 48/99 = %48,5, ekstrem dilim bile 8/15 = %53,3 — banko kuponda yasak)")
-            else:
-                diff_mu = abs(mu_h - mu_a) if (mu_h is not None and mu_a is not None) else None
-                if (mu_tot is None or mu_tot < 3.20) or (diff_mu is None or diff_mu < 1.10):
-                    reasons.append("İY ÇŞ 12 gizli ilk-yarı beraberlik tuzağı (22 Kas: %48,5, -14,4p)")
+            diff_mu = abs(mu_h - mu_a) if (mu_h is not None and mu_a is not None) else None
+            if (mu_tot is None or mu_tot < 3.20) or (diff_mu is None or diff_mu < 1.10):
+                reasons.append("İY ÇŞ 12 gizli ilk-yarı beraberlik tuzağı (22 Kas: %48,5, -14,4p)")
         elif cname in ("İY ÇŞ X2", "İY ÇŞ 02", "İY ÇŞ 1X", "İY ÇŞ 10"):
             # 22-24 Kas: İY ÇŞ X2/1X karşı tarafın xG'si >= 1.50, simetrik çift-hücum (min_mu >= 1.42) veya steam >= 5.0p iken çöküyor
             opp_mu_1h = mu_h if cname in ("İY ÇŞ X2", "İY ÇŞ 02") else mu_a

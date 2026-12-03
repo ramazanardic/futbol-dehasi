@@ -91,25 +91,20 @@ python scripts/nesine_kupon.py --hedef 10 --bacak 5 --tarih YYYY-AA-GG --mod ris
 - Tam `--bacak N` veya `--en-fazla-bacak N`. Günün fiyatlı bütün izinli maçları taranır; hedefe ulaşan kombinasyonlar arasında **birleşik tutma olasılığı (kalibre P çarpımı) en yüksek** olan seçilir (knapsack / Σ log P).
 - Banko modunda bacak tabanı **P ≥ 0,70** kalır.
 - Banko dışı hedef oranlı kuponda sert taban **P ≥ 0,60**, tercih **P ≥ 0,65**. Önce 0,65 ile kurulur; olmazsa 0,60 denenir. Yine olmazsa kupon **yazılmaz**. Uyarı çıktının **önünde** durur; daha düşük hedef veya daha geniş zaman penceresi önerilir. 29 Kas sabah dersi: Ev İY 0.5 Alt (~%55) ve Iwaki Ev 1.5 Alt (~%53) yattı.
-- Her maçta izinli **bütün** fiyatlı aileler yarışır (MS, takım golü değil yasaklar, yarı, korner, kart, İY/2Y, Alt/Üst, …). Varsayılan Alt/Üst yoktur. Raporda "pazar çeşitliliği" hangi ailelerin değerlendirildiği yazar.
+- Her maçta **bütün** fiyatlanabilen bahis aileleri yarışır. Varsayılan Alt/Üst yoktur. Raporda "pazar çeşitliliği" hangi ailelerin değerlendirildiği yazar.
 - 4 / 5 / 6 bacak karşılaştırması ve her birinin toplam P'si rapora yazılır.
 - Kodda eniyileyiciyi elle çağırırken: `plan_target_coupon(pools, hedef, min_bacak, max_bacak, exact=..., banko=..., best_fn=nesine_kupon.best_coupon)`. `best_fn` artık **anahtar sözcükle** (`max_legs=`, `min_legs=`) çağrılır; 29 Kas'ta konumsal sıra karışıp 20x hedef yanlışlıkla "ULAŞILAMADI" dönüyordu. Dönen kuponun bacak sayısı sınır dışındaysa `ValueError`.
 - Not: risk modunun koruyucusu en çok **6 bacak** kabul eder (`kupon_modu` risk `max_legs=6`); 20x gibi hedefler ~1,3'lük bacaklarla 10+ bacak ister ve araçla kurulamaz — bu kural, hata değil. Kullanıcıya dürüst P ile daha düşük hedef öner.
-- Maç başına tek bacak, çelişki yok, yazı-tura yığılması yok, yasak aileler dışarıda — KURALLAR.md olduğu gibi.
+- Maç başına tek bacak, çelişki yok, yazı-tura yığılması yok — KURALLAR.md olduğu gibi.
 
-### 5b. Kaldırılan pazarlar, pazar politikası ve tekli liste (29 Kas)
+### 5b. Pazar kapsamı ve tekli liste
 
-- **Çifte şans, 0.5 Alt ve 1.5 Alt** (maç, İY/2Y, Ev/Dep, kombine parça dahil) hiçbir çıktıda yok; doğrulayıcı görürse çıkış 1.
-- Pazar eşikleri ve kapalı ligler `data/calibration/pazar_politikasi.json` dosyasındadır (`scripts/pazar_politikasi_olcum.py`, son 2 sezon ileri-yürüyen). 3.5 Alt banko'da P ≥ 0,75 ve yalnız arşivde ölçülen liglerde; korner Alt çizgileri banko'da yok.
+- Bahis ailesi bazında yasak yok; fiyatı ve verisi doğrulanabilen tüm aileler değerlendirilir. Sayısal pazar eşikleri ve maçın verisine bağlı kontroller uygulanır.
 - Tekli liste (maç başına en yüksek P'li tek seçim):
 
 ```bash
 python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5 --tarih YYYY-AA-GG
 ```
-
-- 29 Kas (Ramazan onayı): **Ev/Dep 0.5/1.5/2.5 Üst** kuponlara açık — her modda P ≥ 0,70, banko oranı ≥ 1,20, `pazar_politikasi.json` eşik/kapalı lig (Ev 1.5 Üst G1; Dep 1.5 Üst F1/G1/SC0). Takım golü Alt, Gol Atar/Atamaz, İY takım golü, kombine parça, KG Var/Yok ve diğer yasaklar aynen.
-
-- 29 Kas (t287u): **KG Var** banko DIŞI (hedef oranlı kupon, tekli liste) P ≥ 0,60 ile açık; banko'da yasak. KG Yok, kombine parça olarak KG ve diğer yasaklar aynen.
 
 ### 6. Doğrulama (zorunlu, sert başarısızlık)
 
@@ -125,16 +120,16 @@ python scripts/ai_cikti_dogrula.py --ai $QUANTFOOT_AI --tarih YYYY-AA-GG
 
 ## 2. Banko kuralları (KURALLAR.md özeti — gevşetilmez)
 
-Ayrıntı ve yasak aile listesi için her zaman [KURALLAR.md](KURALLAR.md)'ye bak.
+Ayrıntılar için her zaman [KURALLAR.md](KURALLAR.md)'ye bak.
 
 1. Düzeltilmiş **P ≥ 0,70** (0,65 kademesi yok).
 2. Bacak başına Nesine oranı **en az 1,20**.
 3. **Maç başına tek bacak**; bir maç en çok **tek kupona** girer.
 4. **2–5 bacak** (gerekçeliyse en çok 6); tek maçlık banko yok.
 5. Toplam oran **< 20**; 20+ ("loto") kupon yok.
-6. **Yasak:** beraberlik; maç geneli KG/BTTS (Var ve Yok) ve 2Y KG Var, İY KG; ilk gol; takım golü (Ev/Dep gol, Alt-Üst, "iki yarıda gol atar/atamaz"); İY/MS; İY/2Y; skor; çifte şans; handikap; tek/çift. İY korneri ve kart bankoya girmez.
-7. **İzinli istisnalar:** 2Y KG Yok (aynı P ve oran bandı). Takımın yarı kazanma pazarları takım golü sayılmaz. Toplam korner Alt/Üst banko ailesidir (kalibrasyonu geçen çizgi, çizgi modelden en az 1,5 uzak, kuponda en çok 2 korner bacağı). Kombine bacakta her parça ayrı denetlenir.
-8. Kalibrasyon / "rehabilite" yasak bir bacağı **açamaz**.
+6. Bahis ailesi bazında yasak yok; fiyatı ve verisi doğrulanabilen tüm aileler değerlendirilir.
+7. Korner mesafe ve adet kontrolleri aynı.
+8. Kalibrasyon ve veri doğrulaması aynı.
 9. Uyan kupon yoksa **dürüst ret**; yedek kademe veya son çare kupon yok.
 10. Her kuponda bacaklar, toplam oran ve **toplam tutma olasılığı** (düzeltilmiş P çarpımı) yazılır.
 11. Aynı pazar ve 60 dk kickoff penceresinde iki P < 0,50 bacak yok (yazı-tura yığılması).
@@ -165,7 +160,7 @@ Paylaşmadan önce doğrulayıcı çıkış 0 olmalı. Her kupon için şunları
 - **Toplam oran**, **toplam tutma olasılığı**, EV uyarısı, portföy yoğunlaşması
 - "Bu bir öneridir; sen onaylamadan bahis oynanmaz."
 
-Kupon kurulamadıysa: **"Kupon kurulamadı, kural gevşetilmedi."** ve kısa gerekçe (eşik, yasak aile, evrensel bacak yok, fiyat eski, …). Hedef oranlı eniyileyicide taban yüzünden hedefe ulaşılamazsa uyarı **çıktıdan önce** yazar; kupon dosyası oluşmaz. Boş kabuk notları "araştırıldı" diye sayma.
+Kupon kurulamadıysa: **"Kupon kurulamadı, kural gevşetilmedi."** ve kısa gerekçe (eşik, uygun bacak yok, fiyat eski, …). Hedef oranlı eniyileyicide taban yüzünden hedefe ulaşılamazsa uyarı **çıktıdan önce** yazar; kupon dosyası oluşmaz. Boş kabuk notları "araştırıldı" diye sayma.
 
 Dosyalar (yalnız kendi klasörün): `mac_tahminleri.csv`, `kuponlar.csv`, `kupon_denetim.md`, `arastirma_ozet.md`.
 
@@ -176,6 +171,6 @@ Dosyalar (yalnız kendi klasörün): `mac_tahminleri.csv`, `kuponlar.csv`, `kupo
 - Çıktıya KAZANDI/skor yazmak veya başka AI klasörünü okumak
 - Boş araştırma kabuğunu "araştırıldı" saymak
 - Eski global orandan kupon kurmak (> 3 saat)
-- Yüksek oranlı / yasak aileyi "bu maç özel" diye bankoya almak
+- Olasılık veya veri koşulunu geçmeyen bacağı "bu maç özel" diye bankoya almak
 - Doğrulayıcıyı atlayıp paylaşmak
 - API-Football kotasını testte veya canlı takipte yakmak

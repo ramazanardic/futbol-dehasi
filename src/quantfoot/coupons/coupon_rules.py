@@ -10,7 +10,7 @@ Bu modül banko kupon bacaklarını şu kurallarla süzgeçler:
 * Düzeltilmiş P = model P + min(0, büzülmüş aile/isim residuali) + min(0, büzülmüş
   bant residuali); taban ``MIN_CALIBRATED_P`` (%70).
 * Aynı maçtan tek bacak; beraberlik bacağı yok (MS 0, İY X, İY/MS …/X …);
-  Karşılıklı gol, İlk gol, ev/deplasman gol bacakları yasak.
+  Bahis ailesi bazında otomatik yasak yoktur.
 * Toplam korner Alt/Üst (ölçümle doğrulanmış çizgiler) izinli banko ailesidir; aynı kurallara tabidir.
 * Bacak oranı ≥ 1.20 (Nesine tabanı).
 * 2–5 bacak (gerekçeliyse açıkça 6). P(kupon) düzeltilmiş P'lerin çarpımıdır;
@@ -48,7 +48,7 @@ MIN_CALIBRATED_P = 0.70
 DEFAULT_MIN_LEGS = 2   # Ramazan'ın kuralı (kural onarımı 28 Kas): banko kupon 2–5 bacak
 DEFAULT_MAX_LEGS = 5   # varsayılan üst sınır; gerekçeliyse açıkça 6 istenebilir
 HARD_MAX_LEGS = 6      # hiçbir banko kupon 6 bacağı aşmaz
-HONEST_EMPTY_NOTE = ("Banko kurallarına (düzeltilmiş P ≥ %70, oran ≥ 1,20, maç başına tek bacak, yasak aile yok) "
+HONEST_EMPTY_NOTE = ("Banko kurallarına (düzeltilmiş P ≥ %70, oran ≥ 1,20, maç başına tek bacak, veri ve oran doğrulanmış) "
                      "uyan yeterli bacak yok; kupon kurulmadı, kural gevşetilmedi.")
 DEFAULT_CALIBRATION_PATH = REPO_ROOT / "data/calibration/coupon_family_calibration.json"
 
@@ -73,18 +73,9 @@ _THIN_LEAGUE_TOKENS: tuple[str, ...] = (
     "kambocya", "kamboçya", "myanmar", "laos",
 )
 
-BANNED_FAMILIES = frozenset({
-    "Karşılıklı gol",
-    "Ev sahibi golleri",
-    "Deplasman golleri",
-    "İlk gol",
-    "Çifte şans",
-    "Handikap",
-})
+BANNED_FAMILIES: frozenset[str] = frozenset()  # 4 Aralık: geçmiş çağrılar için boş liste
 
-# Ramazan onayı (29 Kas, t285): takım golü ÜST çizgileri (Ev/Dep 0.5/1.5/2.5 Üst) kupona açık — P ≥ 0,70 ve
-# data/calibration/pazar_politikasi.json eşik/kapalı lig. Takım golü Alt, "Gol Atar/Atamaz", İY takım golü ve kombine
-# parça olarak takım golü yasak kalır.
+# Takım golü Üst için mevcut sayısal eşik korunur.
 TEAM_OVER_ALLOWED = re.compile(r"^(Ev|Dep)\s+[012][.,]5\s+Üst$")
 TEAM_OVER_MIN_P = 0.70
 
@@ -97,11 +88,6 @@ def family_banned(family: str, name: str | None = None) -> bool:
     """Yasak aile mi? (izinli takım golü Üst çizgileri hariç)"""
     return family in BANNED_FAMILIES and not team_over_allowed(name)
 
-
-# 2Y KG ailesi bugün yalnız "Yok" ile ölçüldü; "Var" aynı ailede olsa da yasak.
-FAMILY_NAME_ALLOW = {
-    "2Y karşılıklı gol": frozenset({"2Y KG Yok"}),
-}
 
 _DRAW_EXACT = frozenset({
     "MS 0", "MS X", "İY 0", "İY X", "2Y 0", "2Y X", "X", "0",
@@ -191,7 +177,7 @@ def family_shrunk_residual(family: str, cal: Calibration) -> float | None:
 
 
 def family_allowed(family: str, cal: Calibration | None = None) -> bool:
-    """Sert yasak listesi + büzülmüş residual / örnek sayısı süzgeci."""
+    """Aile arşivi için büzülmüş residual / örnek sayısı değerlendirmesi."""
     cal = cal or default_calibration()
     if family in BANNED_FAMILIES:
         return False
@@ -255,33 +241,13 @@ def calibrate_p(p: float, name: str | None, cal: Calibration | None = None,
     return min(1.0, max(0.0, float(p) + fam_delta + band_delta))
 
 
-_TEAM_PREFIX = re.compile(r"^(ev|dep|deplasman|ev sahibi|evsahibi|misafir)\b", re.IGNORECASE)
-_HARD_BANNED_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"İY\s*/\s*MS|IY\s*/\s*MS|İlk\s*Yarı\s*/\s*Maç\s*Sonucu", re.IGNORECASE), "İY/MS bacağı yasak"),
-    (re.compile(r"İY\s*/\s*2Y|IY\s*/\s*2Y", re.IGNORECASE), "İY/2Y bacağı yasak"),
-    (re.compile(r"^(doğru\s*)?skor\b|\bskor\s*\d", re.IGNORECASE), "skor bacağı yasak"),
-    (re.compile(r"\bKG\b|karşılıklı\s*gol|\bBTTS\b", re.IGNORECASE), "KG/BTTS bacağı yasak"),
-    (re.compile(r"ilk\s*gol", re.IGNORECASE), "ilk gol bacağı yasak"),
-    (re.compile(r"çifte\s*şans|cifte\s*sans|^ÇŞ\b|^CS\b|\bİY\s*ÇŞ\b", re.IGNORECASE), "çifte şans bacağı yasak"),
-    (re.compile(r"handikap|^hnd\b|^hnd\s*\(|^AH\b", re.IGNORECASE), "handikap bacağı yasak"),
-    (re.compile(r"\btek\s*/\s*çift\b|^(İY\s+|2Y\s+)?(tek|çift)$", re.IGNORECASE), "tek/çift bacağı yasak"),
-)
-
-
-# İzinli istisnalar (Ramazan, 28 Kas ince ayar): 2. yarı KG Yok iyi aile (denetimde 13'te 10); maç geneli KG ve
-# 2Y KG Var yasak kalır.
-_ALLOWED_KG = re.compile(r"^(2Y|2\.?\s*Yarı|İkinci\s*Yarı)\s*KG\s*Yok$", re.IGNORECASE)
-# Takımın yarı KAZANMA pazarları izinli ("Ev En Az Bir Yarıyı Kazanır", "Dep Her İki Yarıyı Kazanamaz" ...);
-# yalnız "iki yarıda gol atar/atamaz" takım golü sayılır.
-_HALF_WIN = re.compile(r"yarıyı\s+kazan", re.IGNORECASE)
-# DEĞİL(MS 0) = 12 → çifte şans
-_DC_NEGATED_DRAW = re.compile(r"^(MS\s*)?(0|X|1|2)$", re.IGNORECASE)  # DEĞİL(MS 0/1/2) = 12 / X2 / 1X
+_SECOND_HALF_BTTS_NO = re.compile(r"^(2Y|2\.?\s*Yarı|İkinci\s*Yarı)\s*KG\s*Yok$", re.IGNORECASE)
 
 
 def normalize_leg_name(name: str) -> str:
     """Eşanlamlı yazımları tek ada indir ("2. Yarı KG Yok" → "2Y KG Yok", "Herhangi Bir Yarıyı" → "En Az Bir Yarıyı")."""
     n = " ".join((name or "").split())
-    if _ALLOWED_KG.match(n):
+    if _SECOND_HALF_BTTS_NO.match(n):
         return "2Y KG Yok"
     n = re.sub(r"herhangi\s+bir\s+yarıyı", "En Az Bir Yarıyı", n, flags=re.IGNORECASE)
     m = re.match(r"^(.*Yarıyı)\s+Kazanamaz$", n, re.IGNORECASE)
@@ -291,57 +257,13 @@ def normalize_leg_name(name: str) -> str:
 
 
 def hard_banned_reason(name: str) -> str | None:
-    """Ramazan'ın kesin yasakları (kural onarımı 28 Kas) — rehabilitasyon/kalibrasyon bunları AÇAMAZ.
-
-    İY/MS, İY/2Y, skor, maç geneli KG/BTTS, 2Y KG Var, İY KG, ilk gol, TAKIM golü ("Ev İki Yarıda Gol Atamaz",
-    "Dep Gol Atar", "Ev 0.5 Üst" ...), çifte şans (DEĞİL(MS 0) = 12 dahil), handikap, tek/çift.
-    İzinli: "2Y KG Yok" ve takımın yarı kazanma pazarları ("Ev En Az Bir Yarıyı Kazanır" ...).
-    """
-    n = normalize_leg_name(name).strip()
-    if not n:
-        return None
-    from quantfoot.coupons.pazar_politikasi import user_removed_reason  # 29 Kas: ÇŞ, 0.5 Alt, 1.5 Alt tamamen kalktı
-    removed = user_removed_reason(n)
-    if removed:
-        return removed
-    parts = [x.strip() for x in re.split(r"\s*&\s*|\s+ve\s+", n) if x.strip()]
-    if len(parts) > 1:  # kombine: her parça ayrı denetlenir ("MS 1 & 2Y KG Yok" izinli, "MS 1 & KG Var" yasak)
-        for part in parts:
-            why = hard_banned_reason(part)
-            if why:
-                return f"{why} (kombine parça: {part})"
-        return None
-    m = re.match(r"^(DEĞİL|DEGIL|NOT)\s*\((.*)\)\s*$", n, re.IGNORECASE)
-    if m:  # "DEĞİL(Ev İki Yarıda Gol)" = "Ev iki yarıda gol atamaz" → yine takım golü
-        n = normalize_leg_name(m.group(2)).strip()
-        if _DC_NEGATED_DRAW.match(n):
-            return f"çifte şans bacağı yasak (DEĞİL(MS {n.split()[-1]}) = çifte şans)"
-    if n == "2Y KG Yok" or team_over_allowed(n):
-        return None
-    for pat, why in _HARD_BANNED_PATTERNS:
-        if pat.search(n):
-            return why
-    if _HALF_WIN.search(n):
-        return None
-    if _TEAM_PREFIX.search(n) and re.search(r"gol|üst|alt|\d", n, re.IGNORECASE):
-        return "takım golü bacağı yasak"
+    """Uyumluluk: bahis pazarı ismine göre kesin yasak yok."""
     return None
 
 
-# Ramazan onayı (29 Kas, t287u): maç geneli "KG Var" banko DIŞI (hedef oranlı kupon, tekli liste) P ≥ 0,60 ile açık
-# (2025-07+ doğrulama P ≥ 0,60: 1469 maç, %61,8, −1,6 puan). Banko'da yasak kalır (P ≥ 0,70: 50 maç, %58, −14,2).
-NONBANKO_ALLOWED = frozenset({"KG Var"})
-NONBANKO_KG_VAR_MIN_P = 0.60
-
-
 def mode_banned_reason(name: str | None, *, banko: bool) -> str | None:
-    """Moda göre kesin yasak: banko'da ``hard_banned_reason`` + beraberlik; banko dışında KG Var açık."""
-    n = " ".join((name or "").split())
-    if not banko and n in NONBANKO_ALLOWED:
-        return None
-    if is_draw_leg(n):
-        return "beraberlik bacağı yasak"
-    return hard_banned_reason(n)
+    """Bahis ailesi hiçbir modda tek başına eleme nedeni değildir."""
+    return hard_banned_reason(name or "")
 
 
 @dataclass(frozen=True)
@@ -383,20 +305,6 @@ def _has_diagnosis_context(obj: Any) -> bool:
         if _get(obj, k, default=None) is not None:
             return True
     return False
-
-
-def _korner_banko_ok(family: str, name: str) -> bool:
-    """Toplam korner Alt/Üst (28 Kas, t179u): ölçümle doğrulanmış (çizgi, yön) için izinli banko ailesi.
-
-    Yalnız "Korner <x.5> Üst/Alt"; ilk yarı korneri, kart ve diğer çizgiler beyaz listede kalmaz. Geçerli liste
-    ``data/calibration/korner_kalibrasyon.json`` içinde (``scripts/korner_olcum.py``); dosya yok / etkin=false ise kapalı.
-    P ≥ 0,70, oran ≥ 1,20 ve diğer tüm kurallar aynen geçerlidir.
-    """
-    if family != "Korner":
-        return False
-    from quantfoot.markets.korner_banko import banko_name_allowed
-
-    return banko_name_allowed(name)
 
 
 def leg_decision(obj: Any, cal: Calibration | None = None, *,
@@ -454,30 +362,9 @@ def leg_decision(obj: Any, cal: Calibration | None = None, *,
     reasons: list[str] = []
     if not name:
         reasons.append("seçim adı yok")
-    if is_draw_leg(name):
-        reasons.append("beraberlik bacağı yasak")
-    hard = hard_banned_reason(name)
-    if hard:
-        reasons.append(hard)
-    if family_banned(family, name):
-        reasons.append(f"{family} ailesi yasak")
-    elif (not is_rehabilitated and not family_allowed(family, cal) and not _korner_banko_ok(family, name)
-          and not team_over_allowed(name)):
-        reasons.append(f"{family} ailesi kupon beyaz listesinde değil")
-    allowed_names = FAMILY_NAME_ALLOW.get(family)
-    if allowed_names is not None and name not in allowed_names:
-        reasons.append(f"{family} ailesinde yalnız {', '.join(sorted(allowed_names))} kabul")
     if diag is not None and not diag.ok:
         for r in diag.reasons:
             reasons.append(r)
-    for part in _combo_parts(name):
-        if part == name and "&" not in name and " ve " not in name:
-            continue
-        pf = classify_family(part)
-        if is_draw_leg(part):
-            reasons.append(f"kombine parça beraberlik: {part}")
-        if pf in BANNED_FAMILIES:
-            reasons.append(f"kombine parça yasak aile ({pf}): {part}")
     if odds is None:
         reasons.append("oran yok")
     else:

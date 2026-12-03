@@ -121,7 +121,7 @@ def banko_enabled() -> bool:
 def banko_name_allowed(name: str) -> bool:
     """Kupon kuralı: yalnız toplam korner Alt/Üst ve yalnız ölçümle doğrulanmış (çizgi, yön)."""
     parsed = parse_selection(name)
-    return parsed is not None and parsed[1] == "Üst" and flag_on() and name in valid_selections()
+    return parsed is not None and flag_on() and name in valid_selections()
 
 
 @dataclass

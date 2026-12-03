@@ -88,29 +88,16 @@ def test_v32_kupon_politikasi_csv_preserves_false_and_zero_sharp_ref(tmp_path, f
 
 
 @pytest.mark.parametrize("name", ["Korner 9.5 Ust", "korner 9,5 ust", "KORNER 9.5 UST", "Korner 11.5 alt"])
-def test_v32_closed_corner_ascii_variants_rejected_everywhere(name):
+def test_v32_corner_spellings_have_no_categorical_ban(name):
     assert KB.parse_selection(name) is not None
-    assert PP.policy_reason(name, 0.85, "İngiltere Premier Lig", banko=True)
-    if "9" in name:
-        assert PP.policy_reason(name, 0.85, "İngiltere Premier Lig", banko=False)
-    assert not leg_decision({"name": name, "odds": 1.35, "p": 0.85, "league": "İngiltere Premier Lig"}).ok
-    res = KM.guard_legs(
-        [
-            {"code": 1, "match": "A - B", "name": name, "odds": 1.35, "p": 0.85, "league": "İngiltere Premier Lig",
-             "offered": True, "reference": "Pinnacle"},
-            {"code": 2, "match": "C - D", "name": "MS 1", "odds": 1.35, "p": 0.80, "league": "İngiltere Premier Lig",
-             "offered": True, "reference": "Pinnacle"},
-        ],
-        "banko",
-    )
-    assert not res.ok
-    mod = importlib.import_module("ai_cikti_dogrula")
-    assert mod.leg_rule_issues(name, 1.35, 0.85, league="İngiltere Premier Lig")
+    assert PP.policy_reason(name, .85, "E0", banko=True) is None
+    assert leg_decision({"name": name, "odds": 1.35, "p": .85, "league": "E0"}).ok
+
 
 
 @pytest.mark.parametrize("removed_name", ["IY CS 1X", "Cifte Sans 1-X", "IY 1.5 alt", "0.5 alt"])
-def test_v32_ascii_removed_markets_caught(removed_name):
-    assert PP.user_removed_reason(removed_name) is not None
+def test_v32_ascii_market_spellings_not_banned(removed_name):
+    assert PP.user_removed_reason(removed_name) is None
 
 
 # 3. Live bulletin odds override stale stored odds in kupon_modu

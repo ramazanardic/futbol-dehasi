@@ -239,7 +239,7 @@ def test_candidates_family_floor_only_on_derived_legs():
     m["ref_fetched_utc"] = (now - dt.timedelta(minutes=15)).isoformat()
     kw = {"min_odds": 1.2, "min_prob": 0.5, "allow_espn": False, "market_calibration": None}
     names = {x["name"] for pool in kupon.candidates([m], now, **kw) for x in pool}
-    assert "2-3 Gol" not in names and "ÇŞ 1X" not in names  # 29 Kas: çifte şans sistemden kaldırıldı
+    assert "2-3 Gol" not in names and "ÇŞ 1X" in names  # Direct selection is evaluated independently.
     without_family = {x["name"]: x for pool in kupon.candidates([m], now, family_ev=False, **kw) for x in pool}
     assert "2-3 Gol" in without_family
     banko = {x["name"]: x for pool in kupon.candidates([m], now, mode="banko", **kw) for x in pool}

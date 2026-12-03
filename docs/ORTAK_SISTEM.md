@@ -125,7 +125,7 @@ açıkça söyle; kuralları gevşeterek hedefe ulaşma.
 - **Aile ve patern kalibrasyonu:** `data/calibration/coupon_family_calibration.json` (James-Stein büzüştürmeli;
   pozitif sapma P'ye **eklenmez**; `^İY ÇŞ 12$` paterni `^İY ÇŞ` paterninden önce eşleşir).
 - **v4 Teşhis & Kasa Koruma Kalkanları (`src/quantfoot/markets/market_diagnosis.py`, `scripts/nesine_kupon.py`):**
-  - `İY ÇŞ 12` banko kuponlarda **koşulsuz yasak** (22 Kas: genel 48/99 = %48,5, en ekstrem dilim bile 8/15 = %53,3).
+  - `İY ÇŞ 12` eski banko politikasında koşulsuz yasaktı; 4 Aralık sonrası risk ölçümü olarak tutulur (22 Kas: genel 48/99 = %48,5, en ekstrem dilim bile 8/15 = %53,3).
   - `İY 1.5 Alt` sıkı tempo sınırı: `mu_tot ≤ 2,65`, `min_mu < 1,00`, `steam < 5,0p`, kaleci sağlam (22 Kas: geçenler %66,7, dışarısı %56,0).
   - `İY 1/2` ve `2Y 1/2` 45 dk yarı-sonucu varyans kalkanı (22 Kas: `2Y 1 P≥%65` 2/5 = %40,0).
   - Keskin borsa sert steam (`parse_steam_pp`) kalkanı artık `nesine_kupon.py` içine de doğrudan `flags` ile bağlı: `≥6,0p` sert steam'de `MS 1/2` (22 Kas: %38,5 vs steam yokken %71,4), `≥5,0p` sert steam'de `İY 1.5 Alt` kupon dışı.
@@ -141,7 +141,7 @@ açıkça söyle; kuralları gevşeterek hedefe ulaşma.
 ## 3. Kupon kuralları (banko — varsayılan ve zorunlu)
 
 **Tek kaynak: [KURALLAR.md](../KURALLAR.md).** Bacak olasılığı, oran aralığı, maç başına tek bacak, bacak sayısı, toplam oran
-sınırı, yasak ve izinli aileler (2Y KG Yok, yarı kazanma pazarları dahil), dürüst ret ve şeffaflık kuralları orada tablo olarak
+sınırı, tüm bahis ailelerinin değerlendirilmesi, dürüst ret ve şeffaflık kuralları orada tablo olarak
 durur ve `tests/test_ramazan_kurallari.py` ile kilitlidir; bu belgede kopyalanmaz (eski kopya KURALLAR.md ile ayrışıyordu).
 Ek olarak: aynı tercih iki kupona konmaz (`PortfolioExposureGuard` + `audit_coupons`) ve kullanıcı açıkça onaylamadan
 bahis oynanmaz, para yatırılmaz/çekilmez, kupon bozdurulmaz; oynamadan önce oranlar yeniden kontrol edilir.
@@ -198,11 +198,11 @@ notlanamaz. Ortak alanlara (`reports/`, `docs/data/`) tahmin yazılmaz.
 | Maç sonucu | 117 | 62,2 | 63,2 | +1,1 | İzinli (beraberlik + steam süzgeci) |
 | İlk yarı | 588 | 62,1 | 62,6 | +0,5 | İzinli (İY ÇŞ 12 ve İY Çift hariç) |
 | Alt/Üst | 330 | 61,5 | 60,6 | −0,9 | İzinli (sert steam + kaleci süzgeci) |
-| Çifte şans | 224 | 62,3 | 60,3 | −2,0 | Şimdilik yasak |
-| Handikap | 168 | 61,1 | 58,9 | −2,1 | Şimdilik yasak |
-| Ev sahibi golleri | 427 | 61,5 | 57,8 | −3,6 | Yasak |
-| Karşılıklı gol | 229 | 61,6 | 56,8 | −4,8 | Yasak |
-| İlk gol | 36 | 61,3 | 52,8 | −8,5 | Yasak |
+| Çifte şans | 224 | 62,3 | 60,3 | −2,0 | Eski politika: yasaktı |
+| Handikap | 168 | 61,1 | 58,9 | −2,1 | Eski politika: yasaktı |
+| Ev sahibi golleri | 427 | 61,5 | 57,8 | −3,6 | Eski politika: yasaktı |
+| Karşılıklı gol | 229 | 61,6 | 56,8 | −4,8 | Eski politika: yasaktı |
+| İlk gol | 36 | 61,3 | 52,8 | −8,5 | Eski politika: yasaktı |
 
 ### 6.2. 22 Kasım v3 Denetimi (428 bitmiş maç · 1.808 kupon-bölgesi seçimi)
 

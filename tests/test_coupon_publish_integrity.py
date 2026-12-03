@@ -147,11 +147,11 @@ def test_kasa_respects_active_ai_research_veto(source, monkeypatch):
     assert plan.total_staked_tl == 0
 
 
-def test_common_banko_gate_blocks_measured_closed_league_without_csv_context():
+def test_common_banko_gate_enforces_numeric_threshold_without_csv_context():
     from quantfoot.coupons.coupon_rules import leg_decision
-    leg = dict(name="3.5 Alt", odds=1.42, p=.87, league="Portekiz Liga Portugal", reference="Pinnacle")
+    leg = dict(name="3.5 Alt", odds=1.42, p=.72, league="Portekiz Liga Portugal", reference="Pinnacle")
     result = leg_decision(leg)
-    assert not result.ok and any("P1" in reason and "kapalı" in reason for reason in result.reasons)
+    assert not result.ok and any("eşiği" in reason for reason in result.reasons)
 
 
 def test_daily_live_audit_rejects_nonfinite_quote_and_handles_invalid_kickoff(source):
@@ -205,13 +205,13 @@ def test_coupon_price_refresh_only_fast_forwards_clean_main(monkeypatch, source)
     assert not any(cmd[1] == "pull" for cmd in calls)
 
 
-def test_final_publish_guard_uses_pazar_policy_for_closed_banko_league(source):
+def test_final_publish_guard_uses_numeric_market_floor(source):
     nk, _, _ = source
-    legs = [dict(code=i, name="3.5 Alt", odds=1.42, p=.87, direct=True, league="Portekiz Liga Portugal",
+    legs = [dict(code=i, name="3.5 Alt", odds=1.42, p=.72, direct=True, league="Portekiz Liga Portugal",
                  reference="Pinnacle", match=f"M{i}") for i in (1, 2, 3)]
     kept, notes = nk.apply_mode_guard([{"legs": legs}], "banko")
     assert not kept
-    assert any("P1" in note and "kapalı" in note for note in notes)
+    assert any("eşiği" in note for note in notes)
 
 
 @pytest.mark.parametrize("source", [True], indirect=True)

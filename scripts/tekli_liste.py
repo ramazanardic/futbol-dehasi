@@ -3,9 +3,8 @@ arasından EN YÜKSEK kalibre P'li tek seçim; maçlar P'ye göre sıralanır, m
 
     python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5 [--tarih YYYY-AA-GG]
 
-Kurallar: çifte şans ve 0.5/1.5 Alt (bütün versiyonları) yasak; KURALLAR §6 yasakları (beraberlik, KG, takım golü,
-handikap, skor, İY/MS …) aynen geçerli; pazar politikası (data/calibration/pazar_politikasi.json) hedef-oran eşikleri
-ve kapalı ligleri uygulanır; sert taban P ≥ 0,60. Sakat/kadro veto ve araştırma notu veto bacakları zaten havuza girmez.
+Kurallar: bütün bahis aileleri aday olabilir; sayısal pazar eşikleri ve sert P ≥ 0,60 tabanı korunur.
+Sakat/kadro ve araştırma vetoları geçerlidir.
 Her satırda P, oran, neden (aynı maçta en iyi 3 alternatif), form ve kadro/motivasyon notu yazılır.
 """
 

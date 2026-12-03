@@ -71,7 +71,6 @@ def top_five(m: dict, calibration: dict | None = None) -> list[dict]:
 
     if calibration is None:
         calibration = load_live_calibration()
-    _NOISE_TOP = {"Tek", "Çift", "İY Tek", "İY Çift", "2Y Tek", "2Y Çift", "İY ÇŞ 12"}
     res = m.get("research") or {}
     teams = res.get("teams") or {}
     tm = res.get("tm_absences") or {}
@@ -99,9 +98,7 @@ def top_five(m: dict, calibration: dict | None = None) -> list[dict]:
         "home_top_scorer_out": bool((tm.get("home") or {}).get("top_scorer_out") or (teams.get("home") or {}).get("top_scorer_out")),
         "away_top_scorer_out": bool((tm.get("away") or {}).get("top_scorer_out") or (teams.get("away") or {}).get("top_scorer_out")),
     }
-    from quantfoot.coupons.pazar_politikasi import user_removed_reason
-    raw_priced = [s for s in priced_selections(m, calibration)
-                  if s.get("name") not in _NOISE_TOP and not user_removed_reason(s.get("name"))]
+    raw_priced = priced_selections(m, calibration)
     clean_priced = []
     for s in raw_priced:
         if has_diag:

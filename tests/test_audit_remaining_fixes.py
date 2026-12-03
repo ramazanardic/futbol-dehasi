@@ -80,8 +80,8 @@ def test_o26_pazar_politikasi_mtime_invalidation_and_comma_normalization(tmp_pat
     second = pp.load_policy(p)
     assert second["secimler"]["3.5 Alt"]["banko_min_p"] == 0.80
 
-    assert pp.user_removed_reason("0,5 Alt") is not None
-    assert pp.user_removed_reason("1,5 Alt") is not None
+    assert pp.user_removed_reason("0,5 Alt") is None
+    assert pp.user_removed_reason("1,5 Alt") is None
 
 
 def test_y18_y19_o15_turkish_normalization_and_club_coords():
