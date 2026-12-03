@@ -15,7 +15,7 @@ def _espn(events):
 
 def _ev(day, h, a, hs, as_, done=True, slug="eng.1"):
     return {"id": "1", "date": f"{day}T15:00Z", "season": {"slug": slug},
-            "competitions": [{"status": {"type": {"completed": done}},
+            "competitions": [{"status": {"type": {"name": "STATUS_FULL_TIME" if done else "STATUS_IN_PROGRESS", "completed": done}},
                               "competitors": [{"homeAway": "home", "team": {"displayName": h}, "score": str(hs)},
                                               {"homeAway": "away", "team": {"displayName": a}, "score": str(as_)}]}]}
 

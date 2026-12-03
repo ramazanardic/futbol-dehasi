@@ -20,6 +20,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
+from quantfoot.data.arsiv import espn_score_status
 from quantfoot.data.nesine import finished_score_pairs
 from quantfoot.data.oddsmath import _norm_team, _team_sim
 from quantfoot.paths import REPO_ROOT
@@ -43,16 +44,26 @@ def parse_espn_day(payload: dict) -> list[dict]:
     out = []
     for e in payload.get("events") or []:
         comp = (e.get("competitions") or [{}])[0]
-        if not (comp.get("status") or {}).get("type", {}).get("completed"):
+        status = (comp.get("status") or {}).get("type") or {}
+        if status.get("completed") is not True or status.get("state") in ("pre", "in"):
             continue
+        name, abbreviation = status.get("name"), status.get("abbreviation")
+        if espn_score_status(name or abbreviation) != "FT":
+            continue
+        if abbreviation and espn_score_status(abbreviation) != "FT":
+            continue  # contradictory phase evidence; no explicit 90-minute score
         slug = (e.get("season") or {}).get("slug", "")
         if "ncaa" in slug or "women" in slug or "womens" in slug:
             continue
         cs = {c.get("homeAway"): c for c in comp.get("competitors") or []}
         try:
             h, a = cs["home"], cs["away"]
+            scores = [c["score"] for c in (h, a)]
+            if not all(type(v) is int and v >= 0 or isinstance(v, str) and re.fullmatch(r"[0-9]+", v)
+                       for v in scores):
+                continue
             out.append(_row(e["date"][:10], h["team"]["displayName"], a["team"]["displayName"],
-                            int(h["score"]), int(a["score"]), "espn", league=slug, eid=e.get("id")))
+                            int(scores[0]), int(scores[1]), "espn", league=slug, eid=e.get("id")))
         except (KeyError, ValueError, TypeError):
             continue
     return out

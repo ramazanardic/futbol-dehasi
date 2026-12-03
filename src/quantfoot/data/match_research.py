@@ -52,9 +52,18 @@ def _summary(event_id: str) -> dict | None:
 def _starters(summary: dict, team_id: str) -> list[dict]:
     for r in summary.get("rosters") or []:
         if str(r.get("team", {}).get("id")) == str(team_id):
-            return [{"id": str(p["athlete"]["id"]), "name": p["athlete"].get("displayName"),
-                     "pos": (p.get("position") or {}).get("abbreviation", "")}
-                    for p in r.get("roster", []) if p.get("starter") and p.get("athlete")]
+            players = []
+            for player in r.get("roster") or []:
+                if player.get("starter") is not True:
+                    continue
+                athlete = player.get("athlete") or {}
+                pid = athlete.get("id")
+                if pid is None or not str(pid).strip():
+                    return []
+                players.append({"id": str(pid).strip(), "name": athlete.get("displayName"),
+                                "pos": (player.get("position") or {}).get("abbreviation", "")})
+            # Do not infer absences from a partial/duplicated provider response.
+            return players if len(players) == len({p["id"] for p in players}) == 11 else []
     return []
 
 
@@ -361,6 +370,7 @@ def _aware_datetime(raw: object) -> dt.datetime | None:
 
 _HISTORY_FINAL_NAMES = (
     "STATUS_FULL_TIME", "STATUS_FINAL", "STATUS_FINAL_AET", "STATUS_FINAL_PEN",
+    "STATUS_FULL_TIME_ET", "STATUS_FULL_TIME_PEN",
 )
 
 
@@ -396,6 +406,27 @@ def _eligible_history(games: list, event_id: str, kickoff: dt.datetime | None) -
     return eligible
 
 
+def _regulation_history(game: dict) -> bool:
+    """Filter score-form history independently of rest and squad history."""
+    from quantfoot.data.arsiv import espn_score_status
+
+    status = game.get("status")
+    if isinstance(status, dict):
+        state = status.get("type") if isinstance(status.get("type"), dict) else status
+        phases = [state.get(key) for key in ("name", "abbreviation") if state.get(key)]
+    else:
+        phases = [status] if status else []
+    if any(espn_score_status(value) != "FT" for value in phases):
+        return False
+    score = game.get("score")
+    parsed = re.fullmatch(r"\s*([0-9]+)\s*[-–:]\s*([0-9]+)\s*", score) if isinstance(score, str) else None
+    outcome = game.get("gameResult")
+    if not parsed or outcome not in ("W", "D", "L", "T"):
+        return False
+    # Compact ESPN scores omit phase. Contradictory draw/result labels can indicate a shootout.
+    return (int(parsed[1]) == int(parsed[2])) == (outcome in ("D", "T"))
+
+
 def research(event_id: str) -> dict | None:
     """Research record for one ESPN event, or None when ESPN has no summary for it."""
     s = _summary(event_id)
@@ -422,7 +453,9 @@ def research(event_id: str) -> dict | None:
         for cat in block.get("leaders", []):
             if cat.get("name") == "goalsLeaders" and cat.get("leaders"):
                 a = cat["leaders"][0].get("athlete", {})
-                leaders[tid] = {"id": str(a.get("id")), "name": a.get("displayName"), "value": cat["leaders"][0].get("displayValue")}
+                if a.get("id") is None or not str(a["id"]).strip():
+                    continue
+                leaders[tid] = {"id": str(a["id"]).strip(), "name": a.get("displayName"), "value": cat["leaders"][0].get("displayValue")}
 
     for block in s.get("lastFiveGames") or []:
         tid = str(block.get("team", {}).get("id"))
@@ -430,9 +463,10 @@ def research(event_id: str) -> dict | None:
         if side is None:
             continue
         games = _eligible_history(block.get("events") or [], event_id, kickoff)
-        rec = {"name": block["team"].get("displayName"), "form": "".join(g.get("gameResult", "?") for g in games),
+        regulation_games = [g for g in games if _regulation_history(g)]
+        rec = {"name": block["team"].get("displayName"), "form": "".join(g["gameResult"] for g in regulation_games),
                "last5": [f"{g.get('gameResult')} {g.get('score')} {g.get('atVs')} {(g.get('opponent') or {}).get('displayName')}"
-                         for g in games],
+                         for g in regulation_games],
                "table": table.get(tid), "top_scorer": leaders.get(tid)}
         if games and kickoff is not None:
             last = max(_aware_datetime(g["gameDate"]) for g in games)
@@ -440,12 +474,15 @@ def research(event_id: str) -> dict | None:
         # regular starters from the previous five games (same team id)
         counts: dict[str, dict] = {}
         squads = []
+        valid_historical_xis = 0
         for g in sorted(games, key=lambda x: _aware_datetime(x["gameDate"])):  # oldest first
             gs = _summary(str(g.get("id"))) if g.get("id") else None
-            for p in _starters(gs, tid) if gs else []:
+            past_xi = _starters(gs, tid) if gs else []
+            valid_historical_xis += bool(past_xi)
+            for p in past_xi:
                 c = counts.setdefault(p["id"], {**p, "starts": 0})
                 c["starts"] += 1
-            if gs:
+            if past_xi:
                 sq = _squad(gs, tid)
                 if sq:
                     squads.append(sq)
@@ -453,13 +490,21 @@ def research(event_id: str) -> dict | None:
         rec["recent_player_form"] = summarize_recent_player_form(squads)
         rec["regulars"] = [c for c in counts.values() if c["starts"] >= REGULAR_MIN_STARTS]
         today = _starters(s, tid)
-        rec["lineup_announced"] = len(today) >= 11
+        rec["lineup_announced"] = bool(today)
+        rec["lineup_evidence"] = {
+            "source": "espn",
+            "event_id": str(event_id),
+            "current_xi_complete": bool(today),
+            "eligible_history_matches": len(games),
+            "valid_historical_xis": valid_historical_xis,
+            "regular_min_starts": REGULAR_MIN_STARTS,
+        }
         if rec["lineup_announced"]:
             ids = {p["id"] for p in today}
             rec["missing_regulars"] = [c for c in rec["regulars"] if c["id"] not in ids]
             ts = rec["top_scorer"]
             rec["top_scorer_missing"] = bool(ts and ts["id"] not in ids)
-            rec["goalkeeper_changed"] = any(c["pos"] == "G" for c in rec["missing_regulars"])
+            rec["goalkeeper_changed"] = any(_pos_group(c["pos"]) == "G" for c in rec["missing_regulars"])
         season = {}
         for bt in (s.get("boxscore") or {}).get("teams", []):
             if str((bt.get("team") or {}).get("id")) == tid:

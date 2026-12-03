@@ -122,3 +122,24 @@ def test_team_news_keeps_only_injury_and_suspension_headlines(monkeypatch):
     assert mr.team_news("eng.1", "1") == ["Star ruled out for six weeks with hamstring injury",
                                           "Defender banned for two games after red card"]
     mr.team_news.cache_clear()
+
+
+def test_repeated_or_partial_current_xi_does_not_report_player_absences(monkeypatch):
+    data = _fake_summaries([*XI[:10], XI[0]])
+    monkeypatch.setattr(mr, "_summary", data.get)
+    home = mr.research("999")["teams"]["home"]
+    assert not home["lineup_announced"]
+    assert not home.get("top_scorer_missing")
+    assert not home.get("goalkeeper_changed")
+
+
+def test_partial_historical_xi_is_not_regular_starter_evidence(monkeypatch):
+    data = _fake_summaries([("12", "G"), *XI[1:]])
+    for eid in ("100", "101"):
+        data[eid]["rosters"] = [_roster("7", [XI[0]])]
+    monkeypatch.setattr(mr, "_summary", data.get)
+    home = mr.research("999")["teams"]["home"]
+    assert home["lineup_announced"]
+    assert home["lineup_evidence"]["valid_historical_xis"] == 3
+    assert not home["goalkeeper_changed"]
+    assert home["regulars"] == []

@@ -82,3 +82,54 @@ def test_cli_is_read_only_and_ignores_bad_lines(tmp_path):
     assert report["malformed_lines"] == 1
     assert list(tmp_path.iterdir()) == [path]
     assert path.read_text(encoding="utf-8") == payload
+
+
+def test_copied_sharp_quote_cannot_affirm_persistence():
+    report = lag.measure([snap(0, .53), snap(3, .58), snap(5, .58, at=3), snap(7, .58)])
+    event, = report["events"]
+    assert event["status"] == "persistent"
+    assert event["check_at"] == stamp(7)
+    assert event["check_sharp_at"] == stamp(7)
+    assert lag.measure([snap(0, .53), snap(3, .58), snap(5, .58, at=3)])["summary"]["unobserved"] == 1
+
+
+def test_explicit_offline_capture_filters_and_never_overwrites(tmp_path):
+    source = tmp_path / "observed.json"
+    dest = tmp_path / "capture.jsonl"
+    incoming = snap(3, .58)
+    incoming["m"]["10"]["s"]["2|MS 2|0"] = [2.0, .51, "Smarkets (borsa)", stamp(4)]
+    payload = json.dumps(incoming)
+    source.write_text(payload)
+    args = [sys.executable, str(SCRIPT), "--capture-from", str(source), "--capture-to", str(dest)]
+    run = subprocess.run(args, check=True, capture_output=True)
+    assert json.loads(run.stdout)["observations"] == 1
+    assert json.loads(dest.read_text()) == snap(3, .58)
+    assert source.read_text() == payload
+    old = dest.read_bytes()
+    assert subprocess.run(args, capture_output=True).returncode != 0
+    assert dest.read_bytes() == old
+
+
+def test_capture_fails_closed_without_eligible_observation(tmp_path):
+    source = tmp_path / "observed.json"
+    dest = tmp_path / "capture.jsonl"
+    source.write_text(json.dumps(snap(3, .58, kickoff=3)))
+    args = [sys.executable, str(SCRIPT), "--capture-from", str(source), "--capture-to", str(dest)]
+    assert subprocess.run(args, capture_output=True).returncode != 0
+    assert not dest.exists()
+
+
+def test_newly_ingested_quote_issued_before_signal_is_not_confirmation():
+    report = lag.measure([snap(0, .53), snap(3, .58, at=1), snap(5, .58, at=2)])
+    assert report["summary"]["unobserved"] == 1
+
+
+def test_duplicate_keys_fail_closed_in_capture_and_replay(tmp_path):
+    source = tmp_path / "observed.json"
+    dest = tmp_path / "capture.jsonl"
+    source.write_text(json.dumps(snap(3, .58)).replace('"ts": ', '"ts": "duplicate", "ts": ', 1))
+    capture = [sys.executable, str(SCRIPT), "--capture-from", str(source), "--capture-to", str(dest)]
+    assert subprocess.run(capture, capture_output=True).returncode != 0
+    assert not dest.exists()
+    replay = subprocess.run([sys.executable, str(SCRIPT), str(source)], check=True, capture_output=True)
+    assert json.loads(replay.stdout)["malformed_lines"] == 1

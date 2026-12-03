@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import math
+from decimal import Decimal, ROUND_DOWN
+
 import numpy as np
 from scipy.optimize import minimize
 from scipy.stats import norm
@@ -14,13 +17,11 @@ def kelly_fraction(
     max_stake: float = 0.03,
 ) -> float:
     """Compute capped fractional Kelly stake fraction for a single binary bet."""
-    if decimal_odds <= 1.0 or prob <= 0.0:
+    if not (all(math.isfinite(x) for x in (prob, decimal_odds, multiplier, max_stake))
+            and 0 < prob <= 1 and decimal_odds > 1 and 0 <= multiplier <= 1 and 0 <= max_stake <= 1):
         return 0.0
-    b = decimal_odds - 1.0
-    f_full = (prob * decimal_odds - 1.0) / b
-    if f_full <= 0.0:
-        return 0.0
-    return float(min(multiplier * f_full, max_stake))
+    full = prob - (1.0 - prob) / (decimal_odds - 1.0)
+    return float(min(multiplier * max(0.0, full), max_stake))
 
 
 def baker_mchale_kelly_fraction(
@@ -31,15 +32,17 @@ def baker_mchale_kelly_fraction(
     max_stake: float = 0.03,
 ) -> float:
     """Compute Baker & McHale (2013) parameter-uncertainty shrunken fractional Kelly stake."""
-    if prob_std <= 0.0:
-        return kelly_fraction(prob, decimal_odds, multiplier=multiplier, max_stake=max_stake)
-    # Shrink the uncapped fractional stake first, then apply the cap.
-    base = kelly_fraction(prob, decimal_odds, multiplier=multiplier, max_stake=float("inf"))
+    if not (math.isfinite(prob_std) and 0 <= prob_std <= 1
+            and math.isfinite(max_stake) and 0 <= max_stake <= 1):
+        return 0.0
+    base = kelly_fraction(prob, decimal_odds, multiplier=multiplier, max_stake=1.0)
     if base <= 0.0:
         return 0.0
-    edge = prob * decimal_odds - 1.0
-    sigma_edge = decimal_odds * prob_std
-    shrinkage = (edge * edge) / (edge * edge + sigma_edge * sigma_edge)
+    # Divide both uncertainty and edge by the odds before squaring to prevent overflow.
+    edge = prob - 1.0 / decimal_odds
+    if edge <= 0:
+        return 0.0
+    shrinkage = (edge / math.hypot(edge, prob_std)) ** 2
     return float(min(base * shrinkage, max_stake))
 
 
@@ -195,6 +198,18 @@ def adaptive_kelly_stake(
       3. Applies Baker-McHale parameter-uncertainty shrinkage (``prob_std``) and enforces
          remaining daily exposure budget ``max_daily_exposure - daily_exposure``.
     """
+    values = (prob, decimal_odds, bankroll, daily_pnl, weekly_pnl, daily_exposure, prob_std,
+              base_multiplier, max_per_bet, max_daily_exposure, daily_loss_limit,
+              weekly_loss_limit, drawdown_halt, min_drawdown_scale)
+    fractions = (daily_exposure, prob_std, base_multiplier, max_per_bet, max_daily_exposure,
+                 daily_loss_limit, weekly_loss_limit, drawdown_halt, min_drawdown_scale)
+    if not (all(math.isfinite(x) for x in values)
+            and 0 <= prob <= 1 and decimal_odds > 1
+            and all(0 <= x <= 1 for x in fractions)
+            and (peak_bankroll is None or (math.isfinite(peak_bankroll) and peak_bankroll >= 0))):
+        return {"allowed": False, "reason": "geçersiz kasa veya risk girdisi",
+                "stake_fraction": 0.0, "stake_amount": 0.0, "effective_multiplier": 0.0, "drawdown": 0.0}
+
     b_now = max(0.0, float(bankroll))
     b_peak = max(b_now, float(peak_bankroll)) if peak_bankroll is not None else b_now
     if b_now <= 0.0:
@@ -259,10 +274,11 @@ def adaptive_kelly_stake(
         multiplier=eff_mult,
         max_stake=cap,
     )
-    if frac <= 0.0:
+    stake_amount = float((Decimal(str(b_now)) * Decimal(str(frac)) * 100).to_integral_value(rounding=ROUND_DOWN) / 100)
+    if stake_amount <= 0.0:
         return {
             "allowed": False,
-            "reason": "pozitif beklenen değer yok (EV <= 0)",
+            "reason": "pozitif beklenen değer yok (EV <= 0)" if frac <= 0 else "tutar 0,01 altında",
             "stake_fraction": 0.0,
             "stake_amount": 0.0,
             "effective_multiplier": round(eff_mult, 5),
@@ -271,8 +287,8 @@ def adaptive_kelly_stake(
     return {
         "allowed": True,
         "reason": "uygun",
-        "stake_fraction": round(frac, 6),
-        "stake_amount": round(b_now * frac, 2),
+        "stake_fraction": stake_amount / b_now,
+        "stake_amount": stake_amount,
         "effective_multiplier": round(eff_mult, 5),
         "drawdown": round(drawdown, 5),
     }

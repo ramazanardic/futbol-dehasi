@@ -40,13 +40,17 @@ NON_PLAYED = re.compile(r"\b(?:abandoned|awarded|walkover|postponed|cancelled|ca
 def espn_score_status(status: str | None) -> str | None:
     """Normalize explicit finished phases without coercing unknown/live status to FT."""
     text = re.sub(r"[^A-Z0-9]+", "", str(status or "").upper())
-    if text in {"FT", "FULLTIME", "FINAL", "STATUSFULLTIME"}:
+    if text in {"FT", "FULLTIME", "FINAL", "STATUSFULLTIME", "STATUSFINAL"}:
         return "FT"
-    if text in {"AET", "ET", "AFTEREXTRATIME", "STATUSFULLTIMEET"}:
+    if text in {"AET", "ET", "AFTEREXTRATIME", "STATUSFULLTIMEET", "STATUSFINALAET"}:
         return "AET"
-    if text in {"PEN", "FTPEN", "AETPEN", "STATUSFULLTIMEPEN"}:
+    if text in {"PEN", "FTPEN", "AETPEN", "STATUSFULLTIMEPEN", "STATUSFINALPEN", "FTPENS"}:
         return "PEN"
     return None
+
+
+# Some openfootball lines place phase annotations after the away team, not the score.
+_PHASE_AFTER_TEAM = re.compile(r"\s+(\([^()]*\b(?:aet|a\.e\.t|pen(?:alties)?|extra time)[^()]*\))\s*$", re.I)
 
 
 def _clean_team(t: str) -> str:
@@ -62,8 +66,8 @@ def parse_score(rest: str) -> dict | None:
     a, b = int(m[1]), int(m[2])
     low = rest.lower()
     paren = re.findall(r"\((\d+)-(\d+)(?:,\s*(\d+)-(\d+))?\)", rest)
-    et = "a.e.t" in low or re.search(r"\baet\b", low)
-    pen = re.search(r"pen", low)
+    et = "a.e.t" in low or re.search(r"\b(?:aet|extra time)\b", low)
+    pen = re.search(r"\bpen(?:alties)?\b", low)
     out = {"hg": a, "ag": b, "iy_ev": None, "iy_dep": None, "durum": "FT", "ham_skor": None}
     if et or pen:
         out["durum"] = "PEN" if pen else "AET"
@@ -162,11 +166,14 @@ def parse_football_txt(text: str, path_hint: str = "", yarisma: str = "", kaynak
         m = _P2.match(body) or _P1.match(body) or _P3.match(body)
         if not m or NON_PLAYED.search(body):
             continue
-        sc = parse_score(m["rest"])
-        if not sc:
+        away, rest = m["t2"], m["rest"]
+        if suffix := _PHASE_AFTER_TEAM.search(away):
+            away, rest = away[:suffix.start()], f"{rest} {suffix[1]}"
+        sc = parse_score(rest)
+        if not sc or not away.strip():
             continue
         rows.append({"tarih": cur.isoformat() if cur else "", "sezon": sezon or "", "yarisma": yarisma,
-                     "ev": _clean_team(m["t1"]), "dep": _clean_team(m["t2"]), **sc, "kaynak": kaynak})
+                     "ev": _clean_team(m["t1"]), "dep": _clean_team(away), **sc, "kaynak": kaynak})
     return rows
 
 
