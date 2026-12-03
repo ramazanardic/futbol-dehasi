@@ -35,7 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     offered = None
     if args.bulten:
         from quantfoot.data.nesine import fetch_bulletin, parse_bulletin
-        offered = KM.bulletin_offered(KM.bulletin_book(parse_bulletin(fetch_bulletin())))
+        from nesine_global import selection_key
+        offered = KM.bulletin_offered(KM.bulletin_book(parse_bulletin(fetch_bulletin()), key_fn=selection_key))
     exposure = {}
     if not args.maruziyetsiz:
         try:
