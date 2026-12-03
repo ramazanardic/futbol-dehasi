@@ -39,9 +39,11 @@ function boot({host = "127.0.0.1", routeMissing = false, unavailable = []} = {})
     }
     return res(404);
   };
-  vm.runInNewContext(src, {document, location, fetch, setTimeout,
+  const context = vm.createContext({document, location, fetch, setTimeout,
     Option: function (text, value) { this.text = text; this.value = value; }});
-  return {element, requests, async click(name) {
+  vm.runInContext(src, context);
+  return {element, requests, parseBulletin: context.parseBulletin, renderCoupons: context.renderCoupons,
+    async click(name) {
     const control = element(name);
     await control.handlers.click({currentTarget: control});
     assert.equal(control.disabled, false);
@@ -74,4 +76,34 @@ test("static hosting falls back to tracked, allowlisted published sources", asyn
   assert.equal(app.requests.filter(url=>url === "archive-sources.json").length, 1);
   assert.equal(app.requests.filter(url=>url.startsWith(raw)).length, 3);
   assert.match(app.element("arena-notice").textContent, /3 gün/);
+});
+
+test("midnight CSV uses the Istanbul calendar date without adding one day", () => {
+  const app = boot();
+  const header = "tarih,saat,mac,nesine_kodu,kickoff_iso\n";
+  const rows = app.parseBulletin(header +
+    "2026-12-04,02:30,A - B,10,\n" +
+    "2026-12-03,02:30,C - D,11,2026-12-03T23:30:00Z\n" +
+    "2026-12-04,06:59,E - F,12,2026-12-03T06:59:00\n" +
+    "2026-12-04,07:00,G - H,13,\n");
+  assert.equal(rows[0].timestamp, Date.parse("2026-12-04T02:30:00+03:00"));
+  assert.equal(rows[1].timestamp, rows[0].timestamp);
+  assert.equal(rows[2].timestamp, Date.parse("2026-12-04T06:59:00+03:00"));
+  assert.equal(rows[3].timestamp, Date.parse("2026-12-04T07:00:00+03:00"));
+});
+
+test("midnight coupon remains one coupon while distinct decisions stay separate", () => {
+  const app = boot();
+  const header = "tarih,kupon,kupon_no,mac,secim,nesine_oran,saat,decision_utc\n";
+  const first = "2026-12-03,test,1,A - B,1,1.4,23:00,2026-12-03T19:00:00Z\n";
+  const second = "2026-12-04,test,1,C - D,1,1.4,02:30,2026-12-03T19:00:00+00:00\n";
+  app.renderCoupons(header + first + second, "Deneme");
+  assert.match(app.element("coupons-notice").textContent, /1 kupon · 2 bacak/);
+  assert.match(app.element("coupon-list").innerHTML, /2026-12-03 – 2026-12-04 · 2 bacak/);
+  const later = "2026-12-05,test,1,E - F,1,1.4,02:30,2026-12-04T19:00:00Z\n";
+  app.renderCoupons(header + first + second + later, "Deneme");
+  assert.match(app.element("coupons-notice").textContent, /2 kupon · 3 bacak/);
+  app.renderCoupons(header + first.replace(/2026-12-03T19:00:00Z/, "") +
+    second.replace(/2026-12-03T19:00:00\+00:00/, ""), "Eski rapor");
+  assert.match(app.element("coupons-notice").textContent, /1 kupon · 2 bacak/);
 });
