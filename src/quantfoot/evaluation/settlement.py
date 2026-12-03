@@ -124,9 +124,15 @@ def _settle_card(name: str, yellows: tuple[int, int] | None, reds: tuple[int, in
         return None
 
 
+def needs_halftime_score(name: str) -> bool:
+    """Identify canonical markets whose outcome cannot be determined from FT alone."""
+    normalized = name.upper().replace("İ", "I").replace("̇", "")
+    return bool(re.search(r"\b(?:IY|1Y|2Y|HT|HTFT)\b|YARI|KGKG|EN ÇOK GOL", normalized))
+
+
 def settle_selection(
     name: str,
-    ht: tuple[int, int],
+    ht: tuple[int, int] | None,
     ft90: tuple[int, int],
     corners=None,
     corners_ht=None,
@@ -134,47 +140,52 @@ def settle_selection(
     reds=None,
     stats: dict | None = None,
 ) -> bool | None:
-    """True / False for a selection; None if the market or a required stat is unknown.
-
-    Goal markets need only HT and 90-minute scores. Corner/card markets also need
-    the corresponding counts (see ``stats`` / kwargs). Counts are never invented.
-    """
-    if stats and stats.get("status") in ("UZT", "PEN") and stats.get("stats_regulation") is not True:
+    """Grade a verified regulation result. Missing HT is not a 0–0 half."""
+    core, neg = _unwrap(name)
+    if core == "KGKG":
+        core = "İki Yarıda KG Var"
+    ft, half = _pair(ft90), _pair(ht)
+    if ft is None or (ht is not None and half is None):
+        return None
+    if half is not None and any(i > f for i, f in zip(half, ft)):
+        raise ValueError(f"İY skoru maç sonu skorunu aşamaz: İY {ht}, MS {ft90}")
+    if stats and str(stats.get("status", "")).upper() in ("UZT", "AET", "PEN", "AP") and stats.get("stats_regulation") is not True:
         stats = {**stats, "corners": None, "yellows": None, "reds": None}
         corners = yellows = reds = None
-    core, neg = _unwrap(name)
     st = stats_from(stats, corners=corners, corners_ht=corners_ht, yellows=yellows, reds=reds)
-    h1, a1 = int(ht[0]), int(ht[1])
-    h2, a2 = int(ft90[0]) - h1, int(ft90[1]) - a1
-    if min(h1, a1, h2, a2) < 0:
-        raise ValueError(f"İY skoru maç sonu skorunu aşamaz: İY {ht}, MS {ft90}")
     if core in ("İlk Gol Ev", "İlk Gol Dep", "İlk Gol Yok"):
-        # First scorer from the scores alone: only one side scored (in the match, or in the first half);
-        # both sides scoring in the same half leaves the order unknown.
-        if h1 + a1 + h2 + a2 == 0:
-            first = "Yok"
-        elif (h1 > 0) != (a1 > 0):
-            first = "Ev" if h1 > 0 else "Dep"
-        elif h1 + a1 == 0 and (h2 > 0) != (a2 > 0):
-            first = "Ev" if h2 > 0 else "Dep"
+        if core == "İlk Gol Yok":
+            won = sum(ft) == 0
+        elif sum(ft) == 0:
+            won = False
+        elif (ft[0] > 0) != (ft[1] > 0):
+            won = core.endswith("Ev" if ft[0] > 0 else "Dep")
+        elif half and (half[0] > 0) != (half[1] > 0):
+            won = core.endswith("Ev" if half[0] > 0 else "Dep")
         else:
             return None
-        won = core.endswith(first)
         return (not won) if neg else won
+    if "Korner" in core or "Kart" in core:
+        won = _settle_corner(core, st["corners"], st["corners_ht"])
+        if won is None:
+            won = _settle_card(core, st["yellows"], st["reds"])
+        return (not won if neg else won) if won is not None else None
+    if half is None and needs_halftime_score(core):
+        return None
+    # FT-only markets depend on team totals, not the partition between halves.
+    # Use a singleton score event represented as the FT score when HT is absent.
+    h1, a1 = half if half is not None else (0, 0)
+    h2, a2 = ft[0] - h1, ft[1] - a1
     g = max(h1, a1, h2, a2) + 1
+    if g > 30:  # refuse impossible/garbled score scales before allocating a 4D grid
+        return None
     joint = np.zeros((g, g, g, g))
     joint[h1, a1, h2, a2] = 1.0
     try:
         won = goal_probability(core, joint) > 0.5
         return (not won) if neg else won
     except KeyError:
-        pass
-    won = _settle_corner(core, st["corners"], st["corners_ht"])
-    if won is None:
-        won = _settle_card(core, st["yellows"], st["reds"])
-    if won is None:
         return None
-    return (not won) if neg else won
 
 
 def parse_espn_boxscore(payload: dict) -> dict:

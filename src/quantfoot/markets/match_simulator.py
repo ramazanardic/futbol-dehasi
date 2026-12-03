@@ -21,6 +21,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 import math
+from numbers import Real
 from typing import Any
 
 import numpy as np
@@ -157,6 +158,17 @@ def _build_segment_weights(share_1h: float) -> np.ndarray:
     return np.concatenate([w1, w2])
 
 
+def _first_goal_home_share(home_goals: np.ndarray, away_goals: np.ndarray) -> np.ndarray:
+    """Condition on the goals already drawn; event order is exchangeable within a segment."""
+    return home_goals / (home_goals + away_goals)
+
+
+def _red_card_hazards(probability: float, weights: np.ndarray) -> np.ndarray:
+    """Conditional segment hazards whose first-red match probability is the input."""
+    prior_mass = probability * np.r_[0.0, np.cumsum(weights[:-1])]
+    return np.clip(probability * weights / (1.0 - prior_mass), 0.0, 1.0)
+
+
 def simulate_deep_match(
     cfg: MatchSimConfig,
     *,
@@ -164,6 +176,12 @@ def simulate_deep_match(
     seed: int = 42,
 ) -> DeepSimResult:
     """Run an N-match vectorized 6-segment minute-by-minute football simulation with game-state & red cards."""
+    if not all(math.isfinite(x) and x >= 0 for x in (cfg.mu_home, cfg.mu_away, cfg.kappa)):
+        raise ValueError("goal rates and tempo variance must be finite and non-negative")
+    if not all(math.isfinite(x) and 0 <= x <= 1 for x in (cfg.home_red_prob, cfg.away_red_prob)):
+        raise ValueError("red-card probabilities must lie in [0, 1]")
+    if not all(math.isfinite(x) for x in (cfg.home_1h_share, cfg.away_1h_share)):
+        raise ValueError("half shares must be finite")
     n = max(500, int(n))
     rng = np.random.default_rng(int(seed) % (2**32))
 
@@ -181,8 +199,8 @@ def simulate_deep_match(
 
     # Red-card probabilities increase slightly in later segments (0-15' rare, 45-90' more common)
     red_seg_weights = np.array([0.07, 0.13, 0.17, 0.19, 0.21, 0.23], dtype=float)
-    p_red_h_seg = np.clip(cfg.home_red_prob * red_seg_weights, 0.0, 0.12)
-    p_red_a_seg = np.clip(cfg.away_red_prob * red_seg_weights, 0.0, 0.12)
+    p_red_h_seg = _red_card_hazards(cfg.home_red_prob, red_seg_weights)
+    p_red_a_seg = _red_card_hazards(cfg.away_red_prob, red_seg_weights)
 
     h1 = np.zeros(n, dtype=np.int32)
     a1 = np.zeros(n, dtype=np.int32)
@@ -227,6 +245,11 @@ def simulate_deep_match(
             mult_h[m_a2] *= 1.04 if not is_late else 1.06
             mult_a[m_a2] *= 1.02 if not is_late else 0.97
 
+        # Normalize score tactics, not red-card effects. The latter shift the
+        # conditional and aggregate goal means compared with the no-card baseline.
+        mult_h /= max(float(np.mean(mult_h)), 1e-6)
+        mult_a /= max(float(np.mean(mult_a)), 1e-6)
+
         # 2. Active Red-Card Impact from earlier segments (capped at 2 reds per side)
         if np.any(reds_h > 0) or np.any(reds_a > 0):
             rh_c = np.minimum(reds_h, 2)
@@ -234,12 +257,8 @@ def simulate_deep_match(
             mult_h *= (RED_OWN_ATTACK_MULT ** rh_c) * (RED_OPP_ATTACK_MULT ** ra_c)
             mult_a *= (RED_OWN_ATTACK_MULT ** ra_c) * (RED_OPP_ATTACK_MULT ** rh_c)
 
-        # Conserve pre-match expected goals per segment so unconditional means stay unbiased
-        mult_h /= max(float(np.mean(mult_h)), 1e-6)
-        mult_a /= max(float(np.mean(mult_a)), 1e-6)
-
-        lam_h = np.maximum(1e-5, base_mh * w_h[seg] * mult_h)
-        lam_a = np.maximum(1e-5, base_ma * w_a[seg] * mult_a)
+        lam_h = base_mh * w_h[seg] * mult_h
+        lam_a = base_ma * w_a[seg] * mult_a
 
         gh = rng.poisson(lam_h)
         ga = rng.poisson(lam_a)
@@ -253,8 +272,7 @@ def simulate_deep_match(
             first_scorer[only_h] = 1
             first_scorer[only_a] = 2
             if np.any(both_scored):
-                # Tie-break within the same 15-min window proportionally to segment scoring intensity
-                p_h_first = lam_h[both_scored] / (lam_h[both_scored] + lam_a[both_scored])
+                p_h_first = _first_goal_home_share(gh[both_scored], ga[both_scored])
                 h_wins_tie = rng.random(int(np.sum(both_scored))) < p_h_first
                 first_scorer[both_scored] = np.where(h_wins_tie, 1, 2)
 
@@ -268,8 +286,10 @@ def simulate_deep_match(
         seg_means[SEGMENT_LABELS[seg]] = (round(float(np.mean(gh)), 3), round(float(np.mean(ga)), 3))
 
         # Stochastic red cards occurring in this segment (affecting remaining segments)
-        new_rh = (rng.random(n) < p_red_h_seg[seg]) & (reds_h < 2)
-        new_ra = (rng.random(n) < p_red_a_seg[seg]) & (reds_a < 2)
+        h_hazard = np.where(reds_h == 0, p_red_h_seg[seg], cfg.home_red_prob * red_seg_weights[seg])
+        a_hazard = np.where(reds_a == 0, p_red_a_seg[seg], cfg.away_red_prob * red_seg_weights[seg])
+        new_rh = (rng.random(n) < h_hazard) & (reds_h < 2)
+        new_ra = (rng.random(n) < a_hazard) & (reds_a < 2)
         reds_h += new_rh.astype(np.int8)
         reds_a += new_ra.astype(np.int8)
 
@@ -381,7 +401,7 @@ CORE_21_SELECTIONS: tuple[str, ...] = (
     "2Y 1", "2Y 0", "2Y 2",
     "2Y 0.5 Üst", "2Y 0.5 Alt", "2Y 1.5 Üst", "2Y 1.5 Alt",
     # İY/MS (including comebacks 1/2 & 2/1!)
-    "İY/MS 1/1", "İY/MS 0/1", "İY/MS 0/0", "İY/MS 0/2", "İY/MS 2/2", "İY/MS 1/2", "İY/MS 2/1",
+    *(f"İY/MS {h}/{a}" for h in "102" for a in "102"),
     # Takım Golleri (explicitly includes Ev 1.5 Üst, Dep 1.5 Üst, Ev İY 0.5 Üst!)
     "Ev 0.5 Üst", "Ev 1.5 Üst", "Ev 1.5 Alt", "Ev 2.5 Üst",
     "Dep 0.5 Üst", "Dep 1.5 Üst", "Dep 1.5 Alt", "Dep 2.5 Üst",
@@ -465,36 +485,28 @@ def precision_fuse_probabilities(
     independent deep simulation, Dixon-Coles, and team history tighten the estimate and
     quantify model disagreement so high-error outliers are automatically penalized.
     """
-    views: list[tuple[float, float]] = []
-    if p_market is not None:
-        views.append((float(p_market), 0.62 if direct_market else 0.52))
-    if p_sim is not None:
-        views.append((float(p_sim), 0.24))
-    if p_dc is not None:
-        views.append((float(p_dc), 0.14))
-    if p_hist is not None:
-        views.append((float(p_hist), 0.08))
+    views = [(float(p), w) for p, w in (
+        (p_market, 0.62 if direct_market else 0.52), (p_sim, 0.24), (p_dc, 0.14), (p_hist, 0.08)
+    ) if _is_probability(p)]
 
     if not views:
         return 0.5, 0.25, 0.0
 
     w_tot = sum(w for _, w in views)
     p_mean = sum(p * w for p, w in views) / w_tot
-
     if len(views) == 1:
-        return round(_clip(p_mean, 0.005, 0.995), 4), 0.075, 65.0
+        return p_mean, 0.075, 65.0
 
-    # Weighted variance across independent views measures genuine epistemic uncertainty
+    # Keep the estimate in the convex hull of its inputs. Disagreement lowers
+    # agreement and raises uncertainty, but does not pull a rare event to 50%.
     var = sum(w * ((p - p_mean) ** 2) for p, w in views) / w_tot
     sd = math.sqrt(max(0.0, var))
-
-    # Gentle conservative shrinkage toward 0.50 ONLY when independent models disagree strongly (sd > 0.08)
-    if sd > 0.08 and p_market is not None:
-        shrink = _clip((sd - 0.08) * 1.2, 0.0, 0.12)
-        p_mean = (1.0 - shrink) * p_mean + shrink * 0.50
-
     agreement = round(_clip(100.0 - sd * 750.0, 10.0, 100.0), 1)
-    return round(_clip(p_mean, 0.005, 0.995), 4), round(sd, 4), agreement
+    return p_mean, round(sd, 4), agreement
+
+
+def _is_probability(p: float | None) -> bool:
+    return isinstance(p, Real) and not isinstance(p, bool) and math.isfinite(p) and 0 <= p <= 1
 
 
 def evaluate_21_families(
@@ -538,11 +550,11 @@ def evaluate_21_families(
                 p_sim = float(sim_result.first_goal[name])
             elif gg is not None:
                 try:
-                    p_sim = round(gg.prob(goal_event_mask(name, gg)), 4)
+                    p_sim = gg.prob(goal_event_mask(name, gg))
                 except (KeyError, ValueError):
                     p_sim = None
 
-        if p_mkt is None and p_sim is None:
+        if not _is_probability(p_mkt) and not _is_probability(p_sim):
             continue
 
         p_dc = _flt(dc_m.get(name))
