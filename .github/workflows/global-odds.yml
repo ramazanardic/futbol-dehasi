@@ -18,6 +18,10 @@ on:
     - cron: "0 5 * * *"   # 08:00 TSİ
     - cron: "0 10 * * *"  # 13:00 TSİ
     - cron: "0 14 * * *"  # 17:00 TSİ
+    # 3 Ara: scheduled runs started ~2.5 h late (14:00Z ran 16:24Z), so evening kick-offs missed the 3 h
+    # reference-freshness rule. Hourly light refresh (Smarkets + Matchbook, matches within 4 h) 12:23-00:23 TSİ;
+    # off the top of the hour, where GitHub's cron queue is most congested.
+    - cron: "23 9-21 * * *"
   workflow_dispatch:
     inputs:
       light:
@@ -39,7 +43,7 @@ jobs:
     # Sınır 25 dk; veri Club Elo'dan ÖNCE commit edilir, Elo ayrı ve süre sınırlı adımdır.
     timeout-minutes: 25
     env:
-      LIGHT_WINDOW: ${{ github.event.inputs.light }}
+      LIGHT_WINDOW: ${{ github.event.inputs.light || (github.event.schedule == '23 9-21 * * *' && '4' || '') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -83,6 +87,7 @@ jobs:
           done
           exit 1
       - name: Club Elo ratings
+        if: env.LIGHT_WINDOW == ''
         timeout-minutes: 4
         continue-on-error: true
         run: |
@@ -93,7 +98,7 @@ jobs:
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
           echo "elo push failed (data commit already pushed)"
       - name: Club Elo monitor
-        if: always()
+        if: always() && env.LIGHT_WINDOW == ''
         timeout-minutes: 2
         continue-on-error: true
         run: |
