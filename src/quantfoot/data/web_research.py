@@ -496,6 +496,7 @@ class Ctx:
         self.cache: dict = {}
         self.om_tables = {lg: table_from_pool(self.pool, lg, asof) for lg in {r.get("league") for r in self.pool if r.get("league")}}
         self.fpl, self.af, self.lineups = fpl, af, lineups or {}
+        self.tm: dict = {}  # Transfermarkt (data/sakatlar, Firecrawl ile GitHub'da çekilir)
         self._wiki, self._wiki_cache = wiki, {}
         self._lock = threading.Lock()
 
@@ -550,7 +551,7 @@ def research_match(m: dict, ctx: Ctx) -> dict:
             web["haber"] += [{**n, "takim": side} for n in news]
         parts[side] = {}
         recs = []
-        for src in (ctx.fpl, ctx.af):
+        for src in (ctx.fpl, ctx.af, getattr(ctx, "tm", None)):
             k = match_any(m[side], src)
             if k:
                 recs.append(src[k])
@@ -665,6 +666,11 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
             except Exception:  # noqa: BLE001
                 lineups = {}
         ctx = Ctx(asof, http, fpl=fpl, af=af, lineups=lineups)
+        if not FA._in_pytest():
+            try:
+                ctx.tm = FA.tm_cache_records()
+            except Exception:  # noqa: BLE001
+                ctx.tm = {}
     summary["havuz_hazirlik_sn"] = round(time.time() - t0, 1)
     per = []
     for m in cands:

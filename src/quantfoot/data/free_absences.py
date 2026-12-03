@@ -475,6 +475,39 @@ def fetch_free_absences(matches: list[dict], *, fpl: dict | None = None, af: dic
     return out
 
 
+TM_CACHE = REPO_ROOT / "data" / "sakatlar"
+
+
+def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = None,
+                     max_age_h: float = 36.0) -> dict[str, dict[str, Any]]:
+    """Transfermarkt lig sayfaları (``scripts/sakat_cek.py``, GitHub'da Firecrawl ile) -> {kulüp adı: kayıt}.
+
+    Önem (GK1/CORE...) kadro istatistiği gerektirdiğinden çekilmez: oyuncular ad/mevki/neden ile listelenir, kritik
+    bayraklar yalnız diğer kaynaklardan gelir. ``max_age_h``'dan eski dosya okunmaz."""
+    from quantfoot.data.absences import annotate_club_absences
+
+    now = now or dt.datetime.now(dt.timezone.utc)
+    out: dict[str, dict[str, Any]] = {}
+    d = cache_dir or TM_CACHE
+    for f in sorted(d.glob("*.json")) if d.exists() else []:
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+            age_h = (now - dt.datetime.fromisoformat(data["fetched_utc"])).total_seconds() / 3600
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        if not data.get("ok") or age_h > max_age_h:
+            continue
+        for cid, club in (data.get("clubs") or {}).items():
+            rec = annotate_club_absences(club, (data.get("injuries") or {}).get(cid, []),
+                                         (data.get("suspensions") or {}).get(cid, []))
+            for x in rec["injuries"] + rec["suspensions"]:
+                x.setdefault("importance", "UNKNOWN")
+                x.setdefault("state", "out")
+            rec.update(name=club.get("name") or cid, source="transfermarkt", lineup_confirmed=False)
+            out[rec["name"]] = rec
+    return out
+
+
 def fetch_fpl(timeout: int = 30) -> dict[str, dict[str, Any]]:
     """Canlı FPL bootstrap (saatlik önbellek) -> kulüp kayıtları."""
     f = CACHE / "fpl_bootstrap.json"

@@ -1,0 +1,85 @@
+"""Transfermarkt injuries through Firecrawl (scripts/sakat_cek.py) and their use in the daily research."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import sakat_cek as SC  # noqa: E402
+
+from quantfoot.data import free_absences as FA  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 4, 6, 0, tzinfo=dt.timezone.utc)
+
+
+def _league(code: str, fetched: dt.datetime, ok: bool = True) -> dict:
+    return {"code": code, "ok": ok, "fetched_utc": fetched.isoformat(),
+            "clubs": {"995": {"club_id": "995", "name": "FC Nantes", "league_code": code},
+                      "969": {"club_id": "969", "name": "Montpellier HSC", "league_code": code}},
+            "injuries": {"995": [{"name": "Tylel Tati", "pos": "Stoper", "reason": "Menisküs", "mv_eur": 12e6, "is_gk": False}]},
+            "suspensions": {"969": [{"name": "X Y", "pos": "Santrafor", "reason": "Kırmızı kart", "until": "", "is_gk": False}]}}
+
+
+def test_tm_cache_records_reads_fresh_files_only(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW - dt.timedelta(hours=3))), encoding="utf-8")
+    (tmp_path / "FR1.json").write_text(json.dumps(_league("FR1", NOW - dt.timedelta(hours=60))), encoding="utf-8")
+    (tmp_path / "IT1.json").write_text(json.dumps(_league("IT1", NOW, ok=False)), encoding="utf-8")
+    recs = FA.tm_cache_records(tmp_path, now=NOW)
+    assert set(recs) == {"FC Nantes", "Montpellier HSC"}
+    nantes = recs["FC Nantes"]
+    assert nantes["source"] == "transfermarkt" and nantes["injuries"][0]["name"] == "Tylel Tati"
+    assert nantes["injuries"][0]["state"] == "out" and nantes["injuries"][0]["importance"] == "UNKNOWN"
+    assert not nantes["gk1_out"] and not nantes["critical_absences"]  # no squad stats -> no critical flags
+    assert recs["Montpellier HSC"]["suspensions"][0]["name"] == "X Y"
+    merged = FA.merge_records(nantes)
+    assert merged["injuries"][0]["name"] == "Tylel Tati"
+
+
+def test_pick_leagues_bootstraps_and_filters_by_upcoming_clubs(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW)), encoding="utf-8")
+    (tmp_path / "IT1.json").write_text(json.dumps(_league("IT1", NOW) | {"clubs": {"1": {"name": "AS Roma"}}}),
+                                       encoding="utf-8")
+    core = ("FR2", "IT1", "TR1")
+    assert SC.pick_leagues({"Nantes"}, tmp_path, core) == ["FR2", "TR1"]  # TR1: never fetched
+    assert SC.pick_leagues(set(), tmp_path, core) == ["TR1"]
+
+
+def test_upcoming_teams_uses_horizon(tmp_path):
+    refs = {"references": [
+        {"home": "Nantes", "away": "Montpellier", "kickoff_utc": (NOW + dt.timedelta(hours=10)).isoformat()},
+        {"home": "Roma", "away": "Bologna", "kickoff_utc": (NOW + dt.timedelta(hours=80)).isoformat()},
+        {"home": "Old", "away": "Game", "kickoff_utc": (NOW - dt.timedelta(hours=2)).isoformat()}]}
+    f = tmp_path / "references.json"
+    f.write_text(json.dumps(refs), encoding="utf-8")
+    assert SC.upcoming_teams(f, now=NOW) == {"Nantes", "Montpellier"}
+
+
+def test_scrape_sends_key_and_returns_html(monkeypatch):
+    seen = {}
+
+    class R:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"success": True, "data": {"rawHtml": "<html/>", "metadata": {"statusCode": 200, "creditsUsed": 5}}}
+
+    def post(url, timeout, headers, json):  # noqa: A002
+        seen.update(url=url, auth=headers["Authorization"], body=json)
+        return R()
+
+    monkeypatch.setattr(SC.requests, "post", post)
+    html, credits = SC.scrape("https://www.transfermarkt.com.tr/x", "k")
+    assert (html, credits) == ("<html/>", 5.0)
+    assert seen["auth"] == "Bearer k" and seen["body"]["formats"] == ["rawHtml"]
+
+
+def test_main_without_key_exits_2(monkeypatch):
+    monkeypatch.delenv("FIRECRAWL_API_KEY", raising=False)
+    monkeypatch.setattr(sys, "argv", ["sakat_cek.py"])
+    assert SC.main() == 2
