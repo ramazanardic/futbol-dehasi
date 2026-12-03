@@ -31,14 +31,14 @@ from typing import Any, Mapping
 import numpy as np
 from filelock import FileLock
 
-from quantfoot.data.nesine import confirmed_result_scores
+from quantfoot.data.nesine import FINISHED
 from quantfoot.evaluation.auto_learn import market_family
 from quantfoot.evaluation.clv_tracker import (
     clv_significance,
     compute_clv,
     corp_reliability_decomposition,
 )
-from quantfoot.evaluation.settlement import settle_selection
+from quantfoot.evaluation.settlement import BetResult, settle_result, stake_sensitive_market
 from quantfoot.settings import SHARP_SOURCE_PREFIXES
 
 
@@ -437,21 +437,23 @@ def settle_ledger(
     for rec in records.values():
         if date_filter and rec.get("date") != date_filter:
             continue
-        if not _verified(rec) or rec.get("won") is not None:
+        name = str(rec.get("selection") or "")
+        special = stake_sensitive_market(name)
+        if not _verified(rec) or rec.get("settlement") is not None or (type(rec.get("won")) is bool and not special):
             continue
         res = results_by_code.get(int(rec["code"]))
-        scores = confirmed_result_scores(res)
-        if scores is None:
+        if not res or (res.get("status") is not None and res.get("status") not in FINISHED):
             continue
         try:
-            won = settle_selection(str(rec["selection"]), *scores, stats=res)
+            outcome = settle_result(name, res)
         except (ValueError, KeyError, IndexError):
-            won = None
-        if won is None:
+            outcome = None
+        pnl = outcome.net_return(rec.get("odds_taken")) if outcome else None
+        if pnl is None:
             continue
-        odds = float(rec["odds_taken"])
-        rec["won"] = bool(won)
-        rec["flat_pnl"] = round((odds - 1.0) if won else -1.0, 4)
+        rec["settlement"] = outcome.value
+        rec["won"] = None if special else outcome.binary
+        rec["flat_pnl"] = round(pnl, 4)
         settled += 1
 
     save_ledger(ledger_path, records)
@@ -475,17 +477,27 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
         groups=[(r["code"], r["kickoff_utc"]) for r in closing],
     )
 
-    settled = [r for r in records if r.get("won") is not None]
-    if settled:
-        y_true = np.array([1.0 if r["won"] else 0.0 for r in settled], dtype=float)
-        y_prob = np.array([float(r["p_model"]) for r in settled], dtype=float)
+    states = {state.value for state in BetResult}
+
+    def economic(row):
+        annotated = row.get("settlement") in states
+        legacy_binary = type(row.get("won")) is bool and not stake_sensitive_market(str(row.get("selection") or ""))
+        pnl = row.get("flat_pnl")
+        return (annotated or legacy_binary) and type(pnl) in (int, float) and np.isfinite(pnl)
+
+    def binary(row):
+        return type(row.get("won")) is bool and not stake_sensitive_market(str(row.get("selection") or ""))
+
+    settled = [r for r in records if economic(r)]
+    binary_settled = [r for r in settled if binary(r)]
+    flat_roi = round(float(np.mean([r["flat_pnl"] for r in settled])), 5) if settled else None
+    if binary_settled:
+        y_true = np.array([float(r["won"]) for r in binary_settled])
+        y_prob = np.array([float(r["p_model"]) for r in binary_settled])
         corp = corp_reliability_decomposition(y_true, y_prob).__dict__
-        flat_roi = round(float(np.mean([float(r["flat_pnl"]) for r in settled])), 5)
         hit_rate = round(float(np.mean(y_true)), 5)
     else:
-        corp = None
-        flat_roi = None
-        hit_rate = None
+        corp = hit_rate = None
 
     by_steam: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_family: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -502,13 +514,15 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
 
     def _bucket_stats(items: list[dict[str, Any]]) -> dict[str, Any]:
         c_vals = [float(x["clv"]) for x in items if _closing_verified(x)]
-        s_items = [x for x in items if x.get("won") is not None]
+        s_items = [x for x in items if economic(x)]
+        b_items = [x for x in s_items if binary(x)]
         return {
             "n": len(items),
             "n_clv": len(c_vals),
             "mean_clv": round(float(np.mean(c_vals)), 5) if c_vals else None,
             "n_settled": len(s_items),
-            "hit_rate": round(float(np.mean([1.0 if x["won"] else 0.0 for x in s_items])), 5) if s_items else None,
+            "n_binary_settled": len(b_items),
+            "hit_rate": round(float(np.mean([x["won"] for x in b_items])), 5) if b_items else None,
             "flat_roi": round(float(np.mean([float(x["flat_pnl"]) for x in s_items])), 5) if s_items else None,
         }
 
@@ -520,6 +534,7 @@ def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:
         "n_with_closing_clv": len(closing),
         "n_legacy_clv_excluded": sum(r.get("clv") is not None and not _closing_verified(r) for r in records),
         "n_settled": len(settled),
+        "n_binary_settled": len(binary_settled),
         "hit_rate": hit_rate,
         "flat_roi": flat_roi,
         "clv_report": clv_rep.__dict__,

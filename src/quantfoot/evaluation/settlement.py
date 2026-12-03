@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+from enum import Enum
+import math
 import re
 from pathlib import Path
 
@@ -29,6 +31,13 @@ FD_SEASON = ROOT / "data" / "global_odds" / "latest" / "season_2627"
 _ESPN_STAT = {"wonCorners": "corners", "yellowCards": "yellows", "redCards": "reds"}
 _IY_CORNER = re.compile(r"^İY Korner (\d+\.5) (Üst|Alt)$")
 _STAT_KEYS = ("corners", "corners_ht", "yellows", "reds")
+_LINE = r"([+-]?\d{1,2}(?:[.,]\d{1,2})?)"
+_AH = re.compile(rf"(?:(?:AH|Asya Handikabı)\s+)?(Ev|Dep)\s+{_LINE}", re.IGNORECASE)
+_DNB = re.compile(r"(?:DNB|Beraberlikte İade)\s+(Ev|Dep|1|2)", re.IGNORECASE)
+_ASIAN_TOTAL = re.compile(rf"(?:(Asya)\s+)?{_LINE}\s+(Üst|Alt)", re.IGNORECASE)
+_UNSETTLED = {"ABD", "CANC", "PST", "SUSP", "AWD", "WO", "VOID", "İPT", "TATİL", "LIVE", "KSL.",
+              "STATUS_IN_PROGRESS", "STATUS_SCHEDULED", "STATUS_POSTPONED", "STATUS_CANCELED",
+              "STATUS_ABANDONED", "STATUS_SUSPENDED"}
 
 
 def _unwrap(name: str) -> tuple[str, bool]:
@@ -63,11 +72,167 @@ def stats_from(res: dict | None, **override) -> dict:
     return out
 
 
+class BetResult(str, Enum):
+    """Economic result for one unit of stake, separate from binary prediction accuracy."""
+
+    WIN = "win"
+    HALF_WIN = "half_win"
+    PUSH = "push"
+    HALF_LOSS = "half_loss"
+    LOSS = "loss"
+
+    @property
+    def binary(self) -> bool | None:
+        return True if self is BetResult.WIN else False if self is BetResult.LOSS else None
+
+    def gross_return(self, odds: float | None) -> float | None:
+        if self is BetResult.PUSH:
+            return 1.0
+        if self is BetResult.LOSS:
+            return 0.0
+        if self is BetResult.HALF_LOSS:
+            return 0.5
+        price = decimal_odds(odds)
+        if price is None:
+            return None
+        return price if self is BetResult.WIN else (price + 1.0) / 2.0
+
+    def net_return(self, odds: float | None) -> float | None:
+        gross = self.gross_return(odds)
+        return gross - 1.0 if gross is not None else None
+
+
+def decimal_odds(value) -> float | None:
+    if isinstance(value, (bool, np.bool_)):
+        return None
+    try:
+        odds = float(str(value).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+    return odds if math.isfinite(odds) and odds > 1.0 else None
+
+
+def _quarter(line: str) -> int | None:
+    q = float(line.replace(",", ".")) * 4
+    return int(q) if q.is_integer() else None
+
+
+def _stake_market(name: str) -> tuple[str, int, int] | None:
+    """Return (type, selection-side sign, signed line in quarters); do not round invalid lines."""
+    name = " ".join(name.split())
+    if m := _DNB.fullmatch(name):
+        return "handicap", 1 if m[1].lower() in {"ev", "1"} else -1, 0
+    if (m := _AH.fullmatch(name)) and (q := _quarter(m[2])) is not None:
+        return "handicap", 1 if m[1].lower() == "ev" else -1, q
+    if (m := _ASIAN_TOTAL.fullmatch(name)) and (q := _quarter(m[2])) is not None and q >= 0:
+        if m[1] or q % 4 != 2:  # 2.5 and other ordinary half-goal lines keep the binary path
+            return "total", 1 if m[3].lower() == "üst" else -1, q
+    return None
+
+
+def stake_sensitive_market(name: str) -> bool:
+    """Whether this label belongs to explicit Asian/DNB accounting rather than plain hit-rate scoring."""
+    return _stake_market(name) is not None
+
+
+def settle_bet(name: str, ht, ft90, *, stats: dict | None = None) -> BetResult | None:
+    """Grade an unambiguous 90-minute selection including quarter-lines and stake refunds."""
+    core = " ".join((name or "").split())
+    ft, half = _pair(ft90), _pair(ht)
+    if ft is None or (ht is not None and half is None) or (half and any(h > f for h, f in zip(half, ft))):
+        return None
+    parsed = _stake_market(core)
+    if parsed:
+        kind, sign, q = parsed
+        # For AH the line is relative to the SELECTED team (not always the home team).
+        margin = (sign * (ft[0] - ft[1]) * 4 + q if kind == "handicap"
+                  else sign * (sum(ft) * 4 - q))
+        def sign(value: int) -> int:
+            return (value > 0) - (value < 0)
+
+        grade = sign(margin - 1) + sign(margin + 1) if q % 2 else 2 * sign(margin)
+        return {2: BetResult.WIN, 1: BetResult.HALF_WIN, 0: BetResult.PUSH,
+                -1: BetResult.HALF_LOSS, -2: BetResult.LOSS}[grade]
+    win = settle_selection(core, half, ft, stats=stats)
+    return BetResult.WIN if win is True else BetResult.LOSS if win is False else None
+
+
+def settle_result(name: str, result: dict | None) -> BetResult | None:
+    """Use only an explicitly completed, non-conflicting result with an actual 90-minute score."""
+    if not result or result.get("completed") is not True or result.get("result_conflict"):
+        return None
+    if str(result.get("status") or "").upper() in _UNSETTLED:
+        return None
+    return settle_bet(name, result.get("ht"), result.get("ft90"), stats=result)
+
+
+def accumulator_return(legs: list[tuple[BetResult | None, float | None]], expected: int,
+                       *, quoted_total: float | None = None) -> float | None:
+    """Gross per unit for a standard accumulator, not a system ticket or confirmed cash payout."""
+    if any(result is BetResult.LOSS for result, _ in legs):
+        return 0.0
+    if not legs or len(legs) != expected or any(result is None for result, _ in legs):
+        return None
+    if all(result is BetResult.WIN for result, _ in legs) and (quoted := decimal_odds(quoted_total)) is not None:
+        return quoted
+    factors = [result.gross_return(odds) for result, odds in legs]
+    return math.prod(factors) if all(f is not None for f in factors) else None
+
+
+def money_amount(value) -> float | None:
+    """Non-negative, finite amount from a receipt field; blank is not zero."""
+    if isinstance(value, (bool, np.bool_)):
+        return None
+    try:
+        amount = float(str(value).replace(",", "."))
+    except (ValueError, TypeError):
+        return None
+    return amount if math.isfinite(amount) and amount >= 0 else None
+
+
+def receipt_status(value: str | None) -> str | None:
+    key = (value or "").strip().casefold().replace("i̇", "i").replace("ı", "i")
+    for status, choices in {
+        "win": {"kazandi", "tuttu"}, "loss": {"kaybetti", "yatti"},
+        "refund": {"iade", "iptal", "void"}, "open": {"bekliyor", "açik", "open", "pending"},
+        "partial": {"yarim kazanç", "yarim kayip", "kismi iade", "kismi sonuç", "partial"},
+    }.items():
+        if key in choices:
+            return status
+    return None
+
+
+def recorded_coupon_payout(rows: list[dict]) -> tuple[str, float, float] | None:
+    """Amounts supported by a consistent receipt, not by multiplying the original odds."""
+    states = {receipt_status(r.get("coupon_screen")) for r in rows if (r.get("coupon_screen") or "").strip()}
+    def values(key):
+        return {money_amount(value) for r in rows if (value := r.get(key)) is not None and str(value).strip()}
+
+    stakes = values("stake_tl")
+    payments = values("payout_tl")
+    if len(states) != 1 or len(stakes) != 1 or len(payments) > 1 or None in stakes or None in payments:
+        return None
+    state, stake = next(iter(states)), next(iter(stakes))
+    pay = next(iter(payments), None)
+    if stake <= 0:
+        return None
+    if state == "loss" and pay in (None, 0.0):
+        return state, stake, 0.0
+    if pay is None:
+        return None
+    if ((state in {"win", "partial"} and pay > 0)
+            or (state == "refund" and math.isclose(pay, stake, rel_tol=0.0, abs_tol=.01))):
+        return state, stake, pay
+    return None
+
+
 def is_known_selection(name: str) -> bool:
     """True if the name is a goal, corner, or card market this module can settle (when stats exist)."""
     core, _ = _unwrap(name or "")
     if not core:
         return False
+    if _stake_market(name or ""):
+        return True
     if _IY_CORNER.fullmatch(core) or core.startswith("İlk Korner"):
         return True
     try:
@@ -142,6 +307,8 @@ def settle_selection(
 ) -> bool | None:
     """Grade a verified regulation result. Missing HT is not a 0–0 half."""
     core, neg = _unwrap(name)
+    if any(_stake_market(part) for part in re.split(r"\s*&\s*|\s+ve\s+", core)):
+        return None  # caller needs the typed financial outcome, not a boolean substitute
     if core == "KGKG":
         core = "İki Yarıda KG Var"
     ft, half = _pair(ft90), _pair(ht)

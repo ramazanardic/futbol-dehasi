@@ -52,3 +52,16 @@ def test_fair_probs_devig_each_market(daily):
     assert sum(fair[k] for k in ("MS 1", "MS 0", "MS 2")) == pytest.approx(1.0)
     assert fair["2.5 Üst"] + fair["2.5 Alt"] == pytest.approx(1.0)
     assert fair["AH Ev -0.50"] + fair["AH Dep +0.50"] == pytest.approx(1.0)
+
+
+def test_daily_records_quarter_results_in_roi_not_as_binary(daily, tmp_path):
+    day = tmp_path / "2026-12-01"
+    _write(day / "predictions.json", {"matches": []})
+    _write(day / "coupons.json", {"value_singles": [
+        {"event_id": "1", "selection": "AH Dep -0.25", "odds": 2.4, "ev": 0.1},
+        {"event_id": "1", "selection": "DNB Ev", "odds": 1.8, "ev": 0.1}]})
+    _write(day / "results.json", {"1": {"completed": True, "status": "MS", "ft90": [1, 1]}})
+    out = daily._collect_day("2026-12-01")
+    assert [c["settlement"] for c in out["clv"]] == ["half_loss", "push"]
+    assert [c["profit"] for c in out["clv"]] == [-.5, 0.0]
+    assert [c["won"] for c in out["clv"]] == [None, None]

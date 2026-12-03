@@ -23,6 +23,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.paths import ai_area  # noqa: E402
+from quantfoot.evaluation.settlement import (  # noqa: E402
+    BetResult, decimal_odds, money_amount, receipt_status, recorded_coupon_payout, stake_sensitive_market,
+)
 
 BANDS = ((0.03, "EV ≥ +3 %"), (0.0, "EV 0 … +3 %"), (-0.05, "EV −5 … 0 %"), (-0.10, "EV −10 … −5 %"), (-9.0, "EV < −10 %"))
 
@@ -51,7 +54,7 @@ def selection_returns(days: list[Path]) -> dict[str, dict[str, list[float]]]:
                 continue
             for name, won in (r.get("won") or {}).items():
                 v = store[code]["s"].get(name)
-                if not v:
+                if not v or stake_sensitive_market(name):
                     continue
                 p, odds, direct = float(v[0]), float(v[1]), bool(v[2])
                 if type(won) is not bool or not 1.20 <= odds < math.inf or not 0.50 <= p <= 1.0:
@@ -64,6 +67,32 @@ def selection_returns(days: list[Path]) -> dict[str, dict[str, list[float]]]:
                     g[1] += ret
                     g[2] += bool(won)
     return out
+
+
+def stake_sensitive_returns(days: list[Path]) -> dict[str, tuple[int, float]]:
+    """Special markets have economic ROI, not a binary accuracy or estimated-EV band."""
+    totals = collections.defaultdict(lambda: [0, 0.0])
+    for day in days:
+        store = json.loads((day / "takip_kayit.json").read_text(encoding="utf-8"))
+        results = json.loads((day / "takip_sonuc.json").read_text(encoding="utf-8"))
+        for code, result in results.items():
+            if result.get("completed") is not True or result.get("result_conflict"):
+                continue
+            quotes = (store.get(code) or {}).get("s") or {}
+            for name, state in (result.get("stake_settlements") or {}).items():
+                quote = quotes.get(name)
+                if not stake_sensitive_market(name) or not isinstance(quote, (tuple, list)) or len(quote) < 2:
+                    continue
+                odds = decimal_odds(quote[1])
+                if odds is None or odds < 1.20:
+                    continue
+                try:
+                    profit = BetResult(state).net_return(odds)
+                except ValueError:
+                    continue
+                totals[state][0] += 1
+                totals[state][1] += profit
+    return {key: tuple(amounts) for key, amounts in totals.items()}
 
 
 @dataclass
@@ -81,14 +110,6 @@ class LedgerSummary:
 
 def ledger(area: Path, shared_dir: Path | None = None) -> LedgerSummary:
     out = LedgerSummary()
-    status_key = lambda v: (v or "").strip().casefold().replace("i\u0307", "i").replace("ı", "i")
-    def amount(v):
-        try:
-            n = float(str(v).replace(",", "."))
-            return n if math.isfinite(n) and n >= 0 else None
-        except (TypeError, ValueError):
-            return None
-
     sources = {f.name: f for f in sorted(shared_dir.glob("placed_bets_*.csv"))} if shared_dir else {}
     sources.update({f.name: f for f in sorted((area / "defter").glob("placed_bets_*.csv"))})
     for f in sources.values():
@@ -99,38 +120,28 @@ def ledger(area: Path, shared_dir: Path | None = None) -> LedgerSummary:
                     coupons[row["coupon_id"]].append(row)
         for rows in coupons.values():
             out.n += 1
-            def status(v):
-                v = status_key(v)
-                if v in {"tuttu", "kazandi"}: return "won"
-                if v in {"yatti", "kaybetti"}: return "lost"
-                if v in {"iade", "iptal", "void"}: return "refund"
-                if v in {"bekliyor", "açik", "open", "pending"}: return "open"
-                return "unknown"
-            statuses = {status(r["coupon_screen"]) for r in rows if (r.get("coupon_screen") or "").strip()}
-            stakes = {n for r in rows if (n := amount(r.get("stake_tl"))) is not None and n > 0}
-            payments = {n for r in rows if (n := amount(r.get("payout_tl"))) is not None}
-            s = next(iter(stakes)) if len(stakes) == 1 else None
-            pay = next(iter(payments)) if len(payments) == 1 else None
-            st = next(iter(statuses)) if len(statuses) == 1 else "unknown"
-            if st == "open" and len(payments) <= 1 and pay in (None, 0):
-                out.open_n += 1
-                out.open_stake += s or 0
-            elif s is not None and len(payments) <= 1 and (
-                (st == "lost" and pay in (None, 0)) or
-                (st == "won" and pay is not None and pay > 0) or
-                (st == "refund" and pay is not None and math.isclose(pay, s, abs_tol=.01))
-            ):
+            confirmed = recorded_coupon_payout(rows)
+            if confirmed:
+                state, stake, pay = confirmed
                 out.settled_n += 1
-                out.won += st == "won"
-                out.stake += s
-                out.payout += pay or 0
+                out.won += state == "win"
+                out.stake += stake
+                out.payout += pay
+                continue
+            states = {receipt_status(r.get("coupon_screen")) for r in rows if (r.get("coupon_screen") or "").strip()}
+            stakes = {money_amount(r.get("stake_tl")) for r in rows if (r.get("stake_tl") or "").strip()}
+            payments = {money_amount(r.get("payout_tl")) for r in rows if (r.get("payout_tl") or "").strip()}
+            stake = next(iter(stakes)) if len(stakes) == 1 else None
+            if states == {"open"} and payments <= {0.0}:
+                out.open_n += 1
+                out.open_stake += stake or 0
             else:
                 out.unknown_n += 1
-                out.unknown_stake += s or 0
+                out.unknown_stake += stake or 0
     return out
 
 
-def to_markdown(days: list[Path], sel: dict, led: LedgerSummary) -> str:
+def to_markdown(days: list[Path], sel: dict, led: LedgerSummary, special: dict | None = None) -> str:
     names = {"ev": "Beklenen değere göre", "p": "Olasılığa göre", "fiyat": "Fiyat türüne göre"}
     md = ["# Getiri raporu — hangi bahis gerçekten kazandırıyor?", "",
           f"Sonuçlanmış günler: {', '.join(d.name for d in days)}. Her seçim 1 birim, Nesine oranıyla (oran ≥ 1,20, "
@@ -149,8 +160,19 @@ def to_markdown(days: list[Path], sel: dict, led: LedgerSummary) -> str:
                 c, r, w = sel[view][key]
                 md.append(f"| {key} | {c} | %{100 * w / c:.1f} | %{100 * r / c:+.1f} |")
         md.append("")
-    md += ["Getiri, beklenen değere yakınsa olasılıklar doğrudur ve sonucu fiyat belirler: Nesine oranı gerçek oranın "
-           "altındaysa (EV < 0) bahis uzun vadede kaybettirir. Çok bacaklı kuponda bu eksik her bacakta çarpılır.", ""]
+    if special:
+        count = sum(n for n, _ in special.values())
+        net = sum(profit for _, profit in special.values())
+        md += ["## İade ve yarım sonuç içerebilen pazarlar", "",
+               f"Geçmiş tahmin testi: {count} tekil seçim, 1 birim üzerinden net {net:+.2f}, ROI {net / count:+.1%}. "
+               "Bu satır oynanmış bahis ödemesi değildir.", "",
+               "| Sonuç | Seçim | Net birim |", "|---|---:|---:|"]
+        labels = {"win": "Tam kazanç", "loss": "Tam kayıp", "push": "İade",
+                  "half_win": "Yarım kazanç", "half_loss": "Yarım kayıp"}
+        md += [f"| {labels[state]} | {n} | {profit:+.2f} |" for state, (n, profit) in sorted(special.items())]
+        md.append("")
+    md += ["Getirinin beklenen değere yakın olması tek başına modelin doğruluğunu kanıtlamaz. "
+           "Örneklem büyüklüğü, zamana göre ayrılmış doğrulama ve güven aralığı ayrıca değerlendirilmelidir.", ""]
     return "\n".join(md)
 
 
@@ -159,7 +181,7 @@ def main() -> None:
     days = day_dirs(area)
     out = area / "takip" / "getiri.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(to_markdown(days, selection_returns(days), ledger(area, ROOT / "reports" / "ledger")), encoding="utf-8")
+    out.write_text(to_markdown(days, selection_returns(days), ledger(area, ROOT / "reports" / "ledger"), stake_sensitive_returns(days)), encoding="utf-8")
     print(f"{len(days)} gün -> {out}")
 
 
