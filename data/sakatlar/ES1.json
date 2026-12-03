@@ -1,0 +1,487 @@
+{
+ "code": "ES1",
+ "ok": true,
+ "clubs": {
+  "131": {
+   "club_id": "131",
+   "name": "FC Barcelona",
+   "rank": 1,
+   "played": 15,
+   "gd": "41",
+   "points": 42,
+   "league_code": "ES1"
+  },
+  "630": {
+   "club_id": "630",
+   "name": "Racing Santander",
+   "rank": 7,
+   "played": 14,
+   "gd": "-10",
+   "points": 20,
+   "league_code": "ES1"
+  },
+  "418": {
+   "club_id": "418",
+   "name": "Real Madrid",
+   "rank": 2,
+   "played": 15,
+   "gd": "25",
+   "points": 36,
+   "league_code": "ES1"
+  },
+  "13": {
+   "club_id": "13",
+   "name": "Atlético Madrid",
+   "rank": 3,
+   "played": 15,
+   "gd": "16",
+   "points": 34,
+   "league_code": "ES1"
+  },
+  "3368": {
+   "club_id": "3368",
+   "name": "Levante UD",
+   "rank": 18,
+   "played": 14,
+   "gd": "-7",
+   "points": 12,
+   "league_code": "ES1"
+  },
+  "1050": {
+   "club_id": "1050",
+   "name": "Villarreal CF",
+   "rank": 10,
+   "played": 14,
+   "gd": "2",
+   "points": 18,
+   "league_code": "ES1"
+  },
+  "714": {
+   "club_id": "714",
+   "name": "Espanyol Barcelona",
+   "rank": 11,
+   "played": 14,
+   "gd": "0",
+   "points": 16,
+   "league_code": "ES1"
+  },
+  "368": {
+   "club_id": "368",
+   "name": "Sevilla FC",
+   "rank": 5,
+   "played": 14,
+   "gd": "0",
+   "points": 22,
+   "league_code": "ES1"
+  },
+  "681": {
+   "club_id": "681",
+   "name": "Real Sociedad",
+   "rank": 6,
+   "played": 15,
+   "gd": "-6",
+   "points": 22,
+   "league_code": "ES1"
+  },
+  "621": {
+   "club_id": "621",
+   "name": "Athletic Bilbao",
+   "rank": 8,
+   "played": 13,
+   "gd": "4",
+   "points": 19,
+   "league_code": "ES1"
+  },
+  "367": {
+   "club_id": "367",
+   "name": "Rayo Vallecano",
+   "rank": 14,
+   "played": 13,
+   "gd": "-6",
+   "points": 15,
+   "league_code": "ES1"
+  },
+  "1108": {
+   "club_id": "1108",
+   "name": "Deportivo Alavés",
+   "rank": 9,
+   "played": 14,
+   "gd": "1",
+   "points": 19,
+   "league_code": "ES1"
+  },
+  "1084": {
+   "club_id": "1084",
+   "name": "Málaga CF",
+   "rank": 20,
+   "played": 14,
+   "gd": "-16",
+   "points": 5,
+   "league_code": "ES1"
+  },
+  "3709": {
+   "club_id": "3709",
+   "name": "Getafe CF",
+   "rank": 17,
+   "played": 14,
+   "gd": "-13",
+   "points": 13,
+   "league_code": "ES1"
+  },
+  "1049": {
+   "club_id": "1049",
+   "name": "Valencia CF",
+   "rank": 16,
+   "played": 14,
+   "gd": "-11",
+   "points": 13,
+   "league_code": "ES1"
+  },
+  "150": {
+   "club_id": "150",
+   "name": "Real Betis",
+   "rank": 4,
+   "played": 14,
+   "gd": "4",
+   "points": 27,
+   "league_code": "ES1"
+  },
+  "331": {
+   "club_id": "331",
+   "name": "CA Osasuna",
+   "rank": 12,
+   "played": 14,
+   "gd": "-10",
+   "points": 16,
+   "league_code": "ES1"
+  },
+  "897": {
+   "club_id": "897",
+   "name": "Deportivo A Coruña",
+   "rank": 13,
+   "played": 14,
+   "gd": "-5",
+   "points": 15,
+   "league_code": "ES1"
+  },
+  "940": {
+   "club_id": "940",
+   "name": "Celta Vigo",
+   "rank": 15,
+   "played": 14,
+   "gd": "-2",
+   "points": 13,
+   "league_code": "ES1"
+  },
+  "1531": {
+   "club_id": "1531",
+   "name": "Elche CF",
+   "rank": 19,
+   "played": 14,
+   "gd": "-7",
+   "points": 11,
+   "league_code": "ES1"
+  }
+ },
+ "injuries": {
+  "131": [
+   {
+    "name": "Lamine Yamal",
+    "pos": "Sağ Kanat",
+    "reason": "Kas yaralanması",
+    "mv_eur": 220000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Frenkie de Jong",
+    "pos": "Merkez Orta Saha",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 25000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Marc Bernal",
+    "pos": "Ön Libero",
+    "reason": "Gerilme",
+    "mv_eur": 40000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Hamza Abdelkarim",
+    "pos": "Santrafor",
+    "reason": "Gerilme",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Xavi Espart",
+    "pos": "Sağ Bek",
+    "reason": "Ayak bileğinde sakatlık",
+    "mv_eur": 25000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Roony Bardghji",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   }
+  ],
+  "630": [
+   {
+    "name": "Pablo García",
+    "pos": "Sağ Kanat",
+    "reason": "Kas yırtığı",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Álvaro Mantilla",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   }
+  ],
+  "418": [
+   {
+    "name": "Ibrahima Konaté",
+    "pos": "Stoper",
+    "reason": "Gerilme",
+    "mv_eur": 45000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Endrick",
+    "pos": "Santrafor",
+    "reason": "Kas yaralanması",
+    "mv_eur": 40000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Raúl Asencio",
+    "pos": "Stoper",
+    "reason": "Stres kırığı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Rodrygo",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 45000000.0,
+    "is_gk": false
+   }
+  ],
+  "13": [
+   {
+    "name": "Alexander Sørloth",
+    "pos": "Santrafor",
+    "reason": "Kas yaralanması",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ademola Lookman",
+    "pos": "Sol Kanat",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 40000000.0,
+    "is_gk": false
+   }
+  ],
+  "3368": [
+   {
+    "name": "Manu Sánchez",
+    "pos": "Sol Bek",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   }
+  ],
+  "1050": [
+   {
+    "name": "Nathan Saliba",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   }
+  ],
+  "714": [
+   {
+    "name": "Álex Calatrava",
+    "pos": "On Numara",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kike García",
+    "pos": "Santrafor",
+    "reason": "Kas yaralanması",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "368": [
+   {
+    "name": "José Ángel Carmona",
+    "pos": "Sağ Bek",
+    "reason": "Kaval ve alt baldır kemiğinde kırık",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alfon González",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Miguel Sierra",
+    "pos": "Sağ Kanat",
+    "reason": "Akromioklavikular patlama",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   }
+  ],
+  "681": [
+   {
+    "name": "Ander Barrenetxea",
+    "pos": "Sol Kanat",
+    "reason": "Üst adale yırtığı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   }
+  ],
+  "621": [
+   {
+    "name": "Gorka Guruzeta",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Unai Egiluz",
+    "pos": "Stoper",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "367": [
+   {
+    "name": "Luiz Felipe",
+    "pos": "Stoper",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Augusto Batalla",
+    "pos": "Kaleci",
+    "reason": "Alt baldır kırığı",
+    "mv_eur": 6000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Raúl de Tomás",
+    "pos": "Santrafor",
+    "reason": "Antrenman eksiği",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "1108": [
+   {
+    "name": "Facundo Garcés",
+    "pos": "Stoper",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mikel Rodriguez",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   }
+  ],
+  "1084": [
+   {
+    "name": "Julen Lobete",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Aarón Ochoa",
+    "pos": "On Numara",
+    "reason": "Menisküs kısmi yırtığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "3709": [
+   {
+    "name": "Christantus Uche",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   }
+  ],
+  "1049": [
+   {
+    "name": "Diego López",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sergi Canós",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {
+  "367": [
+   {
+    "name": "Sergio Camello",
+    "pos": "Santrafor",
+    "reason": "Sarı kart cezalısı",
+    "until": "6 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "621": [
+   {
+    "name": "Iñigo Ruiz de Galarreta",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "1049": [
+   {
+    "name": "Guido Rodríguez",
+    "pos": "Ön Libero",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ]
+ },
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:18:56+00:00"
+}

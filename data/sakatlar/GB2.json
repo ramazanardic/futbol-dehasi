@@ -1,0 +1,621 @@
+{
+ "code": "GB2",
+ "ok": true,
+ "clubs": {
+  "22": {
+   "club_id": "22",
+   "name": "Derby County",
+   "rank": 24,
+   "played": 18,
+   "gd": "-21",
+   "points": 11,
+   "league_code": "GB2"
+  },
+  "164": {
+   "club_id": "164",
+   "name": "Blackburn Rovers",
+   "rank": 9,
+   "played": 18,
+   "gd": "1",
+   "points": 28,
+   "league_code": "GB2"
+  },
+  "180": {
+   "club_id": "180",
+   "name": "Southampton FC",
+   "rank": 6,
+   "played": 18,
+   "gd": "18",
+   "points": 31,
+   "league_code": "GB2"
+  },
+  "355": {
+   "club_id": "355",
+   "name": "Bolton Wanderers",
+   "rank": 15,
+   "played": 18,
+   "gd": "-9",
+   "points": 21,
+   "league_code": "GB2"
+  },
+  "1132": {
+   "club_id": "1132",
+   "name": "Burnley FC",
+   "rank": 22,
+   "played": 18,
+   "gd": "-10",
+   "points": 14,
+   "league_code": "GB2"
+  },
+  "1123": {
+   "club_id": "1123",
+   "name": "Norwich City",
+   "rank": 12,
+   "played": 18,
+   "gd": "9",
+   "points": 26,
+   "league_code": "GB2"
+  },
+  "543": {
+   "club_id": "543",
+   "name": "Wolverhampton Wanderers",
+   "rank": 2,
+   "played": 18,
+   "gd": "12",
+   "points": 35,
+   "league_code": "GB2"
+  },
+  "466": {
+   "club_id": "466",
+   "name": "Preston North End",
+   "rank": 23,
+   "played": 18,
+   "gd": "-13",
+   "points": 13,
+   "league_code": "GB2"
+  },
+  "641": {
+   "club_id": "641",
+   "name": "Middlesbrough",
+   "rank": 1,
+   "played": 18,
+   "gd": "12",
+   "points": 35,
+   "league_code": "GB2"
+  },
+  "358": {
+   "club_id": "358",
+   "name": "Charlton Athletic",
+   "rank": 16,
+   "played": 18,
+   "gd": "-8",
+   "points": 20,
+   "league_code": "GB2"
+  },
+  "2288": {
+   "club_id": "2288",
+   "name": "Swansea City",
+   "rank": 7,
+   "played": 18,
+   "gd": "6",
+   "points": 30,
+   "league_code": "GB2"
+  },
+  "350": {
+   "club_id": "350",
+   "name": "Sheffield United",
+   "rank": 11,
+   "played": 18,
+   "gd": "6",
+   "points": 27,
+   "league_code": "GB2"
+  },
+  "1198": {
+   "club_id": "1198",
+   "name": "Lincoln City",
+   "rank": 21,
+   "played": 18,
+   "gd": "-16",
+   "points": 16,
+   "league_code": "GB2"
+  },
+  "1028": {
+   "club_id": "1028",
+   "name": "FC Millwall",
+   "rank": 18,
+   "played": 18,
+   "gd": "-7",
+   "points": 18,
+   "league_code": "GB2"
+  },
+  "1010": {
+   "club_id": "1010",
+   "name": "Watford FC",
+   "rank": 20,
+   "played": 18,
+   "gd": "-15",
+   "points": 16,
+   "league_code": "GB2"
+  },
+  "1020": {
+   "club_id": "1020",
+   "name": "FC Portsmouth",
+   "rank": 13,
+   "played": 18,
+   "gd": "2",
+   "points": 26,
+   "league_code": "GB2"
+  },
+  "337": {
+   "club_id": "337",
+   "name": "Birmingham City",
+   "rank": 5,
+   "played": 18,
+   "gd": "13",
+   "points": 32,
+   "league_code": "GB2"
+  },
+  "603": {
+   "club_id": "603",
+   "name": "Cardiff City",
+   "rank": 19,
+   "played": 18,
+   "gd": "-8",
+   "points": 18,
+   "league_code": "GB2"
+  },
+  "984": {
+   "club_id": "984",
+   "name": "West Bromwich",
+   "rank": 3,
+   "played": 18,
+   "gd": "11",
+   "points": 35,
+   "league_code": "GB2"
+  },
+  "1112": {
+   "club_id": "1112",
+   "name": "Wrexham AFC",
+   "rank": 14,
+   "played": 18,
+   "gd": "0",
+   "points": 25,
+   "league_code": "GB2"
+  },
+  "512": {
+   "club_id": "512",
+   "name": "Stoke City",
+   "rank": 4,
+   "played": 18,
+   "gd": "7",
+   "points": 35,
+   "league_code": "GB2"
+  },
+  "698": {
+   "club_id": "698",
+   "name": "Bristol City",
+   "rank": 17,
+   "played": 18,
+   "gd": "-11",
+   "points": 19,
+   "league_code": "GB2"
+  },
+  "1039": {
+   "club_id": "1039",
+   "name": "Queens Park Rangers",
+   "rank": 8,
+   "played": 18,
+   "gd": "7",
+   "points": 29,
+   "league_code": "GB2"
+  },
+  "379": {
+   "club_id": "379",
+   "name": "West Ham United",
+   "rank": 10,
+   "played": 18,
+   "gd": "14",
+   "points": 27,
+   "league_code": "GB2"
+  }
+ },
+ "injuries": {
+  "22": [
+   {
+    "name": "Henrik Meister",
+    "pos": "Santrafor",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 3200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Joe Ward",
+    "pos": "Orta Saha Sağ",
+    "reason": "Sırtta sinir kökü iltihap",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sondre Langås",
+    "pos": "Stoper",
+    "reason": "Kasık ameliyatı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Charlie Taylor",
+    "pos": "Sol Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Craig Forsyth",
+    "pos": "Sol Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 50000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Matt Clarke",
+    "pos": "Stoper",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Derry Murkin",
+    "pos": "Sol Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Patrick Agyemang",
+    "pos": "Santrafor",
+    "reason": "Aşil tendonunda kısmi yırtık",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   }
+  ],
+  "164": [
+   {
+    "name": "Balázs Tóth",
+    "pos": "Kaleci",
+    "reason": "Kol kırığı",
+    "mv_eur": 1000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Augustus Kargbo",
+    "pos": "Forvet Arkası",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "180": [
+   {
+    "name": "Keven Schlotterbeck",
+    "pos": "Stoper",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Caspar Jander",
+    "pos": "Merkez Orta Saha",
+    "reason": "Kas yaralanması",
+    "mv_eur": 16000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Cyle Larin",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   }
+  ],
+  "355": [
+   {
+    "name": "Gavin Bazunu",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 7000000.0,
+    "is_gk": true
+   }
+  ],
+  "1132": [
+   {
+    "name": "Dastan Satpaev",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Armando Broja",
+    "pos": "Santrafor",
+    "reason": "Kas yaralanması",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jacob Bruun Larsen",
+    "pos": "Sol Kanat",
+    "reason": "Stres kırığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Hannibal",
+    "pos": "On Numara",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 13000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bashir Humphreys",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   }
+  ],
+  "1123": [
+   {
+    "name": "Pelle Mattsson",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk problemi",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mohamed Touré",
+    "pos": "Santrafor",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Papa Amadou Diallo",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ali Ahmed",
+    "pos": "Orta Saha Sol",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   }
+  ],
+  "543": [
+   {
+    "name": "Ghislain Konan",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "466": [
+   {
+    "name": "Liam Gibbs",
+    "pos": "Merkez Orta Saha",
+    "reason": "Kas yaralanması",
+    "mv_eur": 1300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Harry Clarke",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ali McCann",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   }
+  ],
+  "641": [
+   {
+    "name": "Rokas Pukstas",
+    "pos": "On Numara",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alfie Jones",
+    "pos": "Stoper",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   }
+  ],
+  "358": [
+   {
+    "name": "Zach Mitchell",
+    "pos": "Stoper",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 250000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Micah Mbick",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "2288": [
+   {
+    "name": "Josh Key",
+    "pos": "Sağ Bek",
+    "reason": "Hamstring kas sakatlığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Cameron Burgess",
+    "pos": "Stoper",
+    "reason": "Aşil tendonu yırtığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   }
+  ],
+  "350": [
+   {
+    "name": "Femi Seriki",
+    "pos": "Sağ Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 4200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jamie Shackleton",
+    "pos": "Sağ Bek",
+    "reason": "Ayak sakatlığı",
+    "mv_eur": 900000.0,
+    "is_gk": false
+   }
+  ],
+  "1198": [
+   {
+    "name": "Tendayi Darikwa",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 150000.0,
+    "is_gk": false
+   }
+  ],
+  "1028": [
+   {
+    "name": "Ryan Leonard",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tristan Crama",
+    "pos": "Stoper",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   }
+  ],
+  "1010": [
+   {
+    "name": "Kwadwo Baah",
+    "pos": "Sağ Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Daniel Bachmann",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 300000.0,
+    "is_gk": true
+   }
+  ],
+  "1020": [
+   {
+    "name": "Franco Umeh",
+    "pos": "Sağ Kanat",
+    "reason": "Tendon tahrişi",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "337": [
+   {
+    "name": "Taylor Gardner-Hickman",
+    "pos": "Ön Libero",
+    "reason": "Hamstring kas sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Marc Leonard",
+    "pos": "Merkez Orta Saha",
+    "reason": "Aşil tendonunda kısmi yırtık",
+    "mv_eur": 1700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Max Bird",
+    "pos": "Merkez Orta Saha",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lee Buchanan",
+    "pos": "Sol Bek",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 900000.0,
+    "is_gk": false
+   }
+  ],
+  "603": [
+   {
+    "name": "Dylan Lawlor",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   }
+  ],
+  "984": [
+   {
+    "name": "Mikey Johnston",
+    "pos": "Sol Kanat",
+    "reason": "Stres kırığı",
+    "mv_eur": 3200000.0,
+    "is_gk": false
+   }
+  ],
+  "1112": [
+   {
+    "name": "Sebastian Revan",
+    "pos": "Sol Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "512": [
+   {
+    "name": "Junior Tchamadeu",
+    "pos": "Sağ Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "698": [
+   {
+    "name": "Cameron Pring",
+    "pos": "Sol Bek",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {},
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:18:32+00:00"
+}

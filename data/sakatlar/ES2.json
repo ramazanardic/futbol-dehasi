@@ -1,0 +1,446 @@
+{
+ "code": "ES2",
+ "ok": true,
+ "clubs": {
+  "1533": {
+   "club_id": "1533",
+   "name": "Eibar",
+   "rank": 5,
+   "played": 15,
+   "gd": "9",
+   "points": 27,
+   "league_code": "ES2"
+  },
+  "10718": {
+   "club_id": "10718",
+   "name": "FC Andorra",
+   "rank": 21,
+   "played": 15,
+   "gd": "-11",
+   "points": 11,
+   "league_code": "ES2"
+  },
+  "8733": {
+   "club_id": "8733",
+   "name": "Celta Fortuna",
+   "rank": 18,
+   "played": 16,
+   "gd": "-7",
+   "points": 15,
+   "league_code": "ES2"
+  },
+  "2448": {
+   "club_id": "2448",
+   "name": "Sporting Gijón",
+   "rank": 10,
+   "played": 16,
+   "gd": "-4",
+   "points": 23,
+   "league_code": "ES2"
+  },
+  "237": {
+   "club_id": "237",
+   "name": "RCD Mallorca",
+   "rank": 9,
+   "played": 15,
+   "gd": "8",
+   "points": 25,
+   "league_code": "ES2"
+  },
+  "2497": {
+   "club_id": "2497",
+   "name": "Real Oviedo",
+   "rank": 12,
+   "played": 16,
+   "gd": "-1",
+   "points": 22,
+   "league_code": "ES2"
+  },
+  "11422": {
+   "club_id": "11422",
+   "name": "CE Sabadell FC",
+   "rank": 13,
+   "played": 16,
+   "gd": "-1",
+   "points": 20,
+   "league_code": "ES2"
+  },
+  "1532": {
+   "club_id": "1532",
+   "name": "Albacete Balompié",
+   "rank": 17,
+   "played": 16,
+   "gd": "-7",
+   "points": 16,
+   "league_code": "ES2"
+  },
+  "9899": {
+   "club_id": "9899",
+   "name": "Real Sociedad B",
+   "rank": 20,
+   "played": 16,
+   "gd": "-12",
+   "points": 13,
+   "league_code": "ES2"
+  },
+  "993": {
+   "club_id": "993",
+   "name": "Córdoba CF",
+   "rank": 7,
+   "played": 16,
+   "gd": "5",
+   "points": 26,
+   "league_code": "ES2"
+  },
+  "2502": {
+   "club_id": "2502",
+   "name": "CD Castellón",
+   "rank": 2,
+   "played": 15,
+   "gd": "21",
+   "points": 34,
+   "league_code": "ES2"
+  },
+  "648": {
+   "club_id": "648",
+   "name": "CD Tenerife",
+   "rank": 15,
+   "played": 15,
+   "gd": "-4",
+   "points": 19,
+   "league_code": "ES2"
+  },
+  "2687": {
+   "club_id": "2687",
+   "name": "Cádiz CF",
+   "rank": 19,
+   "played": 16,
+   "gd": "-1",
+   "points": 14,
+   "league_code": "ES2"
+  },
+  "3302": {
+   "club_id": "3302",
+   "name": "UD Almería",
+   "rank": 1,
+   "played": 16,
+   "gd": "17",
+   "points": 38,
+   "league_code": "ES2"
+  },
+  "16795": {
+   "club_id": "16795",
+   "name": "Granada CF",
+   "rank": 3,
+   "played": 15,
+   "gd": "9",
+   "points": 30,
+   "league_code": "ES2"
+  },
+  "12321": {
+   "club_id": "12321",
+   "name": "Girona FC",
+   "rank": 4,
+   "played": 16,
+   "gd": "11",
+   "points": 27,
+   "league_code": "ES2"
+  },
+  "1536": {
+   "club_id": "1536",
+   "name": "Burgos CF",
+   "rank": 6,
+   "played": 16,
+   "gd": "1",
+   "points": 27,
+   "league_code": "ES2"
+  },
+  "472": {
+   "club_id": "472",
+   "name": "UD Las Palmas",
+   "rank": 8,
+   "played": 16,
+   "gd": "2",
+   "points": 26,
+   "league_code": "ES2"
+  },
+  "366": {
+   "club_id": "366",
+   "name": "Real Valladolid CF",
+   "rank": 11,
+   "played": 16,
+   "gd": "3",
+   "points": 22,
+   "league_code": "ES2"
+  },
+  "12567": {
+   "club_id": "12567",
+   "name": "CD Eldense",
+   "rank": 14,
+   "played": 16,
+   "gd": "-5",
+   "points": 20,
+   "league_code": "ES2"
+  },
+  "1244": {
+   "club_id": "1244",
+   "name": "CD Leganés",
+   "rank": 16,
+   "played": 16,
+   "gd": "-8",
+   "points": 19,
+   "league_code": "ES2"
+  },
+  "8568": {
+   "club_id": "8568",
+   "name": "AD Ceuta FC",
+   "rank": 22,
+   "played": 16,
+   "gd": "-25",
+   "points": 5,
+   "league_code": "ES2"
+  }
+ },
+ "injuries": {
+  "1533": [
+   {
+    "name": "Juan Bernat",
+    "pos": "Sol Bek",
+    "reason": "Kas yaralanması",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "10718": [
+   {
+    "name": "Jesús Owono",
+    "pos": "Kaleci",
+    "reason": "Depresyon / Tükenmişlik",
+    "mv_eur": 900000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Théo Le Normand",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "8733": [
+   {
+    "name": "Pablo Gavián",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bernard Somuah",
+    "pos": "Sol Kanat",
+    "reason": "Ayak bileği burkulması",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Anthony Khayat",
+    "pos": "Stoper",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 50000.0,
+    "is_gk": false
+   }
+  ],
+  "2448": [
+   {
+    "name": "César Gelabert",
+    "pos": "On Numara",
+    "reason": "Menisküs kısmi yırtığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Manu Rodríguez",
+    "pos": "Merkez Orta Saha",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Antonio Casas",
+    "pos": "Santrafor",
+    "reason": "Üst adale yırtığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
+  ],
+  "237": [
+   {
+    "name": "Antoniu Roca",
+    "pos": "Sağ Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jan Salas",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   }
+  ],
+  "2497": [
+   {
+    "name": "Chris Ramos",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "11422": [
+   {
+    "name": "Nicholas Gioacchini",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   }
+  ],
+  "1532": [
+   {
+    "name": "Javi Moreno",
+    "pos": "Stoper",
+    "reason": "Kas yaralanması",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Samuel Obeng",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Antonio Puertas",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "9899": [
+   {
+    "name": "Ekain Orobengoa",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   }
+  ],
+  "993": [
+   {
+    "name": "Jacobo Martí",
+    "pos": "Sağ Bek",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   }
+  ],
+  "2502": [
+   {
+    "name": "Fabrizio Brignani",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   }
+  ],
+  "648": [
+   {
+    "name": "Alassan Manjam",
+    "pos": "Sol Kanat",
+    "reason": "Tendon yırtığı",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   }
+  ],
+  "2687": [
+   {
+    "name": "Iuri Tabatadze",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {
+  "12567": [
+   {
+    "name": "Jesús Clemente",
+    "pos": "Sağ Bek",
+    "reason": "Sarı kart cezalısı",
+    "until": "6 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "16795": [
+   {
+    "name": "Rubén Alcaraz",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "237": [
+   {
+    "name": "Arnau Puigmal",
+    "pos": "Sağ Kanat",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "1536": [
+   {
+    "name": "Ignasi Vilarrasa",
+    "pos": "Sol Bek",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "8 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "993": [
+   {
+    "name": "Dani Tasende",
+    "pos": "Sol Bek",
+    "reason": "Sarı kart cezalısı",
+    "until": "8 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "12321": [
+   {
+    "name": "Oleksandr Pyshchur",
+    "pos": "Santrafor",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "10718": [
+   {
+    "name": "Jesús Owono",
+    "pos": "Kaleci",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "2 Şub 2027",
+    "is_gk": true
+   }
+  ]
+ },
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:19:02+00:00"
+}
