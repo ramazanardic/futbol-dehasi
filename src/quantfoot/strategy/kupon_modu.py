@@ -142,13 +142,10 @@ def bulletin_offered(bulletin: Mapping[Any, Mapping[str, float]] | None) -> Offe
             return False, None    # maç bültende yok (başlamış / kaldırılmış)
         if not isinstance(sel, Mapping) or not sel:
             return False, None
-        lookup_key = key
+        # An explicit selection ID is authoritative; names are for older, keyless records.
+        lookup_key = key if key is not None else (f"name:{name}" if name else None)
         if lookup_key is None:
-            if not name or not any(str(k).startswith("name:") for k in sel):
-                return None, None  # seçim anahtarı ya da adı yok: bilinmiyor
-            lookup_key = f"name:{name}"
-        elif lookup_key not in sel and name and f"name:{name}" in sel:
-            lookup_key = f"name:{name}"
+            return False, None
         o = sel.get(lookup_key)
         if o is None or isinstance(o, bool):
             return False, None
@@ -371,6 +368,8 @@ def leg_mode_ok(obj: Any, mode: str = DEFAULT_MODE) -> bool:
 
 def honest_line(res: GuardResult, stake: float | None = None) -> str:
     """Kullanıcıya her kuponla birlikte yazılacak dürüst özet."""
+    if res.total_odds == 0.0 and res.p_win == 0.0:
+        return "Kupon kurulamadı."
     p = res.p_win
     one_in = (1.0 / p) if p > 0 else math.inf
     s = f"toplam oran {res.total_odds:.2f}, tutma ihtimali %{100 * p:.1f} (yaklaşık {one_in:.0f}'de 1)"
@@ -379,12 +378,15 @@ def honest_line(res: GuardResult, stake: float | None = None) -> str:
     return s
 
 
-def target_reachable(target: float, mode: str = DEFAULT_MODE, leg_margin: float = 0.12) -> bool:
-    """Bu mod bu hedef orana kaba olarak ulaşabilir mi (her bacak min_prob'da, Nesine payı ≈ %12)."""
+def target_reachable(target: float, mode: str = DEFAULT_MODE, *, max_legs: int | None = None) -> bool:
+    """Check the hard odds ceiling, not availability or a guessed book margin."""
     pol = policy(mode)
-    denom = pol.min_prob * (1.0 + leg_margin)
-    leg = pol.max_leg_odds if denom <= 0.0 else min(pol.max_leg_odds, 1.0 / denom)
-    return leg ** pol.max_legs >= target - 1e-9
+    n = pol.max_legs if max_legs is None else min(max_legs, pol.guard.max_legs)
+    if not math.isfinite(target) or target <= 1.0 or n < pol.min_legs:
+        return False
+    if pol.name == "banko" and target >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
+        return False
+    return target <= pol.max_leg_odds ** n + 1e-9
 
 
 # ---------------------------------------------------------------- oynanan kupon kaydı ve açık maruziyet

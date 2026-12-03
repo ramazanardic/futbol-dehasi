@@ -227,6 +227,9 @@ def check_leg(leg: BankoLeg, cfg: GuardConfig = DEFAULT, at_selection: bool = Tr
 def check_coupon(legs: Sequence[BankoLeg], open_exposure: Mapping[str | int, int] | None = None,
                  cfg: GuardConfig = DEFAULT, at_selection: bool = True) -> GuardResult:
     """Banko modunda kupon denetimi. ``open_exposure``: maç → bu maçı içeren açık kupon sayısı."""
+    if not legs:
+        return GuardResult(ok=False, errors=["Boş kupon: doğrulanacak seçim bulunamadı."],
+                           total_odds=0.0, p_win=0.0)
     res = GuardResult(ok=True)
     seen: set = set()
     for leg in legs:

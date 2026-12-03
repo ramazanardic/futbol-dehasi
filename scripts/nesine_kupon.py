@@ -1300,9 +1300,6 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             args.min_mac = min(pol.min_legs, args.max_mac)
     if pol.sharp_only:
         args.yalniz_keskin = True
-    if args.mod == "banko" and not KM.target_reachable(args.hedef, "banko"):
-        print(f"⚠ {args.hedef:g} oran banko kurallarıyla (bacak P ≥ %{MIN_CALIBRATED_P * 100:.0f}, en çok {pol.max_legs} maç) "
-              "ulaşılamaz; kullanıcı açıkça isterse --mod risk ile kurulur (tutma ihtimali dürüstçe yazılır).")
     if args.mod == "banko":
         if args.bacak == KM.S.BANKO_HARD_MAX_LEGS and not args.alti_bacak_gerekce.strip():
             ap.error("Banko 6 bacak için --alti-bacak-gerekce zorunludur.")
@@ -1312,6 +1309,9 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         if args.hedef >= KM.S.BANKO_MAX_TOTAL_ODDS - 1e-9:
             print(f"⚠ {args.hedef:g} oran banko modda kurulmaz (banko kupon toplam oranı < {KM.S.BANKO_MAX_TOTAL_ODDS:g}). "
                   "Kullanıcı açıkça isterse --mod risk; varsayılan olarak 20+ oranlı kupon üretilmez.")
+            return None
+        if args.min_mac > args.max_mac or not KM.target_reachable(args.hedef, "banko", max_legs=args.max_mac):
+            print(f"⚠ {args.hedef:g} oran, seçilen maç adedi ve {pol.max_leg_odds:.2f} bacak oranı tavanıyla kurulamaz.")
             return None
     exposure = KM.open_exposure(AI_AREA)
 
