@@ -142,13 +142,10 @@ def bulletin_offered(bulletin: Mapping[Any, Mapping[str, float]] | None) -> Offe
             return False, None    # maç bültende yok (başlamış / kaldırılmış)
         if not isinstance(sel, Mapping) or not sel:
             return False, None
-        lookup_key = key
+        # An explicit selection ID is authoritative; names are for older, keyless records.
+        lookup_key = key if key is not None else (f"name:{name}" if name else None)
         if lookup_key is None:
-            if not name or not any(str(k).startswith("name:") for k in sel):
-                return None, None  # seçim anahtarı ya da adı yok: bilinmiyor
-            lookup_key = f"name:{name}"
-        elif lookup_key not in sel and name and f"name:{name}" in sel:
-            lookup_key = f"name:{name}"
+            return False, None
         o = sel.get(lookup_key)
         if o is None or isinstance(o, bool):
             return False, None
@@ -224,7 +221,8 @@ def _single_sharp(part: str) -> bool:
     return False
 
 
-def _is_known_sharp_ref(ref: str) -> bool:
+def is_known_sharp_ref(ref: str) -> bool:
+    """Classify the complete provider label, not a display abbreviation."""
     s = " ".join((ref or "").split())
     if not s:
         return False
@@ -274,15 +272,15 @@ def to_leg(obj: Any, offered: Offered | None = None) -> BankoLeg:
     raw_sharp = _get(obj, "sharp_ref", default=None)
     if raw_sharp is not None:
         parsed_sharp = _parse_opt_bool(raw_sharp)
-        sharp = False if parsed_sharp is None else parsed_sharp
+        sharp = parsed_sharp is True and (not ref or is_known_sharp_ref(ref))
     else:
         # nesine_kupon: tier "keskin"/"orta"; doğrulama alanı boş ya da tanınmayan kaynaksa fail-closed (False)
         if tier is not None:
             sharp = str(tier).strip().lower() == "keskin"
-            if sharp and ref and not _is_known_sharp_ref(ref):
+            if sharp and ref and not is_known_sharp_ref(ref):
                 sharp = False
         elif ref:
-            sharp = _is_known_sharp_ref(ref)
+            sharp = is_known_sharp_ref(ref)
         else:
             sharp = False
     raw_off = _get(obj, "offered", default=None)
@@ -370,6 +368,8 @@ def leg_mode_ok(obj: Any, mode: str = DEFAULT_MODE) -> bool:
 
 def honest_line(res: GuardResult, stake: float | None = None) -> str:
     """Kullanıcıya her kuponla birlikte yazılacak dürüst özet."""
+    if res.total_odds == 0.0 and res.p_win == 0.0:
+        return "Kupon kurulamadı."
     p = res.p_win
     one_in = (1.0 / p) if p > 0 else math.inf
     s = f"toplam oran {res.total_odds:.2f}, tutma ihtimali %{100 * p:.1f} (yaklaşık {one_in:.0f}'de 1)"
@@ -378,12 +378,18 @@ def honest_line(res: GuardResult, stake: float | None = None) -> str:
     return s
 
 
-def target_reachable(target: float, mode: str = DEFAULT_MODE, leg_margin: float = 0.12) -> bool:
-    """Banko hedefinde toplam kuralı, diğer modlarda kaba oran tahminini uygula."""
+def target_reachable(target: float, mode: str = DEFAULT_MODE, leg_margin: float = 0.12,
+                     *, max_legs: int | None = None) -> bool:
+    """Apply hard limits in banko mode; keep the legacy estimate in other modes."""
     pol = policy(mode)
+    n = pol.max_legs if max_legs is None else min(max_legs, pol.guard.max_legs)
+    if not math.isfinite(target) or target <= 1.0 or n < pol.min_legs:
+        return False
     if mode == "banko":
-        return target < S.BANKO_MAX_TOTAL_ODDS - 1e-9
-    return max_banko_total(pol.max_legs, pol.guard, leg_margin) >= target - 1e-9
+        if target >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
+            return False
+        return pol.max_leg_odds is None or target <= pol.max_leg_odds ** n + 1e-9
+    return max_banko_total(n, pol.guard, leg_margin) >= target - 1e-9
 
 
 # ---------------------------------------------------------------- oynanan kupon kaydı ve açık maruziyet

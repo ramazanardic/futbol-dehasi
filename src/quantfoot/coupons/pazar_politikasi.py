@@ -84,22 +84,30 @@ def _division(league: str | None) -> str | None:
         return None
 
 
+_DECIMAL_LINE = re.compile(r"(?<![\d.,])([0-9]+)[.,]([0-9]+)(?![\d.,])")
+_ATTACHED_SIDE = re.compile(r"(?<=[0-9])(?=(?:Alt|Üst|Ust)\b)", re.IGNORECASE)
+
+
+def _normalize_line_spelling(name: str) -> str:
+    # Use decimal text, not float rounding: 9.50 == 9.5, but 9.501 stays distinct.
+    normalized = _DECIMAL_LINE.sub(
+        lambda m: f"{m[1].lstrip('0') or '0'}.{m[2].rstrip('0') or '0'}", name
+    )
+    return _ATTACHED_SIDE.sub(" ", normalized)
+
+
 def _fold_key(name: str | None) -> str:
     raw = " ".join((name or "").split())
-    if not raw:
-        return ""
-    dot = re.sub(r"(\d),(\d)", r"\1.\2", raw)
-    return dot.translate(_TR_ASCII).lower()
+    return _normalize_line_spelling(raw).translate(_TR_ASCII).lower()
 
 
 def _policy_keys(name: str | None) -> tuple[str, ...]:
     raw = " ".join((name or "").split())
     if not raw:
         return ()
-    dot = re.sub(r"(\d),(\d)", r"\1.\2", raw)
-    canon = _canon(dot)
-    canon_dot = re.sub(r"(\d),(\d)", r"\1.\2", canon)
-    return tuple(dict.fromkeys(k for k in (raw, dot, canon, canon_dot) if k))
+    normalized = _normalize_line_spelling(raw)
+    canon = _canon(normalized)
+    return tuple(dict.fromkeys(k for k in (raw, normalized, canon, _normalize_line_spelling(canon)) if k))
 
 
 def policy_entry(name: str | None, policy: dict[str, Any] | None = None) -> dict[str, Any] | None:
@@ -126,7 +134,7 @@ def policy_reason(name: str | None, p: float | None, league: str | None = None, 
     from quantfoot.coupons.coupon_rules import TEAM_OVER_MIN_P, team_over_allowed
     if team_over_allowed(name) and p is not None and float(p) + 1e-12 < TEAM_OVER_MIN_P:
         return f"takım golü Üst: her modda P ≥ %{100 * TEAM_OVER_MIN_P:.0f} (P %{100 * float(p):.1f})"
-    if banko and re.fullmatch(r"Korner\s+\d+(?:[.,]\d+)?\s+Alt", (name or "").strip(), re.IGNORECASE):
+    if banko and re.fullmatch(r"korner\s+\d+(?:\.\d+)?\s+alt", _fold_key(name)):
         return "pazar politikası: toplam korner Alt banko havuzunda kapalı"
     e = policy_entry(name, policy)
     if not e:
@@ -146,7 +154,7 @@ def policy_reason(name: str | None, p: float | None, league: str | None = None, 
         if div is None:
             return f"pazar politikası: {name} banko'da yalnız arşivde ölçülen liglerde"
         measured = e.get("olculen_ligler")
-        if isinstance(measured, list) and div not in measured:
+        if not isinstance(measured, list) or div not in measured:
             return f"pazar politikası: {name} banko'da yalnız arşivde ölçülen liglerde ({div} ölçülmedi)"
     return None
 
