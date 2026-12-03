@@ -115,7 +115,8 @@ def test_validator_applies_market_policy_to_banko_legs():
     mod = importlib.import_module("ai_cikti_dogrula")
     assert any("pazar politikası" in x for x in mod.leg_rule_issues("Korner 11.5 Alt", 1.30, 0.80))
     assert any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.72))
-    assert not any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.78))
+    assert any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.78))
+    assert not any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.78, league="İngiltere Premier Lig"))
 
 
 # ---------------------------------------------------------------- 29 Kas t285: takım golü Üst açıldı

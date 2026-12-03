@@ -102,7 +102,7 @@ def test_leg_decision_accepts_good_families_at_high_calibrated_p():
     ok_legs = [
         {"code": 2, "match": "C - D", "name": "İY 0.5 Üst", "odds": 1.40, "p": 0.75},
         {"code": 3, "match": "E - F", "name": "MS 1", "odds": 1.28, "p": 0.73},
-        {"code": 5, "match": "I - J", "name": "3.5 Alt", "odds": 1.32, "p": 0.75},
+        {"code": 5, "match": "I - J", "name": "3.5 Alt", "odds": 1.32, "p": 0.75, "league": "İngiltere Premier Lig"},
     ]
     for leg in ok_legs:
         dec = leg_decision(leg)
@@ -131,7 +131,7 @@ def test_filter_and_one_leg_per_match_highest_calibrated_p():
         {"code": 1, "match": "A - B", "name": "MS 1", "odds": 1.30, "p": 0.73},
         {"code": 1, "match": "A - B", "name": "İY 0.5 Üst", "odds": 1.35, "p": 0.78},
         {"code": 2, "match": "C - D", "name": "KG Var", "odds": 1.40, "p": 0.80},
-        {"code": 3, "match": "E - F", "name": "3.5 Alt", "odds": 1.33, "p": 0.76},
+        {"code": 3, "match": "E - F", "name": "3.5 Alt", "odds": 1.33, "p": 0.76, "league": "İngiltere Premier Lig"},
     ]
     kept = filter_legs(cands)
     assert {x["name"] for x in kept} == {"MS 1", "İY 0.5 Üst", "3.5 Alt"}
@@ -205,7 +205,8 @@ def test_nesine_kupon_banko_path_applies_rules_without_breaking_legacy_filter():
     out = mod.filter_pools_for_mode([[legacy]], KM.policy("banko"))
     assert out == [[legacy]]
     # yeni kural: aynı bacak düzeltilmiş P < %70 → elenir; yüksek P'li 3.5 Alt kalır
-    strong = {"code": 2, "match": "C - D", "name": "3.5 Alt", "odds": 1.33, "p": 0.76, "tier": "keskin"}
+    strong = {"code": 2, "match": "C - D", "name": "3.5 Alt", "odds": 1.33, "p": 0.76, "tier": "keskin",
+              "league": "İngiltere Premier Lig"}
     ruled = mod.apply_coupon_rules_to_pools([[legacy, strong]], "banko")
     assert len(ruled) == len(ruled[0]) == 1
     assert ruled[0][0]["code"] == strong["code"]

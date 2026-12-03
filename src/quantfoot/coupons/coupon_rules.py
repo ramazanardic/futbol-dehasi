@@ -85,7 +85,7 @@ BANNED_FAMILIES = frozenset({
 # Ramazan onayı (29 Kas, t285): takım golü ÜST çizgileri (Ev/Dep 0.5/1.5/2.5 Üst) kupona açık — P ≥ 0,70 ve
 # data/calibration/pazar_politikasi.json eşik/kapalı lig. Takım golü Alt, "Gol Atar/Atamaz", İY takım golü ve kombine
 # parça olarak takım golü yasak kalır.
-TEAM_OVER_ALLOWED = re.compile(r"^(Ev|Dep)\s+[012]\.5\s+Üst$")
+TEAM_OVER_ALLOWED = re.compile(r"^(Ev|Dep)\s+[012][.,]5\s+Üst$")
 TEAM_OVER_MIN_P = 0.70
 
 
@@ -489,7 +489,7 @@ def leg_decision(obj: Any, cal: Calibration | None = None, *,
         reasons.append("olasılık yok")
     elif p_cal + 1e-12 < min_p:
         reasons.append(f"düzeltilmiş P %{100 * p_cal:.1f} < %{100 * min_p:.0f}")
-    league = _get(obj, "league", "lg", default=None)
+    league = _get(obj, "league", "lig", "lg", default=None)
     from quantfoot.coupons.pazar_politikasi import policy_reason
     policy_block = policy_reason(name, p_cal, league, banko=True)
     if policy_block:

@@ -75,19 +75,27 @@ def test_o19_atomic_write_thread_local_session_and_corrupt_cache(tmp_path):
 
     # web_research.Http uses distinct requests.Session objects per worker thread
     h = Http(cache_dir=tmp_path / "wr_cache")
-    sess_ids: list[int] = []
+    sessions: list[object] = []
     lock = threading.Lock()
+    barrier = threading.Barrier(3)
 
     def _grab():
+        s = h.s
         with lock:
-            sess_ids.append(id(h.s))
+            sessions.append(s)
+        barrier.wait(timeout=5)
 
     threads = [threading.Thread(target=_grab) for _ in range(3)]
-    for th in threads:
-        th.start()
-    for th in threads:
-        th.join()
-    assert len(set(sess_ids)) >= 2
+    try:
+        for th in threads:
+            th.start()
+        for th in threads:
+            th.join(timeout=5)
+        assert len(sessions) == 3
+        assert len({id(s) for s in sessions}) == 3
+    finally:
+        for s in sessions:
+            s.close()
 
 
 def test_o21_kadro_karar_combo_and_negation():
@@ -192,3 +200,26 @@ def test_o36_o38_o40_shared_devig_and_red_xg_constants():
 
     assert inplay_engine.RED_OWN_ATTACK_MULT == inplay.RED_SELF
     assert inplay_engine.RED_OPP_ATTACK_MULT == inplay.RED_OPP
+
+
+def test_v30_comma_closed_corner_and_empty_league_35_under():
+    ai_cikti_dogrula = importlib.import_module("ai_cikti_dogrula")
+    from quantfoot.coupons.coupon_rules import leg_decision
+    from quantfoot.coupons.pazar_politikasi import policy_reason
+
+    # 1) Closed corner market rejects both dot and comma forms in every gate
+    for name in ("Korner 9.5 Üst", "Korner 9,5 Üst"):
+        assert policy_reason(name, 0.85, "İngiltere Premier Lig", banko=True)
+        assert policy_reason(name, 0.85, "İngiltere Premier Lig", banko=False)
+        assert not leg_decision({"code": 1, "match": "A - B", "name": name, "odds": 1.35, "p": 0.85,
+                                 "league": "İngiltere Premier Lig"}).ok
+        assert ai_cikti_dogrula.leg_rule_issues(name, 1.35, 0.85, league="İngiltere Premier Lig")
+
+    # 2) Empty/None/unknown league must reject 3.5 Alt in banko; measured league accepts
+    for name in ("3.5 Alt", "3,5 Alt"):
+        for bad_league in (None, "", "Bilinmeyen Lig"):
+            assert policy_reason(name, 0.85, bad_league, banko=True)
+            assert not leg_decision({"code": 2, "match": "C - D", "name": name, "odds": 1.35, "p": 0.85,
+                                     "league": bad_league}).ok
+            assert ai_cikti_dogrula.leg_rule_issues(name, 1.35, 0.85, league=bad_league)
+        assert policy_reason(name, 0.85, "İngiltere Premier Lig", banko=True) is None

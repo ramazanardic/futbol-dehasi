@@ -94,7 +94,8 @@ def test_gunluk_tahmin_audit_reports_portfolio_exposure_guard():
     ] + [
         {"kupon": "k2", "kupon_no": 1, "mac": f"Ev{i} - Dep{i}", "nesine_kodu": str(i),
          "secim_adi": "3.5 Alt" if i == 0 else "İY 0.5 Üst",
-         "secim": "3.5 Alt" if i == 0 else "İY 0.5 Üst", "nesine_oran": "1.25", "olasilik": "0.80"}
+         "secim": "3.5 Alt" if i == 0 else "İY 0.5 Üst", "nesine_oran": "1.25", "olasilik": "0.80",
+         "lig": "İngiltere Premier Lig" if i == 0 else ""}
         for i in (0, 10, 11, 12, 13)
     ]
     audit = G.audit_coupons(rows)

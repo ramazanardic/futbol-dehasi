@@ -81,9 +81,23 @@ def _division(league: str | None) -> str | None:
         return None
 
 
+def _policy_keys(name: str | None) -> tuple[str, ...]:
+    raw = " ".join((name or "").split())
+    if not raw:
+        return ()
+    dot = re.sub(r"(\d),(\d)", r"\1.\2", raw)
+    canon = _canon(dot)
+    canon_dot = re.sub(r"(\d),(\d)", r"\1.\2", canon)
+    return tuple(dict.fromkeys(k for k in (raw, dot, canon, canon_dot) if k))
+
+
 def policy_entry(name: str | None, policy: dict[str, Any] | None = None) -> dict[str, Any] | None:
     pol = load_policy() if policy is None else policy
-    return (pol.get("secimler") or {}).get(" ".join((name or "").split()))
+    sec = pol.get("secimler") or {}
+    for k in _policy_keys(name):
+        if k in sec:
+            return sec[k]
+    return None
 
 
 def policy_reason(name: str | None, p: float | None, league: str | None = None, *, banko: bool,
@@ -108,12 +122,11 @@ def policy_reason(name: str | None, p: float | None, league: str | None = None, 
     if p is not None and float(p) + 1e-12 < float(thr):
         return f"pazar politikası: {name} için {mode} eşiği P ≥ %{100 * float(thr):.0f} (P %{100 * float(p):.1f})"
     closed = e.get("kapali_ligler") or []
-    if league is not None and (closed or e.get("yalniz_olculen_lig")):  # lig bilinmiyorsa (None) lig denetimi yok
-        div = _division(league)
-        if div is not None and div in closed:
-            return f"pazar politikası: {name} {div} liginde ölçümde zayıf (kapalı)"
-        if div is None and e.get("yalniz_olculen_lig") and banko:
-            return f"pazar politikası: {name} banko'da yalnız arşivde ölçülen liglerde"
+    div = _division(league)
+    if div is not None and div in closed:
+        return f"pazar politikası: {name} {div} liginde ölçümde zayıf (kapalı)"
+    if div is None and e.get("yalniz_olculen_lig") and banko:
+        return f"pazar politikası: {name} banko'da yalnız arşivde ölçülen liglerde"
     return None
 
 

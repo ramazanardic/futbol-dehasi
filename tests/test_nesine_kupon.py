@@ -451,7 +451,8 @@ def test_v4_nesine_kupon_passes_flags_enforces_banko_min_ev_and_attaches_insured
     # EV marj freni: -%14 EV'li 1.20 bacak elenir, -%2 EV'li 1.32 bacak geçer
     test_pools = [[
         {"code": 1, "match": "X - Y", "name": "MS 1", "odds": 1.20, "p": 0.73, "p_low": 0.71, "mbs": 1},
-        {"code": 1, "match": "X - Y", "name": "3.5 Alt", "odds": 1.32, "p": 0.76, "p_low": 0.74, "mbs": 1},
+        {"code": 1, "match": "X - Y", "name": "3.5 Alt", "odds": 1.32, "p": 0.76, "p_low": 0.74, "mbs": 1,
+         "league": "İngiltere Premier Lig"},
     ]]
     filtered = kupon.apply_coupon_rules_to_pools(test_pools, "banko", min_ev=-0.115)
     assert len(filtered) == 1 and [x["name"] for x in filtered[0]] == ["3.5 Alt"]

@@ -120,7 +120,7 @@ ALLOWED = ["MS 1", "2.5 Alt", "3.5 Alt", "İY 0.5 Üst",
 
 @pytest.mark.parametrize("name", ALLOWED)
 def test_plain_allowed_legs_still_pass(name):
-    assert R.leg_decision(_leg(1, name=name, odds=1.35, p=0.86)).ok, name
+    assert R.leg_decision(_leg(1, name=name, odds=1.35, p=0.86, league="İngiltere Premier Lig")).ok, name
 
 
 # ---------------------------------------------------------------- 6b) toplam korner Alt/Üst izinli banko ailesi (t179u)
