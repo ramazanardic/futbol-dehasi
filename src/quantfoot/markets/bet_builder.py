@@ -145,6 +145,8 @@ def price_bet_builder(
                 add_timing("Son", pl.team, name)
             elif prop == "Asist Yapar":
                 assist_q[pl.team].append(pl.assist_share * on_pitch_fraction(pl, timing))
+            elif prop == "Gol veya Asist":  # depends on the team's goal count, like the single market
+                assist_q[pl.team].append(min(1.0, (pl.goal_share + pl.assist_share) * on_pitch_fraction(pl, timing)))
             else:  # shots / passes / player cards / goal-or-assist: independent of the score
                 indep_factor *= player_book[name][prop]
             continue
@@ -173,7 +175,14 @@ def price_bet_builder(
     if timing_conds and any(scorer_conds.values()):
         raise ValueError("Zamanlı golcü ile gol adedi ortak olayı bu modelde doğrulanmış değil.")
     for phase, (team, player) in timing_conds.items():
-        weight *= goal_order_share(g, phase, team) * (players[player].goal_share if player else 1.0)
+        share = 1.0
+        if player:
+            # The player's share of the team's first/last goals, taken from the single market so a late
+            # substitute is limited to the minutes he is actually on the pitch.
+            bins = timing.first_goal_team_bins(team) if phase == "İlk" else timing.last_goal_team_bins(team)
+            team_p = float(bins.sum())
+            share = player_book[player][f"{phase} Golü Atar"] / team_p if team_p > 0 else 0.0
+        weight *= goal_order_share(g, phase, team) * share
     if incompatible:
         weight.fill(0.0)
 

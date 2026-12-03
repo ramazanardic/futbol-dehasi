@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.paths import ai_area  # noqa: E402
 from quantfoot.data import free_absences as fa
 from quantfoot.data import recent_form as rf
 
@@ -52,10 +53,13 @@ def flagged(rec: dict) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--havuz", type=Path, default=Path("/workspace/fd_kaynak_2026-11-28"))
-    ap.add_argument("--rows", type=Path, default=ROOT / "tahminler/grokbottahmin/2026-11-28/surum_denetimi/rows.json")
+    ap.add_argument("--rows", type=Path, default=None,
+                    help="varsayılan: tahminler/<QUANTFOOT_AI>/2026-11-28/surum_denetimi/rows.json")
     ap.add_argument("--sonuc", type=Path, default=Path("/workspace/fd_denetim_2026-11-28/sonuc"))
     ap.add_argument("--out", type=Path, default=ROOT / "reports/research/kalkan_etki_2026-11-28.json")
     a = ap.parse_args()
+    if a.rows is None:  # AGENTS.md Kural 2: başka AI'nın klasörü varsayılan olamaz
+        a.rows = ai_area(ROOT) / "2026-11-28" / "surum_denetimi" / "rows.json"
     ozet = {}
     for f in (a.havuz / "espn_ozet").glob("*.json"):
         j = json.loads(f.read_text(encoding="utf-8"))

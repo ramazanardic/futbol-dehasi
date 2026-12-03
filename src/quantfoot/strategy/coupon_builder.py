@@ -596,10 +596,12 @@ def select_best_valid_bet(
     # >= 1.20 option (preferring unblocked structural buffers first, then least-penalized high-probability buffers)
     # so every researched match receives an explicit prediction.
     fallback_keys = [
-        "3.5 Alt", "4.5 Alt", "1.5 Üst", "İY 0.5 Üst", "İY 1.5 Alt", "2Y 0.5 Üst",
-        "KG Yok", "KG Var", "ÇŞ 10", "ÇŞ 02", "2.5 Alt", "2.5 Üst", "2-4 Gol", "2-3 Gol", "MS 1", "MS 2",
+        # 29 Kas (KURALLAR.md): Çifte Şans and İY 1.5 Alt are removed from the system, and blocked traps
+        # must never be re-opened by the fallback.
+        "3.5 Alt", "4.5 Alt", "1.5 Üst", "İY 0.5 Üst", "2Y 0.5 Üst",
+        "KG Yok", "KG Var", "2.5 Alt", "2.5 Üst", "2-4 Gol", "2-3 Gol", "MS 1", "MS 2",
     ]
-    for allow_blk in (False, True):
+    for allow_blk in (False,):
         for sel in fallback_keys:
             if sel not in all_probs:
                 continue

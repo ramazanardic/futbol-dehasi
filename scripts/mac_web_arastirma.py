@@ -207,7 +207,7 @@ def main() -> None:
     ap.add_argument("--json")
     ap.add_argument("--json-dosya")
     ap.add_argument("--kim", default="yapay_zeka")
-    ap.add_argument("--not-klasoru", help="varsayılan: tahminler/grokbottahmin/arastirma")
+    ap.add_argument("--not-klasoru", help="varsayılan: tahminler/<QUANTFOOT_AI>/arastirma")
     a = ap.parse_args()
     if a.not_uret:
         cmd_not_uret(a)

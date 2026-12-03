@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data import arastirma_notu as AN
+from quantfoot.paths import ai_area
 from quantfoot.evaluation.settlement import settle_selection
 from quantfoot.markets.market_diagnosis import canonical_name
 
@@ -42,8 +43,8 @@ def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 def _day_matches(day: str) -> dict[str, dict]:
-    files = sorted(ROOT.glob(f"tahminler/*/{day}/nesine_global.json"), key=lambda p: (("grokbottahmin" not in str(p)), -p.stat().st_mtime))
-    for f in files:
+    # AGENTS.md Kural 2: yalnız çalışan AI'nın kendi klasörü (QUANTFOOT_AI) okunur.
+    for f in [ai_area(ROOT) / day / "nesine_global.json"]:
         try:
             return {str(m["code"]): m for m in json.loads(f.read_text(encoding="utf-8"))["matches"]}
         except (OSError, ValueError, KeyError):

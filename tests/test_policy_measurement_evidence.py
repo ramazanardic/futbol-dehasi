@@ -52,7 +52,7 @@ def test_cache_without_both_periods_does_not_overwrite_policy(tmp_path, monkeypa
     monkeypatch.setattr(policy, "OUT_JSON", destination)
     with pytest.raises(ValueError, match="iki dönem"):
         policy.main()
-    assert destination.read_text() == '{"original": true}'
+    assert destination.read_text(encoding="utf-8") == '{"original": true}'
 
 
 def test_insufficient_market_cannot_overwrite_previous_policy(tmp_path, monkeypatch):
@@ -70,7 +70,7 @@ def test_insufficient_market_cannot_overwrite_previous_policy(tmp_path, monkeypa
                        "OUT_RAW": tmp_path / "raw.json", "OUT_MD": tmp_path / "summary.md"}.items():
         monkeypatch.setattr(policy, attr, path)
     policy.main()
-    entries = json.loads(destination.read_text())["secimler"]
+    entries = json.loads(destination.read_text(encoding="utf-8"))["secimler"]
     assert entries["MS 1"] == entries["absent"] == previous
-    row = json.loads((tmp_path / "raw.json").read_text())["satirlar"][0]
+    row = json.loads((tmp_path / "raw.json").read_text(encoding="utf-8"))["satirlar"][0]
     assert (row["n"], row["isabet"], row["ort_p"], row["durum"]) == (0, None, None, ["az_ornek", "az_ornek"])

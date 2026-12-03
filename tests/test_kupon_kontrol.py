@@ -99,9 +99,9 @@ def test_watcher_ignores_legacy_clv_even_after_kickoff(tmp_path, monkeypatch):
     old.write_text(payload)
     after = dt.datetime(2026, 11, 20, 22, 30, tzinfo=TSI)
     rows, clv = kontrol.check("2026-11-20", after)
-    assert rows[0]["started"] and clv == {} and old.read_text() == payload
+    assert rows[0]["started"] and clv == {} and old.read_text(encoding="utf-8") == payload
     kontrol.cmd_ozet()
-    assert "doğrulanmış kapanış kaydı yok" in (tmp_path / "clv.md").read_text()
+    assert "doğrulanmış kapanış kaydı yok" in (tmp_path / "clv.md").read_text(encoding="utf-8")
 
 
 def test_apply_live_odds_lowers_and_drops_suspended():
@@ -501,7 +501,7 @@ def test_watcher_rejects_reused_code_and_naive_snapshot_kickoff(tmp_path, monkey
     now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
     for match in ({"home": "X", "away": "Y"}, {"kickoff_iso": "2026-11-20T22:00:00"},
                   {"kickoff_iso": "2026-11-21T22:00:00+03:00"}):
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["matches"][0].update({"home": "A", "away": "B", "kickoff_iso": "2026-11-20T22:00:00+03:00", **match})
         path.write_text(json.dumps(data))
         rows, _ = kontrol.check(day.name, now)
@@ -513,7 +513,7 @@ def test_same_market_coupon_revisions_keep_their_own_prices(tmp_path, monkeypatc
     monkeypatch.setattr(kontrol, "AREA", tmp_path)
     _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=.63)
     day = tmp_path / "2026-11-20"
-    data = json.loads((day / "kupon_5x_0851.json").read_text())
+    data = json.loads((day / "kupon_5x_0851.json").read_text(encoding="utf-8"))
     data["coupons"][0]["legs"][0]["odds"] = 1.67
     (day / "kupon_10x_1001.json").write_text(json.dumps(data))
     assert sorted(leg["odds"] for leg in kontrol.coupon_legs(day.name).values()) == [1.5, 1.67]
@@ -525,7 +525,7 @@ def test_watcher_never_uses_stale_or_duplicate_analysis(tmp_path, monkeypatch):
     _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=.51, odds_now=1.11)
     day = tmp_path / "2026-11-20"
     snap = day / "nesine_global.json"
-    payload = json.loads(snap.read_text())
+    payload = json.loads(snap.read_text(encoding="utf-8"))
     rows, _ = kontrol.check(day.name, dt.datetime(2026, 11, 20, 21, 16, tzinfo=TSI))
     assert rows[0]["p_now"] is None and rows[0]["odds_now"] is None and any("güncel" in w for w in rows[0]["warn"])
     payload["matches"] *= 2

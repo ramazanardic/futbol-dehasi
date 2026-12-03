@@ -895,6 +895,9 @@ def build_rules_coupon(
     for L in ranked:
         if would_violate(picked, L):
             continue
+        # KURALLAR: 20+ toplam oranlı banko kupon yok — sınırı aşacak bacak alınmaz.
+        if math.prod(P.odds for P in picked) * L.odds >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
+            continue
         picked.append(L)
         if len(picked) >= n_take:
             break

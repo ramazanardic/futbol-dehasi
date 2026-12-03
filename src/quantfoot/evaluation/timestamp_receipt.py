@@ -74,7 +74,8 @@ def _verified_bounds(manifest: bytes, receipt: Path, trusted_ca: Path) -> tuple[
         empty = folder / "empty-ca"
         empty.mkdir()
         # Read time from the same bytes subsequently subjected to signature and digest checks.
-        info = _openssl("-reply", "-in", str(rsp), "-text").stdout.decode("ascii", errors="replace")
+        # Windows OpenSSL ends lines with CRLF; normalise so the ``$`` anchors below match.
+        info = _openssl("-reply", "-in", str(rsp), "-text").stdout.decode("ascii", errors="replace").replace("\r\n", "\n")
         stamp = re.search(r"^Time stamp: (.+) GMT$", info, re.M)
         accuracy = re.search(r"^Accuracy: (0x[0-9A-Fa-f]+|unspecified) seconds, "
                              r"(0x[0-9A-Fa-f]+|unspecified) millis, (0x[0-9A-Fa-f]+|unspecified) micros$", info, re.M)

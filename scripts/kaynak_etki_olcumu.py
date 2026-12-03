@@ -19,6 +19,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.paths import ai_area  # noqa: E402
 from quantfoot.data import recent_form as rf
 from quantfoot.markets import gfi_priors as gp
 from quantfoot.markets import league_halves as lh
@@ -61,10 +62,13 @@ def paired_bootstrap(df: pd.DataFrame, a: str, b: str, n: int = 2000, seed: int 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--havuz", type=Path, default=Path("/workspace/fd_kaynak_2026-11-28"))
-    ap.add_argument("--rows", type=Path, default=ROOT / "tahminler/grokbottahmin/2026-11-28/surum_denetimi/rows.json")
+    ap.add_argument("--rows", type=Path, default=None,
+                    help="varsayılan: tahminler/<QUANTFOOT_AI>/2026-11-28/surum_denetimi/rows.json")
     ap.add_argument("--sonuc", type=Path, default=Path("/workspace/fd_denetim_2026-11-28/sonuc"))
     ap.add_argument("--out", type=Path, default=ROOT / "reports/research/kaynak_etki_2026-11-28.json")
     a = ap.parse_args()
+    if a.rows is None:  # AGENTS.md Kural 2: başka AI'nın klasörü varsayılan olamaz
+        a.rows = ai_area(ROOT) / "2026-11-28" / "surum_denetimi" / "rows.json"
     pool = rf.load_pool({"espn": a.havuz / "espn_gunler", "openmatchday": a.havuz / "openmatchday", "nesine": a.havuz / "nesine"})
     predict, n_fit = rf.fit_shot_xg()
     n_xg = rf.attach_xg_proxy(pool, predict)

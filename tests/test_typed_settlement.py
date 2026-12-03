@@ -108,7 +108,7 @@ def test_legacy_ledger_report_keeps_screen_payment_separate_from_calculated(tmp_
         "1": {"completed": True, "status": "FT", "ft90": [1, 1]},
         "2": {"completed": True, "status": "FT", "ft90": [1, 0]}}))
     ledger_report.main()
-    report = (tmp_path / "placed_bets_report_2026_12_01.md").read_text()
+    report = (tmp_path / "placed_bets_report_2026_12_01.md").read_text(encoding="utf-8")
     assert "313.00 | 320.00" in report
     assert "- | 100.00" in report
     assert "kâr/zarar **+213.00 TL**" in report
