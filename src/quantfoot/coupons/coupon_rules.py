@@ -12,7 +12,7 @@ Bu modül banko kupon bacaklarını şu kurallarla süzgeçler:
 * Aynı maçtan tek bacak; beraberlik bacağı yok (MS 0, İY X, İY/MS …/X …);
   Karşılıklı gol, İlk gol, ev/deplasman gol bacakları yasak.
 * Toplam korner Alt/Üst (ölçümle doğrulanmış çizgiler) izinli banko ailesidir; aynı kurallara tabidir.
-* Bacak oranı ≥ 1.20 (Nesine tabanı); banko kurulumunda üst sınır 1.80.
+* Bacak oranı ≥ 1.20 (Nesine tabanı).
 * 2–5 bacak (gerekçeliyse açıkça 6). P(kupon) düzeltilmiş P'lerin çarpımıdır;
   2 kurala uygun bacak bile yoksa kupon boş döner ve dürüst not yazılır (kural gevşetilmez).
 * 29 Kas post-mortem: aynı pazar + aynı kickoff penceresinde iki yazı-tura (P < 0,50) bacak yok;
@@ -48,7 +48,7 @@ MIN_CALIBRATED_P = 0.70
 DEFAULT_MIN_LEGS = 2   # Ramazan'ın kuralı (kural onarımı 28 Kas): banko kupon 2–5 bacak
 DEFAULT_MAX_LEGS = 5   # varsayılan üst sınır; gerekçeliyse açıkça 6 istenebilir
 HARD_MAX_LEGS = 6      # hiçbir banko kupon 6 bacağı aşmaz
-HONEST_EMPTY_NOTE = ("Banko kurallarına (düzeltilmiş P ≥ %70, oran 1,20–1,80, maç başına tek bacak, yasak aile yok) "
+HONEST_EMPTY_NOTE = ("Banko kurallarına (düzeltilmiş P ≥ %70, oran ≥ 1,20, maç başına tek bacak, yasak aile yok) "
                      "uyan yeterli bacak yok; kupon kurulmadı, kural gevşetilmedi.")
 DEFAULT_CALIBRATION_PATH = REPO_ROOT / "data/calibration/coupon_family_calibration.json"
 
@@ -390,7 +390,7 @@ def _korner_banko_ok(family: str, name: str) -> bool:
 
     Yalnız "Korner <x.5> Üst/Alt"; ilk yarı korneri, kart ve diğer çizgiler beyaz listede kalmaz. Geçerli liste
     ``data/calibration/korner_kalibrasyon.json`` içinde (``scripts/korner_olcum.py``); dosya yok / etkin=false ise kapalı.
-    P ≥ 0,70, oran 1,20–1,80 ve diğer tüm kurallar aynen geçerlidir.
+    P ≥ 0,70, oran ≥ 1,20 ve diğer tüm kurallar aynen geçerlidir.
     """
     if family != "Korner":
         return False
@@ -896,7 +896,8 @@ def build_rules_coupon(
         if would_violate(picked, L):
             continue
         # KURALLAR: 20+ toplam oranlı banko kupon yok — sınırı aşacak bacak alınmaz.
-        if math.prod(P.odds for P in picked) * L.odds >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
+        odds_with_min_legs = math.prod(P.odds for P in picked) * L.odds * min_odds ** max(0, min_legs - len(picked) - 1)
+        if odds_with_min_legs >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
             continue
         picked.append(L)
         if len(picked) >= n_take:

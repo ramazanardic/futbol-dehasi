@@ -78,7 +78,7 @@ def test_banko_guard_rejects_audit_mistakes():
     lottery = [bg.BankoLeg(1, "Norwich İY 2", 4.07, 0.23), bg.BankoLeg(2, "Galatasaray 2.5Ü&KG Yok", 3.41, 0.27),
                bg.BankoLeg(3, "Charleroi MS 0", 3.31, 0.27)]
     r = bg.check_coupon(lottery)
-    assert not r.ok and any("piyango" in e for e in r.errors) and any("> 1.80" in e for e in r.errors)
+    assert not r.ok and any("piyango" in e for e in r.errors) and any("P %" in e for e in r.errors)
     pecs = bg.BankoLeg(3, "Pécs Dep 0,5 Alt", 1.38, 0.83, offered=False)
     assert any("bülteninde yok" in e for e in bg.check_coupon([pecs]).errors)
     live = bg.BankoLeg(4, "Khor Fakkan MS 2", 1.26, 0.81, live=True, p_market=0.627)
@@ -104,4 +104,4 @@ def test_banko_10_leg_coupon_passes_and_max_total():
     legs = [bg.BankoLeg(i, f"l{i}", 1.22, 0.72) for i in range(5)]
     r = bg.check_coupon(legs)
     assert r.ok and r.total_odds == pytest.approx(1.22 ** 5)
-    assert bg.max_banko_total(5) < 5.0   # 5 bacak × P≥%65 ile 5.00+ banko kurulamaz (denetim bulgusu)
+    assert bg.max_banko_total(5) < 5.0   # Standart marjla kaba tahmin, kupon kuralı değil.

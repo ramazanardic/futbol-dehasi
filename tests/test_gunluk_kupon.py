@@ -90,7 +90,7 @@ def test_guide_is_linked_and_covers_daily_flow():
     root = ROOT
     guide = (root / "KUPON_REHBERI.md").read_text(encoding="utf-8")
     low = guide.lower()
-    for needle in ("gunluk_kupon.py", "--not-yaz", "ai_cikti_dogrula", "p ≥ 0,70", "1,20–1,80",
+    for needle in ("gunluk_kupon.py", "--not-yaz", "ai_cikti_dogrula", "p ≥ 0,70", "en az 1,20",
                    "boş kabuk", "dürüst", "yüksek oran", "60 istek", "kurallar.md",
                    "--bacak", "0,60", "0,65", "pazar çeşitliliği"):
         assert needle in low, needle

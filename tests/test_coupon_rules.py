@@ -91,7 +91,7 @@ def test_leg_decision_rejects_banned_draw_low_odds_and_low_calibrated_p():
     assert d(name="2Y KG Var").ok is False
     assert d(name="2.5 Üst & KG Yok").ok is False
     assert d(name="MS 1", odds=1.15).ok is False
-    assert d(name="MS 1", odds=1.95).ok is False  # banko tavanı 1.80
+    assert d(name="MS 1", odds=2.40).ok
     # %70 ham P, 0.70–0.75 bandı ~1.6 puan kırpılır → tabanın altında
     low = d(name="MS 1", p=0.70)
     assert low.ok is False and low.p_cal is not None and low.p_cal < MIN_CALIBRATED_P

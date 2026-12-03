@@ -247,7 +247,8 @@ def main() -> None:
 
     def allowed(leg):
         return not user_removed_reason(leg.selection) and (pol is None or (
-            leg.odds <= pol.max_leg_odds and KM.leg_mode_ok(_guard_payload(leg, leg_meta), args.mod)))
+            (pol.max_leg_odds is None or leg.odds <= pol.max_leg_odds)
+            and KM.leg_mode_ok(_guard_payload(leg, leg_meta), args.mod)))
 
     try:
         if args.bacaklar:

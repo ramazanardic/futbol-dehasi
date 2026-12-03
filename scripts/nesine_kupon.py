@@ -44,6 +44,7 @@ from quantfoot.data import arastirma_notu as AN  # noqa: E402
 from quantfoot.data.kadro_kontrol import kadro_karar  # noqa: E402
 from quantfoot.data.nesine import fetch_bulletin, parse_bulletin  # noqa: E402
 from quantfoot.evaluation.auto_learn import calibrated_probability, calibration_sigma_adjustment, load_live_calibration  # noqa: E402
+from quantfoot.evaluation.clv_ledger import MAX_REF_AGE, direct_quote_identity  # noqa: E402
 from quantfoot.settings import HIGH_TARGET as SETTINGS_HIGH_TARGET  # noqa: E402
 from quantfoot.settings import MAX_LEGS as SETTINGS_MAX_LEGS  # noqa: E402
 from quantfoot.settings import MAX_LEGS_HIGH as SETTINGS_MAX_LEGS_HIGH  # noqa: E402
@@ -445,8 +446,15 @@ def candidates(
                 continue  # KURALLAR T6: banko dışı kuponda da yasaklar geçerli (KG Var hariç, t287u)
             if policy_reason(s.get("name", ""), p_cal, m.get("league"), banko=(mode == "banko")):
                 continue  # pazar politikası (29 Kas): kaldırılan pazar, ölçüme dayalı eşik ya da kapalı lig
-            if not math.isfinite(s["odds"]) or not 0 <= p_cal <= 1 or s["odds"] < min_odds or p_cal < eff_min_prob or s["ev"] > MAX_PLAUSIBLE_EV:
+            if not math.isfinite(s["odds"]) or not 0 <= p_cal <= 1 or s["odds"] < min_odds or p_cal < eff_min_prob:
                 continue
+            if s["ev"] > MAX_PLAUSIBLE_EV:
+                if mode != "banko":
+                    continue
+                # A large discrepancy needs evidence for this exact market, not a match-level price.
+                source, observed_at = direct_quote_identity(m, s)
+                if not (source and KM._is_known_sharp_ref(source) and observed_at):
+                    continue
             if hard and p_cal * s["odds"] - 1.0 < HARD_MARKET_MIN_EV:
                 continue  # hard market: allowed only with a real margin over the calibrated global fair price
             if (family_ev and mode != "banko" and s.get("direct") is False
@@ -693,20 +701,27 @@ def _trust(leg: dict) -> float:
     return leg.get("p_low", leg["p"])
 
 
-def safest_first_coupon(pools: list[list[dict]], target: float, max_legs: int, partial: bool = False, *, min_legs: int = 1) -> dict | None:
+def safest_first_coupon(pools: list[list[dict]], target: float, max_legs: int, partial: bool = False,
+                        *, min_legs: int = 1, max_total_odds: float | None = None) -> dict | None:
     """User's method: take each match's most probable selection (any market family), sort the matches from the
     surest downwards and add them one by one until the product of Nesine odds reaches the target (MBS kept).
     With partial=True an unreachable target returns every safe leg instead of None (flagged reached=False)."""
     best = [max(pool, key=lambda x: (_trust(x), x["odds"])) for pool in pools]
     best.sort(key=lambda x: (-_trust(x), -x["odds"]))
     legs: list[dict] = []
+    total_odds = 1.0
     for leg in best:
         if len(legs) >= max_legs:
             break
         if would_violate(legs, leg):
             continue
+        new_total = total_odds * leg["odds"]
+        if (max_total_odds is not None
+                and new_total * MIN_LEG_ODDS ** max(0, min_legs - len(legs) - 1) >= max_total_odds - 1e-9):
+            continue
         legs.append(leg)
-        if math.prod(x["odds"] for x in legs) >= target and len(legs) >= max(min_legs, max(x["mbs"] for x in legs)):
+        total_odds = new_total
+        if total_odds >= target and len(legs) >= max(min_legs, max(x["mbs"] for x in legs)):
             return {**_summary(legs), "reached": True}
     if partial and legs and len(legs) >= max(min_legs, max(x["mbs"] for x in legs)):
         return {**_summary(legs), "reached": False}
@@ -777,11 +792,12 @@ def prior_coupon_legs(date: str, target: float, family: str = "karma", *, ignore
 
 
 def filter_pools_for_mode(pools: list[list[dict]], pol: "KM.ModePolicy") -> list[list[dict]]:
-    """Kupon modu bacak sınırları: oran ≤ modun tavanı (banko 1.80, risk 2.10), keskin referans zorunlu, büzülmüş P ≥ mod
+    """Kupon modu bacak sınırları: varsa modun oran tavanı, keskin referans zorunlu, büzülmüş P ≥ mod
     tabanı ve banko'da zayıf aile kuralı (strategy/banko_guard.py)."""
     out = []
     for pool in pools:
-        kept = [leg for leg in pool if leg["odds"] <= pol.max_leg_odds + 1e-9
+        kept = [leg for leg in pool if math.isfinite(leg["odds"])
+                and (pol.max_leg_odds is None or leg["odds"] <= pol.max_leg_odds + 1e-9)
                 and (pol.name != "risk" or leg.get("diagnosis_ok") is not False)
                 and (not pol.sharp_only or leg.get("tier", "keskin") == "keskin")
                 and KM.leg_mode_ok(leg, pol.name)]  # P tabanı büzülmüş P ile; zayıf aileler (21 Kas akşam denetimi)
@@ -790,7 +806,7 @@ def filter_pools_for_mode(pools: list[list[dict]], pol: "KM.ModePolicy") -> list
     return out
 
 
-HONEST_NO_COUPON = ("Bu hedefe banko kurallarına (bacak P ≥ %70, oran 1,20–1,80, maç başına tek bacak, yasak aile yok) "
+HONEST_NO_COUPON = ("Bu hedefe banko kurallarına (bacak P ≥ %70, oran ≥ 1,20, maç başına tek bacak, yasak aile yok) "
                     "uyan kupon kurulamadı. Kural gevşetilmedi; daha düşük hedef ya da daha az bacak dene.")
 BANKO_DEFAULT_MIN_EV = -0.115  # 22 Kas 428 maç: EV < -%14 bacaklar -%17,3 ROI (-%61 5'li kayıp); -%11,5 üstü marj koruma sınırı
 
@@ -1206,7 +1222,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                          "(varsayılan, kullanıcı kararı 19 Kasım); guvenli: en olası maçtan başlayıp hedefe kadar ekle")
     ap.add_argument("--max-mac", type=int, default=None, help="En çok maç (banko varsayılan 5)")
     ap.add_argument("--mod", choices=KM.MODES, default=KM.DEFAULT_MODE,
-                    help="banko (VARSAYILAN, docs/ORTAK_SISTEM.md): düzeltilmiş bacak P ≥ %%70 (coupon_rules), oran 1.20–1.80, 5 maç (gerekirse 6), keskin "
+                    help="banko (VARSAYILAN, docs/ORTAK_SISTEM.md): düzeltilmiş bacak P ≥ %%70 (coupon_rules), oran ≥ 1.20, 5 maç (gerekirse 6), keskin "
                          "referans; risk: YALNIZ kullanıcı banko ile ulaşılamayan bir hedef isterse — bacak oranı ≤ 2.10, "
                          "dürüst tutma ihtimali yazılır")
     ap.add_argument("--min-mac", type=int, default=None, help="Kupondaki en az maç sayısı (varsayılan: banko 2, risk 3)")
@@ -1301,16 +1317,13 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             args.min_mac = min(pol.min_legs, args.max_mac)
     if pol.sharp_only:
         args.yalniz_keskin = True
-    if args.mod == "banko" and not KM.target_reachable(args.hedef, "banko"):
-        print(f"⚠ {args.hedef:g} oran banko kurallarıyla (bacak P ≥ %{MIN_CALIBRATED_P * 100:.0f}, en çok {pol.max_legs} maç) "
-              "ulaşılamaz; kullanıcı açıkça isterse --mod risk ile kurulur (tutma ihtimali dürüstçe yazılır).")
     if args.mod == "banko":
         if args.bacak == KM.S.BANKO_HARD_MAX_LEGS and not args.alti_bacak_gerekce.strip():
             ap.error("Banko 6 bacak için --alti-bacak-gerekce zorunludur.")
         args.mac_limit = BANKO_MAX_COUPONS_PER_MATCH
         # Ramazan'ın kuralı (kural onarımı 28 Kas): banko modda 6 bacak üstü ve 20+ oranlı kupon YOK.
         args.max_mac = min(args.max_mac, KM.S.BANKO_HARD_MAX_LEGS)
-        if args.hedef >= KM.S.BANKO_MAX_TOTAL_ODDS - 1e-9:
+        if not KM.target_reachable(args.hedef, "banko"):
             print(f"⚠ {args.hedef:g} oran banko modda kurulmaz (banko kupon toplam oranı < {KM.S.BANKO_MAX_TOTAL_ODDS:g}). "
                   "Kullanıcı açıkça isterse --mod risk; varsayılan olarak 20+ oranlı kupon üretilmez.")
             return None
@@ -1415,8 +1428,9 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                 n_used[leg["code"]] = n_used.get(leg["code"], 0) + 1
             free = drop_conflicts([p for p in pools if n_used.get(p[0]["code"], 0) < args.mac_limit], chosen)
 
+            cap = KM.S.BANKO_MAX_TOTAL_ODDS if pol.name == "banko" else None
+
             def solve(pl, target, *, max_legs, min_legs=1):
-                cap = KM.S.BANKO_MAX_TOTAL_ODDS if pol.name == "banko" else None
                 return best_coupon(pl, target, max_legs, min_legs, max_total_odds=cap,
                                    probability_fn=lambda leg: KM.leg_effective_prob(leg, pol.name))
 
@@ -1433,7 +1447,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                     if plan["unreachable"]:
                         return None
                     return plan["coupon"]
-                return (safest_first_coupon(pl, build_target, max_legs, min_legs=args.min_mac) if args.yontem == "guvenli"
+                return (safest_first_coupon(pl, build_target, max_legs, min_legs=args.min_mac,
+                                             max_total_odds=cap) if args.yontem == "guvenli"
                         else solve(pl, build_target, max_legs=max_legs, min_legs=args.min_mac))
 
             try:
@@ -1467,8 +1482,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                    for x in c["legs"])
                    or math.prod(x["odds"] for x in c["legs"]) < args.hedef - 1e-9
                    or not (args.min_mac <= len(c["legs"]) <= max_legs)
-                   or (pol.name == "banko" and (math.prod(x["odds"] for x in c["legs"]) >= KM.S.BANKO_MAX_TOTAL_ODDS - 1e-9
-                       or any(x["odds"] > pol.max_leg_odds + 1e-9 for x in c["legs"])))]
+                   or (pol.name == "banko" and math.prod(x["odds"] for x in c["legs"]) >= KM.S.BANKO_MAX_TOTAL_ODDS - 1e-9)]
         if coupons and not live:
             print("Son canlı kontrol başarısız; kupon önerilmedi.")
             return None
@@ -1512,7 +1526,6 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     if not coupons:
         print("Son bülten oranı ve maçın başlama saati birlikte doğrulanamadı; kupon önerilmedi.")
         return None
-    from quantfoot.evaluation.clv_ledger import MAX_REF_AGE, direct_quote_identity
     for c in coupons:  # scores consistent with each leg + 100 TL tek-bacak sigortalı sistem alternatifi
         for leg in c["legs"]:
             m = by_code[int(leg["code"])]

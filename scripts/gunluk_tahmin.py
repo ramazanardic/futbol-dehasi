@@ -134,7 +134,7 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                   require_ref_age: bool = False, metadata_by_stem: dict[str, dict] | None = None) -> dict:
     """Ortak kupon kurallarını kuponlar.csv satırlarına uygula (docs/ORTAK_SISTEM.md §3).
 
-    Kurallar: her bacak coupon_rules.leg_decision'dan geçer (düzeltilmiş P ≥ %70, oran ≥ 1,20 ve ≤ 1,80, izinli
+    Kurallar: her bacak coupon_rules.leg_decision'dan geçer (düzeltilmiş P ≥ %70, oran ≥ 1,20, izinli
     aile, gizli tuzak yok); kupon 5–6 bacak; aynı maçtan tek bacak;
     aynı tercih iki kuponda yok. ``analysis_by_code`` verilirse maç bağlamı teşhis motoruna aktarılır.
     """

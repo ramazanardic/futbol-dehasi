@@ -116,7 +116,7 @@ def test_v32_ascii_removed_markets_caught(removed_name):
 # 3. Live bulletin odds override stale stored odds in kupon_modu
 
 
-def test_v32_bulletin_offered_updates_stale_odds_and_enforces_floor_and_cap():
+def test_v32_bulletin_offered_updates_stale_odds_and_enforces_floor():
     ev1 = SimpleNamespace(code=1, selections=[SimpleNamespace(name="MS 1", odds=1.19)])
     ev2 = SimpleNamespace(code=2, selections=[SimpleNamespace(name="2.5 Alt", odds=1.35)])
     off_drop = KM.bulletin_offered(KM.bulletin_book([ev1, ev2]))
@@ -128,10 +128,10 @@ def test_v32_bulletin_offered_updates_stale_odds_and_enforces_floor_and_cap():
     res_drop = KM.guard_legs(stale_legs, "banko", offered=off_drop)
     assert not res_drop.ok and any("< 1.20" in e for e in res_drop.errors)
 
-    ev1_hi = SimpleNamespace(code=1, selections=[SimpleNamespace(name="MS 1", odds=1.85)])
+    ev1_hi = SimpleNamespace(code=1, selections=[SimpleNamespace(name="MS 1", odds=2.40)])
     off_hi = KM.bulletin_offered(KM.bulletin_book([ev1_hi, ev2]))
     res_hi = KM.guard_legs(stale_legs, "banko", offered=off_hi)
-    assert not res_hi.ok and any("> 1.80" in e for e in res_hi.errors)
+    assert res_hi.ok and res_hi.total_odds == pytest.approx(2.40 * 1.35)
 
     ev1_ok = SimpleNamespace(code=1, selections=[SimpleNamespace(name="MS 1", odds=1.28)])
     off_ok = KM.bulletin_offered(KM.bulletin_book([ev1_ok, ev2]))

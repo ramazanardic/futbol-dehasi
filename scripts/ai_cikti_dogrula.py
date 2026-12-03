@@ -9,7 +9,7 @@ kural dışı bacaklar (%48 isabet) kuralına uyanların (%68) çok altında kal
 2. **Kendi sonucunu yazma yasak:** sonuç/skor sütunu (``bacak_sonucu``, ``kupon_sonucu``, ``ana_sonuc``, ``ms_skoru`` ...)
    ya da KAZANDI/KAYBETTİ/TUTTU/YATTI hücresi olamaz. Sonuçlar yalnız ortak sonuç defterinden (Nesine) gelir;
    bilinmeyen sonuç "belirsiz"dir, uydurulmaz.
-3. **Kupon kuralları (KURALLAR.md):** bacak P ≥ 0,70 · oran 1,20–1,80 · maç başına tek bacak · 2–5 bacak (en çok 6) ·
+3. **Kupon kuralları (KURALLAR.md):** bacak P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak · 2–5 bacak (en çok 6) ·
    toplam oran < 20 · yasak: beraberlik, maç geneli KG/BTTS ve 2Y KG Var (2Y KG Yok izinli), ilk gol, takım golü (iki yarıda gol atar/atamaz dahil), İY/MS,
    İY/2Y, skor, çifte şans, handikap.
 
@@ -62,7 +62,6 @@ OPTIONAL_QUOTE_COLS = {"kickoff_iso", "decision_utc", "odds_observed_at", "odds_
 
 MIN_LEG_P = 0.70
 MIN_ODDS = S.MIN_LEG_ODDS
-MAX_ODDS = S.BANKO_MAX_LEG_ODDS
 MAX_TOTAL_ODDS = S.BANKO_MAX_TOTAL_ODDS
 
 RESULT_COL = re.compile(r"sonuc|sonuç|skoru|kazand|kaybett|durum|degerlendirme|değerlendirme|result|outcome", re.IGNORECASE)
@@ -121,10 +120,10 @@ def leg_rule_issues(name: str, odds: float | None, p: float | None, *, league: s
     pol = policy_reason(canonical_name(raw) or raw, p if valid_p else None, league, banko=True)
     if pol:
         issues.append(pol)
-    if odds is None:
-        issues.append("oran yok")
-    elif not (MIN_ODDS - 1e-9 <= odds <= MAX_ODDS + 1e-9):
-        issues.append(f"oran {odds:.2f} (kural {MIN_ODDS:.2f}–{MAX_ODDS:.2f})")
+    if odds is None or not math.isfinite(odds):
+        issues.append("oran yok veya geçersiz")
+    elif odds < MIN_ODDS - 1e-9:
+        issues.append(f"oran {odds:.2f} < {MIN_ODDS:.2f}")
     if not valid_p:
         issues.append("olasılık yok veya geçersiz (P sonlu ve 0–1 aralığında olmalı)")
     elif p < MIN_LEG_P - 1e-9:

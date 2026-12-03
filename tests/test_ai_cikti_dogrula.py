@@ -55,7 +55,7 @@ def test_schema_matches_shared_ai_tahmin_columns():
 def test_clean_output_passes(tmp_path):
     mod = _load()
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS,
-           _coupon_rows(mod, [("İY 0.5 Üst", 1.30, 0.80), ("MS 1", 1.35, 0.78), ("2Y KG Yok", 1.25, 0.82)]))
+           _coupon_rows(mod, [("İY 0.5 Üst", 1.20, 0.80), ("MS 1", 2.40, 0.78), ("2Y KG Yok", 1.25, 0.82)]))
     _write(tmp_path / "mac_tahminleri.csv", mod.MATCH_COLS, [])
     rep = mod.validate_dir(tmp_path)
     assert rep["ok"], rep
@@ -93,12 +93,12 @@ def test_missing_shared_columns_rejected(tmp_path):
 
 def test_rule_violations_reported(tmp_path):
     mod = _load()
-    legs = [("KG Var", 1.40, 0.80), ("MS X", 1.30, 0.80), ("MS 1", 2.10, 0.80), ("2.5 Alt", 1.30, 0.60),
+    legs = [("KG Var", 1.40, 0.80), ("MS X", 1.30, 0.80), ("MS 1", 1.19, 0.80), ("2.5 Alt", 1.30, 0.60),
             ("Ev İki Yarıda Gol Atamaz", 1.30, 0.80), ("İY/MS 1/1", 1.50, 0.80), ("Skor 1-0", 1.50, 0.80)]
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS, _coupon_rows(mod, legs))
     rep = mod.validate_dir(tmp_path)
     issues = " | ".join(rep["kuponlar"][0]["ihlaller"])
-    for needle in ("KG", "beraberlik", "oran 2.10", "< %70", "takım golü", "İY/MS", "skor", "7 bacak"):
+    for needle in ("KG", "beraberlik", "oran 1.19 < 1.20", "< %70", "takım golü", "İY/MS", "skor", "7 bacak"):
         assert needle in issues, needle
 
 

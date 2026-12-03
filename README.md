@@ -5,7 +5,7 @@ ayrıntı ve Pinnacle'ın 2026/27'de neden olmadığı: [docs/nesine.md](docs/ne
 kalibre eder ve Ramazan'ın kurallarına uyan **banko kuponu** kurar. Kurallara uyan kupon yoksa sonuç dürüstçe
 "kupon yok"tur; kural gevşetilmez. Kullanıcı onayı olmadan bahis oynanmaz.
 
-Bağlayıcı kurallar tek yerdedir: **[KURALLAR.md](KURALLAR.md)** (P ≥ 0,70 · oran 1,20–1,80 · maç başına tek bacak ·
+Bağlayıcı kurallar tek yerdedir: **[KURALLAR.md](KURALLAR.md)** (P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak ·
 2–5 bacak · yasak aileler). Yapay zekâ çalışma sözleşmesi: [AGENTS.md](AGENTS.md) ve [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).
 Beş yapay zekâ (`claudetahmin`, `geminitahmin`, `antigravitytahmin`, `chatgbttahmin`, `grokbottahmin`) aynı koddan
 çalışır ve yalnız kendi `tahminler/<klasör>/` dizinine yazar (`QUANTFOOT_AI` zorunlu).
@@ -43,7 +43,7 @@ Tek tek adımlar: `scripts/nesine_global.py --date D` (fiyatlama), `scripts/gunl
 | Katman | Ne yapar | Durum |
 |---|---|---|
 | Banko kupon | `nesine_kupon.py` + `coupon_rules` + `market_diagnosis` kalkanları + 20.000'lik bağımsız simülasyon | günlük hatta, zorunlu |
-| Toplam korner Alt/Üst | **banko ailesi** (P ≥ 0,70, oran 1,20–1,80; KURALLAR.md 6b): ileri-yürüyen kalibrasyon `python scripts/korner_olcum.py`; `QF_KORNER_BANKO=0` kapatır | günlük akışta (Nesine korner oranı varsa) |
+| Toplam korner Alt/Üst | **banko ailesi** (P ≥ 0,70, oran ≥ 1,20; KURALLAR.md 6b): ileri-yürüyen kalibrasyon `python scripts/korner_olcum.py`; `QF_KORNER_BANKO=0` kapatır | günlük akışta (Nesine korner oranı varsa) |
 | Yüksek oranlı pazarlar | kesin skor, İY skoru, İY/MS, 2Y KG için **yalnız analiz**: `python scripts/yuksek_oran_pazarlar.py backtest` / `tahmin --lig E0 --ev A --dep B --oran 1 X 2`. Banko kupona **girmez** | isteğe bağlı |
 | Web araştırma | kupon adayı maçlarda ESPN/Wikipedia/Open Matchday/FPL bilgi kaydı ([docs/WEB_ARASTIRMA.md](docs/WEB_ARASTIRMA.md)); olasılığı değiştirmez | açık (`QF_WEB_RESEARCH=0` kapatır) |
 | GFI, form | GFI öncülleri, son-120-gün formu; ölçümde anlamlı olasılık iyileşmesi yok | **varsayılan kapalı** (`settings.py`) |
