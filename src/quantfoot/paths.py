@@ -103,11 +103,9 @@ class LazyAiArea:
                 return False
         return left == other
 
-    def __hash__(self) -> int:
-        try:
-            return hash(self._path())
-        except QuantfootAIError:
-            return hash((self._root, self._parts))
+    # Equality follows the active profile, so hashing must not outlive that profile.
+    # Use Path(proxy) (or ai_area()) for a stable dictionary/cache key.
+    __hash__ = None
 
     def __getattr__(self, name):
         return getattr(self._path(), name)
@@ -128,8 +126,8 @@ class LazyAiName:
     def __eq__(self, other) -> bool:
         return ai_name() == other
 
-    def __hash__(self) -> int:
-        return hash(ai_name())
+    # Use str(proxy) (or ai_name()) when a stable key is required.
+    __hash__ = None
 
     def __fspath__(self) -> str:
         return ai_name()
