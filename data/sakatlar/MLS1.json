@@ -1,0 +1,779 @@
+{
+ "code": "MLS1",
+ "ok": true,
+ "clubs": {
+  "1061": {
+   "club_id": "1061",
+   "name": "Los Angeles Galaxy",
+   "rank": 11,
+   "played": 34,
+   "gd": "-7",
+   "points": 44,
+   "league_code": "MLS1"
+  },
+  "432": {
+   "club_id": "432",
+   "name": "Chicago Fire FC",
+   "rank": 4,
+   "played": 34,
+   "gd": "10",
+   "points": 55,
+   "league_code": "MLS1"
+  },
+  "51663": {
+   "club_id": "51663",
+   "name": "Atlanta United FC",
+   "rank": 13,
+   "played": 34,
+   "gd": "-17",
+   "points": 33,
+   "league_code": "MLS1"
+  },
+  "51828": {
+   "club_id": "51828",
+   "name": "Los Angeles FC",
+   "rank": 6,
+   "played": 34,
+   "gd": "12",
+   "points": 47,
+   "league_code": "MLS1"
+  },
+  "11141": {
+   "club_id": "11141",
+   "name": "Toronto FC",
+   "rank": 12,
+   "played": 34,
+   "gd": "-15",
+   "points": 39,
+   "league_code": "MLS1"
+  },
+  "2440": {
+   "club_id": "2440",
+   "name": "D.C. United",
+   "rank": 14,
+   "played": 34,
+   "gd": "-22",
+   "points": 33,
+   "league_code": "MLS1"
+  },
+  "6321": {
+   "club_id": "6321",
+   "name": "Vancouver Whitecaps FC",
+   "rank": 1,
+   "played": 34,
+   "gd": "40",
+   "points": 64,
+   "league_code": "MLS1"
+  },
+  "40058": {
+   "club_id": "40058",
+   "name": "New York City FC",
+   "rank": 11,
+   "played": 34,
+   "gd": "4",
+   "points": 42,
+   "league_code": "MLS1"
+  },
+  "72309": {
+   "club_id": "72309",
+   "name": "Austin FC",
+   "rank": 14,
+   "played": 34,
+   "gd": "-23",
+   "points": 34,
+   "league_code": "MLS1"
+  },
+  "78435": {
+   "club_id": "78435",
+   "name": "Charlotte FC",
+   "rank": 5,
+   "played": 34,
+   "gd": "15",
+   "points": 54,
+   "league_code": "MLS1"
+  },
+  "45604": {
+   "club_id": "45604",
+   "name": "Orlando City",
+   "rank": 8,
+   "played": 34,
+   "gd": "-15",
+   "points": 46,
+   "league_code": "MLS1"
+  },
+  "4291": {
+   "club_id": "4291",
+   "name": "Portland Timbers",
+   "rank": 7,
+   "played": 34,
+   "gd": "1",
+   "points": 46,
+   "league_code": "MLS1"
+  },
+  "4284": {
+   "club_id": "4284",
+   "name": "Sporting Kansas City",
+   "rank": 15,
+   "played": 34,
+   "gd": "-42",
+   "points": 26,
+   "league_code": "MLS1"
+  },
+  "6643": {
+   "club_id": "6643",
+   "name": "Real Salt Lake",
+   "rank": 9,
+   "played": 34,
+   "gd": "1",
+   "points": 45,
+   "league_code": "MLS1"
+  },
+  "69261": {
+   "club_id": "69261",
+   "name": "Inter Miami CF",
+   "rank": 2,
+   "played": 34,
+   "gd": "21",
+   "points": 60,
+   "league_code": "MLS1"
+  },
+  "9636": {
+   "club_id": "9636",
+   "name": "Seattle Sounders FC",
+   "rank": 8,
+   "played": 34,
+   "gd": "-2",
+   "points": 46,
+   "league_code": "MLS1"
+  },
+  "1247": {
+   "club_id": "1247",
+   "name": "Colorado Rapids",
+   "rank": 12,
+   "played": 34,
+   "gd": "-3",
+   "points": 43,
+   "league_code": "MLS1"
+  },
+  "9168": {
+   "club_id": "9168",
+   "name": "Houston Dynamo FC",
+   "rank": 5,
+   "played": 34,
+   "gd": "0",
+   "points": 51,
+   "league_code": "MLS1"
+  },
+  "813": {
+   "club_id": "813",
+   "name": "Columbus Crew",
+   "rank": 7,
+   "played": 34,
+   "gd": "7",
+   "points": 47,
+   "league_code": "MLS1"
+  },
+  "4078": {
+   "club_id": "4078",
+   "name": "CF Montréal",
+   "rank": 15,
+   "played": 34,
+   "gd": "-32",
+   "points": 26,
+   "league_code": "MLS1"
+  },
+  "82686": {
+   "club_id": "82686",
+   "name": "St. Louis CITY SC",
+   "rank": 3,
+   "played": 34,
+   "gd": "11",
+   "points": 54,
+   "league_code": "MLS1"
+  },
+  "218": {
+   "club_id": "218",
+   "name": "San Jose Earthquakes",
+   "rank": 4,
+   "played": 34,
+   "gd": "6",
+   "points": 52,
+   "league_code": "MLS1"
+  },
+  "626": {
+   "club_id": "626",
+   "name": "New England Revolution",
+   "rank": 3,
+   "played": 34,
+   "gd": "8",
+   "points": 58,
+   "league_code": "MLS1"
+  },
+  "8816": {
+   "club_id": "8816",
+   "name": "FC Dallas",
+   "rank": 2,
+   "played": 34,
+   "gd": "12",
+   "points": 58,
+   "league_code": "MLS1"
+  },
+  "63966": {
+   "club_id": "63966",
+   "name": "Nashville SC",
+   "rank": 1,
+   "played": 34,
+   "gd": "46",
+   "points": 77,
+   "league_code": "MLS1"
+  },
+  "25467": {
+   "club_id": "25467",
+   "name": "Philadelphia Union",
+   "rank": 6,
+   "played": 34,
+   "gd": "14",
+   "points": 50,
+   "league_code": "MLS1"
+  },
+  "51772": {
+   "club_id": "51772",
+   "name": "FC Cincinnati",
+   "rank": 9,
+   "played": 34,
+   "gd": "-8",
+   "points": 46,
+   "league_code": "MLS1"
+  },
+  "623": {
+   "club_id": "623",
+   "name": "Red Bull New York",
+   "rank": 10,
+   "played": 34,
+   "gd": "-14",
+   "points": 42,
+   "league_code": "MLS1"
+  },
+  "56089": {
+   "club_id": "56089",
+   "name": "Minnesota United FC",
+   "rank": 10,
+   "played": 34,
+   "gd": "-2",
+   "points": 44,
+   "league_code": "MLS1"
+  },
+  "114977": {
+   "club_id": "114977",
+   "name": "San Diego FC",
+   "rank": 13,
+   "played": 34,
+   "gd": "-6",
+   "points": 38,
+   "league_code": "MLS1"
+  },
+  "515": {
+   "club_id": "515",
+   "name": "KulüpsüzKulüpsüz",
+   "league_code": "MLS1"
+  }
+ },
+ "injuries": {
+  "1061": [
+   {
+    "name": "Elijah Wynder",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Riqui Puig",
+    "pos": "Merkez Orta Saha",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   }
+  ],
+  "432": [
+   {
+    "name": "Noah Allen",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "51663": [
+   {
+    "name": "Paulo Díaz",
+    "pos": "Stoper",
+    "reason": "Bel problemleri",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "51828": [
+   {
+    "name": "Jacob Shaffelburg",
+    "pos": "Sol Kanat",
+    "reason": "Kaburga kırığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "11141": [
+   {
+    "name": "Benjamín Kuscevic",
+    "pos": "Stoper",
+    "reason": "Bilek burkulması",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Luka Gavran",
+    "pos": "Kaleci",
+    "reason": "El bileğinde sakatlık",
+    "mv_eur": 800000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Nelson Palacio",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   }
+  ],
+  "2440": [
+   {
+    "name": "Sean Johnson",
+    "pos": "Kaleci",
+    "reason": "Artroskopi",
+    "mv_eur": 300000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Gabriel Segal",
+    "pos": "Santrafor",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 150000.0,
+    "is_gk": false
+   }
+  ],
+  "6321": [
+   {
+    "name": "Belal Halbouni",
+    "pos": "Stoper",
+    "reason": "Lenfoma",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kenji Cabrera",
+    "pos": "Sol Kanat",
+    "reason": "Ayak ameliyatı",
+    "mv_eur": 1600000.0,
+    "is_gk": false
+   }
+  ],
+  "40058": [
+   {
+    "name": "Alonso Martínez",
+    "pos": "Santrafor",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Arnau Farnós",
+    "pos": "Forvet Arkası",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 150000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kai Trewin",
+    "pos": "Ön Libero",
+    "reason": "Bilek ameliyatı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Maxi Moralez",
+    "pos": "On Numara",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Drew Baiera",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   }
+  ],
+  "72309": [
+   {
+    "name": "Jon Bell",
+    "pos": "Stoper",
+    "reason": "Karın kas sakatlığı",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   }
+  ],
+  "78435": [
+   {
+    "name": "Tim Ream",
+    "pos": "Stoper",
+    "reason": "Aşil tendonu problemleri",
+    "mv_eur": 150000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Archie Goodwin",
+    "pos": "Santrafor",
+    "reason": "Plantar fasya kısmi yırtığı",
+    "mv_eur": 750000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nimfasha Berchimas",
+    "pos": "Sol Kanat",
+    "reason": "Ayak ameliyatı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Aron John",
+    "pos": "Merkez Orta Saha",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 75000.0,
+    "is_gk": false
+   }
+  ],
+  "45604": [
+   {
+    "name": "Robin Jansson",
+    "pos": "Stoper",
+    "reason": "Ayak ameliyatı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "4291": [
+   {
+    "name": "Alex Bonetig",
+    "pos": "Stoper",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Juan Mosquera",
+    "pos": "Sağ Bek",
+    "reason": "Bilek ameliyatı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   }
+  ],
+  "4284": [
+   {
+    "name": "Or Blorian",
+    "pos": "Stoper",
+    "reason": "Kalp sorunu",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "6643": [
+   {
+    "name": "Diego Luna",
+    "pos": "Orta Saha Sol",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   }
+  ],
+  "69261": [
+   {
+    "name": "Mateo Silvetti",
+    "pos": "Sol Kanat",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tadeo Allende",
+    "pos": "Sağ Kanat",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Israel Boatwright",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 25000.0,
+    "is_gk": false
+   }
+  ],
+  "9636": [
+   {
+    "name": "Pedro de la Vega",
+    "pos": "Sağ Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nikola Petković",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   }
+  ],
+  "1247": [
+   {
+    "name": "Zack Steffen",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": true
+   }
+  ],
+  "9168": [
+   {
+    "name": "Jimmy Maurer",
+    "pos": "Kaleci",
+    "reason": "Kafa tası sakatlığı",
+    "mv_eur": 100000.0,
+    "is_gk": true
+   }
+  ],
+  "813": [
+   {
+    "name": "Wessam Abou Ali",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   }
+  ],
+  "4078": [
+   {
+    "name": "Bode Hidalgo",
+    "pos": "Sağ Bek",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "82686": [
+   {
+    "name": "Célio Pompeu",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "218": [
+   {
+    "name": "DeJuan Jones",
+    "pos": "Sol Bek",
+    "reason": "Aşil tendonu ameliyatı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "626": [
+   {
+    "name": "Leonardo Campana",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "8816": [
+   {
+    "name": "Geovane Jesus",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {
+  "515": [
+   {
+    "name": "Derrick Jones",
+    "pos": "Merkez Orta Saha",
+    "reason": "Spor mahkeme cezalısı",
+    "until": "",
+    "is_gk": false
+   }
+  ],
+  "25467": [
+   {
+    "name": "Sal Olivas",
+    "pos": "Santrafor",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Kaiden Moore",
+    "pos": "Stoper",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "82686": [
+   {
+    "name": "Tyson Pearce",
+    "pos": "Sağ Bek",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "218": [
+   {
+    "name": "Kaedren Spivey",
+    "pos": "Merkez Orta Saha",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Rohan Rajagopal",
+    "pos": "Ön Libero",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Edwyn Mendoza",
+    "pos": "Ön Libero",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "6643": [
+   {
+    "name": "Antonio Riquelme",
+    "pos": "Merkez Orta Saha",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Van Parker",
+    "pos": "Sağ Kanat",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Chance Cowell",
+    "pos": "Sol Kanat",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Gio Villa",
+    "pos": "Sağ Bek",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Luis Rivera",
+    "pos": "Sol Bek",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "623": [
+   {
+    "name": "Tobias Szewczyk",
+    "pos": "Kaleci",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": true
+   }
+  ],
+  "40058": [
+   {
+    "name": "Peter Molinari",
+    "pos": "Ön Libero",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Jacob Arroyave",
+    "pos": "Merkez Orta Saha",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "63966": [
+   {
+    "name": "Malachi Molina",
+    "pos": "Sağ Bek",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "56089": [
+   {
+    "name": "Darius Randell",
+    "pos": "Sağ Kanat",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "69261": [
+   {
+    "name": "Tyler Hall",
+    "pos": "Stoper",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "1061": [
+   {
+    "name": "Riley Dalgado",
+    "pos": "Sol Bek",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "78435": [
+   {
+    "name": "Brian Romero",
+    "pos": "Sağ Kanat",
+    "reason": "Oynama izni yok",
+    "until": "31 Ara 2026",
+    "is_gk": false
+   }
+  ]
+ },
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:26:05+00:00"
+}

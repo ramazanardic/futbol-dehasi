@@ -1,0 +1,393 @@
+{
+ "code": "A1",
+ "ok": true,
+ "clubs": {
+  "409": {
+   "club_id": "409",
+   "name": "Red Bull Salzburg",
+   "rank": 2,
+   "played": 14,
+   "gd": "23",
+   "points": 31,
+   "league_code": "A1"
+  },
+  "413": {
+   "club_id": "413",
+   "name": "LASK",
+   "rank": 3,
+   "played": 14,
+   "gd": "16",
+   "points": 29,
+   "league_code": "A1"
+  },
+  "4441": {
+   "club_id": "4441",
+   "name": "Wolfsberger AC",
+   "rank": 12,
+   "played": 14,
+   "gd": "-22",
+   "points": 6,
+   "league_code": "A1"
+  },
+  "122": {
+   "club_id": "122",
+   "name": "SK Sturm Graz",
+   "rank": 6,
+   "played": 14,
+   "gd": "3",
+   "points": 19,
+   "league_code": "A1"
+  },
+  "541": {
+   "club_id": "541",
+   "name": "SC Austria Lustenau",
+   "rank": 10,
+   "played": 14,
+   "gd": "-15",
+   "points": 14,
+   "league_code": "A1"
+  },
+  "316": {
+   "club_id": "316",
+   "name": "Grazer AK 1902",
+   "rank": 11,
+   "played": 14,
+   "gd": "-24",
+   "points": 10,
+   "league_code": "A1"
+  },
+  "14": {
+   "club_id": "14",
+   "name": "FK Austria Wien",
+   "rank": 9,
+   "played": 14,
+   "gd": "-8",
+   "points": 14,
+   "league_code": "A1"
+  },
+  "4467": {
+   "club_id": "4467",
+   "name": "TSV Hartberg",
+   "rank": 4,
+   "played": 14,
+   "gd": "3",
+   "points": 21,
+   "league_code": "A1"
+  },
+  "266": {
+   "club_id": "266",
+   "name": "SV Ried",
+   "rank": 5,
+   "played": 14,
+   "gd": "0",
+   "points": 20,
+   "league_code": "A1"
+  },
+  "3551": {
+   "club_id": "3551",
+   "name": "SCR Altach",
+   "rank": 7,
+   "played": 14,
+   "gd": "-7",
+   "points": 16,
+   "league_code": "A1"
+  },
+  "170": {
+   "club_id": "170",
+   "name": "SK Rapid Wien",
+   "rank": 1,
+   "played": 14,
+   "gd": "34",
+   "points": 39,
+   "league_code": "A1"
+  },
+  "2446": {
+   "club_id": "2446",
+   "name": "WSG Tirol",
+   "rank": 8,
+   "played": 14,
+   "gd": "-3",
+   "points": 16,
+   "league_code": "A1"
+  }
+ },
+ "injuries": {
+  "409": [
+   {
+    "name": "Jesper Lindstrøm",
+    "pos": "Sağ Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dominik Schmid",
+    "pos": "Sol Bek",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Haris Tabaković",
+    "pos": "Santrafor",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kévin Boma",
+    "pos": "Stoper",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "John Mellberg",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sota Kitano",
+    "pos": "Orta Saha Sağ",
+    "reason": "Ayak bileğinde kısmi bağ yırtılması",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Justin Omoregie",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "413": [
+   {
+    "name": "Melayro Bogarde",
+    "pos": "Ön Libero",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Andrés Andrade",
+    "pos": "Stoper",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ramiz Harakaté",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "4441": [
+   {
+    "name": "Giacomo Vrioni",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jack Lahne",
+    "pos": "Santrafor",
+    "reason": "Kas lifi yırtılması",
+    "mv_eur": 250000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Otar Mamageishvili",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nicolas Wimmer",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   }
+  ],
+  "122": [
+   {
+    "name": "Paul Koller",
+    "pos": "Stoper",
+    "reason": "Enfeksiyon",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Daniil Khudyakov",
+    "pos": "Kaleci",
+    "reason": "Alt baldır kırığı",
+    "mv_eur": 3500000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Filip Rózga",
+    "pos": "On Numara",
+    "reason": "Kas yaralanması",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Leon Grgić",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "541": [
+   {
+    "name": "Novak Rajic",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Emmanuel Chukwu",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "316": [
+   {
+    "name": "Tobias Koch",
+    "pos": "Ön Libero",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ludwig Vraa",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Beres Owusu",
+    "pos": "Stoper",
+    "reason": "Syndesmosis bağ kısmi yırtığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "14": [
+   {
+    "name": "Philipp Wiesinger",
+    "pos": "Stoper",
+    "reason": "Kas problemleri",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Manprit Sarkaria",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
+  ],
+  "4467": [
+   {
+    "name": "Paul Komposch",
+    "pos": "Stoper",
+    "reason": "Alt baldır kemiğinde yırtık",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Fabian Wilfinger",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lukas Fridrikas",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   }
+  ],
+  "266": [
+   {
+    "name": "Alessandro Goiginger",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ ameliyatı",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dominik Stöger",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 10000.0,
+    "is_gk": true
+   }
+  ],
+  "3551": [
+   {
+    "name": "Marko Raguz",
+    "pos": "Santrafor",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   }
+  ],
+  "170": [
+   {
+    "name": "Martin Ndzie",
+    "pos": "Ön Libero",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   }
+  ],
+  "2446": [
+   {
+    "name": "Quincy Butler",
+    "pos": "Orta Saha Sağ",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {
+  "14": [
+   {
+    "name": "Aleksandar Dragovic",
+    "pos": "Stoper",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "413": [
+   {
+    "name": "Xavier Mbuyamba",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ]
+ },
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:24:13+00:00"
+}

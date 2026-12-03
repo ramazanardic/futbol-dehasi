@@ -1,0 +1,716 @@
+{
+ "code": "NL1",
+ "ok": true,
+ "clubs": {
+  "403": {
+   "club_id": "403",
+   "name": "Willem II",
+   "rank": 18,
+   "played": 14,
+   "gd": "-30",
+   "points": 4,
+   "league_code": "NL1"
+  },
+  "610": {
+   "club_id": "610",
+   "name": "Ajax Amsterdam",
+   "rank": 3,
+   "played": 14,
+   "gd": "20",
+   "points": 29,
+   "league_code": "NL1"
+  },
+  "383": {
+   "club_id": "383",
+   "name": "PSV Eindhoven",
+   "rank": 1,
+   "played": 14,
+   "gd": "32",
+   "points": 32,
+   "league_code": "NL1"
+  },
+  "1435": {
+   "club_id": "1435",
+   "name": "Go Ahead Eagles",
+   "rank": 9,
+   "played": 14,
+   "gd": "-8",
+   "points": 17,
+   "league_code": "NL1"
+  },
+  "385": {
+   "club_id": "385",
+   "name": "Fortuna Sittard",
+   "rank": 7,
+   "played": 14,
+   "gd": "0",
+   "points": 23,
+   "league_code": "NL1"
+  },
+  "317": {
+   "club_id": "317",
+   "name": "FC Twente Enschede",
+   "rank": 2,
+   "played": 14,
+   "gd": "20",
+   "points": 30,
+   "league_code": "NL1"
+  },
+  "467": {
+   "club_id": "467",
+   "name": "NEC Nijmegen",
+   "rank": 14,
+   "played": 14,
+   "gd": "-5",
+   "points": 14,
+   "league_code": "NL1"
+  },
+  "133": {
+   "club_id": "133",
+   "name": "SC Cambuur Leeuwarden",
+   "rank": 8,
+   "played": 14,
+   "gd": "-1",
+   "points": 19,
+   "league_code": "NL1"
+  },
+  "200": {
+   "club_id": "200",
+   "name": "FC Utrecht",
+   "rank": 13,
+   "played": 14,
+   "gd": "-13",
+   "points": 15,
+   "league_code": "NL1"
+  },
+  "1269": {
+   "club_id": "1269",
+   "name": "PEC Zwolle",
+   "rank": 12,
+   "played": 14,
+   "gd": "-9",
+   "points": 16,
+   "league_code": "NL1"
+  },
+  "1434": {
+   "club_id": "1434",
+   "name": "SC Telstar",
+   "rank": 16,
+   "played": 14,
+   "gd": "-10",
+   "points": 10,
+   "league_code": "NL1"
+  },
+  "306": {
+   "club_id": "306",
+   "name": "SC Heerenveen",
+   "rank": 5,
+   "played": 14,
+   "gd": "11",
+   "points": 27,
+   "league_code": "NL1"
+  },
+  "468": {
+   "club_id": "468",
+   "name": "Sparta Rotterdam",
+   "rank": 15,
+   "played": 14,
+   "gd": "-12",
+   "points": 13,
+   "league_code": "NL1"
+  },
+  "1090": {
+   "club_id": "1090",
+   "name": "AZ Alkmaar",
+   "rank": 4,
+   "played": 14,
+   "gd": "12",
+   "points": 27,
+   "league_code": "NL1"
+  },
+  "234": {
+   "club_id": "234",
+   "name": "Feyenoord",
+   "rank": 6,
+   "played": 14,
+   "gd": "18",
+   "points": 26,
+   "league_code": "NL1"
+  },
+  "202": {
+   "club_id": "202",
+   "name": "FC Groningen",
+   "rank": 11,
+   "played": 14,
+   "gd": "-1",
+   "points": 16,
+   "league_code": "NL1"
+  },
+  "1268": {
+   "club_id": "1268",
+   "name": "ADO Den Haag",
+   "rank": 17,
+   "played": 14,
+   "gd": "-13",
+   "points": 9,
+   "league_code": "NL1"
+  },
+  "798": {
+   "club_id": "798",
+   "name": "Excelsior Rotterdam",
+   "rank": 10,
+   "played": 14,
+   "gd": "-11",
+   "points": 17,
+   "league_code": "NL1"
+  }
+ },
+ "injuries": {
+  "403": [
+   {
+    "name": "Jari Schuurman",
+    "pos": "On Numara",
+    "reason": "Hasta",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Justin Hoogma",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thomas Didillon-Hödl",
+    "pos": "Kaleci",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 700000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Amine Lachkar",
+    "pos": "Ön Libero",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   }
+  ],
+  "610": [
+   {
+    "name": "Marc-André ter Stegen",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 3000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Jorthy Mokio",
+    "pos": "Ön Libero",
+    "reason": "Alt baldır kemiğinde yırtık",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Caio Henrique",
+    "pos": "Sol Bek",
+    "reason": "Uyluk problemi",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Viktor Tsygankov",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Simon Adingra",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 22000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kasper Dolberg",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   }
+  ],
+  "383": [
+   {
+    "name": "Ivan Perisic",
+    "pos": "Sağ Kanat",
+    "reason": "Uyluk problemi",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mauro Júnior",
+    "pos": "Sol Bek",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sami Ouaissa",
+    "pos": "Sağ Kanat",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alassane Pléa",
+    "pos": "Santrafor",
+    "reason": "Ameliyat",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Adamo Nagalo",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jerdy Schouten",
+    "pos": "Ön Libero",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 16000000.0,
+    "is_gk": false
+   }
+  ],
+  "1435": [
+   {
+    "name": "Richonell Margaret",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Evert Linthorst",
+    "pos": "Ön Libero",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dean James",
+    "pos": "Sol Bek",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nick Marsman",
+    "pos": "Kaleci",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 125000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Pim Saathof",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 75000.0,
+    "is_gk": false
+   }
+  ],
+  "385": [
+   {
+    "name": "Mattijs Branderhorst",
+    "pos": "Kaleci",
+    "reason": "Bilek burkulması",
+    "mv_eur": 800000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Yassin Oukili",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Daley Sinkgraven",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lequincio Zeefuik",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Edouard Michut",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ole Romeny",
+    "pos": "Santrafor",
+    "reason": "Bilek burkulması",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "317": [
+   {
+    "name": "Thomas van den Belt",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Krzysztof Kurowski",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Filip Thorvaldsen",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lars Unnerstall",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Max Bruns",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "467": [
+   {
+    "name": "Philippe Sandler",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Yassin Moslih",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Perr Schuurs",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 850000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bram Nuytinck",
+    "pos": "Stoper",
+    "reason": "Bilek ameliyatı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   }
+  ],
+  "133": [
+   {
+    "name": "Jorn Berkhout",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Skye Vink",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Damian Westerhof",
+    "pos": "Merkez Orta Saha",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jasper Meijster",
+    "pos": "Kaleci",
+    "reason": "El sakatlığı",
+    "mv_eur": 25000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Jamal Amofa",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
+  ],
+  "200": [
+   {
+    "name": "Ángel Alarcón",
+    "pos": "Sağ Kanat",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kevin Paredes",
+    "pos": "Orta Saha Sol",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alonzo Engwanda",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Noah Ohio",
+    "pos": "Santrafor",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Miliano Jonathans",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 750000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Victor Jensen",
+    "pos": "On Numara",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "1269": [
+   {
+    "name": "Gilles van der Wal",
+    "pos": "On Numara",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Givaro Rahajaän",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Filip Krastev",
+    "pos": "On Numara",
+    "reason": "Aşil tendonu ameliyatı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   }
+  ],
+  "1434": [
+   {
+    "name": "Jelani Seedorf",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 250000.0,
+    "is_gk": false
+   }
+  ],
+  "306": [
+   {
+    "name": "Hristiyan Petrov",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "468": [
+   {
+    "name": "Teo Quintero",
+    "pos": "Stoper",
+    "reason": "Uyluk problemi",
+    "mv_eur": 1300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Michael Brouwer",
+    "pos": "Kaleci",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 250000.0,
+    "is_gk": true
+   }
+  ],
+  "1090": [
+   {
+    "name": "Kees Smit",
+    "pos": "On Numara",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 25000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lewis Schouten",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Weslley Patati",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 4500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jeroen Zoet",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 250000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Jizz Hornkamp",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Stije Resink",
+    "pos": "Ön Libero",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   }
+  ],
+  "234": [
+   {
+    "name": "Tijme Wessels",
+    "pos": "Stoper",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jeremiah St. Juste",
+    "pos": "Stoper",
+    "reason": "Kaval kemiği sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jivayno Zinhagel",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jordan Bos",
+    "pos": "Sol Bek",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 12000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bart Nieuwkoop",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thomas Beelen",
+    "pos": "Stoper",
+    "reason": "Bacak kırığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   }
+  ],
+  "202": [
+   {
+    "name": "Travis Hernes",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Rijk Janse",
+    "pos": "Kaleci",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 50000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Malcolm Jeng",
+    "pos": "Stoper",
+    "reason": "Aşil tendonu yırtığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "1268": [
+   {
+    "name": "Luka Reischl",
+    "pos": "Santrafor",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 650000.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {
+  "385": [
+   {
+    "name": "Nick de Groot",
+    "pos": "Orta Saha Sol",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "6 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "317": [
+   {
+    "name": "Ruud Nijstad",
+    "pos": "Stoper",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ]
+ },
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:23:05+00:00"
+}

@@ -1,0 +1,686 @@
+{
+ "code": "BRA1",
+ "ok": true,
+ "clubs": {
+  "10010": {
+   "club_id": "10010",
+   "name": "EC Bahia",
+   "rank": 5,
+   "played": 38,
+   "gd": "6",
+   "points": 60,
+   "league_code": "BRA1"
+  },
+  "17776": {
+   "club_id": "17776",
+   "name": "Chapecoense",
+   "rank": 20,
+   "played": 38,
+   "gd": "-37",
+   "points": 25,
+   "league_code": "BRA1"
+  },
+  "221": {
+   "club_id": "221",
+   "name": "Santos FC",
+   "rank": 7,
+   "played": 38,
+   "gd": "5",
+   "points": 56,
+   "league_code": "BRA1"
+  },
+  "199": {
+   "club_id": "199",
+   "name": "SC Corinthians",
+   "rank": 12,
+   "played": 38,
+   "gd": "3",
+   "points": 47,
+   "league_code": "BRA1"
+  },
+  "6600": {
+   "club_id": "6600",
+   "name": "SC Internacional",
+   "rank": 18,
+   "played": 38,
+   "gd": "-8",
+   "points": 41,
+   "league_code": "BRA1"
+  },
+  "614": {
+   "club_id": "614",
+   "name": "CR Flamengo",
+   "rank": 1,
+   "played": 38,
+   "gd": "43",
+   "points": 82,
+   "league_code": "BRA1"
+  },
+  "679": {
+   "club_id": "679",
+   "name": "Athletico Paranaense",
+   "rank": 6,
+   "played": 38,
+   "gd": "6",
+   "points": 58,
+   "league_code": "BRA1"
+  },
+  "10997": {
+   "club_id": "10997",
+   "name": "Clube do Remo",
+   "rank": 19,
+   "played": 38,
+   "gd": "-25",
+   "points": 32,
+   "league_code": "BRA1"
+  },
+  "585": {
+   "club_id": "585",
+   "name": "São Paulo FC",
+   "rank": 11,
+   "played": 38,
+   "gd": "1",
+   "points": 49,
+   "league_code": "BRA1"
+  },
+  "3876": {
+   "club_id": "3876",
+   "name": "Mirassol FC",
+   "rank": 16,
+   "played": 38,
+   "gd": "-8",
+   "points": 44,
+   "league_code": "BRA1"
+  },
+  "609": {
+   "club_id": "609",
+   "name": "Cruzeiro EC",
+   "rank": 3,
+   "played": 38,
+   "gd": "11",
+   "points": 72,
+   "league_code": "BRA1"
+  },
+  "2125": {
+   "club_id": "2125",
+   "name": "EC Vitória",
+   "rank": 14,
+   "played": 38,
+   "gd": "-16",
+   "points": 44,
+   "league_code": "BRA1"
+  },
+  "776": {
+   "club_id": "776",
+   "name": "Coritiba FC",
+   "rank": 13,
+   "played": 38,
+   "gd": "-11",
+   "points": 47,
+   "league_code": "BRA1"
+  },
+  "978": {
+   "club_id": "978",
+   "name": "CR Vasco da Gama",
+   "rank": 9,
+   "played": 38,
+   "gd": "0",
+   "points": 53,
+   "league_code": "BRA1"
+  },
+  "330": {
+   "club_id": "330",
+   "name": "Atlético Mineiro",
+   "rank": 10,
+   "played": 38,
+   "gd": "1",
+   "points": 52,
+   "league_code": "BRA1"
+  },
+  "1023": {
+   "club_id": "1023",
+   "name": "SE Palmeiras",
+   "rank": 2,
+   "played": 38,
+   "gd": "35",
+   "points": 75,
+   "league_code": "BRA1"
+  },
+  "210": {
+   "club_id": "210",
+   "name": "Grêmio FBPA",
+   "rank": 15,
+   "played": 38,
+   "gd": "-8",
+   "points": 44,
+   "league_code": "BRA1"
+  },
+  "8793": {
+   "club_id": "8793",
+   "name": "Red Bull Bragantino",
+   "rank": 8,
+   "played": 38,
+   "gd": "5",
+   "points": 53,
+   "league_code": "BRA1"
+  },
+  "537": {
+   "club_id": "537",
+   "name": "Botafogo FR",
+   "rank": 17,
+   "played": 38,
+   "gd": "-16",
+   "points": 43,
+   "league_code": "BRA1"
+  },
+  "2462": {
+   "club_id": "2462",
+   "name": "Fluminense Football Club",
+   "rank": 4,
+   "played": 38,
+   "gd": "13",
+   "points": 63,
+   "league_code": "BRA1"
+  }
+ },
+ "injuries": {
+  "10010": [
+   {
+    "name": "Nicolás Acevedo",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Léo Vieira",
+    "pos": "Kaleci",
+    "reason": "Diz bağlarında kısmi yırtık",
+    "mv_eur": 200000.0,
+    "is_gk": true
+   }
+  ],
+  "17776": [
+   {
+    "name": "Giovanni Augusto",
+    "pos": "On Numara",
+    "reason": "Diz sorunu",
+    "mv_eur": 150000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dylan Borrero",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Maurício Garcez",
+    "pos": "Sol Kanat",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Vinicius Balieiro",
+    "pos": "Ön Libero",
+    "reason": "Dizde bağ iltabı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Carvalheira",
+    "pos": "Ön Libero",
+    "reason": "Diz bağlarında kısmi yırtık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "221": [
+   {
+    "name": "João Alencar",
+    "pos": "Stoper",
+    "reason": "Diz bağlarında kısmi yırtık",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Gabriel Brazão",
+    "pos": "Kaleci",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 12000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Vinicius Lira",
+    "pos": "Sol Bek",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alexis Duarte",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   }
+  ],
+  "199": [
+   {
+    "name": "Fabrizio Angileri",
+    "pos": "Sol Bek",
+    "reason": "Adductor sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Memphis Depay",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jesse Lingard",
+    "pos": "On Numara",
+    "reason": "Tendinit",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Gabriel Paulista",
+    "pos": "Stoper",
+    "reason": "Diz iç bağlarında gerilme",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Zakaria Labyad",
+    "pos": "On Numara",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kayke",
+    "pos": "Sol Kanat",
+    "reason": "Diz bağlarında kısmi yırtık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "6600": [
+   {
+    "name": "Matheus Cunha",
+    "pos": "Kaleci",
+    "reason": "Artroskopi",
+    "mv_eur": 2500000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Alexandro Bernabei",
+    "pos": "Sol Bek",
+    "reason": "Dizde bağ iltabı",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Diego Esser",
+    "pos": "Kaleci",
+    "reason": "El sakatlığı",
+    "mv_eur": 0.0,
+    "is_gk": true
+   },
+   {
+    "name": "Benjamin",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 0.0,
+    "is_gk": false
+   }
+  ],
+  "614": [
+   {
+    "name": "Gonzalo Plata",
+    "pos": "Sağ Kanat",
+    "reason": "Dirsek sakatlığı",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   }
+  ],
+  "679": [
+   {
+    "name": "Arthur Dias",
+    "pos": "Stoper",
+    "reason": "Kas problemleri",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Claudinho",
+    "pos": "Sol Bek",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 0.0,
+    "is_gk": false
+   }
+  ],
+  "10997": [
+   {
+    "name": "Patrick",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk problemi",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Matheus Felipe",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 650000.0,
+    "is_gk": false
+   }
+  ],
+  "585": [
+   {
+    "name": "Rafael Tolói",
+    "pos": "Stoper",
+    "reason": "Adductor sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sabino",
+    "pos": "Stoper",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Domingos Duarte",
+    "pos": "Stoper",
+    "reason": "Diz bağlarında kısmi yırtık",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nicolas",
+    "pos": "Sol Bek",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Aurélio Buta",
+    "pos": "Sağ Bek",
+    "reason": "Diz sorunu",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "3876": [
+   {
+    "name": "André Luis",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Negueba",
+    "pos": "Sağ Kanat",
+    "reason": "Diz bağlarında kısmi yırtık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "609": [
+   {
+    "name": "Lucas Romero",
+    "pos": "Ön Libero",
+    "reason": "Alt baldır problemleri",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "William",
+    "pos": "Sağ Bek",
+    "reason": "Ayak parmak kırığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Keny Arroyo",
+    "pos": "Sağ Kanat",
+    "reason": "Kas problemleri",
+    "mv_eur": 12000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "João Marcelo",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Luis Sinisterra",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 11000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Gabriel Pec",
+    "pos": "Sağ Kanat",
+    "reason": "Kaval kemiğinde kırık",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Fabrizio Peralta",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "2125": [
+   {
+    "name": "Lucas Silva",
+    "pos": "Sağ Kanat",
+    "reason": "Bilek burkulması",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Fabiano",
+    "pos": "Sağ Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nathan Mendes",
+    "pos": "Sağ Bek",
+    "reason": "Dizde bağ iltabı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Edu Ribeiro",
+    "pos": "Stoper",
+    "reason": "Aşil tendonu yırtığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dudu",
+    "pos": "Ön Libero",
+    "reason": "Omurga sakatlığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
+  ],
+  "776": [
+   {
+    "name": "Rodrigo Moledo",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Keno",
+    "pos": "Sol Kanat",
+    "reason": "Diz sorunu",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lucas Ronier",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   }
+  ],
+  "978": [
+   {
+    "name": "Tchê Tchê",
+    "pos": "Merkez Orta Saha",
+    "reason": "Tendinit",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Cauan Barros",
+    "pos": "Ön Libero",
+    "reason": "Kesik yarası",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Carlos Cuesta",
+    "pos": "Stoper",
+    "reason": "Kalça flexörü problemleri",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   }
+  ],
+  "330": [
+   {
+    "name": "Alan Minda",
+    "pos": "Sağ Kanat",
+    "reason": "Kas yaralanması",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Maycon",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Reinier",
+    "pos": "On Numara",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   }
+  ],
+  "1023": [
+   {
+    "name": "Paulinho",
+    "pos": "Forvet Arkası",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jefté",
+    "pos": "Sol Bek",
+    "reason": "Menisküs yırtığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   }
+  ],
+  "210": [
+   {
+    "name": "Juan Nardoni",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Roger",
+    "pos": "Sağ Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "8793": [
+   {
+    "name": "Patrick",
+    "pos": "Ön Libero",
+    "reason": "Bademcik iltihabı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Davi Gomes",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Fabrício",
+    "pos": "Kaleci",
+    "reason": "Ayak bileğinde sakatlık",
+    "mv_eur": 100000.0,
+    "is_gk": true
+   }
+  ],
+  "537": [
+   {
+    "name": "Jordan Barrera",
+    "pos": "On Numara",
+    "reason": "Ayak bileği iç bağlarında yırtık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "2462": [
+   {
+    "name": "John Kennedy",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 12000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alisson",
+    "pos": "Merkez Orta Saha",
+    "reason": "Kalça flexörü problemleri",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Matheus Reis",
+    "pos": "Sol Kanat",
+    "reason": "Dizde bağ iltabı",
+    "mv_eur": 0.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {},
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:25:25+00:00"
+}

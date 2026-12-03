@@ -1,0 +1,346 @@
+{
+ "code": "PO1",
+ "ok": true,
+ "clubs": {
+  "1075": {
+   "club_id": "1075",
+   "name": "SC Braga",
+   "rank": 8,
+   "played": 12,
+   "gd": "2",
+   "points": 18,
+   "league_code": "PO1"
+  },
+  "720": {
+   "club_id": "720",
+   "name": "FC Porto",
+   "rank": 1,
+   "played": 12,
+   "gd": "24",
+   "points": 36,
+   "league_code": "PO1"
+  },
+  "979": {
+   "club_id": "979",
+   "name": "Moreirense FC",
+   "rank": 10,
+   "played": 12,
+   "gd": "-7",
+   "points": 14,
+   "league_code": "PO1"
+  },
+  "2423": {
+   "club_id": "2423",
+   "name": "CD Santa Clara",
+   "rank": 4,
+   "played": 12,
+   "gd": "10",
+   "points": 24,
+   "league_code": "PO1"
+  },
+  "2425": {
+   "club_id": "2425",
+   "name": "Rio Ave FC",
+   "rank": 17,
+   "played": 12,
+   "gd": "-15",
+   "points": 8,
+   "league_code": "PO1"
+  },
+  "3268": {
+   "club_id": "3268",
+   "name": "Casa Pia AC",
+   "rank": 15,
+   "played": 12,
+   "gd": "-14",
+   "points": 9,
+   "league_code": "PO1"
+  },
+  "982": {
+   "club_id": "982",
+   "name": "CD Nacional",
+   "rank": 12,
+   "played": 12,
+   "gd": "-7",
+   "points": 13,
+   "league_code": "PO1"
+  },
+  "2431": {
+   "club_id": "2431",
+   "name": "CF Estrela Amadora",
+   "rank": 13,
+   "played": 12,
+   "gd": "-5",
+   "points": 11,
+   "league_code": "PO1"
+  },
+  "336": {
+   "club_id": "336",
+   "name": "Sporting CP",
+   "rank": 3,
+   "played": 12,
+   "gd": "11",
+   "points": 24,
+   "league_code": "PO1"
+  },
+  "8024": {
+   "club_id": "8024",
+   "name": "FC Arouca",
+   "rank": 6,
+   "played": 12,
+   "gd": "5",
+   "points": 21,
+   "league_code": "PO1"
+  },
+  "2521": {
+   "club_id": "2521",
+   "name": "FC Alverca",
+   "rank": 9,
+   "played": 12,
+   "gd": "0",
+   "points": 15,
+   "league_code": "PO1"
+  },
+  "2424": {
+   "club_id": "2424",
+   "name": "Gil Vicente FC",
+   "rank": 5,
+   "played": 12,
+   "gd": "5",
+   "points": 21,
+   "league_code": "PO1"
+  },
+  "1465": {
+   "club_id": "1465",
+   "name": "GD Estoril Praia",
+   "rank": 18,
+   "played": 11,
+   "gd": "-17",
+   "points": 2,
+   "league_code": "PO1"
+  },
+  "294": {
+   "club_id": "294",
+   "name": "SL Benfica",
+   "rank": 2,
+   "played": 12,
+   "gd": "24",
+   "points": 31,
+   "league_code": "PO1"
+  },
+  "7788": {
+   "club_id": "7788",
+   "name": "Académico Viseu FC",
+   "rank": 7,
+   "played": 12,
+   "gd": "1",
+   "points": 20,
+   "league_code": "PO1"
+  },
+  "3329": {
+   "club_id": "3329",
+   "name": "FC Famalicão",
+   "rank": 11,
+   "played": 12,
+   "gd": "-3",
+   "points": 13,
+   "league_code": "PO1"
+  },
+  "2420": {
+   "club_id": "2420",
+   "name": "Vitória SC",
+   "rank": 14,
+   "played": 12,
+   "gd": "-1",
+   "points": 10,
+   "league_code": "PO1"
+  },
+  "1301": {
+   "club_id": "1301",
+   "name": "CS Marítimo",
+   "rank": 16,
+   "played": 11,
+   "gd": "-13",
+   "points": 8,
+   "league_code": "PO1"
+  }
+ },
+ "injuries": {
+  "1075": [
+   {
+    "name": "Demir Ege Tıknaz",
+    "pos": "Ön Libero",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bright Arrey-Mbi",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sikou Niakaté",
+    "pos": "Stoper",
+    "reason": "Aşil tendonu yırtığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   }
+  ],
+  "720": [
+   {
+    "name": "Gabriel Mec",
+    "pos": "Sağ Kanat",
+    "reason": "Kas yaralanması",
+    "mv_eur": 16000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Vasco Sousa",
+    "pos": "Merkez Orta Saha",
+    "reason": "Alt baldır kemiğinde yırtık",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "979": [
+   {
+    "name": "Kiko",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "2423": [
+   {
+    "name": "Gonçalo Paciência",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   }
+  ],
+  "2425": [
+   {
+    "name": "Nelson Abbey",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "3268": [
+   {
+    "name": "André Gomes",
+    "pos": "Kaleci",
+    "reason": "Kas yaralanması",
+    "mv_eur": 2500000.0,
+    "is_gk": true
+   }
+  ],
+  "982": [
+   {
+    "name": "Léo Santos",
+    "pos": "Stoper",
+    "reason": "Diz yan bağ yırtığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ulisses",
+    "pos": "Stoper",
+    "reason": "Bilek çatlağı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   }
+  ],
+  "2431": [
+   {
+    "name": "Jeremy Arévalo",
+    "pos": "Santrafor",
+    "reason": "Sırt problemleri",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   }
+  ],
+  "336": [
+   {
+    "name": "Nuno Santos",
+    "pos": "Sol Bek",
+    "reason": "Antrenman eksiği",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "8024": [
+   {
+    "name": "Miguel Puche",
+    "pos": "Sol Kanat",
+    "reason": "Diz bağlarında kısmi yırtık",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   }
+  ],
+  "2521": [
+   {
+    "name": "Sabit Abdulai",
+    "pos": "Ön Libero",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "2424": [
+   {
+    "name": "Mohamed Bamba",
+    "pos": "Ön Libero",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "1465": [
+   {
+    "name": "Israel Salazar",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   }
+  ]
+ },
+ "suspensions": {
+  "336": [
+   {
+    "name": "Zeno Debast",
+    "pos": "Stoper",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "",
+    "is_gk": false
+   }
+  ],
+  "2420": [
+   {
+    "name": "Alioune Ndoye",
+    "pos": "Santrafor",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "",
+    "is_gk": false
+   }
+  ],
+  "982": [
+   {
+    "name": "Matheus Dias",
+    "pos": "Ön Libero",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "",
+    "is_gk": false
+   }
+  ]
+ },
+ "credits": 2.0,
+ "fetched_utc": "2026-12-03T20:23:30+00:00"
+}
