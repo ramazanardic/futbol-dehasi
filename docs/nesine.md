@@ -211,7 +211,9 @@ yakın keskin fiyatla karşılaştırır ve `tahminler/<yapay zekâ>/takip/clv_r
 günün `nesine_history.jsonl`'u, `references.json`'un git geçmişindeki her anlık görüntüsü ve football-data Betfair
 borsası kapanışı (BFEC). İki ölçü: **keskin CLV** = p_kapanış / p_seçim − 1 (aynı kaynak, Nesine marjından bağımsız)
 ve **Nesine CLV** = Nesine oranı × p_kapanış − 1. Yalnız doğrudan fiyatlanan pazarlar; son keskin fiyat maçtan 6
-saatten eskiyse (`--max-kapanis-saat`) kapanış sayılmaz. Ağ kullanmaz; `gunluk_tahmin.py` her çalıştırmanın sonunda
+saatten eskiyse (`--max-kapanis-saat`) kapanış sayılmaz. Maçtan önceki seçim zamanı kayıtlı değilse CLV sayılmaz;
+keskin CLV için seçim anına kadar gözlenmiş fiyat gerekir, ilk gözlem seçim fiyatı sayılmaz.
+Ağ kullanmaz; `gunluk_tahmin.py` her çalıştırmanın sonunda
 çağırır, hatası kupon sonucunu değiştirmez.
 
 

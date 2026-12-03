@@ -18,7 +18,8 @@ Kapanış (maç başlangıcından önceki en geç keskin fiyat):
   * <alan>/<gün>/nesine_history.jsonl — nesine_global'in her çalıştırmadaki doğrudan keskin gözlemi
   * data/global_odds/latest/references.json — çalışma kopyası ve git geçmişindeki her anlık görüntü
   * data/global_odds/latest/season_2627/*.csv — football-data Betfair borsası kapanışı (BFEC)
-Seçim anı fiyatı aynı kaynaktan ve aynı yöntemle alınır; bulunamazsa defterdeki kanıtlı açılış kullanılır.
+Keskin CLV için maç önü seçim zamanı ve o anda gözlenmiş aynı kaynak fiyatı gerekir.
+Defterdeki açılış yalnız kendi zaman damgasıyla doğrulanır; ilk gözlem seçim fiyatı yerine geçmez.
 Yalnız doğrudan fiyatlanan pazarlar (MS, ÇŞ, referansın ana Alt/Üst çizgisi, borsanın doğrudan pazarları) ölçülür;
 modelden türetilmiş fiyat kapanış sayılmaz.
 
@@ -185,7 +186,7 @@ def ledger_picks(area: Path) -> list[dict[str, Any]]:
         if date not in leagues:
             leagues[date] = _league_index(area / date)
         code = int(rec["code"])
-        decision = _utc(rec.get("decision_utc") or rec.get("snapshot_at") or rec.get("recorded_at"))
+        decision = _utc(rec.get("decision_utc") or rec.get("snapshot_at"))
         out.append(_pick(
             date=date, code=code, match=rec.get("match") or "", league=leagues[date].get(code, ""),
             selection=str(rec.get("selection") or ""), kupon=rec.get("source_file") == "kuponlar.csv",
@@ -264,7 +265,7 @@ def degerlendirme_picks(root: Path, ai: str) -> tuple[list[dict[str, Any]], dict
 
 
 def merge_picks(*groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Bir gün/maç/seçim bir kez sayılır; ilk grup (defter) önceliklidir, eksik alanlar sonrakilerden dolar."""
+    """Bir gün/maç/seçim bir kez sayılır; ilk kayıt fiyat ve zaman kanıtını birlikte taşır."""
     merged: dict[tuple, dict[str, Any]] = {}
     for group in groups:
         for p in group:
@@ -274,7 +275,7 @@ def merge_picks(*groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 continue
             cur = merged[key]
             cur["kupon"] = cur["kupon"] or p["kupon"]
-            for k in ("league", "kickoff", "decision_at", "won", "p_open_ledger", "open_source_ledger", "open_at_ledger"):
+            for k in ("league", "kickoff", "won"):
                 if cur.get(k) in (None, "") and p.get(k) not in (None, ""):
                     cur[k] = p[k]
     return list(merged.values())
@@ -473,6 +474,8 @@ def evaluate_pick(pick: dict[str, Any], hist: dict, refs: RefIndex, *, max_close
         res = results.get((pick["date"], pick["code"]))
         outcome = settle_result(pick["selection"], res) if res else None
         row["won"] = outcome.binary if outcome is not None else None
+    decision = pick["decision_at"]
+    timed_decision = decision is not None and kickoff is not None and decision < kickoff
     close = None
     started = kickoff is not None and (now is None or kickoff <= now)
     if started:
@@ -493,31 +496,40 @@ def evaluate_pick(pick: dict[str, Any], hist: dict, refs: RefIndex, *, max_close
     else:
         row.update(close_p=close["p"], close_source=close["source"], close_at=close["at"], close_gap_h=round(gap, 2),
                    close_via=close["via"])
-        if row["odds_taken"]:
-            row["clv_nesine"] = round(row["odds_taken"] * close["p"] - 1, 5)
-        # Seçim anı: aynı kaynak + aynı yol, seçimden önceki en geç gözlem (seçim anı bilinmiyorsa ilk gözlem)
-        same = [q for q in quotes if q["source"] == close["source"] and q["via"] == close["via"] and q["at"] < close["at"]]
-        decision = pick["decision_at"]
-        if decision is not None:
-            before = [q for q in same if q["at"] <= decision]
-            opening = max(before, key=lambda q: q["at"], default=None)
-            kind = "seçim anı"
+        if not timed_decision:
+            row["reason"] = "maç önü seçim zamanı doğrulanmadı"
+        elif close["at"] < decision:
+            row["reason"] = "seçimden sonra kapanış fiyatı yok"
         else:
-            opening = min(same, key=lambda q: q["at"], default=None)
-            kind = "ilk gözlem (seçim anı bilinmiyor)"
-        if opening is None and pick["p_open_ledger"] is not None and pick["open_source_ledger"] == close["source"]:
-            opening = {"p": pick["p_open_ledger"], "source": pick["open_source_ledger"], "at": pick["open_at_ledger"]}
-            kind = "defter açılışı"
-        if opening is not None and abs(close["p"] - opening["p"]) > MAX_PAIR_MOVE:
-            row["reason"] = "açılış–kapanış farkı > 25 puan (veri hatası şüphesi; keskin CLV sayılmadı)"
-        elif opening is not None:
-            row.update(open_p=opening["p"], open_source=opening["source"], open_at=opening["at"], open_kind=kind,
-                       clv_sharp=round(close["p"] / opening["p"] - 1, 5))
-    nesine = [q for q in hist.get((pick["code"], pick["selection"]), ()) if q["nesine_odds"]]
-    if nesine and row["odds_taken"] and started:
-        last = max(nesine, key=lambda q: q["seen"])
-        row["nesine_close_odds"] = last["nesine_odds"]
-        row["nesine_move"] = round(row["odds_taken"] / last["nesine_odds"] - 1, 5)
+            if row["odds_taken"]:
+                row["clv_nesine"] = round(row["odds_taken"] * close["p"] - 1, 5)
+            before = [q for q in quotes
+                      if q["source"] == close["source"] and q["via"] == close["via"]
+                      and q["at"] < close["at"] and q["at"] <= q["seen"] <= decision
+                      and abs((q["kickoff"] - kickoff).total_seconds()) <= 900]
+            opening = max(before, key=lambda q: (q["at"], q["seen"]), default=None)
+            kind = "seçim anı"
+            open_at = pick["open_at_ledger"]
+            if (opening is None and pick["p_open_ledger"] is not None
+                    and pick["open_source_ledger"] == close["source"]
+                    and open_at is not None and open_at <= decision and open_at < close["at"]):
+                opening = {"p": pick["p_open_ledger"], "source": pick["open_source_ledger"], "at": open_at}
+                kind = "defter açılışı"
+            if opening is None:
+                row["reason"] = "seçim anında gözlenmiş keskin fiyat yok"
+            elif abs(close["p"] - opening["p"]) > MAX_PAIR_MOVE:
+                row["reason"] = "açılış–kapanış farkı > 25 puan (veri hatası şüphesi; keskin CLV sayılmadı)"
+            else:
+                row.update(open_p=opening["p"], open_source=opening["source"], open_at=opening["at"], open_kind=kind,
+                           clv_sharp=round(close["p"] / opening["p"] - 1, 5))
+    if started and timed_decision and row["odds_taken"]:
+        nesine = [q for q in hist.get((pick["code"], pick["selection"]), ())
+                  if q["nesine_odds"] and q["nesine_odds"] > 1 and decision <= q["seen"] < kickoff
+                  and abs((q["kickoff"] - kickoff).total_seconds()) <= 900]
+        last = max(nesine, key=lambda q: q["seen"], default=None)
+        if last:
+            row["nesine_close_odds"] = last["nesine_odds"]
+            row["nesine_move"] = round(row["odds_taken"] / last["nesine_odds"] - 1, 5)
     return row
 
 
@@ -660,10 +672,10 @@ def render_markdown(report: dict[str, Any]) -> str:
              "",
              "**Keskin CLV** = p_kapanış / p_seçim − 1 (aynı keskin kaynak; > 0: piyasa sonradan bizim yönümüze geldi). "
              "**Nesine CLV** = Nesine oranı × p_kapanış − 1 (> 0: alınan oran adil kapanıştan değerli). "
-             "Yalnız doğrudan fiyatlanan pazarlar ölçülür.", "",
+             "Yalnız maç önü seçim zamanı kayıtlı ve doğrudan fiyatlanan pazarlar ölçülür.", "",
              "## Kısa hüküm", "", *_verdict(report), "",
              "## Genel", "",
-             f"- Seçim: {o['n']} · kapanışlı: {o['n_kapanis']} · keskin açılış–kapanış çifti: {o['n_keskin']} · "
+             f"- Seçim: {o['n']} · Nesine CLV ölçülen: {o['n_kapanis']} · keskin açılış–kapanış çifti: {o['n_keskin']} · "
              f"sonuçlu: {o['n_sonuc']} (tutma {_pct(o['tutma'], False)}, ort. p {_pct(o['p_ort'], False)}, "
              f"düz ROI {_pct(o['roi'])})"]
     for label, s in (("Keskin", report["significance"]["keskin"]), ("Nesine", report["significance"]["nesine"])):
@@ -677,7 +689,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.append(f"- Nesine açılış→kapanış: alınan oran Nesine'nin maç önü son oranından ortalama "
                      f"{_pct(nm['ort_hareket'])} ({nm['n']} seçim; > 0: Nesine oranı sonradan düştü)")
     if report["missing_reasons"]:
-        lines.append("- Kapanış bulunamayanlar: " + ", ".join(f"{k}: {v}" for k, v in report["missing_reasons"].items()))
+        lines.append("- Ölçümü sınırlayan nedenler: " + ", ".join(f"{k}: {v}" for k, v in report["missing_reasons"].items()))
     lines.append("")
     lines += _table("Rol: kupon bacağı ve tüm seçimler", report["by_role"], min_n=0)
     lines += _table("Pazar ailesi", report["by_family"])
