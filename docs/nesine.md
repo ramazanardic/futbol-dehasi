@@ -299,3 +299,14 @@ olduğunu gösterir. İlk gözlem yayın saati değildir; piyasa haberi daha ön
 fiyatlamış olabilir. Yerel dosyalar haricen zaman damgalanmaz. Bu, canlı
 modelin tamamını değil tek bir sabit Poisson karşılaştırmasını sınar ve
 ağırlıkları otomatik değiştirmez.
+
+Kupon seçiminin örneklemi daraltmaması için, aynı pilotu önceden kaydedilmiş
+analizdeki başlamamış (75 dakika içindeki) maçlarda doğrudan çalıştırabilirsiniz:
+
+```sh
+python scripts/kadro_etki.py --analiz nesine_global.json --durum gozlem.json --golge-dosya yeni-tahmin.json
+```
+
+Her tur yeni çıktı kullanın, ilk gözlem saatini korumak için aynı durum dosyasını
+kullanın. Bu komut yalnız ESPN'deki kadro kanıtını sorgular; kupon, bildirim veya
+yeni oran isteği üretmez. Üretilen paketi aynı çevrimdışı sonuç komutu okur.
