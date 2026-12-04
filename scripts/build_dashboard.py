@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from gunluk_analiz import best_pick  # noqa: E402
 from nesine_global import PREDICTIONS_FILE, TSI, classify_price_tier  # noqa: E402
+from quantfoot.data.fixture_time import result_matches_fixture
 from quantfoot.data.nesine import FINISHED, betting_day, fetch_results
 
 DAILY = ROOT / "reports" / "daily"  # public staging only; never assume an AI workspace is publishable
@@ -57,7 +58,7 @@ def _compact_team_research(r: dict[str, Any] | None, side: str) -> dict[str, Any
 
 
 def _official_final(record: object) -> bool:
-    if not isinstance(record, dict) or record.get("completed") is not True:
+    if not isinstance(record, dict) or record.get("completed") is not True or record.get("result_conflict"):
         return False
     status = record.get("status")
     if not isinstance(status, str) or status not in FINISHED:
@@ -108,8 +109,12 @@ def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
         official = fetch_results([date.isoformat(), (date + dt.timedelta(days=1)).isoformat()], timeout=5, strict=True)
     except (OSError, RuntimeError, ValueError) as exc:
         raise OfficialResultsUnavailable(day_dir.name) from exc
-    if not isinstance(official, dict) or not all(_official_final(official.get(code)) for code in codes):
+    if not isinstance(official, dict):
         return None
+    for match in real:
+        result = official.get(_code(match.get("code")))
+        if not _official_final(result) or not result_matches_fixture(match, result, require_evidence=True):
+            return None
 
     store_path = day_dir / PREDICTIONS_FILE
     store = {}
