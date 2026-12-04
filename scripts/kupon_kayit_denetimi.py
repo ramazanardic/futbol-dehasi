@@ -52,6 +52,10 @@ def audit_saved_coupon(rows, metadata, *, six_leg=False):
             or set(csv_codes) != set(by_code) or not all(k.isascii() and k.isdecimal() for k in by_code)):
         issues.append("maç kimliği JSON ve CSV arasında benzersiz değil veya eşleşmedi")
         return result
+    floor = metadata.get("hard_min_probability")
+    if floor is not None and (type(floor) not in (int, float) or not math.isfinite(floor) or not 0 <= floor <= 1):
+        issues.append("talep edilen olasılık tabanı geçersiz")
+        return result
     for code, row in zip(csv_codes, rows):
         leg = by_code[code]
         name = str(row.get("secim_adi") or row.get("secim") or "").strip()
@@ -64,6 +68,8 @@ def audit_saved_coupon(rows, metadata, *, six_leg=False):
         if (type(leg.get("p")) not in (int, float) or final_p is None or not 0 <= final_p <= 1
                 or not _rounded_match(row.get("olasilik"), final_p, 4)):
             issues.append(f"{code}: yazılan olasılık JSON ile eşleşmedi")
+        if floor is not None and final_p is not None and final_p + 1e-12 < floor:
+            issues.append(f"{code}: talep edilen olasılık tabanı karşılanmadı")
         expected_clocks = {k: leg.get(k) for k in ("kickoff_iso", "odds_observed_at", "odds_source")}
         expected_clocks["decision_utc"] = metadata.get("decision_utc")
         if any((row.get(k) or None) != (v or None) for k, v in expected_clocks.items()):

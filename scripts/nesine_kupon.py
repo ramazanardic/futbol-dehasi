@@ -24,7 +24,7 @@ Bu araç kayıp beklentisini en aza indirir, kazanç garanti etmez.
 from __future__ import annotations
 
 import argparse
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 import datetime as dt
 import json
 import math
@@ -232,8 +232,8 @@ def leg_reason(leg: dict) -> str:
 
 def research_notes_section(notes: dict, matches: list[dict]) -> list[str]:
     """Rapor başı: nota göre elenen bacaklar ve not kapsamı (notu olmayan maçlar için davranış değişmez)."""
-    day_codes = {str(m["code"]) for m in matches}
-    mine = {c: n for c, n in (notes or {}).items() if c in day_codes}
+    by_code = {str(m["code"]): m for m in matches}
+    mine = {c: n for c, n in (notes or {}).items() if c in by_code and AN.matches_fixture(n, by_code[c])}
     if not mine:
         return [
             f"> Bu gün için araştırma notu yok (tahminler/{os.environ.get('QUANTFOOT_AI') or '<ai>'}/arastirma/): bacaklar yalnız modelle seçildi; not yoksa kural değişmez.",
@@ -409,6 +409,9 @@ def candidates(
             continue  # important absence announced after the global price was fetched
         age_limit = MAX_PRICE_AGE_H if max_price_age_h is None else max_price_age_h
         legs = []
+        note = (notes or {}).get(str(m["code"]))
+        if not AN.matches_fixture(note, m):
+            note = None
         context = match_context(m)
         researched = bool(res.get("teams") or res.get("user_absences") or res.get("tm_absences"))
         eff_min_prob = max(min_prob, MID_GLOBAL_MIN_PROB) if (not is_sharp and is_mid_global) else min_prob
@@ -502,7 +505,7 @@ def candidates(
                 leg_obj["diagnosis_ok"] = bool(diag.ok)
                 if mode in ("risk", "tekli") and not diag.ok:
                     continue
-            verdict = AN.leg_verdict((notes or {}).get(str(m["code"])), s.get("name", ""))
+            verdict = AN.leg_verdict(note, s.get("name", ""))
             if verdict["durum"] == "veto":
                 continue  # araştırma notu veto: bacak kupona giremez (P/eşik gevşemez, yalnız elenir)
             leg_obj["arastirma"] = verdict
@@ -854,7 +857,7 @@ def apply_coupon_rules_to_pools(
     return out
 
 
-def build_Pool_fallback_pools(
+def iter_coupon_pool_tiers(
     matches: list[dict],
     now: dt.datetime,
     pol: "KM.ModePolicy",
@@ -874,30 +877,28 @@ def build_Pool_fallback_pools(
     keep_all: bool | None = None,
     max_price_age_h: float | None = None,
     hard_min_odds: float = MIN_LEG_ODDS,
-) -> list[list[dict]]:
-    """Build candidate match pools; in banko mode progressively widen safe tiers if strict pool has <5 matches."""
+    requested_min_p: float | None = None,
+    allow_ev_fallback: bool = True,
+) -> Iterator[list[list[dict]]]:
+    """Try the preferred pool first, then existing odds/EV fallback, never loosen hard inputs."""
     min_odds = max(min_odds, hard_min_odds)
-    # (d_only, sharp_only_flag, no_cups, ev_floor, p_floor, rule_min_p, tier_min_odds)
-    tiers = [
-        (direct_only, not allow_mid_researched, exclude_cups, banko_min_ev, min_prob, 0.70, min_odds),
-    ]
+    p_floor = max(min_prob, requested_min_p or 0.0)
+    rule_min_p = max(0.70, requested_min_p or 0.0)
+    sharp_only_flag = pol.sharp_only or not allow_mid_researched
+    tiers = [(min_odds, banko_min_ev)]
     if pol.name == "banko":
-        tiers.extend([
-            # Kademe 1a: (varsayılan yalnız doğrudan fiyat; --model-bacak ile model-türevi) keskin, P_cal >= 0.70, oran >= 1.20, EV >= -0.165
-            (direct_only, not allow_mid_researched, exclude_cups, min(banko_min_ev or -0.115, -0.165), min_prob, 0.70, hard_min_odds),
-            # Kademe 1b: keskin + araştırmalı sıfır-uyarılı global büro, P_cal >= 0.70, oran >= 1.20, EV >= -0.165
-            (direct_only, False, exclude_cups, min(banko_min_ev or -0.115, -0.165), min(min_prob, 0.62), 0.70, hard_min_odds),
-        ])
-    best_pools: list[list[dict]] = []
-    for idx, (d_only, sharp_only_flag, no_cups, ev_floor, p_floor, rule_min_p, t_min_odds) in enumerate(tiers):
+        softer_ev = min(banko_min_ev, -0.165) if banko_min_ev is not None and allow_ev_fallback else banko_min_ev
+        if (hard_min_odds, softer_ev) != tiers[0]:
+            tiers.append((hard_min_odds, softer_ev))
+    for t_min_odds, ev_floor in tiers:
         raw = candidates(
             matches,
             now,
             t_min_odds,
             p_floor,
             allow_espn,
-            d_only,
-            exclude_cups=no_cups,
+            direct_only,
+            exclude_cups=exclude_cups,
             main_markets_only=main_markets_only,
             allow_mid_researched=not sharp_only_flag,
             family=family,
@@ -908,19 +909,17 @@ def build_Pool_fallback_pools(
             notes=notes,
             max_price_age_h=max_price_age_h,
         )
-        pol_use = pol if idx == 0 else KM.ModePolicy(
-            pol.name, p_floor, t_min_odds, pol.max_leg_odds, pol.min_legs, pol.max_legs, sharp_only_flag, pol.guard,
-        )
-        filtered = filter_pools_for_mode(raw, pol_use)
+        filtered = filter_pools_for_mode(raw, pol)
         if pol.name == "banko":
             # Kural onarımı (28 Kas): her kademede kurallı süzgeç (düzeltilmiş P ≥ 0.70, veri ve oran doğrulanmış);
             # 0.68 / 0.65 kademeleri ve kuralsız "son kademe" kaldırıldı.
             filtered = apply_coupon_rules_to_pools(filtered, pol.name, min_ev=ev_floor, min_p=rule_min_p)
-        if len(filtered) > len(best_pools):
-            best_pools = filtered
-        if len(best_pools) >= min(5, pol.max_legs):
-            break
-    return best_pools
+        yield filtered
+
+
+def build_Pool_fallback_pools(*args, **kwargs) -> list[list[dict]]:
+    """The complete eligible pool for callers not solving a specific coupon."""
+    return list(iter_coupon_pool_tiers(*args, **kwargs))[-1]
 
 
 def attach_insured_system(coupon: dict, budget_tl: float = 100.0) -> dict | None:
@@ -1290,6 +1289,10 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         ap.error("Hedef oran sonlu ve 1’den büyük olmalıdır.")
     if args.min_oran is not None and (not math.isfinite(args.min_oran) or args.min_oran < MIN_LEG_ODDS):
         ap.error("Bacak başına oran en az 1,20 olmalıdır.")
+    if args.min_olasilik is not None and (not math.isfinite(args.min_olasilik) or not 0 <= args.min_olasilik <= 1):
+        ap.error("Bacak olasılığı 0 ile 1 arasında olmalıdır.")
+    if args.min_olasilik is not None:
+        print(f"Talep edilen kalibre bacak olasılığı tabanı: %{100 * args.min_olasilik:g} (gevşetilmez).")
     hard_min_odds = args.min_oran if args.min_oran is not None else MIN_LEG_ODDS
     max_age = MAX_PRICE_AGE_H if args.max_fiyat_yasi is None else float(args.max_fiyat_yasi)
     if not (0 < max_age <= MAX_PRICE_AGE_OVERRIDE_CAP_H):
@@ -1347,7 +1350,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     kickoff = {int(m["code"]): dt.datetime.fromisoformat(m["kickoff_iso"]) for m in matches}
     by_code = {int(m["code"]): m for m in matches}
     # Araştırma notları (tahminler/<ai>/arastirma/<gün>/): yalnız veto (elenir) ve uyarı (işaret); P'ye dokunmaz.
-    notes = AN.load_day(args.tarih, root=AI_AREA / "arastirma")
+    notes = AN.load_day(args.tarih, root=AI_AREA / "arastirma", matches=matches)
     run_inputs = RK.setup_input(matches, notes, exposure, vars(args))
     now = dt.datetime.now(TSI)
     if pol.name == "banko":
@@ -1380,7 +1383,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     build_target = args.hedef * (1 + max(args.tampon, 0.0))
     for attempt in range(MAX_BUILD_ATTEMPTS):
         now = dt.datetime.now(TSI)
-        pools = build_Pool_fallback_pools(
+        tier_iterator = iter_coupon_pool_tiers(
             matches,
             now,
             pol,
@@ -1399,7 +1402,18 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             keep_all=True if (args.bacak or args.en_fazla_bacak or args.aile == "karma") else None,
             max_price_age_h=max_age,
             hard_min_odds=hard_min_odds,
+            requested_min_p=args.min_olasilik,
+            allow_ev_fallback=args.min_ev is None,
         )
+        pools = next(tier_iterator)
+        cached_tiers = [pools]
+
+        def tiers():
+            yield from cached_tiers
+            for tier in tier_iterator:
+                cached_tiers.append(tier)
+                yield tier
+
         n_mid_pools = sum(1 for p in pools if p[0].get("tier") == "orta")
         if attempt == 0:
             print(f"{sum(1 for m in matches if m.get('status') == 'fiyatlandı')} maç global fiyatlı; {len(pools)} maç kupona uygun "
@@ -1408,7 +1422,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         if attempt == 0:
             print(reference_age_line(matches, now, max_age))
         if stale and attempt == 0:
-            print(f"⚠ {stale} maçın global fiyatı {max_age:g} saatten eski: kupona alınmadı (KUPON_REHBERI §1: fiyatı tazele).")
+            print(f"⚠ {stale} maçın genel referansı {max_age:g} saatten eski; uygunluk her seçimin kendi referansıyla denetlenir.")
 
         max_legs = min(KM.S.BANKO_HARD_MAX_LEGS if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS else pol.max_legs, args.max_mac or max_legs_for(args.hedef))
         prior = prior_coupon_codes(args.tarih, args.hedef, args.aile, mode=pol.name) if args.max_ortak >= 0 else set()
@@ -1425,7 +1439,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                        else f"bir maç setin en çok {args.mac_limit} kuponunda, farklı tercihle yer alabilir")
             print(f"Setin diğer kuponlarında {len(earlier)} tercih ({len({x['code'] for x in earlier})} maç) var: aynı tercih "
                   f"tekrar edilmez; {mac_msg}.")
-        coupons, used = [], set()
+        coupons = []
         for _ in range(args.adet):
             chosen = earlier + [leg for c in coupons for leg in c["legs"]]
             # User rule (20 Nov): never the same selection twice; the same match may come back with another compatible
@@ -1434,7 +1448,6 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             n_used: dict = {}
             for leg in chosen:
                 n_used[leg["code"]] = n_used.get(leg["code"], 0) + 1
-            free = drop_conflicts([p for p in pools if n_used.get(p[0]["code"], 0) < args.mac_limit], chosen)
 
             cap = None  # 4 Ara (Ramazan): toplam oran tavanı yok
 
@@ -1450,8 +1463,6 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                         exact=args.bacak is not None, banko=pol.name == "banko", best_fn=solve,
                     )
                     last_plans.append(plan)
-                    if plan.get("warning"):
-                        print(plan["warning"])
                     if plan["unreachable"]:
                         return None
                     return plan["coupon"]
@@ -1459,24 +1470,28 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                                              max_total_odds=cap) if args.yontem == "guvenli"
                         else solve(pl, build_target, max_legs=max_legs, min_legs=args.min_mac))
 
-            try:
-                c = build(free)
-            except RuntimeError as exc:
-                print(exc)
-                return None
-            shared = [leg for leg in (c or {}).get("legs", []) if leg["code"] in prior]
-            if c is not None and args.max_ortak >= 0 and len(shared) > args.max_ortak:
-                # keep the most reliable shared legs' matches, drop the other earlier-coupon matches and rebuild
-                keep = {leg["code"] for leg in sorted(shared, key=lambda x: -x["p_low"])[:args.max_ortak]}
+            c = None
+            for tier_index, tier in enumerate(tiers()):
+                free = drop_conflicts([p for p in tier if n_used.get(p[0]["code"], 0) < args.mac_limit], chosen)
+                if len(free) < args.min_mac:
+                    continue
                 try:
-                    c = build([p for p in free if p[0]["code"] not in prior or p[0]["code"] in keep])
+                    c = build(free)
+                    shared = [leg for leg in (c or {}).get("legs", []) if leg["code"] in prior]
+                    if c is not None and args.max_ortak >= 0 and len(shared) > args.max_ortak:
+                        keep = {leg["code"] for leg in sorted(shared, key=lambda x: -x["p_low"])[:args.max_ortak]}
+                        c = build([p for p in free if p[0]["code"] not in prior or p[0]["code"] in keep])
                 except RuntimeError as exc:
                     print(exc)
                     return None
+                if c is not None:
+                    pools = tier
+                    if tier_index:
+                        print("İlk havuzda hedefe uygun kupon yok; mevcut kurallara uyan genişletilmiş havuz kullanıldı.")
+                    break
             if c is None:
                 break
             coupons.append(c)
-            used |= {leg["code"] for leg in c["legs"]}
 
         if review is not None and (not coupons or not review([leg for c in coupons for leg in c["legs"]], matches)):
             return None
@@ -1485,6 +1500,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         change_notes = recheck_odds(coupons, live, flicker) if coupons else []
         eff_min_odds = hard_min_odds if pol.name == "banko" else args.min_oran
         invalid = [c for c in coupons if any(kickoff[int(x["code"])] <= now
+                   or (args.min_olasilik is not None and x["p"] + 1e-12 < args.min_olasilik)
                    or live.get(int(x["code"]), {}).get(x["key"], 0) < eff_min_odds
                    or (age := price_age_hours(by_code[int(x["code"])], now, x)) is None or not 0 <= age <= max_age
                    for x in c["legs"])
@@ -1637,6 +1653,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     payload = {"target": args.hedef, "family": args.aile, "mode": args.mod, "hard_min_odds": hard_min_odds,
                "created": now.isoformat(timespec="seconds"), "decision_utc": decision.isoformat(),
                "run_record": run_record, "coupons": coupons}
+    if args.min_olasilik is not None:
+        payload["hard_min_probability"] = args.min_olasilik
     if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS:
         payload["six_leg_reason"] = args.alti_bacak_gerekce.strip()
     stage_token = os.environ.get(STAGE_ENV)

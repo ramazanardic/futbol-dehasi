@@ -139,7 +139,7 @@ def test_kasa_respects_active_ai_research_veto(source, monkeypatch):
     notes = area / "arastirma" / day.name
     notes.mkdir(parents=True)
     for i in range(1, 4):
-        (notes / f"{i}.json").write_text(json.dumps({"mac": {"kod": i},
+        (notes / f"{i}.json").write_text(json.dumps({"mac": {"kod": i, "ev": rows[i-1]["home"], "dep": rows[i-1]["away"], "saat": rows[i-1]["kickoff_iso"]},
             "bacak_kararlari": [{"secim": "*", "karar": "veto", "gerekce": "Doğrulanamadı"}]}))
     (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
     plan, _, _ = kk.run(day.name)
@@ -327,3 +327,46 @@ def test_kasa_bad_context_does_not_abort_remaining_fixtures(source, monkeypatch)
     plan, _, _ = kk.run(day.name, legs_per_ticket=2)
     assert plan.tickets
     assert {leg.match_id for t in plan.tickets for leg in t.legs} == {"2", "3"}
+
+
+@pytest.mark.parametrize("threshold,should_publish", [(.90, False), (.80, True)])
+def test_explicit_probability_floor_is_hard_through_publication(source, monkeypatch, threshold, should_publish):
+    import ai_tahmin
+    import kupon_kayit_denetimi
+
+    nk, rows, area = source
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (_book(nk, rows), {}))
+    date = dt.datetime.now(nk.TSI).date().isoformat()
+    path = nk.main(["--tarih", date, "--hedef", "1.60", "--adet", "1",
+                    "--min-olasilik", str(threshold)], review=lambda *_: True)
+    assert bool(path) is should_publish
+    if not should_publish:
+        assert not list(area.rglob("kupon_*.json"))
+        return
+    metadata = json.loads(path.read_text())
+    assert metadata["hard_min_probability"] == threshold
+    exported = ai_tahmin.coupon_rows(date, area)
+    assert all(float(row["olasilik"]) >= threshold for row in exported)
+    assert not kupon_kayit_denetimi.audit_saved_coupon(exported, metadata)["issues"]
+    invalid = {**metadata, "hard_min_probability": .90}
+    assert any("talep edilen olasılık tabanı" in issue
+               for issue in kupon_kayit_denetimi.audit_saved_coupon(exported, invalid)["issues"])
+
+
+def test_search_uses_fallback_when_prior_coupons_consume_first_tier(source, monkeypatch):
+    nk, rows, _ = source
+    base = copy.deepcopy(rows[0])
+    rows[:] = []
+    for i in range(1, 9):
+        selection = {**base["selections"][0], "key": f"k{i}", "odds": 1.30 if i < 6 else 1.23}
+        rows.append({**base, "code": i, "home": f"Ev{i}", "away": f"Dep{i}", "selections": [selection]})
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (_book(nk, rows), {}))
+    monkeypatch.setattr(nk, "prior_coupon_legs", lambda *a, **k: [{"code": i, "key": f"k{i}"} for i in range(1, 6)])
+    date = dt.datetime.now(nk.TSI).date().isoformat()
+    path = nk.main(["--tarih", date, "--hedef", "1.50", "--adet", "1"], review=lambda *_: True)
+    assert path is not None
+    coupon, = json.loads(path.read_text())["coupons"]
+    assert coupon["nesine_odds"] == 1.51 and coupon["guard"]["ok"]
+    assert all(leg["code"] in (6, 7, 8) and leg["odds"] == 1.23 for leg in coupon["legs"])
+    assert nk.main(["--tarih", date, "--hedef", "1.50", "--adet", "1", "--min-oran", "1.25"],
+                   review=lambda *_: True) is None
