@@ -10,7 +10,7 @@ import nesine_takip as tracker
 import test_forecast_evidence as fc
 from quantfoot.evaluation import clv_ledger as clv, settlement as s
 from quantfoot.evaluation.coupon_history import coupon_is_published
-from quantfoot.data.nesine import TSI
+from quantfoot.data.nesine import TSI, parse_results
 
 DAY = "2026-12-04"
 KO = DAY + "T17:00:00Z"
@@ -52,13 +52,15 @@ def test_clv_verified_score_correction_without_half_removes_old_grade(tmp_path):
     assert clv.settle_ledger(ledger, {42: final})["settled"] == 1
     assert clv.settle_ledger(ledger, {42: {**final, "ht": None}})["invalidated"] == 0
     assert clv.settle_ledger(ledger, {42: {**final, "away": "Wrong", "ht": None, "ft90": [0, 1]}})["invalidated"] == 0
-    changed = {**final, "ft90": [0, 1], "ht": None}
+    changed = parse_results({"d": [{"C": 42, "HT": "A", "AT": "B", "MD": fc.KICK, "ST": "MS",
+                                    "ES": [{"T": 3, "H": 0, "A": 1}]}]})[42]
+    assert changed["completed"] is False and changed["regulation_verified"] is True
     assert clv.settle_ledger(ledger, {42: changed})["invalidated"] == 1
     row, = clv.load_ledger(ledger).values()
     assert row["settlement"] is row["won"] is row["flat_pnl"] is None
     assert row["settlement_revisions"][0]["result_score"] == {"ft90": [2, 0], "ht": [0, 0]}
     assert clv.summarize_clv_ledger(ledger)["n_settled"] == 0
-    assert clv.settle_ledger(ledger, {42: {**changed, "ht": [0, 1]}})["settled"] == 1
+    assert clv.settle_ledger(ledger, {42: {**changed, "completed": True, "ht": [0, 1]}})["settled"] == 1
     row, = clv.load_ledger(ledger).values()
     assert row["settlement"] == "loss" and "settlement_pending" not in row
 
