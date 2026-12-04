@@ -478,11 +478,13 @@ def parse_results(payload: dict) -> dict[int, dict]:
         rec = {"completed": False, "status": status, **_result_fixture(m)}
         ht, ft90 = finished_score_pairs(m)
         if not rec.get("result_conflict") and ft90 is not None:
-            if ht is None:
+            half_absent = not any(isinstance(entry, dict) and _score_integer(entry.get("T")) == 2
+                                  for entry in m.get("ES", ()))
+            if ht is None and half_absent:
                 # Preserve the 90-minute score for markets not needing halftime, without
                 # changing the older full-score consumers' meaning of "completed".
                 rec.update(regulation_verified=True, ht=None, ft90=list(ft90))
-            elif all(h <= f for h, f in zip(ht, ft90)):
+            elif ht is not None and all(h <= f for h, f in zip(ht, ft90)):
                 rec.update(completed=True, ht=list(ht), ft90=list(ft90))
         out[code] = _merge_score_result(out.get(code), rec)
     return out

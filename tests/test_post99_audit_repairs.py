@@ -43,6 +43,8 @@ def test_final_csv_lock_blocks_active_publication(tmp_path, monkeypatch):
     draft = builder.main(["--tarih", date, "--hedef", "1.60", "--adet", "1", "--no-pull"], review=lambda *_: True)
     assert draft.parent == files.staging_area(day, pub.TOKEN)
     (day / "mac_tahminleri.csv").write_text("wrong_header\n1\n", encoding="utf-8")
+    # Isolate the ordering bug: the existing publication suite tests live-quote vetoes.
+    monkeypatch.setattr(daily, "audit_coupons", lambda *a, **k: {"ok": True, "coupons": []})
     with pytest.raises(ValueError, match="Yayın öncesi son doğrulama"):
         daily.run_audit(date, ai, live=True, stage_token=pub.TOKEN)
     assert watcher.active_coupons(date) == {old.stem}
