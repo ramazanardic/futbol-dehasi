@@ -342,3 +342,8 @@ gözlem saatleri ve başlangıç verisinin parmak izi. Bunlar başka bir AI'ya d
 sırasında farklı sürümü/veri anını fark etmek içindir. Parmak izi tek başına
 aynı sonucu garanti etmez; sonraki canlı fiyat okumaları ve profilin açık kupon
 durumu değişebilir. Bir sürüm etiketi doğrulanamadığında aynı sürüm sayılmaz.
+
+Kupon dosyaları aynı AI ve aynı dakika içinde bile birbirinin üzerine yazılmaz.
+Yeni çalıştırmalar ayrı dosya alır; okuma ve takip gösteriminde son kayıt
+**hedef + bahis ailesi + mod** bazında seçilir. Önceki dosyalar korunur.
+Modu kaydedilmemiş eski dosyalar okunabilir fakat modu tahmin edilmez.

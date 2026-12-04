@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -10,26 +11,35 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from filelock import FileLock
 from quantfoot.data.nesine import BETTING_DAY_START, TSI
+from quantfoot.paths import atomic_write_text
+
+
+_RUN_SUFFIX = re.compile(r"__v([0-9]{4,})$")
+_COUPON_MODES = frozenset(("banko", "risk", "yuksek_oran"))
 
 
 def coupon_group(path: Path) -> tuple[str, str]:
-    parts = path.stem.split("_")
-    return parts[1], "_".join(parts[2:-1]) if len(parts) >= 4 else "karma"
+    """Target and family from either a legacy name or a new exclusive publication."""
+    head = path.stem.rsplit("_", 1)[0]
+    head = _RUN_SUFFIX.sub("", head)
+    parts = head.split("_", 2)
+    return parts[1], parts[2] if len(parts) == 3 else "karma"
 
 
-def latest_coupons(day: Path) -> dict[tuple[str, str], Path]:
+def latest_coupons(day: Path) -> dict[tuple[str, str, str], Path]:
     latest = {}
     for path in day.glob("kupon_*x_*.json"):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(data, dict):
                 continue
-            stamp = data.get("created")
+            stamp = data.get("decision_utc") or data.get("created")
+            head, _, hhmm = path.stem.rpartition("_")
             if stamp:
                 created = dt.datetime.fromisoformat(stamp)
             else:  # Legacy filenames record only Istanbul time within the betting day.
-                hhmm = path.stem.rsplit("_", 1)[1]
                 if len(hhmm) != 4:
                     continue
                 clock = dt.time(int(hhmm[:2]), int(hhmm[2:]))
@@ -37,14 +47,41 @@ def latest_coupons(day: Path) -> dict[tuple[str, str], Path]:
                 created = dt.datetime.combine(date, clock)
             if created.tzinfo is None:
                 created = created.replace(tzinfo=TSI)
-            group = coupon_group(path)
-            candidate = (created.timestamp(), path)
+            mode = data.get("mode")
+            mode = mode if isinstance(mode, str) and mode in _COUPON_MODES else "legacy"
+            group = (*coupon_group(path), mode)
+            seq = _RUN_SUFFIX.search(head)
+            candidate = (created.timestamp(), int(seq[1]) if seq else 0, path)
         except (OSError, ValueError, TypeError, IndexError):
             continue
         if group not in latest or candidate > latest[group]:
             latest[group] = candidate
-    return {group: path for group, (_, path) in latest.items()}
+    return {group: value[-1] for group, value in latest.items()}
 
+
+def publish_coupon_files(day: Path, target: float, family: str, now: dt.datetime,
+                         payload: dict, markdown: str, *, new_set_file: str | None = None) -> Path:
+    """Publish to a new stem, even if builds complete in the same minute."""
+    if not math.isfinite(target) or target <= 1 or not re.fullmatch(r"[a-z0-9_]+", family):
+        raise ValueError("Geçersiz kupon hedefi veya ailesi")
+    day.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False)
+    root = f"kupon_{target:g}x" + ("" if family == "karma" else f"_{family}")
+    hhmm = now.strftime("%H%M")
+    with FileLock(str(day / ".kupon_yazim.lock"), timeout=30):
+        version = 1
+        while True:
+            # Concatenate extensions: a decimal target is part of the filename, not an extension.
+            stem = f"{root}__v{version:04d}_{hhmm}"
+            report, packet = day / (stem + ".md"), day / (stem + ".json")
+            if not (report.exists() or packet.exists() or report.is_symlink() or packet.is_symlink()):
+                break
+            version += 1
+        atomic_write_text(report, markdown)
+        atomic_write_text(packet, content)
+        if new_set_file:
+            atomic_write_text(day / new_set_file, now.isoformat(timespec="seconds") + "\n")
+    return packet
 
 def coupon_metadata(day: Path, stem: str) -> dict:
     """Read only a safely named, own-day coupon metadata record."""
