@@ -8,7 +8,7 @@ Kaynaklar (hepsi ücretsiz, anahtarsız; ham dosyalar repoya konmaz, data/cache 
     ~14–20 gün geriye döner, bu yüzden her çalıştırmada git-ignored arşive eklenir.
 
 Havuz maç satırı tutar ama repoya yalnız takım bazında agregat (``data/form/takim_son120_form.csv``) yazılır.
-Takım adları ``oddsmath._norm_team`` ile eşlenir (mevcut alias mantığı).
+Takım formu, ayırt edici takım ve kadro kategorisi sözcüklerini koruyarak eşlenir.
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from quantfoot.data.arsiv import espn_completed_phase
+from quantfoot.data.match_dossier import _norm, team_match_score
 from quantfoot.data.nesine import finished_score_pairs
-from quantfoot.data.oddsmath import _norm_team, _team_sim
 from quantfoot.paths import REPO_ROOT
 
 CACHE = REPO_ROOT / "data" / "cache" / "recent_form"
@@ -31,12 +31,18 @@ WINDOW_DAYS = 120
 LAST_N = 10
 FORM_K = 5.0          # takım ortalamasının havuz ortalamasına büzülmesi (sözde maç)
 MIN_FORM_N = 3        # bundan az maçlı takım için form yok
-_NOISE = re.compile(r"\b(women|w|u\d\d|ii|b)\b", re.IGNORECASE)
+_FORM_SQUAD = re.compile(r"\b(?:women|reserve|youth|u[0-9]{2}|sub ?[0-9]+)\b")
+# These incomplete names are not interchangeable, even if only one rival is indexed.
+_RIVAL_KEYS = {"dundee", "dundee united", "paris", "paris saint germain"}
+
+
+def _form_key(name: str) -> str:
+    return re.sub(r"\bw$", "women", _norm(name))
 
 
 def _row(day: str, home: str, away: str, hg: int, ag: int, src: str, **extra) -> dict:
     return {"day": day, "home": home, "away": away, "hg": int(hg), "ag": int(ag), "src": src,
-            "nh": _norm_team(home), "na": _norm_team(away), **extra}
+            "nh": _form_key(home), "na": _form_key(away), **extra}
 
 
 def parse_espn_day(payload: dict) -> list[dict]:
@@ -102,17 +108,27 @@ def parse_nesine_day(payload: dict, day: str) -> list[dict]:
 
 
 def dedupe(rows: Iterable[dict]) -> list[dict]:
-    """Aynı maç (gün ±1, normalize takımlar, aynı skor) tek satıra iner; Nesine > Open Matchday > ESPN öncelikli (lig adı)."""
+    """Same-day identical results dedupe; adjacent days need separate identity evidence."""
     rank = {"nesine": 0, "openmatchday": 1, "espn": 2}
     seen: dict[tuple, dict] = {}
-    for r in sorted(rows, key=lambda r: rank.get(r["src"], 9)):
-        d = dt.date.fromisoformat(r["day"])
-        keys = [((d + dt.timedelta(days=k)).isoformat(), r["nh"], r["na"], r["hg"], r["ag"]) for k in (-1, 0, 1)]
-        if any(k in seen for k in keys):
+    conflicts: set[tuple] = set()
+    for r in rows:
+        try:
+            day = dt.date.fromisoformat(r["day"]).isoformat()
+            key = day, _form_key(r["home"]), _form_key(r["away"])
+            score = r["hg"], r["ag"]
+        except (KeyError, ValueError, TypeError):
             continue
-        seen[keys[1]] = r
-    return sorted(seen.values(), key=lambda r: r["day"])
-
+        if not key[1] or not key[2] or key[1] == key[2]:
+            continue
+        if key in seen:
+            old = seen[key]
+            if (old["hg"], old["ag"]) != score:
+                conflicts.add(key)
+            if rank.get(old["src"], 9) <= rank.get(r["src"], 9):
+                continue
+        seen[key] = r
+    return [seen[k] for k in sorted(seen) if k not in conflicts]
 
 def load_pool(dirs: dict[str, Path]) -> list[dict]:
     """``dirs``: {'espn': dir of YYYY-MM-DD.json, 'openmatchday': dir of <folder>.csv, 'nesine': dir of YYYY-MM-DD.json}."""
@@ -160,52 +176,55 @@ def attach_xg_proxy(pool: list[dict], predict) -> int:
 def build_index(pool: list[dict]) -> dict[str, list[dict]]:
     """normalize takım adı -> o takımın maçları (tarih sırasıyla), gf/ga ve ev/dep ile."""
     idx: dict[str, list[dict]] = {}
-    for r in pool:
-        idx.setdefault(r["nh"], []).append({"day": r["day"], "gf": r["hg"], "ga": r["ag"], "venue": "ev", "src": r["src"],
+    for r in sorted(pool, key=lambda x: x["day"]):
+        idx.setdefault(_form_key(r["home"]), []).append({"day": r["day"], "gf": r["hg"], "ga": r["ag"], "venue": "ev", "src": r["src"],
                                             "team": r["home"], "league": r.get("league", ""), "opp": r["away"],
                                             "xf": r.get("xh"), "xa": r.get("xa")})
-        idx.setdefault(r["na"], []).append({"day": r["day"], "gf": r["ag"], "ga": r["hg"], "venue": "dep", "src": r["src"],
+        idx.setdefault(_form_key(r["away"]), []).append({"day": r["day"], "gf": r["ag"], "ga": r["hg"], "venue": "dep", "src": r["src"],
                                             "team": r["away"], "league": r.get("league", ""), "opp": r["home"],
                                             "xf": r.get("xa"), "xa": r.get("xh")})
     return idx
 
 
-_TOK_CACHE: dict[tuple[int, int, tuple[str, ...]], dict[str, set[str]]] = {}
+_TOK_CACHE: tuple[dict, tuple, dict] | None = None
 
 
 def _token_index(idx: dict[str, list[dict]]) -> dict[str, set[str]]:
-    sig = (id(idx), len(idx), tuple(sorted(idx)[:6]))
-    if sig not in _TOK_CACHE:
-        t: dict[str, set[str]] = {}
-        for k in idx:
+    global _TOK_CACHE
+    keys = tuple(idx)
+    if _TOK_CACHE is None or _TOK_CACHE[0] is not idx or _TOK_CACHE[1] != keys:
+        tokens: dict[str, set[str]] = {}
+        for k in keys:
             for w in k.split():
                 if len(w) >= 4:
-                    t.setdefault(w, set()).add(k)
-        _TOK_CACHE.clear()
-        _TOK_CACHE[sig] = t
-    return _TOK_CACHE[sig]
+                    tokens.setdefault(w, set()).add(k)
+        _TOK_CACHE = (idx, keys, tokens)
+    return _TOK_CACHE[2]
 
 
 def resolve_team(name: str, idx: dict[str, list[dict]], cache: dict | None = None) -> str | None:
-    """Takım adını indeksteki anahtara eşler: tam eşleşme, sonra ortak sözcüğü olan adaylar arasında benzerlik >= 0.80
-    (II / U21 / kadın ayrımı korunur: biri işaretliyse öteki de işaretli olmalı)."""
-    key = _norm_team(name)
+    """Match an exact or unambiguous team identity without crossing squad categories."""
+    key = _form_key(name)
     if key in idx:
         return key
+    if not key or key in _RIVAL_KEYS:
+        return None
     cache = {} if cache is None else cache
     if key in cache:
         return cache[key]
-    flag = bool(_NOISE.search(name))
     toks = _token_index(idx)
-    cands = set().union(*(toks.get(w, set()) for w in key.split() if len(w) >= 4)) if key else set()
-    best, score = None, 0.0
-    for k in cands:
-        s = _team_sim(name, idx[k][0]["team"])
-        if s > score and bool(_NOISE.search(idx[k][0]["team"])) == flag:
-            best, score = k, s
-    cache[key] = best if score >= 0.80 else None
-    return cache[key]
-
+    cands = set().union(*(toks.get(w, set()) for w in key.split() if len(w) >= 4))
+    category = set(_FORM_SQUAD.findall(key))
+    results = sorted(
+        ((team_match_score(key, candidate), candidate) for candidate in cands
+         if set(_FORM_SQUAD.findall(candidate)) == category),
+        reverse=True,
+    )
+    best = None
+    if results and results[0][0] >= .80 and (len(results) == 1 or results[0][0] - results[1][0] >= .04):
+        best = results[0][1]
+    cache[key] = best
+    return best
 
 def team_form(key: str, idx: dict[str, list[dict]], asof: str, last: int = LAST_N, window: int = WINDOW_DAYS) -> dict | None:
     """Maç gününden ÖNCEKİ son ``last`` maç (pencere içinde): ortalama atılan/yenilen, ev/dep ayrı. < MIN_FORM_N maç -> None."""
