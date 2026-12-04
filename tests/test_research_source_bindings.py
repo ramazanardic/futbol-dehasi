@@ -1,8 +1,11 @@
 import datetime as dt
 import json
+from pathlib import Path
+import sys
 
 from quantfoot.data import absences, fotmob
-from scripts import nesine_global as ng
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import nesine_global as ng
 
 NOW = dt.datetime(2026, 12, 4, 10, tzinfo=dt.timezone.utc)
 MATCH = dict(code=31, home="Arsenal", away="Chelsea", league="İngiltere Premier Lig",
