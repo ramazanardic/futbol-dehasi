@@ -115,3 +115,35 @@ def test_offline_cli_empty_input_reports_no_measurement(tmp_path):
                          cwd=tmp_path, check=True, capture_output=True, text=True)
     report = json.loads(run.stdout)
     assert report["scored"] == 0 and report["mean_logloss_delta"] is None
+
+
+def test_neutral_collection_records_without_coupons_and_reports_exclusions():
+    from kadro_etki import collect
+    match, research = fields()
+    match.update(home="A", away="B")
+    summary = {"header": {"id": "9", "competitions": [{"date": KO.isoformat(), "competitors": [
+        {"homeAway": "home", "team": {"id": "a"}}, {"homeAway": "away", "team": {"id": "b"}}]}]}}
+    calls = []
+    def fetch(event):
+        calls.append(event)
+        return summary
+    payload = {"generated_at": BEFORE.isoformat(), "matches": [
+        match, {**match, "code": 8, "research": {}},
+        {**match, "code": 10, "kickoff_iso": (NOW - timedelta(minutes=1)).isoformat()},
+        {**match, "code": 11}, {**match, "code": 11},
+    ]}
+    state = {}
+    got = collect(payload, state, fetch=fetch,
+                  starters=lambda _, t: [{"id": t+str(i)} for i in range(11)],
+                  research=lambda _, **kw: research, clock=lambda: NOW)
+    assert calls == ["9"]
+    assert got["counts"] == {"within_window": 4, "espn_missing": 1, "fixture_unverified": 2,
+                             "candidates": 1, "deferred_due_to_limit": 0, "recorded": 1}
+    assert len(got["pairs"]) == len(state) == 1
+    newer = NOW + timedelta(minutes=3)
+    newer_payload = {"generated_at": (NOW + timedelta(minutes=1)).isoformat(), "matches": [match]}
+    retry = collect(newer_payload, state, fetch=fetch,
+                    starters=lambda _, t: [{"id": t+str(i)} for i in range(11)],
+                    research=lambda _, **kw: research, clock=lambda: newer)
+    assert retry["counts"]["pair_unverified"] == 1
+    assert not retry["pairs"]
