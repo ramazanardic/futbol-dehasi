@@ -30,7 +30,8 @@ def test_double_read_keeps_lowest_odds_and_reports_flicker(monkeypatch):
 
     def parse(payload):
         sels = [SimpleNamespace(key="13|3.5 Alt|0", odds=payload["odds"]), SimpleNamespace(key="1|MS 1|0", odds=1.30)]
-        return [SimpleNamespace(code=7, selections=sels)]
+        return [SimpleNamespace(code=7, selections=sels, home="A", away="B",
+                                kickoff=dt.datetime(2026, 11, 20, 22, tzinfo=TSI))]
 
     monkeypatch.setattr(kupon, "parse_bulletin", parse)
     odds, flicker = kupon.read_bulletin_odds(reads=2, gap_s=0)
@@ -231,10 +232,10 @@ def test_check_uses_live_odds_over_analysis_odds(tmp_path, monkeypatch):
     key = "13|3.5 Alt|0"
     live[1] = {key: 1.55}
     kickoff = dt.datetime(2026, 11, 20, 19, tzinfo=dt.timezone.utc)
-    live.quotes[(1, key)] = kupon.BulletinQuote(1.55, now, kickoff)
+    live.quotes[(1, key)] = kupon.BulletinQuote(1.55, now, kickoff, ("a", "b"))
     rows, _ = kontrol.check("2026-11-20", now, live=live)
     assert rows[0]["odds_now"] == 1.55 and not rows[0]["warn"]
-    live.quotes[(1, key)] = kupon.BulletinQuote(1.55, now, kickoff + dt.timedelta(days=1))
+    live.quotes[(1, key)] = kupon.BulletinQuote(1.55, now, kickoff + dt.timedelta(days=1), ("a", "b"))
     rows, _ = kontrol.check("2026-11-20", now, live=live)
     assert rows[0]["odds_now"] is None
     rows, _ = kontrol.check("2026-11-20", now, live={1: {}})  # suspended on Nesine now
@@ -590,3 +591,26 @@ def test_watcher_rejects_mismatched_source_comparison(tmp_path, monkeypatch):
     rows, _ = kontrol.check(day.name, now)
     assert rows[0]["p_now"] == .50 and rows[0]["p_then_raw"] is None
     assert not any("puan düştü" in w for w in rows[0]["warn"])
+
+
+def test_verified_live_price_independent_of_stale_probability_analysis(tmp_path, monkeypatch):
+    monkeypatch.setattr(kontrol, "DAILY", tmp_path)
+    monkeypatch.setattr(kontrol, "AREA", tmp_path)
+    day = "2026-11-20"
+    _day(tmp_path, day + "T22:00:00+03:00", p_now=0.62, odds_now=1.40)
+    now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
+    path = tmp_path / day / "nesine_global.json"
+    data = json.loads(path.read_text())
+    data["generated_at"] = (now - dt.timedelta(hours=4)).isoformat()
+    path.write_text(json.dumps(data))
+    live = kupon.BulletinOdds()
+    key = "13|3.5 Alt|0"
+    live[1] = {key: 1.19}
+    kickoff = dt.datetime(2026, 11, 20, 22, tzinfo=TSI)
+    live.quotes[1, key] = kupon.BulletinQuote(1.19, now, kickoff, ("a", "b"))
+    row, = kontrol.check(day, now, live=live)[0]
+    assert row["odds_now"] == 1.19 and row["p_now"] is None
+    assert any("1,20 altında" in w for w in row["warn"])
+    live.quotes[1, key] = kupon.BulletinQuote(1.19, now, kickoff, ("c", "d"))
+    row, = kontrol.check(day, now, live=live)[0]
+    assert row["odds_now"] is None and not any("1,20 altında" in w for w in row["warn"])

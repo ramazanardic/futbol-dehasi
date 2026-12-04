@@ -37,7 +37,7 @@ def _book(matches):
         code = m["code"]
         s, = m["selections"]
         book[code] = {s["key"]: s["odds"]}
-        book.quotes[code, s["key"]] = builder.BulletinQuote(s["odds"], observed, dt.datetime.fromisoformat(m["kickoff_iso"]))
+        book.quotes[code, s["key"]] = builder.BulletinQuote(s["odds"], observed, dt.datetime.fromisoformat(m["kickoff_iso"]), builder.fixture_teams(m["home"], m["away"]))
     return book
 
 

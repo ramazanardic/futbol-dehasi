@@ -126,7 +126,7 @@ def run(
             if age is None or not 0 <= age <= max_price_age_h or not _reference_sources(m, s):
                 continue
             try:
-                quote = NK.confirmed_quote(live, int(m["code"]), s.get("key"), ko, now)
+                quote = NK.confirmed_quote(live, int(m["code"]), s.get("key"), ko, now, expected_match=f"{m['home']} - {m['away']}")
                 if quote is None:
                     continue
                 o = quote.price
@@ -207,7 +207,7 @@ def run(
             failed |= bool(guard.register_coupon(str(ticket.ticket_no), ticket.legs))
             for leg in ticket.legs:
                 m, s, ko = candidates_by_key[leg]
-                quote = NK.confirmed_quote(confirmation, int(leg.match_id), s.get("key"), ko, verified_at)
+                quote = NK.confirmed_quote(confirmation, int(leg.match_id), s.get("key"), ko, verified_at, expected_match=leg.match)
                 age = NK.price_age_hours(m, verified_at, s)
                 if quote is None or quote.price != leg.odds or age is None or not 0 <= age <= max_price_age_h:
                     failed = True

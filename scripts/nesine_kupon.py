@@ -45,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_sharp_source, selection_key  # noqa: E402
 from kupon_dosyalari import STAGE_ENV, build_coupon_files, coupon_group as coupon_group, publish_coupon_files, staging_area  # noqa: E402
 import kupon_calisma_kaydi as RK  # noqa: E402
+from quantfoot.data.fixture_time import fixture_teams, teams_from_match  # noqa: E402
 from quantfoot.paths import ai_name  # noqa: E402
 
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
@@ -1011,6 +1012,7 @@ class BulletinQuote(NamedTuple):
     price: float
     observed_at: dt.datetime
     kickoff: dt.datetime | None
+    teams: tuple[str, str] | None = None
 
 
 class BulletinOdds(dict[int, dict[str, float]]):
@@ -1043,22 +1045,24 @@ def read_bulletin_odds(reads: int = RECHECK_READS, gap_s: float = RECHECK_GAP_S
             events = parse_bulletin(raw)
         except Exception:
             return {}, {}
-        kickoff_by_code = {}
+        fixture_by_code = {}
         conflicted_codes = set()
         for e in events:
             code = int(e.code)
             event_kickoff = aware_timestamp(getattr(e, "kickoff", None))
-            if kickoff_by_code.setdefault(code, event_kickoff) != event_kickoff:
+            teams = fixture_teams(getattr(e, "home", None), getattr(e, "away", None))
+            fixture = (event_kickoff, teams)
+            if event_kickoff is None or teams is None or fixture_by_code.setdefault(code, fixture) != fixture:
                 conflicted_codes.add(code)
             for selection in e.selections:
                 k = selection_key(selection)
                 odd = selection.odds
                 identity = (code, k)
                 prior = low.quotes.get(identity)
-                if not math.isfinite(odd) or odd <= 1 or (r and (prior is None or prior.kickoff != event_kickoff)):
+                if not math.isfinite(odd) or odd <= 1 or (r and (prior is None or (prior.kickoff, prior.teams) != fixture)):
                     continue
                 winner = min((q for q in (prior, current.quotes.get(identity),
-                                          BulletinQuote(odd, observed_at, event_kickoff)) if q is not None),
+                                          BulletinQuote(odd, observed_at, event_kickoff, teams)) if q is not None),
                              key=lambda q: (q.price, q.observed_at))
                 current.setdefault(code, {})[k] = winner.price
                 current.quotes[identity] = winner
@@ -1076,14 +1080,17 @@ def read_bulletin_odds(reads: int = RECHECK_READS, gap_s: float = RECHECK_GAP_S
 
 
 def confirmed_quote(live: dict, code: int, key: str, expected_kickoff,
-                    now: dt.datetime) -> BulletinQuote | None:
-    """Require the exact offered price, same kickoff and a pre-match observation."""
-    if not isinstance(live, BulletinOdds):
+                    now: dt.datetime, *, expected_match: str | None = None,
+                    min_lead: dt.timedelta = dt.timedelta(minutes=5)) -> BulletinQuote | None:
+    """Require an exact live quote; active readers also supply both expected teams."""
+    quotes = getattr(live, "quotes", None)
+    if not isinstance(quotes, dict):
         return None
-    quote = live.quotes.get((code, key))
+    quote = quotes.get((code, key))
     kickoff = aware_timestamp(expected_kickoff)
     if (quote and kickoff and quote.kickoff == kickoff and quote.observed_at <= now
-            and now + dt.timedelta(minutes=5) < kickoff
+            and now + min_lead < kickoff
+            and (expected_match is None or (quote.teams is not None and quote.teams == teams_from_match(expected_match)))
             and math.isfinite(quote.price) and quote.price > 1
             and live.get(code, {}).get(key) == quote.price):
         return quote
@@ -1113,10 +1120,16 @@ def apply_live_odds(matches: list[dict], live: dict[int, dict[str, float]]) -> d
     if not live:
         return stats
     for m in matches:
-        book = live.get(int(m["code"]), {})
+        code = int(m["code"])
+        book = live.get(code, {})
+        expected = (aware_timestamp(m.get("kickoff_iso")), fixture_teams(m.get("home"), m.get("away")))
         kept = []
         for s in m.get("selections", []):
             o = book.get(s.get("key"))
+            if isinstance(live, BulletinOdds):
+                quote = live.quotes.get((code, s.get("key")))
+                if quote is None or expected[1] is None or (quote.kickoff, quote.teams) != expected:
+                    o = None
             if o is None:
                 stats["dropped"] += 1
                 if len(stats["dropped_examples"]) < 8:
@@ -1156,6 +1169,9 @@ def recheck_odds(coupons: list[dict], current: dict | None = None, flicker: dict
             quote = quotes.get(identity)
             for field in ("odds_observed_at", "odds_source", "kickoff_iso", "flicker"):
                 leg.pop(field, None)
+            if isinstance(current, BulletinOdds) and (quote is None or quote.teams is None
+                    or quote.teams != teams_from_match(leg.get("match"))):
+                now_odds = None
             if quote is not None and quote.price == now_odds:
                 leg["odds_observed_at"] = quote.observed_at.isoformat()
                 leg["odds_source"] = "nesine_bulletin"
@@ -1472,7 +1488,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
 
             c = None
             for tier_index, tier in enumerate(tiers()):
-                free = drop_conflicts([p for p in tier if n_used.get(p[0]["code"], 0) < args.mac_limit], chosen)
+                free = drop_conflicts([p for p in tier if n_used.get(p[0]["code"], 0) < args.mac_limit
+                                       and exposure.get(str(p[0]["code"]), 0) < pol.guard.max_coupons_per_match], chosen)
                 if len(free) < args.min_mac:
                     continue
                 try:

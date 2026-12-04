@@ -207,7 +207,8 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                     elif require_ref_age:
                         from nesine_kupon import confirmed_quote
                         try:
-                            live_quote = confirmed_quote(live_odds, int(leg["nesine_kodu"]), saved["key"], kickoff, now)
+                            live_quote = confirmed_quote(live_odds, int(leg["nesine_kodu"]), saved["key"], kickoff, now,
+                                                         expected_match=saved.get("match") or leg.get("mac") or "")
                         except (TypeError, ValueError):
                             live_quote = None
                         if live_quote is None:

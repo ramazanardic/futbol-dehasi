@@ -115,7 +115,8 @@ def test_karne_uses_latest_proven_pick_instead_of_edited_csv(tmp_path, monkeypat
     assert capture(path.parent, [late_edit], now=dt.datetime.fromisoformat("2026-11-21T19:01:00+00:00")) == 0
     _csv(path, list(row), [late_edit])
     monkeypatch.setattr(G, "TAHMIN", root)
-    result = {42: {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0]}}
+    result = {42: {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0],
+                   "home": "A", "away": "B", "kickoff_iso": row["kickoff_iso"]}}
     stats = G.evaluate("2026-11-21", result)["ais"]["chatgbttahmin"]
     assert stats["hits"] == 1
     prematch = stats["reported_prematch"]

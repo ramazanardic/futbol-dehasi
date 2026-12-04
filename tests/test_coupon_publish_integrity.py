@@ -43,7 +43,7 @@ def _book(nk, rows, *, price_override=None, shift_hours=0, observed_at=None):
         price = (price_override or {}).get(code, s["odds"])
         ko = dt.datetime.fromisoformat(m["kickoff_iso"]) + dt.timedelta(hours=shift_hours)
         book[code] = {key: price}
-        book.quotes[code, key] = nk.BulletinQuote(price, observed_at, ko)
+        book.quotes[code, key] = nk.BulletinQuote(price, observed_at, ko, nk.fixture_teams(m["home"], m["away"]))
     return book
 
 
@@ -370,3 +370,36 @@ def test_search_uses_fallback_when_prior_coupons_consume_first_tier(source, monk
     assert all(leg["code"] in (6, 7, 8) and leg["odds"] == 1.23 for leg in coupon["legs"])
     assert nk.main(["--tarih", date, "--hedef", "1.50", "--adet", "1", "--min-oran", "1.25"],
                    review=lambda *_: True) is None
+
+
+@pytest.mark.parametrize("source", [True], indirect=True)
+def test_team_change_cannot_share_live_price_by_same_code_market_and_clock(source, monkeypatch):
+    from quantfoot.data.nesine import NesineEvent, NesineSelection
+    nk, rows, area = source
+    def events(other):
+        return [NesineEvent(m["code"], "Başka takım" if other else m["home"], m["away"],
+                            dt.datetime.fromisoformat(m["kickoff_iso"]), 1,
+                            [NesineSelection(m["code"], "MS", "1", "MS 1", 1.30)]) for m in rows]
+    monkeypatch.setattr(nk, "parse_bulletin", lambda payload: payload)
+    monkeypatch.setattr(nk, "selection_key", lambda s: f"k{s.market_id}")
+    reads = iter((events(False), events(True)))
+    monkeypatch.setattr(nk, "fetch_bulletin", lambda: next(reads))
+    assert nk.read_bulletin_odds(gap_s=0) == ({}, {})
+    # Even when both reads agree, they cannot price a different earlier fixture.
+    monkeypatch.setattr(nk, "fetch_bulletin", lambda: events(True))
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    date = dt.datetime.now(nk.TSI).date().isoformat()
+    assert nk.main(["--tarih", date, "--hedef", "1.60", "--adet", "1"]) is None
+    assert not list(area.rglob("kupon_*.json"))
+
+
+def test_registry_exposure_is_applied_before_optimization(source, monkeypatch):
+    nk, rows, area = source
+    rows[0]["selections"][0].update(fair_prob=.88, ev=.144)
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (_book(nk, rows), {}))
+    nk.KM.save_placed(area, [dict(id="open", status="açık",
+                                  legs=[dict(code=1, kickoff_iso=rows[0]["kickoff_iso"])])])
+    date = dt.datetime.now(nk.TSI).date().isoformat()
+    path = nk.main(["--tarih", date, "--hedef", "1.60", "--adet", "1"])
+    assert path is not None
+    assert {leg["code"] for leg in json.loads(path.read_text())["coupons"][0]["legs"]} == {2, 3}

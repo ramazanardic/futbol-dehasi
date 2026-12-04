@@ -271,10 +271,13 @@ def test_safest_first_partial_when_target_unreachable():
 
 
 def test_recheck_odds_updates_changed_and_flags_missing(monkeypatch):
+    import datetime as dt
     from types import SimpleNamespace
 
     sel = lambda mid, name, odds: SimpleNamespace(market_id=mid, name=name, negate=False, odds=odds)  # noqa: E731
-    events = [SimpleNamespace(code=1, selections=[sel(1, "MS 1", 1.50), sel(2, "2.5 Üst", 1.80)])]
+    events = [SimpleNamespace(code=1, home="A", away="B", kickoff=dt.datetime(2026, 11, 20, 22, tzinfo=kupon.TSI),
+                              selections=[sel(1, "MS 1", 1.50), sel(2, "2.5 Üst", 1.80)])]
+    monkeypatch.setattr("time.sleep", lambda _: None)
     monkeypatch.setattr(kupon, "fetch_bulletin", lambda: None)
     monkeypatch.setattr(kupon, "parse_bulletin", lambda payload: events)
     coupon = {"legs": [{"code": 1, "match": "A - B", "selection": "1", "key": "1|MS 1|0", "odds": 1.45},
