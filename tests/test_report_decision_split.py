@@ -45,7 +45,7 @@ def test_new_candidate_uses_the_highest_probability_one_that_passes():
     row, = ai.match_rows("2026-12-05", [m], now=NOW)
     assert row["model_ms_en_olasi"] == "1"
     assert row["model_ms_olasilik"] == "0.6000"
-    assert row["tekli_aday_adi"] == "2.5 Alt" and row["tekli_aday_durum"] == "aday"
+    assert row["tekli_aday_adi"] == "2.5 Alt" and row["tekli_aday_etiket"] == "aday"
     assert row["tekli_aday_oran"] == 1.45 and row["tekli_aday_basa_bas"] == "0.6897"
     assert set(row) == set(ai.MATCH_COLS)
 
