@@ -63,3 +63,37 @@ def test_verified_revision_without_stats_retracts_and_later_regrades(tmp_path):
     refreshed = sd.grade_coupons([slip], {12: _official([1, 1], corners=[5, 5])})
     assert sd.append_ledger(tmp_path, refreshed) == 1
     assert sd.read_ledger(tmp_path)[0]["settlement"] == BetResult.LOSS.value
+
+
+def _parsed_regulation_only(home, away):
+    from quantfoot.data.nesine import parse_results
+
+    match = parse_results({"d": [{"C": 12, "HT": "A", "AT": "B",
+                                 "MD": "2026-12-04T12:00:00+00:00", "ST": "MS",
+                                 "ES": [{"T": 3, "H": home, "A": away}]}]})[12]
+    assert match["completed"] is False and match["regulation_verified"] is True
+    return sd.merge_tracking_result({}, match)
+
+
+def test_nesine_regulation_only_grades_match_winner_but_not_halftime():
+    common = {"code": 12, "home": "A", "away": "B", "odds": 2.0,
+              "ko": "2026-12-04T12:00:00+00:00"}
+    winner = dict(common, name="MS 1")
+    halftime = dict(common, name="İY 1")
+    slip = {"id": "x", "legs": [winner, halftime]}
+    rows = sd.grade_coupons([slip], {12: _parsed_regulation_only(2, 1)})
+    assert len(rows) == 1 and winner["settlement"] == "win"
+    assert "settlement" not in halftime
+
+
+def test_nesine_partial_feed_preserves_halftime_grade_until_score_actually_changes():
+    leg = {"name": "İY 1", "code": 12, "home": "A", "away": "B", "odds": 2.0,
+           "ko": "2026-12-04T12:00:00+00:00"}
+    slip = {"id": "x", "legs": [leg]}
+    assert sd.grade_coupons([slip], {12: _official([2, 1])})
+    assert leg["settlement"] == "win"
+    assert sd.grade_coupons([slip], {12: _parsed_regulation_only(2, 1)}) == []
+    assert leg["settlement"] == "win" and leg["ht"] == [1, 0]
+    rows = sd.grade_coupons([slip], {12: _parsed_regulation_only(0, 1)})
+    assert len(rows) == 1 and rows[0]["official_correction"]
+    assert slip["status"] == "açık" and "settlement" not in leg

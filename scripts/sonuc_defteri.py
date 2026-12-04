@@ -275,8 +275,10 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
                 if (r.get("result_source") != "Nesine" or r.get("state") != "bitti"
                         or not result_matches_fixture(leg, r, require_evidence=True)):
                     continue
-                same_score = previous is not None and (_pair(leg.get("ft")), _pair(leg.get("ht"))) == (
-                    regulation_score(r), _pair(r.get("ht")))
+                # A missing HT on a partial feed is not a correction to a known HT.
+                official_half = _pair(r.get("ht"))
+                same_score = (previous is not None and _pair(leg.get("ft")) == regulation_score(r)
+                              and (official_half == _pair(leg.get("ht")) or r.get("ht") is None))
                 if same_score and leg.get("grading_version") == GRADING_VERSION:
                     continue
             else:
@@ -369,7 +371,10 @@ def merge_tracking_result(observed: dict, official: dict | None) -> dict:
         return {"state": "resmi sonuç bekleniyor"}
     if official and status in {"Ksl.", "ABD", "CANC", "PST", "SUSP", "AWD", "WO"}:
         return {"state": "resmi sonuç bekleniyor", "status": status}
-    if official and official.get("completed") is True and (status is None or status in FINISHED):
+    regulation_only = (official and official.get("regulation_verified") is True
+                       and official.get("ht") is None and status in FINISHED)
+    if official and (official.get("completed") is True or regulation_only) and (
+            status is None or status in FINISHED):
         ft = _pair(official.get("ft90"))
         ht = _pair(official.get("ht"))
         if ft and (official.get("ht") is None or ht is not None and all(h <= f for h, f in zip(ht, ft))):
