@@ -111,7 +111,8 @@ def test_optimizer_matches_exhaustive_search_for_small_realistic_pools():
 
 def test_live_double_read_does_not_fallback_when_second_read_fails(monkeypatch):
     from types import SimpleNamespace
-    p = SimpleNamespace(code=1,selections=[SimpleNamespace(odds=1.50)])
+    p = SimpleNamespace(code=1, home="A", away="B", kickoff=dt.datetime(2026, 11, 30, 17, tzinfo=dt.timezone.utc),
+                        selections=[SimpleNamespace(odds=1.50)])
     snapshots = iter(([p], []))
     monkeypatch.setattr(nk, "fetch_bulletin", lambda: next(snapshots))
     monkeypatch.setattr(nk, "parse_bulletin", lambda x: x)

@@ -250,6 +250,16 @@ def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
                 rec = state[lid] = {}
             if not started:
                 warn = row["warn"]
+                if live is not None:
+                    from nesine_kupon import confirmed_quote
+                    q = confirmed_quote(live, code, leg.get("key"), kick, now,
+                                        expected_match=leg.get("match") or "", min_lead=dt.timedelta())
+                    if q is not None and now - q.observed_at <= clv_ledger.MAX_NESINE_AGE:
+                        row.update(odds_now=q.price, odds_source="live")
+                        if q.price < MIN_ODDS:
+                            warn.append(f"Nesine oranı {q.price:.2f}: 1,20 altında")
+                    else:
+                        warn.append("Nesine'de yok / askıda veya oran doğrulanamadı")
                 if not same_fixture:
                     warn.append("maç kimliği veya başlama saati doğrulanamadı")
                 elif not fresh or m.get("status") != "fiyatlandı":
@@ -270,26 +280,15 @@ def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
                             warn.append("ham olasılık değişimi aynı kaynakla doğrulanamadı")
                         elif old - current >= DROP_ALERT - 1e-12:
                             warn.append(f"ham piyasa olasılığı {100 * (old - current):.0f} puan düştü")
-                        if live is not None:
-                            quotes = getattr(live, "quotes", {})
-                            quote = quotes.get((code, key))
-                            observed = aware_timestamp(getattr(quote, "observed_at", None))
-                            if (aware_timestamp(getattr(quote, "kickoff", None)) == kick
-                                    and observed and dt.timedelta() <= now - observed <= clv_ledger.MAX_NESINE_AGE
-                                    and _number(getattr(quote, "price", None)) == _number((live.get(code) or {}).get(key))):
-                                o = _number(quote.price)
-                            else:
-                                o = None
-                        else:
+                        if live is None:
                             observed = aware_timestamp(m.get("nesine_captured_utc"))
                             o = _number(s.get("odds")) if observed and dt.timedelta() <= now - observed <= clv_ledger.MAX_NESINE_AGE else None
-                        if o is not None and o > 1:
-                            row["odds_now"] = o
-                            row["odds_source"] = "live" if live is not None else "analysis"
-                            if o < MIN_ODDS:
-                                warn.append(f"Nesine oranı {o:.2f}: 1,20 altında")
-                        else:
-                            warn.append("Nesine'de yok / askıda veya oran doğrulanamadı")
+                            if o is not None and o > 1:
+                                row.update(odds_now=o, odds_source="analysis")
+                                if o < MIN_ODDS:
+                                    warn.append(f"Nesine analiz kaydı {o:.2f}: 1,20 altında")
+                            else:
+                                warn.append("Nesine analiz oranı doğrulanamadı")
                     if m.get("research_block"):
                         warn.append(f"önemli eksik: {m['research_block']}")
                     res = m.get("research") or {}

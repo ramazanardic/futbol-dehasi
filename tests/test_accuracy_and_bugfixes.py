@@ -277,7 +277,7 @@ def test_kasa_koruma_rejects_stale_nonsharp_draws_and_banned_families(tmp_path, 
         code = m["code"]
         s = m["selections"][0]
         live[code] = {s["key"]: s["odds"]}
-        live.quotes[code, s["key"]] = kk.NK.BulletinQuote(s["odds"], now, dt.datetime.fromisoformat(future_ko))
+        live.quotes[code, s["key"]] = kk.NK.BulletinQuote(s["odds"], now, dt.datetime.fromisoformat(future_ko), kk.NK.fixture_teams(m["home"], m["away"]))
     monkeypatch.setattr(kk.NK, "read_bulletin_odds", lambda: (live, {}))
     plan, _, _ = kk.run("2026-11-26", bankroll_tl=1000.0, legs_per_ticket=3, min_ev=-0.10)
     assert len(plan.tickets) == 1

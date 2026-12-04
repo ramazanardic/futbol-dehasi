@@ -22,6 +22,7 @@ import os
 import tempfile
 import sys
 from collections import defaultdict
+from filelock import FileLock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,8 @@ from quantfoot.evaluation.leg_grading import (  # noqa: E402
 from quantfoot.evaluation.settlement import (  # noqa: E402
     BetResult, _pair, accumulator_return, decimal_odds, money_amount,
 )
-from quantfoot.data.fixture_time import ISTANBUL, UTC, provider_dates, recorded_kickoff  # noqa: E402
+from quantfoot.data.fixture_time import (ISTANBUL, UTC, fixture_teams, provider_dates, recorded_kickoff,
+                                         result_matches_fixture, teams_from_match)  # noqa: E402
 from quantfoot.paths import ai_area  # noqa: E402
 from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 
@@ -95,19 +97,35 @@ def append_ledger(area: Path, rows: list[dict]) -> int:
     """Yeni sonuçlanan bacakları ekle; (kupon, maç, seçim) zaten defterdeyse tekrar yazma. Eklenen satır sayısı."""
     f = ledger_path(area)
     f.parent.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(f) + ".lock", timeout=30):
+        return _append_ledger(f, rows)
+
+
+def _append_ledger(f: Path, rows: list[dict]) -> int:
     key = lambda r: (r["coupon_id"], str(r["code"]), r["name"])
     raw = []
     if f.exists():
         with f.open(encoding="utf-8", newline="") as fh:
             raw = list(csv.DictReader(fh))
-    have = {key(r) for r in raw if _archived_result(r) is not None}
-    new = {}
+    have = {key(r): r for r in raw if _archived_result(r) is not None}
+    new, corrections = {}, []
     for row in rows:
-        if key(row) not in have and _archived_result(row) is not None:
-            new.setdefault(key(row), row)
+        ident = key(row)
+        if ident in new or _archived_result(row) is None:
+            continue
+        previous = have.get(ident)
+        if previous is None:
+            new[ident] = row
+        elif row.get("official_correction") is True and any(previous.get(k) != row.get(k) for k in ("ft", "ht", "settlement")):
+            corrections.append({"previous": previous, "replacement": row})
+            new[ident] = row
     if not new:
         return 0
-    # Replace a legacy live row only after confirmed final evidence is available.
+    if corrections:
+        with f.with_name("bacak_duzeltmeleri.jsonl").open("a", encoding="utf-8") as archive:
+            for pair in corrections:
+                archive.write(json.dumps(pair, ensure_ascii=False) + "\n")
+    # The scoring CSV retains exactly one current grade for a corrected leg.
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", dir=f.parent, delete=False) as fh:
         temp = Path(fh.name)
         w = csv.DictWriter(fh, fieldnames=LEDGER_COLS, extrasaction="ignore")
@@ -208,23 +226,32 @@ def coupon_status(legs: list[dict], *, system: bool = False) -> str:
     return "düzeltilmiş sonuç"
 
 
+def _fixture_key(leg: dict):
+    return (str(leg.get("code")), recorded_kickoff(leg),
+            fixture_teams(leg.get("home"), leg.get("away")) or teams_from_match(leg.get("match")))
+
+
 def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
     """Grade only official final scores; save provisional observations without ledger rows."""
     now = dt.datetime.now(TSI).isoformat(timespec="minutes")
     rows = []
     for c in coupons:
         for leg in c.get("legs") or []:
-            if not _needs_result(leg):
-                continue
-            if leg.get("won") is not None:
+            r = results.get(_fixture_key(leg)) or results.get(leg.get("code")) or results.get(str(leg.get("code")))
+            previous = recorded_leg_result(leg)
+            if previous is None and leg.get("won") is not None:
                 leg["provisional_won"] = leg.pop("won")
-            r = results.get(leg.get("code")) or results.get(str(leg.get("code")))
-            if not r:
+            if not r or r.get("result_conflict") or not result_matches_fixture(leg, r):
                 continue
-            # Stale or contradictory financial grades may not survive a pending result.
-            for key in ("settlement", "flat_pnl"):
-                leg.pop(key, None)
-            leg["state"] = r.get("state")
+            if previous is not None:
+                if (r.get("result_source") != "Nesine" or r.get("state") != "bitti"
+                        or not result_matches_fixture(leg, r, require_evidence=True)
+                        or (_pair(leg.get("ft")), _pair(leg.get("ht"))) == (regulation_score(r), _pair(r.get("ht")))):
+                    continue
+            else:
+                for key in ("settlement", "flat_pnl"):
+                    leg.pop(key, None)
+                leg["state"] = r.get("state")
             if r.get("state") == "canlı":
                 leg["provisional_won"] = early_decide(leg, r)
                 continue
@@ -248,7 +275,7 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
                          "name": leg.get("name") or leg.get("sel"), "family": market_family(leg), "odds": leg.get("odds"),
                          "p": leg.get("p"), "p_market": leg.get("p_market"), "live": bool(leg.get("live")),
                          "won": int(won) if won is not None else None, "ht": json.dumps(ht), "ft": json.dumps(ft),
-                         "settlement": outcome.value, "flat_pnl": pnl})
+                         "settlement": outcome.value, "flat_pnl": pnl, "official_correction": previous is not None})
         c["status"] = coupon_status(c.get("legs") or [], system=_is_system(c))
     return rows
 
@@ -303,7 +330,8 @@ def merge_tracking_result(observed: dict, official: dict | None) -> dict:
             phase = status or "MS"
             phase_compatible = observed.get("status") in ({None, "FT", "MS"} if phase == "MS" else {"UZT", "AET", "PEN", "AP"})
             aux = dict(observed) if compatible and phase_compatible else {}
-            return {**aux, "state": "bitti", "status": phase, "ft": list(ft), "ft90": list(ft),
+            evidence = {k: official[k] for k in ("home", "away", "kickoff_iso", "fixture_dates") if k in official}
+            return {**aux, **evidence, "state": "bitti", "status": phase, "ft": list(ft), "ft90": list(ft),
                     "ht": list(ht) if ht is not None else None, "result_source": "Nesine"}
     return observed if observed.get("state") != "bitti" else {"state": "resmi sonuç bekleniyor"}
 
@@ -313,12 +341,16 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
     from quantfoot.data.nesine import fetch_results
     from quantfoot.data.match_dossier import CachedHttp
     coupons = KM.load_placed(area)
-    todo = [c for c in coupons if any(_needs_result(leg) for leg in c.get("legs", []))]
-    if not todo:
-        print("Açık kupon yok.")
+    legs = [leg for c in coupons for leg in c.get("legs", [])]
+    pending = [leg for leg in legs if _needs_result(leg)]
+    now = dt.datetime.now(UTC)
+    recent = [leg for leg in legs if not _needs_result(leg) and (ko := recorded_kickoff(leg))
+              and dt.timedelta() <= now - ko <= dt.timedelta(days=3)]
+    if not pending and not recent:
+        print("Açık veya yakın tarihte sonuçlanan kupon yok.")
         print("\n".join(summary_lines(coupons)))
         return
-    outstanding = [recorded_kickoff(leg) for c in todo for leg in c["legs"] if _needs_result(leg)]
+    outstanding = [recorded_kickoff(leg) for leg in pending]
     days = provider_dates(outstanding, (ISTANBUL, UTC), tolerance_min=45)
     fm = FotMob(CachedHttp(area / "defter" / "fotmob_cache"), delay_s=0.7)
     fm_list: list[dict] = []
@@ -329,20 +361,24 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
             fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
     overrides = {int(k): v for k, v in (json.loads(args.eslesme) if args.eslesme else {}).items()}
     cache: dict = {}
-    official_days = provider_dates(outstanding, (ISTANBUL,))
+    official_days = provider_dates([*outstanding, *(recorded_kickoff(leg) for leg in recent)], (ISTANBUL,))
     official = fetch_results([day.isoformat() for day in official_days]) if official_days else {}
     results = {}
-    for c in todo:
-        for leg in c["legs"]:
-            if _needs_result(leg):
-                code = leg["code"]
-                official_result = official.get(int(code)) if str(code).isdigit() else None
-                observed = fetch_result(leg, fm, fm_list, overrides, cache)
-                results[code] = merge_tracking_result(observed, official_result)
-    rows = grade_coupons(todo, results)
+    for leg in [*pending, *recent]:
+        code = leg["code"]
+        official_result = official.get(int(code)) if str(code).isdigit() else None
+        if official_result and not result_matches_fixture(leg, official_result):
+            official_result = None
+        if _needs_result(leg):
+            observed = fetch_result(leg, fm, fm_list, overrides, cache)
+        else:
+            observed = {}
+        results[_fixture_key(leg)] = merge_tracking_result(observed, official_result)
+    rows = grade_coupons(coupons, results)
     n = append_ledger(area, rows)
     KM.save_placed(area, coupons)
-    unmatched = sorted({leg.get("match") for c in todo for leg in c["legs"] if (results.get(leg["code"]) or {}).get("state") == "eşleşmedi"})
+    unmatched = sorted({leg.get("match") for leg in pending
+                        if (results.get(_fixture_key(leg)) or {}).get("state") == "eşleşmedi"})
     print(f"{len(rows)} bacak sonuçlandı, deftere {n} yeni satır ({ledger_path(area).relative_to(ROOT) if ledger_path(area).is_relative_to(ROOT) else ledger_path(area)}).")
     if unmatched:
         print("FotMob'da eşleşmeyen: " + ", ".join(str(x) for x in unmatched) + " (--eslesme '{\"<kod>\": <fotmob id>}' ile verilebilir)")

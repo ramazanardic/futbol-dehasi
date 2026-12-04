@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import unicodedata
 from collections.abc import Iterable, Mapping
 from zoneinfo import ZoneInfo
 
@@ -11,6 +12,20 @@ ISTANBUL = ZoneInfo("Europe/Istanbul")
 LONDON = ZoneInfo("Europe/London")
 EASTERN = ZoneInfo("America/New_York")
 KICKOFF_FIELDS = ("kickoff_iso", "kickoff_utc", "ko", "kickoff")
+
+
+def fixture_teams(home: str | None, away: str | None) -> tuple[str, str] | None:
+    """Retain squad/age tokens; compare names, not fuzzy aliases or team prefixes."""
+    def clean(value):
+        return " ".join(unicodedata.normalize("NFKC", value).casefold().split()) if isinstance(value, str) else ""
+    h, a = clean(home), clean(away)
+    return (h, a) if h and a else None
+
+
+def teams_from_match(match: str | None) -> tuple[str, str] | None:
+    if not isinstance(match, str) or match.count(" - ") != 1:
+        return None
+    return fixture_teams(*match.split(" - ", 1))
 
 
 def wall_clock_utc(stamp: dt.datetime, zone: dt.tzinfo) -> dt.datetime | None:
@@ -38,6 +53,31 @@ def recorded_kickoff(item: Mapping) -> dt.datetime | None:
         if item.get(key) not in (None, ""):
             return fixture_time(item[key], legacy_istanbul=key in ("ko", "kickoff"))
     return None
+
+
+def result_matches_fixture(row: Mapping, result: Mapping, *, require_evidence: bool = False) -> bool:
+    """Refuse known mismatches; certified reports/corrections require independent fixture evidence."""
+    if not isinstance(result, Mapping):
+        return False
+    teams = fixture_teams(row.get("home"), row.get("away")) or teams_from_match(row.get("match") or row.get("mac"))
+    result_teams = fixture_teams(result.get("home"), result.get("away"))
+    if result_teams is not None and teams is not None and teams != result_teams:
+        return False
+    ko = recorded_kickoff(row)
+    result_ko = recorded_kickoff(result)
+    if any(result.get(key) not in (None, "") for key in KICKOFF_FIELDS) and result_ko is None:
+        return False
+    if ko and result_ko:
+        same_clock = ko == result_ko
+        if not same_clock:
+            return False
+    else:
+        match_date = ko.astimezone(ISTANBUL).date().isoformat() if ko else row.get("tarih")
+        dates = result.get("fixture_dates")
+        same_clock = bool(match_date and isinstance(dates, (list, tuple)) and match_date in dates)
+        if match_date and dates and not same_clock:
+            return False
+    return not require_evidence or bool(teams and result_teams == teams and same_clock)
 
 
 def provider_dates(times: Iterable, zones: tuple[dt.tzinfo, ...],

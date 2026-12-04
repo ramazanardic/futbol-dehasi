@@ -376,13 +376,28 @@ def _merge_score_result(previous: dict | None, incoming: dict) -> dict:
         return incoming
     prior = confirmed_result_scores(previous)
     current = confirmed_result_scores(incoming)
-    if previous.get("result_conflict") or incoming.get("result_conflict") or (prior and current and prior != current):
+    from quantfoot.data.fixture_time import fixture_teams, recorded_kickoff
+    old_teams = fixture_teams(previous.get("home"), previous.get("away"))
+    new_teams = fixture_teams(incoming.get("home"), incoming.get("away"))
+    old_ko, new_ko = recorded_kickoff(previous), recorded_kickoff(incoming)
+    wrong_fixture = (old_teams and new_teams and old_teams != new_teams) or (old_ko and new_ko and old_ko != new_ko)
+    if (wrong_fixture or previous.get("result_conflict") or incoming.get("result_conflict")
+            or (prior and current and prior != current)):
         return {"completed": False, "status": "çelişkili", "result_conflict": True}
     if prior and current:
         # Identical regulation scores can coexist with different final-state labels.
         # The stricter state prevents whole-match stats leaking extra time into 90' grading.
         rank = {"MS": 0, "UZT": 1, "PEN": 2}
-        return max((previous, incoming), key=lambda r: rank.get(r.get("status"), -1))
+        best = max((previous, incoming), key=lambda r: rank.get(r.get("status"), -1))
+        other = incoming if best is previous else previous
+        merged = dict(best)
+        for field in ("home", "away", "kickoff_iso"):
+            if field not in merged and field in other:
+                merged[field] = other[field]
+        dates = sorted(set(previous.get("fixture_dates") or []) | set(incoming.get("fixture_dates") or []))
+        if dates:
+            merged["fixture_dates"] = dates
+        return merged
     return previous if prior else incoming
 
 
@@ -401,6 +416,13 @@ def parse_results(payload: dict) -> dict[int, dict]:
             continue
         status = m.get("ST")
         rec = {"completed": False, "status": status}
+        if isinstance(m.get("HN"), str) and isinstance(m.get("AN"), str) and m["HN"].strip() and m["AN"].strip():
+            rec.update(home=m["HN"], away=m["AN"])
+        if (millis := _score_integer(m.get("ESD"))) is not None and millis > 10**11:
+            try:
+                rec["kickoff_iso"] = dt.datetime.fromtimestamp(millis / 1000, tz=TSI).isoformat()
+            except (ValueError, OSError, OverflowError):
+                pass
         ht, ft90 = finished_score_pairs(m)
         if ht is not None and ft90 is not None and all(h <= f for h, f in zip(ht, ft90)):
             rec.update(completed=True, ht=list(ht), ft90=list(ft90))
@@ -420,7 +442,7 @@ def fetch_results(dates: list[str], timeout: float = 30.0, *, strict: bool = Fal
             if not isinstance(payload, dict) or not isinstance(payload.get("d"), list):
                 raise ValueError("Beklenmeyen Nesine yanıtı")
             for code, result in parse_results(payload).items():
-                out[code] = _merge_score_result(out.get(code), result)
+                out[code] = _merge_score_result(out.get(code), {**result, "fixture_dates": [d]})
         except (requests.RequestException, ValueError, TypeError) as exc:
             if strict:
                 raise RuntimeError(f"{d} Nesine sonuçları alınamadı: {exc}") from exc

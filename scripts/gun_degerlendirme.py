@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from ai_tahmin import clv_summary
 from quantfoot.data.nesine import confirmed_result_scores, fetch_results  # noqa: E402
 from quantfoot.evaluation.forecast_evidence import latest_match_forecasts, score_fields  # noqa: E402
+from quantfoot.data.fixture_time import result_matches_fixture  # noqa: E402
 from quantfoot.evaluation.forecast_timing import aware_timestamp, forecast_timing  # noqa: E402
 from quantfoot.evaluation.settlement import enrich_results_stats, is_known_selection, settle_selection  # noqa: E402
 
@@ -245,7 +246,7 @@ def _verified_metrics(proof: dict, results: dict) -> dict:
     for code, row in proof.items():
         result = results.get(int(code))
         scores = confirmed_result_scores(result)
-        if scores is None:
+        if scores is None or not result_matches_fixture(row, result, require_evidence=True):
             continue
         if (scored := _one_x_two(row, scores[1])) is not None:
             errors.append(scored)
@@ -281,7 +282,7 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
             "missing_nesine_code": sum(not str(x.get("nesine_kodu") or "").isdigit() for x in rows),
             "missing_main_pick": sum(not (x.get("ana_secim") or x.get("secim_adi")) for x in rows),
             "unmatched_or_open": 0, "invalid_result": 0, "ungradeable_selection": 0,
-            "invalid_1x2_distribution": 0,
+            "invalid_1x2_distribution": 0, "result_fixture_mismatch": 0,
             "post_kickoff_predictions": 0,
             "post_kickoff_coupon_legs": 0,
             "unknown_prediction_timing": 0,
@@ -306,6 +307,9 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                 issue = "invalid_result" if malformed else "unmatched_or_open"
                 quality[issue] += 1
                 continue  # open / unknown / conflicted match: never revealed
+            if not result_matches_fixture(r, res):
+                quality["result_fixture_mismatch"] += 1
+                continue
             ht, ft = scores
             mrec = matches.setdefault(code, {"match": r.get("mac"), "league": r.get("lig"), "kickoff": r.get("saat"),
                                              "ht": list(ht), "ft": list(ft), "picks": {}})
@@ -336,7 +340,9 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
             code = str(leg.get("nesine_kodu") or "")
             res = results.get(int(code)) if code.isdigit() else None
             lookup_c = lookup.get(code)
-            won = None if timing == "late" else _settle(row_name(leg, "pazar", "secim", lookup_c, labels), res or {})
+            mismatch = bool(res) and not result_matches_fixture(leg, res)
+            quality["result_fixture_mismatch"] += int(mismatch)
+            won = None if timing == "late" or mismatch else _settle(row_name(leg, "pazar", "secim", lookup_c, labels), res or {})
             coupons.setdefault((leg.get("kupon"), leg.get("kupon_no")), []).append(
                 {"match": leg.get("mac"), "sel": f"{leg.get('pazar')}: {leg.get('secim')}", "won": won,
                  "odds": _f(leg.get("kupon_toplam_oran")), "p": _f(leg.get("kupon_tutma_olasiligi")),

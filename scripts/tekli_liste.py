@@ -174,7 +174,7 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
         selected = []
         for leg in pool:
             code = int(leg["code"])
-            quote = NK.confirmed_quote(live, code, leg.get("key"), by_code.get(code), decision)
+            quote = NK.confirmed_quote(live, code, leg.get("key"), by_code.get(code), decision, expected_match=leg["match"])
             if quote is not None and quote.price == leg["odds"]:
                 selected.append({**leg, **NK.quote_fields(quote)})
         if selected:

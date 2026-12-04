@@ -25,7 +25,7 @@ def test_double_read_timestamps_the_actual_low_price_per_leg(monkeypatch):
     monkeypatch.setattr(nk, "parse_bulletin", lambda payload: payload)
     monkeypatch.setattr(nk, "_utc_now", lambda: next(clocks), raising=False)
     odds, flicker = nk.read_bulletin_odds(gap_s=0)
-    legs = [dict(code=i, key="1|MS 1|0", odds=p, match=f"Maç {i}", selection="1")
+    legs = [dict(code=i, key="1|MS 1|0", odds=p, match="Ev - Dep", selection="1")
             for i, p in enumerate((1.40, 1.45, 1.50), 1)]
     nk.recheck_odds([{"legs": legs}], odds, flicker)
     assert [x.get("odds_observed_at") for x in legs] == [t1.isoformat(), t2.isoformat(), t1.isoformat()]

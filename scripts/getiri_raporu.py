@@ -50,13 +50,16 @@ def selection_returns(days: list[Path]) -> dict[str, dict[str, list[float]]]:
         store = json.loads((d / "takip_kayit.json").read_text(encoding="utf-8"))
         res = json.loads((d / "takip_sonuc.json").read_text(encoding="utf-8"))
         for code, r in res.items():
-            if not r.get("completed") or code not in store:
+            if not isinstance(r, dict) or r.get("completed") is not True or r.get("result_conflict") or code not in store:
                 continue
             for name, won in (r.get("won") or {}).items():
                 v = store[code]["s"].get(name)
-                if not v or stake_sensitive_market(name):
+                if not isinstance(v, (tuple, list)) or len(v) < 3 or stake_sensitive_market(name):
                     continue
-                p, odds, direct = float(v[0]), float(v[1]), bool(v[2])
+                try:
+                    p, odds, direct = float(v[0]), float(v[1]), type(v[2]) in (int, bool) and v[2] == 1
+                except (TypeError, ValueError, OverflowError):
+                    continue
                 if type(won) is not bool or not 1.20 <= odds < math.inf or not 0.50 <= p <= 1.0:
                     continue
                 ret = (odds - 1) if won else -1.0
@@ -112,32 +115,32 @@ def ledger(area: Path, shared_dir: Path | None = None) -> LedgerSummary:
     out = LedgerSummary()
     sources = {f.name: f for f in sorted(shared_dir.glob("placed_bets_*.csv"))} if shared_dir else {}
     sources.update({f.name: f for f in sorted((area / "defter").glob("placed_bets_*.csv"))})
+    coupons = collections.defaultdict(list)
     for f in sources.values():
-        coupons = collections.defaultdict(list)
         with f.open(encoding="utf-8-sig") as fh:
             for row in csv.DictReader(fh):
-                if row.get("coupon_id"):
-                    coupons[row["coupon_id"]].append(row)
-        for rows in coupons.values():
-            out.n += 1
-            confirmed = recorded_coupon_payout(rows)
-            if confirmed:
-                state, stake, pay = confirmed
-                out.settled_n += 1
-                out.won += state == "win"
-                out.stake += stake
-                out.payout += pay
-                continue
-            states = {receipt_status(r.get("coupon_screen")) for r in rows if (r.get("coupon_screen") or "").strip()}
-            stakes = {money_amount(r.get("stake_tl")) for r in rows if (r.get("stake_tl") or "").strip()}
-            payments = {money_amount(r.get("payout_tl")) for r in rows if (r.get("payout_tl") or "").strip()}
-            stake = next(iter(stakes)) if len(stakes) == 1 else None
-            if states == {"open"} and payments <= {0.0}:
-                out.open_n += 1
-                out.open_stake += stake or 0
-            else:
-                out.unknown_n += 1
-                out.unknown_stake += stake or 0
+                if (coupon_id := (row.get("coupon_id") or "").strip()):
+                    coupons[coupon_id].append(row)
+    for rows in coupons.values():
+        out.n += 1
+        confirmed = recorded_coupon_payout(rows)
+        if confirmed:
+            state, stake, pay = confirmed
+            out.settled_n += 1
+            out.won += state == "win"
+            out.stake += stake
+            out.payout += pay
+            continue
+        states = {receipt_status(r.get("coupon_screen")) for r in rows if (r.get("coupon_screen") or "").strip()}
+        stakes = {money_amount(r.get("stake_tl")) for r in rows if (r.get("stake_tl") or "").strip()}
+        payments = {money_amount(r.get("payout_tl")) for r in rows if (r.get("payout_tl") or "").strip()}
+        stake = next(iter(stakes)) if len(stakes) == 1 else None
+        if states == {"open"} and payments <= {0.0}:
+            out.open_n += 1
+            out.open_stake += stake or 0
+        else:
+            out.unknown_n += 1
+            out.unknown_stake += stake or 0
     return out
 
 
