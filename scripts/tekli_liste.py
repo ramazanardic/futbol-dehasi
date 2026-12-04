@@ -148,7 +148,7 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
     if not 0 < max_age <= NK.MAX_PRICE_AGE_OVERRIDE_CAP_H:
         raise ValueError("Referans fiyat yaşı sınır dışı.")
     matches, _, _ = analyze_day(dt.date.fromisoformat(date), verbose=False)
-    notes = AN.load_day(date, root=NK.AI_AREA / "arastirma")
+    notes = AN.load_day(date, root=NK.AI_AREA / "arastirma", matches=matches)
     now = dt.datetime.now(NK.TSI)
     if max_age > NK.MAX_PRICE_AGE_H + 1e-9:
         print(NK.stale_override_warning(max_age))

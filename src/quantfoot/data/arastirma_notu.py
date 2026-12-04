@@ -376,14 +376,36 @@ def load(path: Path) -> dict[str, Any] | None:
         return None
 
 
-def load_day(day: str, root: Path | None = None) -> dict[str, dict[str, Any]]:
-    """{nesine kodu (str): not} — yalnız okunabilen dosyalar."""
+def matches_fixture(note: dict | None, match: dict) -> bool:
+    """A pre-match veto belongs to the same code, teams and absolute kickoff."""
+    from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
+
+    mac = note.get("mac") if isinstance(note, dict) else None
+    if not isinstance(mac, dict) or mac.get("kod") is None or match.get("code") is None:
+        return False
+
+    def team(value):
+        return " ".join(unicodedata.normalize("NFKC", value).casefold().split()) if isinstance(value, str) else ""
+
+    ko = recorded_kickoff(match)
+    return (str(mac["kod"]) == str(match["code"]) and ko is not None
+            and fixture_time(mac.get("saat"), legacy_istanbul=True) == ko
+            and all(team(mac.get(a)) and team(mac.get(a)) == team(match.get(b))
+                    for a, b in (("ev", "home"), ("dep", "away"))))
+
+
+def load_day(day: str, root: Path | None = None, *, matches: list[dict] | None = None) -> dict[str, dict[str, Any]]:
+    """Readable notes, optionally restricted to the actual current fixtures."""
+    by_code = {str(m["code"]): m for m in matches} if matches is not None else None
     d = day_dir(day, root)
     out: dict[str, dict[str, Any]] = {}
     for p in sorted(d.glob("*.json")) if d.exists() else []:
         n = load(p)
-        if n and (n.get("mac") or {}).get("kod") not in (None, ""):
-            out[str(n["mac"]["kod"])] = n
+        if not isinstance(n, dict) or not isinstance(n.get("mac"), dict) or n["mac"].get("kod") in (None, ""):
+            continue
+        code = str(n["mac"]["kod"])
+        if by_code is None or (code in by_code and matches_fixture(n, by_code[code])):
+            out[code] = n
     return out
 
 

@@ -95,7 +95,7 @@ def run(
     candidates_by_key = {}
     open_exposure = NK.KM.open_exposure(ai_area(ROOT))
     calibration = load_market_calibration()
-    notes = AN.load_day(date, root=day_dir.parent / "arastirma")
+    notes = AN.load_day(date, root=day_dir.parent / "arastirma", matches=ng.get("matches") or [])
 
     candidates: list[SystemLeg] = []
     for m in (ng.get("matches") or []) if live else []:
@@ -141,7 +141,8 @@ def run(
             cname = canonical_name(s.get("name"))
             if not cname or weak_ref_banko_reason(m.get("league"), ref):
                 continue
-            if AN.leg_verdict(notes.get(str(m.get("code"))), cname)["durum"] == "veto":
+            note = notes.get(str(m.get("code")))
+            if AN.matches_fixture(note, m) and AN.leg_verdict(note, cname)["durum"] == "veto":
                 continue
             if kadro_karar(m.get("research"), cname)["karar"] == "veto":
                 continue

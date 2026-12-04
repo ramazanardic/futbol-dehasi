@@ -257,3 +257,27 @@ def test_not_uret_empty_pool_is_zero_not_error(tmp_path, capsys):
     data = json.loads(out)
     assert data["notlar"] == [] and data["arastirilan"] == 0 and data["bos_kabuk"] == 0
     assert data["uyari"] == "eşleşen maç yok"
+
+
+@pytest.mark.parametrize("identity_change", ["teams", "kickoff", "missing_kickoff"])
+def test_unbound_or_other_fixture_note_cannot_veto_candidates(identity_change):
+    note = _note([{"secim": "*", "karar": "veto", "gerekce": "özel not"}])
+    assert not _legs({"1": note})
+    if identity_change == "teams":
+        note["mac"]["ev"] = "Başka takım"
+    elif identity_change == "kickoff":
+        note["mac"]["saat"] = "2026-11-28T22:00:00+03:00"
+    else:
+        note["mac"]["saat"] = None
+    assert set(_legs({"1": note})) == set(_legs(None))
+    assert "VETO" not in "\n".join(kupon.research_notes_section({"1": note}, [_match()]))
+
+
+def test_matching_note_retained_when_same_code_has_another_fixture_on_disk(tmp_path):
+    correct = _note([{"secim": "MS 1", "karar": "veto", "gerekce": "eşleşen not"}])
+    wrong = _note([{"secim": "MS 1", "karar": "veto", "gerekce": "yanlış not"}])
+    wrong["mac"]["ev"] = "ZZ Başka takım"
+    AN.save(correct, "2026-11-28", tmp_path)
+    AN.save(wrong, "2026-11-28", tmp_path)
+    selected = AN.load_day("2026-11-28", tmp_path, matches=[_match()])
+    assert selected["1"]["bacak_kararlari"][0]["gerekce"] == "eşleşen not"
