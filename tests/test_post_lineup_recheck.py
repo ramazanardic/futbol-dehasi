@@ -116,3 +116,14 @@ def test_opt_in_command_batches_only_confirmed_active_legs(tmp_path, monkeypatch
     assert report["status"] == ("refreshed" if complete else "lineup_unverified")
     assert calls == ([{1}] if complete else [])
     assert placed.read_text() == "original"
+
+
+def test_price_refresh_is_not_attributed_to_players_and_requires_exact_sharp_source():
+    result = R.compare_leg(LEG, KO, NOW, NOW + timedelta(minutes=2), price())
+    assert result["comparison_kind"] == "market_refresh"
+    assert result["player_impact_measured"] is False
+    fake = price()
+    fake["selections"][0]["clv_ref_source"] = "Pinnacle not an approved source"
+    fake["selections"][0]["reference_members"][0]["source"] = fake["selections"][0]["clv_ref_source"]
+    rejected = R.compare_leg(LEG, KO, NOW, NOW + timedelta(minutes=2), fake)
+    assert rejected["status"] != "refreshed"

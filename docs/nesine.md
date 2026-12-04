@@ -276,3 +276,9 @@ Yalnızca **ücretsiz, anahtarsız ve kotasız** kaynaklar kullanılır (19 Kas�
 
 GitHub Actions gizli depolarda aylık 2.000 dakika ücretsiz; bu iş çalışma başına ~1 dakika,
 günde 5 çalışma → ayda ~150 dakika. Engelli kaynaklara yurt dışından erişme kararı kullanıcınındır.
+
+`ilk11` çıktısında `comparison_kind=market_refresh` ve
+`player_impact_measured=false` alanları, aynı seçimin iki farklı zamandaki
+piyasa olasılıklarının tek başına oyuncu etkisi kanıtı olmadığını belirtir.
+FotMob'da yalnız açıkça doğrulanmış ve oyuncu kimlikleriyle eksiksiz iki ilk 11
+kadro olarak işaretlenir; kısmi, tekrarlı ve belirsiz kadrolar kesin sayılmaz.
