@@ -57,12 +57,16 @@ def _day(tmp_path, kick_iso, p_now, odds_now=1.50, flags=None):
     day = tmp_path / "2026-11-20"
     day.mkdir(exist_ok=True)
     leg = {"code": 1, "key": "13|3.5 Alt|0", "kickoff": kick_iso[:16].replace("T", " "), "match": "A - B",
-           "market": "3,5 Gol Alt/Üst", "selection": "3,5 Alt", "odds": 1.50, "p": 0.62}
+           "market": "3,5 Gol Alt/Üst", "selection": "3,5 Alt", "odds": 1.50, "p": 0.62, "p_raw": .62,
+           "opening_reference": {"source": "Smarkets (borsa)", "at": "2026-11-20T18:00:00+03:00", "fair_prob": .62}}
     (day / "kupon_5x_0851.json").write_text(json.dumps({"coupons": [{"legs": [leg]}]}), encoding="utf-8")
     match = {"code": 1, "home": "A", "away": "B", "kickoff_iso": kick_iso, "status": "fiyatlandı",
              "nesine_captured_utc": "2026-11-20T20:59:00+03:00", "reference": "Matchbook + Smarkets",
              "research": {"flags": flags or []},
-             "selections": [{"key": "13|3.5 Alt|0", "fair_prob": p_now, "odds": odds_now}]}
+             "selections": [{"key": "13|3.5 Alt|0", "fair_prob": p_now, "odds": odds_now,
+                             "direct": True, "clv_ref_source": "Smarkets (borsa)",
+                             "reference_members": [{"source": "Smarkets (borsa)", "at": "2026-11-20T20:58:00+03:00"}],
+                             "ref_fetched_utc": "2026-11-20T20:58:00+03:00"}]}
     (day / "nesine_global.json").write_text(json.dumps({"generated_at": "2026-11-20T21:00:00+03:00", "matches": [match]}), encoding="utf-8")
 
 
@@ -72,13 +76,13 @@ def test_check_warns_on_probability_drop_without_recording_fake_clv(tmp_path, mo
     _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.56)
     now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
     rows, clv = kontrol.check("2026-11-20", now)
-    assert rows[0]["warn"] == ["olasılık 6 puan düştü"]
+    assert rows[0]["warn"] == ["ham piyasa olasılığı 6 puan düştü"]
     assert rows[0]["new_warn"] == rows[0]["warn"]
     assert clv == {}
     assert not (tmp_path / "2026-11-20" / "kupon_clv.json").exists()
-    # a second run does not re-alert the same warning
+    # Merely computing a report is not confirmation that anyone was notified.
     rows, _ = kontrol.check("2026-11-20", now)
-    assert rows[0]["warn"] and not rows[0]["new_warn"]
+    assert rows[0]["new_warn"] == rows[0]["warn"]
 
 
 def test_check_floor_odds_and_flags(tmp_path, monkeypatch):
@@ -87,7 +91,7 @@ def test_check_floor_odds_and_flags(tmp_path, monkeypatch):
     _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=0.50, odds_now=1.18, flags=["TM: golcü eksik"])
     rows, _ = kontrol.check("2026-11-20", dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI))
     w = rows[0]["warn"]
-    assert any("%55 altına" in x for x in w) and any("1,20 altında" in x for x in w) and "uyarı: TM: golcü eksik" in w
+    assert any("12 puan düştü" in x for x in w) and any("1,20 altında" in x for x in w) and "uyarı: TM: golcü eksik" in w
 
 
 def test_watcher_ignores_legacy_clv_even_after_kickoff(tmp_path, monkeypatch):
@@ -532,3 +536,57 @@ def test_watcher_never_uses_stale_or_duplicate_analysis(tmp_path, monkeypatch):
     snap.write_text(json.dumps(payload))
     rows, _ = kontrol.check(day.name, dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI))
     assert rows[0]["p_now"] is None and rows[0]["odds_now"] is None and any("kimliği" in w for w in rows[0]["warn"])
+
+
+def test_normal_watcher_uses_same_probability_layer_and_checks_quote_clock(tmp_path, monkeypatch):
+    monkeypatch.setattr(kontrol, "DAILY", tmp_path)
+    monkeypatch.setattr(kontrol, "AREA", tmp_path)
+    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=.58)
+    day = tmp_path / "2026-11-20"
+    coupon_path = day / "kupon_5x_0851.json"
+    coupon = json.loads(coupon_path.read_text())
+    leg = coupon["coupons"][0]["legs"][0]
+    leg["p"] = .78  # calibrated P is never compared to the raw current .58
+    coupon_path.write_text(json.dumps(coupon))
+    now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
+    rows, _ = kontrol.check(day.name, now)
+    assert not any("puan düştü" in w for w in rows[0]["warn"])
+    assert rows[0]["p_then_raw"] == .62 and rows[0]["p_now"] == .58
+    path = day / "nesine_global.json"
+    payload = json.loads(path.read_text())
+    sel = payload["matches"][0]["selections"][0]
+    sel["ref_fetched_utc"] = "2026-11-20T10:00:00+03:00"
+    sel["reference_members"][0]["at"] = sel["ref_fetched_utc"]
+    path.write_text(json.dumps(payload))
+    rows, _ = kontrol.check(day.name, now)
+    assert rows[0]["p_now"] is None and rows[0]["odds_now"] == 1.50
+
+
+def test_silent_or_failed_watch_delivery_does_not_consume_next_alert(tmp_path, monkeypatch):
+    monkeypatch.setattr(kontrol, "DAILY", tmp_path)
+    monkeypatch.setattr(kontrol, "AREA", tmp_path)
+    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=.50)
+    now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
+    rows, _ = kontrol.check("2026-11-20", now)
+    assert rows[0]["new_warn"]
+    rows, _ = kontrol.check("2026-11-20", now)
+    assert rows[0]["new_warn"]
+    active = {"kupon_5x_0851"}
+    assert kontrol.deliver_watch_alerts("2026-11-20", rows, active, now, sender=lambda _: False) == 0
+    assert kontrol.deliver_watch_alerts("2026-11-20", rows, active, now, sender=lambda _: True) == 1
+    assert kontrol.deliver_watch_alerts("2026-11-20", rows, active, now, sender=lambda _: True) == 0
+
+
+def test_watcher_rejects_mismatched_source_comparison(tmp_path, monkeypatch):
+    monkeypatch.setattr(kontrol, "DAILY", tmp_path)
+    monkeypatch.setattr(kontrol, "AREA", tmp_path)
+    _day(tmp_path, "2026-11-20T22:00:00+03:00", p_now=.50)
+    day = tmp_path / "2026-11-20"
+    old_path = day / "kupon_5x_0851.json"
+    payload = json.loads(old_path.read_text())
+    payload["coupons"][0]["legs"][0]["opening_reference"]["source"] = "Matchbook (borsa)"
+    old_path.write_text(json.dumps(payload))
+    now = dt.datetime(2026, 11, 20, 21, 0, tzinfo=TSI)
+    rows, _ = kontrol.check(day.name, now)
+    assert rows[0]["p_now"] == .50 and rows[0]["p_then_raw"] is None
+    assert not any("puan düştü" in w for w in rows[0]["warn"])
