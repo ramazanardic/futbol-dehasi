@@ -22,7 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from nesine_global import is_sharp_source  # noqa: E402
 import nesine_kupon as NK  # noqa: E402
 from quantfoot.data import arastirma_notu as AN
 from quantfoot.data.kadro_kontrol import kadro_karar
@@ -47,6 +46,29 @@ TSI = dt.timezone(dt.timedelta(hours=3))
 def _price_is_stale(ref_fetched_utc: str | None, now: dt.datetime, max_age_h: float) -> bool:
     age = NK.price_age_hours({"ref_fetched_utc": ref_fetched_utc}, now)
     return age is None or not 0 <= age <= max_age_h
+
+
+def _reference_sources(match: dict, selection: dict) -> tuple[str, ...]:
+    """Validate exact contributors, not just the match headline."""
+    owner = selection if "reference_members" in selection else match
+    if "reference_members" not in owner:
+        refs = (match.get("reference"),)
+    else:
+        members = owner["reference_members"]
+        if not isinstance(members, list) or not members or not all(isinstance(x, dict) for x in members):
+            return ()
+        refs = tuple(x.get("source") for x in members)
+    if not all(isinstance(ref, str) and NK.KM.is_known_sharp_ref(ref) for ref in refs):
+        return ()
+    return tuple(dict.fromkeys(refs))
+
+
+def _probability(value) -> float | None:
+    try:
+        p = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return p if 0 <= p <= 1 else None
 
 
 def run(
@@ -82,7 +104,7 @@ def run(
         if is_uncalibrated_competition(m.get("league")):
             continue
         ref = m.get("reference")
-        if not isinstance(ref, str) or not is_sharp_source(ref) or open_exposure.get(str(m.get("code")), 0):
+        if not isinstance(ref, str) or not NK.KM.is_known_sharp_ref(ref) or open_exposure.get(str(m.get("code")), 0):
             continue
         if only_upcoming:
             try:
@@ -96,22 +118,25 @@ def run(
                 continue
         if m.get("research_block") or m.get("betting_ok") is False:
             continue
-        p_over25 = next((float(x["fair_prob"]) for x in m.get("selections") or [] if x.get("name") == "2.5 Üst"), None)
+        p_over25 = next((_probability(x.get("fair_prob")) for x in m.get("selections") or [] if x.get("name") == "2.5 Üst"), None)
         f1x2 = m.get("fair_1x2")
-        p_draw = float(f1x2[1]) if isinstance(f1x2, (list, tuple)) and len(f1x2) == 3 and f1x2[1] is not None else None
+        p_draw = _probability(f1x2[1]) if isinstance(f1x2, (list, tuple)) and len(f1x2) == 3 else None
         for s in m.get("selections") or []:
             age = NK.price_age_hours(m, now, s)
-            if age is None or not 0 <= age <= max_price_age_h:
+            if age is None or not 0 <= age <= max_price_age_h or not _reference_sources(m, s):
                 continue
             try:
                 quote = NK.confirmed_quote(live, int(m["code"]), s.get("key"), ko, now)
                 if quote is None:
                     continue
                 o = quote.price
-                raw_p = float(s.get("fair_prob") or 0.0)
-            except (KeyError, ValueError, TypeError):
+                raw_p = _probability(s.get("fair_prob"))
+                mbs = int(s.get("mbs") or m.get("mbs") or 1)
+                cons_disp = m.get("consensus_dispersion") or {}
+                disp_std = float(cons_disp.get("max_prob_std") or 0.0) if isinstance(cons_disp, dict) else 0.0
+            except (KeyError, ValueError, TypeError, OverflowError):
                 continue
-            if not math.isfinite(o) or o < S.MIN_LEG_ODDS or not 0 < raw_p <= 1:
+            if not math.isfinite(o) or o < S.MIN_LEG_ODDS or raw_p is None or raw_p <= 0:
                 continue
             cname = canonical_name(s.get("name"))
             if not cname or weak_ref_banko_reason(m.get("league"), ref):
@@ -139,8 +164,6 @@ def run(
             ev = p * o - 1.0
             if not 0 <= p <= 1 or p < min_p or ev > S.MAX_PLAUSIBLE_EV or policy_reason(cname, p, m.get("league"), banko=True):
                 continue
-            cons_disp = m.get("consensus_dispersion") or {}
-            disp_std = float(cons_disp.get("max_prob_std") or 0.0) if isinstance(cons_disp, dict) else 0.0
             leg = (
                 SystemLeg(
                     match_id=str(m["code"]),
@@ -148,7 +171,7 @@ def run(
                     name=cname,
                     odds=o,
                     p=round(p, 5),
-                    mbs=int(s.get("mbs") or m.get("mbs") or 1),
+                    mbs=mbs,
                     kickoff=str(m.get("kickoff") or ""),
                     league=str(m.get("league") or ""),
                     consensus_dispersion=disp_std,
@@ -188,7 +211,7 @@ def run(
                 if quote is None or quote.price != leg.odds or age is None or not 0 <= age <= max_price_age_h:
                     failed = True
                 else:
-                    evidence[leg] = {"key": s["key"], **NK.quote_fields(quote)}
+                    evidence[leg] = {"key": s["key"], "reference_sources": list(_reference_sources(m, s)), **NK.quote_fields(quote)}
         if failed or not guard.audit().ok:
             plan = replace(plan, tickets=(), total_staked_tl=0.0, daily_risk_pct=0.0,
                            notes=(*plan.notes, "Son canlı fiyat veya portföy doğrulanamadı; öneri ve kasa payı yok."))
@@ -198,7 +221,7 @@ def run(
     lines = [
         f"# {date} — Kasa Koruma Planı ({now:%H:%M} TSİ)",
         "",
-        f"- **Kasa:** {plan.bankroll_tl:,.0f} TL · **Günlük toplam risk:** **{plan.total_staked_tl:,.0f} TL (%{plan.daily_risk_pct:.1f})** "
+        f"- **Kasa:** {plan.bankroll_tl:,.0f} TL · **Günlük toplam risk:** **{plan.total_staked_tl:,.2f} TL (%{plan.daily_risk_pct:.1f})** "
         f"(tavan %10, kupon başına tavan %3)",
         f"- **Filtreler:** v4 `market_diagnosis` temiz · `EV ≥ %{100*min_ev:+.1f}` · `P ≥ %{100*min_p:.0f}` · "
         f"{legs_per_ticket} maç/kupon · **sıfır ortak maç (çapraz çöküş kilidi)**",
@@ -212,7 +235,7 @@ def run(
 
     for t in plan.tickets:
         lines += [
-            f"## Kupon #{t.ticket_no} — Oran **{t.total_odds:.2f}** · Tutar **{t.stake_tl:.0f} TL** · "
+            f"## Kupon #{t.ticket_no} — Oran **{t.total_odds:.2f}** · Tutar **{t.stake_tl:.2f} TL** · "
             f"Olası Ödeme **{t.potential_payout_tl:.2f} TL** · P **%{100*t.p_win:.1f}** · EV **%{100*t.ev:+.1f}**",
             "",
             "| Saat | Lig | Maç | Seçim | Oran | Global P | EV | MBS |",

@@ -286,3 +286,39 @@ def test_quote_cannot_come_from_the_future(source, minutes, expected):
     decision = dt.datetime.now(nk.TSI)
     book = _book(nk, rows, observed_at=decision + dt.timedelta(minutes=minutes))
     assert bool(nk.confirmed_quote(book, 1, "k1", rows[0]["kickoff_iso"], decision)) == expected
+
+
+@pytest.mark.parametrize("source_name, expected", [("Betfair (TheOddsAPI)", True), ("Pinnacle Not A Source", False)])
+def test_kasa_uses_verified_selection_source_not_match_headline(source, monkeypatch, source_name, expected):
+    nk, rows, area = source
+    import kasa_koruma as kk
+    monkeypatch.setattr(kk, "ai_area", lambda _: area)
+    for row in rows:
+        row["selections"][0]["reference_members"] = [{"source": source_name, "at": row["ref_fetched_utc"]}]
+    book = _book(nk, rows)
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (book, {}))
+    day = area / dt.datetime.now(nk.TSI).date().isoformat()
+    day.mkdir(parents=True)
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    plan, _, path = kk.run(day.name)
+    assert bool(plan.tickets) is expected
+    if expected:
+        for ticket in json.loads(path.read_text())["tickets"]:
+            for leg in ticket["legs"]:
+                assert leg["reference_sources"] == [source_name]
+
+
+def test_kasa_bad_context_does_not_abort_remaining_fixtures(source, monkeypatch):
+    nk, rows, area = source
+    import kasa_koruma as kk
+    monkeypatch.setattr(kk, "ai_area", lambda _: area)
+    rows[0]["fair_1x2"] = [.8, "invalid", .1]
+    rows[0]["selections"][0]["mbs"] = "invalid"
+    book = _book(nk, rows)
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (book, {}))
+    day = area / dt.datetime.now(nk.TSI).date().isoformat()
+    day.mkdir(parents=True)
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    plan, _, _ = kk.run(day.name, legs_per_ticket=2)
+    assert plan.tickets
+    assert {leg.match_id for t in plan.tickets for leg in t.legs} == {"2", "3"}
