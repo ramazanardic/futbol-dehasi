@@ -64,6 +64,7 @@ def compare_leg(leg, kickoff, lineup_seen, now, fresh):
     old = _number(leg.get("p_raw"))
     old = old if old is not None and 0 < old < 1 else None
     row = {"code": leg["code"], "match": leg["match"], "selection": leg.get("selection"),
+           "key": leg.get("key"), "kickoff_iso": kickoff.isoformat(), "same_reference_source": False,
            "old_p": old, "new_p": None, "delta_pp": None, "odds": None,
            "lineup_seen": lineup_seen.isoformat(), "status": "fresh_price_unverified",
            "comparison_kind": "market_refresh", "player_impact_measured": False}
@@ -91,11 +92,19 @@ def compare_leg(leg, kickoff, lineup_seen, now, fresh):
         return row
     member = members[0]
     ref_at = aware_timestamp(member.get("at")) if isinstance(member, dict) else None
-    if (ref_at is None or member.get("source") != source or ref_at < lineup_seen
+    if (ref_at is None or member.get("source") != source or ref_at < lineup_seen or ref_at > captured
             or not timedelta() <= now - ref_at <= MAX_AGE):
         return row
     p, odds = _number(pick.get("fair_prob")), _number(pick.get("odds"))
     if p is None or not 0 < p < 1 or odds is None or odds <= 1:
         return row
+    opening = leg.get("opening_reference")
+    comparable = False
+    if isinstance(opening, dict):
+        old_at = aware_timestamp(opening.get("at"))
+        original_p = _number(opening.get("fair_prob"))
+        comparable = (opening.get("source") == source and old_at is not None and old_at < lineup_seen
+                      and original_p is not None and abs(old - original_p) <= 1e-6)
     return {**row, "status": "refreshed", "new_p": p, "delta_pp": round((p - old) * 100, 3),
+            "same_reference_source": comparable,
             "odds": odds, "source": source, "price_at": ref_at.isoformat(), "nesine_at": captured.isoformat()}

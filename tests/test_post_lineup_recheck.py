@@ -51,7 +51,7 @@ def test_compare_raw_to_raw_without_rewriting_leg():
 
 
 @pytest.mark.parametrize("fresh", [
-    price(-1), price(ref_minutes=-1), price(ref_minutes=3), price(key="2|MS 1|0"),
+    price(-1), price(ref_minutes=-1), price(ref_minutes=3), price(ref_minutes=1.5), price(key="2|MS 1|0"),
     price(p=float("nan")), price(home="Wrong"),
     price(status="Nesine-only"), price(3), price(selections=[]),
 ])
@@ -127,3 +127,14 @@ def test_price_refresh_is_not_attributed_to_players_and_requires_exact_sharp_sou
     fake["selections"][0]["reference_members"][0]["source"] = fake["selections"][0]["clv_ref_source"]
     rejected = R.compare_leg(LEG, KO, NOW, NOW + timedelta(minutes=2), fake)
     assert rejected["status"] != "refreshed"
+
+
+def test_same_reference_evidence_required_for_an_alert_comparison():
+    p = price()
+    correct = {"source": p["selections"][0]["clv_ref_source"], "fair_prob": LEG["p_raw"],
+               "at": (NOW - timedelta(minutes=10)).isoformat()}
+    for opening, expected in [(None, False), (correct, True), ({**correct, "fair_prob": .95}, False),
+                              ({**correct, "source": "Matchbook (borsa)"}, False)]:
+        report = R.compare_leg({**LEG, "opening_reference": opening}, KO, NOW, NOW + timedelta(minutes=2), p)
+        assert report["same_reference_source"] is expected
+        assert report["status"] == "refreshed"

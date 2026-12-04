@@ -3,8 +3,8 @@
     python scripts/izle.py            # kupon kontrolü + ilk 11 yeniden fiyatlama + oran fırsatları
 
 1. ``kupon_kontrol.py kontrol``: yürürlükteki kuponların bacaklarını canlı oran ve açıklanan kadroyla denetler.
-2. ``kupon_kontrol.py ilk11 --bildir``: ilk 11 açıklanınca bacakları taze keskin fiyatla yeniden hesaplar; P'si
-   5+ puan düşen ya da %70 altına inen bacak için uyarı gönderir (kupon değiştirilmez).
+2. ``kupon_kontrol.py ilk11 --bildir``: ilk 11 açıklanınca bacakları taze keskin fiyatla yeniden hesaplar; aynı kaynakta ham piyasa olasılığı
+   5+ puan düşen bacak için uyarı gönderir (kupon değiştirilmez).
 3. ``oran_firsat.py``: Nesine'nin keskin adil fiyatın üstünde verdiği seçimler (``NTFY_TOPIC`` varsa bildirim).
 
 Uyarılar Telegram (``notify_telegram``), ``NTFY_TOPIC`` (ntfy uygulaması) ve Windows açılır penceresiyle gider.

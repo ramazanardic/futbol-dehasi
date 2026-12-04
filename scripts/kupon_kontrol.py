@@ -350,26 +350,31 @@ def _closing_for_leg(closes, leg: dict) -> dict | None:
     return matching[0] if len(matching) == 1 else None
 
 
-def _notify(text: str) -> None:
+def _notify(text: str) -> bool:
+    delivered = False
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if topic:  # telefona anlık bildirim (ntfy uygulaması); konu adını kullanıcı seçer
         try:
             import requests  # noqa: PLC0415
             requests.post(f"https://ntfy.sh/{topic}", data=text.encode("utf-8"), timeout=15,
                           headers={"Title": "QuantFoot kupon uyarisi"}).raise_for_status()
-        except Exception:  # noqa: BLE001 - optional channel
-            logging.getLogger(__name__).warning("ntfy bildirimi gönderilemedi", exc_info=True)
+            delivered = True
+        except Exception as exc:  # noqa: BLE001 - optional channel
+            logging.getLogger(__name__).warning("ntfy bildirimi gönderilemedi: %s", type(exc).__name__)
     try:
         sys.path.insert(0, str(ROOT / "scripts"))
         from notify_telegram import send_telegram_message  # noqa: PLC0415
-        send_telegram_message(text)
-    except Exception:  # noqa: BLE001 - optional channel
-        logging.getLogger(__name__).warning("Telegram bildirimi gönderilemedi", exc_info=True)
+        delivered = bool(send_telegram_message(text)) or delivered
+    except Exception as exc:  # noqa: BLE001 - optional channel
+        logging.getLogger(__name__).warning("Telegram bildirimi gönderilemedi: %s", type(exc).__name__)
     if os.name == "nt":
         try:
-            subprocess.run(["msg", os.environ.get("USERNAME", "*"), "/TIME:900", text[:250]], capture_output=True, timeout=30)
+            result = subprocess.run(["msg", os.environ.get("USERNAME", "*"), "/TIME:900", text[:250]],
+                                    capture_output=True, timeout=30)
+            delivered = delivered or (result.returncode == 0 and len(text) <= 250)
         except (OSError, subprocess.SubprocessError):
             logging.getLogger(__name__).warning("Windows msg uyarısı gönderilemedi", exc_info=True)
+    return delivered
 
 
 def cmd_kontrol(date: str, notify: bool = True) -> None:
@@ -431,17 +436,43 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
 LINEUP_ALERT_DROP_PP = 5.0
 
 
-def lineup_alerts(checks: list[dict], floor: float = 0.70, drop_pp: float = LINEUP_ALERT_DROP_PP) -> list[str]:
-    """İlk 11 sonrası taze keskin fiyatta olasılığı ``drop_pp`` puan düşen ya da banko tabanının altına inen bacaklar."""
-    out = []
+def _lineup_alert_entries(checks, drop_pp):
+    """Only like-for-like raw sharp-market moves, never the calibrated banko threshold."""
     for c in checks:
-        if c.get("status") != "refreshed":
+        if c.get("status") != "refreshed" or c.get("same_reference_source") is not True:
             continue
-        if c["delta_pp"] <= -drop_pp or c["new_p"] < floor:
-            out.append(f"{c['match']} {c.get('selection')}: P %{100 * c['old_p']:.0f} → %{100 * c['new_p']:.0f} "
-                       f"(ilk 11 sonrası, oran {c['odds']:.2f})")
-    return out
+        old, new, odds = (_number(c.get(k)) for k in ("old_p", "new_p", "odds"))
+        kickoff = aware_timestamp(c.get("kickoff_iso"))
+        if (old is None or new is None or not 0 < old < 1 or not 0 < new < 1 or odds is None or odds <= 1
+                or not c.get("code") or not c.get("key") or kickoff is None or not c.get("match")):
+            continue
+        if round((old - new) * 100, 3) >= drop_pp:
+            identity = json.dumps([c["code"], kickoff.isoformat(), c["key"]], separators=(",", ":"))
+            yield identity, (f"{c['match']} {c.get('selection')}: ham piyasa P %{100 * old:.0f} → %{100 * new:.0f} "
+                             f"(ilk 11 sonrası, aynı kaynak, oran {odds:.2f})")
 
+
+def lineup_alerts(checks: list[dict], drop_pp: float = LINEUP_ALERT_DROP_PP) -> list[str]:
+    return [message for _, message in _lineup_alert_entries(checks, drop_pp)]
+
+
+def deliver_lineup_alerts(checks, sent_path, *, sender=None):
+    if sender is None:
+        sender = _notify
+    entries = list(_lineup_alert_entries(checks, LINEUP_ALERT_DROP_PP))
+    if not entries:
+        return 0
+    sent_path.parent.mkdir(parents=True, exist_ok=True)
+    delivered = 0
+    with FileLock(str(sent_path) + ".lock", timeout=15):
+        old = _load(sent_path)
+        sent = {k for k in old if isinstance(k, str)} if isinstance(old, list) else set()
+        for key, message in entries:
+            if key not in sent and sender(f"İlk 11 sonrası oran hareketi: {message}") is True:
+                sent.add(key)
+                _save_alert_state(sent_path, sorted(sent))
+                delivered += 1
+    return delivered
 
 def cmd_ilk11(date: str, *, shadow_out: Path | None = None) -> list[dict]:
     """Opt-in check: confirmed ESPN line-ups trigger one targeted, in-memory pricing batch."""
@@ -557,7 +588,7 @@ def main() -> None:
     lineup.add_argument("--date", default=betting_day())
     lineup.add_argument("--golge-dosya", type=Path, help="Kadro etki testi için yeni yerel tahmin paketi")
     lineup.add_argument("--bildir", action="store_true",
-                        help=f"P'si {LINEUP_ALERT_DROP_PP:g}+ puan düşen ya da %70 altına inen bacak için uyarı gönder")
+                        help=f"Aynı kaynakta ham piyasa P’si {LINEUP_ALERT_DROP_PP:g}+ puan düşerse uyarı gönder")
     sub.add_parser("ozet")
     args = ap.parse_args()
     if args.cmd == "kontrol":
@@ -568,18 +599,9 @@ def main() -> None:
         except FileExistsError:
             ap.error("Gölge dosyası mevcut; üzerine yazılmaz")
         print(json.dumps({"checks": checks}, ensure_ascii=True))
-        alerts = lineup_alerts(checks)
-        if alerts and args.bildir:
+        if args.bildir:
             sent_path = Path(AREA / args.date / "kupon_kontrol_ilk11_bildirim.json")
-            try:
-                sent = set(json.loads(sent_path.read_text(encoding="utf-8")))
-            except (OSError, ValueError):
-                sent = set()
-            new = [a for a in alerts if a.split(": P ")[0] not in sent]  # one alert per leg
-            if new:
-                _notify("İlk 11 sonrası düşen bacak: " + " | ".join(new))
-                sent |= {a.split(": P ")[0] for a in new}
-                sent_path.write_text(json.dumps(sorted(sent), ensure_ascii=False), encoding="utf-8")
+            deliver_lineup_alerts(checks, sent_path)
     else:
         cmd_ozet()
 
