@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
+from quantfoot.data.arsiv import espn_completed_phase, espn_score_status
 from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution
 from quantfoot.markets.goal_markets import goal_probability
 
@@ -37,7 +38,9 @@ _DNB = re.compile(r"(?:DNB|Beraberlikte İade)\s+(Ev|Dep|1|2)", re.IGNORECASE)
 _ASIAN_TOTAL = re.compile(rf"(?:(Asya)\s+)?{_LINE}\s+(Üst|Alt)", re.IGNORECASE)
 _UNSETTLED = {"ABD", "CANC", "PST", "SUSP", "AWD", "WO", "VOID", "İPT", "TATİL", "LIVE", "KSL.",
               "STATUS_IN_PROGRESS", "STATUS_SCHEDULED", "STATUS_POSTPONED", "STATUS_CANCELED",
-              "STATUS_ABANDONED", "STATUS_SUSPENDED"}
+              "STATUS_ABANDONED", "STATUS_SUSPENDED", "STATUS_FORFEIT", "STATUS_AWARDED",
+              "STATUS_WALKOVER", "STATUS_CANCELLED", "ABANDONED", "POSTPONED", "CANCELED",
+              "CANCELLED", "SUSPENDED", "FORFEIT", "FORFEITED", "AWARDED", "WALKOVER"}
 
 
 def _unwrap(name: str) -> tuple[str, bool]:
@@ -316,7 +319,9 @@ def settle_selection(
         return None
     if half is not None and any(i > f for i, f in zip(half, ft)):
         raise ValueError(f"İY skoru maç sonu skorunu aşamaz: İY {ht}, MS {ft90}")
-    if stats and str(stats.get("status", "")).upper() in ("UZT", "AET", "PEN", "AP") and stats.get("stats_regulation") is not True:
+    status = str((stats or {}).get("status") or "").upper()
+    if ((status in ("UZT", "AP", "AFTER PENALTIES", "AFTER PENALTY SHOOTOUT") or espn_score_status(status) in ("AET", "PEN"))
+            and (stats or {}).get("stats_regulation") is not True):
         stats = {**stats, "corners": None, "yellows": None, "reds": None}
         corners = yellows = reds = None
     st = stats_from(stats, corners=corners, corners_ht=corners_ht, yellows=yellows, reds=reds)
@@ -369,10 +374,8 @@ def parse_espn_boxscore(payload: dict) -> dict:
             raw = stat.get("displayValue")
             if raw is None:
                 raw = stat.get("value")
-            try:
-                vals[key] = int(float(raw))
-            except (TypeError, ValueError):
-                continue
+            if (count := _espn_count(raw)) is not None:
+                vals[key] = count
         if side:
             sides[side] = vals
     home, away = sides.get("home") or {}, sides.get("away") or {}
@@ -398,33 +401,84 @@ def merge_stats(target: dict, source: dict | None) -> dict:
     return target
 
 
+def _espn_count(value) -> int | None:
+    # ESPN's numeric value can be an integral float. Never round, default, or accept booleans.
+    if type(value) is float and math.isfinite(value) and value.is_integer():
+        value = int(value)
+    pair = _pair((value, 0))
+    return pair[0] if pair else None
+
+
+def _espn_regulation_periods(side: dict, phase: str) -> tuple[int | None, int | None]:
+    rows = side.get("linescores")
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        return None, None
+    if any("period" in row for row in rows):
+        lookup: dict[int, dict] = {}
+        for row in rows:
+            period = _espn_count(row.get("period"))
+            if not period or period in lookup:
+                return None, None
+            lookup[period] = row
+        rows = [lookup.get(1, {}), lookup.get(2, {})]
+    elif phase == "FT" and len(rows) > 2:
+        return None, None  # an unlabelled third period contradicts ordinary regulation FT
+
+    def read(row: dict) -> int | None:
+        raw = [row[key] for key in ("displayValue", "value") if row.get(key) is not None]
+        scores = [_espn_count(value) for value in raw]
+        return scores[0] if scores and scores[0] is not None and len(set(scores)) == 1 else None
+
+    return (read(rows[0]) if rows else None, read(rows[1]) if len(rows) > 1 else None)
+
+
 def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 15.0) -> dict:
-    """Fetch score and, when the boxscore has them, corner/card totals for one ESPN event."""
+    """Fetch explicit regulation score evidence, and FT-only boxscore counts."""
     rec: dict = {"completed": False, "status": None}
     if not str(event_id).isdigit():
         rec["status"] = "ESPN dışı maç (manuel sonuç gerekli)"
         return rec
-    for s in [x for x in (slug, "all") if x]:
+    for s in dict.fromkeys(x for x in (slug, "all") if x):
         try:
             r = requests.get(ESPN_SUMMARY.format(slug=s), params={"event": event_id}, timeout=timeout)
             if r.status_code != 200:
                 continue
             data = r.json()
             comp = data["header"]["competitions"][0]
-        except Exception as exc:  # network error or unexpected payload: leave pending
-            rec["status"] = f"hata: {exc}"
-            continue
-        st = comp["status"]["type"]
-        sides = {
-            c["homeAway"]: [int(float(x.get("displayValue", 0) or 0)) for x in c.get("linescores", [])]
-            for c in comp["competitors"]
-        }
-        h, a = sides.get("home", []), sides.get("away", [])
-        rec["status"] = st.get("detail")
-        if st.get("completed") and len(h) >= 2 and len(a) >= 2:
-            rec.update(completed=True, ht=[h[0], a[0]], ft90=[h[0] + h[1], a[0] + a[1]])
-            rec.update(parse_espn_boxscore(data))
-        return rec
+            st = comp["status"]["type"]
+            if not isinstance(st, dict):
+                continue
+            phase = espn_completed_phase(st)
+            rec["status"] = phase or st.get("name") or st.get("detail")
+            if phase is None:
+                return rec
+            competitors = comp.get("competitors")
+            if not isinstance(competitors, list) or len(competitors) != 2:
+                return rec
+            sides = {side.get("homeAway"): side for side in competitors if isinstance(side, dict)}
+            if set(sides) != {"home", "away"}:
+                return rec
+            h, a = sides["home"], sides["away"]
+            h1, h2 = _espn_regulation_periods(h, phase)
+            a1, a2 = _espn_regulation_periods(a, phase)
+            half = _pair((h1, a1))
+            by_period = (h1 + h2, a1 + a2) if None not in (h1, h2, a1, a2) else None
+            totals = _pair((_espn_count(h.get("score")), _espn_count(a.get("score")))) if phase == "FT" else None
+            if by_period is not None and totals is not None and by_period != totals:
+                rec["result_conflict"] = True
+                return rec
+            ft = by_period or totals
+            if ft is None:
+                return rec
+            if half is not None and any(x > y for x, y in zip(half, ft)):
+                rec["result_conflict"] = True
+                return rec
+            rec.update(completed=True, ht=list(half) if half is not None else None, ft90=list(ft))
+            if phase == "FT":
+                rec.update(parse_espn_boxscore(data))
+            return rec
+        except (requests.RequestException, ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
+            return {"completed": False, "status": f"hata: {exc}"}
     return rec
 
 

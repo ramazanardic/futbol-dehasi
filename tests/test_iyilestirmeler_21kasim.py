@@ -155,11 +155,11 @@ def test_family_table_lists_suitable_selections_per_family():
     games = {"home": [{"for": (1, 1), "against": (0, 0), "side": "home"}] * 6,
              "away": [{"for": (0, 0), "against": (1, 0), "side": "away"}] * 6}
     t = {f["family"]: f for f in ba.family_table(m, games)}
-    assert [r["name"] for r in t["Maç sonucu"]["suitable"]] == ["MS 1"]
-    assert t["Maç sonucu"]["suitable"][0]["hist"] == 1.0 and t["Maç sonucu"]["suitable"][0]["verdict"].startswith("✓")
+    assert [r["name"] for r in t["Maç Sonucu"]["suitable"]] == ["MS 1"]
+    assert t["Maç Sonucu"]["suitable"][0]["hist"] == 1.0 and t["Maç Sonucu"]["suitable"][0]["verdict"].startswith("✓")
     assert [r["name"] for r in t["Alt/Üst"]["suitable"]] == ["2.5 Alt"]          # 1.5 Üst: odds under 1.20
-    assert t["Karşılıklı gol"]["suitable"] == [] and t["Karşılıklı gol"]["best_other"]["p"] == 0.45
-    assert ba.best_families(list(t.values()))[0][0] in ("Maç sonucu", "Alt/Üst")
+    assert t["Karşılıklı Gol"]["suitable"] == [] and t["Karşılıklı Gol"]["best_other"]["p"] == 0.45
+    assert ba.best_families(list(t.values()))[0][0] in ("Maç Sonucu", "Alt/Üst")
 
 
 def test_evaluation_row_name_prefers_column_then_label_then_raw():

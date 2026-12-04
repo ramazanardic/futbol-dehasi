@@ -6,6 +6,7 @@ import math
 from kupon_dosyalari import recorded_floor_violations
 from quantfoot.coupons.coupon_rules import banko_shape_violations, leg_decision, portfolio_violations
 from quantfoot.strategy import kupon_modu as KM
+from quantfoot.evaluation.forecast_timing import aware_timestamp
 
 
 def _num(value):
@@ -56,6 +57,14 @@ def audit_saved_coupon(rows, metadata, *, six_leg=False):
     if floor is not None and (type(floor) not in (int, float) or not math.isfinite(floor) or not 0 <= floor <= 1):
         issues.append("talep edilen olasılık tabanı geçersiz")
         return result
+    # Historic records may have neither decision nor quote evidence. Once either
+    # artifact provides any live quote field, verify the complete timeline for
+    # every leg; agreement between the artifacts is not proof of chronology.
+    quote_fields = ("odds_source", "odds_observed_at")
+    modern = ("decision_utc" in metadata
+              or any(any(leg.get(key) for key in quote_fields) for leg in original)
+              or any(any(row.get(key) for key in (*quote_fields, "decision_utc")) for row in rows))
+    decision = aware_timestamp(metadata.get("decision_utc")) if modern else None
     for code, row in zip(csv_codes, rows):
         leg = by_code[code]
         name = str(row.get("secim_adi") or row.get("secim") or "").strip()
@@ -74,6 +83,13 @@ def audit_saved_coupon(rows, metadata, *, six_leg=False):
         expected_clocks["decision_utc"] = metadata.get("decision_utc")
         if any((row.get(k) or None) != (v or None) for k, v in expected_clocks.items()):
             issues.append(f"{code}: zaman veya fiyat kaynağı JSON ve CSV arasında eşleşmedi")
+        if modern:
+            observed = aware_timestamp(leg.get("odds_observed_at"))
+            kickoff = aware_timestamp(leg.get("kickoff_iso"))
+            if leg.get("odds_source") != "nesine_bulletin":
+                issues.append(f"{code}: canlı fiyat kaynağı Nesine bülteni olarak doğrulanamadı")
+            if decision is None or observed is None or kickoff is None or not observed <= decision < kickoff:
+                issues.append(f"{code}: fiyat gözlemi ≤ seçim kararı < maç başlangıcı doğrulanamadı")
         before = _num(leg.get("p_before_rules"))
         csv_before = row.get("kural_oncesi_olasilik")
         if mode == "banko":

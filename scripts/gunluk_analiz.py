@@ -20,7 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nesine_global import (  # noqa: E402
     DAILY,
     NESINE_ONLY_STATUS,
-    PREDICTIONS_FILE,
     TSI,
     classify_price_tier,
     is_sharp_source,
@@ -130,6 +129,7 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
     consensus_kl = cons_disp.get("max_kl_divergence") if isinstance(cons_disp, dict) else None
     has_diag_ctx = has_diag_ctx or bool(m.get("steam_1x2")) or consensus_kl is not None or dead_rubber or ref_card_z is not None
     eligible = []
+    rejected_by_diagnosis = False
     for selection in m["selections"]:
         name = selection["name"]
         direct = bool(selection.get("direct"))
@@ -170,22 +170,25 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
                 p = min(1.0, max(0.0, p + float(diag.residual_adjustment)))
         ev = p * selection["odds"] - 1
         if p >= min_p and ev <= 0.25:
-            eligible.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev, "_diag_ok": diag_ok})
+            if diag_ok:
+                eligible.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev})
+            else:
+                rejected_by_diagnosis = True
     if not eligible:
+        if rejected_by_diagnosis:
+            return None, "araştırma uyarısı: uygun ana seçim yok"
         return None, ("orta güven — %62+ uygun seçim yok" if reason else "1,20+ uygun seçim yok")
     # 22–26 Kas denetimi: yalnız fair_prob sıralaması -%18/-%22 Nesine marjlı türev tuzaklarını seçiyordu.
     # Doğrudan borsa kotasyonuna (+2.0p) ve EV'ye (0.35 * clip(ev, -0.20, 0.10)) ağırlık vererek ağır marjlı tuzakları ele.
     best = max(
         eligible,
         key=lambda s: (
-            bool(s.get("_diag_ok", True)),
             s["fair_prob"] + (0.020 if s.get("direct") else 0.0) + 0.35 * max(-0.20, min(0.10, s["ev"])),
             s["fair_prob"],
             s["odds"],
         ),
     )
-    out_pick = {k: v for k, v in best.items() if k != "_diag_ok"}
-    return out_pick, reason
+    return best, reason
 
 
 def main() -> None:
@@ -196,7 +199,6 @@ def main() -> None:
     args = ap.parse_args()
     d = DAILY / args.tarih
     data = json.loads((d / "nesine_global.json").read_text(encoding="utf-8"))
-    store = json.loads((d / PREDICTIONS_FILE).read_text(encoding="utf-8")) if (d / PREDICTIONS_FILE).exists() else {}
     ms = sorted(data["matches"], key=lambda m: m["kickoff"])
     real_ms = [m for m in ms if (m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))) != "ozel_bahis"]
     sharp_ms = [m for m in real_ms if (m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))) == "keskin"]
@@ -211,21 +213,23 @@ def main() -> None:
              f"(**{len(sharp_ms)}** keskin borsa/Pinnacle/BetInAsia · **{len(book_ms)}** global büro orta güven) · "
              f"düşük güven (yalnız Nesine): **{len(low)}** · fiyatsız: {no_price} · "
              f"canlı araştırma (ESPN + Transfermarkt): **{n_res}** maç.", "",
+             "Global referansı bulunamayan maçlar da aşağıda kalır. Yalnız Nesine verisinden üretilen tahminler düşük "
+             "güvenlidir. Veri yetersizse sayı uydurulmaz. Tablo kupon değildir.", "",
              "Dünkü sonuçlardan uygulanan dersler: **keskin global** fiyatlı maçlar ile **iki takımı da araştırılmış, "
              "uyarısız ve ≥%62 olasılıklı orta güven global büro** (Marathonbet/1XBET) maçları (+2 puan ek belirsizlik "
              "payıyla) kupona aday olabilir; düşük güvenli (yalnız Nesine) tahminler kupona asla girmez; modelden "
              "türetilen İY/MS ve 2. yarı sonucu bacak olmaz.", "",
              "| Saat | Lig | Maç | Kaynak | 1 / X / 2 | Gol (ev-dep) | 2,5Ü | KG | En olası skorlar | En olası İY/MS | "
-             "En güvenilir tercih (Nesine ≥1,20) | Ev (form / TM) | Dep (form / TM) | En yüksek 5 aile olasılığı |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "En güvenilir tercih (Nesine ≥1,20) | Ev (form / TM) | Dep (form / TM) | En yüksek 5 aile olasılığı | İY skorları | İki yarı KG | 6+ gol |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in real_ms:
         top = format_top_five(m["en_yuksek_5"] if "en_yuksek_5" in m else top_five(m))
         if m["status"] not in ("fiyatlandı", NESINE_ONLY_STATUS):
-            lines.append(f"| {m['kickoff'][11:]} | {m['league']} | {m['home']} - {m['away']} | fiyat yok | - | - | - | - | - | - | - | {_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} |")
+            lines.append(f"| {m['kickoff'][11:]} | {m['league']} | {m['home']} - {m['away']} | fiyat yok | - | - | - | - | - | - | - | {_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} | - | - | - |")
             continue
         sel = {s["name"]: s["fair_prob"] for s in m["selections"]}
         f1x2 = m.get("fair_1x2") or [None] * 3
-        dist = (store.get(str(m["code"])) or {}).get("dist") or {}
+        dist = m.get("score_dist") or {}
         mkt_sc = {
             s["name"].replace("Skor ", ""): float(s["odds"])
             for s in m.get("selections") or []
@@ -244,6 +248,8 @@ def main() -> None:
         )
         scores = ", ".join(f"{k} %{v * 100:.0f}" for k, v in ranked_ft[:3]) or "-"
         htft = next(iter((dist.get("htft") or {}).items()), None)
+        ht_scores = ", ".join(f"{k} %{v * 100:.0f}" for k, v in list((dist.get("ht") or {}).items())[:3]) or "-"
+        special = [f"%{sel[n] * 100:.1f}" if n in sel else "-" for n in ("İki Yarıda KG Var", "6+ Gol")]
         pick, why = best_pick(m)
         tag = f", {why}" if pick and why else ""
         pick_s = (f"{pick['market']}: {pick['selection']} — %{pick['fair_prob'] * 100:.0f}, {pick['odds']:.2f} "
@@ -267,7 +273,7 @@ def main() -> None:
             f"{'%' + format(sel['2.5 Üst'] * 100, '.0f') if '2.5 Üst' in sel else '-'} | "
             f"{'%' + format(sel['KG Var'] * 100, '.0f') if 'KG Var' in sel else '-'} | {scores} | "
             f"{(htft[0] + ' %' + format(htft[1] * 100, '.0f')) if htft else '-'} | {pick_s} | "
-            f"{_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} |")
+            f"{_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} | {ht_scores} | {special[0]} | {special[1]} |")
     lines += ["", "Ayrıntılı maç dosyaları (her bahis ailesi, araştırma, skor tabloları): "
               f"`reports/daily/{args.tarih}/mac_dosyalari/<Nesine kodu>.md`."]
     (d / "gunluk_analiz.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
