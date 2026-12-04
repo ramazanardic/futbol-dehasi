@@ -51,3 +51,6 @@ data/xg/
 
 # ESPN son gün tazeleme önbelleği (arsiv_guncelle --espn-gun)
 data/arsiv/espn_son_gunler.jsonl.gz
+
+# test/dashboard lock files
+downloaded_files/
