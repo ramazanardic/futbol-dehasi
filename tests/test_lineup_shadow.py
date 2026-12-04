@@ -99,3 +99,19 @@ def test_manual_shadow_uses_the_same_confirmed_summary_and_does_not_touch_coupon
     import pytest
     with pytest.raises(FileExistsError):
         K.cmd_ilk11(date, shadow_out=out)
+
+
+def test_offline_cli_empty_input_reports_no_measurement(tmp_path):
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    packet, finals = tmp_path / "pairs.json", tmp_path / "finals.json"
+    packet.write_text('{"pairs":[]}')
+    finals.write_text("[]")
+    script = Path(__file__).resolve().parents[1] / "scripts" / "kadro_etki.py"
+    run = subprocess.run([sys.executable, str(script), "--tahmin", str(packet), "--sonuc", str(finals)],
+                         cwd=tmp_path, check=True, capture_output=True, text=True)
+    report = json.loads(run.stdout)
+    assert report["scored"] == 0 and report["mean_logloss_delta"] is None

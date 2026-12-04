@@ -1,8 +1,10 @@
 """Score frozen pre-match lineup pairs against identified 90-minute results; no network."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from quantfoot.evaluation.lineup_shadow import score
 
 
