@@ -29,5 +29,7 @@ def test_top_k_never_counts_other_as_exact_score():
 
 
 def test_week_block_interval_for_constant_differences():
-    assert js.week_block_delta(np.full(10, -.03), np.repeat(np.arange(5), 2)) == pytest.approx(
-        {"delta": -.03, "low95": -.03, "high95": -.03, "weeks": 5})
+    report = js.week_block_delta(np.full(16, -.03), np.repeat(np.arange(8), 2))
+    assert report["delta"] == pytest.approx(-.03)
+    assert report["weeks"] == 8
+    assert report["low95"] is report["high95"] is None

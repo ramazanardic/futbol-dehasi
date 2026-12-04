@@ -681,10 +681,10 @@ def drop_conflicts(pools: list[list[dict]], chosen: list[dict]) -> list[list[dic
     """Remove legs that repeat a chosen bet, contradict its direction, or can never win together on the same match."""
     by_code: dict = {}
     for leg in chosen:
-        by_code.setdefault(leg["code"], []).append(leg)
+        by_code.setdefault(str(leg["code"]).strip(), []).append(leg)
     out = []
     for pool in pools:
-        taken = by_code.get(pool[0]["code"], [])
+        taken = by_code.get(str(pool[0]["code"]).strip(), [])
         keep = [
             x for x in pool
             if all(
@@ -972,8 +972,9 @@ def apply_mode_guard(coupons: list[dict], mode: str, live: dict | None = None,
     seçim reddi); ``exposure``: maç → oynanmış açık kupon sayısı (aynı maça ikiden fazla kuponla yüklenme yok)."""
     offered = KM.bulletin_offered(live) if live else None
     kept, notes = [], []
+    batch_exposure = {str(code).strip(): count for code, count in (exposure or {}).items()}
     for c in coupons:
-        res = KM.guard_legs(c["legs"], mode, open_exposure=exposure, offered=offered, at_selection=True)
+        res = KM.guard_legs(c["legs"], mode, open_exposure=batch_exposure, offered=offered, at_selection=True)
         c["guard"] = {"mode": mode, "ok": res.ok, "errors": res.errors, "warnings": res.warnings,
                       "p_win": round(res.p_win, 4), "total_odds": round(res.total_odds, 2), "honest": KM.honest_line(res)}
         if res.ok:
@@ -998,6 +999,8 @@ def apply_mode_guard(coupons: list[dict], mode: str, live: dict | None = None,
                     "guard_final": KM.leg_effective_prob(leg, mode),
                 }
             kept.append(c)
+            for code in {str(leg["code"]).strip() for leg in c["legs"]}:
+                batch_exposure[code] = batch_exposure.get(code, 0) + 1
         else:
             notes.append(f"{mode} kontrolünden geçmeyen kupon verilmedi: " + "; ".join(res.errors))
     return kept, notes
@@ -1260,7 +1263,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                     help="Kupon minimumun bu oranda üstüne kurulur (varsayılan 0; 0.05 = %%5: 5x için en az 5,25); "
                          "minimumun altı yine asla verilmez")
     ap.add_argument("--mac-limit", type=int, default=None,
-                    help="Bir maç setin en çok kaç kuponunda yer alabilir (varsayılan: banko 1 — çapraz çöküş kilidi, risk 2)")
+                    help="Bir maç setin en çok kaç kuponunda yer alabilir (modun portföy sınırını aşamaz)")
     ap.add_argument("--min-ev", type=float, default=None,
                     help="Banko bacak EV tabanı (varsayılan -0.115: ağır Nesine marjı tuzağını keser; kapatmak için -1.0)")
     ap.add_argument("--hic-kullanilmamis", action="store_true",
@@ -1301,6 +1304,10 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     ap.add_argument("--pull", action="store_true", help="Kupon öncesi git pull (isteğe bağlı; varsayılan: kapalı)")
     ap.add_argument("--no-pull", action="store_true", help="Kupon öncesi git pull yapma (varsayılan; kupon_kur uyumu)")
     args = ap.parse_args(argv)
+    if args.aile_ev_kapali:
+        ap.error("--aile-ev-kapali yalnız araştırma içindir; normal kupon yayımlama hattında kullanılamaz.")
+    if args.mac_limit is not None and args.mac_limit < 1:
+        ap.error("--mac-limit en az 1 olmalıdır.")
     if not math.isfinite(args.hedef) or args.hedef <= 1:
         ap.error("Hedef oran sonlu ve 1’den büyük olmalıdır.")
     if args.min_oran is not None and (not math.isfinite(args.min_oran) or args.min_oran < MIN_LEG_ODDS):
@@ -1320,7 +1327,9 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     if args.ayri_mac:
         args.mac_limit = 1  # old behaviour: every match in one coupon only
     elif args.mac_limit is None:
-        args.mac_limit = BANKO_MAX_COUPONS_PER_MATCH if pol.name == "banko" else 2  # banko: bir maç = 1 kupon
+        args.mac_limit = pol.guard.max_coupons_per_match
+    else:
+        args.mac_limit = min(args.mac_limit, pol.guard.max_coupons_per_match)
     banko_min_ev = BANKO_DEFAULT_MIN_EV if (pol.name == "banko" and args.min_ev is None) else args.min_ev
     args.min_oran = max(MIN_LEG_ODDS, args.min_oran if args.min_oran is not None else pol.prefer_min_odds)
     if args.min_mac is None:
@@ -1371,6 +1380,10 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     now = dt.datetime.now(TSI)
     if pol.name == "banko":
         min_prob = args.min_olasilik if args.min_olasilik is not None else pol.min_prob
+    elif pol.name == "yuksek_oran":
+        # Rare selections are screened by the mode's sharp-concordance and EV guard.
+        # Keep any explicitly requested minimum rather than replacing it with risk's.
+        min_prob = max(pol.min_prob, args.min_olasilik or 0.0)
     else:
         # hedef oranlı / risk: sert taban 0,60 (Ramazan, 29 Kas); tercih eşiği plan_target_coupon içinde 0,65
         if args.min_olasilik is not None and args.min_olasilik + 1e-12 < TARGET_ODDS_HARD_MIN_P:
@@ -1441,7 +1454,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             print(f"⚠ {stale} maçın genel referansı {max_age:g} saatten eski; uygunluk her seçimin kendi referansıyla denetlenir.")
 
         max_legs = min(KM.S.BANKO_HARD_MAX_LEGS if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS else pol.max_legs, args.max_mac or max_legs_for(args.hedef))
-        prior = prior_coupon_codes(args.tarih, args.hedef, args.aile, mode=pol.name) if args.max_ortak >= 0 else set()
+        prior = ({str(code).strip() for code in prior_coupon_codes(args.tarih, args.hedef, args.aile, mode=pol.name)}
+                 if args.max_ortak >= 0 else set())
         if prior and attempt == 0:
             print(f"Bugünkü diğer kuponlarda {len(prior)} maç var: her kupon bunlardan en çok {args.max_ortak} tanesini paylaşır.")
         if args.hic_kullanilmamis:
@@ -1463,7 +1477,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             # so the set is spread over the ~200 matches of the day.
             n_used: dict = {}
             for leg in chosen:
-                n_used[leg["code"]] = n_used.get(leg["code"], 0) + 1
+                code = str(leg["code"]).strip()
+                n_used[code] = n_used.get(code, 0) + 1
 
             cap = None  # 4 Ara (Ramazan): toplam oran tavanı yok
 
@@ -1477,6 +1492,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                     plan = plan_target_coupon(
                         pl, build_target, args.min_mac, max_legs,
                         exact=args.bacak is not None, banko=pol.name == "banko", best_fn=solve,
+                        hard_p=min_prob if pol.name == "yuksek_oran" else TARGET_ODDS_HARD_MIN_P,
+                        prefer_p=min_prob if pol.name == "yuksek_oran" else TARGET_ODDS_PREFER_MIN_P,
                     )
                     last_plans.append(plan)
                     if plan["unreachable"]:
@@ -1488,16 +1505,16 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
 
             c = None
             for tier_index, tier in enumerate(tiers()):
-                free = drop_conflicts([p for p in tier if n_used.get(p[0]["code"], 0) < args.mac_limit
-                                       and exposure.get(str(p[0]["code"]), 0) < pol.guard.max_coupons_per_match], chosen)
+                free = drop_conflicts([p for p in tier if n_used.get(str(p[0]["code"]).strip(), 0) < args.mac_limit
+                                       and exposure.get(str(p[0]["code"]).strip(), 0) < pol.guard.max_coupons_per_match], chosen)
                 if len(free) < args.min_mac:
                     continue
                 try:
                     c = build(free)
-                    shared = [leg for leg in (c or {}).get("legs", []) if leg["code"] in prior]
+                    shared = [leg for leg in (c or {}).get("legs", []) if str(leg["code"]).strip() in prior]
                     if c is not None and args.max_ortak >= 0 and len(shared) > args.max_ortak:
-                        keep = {leg["code"] for leg in sorted(shared, key=lambda x: -x["p_low"])[:args.max_ortak]}
-                        c = build([p for p in free if p[0]["code"] not in prior or p[0]["code"] in keep])
+                        keep = {str(leg["code"]).strip() for leg in sorted(shared, key=lambda x: -x["p_low"])[:args.max_ortak]}
+                        c = build([p for p in free if str(p[0]["code"]).strip() not in prior or str(p[0]["code"]).strip() in keep])
                 except RuntimeError as exc:
                     print(exc)
                     return None

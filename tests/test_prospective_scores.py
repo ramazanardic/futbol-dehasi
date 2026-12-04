@@ -22,11 +22,11 @@ def test_shadow_records_both_forecasts_once_and_scores_same_completed_fixture(tm
     path = tmp_path / "scores.jsonl"
     assert ps.freeze_batch(path, [MARKET], {10: {"joint": example_joint()}}, now=NOW) == 1
     assert ps.freeze_batch(path, [MARKET], {10: {"joint": np.ones((3,) * 4)}}, now=NOW) == 0
-    report = ps.scorecard([path], {("2026-12-02", 10): {"completed": True, "ht": [1, 0], "ft90": [1, 2]}})
+    report = ps.scorecard([path], {("2026-12-02", 10): {"completed": True, "status": "MS", "home": "A", "away": "B", "kickoff_utc": KICK, "ht": [1, 0], "ft90": [1, 2]}})
     assert report["n_paired"] == 1
     assert report["models"]["mevcut_ortak"]["htft"]["logloss"] == np.round(np.log(2), 5)
     assert report["models"]["mevcut_ortak"]["ft"]["top3"] == 1.
-    assert ps.scorecard([path], {("2026-12-02", 10): {"completed": True, "ht": [2, 0], "ft90": [1, 2]}})["n_paired"] == 0
+    assert ps.scorecard([path], {("2026-12-02", 10): {"completed": True, "status": "MS", "home": "A", "away": "B", "kickoff_utc": KICK, "ht": [2, 0], "ft90": [1, 2]}})["n_paired"] == 0
 
 
 def test_late_stale_or_naive_quotes_do_not_open_shadow_record(tmp_path):

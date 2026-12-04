@@ -184,6 +184,8 @@ def cmd_cache(args: argparse.Namespace) -> None:
     np.savez_compressed(
         cache_path(), P=P, X=X, Y=Y, sel=np.array(SELECTIONS), div=d.Division.to_numpy(str),
         date=d.MatchDate.dt.strftime("%Y-%m-%d").to_numpy(str),
+        fixture_key=np.column_stack((d.MatchDate.dt.strftime("%Y-%m-%d").to_numpy(str),
+                                     d[["Division", "HomeTeam", "AwayTeam"]].to_numpy(str))),
         odds=d[["OddHome", "OddDraw", "OddAway", "Over25", "Under25", "MaxHome", "MaxDraw", "MaxAway", "MaxOver25",
                 "MaxUnder25", "AH", "HandiHome", "HandiAway"]].to_numpy(float),
         goals=d[["HTHome", "HTAway", "FTHome", "FTAway"]].to_numpy(int))
@@ -417,8 +419,20 @@ _Y_CACHE: np.ndarray = np.empty((0, 0))
 def cmd_compare(args: argparse.Namespace) -> None:
     """Paired per-selection log-loss difference new − old on the same matches (test seasons), 95 % bootstrap CI."""
     old, new = _load(args.eski), _load(args.yeni)
-    if len(old["date"]) != len(new["date"]) or not (old["date"] == new["date"]).all():
-        raise SystemExit("önbellekler aynı maçları içermiyor")
+    if "fixture_key" not in old or "fixture_key" not in new:
+        raise SystemExit("önbelleklerde maç kimliği yok; iki varyantı da onbellek ile yeniden oluşturun")
+    keys = new["fixture_key"]
+    if (keys.shape != (len(new["date"]), 4) or not np.array_equal(old["fixture_key"], keys)
+            or len({tuple(row) for row in keys}) != len(keys)
+            or not np.array_equal(old["date"], keys[:, 0]) or not np.array_equal(new["date"], keys[:, 0])):
+        raise SystemExit("önbelleklerde tekil maç kimlikleri aynı sırada değil")
+    if not np.array_equal(old["sel"], new["sel"]):
+        raise SystemExit("önbelleklerde seçimler aynı sırada değil")
+    sizes = (len(keys), len(new["sel"]))
+    if (old["P"].shape != sizes or new["P"].shape != sizes or old["Y"].shape != sizes
+            or new["Y"].shape != sizes or not np.array_equal(old["Y"], new["Y"])
+            or old["goals"].shape != (len(keys), 4) or not np.array_equal(old["goals"], new["goals"])):
+        raise SystemExit("önbelleklerde sonuçlar veya tahmin boyutları aynı değil")
     oos = new["season"] >= FIRST_TEST
     rows = []
     for k, s in enumerate(new["sel"]):
