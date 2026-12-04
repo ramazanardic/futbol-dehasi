@@ -51,6 +51,9 @@ from quantfoot.settings import MODEL_ONLY_MAX_LEGS, MODEL_ONLY_MIN_EV, MODEL_ONL
 import numpy as np
 
 from quantfoot.data.live_espn import fetch_league_slate
+from quantfoot.evaluation.espn_score_cache import (
+    espn_cache_needs_refresh, refresh_cached_espn_score, safe_cached_espn_score,
+)
 from quantfoot.evaluation.market_benchmark import fair_clv, mean_with_ci, pooling_test, raw_clv
 from quantfoot.evaluation.settlement import (
     BetResult, _pair, accumulator_return, fetch_espn_result, settle_result, stake_sensitive_market,
@@ -368,15 +371,17 @@ def cmd_results(args: argparse.Namespace) -> None:
     matches = _load_predictions(args.date)
     d = _day_dir(args.date)
     cache = _read_json(d / "results.json") or {}
-    todo = [m for m in matches if not cache.get(str(m["event_id"]), {}).get("completed")]
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        for m, rec in zip(todo, pool.map(lambda x: fetch_espn_result(str(x["event_id"]), x.get("slug")), todo)):
-            cache[str(m["event_id"])] = rec
     manual = _read_json(d / "manual_results.json") or {}
+    todo = {str(m["event_id"]): m for m in matches
+            if str(m["event_id"]) not in manual and espn_cache_needs_refresh(cache.get(str(m["event_id"])))}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        fresh = pool.map(lambda m: fetch_espn_result(str(m["event_id"]), m.get("slug")), todo.values())
+        for eid, rec in zip(todo, fresh, strict=True):
+            cache[eid] = refresh_cached_espn_score(cache.get(eid), rec)
     for eid, rec in manual.items():
         cache[str(eid)] = {"completed": True, "status": "manuel", "ht": rec["ht"], "ft90": rec["ft90"]}
     done = sum(1 for r in cache.values() if r.get("completed"))
-    print(f"{done}/{len(matches)} maç sonuçlandı.")
+    print(f"{done}/{len(matches)} maçta 90 dakika sonucu var.")
     _write_json(d / "results.json", cache)
 
 
@@ -399,7 +404,7 @@ def _collect_day(date: str) -> dict:
     rows, p_mkt_rows, p_mod_rows, ys = [], [], [], []
     for m in matches:
         eid = str(m["event_id"])
-        res = results.get(eid, {})
+        res = safe_cached_espn_score(results.get(eid))
         if settle_result("MS 0", res) is None:
             continue
         ht, ft = _pair(res.get("ht")), _pair(res.get("ft90"))
@@ -431,7 +436,7 @@ def _collect_day(date: str) -> dict:
     clv_rows = []
     for sgl in singles:
         eid = str(sgl["event_id"])
-        res = results.get(eid, {})
+        res = safe_cached_espn_score(results.get(eid))
         close_odds = (closing.get(eid) or {}).get("odds", {})
         close_fair = _fair_probs(close_odds) if close_odds else {}
         sel = sgl["selection"]
@@ -493,7 +498,7 @@ def cmd_verify(args: argparse.Namespace) -> None:
     for c in _load_coupons(args.date):
         legs = []
         for leg in c["legs"]:
-            res = results.get(str(leg["event_id"]), {})
+            res = safe_cached_espn_score(results.get(str(leg["event_id"])))
             legs.append((settle_result(leg["selection"], res), leg.get("odds", leg.get("nesine_odds"))))
         gross = accumulator_return(legs, len(c["legs"]))
         outcomes = [outcome for outcome, _ in legs]

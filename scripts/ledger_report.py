@@ -28,6 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.evaluation.espn_score_cache import (
+    espn_cache_needs_refresh, refresh_cached_espn_score, safe_cached_espn_score,
+)
 from quantfoot.evaluation.settlement import (
     BetResult, _pair, accumulator_return, decimal_odds, fetch_espn_result, money_amount,
     recorded_coupon_payout, settle_result, stake_sensitive_market,
@@ -52,9 +55,11 @@ def model_prob(sel: str, pred: dict | None) -> float | None:
 def fetch_scores(event_ids: set[str], preds: dict[str, dict], cache: dict) -> dict:
     """Fill the cache with finished matches' HT and 90-minute scores from ESPN."""
     for eid in sorted(event_ids):
-        if cache.get(eid, {}).get("completed"):
+        previous = cache.get(eid)
+        if not espn_cache_needs_refresh(previous):
             continue
-        cache[eid] = fetch_espn_result(eid, (preds.get(eid) or {}).get("slug"))
+        fresh = fetch_espn_result(eid, (preds.get(eid) or {}).get("slug"))
+        cache[eid] = refresh_cached_espn_score(previous, fresh)
     return cache
 
 
@@ -80,7 +85,7 @@ def main() -> None:
 
     legs = []
     for r in rows:
-        res = cache.get(r["event_id"], {})
+        res = safe_cached_espn_score(cache.get(r["event_id"]))
         sel = r["selection"]
         odds = decimal_odds(r.get("odds"))
         outcome = settle_result(sel, res) if sel and sel != "?" else None
