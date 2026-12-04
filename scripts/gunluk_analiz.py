@@ -139,7 +139,7 @@ def fresh_price_export(match: dict, now: dt.datetime, selection: dict | None = N
     return age_h is not None and 0 <= age_h <= MAX_PRICE_AGE_H
 
 
-def best_pick(m: dict) -> tuple[dict | None, str]:
+def best_pick(m: dict, *, report_candidate: bool = False) -> tuple[dict | None, str]:
     """Rank eligible selections using the same validated market curves and root-cause diagnostics as the coupon engine."""
     min_p, reason = main_pick_floor(m)
     if min_p is None:
@@ -212,7 +212,7 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
             if diag.residual_adjustment < 0:
                 p = min(1.0, max(0.0, p + float(diag.residual_adjustment)))
         ev = p * selection["odds"] - 1
-        if p >= min_p and ev <= 0.25:
+        if p >= min_p and ev <= 0.25 and (not report_candidate or ev > 1e-12):
             if diag_ok:
                 eligible.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev})
             else:
@@ -220,7 +220,11 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
     if not eligible:
         if rejected_by_diagnosis:
             return None, "araştırma uyarısı: uygun ana seçim yok"
+        if report_candidate:
+            return None, "1,20+ ve fiyat eşiğini geçen uygun tekli yok"
         return None, ("orta güven — %62+ uygun seçim yok" if reason else "1,20+ uygun seçim yok")
+    if report_candidate:
+        return max(eligible, key=lambda s: (s["fair_prob"], s["ev"], s["odds"], s["name"])), reason
     # 22–26 Kas denetimi: yalnız fair_prob sıralaması -%18/-%22 Nesine marjlı türev tuzaklarını seçiyordu.
     # Doğrudan borsa kotasyonuna (+2.0p) ve EV'ye (0.35 * clip(ev, -0.20, 0.10)) ağırlık vererek ağır marjlı tuzakları ele.
     best = max(
@@ -232,6 +236,41 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
         ),
     )
     return best, reason
+
+
+def report_decision(m: dict | None, now: dt.datetime) -> dict:
+    """Separate the published model likelihood from a narrowly screened report candidate."""
+    from quantfoot.data.fixture_time import recorded_kickoff
+    from quantfoot.evaluation.forecast_timing import aware_timestamp
+
+    out = {"model_ms": "", "model_ms_p": None, "tekli_durum": "pas", "tekli_adi": "",
+           "tekli_p": None, "tekli_oran": None, "tekli_basa_bas": None,
+           "tekli_gerekce": "güncel maç verisi yok"}
+    if m is None:
+        return out
+    status = m.get("status")
+    f = m.get("fair_1x2")
+    if (status in ("fiyatlandı", NESINE_ONLY_STATUS) and fresh_price_export(m, now)
+            and isinstance(f, (tuple, list)) and len(f) == 3 and all(valid_probability(p) for p in f)
+            and abs(sum(f) - 1.0) <= .001):
+        peak = max(f)
+        out.update(model_ms=" / ".join(n for n, p in zip(("1", "X", "2"), f) if p == peak),
+                   model_ms_p=peak)
+    ko = recorded_kickoff(m)
+    if now.utcoffset() is None or ko is None or now >= ko:
+        return {**out, "tekli_gerekce": "maç önü zamanı doğrulanamadı"}
+    if status != "fiyatlandı" or m.get("research_block"):
+        return {**out, "tekli_gerekce": "bağımsız fiyat veya araştırma yeterli değil"}
+    price_at = aware_timestamp(m.get("nesine_captured_utc"))
+    if not price_at or not dt.timedelta(0) <= now - price_at <= dt.timedelta(minutes=15):
+        return {**out, "tekli_gerekce": "Nesine oranı güncel olarak doğrulanamadı"}
+    candidates = [s for s in m.get("selections") or [] if isinstance(s, dict) and fresh_price_export(m, now, s)]
+    pick, why = best_pick({**m, "selections": candidates}, report_candidate=True)
+    if not pick:
+        return {**out, "tekli_gerekce": why}
+    return {**out, "tekli_durum": "aday", "tekli_adi": pick["name"], "tekli_p": pick["fair_prob"],
+            "tekli_oran": pick["odds"], "tekli_basa_bas": 1 / pick["odds"],
+            "tekli_gerekce": "rapor adayı, kupon veya oynama onayı değil"}
 
 
 def main() -> None:
@@ -269,19 +308,19 @@ def main() -> None:
              f"düşük güven (yalnız Nesine): **{len(low)}** · fiyatsız: {no_price} · "
              f"canlı araştırma (ESPN + Transfermarkt): **{n_res}** maç.", "",
              "Global referansı bulunamayan maçlar da aşağıda kalır. Yalnız Nesine verisinden üretilen tahminler düşük "
-             "güvenlidir. Veri yetersizse sayı uydurulmaz. Tablo kupon değildir.", "",
+             "güvenlidir. En olası 1X2 yalnız model tahminidir; tekli adayı ayrı değerlendirilir. Tablo kupon değildir.", "",
              "Dünkü sonuçlardan uygulanan dersler: **keskin global** fiyatlı maçlar ile **iki takımı da araştırılmış, "
              "uyarısız ve ≥%62 olasılıklı orta güven global büro** (Marathonbet/1XBET) maçları (+2 puan ek belirsizlik "
              "payıyla) kupona aday olabilir; düşük güvenli (yalnız Nesine) tahminler kupona asla girmez; modelden "
              "türetilen İY/MS ve 2. yarı sonucu bacak olmaz.", "",
-             "| Saat | Lig | Maç | Kaynak | 1 / X / 2 | Gol (ev-dep) | 2,5Ü | KG | Model öncelikli skorlar | En olası İY/MS | "
-             "En güvenilir tercih (Nesine ≥1,20) | Ev (form / TM) | Dep (form / TM) | En yüksek 5 aile olasılığı | İY skorları | İki yarı KG | 6+ gol |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| Saat | Lig | Maç | Kaynak | 1 / X / 2 | Gol (ev-dep) | 2,5Ü | KG | En olası skorlar (model) | En olası İY/MS | En olası 1X2 (model) | "
+             "Uygun tekli adayı (Nesine ≥1,20) veya pas | Ev (form / TM) | Dep (form / TM) | En yüksek 5 aile olasılığı | İY skorları | İki yarı KG | 6+ gol |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in real_ms:
         top = format_top_five(m["en_yuksek_5"] if "en_yuksek_5" in m else top_five(m))
         if m["status"] not in ("fiyatlandı", NESINE_ONLY_STATUS):
             why = "fiyat eski veya doğrulanamadı" if m.get("stale_price") else "fiyat yok"
-            lines.append(f"| {m['kickoff'][11:]} | {m['league']} | {m['home']} - {m['away']} | {why} | - | - | - | - | - | - | - | {_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} | - | - | - |")
+            lines.append(f"| {m['kickoff'][11:]} | {m['league']} | {m['home']} - {m['away']} | {why} | - | - | - | - | - | - | - | Pas · {why} | {_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} | - | - | - |")
             continue
         sel = valid_prices(m)
         f1x2 = m.get("fair_1x2") or [None] * 3
@@ -306,10 +345,12 @@ def main() -> None:
         htft = next(iter((dist.get("htft") or {}).items()), None)
         ht_scores = ", ".join(f"{k} %{v * 100:.0f}" for k, v in list((dist.get("ht") or {}).items())[:3]) or "-"
         special = [f"%{sel[n] * 100:.1f}" if n in sel else "-" for n in ("İki Yarıda KG Var", "6+ Gol")]
-        pick, why = best_pick(m)
-        tag = f", {why}" if pick and why else ""
-        pick_s = (f"{pick['market']}: {pick['selection']} — %{pick['fair_prob'] * 100:.0f}, {pick['odds']:.2f} "
-                  f"({'doğrudan' if pick.get('direct') else 'model'}{tag})") if pick else f"_{why}_"
+        decision = report_decision(m, now)
+        most = (f"{decision['model_ms']} · %{decision['model_ms_p'] * 100:.1f}"
+                if decision["model_ms_p"] is not None else "Doğrulanamadı")
+        pick_s = (f"{decision['tekli_adi']} · %{decision['tekli_p'] * 100:.1f} · "
+                  f"{decision['tekli_oran']:.2f} (başa baş %{decision['tekli_basa_bas'] * 100:.1f})"
+                  if decision["tekli_durum"] == "aday" else f"Pas · {decision['tekli_gerekce']}")
         tier = m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))
         if tier == "dusuk_guven":
             src = "düşük güven"
@@ -328,7 +369,7 @@ def main() -> None:
             + f" | {m['mu_home']:.2f}-{m['mu_away']:.2f} | "
             f"{'%' + format(sel['2.5 Üst'] * 100, '.0f') if '2.5 Üst' in sel else '-'} | "
             f"{'%' + format(sel['KG Var'] * 100, '.0f') if 'KG Var' in sel else '-'} | {scores} | "
-            f"{(htft[0] + ' %' + format(htft[1] * 100, '.0f')) if htft else '-'} | {pick_s} | "
+            f"{(htft[0] + ' %' + format(htft[1] * 100, '.0f')) if htft else '-'} | {most} | {pick_s} | "
             f"{_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} | {ht_scores} | {special[0]} | {special[1]} |")
     lines += ["", "Ayrıntılı maç dosyaları (her bahis ailesi, araştırma, skor tabloları): "
               f"`reports/daily/{args.tarih}/mac_dosyalari/<Nesine kodu>.md`."]
