@@ -100,7 +100,7 @@ def _extract_coupons(data: dict) -> list[dict]:
 
 
 def active_coupons(date: str) -> set[str]:
-    """Stems of the coupons currently in force: the latest file of every (target, family) group."""
+    """Stems of the coupons currently in force: the latest file of every (target, family, mode) group."""
     standard = {path.stem for path in latest_coupons(AREA / date).values()}
     special = {path.stem for path in _iter_coupon_files(date)
                if not _TARGET_STEM_RE.match(path.stem) or not re.search(r"_[0-9]{4}$", path.stem)}

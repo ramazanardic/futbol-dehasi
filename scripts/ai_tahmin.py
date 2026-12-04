@@ -9,12 +9,12 @@ from the shared reports (reports/daily, which other AIs' runs also write). Inste
   * the match predictions come from a fresh analysis run made here (nesine_global.analyze_day: live Nesine bulletin,
     sharp global prices, research), and
   * the coupons are the ones this AI (`QUANTFOOT_AI`) builds with scripts/nesine_kupon.py, which writes them ONLY into
-    this area (kupon_<target>x_<HHMM>.json/.md, one file per build), never into the shared reports.
+    this area (one JSON/Markdown pair per build), never into the shared reports.
 
 Output per day, in the common format of tahminler/README.md:
   mac_tahminleri.csv  one row per Nesine match: 1X2 probabilities, expected goals, most likely score and the main
                       pick (the most probable bettable selection under the coupon rules, gunluk_analiz.best_pick)
-  kuponlar.csv        one row per coupon leg of this AI's latest coupon file for each target
+  kuponlar.csv        one row per coupon leg of this AI's latest coupon file for each target, family and mode
 Rows of matches that have kicked off are frozen, so later runs never change a prediction after the fact.
 """
 
@@ -23,12 +23,15 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import io
 import json
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from filelock import FileLock
+from quantfoot.paths import atomic_write_text
 from quantfoot.data.nesine import betting_day
 from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
 from kupon_dosyalari import coupon_group, latest_coupons
@@ -137,9 +140,9 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
 
 
 def coupon_files(date: str, area: Path = AREA) -> list[Path]:
-    """This AI's coupon files of the day (written by nesine_kupon.py into this area), latest per target."""
+    """This AI's coupon files of the day (written by nesine_kupon.py into this area), latest per target, family and mode."""
     latest = latest_coupons(area / date)
-    return [latest[k] for k in sorted(latest, key=lambda g: (g[1] != "karma", g[1], float(g[0].rstrip("x"))))]
+    return [latest[k] for k in sorted(latest, key=lambda g: (g[1] != "karma", g[1], float(g[0].rstrip("x")), g[2]))]
 
 
 def coupon_rows(date: str, area: Path = AREA) -> list[dict]:
@@ -159,11 +162,11 @@ def coupon_rows(date: str, area: Path = AREA) -> list[dict]:
 
 
 def _write(path: Path, cols: list[str], rows: list[dict]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8-sig", newline="") as fh:  # BOM: opens correctly in Excel
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        w.writerows(rows)
+    fh = io.StringIO(newline="")
+    w = csv.DictWriter(fh, fieldnames=cols)
+    w.writeheader()
+    w.writerows(rows)
+    atomic_write_text(path, fh.getvalue(), encoding="utf-8-sig")  # BOM: Excel
 
 
 def record_clv(out: Path, picks: list[dict], matches: list[dict], now: dt.datetime) -> dict:
@@ -219,20 +222,21 @@ def export(date: str, matches: list[dict] | None = None, area: Path = AREA,
            now: dt.datetime | None = None) -> tuple[int, int]:
     """``matches``: an analysis this AI just ran (e.g. inside nesine_kupon.py); None = run one now."""
     out = area / date
-    before = _read(out / "mac_tahminleri.csv")
-    frozen = {r["nesine_kodu"]: r for r in before}
     matches = own_analysis(date) if matches is None else matches
-    m = match_rows(date, matches, frozen, now)
-    c = coupon_rows(date, area)
-    _write(out / "mac_tahminleri.csv", MATCH_COLS, m)
-    _write(out / "kuponlar.csv", COUPON_COLS, c)
-    if area == AREA:
-        apply_research_picks(date)
-        m = _read(out / "mac_tahminleri.csv")
-    capture_match_forecasts(out, m, now=now)
-    record_clv(out, m, matches, now or dt.datetime.now(TSI))
+    out.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(out / ".kupon_csv.lock"), timeout=30):
+        before = _read(out / "mac_tahminleri.csv")
+        frozen = {r["nesine_kodu"]: r for r in before}
+        m = match_rows(date, matches, frozen, now)
+        c = coupon_rows(date, area)
+        _write(out / "mac_tahminleri.csv", MATCH_COLS, m)
+        _write(out / "kuponlar.csv", COUPON_COLS, c)
+        if area == AREA:
+            apply_research_picks(date)
+            m = _read(out / "mac_tahminleri.csv")
+        capture_match_forecasts(out, m, now=now)
+        record_clv(out, m, matches, now or dt.datetime.now(TSI))
     return len(m), len(c)
-
 
 def apply_research_picks(date: str) -> None:
     """One main-pick rule whatever runs last (21 Nov): simulation's best triple-confirmed bet, else the deep-research

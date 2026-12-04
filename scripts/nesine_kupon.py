@@ -43,7 +43,7 @@ for _stream in (sys.stdout, sys.stderr):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_sharp_source, selection_key  # noqa: E402
-from kupon_dosyalari import coupon_group as coupon_group, latest_coupons  # noqa: E402
+from kupon_dosyalari import coupon_group as coupon_group, latest_coupons, publish_coupon_files  # noqa: E402
 import kupon_calisma_kaydi as RK  # noqa: E402
 from quantfoot.paths import ai_name  # noqa: E402
 
@@ -735,14 +735,15 @@ def safest_first_coupon(pools: list[list[dict]], target: float, max_legs: int, p
 AI_AREA = DAILY  # the asking AI's own folder (nesine_global.DAILY = tahminler/<QUANTFOOT_AI>)
 
 
-def prior_coupon_codes(date: str, target: float, family: str = "karma") -> set:
+def prior_coupon_codes(date: str, target: float, family: str = "karma", *, mode: str = "banko") -> set:
     """Match codes in the main coupon (Kupon 1) of today's latest coupon for each OTHER target: a 10x built after a 5x should not
     stack the same matches, because one losing shared leg would sink both coupons."""
     latest = latest_coupons(AI_AREA / date)
     codes = set()
-    for (tgt, fam), f in latest.items():
+    for (tgt, fam, saved_mode), f in latest.items():
         try:
-            if fam != family or abs(float(tgt.rstrip("x")) - target) < 1e-9:
+            rebuilding_mode = saved_mode == mode or (mode == "banko" and saved_mode == "legacy")
+            if fam != family or (rebuilding_mode and abs(float(tgt.rstrip("x")) - target) < 1e-9):
                 continue
             data = json.loads(f.read_text(encoding="utf-8"))
         except (ValueError, OSError):
@@ -774,17 +775,18 @@ def all_coupon_legs_today(date: str) -> list[dict]:
     return legs
 
 
-def prior_coupon_legs(date: str, target: float, family: str = "karma", *, ignore_set: bool = False) -> list[dict]:
-    """Every leg of the current set's other coupons — the latest file of every OTHER (target, family) group, of ALL
+def prior_coupon_legs(date: str, target: float, family: str = "karma", *, ignore_set: bool = False, mode: str = "banko") -> list[dict]:
+    """Every leg of the current set's other coupons — the latest file of every OTHER (target, family, mode) group, of ALL
     families — so a selection is never repeated in any coupon (user rule, 20 Nov: "ben ekstra istemediğim sürece
     asla kuponlarda aynı tercihler olmayacak"); the same match with another compatible selection is allowed.
     Files older than the current set (``--yeni-set``) are ignored."""
     start = "" if ignore_set else _set_start(date)
     latest = latest_coupons(AI_AREA / date)
     legs = []
-    for (tgt, fam), f in latest.items():
+    for (tgt, fam, saved_mode), f in latest.items():
         try:
-            if fam == family and abs(float(tgt.rstrip("x")) - target) < 1e-9:
+            rebuilding_mode = saved_mode == mode or (mode == "banko" and saved_mode == "legacy")
+            if fam == family and rebuilding_mode and abs(float(tgt.rstrip("x")) - target) < 1e-9:
                 continue  # the group being rebuilt
             data = json.loads(f.read_text(encoding="utf-8"))
         except (ValueError, OSError):
@@ -1412,15 +1414,15 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             print(f"⚠ {stale} maçın global fiyatı {max_age:g} saatten eski: kupona alınmadı (KUPON_REHBERI §1: fiyatı tazele).")
 
         max_legs = min(KM.S.BANKO_HARD_MAX_LEGS if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS else pol.max_legs, args.max_mac or max_legs_for(args.hedef))
-        prior = prior_coupon_codes(args.tarih, args.hedef, args.aile) if args.max_ortak >= 0 else set()
+        prior = prior_coupon_codes(args.tarih, args.hedef, args.aile, mode=pol.name) if args.max_ortak >= 0 else set()
         if prior and attempt == 0:
             print(f"Bugünkü diğer kuponlarda {len(prior)} maç var: her kupon bunlardan en çok {args.max_ortak} tanesini paylaşır.")
         if args.hic_kullanilmamis:
             earlier = all_coupon_legs_today(args.tarih)
         elif pol.name == "banko":
-            earlier = prior_coupon_legs(args.tarih, args.hedef, args.aile, ignore_set=True)
+            earlier = prior_coupon_legs(args.tarih, args.hedef, args.aile, ignore_set=True, mode=pol.name)
         else:
-            earlier = [] if (args.yeni_set or args.tekrar_serbest) else prior_coupon_legs(args.tarih, args.hedef, args.aile)
+            earlier = [] if (args.yeni_set or args.tekrar_serbest) else prior_coupon_legs(args.tarih, args.hedef, args.aile, mode=pol.name)
         if earlier and attempt == 0:
             mac_msg = ("banko'da bir maç en çok 1 kupona girer" if pol.name == "banko"
                        else f"bir maç setin en çok {args.mac_limit} kuponunda, farklı tercihle yer alabilir")
@@ -1549,7 +1551,6 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             leg["scores"] = consistent_scores(priced["joint"], leg.get("name", "")) if priced else []
         if pol.name == "banko":
             attach_insured_system(c, budget_tl=100.0)
-    stamp = now.strftime("%H%M")
     fam_txt = "" if args.aile == "karma" else f" — {FAMILIES[args.aile]}"
     plan_md = next((p for p in last_plans if p.get("coupon")), None) or next((p for p in reversed(last_plans) if p.get("warning")), None)
     md = [f"# {args.tarih} — Nesine en az {args.hedef:g} oranlık kupon{fam_txt} ({now:%H:%M} TSİ)", ""]
@@ -1636,24 +1637,21 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                                 target=args.hedef, decision=decision, legs=[leg for c in coupons for leg in c["legs"]])
     md += ["", RK.markdown(run_record), ""]
     d = AI_AREA / args.tarih  # coupons live only in this AI's own folder (user rule)
-    d.mkdir(parents=True, exist_ok=True)
-    base = d / (f"kupon_{args.hedef:g}x_{stamp}.json" if args.aile == "karma" else f"kupon_{args.hedef:g}x_{args.aile}_{stamp}.json")
-    base.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    if args.yeni_set:
-        (d / SET_FILE).write_text(now.isoformat(timespec="seconds") + "\n", encoding="utf-8")
-    base.with_suffix(".json").write_text(json.dumps({"target": args.hedef, "family": args.aile, "mode": args.mod, "hard_min_odds": hard_min_odds,
-                                                     "created": now.isoformat(timespec="seconds"),
-                                                     "decision_utc": decision.isoformat(), "run_record": run_record,
-                                                     **({"six_leg_reason": args.alti_bacak_gerekce.strip()} if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS else {}),
-                                                     "coupons": coupons}, ensure_ascii=False, indent=2), encoding="utf-8")
+    payload = {"target": args.hedef, "family": args.aile, "mode": args.mod, "hard_min_odds": hard_min_odds,
+               "created": now.isoformat(timespec="seconds"), "decision_utc": decision.isoformat(),
+               "run_record": run_record, "coupons": coupons}
+    if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS:
+        payload["six_leg_reason"] = args.alti_bacak_gerekce.strip()
+    path = publish_coupon_files(d, args.hedef, args.aile, now, payload, "\n".join(md) + "\n",
+                                new_set_file=SET_FILE if args.yeni_set else None)
     print("\n".join(md))
-    print(f"\n-> {base.with_suffix('.md').relative_to(DAILY.parents[1])}")
+    print(f"\n-> {path.with_suffix('.md').relative_to(DAILY.parents[1])}")
     try:  # keep this AI's mac_tahminleri.csv in step with the new coupons
         import ai_tahmin  # noqa: PLC0415
         ai_tahmin.export(args.tarih, matches)  # this run's own analysis, not the shared report files
     except Exception as exc:
-        raise RuntimeError(f"Kupon kaydedildi ancak CSV güncellenemedi: {base}") from exc
-    return base.with_suffix(".json")
+        raise RuntimeError(f"Kupon kaydedildi ancak CSV güncellenemedi: {path}") from exc
+    return path
 
 
 if __name__ == "__main__":
