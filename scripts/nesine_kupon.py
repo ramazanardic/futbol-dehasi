@@ -43,7 +43,7 @@ for _stream in (sys.stdout, sys.stderr):
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_sharp_source, selection_key  # noqa: E402
-from kupon_dosyalari import coupon_group as coupon_group, latest_coupons, publish_coupon_files  # noqa: E402
+from kupon_dosyalari import STAGE_ENV, build_coupon_files, coupon_group as coupon_group, publish_coupon_files, staging_area  # noqa: E402
 import kupon_calisma_kaydi as RK  # noqa: E402
 from quantfoot.paths import ai_name  # noqa: E402
 
@@ -735,7 +735,7 @@ AI_AREA = DAILY  # the asking AI's own folder (nesine_global.DAILY = tahminler/<
 def prior_coupon_codes(date: str, target: float, family: str = "karma", *, mode: str = "banko") -> set:
     """Match codes in the main coupon (Kupon 1) of today's latest coupon for each OTHER target: a 10x built after a 5x should not
     stack the same matches, because one losing shared leg would sink both coupons."""
-    latest = latest_coupons(AI_AREA / date)
+    latest = build_coupon_files(AI_AREA / date, os.environ.get(STAGE_ENV))
     codes = set()
     for (tgt, fam, saved_mode), f in latest.items():
         try:
@@ -778,7 +778,7 @@ def prior_coupon_legs(date: str, target: float, family: str = "karma", *, ignore
     asla kuponlarda aynı tercihler olmayacak"); the same match with another compatible selection is allowed.
     Files older than the current set (``--yeni-set``) are ignored."""
     start = "" if ignore_set else _set_start(date)
-    latest = latest_coupons(AI_AREA / date)
+    latest = build_coupon_files(AI_AREA / date, os.environ.get(STAGE_ENV))
     legs = []
     for (tgt, fam, saved_mode), f in latest.items():
         try:
@@ -1639,8 +1639,13 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                "run_record": run_record, "coupons": coupons}
     if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS:
         payload["six_leg_reason"] = args.alti_bacak_gerekce.strip()
-    path = publish_coupon_files(d, args.hedef, args.aile, now, payload, "\n".join(md) + "\n",
-                                new_set_file=SET_FILE if args.yeni_set else None)
+    stage_token = os.environ.get(STAGE_ENV)
+    dest = staging_area(d, stage_token) if stage_token else d
+    path = publish_coupon_files(dest, args.hedef, args.aile, now, payload, "\n".join(md) + "\n",
+                                new_set_file=SET_FILE if args.yeni_set and not stage_token else None)
+    if stage_token:
+        print(f"Son canlı denetim bekleniyor; henüz yayımlanmadı: {path.stem}")
+        return path
     print("\n".join(md))
     print(f"\n-> {path.with_suffix('.md').relative_to(DAILY.parents[1])}")
     try:  # keep this AI's mac_tahminleri.csv in step with the new coupons

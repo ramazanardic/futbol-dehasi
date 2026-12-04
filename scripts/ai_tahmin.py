@@ -31,9 +31,10 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from filelock import FileLock
-from quantfoot.paths import atomic_write_text
+from quantfoot.paths import atomic_write_text, atomic_write_json
 from quantfoot.evaluation.research_binding import match_basis
-from quantfoot.data.nesine import betting_day
+from quantfoot.data.nesine import BETTING_DAY_START, betting_day
+from quantfoot.data.fixture_time import recorded_kickoff, fixture_time
 from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
 from kupon_dosyalari import coupon_group, latest_coupons
 from gunluk_analiz import best_pick  # noqa: E402
@@ -100,6 +101,25 @@ def kickoff_date(kickoff: str | None, fallback: str) -> str:
         return fallback
 
 
+def _forecast_kickoff(row: dict, date: str) -> dt.datetime | None:
+    if any(row.get(key) for key in ("kickoff_iso", "kickoff_utc", "ko", "kickoff")):
+        return recorded_kickoff(row)
+    try:
+        clock = dt.time.fromisoformat(row.get("saat") or "")
+        if clock.tzinfo is not None:
+            return None
+        betting_date = dt.date.fromisoformat(date)
+        local_date = betting_date + dt.timedelta(days=clock < BETTING_DAY_START)
+        return fixture_time(dt.datetime.combine(local_date, clock, tzinfo=TSI))
+    except (TypeError, ValueError):
+        return None
+
+
+def _same_forecast_match(old: dict, m: dict, date: str) -> bool:
+    return (_forecast_kickoff(old, date) == recorded_kickoff(m)
+            and (not old.get("mac") or old.get("mac") == f"{m['home']} - {m['away']}"))
+
+
 def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = None,
                now: dt.datetime | None = None) -> list[dict]:
     from bahis_aileleri import format_top_five, top_five
@@ -109,14 +129,18 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
     frozen = frozen or {}
     now = now or dt.datetime.now(TSI)
     rows = []
+    in_bulletin = {str(m["code"]) for m in matches}
     for m in sorted(matches, key=lambda x: x["kickoff"]):
         tier = m.get("price_tier") or ng.classify_price_tier(m["status"], m.get("reference"))
         if tier == "ozel_bahis":
             continue
-        if dt.datetime.fromisoformat(m["kickoff_iso"]) <= now:
-            if str(m["code"]) in frozen:
-                # donmuş satır olduğu gibi kalır; yalnız (eski sürümün yanlış yazdığı) takvim günü düzeltilir
-                rows.append({**frozen[str(m["code"])], "tarih": kickoff_date(m["kickoff"], date)})
+        kickoff = recorded_kickoff(m)
+        if kickoff is None:
+            continue
+        if kickoff <= now:
+            previous = frozen.get(str(m["code"]))
+            if previous and _same_forecast_match(previous, m, date):
+                rows.append({**previous, "tarih": kickoff_date(m["kickoff"], date)})
             continue
         priced = m["status"] in ("fiyatlandı", ng.NESINE_ONLY_STATUS)
         f = (m.get("fair_1x2") or [None] * 3) if priced else [None] * 3
@@ -134,9 +158,9 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
             "en_yuksek_5_olasilik": format_top_five(top_five(m, calibration)),
             "secim_adi": pick.get("name", "") if pick else "",  # settlement name, read by gun_degerlendirme.py
         })
-    # a frozen (started) match that dropped out of the bulletin keeps its pre-kick-off row
-    seen = {str(r["nesine_kodu"]) for r in rows}
-    rows += [r for code, r in frozen.items() if code not in seen]
+    # Preserve only genuinely started, missing fixtures; a changed identity isn't "missing".
+    rows += [r for code, r in frozen.items() if code not in in_bulletin
+             and (kickoff := _forecast_kickoff(r, date)) is not None and kickoff <= now]
     return sorted(rows, key=lambda r: (r.get("tarih") or "", r.get("saat") or ""))
 
 
@@ -146,10 +170,11 @@ def coupon_files(date: str, area: Path = AREA) -> list[Path]:
     return [latest[k] for k in sorted(latest, key=lambda g: (g[1] != "karma", g[1], float(g[0].rstrip("x")), g[2]))]
 
 
-def coupon_rows(date: str, area: Path = AREA) -> list[dict]:
+def coupon_rows(date: str, area: Path = AREA, *, packets: dict[Path, dict] | None = None) -> list[dict]:
+    if packets is None:
+        packets = {f: json.loads(f.read_text(encoding="utf-8")) for f in coupon_files(date, area)}
     rows = []
-    for f in coupon_files(date, area):
-        data = json.loads(f.read_text(encoding="utf-8"))
+    for f, data in packets.items():
         for i, c in enumerate(data.get("coupons", []), 1):
             for leg in c["legs"]:
                 rows.append({"tarih": kickoff_date(leg.get("kickoff"), date), "kupon_turu": coupon_group(f)[1], "kupon": f.stem, "kupon_no": i, "kupon_toplam_oran": c["nesine_odds"],
@@ -219,6 +244,30 @@ def clv_summary(clv: dict) -> dict:
     return {"n": len(d), "mean": sum(d) / len(d) if d else None, "positive": sum(1 for x in d if x > 0)}
 
 
+def refresh_coupon_csv(date: str, area: Path = AREA) -> None:
+    out = area / date
+    out.mkdir(parents=True, exist_ok=True)
+    with FileLock(str(out / ".kupon_csv.lock"), timeout=30):
+        _write(out / "kuponlar.csv", COUPON_COLS, coupon_rows(date, area))
+
+
+def _archive_withdrawn(out: Path, old: list[dict], new: list[dict], date: str) -> None:
+    """Keep the original row outside all current recommendation and grading tables."""
+    live = {(str(r["nesine_kodu"]), _forecast_kickoff(r, date), r.get("mac")) for r in new}
+    withdrawn = [r for r in old if (str(r["nesine_kodu"]), _forecast_kickoff(r, date), r.get("mac")) not in live]
+    if not withdrawn:
+        return
+    path = out / "mac_tahminleri_arsiv.json"
+    archive = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    seen = {json.dumps(r, sort_keys=True) for r in archive}
+    for r in withdrawn:
+        key = json.dumps(r, sort_keys=True)
+        if key not in seen:
+            archive.append(r)
+            seen.add(key)
+    atomic_write_json(path, archive, indent=1)
+
+
 def export(date: str, matches: list[dict] | None = None, area: Path = AREA,
            now: dt.datetime | None = None) -> tuple[int, int]:
     """``matches``: an analysis this AI just ran (e.g. inside nesine_kupon.py); None = run one now."""
@@ -230,6 +279,7 @@ def export(date: str, matches: list[dict] | None = None, area: Path = AREA,
         frozen = {r["nesine_kodu"]: r for r in before}
         m = match_rows(date, matches, frozen, now)
         c = coupon_rows(date, area)
+        _archive_withdrawn(out, before, m, date)
         _write(out / "mac_tahminleri.csv", MATCH_COLS, m)
         _write(out / "kuponlar.csv", COUPON_COLS, c)
         if area == AREA:

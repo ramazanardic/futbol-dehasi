@@ -16,8 +16,26 @@ from quantfoot.data.nesine import BETTING_DAY_START, TSI
 from quantfoot.paths import atomic_write_text
 
 
+STAGE_ENV = "QUANTFOOT_COUPON_AUDIT_RUN"
+
+
 _RUN_SUFFIX = re.compile(r"__v([0-9]{4,})$")
 _COUPON_MODES = frozenset(("banko", "risk", "yuksek_oran"))
+
+
+def staging_area(day: Path, token: str) -> Path:
+    """A run-specific area outside every active, watcher and scoring glob."""
+    if not isinstance(token, str) or not re.fullmatch(r"[a-f0-9]{32}", token):
+        raise ValueError("Geçersiz kupon denetim kimliği")
+    return day / ".kupon_taslaklari" / token
+
+
+def build_coupon_files(day: Path, token: str | None = None) -> dict[tuple[str, str, str], Path]:
+    """Allow this run's drafts to reserve choices, without exposing them externally."""
+    active = latest_coupons(day)
+    if token:
+        active.update(latest_coupons(staging_area(day, token)))
+    return active
 
 
 def coupon_group(path: Path) -> tuple[str, str]:
@@ -82,6 +100,28 @@ def publish_coupon_files(day: Path, target: float, family: str, now: dt.datetime
         if new_set_file:
             atomic_write_text(day / new_set_file, now.isoformat(timespec="seconds") + "\n")
     return packet
+
+def promote_coupons(day: Path, token: str, packets: dict[Path, dict], audited_at: dt.datetime) -> dict[str, str]:
+    """Publish approved drafts without changing or removing the original audit evidence."""
+    stage = staging_area(day, token)
+    prepared = []
+    for path, payload in packets.items():
+        if path.parent != stage or not isinstance(payload, dict) or not payload.get("coupons"):
+            raise ValueError("Onaylanan kupon taslağı geçersiz")
+        stamp = dt.datetime.fromisoformat(payload["created"])
+        md = path.with_suffix(".md").read_text(encoding="utf-8")
+        prepared.append((path, payload, md, stamp))
+    published = {}
+    for path, payload, md, stamp in prepared:
+        marker = f"> Son canlı denetim geçti · taslak: `{path.stem}`.\n\n"
+        approved = {**payload, "approved_utc": audited_at.astimezone(dt.timezone.utc).isoformat()}
+        final = publish_coupon_files(day, payload["target"], payload["family"], stamp, approved, marker + md)
+        extra = path.with_name(path.stem + "_derin.md")
+        if extra.is_file():
+            atomic_write_text(final.with_name(final.stem + "_derin.md"), extra.read_text(encoding="utf-8"))
+        published[path.stem] = final.stem
+    return published
+
 
 def coupon_metadata(day: Path, stem: str) -> dict:
     """Read only a safely named, own-day coupon metadata record."""
