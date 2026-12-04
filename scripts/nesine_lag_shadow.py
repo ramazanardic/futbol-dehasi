@@ -90,6 +90,7 @@ def measure(snapshots: Iterable[dict]) -> dict:
     """Report time-bounded signal persistence on identical codes, kickoffs and selection keys."""
     events = []
     streams = _quotes(snapshots)
+    comparable_pairs = 0
     for (code, kickoff, key), slots in sorted(streams.items()):
         prev = baseline = signal = event = None
         for seen, quote in sorted(slots.items()):
@@ -101,6 +102,8 @@ def measure(snapshots: Iterable[dict]) -> dict:
                 baseline = signal = event = None
                 prev = quote
                 continue
+            if prev is not None and seen - prev.seen <= MAX_BASELINE_GAP and prev.seen < quote.at:
+                comparable_pairs += 1
             if event is not None:
                 elapsed = seen - signal.seen
                 same_gap = (quote.odds == signal.odds and quote.p - baseline.p >= MIN_MOVE - 1e-10
@@ -130,7 +133,9 @@ def measure(snapshots: Iterable[dict]) -> dict:
                 events.append(event)
             prev = quote
     events.sort(key=lambda event: (event["seen_at"], event["code"], event["selection_key"]))
-    return {"mode": "shadow_replay", "selection_streams": len(streams), "events": events,
+    return {"mode": "shadow_replay", "selection_streams": len(streams),
+            "selection_observations": sum(q is not None for slots in streams.values() for q in slots.values()),
+            "comparable_pairs": comparable_pairs, "events": events,
             "summary": {"signals": len(events), **{status: sum(e["status"] == status for e in events)
                          for status in ("persistent", "not_persistent", "unobserved")}}}
 
@@ -148,6 +153,8 @@ def _capture(source: Path, destination: Path) -> dict:
     """Save only eligible observations from one supplied snapshot; never refresh its clocks."""
     snap = json.loads(source.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
     output = {"ts": snap.get("ts"), "m": {}} if isinstance(snap, dict) else {"m": {}}
+    if isinstance(snap, dict) and snap.get("nesine_clock") == "bulletin_receipt":
+        output["nesine_clock"] = "bulletin_receipt"
     when = _time(output.get("ts"))
     count = 0
     for (code, _kickoff, key), slots in _quotes([snap]).items():
@@ -171,9 +178,11 @@ def main(argv=None) -> int:
     parser.add_argument("history", type=Path, nargs="*", help="Existing JSONL snapshot files for read-only replay")
     parser.add_argument("--capture-from", type=Path, help="One authorized local JSON snapshot")
     parser.add_argument("--capture-to", type=Path, help="New local JSONL packet; never overwritten")
+    parser.add_argument("--require-bulletin-clock", action="store_true",
+                        help="Replay only snapshots marked with the Nesine bulletin receipt clock")
     args = parser.parse_args(argv)
     if args.capture_from is not None or args.capture_to is not None:
-        if args.history or args.capture_from is None or args.capture_to is None:
+        if args.history or args.require_bulletin_clock or args.capture_from is None or args.capture_to is None:
             parser.error("capture requires both --capture-from and --capture-to, without replay files")
         try:
             report = _capture(args.capture_from, args.capture_to)
@@ -183,10 +192,10 @@ def main(argv=None) -> int:
         return 0
     if not args.history:
         parser.error("supply at least one replay file, or use explicit capture options")
-    malformed = 0
+    malformed = unverified_clock = 0
 
     def snapshots():
-        nonlocal malformed
+        nonlocal malformed, unverified_clock
         for path in args.history:
             with path.open(encoding="utf-8") as file:
                 for line in file:
@@ -197,6 +206,10 @@ def main(argv=None) -> int:
                     except ValueError:
                         malformed += 1
                         continue
+                    if args.require_bulletin_clock and (
+                            not isinstance(snap, dict) or snap.get("nesine_clock") != "bulletin_receipt"):
+                        unverified_clock += 1
+                        continue
                     yield snap
 
     try:
@@ -204,6 +217,7 @@ def main(argv=None) -> int:
     except OSError as error:
         parser.error(str(error))
     report["malformed_lines"] = malformed
+    report["unverified_clock_rows"] = unverified_clock
     print(json.dumps(report, ensure_ascii=True, allow_nan=False))
     return 0
 

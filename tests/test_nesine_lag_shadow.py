@@ -133,3 +133,18 @@ def test_duplicate_keys_fail_closed_in_capture_and_replay(tmp_path):
     assert not dest.exists()
     replay = subprocess.run([sys.executable, str(SCRIPT), str(source)], check=True, capture_output=True)
     assert json.loads(replay.stdout)["malformed_lines"] == 1
+
+
+def test_audited_cli_excludes_old_report_clocks_and_reports_coverage(tmp_path):
+    path = tmp_path / "mixed.jsonl"
+    rows = [snap(0, .53), snap(3, .58), snap(5, .59)]
+    for row in rows[1:]:
+        row["nesine_clock"] = "bulletin_receipt"
+    path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    run = subprocess.run([sys.executable, str(SCRIPT), "--require-bulletin-clock", str(path)],
+                         check=True, capture_output=True)
+    result = json.loads(run.stdout)
+    assert result["unverified_clock_rows"] == 1
+    assert result["selection_observations"] == 2
+    assert result["comparable_pairs"] == 1
+    assert result["summary"]["signals"] == 0

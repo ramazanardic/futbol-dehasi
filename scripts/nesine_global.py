@@ -1565,17 +1565,49 @@ def lagging_selections(history: list[dict], out: list[dict], hours: float = 8.0)
 
 
 def record_history(d: Path, out: list[dict]) -> None:
-    """Append auditable, pre-kickoff single-provider prices for move detection."""
-    now = dt.datetime.now(TSI)
-    snap = {"ts": now.isoformat(timespec="seconds"), "m": {}}
+    """Append evidence at the actual Nesine receipt, not at report generation."""
+    now = dt.datetime.now(dt.timezone.utc)
+    snapshots: dict[dt.datetime, dict] = {}
+    conflicts: set[tuple[dt.datetime, str]] = set()
     for m in out:
         if m.get("status") != "fiyatlandı":
             continue
-        sel = {s["key"]: observation for s in m["selections"] if (observation := _line_observation(m, s, now))}
+        capture = quote_time(m.get("nesine_captured_utc"))
+        kickoff = quote_time(m.get("kickoff_iso"))
+        if capture is None or kickoff is None or capture > now or capture >= kickoff:
+            continue
+        sel: dict = {}
+        conflicting_keys: set[str] = set()
+        for s in m.get("selections") or []:
+            key = s.get("key")
+            if not isinstance(key, str) or not key or "reference_members" not in s:
+                continue
+            price, fair = s.get("odds"), s.get("fair_prob")
+            if not (type(price) in (int, float) and 1 < price <= 1e100
+                    and type(fair) in (int, float) and 0 < fair < 1):
+                continue
+            if (observation := _line_observation(m, s, capture)) is None:
+                continue
+            if key in sel and sel[key] != observation:
+                conflicting_keys.add(key)
+            sel[key] = observation
+        for key in conflicting_keys:
+            sel.pop(key, None)
         if sel:
-            snap["m"][str(m["code"])] = {"kickoff_iso": m["kickoff_iso"], "s": sel}
-    with (d / HISTORY_FILE).open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(snap, ensure_ascii=False) + "\n")
+            code = str(m["code"])
+            rows = snapshots.setdefault(capture, {})
+            row = {"kickoff_iso": kickoff.isoformat(), "s": sel}
+            if code in rows and rows[code] != row:
+                conflicts.add((capture, code))
+            rows[code] = row
+    for capture, code in conflicts:
+        snapshots[capture].pop(code, None)
+    lines = [json.dumps({"ts": capture.isoformat(), "nesine_clock": "bulletin_receipt", "m": rows},
+                        ensure_ascii=False, allow_nan=False)
+             for capture, rows in sorted(snapshots.items()) if rows]
+    if lines:
+        with (d / HISTORY_FILE).open("a", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
 
 
 PREDICTIONS_FILE = "takip_kayit.json"
