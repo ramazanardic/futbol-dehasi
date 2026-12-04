@@ -19,7 +19,8 @@ def _sel(name, odds, p, *, direct=True, age_min=20):
     at = (NOW - dt.timedelta(minutes=age_min)).isoformat()
     return {"key": name, "name": name, "odds": odds, "fair_prob": p, "fair_odds": round(1 / p, 3),
             "ev": round(p * odds - 1, 4), "mbs": 1, "direct": direct,
-            "reference_members": [{"source": "Smarkets (borsa)", "at": at}], "clv_ref_source": "Smarkets (borsa)"}
+            "reference_members": [{"source": "Smarkets (borsa)", "at": at}], "clv_ref_source": "Smarkets (borsa)",
+            "ref_fetched_utc": at}
 
 
 def _match(sels, *, ko_h=3.0, seen_min=5, status="fiyatlandı"):
@@ -76,3 +77,39 @@ def test_markdown_from_file(tmp_path, monkeypatch, capsys):
     f.write_text(json.dumps({"date": None, "matches": []}), encoding="utf-8")
     assert OF.main(["--dosya", str(f)]) == 0
     assert "eşiği geçen fırsat yok" in capsys.readouterr().out
+
+
+def test_report_does_not_accept_unknown_source_or_quote_later_than_bulletin():
+    later = _sel("MS 1", 1.8, .60, age_min=2)
+    unknown = _sel("MS 2", 1.8, .60)
+    unknown["clv_ref_source"] = "Pinnacle değil"
+    unknown["reference_members"][0]["source"] = "Pinnacle değil"
+    assert OF.opportunities([_match([later, unknown])], NOW) == []
+
+
+def test_report_recomputes_ev_and_ignores_broken_rows():
+    no_value = _sel("MS 1", 1.8, .50)
+    no_value["ev"] = .09
+    bad = {**_sel("MS 2", 1.8, .60), "odds": float("inf")}
+    valid = _sel("KG Var", 1.85, .60)
+    valid["fair_odds"] = 9
+    rows = OF.opportunities([_match([no_value, bad, valid])], NOW)
+    assert [r["name"] for r in rows] == ["KG Var"]
+    assert rows[0]["fair_odds"] == 1 / .60
+
+
+def test_notification_only_marks_batch_that_was_sent(tmp_path):
+    class Response:
+        def raise_for_status(self):
+            pass
+    payloads = []
+    def post(url, data, timeout, headers):
+        payloads.append(data.decode())
+        return Response()
+    good = OF.opportunities([_match([_sel("MS 1", 1.8, .60)])], NOW)[0]
+    rows = [dict(good, code=i) for i in range(11)]
+    state = tmp_path / "state.json"
+    assert OF.notify(rows, "example", state, post=post) == 10
+    assert OF.notify(rows, "example", state, post=post) == 1
+    assert OF.notify(rows, "example", state, post=post) == 0
+    assert list(map(lambda b: len(b.splitlines()), payloads)) == [10, 1]

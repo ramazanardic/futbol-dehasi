@@ -132,10 +132,13 @@ def pick_leagues(teams: set[str], out_dir: Path = OUT, core: tuple[str, ...] = C
 
 def _age_days(path: Path, now: dt.datetime) -> float | None:
     try:
-        fetched = dt.datetime.fromisoformat(json.loads(path.read_text(encoding="utf-8"))["fetched_utc"])
-    except (OSError, ValueError, KeyError, TypeError):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        fetched = dt.datetime.fromisoformat(payload["fetched_utc"])
+        if not payload.get("ok") or str(payload.get("club_id")) != path.stem or fetched.utcoffset() is None:
+            return None
+        return (now - fetched).total_seconds() / 86400
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
         return None
-    return (now - fetched).total_seconds() / 86400
 
 
 def squad_targets(teams: set[str], out_dir: Path = OUT, squad_dir: Path | None = None, now: dt.datetime | None = None,
@@ -147,7 +150,11 @@ def squad_targets(teams: set[str], out_dir: Path = OUT, squad_dir: Path | None =
     for f in sorted(out_dir.glob("*.json")):
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            fetched = dt.datetime.fromisoformat(d["fetched_utc"])
+            if (not d.get("ok") or fetched.utcoffset() is None
+                    or not dt.timedelta() <= now - fetched <= dt.timedelta(hours=36)):
+                continue
+        except (OSError, ValueError, KeyError, TypeError, OverflowError):
             continue
         for cid, club in (d.get("clubs") or {}).items():
             n_out = len((d.get("injuries") or {}).get(cid) or []) + len((d.get("suspensions") or {}).get(cid) or [])

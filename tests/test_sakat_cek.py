@@ -166,3 +166,20 @@ def test_squad_parser_ignores_nested_player_rows():
            "<td>900'</td></tr>")
     sq = parse_tm_squad_stats_html(f"<table class='items'><tbody>{row}</tbody></table>", "1")
     assert [(p["name"], p["minutes"], p["is_gk"]) for p in sq["players"]] == [("A B", 900, True)]
+
+
+def test_future_injury_snapshot_does_not_tag_absences(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW + dt.timedelta(minutes=1))), encoding="utf-8")
+    assert FA.tm_cache_records(tmp_path, now=NOW) == {}
+    assert SC.squad_targets({"Nantes"}, tmp_path, now=NOW) == []
+
+
+def test_wrong_club_squad_is_not_used_and_naive_cache_clock_does_not_abort(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW)), encoding="utf-8")
+    (tmp_path / "kadro").mkdir()
+    path = tmp_path / "kadro" / "995.json"
+    path.write_text(json.dumps({**_squad(NOW), "club_id": "1000"}), encoding="utf-8")
+    assert FA.tm_cache_records(tmp_path, now=NOW)["FC Nantes"]["injuries"][0]["importance"] == "UNKNOWN"
+    assert SC.squad_targets({"Nantes"}, tmp_path, now=NOW) == ["995"]
+    path.write_text(json.dumps(_squad(NOW.replace(tzinfo=None))), encoding="utf-8")
+    assert SC.squad_targets({"Nantes"}, tmp_path, now=NOW) == ["995"]
