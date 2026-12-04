@@ -365,6 +365,9 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
     official = fetch_results([day.isoformat() for day in official_days]) if official_days else {}
     results = {}
     for leg in [*pending, *recent]:
+        key = _fixture_key(leg)
+        if key in results:
+            continue  # pending checked first: preserve its richer FotMob evidence
         code = leg["code"]
         official_result = official.get(int(code)) if str(code).isdigit() else None
         if official_result and not result_matches_fixture(leg, official_result):
@@ -373,10 +376,15 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
             observed = fetch_result(leg, fm, fm_list, overrides, cache)
         else:
             observed = {}
-        results[_fixture_key(leg)] = merge_tracking_result(observed, official_result)
-    rows = grade_coupons(coupons, results)
-    n = append_ledger(area, rows)
-    KM.save_placed(area, coupons)
+        results[key] = merge_tracking_result(observed, official_result)
+    baseline = {c["id"]: c for c in coupons}
+    # Network work is outside the lock. Grade only unchanged slips on the now-current registry.
+    with KM.placed_registry_lock(area):
+        coupons = KM.load_placed(area)
+        unchanged = [c for c in coupons if c == baseline.get(c["id"])]
+        rows = grade_coupons(unchanged, results)
+        n = append_ledger(area, rows)
+        KM.save_placed(area, coupons)
     unmatched = sorted({leg.get("match") for leg in pending
                         if (results.get(_fixture_key(leg)) or {}).get("state") == "eşleşmedi"})
     print(f"{len(rows)} bacak sonuçlandı, deftere {n} yeni satır ({ledger_path(area).relative_to(ROOT) if ledger_path(area).is_relative_to(ROOT) else ledger_path(area)}).")

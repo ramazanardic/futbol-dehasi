@@ -19,11 +19,15 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import os
 import re
+import tempfile
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
+
+from filelock import FileLock
 
 from quantfoot import settings as S
 from quantfoot.evaluation.leg_grading import recorded_leg_result
@@ -392,18 +396,52 @@ def registry_path(area: Path) -> Path:
     return Path(area) / REGISTRY_NAME
 
 
+class PlacedRegistryError(RuntimeError):
+    """The registry is unavailable, not an empty list of open slips."""
+
+
+def placed_registry_lock(area: Path) -> FileLock:
+    f = registry_path(area)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    return FileLock(str(f) + ".lock", timeout=30)
+
+
 def load_placed(area: Path) -> list[dict]:
     f = registry_path(area)
     try:
-        return list(json.loads(f.read_text(encoding="utf-8")).get("coupons") or [])
-    except (OSError, ValueError):
-        return []
+        # Do not confuse a broken symlink or unreadable existing file with a first run.
+        payload = json.loads(f.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        if not f.is_symlink():
+            return []
+        raise PlacedRegistryError("Oynanan kupon kaydı bulunamadı; açık kuponlar doğrulanamadı.") from None
+    except (OSError, ValueError) as exc:
+        raise PlacedRegistryError("Oynanan kupon kaydı okunamadı; kayıt korunuyor, açık kuponlar doğrulanamadı.") from exc
+    rows = payload.get("coupons") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or any(
+        not isinstance(c, dict) or not isinstance(c.get("id"), str) or not c["id"].strip()
+        or not isinstance(c.get("legs"), list) or any(not isinstance(leg, dict) for leg in c["legs"])
+        for c in rows
+    ) or len({c["id"] for c in rows}) != len(rows):
+        raise PlacedRegistryError("Oynanan kupon kaydının biçimi bozuk; kayıt korunuyor, açık kuponlar doğrulanamadı.")
+    return rows
 
 
 def save_placed(area: Path, coupons: Sequence[dict]) -> Path:
+    """Atomically replace a registry snapshot. Hold placed_registry_lock for read/modify/write."""
     f = registry_path(area)
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"coupons": list(coupons)}, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=f.parent, delete=False) as handle:
+            tmp = Path(handle.name)
+            json.dump({"coupons": list(coupons)}, handle, ensure_ascii=False, indent=2)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, f)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
     return f
 
 
@@ -412,11 +450,14 @@ def register_placed(area: Path, coupon: dict) -> dict:
     for k in ("id", "stake", "legs"):
         if k not in coupon:
             raise ValueError(f"kupon kaydında '{k}' yok")
-    rows = [c for c in load_placed(area) if c.get("id") != coupon["id"]]
     c = {"status": "açık", **coupon}
     c.setdefault("odds", round(math.prod(float(x["odds"]) for x in c["legs"]), 2))
-    rows.append(c)
-    save_placed(area, rows)
+    if not isinstance(c["id"], str) or not c["id"].strip():
+        raise ValueError("Kupon kimliği boş olamaz.")
+    with placed_registry_lock(area):
+        rows = [row for row in load_placed(area) if row["id"] != c["id"]]
+        rows.append(c)
+        save_placed(area, rows)
     return c
 
 
