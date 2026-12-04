@@ -49,7 +49,7 @@ from quantfoot.coupons.coupon_rules import (
 MATCH_COLS = ["tarih", "saat", "lig", "mac", "nesine_kodu", "olasilik_1", "olasilik_X", "olasilik_2",
               "beklenen_gol_ev", "beklenen_gol_dep", "en_olasi_skor", "ana_secim_pazar", "ana_secim",
               "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso", "analiz_parmak_izi",
-              "model_ms_en_olasi", "model_ms_olasilik", "tekli_aday_durum", "tekli_aday_adi",
+              "model_ms_en_olasi", "model_ms_olasilik", "tekli_aday_etiket", "tekli_aday_adi",
               "tekli_aday_olasilik", "tekli_aday_oran", "tekli_aday_basa_bas", "tekli_aday_gerekce"]
 COUPON_COLS = ["tarih", "kupon_turu", "kupon", "kupon_no", "kupon_toplam_oran", "kupon_tutma_olasiligi", "saat", "mac",
                "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik",
