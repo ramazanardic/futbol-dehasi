@@ -46,12 +46,60 @@ def exact_top_k(p: np.ndarray, y: np.ndarray, k: int) -> float:
     return float((top == y[:, None]).any(axis=1).mean())
 
 
+# Operational floor for a weekly percentile bootstrap; this is not a guarantee
+# that the weeks are independent or that the interval has nominal coverage.
+MIN_CI_WEEKS = 8
+
+
 def week_block_delta(delta, weeks, *, draws=2000, seed=42):
-    """Paired, fixture-aligned resampling of whole weeks (candidate minus baseline)."""
-    keys, groups = np.unique(weeks, return_inverse=True)
+    """Paired, fixture-aligned resampling of whole weeks (candidate minus baseline).
+
+    Return the match-weighted estimate but no interval when too few distinct
+    weeks or no between-week variation can be measured.
+    """
+    if isinstance(draws, (bool, np.bool_)) or not isinstance(draws, (int, np.integer)) or draws <= 0:
+        raise ValueError("draws must be a positive integer")
+    try:
+        delta = np.asarray(delta, dtype=float)
+        weeks = np.asarray(weeks, dtype=object)
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError("invalid weekly loss deltas or labels") from error
+    if delta.ndim != 1 or weeks.ndim != 1 or not delta.size or delta.shape != weeks.shape:
+        raise ValueError("weekly loss deltas and labels must be nonempty aligned vectors")
+    if not np.isfinite(delta).all():
+        raise ValueError("weekly loss deltas must be finite")
+
+    week_ids = {}
+    groups = []
+    for week in weeks:
+        if (week is None
+                or isinstance(week, (str, bytes)) and (
+                    week.strip().lower() in ("", "nat", "nan", "<na>", b"", b"nat", b"nan", b"<na>"))
+                or isinstance(week, (float, np.floating)) and not np.isfinite(week)
+                or isinstance(week, (np.datetime64, np.timedelta64)) and np.isnat(week)):
+            raise ValueError("week labels must not be missing or nonfinite")
+        try:
+            if bool(week != week):
+                raise ValueError("week labels must not be missing")
+            groups.append(week_ids.setdefault(week, len(week_ids)))
+        except TypeError as error:
+            raise ValueError("week labels must be defined scalar values") from error
+    n_weeks = len(week_ids)
     sums = np.bincount(groups, weights=delta)
     ns = np.bincount(groups)
-    take = np.random.default_rng(seed).integers(len(keys), size=(draws, len(keys)))
+    report = {"delta": float(np.mean(delta)), "low95": None, "high95": None, "weeks": n_weeks}
+    if not np.isfinite(sums).all() or not np.isfinite(report["delta"]):
+        raise ValueError("weekly loss delta aggregate is nonfinite")
+    if n_weeks < MIN_CI_WEEKS:
+        return report
+    means = sums / ns
+    if np.allclose(means, means[0], rtol=1e-12, atol=1e-15):
+        return report
+    take = np.random.default_rng(seed).integers(n_weeks, size=(draws, n_weeks))
     sample = sums[take].sum(axis=1) / ns[take].sum(axis=1)
+    if not np.isfinite(sample).all():
+        raise ValueError("weekly bootstrap results are nonfinite")
     lo, hi = np.quantile(sample, [.025, .975])
-    return {"delta": float(np.mean(delta)), "low95": float(lo), "high95": float(hi), "weeks": len(keys)}
+    if lo < hi:  # A tiny requested draw count can itself produce a degenerate interval.
+        report.update(low95=float(lo), high95=float(hi))
+    return report

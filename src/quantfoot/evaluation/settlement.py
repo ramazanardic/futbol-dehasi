@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[3]
 FD_SEASON = ROOT / "data" / "global_odds" / "latest" / "season_2627"
 _ESPN_STAT = {"wonCorners": "corners", "yellowCards": "yellows", "redCards": "reds"}
 _IY_CORNER = re.compile(r"^İY Korner (\d+\.5) (Üst|Alt)$")
+_RED_ONLY = re.compile(r"(?:(Ev|Dep) )?Kırmızı Kart (Var|Yok)")
 _STAT_KEYS = ("corners", "corners_ht", "yellows", "reds")
 _LINE = r"([+-]?\d{1,2}(?:[.,]\d{1,2})?)"
 _AH = re.compile(rf"(?:(?:AH|Asya Handikabı)\s+)?(Ev|Dep)\s+{_LINE}", re.IGNORECASE)
@@ -280,6 +281,12 @@ def _settle_corner(name: str, corners: tuple[int, int] | None, corners_ht: tuple
 
 
 def _settle_card(name: str, yellows: tuple[int, int] | None, reds: tuple[int, int] | None) -> bool | None:
+    if (red_market := _RED_ONLY.fullmatch(name)) is not None:
+        if reds is None:
+            return None
+        side, direction = red_market.groups()
+        count = reds[0] if side == "Ev" else reds[1] if side == "Dep" else sum(reds)
+        return (count > 0) == (direction == "Var")
     if yellows is None or reds is None:
         return None
     yh, ya = yellows
@@ -319,12 +326,18 @@ def settle_selection(
         return None
     if half is not None and any(i > f for i, f in zip(half, ft)):
         raise ValueError(f"İY skoru maç sonu skorunu aşamaz: İY {ht}, MS {ft90}")
-    status = str((stats or {}).get("status") or "").upper()
+    status = str((stats or {}).get("status") or "").strip().upper()
+    if (stats or {}).get("result_conflict") or status in _UNSETTLED:
+        return None
     if ((status in ("UZT", "AP", "AFTER PENALTIES", "AFTER PENALTY SHOOTOUT") or espn_score_status(status) in ("AET", "PEN"))
             and (stats or {}).get("stats_regulation") is not True):
         stats = {**stats, "corners": None, "yellows": None, "reds": None}
         corners = yellows = reds = None
     st = stats_from(stats, corners=corners, corners_ht=corners_ht, yellows=yellows, reds=reds)
+    if (st["corners"] is not None and st["corners_ht"] is not None
+            and any(h > f for h, f in zip(st["corners_ht"], st["corners"], strict=True))):
+        # The published total and split cannot describe the same fixture. Do not guess which is wrong.
+        st["corners"] = st["corners_ht"] = None
     if core in ("İlk Gol Ev", "İlk Gol Dep", "İlk Gol Yok"):
         if core == "İlk Gol Yok":
             won = sum(ft) == 0

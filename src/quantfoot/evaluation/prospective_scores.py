@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 import datetime as dt
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 
+from quantfoot.data.fixture_time import fixture_teams, result_matches_fixture
+from quantfoot.data.nesine import FINISHED, confirmed_result_scores
 from quantfoot.evaluation import joint_score_experiment as js, yuksek_oran_backtest as bt
 from quantfoot.evaluation.clv_ledger import (
     MAX_NESINE_AGE, MAX_REF_AGE, UTC, _fingerprint, _model_revision, _serial_ledger, _utc, load_ledger, save_ledger,
@@ -122,6 +125,8 @@ def freeze_batch(ledger_path: Path, matches, priced, *, now: dt.datetime | None 
                "inputs": {"ref_1x2": x12.tolist(), "ref_ou25": totals.tolist(), "share": share,
                           "second_half_state_h": mh[0].tolist(), "second_half_state_a": ma[0].tolist()},
                "forecasts": dict(zip(MODELS, map(_selection_probs, (live, joint)), strict=True))}
+        if _frozen_fixture(row) is None:
+            continue  # do not persist evidence that cannot later enter the scorecard
         row["sha256"] = _fingerprint(row)
         records[key] = row
         added += 1
@@ -131,55 +136,154 @@ def freeze_batch(ledger_path: Path, matches, priced, *, now: dt.datetime | None 
 
 
 def _valid_scores(result):
-    if not result or result.get("completed") is not True:
+    if not isinstance(result, dict) or not isinstance(result.get("status"), str) or result["status"] not in FINISHED:
         return None
-    ht, ft = result.get("ht"), result.get("ft90")
-    if not isinstance(ht, (tuple, list)) or not isinstance(ft, (tuple, list)) or len(ht) != 2 or len(ft) != 2:
+    return confirmed_result_scores(result)
+
+
+_KEYS = ("ms_result", "ht", "ft", "htft", "kg2", "both_kg", "six")
+_VECTOR_SIZES = {"ms_result": 3, "ht": len(ym.HT_SCORES) + 1,
+                 "ft": len(ym.FT_SCORES) + 1, "htft": 9}
+_TOL = 1e-7
+
+
+def _distribution_ok(raw):
+    if not isinstance(raw, dict) or set(raw) != set(_KEYS):
+        return False
+    vectors = {}
+    for key, value in raw.items():
+        if key in _VECTOR_SIZES:
+            if not isinstance(value, list) or len(value) != _VECTOR_SIZES[key]:
+                return False
+            if any(type(x) not in (int, float) or not 0 <= x <= 1 for x in value):
+                return False
+            values = np.asarray(value, dtype=float)
+            if abs(values.sum() - 1) > _TOL:
+                return False
+            vectors[key] = values
+        elif type(value) not in (int, float) or not 0 <= value <= 1:
+            return False
+
+    htft = vectors["htft"].reshape(3, 3)
+    if not np.allclose(htft.sum(axis=0), vectors["ms_result"], rtol=0, atol=_TOL):
+        return False
+    for name, scores, marginals in (("ht", ym.HT_SCORES, htft.sum(axis=1)),
+                                    ("ft", ym.FT_SCORES, htft.sum(axis=0))):
+        outcome = [0 if h > a else 1 if h == a else 2 for h, a in scores]
+        v = vectors[name]
+        shelf = np.bincount(outcome, weights=v[:-1], minlength=3)
+        if np.any(marginals + _TOL < shelf) or np.any(marginals - _TOL > shelf + v[-1]):
+            return False
+
+    ht, ft = vectors["ht"], vectors["ft"]
+    first_btts_upper = sum(p for p, (h, a) in zip(ht[:-1], ym.HT_SCORES) if h > 0 and a > 0) + ht[-1]
+    six_lower = sum(p for p, (h, a) in zip(ft[:-1], ym.FT_SCORES) if h + a >= 6)
+    return (raw["both_kg"] <= min(raw["kg2"], first_btts_upper) + _TOL
+            and six_lower - _TOL <= raw["six"] <= six_lower + ft[-1] + _TOL)
+
+
+def _frozen_fixture(rec):
+    if type(rec.get("schema")) is not int or rec["schema"] != 1:
         return None
-    if not all(type(n) is int and n >= 0 for n in (*ht, *ft)) or any(h > f for h, f in zip(ht, ft)):
+    ko, decision = (_utc(rec.get(key)) for key in ("kickoff_utc", "decision_utc"))
+    if not (ko and decision and decision < ko):
         return None
-    return tuple(ht), tuple(ft)
+    code, teams = rec.get("code"), fixture_teams(rec.get("home"), rec.get("away"))
+    if type(code) is not int or code <= 0 or teams is None or teams[0] == teams[1]:
+        return None
+
+    def fresh(value, age):
+        at = _utc(value)
+        return at is not None and dt.timedelta(0) <= decision - at <= age
+
+    if not (isinstance(rec.get("reference"), str) and rec["reference"].strip()
+            and fresh(rec.get("reference_captured_utc"), MAX_REF_AGE)
+            and fresh(rec.get("nesine_captured_at"), MAX_NESINE_AGE)):
+        return None
+    for key in ("reference_members", "ref_1x2_members", "ref_ou_members"):
+        group = rec.get(key)
+        if group is None and key != "reference_members":
+            continue  # older schema-1 rows used a common reference for both markets
+        if not isinstance(group, list) or not group or any(
+            not isinstance(member, dict) or not isinstance(member.get("source"), str)
+            or not member["source"].strip() or not fresh(member.get("at"), MAX_REF_AGE) for member in group
+        ):
+            return None
+    inputs = rec.get("inputs")
+    if not isinstance(inputs, dict) or _quotes({"ref_1x2": inputs.get("ref_1x2"),
+                                                "ref_ou": (2.5, inputs.get("ref_ou25"))}) is None:
+        return None
+    forecasts = rec.get("forecasts")
+    if not isinstance(forecasts, dict) or set(forecasts) != set(MODELS):
+        return None
+    if not all(_distribution_ok(forecasts[name]) for name in MODELS):
+        return None
+    return (code, ko, teams), decision
 
 
 def scorecard(paths, results):
-    """Paired comparison on validated final scores only; absent/void/partial stay ungraded."""
-    y = {key: [] for key in ("ms_result", "ht", "ft", "htft", "kg2", "both_kg", "six")}
+    """Pair on explicit HT and regulation FT; absent/void/conflicting inputs stay ungraded."""
+    y = {key: [] for key in _KEYS}
     paired = {name: {key: [] for key in y} for name in MODELS}
-    seen = set()
     invalid, pending = 0, 0
+    weeks, market_odds = [], []
+    fixtures = defaultdict(list)
     for path in paths:
         for saved in load_ledger(path).values():
-            rec = dict(saved)
-            digest = rec.pop("sha256", None)
-            ko, decision = _utc(rec.get("kickoff_utc")), _utc(rec.get("decision_utc"))
-            if rec.get("schema") != 1 or _fingerprint(rec) != digest or not (ko and decision and decision < ko):
+            if not isinstance(saved, dict):
                 invalid += 1
                 continue
-            result_key = (ko.astimezone(TSI).date().isoformat(), rec["code"])
-            if result_key in seen:
+            rec = dict(saved)
+            digest = rec.pop("sha256", None)
+            binding = _frozen_fixture(rec) if _fingerprint(rec) == digest else None
+            if binding is None:
+                invalid += 1
                 continue
-            seen.add(result_key)
-            result = _valid_scores(results.get(result_key))
-            if result is None:
-                pending += 1
-                continue
-            ht, ft = result
+            fixture, decision = binding
+            fixtures[fixture].append((decision, digest, rec))
 
-            def result_code(score):
-                return "1" if score[0] > score[1] else ("0" if score[0] == score[1] else "2")
+    eligible_results = defaultdict(list)
+    for (code, ko, _teams), observations in fixtures.items():
+        earliest = min(observation[0] for observation in observations)
+        first = [record for record in observations if record[0] == earliest]
+        if len({observation[1] for observation in first}) != 1:
+            invalid += len(first)
+            continue
+        rec = first[0][2]
+        result_key = (ko.astimezone(TSI).date().isoformat(), code)
+        official = results.get(result_key)
+        scores = _valid_scores(official)
+        if scores is None or not result_matches_fixture(rec, official, require_evidence=True):
+            pending += 1
+            continue
+        eligible_results[result_key].append((rec, scores))
 
-            y["ht"].append(ym.HT_SCORES.index(ht) if ht in ym.HT_SCORES else len(ym.HT_SCORES))
-            y["ft"].append(ym.FT_SCORES.index(ft) if ft in ym.FT_SCORES else len(ym.FT_SCORES))
-            y["htft"].append(ym.HTFT_LABELS.index(f"{result_code(ht)}/{result_code(ft)}"))
-            y["ms_result"].append(y["htft"][-1] % 3)
-            kg2 = all(f > h for h, f in zip(ht, ft, strict=True))
-            y["kg2"].append(int(kg2))
-            y["both_kg"].append(int(all(ht) and kg2))
-            y["six"].append(int(sum(ft) >= 6))
-            for name, data in paired.items():
-                for key in data:
-                    data[key].append(rec["forecasts"][name][key])
-    report = {"n_paired": len(y["ft"]), "n_pending_or_ungradable": pending, "n_invalid": invalid, "models": {}}
+    for result_key in sorted(eligible_results):
+        candidates = eligible_results[result_key]
+        if len(candidates) != 1:  # one provider result cannot certify two distinct forecasts
+            pending += len(candidates)
+            continue
+        rec, (ht, ft) = candidates[0]
+        iso = dt.date.fromisoformat(result_key[0]).isocalendar()
+        weeks.append(f"{iso.year}-W{iso.week:02d}")
+        market_odds.append(rec["inputs"]["ref_1x2"])
+
+        def result_code(score):
+            return "1" if score[0] > score[1] else ("0" if score[0] == score[1] else "2")
+
+        y["ht"].append(ym.HT_SCORES.index(ht) if ht in ym.HT_SCORES else len(ym.HT_SCORES))
+        y["ft"].append(ym.FT_SCORES.index(ft) if ft in ym.FT_SCORES else len(ym.FT_SCORES))
+        y["htft"].append(ym.HTFT_LABELS.index(f"{result_code(ht)}/{result_code(ft)}"))
+        y["ms_result"].append(y["htft"][-1] % 3)
+        kg2 = all(f > h for h, f in zip(ht, ft, strict=True))
+        y["kg2"].append(int(kg2))
+        y["both_kg"].append(int(all(ht) and kg2))
+        y["six"].append(int(sum(ft) >= 6))
+        for name, data in paired.items():
+            for key in data:
+                data[key].append(rec["forecasts"][name][key])
+    report = {"n_paired": len(y["ft"]), "n_by_market": {key: len(values) for key, values in y.items()},
+              "n_pending_or_ungradable": pending, "n_invalid": invalid, "models": {}}
     if not y["ft"]:
         return report
     for name, data in paired.items():
@@ -192,4 +296,23 @@ def scorecard(paths, results):
             if key == "ms_result":
                 stats["top1"] = float((p.argmax(axis=1) == truth).mean())
             metrics[key] = stats
+    # Same fixtures and timestamped 1X2 anchors, not a later/closing market.
+    result_y = np.asarray(y["ms_result"])
+    market = ym.devig(np.asarray(market_odds, dtype=float))
+    report["baseline_market_1x2"] = {
+        **bt.multi_metrics(market, result_y), "top1": float((market.argmax(axis=1) == result_y).mean()),
+    }
+    report["paired_loss_deltas"] = {
+        "challenger_minus_incumbent": {
+            key: js.week_block_delta(
+                bt.per_row_ll(np.asarray(paired["ortak_durum"][key]), np.asarray(truth))
+                - bt.per_row_ll(np.asarray(paired["mevcut_ortak"][key]), np.asarray(truth)), weeks,
+            ) for key, truth in y.items()
+        },
+        "models_minus_market_1x2": {
+            name: js.week_block_delta(bt.per_row_ll(np.asarray(data["ms_result"]), result_y)
+                                      - bt.per_row_ll(market, result_y), weeks)
+            for name, data in paired.items()
+        },
+    }
     return report
