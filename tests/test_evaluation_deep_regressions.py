@@ -19,11 +19,12 @@ def _script(monkeypatch, name):
 
 def test_live_result_is_provisional_and_official_result_grades(monkeypatch):
     sd = _script(monkeypatch, "sonuc_defteri")
-    leg = {"code": 1, "name": "2.5 Üst"}
+    leg = {"code": 1, "name": "2.5 Üst", "match": "A - B", "ko": "2026-12-02T20:00:00+03:00"}
     ticket = {"id": "1", "legs": [leg]}
     assert not sd.grade_coupons([ticket], {1: {"state": "canlı", "score": [2, 1]}})
     assert leg.get("won") is None and leg["provisional_won"] is True
-    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1]}})
+    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1],
+                                              "home": "A", "away": "B", "kickoff_iso": "2026-12-02T20:00:00+03:00"}})
     assert rows[0]["won"] == 0 and ticket["status"] == "kaybetti"
 
 
@@ -77,12 +78,13 @@ def test_old_live_row_is_ignored_then_replaced_only_by_final(monkeypatch, tmp_pa
     p = sd.ledger_path(tmp_path)
     p.parent.mkdir()
     p.write_text("coupon_id,code,name,won,ft\n1,1,2.5 Üst,1,null\n", encoding="utf-8")
-    leg = {"code": 1, "name": "2.5 Üst", "won": True, "state": "canlı", "ft": None}
+    leg = {"code": 1, "name": "2.5 Üst", "match": "A - B", "ko": "2026-12-02T20:00:00+03:00", "won": True, "state": "canlı", "ft": None}
     ticket = {"id": "1", "legs": [leg]}
     assert not sd.read_ledger(tmp_path)
     assert not sd.grade_coupons([ticket], {})
     assert ticket["status"] == "açık" and leg["provisional_won"] is True
-    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1]}})
+    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1],
+                                              "home": "A", "away": "B", "kickoff_iso": "2026-12-02T20:00:00+03:00"}})
     assert sd.append_ledger(tmp_path, rows) == 1
     assert sd.append_ledger(tmp_path, rows) == 0
     assert len(p.read_text(encoding="utf-8").splitlines()) == 2

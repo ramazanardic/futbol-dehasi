@@ -18,11 +18,11 @@ def _pending_half(record: dict | None) -> bool:
             or record.get("result_conflict") or _phase(record) not in PHASES):
         return False
     ft = _pair(record.get("ft90"))
-    if ft is None or ft == (0, 0):
+    if ft is None:
         return False
     evidence = record.get("ht_evidence")
-    return (evidence in (PENDING, CONFLICT)
-            or (_pair(record.get("ht")) == (0, 0) and evidence is None))
+    return (evidence in (PENDING, CONFLICT, "unverified_zero", "ht_conflict")
+            or (ft != (0, 0) and _pair(record.get("ht")) == (0, 0) and evidence is None))
 
 
 def safe_cached_espn_score(record: dict | None) -> dict:
@@ -31,7 +31,8 @@ def safe_cached_espn_score(record: dict | None) -> dict:
         return {}
     if not _pending_half(record):
         return record
-    return {**record, "ht": None, "ht_evidence": CONFLICT if record.get("ht_evidence") == CONFLICT else PENDING}
+    evidence = record.get("ht_evidence")
+    return {**record, "ht": None, "ht_evidence": PENDING if evidence is None else evidence}
 
 
 def espn_cache_needs_refresh(record: dict | None) -> bool:

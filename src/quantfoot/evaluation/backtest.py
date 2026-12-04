@@ -230,6 +230,27 @@ def order_matches_for_backtest(df: pd.DataFrame) -> pd.DataFrame:
     return df.sort_values(sort_cols, na_position="first").reset_index(drop=True)
 
 
+class _VerifiedHalftimeRatings(CausalRatingEngine):
+    """Research adapter: unknown halves never contribute a synthetic goal difference."""
+
+    def apply_final(self, home, away, *args, ht_gd: float | None, **kwargs):
+        super().update(home, away, *args, ht_gd=ht_gd if ht_gd is not None else 0.0, **kwargs)
+        if ht_gd is None:
+            self.hist[home][-1]["ht_gd_known"] = False
+            self.hist[away][-1]["ht_gd_known"] = False
+
+    def team_rolling(self, team: str, window: int = 10):
+        features = super().team_rolling(team, window)
+        records = self.hist.get(team, [])[-window:]
+        if any(not row.get("ht_gd_known", True) for row in records):
+            weights = np.exp(np.linspace(-0.8, 0.0, len(records)))
+            known = [(row["ht_gd"], w) for row, w in zip(records, weights, strict=True)
+                     if row.get("ht_gd_known", True)]
+            features["ht_gd"] = (float(sum(v * w for v, w in known) / sum(w for _, w in known))
+                                 if known else 0.0)  # neutral prior, not a recorded draw
+        return features
+
+
 def _fit_causal_xg_proxies(
     df: pd.DataFrame,
     raw_all: pd.DataFrame,
@@ -273,7 +294,7 @@ def run_walk_forward_backtest(
 
     cal_ts = pd.Timestamp(cal_start)
     # Global Pyramid rating & process state trackers across feeder and top divisions
-    rating = CausalRatingEngine()
+    rating = _VerifiedHalftimeRatings()
     glicko = FootballGlicko2()
     kalman = KalmanPoissonModel()
     gap_sot = WheatcroftGAPRatings(lam=0.06, phi1=0.70, phi2=0.70, base_stat=9.0)
@@ -290,90 +311,10 @@ def run_walk_forward_backtest(
     in_div_games: dict[str, dict[str, int]] = {d: {} for d in target_leagues}
     lg_stats = {d: [0.0, 0.0, 0] for d in target_leagues}
 
-    records = []
-    for row in df.itertuples(index=False):
+    def apply_result(row):
         div = str(row.Division)
         mdate = row.MatchDate
         home, away = row.HomeTeam, row.AwayTeam
-
-        if div in target_set:
-            if len(dc_hist[div]) >= 250 and (dc_last_fit[div] is None or (mdate - dc_last_fit[div]).days >= refit_days):
-                hdf = pd.DataFrame(dc_hist[div][-900:])
-                days_ago = (mdate - hdf["date"]).dt.days.to_numpy(dtype=float)
-                dc_goals_map[div].fit(hdf["home"], hdf["away"], hdf["hg"], hdf["ag"], days_ago)
-                dc_hybrid_map[div].fit(
-                    hdf["home"], hdf["away"], hdf["hg"], hdf["ag"], days_ago,
-                    home_xg=hdf["hxg"], away_xg=hdf["axg"], xg_weight=0.25,
-                )
-                dc_last_fit[div] = mdate
-                dc_fitted[div] = True
-
-            div_min_g = min(in_div_games[div].get(home, 0), in_div_games[div].get(away, 0))
-            if dc_fitted[div] and mdate >= cal_ts and div_min_g >= 4:
-                feats = rating.pre_match_features(home, away, mdate, div=div)
-                glicko_feats = glicko.pre_match_features(home, away, mdate, div=div)
-                kal_p = kalman.predict_1x2(home, away, match_date=mdate, div=div)
-                kal_lam, kal_mu = kalman.expected_goals(home, away, match_date=mdate, div=div)
-                kal_unc = kalman.posterior_uncertainty(home, away, match_date=mdate, div=div)
-                exp_sot_h, exp_sot_a = gap_sot.expected_stats(home, away, div=div)
-                exp_vol_h, exp_vol_a = gap_vol.expected_stats(home, away, div=div)
-                exp_xg_h, exp_xg_a = gap_xg.expected_stats(home, away, div=div)
-                gas_p = gas_map[div].predict_1x2(home, away)
-                g1 = price_all_markets(dc_goals_map[div].score_matrix(home, away))["1x2"]
-                dh_p = dc_hybrid_map[div].predict_1x2(home, away)
-                lg_g, lg_h, lg_n = lg_stats[div]
-
-                records.append(
-                    {
-                        "Division": div,
-                        "MatchDate": mdate,
-                        "HomeTeam": home,
-                        "AwayTeam": away,
-                        "y": int(row.y),
-                        "FTHome": float(row.FTHome),
-                        "FTAway": float(row.FTAway),
-                        "OddHome": float(row.OddHome),
-                        "OddDraw": float(row.OddDraw),
-                        "OddAway": float(row.OddAway),
-                        "MaxHome": float(row.MaxHome) if pd.notna(row.MaxHome) else float(row.OddHome),
-                        "MaxDraw": float(row.MaxDraw) if pd.notna(row.MaxDraw) else float(row.OddDraw),
-                        "MaxAway": float(row.MaxAway) if pd.notna(row.MaxAway) else float(row.OddAway),
-                        "Over25": row.Over25,
-                        "Under25": row.Under25,
-                        "MaxOver25": row.MaxOver25,
-                        "MaxUnder25": row.MaxUnder25,
-                        "HandiSize": row.HandiSize if hasattr(row, "HandiSize") else np.nan,
-                        "HandiHome": row.HandiHome if hasattr(row, "HandiHome") else np.nan,
-                        "HandiAway": row.HandiAway if hasattr(row, "HandiAway") else np.nan,
-                        "dcg_h": g1["H"],
-                        "dcg_d": g1["D"],
-                        "dcg_a": g1["A"],
-                        "dch_h": float(dh_p[0]),
-                        "dch_d": float(dh_p[1]),
-                        "dch_a": float(dh_p[2]),
-                        "kal_h": float(kal_p[0]),
-                        "kal_d": float(kal_p[1]),
-                        "kal_a": float(kal_p[2]),
-                        "kal_lam": float(kal_lam),
-                        "kal_mu": float(kal_mu),
-                        "kal_uncert": float(kal_unc),
-                        "gas_h": float(gas_p[0]),
-                        "gas_d": float(gas_p[1]),
-                        "gas_a": float(gas_p[2]),
-                        "gap_sot_diff": exp_sot_h - exp_sot_a,
-                        "gap_sot_sum": exp_sot_h + exp_sot_a,
-                        "gap_vol_diff": exp_vol_h - exp_vol_a,
-                        "gap_vol_sum": exp_vol_h + exp_vol_a,
-                        "gap_xg_diff": exp_xg_h - exp_xg_a,
-                        "gap_xg_sum": exp_xg_h + exp_xg_a,
-                        "lg_avg_goals": (lg_g / lg_n) if lg_n >= 30 else 2.6,
-                        "lg_home_rate": (lg_h / lg_n) if lg_n >= 30 else 0.45,
-                        "is_covid": 1.0 if (pd.Timestamp("2020-05-01") <= mdate < pd.Timestamp("2021-07-01")) else 0.0,
-                        **glicko_feats,
-                        **feats,
-                    }
-                )
-
         hg, ag = float(row.FTHome), float(row.FTAway)
         hxg, axg = float(row.h_xg_proxy), float(row.a_xg_proxy)
         hsot = float(row.HomeTarget) if pd.notna(row.HomeTarget) else 4.2
@@ -382,17 +323,20 @@ def run_walk_forward_backtest(
         ash = float(row.AwayShots) if pd.notna(row.AwayShots) else 12.0
         hc = float(row.HomeCorners) if pd.notna(row.HomeCorners) else 5.0
         ac = float(row.AwayCorners) if pd.notna(row.AwayCorners) else 5.0
-        hth = float(row.HTHome) if hasattr(row, "HTHome") and pd.notna(row.HTHome) else 0.5 * hg
-        hta = float(row.HTAway) if hasattr(row, "HTAway") and pd.notna(row.HTAway) else 0.5 * ag
-        ht_gd = hth - hta
+        hth, hta = getattr(row, "HTHome", np.nan), getattr(row, "HTAway", np.nan)
+        ht_gd = None
+        if (pd.notna(hth) and pd.notna(hta) and 0 <= hth <= hg and 0 <= hta <= ag
+                and float(hth).is_integer() and float(hta).is_integer()):
+            ht_gd = float(hth - hta)
         cards_h = (float(row.HomeYellow) if hasattr(row, "HomeYellow") and pd.notna(row.HomeYellow) else 1.8) + 2.5 * (
             float(row.HomeRed) if hasattr(row, "HomeRed") and pd.notna(row.HomeRed) else 0.0
         )
         cards_a = (float(row.AwayYellow) if hasattr(row, "AwayYellow") and pd.notna(row.AwayYellow) else 2.0) + 2.5 * (
             float(row.AwayRed) if hasattr(row, "AwayRed") and pd.notna(row.AwayRed) else 0.0
         )
-        gs_hxg = hxg * (0.90 if ht_gd <= -2.0 else (1.06 if ht_gd >= 2.0 else 1.0))
-        gs_axg = axg * (0.90 if ht_gd >= 2.0 else (1.06 if ht_gd <= -2.0 else 1.0))
+        lead = ht_gd if ht_gd is not None else 0.0
+        gs_hxg = hxg * (0.90 if lead <= -2.0 else (1.06 if lead >= 2.0 else 1.0))
+        gs_axg = axg * (0.90 if lead >= 2.0 else (1.06 if lead <= -2.0 else 1.0))
 
         kalman.update(home, away, hg, ag, hxg=gs_hxg, axg=gs_axg, hsot=hsot, asot=asot, match_date=mdate, div=div)
         glicko.update(home, away, hg, ag, mdate, div=div)
@@ -404,7 +348,7 @@ def run_walk_forward_backtest(
             div=div,
         )
         gap_xg.update(home, away, gs_hxg, gs_axg, div=div)
-        rating.update(
+        rating.apply_final(
             home, away, hg, ag, hxg, axg, hsot, asot, hsh, ash, mdate,
             div=div, ht_gd=ht_gd, cards_h=cards_h, cards_a=cards_a,
         )
@@ -417,6 +361,96 @@ def run_walk_forward_backtest(
             lg_stats[div][0] += hg + ag
             lg_stats[div][1] += 1.0 if hg > ag else 0.0
             lg_stats[div][2] += 1
+
+    records = []
+    # MatchTime in the historical archive is not a verified finish timestamp.
+    # Use only earlier calendar days, regardless of league or kickoff order.
+    for _, day_matches in df.groupby(df["MatchDate"].dt.normalize(), sort=False):
+        day_rows = list(day_matches.itertuples(index=False))
+        for row in day_rows:
+            div = str(row.Division)
+            mdate = row.MatchDate
+            home, away = row.HomeTeam, row.AwayTeam
+
+            if div in target_set:
+                if len(dc_hist[div]) >= 250 and (dc_last_fit[div] is None or (mdate - dc_last_fit[div]).days >= refit_days):
+                    hdf = pd.DataFrame(dc_hist[div][-900:])
+                    days_ago = (mdate - hdf["date"]).dt.days.to_numpy(dtype=float)
+                    dc_goals_map[div].fit(hdf["home"], hdf["away"], hdf["hg"], hdf["ag"], days_ago)
+                    dc_hybrid_map[div].fit(
+                        hdf["home"], hdf["away"], hdf["hg"], hdf["ag"], days_ago,
+                        home_xg=hdf["hxg"], away_xg=hdf["axg"], xg_weight=0.25,
+                    )
+                    dc_last_fit[div] = mdate
+                    dc_fitted[div] = True
+
+                div_min_g = min(in_div_games[div].get(home, 0), in_div_games[div].get(away, 0))
+                if dc_fitted[div] and mdate >= cal_ts and div_min_g >= 4:
+                    feats = rating.pre_match_features(home, away, mdate, div=div)
+                    glicko_feats = glicko.pre_match_features(home, away, mdate, div=div)
+                    kal_p = kalman.predict_1x2(home, away, match_date=mdate, div=div)
+                    kal_lam, kal_mu = kalman.expected_goals(home, away, match_date=mdate, div=div)
+                    kal_unc = kalman.posterior_uncertainty(home, away, match_date=mdate, div=div)
+                    exp_sot_h, exp_sot_a = gap_sot.expected_stats(home, away, div=div)
+                    exp_vol_h, exp_vol_a = gap_vol.expected_stats(home, away, div=div)
+                    exp_xg_h, exp_xg_a = gap_xg.expected_stats(home, away, div=div)
+                    gas_p = gas_map[div].predict_1x2(home, away)
+                    g1 = price_all_markets(dc_goals_map[div].score_matrix(home, away))["1x2"]
+                    dh_p = dc_hybrid_map[div].predict_1x2(home, away)
+                    lg_g, lg_h, lg_n = lg_stats[div]
+
+                    records.append(
+                        {
+                            "Division": div,
+                            "MatchDate": mdate,
+                            "HomeTeam": home,
+                            "AwayTeam": away,
+                            "y": int(row.y),
+                            "FTHome": float(row.FTHome),
+                            "FTAway": float(row.FTAway),
+                            "OddHome": float(row.OddHome),
+                            "OddDraw": float(row.OddDraw),
+                            "OddAway": float(row.OddAway),
+                            "MaxHome": float(row.MaxHome) if pd.notna(row.MaxHome) else float(row.OddHome),
+                            "MaxDraw": float(row.MaxDraw) if pd.notna(row.MaxDraw) else float(row.OddDraw),
+                            "MaxAway": float(row.MaxAway) if pd.notna(row.MaxAway) else float(row.OddAway),
+                            "Over25": row.Over25,
+                            "Under25": row.Under25,
+                            "MaxOver25": row.MaxOver25,
+                            "MaxUnder25": row.MaxUnder25,
+                            "HandiSize": row.HandiSize if hasattr(row, "HandiSize") else np.nan,
+                            "HandiHome": row.HandiHome if hasattr(row, "HandiHome") else np.nan,
+                            "HandiAway": row.HandiAway if hasattr(row, "HandiAway") else np.nan,
+                            "dcg_h": g1["H"],
+                            "dcg_d": g1["D"],
+                            "dcg_a": g1["A"],
+                            "dch_h": float(dh_p[0]),
+                            "dch_d": float(dh_p[1]),
+                            "dch_a": float(dh_p[2]),
+                            "kal_h": float(kal_p[0]),
+                            "kal_d": float(kal_p[1]),
+                            "kal_a": float(kal_p[2]),
+                            "kal_lam": float(kal_lam),
+                            "kal_mu": float(kal_mu),
+                            "kal_uncert": float(kal_unc),
+                            "gas_h": float(gas_p[0]),
+                            "gas_d": float(gas_p[1]),
+                            "gas_a": float(gas_p[2]),
+                            "gap_sot_diff": exp_sot_h - exp_sot_a,
+                            "gap_sot_sum": exp_sot_h + exp_sot_a,
+                            "gap_vol_diff": exp_vol_h - exp_vol_a,
+                            "gap_vol_sum": exp_vol_h + exp_vol_a,
+                            "gap_xg_diff": exp_xg_h - exp_xg_a,
+                            "gap_xg_sum": exp_xg_h + exp_xg_a,
+                            "lg_avg_goals": (lg_g / lg_n) if lg_n >= 30 else 2.6,
+                            "lg_home_rate": (lg_h / lg_n) if lg_n >= 30 else 0.45,
+                            "is_covid": 1.0 if (pd.Timestamp("2020-05-01") <= mdate < pd.Timestamp("2021-07-01")) else 0.0,
+                            **glicko_feats,
+                            **feats,
+                        }
+                    )
+        for row in day_rows:
+            apply_result(row)
 
     rdf = pd.DataFrame(records).sort_values("MatchDate").reset_index(drop=True)
     test_ts = pd.Timestamp(test_start)

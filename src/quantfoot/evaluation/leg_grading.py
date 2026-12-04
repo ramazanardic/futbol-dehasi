@@ -26,7 +26,7 @@ def market_family(leg: dict) -> str:
     nm = leg.get("name") or ""
     if leg.get("live") or "Canlı" in name:
         return "canli"
-    if nm == "KGKG" or "Evet/Evet" in name:
+    if nm in {"KGKG", "İki Yarıda KG Var"} or "Evet/Evet" in name:
         return "kg_iki_yari"
     if nm.startswith("İYMS") or "İlk Yarı / Maç Sonucu" in name:
         return "iyms"
@@ -74,6 +74,35 @@ def _half_scopes(text: str) -> set[int]:
     if re.search(r"\b(?:2Y)\b|2\.\s*YARI|IKINCI YARI", name):
         scopes.add(2)
     return scopes
+
+
+_HALF_BTTS_CHOICES = {
+    "Evet/Evet": "İki Yarıda KG Var",
+    "Evet/Hayır": "İY KG Var & 2Y KG Yok",
+    "Hayır/Evet": "İY KG Yok & 2Y KG Var",
+    "Hayır/Hayır": "İY KG Yok & 2Y KG Yok",
+}
+
+
+def _split_btts_label(market: str, selection: str, name: str) -> tuple[bool, str | None]:
+    from quantfoot.data.probability_consistency import canonical_btts
+
+    normalized = market.upper().replace("İ", "I").replace("Ş", "S").replace("Ğ", "G")
+    is_split = _half_scopes(market) == {1, 2} and bool(re.search(r"KARSILIKLI GOL|\bKG\b", normalized))
+    labels = set(_HALF_BTTS_CHOICES.values())
+    canonical, neg = canonical_btts(name)
+    if neg:
+        canonical = name
+    if not is_split:
+        return False, None
+    chosen = _HALF_BTTS_CHOICES.get(re.sub(r"\s*/\s*", "/", selection))
+    if name and canonical not in labels and name != selection:
+        return True, None
+    if chosen and canonical in labels and canonical != chosen:
+        return True, None
+    if selection and not chosen and selection != name:
+        return True, None
+    return True, chosen or (canonical if canonical in labels else None)
 
 
 def _stake_labels(leg: dict) -> dict[tuple[str, int, int], str]:
@@ -173,6 +202,9 @@ def grade(p: dict, r: dict) -> bool | None:
     ht = _pair(r.get("ht"))
     if ft is None or (r.get("ht") is not None and ht is None) or (ht and any(h > f for h, f in zip(ht, ft))):
         return None
+    split_btts, split_label = _split_btts_label(mk, sel, nm)
+    if split_btts:
+        return settle_selection(split_label, ht, ft, stats=r) if split_label else None
     canonical = nm or sel
     raw_scopes, short_scopes = _half_scopes(mk), _half_scopes(canonical)
     if raw_scopes and short_scopes and raw_scopes.isdisjoint(short_scopes):
@@ -361,7 +393,10 @@ def early_decide(p: dict, r: dict) -> bool | None:
         return None
     if '&' in f'{mk} {sel} {nm}' or ' ve ' in sel:
         return None
-    if nm == 'KGKG':
+    split_btts, split_label = _split_btts_label(mk, sel, nm)
+    if split_btts and split_label != "İki Yarıda KG Var":
+        return None
+    if split_btts or nm in {"KGKG", "İki Yarıda KG Var"}:
         if ht is None:
             return None
         if 0 in ht:
@@ -496,7 +531,7 @@ def _fotmob_final_phase(status: dict) -> str | None:
 def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | None = None,
                  cache: dict | None = None, window_h: float = 3.0) -> dict:
     """FotMob sonucu: maç listesinde kickoff ±window_h ve takım adı benzerliğiyle eşleştir, ayrıntıdan İY/MS al."""
-    from quantfoot.data.fotmob import find_match, parse_details
+    from quantfoot.data.fotmob import details_match_fixture, find_match, parse_details
     cache = {} if cache is None else cache
     code = leg.get("code")
     ko = recorded_kickoff(leg)
@@ -515,7 +550,8 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
     if ov:
         matches = [m for m in cand if str(m["id"]) == str(ov)]
         distinct = {(m.get("utc"), m.get("home"), m.get("away")) for m in matches}
-        mm = matches[0] if len(distinct) == 1 else None
+        mm = (find_match(matches[:1], home or "", away or "", 0.72, kickoff=ko)
+              if len(distinct) == 1 else None)
     else:
         mm = find_match(cand, home or "", away or "", 0.72, kickoff=ko)
     r: dict = dict(fotmob_id=None, state="eşleşmedi")
@@ -525,9 +561,12 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
                  minute=mm.get("minute"), score=[mm["hg"], mm["ag"]])
         if mm["finished"] or mm["ongoing"]:
             d = fotmob.details(mm["id"], ttl_s=None if mm["finished"] else 300) or {}
-            st = (d.get("header") or {}).get("status") or {}
-            if mm["finished"] and st.get("ongoing") and not st.get("finished"):
-                d = fotmob.details(mm["id"], ttl_s=0) or d
+            verified = details_match_fixture(d, mm)
+            st = ((d.get("header") or {}).get("status") or {}) if verified else {}
+            if not verified or (mm["finished"] and st.get("ongoing") and not st.get("finished")):
+                d = fotmob.details(mm["id"], ttl_s=0) or {}
+                if not details_match_fixture(d, mm):
+                    return {**r_unmatched, "result_conflict": True}
                 st = (d.get("header") or {}).get("status") or {}
             ev = ((d.get("content") or {}).get("matchFacts") or {}).get("events", {}).get("events") or []
             from quantfoot.evaluation.settlement import _pair

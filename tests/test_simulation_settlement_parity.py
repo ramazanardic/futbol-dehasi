@@ -72,11 +72,13 @@ def test_provider_extra_time_finisher_does_not_promote_display_score(monkeypatch
 
     kickoff = "2026-11-28T19:00:00Z"
     fixture = {"id": 51, "home": "A", "away": "B", "finished": True, "ongoing": False,
-               "hg": 2, "ag": 1, "utc": kickoff}
+               "hg": 2, "ag": 1, "utc": kickoff, "home_id": 11, "away_id": 22}
     monkeypatch.setattr(fotmob, "parse_details", lambda _: {"score": [2, 1], "red": [None, 0]})
     class Fake:
         def details(self, *a, **kw):
-            return {"header": {"status": {"finished": True, "reason": {"short": "AET"}}},
+            return {"general": {"matchId": 51, "matchTimeUTCDate": kickoff,
+                                "homeTeam": {"id": 11, "name": "A"}, "awayTeam": {"id": 22, "name": "B"}},
+                    "header": {"status": {"finished": True, "reason": {"short": "AET"}}},
                     "content": {"matchFacts": {"events": {"events": [
                         {"type": "Half", "halfStrShort": "HT", "homeScore": 1, "awayScore": 1},
                         {"type": "Half", "halfStrShort": "FT", "homeScore": 2, "awayScore": 1},

@@ -5,11 +5,25 @@ import json
 from pathlib import Path
 import sys
 
+import pytest
+
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 spec = importlib.util.spec_from_file_location("nesine_takip", SCRIPTS / "nesine_takip.py")
 takip = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(takip)
+
+
+@pytest.fixture(autouse=True)
+def isolated_tracking_paths(tmp_path, monkeypatch):
+    # The test module must never open the repo's actual played slips or score cache.
+    for name, path in {
+        "DAILY": tmp_path / "daily",
+        "OUT": tmp_path / "ozet.md",
+        "LEDGER": tmp_path / "ledger",
+        "NESINE_CACHE": tmp_path / "ledger" / "results_nesine.json",
+    }.items():
+        monkeypatch.setattr(takip, name, path)
 
 
 def test_settle_and_report(tmp_path, monkeypatch):
