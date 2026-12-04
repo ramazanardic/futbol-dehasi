@@ -11,11 +11,11 @@ from quantfoot.strategy.kupon_modu import open_exposure
 
 
 def leg(code, name, odds=2.2, **fields):
-    return {"code": code, "name": name, "odds": odds, "ko": "2026-12-01 20:00", "p": .6, **fields}
+    return {"code": code, "name": name, "odds": odds, "ko": "2026-12-01 20:00", "home": "A", "away": "B", "p": .6, **fields}
 
 
 def final(a=1, b=1, **fields):
-    return {"state": "bitti", "status": "MS", "ft90": [a, b], **fields}
+    return {"state": "bitti", "status": "MS", "ft90": [a, b], "home": "A", "away": "B", "kickoff_iso": "2026-12-01T20:00:00+03:00", **fields}
 
 
 def test_live_grading_distinguishes_half_result_and_requires_regulation_score():

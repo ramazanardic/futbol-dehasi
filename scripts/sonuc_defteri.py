@@ -41,7 +41,8 @@ from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 LEDGER_COLS = ["graded_at", "date", "coupon_id", "mode", "code", "match", "league", "ko", "market", "sel", "name",
-               "family", "odds", "p", "p_market", "live", "won", "ht", "ft", "settlement", "flat_pnl"]
+               "family", "odds", "p", "p_market", "live", "won", "ht", "ft", "settlement", "flat_pnl", "grading_version"]
+GRADING_VERSION = 2
 _PENDING_CORRECTION = "official_correction_pending"
 BUCKETS = (0.0, 0.40, 0.55, 0.65, 0.75, 0.85, 1.01)
 
@@ -261,13 +262,17 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
                 leg["provisional_won"] = leg.pop("won")
             if not r or r.get("result_conflict") or not result_matches_fixture(leg, r):
                 continue
+            if r.get("state") == "bitti" and not result_matches_fixture(leg, r, require_evidence=True):
+                continue
             recheck = leg.get("settlement_recheck") is True
+            same_score = False
             if previous is not None or recheck:
                 if (r.get("result_source") != "Nesine" or r.get("state") != "bitti"
                         or not result_matches_fixture(leg, r, require_evidence=True)):
                     continue
-                if previous is not None and (_pair(leg.get("ft")), _pair(leg.get("ht"))) == (
-                        regulation_score(r), _pair(r.get("ht"))):
+                same_score = previous is not None and (_pair(leg.get("ft")), _pair(leg.get("ht"))) == (
+                    regulation_score(r), _pair(r.get("ht")))
+                if same_score and leg.get("grading_version") == GRADING_VERSION:
                     continue
             else:
                 for key in ("settlement", "flat_pnl"):
@@ -283,6 +288,11 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
             if r.get("ht") is not None and (ht is None or any(h > f for h, f in zip(ht, ft))):
                 continue
             outcome = grade_outcome(leg, r)
+            if same_score and (outcome is None or outcome is previous):
+                # Without full market evidence, keep the old grade unverified; retry later.
+                if outcome is not None:
+                    leg["grading_version"] = GRADING_VERSION
+                continue
             replaces_grade = (_pair(leg.get("ft")), _pair(leg.get("ht")),
                               previous.value if previous is not None else _PENDING_CORRECTION) if (
                                   previous is not None or recheck) else None
@@ -301,7 +311,7 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
                 settlement = outcome.value
                 leg.pop("settlement_recheck", None)
                 leg.update(state="bitti", won=won, ht=list(ht) if ht is not None else None, ft=list(ft),
-                           settlement=settlement, flat_pnl=pnl)
+                           settlement=settlement, flat_pnl=pnl, grading_version=GRADING_VERSION)
             rows.append({"graded_at": now, "date": c.get("date") or str(leg.get("ko", ""))[:10], "coupon_id": c["id"],
                          "mode": c.get("mode", ""), "code": leg.get("code"), "match": leg.get("match"),
                          "league": leg.get("league"), "ko": leg.get("ko"), "market": leg.get("market"), "sel": leg.get("sel"),
@@ -309,7 +319,7 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
                          "p": leg.get("p"), "p_market": leg.get("p_market"), "live": bool(leg.get("live")),
                          "won": int(won) if won is not None else None, "ht": json.dumps(ht), "ft": json.dumps(ft),
                          "settlement": settlement, "flat_pnl": pnl, "official_correction": previous is not None or recheck,
-                         "replaces_grade": replaces_grade})
+                         "replaces_grade": replaces_grade, "grading_version": GRADING_VERSION})
         c["status"] = coupon_status(c.get("legs") or [], system=_is_system(c))
     return rows
 
@@ -379,17 +389,19 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
     pending = [leg for leg in legs if _needs_result(leg)]
     now = dt.datetime.now(UTC)
     recent = [leg for leg in legs if not _needs_result(leg) and (ko := recorded_kickoff(leg))
-              and dt.timedelta() <= now - ko <= dt.timedelta(days=3)]
+              and dt.timedelta() <= now - ko
+              and (getattr(args, "yeniden_kontrol", False) or now - ko <= dt.timedelta(days=3))]
     if not pending and not recent:
         print("Açık veya yakın tarihte sonuçlanan kupon yok.")
         print("\n".join(summary_lines(coupons)))
         return
     outstanding = [recorded_kickoff(leg) for leg in pending]
     days = provider_dates(outstanding, (ISTANBUL, UTC), tolerance_min=45)
-    fm = FotMob(CachedHttp(area / "defter" / "fotmob_cache"), delay_s=0.7)
+    preview_only = getattr(args, "yeniden_kontrol", False)
+    fm = None if preview_only else FotMob(CachedHttp(area / "defter" / "fotmob_cache"), delay_s=0.7)
     fm_list: list[dict] = []
     seen_days = set()
-    for day in days:
+    for day in days if fm is not None else ():
         if day <= dt.datetime.now(ISTANBUL).date() + dt.timedelta(days=1):
             seen_days.add(day)
             fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
@@ -404,13 +416,20 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
             continue  # pending checked first: preserve its richer FotMob evidence
         code = leg["code"]
         official_result = official.get(int(code)) if str(code).isdigit() else None
-        if official_result and not result_matches_fixture(leg, official_result):
+        if official_result and not result_matches_fixture(leg, official_result, require_evidence=True):
             official_result = None
-        if _needs_result(leg):
+        if _needs_result(leg) and fm is not None:
             observed = fetch_result(leg, fm, fm_list, overrides, cache)
         else:
             observed = {}
         results[key] = merge_tracking_result(observed, official_result)
+    if preview_only:
+        from copy import deepcopy
+
+        preview = grade_coupons(deepcopy(coupons), results)
+        changed = [row for row in preview if row["official_correction"]]
+        print(json.dumps({"dogrulanan_degisme": changed, "deftere_yazildi": False}, ensure_ascii=False, indent=2))
+        return
     baseline = {c["id"]: c for c in coupons}
     # Network work is outside the lock. Grade only unchanged slips on the now-current registry.
     with KM.placed_registry_lock(area):
@@ -491,6 +510,8 @@ def main(argv: list[str] | None = None) -> None:
     k.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
     n = sub.add_parser("notla", help="açık kuponları FotMob sonucuyla notla ve deftere ekle")
     n.add_argument("--eslesme", default=None, help="elle eşleşme JSON: {\"<nesine kodu>\": <fotmob id>}")
+    n.add_argument("--yeniden-kontrol", action="store_true",
+                   help="tüm geçmiş sonuçları karşılaştır; yalnız farkları göster, deftere yazma")
     sub.add_parser("ozet", help="defterden kalibrasyon raporu")
     args = ap.parse_args(argv)
     area = ai_area()

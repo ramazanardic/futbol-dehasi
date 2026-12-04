@@ -512,9 +512,15 @@ def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 1
             r = requests.get(ESPN_SUMMARY.format(slug=s), params={"event": event_id}, timeout=timeout)
             if r.status_code != 200:
                 continue
-            return parse_espn_score_evidence(r.json(), event_id)
+            result = parse_espn_score_evidence(r.json(), event_id)
+            if (result.get("completed") or result.get("result_conflict")
+                    or result.get("status") not in (None, "FT", "AET", "PEN")):
+                return result  # never override a known non-final or contradictory status
+            if result.get("status") is not None:
+                rec = result  # keep terminal phase if neither endpoint supplies usable scores
         except (requests.RequestException, ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
-            return {"completed": False, "status": f"hata: {exc}"}
+            if rec["status"] is None or str(rec["status"]).startswith("hata:"):
+                rec["status"] = f"hata: {exc}"
     return rec
 
 

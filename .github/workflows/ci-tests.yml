@@ -76,6 +76,8 @@ jobs:
           pip install -e . pytest lxml
       - name: Run full test suite
         run: pytest -q
+      - name: Verify the tests did not modify tracked files
+        run: git diff --exit-code HEAD
       - name: Syntax check and test JS/server
         run: |
           if command -v node >/dev/null 2>&1; then

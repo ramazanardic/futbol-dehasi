@@ -220,10 +220,12 @@ def test_ledger_grade_append_dedupe_and_report(tmp_path):
     KM.register_placed(tmp_path, {"id": "K", "stake": 100, "legs": legs, "mode": "banko", "date": "2026-11-21"})
     coupons = KM.load_placed(tmp_path)
     results = {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [2, 0]}, 2: {"state": "başlamadı"}}
+    results[1].update(home="A", away="B", kickoff_iso="2026-11-21T18:00:00+03:00")
     rows = sd.grade_coupons(coupons, results)
     assert len(rows) == 1 and rows[0]["won"] == 1 and coupons[0]["status"] == "açık"
     assert sd.append_ledger(tmp_path, rows) == 1 and sd.append_ledger(tmp_path, rows) == 0   # tekrar yazılmaz
     results[2] = {"state": "bitti", "status": "MS", "ht": [1, 1], "ft90": [2, 2]}
+    results[2].update(home="C", away="D", kickoff_iso="2026-11-21T20:00:00+03:00")
     rows2 = sd.grade_coupons(coupons, results)
     assert len(rows2) == 1 and rows2[0]["won"] == 0 and coupons[0]["status"] == "kaybetti"
     sd.append_ledger(tmp_path, rows2)
