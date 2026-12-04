@@ -57,7 +57,8 @@ def step_commands(date: str, targets: list[float], py: str = sys.executable,
     if ai:
         dogrula += ["--ai", ai]
     return {
-        "bulten": [[py, f"{s}/nesine_global.py", "--date", date, "--tum-istatistikler"]],
+        "bulten": [[py, f"{s}/nesine_global.py", "--date", date, "--tum-istatistikler"],
+                   [py, f"{s}/gunluk_analiz.py", "--tarih", date]],
         "tahmin": [[py, f"{s}/ai_tahmin.py", "--tarih", date]],
         "derin": [
             [py, f"{s}/derin_tahmin.py", "--tarih", date, "--tum-istatistikler"],
@@ -457,8 +458,8 @@ def main(argv: list[str] | None = None) -> int:
                 env[STAGE_ENV] = stage_token
             r = subprocess.run(cmd, cwd=ROOT, env=env)
             if r.returncode != 0:
-                if step == "derin" and Path(cmd[1]).name == "ekstrem_gol_analiz.py":
-                    print(f"[{step}] Özel pazar raporu üretilemedi (çıkış {r.returncode}); kupon devam ediyor.", file=sys.stderr)
+                if (step, Path(cmd[1]).name) in (("derin", "ekstrem_gol_analiz.py"), ("bulten", "gunluk_analiz.py")):
+                    print(f"[{step}] {Path(cmd[1]).name} raporu üretilemedi (çıkış {r.returncode}); kupon devam ediyor.", file=sys.stderr)
                     continue
                 print(f"[{step}] çıkış kodu {r.returncode}", file=sys.stderr)
                 return r.returncode

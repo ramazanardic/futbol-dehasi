@@ -213,6 +213,6 @@ def test_builder_pickers_share_directional_steam_and_consensus_kl_guards():
     sig_1 = nk.leg_sigma("MS 1", True, "Pinnacle", True, False, consensus_kl=None, n_books=1)
     sig_hi = nk.leg_sigma("MS 1", True, "Pinnacle + Smarkets", True, False, consensus_kl=0.025, n_books=2)
     assert sig_3 < sig_1 and sig_hi > sig_1
-    # gunluk_analiz also evaluates directional steam without crashing
-    pick, _ = gunluk_analiz.best_pick(m)
-    assert pick is not None
+    # Daily reporting must abstain when even the only selection fails the diagnostic.
+    pick, reason = gunluk_analiz.best_pick(m)
+    assert pick is None and "araştırma uyarısı" in reason

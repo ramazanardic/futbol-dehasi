@@ -101,6 +101,7 @@ def translate(
     sov: float | None,
     defs: dict[int, dict],
     outcome_name: str | None = None,
+    market_name: str | None = None,
 ) -> tuple[str, bool] | None:
     """Return (QuantFoot selection name, negate) for a Nesine market outcome, or None if unsupported."""
     if mtid in (777, 779):
@@ -205,8 +206,19 @@ def translate(
         return f"{team} İki Yarıda Gol", label == "Atamaz"
     if mtid == 591:
         return "Ev Her İki Yarıyı Kazanır", label == "Hayır"
-    if mtid in (528, 529) and L:
+    if mtid in (528, 529):
         side = "Alt" if mtid == 528 else "Üst"
+        if market_name:
+            # Live wire puts the line in MN, commonly leaving SOV=0: that is not a 0-goal line.
+            caption = re.fullmatch(r"(?:Her )?İki Yarı ?da(?: da)? (\d+[.,]5) (Alt|Üst)", str(market_name).strip())
+            if not caption or caption[2] != side:
+                return None
+            explicit = caption[1].replace(",", ".")
+            if (L is not None and L != explicit) or (sov is not None and L is None and float(sov) != 0.0):
+                return None
+            L = explicit
+        if L is None or label not in ("Evet", "Hayır"):
+            return None
         return f"İY {L} {side} & 2Y {L} {side}", label == "Hayır"
     # Alt/Üst families: decide the scope from the market title.
     if au and "Alt/Üst" in title and " ve " not in title and "&" not in label:
@@ -268,8 +280,10 @@ def parse_bulletin(payload: dict, defs: dict[int, dict] | None = None) -> list[N
                 if odds is None:
                     continue
                 on_label = oc.get("ON")
-                tr = translate(mtid, int(oc["N"]), m.get("SOV"), defs, outcome_name=on_label)
+                tr = translate(mtid, int(oc["N"]), m.get("SOV"), defs, outcome_name=on_label, market_name=m.get("MN"))
                 title = defs.get(mtid, {}).get("title") or {777: "Maç Skoru", 779: "1. Yarı Skoru"}.get(mtid, str(mtid))
+                if mtid in (528, 529) and isinstance(m.get("MN"), str) and m["MN"].strip():
+                    title = m["MN"].strip()
                 label = defs.get(mtid, {}).get("outcomes", {}).get(int(oc["N"])) or str(on_label or oc["N"])
                 if tr is None:
                     ev.untranslated.append(f"{title}: {label}")

@@ -112,7 +112,7 @@ def test_injuries_and_lineups_use_cache_and_budget(tmp_path, monkeypatch):
     assert len(calls) == 2
 
 
-def test_candidate_lineups_soonest_first_from_injury_fixture_ids(tmp_path, monkeypatch):
+def test_candidate_lineups_soonest_first_from_verified_fixture_clock(tmp_path, monkeypatch):
     now = dt.datetime(2026, 11, 29, 12, 0, tzinfo=dt.timezone(dt.timedelta(hours=3)))
     af = FA.af_injury_records({"response": [
         {"team": {"name": "Alpha"}, "player": {"name": "Keeper", "type": "Missing Fixture"}, "fixture": {"id": 77}},
@@ -130,7 +130,9 @@ def test_candidate_lineups_soonest_first_from_injury_fixture_ids(tmp_path, monke
     ]
     monkeypatch.setattr(FA.requests, "get", lambda *a, **k: (_ for _ in ()).throw(AssertionError("network")))
     got = FA.fetch_candidate_lineups(cands, af, cache_dir=tmp_path, now=now, key="k",
-                                     budget=ApiBudget(tmp_path, limit=5, today="2026-11-29"))
+                                     budget=ApiBudget(tmp_path, limit=5, today="2026-11-29"),
+                                     fixtures=[{"id": 77, "home": "Alpha", "away": "Beta",
+                                                "kickoff": "2026-11-29T11:00:00+00:00"}])
     assert set(got) == {1}
     assert got[1]["home"]["lineup_confirmed"] and not got[1]["home"]["gk1_out"]
 

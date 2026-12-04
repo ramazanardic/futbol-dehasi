@@ -294,33 +294,42 @@ def fetch_candidate_lineups(candidates: list[dict], af: dict | None = None, *, b
                             cache_dir=None, now=None, horizon_h: float = LINEUP_HORIZON_H,
                             max_fetch: int = MAX_LINEUP_FETCH, fixtures: list[dict] | None = None
                             ) -> dict:
-    """Aday ve yakında başlayacak maçlar için ilk 11 (kalan kota, en yakın maç önce)."""
-    from quantfoot.data.oddsmath import _team_sim
+    """Fetch starters only after matching an independent provider fixture's clock and ordered teams."""
+    from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
 
     af = af or {}
     out: dict = {}
     pending: list[tuple[float, dict, int]] = []
+    eligible = []
     for m in candidates:
+        kickoff = recorded_kickoff(m)
         hours = _hours_to_kickoff(m, now)
-        if hours is None or hours <= 0 or hours > horizon_h:
+        if kickoff is not None and hours is not None and 0 < hours <= horizon_h:
+            eligible.append((hours, m, kickoff))
+    if fixtures is None:
+        budget = _budget_or_none(budget)
+        fixtures = []
+        for day in sorted({k.date().isoformat() for _, _, k in eligible}):
+            try:
+                fixtures.extend(fetch_af_fixtures(day, budget=budget, key=key, cache_dir=cache_dir))
+            except (requests.RequestException, ValueError):
+                continue
+    index: dict[tuple, set[int]] = {}
+    for f in fixtures:
+        try:
+            fid = int(f["id"])
+            ko = fixture_time(f.get("kickoff"))
+            home, away = (_norm_team(f.get(side) or "") for side in ("home", "away"))
+        except (AttributeError, KeyError, TypeError, ValueError):
             continue
-        fid = m.get("af_fixture")
-        if not fid:
-            ids = set()
-            for side in ("home", "away"):
-                k = _match_key(m.get(side) or "", af) if af else None
-                if k:
-                    ids |= {x.get("fixture") for x in (af[k].get("injuries") or []) if x.get("fixture")}
-            if len(ids) == 1:
-                fid = next(iter(ids))
-        if not fid and fixtures:
-            hits = [x for x in fixtures
-                    if _team_sim(m.get("home") or "", x.get("home") or "") >= MIN_TEAM_SIM
-                    and _team_sim(m.get("away") or "", x.get("away") or "") >= MIN_TEAM_SIM]
-            if len(hits) == 1:
-                fid = hits[0]["id"]
-        if fid:
-            pending.append((hours, m, int(fid)))
+        if fid > 0 and ko is not None and home and away and home != away:
+            index.setdefault((ko, home, away), set()).add(fid)
+    for hours, m, kickoff in eligible:
+        names = tuple(_norm_team(m.get(side) or "") for side in ("home", "away"))
+        hits = index.get((kickoff, *names), set())
+        # Injury fixture IDs and uncoupled caller IDs cannot establish fixture identity.
+        if len(hits) == 1:
+            pending.append((hours, m, next(iter(hits))))
     pending.sort(key=lambda x: x[0])
     fetched = 0
     for _hours, m, fid in pending:

@@ -101,12 +101,21 @@ def _fixture_rank(event, ref: dict, ev_traits: tuple[bool, bool, str], ref_trait
     if distance > max_hours * 3600 or ev_traits[:2] != ref_traits[:2]:
         return None
     sh, sa = _sim(event.home, ref["home"]), _sim(event.away, ref["away"])
-    if min(sh, sa) <= 0.0 or (ev_traits[1] and distance > 900 and min(sh, sa) < 0.95):
+    if min(sh, sa) < 0.80 or (ev_traits[1] and distance > 900 and min(sh, sa) < 0.95):
         return None
+    if min(sh, sa) < 0.95:
+        # Prefix-only city/name overlap is not identity (Los Angeles FC / Galaxy).
+        # Keep near-kickoff aliases/abbreviations if both normalized names independently agree.
+        from difflib import SequenceMatcher
+        names = [(_norm(a), _norm(b)) for a, b in ((event.home, ref["home"]), (event.away, ref["away"]))]
+        ratios = [SequenceMatcher(None, a, b).ratio() for a, b in names]
+        for i, (a, b) in enumerate(names):
+            # Provider's short Al-Ahli is only accepted with the same exact opponent.
+            if {a, b} == {"ahli", "ahli doha"} and names[1-i][0] == names[1-i][1] == "shamal":
+                ratios[i] = 1.0
+        if min(ratios) < 0.80 or distance > 900:
+            return None
     score = (sh + sa) / 2
-    if score < threshold and distance <= 900 and max(sh, sa) >= 0.85 and min(sh, sa) >= 0.20:
-        # Existing narrow fallback for a renamed team at almost the same kickoff.
-        score = threshold
     same_comp = bool(ev_traits[2]) and ev_traits[2] == ref_traits[2]
     return score, -distance, same_comp
 
@@ -697,9 +706,16 @@ def _nesine_league_regime_key(league: str) -> str:
     return "e0"  # empirically optimal CLUB_REGIME (nu=1.0, alpha=0.0, kappa=0.0)
 
 
-def shrink_local_probability(prob: float, weight: float = 0.78) -> float:
-    """Pull local Nesine-only devig probabilities gently toward 0.50 (fixes Nov 22 -9.8pt local overconfidence)."""
-    return float(max(0.01, min(0.99, 0.5 + weight * (float(prob) - 0.5))))
+def _direct_subset_bounds(name: str) -> tuple[str, ...]:
+    """Necessary bounds for directly quoted nested outcomes."""
+    htft = re.fullmatch(r"İY/MS ([102])/([102])", name)
+    if htft:
+        return f"İY {htft[1]}", f"MS {htft[2]}"
+    if name == "İki Yarıda KG Var":
+        return "İY KG Var", "2Y KG Var", "KG Var"
+    if name in {"İY KG Var", "2Y KG Var"}:
+        return ("KG Var",)
+    return ()
 
 
 def _korner_model_quote(event, name: str) -> tuple[float, float] | None:
@@ -732,7 +748,6 @@ def price_event(
     *,
     half_shifts: tuple[float, float] = (0.0, 0.0),
 ) -> dict:
-    is_local_fallback = str(ref.get("source", "")).startswith("Nesine")
     p1x2 = devig(ref["x12"], method="power").probabilities
     quoted = direct_probabilities(ref)
     base_members = _quote_members(ref)
@@ -826,6 +841,25 @@ def price_event(
         "ÇŞ 02": float(p1x2[1] + p1x2[2]),
         "ÇŞ X2": float(p1x2[1] + p1x2[2]),
     }
+    # Do not list a directly quoted subset as a comparable forecast if it
+    # exceeds a separately observed necessary marginal. Retain its raw quote
+    # as a diagnostic and leave the selection unpriced.
+    anchors = {**exact_direct, **quoted}
+    if p_btts_direct is not None:
+        anchors["KG Var"] = p_btts_direct
+    subset_conflicts = {}
+    for name, probability in quoted.items():
+        for parent in _direct_subset_bounds(name):
+            if parent in anchors and probability > anchors[parent] + 5e-4:
+                subset_conflicts.setdefault(name, []).append({
+                    "quoted_probability": probability,
+                    "bound_market": parent,
+                    "bound_probability": anchors[parent],
+                    "reference": ref["source"],
+                    "reference_members": quoted_members.get(name, []),
+                })
+    quoted = {k: v for k, v in quoted.items() if k not in subset_conflicts}
+
     if ou_line is not None and p_over is not None:
         exact_direct[f"{ou_line:.1f} Üst"] = p_over
         exact_direct[f"{ou_line:.1f} Alt"] = 1.0 - p_over
@@ -846,6 +880,8 @@ def price_event(
                                        if name in {"KG Var", "KG Yok"} or re.fullmatch(r"\d+\.5 (Alt|Üst)", name)))
     rows = []
     for s in event.selections:
+        if s.name in subset_conflicts:
+            continue
         direct = s.name in exact_direct or s.name in quoted
         independent_of_goals = s.name in {"MS 1", "MS 0", "MS X", "MS 2", "ÇŞ 10", "ÇŞ 1X", "ÇŞ 12", "ÇŞ 02", "ÇŞ X2"} or "Korner" in s.name
         if constraint_error and not independent_of_goals:
@@ -889,8 +925,6 @@ def price_event(
             continue
         if s.negate:
             p = 1.0 - p
-        if is_local_fallback and p > 0.50 and not corner_model:
-            p = shrink_local_probability(p, weight=0.78)
         # Nesine templates ("{{handicap}} Gol Alt/Üst" / "{{SOV}} Üst"): show the resolved name instead.
         market = s.market_title.replace("{{handicap}} ", "").replace(" ({{handicap}})", "")
         label = s.name if "{{" in s.label or "{{" in s.market_title else s.label
@@ -932,7 +966,7 @@ def price_event(
             "ref_ah": ref.get("ah"), "ref_ah_members": _market_members(ref, "ah") if ref.get("ah") else [],
             "steam_1x2": ref.get("steam_1x2"), "fair_1x2": [round(float(x), 4) for x in p1x2],
             "nesine_ms_margin": None if margin is None else round(margin, 4), "derivatives_priced": derivatives_ok,
-            "goal_constraint_error": constraint_error, "selections": rows}
+            "goal_constraint_error": constraint_error, "direct_subset_conflicts": subset_conflicts, "selections": rows}
 
 
 MAX_PAIRING_GAP = 0.15  # Nesine's own 1X2, devigged, vs the reference: a bigger gap means a wrong pairing
