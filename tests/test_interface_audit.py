@@ -21,7 +21,7 @@ def make_day(root, date="2026-11-25", matches=(10,)):
     folder = root / date
     folder.mkdir(parents=True)
     (folder / "nesine_global.json").write_text(json.dumps({
-        "matches": [{"code": code, "home": "Ev", "away": "Dep", "kickoff": "23:00", "status": "referans_yok"}
+        "matches": [{"code": code, "home": "Ev", "away": "Dep", "kickoff": f"{date} 23:00", "status": "referans_yok"}
                     for code in matches],
     }), encoding="utf-8")
     return folder
@@ -48,7 +48,7 @@ def test_dashboard_skips_days_without_official_final_scores(tmp_path, monkeypatc
 
 
 def test_dashboard_keeps_only_coupons_whose_legs_were_verified(tmp_path, monkeypatch, dash):
-    valid = {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0]}
+    valid = _verified_result()
     monkeypatch.setattr(dash, "fetch_results", lambda *a, **k: {10: valid}, raising=False)
     folder = make_day(tmp_path / "archive")
     (folder / "kupon_synthetic.json").write_text(json.dumps({
@@ -89,7 +89,7 @@ def test_dashboard_refuses_private_workspace_even_if_official_scores_exist(tmp_p
 
 
 def test_dashboard_preserves_verified_history_during_transient_failure(tmp_path, monkeypatch, dash):
-    valid = {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0]}
+    valid = _verified_result()
     monkeypatch.setattr(dash, "fetch_results", lambda *a, **k: {10: valid})
     folder = make_day(tmp_path / "archive")
     args = dict(daily_dir=folder.parent, out_dir=tmp_path / "out",
@@ -111,3 +111,22 @@ def test_dashboard_preserves_verified_history_during_transient_failure(tmp_path,
     assert json.loads(dash.build_dashboard_data(**args).read_text())["dates"] == []
     assert not old.exists()
     assert unrelated.exists()
+
+
+
+def _verified_result():
+    return {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0],
+            "home": "Ev", "away": "Dep", "kickoff_iso": "2026-11-25T20:00:00Z"}
+
+
+@pytest.mark.parametrize("changes", [
+    {"home": "Another club"},
+    {"kickoff_iso": "2026-11-25T21:00:00Z"},
+    {"home": None},
+    {"result_conflict": True},
+])
+def test_dashboard_cannot_certify_a_result_from_only_its_code(tmp_path, monkeypatch, dash, changes):
+    result = {**_verified_result(), **changes}
+    monkeypatch.setattr(dash, "fetch_results", lambda *a, **k: {10: result})
+    folder = make_day(tmp_path / "archive")
+    assert dash.build_day_payload(folder) is None
