@@ -36,6 +36,7 @@ from filelock import FileLock
 
 ROOT = Path(__file__).resolve().parents[1]
 from kupon_dosyalari import latest_coupons
+from quantfoot.evaluation.coupon_history import coupon_is_published
 from quantfoot.data.nesine import TSI, betting_day
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.evaluation import clv_ledger
@@ -82,6 +83,7 @@ def _iter_coupon_files(date: str) -> list[Path]:
     return [
         f for f in sorted(day_dir.glob("kupon_*.json"))
         if not any(f.stem.startswith(pfx) for pfx in _META_JSON_PREFIXES)
+        and isinstance(data := _load(f), dict) and coupon_is_published(f, data)
     ]
 
 

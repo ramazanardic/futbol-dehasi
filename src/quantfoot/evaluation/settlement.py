@@ -378,26 +378,32 @@ def settle_selection(
 def parse_espn_boxscore(payload: dict) -> dict:
     """Extract [home, away] corner / yellow / red totals from an ESPN summary payload."""
     teams = ((payload or {}).get("boxscore") or {}).get("teams") or []
-    sides: dict[str, dict] = {}
+    sides: dict[str, dict[str, set[int]]] = {"home": {}, "away": {}}
+    if not isinstance(teams, list):
+        return {}
     for team in teams:
-        side = team.get("homeAway")
-        vals: dict[str, int] = {}
-        for stat in team.get("statistics") or []:
-            key = _ESPN_STAT.get(stat.get("name"))
+        if not isinstance(team, dict) or team.get("homeAway") not in ("home", "away"):
+            continue
+        vals = sides[team["homeAway"]]
+        statistics = team.get("statistics")
+        if not isinstance(statistics, list):
+            continue
+        for stat in statistics:
+            if not isinstance(stat, dict) or not isinstance(stat.get("name"), str):
+                continue
+            key = _ESPN_STAT.get(stat["name"])
             if not key:
                 continue
             raw = stat.get("displayValue")
             if raw is None:
                 raw = stat.get("value")
             if (count := _espn_count(raw)) is not None:
-                vals[key] = count
-        if side:
-            sides[side] = vals
-    home, away = sides.get("home") or {}, sides.get("away") or {}
+                vals.setdefault(key, set()).add(count)
     out: dict = {}
     for key in ("corners", "yellows", "reds"):
-        if key in home and key in away:
-            out[key] = [home[key], away[key]]
+        home, away = (sides[side].get(key, set()) for side in ("home", "away"))
+        if len(home) == len(away) == 1:
+            out[key] = [next(iter(home)), next(iter(away))]
     if out:
         out["stats_source"] = "espn"
     return out

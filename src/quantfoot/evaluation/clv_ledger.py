@@ -39,7 +39,8 @@ from quantfoot.evaluation.clv_tracker import (
     corp_reliability_decomposition,
 )
 from quantfoot.data.fixture_time import result_matches_fixture
-from quantfoot.evaluation.settlement import BetResult, settle_result, stake_sensitive_market
+from quantfoot.evaluation.coupon_history import coupon_is_published
+from quantfoot.evaluation.settlement import BetResult, _pair, settle_result, stake_sensitive_market
 from quantfoot.settings import SHARP_SOURCE_PREFIXES
 
 
@@ -222,6 +223,8 @@ def _coupon_evidence(day_dir: Path, row: Mapping[str, Any], code: int, cname: st
             data = {}
         cache[stem] = data if isinstance(data, dict) else {}
     data = cache[stem]
+    if not coupon_is_published(path, data):
+        return {}
     kickoff, observed, decision = (_utc(row.get(k)) for k in ("kickoff_iso", "odds_observed_at", "decision_utc"))
     if not (kickoff and observed and decision and _utc(data.get("decision_utc")) == decision
             and observed <= decision <= now < kickoff and decision - observed <= MAX_NESINE_AGE
@@ -433,7 +436,7 @@ def settle_ledger(
 ) -> dict[str, Any]:
     """Settle completed picks in the CLV ledger using official HT/FT90 results."""
     records = load_ledger(ledger_path)
-    settled = 0
+    settled = invalidated = 0
 
     for rec in records.values():
         if date_filter and rec.get("date") != date_filter:
@@ -450,25 +453,46 @@ def settle_ledger(
             outcome = settle_result(name, res)
         except (ValueError, KeyError, IndexError):
             outcome = None
-        pnl = outcome.net_return(rec.get("odds_taken")) if outcome else None
-        if pnl is None:
+        ft, ht = _pair(res.get("ft90")), _pair(res.get("ht"))
+        if (res.get("completed") is not True or res.get("result_conflict") or ft is None
+                or (res.get("ht") is not None and (ht is None or any(a > b for a, b in zip(ht, ft, strict=True))))):
             continue
-        evidence = {"ft90": list(res["ft90"]), "ht": list(res["ht"]) if res.get("ht") is not None else None}
+        evidence = {"ft90": list(ft), "ht": list(ht) if ht is not None else None}
+        pnl = outcome.net_return(rec.get("odds_taken")) if outcome is not None else None
         prior = rec.get("settlement")
-        if prior == outcome.value and rec.get("result_score") == evidence:
+        old_score = rec.get("result_score")
+        graded_before = prior is not None or type(rec.get("won")) is bool
+        if pnl is None:
+            # Only a contradictory *verified* new score invalidates an old grade.
+            # A missing half on a repeat of the same final is not evidence that the old half was wrong.
+            prior_verified = old_score if isinstance(old_score, dict) else {}
+            prior_ft, prior_ht = _pair(prior_verified.get("ft90")), _pair(prior_verified.get("ht"))
+            changed = (prior_ft is not None and prior_ft != ft) or (
+                prior_ht is not None and ht is not None and prior_ht != ht)
+            if graded_before and changed:
+                rec.setdefault("settlement_revisions", []).append({
+                    "settlement": prior, "won": rec.get("won"), "flat_pnl": rec.get("flat_pnl"), "result_score": old_score,
+                })
+                rec.update(settlement=None, won=None, flat_pnl=None, result_score=evidence,
+                           settlement_pending="verified_score_revision")
+                invalidated += 1
             continue
-        if prior is not None and (prior != outcome.value or rec.get("result_score") not in (None, evidence)):
+        if prior == outcome.value and old_score == evidence:
+            continue
+        if graded_before and (prior != outcome.value or old_score not in (None, evidence)):
             rec.setdefault("settlement_revisions", []).append({
-                "settlement": prior, "flat_pnl": rec.get("flat_pnl"), "result_score": rec.get("result_score"),
+                "settlement": prior, "won": rec.get("won"), "flat_pnl": rec.get("flat_pnl"), "result_score": old_score,
             })
+        rec.pop("settlement_pending", None)
         rec["settlement"] = outcome.value
         rec["result_score"] = evidence
         rec["won"] = None if special else outcome.binary
         rec["flat_pnl"] = round(pnl, 4)
         settled += 1
 
-    save_ledger(ledger_path, records)
-    return {"settled": settled, "total_entries": len(records)}
+    if settled or invalidated:
+        save_ledger(ledger_path, records)
+    return {"settled": settled, "invalidated": invalidated, "total_entries": len(records)}
 
 
 def summarize_clv_ledger(ledger_path: Path) -> dict[str, Any]:

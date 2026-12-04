@@ -54,6 +54,7 @@ from quantfoot.data.kadro_kontrol import kadro_karar  # noqa: E402
 from quantfoot.data.nesine import fetch_bulletin, parse_bulletin  # noqa: E402
 from quantfoot.evaluation.auto_learn import calibrated_probability, calibration_sigma_adjustment, load_live_calibration  # noqa: E402
 from quantfoot.evaluation.clv_ledger import MAX_REF_AGE, direct_quote_identity  # noqa: E402
+from quantfoot.evaluation.coupon_history import coupon_is_published  # noqa: E402
 from quantfoot.settings import HIGH_TARGET as SETTINGS_HIGH_TARGET  # noqa: E402
 from quantfoot.settings import MAX_LEGS as SETTINGS_MAX_LEGS  # noqa: E402
 from quantfoot.settings import MAX_LEGS_HIGH as SETTINGS_MAX_LEGS_HIGH  # noqa: E402
@@ -793,7 +794,8 @@ def all_coupon_legs_today(date: str) -> list[dict]:
             data = json.loads(f.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             continue
-        legs += [leg for c in data.get("coupons", []) for leg in c.get("legs", [])]
+        if isinstance(data, dict) and coupon_is_published(f, data):
+            legs += [leg for c in data.get("coupons", []) for leg in c.get("legs", [])]
     return legs
 
 

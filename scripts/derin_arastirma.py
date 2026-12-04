@@ -401,12 +401,9 @@ def research_match(m: dict, legs: list[dict]) -> dict:
 
 def coupon_legs(date: str) -> dict[str, list[dict]]:
     """Legs of the latest coupon file of every (target, family) group, keyed by match code."""
-    latest: dict[tuple[str, str], Path] = {}
-    for f in sorted((AREA / date).glob("kupon_*x_*.json")):
-        parts = f.stem.split("_")
-        latest[(parts[1], parts[2] if len(parts) >= 4 else "karma")] = f
+    from kupon_dosyalari import latest_coupons
     by_code: dict[str, list[dict]] = {}
-    for f in latest.values():
+    for f in latest_coupons(AREA / date).values():
         for i, c in enumerate(json.loads(f.read_text(encoding="utf-8")).get("coupons", []), 1):
             for leg in c["legs"]:
                 rec = next((x for x in by_code.setdefault(str(leg["code"]), []) if x["name"] == leg.get("name")), None)
