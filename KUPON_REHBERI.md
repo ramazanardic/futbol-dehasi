@@ -46,7 +46,7 @@ python scripts/nesine_global.py --date YYYY-AA-GG
   1. `git pull --ff-only origin main` — global-odds iş akışının son çekimini al (05:00/08:00/13:00/17:00 TSİ; ör. 29 Kas'ta 08:17 TSİ verisi vardı ama sabah 05:42 dosyası yeniden üretilmemişti).
   2. Gerekirse elle hafif çekim: `gh workflow run global-odds.yml -f light=6` (yalnız önümüzdeki 6 saatin maçları, ~birkaç dk), bitince yine `git pull`.
   3. `python scripts/nesine_global.py --date YYYY-AA-GG` — günün dosyasını yeni referansla yeniden üret.
-- Acil durumda kullanıcı **açıkça** isterse: `kupon_kur.py ... --max-fiyat-yasi 8` (veya `nesine_kupon.py --max-fiyat-yasi 8`, en çok 24). Varsayılan 3 saat değişmez; çıktı "BAYAT REFERANS İZNİ" uyarısı, referans yaşı özeti (en genç/en yaşlı) ve her bacakta "Ref. yaşı" sütunu yazar. Kullanıcıya bunu mutlaka söyle.
+- `--max-fiyat-yasi` 3 saatlik üst sınırı aşamaz; yalnızca azaltabilir (ör. `--max-fiyat-yasi 2`). Kupon ve tekli listede aynı sınır karar anında tekrar doğrulanır.
 - Kupon oranları **canlı Nesine bülteninden** alınır (iki okumanın düşüğü; canlı oran sabahtan yüksek de olsa düşük de olsa esas). Canlıda olmayan seçimler (kapanmış pazar `MS=0`, oranı 1,00'e çekilmiş/askıdaki sonuç, değişmiş handikap çizgisi, bültenden kalkan maç) kupondan düşer; çıktıda "Canlı Nesine bülteni: … seçim eşleşti … düşürüldü" satırı yazar. Bülten okunamazsa büyük uyarı çıkar.
 - Nesine oranından adil fiyat türetilmez.
 

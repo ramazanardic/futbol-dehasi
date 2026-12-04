@@ -128,7 +128,16 @@ def max_legs_for(target: float) -> int:
 MAX_PRICE_AGE_H = SETTINGS_MAX_PRICE_AGE_H  # global price older than this is not used in coupons
 
 
-MAX_PRICE_AGE_OVERRIDE_CAP_H = 24.0  # --max-fiyat-yasi üst sınırı (global_references zaten 30 saatten eskiyi yüklemez)
+def publication_price_age_limit(value: float | None = None) -> float:
+    """A publication caller may tighten but never extend reference freshness."""
+    try:
+        limit = MAX_PRICE_AGE_H if value is None else float(value)
+    except (TypeError, ValueError, OverflowError):
+        limit = math.nan
+    if isinstance(value, bool) or not 0 < limit <= MAX_PRICE_AGE_H:
+        raise ValueError(f"--max-fiyat-yasi pozitif ve en fazla {MAX_PRICE_AGE_H:g} saat olmalı. "
+                         "Eski referansla kupon veya tekli yayımlanmaz.")
+    return limit
 
 
 def price_age_hours(m: dict, now: dt.datetime, selection: dict | None = None) -> float | None:
@@ -176,11 +185,10 @@ def reference_age_line(matches: list[dict], now: dt.datetime, max_age: float) ->
             f"{max_age:g} sa (varsayılan {MAX_PRICE_AGE_H:g}). {sum(a <= max_age for a in ages)}/{len(ages)} maç sınır içinde.")
 
 
-def stale_override_warning(max_age: float) -> str:
-    return (f"⚠⚠ BAYAT REFERANS İZNİ: --max-fiyat-yasi {max_age:g} saat (varsayılan {MAX_PRICE_AGE_H:g}). "
-            f"{MAX_PRICE_AGE_H:g} saatten eski keskin fiyatlar sakatlık/kadro/piyasa hareketinden önce kalmış olabilir; "
-            "P'ler bu yüzden daha az güvenilir. Yalnız kullanıcı açıkça istediyse kullan; önce fiyatı tazele "
-            "(KUPON_REHBERI §1: gh workflow run global-odds.yml -f light=6 → git pull → nesine_global.py).")
+def publication_reference_fresh(match: dict, leg: dict, decision: dt.datetime, max_age_h: float) -> bool:
+    """Re-check the oldest contributing quote at the actual decision time."""
+    age = price_age_hours(match, decision, leg)
+    return age is not None and 0 <= age <= publication_price_age_limit(max_age_h)
 
 
 def match_context(m: dict) -> str:
@@ -382,6 +390,7 @@ def candidates(
     ``notes``: {nesine kodu: araştırma notu} (data/arastirma_notu.py). Not yalnız ELEYEBİLİR (veto: bacak havuza girmez, Pareto
     cephesinden ÖNCE çıkarılır) ya da İŞARETLEYEBİLİR (uyari); ``p``/``p_low``/oran/eşikler ASLA değişmez. ``notes`` yok
     ya da maçın notu yok: davranış değişmez."""
+    age_limit = publication_price_age_limit(max_price_age_h)
     mcal = load_market_calibration() if market_calibration is _MCAL_DEFAULT else market_calibration
     pools = []
     for m in matches:
@@ -408,7 +417,6 @@ def candidates(
             continue  # started or about to start
         if m.get("research_block"):
             continue  # important absence announced after the global price was fetched
-        age_limit = MAX_PRICE_AGE_H if max_price_age_h is None else max_price_age_h
         legs = []
         note = (notes or {}).get(str(m["code"]))
         if not AN.matches_fixture(note, m):
@@ -1298,9 +1306,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                     help="İsteğe bağlı: bugünkü farklı hedefli ana kuponla paylaşılabilecek en çok maç (-1 = sınır yok, "
                          "varsayılan; aynı tercih zaten hiçbir kuponda tekrar edilmez)")
     ap.add_argument("--max-fiyat-yasi", type=float, default=None, metavar="SAAT",
-                    help=f"Keskin referans fiyatının kupona girebileceği en büyük yaş (saat). Varsayılan {MAX_PRICE_AGE_H:g}. "
-                         f"Yalnız kullanıcı açıkça isterse büyütülür (en çok {MAX_PRICE_AGE_OVERRIDE_CAP_H:g}); çıktıda büyük uyarı "
-                         "ve her bacağın referans yaşı yazılır. Önce fiyatı tazele: KUPON_REHBERI §1")
+                    help=f"Referans yaşı sınırı (saat): varsayılan ve üst sınır {MAX_PRICE_AGE_H:g}. Yalnızca daraltılabilir.")
     ap.add_argument("--pull", action="store_true", help="Kupon öncesi git pull (isteğe bağlı; varsayılan: kapalı)")
     ap.add_argument("--no-pull", action="store_true", help="Kupon öncesi git pull yapma (varsayılan; kupon_kur uyumu)")
     args = ap.parse_args(argv)
@@ -1317,12 +1323,10 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     if args.min_olasilik is not None:
         print(f"Talep edilen kalibre bacak olasılığı tabanı: %{100 * args.min_olasilik:g} (gevşetilmez).")
     hard_min_odds = args.min_oran if args.min_oran is not None else MIN_LEG_ODDS
-    max_age = MAX_PRICE_AGE_H if args.max_fiyat_yasi is None else float(args.max_fiyat_yasi)
-    if not (0 < max_age <= MAX_PRICE_AGE_OVERRIDE_CAP_H):
-        ap.error(f"--max-fiyat-yasi 0 ile {MAX_PRICE_AGE_OVERRIDE_CAP_H:g} saat arasında olmalı")
-    age_override = max_age > MAX_PRICE_AGE_H + 1e-9
-    if age_override:
-        print(stale_override_warning(max_age))
+    try:
+        max_age = publication_price_age_limit(args.max_fiyat_yasi)
+    except ValueError as exc:
+        ap.error(str(exc))
     pol = KM.policy(args.mod)
     if args.ayri_mac:
         args.mac_limit = 1  # old behaviour: every match in one coupon only
@@ -1575,13 +1579,15 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         if all((observed := aware_timestamp(leg.get("odds_observed_at"))) is not None
                and (feed_kickoff := aware_timestamp(leg.get("kickoff_iso"))) is not None
                and feed_kickoff == kickoff[int(leg["code"])]
-               and observed <= decision < feed_kickoff for leg in c["legs"]):
+               and observed <= decision < feed_kickoff
+               and publication_reference_fresh(by_code[int(leg["code"])], leg, decision, max_age)
+               for leg in c["legs"]):
             retained.append(c)
     if len(retained) != len(coupons):
-        change_notes.append(f"{len(coupons) - len(retained)} kuponun oran zamanı veya bülten başlama saati doğrulanamadı")
+        change_notes.append(f"{len(coupons) - len(retained)} kuponun oran zamanı, referans tazeliği veya bülten başlama saati doğrulanamadı")
     coupons = retained
     if not coupons:
-        print("Son bülten oranı ve maçın başlama saati birlikte doğrulanamadı; kupon önerilmedi.")
+        print("Son bülten oranı, referans tazeliği ve maçın başlama saati birlikte doğrulanamadı; kupon önerilmedi.")
         return None
     for c in coupons:  # scores consistent with each leg + 100 TL tek-bacak sigortalı sistem alternatifi
         for leg in c["legs"]:
@@ -1611,8 +1617,6 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
              "**birleşik tutma olasılığı en yüksek** olan.")
           + " Oranlar maç saatine kadar değişebilir; oynamadan önce Nesine'de kontrol edin.", ""]
     md += research_notes_section(notes, matches)
-    if age_override:
-        md += [f"> {stale_override_warning(max_age)}", ""]
     md += [f"> {reference_age_line(matches, now, max_age)}", "", f"> {live_odds_note(live_stats)}", ""]
     if stale:
         md += [f"> ⚠ {stale} maçın global fiyatı {max_age:g} saatten eski olduğu için kupona alınmadı "

@@ -202,10 +202,13 @@ def main() -> None:
     ap.add_argument("--alti-bacak-gerekce", default="", help="Açık kullanıcı gerekçesi (banko --bacak 6 için)")
     ap.add_argument("--en-fazla-bacak", type=int, default=None, help="En fazla N bacak")
     ap.add_argument("--max-fiyat-yasi", type=float, default=None, metavar="SAAT",
-                    help="Keskin referans fiyatının en büyük yaşı (varsayılan 3 saat; yalnız kullanıcı açıkça isterse "
-                         "büyüt, çıktı büyük uyarı ve bacak başı referans yaşı yazar). nesine_kupon --max-fiyat-yasi")
+                    help=f"Referans yaşı sınırı: varsayılan ve üst sınır {nesine_kupon.MAX_PRICE_AGE_H:g} saat. Yalnızca daraltılabilir.")
     ap.add_argument("ekstra", nargs="*", help="nesine_kupon.py'ye aynen geçen seçenekler ('--' sonrası)")
     args = ap.parse_args()
+    try:
+        nesine_kupon.publication_price_age_limit(args.max_fiyat_yasi)
+    except ValueError as exc:
+        ap.error(str(exc))
     if args.tekli:
         import tekli_liste
         if args.min_oran < 1.20:
