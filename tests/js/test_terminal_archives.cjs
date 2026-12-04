@@ -107,3 +107,26 @@ test("midnight coupon remains one coupon while distinct decisions stay separate"
     second.replace(/2026-12-03T19:00:00\+00:00/, ""), "Eski rapor");
   assert.match(app.element("coupons-notice").textContent, /1 kupon · 2 bacak/);
 });
+
+test("a deep research row must match the full fixture and must not be ambiguous", () => {
+  const app = boot(), main = {code:7, home:"A", away:"B", kickoff_iso:"2026-12-04T17:00:00+00:00"};
+  const right = {code:7, match:"a - B", kickoff_iso:"2026-12-04T20:00:00+03:00", marker:"ok"};
+  const wrongTeam = {...right, match:"C - D", marker:"other teams"};
+  const wrongDate = {...right, kickoff_iso:"2026-12-05T20:00:00+03:00", marker:"other date"};
+  const model = (deep_research) => app.parseBulletin(JSON.stringify({matches:[main], deep_research}))[0];
+  assert.equal(model([wrongDate, wrongTeam]).deep, undefined);
+  assert.equal(model([wrongDate, right, wrongTeam]).deep.marker, "ok");
+  assert.equal(model([right, {...right, marker:"duplicate"}]).deep, undefined);
+});
+
+test("invalid imported calendar dates and duplicate CSV price headers fail closed", () => {
+  const app = boot();
+  const rows = app.parseBulletin("tarih,saat,mac,nesine_kodu,kickoff_iso\n" +
+    "2026-02-30,18:30,A - B,1,\n" +
+    "2026-12-04,19:30,C - D,2,2026-02-30T18:30:00+03:00\n" +
+    "2028-02-29,18:30,E - F,3,\n");
+  assert.equal(rows.find(r=>r.code==="1").timestamp, null);
+  assert.equal(rows.find(r=>r.code==="2").timestamp, null);
+  assert.equal(rows.find(r=>r.code==="3").timestamp, Date.parse("2028-02-29T15:30:00Z"));
+  assert.throws(()=>app.renderCoupons("kupon,kupon_no,mac,secim,nesine_oran,nesine_oran\nK,1,A - B,MS 1,1.24,9.99\n","import"),/tekrar eden sütun/);
+});

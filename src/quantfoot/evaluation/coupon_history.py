@@ -3,9 +3,28 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 
 LEGACY_LAST_DAY = "2026-11-19"
+
+
+def coupon_is_published(path: Path, payload: dict) -> bool:
+    """An old packet is standalone; a batch packet is invisible until its commit exists."""
+    token = payload.get("publication_batch")
+    if token is None:
+        return True
+    if not isinstance(token, str) or not re.fullmatch(r"[a-f0-9]{32}", token):
+        return False
+    try:
+        marker = json.loads((path.parent / "kupon_yayinlari" / (token + ".json")).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    packets = marker.get("packets") if isinstance(marker, dict) and marker.get("id") == token else None
+    return (isinstance(packets, list) and path.name in packets and all(
+        isinstance(name, str) and re.fullmatch(r"kupon_[a-zA-Z0-9_.+\-]+\.json", name)
+        and (path.parent / name).is_file() for name in packets
+    ))
 
 
 def valid_number(value):
@@ -43,7 +62,7 @@ def settled_coupon_history(result_dir: Path, own_dir: Path, results: dict) -> li
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        coupons = data.get("coupons") if isinstance(data, dict) else None
+        coupons = data.get("coupons") if isinstance(data, dict) and coupon_is_published(path, data) else None
         for coupon in coupons if isinstance(coupons, list) else []:
             if not isinstance(coupon, dict) or not isinstance(coupon.get("legs"), list):
                 continue

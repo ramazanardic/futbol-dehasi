@@ -3,7 +3,10 @@
 import datetime as dt
 import json
 import math
+import os
 import re
+from tempfile import TemporaryDirectory
+from uuid import uuid4
 from pathlib import Path
 import sys
 
@@ -14,6 +17,7 @@ if str(ROOT / "src") not in sys.path:
 from filelock import FileLock
 from quantfoot.data.nesine import BETTING_DAY_START, TSI
 from quantfoot.paths import atomic_write_text
+from quantfoot.evaluation.coupon_history import coupon_is_published
 
 
 STAGE_ENV = "QUANTFOOT_COUPON_AUDIT_RUN"
@@ -51,7 +55,7 @@ def latest_coupons(day: Path) -> dict[tuple[str, str, str], Path]:
     for path in day.glob("kupon_*x_*.json"):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            if not isinstance(data, dict):
+            if not isinstance(data, dict) or not coupon_is_published(path, data):
                 continue
             stamp = data.get("decision_utc") or data.get("created")
             head, _, hhmm = path.stem.rpartition("_")
@@ -102,24 +106,64 @@ def publish_coupon_files(day: Path, target: float, family: str, now: dt.datetime
     return packet
 
 def promote_coupons(day: Path, token: str, packets: dict[Path, dict], audited_at: dt.datetime) -> dict[str, str]:
-    """Publish approved drafts without changing or removing the original audit evidence."""
+    """Commit a complete batch at once; clean up new packets on ordinary write failures."""
     stage = staging_area(day, token)
-    prepared = []
-    for path, payload in packets.items():
-        if path.parent != stage or not isinstance(payload, dict) or not payload.get("coupons"):
-            raise ValueError("Onaylanan kupon taslağı geçersiz")
-        stamp = dt.datetime.fromisoformat(payload["created"])
-        md = path.with_suffix(".md").read_text(encoding="utf-8")
-        prepared.append((path, payload, md, stamp))
+    if not packets:
+        return {}
+    batch = uuid4().hex
     published = {}
-    for path, payload, md, stamp in prepared:
-        marker = f"> Son canlı denetim geçti · taslak: `{path.stem}`.\n\n"
-        approved = {**payload, "approved_utc": audited_at.astimezone(dt.timezone.utc).isoformat()}
-        final = publish_coupon_files(day, payload["target"], payload["family"], stamp, approved, marker + md)
-        extra = path.with_name(path.stem + "_derin.md")
-        if extra.is_file():
-            atomic_write_text(final.with_name(final.stem + "_derin.md"), extra.read_text(encoding="utf-8"))
-        published[path.stem] = final.stem
+    with TemporaryDirectory(prefix=".kupon_yayina_hazir-", dir=day) as folder:
+        temp = Path(folder)
+        prepared = []
+        for path, payload in packets.items():
+            if path.parent != stage or not isinstance(payload, dict) or not payload.get("coupons"):
+                raise ValueError("Onaylanan kupon taslağı geçersiz")
+            stamp = dt.datetime.fromisoformat(payload["created"])
+            md = path.with_suffix(".md").read_text(encoding="utf-8")
+            marker = f"> Son canlı denetim geçti · taslak: `{path.stem}`.\n\n"
+            approved = {**payload, "approved_utc": audited_at.astimezone(dt.timezone.utc).isoformat(),
+                        "publication_batch": batch}
+            draft = publish_coupon_files(temp, payload["target"], payload["family"], stamp, approved, marker + md)
+            extra = path.with_name(path.stem + "_derin.md")
+            if extra.is_file():
+                atomic_write_text(draft.with_name(draft.stem + "_derin.md"), extra.read_text(encoding="utf-8"))
+            prepared.append((path, draft))
+
+        with FileLock(str(day / ".kupon_yazim.lock"), timeout=30):
+            plan, reserved = [], set()
+            for original, draft in prepared:
+                head, _, hhmm = draft.stem.rpartition("_")
+                root = _RUN_SUFFIX.sub("", head)
+                for version in range(1, 1_000_000):
+                    stem = f"{root}__v{version:04d}_{hhmm}"
+                    paths = [day / (stem + ext) for ext in (".json", ".md", "_derin.md")]
+                    if stem not in reserved and not any(os.path.lexists(p) for p in paths):
+                        break
+                else:
+                    raise OSError("Kupon dosyası için yeni bir sürüm ayrılamadı")
+                reserved.add(stem)
+                published[original.stem] = stem
+                plan.extend((draft.with_name(draft.stem + ext), dest) for ext, dest in
+                            zip((".json", ".md", "_derin.md"), paths, strict=True)
+                            if draft.with_name(draft.stem + ext).is_file())
+            moved = []
+            try:
+                for src, dest in plan:
+                    os.replace(src, dest)
+                    moved.append(dest)
+                # No reader treats any of the packet files as active before this single atomic write.
+                directory = day / "kupon_yayinlari"
+                directory.mkdir(exist_ok=True)
+                atomic_write_text(directory / (batch + ".json"), json.dumps({
+                    "id": batch, "packets": [dest.name for _, dest in plan if dest.suffix == ".json"],
+                }, ensure_ascii=False))
+            except OSError:
+                for dest in reversed(moved):
+                    try:
+                        dest.unlink(missing_ok=True)
+                    except OSError:
+                        pass  # an unfinished batch still has no marker and remains hidden
+                raise
     return published
 
 
@@ -131,7 +175,7 @@ def coupon_metadata(day: Path, stem: str) -> dict:
         obj = json.loads((day / f"{stem}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    return obj if isinstance(obj, dict) else {}
+    return obj if isinstance(obj, dict) and coupon_is_published(day / f"{stem}.json", obj) else {}
 
 
 def six_leg_exception(day: Path, stem: str) -> bool:

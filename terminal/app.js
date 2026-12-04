@@ -55,6 +55,9 @@ function parseCsv(text, required, allowEmpty = false) {
   if (!headers || !required.every(key => headers.includes(key))) {
     throw new Error("Bu dosyanın sütunları beklenen QuantFoot biçimiyle uyuşmuyor.");
   }
+  if (new Set(headers.map(h => h.trim().toLowerCase())).size !== headers.length) {
+    throw new Error("CSV’de tekrar eden sütun başlığı var.");
+  }
   if (!allowEmpty && rows.length === 0) throw new Error("Dosyada kayıt yok.");
   if (rows.some(row => row.length !== headers.length)) throw new Error("CSV’de sütun sayısı uyuşmayan satır var.");
   return rows.map(row => Object.fromEntries(headers.map((key, index) => [key, row[index]])));
@@ -95,21 +98,39 @@ function legacyTop(text) {
 }
 
 function zonedTimestamp(value) {
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/i.test(value || "")) {
-    return null;
-  }
-  const stamp = Date.parse(value);
+  const text = typeof value === "string" ? value.trim() : "";
+  const m = text.match(/^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:0\d|1[0-3]):[0-5]\d|[+-]14:00)$/i);
+  if (!m) return null;
+  const day = new Date(m[1] + "T00:00:00Z");
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0,10) !== m[1]) return null;
+  const stamp = Date.parse(text);
   return Number.isFinite(stamp) ? stamp : null;
 }
 
 function kickoffFromCsv(date, hour, kickoffIso) {
   const explicit = zonedTimestamp(kickoffIso);
   if (explicit !== null) return explicit;
+  // Some old exports included a naive display timestamp. Only that legacy form
+  // may fall back to the declared Istanbul calendar date and time.
+  if (kickoffIso && !/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?$/.test(kickoffIso)) return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(hour)) {
     return null;
   }
-  // CSV export already records the Istanbul calendar date, not the betting day.
   return zonedTimestamp(date + "T" + hour + ":00+03:00");
+}
+
+function fixtureResearchKey(row) {
+  if (!row || row.code == null) return null;
+  const stamp = zonedTimestamp(row.kickoff_iso || row.kickoff_utc);
+  if (stamp === null) return null;
+  const normalize = v => typeof v === "string" ? v.normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase("tr-TR") : "";
+  const pair = typeof row.match === "string" ? row.match.split(" - ").map(normalize) : [];
+  const explicit = [normalize(row.home), normalize(row.away)];
+  const teams = explicit.every(Boolean) ? explicit : pair;
+  if (teams.length !== 2 || !teams.every(Boolean)
+      || (explicit.some(Boolean) && !explicit.every(Boolean))
+      || (pair.length && (pair.length !== 2 || pair.some((name,i) => name !== teams[i])))) return null;
+  return JSON.stringify([String(row.code), stamp, ...teams]);
 }
 
 function parseBulletin(text) {
@@ -119,7 +140,15 @@ function parseBulletin(text) {
     if (data.matches.some(m => !m || typeof m !== "object" || !m.home || !m.away || m.code == null)) {
       throw new Error("Bülten en az bir eksik maç kaydı içeriyor.");
     }
-    const deepRows = new Map(safeArray(data.deep_research).filter(r=>r?.code != null).map(r=>[String(r.code),r]));
+    const deepRows = new Map();
+    const ambiguous = new Set();
+    for (const row of safeArray(data.deep_research)) {
+      const key = fixtureResearchKey(row);
+      if (key === null) continue;
+      if (deepRows.has(key)) ambiguous.add(key);
+      else deepRows.set(key,row);
+    }
+    for (const key of ambiguous) deepRows.delete(key);
     return data.matches.filter(m=>m.price_tier !== "ozel_bahis").map(m => {
       const selections = safeArray(m.selections).filter(s => s && s.name);
       const pricedByKey = new Map(selections.filter(s => s.key).map(s => [s.key, s]));
@@ -135,10 +164,10 @@ function parseBulletin(text) {
       const top = Array.isArray(m.en_yuksek_5)
         ? topFamilies(m.en_yuksek_5.filter(s => s && s.name).map(s => ({name:s.name, family:s.family || marketFamily(s.name), p:probability(s.p)})))
         : [];
-      const timestamp = Date.parse(m.kickoff_iso || "");
+      const timestamp = zonedTimestamp(m.kickoff_iso || m.kickoff_utc);
       return {code:String(m.code), name:m.home + " - " + m.away, league:m.league || "Lig belirtilmemiş",
         timestamp:Number.isFinite(timestamp) ? timestamp : null, clock:typeof m.kickoff === "string" ? m.kickoff.slice(-5) : "",
-        xg:[num(m.mu_home),num(m.mu_away)], outcome:safeArray(m.fair_1x2).map(probability), source:m.reference, research:m.research, deep:deepRows.get(String(m.code)),
+        xg:[num(m.mu_home),num(m.mu_away)], outcome:safeArray(m.fair_1x2).map(probability), source:m.reference, research:m.research, deep:deepRows.get(fixtureResearchKey(m)),
         steam:safeArray(m.steam_1x2).map(num),
         top:top.length ? top : topFamilies(selectionsShown), adjusted:top.length > 0, other:selectionsShown, complete:true};
     });

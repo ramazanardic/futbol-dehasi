@@ -210,6 +210,8 @@ def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
             }
         )
 
+    from quantfoot.evaluation.coupon_history import coupon_is_published
+
     coupons_out: list[dict[str, Any]] = []
     coupon_files = [p for p in day_dir.glob("kupon_*.json") if _public_input(p)]
     for kf in sorted(coupon_files, key=lambda f: f.name, reverse=True)[:8]:
@@ -217,7 +219,7 @@ def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
             kd = json.loads(kf.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if not isinstance(kd, dict) or not isinstance(kd.get("coupons"), list):
+        if not isinstance(kd, dict) or not isinstance(kd.get("coupons"), list) or not coupon_is_published(kf, kd):
             continue
         coupons = []
         for coupon in kd["coupons"]:

@@ -64,7 +64,7 @@ def _event_ids(day: str, store: dict) -> dict[str, str]:
     return ids
 
 
-def settle_day(day: str) -> dict:
+def settle_day(day: str, *, now: dt.datetime | None = None) -> dict:
     from quantfoot.data.arsiv import espn_score_status
     from quantfoot.paths import atomic_write_json
 
@@ -75,6 +75,7 @@ def settle_day(day: str) -> dict:
     store = json.loads(path.read_text(encoding="utf-8"))
     res_path = d / RESULTS_FILE
     results = json.loads(res_path.read_text(encoding="utf-8")) if res_path.exists() else {}
+    now = now or dt.datetime.now(UTC)
     d0 = dt.date.fromisoformat(day)
     dates = set(provider_dates((recorded_kickoff(r) for r in store.values()), (ISTANBUL,)))
     dates.update({d0, d0 + dt.timedelta(days=1)})
@@ -117,8 +118,10 @@ def settle_day(day: str) -> dict:
             old_good = trusted_old and old.get("completed") is True and _pair(old.get("ft90")) is not None
             if parts is None and old_good and old.get("result_source") == "Nesine":
                 result, parts = old, final_parts(old, "Nesine")
+            recent_espn = (old_good and old.get("result_source") == "ESPN" and ko is not None
+                           and dt.timedelta(0) <= now - ko <= dt.timedelta(days=3))
             if ((parts is None or parts[1] is None) and code in ids
-                    and (not old_good or _pair(old.get("ht")) is None)):
+                    and (not old_good or _pair(old.get("ht")) is None or recent_espn)):
                 fresh = fetch_espn_result(ids[code])
                 if fresh and result_matches_fixture(forecast, fresh, require_evidence=True):
                     espn_parts = final_parts(fresh, "ESPN")
@@ -239,11 +242,11 @@ ALIASES = {"+6 Gol": "6+ Gol"}
 def _system_prob(code: str, sel: str, kickoff: str) -> float | None:
     """The system's last pre-kick-off probability for a played leg (betting day 07:00-07:00)."""
     ko = fixture_time(kickoff, legacy_istanbul=True)
-    if ko is None:
+    if not code or ko is None:
         return None
     day = betting_day(ko)
     path = day_dir(day) / PREDICTIONS_FILE
-    if not code or not path.exists():
+    if not path.exists():
         return None
     rec = json.loads(path.read_text(encoding="utf-8")).get(code) or {}
     if any(rec.get(field) for field in ("kickoff_iso", "kickoff_utc", "ko", "kickoff")):
@@ -315,7 +318,16 @@ def played_coupons() -> list[dict]:
         factor = (None if any(leg["result_conflict"] for leg in c["legs"])
                   else accumulator_return(grades, c["n"], quoted_total=c["odds"]))
         verified = recorded_coupon_payout(c.pop("receipt_rows"))
-        official = receipt_status(c["screen"])
+        official = verified[0] if verified else receipt_status(c["screen"])
+        # The whole coupon can have official evidence even if every leg mark is blank.
+        # Compare outcomes, not payout amounts: boosts/fees/cash-outs can alter the latter.
+        conflict = any(leg["result_conflict"] for leg in c["legs"])
+        if factor is not None:
+            factor_state = "loss" if factor == 0 else "refund" if abs(factor - 1) <= 1e-9 else "win"
+            conflict = conflict or (official in ("loss", "refund", "win") and official != factor_state)
+        if conflict:
+            factor = None
+        c["result_conflict"] = conflict
         labels = {"win": "TUTTU", "loss": "yattı", "refund": "iade", "partial": "kısmi sonuç"}
         c["payout"] = None
         if verified:
@@ -365,12 +377,14 @@ def _played_section() -> list[str]:
         bad = "; ".join(f"{leg['match']} {leg['sel']} ({labels[leg['settlement']]})"
                         for leg in c["legs"] if leg["settlement"] in labels)
         actual = "-" if c["payout"] is None else f"{c['payout']:,.2f}"
-        projected = "-" if c["projected_payout"] is None else f"{c['projected_payout']:,.2f}"
+        projected = ("Çelişki: gösterilmedi" if c.get("result_conflict")
+                     else "-" if c["projected_payout"] is None else f"{c['projected_payout']:,.2f}")
         prob = f"%{c['p'] * 100:.2f}" if c["p"] is not None else "-"
         lines.append(f"| {c['day']} | {c['id']} | {c['placed'][11:]} | {c['odds'] or '?'} | {c['stake'] or '?'} | {prob} | "
                      f"{c['status']} | {actual} | {projected} | {bad or '-'} |")
     lines.append("* Hesaplanan tutar yalnız standart kombine varsayımıdır; gerçek ödemenin yerini tutmaz.")
-    legs = [(leg["p"], leg["won"]) for c in coupons for leg in c["legs"] if leg["p"] is not None and leg["won"] is not None]
+    legs = [(leg["p"], leg["won"]) for c in coupons if not c.get("result_conflict")
+            for leg in c["legs"] if leg["p"] is not None and leg["won"] is not None]
     if legs:
         lines += ["", f"Sistemin olasılığı bilinen {len(legs)} oynanan bacak: ortalama tahmin "
                       f"%{np.mean([p for p, _ in legs]) * 100:.1f}, tutan %{np.mean([w for _, w in legs]) * 100:.1f}."]

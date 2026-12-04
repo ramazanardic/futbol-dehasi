@@ -161,7 +161,12 @@ def _append_ledger(f: Path, rows: list[dict]) -> int:
 # ------------------------------------------------------------------------------------------------ kaydet
 
 def _source_ticket(path: Path, index: int) -> dict:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    from quantfoot.evaluation.coupon_history import coupon_is_published
+
+    path = Path(path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not coupon_is_published(path, data):
+        raise ValueError("Kupon yayın grubu tamamlanmamış veya doğrulanmamış")
     if isinstance(data.get("legs"), list):
         return data
     if isinstance(data.get("coupons"), list) and data["coupons"]:
