@@ -14,10 +14,16 @@ import argparse
 import datetime as dt
 import gzip
 import json
+import sys
 import time
 from pathlib import Path
 
 import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.arsiv import espn_completed_phase  # noqa: E402
+from quantfoot.evaluation.settlement import parse_espn_score_evidence  # noqa: E402
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/{what}"
 UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)"}
@@ -46,13 +52,17 @@ def _int(v) -> int | None:
         return None
 
 
-def detail(d: dict) -> dict:
-    out: dict = {}
-    comp = (d.get("header", {}).get("competitions") or [{}])[0]
-    for c in comp.get("competitors") or []:
-        side = "h" if c.get("homeAway") == "home" else "a"
-        ls = c.get("linescores") or []
-        out[f"ht_{side}"] = _int(ls[0].get("displayValue")) if len(ls) >= 2 else None
+def detail(d: dict, event_id: str | None = None, ft: tuple | None = None) -> dict:
+    result = parse_espn_score_evidence(d, event_id)
+    if result.get("result_conflict"):
+        return {"result_conflict": True}
+    if not result.get("completed") or result.get("status") != "FT":
+        return {}
+    if ft is not None and tuple(result["ft90"]) != ft:
+        return {"result_conflict": True}
+    out: dict = {"ht_evidence": result["ht_evidence"]}
+    if result["ht"] is not None:
+        out["ht_h"], out["ht_a"] = result["ht"]
     for t in (d.get("boxscore") or {}).get("teams") or []:
         side = "h" if t.get("homeAway") == "home" else "a"
         for st in t.get("statistics") or []:
@@ -77,7 +87,7 @@ def run(slug: str, start: dt.date, end: dt.date, out: Path, gap: float = 0.3) ->
         sb = _get(s, BASE.format(slug=slug, what="scoreboard"), {"dates": day.strftime("%Y%m%d"), "limit": 200}, gap) or {}
         for e in sb.get("events") or []:
             comp = (e.get("competitions") or [{}])[0]
-            if not (comp.get("status") or {}).get("type", {}).get("completed") or e.get("id") in done:
+            if espn_completed_phase((comp.get("status") or {}).get("type") or {}) != "FT" or e.get("id") in done:
                 continue
             cs = {c.get("homeAway"): c for c in comp.get("competitors") or []}
             try:
@@ -88,7 +98,7 @@ def run(slug: str, start: dt.date, end: dt.date, out: Path, gap: float = 0.3) ->
                 continue
             sm = _get(s, BASE.format(slug=slug, what="summary"), {"event": e["id"]}, gap)
             if sm:
-                row.update(detail(sm))
+                row.update(detail(sm, str(e["id"]), (row["hg"], row["ag"])))
             done[e["id"]] = row
             new += 1
         if new and new % 200 == 0:

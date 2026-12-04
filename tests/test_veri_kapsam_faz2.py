@@ -57,7 +57,7 @@ def test_detail_fill_only_empty_cells_and_unique_matches(tmp_path, monkeypatch):
     ham.mkdir()
     with gzip.open(ham / "nor.1.jsonl.gz", "wt", encoding="utf-8") as g:
         for r in ({"d": "2025-05-01", "h": "FK Bodo/Glimt", "a": "Molde FK", "hg": 2, "ag": 1, "ht_h": 1, "ht_a": 1, "c_h": 7, "c_a": 3},
-                  {"d": "2025-05-02", "h": "Brann", "a": "Viking FK", "hg": 1, "ag": 1, "ht_h": 0, "ht_a": 0, "c_h": 4, "c_a": 5},
+                  {"d": "2025-05-02", "h": "Brann", "a": "Viking FK", "hg": 1, "ag": 1, "ht_h": 0, "ht_a": 0, "ht_evidence": "timeline", "c_h": 4, "c_a": 5},
                   {"d": "2025-05-03", "h": "Rosenborg", "a": "Tromso", "hg": 0, "ag": 0, "ht_h": 1, "ht_a": 0}):  # İY > FT
             g.write(json.dumps(r) + "\n")
     base = pd.read_csv(arch)
