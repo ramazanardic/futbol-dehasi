@@ -42,7 +42,7 @@ def test_coupon_receipt_end_state_hides_conflicting_projection_without_leg_mark(
 def test_clv_verified_score_correction_without_half_removes_old_grade(tmp_path):
     day = tmp_path / fc.DAY
     day.mkdir()
-    (day / "mac_tahminleri.csv").write_text("nesine_kodu,secim_adi,nesine_oran,olasilik,mac\n42,İY Skor 0-0,2.0,0.57,A - B\n")
+    (day / "mac_tahminleri.csv").write_text("nesine_kodu,secim_adi,nesine_oran,olasilik,mac\n42,İY Skor 0-0,2.0,0.57,A - B\n", encoding="utf-8")
     payload = fc.payload(fc.DAY + "T18:55:00+00:00")
     payload["matches"][0]["selections"][0].update(name="İY Skor 0-0", key="ht-score:0-0")
     (day / "nesine_global.json").write_text(json.dumps(payload))
