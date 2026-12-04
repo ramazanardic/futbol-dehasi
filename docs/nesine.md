@@ -325,3 +325,20 @@ sonra Windows'ta `setx NTFY_TOPIC <konu>` (konu adını bilen herkes mesajları 
 ```powershell
 schtasks /Create /TN "QuantFoot\Izle" /SC MINUTE /MO 15 /TR "cmd /c cd /d %CD% && set QUANTFOOT_AI=claudetahmin && python scripts\izle.py >> data\cache\izle.log 2>&1"
 ```
+
+## AI kotası bittiğinde devir
+
+Diğer AI'nın özel tahmin klasörüne bakmadan güncel ortak depoyla ve kendi
+`QUANTFOOT_AI` profilinle aynı komutu çalıştır. Rutin kupon hesabını sohbet
+değil repo yürütür. Örnek (hedef yalnız örnek, bahis değildir):
+
+```sh
+python scripts/kupon_kur.py --tarih YYYY-MM-DD --hedef 5 --mod banko
+```
+
+Kuponun Markdown özetindeki **Çalışma kaydı** ve JSON'daki `run_record`: Git
+sürümü, yerel değişiklik durumu, kupon modu, karar saati, seçilen oranların
+gözlem saatleri ve başlangıç verisinin parmak izi. Bunlar başka bir AI'ya devir
+sırasında farklı sürümü/veri anını fark etmek içindir. Parmak izi tek başına
+aynı sonucu garanti etmez; sonraki canlı fiyat okumaları ve profilin açık kupon
+durumu değişebilir. Bir sürüm etiketi doğrulanamadığında aynı sürüm sayılmaz.

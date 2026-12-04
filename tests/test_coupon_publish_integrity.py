@@ -237,6 +237,11 @@ def test_published_quote_must_match_the_feed_fixture_before_kickoff(source, monk
         return
     data = json.loads(path.read_text(encoding="utf-8"))
     decision = dt.datetime.fromisoformat(data["decision_utc"])
+    provenance = data["run_record"]
+    assert provenance["profile"] == "chatgbttahmin"
+    assert provenance["mode"] == data["mode"] and provenance["inputs"]["analysis_matches"] == len(rows)
+    assert dt.datetime.fromisoformat(provenance["nesine_observations"]["last_utc"]) <= decision
+    assert "Çalışma kaydı" in path.with_suffix(".md").read_text(encoding="utf-8")
     for leg in data["coupons"][0]["legs"]:
         assert leg["opening_reference"]["source"] == "Pinnacle"
         assert leg["opening_reference"]["fair_prob"] == .83
