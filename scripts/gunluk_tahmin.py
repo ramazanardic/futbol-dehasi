@@ -151,6 +151,11 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
         codes = [str(leg.get("nesine_kodu") or leg.get("mac")) for leg in legs]
         if len(set(codes)) < len(codes):
             issues.append("aynı maçtan birden çok bacak")
+        stem = legs[0].get("kupon", "")
+        six = stem in (six_leg_stems or set())
+        metadata = (metadata_by_stem or {}).get(stem, {})
+        from kupon_kayit_denetimi import audit_saved_coupon
+        saved_audit = audit_saved_coupon(legs, metadata, six_leg=six)
         p_total, odds_total = 1.0, 1.0
         sys_legs: list[SystemLeg] = []
         for leg in legs:
@@ -189,7 +194,7 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                                 and checked_odds == _f(saved.get("odds"))
                                 and all(leg.get(k) == saved.get(k) for k in evidence_fields)):
                             issues.append(f"{leg.get('mac')} — maç öncesi oran kaydı JSON ve CSV arasında doğrulanamadı")
-                    if require_ref_age:
+                    if require_ref_age and saved_audit is None:
                         saved_input, saved_output = _f(saved.get("p_before_rules")), _f(saved.get("p"))
                         csv_input = _f(leg.get("kural_oncesi_olasilik"))
                         csv_output = _f(leg.get("olasilik"))
@@ -230,10 +235,14 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                     # Reuse the same diagnosis inputs the builder used.
                     payload.update({k: value for k, value in saved.items() if value is not None})
                     payload.update(name=name, odds=checked_odds, p=_f(before_rules))
-            dec = leg_decision(payload)
-            if not dec.ok:
-                issues.append(f"{leg.get('mac')} — {name}: " + "; ".join(dec.reasons))
-            p_total *= dec.p_cal if dec.p_cal is not None else 0.0
+            if saved_audit is None:
+                dec = leg_decision(payload)
+                if not dec.ok:
+                    issues.append(f"{leg.get('mac')} — {name}: " + "; ".join(dec.reasons))
+                checked_probability = dec.p_cal
+            else:
+                checked_probability = _f(leg.get("olasilik"))
+            p_total *= checked_probability if checked_probability is not None else 0.0
             odds_total *= checked_odds or 0.0
             mid = str(leg.get("nesine_kodu") or leg.get("mac"))
             cname = canonical_name(name)
@@ -242,17 +251,20 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                 match=str(leg.get("mac") or mid),
                 name=cname,
                 odds=float(checked_odds or 0.0),
-                p=float(dec.p_cal if dec.p_cal is not None else 0.0),
+                p=float(checked_probability if checked_probability is not None else 0.0),
             ))
             key = (mid, cname)
             if key in seen_legs and seen_legs[key] != cid:
                 issues.append(f"{leg.get('mac')} — {name}: aynı tercih {seen_legs[key]} kuponunda da var")
             seen_legs.setdefault(key, cid)
-        issues.extend(banko_shape_violations(n, odds_total, six_leg_approved=legs[0].get("kupon") in (six_leg_stems or set())))
-        from kupon_dosyalari import recorded_floor_violations
-        metadata = (metadata_by_stem or {}).get(legs[0].get("kupon"), {})
-        issues.extend(recorded_floor_violations(metadata, odds_total, [x.odds for x in sys_legs]))
-        issues.extend(portfolio_violations(sys_legs))
+        if saved_audit is None:
+            issues.extend(banko_shape_violations(n, odds_total, six_leg_approved=six))
+            from kupon_dosyalari import recorded_floor_violations
+            issues.extend(recorded_floor_violations(metadata, odds_total, [x.odds for x in sys_legs]))
+            issues.extend(portfolio_violations(sys_legs))
+        else:
+            issues.extend(saved_audit["issues"])
+            odds_total, p_total = saved_audit["total_odds"], saved_audit["p_win"]
         guard.register_coupon(cid, sys_legs)
         out.append({"kupon": cid, "bacak": n, "toplam_oran": round(odds_total, 2),
                     "tutma_olasiligi": round(p_total, 4), "ihlaller": issues})
