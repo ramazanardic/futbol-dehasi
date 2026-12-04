@@ -1,7 +1,7 @@
 """29 Kas 20 oranlık kupon sırasında bulunan üç araç hatasının regresyon testleri.
 
 1. plan_target_coupon ↔ best_coupon bacak sayısı argüman sözleşmesi (20x hedef 'ULAŞILAMADI' hatası).
-2. Referans fiyat yaşı: varsayılan 3 saat; yalnız açık --max-fiyat-yasi ile genişler, uyarı + yaş görünür.
+2. Referans fiyat yaşı: üst sınır 3 saat, tüm akışlarda yalnız daraltılabilir.
 3. Canlı bülten: canlı oran her iki yönde esas, Nesine'de olmayan seçim düşer ve sayılır.
 """
 
@@ -90,7 +90,7 @@ def _match(age_h: float, now: dt.datetime):
             "selections": sels, "ref_fetched_utc": fetched}
 
 
-def test_price_age_default_3h_and_explicit_override_shows_age():
+def test_price_age_fixed_cap_and_stricter_user_limit():
     now = dt.datetime(2026, 11, 29, 12, 0, tzinfo=TSI)
     kw = {"min_odds": 1.2, "min_prob": 0.5, "allow_espn": False, "market_calibration": None, "direct_only": True,
           "mode": "banko"}
@@ -98,15 +98,17 @@ def test_price_age_default_3h_and_explicit_override_shows_age():
     assert NK.candidates([_match(6.0, now)], now, **kw) == []                       # varsayılan: 6 saatlik fiyat yok
     fresh = NK.candidates([_match(1.0, now)], now, **kw)
     assert fresh and abs(fresh[0][0]["ref_age_h"] - 1.0) < 0.01
-    old = NK.candidates([_match(6.0, now)], now, max_price_age_h=8.0, **kw)          # yalnız açık izinle
-    assert old and abs(old[0][0]["ref_age_h"] - 6.0) < 0.01
+    assert NK.candidates([_match(3.0, now)], now, **kw)
+    assert NK.candidates([_match(3.0 + 1 / 3600, now)], now, **kw) == []
+    assert NK.candidates([_match(1.1, now)], now, max_price_age_h=1.0, **kw) == []
+    with pytest.raises(ValueError, match="en fazla 3 saat"):
+        NK.candidates([_match(6.0, now)], now, max_price_age_h=8.0, **kw)
     assert NK.fmt_ref_age(6.0).startswith("⚠") and not NK.fmt_ref_age(1.0).startswith("⚠")
     line = NK.reference_age_line([_match(6.0, now), _match(1.0, now)], now, 3.0)
     assert "en genç 1.0 sa" in line and "en yaşlı 6.0 sa" in line and "1/2 maç" in line
-    assert "BAYAT REFERANS" in NK.stale_override_warning(8.0)
 
 
-@pytest.mark.parametrize("bad", ["0", "-1", "25"])
+@pytest.mark.parametrize("bad", ["0", "-1", "3.0001", "8", "24", "25", "nan", "inf"])
 def test_max_fiyat_yasi_flag_bounds(bad, capsys):
     with pytest.raises(SystemExit):
         NK.main(["--hedef", "5", "--max-fiyat-yasi", bad])
@@ -116,3 +118,28 @@ def test_kupon_kur_and_rehber_document_flag():
     assert "--max-fiyat-yasi" in (ROOT / "scripts" / "kupon_kur.py").read_text(encoding="utf-8")
     rehber = (ROOT / "KUPON_REHBERI.md").read_text(encoding="utf-8")
     assert "--max-fiyat-yasi" in rehber and "gh workflow run global-odds.yml" in rehber
+
+
+def test_wrapper_rejects_stale_limit_before_network_or_single_list(monkeypatch, capsys):
+    import kupon_kur
+    import tekli_liste
+    def unexpected(*args, **kwargs):
+        raise AssertionError("İstek ağ çağrısından önce reddedilmeli.")
+    monkeypatch.setattr(kupon_kur.af, "day_fixtures", unexpected)
+    monkeypatch.setattr(tekli_liste, "run", unexpected)
+    for arguments in (["--hedef", "5"], ["--tekli"]):
+        monkeypatch.setattr(sys, "argv", ["kupon_kur.py", "--max-fiyat-yasi", "8", *arguments])
+        with pytest.raises(SystemExit) as failure:
+            kupon_kur.main()
+        assert failure.value.code == 2
+    assert "en fazla 3 saat" in capsys.readouterr().err
+
+
+def test_single_list_refuses_extended_limit_before_fetch(monkeypatch):
+    import nesine_global as ng
+    import tekli_liste
+    def unexpected(*args, **kwargs):
+        raise AssertionError("İstek ağ çağrısından önce reddedilmeli.")
+    monkeypatch.setattr(ng, "analyze_day", unexpected)
+    with pytest.raises(ValueError, match="en fazla 3 saat"):
+        tekli_liste.run("2026-12-04", 1.20, 3, max_price_age_h=8.0)

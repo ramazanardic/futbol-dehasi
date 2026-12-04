@@ -403,3 +403,21 @@ def test_registry_exposure_is_applied_before_optimization(source, monkeypatch):
     path = nk.main(["--tarih", date, "--hedef", "1.60", "--adet", "1"])
     assert path is not None
     assert {leg["code"] for leg in json.loads(path.read_text())["coupons"][0]["legs"]} == {2, 3}
+
+
+@pytest.mark.parametrize("source", [True], indirect=True)
+@pytest.mark.parametrize("delay,should_publish", [(5, True), (20, False)])
+def test_final_reference_age_is_checked_again_at_decision(source, monkeypatch, delay, should_publish):
+    nk, rows, area = source
+    stamp = dt.datetime.now(nk.TSI)
+    for row in rows:
+        row["selections"][0]["reference_members"] = [
+            {"source": "Pinnacle", "at": (stamp - dt.timedelta(hours=2, minutes=50)).isoformat()},
+            {"source": "Smarkets", "at": stamp.isoformat()},
+        ]
+    monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (_book(nk, rows, observed_at=stamp), {}))
+    monkeypatch.setattr(nk, "_utc_now", lambda: stamp + dt.timedelta(minutes=delay))
+    path = nk.main(["--tarih", stamp.date().isoformat(), "--hedef", "1.60", "--adet", "1", "--no-pull"],
+                   review=lambda *_: True)
+    assert bool(path) == should_publish
+    assert bool(list(area.rglob("kupon_*.json"))) == should_publish

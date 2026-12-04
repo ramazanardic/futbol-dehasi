@@ -37,8 +37,8 @@
 | 16 | Sayısal pazar eşikleri | Mevcut sayısal eşikler korunur (ör. 3.5 Alt banko P ≥ 0,75, hedef P ≥ 0,70). Eski kapalı liste alanları araştırma geçmişidir; pazar/lig veto nedeni değildir. | `pazar_politikasi.policy_reason` |
 
 **Fiyat tazeliği ve canlı oran (29 Kas, araç düzeltmesi — kural gevşetmez):** keskin referans fiyatı **3 saatten** eski
-maç kupona girmez (`settings.MAX_PRICE_AGE_H`). Bu sınır yalnız kullanıcı açıkça isterse `--max-fiyat-yasi SAAT` (en çok 24)
-ile genişler; o zaman çıktının başında "BAYAT REFERANS İZNİ" uyarısı ve her bacağın referans yaşı yazılır. Kupon oranı
+maç kupona veya tekli öneriye girmez (`settings.MAX_PRICE_AGE_H`). Bu sınır tüm yayın akışları için aynıdır.
+`--max-fiyat-yasi SAAT` yalnızca daha sıkı bir sınır koyar. Eski fiyat yalnız araştırma bağlamında gösterilebilir. Kupon oranı
 **canlı Nesine oranıdır** (iki bülten okumasının düşüğü); sabah analizindeki oran yalnız iz olarak tutulur. Canlıda
 olmayan seçim (kapanmış pazar, askıdaki sonuç, değişen handikap çizgisi) kupona girmez ve sayısı raporlanır.
 Kodda: `nesine_kupon.candidates(max_price_age_h=)`, `apply_live_odds`, `live_odds_note`, `reference_age_line`.

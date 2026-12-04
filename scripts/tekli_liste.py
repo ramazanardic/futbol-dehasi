@@ -144,14 +144,10 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
     from quantfoot.data import arastirma_notu as AN
     if not math.isfinite(min_odds) or min_odds < NK.MIN_LEG_ODDS:
         raise ValueError("En düşük oran sonlu ve en az 1,20 olmalıdır.")
-    max_age = NK.MAX_PRICE_AGE_H if max_price_age_h is None else float(max_price_age_h)
-    if not 0 < max_age <= NK.MAX_PRICE_AGE_OVERRIDE_CAP_H:
-        raise ValueError("Referans fiyat yaşı sınır dışı.")
+    max_age = NK.publication_price_age_limit(max_price_age_h)
     matches, _, _ = analyze_day(dt.date.fromisoformat(date), verbose=False)
     notes = AN.load_day(date, root=NK.AI_AREA / "arastirma", matches=matches)
     now = dt.datetime.now(NK.TSI)
-    if max_age > NK.MAX_PRICE_AGE_H + 1e-9:
-        print(NK.stale_override_warning(max_age))
     print(NK.reference_age_line(matches, now, max_age))
     live = {}
     if live_odds:
@@ -160,10 +156,12 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
         print(NK.live_odds_note(NK.apply_live_odds(matches, live)))
     now = dt.datetime.now(NK.TSI)
     by_code = {}
+    match_by_code = {}
     for m in matches:
         ko = NK.aware_timestamp(m.get("kickoff_iso"))
         if ko is not None:
             by_code[int(m["code"])] = ko
+            match_by_code[int(m["code"])] = m
         else:
             m["selections"] = []
     pools = NK.candidates([m for m in matches if m.get("selections")], now, max(1.20, min_odds), HARD_MIN_P, allow_espn=False, keep_all=True,
@@ -175,7 +173,8 @@ def run(date: str, min_odds: float, n: int, *, max_price_age_h: float | None = N
         for leg in pool:
             code = int(leg["code"])
             quote = NK.confirmed_quote(live, code, leg.get("key"), by_code.get(code), decision, expected_match=leg["match"])
-            if quote is not None and quote.price == leg["odds"]:
+            if (quote is not None and quote.price == leg["odds"]
+                    and NK.publication_reference_fresh(match_by_code[code], leg, decision, max_age)):
                 selected.append({**leg, **NK.quote_fields(quote)})
         if selected:
             confirmed.append(selected)
