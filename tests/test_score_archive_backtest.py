@@ -93,3 +93,29 @@ def test_rare_event_marginals_have_the_right_goal_and_half_scope():
     assert event_probability(grid[2:],"both_halves_btts",.5) == pytest.approx([.25])
     grid[2,2,2],grid[2,1,3] = 0,1
     assert event_probability(grid[2:],"both_halves_btts",.5) == pytest.approx([0])
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_backtest_halftime_conflict_is_not_hidden_by_missing_odds(tmp_path, reverse):
+    import pandas as pd
+    from backtest_score_archive import _load
+
+    common = dict(Division="E0", MatchDate="2026-08-10", HomeTeam="Alpha",
+                  AwayTeam="Beta", FTHome=2, FTAway=1, FTResult="H",
+                  HTHome=0, HTAway=0, OddHome=2, OddDraw=3, OddAway=4,
+                  Over25=2, Under25=2)
+    fixtures = [
+        common,
+        dict(common, HTHome=1, OddHome=None),  # comparable result, no usable odds
+        dict(common, HomeTeam="Charlie", AwayTeam="Delta"),
+        dict(common, HomeTeam="Echo", AwayTeam="Foxtrot", HTAway=None),
+    ]
+    archive = tmp_path / "matches.csv"
+    pd.DataFrame(fixtures[::-1] if reverse else fixtures).to_csv(archive, index=False)
+
+    loaded, source_count = _load(archive)
+    assert source_count == 4
+    assert len(loaded) == 3  # a disputed HT must not discard a confirmed FT
+    by_home = loaded.set_index("HomeTeam")
+    actual = {str(team).lower(): bool(row.valid_ht) for team, row in by_home.iterrows()}
+    assert actual == {"alpha": False, "charlie": True, "echo": False}
