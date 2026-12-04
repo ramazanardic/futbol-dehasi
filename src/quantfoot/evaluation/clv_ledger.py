@@ -449,6 +449,11 @@ def settle_ledger(
         if (not res or not result_matches_fixture(rec, res, require_evidence=True)
                 or (res.get("status") is not None and res.get("status") not in FINISHED)):
             continue
+        # Nesine's result parser preserves 90-minute-only data without changing
+        # "completed" for its older consumers that require a halftime score.
+        if (res.get("regulation_verified") is True and res.get("ht") is None
+                and res.get("status") in FINISHED and not res.get("result_conflict")):
+            res = {**res, "completed": True}
         try:
             outcome = settle_result(name, res)
         except (ValueError, KeyError, IndexError):
