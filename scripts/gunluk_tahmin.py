@@ -34,6 +34,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -310,18 +311,38 @@ def audit_markdown(date: str, ai: str, audit: dict) -> str:
 
 
 def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
-              live: bool = False) -> dict:
-    day = ROOT / "tahminler" / ai / date
-    path = day / "kuponlar.csv"
-    with path.open(encoding="utf-8-sig", newline="") as fh:
-        reader = csv.DictReader(fh)
-        if not reader.fieldnames or "kupon" not in reader.fieldnames:
-            raise ValueError(f"Kupon CSV başlığı eksik: {path}")
-        rows = list(reader)
-    if current_files is not None:
-        rows = [row for row in rows if row["kupon"] in current_files]
-        if current_files - {row["kupon"] for row in rows}:
-            raise ValueError("Yeni kupon dosyası CSV’de eksik")
+              live: bool = False, stage_token: str | None = None) -> dict:
+    from kupon_dosyalari import coupon_metadata, promote_coupons, staging_area
+
+    area = ROOT / "tahminler" / ai
+    day = area / date
+    if stage_token:
+        if not live or current_files is not None:
+            raise ValueError("Taslak yalnız bağımsız canlı denetimle yayımlanabilir")
+        from ai_tahmin import coupon_rows, refresh_coupon_csv
+
+        source = staging_area(day, stage_token)
+        drafts = {p: json.loads(p.read_text(encoding="utf-8")) for p in sorted(source.glob("kupon_*x_*.json"))}
+        rows = coupon_rows(date, area, packets=drafts)
+        if {p.stem for p in drafts} != {r["kupon"] for r in rows}:
+            raise ValueError("Kupon taslağı boş veya eksik")
+    else:
+        source = day
+        path = day / "kuponlar.csv"
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            reader = csv.DictReader(fh)
+            if not reader.fieldnames or "kupon" not in reader.fieldnames:
+                raise ValueError(f"Kupon CSV başlığı eksik: {path}")
+            rows = list(reader)
+        if current_files is not None:
+            rows = [row for row in rows if row["kupon"] in current_files]
+            if current_files - {row["kupon"] for row in rows}:
+                raise ValueError("Yeni kupon dosyası CSV’de eksik")
+    stems = {r.get("kupon", "") for r in rows}
+    metadata = ({path.stem: payload for path, payload in drafts.items()} if stage_token else
+                {stem: coupon_metadata(source, stem) for stem in stems})
+    six_leg_stems = {stem for stem, payload in metadata.items() if payload.get("mode") == "banko"
+                     and isinstance(reason := payload.get("six_leg_reason"), str) and reason.strip()}
     analysis_by_code = None
     ng_path = day / "nesine_global.json"
     if ng_path.exists():
@@ -339,18 +360,21 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
             # CSV values are identifiers, not paths.
             if Path(stem).name != stem or not stem.startswith("kupon_"):
                 raise ValueError("Geçersiz kupon dosyası adı")
-            data = json.loads((day / f"{stem}.json").read_text(encoding="utf-8"))
+            data = metadata[stem]
             for index, coupon in enumerate(data.get("coupons", []), 1):
                 for leg in coupon["legs"]:
                     live_legs[stem, str(index), str(leg["code"]), leg["name"]] = {
                         **leg, "decision_utc": data.get("decision_utc")}
         live_odds, _ = read_bulletin_odds()
         now = dt.datetime.now(TSI)
-    from kupon_dosyalari import coupon_metadata, six_leg_exception
-    stems = {r.get("kupon", "") for r in rows}
     audit = audit_coupons(rows, analysis_by_code=analysis_by_code, live_legs=live_legs, live_odds=live_odds,
-                          now=now, six_leg_stems={stem for stem in stems if six_leg_exception(day, stem)}, require_ref_age=live,
-                          metadata_by_stem={stem: coupon_metadata(day, stem) for stem in stems})
+                          now=now, six_leg_stems=six_leg_stems, require_ref_age=live, metadata_by_stem=metadata)
+    if stage_token and audit["ok"]:
+        names = promote_coupons(day, stage_token, drafts, now or dt.datetime.now(TSI))
+        refresh_coupon_csv(date, area)
+        for row in audit["coupons"]:
+            stem, number = row["kupon"].rsplit("#", 1)
+            row["kupon"] = f"{names[stem]}#{number}"
     day.mkdir(parents=True, exist_ok=True)
     (day / "kupon_denetim.md").write_text(audit_markdown(date, ai, audit), encoding="utf-8")
     for c in audit["coupons"]:
@@ -415,16 +439,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"API-Football bugün: {api_before if api_before is not None else 'bilinmiyor'}/{b.limit} istek")
     except Exception:  # noqa: BLE001 — bütçe yalnız bilgi amaçlı
         b, api_before = None, 0
+    from kupon_dosyalari import STAGE_ENV
+
     coupon_day = ROOT / "tahminler" / ai / args.tarih
-    before = None
+    stage_token = None
     for step in steps:
-        if step == "kupon" and not args.kuru:
-            before = {p.name: p.stat().st_mtime_ns for p in coupon_day.glob("kupon_*x_*.json")}
+        if step == "kupon" and not args.kuru and "denetim" in steps[steps.index("kupon") + 1:]:
+            stage_token = uuid.uuid4().hex
         for cmd in cmds[step]:
             print(f"[{step}] {' '.join(cmd)}")
             if args.kuru:
                 continue
-            r = subprocess.run(cmd, cwd=ROOT, env=os.environ.copy())
+            env = os.environ.copy()
+            env.pop(STAGE_ENV, None)
+            if step == "kupon" and stage_token:
+                env[STAGE_ENV] = stage_token
+            r = subprocess.run(cmd, cwd=ROOT, env=env)
             if r.returncode != 0:
                 if step == "derin" and Path(cmd[1]).name == "ekstrem_gol_analiz.py":
                     print(f"[{step}] Özel pazar raporu üretilemedi (çıkış {r.returncode}); kupon devam ediyor.", file=sys.stderr)
@@ -449,11 +479,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  araştırma notu özeti yazılamadı: {exc}", file=sys.stderr)
         if step == "denetim" and not args.kuru:
             try:
-                current = None if before is None else {
-                    p.stem for p in coupon_day.glob("kupon_*x_*.json") if p.stat().st_mtime_ns != before.get(p.name)
-                }
-                audit = run_audit(args.tarih, ai, current_files=current, live=True)
-            except (OSError, ValueError, csv.Error) as exc:
+                audit = run_audit(args.tarih, ai, live=True, stage_token=stage_token)
+            except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
                 print(f"Kupon denetimi tamamlanamadı: {exc}", file=sys.stderr)
                 return 2
             if not audit["ok"]:

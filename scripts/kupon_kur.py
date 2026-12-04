@@ -248,7 +248,8 @@ def main() -> None:
         f = nesine_kupon.main(options, review=review)
         if f:
             (f.parent / f"{f.stem}_derin.md").write_text(dr.to_markdown(args.tarih, rows), encoding="utf-8")
-            print(f"Tur {rnd}: kupon temiz -> {f.with_suffix('.md')} (+ {f.stem}_derin.md)")
+            state = "taslak, son denetim bekleniyor" if f.parent.parent.name == ".kupon_taslaklari" else "kupon temiz"
+            print(f"Tur {rnd}: {state} -> {f.with_suffix('.md')} (+ {f.stem}_derin.md)")
             for line in log:
                 print("  çıkarılan:", line)
             return
