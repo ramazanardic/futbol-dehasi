@@ -623,7 +623,8 @@ def _usable_fresh(refs: list[dict], now: dt.datetime) -> int:
     return count
 
 
-def _write(refs: list[dict], full_utc: str | None = None, *, fresh: list[dict] | None = None) -> bool:
+def _write(refs: list[dict], full_utc: str | None = None, *, fresh: list[dict] | None = None,
+           full_refresh: bool = False) -> bool:
     """Publish atomically only if at least one usable quote was refreshed."""
     now = dt.datetime.now(dt.timezone.utc)
     accepted = _usable_fresh(refs if fresh is None else fresh, now)
@@ -631,7 +632,7 @@ def _write(refs: list[dict], full_utc: str | None = None, *, fresh: list[dict] |
     LOG["finished_utc"] = now.isoformat(timespec="seconds")
     if accepted:
         _atomic_json(OUT / "references.json", {"generated_utc": LOG["finished_utc"],
-                     "full_utc": (full_utc or LOG["finished_utc"]) if fresh is None else full_utc,
+                     "full_utc": (full_utc or LOG["finished_utc"]) if fresh is None or full_refresh else full_utc,
                      "references": refs})
         LOG["refresh_status"] = "published"
     else:
@@ -669,6 +670,31 @@ def light(window_hours: float) -> None:
     _write([r for r in old if _key(r) not in keys] + fresh, full_utc=full_utc, fresh=fresh)
 
 
+def _preserve_degraded_prices(refs: list[dict], degraded: set[str], now: dt.datetime) -> list[dict]:
+    """Carry only still-usable quotes of degraded providers, never re-dating them."""
+    if not degraded:
+        return refs
+    try:
+        snapshot = json.loads((OUT / "references.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return refs
+    old = snapshot.get("references") if isinstance(snapshot, dict) else None
+    if not isinstance(old, list):
+        return refs
+    keys = {_key(r) for r in refs if _usable_fresh([r], now)}
+    carry = []
+    for row in old:
+        if (isinstance(row, dict) and row.get("source") in degraded
+                and _usable_fresh([row], now) and _key(row) not in keys):
+            keys.add(_key(row))
+            carry.append(row)
+    LOG["counts"]["usable_carried"] = len(carry)
+    if not carry:
+        return refs
+    carry_keys = {_key(r) for r in carry}
+    return [r for r in refs if _key(r) not in carry_keys] + carry
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     if len(sys.argv) > 2 and sys.argv[1] == "--light":
@@ -681,7 +707,11 @@ def main() -> None:
         return
     refs: list[dict] = []
     # Pinnacle (football-data) first: small, fast, most reliable. Saved before the exchange fetch.
-    for fn in (football_data, matchbook, smarkets):  # Smarkets last: it is the one trimmed by the time budget
+    degraded: set[str] = set()
+    providers = ((football_data, {"Pinnacle (football-data)", "Betfair Borsası (football-data)"}),
+                 (matchbook, {"Matchbook (borsa)"}), (smarkets, {"Smarkets (borsa)"}))
+    for fn, sources in providers:  # Smarkets last: it is the one trimmed by the time budget
+        errors_before = len(LOG["errors"])
         _say(f"--- {fn.__name__} (time left {_time_left():.0f}s)")
         try:
             refs += fn()
@@ -689,9 +719,12 @@ def main() -> None:
             LOG["errors"].append(f"{fn.__name__}: {type(exc).__name__}: {exc}")
             logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
             _say(f"{fn.__name__} failed: {type(exc).__name__}: {exc}")
+        if len(LOG["errors"]) > errors_before:
+            degraded.update(sources)
     # Give the live providers the first use of the time budget; publish only the
     # completed collection, then update optional historical inputs separately.
-    _write(refs)
+    merged = _preserve_degraded_prices(refs, degraded, dt.datetime.now(dt.timezone.utc))
+    _write(merged, fresh=refs, full_refresh=True)
     _say(f"--- fetch_season_history (time left {_time_left():.0f}s)")
     try:
         fetch_season_history()
