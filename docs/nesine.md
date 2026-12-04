@@ -282,3 +282,20 @@ günde 5 çalışma → ayda ~150 dakika. Engelli kaynaklara yurt dışından er
 piyasa olasılıklarının tek başına oyuncu etkisi kanıtı olmadığını belirtir.
 FotMob'da yalnız açıkça doğrulanmış ve oyuncu kimlikleriyle eksiksiz iki ilk 11
 kadro olarak işaretlenir; kısmi, tekrarlı ve belirsiz kadrolar kesin sayılmaz.
+
+**Kadro etkisi için gözlemsel test (canlı kuponu etkilemez):**
+
+1. İlk 11 görülmeden önceki normal `nesine_global.json` kaydını saklayın.
+2. `python scripts/kupon_kontrol.py ilk11 --date YYYY-MM-DD --golge-dosya yeni-tahmin.json`
+   aynı, önceden kaydedilmiş gol beklentileriyle kadro etkisi açık/kapalı iki 1X2 tahmini
+   saklar. İki doğrulanmış ilk 11 ve yeterli ESPN geçmişi yoksa eş üretmez; dosyayı ezmez.
+3. `python scripts/kadro_etki.py --tahmin yeni-tahmin.json --sonuc dogrulanmis-sonuclar.json`
+   maç başına ilk uygun eşi değerlendirir. Sonuç dosyası, bağımsız resmi Nesine
+   verisinden alınmış `code`, `kickoff_iso`, `result_observed_at`, `completed: true`,
+   `status: "MS"`, `ht` ve `ft90` alanları olan kayıtların JSON listesidir.
+
+Negatif Brier veya log-loss farkı, yalnız bu örneklemde kadrolu yaklaşımın daha iyi
+olduğunu gösterir. İlk gözlem yayın saati değildir; piyasa haberi daha önce
+fiyatlamış olabilir. Yerel dosyalar haricen zaman damgalanmaz. Bu, canlı
+modelin tamamını değil tek bir sabit Poisson karşılaştırmasını sınar ve
+ağırlıkları otomatik değiştirmez.
