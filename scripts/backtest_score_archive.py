@@ -167,6 +167,13 @@ def _load(path):
     # For repeated rows retain a match only if their exact FT labels agree.
     wins = matches.groupby(keys,sort=False)[["FTHome","FTAway"]].transform("nunique").eq(1).all(axis=1)
     matches = matches.loc[wins].copy()
+    hg,ag = matches.HTHome, matches.HTAway
+    matches["valid_ht"] = (hg.ge(0)&ag.ge(0)&hg.eq(np.floor(hg))&ag.eq(np.floor(ag))&
+                          hg.le(matches.FTHome)&ag.le(matches.FTAway))
+    # Check result conflicts before filtering odds; missing odds do not invalidate a score.
+    half_labels = matches[["HTHome", "HTAway"]].where(matches.valid_ht, axis=0)
+    conflict = half_labels.groupby([matches[k] for k in keys], sort=False).transform("nunique").gt(1).any(axis=1)
+    matches.loc[conflict, "valid_ht"] = False
     qcols = ["OddHome","OddDraw","OddAway","Over25","Under25"]
     odds = matches[qcols].to_numpy(dtype=float)
     okay = (np.isfinite(odds) & (odds>1.0)).all(axis=1)
@@ -175,13 +182,6 @@ def _load(path):
     matches["over_fair"] = odds[:,3]/odds[:,3:].sum(axis=1)
     matches[["p_h","p_d","p_a"]] = odds[:,:3]/odds[:,:3].sum(axis=1,keepdims=True)
     matches = matches[matches.over_fair.between(.005,.995)].copy()
-    hg,ag = matches.HTHome, matches.HTAway
-    matches["valid_ht"] = (hg.ge(0)&ag.ge(0)&hg.eq(np.floor(hg))&ag.eq(np.floor(ag))&
-                          hg.le(matches.FTHome)&ag.le(matches.FTAway))
-    # If two equally admissible records conflict on HT, use the match only for FT.
-    for col in ("HTHome","HTAway"):
-        conflict = matches[col].where(matches.valid_ht).groupby([matches[k] for k in keys],sort=False).transform("nunique").gt(1)
-        matches.loc[conflict,"valid_ht"] = False
     matches = matches.sort_values("valid_ht",ascending=False,kind="stable").drop_duplicates(keys)
     return matches.sort_values("MatchDate",kind="stable").reset_index(drop=True),count
 
