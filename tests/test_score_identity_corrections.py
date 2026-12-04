@@ -80,3 +80,22 @@ def test_roi_ignores_result_conflicts_on_normal_picks(tmp_path):
         target.write_text(json.dumps({"1": {**flags, "won": {"MS 1": True}}}))
         stats = returns.selection_returns([tmp_path])
         assert bool(stats["fiyat"]) == (flags == {"completed": True})
+
+
+def test_live_nesine_wire_names_and_two_zones_of_same_clock():
+    # Same field shape served by GetUnliveMatches: long/display aliases and UTC/TSİ timestamps.
+    from quantfoot.data.fixture_time import result_matches_fixture
+    raw = {"C": 1, "HT": "Deportes Recoleta", "HTTR": "CD Recoleta",
+           "AT": "San Luis", "ATTR": "San L. De Quillota",
+           "matchDate": "2026-12-02T22:00:00Z", "MD": "2026-12-03T01:00:00+03:00",
+           "ST": "MS", "ES": [{"T": 2, "H": 0, "A": 0}, {"T": 3, "H": 1, "A": 0}]}
+    parsed = parse_results({"d": [raw]})[1]
+    assert parsed["completed"] and parsed["kickoff_iso"] == raw["MD"]
+    leg = dict(match="CD Recoleta - San L. De Quillota", kickoff_iso=raw["matchDate"])
+    assert result_matches_fixture(leg, parsed, require_evidence=True)
+    assert not result_matches_fixture(dict(leg, match="CD Recoleta U19 - San L. De Quillota"),
+                                      parsed, require_evidence=True)
+    merged = ledger.merge_tracking_result({}, parsed)
+    assert result_matches_fixture(leg, merged, require_evidence=True)
+    inconsistent = parse_results({"d": [dict(raw, MD="2026-12-03T02:00:00+03:00")]})[1]
+    assert inconsistent["result_conflict"] and not inconsistent["completed"]

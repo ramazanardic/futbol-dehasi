@@ -330,7 +330,7 @@ def merge_tracking_result(observed: dict, official: dict | None) -> dict:
             phase = status or "MS"
             phase_compatible = observed.get("status") in ({None, "FT", "MS"} if phase == "MS" else {"UZT", "AET", "PEN", "AP"})
             aux = dict(observed) if compatible and phase_compatible else {}
-            evidence = {k: official[k] for k in ("home", "away", "kickoff_iso", "fixture_dates") if k in official}
+            evidence = {k: official[k] for k in ("home", "away", "home_aliases", "away_aliases", "kickoff_iso", "fixture_dates") if k in official}
             return {**aux, **evidence, "state": "bitti", "status": phase, "ft": list(ft), "ft90": list(ft),
                     "ht": list(ht) if ht is not None else None, "result_source": "Nesine"}
     return observed if observed.get("state") != "bitti" else {"state": "resmi sonuç bekleniyor"}
