@@ -38,6 +38,7 @@ from quantfoot.evaluation.clv_tracker import (
     compute_clv,
     corp_reliability_decomposition,
 )
+from quantfoot.data.fixture_time import result_matches_fixture
 from quantfoot.evaluation.settlement import BetResult, settle_result, stake_sensitive_market
 from quantfoot.settings import SHARP_SOURCE_PREFIXES
 
@@ -439,10 +440,11 @@ def settle_ledger(
             continue
         name = str(rec.get("selection") or "")
         special = stake_sensitive_market(name)
-        if not _verified(rec) or rec.get("settlement") is not None or (type(rec.get("won")) is bool and not special):
+        if not _verified(rec):
             continue
         res = results_by_code.get(int(rec["code"]))
-        if not res or (res.get("status") is not None and res.get("status") not in FINISHED):
+        if (not res or not result_matches_fixture(rec, res, require_evidence=True)
+                or (res.get("status") is not None and res.get("status") not in FINISHED)):
             continue
         try:
             outcome = settle_result(name, res)
@@ -451,7 +453,16 @@ def settle_ledger(
         pnl = outcome.net_return(rec.get("odds_taken")) if outcome else None
         if pnl is None:
             continue
+        evidence = {"ft90": list(res["ft90"]), "ht": list(res["ht"]) if res.get("ht") is not None else None}
+        prior = rec.get("settlement")
+        if prior == outcome.value and rec.get("result_score") == evidence:
+            continue
+        if prior is not None and (prior != outcome.value or rec.get("result_score") not in (None, evidence)):
+            rec.setdefault("settlement_revisions", []).append({
+                "settlement": prior, "flat_pnl": rec.get("flat_pnl"), "result_score": rec.get("result_score"),
+            })
         rec["settlement"] = outcome.value
+        rec["result_score"] = evidence
         rec["won"] = None if special else outcome.binary
         rec["flat_pnl"] = round(pnl, 4)
         settled += 1

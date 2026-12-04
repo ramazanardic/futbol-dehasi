@@ -115,7 +115,7 @@ def test_football_data_stats_unique_match(tmp_path):
         encoding="utf-8",
     )
     st = football_data_stats("Arsenal", "Coventry", "2026-08-21", data_dir=tmp_path)
-    assert st == {"corners": [8, 2], "yellows": [1, 1], "reds": [0, 0], "stats_source": "football-data"}
+    assert [st[k] for k in ("corners", "yellows", "reds", "stats_source", "ft90")] == [[8, 2], [1, 1], [0, 0], "football-data", (3, 0)]
     assert football_data_stats("Arsenal", "Nobody", "2026-08-21", data_dir=tmp_path) is None
     recs = {7: {"completed": True, "ht": [1, 0], "ft90": [3, 0]}}
     n = enrich_results_stats(

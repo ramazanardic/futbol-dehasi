@@ -385,7 +385,21 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
         now = dt.datetime.now(TSI)
     audit = audit_coupons(rows, analysis_by_code=analysis_by_code, live_legs=live_legs, live_odds=live_odds,
                           now=now, six_leg_stems=six_leg_stems, require_ref_age=live, metadata_by_stem=metadata)
-    if stage_token and audit["ok"]:
+    if stage_token and audit["ok"] and drafts:
+        from ai_cikti_dogrula import validate_dir
+        from kupon_dosyalari import latest_coupons
+
+        active = latest_coupons(day)
+        planned = {path: json.loads(path.read_text(encoding="utf-8")) for path in active.values()}
+        for key, path in latest_coupons(source).items():
+            previous = active.get(key)
+            if previous is not None:
+                planned.pop(previous, None)
+            planned[path] = drafts[path]
+        validated = validate_dir(day, prospective=planned)
+        if not validated["ok"]:
+            errors = validated["hatalar"] + [issue for c in validated["kuponlar"] for issue in c["ihlaller"]]
+            raise ValueError("Yayın öncesi son doğrulama geçmedi: " + "; ".join(errors))
         names = promote_coupons(day, stage_token, drafts, now or dt.datetime.now(TSI))
         refresh_coupon_csv(date, area)
         for row in audit["coupons"]:

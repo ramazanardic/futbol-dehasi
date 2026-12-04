@@ -623,8 +623,10 @@ def test_clv_ledger_record_close_settle_and_summarize(tmp_path: Path):
     stl = settle_ledger(
         lpath,
         {
-            1001: {"completed": True, "ht": (1, 0), "ft90": (2, 0)},
-            1002: {"completed": True, "ht": (0, 0), "ft90": (1, 0)},
+            1001: {"completed": True, "ht": (1, 0), "ft90": (2, 0), "home": "Arsenal", "away": "Chelsea",
+                   "kickoff_iso": f"{day}T20:00:00+03:00"},
+            1002: {"completed": True, "ht": (0, 0), "ft90": (1, 0), "home": "Liverpool", "away": "Spurs",
+                   "kickoff_iso": f"{day}T20:00:00+03:00"},
         },
     )
     assert stl["settled"] == 2

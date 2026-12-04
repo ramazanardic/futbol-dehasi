@@ -24,6 +24,7 @@ import requests
 
 from quantfoot.data.arsiv import espn_completed_phase, espn_score_status
 from quantfoot.data.espn_goal_timeline import check_half_score
+from quantfoot.data.fixture_time import fixture_time, result_matches_fixture
 from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution
 from quantfoot.markets.goal_markets import goal_probability
 
@@ -475,6 +476,16 @@ def parse_espn_score_evidence(data: dict, event_id: str | None = None) -> dict:
     if set(sides) != {"home", "away"}:
         return rec
     h, a = sides["home"], sides["away"]
+    if (kickoff := fixture_time(comp.get("date") or header.get("date"))) is not None:
+        rec["kickoff_iso"] = kickoff.isoformat()
+    for side, record in (("home", h), ("away", a)):
+        team = record.get("team")
+        if not isinstance(team, dict):
+            continue
+        names = list(dict.fromkeys(team[k].strip() for k in ("displayName", "name", "shortDisplayName")
+                                   if isinstance(team.get(k), str) and team[k].strip()))
+        if names:
+            rec[side], rec[side + "_aliases"] = names[0], names[1:]
     h1, h2 = _espn_regulation_periods(h, phase)
     a1, a2 = _espn_regulation_periods(a, phase)
     half = _pair((h1, a1))
@@ -575,7 +586,12 @@ def football_data_stats(
     for key, codes in {"corners": ("HC", "AC"), "yellows": ("HY", "AY"), "reds": ("HR", "AR")}.items():
         if (counts := _pair([row.get(k) for k in codes])) is not None:
             out[key] = list(counts)
-    return {**out, "stats_source": "football-data"} if out else None
+    if out:
+        ft = _pair([row.get("FTHG"), row.get("FTAG")])
+        ht = _pair([row.get("HTHG"), row.get("HTAG")])
+        return {**out, "stats_source": "football-data", "status": "FT", "completed": ft is not None,
+                "ft90": ft, "ht": ht, "home": home, "away": away, "fixture_dates": [day.isoformat()]}
+    return None
 
 
 def enrich_results_stats(
@@ -591,27 +607,44 @@ def enrich_results_stats(
     Fetchers are injectable so tests never hit the network.
     """
     filled = 0
-    by_code = {}
-    for item in matches:
-        code = item.get("code")
-        if code is None:
-            continue
-        by_code[code] = item
-        by_code[str(code)] = item
+    by_code = {str(item["code"]): item for item in matches if item.get("code") is not None}
+    stats_fields = ("corners", "yellows", "reds")
+
+    def compatible(info, rec, source):
+        if not isinstance(source, dict) or source.get("completed") is not True or source.get("result_conflict"):
+            return False
+        if not result_matches_fixture({**info, "tarih": info.get("date")}, source, require_evidence=True):
+            return False
+        phase = espn_score_status(source.get("status"))
+        status = rec.get("status")
+        prior_phase = "FT" if status in (None, "MS") else espn_score_status(status)
+        # Only 90-minute boxscores are supported here.
+        if phase != "FT" or prior_phase != "FT":
+            return False
+        ht, extra_ht = _pair(rec.get("ht")), _pair(source.get("ht"))
+        ft = _pair(rec.get("ft90"))
+        return bool(ft is not None and ft == _pair(source.get("ft90")) and (ht is None or extra_ht in (None, ht)))
+
     for code, rec in list(results.items()):
-        if not rec.get("completed") or rec.get("corners") is not None:
+        if not rec.get("completed") or rec.get("result_conflict"):
             continue
-        info = by_code.get(code) or by_code.get(str(code)) or {}
+        before = tuple(_pair(rec.get(k)) for k in stats_fields)
+        if all(pair is not None for pair in before):
+            continue
+        info = by_code.get(str(code), {})
         if info.get("espn_id") and fetch_espn is not None:
             try:
-                merge_stats(rec, fetch_espn(str(info["espn_id"])))
-            except Exception:
+                source = fetch_espn(str(info["espn_id"]))
+                if compatible(info, rec, source):
+                    merge_stats(rec, source)
+            except (OSError, ValueError, TypeError, RuntimeError, requests.RequestException):
                 pass
-        if rec.get("corners") is None and info.get("home") and info.get("away") and info.get("date"):
+        if any(_pair(rec.get(k)) is None for k in stats_fields) and all(info.get(k) for k in ("home", "away", "date")):
             try:
-                merge_stats(rec, fd_lookup(info["home"], info["away"], info["date"]))
-            except Exception:
+                source = fd_lookup(info["home"], info["away"], info["date"])
+                if compatible(info, rec, source):
+                    merge_stats(rec, source)
+            except (OSError, ValueError, TypeError, RuntimeError):
                 pass
-        if rec.get("corners") is not None or rec.get("yellows") is not None:
-            filled += 1
+        filled += tuple(_pair(rec.get(k)) for k in stats_fields) != before
     return filled

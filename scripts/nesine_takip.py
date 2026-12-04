@@ -24,15 +24,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI  # noqa: E402
 
-from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates, recorded_kickoff  # noqa: E402
+from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates, recorded_kickoff, result_matches_fixture  # noqa: E402
 from quantfoot.data.match_research import espn_events  # noqa: E402
-from quantfoot.data.nesine import betting_day, confirmed_result_scores, fetch_results as fetch_nesine_results  # noqa: E402
+from quantfoot.data.nesine import FINISHED, betting_day, fetch_results as fetch_nesine_results  # noqa: E402
 from quantfoot.evaluation.coupon_history import LEGACY_LAST_DAY, recorded_outcomes, settled_coupon_history, valid_number  # noqa: E402
 from quantfoot.evaluation.espn_score_cache import (  # noqa: E402
     espn_cache_needs_refresh, refresh_cached_espn_score, safe_cached_espn_score,
 )
 from quantfoot.evaluation.settlement import (  # noqa: E402
-    BetResult, accumulator_return, decimal_odds, enrich_results_stats, fetch_espn_result, merge_stats,
+    BetResult, _pair, accumulator_return, decimal_odds, enrich_results_stats, fetch_espn_result, merge_stats,
     money_amount, receipt_status, recorded_coupon_payout, settle_result, settle_selection, stake_sensitive_market)
 
 RESULTS_FILE = "takip_sonuc.json"
@@ -65,6 +65,9 @@ def _event_ids(day: str, store: dict) -> dict[str, str]:
 
 
 def settle_day(day: str) -> dict:
+    from quantfoot.data.arsiv import espn_score_status
+    from quantfoot.paths import atomic_write_json
+
     d = day_dir(day)
     path = d / PREDICTIONS_FILE
     if not path.exists():
@@ -72,74 +75,104 @@ def settle_day(day: str) -> dict:
     store = json.loads(path.read_text(encoding="utf-8"))
     res_path = d / RESULTS_FILE
     results = json.loads(res_path.read_text(encoding="utf-8")) if res_path.exists() else {}
-    # Nesine's own results first (keyed by the same event code: covers every Nesine match), ESPN for the rest.
     d0 = dt.date.fromisoformat(day)
-    nesine = fetch_nesine_results([d0.isoformat(), (d0 + dt.timedelta(days=1)).isoformat()])
-    official = {c: nesine[int(c)] for c in store if str(c).isdigit() and int(c) in nesine}
-    fetched = {c: r for c, r in official.items() if not (results.get(c) or {}).get("completed")
-               or r.get("result_conflict") or r.get("status") == "Ksl."}
-    left = {c: r for c, r in store.items() if c not in official and not (results.get(c) or {}).get("completed")
-            and not (results.get(c) or {}).get("result_conflict")}
-    if left:
-        for code, eid in _event_ids(day, left).items():
-            fetched[code] = fetch_espn_result(eid)
-    for code, r in fetched.items():
-        source_result = r if code in official else {**r, "status": None}
-        scores = confirmed_result_scores(source_result)
-        if scores is None:
-            conflict = bool(r.get("result_conflict") or (results.get(code) or {}).get("result_conflict"))
-            results[code] = {"completed": False, "status": "çelişkili" if conflict else r.get("status")}
-            if conflict:
-                results[code]["result_conflict"] = True
-            continue
-        ht, ft = scores
-        rec = {"completed": True, "ht": list(ht), "ft90": list(ft), "status": r.get("status")}
-        if r.get("stats_regulation") is True:
-            rec["stats_regulation"] = True
-        merge_stats(rec, r)
-        won = {}
-        for name in store[code]["s"]:
-            try:
-                v = settle_selection(name, ht, ft, stats=rec)
-            except (ValueError, KeyError):
-                v = None
-            if v is not None:
-                won[name] = v
-        rec["won"] = won
-        results[code] = rec
-    index = []
-    for code, rec in store.items():
-        ko = recorded_kickoff(rec)
-        item = {"code": code, "home": rec.get("home"), "away": rec.get("away"),
-                "date": ko.astimezone(ISTANBUL).date().isoformat() if ko else day}
-        index.append(item)
+    dates = set(provider_dates((recorded_kickoff(r) for r in store.values()), (ISTANBUL,)))
+    dates.update({d0, d0 + dt.timedelta(days=1)})
+    nesine = fetch_nesine_results([value.isoformat() for value in sorted(dates)])
     ids = _event_ids(day, store)
-    for item in index:
-        if item["code"] in ids:
-            item["espn_id"] = ids[item["code"]]
+    index = []
+    for code, forecast in store.items():
+        ko = recorded_kickoff(forecast)
+        item = {**forecast, "code": code, "date": ko.astimezone(ISTANBUL).date().isoformat() if ko else day}
+        if code in ids:
+            item["espn_id"] = ids[code]
+        index.append(item)
+        old = results.get(code) or {}
+        trusted_old = old.get("fixture_verified") is True and result_matches_fixture(forecast, old, require_evidence=True)
+        official = nesine.get(int(code)) if str(code).isdigit() else None
+        if official and official.get("result_conflict"):
+            results[code] = {"completed": False, "result_conflict": True, "status": official.get("status")}
+            continue
+        official = official if official and result_matches_fixture(forecast, official, require_evidence=True) else None
+        status = (official or {}).get("status")
+        if official and status in ("Ksl.", "ABD", "PST", "CANC", "SUSP", "AWD", "WO"):
+            results[code] = {"completed": False, "result_conflict": bool(official.get("result_conflict")),
+                             "status": status}
+            continue
+
+        def final_parts(record, provider):
+            phase = record.get("status")
+            final = record.get("completed") is True or (provider == "Nesine" and record.get("regulation_verified") is True)
+            if (not final or record.get("result_conflict") or not isinstance(phase, str)
+                    or (phase not in FINISHED if provider == "Nesine" else espn_score_status(phase) is None)):
+                return None
+            ft, ht = _pair(record.get("ft90")), _pair(record.get("ht"))
+            if ft is None or (ht is not None and any(h > f for h, f in zip(ht, ft, strict=True))):
+                return None
+            return ft, ht
+
+        result, source = official or {}, "Nesine"
+        parts = final_parts(result, source)
+        if parts is None or parts[1] is None:
+            old_good = trusted_old and old.get("completed") is True and _pair(old.get("ft90")) is not None
+            if parts is None and old_good and old.get("result_source") == "Nesine":
+                result, parts = old, final_parts(old, "Nesine")
+            if ((parts is None or parts[1] is None) and code in ids
+                    and (not old_good or _pair(old.get("ht")) is None)):
+                fresh = fetch_espn_result(ids[code])
+                if fresh and result_matches_fixture(forecast, fresh, require_evidence=True):
+                    espn_parts = final_parts(fresh, "ESPN")
+                    if parts is None and espn_parts is not None:
+                        result, source, parts = fresh, "ESPN", espn_parts
+                    elif (parts is not None and espn_parts is not None and parts[0] == espn_parts[0]
+                          and espn_parts[1] is not None and fresh.get("ht_evidence") == "timeline"
+                          and status == "MS" and fresh.get("status") == "FT"):
+                        parts = (parts[0], espn_parts[1])
+            if (parts is not None and parts[1] is None and old_good and parts[0] == _pair(old.get("ft90"))
+                    and source == old.get("result_source") and result.get("status") == old.get("status")):
+                parts = (parts[0], _pair(old.get("ht")))
+            if parts is None and old_good:
+                result, source = old, old.get("result_source")
+                parts = final_parts(old, source)
+        if parts is None:
+            results[code] = {"completed": False, "status": status or "maç kimliği/sonuç bekleniyor"}
+            continue
+        ft, ht = parts
+        result = {**result, "completed": True, "ht": list(ht) if ht is not None else None, "ft90": list(ft),
+                  "fixture_verified": True, "result_source": source}
+        history = list(old.get("score_revisions") or [])
+        prior_scores = _pair(old.get("ft90")), _pair(old.get("ht"))
+        if (trusted_old and old.get("status") == result["status"] and old.get("result_source") == source
+                and prior_scores == (ft, ht)):
+            merge_stats(result, old)
+        if old.get("completed") and prior_scores != (ft, ht):
+            history.append({"ft90": old.get("ft90"), "ht": old.get("ht"), "source": old.get("result_source")})
+        if history:
+            result["score_revisions"] = history
+        results[code] = result
+
     enrich_results_stats(results, index, fetch_espn=fetch_espn_result)
-    # Re-settle after stats enrichment; financial grades have a separate field, never a boolean surrogate.
     for code, rec in results.items():
         if not rec.get("completed") or code not in store:
             continue
-        won = dict(rec.get("won") or {})
-        special = {}
+        won, special = {}, {}
         for name in store[code]["s"]:
+            try:
+                outcome = settle_result(name, rec)
+            except (ValueError, KeyError, TypeError):
+                continue
+            if outcome is None:
+                continue
             if stake_sensitive_market(name):
-                won.pop(name, None)
-                outcome = settle_result(name, rec)
-                if outcome:
-                    special[name] = outcome.value
-            elif name not in won:
-                outcome = settle_result(name, rec)
-                if outcome is not None and outcome.binary is not None:
-                    won[name] = outcome.binary
+                special[name] = outcome.value
+            elif outcome.binary is not None:
+                won[name] = outcome.binary
         rec["won"] = won
         if special:
             rec["stake_settlements"] = special
         else:
             rec.pop("stake_settlements", None)
-    res_path.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_write_json(res_path, results)
     done = sum(1 for v in results.values() if v.get("completed"))
     print(f"{day}: {len(store)} maç kayıtlı, {done} sonuçlandı")
     return results
@@ -233,7 +266,8 @@ def played_coupons() -> list[dict]:
         rows = list(csv.DictReader(f.open(encoding="utf-8")))
         codes = {r.get("nesine_code") for r in rows if r.get("nesine_code")}
         need = sorted({ko.astimezone(ISTANBUL).date().isoformat() for r in rows if r.get("nesine_code")
-                       and not (cache.get(r["nesine_code"]) or {}).get("completed")
+                       and (not (cache.get(r["nesine_code"]) or {}).get("completed")
+                            or not result_matches_fixture(r, cache.get(r["nesine_code"]) or {}, require_evidence=True))
                        and (ko := recorded_kickoff(r)) is not None})
         if need:
             cache.update({str(k): v for k, v in fetch_nesine_results(need).items() if str(k) in codes})
@@ -244,15 +278,22 @@ def played_coupons() -> list[dict]:
                 res = cache.get(r["nesine_code"])
             elif eid := r.get("event_id"):
                 previous = espn_cache.get(eid)
-                if eid not in checked_espn and espn_cache_needs_refresh(previous):
+                binding = result_matches_fixture(r, previous or {}, require_evidence=True)
+                if eid not in checked_espn and (not binding or espn_cache_needs_refresh(previous)):
                     checked_espn.add(eid)
-                    espn_cache[eid] = refresh_cached_espn_score(previous, fetch_espn_result(eid))
+                    fresh = fetch_espn_result(eid)
+                    if result_matches_fixture(r, fresh or {}, require_evidence=True):
+                        espn_cache[eid] = refresh_cached_espn_score(previous if binding else None, fresh)
                 res = safe_cached_espn_score(espn_cache.get(eid))
             selection = r.get("selection", "")
-            outcome = settle_result(ALIASES.get(selection, selection), res)
+            bound = result_matches_fixture(r, res or {}, require_evidence=True)
+            outcome = settle_result(ALIASES.get(selection, selection), res) if bound else None
             special = stake_sensitive_market(selection)
-            if outcome is None and not special and r.get("leg_screen") in ("✓", "✗"):
-                outcome = BetResult.WIN if r["leg_screen"] == "✓" else BetResult.LOSS
+            receipt_leg = {"✓": BetResult.WIN, "✗": BetResult.LOSS}.get(r.get("leg_screen")) if not special else None
+            conflict = bool(res and res.get("completed") and not bound) or (
+                receipt_leg is not None and outcome is not None and outcome is not receipt_leg)
+            if receipt_leg is not None:
+                outcome = receipt_leg
             c = by.setdefault((f.stem, r["coupon_id"]), {
                 "day": f.stem.replace("placed_bets_", "").replace("_", "-"), "id": r["coupon_id"], "placed": r["placed_at"],
                 "stake": money_amount(r.get("stake_tl")), "odds": decimal_odds(r.get("total_odds")),
@@ -261,7 +302,7 @@ def played_coupons() -> list[dict]:
             if r.get("match"):
                 c["legs"].append({"match": r["match"], "sel": selection,
                                   "won": outcome.binary if outcome and not special else None,
-                                  "settlement": outcome.value if outcome else None,
+                                  "settlement": outcome.value if outcome else None, "result_conflict": conflict,
                                   "odds": decimal_odds(r.get("odds")), "stake_sensitive": special,
                                   "p": _system_prob(r.get("nesine_code") or "", selection, r.get("kickoff") or "")})
         if espn_cache:
@@ -271,7 +312,8 @@ def played_coupons() -> list[dict]:
     out = []
     for c in by.values():
         grades = [(BetResult(leg["settlement"]) if leg["settlement"] else None, leg["odds"]) for leg in c["legs"]]
-        factor = accumulator_return(grades, c["n"], quoted_total=c["odds"])
+        factor = (None if any(leg["result_conflict"] for leg in c["legs"])
+                  else accumulator_return(grades, c["n"], quoted_total=c["odds"]))
         verified = recorded_coupon_payout(c.pop("receipt_rows"))
         official = receipt_status(c["screen"])
         labels = {"win": "TUTTU", "loss": "yattı", "refund": "iade", "partial": "kısmi sonuç"}

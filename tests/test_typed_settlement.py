@@ -59,11 +59,12 @@ def test_verified_clv_ledger_counts_economic_results_but_not_as_binary_hits(tmp_
         key = str(code)
         rec = {"id": key, "code": code, "selection": name, "market_key": name, "date": "2026-12-01",
                "kickoff_utc": "2026-12-01T20:00:00+00:00", "recorded_at": "2026-12-01T10:00:00+00:00",
-               "p_model": .55, "odds_taken": 2.2, "evidence_v": 1}
+               "p_model": .55, "odds_taken": 2.2, "evidence_v": 1, "match": "A - B"}
         rec["forecast_sha256"] = clv_ledger._evidence_hash(rec)
         records[key] = rec
     clv_ledger.save_ledger(path, records)
-    result = {code: {"completed": True, "status": "MS", "ft90": [1, 1]} for code in range(1, 5)}
+    result = {code: {"completed": True, "status": "MS", "ft90": [1, 1], "home": "A", "away": "B",
+                     "kickoff_iso": "2026-12-01T20:00:00Z"} for code in range(1, 5)}
     assert clv_ledger.settle_ledger(path, result)["settled"] == 4
     assert clv_ledger.settle_ledger(path, result)["settled"] == 0
     settled = clv_ledger.load_ledger(path)
