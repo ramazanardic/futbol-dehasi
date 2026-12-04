@@ -54,20 +54,20 @@ def test_family_report_never_reuses_wrong_fixture_or_overwrites_concurrent_notes
     out.mkdir()
     m = _match()
     old = dict(code=19, match="North - Other", analiz_parmak_izi="other", games={"home": ["old"]})
-    (out / "nesine_global.json").write_text(json.dumps({"matches": [m]}))
+    (out / "nesine_global.json").write_text(json.dumps({"matches": [m]}), encoding="utf-8")
     deep = out / "derin_tahminler.json"
-    deep.write_text(json.dumps([old]))
+    deep.write_text(json.dumps([old]), encoding="utf-8")
     monkeypatch.setattr(ba.dr, "AREA", tmp_path)
     new = dict(code=19, match="North - South", analiz_parmak_izi=match_basis(m), note="keep")
     def games(checked, row):
         assert row["match"] == new["match"] and "games" not in row
-        deep.write_text(json.dumps([new]))  # concurrent research publishes this match
+        deep.write_text(json.dumps([new]), encoding="utf-8")  # concurrent research publishes this match
         return None, False
     monkeypatch.setattr(ba, "games_for", games)
-    result = ba.build_day(date).read_text()
+    result = ba.build_day(date).read_text(encoding="utf-8")
     assert "North - South" in result and "North - Other" not in result
     assert "Eşlenmiş açık teklifi olmayan aileler" in result
-    records = json.loads(deep.read_text())
+    records = json.loads(deep.read_text(encoding="utf-8"))
     assert records[0]["note"] == "keep" and records[0]["families"]
 
 
@@ -77,13 +77,13 @@ def test_daily_scores_come_from_current_bulletin_not_code_only_archive(tmp_path,
     out.mkdir()
     m = dict(_match(), reference="Pinnacle", ref_fetched_utc=dt.datetime.now(ng.TSI).isoformat(), score_dist={"ft": {"1-1": .18}, "htft": {"0/0": .23}},
              price_tier="keskin", fair_1x2=[.35,.40,.25], mu_home=1.0, mu_away=1.0)
-    (out / "nesine_global.json").write_text(json.dumps({"generated_at": "2026-12-04T10:00:00+03:00","matches": [m]}))
-    (out / ng.PREDICTIONS_FILE).write_text(json.dumps({"19":{"dist": {"ft":{"9-9":.33}}}}))
+    (out / "nesine_global.json").write_text(json.dumps({"generated_at": "2026-12-04T10:00:00+03:00","matches": [m]}), encoding="utf-8")
+    (out / ng.PREDICTIONS_FILE).write_text(json.dumps({"19":{"dist": {"ft":{"9-9":.33}}}}), encoding="utf-8")
     (tmp_path / "work").mkdir()
     monkeypatch.setattr(ga, "DAILY", tmp_path)
     monkeypatch.setattr(sys, "argv", ["gunluk_analiz.py", "--tarih", date])
     ga.main()
-    text = (out / "gunluk_analiz.md").read_text()
+    text = (out / "gunluk_analiz.md").read_text(encoding="utf-8")
     assert "1-1 %18" in text and "9-9" not in text
 
 

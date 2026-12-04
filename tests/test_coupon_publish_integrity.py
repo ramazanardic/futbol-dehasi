@@ -68,7 +68,7 @@ def test_kasa_fails_closed_without_prices(source, monkeypatch):
     monkeypatch.setattr(nk, "read_bulletin_odds", lambda: ({}, {}))
     day = area / dt.datetime.now(nk.TSI).date().isoformat()
     day.mkdir(parents=True)
-    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}), encoding="utf-8")
     plan, _, _ = kk.run(day.name)
     assert not plan.tickets
 
@@ -95,7 +95,7 @@ def test_kasa_abstains_if_second_live_check_changes_selection(source, monkeypatc
     monkeypatch.setattr(nk, "read_bulletin_odds", lambda: next(reads))
     day = area / dt.datetime.now(nk.TSI).date().isoformat()
     day.mkdir(parents=True)
-    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}), encoding="utf-8")
     plan, _, _ = kk.run(day.name)
     assert not plan.tickets
     assert plan.total_staked_tl == 0
@@ -140,8 +140,8 @@ def test_kasa_respects_active_ai_research_veto(source, monkeypatch):
     notes.mkdir(parents=True)
     for i in range(1, 4):
         (notes / f"{i}.json").write_text(json.dumps({"mac": {"kod": i, "ev": rows[i-1]["home"], "dep": rows[i-1]["away"], "saat": rows[i-1]["kickoff_iso"]},
-            "bacak_kararlari": [{"secim": "*", "karar": "veto", "gerekce": "Doğrulanamadı"}]}))
-    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+            "bacak_kararlari": [{"secim": "*", "karar": "veto", "gerekce": "Doğrulanamadı"}]}), encoding="utf-8")
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}), encoding="utf-8")
     plan, _, _ = kk.run(day.name)
     assert not plan.tickets
     assert plan.total_staked_tl == 0
@@ -260,7 +260,7 @@ def test_other_live_outputs_require_correct_fixture_quote(source, monkeypatch, p
     start = dt.datetime.now(nk.TSI)
     day = area / start.date().isoformat()
     day.mkdir(parents=True)
-    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}), encoding="utf-8")
     monkeypatch.setattr(kk, "ai_area", lambda _: area)
     monkeypatch.setattr(ng, "analyze_day", lambda *a, **kw: (copy.deepcopy(rows), {}, []))
 
@@ -269,13 +269,13 @@ def test_other_live_outputs_require_correct_fixture_quote(source, monkeypatch, p
     monkeypatch.setattr(nk, "read_bulletin_odds", lambda: next(reads))
     if path_kind == "tekli":
         result = tl.run(day.name, 1.20, 3)
-        assert bool("Ev1 - Dep1" in result.read_text()) is not shift_final
-        payload = json.loads(result.with_suffix(".json").read_text())
+        assert bool("Ev1 - Dep1" in result.read_text(encoding="utf-8")) is not shift_final
+        payload = json.loads(result.with_suffix(".json").read_text(encoding="utf-8"))
         legs = payload["rows"]
     else:
         plan, _, path = kk.run(day.name)
         assert bool(plan.tickets) is not shift_final
-        payload = json.loads(path.read_text())
+        payload = json.loads(path.read_text(encoding="utf-8"))
         legs = [leg for ticket in payload["tickets"] for leg in ticket["legs"]]
         if shift_final:
             assert plan.total_staked_tl == 0
@@ -304,11 +304,11 @@ def test_kasa_uses_verified_selection_source_not_match_headline(source, monkeypa
     monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (book, {}))
     day = area / dt.datetime.now(nk.TSI).date().isoformat()
     day.mkdir(parents=True)
-    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}), encoding="utf-8")
     plan, _, path = kk.run(day.name)
     assert bool(plan.tickets) is expected
     if expected:
-        for ticket in json.loads(path.read_text())["tickets"]:
+        for ticket in json.loads(path.read_text(encoding="utf-8"))["tickets"]:
             for leg in ticket["legs"]:
                 assert leg["reference_sources"] == [source_name]
 
@@ -323,7 +323,7 @@ def test_kasa_bad_context_does_not_abort_remaining_fixtures(source, monkeypatch)
     monkeypatch.setattr(nk, "read_bulletin_odds", lambda: (book, {}))
     day = area / dt.datetime.now(nk.TSI).date().isoformat()
     day.mkdir(parents=True)
-    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}))
+    (day / "nesine_global.json").write_text(json.dumps({"matches": rows}), encoding="utf-8")
     plan, _, _ = kk.run(day.name, legs_per_ticket=2)
     assert plan.tickets
     assert {leg.match_id for t in plan.tickets for leg in t.legs} == {"2", "3"}
@@ -343,7 +343,7 @@ def test_explicit_probability_floor_is_hard_through_publication(source, monkeypa
     if not should_publish:
         assert not list(area.rglob("kupon_*.json"))
         return
-    metadata = json.loads(path.read_text())
+    metadata = json.loads(path.read_text(encoding="utf-8"))
     assert metadata["hard_min_probability"] == threshold
     exported = ai_tahmin.coupon_rows(date, area)
     assert all(float(row["olasilik"]) >= threshold for row in exported)
@@ -365,7 +365,7 @@ def test_search_uses_fallback_when_prior_coupons_consume_first_tier(source, monk
     date = dt.datetime.now(nk.TSI).date().isoformat()
     path = nk.main(["--tarih", date, "--hedef", "1.50", "--adet", "1"], review=lambda *_: True)
     assert path is not None
-    coupon, = json.loads(path.read_text())["coupons"]
+    coupon, = json.loads(path.read_text(encoding="utf-8"))["coupons"]
     assert coupon["nesine_odds"] == 1.51 and coupon["guard"]["ok"]
     assert all(leg["code"] in (6, 7, 8) and leg["odds"] == 1.23 for leg in coupon["legs"])
     assert nk.main(["--tarih", date, "--hedef", "1.50", "--adet", "1", "--min-oran", "1.25"],
@@ -402,7 +402,7 @@ def test_registry_exposure_is_applied_before_optimization(source, monkeypatch):
     date = dt.datetime.now(nk.TSI).date().isoformat()
     path = nk.main(["--tarih", date, "--hedef", "1.60", "--adet", "1"])
     assert path is not None
-    assert {leg["code"] for leg in json.loads(path.read_text())["coupons"][0]["legs"]} == {2, 3}
+    assert {leg["code"] for leg in json.loads(path.read_text(encoding="utf-8"))["coupons"][0]["legs"]} == {2, 3}
 
 
 @pytest.mark.parametrize("source", [True], indirect=True)

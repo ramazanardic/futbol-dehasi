@@ -6,10 +6,10 @@ import getiri_raporu as report
 def _write(root, date, row, *, won=True):
     day = root / date
     day.mkdir()
-    (day / "takip_kayit.json").write_text(json.dumps({"1": row}))
+    (day / "takip_kayit.json").write_text(json.dumps({"1": row}), encoding="utf-8")
     (day / "takip_sonuc.json").write_text(json.dumps({"1": {
         "completed": True, "won": {"MS 1": won}, "stake_settlements": {"AH Ev +0.25": "half_win"},
-    }}))
+    }}), encoding="utf-8")
     return day
 
 
@@ -50,11 +50,11 @@ def test_same_filename_merges_distinct_receipts_and_counts_same_id_once(tmp_path
     own = tmp_path / "defter"
     own.mkdir()
     header = "coupon_id,stake_tl,coupon_screen,payout_tl\n"
-    (shared / "placed_bets_day.csv").write_text(header + "A,100,Kazandı,200\n")
+    (shared / "placed_bets_day.csv").write_text(header + "A,100,Kazandı,200\n", encoding="utf-8")
     local = own / "placed_bets_day.csv"
-    local.write_text(header + "A,100,Kazandı,200\nB,150,Kaybetti,0\n")
+    local.write_text(header + "A,100,Kazandı,200\nB,150,Kaybetti,0\n", encoding="utf-8")
     led = report.ledger(tmp_path, shared)
     assert (led.n, led.stake, led.payout, led.unknown_n) == (2, 250, 200, 0)
-    local.write_text(header + "A,100,Kazandı,160\nB,150,Kaybetti,0\n")
+    local.write_text(header + "A,100,Kazandı,160\nB,150,Kaybetti,0\n", encoding="utf-8")
     led = report.ledger(tmp_path, shared)
     assert (led.n, led.stake, led.payout, led.unknown_n) == (2, 150, 0, 1)

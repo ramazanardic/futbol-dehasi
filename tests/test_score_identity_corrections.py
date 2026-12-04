@@ -31,7 +31,7 @@ def test_recent_official_correction_replaces_current_grade_and_preserves_history
     assert coupons[0]["status"] == "kaybetti" and ledger.append_ledger(tmp_path, corrected) == 1
     assert ledger.append_ledger(tmp_path, corrected) == 0
     assert len(ledger.read_ledger(tmp_path)) == 1 and ledger.read_ledger(tmp_path)[0]["won"] == "0"
-    history = json.loads(ledger.ledger_path(tmp_path).with_name("bacak_duzeltmeleri.jsonl").read_text())
+    history = json.loads(ledger.ledger_path(tmp_path).with_name("bacak_duzeltmeleri.jsonl").read_text(encoding="utf-8"))
     assert history["previous"]["won"] == "1" and history["replacement"]["won"] == 0
 
 
@@ -65,19 +65,19 @@ def test_roi_counts_duplicate_receipt_once_and_isolates_conflicting_amounts(tmp_
     area = tmp_path / "defter"; area.mkdir()
     receipt = "coupon_id,stake_tl,coupon_screen,payout_tl\nR1,100,kazandı,160\n"
     for name in ("placed_bets_one.csv", "placed_bets_two.csv"):
-        (area / name).write_text(receipt)
+        (area / name).write_text(receipt, encoding="utf-8")
     report = returns.ledger(tmp_path)
     assert (report.n, report.stake, report.payout) == (1, 100, 160)
-    (area / "placed_bets_two.csv").write_text(receipt.replace("160", "155"))
+    (area / "placed_bets_two.csv").write_text(receipt.replace("160", "155"), encoding="utf-8")
     report = returns.ledger(tmp_path)
     assert report.n == report.unknown_n == 1 and report.settled_n == 0
 
 
 def test_roi_ignores_result_conflicts_on_normal_picks(tmp_path):
-    (tmp_path / "takip_kayit.json").write_text(json.dumps({"1": {"s": {"MS 1": [.8, 1.40, True]}}}))
+    (tmp_path / "takip_kayit.json").write_text(json.dumps({"1": {"s": {"MS 1": [.8, 1.40, True]}}}), encoding="utf-8")
     target = tmp_path / "takip_sonuc.json"
     for flags in ({"completed": True, "result_conflict": True}, {"completed": "true"}, {"completed": True}):
-        target.write_text(json.dumps({"1": {**flags, "won": {"MS 1": True}}}))
+        target.write_text(json.dumps({"1": {**flags, "won": {"MS 1": True}}}), encoding="utf-8")
         stats = returns.selection_returns([tmp_path])
         assert bool(stats["fiyat"]) == (flags == {"completed": True})
 

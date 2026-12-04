@@ -70,7 +70,7 @@ def test_failed_final_audit_keeps_previous_active_and_draft_cannot_enter_csv(tmp
         rejected = daily.run_audit(date, AI, live=True, stage_token=TOKEN)
     assert not rejected["ok"]
     assert any("canlı Nesine oranı" in issue for c in rejected["coupons"] for issue in c["ihlaller"])
-    assert draft.read_bytes() == original_bytes and old.with_suffix(".md").read_text() == md
+    assert draft.read_bytes() == original_bytes and old.with_suffix(".md").read_text(encoding="utf-8") == md
     assert watcher.active_coupons(date) == {old.stem}
     assert pred._read(day / "kuponlar.csv") == []
     approved = daily.run_audit(date, AI, live=True, stage_token=TOKEN)
@@ -79,7 +79,7 @@ def test_failed_final_audit_keeps_previous_active_and_draft_cannot_enter_csv(tmp
     assert active != old and draft.is_file()
     assert watcher.active_coupons(date) == {active.stem}
     assert {r["kupon"] for r in pred._read(day / "kuponlar.csv")} == {active.stem}
-    assert "Son canlı denetim geçti" in active.with_suffix(".md").read_text()
+    assert "Son canlı denetim geçti" in active.with_suffix(".md").read_text(encoding="utf-8")
 
 
 def test_daily_only_passes_draft_token_to_build_and_matching_live_audit(tmp_path, monkeypatch):
@@ -130,7 +130,7 @@ def test_inactive_pre_match_row_is_archived_without_stale_suggestion(tmp_path, m
         bulletin = [replacement]
     pred.export(date, bulletin, area=tmp_path, now=next_time)
     assert pred._read(active_path) == []
-    assert json.loads((day / "mac_tahminleri_arsiv.json").read_text()) == [old]
+    assert json.loads((day / "mac_tahminleri_arsiv.json").read_text(encoding="utf-8")) == [old]
 
 
 def test_legitimately_started_missing_match_preserves_its_verified_history():
