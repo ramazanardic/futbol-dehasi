@@ -17,6 +17,8 @@ Saf fonksiyonlar; ağ erişimi yok. Olasılıkları değiştirmez, yalnız kupon
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from decimal import Decimal
+from fractions import Fraction
 import itertools
 import math
 from typing import Callable, Iterable, Sequence
@@ -24,6 +26,7 @@ from typing import Callable, Iterable, Sequence
 import numpy as np
 
 from quantfoot import settings as S
+from quantfoot.strategy.kelly import baker_mchale_kelly_fraction
 
 
 @dataclass(frozen=True)
@@ -253,8 +256,15 @@ def _eligible(ev_: CouponEvaluation, cfg: PolicyConfig) -> bool:
 
 
 def round_stake(amount: float, step: float, min_stake: float) -> float:
-    amt = math.floor(amount / step + 1e-9) * step
-    return float(amt) if amt >= min_stake else 0.0
+    if not all(math.isfinite(x) for x in (amount, step, min_stake)) or amount <= 0 or step <= 0 or min_stake < 0:
+        return 0.0
+    amount_d, step_d = Decimal(str(amount)), Decimal(str(step))
+    # A decimal step can divide exactly (e.g. 0.3 / 0.1) without granting a tolerance above the cap.
+    a_num, a_den = amount_d.as_integer_ratio()
+    s_num, s_den = step_d.as_integer_ratio()
+    steps = a_num * s_den // (a_den * s_num)
+    amt = float(Fraction(steps * s_num, s_den))
+    return amt if min_stake <= amt <= amount else 0.0
 
 
 def allocate_budget(coupons: Sequence[CouponEvaluation], bankroll: float, cfg: PolicyConfig = PolicyConfig(),
@@ -268,17 +278,21 @@ def allocate_budget(coupons: Sequence[CouponEvaluation], bankroll: float, cfg: P
     +EV kupon yoksa hepsi 0.
     """
     n = len(coupons)
+    limits = (cfg.max_stake_frac, cfg.max_daily_frac, cfg.kelly_multiplier)
+    if (not math.isfinite(bankroll) or bankroll <= 0
+            or not all(math.isfinite(x) and 0 <= x <= 1 for x in limits)
+            or not math.isfinite(cfg.stake_step) or cfg.stake_step <= 0
+            or not math.isfinite(cfg.min_stake) or cfg.min_stake < 0
+            or not math.isfinite(cfg.min_coupon_ev)):
+        return [0.0] * n
     weights = []
     for c in coupons:
         if not _eligible(c, cfg) or c.odds <= 1:
             weights.append(0.0)
             continue
-        full = (c.prob * c.odds - 1.0) / (c.odds - 1.0)
-        p_sd = c.prob * c.log_prob_sd
-        se = c.odds * p_sd
-        edge = c.prob * c.odds - 1.0
-        shrink = edge * edge / (edge * edge + se * se) if se > 0 else 1.0
-        weights.append(max(0.0, cfg.kelly_multiplier * full * shrink))
+        weights.append(baker_mchale_kelly_fraction(
+            c.prob, c.odds, prob_std=c.prob * c.log_prob_sd, multiplier=cfg.kelly_multiplier, max_stake=1.0
+        ))
     if sum(weights) <= 0:
         return [0.0] * n
     cap = cfg.max_stake_frac * bankroll
@@ -307,20 +321,28 @@ def allocate_budget(coupons: Sequence[CouponEvaluation], bankroll: float, cfg: P
             active = nxt
     stakes = [round_stake(r, cfg.stake_step, cfg.min_stake) for r in raw]
     if fill_budget:  # yuvarlamadan kalan 5 TL'leri en yüksek Kelly ağırlıklı, tavanı dolmamış kuponlara ver
-        left = cfg.max_daily_frac * bankroll - sum(stakes)
         order = sorted((i for i in range(n) if weights[i] > 0), key=lambda i: -weights[i])
-        while left >= cfg.stake_step - 1e-9:
-            j = next((i for i in order if stakes[i] + cfg.stake_step <= cap + 1e-9
-                      and stakes[i] + cfg.stake_step >= cfg.min_stake), None)
+        step = Decimal(str(cfg.stake_step))
+        hard_cap = Decimal(str(cap))
+        daily_cap = Decimal(str(cfg.max_daily_frac * bankroll))
+        left = daily_cap - sum(Decimal(str(x)) for x in stakes)
+        while left >= step:
+            j = next((i for i in order if Decimal(str(stakes[i])) + step <= hard_cap
+                      and Decimal(str(stakes[i])) + step >= Decimal(str(cfg.min_stake))), None)
             if j is None:
                 break
-            stakes[j] += cfg.stake_step
-            left -= cfg.stake_step
+            increased = float(Decimal(str(stakes[j])) + step)
+            if increased <= stakes[j] or Decimal(str(increased)) > hard_cap:
+                break
+            left -= Decimal(str(increased)) - Decimal(str(stakes[j]))
+            stakes[j] = increased
             order = order[order.index(j) + 1:] + order[:order.index(j) + 1]  # sırayla dağıt
-    total_cap = cfg.max_daily_frac * bankroll + 1e-9
-    while sum(stakes) > total_cap:  # yuvarlama sonrası güvenlik
+    total_cap = Decimal(str(cfg.max_daily_frac * bankroll))
+    while (excess := sum(Decimal(str(x)) for x in stakes) - total_cap) > 0:
         j = max(range(n), key=lambda i: stakes[i])
-        stakes[j] = round_stake(stakes[j] - cfg.stake_step, cfg.stake_step, cfg.min_stake)
+        # Reduce at least the full excess; never spin if a tiny step cannot change a float.
+        limit = min(float(Decimal(str(stakes[j])) - excess), math.nextafter(stakes[j], 0.0))
+        stakes[j] = round_stake(limit, cfg.stake_step, cfg.min_stake)
     return stakes
 
 
