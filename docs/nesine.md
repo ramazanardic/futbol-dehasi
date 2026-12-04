@@ -197,7 +197,7 @@ oranlarla bir kez yeniden kurulur.
 
 **Maç öncesi kontrol ve CLV (20 Kasım, istek üzerine):** ilk 11'ler açıklandıktan sonra yeni bir analizin
 ardından `scripts/kupon_kontrol.py kontrol` günün bütün kupon bacaklarını yeni analizle ve canlı oranlarla karşılaştırır:
-olasılık %55 altı ya da 5+ puan düşüş, askıya alınan seçim, 1,20 altı oran, sonradan açıklanan önemli eksik ve
+aynı doğrulanmış kaynağın ham olasılığında 5+ puan düşüş, askıya alınan seçim, 1,20 altı oran, sonradan açıklanan önemli eksik ve
 risk/steam uyarısı → `tahminler/<yapay zekâ>/<tarih>/kupon_kontrol.md` (+ isteğe bağlı Windows/Telegram uyarısı).
 Kapanış raporu ortak `clv_defteri.jsonl` dosyasını kullanır. Yalnız aynı maç, pazar ve doğrudan referans kaynağıyla
 kanıtlanan maç önü gözlemleri kullanılır: CLV = kupondaki Nesine oranı × marjsız kapanış olasılığı − 1.

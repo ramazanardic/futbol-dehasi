@@ -5,7 +5,7 @@
 
 `kontrol` compares each not-started leg of the day's coupons (tahminler/<QUANTFOOT_AI>/<date>/kupon_*x_*.json) with the
 newest analysis (nesine_global.json, re-run with line-ups ~1 h before kick-off) and warns when a leg should be
-replaced: global probability under the 55 % leg floor or down >= 5 points, Nesine selection suspended, Nesine
+reviewed: verified same-source raw market probability down >= 5 points, Nesine selection suspended, Nesine
 odds under 1.20, an important absence announced after the price (research_block) or a new risk/steam flag.
 Output: tahminler/<QUANTFOOT_AI>/<date>/kupon_kontrol.md (+ optional Telegram; Windows pop-up only on Windows).
 
@@ -39,11 +39,12 @@ from kupon_dosyalari import latest_coupons
 from quantfoot.data.nesine import TSI, betting_day
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.evaluation import clv_ledger
+from quantfoot.settings import MAX_PRICE_AGE_H
+from quantfoot.strategy.kupon_modu import is_known_sharp_ref
 from quantfoot.paths import LazyAiArea  # noqa: E402
 
 AREA = LazyAiArea()  # the asking AI's own folder
 DAILY = AREA  # analysis, coupons, checks and CLV all live there
-MIN_PROB = 0.55     # coupon leg floor (user rule)
 MIN_ODDS = 1.20
 DROP_ALERT = 0.05   # global probability fell this much since the coupon was built
 LINEUP_WINDOW_MIN = 75
@@ -196,6 +197,25 @@ def _save_alert_state(path: Path, state: dict) -> None:
             temp.unlink(missing_ok=True)
 
 
+def watch_probability(leg, match, selection, snapshot_at, now):
+    """Return same-layer probabilities only when the selected quote is independently fresh."""
+    source, stamp = clv_ledger.direct_quote_identity(match, selection)
+    current = _number(selection.get("fair_prob"))
+    if (not source or not is_known_sharp_ref(source) or not stamp or not snapshot_at or stamp > snapshot_at
+            or not dt.timedelta() <= now - stamp <= dt.timedelta(hours=MAX_PRICE_AGE_H)
+            or current is None or not 0 < current < 1):
+        return None, None
+    opening = leg.get("opening_reference")
+    old = _number(leg.get("p_raw"))
+    if not isinstance(opening, dict) or opening.get("source") != source or old is None or not 0 < old < 1:
+        return None, current
+    original_at, original = aware_timestamp(opening.get("at")), _number(opening.get("fair_prob"))
+    if (original_at is None or original is None or not original_at <= stamp or abs(original - old) > 1e-6
+            or (original_at == stamp and abs(current - old) > 1e-6)):
+        return None, current
+    return old, current
+
+
 def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
           lineups=None, active: set[str] | None = None) -> tuple[list[dict], dict]:
     """Show fixture-verified watcher observations; never write standalone CLV estimates."""
@@ -224,7 +244,7 @@ def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
                                 and m.get("home") and m.get("away")
                                 and f"{m['home']} - {m['away']}" == leg["match"])
             started = kick is not None and kick <= now
-            row = {"lid": lid, "leg": leg, "started": started, "p_now": None, "odds_now": None, "warn": []}
+            row = {"lid": lid, "leg": leg, "started": started, "p_now": None, "p_then_raw": None, "odds_now": None, "odds_source": None, "warn": []}
             rec = state.get(lid)
             if not isinstance(rec, dict):
                 rec = state[lid] = {}
@@ -242,15 +262,14 @@ def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
                     if s is None:
                         warn.append("pazar anahtarı doğrulanamadı")
                     else:
-                        p = _number(s.get("fair_prob"))
-                        if p is not None and 0 < p < 1:
-                            row["p_now"] = p
-                            if p < MIN_PROB:
-                                warn.append(f"olasılık %{100 * p:.0f}: %55 altına düştü")
-                            elif leg["p"] is not None and leg["p"] - p >= DROP_ALERT - 1e-12:
-                                warn.append(f"olasılık {100 * (leg['p'] - p):.0f} puan düştü")
-                        else:
-                            warn.append("olasılık doğrulanamadı")
+                        old, current = watch_probability(leg, m, s, snap, now)
+                        row["p_then_raw"], row["p_now"] = old, current
+                        if current is None:
+                            warn.append("seçimin güncel referans fiyatı doğrulanamadı")
+                        elif old is None:
+                            warn.append("ham olasılık değişimi aynı kaynakla doğrulanamadı")
+                        elif old - current >= DROP_ALERT - 1e-12:
+                            warn.append(f"ham piyasa olasılığı {100 * (old - current):.0f} puan düştü")
                         if live is not None:
                             quotes = getattr(live, "quotes", {})
                             quote = quotes.get((code, key))
@@ -266,6 +285,7 @@ def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
                             o = _number(s.get("odds")) if observed and dt.timedelta() <= now - observed <= clv_ledger.MAX_NESINE_AGE else None
                         if o is not None and o > 1:
                             row["odds_now"] = o
+                            row["odds_source"] = "live" if live is not None else "analysis"
                             if o < MIN_ODDS:
                                 warn.append(f"Nesine oranı {o:.2f}: 1,20 altında")
                         else:
@@ -284,9 +304,8 @@ def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
                         if flags is not None:
                             rec["lineup"] = flags
                     warn.extend(f"ilk 11: {fl}" for fl in rec.get("lineup") or [])
-            alerted = set(rec.get("alerted") or [])
+            alerted = set(rec.get("delivered_warnings") or [])
             row["new_warn"] = [w for w in row["warn"] if w not in alerted]
-            rec["alerted"] = sorted(alerted | set(row["warn"]))
             rows.append(row)
         _save_alert_state(state_path, state)
     closes = clv_ledger.verified_coupon_closings(Path(AREA / "clv_defteri.jsonl"), now=now, date=date)
@@ -377,6 +396,39 @@ def _notify(text: str) -> bool:
     return delivered
 
 
+def deliver_watch_alerts(date, rows, active, now, *, sender=None):
+    """Record alerts only after a channel accepted them, not while preparing a report."""
+    if sender is None:
+        sender = _notify
+    candidates = []
+    for row in rows:
+        leg = row["leg"]
+        kickoff = _kickoff(leg)
+        if (not row["started"] and kickoff is not None and now < kickoff and row["warn"]
+                and any(c.split(" #")[0] in active for c in leg["coupons"])):
+            candidates.append((row, leg))
+    if not candidates:
+        return 0
+    state_path = Path(AREA / date / "kupon_kontrol_durum.json")
+    delivered = 0
+    with FileLock(str(state_path) + ".lock", timeout=15):
+        state = _load(state_path)
+        state = state if isinstance(state, dict) else {}
+        for row, leg in candidates:
+            rec = state.get(row["lid"])
+            if not isinstance(rec, dict):
+                rec = state[row["lid"]] = {}
+            sent = set(rec.get("delivered_warnings") or [])
+            # Individual alerts avoid marking a truncated Windows notification as complete.
+            for warning in row["warn"]:
+                if warning not in sent and sender(f"QuantFoot kupon uyarısı: {leg['match']} {leg['selection']}: {warning}") is True:
+                    sent.add(warning)
+                    rec["delivered_warnings"] = sorted(sent)
+                    _save_alert_state(state_path, state)
+                    delivered += 1
+    return delivered
+
+
 def cmd_kontrol(date: str, notify: bool = True) -> None:
     if dt.date.fromisoformat(date).isoformat() != date:
         raise ValueError("date must be YYYY-MM-DD")
@@ -392,26 +444,29 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
         return
     md = [f"# {date} — kupon bacakları maç öncesi kontrol ({now:%H:%M} TSİ)", "",
           "İlk 11'ler ~1 saat önce açıklandıktan sonra yeniden yapılan analizle karşılaştırma. "
-          "⚠ olan bacağı oynamadan önce değiştirin.", "",
-          "| Saat | Maç | Seçim | Oran (kupon → şimdi) | Olasılık (kupon → şimdi) | Durum | Kupon |",
+          "Olasılık sütunu yalnız ham piyasa olasılığıdır; kuponun kalibre edilmiş P'siyle karıştırılmaz. "
+          "Anlık bülten okunamadıysa oran bir analiz kaydı olarak işaretlenir.", "",
+          "| Saat | Maç | Seçim | Oran (kupon → şimdi) | Ham piyasa P (ilk → şimdi) | Durum | Kupon |",
           "|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda x: x["leg"]["kickoff"]):
         leg = r["leg"]
         if r["started"]:
             rec = _closing_for_leg(clv.values(), leg)
             durum = "başladı" + (f" · doğrulanmış CLV {float(rec['clv']):+.2%}" if rec else "")
-            odds, prob = f"{leg['odds']:.2f}", f"%{100 * leg['p']:.1f}" if leg["p"] is not None else "-"
+            odds, prob = f"{leg['odds']:.2f}", "-"
         else:
-            durum = "⚠ " + "; ".join(r["warn"]) if r["warn"] else "✓ uygun"
+            durum = "⚠ " + "; ".join(r["warn"]) if r["warn"] else "✓ kontrol edildi"
             odds = f"{leg['odds']:.2f} → {r['odds_now']:.2f}" if r["odds_now"] else f"{leg['odds']:.2f} → -"
-            p_then = f"%{100 * leg['p']:.1f}" if leg["p"] is not None else "-"
+            if r["odds_source"] == "analysis":
+                odds += " (analiz kaydı)"
+            p_then = f"%{100 * r['p_then_raw']:.1f}" if r["p_then_raw"] is not None else "-"
             p_now = f"%{100 * r['p_now']:.1f}" if r["p_now"] is not None else "-"
             prob = f"{p_then} → {p_now}"
         md.append(f"| {leg['kickoff'][-5:]} | {leg['match']} | {leg['market']}: {leg['selection']} | {odds} | {prob} | "
                   f"{durum} | {', '.join(leg['coupons'])} |")
     totals = coupon_totals(date, rows)
     if totals:
-        md += ["", "**Kupon toplam oranları (bilgi için; kupon kurulduğu andaki oranlarla verildi, sonradan yeniden kurulmaz):**", "",
+        md += ["", "**Kupon toplam oranları (son doğrulanmış kayıt; kupon yeniden kurulmaz):**", "",
                "| Kupon | En az | Kurulduğunda | Şimdi | Durum |", "|---|---|---|---|---|"]
         md += [f"| {t['coupon']} | {t['target']:g} | {t['built']:.2f} | {t['now']:.2f} | "
                + ("⚠ oranı doğrulanamayan bacak var" if t["missing"] else
@@ -426,12 +481,8 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
              and any(c.split(" #")[0] in active for c in r["leg"]["coupons"])]  # alerts only for coupons in force
     print(f"{len(rows)} bacak kontrol edildi, {sum(1 for r in rows if r['warn'] and not r['started'])} uyarı "
           f"({len(fresh)} yeni) -> {out}")
-    # Odds drifting after a coupon was given is not important to the user (20 Nov): coupons are not rebuilt and no
-    # pop-up is sent for it; the live totals stay in the report for information only.
     if fresh and notify:
-        _notify("QuantFoot kupon uyarısı: " + " | ".join(
-            f"{r['leg']['kickoff'][-5:]} {r['leg']['match']} {r['leg']['selection']}: {'; '.join(r['new_warn'])}" for r in fresh))
-
+        deliver_watch_alerts(date, rows, active, dt.datetime.now(TSI))
 
 LINEUP_ALERT_DROP_PP = 5.0
 
