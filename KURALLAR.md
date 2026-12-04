@@ -24,7 +24,7 @@
 | 2 | Bacak oranı | Nesine **en az 1,20** (3 Aralık, Ramazan onayı: bacak başına tavan kaldırıldı) | `settings.MIN_LEG_ODDS` |
 | 3 | Maç | **Maç başına tek bacak**; bir maç en çok tek kupona girer (`mac_limit = 1`) | `build_rules_coupon`, `audit_coupons` |
 | 4 | Bacak sayısı | **2–5 bacak**; gerekçeliyse açıkça **en çok 6**; tek maçlık banko kupon yok | `DEFAULT_MIN_LEGS=2`, `DEFAULT_MAX_LEGS=5`, `HARD_MAX_LEGS=6` |
-| 5 | Toplam oran | Banko kupon toplam oranı **< 20**; varsayılan olarak 20+ oranlı ("loto") kupon üretilmez | `settings.BANKO_MAX_TOTAL_ODDS` |
+| 5 | Toplam oran | **Tavan yok** (4 Aralık 2026, Ramazan kararı: "< 20" sınırı kaldırıldı). Bacak P/oran tabanları ve 6 bacak sınırı sürer | — |
 | 6 | Pazar kapsamı | Pazar ailesi, adı veya lig/pazar çifti tek başına veto değildir. Tüm aileler ve fiyatlanabilen kombine seçimler değerlendirilebilir. | `coupon_rules.leg_decision` |
 | 7 | Değerlendirme | Kalibrasyon, sayısal pazar eşikleri ve maçın verisine bağlı risk kontrolleri uygulanır. Doğrulanmış toplam korner modeli için veri şartı sürer. | `leg_decision`, `markets/korner_banko.py` |
 | 8 | Dürüst ret | Kurallara uyan banko kupon yoksa sonuç **boş** ve açık mesaj verilir: "kupon kurulamadı, kural gevşetilmedi". Yedek kademe, model türevi zorlaması ya da kuralsız "son çare" kupon **yok**. | `nesine_kupon.HONEST_NO_COUPON`, `kupon_kur.py` |

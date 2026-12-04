@@ -100,7 +100,7 @@ def test_risk_mode_allows_target_coupon_but_caps_leg_odds_and_is_honest():
 def test_target_reachable():
     assert KM.target_reachable(3.3, "banko")
     assert KM.target_reachable(19.99, "banko")
-    assert not KM.target_reachable(20.0, "banko")
+    assert KM.target_reachable(20.0, "banko")  # 4 Ara: toplam oran tavanı yok
 
 
 def test_to_leg_reads_various_builder_schemas():

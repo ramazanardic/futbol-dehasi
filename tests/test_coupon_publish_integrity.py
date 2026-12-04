@@ -78,7 +78,7 @@ def test_daily_and_csv_apply_total_and_six_leg_exception(source):
     import ai_cikti_dogrula as ad
     rows = [dict(kupon="kupon_X",kupon_no="1",nesine_kodu=str(i),secim_adi="MS 1",mac=f"Match {i}",
                  nesine_oran="1.80",olasilik=".80") for i in range(6)]
-    assert any("20" in x for x in gd.audit_coupons(rows)["coupons"][0]["ihlaller"])
+    assert not any("toplam oran" in x for x in gd.audit_coupons(rows)["coupons"][0]["ihlaller"])
     for r in rows:
         r["nesine_oran"] = "1.30"
     assert not gd.audit_coupons(rows)["ok"]
@@ -102,7 +102,7 @@ def test_kasa_abstains_if_second_live_check_changes_selection(source, monkeypatc
     assert any("Son canlı" in note for note in plan.notes)
 
 
-def test_six_leg_exception_does_not_override_maximum_total(source):
+def test_six_leg_exception_has_no_total_odds_cap(source):
     import gunluk_tahmin as gd
     import ai_cikti_dogrula as ad
     rows = [dict(kupon="kupon_X",kupon_no="1",nesine_kodu=str(i),secim_adi="MS 1",mac=f"Match {i}",
@@ -110,9 +110,9 @@ def test_six_leg_exception_does_not_override_maximum_total(source):
     assert gd.audit_coupons(rows, six_leg_stems={"kupon_X"})["ok"]
     assert not ad.audit_coupon_rows(rows, six_leg_stems={"kupon_X"})[0]["ihlaller"]
     for row in rows:
-        row["nesine_oran"] = "1.8"
-    assert not gd.audit_coupons(rows, six_leg_stems={"kupon_X"})["ok"]
-    assert ad.audit_coupon_rows(rows, six_leg_stems={"kupon_X"})[0]["ihlaller"]
+        row["nesine_oran"] = "1.8"  # 1,8^6 ≈ 34: 4 Ara'dan beri toplam oran tavanı yok
+    assert gd.audit_coupons(rows, six_leg_stems={"kupon_X"})["ok"]
+    assert not ad.audit_coupon_rows(rows, six_leg_stems={"kupon_X"})[0]["ihlaller"]
 
 
 def test_persisted_threshold_metadata_blocks_old_partial_coupon(source):

@@ -19,4 +19,4 @@ hariç tut. Kendi karneni yazma: `scripts/gun_degerlendirme.py` tek geçerli not
   (`scripts/sonuc_defteri.py`, `scripts/gun_degerlendirme.py`) gelir; bilinmeyen sonuç "belirsiz" kalır.
 - **Ortak şema zorunlu:** `scripts/ai_tahmin.py` `MATCH_COLS` / `COUPON_COLS`. Her bacağa `olasilik` (0–1) yaz.
 - Bahis ailesi bazında yasak yok; fiyatı ve verisi doğrulanabilen tüm aileler değerlendirilir. Banko oranı 1,20 ve üstü; bacak başına oran tavanı yok.
-  Kupon 2–5 bacak, toplam oran < 20. Kurulamazsa "kupon yok" de.
+  Kupon 2–5 bacak; toplam oran tavanı yok (4 Ara). Kurulamazsa "kupon yok" de.

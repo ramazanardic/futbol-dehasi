@@ -1323,11 +1323,10 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         if args.bacak == KM.S.BANKO_HARD_MAX_LEGS and not args.alti_bacak_gerekce.strip():
             ap.error("Banko 6 bacak için --alti-bacak-gerekce zorunludur.")
         args.mac_limit = BANKO_MAX_COUPONS_PER_MATCH
-        # Ramazan'ın kuralı (kural onarımı 28 Kas): banko modda 6 bacak üstü ve 20+ oranlı kupon YOK.
+        # Ramazan'ın kuralı: banko modda 6 bacak üstü yok (4 Ara: toplam oran tavanı kaldırıldı).
         args.max_mac = min(args.max_mac, KM.S.BANKO_HARD_MAX_LEGS)
         if not KM.target_reachable(args.hedef, "banko"):
-            print(f"⚠ {args.hedef:g} oran banko modda kurulmaz (banko kupon toplam oranı < {KM.S.BANKO_MAX_TOTAL_ODDS:g}). "
-                  "Kullanıcı açıkça isterse --mod risk; varsayılan olarak 20+ oranlı kupon üretilmez.")
+            print(f"⚠ {args.hedef:g} oran banko modda kurulmaz (en çok {args.max_mac} bacak).")
             return None
         if args.min_mac > args.max_mac:
             print(f"⚠ En az {args.min_mac} maç istendi, ancak en fazla {args.max_mac} maça izin var.")
@@ -1433,7 +1432,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                 n_used[leg["code"]] = n_used.get(leg["code"], 0) + 1
             free = drop_conflicts([p for p in pools if n_used.get(p[0]["code"], 0) < args.mac_limit], chosen)
 
-            cap = KM.S.BANKO_MAX_TOTAL_ODDS if pol.name == "banko" else None
+            cap = None  # 4 Ara (Ramazan): toplam oran tavanı yok
 
             def solve(pl, target, *, max_legs, min_legs=1):
                 return best_coupon(pl, target, max_legs, min_legs, max_total_odds=cap,
@@ -1486,8 +1485,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                    or (age := price_age_hours(by_code[int(x["code"])], now, x)) is None or not 0 <= age <= max_age
                    for x in c["legs"])
                    or math.prod(x["odds"] for x in c["legs"]) < args.hedef - 1e-9
-                   or not (args.min_mac <= len(c["legs"]) <= max_legs)
-                   or (pol.name == "banko" and math.prod(x["odds"] for x in c["legs"]) >= KM.S.BANKO_MAX_TOTAL_ODDS - 1e-9)]
+                   or not (args.min_mac <= len(c["legs"]) <= max_legs)]
         if coupons and not live:
             print("Son canlı kontrol başarısız; kupon önerilmedi.")
             return None

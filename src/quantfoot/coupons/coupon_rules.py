@@ -710,8 +710,6 @@ def banko_shape_violations(n: int, total_odds: float, *, six_leg_approved: bool 
         issues.append(f"{n} bacak (kural {DEFAULT_MIN_LEGS}–{maximum}){extra}")
     if not math.isfinite(total_odds):
         issues.append("geçersiz toplam oran")
-    elif total_odds >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
-        issues.append(f"toplam oran {total_odds:.2f} ≥ {S.BANKO_MAX_TOTAL_ODDS:g} (20+ oranlı kupon yok)")
     return issues
 
 
@@ -781,10 +779,6 @@ def build_rules_coupon(
     picked: list[RuleLeg] = []
     for L in ranked:
         if would_violate(picked, L):
-            continue
-        # KURALLAR: 20+ toplam oranlı banko kupon yok — sınırı aşacak bacak alınmaz.
-        odds_with_min_legs = math.prod(P.odds for P in picked) * L.odds * min_odds ** max(0, min_legs - len(picked) - 1)
-        if odds_with_min_legs >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
             continue
         picked.append(L)
         if len(picked) >= n_take:

@@ -1,7 +1,7 @@
 """Kupon modları — her kupon kurma yolunun ortak kapısı (21 Kasım 2026 denetimi, kullanıcı kuralı t69u/t70u/t73u).
 
 * ``banko`` (VARSAYILAN): her bacak düzeltilmiş P ≥ %70 (ön süzgeç BANKO_MIN_PROB = %65), Nesine oranı ≥ 1.20
-  (kurarken ≥ 1.25 tercih, 1.22 altı uyarı), keskin referans zorunlu, kupon 2–5 maç (gerekçeliyse 6), toplam oran < 20,
+  (kurarken ≥ 1.25 tercih, 1.22 altı uyarı), keskin referans zorunlu, kupon 2–5 maç (gerekçeliyse 6),
   P(kupon) < %5 ise ret; kurulamazsa dürüst ret.
 * ``yuksek_oran``: İY/MS, İY/2Y sonucu, iki yarıda KG, skor (t100u). Keskin fiyat varsa model uyumu (≤ %15), EV
   ikisinin küçüğüyle ≥ %6; keskin yoksa yalnız arşivde sınanmış pazar ve P × 0.90. En çok 2 maç.
@@ -344,10 +344,6 @@ def guard_legs(legs: Iterable[Any], mode: str = DEFAULT_MODE, *, open_exposure: 
             res.errors.append(f"{leg.label}: {why}")
     if res.errors:
         res.ok = False
-    if pol.name == "banko" and res.total_odds >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
-        # Ramazan'ın kuralı (kural onarımı 28 Kas): banko modda 20+ oranlı kupon yok.
-        res = replace(res, ok=False, errors=[*res.errors,
-                      f"toplam oran {res.total_odds:.2f} ≥ {S.BANKO_MAX_TOTAL_ODDS:g}: banko modda 20+ oranlı kupon yok"])
     return res
 
 
@@ -386,8 +382,6 @@ def target_reachable(target: float, mode: str = DEFAULT_MODE, leg_margin: float 
     if not math.isfinite(target) or target <= 1.0 or n < pol.min_legs:
         return False
     if mode == "banko":
-        if target >= S.BANKO_MAX_TOTAL_ODDS - 1e-9:
-            return False
         return pol.max_leg_odds is None or target <= pol.max_leg_odds ** n + 1e-9
     return max_banko_total(n, pol.guard, leg_margin) >= target - 1e-9
 

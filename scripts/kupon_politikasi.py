@@ -232,7 +232,7 @@ def main() -> None:
     ticket_tl = min(kasa * args.kupon_limit_oran, daily_tl)
     pol = KM.policy(args.mod) if args.mod != "kapali" else None
     max_legs = min(args.max_mac, pol.max_legs) if pol else args.max_mac
-    total_limit = S.BANKO_MAX_TOTAL_ODDS - 1e-9 if args.mod == "banko" else PolicyConfig().max_coupon_odds
+    total_limit = PolicyConfig().max_coupon_odds
     cfg = PolicyConfig(max_legs=max_legs, min_legs=pol.min_legs if pol else 1,
                        min_coupon_ev=args.min_ev, max_coupon_odds=total_limit,
                        max_stake_frac=ticket_tl / oyun_kasasi if oyun_kasasi else 0.0,

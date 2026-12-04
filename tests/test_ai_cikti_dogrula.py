@@ -102,13 +102,13 @@ def test_rule_violations_reported(tmp_path):
         assert needle in issues, needle
 
 
-def test_single_leg_and_20_plus_total_rejected(tmp_path):
+def test_single_leg_rejected_and_20_plus_total_allowed(tmp_path):
     mod = _load()
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS, _coupon_rows(mod, [("MS 1", 1.30, 0.80)]))
     assert any("1 bacak" in x for x in mod.validate_dir(tmp_path)["kuponlar"][0]["ihlaller"])
     six = [("2.5 Alt", 1.80, 0.90)] * 6
     _write(tmp_path / "kuponlar.csv", mod.COUPON_COLS, _coupon_rows(mod, six))
-    assert any("20+" in x for x in mod.validate_dir(tmp_path)["kuponlar"][0]["ihlaller"])
+    assert not any("toplam oran" in x for x in mod.validate_dir(tmp_path)["kuponlar"][0]["ihlaller"])
 
 
 def test_same_match_twice_rejected(tmp_path):

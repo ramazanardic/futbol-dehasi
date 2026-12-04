@@ -116,7 +116,7 @@ açıkça söyle; kuralları gevşeterek hedefe ulaşma.
   tablosunda diğer olasılıklar da görünür. Kupon uygunluğu kendi denetiminde belirlenir.
 - Varsayılan kupon taraması doğrudan fiyatları ve mevcut model, değer ve güven filtrelerini geçen türetilmiş fiyatları
   değerlendirir. Kupon önerisine yalnız seçilen modun kurallarını ve son canlı denetimi geçen en uygun bacaklar girer.
-  Banko kuralları §3’teki ve [KURALLAR.md](../KURALLAR.md)’deki gibidir: **2–5 maç (en çok 6), toplam oran < 20**. Kurallara uyan kupon yoksa **dürüst ret** verilir; kural gevşetilmez. Bahis işlemi için kullanıcının açık onayı gerekir.
+  Banko kuralları §3’teki ve [KURALLAR.md](../KURALLAR.md)’deki gibidir: **2–5 maç (en çok 6)**, toplam oran tavanı yok (4 Ara). Kurallara uyan kupon yoksa **dürüst ret** verilir; kural gevşetilmez. Bahis işlemi için kullanıcının açık onayı gerekir.
 
 ## 2. Olasılık kalibrasyonu ve v3 kök-neden kalkanları
 
@@ -267,7 +267,7 @@ kullanılmadan önce güven zinciri, saat doğruluğu ve hizmet izni ayrıca do�
 ### Alternatif çevrimdışı kupon/kasa simülasyonu
 
 `scripts/kupon_politikasi.py` gerçek bahis veya canlı oran doğrulaması yapmaz. Banko modunda ortak bacak
-kuralları ve toplam oran <20 şartı, hedef-katlama dahil her bütçeli çıktıya uygulanır. Bir maç en çok bir
+kuralları, hedef-katlama dahil her bütçeli çıktıya uygulanır. Bir maç en çok bir
 kuponda yer alır. Maç öncesi bütçe, günlük limit ve rezervden sonra kalan tutarın küçüğüdür; kupon başı
 tavan kasa üzerinden ayrıca uygulanır. `--canli-rezerv` yalnız simülasyonu etkiler, canlı ayar dosyası yazmaz.
 

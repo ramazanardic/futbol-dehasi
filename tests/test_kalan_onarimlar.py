@@ -9,16 +9,14 @@ from quantfoot.markets.bet_builder import price_bet_builder
 from quantfoot.markets.omni_markets import compute_omni_markets
 from quantfoot.markets.player_markets import PlayerProfile, price_player_markets
 from quantfoot.strategy.coupon_builder import select_best_valid_bet
-from quantfoot import settings as S
 
 
-def test_y05_rules_coupon_never_reaches_20_total_odds():
+def test_rules_coupon_has_no_total_odds_cap():
+    """4 Ara (Ramazan): toplam oran tavanı kaldırıldı; 6 bacak sınırı sürer."""
     legs = [{"code": i, "match": f"Ev{i} - Dep{i}", "name": "İY 0.5 Üst", "odds": 1.78, "p": 0.80}
-            for i in range(6)]
+            for i in range(7)]
     coupon = build_rules_coupon(legs, prefer_n=6, max_legs=6)
-    assert coupon.legs, "kupon boş olmamalı"
-    assert coupon.total_odds < S.BANKO_MAX_TOTAL_ODDS
-    assert len(coupon.legs) == 5  # 1.78^6 ≈ 31.8; 6. bacak sınırı aşar
+    assert len(coupon.legs) == 6 and coupon.total_odds > 20  # 1.78^6 ≈ 31.8
 
 
 @pytest.mark.parametrize("mu", [(1.5, 1.1), (0.7, 0.6), (2.8, 0.4)])

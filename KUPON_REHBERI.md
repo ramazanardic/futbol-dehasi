@@ -126,7 +126,7 @@ Ayrıntılar için her zaman [KURALLAR.md](KURALLAR.md)'ye bak.
 2. Bacak başına Nesine oranı **en az 1,20**.
 3. **Maç başına tek bacak**; bir maç en çok **tek kupona** girer.
 4. **2–5 bacak** (gerekçeliyse en çok 6); tek maçlık banko yok.
-5. Toplam oran **< 20**; 20+ ("loto") kupon yok.
+5. Toplam oran tavanı **yok** (4 Aralık, Ramazan kararı).
 6. Bahis ailesi bazında yasak yok; fiyatı ve verisi doğrulanabilen tüm aileler değerlendirilir.
 7. Korner mesafe ve adet kontrolleri aynı.
 8. Kalibrasyon ve veri doğrulaması aynı.

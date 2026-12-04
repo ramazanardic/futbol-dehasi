@@ -10,7 +10,7 @@ kural dışı bacaklar (%48 isabet) kuralına uyanların (%68) çok altında kal
    ya da KAZANDI/KAYBETTİ/TUTTU/YATTI hücresi olamaz. Sonuçlar yalnız ortak sonuç defterinden (Nesine) gelir;
    bilinmeyen sonuç "belirsiz"dir, uydurulmaz.
 3. **Kupon kuralları (KURALLAR.md):** bacak P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak · 2–5 bacak (en çok 6) ·
-   toplam oran < 20 · bahis ailesi tek başına veto değildir.
+   toplam oran tavanı yok · bahis ailesi tek başına veto değildir.
 
 Kullanım::
 
@@ -56,7 +56,6 @@ OPTIONAL_QUOTE_COLS = {"kickoff_iso", "decision_utc", "odds_observed_at", "odds_
 
 MIN_LEG_P = 0.70
 MIN_ODDS = S.MIN_LEG_ODDS
-MAX_TOTAL_ODDS = S.BANKO_MAX_TOTAL_ODDS
 
 RESULT_COL = re.compile(r"sonuc|sonuç|skoru|kazand|kaybett|durum|degerlendirme|değerlendirme|result|outcome", re.IGNORECASE)
 RESULT_CELL = re.compile(r"\b(KAZANDI|KAYBETT[İI]|TUTTU|YATTI|WON|LOST|İADE)\b", re.IGNORECASE)

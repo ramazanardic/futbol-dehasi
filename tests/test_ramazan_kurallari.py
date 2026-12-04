@@ -188,19 +188,14 @@ def test_kupon_kur_does_not_force_model_legs_or_fallback_rounds():
     assert "dürüst ret" in src
 
 
-# ---------------------------------------------------------------- 7) varsayılan 20+ oranlı kupon yok
+# ---------------------------------------------------------------- 7) toplam oran tavanı yok (4 Ara, Ramazan)
 
-def test_banko_guard_rejects_20_plus_total_odds():
+def test_banko_guard_has_no_total_odds_cap():
     legs = [_leg(i, "2.5 Alt", 1.80, 0.95, tier="keskin", offered=True) for i in range(6)]  # 1,8^6 ≈ 34
     res = KM.guard_legs(legs)
-    assert not res.ok and any("20+" in e for e in res.errors)
-    assert S.BANKO_MAX_TOTAL_ODDS == 20.0
-
-
-def test_nesine_kupon_refuses_20_plus_target_in_banko_without_network(capsys):
-    nk = _load("nesine_kupon")
-    assert nk.main(["--hedef", "25", "--tarih", "2026-11-28", "--no-pull"]) is None
-    assert "20+ oranlı kupon" in capsys.readouterr().out
+    assert not any("toplam oran" in e for e in res.errors)
+    assert not hasattr(S, "BANKO_MAX_TOTAL_ODDS")
+    assert KM.target_reachable(25, "banko")
 
 
 def test_daily_pipeline_has_no_high_odds_engine_and_low_default_target():

@@ -53,7 +53,7 @@ def test_supplied_bulletin_without_name_or_key_evidence_cannot_confirm_leg():
 
 def test_target_bound_does_not_assume_a_fixed_margin():
     assert km.target_reachable(10, "banko")
-    assert not km.target_reachable(20, "banko")
+    assert km.target_reachable(20, "banko")  # 4 Ara: toplam oran tavanı yok
     assert not km.target_reachable(10, "banko", max_legs=1)
     assert km.target_reachable(10, "banko", max_legs=3)
     assert not km.target_reachable(float("nan"), "banko")
