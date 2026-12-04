@@ -144,7 +144,6 @@ def main(argv=None) -> int:
     ap.add_argument("--saat", type=float, default=HORIZON_H, help="kaç saat içinde başlayan maçlar")
     ap.add_argument("--ntfy", action="store_true", help="yeni fırsatları NTFY_TOPIC konusuna gönder")
     a = ap.parse_args(argv)
-    now = dt.datetime.now(dt.timezone.utc)
     if a.dosya:
         data = json.loads(a.dosya.read_text(encoding="utf-8"))
         matches, day = data.get("matches") or [], data.get("date") or a.tarih
@@ -160,6 +159,7 @@ def main(argv=None) -> int:
                 raise ValueError
         except (TypeError, ValueError):
             ap.error("Tarih YYYY-MM-DD olmalıdır")
+    now = dt.datetime.now(dt.timezone.utc)  # evaluate after the snapshot has been acquired
     rows = opportunities(matches, now, min_ev=a.min_ev, min_odds=a.min_oran, horizon_h=a.saat)
     text = markdown(rows, now)
     print(text)

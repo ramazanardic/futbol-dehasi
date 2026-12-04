@@ -25,7 +25,7 @@ def test_no_value_keeps_probable_pick_but_drops_contradicted(tmp_path, monkeypat
     day = tmp_path / "2026-11-22"
     day.mkdir()
     base = {"ana_secim_pazar": "1. Yarı 0,5 Gol Alt/Üst", "ana_secim": "0,5 Üst", "nesine_oran": "1.25",
-            "olasilik": "0.7300", "secim_adi": "İY 0.5 Üst", "not": ""}
+            "olasilik": "0.7300", "secim_adi": "İY 0.5 Üst", "not": "", "analiz_parmak_izi": "test-basis"}
     _table(day / "mac_tahminleri.csv", [{"nesine_kodu": "1", **base}, {"nesine_kodu": "2", **base},
                                         {"nesine_kodu": "3", **base}])
     rows = [
@@ -36,6 +36,7 @@ def test_no_value_keeps_probable_pick_but_drops_contradicted(tmp_path, monkeypat
     ]
     for row in rows:
         row["kickoff"] = "2099-11-22 18:00"
+        row["analiz_parmak_izi"] = "test-basis"
     assert dt_mod.update_table("2026-11-22", rows) == 3
     out = {r["nesine_kodu"]: r for r in csv.DictReader((day / "mac_tahminleri.csv").open(encoding="utf-8-sig"))}
     assert out["1"]["secim_adi"] == "İY 0.5 Üst" and out["1"]["not"] == dt_mod.NO_VALUE_NOTE

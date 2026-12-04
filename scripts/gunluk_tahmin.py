@@ -60,7 +60,6 @@ def step_commands(date: str, targets: list[float], py: str = sys.executable,
         "tahmin": [[py, f"{s}/ai_tahmin.py", "--tarih", date]],
         "derin": [
             [py, f"{s}/derin_tahmin.py", "--tarih", date, "--tum-istatistikler"],
-            [py, f"{s}/simulasyon.py", "--tarih", date],
             [py, f"{s}/ekstrem_gol_analiz.py", "--tarih", date],
         ],
         "not": [[py, f"{s}/mac_web_arastirma.py", "--tarih", date, "--not-uret", "--en-fazla", "200"]],
@@ -427,6 +426,9 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             r = subprocess.run(cmd, cwd=ROOT, env=os.environ.copy())
             if r.returncode != 0:
+                if step == "derin" and Path(cmd[1]).name == "ekstrem_gol_analiz.py":
+                    print(f"[{step}] Özel pazar raporu üretilemedi (çıkış {r.returncode}); kupon devam ediyor.", file=sys.stderr)
+                    continue
                 print(f"[{step}] çıkış kodu {r.returncode}", file=sys.stderr)
                 return r.returncode
         if step == "not" and not args.kuru:

@@ -24,6 +24,7 @@ import concurrent.futures as cf
 import csv
 import datetime as dt
 import json
+import io
 from pathlib import Path
 import re
 import sys
@@ -33,6 +34,9 @@ import derin_arastirma as dr  # noqa: E402
 
 sys.path.insert(0, str(dr.ROOT / "src"))
 from quantfoot.data.fixture_time import fixture_time, recorded_kickoff  # noqa: E402
+from filelock import FileLock  # noqa: E402
+from quantfoot.evaluation.research_binding import match_basis  # noqa: E402
+from quantfoot.paths import atomic_write_text, atomic_write_json  # noqa: E402
 
 AREA = dr.AREA
 TSI = dr.TSI
@@ -107,7 +111,7 @@ def candidates(m: dict, n: int, calibration: dict | None = None) -> list[dict]:
             sels.append((s, p))
     sels.sort(key=lambda x: -(x[1] * x[0]["odds"]))
     return [{"name": s["name"], "label": f"{s['market']}: {s['selection']}", "market": s["market"], "selection": s["selection"],
-             "p": p, "odds": s["odds"], "ev": round(p * s["odds"] - 1.0, 4), "coupons": []} for s, p in sels[:n]]
+             "p": p, "odds": s["odds"], "key": s.get("key"), "ev": round(p * s["odds"] - 1.0, 4), "coupons": []} for s, p in sels[:n]]
 
 
 def _calibration() -> dict:
@@ -176,7 +180,8 @@ def research_day(date: str, n_cand: int, workers: int = 2, window: str | None = 
         cand = {x["name"]: x for x in legs}
         for x in row["legs"]:
             c = cand[x["name"]]
-            x.update({"label": c["label"], "market": c["market"], "sel": c["selection"]})
+            x.update({"label": c["label"], "market": c["market"], "sel": c["selection"], "key": c.get("key")})
+        row["analiz_parmak_izi"] = match_basis(m)
         row["pick"] = choose(row["legs"])
         row["dropped"] = [x for x in row["legs"] if x["verdict"].startswith("⚠")]
         return row
@@ -215,19 +220,27 @@ def keep_notes(old_rows: list[dict], rows: list[dict]) -> int:
 NO_VALUE_NOTE = "derin araştırma: değerli tercih yok (EV < taban) — en olası tercih korundu, değer bahsi değil"
 
 
-def update_table(date: str, rows: list[dict]) -> int:
-    """Replace the main pick of mac_tahminleri.csv with the researched pick (not-started matches only)."""
+def update_table(date: str, rows: list[dict], *, lock_held: bool = False) -> int:
+    """Replace only matched, unstarted snapshots, under the same lock as the base export."""
     path = AREA / date / "mac_tahminleri.csv"
     if not path.exists():
         return 0
+    if lock_held:
+        return _update_table(path, date, rows)
+    with FileLock(str(path.parent / ".kupon_csv.lock"), timeout=30):
+        return _update_table(path, date, rows)
+
+
+def _update_table(path: Path, date: str, rows: list[dict]) -> int:
     with path.open(encoding="utf-8-sig", newline="") as fh:
         table = list(csv.DictReader(fh))
-    by = {str(r["code"]): r for r in rows}
+    by = {str(r["code"]): r for r in rows if isinstance(r, dict) and r.get("code") is not None}
     n = 0
     changed = []
     for t in table:
         r = by.get(str(t.get("nesine_kodu")))
-        if not r or (kickoff := recorded_kickoff(r)) is None:
+        if (not r or not (basis := t.get("analiz_parmak_izi")) or r.get("analiz_parmak_izi") != basis
+                or (kickoff := recorded_kickoff(r)) is None):
             continue
         # Prefer an absolute schedule when available; legacy table clocks belong to the TSİ betting day.
         if t.get("kickoff_iso") or t.get("kickoff_utc"):
@@ -262,11 +275,12 @@ def update_table(date: str, rows: list[dict]) -> int:
         n += 1
     if not n:
         return 0
-    with path.open("w", encoding="utf-8-sig", newline="") as fh:
-        cols = list(table[0]) + ([] if "secim_adi" in table[0] else ["secim_adi"])
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        w.writerows(table)
+    fh = io.StringIO(newline="")
+    cols = list(table[0]) + ([] if "secim_adi" in table[0] else ["secim_adi"])
+    w = csv.DictWriter(fh, fieldnames=cols)
+    w.writeheader()
+    w.writerows(table)
+    atomic_write_text(path, fh.getvalue(), encoding="utf-8-sig")
     from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
     capture_match_forecasts(path.parent, changed)
     return n
@@ -315,6 +329,8 @@ def main() -> None:
     import openmatchday_gecmis as om
     import wiki_gecmis as wg
     ms = {str(m["code"]): m for m in json.loads((AREA / args.tarih / "nesine_global.json").read_text(encoding="utf-8"))["matches"]}
+    rows = [r for r in rows if (m := ms.get(str(r["code"]))) and r.get("analiz_parmak_izi")
+            and r["analiz_parmak_izi"] == match_basis(m)]  # the bulletin may have changed during research
     for r in rows:  # leagues ESPN lacks: Football Charts (half scores), Open Matchday, else the Wikipedia table
         if (r.get("legs") or args.tum_istatistikler) and str(r["code"]) in ms and (
                 not r.get("espn") or (args.tum_istatistikler and not all((r.get("games") or {}).values()))):
@@ -323,18 +339,19 @@ def main() -> None:
             if ol.research(r, m) or fc.research(r, m) or om.research(r, m) or wg.research(r, m):
                 r["pick"], r["dropped"] = choose(r["legs"]), [x for x in r["legs"] if x["verdict"].startswith("⚠")]
     out = AREA / args.tarih
-    if (out / "derin_tahminler.json").exists():  # hand-made research of an earlier run survives the rerun
-        keep_notes(json.loads((out / "derin_tahminler.json").read_text(encoding="utf-8")), rows)
     from bahis_aileleri import top_five
 
     calibration = _calibration()
     for row in rows:
         row["en_yuksek_5"] = top_five(ms[str(row["code"])], calibration)
-    (out / "derin_tahminler.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    with FileLock(str(out / ".kupon_csv.lock"), timeout=30):
+        if (out / "derin_tahminler.json").exists():  # carry hand-made notes, not previous prices/verdicts
+            keep_notes(json.loads((out / "derin_tahminler.json").read_text(encoding="utf-8")), rows)
+        atomic_write_json(out / "derin_tahminler.json", rows, indent=1, default=str)
+        n = update_table(args.tarih, rows, lock_held=True)
     (out / "derin_tahminler.md").write_text(to_markdown(args.tarih, rows), encoding="utf-8")
     detail_rows = rows if args.tum_istatistikler else [r for r in rows if r["legs"]]
     (out / "derin_tahminler_ayrinti.md").write_text(dr.to_markdown(args.tarih, detail_rows), encoding="utf-8")
-    n = update_table(args.tarih, rows)
     import bahis_aileleri
     bahis_aileleri.build_day(args.tarih, window=args.saat)  # every bet family of every match, with probabilities -> bahis_aileleri.md
     import simulasyon
