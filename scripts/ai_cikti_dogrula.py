@@ -9,8 +9,8 @@ kural dışı bacaklar (%48 isabet) kuralına uyanların (%68) çok altında kal
 2. **Kendi sonucunu yazma yasak:** sonuç/skor sütunu (``bacak_sonucu``, ``kupon_sonucu``, ``ana_sonuc``, ``ms_skoru`` ...)
    ya da KAZANDI/KAYBETTİ/TUTTU/YATTI hücresi olamaz. Sonuçlar yalnız ortak sonuç defterinden (Nesine) gelir;
    bilinmeyen sonuç "belirsiz"dir, uydurulmaz.
-3. **Kupon kuralları (KURALLAR.md):** bacak P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak · 2–5 bacak (en çok 6) ·
-   toplam oran tavanı yok · bahis ailesi tek başına veto değildir.
+3. **Kupon kuralları (KURALLAR.md):** yeni kayıtlarda CSV, JSON ve kayıtlı mod kararı aynı olmalıdır.
+   Eski, mod kanıtı taşımayan CSV'ler banko arşiv biçiminde incelenir; bu kontrol canlı fiyat onayı değildir.
 
 Kullanım::
 
@@ -161,21 +161,36 @@ def audit_coupon_rows(rows: list[Mapping[str, str]], *, six_leg_stems: set[str] 
         matches = [str(x.get("nesine_kodu") or x.get("mac_no") or x.get("mac") or "") for x in legs]
         if len(set(matches)) < len(matches):
             issues.append("aynı maçtan birden çok bacak")
+        stem = legs[0].get("kupon") or legs[0].get("kupon_id") or ""
+        metadata = (metadata_by_stem or {}).get(stem, {})
+        from kupon_kayit_denetimi import audit_saved_coupon
+        saved_audit = audit_saved_coupon(legs, metadata, six_leg=stem in (six_leg_stems or set()))
         total = 1.0
         p_total = 1.0
-        for leg in legs:
+        for leg in legs if saved_audit is None else ():
             name = (leg.get("secim_adi") or leg.get("secim") or leg.get("tercih") or "").strip()
             odds = _odds(leg.get("nesine_oran") or leg.get("oran"))
             p = _p(leg.get("olasilik") or leg.get("kural_oncesi_olasilik"))
+            before = _p(leg.get("kural_oncesi_olasilik"))
+            if str(leg.get("kural_oncesi_olasilik") or "").strip():
+                if before is None or before < MIN_LEG_P - 1e-9:
+                    issues.append(f"{leg.get('mac', '?')} — {name}: banko kural öncesi olasılığı yetersiz veya geçersiz")
+                elif p is not None and p - before > 0.00005 + 1e-9:
+                    issues.append(f"{leg.get('mac', '?')} — {name}: yazılan olasılık kural öncesi değerini aşıyor")
             for x in leg_rule_issues(name, odds, p, league=(leg.get("lig") or "").strip() or None):
                 issues.append(f"{leg.get('mac', '?')} — {name}: {x}")
             total *= odds or 1.0
             p_total *= p if p is not None else 0.0
-        stem = legs[0].get("kupon") or legs[0].get("kupon_id") or ""
-        issues.extend(banko_shape_violations(n, total, six_leg_approved=stem in (six_leg_stems or set())))
-        from kupon_dosyalari import recorded_floor_violations
-        issues.extend(recorded_floor_violations((metadata_by_stem or {}).get(stem, {}), total,
-                                               [_odds(r.get("nesine_oran") or r.get("oran")) or 0.0 for r in legs]))
+        if saved_audit is None:
+            if any(r.get("decision_utc") or r.get("odds_source") == "nesine_bulletin" for r in legs):
+                issues.append("maç öncesi yayımlanan CSV için kupon JSON ve mod kanıtı gerekli")
+            issues.extend(banko_shape_violations(n, total, six_leg_approved=stem in (six_leg_stems or set())))
+            from kupon_dosyalari import recorded_floor_violations
+            issues.extend(recorded_floor_violations(metadata, total,
+                                                   [_odds(r.get("nesine_oran") or r.get("oran")) or 0.0 for r in legs]))
+        else:
+            issues.extend(saved_audit["issues"])
+            total, p_total = saved_audit["total_odds"], saved_audit["p_win"]
         port_legs = []
         for leg in legs:
             port_legs.append({
@@ -187,9 +202,9 @@ def audit_coupon_rows(rows: list[Mapping[str, str]], *, six_leg_stems: set[str] 
                 "league": leg.get("lig") or "",
                 "reference": leg.get("fiyat_kaynagi") or "",
             })
-        for x in portfolio_violations(port_legs):
+        for x in portfolio_violations(port_legs) if saved_audit is None else ():
             issues.append(x)
-        for leg in port_legs:
+        for leg in port_legs if saved_audit is None else ():
             wr = weak_ref_banko_reason(leg.get("league"), leg.get("reference"))
             if wr:
                 issues.append(f"{leg.get('match') or '?'} — {leg.get('name')}: {wr}")
