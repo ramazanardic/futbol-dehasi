@@ -28,6 +28,9 @@ from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, pr
 from quantfoot.data.match_research import espn_events  # noqa: E402
 from quantfoot.data.nesine import betting_day, confirmed_result_scores, fetch_results as fetch_nesine_results  # noqa: E402
 from quantfoot.evaluation.coupon_history import LEGACY_LAST_DAY, recorded_outcomes, settled_coupon_history, valid_number  # noqa: E402
+from quantfoot.evaluation.espn_score_cache import (  # noqa: E402
+    espn_cache_needs_refresh, refresh_cached_espn_score, safe_cached_espn_score,
+)
 from quantfoot.evaluation.settlement import (  # noqa: E402
     BetResult, accumulator_return, decimal_odds, enrich_results_stats, fetch_espn_result, merge_stats,
     money_amount, receipt_status, recorded_coupon_payout, settle_result, settle_selection, stake_sensitive_market)
@@ -234,14 +237,17 @@ def played_coupons() -> list[dict]:
                        and (ko := recorded_kickoff(r)) is not None})
         if need:
             cache.update({str(k): v for k, v in fetch_nesine_results(need).items() if str(k) in codes})
+        checked_espn = set()
         for r in rows:
             res = None
             if r.get("nesine_code"):
                 res = cache.get(r["nesine_code"])
-            elif r.get("event_id"):
-                res = espn_cache.get(r["event_id"])
-                if not (res or {}).get("completed"):
-                    res = espn_cache[r["event_id"]] = fetch_espn_result(r["event_id"])
+            elif eid := r.get("event_id"):
+                previous = espn_cache.get(eid)
+                if eid not in checked_espn and espn_cache_needs_refresh(previous):
+                    checked_espn.add(eid)
+                    espn_cache[eid] = refresh_cached_espn_score(previous, fetch_espn_result(eid))
+                res = safe_cached_espn_score(espn_cache.get(eid))
             selection = r.get("selection", "")
             outcome = settle_result(ALIASES.get(selection, selection), res)
             special = stake_sensitive_market(selection)
