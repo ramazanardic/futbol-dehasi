@@ -157,7 +157,7 @@ def test_claudetahmin_uses_own_run_and_own_coupons_and_freezes_started(tmp_path,
     def analysis(p):
         return [{"code": 1, "kickoff": "2026-11-20 20:00", "kickoff_iso": "2026-11-20T20:00:00+03:00", "league": "L",
                  "home": "A", "away": "B", "status": "fiyatlandı", "price_tier": "keskin",
-                 "reference": "Matchbook + Smarkets (borsa)", "fair_1x2": [p, 0.25, 0.75 - p], "mu_home": 1.5,
+                 "reference": "Matchbook + Smarkets (borsa)", "ref_fetched_utc": "2026-11-20T18:55:00+03:00", "fair_1x2": [p, 0.25, 0.75 - p], "mu_home": 1.5,
                  "mu_away": 1.0, "selections": [{"key": "1|MS 1|0", "market": "Maç Sonucu", "selection": "1",
                                                  "name": "MS 1", "odds": 1.5, "fair_prob": p, "ev": 0.0, "direct": True}]}]
 

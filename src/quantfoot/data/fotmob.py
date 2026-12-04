@@ -13,6 +13,7 @@ import re
 import time
 from typing import Any
 
+from quantfoot.data.fixture_time import fixture_time, fixture_teams
 from quantfoot.data.match_dossier import CachedHttp, select_named_fixture
 from quantfoot.paths import VALID_AIS
 
@@ -80,7 +81,8 @@ def parse_matches(payload: dict, live_only: bool = False) -> list[dict]:
             if live_only and not st.get("ongoing"):
                 continue
             out.append({"id": m.get("id"), "league": lg.get("name"), "home": (m.get("home") or {}).get("name"),
-                        "away": (m.get("away") or {}).get("name"), "hg": (m.get("home") or {}).get("score"),
+                        "away": (m.get("away") or {}).get("name"),
+                        "home_id": (m.get("home") or {}).get("id"), "away_id": (m.get("away") or {}).get("id"), "hg": (m.get("home") or {}).get("score"),
                         "ag": (m.get("away") or {}).get("score"), "ongoing": bool(st.get("ongoing")),
                         "finished": bool(st.get("finished")), "minute": parse_minute(st.get("liveTime")),
                         "utc": st.get("utcTime")})
@@ -89,6 +91,41 @@ def parse_matches(payload: dict, live_only: bool = False) -> list[dict]:
 
 def find_match(matches: list[dict], home: str, away: str, min_score: float = 0.72, *, kickoff=None) -> dict | None:
     return select_named_fixture(matches, home, away, min_score, kickoff=kickoff)
+
+
+def details_match_fixture(payload: dict | None, listed: dict) -> bool:
+    """Bind a detail response to the selected listing by provider IDs, ordered teams and UTC clock."""
+    def positive_id(value):
+        text = str(value).strip()
+        return text.lstrip("0") if text.isascii() and text.isdecimal() and text.lstrip("0") else None
+
+    if not isinstance(payload, dict) or not isinstance(payload.get("general"), dict):
+        return False
+    general = payload["general"]
+    header = payload.get("header") or {}
+    if not isinstance(header, dict):
+        return False
+    ident = positive_id(listed.get("id"))
+    when = fixture_time(listed.get("utc") or listed.get("kickoff"))
+    teams = [general.get(key) for key in ("homeTeam", "awayTeam")]
+    if not ident or positive_id(general.get("matchId")) != ident or when is None:
+        return False
+    if fixture_time(general.get("matchTimeUTCDate")) != when or not all(isinstance(t, dict) for t in teams):
+        return False
+    listed_ids = [positive_id(listed.get(key)) for key in ("home_id", "away_id")]
+    if None in listed_ids or listed_ids[0] == listed_ids[1] or [positive_id(t.get("id")) for t in teams] != listed_ids:
+        return False
+    if fixture_teams(*(t.get("name") for t in teams)) != fixture_teams(listed.get("home"), listed.get("away")):
+        return False
+    status = header.get("status") or {}
+    if not isinstance(status, dict) or (status.get("utcTime") is not None and fixture_time(status["utcTime"]) != when):
+        return False
+    header_teams = header.get("teams")
+    if header_teams is not None and (not isinstance(header_teams, list) or len(header_teams) != 2
+                                    or not all(isinstance(t, dict) for t in header_teams)
+                                    or [positive_id(t.get("id")) for t in header_teams] != listed_ids):
+        return False
+    return True
 
 
 _STAT_KEYS = {"expected_goals": "xg", "total_shots": "shots", "ShotsOnTarget": "sot", "corners": "corners",

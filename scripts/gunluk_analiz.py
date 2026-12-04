@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
+import re
 from pathlib import Path
 import sys
 
@@ -100,6 +102,43 @@ def main_pick_floor(m: dict) -> tuple[float | None, str]:
 
 
 
+def finite_number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def valid_probability(value) -> bool:
+    return finite_number(value) and 0 <= value <= 1
+
+
+def valid_offered_odds(value) -> bool:
+    return finite_number(value) and value > 1
+
+
+def valid_prices(match: dict) -> dict[str, float]:
+    return {s["name"]: s["fair_prob"] for s in match.get("selections") or []
+            if isinstance(s, dict) and isinstance(s.get("name"), str) and valid_probability(s.get("fair_prob"))}
+
+
+def valid_score_dist(dist) -> dict:
+    return {k: v for k, v in dist.items()
+            if isinstance(k, str) and re.fullmatch(r"[0-9]+-[0-9]+", k) and valid_probability(v) and v > 0
+            } if isinstance(dist, dict) else {}
+
+
+def fresh_price_export(match: dict, now: dt.datetime, selection: dict | None = None) -> bool:
+    from nesine_kupon import price_age_hours
+    from quantfoot.evaluation.forecast_timing import aware_timestamp
+    from quantfoot.settings import MAX_PRICE_AGE_H
+
+    if now.utcoffset() is None:
+        return False
+    if match.get("status") == NESINE_ONLY_STATUS:
+        stamp = aware_timestamp(match.get("nesine_captured_utc"))
+        return bool(stamp and dt.timedelta(0) <= now - stamp <= dt.timedelta(hours=MAX_PRICE_AGE_H))
+    age_h = price_age_hours(match, now, selection)
+    return age_h is not None and 0 <= age_h <= MAX_PRICE_AGE_H
+
+
 def best_pick(m: dict) -> tuple[dict | None, str]:
     """Rank eligible selections using the same validated market curves and root-cause diagnostics as the coupon engine."""
     min_p, reason = main_pick_floor(m)
@@ -117,7 +156,7 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
         or bool(tm)
         or bool(ua)
     )
-    p_over25 = next((float(x["fair_prob"]) for x in m.get("selections") or [] if x.get("name") == "2.5 Üst"), None)
+    p_over25 = valid_prices(m).get("2.5 Üst")
     mot_reg = res.get("motivation_regime") or {}
     dead_rubber = bool(mot_reg.get("dead_rubber"))
     if not dead_rubber and isinstance(res.get("motivation"), dict):
@@ -130,7 +169,11 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
     has_diag_ctx = has_diag_ctx or bool(m.get("steam_1x2")) or consensus_kl is not None or dead_rubber or ref_card_z is not None
     eligible = []
     rejected_by_diagnosis = False
-    for selection in m["selections"]:
+    for selection in m.get("selections") or []:
+        if (not isinstance(selection, dict) or not isinstance(selection.get("name"), str)
+                or not valid_probability(selection.get("fair_prob")) or not valid_offered_odds(selection.get("odds"))
+                or not finite_number(selection.get("ev"))):
+            continue
         name = selection["name"]
         direct = bool(selection.get("direct"))
         if selection["odds"] < 1.20 or selection["ev"] > 0.25:
@@ -199,7 +242,19 @@ def main() -> None:
     args = ap.parse_args()
     d = DAILY / args.tarih
     data = json.loads((d / "nesine_global.json").read_text(encoding="utf-8"))
+    now = dt.datetime.now(TSI)
     ms = sorted(data["matches"], key=lambda m: m["kickoff"])
+    for i, m in enumerate(ms):
+        if m["status"] not in ("fiyatlandı", NESINE_ONLY_STATUS):
+            continue
+        if not fresh_price_export(m, now):
+            ms[i] = {**m, "status": "fiyatsız", "price_tier": "fiyatsiz", "en_yuksek_5": [],
+                     "stale_price": True}
+            continue
+        selections = [s for s in m.get("selections") or [] if isinstance(s, dict) and fresh_price_export(m, now, s)]
+        # Recompute the presentation if the prepared ranking contained stale offers.
+        if selections != (m.get("selections") or []):
+            ms[i] = {k: v for k, v in m.items() if k != "en_yuksek_5"} | {"selections": selections}
     real_ms = [m for m in ms if (m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))) != "ozel_bahis"]
     sharp_ms = [m for m in real_ms if (m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))) == "keskin"]
     book_ms = [m for m in real_ms if (m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))) == "global_buro"]
@@ -219,24 +274,25 @@ def main() -> None:
              "uyarısız ve ≥%62 olasılıklı orta güven global büro** (Marathonbet/1XBET) maçları (+2 puan ek belirsizlik "
              "payıyla) kupona aday olabilir; düşük güvenli (yalnız Nesine) tahminler kupona asla girmez; modelden "
              "türetilen İY/MS ve 2. yarı sonucu bacak olmaz.", "",
-             "| Saat | Lig | Maç | Kaynak | 1 / X / 2 | Gol (ev-dep) | 2,5Ü | KG | En olası skorlar | En olası İY/MS | "
+             "| Saat | Lig | Maç | Kaynak | 1 / X / 2 | Gol (ev-dep) | 2,5Ü | KG | Model öncelikli skorlar | En olası İY/MS | "
              "En güvenilir tercih (Nesine ≥1,20) | Ev (form / TM) | Dep (form / TM) | En yüksek 5 aile olasılığı | İY skorları | İki yarı KG | 6+ gol |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in real_ms:
         top = format_top_five(m["en_yuksek_5"] if "en_yuksek_5" in m else top_five(m))
         if m["status"] not in ("fiyatlandı", NESINE_ONLY_STATUS):
-            lines.append(f"| {m['kickoff'][11:]} | {m['league']} | {m['home']} - {m['away']} | fiyat yok | - | - | - | - | - | - | - | {_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} | - | - | - |")
+            why = "fiyat eski veya doğrulanamadı" if m.get("stale_price") else "fiyat yok"
+            lines.append(f"| {m['kickoff'][11:]} | {m['league']} | {m['home']} - {m['away']} | {why} | - | - | - | - | - | - | - | {_form(m.get('research'), 'home')} | {_form(m.get('research'), 'away')} | {top} | - | - | - |")
             continue
-        sel = {s["name"]: s["fair_prob"] for s in m["selections"]}
+        sel = valid_prices(m)
         f1x2 = m.get("fair_1x2") or [None] * 3
         dist = m.get("score_dist") or {}
         mkt_sc = {
             s["name"].replace("Skor ", ""): float(s["odds"])
             for s in m.get("selections") or []
-            if str(s.get("name", "")).startswith("Skor ") and s.get("odds")
+            if str(s.get("name", "")).startswith("Skor ") and valid_offered_odds(s.get("odds"))
         }
         ranked_ft = rank_macro_coherent_scores(
-            dist.get("ft") or {},
+            valid_score_dist(dist.get("ft")),
             f1x2=f1x2,
             p_o25=sel.get("2.5 Üst"),
             p_btts=sel.get("KG Var"),

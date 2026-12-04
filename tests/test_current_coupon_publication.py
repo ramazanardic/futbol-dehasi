@@ -26,7 +26,7 @@ def _match(i, ko):
     return dict(status="fiyatlandı", reference="Pinnacle", ref_fetched_utc=now.isoformat(),
                 kickoff_iso=ko.isoformat(), kickoff=ko.strftime("%Y-%m-%d %H:%M"), code=i,
                 league="İngiltere Premier Lig", home=f"Ev{i}", away=f"Dep{i}", selections=[
-                    dict(name="MS 1", key=f"k{i}", market="Maç Sonucu", selection="1", odds=1.30,
+                    dict(name="MS 1", key="1|MS 1|0", market="Maç Sonucu", selection="1", odds=1.30,
                          direct=True, fair_prob=.83, ev=.079, mbs=1, clv_ref_source="Pinnacle")])
 
 
@@ -109,6 +109,7 @@ def test_inactive_pre_match_row_is_archived_without_stale_suggestion(tmp_path, m
     now = dt.datetime(2026, 12, 4, 16, 0, tzinfo=pred.TSI)
     date = now.date().isoformat()
     m = _match(1, now + dt.timedelta(hours=2))
+    m["ref_fetched_utc"] = now.isoformat()
     pick = dict(name="MS 1", market="MS", selection="1", odds=1.60, fair_prob=.79)
     monkeypatch.setattr(pred, "best_pick", lambda _: (pick, ""))
     pred.export(date, [m], area=tmp_path, now=now)

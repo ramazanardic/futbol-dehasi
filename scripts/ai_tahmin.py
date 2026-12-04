@@ -37,8 +37,7 @@ from quantfoot.data.nesine import BETTING_DAY_START, betting_day
 from quantfoot.data.fixture_time import recorded_kickoff, fixture_time
 from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
 from kupon_dosyalari import coupon_group, latest_coupons
-from gunluk_analiz import best_pick  # noqa: E402
-from quantfoot.markets.market_diagnosis import macro_coherent_top_score  # noqa: E402
+from gunluk_analiz import best_pick, fresh_price_export, valid_probability, valid_score_dist  # noqa: E402
 import nesine_global as ng  # noqa: E402
 
 TSI = ng.TSI
@@ -71,21 +70,16 @@ def own_analysis(date: str) -> list[dict]:
 
 
 def _top_score(code, m: dict | None = None) -> str:
-    priced = ng.PRICED.get(int(code))
-    if priced:
+    if m is not None and m.get("derivatives_priced") is False:
+        return ""
+    ft = ((m or {}).get("score_dist") or {}).get("ft")
+    if ft is None and (priced := ng.PRICED.get(int(code))):
         ft = ng.score_distributions(priced["joint"])["ft"]
-    else:  # separate process (--hazir-bulten): the bulletin step saved the grid in nesine_global.json
-        ft = ((m or {}).get("score_dist") or {}).get("ft")
-        if not ft:
-            return ""
-    if m is not None:
-        sels = {s["name"]: float(s["fair_prob"]) for s in m.get("selections") or [] if "name" in s and "fair_prob" in s}
-        hit = macro_coherent_top_score(ft, m.get("fair_1x2"), sels.get("2.5 Üst"), sels.get("KG Var"),
-                                       mu_home=m.get("mu_home"), mu_away=m.get("mu_away"))
-        if hit is not None:
-            return f"{hit[0]} ({hit[1]:.3f})"
-    k, v = next(iter(ft.items()))
-    return f"{k} ({v:.3f})"
+    dist = valid_score_dist(ft)
+    if not dist:
+        return ""
+    key, probability = max(dist.items(), key=lambda item: item[1])
+    return f"{key} ({probability:.3f})"
 
 
 def kickoff_date(kickoff: str | None, fallback: str) -> str:
@@ -142,20 +136,26 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
             if previous and _same_forecast_match(previous, m, date):
                 rows.append({**previous, "tarih": kickoff_date(m["kickoff"], date)})
             continue
-        priced = m["status"] in ("fiyatlandı", ng.NESINE_ONLY_STATUS)
-        f = (m.get("fair_1x2") or [None] * 3) if priced else [None] * 3
-        pick, why = best_pick(m) if priced else (None, "global fiyat yok")
+        has_price = m["status"] in ("fiyatlandı", ng.NESINE_ONLY_STATUS)
+        priced = has_price and fresh_price_export(m, now)
+        f = m.get("fair_1x2") if priced else None
+        if not isinstance(f, (tuple, list)) or len(f) != 3 or not all(valid_probability(p) for p in f):
+            f = [None] * 3
+        current = ({**m, "selections": [
+            s for s in m.get("selections") or [] if isinstance(s, dict) and fresh_price_export(m, now, s)
+        ]} if priced else None)
+        pick, why = best_pick(current) if priced else (None, "fiyat eski veya doğrulanamadı" if has_price else "global fiyat yok")
         rows.append({
             "tarih": kickoff_date(m["kickoff"], date), "saat": m["kickoff"][11:16], "lig": m["league"], "mac": f"{m['home']} - {m['away']}",
-            "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "analiz_parmak_izi": match_basis(m), "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
+            "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "analiz_parmak_izi": match_basis(m) if priced and current["selections"] == (m.get("selections") or []) else None, "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
             "beklenen_gol_ev": m.get("mu_home") if priced else "", "beklenen_gol_dep": m.get("mu_away") if priced else "",
             "en_olasi_skor": _top_score(m["code"], m) if priced else "",
             "ana_secim_pazar": pick["market"] if pick else "", "ana_secim": pick["selection"] if pick else "",
             "nesine_oran": pick["odds"] if pick else "", "olasilik": _pct(pick["fair_prob"]) if pick else "",
             "fiyat_kaynagi": (m.get("reference") or "") if priced else "",
-            "guven": {"keskin": "yüksek", "global_buro": "orta", "dusuk_guven": "düşük"}.get(tier, ""),
+            "guven": {"keskin": "yüksek", "global_buro": "orta", "dusuk_guven": "düşük"}.get(tier, "") if priced else "",
             "not": "" if pick and not why else (why or ""),
-            "en_yuksek_5_olasilik": format_top_five(top_five(m, calibration)),
+            "en_yuksek_5_olasilik": format_top_five(top_five(current, calibration) if priced else []),
             "secim_adi": pick.get("name", "") if pick else "",  # settlement name, read by gun_degerlendirme.py
         })
     # Preserve only genuinely started, missing fixtures; a changed identity isn't "missing".

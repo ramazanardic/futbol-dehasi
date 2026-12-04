@@ -129,6 +129,18 @@ def _match_diag_context(m: dict, name: str) -> dict:
     }
 
 
+def _bulletin_name_from_key(key: object) -> str | None:
+    """Undo the Nesine selection identity format, including its negation bit."""
+    if not isinstance(key, str):
+        return None
+    market_id, sep, tail = key.partition("|")
+    name, sep2, negate = tail.rpartition("|")
+    if not (sep and sep2 and market_id.isascii() and market_id.isdecimal()
+            and name and negate in ("0", "1")):
+        return None
+    return f"DEĞİL({name})" if negate == "1" else name
+
+
 def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = None,
                   *, live_legs: dict | None = None, live_odds: dict | None = None,
                   now: dt.datetime | None = None, six_leg_stems: set[str] | None = None,
@@ -173,6 +185,8 @@ def audit_coupons(rows: list[dict], analysis_by_code: dict[str, dict] | None = N
                 if not saved or not saved.get("key") or not saved.get("kickoff"):
                     issues.append(f"{leg.get('mac')} — canlı kontrol için kupon kaydı eksik")
                 else:
+                    if require_ref_age and _bulletin_name_from_key(saved["key"]) != name:
+                        issues.append(f"{leg.get('mac')} — canlı Nesine seçim kimliği kaydedilen tercih ile eşleşmedi")
                     try:
                         kickoff = dt.datetime.fromisoformat(saved["kickoff"])
                         if kickoff.tzinfo is None:

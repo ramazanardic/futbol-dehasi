@@ -41,7 +41,8 @@ from quantfoot.settings import MAX_PLAUSIBLE_EV as SETTINGS_MAX_PLAUSIBLE_EV
 from quantfoot.settings import MAX_PRICE_AGE_H, REFERENCE_LOAD_AGE_H
 from quantfoot.settings import MARGIN_TILT, SHARP_SOURCE_PREFIXES
 from quantfoot.data import fotmob
-from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates
+from quantfoot.data.fixture_time import (EASTERN, ISTANBUL, UTC, fixture_teams, fixture_time,
+                                         provider_dates, recorded_kickoff)
 from quantfoot.data.absences import fetch_matchday_absences, format_tm_absence_brief
 from quantfoot.data import web_research
 from quantfoot.data.api_football import fetch_api_football_references
@@ -1024,9 +1025,25 @@ def load_user_absences(folder: Path = ROOT / "reports") -> tuple[dict[int, dict]
         data = json.loads(files[-1].read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}, None
-    out = {int(m["code"]): m["absences"] for m in data.get("matches", [])
-           if (m.get("absences") or {}).get("covered") and m.get("code") is not None}
-    label = f"{files[-1].name} ({data.get('generated_tsi', '?')[:16].replace('T', ' ')})"
+    if not isinstance(data, dict):
+        return {}, None
+    out, duplicates = {}, set()
+    captured = data.get("generated_tsi")
+    for row in data.get("matches") or []:
+        if not isinstance(row, dict) or not isinstance(row.get("absences"), dict) or not row["absences"].get("covered"):
+            continue
+        try:
+            code = int(row["code"])
+        except (TypeError, KeyError, ValueError):
+            continue
+        if code in out:
+            duplicates.add(code)
+        out[code] = {**row["absences"], "_fixture": {
+            "code": code, "home": row.get("home"), "away": row.get("away"), "league": row.get("league"),
+            "kickoff_iso": recorded_kickoff(row), "_captured_at": captured,
+        }}
+    out = {k: v for k, v in out.items() if k not in duplicates}
+    label = f"{files[-1].name} ({str(captured or '?')[:16].replace('T', ' ')})"
     try:
         age_h = (dt.datetime.now(TSI) - dt.datetime.fromisoformat(data["generated_tsi"])).total_seconds() / 3600
         if age_h > 24:
@@ -1034,6 +1051,57 @@ def load_user_absences(folder: Path = ROOT / "reports") -> tuple[dict[int, dict]
     except (KeyError, ValueError, TypeError):
         pass
     return out, label
+
+
+def _same_research_fixture(expected: dict, source: dict) -> bool:
+    teams = fixture_teams(expected.get("home"), expected.get("away"))
+    ko = recorded_kickoff(expected)
+    league = lambda item: " ".join(str(item.get("league") or "").casefold().split())
+    return (expected.get("code") is not None and str(expected["code"]) == str(source.get("code"))
+            and teams is not None and teams == fixture_teams(source.get("home"), source.get("away"))
+            and ko is not None and ko == recorded_kickoff(source)
+            and (not league(source) or league(source) == league(expected)))
+
+
+def _absence_is_fresh(stamp, now: dt.datetime) -> bool:
+    taken = fixture_time(stamp)
+    return taken is not None and dt.timedelta(0) <= now - taken <= dt.timedelta(hours=24)
+
+
+def bound_user_absence(record: dict | None, current: dict, now: dt.datetime) -> dict | None:
+    fixture = record.get("_fixture") if isinstance(record, dict) else None
+    if (not isinstance(fixture, dict) or not _same_research_fixture(current, fixture)
+            or not _absence_is_fresh(fixture.get("_captured_at"), now)):
+        return None
+    return {k: v for k, v in record.items() if k != "_fixture"}
+
+
+def cached_tm_absences(path: Path, current: list[dict], now: dt.datetime) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    by_code, duplicates = {}, set()
+    for row in data.get("matches") or []:
+        if not isinstance(row, dict) or row.get("code") is None:
+            continue
+        key = str(row["code"])
+        if key in by_code:
+            duplicates.add(key)
+        by_code[key] = row
+    matches = {}
+    for match in current:
+        key = str(match.get("code"))
+        row = by_code.get(key)
+        if not row or key in duplicates or not _same_research_fixture(match, row):
+            continue
+        research = row.get("research")
+        record = research.get("tm_absences") if isinstance(research, dict) else None
+        if isinstance(record, dict) and _absence_is_fresh(record.get("_captured_at"), now):
+            matches[match["code"]] = record
+    return matches
 
 
 NESINE_ONLY_STATUS = "düşük güven — global fiyat yok, Nesine oranından (kupona alınmaz)"
@@ -1103,7 +1171,7 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
     # User-supplied injury / suspension file, matched on the Nesine event code.
     user_abs, user_src = load_user_absences()
     for rec in out:
-        a = user_abs.get(int(rec["code"]))
+        a = bound_user_absence(user_abs.get(int(rec["code"])), rec, now)
         if a:
             res = rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
             res["user_absences"] = {"source": user_src, **a}
@@ -1143,13 +1211,14 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                     if not hit or not hit.get("id"):
                         continue
                     raw_det = fm.details(hit["id"], ttl_s=900 if near_kickoff else 3600)
-                    if not raw_det:
+                    if not fotmob.details_match_fixture(raw_det, hit):
                         continue
                     fetched_fm += 1
                     parsed = fotmob.parse_details(raw_det)
                     res = rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
                     res["fotmob"] = parsed
-                    if fotmob.confirmed_starting_xis(parsed):
+                    if (fotmob.confirmed_starting_xis(parsed)
+                            and fixture_time(hit.get("utc") or hit.get("kickoff")) == recorded_kickoff(rec)):
                         for side in ("home", "away"):
                             lu_side = parsed.get(f"{side}_lineup") or {}
                             if lu_side.get("starters"):
@@ -1296,19 +1365,15 @@ def analyze_day(
         else:
             attach_research(out, target_events, day, generated)
     if use_tm:
-        tm_map = fetch_matchday_absences([m for m in out if m.get("price_tier") != "ozel_bahis"])
-        if not tm_map:
-            # Preserve same-day Transfermarkt data already captured earlier (e.g. when a cloud datacenter IP gets throttled)
+        tm_matches = [m for m in out if m.get("price_tier") != "ozel_bahis"]
+        tm_map = fetch_matchday_absences(tm_matches)
+        tm_now = dt.datetime.now(UTC)
+        tm_map = {k: {**value, "_captured_at": tm_now.isoformat()}
+                  for k, value in tm_map.items() if isinstance(value, dict)}
+        missing_tm = [m for m in tm_matches if m.get("code") not in tm_map]
+        if missing_tm:
             prev_path = DAILY / day.isoformat() / "nesine_global.json"
-            if prev_path.exists():
-                try:
-                    prev_data = json.loads(prev_path.read_text(encoding="utf-8"))
-                    for pm in prev_data.get("matches") or []:
-                        ptm = (pm.get("research") or {}).get("tm_absences")
-                        if ptm and pm.get("code") is not None:
-                            tm_map[int(pm["code"])] = ptm
-                except (OSError, json.JSONDecodeError, ValueError):
-                    pass
+            tm_map.update(cached_tm_absences(prev_path, missing_tm, tm_now))
         if verbose:
             print(f"Transfermarkt (2026/27 sakat/cezalı + puan durumu): {len(tm_map)}/{len(real_events)} maç eşleşti")
         for rec in out:

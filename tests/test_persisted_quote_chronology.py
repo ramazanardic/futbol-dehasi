@@ -23,7 +23,10 @@ def test_offline_audits_reject_impossible_modern_evidence_even_if_both_artifacts
               "odds_source": "nesine_bulletin", **override}
     meta[STEM]["decision_utc"] = timing["decision_utc"]
     for csv_row, leg in zip(rows, meta[STEM]["coupons"][0]["legs"]):
-        csv_row.update(timing)
+        market = "İlk Yarı / Maç Sonucu" if mode == "yuksek_oran" else "Maç Sonucu"
+        selection = "1/1" if mode == "yuksek_oran" else "1"
+        leg.update(market=market, selection=selection, kickoff="2026-12-04 10:00")
+        csv_row.update(timing, pazar=market, secim=selection, tarih="2026-12-04", saat="10:00")
         leg.update({k: v for k, v in timing.items() if k != "decision_utc"})
     for result in verdicts(rows, meta):
         assert (not result["ihlaller"]) is valid

@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.evaluation.leg_grading import (  # noqa: E402
-    early_decide, fetch_result, grade_outcome, market_family, recorded_leg_result, regulation_score, stake_sensitive_leg,
+    early_decide, fetch_result, grade_outcome, market_family, recorded_leg_result, regulation_phase, regulation_score, stake_sensitive_leg,
 )
 from quantfoot.evaluation.settlement import (  # noqa: E402
     BetResult, _pair, accumulator_return, decimal_odds, money_amount,
@@ -42,6 +42,7 @@ from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 TSI = dt.timezone(dt.timedelta(hours=3))
 LEDGER_COLS = ["graded_at", "date", "coupon_id", "mode", "code", "match", "league", "ko", "market", "sel", "name",
                "family", "odds", "p", "p_market", "live", "won", "ht", "ft", "settlement", "flat_pnl"]
+_PENDING_CORRECTION = "official_correction_pending"
 BUCKETS = (0.0, 0.40, 0.55, 0.65, 0.75, 0.85, 1.01)
 
 
@@ -101,22 +102,39 @@ def append_ledger(area: Path, rows: list[dict]) -> int:
         return _append_ledger(f, rows)
 
 
+def _grade_identity(row: dict) -> tuple:
+    def score(key):
+        value = row.get(key)
+        try:
+            return _pair(json.loads(value) if isinstance(value, str) else value)
+        except (TypeError, ValueError):
+            return None
+
+    return score("ft"), score("ht"), row.get("settlement") or (
+        outcome.value if (outcome := _archived_result(row)) is not None else None)
+
+
 def _append_ledger(f: Path, rows: list[dict]) -> int:
     key = lambda r: (r["coupon_id"], str(r["code"]), r["name"])
     raw = []
     if f.exists():
         with f.open(encoding="utf-8", newline="") as fh:
             raw = list(csv.DictReader(fh))
-    have = {key(r): r for r in raw if _archived_result(r) is not None}
+    have = {key(r): r for r in raw
+            if _archived_result(r) is not None or r.get("settlement") == _PENDING_CORRECTION}
     new, corrections = {}, []
     for row in rows:
         ident = key(row)
-        if ident in new or _archived_result(row) is None:
-            continue
         previous = have.get(ident)
+        revised = row.get("official_correction") is True
+        pending = row.get("settlement") == _PENDING_CORRECTION
+        if ident in new or (not pending and _archived_result(row) is None):
+            continue
         if previous is None:
-            new[ident] = row
-        elif row.get("official_correction") is True and any(previous.get(k) != row.get(k) for k in ("ft", "ht", "settlement")):
+            if not pending:
+                new[ident] = row
+        elif (revised and _grade_identity(previous) == row.get("replaces_grade")
+              and _grade_identity(previous) != _grade_identity(row)):
             corrections.append({"previous": previous, "replacement": row})
             new[ident] = row
     if not new:
@@ -243,10 +261,13 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
                 leg["provisional_won"] = leg.pop("won")
             if not r or r.get("result_conflict") or not result_matches_fixture(leg, r):
                 continue
-            if previous is not None:
+            recheck = leg.get("settlement_recheck") is True
+            if previous is not None or recheck:
                 if (r.get("result_source") != "Nesine" or r.get("state") != "bitti"
-                        or not result_matches_fixture(leg, r, require_evidence=True)
-                        or (_pair(leg.get("ft")), _pair(leg.get("ht"))) == (regulation_score(r), _pair(r.get("ht")))):
+                        or not result_matches_fixture(leg, r, require_evidence=True)):
+                    continue
+                if previous is not None and (_pair(leg.get("ft")), _pair(leg.get("ht"))) == (
+                        regulation_score(r), _pair(r.get("ht"))):
                     continue
             else:
                 for key in ("settlement", "flat_pnl"):
@@ -262,20 +283,33 @@ def grade_coupons(coupons: list[dict], results: dict) -> list[dict]:
             if r.get("ht") is not None and (ht is None or any(h > f for h, f in zip(ht, ft))):
                 continue
             outcome = grade_outcome(leg, r)
+            replaces_grade = (_pair(leg.get("ft")), _pair(leg.get("ht")),
+                              previous.value if previous is not None else _PENDING_CORRECTION) if (
+                                  previous is not None or recheck) else None
             if outcome is None:
-                continue
-            won = None if stake_sensitive_leg(leg) else outcome.binary
-            pnl = outcome.net_return(leg.get("odds"))
-            pnl = round(pnl, 8) if pnl is not None else None
-            leg.update(won=won, ht=list(ht) if ht is not None else None, ft=list(ft),
-                       settlement=outcome.value, flat_pnl=pnl)
+                if previous is None:
+                    continue
+                for key in ("settlement", "won", "flat_pnl"):
+                    leg.pop(key, None)
+                leg.update(state="resmi istatistik bekleniyor", settlement_recheck=True,
+                           ht=list(ht) if ht is not None else None, ft=list(ft))
+                won, pnl, settlement = None, None, _PENDING_CORRECTION
+            else:
+                won = None if stake_sensitive_leg(leg) else outcome.binary
+                pnl = outcome.net_return(leg.get("odds"))
+                pnl = round(pnl, 8) if pnl is not None else None
+                settlement = outcome.value
+                leg.pop("settlement_recheck", None)
+                leg.update(state="bitti", won=won, ht=list(ht) if ht is not None else None, ft=list(ft),
+                           settlement=settlement, flat_pnl=pnl)
             rows.append({"graded_at": now, "date": c.get("date") or str(leg.get("ko", ""))[:10], "coupon_id": c["id"],
                          "mode": c.get("mode", ""), "code": leg.get("code"), "match": leg.get("match"),
                          "league": leg.get("league"), "ko": leg.get("ko"), "market": leg.get("market"), "sel": leg.get("sel"),
                          "name": leg.get("name") or leg.get("sel"), "family": market_family(leg), "odds": leg.get("odds"),
                          "p": leg.get("p"), "p_market": leg.get("p_market"), "live": bool(leg.get("live")),
                          "won": int(won) if won is not None else None, "ht": json.dumps(ht), "ft": json.dumps(ft),
-                         "settlement": outcome.value, "flat_pnl": pnl, "official_correction": previous is not None})
+                         "settlement": settlement, "flat_pnl": pnl, "official_correction": previous is not None or recheck,
+                         "replaces_grade": replaces_grade})
         c["status"] = coupon_status(c.get("legs") or [], system=_is_system(c))
     return rows
 
@@ -328,7 +362,7 @@ def merge_tracking_result(observed: dict, official: dict | None) -> dict:
             compatible = (observed.get("state") == "bitti" and not observed.get("result_conflict")
                           and regulation_score(observed) == ft and (ht is None or obs_half in (None, ht)))
             phase = status or "MS"
-            phase_compatible = observed.get("status") in ({None, "FT", "MS"} if phase == "MS" else {"UZT", "AET", "PEN", "AP"})
+            phase_compatible = regulation_phase(observed.get("status")) == regulation_phase(phase)
             aux = dict(observed) if compatible and phase_compatible else {}
             evidence = {k: official[k] for k in ("home", "away", "home_aliases", "away_aliases", "kickoff_iso", "fixture_dates") if k in official}
             return {**aux, **evidence, "state": "bitti", "status": phase, "ft": list(ft), "ft90": list(ft),

@@ -88,7 +88,7 @@ def test_dashboard_refuses_private_workspace_even_if_official_scores_exist(tmp_p
     assert not (tmp_path / "out").exists()
 
 
-def test_dashboard_retracts_old_generated_day_when_new_proof_unavailable(tmp_path, monkeypatch, dash):
+def test_dashboard_preserves_verified_history_during_transient_failure(tmp_path, monkeypatch, dash):
     valid = {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0]}
     monkeypatch.setattr(dash, "fetch_results", lambda *a, **k: {10: valid})
     folder = make_day(tmp_path / "archive")
@@ -97,11 +97,17 @@ def test_dashboard_retracts_old_generated_day_when_new_proof_unavailable(tmp_pat
     dashboard = dash.build_dashboard_data(**args)
     old = dashboard.parent / "2026-11-25.json"
     assert old.exists()
+    original = old.read_bytes()
+    make_day(folder.parent, "2026-11-24")
     unrelated = dashboard.parent / "2026-11-24.json"
     unrelated.write_text('{"unrelated": true}')
     def unavailable(*args, **kwargs):
         raise RuntimeError("Provider unavailable")
     monkeypatch.setattr(dash, "fetch_results", unavailable)
+    assert [d["date"] for d in json.loads(dash.build_dashboard_data(**args).read_text())["dates"]] == ["2026-11-25"]
+    assert old.read_bytes() == original
+    assert unrelated.read_text() == '{"unrelated": true}'
+    monkeypatch.setattr(dash, "fetch_results", lambda *a, **k: {})
     assert json.loads(dash.build_dashboard_data(**args).read_text())["dates"] == []
     assert not old.exists()
     assert unrelated.exists()

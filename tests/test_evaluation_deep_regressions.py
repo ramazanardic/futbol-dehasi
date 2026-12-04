@@ -23,7 +23,7 @@ def test_live_result_is_provisional_and_official_result_grades(monkeypatch):
     ticket = {"id": "1", "legs": [leg]}
     assert not sd.grade_coupons([ticket], {1: {"state": "canlı", "score": [2, 1]}})
     assert leg.get("won") is None and leg["provisional_won"] is True
-    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "ht": [1, 0], "ft": [1, 1]}})
+    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1]}})
     assert rows[0]["won"] == 0 and ticket["status"] == "kaybetti"
 
 
@@ -82,7 +82,7 @@ def test_old_live_row_is_ignored_then_replaced_only_by_final(monkeypatch, tmp_pa
     assert not sd.read_ledger(tmp_path)
     assert not sd.grade_coupons([ticket], {})
     assert ticket["status"] == "açık" and leg["provisional_won"] is True
-    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "ht": [1, 0], "ft": [1, 1]}})
+    rows = sd.grade_coupons([ticket], {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1]}})
     assert sd.append_ledger(tmp_path, rows) == 1
     assert sd.append_ledger(tmp_path, rows) == 0
     assert len(p.read_text(encoding="utf-8").splitlines()) == 2

@@ -29,6 +29,7 @@ from filelock import FileLock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derin_arastirma as dr  # noqa: E402
+from gunluk_analiz import valid_offered_odds, valid_prices  # noqa: E402
 
 sys.path.insert(0, str(dr.ROOT / "src"))
 from quantfoot.evaluation.auto_learn import calibrated_probability, load_live_calibration  # noqa: E402
@@ -68,6 +69,8 @@ def priced_selections(m: dict, calibration: dict | None = None, *, allow_local: 
     selections = []
     offered = {_offer_identity(s) for s in m["offered_selections"]} if "offered_selections" in m else None
     for selection in m.get("selections") or []:
+        if not isinstance(selection, dict) or not valid_offered_odds(selection.get("odds")):
+            continue
         raw = selection.get("fair_prob")
         if (not isinstance(raw, (int, float)) or isinstance(raw, bool) or not math.isfinite(raw)
                 or not 0 <= raw <= 1 or not isinstance(selection.get("name"), str)
@@ -99,7 +102,7 @@ def top_five(m: dict, calibration: dict | None = None) -> list[dict]:
         or bool(ua)
         or bool(res.get("flags"))
     )
-    p_over25 = next((float(x["fair_prob"]) for x in m.get("selections") or [] if x.get("name") == "2.5 Üst"), None)
+    p_over25 = valid_prices(m).get("2.5 Üst")
     diag_ctx = {
         "mu_home": m.get("mu_home"),
         "mu_away": m.get("mu_away"),
@@ -172,9 +175,9 @@ def family_table(m: dict, games: dict | None = None, ft_only: bool = False, cali
                 rejected.append({"label": label, "p": x["p"], "odds": x.get("odds"),
                                  "reason": "Yalnız Nesine tahmini; kupon önerisi değil", "research_only": True})
                 continue
-            if x["p"] is None or x.get("odds") is None or x["odds"] < MIN_ODDS or x["p"] < MIN_PROB:
+            if x["p"] is None or not valid_offered_odds(x.get("odds")) or x["odds"] < MIN_ODDS or x["p"] < MIN_PROB:
                 reason = ("Pazar eşlemesi yok" if not market else "Doğrulanmış fiyat yok") if x["p"] is None else "Araştırma eşiğinin altında"
-                rejected.append({"label": label, "p": x["p"], "odds": x["odds"], "reason": reason})
+                rejected.append({"label": label, "p": x["p"], "odds": x.get("odds") if valid_offered_odds(x.get("odds")) else None, "reason": reason})
                 continue
             mean, n, _ = _history(x["name"], games, ft_only)
             hist = {"mean": mean, "home_n": n, "away_n": n}

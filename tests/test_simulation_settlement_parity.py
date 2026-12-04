@@ -38,13 +38,13 @@ def test_rare_probability_fusion_stays_inside_source_estimates():
     ("ÇŞ 1X & 2.5 Üst", True), ("Ev Gol Atar", True), ("Dep Gol Yemez", False),
     ("4-5 Gol", True), ("Skor 2-2", True), ("İlk Gol Yok", False), ("İlk Gol Ev", None)])
 def test_completed_leg_canonical_markets_match_shared_grader(name, expected):
-    result = {"state": "bitti", "ht": [1, 1], "ft": [2, 2]}
+    result = {"state": "bitti", "status": "FT", "ht": [1, 1], "ft": [2, 2]}
     assert settle_selection(name, result["ht"], result["ft"]) is expected
     assert grade({"name": name}, result) is expected
 
 
 def test_missing_halftime_does_not_block_full_time_stats_or_invent_a_half():
-    r = {"state": "bitti", "ft": [3, 0], "corners": [6, 4], "yellows": [3, 3], "reds": [0, 0]}
+    r = {"state": "bitti", "status": "FT", "ft": [3, 0], "corners": [6, 4], "yellows": [3, 3], "reds": [0, 0]}
     assert grade({"name": "Korner 9.5 Üst"}, r) is True
     assert grade({"name": "Kart 4.5 Üst"}, r) is True
     assert grade({"name": "İY/MS 1/1"}, r) is None
@@ -61,7 +61,7 @@ def test_extra_time_without_regulation_score_is_not_settled_as_full_time():
 
 
 def test_short_canonical_name_does_not_override_market_phase():
-    r = {"state": "bitti", "ht": [1, 0], "ft": [3, 1]}
+    r = {"state": "bitti", "status": "FT", "ht": [1, 0], "ft": [3, 1]}
     assert grade({"name": "2.5 Üst", "market": "1. Yarı 2.5 Gol Alt/Üst", "sel": "Üst"}, r) is False
     assert grade({"name": "2.5 Üst", "market": "Uzt. Dahil 2.5 Gol Alt/Üst", "sel": "Üst"}, r) is None
 

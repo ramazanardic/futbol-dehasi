@@ -191,13 +191,13 @@ def test_canli_tarama_annotates_banko():
 # ------------------------------------------------------------------ notlama + defter
 
 @pytest.mark.parametrize("leg,res,exp", [
-    ({"market": "2,5 Gol Alt/Üst", "sel": "2,5 Alt", "name": "2.5 Alt"}, {"state": "bitti", "ht": [0, 0], "ft": [1, 1]}, True),
-    ({"market": "Maç Sonucu", "sel": "1", "name": "MS 1"}, {"state": "bitti", "ht": [0, 0], "ft": [0, 1]}, False),
-    ({"market": "1. Yarı Sonucu", "sel": "2", "name": "İY 2"}, {"state": "bitti", "ht": [0, 0], "ft": [0, 1]}, False),
+    ({"market": "2,5 Gol Alt/Üst", "sel": "2,5 Alt", "name": "2.5 Alt"}, {"state": "bitti", "status": "MS", "ht": [0, 0], "ft90": [1, 1]}, True),
+    ({"market": "Maç Sonucu", "sel": "1", "name": "MS 1"}, {"state": "bitti", "status": "MS", "ht": [0, 0], "ft90": [0, 1]}, False),
+    ({"market": "1. Yarı Sonucu", "sel": "2", "name": "İY 2"}, {"state": "bitti", "status": "MS", "ht": [0, 0], "ft90": [0, 1]}, False),
     ({"market": "Deplasman 1. Yarı 0,5 Gol Alt/Üst", "sel": "0,5 Alt", "name": "Dep İY 0.5 Alt"},
-     {"state": "bitti", "ht": [0, 1], "ft": [2, 1]}, False),
-    ({"market": "Handikaplı Maç Sonucu", "sel": "1", "name": "Hnd(-1) 1"}, {"state": "bitti", "ht": [1, 0], "ft": [3, 1]}, True),
-    ({"market": "Çifte Şans", "sel": "1-X", "name": "ÇŞ 1X"}, {"state": "bitti", "ht": [0, 0], "ft": [1, 1]}, True),
+     {"state": "bitti", "status": "MS", "ht": [0, 1], "ft90": [2, 1]}, False),
+    ({"market": "Handikaplı Maç Sonucu", "sel": "1", "name": "Hnd(-1) 1"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [3, 1]}, True),
+    ({"market": "Çifte Şans", "sel": "1-X", "name": "ÇŞ 1X"}, {"state": "bitti", "status": "MS", "ht": [0, 0], "ft90": [1, 1]}, True),
     ({"market": "2,5 Gol Alt/Üst", "sel": "2,5 Alt", "name": "2.5 Alt"}, {"state": "canlı", "score": [2, 1], "minute": 60}, False),
     ({"market": "2,5 Gol Alt/Üst", "sel": "2,5 Alt", "name": "2.5 Alt"}, {"state": "canlı", "score": [1, 1], "minute": 60}, None),
     ({"market": "Maç Sonucu", "sel": "1", "name": "MS 1"}, {"state": "başlamadı"}, None),
@@ -219,11 +219,11 @@ def test_ledger_grade_append_dedupe_and_report(tmp_path):
             {"code": 2, "match": "C - D", "market": "2,5 Gol Alt/Üst", "sel": "2,5 Alt", "name": "2.5 Alt", "odds": 1.5, "p": 0.66, "ko": "2026-11-21 20:00"}]
     KM.register_placed(tmp_path, {"id": "K", "stake": 100, "legs": legs, "mode": "banko", "date": "2026-11-21"})
     coupons = KM.load_placed(tmp_path)
-    results = {1: {"state": "bitti", "ht": [1, 0], "ft": [2, 0]}, 2: {"state": "başlamadı"}}
+    results = {1: {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [2, 0]}, 2: {"state": "başlamadı"}}
     rows = sd.grade_coupons(coupons, results)
     assert len(rows) == 1 and rows[0]["won"] == 1 and coupons[0]["status"] == "açık"
     assert sd.append_ledger(tmp_path, rows) == 1 and sd.append_ledger(tmp_path, rows) == 0   # tekrar yazılmaz
-    results[2] = {"state": "bitti", "ht": [1, 1], "ft": [2, 2]}
+    results[2] = {"state": "bitti", "status": "MS", "ht": [1, 1], "ft90": [2, 2]}
     rows2 = sd.grade_coupons(coupons, results)
     assert len(rows2) == 1 and rows2[0]["won"] == 0 and coupons[0]["status"] == "kaybetti"
     sd.append_ledger(tmp_path, rows2)

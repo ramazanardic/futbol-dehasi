@@ -486,7 +486,7 @@ async function archiveText(name) {
     const manifest = await archiveManifest;
     const source = Object.hasOwn(manifest, name) ? manifest[name]?.[0] : null;
     if (!source) throw error;
-    return readText(rawRoot + source,"GitHub’da bu arşiv kaydı bulunamadı.");
+    return readText(rawRoot + source,"Bu arşiv kaydı tarayıcıdan erişilebilir değil. Yerel terminali veya dosya yüklemeyi kullan.");
   }
 }
 
@@ -580,7 +580,7 @@ function fromGithub(button, path, handler, target) {
     control.disabled = true;
     try {
       const day = selectedDay();
-      handler(await readText(rawRoot + path(day),"GitHub’da bu güne ait dosya yayımlanmamış."),day + " · GitHub main");
+      handler(await readText(rawRoot + path(day),"GitHub dosyası erişilebilir değil. Yetkili hesabınla indirip buradan açabilir veya yerel terminali kullanabilirsin."),day + " · GitHub main");
     } catch (error) {
       notice(target,error.message,true);
     } finally {
@@ -589,18 +589,30 @@ function fromGithub(button, path, handler, target) {
   });
 }
 
-async function loadLocalBulletin(day, justResearched = false) {
+async function loadLocalBulletin(day, freshOutputs = null) {
+  const unavailable = [];
+  const fresh = key => freshOutputs === null || freshOutputs.includes(key);
   const base = "/api/reports/" + day;
+  if (!fresh("bulten")) return;
   const text = await readText(base + "/bulten","Bu güne ait bülten kaydı bulunamadı. Derin araştırmayı başlatabilirsin.");
   const bundle = JSON.parse(text);
   const download = get("download-research");
   download.hidden = true;
+  get("family-report").hidden = true;
   try {
+    if (!fresh("derin")) throw new Error("Bu çalışmada yeni derin araştırma dosyası oluşmadı.");
     bundle.deep_research = JSON.parse(await readText(base + "/derin","Derin araştırma dosyası yok."));
     if (!Array.isArray(bundle.deep_research)) throw new Error("Derin araştırma dosyasının biçimi geçersiz.");
-    get("family-report").href = base + "/aile";
-    get("family-report").download = day + "_bahis_aileleri.md";
-    get("family-report").hidden = false;
+    if (fresh("aile")) {
+      const family = await readText(base + "/aile","Bahis aileleri raporu bulunamadı.").catch(()=>null);
+      if (family && family.trim()) {
+        get("family-report").href = base + "/aile";
+        get("family-report").download = day + "_bahis_aileleri.md";
+        get("family-report").hidden = false;
+      } else {
+        unavailable.push("aile");
+      }
+    }
     download.onclick = () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(bundle)],{type:"application/json"}));
       const link = document.createElement("a");
@@ -611,10 +623,11 @@ async function loadLocalBulletin(day, justResearched = false) {
     };
     download.hidden = false;
   } catch (error) {
-    if (justResearched) throw error;
     get("family-report").hidden = true;
+    if (fresh("derin")) unavailable.push("derin");
   }
   useMatchSource(JSON.stringify(bundle),day + " · Yerel QuantFoot",day === currentDay());
+  return unavailable;
 }
 
 async function statusFromEngine() {
@@ -650,9 +663,25 @@ async function watchRun() {
     if (snapshot.state === "error") {
       throw new Error("QuantFoot işlemi tamamlanamadı. Yerel terminaldeki hata kaydını kontrol et.");
     }
-    if (snapshot.state === "finished") {
-      engineStatus(snapshot.date + " · İşlem tamamlandı.");
-      if (snapshot.mode !== "kontrol") await loadLocalBulletin(snapshot.date,snapshot.mode === "derin");
+    if (["finished", "partial"].includes(snapshot.state)) {
+      const outputs = safeArray(snapshot.outputs);
+      const invalid = [];
+      const names = {bulten:"bülten", tahmin:"tahmin", derin:"derin araştırma", aile:"bahis aileleri", kupon:"kupon", gunluk:"günlük analiz", ekstrem:"ekstrem gol analizi"};
+      if (snapshot.mode !== "kontrol") {
+        get("download-research").hidden = true;
+        get("family-report").hidden = true;
+        if (outputs.includes("bulten")) {
+          invalid.push(...await loadLocalBulletin(snapshot.date, outputs));
+        } else if (snapshot.mode !== "kupon") {
+          state.matches = [];
+          renderBulletin();
+          get("bulletin-source").textContent = "";
+          notice("bulletin","Bu çalışmada yeni bülten oluşmadı.",true);
+        }
+      }
+      const partial = snapshot.state === "partial" || invalid.length > 0;
+      const missing = [...new Set([...safeArray(snapshot.missing_outputs), ...invalid])].map(key=>names[key] || key).join(", ");
+      engineStatus(snapshot.date + (partial ? " · Kısmi sonuç: yeni ve okunabilir çıktı yok (" + missing + ")." : " · İşlem tamamlandı."), partial);
     }
   } catch (error) {
     engineStatus(error.message,true);
@@ -710,7 +739,7 @@ async function openDay(day, button) {
     if (engineAvailable) await loadLocalBulletin(day);
     else {
       const path = "tahminler/chatgbttahmin/"+day+"/mac_tahminleri.csv";
-      const text = await readText(rawRoot+path,"GitHub’da bu bahis günü için rapor yayımlanmamış. Derin araştırmayı yerel QuantFoot’ta başlatabilir veya bir araştırma dosyası açabilirsin.");
+      const text = await readText(rawRoot+path,"GitHub raporu tarayıcıdan erişilebilir değil. Yerel QuantFoot’u kullanabilir veya indirdiğin araştırma dosyasını açabilirsin.");
       useMatchSource(text,day+" · GitHub main",day === currentDay());
     }
   } catch (error) {

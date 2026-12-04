@@ -29,6 +29,8 @@ REPORTS = {"bulten": ("nesine_global.json", "application/json"),
            "kupon": ("kuponlar.csv", "text/csv"),
            "aile": ("bahis_aileleri.md", "text/plain"),
            "derin": ("derin_tahminler.json", "application/json")}
+RUN_OUTPUTS = {**REPORTS, "gunluk": ("gunluk_analiz.md", "text/plain"),
+               "ekstrem": ("ekstrem_gol_analiz.json", "application/json")}
 MODES = {"analiz": ["--yalniz", "bulten", "tahmin", "derin"],
          "derin": ["--derin-veri", "--yalniz", "bulten", "tahmin", "derin"],
          "kupon": [], "kontrol": []}
@@ -56,6 +58,20 @@ class TerminalServer(ThreadingHTTPServer):
         self.lock = Lock()
         self.run: dict = {"state": "ready"}
 
+    def output_stamps(self, day: str) -> dict[str, tuple[int, int, int, int]]:
+        stamps = {}
+        area = self.area.resolve()
+        for key, (filename, _) in RUN_OUTPUTS.items():
+            try:
+                p = (area / day / filename).resolve()
+                if p.is_relative_to(area) and p.is_file():
+                    st = p.stat()
+                    if st.st_size > 0:
+                        stamps[key] = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+            except (OSError, RuntimeError):
+                continue
+        return stamps
+
     def start(self, day: str, mode: str) -> bool:
         with self.lock:
             if self.run["state"] == "running":
@@ -66,6 +82,7 @@ class TerminalServer(ThreadingHTTPServer):
 
     def execute(self, day: str, mode: str) -> None:
         code = 1
+        before = self.output_stamps(day)
         env = {**os.environ, "PYTHONIOENCODING": "utf-8",
                "PYTHONPATH": os.pathsep.join(filter(None, (str(ROOT / "src"), os.environ.get("PYTHONPATH", ""))))}
         try:
@@ -88,8 +105,17 @@ class TerminalServer(ThreadingHTTPServer):
         except Exception as exc:
             print(f"QuantFoot çalışması kesildi: {exc}", file=sys.stderr)
         finally:
+            actual = self.output_stamps(day)
+            fresh = sorted(key for key, stamp in actual.items() if before.get(key) != stamp)
+            required = {
+                "derin": {"bulten", "tahmin", "derin", "aile", "gunluk", "ekstrem"},
+                "analiz": {"bulten", "tahmin", "derin", "aile", "gunluk", "ekstrem"},
+                "kupon": {"kupon"},
+            }.get(mode, set())
+            missing = sorted(required.difference(fresh))
+            state = "error" if code else ("partial" if missing else "finished")
             with self.lock:
-                self.run.update(state="finished" if code == 0 else "error", code=code)
+                self.run.update(state=state, code=code, outputs=fresh, missing_outputs=missing)
 
 
 class TerminalHandler(BaseHTTPRequestHandler):

@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -191,7 +192,7 @@ def main() -> None:
     ap.add_argument("--hedef", type=float, default=None, help="Hedef toplam oran (kupon modu; --tekli ile gerekmez)")
     ap.add_argument("--tekli", action="store_true",
                     help="Tekli liste: maç başına oranı ≥ --min-oran olan en yüksek kalibre P'li izinli seçim, en iyi --adet")
-    ap.add_argument("--min-oran", type=float, default=1.50, help="Tekli liste: seçim başına en düşük Nesine oranı")
+    ap.add_argument("--min-oran", type=float, default=None, help="Bacak başına en düşük Nesine oranı (tekli varsayılan 1.50, kupon tabanı 1.20)")
     ap.add_argument("--adet", type=int, default=5, help="Tekli liste: kaç maç")
     ap.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
     ap.add_argument("--tur", type=int, default=8, help="En çok yeniden kurma turu")
@@ -209,11 +210,12 @@ def main() -> None:
         nesine_kupon.publication_price_age_limit(args.max_fiyat_yasi)
     except ValueError as exc:
         ap.error(str(exc))
+    if args.min_oran is not None and (not math.isfinite(args.min_oran) or args.min_oran < 1.20):
+        ap.error("--min-oran sonlu ve en az 1,20 olmalıdır")
     if args.tekli:
         import tekli_liste
-        if args.min_oran < 1.20:
-            ap.error("--min-oran en az 1,20")
-        tekli_liste.run(args.tarih, args.min_oran, max(1, args.adet), max_price_age_h=args.max_fiyat_yasi)
+        threshold = 1.50 if args.min_oran is None else args.min_oran
+        tekli_liste.run(args.tarih, threshold, max(1, args.adet), max_price_age_h=args.max_fiyat_yasi)
         return
     if args.hedef is None:
         ap.error("--hedef gerekli (ya da --tekli)")
@@ -238,6 +240,8 @@ def main() -> None:
     for rnd in range(1, args.tur + 1):
         bad, rows = [], []
         options = [*args.ekstra, "--hedef", f"{args.hedef:g}", "--tarih", args.tarih, "--adet", "1", "--kupasiz", "--no-pull", "--mod", args.mod]
+        if args.min_oran is not None:
+            options += ["--min-oran", str(args.min_oran)]
         if args.bacak is not None:
             options += ["--bacak", str(args.bacak)]
         if args.alti_bacak_gerekce:

@@ -79,6 +79,10 @@ def _public_input(path: Path) -> bool:
     return not path.resolve().is_relative_to((ROOT / "tahminler").resolve())
 
 
+class OfficialResultsUnavailable(RuntimeError):
+    """The result service could not verify a day during this build."""
+
+
 def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
     ng_path = day_dir / "nesine_global.json"
     if not ng_path.exists() or not _public_input(day_dir) or not _public_input(ng_path):
@@ -98,10 +102,12 @@ def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
         return None
     try:
         date = dt.date.fromisoformat(day_dir.name)
-        official = fetch_results([date.isoformat(), (date + dt.timedelta(days=1)).isoformat()], timeout=5, strict=True)
-    except (ValueError, RuntimeError) as exc:
-        print(f"{day_dir.name}: Resmî sonuç doğrulanamadı; arşivlenmedi ({exc}).", file=sys.stderr)
+    except ValueError:
         return None
+    try:
+        official = fetch_results([date.isoformat(), (date + dt.timedelta(days=1)).isoformat()], timeout=5, strict=True)
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise OfficialResultsUnavailable(day_dir.name) from exc
     if not isinstance(official, dict) or not all(_official_final(official.get(code)) for code in codes):
         return None
 
@@ -228,6 +234,7 @@ def build_day_payload(day_dir: Path) -> dict[str, Any] | None:
     global_total = tiers["keskin"] + tiers["global_buro"]
     return {
         "date": day_dir.name,
+        "official_verified_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "generated_at": data.get("generated_at"),
         "summary": {
             "real_matches": real_total,
@@ -279,10 +286,27 @@ def build_dashboard_data(
     latest_payload: dict[str, Any] | None = None
 
     for d in day_dirs[:max_days]:
-        day_payload = build_day_payload(d)
+        target_day = out_dir / f"{d.name}.json"
+        try:
+            day_payload = build_day_payload(d)
+        except OfficialResultsUnavailable:
+            print(f"{d.name}: Resmî sonuç kaynağı geçici olarak doğrulanamadı.", file=sys.stderr)
+            try:
+                previous = json.loads(target_day.read_text(encoding="utf-8")) if not target_day.is_symlink() else None
+            except (OSError, UnicodeError, ValueError):
+                previous = None
+            day_payload = previous if (
+                isinstance(previous, dict) and previous.get("date") == d.name
+                and isinstance(previous.get("official_verified_utc"), str)
+                and isinstance(previous.get("matches"), list)
+                and isinstance(previous.get("summary"), dict)
+                and isinstance(previous.get("coupons"), list)
+            ) else None
+        else:
+            if day_payload:
+                _write_json(target_day, day_payload)
         if not day_payload:
             continue
-        _write_json(out_dir / f"{d.name}.json", day_payload)
         available_dates.append({"date": d.name, "summary": day_payload["summary"]})
         if latest_payload is None:
             latest_payload = day_payload

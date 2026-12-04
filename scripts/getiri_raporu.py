@@ -5,8 +5,8 @@
 Over every settled day (the AI's own folder plus the shared archive up to 19 Nov) it settles each selection that
 meets the leg rule (Nesine odds >= 1.20, probability >= 50 %) at 1 unit and reports hit rate and return per unit
 by expected value (probability x Nesine odds - 1), probability band and price type, and the played coupons of the
-ledger (stake, payout, net). A return near the expected value means the probabilities are right and the price
-decides the result; only bets whose Nesine odds pay more than the true odds can earn over time.
+ledger (stake, payout, net). Agreement between sampled returns and estimated value alone does not validate
+probabilities. Archived quotes are hypothetical, and missing timing evidence is labelled.
 """
 
 from __future__ import annotations
@@ -22,6 +22,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_time import fixture_teams, recorded_kickoff, result_matches_fixture  # noqa: E402
+from quantfoot.evaluation.forecast_timing import aware_timestamp, forecast_timing  # noqa: E402
 from quantfoot.paths import ai_area  # noqa: E402
 from quantfoot.evaluation.settlement import (  # noqa: E402
     BetResult, decimal_odds, money_amount, receipt_status, recorded_coupon_payout, stake_sensitive_market,
@@ -43,58 +45,93 @@ def day_dirs(area: Path) -> list[Path]:
     return [found[k] for k in sorted(found)]
 
 
-def selection_returns(days: list[Path]) -> dict[str, dict[str, list[float]]]:
-    """{view: {group: [n, units returned, wins]}}."""
-    out: dict[str, dict] = {v: collections.defaultdict(lambda: [0, 0.0, 0]) for v in ("ev", "p", "fiyat")}
-    for d in days:
-        store = json.loads((d / "takip_kayit.json").read_text(encoding="utf-8"))
-        res = json.loads((d / "takip_sonuc.json").read_text(encoding="utf-8"))
-        for code, r in res.items():
-            if not isinstance(r, dict) or r.get("completed") is not True or r.get("result_conflict") or code not in store:
-                continue
-            for name, won in (r.get("won") or {}).items():
-                v = store[code]["s"].get(name)
-                if not isinstance(v, (tuple, list)) or len(v) < 3 or stake_sensitive_market(name):
-                    continue
-                try:
-                    p, odds, direct = float(v[0]), float(v[1]), type(v[2]) in (int, bool) and v[2] == 1
-                except (TypeError, ValueError, OverflowError):
-                    continue
-                if type(won) is not bool or not 1.20 <= odds < math.inf or not 0.50 <= p <= 1.0:
-                    continue
-                ret = (odds - 1) if won else -1.0
-                lo = int(p * 10) * 10
-                for view, key in (("ev", ev_band(p * odds - 1)), ("p", f"%{lo}–{lo + 10}"), ("fiyat", "borsa" if direct else "model")):
-                    g = out[view][key]
-                    g[0] += 1
-                    g[1] += ret
-                    g[2] += bool(won)
-    return out
-
-
-def stake_sensitive_returns(days: list[Path]) -> dict[str, tuple[int, float]]:
-    """Special markets have economic ROI, not a binary accuracy or estimated-EV band."""
-    totals = collections.defaultdict(lambda: [0, 0.0])
-    for day in days:
+def _hypothetical_rows(days: list[Path], field: str):
+    """Use the first proven prematch quote per fixture/market, preserving a labelled legacy cohort."""
+    groups = collections.defaultdict(list)
+    timing_fields = ("tahmin_zamani", "predicted_at", "decision_utc", "published_at",
+                     "placed_at", "created_at", "recorded_at", "recorded")
+    for day in sorted(days):
         store = json.loads((day / "takip_kayit.json").read_text(encoding="utf-8"))
         results = json.loads((day / "takip_sonuc.json").read_text(encoding="utf-8"))
         for code, result in results.items():
-            if result.get("completed") is not True or result.get("result_conflict"):
+            row = store.get(code)
+            if (not isinstance(result, dict) or result.get("completed") is not True
+                    or result.get("result_conflict") or not isinstance(row, dict)
+                    or not result_matches_fixture(row, result)):
                 continue
-            quotes = (store.get(code) or {}).get("s") or {}
-            for name, state in (result.get("stake_settlements") or {}).items():
-                quote = quotes.get(name)
-                if not stake_sensitive_market(name) or not isinstance(quote, (tuple, list)) or len(quote) < 2:
+            timed = dict(row)
+            if row.get("recorded") and not row.get("recorded_at"):
+                timed["recorded_at"] = row["recorded"]
+            timing = forecast_timing(timed, day.name)
+            kickoff = recorded_kickoff(timed)
+            stamps = [aware_timestamp(timed[k]) for k in timing_fields if timed.get(k) not in (None, "")]
+            if timing == "late" or (kickoff and any(stamp >= kickoff for stamp in stamps if stamp)):
+                continue
+            decision = max(stamps) if stamps and all(stamps) else None
+            teams = fixture_teams(row.get("home"), row.get("away"))
+            # Unknown metadata can describe history, never certify a prospective result.
+            timing = "prematch" if timing == "prematch" and decision and kickoff and teams else "unknown"
+            identity = (code, kickoff, teams) if kickoff and teams else (code, day.name)
+            outcomes, quotes = result.get(field), row.get("s")
+            if not isinstance(outcomes, dict) or not isinstance(quotes, dict):
+                continue
+            for name, state in outcomes.items():
+                if not isinstance(name, str) or not isinstance(quote := quotes.get(name), (tuple, list)):
                     continue
-                odds = decimal_odds(quote[1])
-                if odds is None or odds < 1.20:
-                    continue
-                try:
-                    profit = BetResult(state).net_return(odds)
-                except ValueError:
-                    continue
-                totals[state][0] += 1
-                totals[state][1] += profit
+                identity_key = (identity, " ".join(name.casefold().split()))
+                groups[identity_key].append((timing, decision, name, quote, state))
+    for candidates in groups.values():
+        if len({json.dumps(row[-1], sort_keys=True) for row in candidates}) != 1:
+            continue  # Contradictory duplicate outcomes are not counted.
+        prematch = [row for row in candidates if row[0] == "prematch"]
+        chosen = min(prematch, key=lambda row: row[1]) if prematch else candidates[0]
+        same_capture = [row for row in (prematch or candidates) if row[:2] == chosen[:2]]
+        if any(row[3] != chosen[3] for row in same_capture):
+            continue  # Conflicting prices at equally trusted capture times.
+        yield chosen[0], chosen[2], chosen[3], chosen[4]
+
+
+def selection_returns(days: list[Path], *, timing_counts: dict | None = None) -> dict[str, dict[str, list[float]]]:
+    """{view: {group: [n, units returned, wins]}}; values are hypothetical."""
+    out: dict[str, dict] = {v: collections.defaultdict(lambda: [0, 0.0, 0]) for v in ("ev", "p", "fiyat")}
+    for timing, name, v, won in _hypothetical_rows(days, "won"):
+        if len(v) < 3 or stake_sensitive_market(name) or type(won) is not bool:
+            continue
+        try:
+            p, odds, direct = float(v[0]), float(v[1]), type(v[2]) in (int, bool) and v[2] == 1
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if not 1.20 <= odds < math.inf or not 0.50 <= p <= 1.0:
+            continue
+        if timing_counts is not None:
+            timing_counts[timing] = timing_counts.get(timing, 0) + 1
+        ret = (odds - 1) if won else -1.0
+        lo = min(90, int(p * 10) * 10)
+        for view, key in (("ev", ev_band(p * odds - 1)), ("p", f"%{lo}–{lo + 10}"), ("fiyat", "borsa" if direct else "model")):
+            g = out[view][key]
+            g[0] += 1
+            g[1] += ret
+            g[2] += won
+    return out
+
+
+def stake_sensitive_returns(days: list[Path], *, timing_counts: dict | None = None) -> dict[str, tuple[int, float]]:
+    """Special markets have economic ROI, not binary accuracy or estimated-EV bands."""
+    totals = collections.defaultdict(lambda: [0, 0.0])
+    for timing, name, quote, state in _hypothetical_rows(days, "stake_settlements"):
+        if not stake_sensitive_market(name) or len(quote) < 2:
+            continue
+        odds = decimal_odds(quote[1])
+        if odds is None or odds < 1.20:
+            continue
+        try:
+            profit = BetResult(state).net_return(odds)
+        except (ValueError, TypeError):
+            continue
+        if timing_counts is not None:
+            timing_counts[timing] = timing_counts.get(timing, 0) + 1
+        totals[state][0] += 1
+        totals[state][1] += profit
     return {key: tuple(amounts) for key, amounts in totals.items()}
 
 
@@ -113,10 +150,11 @@ class LedgerSummary:
 
 def ledger(area: Path, shared_dir: Path | None = None) -> LedgerSummary:
     out = LedgerSummary()
-    sources = {f.name: f for f in sorted(shared_dir.glob("placed_bets_*.csv"))} if shared_dir else {}
-    sources.update({f.name: f for f in sorted((area / "defter").glob("placed_bets_*.csv"))})
+    roots = [area / "defter", *([shared_dir] if shared_dir else [])]
+    sources = sorted({f.resolve() for root in roots for f in root.glob("placed_bets_*.csv")
+                      if f.is_file() and f.resolve().parent == root.resolve()})
     coupons = collections.defaultdict(list)
-    for f in sources.values():
+    for f in sources:
         with f.open(encoding="utf-8-sig") as fh:
             for row in csv.DictReader(fh):
                 if (coupon_id := (row.get("coupon_id") or "").strip()):
@@ -144,11 +182,17 @@ def ledger(area: Path, shared_dir: Path | None = None) -> LedgerSummary:
     return out
 
 
-def to_markdown(days: list[Path], sel: dict, led: LedgerSummary, special: dict | None = None) -> str:
+def to_markdown(days: list[Path], sel: dict, led: LedgerSummary, special: dict | None = None,
+                *, timing_counts: dict | None = None) -> str:
     names = {"ev": "Beklenen değere göre", "p": "Olasılığa göre", "fiyat": "Fiyat türüne göre"}
     md = ["# Getiri raporu — hangi bahis gerçekten kazandırıyor?", "",
           f"Sonuçlanmış günler: {', '.join(d.name for d in days)}. Her seçim 1 birim, Nesine oranıyla (oran ≥ 1,20, "
-          "olasılık ≥ %50).", ""]
+          "olasılık ≥ %50). Bu tablolar varsayımsal getiridir, gerçekleşen ödeme değildir.", "",
+          "Başlangıç sonrası olduğu bilinen tahminler dışarıda. Zamanı veya maç kimliği doğrulanamayan "
+          "eski kayıtlar da bu tablolarda yer alabilir; bunlar maç öncesi başarı kanıtı değildir.", ""]
+    if timing_counts is not None:
+        md += [f"Zaman/maç kimliği mevcut: {timing_counts.get('prematch', 0)} seçim; "
+               f"doğrulanamayan eski kayıt: {timing_counts.get('unknown', 0)} seçim (tüm varsayımsal tablolar).", ""]
     if led.n:
         md += [f"**Oynanan kuponlar (defter):** {led.n} kupon; {led.settled_n} kesin sonuç, {led.won} kazanç · "
                f"kesin sonuç tutarı {led.stake:,.2f} TL · geri gelen {led.payout:,.2f} TL · "
@@ -167,7 +211,8 @@ def to_markdown(days: list[Path], sel: dict, led: LedgerSummary, special: dict |
         count = sum(n for n, _ in special.values())
         net = sum(profit for _, profit in special.values())
         md += ["## İade ve yarım sonuç içerebilen pazarlar", "",
-               f"Geçmiş tahmin testi: {count} tekil seçim, 1 birim üzerinden net {net:+.2f}, ROI {net / count:+.1%}. "
+               f"Geçmiş tahmin testi: {count} tekil seçim (oran ≥ 1,20; olasılık eşiği uygulanmaz), "
+               f"1 birim üzerinden net {net:+.2f}, ROI {net / count:+.1%}. "
                "Bu satır oynanmış bahis ödemesi değildir.", "",
                "| Sonuç | Seçim | Net birim |", "|---|---:|---:|"]
         labels = {"win": "Tam kazanç", "loss": "Tam kayıp", "push": "İade",
@@ -184,7 +229,11 @@ def main() -> None:
     days = day_dirs(area)
     out = area / "takip" / "getiri.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(to_markdown(days, selection_returns(days), ledger(area, ROOT / "reports" / "ledger"), stake_sensitive_returns(days)), encoding="utf-8")
+    timing_counts: dict[str, int] = {}
+    selections = selection_returns(days, timing_counts=timing_counts)
+    special = stake_sensitive_returns(days, timing_counts=timing_counts)
+    out.write_text(to_markdown(days, selections, ledger(area, ROOT / "reports" / "ledger"), special,
+                               timing_counts=timing_counts), encoding="utf-8")
     print(f"{len(days)} gün -> {out}")
 
 

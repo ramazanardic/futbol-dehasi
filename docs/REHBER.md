@@ -23,8 +23,9 @@ Araştırma çıktısında eşleşen form, lig sırası, dinlenme, son maçlar, 
 hava ve bahis verileri bulunur. Bulunamayan istatistikler eksik gösterilir. **Arşiv ve dosya yükleme** bölümünde
 geçmiş günleri açabilir, kupon hesaplayabilir ve kuponlarını kontrol edebilirsin.
 
-[Web paneli](https://quantfoot-terminal-ramazan.ramazanardic.chatgpt.site) yayımlanmış GitHub tahminlerini ve
-yerel terminalde indirilen araştırma JSON dosyasını gösterir. Canlı araştırma yerel Python motorunda yürür.
+[Web paneli](https://quantfoot-terminal-ramazan.ramazanardic.chatgpt.site) yerel terminalden indirilen araştırma JSON dosyasını açar. Özel GitHub deposunun ham dosyaları web panelinde oturum
+dışında otomatik açılmaz. Yetkili hesabınla gerekli dosyayı indirip panelde aç veya yerel terminali kullan.
+Canlı araştırma yerel Python motorunda yürür.
 
 ## Çalışma düzeni
 
@@ -37,7 +38,7 @@ yerel terminalde indirilen araştırma JSON dosyasını gösterir. Canlı araşt
   Kod bunu zorunlu `QUANTFOOT_AI=<klasör>` ile yapar (varsayılan yoktur). Başka bir yapay zekânın klasörü açılmaz, okunmaz; bağlayıcı kural: [AGENTS.md](../AGENTS.md).
 - **GitHub ortak ana depodur.** Kod değişiklikleri için PR açın ve `ci-tests` sonucunu kontrol edin.
   ChatGPT, istek üzerine hazırlanan günlük `mac_tahminleri.csv` ve `kuponlar.csv` dosyalarını
-  `tahminler/chatgbttahmin/<tarih>/` yolunda da yayımlar. Depo herkese açıktır.
+  `tahminler/chatgbttahmin/<tarih>/` yolunda da yayımlar. Özel depoya yalnız yetkili hesaplar erişebilir.
   Diğer yapay zekâlar için kendi klasör kuralları ve yayın izinleri geçerlidir.
   Ham analizler yerelde tutulur. Tahminler `reports/` veya `docs/data/` alanına yazılmaz.
 - **Değerlendirme ortaktır:** ertesi gün, istek üzerine `scripts/gun_degerlendirme.py --tarih <gün>` bütün yapay
