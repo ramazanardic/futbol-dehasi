@@ -135,3 +135,31 @@ def test_keep_good_reference_when_cache_file_is_broken(tmp_path, monkeypatch):
     for content in ("not json", json.dumps({"generated_utc":"2026-12-02T18:00:00","references":[]})):
         path.write_text(content)
         assert ng.global_references()==([],None)
+
+
+def test_lag_history_preserves_bulletin_receipt_and_never_backdates_reference(tmp_path):
+    now = datetime.now(timezone.utc)
+    capture = (now - timedelta(minutes=5)).isoformat()
+    kickoff = (now + timedelta(hours=1)).isoformat()
+    selection = {"key": "1|MS 1|0", "name": "MS 1", "odds": 1.85, "fair_prob": .6, "direct": True,
+                 "reference_members": [{"source": "Smarkets (borsa)", "at": capture}]}
+    m = {"code": 20, "kickoff_iso": kickoff, "nesine_captured_utc": capture, "status": "fiyatlandı",
+         "selections": [selection, {**selection, "key": "1|MS 2|0",
+          "reference_members": [{"source": "Smarkets (borsa)", "at": (now - timedelta(minutes=1)).isoformat()}]}]}
+    ng.record_history(tmp_path, [m, {**m, "code": 21, "nesine_captured_utc": None}])
+    row, = ng._history(tmp_path)
+    assert row["ts"] == capture
+    assert set(row["m"]) == {"20"}
+    assert set(row["m"]["20"]["s"]) == {"1|MS 1|0"}
+
+
+def test_conflicting_same_snapshot_is_not_saved_as_line_evidence(tmp_path):
+    now = datetime.now(timezone.utc)
+    capture = (now - timedelta(minutes=1)).isoformat()
+    selection = {"key": "1|MS 1|0", "odds": 1.85, "fair_prob": .6, "direct": True,
+                 "reference_members": [{"source": "Smarkets (borsa)", "at": capture}]}
+    row = {"code": 20, "kickoff_iso": (now + timedelta(hours=1)).isoformat(),
+           "nesine_captured_utc": capture, "status": "fiyatlandı",
+           "selections": [selection, {**selection, "odds": 1.77}]}
+    ng.record_history(tmp_path, [row])
+    assert ng._history(tmp_path) == []
