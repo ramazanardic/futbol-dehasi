@@ -427,9 +427,9 @@ def _regulation_history(game: dict) -> bool:
     return (int(parsed[1]) == int(parsed[2])) == (outcome in ("D", "T"))
 
 
-def research(event_id: str) -> dict | None:
-    """Research record for one ESPN event, or None when ESPN has no summary for it."""
-    s = _summary(event_id)
+def research(event_id: str, *, summary: dict | None = None) -> dict | None:
+    """Research record; optionally reuse the exact already-observed ESPN summary."""
+    s = summary if summary is not None else _summary(event_id)
     if not s:
         return None
     header = (s.get("header") or {}).get("competitions", [{}])[0]

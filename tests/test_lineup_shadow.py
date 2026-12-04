@@ -1,0 +1,117 @@
+from datetime import datetime, timedelta, timezone
+
+from quantfoot.evaluation.lineup_shadow import freeze, score
+
+NOW = datetime(2026, 12, 4, 19, tzinfo=timezone.utc)
+KO = NOW + timedelta(hours=1)
+BEFORE = NOW - timedelta(minutes=15)
+XI = tuple(tuple(f"{side}{i}" for i in range(11)) for side in ("a", "b"))
+
+
+def fields():
+    market = {"code": 7, "status": "fiyatlandı", "mu_home": 1.50, "mu_away": 1.0,
+              "kickoff_iso": KO.isoformat(), "research": {"espn_event": "9"},
+              "nesine_captured_utc": BEFORE.isoformat(), "analysis_generated_at": BEFORE.isoformat(),
+              "reference_members": [{"source": "Smarkets (borsa)", "at": BEFORE.isoformat()}]}
+    proof = {"source": "espn", "event_id": "9", "valid_historical_xis": 5, "current_xi_complete": True}
+    research = {"espn_event": "9", "teams": {"home": {"lineup_evidence": proof, "top_scorer_missing": True},
+                                              "away": {"lineup_evidence": proof.copy()}}}
+    return market, research
+
+
+def result(**kwargs):
+    return {"code": 7, "kickoff_iso": KO.isoformat(), "completed": True, "status": "MS",
+            "ht": [0, 0], "ft90": [0, 1], "result_observed_at": (KO + timedelta(hours=2)).isoformat()} | kwargs
+
+
+def test_paired_signal_changes_only_the_expected_goal_rate_and_scores_once():
+    match, research = fields()
+    pair = freeze(match, XI, research, NOW, NOW, NOW)
+    assert pair["base_mu"] == [1.5, 1.0]
+    assert pair["lineup_mu"][0] < pair["base_mu"][0]
+    assert pair["lineup_mu"][1] == 1.0
+    assert pair["lineup_p"][2] > pair["base_p"][2]
+    report = score([pair, pair], [result(), result()])
+    assert report["scored"] == report["shifted_scored"] == 1
+    assert report["mean_logloss_delta"] < 0
+    assert not report["promotion_allowed"]
+
+
+def test_pair_rejects_post_kickoff_price_after_first_seen_and_bad_coverage():
+    m, research = fields()
+    assert freeze(m, XI, research, NOW, NOW, KO) is None
+    assert freeze({**m, "nesine_captured_utc": NOW.isoformat()}, XI, research, NOW, NOW, NOW) is None
+    assert freeze({**m, "analysis_generated_at": KO.isoformat()}, XI, research, NOW, NOW, NOW) is None
+    research["teams"]["away"]["lineup_evidence"]["valid_historical_xis"] = 2
+    assert freeze(m, XI, research, NOW, NOW, NOW) is None
+
+
+def test_invalid_predictions_wrong_kickoffs_and_conflicting_results_do_not_score():
+    m, research = fields()
+    pair = freeze(m, XI, research, NOW, NOW, NOW)
+    assert score([{**pair, "base_p": [.9, .05, .05]}], [result()])["invalid_pairs"] == 1
+    assert score([pair], [result(kickoff_iso=(KO + timedelta(minutes=1)).isoformat())])["missing_final_result"] == 1
+    assert score([pair], [result(), result(ft90=[1, 0])])["conflicting_fixtures"] == 1
+    assert score([pair], [result(status="UZ")])["scored"] == 0
+    assert score([], [])["mean_brier_delta"] is None
+
+
+def test_manual_shadow_uses_the_same_confirmed_summary_and_does_not_touch_coupon(tmp_path, monkeypatch):
+    import json
+    import kupon_kontrol as K
+    import nesine_global as N
+    from quantfoot.data import match_research as M
+
+    now = datetime.now(timezone.utc)
+    ko, before = now + timedelta(minutes=60), now - timedelta(minutes=15)
+    date = now.date().isoformat()
+    m, research = fields()
+    m.update(kickoff_iso=ko.isoformat(), nesine_captured_utc=before.isoformat(), home="A", away="B")
+    m["reference_members"][0]["at"] = before.isoformat()
+    folder = tmp_path / date
+    folder.mkdir()
+    (folder / "nesine_global.json").write_text(json.dumps({"generated_at": before.isoformat(), "matches": [m]}))
+    coupon = folder / "kupon_active.json"
+    coupon.write_text("untouched")
+    monkeypatch.setattr(K, "AREA", tmp_path)
+    monkeypatch.setattr(K, "DAILY", tmp_path)
+    monkeypatch.setattr(K, "active_coupons", lambda _: {"active"})
+    leg = {"code": 7, "match": "A - B", "selection": "MS 1", "p_raw": .6, "coupons": ["active #1"],
+           "kickoff_iso": ko.isoformat(), "key": "k"}
+    monkeypatch.setattr(K, "coupon_legs", lambda _: {"selection": leg})
+    summary = {"header": {"id": "9", "competitions": [{"date": ko.isoformat(), "competitors": [
+        {"homeAway": "home", "team": {"id": "a"}}, {"homeAway": "away", "team": {"id": "b"}}]}]}}
+    monkeypatch.setattr(M, "_summary", lambda _: summary)
+    monkeypatch.setattr(M, "_starters", lambda _, team: [{"id": team+str(i)} for i in range(11)])
+
+    def get_research(event, *, summary):
+        assert event == "9" and summary is original_summary
+        return research
+
+    original_summary = summary
+    monkeypatch.setattr(M, "research", get_research)
+    monkeypatch.setattr(N, "analyze_day", lambda *a, **k: ([], {}, []))
+    out = tmp_path / "frozen.json"
+    K.cmd_ilk11(date, shadow_out=out)
+    packet = json.loads(out.read_text())
+    assert packet["checked_fixtures"] == len(packet["pairs"]) == 1
+    assert coupon.read_text() == "untouched"
+    import pytest
+    with pytest.raises(FileExistsError):
+        K.cmd_ilk11(date, shadow_out=out)
+
+
+def test_offline_cli_empty_input_reports_no_measurement(tmp_path):
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    packet, finals = tmp_path / "pairs.json", tmp_path / "finals.json"
+    packet.write_text('{"pairs":[]}')
+    finals.write_text("[]")
+    script = Path(__file__).resolve().parents[1] / "scripts" / "kadro_etki.py"
+    run = subprocess.run([sys.executable, str(script), "--tahmin", str(packet), "--sonuc", str(finals)],
+                         cwd=tmp_path, check=True, capture_output=True, text=True)
+    report = json.loads(run.stdout)
+    assert report["scored"] == 0 and report["mean_logloss_delta"] is None

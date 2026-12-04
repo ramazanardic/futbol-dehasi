@@ -420,16 +420,19 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
             f"{r['leg']['kickoff'][-5:]} {r['leg']['match']} {r['leg']['selection']}: {'; '.join(r['new_warn'])}" for r in fresh))
 
 
-def cmd_ilk11(date: str) -> list[dict]:
+def cmd_ilk11(date: str, *, shadow_out: Path | None = None) -> list[dict]:
     """Opt-in check: confirmed ESPN line-ups trigger one targeted, in-memory pricing batch."""
     if dt.date.fromisoformat(date).isoformat() != date:
         raise ValueError("date must be YYYY-MM-DD")
+    if shadow_out is not None and shadow_out.exists():
+        raise FileExistsError(shadow_out)
     from nesine_global import analyze_day
     from post_lineup_recheck import compare_leg, confirmed_xi, first_seen
     from quantfoot.data import match_research as mr
 
     now = dt.datetime.now(dt.timezone.utc)
-    index = _match_index(_load(DAILY / date / "nesine_global.json") or {})
+    original = _load(DAILY / date / "nesine_global.json") or {}
+    index = _match_index(original)
     active = active_coupons(date)
     eligible, reports, observed = [], [], {}
     for leg in coupon_legs(date).values():
@@ -443,18 +446,20 @@ def cmd_ilk11(date: str) -> list[dict]:
         event = str((m.get("research") or {}).get("espn_event") or "")
         cache_key = (leg["code"], event, kickoff)
         if cache_key not in observed:
+            summary = None
             try:
-                xi = confirmed_xi(mr._summary(event), event, kickoff, mr._starters) if event else None
+                summary = mr._summary(event) if event else None
+                xi = confirmed_xi(summary, event, kickoff, mr._starters) if event else None
             except Exception as exc:
                 logging.getLogger(__name__).warning("İlk 11 doğrulanamadı: %s", type(exc).__name__)
                 xi = None
-            observed[cache_key] = xi, dt.datetime.now(dt.timezone.utc)
-        xi, checked = observed[cache_key]
+            observed[cache_key] = xi, dt.datetime.now(dt.timezone.utc), summary
+        xi, checked, summary = observed[cache_key]
         if xi is None or checked >= kickoff:
             reports.append({"code": leg["code"], "match": leg["match"], "selection": leg["selection"],
                             "status": "lineup_unverified"})
         else:
-            eligible.append((leg, kickoff, m, xi, checked))
+            eligible.append((leg, kickoff, m, xi, checked, summary))
     if not eligible:
         return reports
 
@@ -463,8 +468,30 @@ def cmd_ilk11(date: str) -> list[dict]:
         old = _load(state_path)
         state = old if isinstance(old, dict) else {}
         checked = [(leg, kickoff, first_seen(state, m, kickoff, xi, seen))
-                   for leg, kickoff, m, xi, seen in eligible]
+                   for leg, kickoff, m, xi, seen, _ in eligible]
         _save_alert_state(state_path, state)
+    if shadow_out is not None:
+        from quantfoot.evaluation.lineup_shadow import METHOD, freeze
+
+        pairs, tried = [], set()
+        for (_, kickoff, m, xi, seen, summary), (_, _, first) in zip(eligible, checked):
+            key = (str(m["code"]), kickoff)
+            if key in tried:
+                continue
+            tried.add(key)
+            try:
+                with redirect_stdout(sys.stderr):
+                    research = mr.research(str(m["research"]["espn_event"]), summary=summary)
+                pair = freeze({**m, "analysis_generated_at": original.get("generated_at")},
+                              xi, research, first, seen, dt.datetime.now(dt.timezone.utc))
+            except Exception as exc:
+                logging.getLogger(__name__).warning("Gölge kadro verisi alınamadı: %s", type(exc).__name__)
+                continue
+            if pair is not None:
+                pairs.append(pair)
+        with shadow_out.open("x", encoding="utf-8") as f:
+            json.dump({"method": METHOD, "checked_fixtures": len(tried), "pairs": pairs}, f,
+                      ensure_ascii=True, allow_nan=False)
     try:
         with redirect_stdout(sys.stderr):
             new_rows, _, _ = analyze_day(dt.date.fromisoformat(date), verbose=False, with_research=False,
@@ -505,12 +532,17 @@ def main() -> None:
     k.add_argument("--sessiz", action="store_true", help="Pop-up / Telegram uyarısı gönderme")
     lineup = sub.add_parser("ilk11", help="Teyitli ilk 11 sonrası oranları kuponu değiştirmeden yeniden hesapla")
     lineup.add_argument("--date", default=betting_day())
+    lineup.add_argument("--golge-dosya", type=Path, help="Kadro etki testi için yeni yerel tahmin paketi")
     sub.add_parser("ozet")
     args = ap.parse_args()
     if args.cmd == "kontrol":
         cmd_kontrol(args.date, notify=not args.sessiz)
     elif args.cmd == "ilk11":
-        print(json.dumps({"checks": cmd_ilk11(args.date)}, ensure_ascii=True))
+        try:
+            checks = cmd_ilk11(args.date, shadow_out=args.golge_dosya)
+        except FileExistsError:
+            ap.error("Gölge dosyası mevcut; üzerine yazılmaz")
+        print(json.dumps({"checks": checks}, ensure_ascii=True))
     else:
         cmd_ozet()
 
