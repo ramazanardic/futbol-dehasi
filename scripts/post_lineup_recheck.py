@@ -7,6 +7,7 @@ import json
 import math
 
 from quantfoot.evaluation.forecast_timing import aware_timestamp
+from quantfoot.strategy.kupon_modu import is_known_sharp_ref
 
 MAX_AGE = timedelta(minutes=10)
 
@@ -64,7 +65,8 @@ def compare_leg(leg, kickoff, lineup_seen, now, fresh):
     old = old if old is not None and 0 < old < 1 else None
     row = {"code": leg["code"], "match": leg["match"], "selection": leg.get("selection"),
            "old_p": old, "new_p": None, "delta_pp": None, "odds": None,
-           "lineup_seen": lineup_seen.isoformat(), "status": "fresh_price_unverified"}
+           "lineup_seen": lineup_seen.isoformat(), "status": "fresh_price_unverified",
+           "comparison_kind": "market_refresh", "player_impact_measured": False}
     if not lineup_seen <= now < kickoff:
         row["status"] = "outside_prematch"
         return row
@@ -85,7 +87,7 @@ def compare_leg(leg, kickoff, lineup_seen, now, fresh):
         return row
     pick = picks[0]
     source, members = pick.get("clv_ref_source"), pick.get("reference_members")
-    if not isinstance(source, str) or not source or not isinstance(members, list) or len(members) != 1:
+    if not isinstance(source, str) or not is_known_sharp_ref(source) or not isinstance(members, list) or len(members) != 1:
         return row
     member = members[0]
     ref_at = aware_timestamp(member.get("at")) if isinstance(member, dict) else None

@@ -20,6 +20,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from quantfoot.data.fotmob import confirmed_starting_xis
 from quantfoot.paths import ai_area
 
 SCHEMA_VERSION = 1
@@ -137,9 +138,9 @@ def from_match(m: dict, day: str) -> dict[str, Any]:
                 seen_tm = set()
                 t["kesin_eksik"] = [x for x in tm_rows if x.get("oyuncu") and not (x["oyuncu"] in seen_tm or seen_tm.add(x["oyuncu"]))]
         fm_lu = (res.get("fotmob") or {}).get(f"{side}_lineup") or {}
-        if not t["muhtemel_11"] and isinstance(fm_lu, dict) and fm_lu.get("starters"):
+        if not (t.get("muhtemel_11") or {}).get("durum") and isinstance(fm_lu, dict) and fm_lu.get("starters"):
             t["muhtemel_11"] = {
-                "durum": "aciklandi" if (res.get("fotmob") or {}).get("lineup_type") in ("official", "confirmed", "standard") else "tahmini",
+                "durum": "aciklandi" if confirmed_starting_xis(res.get("fotmob")) else "tahmini",
                 "kaynak": "FotMob",
                 "oyuncular": list(fm_lu["starters"])[:11],
             }

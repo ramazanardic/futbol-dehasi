@@ -96,6 +96,29 @@ _STAT_KEYS = {"expected_goals": "xg", "total_shots": "shots", "ShotsOnTarget": "
               "BallPossesion": "possession", "BallPossession": "possession", "big_chance": "big_chances", "red_cards": "red"}
 
 
+def confirmed_starting_xis(parsed: dict) -> bool:
+    """Require explicit confirmation and two complete, disjoint provider-ID sets."""
+    if not isinstance(parsed, dict) or str(parsed.get("lineup_type") or "").casefold() not in {"official", "confirmed"}:
+        return False
+    squads = []
+    for side in ("home", "away"):
+        team = parsed.get(f"{side}_lineup")
+        players = team.get("starter_details") if isinstance(team, dict) else None
+        if not isinstance(players, list) or len(players) != 11:
+            return False
+        ids = set()
+        for player in players:
+            pid = player.get("player_id") if isinstance(player, dict) else None
+            text = str(pid).strip()
+            if not text.isascii() or not text.isdecimal() or not text.lstrip("0"):
+                return False
+            ids.add(text.lstrip("0"))
+        if len(ids) != 11:
+            return False
+        squads.append(ids)
+    return squads[0].isdisjoint(squads[1])
+
+
 def parse_details(payload: dict) -> dict[str, Any]:
     c = (payload or {}).get("content") or {}
     header = (payload or {}).get("header") or {}
@@ -132,6 +155,7 @@ def parse_details(payload: dict) -> dict[str, Any]:
                 rating = _num(perf.get("rating") if isinstance(perf, dict) else p.get("rating"))
                 starter_details.append({
                     "name": p.get("name"),
+                    "player_id": p.get("id") or p.get("playerId"),
                     "position_id": p.get("positionId"),
                     "usual_pos": p.get("usualPlayingPositionId"),
                     "rating": rating,

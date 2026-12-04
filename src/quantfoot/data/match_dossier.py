@@ -821,8 +821,9 @@ def render_markdown(d: dict[str, Any]) -> str:
         L += ["", f"## Hakem: {r['referee']} — bu sezon {r['matches']} maç, maç başı {r['yellow']} sarı (lig {r['league_yellow']}), "
                   f"{r['fouls']} faul, {r['goals']} gol (lig {r['league_goals']})"]
     fm = d.get("fotmob") or {}
+    from quantfoot.data.fotmob import confirmed_starting_xis
     if fm:
-        L += ["", f"## FotMob ({'kesin ilk 11' if fm.get('lineup_type') in ('official', 'confirmed', 'standard') else 'tahmini/eksik ilk 11'})"]
+        L += ["", f"## FotMob ({'kesin ilk 11' if confirmed_starting_xis(fm) else 'tahmini/eksik ilk 11'})"]
         for s in ("home", "away"):
             lu = fm.get(f"{s}_lineup") or {}
             if lu:
