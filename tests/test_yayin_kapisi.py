@@ -261,3 +261,34 @@ def test_cli_blocks_protected_model_commit_without_any_evidence(tmp_path, monkey
     monkeypatch.setattr(sys, "argv", ["gate", "--base", base, "--head", head])
     assert cli.main() == 1
     assert "KAPALI" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("path", [
+    "src/quantfoot/settings.py", "data/lig_yari_oranlari.csv", "data/lig_oranlari.csv"
+])
+def test_production_tuning_inputs_cannot_change_without_release_evidence(path, tmp_path, monkeypatch):
+    import subprocess
+    import sys
+
+    cli = _cli()
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=tmp_path, text=True).strip()
+
+    git("init", "-q")
+    git("config", "user.name", "Testing")
+    git("config", "user.email", "test@example.invalid")
+    source = tmp_path / path
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text("before\n", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-qm", "base")
+    base = git("rev-parse", "HEAD")
+    source.write_text("after\n", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-qm", "change")
+    head = git("rev-parse", "HEAD")
+    assert cli.fingerprint(base) != cli.fingerprint(head)
+    monkeypatch.setattr(sys, "argv", ["gate", "--base", base, "--head", head])
+    assert cli.main() == 1

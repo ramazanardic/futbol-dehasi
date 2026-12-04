@@ -23,6 +23,7 @@ import numpy as np
 import requests
 
 from quantfoot.data.arsiv import espn_completed_phase, espn_score_status
+from quantfoot.data.espn_goal_timeline import check_half_score
 from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution
 from quantfoot.markets.goal_markets import goal_probability
 
@@ -445,6 +446,61 @@ def _espn_regulation_periods(side: dict, phase: str) -> tuple[int | None, int | 
     return (read(rows[0]) if rows else None, read(rows[1]) if len(rows) > 1 else None)
 
 
+def parse_espn_score_evidence(data: dict, event_id: str | None = None) -> dict:
+    """Read ESPN regulation evidence, separating HT uncertainty from FT uncertainty."""
+    rec: dict = {"completed": False, "status": None}
+    header = data.get("header") if isinstance(data, dict) else None
+    if not isinstance(header, dict):
+        return rec
+    competitions = header.get("competitions")
+    if not isinstance(competitions, list) or len(competitions) != 1 or not isinstance(competitions[0], dict):
+        return rec
+    comp = competitions[0]
+    if event_id is not None and any(
+        obj.get("id") is not None and str(obj["id"]) != str(event_id) for obj in (header, comp)
+    ):
+        return rec
+    status = comp.get("status")
+    st = status.get("type") if isinstance(status, dict) else None
+    if not isinstance(st, dict):
+        return rec
+    phase = espn_completed_phase(st)
+    rec["status"] = phase or st.get("name") or st.get("detail")
+    if phase is None or comp.get("wasSuspended") is True:
+        return rec
+    competitors = comp.get("competitors")
+    if not isinstance(competitors, list) or len(competitors) != 2:
+        return rec
+    sides = {side.get("homeAway"): side for side in competitors if isinstance(side, dict)}
+    if set(sides) != {"home", "away"}:
+        return rec
+    h, a = sides["home"], sides["away"]
+    h1, h2 = _espn_regulation_periods(h, phase)
+    a1, a2 = _espn_regulation_periods(a, phase)
+    half = _pair((h1, a1))
+    by_period = (h1 + h2, a1 + a2) if None not in (h1, h2, a1, a2) else None
+    totals = _pair((_espn_count(h.get("score")), _espn_count(a.get("score")))) if phase == "FT" else None
+    if by_period is not None and totals is not None and by_period != totals:
+        rec["result_conflict"] = True
+        return rec
+    ft = by_period or totals
+    if ft is None:
+        return rec
+    if half is not None and any(x > y for x, y in zip(half, ft)):
+        rec["result_conflict"] = True
+        return rec
+    evidence = check_half_score(data, comp, sides, half, ft)
+    if evidence == "ft_conflict":
+        rec["result_conflict"] = True
+        return rec
+    if evidence in {"ht_conflict", "unverified_zero"}:
+        half = None
+    rec.update(completed=True, ht=list(half) if half is not None else None, ft90=list(ft), ht_evidence=evidence)
+    if phase == "FT":
+        rec.update(parse_espn_boxscore(data))
+    return rec
+
+
 def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 15.0) -> dict:
     """Fetch explicit regulation score evidence, and FT-only boxscore counts."""
     rec: dict = {"completed": False, "status": None}
@@ -456,40 +512,7 @@ def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 1
             r = requests.get(ESPN_SUMMARY.format(slug=s), params={"event": event_id}, timeout=timeout)
             if r.status_code != 200:
                 continue
-            data = r.json()
-            comp = data["header"]["competitions"][0]
-            st = comp["status"]["type"]
-            if not isinstance(st, dict):
-                continue
-            phase = espn_completed_phase(st)
-            rec["status"] = phase or st.get("name") or st.get("detail")
-            if phase is None:
-                return rec
-            competitors = comp.get("competitors")
-            if not isinstance(competitors, list) or len(competitors) != 2:
-                return rec
-            sides = {side.get("homeAway"): side for side in competitors if isinstance(side, dict)}
-            if set(sides) != {"home", "away"}:
-                return rec
-            h, a = sides["home"], sides["away"]
-            h1, h2 = _espn_regulation_periods(h, phase)
-            a1, a2 = _espn_regulation_periods(a, phase)
-            half = _pair((h1, a1))
-            by_period = (h1 + h2, a1 + a2) if None not in (h1, h2, a1, a2) else None
-            totals = _pair((_espn_count(h.get("score")), _espn_count(a.get("score")))) if phase == "FT" else None
-            if by_period is not None and totals is not None and by_period != totals:
-                rec["result_conflict"] = True
-                return rec
-            ft = by_period or totals
-            if ft is None:
-                return rec
-            if half is not None and any(x > y for x, y in zip(half, ft)):
-                rec["result_conflict"] = True
-                return rec
-            rec.update(completed=True, ht=list(half) if half is not None else None, ft90=list(ft))
-            if phase == "FT":
-                rec.update(parse_espn_boxscore(data))
-            return rec
+            return parse_espn_score_evidence(r.json(), event_id)
         except (requests.RequestException, ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
             return {"completed": False, "status": f"hata: {exc}"}
     return rec

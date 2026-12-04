@@ -60,18 +60,16 @@ def run_from_walkforward(path: Path) -> list[GateDecision]:
                 source=item.get("source", path.name),
             )
         )
-    # If compact decisions already computed by the walk-forward script:
+    # A compact historical report is descriptive, not independent raw proof.
     if not decisions and payload.get("gate"):
         for g in payload["gate"]:
-            extra = g.get("extra") or {}
-            evidence = extra.get("inference_unit") == "fixture" and extra.get("n_fixtures") == g.get("n")
             decisions.append(
                 GateDecision(
-                    promote=bool(g["promote"]) and evidence,
-                    reason=(g["reason"] if evidence or not g["promote"] else
-                            "eski raporun maç kimliği kanıtı yetersiz; yeniden hesapla"),
-                    n=int(g["n"]),
+                    promote=False,
+                    reason="özet araştırma raporu; ham (tahmin, sonuç, maç kimliği) çiftleri olmadan terfi yok",
+                    n=int(g.get("n", 0)),
                     source=g.get("source", path.name),
+                    extra={"prior_research_claim": g.get("promote") is True},
                 )
             )
     return decisions
@@ -81,16 +79,16 @@ def render(decisions: list[GateDecision], title: str) -> str:
     lines = [
         f"# {title}",
         "",
-        "Kural: yeni katman ancak holdout'ta log-loss %95 GA ile düşerse ve Brier güvenle kötüleşmezse üretime alınır.",
-        "Yalnız özet istatistik varsa güven aralığı kurulamaz; terfi yoktur.",
+        "Araştırma ön elemesi: ham çiftlerde log-loss %95 GA ile düşmeli ve Brier güvenle kötüleşmemeli.",
+        "Yalnız özet istatistik varsa terfi kanıtı yoktur. Bu rapor modeli yayına almaz; üretim için 21 aileli yayın kontrolü gerekir.",
         "",
-        "| Kaynak | n | Terfi | Gerekçe |",
+        "| Kaynak | n | Ön eleme | Gerekçe |",
         "|---|---:|---|---|",
     ]
     for d in decisions:
         lines.append(_decision_row(d))
     n_yes = sum(1 for d in decisions if d.promote)
-    lines += ["", f"Terfi: {n_yes} / {len(decisions)}.", ""]
+    lines += ["", f"Araştırma ön elemesini geçen: {n_yes} / {len(decisions)}.", ""]
     return "\n".join(lines)
 
 

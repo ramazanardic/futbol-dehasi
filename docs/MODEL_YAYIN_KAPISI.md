@@ -1,6 +1,6 @@
 # Model yayın kapısı
 
-Eski `kabul_kapisi` araştırma raporu olarak kalır. Yeni kontrol GitHub PR'ında korunan model ağacı değişirse çalışır. Modeli etkinleştirmez. Ana dalda `model-release` kontrolü zorunlu yapılmadan GitHub'ın birleştirmeyi otomatik engellediği varsayılmamalı. Bu kapsam model/pazar kaynakları, Nesine fiyat/olasılık motoru ve kalibrasyon dosyalarıdır; düzenli dönen ClubElo referansı ve diğer veri güncellemeleri bu kontrolün dışında.
+Eski `kabul_kapisi` araştırma raporu olarak kalır. Yeni kontrol GitHub PR'ında korunan model ağacı değişirse çalışır. Modeli etkinleştirmez. Ana dalda `model-release` kontrolü zorunlu yapılmadan GitHub'ın birleştirmeyi otomatik engellediği varsayılmamalı. Bu kapsam model/pazar kaynakları, ortak tahmin ayarları, lig ve devre öncül tabloları, Nesine fiyat/olasılık motoru ve kalibrasyon dosyalarıdır; düzenli dönen ClubElo referansı ve diğer veri güncellemeleri bu kontrolün dışında.
 
 ## 1. Maçlardan önce
 

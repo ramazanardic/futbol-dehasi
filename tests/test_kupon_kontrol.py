@@ -421,7 +421,7 @@ def test_all_coupon_legs_today_covers_every_build(tmp_path, monkeypatch):
 def test_deep_research_refreshes_a_summary_cached_before_kickoff(monkeypatch):
     dr = _load("derin_arastirma")
     pre = {"header": {"competitions": [{"status": {"type": {"completed": False}}, "competitors": []}]}}
-    post = {"header": {"competitions": [{"status": {"type": {"completed": True}}, "competitors": [
+    post = {"header": {"competitions": [{"status": {"type": {"completed": True, "name": "STATUS_FULL_TIME"}}, "competitors": [
         {"team": {"id": "1", "displayName": "A"}, "homeAway": "home", "linescores": [{"displayValue": "1"}, {"displayValue": "0"}]},
         {"team": {"id": "2", "displayName": "B"}, "homeAway": "away", "linescores": [{"displayValue": "0"}, {"displayValue": "2"}]}]}]}}
     monkeypatch.setattr(dr, "espn", lambda path, ttl=None, **kw: pre if ttl is None else post)

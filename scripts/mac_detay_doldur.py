@@ -80,7 +80,17 @@ def load_source(kaynak: str, ham: Path | None, esle: dict[str, str] | None) -> l
                     r = json.loads(ln)
                     if ("st" in r or "durum" in r) and espn_score_status(r.get("st") or r.get("durum")) != "FT":
                         continue
+                    if r.get("result_conflict"):
+                        continue
                     al = {col: r[k] for k, col in ESPN_FIELDS.items() if r.get(k) is not None}
+                    # Legacy downloads lack timeline evidence; do not restore the zero placeholder.
+                    if r.get("ht_evidence") in {"ht_conflict", "unverified_zero"} or (
+                        (r.get("ht_h"), r.get("ht_a")) == (0, 0)
+                        and (r.get("hg"), r.get("ag")) != (0, 0)
+                        and r.get("ht_evidence") != "timeline"
+                    ):
+                        al.pop("HTHome", None)
+                        al.pop("HTAway", None)
                     out.append({"div": div, "d": r["d"], "h": r["h"], "a": r["a"], "hg": r["hg"], "ag": r["ag"], "alanlar": al})
     return out
 

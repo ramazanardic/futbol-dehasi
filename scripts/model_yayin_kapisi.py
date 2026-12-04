@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.evaluation.yayin_kapisi import _stamp, digest, evaluate  # noqa: E402
 
-ROOTS = ("src/quantfoot/models", "src/quantfoot/markets", "data/calibration", "scripts/nesine_global.py")
+ROOTS = ("src/quantfoot/models", "src/quantfoot/markets", "src/quantfoot/settings.py",
+         "data/calibration", "data/lig_yari_oranlari.csv", "data/lig_oranlari.csv",
+         "scripts/nesine_global.py")
 RELEASE = "data/model_release"
 PLAN_FIELDS = ("schema", "baseline_revision", "candidate_revision", "primary_probe", "plan_utc",
                "baseline_training_end_utc", "candidate_training_end_utc", "batch_names")
