@@ -376,11 +376,11 @@ def _merge_score_result(previous: dict | None, incoming: dict) -> dict:
         return incoming
     prior = confirmed_result_scores(previous)
     current = confirmed_result_scores(incoming)
-    from quantfoot.data.fixture_time import fixture_teams, recorded_kickoff
-    old_teams = fixture_teams(previous.get("home"), previous.get("away"))
-    new_teams = fixture_teams(incoming.get("home"), incoming.get("away"))
+    from quantfoot.data.fixture_time import fixture_result_names, recorded_kickoff
     old_ko, new_ko = recorded_kickoff(previous), recorded_kickoff(incoming)
-    wrong_fixture = (old_teams and new_teams and old_teams != new_teams) or (old_ko and new_ko and old_ko != new_ko)
+    names = {side: [fixture_result_names(r, side) for r in (previous, incoming)] for side in ("home", "away")}
+    wrong_teams = any(a and b and {x.casefold() for x in a}.isdisjoint(x.casefold() for x in b) for a, b in names.values())
+    wrong_fixture = wrong_teams or (old_ko and new_ko and old_ko != new_ko)
     if (wrong_fixture or previous.get("result_conflict") or incoming.get("result_conflict")
             or (prior and current and prior != current)):
         return {"completed": False, "status": "çelişkili", "result_conflict": True}
@@ -394,11 +394,39 @@ def _merge_score_result(previous: dict | None, incoming: dict) -> dict:
         for field in ("home", "away", "kickoff_iso"):
             if field not in merged and field in other:
                 merged[field] = other[field]
+        for side, (earlier, later) in names.items():
+            alternates = [n for n in dict.fromkeys((*earlier, *later)) if n != merged.get(side)]
+            if alternates:
+                merged[f"{side}_aliases"] = alternates
         dates = sorted(set(previous.get("fixture_dates") or []) | set(incoming.get("fixture_dates") or []))
         if dates:
             merged["fixture_dates"] = dates
         return merged
     return previous if prior else incoming
+
+
+def _result_fixture(row: dict) -> dict:
+    from quantfoot.data.fixture_time import fixture_time
+
+    evidence = {}
+    for side, keys in (("home", ("HT", "HTTR", "HN")), ("away", ("AT", "ATTR", "AN"))):
+        labels = list(dict.fromkeys(row[k].strip() for k in keys if isinstance(row.get(k), str) and row[k].strip()))
+        if labels:
+            evidence[side] = labels[0]
+            if len(labels) > 1:
+                evidence[f"{side}_aliases"] = labels[1:]
+    clocks = [row[k] for k in ("matchDate", "MD") if row.get(k) not in (None, "")]
+    times = {stamp for value in clocks if (stamp := fixture_time(value)) is not None}
+    if (millis := _score_integer(row.get("ESD"))) is not None and millis > 10**11:
+        try:
+            times.add(dt.datetime.fromtimestamp(millis / 1000, tz=dt.timezone.utc))
+        except (ValueError, OSError, OverflowError):
+            pass
+    if len(times) > 1 or (clocks and not times):
+        return {**evidence, "result_conflict": True}
+    if times:
+        evidence["kickoff_iso"] = min(times).astimezone(TSI).isoformat()
+    return evidence
 
 
 def parse_results(payload: dict) -> dict[int, dict]:
@@ -415,16 +443,9 @@ def parse_results(payload: dict) -> dict[int, dict]:
         if not isinstance(m, dict) or (code := _score_integer(m.get("C"))) is None:
             continue
         status = m.get("ST")
-        rec = {"completed": False, "status": status}
-        if isinstance(m.get("HN"), str) and isinstance(m.get("AN"), str) and m["HN"].strip() and m["AN"].strip():
-            rec.update(home=m["HN"], away=m["AN"])
-        if (millis := _score_integer(m.get("ESD"))) is not None and millis > 10**11:
-            try:
-                rec["kickoff_iso"] = dt.datetime.fromtimestamp(millis / 1000, tz=TSI).isoformat()
-            except (ValueError, OSError, OverflowError):
-                pass
+        rec = {"completed": False, "status": status, **_result_fixture(m)}
         ht, ft90 = finished_score_pairs(m)
-        if ht is not None and ft90 is not None and all(h <= f for h, f in zip(ht, ft90)):
+        if not rec.get("result_conflict") and ht is not None and ft90 is not None and all(h <= f for h, f in zip(ht, ft90)):
             rec.update(completed=True, ht=list(ht), ft90=list(ft90))
         out[code] = _merge_score_result(out.get(code), rec)
     return out

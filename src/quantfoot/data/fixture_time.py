@@ -14,11 +14,13 @@ EASTERN = ZoneInfo("America/New_York")
 KICKOFF_FIELDS = ("kickoff_iso", "kickoff_utc", "ko", "kickoff")
 
 
+def _team_name(value) -> str:
+    return " ".join(unicodedata.normalize("NFKC", value).casefold().split()) if isinstance(value, str) else ""
+
+
 def fixture_teams(home: str | None, away: str | None) -> tuple[str, str] | None:
     """Retain squad/age tokens; compare names, not fuzzy aliases or team prefixes."""
-    def clean(value):
-        return " ".join(unicodedata.normalize("NFKC", value).casefold().split()) if isinstance(value, str) else ""
-    h, a = clean(home), clean(away)
+    h, a = _team_name(home), _team_name(away)
     return (h, a) if h and a else None
 
 
@@ -55,13 +57,22 @@ def recorded_kickoff(item: Mapping) -> dt.datetime | None:
     return None
 
 
+def fixture_result_names(record: Mapping, side: str) -> tuple[str, ...]:
+    """Only accept the provider's explicit alternatives for this same event and side."""
+    aliases = record.get(f"{side}_aliases")
+    if not isinstance(aliases, (tuple, list)):
+        aliases = []
+    return tuple(dict.fromkeys(v.strip() for v in [record.get(side), *aliases]
+                               if isinstance(v, str) and v.strip()))
+
+
 def result_matches_fixture(row: Mapping, result: Mapping, *, require_evidence: bool = False) -> bool:
     """Refuse known mismatches; certified reports/corrections require independent fixture evidence."""
     if not isinstance(result, Mapping):
         return False
     teams = fixture_teams(row.get("home"), row.get("away")) or teams_from_match(row.get("match") or row.get("mac"))
-    result_teams = fixture_teams(result.get("home"), result.get("away"))
-    if result_teams is not None and teams is not None and teams != result_teams:
+    h_names, a_names = ({_team_name(v) for v in fixture_result_names(result, side)} for side in ("home", "away"))
+    if teams and ((h_names and teams[0] not in h_names) or (a_names and teams[1] not in a_names)):
         return False
     ko = recorded_kickoff(row)
     result_ko = recorded_kickoff(result)
@@ -77,7 +88,7 @@ def result_matches_fixture(row: Mapping, result: Mapping, *, require_evidence: b
         same_clock = bool(match_date and isinstance(dates, (list, tuple)) and match_date in dates)
         if match_date and dates and not same_clock:
             return False
-    return not require_evidence or bool(teams and result_teams == teams and same_clock)
+    return not require_evidence or bool(teams and teams[0] in h_names and teams[1] in a_names and same_clock)
 
 
 def provider_dates(times: Iterable, zones: tuple[dt.tzinfo, ...],
