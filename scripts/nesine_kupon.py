@@ -46,6 +46,7 @@ from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_
 from kupon_dosyalari import STAGE_ENV, build_coupon_files, coupon_group as coupon_group, publish_coupon_files, staging_area  # noqa: E402
 import kupon_calisma_kaydi as RK  # noqa: E402
 from quantfoot.data.fixture_time import fixture_teams, teams_from_match  # noqa: E402
+from quantfoot.data.probability_consistency import BTTS_EVENTS, btts_conflicts, canonical_btts  # noqa: E402
 from quantfoot.paths import ai_name  # noqa: E402
 
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
@@ -449,7 +450,19 @@ def candidates(
         has_diag_ctx = any(
             x is not None for x in (mu_home, mu_away, ref_card_z, consensus_kl)
         ) or home_gk1_out or away_gk1_out or home_top_scorer_out or away_top_scorer_out or dead_rubber or bool(res.get("flags")) or bool(m.get("steam_1x2"))
+        raw_bad = btts_conflicts(m["selections"])
+        calibrated_btts = [
+            {"name": s["name"], "fair_prob": calibrate_market_probability(
+                s["name"], calibrated_probability(s["fair_prob"], bool(s.get("direct")), calibration),
+                m.get("league"), mcal, direct=bool(s.get("direct")))}
+            for s in m["selections"]
+            if canonical_btts(s.get("name", ""))[0] in BTTS_EVENTS
+        ]
+        calibrated_bad = btts_conflicts(calibrated_btts)
         for s in m["selections"]:
+            canonical = canonical_btts(s.get("name", ""))[0]
+            if canonical in raw_bad or canonical in calibrated_bad:
+                continue  # a logical impossibility must not enter coupon or single-pick candidate pools
             age = price_age_hours(m, now, s)
             if (mode is not None and age is None) or (age is not None and not 0 <= age <= age_limit):
                 continue  # require appropriately fresh evidence for this selection, not another market

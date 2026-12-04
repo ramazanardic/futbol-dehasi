@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data.fixture_time import EASTERN, UTC, fixture_time, provider_dates, recorded_kickoff  # noqa: E402
 from quantfoot.data.match_dossier import select_named_fixture  # noqa: E402
-from quantfoot.evaluation.settlement import settle_selection  # noqa: E402
+from quantfoot.evaluation.settlement import parse_espn_score_evidence, settle_selection  # noqa: E402
 from quantfoot.markets.market_diagnosis import diagnose_selection  # noqa: E402
 from quantfoot.paths import LazyAiArea  # noqa: E402
 
@@ -102,12 +102,14 @@ def half_scores(slug: str, event_id: str) -> dict | None:
             s = espn("all/summary", 0.0, event=event_id)
     try:
         comp = s["header"]["competitions"][0]
-        if not comp["status"]["type"].get("completed"):
+        score = parse_espn_score_evidence(s, event_id)
+        if score["status"] not in {"FT", "AET", "PEN"} or not score.get("completed") or score.get("ht") is None:
             return None
         out = {}
         for c in comp["competitors"]:
-            ls = c.get("linescores") or []
-            out[c["team"]["id"]] = (int(ls[0]["displayValue"]), int(ls[1]["displayValue"]), c["homeAway"], c["team"]["displayName"])
+            i = 0 if c["homeAway"] == "home" else 1
+            first = score["ht"][i]
+            out[c["team"]["id"]] = (first, score["ft90"][i] - first, c["homeAway"], c["team"]["displayName"])
         return out if len(out) == 2 else None
     except (KeyError, IndexError, TypeError, ValueError):
         return None

@@ -98,8 +98,8 @@ def test_scan_once_offline(tmp_path):
     satu = next(e for e in nes["sg"]["EA"] if "Satu" in e["HN"])
     # maç öncesi bültende aynı kod: güçlü ev favorisi, düşük gol beklentisi
     pre = {"sg": {"EA": [{"TYPE": 1, "C": satu["C"], "HN": satu["HN"], "AN": satu["AN"], "ESD": 1795251600000,
-                          "MA": [{"MTID": 1, "OCA": [{"N": 1, "O": 1.6}, {"N": 2, "O": 3.8}, {"N": 3, "O": 5.0}]},
-                                 {"MTID": 12, "OCA": [{"N": 1, "O": 1.7}, {"N": 2, "O": 2.05}]}]}]}}
+                          "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 1.6}, {"N": 2, "O": 3.8}, {"N": 3, "O": 5.0}]},
+                                 {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.7}, {"N": 2, "O": 2.05}]}]}]}}
     calls = []
 
     def fetch(url, params, timeout):

@@ -48,8 +48,8 @@ def test_parse_minimal_payload():
     ts = int(dt.datetime(2026, 11, 19, 20, 0, tzinfo=dt.timezone.utc).timestamp() * 1000)
     payload = {"sg": {"EA": [{
         "C": 123, "HN": "Ev Takım", "AN": "Dep Takım", "TYPE": 1, "ESD": ts, "LC": 5,
-        "MA": [{"MTID": 1, "MBS": 1, "SOV": 0.0, "OCA": [{"N": 1, "O": 2.0}, {"N": 2, "O": 3.2}, {"N": 3, "O": 3.6}]},
-               {"MTID": 12, "MBS": 1, "SOV": 2.5, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.9}]}],
+        "MA": [{"MTID": 1, "MS": 1, "MBS": 1, "SOV": 0.0, "OCA": [{"N": 1, "O": 2.0}, {"N": 2, "O": 3.2}, {"N": 3, "O": 3.6}]},
+               {"MTID": 12, "MS": 1, "MBS": 1, "SOV": 2.5, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.9}]}],
     }], "LA": [{"LID": 5, "N": "Test Ligi"}]}}
     ev = parse_bulletin(payload)[0]
     assert ev.odds_of("MS 1") == 2.0 and ev.odds_of("2.5 Üst") == 1.9
@@ -78,3 +78,14 @@ def test_invalid_odds_do_not_interrupt_other_bulletin_selections_or_events(bad):
 def test_closed_or_duplicate_outcomes_are_not_counted_in_market_margin():
     assert market_overrounds(_bulletin_odds_fixture(1.5, status=0), defs=DEFS)["Maç Sonucu"]["n"] == 1
     assert market_overrounds(_bulletin_odds_fixture(1.5, duplicate=True), defs=DEFS)["Maç Sonucu"]["n"] == 1
+
+
+@pytest.mark.parametrize("status", [None, "", "1", 1., True, 2, 0, -1, "missing"])
+def test_bulletin_does_not_assume_an_unknown_market_is_open(status):
+    payload = _bulletin_odds_fixture(1.65, status=status)
+    market = payload["sg"]["EA"][0]["MA"][0]
+    if status == "missing":
+        market.pop("MS")
+    first, second = parse_bulletin(payload, DEFS)
+    assert not first.selections and len(second.selections) == 3
+    assert market_overrounds(payload, defs=DEFS)["Maç Sonucu"]["n"] == 1

@@ -260,6 +260,11 @@ def _decimal_odds(value: object) -> float | None:
     return odds if math.isfinite(odds) and odds > 1.0 else None
 
 
+def _market_open(row: object) -> bool:
+    """Only an explicit provider open status is affirmative evidence."""
+    return isinstance(row, dict) and type(row.get("MS")) is int and row["MS"] == 1
+
+
 def parse_bulletin(payload: dict, defs: dict[int, dict] | None = None) -> list[NesineEvent]:
     """Football events (TYPE 1) with translated selections."""
     defs = defs or load_market_definitions()
@@ -270,11 +275,11 @@ def parse_bulletin(payload: dict, defs: dict[int, dict] | None = None) -> list[N
         ko = dt.datetime.fromtimestamp(e["ESD"] / 1000, tz=TSI)
         ev = NesineEvent(code=int(e["C"]), home=e.get("HN", ""), away=e.get("AN", ""), kickoff=ko, league_code=int(e.get("LC", 0)))
         for m in e.get("MA", []):
-            mtid = int(m["MTID"])
-            if m.get("MS", 1) != 1:
+            if not _market_open(m):
                 # MS = market status: 0 = closed / suspended on Nesine (not offered on the site) although the feed still
                 # carries its last odds (20 Nov: Sumgayit - Sabah 2,5 Alt/Üst had MS 0 and still entered a coupon)
                 continue
+            mtid = int(m["MTID"])
             for oc in m.get("OCA", []):
                 odds = _decimal_odds(oc.get("O")) if isinstance(oc, dict) else None
                 if odds is None:
@@ -315,7 +320,7 @@ def market_overrounds(payload: dict, codes: set[int] | None = None, defs: dict[i
         if e.get("TYPE") != 1 or (codes is not None and int(e["C"]) not in codes):
             continue
         for m in e.get("MA", []):
-            if m.get("MS", 1) != 1:
+            if not _market_open(m):
                 continue
             d = defs.get(int(m["MTID"]))
             if not d or len(d["outcomes"]) < 2:

@@ -128,3 +128,22 @@ def test_paired_diff_ci_zero_for_identical():
     m = paired_diff_ci(p, p, y, kind="logloss", n_boot=100, seed=0)
     assert m.diff == pytest.approx(0.0, abs=1e-12)
     assert m.ci_low <= 0 <= m.ci_high or (m.ci_low == m.ci_high == 0)
+
+
+def test_compact_legacy_summary_never_authorizes_promotion(tmp_path):
+    import importlib.util
+    import json
+    from pathlib import Path
+
+    sp = importlib.util.spec_from_file_location(
+        "research_gate_cli", Path(__file__).resolve().parents[1] / "scripts" / "kabul_kapisi.py"
+    )
+    cli = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(cli)
+    report = tmp_path / "summary.json"
+    report.write_text(json.dumps({"gate": [{"promote": True, "n": 300, "reason": "summary only",
+                                           "extra": {"inference_unit": "fixture", "n_fixtures": 300}}]}),
+                      encoding="utf-8")
+    [decision] = cli.run_from_walkforward(report)
+    assert decision.promote is False and decision.extra["prior_research_claim"] is True
+    assert "terfi yok" in decision.reason
