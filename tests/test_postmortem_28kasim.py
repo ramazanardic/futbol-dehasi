@@ -11,7 +11,7 @@ from quantfoot.evaluation.leg_grading import grade
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration
 
 ROOT = Path(__file__).resolve().parents[1]
-BITTI = {"state": "bitti", "ht": [0, 2], "ft": [0, 4]}  # Man Utd 0-4 Brentford (İY 0-2)
+BITTI = {"state": "bitti", "status": "FT", "ht": [0, 2], "ft": [0, 4]}  # Man Utd 0-4 Brentford (İY 0-2)
 
 
 @pytest.mark.parametrize("name,market,sel,expected", [
@@ -32,13 +32,13 @@ def test_grade_fixed_markets(name, market, sel, expected):
 
 
 def test_half_markets_need_half_time():
-    r = {"state": "bitti", "ht": None, "ft": [2, 1]}
+    r = {"state": "bitti", "status": "FT", "ht": None, "ft": [2, 1]}
     assert grade({"name": "Ev Her İki Yarıyı Kazanır", "market": "", "sel": ""}, r) is None
     assert grade({"name": "Ev İki Yarıda Gol", "market": "", "sel": ""}, r) is None
 
 
 def test_one_one_draw_half_wins():
-    r = {"state": "bitti", "ht": [1, 0], "ft": [2, 2]}  # ev 1. yarıyı kazandı, 2. yarıyı kaybetti
+    r = {"state": "bitti", "status": "FT", "ht": [1, 0], "ft": [2, 2]}  # ev 1. yarıyı kazandı, 2. yarıyı kaybetti
     assert grade({"name": "Ev En Az Bir Yarıyı Kazanır", "market": "", "sel": ""}, r) is True
     assert grade({"name": "Ev Her İki Yarıyı Kazanır", "market": "", "sel": ""}, r) is False
 

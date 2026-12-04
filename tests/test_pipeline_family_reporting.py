@@ -75,7 +75,7 @@ def test_daily_scores_come_from_current_bulletin_not_code_only_archive(tmp_path,
     date = "2026-12-04"
     out = tmp_path / date
     out.mkdir()
-    m = dict(_match(), reference="Pinnacle", score_dist={"ft": {"1-1": .18}, "htft": {"0/0": .23}},
+    m = dict(_match(), reference="Pinnacle", ref_fetched_utc=dt.datetime.now(ng.TSI).isoformat(), score_dist={"ft": {"1-1": .18}, "htft": {"0/0": .23}},
              price_tier="keskin", fair_1x2=[.35,.40,.25], mu_home=1.0, mu_away=1.0)
     (out / "nesine_global.json").write_text(json.dumps({"generated_at": "2026-12-04T10:00:00+03:00","matches": [m]}))
     (out / ng.PREDICTIONS_FILE).write_text(json.dumps({"19":{"dist": {"ft":{"9-9":.33}}}}))

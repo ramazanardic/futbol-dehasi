@@ -659,6 +659,8 @@ def fetch_matchday_absences(
     Each element in ``matches`` should have ``code`` (or index), ``league``, ``home``, ``away``.
     Returns ``{code: {"home": club_rec | None, "away": club_rec | None, "alerts": [...]}}``.
     """
+    from quantfoot.data.match_dossier import name_similarity
+
     match_list = list(matches)
     needed_codes: set[str] = set()
     for m in match_list:
@@ -702,22 +704,31 @@ def fetch_matchday_absences(
 
             key = m.get("code", idx)
             pair: dict[str, Any] = {"home": None, "away": None}
+            assignments = {}
             for side, qname in (("home", m.get("home", "")), ("away", m.get("away", ""))):
-                best_cid, best_sc = None, 0.0
-                for cid, cinfo in pool_clubs.items():
-                    sc = _name_sim(qname, cinfo["name"])
-                    if sc > best_sc:
-                        best_sc, best_cid = sc, cid
-                if best_cid and best_sc >= min_sim:
-                    injs = pool_inj.get(best_cid, [])
-                    suss = pool_sus.get(best_cid, [])
-                    pair[side] = {
-                        "club_info": {**pool_clubs[best_cid], "match_sim": round(best_sc, 3)},
-                        "injuries": injs,
-                        "suspensions": suss,
-                    }
-                    if fetch_squad_stats and (injs or suss):
-                        club_ids_to_profile.add(best_cid)
+                ranked = sorted(((name_similarity(qname, cinfo["name"]), cid)
+                                 for cid, cinfo in pool_clubs.items()), reverse=True)
+                if (ranked and ranked[0][0] >= max(0.88, min_sim)
+                        and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= 0.04)):
+                    assignments[side] = ranked[0]
+            h, a = assignments.get("home"), assignments.get("away")
+            if h and a and h[1] == a[1]:
+                if h[0] == 1.0 and a[0] < 1.0:
+                    assignments.pop("away")
+                elif a[0] == 1.0 and h[0] < 1.0:
+                    assignments.pop("home")
+                else:
+                    assignments.clear()
+            for side, (best_sc, best_cid) in assignments.items():
+                injs = pool_inj.get(best_cid, [])
+                suss = pool_sus.get(best_cid, [])
+                pair[side] = {
+                    "club_info": {**pool_clubs[best_cid], "match_sim": round(best_sc, 3)},
+                    "injuries": injs,
+                    "suspensions": suss,
+                }
+                if fetch_squad_stats and (injs or suss):
+                    club_ids_to_profile.add(best_cid)
             if pair["home"] or pair["away"]:
                 raw_matched[key] = pair
 

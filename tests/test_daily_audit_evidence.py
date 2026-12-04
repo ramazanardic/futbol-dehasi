@@ -20,7 +20,7 @@ def test_live_daily_audit_requires_same_fixture_and_consistent_saved_evidence(ca
         evidence = {"kickoff_iso": ko.isoformat(), "decision_utc": NOW.isoformat(),
                     "odds_observed_at": observed.isoformat(), "odds_source": "nesine_bulletin"}
         row.update(evidence, kural_oncesi_olasilik=".8")
-        entry = dict(evidence, code=code, key="ms|1", kickoff=ko.isoformat(),
+        entry = dict(evidence, code=code, key="1|MS 1|0", kickoff=ko.isoformat(),
                      odds=1.3, p_before_rules=.8, p=.8)
         if code == 1 and case == "missing_evidence":
             for field in evidence:
@@ -29,9 +29,9 @@ def test_live_daily_audit_requires_same_fixture_and_consistent_saved_evidence(ca
         if code == 1 and case == "changed_p":
             row["kural_oncesi_olasilik"] = ".90"
         saved[row["kupon"], "1", str(code), row["secim_adi"]] = entry
-        live[code] = {"ms|1": 1.3}
+        live[code] = {"1|MS 1|0": 1.3}
         current_ko = ko + dt.timedelta(hours=1) if code == 1 and case == "changed_fixture" else ko
-        live.quotes[code, "ms|1"] = BulletinQuote(1.3, NOW, current_ko, teams_from_match(row["mac"]))
+        live.quotes[code, "1|MS 1|0"] = BulletinQuote(1.3, NOW, current_ko, teams_from_match(row["mac"]))
     result = day.audit_coupons(rows, live_legs=saved, live_odds=dict(live) if case == "bare_map" else live,
                                now=NOW, require_ref_age=True)
     assert result["ok"] is (case == "valid"), result

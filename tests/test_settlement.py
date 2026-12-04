@@ -136,10 +136,10 @@ def test_grade_uses_fotmob_corner_stats():
     leg = {"name": "Korner 11.5 Alt", "market": "Korner", "sel": "11,5 Alt"}
     unfinished = {"state": "canlı", "ht": [0, 0], "ft": [1, 0], "corners": [8, 1]}
     assert grade(leg, unfinished) is None
-    done = {"state": "bitti", "ht": [0, 0], "ft": [1, 0], "corners": [8, 1]}
+    done = {"state": "bitti", "status": "FT", "ht": [0, 0], "ft": [1, 0], "corners": [8, 1]}
     assert grade(leg, done) is True
     assert grade({"name": "Korner 8.5 Üst"}, done) is True
-    assert grade({"name": "Korner 11.5 Alt"}, {"state": "bitti", "ht": [0, 0], "ft": [1, 0]}) is None
+    assert grade({"name": "Korner 11.5 Alt"}, {"state": "bitti", "status": "FT", "ht": [0, 0], "ft": [1, 0]}) is None
 
 
 def test_gun_degerlendirme_settles_corners_when_stats_present():

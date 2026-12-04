@@ -159,23 +159,23 @@ def test_nesine_kupon_fallback_tier_still_rejects_low_probability():
     "leg,res,expected",
     [
         # Half-time double chance graded on HT (0-0 -> 1X true), NOT FT (0-2 -> 1X false)
-        ({"market": "1. Yarı Çifte Şans", "sel": "1-X", "name": "İY ÇŞ 1X"}, {"state": "bitti", "ht": [0, 0], "ft": [0, 2]}, True),
-        ({"market": "1. Yarı Çifte Şans", "sel": "X-2", "name": "İY ÇŞ X2"}, {"state": "bitti", "ht": [1, 0], "ft": [1, 2]}, False),
+        ({"market": "1. Yarı Çifte Şans", "sel": "1-X", "name": "İY ÇŞ 1X"}, {"state": "bitti", "status": "MS", "ht": [0, 0], "ft90": [0, 2]}, True),
+        ({"market": "1. Yarı Çifte Şans", "sel": "X-2", "name": "İY ÇŞ X2"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 2]}, False),
         # 2Y totals & 2Y BTTS must not crash or fall into 2Y 1/0/2
-        ({"market": "2. Yarı 0,5 Gol Alt/Üst", "sel": "0,5 Üst", "name": "2Y 0.5 Üst"}, {"state": "bitti", "ht": [1, 0], "ft": [2, 0]}, True),
-        ({"market": "2. Yarı 1,5 Gol Alt/Üst", "sel": "1,5 Alt", "name": "2Y 1.5 Alt"}, {"state": "bitti", "ht": [2, 1], "ft": [2, 2]}, True),
-        ({"market": "2. Yarı Karşılıklı Gol", "sel": "Yok", "name": "2Y KG Yok"}, {"state": "bitti", "ht": [1, 1], "ft": [2, 1]}, True),
-        ({"market": "2. Yarı Karşılıklı Gol", "sel": "Var", "name": "2Y KG Var"}, {"state": "bitti", "ht": [1, 1], "ft": [2, 1]}, False),
+        ({"market": "2. Yarı 0,5 Gol Alt/Üst", "sel": "0,5 Üst", "name": "2Y 0.5 Üst"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [2, 0]}, True),
+        ({"market": "2. Yarı 1,5 Gol Alt/Üst", "sel": "1,5 Alt", "name": "2Y 1.5 Alt"}, {"state": "bitti", "status": "MS", "ht": [2, 1], "ft90": [2, 2]}, True),
+        ({"market": "2. Yarı Karşılıklı Gol", "sel": "Yok", "name": "2Y KG Yok"}, {"state": "bitti", "status": "MS", "ht": [1, 1], "ft90": [2, 1]}, True),
+        ({"market": "2. Yarı Karşılıklı Gol", "sel": "Var", "name": "2Y KG Var"}, {"state": "bitti", "status": "MS", "ht": [1, 1], "ft90": [2, 1]}, False),
         # 1Y BTTS graded on HT, not FT
-        ({"market": "1. Yarı Karşılıklı Gol", "sel": "Var", "name": "İY KG Var"}, {"state": "bitti", "ht": [1, 0], "ft": [1, 1]}, False),
-        ({"market": "1. Yarı Karşılıklı Gol", "sel": "Yok", "name": "İY KG Yok"}, {"state": "bitti", "ht": [1, 0], "ft": [1, 1]}, True),
+        ({"market": "1. Yarı Karşılıklı Gol", "sel": "Var", "name": "İY KG Var"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1]}, False),
+        ({"market": "1. Yarı Karşılıklı Gol", "sel": "Yok", "name": "İY KG Yok"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [1, 1]}, True),
         # Tek / Çift with half scope
-        ({"market": "Toplam Gol Tek/Çift", "sel": "Çift", "name": "Çift"}, {"state": "bitti", "ht": [1, 0], "ft": [2, 0]}, True),
-        ({"market": "1. Yarı Tek/Çift", "sel": "Tek", "name": "İY Tek"}, {"state": "bitti", "ht": [1, 0], "ft": [2, 0]}, True),
-        ({"market": "1. Yarı Tek/Çift", "sel": "Çift", "name": "İY Çift"}, {"state": "bitti", "ht": [1, 0], "ft": [2, 0]}, False),
+        ({"market": "Toplam Gol Tek/Çift", "sel": "Çift", "name": "Çift"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [2, 0]}, True),
+        ({"market": "1. Yarı Tek/Çift", "sel": "Tek", "name": "İY Tek"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [2, 0]}, True),
+        ({"market": "1. Yarı Tek/Çift", "sel": "Çift", "name": "İY Çift"}, {"state": "bitti", "status": "MS", "ht": [1, 0], "ft90": [2, 0]}, False),
         # DEĞİL(...) negation
-        ({"market": "Maç Sonucu", "sel": "", "name": "DEĞİL(MS 0)"}, {"state": "bitti", "ht": [0, 0], "ft": [1, 0]}, True),
-        ({"market": "Maç Sonucu", "sel": "", "name": "DEĞİL(MS 0)"}, {"state": "bitti", "ht": [0, 0], "ft": [1, 1]}, False),
+        ({"market": "Maç Sonucu", "sel": "", "name": "DEĞİL(MS 0)"}, {"state": "bitti", "status": "MS", "ht": [0, 0], "ft90": [1, 0]}, True),
+        ({"market": "Maç Sonucu", "sel": "", "name": "DEĞİL(MS 0)"}, {"state": "bitti", "status": "MS", "ht": [0, 0], "ft90": [1, 1]}, False),
         # early_decide: Ev Sahibi 1,5 Üst with score 1-0 MUST be None (not True!)
         ({"market": "Ev Sahibi 1,5 Gol Alt/Üst", "sel": "1,5 Üst", "name": "Ev 1.5 Üst"}, {"state": "canlı", "score": [1, 0], "minute": 55}, None),
         ({"market": "Ev Sahibi 1,5 Gol Alt/Üst", "sel": "1,5 Üst", "name": "Ev 1.5 Üst"}, {"state": "canlı", "score": [2, 0], "minute": 55}, True),

@@ -13,6 +13,7 @@ import datetime as dt
 import re
 from typing import Any
 
+from quantfoot.data.arsiv import espn_score_status
 from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
 from quantfoot.evaluation.settlement import BetResult, _pair, _stake_market, settle_result
 
@@ -89,14 +90,42 @@ def stake_sensitive_leg(leg: dict) -> bool:
     return bool(_stake_labels(leg))
 
 
+def regulation_phase(status) -> str | None:
+    tag = " ".join(str(status or "").upper().split())
+    if tag == "MS":
+        return "FT"
+    if tag == "UZT":
+        return "AET"
+    if tag in {"AP", "AFTER PENALTIES", "AFTER PENALTY SHOOTOUT"}:
+        return "PEN"
+    return espn_score_status(tag)
+
+
 def regulation_score(result: dict) -> tuple[int, int] | None:
-    """Prefer the explicit 90-minute score; legacy FT is unsafe after extra time/penalties."""
-    extra = str(result.get("status") or "").upper() in {"UZT", "AET", "PEN", "AP"}
-    return _pair(result.get("ft90", None if extra else result.get("ft")))
+    """Read only phase-qualified scores. AET/PEN always need explicit regulation FT."""
+    phase = regulation_phase(result.get("status"))
+    if phase is None:
+        return None
+    return _pair(result.get("ft90", result.get("ft") if phase == "FT" else None))
+
+
+def _line_disagreement(leg: dict) -> bool:
+    """For a single total, structured label, raw outcome and title must agree."""
+    fields = [str(leg.get(k) or "") for k in ("name", "sel", "market")]
+    if any("&" in text or " ve " in text for text in fields):
+        return False  # combined markets have per-component lines, not a single line
+    if not any(re.search(r"\b(?:Alt|Üst)\b", text) for text in fields):
+        return False
+    values = {float(v.replace(",", ".")) for text in fields
+              for v in re.findall(r"(?<![\d.,])\d+[.,]\d+(?!\d)", text)}
+    sides = [set(re.findall(r"\b(?:Alt|Üst)\b", text)) for text in fields[:2]]
+    return len(values) > 1 or (all(len(side) == 1 for side in sides) and sides[0] != sides[1])
 
 
 def grade_outcome(leg: dict, result: dict) -> BetResult | None:
     """Financial result of a final leg; live decisions remain provisional and separate."""
+    if _line_disagreement(leg):
+        return None
     labels = _stake_labels(leg)
     if not labels:
         verdict = grade(leg, result)
@@ -128,6 +157,8 @@ def recorded_leg_result(leg: dict) -> BetResult | None:
 
 def grade(p: dict, r: dict) -> bool | None:
     """True/False/None (None = belirlenemez/bekliyor). Kapanmış yarı marketleri canlıda karara bağlanabilir."""
+    if _line_disagreement(p):
+        return None
     nm = (p.get('name') or '').strip()
     mk = (p.get('market') or '').strip()
     sel = str(p.get('sel') or '').strip()
@@ -137,12 +168,8 @@ def grade(p: dict, r: dict) -> bool | None:
     name = f"{mk} | {sel} | {nm}"
     if r.get("state") != "bitti" or r.get("result_conflict") or _extra_time_market(name):
         return None
-    status = str(r.get("status") or "").upper()
-    if status in {"ABD", "CANC", "PST", "SUSP", "AWD", "WO", "VOID", "İPT", "TATİL", "LIVE"}:
-        return None
-    extra = status in {"AET", "UZT", "PEN", "AP"}
-    from quantfoot.evaluation.settlement import _pair, needs_halftime_score, settle_selection
-    ft = _pair(r.get("ft90", None if extra else r.get("ft")))
+    from quantfoot.evaluation.settlement import needs_halftime_score, settle_selection
+    ft = regulation_score(r)
     ht = _pair(r.get("ht"))
     if ft is None or (r.get("ht") is not None and ht is None) or (ht and any(h > f for h, f in zip(ht, ft))):
         return None
@@ -314,19 +341,24 @@ def grade(p: dict, r: dict) -> bool | None:
 def early_decide(p: dict, r: dict) -> bool | None:
     """Canlı maçta zaten kesinleşmiş bacaklar (ör. Üst geçti, ya da İY bitmiş).
     Yalnız matematiksel olarak kesin sonuç döner; aksi halde None."""
-    if r.get('state') != 'canlı' or r.get("result_conflict") or stake_sensitive_leg(p) or _extra_time_market(f"{p.get('market') or ''} {p.get('name') or ''} {p.get('sel') or ''}"):
+    market_text = " ".join(str(p.get(k) or "") for k in ("market", "name", "sel"))
+    if (r.get("state") != "canlı" or r.get("result_conflict") or stake_sensitive_leg(p)
+            or _extra_time_market(market_text) or _line_disagreement(p)
+            or re.search(r"korner|kart|şut", market_text, re.IGNORECASE)):
         return None
     nm = (p.get('name') or '').strip()
     if nm.startswith('DEĞİL(') and nm.endswith(')'):
         inner = early_decide({**p, 'name': nm[6:-1].strip()}, r)
         return None if inner is None else (not inner)
-    sc = r.get('score')
-    if not sc or sc[0] is None:
+    sc = _pair(r.get("score"))
+    if sc is None:
         return None
     h, a = sc
     sel = str(p.get('sel') or '').strip()
     mk = (p.get('market') or '').strip()
-    ht = r.get('ht')
+    ht = _pair(r.get("ht"))
+    if r.get("ht") is not None and (ht is None or any(x > y for x, y in zip(ht, sc))):
+        return None
     if '&' in f'{mk} {sel} {nm}' or ' ve ' in sel:
         return None
     if nm == 'KGKG':

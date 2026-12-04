@@ -1,7 +1,10 @@
 """Shared audit of generated coupon JSON versus its CSV export, without live approval."""
 from __future__ import annotations
 
+import datetime as dt
 import math
+
+TSI = dt.timezone(dt.timedelta(hours=3))
 
 from kupon_dosyalari import recorded_floor_violations
 from quantfoot.coupons.coupon_rules import banko_shape_violations, leg_decision, portfolio_violations
@@ -86,6 +89,17 @@ def audit_saved_coupon(rows, metadata, *, six_leg=False):
         if modern:
             observed = aware_timestamp(leg.get("odds_observed_at"))
             kickoff = aware_timestamp(leg.get("kickoff_iso"))
+            expected_display = (("mac", leg.get("match")), ("pazar", leg.get("market")),
+                                ("secim", leg.get("selection")))
+            for field, value in expected_display:
+                if not isinstance(value, str) or not value.strip() or str(row.get(field, "")) != value:
+                    issues.append(f"{code}: gösterilen {field} JSON ile eşleşmedi")
+            if kickoff is not None:
+                local = kickoff.astimezone(TSI)
+                date, clock = local.date().isoformat(), local.strftime("%H:%M")
+                if (leg.get("kickoff") != f"{date} {clock}"
+                        or row.get("tarih") != date or row.get("saat") != clock):
+                    issues.append(f"{code}: gösterilen maç takvim günü veya saat kaydedilen başlangıçla eşleşmedi")
             if leg.get("odds_source") != "nesine_bulletin":
                 issues.append(f"{code}: canlı fiyat kaynağı Nesine bülteni olarak doğrulanamadı")
             if decision is None or observed is None or kickoff is None or not observed <= decision < kickoff:

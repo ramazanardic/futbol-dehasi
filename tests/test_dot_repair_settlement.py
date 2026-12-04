@@ -21,11 +21,11 @@ def test_live_both_halves_btts_only_settles_after_both_halves_score():
     assert early_decide(leg, {"state": "canlı", "score": [2, 1], "ht": [1, 1]}) is None
     assert early_decide(leg, {"state": "canlı", "score": [2, 2], "ht": [1, 1]}) is True
     assert early_decide(leg, {"state": "canlı", "score": [2, 2], "ht": [1, 0]}) is False
-    assert grade(leg, {"state": "bitti", "ft": [2, 2]}) is None
+    assert grade(leg, {"state": "bitti", "status": "FT", "ft": [2, 2]}) is None
 
 
 def test_fixed_market_line_and_scoped_compound():
-    result = {"state": "bitti", "ht": [1, 0], "ft": [3, 1]}
+    result = {"state": "bitti", "status": "FT", "ht": [1, 0], "ft": [3, 1]}
     assert grade({"market": "2,5 Gol Alt/Üst", "sel": "Üst"}, result) is True
     assert grade({"name": "İY 1.5 Alt & 2Y 1.5 Üst"}, result) is True
     assert grade({"name": "MS 1 & Dep 1.5 Alt"}, result) is True

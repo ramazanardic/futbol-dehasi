@@ -114,6 +114,11 @@ def test_terminal_child_runs_with_repo_source_on_pythonpath(tmp_path, monkeypatc
 
     def launch(*args, **kwargs):
         captured.update(kwargs)
+        folder = tmp_path / "chatgbttahmin" / "2026-11-21"
+        folder.mkdir(parents=True)
+        for key, (filename, _) in terminal.RUN_OUTPUTS.items():
+            if key != "kupon":
+                (folder / filename).write_text("new output")
         return Worker()
 
     monkeypatch.setattr(terminal.subprocess, "Popen", launch)
@@ -142,3 +147,31 @@ def test_terminal_does_not_expose_another_profiles_historical_coupon(tmp_path):
             connection.close()
             server.shutdown()
             thread.join()
+
+
+def test_zero_exit_with_old_family_report_is_partial(tmp_path, monkeypatch):
+    import terminal
+    area = tmp_path / "chatgbttahmin"
+    day = "2026-11-23"
+    folder = area / day
+    folder.mkdir(parents=True)
+    (folder / "bahis_aileleri.md").write_text("prior run")
+
+    class Worker:
+        stdout = ()
+        def __enter__(self):
+            for key, (filename, _) in terminal.RUN_OUTPUTS.items():
+                if key not in {"aile", "kupon", "ekstrem"}:
+                    (folder / filename).write_text("new output")
+            return self
+        def __exit__(self, *args):
+            pass
+        def wait(self):
+            return 0
+
+    monkeypatch.setattr(terminal.subprocess, "Popen", lambda *args, **kwargs: Worker())
+    with TerminalServer(0, area) as server:
+        server.execute(day, "derin")
+        assert server.run["state"] == "partial"
+        assert server.run["missing_outputs"] == ["aile", "ekstrem"]
+        assert server.run["outputs"] == ["bulten", "derin", "gunluk", "tahmin"]

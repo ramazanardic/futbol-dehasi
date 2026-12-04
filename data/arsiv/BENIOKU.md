@@ -94,3 +94,9 @@ Yalnız ekleme (eski satırlar bayt bayt aynı); matches.csv'de olan maçlar `ar
 | ESPN lig scoreboard (`scripts/espn_lig_tara.py`, `/soccer/<slug>/scoreboard`) | por.1, rus.1 2026/27 (yalnız skor) | herkese açık API; yalnız olgusal sonuç |
 | OpenLigaDB (`api.openligadb.de/getmatchdata/bl3/<yıl>`) | 3. Liga 2023/24–2026/27, **yalnız tam skor** (İY'de 0:0 yer tutucuları olduğu için İY alınmadı) | ODbL — "Daten: OpenLigaDB" |
 | Wikipedia (`/wiki/` HTML) | 2023/24–2026/27: 3. Liga, Avusturya 2. Lig, Çekya, İsviçre Challenge, Sırbistan, Slovakya, Slovenya, TFF 1. Lig (tarihsiz) | CC BY-SA 4.0 |
+
+### Kapsamı sayısal olarak kontrol et
+
+`python scripts/arsiv_kapsam_denetimi.py --baslangic 2020-01-01` ham satır, tarihsiz kayıt,
+çelişkili 90 dakika skoru ve doğrulanabilir ilk yarı kapsamını ayrı raporlar. Dosyaları değiştirmez.
+Eksik ilk yarı skoru 0-0 sayılmaz; 90 dakika modeliyle ilk yarı modelinin örneklem büyüklüğü farklıdır.
