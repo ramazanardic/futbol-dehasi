@@ -116,16 +116,16 @@ def test_played_coupon_does_not_overwrite_receipt_by_disproving_cache(monkeypatc
                         lambda eid: seen.append(eid) or {"completed": False})
     receipt = tmp_path / "placed_bets_2026_12_01.csv"
     fields = ("coupon_id", "placed_at", "stake_tl", "total_odds", "n_legs", "event_id", "selection",
-              "match", "odds", "coupon_screen", "payout_tl")
+              "match", "odds", "coupon_screen", "payout_tl", "kickoff")
     with receipt.open("w", encoding="utf-8", newline="") as out:
         writer = csv.writer(out)
         writer.writerow(fields)
         for selection in ("İY Skor 0-0", "Skor 2-1"):
             writer.writerow(("C", "2026-12-01T18:00:00+03:00", 10, 4, 2, "123", selection,
-                             "A - B", 2, "Kazandı", 40))
+                             "A - B", 2, "Kazandı", 40, "2026-12-01T20:00:00+03:00"))
     previous = receipt.read_bytes()
     score = tmp_path / "results_2026_12_01.json"
-    score.write_text(json.dumps({"123": _legacy()}), encoding="utf-8")
+    score.write_text(json.dumps({"123": _legacy(home="A", away="B", kickoff_iso="2026-12-01T20:00:00+03:00")}), encoding="utf-8")
     parsed, = tracker.played_coupons()
     assert seen == ["123"] and receipt.read_bytes() == previous
     assert [x["settlement"] for x in parsed["legs"]] == [None, "win"]

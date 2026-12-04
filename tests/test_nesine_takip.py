@@ -24,6 +24,7 @@ def isolated_tracking_paths(tmp_path, monkeypatch):
         "NESINE_CACHE": tmp_path / "ledger" / "results_nesine.json",
     }.items():
         monkeypatch.setattr(takip, name, path)
+    monkeypatch.setattr(takip, "enrich_results_stats", lambda *args, **kwargs: 0)
 
 
 def test_settle_and_report(tmp_path, monkeypatch):
@@ -37,7 +38,8 @@ def test_settle_and_report(tmp_path, monkeypatch):
         {"code": 7, "key": "1|MS 1|0"}, {"code": 7, "key": "2|2.5 Üst|0"}]}]}), encoding="utf-8")
     monkeypatch.setattr(takip, "DAILY", tmp_path)
     monkeypatch.setattr(takip, "OUT", tmp_path / "ozet.md")
-    monkeypatch.setattr(takip, "fetch_espn_result", lambda eid: {"completed": True, "ht": [1, 0], "ft90": [2, 0]})
+    monkeypatch.setattr(takip, "fetch_espn_result", lambda eid: {"completed": True, "status": "FT", "ht": [1, 0], "ft90": [2, 0],
+                                                                     "home": "A", "away": "B", "kickoff_iso": store["7"]["kickoff_iso"]})
     monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {})
     res = takip.settle_day("2026-11-19")
     won = res["7"]["won"]
@@ -74,7 +76,8 @@ def test_nesine_results_settle_matches_espn_does_not_list(tmp_path, monkeypatch)
                    "reference": "Matchbook", "espn_event": None, "s": {"KG Yok": [0.6, 1.4, 0]}}}
     (day / "takip_kayit.json").write_text(json.dumps(store), encoding="utf-8")
     monkeypatch.setattr(takip, "DAILY", tmp_path)
-    monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {9: {"completed": True, "ht": [0, 0], "ft90": [1, 0]}})
+    monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {9: {"completed": True, "status": "MS", "ht": [0, 0], "ft90": [1, 0],
+                                                              "home": "ZED", "away": "Smouha", "kickoff_iso": store["9"]["kickoff_iso"]}})
     monkeypatch.setattr(takip, "espn_events", lambda d: [])
     assert takip.settle_day("2026-11-19")["9"]["won"] == {"KG Yok": True}
 
@@ -94,7 +97,8 @@ def test_played_coupons_settle_from_nesine_and_screen(tmp_path, monkeypatch):
     monkeypatch.setattr(takip, "LEDGER", ledger)
     monkeypatch.setattr(takip, "NESINE_CACHE", ledger / "results_nesine.json")
     monkeypatch.setattr(takip, "DAILY", tmp_path / "daily")
-    monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {11: {"completed": True, "ht": [1, 0], "ft90": [2, 1]},
+    monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {11: {"completed": True, "ht": [1, 0], "ft90": [2, 1], "home": "A", "away": "B",
+                                                                           "kickoff_iso": "2026-11-19T20:00:00+03:00"},
                                                                       13: {"completed": False}})
     out = {c["id"]: c for c in takip.played_coupons()}
     assert out["W"]["status"] == "TUTTU" and out["W"]["payout"] == 300.0  # 'İlk Gol' leg settled from the screen
@@ -158,8 +162,10 @@ def test_played_coupon_uses_receipt_not_original_odds_after_refund(tmp_path, mon
     monkeypatch.setattr(takip, "NESINE_CACHE", tmp_path / "results_nesine.json")
     monkeypatch.setattr(takip, "DAILY", tmp_path / "daily")
     monkeypatch.setattr(takip, "fetch_nesine_results", lambda dates: {
-        11: {"completed": True, "status": "MS", "ft90": [1, 1]},
-        12: {"completed": True, "status": "MS", "ft90": [2, 0]}})
+        11: {"completed": True, "status": "MS", "ft90": [1, 1], "home": "A", "away": "B",
+             "kickoff_iso": "2026-11-19T20:00:00+03:00"},
+        12: {"completed": True, "status": "MS", "ft90": [2, 0], "home": "C", "away": "D",
+             "kickoff_iso": "2026-11-19T21:00:00+03:00"}})
     out = {x["id"]: x for x in takip.played_coupons()}
     assert (out["R"]["payout"], out["R"]["projected_payout"]) == (190, 200)
     assert out["R"]["legs"][0]["settlement"] == "push"

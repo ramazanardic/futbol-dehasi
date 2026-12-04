@@ -395,12 +395,23 @@ def _merge_score_result(previous: dict | None, incoming: dict) -> dict:
         return incoming
     prior = confirmed_result_scores(previous)
     current = confirmed_result_scores(incoming)
+    def regulation(record, scores):
+        value = record.get("ft90")
+        if scores is not None:
+            return scores[1]
+        if (record.get("regulation_verified") is True and isinstance(value, (list, tuple))
+                and len(value) == 2 and all(type(goal) is int and goal >= 0 for goal in value)):
+            return tuple(value)
+        return None
+
+    prior_ft, current_ft = regulation(previous, prior), regulation(incoming, current)
     from quantfoot.data.fixture_time import fixture_result_names, recorded_kickoff
     old_ko, new_ko = recorded_kickoff(previous), recorded_kickoff(incoming)
     names = {side: [fixture_result_names(r, side) for r in (previous, incoming)] for side in ("home", "away")}
     wrong_teams = any(a and b and {x.casefold() for x in a}.isdisjoint(x.casefold() for x in b) for a, b in names.values())
     wrong_fixture = wrong_teams or (old_ko and new_ko and old_ko != new_ko)
     if (wrong_fixture or previous.get("result_conflict") or incoming.get("result_conflict")
+            or (prior_ft is not None and current_ft is not None and prior_ft != current_ft)
             or (prior and current and prior != current)):
         return {"completed": False, "status": "çelişkili", "result_conflict": True}
     if prior and current:
@@ -421,7 +432,9 @@ def _merge_score_result(previous: dict | None, incoming: dict) -> dict:
         if dates:
             merged["fixture_dates"] = dates
         return merged
-    return previous if prior else incoming
+    if prior or (prior_ft is not None and current_ft is None):
+        return previous
+    return incoming
 
 
 def _result_fixture(row: dict) -> dict:
@@ -464,8 +477,15 @@ def parse_results(payload: dict) -> dict[int, dict]:
         status = m.get("ST")
         rec = {"completed": False, "status": status, **_result_fixture(m)}
         ht, ft90 = finished_score_pairs(m)
-        if not rec.get("result_conflict") and ht is not None and ft90 is not None and all(h <= f for h, f in zip(ht, ft90)):
-            rec.update(completed=True, ht=list(ht), ft90=list(ft90))
+        if not rec.get("result_conflict") and ft90 is not None:
+            half_absent = not any(isinstance(entry, dict) and _score_integer(entry.get("T")) == 2
+                                  for entry in m.get("ES", ()))
+            if ht is None and half_absent:
+                # Preserve the 90-minute score for markets not needing halftime, without
+                # changing the older full-score consumers' meaning of "completed".
+                rec.update(regulation_verified=True, ht=None, ft90=list(ft90))
+            elif ht is not None and all(h <= f for h, f in zip(ht, ft90)):
+                rec.update(completed=True, ht=list(ht), ft90=list(ft90))
         out[code] = _merge_score_result(out.get(code), rec)
     return out
 

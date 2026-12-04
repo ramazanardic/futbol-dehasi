@@ -225,11 +225,11 @@ def _read(path: Path) -> tuple[list[str] | None, list[dict]]:
         return rd.fieldnames, list(rd)
 
 
-def validate_dir(day: Path) -> dict:
+def validate_dir(day: Path, *, prospective: dict[Path, dict] | None = None) -> dict:
     errors: list[str] = []
     coupons: list[dict] = []
     kp, mp = day / "kuponlar.csv", day / "mac_tahminleri.csv"
-    if not kp.exists() and not mp.exists():
+    if prospective is None and not kp.exists() and not mp.exists():
         return {"klasor": str(day), "ok": False, "hatalar": ["kuponlar.csv / mac_tahminleri.csv yok"], "kuponlar": [],
                 "eksik": True}
     match_meta = {}
@@ -241,15 +241,26 @@ def validate_dir(day: Path) -> dict:
                 match_meta[code] = row
         errors += check_schema(f, [c for c in MATCH_COLS if c not in {"kickoff_iso", "analiz_parmak_izi"}], "mac_tahminleri.csv") + check_result_cells(rows, "mac_tahminleri.csv")
         errors += removed_pick_errors(rows)
-    if kp.exists():
-        f, rows = _read(kp)
+    if kp.exists() or prospective is not None:
+        if prospective is None:
+            f, rows = _read(kp)
+        else:
+            from ai_tahmin import coupon_rows
+            # Use the same packet-to-CSV builder as the actual publication.
+            f, rows = COUPON_COLS, coupon_rows(day.name, day.parent, packets=prospective)
         errors += check_schema(f, [c for c in COUPON_COLS if c not in OPTIONAL_QUOTE_COLS], "kuponlar.csv") + check_result_cells(rows, "kuponlar.csv")
         rows = [{**row, **{key: row.get(key) or match_meta.get(row.get("nesine_kodu"), {}).get(key)
                            for key in ("lig", "fiyat_kaynagi")}} for row in rows]
         from kupon_dosyalari import coupon_metadata, six_leg_exception
         stems = {r.get("kupon", "") for r in rows}
-        coupons = audit_coupon_rows(rows, six_leg_stems={stem for stem in stems if six_leg_exception(day, stem)},
-                                     metadata_by_stem={stem: coupon_metadata(day, stem) for stem in stems})
+        if prospective is None:
+            metadata = {stem: coupon_metadata(day, stem) for stem in stems}
+            six = {stem for stem in stems if six_leg_exception(day, stem)}
+        else:
+            metadata = {path.stem: obj for path, obj in prospective.items()}
+            six = {stem for stem, obj in metadata.items() if obj.get("mode") == "banko"
+                   and isinstance(reason := obj.get("six_leg_reason"), str) and reason.strip()}
+        coupons = audit_coupon_rows(rows, six_leg_stems=six, metadata_by_stem=metadata)
     ok = not errors and all(not c["ihlaller"] for c in coupons)
     return {"klasor": str(day), "ok": ok, "hatalar": errors, "kuponlar": coupons, "eksik": False}
 

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from typing import Iterable
+from collections import deque
+import re
 
 import numpy as np
 import pandas as pd
@@ -251,6 +253,37 @@ class _VerifiedHalftimeRatings(CausalRatingEngine):
         return features
 
 
+def _available_clocks(row) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """Earliest forecast and conservative result eligibility in a common clock."""
+    day = row.MatchDate.normalize()
+    if day.tzinfo is not None:
+        day = day.tz_convert("UTC").tz_localize(None)
+
+    def utc_clock(field):
+        raw = getattr(row, field, None)
+        if raw is None or pd.isna(raw):
+            return None
+        try:
+            when = pd.Timestamp(raw)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if pd.isna(when) or when.tzinfo is None:
+            return None
+        return when.tz_convert("UTC").tz_localize(None)
+
+    kickoff = utc_clock("kickoff_utc")
+    if kickoff is None and isinstance(clock := getattr(row, "MatchTime", None), str):
+        if re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", clock.strip()):
+            hours, mins = map(int, clock.strip().split(":"))
+            kickoff = day + pd.Timedelta(hours=hours, minutes=mins)
+    # Never treat a date-only record as known at midnight. Uncertain days may be delayed.
+    available = utc_clock("result_available_utc")
+    conservative = (kickoff if kickoff is not None else day + pd.Timedelta(days=1)) + pd.Timedelta(hours=4)
+    if available is None or kickoff is None or available < kickoff + pd.Timedelta(minutes=90):
+        available = conservative
+    return kickoff if kickoff is not None else day, available
+
+
 def _fit_causal_xg_proxies(
     df: pd.DataFrame,
     raw_all: pd.DataFrame,
@@ -363,10 +396,16 @@ def run_walk_forward_backtest(
             lg_stats[div][2] += 1
 
     records = []
-    # MatchTime in the historical archive is not a verified finish timestamp.
-    # Use only earlier calendar days, regardless of league or kickoff order.
+    # No within-day updates. An earlier day is usable only after its result window closes.
+    pending = deque()
     for _, day_matches in df.groupby(df["MatchDate"].dt.normalize(), sort=False):
         day_rows = list(day_matches.itertuples(index=False))
+        clocks = [_available_clocks(row) for row in day_rows]
+        forecast_at = min(timing[0] for timing in clocks)
+        while pending and pending[0][0] < forecast_at:
+            _, previous_day = pending.popleft()
+            for row in previous_day:
+                apply_result(row)
         for row in day_rows:
             div = str(row.Division)
             mdate = row.MatchDate
@@ -449,8 +488,7 @@ def run_walk_forward_backtest(
                             **feats,
                         }
                     )
-        for row in day_rows:
-            apply_result(row)
+        pending.append((max(timing[1] for timing in clocks), day_rows))
 
     rdf = pd.DataFrame(records).sort_values("MatchDate").reset_index(drop=True)
     test_ts = pd.Timestamp(test_start)
