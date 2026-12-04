@@ -11,6 +11,15 @@
    "points": 12,
    "league_code": "L2"
   },
+  "2036": {
+   "club_id": "2036",
+   "name": "1.FC Heidenheim 1846",
+   "rank": 6,
+   "played": 13,
+   "gd": "-1",
+   "points": 19,
+   "league_code": "L2"
+  },
   "80": {
    "club_id": "80",
    "name": "VfL Bochum",
@@ -119,15 +128,6 @@
    "points": 12,
    "league_code": "L2"
   },
-  "2036": {
-   "club_id": "2036",
-   "name": "1.FC Heidenheim 1846",
-   "rank": 6,
-   "played": 13,
-   "gd": "-1",
-   "points": 19,
-   "league_code": "L2"
-  },
   "187": {
    "club_id": "187",
    "name": "1.FC Magdeburg",
@@ -180,6 +180,29 @@
     "reason": "Diz sakatlığı",
     "mv_eur": 500000.0,
     "is_gk": false
+   }
+  ],
+  "2036": [
+   {
+    "name": "Maximilian Breunig",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jonas Föhrenbach",
+    "pos": "Sol Bek",
+    "reason": "Kaval kemiğinde kırık",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thomas Dähne",
+    "pos": "Kaleci",
+    "reason": "Parmak kırığı",
+    "mv_eur": 350000.0,
+    "is_gk": true
    }
   ],
   "80": [
@@ -306,17 +329,17 @@
   ],
   "25": [
    {
-    "name": "Lucas Copado",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
     "name": "Leon Guwara",
     "pos": "Sol Bek",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 175000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lucas Copado",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 800000.0,
     "is_gk": false
    },
    {
@@ -353,13 +376,6 @@
     "name": "Jordan",
     "pos": "Santrafor",
     "reason": "Kas lifi yırtılması",
-    "mv_eur": 1000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mika Wallentowitz",
-    "pos": "Orta Saha Sağ",
-    "reason": "Kas problemleri",
     "mv_eur": 1000000.0,
     "is_gk": false
    },
@@ -459,13 +475,6 @@
     "reason": "İç bağlar sakatlığı",
     "mv_eur": 250000.0,
     "is_gk": false
-   },
-   {
-    "name": "Karl Steinmann",
-    "pos": "Sağ Bek",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 150000.0,
-    "is_gk": false
    }
   ],
   "23": [
@@ -519,22 +528,6 @@
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 1000000.0,
     "is_gk": false
-   }
-  ],
-  "2036": [
-   {
-    "name": "Jonas Föhrenbach",
-    "pos": "Sol Bek",
-    "reason": "Kaval kemiğinde kırık",
-    "mv_eur": 1000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Thomas Dähne",
-    "pos": "Kaleci",
-    "reason": "Parmak kırığı",
-    "mv_eur": 350000.0,
-    "is_gk": true
    }
   ],
   "187": [
@@ -623,5 +616,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-03T20:21:58+00:00"
+ "fetched_utc": "2026-12-04T13:50:41+00:00"
 }

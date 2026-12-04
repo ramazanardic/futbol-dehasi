@@ -1,0 +1,434 @@
+{
+ "club_id": "1385",
+ "ok": true,
+ "max_minutes": 1294,
+ "num1_gk": "Leandro Chichizola",
+ "top_scorers": [
+  {
+   "name": "Andrea Belotti",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 7,
+   "assists": 0,
+   "minutes": 531,
+   "min_pct": 41.0
+  },
+  {
+   "name": "Giuseppe Ambrosino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 6,
+   "assists": 3,
+   "minutes": 1253,
+   "min_pct": 96.8
+  },
+  {
+   "name": "Daniele Montevago",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 246,
+   "min_pct": 19.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Gastón Brugman",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1130,
+   "min_pct": 87.3
+  },
+  {
+   "name": "Giuseppe Ambrosino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 6,
+   "assists": 3,
+   "minutes": 1253,
+   "min_pct": 96.8
+  },
+  {
+   "name": "Giuseppe Caso",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 3,
+   "assists": 3,
+   "minutes": 699,
+   "min_pct": 54.0
+  }
+ ],
+ "players": [
+  {
+   "name": "Abdullah Laidani",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Leandro Chichizola",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1260,
+   "min_pct": 97.4
+  },
+  {
+   "name": "Leonardo Consiglio",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 7.0
+  },
+  {
+   "name": "Andrea Maran",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Daniel Tonoli",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 765,
+   "min_pct": 59.1
+  },
+  {
+   "name": "Bryant Nieling",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1294,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Gady Beyuku",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Steven Nador",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1132,
+   "min_pct": 87.5
+  },
+  {
+   "name": "Francesco Folino",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 693,
+   "min_pct": 53.6
+  },
+  {
+   "name": "Davide Adorni",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 270,
+   "min_pct": 20.9
+  },
+  {
+   "name": "Martino Odero",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 3,
+   "min_pct": 0.2
+  },
+  {
+   "name": "Diego Ronco",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 20,
+   "min_pct": 1.5
+  },
+  {
+   "name": "Antonio Cannoni",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nicolò Motta",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alessandro Bianco",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1172,
+   "min_pct": 90.6
+  },
+  {
+   "name": "Simone Santoro",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1049,
+   "min_pct": 81.1
+  },
+  {
+   "name": "Alessandro Sersanti",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Giuseppe Caso",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 3,
+   "assists": 3,
+   "minutes": 699,
+   "min_pct": 54.0
+  },
+  {
+   "name": "Giacomo Olzer",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 829,
+   "min_pct": 64.1
+  },
+  {
+   "name": "Francesco Zampano",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 571,
+   "min_pct": 44.1
+  },
+  {
+   "name": "Tito Fabbri",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Paulo Azzi",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 645,
+   "min_pct": 49.8
+  },
+  {
+   "name": "Gastón Brugman",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1130,
+   "min_pct": 87.3
+  },
+  {
+   "name": "Pietro Arnaboldi",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Antonio Imputato",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 695,
+   "min_pct": 53.7
+  },
+  {
+   "name": "Wisdom Acquah",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 83,
+   "min_pct": 6.4
+  },
+  {
+   "name": "Kleis Bozhanaj",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 168,
+   "min_pct": 13.0
+  },
+  {
+   "name": "Brando Fontana",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 8,
+   "min_pct": 0.6
+  },
+  {
+   "name": "Treasure Egharevba",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Giuseppe Ambrosino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 6,
+   "assists": 3,
+   "minutes": 1253,
+   "min_pct": 96.8
+  },
+  {
+   "name": "Andrea Belotti",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 7,
+   "assists": 0,
+   "minutes": 531,
+   "min_pct": 41.0
+  },
+  {
+   "name": "Pedro Mendes",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 79,
+   "min_pct": 6.1
+  },
+  {
+   "name": "Daniele Montevago",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 246,
+   "min_pct": 19.0
+  },
+  {
+   "name": "Stênio",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 50,
+   "min_pct": 3.9
+  },
+  {
+   "name": "Joris Manquant",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Luca Bacchin",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 120,
+   "min_pct": 9.3
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:56:41+00:00"
+}

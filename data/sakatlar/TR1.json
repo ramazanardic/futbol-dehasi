@@ -2,15 +2,6 @@
  "code": "TR1",
  "ok": true,
  "clubs": {
-  "820": {
-   "club_id": "820",
-   "name": "Gençlerbirliği SK",
-   "rank": 12,
-   "played": 13,
-   "gd": "-10",
-   "points": 14,
-   "league_code": "TR1"
-  },
   "1467": {
    "club_id": "1467",
    "name": "Göztepe",
@@ -45,6 +36,15 @@
    "played": 13,
    "gd": "5",
    "points": 23,
+   "league_code": "TR1"
+  },
+  "820": {
+   "club_id": "820",
+   "name": "Gençlerbirliği SK",
+   "rank": 12,
+   "played": 13,
+   "gd": "-10",
+   "points": 14,
    "league_code": "TR1"
   },
   "6890": {
@@ -101,6 +101,15 @@
    "points": 32,
    "league_code": "TR1"
   },
+  "152": {
+   "club_id": "152",
+   "name": "Samsunspor",
+   "rank": 16,
+   "played": 13,
+   "gd": "-14",
+   "points": 10,
+   "league_code": "TR1"
+  },
   "449": {
    "club_id": "449",
    "name": "Trabzonspor",
@@ -146,15 +155,6 @@
    "points": 12,
    "league_code": "TR1"
   },
-  "152": {
-   "club_id": "152",
-   "name": "Samsunspor",
-   "rank": 16,
-   "played": 13,
-   "gd": "-14",
-   "points": 10,
-   "league_code": "TR1"
-  },
   "7160": {
    "club_id": "7160",
    "name": "Eyüpspor",
@@ -166,50 +166,6 @@
   }
  },
  "injuries": {
-  "820": [
-   {
-    "name": "Franco Tongya",
-    "pos": "Merkez Orta Saha",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ensar Çavuşoğlu",
-    "pos": "Stoper",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 400000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Gökhan Akkan",
-    "pos": "Kaleci",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 200000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Ousmane Diabate",
-    "pos": "Ön Libero",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Dimitrios Goutas",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Kévin Rodrigues",
-    "pos": "Sol Bek",
-    "reason": "Kas yaralanması",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   }
-  ],
   "1467": [
    {
     "name": "Novatus Miroshi",
@@ -305,6 +261,29 @@
     "name": "Massadio Haïdara",
     "pos": "Sol Bek",
     "reason": "Tendon yırtığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "820": [
+   {
+    "name": "Ousmane Diabate",
+    "pos": "Ön Libero",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dimitrios Goutas",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kévin Rodrigues",
+    "pos": "Sol Bek",
+    "reason": "Kas yaralanması",
     "mv_eur": 500000.0,
     "is_gk": false
    }
@@ -458,6 +437,15 @@
     "pos": "Santrafor",
     "reason": "Artroskopi",
     "mv_eur": 65000000.0,
+    "is_gk": false
+   }
+  ],
+  "152": [
+   {
+    "name": "Celil Yüksel",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1000000.0,
     "is_gk": false
    }
   ],
@@ -709,5 +697,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-03T20:20:59+00:00"
+ "fetched_utc": "2026-12-04T13:49:46+00:00"
 }

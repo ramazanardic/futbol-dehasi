@@ -47,6 +47,15 @@
    "points": 12,
    "league_code": "ES1"
   },
+  "3709": {
+   "club_id": "3709",
+   "name": "Getafe CF",
+   "rank": 17,
+   "played": 14,
+   "gd": "-13",
+   "points": 13,
+   "league_code": "ES1"
+  },
   "1050": {
    "club_id": "1050",
    "name": "Villarreal CF",
@@ -119,15 +128,6 @@
    "points": 5,
    "league_code": "ES1"
   },
-  "3709": {
-   "club_id": "3709",
-   "name": "Getafe CF",
-   "rank": 17,
-   "played": 14,
-   "gd": "-13",
-   "points": 13,
-   "league_code": "ES1"
-  },
   "1049": {
    "club_id": "1049",
    "name": "Valencia CF",
@@ -190,6 +190,13 @@
     "pos": "Sağ Kanat",
     "reason": "Kas yaralanması",
     "mv_eur": 220000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Andreas Christensen",
+    "pos": "Stoper",
+    "reason": "Alt baldır problemleri",
+    "mv_eur": 8000000.0,
     "is_gk": false
    },
    {
@@ -296,6 +303,22 @@
     "pos": "Sol Bek",
     "reason": "Çapraz bağlarda kısmi yırtık",
     "mv_eur": 6000000.0,
+    "is_gk": false
+   }
+  ],
+  "3709": [
+   {
+    "name": "Daniel Carvajal",
+    "pos": "Sağ Bek",
+    "reason": "Kas yaralanması",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Christantus Uche",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 9000000.0,
     "is_gk": false
    }
   ],
@@ -427,15 +450,6 @@
     "is_gk": false
    }
   ],
-  "3709": [
-   {
-    "name": "Christantus Uche",
-    "pos": "Santrafor",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 9000000.0,
-    "is_gk": false
-   }
-  ],
   "1049": [
    {
     "name": "Diego López",
@@ -483,5 +497,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-03T20:21:59+00:00"
+ "fetched_utc": "2026-12-04T13:50:48+00:00"
 }

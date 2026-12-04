@@ -1,0 +1,414 @@
+{
+ "club_id": "6195",
+ "ok": true,
+ "max_minutes": 1440,
+ "num1_gk": "Alex Meret",
+ "top_scorers": [
+  {
+   "name": "Scott McTominay",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 0,
+   "minutes": 1135,
+   "min_pct": 78.8
+  },
+  {
+   "name": "Kevin De Bruyne",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 1135,
+   "min_pct": 78.8
+  },
+  {
+   "name": "Rasmus Højlund",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 1291,
+   "min_pct": 89.7
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Matteo Politano",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 1091,
+   "min_pct": 75.8
+  },
+  {
+   "name": "Noa Lang",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 937,
+   "min_pct": 65.1
+  },
+  {
+   "name": "Kevin De Bruyne",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 1135,
+   "min_pct": 78.8
+  }
+ ],
+ "players": [
+  {
+   "name": "Vanja Milinković-Savić",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 765,
+   "min_pct": 53.1
+  },
+  {
+   "name": "Alex Meret",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 855,
+   "min_pct": 59.4
+  },
+  {
+   "name": "Nikita Contini",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Claudio Pugliese",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "David Spinelli",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alessandro Buongiorno",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Sam Beukema",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 573,
+   "min_pct": 39.8
+  },
+  {
+   "name": "Rafa Marín",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1289,
+   "min_pct": 89.5
+  },
+  {
+   "name": "Benoît Badiashile",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 332,
+   "min_pct": 23.1
+  },
+  {
+   "name": "Mathías Olivera",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 799,
+   "min_pct": 55.5
+  },
+  {
+   "name": "Amir Rrahmani",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1440,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Costantino Favasuli",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 131,
+   "min_pct": 9.1
+  },
+  {
+   "name": "Giovanni Di Lorenzo",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 1115,
+   "min_pct": 77.4
+  },
+  {
+   "name": "Luca Marianucci",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 120,
+   "min_pct": 8.3
+  },
+  {
+   "name": "Leonardo Spinazzola",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 824,
+   "min_pct": 57.2
+  },
+  {
+   "name": "Christian Garofalo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Mykyta Melnyk",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Claudio Lieto",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Scott McTominay",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 0,
+   "minutes": 1135,
+   "min_pct": 78.8
+  },
+  {
+   "name": "Billy Gilmour",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 973,
+   "min_pct": 67.6
+  },
+  {
+   "name": "Antonio Vergara",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 394,
+   "min_pct": 27.4
+  },
+  {
+   "name": "Frank Anguissa",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 811,
+   "min_pct": 56.3
+  },
+  {
+   "name": "Stanislav Lobotka",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 753,
+   "min_pct": 52.3
+  },
+  {
+   "name": "Kevin De Bruyne",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 1135,
+   "min_pct": 78.8
+  },
+  {
+   "name": "Andrea Chiummariello",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Francisco Baridó",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Rasmus Højlund",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 1291,
+   "min_pct": 89.7
+  },
+  {
+   "name": "Alisson Santos",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 274,
+   "min_pct": 19.0
+  },
+  {
+   "name": "Lorenzo Lucca",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 332,
+   "min_pct": 23.1
+  },
+  {
+   "name": "Noa Lang",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 937,
+   "min_pct": 65.1
+  },
+  {
+   "name": "David Neres",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 202,
+   "min_pct": 14.0
+  },
+  {
+   "name": "Giovane",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 233,
+   "min_pct": 16.2
+  },
+  {
+   "name": "Matteo Politano",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 1091,
+   "min_pct": 75.8
+  },
+  {
+   "name": "Milton Pereyra",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:57:17+00:00"
+}

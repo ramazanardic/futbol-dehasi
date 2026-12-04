@@ -1,0 +1,464 @@
+{
+ "club_id": "1132",
+ "ok": true,
+ "max_minutes": 1486,
+ "num1_gk": "Max Weiß",
+ "top_scorers": [
+  {
+   "name": "Largie Ramazani",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 1179,
+   "min_pct": 79.3
+  },
+  {
+   "name": "Zeki Amdouni",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 817,
+   "min_pct": 55.0
+  },
+  {
+   "name": "Zian Flemming",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 269,
+   "min_pct": 18.1
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Lucas Pires",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1046,
+   "min_pct": 70.4
+  },
+  {
+   "name": "Jacob Bruun Larsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 711,
+   "min_pct": 47.8
+  },
+  {
+   "name": "Reo Hatate",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 894,
+   "min_pct": 60.2
+  }
+ ],
+ "players": [
+  {
+   "name": "Max Weiß",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 990,
+   "min_pct": 66.6
+  },
+  {
+   "name": "Grégoire Coudert",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 810,
+   "min_pct": 54.5
+  },
+  {
+   "name": "Ben Amos",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Max Alleyne",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1178,
+   "min_pct": 79.3
+  },
+  {
+   "name": "Bashir Humphreys",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 253,
+   "min_pct": 17.0
+  },
+  {
+   "name": "Anel Ahmedhodzic",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 675,
+   "min_pct": 45.4
+  },
+  {
+   "name": "Igor Julio",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 1045,
+   "min_pct": 70.3
+  },
+  {
+   "name": "Hjalmar Ekdal",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 801,
+   "min_pct": 53.9
+  },
+  {
+   "name": "Oliver Sonne",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 709,
+   "min_pct": 47.7
+  },
+  {
+   "name": "Lucas Pires",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1046,
+   "min_pct": 70.4
+  },
+  {
+   "name": "Joe Worrall",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 6.1
+  },
+  {
+   "name": "Kyle Walker",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1486,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Connor Roberts",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 679,
+   "min_pct": 45.7
+  },
+  {
+   "name": "Shurandy Sambo",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jordan Beyer",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Hannibal",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 346,
+   "min_pct": 23.3
+  },
+  {
+   "name": "Reo Hatate",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 894,
+   "min_pct": 60.2
+  },
+  {
+   "name": "Ugo Raghouber",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 670,
+   "min_pct": 45.1
+  },
+  {
+   "name": "Aaron Ramsey",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 682,
+   "min_pct": 45.9
+  },
+  {
+   "name": "Josh Cullen",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 335,
+   "min_pct": 22.5
+  },
+  {
+   "name": "Mike Tresor",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 106,
+   "min_pct": 7.1
+  },
+  {
+   "name": "Josh Laurent",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1450,
+   "min_pct": 97.6
+  },
+  {
+   "name": "Ellis Clark",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "George Brierley",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Luwawu",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Zian Flemming",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 269,
+   "min_pct": 18.1
+  },
+  {
+   "name": "Largie Ramazani",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 1179,
+   "min_pct": 79.3
+  },
+  {
+   "name": "Zeki Amdouni",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 817,
+   "min_pct": 55.0
+  },
+  {
+   "name": "Dastan Satpaev",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 388,
+   "min_pct": 26.1
+  },
+  {
+   "name": "Marcus Edwards",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 677,
+   "min_pct": 45.6
+  },
+  {
+   "name": "Jacob Bruun Larsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 711,
+   "min_pct": 47.8
+  },
+  {
+   "name": "Andréas Hountondji",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 550,
+   "min_pct": 37.0
+  },
+  {
+   "name": "Armando Broja",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 283,
+   "min_pct": 19.0
+  },
+  {
+   "name": "Lluc Castell",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Jaydon Banel",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 291,
+   "min_pct": 19.6
+  },
+  {
+   "name": "Jamie Vardy",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 379,
+   "min_pct": 25.5
+  },
+  {
+   "name": "Enock Agyei",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Michael Obafemi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ashley Barnes",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:57:42+00:00"
+}

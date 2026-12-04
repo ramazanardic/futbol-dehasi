@@ -1,0 +1,404 @@
+{
+ "club_id": "3037",
+ "ok": true,
+ "max_minutes": 1350,
+ "num1_gk": "Alessandro Sorrentino",
+ "top_scorers": [
+  {
+   "name": "Gabriele Artistico",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 526,
+   "min_pct": 39.0
+  },
+  {
+   "name": "Christian Pastina",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 973,
+   "min_pct": 72.1
+  },
+  {
+   "name": "Marco Pompetti",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 937,
+   "min_pct": 69.4
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Lorenzo Carissoni",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 1102,
+   "min_pct": 81.6
+  },
+  {
+   "name": "Matteo Cocchi",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 715,
+   "min_pct": 53.0
+  },
+  {
+   "name": "Gabriele Artistico",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 526,
+   "min_pct": 39.0
+  }
+ ],
+ "players": [
+  {
+   "name": "Alessandro Sorrentino",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1350,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Louis Mouquet",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Simone Scaglia",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alessandro Dellavalle",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 990,
+   "min_pct": 73.3
+  },
+  {
+   "name": "Matteo Cocchi",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 715,
+   "min_pct": 53.0
+  },
+  {
+   "name": "Matteo Lovato",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 837,
+   "min_pct": 62.0
+  },
+  {
+   "name": "Lorenzo Carissoni",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 1102,
+   "min_pct": 81.6
+  },
+  {
+   "name": "Carlo Faedo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 100,
+   "min_pct": 7.4
+  },
+  {
+   "name": "Filippo Sgarbi",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 393,
+   "min_pct": 29.1
+  },
+  {
+   "name": "Christian Pastina",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 973,
+   "min_pct": 72.1
+  },
+  {
+   "name": "Antonio Barreca",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 30,
+   "min_pct": 2.2
+  },
+  {
+   "name": "Enrico Silletti",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 363,
+   "min_pct": 26.9
+  },
+  {
+   "name": "Tommaso Bordoni",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Gianfilippo Innocenti",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Marco Pompetti",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 937,
+   "min_pct": 69.4
+  },
+  {
+   "name": "Emanuele Zuelli",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1161,
+   "min_pct": 86.0
+  },
+  {
+   "name": "Giovanni Giunti",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 653,
+   "min_pct": 48.4
+  },
+  {
+   "name": "Jacopo Bacci",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nicolas Galazzi",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 105,
+   "min_pct": 7.8
+  },
+  {
+   "name": "Pietro Fusi",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 803,
+   "min_pct": 59.5
+  },
+  {
+   "name": "Alessandro Capelli",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 642,
+   "min_pct": 47.6
+  },
+  {
+   "name": "Kevin Varas",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 534,
+   "min_pct": 39.6
+  },
+  {
+   "name": "Diego Marcolini",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 11,
+   "min_pct": 0.8
+  },
+  {
+   "name": "Simone Tonini",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Gabriele Artistico",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 526,
+   "min_pct": 39.0
+  },
+  {
+   "name": "Luca Moro",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 855,
+   "min_pct": 63.3
+  },
+  {
+   "name": "Luca Zanimacchia",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 319,
+   "min_pct": 23.6
+  },
+  {
+   "name": "Mattia Bortolussi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 260,
+   "min_pct": 19.3
+  },
+  {
+   "name": "Gianluca Caprari",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 342,
+   "min_pct": 25.3
+  },
+  {
+   "name": "Alessandro Seghetti",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 310,
+   "min_pct": 23.0
+  },
+  {
+   "name": "Kevin Lasagna",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 292,
+   "min_pct": 21.6
+  },
+  {
+   "name": "Francesco Di Mariano",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 250,
+   "min_pct": 18.5
+  },
+  {
+   "name": "Cristian Buonaiuto",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:57:04+00:00"
+}

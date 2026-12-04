@@ -309,6 +309,13 @@
     "reason": "Sarı kart cezalısı",
     "until": "6 Ara 2026",
     "is_gk": false
+   },
+   {
+    "name": "Hakan Bilgiç",
+    "pos": "Sağ Bek",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "6 Ara 2026",
+    "is_gk": false
    }
   ],
   "3211": [
@@ -388,5 +395,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-03T20:26:16+00:00"
+ "fetched_utc": "2026-12-04T13:54:48+00:00"
 }

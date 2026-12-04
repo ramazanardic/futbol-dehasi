@@ -2,6 +2,15 @@
  "code": "NL1",
  "ok": true,
  "clubs": {
+  "317": {
+   "club_id": "317",
+   "name": "FC Twente Enschede",
+   "rank": 2,
+   "played": 14,
+   "gd": "20",
+   "points": 30,
+   "league_code": "NL1"
+  },
   "403": {
    "club_id": "403",
    "name": "Willem II",
@@ -9,6 +18,15 @@
    "played": 14,
    "gd": "-30",
    "points": 4,
+   "league_code": "NL1"
+  },
+  "234": {
+   "club_id": "234",
+   "name": "Feyenoord",
+   "rank": 6,
+   "played": 14,
+   "gd": "18",
+   "points": 26,
    "league_code": "NL1"
   },
   "610": {
@@ -29,15 +47,6 @@
    "points": 32,
    "league_code": "NL1"
   },
-  "1435": {
-   "club_id": "1435",
-   "name": "Go Ahead Eagles",
-   "rank": 9,
-   "played": 14,
-   "gd": "-8",
-   "points": 17,
-   "league_code": "NL1"
-  },
   "385": {
    "club_id": "385",
    "name": "Fortuna Sittard",
@@ -47,13 +56,13 @@
    "points": 23,
    "league_code": "NL1"
   },
-  "317": {
-   "club_id": "317",
-   "name": "FC Twente Enschede",
-   "rank": 2,
+  "1435": {
+   "club_id": "1435",
+   "name": "Go Ahead Eagles",
+   "rank": 9,
    "played": 14,
-   "gd": "20",
-   "points": 30,
+   "gd": "-8",
+   "points": 17,
    "league_code": "NL1"
   },
   "467": {
@@ -83,15 +92,6 @@
    "points": 15,
    "league_code": "NL1"
   },
-  "1269": {
-   "club_id": "1269",
-   "name": "PEC Zwolle",
-   "rank": 12,
-   "played": 14,
-   "gd": "-9",
-   "points": 16,
-   "league_code": "NL1"
-  },
   "1434": {
    "club_id": "1434",
    "name": "SC Telstar",
@@ -99,6 +99,15 @@
    "played": 14,
    "gd": "-10",
    "points": 10,
+   "league_code": "NL1"
+  },
+  "1269": {
+   "club_id": "1269",
+   "name": "PEC Zwolle",
+   "rank": 12,
+   "played": 14,
+   "gd": "-9",
+   "points": 16,
    "league_code": "NL1"
   },
   "306": {
@@ -126,15 +135,6 @@
    "played": 14,
    "gd": "12",
    "points": 27,
-   "league_code": "NL1"
-  },
-  "234": {
-   "club_id": "234",
-   "name": "Feyenoord",
-   "rank": 6,
-   "played": 14,
-   "gd": "18",
-   "points": 26,
    "league_code": "NL1"
   },
   "202": {
@@ -166,6 +166,50 @@
   }
  },
  "injuries": {
+  "317": [
+   {
+    "name": "Ruud Nijstad",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thomas van den Belt",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Krzysztof Kurowski",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Filip Thorvaldsen",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lars Unnerstall",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Max Bruns",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
   "403": [
    {
     "name": "Jari Schuurman",
@@ -196,7 +240,65 @@
     "is_gk": false
    }
   ],
+  "234": [
+   {
+    "name": "Gjivai Zechiël",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tijme Wessels",
+    "pos": "Stoper",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jeremiah St. Juste",
+    "pos": "Stoper",
+    "reason": "Kaval kemiği sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jivayno Zinhagel",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jordan Bos",
+    "pos": "Sol Bek",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 12000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bart Nieuwkoop",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thomas Beelen",
+    "pos": "Stoper",
+    "reason": "Bacak kırığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   }
+  ],
   "610": [
+   {
+    "name": "Owen Wijndal",
+    "pos": "Sol Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
    {
     "name": "Marc-André ter Stegen",
     "pos": "Kaleci",
@@ -284,43 +386,6 @@
     "is_gk": false
    }
   ],
-  "1435": [
-   {
-    "name": "Richonell Margaret",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Evert Linthorst",
-    "pos": "Ön Libero",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 1600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Dean James",
-    "pos": "Sol Bek",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 1700000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nick Marsman",
-    "pos": "Kaleci",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 125000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Pim Saathof",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 75000.0,
-    "is_gk": false
-   }
-  ],
   "385": [
    {
     "name": "Mattijs Branderhorst",
@@ -365,40 +430,40 @@
     "is_gk": false
    }
   ],
-  "317": [
+  "1435": [
    {
-    "name": "Thomas van den Belt",
-    "pos": "Merkez Orta Saha",
+    "name": "Richonell Margaret",
+    "pos": "Santrafor",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 3000000.0,
+    "mv_eur": 600000.0,
     "is_gk": false
    },
    {
-    "name": "Krzysztof Kurowski",
+    "name": "Dean James",
     "pos": "Sol Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 450000.0,
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1700000.0,
     "is_gk": false
    },
    {
-    "name": "Filip Thorvaldsen",
-    "pos": "Sağ Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 5000000.0,
+    "name": "Evert Linthorst",
+    "pos": "Ön Libero",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1600000.0,
     "is_gk": false
    },
    {
-    "name": "Lars Unnerstall",
+    "name": "Nick Marsman",
     "pos": "Kaleci",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1000000.0,
+    "reason": "Diz sakatlığı",
+    "mv_eur": 125000.0,
     "is_gk": true
    },
    {
-    "name": "Max Bruns",
+    "name": "Pim Saathof",
     "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2500000.0,
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 75000.0,
     "is_gk": false
    }
   ],
@@ -513,6 +578,15 @@
     "is_gk": false
    }
   ],
+  "1434": [
+   {
+    "name": "Jelani Seedorf",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 250000.0,
+    "is_gk": false
+   }
+  ],
   "1269": [
    {
     "name": "Gilles van der Wal",
@@ -533,15 +607,6 @@
     "pos": "On Numara",
     "reason": "Aşil tendonu ameliyatı",
     "mv_eur": 3000000.0,
-    "is_gk": false
-   }
-  ],
-  "1434": [
-   {
-    "name": "Jelani Seedorf",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 250000.0,
     "is_gk": false
    }
   ],
@@ -614,50 +679,6 @@
     "is_gk": false
    }
   ],
-  "234": [
-   {
-    "name": "Tijme Wessels",
-    "pos": "Stoper",
-    "reason": "Diz ameliyatı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jeremiah St. Juste",
-    "pos": "Stoper",
-    "reason": "Kaval kemiği sakatlığı",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jivayno Zinhagel",
-    "pos": "Sol Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jordan Bos",
-    "pos": "Sol Bek",
-    "reason": "Diz ameliyatı",
-    "mv_eur": 12000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Bart Nieuwkoop",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Thomas Beelen",
-    "pos": "Stoper",
-    "reason": "Bacak kırığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   }
-  ],
   "202": [
    {
     "name": "Travis Hernes",
@@ -712,5 +733,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-03T20:23:05+00:00"
+ "fetched_utc": "2026-12-04T13:51:58+00:00"
 }

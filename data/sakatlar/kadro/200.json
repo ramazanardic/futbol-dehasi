@@ -1,0 +1,454 @@
+{
+ "club_id": "200",
+ "ok": true,
+ "max_minutes": 1405,
+ "num1_gk": "Vasilios Barkas",
+ "top_scorers": [
+  {
+   "name": "Artem Stepanov",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 9,
+   "assists": 0,
+   "minutes": 783,
+   "min_pct": 55.7
+  },
+  {
+   "name": "Yoann Cathline",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 6,
+   "assists": 4,
+   "minutes": 1142,
+   "min_pct": 81.3
+  },
+  {
+   "name": "Dani de Wit",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1405,
+   "min_pct": 100.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Yoann Cathline",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 6,
+   "assists": 4,
+   "minutes": 1142,
+   "min_pct": 81.3
+  },
+  {
+   "name": "Dani de Wit",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1405,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Adrian Blake",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 413,
+   "min_pct": 29.4
+  }
+ ],
+ "players": [
+  {
+   "name": "Vasilios Barkas",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 990,
+   "min_pct": 70.5
+  },
+  {
+   "name": "Michael Brouwer",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 6.4
+  },
+  {
+   "name": "Kevin Gadellaa",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Sergio Padt",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 360,
+   "min_pct": 25.6
+  },
+  {
+   "name": "Mees Eppink",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Matisse Didden",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1194,
+   "min_pct": 85.0
+  },
+  {
+   "name": "Siebe Horemans",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1031,
+   "min_pct": 73.4
+  },
+  {
+   "name": "Arthur Zagré",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 1005,
+   "min_pct": 71.5
+  },
+  {
+   "name": "Mike Eerdhuijzen",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 135,
+   "min_pct": 9.6
+  },
+  {
+   "name": "Jakov Medić",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 52,
+   "min_pct": 3.7
+  },
+  {
+   "name": "Niklas Vesterlund",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 1072,
+   "min_pct": 76.3
+  },
+  {
+   "name": "Nikolas Panagiotou",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1048,
+   "min_pct": 74.6
+  },
+  {
+   "name": "Ferdinand Pohl",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 124,
+   "min_pct": 8.8
+  },
+  {
+   "name": "Guus Offerhaus",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 309,
+   "min_pct": 22.0
+  },
+  {
+   "name": "Neville Ogidi Nwankwo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 172,
+   "min_pct": 12.2
+  },
+  {
+   "name": "Viggo Plantinga",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Per Kloosterboer",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 428,
+   "min_pct": 30.5
+  },
+  {
+   "name": "Jamie Schuldes",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alonzo Engwanda",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Dani de Wit",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1405,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Victor Jensen",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kevin Paredes",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 68,
+   "min_pct": 4.8
+  },
+  {
+   "name": "Davy van den Berg",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 629,
+   "min_pct": 44.8
+  },
+  {
+   "name": "Zidane Iqbal",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 57,
+   "min_pct": 4.1
+  },
+  {
+   "name": "Joris van Overeem",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 957,
+   "min_pct": 68.1
+  },
+  {
+   "name": "Jaygo van Ommeren",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Oualid Agougil",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 488,
+   "min_pct": 34.7
+  },
+  {
+   "name": "Artem Stepanov",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 9,
+   "assists": 0,
+   "minutes": 783,
+   "min_pct": 55.7
+  },
+  {
+   "name": "Ángel Alarcón",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 835,
+   "min_pct": 59.4
+  },
+  {
+   "name": "Marius Broholm",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 455,
+   "min_pct": 32.4
+  },
+  {
+   "name": "Yoann Cathline",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 6,
+   "assists": 4,
+   "minutes": 1142,
+   "min_pct": 81.3
+  },
+  {
+   "name": "Adrian Blake",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 413,
+   "min_pct": 29.4
+  },
+  {
+   "name": "David Min",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 79,
+   "min_pct": 5.6
+  },
+  {
+   "name": "Sem van Duijn",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 281,
+   "min_pct": 20.0
+  },
+  {
+   "name": "Miliano Jonathans",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Noah Ohio",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Emmanuel Chigozie Owen",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 6,
+   "min_pct": 0.4
+  },
+  {
+   "name": "Nordin Amrabat",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 234,
+   "min_pct": 16.7
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:56:52+00:00"
+}

@@ -1,0 +1,394 @@
+{
+ "club_id": "18",
+ "ok": true,
+ "max_minutes": 1119,
+ "num1_gk": "Moritz Nicolas",
+ "top_scorers": [
+  {
+   "name": "Joe Scally",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 4,
+   "assists": 3,
+   "minutes": 1042,
+   "min_pct": 93.1
+  },
+  {
+   "name": "Hugo Bolin",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 680,
+   "min_pct": 60.8
+  },
+  {
+   "name": "Wael Mohya",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 899,
+   "min_pct": 80.3
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Joe Scally",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 4,
+   "assists": 3,
+   "minutes": 1042,
+   "min_pct": 93.1
+  },
+  {
+   "name": "Franck Honorat",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 395,
+   "min_pct": 35.3
+  },
+  {
+   "name": "Wael Mohya",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 899,
+   "min_pct": 80.3
+  }
+ ],
+ "players": [
+  {
+   "name": "Moritz Nicolas",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 720,
+   "min_pct": 64.3
+  },
+  {
+   "name": "Jan Olschowsky",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Daniel Batz",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 540,
+   "min_pct": 48.3
+  },
+  {
+   "name": "Tobias Sippel",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Lukas Ullrich",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 784,
+   "min_pct": 70.1
+  },
+  {
+   "name": "Kevin Diks",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 934,
+   "min_pct": 83.5
+  },
+  {
+   "name": "Yukhym Konoplya",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 110,
+   "min_pct": 9.8
+  },
+  {
+   "name": "Joe Scally",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 4,
+   "assists": 3,
+   "minutes": 1042,
+   "min_pct": 93.1
+  },
+  {
+   "name": "Ko Itakura",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 558,
+   "min_pct": 49.9
+  },
+  {
+   "name": "David Herold",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 332,
+   "min_pct": 29.7
+  },
+  {
+   "name": "Fabio Chiarodia",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 700,
+   "min_pct": 62.6
+  },
+  {
+   "name": "Jan Leszczyński",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 240,
+   "min_pct": 21.4
+  },
+  {
+   "name": "Daiki Hashioka",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 470,
+   "min_pct": 42.0
+  },
+  {
+   "name": "Lion Schweers",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 6,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Wael Mohya",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 899,
+   "min_pct": 80.3
+  },
+  {
+   "name": "Jens Castrop",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 216,
+   "min_pct": 19.3
+  },
+  {
+   "name": "Enzo Leopold",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 20,
+   "min_pct": 1.8
+  },
+  {
+   "name": "Philipp Sander",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1119,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Mathieu Nguefack",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 218,
+   "min_pct": 19.5
+  },
+  {
+   "name": "Florian Neuhaus",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 614,
+   "min_pct": 54.9
+  },
+  {
+   "name": "Kevin Stöger",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 411,
+   "min_pct": 36.7
+  },
+  {
+   "name": "Zento Uno",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 649,
+   "min_pct": 58.0
+  },
+  {
+   "name": "Fritz Fleck",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 16,
+   "min_pct": 1.4
+  },
+  {
+   "name": "Nicolas Kühn",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 108,
+   "min_pct": 9.7
+  },
+  {
+   "name": "Tim Kleindienst",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 224,
+   "min_pct": 20.0
+  },
+  {
+   "name": "Hugo Bolin",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 680,
+   "min_pct": 60.8
+  },
+  {
+   "name": "Franck Honorat",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 395,
+   "min_pct": 35.3
+  },
+  {
+   "name": "Isac Lidberg",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 403,
+   "min_pct": 36.0
+  },
+  {
+   "name": "Robin Hack",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 610,
+   "min_pct": 54.5
+  },
+  {
+   "name": "Shuto Machino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 700,
+   "min_pct": 62.6
+  },
+  {
+   "name": "Iaia Manco Danfa",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 12,
+   "min_pct": 1.1
+  },
+  {
+   "name": "Josiah Uwakhonye",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:56:48+00:00"
+}

@@ -1,0 +1,424 @@
+{
+ "club_id": "738",
+ "ok": true,
+ "max_minutes": 990,
+ "num1_gk": "Gauthier Gallon",
+ "top_scorers": [
+  {
+   "name": "Josh Maja",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 5,
+   "assists": 0,
+   "minutes": 765,
+   "min_pct": 77.3
+  },
+  {
+   "name": "Rayan Fofana",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 507,
+   "min_pct": 51.2
+  },
+  {
+   "name": "Mbwana Samatta",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 793,
+   "min_pct": 80.1
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Rayan Fofana",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 507,
+   "min_pct": 51.2
+  },
+  {
+   "name": "Sota Nakamura",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 409,
+   "min_pct": 41.3
+  },
+  {
+   "name": "Ayumu Seko",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 871,
+   "min_pct": 88.0
+  }
+ ],
+ "players": [
+  {
+   "name": "Arnaud Bodart",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 360,
+   "min_pct": 36.4
+  },
+  {
+   "name": "Mory Diaw",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Lionel Mpasi-Nzau",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 270,
+   "min_pct": 27.3
+  },
+  {
+   "name": "Gauthier Gallon",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 451,
+   "min_pct": 45.6
+  },
+  {
+   "name": "Alex Teixeira",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Elias Jelert",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 348,
+   "min_pct": 35.2
+  },
+  {
+   "name": "Ayumu Seko",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 871,
+   "min_pct": 88.0
+  },
+  {
+   "name": "Stephan Zagadou",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ahmed Touba",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 990,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Yanis Zouaoui",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 40,
+   "min_pct": 4.0
+  },
+  {
+   "name": "Fodé Doucouré",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 95,
+   "min_pct": 9.6
+  },
+  {
+   "name": "Enzo Koffi",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 422,
+   "min_pct": 42.6
+  },
+  {
+   "name": "Timothée Pembélé",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 208,
+   "min_pct": 21.0
+  },
+  {
+   "name": "Djibril Ouziad",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 783,
+   "min_pct": 79.1
+  },
+  {
+   "name": "Lamine N'Diaye",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 261,
+   "min_pct": 26.4
+  },
+  {
+   "name": "Vincent Sasso",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 338,
+   "min_pct": 34.1
+  },
+  {
+   "name": "Bocar Wade",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 3,
+   "min_pct": 0.3
+  },
+  {
+   "name": "Rassoul Ndiaye",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 515,
+   "min_pct": 52.0
+  },
+  {
+   "name": "Junior Mwanga",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 796,
+   "min_pct": 80.4
+  },
+  {
+   "name": "Simon Ebonog",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 956,
+   "min_pct": 96.6
+  },
+  {
+   "name": "Amir Richardson",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 960,
+   "min_pct": 97.0
+  },
+  {
+   "name": "Sota Nakamura",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 409,
+   "min_pct": 41.3
+  },
+  {
+   "name": "Kaito Mizuta",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 402,
+   "min_pct": 40.6
+  },
+  {
+   "name": "Ismaïl Bouneb",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 4.5
+  },
+  {
+   "name": "Mathéo Bodmer",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Daren Mosengo",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 31,
+   "min_pct": 3.1
+  },
+  {
+   "name": "Guy-Noël Zohouri",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 9,
+   "min_pct": 0.9
+  },
+  {
+   "name": "Thomas Rousseau",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Rayan Fofana",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 507,
+   "min_pct": 51.2
+  },
+  {
+   "name": "Josh Maja",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 5,
+   "assists": 0,
+   "minutes": 765,
+   "min_pct": 77.3
+  },
+  {
+   "name": "Mbwana Samatta",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 793,
+   "min_pct": 80.1
+  },
+  {
+   "name": "Felix Mambimbi",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Hakim Dongopandji",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 139,
+   "min_pct": 14.0
+  },
+  {
+   "name": "Elysée Logbo",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Joan Tincrès",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:55:09+00:00"
+}

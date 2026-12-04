@@ -1,0 +1,394 @@
+{
+ "club_id": "89",
+ "ok": true,
+ "max_minutes": 1080,
+ "num1_gk": "Frederik Rönnow",
+ "top_scorers": [
+  {
+   "name": "Janik Haberer",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 796,
+   "min_pct": 73.7
+  },
+  {
+   "name": "Marin Ljubičić",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 261,
+   "min_pct": 24.2
+  },
+  {
+   "name": "Tim Skarke",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 495,
+   "min_pct": 45.8
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Josip Juranovic",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 328,
+   "min_pct": 30.4
+  },
+  {
+   "name": "Marin Ljubičić",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 261,
+   "min_pct": 24.2
+  },
+  {
+   "name": "Tim Skarke",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 495,
+   "min_pct": 45.8
+  }
+ ],
+ "players": [
+  {
+   "name": "Frederik Rönnow",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 900,
+   "min_pct": 83.3
+  },
+  {
+   "name": "Matheo Raab",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 270,
+   "min_pct": 25.0
+  },
+  {
+   "name": "Carl Klaus",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Leopold Querfeld",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 605,
+   "min_pct": 56.0
+  },
+  {
+   "name": "Tom Rothe",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 770,
+   "min_pct": 71.3
+  },
+  {
+   "name": "Zeno Van Den Bosch",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 919,
+   "min_pct": 85.1
+  },
+  {
+   "name": "Derrick Köhn",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 416,
+   "min_pct": 38.5
+  },
+  {
+   "name": "Felix Uduokhai",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 469,
+   "min_pct": 43.4
+  },
+  {
+   "name": "Josip Juranovic",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 328,
+   "min_pct": 30.4
+  },
+  {
+   "name": "Stanley Nsoki",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Marvin Friedrich",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 360,
+   "min_pct": 33.3
+  },
+  {
+   "name": "Oluwaseun Ogbemudia",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Christopher Trimmel",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 160,
+   "min_pct": 14.8
+  },
+  {
+   "name": "Andrik Markgraf",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Aljoscha Kemlein",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 402,
+   "min_pct": 37.2
+  },
+  {
+   "name": "András Schäfer",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 894,
+   "min_pct": 82.8
+  },
+  {
+   "name": "Michel Aebischer",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 991,
+   "min_pct": 91.8
+  },
+  {
+   "name": "Woo-yeong Jeong",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 760,
+   "min_pct": 70.4
+  },
+  {
+   "name": "Rani Khedira",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1080,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Janik Haberer",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 796,
+   "min_pct": 73.7
+  },
+  {
+   "name": "Kastriot Imeri",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 346,
+   "min_pct": 32.0
+  },
+  {
+   "name": "Robert Skov",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Ilyas Ansah",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 8.3
+  },
+  {
+   "name": "Emmanuel Latte Lath",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 390,
+   "min_pct": 36.1
+  },
+  {
+   "name": "Andrej Ilic",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 166,
+   "min_pct": 15.4
+  },
+  {
+   "name": "Livan Burcu",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 489,
+   "min_pct": 45.3
+  },
+  {
+   "name": "Oliver Burke",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 249,
+   "min_pct": 23.1
+  },
+  {
+   "name": "Marin Ljubičić",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 261,
+   "min_pct": 24.2
+  },
+  {
+   "name": "Tim Skarke",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 495,
+   "min_pct": 45.8
+  },
+  {
+   "name": "Linus Güther",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 26,
+   "min_pct": 2.4
+  },
+  {
+   "name": "Mekhi Gray",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 171,
+   "min_pct": 15.8
+  },
+  {
+   "name": "Julien Friedrich",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:56:02+00:00"
+}

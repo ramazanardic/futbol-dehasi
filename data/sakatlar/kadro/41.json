@@ -1,0 +1,404 @@
+{
+ "club_id": "41",
+ "ok": true,
+ "max_minutes": 990,
+ "num1_gk": "Daniel Heuer Fernandes",
+ "top_scorers": [
+  {
+   "name": "Albert Grønbæk",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 849,
+   "min_pct": 85.8
+  },
+  {
+   "name": "Miro Muheim",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 483,
+   "min_pct": 48.8
+  },
+  {
+   "name": "Terem Moffi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 452,
+   "min_pct": 45.7
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Albert Grønbæk",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 849,
+   "min_pct": 85.8
+  },
+  {
+   "name": "Patson Daka",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 579,
+   "min_pct": 58.5
+  },
+  {
+   "name": "Miro Muheim",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 483,
+   "min_pct": 48.8
+  }
+ ],
+ "players": [
+  {
+   "name": "Sander Tangvik",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 18.2
+  },
+  {
+   "name": "Daniel Heuer Fernandes",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 990,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Fernando Dickes",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Elias Lahti",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "David Møller Wolfe",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 971,
+   "min_pct": 98.1
+  },
+  {
+   "name": "Zakaria El Ouahdi",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 719,
+   "min_pct": 72.6
+  },
+  {
+   "name": "Nicolás Capaldo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 705,
+   "min_pct": 71.2
+  },
+  {
+   "name": "Sebastiaan Bornauw",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 854,
+   "min_pct": 86.3
+  },
+  {
+   "name": "Louis Lemke",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 464,
+   "min_pct": 46.9
+  },
+  {
+   "name": "Warmed Omari",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 827,
+   "min_pct": 83.5
+  },
+  {
+   "name": "Jordan Torunarigha",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 397,
+   "min_pct": 40.1
+  },
+  {
+   "name": "Miro Muheim",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 483,
+   "min_pct": 48.8
+  },
+  {
+   "name": "Daniel Elfadli",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Shafiq Nandja",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 541,
+   "min_pct": 54.6
+  },
+  {
+   "name": "Mario Vušković",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 9.1
+  },
+  {
+   "name": "Jason Bissi-Mouelle",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 48,
+   "min_pct": 4.8
+  },
+  {
+   "name": "Fábio Vieira",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 377,
+   "min_pct": 38.1
+  },
+  {
+   "name": "Albert Sambi Lokonga",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 646,
+   "min_pct": 65.3
+  },
+  {
+   "name": "Nicolai Remberg",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 491,
+   "min_pct": 49.6
+  },
+  {
+   "name": "Bilal Nadir",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 238,
+   "min_pct": 24.0
+  },
+  {
+   "name": "Martin Adeline",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 858,
+   "min_pct": 86.7
+  },
+  {
+   "name": "Albert Grønbæk",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 849,
+   "min_pct": 85.8
+  },
+  {
+   "name": "Kofi Amoako",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 110,
+   "min_pct": 11.1
+  },
+  {
+   "name": "Immanuel Pherai",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Bakery Jatta",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 212,
+   "min_pct": 21.4
+  },
+  {
+   "name": "Terem Moffi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 452,
+   "min_pct": 45.7
+  },
+  {
+   "name": "Otto Stange",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 289,
+   "min_pct": 29.2
+  },
+  {
+   "name": "Alexander Røssing-Lelesiit",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 197,
+   "min_pct": 19.9
+  },
+  {
+   "name": "Rayan Philippe",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 16,
+   "min_pct": 1.6
+  },
+  {
+   "name": "Patson Daka",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 579,
+   "min_pct": 58.5
+  },
+  {
+   "name": "Yussuf Poulsen",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 288,
+   "min_pct": 29.1
+  },
+  {
+   "name": "Kelvin Ojo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jannes von Diczelski",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:57:10+00:00"
+}

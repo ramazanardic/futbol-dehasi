@@ -15,9 +15,9 @@
    "club_id": "6631",
    "name": "FC Tokyo",
    "rank": 1,
-   "played": 17,
-   "gd": "28",
-   "points": 38,
+   "played": 18,
+   "gd": "29",
+   "points": 41,
    "league_code": "JAP1"
   },
   "23581": {
@@ -123,8 +123,8 @@
    "club_id": "9598",
    "name": "Kawasaki Frontale",
    "rank": 6,
-   "played": 17,
-   "gd": "5",
+   "played": 18,
+   "gd": "4",
    "points": 28,
    "league_code": "JAP1"
   },
@@ -651,5 +651,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-03T20:26:22+00:00"
+ "fetched_utc": "2026-12-04T13:54:54+00:00"
 }

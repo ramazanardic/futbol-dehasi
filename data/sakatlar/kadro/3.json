@@ -1,0 +1,384 @@
+{
+ "club_id": "3",
+ "ok": true,
+ "max_minutes": 1260,
+ "num1_gk": "Marvin Schwäbe",
+ "top_scorers": [
+  {
+   "name": "Said El Mala",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 8,
+   "assists": 2,
+   "minutes": 1016,
+   "min_pct": 80.6
+  },
+  {
+   "name": "Isak Jóhannesson",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 723,
+   "min_pct": 57.4
+  },
+  {
+   "name": "Linton Maina",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 968,
+   "min_pct": 76.8
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Linton Maina",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 968,
+   "min_pct": 76.8
+  },
+  {
+   "name": "Borna Sosa",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 827,
+   "min_pct": 65.6
+  },
+  {
+   "name": "Said El Mala",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 8,
+   "assists": 2,
+   "minutes": 1016,
+   "min_pct": 80.6
+  }
+ ],
+ "players": [
+  {
+   "name": "Marvin Schwäbe",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1170,
+   "min_pct": 92.9
+  },
+  {
+   "name": "Ron-Robert Zieler",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 7.1
+  },
+  {
+   "name": "Martin James",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Matthias Köbbing",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jahmai Simpson-Pusey",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1260,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Sebastian Sebulonsen",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 706,
+   "min_pct": 56.0
+  },
+  {
+   "name": "Rav van den Berg",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Luka Lochoshvili",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 802,
+   "min_pct": 63.7
+  },
+  {
+   "name": "Gideon Mensah",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 418,
+   "min_pct": 33.2
+  },
+  {
+   "name": "Borna Sosa",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 827,
+   "min_pct": 65.6
+  },
+  {
+   "name": "Joël Schmied",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 630,
+   "min_pct": 50.0
+  },
+  {
+   "name": "Alessio Castro-Montes",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 527,
+   "min_pct": 41.8
+  },
+  {
+   "name": "Timo Hübers",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jonathan Friemel",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Assad Kotya-Fofana",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Isak Jóhannesson",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 723,
+   "min_pct": 57.4
+  },
+  {
+   "name": "Tom Krauß",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1152,
+   "min_pct": 91.4
+  },
+  {
+   "name": "Ellyes Skhiri",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 310,
+   "min_pct": 24.6
+  },
+  {
+   "name": "Paul Okon-Engstler",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 647,
+   "min_pct": 51.3
+  },
+  {
+   "name": "Gil Neves",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Said El Mala",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 8,
+   "assists": 2,
+   "minutes": 1016,
+   "min_pct": 80.6
+  },
+  {
+   "name": "Mikey Moore",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 814,
+   "min_pct": 64.6
+  },
+  {
+   "name": "Ragnar Ache",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 309,
+   "min_pct": 24.5
+  },
+  {
+   "name": "Thijs Dallinga",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 168,
+   "min_pct": 13.3
+  },
+  {
+   "name": "Jan Thielmann",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 288,
+   "min_pct": 22.9
+  },
+  {
+   "name": "Linton Maina",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 968,
+   "min_pct": 76.8
+  },
+  {
+   "name": "Luca Waldschmidt",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 47,
+   "min_pct": 3.7
+  },
+  {
+   "name": "Reigan Heskey",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 72,
+   "min_pct": 5.7
+  },
+  {
+   "name": "Marius Bülter",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 869,
+   "min_pct": 69.0
+  },
+  {
+   "name": "Imad Rondic",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 6,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Malek El Mala",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 49,
+   "min_pct": 3.9
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-04T13:56:59+00:00"
+}
