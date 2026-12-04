@@ -479,11 +479,11 @@ TM_CACHE = REPO_ROOT / "data" / "sakatlar"
 
 
 def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = None,
-                     max_age_h: float = 36.0) -> dict[str, dict[str, Any]]:
+                     max_age_h: float = 36.0, squad_max_age_d: float = 21.0) -> dict[str, dict[str, Any]]:
     """Transfermarkt lig sayfaları (``scripts/sakat_cek.py``, GitHub'da Firecrawl ile) -> {kulüp adı: kayıt}.
 
-    Önem (GK1/CORE...) kadro istatistiği gerektirdiğinden çekilmez: oyuncular ad/mevki/neden ile listelenir, kritik
-    bayraklar yalnız diğer kaynaklardan gelir. ``max_age_h``'dan eski dosya okunmaz."""
+    Önem (GK1 / golcü / CORE ...) ``kadro/<kulüp_id>.json`` sezon kadro istatistiğinden gelir (en çok
+    ``squad_max_age_d`` gün eski); dosya yoksa oyuncu "UNKNOWN" kalır. ``max_age_h``'dan eski lig dosyası okunmaz."""
     from quantfoot.data.absences import annotate_club_absences
 
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -499,13 +499,23 @@ def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = No
             continue
         for cid, club in (data.get("clubs") or {}).items():
             rec = annotate_club_absences(club, (data.get("injuries") or {}).get(cid, []),
-                                         (data.get("suspensions") or {}).get(cid, []))
+                                         (data.get("suspensions") or {}).get(cid, []),
+                                         _tm_squad(d / "kadro" / f"{cid}.json", now, squad_max_age_d))
             for x in rec["injuries"] + rec["suspensions"]:
                 x.setdefault("importance", "UNKNOWN")
                 x.setdefault("state", "out")
             rec.update(name=club.get("name") or cid, source="transfermarkt", lineup_confirmed=False)
             out[rec["name"]] = rec
     return out
+
+
+def _tm_squad(path: Path, now: dt.datetime, max_age_d: float) -> dict[str, Any] | None:
+    try:
+        sq = json.loads(path.read_text(encoding="utf-8"))
+        age_d = (now - dt.datetime.fromisoformat(sq["fetched_utc"])).total_seconds() / 86400
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return sq if sq.get("ok") and 0 <= age_d <= max_age_d else None
 
 
 def fetch_fpl(timeout: int = 30) -> dict[str, dict[str, Any]]:

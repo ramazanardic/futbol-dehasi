@@ -400,7 +400,8 @@ def parse_tm_squad_stats_html(html: str, club_id: str) -> dict[str, Any]:
         s = s.strip()
         return int(s) if s.isdigit() else 0
 
-    for tr in tbl.select("tbody > tr"):
+    # ":scope": the player cell holds a nested inline table whose own rows would count every player twice.
+    for tr in tbl.select(":scope > tbody > tr"):
         pa = tr.select_one("a[href*='/profil/spieler/']")
         if not pa:
             continue

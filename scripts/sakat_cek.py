@@ -10,6 +10,10 @@ through the Firecrawl API (key: FIRECRAWL_API_KEY, a GitHub secret) and parsed w
 
 Credits: one league = two pages (injuries + suspensions). Only leagues whose clubs play in the next 40 h according to
 data/global_odds/latest/references.json are fetched; a core league never fetched yet is fetched once to learn its clubs.
+
+Player importance: for clubs that play in the next 40 h and have someone out, the season squad page (minutes, goals,
+assists) is fetched into data/sakatlar/kadro/<club_id>.json, at most once a week per club and at most ``--kadro-limit``
+clubs per run (one credit each). ``free_absences.tm_cache_records`` uses it to mark GK1 / top scorer / core players.
 """
 
 from __future__ import annotations
@@ -27,7 +31,8 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.data.absences import TM_BASE_URL, _name_sim, parse_tm_injuries_html, parse_tm_suspensions_html  # noqa: E402
+from quantfoot.data.absences import (  # noqa: E402
+    TM_BASE_URL, _name_sim, parse_tm_injuries_html, parse_tm_squad_stats_html, parse_tm_suspensions_html)
 
 OUT = ROOT / "data" / "sakatlar"
 REFS = ROOT / "data" / "global_odds" / "latest" / "references.json"
@@ -37,6 +42,9 @@ CORE = ("TR1", "GB1", "GB2", "GB3", "L1", "L2", "ES1", "ES2", "IT1", "IT2", "FR1
         "SC1", "A1", "C1", "DK1", "GR1", "PL1", "SE1", "NO1", "RU1", "BRA1", "MLS1", "AR1N", "TR2", "JAP1")
 HORIZON_H = 40.0
 MIN_SIM = 0.72
+SQUAD_DIR = OUT / "kadro"
+SQUAD_MAX_AGE_D = 7.0
+SQUAD_LIMIT = 25
 
 
 def scrape(url: str, key: str, timeout: int = 90, retries: int = 8, sleep=time.sleep) -> tuple[str, float]:
@@ -122,16 +130,56 @@ def pick_leagues(teams: set[str], out_dir: Path = OUT, core: tuple[str, ...] = C
     return picked
 
 
+def _age_days(path: Path, now: dt.datetime) -> float | None:
+    try:
+        fetched = dt.datetime.fromisoformat(json.loads(path.read_text(encoding="utf-8"))["fetched_utc"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return (now - fetched).total_seconds() / 86400
+
+
+def squad_targets(teams: set[str], out_dir: Path = OUT, squad_dir: Path | None = None, now: dt.datetime | None = None,
+                  max_age_d: float = SQUAD_MAX_AGE_D) -> list[str]:
+    """Club ids playing soon with at least one absence and no squad file fresher than ``max_age_d``; most absences first."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    squad_dir = squad_dir or out_dir / "kadro"
+    found: dict[str, int] = {}
+    for f in sorted(out_dir.glob("*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for cid, club in (d.get("clubs") or {}).items():
+            n_out = len((d.get("injuries") or {}).get(cid) or []) + len((d.get("suspensions") or {}).get(cid) or [])
+            if not n_out or not any(_name_sim(t, club.get("name") or "") >= MIN_SIM for t in teams):
+                continue
+            age = _age_days(squad_dir / f"{cid}.json", now)
+            if age is None or not 0 <= age <= max_age_d:
+                found[cid] = max(found.get(cid, 0), n_out)
+    return sorted(found, key=lambda c: (-found[c], c))
+
+
+def fetch_squad(club_id: str, key: str) -> dict:
+    html, cr = scrape(f"{TM_BASE_URL}/x/leistungsdaten/verein/{club_id}/plus/1", key)
+    d = parse_tm_squad_stats_html(html, club_id)
+    d["credits"] = cr
+    d["fetched_utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    return d
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--lig", nargs="*", help="TM league codes (default: picked from upcoming sharp-priced matches)")
+    ap.add_argument("--kadro-limit", type=int, default=SQUAD_LIMIT,
+                    help=f"most club squad pages per run, one credit each (default {SQUAD_LIMIT}; 0 = none)")
     a = ap.parse_args()
     key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
     if not key:
         print("FIRECRAWL_API_KEY yok", file=sys.stderr)
         return 2
     OUT.mkdir(parents=True, exist_ok=True)
-    codes = a.lig or pick_leagues(upcoming_teams())
+    teams = upcoming_teams()
+    codes = a.lig or pick_leagues(teams)
     print(f"ligler ({len(codes)}): {' '.join(codes)}")
     total, failed = 0.0, []
     for code in codes:
@@ -149,6 +197,21 @@ def main() -> int:
             (OUT / f"{code}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         else:
             failed.append(code)
+    squads = squad_targets(teams)[:max(0, a.kadro_limit)]
+    if squads:
+        SQUAD_DIR.mkdir(parents=True, exist_ok=True)
+    n_ok = 0
+    for cid in squads:
+        try:
+            d = fetch_squad(cid, key)
+        except Exception as exc:  # noqa: BLE001
+            print(f"kadro {cid}: HATA {type(exc).__name__}: {exc}")
+            continue
+        total += d["credits"]
+        if d.get("ok") and d.get("players"):
+            n_ok += 1
+            (SQUAD_DIR / f"{cid}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"kadro sayfası {n_ok}/{len(squads)}")
     print(f"toplam kredi {total:g}; başarısız: {' '.join(failed) or '-'}")
     return 1 if codes and len(failed) == len(codes) else 0
 

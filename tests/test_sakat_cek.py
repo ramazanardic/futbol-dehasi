@@ -125,3 +125,44 @@ def test_tm_match_accepts_prefixed_names_only_inside_the_match_league():
     assert tm_match("Espanyol", "İspanya La Liga", recs) == "Espanyol Barcelona"
     assert tm_match("Roma", "Almanya Bundesliga", recs) is None  # other league: no loose match
     assert tm_match("Roma", None, recs) is None
+
+
+def _squad(fetched: dt.datetime) -> dict:
+    players = [{"name": "Tylel Tati", "pos": "Stoper", "is_gk": False, "apps": 14, "goals": 1, "assists": 0,
+                "minutes": 1200, "min_pct": 92.0},
+               {"name": "Anthony Lopes", "pos": "Kaleci", "is_gk": True, "apps": 15, "goals": 0, "assists": 0,
+                "minutes": 1300, "min_pct": 100.0}]
+    return {"club_id": "995", "ok": True, "num1_gk": "Anthony Lopes", "top_scorers": [], "top_assists": [],
+            "players": players, "fetched_utc": fetched.isoformat()}
+
+
+def test_tm_cache_records_marks_importance_from_fresh_squad_file(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW - dt.timedelta(hours=3))), encoding="utf-8")
+    (tmp_path / "kadro").mkdir()
+    sq = tmp_path / "kadro" / "995.json"
+    sq.write_text(json.dumps(_squad(NOW - dt.timedelta(days=2))), encoding="utf-8")
+    nantes = FA.tm_cache_records(tmp_path, now=NOW)["FC Nantes"]
+    assert nantes["injuries"][0]["importance"] == "CORE"
+    assert [a["name"] for a in nantes["critical_absences"]] == ["Tylel Tati"] and nantes["def_core_out"] == 1
+    sq.write_text(json.dumps(_squad(NOW - dt.timedelta(days=30))), encoding="utf-8")  # too old -> ignored
+    assert FA.tm_cache_records(tmp_path, now=NOW)["FC Nantes"]["injuries"][0]["importance"] == "UNKNOWN"
+
+
+def test_squad_targets_only_soon_playing_clubs_with_absences_and_stale_squads(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW)), encoding="utf-8")
+    teams = {"Nantes", "Montpellier"}
+    assert SC.squad_targets(teams, tmp_path, now=NOW) == ["969", "995"]  # one absence each; id order
+    assert SC.squad_targets({"Nantes"}, tmp_path, now=NOW) == ["995"]
+    (tmp_path / "kadro").mkdir()
+    (tmp_path / "kadro" / "995.json").write_text(json.dumps(_squad(NOW - dt.timedelta(days=1))), encoding="utf-8")
+    assert SC.squad_targets(teams, tmp_path, now=NOW) == ["969"]
+
+
+def test_squad_parser_ignores_nested_player_rows():
+    from quantfoot.data.absences import parse_tm_squad_stats_html
+
+    row = ("<tr><td>1</td><td><table class='inline-table'><tbody><tr><td><a href='/x/profil/spieler/1'>A B</a></td></tr>"
+           "<tr><td>Kaleci</td></tr></tbody></table></td><td></td><td></td><td></td><td>10</td><td>0</td><td>0</td>"
+           "<td>900'</td></tr>")
+    sq = parse_tm_squad_stats_html(f"<table class='items'><tbody>{row}</tbody></table>", "1")
+    assert [(p["name"], p["minutes"], p["is_gk"]) for p in sq["players"]] == [("A B", 900, True)]
