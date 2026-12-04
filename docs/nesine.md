@@ -310,3 +310,18 @@ python scripts/kadro_etki.py --analiz nesine_global.json --durum gozlem.json --g
 Her tur yeni çıktı kullanın, ilk gözlem saatini korumak için aynı durum dosyasını
 kullanın. Bu komut yalnız ESPN'deki kadro kanıtını sorgular; kupon, bildirim veya
 yeni oran isteği üretmez. Üretilen paketi aynı çevrimdışı sonuç komutu okur.
+
+## Maç günü izleyicisi (15 dakikada bir)
+
+`python scripts/izle.py` üç işi sırayla yapar: kupon bacaklarının canlı kontrolü (`kupon_kontrol.py kontrol`),
+ilk 11 açıklanınca taze keskin fiyatla yeniden hesap ve P'si 5+ puan düşen ya da %70 altına inen bacak için uyarı
+(`kupon_kontrol.py ilk11 --bildir`; kupon değiştirilmez) ve Nesine'nin keskin adil fiyatın üstünde verdiği seçimler
+(`oran_firsat.py`, çıktı `tahminler/<ai>/<gün>/oran_firsatlari.md`).
+
+Telefona bildirim: ntfy uygulamasını kur, tahmin edilmesi zor bir konu adı seç ve uygulamada o konuya abone ol;
+sonra Windows'ta `setx NTFY_TOPIC <konu>` (konu adını bilen herkes mesajları okuyabilir). Görev Zamanlayıcı ile
+15 dakikada bir çalıştırmak için (PowerShell, depo klasöründe):
+
+```powershell
+schtasks /Create /TN "QuantFoot\Izle" /SC MINUTE /MO 15 /TR "cmd /c cd /d %CD% && set QUANTFOOT_AI=claudetahmin && python scripts\izle.py >> data\cache\izle.log 2>&1"
+```

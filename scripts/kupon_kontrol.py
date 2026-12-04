@@ -351,6 +351,14 @@ def _closing_for_leg(closes, leg: dict) -> dict | None:
 
 
 def _notify(text: str) -> None:
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if topic:  # telefona anlık bildirim (ntfy uygulaması); konu adını kullanıcı seçer
+        try:
+            import requests  # noqa: PLC0415
+            requests.post(f"https://ntfy.sh/{topic}", data=text.encode("utf-8"), timeout=15,
+                          headers={"Title": "QuantFoot kupon uyarisi"}).raise_for_status()
+        except Exception:  # noqa: BLE001 - optional channel
+            logging.getLogger(__name__).warning("ntfy bildirimi gönderilemedi", exc_info=True)
     try:
         sys.path.insert(0, str(ROOT / "scripts"))
         from notify_telegram import send_telegram_message  # noqa: PLC0415
@@ -418,6 +426,21 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
     if fresh and notify:
         _notify("QuantFoot kupon uyarısı: " + " | ".join(
             f"{r['leg']['kickoff'][-5:]} {r['leg']['match']} {r['leg']['selection']}: {'; '.join(r['new_warn'])}" for r in fresh))
+
+
+LINEUP_ALERT_DROP_PP = 5.0
+
+
+def lineup_alerts(checks: list[dict], floor: float = 0.70, drop_pp: float = LINEUP_ALERT_DROP_PP) -> list[str]:
+    """İlk 11 sonrası taze keskin fiyatta olasılığı ``drop_pp`` puan düşen ya da banko tabanının altına inen bacaklar."""
+    out = []
+    for c in checks:
+        if c.get("status") != "refreshed":
+            continue
+        if c["delta_pp"] <= -drop_pp or c["new_p"] < floor:
+            out.append(f"{c['match']} {c.get('selection')}: P %{100 * c['old_p']:.0f} → %{100 * c['new_p']:.0f} "
+                       f"(ilk 11 sonrası, oran {c['odds']:.2f})")
+    return out
 
 
 def cmd_ilk11(date: str, *, shadow_out: Path | None = None) -> list[dict]:
@@ -533,6 +556,8 @@ def main() -> None:
     lineup = sub.add_parser("ilk11", help="Teyitli ilk 11 sonrası oranları kuponu değiştirmeden yeniden hesapla")
     lineup.add_argument("--date", default=betting_day())
     lineup.add_argument("--golge-dosya", type=Path, help="Kadro etki testi için yeni yerel tahmin paketi")
+    lineup.add_argument("--bildir", action="store_true",
+                        help=f"P'si {LINEUP_ALERT_DROP_PP:g}+ puan düşen ya da %70 altına inen bacak için uyarı gönder")
     sub.add_parser("ozet")
     args = ap.parse_args()
     if args.cmd == "kontrol":
@@ -543,6 +568,18 @@ def main() -> None:
         except FileExistsError:
             ap.error("Gölge dosyası mevcut; üzerine yazılmaz")
         print(json.dumps({"checks": checks}, ensure_ascii=True))
+        alerts = lineup_alerts(checks)
+        if alerts and args.bildir:
+            sent_path = Path(AREA / args.date / "kupon_kontrol_ilk11_bildirim.json")
+            try:
+                sent = set(json.loads(sent_path.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                sent = set()
+            new = [a for a in alerts if a.split(": P ")[0] not in sent]  # one alert per leg
+            if new:
+                _notify("İlk 11 sonrası düşen bacak: " + " | ".join(new))
+                sent |= {a.split(": P ")[0] for a in new}
+                sent_path.write_text(json.dumps(sorted(sent), ensure_ascii=False), encoding="utf-8")
     else:
         cmd_ozet()
 
