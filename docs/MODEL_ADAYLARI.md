@@ -37,3 +37,5 @@ Lig/yıl envanteri: `reports/research/lig_yil_envanter_2026-11-29.md`. Takım ad
 ## Ne zaman yeniden bakılır
 
 Temiz, tarihli bir özellik kaynağı veya kısa (dakikalar mertebesi) walk-forward iskeleti hazırsa: 95 % CI log-loss farkı < 0 ve banko dilimi eşit veya daha iyi olmadan kod birleştirilmez. Retler dürüstçe bu dosyada kalır.
+
+Yeni, maç öncesi kanıt şartlı GitHub yayın kontrolü: [Model yayın kapısı](MODEL_YAYIN_KAPISI.md).

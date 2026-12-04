@@ -12,6 +12,7 @@ on:
       - ".github/workflows/ci-tests.yml"
       - ".github/copilot-instructions.md"
       - "data/calibration/**"
+      - "data/model_release/**"
       - "AGENTS.md"
       - "CLAUDE.md"
       - "GEMINI.md"
@@ -26,6 +27,36 @@ on:
   workflow_dispatch:
 
 jobs:
+  model-release:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: python -m pip install -e .
+      - name: Check paired pre-match release evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/model_yayin_kapisi.py --base "$BASE_SHA" --head "$HEAD_SHA" --repo "$GITHUB_REPOSITORY" --report /tmp/model-release-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-release-report
+          path: /tmp/model-release-report.json
+          if-no-files-found: ignore
+
   pytest:
     runs-on: ubuntu-latest
     timeout-minutes: 15
