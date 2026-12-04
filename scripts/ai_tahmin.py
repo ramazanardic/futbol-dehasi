@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from filelock import FileLock
 from quantfoot.paths import atomic_write_text
+from quantfoot.evaluation.research_binding import match_basis
 from quantfoot.data.nesine import betting_day
 from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
 from kupon_dosyalari import coupon_group, latest_coupons
@@ -45,7 +46,7 @@ AREA = ng.DAILY  # tahminler/<QUANTFOOT_AI>/ (required)
 
 MATCH_COLS = ["tarih", "saat", "lig", "mac", "nesine_kodu", "olasilik_1", "olasilik_X", "olasilik_2",
               "beklenen_gol_ev", "beklenen_gol_dep", "en_olasi_skor", "ana_secim_pazar", "ana_secim",
-              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso"]
+              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso", "analiz_parmak_izi"]
 COUPON_COLS = ["tarih", "kupon_turu", "kupon", "kupon_no", "kupon_toplam_oran", "kupon_tutma_olasiligi", "saat", "mac",
                "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik",
                "kickoff_iso", "decision_utc", "odds_observed_at", "odds_source"]
@@ -122,7 +123,7 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
         pick, why = best_pick(m) if priced else (None, "global fiyat yok")
         rows.append({
             "tarih": kickoff_date(m["kickoff"], date), "saat": m["kickoff"][11:16], "lig": m["league"], "mac": f"{m['home']} - {m['away']}",
-            "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
+            "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "analiz_parmak_izi": match_basis(m), "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
             "beklenen_gol_ev": m.get("mu_home") if priced else "", "beklenen_gol_dep": m.get("mu_away") if priced else "",
             "en_olasi_skor": _top_score(m["code"], m) if priced else "",
             "ana_secim_pazar": pick["market"] if pick else "", "ana_secim": pick["selection"] if pick else "",
@@ -232,24 +233,21 @@ def export(date: str, matches: list[dict] | None = None, area: Path = AREA,
         _write(out / "mac_tahminleri.csv", MATCH_COLS, m)
         _write(out / "kuponlar.csv", COUPON_COLS, c)
         if area == AREA:
-            apply_research_picks(date)
+            apply_research_picks(date, lock_held=True)
             m = _read(out / "mac_tahminleri.csv")
         capture_match_forecasts(out, m, now=now)
         record_clv(out, m, matches, now or dt.datetime.now(TSI))
     return len(m), len(c)
 
-def apply_research_picks(date: str) -> None:
-    """One main-pick rule whatever runs last (21 Nov): simulation's best triple-confirmed bet, else the deep-research
-    pick, else the most probable selection written above. A fresh export must not undo the research."""
-    out = AREA / date
-    if not (out / "derin_tahminler.json").exists():
+def apply_research_picks(date: str, *, lock_held: bool = False) -> None:
+    """Replay the last researched choice only on matching inputs; never rewrite research artifacts."""
+    try:
+        rows = json.loads((AREA / date / "derin_tahminler.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return
-    import derin_tahmin as dtah
-    import simulasyon
-    if (out / "simulasyon.json").exists():
-        simulasyon.update_picks(date, json.loads((out / "simulasyon.json").read_text(encoding="utf-8")))
-    else:
-        dtah.update_table(date, json.loads((out / "derin_tahminler.json").read_text(encoding="utf-8")))
+    if isinstance(rows, list):
+        import derin_tahmin as dtah
+        dtah.update_table(date, rows, lock_held=lock_held)
 
 
 def main() -> None:

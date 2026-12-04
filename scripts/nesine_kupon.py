@@ -144,7 +144,7 @@ def price_age_hours(m: dict, now: dt.datetime, selection: dict | None = None) ->
             return None
         timestamps = [x.get("at") for x in members]
     else:
-        timestamps = [m.get("ref_fetched_utc")]
+        timestamps = [(selection or {}).get("ref_fetched_utc", m.get("ref_fetched_utc"))]
     ages = []
     for value in timestamps:
         if not isinstance(value, str) or not value:
@@ -407,11 +407,7 @@ def candidates(
             continue  # started or about to start
         if m.get("research_block"):
             continue  # important absence announced after the global price was fetched
-        age = price_age_hours(m, now)
-        if mode is not None and (age is None or age < 0):
-            continue  # canlı öneri için kaynağın alınma zamanı kanıtlanmalı
-        if age is not None and age > (MAX_PRICE_AGE_H if max_price_age_h is None else max_price_age_h):
-            continue  # stale global price (GitHub's scheduler skipped runs); --max-fiyat-yasi yalnız açıkça genişletir
+        age_limit = MAX_PRICE_AGE_H if max_price_age_h is None else max_price_age_h
         legs = []
         context = match_context(m)
         researched = bool(res.get("teams") or res.get("user_absences") or res.get("tm_absences"))
@@ -443,8 +439,8 @@ def candidates(
         ) or home_gk1_out or away_gk1_out or home_top_scorer_out or away_top_scorer_out or dead_rubber or bool(res.get("flags")) or bool(m.get("steam_1x2"))
         for s in m["selections"]:
             age = price_age_hours(m, now, s)
-            if mode is not None and (age is None or not 0 <= age <= (MAX_PRICE_AGE_H if max_price_age_h is None else max_price_age_h)):
-                continue
+            if (mode is not None and age is None) or (age is not None and not 0 <= age <= age_limit):
+                continue  # require appropriately fresh evidence for this selection, not another market
             p_cal = calibrated_probability(s["fair_prob"], bool(s.get("direct")), calibration)  # settled-history correction
             p_cal = calibrate_market_probability(s.get("name", ""), p_cal, m.get("league"), mcal, direct=bool(s.get("direct")))  # archive walk-forward curve
             hard = is_hard_market(s.get("name", ""), s["odds"])
@@ -495,9 +491,10 @@ def candidates(
                 "home_top_scorer_out": home_top_scorer_out, "away_top_scorer_out": away_top_scorer_out,
                 "dead_rubber": dead_rubber, "referee_card_zscore": ref_card_z,
                 "ref_age_h": None if age is None else round(age, 2),
-                "ref_fetched_utc": m.get("ref_fetched_utc"),
+                "ref_fetched_utc": s.get("ref_fetched_utc", m.get("ref_fetched_utc")),
                 "odds_morning": s.get("odds_morning"),
-                **({"reference_members": s["reference_members"]} if "reference_members" in s else {}),
+                **({"reference_members": s["reference_members"]} if "reference_members" in s else
+                   {"reference_members": m["reference_members"]} if "reference_members" in m else {}),
             }
             if has_diag_ctx:
                 diag = diagnose_selection(s.get("name", ""), p_cal, leg_obj, for_coupon=True)

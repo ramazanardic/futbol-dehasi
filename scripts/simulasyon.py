@@ -33,6 +33,7 @@ import re
 import sys
 
 import numpy as np
+from filelock import FileLock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dc_model  # noqa: E402
@@ -41,6 +42,8 @@ import derin_arastirma as dr  # noqa: E402
 
 sys.path.insert(0, str(dr.ROOT / "src"))
 from quantfoot.markets.goal_markets import goal_probability  # noqa: E402
+from quantfoot.evaluation.research_binding import match_basis, selection_basis  # noqa: E402
+from quantfoot.paths import atomic_write_json  # noqa: E402
 from quantfoot.markets.league_halves import league_first_half_share  # noqa: E402
 from quantfoot.markets.match_intelligence import weather_goal_multiplier  # noqa: E402
 
@@ -282,7 +285,8 @@ def run(date: str, n: int) -> list[dict]:
     res = []
     for row in rows:
         m = ms.get(str(row["code"]))
-        if not m or dt.datetime.fromisoformat(m["kickoff_iso"]) <= now or not row.get("legs"):
+        if (not m or not (basis := match_basis(m)) or row.get("analiz_parmak_izi") != basis
+                or dt.datetime.fromisoformat(m["kickoff_iso"]) <= now or not row.get("legs")):
             continue
         dc = dc_model.match_view(m)
         mh, ma, why = rates(row, m, dc[1] if dc else None, home_adv=True)
@@ -327,7 +331,8 @@ def run(date: str, n: int) -> list[dict]:
             if verdict == "üçlü onay" and x.get("name") in ("2.5 Üst", "3.5 Alt") and float(x.get("p") or 0.0) < 0.61:
                 # 24 Kas denetimi: P < %61 olan sınırda 2.5 Üst / 3.5 Alt üçlü onayları 0/4 (%0) kaldı; P >= %62 olanlar 3/3 (%100) tuttu
                 verdict = "kısmi onay"
-            bets.append({"label": x["label"], "name": x["name"], "odds": x["odds"], "market": x["p"], "sim": sim, "hist": hist, "dc": dcp, "elo": elp,
+            bets.append({"key": x.get("key"), "selection_basis": selection_basis(m, x.get("key")),
+                         "label": x["label"], "name": x["name"], "odds": x["odds"], "market": x["p"], "sim": sim, "hist": hist, "dc": dcp, "elo": elp,
                          "research": x["verdict"], "verdict": verdict, "low": low})
         bets.sort(key=lambda b: (b["verdict"] != "üçlü onay", -b["low"]))
         fam21_dict = None
@@ -337,6 +342,7 @@ def run(date: str, n: int) -> list[dict]:
             fam21 = evaluate_21_families(m, deep_sim, history_map=hist_map, dc_probs=dc_map)
             fam21_dict = fam21.to_dict()
         res.append({"code": row["code"], "kickoff": row["kickoff"], "match": row["match"], "league": row["league"],
+                    "analiz_parmak_izi": basis, "evaluated_at": now.isoformat(),
                     "xg": [round(mh, 2), round(ma, 2)] if mh is not None else None, "why": why, "top_scores": top, "bets": bets,
                     "dc": dc[1] if dc else None, "elo": (elo or {}).get("_clubs"),
                     "league_rates": dl.league_rates(row["league"], lig),
@@ -427,26 +433,35 @@ def update_picks(date: str, res: list[dict]) -> int:
     value decides; 22 Nov audit); a match without one keeps the deep-research pick (itself EV-ranked)."""
     import derin_tahmin as dtah
     out = dr.AREA / date
+    with FileLock(str(out / ".kupon_csv.lock"), timeout=30):
+        return _update_picks(out, date, res, dtah)
+
+
+def _update_picks(out, date, res, dtah):
     rows = json.loads((out / "derin_tahminler.json").read_text(encoding="utf-8"))
     by = {str(r["code"]): r for r in res}
     n = 0
     for row in rows:
-        best = best_value_bet((by.get(str(row["code"])) or {}).get("bets", []))
+        sim_row = by.get(str(row["code"])) or {}
+        if not row.get("analiz_parmak_izi") or sim_row.get("analiz_parmak_izi") != row["analiz_parmak_izi"]:
+            continue
+        best = best_value_bet(sim_row.get("bets", []))
         if not best:
             continue
-        leg = next((x for x in row["legs"] if x["label"] == best["label"]), None)
+        leg = next((x for x in row["legs"] if best.get("key") and x.get("key") == best["key"]), None)
         if leg and not leg["verdict"].startswith("⚠"):
-            n += (row.get("pick") or {}).get("label") != leg["label"]
+            n += row.get("pick") != leg
             row["pick"] = leg
-    (out / "derin_tahminler.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    dtah.update_table(date, rows)
+    if n:
+        atomic_write_json(out / "derin_tahminler.json", rows, indent=1, default=str)
+    dtah.update_table(date, rows, lock_held=True)
     return n
 
 
 def write_day(date: str, n: int) -> list[dict]:
     res = run(date, n)
     out = dr.AREA / date
-    (out / "simulasyon.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_write_json(out / "simulasyon.json", res, indent=1)
     (out / "simulasyon.md").write_text(to_markdown(date, res, n), encoding="utf-8")
     changed = update_picks(date, res)
     tri = sum(1 for r in res for b in r["bets"] if b["verdict"] == "üçlü onay")

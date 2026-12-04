@@ -48,7 +48,7 @@ from quantfoot.coupons.coupon_rules import (
 # scripts/ai_tahmin.py ile birebir aynı olmalı (tests/test_ai_cikti_dogrula.py denetler)
 MATCH_COLS = ["tarih", "saat", "lig", "mac", "nesine_kodu", "olasilik_1", "olasilik_X", "olasilik_2",
               "beklenen_gol_ev", "beklenen_gol_dep", "en_olasi_skor", "ana_secim_pazar", "ana_secim",
-              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso"]
+              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso", "analiz_parmak_izi"]
 COUPON_COLS = ["tarih", "kupon_turu", "kupon", "kupon_no", "kupon_toplam_oran", "kupon_tutma_olasiligi", "saat", "mac",
                "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik",
                "kickoff_iso", "decision_utc", "odds_observed_at", "odds_source"]
@@ -239,7 +239,7 @@ def validate_dir(day: Path) -> dict:
             code = row.get("nesine_kodu")
             if code and code not in match_meta:
                 match_meta[code] = row
-        errors += check_schema(f, [c for c in MATCH_COLS if c != "kickoff_iso"], "mac_tahminleri.csv") + check_result_cells(rows, "mac_tahminleri.csv")
+        errors += check_schema(f, [c for c in MATCH_COLS if c not in {"kickoff_iso", "analiz_parmak_izi"}], "mac_tahminleri.csv") + check_result_cells(rows, "mac_tahminleri.csv")
         errors += removed_pick_errors(rows)
     if kp.exists():
         f, rows = _read(kp)

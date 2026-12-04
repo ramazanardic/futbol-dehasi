@@ -30,6 +30,8 @@ import sys
 
 from quantfoot.markets import korner_banko as kb
 from quantfoot.paths import ai_name
+from quantfoot.evaluation.forecast_timing import aware_timestamp
+from quantfoot.evaluation.research_binding import selection_basis
 
 # Windows: a redirected stdout uses the ANSI code page (cp1254), where "≥" in the help text and messages crashes.
 for _stream in (sys.stdout, sys.stderr):
@@ -126,20 +128,40 @@ def research_leg(m: dict, leg: dict, fixtures: list[dict] | None) -> dict:
     return row
 
 
-def simulation_verdicts(date: str) -> dict[tuple[str, str], str]:
-    """(match code, bet label) -> simulation verdict of the day (scripts/simulasyon.py), empty when not run."""
-    path = AREA / date / "simulasyon.json"
-    if not path.exists():
+def simulation_verdicts(date: str) -> dict[tuple[str, str], tuple[str, dt.datetime]]:
+    """An unbound/legacy/broken report cannot block independently researched picks."""
+    try:
+        rows = json.loads((AREA / date / "simulasyon.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return {}
-    return {(str(r["code"]), b["label"]): b["verdict"] for r in json.loads(path.read_text(encoding="utf-8")) for b in r["bets"]}
+    if not isinstance(rows, list):
+        return {}
+    evidence, seen, ambiguous = {}, set(), set()
+    for row in rows:
+        if (not isinstance(row, dict) or (at := aware_timestamp(row.get("evaluated_at"))) is None
+                or not isinstance(row.get("bets"), list) or row.get("code") is None):
+            continue
+        for bet in row["bets"]:
+            if not isinstance(bet, dict) or not isinstance(bet.get("key"), str) or not bet["key"]:
+                continue
+            key = (str(row["code"]), bet["key"])
+            if key in seen:
+                ambiguous.add(key)
+            seen.add(key)
+            basis = bet.get("selection_basis")
+            if bet.get("verdict") == "çelişki" and isinstance(basis, str) and basis:
+                evidence[key] = (basis, at)
+    return {key: ev for key, ev in evidence.items() if key not in ambiguous}
 
 
 def check(legs: list[dict], analysis: dict[str, dict], evidence: bool = True,
           fixtures: list[dict] | None = None, allow_weak: bool = True,
-          sim: dict[tuple[str, str], str] | None = None) -> tuple[list[tuple[dict, str]], list[dict]]:
+          sim: dict[tuple[str, str], tuple[str, dt.datetime]] | None = None,
+          now: dt.datetime | None = None) -> tuple[list[tuple[dict, str]], list[dict]]:
     """(rejected legs with the reason, research rows)."""
     bad, rows = [], []
     sim = sim or {}
+    now = now if now is not None else dt.datetime.now(dt.timezone.utc)
     ok_marks = ("✓", "~") if allow_weak else ("✓",)
     for leg in legs:
         m = analysis.get(str(leg["code"]))
@@ -147,7 +169,10 @@ def check(legs: list[dict], analysis: dict[str, dict], evidence: bool = True,
             if evidence:
                 bad.append((leg, "araştırma için maç verisi bulunamadı"))
             continue
-        if sim.get((str(leg["code"]), f"{leg['market']}: {leg['selection']}")) == "çelişki":
+        ev = sim.get((str(leg["code"]), leg.get("key")))
+        ko = aware_timestamp(m.get("kickoff_iso"))
+        if (ev and ko and ev[1] <= now < ko and now - ev[1] <= dt.timedelta(hours=nesine_kupon.MAX_PRICE_AGE_H)
+                and ev[0] == selection_basis(m, leg.get("key"))):
             bad.append((leg, "simülasyon çelişki: piyasa, simülasyon ve takım geçmişi uyuşmuyor"))
             continue
         row = research_leg(m, leg, fixtures)

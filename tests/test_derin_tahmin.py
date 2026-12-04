@@ -135,9 +135,17 @@ def test_coupon_drops_simulation_contradiction(monkeypatch):
     kk = _load("kupon_kur")
     legs = [{"code": 7, "key": "k", "match": "M", "market": "Maç Sonucu", "selection": "1", "name": "MS 1", "p": 0.6, "odds": 1.5}]
     monkeypatch.setattr(kk, "research_leg", lambda m, leg, fx: {"legs": [{"verdict": "✓ geçmiş destekliyor", "mean": 0.7}]})
-    bad, _ = kk.check(legs, {"7": {"code": 7}}, sim={("7", "Maç Sonucu: 1"): "çelişki"})
+    import datetime as dt
+    from quantfoot.evaluation.research_binding import selection_basis
+
+    now = dt.datetime(2026, 12, 4, 9, tzinfo=dt.timezone.utc)
+    match = {"code": 7, "home": "A", "away": "B", "league": "L", "kickoff_iso": "2026-12-04T11:00:00+00:00",
+             "selections": [{"key": "k", "odds": 1.5}]}
+    proof = {("7", "k"): (selection_basis(match, "k"), now)}
+    bad, _ = kk.check(legs, {"7": match}, sim=proof, now=now)
     assert len(bad) == 1 and "simülasyon" in bad[0][1]
-    assert kk.check(legs, {"7": {"code": 7}}, sim={})[0] == []
+    assert kk.check(legs, {"7": match}, sim={}, now=now)[0] == []
+    assert kk.check(legs, {"7": dict(match, kickoff_iso="2026-12-04T12:00:00+00:00")}, sim=proof, now=now)[0] == []
 
 
 def test_openfootball_games_keep_half_scores():
