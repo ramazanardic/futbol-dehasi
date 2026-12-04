@@ -314,7 +314,7 @@ yeni oran isteği üretmez. Üretilen paketi aynı çevrimdışı sonuç komutu 
 ## Maç günü izleyicisi (15 dakikada bir)
 
 `python scripts/izle.py` üç işi sırayla yapar: kupon bacaklarının canlı kontrolü (`kupon_kontrol.py kontrol`),
-ilk 11 açıklanınca taze keskin fiyatla yeniden hesap ve P'si 5+ puan düşen ya da %70 altına inen bacak için uyarı
+ilk 11 açıklanınca taze keskin fiyatla yeniden hesap ve aynı kaynakta ham piyasa olasılığı 5+ puan düşen bacak için uyarı
 (`kupon_kontrol.py ilk11 --bildir`; kupon değiştirilmez) ve Nesine'nin keskin adil fiyatın üstünde verdiği seçimler
 (`oran_firsat.py`, çıktı `tahminler/<ai>/<gün>/oran_firsatlari.md`).
 
