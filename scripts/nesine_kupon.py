@@ -44,6 +44,8 @@ for _stream in (sys.stdout, sys.stderr):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nesine_global import DAILY, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_sharp_source, selection_key  # noqa: E402
 from kupon_dosyalari import coupon_group as coupon_group, latest_coupons  # noqa: E402
+import kupon_calisma_kaydi as RK  # noqa: E402
+from quantfoot.paths import ai_name  # noqa: E402
 
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
 from quantfoot.data.kadro_kontrol import kadro_karar  # noqa: E402
@@ -1332,6 +1334,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
             print(f"⚠ En az {args.min_mac} maç istendi, ancak en fazla {args.max_mac} maça izin var.")
             return None
     exposure = KM.open_exposure(AI_AREA)
+    repo = Path(__file__).resolve().parents[1]
+    initial_checkout = RK.checkout(repo)
 
     if args.pull and not args.no_pull:
         print(f"Global veri: {refresh_global_data()}")
@@ -1345,6 +1349,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     by_code = {int(m["code"]): m for m in matches}
     # Araştırma notları (tahminler/<ai>/arastirma/<gün>/): yalnız veto (elenir) ve uyarı (işaret); P'ye dokunmaz.
     notes = AN.load_day(args.tarih, root=AI_AREA / "arastirma")
+    run_inputs = RK.setup_input(matches, notes, exposure, vars(args))
     now = dt.datetime.now(TSI)
     if pol.name == "banko":
         min_prob = args.min_olasilik if args.min_olasilik is not None else pol.min_prob
@@ -1626,6 +1631,10 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                 f"> Karşılaştırma: eski 'güvenli' yöntem bu hedefe {max_legs} maçla ulaşamıyor."), ""]
     md += ["> Fiyat: **doğrudan** = olasılık bu seçimin kendi global borsa fiyatından; **model** = global 1X2 ve Alt/Üst "
            "fiyatından gol modeliyle türetildi (daha az güvenilir). Yalnız doğrudan için: --dogrudan."]
+    run_record = RK.make_record(start=initial_checkout, end=RK.checkout(repo), inputs=run_inputs,
+                                profile=ai_name(), mode=pol.name, date=args.tarih, family=args.aile,
+                                target=args.hedef, decision=decision, legs=[leg for c in coupons for leg in c["legs"]])
+    md += ["", RK.markdown(run_record), ""]
     d = AI_AREA / args.tarih  # coupons live only in this AI's own folder (user rule)
     d.mkdir(parents=True, exist_ok=True)
     base = d / (f"kupon_{args.hedef:g}x_{stamp}.json" if args.aile == "karma" else f"kupon_{args.hedef:g}x_{args.aile}_{stamp}.json")
@@ -1634,7 +1643,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
         (d / SET_FILE).write_text(now.isoformat(timespec="seconds") + "\n", encoding="utf-8")
     base.with_suffix(".json").write_text(json.dumps({"target": args.hedef, "family": args.aile, "mode": args.mod, "hard_min_odds": hard_min_odds,
                                                      "created": now.isoformat(timespec="seconds"),
-                                                     "decision_utc": decision.isoformat(),
+                                                     "decision_utc": decision.isoformat(), "run_record": run_record,
                                                      **({"six_leg_reason": args.alti_bacak_gerekce.strip()} if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS else {}),
                                                      "coupons": coupons}, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\n".join(md))
