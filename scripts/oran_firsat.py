@@ -1,4 +1,4 @@
-"""Gecikmiş oran avcısı: Nesine'nin keskin borsa adil fiyatının üstünde verdiği, başlamamış ve taze fiyatlı seçimler.
+"""Tek gözlemli oran farkı taraması: Nesine'nin keskin borsa adil fiyatının üstünde verdiği, başlamamış ve taze fiyatlı seçimler.
 
     python scripts/oran_firsat.py                  # canlı Nesine bülteni + son keskin referanslar (git pull sonrası)
     python scripts/oran_firsat.py --dosya tahminler/claudetahmin/2026-12-04/nesine_global.json
@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import os
 import sys
@@ -27,7 +28,7 @@ for _stream in (sys.stdout, sys.stderr):  # Windows cp1254 konsolunda "≥" çö
     if hasattr(_stream, "reconfigure") and (_stream.encoding or "").lower().replace("-", "") != "utf8":
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
-from quantfoot.paths import LazyAiArea  # noqa: E402
+from quantfoot.paths import LazyAiArea, atomic_write_json  # noqa: E402
 from quantfoot.settings import MAX_PLAUSIBLE_EV, MAX_PRICE_AGE_H  # noqa: E402
 
 DAILY = LazyAiArea()
@@ -49,11 +50,19 @@ def opportunities(matches: list[dict], now: dt.datetime, *, min_ev: float = MIN_
                   horizon_h: float = HORIZON_H, max_age_h: float = MAX_PRICE_AGE_H,
                   max_nesine_age_h: float = MAX_NESINE_AGE_H) -> list[dict]:
     """Başlamamış maçlarda doğrudan keskin fiyatlı, taze ve makul EV'li seçimler; EV'ye göre azalan."""
-    from nesine_kupon import price_age_hours
+    from quantfoot.evaluation.clv_ledger import direct_quote_identity
+    from quantfoot.strategy.kupon_modu import is_known_sharp_ref
 
     out = []
+    if (now.utcoffset() is None or not all(math.isfinite(x) for x in
+            (min_ev, min_odds, horizon_h, max_age_h, max_nesine_age_h))
+            or not 0 <= min_ev <= MAX_PLAUSIBLE_EV or min_odds <= 1
+            or horizon_h <= 0 or not 0 < max_age_h <= MAX_PRICE_AGE_H
+            or not 0 < max_nesine_age_h <= MAX_NESINE_AGE_H):
+        return out
     for m in matches:
-        if m.get("status") != "fiyatlandı" or m.get("betting_ok") is False:
+        if (not isinstance(m, dict) or m.get("status") != "fiyatlandı"
+                or m.get("betting_ok") is False or m.get("research_block")):
             continue
         ko, seen = _ts(m.get("kickoff_iso")), _ts(m.get("nesine_captured_utc"))
         if ko is None or seen is None or not 0 < (ko - now).total_seconds() / 3600 <= horizon_h:
@@ -61,20 +70,29 @@ def opportunities(matches: list[dict], now: dt.datetime, *, min_ev: float = MIN_
         if not 0 <= (now - seen).total_seconds() / 3600 <= max_nesine_age_h:
             continue
         for s in m.get("selections") or []:
-            if not s.get("direct") or not min_ev <= (s.get("ev") or -1) <= MAX_PLAUSIBLE_EV:
+            if not isinstance(s, dict):
                 continue
-            if (s.get("odds") or 0) < min_odds:
+            p, odds = s.get("fair_prob"), s.get("odds")
+            if not (type(p) in (float, int) and 0 < p < 1 and type(odds) in (float, int)
+                    and min_odds <= odds <= sys.float_info.max and s.get("name")):
                 continue
-            age = price_age_hours(m, now, s)
-            if age is None or not 0 <= age <= max_age_h:
+            source, quote_at = direct_quote_identity(m, s)
+            if (not source or not quote_at or not is_known_sharp_ref(source)
+                    or quote_at > seen):  # cannot combine a new sharp price with an older Nesine snapshot
+                continue
+            age = (now - quote_at).total_seconds() / 3600
+            if not 0 <= age <= max_age_h:
+                continue
+            ev = round(p * odds - 1.0, 4)
+            if not min_ev <= ev <= MAX_PLAUSIBLE_EV:
+                continue
+            if not all(m.get(k) for k in ("code", "home", "away", "kickoff")):
                 continue
             out.append({"code": m["code"], "kickoff": m["kickoff"], "match": f"{m['home']} - {m['away']}",
-                        "league": m.get("league", ""), "name": s["name"], "odds": s["odds"],
-                        "fair_odds": s["fair_odds"], "fair_prob": s["fair_prob"], "ev": s["ev"],
-                        "mbs": s.get("mbs"), "source": s.get("clv_ref_source") or m.get("reference", ""),
-                        "ref_age_h": round(age, 2)})
+                        "league": m.get("league", ""), "name": s["name"], "odds": odds,
+                        "fair_odds": 1 / p, "fair_prob": p, "ev": ev, "mbs": s.get("mbs"),
+                        "source": source, "ref_age_h": round(age, 2)})
     return sorted(out, key=lambda r: -r["ev"])
-
 
 def markdown(rows: list[dict], now: dt.datetime) -> str:
     md = [f"# Oran fırsatları ({now.astimezone(dt.timezone(dt.timedelta(hours=3))):%Y-%m-%d %H:%M} TSİ)", "",
@@ -95,20 +113,25 @@ def notify(rows: list[dict], topic: str, sent_path: Path, post=None) -> int:
         sent = set(json.loads(sent_path.read_text(encoding="utf-8")))
     except (OSError, ValueError):
         sent = set()
-    new = [r for r in rows if f"{r['code']}|{r['name']}|{r['odds']:.2f}" not in sent]
+    new = {}
+    for row in rows:
+        key = f"{row['code']}|{row['name']}|{row['odds']:.2f}"
+        if key not in sent:
+            new.setdefault(key, row)
+        if len(new) == 10:
+            break
     if not new:
         return 0
     if post is None:
         import requests
         post = requests.post
     body = "\n".join(f"{r['kickoff'][11:]} {r['match']}: {r['name']} {r['odds']:.2f} (adil {r['fair_odds']:.2f}, "
-                     f"EV {r['ev']:+.1%})" for r in new[:10])
+                     f"EV {r['ev']:+.1%})" for r in new.values())
     resp = post(f"https://ntfy.sh/{topic}", data=body.encode("utf-8"), timeout=15,
              headers={"Title": f"Nesine oran firsati: {len(new)}", "Tags": "soccer"})
     resp.raise_for_status()
-    sent.update(f"{r['code']}|{r['name']}|{r['odds']:.2f}" for r in new)
-    sent_path.parent.mkdir(parents=True, exist_ok=True)
-    sent_path.write_text(json.dumps(sorted(sent), ensure_ascii=False), encoding="utf-8")
+    sent.update(new)
+    atomic_write_json(sent_path, sorted(sent))
     return len(new)
 
 
@@ -131,6 +154,12 @@ def main(argv=None) -> int:
         day = a.tarih or NG.betting_day()
         matches, _, _ = NG.analyze_day(dt.date.fromisoformat(day), verbose=False, with_research=False,
                                        use_oddsmath=False, use_tm=False, use_weather=False, with_web_research=False)
+    if day is not None:
+        try:
+            if dt.date.fromisoformat(day).isoformat() != day:
+                raise ValueError
+        except (TypeError, ValueError):
+            ap.error("Tarih YYYY-MM-DD olmalıdır")
     rows = opportunities(matches, now, min_ev=a.min_ev, min_odds=a.min_oran, horizon_h=a.saat)
     text = markdown(rows, now)
     print(text)

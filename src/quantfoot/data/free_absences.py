@@ -495,7 +495,7 @@ def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = No
             age_h = (now - dt.datetime.fromisoformat(data["fetched_utc"])).total_seconds() / 3600
         except (OSError, ValueError, KeyError, TypeError):
             continue
-        if not data.get("ok") or age_h > max_age_h:
+        if not data.get("ok") or not 0 <= age_h <= max_age_h:
             continue
         for cid, club in (data.get("clubs") or {}).items():
             rec = annotate_club_absences(club, (data.get("injuries") or {}).get(cid, []),
@@ -515,7 +515,7 @@ def _tm_squad(path: Path, now: dt.datetime, max_age_d: float) -> dict[str, Any] 
         age_d = (now - dt.datetime.fromisoformat(sq["fetched_utc"])).total_seconds() / 86400
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    return sq if sq.get("ok") and 0 <= age_d <= max_age_d else None
+    return sq if sq.get("ok") and str(sq.get("club_id")) == path.stem and 0 <= age_d <= max_age_d else None
 
 
 def fetch_fpl(timeout: int = 30) -> dict[str, dict[str, Any]]:
