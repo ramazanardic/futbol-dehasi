@@ -438,6 +438,10 @@ def candidates(
         away_gk1_out = bool((tm.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out") or (aa.get("away") or {}).get("gk1_out"))
         home_top_scorer_out = bool((tm.get("home") or {}).get("top_scorer_out") or (aa.get("home") or {}).get("top_scorer_out"))
         away_top_scorer_out = bool((tm.get("away") or {}).get("top_scorer_out") or (aa.get("away") or {}).get("top_scorer_out"))
+        home_def_cluster = int((aa.get("home") or {}).get("def_core_out") or (tm.get("home") or {}).get("def_core_out") or 0)
+        away_def_cluster = int((aa.get("away") or {}).get("def_core_out") or (tm.get("away") or {}).get("def_core_out") or 0)
+        home_mid_cluster = int((aa.get("home") or {}).get("mid_core_out") or (tm.get("home") or {}).get("mid_core_out") or 0)
+        away_mid_cluster = int((aa.get("away") or {}).get("mid_core_out") or (tm.get("away") or {}).get("mid_core_out") or 0)
         mot_reg = res.get("motivation_regime") or {}
         dead_rubber = bool(mot_reg.get("dead_rubber"))
         if not dead_rubber and isinstance(res.get("motivation"), dict):
@@ -449,7 +453,7 @@ def candidates(
         n_books = int(cons_disp.get("n_books") or (2 if "+" in m["reference"] else 1)) if isinstance(cons_disp, dict) else 1
         has_diag_ctx = any(
             x is not None for x in (mu_home, mu_away, ref_card_z, consensus_kl)
-        ) or home_gk1_out or away_gk1_out or home_top_scorer_out or away_top_scorer_out or dead_rubber or bool(res.get("flags")) or bool(m.get("steam_1x2"))
+        ) or home_gk1_out or away_gk1_out or home_top_scorer_out or away_top_scorer_out or home_def_cluster >= 2 or away_def_cluster >= 2 or home_mid_cluster >= 2 or away_mid_cluster >= 2 or dead_rubber or bool(res.get("flags")) or bool(m.get("steam_1x2"))
         raw_bad = btts_conflicts(m["selections"])
         calibrated_btts = [
             {"name": s["name"], "fair_prob": calibrate_market_probability(
@@ -514,6 +518,8 @@ def candidates(
                 "consensus_kl": consensus_kl,
                 "home_gk1_out": home_gk1_out, "away_gk1_out": away_gk1_out,
                 "home_top_scorer_out": home_top_scorer_out, "away_top_scorer_out": away_top_scorer_out,
+                "home_def_cluster_out": home_def_cluster, "away_def_cluster_out": away_def_cluster,
+                "home_mid_cluster_out": home_mid_cluster, "away_mid_cluster_out": away_mid_cluster,
                 "dead_rubber": dead_rubber, "referee_card_zscore": ref_card_z,
                 "ref_age_h": None if age is None else round(age, 2),
                 "ref_fetched_utc": s.get("ref_fetched_utc", m.get("ref_fetched_utc")),

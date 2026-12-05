@@ -439,6 +439,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hedef", type=float, nargs="*", default=[DEFAULT_TARGET],
                     help="Banko kupon hedef toplam oranları (varsayılan 2,5; boş verilirse kupon kurulmaz)")
     ap.add_argument("--yalniz", nargs="*", choices=STEPS, help="Yalnız bu adımlar (varsayılan: hepsi)")
+    ap.add_argument("--t60", action="store_true", help="Önümüzdeki 2 saatlik maçları hızla tazele (bulten --t60 → tahmin → kupon → denetim → dogrula)")
     ap.add_argument("--derin-veri", action="store_true", help="Başlamamış tüm maçlarda takım araştırması (varsayılan)")
     ap.add_argument("--atla", nargs="*", choices=STEPS, default=[], help="Bu adımları atla")
     ap.add_argument("--kuru", action="store_true", help="Komutları yazdır, çalıştırma")
@@ -456,8 +457,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     dt.date.fromisoformat(args.tarih)
     load_env_keys()
-    steps = [s for s in (args.yalniz or STEPS) if s not in args.atla]
+    default_steps = ["bulten", "tahmin", "kupon", "denetim", "dogrula"] if args.t60 else list(STEPS)
+    steps = [s for s in (args.yalniz or default_steps) if s not in args.atla]
     cmds = step_commands(args.tarih, list(args.hedef), ai=ai)
+    if args.t60 and "bulten" in cmds:
+        cmds["bulten"][0].append("--t60")
     snap_file = ROOT / "tahminler" / ai / args.tarih / "nesine_global.json"
     if ("bulten" in steps and "tahmin" in steps[steps.index("bulten") + 1:]) or (
         "bulten" not in steps and "tahmin" in steps and snap_file.is_file()

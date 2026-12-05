@@ -507,6 +507,9 @@ def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
         t = takimlar.get(ai_side) or {}
         gk1_out = False
         top_scorer_out = False
+        def_core_out = 0
+        mid_core_out = 0
+        att_core_out = 0
         crit: list[dict[str, Any]] = []
         for p in t.get("kesin_eksik") or []:
             if not isinstance(p, dict) or not p.get("oyuncu"):
@@ -521,10 +524,20 @@ def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
                 top_scorer_out = True
             if onem in (2, 3) or is_gk:
                 crit.append({"name": p.get("oyuncu"), "pos": p.get("rol"), "importance": "GK1" if is_gk else f"P{onem}"})
+                if not is_gk:
+                    if rol in ("DEF", "CB", "LB", "RB", "DF", "SAVUNMA", "STOPER"):
+                        def_core_out += 1
+                    elif rol in ("MID", "CDM", "CM", "CAM", "MF", "ORTA"):
+                        mid_core_out += 1
+                    elif rol in ("ATT", "FW", "ST", "LW", "RW", "FORVET"):
+                        att_core_out += 1
         muh = t.get("muhtemel_11") or {}
         ai_abs[side] = {
             "gk1_out": gk1_out,
             "top_scorer_out": top_scorer_out,
+            "def_core_out": def_core_out,
+            "mid_core_out": mid_core_out,
+            "att_core_out": att_core_out,
             "critical_absences": crit,
             "lineup_confirmed": muh.get("durum") == "aciklandi",
         }

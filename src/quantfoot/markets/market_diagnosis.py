@@ -780,6 +780,24 @@ def diagnose_selection(
         p_adj = max(0.0, p_adj - 0.025)
         reasons.append(f"{cname}: aşırı kartlı hakem (kart z-skoru {ref_card_z:+.2f} ≥ +2.00 — kırmızı/penaltı varyansı yüksek)")
 
+    h_def_cluster = int(_get(ctx, "home_def_cluster_out") or th.get("def_core_out") or 0)
+    a_def_cluster = int(_get(ctx, "away_def_cluster_out") or ta.get("def_core_out") or 0)
+    h_mid_cluster = int(_get(ctx, "home_mid_cluster_out") or th.get("mid_core_out") or 0)
+    a_mid_cluster = int(_get(ctx, "away_mid_cluster_out") or ta.get("mid_core_out") or 0)
+    if for_coupon and (h_def_cluster >= 2 or a_def_cluster >= 2):
+        max_dc = max(h_def_cluster, a_def_cluster)
+        if "Alt" in cname or cname == "KG Yok":
+            p_adj = max(0.0, p_adj - 0.04)
+            reasons.append(f"{cname}: mevkisel savunma yığılması ({max_dc} savunmacı eksik — üstel gol yeme riski)")
+        elif (h_def_cluster >= 2 and cname in ("MS 1", "ÇŞ 1X", "MS 1 & 1.5 Üst")) or (
+            a_def_cluster >= 2 and cname in ("MS 2", "ÇŞ X2", "MS 2 & 1.5 Üst")
+        ):
+            p_adj = max(0.0, p_adj - 0.035)
+            reasons.append(f"{cname}: desteklenen tarafta savunma yığılma eksiği ({max_dc} savunmacı eksik)")
+    if for_coupon and (h_mid_cluster >= 2 or a_mid_cluster >= 2) and ("Alt" in cname or cname == "KG Yok"):
+        p_adj = max(0.0, p_adj - 0.025)
+        reasons.append(f"{cname}: orta saha kesici yığılma eksiği ({max(h_mid_cluster, a_mid_cluster)} orta saha eksik)")
+
     # Alt/genç/kadın liglerinde (tier 3) türetilmiş + yüksek-P (≥%70) aşırı iyimserlik koruması
     # (yetişkin liglerde bant kırpması coupon_rules.calibrate_p ile uygulanır, çift sayım yapılmaz).
     if for_coupon and not direct and float(p or 0.0) >= 0.70 and lg_tier == "3":

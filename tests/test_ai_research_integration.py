@@ -194,3 +194,41 @@ def test_derived_ev_floor_and_prioritized_checklist():
     md = AN.checklist_markdown("2026-12-05", summ)
     assert "Öncelikli boş kabuklar" in md
     assert md.index("Sharp H") < md.index("Low H")
+
+
+def test_positional_cluster_penalty_and_diagnosis_shield():
+    from quantfoot.markets.lineup_xg import compute_lineup_shock
+    from quantfoot.markets.market_diagnosis import diagnose_selection
+
+    s2 = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=2, news_fresher_than_odds=True, max_shift=0.20)
+    s4 = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=4, news_fresher_than_odds=True, max_shift=0.20)
+    assert s2.away_multiplier > 1.03
+    assert s4.away_multiplier - s2.away_multiplier > s2.away_multiplier - 1.0  # non-linear exponential growth
+
+    diag_alt = diagnose_selection(
+        "3.5 Alt",
+        0.72,
+        {"reference": "Pinnacle", "league": "İngiltere Premier Lig", "home_def_cluster_out": 3},
+        for_coupon=True,
+    )
+    assert not diag_alt.ok
+    assert any("yığılması" in r for r in diag_alt.reasons)
+
+
+def test_fotmob_short_circuits_on_401_and_t60_flag(tmp_path):
+    from quantfoot.data.fotmob import FotMob
+    from quantfoot.data.match_dossier import CachedHttp
+
+    calls = []
+
+    def fake_fetch(url, params, headers):
+        calls.append(url)
+        return 401, {"error": "unauthorized"}
+
+    fm = FotMob(CachedHttp(tmp_path, fetch=fake_fetch), delay_s=0.0)
+    assert fm.matches_on(dt.date(2026, 12, 5)) is None
+    assert fm.details(12345) is None
+    assert len(calls) == 1  # stopped immediately after 401
+
+    gt = importlib.import_module("gunluk_tahmin")
+    assert gt.main(["--tarih", "2026-12-05", "--ai", "antigravitytahmin", "--t60", "--kuru"]) == 0

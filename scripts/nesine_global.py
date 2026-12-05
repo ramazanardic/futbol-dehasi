@@ -1270,6 +1270,7 @@ def analyze_day(
     all_upcoming_research: bool = False,
     match_codes: set[int] | None = None,
     with_web_research: bool = True,
+    t60_horizon_min: int | None = None,
 ) -> tuple[list[dict], dict, list]:
     """Fetch the live Nesine bulletin and price every match of `day` against the best global reference.
 
@@ -1284,11 +1285,19 @@ def analyze_day(
     date = day.isoformat()
     events = [e for e in parse_bulletin(payload) if betting_day(e.kickoff) == date]
     real_events = [e for e in events if not is_synthetic_special(leagues.get(e.league_code, ""), e.home)]
-    target_events = (events if match_codes is None else
-                     [e for e in real_events if e.code in match_codes and dt.datetime.now(TSI) < e.kickoff])
-    if match_codes is not None and not target_events:
+    now_tsi = dt.datetime.now(TSI)
+    if t60_horizon_min is not None:
+        horizon_s = max(1, int(t60_horizon_min)) * 60
+        target_events = [e for e in real_events if 0 < (e.kickoff - now_tsi).total_seconds() <= horizon_s]
+        if match_codes is not None:
+            target_events = [e for e in target_events if e.code in match_codes]
+        target_real = target_events
+    else:
+        target_events = (events if match_codes is None else
+                         [e for e in real_events if e.code in match_codes and now_tsi < e.kickoff])
+        target_real = real_events if match_codes is None else target_events
+    if (match_codes is not None or t60_horizon_min is not None) and not target_events:
         return [], payload, []
-    target_real = real_events if match_codes is None else target_events
     sharp, generated = global_references()
     espn = espn_references(_espn_date_keys(target_real))
     om_refs = (
@@ -1453,6 +1462,7 @@ def main() -> None:
     ap.add_argument("--tm", action="store_true", help="Transfermarkt 2026/27 sakat/cezalı çekimini aç (varsayılan: kapalı, kullanım koşulları)")
     ap.add_argument("--no-tm", action="store_true", help="Transfermarkt çekimini kapat (varsayılan davranış; açıkça geçmek için yeterlidir)")
     ap.add_argument("--tum-istatistikler", action="store_true", help="Fiyatlanmamış başlamamış maçlarda da takım verisi ara")
+    ap.add_argument("--t60", action="store_true", help="Yalnız önümüzdeki 2 saatte başlayacak maçları hızla tazele")
     ap.add_argument("--no-weather", action="store_true", help="Open-Meteo maç saati şiddetli hava kontrolünü kapat")
     args = ap.parse_args()
     start = dt.date.fromisoformat(args.date)
@@ -1470,8 +1480,19 @@ def main() -> None:
             use_tm=run_tm,
             use_weather=run_wx,
             **({"all_upcoming_research": True} if args.tum_istatistikler else {}),
+            **({"t60_horizon_min": 120} if args.t60 else {}),
         )
-        write_report(day, out, payload, events, args.min_ev)
+        if args.t60 and (DAILY / day / "nesine_global.json").is_file() and out:
+            try:
+                prev = json.loads((DAILY / day / "nesine_global.json").read_text(encoding="utf-8")).get("matches") or []
+                by_c = {m.get("code"): m for m in out}
+                merged = [by_c.get(m.get("code"), m) for m in prev]
+                seen_c = {m.get("code") for m in merged}
+                out = merged + [m for m in out if m.get("code") not in seen_c]
+            except (OSError, ValueError):
+                pass
+        if out or not args.t60:
+            write_report(day, out, payload, events, args.min_ev)
         week.append((day, out))
     if args.haftalik:  # weekly prediction only on request (user, 20 Nov: "ben istersem yaparsın")
         write_week(start, week, args.min_ev)

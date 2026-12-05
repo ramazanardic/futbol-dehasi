@@ -34,6 +34,7 @@ class FotMob:
         self.http = http
         self.delay_s = delay_s
         self._last = 0.0
+        self._auth_blocked = False
 
     def _polite(self) -> None:
         wait = self.delay_s - (time.time() - self._last)
@@ -42,10 +43,16 @@ class FotMob:
         self._last = time.time()
 
     def matches_on(self, day: dt.date, ttl_s: float = 1800) -> dict | None:
+        if self._auth_blocked:
+            return None
         body = self.http.get(f"{BASE}/matches", {"date": day.strftime("%Y%m%d")}, UA, ttl_s, self._polite)
+        if body is None and any("401" in e or "403" in e for e in getattr(self.http, "errors", [])):
+            self._auth_blocked = True
         return body if isinstance(body, dict) else None
 
     def details(self, match_id: int | str, ttl_s: float = 1800) -> dict | None:
+        if self._auth_blocked:
+            return None
         body = self.http.get(f"{BASE}/matchDetails", {"matchId": str(match_id)}, UA, ttl_s, self._polite)
         return body if isinstance(body, dict) else None
 

@@ -212,6 +212,10 @@ def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
                 "away_gk1_out": bool((tm.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out") or (aa.get("away") or {}).get("gk1_out") or (teams.get("away") or {}).get("gk1_out")),
                 "home_top_scorer_out": bool((tm.get("home") or {}).get("top_scorer_out") or (aa.get("home") or {}).get("top_scorer_out") or (teams.get("home") or {}).get("top_scorer_out")),
                 "away_top_scorer_out": bool((tm.get("away") or {}).get("top_scorer_out") or (aa.get("away") or {}).get("top_scorer_out") or (teams.get("away") or {}).get("top_scorer_out")),
+                "home_def_cluster_out": int((aa.get("home") or {}).get("def_core_out") or (tm.get("home") or {}).get("def_core_out") or (teams.get("home") or {}).get("def_core_out") or 0),
+                "away_def_cluster_out": int((aa.get("away") or {}).get("def_core_out") or (tm.get("away") or {}).get("def_core_out") or (teams.get("away") or {}).get("def_core_out") or 0),
+                "home_mid_cluster_out": int((aa.get("home") or {}).get("mid_core_out") or (tm.get("home") or {}).get("mid_core_out") or (teams.get("home") or {}).get("mid_core_out") or 0),
+                "away_mid_cluster_out": int((aa.get("away") or {}).get("mid_core_out") or (tm.get("away") or {}).get("mid_core_out") or (teams.get("away") or {}).get("mid_core_out") or 0),
             }
             diag = diagnose_selection(name, p, diag_ctx, for_coupon=True)
             if not diag.ok:
