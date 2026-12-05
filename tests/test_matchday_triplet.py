@@ -83,3 +83,25 @@ def test_cli_scores_and_snapshot_cannot_be_overwritten(tmp_path, capsys):
         _exclusive_json(p, {"method": METHOD, "records": []})
     main(["olc","--kayit",str(p),"--sonuc",str(q)])
     assert json.loads(capsys.readouterr().out)["scored"] == 1
+
+
+@pytest.mark.parametrize(("short_home", "archive_home", "short_away", "archive_away"), [
+    ("Nürnberg", "1. FC Nürnberg", "Bochum", "VfL Bochum"),
+    ("Karlsruhe", "Karlsruher SC", "Holstein Kiel", "Holstein Kiel"),
+])
+def test_verified_aliases_are_exact_and_limited_to_bundesliga2(short_home, archive_home, short_away, archive_away):
+    rows = archive().assign(yarisma="espn/ger.2").replace({"North": archive_home, "South": archive_away})
+    cup = rows.assign(yarisma="espn/ger.dfb_pokal", hg=7)
+    history = History(pd.concat([rows, cup], ignore_index=True))
+    p, reason = history.probe(short_home, short_away, decision=NOW, kickoff=KO, bulletin_league="Almanya Bundesliga 2")
+    assert reason is None and p["competition"] == "espn/ger.2"
+    assert p["history_rule"] == "verified_bundesliga2_alias_v1" and p["league_games"] == 100
+    assert history.predict(short_home, short_away, decision=NOW, kickoff=KO, bulletin_league="Almanya Kupası") is None
+    assert history.predict(short_home + " U19", short_away, decision=NOW, kickoff=KO,
+                           bulletin_league="Almanya Bundesliga 2") is None
+
+
+def test_diagnostic_keeps_aggregate_and_names_reason():
+    report = freeze_now([match(away="Unknown")])
+    assert report["counts"]["history_unavailable"] == 1
+    assert report["counts"]["history_missing_team_history"] == 1
