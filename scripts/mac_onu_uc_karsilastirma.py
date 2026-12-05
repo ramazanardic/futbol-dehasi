@@ -16,6 +16,7 @@ from quantfoot.data.fixture_time import ISTANBUL, provider_dates
 from quantfoot.data.nesine import fetch_results
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.evaluation.matchday_triplet import HISTORY_COLUMNS, METHOD, History, freeze, scorecard
+from quantfoot.evaluation.goal_triplet import METHOD as GOALS_METHOD, freeze_goals, goal_scorecard
 
 
 def _exclusive_json(dest, data):
@@ -41,6 +42,7 @@ def main(argv=None):
     cap.add_argument("--arsiv", type=Path, required=True)
     cap.add_argument("--revizyon", required=True)
     cap.add_argument("--kayit", type=Path, required=True)
+    cap.add_argument("--gol-piyasa", type=Path, help="Bağımsız 90 dakika 2,5 gol ve KG ham çift oranları")
     grade = commands.add_parser("olc")
     grade.add_argument("--kayit", type=Path, nargs="+", required=True)
     dst = grade.add_mutually_exclusive_group(required=True)
@@ -53,17 +55,27 @@ def main(argv=None):
             if not isinstance(data, dict) or not isinstance(data.get("matches"), list):
                 raise ValueError("Geçersiz analiz paketi")
             history = History(pd.read_csv(a.arsiv, usecols=list(HISTORY_COLUMNS), low_memory=False))
-            batch = freeze(data["matches"], history, now=datetime.now(timezone.utc),
-                           generated=aware_timestamp(data.get("generated_at")), revision=a.revizyon)
+            timing = {"now": datetime.now(timezone.utc), "generated": aware_timestamp(data.get("generated_at")),
+                      "revision": a.revizyon}
+            if a.gol_piyasa:
+                quotes = json.loads(a.gol_piyasa.read_text(encoding="utf-8"))
+                if not isinstance(quotes, list):
+                    raise ValueError("Gol piyasası dosyası bir liste olmalı")
+                batch = freeze_goals(data["matches"], quotes, history, **timing)
+            else:
+                batch = freeze(data["matches"], history, **timing)
             _exclusive_json(a.kayit, batch)
-            result = {"method": METHOD, "counts": batch["counts"], "promotion_allowed": False}
+            result = {"method": batch["method"], "counts": batch["counts"], "promotion_allowed": False}
         else:
-            records = []
+            records, modes = [], set()
             for p in a.kayit:
                 data = json.loads(p.read_text(encoding="utf-8"))
-                if not isinstance(data, dict) or data.get("method") != METHOD or not isinstance(data.get("records"), list):
+                if not isinstance(data, dict) or data.get("method") not in (METHOD, GOALS_METHOD) or not isinstance(data.get("records"), list):
                     raise ValueError("Geçersiz maç önü kaydı")
                 records.extend(data["records"])
+                modes.add(data["method"])
+            if len(modes) != 1:
+                raise ValueError("1X2 ve gol karne dosyalarını ayrı puanlayın")
             if a.sonuc:
                 results = json.loads(a.sonuc.read_text(encoding="utf-8"))
                 if not isinstance(results, list):
@@ -73,7 +85,7 @@ def main(argv=None):
                 remote = fetch_results([d.isoformat() for d in dates], strict=True)
                 now = datetime.now(timezone.utc)
                 results = [dict(v, code=k, observed_at=now.isoformat()) for k, v in remote.items()]
-            result = scorecard(records, results)
+            result = (goal_scorecard if GOALS_METHOD in modes else scorecard)(records, results)
     except (OSError, ValueError, RuntimeError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))
