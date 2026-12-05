@@ -218,6 +218,36 @@ def keep_notes(old_rows: list[dict], rows: list[dict]) -> int:
 
 
 NO_VALUE_NOTE = "derin araştırma: değerli tercih yok (EV < taban) — en olası tercih korundu, değer bahsi değil"
+FALLBACK_ALT_NOTE = "derin araştırma: önceki tercih geçmişle çelişti — en güvenli doğrudan alternatif seçildi, değer bahsi değil"
+
+
+def _safe_direct_fallback(row: dict, league: str | None) -> dict | None:
+    """Önceki tercih geçmişle çelişirse (⚠), ≥%62 ve politika eşiğine uyan en güvenli doğrudan alternatife geç."""
+    from quantfoot.coupons.pazar_politikasi import policy_reason
+
+    cands = []
+    for x in row.get("legs") or []:
+        verdict = str(x.get("verdict") or "")
+        if verdict.startswith("⚠"):
+            continue
+        odds = x.get("odds")
+        prob = x.get("p")
+        name = x.get("name")
+        if odds is None or prob is None or not name:
+            continue
+        try:
+            odds_f, prob_f = float(odds), float(prob)
+        except (TypeError, ValueError):
+            continue
+        if odds_f < MIN_ODDS or prob_f < 0.62:
+            continue
+        if policy_reason(name, prob_f, league, banko=False) is not None:
+            continue
+        rank = 2 if verdict.startswith("✓") else 1 if verdict.startswith("~") else 0
+        cands.append((rank, prob_f, leg_ev(x), x))
+    if not cands:
+        return None
+    return max(cands, key=lambda item: (item[0], item[1], item[2]))[3]
 
 
 def update_table(date: str, rows: list[dict], *, lock_held: bool = False) -> int:
@@ -258,16 +288,20 @@ def _update_table(path: Path, date: str, rows: list[dict]) -> int:
         if kickoff <= dt.datetime.now(TSI):
             continue
         pk = r.get("pick")
+        dropped_names = {(x.get("name") or "").strip() for x in r.get("dropped") or []}
         if pk:
             hist = "-" if pk.get("mean") is None else f"%{100 * pk['mean']:.0f}"
             t.update({"ana_secim_pazar": pk["market"], "ana_secim": pk["sel"], "nesine_oran": pk["odds"], "secim_adi": pk["name"],
                       "olasilik": f"{pk['p']:.4f}", "not": f"derin araştırma: {pk['verdict']} (takım geçmişi {hist})"})
-        elif (t.get("secim_adi") or "").strip() and t["secim_adi"].strip() not in {
-                (x.get("name") or "").strip() for x in r.get("dropped") or []}:
+        elif (t.get("secim_adi") or "").strip() and t["secim_adi"].strip() not in dropped_names:
             # No value pick (EV floor): keep the most probable selection ai_tahmin wrote (apply_research_picks'
             # documented fallback), flagged, so every match still has a graded prediction (22 Nov live test: the EV
             # floor blanked all 431 main picks and the next-day evaluation had nothing to score).
             t["not"] = NO_VALUE_NOTE
+        elif (alt := _safe_direct_fallback(r, t.get("lig"))) is not None:
+            alt_sel = alt.get("sel") or alt.get("selection") or ""
+            t.update({"ana_secim_pazar": alt.get("market") or "", "ana_secim": alt_sel, "nesine_oran": alt["odds"],
+                      "secim_adi": alt["name"], "olasilik": f"{float(alt['p']):.4f}", "not": FALLBACK_ALT_NOTE})
         else:
             t.update({"ana_secim_pazar": "", "ana_secim": "", "nesine_oran": "", "olasilik": "", "secim_adi": "",
                       "not": "derin araştırma: uygun borsa fiyatlı tercih yok ya da geçmiş çürüttü"})

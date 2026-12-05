@@ -85,7 +85,7 @@ def main_pick_floor(m: dict) -> tuple[float | None, str]:
     if m["status"] != "fiyatlandı":
         return None, "global fiyat yok"
     is_sharp = is_sharp_source(m.get("reference"))
-    min_p = 0.55  # coupon leg floor (user rule); a 9 % pick was once shown as "most reliable"
+    min_p = 0.55  # coupon leg floor; raw fair_prob >= 0.60 and derived >= 0.63 enforced in best_pick
     if not is_sharp:
         if not (m.get("reference") or "").startswith(("OddsMath (", "OddsPapi (", "API-Football (")):
             return None, "yalnız ESPN fiyatı (keskin değil)"
@@ -167,6 +167,8 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
     cons_disp = m.get("consensus_dispersion") or {}
     consensus_kl = cons_disp.get("max_kl_divergence") if isinstance(cons_disp, dict) else None
     has_diag_ctx = has_diag_ctx or bool(m.get("steam_1x2")) or consensus_kl is not None or dead_rubber or ref_card_z is not None
+    RAW_MAIN_PICK_MIN_P = 0.60  # 22 Kas ve 2 Ara'da < %60 bandı %33-%40 ile çöktü
+    DERIVED_MAIN_PICK_MIN_P = 0.63  # keskin borsa kotasyonu olmayan (direct=False) türev seçimler için eşik
     eligible = []
     rejected_by_diagnosis = False
     for selection in m.get("selections") or []:
@@ -176,10 +178,10 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
             continue
         name = selection["name"]
         direct = bool(selection.get("direct"))
-        if selection["odds"] < 1.20 or selection["ev"] > 0.25:
+        raw_min_p = RAW_MAIN_PICK_MIN_P if direct else DERIVED_MAIN_PICK_MIN_P
+        if selection["odds"] < 1.20 or selection["ev"] > 0.25 or selection["fair_prob"] < raw_min_p:
             continue
         p = calibrate_market_probability(name, selection["fair_prob"], m.get("league"), calibration, direct=direct)
-        diag_ok = True
         if has_diag_ctx:
             p = tail_adjust(name, p)
             f1x2 = m.get("fair_1x2")
@@ -206,27 +208,29 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
                 "away_top_scorer_out": bool((tm.get("away") or {}).get("top_scorer_out") or (teams.get("away") or {}).get("top_scorer_out")),
             }
             diag = diagnose_selection(name, p, diag_ctx, for_coupon=True)
-            diag_ok = bool(diag.ok)
+            if not diag.ok:
+                rejected_by_diagnosis = True
+                continue
             if not diag.rehabilitated:
                 p = min(p, calibrate_coupon_p(p, name))
             if diag.residual_adjustment < 0:
                 p = min(1.0, max(0.0, p + float(diag.residual_adjustment)))
         ev = p * selection["odds"] - 1
         if p >= min_p and ev <= 0.25:
-            if diag_ok:
-                eligible.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev})
-            else:
-                rejected_by_diagnosis = True
+            eligible.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev})
     if not eligible:
         if rejected_by_diagnosis:
             return None, "araştırma uyarısı: uygun ana seçim yok"
         return None, ("orta güven — %62+ uygun seçim yok" if reason else "1,20+ uygun seçim yok")
-    # 22–26 Kas denetimi: yalnız fair_prob sıralaması -%18/-%22 Nesine marjlı türev tuzaklarını seçiyordu.
-    # Doğrudan borsa kotasyonuna (+2.0p) ve EV'ye (0.35 * clip(ev, -0.20, 0.10)) ağırlık vererek ağır marjlı tuzakları ele.
+
+    # 22–26 Kas ve 2–4 Ara denetimi: yalnız fair_prob sıralaması ağır marjlı türev tuzaklarını seçiyordu.
+    # Doğrudan borsa kotasyonuna (+3.5p) ve EV'ye ağırlık ver.
     best = max(
         eligible,
         key=lambda s: (
-            s["fair_prob"] + (0.020 if s.get("direct") else 0.0) + 0.35 * max(-0.20, min(0.10, s["ev"])),
+            s["fair_prob"]
+            + (0.035 if s.get("direct") else 0.0)
+            + 0.35 * max(-0.20, min(0.10, s["ev"])),
             s["fair_prob"],
             s["odds"],
         ),

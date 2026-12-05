@@ -208,6 +208,7 @@ _SHARP_ALLOWED_TAGS = frozenset({
     "borsa",
     "football-data",
     "theoddsapi",
+    "api-football",
     "exchange",
     "keskin konsensüs",
     "keskin konsensus",
@@ -218,6 +219,16 @@ def _single_sharp(part: str) -> bool:
     p = part.strip().lower()
     if p in _SHARP_EXACT_SOURCES:
         return True
+    om = re.fullmatch(r"oddsmath\s*\(([^()]+)\)", p)
+    if om:
+        inner = om.group(1).strip()
+        if inner in {"betinasia", "borsa"}:
+            return True
+        if inner.startswith("betinasia/"):
+            return inner.split("/", 1)[1].strip() in _SHARP_BASE_NAMES
+        if inner.startswith("borsa:"):
+            return inner.split(":", 1)[1].strip() in _SHARP_BASE_NAMES
+        return False
     m = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", p)
     if m:
         head, tag = m.group(1).strip(), m.group(2).strip()
