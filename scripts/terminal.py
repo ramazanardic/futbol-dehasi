@@ -21,6 +21,11 @@ from quantfoot.paths import QuantfootAIError, ai_area
 
 STATIC = ROOT / "terminal"
 ARCHIVE = json.loads((STATIC / "archive-sources.json").read_text(encoding="utf-8"))
+# These historical CSVs are local reports, never part of the public manifest.
+LOCAL_ARCHIVES = {
+    "tahmin-2026-11-21.csv": "tahmin",
+    "kupon-2026-11-21.csv": "kupon",
+}
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css"),
           "/archive-sources.json": ("archive-sources.json", "application/json")}
@@ -57,6 +62,19 @@ class TerminalServer(ThreadingHTTPServer):
         self.area = area
         self.lock = Lock()
         self.run: dict = {"state": "ready"}
+
+    def local_archive(self, name: str) -> Path | None:
+        if self.area.name != "chatgbttahmin":
+            return None
+        filename, _ = REPORTS[LOCAL_ARCHIVES[name]]
+        try:
+            area = self.area.parent.resolve() / self.area.name
+            local = (area / "2026-11-21" / filename).resolve()
+            if local.is_relative_to(area) and local.is_file():
+                return local
+        except (OSError, RuntimeError):
+            pass
+        return None
 
     def output_stamps(self, day: str) -> dict[str, tuple[int, int, int, int]]:
         stamps = {}
@@ -147,16 +165,21 @@ class TerminalHandler(BaseHTTPRequestHandler):
         if path == "/api/terminal":
             with self.server.lock:
                 run = self.server.run.copy()
-            self.json(200, {"day": betting_day(), "profile": self.server.area.name, "run": run})
+            archives = [name for name in LOCAL_ARCHIVES if self.server.local_archive(name) is not None]
+            self.json(200, {"day": betting_day(), "profile": self.server.area.name,
+                            "run": run, "local_archives": archives})
             return
         if path in ASSETS:
             filename, mime = ASSETS[path]
             local = STATIC / filename
-        elif path.startswith("/terminal/archive/") and path.removeprefix("/terminal/archive/") in ARCHIVE:
-            filename, mime = ARCHIVE[path.removeprefix("/terminal/archive/")]
-            if filename.startswith("tahminler/") and filename.split("/", 2)[1] != self.server.area.name:
-                self.json(404, {"error": "Bu arşiv seçili profilde yok."})
+        elif path.startswith("/terminal/archive/") and (name := path.removeprefix("/terminal/archive/")) in LOCAL_ARCHIVES:
+            local = self.server.local_archive(name)
+            if local is None:
+                self.json(404, {"error": "Bu tarih için yerel rapor bulunamadı."})
                 return
+            _, mime = REPORTS[LOCAL_ARCHIVES[name]]
+        elif path.startswith("/terminal/archive/") and (name := path.removeprefix("/terminal/archive/")) in ARCHIVE:
+            filename, mime = ARCHIVE[name]
             local = ROOT / filename
         elif (m := re.fullmatch(r"/api/reports/(\d{4}-\d{2}-\d{2})/([a-z]+)", path)) and m[2] in REPORTS:
             try:
