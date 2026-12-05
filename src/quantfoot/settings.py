@@ -188,3 +188,8 @@ SHARP_SOURCE_PREFIXES = (
     "OddsMath (BetInAsia",
     "OddsMath (Borsa",
 )
+
+# Mevkisel yığılma cezası (aynı mevkiden 2+ eksik) ölçülmeden eklendi (5 Ara, 6568804). Kanıt toplanana kadar
+# gölge modda: hesaplanır ve kaydedilir ama olasılığı / gol beklentisini değiştirmez. Açmak model yayın kapısından
+# (docs/MODEL_YAYIN_KAPISI.md) geçen ölçümle yapılmalıdır.
+CLUSTER_PENALTY_LIVE = False

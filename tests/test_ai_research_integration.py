@@ -196,10 +196,13 @@ def test_derived_ev_floor_and_prioritized_checklist():
     assert md.index("Sharp H") < md.index("Low H")
 
 
-def test_positional_cluster_penalty_and_diagnosis_shield():
+def test_positional_cluster_penalty_and_diagnosis_shield(monkeypatch):
+    """Live behaviour (only when the switch is on): non-linear xG shift and a coupon shield."""
+    from quantfoot import settings
     from quantfoot.markets.lineup_xg import compute_lineup_shock
     from quantfoot.markets.market_diagnosis import diagnose_selection
 
+    monkeypatch.setattr(settings, "CLUSTER_PENALTY_LIVE", True)
     s2 = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=2, news_fresher_than_odds=True, max_shift=0.20)
     s4 = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=4, news_fresher_than_odds=True, max_shift=0.20)
     assert s2.away_multiplier > 1.03
@@ -213,6 +216,29 @@ def test_positional_cluster_penalty_and_diagnosis_shield():
     )
     assert not diag_alt.ok
     assert any("yığılması" in r for r in diag_alt.reasons)
+
+
+def test_positional_cluster_penalty_is_shadow_only_by_default():
+    """Unmeasured rule: computed and recorded, but never changes xG, probability or the coupon decision."""
+    from quantfoot import settings
+    from quantfoot.markets.lineup_xg import compute_lineup_shock
+    from quantfoot.markets.market_diagnosis import diagnose_selection
+
+    assert settings.CLUSTER_PENALTY_LIVE is False
+    base = compute_lineup_shock(1.4, 1.2, news_fresher_than_odds=True, max_shift=0.20)
+    shadow = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=3, home_mid_cluster_out=2,
+                                  news_fresher_than_odds=True, max_shift=0.20)
+    assert (shadow.mu_home_adj, shadow.mu_away_adj, shadow.applied, shadow.flags) ==         (base.mu_home_adj, base.mu_away_adj, base.applied, base.flags)
+    assert shadow.shadow_away_mult > 1.03 and shadow.shadow_flags
+    assert all("gölge" in f for f in shadow.shadow_flags)
+
+    ctx = {"reference": "Pinnacle", "league": "İngiltere Premier Lig"}
+    plain = diagnose_selection("3.5 Alt", 0.72, ctx, for_coupon=True)
+    diag = diagnose_selection("3.5 Alt", 0.72, {**ctx, "home_def_cluster_out": 3, "away_mid_cluster_out": 2},
+                              for_coupon=True)
+    assert (diag.ok, diag.p_adj, diag.reasons) == (plain.ok, plain.p_adj, plain.reasons)
+    assert diag.shadow_p_penalty == 0.065
+    assert len(diag.shadow_reasons) == 2
 
 
 def test_fotmob_short_circuits_on_401_and_t60_flag(tmp_path):

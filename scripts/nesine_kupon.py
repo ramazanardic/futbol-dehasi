@@ -531,6 +531,9 @@ def candidates(
                 diag = diagnose_selection(s.get("name", ""), p_cal, leg_obj, for_coupon=True)
                 leg_obj["rehabilitated"] = bool(diag.rehabilitated)
                 leg_obj["diagnosis_ok"] = bool(diag.ok)
+                if diag.shadow_reasons:  # gölge kural: karar ve P değişmez, yalnız maç önü kayıt
+                    leg_obj["golge_ceza"] = diag.shadow_p_penalty
+                    leg_obj["golge_gerekce"] = list(diag.shadow_reasons)
                 if mode in ("risk", "tekli") and not diag.ok:
                     continue
             verdict = AN.leg_verdict(note, s.get("name", ""))
