@@ -2,13 +2,13 @@
 
     python scripts/sonuc_defteri.py kaydet --dosya tahminler/<ai>/<gün>/kupon_5x_1930.json --id A5 --tutar 100
     python scripts/sonuc_defteri.py kaydet --dosya ... --id K2000 --tutar 300 --oran 7.21 --oranlar 3319685=1.69
-    python scripts/sonuc_defteri.py notla                # biten maçları Nesine ile doğrula; FotMob canlı gösterge/korner/kart desteği
+    python scripts/sonuc_defteri.py notla                # biten maçları Nesine ile doğrula
     python scripts/sonuc_defteri.py ozet                 # defterden kalibrasyon: aile aile tahmin vs gerçekleşen
 
 21 Kasım denetiminin (denetim_topla / denetim_rapor) genelleştirilmiş, repodaki hali. Dosyalar yalnız bu yapay
 zekânın klasöründe (``QUANTFOOT_AI``): ``oynanan_kuponlar.json`` (kayıt — kupon modlarının açık maç maruziyeti de
 buradan okunur) ve ``defter/bacaklar.csv`` (her sonuçlanan bacak bir kez; kalibrasyon zamanla bununla iyileşir).
-Sonuç uydurulmaz: eşleşmeyen maç "eşleşmedi", bitmeyen "bekliyor" kalır. Korner ve kart, FotMob ayrıntısındaki sayılarla notlanır; sayı yoksa bacak belirsiz kalır. API-Football kullanılmaz.
+Sonuç uydurulmaz: eşleşmeyen maç "eşleşmedi", bitmeyen "bekliyor" kalır. Korner ve kart ancak doğrulanmış istatistik varsa notlanır; aksi durumda bacak belirsiz kalır. API-Football kullanılmaz.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.evaluation.leg_grading import (  # noqa: E402
-    early_decide, fetch_result, grade_outcome, market_family, recorded_leg_result, regulation_phase, regulation_score, stake_sensitive_leg,
+    early_decide, grade_outcome, market_family, recorded_leg_result, regulation_phase, regulation_score, stake_sensitive_leg,
 )
 from quantfoot.evaluation.settlement import (  # noqa: E402
     BetResult, _pair, accumulator_return, decimal_odds, money_amount,
@@ -391,9 +391,8 @@ def merge_tracking_result(observed: dict, official: dict | None) -> dict:
 
 
 def cmd_notla(args: argparse.Namespace, area: Path) -> None:
-    from quantfoot.data.fotmob import FotMob, parse_matches
     from quantfoot.data.nesine import fetch_results
-    from quantfoot.data.match_dossier import CachedHttp
+    from quantfoot.evaluation.settlement import enrich_results_stats
     coupons = KM.load_placed(area)
     legs = [leg for c in coupons for leg in c.get("legs", [])]
     pending = [leg for leg in legs if _needs_result(leg)]
@@ -406,33 +405,42 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
         print("\n".join(summary_lines(coupons)))
         return
     outstanding = [recorded_kickoff(leg) for leg in pending]
-    days = provider_dates(outstanding, (ISTANBUL, UTC), tolerance_min=45)
     preview_only = getattr(args, "yeniden_kontrol", False)
-    fm = None if preview_only else FotMob(CachedHttp(area / "defter" / "fotmob_cache"), delay_s=0.7)
-    fm_list: list[dict] = []
-    seen_days = set()
-    for day in days if fm is not None else ():
-        if day <= dt.datetime.now(ISTANBUL).date() + dt.timedelta(days=1):
-            seen_days.add(day)
-            fm_list += parse_matches(fm.matches_on(day, ttl_s=600) or {})
-    overrides = {int(k): v for k, v in (json.loads(args.eslesme) if args.eslesme else {}).items()}
-    cache: dict = {}
     official_days = provider_dates([*outstanding, *(recorded_kickoff(leg) for leg in recent)], (ISTANBUL,))
     official = fetch_results([day.isoformat() for day in official_days]) if official_days else {}
     results = {}
     for leg in [*pending, *recent]:
         key = _fixture_key(leg)
         if key in results:
-            continue  # pending checked first: preserve its richer FotMob evidence
+            continue
         code = leg["code"]
         official_result = official.get(int(code)) if str(code).isdigit() else None
         if official_result and not result_matches_fixture(leg, official_result, require_evidence=True):
             official_result = None
-        if _needs_result(leg) and fm is not None:
-            observed = fetch_result(leg, fm, fm_list, overrides, cache)
-        else:
-            observed = {}
-        results[key] = merge_tracking_result(observed, official_result)
+        results[key] = merge_tracking_result({}, official_result)
+    if not preview_only:
+        # Nesine remains mandatory for the score; an independently matched ESPN/
+        # football-data boxscore may supply stats missing from that confirmed result.
+        for leg in pending:
+            key = _fixture_key(leg)
+            result = results.get(key) or {}
+            if result.get("state") != "bitti":
+                continue
+            name = str(leg.get("name") or leg.get("sel") or "").casefold()
+            if not any(word in name for word in ("korner", "kart")):
+                continue
+            ko = recorded_kickoff(leg)
+            pair = (result.get("home"), result.get("away"))
+            if ko is None or not all(pair):
+                continue
+            evidence = {"code": leg["code"], "home": pair[0], "away": pair[1],
+                        "kickoff_iso": ko.isoformat(), "date": ko.astimezone(ISTANBUL).date().isoformat(),
+                        "espn_id": leg.get("espn_id")}
+            stats_result = {**result, "completed": True}
+            enrich_results_stats({leg["code"]: stats_result}, [evidence])
+            for field in ("corners", "corners_ht", "yellows", "reds", "stats_source"):
+                if field in stats_result:
+                    result[field] = stats_result[field]
     if preview_only:
         from copy import deepcopy
 
@@ -449,10 +457,10 @@ def cmd_notla(args: argparse.Namespace, area: Path) -> None:
         n = append_ledger(area, rows)
         KM.save_placed(area, coupons)
     unmatched = sorted({leg.get("match") for leg in pending
-                        if (results.get(_fixture_key(leg)) or {}).get("state") == "eşleşmedi"})
+                        if not (results.get(_fixture_key(leg)) or {}).get("state")})
     print(f"{len(rows)} bacak sonuçlandı, deftere {n} yeni satır ({ledger_path(area).relative_to(ROOT) if ledger_path(area).is_relative_to(ROOT) else ledger_path(area)}).")
     if unmatched:
-        print("FotMob'da eşleşmeyen: " + ", ".join(str(x) for x in unmatched) + " (--eslesme '{\"<kod>\": <fotmob id>}' ile verilebilir)")
+        print("Doğrulanmış Nesine sonucu bulunmayan: " + ", ".join(str(x) for x in unmatched))
     print("\n".join(summary_lines(coupons)))
 
 
@@ -518,8 +526,7 @@ def main(argv: list[str] | None = None) -> None:
     k.add_argument("--oranlar", nargs="*", help="oynanırken değişen bacak oranları: <kod>=<oran>")
     k.add_argument("--mod", default="banko", help="banko / risk / canli / eski")
     k.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
-    n = sub.add_parser("notla", help="açık kuponları FotMob sonucuyla notla ve deftere ekle")
-    n.add_argument("--eslesme", default=None, help="elle eşleşme JSON: {\"<nesine kodu>\": <fotmob id>}")
+    n = sub.add_parser("notla", help="açık kuponları doğrulanmış Nesine sonucuyla notla")
     n.add_argument("--yeniden-kontrol", action="store_true",
                    help="tüm geçmiş sonuçları karşılaştır; yalnız farkları göster, deftere yazma")
     sub.add_parser("ozet", help="defterden kalibrasyon raporu")

@@ -50,15 +50,9 @@ def test_deep_espn_match_checks_away_side_and_provider_day(monkeypatch):
     assert dr.find_espn_event({**match, "away": "Arsenal"}) is None
 
 
-def test_night_fotmob_pool_loads_the_next_local_day():
-    calls = []
-    class Fake:
-        def matches_on(self, day, ttl_s):
-            calls.append(day)
-            return {"leagues": []}
+def test_espn_pool_uses_the_provider_date_for_late_kickoffs():
     events = [SimpleNamespace(kickoff=dt.datetime.fromisoformat("2026-12-02T22:20:00Z"))]
-    assert ng._fotmob_research_pool(Fake(), events) == []
-    assert calls == [dt.date(2026, 12, 2), dt.date(2026, 12, 3)]
+    assert ng._espn_date_keys(events) == ["2026-12-02"]
 
 
 def test_espn_reference_calendar_covers_eastern_midnight():

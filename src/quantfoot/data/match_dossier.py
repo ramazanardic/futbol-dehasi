@@ -40,6 +40,7 @@ from quantfoot.data.api_budget import ApiBudget, cap
 from quantfoot.data.weather import evaluate_hourly_weather
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.paths import REPO_ROOT, atomic_write_json
+from quantfoot.data.disabled_sources import is_fotmob
 
 AF_BASE = "https://v3.football.api-sports.io"
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
@@ -169,6 +170,8 @@ class CachedHttp:
 
     def get(self, url: str, params: dict | None = None, headers: dict | None = None,
             ttl_s: float | None = 3600, before_fetch: Callable[[], None] | None = None) -> Any:
+        if is_fotmob(url):
+            return None
         params = params or {}
         p = self._path(url, params)
         if p.exists():
@@ -197,6 +200,8 @@ class CachedHttp:
 
     def peek(self, url: str, params: dict | None = None, *, before: dt.datetime | None = None) -> Any:
         """Yalnız önbellekten oku, istenirse kayıt zamanını katı biçimde doğrula."""
+        if is_fotmob(url):
+            return None
         try:
             rec = json.loads(self._path(url, params or {}).read_text(encoding="utf-8"))
             if before is not None:
@@ -674,7 +679,7 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
         note("İlk 11", False, "henüz açıklanmadı (maçtan ~1 saat önce)")
 
     if historical:
-        for name in ("ESPN (puan durumu, dinlenme)", "Hava (Open-Meteo)", "FotMob (ilk 11, eksikler, hakem)"):
+        for name in ("ESPN (puan durumu, dinlenme)", "Hava (Open-Meteo)"):
             note(name, False, "geçmiş maç için zaman damgalı maç önü veri yok")
 
     # Hava
@@ -706,22 +711,6 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
                 if prof.get("flag"):
                     dossier["flags"].append(prof["flag"])
         note("Hakem eğilimi (football-data)", "referee_profile" in dossier)
-    # FotMob (kullanıcı onayı 21 Kasım): ilk 11 / eksikler / hakem / stat / xG — yalnız analiz edilen maç
-    from quantfoot.data import fotmob as fmb
-    if not historical and (use_fotmob if use_fotmob is not None else fmb.enabled()):
-        fm = fmb.FotMob(http)
-        mlist = fmb.parse_matches(fm.matches_on(day, ttl_s=3600) or {})
-        m = fmb.find_match(mlist, dossier["home"], dossier["away"], kickoff=kickoff)
-        if m:
-            det = fm.details(m["id"], ttl_s=1800 if kickoff - now < dt.timedelta(hours=2) else 6 * 3600)
-            if det:
-                info = fmb.parse_details(det)
-                dossier["fotmob"] = {k: info.get(k) for k in ("referee", "stadium", "lineup_type", "home_lineup",
-                                                               "away_lineup", "weather")}
-                if not dossier.get("referee") and info.get("referee"):
-                    dossier["referee"] = info["referee"]
-        note("FotMob (ilk 11, eksikler, hakem)", "fotmob" in dossier, "" if m else "maç bulunamadı")
-
     # Gerçek xG formu: Understat (büyük 5 + RFPL) ve yerel API-Football xG birikimi
     if use_understat:
         from quantfoot.data import understat
@@ -820,18 +809,6 @@ def render_markdown(d: dict[str, Any]) -> str:
         r = d["referee_profile"]
         L += ["", f"## Hakem: {r['referee']} — bu sezon {r['matches']} maç, maç başı {r['yellow']} sarı (lig {r['league_yellow']}), "
                   f"{r['fouls']} faul, {r['goals']} gol (lig {r['league_goals']})"]
-    fm = d.get("fotmob") or {}
-    from quantfoot.data.fotmob import confirmed_starting_xis
-    if fm:
-        L += ["", f"## FotMob ({'kesin ilk 11' if confirmed_starting_xis(fm) else 'tahmini/eksik ilk 11'})"]
-        for s in ("home", "away"):
-            lu = fm.get(f"{s}_lineup") or {}
-            if lu:
-                un = "; ".join(f"{u['name']} ({u.get('reason') or '?'})" for u in lu.get("unavailable") or []) or "yok"
-                L.append(f"- **{d[s]}** {lu.get('formation') or ''}: {', '.join(lu.get('starters') or []) or '-'} · eksik: {un}")
-        st = fm.get("stats") or {}
-        if (st.get("home") or {}).get("xg") is not None:
-            L.append(f"- Maç xG: {st['home']['xg']} - {st['away']['xg']}")
     for key, title in (("understat", "Understat"), ("xg_local", "API-Football birikimi")):
         x = d.get(key) or {}
         if any(x.values()):

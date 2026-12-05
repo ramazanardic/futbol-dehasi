@@ -54,29 +54,19 @@ def test_fotmob_details_need_matching_event_time_and_ordered_team_ids():
     assert not fotmob.details_match_fixture({}, hit)
 
 
-def test_fotmob_unbound_starters_never_announce_lineup(monkeypatch):
+def test_even_explicit_fotmob_request_never_resolves_lineups(monkeypatch):
     from types import SimpleNamespace
 
     kickoff = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)
     m = dict(MATCH, kickoff_iso=kickoff.isoformat(), status="not-priced")
     event = SimpleNamespace(code=m["code"], home=m["home"], away=m["away"], kickoff=kickoff)
-    hit = dict(id=8, home=m["home"], away=m["away"], home_id=1, away_id=2, utc=m["kickoff_iso"])
-    body = {"general": {"matchId": "8", "matchTimeUTCDate": hit["utc"],
-                        "homeTeam": {"id": 1, "name": "Arsenal"}, "awayTeam": {"id": 2, "name": "Chelsea"}},
-            "content": {"lineup": {"lineupType": "official",
-                                   "homeTeam": {"starters": [{"name": f"H{i}", "id": i} for i in range(1, 12)]},
-                                   "awayTeam": {"starters": [{"name": f"A{i}", "id": i} for i in range(20, 31)]}}}}
-    native = SimpleNamespace(details=lambda *a, **kw: body)
-    monkeypatch.setattr(ng, "CachedHttp", lambda *a, **kw: None)
     monkeypatch.setattr(ng, "load_user_absences", lambda: ({}, None))
     monkeypatch.setattr(ng, "_espn_date_keys", lambda *a: [])
-    monkeypatch.setattr(ng, "_fotmob_research_pool", lambda *a: [hit])
     monkeypatch.setattr(fotmob, "enabled", lambda: True)
-    monkeypatch.setattr(fotmob, "FotMob", lambda *a, **kw: native)
-    unrelated = dict(m)
-    body["general"]["matchId"] = 9
-    ng.attach_research([unrelated], [event], kickoff.date(), None)
-    assert "fotmob" not in unrelated.get("research", {})
-    body["general"]["matchId"] = 8
-    ng.attach_research([m], [event], kickoff.date(), None)
-    assert all(m["research"]["teams"][side]["lineup_announced"] for side in ("home", "away"))
+    def forbidden(*args, **kwargs):
+        raise AssertionError("disabled provider must not be constructed")
+    monkeypatch.setattr(fotmob, "FotMob", forbidden)
+    status = {}
+    ng.attach_research([m], [event], kickoff.date(), None, use_fotmob=True, status_out=status)
+    assert "fotmob" not in m.get("research", {})
+    assert status["fotmob"].startswith("kapalı")

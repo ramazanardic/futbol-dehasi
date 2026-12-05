@@ -90,7 +90,7 @@ def test_dedupe_only_resends_on_better_odds():
     assert ls.dedupe([better], state, now + dt.timedelta(minutes=10)) == [better]
 
 
-def test_scan_once_offline(tmp_path):
+def test_scan_once_with_espn_only(tmp_path, monkeypatch):
     spec = importlib.util.spec_from_file_location("canli_tarama", Path(__file__).parents[1] / "scripts" / "canli_tarama.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -112,12 +112,18 @@ def test_scan_once_offline(tmp_path):
             return {"events": []}
         return None
 
+    known = ls.parse_nesine_live(nes)
+    shown = next(e for e in known if "Satu" in e["home"])
+    monkeypatch.setattr(ls, "parse_espn_scoreboard", lambda _: [{
+        "home": shown["home"], "away": shown["away"], "event_id": "espn-only", "kickoff_ms": ls._kickoff_ms(shown),
+        "home_id": "1", "away_id": "2", "minute": 81, "hg": 1, "ag": 1,
+        "espn_odds": {"ms": [1.6, 3.8, 5.0], "ou25": [2.05, 1.7]},
+    }])
     class FakeFM:
-        def matches_on(self, day, ttl_s=60):
-            return _j("fotmob_matches.json")
+        def matches_on(self, *args, **kwargs):
+            raise AssertionError("must not reach FotMob")
 
-        def details(self, mid, ttl_s=240):
-            return _j("fotmob_detail_live.json")
+        details = matches_on
 
     args = argparse.Namespace(min_ev=0.0, canli_rezerv=100.0, kupon_limit_oran=0.2, fotmob_detay=8)
     now = dt.datetime(2026, 11, 21, 13, 10, tzinfo=TSI)

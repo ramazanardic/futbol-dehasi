@@ -92,9 +92,9 @@ Karne maçtan önceki son sağlam kaydı puanlar; sonradan düzenlenen CSV onu d
 kendi saatini beyan eden CSV'ler sadece arşiv karnesine girebilir. Bu bir yerel tutarlılık kaydıdır,
 haricî zaman damgası değildir. Bu bölüm isabet/Brier/log-loss verir, gerçek bahis getirisi vermez.
 
-**Eşit veri erişimi:** Tüm 5 yapay zekâ aynı veri kaynaklarına (Nesine bülteni, `data/global_odds/latest/`, ESPN,
-API-Football ortak kota `quantfoot.data.api_budget`, FotMob `quantfoot.data.fotmob` — tüm geçerli `QUANTFOOT_AI` için
-varsayılan eşit açık — ve ortak kalibrasyon dosyaları) birebir eşit erişir.
+**Eşit veri erişimi:** Tüm 5 yapay zekâ Nesine bültenine, `data/global_odds/latest/` keskin fiyatlarına, ESPN verisine,
+ortak kotalı API-Football verisine ve ortak kalibrasyon dosyalarına eşit erişir.
+FotMob 5 Aralık 2026 itibarıyla tüm profillerde kapalıdır; eski parametreler ve ortam ayarları açamaz.
 
 **Süre ve kota (22 Kas canlı deneme, 476 maçlık bülten):** bülten ≈ 3,5 dk, tahmin ≈ 3,5 dk, derin araştırma ≈ 19 dk
 (bahis aileleri + 20.000'lik simülasyon + ekstrem gol taraması dahil), kupon ≈ 4 dk/tur. API-Football yalnız maç öncesi
@@ -285,7 +285,7 @@ başka sağlayıcıyla kendiliğinden kapatılmaz.
 
 ### Sağlayıcılar arası takım ve maç kimliği
 
-Maç dosyasındaki API-Football, ESPN ve FotMob eşleştirmelerinde kısa alt dizgi tek başına takım kimliği
+Maç dosyasındaki API-Football ve ESPN eşleştirmelerinde kısa alt dizgi tek başına takım kimliği
 değildir. Açık yaş/rezerv/kadın takımı ayrımı ve doğrulanmış rakip adları korunur. Beklenen başlama anı
 verildiğinde karşı kaydın saat dilimli zamanı 45 dakika içinde olmalıdır; aynı adaylar ayırt edilemiyorsa
-başka maçın kadrosu/istatistiği eklenmez. FotMob kadro çağrısında Nesine başlama zamanı da gönderilir.
+başka maçın kadrosu/istatistiği eklenmez.

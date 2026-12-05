@@ -8,15 +8,15 @@ from quantfoot.data import understat
 FIX = Path(__file__).parent / "fixtures"
 
 
-def test_fotmob_flag_defaults():
+def test_fotmob_cannot_be_enabled():
     from quantfoot.paths import VALID_AIS
 
-    # Tüm 5 yapay zekâ eşit veri erişimine sahip (QUANTFOOT_FOTMOB açıkça kapatılmadıkça)
+    # Tüm 5 yapay zekâ için FotMob koşulsuz kapalı
     for ai in VALID_AIS:
-        assert fm.enabled({"QUANTFOOT_AI": ai}) is True
+        assert fm.enabled({"QUANTFOOT_AI": ai}) is False
         assert fm.enabled({"QUANTFOOT_AI": ai, "QUANTFOOT_FOTMOB": "0"}) is False
     assert fm.enabled({}) is False
-    assert fm.enabled({"QUANTFOOT_FOTMOB": "1"}) is True
+    assert fm.enabled({"QUANTFOOT_FOTMOB": "1"}) is False
 
 
 def test_fotmob_details_finished_match():

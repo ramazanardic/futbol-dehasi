@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nesine_kupon as NK  # noqa: E402
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.data import arastirma_notu as AN
 from quantfoot.data.kadro_kontrol import kadro_karar
 from quantfoot import settings as S  # noqa: E402
@@ -85,7 +86,7 @@ def run(
 ) -> tuple[CapitalShieldPlan, Path, Path]:
     date = dt.date.fromisoformat(date).isoformat()
     day_dir = ai_area(ROOT) / date
-    ng = json.loads((day_dir / "nesine_global.json").read_text(encoding="utf-8"))
+    ng = discard_fotmob_snapshot(json.loads((day_dir / "nesine_global.json").read_text(encoding="utf-8")))
     if not math.isfinite(min_p) or not math.isfinite(min_ev) or not 0 < max_price_age_h <= S.MAX_PRICE_AGE_H:
         raise ValueError("Kasa koruma eşikleri sonlu ve referans fiyat yaşı varsayılan sınır içinde olmalıdır.")
     # No archived-only or unverifiable live snapshot may carry a suggested stake.

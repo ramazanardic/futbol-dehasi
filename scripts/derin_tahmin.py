@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derin_arastirma as dr  # noqa: E402
 
 sys.path.insert(0, str(dr.ROOT / "src"))
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.data.fixture_time import fixture_time, recorded_kickoff  # noqa: E402
 from filelock import FileLock  # noqa: E402
 from quantfoot.evaluation.research_binding import match_basis  # noqa: E402
@@ -165,7 +166,7 @@ def in_window(kickoff: str, window: str | None) -> bool:
 
 def research_day(date: str, n_cand: int, workers: int = 2, window: str | None = None,
                  *, all_upcoming: bool = False) -> list[dict]:
-    data = json.loads((AREA / date / "nesine_global.json").read_text(encoding="utf-8"))
+    data = discard_fotmob_snapshot(json.loads((AREA / date / "nesine_global.json").read_text(encoding="utf-8")))
     now = dt.datetime.now(TSI)
     cutoff = now if all_upcoming else now + dt.timedelta(minutes=5)
     todo = [m for m in data["matches"]

@@ -21,8 +21,8 @@
 > Her kuponda toplam oran, toplam tutma olasılığı, EV uyarısı ve portföy yoğunlaşması yazılır; `market_diagnosis` kalkanları kodda aktiftir.
 > Kullanıcı açıkça isterse sistem kuponları `quantfoot.coupons.system_builder`, ekstrem gol taraması
 > `scripts/ekstrem_gol_analiz.py` ortak modülleriyle üretilir. Kullanıcı onayı olmadan bahis oynanmaz, para
-> yatırılmaz/çekilmez. Tüm 5 yapay zekâ aynı kod, aynı kalibrasyon ve aynı veri kaynaklarına (FotMob dahil) **eşit**
-> erişir. Bu dosyadaki klasör izolasyonu kuralları her şeyden önce gelir.
+> yatırılmaz/çekilmez. Tüm 5 yapay zekâ aynı kod, aynı kalibrasyon ve aynı izinli veri kaynaklarına **eşit**
+> erişir. 5 Aralık 2026 (Ramazan): FotMob proje genelinde kapalıdır; ağ isteği, önbellek verisi ve yeni araştırma/sonuç kanıtı için kullanılmaz. Arşivler silinmez. Bu dosyadaki klasör izolasyonu kuralları her şeyden önce gelir.
 
 > **Her maçta Nesine’nin açtığı bütün futbol bahis ailelerini ve seçimlerini değerlendir.** Kupon önerisine,
 > araştırma ve seçilen kupon modunun kurallarını geçen en uygun seçimler girer. [Ayrıntılar](docs/ORTAK_SISTEM.md#tüm-futbol-bahis-aileleri)

@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from nesine_global import DAILY, TSI  # noqa: E402
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.markets.extreme_goals import (  # noqa: E402
     ExtremeGoalCandidate,
     build_extreme_system,
@@ -53,7 +54,7 @@ def _render_section(title: str, items: list[ExtremeGoalCandidate]) -> list[str]:
 
 def run(date: str, *, only_offered: bool = True, top_n: int = 10, min_dna: float = 55.0) -> dict:
     day_dir = DAILY / date
-    ng = json.loads((day_dir / "nesine_global.json").read_text(encoding="utf-8"))
+    ng = discard_fotmob_snapshot(json.loads((day_dir / "nesine_global.json").read_text(encoding="utf-8")))
     dr_path = day_dir / "derin_tahminler.json"
     res_map: dict[int, dict] = {}
     if dr_path.exists():

@@ -215,7 +215,7 @@ def test_positional_cluster_penalty_and_diagnosis_shield():
     assert any("yığılması" in r for r in diag_alt.reasons)
 
 
-def test_fotmob_short_circuits_on_401_and_t60_flag(tmp_path):
+def test_fotmob_never_touches_network_and_t60_remains(tmp_path):
     from quantfoot.data.fotmob import FotMob
     from quantfoot.data.match_dossier import CachedHttp
 
@@ -228,7 +228,7 @@ def test_fotmob_short_circuits_on_401_and_t60_flag(tmp_path):
     fm = FotMob(CachedHttp(tmp_path, fetch=fake_fetch), delay_s=0.0)
     assert fm.matches_on(dt.date(2026, 12, 5)) is None
     assert fm.details(12345) is None
-    assert len(calls) == 1  # stopped immediately after 401
+    assert calls == []  # old switches never reach the network
 
     gt = importlib.import_module("gunluk_tahmin")
     assert gt.main(["--tarih", "2026-12-05", "--ai", "antigravitytahmin", "--t60", "--kuru"]) == 0

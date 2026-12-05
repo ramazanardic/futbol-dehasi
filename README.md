@@ -20,6 +20,8 @@ pytest -q                                              # tamamı yeşil olmalı
 
 API anahtarları (API-Football, Telegram) yalnızca git'e girmeyen `.env` dosyasındadır. API-Football günde en çok 60 istek.
 
+**5 Aralık 2026:** FotMob tüm çalışma yollarında kapalıdır; canlı istek, önbellek ve yeni kanıtlarda kullanılmaz.
+
 ## Günlük akış (yalnız kullanıcı isteyince)
 
 Adım adım, araçtan bağımsız rehber: [KUPON_REHBERI.md](KUPON_REHBERI.md). Tek komut (hattı çalıştırır, kural ihlalinde çıkış 1):

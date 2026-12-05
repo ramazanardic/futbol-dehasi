@@ -36,6 +36,7 @@ from filelock import FileLock
 
 ROOT = Path(__file__).resolve().parents[1]
 from kupon_dosyalari import latest_coupons
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.evaluation.coupon_history import coupon_is_published
 from quantfoot.data.nesine import TSI, betting_day
 from quantfoot.evaluation.forecast_timing import aware_timestamp
@@ -226,7 +227,7 @@ def check(date: str, now: dt.datetime | None = None, live: dict | None = None,
     now = aware_timestamp(now if now is not None else dt.datetime.now(TSI))
     if now is None:
         raise ValueError("watcher clock must have a timezone")
-    raw = _load(DAILY / date / "nesine_global.json")
+    raw = discard_fotmob_snapshot(_load(DAILY / date / "nesine_global.json"))
     analysis = raw if isinstance(raw, dict) else {}
     by_code = _match_index(analysis)
     snap = aware_timestamp(analysis.get("generated_at"))
@@ -436,7 +437,7 @@ def cmd_kontrol(date: str, notify: bool = True) -> None:
     live = live_odds()
     now = dt.datetime.now(TSI)
     lpath = Path(AREA / "clv_defteri.jsonl")
-    payload = _load(DAILY / date / "nesine_global.json")
+    payload = discard_fotmob_snapshot(_load(DAILY / date / "nesine_global.json"))
     if isinstance(payload, dict) and lpath.is_file():
         clv_ledger.update_closing_lines(lpath, payload, date_filter=date, now=now)
     rows, clv = check(date, now, live, lineups=lineup_flags, active=active_coupons(date))
@@ -537,7 +538,7 @@ def cmd_ilk11(date: str, *, shadow_out: Path | None = None) -> list[dict]:
     from quantfoot.data import match_research as mr
 
     now = dt.datetime.now(dt.timezone.utc)
-    original = _load(DAILY / date / "nesine_global.json") or {}
+    original = discard_fotmob_snapshot(_load(DAILY / date / "nesine_global.json")) or {}
     index = _match_index(original)
     active = active_coupons(date)
     eligible, reports, observed = [], [], {}

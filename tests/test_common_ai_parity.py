@@ -64,7 +64,7 @@ def test_all_five_ais_have_equal_data_access_and_identical_pipeline(monkeypatch)
 
     for ai in sorted(VALID_AIS):
         monkeypatch.setenv("QUANTFOOT_AI", ai)
-        assert fotmob.enabled() is True
+        assert fotmob.enabled() is False
         assert G.step_commands("2026-11-23", [2.5], py="py") == expected_cmds
         assert G.main(["--kuru", "--ai", ai, "--tarih", "2026-11-23"]) == 0
         assert diagnose_selection("İY 1.5 Alt", 0.76, sample_ctx, for_coupon=True) == expected_diag

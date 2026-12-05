@@ -280,8 +280,7 @@ günde 5 çalışma → ayda ~150 dakika. Engelli kaynaklara yurt dışından er
 `ilk11` çıktısında `comparison_kind=market_refresh` ve
 `player_impact_measured=false` alanları, aynı seçimin iki farklı zamandaki
 piyasa olasılıklarının tek başına oyuncu etkisi kanıtı olmadığını belirtir.
-FotMob'da yalnız açıkça doğrulanmış ve oyuncu kimlikleriyle eksiksiz iki ilk 11
-kadro olarak işaretlenir; kısmi, tekrarlı ve belirsiz kadrolar kesin sayılmaz.
+FotMob proje genelinde kapalıdır. İlk 11 için doğrulanmış ESPN, API-Football veya izinli resmî kaynaklar kullanılır; kısmi ya da belirsiz kadrolar kesin sayılmaz.
 
 **Kadro etkisi için gözlemsel test (canlı kuponu etkilemez):**
 

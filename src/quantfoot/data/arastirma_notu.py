@@ -20,7 +20,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from quantfoot.data.fotmob import confirmed_starting_xis
+from quantfoot.data.disabled_sources import discard_fotmob_research, note_has_fotmob_source, without_fotmob_note
 from quantfoot.paths import ai_area
 
 SCHEMA_VERSION = 1
@@ -115,7 +115,7 @@ def from_match(m: dict, day: str) -> dict[str, Any]:
     """``nesine_global`` maç kaydı (+ ``research`` / ``research["web"]``) -> not. Bilinmeyen alan boş kalır."""
     note = empty_note(day, m.get("code"), m.get("home", ""), m.get("away", ""), m.get("kickoff_iso") or m.get("kickoff"),
                       m.get("league"))
-    res = m.get("research") or {}
+    res = discard_fotmob_research(m).get("research") or {}
     web = res.get("web") or {}
     wteams = web.get("takimlar") or {}
     for side, key in (("home", "ev"), ("away", "dep")):
@@ -137,13 +137,6 @@ def from_match(m: dict, day: str) -> dict[str, Any]:
             if tm_rows:
                 seen_tm = set()
                 t["kesin_eksik"] = [x for x in tm_rows if x.get("oyuncu") and not (x["oyuncu"] in seen_tm or seen_tm.add(x["oyuncu"]))]
-        fm_lu = (res.get("fotmob") or {}).get(f"{side}_lineup") or {}
-        if not (t.get("muhtemel_11") or {}).get("durum") and isinstance(fm_lu, dict) and fm_lu.get("starters"):
-            t["muhtemel_11"] = {
-                "durum": "aciklandi" if confirmed_starting_xis(res.get("fotmob")) else "tahmini",
-                "kaynak": "FotMob",
-                "oyuncular": list(fm_lu["starters"])[:11],
-            }
         if rt.get("rest_days") is not None:
             t["rotasyon"]["dinlenme_gun"] = rt["rest_days"]
         mot = (res.get("motivation") or {}).get(side)
@@ -212,6 +205,8 @@ def validate(note: dict[str, Any]) -> list[str]:
             errs.append(f"bacak_kararlari[{i}]: {d.get('karar')} için gerekçe zorunlu")
         if any(k in d for k in ("p", "olasilik", "p_yeni", "oran")):
             errs.append(f"bacak_kararlari[{i}]: not olasılık/oran taşıyamaz")
+    if note_has_fotmob_source(note):
+        errs.append("FotMob kaynaklı yeni araştırma girdileri kabul edilmez.")
     for i, s in enumerate(note.get("kaynaklar") or []):
         if not str(s.get("url") or "").startswith(("http://", "https://")):
             errs.append(f"kaynaklar[{i}].url geçersiz")
@@ -261,6 +256,7 @@ def is_researched(note: dict[str, Any] | None) -> bool:
     """
     if not note:
         return False
+    note = without_fotmob_note(note)
     if any(d.get("karar") in DECISIONS for d in (note.get("bacak_kararlari") or [])):
         return True
     writers = {str(x).strip() for x in (note.get("dolduran") or []) if str(x).strip()}
@@ -452,6 +448,7 @@ def leg_verdict(note: dict[str, Any] | None, leg_name: str) -> dict[str, Any]:
     ``karar_yok`` (davranış değişmez). Bu fonksiyon olasılığa/orana dokunmaz."""
     if not is_researched(note):
         return {"durum": "not_yok", "gerekce": None}
+    note = without_fotmob_note(note)
     name = normalize_selection(leg_name)
     hits = [d for d in note.get("bacak_kararlari") or []
             if d.get("karar") in DECISIONS and normalize_selection(d.get("secim")) in (name, ALL_LEGS)]
@@ -474,7 +471,7 @@ def refresh(auto: dict[str, Any], existing: dict[str, Any] | None) -> dict[str, 
     """Yeni otomatik toplama ``auto``; daha önce dolu (AI'nin yazdığı) alanlar ``existing``'den korunur, boşlar yenilenir."""
     if not existing:
         return auto
-    keep = _prune(existing)
+    keep = _prune(without_fotmob_note(existing))
     keep.pop("bos_alanlar", None)
     out = _merge(auto, keep)
     out["olusturma"] = existing.get("olusturma") or auto["olusturma"]
@@ -484,7 +481,7 @@ def refresh(auto: dict[str, Any], existing: dict[str, Any] | None) -> dict[str, 
 
 def has_full_research(m: dict, note: dict[str, Any] | None = None) -> bool:
     """ESPN, Transfermarkt, kullanıcı dosyası veya yapay zekânın internetten doldurduğu araştırma notu varsa True."""
-    r = m.get("research") or {}
+    r = discard_fotmob_research(m).get("research") or {}
     teams = r.get("teams") or {}
     tm = r.get("tm_absences") or {}
     if (teams.get("home") and teams.get("away")) or (tm.get("home") and tm.get("away")) or r.get("user_absences") or r.get("ai_note_researched"):
@@ -499,6 +496,7 @@ def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
     """
     if note is None or not matches_fixture(note, m) or not is_researched(note):
         return False
+    note = without_fotmob_note(note)
     res = m.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
     res["ai_note_researched"] = True
     ai_abs: dict[str, dict[str, Any]] = {}

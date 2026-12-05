@@ -137,7 +137,7 @@ def _read_results(graded, frozen, sample):
         if (not earliest <= observed <= dt.datetime.now(dt.timezone.utc) or _stamp(row["kickoff_iso"]) != kickoff
                 or not result_matches_fixture(fixture, row, require_evidence=True)):
             raise ValueError("result chronology or fixture mismatch")
-        if row.get("source") not in {"nesine", "espn", "fotmob", "official_league"}:
+        if row.get("source") not in {"nesine", "espn", "official_league"}:
             raise ValueError("result source missing or unrecognized")
         found[code] = row
     return found

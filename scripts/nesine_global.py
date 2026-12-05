@@ -41,7 +41,7 @@ from quantfoot.paths import LazyAiArea, LazyAiName
 from quantfoot.settings import MAX_PLAUSIBLE_EV as SETTINGS_MAX_PLAUSIBLE_EV
 from quantfoot.settings import MAX_PRICE_AGE_H, REFERENCE_LOAD_AGE_H
 from quantfoot.settings import MARGIN_TILT, SHARP_SOURCE_PREFIXES
-from quantfoot.data import fotmob
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.data.fixture_time import (EASTERN, ISTANBUL, UTC, fixture_teams, fixture_time,
                                          provider_dates, recorded_kickoff)
 from quantfoot.data.absences import fetch_matchday_absences, format_tm_absence_brief
@@ -567,11 +567,6 @@ def global_references(max_age_hours: float = REFERENCE_LOAD_AGE_H) -> tuple[list
 def _espn_date_keys(events: list) -> list[str]:
     # Date buckets can be US Eastern rather than UTC. Prices still match on absolute kickoff.
     return [day.isoformat() for day in provider_dates((e.kickoff for e in events), (UTC, EASTERN))]
-
-
-def _fotmob_research_pool(fm, events: list) -> list[dict]:
-    dates = provider_dates((e.kickoff for e in events), (ISTANBUL, UTC))
-    return [match for day in dates for match in fotmob.parse_matches(fm.matches_on(day, ttl_s=1800))]
 
 
 def espn_references(dates: list[str]) -> list[dict]:
@@ -1120,7 +1115,7 @@ def nesine_fallback_reference(event) -> dict | None:
 
 def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated: str | None,
                     *, all_upcoming: bool = False, status_out: dict[str, str] | None = None,
-                    use_fotmob: bool = True) -> None:
+                    use_fotmob: bool = False) -> None:
     """Add ESPN research (form, table, rest, line-ups, absences) to priced matches; flag stale prices."""
     pool = []
     seen = set()
@@ -1191,63 +1186,9 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
         if absences:
             rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})["absences"] = absences
 
-    # FotMob (HTTP 401 nedeniyle canlı CLI'da --fotmob verilmedikçe kapalı; yerine AI web araştırması devrede).
-    if use_fotmob and fotmob.enabled():
-        try:
-            fm_http = CachedHttp(ROOT / "data" / "cache" / "fotmob")
-            fm = fotmob.FotMob(fm_http, delay_s=0.45)
-            fm_list = _fotmob_research_pool(fm, events)
-            fetched_fm = 0
-            if fm_list:
-                for rec in out:
-                    if fetched_fm >= 45 or rec.get("price_tier") == "ozel_bahis":
-                        continue
-                    event = by_code.get(rec["code"])
-                    if not event:
-                        continue
-                    has_espn = bool((rec.get("research") or {}).get("teams"))
-                    mins_to_ko = (event.kickoff - now).total_seconds() / 60.0
-                    near_kickoff = -10.0 <= mins_to_ko <= 120.0
-                    if has_espn and not near_kickoff:
-                        continue
-                    hit = fotmob.find_match(fm_list, rec["home"], rec["away"], min_score=0.72, kickoff=rec.get("kickoff_iso"))
-                    if not hit or not hit.get("id"):
-                        continue
-                    raw_det = fm.details(hit["id"], ttl_s=900 if near_kickoff else 3600)
-                    if not fotmob.details_match_fixture(raw_det, hit):
-                        continue
-                    fetched_fm += 1
-                    parsed = fotmob.parse_details(raw_det)
-                    res = rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
-                    res["fotmob"] = parsed
-                    if (fotmob.confirmed_starting_xis(parsed)
-                            and fixture_time(hit.get("utc") or hit.get("kickoff")) == recorded_kickoff(rec)):
-                        for side in ("home", "away"):
-                            lu_side = parsed.get(f"{side}_lineup") or {}
-                            if lu_side.get("starters"):
-                                t_side = res["teams"].setdefault(side, {"name": rec[side]})
-                                t_side["lineup_announced"] = True
-                                if lu_side.get("unavailable"):
-                                    t_side.setdefault("fotmob_unavailable", lu_side["unavailable"])
-                        tag = "FotMob: resmi ilk 11 açıklandı"
-                        if tag not in res["flags"]:
-                            res["flags"].append(tag)
-            if status_out is not None:
-                if fm_http.errors:
-                    err = fm_http.errors[0]
-                    if "401" in err or "403" in err:
-                        status_out["fotmob"] = f"devre dışı (HTTP 401/403 — yetkisiz: {err})"
-                    else:
-                        status_out["fotmob"] = f"hatalı ({err})"
-                elif not fm_list:
-                    status_out["fotmob"] = "veri yok (0 maç)"
-                else:
-                    status_out["fotmob"] = f"ok ({fetched_fm} maç)"
-        except Exception as exc:  # noqa: BLE001
-            if status_out is not None:
-                status_out["fotmob"] = f"hatalı ({type(exc).__name__}: {exc})"
-    elif status_out is not None:
-        status_out["fotmob"] = "devre dışı"
+
+    if status_out is not None:
+        status_out["fotmob"] = "kapalı (proje kuralı)"
 
 
 def _steam_flag(steam_1x2: list[float] | None, threshold: float = 0.05) -> str | None:
@@ -1397,8 +1338,6 @@ def analyze_day(
             attach_research(out, target_events, day, generated, all_upcoming=True, status_out=source_health, use_fotmob=use_fotmob)
         else:
             attach_research(out, target_events, day, generated, status_out=source_health, use_fotmob=use_fotmob)
-        if verbose and source_health.get("fotmob", "").startswith(("hatalı", "veri yok", "devre dışı (HTTP")):
-            print(f"⚠ FotMob durumu: {source_health['fotmob']}")
         if verbose and source_health.get("api_football", "").startswith("kota doldu"):
             print(f"⚠ API-Football durumu: {source_health['api_football']}")
     if use_tm:
@@ -1466,7 +1405,6 @@ def main() -> None:
     ap.add_argument("--no-tm", action="store_true", help="Transfermarkt çekimini kapat (varsayılan davranış; açıkça geçmek için yeterlidir)")
     ap.add_argument("--tum-istatistikler", action="store_true", help="Fiyatlanmamış başlamamış maçlarda da takım verisi ara")
     ap.add_argument("--t60", action="store_true", help="Yalnız önümüzdeki 2 saatte başlayacak maçları hızla tazele")
-    ap.add_argument("--fotmob", action="store_true", help="FotMob canlı çağrısını aç (varsayılan kapalı; yerine AI web araştırması kullanılır)")
     ap.add_argument("--no-weather", action="store_true", help="Open-Meteo maç saati şiddetli hava kontrolünü kapat")
     args = ap.parse_args()
     start = dt.date.fromisoformat(args.date)
@@ -1485,11 +1423,10 @@ def main() -> None:
             use_weather=run_wx,
             **({"all_upcoming_research": True} if args.tum_istatistikler else {}),
             **({"t60_horizon_min": 120} if args.t60 else {}),
-            use_fotmob=bool(args.fotmob),
         )
         if args.t60 and (DAILY / day / "nesine_global.json").is_file() and out:
             try:
-                prev = json.loads((DAILY / day / "nesine_global.json").read_text(encoding="utf-8")).get("matches") or []
+                prev = discard_fotmob_snapshot(json.loads((DAILY / day / "nesine_global.json").read_text(encoding="utf-8"))).get("matches") or []
                 by_c = {m.get("code"): m for m in out}
                 merged = [by_c.get(m.get("code"), m) for m in prev]
                 seen_c = {m.get("code") for m in merged}

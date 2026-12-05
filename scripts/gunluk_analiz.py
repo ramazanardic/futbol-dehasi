@@ -26,6 +26,7 @@ from nesine_global import (  # noqa: E402
     classify_price_tier,
     is_sharp_source,
 )
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.coupons.coupon_rules import calibrate_p as calibrate_coupon_p  # noqa: E402
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration  # noqa: E402
@@ -255,7 +256,7 @@ def main() -> None:
     ap.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
     args = ap.parse_args()
     d = DAILY / args.tarih
-    data = json.loads((d / "nesine_global.json").read_text(encoding="utf-8"))
+    data = discard_fotmob_snapshot(json.loads((d / "nesine_global.json").read_text(encoding="utf-8")))
     now = dt.datetime.now(TSI)
     ms = sorted(data["matches"], key=lambda m: m["kickoff"])
     notes = AN.load_day(args.tarih, root=DAILY.parent / "arastirma", matches=ms)

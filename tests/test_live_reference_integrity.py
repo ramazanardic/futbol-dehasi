@@ -70,7 +70,6 @@ def test_lineup_staleness_veto_survives_other_flags(monkeypatch):
     monkeypatch.setattr(ng,"motivation",lambda *_: "test")
     monkeypatch.setattr(ng,"staleness_flags",lambda *_: ["global fiyat eski"])
     monkeypatch.setattr(ng,"load_user_absences",lambda: ({},None))
-    monkeypatch.setattr(ng.fotmob,"enabled",lambda: False)
     from quantfoot.markets import lineup_xg
     monkeypatch.setattr(lineup_xg,"assess_motivation_risk",lambda *_:SimpleNamespace(
         regime="test",dead_rubber=False,one_sided=False,high_stakes_tight=False,flags=["motivasyon: test"]))

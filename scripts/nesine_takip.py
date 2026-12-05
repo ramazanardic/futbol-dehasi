@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from nesine_global import DAILY, LEGACY_DAILY, PREDICTIONS_FILE, TSI  # noqa: E402
 
+from quantfoot.data.disabled_sources import is_fotmob
 from quantfoot.data.fixture_time import EASTERN, ISTANBUL, UTC, fixture_time, provider_dates, recorded_kickoff, result_matches_fixture  # noqa: E402
 from quantfoot.data.match_research import espn_events  # noqa: E402
 from quantfoot.data.nesine import FINISHED, betting_day, fetch_results as fetch_nesine_results  # noqa: E402
@@ -89,7 +90,8 @@ def settle_day(day: str, *, now: dt.datetime | None = None) -> dict:
             item["espn_id"] = ids[code]
         index.append(item)
         old = results.get(code) or {}
-        trusted_old = old.get("fixture_verified") is True and result_matches_fixture(forecast, old, require_evidence=True)
+        trusted_old = (old.get("fixture_verified") is True and old.get("result_source") in {"Nesine", "ESPN"}
+                       and not is_fotmob(old.get("source")) and result_matches_fixture(forecast, old, require_evidence=True))
         official = nesine.get(int(code)) if str(code).isdigit() else None
         if official and official.get("result_conflict"):
             results[code] = {"completed": False, "result_conflict": True, "status": official.get("status")}

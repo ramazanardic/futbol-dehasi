@@ -33,6 +33,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.data.fixture_time import EASTERN, UTC, fixture_time, provider_dates, recorded_kickoff  # noqa: E402
 from quantfoot.data.match_dossier import select_named_fixture  # noqa: E402
 from quantfoot.evaluation.settlement import parse_espn_score_evidence, settle_selection  # noqa: E402
@@ -500,7 +501,7 @@ def main() -> None:
     ap.add_argument("--kod", nargs="*", default=[], help="Nesine maç kodları")
     ap.add_argument("--sec", nargs="*", default=[], help="--kod maçları için test edilecek bahisler (sistem adıyla, ör. '2.5 Üst')")
     args = ap.parse_args()
-    analysis = json.loads((AREA / args.tarih / "nesine_global.json").read_text(encoding="utf-8"))
+    analysis = discard_fotmob_snapshot(json.loads((AREA / args.tarih / "nesine_global.json").read_text(encoding="utf-8")))
     by_code = {str(m["code"]): m for m in analysis["matches"]}
     targets = coupon_legs(args.tarih) if args.kuponlar else {}
     for code in args.kod:
