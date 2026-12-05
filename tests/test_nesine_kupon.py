@@ -204,12 +204,12 @@ def test_lagging_nesine_price_is_detected():
     recent = (now - dt.timedelta(minutes=5)).isoformat(timespec="seconds")
     kickoff = (now + dt.timedelta(hours=2)).isoformat(timespec="seconds")
     source = "Smarkets (borsa)"
-    history = [{"ts": earlier, "m": {"7": {"kickoff_iso": kickoff, "s": {
+    history = [{"ts": earlier, "nesine_clock": "bulletin_receipt", "m": {"7": {"kickoff_iso": kickoff, "s": {
         "btts": [1.80, 0.50, source, earlier],
         "win": [2.10, 0.45, source, earlier],
         "total": [1.90, 0.50, source, earlier],
     }}}}]
-    match = {"status": "fiyatlandı", "code": 7, "kickoff_iso": kickoff,
+    match = {"status": "fiyatlandı", "code": 7, "kickoff_iso": kickoff, "nesine_captured_utc": recent,
              "reference_members": [{"source": source, "at": recent}], "selections": [
         {"key": "btts", "name": "KG Var", "odds": 1.80, "fair_prob": 0.56, "direct": True},
         {"key": "win", "name": "MS 1", "odds": 1.95, "fair_prob": 0.52, "direct": True},

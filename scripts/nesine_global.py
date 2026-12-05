@@ -1654,12 +1654,15 @@ def lagging_selections(history: list[dict], out: list[dict], hours: float = 8.0)
         if m.get("status") != "fiyatlandı":
             continue
         for s in m["selections"]:
-            current = _line_observation(m, s, now)
-            if not current:
+            capture = quote_time(m.get("nesine_captured_utc"))
+            if capture is None or not dt.timedelta(0) <= now - capture <= dt.timedelta(minutes=15):
+                continue
+            current = _line_observation(m, s, capture)
+            if not current or capture - quote_time(current[3]) > dt.timedelta(minutes=15):
                 continue
             best = None
             for snap in history:
-                if not isinstance(snap, dict):
+                if not isinstance(snap, dict) or snap.get("nesine_clock") != "bulletin_receipt":
                     continue
                 ts = quote_time(snap.get("ts"))
                 if not ts or not dt.timedelta(0) <= now - ts <= dt.timedelta(hours=hours):
@@ -1671,7 +1674,8 @@ def lagging_selections(history: list[dict], out: list[dict], hours: float = 8.0)
                 if not isinstance(then, list) or len(then) != 4 or then[2] != current[2]:
                     continue
                 then_at = quote_time(then[3])
-                if not then_at or then_at > ts or then_at >= quote_time(current[3]) or abs(then[0] - current[0]) > 1e-9:
+                if (not then_at or ts >= capture or not dt.timedelta(0) <= ts - then_at <= dt.timedelta(minutes=15)
+                        or then_at >= quote_time(current[3]) or abs(then[0] - current[0]) > 1e-9):
                     continue
                 move = current[1] - then[1]
                 if move >= MIN_MOVE and (best is None or move > best[0]):
