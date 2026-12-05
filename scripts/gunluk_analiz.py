@@ -27,6 +27,7 @@ from nesine_global import (  # noqa: E402
     is_sharp_source,
 )
 from quantfoot.coupons.coupon_rules import calibrate_p as calibrate_coupon_p  # noqa: E402
+from quantfoot.data import arastirma_notu as AN  # noqa: E402
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration  # noqa: E402
 from quantfoot.markets.market_diagnosis import (  # noqa: E402
     diagnose_selection,
@@ -42,11 +43,8 @@ from quantfoot.strategy.coupon_builder import is_uncalibrated_competition  # noq
 MID_GLOBAL_MIN_PROB = 0.62
 
 
-def _has_full_research(m: dict) -> bool:
-    r = m.get("research") or {}
-    teams = r.get("teams") or {}
-    tm = r.get("tm_absences") or {}
-    return bool((teams.get("home") and teams.get("away")) or (tm.get("home") and tm.get("away")) or r.get("user_absences"))
+def _has_full_research(m: dict, note: dict | None = None) -> bool:
+    return AN.has_full_research(m, note)
 
 
 def _form(r: dict, side: str) -> str:
@@ -75,7 +73,7 @@ def _form(r: dict, side: str) -> str:
     return " · ".join(bits) or "-"
 
 
-def main_pick_floor(m: dict) -> tuple[float | None, str]:
+def main_pick_floor(m: dict, note: dict | None = None) -> tuple[float | None, str]:
     """Minimum probability for this source, or the reason the match is ineligible."""
     tier = m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))
     if tier == "ozel_bahis":
@@ -90,7 +88,7 @@ def main_pick_floor(m: dict) -> tuple[float | None, str]:
         if not (m.get("reference") or "").startswith(("OddsMath (", "OddsPapi (", "API-Football (")):
             return None, "yalnız ESPN fiyatı (keskin değil)"
         r = m.get("research") or {}
-        if not _has_full_research(m):
+        if not _has_full_research(m, note):
             return None, "orta güven — araştırma eksik, kupona alınmaz"
         if r.get("flags"):
             return None, "orta güven — risk/steam uyarısı var, kupona alınmaz"
@@ -139,9 +137,11 @@ def fresh_price_export(match: dict, now: dt.datetime, selection: dict | None = N
     return age_h is not None and 0 <= age_h <= MAX_PRICE_AGE_H
 
 
-def best_pick(m: dict) -> tuple[dict | None, str]:
+def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
     """Rank eligible selections using the same validated market curves and root-cause diagnostics as the coupon engine."""
-    min_p, reason = main_pick_floor(m)
+    if note is not None:
+        AN.apply_note_to_match(m, note)
+    min_p, reason = main_pick_floor(m, note=note)
     if min_p is None:
         return None, reason
     calibration = load_market_calibration()
@@ -149,12 +149,14 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
     teams = res.get("teams") or {}
     tm = res.get("tm_absences") or {}
     ua = res.get("user_absences") or {}
+    aa = res.get("ai_absences") or {}
     has_diag_ctx = (
         m.get("mu_home") is not None
         or m.get("mu_away") is not None
         or bool(teams)
         or bool(tm)
         or bool(ua)
+        or bool(aa)
     )
     p_over25 = valid_prices(m).get("2.5 Üst")
     mot_reg = res.get("motivation_regime") or {}
@@ -177,6 +179,9 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
                 or not finite_number(selection.get("ev"))):
             continue
         name = selection["name"]
+        if note is not None and AN.matches_fixture(note, m) and AN.leg_verdict(note, name)["durum"] == "veto":
+            rejected_by_diagnosis = True
+            continue
         direct = bool(selection.get("direct"))
         raw_min_p = RAW_MAIN_PICK_MIN_P if direct else DERIVED_MAIN_PICK_MIN_P
         if selection["odds"] < 1.20 or selection["ev"] > 0.25 or selection["fair_prob"] < raw_min_p:
@@ -202,10 +207,10 @@ def best_pick(m: dict) -> tuple[dict | None, str]:
                 "consensus_kl": consensus_kl,
                 "dead_rubber": dead_rubber,
                 "referee_card_zscore": ref_card_z,
-                "home_gk1_out": bool((tm.get("home") or {}).get("gk1_out") or (ua.get("home") or {}).get("gk_out") or (teams.get("home") or {}).get("gk1_out")),
-                "away_gk1_out": bool((tm.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out") or (teams.get("away") or {}).get("gk1_out")),
-                "home_top_scorer_out": bool((tm.get("home") or {}).get("top_scorer_out") or (teams.get("home") or {}).get("top_scorer_out")),
-                "away_top_scorer_out": bool((tm.get("away") or {}).get("top_scorer_out") or (teams.get("away") or {}).get("top_scorer_out")),
+                "home_gk1_out": bool((tm.get("home") or {}).get("gk1_out") or (ua.get("home") or {}).get("gk_out") or (aa.get("home") or {}).get("gk1_out") or (teams.get("home") or {}).get("gk1_out")),
+                "away_gk1_out": bool((tm.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out") or (aa.get("away") or {}).get("gk1_out") or (teams.get("away") or {}).get("gk1_out")),
+                "home_top_scorer_out": bool((tm.get("home") or {}).get("top_scorer_out") or (aa.get("home") or {}).get("top_scorer_out") or (teams.get("home") or {}).get("top_scorer_out")),
+                "away_top_scorer_out": bool((tm.get("away") or {}).get("top_scorer_out") or (aa.get("away") or {}).get("top_scorer_out") or (teams.get("away") or {}).get("top_scorer_out")),
             }
             diag = diagnose_selection(name, p, diag_ctx, for_coupon=True)
             if not diag.ok:
@@ -248,6 +253,7 @@ def main() -> None:
     data = json.loads((d / "nesine_global.json").read_text(encoding="utf-8"))
     now = dt.datetime.now(TSI)
     ms = sorted(data["matches"], key=lambda m: m["kickoff"])
+    notes = AN.load_day(args.tarih, root=DAILY.parent / "arastirma", matches=ms)
     for i, m in enumerate(ms):
         if m["status"] not in ("fiyatlandı", NESINE_ONLY_STATUS):
             continue
@@ -264,7 +270,7 @@ def main() -> None:
     book_ms = [m for m in real_ms if (m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))) == "global_buro"]
     low = [m for m in real_ms if (m.get("price_tier") or classify_price_tier(m["status"], m.get("reference"))) == "dusuk_guven"]
     no_price = len(real_ms) - len(sharp_ms) - len(book_ms) - len(low)
-    n_res = sum(1 for m in real_ms if (m.get("research") or {}).get("teams") or (m.get("research") or {}).get("tm_absences"))
+    n_res = sum(1 for m in real_ms if AN.has_full_research(m, notes.get(str(m.get("code")))))
     n_spec = len(ms) - len(real_ms)
     spec_txt = f" (+{n_spec} haftalık özel bahis)" if n_spec else ""
     lines = [f"# {args.tarih} — günün bütün maçları ({len(real_ms)} maç{spec_txt}, analiz {data['generated_at'][11:16]} TSİ)", "",
@@ -310,7 +316,8 @@ def main() -> None:
         htft = next(iter((dist.get("htft") or {}).items()), None)
         ht_scores = ", ".join(f"{k} %{v * 100:.0f}" for k, v in list((dist.get("ht") or {}).items())[:3]) or "-"
         special = [f"%{sel[n] * 100:.1f}" if n in sel else "-" for n in ("İki Yarıda KG Var", "6+ Gol")]
-        pick, why = best_pick(m)
+        note = notes.get(str(m.get("code")))
+        pick, why = best_pick(m, note=note)
         tag = f", {why}" if pick and why else ""
         pick_s = (f"{pick['market']}: {pick['selection']} — %{pick['fair_prob'] * 100:.0f}, {pick['odds']:.2f} "
                   f"({'doğrudan' if pick.get('direct') else 'model'}{tag})") if pick else f"_{why}_"

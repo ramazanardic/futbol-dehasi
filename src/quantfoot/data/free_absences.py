@@ -330,7 +330,14 @@ def fetch_candidate_lineups(candidates: list[dict], af: dict | None = None, *, b
         # Injury fixture IDs and uncoupled caller IDs cannot establish fixture identity.
         if len(hits) == 1:
             pending.append((hours, m, next(iter(hits))))
-    pending.sort(key=lambda x: x[0])
+    def _priority(item: tuple[float, dict, int]) -> tuple[int, float, float]:
+        hours, m, _fid = item
+        tier = m.get("price_tier") or ""
+        tier_rank = 0 if tier == "keskin" else (1 if (tier == "global_buro" or m.get("status") == "fiyatlandı") else 2)
+        best_p = max((float(s.get("fair_prob") or 0.0) for s in (m.get("selections") or []) if isinstance(s, dict)), default=0.0)
+        return (tier_rank, -best_p, hours)
+
+    pending.sort(key=_priority)
     fetched = 0
     for _hours, m, fid in pending:
         if fetched >= max_fetch:

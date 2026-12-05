@@ -84,17 +84,46 @@ def _collect_web(ms: list[dict], day: str, verbose: bool = True) -> dict:
     return {"islenen": len(todo), "kaynak_ozeti": W.summarize_log(http.log)}
 
 
+def _match_priority(m: dict) -> tuple[int, str]:
+    tier = m.get("price_tier") or ""
+    if tier == "keskin":
+        rank = 0
+    elif tier == "global_buro" or m.get("status") == "fiyatlandı":
+        rank = 1
+    elif tier == "dusuk_guven" or m.get("status") == "düşük güven (yalnız Nesine)":
+        rank = 2
+    else:
+        rank = 3
+    return rank, str(m.get("kickoff_iso") or m.get("kickoff") or "")
+
+
 def cmd_not_uret(a) -> None:
     f = Path(a.girdi) if a.girdi else _find(a.tarih)
     codes = {str(c) for c in a.mac or []}
+    limit = None if (a.en_fazla is None or a.en_fazla <= 0) else a.en_fazla
+    tum_maclar = bool(getattr(a, "tum_maclar", False))
     if f and f.exists() and not a.bulten:
         ms = json.loads(f.read_text(encoding="utf-8"))["matches"]
-        pool = [m for m in ms if str(m["code"]) in codes] if codes else [m for m in ms if W.is_candidate(m)][: a.en_fazla]
+        if codes:
+            pool = [m for m in ms if str(m["code"]) in codes]
+        elif tum_maclar:
+            pool = sorted(
+                [m for m in ms if m.get("price_tier") != "ozel_bahis" and not str(m.get("status") or "").startswith("özel bahis")],
+                key=_match_priority,
+            )
+            if limit is not None:
+                pool = pool[:limit]
+        else:
+            pool = sorted([m for m in ms if W.is_candidate(m)], key=_match_priority)
+            if limit is not None:
+                pool = pool[:limit]
         kaynak = str(f)
     else:
-        if not (codes or a.lig):
-            sys.exit("bülten kipinde --mac KOD ... ya da --lig gerekli (nesine_global.json bulunamadı)")
-        pool = _bulletin_matches(a.tarih, codes, a.lig)[: a.en_fazla]
+        if not (codes or a.lig or tum_maclar):
+            sys.exit("bülten kipinde --mac KOD ..., --lig veya --tum-maclar gerekli (nesine_global.json bulunamadı)")
+        pool = _bulletin_matches(a.tarih, codes, a.lig)
+        if limit is not None:
+            pool = pool[:limit]
         kaynak = "canlı Nesine bülteni"
     if not pool:
         print(json.dumps({"kaynak": kaynak, "ozet": {"islenen": 0}, "notlar": [],
@@ -195,7 +224,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tarih", required=True)
     ap.add_argument("--girdi")
-    ap.add_argument("--en-fazla", type=int, default=20)
+    ap.add_argument("--en-fazla", type=int, default=20, help="en fazla N maç (0 = sınırsız)")
+    ap.add_argument("--tum-maclar", action="store_true", help="--not-uret: özel bahis hariç günün bütün maçlarını kapsa")
     ap.add_argument("--cikti")
     ap.add_argument("--not-uret", action="store_true", help="aday maçlar için araştırma notu üret/yenile")
     ap.add_argument("--not-oku", action="store_true", help="notları listele / --mac ile tek notu yazdır")

@@ -1,0 +1,172 @@
+"""AI web-research integration, unlimited note generation, and API-Football prioritization tests."""
+
+from __future__ import annotations
+
+import datetime as dt
+import importlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from quantfoot.data import arastirma_notu as AN  # noqa: E402
+from quantfoot.data import free_absences as FA  # noqa: E402
+
+
+def _mid_global_match(code: int = 99001, day: str = "2026-12-05") -> dict:
+    ko = (dt.datetime.now(dt.timezone(dt.timedelta(hours=3))) + dt.timedelta(hours=4)).isoformat(timespec="seconds")
+    now_utc = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    return {
+        "code": code,
+        "home": "Alpha FC",
+        "away": "Beta United",
+        "league": "İngiltere Championship",
+        "kickoff": ko[:16].replace("T", " "),
+        "kickoff_iso": ko,
+        "status": "fiyatlandı",
+        "price_tier": "global_buro",
+        "reference": "OddsMath (Marathonbet)",
+        "ref_fetched_utc": now_utc,
+        "mu_home": 2.1,
+        "mu_away": 1.6,
+        "fair_1x2": [0.50, 0.27, 0.23],
+        "research": {"teams": {}, "flags": [], "motivation": {}},
+        "selections": [
+            {
+                "key": "2.5 Üst",
+                "name": "2.5 Üst",
+                "market": "2,5 Gol Alt/Üst",
+                "selection": "2,5 Üst",
+                "fair_prob": 0.74,
+                "fair_odds": 1 / 0.74,
+                "odds": 1.50,
+                "ev": 0.74 * 1.50 - 1,
+                "direct": True,
+                "mbs": 1,
+                "ref_fetched_utc": now_utc,
+            }
+        ],
+    }
+
+
+def test_ai_researched_note_enables_mid_global_in_gunluk_analiz_and_respects_veto():
+    ga = importlib.import_module("gunluk_analiz")
+    m = _mid_global_match()
+    empty_shell = AN.empty_note("2026-12-05", 99001, "Alpha FC", "Beta United", m["kickoff_iso"], m["league"])
+
+    pick_no_note, why_no_note = ga.best_pick(m, note=empty_shell)
+    assert pick_no_note is None
+    assert "araştırma eksik" in why_no_note
+
+    researched = AN.merge_patch(
+        empty_shell,
+        {
+            "takimlar": {
+                "ev": {"kesin_eksik": [{"oyuncu": "John Doe", "rol": "GK", "onem": 3, "neden": "sakat"}]},
+            },
+            "hakem": {"ad": "Ref Name", "kaynak": "web"},
+            "kaynaklar": [{"url": "https://example.com/preview", "baslik": "Preview"}],
+            "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "hücumlar tam"}],
+        },
+        who="antigravity",
+    )
+    m2 = _mid_global_match()
+    pick_ok, why_ok = ga.best_pick(m2, note=researched)
+    assert pick_ok is not None and pick_ok["name"] == "2.5 Üst"
+    assert "araştırmalı" in why_ok
+    assert m2["research"]["ai_absences"]["home"]["gk1_out"] is True
+    assert m2["research"]["referee"] == "Ref Name"
+
+    vetoed = AN.merge_patch(
+        researched,
+        {"bacak_kararlari": [{"secim": "2.5 Üst", "karar": "veto", "gerekce": "kilit forvet sakat"}]},
+        who="antigravity",
+    )
+    m3 = _mid_global_match()
+    pick_vetoed, _ = ga.best_pick(m3, note=vetoed)
+    assert pick_vetoed is None
+
+
+def test_ai_researched_note_enables_mid_global_in_nesine_kupon():
+    nk = importlib.import_module("nesine_kupon")
+    m = _mid_global_match()
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
+    empty_shell = AN.empty_note("2026-12-05", 99001, "Alpha FC", "Beta United", m["kickoff_iso"], m["league"])
+
+    pools_empty = nk.candidates(
+        [m], now, 1.20, 0.62, False, allow_mid_researched=True,
+        notes={"99001": empty_shell}, calibration={}, market_calibration={}, keep_all=True,
+    )
+    assert pools_empty == []
+
+    researched = AN.merge_patch(
+        empty_shell,
+        {
+            "kaynaklar": [{"url": "https://example.com/preview", "baslik": "Preview"}],
+            "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "internet araştırması temiz"}],
+        },
+        who="antigravity",
+    )
+    m2 = _mid_global_match()
+    pools_ok = nk.candidates(
+        [m2], now, 1.20, 0.62, False, allow_mid_researched=True,
+        notes={"99001": researched}, calibration={}, market_calibration={}, keep_all=True,
+    )
+    assert len(pools_ok) == 1
+    assert pools_ok[0][0]["name"] == "2.5 Üst"
+
+
+def test_mac_web_arastirma_tum_maclar_unlimited_and_priority_ordered(tmp_path, monkeypatch, capsys):
+    mwa = importlib.import_module("mac_web_arastirma")
+    matches = [
+        {"code": 1, "home": "H1", "away": "A1", "league": "L1", "kickoff": "2026-12-05 18:00",
+         "kickoff_iso": "2026-12-05T18:00:00+03:00", "status": "fiyatlandı", "price_tier": "dusuk_guven",
+         "research": {"web": {"tarih": "2026-12-05", "takimlar": {}, "haber": [], "bilinmiyor": []}}},
+        {"code": 2, "home": "H2", "away": "A2", "league": "L2", "kickoff": "2026-12-05 20:00",
+         "kickoff_iso": "2026-12-05T20:00:00+03:00", "status": "fiyatlandı", "price_tier": "keskin",
+         "research": {"web": {"tarih": "2026-12-05", "takimlar": {}, "haber": [], "bilinmiyor": []}}},
+        {"code": 3, "home": "H3", "away": "A3", "league": "L3", "kickoff": "2026-12-05 19:00",
+         "kickoff_iso": "2026-12-05T19:00:00+03:00", "status": "özel bahis (maç değil) — fiyatlanmadı",
+         "price_tier": "ozel_bahis"},
+    ]
+    girdi = tmp_path / "nesine_global.json"
+    girdi.write_text(json.dumps({"matches": matches}), encoding="utf-8")
+    not_dir = tmp_path / "arastirma"
+    monkeypatch.setattr(
+        sys, "argv",
+        ["mac_web_arastirma.py", "--tarih", "2026-12-05", "--not-uret", "--tum-maclar", "--en-fazla", "0",
+         "--girdi", str(girdi), "--not-klasoru", str(not_dir)],
+    )
+    mwa.main()
+    out = json.loads(capsys.readouterr().out)
+    assert [r["kod"] for r in out["notlar"]] == [2, 1]
+
+
+def test_fetch_candidate_lineups_prioritizes_sharp_before_unpriced(tmp_path, monkeypatch):
+    now = dt.datetime.fromisoformat("2026-12-05T15:00:00+03:00")
+    early_unpriced = {
+        "code": 10, "home": "Early FC", "away": "Other FC",
+        "kickoff_iso": "2026-12-05T15:30:00+03:00", "price_tier": "dusuk_guven", "selections": [],
+    }
+    later_sharp = {
+        "code": 20, "home": "Sharp Home", "away": "Sharp Away",
+        "kickoff_iso": "2026-12-05T16:00:00+03:00", "price_tier": "keskin",
+        "selections": [{"fair_prob": 0.72}],
+    }
+    fixtures = [
+        {"id": 100, "kickoff": "2026-12-05T15:30:00+03:00", "home": "Early FC", "away": "Other FC"},
+        {"id": 200, "kickoff": "2026-12-05T16:00:00+03:00", "home": "Sharp Home", "away": "Sharp Away"},
+    ]
+    seen_fids = []
+
+    def fake_fetch(fid, **_kwargs):
+        seen_fids.append(fid)
+        return {"Sharp Home": {"lineup_confirmed": True}, "Sharp Away": {"lineup_confirmed": True}}
+
+    monkeypatch.setattr(FA, "fetch_af_lineups", fake_fetch)
+    got = FA.fetch_candidate_lineups([early_unpriced, later_sharp], now=now, max_fetch=1, fixtures=fixtures, cache_dir=tmp_path)
+    assert seen_fids == [200]
+    assert 20 in got

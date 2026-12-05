@@ -1118,7 +1118,7 @@ def nesine_fallback_reference(event) -> dict | None:
 
 
 def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated: str | None,
-                    *, all_upcoming: bool = False) -> None:
+                    *, all_upcoming: bool = False, status_out: dict[str, str] | None = None) -> None:
     """Add ESPN research (form, table, rest, line-ups, absences) to priced matches; flag stale prices."""
     pool = []
     seen = set()
@@ -1192,10 +1192,11 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
     # FotMob (gerçek xG / şut / hakem / son dakika onaylı ilk 11): ESPN eksik veya maç <= 2 saat ise önbellekli zenginleştir.
     if fotmob.enabled():
         try:
-            fm = fotmob.FotMob(CachedHttp(ROOT / "data" / "cache" / "fotmob"), delay_s=0.45)
+            fm_http = CachedHttp(ROOT / "data" / "cache" / "fotmob")
+            fm = fotmob.FotMob(fm_http, delay_s=0.45)
             fm_list = _fotmob_research_pool(fm, events)
+            fetched_fm = 0
             if fm_list:
-                fetched_fm = 0
                 for rec in out:
                     if fetched_fm >= 45 or rec.get("price_tier") == "ozel_bahis":
                         continue
@@ -1229,8 +1230,18 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                         tag = "FotMob: resmi ilk 11 açıklandı"
                         if tag not in res["flags"]:
                             res["flags"].append(tag)
-        except Exception:
-            pass  # FotMob erişilemez / zaman aşımı olursa ana bülteni bozma
+            if status_out is not None:
+                if fm_http.errors:
+                    status_out["fotmob"] = f"hatalı ({fm_http.errors[0]})"
+                elif not fm_list:
+                    status_out["fotmob"] = "veri yok (0 maç)"
+                else:
+                    status_out["fotmob"] = f"ok ({fetched_fm} maç)"
+        except Exception as exc:  # noqa: BLE001
+            if status_out is not None:
+                status_out["fotmob"] = f"hatalı ({type(exc).__name__}: {exc})"
+    elif status_out is not None:
+        status_out["fotmob"] = "devre dışı"
 
 
 def _steam_flag(steam_1x2: list[float] | None, threshold: float = 0.05) -> str | None:
@@ -1283,8 +1294,14 @@ def analyze_day(
     )
     op_refs = fetch_oddspapi_references([day.isoformat(), nxt.isoformat()])
     toa_refs = fetch_the_odds_api_references(cache_dir=ROOT / "data" / "cache" / "the_odds_api")
-    af_refs = fetch_api_football_references([day.isoformat(), nxt.isoformat()], budget=default_budget(),
+    af_budget = default_budget()
+    af_refs = fetch_api_football_references([day.isoformat(), nxt.isoformat()], budget=af_budget,
                                             cache_dir=API_BUDGET_DIR)  # kota: data/cache/api_football/butce_<gün>.json
+    source_health: dict[str, str] = {}
+    if af_budget.remaining() <= 0:
+        source_health["api_football"] = f"kota doldu ({af_budget.used()}/{af_budget.limit} — ücretsiz web + AI araştırması devrede)"
+    else:
+        source_health["api_football"] = f"aktif ({af_budget.used()}/{af_budget.limit})"
     if verbose:
         n_spec = len(events) - len(real_events)
         spec_s = f" (+{n_spec} özel bahis)" if n_spec else ""
@@ -1361,9 +1378,13 @@ def analyze_day(
         out.append(rec)
     if with_research:
         if all_upcoming_research:
-            attach_research(out, target_events, day, generated, all_upcoming=True)
+            attach_research(out, target_events, day, generated, all_upcoming=True, status_out=source_health)
         else:
-            attach_research(out, target_events, day, generated)
+            attach_research(out, target_events, day, generated, status_out=source_health)
+        if verbose and source_health.get("fotmob", "").startswith(("hatalı", "veri yok")):
+            print(f"⚠ FotMob durumu: {source_health['fotmob']}")
+        if verbose and source_health.get("api_football", "").startswith("kota doldu"):
+            print(f"⚠ API-Football durumu: {source_health['api_football']}")
     if use_tm:
         tm_matches = [m for m in out if m.get("price_tier") != "ozel_bahis"]
         tm_map = fetch_matchday_absences(tm_matches)
@@ -1796,6 +1817,7 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
     (d / "nesine_global.json").write_text(json.dumps({"date": date, "generated_at": dt.datetime.now(TSI).isoformat(timespec="seconds"),
                                                       "ref_age_hours": None if ref_age_h is None else round(ref_age_h, 2),
                                                       "max_price_age_hours": MAX_PRICE_AGE_H,
+                                                      "source_health": source_health,
                                                       "nesine_margins": market_overrounds(payload, {e.code for e in events}),
                                                       "matches": out}, ensure_ascii=False, indent=2, default=str),
                                           encoding="utf-8")
@@ -1813,7 +1835,10 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
         1 for m in out
         if (m.get("research") or {}).get("teams") or (m.get("research") or {}).get("tm_absences")
     )
+    health_notes = [f"{k}: {v}" for k, v in source_health.items() if v.startswith(("hatalı", "veri yok", "kota doldu"))]
+    health_line = f"> ⚠ **Kaynak durumu:** {' · '.join(health_notes)}" if health_notes else ""
     md = [f"# {date} — Nesine bülteni, global referans fiyatına göre", "", age, "",
+          *([health_line, ""] if health_line else []),
           f"Referans önceliği: Smarkets / Matchbook (ikisi varsa ortalaması) → Betfair (football-data BFE*) / OddsMath (BetInAsia-Pinnacle). "
           f"Kod Pinnacle (PSH/PH) görürse onu öne alır; 2026/27 football-data anlığında bu sütunlar yok (PPH = Paddy Power, Pinnacle değil). "
           f"→ Global Büro (OddsMath Marathonbet/1XBET) → ESPN. "

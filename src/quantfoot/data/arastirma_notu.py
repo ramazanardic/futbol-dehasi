@@ -445,3 +445,63 @@ def refresh(auto: dict[str, Any], existing: dict[str, Any] | None) -> dict[str, 
     out["olusturma"] = existing.get("olusturma") or auto["olusturma"]
     out["guncelleme"] = _now()
     return out
+
+
+def has_full_research(m: dict, note: dict[str, Any] | None = None) -> bool:
+    """ESPN, Transfermarkt, kullanıcı dosyası veya yapay zekânın internetten doldurduğu araştırma notu varsa True."""
+    r = m.get("research") or {}
+    teams = r.get("teams") or {}
+    tm = r.get("tm_absences") or {}
+    if (teams.get("home") and teams.get("away")) or (tm.get("home") and tm.get("away")) or r.get("user_absences") or r.get("ai_note_researched"):
+        return True
+    return bool(note is not None and matches_fixture(note, m) and is_researched(note))
+
+
+def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
+    """Doğrulanmış AI araştırma notundaki eksik/hakem/motivasyon bilgisini ``m['research']`` içine işler.
+
+    Olasılık veya oranları asla artırmaz; yalnızca araştırma kapsamasını ve risk/kadro kalkanlarını besler.
+    """
+    if note is None or not matches_fixture(note, m) or not is_researched(note):
+        return False
+    res = m.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
+    res["ai_note_researched"] = True
+    ai_abs: dict[str, dict[str, Any]] = {}
+    takimlar = note.get("takimlar") or {}
+    for ai_side, side in (("ev", "home"), ("dep", "away")):
+        t = takimlar.get(ai_side) or {}
+        gk1_out = False
+        top_scorer_out = False
+        crit: list[dict[str, Any]] = []
+        for p in t.get("kesin_eksik") or []:
+            if not isinstance(p, dict) or not p.get("oyuncu"):
+                continue
+            rol = str(p.get("rol") or "").upper()
+            neden = str(p.get("neden") or "").lower()
+            onem = p.get("onem")
+            is_gk = rol in ("GK", "GK1", "KALECI") or "gk1" in rol.lower() or (onem == 3 and "kaleci" in neden)
+            if is_gk:
+                gk1_out = True
+            elif onem == 3 or "golcü" in neden or "top scorer" in neden:
+                top_scorer_out = True
+            if onem in (2, 3) or is_gk:
+                crit.append({"name": p.get("oyuncu"), "pos": p.get("rol"), "importance": "GK1" if is_gk else f"P{onem}"})
+        muh = t.get("muhtemel_11") or {}
+        ai_abs[side] = {
+            "gk1_out": gk1_out,
+            "top_scorer_out": top_scorer_out,
+            "critical_absences": crit,
+            "lineup_confirmed": muh.get("durum") == "aciklandi",
+        }
+        mot_durum = (t.get("motivasyon") or {}).get("durum")
+        if mot_durum == "onemsiz":
+            mr = res.get("motivation_regime")
+            if isinstance(mr, dict):
+                mr.setdefault("dead_rubber", True)
+            else:
+                res["motivation_regime"] = {"dead_rubber": True}
+    res["ai_absences"] = ai_abs
+    hakem_ad = (note.get("hakem") or {}).get("ad")
+    if hakem_ad and not res.get("referee"):
+        res["referee"] = hakem_ad
+    return True

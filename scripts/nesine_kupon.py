@@ -88,12 +88,9 @@ MID_GLOBAL_PREFIXES = ("OddsMath (", "OddsPapi (", "API-Football (")
 MID_GLOBAL_MIN_PROB = 0.62  # researched mid-tier global books (e.g. Marathonbet/1XBET) must clear >= 62%
 
 
-def _has_full_research(m: dict) -> bool:
-    """True when both teams have live ESPN or Transfermarkt data (or user-supplied absence coverage)."""
-    r = m.get("research") or {}
-    teams = r.get("teams") or {}
-    tm = r.get("tm_absences") or {}
-    return bool((teams.get("home") and teams.get("away")) or (tm.get("home") and tm.get("away")) or r.get("user_absences"))
+def _has_full_research(m: dict, note: dict | None = None) -> bool:
+    """True when ESPN, Transfermarkt, user absence file, or an AI web-research note covers the match."""
+    return AN.has_full_research(m, note)
 MIN_LEG_ODDS = SETTINGS_MIN_LEG_ODDS  # user rule: never a selection below 1.20
 MAX_LEGS = SETTINGS_MAX_LEGS  # user rule (19 Nov): at most 7 matches per coupon
 HIGH_TARGET = SETTINGS_HIGH_TARGET   # user rule (20 Nov): from a 20x minimum upwards a coupon may have up to 8 matches
@@ -401,9 +398,13 @@ def candidates(
         if mode is not None and is_uncalibrated_competition(m.get("league")):
             continue
         is_sharp = KM.is_known_sharp_ref(m["reference"])
+        note = (notes or {}).get(str(m["code"]))
+        if not AN.matches_fixture(note, m):
+            note = None
+        AN.apply_note_to_match(m, note)
         res = m.get("research") or {}
         flagged = bool(res.get("flags"))
-        full_research = _has_full_research(m)
+        full_research = _has_full_research(m, note=note)
         is_mid_global = (not is_sharp) and m["reference"].startswith(MID_GLOBAL_PREFIXES)
         if not is_sharp:
             if is_mid_global and allow_mid_researched:
@@ -420,9 +421,6 @@ def candidates(
         if m.get("research_block"):
             continue  # important absence announced after the global price was fetched
         legs = []
-        note = (notes or {}).get(str(m["code"]))
-        if not AN.matches_fixture(note, m):
-            note = None
         context = match_context(m)
         researched = bool(res.get("teams") or res.get("user_absences") or res.get("tm_absences"))
         eff_min_prob = max(min_prob, MID_GLOBAL_MIN_PROB) if (not is_sharp and is_mid_global) else min_prob
@@ -435,10 +433,11 @@ def candidates(
         mu_away = m.get("mu_away")
         tm = res.get("tm_absences") or {}
         ua = res.get("user_absences") or {}
-        home_gk1_out = bool((tm.get("home") or {}).get("gk1_out") or (ua.get("home") or {}).get("gk_out"))
-        away_gk1_out = bool((tm.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out"))
-        home_top_scorer_out = bool((tm.get("home") or {}).get("top_scorer_out"))
-        away_top_scorer_out = bool((tm.get("away") or {}).get("top_scorer_out"))
+        aa = res.get("ai_absences") or {}
+        home_gk1_out = bool((tm.get("home") or {}).get("gk1_out") or (ua.get("home") or {}).get("gk_out") or (aa.get("home") or {}).get("gk1_out"))
+        away_gk1_out = bool((tm.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out") or (aa.get("away") or {}).get("gk1_out"))
+        home_top_scorer_out = bool((tm.get("home") or {}).get("top_scorer_out") or (aa.get("home") or {}).get("top_scorer_out"))
+        away_top_scorer_out = bool((tm.get("away") or {}).get("top_scorer_out") or (aa.get("away") or {}).get("top_scorer_out"))
         mot_reg = res.get("motivation_regime") or {}
         dead_rubber = bool(mot_reg.get("dead_rubber"))
         if not dead_rubber and isinstance(res.get("motivation"), dict):
