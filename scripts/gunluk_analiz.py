@@ -171,6 +171,7 @@ def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
     has_diag_ctx = has_diag_ctx or bool(m.get("steam_1x2")) or consensus_kl is not None or dead_rubber or ref_card_z is not None
     RAW_MAIN_PICK_MIN_P = 0.60  # 22 Kas ve 2 Ara'da < %60 bandı %33-%40 ile çöktü
     DERIVED_MAIN_PICK_MIN_P = 0.63  # keskin borsa kotasyonu olmayan (direct=False) türev seçimler için eşik
+    DERIVED_MAIN_PICK_MIN_EV = -0.10  # yüksek marjlı türev pazarlarda (Deplasman golleri/İY/2Y KG) aşırı eksi EV'yi ele
     eligible = []
     rejected_by_diagnosis = False
     for selection in m.get("selections") or []:
@@ -221,7 +222,7 @@ def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
             if diag.residual_adjustment < 0:
                 p = min(1.0, max(0.0, p + float(diag.residual_adjustment)))
         ev = p * selection["odds"] - 1
-        if p >= min_p and ev <= 0.25:
+        if p >= min_p and ev <= 0.25 and (direct or ev >= DERIVED_MAIN_PICK_MIN_EV):
             eligible.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev})
     if not eligible:
         if rejected_by_diagnosis:

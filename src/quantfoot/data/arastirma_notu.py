@@ -267,33 +267,68 @@ def is_researched(note: dict[str, Any] | None) -> bool:
     return bool(writers - AUTO_WRITERS)
 
 
-def research_summary(notes: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Gün notlarını araştırılmış / boş kabuk diye ayırır."""
+def research_summary(notes: dict[str, dict[str, Any]], matches: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Gün notlarını araştırılmış / boş kabuk diye ayırır; ``matches`` verilirse önceliğe göre sıralar."""
+    tier_map: dict[str, str] = {}
+    for m in matches or []:
+        if not isinstance(m, dict) or m.get("code") is None:
+            continue
+        t = str(m.get("price_tier") or "")
+        if t == "keskin":
+            tier_map[str(m["code"])] = "keskin"
+        elif t == "global_buro" or m.get("status") == "fiyatlandı":
+            tier_map[str(m["code"])] = "orta"
+        elif t == "dusuk_guven":
+            tier_map[str(m["code"])] = "dusuk"
+        else:
+            tier_map[str(m["code"])] = "fiyatsiz"
+    tier_rank = {"keskin": 0, "orta": 1, "dusuk": 2, "fiyatsiz": 3, "genel": 4}
     researched: list[dict[str, Any]] = []
     empty: list[dict[str, Any]] = []
     for code, n in notes.items():
         mac = n.get("mac") or {}
+        oncelik = tier_map.get(str(code), "genel") if matches is not None else "genel"
         row = {"kod": str(code), "mac": f"{mac.get('ev') or ''} - {mac.get('dep') or ''}".strip(" -"),
-               "bos_alanlar": empty_fields(n)}
+               "oncelik": oncelik, "bos_alanlar": empty_fields(n)}
         (researched if is_researched(n) else empty).append(row)
+    empty.sort(key=lambda r: (tier_rank.get(r.get("oncelik", "genel"), 4), r["kod"]))
     return {"toplam": len(notes), "arastirilan": len(researched), "bos_kabuk": len(empty),
             "arastirilan_notlar": researched, "bos_notlar": empty}
 
 
 def checklist_markdown(day: str, summary: dict[str, Any]) -> str:
-    """Günlük kontrol listesi: boş kabuklar --not-yaz ister; sayıya girmez."""
+    """Günlük kontrol listesi: öncelikli fiyatlı maçlar üstte, boş kabuklar --not-yaz ister."""
     lines = [f"# Araştırma notu özeti — {day}", "",
              f"Toplam not: **{summary['toplam']}** · araştırılmış: **{summary['arastirilan']}** · "
              f"boş kabuk (araştırılmış sayılmaz): **{summary['bos_kabuk']}**", ""]
     if summary["bos_notlar"]:
-        lines += ["Boş kabuklar ``--not-yaz`` ile doldurulmalı; sonra "
-                  "``python scripts/gunluk_tahmin.py --tarih "
-                  f"{day} --yalniz kupon denetim dogrula`` yeniden çalıştırılsın.", ""]
-        for r in summary["bos_notlar"]:
-            bos = ", ".join(r["bos_alanlar"]) or "-"
-            lines.append(f"- `{r['kod']}` {r['mac']} — boş: {bos}")
-            lines.append(f"  `python scripts/mac_web_arastirma.py --tarih {day} --not-yaz --mac {r['kod']} --json '...'`")
-        lines.append("")
+        lines += ["Boş kabuklar `--not-yaz` ile doldurulmalı; sonra "
+                  "`python scripts/gunluk_analiz.py --tarih "
+                  f"{day}` ve `python scripts/gunluk_tahmin.py --tarih "
+                  f"{day} --yalniz tahmin kupon denetim dogrula` yeniden çalıştırılsın.", ""]
+        priority = [r for r in summary["bos_notlar"] if r.get("oncelik") in ("keskin", "orta")]
+        other = [r for r in summary["bos_notlar"] if r.get("oncelik") not in ("keskin", "orta")]
+        if priority:
+            lines += [f"## Öncelikli boş kabuklar (keskin + global büro: {len(priority)})", ""]
+            for r in priority:
+                bos = ", ".join(r["bos_alanlar"]) or "-"
+                lines.append(f"- [{r.get('oncelik')}] `{r['kod']}` {r['mac']} — boş: {bos}")
+                lines.append(f"  `python scripts/mac_web_arastirma.py --tarih {day} --not-yaz --mac {r['kod']} --json '...'`")
+            lines.append("")
+        if other:
+            if priority:
+                lines += [f"## Diğer boş kabuklar ({len(other)} düşük güven / fiyatsız — sınırsız erişim için `arastirma/{day}/` altında hazır)", ""]
+                for r in other[:25]:
+                    bos = ", ".join(r["bos_alanlar"]) or "-"
+                    lines.append(f"- `{r['kod']}` {r['mac']} — boş: {bos}")
+                if len(other) > 25:
+                    lines.append(f"- ... ve {len(other) - 25} maç daha (`python scripts/mac_web_arastirma.py --tarih {day} --not-oku` ile listelenir)")
+            else:
+                for r in other:
+                    bos = ", ".join(r["bos_alanlar"]) or "-"
+                    lines.append(f"- `{r['kod']}` {r['mac']} — boş: {bos}")
+                    lines.append(f"  `python scripts/mac_web_arastirma.py --tarih {day} --not-yaz --mac {r['kod']} --json '...'`")
+            lines.append("")
     if summary["arastirilan_notlar"]:
         lines.append("Araştırılmış notlar:")
         for r in summary["arastirilan_notlar"]:

@@ -115,13 +115,15 @@ def _same_forecast_match(old: dict, m: dict, date: str) -> bool:
 
 
 def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = None,
-               now: dt.datetime | None = None) -> list[dict]:
+               now: dt.datetime | None = None, area: Path = AREA) -> list[dict]:
     from bahis_aileleri import format_top_five, top_five
+    from quantfoot.data import arastirma_notu as AN
     from quantfoot.evaluation.auto_learn import load_live_calibration
 
     calibration = load_live_calibration() or {}
     frozen = frozen or {}
     now = now or dt.datetime.now(TSI)
+    notes = AN.load_day(date, root=area / "arastirma", matches=matches)
     rows = []
     in_bulletin = {str(m["code"]) for m in matches}
     for m in sorted(matches, key=lambda x: x["kickoff"]):
@@ -144,7 +146,13 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
         current = ({**m, "selections": [
             s for s in m.get("selections") or [] if isinstance(s, dict) and fresh_price_export(m, now, s)
         ]} if priced else None)
-        pick, why = best_pick(current) if priced else (None, "fiyat eski veya doğrulanamadı" if has_price else "global fiyat yok")
+        note = notes.get(str(m["code"]))
+        if not priced:
+            pick, why = None, ("fiyat eski veya doğrulanamadı" if has_price else "global fiyat yok")
+        elif note is not None:
+            pick, why = best_pick(current, note=note)
+        else:
+            pick, why = best_pick(current)
         rows.append({
             "tarih": kickoff_date(m["kickoff"], date), "saat": m["kickoff"][11:16], "lig": m["league"], "mac": f"{m['home']} - {m['away']}",
             "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "analiz_parmak_izi": match_basis(m) if priced and current["selections"] == (m.get("selections") or []) else None, "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
@@ -277,7 +285,7 @@ def export(date: str, matches: list[dict] | None = None, area: Path = AREA,
     with FileLock(str(out / ".kupon_csv.lock"), timeout=30):
         before = _read(out / "mac_tahminleri.csv")
         frozen = {r["nesine_kodu"]: r for r in before}
-        m = match_rows(date, matches, frozen, now)
+        m = match_rows(date, matches, frozen, now, area=area)
         c = coupon_rows(date, area)
         _archive_withdrawn(out, before, m, date)
         _write(out / "mac_tahminleri.csv", MATCH_COLS, m)

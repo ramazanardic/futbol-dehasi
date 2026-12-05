@@ -1232,7 +1232,11 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
                             res["flags"].append(tag)
             if status_out is not None:
                 if fm_http.errors:
-                    status_out["fotmob"] = f"hatalı ({fm_http.errors[0]})"
+                    err = fm_http.errors[0]
+                    if "401" in err or "403" in err:
+                        status_out["fotmob"] = f"devre dışı (HTTP 401/403 — yetkisiz: {err})"
+                    else:
+                        status_out["fotmob"] = f"hatalı ({err})"
                 elif not fm_list:
                     status_out["fotmob"] = "veri yok (0 maç)"
                 else:
@@ -1381,7 +1385,7 @@ def analyze_day(
             attach_research(out, target_events, day, generated, all_upcoming=True, status_out=source_health)
         else:
             attach_research(out, target_events, day, generated, status_out=source_health)
-        if verbose and source_health.get("fotmob", "").startswith(("hatalı", "veri yok")):
+        if verbose and source_health.get("fotmob", "").startswith(("hatalı", "veri yok", "devre dışı (HTTP")):
             print(f"⚠ FotMob durumu: {source_health['fotmob']}")
         if verbose and source_health.get("api_football", "").startswith("kota doldu"):
             print(f"⚠ API-Football durumu: {source_health['api_football']}")
@@ -1835,7 +1839,7 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
         1 for m in out
         if (m.get("research") or {}).get("teams") or (m.get("research") or {}).get("tm_absences")
     )
-    health_notes = [f"{k}: {v}" for k, v in source_health.items() if v.startswith(("hatalı", "veri yok", "kota doldu"))]
+    health_notes = [f"{k}: {v}" for k, v in source_health.items() if v.startswith(("hatalı", "veri yok", "kota doldu", "devre dışı (HTTP"))]
     health_line = f"> ⚠ **Kaynak durumu:** {' · '.join(health_notes)}" if health_notes else ""
     md = [f"# {date} — Nesine bülteni, global referans fiyatına göre", "", age, "",
           *([health_line, ""] if health_line else []),

@@ -458,7 +458,10 @@ def main(argv: list[str] | None = None) -> int:
     load_env_keys()
     steps = [s for s in (args.yalniz or STEPS) if s not in args.atla]
     cmds = step_commands(args.tarih, list(args.hedef), ai=ai)
-    if "bulten" in steps and "tahmin" in steps[steps.index("bulten") + 1:]:
+    snap_file = ROOT / "tahminler" / ai / args.tarih / "nesine_global.json"
+    if ("bulten" in steps and "tahmin" in steps[steps.index("bulten") + 1:]) or (
+        "bulten" not in steps and "tahmin" in steps and snap_file.is_file()
+    ):
         cmds["tahmin"][0].append("--hazir-bulten")
     print(f"Ortak sistem — {ai} — {args.tarih}: {', '.join(steps)}")
     try:
@@ -494,8 +497,15 @@ def main(argv: list[str] | None = None) -> int:
         if step == "not" and not args.kuru:
             try:
                 from quantfoot.data import arastirma_notu as AN
-                notes = AN.load_day(args.tarih, AN.default_root())
-                summ = AN.research_summary(notes)
+                snap_matches = None
+                snap_path = coupon_day / "nesine_global.json"
+                if snap_path.is_file():
+                    try:
+                        snap_matches = json.loads(snap_path.read_text(encoding="utf-8")).get("matches")
+                    except (OSError, ValueError):
+                        snap_matches = None
+                notes = AN.load_day(args.tarih, AN.default_root(), matches=snap_matches)
+                summ = AN.research_summary(notes, matches=snap_matches)
                 coupon_day.mkdir(parents=True, exist_ok=True)
                 (coupon_day / "arastirma_ozet.md").write_text(
                     AN.checklist_markdown(args.tarih, summ), encoding="utf-8")

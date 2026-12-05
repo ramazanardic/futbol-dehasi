@@ -170,3 +170,27 @@ def test_fetch_candidate_lineups_prioritizes_sharp_before_unpriced(tmp_path, mon
     got = FA.fetch_candidate_lineups([early_unpriced, later_sharp], now=now, max_fetch=1, fixtures=fixtures, cache_dir=tmp_path)
     assert seen_fids == [200]
     assert 20 in got
+
+
+def test_derived_ev_floor_and_prioritized_checklist():
+    ga = importlib.import_module("gunluk_analiz")
+    m = {
+        "status": "fiyatlandı",
+        "reference": "Pinnacle",
+        "league": "İngiltere Premier Lig",
+        "selections": [
+            {"name": "Deplasman 0.5 Üst", "market": "Dep", "selection": "0.5 Üst", "fair_prob": 0.68, "odds": 1.25, "ev": -0.15, "direct": False},
+        ],
+    }
+    assert ga.best_pick(m)[0] is None
+
+    n_low = AN.empty_note("2026-12-05", 1, "Low H", "Low A", "2026-12-05T15:00:00+03:00", "L1")
+    n_sharp = AN.empty_note("2026-12-05", 2, "Sharp H", "Sharp A", "2026-12-05T19:00:00+03:00", "L2")
+    summ = AN.research_summary(
+        {"1": n_low, "2": n_sharp},
+        matches=[{"code": 1, "price_tier": "dusuk_guven"}, {"code": 2, "price_tier": "keskin"}],
+    )
+    assert [r["kod"] for r in summ["bos_notlar"]] == ["2", "1"]
+    md = AN.checklist_markdown("2026-12-05", summ)
+    assert "Öncelikli boş kabuklar" in md
+    assert md.index("Sharp H") < md.index("Low H")
