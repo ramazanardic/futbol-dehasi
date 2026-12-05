@@ -23,3 +23,9 @@ Yalnız kendi `QUANTFOOT_AI` klasörüne yaz (`chatgbttahmin` / `grokbottahmin` 
 `tahminler/*tahmin/` klasörlerini hiçbir araçla açma. Tüm tahmin, kupon, kasa koruma ve öz-denetim akışını
 `docs/ORTAK_SISTEM.md`, `scripts/gunluk_kupon.py`, `scripts/gunluk_tahmin.py`, `scripts/kasa_koruma.py` ve
 `scripts/oz_gelistirme.py` üzerinden yürüt.
+
+## v35 araştırma modu
+
+Beş yapay zekânın tamamı [ortak maç önü araştırma protokolünü](../docs/ORTAK_SISTEM.md#v35-arastirma)
+uygular. Bu protokol yalnız gölge araştırmadır; günlük üretimi, mevcut kupon
+kurallarını veya yapay zekâ klasör izolasyonunu değiştirmez.

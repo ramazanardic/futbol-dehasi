@@ -292,3 +292,57 @@ Maç dosyasındaki API-Football ve ESPN eşleştirmelerinde kısa alt dizgi tek 
 değildir. Açık yaş/rezerv/kadın takımı ayrımı ve doğrulanmış rakip adları korunur. Beklenen başlama anı
 verildiğinde karşı kaydın saat dilimli zamanı 45 dakika içinde olmalıdır; aynı adaylar ayırt edilemiyorsa
 başka maçın kadrosu/istatistiği eklenmez.
+
+<a id="v35-arastirma"></a>
+
+## v35: Ortak maç önü araştırma protokolü
+
+Bu protokol **Claude, Gemini, ChatGPT/Codex, Grok Bot ve Antigravity** için aynıdır.
+Gölge araştırma, mevcut günlük üretimi veya [bağlayıcı kupon kurallarını](../KURALLAR.md)
+değiştirmez. AI'lar başkasının tahmin klasörünü açmaz. Yalnız kaynaklı ortak
+olgular paylaşılır; tekil tahminler, ham pilot kayıtları ve yerel veriler yayımlanmaz.
+
+1. **Önce maç ve veri kimliği.** Tekil maç kodu, iki takımın doğru yönü,
+   organizasyon, saha (biliniyorsa), başlama saati ve erteleme kontrolü.
+   Bağımsız kimlik veya saat çelişkisi varsa yüzde yazma. Kaynağı, gözlem
+   zamanını, karar zamanını ve model sürümünü kaydet. Veri etiketlerinde
+   taze doğrulanmış dış piyasa, yalnız yerel referans, eksik/çelişkili kanıt
+   ve resmî/muhtemel/doğrulanmamış kadro ayrı gösterilir. Bunlar veri
+   etiketidir, kesinlik derecesi değildir.
+2. **T−24 ve T−60 ayrı dondurulur.** 24 saat ve 60 dakika kala ayrı gözlem;
+   bir kesimde yalnız o kesime ve fiilî karar anına kadar bilinen bilgi
+   kullanılır. Saatler UTC kayıt, TSİ gösterim içindir. Sonradan çıkan
+   kadro/kapanış fiyatı eski kayda eklenmez, sert kesime geç kalınırsa
+   geriye dönük kayıt uydurulmaz. Resmî ilk 11 yoksa muhtemel kadro,
+   resmî kadro gibi işaretlenmez. Ertelenmiş/başlamış evreyi yeni maç önü
+   gözlemi gibi yazma.
+3. **Aynı maçta ayrı olasılıklar.** Oransız futbol modeli, taze doğrudan
+   marjı arındırılmış piyasa ve önerilen birleşik model ayrı sütunlardır.
+   Mevcut motor, birleşik modelden ayrı bir kıyas sütunudur. Yerel oran
+   keskin piyasa yerine konmaz; 1X2'den türetilmiş gol yüzdesi doğrudan
+   gol fiyatı olarak kullanılmaz. Eksik kol, başka bir kolun yüzdesiyle
+   doldurulmaz. Piyasayı yineleyen sonuç bağımsız başarı sayılmaz.
+4. **Önce çekirdek üçlü; eksik veride yüzde yok.** Maç sonucu (1X2), 2,5
+   Alt/Üst ve KG Var/Yok futbol modeli için aynı normal süre skor
+   dağılımından tutarlı türetilir. Devre, korner, kart ve oyuncu gibi yan
+   ailelerde pazarın kendi doğrulanmış verisi ve uygun geçmiş test
+   kanıtı yoksa `p=null` ve gerekçesi yazılır; 0% yazılmaz. Bu, mevcut
+   üretim pazarlarına aile bazında yeni bir yasak değildir.
+5. **Ölçmeden canlıya alma.** Arşivden yalnız o gün bilinen veriyle ilerle.
+   Aynı maç, pazar, zaman kesimi ve doğrulanmış 90 dakika sonucu üzerinden
+   eşleştirilmiş Brier ve log loss'u; ayrıca kapsam, eksik nedenleri ve
+   kalibrasyonu raporla. Veri eşleşmiyorsa geriye dönük piyasa karşılaştırması
+   yapma. Form, xG ve kadro/ikameyi ayrı deney olarak değerlendir; piyasanın
+   zaten işlediği kadro haberini tekrar sayma. Ölçülmemiş mevkisel yığılma
+   gölgede kalır. İyileşme ve yeterli örneklem yoksa otomatik terfi yoktur;
+   daha iyi ölçüm kârlılık ya da isabet garantisi değildir.
+
+**Uygulama durumu:** Olgunlaşmış özelliklerle önerileri ayır. Mevcut tarihsel
+gol tabanlı model, Elo + Dixon–Coles + NPxG + ikame birleşimi değildir.
+Gelişmiş model katmanları ve kadro/ikame verisi ancak doğrulanmış girdilerle
+ayrı deneyde açılır. İlgili araştırma araçları:
+[maç önü karşılaştırma komutu](../scripts/mac_onu_uc_karsilastirma.py),
+[v35 kullanım ve veri şeması](research/V35_ARASTIRMA.md),
+[1X2 pilotu](research/MAC_ONU_UCLU_KARSILASTIRMA.md) ve
+[gol pilotu](research/GOL_PAZARLARI_UCLU_PILOT.md). Pilotun kapsamadığı bir
+maç veya pazar araştırılmış, fiyatlanmış veya doğrulanmış gösterilmez.

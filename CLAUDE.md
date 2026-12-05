@@ -22,3 +22,9 @@
 Sen Claude'sun: yalnız `tahminler/claudetahmin/` senin (`QUANTFOOT_AI=claudetahmin`). `tahminler/geminitahmin/`,
 `tahminler/antigravitytahmin/`, `tahminler/chatgbttahmin/` ve `tahminler/grokbottahmin/` klasörlerini hiçbir
 araçla (Read, Grep, Glob, ls, cat …) açma; aramalarda bu yolları hariç tut.
+
+## v35 araştırma modu
+
+Beş yapay zekânın tamamı [ortak maç önü araştırma protokolünü](docs/ORTAK_SISTEM.md#v35-arastirma)
+uygular. Bu protokol yalnız gölge araştırmadır; günlük üretimi, mevcut kupon
+kurallarını veya yapay zekâ klasör izolasyonunu değiştirmez.

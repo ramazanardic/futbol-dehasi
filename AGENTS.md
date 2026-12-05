@@ -72,3 +72,9 @@ Bu depoda beş yapay zekâ çalışır ve tahminleri eşit koşullarda yarışt�
 Ortak maç araştırması (yalnız kaynaklı olgular, tahmin yok; kaynak uydurulmaz): [docs/ORTAK_ARASTIRMA.md](docs/ORTAK_ARASTIRMA.md).
 
 Ayrıntılar ve ortak dosya biçimi: [tahminler/README.md](tahminler/README.md) · Tek ortak sistem: [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).
+
+## v35 araştırma modu
+
+Beş yapay zekânın tamamı [ortak maç önü araştırma protokolünü](docs/ORTAK_SISTEM.md#v35-arastirma)
+uygular. Bu protokol yalnız gölge araştırmadır; günlük üretimi, mevcut kupon
+kurallarını veya yapay zekâ klasör izolasyonunu değiştirmez.

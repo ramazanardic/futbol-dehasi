@@ -101,3 +101,9 @@ testler kırılır:
 - ilgili sabitler.
 
 "Kuponu her koşulda kur", "kural gevşet", banko için "0,65'e in" gibi değişiklikler **kabul edilmez**. Banko P eşiği 0,70'in altına inmez. Hedef oranlı kuponun ayrı tabanı (P ≥ 0,60, tercih 0,65) 29 Kasım 2026'da Ramazan tarafından onaylanmıştır.
+
+## v35 araştırma modu
+
+Beş yapay zekânın tamamı [ortak maç önü araştırma protokolünü](docs/ORTAK_SISTEM.md#v35-arastirma)
+uygular. Bu protokol yalnız gölge araştırmadır; günlük üretimi, mevcut kupon
+kurallarını veya yapay zekâ klasör izolasyonunu değiştirmez.
