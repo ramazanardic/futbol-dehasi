@@ -87,11 +87,18 @@ def test_no_stale_contradictory_rules_in_shared_docs():
             assert bad not in body, f"{rel} içinde KURALLAR.md ile çelişen eski ifade var: {bad!r}"
 
 
-def test_all_five_ai_readmes_exist_and_list_all_five_ais():
-    """5 yapay zekânın her birinin tahminler/<ai>/README.md dosyası bulunur ve eşit kurallara bağlanır."""
+def test_tahminler_readme_lists_all_five_ais_and_optional_ai_readmes_are_consistent():
+    """tahminler/README.md 5 yapay zekânın tamamını listeler; varsa AI klasör README'leri ortak kurallara bağlıdır."""
+    shared = _norm((ROOT / "tahminler" / "README.md").read_text(encoding="utf-8"))
+    assert "../KURALLAR.md" in shared
+    assert "../KUPON_REHBERI.md" in shared
+    assert "../docs/ORTAK_SISTEM.md" in shared
+    assert "../docs/ORTAK_ARASTIRMA.md" in shared
     for ai in sorted(VALID_AIS):
+        assert f"{ai}/" in shared, f"tahminler/README.md içinde {ai}/ eksik!"
         readme = ROOT / "tahminler" / ai / "README.md"
-        assert readme.exists(), f"{readme.relative_to(ROOT)} eksik!"
+        if not readme.exists():
+            continue
         body = _norm(readme.read_text(encoding="utf-8"))
         assert f"QUANTFOOT_AI={ai}" in body
         assert "../../KURALLAR.md" in body
