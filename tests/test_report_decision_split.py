@@ -92,7 +92,7 @@ def test_markdown_labels_model_and_pass_separately(tmp_path, monkeypatch):
     monkeypatch.setattr(ga, "DAILY", folder.parent)
     monkeypatch.setattr(sys, "argv", ["gunluk_analiz.py", "--tarih", day])
     ga.main()
-    lines = (folder / "gunluk_analiz.md").read_text().splitlines()
+    lines = (folder / "gunluk_analiz.md").read_text(encoding="utf-8").splitlines()
     rows = [line for line in lines if line.startswith("|")]
     assert "En olası 1X2 (model)" in rows[0]
     assert "Uygun tekli adayı" in rows[0]
