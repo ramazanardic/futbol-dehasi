@@ -24,6 +24,17 @@ HISTORY_COLUMNS = ("tarih", "sezon", "yarisma", "ev", "dep", "hg", "ag", "iy_ev"
                    "durum", "ham_skor", "kaynak")
 ARMS = ("independent_football", "current_model", "sharp_market")
 
+# Explicit mappings from a verified bulletin label to the archive namespace and
+# exact team variants. Never strip these prefixes globally or infer by similarity.
+VERIFIED_LEAGUES = {
+    "Almanya Bundesliga 2": ("espn/ger.2", {
+        "Nürnberg": "1. FC Nürnberg",
+        "Bochum": "VfL Bochum",
+        "Karlsruhe": "Karlsruher SC",
+    }),
+}
+
+
 
 def fingerprint(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=True, sort_keys=True,
@@ -39,25 +50,43 @@ class History:
         self.rows["h"] = self.rows.ev.map(team_key)
         self.rows["a"] = self.rows.dep.map(team_key)
 
-    def predict(self, home, away, *, decision, kickoff):
+    def predict(self, home, away, *, decision, kickoff, bulletin_league=None):
+        out, _ = self.probe(home, away, decision=decision, kickoff=kickoff,
+                            bulletin_league=bulletin_league)
+        return out
+
+    def probe(self, home, away, *, decision, kickoff, bulletin_league=None):
         # Date-only archives cannot prove a same-day game was already completed.
         end = min(decision, kickoff).astimezone(ISTANBUL).date()
         start = end - timedelta(days=365)
-        h, a = team_key(home), team_key(away)
         rows = self.rows
         past = rows.loc[rows.tarih.ge(start.isoformat()) & rows.tarih.lt(end.isoformat())]
-        divisions = set(past.loc[(past.h == h) | (past.a == h), "yarisma"]) & set(
-            past.loc[(past.h == a) | (past.a == a), "yarisma"])
-        if not h or not a or h == a or len(divisions) != 1:
-            return None
+        explicit = VERIFIED_LEAGUES.get(bulletin_league) if isinstance(bulletin_league, str) else None
+        if explicit:
+            league, aliases = explicit
+            past = past.loc[past.yarisma.eq(league)]
+            h, a = (team_key(aliases.get(x, x)) if isinstance(x, str) else "" for x in (home, away))
+        else:
+            h, a = team_key(home), team_key(away)
+        if not h or not a or h == a:
+            return None, "team_identity"
+        hl = set(past.loc[(past.h == h) | (past.a == h), "yarisma"])
+        al = set(past.loc[(past.h == a) | (past.a == a), "yarisma"])
+        if not hl or not al:
+            return None, "missing_team_history"
+        divisions = hl & al
+        if not divisions:
+            return None, "no_shared_competition"
+        if len(divisions) != 1:
+            return None, "ambiguous_competition"
         league = divisions.pop()
-        past = past.loc[past.yarisma == league]
+        past = past.loc[past.yarisma.eq(league)]
         hh, aa = past.loc[past.h == h], past.loc[past.a == a]
         if len(past) < 80 or min(len(hh), len(aa)) < 5:
-            return None
+            return None, "short_sample"
         home_mean, away_mean = float(past.hg.mean()), float(past.ag.mean())
         if min(home_mean, away_mean) <= 0:
-            return None
+            return None, "goal_average_unusable"
         def shrink(g, prior):
             return (float(g.sum()) + 8 * prior) / (len(g) + 8)
         home_mu = shrink(hh.hg, home_mean) * shrink(aa.hg, home_mean) / home_mean
@@ -66,7 +95,8 @@ class History:
         p = [float(skellam.sf(0, *mu)), float(skellam.pmf(0, *mu)), float(skellam.cdf(-1, *mu))]
         return {"p": p, "goal_rates": mu, "competition": league, "train_before": end.isoformat(),
                 "league_games": len(past), "home_games": len(hh), "away_games": len(aa),
-                "training_sha256": fingerprint(sorted(past[["tarih", "h", "a", "hg", "ag"]].values.tolist()))}
+                "training_sha256": fingerprint(sorted(past[["tarih", "h", "a", "hg", "ag"]].values.tolist())),
+                **({"history_rule": "verified_bundesliga2_alias_v1"} if explicit else {})}, None
 
 
 def probs(value):
@@ -120,9 +150,11 @@ def freeze(matches, history, *, now, generated, revision):
             counts["market_unverified"] += 1
             continue
         market = probs(devig(odds, method="power").probabilities.tolist())
-        independent = history.predict(match["home"], match["away"], decision=now, kickoff=ko)
+        independent, reason = history.probe(match["home"], match["away"], decision=now, kickoff=ko,
+                                            bulletin_league=match.get("league"))
         if independent is None or probs(independent.get("p")) is None:
             counts["history_unavailable"] += 1
+            counts[f"history_{reason or 'probability_unusable'}"] += 1
             continue
         if market is None:
             counts["market_unverified"] += 1
