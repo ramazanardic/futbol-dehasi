@@ -1,60 +1,33 @@
-"""FotMob (resmî olmayan, herkese açık JSON) — kullanıcı onayı 21 Kasım (t27u).
-
-Kurallar: yalnız analiz edilen maçlar için; agresif önbellek; istekler arası nazik bekleme; kimliğini açıkça
-belirten ortak User-Agent; bot korumasını aşma girişimi yok. Bayrak: ``QUANTFOOT_FOTMOB`` (tüm geçerli
-``QUANTFOOT_AI`` klasörleri için varsayılan eşit olarak açık; ``0`` ile kapatılabilir).
-"""
+"""Archived FotMob payload parsers. Live and cached provider access is permanently disabled."""
 
 from __future__ import annotations
 
 import datetime as dt
-import os
 import re
-import time
 from typing import Any
 
 from quantfoot.data.fixture_time import fixture_time, fixture_teams
 from quantfoot.data.match_dossier import CachedHttp, select_named_fixture
-from quantfoot.paths import VALID_AIS
 
-BASE = "https://www.fotmob.com/api/data"
-UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)", "Accept": "application/json"}
+# Kept for old callers and offline fixtures; deliberately no endpoint or network I/O.
+UA = {"User-Agent": "QuantFoot (offline legacy compatibility)"}
 
 
 def enabled(environ: dict[str, str] | None = None) -> bool:
-    env = os.environ if environ is None else environ
-    raw = env.get("QUANTFOOT_FOTMOB")
-    if raw is not None:
-        return raw.strip().lower() in ("1", "true", "evet", "on", "yes")
-    return env.get("QUANTFOOT_AI", "").strip() in VALID_AIS
+    """The old environment switch cannot re-enable this provider."""
+    return False
 
 
 class FotMob:
+    """Compatibility shim for callers of the removed network client."""
     def __init__(self, http: CachedHttp, delay_s: float = 1.0) -> None:
-        self.http = http
-        self.delay_s = delay_s
-        self._last = 0.0
-        self._auth_blocked = False
+        pass
 
-    def _polite(self) -> None:
-        wait = self.delay_s - (time.time() - self._last)
-        if wait > 0:
-            time.sleep(wait)
-        self._last = time.time()
+    def matches_on(self, day: dt.date, ttl_s: float = 1800) -> None:
+        return None
 
-    def matches_on(self, day: dt.date, ttl_s: float = 1800) -> dict | None:
-        if self._auth_blocked:
-            return None
-        body = self.http.get(f"{BASE}/matches", {"date": day.strftime("%Y%m%d")}, UA, ttl_s, self._polite)
-        if body is None and any("401" in e or "403" in e for e in getattr(self.http, "errors", [])):
-            self._auth_blocked = True
-        return body if isinstance(body, dict) else None
-
-    def details(self, match_id: int | str, ttl_s: float = 1800) -> dict | None:
-        if self._auth_blocked:
-            return None
-        body = self.http.get(f"{BASE}/matchDetails", {"matchId": str(match_id)}, UA, ttl_s, self._polite)
-        return body if isinstance(body, dict) else None
+    def details(self, match_id: int | str, ttl_s: float | None = 1800) -> None:
+        return None
 
 
 def _num(x: Any) -> float | None:

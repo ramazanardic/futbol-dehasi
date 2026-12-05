@@ -1,0 +1,49 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3353720,
+  "ev": "Strasbourg",
+  "deplasman": "Lorient",
+  "kickoff_iso": "2026-12-05T22:45:00+03:00",
+  "lig": "Fransa Ligue 1"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Jeyland Mitchell",
+    "durum": "oynamiyor",
+    "rol": "DEF",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/strasbourg/preview/strasbourg-vs-lorient-prediction-team-news-lineups_610410.html",
+   "alinti": "Jeyland Mitchell, who has been out since early November, Oso and Genesis Antwi are also out or highly doubtful, which leaves Karim Coulibaly as the only survivor of the usual centre-back pairing.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Panos Katseris",
+    "durum": "oynamiyor",
+    "rol": "DEF",
+    "onem": 2,
+    "neden": "adductor"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/strasbourg/preview/strasbourg-vs-lorient-prediction-team-news-lineups_610410.html",
+   "alinti": "Lorient trained with an almost complete group on Wednesday, with only Panos Katseris (adductor) and Mohamed Bamba, who has not played this season and is out of form.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

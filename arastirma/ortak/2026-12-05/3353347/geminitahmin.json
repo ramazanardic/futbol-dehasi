@@ -1,0 +1,62 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3353347,
+  "ev": "Stoke City",
+  "deplasman": "QPR",
+  "kickoff_iso": "2026-12-05T18:00:00+03:00",
+  "lig": "İngiltere Championship"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Lamine Cisse",
+    "durum": "oynamiyor",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/stoke-city/preview/stoke-vs-qpr-prediction-team-news-lineups_610415.html",
+   "alinti": "Djibril Soumare, Lamine Cisse and Ato Ampah are all expected to remain unavailable due to injury, leaving Robins with limited options in certain areas as he prepares for another busy run of fixtures.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Lamine Cisse",
+    "durum": "oynamiyor",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "knock"
+   },
+   "kaynak_url": "https://www.stokesentinel.co.uk/sport/football/football-news/stoke-city-injury-news-qpr-11267036",
+   "alinti": "Lamine Cisse and Ato Ampah remain out with their respective knocks so will not play this weekend.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Djibril Soumare",
+    "durum": "supheli",
+    "rol": "MID",
+    "onem": 2,
+    "neden": "injury since Birmingham"
+   },
+   "kaynak_url": "https://www.stokesentinel.co.uk/sport/football/football-news/stoke-city-injury-news-qpr-11267036",
+   "alinti": "Robins has stayed somewhat tight-lipped on the fitness of Djibril Soumare , who picked up an injury in the win against Birmingham and has not appeared since then.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

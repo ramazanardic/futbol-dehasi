@@ -26,8 +26,12 @@ from nesine_global import (  # noqa: E402
     classify_price_tier,
     is_sharp_source,
 )
-from quantfoot.coupons.coupon_rules import calibrate_p as calibrate_coupon_p  # noqa: E402
+from quantfoot.coupons.coupon_rules import calibrate_p as calibrate_coupon_p, selection_bias_shrink  # noqa: E402
+from quantfoot.data.iki_ayak import iki_ayak_karar  # noqa: E402
+from quantfoot.data.kadro_kontrol import kadro_karar  # noqa: E402
+from quantfoot.settings import VALUE_PICK_MIN_EV  # noqa: E402
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot  # noqa: E402
 from quantfoot.markets.market_calibration import calibrate_market_probability, load_market_calibration  # noqa: E402
 from quantfoot.markets.market_diagnosis import (  # noqa: E402
     diagnose_selection,
@@ -137,13 +141,20 @@ def fresh_price_export(match: dict, now: dt.datetime, selection: dict | None = N
     return age_h is not None and 0 <= age_h <= MAX_PRICE_AGE_H
 
 
-def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
-    """Rank eligible selections using the same validated market curves and root-cause diagnostics as the coupon engine."""
+def best_pick(m: dict, note: dict | None = None, *, shadow: bool = False) -> tuple[dict | None, str]:
+    """Rank eligible selections using the same validated market curves and root-cause diagnostics as the coupon engine.
+
+    shadow=True (yalnız tahmin tablosu): EV tabanını geçen yoksa, P tabanını ve vetoları geçen en olası seçimi
+    "değer bahsi değil" etiketiyle döndürür — isabet takibi için; kupon/bildirim çağrıları bunu kullanmaz.
+    """
     if note is not None:
         AN.apply_note_to_match(m, note)
     min_p, reason = main_pick_floor(m, note=note)
+    gate = None  # gölge modda güven kapısı (araştırma eksik / düşük güven) seçimi durdurmaz, yalnız etiketlenir
     if min_p is None:
-        return None, reason
+        if not shadow:
+            return None, reason
+        gate, min_p = reason, 0.60  # ham P tabanı (RAW_MAIN_PICK_MIN_P) korunur
     calibration = load_market_calibration()
     res = m.get("research") or {}
     teams = res.get("teams") or {}
@@ -171,9 +182,11 @@ def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
     has_diag_ctx = has_diag_ctx or bool(m.get("steam_1x2")) or consensus_kl is not None or dead_rubber or ref_card_z is not None
     RAW_MAIN_PICK_MIN_P = 0.60  # 22 Kas ve 2 Ara'da < %60 bandı %33-%40 ile çöktü
     DERIVED_MAIN_PICK_MIN_P = 0.63  # keskin borsa kotasyonu olmayan (direct=False) türev seçimler için eşik
-    DERIVED_MAIN_PICK_MIN_EV = -0.10  # yüksek marjlı türev pazarlarda (Deplasman golleri/İY/2Y KG) aşırı eksi EV'yi ele
     eligible = []
     rejected_by_diagnosis = False
+    rejected_by_value = False
+    no_value = []  # P tabanını ve vetoları geçen ama EV tabanının altında kalanlar (gölge tercih adayları)
+    fixture_note = note if note is not None and AN.matches_fixture(note, m) else None
     for selection in m.get("selections") or []:
         if (not isinstance(selection, dict) or not isinstance(selection.get("name"), str)
                 or not valid_probability(selection.get("fair_prob")) or not valid_offered_odds(selection.get("odds"))
@@ -182,6 +195,10 @@ def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
         name = selection["name"]
         if note is not None and AN.matches_fixture(note, m) and AN.leg_verdict(note, name)["durum"] == "veto":
             rejected_by_diagnosis = True
+            continue
+        if (kadro_karar(res, name, note=fixture_note)["karar"] == "veto"
+                or iki_ayak_karar(res, name)["karar"] == "veto"):
+            rejected_by_diagnosis = True  # sabah kadro riski / rövanş bağlamı: P değişmez, bacak elenir
             continue
         direct = bool(selection.get("direct"))
         raw_min_p = RAW_MAIN_PICK_MIN_P if direct else DERIVED_MAIN_PICK_MIN_P
@@ -225,27 +242,50 @@ def best_pick(m: dict, note: dict | None = None) -> tuple[dict | None, str]:
                 p = min(p, calibrate_coupon_p(p, name))
             if diag.residual_adjustment < 0:
                 p = min(1.0, max(0.0, p + float(diag.residual_adjustment)))
+        p = min(1.0, max(0.0, p + selection_bias_shrink(p, name)))
         ev = p * selection["odds"] - 1
-        if p >= min_p and ev <= 0.25 and (direct or ev >= DERIVED_MAIN_PICK_MIN_EV):
+        if p >= min_p and ev <= 0.25:
+            if ev < VALUE_PICK_MIN_EV:
+                rejected_by_value = True
+                no_value.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev})
+                continue
             eligible.append({**selection, "fair_prob": p, "fair_odds": 1 / p, "ev": ev})
+    if gate is not None:  # 5 Ara (Ramazan): her maça en emin tercih, ama güven kapısından geçmediği için gölge
+        pool = eligible + no_value
+        if not pool:
+            return None, gate
+        pick = max(pool, key=lambda s: (s["fair_prob"], s["odds"]))
+        return pick, f"değer bahsi değil — gölge tercih, kupona alınmaz ({gate})"
     if not eligible:
+        if rejected_by_value:
+            if shadow and no_value:
+                pick = max(no_value, key=lambda s: (s["fair_prob"], s["odds"]))
+                return pick, f"değer bahsi değil — gölge tercih (EV {100 * pick['ev']:+.1f}% < {100 * VALUE_PICK_MIN_EV:+.0f}%)"
+            return None, f"uygun değer yok (EV < {100 * VALUE_PICK_MIN_EV:+.0f}%; kural gevşetilmedi)"
         if rejected_by_diagnosis:
             return None, "araştırma uyarısı: uygun ana seçim yok"
         return None, ("orta güven — %62+ uygun seçim yok" if reason else "1,20+ uygun seçim yok")
 
-    # 22–26 Kas ve 2–4 Ara denetimi: yalnız fair_prob sıralaması ağır marjlı türev tuzaklarını seçiyordu.
-    # Doğrudan borsa kotasyonuna (+3.5p) ve EV'ye ağırlık ver.
+    # 5 Ara (Ramazan onayı): kâra göre seçim. 20–25 Kas'ta seçilen bacakların %97'si EV < −%10 idi; P ağırlıklı
+    # sıralama Nesine'nin en pahalı fiyatladığı bacakları seçiyordu. Artık P tabanı + EV tabanı geçenler arasında
+    # kalibre P ile EV eşit ağırlıkta (doğrudan kotasyona +3,5p); EV üstten +%10'da kırpılır (referans hatası avı yok).
     best = max(
         eligible,
         key=lambda s: (
             s["fair_prob"]
             + (0.035 if s.get("direct") else 0.0)
-            + 0.35 * max(-0.20, min(0.10, s["ev"])),
+            + min(0.10, s["ev"]),
             s["fair_prob"],
             s["odds"],
         ),
     )
-    return best, reason
+    flags = [reason] if reason else []
+    if kadro_karar(res, best["name"], note=fixture_note)["karar"] == "veri_yok":
+        flags.append("kadro verisi yok")  # sabah kadro riski ölçülemedi: sessizce geçilmez
+    ia = iki_ayak_karar(res, best["name"])
+    if ia["karar"] in ("uyari", "veri_yok"):
+        flags.append(ia["gerekce"])
+    return best, " · ".join(flags)
 
 
 def main() -> None:
@@ -255,7 +295,7 @@ def main() -> None:
     ap.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
     args = ap.parse_args()
     d = DAILY / args.tarih
-    data = json.loads((d / "nesine_global.json").read_text(encoding="utf-8"))
+    data = discard_fotmob_snapshot(json.loads((d / "nesine_global.json").read_text(encoding="utf-8")))
     now = dt.datetime.now(TSI)
     ms = sorted(data["matches"], key=lambda m: m["kickoff"])
     notes = AN.load_day(args.tarih, root=DAILY.parent / "arastirma", matches=ms)

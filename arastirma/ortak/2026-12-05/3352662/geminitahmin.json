@@ -1,0 +1,89 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:44:43+03:00",
+ "mac": {
+  "nesine_kodu": 3352662,
+  "ev": "Frosinone",
+  "deplasman": "Inter",
+  "kickoff_iso": "2026-12-05T20:00:00+03:00",
+  "lig": "İtalya Serie A"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Alessandro Bastoni",
+    "durum": "oynamiyor",
+    "rol": "DEF",
+    "onem": 3,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-inter-milan-prediction-team-news-lineups_610345.html",
+   "alinti": "Nerazzurri are still missing Alessandro Bastoni and Hakan Calhanoglu; first-choice goalkeeper Josep Martinez remains a doubt",
+   "erisim_zamani": "2026-12-05T15:44:43+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Hakan Calhanoglu",
+    "durum": "oynamiyor",
+    "rol": "MID",
+    "onem": 3,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-inter-milan-prediction-team-news-lineups_610345.html",
+   "alinti": "Nerazzurri are still missing Alessandro Bastoni and Hakan Calhanoglu; first-choice goalkeeper Josep Martinez remains a doubt",
+   "erisim_zamani": "2026-12-05T15:44:43+03:00"
+  },
+  {
+   "alan": "kaleci_durumu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Josep Martinez",
+    "durum": "supheli",
+    "rol": "GK",
+    "onem": 3,
+    "neden": "first-choice GK doubt, Provedel could start"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-inter-milan-prediction-team-news-lineups_610345.html",
+   "alinti": "first-choice goalkeeper Josep Martinez remains a doubt, so Provedel could continue between the posts",
+   "erisim_zamani": "2026-12-05T15:44:43+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Giorgi Kvernadze",
+    "durum": "oynamiyor",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "muscle strain"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-inter-milan-prediction-team-news-lineups_610345.html",
+   "alinti": "Meanwhile, Frosinone will be without Georgian winger Giorgi Kvernadze, who limped out of the win over Parma with a muscle strain.",
+   "erisim_zamani": "2026-12-05T15:44:43+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Giorgi Kvernadze",
+    "durum": "oynamiyor",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "injured"
+   },
+   "kaynak_url": "https://football-italia.net/serie-a-frosinone-vs-inter-probable-line-ups-2/",
+   "alinti": "Giorgi Kvernadze is injured, so Alessio Zerbin is in line for his first start, and Antonio Raimondo is expected to begin on the bench after his ankle injury.",
+   "erisim_zamani": "2026-12-05T15:44:43+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

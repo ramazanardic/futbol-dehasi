@@ -10,7 +10,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import fetch_global_odds as odds
 import sonuc_defteri as ledger
-from quantfoot.data import fotmob, nesine
+from quantfoot.data import nesine
+from quantfoot.evaluation import settlement
 from quantfoot.strategy import kupon_modu as KM
 
 
@@ -41,9 +42,11 @@ def _match(monkeypatch):
     ko = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=4)).isoformat()
     leg = dict(code=99, match="North - South", kickoff_iso=ko, odds=1.6, name="MS 1")
     official = dict(home="North", away="South", kickoff_iso=ko, status="MS", completed=True, ft90=[2, 1], ht=[1, 0])
-    observed = dict(state="bitti", status="FT", ft=[2, 1], ht=[1, 0], corners=[6, 4], yellows=[4, 3], reds=[0, 0])
-    monkeypatch.setattr(fotmob.FotMob, "matches_on", lambda *a, **kw: {})
-    monkeypatch.setattr(ledger, "fetch_result", lambda *a, **kw: observed)
+    def enrich(results, matches):
+        assert matches[0]["home"] == "North" and matches[0]["away"] == "South"
+        results[99].update(corners=[6, 4], yellows=[4, 3], reds=[0, 0], stats_source="espn")
+        return 1
+    monkeypatch.setattr(settlement, "enrich_results_stats", enrich)
     return leg, official
 
 

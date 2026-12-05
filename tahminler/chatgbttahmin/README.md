@@ -1,8 +1,15 @@
-# ChatGPT günlük tahminleri
+# chatgbttahmin — yalnız ChatGPT
 
 GitHub, QuantFoot'un ortak kod ve veri deposudur. ChatGPT, kullanıcı isteğiyle hazırladığı günlük maç tahminlerini
-ve kuponlarını burada, tarih klasöründe yayımlar. Yerel çalıştırmada `QUANTFOOT_AI=chatgbttahmin` kullanılır.
-Depo herkese açıktır. Diğer yapay zekâların tahmin alanlarına ilişkin kurallar [AGENTS.md](../../AGENTS.md) dosyasındadır.
+ve kuponlarını burada, tarih klasöründe yayımlar (`QUANTFOOT_AI=chatgbttahmin`).
+
+**Öteki yapay zekâlar bu klasörü açmaz, okumaz, listelemez, kopyalamaz, değiştirmez.** ChatGPT de `claudetahmin/`,
+`geminitahmin/`, `antigravitytahmin/` ve `grokbottahmin/` klasörlerine dokunmaz. Tek istisna: kullanıcı isteyince
+ertesi gün `scripts/gun_degerlendirme.py` bitmiş maçları değerlendirip sonucu ortak `degerlendirme/` alanına yazar.
+
+- Bağlayıcı kurallar: [../../KURALLAR.md](../../KURALLAR.md) · [../../AGENTS.md](../../AGENTS.md) · [../../KUPON_REHBERI.md](../../KUPON_REHBERI.md) · [../../docs/ORTAK_ARASTIRMA.md](../../docs/ORTAK_ARASTIRMA.md).
+- Ortak CSV şeması (`MATCH_COLS` / `COUPON_COLS`), kendi sonucunu yazmama, `scripts/ai_cikti_dogrula.py` çıkış `0`
+  kilidi ve bu klasöre tek seferlik `.py` betiği yazmama kuralları 5 yapay zekâ için ortaktır; arşiv silinmez.
 
 | Tarih | Maç tahminleri | Kuponlar |
 |---|---|---|

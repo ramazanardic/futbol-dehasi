@@ -6,6 +6,8 @@ import importlib.util
 from pathlib import Path
 import sys
 
+import pytest
+
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
@@ -275,16 +277,17 @@ def test_deep_candidates_respect_main_pick_source_and_floor():
 def test_main_pick_ranks_and_exports_calibrated_probability(monkeypatch):
     ga = _load("gunluk_analiz")
     monkeypatch.setattr(ga, "load_market_calibration", lambda: {"markets": {"KG Var": {"a": -.4, "b": 1}}})
-    kg = dict(name="KG Var", odds=1.5, fair_prob=.7, ev=.05, direct=False)
-    ms = dict(name="MS 1", odds=1.5, fair_prob=.65, ev=-.025, direct=True)
+    # 5 Ara: kâr tabanı (EV ≥ −%3) ve seçim yanlılığı büzmesi — fiyatlar değerli olacak şekilde
+    kg = dict(name="KG Var", odds=1.75, fair_prob=.7, ev=.225, direct=False)
+    ms = dict(name="MS 1", odds=1.65, fair_prob=.65, ev=.0725, direct=True)
     match = dict(status="fiyatlandı", reference="OddsMath (BetInAsia/Pinnacle)", selections=[kg, ms])
     assert ga.best_pick(match)[0]["name"] == "MS 1"
     match["selections"] = [kg]
     pick = ga.best_pick(match)[0]
-    assert .60 < pick["fair_prob"] < .62 and kg["fair_prob"] == .7
+    assert .57 < pick["fair_prob"] < .62 and kg["fair_prob"] == .7
     assert pick["ev"] == pick["fair_prob"] * pick["odds"] - 1
     kg["direct"] = True
-    assert ga.best_pick(match)[0]["fair_prob"] == .7
+    assert ga.best_pick(match)[0]["fair_prob"] == pytest.approx(.7 + ga.selection_bias_shrink(.7, "KG Var"))
 
 
 def test_deep_statistics_include_unpriced_upcoming_matches(tmp_path, monkeypatch):

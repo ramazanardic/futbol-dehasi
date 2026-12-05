@@ -17,36 +17,42 @@ Her yapay zekâ **yalnız kendi klasörüne** yazar; başkasının klasörüne d
   klasörünü açmak, okumak, listelemek, kopyalamak, değiştirmek yasaktır** (Claude'unkini Gemini, Gemini'ninkini
   ChatGPT, ChatGPT'ninkini Antigravity … görmez). Bütün yapay zekâlar için bağlayıcı kural metni: kökteki
   [AGENTS.md](../AGENTS.md) (aynısı `GEMINI.md` ve `CLAUDE.md`).
-- **Ortak olan:** depodaki bütün kod, algoritmalar, modeller, kalibrasyon dosyaları ve veri kaynakları (`src/`,
-  `scripts/`, `data/` — FotMob dahil tüm kaynaklara 5 yapay zekâ eşit erişir). Tek ortak giriş komutu:
-  `QUANTFOOT_AI=<klasör> python scripts/gunluk_tahmin.py --tarih <gün>`, kasa koruma planı:
+- **Ortak olan:** depodaki bütün kod, algoritmalar, modeller, kalibrasyon dosyaları ve izinli tüm veri kaynakları (`src/`,
+  `scripts/`, `data/` — 5 yapay zekâ eşit erişir; **FotMob** 5 Aralık 2026 itibarıyla tüm profillerde kapalıdır).
+  Tek ortak giriş komutu:
+  `QUANTFOOT_AI=<klasör> python scripts/gunluk_kupon.py --tarih <gün>` (sarmalayıcı: `scripts/gunluk_tahmin.py` +
+  `scripts/ai_cikti_dogrula.py` sert kural kilidi), kasa koruma planı:
   `QUANTFOOT_AI=<klasör> python scripts/kasa_koruma.py --tarih <gün> --kasa <TL>`, öz-denetim:
-  `QUANTFOOT_AI=<klasör> python scripts/oz_gelistirme.py`.
+  `QUANTFOOT_AI=<klasör> python scripts/oz_gelistirme.py`, ortak maç araştırması:
+  [docs/ORTAK_ARASTIRMA.md](../docs/ORTAK_ARASTIRMA.md).
 - **Sistem yalnız kullanıcı sorduğunda çalışır**; otomatik zamanlanmış analiz yoktur. Kullanıcı hangi yapay zekâya
   sorduysa o yapay zekâ araştırır ve yazar. Sabah raporu, Windows kupon izleyicisi (`QuantFoot\KuponIzle`) ve diğer
   zamanlanmış futbol işleri emekliye ayrılmıştır. Analiz, oran yenileme, kupon kontrolü ve sonuç arşivi yalnız istek
   üzerine başlatılır.
-- **Yayın:** ChatGPT'nin istek üzerine hazırladığı günlük `mac_tahminleri.csv` ve `kuponlar.csv`,
+- **Yayın ve klasör disiplini:** ChatGPT'nin istek üzerine hazırladığı günlük `mac_tahminleri.csv` ve `kuponlar.csv`,
   [ChatGPT klasöründe](chatgbttahmin/) herkese açık olarak da yayımlanır. Diğer yapay zekâlar için kendi
   klasör kuralları ve yayın izinleri geçerlidir. Ortak alanlara (`reports/`, `docs/data/`) tahmin yazılmaz.
-  Yerel çalıştırmada `QUANTFOOT_AI=<klasör>` zorunludur.
+  AI klasörlerinin içine tek seferlik `.py` betiği yazılmaz; ortak yararlı her araç `scripts/` altına eklenir.
+  Arşiv dosyaları silinmez. Yerel çalıştırmada `QUANTFOOT_AI=<klasör>` zorunludur.
 - **Değerlendirme ortaktır:** ertesi gün, önceki günün maçları sonuçlandırılır ve bütün yapay zekâların tahminleri
   `scripts/gun_degerlendirme.py --tarih <gün>` ile değerlendirilir; sonuç herkesin görebileceği
   `degerlendirme/<tarih>.md` / `.json` dosyasına yazılır. Bu dosyada yalnız **bitmiş** maçlar yer alır.
+  Hiçbir yapay zekâ kendi sonucunu (`KAZANDI/KAYBETTİ`, `bacak_sonucu`, `ms_skoru`, `iy_skoru`) CSV'lere yazmaz.
 
-## Günlük kupon (24 Kasım'dan itibaren — v5, her yapay zekâ aynısını yapar)
+## Günlük kupon (güncel bağlayıcı kurallar — her yapay zekâ aynısını yapar)
 
-Bağlayıcı yöntem ve kurallar: [docs/ORTAK_SISTEM.md](../docs/ORTAK_SISTEM.md). Kısaca: `scripts/gunluk_tahmin.py`
-ile banko kupon — her bacak düzeltilmiş P ≥ %70, Nesine oranı ≥ 1,20 (≤ 1,80), `EV ≥ −%11,5` marj freni,
-**maksimum en garanti 5 bacak (`1–5` maç; `6+` maç yasak, kullanıcı kupon istediğinde asla reddedilmez)** + otomatik
-100 TL `Sistem n-1, n` tek-bacak sigortası, maç başına tek bacak (`mac_limit = 1`), izinli aileler (İlk yarı, Alt/Üst,
-Yarı özel, MS 1/2, Kombine, 2Y KG Yok), 19 katmanlı `market_diagnosis` v5 teşhis kalkanı ve 20.000 simülasyon çelişki
-koruması aktif, beraberlik / KG / ilk gol / takım golü / piyango bacağı yok, bir tercih iki kuponda tekrar edilmez,
-toplam tutma olasılığı yazılır.
+Tek bağlayıcı kural kaynağı: **[KURALLAR.md](../KURALLAR.md)** · adım adım rehber: **[KUPON_REHBERI.md](../KUPON_REHBERI.md)** ·
+ortak sistem: [docs/ORTAK_SISTEM.md](../docs/ORTAK_SISTEM.md). Özetle:
 
-Eski "karma 5x–50x, 7–8 maç, İY/MS / KG kuponu" talebi **kaldırıldı** (21 Kasım denetimi: bu kuponların bacakları
-%47 tuttu, piyango kuponlarının hiçbiri tutmadı). Yüksek hedef yalnız kullanıcı açıkça isterse `--mod risk` ile ve
-dürüst tutma olasılığıyla kurulur; banko kurallarıyla ulaşılamayan hedef kullanıcıya açıkça söylenir.
+- Düzeltilmiş **P ≥ 0,70**, bacak başına Nesine oranı **≥ 1,20** (bacak başına oran tavanı ve toplam oran tavanı yok — 4 Ara).
+- **2–5 bacak** (gerekçeliyse en çok **6**); tek maçlık banko yok; maç başına tek bacak (`mac_limit = 1`), bir maç en çok tek kupona girer.
+- **Bahis ailesi bazında yasak yok (4 Ara):** fiyatı ve verisi doğrulanabilen tüm aileler yarışır; sayısal pazar eşikleri,
+  `market_diagnosis` teşhis kalkanları ve 20.000'lik simülasyon denetimi kodda ortaktır.
+- **Dürüst ret:** kurallara uyan bacak yoksa kupon kurulmaz (*"Kupon kurulamadı, kural gevşetilmedi"*); kural gevşetme veya
+  son çare yedek kademe yoktur.
+- Paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasör> --tarih <gün>` **çıkış 0** vermelidir (çıkış 1 ise önerilmez).
+- Yüksek hedef yalnız kullanıcı açıkça isterse `--mod risk` ile (sert taban `P ≥ 0,60`, tercih `P ≥ 0,65`) ve dürüst
+  tutma olasılığıyla kurulur; kullanıcı onayı olmadan bahis oynanmaz.
 
 Dosya adları: `kupon_<hedef>x_<SSDD>.json/.md` (tek aile: `kupon_<hedef>x_<aile>_<SSDD>`). Aynı hedef ve ailenin
 en son dosyası geçerli kupondur; `kupon_denetim.md` kural denetimini içerir.

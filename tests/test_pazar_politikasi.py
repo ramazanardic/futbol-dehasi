@@ -50,9 +50,12 @@ def test_policy_file_rules():
             assert e["banko_min_p"] is None and e["hedef_min_p"] is None
         for k in ("banko_min_p", "hedef_min_p"):
             assert e[k] is None or (k == "banko_min_p" and e[k] >= 0.70) or (k == "hedef_min_p" and e[k] >= 0.60)
-    # politika yalnız sıkılaştırır
+    # politika yalnız sıkılaştırır; banko modu hedef eşiğinden daha gevşek olamaz
     assert PP.policy_reason("3.5 Alt", 0.72, "İngiltere Premier Lig", banko=True)
     assert PP.policy_reason("Korner 11.5 Alt", 0.85, banko=True) is None
+    assert PP.policy_reason("Korner 12.5 Alt", 0.75, banko=True)
+    assert PP.policy_reason("Korner 12.5 Alt", 0.85, banko=True) is None
+    assert PP.policy_reason("Korner 13.5 Alt", 0.75, banko=True)
     assert PP.policy_reason("Bilinmeyen Pazar 9", 0.80, banko=True) is None
 
 

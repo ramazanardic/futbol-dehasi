@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from quantfoot.data import arastirma_notu as AN
+from quantfoot.data import ortak_arastirma as ORT
 from quantfoot.data import web_research as W
 from quantfoot.paths import ai_area
 
@@ -141,8 +142,14 @@ def cmd_not_uret(a) -> None:
         p = AN.save(note, a.tarih, root)
         rows.append({"kod": m["code"], "mac": f"{m['home']} - {m['away']}", "dosya": str(p), "bos_alanlar": note["bos_alanlar"],
                      "arastirildi": AN.is_researched(note)})
-    notes = {str(r["kod"]): AN.load(Path(r["dosya"])) for r in rows}
-    summ = AN.research_summary({k: v for k, v in notes.items() if v})
+    loaded_notes = {str(r["kod"]): AN.load(Path(r["dosya"])) for r in rows}
+    notes = ORT.overlay_day({k: v for k, v in loaded_notes.items() if v}, a.tarih, pool)
+    for r in rows:
+        ov = notes.get(str(r["kod"]))
+        if ov is not None:
+            r["arastirildi"] = AN.is_researched(ov)
+            r["bos_alanlar"] = AN.empty_fields(ov)
+    summ = AN.research_summary(notes, matches=pool)
     print(json.dumps({"kaynak": kaynak, "ozet": ozet, "notlar": rows,
                       "arastirilan": summ["arastirilan"], "bos_kabuk": summ["bos_kabuk"]},
                      ensure_ascii=False, indent=1, default=str))
@@ -150,7 +157,15 @@ def cmd_not_uret(a) -> None:
 
 def cmd_not_oku(a) -> None:
     root = Path(a.not_klasoru) if a.not_klasoru else None
-    notes = AN.load_day(a.tarih, root)
+    matches = None
+    if root is None:
+        snap = Path(a.girdi) if getattr(a, "girdi", None) else _find(a.tarih)
+        if snap and snap.exists():
+            try:
+                matches = json.loads(snap.read_text(encoding="utf-8")).get("matches")
+            except (OSError, ValueError):
+                matches = None
+    notes = AN.load_day(a.tarih, root, matches=matches)
     if a.mac:
         sel = {str(c): notes.get(str(c)) for c in a.mac}
         miss = [c for c, n in sel.items() if n is None]
@@ -167,7 +182,7 @@ def cmd_not_oku(a) -> None:
         kar = collections.Counter(d["karar"] for d in n.get("bacak_kararlari") or [])
         flag = "arastirildi" if AN.is_researched(n) else "bos_kabuk"
         print(f"{c}\t{m['ev']} - {m['dep']}\t{m.get('lig')}\t{flag}\tkarar={dict(kar) or '-'}\tbos={len(AN.empty_fields(n))}")
-    summ = AN.research_summary(notes)
+    summ = AN.research_summary(notes, matches=matches)
     print(f"{a.tarih}: {summ['arastirilan']} araştırılmış / {summ['bos_kabuk']} boş kabuk (araştırılmış sayılmaz) / {summ['toplam']} not")
     if not notes:
         print(f"{a.tarih} için not yok")

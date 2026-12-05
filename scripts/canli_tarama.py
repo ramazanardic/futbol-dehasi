@@ -23,9 +23,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot import settings as S  # noqa: E402
-from quantfoot.data import fotmob as fmb  # noqa: E402
 from quantfoot.data import live_scan as ls  # noqa: E402
-from quantfoot.data.match_dossier import CachedHttp  # noqa: E402
 from quantfoot.paths import ai_area, atomic_write_json  # noqa: E402
 
 UA = {"User-Agent": "QuantFoot/3.0 (kisisel arastirma; okuma)", "Accept": "application/json"}
@@ -86,9 +84,9 @@ def annotate_banko(ops: list[dict]) -> None:
 
 
 def scan_once(args: argparse.Namespace, folder: Path, fetch=_get, now: dt.datetime | None = None,
-              fotmob: "fmb.FotMob | None" = None) -> tuple[list[dict], dict]:
+              fotmob=None) -> tuple[list[dict], dict]:
     now = now or dt.datetime.now(S.TSI)
-    stats = {"nesine_live": 0, "espn_live": 0, "fotmob_live": 0, "matched": 0, "priced": 0, "opportunities": 0, "new": 0}
+    stats = {"nesine_live": 0, "espn_live": 0, "matched": 0, "priced": 0, "opportunities": 0, "new": 0}
     live = fetch(ls.NESINE_LIVE_URL, None, 15.0)
     if not live:
         stats["error"] = "Nesine canlı bülten okunamadı"
@@ -98,18 +96,9 @@ def scan_once(args: argparse.Namespace, folder: Path, fetch=_get, now: dt.dateti
     espn = ls.parse_espn_scoreboard(fetch(ls.ESPN_SCOREBOARD, None, 15.0) or {})
     stats["espn_live"] = len(espn)
     pre = load_prematch(folder, now.timestamp(), fetch)
-    fm_live: list[dict] | None = None
-    detail_calls = 0
     ops: list[dict] = []
     for e in nes:
         lv = ls.match_live(e, espn)
-        if not lv and fotmob is not None:
-            if fm_live is None:
-                fm_live = fmb.parse_matches(fotmob.matches_on(now.date(), ttl_s=60) or {}, live_only=True)
-                stats["fotmob_live"] = len(fm_live)
-            m = ls.match_live(e, fm_live)
-            if m:
-                lv = {"fotmob": m}
         if not lv:
             continue
         stats["matched"] += 1
@@ -117,18 +106,8 @@ def scan_once(args: argparse.Namespace, folder: Path, fetch=_get, now: dt.dateti
         lam = ls.prematch_lambdas(pm, lv.get("espn_odds"))
         if not lam:
             continue
-        if "fotmob" in lv:
-            det = None
-            if detail_calls < args.fotmob_detay:
-                det = fotmob.details(lv["fotmob"]["id"], ttl_s=240)
-                detail_calls += 1
-            lv = ls.live_from_fotmob(lv["fotmob"], det)
-            if lv is None:
-                continue
-            st = lv["stats"]
-        else:
-            summ = fetch(ls.ESPN_SUMMARY, {"event": lv["event_id"]}, 10.0)
-            st = ls.parse_espn_summary(summ or {}, lv["home_id"], lv["away_id"])
+        summ = fetch(ls.ESPN_SUMMARY, {"event": lv["event_id"]}, 10.0)
+        st = ls.parse_espn_summary(summ or {}, lv["home_id"], lv["away_id"])
         stats["priced"] += 1
         ops += ls.evaluate(e, lv, lam, st, min_ev=args.min_ev, reserve=args.canli_rezerv,
                            kelly_mult=S.KELLY_MULTIPLIER, cap_frac=args.kupon_limit_oran,
@@ -160,7 +139,6 @@ def main() -> None:
     ap.add_argument("--canli-rezerv", type=float, default=None,
                     help="canlı için ayrılan kasa (TL); verilmezse canli/rezerv.json (kupon_politikasi.py yazar)")
     ap.add_argument("--kupon-limit-oran", type=float, default=S.STAKE_COUPON_FRAC, help="tek bahis en çok rezerv oranı")
-    ap.add_argument("--fotmob-detay", type=int, default=8, help="tarama başına en çok FotMob maç ayrıntısı isteği")
     ap.add_argument("--ayrintili", action="store_true")
     args = ap.parse_args()
     folder = ai_area() / "canli"
@@ -171,12 +149,11 @@ def main() -> None:
     end = time.time() + args.sure * 60
     while True:
         t0 = time.time()
-        fm = fmb.FotMob(CachedHttp(folder / "onbellek"), delay_s=0.5) if fmb.enabled() else None
-        fresh, stats = scan_once(args, folder, fotmob=fm)
+        fresh, stats = scan_once(args, folder)
         if stats.get("error"):
             print(f"Tarama yapılamadı: {stats['error']}")
         elif not fresh:
-            print("Fırsat yok" + (f" (Nesine canlı {stats['nesine_live']}, eşleşen (ESPN/FotMob) {stats['matched']}, "
+            print("Fırsat yok" + (f" (Nesine canlı {stats['nesine_live']}, eşleşen (ESPN) {stats['matched']}, "
                                   f"fiyatlanan {stats['priced']})" if args.ayrintili else ""))
         else:
             for o in fresh:

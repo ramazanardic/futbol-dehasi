@@ -20,7 +20,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from quantfoot.data.fotmob import confirmed_starting_xis
+from quantfoot.data.disabled_sources import discard_fotmob_research, note_has_fotmob_source, without_fotmob_note
 from quantfoot.paths import ai_area
 
 SCHEMA_VERSION = 1
@@ -115,7 +115,7 @@ def from_match(m: dict, day: str) -> dict[str, Any]:
     """``nesine_global`` maç kaydı (+ ``research`` / ``research["web"]``) -> not. Bilinmeyen alan boş kalır."""
     note = empty_note(day, m.get("code"), m.get("home", ""), m.get("away", ""), m.get("kickoff_iso") or m.get("kickoff"),
                       m.get("league"))
-    res = m.get("research") or {}
+    res = discard_fotmob_research(m).get("research") or {}
     web = res.get("web") or {}
     wteams = web.get("takimlar") or {}
     for side, key in (("home", "ev"), ("away", "dep")):
@@ -137,13 +137,6 @@ def from_match(m: dict, day: str) -> dict[str, Any]:
             if tm_rows:
                 seen_tm = set()
                 t["kesin_eksik"] = [x for x in tm_rows if x.get("oyuncu") and not (x["oyuncu"] in seen_tm or seen_tm.add(x["oyuncu"]))]
-        fm_lu = (res.get("fotmob") or {}).get(f"{side}_lineup") or {}
-        if not (t.get("muhtemel_11") or {}).get("durum") and isinstance(fm_lu, dict) and fm_lu.get("starters"):
-            t["muhtemel_11"] = {
-                "durum": "aciklandi" if confirmed_starting_xis(res.get("fotmob")) else "tahmini",
-                "kaynak": "FotMob",
-                "oyuncular": list(fm_lu["starters"])[:11],
-            }
         if rt.get("rest_days") is not None:
             t["rotasyon"]["dinlenme_gun"] = rt["rest_days"]
         mot = (res.get("motivation") or {}).get(side)
@@ -212,6 +205,8 @@ def validate(note: dict[str, Any]) -> list[str]:
             errs.append(f"bacak_kararlari[{i}]: {d.get('karar')} için gerekçe zorunlu")
         if any(k in d for k in ("p", "olasilik", "p_yeni", "oran")):
             errs.append(f"bacak_kararlari[{i}]: not olasılık/oran taşıyamaz")
+    if note_has_fotmob_source(note):
+        errs.append("FotMob kaynaklı yeni araştırma girdileri kabul edilmez.")
     for i, s in enumerate(note.get("kaynaklar") or []):
         if not str(s.get("url") or "").startswith(("http://", "https://")):
             errs.append(f"kaynaklar[{i}].url geçersiz")
@@ -261,6 +256,7 @@ def is_researched(note: dict[str, Any] | None) -> bool:
     """
     if not note:
         return False
+    note = without_fotmob_note(note)
     if any(d.get("karar") in DECISIONS for d in (note.get("bacak_kararlari") or [])):
         return True
     writers = {str(x).strip() for x in (note.get("dolduran") or []) if str(x).strip()}
@@ -429,8 +425,12 @@ def matches_fixture(note: dict | None, match: dict) -> bool:
                     for a, b in (("ev", "home"), ("dep", "away"))))
 
 
-def load_day(day: str, root: Path | None = None, *, matches: list[dict] | None = None) -> dict[str, dict[str, Any]]:
-    """Readable notes, optionally restricted to the actual current fixtures."""
+def load_day(day: str, root: Path | None = None, *, matches: list[dict] | None = None,
+             ortak_root: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Readable notes, optionally restricted to the actual current fixtures.
+
+    ``matches`` verilince (hat kullanımı) ortak araştırma alanındaki doğrulanmış olgular da nota bindirilir
+    (``ortak_arastirma.overlay_day``): yalnız veto/uyarı alanları, P değişmez."""
     by_code = {str(m["code"]): m for m in matches} if matches is not None else None
     d = day_dir(day, root)
     out: dict[str, dict[str, Any]] = {}
@@ -441,6 +441,10 @@ def load_day(day: str, root: Path | None = None, *, matches: list[dict] | None =
         code = str(n["mac"]["kod"])
         if by_code is None or (code in by_code and matches_fixture(n, by_code[code])):
             out[code] = n
+    if matches is not None:
+        from quantfoot.data import ortak_arastirma as ORT
+
+        out = ORT.overlay_day(out, day, matches, ortak_root)
     return out
 
 
@@ -452,6 +456,7 @@ def leg_verdict(note: dict[str, Any] | None, leg_name: str) -> dict[str, Any]:
     ``karar_yok`` (davranış değişmez). Bu fonksiyon olasılığa/orana dokunmaz."""
     if not is_researched(note):
         return {"durum": "not_yok", "gerekce": None}
+    note = without_fotmob_note(note)
     name = normalize_selection(leg_name)
     hits = [d for d in note.get("bacak_kararlari") or []
             if d.get("karar") in DECISIONS and normalize_selection(d.get("secim")) in (name, ALL_LEGS)]
@@ -474,7 +479,7 @@ def refresh(auto: dict[str, Any], existing: dict[str, Any] | None) -> dict[str, 
     """Yeni otomatik toplama ``auto``; daha önce dolu (AI'nin yazdığı) alanlar ``existing``'den korunur, boşlar yenilenir."""
     if not existing:
         return auto
-    keep = _prune(existing)
+    keep = _prune(without_fotmob_note(existing))
     keep.pop("bos_alanlar", None)
     out = _merge(auto, keep)
     out["olusturma"] = existing.get("olusturma") or auto["olusturma"]
@@ -482,14 +487,54 @@ def refresh(auto: dict[str, Any], existing: dict[str, Any] | None) -> dict[str, 
     return out
 
 
+AUTO_SOURCE_NOTE = "otomatik toplama"
+MIN_SOURCE_DOMAINS = 2   # aynı haberi okuyan iki yapay zekâ ikinci kanıt değildir: iki ayrı site gerekir
+MAX_NOTE_AGE_H = 48.0    # not, maçtan en fazla 48 saat önce yazılmış olmalı
+
+
+def source_domains(note: dict[str, Any] | None) -> set[str]:
+    """Yapay zekânın eklediği (otomatik toplanmamış ve FotMob dışı) geçerli http(s) kaynaklarının farklı alan adları."""
+    from urllib.parse import urlparse
+
+    clean = without_fotmob_note(note) if isinstance(note, dict) else {}
+    out: set[str] = set()
+    for s in (clean or {}).get("kaynaklar") or []:
+        if not isinstance(s, dict) or s.get("not") == AUTO_SOURCE_NOTE:
+            continue
+        url = str(s.get("url") or "").strip()
+        if not url.lower().startswith(("http://", "https://")):
+            continue
+        host = (urlparse(url).hostname or "").lower()
+        host = host[4:] if host.startswith("www.") else host
+        if "." in host:
+            out.add(host)
+    return out
+
+
+def is_sourced_research(note: dict[str, Any] | None, match: dict) -> bool:
+    """Orta büro kapısını açabilecek not: araştırılmış, en az iki farklı sitede kaynaklı ve maçtan önceki 48 saatte yazılmış."""
+    if not is_researched(note) or len(source_domains(note)) < MIN_SOURCE_DOMAINS:
+        return False
+    try:
+        written = dt.datetime.fromisoformat(str(note.get("guncelleme")))
+        kickoff = dt.datetime.fromisoformat(str(match.get("kickoff_iso")))
+    except ValueError:
+        return False
+    if written.utcoffset() is None or kickoff.utcoffset() is None:
+        return False
+    return dt.timedelta(0) <= kickoff - written <= dt.timedelta(hours=MAX_NOTE_AGE_H)
+
+
 def has_full_research(m: dict, note: dict[str, Any] | None = None) -> bool:
-    """ESPN, Transfermarkt, kullanıcı dosyası veya yapay zekânın internetten doldurduğu araştırma notu varsa True."""
-    r = m.get("research") or {}
+    """ESPN, Transfermarkt, kullanıcı dosyası veya kaynaklı yapay zekâ araştırma notu varsa True.
+
+    Kaynaksız, tek siteye dayanan ya da bayat bir yapay zekâ notu kapıyı açmaz (bilgi olarak işlenmeye devam eder)."""
+    r = discard_fotmob_research(m).get("research") or {}
     teams = r.get("teams") or {}
     tm = r.get("tm_absences") or {}
     if (teams.get("home") and teams.get("away")) or (tm.get("home") and tm.get("away")) or r.get("user_absences") or r.get("ai_note_researched"):
         return True
-    return bool(note is not None and matches_fixture(note, m) and is_researched(note))
+    return bool(note is not None and matches_fixture(note, m) and is_sourced_research(note, m))
 
 
 def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
@@ -499,8 +544,12 @@ def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
     """
     if note is None or not matches_fixture(note, m) or not is_researched(note):
         return False
+    note = without_fotmob_note(note)
     res = m.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
-    res["ai_note_researched"] = True
+    if is_sourced_research(note, m):
+        res["ai_note_researched"] = True
+    else:
+        res["ai_note_unsourced"] = True  # eksik/hakem bilgisi işlenir ama orta büro kapısını açmaz
     ai_abs: dict[str, dict[str, Any]] = {}
     takimlar = note.get("takimlar") or {}
     for ai_side, side in (("ev", "home"), ("dep", "away")):
@@ -518,18 +567,21 @@ def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
             neden = str(p.get("neden") or "").lower()
             onem = p.get("onem")
             is_gk = rol in ("GK", "GK1", "KALECI") or "gk1" in rol.lower() or (onem == 3 and "kaleci" in neden)
+            is_def = rol in ("DEF", "CB", "LB", "RB", "DF", "WB", "SAVUNMA", "STOPER", "BEK")
+            is_mid = rol in ("MID", "CDM", "CM", "CAM", "MF", "ORTA")
+            is_att = rol in ("ATT", "FW", "ST", "CF", "LW", "RW", "FORVET", "HÜCUM")
             if is_gk:
                 gk1_out = True
-            elif onem == 3 or "golcü" in neden or "top scorer" in neden:
+            elif "golcü" in neden or "top scorer" in neden or (onem == 3 and (is_att or not (is_def or is_mid))):
                 top_scorer_out = True
             if onem in (2, 3) or is_gk:
                 crit.append({"name": p.get("oyuncu"), "pos": p.get("rol"), "importance": "GK1" if is_gk else f"P{onem}"})
                 if not is_gk:
-                    if rol in ("DEF", "CB", "LB", "RB", "DF", "SAVUNMA", "STOPER"):
+                    if is_def:
                         def_core_out += 1
-                    elif rol in ("MID", "CDM", "CM", "CAM", "MF", "ORTA"):
+                    elif is_mid:
                         mid_core_out += 1
-                    elif rol in ("ATT", "FW", "ST", "LW", "RW", "FORVET"):
+                    elif is_att:
                         att_core_out += 1
         muh = t.get("muhtemel_11") or {}
         ai_abs[side] = {

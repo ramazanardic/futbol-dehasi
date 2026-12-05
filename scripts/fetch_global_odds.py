@@ -35,10 +35,23 @@ import tempfile
 import time
 
 import requests
+from requests.adapters import HTTPAdapter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "global_odds" / "latest"
 UA = {"User-Agent": "Mozilla/5.0 (QuantFoot research; contact via repository)"}
+
+
+def _build_session(pool_size: int = 16) -> requests.Session:
+    sess = requests.Session()
+    sess.headers.update(UA)
+    adapter = HTTPAdapter(pool_connections=pool_size, pool_maxsize=pool_size)
+    sess.mount("https://", adapter)
+    sess.mount("http://", adapter)
+    return sess
+
+
+_HTTP_SESSION = _build_session()
 FD_FILES = {
     "fixtures.csv": "https://www.football-data.co.uk/fixtures.csv",
     "new_league_fixtures.csv": "https://www.football-data.co.uk/new_league_fixtures.csv",
@@ -65,6 +78,8 @@ DIRECT_TYPES = {"OVER_UNDER", "BTTS", "DOUBLE_CHANCE", "ODD_EVEN", "SCORE_RANGE"
 MAX_SPREAD = 0.04  # widest acceptable bid/offer spread (4 percentage points) for an exchange reference
 
 DEADLINE = time.monotonic() + 11 * 60  # hard time budget for the whole run (seconds)
+SEASON_HISTORY_RESERVE_S = 120.0  # time reserved in full mode for football-data season_2627 + new_leagues CSVs
+_SMARKETS_RESERVE_S = 0.0
 
 
 def _say(msg: str) -> None:
@@ -79,17 +94,23 @@ LOG: dict = {"started_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec=
 
 
 def _get(url: str, **params) -> requests.Response:
-    for attempt in range(3):
+    for attempt in range(4):
         if _time_left() < 5:
             raise TimeoutError("time budget exhausted")
         try:
-            r = requests.get(url, params=params or None, headers=UA, timeout=(10, 20))
+            r = _HTTP_SESSION.get(url, params=params or None, headers=UA, timeout=(10, 20))
             if r.status_code == 429:
-                time.sleep(5 * (attempt + 1))
+                retry = r.headers.get("Retry-After") or r.headers.get("x-ratelimit-reset")
+                try:
+                    wait = min(max(float(retry), 1.0), max(1.0, min(65.0, _time_left() - 6.0)))
+                except (TypeError, ValueError):
+                    wait = min(5.0 * (attempt + 1), max(1.0, _time_left() - 6.0))
+                if wait > 0:
+                    time.sleep(wait)
                 continue
             return r
         except requests.RequestException as exc:
-            if attempt == 2:
+            if attempt == 3:
                 raise
             LOG["errors"].append(f"retry {url}: {exc}")
             logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
@@ -258,7 +279,7 @@ def fetch_season_history(
     saved_files = 0
     total_rows = 0
     for div in divisions:
-        if _time_left() < 60:
+        if _time_left() < 15:
             LOG["errors"].append(f"season_history {season_code}: time budget reached at {div}")
             break
         url = FD_SEASON_URL.format(season=season_code, div=div)
@@ -299,7 +320,7 @@ def fetch_new_league_history(
     dest.mkdir(parents=True, exist_ok=True)
     saved = rows_total = 0
     for code in (codes or NEW_LEAGUES):
-        if _time_left() < 60:
+        if _time_left() < 15:
             LOG["errors"].append(f"new_league_history: time budget reached at {code}")
             break
         try:
@@ -350,14 +371,16 @@ def _chunks(items: list, n: int):
         yield items[i:i + n]
 
 
-def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None = None, direct_hours: float = 36.0) -> list[dict]:
+def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None = None,
+             direct_hours: float = 36.0, reserve_s: float | None = None) -> list[dict]:
+    res_s = _SMARKETS_RESERVE_S if reserve_s is None else reserve_s
     now = dt.datetime.now(dt.timezone.utc)
     horizon = now + (dt.timedelta(hours=window_hours) if window_hours else dt.timedelta(days=days))
     # Query in 6-hour windows: a single sorted query stops at ~600 events, which silently dropped every
     # match after Saturday afternoon. Each window is paginated and events are de-duplicated by id.
     events, seen_ids = [], set()
     start = now
-    while start < horizon and len(events) < max_events and _time_left() > 120:
+    while start < horizon and len(events) < max_events and _time_left() > 120 + res_s:
         end = min(start + dt.timedelta(hours=6), horizon)
         url = f"{SMARKETS}/events/"
         params = {"type": "football_match", "state": "upcoming", "limit": 300, "sort": "start_datetime,id",
@@ -390,7 +413,7 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
 
     markets = []
     for ids in _chunks(list(by_event), 50):
-        if _time_left() < 60:
+        if _time_left() < 60 + res_s:
             LOG["errors"].append("smarkets: time budget reached while fetching markets")
             break
         r = _get(f"{SMARKETS}/events/{','.join(ids)}/markets/")
@@ -439,16 +462,26 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
         ev = by_event.get(str(m.get("event_id"))) or {}
         return (kind == "direct", ev.get("start_datetime") or "")
 
-    for ids in _chunks(sorted(wanted, key=_order), 50):
-        if _time_left() < 30:
+    # 100-market chunks halve HTTP requests against Smarkets' 60 req/min rate limit;
+    # query /quotes/ first so chunks with zero two-sided bids/offers skip /contracts/.
+    for ids in _chunks(sorted(wanted, key=_order), 100):
+        if _time_left() < 30 + res_s:
             LOG["errors"].append("smarkets: time budget reached while fetching quotes")
             break
+        rq = _get(f"{SMARKETS}/markets/{','.join(ids)}/quotes/")
+        if rq.status_code != 200:
+            continue
+        chunk_quotes = rq.json()
+        has_two_sided = any(
+            isinstance(q, dict) and q.get("bids") and q.get("offers")
+            for q in chunk_quotes.values()
+        )
+        if not has_two_sided:
+            continue
+        quotes.update(chunk_quotes)
         rc = _get(f"{SMARKETS}/markets/{','.join(ids)}/contracts/")
         if rc.status_code == 200:
             contracts += rc.json().get("contracts", [])
-        rq = _get(f"{SMARKETS}/markets/{','.join(ids)}/quotes/")
-        if rq.status_code == 200:
-            quotes.update(rq.json())
     LOG["counts"]["smarkets_contracts"] = len(contracts)
     if contracts:
         LOG["samples"]["smarkets_contract"] = contracts[0]
@@ -710,15 +743,21 @@ def main() -> None:
     degraded: set[str] = set()
     providers = ((football_data, {"Pinnacle (football-data)", "Betfair Borsası (football-data)"}),
                  (matchbook, {"Matchbook (borsa)"}), (smarkets, {"Smarkets (borsa)"}))
+    global _SMARKETS_RESERVE_S
     for fn, sources in providers:  # Smarkets last: it is the one trimmed by the time budget
         errors_before = len(LOG["errors"])
         _say(f"--- {fn.__name__} (time left {_time_left():.0f}s)")
+        prev_reserve = _SMARKETS_RESERVE_S
+        if fn is smarkets:
+            _SMARKETS_RESERVE_S = SEASON_HISTORY_RESERVE_S
         try:
             refs += fn()
         except Exception as exc:  # keep the other source if one fails
             LOG["errors"].append(f"{fn.__name__}: {type(exc).__name__}: {exc}")
             logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
             _say(f"{fn.__name__} failed: {type(exc).__name__}: {exc}")
+        finally:
+            _SMARKETS_RESERVE_S = prev_reserve
         if len(LOG["errors"]) > errors_before:
             degraded.update(sources)
     # Give the live providers the first use of the time budget; publish only the

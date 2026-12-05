@@ -558,7 +558,6 @@ def build_match_scouting_report(rec: Mapping[str, Any]) -> MatchScoutingReport |
     hs = res.get("half_split") or {}
     tm = res.get("tm_absences") or {}
     ua = res.get("user_absences") or {}
-    fm = res.get("fotmob") or {}
 
     h_units = build_team_unit_ratings(
         home_name,
@@ -568,7 +567,6 @@ def build_match_scouting_report(rec: Mapping[str, Any]) -> MatchScoutingReport |
         half_side=hs.get("home") if isinstance(hs, Mapping) else None,
         tm_side=tm.get("home") if isinstance(tm, Mapping) else None,
         ua_side=ua.get("home") if isinstance(ua, Mapping) else None,
-        fotmob_side=fm.get("home_lineup") if isinstance(fm, Mapping) else None,
     )
     a_units = build_team_unit_ratings(
         away_name,
@@ -578,7 +576,6 @@ def build_match_scouting_report(rec: Mapping[str, Any]) -> MatchScoutingReport |
         half_side=hs.get("away") if isinstance(hs, Mapping) else None,
         tm_side=tm.get("away") if isinstance(tm, Mapping) else None,
         ua_side=ua.get("away") if isinstance(ua, Mapping) else None,
-        fotmob_side=fm.get("away_lineup") if isinstance(fm, Mapping) else None,
     )
 
     # Unit-vs-Unit Matchups (in rating points, typically -35..+35)

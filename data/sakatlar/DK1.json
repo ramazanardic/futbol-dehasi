@@ -2,15 +2,6 @@
  "code": "DK1",
  "ok": true,
  "clubs": {
-  "1063": {
-   "club_id": "1063",
-   "name": "Viborg FF",
-   "rank": 3,
-   "played": 16,
-   "gd": "11",
-   "points": 30,
-   "league_code": "DK1"
-  },
   "2778": {
    "club_id": "2778",
    "name": "FC Nordsjaelland",
@@ -101,6 +92,15 @@
    "points": 11,
    "league_code": "DK1"
   },
+  "1063": {
+   "club_id": "1063",
+   "name": "Viborg FF",
+   "rank": 3,
+   "played": 16,
+   "gd": "11",
+   "points": 30,
+   "league_code": "DK1"
+  },
   "2414": {
    "club_id": "2414",
    "name": "AC Horsens",
@@ -112,36 +112,6 @@
   }
  },
  "injuries": {
-  "1063": [
-   {
-    "name": "Jeppe Grønning",
-    "pos": "Ön Libero",
-    "reason": "Göğüs sakatlığı",
-    "mv_eur": 100000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mohamed Iyadh Riahi",
-    "pos": "Sağ Bek",
-    "reason": "Diz ameliyatı",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tim Freriks",
-    "pos": "Santrafor",
-    "reason": "Darbe",
-    "mv_eur": 550000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Yonis Njoh",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 550000.0,
-    "is_gk": false
-   }
-  ],
   "2778": [
    {
     "name": "Alexander Lind",
@@ -393,6 +363,29 @@
     "is_gk": true
    }
   ],
+  "1063": [
+   {
+    "name": "Mohamed Iyadh Riahi",
+    "pos": "Sağ Bek",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tim Freriks",
+    "pos": "Santrafor",
+    "reason": "Darbe",
+    "mv_eur": 550000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Yonis Njoh",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 550000.0,
+    "is_gk": false
+   }
+  ],
   "2414": [
    {
     "name": "Christian Vestergaard",
@@ -440,5 +433,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-05T12:36:52+00:00"
+ "fetched_utc": "2026-12-04T13:53:10+00:00"
 }

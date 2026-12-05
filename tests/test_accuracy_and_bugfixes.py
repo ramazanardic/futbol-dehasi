@@ -214,8 +214,8 @@ def test_gunluk_analiz_best_pick_prefers_clean_lower_vig_direct_over_heavy_vig_t
                 "market": "3,5 Gol Alt/Üst",
                 "selection": "Alt",
                 "fair_prob": 0.66,
-                "odds": 1.38,
-                "ev": -0.089,
+                "odds": 1.60,  # 5 Ara: kâr tabanı (EV ≥ −%3) geçecek fiyat
+                "ev": 0.056,
                 "direct": True,
             },
         ],

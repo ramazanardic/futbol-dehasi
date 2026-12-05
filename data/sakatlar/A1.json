@@ -6,9 +6,9 @@
    "club_id": "409",
    "name": "Red Bull Salzburg",
    "rank": 2,
-   "played": 15,
-   "gd": "28",
-   "points": 34,
+   "played": 14,
+   "gd": "23",
+   "points": 31,
    "league_code": "A1"
   },
   "413": {
@@ -47,15 +47,6 @@
    "points": 14,
    "league_code": "A1"
   },
-  "14": {
-   "club_id": "14",
-   "name": "FK Austria Wien",
-   "rank": 9,
-   "played": 14,
-   "gd": "-8",
-   "points": 14,
-   "league_code": "A1"
-  },
   "316": {
    "club_id": "316",
    "name": "Grazer AK 1902",
@@ -63,6 +54,15 @@
    "played": 14,
    "gd": "-24",
    "points": 10,
+   "league_code": "A1"
+  },
+  "14": {
+   "club_id": "14",
+   "name": "FK Austria Wien",
+   "rank": 9,
+   "played": 14,
+   "gd": "-8",
+   "points": 14,
    "league_code": "A1"
   },
   "4467": {
@@ -83,6 +83,15 @@
    "points": 20,
    "league_code": "A1"
   },
+  "3551": {
+   "club_id": "3551",
+   "name": "SCR Altach",
+   "rank": 7,
+   "played": 14,
+   "gd": "-7",
+   "points": 16,
+   "league_code": "A1"
+  },
   "170": {
    "club_id": "170",
    "name": "SK Rapid Wien",
@@ -98,15 +107,6 @@
    "rank": 8,
    "played": 14,
    "gd": "-3",
-   "points": 16,
-   "league_code": "A1"
-  },
-  "3551": {
-   "club_id": "3551",
-   "name": "SCR Altach",
-   "rank": 7,
-   "played": 15,
-   "gd": "-12",
    "points": 16,
    "league_code": "A1"
   }
@@ -262,22 +262,6 @@
     "is_gk": false
    }
   ],
-  "14": [
-   {
-    "name": "Philipp Wiesinger",
-    "pos": "Stoper",
-    "reason": "Kas problemleri",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Manprit Sarkaria",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   }
-  ],
   "316": [
    {
     "name": "Tobias Koch",
@@ -298,6 +282,22 @@
     "pos": "Stoper",
     "reason": "Syndesmosis bağ kısmi yırtığı",
     "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "14": [
+   {
+    "name": "Philipp Wiesinger",
+    "pos": "Stoper",
+    "reason": "Kas problemleri",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Manprit Sarkaria",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
     "is_gk": false
    }
   ],
@@ -340,6 +340,15 @@
     "is_gk": true
    }
   ],
+  "3551": [
+   {
+    "name": "Marko Raguz",
+    "pos": "Santrafor",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   }
+  ],
   "170": [
    {
     "name": "Martin Ndzie",
@@ -377,17 +386,8 @@
     "until": "7 Ara 2026",
     "is_gk": false
    }
-  ],
-  "3551": [
-   {
-    "name": "Filip Milojevic",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "14 Ara 2026",
-    "is_gk": false
-   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-05T12:36:41+00:00"
+ "fetched_utc": "2026-12-04T13:53:04+00:00"
 }

@@ -1,0 +1,43 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:44:43+03:00",
+ "mac": {
+  "nesine_kodu": 3353503,
+  "ev": "E. Frankfurt",
+  "deplasman": "Werder Bremen",
+  "kickoff_iso": "2026-12-05T20:30:00+03:00",
+  "lig": "Almanya Bundesliga"
+ },
+ "olgular": [
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Oscar Hojlund",
+    "durum": "supheli",
+    "rol": "MID",
+    "onem": 2,
+    "neden": "knee problem vs Dortmund"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/preview/frankfurt-vs-werder-bremen-prediction-team-news-lineups_610457.html",
+   "alinti": "Oscar Hojlund is also a doubt after being forced off against Dortmund with a knee problem",
+   "erisim_zamani": "2026-12-05T15:44:43+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": "Frankfurt evinde son 4 resmi maçı kazandı (10 gol atıp 3 gol yedi)",
+   "kaynak_url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/preview/frankfurt-vs-werder-bremen-prediction-team-news-lineups_610457.html",
+   "alinti": "they have won each of their last four competitive matches at Deustche Bank Park, scoring 10 goals, conceding just three, and keeping two clean sheets in the process.",
+   "erisim_zamani": "2026-12-05T15:44:43+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

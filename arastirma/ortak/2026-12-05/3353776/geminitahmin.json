@@ -1,0 +1,91 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3353776,
+  "ev": "Napoli",
+  "deplasman": "Lecce",
+  "kickoff_iso": "2026-12-05T22:45:00+03:00",
+  "lig": "İtalya Serie A"
+ },
+ "olgular": [
+  {
+   "alan": "kaleci_durumu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alex Meret",
+    "durum": "oynamiyor",
+    "rol": "GK",
+    "onem": 3,
+    "neden": "sakatlık"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-lecce-prediction-team-news-lineups_610428.html",
+   "alinti": "Once again, Alex Meret, Alisson Santos, Stanislav Lobotka, Alessandro Buongiorno and Antonio Vergara are all unavailable.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Stanislav Lobotka",
+    "durum": "oynamiyor",
+    "rol": "MID",
+    "onem": 3,
+    "neden": "sakatlık"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-lecce-prediction-team-news-lineups_610428.html",
+   "alinti": "Once again, Alex Meret, Alisson Santos, Stanislav Lobotka, Alessandro Buongiorno and Antonio Vergara are all unavailable.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alessandro Buongiorno",
+    "durum": "oynamiyor",
+    "rol": "DEF",
+    "onem": 3,
+    "neden": "sakatlık"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-lecce-prediction-team-news-lineups_610428.html",
+   "alinti": "Once again, Alex Meret, Alisson Santos, Stanislav Lobotka, Alessandro Buongiorno and Antonio Vergara are all unavailable.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Kevin De Bruyne",
+    "durum": "supheli",
+    "rol": "MID",
+    "onem": 3,
+    "neden": "kas yorgunluğu"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-lecce-prediction-team-news-lineups_610428.html",
+   "alinti": "Napoli may be missing Kevin De Bruyne again",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Danilo Veiga",
+    "durum": "oynamiyor",
+    "rol": "DEF",
+    "onem": 2,
+    "neden": "kart cezası"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-lecce-prediction-team-news-lineups_610428.html",
+   "alinti": "Meanwhile, Lecce will travel without suspended right-back Danilo Veiga, plus injured trio Santiago Pierotti, Ivan Ilic and Mohamed Kaba.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku",
+  "hakem",
+  "hava_zemin"
+ ]
+}

@@ -6,7 +6,7 @@ can never be priced one way and settled another.
 Bets settle on the 90-minute score: ESPN period line scores give HT = 1st period and
 90' = 1st + 2nd period, so extra time and penalties are excluded.
 Corner and card markets are settled only when a source actually reports the counts
-(ESPN boxscore, FotMob details, or local football-data.co.uk season CSVs). Missing
+(ESPN boxscore or local football-data.co.uk season CSVs). Missing
 stats stay unknown (None); they are never assumed to be zero.
 """
 
@@ -23,6 +23,7 @@ import numpy as np
 import requests
 
 from quantfoot.data.arsiv import espn_completed_phase, espn_score_status
+from quantfoot.data.disabled_sources import is_fotmob
 from quantfoot.data.espn_goal_timeline import check_half_score
 from quantfoot.data.fixture_time import fixture_time, result_matches_fixture
 from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution
@@ -165,11 +166,13 @@ def settle_bet(name: str, ht, ft90, *, stats: dict | None = None) -> BetResult |
 
 def settle_result(name: str, result: dict | None) -> BetResult | None:
     """Use only an explicitly completed, non-conflicting result with an actual 90-minute score."""
-    if not result or result.get("completed") is not True or result.get("result_conflict"):
+    if (not result or result.get("completed") is not True or result.get("result_conflict")
+            or is_fotmob(result.get("result_source")) or is_fotmob(result.get("source"))):
         return None
     if str(result.get("status") or "").upper() in _UNSETTLED:
         return None
-    return settle_bet(name, result.get("ht"), result.get("ft90"), stats=result)
+    stats = None if is_fotmob(result.get("stats_source")) else result
+    return settle_bet(name, result.get("ht"), result.get("ft90"), stats=stats)
 
 
 def accumulator_return(legs: list[tuple[BetResult | None, float | None]], expected: int,
@@ -411,7 +414,7 @@ def parse_espn_boxscore(payload: dict) -> dict:
 
 def merge_stats(target: dict, source: dict | None) -> dict:
     """Copy missing corner/card counts onto ``target`` without touching scores."""
-    if not source:
+    if not source or any(is_fotmob(source.get(k)) for k in ("stats_source", "result_source", "source")):
         return target
     for key in _STAT_KEYS:
         pair = _pair(source.get(key))

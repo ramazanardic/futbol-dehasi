@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derin_arastirma as dr  # noqa: E402
 
 sys.path.insert(0, str(dr.ROOT / "src"))
+from quantfoot.data.disabled_sources import discard_fotmob_snapshot
 from quantfoot.data.fixture_time import fixture_time, recorded_kickoff  # noqa: E402
 from filelock import FileLock  # noqa: E402
 from quantfoot.evaluation.research_binding import match_basis  # noqa: E402
@@ -165,7 +166,7 @@ def in_window(kickoff: str, window: str | None) -> bool:
 
 def research_day(date: str, n_cand: int, workers: int = 2, window: str | None = None,
                  *, all_upcoming: bool = False) -> list[dict]:
-    data = json.loads((AREA / date / "nesine_global.json").read_text(encoding="utf-8"))
+    data = discard_fotmob_snapshot(json.loads((AREA / date / "nesine_global.json").read_text(encoding="utf-8")))
     now = dt.datetime.now(TSI)
     cutoff = now if all_upcoming else now + dt.timedelta(minutes=5)
     todo = [m for m in data["matches"]
@@ -224,6 +225,7 @@ FALLBACK_ALT_NOTE = "derin araştırma: önceki tercih geçmişle çelişti — 
 def _safe_direct_fallback(row: dict, league: str | None) -> dict | None:
     """Önceki tercih geçmişle çelişirse (⚠), ≥%62 ve politika eşiğine uyan en güvenli doğrudan alternatife geç."""
     from quantfoot.coupons.pazar_politikasi import policy_reason
+    from quantfoot.settings import VALUE_PICK_MIN_EV
 
     cands = []
     for x in row.get("legs") or []:
@@ -241,6 +243,8 @@ def _safe_direct_fallback(row: dict, league: str | None) -> dict | None:
             continue
         if odds_f < MIN_ODDS or prob_f < 0.62:
             continue
+        if prob_f * odds_f - 1 < VALUE_PICK_MIN_EV:
+            continue  # 5 Ara: yedek de kâr tabanına uyar; geçen yoksa "uygun değer yok"
         if policy_reason(name, prob_f, league, banko=False) is not None:
             continue
         rank = 2 if verdict.startswith("✓") else 1 if verdict.startswith("~") else 0

@@ -2,6 +2,24 @@
  "code": "IT2",
  "ok": true,
  "clubs": {
+  "4172": {
+   "club_id": "4172",
+   "name": "Pisa Sporting Club",
+   "rank": 7,
+   "played": 14,
+   "gd": "3",
+   "points": 20,
+   "league_code": "IT2"
+  },
+  "1038": {
+   "club_id": "1038",
+   "name": "Sampdoria",
+   "rank": 13,
+   "played": 14,
+   "gd": "-5",
+   "points": 17,
+   "league_code": "IT2"
+  },
   "2655": {
    "club_id": "2655",
    "name": "LR Vicenza",
@@ -11,28 +29,10 @@
    "points": 11,
    "league_code": "IT2"
   },
-  "1038": {
-   "club_id": "1038",
-   "name": "Sampdoria",
-   "rank": 13,
-   "played": 15,
-   "gd": "-7",
-   "points": 17,
-   "league_code": "IT2"
-  },
-  "4172": {
-   "club_id": "4172",
-   "name": "Pisa Sporting Club",
-   "rank": 5,
-   "played": 15,
-   "gd": "5",
-   "points": 23,
-   "league_code": "IT2"
-  },
   "2331": {
    "club_id": "2331",
    "name": "US Avellino 1912",
-   "rank": 6,
+   "rank": 5,
    "played": 14,
    "gd": "8",
    "points": 22,
@@ -131,7 +131,7 @@
   "1429": {
    "club_id": "1429",
    "name": "Cesena FC",
-   "rank": 7,
+   "rank": 6,
    "played": 14,
    "gd": "4",
    "points": 22,
@@ -184,33 +184,26 @@
   }
  },
  "injuries": {
-  "2655": [
+  "4172": [
    {
-    "name": "Claudio Morra",
-    "pos": "Santrafor",
-    "reason": "Kas yorgunluğu",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Armand Rada",
-    "pos": "Ön Libero",
+    "name": "Rosen Bozhinov",
+    "pos": "Stoper",
     "reason": "Burkulma",
-    "mv_eur": 200000.0,
+    "mv_eur": 4000000.0,
     "is_gk": false
    },
    {
-    "name": "Filippo Alessio",
-    "pos": "Forvet Arkası",
-    "reason": "Kas yaralanması",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Frank Tsadjout",
+    "name": "Andrea Petagna",
     "pos": "Santrafor",
-    "reason": "Ameliyat",
-    "mv_eur": 300000.0,
+    "reason": "Alt baldır kas yırtığı",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mateus Lusuardi",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 700000.0,
     "is_gk": false
    }
   ],
@@ -272,19 +265,19 @@
     "is_gk": false
    }
   ],
-  "4172": [
+  "2655": [
    {
-    "name": "Andrea Petagna",
-    "pos": "Santrafor",
-    "reason": "Alt baldır kas yırtığı",
-    "mv_eur": 700000.0,
+    "name": "Filippo Alessio",
+    "pos": "Forvet Arkası",
+    "reason": "Kas yaralanması",
+    "mv_eur": 600000.0,
     "is_gk": false
    },
    {
-    "name": "Mateus Lusuardi",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 700000.0,
+    "name": "Frank Tsadjout",
+    "pos": "Santrafor",
+    "reason": "Ameliyat",
+    "mv_eur": 300000.0,
     "is_gk": false
    }
   ],
@@ -315,6 +308,13 @@
     "pos": "Santrafor",
     "reason": "Alt baldır kas yırtığı",
     "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Daniel Fila",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1600000.0,
     "is_gk": false
    }
   ],
@@ -472,13 +472,6 @@
   ],
   "276": [
    {
-    "name": "Tomas Suslov",
-    "pos": "On Numara",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
     "name": "Mattia Compagnon",
     "pos": "Sağ Kanat",
     "reason": "Diz yan bağ yırtığı",
@@ -531,6 +524,15 @@
   ]
  },
  "suspensions": {
+  "1038": [
+   {
+    "name": "Filippo Delli Carri",
+    "pos": "Stoper",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "5 Ara 2026",
+    "is_gk": false
+   }
+  ],
   "5587": [
    {
     "name": "Thomas Battistella",
@@ -583,5 +585,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-05T12:35:05+00:00"
+ "fetched_utc": "2026-12-04T13:51:08+00:00"
 }

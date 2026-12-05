@@ -24,9 +24,18 @@
    "club_id": "31",
    "name": "Liverpool FC",
    "rank": 3,
-   "played": 14,
+   "played": 13,
    "gd": "9",
-   "points": 26,
+   "points": 25,
+   "league_code": "GB1"
+  },
+  "405": {
+   "club_id": "405",
+   "name": "Aston Villa",
+   "rank": 12,
+   "played": 13,
+   "gd": "-2",
+   "points": 18,
    "league_code": "GB1"
   },
   "11": {
@@ -56,15 +65,6 @@
    "points": 9,
    "league_code": "GB1"
   },
-  "148": {
-   "club_id": "148",
-   "name": "Tottenham Hotspur",
-   "rank": 9,
-   "played": 13,
-   "gd": "3",
-   "points": 19,
-   "league_code": "GB1"
-  },
   "281": {
    "club_id": "281",
    "name": "Manchester City",
@@ -72,6 +72,15 @@
    "played": 13,
    "gd": "10",
    "points": 26,
+   "league_code": "GB1"
+  },
+  "148": {
+   "club_id": "148",
+   "name": "Tottenham Hotspur",
+   "rank": 8,
+   "played": 13,
+   "gd": "3",
+   "points": 19,
    "league_code": "GB1"
   },
   "3008": {
@@ -104,10 +113,10 @@
   "631": {
    "club_id": "631",
    "name": "Chelsea FC",
-   "rank": 8,
-   "played": 14,
+   "rank": 9,
+   "played": 13,
    "gd": "0",
-   "points": 20,
+   "points": 19,
    "league_code": "GB1"
   },
   "990": {
@@ -135,15 +144,6 @@
    "played": 13,
    "gd": "-17",
    "points": 7,
-   "league_code": "GB1"
-  },
-  "405": {
-   "club_id": "405",
-   "name": "Aston Villa",
-   "rank": 12,
-   "played": 13,
-   "gd": "-2",
-   "points": 18,
    "league_code": "GB1"
   },
   "399": {
@@ -193,6 +193,13 @@
     "is_gk": false
    },
    {
+    "name": "Emile Smith Rowe",
+    "pos": "On Numara",
+    "reason": "Bel problemleri",
+    "mv_eur": 17000000.0,
+    "is_gk": false
+   },
+   {
     "name": "Benjamin Lecomte",
     "pos": "Kaleci",
     "reason": "Aşil tendonu yırtığı",
@@ -213,6 +220,13 @@
     "pos": "Stoper",
     "reason": "Hasta",
     "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jaouen Hadjam",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 10000000.0,
     "is_gk": false
    },
    {
@@ -257,6 +271,22 @@
     "pos": "Stoper",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 25000000.0,
+    "is_gk": false
+   }
+  ],
+  "405": [
+   {
+    "name": "Victor Lindelöf",
+    "pos": "Stoper",
+    "reason": "Hasta",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Amadou Onana",
+    "pos": "Ön Libero",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 40000000.0,
     "is_gk": false
    }
   ],
@@ -322,6 +352,22 @@
     "is_gk": false
    }
   ],
+  "281": [
+   {
+    "name": "Matheus Nunes",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 45000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Antoine Semenyo",
+    "pos": "Sağ Kanat",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 80000000.0,
+    "is_gk": false
+   }
+  ],
   "148": [
    {
     "name": "Mathys Tel",
@@ -349,22 +395,6 @@
     "pos": "Sol Kanat",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 18000000.0,
-    "is_gk": false
-   }
-  ],
-  "281": [
-   {
-    "name": "Matheus Nunes",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 45000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Antoine Semenyo",
-    "pos": "Sağ Kanat",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 80000000.0,
     "is_gk": false
    }
   ],
@@ -487,15 +517,6 @@
     "is_gk": false
    }
   ],
-  "405": [
-   {
-    "name": "Amadou Onana",
-    "pos": "Ön Libero",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 40000000.0,
-    "is_gk": false
-   }
-  ],
   "399": [
    {
     "name": "Mateo Joseph",
@@ -525,5 +546,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-05T12:33:42+00:00"
+ "fetched_utc": "2026-12-04T13:49:53+00:00"
 }

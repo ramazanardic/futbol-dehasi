@@ -1,0 +1,43 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3353529,
+  "ev": "St. Mirren",
+  "deplasman": "Hearts",
+  "kickoff_iso": "2026-12-05T20:30:00+03:00",
+  "lig": "İskoçya Premiership"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Keanu Baccus",
+    "durum": "oynamiyor",
+    "rol": "MID",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/st-mirren/preview/st-mirren-vs-hearts-prediction-team-news-lineups_610398.html",
+   "alinti": "The Buddies are still likely to be without Nikolas Agrafiotis, Malik Dijksteel , Jonah Ayunga and Keanu Baccus due to injury, although all four are expected to return before the turn of the year.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "diger",
+   "takim": "dep",
+   "deger": "Hearts kadrosunda ~9 sakat oyuncu eksikliği sürüyor",
+   "kaynak_url": "https://www.sportsmole.co.uk/football/st-mirren/preview/st-mirren-vs-hearts-prediction-team-news-lineups_610398.html",
+   "alinti": "Hearts, meanwhile, have endured a lengthy injury list throughout the campaign, with Vrancken once again expected to be without as many as nine players",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

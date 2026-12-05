@@ -450,23 +450,30 @@ def evaluate_match_lineup_shock(
     teams = research.get("teams") or {}
     tm = research.get("tm_absences") or {}
     ua = research.get("user_absences") or {}
+    aa = research.get("ai_absences") or {}
     flags = research.get("flags") or []
 
-    def _side_counts(side: str) -> tuple[bool, bool, int]:
+    def _side_counts(side: str) -> tuple[bool, bool, int, int, int, int]:
         t = teams.get(side) or {}
         tm_s = tm.get(side) or {}
         ua_s = ua.get(side) or {}
-        gk_out = bool(t.get("goalkeeper_changed") or tm_s.get("gk1_out") or ua_s.get("gk_out"))
-        ts_out = bool(t.get("top_scorer_missing") or tm_s.get("top_scorer_out"))
+        aa_s = aa.get(side) or {}
+        gk_out = bool(t.get("goalkeeper_changed") or tm_s.get("gk1_out") or aa_s.get("gk1_out") or ua_s.get("gk_out"))
+        ts_out = bool(t.get("top_scorer_missing") or tm_s.get("top_scorer_out") or aa_s.get("top_scorer_out"))
         missing_regs = t.get("missing_regulars") or []
         extra = max(0, len(missing_regs) - int(bool(t.get("goalkeeper_changed"))) - int(bool(t.get("top_scorer_missing"))))
         if extra == 0 and tm_s.get("critical_absences"):
             extra = max(0, len(tm_s["critical_absences"]) - int(bool(tm_s.get("gk1_out"))) - int(bool(tm_s.get("top_scorer_out"))))
-        return gk_out, ts_out, extra
+        if extra == 0 and aa_s.get("critical_absences"):
+            extra = max(0, len(aa_s["critical_absences"]) - int(bool(aa_s.get("gk1_out"))) - int(bool(aa_s.get("top_scorer_out"))))
+        def_c = max(int(tm_s.get("def_core_out") or 0), int(aa_s.get("def_core_out") or 0))
+        mid_c = max(int(tm_s.get("mid_core_out") or 0), int(aa_s.get("mid_core_out") or 0))
+        att_c = max(int(tm_s.get("att_core_out") or 0), int(aa_s.get("att_core_out") or 0))
+        return gk_out, ts_out, extra, def_c, mid_c, att_c
 
-    h_gk, h_ts, h_ex = _side_counts("home")
-    a_gk, a_ts, a_ex = _side_counts("away")
-    if not (h_gk or h_ts or h_ex or a_gk or a_ts or a_ex):
+    h_gk, h_ts, h_ex, h_def, h_mid, h_att = _side_counts("home")
+    a_gk, a_ts, a_ex, a_def, a_mid, a_att = _side_counts("away")
+    if not (h_gk or h_ts or h_ex or h_def or h_mid or h_att or a_gk or a_ts or a_ex or a_def or a_mid or a_att):
         return None
 
     news_fresher = bool(research_block) or any("global fiyat ilk 11" in str(f).casefold().replace("i\u0307", "i") for f in flags)
@@ -479,6 +486,12 @@ def evaluate_match_lineup_shock(
         away_top_scorer_out=a_ts,
         home_other_starters_out=h_ex,
         away_other_starters_out=a_ex,
+        home_def_cluster_out=h_def,
+        away_def_cluster_out=a_def,
+        home_mid_cluster_out=h_mid,
+        away_mid_cluster_out=a_mid,
+        home_att_cluster_out=h_att,
+        away_att_cluster_out=a_att,
         news_fresher_than_odds=news_fresher,
     )
 

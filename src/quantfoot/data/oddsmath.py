@@ -63,6 +63,119 @@ TEAM_ALIASES: dict[str, str] = {
     "qpr": "queens park rangers",
     "psg": "paris saint germain",
     "pao": "panathinaikos",
+    "inter": "internazionale",
+    "inter milan": "internazionale",
+    "b leverkusen": "bayer leverkusen",
+    "bayer 04 leverkusen": "bayer leverkusen",
+    "leverkusen": "bayer leverkusen",
+    "m gladbach": "borussia monchengladbach",
+    "monchengladbach": "borussia monchengladbach",
+    "e frankfurt": "eintracht frankfurt",
+    "ein frankfurt": "eintracht frankfurt",
+    "nottingham f": "nottingham forest",
+    "nottm forest": "nottingham forest",
+    "nott m forest": "nottingham forest",
+    "brighton hove albion": "brighton",
+    "vallecano": "rayo vallecano",
+    "basaksehir": "istanbul basaksehir",
+    "nec": "nijmegen",
+    "f sittard": "fortuna sittard",
+    "for sittard": "fortuna sittard",
+    "s rotterdam": "sparta rotterdam",
+    "l varsova": "legia warszawa",
+    "legia varsova": "legia warszawa",
+    "mtk budapeste": "mtk budapest",
+    "lask linz": "lask",
+    "slaven": "slaven belupo",
+    "ouchy": "lausanne ouchy",
+    "st truidense": "sint truidense",
+    "st etienne": "saint etienne",
+    "zurih": "zurich",
+    "cska sofya": "cska sofia",
+    "sofya": "sofia",
+    "katar": "qatar",
+    "n e revolution": "new england revolution",
+    "columbus cr": "columbus crew",
+    "columbus": "columbus crew",
+    "d toluca": "toluca",
+    "dover athletic": "dover",
+    "nyiregyhaza spartacus": "nyiregyhaza",
+    "beerschot wilrijk": "beerschot",
+    "hercules alicante": "hercules",
+    "atletico bucaramanga": "bucaramanga",
+    "everton dv": "everton vina del mar",
+    "mamel sundow": "mamelodi sundowns",
+    "polokwane city": "polokwane",
+    "gold arrow": "golden arrows",
+    "wakra": "wakrah",
+}
+
+#: Turkish -> English national team names (applied to the stem before women/uXX/reserve tags).
+_TR_COUNTRIES: dict[str, str] = {
+    "almanya": "germany",
+    "arjantin": "argentina",
+    "arnavutluk": "albania",
+    "avustralya": "australia",
+    "avusturya": "austria",
+    "azerbaycan": "azerbaijan",
+    "belcika": "belgium",
+    "bosna hersek": "bosnia herzegovina",
+    "brezilya": "brazil",
+    "bulgaristan": "bulgaria",
+    "cekya": "czechia",
+    "cezayir": "algeria",
+    "danimarka": "denmark",
+    "ermenistan": "armenia",
+    "estonya": "estonia",
+    "fas": "morocco",
+    "finlandiya": "finland",
+    "fransa": "france",
+    "galler": "wales",
+    "guney afrika": "south africa",
+    "guney kore": "south korea",
+    "gurcistan": "georgia",
+    "hirvatistan": "croatia",
+    "hollanda": "netherlands",
+    "ingiltere": "england",
+    "irlanda": "ireland",
+    "republic of ireland": "ireland",
+    "iskocya": "scotland",
+    "ispanya": "spain",
+    "isvec": "sweden",
+    "isvicre": "switzerland",
+    "italya": "italy",
+    "izlanda": "iceland",
+    "japonya": "japan",
+    "kanada": "canada",
+    "karadag": "montenegro",
+    "katar": "qatar",
+    "kazakistan": "kazakhstan",
+    "kibris": "cyprus",
+    "kolombiya": "colombia",
+    "kuzey irlanda": "northern ireland",
+    "kuzey makedonya": "north macedonia",
+    "letonya": "latvia",
+    "litvanya": "lithuania",
+    "macaristan": "hungary",
+    "meksika": "mexico",
+    "misir": "egypt",
+    "nijerya": "nigeria",
+    "norvec": "norway",
+    "ozbekistan": "uzbekistan",
+    "polonya": "poland",
+    "portekiz": "portugal",
+    "romanya": "romania",
+    "rusya": "russia",
+    "sili": "chile",
+    "sirbistan": "serbia",
+    "slovakya": "slovakia",
+    "slovenya": "slovenia",
+    "suudi arabistan": "saudi arabia",
+    "tunus": "tunisia",
+    "turkiye": "turkey",
+    "ukrayna": "ukraine",
+    "yeni zelanda": "new zealand",
+    "yunanistan": "greece",
 }
 
 ODDSMATH_CAT_1X2 = 0
@@ -91,12 +204,25 @@ BOOK_PRIORITY: tuple[tuple[str, int], ...] = (
     ("Bwin", 5),
 )
 
+_DOTTED_CLUB_RE = re.compile(
+    r"\b(?:f\.c|a\.c|s\.c|c\.f|s\.d|u\.d|c\.d|s\.s\.c|s\.s\.d|a\.s\.d|r\.c\.d|u\.s|a\.s|v\.f\.l|v\.f\.b)\.?(?=\s|$)"
+)
 _STOP_RE = re.compile(
-    r"\b(fc|cf|sc|ac|sk|fk|nk|cd|ca|club|de|da|the|utd|united|sv|vfb|tsg|rc|ud|ad|sd|sp|bk|"
-    r"if|ik|afc|ssc|as|us|ss|uc|cs|cr|al|el|gnk|hnk|pfc|cska|bsc|tsv|sg|fsv|spvgg|rv|vv|vvv|"
+    r"\b(fc|cf|sc|ac|sk|fk|nk|cd|ca|club|de|da|the|utd|united|sv|vfb|vfl|tsg|rc|ud|ad|sd|sp|bk|"
+    r"if|ik|afc|ssc|ssd|asd|rcd|as|us|ss|uc|cs|cr|al|el|gnk|hnk|pfc|cska|bsc|tsv|sg|fsv|spvgg|rv|vv|vvv|"
     r"rkc|nac|az|pec|ado|nec|kvc|kv|ksc|rsc|krc|ogc|osc|aj|sm|ea|stade|olympique|"
+    r"gks|kfco|mfk|usl|cfr|jk|ff|lr|calcio|dep|deport|sport|team|"
     r"sporting|deportivo)\b"
 )
+_LEADING_ONE_CLUB_RE = re.compile(r"^1\s+(?=(?:fc|fsv|sc|sv)\b)")
+_TRAILING_YEAR_RE = re.compile(r"\s+(?:19\d{2}|04|05|61|93)$")
+_MULTI_CLUB_CITIES = frozenset({
+    "madrid", "milan", "london", "manchester", "bristol", "sheffield", "belgrade", "istanbul",
+    "glasgow", "dundee", "seville", "sevilla", "valencia", "barcelona", "eindhoven", "rotterdam",
+    "hamburg", "berlin", "munich", "vienna", "prague", "sofia", "athens", "lisbon", "bucharest",
+    "turin", "genoa", "rome", "verona", "buenos", "aires", "angeles", "york", "frankfurt",
+    "liverpool", "birmingham", "nottingham", "united", "city", "athletic", "sporting", "real", "inter",
+})
 
 
 def _book_rank(name: str) -> tuple[int, str]:
@@ -116,13 +242,45 @@ def _norm_team(name: str) -> str:
     s = _RESERVE_END.sub(" reserve", s)
     s = re.sub(r"\((?:k|kol|w)\)|\b(?:women'?s?|ladies|frauen|damen|vrouwen|kadinlar)\b", " women ", s)
     s = re.sub(r"\bu[\s-]*(\d{2})\b", r"u\1", s)
+    s = _DOTTED_CLUB_RE.sub(lambda m: m.group(0).replace(".", ""), s)
     s = re.sub(r"[^a-z0-9]+", " ", s)
     raw_clean = " ".join(s.split())
+    raw_clean = _LEADING_ONE_CLUB_RE.sub("", raw_clean).strip()
     if raw_clean in TEAM_ALIASES:
         raw_clean = TEAM_ALIASES[raw_clean]
+    # Translate Turkish national-team country names while preserving squad tags (women / uXX / reserve).
+    tags = _SQUAD_TOKEN.findall(raw_clean)
+    stem = " ".join(_SQUAD_TOKEN.sub(" ", raw_clean).split())
+    if stem in _TR_COUNTRIES:
+        raw_clean = " ".join([_TR_COUNTRIES[stem], *tags])
     s = _STOP_RE.sub(" ", raw_clean)
     cleaned = " ".join(s.split())
+    if cleaned in TEAM_ALIASES:
+        cleaned = TEAM_ALIASES[cleaned]
+    # Strip trailing founding years/numbers (e.g. Como 1907, Ingolstadt 04, Istra 1961) when a distinctive club name remains.
+    stripped = _TRAILING_YEAR_RE.sub("", cleaned).strip()
+    if stripped and stripped != cleaned and len(stripped) >= 4 and stripped not in _MULTI_CLUB_CITIES:
+        cleaned = stripped
     return TEAM_ALIASES.get(cleaned, cleaned)
+
+
+def is_initial_abbreviation(na: str, nb: str) -> bool:
+    """True when two normalized names have identical token count (>=2) and differ only by 1-letter initial abbreviations
+    alongside at least one shared distinctive non-multi-club word (e.g. 's trnava' <-> 'spartak trnava')."""
+    ta, tb = na.split(), nb.split()
+    if len(ta) < 2 or len(ta) != len(tb):
+        return False
+    shared_core = False
+    has_abbrev = False
+    for wa, wb in zip(ta, tb):
+        if wa == wb:
+            if len(wa) >= 5 and wa not in _MULTI_CLUB_CITIES:
+                shared_core = True
+        elif (len(wa) == 1 and len(wb) >= 3 and wb[0] == wa) or (len(wb) == 1 and len(wa) >= 3 and wa[0] == wb):
+            has_abbrev = True
+        else:
+            return False
+    return shared_core and has_abbrev
 
 
 def _team_sim(a: str, b: str) -> float:
@@ -131,15 +289,25 @@ def _team_sim(a: str, b: str) -> float:
         return 0.0
     if set(_SQUAD_TOKEN.findall(na)) != set(_SQUAD_TOKEN.findall(nb)):
         return 0.0
+    ra, rb = set(re.findall(r"[a-z0-9]+", str(a).lower())), set(re.findall(r"[a-z0-9]+", str(b).lower()))
     ta, tb = set(na.split()), set(nb.split())
     if "madrid" in ta & tb and (("real" in ta and "atletico" in tb) or ("atletico" in ta and "real" in tb)):
         return 0.0
     if "eindhoven" in ta & tb and (("psv" in ta) != ("psv" in tb)):
         return 0.0
+    if "manchester" in ra & rb and (("city" in ra) != ("city" in rb)):
+        return 0.0
+    if "bristol" in ra & rb and (("city" in ra and "rovers" in rb) or ("rovers" in ra and "city" in rb)):
+        return 0.0
+    if "sheffield" in ra & rb and (("wednesday" in ra) != ("wednesday" in rb)):
+        return 0.0
+    if "dundee" in ra & rb and ((bool(ra & {"united", "utd"})) != (bool(rb & {"united", "utd"}))):
+        return 0.0
     if na == nb:
         return 1.0
+    if is_initial_abbreviation(na, nb):
+        return 0.86
     ratio = difflib.SequenceMatcher(None, na, nb).ratio()
-    ta, tb = set(na.split()), set(nb.split())
     jacc = len(ta & tb) / max(1, len(ta | tb))
     pref = 0.85 if (len(na) >= 5 and len(nb) >= 5 and na[:5] == nb[:5]) else 0.0
     sub = 0.82 if (min(len(na), len(nb)) >= 4 and (na in nb or nb in na)) else 0.0

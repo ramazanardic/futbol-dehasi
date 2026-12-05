@@ -1,0 +1,40 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3351996,
+  "ev": "Thun",
+  "deplasman": "Luzern",
+  "kickoff_iso": "2026-12-05T20:00:00+03:00",
+  "lig": "İsviçre Süper Lig"
+ },
+ "olgular": [
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Swiss Cup",
+    "not": "Thun hafta içi Yverdon'u uzatmada 3-2 yenerek çeyrek finale çıktı"
+   },
+   "kaynak_url": "https://www.fcthun.ch/de/news/2026/matchvorschau-thun-luzern",
+   "alinti": "Im Cup gegen Yverdon schafften sie spät die Wende und setzten sich nach Verlängerung mit 3:2 durch.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": "FC Luzern hafta içi kupa akşamını yenilgiyle kapattı",
+   "kaynak_url": "https://www.fcthun.ch/de/news/2026/matchvorschau-thun-luzern",
+   "alinti": "Für den FC Luzern endete der Cupabend hingegen mit einer Niederlage.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11"
+ ]
+}

@@ -47,15 +47,6 @@
    "points": 32,
    "league_code": "NL1"
   },
-  "1435": {
-   "club_id": "1435",
-   "name": "Go Ahead Eagles",
-   "rank": 10,
-   "played": 14,
-   "gd": "-8",
-   "points": 17,
-   "league_code": "NL1"
-  },
   "385": {
    "club_id": "385",
    "name": "Fortuna Sittard",
@@ -63,6 +54,15 @@
    "played": 14,
    "gd": "0",
    "points": 23,
+   "league_code": "NL1"
+  },
+  "1435": {
+   "club_id": "1435",
+   "name": "Go Ahead Eagles",
+   "rank": 9,
+   "played": 14,
+   "gd": "-8",
+   "points": 17,
    "league_code": "NL1"
   },
   "467": {
@@ -96,9 +96,9 @@
    "club_id": "1434",
    "name": "SC Telstar",
    "rank": 16,
-   "played": 15,
+   "played": 14,
    "gd": "-10",
-   "points": 11,
+   "points": 10,
    "league_code": "NL1"
   },
   "1269": {
@@ -140,10 +140,10 @@
   "202": {
    "club_id": "202",
    "name": "FC Groningen",
-   "rank": 9,
-   "played": 15,
+   "rank": 11,
+   "played": 14,
    "gd": "-1",
-   "points": 17,
+   "points": 16,
    "league_code": "NL1"
   },
   "1268": {
@@ -158,7 +158,7 @@
   "798": {
    "club_id": "798",
    "name": "Excelsior Rotterdam",
-   "rank": 11,
+   "rank": 10,
    "played": 14,
    "gd": "-11",
    "points": 17,
@@ -171,14 +171,14 @@
     "name": "Ruud Nijstad",
     "pos": "Stoper",
     "reason": "Diz sakatlığı",
-    "mv_eur": 20000000.0,
+    "mv_eur": 18000000.0,
     "is_gk": false
    },
    {
     "name": "Thomas van den Belt",
     "pos": "Merkez Orta Saha",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2500000.0,
+    "mv_eur": 3000000.0,
     "is_gk": false
    },
    {
@@ -199,7 +199,7 @@
     "name": "Lars Unnerstall",
     "pos": "Kaleci",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 500000.0,
+    "mv_eur": 1000000.0,
     "is_gk": true
    },
    {
@@ -212,24 +212,10 @@
   ],
   "403": [
    {
-    "name": "Finn Stam",
-    "pos": "Stoper",
-    "reason": "Bacak sakatlığı",
-    "mv_eur": 700000.0,
-    "is_gk": false
-   },
-   {
     "name": "Jari Schuurman",
     "pos": "On Numara",
     "reason": "Hasta",
-    "mv_eur": 250000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Uriël van Aalst",
-    "pos": "On Numara",
-    "reason": "Omuz sakatlığı",
-    "mv_eur": 1000000.0,
+    "mv_eur": 300000.0,
     "is_gk": false
    },
    {
@@ -243,14 +229,14 @@
     "name": "Thomas Didillon-Hödl",
     "pos": "Kaleci",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 600000.0,
+    "mv_eur": 700000.0,
     "is_gk": true
    },
    {
     "name": "Amine Lachkar",
     "pos": "Ön Libero",
     "reason": "Kasık sakatlığı",
-    "mv_eur": 250000.0,
+    "mv_eur": 300000.0,
     "is_gk": false
    }
   ],
@@ -259,7 +245,7 @@
     "name": "Gjivai Zechiël",
     "pos": "Merkez Orta Saha",
     "reason": "Bacak sakatlığı",
-    "mv_eur": 22000000.0,
+    "mv_eur": 20000000.0,
     "is_gk": false
    },
    {
@@ -287,21 +273,21 @@
     "name": "Jordan Bos",
     "pos": "Sol Bek",
     "reason": "Diz ameliyatı",
-    "mv_eur": 10000000.0,
+    "mv_eur": 12000000.0,
     "is_gk": false
    },
    {
     "name": "Bart Nieuwkoop",
     "pos": "Sağ Bek",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1000000.0,
+    "mv_eur": 1500000.0,
     "is_gk": false
    },
    {
     "name": "Thomas Beelen",
     "pos": "Stoper",
     "reason": "Bacak kırığı",
-    "mv_eur": 2500000.0,
+    "mv_eur": 3000000.0,
     "is_gk": false
    }
   ],
@@ -310,14 +296,14 @@
     "name": "Owen Wijndal",
     "pos": "Sol Bek",
     "reason": "Diz sakatlığı",
-    "mv_eur": 2500000.0,
+    "mv_eur": 2000000.0,
     "is_gk": false
    },
    {
     "name": "Marc-André ter Stegen",
     "pos": "Kaleci",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 4000000.0,
+    "mv_eur": 3000000.0,
     "is_gk": true
    },
    {
@@ -338,21 +324,21 @@
     "name": "Viktor Tsygankov",
     "pos": "Sağ Kanat",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 10000000.0,
+    "mv_eur": 15000000.0,
     "is_gk": false
    },
    {
     "name": "Simon Adingra",
     "pos": "Sol Kanat",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 17000000.0,
+    "mv_eur": 22000000.0,
     "is_gk": false
    },
    {
     "name": "Kasper Dolberg",
     "pos": "Santrafor",
     "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 5000000.0,
+    "mv_eur": 7000000.0,
     "is_gk": false
    }
   ],
@@ -361,7 +347,7 @@
     "name": "Ivan Perisic",
     "pos": "Sağ Kanat",
     "reason": "Uyluk problemi",
-    "mv_eur": 1000000.0,
+    "mv_eur": 1200000.0,
     "is_gk": false
    },
    {
@@ -375,65 +361,28 @@
     "name": "Sami Ouaissa",
     "pos": "Sağ Kanat",
     "reason": "Diz sakatlığı",
-    "mv_eur": 7000000.0,
+    "mv_eur": 8000000.0,
     "is_gk": false
    },
    {
     "name": "Alassane Pléa",
     "pos": "Santrafor",
     "reason": "Ameliyat",
-    "mv_eur": 1500000.0,
+    "mv_eur": 2500000.0,
     "is_gk": false
    },
    {
     "name": "Adamo Nagalo",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2000000.0,
+    "mv_eur": 2800000.0,
     "is_gk": false
    },
    {
     "name": "Jerdy Schouten",
     "pos": "Ön Libero",
     "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 10000000.0,
-    "is_gk": false
-   }
-  ],
-  "1435": [
-   {
-    "name": "Richonell Margaret",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Dean James",
-    "pos": "Sol Bek",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Evert Linthorst",
-    "pos": "Ön Libero",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nick Marsman",
-    "pos": "Kaleci",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 100000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Pim Saathof",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 75000.0,
+    "mv_eur": 16000000.0,
     "is_gk": false
    }
   ],
@@ -449,28 +398,28 @@
     "name": "Yassin Oukili",
     "pos": "Merkez Orta Saha",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 600000.0,
+    "mv_eur": 700000.0,
     "is_gk": false
    },
    {
     "name": "Daley Sinkgraven",
     "pos": "Sol Bek",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 250000.0,
+    "mv_eur": 200000.0,
     "is_gk": false
    },
    {
     "name": "Lequincio Zeefuik",
     "pos": "Santrafor",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 2000000.0,
+    "mv_eur": 1500000.0,
     "is_gk": false
    },
    {
     "name": "Edouard Michut",
     "pos": "Merkez Orta Saha",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 2500000.0,
+    "mv_eur": 2200000.0,
     "is_gk": false
    },
    {
@@ -481,12 +430,49 @@
     "is_gk": false
    }
   ],
+  "1435": [
+   {
+    "name": "Richonell Margaret",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dean James",
+    "pos": "Sol Bek",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Evert Linthorst",
+    "pos": "Ön Libero",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nick Marsman",
+    "pos": "Kaleci",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 125000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Pim Saathof",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 75000.0,
+    "is_gk": false
+   }
+  ],
   "467": [
    {
     "name": "Philippe Sandler",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1300000.0,
+    "mv_eur": 2000000.0,
     "is_gk": false
    },
    {
@@ -500,14 +486,14 @@
     "name": "Perr Schuurs",
     "pos": "Stoper",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 1300000.0,
+    "mv_eur": 850000.0,
     "is_gk": false
    },
    {
     "name": "Bram Nuytinck",
     "pos": "Stoper",
     "reason": "Bilek ameliyatı",
-    "mv_eur": 150000.0,
+    "mv_eur": 200000.0,
     "is_gk": false
    }
   ],
@@ -516,7 +502,7 @@
     "name": "Jorn Berkhout",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 300000.0,
+    "mv_eur": 350000.0,
     "is_gk": false
    },
    {
@@ -544,7 +530,7 @@
     "name": "Jamal Amofa",
     "pos": "Stoper",
     "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 500000.0,
+    "mv_eur": 600000.0,
     "is_gk": false
    }
   ],
@@ -560,35 +546,35 @@
     "name": "Kevin Paredes",
     "pos": "Orta Saha Sol",
     "reason": "Diz sakatlığı",
-    "mv_eur": 1500000.0,
+    "mv_eur": 2000000.0,
     "is_gk": false
    },
    {
     "name": "Alonzo Engwanda",
     "pos": "Ön Libero",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 6000000.0,
+    "mv_eur": 8000000.0,
     "is_gk": false
    },
    {
     "name": "Noah Ohio",
     "pos": "Santrafor",
     "reason": "Diz ameliyatı",
-    "mv_eur": 500000.0,
+    "mv_eur": 600000.0,
     "is_gk": false
    },
    {
     "name": "Miliano Jonathans",
     "pos": "Sağ Kanat",
     "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 600000.0,
+    "mv_eur": 750000.0,
     "is_gk": false
    },
    {
     "name": "Victor Jensen",
     "pos": "On Numara",
     "reason": "Diz sakatlığı",
-    "mv_eur": 2000000.0,
+    "mv_eur": 2500000.0,
     "is_gk": false
    }
   ],
@@ -606,7 +592,7 @@
     "name": "Gilles van der Wal",
     "pos": "On Numara",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 700000.0,
+    "mv_eur": 300000.0,
     "is_gk": false
    },
    {
@@ -620,7 +606,7 @@
     "name": "Filip Krastev",
     "pos": "On Numara",
     "reason": "Aşil tendonu ameliyatı",
-    "mv_eur": 1500000.0,
+    "mv_eur": 3000000.0,
     "is_gk": false
    }
   ],
@@ -629,7 +615,7 @@
     "name": "Hristiyan Petrov",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 450000.0,
+    "mv_eur": 500000.0,
     "is_gk": false
    }
   ],
@@ -638,7 +624,7 @@
     "name": "Teo Quintero",
     "pos": "Stoper",
     "reason": "Uyluk problemi",
-    "mv_eur": 1000000.0,
+    "mv_eur": 1300000.0,
     "is_gk": false
    },
    {
@@ -654,14 +640,14 @@
     "name": "Kees Smit",
     "pos": "On Numara",
     "reason": "Kasık sakatlığı",
-    "mv_eur": 22000000.0,
+    "mv_eur": 25000000.0,
     "is_gk": false
    },
    {
     "name": "Lewis Schouten",
     "pos": "Stoper",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 8000000.0,
+    "mv_eur": 4000000.0,
     "is_gk": false
    },
    {
@@ -675,21 +661,21 @@
     "name": "Jeroen Zoet",
     "pos": "Kaleci",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 200000.0,
+    "mv_eur": 250000.0,
     "is_gk": true
    },
    {
     "name": "Jizz Hornkamp",
     "pos": "Santrafor",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2000000.0,
+    "mv_eur": 2500000.0,
     "is_gk": false
    },
    {
     "name": "Stije Resink",
     "pos": "Ön Libero",
     "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 5500000.0,
+    "mv_eur": 7000000.0,
     "is_gk": false
    }
   ],
@@ -712,7 +698,7 @@
     "name": "Malcolm Jeng",
     "pos": "Stoper",
     "reason": "Aşil tendonu yırtığı",
-    "mv_eur": 1500000.0,
+    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -721,7 +707,7 @@
     "name": "Luka Reischl",
     "pos": "Santrafor",
     "reason": "Kasık sakatlığı",
-    "mv_eur": 600000.0,
+    "mv_eur": 650000.0,
     "is_gk": false
    }
   ]
@@ -747,5 +733,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-05T12:35:45+00:00"
+ "fetched_utc": "2026-12-04T13:51:58+00:00"
 }

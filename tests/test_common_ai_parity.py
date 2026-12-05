@@ -21,24 +21,112 @@ def _norm(text: str) -> str:
 
 
 def test_all_ai_instruction_files_point_to_the_shared_contract():
-    """Her giriş kendi konumundan aynı bağlayıcı kurallara bağlanır."""
+    """Her giriş kendi konumundan aynı bağlayıcı kurallara ve güvenlik kilitlerine bağlanır."""
     agents = _norm((ROOT / "AGENTS.md").read_text(encoding="utf-8"))
-    assert "docs/ORTAK_SISTEM.md" in agents
-    assert "scripts/gunluk_tahmin.py" in agents
-    assert "scripts/kasa_koruma.py" in agents
-    assert "scripts/oz_gelistirme.py" in agents
-    assert "scripts/gun_degerlendirme.py" in agents
+    for needle in (
+        "KURALLAR.md",
+        "KUPON_REHBERI.md",
+        "docs/ORTAK_SISTEM.md",
+        "docs/ORTAK_ARASTIRMA.md",
+        "scripts/gunluk_kupon.py",
+        "scripts/gunluk_tahmin.py",
+        "scripts/kasa_koruma.py",
+        "scripts/oz_gelistirme.py",
+        "scripts/gun_degerlendirme.py",
+        "scripts/ai_cikti_dogrula.py",
+        "scripts/ortak_arastirma_dogrula.py",
+        "MATCH_COLS",
+        "COUPON_COLS",
+    ):
+        assert needle in agents, f"AGENTS.md içinde eksik: {needle}"
 
-    for rel in ("CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"):
+    entry_files = (
+        ("CLAUDE.md", ""),
+        ("GEMINI.md", ""),
+        (".github/copilot-instructions.md", "../"),
+        (".agent/rules/kupon.md", "../../"),
+    )
+    for rel, prefix in entry_files:
         body = _norm((ROOT / rel).read_text(encoding="utf-8"))
         assert "\t" not in body, f"{rel} içinde bozuk sekme (tab) karakteri var!"
-        prefix = "../" if rel.startswith(".github/") else ""
-        assert f"]({prefix}AGENTS.md)" in body
-        assert f"]({prefix}docs/ORTAK_SISTEM.md)" in body
+        for doc in ("KURALLAR.md", "AGENTS.md", "KUPON_REHBERI.md", "docs/ORTAK_SISTEM.md", "docs/ORTAK_ARASTIRMA.md"):
+            assert f"]({prefix}{doc})" in body, f"{rel} -> {prefix}{doc} bağlantısı eksik!"
+        for needle in (
+            "scripts/gunluk_kupon.py",
+            "scripts/ai_cikti_dogrula.py",
+            "scripts/ortak_arastirma_dogrula.py",
+            "scripts/gun_degerlendirme.py",
+            "MATCH_COLS",
+            "COUPON_COLS",
+            "FotMob",
+        ):
+            assert needle in body, f"{rel} içinde zorunlu ortak kural eksik: {needle}"
+        assert "kendi sonucunu yazma" in body.lower(), f"{rel} içinde kendi sonucunu yazma yasağı eksik!"
+
+
+def test_no_stale_contradictory_rules_in_shared_docs():
+    """Ortak kural ve rehber dosyalarında KURALLAR.md ile çelişen eski kurallar kalmamalıdır."""
+    checked = (
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".agent/rules/kupon.md",
+        "tahminler/README.md",
+        "README.md",
+    )
+    forbidden = (
+        "FotMob dahil",
+        "asla reddedilmez",
+        "≤ 1,80",
+        "1–5 maç; `6+` maç yasak",
+    )
+    for rel in checked:
+        body = _norm((ROOT / rel).read_text(encoding="utf-8"))
+        for bad in forbidden:
+            assert bad not in body, f"{rel} içinde KURALLAR.md ile çelişen eski ifade var: {bad!r}"
+
+
+def test_all_five_ai_readmes_exist_and_list_all_five_ais():
+    """5 yapay zekânın her birinin tahminler/<ai>/README.md dosyası bulunur ve eşit kurallara bağlanır."""
+    for ai in sorted(VALID_AIS):
+        readme = ROOT / "tahminler" / ai / "README.md"
+        assert readme.exists(), f"{readme.relative_to(ROOT)} eksik!"
+        body = _norm(readme.read_text(encoding="utf-8"))
+        assert f"QUANTFOOT_AI={ai}" in body
+        assert "../../KURALLAR.md" in body
+        assert "../../AGENTS.md" in body
+        assert "../../KUPON_REHBERI.md" in body
+        assert "../../docs/ORTAK_ARASTIRMA.md" in body
+        assert "MATCH_COLS" in body and "COUPON_COLS" in body
+        assert "ai_cikti_dogrula.py" in body
+        for other in sorted(VALID_AIS - {ai}):
+            assert f"{other}/" in body, f"{readme.relative_to(ROOT)} içinde {other}/ izolasyonu eksik!"
+
+
+def test_ortak_arastirma_write_own_leaves_no_lock_clutter(tmp_path):
+    """ortak_arastirma.write_own arastirma/ortak/ klasöründe artık .lock dosyası bırakmamalıdır."""
+    from quantfoot.data import ortak_arastirma as OA
+
+    doc = {
+        "tarih": "2026-12-05",
+        "mac": {
+            "nesine_kodu": 999901,
+            "ev": "Alfa",
+            "deplasman": "Beta",
+            "kickoff_iso": "2026-12-05T20:00:00+03:00",
+            "lig": "Test Ligi",
+        },
+        "olgular": [],
+        "bulunamayan_alanlar": ["hakem"],
+    }
+    written = OA.write_own(doc, root=tmp_path, environ={"QUANTFOOT_AI": "claudetahmin"})
+    assert written.exists()
+    assert list(tmp_path.rglob("*.lock")) == []
 
 
 def test_all_five_ais_have_equal_data_access_and_identical_pipeline(monkeypatch):
-    """5 yapay zekânın tamamı FotMob, ortak boru hattı ve v3 karar motorunda birebir eşit davranır."""
+    """5 yapay zekânın tamamı ortak boru hattı, kapalı FotMob kuralı ve karar motorunda birebir eşit davranır."""
     assert VALID_AIS == frozenset({
         "claudetahmin",
         "geminitahmin",
@@ -64,7 +152,7 @@ def test_all_five_ais_have_equal_data_access_and_identical_pipeline(monkeypatch)
 
     for ai in sorted(VALID_AIS):
         monkeypatch.setenv("QUANTFOOT_AI", ai)
-        assert fotmob.enabled() is True
+        assert fotmob.enabled() is False
         assert G.step_commands("2026-11-23", [2.5], py="py") == expected_cmds
         assert G.main(["--kuru", "--ai", ai, "--tarih", "2026-11-23"]) == 0
         assert diagnose_selection("İY 1.5 Alt", 0.76, sample_ctx, for_coupon=True) == expected_diag

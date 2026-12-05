@@ -86,6 +86,7 @@ def _match_diag_context(m: dict, name: str) -> dict:
     teams = res.get("teams") or {}
     tm = res.get("tm_absences") or {}
     ua = res.get("user_absences") or {}
+    aa = res.get("ai_absences") or {}
     sels = m.get("selections") or []
     sel_hit = next((x for x in sels if x.get("name") == name), None)
     p_over25 = next((float(x["fair_prob"]) for x in sels if x.get("name") == "2.5 Üst"), None)
@@ -122,10 +123,14 @@ def _match_diag_context(m: dict, name: str) -> dict:
         "consensus_kl": cons_disp.get("max_kl_divergence") if isinstance(cons_disp, dict) else None,
         "dead_rubber": dead_rubber,
         "referee_card_zscore": ref_card_z,
-        "home_gk1_out": bool((tm.get("home") or {}).get("gk1_out") or (ua.get("home") or {}).get("gk_out") or (teams.get("home") or {}).get("gk1_out")),
-        "away_gk1_out": bool((tm.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out") or (teams.get("away") or {}).get("gk1_out")),
-        "home_top_scorer_out": bool((tm.get("home") or {}).get("top_scorer_out") or (teams.get("home") or {}).get("top_scorer_out")),
-        "away_top_scorer_out": bool((tm.get("away") or {}).get("top_scorer_out") or (teams.get("away") or {}).get("top_scorer_out")),
+        "home_gk1_out": bool((tm.get("home") or {}).get("gk1_out") or (aa.get("home") or {}).get("gk1_out") or (ua.get("home") or {}).get("gk_out") or (teams.get("home") or {}).get("gk1_out")),
+        "away_gk1_out": bool((tm.get("away") or {}).get("gk1_out") or (aa.get("away") or {}).get("gk1_out") or (ua.get("away") or {}).get("gk_out") or (teams.get("away") or {}).get("gk1_out")),
+        "home_top_scorer_out": bool((tm.get("home") or {}).get("top_scorer_out") or (aa.get("home") or {}).get("top_scorer_out") or (teams.get("home") or {}).get("top_scorer_out")),
+        "away_top_scorer_out": bool((tm.get("away") or {}).get("top_scorer_out") or (aa.get("away") or {}).get("top_scorer_out") or (teams.get("away") or {}).get("top_scorer_out")),
+        "home_def_cluster_out": max(int((tm.get("home") or {}).get("def_core_out") or 0), int((aa.get("home") or {}).get("def_core_out") or 0)),
+        "away_def_cluster_out": max(int((tm.get("away") or {}).get("def_core_out") or 0), int((aa.get("away") or {}).get("def_core_out") or 0)),
+        "home_mid_cluster_out": max(int((tm.get("home") or {}).get("mid_core_out") or 0), int((aa.get("home") or {}).get("mid_core_out") or 0)),
+        "away_mid_cluster_out": max(int((tm.get("away") or {}).get("mid_core_out") or 0), int((aa.get("away") or {}).get("mid_core_out") or 0)),
     }
 
 

@@ -12,7 +12,7 @@ from quantfoot.data import arastirma_notu as notes, fotmob
     ("official", "same_player_both_teams", "tahmini"),
     ("official", "missing_id", "tahmini"),
 ])
-def test_research_note_requires_confirmed_fotmob_lineup_identity(lineup_type, problem, expected):
+def test_offline_lineup_parser_does_not_feed_active_notes(lineup_type, problem, expected):
     home = [{"name": f"Home {i}", "id": i + 1} for i in range(11)]
     away = [{"name": f"Away {i}", "playerId": i + 20} for i in range(11)]
     if problem == "short":
@@ -25,5 +25,6 @@ def test_research_note_requires_confirmed_fotmob_lineup_identity(lineup_type, pr
         away[-1].pop("playerId")
     parsed = fotmob.parse_details({"content": {"lineup": {"lineupType": lineup_type,
         "homeTeam": {"starters": home}, "awayTeam": {"starters": away}}}})
+    assert fotmob.confirmed_starting_xis(parsed) == (expected == "aciklandi")
     got = notes.from_match({"code": 1, "home": "A", "away": "B", "research": {"fotmob": parsed}}, "2026-12-04")
-    assert {t["muhtemel_11"]["durum"] for t in got["takimlar"].values()} == {expected}
+    assert {t["muhtemel_11"]["durum"] for t in got["takimlar"].values()} == {None}

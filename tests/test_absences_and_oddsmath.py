@@ -538,7 +538,8 @@ def test_three_tier_classification_and_gunluk_analiz_tm_fallback():
     assert "TM #3 24p" in txt and "1.kaleci yok" in txt
 
     # best_pick: sharp always ok; unresearched/flagged global_buro rejected; BOTH-teams-researched clean global_buro >=62% accepted!
-    sel = [{"market": "MS", "selection": "1", "name": "MS 1", "odds": 1.55, "fair_prob": 0.65, "ev": 0.007, "direct": True}]
+    # 5 Ara: ana tercih kâr tabanı (EV ≥ −%3) ve %60–65 bant büzmesi — P .68 ve değerli fiyat 1,75
+    sel = [{"market": "MS", "selection": "1", "name": "MS 1", "odds": 1.75, "fair_prob": 0.68, "ev": 0.19, "direct": True}]
     m_sharp = {"status": "fiyatlandı", "reference": "OddsMath (BetInAsia/Pinnacle)", "price_tier": "keskin", "selections": sel}
     m_book_unres = {"status": "fiyatlandı", "reference": "OddsMath (Marathonbet)", "price_tier": "global_buro", "selections": sel}
     m_book_res = {

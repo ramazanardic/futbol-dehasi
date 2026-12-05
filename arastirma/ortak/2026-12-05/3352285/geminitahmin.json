@@ -1,0 +1,56 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3352285,
+  "ev": "Celtic",
+  "deplasman": "St. Johnstone",
+  "kickoff_iso": "2026-12-05T18:00:00+03:00",
+  "lig": "İskoçya Premiership"
+ },
+ "olgular": [
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Kasper Hogh",
+    "durum": "supheli",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "hafta içi yoktu, dönüşe yakın"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/celtic/preview/celtic-vs-st-johnstone-prediction-team-news-lineups_610423.html",
+   "alinti": "Kasper Hogh and Benjamin Nygren were both unavailable in midweek, but the pair are nearing a return.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Jamie Gullan",
+    "durum": "oynamiyor",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/celtic/preview/celtic-vs-st-johnstone-prediction-team-news-lineups_610423.html",
+   "alinti": "As for St Johnstone, Jamie Gullan, Morgan Boyes, Unax Alvarez and Zach Mitchell are all unavailable due to injury problems.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": "Camilo Duran 16 lig maçında 11 gole ulaştı; hafta içi 3-1'lik galibiyette 2 gol attı",
+   "kaynak_url": "https://www.sportsmole.co.uk/football/celtic/preview/celtic-vs-st-johnstone-prediction-team-news-lineups_610423.html",
+   "alinti": "Camilo Duran scored a brace in Celtic's 3-1 midweek win, taking his tally to 11 goals in 16 league appearances, and the striker should start ahead of Jota, Luke McCowan and Yang Hyung-Jun in attack.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

@@ -111,7 +111,7 @@ def test_inactive_pre_match_row_is_archived_without_stale_suggestion(tmp_path, m
     m = _match(1, now + dt.timedelta(hours=2))
     m["ref_fetched_utc"] = now.isoformat()
     pick = dict(name="MS 1", market="MS", selection="1", odds=1.60, fair_prob=.79)
-    monkeypatch.setattr(pred, "best_pick", lambda _: (pick, ""))
+    monkeypatch.setattr(pred, "best_pick", lambda _, **__: (pick, ""))
     pred.export(date, [m], area=tmp_path, now=now)
     day = tmp_path / date
     active_path = day / "mac_tahminleri.csv"

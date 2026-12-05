@@ -9,8 +9,9 @@ dürüst olsun.
   kupon-bölgesi seçimi denetimleri) güncellendi.
 - Çelişki olursa bu belge eski README / rapor metinlerinden önce gelir; klasör gizliliği kuralı
   ([AGENTS.md](../AGENTS.md)) her şeyden önce gelir.
-- Tüm AI giriş dosyaları (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`) birebir aynı temel
-  sözleşmeyi taşır ve `tests/test_common_ai_parity.py` tarafından GitHub CI'da otomatik denetlenir.
+- Tüm AI giriş dosyaları (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`,
+  `.agent/rules/kupon.md`) birebir aynı temel sözleşmeyi taşır ve `tests/test_common_ai_parity.py` tarafından
+  GitHub CI'da otomatik denetlenir.
 
 ## 0. Bağlanınca ilk yapılacaklar (tüm 5 yapay zekâ için birebir aynı)
 
@@ -57,7 +58,7 @@ dinlenme, puan durumu, hakem, hava, xG, şut, kart ve korner verisi de kaydedili
 | 1 | `bulten` | `scripts/nesine_global.py --date D` | Nesine bülteni + keskin referanslar (canlı anlıkta Smarkets, Matchbook, Betfair `BFE*`; OddsMath/BetInAsia ve ESPN ek/zayıf katman). 2026/27 football-data fikstürlerinde Pinnacle `PSH`/`PH` yok; `PPH` Paddy Power'dır, Pinnacle sayılmaz. Ayrıntı: [nesine.md](nesine.md). Marj güç yöntemiyle kaldırılır, gol oranları referansa uydurulur (Dixon-Coles), bütün Nesine pazarları fiyatlanır, arşiv Platt (`market_calibration`) + kuyruk düzeltmeleri (`market_tail_calibration.json`, `market_reliability.py`) uygulanır. Nesine oranından adil fiyat türetilmez. |
 | 2 | `tahmin` | `scripts/ai_tahmin.py --tarih D --hazir-bulten` | `mac_tahminleri.csv` (ortak biçim; başlamış maçların satırı dondurulur — sonradan değiştirilmez). |
 | 3 | `derin` | `scripts/derin_tahmin.py --tarih D` + `scripts/ekstrem_gol_analiz.py --tarih D` | Her maçın ana tercihi takım geçmişi (ev/dep ayrı ayrı), H2H, Avrupa/rotasyon, eksikler ve 20.000'lik kalibre simülasyonla sınanır (`⚠` düşer); paralelinde `6+ Gol` ve `İki Yarıda KG Var` uzman taraması (`ekstrem_gol_analiz.md/.json`) üretilir. |
-| 4 | `not` | `scripts/mac_web_arastirma.py --tarih D --not-uret` | Aday maçlara araştırma notu kabuğu yazılır (`tahminler/<AI>/arastirma/<gün>/`). Otomatik toplanamayan alanlar boş kalır. **Boş kabuk araştırılmış sayılmaz.** Yapay zekâ kalanları `--not-yaz` ile doldurur; özet `tahminler/<AI>/<gün>/arastirma_ozet.md`. Not yalnız veto/uyarıdır, P değişmez. |
+| 4 | `not` | `scripts/mac_web_arastirma.py --tarih D --not-uret` | Aday maçlara araştırma notu kabuğu yazılır (`tahminler/<AI>/arastirma/<gün>/`). Otomatik toplanamayan alanlar boş kalır. **Boş kabuk araştırılmış sayılmaz.** Yapay zekâ kalanları `--not-yaz` ile doldurur; özet `tahminler/<AI>/<gün>/arastirma_ozet.md`. Not yalnız veto/uyarıdır, P değişmez. Yapay zekâlar arası paylaşılan, kaynağı doğrulanmış olgular: [ORTAK_ARASTIRMA.md](ORTAK_ARASTIRMA.md) (`scripts/ortak_arastirma.py`, `scripts/ortak_arastirma_dogrula.py`). |
 | 5 | `kupon` | `scripts/kupon_kur.py --hedef H --mod banko` | `nesine_kupon.py` banko modu + `coupon_rules` + `market_diagnosis` v3 kalkanları + bacak bacak derin araştırma; temiz kupon yoksa kupon **yok**. `kuponlar.csv` yazılır. |
 | 6 | `denetim` | (aynı betikte `run_audit`) | `kuponlar.csv` §3 kurallarına ve `PortfolioExposureGuard` çapraz yoğunlaşma bekçisine göre yeniden denetlenir → `kupon_denetim.md`. İhlal varsa çıkış kodu 3: o kupon önerilmez. |
 | 7 | `dogrula` | `scripts/ai_cikti_dogrula.py --ai <klasör> --tarih D` | Paylaşmadan önce kural kilidi (KURALLAR.md + ortak şema). İhlalde çıkış 1: kupon önerilmez. |
@@ -92,9 +93,9 @@ Karne maçtan önceki son sağlam kaydı puanlar; sonradan düzenlenen CSV onu d
 kendi saatini beyan eden CSV'ler sadece arşiv karnesine girebilir. Bu bir yerel tutarlılık kaydıdır,
 haricî zaman damgası değildir. Bu bölüm isabet/Brier/log-loss verir, gerçek bahis getirisi vermez.
 
-**Eşit veri erişimi:** Tüm 5 yapay zekâ aynı veri kaynaklarına (Nesine bülteni, `data/global_odds/latest/`, ESPN,
-API-Football ortak kota `quantfoot.data.api_budget`, FotMob `quantfoot.data.fotmob` — tüm geçerli `QUANTFOOT_AI` için
-varsayılan eşit açık — ve ortak kalibrasyon dosyaları) birebir eşit erişir.
+**Eşit veri erişimi:** Tüm 5 yapay zekâ Nesine bültenine, `data/global_odds/latest/` keskin fiyatlarına, ESPN verisine,
+ortak kotalı API-Football verisine ve ortak kalibrasyon dosyalarına eşit erişir.
+FotMob 5 Aralık 2026 itibarıyla tüm profillerde kapalıdır; eski parametreler ve ortam ayarları açamaz.
 
 **Süre ve kota (22 Kas canlı deneme, 476 maçlık bülten):** bülten ≈ 3,5 dk, tahmin ≈ 3,5 dk, derin araştırma ≈ 19 dk
 (bahis aileleri + 20.000'lik simülasyon + ekstrem gol taraması dahil), kupon ≈ 4 dk/tur. API-Football yalnız maç öncesi
@@ -184,8 +185,10 @@ Kod karşılığı: `src/quantfoot/coupons/coupon_rules.py`, `src/quantfoot/coup
 | `kupon_denetim.md` | §3 bacak kuralları + `PortfolioExposureGuard` çapraz yoğunlaşma denetimi (hat yazar) |
 | `ekstrem_gol_analiz.md/.json` | 6+ Gol / İki Yarıda KG Var uzman taraması + güvenli merdiven (hat yazar) |
 
-UTF-8, virgül ayraç, ondalık nokta, olasılık 0–1. `secim_adi` boş kalırsa takım golü, yarı KG, kombine pazarlar
-notlanamaz. Ortak alanlara (`reports/`, `docs/data/`) tahmin yazılmaz.
+UTF-8, virgül ayraç, ondalık nokta, olasılık 0–1 (`scripts/ai_tahmin.py` `MATCH_COLS` / `COUPON_COLS` zorunlu).
+`secim_adi` boş kalırsa takım golü, yarı KG, kombine pazarlar notlanamaz. CSV'lere kendi sonucunu (`bacak_sonucu`,
+`KAZANDI/KAYBETTİ`, `ms_skoru`, `iy_skoru`) yazmak yasaktır. Ortak alanlara (`reports/`, `docs/data/`) tahmin yazılmaz;
+`tahminler/<AI>/` içine tek seferlik `.py` betiği konmaz (her yeni araç ortak `scripts/` altına eklenir).
 
 ## 6. Dersler (21–22 Kasım 2026 denetimleri)
 
@@ -251,8 +254,8 @@ notlanamaz. Ortak alanlara (`reports/`, `docs/data/`) tahmin yazılmaz.
 
 Yeni bir günün denetimi bu tabloyu değiştiriyorsa: kalibrasyon JSON'unu güncelle, testleri çalıştır (`pytest -q`,
 `tests/test_common_ai_parity.py` dahil), bu belgeyi ve gerekirse `coupon_rules.py` / `market_diagnosis.py`'yi aynı PR'da
-değiştir. Tüm yapay zekâ giriş dosyaları (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`)
-buraya işaret eder ve birebir eşgüdümlü kalır.
+değiştir. Tüm yapay zekâ giriş dosyaları (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`,
+`.agent/rules/kupon.md`) buraya işaret eder ve birebir eşgüdümlü kalır.
 
 ### Çevrimdışı imzalı zaman damgası denemesi
 
@@ -285,7 +288,7 @@ başka sağlayıcıyla kendiliğinden kapatılmaz.
 
 ### Sağlayıcılar arası takım ve maç kimliği
 
-Maç dosyasındaki API-Football, ESPN ve FotMob eşleştirmelerinde kısa alt dizgi tek başına takım kimliği
+Maç dosyasındaki API-Football ve ESPN eşleştirmelerinde kısa alt dizgi tek başına takım kimliği
 değildir. Açık yaş/rezerv/kadın takımı ayrımı ve doğrulanmış rakip adları korunur. Beklenen başlama anı
 verildiğinde karşı kaydın saat dilimli zamanı 45 dakika içinde olmalıdır; aynı adaylar ayırt edilemiyorsa
-başka maçın kadrosu/istatistiği eklenmez. FotMob kadro çağrısında Nesine başlama zamanı da gönderilir.
+başka maçın kadrosu/istatistiği eklenmez.

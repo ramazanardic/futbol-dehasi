@@ -100,8 +100,9 @@ def policy_reason(name: str | None, p: float | None, league: str | None = None, 
     e = policy_entry(name, policy)
     if not e:
         return None
-    key = "banko_min_p" if banko else "hedef_min_p"
-    thr = e.get(key)
+    thr = e.get("banko_min_p") if banko else e.get("hedef_min_p")
+    if banko and thr is None:
+        thr = e.get("hedef_min_p")  # banko modu hedef modundan daha gevşek olamaz (örn. Korner 12.5/13.5 Alt)
     mode = "banko" if banko else "hedef oranlı kupon"
     # Historical null values and closed-league metadata are not eligibility bans.
     if thr is not None and p is not None and float(p) + 1e-12 < float(thr):
@@ -114,4 +115,5 @@ def min_p_for(name: str | None, *, banko: bool, policy: dict[str, Any] | None = 
     e = policy_entry(name, policy)
     if not e:
         return None
-    return e.get("banko_min_p" if banko else "hedef_min_p")
+    thr = e.get("banko_min_p") if banko else e.get("hedef_min_p")
+    return e.get("hedef_min_p") if (banko and thr is None) else thr

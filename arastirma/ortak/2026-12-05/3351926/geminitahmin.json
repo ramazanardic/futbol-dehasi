@@ -1,0 +1,58 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3351926,
+  "ev": "AZ Alkmaar",
+  "deplasman": "PSV",
+  "kickoff_iso": "2026-12-05T22:00:00+03:00",
+  "lig": "Hollanda Eredivisie"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Kees Smit",
+    "durum": "oynamiyor",
+    "rol": "MID",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/psv-eindhoven/eredivisie-title-race/preview/az-vs-psv-prediction-team-news-lineups_610409.html",
+   "alinti": "Echteld will be unable to call upon Jeroen Zoet, Lewis Schouten, Kees Smit, Stije Resink, Jizz Hornkamp and Weslley Pinto, although all six injured players are expected to return before the New Year.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "kaleci_durumu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Jeroen Zoet",
+    "durum": "oynamiyor",
+    "rol": "GK",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/psv-eindhoven/eredivisie-title-race/preview/az-vs-psv-prediction-team-news-lineups_610409.html",
+   "alinti": "Echteld will be unable to call upon Jeroen Zoet, Lewis Schouten, Kees Smit, Stije Resink, Jizz Hornkamp and Weslley Pinto, although all six injured players are expected to return before the New Year.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "UEFA Champions League",
+    "not": "PSV Şampiyonlar Ligi'nde 5 maçta 1 galibiyetle 30. sırada"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/psv-eindhoven/eredivisie-title-race/preview/az-vs-psv-prediction-team-news-lineups_610409.html",
+   "alinti": "However, PSV have struggled to replicate their domestic performances in the Champions League and currently sit 30th in the 36-team table after collecting just one victory from their opening five league-phase outings",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "tahmini_ilk11"
+ ]
+}

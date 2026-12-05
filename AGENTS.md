@@ -2,7 +2,7 @@
 
 > **ÖNCE [KURALLAR.md](KURALLAR.md):** Ramazan'ın kupon kuralları (P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak ·
 > 2–5 bacak, en çok 6 · bütün bahis aileleri değerlendirilir · banko yoksa dürüst ret · toplam oran tavanı yok (4 Ara) · kendi sonucunu yazma yasak).
-> Bu belgeyle çelişirse KURALLAR.md geçerlidir. Adım adım kupon rehberi: [KUPON_REHBERI.md](KUPON_REHBERI.md). Hedef oranlı kupon: `python scripts/kupon_kur.py --hedef 10 --bacak 5` (sert P ≥ 0,60, tercih 0,65; banko 0,70; ulaşılamazsa kurulmaz). Tek komut: `python scripts/gunluk_kupon.py --tarih <gün>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`. 29 Kas (Ramazan): **çifte şans, 0.5 Alt ve 1.5 Alt** (maç, İY/2Y, Ev/Dep, kombine parça) sistemden tamamen kalktı; pazar eşikleri `data/calibration/pazar_politikasi.json` (3.5 Alt banko P ≥ 0,75, korner Alt banko'da yok). Tekli liste: `python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5`. 29 Kas (Ramazan onayı): **Ev/Dep 0.5/1.5/2.5 Üst** kuponlara açık — her modda P ≥ 0,70, banko oranı ≥ 1,20, `pazar_politikasi.json` eşik/kapalı lig (Ev 1.5 Üst G1; Dep 1.5 Üst F1/G1/SC0). Takım golü Alt, Gol Atar/Atamaz, İY takım golü, kombine parça, KG Yok ve diğer yasaklar aynen. 29 Kas (t287u): **KG Var** banko DIŞI (hedef oranlı kupon, tekli liste) P ≥ 0,60 ile açık; banko'da yasak. KG Yok, kombine parça olarak KG ve diğer yasaklar aynen.
+> Bu belgeyle çelişirse KURALLAR.md geçerlidir. Adım adım kupon rehberi: [KUPON_REHBERI.md](KUPON_REHBERI.md). Hedef oranlı kupon: `python scripts/kupon_kur.py --hedef 10 --bacak 5` (sert P ≥ 0,60, tercih 0,65; banko 0,70; ulaşılamazsa kurulmaz). Tek komut: `python scripts/gunluk_kupon.py --tarih <gün>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`. 4 Aralık 2026 (Ramazan kararı): **bahis ailesi bazında yasak yok** — fiyatı ve verisi doğrulanabilen tüm aileler (Ev/Dep Üst, KG Var/Yok, Çifte Şans, Alt/Üst, Korner, Kombine vb.) değerlendirilir; sayısal pazar eşikleri `data/calibration/pazar_politikasi.json` üzerinden uygulanır (ör. 3.5 Alt banko P ≥ 0,75; eski `kapali_ligler` ve `kaldirilan` alanları yalnızca 29 Kasım araştırma geçmişidir). Tekli liste: `python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5`.
 
 > **TÜM YAPAY ZEKÂLAR AYNI ORTAK SİSTEMDEN, AYNI ŞEKİLDE ÇALIŞIR (kullanıcı kuralı, 23 Kasım 2026):**
 > Bağlanır bağlanmaz [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md)'yi oku ve tahmin, araştırma, kupon, kasa koruma,
@@ -21,8 +21,8 @@
 > Her kuponda toplam oran, toplam tutma olasılığı, EV uyarısı ve portföy yoğunlaşması yazılır; `market_diagnosis` kalkanları kodda aktiftir.
 > Kullanıcı açıkça isterse sistem kuponları `quantfoot.coupons.system_builder`, ekstrem gol taraması
 > `scripts/ekstrem_gol_analiz.py` ortak modülleriyle üretilir. Kullanıcı onayı olmadan bahis oynanmaz, para
-> yatırılmaz/çekilmez. Tüm 5 yapay zekâ aynı kod, aynı kalibrasyon ve aynı veri kaynaklarına (FotMob dahil) **eşit**
-> erişir. Bu dosyadaki klasör izolasyonu kuralları her şeyden önce gelir.
+> yatırılmaz/çekilmez. Tüm 5 yapay zekâ aynı kod, aynı kalibrasyon ve aynı izinli veri kaynaklarına **eşit**
+> erişir. 5 Aralık 2026 (Ramazan): FotMob proje genelinde kapalıdır; ağ isteği, önbellek verisi ve yeni araştırma/sonuç kanıtı için kullanılmaz. Arşivler silinmez. Bu dosyadaki klasör izolasyonu kuralları her şeyden önce gelir.
 
 > **Her maçta Nesine’nin açtığı bütün futbol bahis ailelerini ve seçimlerini değerlendir.** Kupon önerisine,
 > araştırma ve seçilen kupon modunun kurallarını geçen en uygun seçimler girer. [Ayrıntılar](docs/ORTAK_SISTEM.md#tüm-futbol-bahis-aileleri)
@@ -40,23 +40,35 @@ Bu depoda beş yapay zekâ çalışır ve tahminleri eşit koşullarda yarışt�
    | Grok Bot | `tahminler/grokbottahmin/` | `grokbottahmin` |
 
 2. **Başka bir yapay zekânın tahmin klasörünü açmak, okumak, listelemek, kopyalamak, değiştirmek veya silmek yasaktır.**
-   Claude'un klasörünü Gemini, Gemini'ninkini ChatGPT, ChatGPT'ninkini Antigravity … görmez; hiçbiri ötekinin
-   tahminlerine bakarak tahmin yapmaz. Arama/listeleme komutlarında öteki klasörleri hariç tutun.
+   Claude'un klasörünü Gemini, Gemini'ninkini ChatGPT, ChatGPT'ninkini Antigravity, Antigravity'ninkini Grok Bot … görmez;
+   hiçbiri ötekinin tahminlerine bakarak tahmin yapmaz. Arama/listeleme komutlarında öteki klasörleri hariç tutun.
 3. **Geri kalan her şey herkese açıktır ve herkes için aynıdır:** kod (`src/`, `scripts/`), testler (`tests/`), veriler
    (`data/`), araştırma, belgeler (`docs/`) ve ortak değerlendirme alanı (`degerlendirme/`). Hiçbir veri kaynağı veya
    kural tek bir yapay zekâya özel ayrıcalık tanıyamaz (`tests/test_common_ai_parity.py` CI'da zorunlu kılar).
-4. **GitHub ana ortak depodur.** Ortak kod, veri ve belgeler burada kullanılır ve tüm yapay zekâlar aynı `main` dalından
+4. **Ortak şema, kural kilidi ve klasör disiplini (5 AI için birebir aynı):**
+   - `mac_tahminleri.csv` ve `kuponlar.csv` mutlaka ortak şemayla (`scripts/ai_tahmin.py` `MATCH_COLS` / `COUPON_COLS`)
+     yazılır; her bacakta `olasilik` (0–1) bulunur.
+   - **Kendi sonucunu yazma yasak:** `bacak_sonucu`, `kupon_sonucu`, `ana_sonuc`, `ms_skoru`, `iy_skoru`, `KAZANDI/KAYBETTİ`
+     hücreleri yazılmaz; tek geçerli karne `scripts/gun_degerlendirme.py`'dir.
+   - **Klasöre özel kod yığma yasak:** `tahminler/<AI>/` içine tek seferlik `.py` betikleri yazılmaz; herkesin
+     yararlanacağı her yeni analiz veya denetim aracı ortak `scripts/` altına eklenir.
+   - **Çıktı kilidi zorunlu:** paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>` ve
+     ortak araştırma yazıldıysa `python scripts/ortak_arastirma_dogrula.py --tarih <gün> --ai <klasörün>` çıkış `0`
+     vermelidir.
+5. **GitHub ana ortak depodur.** Ortak kod, veri ve belgeler burada kullanılır ve tüm yapay zekâlar aynı `main` dalından
    (`git pull` → `pytest -q`) çalışır. Kullanıcının 21 Kasım 2026 talimatıyla ChatGPT, istek üzerine hazırladığı günlük
    `mac_tahminleri.csv` ve `kuponlar.csv` dosyalarını `tahminler/chatgbttahmin/<tarih>/` yoluna da yayımlar. Diğer yapay
    zekâlar için kendi klasör kuralları ve yayın izinleri geçerlidir. Tahminler `reports/` veya `docs/data/` alanına
    yazılmaz. Sistemi çalıştırmadan önce `QUANTFOOT_AI=<klasörünüz>` açıkça ayarlanır.
-5. **Sistem yalnız kullanıcı sorduğunda çalışır**; kullanıcı hangi yapay zekâya sorduysa yalnız o yapay zekâ
+6. **Sistem yalnız kullanıcı sorduğunda çalışır**; kullanıcı hangi yapay zekâya sorduysa yalnız o yapay zekâ
    araştırır ve kendi klasörüne yazar. Sabah raporu, Windows kupon izleyicisi ve diğer zamanlanmış futbol işleri
    emekliye ayrılmıştır. Analiz, kupon kontrolü ve sonuç arşivi istek üzerine başlatılır. Tek veri istisnası:
    GitHub `global-odds` iş akışı her gün 05:00, 08:00, 13:00, 17:00 TSİ'de (ve istek üzerine) keskin fiyat
    anlığını yeniler; kupon veya analiz üretmez.
-6. **Tek istisna — ertesi gün değerlendirmesi:** kullanıcı isteyince önceki günün tahminleri yalnız
+7. **Tek istisna — ertesi gün değerlendirmesi:** kullanıcı isteyince önceki günün tahminleri yalnız
    `scripts/gun_degerlendirme.py --tarih <gün>` ile, bitmiş maçlar üzerinden değerlendirilir ve sonuç ortak
    `degerlendirme/<gün>.md` dosyasına yazılır. Bu araç dışında öteki klasörlerin içeriği açılmaz.
+
+Ortak maç araştırması (yalnız kaynaklı olgular, tahmin yok; kaynak uydurulmaz): [docs/ORTAK_ARASTIRMA.md](docs/ORTAK_ARASTIRMA.md).
 
 Ayrıntılar ve ortak dosya biçimi: [tahminler/README.md](tahminler/README.md) · Tek ortak sistem: [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).

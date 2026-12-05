@@ -1,0 +1,52 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3352498,
+  "ev": "Bournemouth",
+  "deplasman": "Hull City",
+  "kickoff_iso": "2026-12-05T18:00:00+03:00",
+  "lig": "İngiltere Premier Lig"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Oli McBurnie",
+    "durum": "oynamiyor",
+    "rol": "FW",
+    "onem": 3,
+    "neden": "5. sarı kart cezası"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bournemouth/top-four-race/preview/bournemouth-vs-hull-city-prediction-team-news-lineups_610480.html",
+   "alinti": "Jakirovic's side came from behind to secure a 1-1 draw with Nottingham Forest on Wednesday, thanks to an equalising penalty from Oli McBurnie, though the striker is suspended after being booked for the fifth time this term.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "diger",
+   "takim": "dep",
+   "deger": "Hull City kadrosunda 14'e yakın sakat/eksik ihtimali",
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bournemouth/top-four-race/preview/bournemouth-vs-hull-city-prediction-team-news-lineups_610480.html",
+   "alinti": "The 30-year-old's ban comes as Hull are dealing with a slew of injuries across the squad, with as many as 14 players potentially absent on Saturday.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": "Bournemouth Çarşamba günü Brighton ile 0-0 berabere kaldı",
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bournemouth/top-four-race/preview/bournemouth-vs-hull-city-prediction-team-news-lineups_610480.html",
+   "alinti": "That stretch was unfortunately bought to an end on Wednesday, when Rose's side drew 0-0 with Brighton and Hove Albion, the division's other surprise challenger in the race for Champions League football.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku",
+  "hakem"
+ ]
+}

@@ -77,7 +77,7 @@ Kombinasyon P'si ("MS 1 & 1.5 Üst") ortak skor dağılımından hesaplanır, bi
 2. **Kendi sonucunu yazma yasak:** tahmin ve kupon dosyalarına `bacak_sonucu`, `kupon_sonucu`, `ana_sonuc`,
    `ms_skoru`, `iy_skoru` gibi sonuç/skor sütunları ya da KAZANDI/KAYBETTİ/TUTTU/YATTI hücreleri yazılmaz.
    Sonuçlar yalnız ortak hattan gelir: `scripts/sonuc_defteri.py` ve `scripts/gun_degerlendirme.py`. Kaynak
-   önceliği Nesine → FotMob → web. Bilinmeyen sonuç **"belirsiz"** kalır; skor asla uydurulmaz.
+   önceliği Nesine ve doğrulanmış ESPN/resmî kaynaklardır. FotMob (5 Aralık, Ramazan) tüm hatlarda kapalıdır. Bilinmeyen sonuç **"belirsiz"** kalır; skor asla uydurulmaz.
 3. **Doğrulama zorunlu:** her gün çıktıyı paylaşmadan önce şunu çalıştır:
    `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <YYYY-AA-GG>`
    Çıkış kodu 1 ise o çıktı kullanıcıya **önerilmez**.

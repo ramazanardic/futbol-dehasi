@@ -198,6 +198,13 @@
     "is_gk": false
    },
    {
+    "name": "Michael Frey",
+    "pos": "Santrafor",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
     "name": "Thibo Somers",
     "pos": "Orta Saha Sağ",
     "reason": "Kas yaralanması",
@@ -610,5 +617,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-05T12:36:30+00:00"
+ "fetched_utc": "2026-12-04T13:52:45+00:00"
 }

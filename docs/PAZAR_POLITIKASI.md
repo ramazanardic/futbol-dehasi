@@ -1,13 +1,19 @@
-# Pazar politikası ve güncel bilgi (29 Kasım 2026)
+# Pazar politikası ve güncel bilgi (29 Kasım 2026 · 4 Aralık güncellemesi)
+
+> **4 Aralık 2026 güncellemesi ([KURALLAR.md](../KURALLAR.md)):** Bahis ailesi bazında yasak ve kapalı lig vetosu
+> kaldırılmıştır (`user_removed_reason` ve `kapali_ligler` artık eleme yapmaz); fiyatı ve verisi doğrulanabilen tüm
+> futbol bahis aileleri değerlendirilir. Ölçüme dayalı sayısal olasılık eşikleri (`banko_min_p`, `hedef_min_p`; banko
+> modu hedef eşiğinden daha gevşek olamaz) yürürlükte kalır. Aşağıdaki §1–§2c bölümleri 29 Kasım ölçüm arşivini belgelemek
+> için saklanmıştır.
 
 Ramazan'ın 29 Kas istekleri (t277u, t278u, t279u, t281u). Rakamlar: `reports/research/pazar_politikasi_2026-11-29.md`
 ve `reports/research/form_etki_2026-11-29.md`.
 
-## 1. Kaldırılan pazarlar
+## 1. Tarihsel not: 29 Kasım'da kaldırılıp 4 Aralık'ta yeniden açılan pazarlar
 
-Çifte şans (ÇŞ 1X/12/X2, İY ÇŞ, `DEĞİL(MS x)`), **0.5 Alt** ve **1.5 Alt** (maç, İY, 2Y, Ev/Dep, kombine parça) hiçbir
-çıktıda yok: ana seçim (`gunluk_analiz.best_pick`, `derin_tahmin`), en yüksek 5 tablosu, banko, hedef oranlı kupon,
-risk, tekli liste. `ai_cikti_dogrula` görürse çıkış 1. Kod: `quantfoot.coupons.pazar_politikasi.user_removed_reason`.
+Çifte şans (ÇŞ 1X/12/X2, İY ÇŞ, `DEĞİL(MS x)`), **0.5 Alt** ve **1.5 Alt** (maç, İY, 2Y, Ev/Dep, kombine parça) 29 Kasım
+kararıyla kapatılmış, 4 Aralık'ta `KURALLAR.md` ile yeniden değerlendirmeye açılmıştır (`pazar_politikasi.user_removed_reason`
+artık `None` döner).
 
 ## 2. Ölçüme dayalı eşikler
 

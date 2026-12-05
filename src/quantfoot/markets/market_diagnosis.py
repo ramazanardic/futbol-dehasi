@@ -89,6 +89,9 @@ class MarketDiagnosis:
     residual_adjustment: float = 0.0
     reasons: tuple[str, ...] = ()
     strengths: tuple[str, ...] = ()
+    # Gölge moddaki kurallar (ör. mevkisel yığılma): uygulanmış olsaydı p_adj'den düşülecek pay ve gerekçeleri.
+    shadow_p_penalty: float = 0.0
+    shadow_reasons: tuple[str, ...] = ()
 
 
 def _flt(val: Any) -> float | None:
@@ -784,19 +787,29 @@ def diagnose_selection(
     a_def_cluster = int(_get(ctx, "away_def_cluster_out") or ta.get("def_core_out") or 0)
     h_mid_cluster = int(_get(ctx, "home_mid_cluster_out") or th.get("mid_core_out") or 0)
     a_mid_cluster = int(_get(ctx, "away_mid_cluster_out") or ta.get("mid_core_out") or 0)
+    from quantfoot.settings import CLUSTER_PENALTY_LIVE
+
+    c_pen, c_reasons = 0.0, []
     if for_coupon and (h_def_cluster >= 2 or a_def_cluster >= 2):
         max_dc = max(h_def_cluster, a_def_cluster)
         if "Alt" in cname or cname == "KG Yok":
-            p_adj = max(0.0, p_adj - 0.04)
-            reasons.append(f"{cname}: mevkisel savunma yığılması ({max_dc} savunmacı eksik — üstel gol yeme riski)")
+            c_pen += 0.04
+            c_reasons.append(f"{cname}: mevkisel savunma yığılması ({max_dc} savunmacı eksik — üstel gol yeme riski)")
         elif (h_def_cluster >= 2 and cname in ("MS 1", "ÇŞ 1X", "MS 1 & 1.5 Üst")) or (
             a_def_cluster >= 2 and cname in ("MS 2", "ÇŞ X2", "MS 2 & 1.5 Üst")
         ):
-            p_adj = max(0.0, p_adj - 0.035)
-            reasons.append(f"{cname}: desteklenen tarafta savunma yığılma eksiği ({max_dc} savunmacı eksik)")
+            c_pen += 0.035
+            c_reasons.append(f"{cname}: desteklenen tarafta savunma yığılma eksiği ({max_dc} savunmacı eksik)")
     if for_coupon and (h_mid_cluster >= 2 or a_mid_cluster >= 2) and ("Alt" in cname or cname == "KG Yok"):
-        p_adj = max(0.0, p_adj - 0.025)
-        reasons.append(f"{cname}: orta saha kesici yığılma eksiği ({max(h_mid_cluster, a_mid_cluster)} orta saha eksik)")
+        c_pen += 0.025
+        c_reasons.append(f"{cname}: orta saha kesici yığılma eksiği ({max(h_mid_cluster, a_mid_cluster)} orta saha eksik)")
+
+    shadow_pen, shadow_reasons = 0.0, ()
+    if CLUSTER_PENALTY_LIVE:
+        p_adj = max(0.0, p_adj - c_pen)
+        reasons.extend(c_reasons)
+    elif c_reasons:
+        shadow_pen, shadow_reasons = round(c_pen, 5), tuple(f"{r} (gölge, uygulanmadı)" for r in c_reasons)
 
     # Alt/genç/kadın liglerinde (tier 3) türetilmiş + yüksek-P (≥%70) aşırı iyimserlik koruması
     # (yetişkin liglerde bant kırpması coupon_rules.calibrate_p ile uygulanır, çift sayım yapılmaz).
@@ -814,6 +827,8 @@ def diagnose_selection(
         residual_adjustment=round(final_p_adj - p_base, 5),
         reasons=tuple(reasons),
         strengths=tuple(strengths),
+        shadow_p_penalty=shadow_pen,
+        shadow_reasons=shadow_reasons,
     )
 
 

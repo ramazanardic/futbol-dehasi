@@ -97,7 +97,7 @@ def test_export_records_first_pick_and_omits_new_started_matches(tmp_path, monke
     now = dt.datetime(2026, 11, 20, 18, tzinfo=TSI)
     pick = dict(name="MS 1", market="MS", selection="1", odds=1.25, fair_prob=.8,
                 direct=True, clv_ref_source="Pinnacle (test)", key="ms|1")
-    monkeypatch.setattr(at, "best_pick", lambda m: (pick, ""))
+    monkeypatch.setattr(at, "best_pick", lambda m, **_: (pick, ""))
     match = dict(code=1, kickoff="2026-11-20 22:00", kickoff_iso="2026-11-20T22:00:00+03:00",
                  status="fiyatlandı", price_tier="keskin", league="L", home="A", away="B", selections=[pick],
                  reference="Pinnacle (test)", ref_fetched_utc=now.isoformat())

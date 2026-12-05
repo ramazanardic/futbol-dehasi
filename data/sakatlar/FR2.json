@@ -5,10 +5,19 @@
   "995": {
    "club_id": "995",
    "name": "FC Nantes",
-   "rank": 13,
-   "played": 14,
+   "rank": 12,
+   "played": 13,
    "gd": "-3",
-   "points": 16,
+   "points": 15,
+   "league_code": "FR2"
+  },
+  "2969": {
+   "club_id": "2969",
+   "name": "Dijon FCO",
+   "rank": 9,
+   "played": 13,
+   "gd": "1",
+   "points": 18,
    "league_code": "FR2"
   },
   "618": {
@@ -23,43 +32,43 @@
   "347": {
    "club_id": "347",
    "name": "FC Metz",
-   "rank": 4,
-   "played": 14,
-   "gd": "5",
-   "points": 23,
+   "rank": 5,
+   "played": 13,
+   "gd": "2",
+   "points": 20,
    "league_code": "FR2"
   },
   "1080": {
    "club_id": "1080",
    "name": "Stade Laval",
    "rank": 15,
-   "played": 14,
+   "played": 13,
    "gd": "-8",
-   "points": 13,
+   "points": 12,
    "league_code": "FR2"
   },
   "3524": {
    "club_id": "3524",
    "name": "Clermont Foot 63",
-   "rank": 17,
-   "played": 14,
-   "gd": "-9",
+   "rank": 16,
+   "played": 13,
+   "gd": "-6",
    "points": 11,
    "league_code": "FR2"
   },
   "30204": {
    "club_id": "30204",
    "name": "FC Annecy",
-   "rank": 7,
-   "played": 14,
+   "rank": 8,
+   "played": 13,
    "gd": "-2",
-   "points": 20,
+   "points": 19,
    "league_code": "FR2"
   },
   "1421": {
    "club_id": "1421",
    "name": "Stade Reims",
-   "rank": 5,
+   "rank": 4,
    "played": 13,
    "gd": "8",
    "points": 21,
@@ -68,7 +77,7 @@
   "1154": {
    "club_id": "1154",
    "name": "Red Star FC",
-   "rank": 8,
+   "rank": 7,
    "played": 13,
    "gd": "-2",
    "points": 20,
@@ -78,15 +87,15 @@
    "club_id": "969",
    "name": "Montpellier HSC",
    "rank": 3,
-   "played": 14,
+   "played": 13,
    "gd": "8",
-   "points": 25,
+   "points": 24,
    "league_code": "FR2"
   },
   "11273": {
    "club_id": "11273",
    "name": "Rodez AF",
-   "rank": 14,
+   "rank": 11,
    "played": 13,
    "gd": "-4",
    "points": 16,
@@ -95,10 +104,10 @@
   "855": {
    "club_id": "855",
    "name": "Guingamp",
-   "rank": 11,
-   "played": 14,
-   "gd": "-3",
-   "points": 17,
+   "rank": 13,
+   "played": 13,
+   "gd": "-4",
+   "points": 14,
    "league_code": "FR2"
   },
   "1159": {
@@ -114,18 +123,9 @@
    "club_id": "3166",
    "name": "Pau FC",
    "rank": 6,
-   "played": 14,
-   "gd": "1",
+   "played": 13,
+   "gd": "2",
    "points": 20,
-   "league_code": "FR2"
-  },
-  "2969": {
-   "club_id": "2969",
-   "name": "Dijon FCO",
-   "rank": 9,
-   "played": 14,
-   "gd": "1",
-   "points": 19,
    "league_code": "FR2"
   },
   "9202": {
@@ -140,27 +140,27 @@
   "7042": {
    "club_id": "7042",
    "name": "US Boulogne",
-   "rank": 12,
-   "played": 14,
-   "gd": "2",
-   "points": 16,
+   "rank": 14,
+   "played": 13,
+   "gd": "1",
+   "points": 13,
    "league_code": "FR2"
   },
   "750": {
    "club_id": "750",
    "name": "FC Sochaux-Montbéliard",
-   "rank": 16,
-   "played": 14,
+   "rank": 17,
+   "played": 13,
    "gd": "-8",
-   "points": 12,
+   "points": 11,
    "league_code": "FR2"
   },
   "1290": {
    "club_id": "1290",
    "name": "Grenoble Foot 38",
    "rank": 18,
-   "played": 14,
-   "gd": "-11",
+   "played": 13,
+   "gd": "-10",
    "points": 11,
    "league_code": "FR2"
   },
@@ -184,6 +184,15 @@
     "pos": "Stoper",
     "reason": "Menisküs sakatlığı",
     "mv_eur": 12000000.0,
+    "is_gk": false
+   }
+  ],
+  "2969": [
+   {
+    "name": "Tom Meynadier",
+    "pos": "Sağ Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 400000.0,
     "is_gk": false
    }
   ],
@@ -341,5 +350,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-05T12:35:38+00:00"
+ "fetched_utc": "2026-12-04T13:51:51+00:00"
 }

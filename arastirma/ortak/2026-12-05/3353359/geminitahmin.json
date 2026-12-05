@@ -1,0 +1,57 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3353359,
+  "ev": "Aston Villa",
+  "deplasman": "Crystal Palace",
+  "kickoff_iso": "2026-12-05T18:00:00+03:00",
+  "lig": "İngiltere Premier Lig"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Amadou Onana",
+    "durum": "oynamiyor",
+    "rol": "MID",
+    "onem": 3,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://lastwordonsports.com/football/2026/12/04/aston-villa-vs-crystal-palace-predicted-lineups/",
+   "alinti": "Unai Emery is without both Matteo Ruggeri and Amadou Onana for Saturday’s clash, with both suffering from injuries.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Matteo Ruggeri",
+    "durum": "oynamiyor",
+    "rol": "DEF",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://lastwordonsports.com/football/2026/12/04/aston-villa-vs-crystal-palace-predicted-lineups/",
+   "alinti": "Unai Emery is without both Matteo Ruggeri and Amadou Onana for Saturday’s clash, with both suffering from injuries.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": "Aston Villa hafta içi Everton'ı 2-1 yenerek 7 maçlık galibiyet hasretini bitirdi",
+   "kaynak_url": "https://lastwordonsports.com/football/2026/12/04/aston-villa-vs-crystal-palace-predicted-lineups/",
+   "alinti": "Aston Villa will be looking to build on their midweek victory over Everton, having ended a seven-game winless run in all competitions with a 2-1 comeback victory at Villa Park.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

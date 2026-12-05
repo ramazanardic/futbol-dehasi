@@ -1,0 +1,38 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3352838,
+  "ev": "RC Lens",
+  "deplasman": "Le Havre",
+  "kickoff_iso": "2026-12-05T22:45:00+03:00",
+  "lig": "Fransa Ligue 1"
+ },
+ "olgular": [
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": "Le Havre deplasmanda son 5 maçtır kazanamıyor",
+   "kaynak_url": "https://onefootball.com/en/news/preview-lens-vs-le-havre-team-news-lineups-predictions-ligue-1-0512-43892574",
+   "alinti": "Away from home, Le Havre have gone five consecutive matches without winning.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": "Lens iç sahada son 3 maçtır kazanamıyor",
+   "kaynak_url": "https://onefootball.com/en/news/preview-lens-vs-le-havre-team-news-lineups-predictions-ligue-1-0512-43892574",
+   "alinti": "At home, Lens have gone three consecutive matches without winning.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

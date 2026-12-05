@@ -1,0 +1,62 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-05",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-05T15:41:59+03:00",
+ "mac": {
+  "nesine_kodu": 3353072,
+  "ev": "Wolverhampton",
+  "deplasman": "Southampton",
+  "kickoff_iso": "2026-12-05T18:00:00+03:00",
+  "lig": "İngiltere Championship"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Nasser Djiga",
+    "durum": "oynamiyor",
+    "rol": "DEF",
+    "onem": 2,
+    "neden": "injury"
+   },
+   "kaynak_url": "https://www.wolves.co.uk/news/features/20261204-the-preview-wolves-vs-southampton/",
+   "alinti": "Cesar Peixoto confirmed in Friday’s press conference that Nasser Djiga will miss Saturday’s game but has trained so won't be out in the long-term, but Yerson Mosquera is likely to start in his place.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Raul Jimenez",
+    "durum": "oynamiyor",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "long-term injury"
+   },
+   "kaynak_url": "https://lastwordonsports.com/football/2026/12/05/wolves-vs-southampton-2/",
+   "alinti": "Ghislain Konan and Raul Jimenez are still unavailable due to long-term injuries.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  },
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Leo Scienza",
+    "durum": "supheli",
+    "rol": "FW",
+    "onem": 2,
+    "neden": "hamstring fitness test"
+   },
+   "kaynak_url": "https://www.wolves.co.uk/news/features/20261204-the-preview-wolves-vs-southampton/",
+   "alinti": "Southampton attacker Leo Scienza has returned to training this week following a hamstring injury, but he must be assessed before being declared fit to travel.",
+   "erisim_zamani": "2026-12-05T15:41:59+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "avrupa_kupa_yuku"
+ ]
+}

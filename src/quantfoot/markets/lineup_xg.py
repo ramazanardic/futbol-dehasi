@@ -52,6 +52,10 @@ class LineupShock:
     applied: bool
     pre_market_window: bool
     flags: tuple[str, ...] = ()
+    # Gölge moddaki mevkisel yığılma cezasının (settings.CLUSTER_PENALTY_LIVE=False) etkisi: uygulanmaz, yalnız kayıt.
+    shadow_home_mult: float = 1.0
+    shadow_away_mult: float = 1.0
+    shadow_flags: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -264,6 +268,9 @@ def compute_lineup_shock(
         flags.append(f"dep {a_extra} ek as oyuncu eksik")
 
     # Doğrusal olmayan mevkisel yığılma cezası (aynı mevkiden 2+ oyuncu birden eksikse üstel etki)
+    from quantfoot.settings import CLUSTER_PENALTY_LIVE
+
+    c_h, c_a, c_flags = 1.0, 1.0, []
     for label, d_cnt, m_cnt, att_cnt, own_is_home in (
         ("ev", max(0, int(home_def_cluster_out)), max(0, int(home_mid_cluster_out)), max(0, int(home_att_cluster_out)), True),
         ("dep", max(0, int(away_def_cluster_out)), max(0, int(away_mid_cluster_out)), max(0, int(away_att_cluster_out)), False),
@@ -271,26 +278,35 @@ def compute_lineup_shock(
         if d_cnt >= 2:
             def_pen = min(0.16, 0.035 * ((d_cnt - 1) ** 1.35))
             if own_is_home:
-                a_mult *= 1.0 + def_pen
+                c_a *= 1.0 + def_pen
             else:
-                h_mult *= 1.0 + def_pen
-            flags.append(f"{label} savunma yığılma ({d_cnt} savunmacı eksik, rakip xG +{def_pen * 100:.1f}%)")
+                c_h *= 1.0 + def_pen
+            c_flags.append(f"{label} savunma yığılma ({d_cnt} savunmacı eksik, rakip xG +{def_pen * 100:.1f}%)")
         if m_cnt >= 2:
             mid_pen = min(0.12, 0.025 * ((m_cnt - 1) ** 1.30))
             if own_is_home:
-                a_mult *= 1.0 + mid_pen
-                h_mult *= max(0.92, 1.0 - 0.015 * (m_cnt - 1))
+                c_a *= 1.0 + mid_pen
+                c_h *= max(0.92, 1.0 - 0.015 * (m_cnt - 1))
             else:
-                h_mult *= 1.0 + mid_pen
-                a_mult *= max(0.92, 1.0 - 0.015 * (m_cnt - 1))
-            flags.append(f"{label} orta saha yığılma ({m_cnt} eksik, rakip xG +{mid_pen * 100:.1f}%)")
+                c_h *= 1.0 + mid_pen
+                c_a *= max(0.92, 1.0 - 0.015 * (m_cnt - 1))
+            c_flags.append(f"{label} orta saha yığılma ({m_cnt} eksik, rakip xG +{mid_pen * 100:.1f}%)")
         if att_cnt >= 2:
             att_drop = min(0.14, 0.03 * ((att_cnt - 1) ** 1.30))
             if own_is_home:
-                h_mult *= 1.0 - att_drop
+                c_h *= 1.0 - att_drop
             else:
-                a_mult *= 1.0 - att_drop
-            flags.append(f"{label} hücum yığılma ({att_cnt} hücumcu eksik, xG -{att_drop * 100:.1f}%)")
+                c_a *= 1.0 - att_drop
+            c_flags.append(f"{label} hücum yığılma ({att_cnt} hücumcu eksik, xG -{att_drop * 100:.1f}%)")
+
+    if CLUSTER_PENALTY_LIVE:
+        h_mult *= c_h
+        a_mult *= c_a
+        flags.extend(c_flags)
+        shadow_h, shadow_a, shadow_flags = 1.0, 1.0, ()
+    else:
+        shadow_h, shadow_a = round(c_h, 4), round(c_a, 4)
+        shadow_flags = tuple(f"{f} (gölge, uygulanmadı)" for f in c_flags)
 
     theo_h = float(np.clip(h_mult, 1.0 - cap, 1.0 + cap))
     theo_a = float(np.clip(a_mult, 1.0 - cap, 1.0 + cap))
@@ -314,6 +330,9 @@ def compute_lineup_shock(
         applied=applied,
         pre_market_window=bool(news_fresher_than_odds),
         flags=tuple(flags),
+        shadow_home_mult=shadow_h,
+        shadow_away_mult=shadow_a,
+        shadow_flags=shadow_flags,
     )
 
 

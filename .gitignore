@@ -28,6 +28,7 @@ Thumbs.db
 *.swp
 *~
 *.log
+*.lock
 
 # Regenerable research cache and scheduler logs
 reports/research/backtest_cache*

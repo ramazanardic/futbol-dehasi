@@ -15,6 +15,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
 from quantfoot.data import free_absences as FA  # noqa: E402
 
+TWO_SOURCES = [{"url": "https://example.com/preview", "baslik": "Preview"},
+               {"url": "https://www.club-news.org/team-news", "baslik": "Team news"}]
+
 
 def _mid_global_match(code: int = 99001, day: str = "2026-12-05") -> dict:
     ko = (dt.datetime.now(dt.timezone(dt.timedelta(hours=3))) + dt.timedelta(hours=4)).isoformat(timespec="seconds")
@@ -68,7 +71,7 @@ def test_ai_researched_note_enables_mid_global_in_gunluk_analiz_and_respects_vet
                 "ev": {"kesin_eksik": [{"oyuncu": "John Doe", "rol": "GK", "onem": 3, "neden": "sakat"}]},
             },
             "hakem": {"ad": "Ref Name", "kaynak": "web"},
-            "kaynaklar": [{"url": "https://example.com/preview", "baslik": "Preview"}],
+            "kaynaklar": TWO_SOURCES,
             "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "hücumlar tam"}],
         },
         who="antigravity",
@@ -105,7 +108,7 @@ def test_ai_researched_note_enables_mid_global_in_nesine_kupon():
     researched = AN.merge_patch(
         empty_shell,
         {
-            "kaynaklar": [{"url": "https://example.com/preview", "baslik": "Preview"}],
+            "kaynaklar": TWO_SOURCES,
             "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "internet araştırması temiz"}],
         },
         who="antigravity",
@@ -196,10 +199,13 @@ def test_derived_ev_floor_and_prioritized_checklist():
     assert md.index("Sharp H") < md.index("Low H")
 
 
-def test_positional_cluster_penalty_and_diagnosis_shield():
+def test_positional_cluster_penalty_and_diagnosis_shield(monkeypatch):
+    """Live behaviour (only when the switch is on): non-linear xG shift and a coupon shield."""
+    from quantfoot import settings
     from quantfoot.markets.lineup_xg import compute_lineup_shock
     from quantfoot.markets.market_diagnosis import diagnose_selection
 
+    monkeypatch.setattr(settings, "CLUSTER_PENALTY_LIVE", True)
     s2 = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=2, news_fresher_than_odds=True, max_shift=0.20)
     s4 = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=4, news_fresher_than_odds=True, max_shift=0.20)
     assert s2.away_multiplier > 1.03
@@ -215,7 +221,32 @@ def test_positional_cluster_penalty_and_diagnosis_shield():
     assert any("yığılması" in r for r in diag_alt.reasons)
 
 
-def test_fotmob_short_circuits_on_401_and_t60_flag(tmp_path):
+def test_positional_cluster_penalty_is_shadow_only_by_default():
+    """Unmeasured rule: computed and recorded, but never changes xG, probability or the coupon decision."""
+    from quantfoot import settings
+    from quantfoot.markets.lineup_xg import compute_lineup_shock
+    from quantfoot.markets.market_diagnosis import diagnose_selection
+
+    assert settings.CLUSTER_PENALTY_LIVE is False
+    base = compute_lineup_shock(1.4, 1.2, news_fresher_than_odds=True, max_shift=0.20)
+    shadow = compute_lineup_shock(1.4, 1.2, home_def_cluster_out=3, home_mid_cluster_out=2,
+                                  news_fresher_than_odds=True, max_shift=0.20)
+    assert (shadow.mu_home_adj, shadow.mu_away_adj, shadow.applied, shadow.flags) == (
+        base.mu_home_adj, base.mu_away_adj, base.applied, base.flags
+    )
+    assert shadow.shadow_away_mult > 1.03 and shadow.shadow_flags
+    assert all("gölge" in f for f in shadow.shadow_flags)
+
+    ctx = {"reference": "Pinnacle", "league": "İngiltere Premier Lig"}
+    plain = diagnose_selection("3.5 Alt", 0.72, ctx, for_coupon=True)
+    diag = diagnose_selection("3.5 Alt", 0.72, {**ctx, "home_def_cluster_out": 3, "away_mid_cluster_out": 2},
+                              for_coupon=True)
+    assert (diag.ok, diag.p_adj, diag.reasons) == (plain.ok, plain.p_adj, plain.reasons)
+    assert diag.shadow_p_penalty == 0.065
+    assert len(diag.shadow_reasons) == 2
+
+
+def test_fotmob_never_touches_network_and_t60_remains(tmp_path):
     from quantfoot.data.fotmob import FotMob
     from quantfoot.data.match_dossier import CachedHttp
 
@@ -228,7 +259,69 @@ def test_fotmob_short_circuits_on_401_and_t60_flag(tmp_path):
     fm = FotMob(CachedHttp(tmp_path, fetch=fake_fetch), delay_s=0.0)
     assert fm.matches_on(dt.date(2026, 12, 5)) is None
     assert fm.details(12345) is None
-    assert len(calls) == 1  # stopped immediately after 401
+    assert calls == []  # old switches never reach the network
 
     gt = importlib.import_module("gunluk_tahmin")
     assert gt.main(["--tarih", "2026-12-05", "--ai", "antigravitytahmin", "--t60", "--kuru"]) == 0
+
+
+def _researched(note, sources):
+    return AN.merge_patch(note, {"kaynaklar": sources,
+                                 "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "temiz"}]},
+                          who="antigravity")
+
+
+def test_unsourced_single_site_or_auto_sources_do_not_open_mid_global_gate():
+    nk = importlib.import_module("nesine_kupon")
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
+    m = _mid_global_match()
+    shell = AN.empty_note("2026-12-05", 99001, "Alpha FC", "Beta United", m["kickoff_iso"], m["league"])
+    auto = [{"url": "https://example.com/a", "not": AN.AUTO_SOURCE_NOTE},
+            {"url": "https://other.com/b", "not": AN.AUTO_SOURCE_NOTE}]
+    fotmob_pair = [{"url": "https://www.fotmob.com/matches/1"},
+                   {"url": "https://example.com/a"}]
+    for sources in ([], [{"url": "https://example.com/a"}],
+                    [{"url": "https://example.com/a"}, {"url": "https://www.example.com/b"}],
+                    [{"url": "https://example.com/a"}, {"url": "ftp://other.com/b"}], auto, fotmob_pair):
+        note = _researched(shell, sources)
+        m2 = _mid_global_match()
+        assert not AN.has_full_research(m2, note), sources
+        pools = nk.candidates([m2], now, 1.20, 0.62, False, allow_mid_researched=True,
+                              notes={"99001": note}, calibration={}, market_calibration={}, keep_all=True)
+        assert pools == [], sources
+        assert m2["research"].get("ai_note_unsourced") is True
+        assert not m2["research"].get("ai_note_researched")
+
+
+def test_stale_or_post_kickoff_note_does_not_open_gate():
+    m = _mid_global_match()
+    shell = AN.empty_note("2026-12-05", 99001, "Alpha FC", "Beta United", m["kickoff_iso"], m["league"])
+    note = _researched(shell, TWO_SOURCES)
+    assert AN.is_sourced_research(note, m)
+    ko = dt.datetime.fromisoformat(m["kickoff_iso"])
+    for written in (ko - dt.timedelta(hours=49), ko + dt.timedelta(minutes=1)):
+        stale = {**note, "guncelleme": written.isoformat()}
+        assert not AN.is_sourced_research(stale, m)
+        assert not AN.has_full_research(_mid_global_match(), stale)
+    assert not AN.is_sourced_research({**note, "guncelleme": "dün"}, m)
+
+
+def test_defender_onem3_not_flagged_as_top_scorer_out():
+    m = _mid_global_match()
+    shell = AN.empty_note("2026-12-05", 99001, "Alpha FC", "Beta United", m["kickoff_iso"], m["league"])
+    note = AN.merge_patch(
+        shell,
+        {
+            "takimlar": {
+                "ev": {"kesin_eksik": [{"oyuncu": "Virgil CB", "rol": "CB", "onem": 3, "neden": "diz sakatlığı"}]},
+                "dep": {"kesin_eksik": [{"oyuncu": "Star FW", "rol": "ST", "onem": 3, "neden": "kas sakatlığı"}]},
+            },
+            "kaynaklar": TWO_SOURCES,
+        },
+        who="antigravity",
+    )
+    assert AN.apply_note_to_match(m, note) is True
+    assert m["research"]["ai_absences"]["home"]["def_core_out"] == 1
+    assert m["research"]["ai_absences"]["home"]["top_scorer_out"] is False
+    assert m["research"]["ai_absences"]["away"]["att_core_out"] == 1
+    assert m["research"]["ai_absences"]["away"]["top_scorer_out"] is True
