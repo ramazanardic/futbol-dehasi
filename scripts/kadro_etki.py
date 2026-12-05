@@ -1,13 +1,14 @@
 """Collect optional lineup pairs from a frozen analysis or score them offline."""
 import argparse
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from contextlib import redirect_stdout
+from datetime import date, datetime, timedelta, timezone
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from quantfoot.evaluation.lineup_shadow import METHOD, freeze, score
+from quantfoot.evaluation.lineup_shadow import METHOD, attach_post_lineup_market, freeze, score
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 
 
@@ -77,7 +78,18 @@ def collect(payload, state, *, fetch, starters, research, clock, limit=12):
     return {"method": METHOD, "counts": dict(counts), "pairs": pairs}
 
 
-def collect_file(input_path, state_path, output_path, limit):
+def enrich_market(report, matches, now):
+    """Append one fresh, unambiguous third arm; retain all original pairs."""
+    matches = [m for m in matches if isinstance(m, dict)]
+    counts = Counter(str(m.get("code")) for m in matches)
+    index = {str(m.get("code")): m for m in matches if counts[str(m.get("code"))] == 1}
+    out = [attach_post_lineup_market(row, index.get(row["code"]), now) or row for row in report["pairs"]]
+    return {**report, "pairs": out, "counts": {**report["counts"],
+            "market_recorded": sum("post_market" in row for row in out),
+            "market_unverified": sum("post_market" not in row for row in out)}}
+
+
+def collect_file(input_path, state_path, output_path, limit, market_date=None):
     from filelock import FileLock
     from kupon_kontrol import _save_alert_state
     from quantfoot.data import match_research as mr
@@ -93,6 +105,20 @@ def collect_file(input_path, state_path, output_path, limit):
                     raise ValueError("Geçersiz kadro gözlem durumu")
                 report = collect(payload, state, fetch=mr._summary, starters=mr._starters,
                                  research=mr.research, clock=lambda: datetime.now(timezone.utc), limit=limit)
+                if market_date is not None:
+                    fresh = []
+                    if report["pairs"]:
+                        from nesine_global import analyze_day
+
+                        try:
+                            with redirect_stdout(sys.stderr):
+                                fresh, _, _ = analyze_day(
+                                    market_date, verbose=False, with_research=False,
+                                    match_codes={int(row["code"]) for row in report["pairs"]},
+                                    use_weather=False, with_web_research=False)
+                        except (OSError, RuntimeError, ValueError):
+                            report["counts"]["market_source_unavailable"] = 1
+                    report = enrich_market(report, fresh, datetime.now(timezone.utc))
                 _save_alert_state(state_path, state)
                 json.dump(report, handle, ensure_ascii=True, allow_nan=False)
             except Exception:
@@ -109,16 +135,17 @@ def main():
     parser.add_argument("--analiz", type=Path, help="Kaydedilmiş maç önü nesine_global.json; kupon gerekmez")
     parser.add_argument("--durum", type=Path, help="Aynı pilotta yeniden kullanılacak ilk kadro gözlem kaydı")
     parser.add_argument("--golge-dosya", type=Path, help="Yeni yerel tahmin paketi")
+    parser.add_argument("--piyasa-tarihi", type=date.fromisoformat, help="Üçüncü kol için taze 1X2 fiyatı alınacak bahis günü")
     parser.add_argument("--sinir", type=int, default=12, help="Bir turda en çok 20 aday")
     args = parser.parse_args()
     try:
         if args.analiz is not None:
             if args.tahmin or args.sonuc or not args.durum or not args.golge_dosya or not 1 <= args.sinir <= 20:
                 raise ValueError("Toplama için --analiz, --durum, --golge-dosya ve 1–20 aday gerekir")
-            data = collect_file(args.analiz, args.durum, args.golge_dosya, args.sinir)
+            data = collect_file(args.analiz, args.durum, args.golge_dosya, args.sinir, args.piyasa_tarihi)
             print(json.dumps(data, ensure_ascii=False, allow_nan=False))
             return
-        if not args.tahmin or not args.sonuc or args.durum or args.golge_dosya:
+        if not args.tahmin or not args.sonuc or args.durum or args.golge_dosya or args.piyasa_tarihi:
             raise ValueError("Ölçüm için yalnız --tahmin ve --sonuc gerekir")
         pairs = []
         for path in args.tahmin:
