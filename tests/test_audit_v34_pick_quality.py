@@ -91,7 +91,7 @@ def test_v34_best_pick_prefers_direct_and_rejects_weak_derived():
         "league": "İngiltere Premier Lig",
         "selections": [
             {"name": "Ev Sahibi İki Yarıda da Gol: Atar", "market": "Ev Sahibi İki Yarıda da Gol", "selection": "Atar", "fair_prob": 0.68, "odds": 1.28, "ev": -0.13, "direct": False},
-            {"name": "MS 1", "market": "Maç Sonucu", "selection": "1", "fair_prob": 0.66, "odds": 1.42, "ev": -0.063, "direct": True},
+            {"name": "MS 1", "market": "Maç Sonucu", "selection": "1", "fair_prob": 0.66, "odds": 1.60, "ev": 0.056, "direct": True},  # 5 Ara: EV tabanı
         ],
     }
     pick, _ = ga.best_pick(m)
@@ -146,7 +146,7 @@ def test_v34_derin_tahmin_uses_safe_direct_fallback_when_previous_pick_contradic
             "dropped": [{"name": "İY 0.5 Üst", "verdict": "⚠"}],
             "legs": [
                 {"name": "İY 0.5 Üst", "market": "1. Yarı 0,5 Gol Alt/Üst", "sel": "0,5 Üst", "p": 0.66, "odds": 1.25, "verdict": "⚠ geçmiş desteklemiyor"},
-                {"name": "2.5 Alt", "market": "2,5 Gol Alt/Üst", "sel": "2,5 Alt", "p": 0.67, "odds": 1.38, "verdict": "✓ geçmiş destekliyor"},
+                {"name": "2.5 Alt", "market": "2,5 Gol Alt/Üst", "sel": "2,5 Alt", "p": 0.67, "odds": 1.50, "verdict": "✓ geçmiş destekliyor"},  # 5 Ara: EV tabanı
             ],
         }
     ]

@@ -550,6 +550,7 @@ class Ctx:
         self.idx = RF.build_index(self.pool)
         self.om_tables = {lg: table_from_pool(self.pool, lg, asof) for lg in {r.get("league") for r in self.pool if r.get("league")}}
         self.fpl, self.af, self.lineups = fpl, af, lineups or {}
+        self.iki_ayak: dict = {}  # kupa rövanş bağlamı (quantfoot.data.iki_ayak), kod -> bağlam
         self.tm: dict = {}  # Transfermarkt (data/sakatlar, Firecrawl ile GitHub'da çekilir)
         self._wiki, self._wiki_cache = wiki, {}
         self._lock = threading.Lock()
@@ -648,6 +649,9 @@ def research_match(m: dict, ctx: Ctx) -> dict:
                 web["alerts"].append(f"{label}: {ab['def_core_out']} kilit savunma eksiği")
             if ab["att_core_out"] >= 2 and not ab["top_scorer_out"]:
                 web["alerts"].append(f"{label}: {ab['att_core_out']} kilit hücum eksiği")
+    ia = (getattr(ctx, "iki_ayak", None) or {}).get(m.get("code"))
+    if ia:
+        web["iki_ayak"] = ia
     web["kaynaklar"] = ctx.http.log[n0:]
     web["sure_sn"] = round(time.time() - t0, 2)
     return web
@@ -658,6 +662,8 @@ def normalize_into(rec: dict, web: dict, *, shield: bool) -> None:
     ``shield`` açıksa ve Transfermarkt verisi yoksa ``tm_absences`` aynı şekilde yazılır (banko kalkanı okur)."""
     res = rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
     res["web"] = web
+    if isinstance(web.get("iki_ayak"), dict):
+        res["iki_ayak"] = web["iki_ayak"]  # rövanş vetosu (iki_ayak.iki_ayak_karar) buradan okur
     for side in ("home", "away"):  # yalnız var olan ESPN takım kaydı tamamlanır; yeni kayıt AÇILMAZ (teams varlığı
         w = web["takimlar"].get(side) or {}  # kupon uygunluğunu belirler -> web verisi tek başına bunu değiştirmemeli)
         t = (res.get("teams") or {}).get(side)
@@ -727,6 +733,15 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
             except Exception:  # noqa: BLE001
                 lineups = {}
         ctx = Ctx(asof, http, fpl=fpl, af=af, lineups=lineups)
+        if af_enabled():
+            try:  # kupa maçlarında rövanş/ilk ayak bağlamı: maç başına ≤1 istek, önbellek, günlük kota
+                from quantfoot.data import iki_ayak as IA
+                fixtures = []
+                for d in sorted({ko.date().isoformat() for m in cands if (ko := recorded_kickoff(m)) is not None}):
+                    fixtures.extend(FA.fetch_af_fixtures(d))
+                ctx.iki_ayak = IA.attach_second_legs(cands, fixtures)
+            except Exception:  # noqa: BLE001
+                ctx.iki_ayak = {}
         if not FA._in_pytest():
             try:
                 ctx.tm = FA.tm_cache_records()

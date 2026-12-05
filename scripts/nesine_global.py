@@ -670,6 +670,7 @@ def direct_probabilities(ref: dict) -> dict[str, float]:
 
 
 PRICED: dict[int, dict] = {}  # Nesine code -> goal distribution + direct quotes of the last analysis (match dossiers)
+SOURCE_HEALTH: dict[str, str] = {}  # source status of the last analyze_day, read by write_report
 
 
 def _nesine_league_regime_key(league: str) -> str:
@@ -1313,7 +1314,8 @@ def analyze_day(
     af_budget = default_budget()
     af_refs = fetch_api_football_references([day.isoformat(), nxt.isoformat()], budget=af_budget,
                                             cache_dir=API_BUDGET_DIR)  # kota: data/cache/api_football/butce_<gün>.json
-    source_health: dict[str, str] = {}
+    source_health = SOURCE_HEALTH
+    source_health.clear()
     if af_budget.remaining() <= 0:
         source_health["api_football"] = f"kota doldu ({af_budget.used()}/{af_budget.limit} — ücretsiz web + AI araştırması devrede)"
     else:
@@ -1847,7 +1849,7 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
     (d / "nesine_global.json").write_text(json.dumps({"date": date, "generated_at": dt.datetime.now(TSI).isoformat(timespec="seconds"),
                                                       "ref_age_hours": None if ref_age_h is None else round(ref_age_h, 2),
                                                       "max_price_age_hours": MAX_PRICE_AGE_H,
-                                                      "source_health": source_health,
+                                                      "source_health": dict(SOURCE_HEALTH),
                                                       "nesine_margins": market_overrounds(payload, {e.code for e in events}),
                                                       "matches": out}, ensure_ascii=False, indent=2, default=str),
                                           encoding="utf-8")
@@ -1865,7 +1867,7 @@ def write_report(date: str, out: list[dict], payload: dict, events: list, min_ev
         1 for m in out
         if (m.get("research") or {}).get("teams") or (m.get("research") or {}).get("tm_absences")
     )
-    health_notes = [f"{k}: {v}" for k, v in source_health.items() if v.startswith(("hatalı", "veri yok", "kota doldu", "devre dışı (HTTP"))]
+    health_notes = [f"{k}: {v}" for k, v in SOURCE_HEALTH.items() if v.startswith(("hatalı", "veri yok", "kota doldu", "devre dışı (HTTP"))]
     health_line = f"> ⚠ **Kaynak durumu:** {' · '.join(health_notes)}" if health_notes else ""
     md = [f"# {date} — Nesine bülteni, global referans fiyatına göre", "", age, "",
           *([health_line, ""] if health_line else []),

@@ -125,7 +125,8 @@ def test_filter_and_one_leg_per_match_highest_calibrated_p():
     cands = [
         {"code": 1, "match": "A - B", "name": "MS 1", "odds": 1.30, "p": 0.73},
         {"code": 1, "match": "A - B", "name": "İY 0.5 Üst", "odds": 1.35, "p": 0.78},
-        {"code": 2, "match": "C - D", "name": "KG Var", "odds": 1.40, "p": 0.80},
+        # 5 Ara: KG Var seçim yanlılığı büzmesi (−0,012) sonrası da 3.5 Alt'ın üstünde kalsın diye .81
+        {"code": 2, "match": "C - D", "name": "KG Var", "odds": 1.40, "p": 0.81},
         {"code": 3, "match": "E - F", "name": "3.5 Alt", "odds": 1.33, "p": 0.76, "league": "İngiltere Premier Lig"},
     ]
     kept = filter_legs(cands)

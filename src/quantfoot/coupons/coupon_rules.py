@@ -241,6 +241,45 @@ def calibrate_p(p: float, name: str | None, cal: Calibration | None = None,
     return min(1.0, max(0.0, float(p) + fam_delta + band_delta))
 
 
+# Dar bant seçim yanlılığı büzmesi (5 Ara, Ramazan onayı). Kaynak: degerlendirme/2026-11-20..25 ana tercihleri
+# (1.427 seçim; aynı maçta aynı seçim tek sayıldı). residual = isabet − ort. P, önsel büzme n/(n+150) (calibrate_p ile
+# aynı prior_n). Tek gün örneklemin yarısından fazlasını taşıyorsa (üçünde de 21/22 Kas) değer YARIYA indirildi:
+#   P %60–65 bandı: n=230, %63,0 → %56,1, büzülmüş −0,042, 21 Kas %66 → −0,021
+#   KG Var:         n=36,  %65,6 → %52,8, büzülmüş −0,025, 21 Kas %64 → −0,012
+#   Takım İY gol:   n=75,  %68,2 → %64,0, büzülmüş −0,014, 22 Kas %53 → −0,007
+# Yalnız P'yi düşürür (asla artırmaz); bant ile aile çakışırsa büyüğü alınır (toplanmaz).
+SELECTION_BIAS_BAND = (0.60, 0.65)
+SELECTION_BIAS_BAND_SHRINK = -0.021
+SELECTION_BIAS_BAND_TAPER = 0.05  # bant kenarında doğrusal geçiş: eğim < 1, P sırası bozulmaz (monoton)
+SELECTION_BIAS_FAMILY_SHRINK: tuple[tuple[re.Pattern[str], float], ...] = (
+    (re.compile(r"^KG Var$"), -0.012),
+    (re.compile(r"^(Ev|Dep) İY \d+\.5 (Alt|Üst)$"), -0.007),
+)
+
+
+def selection_bias_shrink(p: float, name: str | None) -> float:
+    """Seçim yanlılığı için ek (≤ 0) P düzeltmesi: dar P bandı ve ölçülmüş aileler."""
+    try:
+        p = float(p)
+    except (TypeError, ValueError):
+        return 0.0
+    if not math.isfinite(p):
+        return 0.0
+    lo, hi = SELECTION_BIAS_BAND
+    w = SELECTION_BIAS_BAND_TAPER
+    if lo <= p <= hi:
+        band = SELECTION_BIAS_BAND_SHRINK
+    elif lo - w < p < lo:
+        band = SELECTION_BIAS_BAND_SHRINK * (p - (lo - w)) / w
+    elif hi < p < hi + w:
+        band = SELECTION_BIAS_BAND_SHRINK * ((hi + w) - p) / w
+    else:
+        band = 0.0
+    n = canonical_name(name)
+    fam = next((d for pat, d in SELECTION_BIAS_FAMILY_SHRINK if pat.match(n)), 0.0)
+    return min(0.0, band, fam)
+
+
 _SECOND_HALF_BTTS_NO = re.compile(r"^(2Y|2\.?\s*Yarı|İkinci\s*Yarı)\s*KG\s*Yok$", re.IGNORECASE)
 
 
@@ -356,6 +395,7 @@ def leg_decision(obj: Any, cal: Calibration | None = None, *,
             base_cal = calibrate_p(p, name, cal, family)
             diag_delta = min(0.0, float(diag.residual_adjustment)) if diag is not None else 0.0
             p_cal = min(1.0, max(0.0, base_cal + diag_delta))
+        p_cal = min(1.0, max(0.0, p_cal + selection_bias_shrink(p_cal, name)))  # dar bant seçim yanlılığı (≤ 0)
     else:
         p_cal = None
 

@@ -22,6 +22,8 @@ from quantfoot.data.fixture_time import ISTANBUL, fixture_time, recorded_kickoff
 ROOT = Path(__file__).resolve().parents[1]
 FORM_CSV = ROOT / "data" / "form" / "takim_son120_form.csv"
 HARD_MIN_P = 0.60
+# 5 Ara (Ramazan onayı): kâr tabanı; kalibre P × oran − 1 bunun altındaysa seçim listeye girmez (settings gerekçesi).
+from quantfoot.settings import VALUE_PICK_MIN_EV as MIN_EV  # noqa: E402
 
 _FORM: dict[str, dict] = {}
 
@@ -71,6 +73,8 @@ def context_note(leg: dict) -> str:
     a = leg.get("arastirma") or {}
     if a:
         out.append(f"araştırma notu: {a.get('durum', 'yok')}" + (f" ({a.get('gerekce')})" if a.get("gerekce") else ""))
+    if (leg.get("iki_ayak") or {}).get("gerekce"):
+        out.append(leg["iki_ayak"]["gerekce"])
     if leg.get("dead_rubber"):
         out.append("motivasyon: ölü maç riski")
     if leg.get("flags"):
@@ -93,6 +97,7 @@ def build_list(pools: list[list[dict]], min_odds: float, n: int) -> list[dict]:
     for pool in pools:
         ok = [x for x in pool if x["odds"] + 1e-9 >= min_odds
               and float(x["p"]) + 1e-12 >= HARD_MIN_P and not allowed(x)
+              and float(x["p"]) * x["odds"] - 1 + 1e-12 >= MIN_EV
               and x.get("diagnosis_ok", True)]
         if not ok:
             continue
@@ -117,7 +122,8 @@ def to_markdown(date: str, min_odds: float, rows: list[dict], n: int, *,
     ts = (fixture_time(as_of, legacy_istanbul=True) or dt.datetime.now(ISTANBUL)).astimezone(ISTANBUL)
     L = [f"# Tekli liste — {date}, oran ≥ {min_odds:.2f}, en iyi {n}", "",
          f"Üretim: {ts:%Y-%m-%d %H:%M} TSİ. Maç başına 1 seçim; her maçta oranı ≥ {min_odds:.2f} olan "
-         "izinli bütün pazarlardan en yüksek kalibre P seçildi. Başa baş P = 1 / oran; EV gerçekleşmiş getiri değildir.", "",
+         "izinli bütün pazarlardan EV ≥ %" + f"{100 * MIN_EV:+.0f}" + " olanlar arasında en yüksek kalibre P seçildi. "
+         "Başa baş P = 1 / oran; EV gerçekleşmiş getiri değildir.", "",
          f"Kurala uyan maç: {candidate_count if candidate_count is not None else len(rows)}. Gösterilen: {len(rows)}/{n}.", "",
          "| # | Saat | Maç | Lig | Seçim | Oran | Model P | Başa baş P | EV | Diğer uygun seçimler | Form | Kadro/motivasyon |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -131,7 +137,8 @@ def to_markdown(date: str, min_odds: float, rows: list[dict], n: int, *,
         L.append(f"| {i} | {clock} | {r['match']} | {r['league']} | {r['name']} | {r['odds']:.2f} | %{100 * r['p']:.1f} | "
                  f"%{100/r['odds']:.1f} | %{100*(r['p']*r['odds']-1):+.1f} | {alts} | {form_note(home, away)} | {context_note(r)} |")
     if not rows:
-        L.append("| — | — | Kurala uyan seçim yok (kural gevşetilmedi) | | | | | | | | | |")
+        L.append(f"| — | — | Kurala uyan seçim yok — uygun değer yok (P ≥ %{100 * HARD_MIN_P:.0f} ve EV ≥ "
+                 f"%{100 * MIN_EV:+.0f} geçen yok; kural gevşetilmedi) | | | | | | | | | |")
     return "\n".join(L) + "\n"
 
 

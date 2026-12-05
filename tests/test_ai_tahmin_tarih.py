@@ -60,7 +60,7 @@ def test_real_export_captures_timestamp_once_and_freezes_at_kickoff(at, tmp_path
     before = dt.datetime(2026, 11, 22, 22, 0, tzinfo=TSI)
     match = {**_m(2, "2026-11-23 00:00"), "status": "fiyatlandı", "price_tier": "keskin",
              "fair_1x2": [.6, .25, .15], "ref_fetched_utc": before.isoformat()}
-    monkeypatch.setattr(at, "best_pick", lambda m: (None, ""))
+    monkeypatch.setattr(at, "best_pick", lambda m, **_: (None, ""))
     at.export(date, [match], area=tmp_path, now=before)
     proof = latest_match_forecasts(tmp_path / date)
     assert proof["2"]["kickoff_iso"] == "2026-11-23T00:00:00+03:00"

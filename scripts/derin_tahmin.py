@@ -224,6 +224,7 @@ FALLBACK_ALT_NOTE = "derin araştırma: önceki tercih geçmişle çelişti — 
 def _safe_direct_fallback(row: dict, league: str | None) -> dict | None:
     """Önceki tercih geçmişle çelişirse (⚠), ≥%62 ve politika eşiğine uyan en güvenli doğrudan alternatife geç."""
     from quantfoot.coupons.pazar_politikasi import policy_reason
+    from quantfoot.settings import VALUE_PICK_MIN_EV
 
     cands = []
     for x in row.get("legs") or []:
@@ -241,6 +242,8 @@ def _safe_direct_fallback(row: dict, league: str | None) -> dict | None:
             continue
         if odds_f < MIN_ODDS or prob_f < 0.62:
             continue
+        if prob_f * odds_f - 1 < VALUE_PICK_MIN_EV:
+            continue  # 5 Ara: yedek de kâr tabanına uyar; geçen yoksa "uygun değer yok"
         if policy_reason(name, prob_f, league, banko=False) is not None:
             continue
         rank = 2 if verdict.startswith("✓") else 1 if verdict.startswith("~") else 0

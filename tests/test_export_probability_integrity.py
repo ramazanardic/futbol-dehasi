@@ -44,7 +44,7 @@ def test_export_score_is_the_probability_mode():
 
 def test_malformed_optional_probability_does_not_abort_the_export():
     m = _match()
-    m["selections"].append(_selection("2.5 Üst", "broken", 2.0))
+    m["selections"] = [_selection(odds=1.5), _selection("2.5 Üst", "broken", 2.0)]  # 5 Ara: EV tabanını geçen fiyat
     assert best_pick(m)[0]["name"] == "MS 1"
     assert ba.top_five(m)[0]["name"] == "MS 1"
     assert at.match_rows("2026-12-04", [m], now=NOW)

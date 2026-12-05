@@ -262,7 +262,7 @@ def test_gunluk_analiz_best_pick_avoids_diagnosed_trap():
         "fair_1x2": [0.52, 0.26, 0.22],
         "selections": [
             {"name": "Ev İY 0.5 Üst", "market": "Ev Sahibi İY Gol", "selection": "0,5 Üst", "fair_prob": 0.72, "odds": 1.55, "ev": 0.116, "direct": True},
-            {"name": "3.5 Alt", "market": "Alt/Üst 3,5", "selection": "Alt", "fair_prob": 0.69, "odds": 1.42, "ev": -0.02, "direct": True},
+            {"name": "3.5 Alt", "market": "Alt/Üst 3,5", "selection": "Alt", "fair_prob": 0.69, "odds": 1.55, "ev": 0.07, "direct": True},  # 5 Ara: EV tabanı
         ],
     }
     pick, _ = ga.best_pick(match)
@@ -365,7 +365,7 @@ def test_parity_noise_and_strong_home_not_both_halves_traps_caught():
         "fair_1x2": [0.45, 0.28, 0.27],
         "selections": [
             {"name": "İY Çift", "market": "1. Yarı Tek/Çift", "selection": "Çift", "fair_prob": 0.72, "odds": 1.40, "ev": 0.008, "direct": False},
-            {"name": "3.5 Alt", "market": "3,5 Gol Alt/Üst", "selection": "Alt", "fair_prob": 0.66, "odds": 1.28, "ev": -0.15, "direct": True},
+            {"name": "3.5 Alt", "market": "3,5 Gol Alt/Üst", "selection": "Alt", "fair_prob": 0.66, "odds": 1.60, "ev": 0.056, "direct": True},  # 5 Ara: EV tabanı
         ],
     }
     pick, _ = ga.best_pick(m)

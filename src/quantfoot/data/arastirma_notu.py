@@ -429,8 +429,12 @@ def matches_fixture(note: dict | None, match: dict) -> bool:
                     for a, b in (("ev", "home"), ("dep", "away"))))
 
 
-def load_day(day: str, root: Path | None = None, *, matches: list[dict] | None = None) -> dict[str, dict[str, Any]]:
-    """Readable notes, optionally restricted to the actual current fixtures."""
+def load_day(day: str, root: Path | None = None, *, matches: list[dict] | None = None,
+             ortak_root: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Readable notes, optionally restricted to the actual current fixtures.
+
+    ``matches`` verilince (hat kullanımı) ortak araştırma alanındaki doğrulanmış olgular da nota bindirilir
+    (``ortak_arastirma.overlay_day``): yalnız veto/uyarı alanları, P değişmez."""
     by_code = {str(m["code"]): m for m in matches} if matches is not None else None
     d = day_dir(day, root)
     out: dict[str, dict[str, Any]] = {}
@@ -441,6 +445,10 @@ def load_day(day: str, root: Path | None = None, *, matches: list[dict] | None =
         code = str(n["mac"]["kod"])
         if by_code is None or (code in by_code and matches_fixture(n, by_code[code])):
             out[code] = n
+    if matches is not None:
+        from quantfoot.data import ortak_arastirma as ORT
+
+        out = ORT.overlay_day(out, day, matches, ortak_root)
     return out
 
 

@@ -90,6 +90,13 @@ MAX_PLAUSIBLE_EV = 0.25
 # A pick needs calibrated EV = p × Nesine odds − 1 ≥ this; evidence verdicts only FILTER (⚠ / not triple-confirmed).
 PICK_MIN_EV = 0.02
 
+# Ana tercih (gunluk_analiz.best_pick, derin_tahmin yedeği) ve tekli liste için kâr tabanı (5 Ara, Ramazan onayı):
+# kalibre P × Nesine oranı − 1 ≥ bu. Gerekçe: degerlendirme/ 20–25 Kas 1.427 ana tercihte gerçekleşen düz getiri
+# EV dilimlerini izledi (EV −0,20..−0,15: ort. EV −0,169 / ROI −0,165; −0,15..−0,10: −0,134 / −0,128), yani P kalibre
+# ve getiri ≈ EV. Sıfırın biraz altı (−%3) yalnız P tahmin gürültüsü payıdır; daha aşağısı bilerek zarar demektir.
+# Geçen yoksa çıktı "uygun değer yok" olur (kural gevşetilmez). Yalnız sıkılaştırır; P tabanları aynen geçerli.
+VALUE_PICK_MIN_EV = -0.03
+
 # "Hard" markets the user lost most on (21 Nov post-mortem: Üst 2.5/3.5, KG Var, weak-favourite MS 1, İY/MS).
 # Not banned: they enter a coupon only with a larger margin over the calibrated global fair price.
 HARD_MARKET_MIN_EV = 0.03

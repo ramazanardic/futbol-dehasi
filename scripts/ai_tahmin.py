@@ -150,9 +150,15 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
         if not priced:
             pick, why = None, ("fiyat eski veya doğrulanamadı" if has_price else "global fiyat yok")
         elif note is not None:
-            pick, why = best_pick(current, note=note)
+            pick, why = best_pick(current, note=note, shadow=True)
         else:
-            pick, why = best_pick(current)
+            pick, why = best_pick(current, shadow=True)  # 5 Ara: değer yoksa etiketli gölge tercih (isabet takibi)
+        if priced and pick is None:  # 5 Ara (Ramazan): fiyatı olan her maça en olası tercih, etiketli
+            top = top_five(current, calibration)
+            sel = next((s for s in current["selections"] if top and s.get("name") == top[0]["name"]), None)
+            if sel is not None:
+                pick = {**sel, "fair_prob": top[0]["p"]}
+                why = f"en olası seçim — değer bahsi değil, kupona alınmaz ({why})"
         rows.append({
             "tarih": kickoff_date(m["kickoff"], date), "saat": m["kickoff"][11:16], "lig": m["league"], "mac": f"{m['home']} - {m['away']}",
             "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "analiz_parmak_izi": match_basis(m) if priced and current["selections"] == (m.get("selections") or []) else None, "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),

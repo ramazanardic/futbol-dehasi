@@ -208,7 +208,7 @@ def test_telegram_and_dashboard_builder(tmp_path, monkeypatch):
                 "mu_away": 1.25,
                 "steam_1x2": [0.08, -0.03, -0.05],
                 "selections": [
-                    {"market": "Alt/Üst", "selection": "1.5 Üst", "name": "1.5 Üst", "odds": 1.22, "fair_prob": 0.78, "ev": -0.048, "direct": True},
+                    {"market": "Alt/Üst", "selection": "1.5 Üst", "name": "1.5 Üst", "odds": 1.30, "fair_prob": 0.78, "ev": 0.014, "direct": True},  # 5 Ara: EV tabanı
                     {"market": "Alt/Üst", "selection": "2.5 Üst", "name": "2.5 Üst", "odds": 1.75, "fair_prob": 0.56, "ev": -0.02, "direct": True},
                 ],
                 "research": {

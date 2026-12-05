@@ -471,6 +471,9 @@ def research(event_id: str, *, summary: dict | None = None) -> dict | None:
         if games and kickoff is not None:
             last = max(_aware_datetime(g["gameDate"]) for g in games)
             rec["rest_days"] = round((kickoff - last).total_seconds() / 86400, 1)
+            latest = max(games, key=lambda g: _aware_datetime(g["gameDate"]))
+            # sabah kadro riski: son maç Avrupa/kupa ise rotasyon (kadro_kontrol.sabah_kadro_riski); yoksa None
+            rec["last_competition"] = latest.get("leagueName") or latest.get("leagueAbbreviation") or None
         # regular starters from the previous five games (same team id)
         counts: dict[str, dict] = {}
         squads = []

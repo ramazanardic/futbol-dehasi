@@ -59,4 +59,6 @@ Bu depoda beş yapay zekâ çalışır ve tahminleri eşit koşullarda yarışt�
    `scripts/gun_degerlendirme.py --tarih <gün>` ile, bitmiş maçlar üzerinden değerlendirilir ve sonuç ortak
    `degerlendirme/<gün>.md` dosyasına yazılır. Bu araç dışında öteki klasörlerin içeriği açılmaz.
 
+Ortak maç araştırması (yalnız kaynaklı olgular, tahmin yok; kaynak uydurulmaz): [docs/ORTAK_ARASTIRMA.md](docs/ORTAK_ARASTIRMA.md).
+
 Ayrıntılar ve ortak dosya biçimi: [tahminler/README.md](tahminler/README.md) · Tek ortak sistem: [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).

@@ -51,6 +51,8 @@ from quantfoot.paths import ai_name  # noqa: E402
 
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
 from quantfoot.data.kadro_kontrol import kadro_karar  # noqa: E402
+from quantfoot.data.iki_ayak import iki_ayak_karar  # noqa: E402
+from quantfoot.coupons.coupon_rules import selection_bias_shrink  # noqa: E402
 from quantfoot.data.nesine import fetch_bulletin, parse_bulletin  # noqa: E402
 from quantfoot.evaluation.auto_learn import calibrated_probability, calibration_sigma_adjustment, load_live_calibration  # noqa: E402
 from quantfoot.evaluation.clv_ledger import MAX_REF_AGE, direct_quote_identity  # noqa: E402
@@ -274,6 +276,11 @@ def research_note_text(leg: dict) -> str:
         text += f" · kadro kontrolü: temiz ({k.get('kaynak')})"
     elif k.get("karar") == "veri_yok":
         text += " · kadro kontrolü: veri yok"
+    ia = leg.get("iki_ayak") or {}
+    if ia.get("karar") == "uyari":
+        text += f" · ⚠ {ia.get('gerekce')}"
+    elif ia.get("karar") == "veri_yok":
+        text += f" · {ia.get('gerekce')}"
     return text
 
 
@@ -472,6 +479,8 @@ def candidates(
                 continue  # require appropriately fresh evidence for this selection, not another market
             p_cal = calibrated_probability(s["fair_prob"], bool(s.get("direct")), calibration)  # settled-history correction
             p_cal = calibrate_market_probability(s.get("name", ""), p_cal, m.get("league"), mcal, direct=bool(s.get("direct")))  # archive walk-forward curve
+            if mode in ("risk", "tekli"):  # hedef oranlı / tekli; banko'da aynı büzme leg_decision içinde (çift sayım yok)
+                p_cal = min(1.0, max(0.0, p_cal + selection_bias_shrink(p_cal, s.get("name", ""))))
             hard = is_hard_market(s.get("name", ""), s["odds"])
             if policy_reason(s.get("name", ""), p_cal, m.get("league"), banko=(mode == "banko")):
                 continue  # pazar politikası (29 Kas): ölçüme dayalı sayısal eşik
@@ -537,9 +546,14 @@ def candidates(
             if verdict["durum"] == "veto":
                 continue  # araştırma notu veto: bacak kupona giremez (P/eşik gevşemez, yalnız elenir)
             leg_obj["arastirma"] = verdict
-            kadro = kadro_karar(res, s.get("name", ""))
+            kadro = kadro_karar(res, s.get("name", ""), note=note)
             if kadro["karar"] == "veto":
-                continue  # maç öncesi sakat/kadro veto: P değişmez, bacak elenir
+                continue  # maç öncesi sakat/kadro veto (sabah kadro riski + ağırlıklı eksik endeksi): P değişmez
+            iki_ayak = iki_ayak_karar(res, s.get("name", ""))
+            if iki_ayak["karar"] == "veto":
+                continue  # rövanş: toplamda büyük farkla öndeki taraf / Üst temkini
+            if iki_ayak["karar"] in ("uyari", "veri_yok"):
+                leg_obj["iki_ayak"] = iki_ayak
             leg_obj["kadro"] = kadro
             sig = leg_sigma(
                 s.get("name", ""), bool(s.get("direct")), m["reference"], researched, flagged,

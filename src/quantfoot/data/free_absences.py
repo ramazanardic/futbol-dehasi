@@ -268,7 +268,12 @@ def fetch_af_fixtures(day: str, budget=None, key: str | None = None, cache_dir=N
     if isinstance(j, dict) and j.get("errors"):
         return []
     rows = [{"id": x["fixture"]["id"], "home": x["teams"]["home"]["name"], "away": x["teams"]["away"]["name"],
-             "kickoff": x["fixture"].get("date")} for x in (j.get("response") or []) if (x.get("fixture") or {}).get("id")]
+             "kickoff": x["fixture"].get("date"),
+             # iki ayaklı kupa bağlamı (quantfoot.data.iki_ayak): takım/lig kimliği ve tur adı
+             "home_id": x["teams"]["home"].get("id"), "away_id": x["teams"]["away"].get("id"),
+             "league_id": (x.get("league") or {}).get("id"), "league": (x.get("league") or {}).get("name"),
+             "season": (x.get("league") or {}).get("season"), "round": (x.get("league") or {}).get("round")}
+            for x in (j.get("response") or []) if (x.get("fixture") or {}).get("id")]
     from quantfoot.paths import atomic_write_json
     atomic_write_json(f, rows)
     return rows
