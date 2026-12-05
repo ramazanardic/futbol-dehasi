@@ -28,6 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -1118,7 +1119,8 @@ def nesine_fallback_reference(event) -> dict | None:
 
 
 def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated: str | None,
-                    *, all_upcoming: bool = False, status_out: dict[str, str] | None = None) -> None:
+                    *, all_upcoming: bool = False, status_out: dict[str, str] | None = None,
+                    use_fotmob: bool = True) -> None:
     """Add ESPN research (form, table, rest, line-ups, absences) to priced matches; flag stale prices."""
     pool = []
     seen = set()
@@ -1189,8 +1191,8 @@ def attach_research(out: list[dict], events: list, day: dt.date, sharp_generated
         if absences:
             rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})["absences"] = absences
 
-    # FotMob (gerçek xG / şut / hakem / son dakika onaylı ilk 11): ESPN eksik veya maç <= 2 saat ise önbellekli zenginleştir.
-    if fotmob.enabled():
+    # FotMob (HTTP 401 nedeniyle canlı CLI'da --fotmob verilmedikçe kapalı; yerine AI web araştırması devrede).
+    if use_fotmob and fotmob.enabled():
         try:
             fm_http = CachedHttp(ROOT / "data" / "cache" / "fotmob")
             fm = fotmob.FotMob(fm_http, delay_s=0.45)
@@ -1271,6 +1273,7 @@ def analyze_day(
     match_codes: set[int] | None = None,
     with_web_research: bool = True,
     t60_horizon_min: int | None = None,
+    use_fotmob: bool = False,
 ) -> tuple[list[dict], dict, list]:
     """Fetch the live Nesine bulletin and price every match of `day` against the best global reference.
 
@@ -1391,9 +1394,9 @@ def analyze_day(
         out.append(rec)
     if with_research:
         if all_upcoming_research:
-            attach_research(out, target_events, day, generated, all_upcoming=True, status_out=source_health)
+            attach_research(out, target_events, day, generated, all_upcoming=True, status_out=source_health, use_fotmob=use_fotmob)
         else:
-            attach_research(out, target_events, day, generated, status_out=source_health)
+            attach_research(out, target_events, day, generated, status_out=source_health, use_fotmob=use_fotmob)
         if verbose and source_health.get("fotmob", "").startswith(("hatalı", "veri yok", "devre dışı (HTTP")):
             print(f"⚠ FotMob durumu: {source_health['fotmob']}")
         if verbose and source_health.get("api_football", "").startswith("kota doldu"):
@@ -1463,6 +1466,7 @@ def main() -> None:
     ap.add_argument("--no-tm", action="store_true", help="Transfermarkt çekimini kapat (varsayılan davranış; açıkça geçmek için yeterlidir)")
     ap.add_argument("--tum-istatistikler", action="store_true", help="Fiyatlanmamış başlamamış maçlarda da takım verisi ara")
     ap.add_argument("--t60", action="store_true", help="Yalnız önümüzdeki 2 saatte başlayacak maçları hızla tazele")
+    ap.add_argument("--fotmob", action="store_true", help="FotMob canlı çağrısını aç (varsayılan kapalı; yerine AI web araştırması kullanılır)")
     ap.add_argument("--no-weather", action="store_true", help="Open-Meteo maç saati şiddetli hava kontrolünü kapat")
     args = ap.parse_args()
     start = dt.date.fromisoformat(args.date)
@@ -1481,6 +1485,7 @@ def main() -> None:
             use_weather=run_wx,
             **({"all_upcoming_research": True} if args.tum_istatistikler else {}),
             **({"t60_horizon_min": 120} if args.t60 else {}),
+            use_fotmob=bool(args.fotmob),
         )
         if args.t60 and (DAILY / day / "nesine_global.json").is_file() and out:
             try:
