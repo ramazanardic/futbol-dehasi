@@ -59,6 +59,59 @@ jobs:
           path: /tmp/model-release-report.json
           if-no-files-found: ignore
 
+  # A direct push to main bypasses the pull-request check above. Run the same gate after the
+  # push so an unreviewed change to the protected model tree turns red and opens an issue.
+  model-release-push:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: python -m pip install -e .
+      - name: Check paired pre-match release evidence for the pushed range
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "Push öncesi commit bulunamadı ($BASE_SHA); kapı karşılaştırması yapılamaz." >&2
+            exit 1
+          fi
+          python scripts/model_yayin_kapisi.py --base "$BASE_SHA" --head "$HEAD_SHA" --repo "$GITHUB_REPOSITORY"
+      - name: Open an issue when the protected model tree changed without evidence
+        if: failure() && steps.gate.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          files=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- src/quantfoot/models src/quantfoot/markets \
+            src/quantfoot/settings.py data/calibration data/lig_yari_oranlari.csv data/lig_oranlari.csv \
+            scripts/nesine_global.py | grep -v '^data/calibration/elo_1x2.json$' || true)
+          {
+            echo "Ana dala PR'sız gönderilen değişiklik korunan model dosyalarına dokundu ve maç öncesi kanıt kapısından geçmedi."
+            echo
+            echo "Aralık: \`${BASE_SHA:0:7}..${HEAD_SHA:0:7}\` · çalışma: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "Değişen korunan dosyalar:"
+            echo "$files" | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "Bkz. docs/MODEL_YAYIN_KAPISI.md. Değişikliği geri alın ya da kanıtla bir PR üzerinden yeniden yayımlayın."
+          } > issue.md
+          gh issue create --title "Model kapısı atlandı: ${HEAD_SHA:0:7}" --body-file issue.md
+
   pytest:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -15,6 +15,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from quantfoot.data import arastirma_notu as AN  # noqa: E402
 from quantfoot.data import free_absences as FA  # noqa: E402
 
+TWO_SOURCES = [{"url": "https://example.com/preview", "baslik": "Preview"},
+               {"url": "https://www.club-news.org/team-news", "baslik": "Team news"}]
+
 
 def _mid_global_match(code: int = 99001, day: str = "2026-12-05") -> dict:
     ko = (dt.datetime.now(dt.timezone(dt.timedelta(hours=3))) + dt.timedelta(hours=4)).isoformat(timespec="seconds")
@@ -68,7 +71,7 @@ def test_ai_researched_note_enables_mid_global_in_gunluk_analiz_and_respects_vet
                 "ev": {"kesin_eksik": [{"oyuncu": "John Doe", "rol": "GK", "onem": 3, "neden": "sakat"}]},
             },
             "hakem": {"ad": "Ref Name", "kaynak": "web"},
-            "kaynaklar": [{"url": "https://example.com/preview", "baslik": "Preview"}],
+            "kaynaklar": TWO_SOURCES,
             "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "hücumlar tam"}],
         },
         who="antigravity",
@@ -105,7 +108,7 @@ def test_ai_researched_note_enables_mid_global_in_nesine_kupon():
     researched = AN.merge_patch(
         empty_shell,
         {
-            "kaynaklar": [{"url": "https://example.com/preview", "baslik": "Preview"}],
+            "kaynaklar": TWO_SOURCES,
             "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "internet araştırması temiz"}],
         },
         who="antigravity",
@@ -232,3 +235,42 @@ def test_fotmob_short_circuits_on_401_and_t60_flag(tmp_path):
 
     gt = importlib.import_module("gunluk_tahmin")
     assert gt.main(["--tarih", "2026-12-05", "--ai", "antigravitytahmin", "--t60", "--kuru"]) == 0
+
+
+def _researched(note, sources):
+    return AN.merge_patch(note, {"kaynaklar": sources,
+                                 "bacak_kararlari": [{"secim": "2.5 Üst", "karar": "onay", "gerekce": "temiz"}]},
+                          who="antigravity")
+
+
+def test_unsourced_single_site_or_auto_sources_do_not_open_mid_global_gate():
+    nk = importlib.import_module("nesine_kupon")
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
+    m = _mid_global_match()
+    shell = AN.empty_note("2026-12-05", 99001, "Alpha FC", "Beta United", m["kickoff_iso"], m["league"])
+    auto = [{"url": "https://example.com/a", "not": AN.AUTO_SOURCE_NOTE},
+            {"url": "https://other.com/b", "not": AN.AUTO_SOURCE_NOTE}]
+    for sources in ([], [{"url": "https://example.com/a"}],
+                    [{"url": "https://example.com/a"}, {"url": "https://www.example.com/b"}],
+                    [{"url": "https://example.com/a"}, {"url": "ftp://other.com/b"}], auto):
+        note = _researched(shell, sources)
+        m2 = _mid_global_match()
+        assert not AN.has_full_research(m2, note), sources
+        pools = nk.candidates([m2], now, 1.20, 0.62, False, allow_mid_researched=True,
+                              notes={"99001": note}, calibration={}, market_calibration={}, keep_all=True)
+        assert pools == [], sources
+        assert m2["research"].get("ai_note_unsourced") is True
+        assert not m2["research"].get("ai_note_researched")
+
+
+def test_stale_or_post_kickoff_note_does_not_open_gate():
+    m = _mid_global_match()
+    shell = AN.empty_note("2026-12-05", 99001, "Alpha FC", "Beta United", m["kickoff_iso"], m["league"])
+    note = _researched(shell, TWO_SOURCES)
+    assert AN.is_sourced_research(note, m)
+    ko = dt.datetime.fromisoformat(m["kickoff_iso"])
+    for written in (ko - dt.timedelta(hours=49), ko + dt.timedelta(minutes=1)):
+        stale = {**note, "guncelleme": written.isoformat()}
+        assert not AN.is_sourced_research(stale, m)
+        assert not AN.has_full_research(_mid_global_match(), stale)
+    assert not AN.is_sourced_research({**note, "guncelleme": "dün"}, m)

@@ -482,14 +482,53 @@ def refresh(auto: dict[str, Any], existing: dict[str, Any] | None) -> dict[str, 
     return out
 
 
+AUTO_SOURCE_NOTE = "otomatik toplama"
+MIN_SOURCE_DOMAINS = 2   # aynı haberi okuyan iki yapay zekâ ikinci kanıt değildir: iki ayrı site gerekir
+MAX_NOTE_AGE_H = 48.0    # not, maçtan en fazla 48 saat önce yazılmış olmalı
+
+
+def source_domains(note: dict[str, Any] | None) -> set[str]:
+    """Yapay zekânın eklediği (otomatik toplanmamış) geçerli http(s) kaynaklarının farklı alan adları."""
+    from urllib.parse import urlparse
+
+    out: set[str] = set()
+    for s in (note or {}).get("kaynaklar") or []:
+        if not isinstance(s, dict) or s.get("not") == AUTO_SOURCE_NOTE:
+            continue
+        url = str(s.get("url") or "").strip()
+        if not url.lower().startswith(("http://", "https://")):
+            continue
+        host = (urlparse(url).hostname or "").lower()
+        host = host[4:] if host.startswith("www.") else host
+        if "." in host:
+            out.add(host)
+    return out
+
+
+def is_sourced_research(note: dict[str, Any] | None, match: dict) -> bool:
+    """Orta büro kapısını açabilecek not: araştırılmış, en az iki farklı sitede kaynaklı ve maçtan önceki 48 saatte yazılmış."""
+    if not is_researched(note) or len(source_domains(note)) < MIN_SOURCE_DOMAINS:
+        return False
+    try:
+        written = dt.datetime.fromisoformat(str(note.get("guncelleme")))
+        kickoff = dt.datetime.fromisoformat(str(match.get("kickoff_iso")))
+    except ValueError:
+        return False
+    if written.utcoffset() is None or kickoff.utcoffset() is None:
+        return False
+    return dt.timedelta(0) <= kickoff - written <= dt.timedelta(hours=MAX_NOTE_AGE_H)
+
+
 def has_full_research(m: dict, note: dict[str, Any] | None = None) -> bool:
-    """ESPN, Transfermarkt, kullanıcı dosyası veya yapay zekânın internetten doldurduğu araştırma notu varsa True."""
+    """ESPN, Transfermarkt, kullanıcı dosyası veya kaynaklı yapay zekâ araştırma notu varsa True.
+
+    Kaynaksız, tek siteye dayanan ya da bayat bir yapay zekâ notu kapıyı açmaz (bilgi olarak işlenmeye devam eder)."""
     r = m.get("research") or {}
     teams = r.get("teams") or {}
     tm = r.get("tm_absences") or {}
     if (teams.get("home") and teams.get("away")) or (tm.get("home") and tm.get("away")) or r.get("user_absences") or r.get("ai_note_researched"):
         return True
-    return bool(note is not None and matches_fixture(note, m) and is_researched(note))
+    return bool(note is not None and matches_fixture(note, m) and is_sourced_research(note, m))
 
 
 def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
@@ -500,7 +539,10 @@ def apply_note_to_match(m: dict, note: dict[str, Any] | None) -> bool:
     if note is None or not matches_fixture(note, m) or not is_researched(note):
         return False
     res = m.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
-    res["ai_note_researched"] = True
+    if is_sourced_research(note, m):
+        res["ai_note_researched"] = True
+    else:
+        res["ai_note_unsourced"] = True  # eksik/hakem bilgisi işlenir ama orta büro kapısını açmaz
     ai_abs: dict[str, dict[str, Any]] = {}
     takimlar = note.get("takimlar") or {}
     for ai_side, side in (("ev", "home"), ("dep", "away")):
