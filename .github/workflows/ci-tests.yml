@@ -12,6 +12,7 @@ on:
       - ".github/workflows/ci-tests.yml"
       - ".github/copilot-instructions.md"
       - "data/calibration/**"
+      - "data/arsiv/**"
       - "data/lig_yari_oranlari.csv"
       - "data/lig_oranlari.csv"
       - "data/model_release/**"

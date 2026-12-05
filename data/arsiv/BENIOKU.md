@@ -22,6 +22,14 @@ Kurallar
 * Kadın ligleri/turnuvaları alınmadı (ESPN `women/.w./nwsl/ncaa` süzgeci). Sezon adı yıl taşımayan ESPN yarışmalarında `sezon` = maç yılı.
 * Kaynak önceliği (tekrarda kazanan): football-data > openfootball > footballcsv > jfjelstul/worldcup > martj42 > Wikipedia > ESPN.
 
+## Özetin güncelliği
+
+- Özetin diskteki tablolarla aynı olduğunu, hiçbir dosyaya yazmadan `python scripts/arsiv_ozet.py --kontrol` ile kontrol et. Uyuşmazlık varsa alanları gösterir ve hata koduyla çıkar. CI'da da denetlenir.
+- Yalnız özeti yeniden üretmek için `python scripts/arsiv_ozet.py --yaz` kullan. Ek kaynak birleştirme ve ilk arşiv oluşturma işlemleri özeti otomatik yeniler.
+- `kaynak_ham_satir` ve `tekrar_ayiklanan` ilk derleme sırasında kayda alınan sayılardır; güncel tablo sayımı değildir. Güncel toplam ve kaynak dağılımı `mac` ve `kaynaga_gore_mac` alanlarından okunur. Yıl aralığı tarihli maçlarda tarihten, tarihsiz maçlarda sezon etiketinden gelir; maç tarihi tahmin edilmez. Yarışma ve takım sayıları maç tablosundandır; ayrı katalog dosyaları bu özet komutuyla değiştirilmez.
+
+- 2020 ve sonrasında başlayan sezonlara ait kaynaklı maç tarihleri, aktarım kararları ve açık kalan kayıtlar: [tarih denetimi](denetim/2020-sonrasi/README.md).
+
 ## Kaynaklar ve lisans
 | Kaynak | Ne alındı | Lisans / şart |
 |---|---|---|

@@ -1,0 +1,18 @@
+{
+  "kapsam": "2020 ve sonrasında başlayan sezonlar",
+  "arsiv_mac": 655772,
+  "eski_tarihsiz_toplam": 171932,
+  "yeni_tarihsiz_toplam": 136570,
+  "eski_tarihsiz_2020_sonrasi": 40799,
+  "yeni_tarihsiz_2020_sonrasi": 5437,
+  "dogrulanmis_tarih": 38309,
+  "karar_dagilimi": {
+    "tarih_isle": 35362,
+    "arsiv_skor_celiskisi": 7,
+    "arsivde_ayni_mac_var": 2905,
+    "arsivde_bir_gun_farkli_aday": 35
+  },
+  "arsivde_tekrar_ingiltere_6": 2208,
+  "denetimde_acik": 282,
+  "sha256_guncel": "70ecd2ee3b4fb981b28700a9783272d145e71250fa2e673ce2adbb2e15adcdfe"
+}

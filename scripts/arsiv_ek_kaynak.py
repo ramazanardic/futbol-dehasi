@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from quantfoot.data.arsiv import team_key
+from arsiv_ozet import refresh_summary
 
 ARSIV = ROOT / "data" / "arsiv" / "maclar.csv.gz"
 COLS = ["tarih", "sezon", "yarisma", "tur", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "durum", "ham_skor", "kaynak"]
@@ -100,6 +101,7 @@ def merge(arsiv: Path, ham: Path, dis_anahtar: set | None = None) -> dict:
     new = pd.DataFrame(espn_rows(ham / "espn_lig") + openligadb_rows(ham / "openligadb") + wiki_rows(ham / "wiki_ek"),
                        columns=COLS)
     if new.empty:
+        refresh_summary(arsiv)
         return {"eklenen": 0}
     new = new.astype(object).where(new.notna(), "")
     for c in ("hg", "ag", "iy_ev", "iy_dep"):
@@ -111,6 +113,9 @@ def merge(arsiv: Path, ham: Path, dis_anahtar: set | None = None) -> dict:
         dated = add.tarih != ""
         dup = [bool(d) and _ext_key(r) in dis_anahtar for d, r in zip(dated, add.itertuples(index=False))]
         add = add[[not x for x in dup]]
+    if add.empty:
+        refresh_summary(arsiv)
+        return {"eklenen": 0}
     # metin düzeyinde ekleme: mevcut satırlar bayt bayt aynı kalır (dosya CRLF satır sonlu)
     raw = gzip.decompress(arsiv.read_bytes()).decode("utf-8")
     eol = "\r\n" if "\r\n" in raw[:4096] else "\n"
@@ -119,6 +124,7 @@ def merge(arsiv: Path, ham: Path, dis_anahtar: set | None = None) -> dict:
     buf = io.StringIO()
     csv.writer(buf, lineterminator=eol).writerows(add[COLS].itertuples(index=False, name=None))
     arsiv.write_bytes(gzip.compress((raw + buf.getvalue()).encode("utf-8"), compresslevel=9, mtime=0))
+    refresh_summary(arsiv)
     return {"eklenen": len(add), "yarisma": add.groupby("yarisma").size().to_dict()}
 
 
