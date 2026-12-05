@@ -52,6 +52,7 @@ from quantfoot.data.live_espn import fetch_espn_slate
 from quantfoot.data.match_dossier import CachedHttp, select_named_fixture
 from quantfoot.data.match_research import espn_events, fpl_availability, motivation, research, staleness_flags
 from quantfoot.data.nesine import TSI, betting_day, fetch_bulletin, league_names, market_overrounds, parse_bulletin
+from quantfoot.data.probability_consistency import BTTS_EVENTS, btts_conflicts, canonical_btts
 from quantfoot.data.oddsmath import (
     _norm_team,
     _team_sim,
@@ -939,6 +940,28 @@ def price_event(
                      and not ref.get("clv_composite") and len(members) == 1
                      and members[0] == (base_members or [None])[0] else None,
                      **({"korner_modeli": True, "korner_beklenen": round(corner_expected, 3)} if corner_model else {})})
+    btts_model_conflicts = {}
+    if any(canonical_btts(row["name"])[0] in BTTS_EVENTS for row in rows):
+        # Bound the final quoted/blended outputs, not merely the underlying goal grid.
+        # Check latent parent events even when the book did not offer those selections.
+        available = {canonical_btts(row["name"])[0] for row in rows}
+        checks = list(rows)
+        for name in sorted(BTTS_EVENTS - available):
+            p = quoted.get(name)
+            if p is None and name == "KG Var":
+                p = p_btts_direct
+            if p is None and derivatives_ok:
+                p = blend_with_league(name, goal_probability(name, joint), league)
+                p = gfi_priors.blend(name, p, league, getattr(event, "home", ""), getattr(event, "away", ""))
+                p = form_priors.blend(name, p, league, getattr(event, "home", ""), getattr(event, "away", ""),
+                                      getattr(event, "kickoff", None))
+            if p is not None:
+                checks.append({"name": name, "fair_prob": round(float(p), 5)})
+        btts_model_conflicts = btts_conflicts(checks)
+        rows = [row for row in rows if canonical_btts(row["name"])[0] not in btts_model_conflicts]
+        if derivatives_ok and btts_model_conflicts:
+            PRICED[event.code]["quoted"] = {name: p for name, p in quoted.items()
+                                           if canonical_btts(name)[0] not in btts_model_conflicts}
     rows.sort(key=lambda r: r["ev"], reverse=True)
     nesine_ms = [event.odds_of(f"MS {c}") for c in "102"]
     margin = sum(1 / o for o in nesine_ms) - 1 if all(nesine_ms) else None
@@ -969,7 +992,8 @@ def price_event(
             "ref_ah": ref.get("ah"), "ref_ah_members": _market_members(ref, "ah") if ref.get("ah") else [],
             "steam_1x2": ref.get("steam_1x2"), "fair_1x2": [round(float(x), 4) for x in p1x2],
             "nesine_ms_margin": None if margin is None else round(margin, 4), "derivatives_priced": derivatives_ok,
-            "goal_constraint_error": constraint_error, "direct_subset_conflicts": subset_conflicts, "selections": rows}
+            "goal_constraint_error": constraint_error, "direct_subset_conflicts": subset_conflicts,
+            "btts_model_conflicts": btts_model_conflicts, "selections": rows}
 
 
 MAX_PAIRING_GAP = 0.15  # Nesine's own 1X2, devigged, vs the reference: a bigger gap means a wrong pairing
