@@ -128,7 +128,13 @@ def test_archive_extra_sources_append_only(tmp_path):
     assert (o.hg, o.ag, o.iy_ev, o.iy_dep, o.sezon) == ("2", "1", "", "", "2026/27")  # OpenLigaDB İY güvenilmez
     w = d[d.yarisma == "wiki/x"].iloc[0]
     assert w.tur == "lig" and w.tarih == "" and w.iy_ev == ""
+    snapshot = json.loads((tmp_path / "ozet.json").read_text(encoding="utf-8"))
+    assert snapshot["mac"] == 4 and snapshot["tarihsiz_mac"] == 1
+    assert snapshot["kaynaga_gore_mac"] == {"espn": 2, "openligadb": 1, "wikipedia": 1}
+    compressed_before_retry = mac.read_bytes()
     assert ek.merge(mac, ham)["eklenen"] == 0
+    assert mac.read_bytes() == compressed_before_retry
+    assert json.loads((tmp_path / "ozet.json").read_text(encoding="utf-8")) == snapshot
 
 
 def test_global_odds_workflow_commits_before_club_elo():

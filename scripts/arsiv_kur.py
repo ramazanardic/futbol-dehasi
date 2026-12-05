@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data import arsiv as A
+from arsiv_ozet import refresh_summary
 
 RANK = {"football-data": 0, "openfootball": 1, "footballcsv": 2, "jfjelstul/worldcup": 3, "martj42": 4, "wikipedia": 5, "espn": 6}
 OF_SKIP_DIRS = {"players", "clubs", "leagues", "internationals", "internationals.more", "world.more", ".git"}
@@ -216,16 +217,7 @@ def main() -> None:
         bios += A.bio_rows(p.read_text(encoding="utf-8", errors="ignore"), "openfootball/players")
     write_gz(out / "oyuncu_kunye.csv.gz", ["oyuncu", "takim", "mevki", "boy_m", "dogum", "dogum_yeri", "kaynak"], bios)
 
-    yrs = sorted({(r["tarih"] or r["sezon"])[:4] for r in uniq})
-    stats.update({"mac": len(uniq), "yarisma": len(cat_rows), "takim": len(team_rows), "oyuncu_satiri": len(players), "oyuncu_kunye": len(bios),
-                  "yil_araligi": [yrs[0], yrs[-1]], "yil_sayisi": len(yrs), "turlere_gore_mac": dict(collections.Counter(r["tur"] for r in uniq)),
-                  "turlere_gore_yarisma": dict(collections.Counter(c["tur"] for c in cat_rows)),
-                  "kaynaga_gore_mac": dict(collections.Counter(r["kaynak"] for r in uniq)),
-                  "iy_skoru_olan_mac": sum(1 for r in uniq if r["iy_ev"] is not None),
-                  "yarisma_sezon_cifti": len({(r["yarisma"], r["sezon"]) for r in uniq}),
-                  "tarihsiz_mac": sum(1 for r in uniq if not r["tarih"]),
-                  "oyuncu_satiri_kaynaga_gore": dict(collections.Counter(r["kaynak"] for r in players))})
-    (out / "ozet.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+    stats = refresh_summary(out / "maclar.csv.gz", provenance=stats)
     print(json.dumps(stats, ensure_ascii=False, indent=1))
     for f in sorted(out.iterdir()):
         print(f.name, round(f.stat().st_size / 1e6, 2), "MB")
