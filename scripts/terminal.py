@@ -180,15 +180,30 @@ class TerminalHandler(BaseHTTPRequestHandler):
             return
         self.reply(200, content, mime)
 
+    def _drain_body(self, limit: int = 65536) -> None:
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except (TypeError, ValueError):
+            return
+        if 0 < size <= limit:
+            try:
+                self.rfile.read(size)
+            except OSError:
+                pass
+
     def do_POST(self) -> None:
-        if not self.host_ok():
+        if self.headers.get("Host") != self.server.origin.removeprefix("http://"):
+            self._drain_body()
+            self.host_ok()
             return
         if self.path != "/api/terminal":
+            self._drain_body()
             self.json(404, {"error": "İşlem bulunamadı."})
             return
         if (self.headers.get("Origin") != self.server.origin
                 or self.headers.get("X-QuantFoot-Terminal") != "1"
                 or self.headers.get_content_type() != "application/json"):
+            self._drain_body()
             self.json(403, {"error": "Analizi yerel terminalden başlat."})
             return
         try:

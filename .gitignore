@@ -41,10 +41,52 @@ data/soccerdata/
 
 # Every AI's predictions and coupons stay private on its own machine (user rule, 20 Nov): never on GitHub.
 # Only the shared next-day evaluations (degerlendirme/) are published.
-# Already-tracked files under tahminler/ (if any were force-added) stay tracked until the owner removes them;
-# this rule only prevents new untracked files from being added.
+# Historical archives already tracked on GitHub (20-28 Nov 2026) are explicitly un-ignored below
+# so external/UI sync tools do not accidentally delete them (KURALLAR.md: archives must never be deleted).
 tahminler/*/*
 !tahminler/*/README.md
+!tahminler/antigravitytahmin/2026-11-22
+!tahminler/antigravitytahmin/2026-11-22/**
+!tahminler/antigravitytahmin/oz_gelistirme_raporu.json
+!tahminler/antigravitytahmin/oz_gelistirme_raporu.md
+!tahminler/antigravitytahmin/v5_sistem_yukseltme_2026_11_24.md
+!tahminler/chatgbttahmin/2026-11-21
+!tahminler/chatgbttahmin/2026-11-21/**
+!tahminler/geminitahmin/2026-11-20
+!tahminler/geminitahmin/2026-11-20/**
+!tahminler/geminitahmin/2026-11-21
+!tahminler/geminitahmin/2026-11-21/**
+!tahminler/geminitahmin/2026-11-24
+!tahminler/geminitahmin/2026-11-24/**
+!tahminler/geminitahmin/2026-11-25
+!tahminler/geminitahmin/2026-11-25/**
+!tahminler/geminitahmin/2026-11-26
+!tahminler/geminitahmin/2026-11-26/**
+!tahminler/grokbottahmin/2026-11-21
+!tahminler/grokbottahmin/2026-11-21/**
+!tahminler/grokbottahmin/2026-11-22
+!tahminler/grokbottahmin/2026-11-22/**
+!tahminler/grokbottahmin/2026-11-28
+!tahminler/grokbottahmin/2026-11-28/**
+!tahminler/grokbottahmin/GROKBOT_REHBER.md
+!tahminler/grokbottahmin/build.py
+!tahminler/grokbottahmin/canli
+!tahminler/grokbottahmin/canli/**
+!tahminler/grokbottahmin/defter
+!tahminler/grokbottahmin/defter/**
+!tahminler/grokbottahmin/degerlendirme_claude_gemini_2026_11_20.md
+!tahminler/grokbottahmin/kupon_hata_analizi_2026_11_21.md
+!tahminler/grokbottahmin/kupon_postmortem.json
+!tahminler/grokbottahmin/kupon_postmortem_bacaklar.csv
+!tahminler/grokbottahmin/liste_raw.txt
+!tahminler/grokbottahmin/nesine_kupon_gecmisi.csv
+!tahminler/grokbottahmin/nesine_kupon_liste.csv
+!tahminler/grokbottahmin/oynanan_kuponlar.json
+!tahminler/grokbottahmin/postmortem_cache
+!tahminler/grokbottahmin/postmortem_cache/**
+!tahminler/grokbottahmin/raw.txt
+!tahminler/ortak_arena/2026-11-20
+!tahminler/ortak_arena/2026-11-20/**
 
 # ESPN responses cached by scripts/derin_arastirma.py
 data/cache/
