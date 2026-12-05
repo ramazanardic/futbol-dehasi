@@ -550,9 +550,6 @@ get("local-date").textContent = new Intl.DateTimeFormat("tr-TR",{dateStyle:"full
 importFile("bulletin-file",useMatchSource,"bulletin");
 importFile("coupons-file",renderCoupons,"coupons");
 importFile("arena-file",useArena,"arena");
-archive("load-archive",()=>archiveText("tahmin-2026-11-21.csv"),useMatchSource,"21 Kasım 2026 · ChatGPT arşivi","bulletin");
-archive("load-coupons",()=>archiveText("kupon-2026-11-21.csv"),renderCoupons,
-  "21 Kasım 2026 · Geçmiş kuponlar, güncel öneri değil","coupons");
 archive("load-arena",async ()=>{
   const days = ["2026-11-20","2026-11-21","2026-11-22"];
   const results = await Promise.allSettled(days.map(day=>archiveText("arena-" + day + ".json")
@@ -571,6 +568,13 @@ renderBulletin();
 const repo = "ramazanardic/futbol-dehasi";
 const rawRoot = "https://raw.githubusercontent.com/" + repo + "/main/";
 const localRuntime = location.hostname === "127.0.0.1";
+if (localRuntime) {
+  const localArchiveText = name => readText("/terminal/archive/" + name,
+    "Yerel arşiv kaydı bulunamadı. CSV dosyasını elle açabilirsin.");
+  archive("load-archive",()=>localArchiveText("tahmin-2026-11-21.csv"),useMatchSource,"21 Kasım 2026 · ChatGPT arşivi","bulletin");
+  archive("load-coupons",()=>localArchiveText("kupon-2026-11-21.csv"),renderCoupons,
+    "21 Kasım 2026 · Geçmiş kuponlar, güncel öneri değil","coupons");
+}
 let tracking = false;
 
 function currentDay() {
@@ -745,7 +749,7 @@ fromGithub("github-arena",day=>"degerlendirme/"+day+".json",useArena,"arena");
 
 let engineAvailable = false;
 if (localRuntime) {
-  statusFromEngine().then(({day,run,profile})=>{
+  statusFromEngine().then(({day,run,local_archives})=>{
     engineAvailable = true;
     get("engine-date").value = day;
     get("local-actions").hidden = false;
@@ -753,8 +757,8 @@ if (localRuntime) {
     get("hosted-research").hidden = true;
     get("hosted-explanation").hidden = true;
     get("github-coupons").hidden = true;
-    get("load-archive").hidden = profile !== "chatgbttahmin";
-    get("load-coupons").hidden = profile !== "chatgbttahmin";
+    get("load-archive").hidden = !safeArray(local_archives).includes("tahmin-2026-11-21.csv");
+    get("load-coupons").hidden = !safeArray(local_archives).includes("kupon-2026-11-21.csv");
     if (run.state === "running") {
       get("deep-panel").hidden = false;
       watchRun();

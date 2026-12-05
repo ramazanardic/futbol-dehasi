@@ -57,12 +57,21 @@ def test_terminal_requires_same_origin_and_serves_own_reports(tmp_path, monkeypa
             thread.join()
 
 
-def test_terminal_serves_published_archive_snapshot_without_other_profiles(tmp_path):
-    with TerminalServer(0, tmp_path / "chatgbttahmin") as server:
+def test_terminal_serves_own_local_csv_and_published_shared_boards(tmp_path):
+    area = tmp_path / "chatgbttahmin"
+    day = area / "2026-11-21"
+    day.mkdir(parents=True)
+    (day / "mac_tahminleri.csv").write_bytes(b"nesine_kodu,match\n1,A - B\n")
+    (day / "kuponlar.csv").write_bytes(b"kupon_no,match\n1,A - B\n")
+    with TerminalServer(0, area) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         connection = HTTPConnection("127.0.0.1", server.server_port, timeout=4)
         try:
+            connection.request("GET", "/api/terminal")
+            assert json.loads(connection.getresponse().read())["local_archives"] == [
+                "tahmin-2026-11-21.csv", "kupon-2026-11-21.csv",
+            ]
             for route, content_type, marker in [
                 ("tahmin-2026-11-21.csv", "text/csv", b"nesine_kodu"),
                 ("kupon-2026-11-21.csv", "text/csv", b"kupon_no"),
@@ -82,6 +91,28 @@ def test_terminal_serves_published_archive_snapshot_without_other_profiles(tmp_p
             connection.close()
             server.shutdown()
             thread.join()
+
+
+def test_terminal_archive_csv_does_not_fall_back_to_another_profile(tmp_path):
+    private = tmp_path / "chatgbttahmin" / "2026-11-21"
+    private.mkdir(parents=True)
+    (private / "mac_tahminleri.csv").write_bytes(b"private report")
+    for area in (tmp_path / "claudetahmin", tmp_path / "empty" / "chatgbttahmin"):
+        with TerminalServer(0, area) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            connection = HTTPConnection("127.0.0.1", server.server_port, timeout=4)
+            try:
+                connection.request("GET", "/api/terminal")
+                assert json.loads(connection.getresponse().read())["local_archives"] == []
+                connection.request("GET", "/terminal/archive/tahmin-2026-11-21.csv")
+                response = connection.getresponse()
+                assert response.status == 404
+                assert b"private report" not in response.read()
+            finally:
+                connection.close()
+                server.shutdown()
+                thread.join()
 
 
 def test_terminal_releases_busy_state_if_worker_progress_stream_fails(tmp_path, monkeypatch):

@@ -147,3 +147,87 @@ def test_neutral_collection_records_without_coupons_and_reports_exclusions():
                     research=lambda _, **kw: research, clock=lambda: newer)
     assert retry["counts"]["pair_unverified"] == 1
     assert not retry["pairs"]
+
+
+def test_same_fixture_post_xi_market_is_compared_on_same_result_only():
+    from quantfoot.evaluation.lineup_shadow import attach_post_lineup_market
+
+    match, research = fields()
+    match.update(home="A", away="B")
+    pair = freeze(match, XI, research, NOW, NOW, NOW)
+    when = NOW + timedelta(minutes=3)
+    fresh = {**match, "nesine_captured_utc": when.isoformat(), "ref_1x2": [2, 4, 4],
+             "ref_1x2_members": [{"source": "Smarkets (borsa)", "at": when.isoformat()}]}
+    triple = attach_post_lineup_market(pair, fresh, when)
+    assert triple["post_market"]["p"] == [0.5, 0.25, 0.25]
+    actual = result(home="A", away="B")
+    report = score([triple], [actual])
+    assert report["market_comparison"]["scored"] == 1
+    assert report["market_comparison"]["lineup_minus_market_logloss"] < 0
+    assert report["market_comparison"]["lineup_minus_base_logloss"] == report["mean_logloss_delta"]
+    assert score([triple], [{**actual, "away": "Wrong"}])["market_comparison"]["scored"] == 0
+    assert score([pair], [actual])["market_comparison"]["scored"] == 0
+    assert score([{**triple, "post_market": {**triple["post_market"], "p": [.4, .3, .3]}}],
+                 [actual])["market_comparison"]["scored"] == 0
+
+    for wrong in (
+        {"away": "Other"}, {"code": 8}, {"kickoff_iso": (KO + timedelta(minutes=1)).isoformat()},
+        {"ref_1x2": [True, 4, 4]}, {"ref_1x2": [float("nan"), 4, 4]},
+        {"ref_1x2_members": [{"source": "Nesine", "at": when.isoformat()}]},
+        {"ref_1x2_members": [{"source": "Smarkets (borsa)", "at": BEFORE.isoformat()}]},
+        {"ref_1x2_members": [{"source": "Smarkets (borsa)", "at": (when + timedelta(seconds=1)).isoformat()}]},
+    ):
+        assert attach_post_lineup_market(pair, {**fresh, **wrong}, when) is None
+    assert attach_post_lineup_market(pair, fresh, KO) is None
+    assert attach_post_lineup_market(pair, fresh, when + timedelta(minutes=11)) is None
+
+
+def test_neutral_collection_refuses_duplicate_market_rows():
+    from kadro_etki import enrich_market
+
+    match, research = fields()
+    match.update(home="A", away="B")
+    pair = freeze(match, XI, research, NOW, NOW, NOW)
+    when = NOW + timedelta(minutes=2)
+    current = {**match, "nesine_captured_utc": when.isoformat(), "ref_1x2": [2, 4, 4],
+               "ref_1x2_members": [{"source": "Smarkets (borsa)", "at": when.isoformat()}]}
+    packet = {"pairs": [pair], "counts": {"recorded": 1}}
+    assert enrich_market(packet, [current], when)["counts"]["market_recorded"] == 1
+    duplicate = enrich_market(packet, [current, current], when)
+    assert duplicate["pairs"] == [pair]
+    assert duplicate["counts"]["market_unverified"] == 1
+    assert "post_market" not in packet["pairs"][0]
+
+
+def test_market_opt_in_collection_targets_only_confirmed_pairs(tmp_path, monkeypatch):
+    import json
+    import kadro_etki as KT
+    import nesine_global as NG
+
+    now = datetime.now(timezone.utc)
+    start = now - timedelta(minutes=2)
+    before = start - timedelta(minutes=15)
+    kickoff = now + timedelta(minutes=30)
+    m, research = fields()
+    m.update(home="A", away="B", kickoff_iso=kickoff.isoformat(),
+             nesine_captured_utc=before.isoformat(), analysis_generated_at=before.isoformat(),
+             reference_members=[{"source": "Smarkets (borsa)", "at": before.isoformat()}])
+    pair = freeze(m, XI, research, start, start, start)
+    current = {**m, "nesine_captured_utc": now.isoformat(), "ref_1x2": [2, 4, 4],
+               "ref_1x2_members": [{"source": "Smarkets (borsa)", "at": now.isoformat()}]}
+    calls = []
+    monkeypatch.setattr(KT, "collect", lambda *a, **kw: {"pairs": [pair], "counts": {"recorded": 1}})
+
+    def refresh(day, **kwargs):
+        calls.append((day, kwargs))
+        return [current], {}, []
+
+    monkeypatch.setattr(NG, "analyze_day", refresh)
+    source, state, output = (tmp_path / name for name in ("analysis.json", "state.json", "pairs.json"))
+    source.write_text("{}")
+    result = KT.collect_file(source, state, output, 12, market_date=now.date())
+    assert result["counts"]["market_recorded"] == 1
+    assert calls == [(now.date(), {"verbose": False, "with_research": False, "match_codes": {7},
+                                  "use_weather": False, "with_web_research": False})]
+    assert json.loads(output.read_text())["pairs"][0]["post_market"]["p"] == [0.5, .25, .25]
+    assert source.read_text() == "{}"

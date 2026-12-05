@@ -12,6 +12,8 @@ import math
 from scipy.stats import skellam
 
 from quantfoot.data.nesine import confirmed_result_scores
+from quantfoot.data.fixture_time import fixture_teams, result_matches_fixture
+from quantfoot.markets.devig import devig
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.markets.match_intelligence import evaluate_match_lineup_shock
 from quantfoot.strategy.kupon_modu import is_known_sharp_ref
@@ -89,6 +91,7 @@ def freeze(match, xi, research, first_seen, observed, now):
     adjusted = [mh, ma] if shock is None else [mh * shock.theoretical_home_mult, ma * shock.theoretical_away_mult]
     return {
         "method": METHOD, "code": code, "kickoff_iso": kickoff.isoformat(),
+        "home": match.get("home"), "away": match.get("away"),
         "market_at": market_at.isoformat(), "analysis_generated_at": generated.isoformat(),
         "lineup_first_seen": first_seen.isoformat(),
         "lineup_observed_at": observed.isoformat(), "recorded_at": now.isoformat(),
@@ -116,9 +119,58 @@ def _valid_pair(row, kickoff):
     return all(.88 - 1e-10 <= y/x <= 1.12 + 1e-10 for x, y in zip(row["base_mu"], row["lineup_mu"]))
 
 
+def _market_prob(odds):
+    if (not isinstance(odds, list) or len(odds) != 3
+            or not all(type(o) in (int, float) and math.isfinite(o) and 1 < o <= 1000 for o in odds)):
+        return None
+    try:
+        out = [float(v) for v in devig(odds, method="power").probabilities]
+    except (ArithmeticError, ValueError):
+        return None
+    return out if all(math.isfinite(v) and 0 < v < 1 for v in out) and abs(sum(out) - 1) <= 1e-8 else None
+
+
+def _post_market_is_valid(row, kickoff):
+    post = row.get("post_market")
+    source = post.get("source") if isinstance(post, dict) else None
+    if not isinstance(source, str) or "+" in source or not is_known_sharp_ref(source):
+        return False
+    paired, quote, capture, saved = (aware_timestamp(v) for v in (
+        row.get("recorded_at"), post.get("quote_at"), post.get("captured_at"), post.get("recorded_at")))
+    if not all((paired, quote, capture, saved)) or not paired <= quote <= capture <= saved < kickoff:
+        return False
+    if saved - paired > timedelta(minutes=10):
+        return False
+    rebuilt = _market_prob(post.get("odds"))
+    p = post.get("p")
+    return (rebuilt is not None and isinstance(p, list) and len(p) == 3
+            and all(type(x) in (int, float) and abs(x - y) <= 1e-10 for x, y in zip(p, rebuilt)))
+
+
+def attach_post_lineup_market(pair, fresh, now):
+    """Attach the third arm without altering either of the two existing estimates."""
+    key = _key(pair)
+    if not key or key != _key(fresh) or fresh.get("status") != "fiyatlandı":
+        return None
+    teams = fixture_teams(pair.get("home"), pair.get("away"))
+    if not teams or teams != fixture_teams(fresh.get("home"), fresh.get("away")):
+        return None
+    members = fresh.get("ref_1x2_members")
+    if not isinstance(members, list) or len(members) != 1 or not isinstance(members[0], Mapping):
+        return None
+    odds = fresh.get("ref_1x2")
+    p = _market_prob(odds)
+    if p is None:
+        return None
+    out = {**pair, "post_market": {"odds": list(odds), "p": p, "source": members[0].get("source"),
+           "quote_at": members[0].get("at"), "captured_at": fresh.get("nesine_captured_utc"),
+           "recorded_at": now.isoformat()}}
+    return out if _valid_pair(pair, key[1]) and _post_market_is_valid(out, key[1]) else None
+
+
 def score(pairs, results):
     """One earliest, truly paired observation per fixture. Missing final results stay unscored."""
-    grouped, outcomes = defaultdict(list), defaultdict(set)
+    grouped, outcomes, finals = defaultdict(list), defaultdict(set), defaultdict(list)
     counts = Counter()
     for row in pairs:
         key = _key(row)
@@ -132,7 +184,9 @@ def score(pairs, results):
         value = confirmed_result_scores(row) if key else None
         if key and stamp and stamp > key[1] and value and row.get("status") == "MS":
             outcomes[key].add(value[1])
-    delta = []
+            if fixture_teams(row.get("home"), row.get("away")):
+                finals[key].append(row)
+    delta, triple_delta = [], []
     for key, observations in grouped.items():
         earliest = min(aware_timestamp(v["recorded_at"]) for v in observations)
         tied = [v for v in observations if aware_timestamp(v["recorded_at"]) == earliest]
@@ -148,10 +202,20 @@ def score(pairs, results):
         brier = lambda p: sum((x - (i == actual)) ** 2 for i, x in enumerate(p))
         delta.append((math.log(base[actual]) - math.log(lineup[actual]), brier(lineup) - brier(base)))
         counts["shifted_scored"] += int(base != lineup)
+        if (_post_market_is_valid(tied[0], key[1]) and finals[key]
+                and all(result_matches_fixture(tied[0], official, require_evidence=True) for official in finals[key])):
+            market = tied[0]["post_market"]["p"]
+            triple_delta.append((math.log(base[actual]) - math.log(lineup[actual]),
+                                 math.log(market[actual]) - math.log(lineup[actual]),
+                                 brier(lineup) - brier(market)))
     n = len(delta)
+    m = len(triple_delta)
+    comparison = {"scored": m, "lineup_minus_base_logloss": math.fsum(x[0] for x in triple_delta) / m if m else None,
+                  "lineup_minus_market_logloss": math.fsum(x[1] for x in triple_delta) / m if m else None,
+                  "lineup_minus_market_brier": math.fsum(x[2] for x in triple_delta) / m if m else None}
     return {"method": METHOD, "eligible_fixtures": len(grouped), "scored": n, "shifted_scored": counts["shifted_scored"],
             "invalid_pairs": counts["invalid_pairs"], "missing_final_result": counts["missing_final_result"],
             "conflicting_fixtures": counts["conflicting_fixtures"],
             "mean_logloss_delta": math.fsum(x[0] for x in delta)/n if n else None,
             "mean_brier_delta": math.fsum(x[1] for x in delta)/n if n else None,
-            "promotion_allowed": False, "interpretation": "descriptive_only"}
+            "market_comparison": comparison, "promotion_allowed": False, "interpretation": "descriptive_only"}

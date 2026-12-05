@@ -9,15 +9,20 @@ const root = path.resolve(__dirname, "../..");
 const src = fs.readFileSync(path.join(root, "terminal/app.js"), "utf8");
 const manifest = require(path.join(root, "terminal/archive-sources.json"));
 const archiveRoot = "/terminal/archive/";
+const localCsv = {
+  "tahmin-2026-11-21.csv": "tarih,saat,mac,nesine_kodu\n2026-11-21,18:00,A - B,1\n",
+  "kupon-2026-11-21.csv": "kupon,kupon_no,mac,secim,nesine_oran\nK,1,A - B,MS 1,1.42\n",
+};
 const raw = "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/";
 
 function boot({host = "127.0.0.1", routeMissing = false, unavailable = []} = {}) {
   const requests = [];
+  const html = fs.readFileSync(path.join(root, "terminal/index.html"), "utf8");
   const elements = new Map();
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
       classList: {toggle() {}, add() {}, remove() {}}, value: "", textContent: "", innerHTML: "",
-      handlers: {}, addEventListener(name, fn) { this.handlers[name] = fn; },
+      hidden: html.includes('id="' + id + '" hidden'), handlers: {}, addEventListener(name, fn) { this.handlers[name] = fn; },
       replaceChildren(...items) { this.options = items; this.value = items[0]?.value || ""; },
     });
     return elements.get(id);
@@ -27,9 +32,16 @@ function boot({host = "127.0.0.1", routeMissing = false, unavailable = []} = {})
   const res = (status, body = "") => ({ok: status === 200, status, async text() { return body; }});
   const fetch = async url => {
     requests.push(url);
+    if (url === "/api/terminal" && host === "127.0.0.1") {
+      return res(200, JSON.stringify({day:"2026-11-21", run:{state:"ready"},
+        local_archives:Object.keys(localCsv).filter(name=>!unavailable.includes(name))}));
+    }
     if (url === "archive-sources.json") return res(200, JSON.stringify(manifest));
     if (url.startsWith(archiveRoot) && !routeMissing) {
       const file = url.slice(archiveRoot.length);
+      if (host === "127.0.0.1" && Object.hasOwn(localCsv, file) && !unavailable.includes(file)) {
+        return res(200, localCsv[file]);
+      }
       if (Object.hasOwn(manifest, file) && !unavailable.includes(file)) {
         return res(200, fs.readFileSync(path.join(root, manifest[file][0]), "utf8"));
       }
@@ -42,7 +54,7 @@ function boot({host = "127.0.0.1", routeMissing = false, unavailable = []} = {})
   const context = vm.createContext({document, location, fetch, setTimeout,
     Option: function (text, value) { this.text = text; this.value = value; }});
   vm.runInContext(src, context);
-  return {element, requests, parseBulletin: context.parseBulletin, renderCoupons: context.renderCoupons,
+  return {element, requests, ready:()=>new Promise(resolve=>setImmediate(resolve)), parseBulletin: context.parseBulletin, renderCoupons: context.renderCoupons,
     async click(name) {
     const control = element(name);
     await control.handlers.click({currentTarget: control});
@@ -52,6 +64,9 @@ function boot({host = "127.0.0.1", routeMissing = false, unavailable = []} = {})
 
 test("local archived fixture, saved coupon, and all three shared boards load", async () => {
   const app = boot();
+  await app.ready();
+  assert.equal(app.element("load-archive").hidden, false);
+  assert.equal(app.element("load-coupons").hidden, false);
   await app.click("load-archive");
   assert.match(app.element("bulletin-source").textContent, /21 Kasım/);
   assert.match(app.element("match-list").innerHTML, /table-bulletin/);
@@ -68,6 +83,19 @@ test("a partially available archive still opens only its confirmed daily entries
   await app.click("load-arena");
   assert.deepEqual(app.element("arena-date").options.map(o=>o.text), ["2026-11-22","2026-11-20"]);
   assert.match(app.element("arena-notice").textContent, /2 gün/);
+});
+
+test("private archives stay hidden when missing locally or on public hosting", async () => {
+  const local = boot({unavailable:["tahmin-2026-11-21.csv"]});
+  await local.ready();
+  assert.equal(local.element("load-archive").hidden, true);
+  assert.equal(local.element("load-coupons").hidden, false);
+  const hosted = boot({host:"example.test"});
+  assert.equal(hosted.element("load-archive").hidden, true);
+  assert.equal(hosted.element("load-coupons").hidden, true);
+  assert.equal(hosted.element("load-archive").handlers.click, undefined);
+  assert.equal(hosted.element("load-coupons").handlers.click, undefined);
+  assert.ok(Object.values(manifest).every(([file])=>!file.startsWith("tahminler/")));
 });
 
 test("static hosting falls back to tracked, allowlisted published sources", async () => {

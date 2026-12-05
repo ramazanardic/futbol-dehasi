@@ -37,7 +37,7 @@ from quantfoot.data.nesine import BETTING_DAY_START, betting_day
 from quantfoot.data.fixture_time import recorded_kickoff, fixture_time
 from quantfoot.evaluation.forecast_evidence import capture_match_forecasts
 from kupon_dosyalari import coupon_group, latest_coupons
-from gunluk_analiz import best_pick, fresh_price_export, valid_probability, valid_score_dist  # noqa: E402
+from gunluk_analiz import best_pick, fresh_price_export, report_decision, valid_probability, valid_score_dist  # noqa: E402
 import nesine_global as ng  # noqa: E402
 
 TSI = ng.TSI
@@ -46,7 +46,9 @@ AREA = ng.DAILY  # tahminler/<QUANTFOOT_AI>/ (required)
 
 MATCH_COLS = ["tarih", "saat", "lig", "mac", "nesine_kodu", "olasilik_1", "olasilik_X", "olasilik_2",
               "beklenen_gol_ev", "beklenen_gol_dep", "en_olasi_skor", "ana_secim_pazar", "ana_secim",
-              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso", "analiz_parmak_izi"]
+              "nesine_oran", "olasilik", "fiyat_kaynagi", "guven", "not", "secim_adi", "en_yuksek_5_olasilik", "kickoff_iso", "analiz_parmak_izi",
+              "model_ms_en_olasi", "model_ms_olasilik", "tekli_aday_etiket", "tekli_aday_adi",
+              "tekli_aday_olasilik", "tekli_aday_oran", "tekli_aday_basa_bas", "tekli_aday_gerekce"]
 COUPON_COLS = ["tarih", "kupon_turu", "kupon", "kupon_no", "kupon_toplam_oran", "kupon_tutma_olasiligi", "saat", "mac",
                "nesine_kodu", "pazar", "secim", "nesine_oran", "olasilik", "secim_adi", "kural_oncesi_olasilik",
                "kickoff_iso", "decision_utc", "odds_observed_at", "odds_source"]
@@ -159,6 +161,7 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
             if sel is not None:
                 pick = {**sel, "fair_prob": top[0]["p"]}
                 why = f"en olası seçim — değer bahsi değil, kupona alınmaz ({why})"
+        decision = report_decision(current, now, note=note)
         rows.append({
             "tarih": kickoff_date(m["kickoff"], date), "saat": m["kickoff"][11:16], "lig": m["league"], "mac": f"{m['home']} - {m['away']}",
             "nesine_kodu": m["code"], "kickoff_iso": m["kickoff_iso"], "analiz_parmak_izi": match_basis(m) if priced and current["selections"] == (m.get("selections") or []) else None, "olasilik_1": _pct(f[0]), "olasilik_X": _pct(f[1]), "olasilik_2": _pct(f[2]),
@@ -170,7 +173,11 @@ def match_rows(date: str, matches: list[dict], frozen: dict[str, dict] | None = 
             "guven": {"keskin": "yüksek", "global_buro": "orta", "dusuk_guven": "düşük"}.get(tier, "") if priced else "",
             "not": "" if pick and not why else (why or ""),
             "en_yuksek_5_olasilik": format_top_five(top_five(current, calibration) if priced else []),
-            "secim_adi": pick.get("name", "") if pick else "",  # settlement name, read by gun_degerlendirme.py
+            "secim_adi": pick.get("name", "") if pick else "",  # legacy settlement field
+            "model_ms_en_olasi": decision["model_ms"], "model_ms_olasilik": _pct(decision["model_ms_p"]),
+            "tekli_aday_etiket": decision["tekli_durum"], "tekli_aday_adi": decision["tekli_adi"],
+            "tekli_aday_olasilik": _pct(decision["tekli_p"]), "tekli_aday_oran": decision["tekli_oran"],
+            "tekli_aday_basa_bas": _pct(decision["tekli_basa_bas"]), "tekli_aday_gerekce": decision["tekli_gerekce"],
         })
     # Preserve only genuinely started, missing fixtures; a changed identity isn't "missing".
     rows += [r for code, r in frozen.items() if code not in in_bulletin
