@@ -24,8 +24,8 @@
    "club_id": "687",
    "name": "Molde FK",
    "rank": 5,
-   "played": 28,
-   "gd": "17",
+   "played": 29,
+   "gd": "15",
    "points": 44,
    "league_code": "NO1"
   },
@@ -86,7 +86,7 @@
   "501": {
    "club_id": "501",
    "name": "FK Bodø/Glimt",
-   "rank": 1,
+   "rank": 2,
    "played": 28,
    "gd": "48",
    "points": 68,
@@ -95,10 +95,10 @@
   "239": {
    "club_id": "239",
    "name": "Viking FK",
-   "rank": 2,
-   "played": 28,
-   "gd": "46",
-   "points": 65,
+   "rank": 1,
+   "played": 29,
+   "gd": "48",
+   "points": 68,
    "league_code": "NO1"
   },
   "3837": {
@@ -420,21 +420,21 @@
     "is_gk": false
    }
   ],
-  "687": [
-   {
-    "name": "Sander Kilen",
-    "pos": "Sol Kanat",
-    "reason": "Sarı kart cezalısı",
-    "until": "5 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "195": [
    {
     "name": "Jonas Svensson",
     "pos": "Sağ Bek",
     "reason": "Sarı kart cezalısı",
     "until": "6 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "21101": [
+   {
+    "name": "Júlíus Mar Júlíusson",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
     "is_gk": false
    }
   ],
@@ -449,5 +449,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:53:51+00:00"
+ "fetched_utc": "2026-12-05T12:37:48+00:00"
 }

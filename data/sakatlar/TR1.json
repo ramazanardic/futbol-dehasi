@@ -23,7 +23,7 @@
   "39722": {
    "club_id": "39722",
    "name": "Erzurumspor FK",
-   "rank": 13,
+   "rank": 14,
    "played": 13,
    "gd": "-11",
    "points": 14,
@@ -38,13 +38,13 @@
    "points": 23,
    "league_code": "TR1"
   },
-  "820": {
-   "club_id": "820",
-   "name": "Gençlerbirliği SK",
-   "rank": 12,
-   "played": 13,
-   "gd": "-10",
-   "points": 14,
+  "2832": {
+   "club_id": "2832",
+   "name": "Gaziantep FK",
+   "rank": 17,
+   "played": 14,
+   "gd": "-14",
+   "points": 8,
    "league_code": "TR1"
   },
   "6890": {
@@ -54,6 +54,15 @@
    "played": 13,
    "gd": "8",
    "points": 23,
+   "league_code": "TR1"
+  },
+  "2293": {
+   "club_id": "2293",
+   "name": "Konyaspor",
+   "rank": 12,
+   "played": 14,
+   "gd": "-7",
+   "points": 14,
    "league_code": "TR1"
   },
   "12382": {
@@ -69,36 +78,18 @@
    "club_id": "126",
    "name": "Çaykur Rizespor",
    "rank": 9,
-   "played": 13,
-   "gd": "0",
+   "played": 14,
+   "gd": "-1",
    "points": 20,
-   "league_code": "TR1"
-  },
-  "2832": {
-   "club_id": "2832",
-   "name": "Gaziantep FK",
-   "rank": 17,
-   "played": 13,
-   "gd": "-12",
-   "points": 8,
-   "league_code": "TR1"
-  },
-  "2293": {
-   "club_id": "2293",
-   "name": "Konyaspor",
-   "rank": 15,
-   "played": 13,
-   "gd": "-9",
-   "points": 11,
    "league_code": "TR1"
   },
   "141": {
    "club_id": "141",
    "name": "Galatasaray SK",
    "rank": 1,
-   "played": 13,
-   "gd": "13",
-   "points": 32,
+   "played": 14,
+   "gd": "14",
+   "points": 35,
    "league_code": "TR1"
   },
   "152": {
@@ -117,6 +108,15 @@
    "played": 13,
    "gd": "20",
    "points": 31,
+   "league_code": "TR1"
+  },
+  "820": {
+   "club_id": "820",
+   "name": "Gençlerbirliği SK",
+   "rank": 13,
+   "played": 13,
+   "gd": "-10",
+   "points": 14,
    "league_code": "TR1"
   },
   "10484": {
@@ -149,7 +149,7 @@
   "11282": {
    "club_id": "11282",
    "name": "Alanyaspor",
-   "rank": 14,
+   "rank": 15,
    "played": 13,
    "gd": "-11",
    "points": 12,
@@ -202,13 +202,6 @@
     "pos": "Sağ Bek",
     "reason": "Alt baldır problemleri",
     "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Hrvoje Smolčić",
-    "pos": "Stoper",
-    "reason": "Adductor sakatlığı",
-    "mv_eur": 2000000.0,
     "is_gk": false
    },
    {
@@ -265,26 +258,33 @@
     "is_gk": false
    }
   ],
-  "820": [
+  "2832": [
    {
-    "name": "Ousmane Diabate",
-    "pos": "Ön Libero",
+    "name": "Kacper Tobiasz",
+    "pos": "Kaleci",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 3000000.0,
-    "is_gk": false
+    "mv_eur": 1000000.0,
+    "is_gk": true
    },
    {
-    "name": "Dimitrios Goutas",
+    "name": "Abakar Sylla",
     "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 500000.0,
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
     "is_gk": false
    },
    {
-    "name": "Kévin Rodrigues",
-    "pos": "Sol Bek",
-    "reason": "Kas yaralanması",
-    "mv_eur": 500000.0,
+    "name": "Trivante Stewart",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Fuat Bavuk",
+    "pos": "Santrafor",
+    "reason": "Ayak bileğinde bağ yırtığı",
+    "mv_eur": 200000.0,
     "is_gk": false
    }
   ],
@@ -328,6 +328,29 @@
     "name": "Christopher Operi",
     "pos": "Sol Bek",
     "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   }
+  ],
+  "2293": [
+   {
+    "name": "Emir Gündoğdu",
+    "pos": "Kaleci",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 0.0,
+    "is_gk": true
+   },
+   {
+    "name": "Chidozie Awaziem",
+    "pos": "Stoper",
+    "reason": "Kas yaralanması",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Adil Demirbağ",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
     "mv_eur": 3000000.0,
     "is_gk": false
    }
@@ -385,45 +408,6 @@
     "is_gk": false
    }
   ],
-  "2832": [
-   {
-    "name": "Abakar Sylla",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Trivante Stewart",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Fuat Bavuk",
-    "pos": "Santrafor",
-    "reason": "Ayak bileğinde bağ yırtığı",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   }
-  ],
-  "2293": [
-   {
-    "name": "Chidozie Awaziem",
-    "pos": "Stoper",
-    "reason": "Kas yaralanması",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Adil Demirbağ",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   }
-  ],
   "141": [
    {
     "name": "Rafael Leão",
@@ -462,6 +446,22 @@
     "pos": "Ön Libero",
     "reason": "Kıkırdak hasarı",
     "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "820": [
+   {
+    "name": "Dimitrios Goutas",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kévin Rodrigues",
+    "pos": "Sol Bek",
+    "reason": "Kas yaralanması",
+    "mv_eur": 500000.0,
     "is_gk": false
    }
   ],
@@ -586,10 +586,17 @@
     "is_gk": false
    }
   ],
-  "820": [
+  "141": [
    {
-    "name": "Peter Etebo",
-    "pos": "Ön Libero",
+    "name": "Davinson Sánchez",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "13 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Armando Güner",
+    "pos": "Sağ Kanat",
     "reason": "Oynama izni yok",
     "until": "1 Oca 2027",
     "is_gk": false
@@ -629,6 +636,15 @@
     "is_gk": false
    }
   ],
+  "820": [
+   {
+    "name": "Peter Etebo",
+    "pos": "Ön Libero",
+    "reason": "Oynama izni yok",
+    "until": "1 Oca 2027",
+    "is_gk": false
+   }
+  ],
   "6890": [
    {
     "name": "Luca Stancic",
@@ -647,15 +663,6 @@
    {
     "name": "Efe Arda Koyuncu",
     "pos": "Stoper",
-    "reason": "Oynama izni yok",
-    "until": "1 Oca 2027",
-    "is_gk": false
-   }
-  ],
-  "141": [
-   {
-    "name": "Armando Güner",
-    "pos": "Sağ Kanat",
     "reason": "Oynama izni yok",
     "until": "1 Oca 2027",
     "is_gk": false
@@ -685,17 +692,8 @@
     "until": "30 Haz 2027",
     "is_gk": false
    }
-  ],
-  "12382": [
-   {
-    "name": "Berat Perçin",
-    "pos": "Stoper",
-    "reason": "Oynama izni yok",
-    "until": "30 Haz 2027",
-    "is_gk": false
-   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:49:46+00:00"
+ "fetched_utc": "2026-12-05T12:33:28+00:00"
 }

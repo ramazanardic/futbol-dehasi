@@ -1,0 +1,424 @@
+{
+ "club_id": "667",
+ "ok": true,
+ "max_minutes": 1080,
+ "num1_gk": "Filip Jørgensen",
+ "top_scorers": [
+  {
+   "name": "Gessime Yassine",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 4,
+   "assists": 5,
+   "minutes": 976,
+   "min_pct": 90.4
+  },
+  {
+   "name": "Conrad Harder",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 524,
+   "min_pct": 48.5
+  },
+  {
+   "name": "Giovanni Reyna",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 669,
+   "min_pct": 61.9
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Gessime Yassine",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 4,
+   "assists": 5,
+   "minutes": 976,
+   "min_pct": 90.4
+  },
+  {
+   "name": "Sebastian Nanasi",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 566,
+   "min_pct": 52.4
+  },
+  {
+   "name": "Oso",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 720,
+   "min_pct": 66.7
+  }
+ ],
+ "players": [
+  {
+   "name": "Filip Jørgensen",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1080,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Milosz Piekutowski",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Guéla Doué",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 8.3
+  },
+  {
+   "name": "Karim Coulibaly",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 658,
+   "min_pct": 60.9
+  },
+  {
+   "name": "Ismaël Doukouré",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 530,
+   "min_pct": 49.1
+  },
+  {
+   "name": "Lucas Høgsberg",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 558,
+   "min_pct": 51.7
+  },
+  {
+   "name": "Oso",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 720,
+   "min_pct": 66.7
+  },
+  {
+   "name": "Andrew Omobamidele",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 16.7
+  },
+  {
+   "name": "Jeyland Mitchell",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 640,
+   "min_pct": 59.3
+  },
+  {
+   "name": "Mateo Del Blanco",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 102,
+   "min_pct": 9.4
+  },
+  {
+   "name": "Genesis Antwi",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 799,
+   "min_pct": 74.0
+  },
+  {
+   "name": "Yoann Becker",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Hermann Malonga",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Samir El Mourabet",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 537,
+   "min_pct": 49.7
+  },
+  {
+   "name": "Dário Essugo",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 518,
+   "min_pct": 48.0
+  },
+  {
+   "name": "Diogo Sousa",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 602,
+   "min_pct": 55.7
+  },
+  {
+   "name": "Mathis Amougou",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Pape Demba Diop",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 714,
+   "min_pct": 66.1
+  },
+  {
+   "name": "Giovanni Reyna",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 669,
+   "min_pct": 61.9
+  },
+  {
+   "name": "Maxi Oyedele",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Omari Kellyman",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 16,
+   "min_pct": 1.5
+  },
+  {
+   "name": "Benjamin Brantlind",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Tyrese Noubissie",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 56,
+   "min_pct": 5.2
+  },
+  {
+   "name": "Joaquín Panichelli",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Martial Godo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 310,
+   "min_pct": 28.7
+  },
+  {
+   "name": "Gessime Yassine",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 4,
+   "assists": 5,
+   "minutes": 976,
+   "min_pct": 90.4
+  },
+  {
+   "name": "Conrad Harder",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 524,
+   "min_pct": 48.5
+  },
+  {
+   "name": "Sebastian Nanasi",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 566,
+   "min_pct": 52.4
+  },
+  {
+   "name": "Samuel Amo-Ameyaw",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 307,
+   "min_pct": 28.4
+  },
+  {
+   "name": "Jacobo Ortega",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 480,
+   "min_pct": 44.4
+  },
+  {
+   "name": "Deivid Washington",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Fábio Baldé",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 89,
+   "min_pct": 8.2
+  },
+  {
+   "name": "Sékou Mara",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 76,
+   "min_pct": 7.0
+  },
+  {
+   "name": "Yaya Diémé",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 55,
+   "min_pct": 5.1
+  },
+  {
+   "name": "Ghianny Kodia",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-05T12:39:57+00:00"
+}

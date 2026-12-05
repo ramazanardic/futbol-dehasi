@@ -2,39 +2,21 @@
  "code": "C1",
  "ok": true,
  "clubs": {
-  "938": {
-   "club_id": "938",
-   "name": "FC Thun",
-   "rank": 8,
-   "played": 15,
-   "gd": "-9",
-   "points": 17,
-   "league_code": "C1"
-  },
-  "321": {
-   "club_id": "321",
-   "name": "FC Sion",
-   "rank": 3,
-   "played": 15,
-   "gd": "12",
-   "points": 29,
-   "league_code": "C1"
-  },
-  "26": {
-   "club_id": "26",
-   "name": "FC Basel 1893",
-   "rank": 9,
-   "played": 15,
-   "gd": "-7",
-   "points": 15,
-   "league_code": "C1"
-  },
   "434": {
    "club_id": "434",
    "name": "FC Luzern",
    "rank": 7,
    "played": 15,
    "gd": "-5",
+   "points": 17,
+   "league_code": "C1"
+  },
+  "938": {
+   "club_id": "938",
+   "name": "FC Thun",
+   "rank": 8,
+   "played": 15,
+   "gd": "-9",
    "points": 17,
    "league_code": "C1"
   },
@@ -56,13 +38,13 @@
    "points": 9,
    "league_code": "C1"
   },
-  "257": {
-   "club_id": "257",
-   "name": "FC St. Gallen 1879",
-   "rank": 4,
+  "321": {
+   "club_id": "321",
+   "name": "FC Sion",
+   "rank": 3,
    "played": 15,
-   "gd": "0",
-   "points": 23,
+   "gd": "12",
+   "points": 29,
    "league_code": "C1"
   },
   "61": {
@@ -72,6 +54,15 @@
    "played": 15,
    "gd": "-1",
    "points": 18,
+   "league_code": "C1"
+  },
+  "26": {
+   "club_id": "26",
+   "name": "FC Basel 1893",
+   "rank": 9,
+   "played": 15,
+   "gd": "-7",
+   "points": 15,
    "league_code": "C1"
   },
   "504": {
@@ -109,9 +100,48 @@
    "gd": "-5",
    "points": 12,
    "league_code": "C1"
+  },
+  "257": {
+   "club_id": "257",
+   "name": "FC St. Gallen 1879",
+   "rank": 4,
+   "played": 15,
+   "gd": "0",
+   "points": 23,
+   "league_code": "C1"
   }
  },
  "injuries": {
+  "434": [
+   {
+    "name": "Nando Toggenburger",
+    "pos": "Santrafor",
+    "reason": "Kapsül sakatlığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lucas Silva",
+    "pos": "On Numara",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mio Zimmermann",
+    "pos": "Merkez Orta Saha",
+    "reason": "Diz iç bağlarda kısmi yırtık",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Faveurdi Bongeli",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   }
+  ],
   "938": [
    {
     "name": "Jan Bamert",
@@ -156,95 +186,12 @@
     "is_gk": false
    }
   ],
-  "321": [
-   {
-    "name": "Damien Möschinger",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 0.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jason Almeida",
-    "pos": "Orta Saha Sağ",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 0.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lorenzo Villa",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1000000.0,
-    "is_gk": false
-   }
-  ],
-  "26": [
-   {
-    "name": "Clément Michelin",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Keigo Tsunemoto",
-    "pos": "Sağ Bek",
-    "reason": "Hasta",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Bennett Hoch",
-    "pos": "Kaleci",
-    "reason": "Menisküs sakatlığı",
-    "mv_eur": 0.0,
-    "is_gk": true
-   },
-   {
-    "name": "Kaio Eduardo",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 300000.0,
-    "is_gk": false
-   }
-  ],
-  "434": [
-   {
-    "name": "Lucas Silva",
-    "pos": "On Numara",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mio Zimmermann",
-    "pos": "Merkez Orta Saha",
-    "reason": "Diz iç bağlarda kısmi yırtık",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Faveurdi Bongeli",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   }
-  ],
   "452": [
    {
     "name": "Loris Benito",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 250000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Bahereba Guirassy",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 7000000.0,
     "is_gk": false
    }
   ],
@@ -313,33 +260,26 @@
     "is_gk": false
    }
   ],
-  "257": [
+  "321": [
    {
-    "name": "Lukas Görtler",
-    "pos": "Merkez Orta Saha",
+    "name": "Jason Almeida",
+    "pos": "Orta Saha Sağ",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 900000.0,
+    "mv_eur": 0.0,
     "is_gk": false
    },
    {
-    "name": "Diego Besio",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nino Weibel",
-    "pos": "On Numara",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 300000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Stephan Ambrosius",
+    "name": "Damien Möschinger",
     "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 600000.0,
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 0.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lorenzo Villa",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1000000.0,
     "is_gk": false
    }
   ],
@@ -350,13 +290,6 @@
     "reason": "Ameliyat",
     "mv_eur": 1400000.0,
     "is_gk": true
-   },
-   {
-    "name": "Quentin Maceiras",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 800000.0,
-    "is_gk": false
    },
    {
     "name": "Kingstone Mutandwa",
@@ -377,6 +310,29 @@
     "pos": "Merkez Orta Saha",
     "reason": "Ayak bileği sakatlığı",
     "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "26": [
+   {
+    "name": "Keigo Tsunemoto",
+    "pos": "Sağ Bek",
+    "reason": "Hasta",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bennett Hoch",
+    "pos": "Kaleci",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 0.0,
+    "is_gk": true
+   },
+   {
+    "name": "Kaio Eduardo",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 300000.0,
     "is_gk": false
    }
   ],
@@ -492,6 +448,29 @@
     "mv_eur": 200000.0,
     "is_gk": false
    }
+  ],
+  "257": [
+   {
+    "name": "Diego Besio",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nino Weibel",
+    "pos": "On Numara",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Stephan Ambrosius",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
   ]
  },
  "suspensions": {
@@ -558,5 +537,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-03T20:24:19+00:00"
+ "fetched_utc": "2026-12-05T12:36:47+00:00"
 }

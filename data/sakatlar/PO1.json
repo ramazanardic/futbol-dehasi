@@ -78,9 +78,9 @@
    "club_id": "336",
    "name": "Sporting CP",
    "rank": 3,
-   "played": 12,
-   "gd": "11",
-   "points": 24,
+   "played": 13,
+   "gd": "12",
+   "points": 27,
    "league_code": "PO1"
   },
   "8024": {
@@ -159,8 +159,8 @@
    "club_id": "1301",
    "name": "CS Marítimo",
    "rank": 16,
-   "played": 11,
-   "gd": "-13",
+   "played": 12,
+   "gd": "-14",
    "points": 8,
    "league_code": "PO1"
   }
@@ -342,5 +342,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:52:12+00:00"
+ "fetched_utc": "2026-12-05T12:35:58+00:00"
 }

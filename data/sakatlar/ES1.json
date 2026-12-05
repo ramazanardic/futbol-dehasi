@@ -2,6 +2,15 @@
  "code": "ES1",
  "ok": true,
  "clubs": {
+  "1049": {
+   "club_id": "1049",
+   "name": "Valencia CF",
+   "rank": 16,
+   "played": 14,
+   "gd": "-11",
+   "points": 13,
+   "league_code": "ES1"
+  },
   "131": {
    "club_id": "131",
    "name": "FC Barcelona",
@@ -14,7 +23,7 @@
   "630": {
    "club_id": "630",
    "name": "Racing Santander",
-   "rank": 7,
+   "rank": 8,
    "played": 14,
    "gd": "-10",
    "points": 20,
@@ -29,15 +38,6 @@
    "points": 36,
    "league_code": "ES1"
   },
-  "13": {
-   "club_id": "13",
-   "name": "Atlético Madrid",
-   "rank": 3,
-   "played": 15,
-   "gd": "16",
-   "points": 34,
-   "league_code": "ES1"
-  },
   "3368": {
    "club_id": "3368",
    "name": "Levante UD",
@@ -45,6 +45,15 @@
    "played": 14,
    "gd": "-7",
    "points": 12,
+   "league_code": "ES1"
+  },
+  "13": {
+   "club_id": "13",
+   "name": "Atlético Madrid",
+   "rank": 3,
+   "played": 15,
+   "gd": "16",
+   "points": 34,
    "league_code": "ES1"
   },
   "3709": {
@@ -69,9 +78,9 @@
    "club_id": "714",
    "name": "Espanyol Barcelona",
    "rank": 11,
-   "played": 14,
+   "played": 15,
    "gd": "0",
-   "points": 16,
+   "points": 17,
    "league_code": "ES1"
   },
   "368": {
@@ -95,7 +104,7 @@
   "621": {
    "club_id": "621",
    "name": "Athletic Bilbao",
-   "rank": 8,
+   "rank": 9,
    "played": 13,
    "gd": "4",
    "points": 19,
@@ -113,10 +122,10 @@
   "1108": {
    "club_id": "1108",
    "name": "Deportivo Alavés",
-   "rank": 9,
-   "played": 14,
+   "rank": 7,
+   "played": 15,
    "gd": "1",
-   "points": 19,
+   "points": 20,
    "league_code": "ES1"
   },
   "1084": {
@@ -126,15 +135,6 @@
    "played": 14,
    "gd": "-16",
    "points": 5,
-   "league_code": "ES1"
-  },
-  "1049": {
-   "club_id": "1049",
-   "name": "Valencia CF",
-   "rank": 16,
-   "played": 14,
-   "gd": "-11",
-   "points": 13,
    "league_code": "ES1"
   },
   "150": {
@@ -184,6 +184,29 @@
   }
  },
  "injuries": {
+  "1049": [
+   {
+    "name": "Aliou Dieng",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Diego López",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sergi Canós",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
+  ],
   "131": [
    {
     "name": "Lamine Yamal",
@@ -281,6 +304,29 @@
     "is_gk": false
    }
   ],
+  "3368": [
+   {
+    "name": "Oriol Rey",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jeremy Toljan",
+    "pos": "Sağ Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Manu Sánchez",
+    "pos": "Sol Bek",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   }
+  ],
   "13": [
    {
     "name": "Alexander Sørloth",
@@ -295,14 +341,12 @@
     "reason": "Diz sakatlığı",
     "mv_eur": 40000000.0,
     "is_gk": false
-   }
-  ],
-  "3368": [
+   },
    {
-    "name": "Manu Sánchez",
-    "pos": "Sol Bek",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 6000000.0,
+    "name": "Cristian Romero",
+    "pos": "Stoper",
+    "reason": "Kas yaralanması",
+    "mv_eur": 40000000.0,
     "is_gk": false
    }
   ],
@@ -449,22 +493,6 @@
     "mv_eur": 800000.0,
     "is_gk": false
    }
-  ],
-  "1049": [
-   {
-    "name": "Diego López",
-    "pos": "Sağ Kanat",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 9000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Sergi Canós",
-    "pos": "Sol Kanat",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   }
   ]
  },
  "suspensions": {
@@ -497,5 +525,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:50:48+00:00"
+ "fetched_utc": "2026-12-05T12:34:40+00:00"
 }

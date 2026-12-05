@@ -1,0 +1,484 @@
+{
+ "club_id": "506",
+ "ok": true,
+ "max_minutes": 1530,
+ "num1_gk": "Guglielmo Vicario",
+ "top_scorers": [
+  {
+   "name": "Randal Kolo Muani",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 6,
+   "assists": 4,
+   "minutes": 1327,
+   "min_pct": 86.7
+  },
+  {
+   "name": "Nick Woltemade",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 885,
+   "min_pct": 57.8
+  },
+  {
+   "name": "Teun Koopmeiners",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1005,
+   "min_pct": 65.7
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Randal Kolo Muani",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 6,
+   "assists": 4,
+   "minutes": 1327,
+   "min_pct": 86.7
+  },
+  {
+   "name": "Nick Woltemade",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 885,
+   "min_pct": 57.8
+  },
+  {
+   "name": "Francisco Conceição",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 631,
+   "min_pct": 41.2
+  }
+ ],
+ "players": [
+  {
+   "name": "Kamil Grabara",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 90,
+   "min_pct": 5.9
+  },
+  {
+   "name": "Guglielmo Vicario",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 17,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1530,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Mattia Perin",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Neto",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 5.9
+  },
+  {
+   "name": "Carlo Pinsoglio",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Riccardo Radu",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Bremer",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 1321,
+   "min_pct": 86.3
+  },
+  {
+   "name": "Pierre Kalulu",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1476,
+   "min_pct": 96.5
+  },
+  {
+   "name": "Lloyd Kelly",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 589,
+   "min_pct": 38.5
+  },
+  {
+   "name": "Jhon Lucumí",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1277,
+   "min_pct": 83.5
+  },
+  {
+   "name": "Andrea Cambiaso",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 669,
+   "min_pct": 43.7
+  },
+  {
+   "name": "Zeki Çelik",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 966,
+   "min_pct": 63.1
+  },
+  {
+   "name": "Federico Gatti",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 685,
+   "min_pct": 44.8
+  },
+  {
+   "name": "Juan Cabal",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 394,
+   "min_pct": 25.8
+  },
+  {
+   "name": "Daniele Rugani",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Khéphren Thuram",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Weston McKennie",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1148,
+   "min_pct": 75.0
+  },
+  {
+   "name": "Pape Matar Sarr",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 782,
+   "min_pct": 51.1
+  },
+  {
+   "name": "Manuel Locatelli",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 270,
+   "min_pct": 17.6
+  },
+  {
+   "name": "Douglas Luiz",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 1251,
+   "min_pct": 81.8
+  },
+  {
+   "name": "Fabio Miretti",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Teun Koopmeiners",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1005,
+   "min_pct": 65.7
+  },
+  {
+   "name": "Augusto Owusu",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 7,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Filippo Pagnucco",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Stefano Turco",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Grady Makiobo",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kenan Yıldız",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 69,
+   "min_pct": 4.5
+  },
+  {
+   "name": "Nick Woltemade",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 885,
+   "min_pct": 57.8
+  },
+  {
+   "name": "Kerim Alajbegović",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 749,
+   "min_pct": 49.0
+  },
+  {
+   "name": "Jonathan David",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 57,
+   "min_pct": 3.7
+  },
+  {
+   "name": "Francisco Conceição",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 631,
+   "min_pct": 41.2
+  },
+  {
+   "name": "Randal Kolo Muani",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 6,
+   "assists": 4,
+   "minutes": 1327,
+   "min_pct": 86.7
+  },
+  {
+   "name": "Nico González",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 472,
+   "min_pct": 30.8
+  },
+  {
+   "name": "Jeff Ekhator",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 155,
+   "min_pct": 10.1
+  },
+  {
+   "name": "Edon Zhegrova",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 384,
+   "min_pct": 25.1
+  },
+  {
+   "name": "Jérémie Boga",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 443,
+   "min_pct": 29.0
+  },
+  {
+   "name": "Arkadiusz Milik",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Destiny Elimoghale",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Justin Oboavwoduo",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 3,
+   "min_pct": 0.2
+  },
+  {
+   "name": "Antonio Stefano Merola",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Arman Durmiši",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-05T12:40:59+00:00"
+}

@@ -2,22 +2,40 @@
  "code": "FR1",
  "ok": true,
  "clubs": {
-  "273": {
-   "club_id": "273",
-   "name": "Stade Rennes",
-   "rank": 11,
+  "244": {
+   "club_id": "244",
+   "name": "Olympique Marsilya",
+   "rank": 3,
    "played": 12,
-   "gd": "-1",
-   "points": 17,
+   "gd": "9",
+   "points": 21,
+   "league_code": "FR1"
+  },
+  "290": {
+   "club_id": "290",
+   "name": "AJ Auxerre",
+   "rank": 16,
+   "played": 12,
+   "gd": "-13",
+   "points": 11,
    "league_code": "FR1"
   },
   "583": {
    "club_id": "583",
    "name": "Paris Saint-Germain",
    "rank": 1,
-   "played": 12,
-   "gd": "15",
-   "points": 29,
+   "played": 13,
+   "gd": "17",
+   "points": 32,
+   "league_code": "FR1"
+  },
+  "415": {
+   "club_id": "415",
+   "name": "Toulouse FC",
+   "rank": 10,
+   "played": 13,
+   "gd": "0",
+   "points": 17,
    "league_code": "FR1"
   },
   "667": {
@@ -27,6 +45,24 @@
    "played": 12,
    "gd": "-3",
    "points": 13,
+   "league_code": "FR1"
+  },
+  "417": {
+   "club_id": "417",
+   "name": "OGC Nice",
+   "rank": 6,
+   "played": 12,
+   "gd": "5",
+   "points": 20,
+   "league_code": "FR1"
+  },
+  "273": {
+   "club_id": "273",
+   "name": "Stade Rennes",
+   "rank": 11,
+   "played": 12,
+   "gd": "-1",
+   "points": 17,
    "league_code": "FR1"
   },
   "162": {
@@ -47,15 +83,6 @@
    "points": 20,
    "league_code": "FR1"
   },
-  "290": {
-   "club_id": "290",
-   "name": "AJ Auxerre",
-   "rank": 16,
-   "played": 12,
-   "gd": "-13",
-   "points": 11,
-   "league_code": "FR1"
-  },
   "826": {
    "club_id": "826",
    "name": "RC Lens",
@@ -74,6 +101,15 @@
    "points": 21,
    "league_code": "FR1"
   },
+  "1095": {
+   "club_id": "1095",
+   "name": "ESTAC Troyes",
+   "rank": 15,
+   "played": 12,
+   "gd": "-11",
+   "points": 11,
+   "league_code": "FR1"
+  },
   "738": {
    "club_id": "738",
    "name": "Le Havre AC",
@@ -90,42 +126,6 @@
    "played": 12,
    "gd": "-1",
    "points": 16,
-   "league_code": "FR1"
-  },
-  "1095": {
-   "club_id": "1095",
-   "name": "ESTAC Troyes",
-   "rank": 15,
-   "played": 12,
-   "gd": "-11",
-   "points": 11,
-   "league_code": "FR1"
-  },
-  "417": {
-   "club_id": "417",
-   "name": "OGC Nice",
-   "rank": 6,
-   "played": 12,
-   "gd": "5",
-   "points": 20,
-   "league_code": "FR1"
-  },
-  "244": {
-   "club_id": "244",
-   "name": "Olympique Marsilya",
-   "rank": 3,
-   "played": 12,
-   "gd": "9",
-   "points": 21,
-   "league_code": "FR1"
-  },
-  "415": {
-   "club_id": "415",
-   "name": "Toulouse FC",
-   "rank": 10,
-   "played": 12,
-   "gd": "2",
-   "points": 17,
    "league_code": "FR1"
   },
   "1164": {
@@ -171,21 +171,79 @@
   }
  },
  "injuries": {
-  "273": [
+  "244": [
    {
-    "name": "Brice Samba",
-    "pos": "Kaleci",
+    "name": "Alexi Koum",
+    "pos": "Sol Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Emerson",
+    "pos": "Sol Bek",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Derek Cornelius",
+    "pos": "Stoper",
     "reason": "Kalça sakatlığı",
-    "mv_eur": 7000000.0,
-    "is_gk": true
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
+  "290": [
+   {
+    "name": "Romain Faivre",
+    "pos": "On Numara",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kévin Danois",
+    "pos": "Merkez Orta Saha",
+    "reason": "Karın kas sakatlığı",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lamine Sy",
+    "pos": "Sağ Bek",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Danny Namaso",
+    "pos": "Sol Kanat",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Assane Dioussé",
+    "pos": "Ön Libero",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bryan Okoh",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
    }
   ],
   "583": [
    {
-    "name": "Nuno Mendes",
-    "pos": "Sol Bek",
+    "name": "Fabián Ruiz",
+    "pos": "Merkez Orta Saha",
     "reason": "Uyluk çarpması",
-    "mv_eur": 80000000.0,
+    "mv_eur": 30000000.0,
     "is_gk": false
    },
    {
@@ -203,7 +261,37 @@
     "is_gk": false
    }
   ],
+  "415": [
+   {
+    "name": "Rasmus Nicolaisen",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Rafik Messali",
+    "pos": "Sağ Bek",
+    "reason": "Uyluk çarpması",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
   "667": [
+   {
+    "name": "Ismaël Doukouré",
+    "pos": "Stoper",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Genesis Antwi",
+    "pos": "Sağ Bek",
+    "reason": "Adductor rahatsızlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
    {
     "name": "Dário Essugo",
     "pos": "Ön Libero",
@@ -240,6 +328,52 @@
     "is_gk": false
    }
   ],
+  "417": [
+   {
+    "name": "Sofiane Diop",
+    "pos": "Sol Kanat",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mohamed Abdelmonem",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Antoine Mendy",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Laurent Abergel",
+    "pos": "Ön Libero",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Moïse Bombito",
+    "pos": "Stoper",
+    "reason": "Alt baldır kırığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   }
+  ],
+  "273": [
+   {
+    "name": "Brice Samba",
+    "pos": "Kaleci",
+    "reason": "Kalça sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": true
+   }
+  ],
   "162": [
    {
     "name": "Philipp Köhn",
@@ -247,6 +381,13 @@
     "reason": "Kas yaralanması",
     "mv_eur": 3000000.0,
     "is_gk": true
+   },
+   {
+    "name": "Paris Brunner",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
    },
    {
     "name": "Aleksandr Golovin",
@@ -307,36 +448,6 @@
     "is_gk": false
    }
   ],
-  "290": [
-   {
-    "name": "Lamine Sy",
-    "pos": "Sağ Bek",
-    "reason": "Menisküs sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Danny Namaso",
-    "pos": "Sol Kanat",
-    "reason": "Ayak bileği sakatlığı",
-    "mv_eur": 6000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Assane Dioussé",
-    "pos": "Ön Libero",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Bryan Okoh",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   }
-  ],
   "826": [
    {
     "name": "Ruben Aguilar",
@@ -380,6 +491,29 @@
     "pos": "Santrafor",
     "reason": "Çapraz bağlarda kısmi yırtık",
     "mv_eur": 18000000.0,
+    "is_gk": false
+   }
+  ],
+  "1095": [
+   {
+    "name": "Yvann Titi",
+    "pos": "Sağ Bek",
+    "reason": "Uyluk çarpması",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Paolo Gozzi",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Yacouba Koné",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 300000.0,
     "is_gk": false
    }
   ],
@@ -440,77 +574,6 @@
     "pos": "Orta Saha Sağ",
     "reason": "Kasık sakatlığı",
     "mv_eur": 3000000.0,
-    "is_gk": false
-   }
-  ],
-  "1095": [
-   {
-    "name": "Paolo Gozzi",
-    "pos": "Stoper",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Yacouba Koné",
-    "pos": "Santrafor",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 300000.0,
-    "is_gk": false
-   }
-  ],
-  "417": [
-   {
-    "name": "Mohamed Abdelmonem",
-    "pos": "Stoper",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Antoine Mendy",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 10000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Laurent Abergel",
-    "pos": "Ön Libero",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 1800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Moïse Bombito",
-    "pos": "Stoper",
-    "reason": "Alt baldır kırığı",
-    "mv_eur": 7000000.0,
-    "is_gk": false
-   }
-  ],
-  "244": [
-   {
-    "name": "Emerson",
-    "pos": "Sol Bek",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 9000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Derek Cornelius",
-    "pos": "Stoper",
-    "reason": "Kalça sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   }
-  ],
-  "415": [
-   {
-    "name": "Rafik Messali",
-    "pos": "Sağ Bek",
-    "reason": "Uyluk çarpması",
-    "mv_eur": 1500000.0,
     "is_gk": false
    }
   ],
@@ -609,5 +672,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:51:43+00:00"
+ "fetched_utc": "2026-12-05T12:35:32+00:00"
 }

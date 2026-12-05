@@ -2,6 +2,15 @@
  "code": "NL2",
  "ok": true,
  "clubs": {
+  "1455": {
+   "club_id": "1455",
+   "name": "FC Dordrecht",
+   "rank": 19,
+   "played": 17,
+   "gd": "-19",
+   "points": 15,
+   "league_code": "NL2"
+  },
   "1283": {
    "club_id": "1283",
    "name": "FC Emmen",
@@ -23,10 +32,10 @@
   "1426": {
    "club_id": "1426",
    "name": "VVV-Venlo",
-   "rank": 4,
-   "played": 16,
-   "gd": "13",
-   "points": 29,
+   "rank": 3,
+   "played": 17,
+   "gd": "14",
+   "points": 32,
    "league_code": "NL2"
   },
   "132": {
@@ -50,27 +59,18 @@
   "8817": {
    "club_id": "8817",
    "name": "Ajax Amsterdam U21",
-   "rank": 9,
+   "rank": 11,
    "played": 17,
    "gd": "-4",
    "points": 23,
-   "league_code": "NL2"
-  },
-  "1455": {
-   "club_id": "1455",
-   "name": "FC Dordrecht",
-   "rank": 20,
-   "played": 16,
-   "gd": "-21",
-   "points": 12,
    "league_code": "NL2"
   },
   "384": {
    "club_id": "384",
    "name": "MVV Maastricht",
    "rank": 6,
-   "played": 17,
-   "gd": "-11",
+   "played": 18,
+   "gd": "-13",
    "points": 26,
    "league_code": "NL2"
   },
@@ -86,7 +86,7 @@
   "404": {
    "club_id": "404",
    "name": "FC Den Bosch",
-   "rank": 11,
+   "rank": 13,
    "played": 17,
    "gd": "-5",
    "points": 22,
@@ -104,25 +104,34 @@
   "235": {
    "club_id": "235",
    "name": "RKC Waalwijk",
-   "rank": 12,
-   "played": 16,
-   "gd": "6",
-   "points": 20,
+   "rank": 9,
+   "played": 17,
+   "gd": "10",
+   "points": 23,
    "league_code": "NL2"
   },
   "723": {
    "club_id": "723",
    "name": "Almere City FC",
-   "rank": 3,
-   "played": 16,
-   "gd": "18",
+   "rank": 4,
+   "played": 17,
+   "gd": "16",
    "points": 31,
+   "league_code": "NL2"
+  },
+  "1228": {
+   "club_id": "1228",
+   "name": "TOP Oss",
+   "rank": 10,
+   "played": 17,
+   "gd": "1",
+   "points": 23,
    "league_code": "NL2"
   },
   "724": {
    "club_id": "724",
    "name": "FC Volendam",
-   "rank": 10,
+   "rank": 12,
    "played": 16,
    "gd": "6",
    "points": 22,
@@ -131,59 +140,80 @@
   "11368": {
    "club_id": "11368",
    "name": "AZ Alkmaar U21",
-   "rank": 13,
-   "played": 16,
-   "gd": "2",
+   "rank": 14,
+   "played": 17,
+   "gd": "-2",
    "points": 20,
    "league_code": "NL2"
   },
-  "1228": {
-   "club_id": "1228",
-   "name": "TOP Oss",
-   "rank": 14,
-   "played": 16,
-   "gd": "-1",
-   "points": 20,
+  "500": {
+   "club_id": "500",
+   "name": "Helmond Sport",
+   "rank": 16,
+   "played": 17,
+   "gd": "-5",
+   "points": 18,
    "league_code": "NL2"
   },
   "499": {
    "club_id": "499",
    "name": "Vitesse Arnhem",
-   "rank": 16,
-   "played": 16,
-   "gd": "-6",
+   "rank": 17,
+   "played": 17,
+   "gd": "-7",
    "points": 18,
    "league_code": "NL2"
   },
   "3892": {
    "club_id": "3892",
    "name": "FC Eindhoven",
-   "rank": 17,
+   "rank": 18,
    "played": 16,
    "gd": "-11",
    "points": 17,
    "league_code": "NL2"
   },
-  "500": {
-   "club_id": "500",
-   "name": "Helmond Sport",
-   "rank": 18,
-   "played": 16,
-   "gd": "-7",
-   "points": 15,
-   "league_code": "NL2"
-  },
   "17596": {
    "club_id": "17596",
    "name": "FC Utrecht U21",
-   "rank": 19,
-   "played": 16,
-   "gd": "-11",
+   "rank": 20,
+   "played": 17,
+   "gd": "-13",
    "points": 14,
    "league_code": "NL2"
   }
  },
  "injuries": {
+  "1455": [
+   {
+    "name": "Robin van Asten",
+    "pos": "On Numara",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Yanick van Osch",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 175000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Thomas Artic",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 0.0,
+    "is_gk": true
+   },
+   {
+    "name": "Noah Bischof",
+    "pos": "Santrafor",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   }
+  ],
   "1283": [
    {
     "name": "Jack Cooper-Love",
@@ -294,43 +324,6 @@
     "is_gk": false
    }
   ],
-  "1455": [
-   {
-    "name": "Yanick van Osch",
-    "pos": "Kaleci",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 175000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Nick Venema",
-    "pos": "Sağ Kanat",
-    "reason": "Kasık sakatlığı",
-    "mv_eur": 250000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Calvin Raatsie",
-    "pos": "Kaleci",
-    "reason": "El sakatlığı",
-    "mv_eur": 300000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Thomas Artic",
-    "pos": "Kaleci",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 0.0,
-    "is_gk": true
-   },
-   {
-    "name": "Noah Bischof",
-    "pos": "Santrafor",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 300000.0,
-    "is_gk": false
-   }
-  ],
   "384": [
    {
     "name": "Dylan Timber",
@@ -379,5 +372,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:52:06+00:00"
+ "fetched_utc": "2026-12-05T12:35:52+00:00"
 }
