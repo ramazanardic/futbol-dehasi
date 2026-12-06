@@ -1,13 +1,7 @@
-"""Independent goal model per league with penaltyblog (Dixon-Coles for dated openfootball seasons, hierarchical Bayesian
-for undated / thin Wikipedia tables) (MIT-style open source, pip install penaltyblog;
-user request, 21 Nov): a fourth view next to market, simulation and team history.
+"""Independent Dixon-Coles view fitted only to dated league results strictly before the fixture day.
 
-The model is fitted on the league's own played games of this season — openfootball (with dates, so recent games weigh
-more: Dixon-Coles time decay xi=0.0065/day) or the Wikipedia season table (equal weights) — and predicts the score
-matrix of the match. Half scores are split from the full-time goals with the 44 % first-half share, so every
-goal-based bet name of the system (scripts/derin_arastirma.py grammar) can be priced on it.
-
-It needs at least 40 played league games and 4 games of each team; otherwise there is no fourth view for the match.
+If neither the local season data nor openfootball has enough dated results, this view is unavailable.
+A season table without dates cannot be used to fit or test a pre-match model.
 """
 
 from __future__ import annotations
@@ -56,35 +50,27 @@ def _season_2627_results(league: str, day: dt.date) -> list[tuple]:
 
 
 def league_results(league: str, day: dt.date) -> tuple[list[tuple], str]:
-    """[(date | None, home, away, home goals, away goals)] of the league's played games, and the source name."""
+    """Dated league results strictly before the requested day, and the chosen source."""
     s2627 = _season_2627_results(league, day)
     if len(s2627) >= MIN_GAMES:
         return s2627, "football-data-2627"
     games = of.played(of.league_file(league, day), day)
-    if games:
+    if len(games) > len(s2627):
         return [(dt.date.fromisoformat(x["date"]), x["team1"], x["team2"], x["score"]["ft"][0], x["score"]["ft"][1])
                 for x in games], "openfootball"
-    s = wg.season_for(league)
-    if s:
-        _, names, rows = s
-        return [(None, names.get(h, h), names.get(a, a), gh, ga) for h, a, gh, ga in rows], "Wikipedia"
-    return [], ""
+    return (s2627, "football-data-2627") if s2627 else ([], "")
 
 
 @lru_cache(maxsize=64)
 def _fit(league: str, day: dt.date):
-    import penaltyblog as pb
     rows, src = league_results(league, day)
-    if len(rows) < MIN_GAMES:
+    if len(rows) < MIN_GAMES or any(not isinstance(d, dt.date) or d >= day for d, *_ in rows):
         return None, src, {}
+    import penaltyblog as pb
     gh, ga, th, ta = [r[3] for r in rows], [r[4] for r in rows], [r[1] for r in rows], [r[2] for r in rows]
-    if src in ("football-data-2627", "openfootball"):  # dated games: Dixon-Coles with time decay
-        model = pb.models.DixonColesGoalModel(gh, ga, th, ta, weights=[np.exp(-XI * (day - d).days) for d, *_ in rows])
-        model.fit()
-    else:  # undated season table, often thin: hierarchical Bayesian model shrinks thin teams towards the league
-        model = pb.models.HierarchicalBayesianGoalModel(gh, ga, th, ta)
-        model.fit(n_samples=2000, burn=1000, n_chains=2)
-        src += " · Bayes"
+    weights = [np.exp(-XI * (day - d).days) for d, *_ in rows]
+    model = pb.models.DixonColesGoalModel(gh, ga, th, ta, weights=weights)
+    model.fit()
     counts: dict[str, int] = {}
     for _, h, a, *_ in rows:
         counts[h] = counts.get(h, 0) + 1

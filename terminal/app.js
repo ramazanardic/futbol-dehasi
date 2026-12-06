@@ -168,6 +168,10 @@ function parseBulletin(text) {
       return {code:String(m.code), name:m.home + " - " + m.away, league:m.league || "Lig belirtilmemiş",
         timestamp:Number.isFinite(timestamp) ? timestamp : null, clock:typeof m.kickoff === "string" ? m.kickoff.slice(-5) : "",
         xg:[num(m.mu_home),num(m.mu_away)], outcome:safeArray(m.fair_1x2).map(probability), source:m.reference, research:m.research, deep:deepRows.get(fixtureResearchKey(m)),
+        outcomeOrigin: m.fair_1x2_origin === "local_market_research_only" || m.price_tier === "dusuk_guven"
+          ? "1X2: Nesine referansı · düşük güven, yalnız araştırma"
+          : m.fair_1x2_origin === "external_market_reference" || ["keskin", "global_buro"].includes(m.price_tier)
+            ? "1X2: dış piyasa referansı · bağımsız model değil" : "",
         steam:safeArray(m.steam_1x2).map(num),
         top:top.length ? top : topFamilies(selectionsShown), adjusted:top.length > 0, other:selectionsShown, complete:true};
     });
@@ -346,7 +350,9 @@ function openMatch(match) {
   const outcomes = match.outcome.slice(0,3).map((p,i) => '<span class="tag">' + labels[i] + ' ' + pct(p) + '</span>').join("");
   const topSource = match.adjusted ? "Raporda kayıtlı kalibre olasılıklar." : "Dosyadaki adil piyasa olasılıklarından sıralandı.";
   get("match-detail").innerHTML = '<h2 id="match-title">' + escapeHtml(match.name) + '</h2><p class="muted">' + escapeHtml(match.source || "Kaynak belirtilmemiş") +
-    ' · Ev / Dep. xG ' + match.xg.map(display).join(" / ") + '</p><div class="tags">' + outcomes + '</div>' +
+    ' · Ev / Dep. xG ' + match.xg.map(display).join(" / ") + '</p>' +
+    (outcomes && match.outcomeOrigin ? '<p class="muted">' + escapeHtml(match.outcomeOrigin) + '</p>' : '') +
+    '<div class="tags">' + outcomes + '</div>' +
     '<div class="section-tabs" aria-label="Maç ayrıntıları"><button class="btn" id="show-odds" aria-pressed="true">Olasılıklar</button><button class="btn" id="show-stats" aria-pressed="false">İstatistikler</button></div>'+
     '<div class="match-tab" id="match-odds"><h3>En yüksek 5 bahis ailesi</h3>' +
     (match.top.length ? '<p class="subtle">' + topSource + '</p>' : "") + probList(match.top) +

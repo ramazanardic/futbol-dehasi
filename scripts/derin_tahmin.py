@@ -365,16 +365,16 @@ def main() -> None:
     import footballcharts_gecmis as fc
     import openligadb_gecmis as ol
     import openmatchday_gecmis as om
-    import wiki_gecmis as wg
+    import openfootball_gecmis as of
     ms = {str(m["code"]): m for m in json.loads((AREA / args.tarih / "nesine_global.json").read_text(encoding="utf-8"))["matches"]}
     rows = [r for r in rows if (m := ms.get(str(r["code"]))) and r.get("analiz_parmak_izi")
             and r["analiz_parmak_izi"] == match_basis(m)]  # the bulletin may have changed during research
-    for r in rows:  # leagues ESPN lacks: Football Charts (half scores), Open Matchday, else the Wikipedia table
+    for r in rows:  # leagues ESPN lacks: dated results only
         if (r.get("legs") or args.tum_istatistikler) and str(r["code"]) in ms and (
                 not r.get("espn") or (args.tum_istatistikler and not all((r.get("games") or {}).values()))):
             r.setdefault("teams", {})
             m = ms[str(r["code"])]
-            if ol.research(r, m) or fc.research(r, m) or om.research(r, m) or wg.research(r, m):
+            if ol.research(r, m) or fc.research(r, m) or om.research(r, m) or of.research(r, m):
                 r["pick"], r["dropped"] = choose(r["legs"]), [x for x in r["legs"] if x["verdict"].startswith("⚠")]
     out = AREA / args.tarih
     from bahis_aileleri import top_five

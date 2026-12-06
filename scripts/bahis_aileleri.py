@@ -201,16 +201,16 @@ def best_families(table: list[dict], k: int = 3) -> list[tuple[str, dict]]:
 
 
 def games_for(m: dict, row: dict) -> tuple[dict | None, bool]:
-    """Recent games of both teams for a research row (ESPN cache first, then Wikipedia)."""
+    """Recent dated games of both teams (verified research row, ESPN, then openfootball)."""
     if (basis := match_basis(m)) and row.get("analiz_parmak_izi") == basis and row.get("games"):
         return row["games"], bool(row.get("games_ft_only"))
     tmp = dr.research_match(m, [])
     if tmp.get("espn") and (tmp.get("games") or {}).get("home"):
         return tmp["games"], False
-    import wiki_gecmis as wg
+    import openfootball_gecmis as of
     tmp = {"league": m["league"], "legs": [], "teams": {}}
-    if wg.research(tmp, m):
-        return tmp["games"], True
+    if of.research(tmp, m):
+        return tmp["games"], False
     return None, False
 
 

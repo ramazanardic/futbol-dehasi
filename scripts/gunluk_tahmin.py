@@ -424,23 +424,61 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
     return audit
 
 
-ENV_KEYS = ("API_FOOTBALL_KEY", "THE_ODDS_API_KEY", "ODDSPAPI_API_KEY")  # .env anahtarları (kota/önbellek korumalı)
+ENV_KEYS = ("API_FOOTBALL_KEY", "THE_ODDS_API_KEY", "ODDSPAPI_KEY")
+ODDSPAPI_LEGACY_KEY = "ODDSPAPI_API_KEY"
 
 
 def load_env_keys(env_file: Path | None = None, environ: dict | None = None) -> list[str]:
     """Git'e girmeyen .env'deki anahtarları (değerleri yazdırmadan) alt süreçlere aktar; ortamdaki değer önce gelir."""
     env_file = env_file or ROOT / ".env"
     environ = os.environ if environ is None else environ
+    config = {}
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
+            name, sep, value = line.partition("=")
+            name, value = name.strip(), value.strip().strip('"').strip("'")
+            if sep and name in (*ENV_KEYS, ODDSPAPI_LEGACY_KEY) and value:
+                config.setdefault(name, value)
+    config["ODDSPAPI_KEY"] = (environ.get(ODDSPAPI_LEGACY_KEY) or config.get("ODDSPAPI_KEY")
+                            or config.get(ODDSPAPI_LEGACY_KEY))
     loaded = []
-    if not env_file.exists():
-        return loaded
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        name, sep, value = line.partition("=")
-        name, value = name.strip(), value.strip().strip('"').strip("'")
-        if sep and name in ENV_KEYS and value and not environ.get(name):
-            environ[name] = value
+    for name in ENV_KEYS:
+        if config.get(name) and not environ.get(name):
+            environ[name] = config[name]
             loaded.append(name)
     return loaded
+
+
+def _snapshot_stamp(path: Path) -> tuple[int, int] | None:
+    try:
+        stat = path.stat()
+        return stat.st_mtime_ns, stat.st_size
+    except OSError:
+        return None
+
+
+def capture_model_observation(snapshot: Path) -> None:
+    """Only from a fresh bulletin. Local shadow evidence, never a release decision."""
+    watched = ("scripts/nesine_global.py", "scripts/mac_onu_uc_karsilastirma.py",
+               "src/quantfoot", "data/arsiv/maclar.csv.gz")
+    try:
+        def git(*args: str) -> str:
+            return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True,
+                                  text=True, timeout=15).stdout.strip()
+
+        if git("status", "--porcelain", "--untracked-files=all", "--", *watched):
+            raise ValueError("Model, pilot veya arşivin Git'e işlenmemiş değişiklikleri var")
+        revision = git("rev-parse", "HEAD")
+        dest = snapshot.parent / ("uclu_1x2_" + uuid.uuid4().hex + ".json")
+        run = subprocess.run([sys.executable, str(ROOT / "scripts" / "mac_onu_uc_karsilastirma.py"),
+                              "kaydet", "--analiz", str(snapshot),
+                              "--arsiv", str(ROOT / "data" / "arsiv" / "maclar.csv.gz"),
+                              "--revizyon", revision, "--kayit", str(dest)],
+                             cwd=ROOT, timeout=120)
+        if run.returncode:
+            raise ValueError(f"Pilot kayıt oluşturmadı (çıkış {run.returncode})")
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f"[model gözlem] {exc}; normal hat etkilenmedi.", file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -453,6 +491,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--t60", action="store_true", help="Önümüzdeki 2 saatlik maçları hızla tazele (bulten --t60 → tahmin → kupon → denetim → dogrula)")
     ap.add_argument("--derin-veri", action="store_true", help="Başlamamış tüm maçlarda takım araştırması (varsayılan)")
     ap.add_argument("--atla", nargs="*", choices=STEPS, default=[], help="Bu adımları atla")
+    ap.add_argument("--model-gozlem", action="store_true",
+                    help="Yeni bültenle maç önü 1X2 üçlü araştırma kaydı; tahmini ve kuponu değiştirmez")
     ap.add_argument("--kuru", action="store_true", help="Komutları yazdır, çalıştırma")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -470,6 +510,8 @@ def main(argv: list[str] | None = None) -> int:
     load_env_keys()
     default_steps = ["bulten", "tahmin", "kupon", "denetim", "dogrula"] if args.t60 else list(STEPS)
     steps = [s for s in (args.yalniz or default_steps) if s not in args.atla]
+    if args.model_gozlem and "bulten" not in steps:
+        ap.error("--model-gozlem yeni bir bülten gerektirir")
     package = args.hedef is None and not args.t60 and "kupon" in steps
     if package and "denetim" not in steps:
         steps.insert(steps.index("kupon") + 1, "denetim")
@@ -507,7 +549,15 @@ def main(argv: list[str] | None = None) -> int:
             env.pop(STAGE_ENV, None)
             if step == "kupon" and stage_token:
                 env[STAGE_ENV] = stage_token
+            observe = args.model_gozlem and step == "bulten" and Path(cmd[1]).name == "nesine_global.py"
+            before = _snapshot_stamp(snap_file) if observe else None
             r = subprocess.run(cmd, cwd=ROOT, env=env)
+            if r.returncode == 0 and observe:
+                after = _snapshot_stamp(snap_file)
+                if after is not None and after != before:
+                    capture_model_observation(snap_file)
+                else:
+                    print("[model gözlem] Yeni bülten dosyası yok; eski dosya kullanılmadı.", file=sys.stderr)
             if r.returncode != 0:
                 if (step, Path(cmd[1]).name) in (("derin", "ekstrem_gol_analiz.py"), ("bulten", "gunluk_analiz.py")):
                     print(f"[{step}] {Path(cmd[1]).name} raporu üretilemedi (çıkış {r.returncode}); kupon devam ediyor.", file=sys.stderr)

@@ -18,6 +18,13 @@ python scripts/mac_onu_uc_karsilastirma.py kaydet --analiz CANLI_ANALIZ.json --a
 python scripts/mac_onu_uc_karsilastirma.py olc --kayit YENI_PILOT.json --nesine
 ```
 
+Ortak hatla kayıt: `python scripts/gunluk_tahmin.py --yalniz bulten --model-gozlem`.
+Pilot yalnız yeni bültenle çalışır. Tahmin veya arşiv kodu Git'e işlenmemişse
+kayıt atlanır; normal hat devam eder. Kayıt, o AI'ın gün klasöründe
+`uclu_1x2_*.json` olarak saklanır. Eşleşen maç yoksa sıfır, başarı değildir.
+`--t60` ile saat filtresi kullanılabilir; bu tek başına resmi kadro teyidi veya
+sert T−60 dakikası kanıtı değildir.
+
 Karne örneklem ve kapsama sayılarını, isabet, log loss, Brier ve güven dilimlerini
 her üçüne **aynı sonuç kümesinde** yazar. Mevcut model ve piyasanın fiilen aynı
 yüzdeleri verdiği maçlar ayrıca sayılır. Başlamış maçlar geriye dönük eklenmez.

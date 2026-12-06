@@ -1358,10 +1358,12 @@ def analyze_day(
                 # (candidates() accepts only status 'fiyatlandı').
                 rec.update(**price_event(e, local, league, half_shifts=h_shifts))
                 rec["status"] = NESINE_ONLY_STATUS
+                rec["fair_1x2_origin"] = "local_market_research_only"
             rec["price_tier"] = classify_price_tier(rec["status"], rec.get("reference"))
         else:
             rec.update(match_score=round(score, 2), ref_match=f"{ref['home']} - {ref['away']}", **price_event(e, ref, league, half_shifts=h_shifts))
             rec["status"] = "fiyatlandı"
+            rec["fair_1x2_origin"] = "external_market_reference"
             rec["price_tier"] = classify_price_tier(rec["status"], rec.get("reference"))
         out.append(rec)
     if with_research:

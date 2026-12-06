@@ -1,18 +1,12 @@
-"""Season results of leagues ESPN does not cover, from Wikipedia season articles (user request, 20 Nov: research
-every match of the day, not only the ESPN-covered ones).
+"""Undated Wikipedia season tables and team names, for reference only.
 
-Wikipedia's MediaWiki API allows automated reading (content CC BY-SA); one request per league per 6 h, cached in
-data/cache/wiki. The results matrix ("Module:Sports results": ``|match_ABC_DEF = 2–1``) gives every played
-home/away pairing of the season with the full-time score — no dates and no half-time score, so only full-time bets
-(1X2, double chance, totals, both teams to score, team totals) can be settled on it; half bets stay "geçmiş yetersiz".
-
-    python scripts/wiki_gecmis.py --tarih 2026-11-20      # re-test the day's derin_tahminler.json on this history
+These tables have neither fixture dates nor halftime scores. They are not used
+as input to pre-match forecasts, historical vetoes or model evaluation.
 """
 
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import difflib
 import hashlib
 import json
@@ -26,7 +20,6 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derin_arastirma as dr  # noqa: E402
-import derin_tahmin as dtah  # noqa: E402
 from quantfoot.data.protected_team_names import madrid_team_identity  # noqa: E402
 
 CACHE = dr.ROOT / "data" / "cache" / "wiki"
@@ -255,59 +248,15 @@ def season_for(league: str) -> tuple[str, dict, list] | None:
 
 
 def research(row: dict, m: dict) -> bool:
-    """Fill a derin_tahminler row (no ESPN history) from Wikipedia; True when both teams were found."""
-    s = season_for(row["league"])
-    if not s:
-        return False
-    title, names, games = s
-    hc, ac = match_team(m["home"], names), match_team(m["away"], names)
-    if not hc or not ac or hc == ac:
-        return False
-    hg, ag = team_games(hc, names, games), team_games(ac, names, games)
-    row["wiki"] = {"title": title, "home": names[hc], "away": names[ac]}
-    row["games"], row["games_ft_only"] = {"home": hg, "away": ag}, True
-    row["teams"].setdefault("home", {}).update(profile(hg))
-    row["teams"].setdefault("away", {}).update(profile(ag))
-    row["h2h"] = [f"sezon: {names[x[0]]} {x[2]}-{x[3]} {names[x[1]]}" for x in games if {x[0], x[1]} == {hc, ac}]
-    for leg in row["legs"]:
-        hist = leg_history(leg["name"], hg, ag)
-        leg.update(hist)
-        leg["verdict"] = verdict(leg.get("p"), hist)
-    row["pick"] = dtah.choose(row["legs"])
-    row["dropped"] = [x for x in row["legs"] if x["verdict"].startswith("⚠")]
-    return True
+    """Compatibility entry point; undated tables cannot change a decision."""
+    return False
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--tarih", default=dt.datetime.now(dr.TSI).date().isoformat())
-    args = ap.parse_args()
-    out = dr.AREA / args.tarih
-    rows = json.loads((out / "derin_tahminler.json").read_text(encoding="utf-8"))
-    ms = {str(m["code"]): m for m in json.loads((out / "nesine_global.json").read_text(encoding="utf-8"))["matches"]}
-    found, miss = 0, []
-    for i, r in enumerate(rows):
-        if r.get("espn"):
-            continue
-        if r.get("legs") and dr.find_espn_event(ms[str(r["code"])]):  # leagues added to LEAGUE_SLUGS later
-            legs = [{**x, "label": x["label"], "coupons": []} for x in r["legs"]]
-            again = dr.research_match(ms[str(r["code"])], legs)
-            for x, old in zip(again["legs"], r["legs"]):
-                x.update({k: old[k] for k in ("label", "market", "sel")})
-            again["pick"], again["dropped"] = dtah.choose(again["legs"]), [x for x in again["legs"] if x["verdict"].startswith("⚠")]
-            rows[i] = again
-            continue
-        r.setdefault("teams", {})
-        if research(r, ms[str(r["code"])]):
-            found += 1
-        else:
-            miss.append(f"{r['league']}: {r['match']}")
-    (out / "derin_tahminler.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    (out / "derin_tahminler.md").write_text(dtah.to_markdown(args.tarih, rows), encoding="utf-8")
-    n = dtah.update_table(args.tarih, rows)
-    print(f"Wikipedia: {found} maçta iki takımın sezon sonuçları bulundu; {len(miss)} maç bulunamadı; tablo {n} satır")
-    for x in miss:
-        print("  yok:", x)
+    ap.add_argument("--tarih", help="Accepted for compatibility; no analysis files are modified.")
+    ap.parse_args()
+    print("Tarihsiz Wikipedia skor tablosu maç önü kararında kullanılmaz. Tahmin dosyaları değiştirilmedi.")
 
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@ coupon is given.
     python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5     # tekli liste (maç başına en yüksek P'li seçim)
 
 Each round runs scripts/nesine_kupon.py (direct-price legs by default; maç öncesi sakat/kadro veto/uyarı notu
-P'yi değiştirmeden eler), then scripts/derin_arastirma.py's checks on every leg. Team history comes from ESPN, else API-Football (scripts/api_gecmis.py), else the Wikipedia season table
-(scripts/wiki_gecmis.py). A leg is ruled out and the coupon rebuilt (up to --tur rounds) when
+P'yi değiştirmeden eler), then scripts/derin_arastirma.py's checks on every leg. Team history comes from
+ESPN, API-Football or dated league archives. A leg is ruled out and the coupon rebuilt (up to --tur rounds) when
 
 * the leg's own bet clearly failed in both teams' games (verdict ⚠; on 20 Nov 3 of 4 ⚠ legs lost), or
 * no source has enough history to test it ("geçmiş yetersiz"; 20 Nov: the worst losses came from such legs) —
@@ -48,7 +48,6 @@ import openfootball_gecmis as of  # noqa: E402
 import footballcharts_gecmis as fc  # noqa: E402
 import openligadb_gecmis as ol  # noqa: E402
 import openmatchday_gecmis as om  # noqa: E402
-import wiki_gecmis as wg  # noqa: E402
 
 AREA = dr.AREA
 TSI = dr.TSI
@@ -105,7 +104,7 @@ def corner_research(row: dict, m: dict, leg: dict) -> bool:
 
 
 def research_leg(m: dict, leg: dict, fixtures: list[dict] | None) -> dict:
-    """Research row of one leg: ESPN, API-Football, openfootball, OpenLigaDB, Football Charts, Open Matchday, then the Wikipedia season table."""
+    """Research row of one leg: ESPN, API-Football, openfootball, OpenLigaDB, Football Charts, Open Matchday."""
     row = dr.research_match(m, [{"name": leg.get("name"), "label": f"{leg['market']}: {leg['selection']}",
                                  "p": leg["p"], "odds": leg["odds"], "coupons": []}])
     if corner_research(row, m, leg):
@@ -124,8 +123,6 @@ def research_leg(m: dict, leg: dict, fixtures: list[dict] | None) -> dict:
             fc.research(row, m)  # Football Charts: 98 leagues, every result with the half score
         if row["legs"][0]["verdict"].startswith("geçmiş yetersiz"):
             om.research(row, m)  # Open Matchday: 2026/27 results of 75 competitions (lower leagues, U21)
-        if row["legs"][0]["verdict"].startswith("geçmiş yetersiz"):
-            wg.research(row, m)
     return row
 
 
