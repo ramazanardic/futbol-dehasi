@@ -548,6 +548,8 @@ def main(argv: list[str] | None = None) -> int:
             if package and stage_token:
                 write_package(coupon_day, args.tarih, audit["package_packets"],
                               None if audit["ok"] else "Son canlı denetim geçilmedi; paket yayımlanmadı.")
+                from kupon_adaylari import render_candidates
+                render_candidates(coupon_day, dt.datetime.now(TSI))
             if not audit["ok"]:
                 print("Kural dışı kupon var: kupon_denetim.md — bu kupon önerilmez/oynanmaz.", file=sys.stderr)
                 return 3

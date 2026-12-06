@@ -36,7 +36,8 @@ def write_package(day: Path, date: str, packets: list[tuple[str, dict]], failure
     from nesine_kupon import in_family
 
     lines = [f"# {date} | 12 kuponluk paket", "",
-             "Yalnız bu çalıştırmada canlı denetimden geçen taslaklar. Ortak olasılık maçların bağımsızlığını varsayar.", ""]
+             "Yalnız bu çalıştırmada canlı denetimden geçen taslaklar. Ortak olasılık maçların bağımsızlığını varsayar.", "",
+             "[Tüm türler için araştırma ve aday sıralaması](bahis_turu_adaylari.md)", ""]
     groups = {(p["family"], p["target"], p.get("strict_target", False)): (stem, p["coupons"])
               for stem, p in packets if p.get("mode") == "banko"}
     seen: set = set()
@@ -58,7 +59,7 @@ def write_package(day: Path, date: str, packets: list[tuple[str, dict]], failure
             if slot >= len(candidates):
                 reason = failure or ("Kalan seçimlerle ikinci ayrı kupon doğrulanmadı." if slot and candidates
                                      else "Bu sepet için araştırma, fiyat ve portföy kapılarından geçen kupon yok.")
-                lines.extend([f"**PAS / uygun kupon yok:** {reason}", ""])
+                lines.extend([f"**Onaylı kupon yok:** {reason}", ""])
                 continue
             index, coupon, total = candidates[slot]
             lines.extend([

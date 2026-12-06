@@ -32,8 +32,16 @@
 - İlk üç hedef kuponun **toplam** oranıdır. Eşiği yuvarlamadan önce kontrol et; eşitlik yeterli değildir. Bacak oranı ve diğer kurallar ayrıca geçerlidir. 12 satırın tamamı (2+2+2+1+1+1+1+1+1) raporda bulunur. Aynı kuponu farklı hedeflerin altında tekrar etme; mevcut maç başına tek bacak, tekrar, portföy, asgari bahis sayısı ve fiyat tazeliği kuralları korunur. Beş maç tavanı bu pakete özeldir; beşe tamamlamak zorunlu değildir.
 - 1/2 ev ilk yarıyı önde kapatır, deplasman maçı kazanır; 2/1 tersi. 0 kodu beraberliktir. İY X, MS X, iki yarıda KG ve İY/MS senaryoları birbirine karıştırılmaz. İY/MS olasılığı ilk yarı ve maç sonunun ortak dağılımından hesaplanır. “En çok gol” bölümünde modelin toplam gol beklentisi ile bültendeki gerçek gol çizgisini ve o çizgiye ait olasılığı ayır. Devre veya özel pazar verisi yetersizse tahmin zorlanmaz.
 - Mevcut ortak model, ilgili pazar motoru, kalibrasyon ve doğrulanmış araştırma ile sırala. En yüksek oranı aramak yerine tutma olasılığını, fiyat değerini, veri kalitesini ve çeşitliliği birlikte değerlendir. Son fiyatı aynı maç ve aynı seçim anahtarıyla yeniden kontrol et. Her geçerli kupon için maç/saat/pazar, bacak oranı ve model olasılığı, toplam oran, ortak tutma tahmini ve varsayımları, beklenen getiri/kayıp ve kritik riski yaz.
-- Hedef dolmazsa o satıra **PAS / uygun kupon yok** ve somut nedeni yaz; oran, kanıt veya bacak uydurma, başlamış maçı ekleme, kuralları sessizce düşürme. “Garanti” yazma. Bu çıktı analiz ve taslaktır; yapay zekâ kullanıcı adına bahis oynamaz veya para işlemi yapmaz.
+- Hedef dolmazsa o satıra **Onaylı kupon yok** ve somut nedeni yaz; bahis türünü atlama, araştırma ve aday sıralamasını ayrı göster; oran, kanıt veya bacak uydurma, başlamış maçı ekleme, kuralları sessizce düşürme. “Garanti” yazma. Bu çıktı analiz ve taslaktır; yapay zekâ kullanıcı adına bahis oynamaz veya para işlemi yapmaz.
 
 ## 4. Ortak motorda çalıştırma
 
 `python scripts/gunluk_kupon.py --tarih YYYY-AA-GG` tam çalıştırmada bu paketi dener. Yalnız bu çalıştırmada son canlı denetimi geçen kuponlar `kupon_paketi.md` dosyasına bağlanır. `--hedef` ile açıkça özel toplam oran istemek eski tek hedef davranışını korur. `--kuru` ağdan veri almadan hangi adımların çalışacağını gösterir.
+
+## 5. Kupon çıkmasa da her türde aday araştırması
+
+Beş AI aynı günlük hattan çalışır. En güçlü maçları her istenen bahis türünde ayrı sırala; kupon filtresinin dışında kalmak analizden atılma gerekçesi değildir. Tarih ve maç kimliği doğrulanmış, ilgili pazarın olasılığı bulunabilen maçları değerlendir. Doğrudan fiyatı ve kaynaklı maç/pazar geçmişi bulunan adayları öne al; sonra düzeltilmiş olasılığa göre sırala. En çok gol bölümünde aynı kanıt düzeyinde modelin toplam gol beklentisi önce gelir. 1/2, 2/1 ve iki yarıda KG için genel maç olasılığını o olayın olasılığı gibi kullanma.
+
+Hazır notun boş olması araştırma değildir. Her maçın dosyasında gerçek kaynakları ve eksik alanları tut; kaynak hata verirse izinli alternatifleri dene. Kaynaksız adayları kanıtlı adaylarla bir tutma. Geçerli olasılık yoksa tür başlığını yine aç, hangi kanıtın bulunamadığını yaz; yüzde uydurma. Aday listesi onaylı kupon değildir; sayıyı tamamlamak için canlı fiyat, asgari maç veya diğer kupon koşullarını değiştirme.
+
+Ortak hat `bahis_turu_adaylari.md` dosyasına tür başına en çok beş farklı maçı, `bahis_turu_arastirma_kapsami.json` dosyasına her maçın kapsam ve kanıt durumunu yazar. Toplam oran hedeflerinde tek maç aday havuzu aynı olabilir; ayrı kuponlar yalnız asıl yayın kurallarını geçtiğinde listelenir.

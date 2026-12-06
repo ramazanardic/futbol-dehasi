@@ -68,7 +68,7 @@ def test_package_reports_all_12_and_only_unique_valid_coupons(tmp_path):
                           "target": 1.20, "coupons": [coupon, coupon]})]
     pack.write_package(tmp_path, "2026-12-06", packets, None)
     report = (tmp_path / "kupon_paketi.md").read_text(encoding="utf-8")
-    assert report.count("## ") == 12 and report.count("**PAS / uygun kupon yok:**") == 11
+    assert report.count("## ") == 12 and report.count("**Onaylı kupon yok:**") == 11
     assert report.count("(first.md)") == 1
 
 

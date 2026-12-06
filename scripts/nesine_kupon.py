@@ -130,7 +130,7 @@ def in_family(name: str, family: str) -> bool:
         return bool(_ALTUST.fullmatch(name)) and name.endswith(" Üst")
     named = {
         "iyx": ("İY X", "İY 0"),
-        "msx": ("MS X",),
+        "msx": ("MS 0", "MS X"),
         "iki_yari_kg": ("İki Yarıda KG Var",),
         "iyms_donus": ("İY/MS 1/2", "İY/MS 2/1"),
         "iyms_devam": ("İY/MS 1/1", "İY/MS 2/2", "İY/MS 0/2", "İY/MS 0/1"),
