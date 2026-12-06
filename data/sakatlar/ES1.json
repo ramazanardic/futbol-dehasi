@@ -2,21 +2,30 @@
  "code": "ES1",
  "ok": true,
  "clubs": {
+  "1049": {
+   "club_id": "1049",
+   "name": "Valencia CF",
+   "rank": 16,
+   "played": 14,
+   "gd": "-11",
+   "points": 13,
+   "league_code": "ES1"
+  },
   "131": {
    "club_id": "131",
    "name": "FC Barcelona",
    "rank": 1,
-   "played": 15,
-   "gd": "41",
-   "points": 42,
+   "played": 16,
+   "gd": "44",
+   "points": 45,
    "league_code": "ES1"
   },
   "630": {
    "club_id": "630",
    "name": "Racing Santander",
-   "rank": 7,
-   "played": 14,
-   "gd": "-10",
+   "rank": 9,
+   "played": 15,
+   "gd": "-11",
    "points": 20,
    "league_code": "ES1"
   },
@@ -29,6 +38,15 @@
    "points": 36,
    "league_code": "ES1"
   },
+  "3368": {
+   "club_id": "3368",
+   "name": "Levante UD",
+   "rank": 18,
+   "played": 15,
+   "gd": "-8",
+   "points": 12,
+   "league_code": "ES1"
+  },
   "13": {
    "club_id": "13",
    "name": "Atlético Madrid",
@@ -36,15 +54,6 @@
    "played": 15,
    "gd": "16",
    "points": 34,
-   "league_code": "ES1"
-  },
-  "3368": {
-   "club_id": "3368",
-   "name": "Levante UD",
-   "rank": 18,
-   "played": 14,
-   "gd": "-7",
-   "points": 12,
    "league_code": "ES1"
   },
   "3709": {
@@ -59,19 +68,19 @@
   "1050": {
    "club_id": "1050",
    "name": "Villarreal CF",
-   "rank": 10,
-   "played": 14,
-   "gd": "2",
-   "points": 18,
+   "rank": 7,
+   "played": 15,
+   "gd": "4",
+   "points": 21,
    "league_code": "ES1"
   },
   "714": {
    "club_id": "714",
    "name": "Espanyol Barcelona",
-   "rank": 11,
-   "played": 14,
+   "rank": 13,
+   "played": 15,
    "gd": "0",
-   "points": 16,
+   "points": 17,
    "league_code": "ES1"
   },
   "368": {
@@ -87,15 +96,15 @@
    "club_id": "681",
    "name": "Real Sociedad",
    "rank": 6,
-   "played": 15,
-   "gd": "-6",
+   "played": 16,
+   "gd": "-8",
    "points": 22,
    "league_code": "ES1"
   },
   "621": {
    "club_id": "621",
    "name": "Athletic Bilbao",
-   "rank": 8,
+   "rank": 10,
    "played": 13,
    "gd": "4",
    "points": 19,
@@ -104,19 +113,19 @@
   "367": {
    "club_id": "367",
    "name": "Rayo Vallecano",
-   "rank": 14,
-   "played": 13,
-   "gd": "-6",
-   "points": 15,
+   "rank": 12,
+   "played": 14,
+   "gd": "-5",
+   "points": 18,
    "league_code": "ES1"
   },
   "1108": {
    "club_id": "1108",
    "name": "Deportivo Alavés",
-   "rank": 9,
-   "played": 14,
+   "rank": 8,
+   "played": 15,
    "gd": "1",
-   "points": 19,
+   "points": 20,
    "league_code": "ES1"
   },
   "1084": {
@@ -128,15 +137,6 @@
    "points": 5,
    "league_code": "ES1"
   },
-  "1049": {
-   "club_id": "1049",
-   "name": "Valencia CF",
-   "rank": 16,
-   "played": 14,
-   "gd": "-11",
-   "points": 13,
-   "league_code": "ES1"
-  },
   "150": {
    "club_id": "150",
    "name": "Real Betis",
@@ -146,30 +146,30 @@
    "points": 27,
    "league_code": "ES1"
   },
-  "331": {
-   "club_id": "331",
-   "name": "CA Osasuna",
-   "rank": 12,
-   "played": 14,
-   "gd": "-10",
-   "points": 16,
-   "league_code": "ES1"
-  },
   "897": {
    "club_id": "897",
    "name": "Deportivo A Coruña",
-   "rank": 13,
+   "rank": 11,
+   "played": 15,
+   "gd": "-4",
+   "points": 18,
+   "league_code": "ES1"
+  },
+  "331": {
+   "club_id": "331",
+   "name": "CA Osasuna",
+   "rank": 14,
    "played": 14,
-   "gd": "-5",
-   "points": 15,
+   "gd": "-10",
+   "points": 16,
    "league_code": "ES1"
   },
   "940": {
    "club_id": "940",
    "name": "Celta Vigo",
    "rank": 15,
-   "played": 14,
-   "gd": "-2",
+   "played": 15,
+   "gd": "-5",
    "points": 13,
    "league_code": "ES1"
   },
@@ -184,6 +184,29 @@
   }
  },
  "injuries": {
+  "1049": [
+   {
+    "name": "Aliou Dieng",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Diego López",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sergi Canós",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   }
+  ],
   "131": [
    {
     "name": "Lamine Yamal",
@@ -200,6 +223,13 @@
     "is_gk": false
    },
    {
+    "name": "Hamza Abdelkarim",
+    "pos": "Santrafor",
+    "reason": "Kas yaralanması",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
     "name": "Frenkie de Jong",
     "pos": "Merkez Orta Saha",
     "reason": "Alt baldır sakatlığı",
@@ -211,13 +241,6 @@
     "pos": "Ön Libero",
     "reason": "Gerilme",
     "mv_eur": 40000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Hamza Abdelkarim",
-    "pos": "Santrafor",
-    "reason": "Gerilme",
-    "mv_eur": 8000000.0,
     "is_gk": false
    },
    {
@@ -281,6 +304,29 @@
     "is_gk": false
    }
   ],
+  "3368": [
+   {
+    "name": "Oriol Rey",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jeremy Toljan",
+    "pos": "Sağ Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Manu Sánchez",
+    "pos": "Sol Bek",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   }
+  ],
   "13": [
    {
     "name": "Alexander Sørloth",
@@ -295,14 +341,12 @@
     "reason": "Diz sakatlığı",
     "mv_eur": 40000000.0,
     "is_gk": false
-   }
-  ],
-  "3368": [
+   },
    {
-    "name": "Manu Sánchez",
-    "pos": "Sol Bek",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 6000000.0,
+    "name": "Cristian Romero",
+    "pos": "Stoper",
+    "reason": "Kas yaralanması",
+    "mv_eur": 40000000.0,
     "is_gk": false
    }
   ],
@@ -449,34 +493,9 @@
     "mv_eur": 800000.0,
     "is_gk": false
    }
-  ],
-  "1049": [
-   {
-    "name": "Diego López",
-    "pos": "Sağ Kanat",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 9000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Sergi Canós",
-    "pos": "Sol Kanat",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   }
   ]
  },
  "suspensions": {
-  "367": [
-   {
-    "name": "Sergio Camello",
-    "pos": "Santrafor",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "621": [
    {
     "name": "Iñigo Ruiz de Galarreta",
@@ -497,5 +516,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:50:48+00:00"
+ "fetched_utc": "2026-12-06T12:33:38+00:00"
 }

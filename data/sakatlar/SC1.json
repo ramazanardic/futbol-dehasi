@@ -5,27 +5,27 @@
   "371": {
    "club_id": "371",
    "name": "Celtic Glasgow",
-   "rank": 2,
-   "played": 16,
-   "gd": "21",
-   "points": 37,
+   "rank": 1,
+   "played": 17,
+   "gd": "25",
+   "points": 40,
    "league_code": "SC1"
   },
   "43": {
    "club_id": "43",
    "name": "Heart of Midlothian FC",
    "rank": 3,
-   "played": 15,
-   "gd": "17",
-   "points": 29,
+   "played": 16,
+   "gd": "22",
+   "points": 32,
    "league_code": "SC1"
   },
   "465": {
    "club_id": "465",
    "name": "St. Mirren FC",
    "rank": 11,
-   "played": 16,
-   "gd": "-13",
+   "played": 17,
+   "gd": "-18",
    "points": 17,
    "league_code": "SC1"
   },
@@ -33,24 +33,24 @@
    "club_id": "2553",
    "name": "Kilmarnock FC",
    "rank": 12,
-   "played": 16,
-   "gd": "-16",
-   "points": 12,
+   "played": 17,
+   "gd": "-15",
+   "points": 15,
    "league_code": "SC1"
   },
   "1519": {
    "club_id": "1519",
    "name": "Dundee United FC",
-   "rank": 6,
-   "played": 15,
-   "gd": "-4",
-   "points": 20,
+   "rank": 5,
+   "played": 16,
+   "gd": "-3",
+   "points": 23,
    "league_code": "SC1"
   },
   "903": {
    "club_id": "903",
    "name": "Hibernian FC",
-   "rank": 9,
+   "rank": 10,
    "played": 16,
    "gd": "-7",
    "points": 17,
@@ -59,7 +59,7 @@
   "124": {
    "club_id": "124",
    "name": "Glasgow Rangers",
-   "rank": 1,
+   "rank": 2,
    "played": 16,
    "gd": "18",
    "points": 39,
@@ -68,9 +68,9 @@
   "987": {
    "club_id": "987",
    "name": "Motherwell FC",
-   "rank": 7,
-   "played": 16,
-   "gd": "-4",
+   "rank": 8,
+   "played": 17,
+   "gd": "-5",
    "points": 17,
    "league_code": "SC1"
   },
@@ -78,35 +78,35 @@
    "club_id": "1191",
    "name": "Falkirk FC",
    "rank": 4,
-   "played": 16,
-   "gd": "6",
+   "played": 17,
+   "gd": "5",
    "points": 25,
    "league_code": "SC1"
   },
   "2578": {
    "club_id": "2578",
    "name": "St. Johnstone FC",
-   "rank": 5,
-   "played": 16,
-   "gd": "-2",
+   "rank": 6,
+   "played": 17,
+   "gd": "-6",
+   "points": 20,
+   "league_code": "SC1"
+  },
+  "511": {
+   "club_id": "511",
+   "name": "Dundee FC",
+   "rank": 7,
+   "played": 17,
+   "gd": "-9",
    "points": 20,
    "league_code": "SC1"
   },
   "370": {
    "club_id": "370",
    "name": "Aberdeen FC",
-   "rank": 8,
-   "played": 16,
-   "gd": "-6",
-   "points": 17,
-   "league_code": "SC1"
-  },
-  "511": {
-   "club_id": "511",
-   "name": "Dundee FC",
-   "rank": 10,
-   "played": 16,
-   "gd": "-10",
+   "rank": 9,
+   "played": 17,
+   "gd": "-7",
    "points": 17,
    "league_code": "SC1"
   }
@@ -285,5 +285,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:52:56+00:00"
+ "fetched_utc": "2026-12-06T12:35:39+00:00"
 }

@@ -1,0 +1,384 @@
+{
+ "club_id": "1435",
+ "ok": true,
+ "max_minutes": 1422,
+ "num1_gk": "Kjetil Haug",
+ "top_scorers": [
+  {
+   "name": "Søren Tengstedt",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 10,
+   "assists": 2,
+   "minutes": 1280,
+   "min_pct": 90.0
+  },
+  {
+   "name": "Mathis Suray",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 5,
+   "minutes": 1343,
+   "min_pct": 94.4
+  },
+  {
+   "name": "Stefán Ingi Sigurdarson",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 827,
+   "min_pct": 58.2
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Mathis Suray",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 5,
+   "minutes": 1343,
+   "min_pct": 94.4
+  },
+  {
+   "name": "Oskar Sivertsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 415,
+   "min_pct": 29.2
+  },
+  {
+   "name": "Melle Meulensteen",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 1296,
+   "min_pct": 91.1
+  }
+ ],
+ "players": [
+  {
+   "name": "Kjetil Haug",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 900,
+   "min_pct": 63.3
+  },
+  {
+   "name": "Jasper Cillessen",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 540,
+   "min_pct": 38.0
+  },
+  {
+   "name": "Nick Marsman",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nando Verdoni",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Thomas Hulleman",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Dean James",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 810,
+   "min_pct": 57.0
+  },
+  {
+   "name": "Julius Dirksen",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1005,
+   "min_pct": 70.7
+  },
+  {
+   "name": "Alfons Sampsted",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1169,
+   "min_pct": 82.2
+  },
+  {
+   "name": "Joris Kramer",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1422,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Tomas Galvez",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 304,
+   "min_pct": 21.4
+  },
+  {
+   "name": "Tino Jukić",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 41,
+   "min_pct": 2.9
+  },
+  {
+   "name": "Giovanni van Zwam",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 389,
+   "min_pct": 27.4
+  },
+  {
+   "name": "Eus Waayers",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 65,
+   "min_pct": 4.6
+  },
+  {
+   "name": "Gerrit Nauber",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 50,
+   "min_pct": 3.5
+  },
+  {
+   "name": "Pim Saathof",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Dani Tijman",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Terence Lantveld",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Melle Meulensteen",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 1296,
+   "min_pct": 91.1
+  },
+  {
+   "name": "Calvin Twigt",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 25,
+   "min_pct": 1.8
+  },
+  {
+   "name": "Evert Linthorst",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 932,
+   "min_pct": 65.5
+  },
+  {
+   "name": "Victor Edvardsen",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 1274,
+   "min_pct": 89.6
+  },
+  {
+   "name": "Yassir Salah Rahmouni",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 521,
+   "min_pct": 36.6
+  },
+  {
+   "name": "Robbin Weijenberg",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 154,
+   "min_pct": 10.8
+  },
+  {
+   "name": "Søren Tengstedt",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 10,
+   "assists": 2,
+   "minutes": 1280,
+   "min_pct": 90.0
+  },
+  {
+   "name": "Mathis Suray",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 5,
+   "minutes": 1343,
+   "min_pct": 94.4
+  },
+  {
+   "name": "Stefán Ingi Sigurdarson",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 827,
+   "min_pct": 58.2
+  },
+  {
+   "name": "Erik Flataker",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 430,
+   "min_pct": 30.2
+  },
+  {
+   "name": "Oskar Sivertsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 415,
+   "min_pct": 29.2
+  },
+  {
+   "name": "Thibo Baeten",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 585,
+   "min_pct": 41.1
+  },
+  {
+   "name": "Richonell Margaret",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 63,
+   "min_pct": 4.4
+  },
+  {
+   "name": "Ofosu Boakye",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:38:41+00:00"
+}

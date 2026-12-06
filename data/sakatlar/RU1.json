@@ -2,40 +2,31 @@
  "code": "RU1",
  "ok": true,
  "clubs": {
-  "14589": {
-   "club_id": "14589",
-   "name": "FC Orenburg",
-   "rank": 10,
-   "played": 16,
-   "gd": "-3",
-   "points": 17,
-   "league_code": "RU1"
-  },
   "2696": {
    "club_id": "2696",
    "name": "Krylya Sovetov Samara",
    "rank": 9,
-   "played": 16,
-   "gd": "-4",
-   "points": 19,
-   "league_code": "RU1"
-  },
-  "964": {
-   "club_id": "964",
-   "name": "Zenit St. Petersburg",
-   "rank": 1,
-   "played": 16,
-   "gd": "18",
-   "points": 34,
+   "played": 17,
+   "gd": "-3",
+   "points": 22,
    "league_code": "RU1"
   },
   "1124": {
    "club_id": "1124",
    "name": "Fakel Voronezh",
    "rank": 16,
-   "played": 16,
+   "played": 17,
    "gd": "-12",
-   "points": 10,
+   "points": 11,
+   "league_code": "RU1"
+  },
+  "964": {
+   "club_id": "964",
+   "name": "Zenit St. Petersburg",
+   "rank": 1,
+   "played": 17,
+   "gd": "18",
+   "points": 35,
    "league_code": "RU1"
   },
   "16704": {
@@ -50,37 +41,28 @@
   "2741": {
    "club_id": "2741",
    "name": "Baltika Kaliningrad",
-   "rank": 7,
-   "played": 16,
+   "rank": 6,
+   "played": 17,
    "gd": "5",
-   "points": 23,
+   "points": 24,
    "league_code": "RU1"
   },
   "1083": {
    "club_id": "1083",
    "name": "FC Rostov",
-   "rank": 8,
-   "played": 16,
+   "rank": 7,
+   "played": 17,
    "gd": "2",
-   "points": 23,
-   "league_code": "RU1"
-  },
-  "232": {
-   "club_id": "232",
-   "name": "Spartak Moskova",
-   "rank": 3,
-   "played": 16,
-   "gd": "16",
-   "points": 31,
+   "points": 24,
    "league_code": "RU1"
   },
   "3725": {
    "club_id": "3725",
    "name": "Akhmat Grozny",
-   "rank": 12,
-   "played": 16,
+   "rank": 11,
+   "played": 17,
    "gd": "-3",
-   "points": 17,
+   "points": 18,
    "league_code": "RU1"
   },
   "121": {
@@ -96,8 +78,8 @@
    "club_id": "2410",
    "name": "CSKA Moskova",
    "rank": 5,
-   "played": 16,
-   "gd": "3",
+   "played": 17,
+   "gd": "-1",
    "points": 26,
    "league_code": "RU1"
   },
@@ -105,15 +87,33 @@
    "club_id": "71985",
    "name": "Akron Tolyatti",
    "rank": 15,
-   "played": 16,
+   "played": 17,
    "gd": "-13",
-   "points": 12,
+   "points": 13,
+   "league_code": "RU1"
+  },
+  "14589": {
+   "club_id": "14589",
+   "name": "FC Orenburg",
+   "rank": 12,
+   "played": 17,
+   "gd": "-3",
+   "points": 18,
+   "league_code": "RU1"
+  },
+  "232": {
+   "club_id": "232",
+   "name": "Spartak Moskova",
+   "rank": 3,
+   "played": 16,
+   "gd": "16",
+   "points": 31,
    "league_code": "RU1"
   },
   "2698": {
    "club_id": "2698",
    "name": "Rubin Kazan",
-   "rank": 6,
+   "rank": 8,
    "played": 16,
    "gd": "1",
    "points": 24,
@@ -122,54 +122,40 @@
   "932": {
    "club_id": "932",
    "name": "Lokomotiv Moskova",
-   "rank": 11,
-   "played": 16,
+   "rank": 10,
+   "played": 17,
    "gd": "-3",
-   "points": 17,
-   "league_code": "RU1"
-  },
-  "75231": {
-   "club_id": "75231",
-   "name": "Dinamo Mahaçkala",
-   "rank": 13,
-   "played": 16,
-   "gd": "-10",
-   "points": 17,
+   "points": 18,
    "league_code": "RU1"
   },
   "59024": {
    "club_id": "59024",
    "name": "Rodina Moskova",
-   "rank": 14,
-   "played": 16,
-   "gd": "-14",
-   "points": 15,
+   "rank": 13,
+   "played": 17,
+   "gd": "-10",
+   "points": 18,
    "league_code": "RU1"
   },
-  "3690": {
-   "club_id": "3690",
-   "name": "SKA Khabarovsk",
+  "75231": {
+   "club_id": "75231",
+   "name": "Dinamo Mahaçkala",
+   "rank": 14,
+   "played": 17,
+   "gd": "-11",
+   "points": 17,
    "league_code": "RU1"
   }
  },
  "injuries": {
-  "14589": [
+  "2696": [
    {
-    "name": "Emil Tsenov",
+    "name": "Sergey Bozhin",
     "pos": "Stoper",
-    "reason": "Yüz sakatlığı",
-    "mv_eur": 1000000.0,
+    "reason": "Dirsek kemiğinde kırık",
+    "mv_eur": 800000.0,
     "is_gk": false
    },
-   {
-    "name": "Maksim Rudakov",
-    "pos": "Kaleci",
-    "reason": "Kol sakatlığı",
-    "mv_eur": 250000.0,
-    "is_gk": true
-   }
-  ],
-  "2696": [
    {
     "name": "Maksim Vityugov",
     "pos": "Ön Libero",
@@ -185,16 +171,14 @@
     "is_gk": false
    }
   ],
-  "964": [
-   {
-    "name": "Pedro",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 20000000.0,
-    "is_gk": false
-   }
-  ],
   "1124": [
+   {
+    "name": "Vyacheslav Yakimov",
+    "pos": "Ön Libero",
+    "reason": "Üşütme",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
    {
     "name": "Axel Gnapi",
     "pos": "Santrafor",
@@ -214,6 +198,15 @@
     "pos": "Sol Kanat",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "964": [
+   {
+    "name": "Pedro",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 20000000.0,
     "is_gk": false
    }
   ],
@@ -272,6 +265,13 @@
     "is_gk": false
    },
    {
+    "name": "Ygor Nogueira",
+    "pos": "Stoper",
+    "reason": "Grip",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
     "name": "Ilya Zhbanov",
     "pos": "Orta Saha Sol",
     "reason": "Bilinmeyen sakatlık",
@@ -283,22 +283,6 @@
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 600000.0,
-    "is_gk": false
-   }
-  ],
-  "232": [
-   {
-    "name": "Igor Dmitriev",
-    "pos": "Sol Kanat",
-    "reason": "Kas yaralanması",
-    "mv_eur": 3500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Daniil Zorin",
-    "pos": "On Numara",
-    "reason": "Aşil tendonu problemleri",
-    "mv_eur": 700000.0,
     "is_gk": false
    }
   ],
@@ -358,125 +342,27 @@
     "mv_eur": 500000.0,
     "is_gk": false
    }
-  ]
- },
- "suspensions": {
-  "75231": [
-   {
-    "name": "Marat Apshatsev",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "5 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Andrés Alarcón",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "5 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "2696": [
-   {
-    "name": "Maksim Vityugov",
-    "pos": "Ön Libero",
-    "reason": "Sarı kart cezalısı",
-    "until": "5 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Islam Chesnokov",
-    "pos": "Sağ Kanat",
-    "reason": "Sarı kart cezalısı",
-    "until": "5 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "964": [
-   {
-    "name": "Wilmar Barrios",
-    "pos": "Ön Libero",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "932": [
-   {
-    "name": "Maksim Nenakhov",
-    "pos": "Sağ Bek",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Nikolay Titkov",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "59024": [
-   {
-    "name": "Andrey Egorychev",
-    "pos": "On Numara",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
   ],
   "14589": [
    {
-    "name": "Damián Puebla",
+    "name": "Maksim Rudakov",
+    "pos": "Kaleci",
+    "reason": "Kol sakatlığı",
+    "mv_eur": 250000.0,
+    "is_gk": true
+   }
+  ],
+  "232": [
+   {
+    "name": "Daniil Zorin",
     "pos": "On Numara",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
+    "reason": "Aşil tendonu problemleri",
+    "mv_eur": 700000.0,
     "is_gk": false
    }
-  ],
-  "3725": [
-   {
-    "name": "Georgiy Melkadze",
-    "pos": "Santrafor",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Kalidou Sidibé",
-    "pos": "Ön Libero",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "2741": [
-   {
-    "name": "Aymane Mourid",
-    "pos": "Ön Libero",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Ivan Belikov",
-    "pos": "Ön Libero",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "3690": [
-   {
-    "name": "Konstantin Savichev",
-    "pos": "Sağ Bek",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
+  ]
+ },
+ "suspensions": {
   "16704": [
    {
     "name": "Christian",
@@ -501,8 +387,76 @@
     "until": "7 Ara 2026",
     "is_gk": false
    }
+  ],
+  "2696": [
+   {
+    "name": "Nikita Chernov",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   },
+   {
+    "name": "Fernando Costanza",
+    "pos": "Ön Libero",
+    "reason": "Sarı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   }
+  ],
+  "71985": [
+   {
+    "name": "Karlen Hovhannisyan",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   },
+   {
+    "name": "Gilson Benchimol",
+    "pos": "Santrafor",
+    "reason": "Sarı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   }
+  ],
+  "14589": [
+   {
+    "name": "Aleksey Tataev",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   }
+  ],
+  "59024": [
+   {
+    "name": "Leon Musaev",
+    "pos": "Ön Libero",
+    "reason": "Sarı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   }
+  ],
+  "964": [
+   {
+    "name": "Maksim Glushenkov",
+    "pos": "Forvet Arkası",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   }
+  ],
+  "3725": [
+   {
+    "name": "Kelliano",
+    "pos": "Ön Libero",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:53:58+00:00"
+ "fetched_utc": "2026-12-06T12:36:53+00:00"
 }

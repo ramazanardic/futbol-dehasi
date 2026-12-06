@@ -1,0 +1,434 @@
+{
+ "club_id": "449",
+ "ok": true,
+ "max_minutes": 1710,
+ "num1_gk": "André Onana",
+ "top_scorers": [
+  {
+   "name": "Mohamed Salah",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 12,
+   "assists": 7,
+   "minutes": 1553,
+   "min_pct": 90.8
+  },
+  {
+   "name": "Franculino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 7,
+   "assists": 3,
+   "minutes": 545,
+   "min_pct": 31.9
+  },
+  {
+   "name": "Ernest Muci",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 7,
+   "minutes": 1057,
+   "min_pct": 61.8
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Mohamed Salah",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 12,
+   "assists": 7,
+   "minutes": 1553,
+   "min_pct": 90.8
+  },
+  {
+   "name": "Ernest Muci",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 7,
+   "minutes": 1057,
+   "min_pct": 61.8
+  },
+  {
+   "name": "Franculino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 7,
+   "assists": 3,
+   "minutes": 545,
+   "min_pct": 31.9
+  }
+ ],
+ "players": [
+  {
+   "name": "André Onana",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 19,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1710,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Onuralp Çevikkan",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ahmet Yıldırım",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Erol Can Çolak",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Chibuike Nwaiwu",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1343,
+   "min_pct": 78.5
+  },
+  {
+   "name": "Wagner Pina",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 1427,
+   "min_pct": 83.5
+  },
+  {
+   "name": "Arseniy Batagov",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Sidny Lopes Cabral",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1003,
+   "min_pct": 58.7
+  },
+  {
+   "name": "Mustafa Eskihellaç",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 923,
+   "min_pct": 54.0
+  },
+  {
+   "name": "Cenk Özkacar",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 672,
+   "min_pct": 39.3
+  },
+  {
+   "name": "Samet Akaydin",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 217,
+   "min_pct": 12.7
+  },
+  {
+   "name": "Stefan Savić",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1259,
+   "min_pct": 73.6
+  },
+  {
+   "name": "Kuzey Akçay",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 3,
+   "min_pct": 0.2
+  },
+  {
+   "name": "Ernest Muci",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 7,
+   "minutes": 1057,
+   "min_pct": 61.8
+  },
+  {
+   "name": "Fabinho",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1051,
+   "min_pct": 61.5
+  },
+  {
+   "name": "Tim Jabol-Folcarelli",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 229,
+   "min_pct": 13.4
+  },
+  {
+   "name": "Batista Mendy",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 271,
+   "min_pct": 15.8
+  },
+  {
+   "name": "Benjamin Bouchouari",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 422,
+   "min_pct": 24.7
+  },
+  {
+   "name": "Ruslan Malinovskyi",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 223,
+   "min_pct": 13.0
+  },
+  {
+   "name": "Ozan Tufan",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 742,
+   "min_pct": 43.4
+  },
+  {
+   "name": "Melih Kabasakal",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 945,
+   "min_pct": 55.3
+  },
+  {
+   "name": "Okay Yokuşlu",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Yiğithan Çubukcu",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Oğuzhan Ertem",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Franculino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 7,
+   "assists": 3,
+   "minutes": 545,
+   "min_pct": 31.9
+  },
+  {
+   "name": "Mohamed Salah",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 12,
+   "assists": 7,
+   "minutes": 1553,
+   "min_pct": 90.8
+  },
+  {
+   "name": "Aral Şimşir",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 763,
+   "min_pct": 44.6
+  },
+  {
+   "name": "Noah Saviolo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 997,
+   "min_pct": 58.3
+  },
+  {
+   "name": "Paul Onuachu",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1102,
+   "min_pct": 64.4
+  },
+  {
+   "name": "Ali Habeşoğlu",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Cihan Çanak",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "René Mitongo",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Umut Nayir",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 74,
+   "min_pct": 4.3
+  },
+  {
+   "name": "Metehan Mimaroğlu",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 122,
+   "min_pct": 7.1
+  },
+  {
+   "name": "Hakan Yılmaz",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ahmet Cemil Güren",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:39:44+00:00"
+}

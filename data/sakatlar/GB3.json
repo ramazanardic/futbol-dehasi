@@ -2,6 +2,15 @@
  "code": "GB3",
  "ok": true,
  "clubs": {
+  "1035": {
+   "club_id": "1035",
+   "name": "Sheffield Wednesday",
+   "rank": 6,
+   "played": 18,
+   "gd": "8",
+   "points": 27,
+   "league_code": "GB3"
+  },
   "1045": {
    "club_id": "1045",
    "name": "Notts County",
@@ -14,10 +23,10 @@
   "1072": {
    "club_id": "1072",
    "name": "Peterborough United",
-   "rank": 23,
-   "played": 16,
+   "rank": 22,
+   "played": 17,
    "gd": "-12",
-   "points": 13,
+   "points": 14,
    "league_code": "GB3"
   },
   "1027": {
@@ -32,7 +41,7 @@
   "8981": {
    "club_id": "8981",
    "name": "Bromley FC",
-   "rank": 22,
+   "rank": 23,
    "played": 17,
    "gd": "-22",
    "points": 14,
@@ -54,15 +63,6 @@
    "played": 16,
    "gd": "10",
    "points": 26,
-   "league_code": "GB3"
-  },
-  "1035": {
-   "club_id": "1035",
-   "name": "Sheffield Wednesday",
-   "rank": 6,
-   "played": 18,
-   "gd": "8",
-   "points": 27,
    "league_code": "GB3"
   },
   "1003": {
@@ -87,9 +87,9 @@
    "club_id": "988",
    "name": "Oxford United",
    "rank": 3,
-   "played": 16,
+   "played": 17,
    "gd": "13",
-   "points": 33,
+   "points": 34,
    "league_code": "GB3"
   },
   "1098": {
@@ -220,6 +220,29 @@
   }
  },
  "injuries": {
+  "1035": [
+   {
+    "name": "Di'Shon Bernard",
+    "pos": "Stoper",
+    "reason": "Menisküs yırtığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Louie Barry",
+    "pos": "Sol Kanat",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tyler Onyango",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   }
+  ],
   "1045": [
    {
     "name": "Darius Lipsiuc",
@@ -323,22 +346,6 @@
     "is_gk": true
    }
   ],
-  "1035": [
-   {
-    "name": "Louie Barry",
-    "pos": "Sol Kanat",
-    "reason": "Ayak bileği sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tyler Onyango",
-    "pos": "Merkez Orta Saha",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 350000.0,
-    "is_gk": false
-   }
-  ],
   "1003": [
    {
     "name": "Jakub Stolarczyk",
@@ -412,5 +419,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:50:07+00:00"
+ "fetched_utc": "2026-12-06T12:32:54+00:00"
 }

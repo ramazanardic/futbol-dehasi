@@ -1,0 +1,364 @@
+{
+ "club_id": "33",
+ "ok": true,
+ "max_minutes": 1162,
+ "num1_gk": "Loris Karius",
+ "top_scorers": [
+  {
+   "name": "Junior Adamu",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 634,
+   "min_pct": 54.6
+  },
+  {
+   "name": "Edin Džeko",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 427,
+   "min_pct": 36.7
+  },
+  {
+   "name": "Adil Aouchiche",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1053,
+   "min_pct": 90.6
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Moussa Sylla",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 452,
+   "min_pct": 38.9
+  },
+  {
+   "name": "Junior Adamu",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 634,
+   "min_pct": 54.6
+  },
+  {
+   "name": "Edin Džeko",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 427,
+   "min_pct": 36.7
+  }
+ ],
+ "players": [
+  {
+   "name": "Loris Karius",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1162,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Kevin Müller",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 38,
+   "min_pct": 3.3
+  },
+  {
+   "name": "Johannes Siebeking",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Mertcan Ayhan",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 351,
+   "min_pct": 30.2
+  },
+  {
+   "name": "Robin Gosens",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 577,
+   "min_pct": 49.7
+  },
+  {
+   "name": "Vitalie Becker",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 613,
+   "min_pct": 52.8
+  },
+  {
+   "name": "Maximilian Wöber",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 15.5
+  },
+  {
+   "name": "Hasan Kuruçay",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1156,
+   "min_pct": 99.5
+  },
+  {
+   "name": "Nikola Katic",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1111,
+   "min_pct": 95.6
+  },
+  {
+   "name": "Timo Becker",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 746,
+   "min_pct": 64.2
+  },
+  {
+   "name": "Adrian Gantenbein",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 139,
+   "min_pct": 12.0
+  },
+  {
+   "name": "Soufiane El-Faouzi",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 973,
+   "min_pct": 83.7
+  },
+  {
+   "name": "Adil Aouchiche",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1053,
+   "min_pct": 90.6
+  },
+  {
+   "name": "Satoshi Tanaka",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 791,
+   "min_pct": 68.1
+  },
+  {
+   "name": "Junior Dina Ebimbe",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 625,
+   "min_pct": 53.8
+  },
+  {
+   "name": "Dejan Ljubicic",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 580,
+   "min_pct": 49.9
+  },
+  {
+   "name": "Ron Schallenberg",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 215,
+   "min_pct": 18.5
+  },
+  {
+   "name": "Kenan Karaman",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 720,
+   "min_pct": 62.0
+  },
+  {
+   "name": "Finn Porath",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Luca Vozar",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 77,
+   "min_pct": 6.6
+  },
+  {
+   "name": "Janik Bachmann",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 48,
+   "min_pct": 4.1
+  },
+  {
+   "name": "Edion Gashi",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Moussa Sylla",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 452,
+   "min_pct": 38.9
+  },
+  {
+   "name": "Hee-chan Hwang",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 498,
+   "min_pct": 42.9
+  },
+  {
+   "name": "Junior Adamu",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 634,
+   "min_pct": 54.6
+  },
+  {
+   "name": "Edin Džeko",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 427,
+   "min_pct": 36.7
+  },
+  {
+   "name": "Bryan Lasme",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 7,
+   "min_pct": 0.6
+  },
+  {
+   "name": "Emil Højlund",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jean-Paul Ndiaye",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:38:58+00:00"
+}

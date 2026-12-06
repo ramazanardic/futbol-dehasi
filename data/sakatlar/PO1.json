@@ -5,19 +5,10 @@
   "1075": {
    "club_id": "1075",
    "name": "SC Braga",
-   "rank": 8,
-   "played": 12,
-   "gd": "2",
-   "points": 18,
-   "league_code": "PO1"
-  },
-  "720": {
-   "club_id": "720",
-   "name": "FC Porto",
-   "rank": 1,
-   "played": 12,
-   "gd": "24",
-   "points": 36,
+   "rank": 7,
+   "played": 13,
+   "gd": "3",
+   "points": 21,
    "league_code": "PO1"
   },
   "979": {
@@ -33,9 +24,9 @@
    "club_id": "2423",
    "name": "CD Santa Clara",
    "rank": 4,
-   "played": 12,
+   "played": 13,
    "gd": "10",
-   "points": 24,
+   "points": 25,
    "league_code": "PO1"
   },
   "2425": {
@@ -60,8 +51,8 @@
    "club_id": "982",
    "name": "CD Nacional",
    "rank": 12,
-   "played": 12,
-   "gd": "-7",
+   "played": 13,
+   "gd": "-11",
    "points": 13,
    "league_code": "PO1"
   },
@@ -78,15 +69,24 @@
    "club_id": "336",
    "name": "Sporting CP",
    "rank": 3,
-   "played": 12,
-   "gd": "11",
-   "points": 24,
+   "played": 13,
+   "gd": "12",
+   "points": 27,
    "league_code": "PO1"
   },
   "8024": {
    "club_id": "8024",
    "name": "FC Arouca",
    "rank": 6,
+   "played": 13,
+   "gd": "4",
+   "points": 21,
+   "league_code": "PO1"
+  },
+  "2424": {
+   "club_id": "2424",
+   "name": "Gil Vicente FC",
+   "rank": 5,
    "played": 12,
    "gd": "5",
    "points": 21,
@@ -101,13 +101,13 @@
    "points": 15,
    "league_code": "PO1"
   },
-  "2424": {
-   "club_id": "2424",
-   "name": "Gil Vicente FC",
-   "rank": 5,
-   "played": 12,
-   "gd": "5",
-   "points": 21,
+  "720": {
+   "club_id": "720",
+   "name": "FC Porto",
+   "rank": 1,
+   "played": 13,
+   "gd": "24",
+   "points": 37,
    "league_code": "PO1"
   },
   "1465": {
@@ -123,15 +123,15 @@
    "club_id": "294",
    "name": "SL Benfica",
    "rank": 2,
-   "played": 12,
-   "gd": "24",
-   "points": 31,
+   "played": 13,
+   "gd": "28",
+   "points": 34,
    "league_code": "PO1"
   },
   "7788": {
    "club_id": "7788",
    "name": "Académico Viseu FC",
-   "rank": 7,
+   "rank": 8,
    "played": 12,
    "gd": "1",
    "points": 20,
@@ -159,8 +159,8 @@
    "club_id": "1301",
    "name": "CS Marítimo",
    "rank": 16,
-   "played": 11,
-   "gd": "-13",
+   "played": 12,
+   "gd": "-14",
    "points": 8,
    "league_code": "PO1"
   }
@@ -186,22 +186,6 @@
     "pos": "Stoper",
     "reason": "Aşil tendonu yırtığı",
     "mv_eur": 5000000.0,
-    "is_gk": false
-   }
-  ],
-  "720": [
-   {
-    "name": "Gabriel Mec",
-    "pos": "Sağ Kanat",
-    "reason": "Kas yaralanması",
-    "mv_eur": 16000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Vasco Sousa",
-    "pos": "Merkez Orta Saha",
-    "reason": "Alt baldır kemiğinde yırtık",
-    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -284,6 +268,15 @@
     "is_gk": false
    }
   ],
+  "2424": [
+   {
+    "name": "Mohamed Bamba",
+    "pos": "Ön Libero",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
   "2521": [
    {
     "name": "Sabit Abdulai",
@@ -293,12 +286,12 @@
     "is_gk": false
    }
   ],
-  "2424": [
+  "720": [
    {
-    "name": "Mohamed Bamba",
-    "pos": "Ön Libero",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1500000.0,
+    "name": "Vasco Sousa",
+    "pos": "Merkez Orta Saha",
+    "reason": "Alt baldır kemiğinde yırtık",
+    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -342,5 +335,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:52:12+00:00"
+ "fetched_utc": "2026-12-06T12:34:55+00:00"
 }

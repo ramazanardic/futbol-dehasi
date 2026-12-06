@@ -2,37 +2,37 @@
  "code": "IT2",
  "ok": true,
  "clubs": {
-  "4172": {
-   "club_id": "4172",
-   "name": "Pisa Sporting Club",
-   "rank": 7,
-   "played": 14,
-   "gd": "3",
-   "points": 20,
+  "2655": {
+   "club_id": "2655",
+   "name": "LR Vicenza",
+   "rank": 19,
+   "played": 15,
+   "gd": "-11",
+   "points": 12,
    "league_code": "IT2"
   },
   "1038": {
    "club_id": "1038",
    "name": "Sampdoria",
-   "rank": 13,
-   "played": 14,
-   "gd": "-5",
+   "rank": 14,
+   "played": 15,
+   "gd": "-7",
    "points": 17,
    "league_code": "IT2"
   },
-  "2655": {
-   "club_id": "2655",
-   "name": "LR Vicenza",
-   "rank": 19,
-   "played": 14,
-   "gd": "-11",
-   "points": 11,
+  "4172": {
+   "club_id": "4172",
+   "name": "Pisa Sporting Club",
+   "rank": 5,
+   "played": 15,
+   "gd": "5",
+   "points": 23,
    "league_code": "IT2"
   },
   "2331": {
    "club_id": "2331",
    "name": "US Avellino 1912",
-   "rank": 5,
+   "rank": 6,
    "played": 14,
    "gd": "8",
    "points": 22,
@@ -41,10 +41,10 @@
   "3037": {
    "club_id": "3037",
    "name": "Calcio Padova",
-   "rank": 14,
-   "played": 14,
+   "rank": 13,
+   "played": 15,
    "gd": "-5",
-   "points": 16,
+   "points": 17,
    "league_code": "IT2"
   },
   "749": {
@@ -59,7 +59,7 @@
   "4097": {
    "club_id": "4097",
    "name": "US Catanzaro",
-   "rank": 15,
+   "rank": 16,
    "played": 14,
    "gd": "-7",
    "points": 15,
@@ -68,7 +68,7 @@
   "458": {
    "club_id": "458",
    "name": "Palermo FC",
-   "rank": 1,
+   "rank": 2,
    "played": 14,
    "gd": "16",
    "points": 33,
@@ -77,19 +77,19 @@
   "5587": {
    "club_id": "5587",
    "name": "SS Juve Stabia",
-   "rank": 18,
-   "played": 14,
-   "gd": "-5",
-   "points": 12,
+   "rank": 15,
+   "played": 15,
+   "gd": "-4",
+   "points": 15,
    "league_code": "IT2"
   },
   "1385": {
    "club_id": "1385",
    "name": "Modena FC",
-   "rank": 2,
-   "played": 14,
-   "gd": "15",
-   "points": 30,
+   "rank": 1,
+   "played": 15,
+   "gd": "18",
+   "points": 33,
    "league_code": "IT2"
   },
   "276": {
@@ -104,7 +104,7 @@
   "20519": {
    "club_id": "20519",
    "name": "Virtus Entella",
-   "rank": 17,
+   "rank": 18,
    "played": 14,
    "gd": "-5",
    "points": 13,
@@ -114,9 +114,9 @@
    "club_id": "408",
    "name": "Ascoli Calcio",
    "rank": 4,
-   "played": 14,
+   "played": 15,
    "gd": "8",
-   "points": 24,
+   "points": 25,
    "league_code": "IT2"
   },
   "4554": {
@@ -131,9 +131,9 @@
   "1429": {
    "club_id": "1429",
    "name": "Cesena FC",
-   "rank": 6,
-   "played": 14,
-   "gd": "4",
+   "rank": 7,
+   "played": 15,
+   "gd": "2",
    "points": 22,
    "league_code": "IT2"
   },
@@ -141,26 +141,26 @@
    "club_id": "2581",
    "name": "Mantova 1911",
    "rank": 3,
-   "played": 14,
+   "played": 15,
    "gd": "6",
-   "points": 25,
-   "league_code": "IT2"
-  },
-  "4171": {
-   "club_id": "4171",
-   "name": "Benevento Calcio",
-   "rank": 8,
-   "played": 14,
-   "gd": "4",
-   "points": 19,
+   "points": 26,
    "league_code": "IT2"
   },
   "4159": {
    "club_id": "4159",
    "name": "Carrarese Calcio 1908",
+   "rank": 8,
+   "played": 15,
+   "gd": "1",
+   "points": 22,
+   "league_code": "IT2"
+  },
+  "4171": {
+   "club_id": "4171",
+   "name": "Benevento Calcio",
    "rank": 9,
-   "played": 14,
-   "gd": "-1",
+   "played": 15,
+   "gd": "3",
    "points": 19,
    "league_code": "IT2"
   },
@@ -176,34 +176,41 @@
   "4255": {
    "club_id": "4255",
    "name": "SS Arezzo",
-   "rank": 16,
-   "played": 14,
-   "gd": "-13",
+   "rank": 17,
+   "played": 15,
+   "gd": "-16",
    "points": 15,
    "league_code": "IT2"
   }
  },
  "injuries": {
-  "4172": [
+  "2655": [
    {
-    "name": "Rosen Bozhinov",
-    "pos": "Stoper",
-    "reason": "Burkulma",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Andrea Petagna",
+    "name": "Claudio Morra",
     "pos": "Santrafor",
-    "reason": "Alt baldır kas yırtığı",
-    "mv_eur": 700000.0,
+    "reason": "Kas yorgunluğu",
+    "mv_eur": 450000.0,
     "is_gk": false
    },
    {
-    "name": "Mateus Lusuardi",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 700000.0,
+    "name": "Armand Rada",
+    "pos": "Ön Libero",
+    "reason": "Burkulma",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Filippo Alessio",
+    "pos": "Forvet Arkası",
+    "reason": "Kas yaralanması",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Frank Tsadjout",
+    "pos": "Santrafor",
+    "reason": "Ameliyat",
+    "mv_eur": 300000.0,
     "is_gk": false
    }
   ],
@@ -265,19 +272,19 @@
     "is_gk": false
    }
   ],
-  "2655": [
+  "4172": [
    {
-    "name": "Filippo Alessio",
-    "pos": "Forvet Arkası",
-    "reason": "Kas yaralanması",
-    "mv_eur": 600000.0,
+    "name": "Andrea Petagna",
+    "pos": "Santrafor",
+    "reason": "Alt baldır kas yırtığı",
+    "mv_eur": 700000.0,
     "is_gk": false
    },
    {
-    "name": "Frank Tsadjout",
-    "pos": "Santrafor",
-    "reason": "Ameliyat",
-    "mv_eur": 300000.0,
+    "name": "Mateus Lusuardi",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 700000.0,
     "is_gk": false
    }
   ],
@@ -309,13 +316,6 @@
     "reason": "Alt baldır kas yırtığı",
     "mv_eur": 200000.0,
     "is_gk": false
-   },
-   {
-    "name": "Daniel Fila",
-    "pos": "Santrafor",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 1600000.0,
-    "is_gk": false
    }
   ],
   "3037": [
@@ -338,13 +338,6 @@
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Alessandro Dellavalle",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2500000.0,
     "is_gk": false
    },
    {
@@ -428,10 +421,10 @@
   ],
   "1385": [
    {
-    "name": "Daniel Tonoli",
-    "pos": "Stoper",
-    "reason": "Uyluk gerilmesi",
-    "mv_eur": 4000000.0,
+    "name": "Giuseppe Caso",
+    "pos": "On Numara",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 1500000.0,
     "is_gk": false
    },
    {
@@ -439,13 +432,6 @@
     "pos": "Orta Saha Sağ",
     "reason": "Tendonlarda kısmi yırtık",
     "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Giuseppe Caso",
-    "pos": "On Numara",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 1500000.0,
     "is_gk": false
    },
    {
@@ -471,6 +457,13 @@
    }
   ],
   "276": [
+   {
+    "name": "Tomas Suslov",
+    "pos": "On Numara",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
    {
     "name": "Mattia Compagnon",
     "pos": "Sağ Kanat",
@@ -524,47 +517,6 @@
   ]
  },
  "suspensions": {
-  "1038": [
-   {
-    "name": "Filippo Delli Carri",
-    "pos": "Stoper",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "5 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "5587": [
-   {
-    "name": "Thomas Battistella",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Marco Bellich",
-    "pos": "Stoper",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "408": [
-   {
-    "name": "Abdoul Guiebre",
-    "pos": "Sol Bek",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Nicholas Rizzo",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "4097": [
    {
     "name": "Ruggero Frosinini",
@@ -585,5 +537,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:51:08+00:00"
+ "fetched_utc": "2026-12-06T12:33:56+00:00"
 }

@@ -74,6 +74,15 @@
    "points": 32,
    "league_code": "BRA1"
   },
+  "1023": {
+   "club_id": "1023",
+   "name": "SE Palmeiras",
+   "rank": 2,
+   "played": 38,
+   "gd": "35",
+   "points": 75,
+   "league_code": "BRA1"
+  },
   "585": {
    "club_id": "585",
    "name": "São Paulo FC",
@@ -135,15 +144,6 @@
    "played": 38,
    "gd": "1",
    "points": 52,
-   "league_code": "BRA1"
-  },
-  "1023": {
-   "club_id": "1023",
-   "name": "SE Palmeiras",
-   "rank": 2,
-   "played": 38,
-   "gd": "35",
-   "points": 75,
    "league_code": "BRA1"
   },
   "210": {
@@ -382,6 +382,29 @@
     "is_gk": false
    }
   ],
+  "1023": [
+   {
+    "name": "Joaquín Piquerez",
+    "pos": "Sol Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 12000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Paulinho",
+    "pos": "Forvet Arkası",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jefté",
+    "pos": "Sol Bek",
+    "reason": "Menisküs yırtığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   }
+  ],
   "585": [
    {
     "name": "Rafael Tolói",
@@ -592,22 +615,6 @@
     "is_gk": false
    }
   ],
-  "1023": [
-   {
-    "name": "Paulinho",
-    "pos": "Forvet Arkası",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 7000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jefté",
-    "pos": "Sol Bek",
-    "reason": "Menisküs yırtığı",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   }
-  ],
   "210": [
    {
     "name": "Juan Nardoni",
@@ -682,5 +689,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:54:04+00:00"
+ "fetched_utc": "2026-12-06T12:36:59+00:00"
 }

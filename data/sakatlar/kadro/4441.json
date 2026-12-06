@@ -1,0 +1,394 @@
+{
+ "club_id": "4441",
+ "ok": true,
+ "max_minutes": 1560,
+ "num1_gk": "Lukas Gütlbauer",
+ "top_scorers": [
+  {
+   "name": "Giacomo Vrioni",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 1,
+   "minutes": 959,
+   "min_pct": 61.5
+  },
+  {
+   "name": "Matteo Kitz",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1050,
+   "min_pct": 67.3
+  },
+  {
+   "name": "Marco Schabauer",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 523,
+   "min_pct": 33.5
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Donis Avdijaj",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 954,
+   "min_pct": 61.2
+  },
+  {
+   "name": "Fabian Wohlmuth",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1560,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Aaron Sky Schwarz",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 793,
+   "min_pct": 50.8
+  }
+ ],
+ "players": [
+  {
+   "name": "Nikolas Polster",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 11.5
+  },
+  {
+   "name": "Lukas Gütlbauer",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 720,
+   "min_pct": 46.2
+  },
+  {
+   "name": "Lior Gliklich",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 660,
+   "min_pct": 42.3
+  },
+  {
+   "name": "David Skubl",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Cheick Mamadou Diabaté",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 715,
+   "min_pct": 45.8
+  },
+  {
+   "name": "Boris Matić",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 180,
+   "min_pct": 11.5
+  },
+  {
+   "name": "Marco Sulzner",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 1516,
+   "min_pct": 97.2
+  },
+  {
+   "name": "Fabian Wohlmuth",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1560,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Nicolas Wimmer",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 430,
+   "min_pct": 27.6
+  },
+  {
+   "name": "Raffael Behounek",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 797,
+   "min_pct": 51.1
+  },
+  {
+   "name": "Matteo Kitz",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1050,
+   "min_pct": 67.3
+  },
+  {
+   "name": "Rene Renner",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 539,
+   "min_pct": 34.6
+  },
+  {
+   "name": "Simon Piesinger",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 809,
+   "min_pct": 51.9
+  },
+  {
+   "name": "Aaron Sky Schwarz",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 793,
+   "min_pct": 50.8
+  },
+  {
+   "name": "David Đurić",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 2.9
+  },
+  {
+   "name": "Adama Dramé",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 135,
+   "min_pct": 8.7
+  },
+  {
+   "name": "Dominik Fitz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 858,
+   "min_pct": 55.0
+  },
+  {
+   "name": "Emmanuel Agyemang",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 662,
+   "min_pct": 42.4
+  },
+  {
+   "name": "Otar Mamageishvili",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 530,
+   "min_pct": 34.0
+  },
+  {
+   "name": "Thorsten Schriebl",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 333,
+   "min_pct": 21.3
+  },
+  {
+   "name": "Marco Schabauer",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 523,
+   "min_pct": 33.5
+  },
+  {
+   "name": "Aboubacar Drabo",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 11.5
+  },
+  {
+   "name": "Niklas Ramsbacher",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 2.9
+  },
+  {
+   "name": "Michael Schweiger",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Giacomo Vrioni",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 1,
+   "minutes": 959,
+   "min_pct": 61.5
+  },
+  {
+   "name": "Sankara Karamoko",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 446,
+   "min_pct": 28.6
+  },
+  {
+   "name": "Donis Avdijaj",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 954,
+   "min_pct": 61.2
+  },
+  {
+   "name": "Phillip Verhounig",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 837,
+   "min_pct": 53.7
+  },
+  {
+   "name": "Luca Hassler",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 169,
+   "min_pct": 10.8
+  },
+  {
+   "name": "Jack Lahne",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 8,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Markus Pink",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 247,
+   "min_pct": 15.8
+  },
+  {
+   "name": "Veljko Vukojević",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 2.9
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:37:58+00:00"
+}

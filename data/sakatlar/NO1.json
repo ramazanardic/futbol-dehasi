@@ -2,12 +2,21 @@
  "code": "NO1",
  "ok": true,
  "clubs": {
+  "501": {
+   "club_id": "501",
+   "name": "FK Bodø/Glimt",
+   "rank": 1,
+   "played": 29,
+   "gd": "51",
+   "points": 71,
+   "league_code": "NO1"
+  },
   "5619": {
    "club_id": "5619",
    "name": "Aalesunds FK",
    "rank": 15,
-   "played": 28,
-   "gd": "-16",
+   "played": 29,
+   "gd": "-19",
    "points": 25,
    "league_code": "NO1"
   },
@@ -24,8 +33,8 @@
    "club_id": "687",
    "name": "Molde FK",
    "rank": 5,
-   "played": 28,
-   "gd": "17",
+   "played": 29,
+   "gd": "15",
    "points": 44,
    "league_code": "NO1"
   },
@@ -45,15 +54,6 @@
    "played": 28,
    "gd": "4",
    "points": 44,
-   "league_code": "NO1"
-  },
-  "195": {
-   "club_id": "195",
-   "name": "Rosenborg BK",
-   "rank": 4,
-   "played": 28,
-   "gd": "22",
-   "points": 50,
    "league_code": "NO1"
   },
   "1100": {
@@ -83,22 +83,13 @@
    "points": 25,
    "league_code": "NO1"
   },
-  "501": {
-   "club_id": "501",
-   "name": "FK Bodø/Glimt",
-   "rank": 1,
-   "played": 28,
-   "gd": "48",
-   "points": 68,
-   "league_code": "NO1"
-  },
   "239": {
    "club_id": "239",
    "name": "Viking FK",
    "rank": 2,
-   "played": 28,
-   "gd": "46",
-   "points": 65,
+   "played": 29,
+   "gd": "48",
+   "points": 68,
    "league_code": "NO1"
   },
   "3837": {
@@ -123,15 +114,24 @@
    "club_id": "76",
    "name": "Vålerenga Fotball Elite",
    "rank": 9,
-   "played": 28,
+   "played": 29,
    "gd": "-10",
-   "points": 32,
+   "points": 33,
+   "league_code": "NO1"
+  },
+  "195": {
+   "club_id": "195",
+   "name": "Rosenborg BK",
+   "rank": 3,
+   "played": 29,
+   "gd": "22",
+   "points": 51,
    "league_code": "NO1"
   },
   "353": {
    "club_id": "353",
    "name": "Lillestrøm SK",
-   "rank": 3,
+   "rank": 4,
    "played": 28,
    "gd": "8",
    "points": 51,
@@ -148,6 +148,29 @@
   }
  },
  "injuries": {
+  "501": [
+   {
+    "name": "Joshua Kitolano",
+    "pos": "Ön Libero",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "August Mikkelsen",
+    "pos": "Forvet Arkası",
+    "reason": "Kasık ameliyatı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Håkon Evjen",
+    "pos": "Merkez Orta Saha",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   }
+  ],
   "5619": [
    {
     "name": "Cheikh Mbacké Diop",
@@ -240,13 +263,6 @@
     "is_gk": false
    },
    {
-    "name": "Nikolaj Möller",
-    "pos": "Santrafor",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
     "name": "Devon Koswal",
     "pos": "Stoper",
     "reason": "Diz sakatlığı",
@@ -267,15 +283,6 @@
     "pos": "On Numara",
     "reason": "Syndesmosis bağ yırtığı",
     "mv_eur": 2000000.0,
-    "is_gk": false
-   }
-  ],
-  "195": [
-   {
-    "name": "Simen Bolkan Nordli",
-    "pos": "Sol Kanat",
-    "reason": "Kasık sakatlığı",
-    "mv_eur": 2200000.0,
     "is_gk": false
    }
   ],
@@ -334,22 +341,6 @@
     "is_gk": false
    }
   ],
-  "501": [
-   {
-    "name": "August Mikkelsen",
-    "pos": "Forvet Arkası",
-    "reason": "Kasık ameliyatı",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Håkon Evjen",
-    "pos": "Merkez Orta Saha",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 5000000.0,
-    "is_gk": false
-   }
-  ],
   "239": [
    {
     "name": "Anders Bærtelsen",
@@ -402,15 +393,6 @@
   ]
  },
  "suspensions": {
-  "267": [
-   {
-    "name": "Altin Ujkani",
-    "pos": "Stoper",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "",
-    "is_gk": false
-   }
-  ],
   "10217": [
    {
     "name": "Claus Niyukuri",
@@ -418,23 +400,57 @@
     "reason": "Kırmızı kart cezalısı",
     "until": "",
     "is_gk": false
+   },
+   {
+    "name": "Sander Christiansen",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "21101": [
+   {
+    "name": "Júlíus Mar Júlíusson",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "4309": [
+   {
+    "name": "Blerton Isufi",
+    "pos": "On Numara",
+    "reason": "Sarı kart cezalısı",
+    "until": "7 Ara 2026",
+    "is_gk": false
    }
   ],
   "687": [
    {
-    "name": "Sander Kilen",
-    "pos": "Sol Kanat",
+    "name": "Emil Breivik",
+    "pos": "On Numara",
     "reason": "Sarı kart cezalısı",
-    "until": "5 Ara 2026",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "5619": [
+   {
+    "name": "Aleksander Hammer Kjelsen",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
     "is_gk": false
    }
   ],
   "195": [
    {
-    "name": "Jonas Svensson",
-    "pos": "Sağ Bek",
+    "name": "Ole Selnæs",
+    "pos": "Ön Libero",
     "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
+    "until": "14 Ara 2026",
     "is_gk": false
    }
   ],
@@ -449,5 +465,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:53:51+00:00"
+ "fetched_utc": "2026-12-06T12:36:48+00:00"
 }

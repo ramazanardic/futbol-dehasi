@@ -1,0 +1,474 @@
+{
+ "club_id": "265",
+ "ok": true,
+ "max_minutes": 2400,
+ "num1_gk": "Iñaki Peña",
+ "top_scorers": [
+  {
+   "name": "Cyriel Dessers",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 11,
+   "assists": 0,
+   "minutes": 969,
+   "min_pct": 40.4
+  },
+  {
+   "name": "Andreas Tetteh",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 8,
+   "assists": 5,
+   "minutes": 1422,
+   "min_pct": 59.2
+  },
+  {
+   "name": "Vicente Taborda",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 6,
+   "assists": 3,
+   "minutes": 1284,
+   "min_pct": 53.5
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Santino Andino",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 2,
+   "assists": 6,
+   "minutes": 1533,
+   "min_pct": 63.9
+  },
+  {
+   "name": "Georgios Kyriakopoulos",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1734,
+   "min_pct": 72.2
+  },
+  {
+   "name": "Andreas Tetteh",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 8,
+   "assists": 5,
+   "minutes": 1422,
+   "min_pct": 59.2
+  }
+ ],
+ "players": [
+  {
+   "name": "Iñaki Peña",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 26,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2400,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Lucas Chaves",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Konstantinos Kotsaris",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Christos Gitonas",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Anass Salah-Eddine",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 561,
+   "min_pct": 23.4
+  },
+  {
+   "name": "Victor Kristiansen",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 79,
+   "min_pct": 3.3
+  },
+  {
+   "name": "Rick van Drongelen",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1921,
+   "min_pct": 80.0
+  },
+  {
+   "name": "Davide Calabria",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 1484,
+   "min_pct": 61.8
+  },
+  {
+   "name": "Ahmed Touba",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 191,
+   "min_pct": 8.0
+  },
+  {
+   "name": "Stefan de Vrij",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 2149,
+   "min_pct": 89.5
+  },
+  {
+   "name": "Triantafyllos Tsapras",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 668,
+   "min_pct": 27.8
+  },
+  {
+   "name": "Georgios Kyriakopoulos",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1734,
+   "min_pct": 72.2
+  },
+  {
+   "name": "Erik Palmer-Brown",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 332,
+   "min_pct": 13.8
+  },
+  {
+   "name": "Sverrir Ingi Ingason",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Georgios Katris",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 634,
+   "min_pct": 26.4
+  },
+  {
+   "name": "Vasilios Lavdas",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Azzedine Ounahi",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 388,
+   "min_pct": 16.2
+  },
+  {
+   "name": "Imrân Louza",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 788,
+   "min_pct": 32.8
+  },
+  {
+   "name": "Santino Andino",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 2,
+   "assists": 6,
+   "minutes": 1533,
+   "min_pct": 63.9
+  },
+  {
+   "name": "Pedro Chirivella",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 477,
+   "min_pct": 19.9
+  },
+  {
+   "name": "Adriano Jagusic",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 739,
+   "min_pct": 30.8
+  },
+  {
+   "name": "Vicente Taborda",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 6,
+   "assists": 3,
+   "minutes": 1284,
+   "min_pct": 53.5
+  },
+  {
+   "name": "Adam Gnezda Čerin",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 195,
+   "min_pct": 8.1
+  },
+  {
+   "name": "Étienne Camara",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1696,
+   "min_pct": 70.7
+  },
+  {
+   "name": "Kings Kangwa",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 1258,
+   "min_pct": 52.4
+  },
+  {
+   "name": "Sotiris Kontouris",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 453,
+   "min_pct": 18.9
+  },
+  {
+   "name": "Moussa Sissoko",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Panagiotis Biniaris",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 107,
+   "min_pct": 4.5
+  },
+  {
+   "name": "Stavros Ioannou",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 1.9
+  },
+  {
+   "name": "Levi García",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1282,
+   "min_pct": 53.4
+  },
+  {
+   "name": "Anass Zaroury",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 233,
+   "min_pct": 9.7
+  },
+  {
+   "name": "Andreas Tetteh",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 8,
+   "assists": 5,
+   "minutes": 1422,
+   "min_pct": 59.2
+  },
+  {
+   "name": "Facundo Pellistri",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 548,
+   "min_pct": 22.8
+  },
+  {
+   "name": "Elmin Rastoder",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 758,
+   "min_pct": 31.6
+  },
+  {
+   "name": "Cyriel Dessers",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 11,
+   "assists": 0,
+   "minutes": 969,
+   "min_pct": 40.4
+  },
+  {
+   "name": "Pavlos Pantelidis",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 21,
+   "min_pct": 0.9
+  },
+  {
+   "name": "Georgios Kyriopoulos",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Giannis Bokos",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Sotirios Terzis",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Iason Nebis",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 16,
+   "min_pct": 0.7
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:38:47+00:00"
+}

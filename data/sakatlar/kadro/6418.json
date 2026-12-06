@@ -1,0 +1,374 @@
+{
+ "club_id": "6418",
+ "ok": true,
+ "max_minutes": 1039,
+ "num1_gk": "Yevgeniy Kucherenko",
+ "top_scorers": [
+  {
+   "name": "Gustav Granath",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 634,
+   "min_pct": 61.0
+  },
+  {
+   "name": "Mahala Opoku",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 438,
+   "min_pct": 42.2
+  },
+  {
+   "name": "Diego Esteban",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 1039,
+   "min_pct": 100.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Diego Esteban",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 1039,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Christian Manrique",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 945,
+   "min_pct": 91.0
+  },
+  {
+   "name": "Giannis Satsias",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 372,
+   "min_pct": 35.8
+  }
+ ],
+ "players": [
+  {
+   "name": "Yevgeniy Kucherenko",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 900,
+   "min_pct": 86.6
+  },
+  {
+   "name": "Vasilios Xenopoulos",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 270,
+   "min_pct": 26.0
+  },
+  {
+   "name": "Michalis Pardalos",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Efthymios Papazois",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Christian Manrique",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 945,
+   "min_pct": 91.0
+  },
+  {
+   "name": "Nikola Stajic",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 988,
+   "min_pct": 95.1
+  },
+  {
+   "name": "Apostolos Apostolopoulos",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 452,
+   "min_pct": 43.5
+  },
+  {
+   "name": "Gustav Granath",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 634,
+   "min_pct": 61.0
+  },
+  {
+   "name": "Charalampos Mavrias",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 639,
+   "min_pct": 61.5
+  },
+  {
+   "name": "Elias Olsson",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 276,
+   "min_pct": 26.6
+  },
+  {
+   "name": "Athanasios Prodromitis",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 335,
+   "min_pct": 32.2
+  },
+  {
+   "name": "David Galiatsos",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 77,
+   "min_pct": 7.4
+  },
+  {
+   "name": "Amine Bassi",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 574,
+   "min_pct": 55.2
+  },
+  {
+   "name": "Marvelous Nakamba",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 390,
+   "min_pct": 37.5
+  },
+  {
+   "name": "Giannis Satsias",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 372,
+   "min_pct": 35.8
+  },
+  {
+   "name": "Adriano Bregou",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 188,
+   "min_pct": 18.1
+  },
+  {
+   "name": "Konstantinos Thymianis",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 466,
+   "min_pct": 44.9
+  },
+  {
+   "name": "Lazar Kojic",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 529,
+   "min_pct": 50.9
+  },
+  {
+   "name": "Novica Erakovic",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 674,
+   "min_pct": 64.9
+  },
+  {
+   "name": "Vangelis Nikolaou",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 253,
+   "min_pct": 24.4
+  },
+  {
+   "name": "Endri Goxhaj",
+   "pos": "Orta saha",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 26,
+   "min_pct": 2.5
+  },
+  {
+   "name": "Salifou Soumah",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 162,
+   "min_pct": 15.6
+  },
+  {
+   "name": "Moussa Djenepo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 610,
+   "min_pct": 58.7
+  },
+  {
+   "name": "Youssouph Badji",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 479,
+   "min_pct": 46.1
+  },
+  {
+   "name": "Kosta Aleksic",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 554,
+   "min_pct": 53.3
+  },
+  {
+   "name": "Diego Esteban",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 1039,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Mateo Mejía",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 432,
+   "min_pct": 41.6
+  },
+  {
+   "name": "Mahala Opoku",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 438,
+   "min_pct": 42.2
+  },
+  {
+   "name": "Lampros Smyrlis",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 104,
+   "min_pct": 10.0
+  },
+  {
+   "name": "Aristidis Albanis",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 4.3
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:38:01+00:00"
+}

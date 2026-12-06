@@ -1,0 +1,414 @@
+{
+ "club_id": "31",
+ "ok": true,
+ "max_minutes": 1710,
+ "num1_gk": "Alisson",
+ "top_scorers": [
+  {
+   "name": "Alexander Isak",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 10,
+   "assists": 1,
+   "minutes": 1314,
+   "min_pct": 76.8
+  },
+  {
+   "name": "Florian Wirtz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 5,
+   "assists": 7,
+   "minutes": 1518,
+   "min_pct": 88.8
+  },
+  {
+   "name": "Dominik Szoboszlai",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 2,
+   "minutes": 1231,
+   "min_pct": 72.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Florian Wirtz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 5,
+   "assists": 7,
+   "minutes": 1518,
+   "min_pct": 88.8
+  },
+  {
+   "name": "Cody Gakpo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 6,
+   "minutes": 898,
+   "min_pct": 52.5
+  },
+  {
+   "name": "Bradley Barcola",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 4,
+   "assists": 4,
+   "minutes": 1191,
+   "min_pct": 69.6
+  }
+ ],
+ "players": [
+  {
+   "name": "Giorgi Mamardashvili",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 10.5
+  },
+  {
+   "name": "Alisson",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 19,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1710,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Vítězslav Jaroš",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Freddie Woodman",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Harvey Davies",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jérémy Jacquet",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1694,
+   "min_pct": 99.1
+  },
+  {
+   "name": "Milos Kerkez",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1404,
+   "min_pct": 82.1
+  },
+  {
+   "name": "Jeremie Frimpong",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 574,
+   "min_pct": 33.6
+  },
+  {
+   "name": "Giovanni Leoni",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ronald Araújo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1402,
+   "min_pct": 82.0
+  },
+  {
+   "name": "Conor Bradley",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Virgil van Dijk",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1647,
+   "min_pct": 96.3
+  },
+  {
+   "name": "Joe Gomez",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 271,
+   "min_pct": 15.8
+  },
+  {
+   "name": "Konstantinos Tsimikas",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 486,
+   "min_pct": 28.4
+  },
+  {
+   "name": "Luke Chambers",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 9,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Wellity Lucky",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Dominik Szoboszlai",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 2,
+   "minutes": 1231,
+   "min_pct": 72.0
+  },
+  {
+   "name": "Florian Wirtz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 5,
+   "assists": 7,
+   "minutes": 1518,
+   "min_pct": 88.8
+  },
+  {
+   "name": "Ryan Gravenberch",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 663,
+   "min_pct": 38.8
+  },
+  {
+   "name": "Alexis Mac Allister",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 1381,
+   "min_pct": 80.8
+  },
+  {
+   "name": "Trey Nyoni",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 830,
+   "min_pct": 48.5
+  },
+  {
+   "name": "Wataru Endo",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "James McConnell",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 131,
+   "min_pct": 7.7
+  },
+  {
+   "name": "Michael Laffey",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Bradley Barcola",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 4,
+   "assists": 4,
+   "minutes": 1191,
+   "min_pct": 69.6
+  },
+  {
+   "name": "Alexander Isak",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 10,
+   "assists": 1,
+   "minutes": 1314,
+   "min_pct": 76.8
+  },
+  {
+   "name": "Hugo Ekitiké",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Cody Gakpo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 6,
+   "minutes": 898,
+   "min_pct": 52.5
+  },
+  {
+   "name": "Rio Ngumoha",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 897,
+   "min_pct": 52.5
+  },
+  {
+   "name": "Víctor Muñoz",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 815,
+   "min_pct": 47.7
+  },
+  {
+   "name": "Federico Chiesa",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Lewis Koumas",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 487,
+   "min_pct": 28.5
+  },
+  {
+   "name": "Jayden Danns",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Joshua Sonni-Lambie",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:38:55+00:00"
+}

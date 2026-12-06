@@ -1,0 +1,394 @@
+{
+ "club_id": "2331",
+ "ok": true,
+ "max_minutes": 1350,
+ "num1_gk": "Tommaso Martinelli",
+ "top_scorers": [
+  {
+   "name": "Raffaele Russo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 1191,
+   "min_pct": 88.2
+  },
+  {
+   "name": "Walid Cheddira",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 6,
+   "assists": 0,
+   "minutes": 747,
+   "min_pct": 55.3
+  },
+  {
+   "name": "Michele Besaggio",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1182,
+   "min_pct": 87.6
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Martin Palumbo",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 5,
+   "minutes": 1059,
+   "min_pct": 78.4
+  },
+  {
+   "name": "Andrea Favilli",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 366,
+   "min_pct": 27.1
+  },
+  {
+   "name": "Raffaele Russo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 1191,
+   "min_pct": 88.2
+  }
+ ],
+ "players": [
+  {
+   "name": "Tommaso Martinelli",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1350,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Jacopo Sassi",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Antony Iannarilli",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Manuele Margiotta",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Filippo Missori",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 928,
+   "min_pct": 68.7
+  },
+  {
+   "name": "Brando Moruzzi",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 1175,
+   "min_pct": 87.0
+  },
+  {
+   "name": "Alessandro Fontanarosa",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Armando Izzo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1281,
+   "min_pct": 94.9
+  },
+  {
+   "name": "Patrick Enrici",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1144,
+   "min_pct": 84.7
+  },
+  {
+   "name": "Lorenco Simic",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 298,
+   "min_pct": 22.1
+  },
+  {
+   "name": "Marco Sala",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 167,
+   "min_pct": 12.4
+  },
+  {
+   "name": "Michael Venturi",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 993,
+   "min_pct": 73.6
+  },
+  {
+   "name": "Alessandro Di Bitonto",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 59,
+   "min_pct": 4.4
+  },
+  {
+   "name": "Tommaso Cancellotti",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 402,
+   "min_pct": 29.8
+  },
+  {
+   "name": "Matteo Di Paola",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Giacomo Faticanti",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 132,
+   "min_pct": 9.8
+  },
+  {
+   "name": "Martin Palumbo",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 5,
+   "minutes": 1059,
+   "min_pct": 78.4
+  },
+  {
+   "name": "Luca Di Maggio",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 632,
+   "min_pct": 46.8
+  },
+  {
+   "name": "Michele Besaggio",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1182,
+   "min_pct": 87.6
+  },
+  {
+   "name": "Thomas Berenbruch",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 13,
+   "min_pct": 1.0
+  },
+  {
+   "name": "Luca Palmiero",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 613,
+   "min_pct": 45.4
+  },
+  {
+   "name": "Dimitrios Sounas",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 365,
+   "min_pct": 27.0
+  },
+  {
+   "name": "Emanuele Adamo",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 86,
+   "min_pct": 6.4
+  },
+  {
+   "name": "Francesco Maisto",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Noah Mutanda",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Walid Cheddira",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 6,
+   "assists": 0,
+   "minutes": 747,
+   "min_pct": 55.3
+  },
+  {
+   "name": "Daniel Fila",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 67,
+   "min_pct": 5.0
+  },
+  {
+   "name": "Tommaso Biasci",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 339,
+   "min_pct": 25.1
+  },
+  {
+   "name": "Raffaele Russo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 1191,
+   "min_pct": 88.2
+  },
+  {
+   "name": "Luca Pandolfi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 226,
+   "min_pct": 16.7
+  },
+  {
+   "name": "Sebastiano Di Paolo",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 37,
+   "min_pct": 2.7
+  },
+  {
+   "name": "Andrea Favilli",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 366,
+   "min_pct": 27.1
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:38:44+00:00"
+}

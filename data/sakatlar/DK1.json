@@ -2,6 +2,15 @@
  "code": "DK1",
  "ok": true,
  "clubs": {
+  "1063": {
+   "club_id": "1063",
+   "name": "Viborg FF",
+   "rank": 3,
+   "played": 16,
+   "gd": "11",
+   "points": 30,
+   "league_code": "DK1"
+  },
   "2778": {
    "club_id": "2778",
    "name": "FC Nordsjaelland",
@@ -41,16 +50,16 @@
   "5724": {
    "club_id": "5724",
    "name": "Randers FC",
-   "rank": 10,
-   "played": 16,
+   "rank": 9,
+   "played": 17,
    "gd": "-12",
-   "points": 15,
+   "points": 16,
    "league_code": "DK1"
   },
   "1177": {
    "club_id": "1177",
    "name": "Silkeborg IF",
-   "rank": 9,
+   "rank": 10,
    "played": 16,
    "gd": "-11",
    "points": 15,
@@ -78,9 +87,9 @@
    "club_id": "678",
    "name": "Aarhus GF",
    "rank": 7,
-   "played": 16,
+   "played": 17,
    "gd": "2",
-   "points": 21,
+   "points": 22,
    "league_code": "DK1"
   },
   "369": {
@@ -90,15 +99,6 @@
    "played": 16,
    "gd": "-13",
    "points": 11,
-   "league_code": "DK1"
-  },
-  "1063": {
-   "club_id": "1063",
-   "name": "Viborg FF",
-   "rank": 3,
-   "played": 16,
-   "gd": "11",
-   "points": 30,
    "league_code": "DK1"
   },
   "2414": {
@@ -112,6 +112,36 @@
   }
  },
  "injuries": {
+  "1063": [
+   {
+    "name": "Jeppe Grønning",
+    "pos": "Ön Libero",
+    "reason": "Göğüs sakatlığı",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mohamed Iyadh Riahi",
+    "pos": "Sağ Bek",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tim Freriks",
+    "pos": "Santrafor",
+    "reason": "Darbe",
+    "mv_eur": 550000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Yonis Njoh",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 550000.0,
+    "is_gk": false
+   }
+  ],
   "2778": [
    {
     "name": "Alexander Lind",
@@ -363,29 +393,6 @@
     "is_gk": true
    }
   ],
-  "1063": [
-   {
-    "name": "Mohamed Iyadh Riahi",
-    "pos": "Sağ Bek",
-    "reason": "Diz ameliyatı",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tim Freriks",
-    "pos": "Santrafor",
-    "reason": "Darbe",
-    "mv_eur": 550000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Yonis Njoh",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 550000.0,
-    "is_gk": false
-   }
-  ],
   "2414": [
    {
     "name": "Christian Vestergaard",
@@ -433,5 +440,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:53:10+00:00"
+ "fetched_utc": "2026-12-06T12:35:54+00:00"
 }

@@ -1,0 +1,354 @@
+{
+ "club_id": "1467",
+ "ok": true,
+ "max_minutes": 1234,
+ "num1_gk": "Arda Özçimen",
+ "top_scorers": [
+  {
+   "name": "Juan",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 7,
+   "assists": 3,
+   "minutes": 898,
+   "min_pct": 72.8
+  },
+  {
+   "name": "André Henrique",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 810,
+   "min_pct": 65.6
+  },
+  {
+   "name": "Efkan Bekiroğlu",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 238,
+   "min_pct": 19.3
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Juan",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 7,
+   "assists": 3,
+   "minutes": 898,
+   "min_pct": 72.8
+  },
+  {
+   "name": "André Henrique",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 810,
+   "min_pct": 65.6
+  },
+  {
+   "name": "Alexis Antunes",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 732,
+   "min_pct": 59.3
+  }
+ ],
+ "players": [
+  {
+   "name": "Arda Özçimen",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 945,
+   "min_pct": 76.6
+  },
+  {
+   "name": "Luka Gugeshashvili",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 315,
+   "min_pct": 25.5
+  },
+  {
+   "name": "Şamil Öztürk",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nevzat Üzel",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Malcom Bokele",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1080,
+   "min_pct": 87.5
+  },
+  {
+   "name": "Taha Altıkardeş",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1234,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Amin Cherni",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 7.3
+  },
+  {
+   "name": "Ege Yıldırım",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 548,
+   "min_pct": 44.4
+  },
+  {
+   "name": "Noah Sonko Sundberg",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 540,
+   "min_pct": 43.8
+  },
+  {
+   "name": "Furkan Bayır",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Allan Godói",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 314,
+   "min_pct": 25.4
+  },
+  {
+   "name": "Arda Okan Kurtulan",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1188,
+   "min_pct": 96.3
+  },
+  {
+   "name": "Novatus Miroshi",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 859,
+   "min_pct": 69.6
+  },
+  {
+   "name": "Tino Anjorin",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 254,
+   "min_pct": 20.6
+  },
+  {
+   "name": "Alex Matos",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 425,
+   "min_pct": 34.4
+  },
+  {
+   "name": "Alexis Antunes",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 732,
+   "min_pct": 59.3
+  },
+  {
+   "name": "Richard Akonnor",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 976,
+   "min_pct": 79.1
+  },
+  {
+   "name": "Rhaldney",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 973,
+   "min_pct": 78.8
+  },
+  {
+   "name": "Efkan Bekiroğlu",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 238,
+   "min_pct": 19.3
+  },
+  {
+   "name": "Ogün Bayrak",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 208,
+   "min_pct": 16.9
+  },
+  {
+   "name": "Juan",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 7,
+   "assists": 3,
+   "minutes": 898,
+   "min_pct": 72.8
+  },
+  {
+   "name": "Janderson",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 646,
+   "min_pct": 52.4
+  },
+  {
+   "name": "André Henrique",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 810,
+   "min_pct": 65.6
+  },
+  {
+   "name": "Sinclair Armstrong",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 388,
+   "min_pct": 31.4
+  },
+  {
+   "name": "Guilherme Luiz",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Bekir Turaç Böke",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 111,
+   "min_pct": 9.0
+  },
+  {
+   "name": "Gökdeniz Bayrakdar",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 76,
+   "min_pct": 6.2
+  },
+  {
+   "name": "Ibrahim Sabra",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:38:07+00:00"
+}

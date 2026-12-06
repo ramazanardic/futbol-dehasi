@@ -15,27 +15,18 @@
    "club_id": "1237",
    "name": "Brighton & Hove Albion",
    "rank": 4,
-   "played": 13,
+   "played": 14,
    "gd": "16",
-   "points": 23,
+   "points": 24,
    "league_code": "GB1"
   },
   "31": {
    "club_id": "31",
    "name": "Liverpool FC",
    "rank": 3,
-   "played": 13,
-   "gd": "9",
+   "played": 14,
+   "gd": "6",
    "points": 25,
-   "league_code": "GB1"
-  },
-  "405": {
-   "club_id": "405",
-   "name": "Aston Villa",
-   "rank": 12,
-   "played": 13,
-   "gd": "-2",
-   "points": 18,
    "league_code": "GB1"
   },
   "11": {
@@ -50,7 +41,7 @@
   "762": {
    "club_id": "762",
    "name": "Newcastle United",
-   "rank": 10,
+   "rank": 11,
    "played": 13,
    "gd": "-1",
    "points": 19,
@@ -59,45 +50,45 @@
   "289": {
    "club_id": "289",
    "name": "Sunderland AFC",
-   "rank": 18,
+   "rank": 19,
    "played": 13,
    "gd": "-12",
    "points": 9,
+   "league_code": "GB1"
+  },
+  "148": {
+   "club_id": "148",
+   "name": "Tottenham Hotspur",
+   "rank": 10,
+   "played": 13,
+   "gd": "3",
+   "points": 19,
    "league_code": "GB1"
   },
   "281": {
    "club_id": "281",
    "name": "Manchester City",
    "rank": 2,
-   "played": 13,
+   "played": 14,
    "gd": "10",
-   "points": 26,
-   "league_code": "GB1"
-  },
-  "148": {
-   "club_id": "148",
-   "name": "Tottenham Hotspur",
-   "rank": 8,
-   "played": 13,
-   "gd": "3",
-   "points": 19,
+   "points": 27,
    "league_code": "GB1"
   },
   "3008": {
    "club_id": "3008",
    "name": "Hull City",
-   "rank": 11,
-   "played": 13,
-   "gd": "3",
-   "points": 18,
+   "rank": 9,
+   "played": 14,
+   "gd": "5",
+   "points": 21,
    "league_code": "GB1"
   },
   "989": {
    "club_id": "989",
    "name": "AFC Bournemouth",
-   "rank": 5,
-   "played": 13,
-   "gd": "5",
+   "rank": 8,
+   "played": 14,
+   "gd": "3",
    "points": 22,
    "league_code": "GB1"
   },
@@ -105,63 +96,72 @@
    "club_id": "703",
    "name": "Nottingham Forest",
    "rank": 15,
-   "played": 13,
+   "played": 14,
    "gd": "-5",
-   "points": 13,
+   "points": 14,
    "league_code": "GB1"
   },
   "631": {
    "club_id": "631",
    "name": "Chelsea FC",
-   "rank": 9,
-   "played": 13,
-   "gd": "0",
-   "points": 19,
-   "league_code": "GB1"
-  },
-  "990": {
-   "club_id": "990",
-   "name": "Coventry City",
-   "rank": 14,
-   "played": 13,
-   "gd": "-9",
-   "points": 15,
-   "league_code": "GB1"
-  },
-  "985": {
-   "club_id": "985",
-   "name": "Manchester United",
-   "rank": 19,
-   "played": 13,
-   "gd": "-14",
-   "points": 8,
-   "league_code": "GB1"
-  },
-  "873": {
-   "club_id": "873",
-   "name": "Crystal Palace",
-   "rank": 20,
-   "played": 13,
-   "gd": "-17",
-   "points": 7,
-   "league_code": "GB1"
-  },
-  "399": {
-   "club_id": "399",
-   "name": "Leeds United",
    "rank": 7,
-   "played": 13,
-   "gd": "6",
-   "points": 20,
+   "played": 14,
+   "gd": "3",
+   "points": 22,
    "league_code": "GB1"
   },
   "1148": {
    "club_id": "1148",
    "name": "Brentford FC",
    "rank": 6,
-   "played": 13,
+   "played": 14,
    "gd": "13",
-   "points": 21,
+   "points": 22,
+   "league_code": "GB1"
+  },
+  "990": {
+   "club_id": "990",
+   "name": "Coventry City",
+   "rank": 14,
+   "played": 14,
+   "gd": "-11",
+   "points": 15,
+   "league_code": "GB1"
+  },
+  "985": {
+   "club_id": "985",
+   "name": "Manchester United",
+   "rank": 18,
+   "played": 14,
+   "gd": "-12",
+   "points": 11,
+   "league_code": "GB1"
+  },
+  "873": {
+   "club_id": "873",
+   "name": "Crystal Palace",
+   "rank": 20,
+   "played": 14,
+   "gd": "-17",
+   "points": 8,
+   "league_code": "GB1"
+  },
+  "405": {
+   "club_id": "405",
+   "name": "Aston Villa",
+   "rank": 12,
+   "played": 14,
+   "gd": "-2",
+   "points": 19,
+   "league_code": "GB1"
+  },
+  "399": {
+   "club_id": "399",
+   "name": "Leeds United",
+   "rank": 5,
+   "played": 14,
+   "gd": "7",
+   "points": 23,
    "league_code": "GB1"
   },
   "29": {
@@ -177,8 +177,8 @@
    "club_id": "677",
    "name": "Ipswich Town",
    "rank": 17,
-   "played": 13,
-   "gd": "-9",
+   "played": 14,
+   "gd": "-10",
    "points": 12,
    "league_code": "GB1"
   }
@@ -190,13 +190,6 @@
     "pos": "Sağ Kanat",
     "reason": "Kasık sakatlığı",
     "mv_eur": 28000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Emile Smith Rowe",
-    "pos": "On Numara",
-    "reason": "Bel problemleri",
-    "mv_eur": 17000000.0,
     "is_gk": false
    },
    {
@@ -220,13 +213,6 @@
     "pos": "Stoper",
     "reason": "Hasta",
     "mv_eur": 20000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jaouen Hadjam",
-    "pos": "Sol Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 10000000.0,
     "is_gk": false
    },
    {
@@ -271,22 +257,6 @@
     "pos": "Stoper",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 25000000.0,
-    "is_gk": false
-   }
-  ],
-  "405": [
-   {
-    "name": "Victor Lindelöf",
-    "pos": "Stoper",
-    "reason": "Hasta",
-    "mv_eur": 5000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Amadou Onana",
-    "pos": "Ön Libero",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 40000000.0,
     "is_gk": false
    }
   ],
@@ -352,22 +322,6 @@
     "is_gk": false
    }
   ],
-  "281": [
-   {
-    "name": "Matheus Nunes",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 45000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Antoine Semenyo",
-    "pos": "Sağ Kanat",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 80000000.0,
-    "is_gk": false
-   }
-  ],
   "148": [
    {
     "name": "Mathys Tel",
@@ -395,6 +349,22 @@
     "pos": "Sol Kanat",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 18000000.0,
+    "is_gk": false
+   }
+  ],
+  "281": [
+   {
+    "name": "Matheus Nunes",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 45000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Antoine Semenyo",
+    "pos": "Sağ Kanat",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 80000000.0,
     "is_gk": false
    }
   ],
@@ -483,6 +453,15 @@
     "is_gk": false
    }
   ],
+  "1148": [
+   {
+    "name": "Rico Henry",
+    "pos": "Sol Bek",
+    "reason": "Kalça sakatlığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   }
+  ],
   "990": [
    {
     "name": "Aurèle Amenda",
@@ -517,6 +496,15 @@
     "is_gk": false
    }
   ],
+  "405": [
+   {
+    "name": "Amadou Onana",
+    "pos": "Ön Libero",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 40000000.0,
+    "is_gk": false
+   }
+  ],
   "399": [
    {
     "name": "Mateo Joseph",
@@ -546,5 +534,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:49:53+00:00"
+ "fetched_utc": "2026-12-06T12:32:44+00:00"
 }

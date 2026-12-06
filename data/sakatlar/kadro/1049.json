@@ -1,0 +1,424 @@
+{
+ "club_id": "1049",
+ "ok": true,
+ "max_minutes": 1260,
+ "num1_gk": "Stole Dimitrievski",
+ "top_scorers": [
+  {
+   "name": "Luis Rioja",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 641,
+   "min_pct": 50.9
+  },
+  {
+   "name": "Dani Raba",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 406,
+   "min_pct": 32.2
+  },
+  {
+   "name": "Hugo Duro",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 592,
+   "min_pct": 47.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Luis Rioja",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 641,
+   "min_pct": 50.9
+  },
+  {
+   "name": "Javi Guerra",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 1174,
+   "min_pct": 93.2
+  },
+  {
+   "name": "Dani Raba",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 406,
+   "min_pct": 32.2
+  }
+ ],
+ "players": [
+  {
+   "name": "Kayne van Oevelen",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 14.3
+  },
+  {
+   "name": "Stole Dimitrievski",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1260,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Cristian Rivero",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Arnau Martínez",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 633,
+   "min_pct": 50.2
+  },
+  {
+   "name": "César Tárrega",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 870,
+   "min_pct": 69.0
+  },
+  {
+   "name": "Justin de Haas",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 613,
+   "min_pct": 48.7
+  },
+  {
+   "name": "José Copete",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 223,
+   "min_pct": 17.7
+  },
+  {
+   "name": "José Gayà",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 904,
+   "min_pct": 71.7
+  },
+  {
+   "name": "Jesús Vázquez",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 362,
+   "min_pct": 28.7
+  },
+  {
+   "name": "Pablo Maffeo",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 797,
+   "min_pct": 63.3
+  },
+  {
+   "name": "Mouctar Diakhaby",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 441,
+   "min_pct": 35.0
+  },
+  {
+   "name": "Iker Córdoba",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 222,
+   "min_pct": 17.6
+  },
+  {
+   "name": "Dimitri Foulquier",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 14.3
+  },
+  {
+   "name": "Marcos Navarro",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Rodrigo Gamón",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alejandro Panach",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Javi Guerra",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 1174,
+   "min_pct": 93.2
+  },
+  {
+   "name": "Harvey Elliott",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 311,
+   "min_pct": 24.7
+  },
+  {
+   "name": "Pepelu",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1198,
+   "min_pct": 95.1
+  },
+  {
+   "name": "Filip Ugrinic",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 824,
+   "min_pct": 65.4
+  },
+  {
+   "name": "André Almeida",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Aarón Mayol",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 397,
+   "min_pct": 31.5
+  },
+  {
+   "name": "Guido Rodríguez",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 887,
+   "min_pct": 70.4
+  },
+  {
+   "name": "Aliou Dieng",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 317,
+   "min_pct": 25.2
+  },
+  {
+   "name": "Jaume Durá",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Hugo Duro",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 592,
+   "min_pct": 47.0
+  },
+  {
+   "name": "Diego López",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ryunosuke Sato",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 456,
+   "min_pct": 36.2
+  },
+  {
+   "name": "Umar Sadiq",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 415,
+   "min_pct": 32.9
+  },
+  {
+   "name": "David Otorbi",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 367,
+   "min_pct": 29.1
+  },
+  {
+   "name": "Arnaut Danjuma",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1013,
+   "min_pct": 80.4
+  },
+  {
+   "name": "Luis Rioja",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 641,
+   "min_pct": 50.9
+  },
+  {
+   "name": "Dani Raba",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 406,
+   "min_pct": 32.2
+  },
+  {
+   "name": "Sergi Canós",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Aimar Blázquez",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 145,
+   "min_pct": 11.5
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-06T12:40:40+00:00"
+}

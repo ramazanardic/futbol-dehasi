@@ -2,37 +2,37 @@
  "code": "L1",
  "ok": true,
  "clubs": {
-  "18": {
-   "club_id": "18",
-   "name": "Borussia Mönchengladbach",
-   "rank": 18,
-   "played": 11,
-   "gd": "-14",
-   "points": 5,
-   "league_code": "L1"
-  },
   "24": {
    "club_id": "24",
    "name": "Eintracht Frankfurt",
    "rank": 7,
-   "played": 11,
-   "gd": "-4",
-   "points": 16,
+   "played": 12,
+   "gd": "-3",
+   "points": 19,
+   "league_code": "L1"
+  },
+  "18": {
+   "club_id": "18",
+   "name": "Borussia Mönchengladbach",
+   "rank": 18,
+   "played": 12,
+   "gd": "-16",
+   "points": 5,
    "league_code": "L1"
   },
   "27": {
    "club_id": "27",
    "name": "FC Bayern Münih",
-   "rank": 2,
-   "played": 11,
-   "gd": "20",
-   "points": 23,
+   "rank": 1,
+   "played": 12,
+   "gd": "21",
+   "points": 26,
    "league_code": "L1"
   },
   "79": {
    "club_id": "79",
    "name": "VfB Stuttgart",
-   "rank": 9,
+   "rank": 11,
    "played": 11,
    "gd": "0",
    "points": 14,
@@ -47,12 +47,21 @@
    "points": 7,
    "league_code": "L1"
   },
+  "3": {
+   "club_id": "3",
+   "name": "1.FC Köln",
+   "rank": 12,
+   "played": 12,
+   "gd": "-1",
+   "points": 13,
+   "league_code": "L1"
+  },
   "86": {
    "club_id": "86",
    "name": "SV Werder Bremen",
    "rank": 6,
-   "played": 11,
-   "gd": "6",
+   "played": 12,
+   "gd": "5",
    "points": 19,
    "league_code": "L1"
   },
@@ -60,33 +69,33 @@
    "club_id": "60",
    "name": "SC Freiburg",
    "rank": 3,
-   "played": 11,
+   "played": 12,
    "gd": "11",
-   "points": 23,
+   "points": 24,
    "league_code": "L1"
   },
   "533": {
    "club_id": "533",
    "name": "TSG 1899 Hoffenheim",
-   "rank": 15,
-   "played": 11,
+   "rank": 14,
+   "played": 12,
    "gd": "-6",
-   "points": 12,
+   "points": 13,
    "league_code": "L1"
   },
   "39": {
    "club_id": "39",
    "name": "1.FSV Mainz 05",
-   "rank": 12,
-   "played": 11,
-   "gd": "-2",
-   "points": 13,
+   "rank": 9,
+   "played": 12,
+   "gd": "0",
+   "points": 16,
    "league_code": "L1"
   },
   "16": {
    "club_id": "16",
    "name": "Borussia Dortmund",
-   "rank": 1,
+   "rank": 4,
    "played": 11,
    "gd": "9",
    "points": 24,
@@ -95,7 +104,7 @@
   "64": {
    "club_id": "64",
    "name": "SV 07 Elversberg",
-   "rank": 13,
+   "rank": 15,
    "played": 11,
    "gd": "-7",
    "points": 13,
@@ -104,68 +113,89 @@
   "41": {
    "club_id": "41",
    "name": "Hamburger SV",
-   "rank": 14,
-   "played": 11,
-   "gd": "-14",
-   "points": 13,
-   "league_code": "L1"
-  },
-  "127": {
-   "club_id": "127",
-   "name": "SC Paderborn 07",
-   "rank": 11,
-   "played": 11,
-   "gd": "0",
-   "points": 13,
+   "rank": 10,
+   "played": 12,
+   "gd": "-13",
+   "points": 16,
    "league_code": "L1"
   },
   "15": {
    "club_id": "15",
    "name": "Bayer 04 Leverkusen",
-   "rank": 5,
-   "played": 11,
-   "gd": "8",
-   "points": 22,
+   "rank": 2,
+   "played": 12,
+   "gd": "10",
+   "points": 25,
    "league_code": "L1"
   },
   "167": {
    "club_id": "167",
    "name": "FC Augsburg",
    "rank": 8,
-   "played": 11,
-   "gd": "6",
-   "points": 15,
+   "played": 12,
+   "gd": "8",
+   "points": 18,
    "league_code": "L1"
   },
   "89": {
    "club_id": "89",
    "name": "1.FC Union Berlin",
    "rank": 17,
-   "played": 11,
-   "gd": "-19",
+   "played": 12,
+   "gd": "-20",
    "points": 7,
-   "league_code": "L1"
-  },
-  "3": {
-   "club_id": "3",
-   "name": "1.FC Köln",
-   "rank": 10,
-   "played": 11,
-   "gd": "1",
-   "points": 13,
    "league_code": "L1"
   },
   "23826": {
    "club_id": "23826",
    "name": "RB Leipzig",
-   "rank": 4,
-   "played": 11,
-   "gd": "18",
+   "rank": 5,
+   "played": 12,
+   "gd": "16",
    "points": 22,
+   "league_code": "L1"
+  },
+  "127": {
+   "club_id": "127",
+   "name": "SC Paderborn 07",
+   "rank": 12,
+   "played": 12,
+   "gd": "-1",
+   "points": 13,
    "league_code": "L1"
   }
  },
  "injuries": {
+  "24": [
+   {
+    "name": "Robin Koch",
+    "pos": "Stoper",
+    "reason": "Ameliyat",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Oscar Højlund",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ritsu Doan",
+    "pos": "Sağ Kanat",
+    "reason": "Yaralanma",
+    "mv_eur": 17000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jessic Ngankam",
+    "pos": "Santrafor",
+    "reason": "Uyluk gerilmesi",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   }
+  ],
   "18": [
    {
     "name": "Fritz Fleck",
@@ -210,29 +240,6 @@
     "is_gk": false
    }
   ],
-  "24": [
-   {
-    "name": "Oscar Højlund",
-    "pos": "Merkez Orta Saha",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ritsu Doan",
-    "pos": "Sağ Kanat",
-    "reason": "Yaralanma",
-    "mv_eur": 17000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jessic Ngankam",
-    "pos": "Santrafor",
-    "reason": "Uyluk gerilmesi",
-    "mv_eur": 700000.0,
-    "is_gk": false
-   }
-  ],
   "27": [
    {
     "name": "Alphonso Davies",
@@ -240,13 +247,6 @@
     "reason": "Antrenman eksiği",
     "mv_eur": 45000000.0,
     "is_gk": false
-   },
-   {
-    "name": "Jonas Urbig",
-    "pos": "Kaleci",
-    "reason": "Kafa tası sakatlığı",
-    "mv_eur": 18000000.0,
-    "is_gk": true
    },
    {
     "name": "Dayot Upamecano",
@@ -358,6 +358,57 @@
     "is_gk": false
    }
   ],
+  "3": [
+   {
+    "name": "Joël Schmied",
+    "pos": "Stoper",
+    "reason": "Kas yaralanması",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alessio Castro-Montes",
+    "pos": "Sağ Bek",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Imad Rondic",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 750000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ellyes Skhiri",
+    "pos": "Ön Libero",
+    "reason": "Syndesmosis bağ yırtığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Rav van den Berg",
+    "pos": "Stoper",
+    "reason": "Kas yaralanması",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thijs Dallinga",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Timo Hübers",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
   "86": [
    {
     "name": "Niklas Stark",
@@ -371,6 +422,13 @@
     "pos": "Sağ Kanat",
     "reason": "Kas problemleri",
     "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Skelly Alvero",
+    "pos": "Ön Libero",
+    "reason": "Antrenman eksiği",
+    "mv_eur": 1000000.0,
     "is_gk": false
    },
    {
@@ -603,29 +661,6 @@
     "is_gk": false
    }
   ],
-  "127": [
-   {
-    "name": "Laurin Ulrich",
-    "pos": "Merkez Orta Saha",
-    "reason": "Hasta",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Marcel Hoffmeier",
-    "pos": "Stoper",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Timur Gayret",
-    "pos": "Merkez Orta Saha",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   }
-  ],
   "15": [
    {
     "name": "Robert Andrich",
@@ -730,50 +765,6 @@
     "is_gk": false
    }
   ],
-  "3": [
-   {
-    "name": "Alessio Castro-Montes",
-    "pos": "Sağ Bek",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Imad Rondic",
-    "pos": "Santrafor",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 750000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ellyes Skhiri",
-    "pos": "Ön Libero",
-    "reason": "Syndesmosis bağ yırtığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Rav van den Berg",
-    "pos": "Stoper",
-    "reason": "Kas yaralanması",
-    "mv_eur": 5000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Thijs Dallinga",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 9000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Timo Hübers",
-    "pos": "Stoper",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   }
-  ],
   "23826": [
    {
     "name": "Marc Guiu",
@@ -803,25 +794,18 @@
     "mv_eur": 22000000.0,
     "is_gk": false
    }
+  ],
+  "127": [
+   {
+    "name": "Timur Gayret",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   }
   ]
  },
  "suspensions": {
-  "533": [
-   {
-    "name": "Mats Rots",
-    "pos": "Sol Bek",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Ozan Kabak",
-    "pos": "Stoper",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "21 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "27": [
    {
     "name": "Joshua Kimmich",
@@ -839,8 +823,17 @@
     "until": "20 Ara 2026",
     "is_gk": false
    }
+  ],
+  "533": [
+   {
+    "name": "Ozan Kabak",
+    "pos": "Stoper",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "21 Ara 2026",
+    "is_gk": false
+   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:50:14+00:00"
+ "fetched_utc": "2026-12-06T12:33:00+00:00"
 }

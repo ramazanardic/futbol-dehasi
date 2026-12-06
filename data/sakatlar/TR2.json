@@ -23,16 +23,16 @@
   "44006": {
    "club_id": "44006",
    "name": "Bodrum FK",
-   "rank": 5,
-   "played": 16,
-   "gd": "10",
-   "points": 27,
+   "rank": 4,
+   "played": 17,
+   "gd": "12",
+   "points": 30,
    "league_code": "TR2"
   },
   "74664": {
    "club_id": "74664",
    "name": "Iğdır FK",
-   "rank": 4,
+   "rank": 5,
    "played": 16,
    "gd": "5",
    "points": 29,
@@ -51,9 +51,9 @@
    "club_id": "3211",
    "name": "Batman Petrolspor",
    "rank": 3,
-   "played": 16,
-   "gd": "8",
-   "points": 30,
+   "played": 17,
+   "gd": "10",
+   "points": 33,
    "league_code": "TR2"
   },
   "3207": {
@@ -69,17 +69,17 @@
    "club_id": "20760",
    "name": "Bandırma Spor",
    "rank": 15,
-   "played": 16,
+   "played": 17,
    "gd": "-2",
-   "points": 17,
+   "points": 18,
    "league_code": "TR2"
   },
   "3205": {
    "club_id": "3205",
    "name": "Kayserispor",
    "rank": 2,
-   "played": 16,
-   "gd": "24",
+   "played": 17,
+   "gd": "22",
    "points": 34,
    "league_code": "TR2"
   },
@@ -87,8 +87,8 @@
    "club_id": "12388",
    "name": "Ankara Keçiörengücü",
    "rank": 6,
-   "played": 16,
-   "gd": "9",
+   "played": 17,
+   "gd": "7",
    "points": 27,
    "league_code": "TR2"
   },
@@ -141,8 +141,8 @@
    "club_id": "24245",
    "name": "Ümraniyespor",
    "rank": 13,
-   "played": 15,
-   "gd": "4",
+   "played": 16,
+   "gd": "3",
    "points": 19,
    "league_code": "TR2"
   },
@@ -150,9 +150,9 @@
    "club_id": "48913",
    "name": "Manisa FK",
    "rank": 14,
-   "played": 16,
+   "played": 17,
    "gd": "-1",
-   "points": 17,
+   "points": 18,
    "league_code": "TR2"
   },
   "3173": {
@@ -177,9 +177,9 @@
    "club_id": "924",
    "name": "İstanbulspor",
    "rank": 19,
-   "played": 16,
-   "gd": "-23",
-   "points": 8,
+   "played": 17,
+   "gd": "-22",
+   "points": 11,
    "league_code": "TR2"
   }
  },
@@ -293,31 +293,6 @@
   ]
  },
  "suspensions": {
-  "924": [
-   {
-    "name": "Dijlan Aydın",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "20760": [
-   {
-    "name": "Emirhan Ayhan",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Hakan Bilgiç",
-    "pos": "Sağ Bek",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "3211": [
    {
     "name": "Pedrinho",
@@ -375,6 +350,22 @@
     "is_gk": false
    }
   ],
+  "48913": [
+   {
+    "name": "Kadir Kaan Yurdakul",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı kart cezalısı",
+    "until": "12 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Christophe Hérelle",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "12 Ara 2026",
+    "is_gk": false
+   }
+  ],
   "2378": [
    {
     "name": "İsa Güler",
@@ -395,5 +386,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:54:48+00:00"
+ "fetched_utc": "2026-12-06T12:37:50+00:00"
 }

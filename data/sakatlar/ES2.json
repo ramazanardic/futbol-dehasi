@@ -5,25 +5,25 @@
   "1533": {
    "club_id": "1533",
    "name": "Eibar",
-   "rank": 5,
-   "played": 15,
+   "rank": 4,
+   "played": 16,
    "gd": "9",
-   "points": 27,
+   "points": 28,
    "league_code": "ES2"
   },
   "10718": {
    "club_id": "10718",
    "name": "FC Andorra",
    "rank": 21,
-   "played": 15,
-   "gd": "-11",
-   "points": 11,
+   "played": 16,
+   "gd": "-10",
+   "points": 14,
    "league_code": "ES2"
   },
   "8733": {
    "club_id": "8733",
    "name": "Celta Fortuna",
-   "rank": 18,
+   "rank": 19,
    "played": 16,
    "gd": "-7",
    "points": 15,
@@ -51,8 +51,8 @@
    "club_id": "2497",
    "name": "Real Oviedo",
    "rank": 12,
-   "played": 16,
-   "gd": "-1",
+   "played": 17,
+   "gd": "-2",
    "points": 22,
    "league_code": "ES2"
   },
@@ -60,9 +60,9 @@
    "club_id": "11422",
    "name": "CE Sabadell FC",
    "rank": 13,
-   "played": 16,
+   "played": 17,
    "gd": "-1",
-   "points": 20,
+   "points": 21,
    "league_code": "ES2"
   },
   "1532": {
@@ -77,10 +77,10 @@
   "9899": {
    "club_id": "9899",
    "name": "Real Sociedad B",
-   "rank": 20,
-   "played": 16,
-   "gd": "-12",
-   "points": 13,
+   "rank": 18,
+   "played": 17,
+   "gd": "-10",
+   "points": 16,
    "league_code": "ES2"
   },
   "993": {
@@ -105,15 +105,15 @@
    "club_id": "648",
    "name": "CD Tenerife",
    "rank": 15,
-   "played": 15,
+   "played": 16,
    "gd": "-4",
-   "points": 19,
+   "points": 20,
    "league_code": "ES2"
   },
   "2687": {
    "club_id": "2687",
    "name": "Cádiz CF",
-   "rank": 19,
+   "rank": 20,
    "played": 16,
    "gd": "-1",
    "points": 14,
@@ -140,7 +140,7 @@
   "12321": {
    "club_id": "12321",
    "name": "Girona FC",
-   "rank": 4,
+   "rank": 5,
    "played": 16,
    "gd": "11",
    "points": 27,
@@ -177,17 +177,17 @@
    "club_id": "12567",
    "name": "CD Eldense",
    "rank": 14,
-   "played": 16,
+   "played": 17,
    "gd": "-5",
-   "points": 20,
+   "points": 21,
    "league_code": "ES2"
   },
   "1244": {
    "club_id": "1244",
    "name": "CD Leganés",
    "rank": 16,
-   "played": 16,
-   "gd": "-8",
+   "played": 17,
+   "gd": "-10",
    "points": 19,
    "league_code": "ES2"
   },
@@ -377,15 +377,6 @@
   ]
  },
  "suspensions": {
-  "12567": [
-   {
-    "name": "Jesús Clemente",
-    "pos": "Sağ Bek",
-    "reason": "Sarı kart cezalısı",
-    "until": "6 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "16795": [
    {
     "name": "Rubén Alcaraz",
@@ -442,5 +433,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:50:55+00:00"
+ "fetched_utc": "2026-12-06T12:33:44+00:00"
 }

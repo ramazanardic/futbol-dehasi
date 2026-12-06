@@ -6,9 +6,9 @@
    "club_id": "238",
    "name": "Lech Poznan",
    "rank": 1,
-   "played": 15,
+   "played": 16,
    "gd": "19",
-   "points": 35,
+   "points": 36,
    "league_code": "PL1"
   },
   "428": {
@@ -24,45 +24,36 @@
    "club_id": "255",
    "name": "Legia Varşova",
    "rank": 3,
-   "played": 16,
+   "played": 17,
    "gd": "13",
-   "points": 30,
-   "league_code": "PL1"
-  },
-  "168": {
-   "club_id": "168",
-   "name": "Zaglebie Lubin",
-   "rank": 7,
-   "played": 16,
-   "gd": "1",
-   "points": 26,
+   "points": 31,
    "league_code": "PL1"
   },
   "7154": {
    "club_id": "7154",
    "name": "Radomiak Radom",
    "rank": 16,
-   "played": 16,
-   "gd": "-13",
+   "played": 17,
+   "gd": "-15",
    "points": 15,
    "league_code": "PL1"
   },
   "3527": {
    "club_id": "3527",
    "name": "Motor Lublin",
-   "rank": 10,
-   "played": 16,
+   "rank": 11,
+   "played": 17,
    "gd": "-3",
-   "points": 20,
+   "points": 21,
    "league_code": "PL1"
   },
   "9644": {
    "club_id": "9644",
    "name": "Raków Częstochowa",
-   "rank": 14,
-   "played": 16,
-   "gd": "-7",
-   "points": 15,
+   "rank": 13,
+   "played": 17,
+   "gd": "-5",
+   "points": 18,
    "league_code": "PL1"
   },
   "759": {
@@ -77,28 +68,19 @@
   "324": {
    "club_id": "324",
    "name": "Pogon Szczecin",
-   "rank": 5,
+   "rank": 6,
    "played": 15,
    "gd": "7",
    "points": 27,
-   "league_code": "PL1"
-  },
-  "88": {
-   "club_id": "88",
-   "name": "Widzew Lodz",
-   "rank": 13,
-   "played": 16,
-   "gd": "1",
-   "points": 17,
    "league_code": "PL1"
   },
   "6110": {
    "club_id": "6110",
    "name": "Korona Kielce",
    "rank": 12,
-   "played": 16,
-   "gd": "-10",
-   "points": 18,
+   "played": 17,
+   "gd": "-9",
+   "points": 21,
    "league_code": "PL1"
   },
   "2118": {
@@ -113,27 +95,45 @@
   "5689": {
    "club_id": "5689",
    "name": "Cracovia",
-   "rank": 11,
-   "played": 16,
-   "gd": "-4",
-   "points": 18,
+   "rank": 10,
+   "played": 17,
+   "gd": "-2",
+   "points": 21,
+   "league_code": "PL1"
+  },
+  "88": {
+   "club_id": "88",
+   "name": "Widzew Lodz",
+   "rank": 14,
+   "played": 17,
+   "gd": "-1",
+   "points": 17,
    "league_code": "PL1"
   },
   "6112": {
    "club_id": "6112",
    "name": "Piast Gliwice",
-   "rank": 4,
+   "rank": 5,
    "played": 16,
    "gd": "7",
    "points": 28,
    "league_code": "PL1"
   },
+  "168": {
+   "club_id": "168",
+   "name": "Zaglebie Lubin",
+   "rank": 4,
+   "played": 17,
+   "gd": "2",
+   "points": 29,
+   "league_code": "PL1"
+  },
   "422": {
    "club_id": "422",
    "name": "Wisla Krakow",
-   "rank": 6,
-   "played": 16,
-   "gd": "3",
+   "rank": 7,
+   "played": 17,
+   "gd": "2",
    "points": 26,
    "league_code": "PL1"
   },
@@ -141,9 +141,9 @@
    "club_id": "6456",
    "name": "GKS Katowice",
    "rank": 8,
-   "played": 16,
+   "played": 17,
    "gd": "7",
-   "points": 24,
+   "points": 25,
    "league_code": "PL1"
   },
   "2300": {
@@ -159,9 +159,14 @@
    "club_id": "30974",
    "name": "Wieczysta Krakow",
    "rank": 18,
-   "played": 16,
-   "gd": "-11",
+   "played": 17,
+   "gd": "-12",
    "points": 11,
+   "league_code": "PL1"
+  },
+  "6107": {
+   "club_id": "6107",
+   "name": "Arka Gdynia",
    "league_code": "PL1"
   }
  },
@@ -225,15 +230,6 @@
     "pos": "On Numara",
     "reason": "Diz sorunu",
     "mv_eur": 1000000.0,
-    "is_gk": false
-   }
-  ],
-  "168": [
-   {
-    "name": "Marcel Regula",
-    "pos": "On Numara",
-    "reason": "Diz sorunu",
-    "mv_eur": 7000000.0,
     "is_gk": false
    }
   ],
@@ -317,36 +313,6 @@
     "is_gk": false
    }
   ],
-  "88": [
-   {
-    "name": "Mariusz Fornalczyk",
-    "pos": "Sol Kanat",
-    "reason": "Kas yaralanması",
-    "mv_eur": 900000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Carlos Isaac",
-    "pos": "Sağ Bek",
-    "reason": "Yan bağlar sakatlığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lukas Lerager",
-    "pos": "Ön Libero",
-    "reason": "Aşil tendonunda kısmi yırtık",
-    "mv_eur": 400000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Szymon Czyż",
-    "pos": "Ön Libero",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 300000.0,
-    "is_gk": false
-   }
-  ],
   "6110": [
    {
     "name": "Ondrej Lingr",
@@ -371,6 +337,29 @@
     "pos": "On Numara",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "88": [
+   {
+    "name": "Carlos Isaac",
+    "pos": "Sağ Bek",
+    "reason": "Yan bağlar sakatlığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lukas Lerager",
+    "pos": "Ön Libero",
+    "reason": "Aşil tendonunda kısmi yırtık",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Szymon Czyż",
+    "pos": "Ön Libero",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 300000.0,
     "is_gk": false
    }
   ],
@@ -419,10 +408,53 @@
     "is_gk": false
    },
    {
+    "name": "Dominik Baumgartner",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   },
+   {
     "name": "Mateusz Klich",
     "pos": "Ön Libero",
     "reason": "Kırmızı kart cezalısı",
     "until": "8 Şub 2027",
+    "is_gk": false
+   }
+  ],
+  "30974": [
+   {
+    "name": "Aleksandar Djermanovic",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "422": [
+   {
+    "name": "Kacper Duda",
+    "pos": "Ön Libero",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "6107": [
+   {
+    "name": "Konrad Gruszkowski",
+    "pos": "Sağ Bek",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "168": [
+   {
+    "name": "Jakub Sypek",
+    "pos": "On Numara",
+    "reason": "Sarı kart cezalısı",
+    "until": "15 Ara 2026",
     "is_gk": false
    }
   ],
@@ -437,5 +469,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:53:43+00:00"
+ "fetched_utc": "2026-12-06T12:36:38+00:00"
 }

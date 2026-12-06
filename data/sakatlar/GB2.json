@@ -2,30 +2,66 @@
  "code": "GB2",
  "ok": true,
  "clubs": {
-  "22": {
-   "club_id": "22",
-   "name": "Derby County",
-   "rank": 24,
-   "played": 18,
-   "gd": "-21",
-   "points": 11,
+  "698": {
+   "club_id": "698",
+   "name": "Bristol City",
+   "rank": 19,
+   "played": 19,
+   "gd": "-13",
+   "points": 19,
+   "league_code": "GB2"
+  },
+  "603": {
+   "club_id": "603",
+   "name": "Cardiff City",
+   "rank": 18,
+   "played": 19,
+   "gd": "-7",
+   "points": 21,
+   "league_code": "GB2"
+  },
+  "1123": {
+   "club_id": "1123",
+   "name": "Norwich City",
+   "rank": 12,
+   "played": 19,
+   "gd": "9",
+   "points": 27,
    "league_code": "GB2"
   },
   "164": {
    "club_id": "164",
    "name": "Blackburn Rovers",
-   "rank": 9,
-   "played": 18,
-   "gd": "1",
+   "rank": 11,
+   "played": 19,
+   "gd": "-1",
    "points": 28,
+   "league_code": "GB2"
+  },
+  "1112": {
+   "club_id": "1112",
+   "name": "Wrexham AFC",
+   "rank": 13,
+   "played": 19,
+   "gd": "0",
+   "points": 26,
+   "league_code": "GB2"
+  },
+  "22": {
+   "club_id": "22",
+   "name": "Derby County",
+   "rank": 24,
+   "played": 19,
+   "gd": "-21",
+   "points": 12,
    "league_code": "GB2"
   },
   "180": {
    "club_id": "180",
    "name": "Southampton FC",
-   "rank": 6,
-   "played": 18,
-   "gd": "18",
+   "rank": 7,
+   "played": 19,
+   "gd": "15",
    "points": 31,
    "league_code": "GB2"
   },
@@ -33,107 +69,98 @@
    "club_id": "355",
    "name": "Bolton Wanderers",
    "rank": 15,
-   "played": 18,
-   "gd": "-9",
-   "points": 21,
+   "played": 19,
+   "gd": "-7",
+   "points": 24,
    "league_code": "GB2"
   },
   "1132": {
    "club_id": "1132",
    "name": "Burnley FC",
-   "rank": 22,
-   "played": 18,
-   "gd": "-10",
-   "points": 14,
-   "league_code": "GB2"
-  },
-  "1123": {
-   "club_id": "1123",
-   "name": "Norwich City",
-   "rank": 12,
-   "played": 18,
-   "gd": "9",
-   "points": 26,
+   "rank": 20,
+   "played": 19,
+   "gd": "-9",
+   "points": 17,
    "league_code": "GB2"
   },
   "543": {
    "club_id": "543",
    "name": "Wolverhampton Wanderers",
-   "rank": 2,
-   "played": 18,
-   "gd": "12",
-   "points": 35,
+   "rank": 1,
+   "played": 19,
+   "gd": "15",
+   "points": 38,
    "league_code": "GB2"
   },
   "466": {
    "club_id": "466",
    "name": "Preston North End",
    "rank": 23,
-   "played": 18,
-   "gd": "-13",
+   "played": 19,
+   "gd": "-14",
    "points": 13,
    "league_code": "GB2"
   },
   "641": {
    "club_id": "641",
    "name": "Middlesbrough",
-   "rank": 1,
-   "played": 18,
+   "rank": 4,
+   "played": 19,
    "gd": "12",
-   "points": 35,
+   "points": 36,
    "league_code": "GB2"
   },
   "358": {
    "club_id": "358",
    "name": "Charlton Athletic",
    "rank": 16,
-   "played": 18,
-   "gd": "-8",
-   "points": 20,
+   "played": 19,
+   "gd": "-7",
+   "points": 23,
    "league_code": "GB2"
   },
   "2288": {
    "club_id": "2288",
    "name": "Swansea City",
-   "rank": 7,
-   "played": 18,
-   "gd": "6",
-   "points": 30,
+   "rank": 5,
+   "played": 19,
+   "gd": "8",
+   "points": 33,
    "league_code": "GB2"
   },
   "350": {
    "club_id": "350",
    "name": "Sheffield United",
-   "rank": 11,
-   "played": 18,
+   "rank": 10,
+   "played": 19,
    "gd": "6",
-   "points": 27,
+   "points": 28,
    "league_code": "GB2"
   },
   "1198": {
    "club_id": "1198",
    "name": "Lincoln City",
-   "rank": 21,
-   "played": 18,
-   "gd": "-16",
+   "rank": 22,
+   "played": 19,
+   "gd": "-17",
    "points": 16,
    "league_code": "GB2"
   },
   "1028": {
    "club_id": "1028",
    "name": "FC Millwall",
-   "rank": 18,
-   "played": 18,
-   "gd": "-7",
-   "points": 18,
+   "rank": 17,
+   "played": 19,
+   "gd": "-6",
+   "points": 21,
    "league_code": "GB2"
   },
   "1010": {
    "club_id": "1010",
    "name": "Watford FC",
-   "rank": 20,
-   "played": 18,
-   "gd": "-15",
+   "rank": 21,
+   "played": 19,
+   "gd": "-16",
    "points": 16,
    "league_code": "GB2"
   },
@@ -141,85 +168,173 @@
    "club_id": "1020",
    "name": "FC Portsmouth",
    "rank": 13,
-   "played": 18,
-   "gd": "2",
+   "played": 19,
+   "gd": "0",
    "points": 26,
    "league_code": "GB2"
   },
   "337": {
    "club_id": "337",
    "name": "Birmingham City",
-   "rank": 5,
-   "played": 18,
-   "gd": "13",
+   "rank": 6,
+   "played": 19,
+   "gd": "12",
    "points": 32,
-   "league_code": "GB2"
-  },
-  "603": {
-   "club_id": "603",
-   "name": "Cardiff City",
-   "rank": 19,
-   "played": 18,
-   "gd": "-8",
-   "points": 18,
    "league_code": "GB2"
   },
   "984": {
    "club_id": "984",
    "name": "West Bromwich",
-   "rank": 3,
-   "played": 18,
-   "gd": "11",
-   "points": 35,
-   "league_code": "GB2"
-  },
-  "1112": {
-   "club_id": "1112",
-   "name": "Wrexham AFC",
-   "rank": 14,
-   "played": 18,
-   "gd": "0",
-   "points": 25,
+   "rank": 2,
+   "played": 19,
+   "gd": "13",
+   "points": 38,
    "league_code": "GB2"
   },
   "512": {
    "club_id": "512",
    "name": "Stoke City",
-   "rank": 4,
-   "played": 18,
-   "gd": "7",
-   "points": 35,
-   "league_code": "GB2"
-  },
-  "698": {
-   "club_id": "698",
-   "name": "Bristol City",
-   "rank": 17,
-   "played": 18,
-   "gd": "-11",
-   "points": 19,
+   "rank": 3,
+   "played": 19,
+   "gd": "8",
+   "points": 38,
    "league_code": "GB2"
   },
   "1039": {
    "club_id": "1039",
    "name": "Queens Park Rangers",
    "rank": 8,
-   "played": 18,
-   "gd": "7",
+   "played": 19,
+   "gd": "6",
    "points": 29,
    "league_code": "GB2"
   },
   "379": {
    "club_id": "379",
    "name": "West Ham United",
-   "rank": 10,
-   "played": 18,
+   "rank": 9,
+   "played": 19,
    "gd": "14",
-   "points": 27,
+   "points": 28,
    "league_code": "GB2"
   }
  },
  "injuries": {
+  "698": [
+   {
+    "name": "Lorent Tolaj",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Cameron Pring",
+    "pos": "Sol Bek",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   }
+  ],
+  "603": [
+   {
+    "name": "Isaak Davies",
+    "pos": "Sol Kanat",
+    "reason": "Kas yaralanması",
+    "mv_eur": 900000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dylan Lawlor",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   }
+  ],
+  "1123": [
+   {
+    "name": "Oscar Schwartau",
+    "pos": "On Numara",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Pelle Mattsson",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk problemi",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mohamed Touré",
+    "pos": "Santrafor",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Papa Amadou Diallo",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ali Ahmed",
+    "pos": "Orta Saha Sol",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   }
+  ],
+  "164": [
+   {
+    "name": "Mathias Jørgensen",
+    "pos": "Sağ Kanat",
+    "reason": "Kas yaralanması",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Balázs Tóth",
+    "pos": "Kaleci",
+    "reason": "Kol kırığı",
+    "mv_eur": 1000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Augustus Kargbo",
+    "pos": "Forvet Arkası",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "1112": [
+   {
+    "name": "Ben Sheaf",
+    "pos": "Ön Libero",
+    "reason": "Kas yaralanması",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sam Smith",
+    "pos": "Santrafor",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sebastian Revan",
+    "pos": "Sol Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
   "22": [
    {
     "name": "Henrik Meister",
@@ -275,22 +390,6 @@
     "pos": "Santrafor",
     "reason": "Aşil tendonunda kısmi yırtık",
     "mv_eur": 8000000.0,
-    "is_gk": false
-   }
-  ],
-  "164": [
-   {
-    "name": "Balázs Tóth",
-    "pos": "Kaleci",
-    "reason": "Kol kırığı",
-    "mv_eur": 1000000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Augustus Kargbo",
-    "pos": "Forvet Arkası",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 800000.0,
     "is_gk": false
    }
   ],
@@ -360,36 +459,6 @@
     "pos": "Stoper",
     "reason": "Diz sakatlığı",
     "mv_eur": 7000000.0,
-    "is_gk": false
-   }
-  ],
-  "1123": [
-   {
-    "name": "Pelle Mattsson",
-    "pos": "Merkez Orta Saha",
-    "reason": "Uyluk problemi",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mohamed Touré",
-    "pos": "Santrafor",
-    "reason": "Omuz sakatlığı",
-    "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Papa Amadou Diallo",
-    "pos": "Sol Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 3500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ali Ahmed",
-    "pos": "Orta Saha Sol",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 4000000.0,
     "is_gk": false
    }
   ],
@@ -569,30 +638,12 @@
     "is_gk": false
    }
   ],
-  "603": [
-   {
-    "name": "Dylan Lawlor",
-    "pos": "Stoper",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 1800000.0,
-    "is_gk": false
-   }
-  ],
   "984": [
    {
     "name": "Mikey Johnston",
     "pos": "Sol Kanat",
     "reason": "Stres kırığı",
     "mv_eur": 3200000.0,
-    "is_gk": false
-   }
-  ],
-  "1112": [
-   {
-    "name": "Sebastian Revan",
-    "pos": "Sol Bek",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 500000.0,
     "is_gk": false
    }
   ],
@@ -604,18 +655,9 @@
     "mv_eur": 2500000.0,
     "is_gk": false
    }
-  ],
-  "698": [
-   {
-    "name": "Cameron Pring",
-    "pos": "Sol Bek",
-    "reason": "Ayak bileği sakatlığı",
-    "mv_eur": 1800000.0,
-    "is_gk": false
-   }
   ]
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:50:00+00:00"
+ "fetched_utc": "2026-12-06T12:32:50+00:00"
 }
