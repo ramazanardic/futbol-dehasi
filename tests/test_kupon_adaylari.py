@@ -33,7 +33,9 @@ def test_reports_missing_evidence_and_prior_only_without_inventing_odds(tmp_path
     ranked.render_candidates(tmp_path, now)
     text = (tmp_path / "bahis_turu_adaylari.md").read_text(encoding="utf-8")
     scope = json.loads((tmp_path / "bahis_turu_arastirma_kapsami.json").read_text(encoding="utf-8"))
-    assert text.count("## ") == 9
+    assert text.count("## ") == 11
+    assert "## Özel analiz: maçın net skoru" in text
+    assert "## Özel analiz: 6+ gol (5,5 Üst)" in text
     assert "## Maç sonu beraberlik" in text and "· MS 0 ·" in text
     assert "simülasyon %99" not in text and "Yüzde üretilmedi" in text
     assert len(scope["maclar"]) == 4 and any("başlama saati" in m["durum"] for m in scope["maclar"])

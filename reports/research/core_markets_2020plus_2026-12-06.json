@@ -1,0 +1,779 @@
+{
+  "scope": "2020+ offline settled archive, same matches per comparison",
+  "cutoff_exclusive": "2026-12-06",
+  "duplicate_fixture_rows_excluded": 0,
+  "eligible_fixtures": 75690,
+  "market_note": "Archive Pinnacle price fields without verified quote observation time; no closing fields; no direct KG price.",
+  "brier_convention": "sum across mutually exclusive outcomes",
+  "promotion_allowed": false,
+  "overall": {
+    "1X2": {
+      "football": {
+        "league": {
+          "n": 75690,
+          "accuracy": 0.433373,
+          "brier": 0.650892,
+          "log_loss": 1.075403
+        },
+        "team": {
+          "n": 75690,
+          "accuracy": 0.476311,
+          "brier": 0.622124,
+          "log_loss": 1.035754
+        }
+      },
+      "paired_pinnacle": {
+        "n": 39977,
+        "market": {
+          "n": 39977,
+          "accuracy": 0.50474,
+          "brier": 0.597586,
+          "log_loss": 0.999854
+        },
+        "team": {
+          "n": 39977,
+          "accuracy": 0.478625,
+          "brier": 0.618638,
+          "log_loss": 1.030801
+        },
+        "league": {
+          "n": 39977,
+          "accuracy": 0.428221,
+          "brier": 0.652373,
+          "log_loss": 1.077446
+        }
+      }
+    },
+    "2.5 Alt/Üst": {
+      "football": {
+        "league": {
+          "n": 75690,
+          "accuracy": 0.548408,
+          "brier": 0.493186,
+          "log_loss": 0.686297
+        },
+        "team": {
+          "n": 75690,
+          "accuracy": 0.550813,
+          "brier": 0.500525,
+          "log_loss": 0.69487
+        }
+      },
+      "paired_pinnacle": {
+        "n": 39889,
+        "market": {
+          "n": 39889,
+          "accuracy": 0.570007,
+          "brier": 0.484077,
+          "log_loss": 0.676947
+        },
+        "team": {
+          "n": 39889,
+          "accuracy": 0.549124,
+          "brier": 0.501814,
+          "log_loss": 0.696212
+        },
+        "league": {
+          "n": 39889,
+          "accuracy": 0.543383,
+          "brier": 0.495165,
+          "log_loss": 0.688307
+        }
+      }
+    },
+    "KG Var/Yok": {
+      "football": {
+        "league": {
+          "n": 75690,
+          "accuracy": 0.537905,
+          "brier": 0.496149,
+          "log_loss": 0.689306
+        },
+        "team": {
+          "n": 75690,
+          "accuracy": 0.530625,
+          "brier": 0.503512,
+          "log_loss": 0.697191
+        }
+      },
+      "paired_pinnacle": {
+        "n": 0,
+        "reason": "no direct BTTS odds field"
+      }
+    }
+  },
+  "by_year": {
+    "2020": {
+      "1X2": {
+        "football": {
+          "league": {
+            "n": 8579,
+            "accuracy": 0.417298,
+            "brier": 0.655738,
+            "log_loss": 1.08214
+          },
+          "team": {
+            "n": 8579,
+            "accuracy": 0.463224,
+            "brier": 0.630987,
+            "log_loss": 1.048554
+          }
+        },
+        "paired_pinnacle": {
+          "n": 5404,
+          "market": {
+            "n": 5404,
+            "accuracy": 0.491673,
+            "brier": 0.608454,
+            "log_loss": 1.015906
+          },
+          "team": {
+            "n": 5404,
+            "accuracy": 0.46336,
+            "brier": 0.628955,
+            "log_loss": 1.045646
+          },
+          "league": {
+            "n": 5404,
+            "accuracy": 0.415433,
+            "brier": 0.656542,
+            "log_loss": 1.083312
+          }
+        }
+      },
+      "2.5 Alt/Üst": {
+        "football": {
+          "league": {
+            "n": 8579,
+            "accuracy": 0.551346,
+            "brier": 0.493892,
+            "log_loss": 0.687045
+          },
+          "team": {
+            "n": 8579,
+            "accuracy": 0.546567,
+            "brier": 0.503565,
+            "log_loss": 0.698362
+          }
+        },
+        "paired_pinnacle": {
+          "n": 5404,
+          "market": {
+            "n": 5404,
+            "accuracy": 0.572354,
+            "brier": 0.483188,
+            "log_loss": 0.676052
+          },
+          "team": {
+            "n": 5404,
+            "accuracy": 0.545892,
+            "brier": 0.501817,
+            "log_loss": 0.696435
+          },
+          "league": {
+            "n": 5404,
+            "accuracy": 0.552924,
+            "brier": 0.493274,
+            "log_loss": 0.686409
+          }
+        }
+      },
+      "KG Var/Yok": {
+        "football": {
+          "league": {
+            "n": 8579,
+            "accuracy": 0.529199,
+            "brier": 0.498004,
+            "log_loss": 0.691201
+          },
+          "team": {
+            "n": 8579,
+            "accuracy": 0.52104,
+            "brier": 0.506149,
+            "log_loss": 0.699967
+          }
+        },
+        "paired_pinnacle": {
+          "n": 0,
+          "reason": "no direct BTTS odds field"
+        }
+      }
+    },
+    "2021": {
+      "1X2": {
+        "football": {
+          "league": {
+            "n": 11987,
+            "accuracy": 0.422875,
+            "brier": 0.653429,
+            "log_loss": 1.079009
+          },
+          "team": {
+            "n": 11987,
+            "accuracy": 0.472011,
+            "brier": 0.624209,
+            "log_loss": 1.038684
+          }
+        },
+        "paired_pinnacle": {
+          "n": 7543,
+          "market": {
+            "n": 7543,
+            "accuracy": 0.502187,
+            "brier": 0.600303,
+            "log_loss": 1.003829
+          },
+          "team": {
+            "n": 7543,
+            "accuracy": 0.474347,
+            "brier": 0.620835,
+            "log_loss": 1.033754
+          },
+          "league": {
+            "n": 7543,
+            "accuracy": 0.41681,
+            "brier": 0.65479,
+            "log_loss": 1.080713
+          }
+        }
+      },
+      "2.5 Alt/Üst": {
+        "football": {
+          "league": {
+            "n": 11987,
+            "accuracy": 0.547426,
+            "brier": 0.494041,
+            "log_loss": 0.687176
+          },
+          "team": {
+            "n": 11987,
+            "accuracy": 0.552098,
+            "brier": 0.501378,
+            "log_loss": 0.695866
+          }
+        },
+        "paired_pinnacle": {
+          "n": 7537,
+          "market": {
+            "n": 7537,
+            "accuracy": 0.564681,
+            "brier": 0.486795,
+            "log_loss": 0.679704
+          },
+          "team": {
+            "n": 7537,
+            "accuracy": 0.551015,
+            "brier": 0.502971,
+            "log_loss": 0.697606
+          },
+          "league": {
+            "n": 7537,
+            "accuracy": 0.544248,
+            "brier": 0.494678,
+            "log_loss": 0.687826
+          }
+        }
+      },
+      "KG Var/Yok": {
+        "football": {
+          "league": {
+            "n": 11987,
+            "accuracy": 0.529574,
+            "brier": 0.497216,
+            "log_loss": 0.690376
+          },
+          "team": {
+            "n": 11987,
+            "accuracy": 0.532911,
+            "brier": 0.504351,
+            "log_loss": 0.698079
+          }
+        },
+        "paired_pinnacle": {
+          "n": 0,
+          "reason": "no direct BTTS odds field"
+        }
+      }
+    },
+    "2022": {
+      "1X2": {
+        "football": {
+          "league": {
+            "n": 11147,
+            "accuracy": 0.432314,
+            "brier": 0.651439,
+            "log_loss": 1.076206
+          },
+          "team": {
+            "n": 11147,
+            "accuracy": 0.476272,
+            "brier": 0.620242,
+            "log_loss": 1.0334
+          }
+        },
+        "paired_pinnacle": {
+          "n": 6840,
+          "market": {
+            "n": 6840,
+            "accuracy": 0.505409,
+            "brier": 0.594279,
+            "log_loss": 0.995722
+          },
+          "team": {
+            "n": 6840,
+            "accuracy": 0.479386,
+            "brier": 0.616408,
+            "log_loss": 1.027818
+          },
+          "league": {
+            "n": 6840,
+            "accuracy": 0.430409,
+            "brier": 0.651576,
+            "log_loss": 1.076287
+          }
+        }
+      },
+      "2.5 Alt/Üst": {
+        "football": {
+          "league": {
+            "n": 11147,
+            "accuracy": 0.550641,
+            "brier": 0.494306,
+            "log_loss": 0.687443
+          },
+          "team": {
+            "n": 11147,
+            "accuracy": 0.548578,
+            "brier": 0.501515,
+            "log_loss": 0.695912
+          }
+        },
+        "paired_pinnacle": {
+          "n": 6824,
+          "market": {
+            "n": 6824,
+            "accuracy": 0.567849,
+            "brier": 0.484792,
+            "log_loss": 0.677694
+          },
+          "team": {
+            "n": 6824,
+            "accuracy": 0.543962,
+            "brier": 0.502407,
+            "log_loss": 0.696731
+          },
+          "league": {
+            "n": 6824,
+            "accuracy": 0.549678,
+            "brier": 0.494877,
+            "log_loss": 0.688011
+          }
+        }
+      },
+      "KG Var/Yok": {
+        "football": {
+          "league": {
+            "n": 11147,
+            "accuracy": 0.53548,
+            "brier": 0.496974,
+            "log_loss": 0.690128
+          },
+          "team": {
+            "n": 11147,
+            "accuracy": 0.530995,
+            "brier": 0.504851,
+            "log_loss": 0.69855
+          }
+        },
+        "paired_pinnacle": {
+          "n": 0,
+          "reason": "no direct BTTS odds field"
+        }
+      }
+    },
+    "2023": {
+      "1X2": {
+        "football": {
+          "league": {
+            "n": 11630,
+            "accuracy": 0.44626,
+            "brier": 0.646924,
+            "log_loss": 1.069864
+          },
+          "team": {
+            "n": 11630,
+            "accuracy": 0.484007,
+            "brier": 0.615554,
+            "log_loss": 1.026076
+          }
+        },
+        "paired_pinnacle": {
+          "n": 7226,
+          "market": {
+            "n": 7226,
+            "accuracy": 0.516053,
+            "brier": 0.591193,
+            "log_loss": 0.990206
+          },
+          "team": {
+            "n": 7226,
+            "accuracy": 0.491697,
+            "brier": 0.610761,
+            "log_loss": 1.019324
+          },
+          "league": {
+            "n": 7226,
+            "accuracy": 0.444921,
+            "brier": 0.647304,
+            "log_loss": 1.070307
+          }
+        }
+      },
+      "2.5 Alt/Üst": {
+        "football": {
+          "league": {
+            "n": 11630,
+            "accuracy": 0.551247,
+            "brier": 0.492546,
+            "log_loss": 0.685649
+          },
+          "team": {
+            "n": 11630,
+            "accuracy": 0.560619,
+            "brier": 0.497544,
+            "log_loss": 0.691788
+          }
+        },
+        "paired_pinnacle": {
+          "n": 7208,
+          "market": {
+            "n": 7208,
+            "accuracy": 0.577275,
+            "brier": 0.481412,
+            "log_loss": 0.67426
+          },
+          "team": {
+            "n": 7208,
+            "accuracy": 0.562014,
+            "brier": 0.498252,
+            "log_loss": 0.692617
+          },
+          "league": {
+            "n": 7208,
+            "accuracy": 0.547863,
+            "brier": 0.493595,
+            "log_loss": 0.686732
+          }
+        }
+      },
+      "KG Var/Yok": {
+        "football": {
+          "league": {
+            "n": 11630,
+            "accuracy": 0.528977,
+            "brier": 0.498516,
+            "log_loss": 0.6917
+          },
+          "team": {
+            "n": 11630,
+            "accuracy": 0.527343,
+            "brier": 0.504484,
+            "log_loss": 0.698206
+          }
+        },
+        "paired_pinnacle": {
+          "n": 0,
+          "reason": "no direct BTTS odds field"
+        }
+      }
+    },
+    "2024": {
+      "1X2": {
+        "football": {
+          "league": {
+            "n": 11325,
+            "accuracy": 0.436291,
+            "brier": 0.650794,
+            "log_loss": 1.075431
+          },
+          "team": {
+            "n": 11325,
+            "accuracy": 0.475585,
+            "brier": 0.622602,
+            "log_loss": 1.035995
+          }
+        },
+        "paired_pinnacle": {
+          "n": 6878,
+          "market": {
+            "n": 6878,
+            "accuracy": 0.506833,
+            "brier": 0.595116,
+            "log_loss": 0.995967
+          },
+          "team": {
+            "n": 6878,
+            "accuracy": 0.48139,
+            "brier": 0.614733,
+            "log_loss": 1.025137
+          },
+          "league": {
+            "n": 6878,
+            "accuracy": 0.432539,
+            "brier": 0.651851,
+            "log_loss": 1.076952
+          }
+        }
+      },
+      "2.5 Alt/Üst": {
+        "football": {
+          "league": {
+            "n": 11325,
+            "accuracy": 0.546578,
+            "brier": 0.492526,
+            "log_loss": 0.685615
+          },
+          "team": {
+            "n": 11325,
+            "accuracy": 0.555497,
+            "brier": 0.49795,
+            "log_loss": 0.69218
+          }
+        },
+        "paired_pinnacle": {
+          "n": 6847,
+          "market": {
+            "n": 6847,
+            "accuracy": 0.575727,
+            "brier": 0.48159,
+            "log_loss": 0.674411
+          },
+          "team": {
+            "n": 6847,
+            "accuracy": 0.553381,
+            "brier": 0.499283,
+            "log_loss": 0.693459
+          },
+          "league": {
+            "n": 6847,
+            "accuracy": 0.538922,
+            "brier": 0.495357,
+            "log_loss": 0.688489
+          }
+        }
+      },
+      "KG Var/Yok": {
+        "football": {
+          "league": {
+            "n": 11325,
+            "accuracy": 0.540574,
+            "brier": 0.495974,
+            "log_loss": 0.689139
+          },
+          "team": {
+            "n": 11325,
+            "accuracy": 0.534923,
+            "brier": 0.501756,
+            "log_loss": 0.695365
+          }
+        },
+        "paired_pinnacle": {
+          "n": 0,
+          "reason": "no direct BTTS odds field"
+        }
+      }
+    },
+    "2025": {
+      "1X2": {
+        "football": {
+          "league": {
+            "n": 11271,
+            "accuracy": 0.434655,
+            "brier": 0.64995,
+            "log_loss": 1.073942
+          },
+          "team": {
+            "n": 11271,
+            "accuracy": 0.478485,
+            "brier": 0.621941,
+            "log_loss": 1.035953
+          }
+        },
+        "paired_pinnacle": {
+          "n": 5924,
+          "market": {
+            "n": 5924,
+            "accuracy": 0.503038,
+            "brier": 0.598617,
+            "log_loss": 1.001326
+          },
+          "team": {
+            "n": 5924,
+            "accuracy": 0.477718,
+            "brier": 0.622738,
+            "log_loss": 1.036965
+          },
+          "league": {
+            "n": 5924,
+            "accuracy": 0.427414,
+            "brier": 0.652683,
+            "log_loss": 1.077723
+          }
+        }
+      },
+      "2.5 Alt/Üst": {
+        "football": {
+          "league": {
+            "n": 11271,
+            "accuracy": 0.546624,
+            "brier": 0.49335,
+            "log_loss": 0.686439
+          },
+          "team": {
+            "n": 11271,
+            "accuracy": 0.548132,
+            "brier": 0.500185,
+            "log_loss": 0.694473
+          }
+        },
+        "paired_pinnacle": {
+          "n": 5909,
+          "market": {
+            "n": 5909,
+            "accuracy": 0.562701,
+            "brier": 0.485966,
+            "log_loss": 0.678822
+          },
+          "team": {
+            "n": 5909,
+            "accuracy": 0.53647,
+            "brier": 0.506028,
+            "log_loss": 0.700211
+          },
+          "league": {
+            "n": 5909,
+            "accuracy": 0.527162,
+            "brier": 0.499457,
+            "log_loss": 0.692632
+          }
+        }
+      },
+      "KG Var/Yok": {
+        "football": {
+          "league": {
+            "n": 11271,
+            "accuracy": 0.542099,
+            "brier": 0.494694,
+            "log_loss": 0.687846
+          },
+          "team": {
+            "n": 11271,
+            "accuracy": 0.535356,
+            "brier": 0.500624,
+            "log_loss": 0.694173
+          }
+        },
+        "paired_pinnacle": {
+          "n": 0,
+          "reason": "no direct BTTS odds field"
+        }
+      }
+    },
+    "2026": {
+      "1X2": {
+        "football": {
+          "league": {
+            "n": 9751,
+            "accuracy": 0.441391,
+            "brier": 0.648821,
+            "log_loss": 1.072388
+          },
+          "team": {
+            "n": 9751,
+            "accuracy": 0.48231,
+            "brier": 0.621405,
+            "log_loss": 1.034613
+          }
+        },
+        "paired_pinnacle": {
+          "n": 162,
+          "market": {
+            "n": 162,
+            "accuracy": 0.5,
+            "brier": 0.600636,
+            "log_loss": 0.995425
+          },
+          "team": {
+            "n": 162,
+            "accuracy": 0.487654,
+            "brier": 0.633467,
+            "log_loss": 1.05109
+          },
+          "league": {
+            "n": 162,
+            "accuracy": 0.395062,
+            "brier": 0.671308,
+            "log_loss": 1.107814
+          }
+        }
+      },
+      "2.5 Alt/Üst": {
+        "football": {
+          "league": {
+            "n": 9751,
+            "accuracy": 0.545277,
+            "brier": 0.491572,
+            "log_loss": 0.684653
+          },
+          "team": {
+            "n": 9751,
+            "accuracy": 0.541483,
+            "brier": 0.502606,
+            "log_loss": 0.696644
+          }
+        },
+        "paired_pinnacle": {
+          "n": 160,
+          "market": {
+            "n": 160,
+            "accuracy": 0.53125,
+            "brier": 0.512175,
+            "log_loss": 0.705823
+          },
+          "team": {
+            "n": 160,
+            "accuracy": 0.49375,
+            "brier": 0.535143,
+            "log_loss": 0.732907
+          },
+          "league": {
+            "n": 160,
+            "accuracy": 0.5,
+            "brier": 0.498154,
+            "log_loss": 0.691228
+          }
+        }
+      },
+      "KG Var/Yok": {
+        "football": {
+          "league": {
+            "n": 9751,
+            "accuracy": 0.561276,
+            "brier": 0.491325,
+            "log_loss": 0.684413
+          },
+          "team": {
+            "n": 9751,
+            "accuracy": 0.529279,
+            "brier": 0.502846,
+            "log_loss": 0.696505
+          }
+        },
+        "paired_pinnacle": {
+          "n": 0,
+          "reason": "no direct BTTS odds field"
+        }
+      }
+    }
+  }
+}

@@ -81,6 +81,11 @@ def team_match_score(query: str, candidate: str) -> float:
 
 
 def name_similarity(a: str, b: str) -> float:
+    from quantfoot.data.protected_team_names import protected_team_score
+
+    protected = protected_team_score(a, b)
+    if protected is not None:
+        return protected
     na, nb = _norm(a), _norm(b)
     if not na or not nb or set(_SQUAD.findall(na)) != set(_SQUAD.findall(nb)):
         return 0.0

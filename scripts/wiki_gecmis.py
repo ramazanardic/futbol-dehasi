@@ -27,6 +27,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derin_arastirma as dr  # noqa: E402
 import derin_tahmin as dtah  # noqa: E402
+from quantfoot.data.protected_team_names import madrid_team_identity  # noqa: E402
 
 CACHE = dr.ROOT / "data" / "cache" / "wiki"
 API = "https://{lang}.wikipedia.org/w/api.php"
@@ -165,6 +166,10 @@ ALIAS = {"R. Wien (Amt)": "Rapid II", "TNS": "New Saints", "Iğdır FK": "Iğdı
 
 def match_team(nesine: str, names: dict[str, str]) -> str | None:
     """Wikipedia team code of a Nesine (often abbreviated) team name; None when unsure."""
+    protected = madrid_team_identity(nesine)
+    if protected is not None:
+        exact = [key for key, name in names.items() if madrid_team_identity(name) == protected]
+        return exact[0] if len(exact) == 1 else None
     if nesine in ALIAS:
         want = ALIAS[nesine]
         hits = [c for c, nm in names.items() if want and want.lower() in nm.lower()]
@@ -172,6 +177,8 @@ def match_team(nesine: str, names: dict[str, str]) -> str | None:
     target = _norm(nesine)
     best, score = None, 0.0
     for code, nm in names.items():
+        if madrid_team_identity(nm) is not None:
+            continue
         cand = _norm(nm)
         tok = {t for t in target.split() if len(t) > 2} & {t for t in cand.split() if len(t) > 2}
         sc = difflib.SequenceMatcher(None, target, cand).ratio() + 0.4 * bool(tok)
