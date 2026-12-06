@@ -105,7 +105,7 @@ kullanılır, canlı takipte asla; her istek `quantfoot.data.api_budget` bütçe
 varsayılan 60/gün). Banko kurallarına uyan bacak yoksa kupon **çıkmaz** — bu doğru sonuçtur; sabah keskin referanslar
 tazelenince yeniden dene.
 
-Varsayılan hedef 2,5 (5 bacak × ~1,21–1,25). Daha yüksek hedef banko kurallarıyla kurulamıyorsa bunu kullanıcıya
+Varsayılan günlük çıktı [12 kupon paketidir](MAC_KAPSAMI_VE_KUPON_PAKETI.md). Açıkça istenen bir özel hedef banko kurallarıyla kurulamıyorsa bunu kullanıcıya
 açıkça söyle; kuralları gevşeterek hedefe ulaşma.
 
 ### Tüm futbol bahis aileleri

@@ -2,6 +2,7 @@
 
 import datetime as dt
 import json
+from decimal import Decimal
 import math
 import os
 import re
@@ -185,6 +186,13 @@ def six_leg_exception(day: Path, stem: str) -> bool:
     return metadata.get("mode") == "banko" and isinstance(reason, str) and bool(reason.strip())
 
 
+def meets_total(odds: list[float], target: float, strict: bool = False) -> bool:
+    if not strict:
+        return math.prod(odds) >= target - 1e-9
+    # Nesine decimal quotes: do not mistake binary float error for a strict excess.
+    return math.prod(Decimal(str(o)) for o in odds) > Decimal(str(target))
+
+
 def recorded_floor_violations(metadata: dict, total: float, odds: list[float]) -> list[str]:
     """Do not re-approve stored offers below their recorded target or request-specific floor."""
     issues = []
@@ -195,6 +203,9 @@ def recorded_floor_violations(metadata: dict, total: float, odds: list[float]) -
             continue
         if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or v < 1:
             issues.append(f"geçersiz {label} oranı kaydı")
+        elif key == "target" and metadata.get("strict_target") is True:
+            if not meets_total(odds, v, True):
+                issues.append(f"toplam oran {v:g} eşiğinin kesin üstünde değil")
         elif actual < v - 1e-9:
             issues.append(f"{label} oranı {v:g} karşılanmadı")
     return issues

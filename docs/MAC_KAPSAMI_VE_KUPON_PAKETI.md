@@ -1,6 +1,6 @@
 # Maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı
 
-6 Aralık 2026. Bu kural, aynı depoyu kullanan Claude, Gemini, Antigravity, ChatGPT/Codex ve Grok Bot için bağlayıcıdır. [KURALLAR.md](../KURALLAR.md) içindeki fiyat, olasılık, veri, portföy ve doğrulama kapıları korunur. Bu belge rapor kapsamını ve çıktıyı tanımlar; motoru, kalibrasyonu veya bahis oynama yetkisini değiştirmez.
+6 Aralık 2026. Bu kural, aynı depoyu kullanan Claude, Gemini, Antigravity, ChatGPT/Codex ve Grok Bot için bağlayıcıdır. [KURALLAR.md](../KURALLAR.md) içindeki fiyat, olasılık, veri, portföy ve doğrulama kapıları korunur. Ortak motor bu paketi varsayılan olarak uygular; kalibrasyon ve bahis oynama yetkisi değişmez.
 
 ## 1. Tüm kapsamı araştır, eksikliği görünür tut
 
@@ -33,3 +33,7 @@
 - 1/2 ev ilk yarıyı önde kapatır, deplasman maçı kazanır; 2/1 tersi. 0 kodu beraberliktir. İY X, MS X, iki yarıda KG ve İY/MS senaryoları birbirine karıştırılmaz. İY/MS olasılığı ilk yarı ve maç sonunun ortak dağılımından hesaplanır. “En çok gol” bölümünde modelin toplam gol beklentisi ile bültendeki gerçek gol çizgisini ve o çizgiye ait olasılığı ayır. Devre veya özel pazar verisi yetersizse tahmin zorlanmaz.
 - Mevcut ortak model, ilgili pazar motoru, kalibrasyon ve doğrulanmış araştırma ile sırala. En yüksek oranı aramak yerine tutma olasılığını, fiyat değerini, veri kalitesini ve çeşitliliği birlikte değerlendir. Son fiyatı aynı maç ve aynı seçim anahtarıyla yeniden kontrol et. Her geçerli kupon için maç/saat/pazar, bacak oranı ve model olasılığı, toplam oran, ortak tutma tahmini ve varsayımları, beklenen getiri/kayıp ve kritik riski yaz.
 - Hedef dolmazsa o satıra **PAS / uygun kupon yok** ve somut nedeni yaz; oran, kanıt veya bacak uydurma, başlamış maçı ekleme, kuralları sessizce düşürme. “Garanti” yazma. Bu çıktı analiz ve taslaktır; yapay zekâ kullanıcı adına bahis oynamaz veya para işlemi yapmaz.
+
+## 4. Ortak motorda çalıştırma
+
+`python scripts/gunluk_kupon.py --tarih YYYY-AA-GG` tam çalıştırmada bu paketi dener. Yalnız bu çalıştırmada son canlı denetimi geçen kuponlar `kupon_paketi.md` dosyasına bağlanır. `--hedef` ile açıkça özel toplam oran istemek eski tek hedef davranışını korur. `--kuru` ağdan veri almadan hangi adımların çalışacağını gösterir.

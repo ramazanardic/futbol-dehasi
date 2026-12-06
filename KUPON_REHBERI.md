@@ -80,7 +80,7 @@ python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-yaz --mac KOD --jso
 python scripts/kupon_kur.py --hedef 2.5 --tarih YYYY-AA-GG --mod banko
 ```
 
-Varsayılan hedef 2,5. Daha yüksek hedef kurulamıyorsa kuralları gevşetme; "kupon kurulamadı, kural gevşetilmedi" de. Risk modu veya model türevi bacak yalnız kullanıcı açıkça isterse.
+2,5 yalnızca yukarıdaki özel hedef örneğidir. Varsayılan günlük komut [12 kupon paketini](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) çalıştırır. İstenen hedef kurulamıyorsa kuralları gevşetme; "kupon kurulamadı, kural gevşetilmedi" de. Risk modu veya model türevi bacak yalnız kullanıcı açıkça isterse.
 
 Kullanıcı "10 oran, 5 bacak" (veya "en fazla 5 bacak") derse **hedef oranlı eniyileyici** kullanılır — banko kuralları gevşetilmez:
 

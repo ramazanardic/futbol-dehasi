@@ -55,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("--tarih", help="YYYY-AA-GG (verilmezse bugünün bahis günü)")
     ap.add_argument("--ai", choices=sorted(VALID_AIS))
-    ap.add_argument("--hedef", type=float, nargs="*", help="Banko hedef toplam oranları (varsayılan 2,5)")
+    ap.add_argument("--hedef", type=float, nargs="*", help="Özel banko hedef toplam oranları (varsayılan ortak 12 kupon paketi)")
     ap.add_argument("--yalniz", nargs="*", choices=G.STEPS)
     ap.add_argument("--atla", nargs="*", choices=G.STEPS, default=[])
     ap.add_argument("--derin-veri", action="store_true")

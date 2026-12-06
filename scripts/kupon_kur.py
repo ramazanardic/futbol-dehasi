@@ -190,6 +190,7 @@ def check(legs: list[dict], analysis: dict[str, dict], evidence: bool = True,
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--hedef", type=float, default=None, help="Hedef toplam oran (kupon modu; --tekli ile gerekmez)")
+    ap.add_argument("--adet-kupon", type=int, choices=(1, 2), default=1, help="Aynı hedefte ayrı kupon sayısı")
     ap.add_argument("--tekli", action="store_true",
                     help="Tekli liste: maç başına oranı ≥ --min-oran olan en yüksek kalibre P'li izinli seçim, en iyi --adet")
     ap.add_argument("--min-oran", type=float, default=None, help="Bacak başına en düşük Nesine oranı (tekli varsayılan 1.50, kupon tabanı 1.20)")
@@ -239,7 +240,7 @@ def main() -> None:
 
     for rnd in range(1, args.tur + 1):
         bad, rows = [], []
-        options = [*args.ekstra, "--hedef", f"{args.hedef:g}", "--tarih", args.tarih, "--adet", "1", "--kupasiz", "--no-pull", "--mod", args.mod]
+        options = [*args.ekstra, "--hedef", f"{args.hedef:g}", "--tarih", args.tarih, "--adet", str(args.adet_kupon), "--kupasiz", "--no-pull", "--mod", args.mod]
         if args.min_oran is not None:
             options += ["--min-oran", str(args.min_oran)]
         if args.bacak is not None:

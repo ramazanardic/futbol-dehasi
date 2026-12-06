@@ -49,9 +49,11 @@ STEPS = ("bulten", "tahmin", "derin", "not", "kupon", "denetim", "dogrula")
 DEFAULT_TARGET = 2.5  # banko: 5 bacak × ~1,21–1,25 ≈ 2,6–3,0; daha yüksek hedef banko kurallarıyla genelde kurulamaz
 
 
-def step_commands(date: str, targets: list[float], py: str = sys.executable,
+def step_commands(date: str, targets: list[float] | None, py: str = sys.executable,
                   ai: str | None = None) -> dict[str, list[list[str]]]:
     """Each step's subprocess command lines (denetim and the note checklist run in-process too)."""
+    from kupon_paketi import package_commands
+
     s = str(ROOT / "scripts")
     dogrula = [py, f"{s}/ai_cikti_dogrula.py", "--tarih", date]
     if ai:
@@ -65,7 +67,8 @@ def step_commands(date: str, targets: list[float], py: str = sys.executable,
             [py, f"{s}/ekstrem_gol_analiz.py", "--tarih", date],
         ],
         "not": [[py, f"{s}/mac_web_arastirma.py", "--tarih", date, "--not-uret", "--tum-maclar", "--en-fazla", "0"]],
-        "kupon": [[py, f"{s}/kupon_kur.py", "--hedef", f"{t:g}", "--tarih", date, "--mod", "banko"] for t in targets],
+        "kupon": (package_commands(py, f"{s}/kupon_kur.py", date) if targets is None else
+                  [[py, f"{s}/kupon_kur.py", "--hedef", f"{t:g}", "--tarih", date, "--mod", "banko"] for t in targets]),
         "denetim": [],
         "dogrula": [dogrula],
     }
@@ -390,6 +393,8 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
         now = dt.datetime.now(TSI)
     audit = audit_coupons(rows, analysis_by_code=analysis_by_code, live_legs=live_legs, live_odds=live_odds,
                           now=now, six_leg_stems=six_leg_stems, require_ref_age=live, metadata_by_stem=metadata)
+    if stage_token:
+        audit["package_packets"] = []
     if stage_token and audit["ok"] and drafts:
         from ai_cikti_dogrula import validate_dir
         from kupon_dosyalari import latest_coupons
@@ -407,6 +412,7 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
             raise ValueError("Yayın öncesi son doğrulama geçmedi: " + "; ".join(errors))
         names = promote_coupons(day, stage_token, drafts, now or dt.datetime.now(TSI))
         refresh_coupon_csv(date, area)
+        audit["package_packets"] = [(names[path.stem], packet) for path, packet in drafts.items()]
         for row in audit["coupons"]:
             stem, number = row["kupon"].rsplit("#", 1)
             row["kupon"] = f"{names[stem]}#{number}"
@@ -441,8 +447,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--tarih", default=betting_day())
     ap.add_argument("--ai", choices=sorted(VALID_AIS), help="QUANTFOOT_AI (verilmezse ortamdaki değer)")
-    ap.add_argument("--hedef", type=float, nargs="*", default=[DEFAULT_TARGET],
-                    help="Banko kupon hedef toplam oranları (varsayılan 2,5; boş verilirse kupon kurulmaz)")
+    ap.add_argument("--hedef", type=float, nargs="*",
+                    help="Açık özel hedefler (varsayılan ortak 12 kupon paketi; boş verilirse kupon kurulmaz)")
     ap.add_argument("--yalniz", nargs="*", choices=STEPS, help="Yalnız bu adımlar (varsayılan: hepsi)")
     ap.add_argument("--t60", action="store_true", help="Önümüzdeki 2 saatlik maçları hızla tazele (bulten --t60 → tahmin → kupon → denetim → dogrula)")
     ap.add_argument("--derin-veri", action="store_true", help="Başlamamış tüm maçlarda takım araştırması (varsayılan)")
@@ -464,7 +470,12 @@ def main(argv: list[str] | None = None) -> int:
     load_env_keys()
     default_steps = ["bulten", "tahmin", "kupon", "denetim", "dogrula"] if args.t60 else list(STEPS)
     steps = [s for s in (args.yalniz or default_steps) if s not in args.atla]
-    cmds = step_commands(args.tarih, list(args.hedef), ai=ai)
+    package = args.hedef is None and not args.t60 and "kupon" in steps
+    if package and "denetim" not in steps:
+        steps.insert(steps.index("kupon") + 1, "denetim")
+    targets = None if package else ([DEFAULT_TARGET] if args.hedef is None else args.hedef)
+    cmds = step_commands(args.tarih, targets, ai=ai)
+    from kupon_paketi import write_package
     if args.t60 and "bulten" in cmds:
         cmds["bulten"][0].append("--t60")
     snap_file = ROOT / "tahminler" / ai / args.tarih / "nesine_global.json"
@@ -531,7 +542,12 @@ def main(argv: list[str] | None = None) -> int:
                 audit = run_audit(args.tarih, ai, live=True, stage_token=stage_token)
             except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
                 print(f"Kupon denetimi tamamlanamadı: {exc}", file=sys.stderr)
+                if package and stage_token:
+                    write_package(coupon_day, args.tarih, [], "Son doğrulama tamamlanamadı; paket yayımlanmadı.")
                 return 2
+            if package and stage_token:
+                write_package(coupon_day, args.tarih, audit["package_packets"],
+                              None if audit["ok"] else "Son canlı denetim geçilmedi; paket yayımlanmadı.")
             if not audit["ok"]:
                 print("Kural dışı kupon var: kupon_denetim.md — bu kupon önerilmez/oynanmaz.", file=sys.stderr)
                 return 3

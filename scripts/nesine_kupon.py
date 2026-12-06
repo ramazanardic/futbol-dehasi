@@ -44,7 +44,7 @@ for _stream in (sys.stdout, sys.stderr):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nesine_global import DAILY, GLOBAL_FILE, MAX_PLAUSIBLE_EV, PRICED, TSI, analyze_day, is_sharp_source, selection_key  # noqa: E402
 _DEFAULT_ANALYZE_DAY = analyze_day
-from kupon_dosyalari import STAGE_ENV, build_coupon_files, coupon_group as coupon_group, publish_coupon_files, staging_area  # noqa: E402
+from kupon_dosyalari import STAGE_ENV, build_coupon_files, coupon_group as coupon_group, meets_total, publish_coupon_files, staging_area  # noqa: E402
 import kupon_calisma_kaydi as RK  # noqa: E402
 from quantfoot.data.fixture_time import fixture_teams, teams_from_match  # noqa: E402
 from quantfoot.data.probability_consistency import BTTS_EVENTS, btts_conflicts, canonical_btts  # noqa: E402
@@ -106,6 +106,12 @@ FAMILIES = {
     "altust": "yalnız maç sonu toplam gol Alt/Üst (0,5 – 6,5)",
     "kg": "yalnız Karşılıklı Gol Var / Yok",
     "ms12": "yalnız Maç Sonucu 1 ya da 2 (beraberlik yok)",
+    "iyx": "ilk yarı beraberlik",
+    "msx": "maç sonu beraberlik",
+    "iki_yari_kg": "iki yarıda da karşılıklı gol",
+    "yuksek_gol": "yüksek gol beklentisi — maç toplam gol Üst",
+    "iyms_donus": "İY/MS 1/2, 2/1",
+    "iyms_devam": "İY/MS 1/1, 2/2, 0/2, 0/1",
 }
 _ALTUST = re.compile(r"^\d\.5 (Alt|Üst)$")
 FAMILY_MIN_PROB = {"iyms": 0.30}  # an HT/FT leg is rarely above 55 %; the coupon still maximises the joint probability
@@ -120,7 +126,16 @@ def in_family(name: str, family: str) -> bool:
         return name in ("KG Var", "KG Yok")
     if family == "ms12":
         return name in ("MS 1", "MS 2")
-    return True
+    if family == "yuksek_gol":
+        return bool(_ALTUST.fullmatch(name)) and name.endswith(" Üst")
+    named = {
+        "iyx": ("İY X", "İY 0"),
+        "msx": ("MS X",),
+        "iki_yari_kg": ("İki Yarıda KG Var",),
+        "iyms_donus": ("İY/MS 1/2", "İY/MS 2/1"),
+        "iyms_devam": ("İY/MS 1/1", "İY/MS 2/2", "İY/MS 0/2", "İY/MS 0/1"),
+    }
+    return name in named[family] if family in named else family == "karma"
 
 
 def max_legs_for(target: float) -> int:
@@ -501,6 +516,11 @@ def candidates(
                 continue  # model-derived leg: per-family value floor (settings.FAMILY_VALUE_RULES, 21 Nov audit)
             if direct_only and not s.get("direct") and not s.get("korner_modeli"):
                 continue  # model-derived price: no direct global quote (total-corner model is the validated exception)
+            if family == "yuksek_gol" and not all(
+                isinstance(mu, (int, float)) and not isinstance(mu, bool) and math.isfinite(mu) and mu > 0
+                for mu in (mu_home, mu_away)
+            ):
+                continue
             if not in_family(s.get("name", ""), family):
                 continue  # single-family coupon (--aile)
             if main_markets_only and not is_main_market_selection(s.get("name", "")):
@@ -593,7 +613,8 @@ def candidates(
 
 def best_coupon(pools: list[list[dict]], target: float, max_legs: int, min_legs: int = 1,
                 *, max_total_odds: float | None = None,
-                probability_fn: Callable[[dict], float] | None = None) -> dict | None:
+                probability_fn: Callable[[dict], float] | None = None,
+                strict_target: bool = False) -> dict | None:
     """Maximize calibrated joint probability (independent-match estimate).
 
     Binary selection with exact log-odds coefficients instead of rounded bins.
@@ -675,7 +696,7 @@ def best_coupon(pools: list[list[dict]], target: float, max_legs: int, min_legs:
         if selected:
             odd = math.prod(float(l["odds"]) for l in selected)
             count_ok = min_legs <= len(ids) <= max_legs and len(ids) >= max(mbs[i] for i in ids)
-            if (count_ok and odd >= target - 1e-10
+            if (count_ok and meets_total([l["odds"] for l in selected], target, strict_target)
                     and (max_total_odds is None or odd < max_total_odds - 1e-10)
                     and not would_violate(selected[:-1], selected[-1])):
                 result = _summary(selected)
@@ -690,6 +711,28 @@ def best_coupon(pools: list[list[dict]], target: float, max_legs: int, min_legs:
         chosen = set(ids)
         row(all_indices, [1 if i in chosen else -1 for i in all_indices], upper=len(ids) - 1)
     raise RuntimeError("Kupon optimizasyonu zaman sınırında kaldı; doğrulanmamış sonuç önerilmez.")
+
+
+def highest_goal_coupon(pools, build):
+    """Find the highest feasible minimum match goal expectation, then use the standard optimizer."""
+    ordered = sorted(pools, key=lambda pool: -(pool[0]["mu_home"] + pool[0]["mu_away"]))
+    groups = [i for i in range(1, len(ordered) + 1) if i == len(ordered)
+              or (ordered[i - 1][0]["mu_home"] + ordered[i - 1][0]["mu_away"])
+              != (ordered[i][0]["mu_home"] + ordered[i][0]["mu_away"])]
+    if not groups:
+        return None
+    lo, hi = 0, len(groups) - 1
+    best = build(ordered)
+    if best is None:
+        return None
+    while lo < hi:
+        mid = (lo + hi) // 2
+        candidate = build(ordered[:groups[mid]])
+        if candidate is None:
+            lo = mid + 1
+        else:
+            best, hi = candidate, mid
+    return best
 
 
 def _summary(legs: list[dict]) -> dict:
@@ -1283,6 +1326,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--hedef", type=float, required=True, help="Hedef toplam Nesine oranı (ör. 10)")
     ap.add_argument("--tarih", default=dt.datetime.now(TSI).date().isoformat())
+    ap.add_argument("--hedef-ustu", action="store_true", help="Toplam oran hedefe eşit değil, kesin olarak üstünde olmalı")
     ap.add_argument("--adet", type=int, default=3, help="Kaç alternatif kupon (maçlar birbirinden ayrı)")
     ap.add_argument("--yontem", choices=("optimum", "guvenli"), default="optimum",
                     help="optimum: hedefe ulaşan kuponlar arasında kuponun tamamının tutma olasılığı en yüksek olan "
@@ -1541,7 +1585,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
 
             def solve(pl, target, *, max_legs, min_legs=1):
                 return best_coupon(pl, target, max_legs, min_legs, max_total_odds=cap,
-                                   probability_fn=lambda leg: KM.leg_effective_prob(leg, pol.name))
+                                   probability_fn=lambda leg: KM.leg_effective_prob(leg, pol.name),
+                                   **({"strict_target": True} if args.hedef_ustu else {}))
 
             def build(pl):
                 use_opt = args.bacak is not None or args.en_fazla_bacak is not None or pol.name != "banko"
@@ -1567,7 +1612,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                 if len(free) < args.min_mac:
                     continue
                 try:
-                    c = build(free)
+                    c = highest_goal_coupon(free, build) if args.aile == "yuksek_gol" else build(free)
                     shared = [leg for leg in (c or {}).get("legs", []) if str(leg["code"]).strip() in prior]
                     if c is not None and args.max_ortak >= 0 and len(shared) > args.max_ortak:
                         keep = {str(leg["code"]).strip() for leg in sorted(shared, key=lambda x: -x["p_low"])[:args.max_ortak]}
@@ -1595,7 +1640,7 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
                    or live.get(int(x["code"]), {}).get(x["key"], 0) < eff_min_odds
                    or (age := price_age_hours(by_code[int(x["code"])], now, x)) is None or not 0 <= age <= max_age
                    for x in c["legs"])
-                   or math.prod(x["odds"] for x in c["legs"]) < args.hedef - 1e-9
+                   or not meets_total([x["odds"] for x in c["legs"]], args.hedef, args.hedef_ustu)
                    or not (args.min_mac <= len(c["legs"]) <= max_legs)]
         if coupons and not live:
             print("Son canlı kontrol başarısız; kupon önerilmedi.")
@@ -1744,6 +1789,8 @@ def main(argv: list[str] | None = None, *, review: Callable[[list[dict], list[di
     payload = {"target": args.hedef, "family": args.aile, "mode": args.mod, "hard_min_odds": hard_min_odds,
                "created": now.isoformat(timespec="seconds"), "decision_utc": decision.isoformat(),
                "run_record": run_record, "coupons": coupons}
+    if args.hedef_ustu:
+        payload["strict_target"] = True
     if args.min_olasilik is not None:
         payload["hard_min_probability"] = args.min_olasilik
     if pol.name == "banko" and args.bacak == KM.S.BANKO_HARD_MAX_LEGS:
