@@ -1,6 +1,6 @@
 # Yapay zekâ çalışma kuralı (futbol-dehası) — her yapay zekâ için tek ortak sözleşme (v4)
 
-> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır. Normal kupon: her tercihte kalibre P ≥ %60; 1,20 / 1,50 / 1,80 tekli oran eşiğidir. Düşük olasılıklı özel analizler ayrı tutulur; banko kuralları gevşetilmez.
 
 > **ÖNCE [KURALLAR.md](KURALLAR.md):** Ramazan'ın kupon kuralları (P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak ·
 > 2–5 bacak, en çok 6 · bütün bahis aileleri değerlendirilir · banko yoksa dürüst ret · toplam oran tavanı yok (4 Ara) · kendi sonucunu yazma yasak).

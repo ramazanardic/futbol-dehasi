@@ -17,19 +17,21 @@
 
 ## 3. Her tam kupon çalıştırmasında 12 ayrı rapor satırı
 
-| Sepet | Hedef adet | Kupon başına en çok maç |
+| Sepet | Hedef adet | Kupon başına maç |
 |---|---:|---:|
-| Toplam Nesine oranı **> 1,20** | 2 | 5 |
-| Toplam Nesine oranı **> 1,50** | 2 | 5 |
-| Toplam Nesine oranı **> 1,80** | 2 | 5 |
-| İlk yarı beraberlik (İY X) | 1 | 5 |
-| 90 dakika beraberlik (MS X) | 1 | 5 |
-| İlk ve ikinci yarının ikisinde karşılıklı gol | 1 | 5 |
-| En çok gol beklenen maçlardan doğrulanmış toplam gol seçimleri | 1 | 5 |
-| İlk yarı/maç sonu dönüşü (1/2 veya 2/1) | 1 | 5 |
-| İlk yarı/maç sonu (1/1, 2/2, 0/2 veya 0/1) | 1 | 5 |
+| Her tercihin Nesine oranı **> 1,20** | 2 | Tam 5 |
+| Her tercihin Nesine oranı **> 1,50** | 2 | Tam 5 |
+| Her tercihin Nesine oranı **> 1,80** | 2 | Tam 5 |
+| İlk yarı beraberlik (İY X) | 1 | En çok 5 |
+| 90 dakika beraberlik (MS X) | 1 | En çok 5 |
+| İlk ve ikinci yarının ikisinde karşılıklı gol | 1 | En çok 5 |
+| En çok gol beklenen maçlardan doğrulanmış toplam gol seçimleri | 1 | En çok 5 |
+| İlk yarı/maç sonu dönüşü (1/2 veya 2/1) | 1 | En çok 5 |
+| İlk yarı/maç sonu (1/1, 2/2, 0/2 veya 0/1) | 1 | En çok 5 |
 
-- İlk üç hedef kuponun **toplam** oranıdır. Eşiği yuvarlamadan önce kontrol et; eşitlik yeterli değildir. Bacak oranı ve diğer kurallar ayrıca geçerlidir. 12 satırın tamamı (2+2+2+1+1+1+1+1+1) raporda bulunur. Aynı kuponu farklı hedeflerin altında tekrar etme; mevcut maç başına tek bacak, tekrar, portföy, asgari bahis sayısı ve fiyat tazeliği kuralları korunur. Beş maç tavanı bu pakete özeldir; beşe tamamlamak zorunlu değildir.
+- İlk üç grupta 21 bahis ailesi taranır; normal kupona uygun tercihlerden **iki ayrı kupon**, her kuponda **tam beş farklı maç** hedeflenir. 1,20 / 1,50 / 1,80 kupon toplamına değil **tek tek tercihlerin canlı Nesine oranına** uygulanır; eşitlik yeterli değildir (iki ondalıklı bültende ilk uygun değerler 1,21 / 1,51 / 1,81). Daha az maçla normal kuponu doldurma, aynı kuponu tekrarlama.
+- **Normal kuponlarda her tercihin yuvarlanmamış, kalibre model olasılığı en az %60 olmalı.** Banko, pazar, fiyat, EV, portföy ve kanıt kontrollerinden daha sıkı olan uygulanır; %60 banko onayı değildir. Yüzdesi olmayan tercih uygun sayılmaz.
+- **Özel ve ayrı raporlar:** İY/MS 1/2 ve 2/1, her iki yarıda KG Var, maçın net skoru ve 6+ gol (5,5 Üst) analizlerine normal kuponun %60 şartı uygulanmaz. Bu bir yayın muafiyeti değildir: kendi pazarının güvenlik/kanıt kuralları ve gerçek olasılığı korunur. Özel adayları normal kuponu doldurmak için düşük yüzdeyle taşıma. Net skorları, kaynaklı ve geçerli maçlar elverirse ayrı en çok beş tahmin olarak göster; 6+ golü düşük gol çizgileriyle karıştırma.
 - 1/2 ev ilk yarıyı önde kapatır, deplasman maçı kazanır; 2/1 tersi. 0 kodu beraberliktir. İY X, MS X, iki yarıda KG ve İY/MS senaryoları birbirine karıştırılmaz. İY/MS olasılığı ilk yarı ve maç sonunun ortak dağılımından hesaplanır. “En çok gol” bölümünde modelin toplam gol beklentisi ile bültendeki gerçek gol çizgisini ve o çizgiye ait olasılığı ayır. Devre veya özel pazar verisi yetersizse tahmin zorlanmaz.
 - Mevcut ortak model, ilgili pazar motoru, kalibrasyon ve doğrulanmış araştırma ile sırala. En yüksek oranı aramak yerine tutma olasılığını, fiyat değerini, veri kalitesini ve çeşitliliği birlikte değerlendir. Son fiyatı aynı maç ve aynı seçim anahtarıyla yeniden kontrol et. Her geçerli kupon için maç/saat/pazar, bacak oranı ve model olasılığı, toplam oran, ortak tutma tahmini ve varsayımları, beklenen getiri/kayıp ve kritik riski yaz.
 - Hedef dolmazsa o satıra **Onaylı kupon yok** ve somut nedeni yaz; bahis türünü atlama, araştırma ve aday sıralamasını ayrı göster; oran, kanıt veya bacak uydurma, başlamış maçı ekleme, kuralları sessizce düşürme. “Garanti” yazma. Bu çıktı analiz ve taslaktır; yapay zekâ kullanıcı adına bahis oynamaz veya para işlemi yapmaz.
@@ -44,4 +46,4 @@ Beş AI aynı günlük hattan çalışır. En güçlü maçları her istenen bah
 
 Hazır notun boş olması araştırma değildir. Her maçın dosyasında gerçek kaynakları ve eksik alanları tut; kaynak hata verirse izinli alternatifleri dene. Kaynaksız adayları kanıtlı adaylarla bir tutma. Geçerli olasılık yoksa tür başlığını yine aç, hangi kanıtın bulunamadığını yaz; yüzde uydurma. Aday listesi onaylı kupon değildir; sayıyı tamamlamak için canlı fiyat, asgari maç veya diğer kupon koşullarını değiştirme.
 
-Ortak hat `bahis_turu_adaylari.md` dosyasına tür başına en çok beş farklı maçı, `bahis_turu_arastirma_kapsami.json` dosyasına her maçın kapsam ve kanıt durumunu yazar. Toplam oran hedeflerinde tek maç aday havuzu aynı olabilir; ayrı kuponlar yalnız asıl yayın kurallarını geçtiğinde listelenir.
+Ortak hat `bahis_turu_adaylari.md` dosyasına tür başına en çok beş farklı maçı, `bahis_turu_arastirma_kapsami.json` dosyasına her maçın kapsam ve kanıt durumunu yazar. Üç normal grupta her tercih kendi oran ve %60 şartını karşılar; ayrı kuponlar yalnız asıl yayın kurallarını geçtiğinde listelenir. Özel 6+ gol ve net skor için ilgili gol/maç analizi çıktıları ayrı okunur.

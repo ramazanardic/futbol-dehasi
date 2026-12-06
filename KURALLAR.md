@@ -1,6 +1,6 @@
 # KURALLAR — Ramazan'ın kupon kuralları (bağlayıcı, tek kaynak)
 
-> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır. Normal kupon: her tercihte kalibre P ≥ %60; 1,20 / 1,50 / 1,80 tekli oran eşiğidir. Düşük olasılıklı özel analizler ayrı tutulur; banko kuralları gevşetilmez.
 
 > Kural onarımı: 28 Kasım 2026 (`grokbot/kural-onarim-2026-11-28`). Bu dosya **her yapay zekâ için** (Claude, Gemini,
 > Antigravity, ChatGPT, Grok Bot) bağlayıcıdır ve [AGENTS.md](AGENTS.md) / [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md)

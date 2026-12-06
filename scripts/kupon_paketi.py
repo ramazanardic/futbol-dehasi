@@ -2,17 +2,19 @@
 from __future__ import annotations
 
 import math
+from decimal import Decimal
 from pathlib import Path
 
+from quantfoot.settings import TARGET_ODDS_HARD_MIN_P
 from quantfoot.paths import atomic_write_text
 from kupon_dosyalari import meets_total
 
 
-# family, total odds floor, strict comparison, number of slots, visible label
+# family, odds threshold, per-leg ordinary tier, number of slots, visible label
 PACKAGE = (
-    ("karma", 1.20, True, 2, "Toplam oran > 1,20"),
-    ("karma", 1.50, True, 2, "Toplam oran > 1,50"),
-    ("karma", 1.80, True, 2, "Toplam oran > 1,80"),
+    ("karma", 1.20, True, 2, "Her tercih > 1,20"),
+    ("karma", 1.50, True, 2, "Her tercih > 1,50"),
+    ("karma", 1.80, True, 2, "Her tercih > 1,80"),
     ("iyx", 1.20, False, 1, "İlk yarı beraberlik"),
     ("msx", 1.20, False, 1, "Maç sonu beraberlik"),
     ("iki_yari_kg", 1.20, False, 1, "Her iki yarıda karşılıklı gol"),
@@ -22,11 +24,21 @@ PACKAGE = (
 )
 
 
+def ordinary_leg_ok(odds, probability, threshold):
+    """One strict Nesine price and an unrounded, calibrated probability."""
+    return (isinstance(odds, (int, float)) and not isinstance(odds, bool) and math.isfinite(odds)
+            and Decimal(str(odds)) > Decimal(str(threshold))
+            and isinstance(probability, (int, float)) and not isinstance(probability, bool)
+            and TARGET_ODDS_HARD_MIN_P <= probability <= 1.0)
+
+
 def package_commands(python: str, builder: str, date: str) -> list[list[str]]:
     return [
         [python, builder, "--hedef", f"{target:g}", "--tarih", date, "--mod", "banko",
-         "--en-fazla-bacak", "5", "--adet-kupon", str(n), "--", "--aile", family,
-         *(["--hedef-ustu"] if strict else [])]
+         *(["--bacak", "5", "--min-oran", f"{Decimal(str(target)) + Decimal('0.01'):.2f}"]
+           if strict else ["--en-fazla-bacak", "5"]),
+         "--adet-kupon", str(n), "--", "--aile", family,
+         *(["--hedef-ustu", "--min-olasilik", str(TARGET_ODDS_HARD_MIN_P)] if strict else [])]
         for family, target, strict, n, _ in PACKAGE
     ]
 
@@ -50,6 +62,8 @@ def write_package(day: Path, date: str, packets: list[tuple[str, dict]], failure
             prices = [leg["odds"] for leg in legs]
             if (not 2 <= len(legs) <= 5 or len({code for code, _ in ids}) != len(legs)
                     or not all(in_family(leg["name"], family) for leg in legs)
+                    or (strict and (len(legs) != 5 or not all(
+                        ordinary_leg_ok(leg["odds"], leg.get("p"), target) for leg in legs)))
                     or not meets_total(prices, target, strict) or ids in seen):
                 continue
             seen.add(ids)
@@ -58,7 +72,8 @@ def write_package(day: Path, date: str, packets: list[tuple[str, dict]], failure
             lines.append(f"## {label}" + (f" ({slot + 1}/{count})" if count > 1 else ""))
             if slot >= len(candidates):
                 reason = failure or ("Kalan seçimlerle ikinci ayrı kupon doğrulanmadı." if slot and candidates
-                                     else "Bu sepet için araştırma, fiyat ve portföy kapılarından geçen kupon yok.")
+                                     else ("Tam beş maç, tekil oran, olasılık ve mevcut banko kapılarından geçen kupon yok." if strict
+                                           else "Bu sepet için araştırma, fiyat ve portföy kapılarından geçen kupon yok."))
                 lines.extend([f"**Onaylı kupon yok:** {reason}", ""])
                 continue
             index, coupon, total = candidates[slot]

@@ -1,6 +1,6 @@
 # Kupon (Antigravity / ajan kuralları)
 
-> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](../../docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](../../docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır. Normal kupon: her tercihte kalibre P ≥ %60; 1,20 / 1,50 / 1,80 tekli oran eşiğidir. Düşük olasılıklı özel analizler ayrı tutulur; banko kuralları gevşetilmez.
 
 Bu depoda kupon üretimi araçtan bağımsızdır. Bağlayıcı kaynak **[KURALLAR.md](../../KURALLAR.md)**'dir.
 Adım adım Türkçe rehber: **[KUPON_REHBERI.md](../../KUPON_REHBERI.md)**. Ortak sözleşme: [AGENTS.md](../../AGENTS.md),

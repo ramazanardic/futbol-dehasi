@@ -1,6 +1,6 @@
 # Ortak maç araştırması — her yapay zekâ için protokol
 
-> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır. Normal kupon: her tercihte kalibre P ≥ %60; 1,20 / 1,50 / 1,80 tekli oran eşiğidir. Düşük olasılıklı özel analizler ayrı tutulur; banko kuralları gevşetilmez.
 
 Claude, Gemini, Antigravity, ChatGPT/Codex ve Grok Bot bir maçı araştırdığında bulduğu **olguları** günün tarihiyle
 ortak alana yazar; diğerleri okuyup denetler. Ortak alana **tercih, yüzde, olasılık, oran yazılmaz** ("Ortak alanlara

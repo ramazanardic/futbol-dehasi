@@ -57,9 +57,9 @@ HIGH_ODDS_MAX_ODDS = 15.0             # üstü piyango sayılır
 HIGH_ODDS_MAX_LEGS = 2                # bu modda kupon en çok 2 maç (tekli tercih edilir)
 # Risk modu: yalnız kullanıcı banko ile ulaşılamayan bir hedef (ör. "en az 2.000 TL") isterse.
 RISK_MAX_LEG_ODDS = 2.10       # tek bacak en çok 2.10 (3–4 oranlı beraberlik/İY bacakları yok)
-RISK_MIN_PROB = 0.45           # tarihsel risk tabanı (artık hedef oranlı kuponda kullanılmaz)
 # Hedef oranlı kupon (29 Kas, Ramazan): sert kalibre P tabanı 0,60; tercih 0,65. Banko 0,70 ayrıdır.
 TARGET_ODDS_HARD_MIN_P = 0.60
+RISK_MIN_PROB = TARGET_ODDS_HARD_MIN_P  # normal kupon: kalibre edilmiş bacak tabanı
 TARGET_ODDS_PREFER_MIN_P = 0.65
 RISK_MIN_LEGS = 3
 RISK_MAX_LEGS = 6

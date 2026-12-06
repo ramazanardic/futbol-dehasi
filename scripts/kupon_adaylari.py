@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime
 import json
 import math
+import re
 from pathlib import Path
 
 from quantfoot.data import arastirma_notu as research
@@ -141,8 +142,29 @@ def shortlist(rows, family, limit=5):
     return out
 
 
+def exact_score_candidates(snapshot, scope, rows, limit=5):
+    """Highest single FT score per corroborated, still-upcoming match."""
+    valid = {r["code"] for r in rows if r["direct"] and not r["flags"]}
+    fixtures = evidence_index((snapshot.get("matches") or []) if isinstance(snapshot, dict) else [])
+    out = []
+    for item in scope:
+        code = item["kod"]
+        if item["durum"] != "maç önü" or code not in valid:
+            continue
+        dist = fixtures[code].get("score_dist")
+        matrix = dist.get("ft") if isinstance(dist, dict) else None
+        if not isinstance(matrix, dict):
+            continue
+        clean = [(p, score) for score, p in matrix.items()
+                 if isinstance(score, str) and re.fullmatch(r"\d+-\d+", score) and real(p) and 0 < p <= 1]
+        if clean:
+            p, score = max(clean)
+            out.append((p, fixtures[code].get("kickoff"), item["mac"], score))
+    return sorted(out, key=lambda r: (-r[0], r[2], r[3]))[:limit]
+
+
 def render_candidates(day: Path, as_of: datetime):
-    from kupon_paketi import PACKAGE
+    from kupon_paketi import PACKAGE, ordinary_leg_ok
 
     snapshot = read(day / "nesine_global.json", {})
     rows, scope, unmatched = rank_inputs(snapshot, day, as_of)
@@ -157,11 +179,11 @@ def render_candidates(day: Path, as_of: datetime):
              + " · ".join(f"{k}: {v}" for k, v in sorted(counts.items())) + ".",
              f"Eşleşen derin analiz: {sum(x['eslesen_derin_analiz'] for x in scope)}"
              f" · kaynaklı maç notu: {sum(bool(x['kaynakli_mac_notu']) for x in scope)}.", ""]
-    for family, _, strict, _, label in PACKAGE:
+    for family, target, strict, _, label in PACKAGE:
         lines.extend([f"## {label}", ""])
         if strict:
-            lines.append("Bu eşik paket toplamı içindir. Aşağıdaki tek maç aday havuzu üç toplam hedef için ortaktır.")
-        selected = shortlist(rows, family)
+            lines.append("Her tercih bu oranın kesin üstünde ve kalibre P ≥ %60. Anlık kayıt; canlı kupon onayı değil.")
+        selected = shortlist([r for r in rows if ordinary_leg_ok(r["odds"], r["p"], target)] if strict else rows, family)
         if not selected:
             lines.extend(["Bu tür için bağımsız ve zamanında doğrulanabilen tahmin bulunamadı. Yüzde üretilmedi.", ""])
         for i, r in enumerate(selected, 1):
@@ -181,6 +203,17 @@ def render_candidates(day: Path, as_of: datetime):
                          f"· oran anlık kaydı {r['odds']:.2f} · {model} · {r['ref']} ({r['ref_at']}) "
                          f"· {note}{history}{sim}{goals}{risk}")
         lines.append("")
+    lines.extend(["## Özel analiz: maçın net skoru", "",
+                  "Tam maç skor dağılımı; %60 normal kupon tabanı uygulanmaz.", ""])
+    scores = exact_score_candidates(snapshot, scope, rows)
+    lines.extend([f"- {time} · {name} · **{score}** · P %{p * 100:.1f}" for p, time, name, score in scores]
+                 or ["Geçerli skor dağılımı bulunmadı."])
+    lines.extend(["", "## Özel analiz: 6+ gol (5,5 Üst)", "",
+                  "Yalnız bu olayın kendi olasılığı kullanılır; %60 normal kupon tabanı uygulanmaz.", ""])
+    six_plus = shortlist([r for r in rows if r["label"] in {"6+ Gol", "5.5 Üst"}], "karma")
+    lines.extend([f"- {r['time']} · {r['name']} · {r['label']} · P %{r['p'] * 100:.1f}"
+                  for r in six_plus] or ["Doğrulanabilir 6+ gol adayı yok."])
+    lines.append("")
     atomic_write_text(day / "bahis_turu_adaylari.md", "\n".join(lines) + "\n")
     atomic_write_text(day / "bahis_turu_arastirma_kapsami.json",
                       json.dumps({"anlik": stamp, "as_of": as_of.isoformat(), "eslesmeyen_satir": unmatched,
