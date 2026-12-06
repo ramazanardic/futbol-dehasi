@@ -271,8 +271,6 @@ def best_pick(m: dict, note: dict | None = None, *, shadow: bool = False,
             return None, "araştırma uyarısı: uygun ana seçim yok"
         if report_candidate:
             return None, "1,20+ ve fiyat eşiğini geçen uygun tekli yok"
-        if report_candidate:
-            return None, "1,20+ ve fiyat eşiğini geçen uygun tekli yok"
         return None, ("orta güven — %62+ uygun seçim yok" if reason else "1,20+ uygun seçim yok")
 
     if report_candidate:
