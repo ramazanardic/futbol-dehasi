@@ -1,5 +1,7 @@
 # Ortak sistem (v4) — her yapay zekâ için tek bağlayıcı yöntem
 
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+
 Bu depoya bağlanan **her** yapay zekâ (**Claude, Gemini, Antigravity, ChatGPT/Codex, Grok Bot**) tahmin, araştırma,
 kupon, kasa koruma, denetim ve öz-geliştirmeyi **birebir bu belgedeki ortak hatla** yürütür. Amaç tek: herkes aynı
 ortak yerden, aynı en güncel sistemle, eşit veri erişimiyle çalışsın; kuponlar daha az yatsın; kasa korunsun; notlar

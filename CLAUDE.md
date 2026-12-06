@@ -1,5 +1,7 @@
 # Claude çalışma kuralları
 
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+
 **[KURALLAR.md](KURALLAR.md)** (Ramazan'ın kupon kuralları — her şeyden önce gelir), [AGENTS.md](AGENTS.md),
 [ortak sistem](docs/ORTAK_SISTEM.md), adım adım [KUPON_REHBERI.md](KUPON_REHBERI.md) ve ortak maç araştırması
 [docs/ORTAK_ARASTIRMA.md](docs/ORTAK_ARASTIRMA.md) bağlayıcıdır.

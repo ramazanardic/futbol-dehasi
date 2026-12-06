@@ -1,5 +1,7 @@
 # Yapay zekâ çalışma kuralı (futbol-dehası) — her yapay zekâ için tek ortak sözleşme (v4)
 
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+
 > **ÖNCE [KURALLAR.md](KURALLAR.md):** Ramazan'ın kupon kuralları (P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak ·
 > 2–5 bacak, en çok 6 · bütün bahis aileleri değerlendirilir · banko yoksa dürüst ret · toplam oran tavanı yok (4 Ara) · kendi sonucunu yazma yasak).
 > Bu belgeyle çelişirse KURALLAR.md geçerlidir. Adım adım kupon rehberi: [KUPON_REHBERI.md](KUPON_REHBERI.md). Hedef oranlı kupon: `python scripts/kupon_kur.py --hedef 10 --bacak 5` (sert P ≥ 0,60, tercih 0,65; banko 0,70; ulaşılamazsa kurulmaz). Tek komut: `python scripts/gunluk_kupon.py --tarih <gün>` (ihlalde çıkış 1, önerilmez). Çıktını paylaşmadan önce `python scripts/ai_cikti_dogrula.py --ai <klasörün> --tarih <gün>`. 4 Aralık 2026 (Ramazan kararı): **bahis ailesi bazında yasak yok** — fiyatı ve verisi doğrulanabilen tüm aileler (Ev/Dep Üst, KG Var/Yok, Çifte Şans, Alt/Üst, Korner, Kombine vb.) değerlendirilir; sayısal pazar eşikleri `data/calibration/pazar_politikasi.json` üzerinden uygulanır (ör. 3.5 Alt banko P ≥ 0,75; eski `kapali_ligler` ve `kaldirilan` alanları yalnızca 29 Kasım araştırma geçmişidir). Tekli liste: `python scripts/kupon_kur.py --tekli --min-oran 1.50 --adet 5`.

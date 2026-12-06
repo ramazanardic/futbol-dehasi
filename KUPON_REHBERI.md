@@ -1,5 +1,7 @@
 # Kupon rehberi — tüm yapay zekâlar için tek yol
 
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+
 Bu belge **araçtan bağımsızdır**: Gemini, Google Antigravity, Claude, ChatGPT, Grok Bot ve başka bir ajan aynı adımları izler. Bağlayıcı kural kaynağı **[KURALLAR.md](KURALLAR.md)**'dir; burası onun uygulama rehberidir. Çelişki olursa KURALLAR.md geçerlidir.
 
 **Tek komut** (oran yenileme, kadro kontrolü, araştırma notu, kupon, kural kilidi):

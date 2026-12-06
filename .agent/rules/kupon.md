@@ -1,5 +1,7 @@
 # Kupon (Antigravity / ajan kuralları)
 
+> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](../../docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır.
+
 Bu depoda kupon üretimi araçtan bağımsızdır. Bağlayıcı kaynak **[KURALLAR.md](../../KURALLAR.md)**'dir.
 Adım adım Türkçe rehber: **[KUPON_REHBERI.md](../../KUPON_REHBERI.md)**. Ortak sözleşme: [AGENTS.md](../../AGENTS.md),
 [docs/ORTAK_SISTEM.md](../../docs/ORTAK_SISTEM.md) ve ortak maç araştırması [docs/ORTAK_ARASTIRMA.md](../../docs/ORTAK_ARASTIRMA.md).

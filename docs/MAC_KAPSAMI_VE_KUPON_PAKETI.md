@@ -1,0 +1,35 @@
+# Maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı
+
+6 Aralık 2026. Bu kural, aynı depoyu kullanan Claude, Gemini, Antigravity, ChatGPT/Codex ve Grok Bot için bağlayıcıdır. [KURALLAR.md](../KURALLAR.md) içindeki fiyat, olasılık, veri, portföy ve doğrulama kapıları korunur. Bu belge rapor kapsamını ve çıktıyı tanımlar; motoru, kalibrasyonu veya bahis oynama yetkisini değiştirmez.
+
+## 1. Tüm kapsamı araştır, eksikliği görünür tut
+
+- Başta tarih ve saat aralığını TSİ ile sabitle. Kullanıcı bir liste verdiyse listedeki her maçı; aksi durumda o kapsamda Nesine'nin açtığı tüm gerçek futbol maçlarını lig ayrımı yapmadan kayda al. Bülten kodu, takımlar, organizasyon, başlama saati ve maç durumuyla tekilleştir. Ertelenen, iptal edilen, başlayan ve saati/kimliği çelişen maçlar da sayımda yer alır; maç önü kuponuna girmez.
+- Her maçı tek tek incele. Önce resmî federasyon, lig ve kulüp duyuruları; ayrıca izinli bülten ve bağımsız istatistik/sonuç kaynakları. Mevcut ve ilgili olduğu ölçüde puan durumu, rakip gücü, iç/dış saha formu, gol ve devre profili, şut/xG, oyuncu/kadro, eksik ve olası ikame, dinlenme ve fikstür, saha ve maç bağlamını kontrol et. Hakem ve hava etkisini yalnızca veriyle destekleniyorsa kullan. Eski veriyi güncel diye yazma, benzer isimli takım veya rezerv takımı birbirine karıştırma.
+- Kaynak hata verirse sebebi kaydet, maç kodu ve takım adlarının alternatif yazımıyla yeniden eşleştir; başka izinli kaynaklar, federasyon arşivi ve kulüp sayfasını dene. Kaynak yoksa mevcut doğrulanmış arşivi kullan ama bunu güncel teyit olarak sunma. FotMob veya izin verilmeyen servisler kaynak yedeği değildir.
+- Her maça `tam doğrulandı`, `kısmi`, `kaynak bulunamadı/çelişkili` veya `başladı/bitti/ertelendi/iptal` durumunu ve eksik alanı yaz. Kaynak hatası, boş şablon, tek fikstür satırı veya oran kontrolü derin araştırma yerine geçmez. Hiçbir maçı sessizce atlama. Kapsam sayımı, tekil maç kayıtları, denenen kaynaklar ve açık eksikler görünür olmadan “tümü eksiksiz araştırıldı” deme.
+
+## 2. Genel doğruluk kuralı
+
+- Sadece gerçekten okunan, elde edilen veya doğrulanan bilgiyi gerçek olarak yaz. Hiçbir AI kaynak, araştırma adımı, maç, sonuç, kadro, eksik, istatistik, oran, model çıktısı, test veya işlem uydurmaz. Bir kaynak açılmadıysa açıldı; kod koşmadıysa koştu; test yapılmadıysa geçti denmez.
+- Her önemli olguyu kaynağı ve gerekiyorsa gözlem zamanı ile bağla. `Doğrulanmış veri`, `model tahmini`, `yorum/çıkarım` ve `teyit yok` ayrı belirtilir. Varsayımı gerçek diye yazma; erişilemeyen veya çelişkili veriyi başka bir sayıyla doldurma. Doğrulama sonradan değişirse önceki iddiayı ve yeni kaynağı açıkça düzelt.
+- Tek büro oranını bağımsız futbol tahmini, sadece yerel fiyatı borsa teyidi sayma. Maç önü değerlendirmeye başlama sonrası sonuç/kadro/oran sızdırma. Model sürümünü, piyasa referansını, oran zamanını ve veri açığını ayır; doğrulanmayan seçim paylaşımda onaylı kupon gibi görünmez.
+
+## 3. Her tam kupon çalıştırmasında 12 ayrı rapor satırı
+
+| Sepet | Hedef adet | Kupon başına en çok maç |
+|---|---:|---:|
+| Toplam Nesine oranı **> 1,20** | 2 | 5 |
+| Toplam Nesine oranı **> 1,50** | 2 | 5 |
+| Toplam Nesine oranı **> 1,80** | 2 | 5 |
+| İlk yarı beraberlik (İY X) | 1 | 5 |
+| 90 dakika beraberlik (MS X) | 1 | 5 |
+| İlk ve ikinci yarının ikisinde karşılıklı gol | 1 | 5 |
+| En çok gol beklenen maçlardan doğrulanmış toplam gol seçimleri | 1 | 5 |
+| İlk yarı/maç sonu dönüşü (1/2 veya 2/1) | 1 | 5 |
+| İlk yarı/maç sonu (1/1, 2/2, 0/2 veya 0/1) | 1 | 5 |
+
+- İlk üç hedef kuponun **toplam** oranıdır. Eşiği yuvarlamadan önce kontrol et; eşitlik yeterli değildir. Bacak oranı ve diğer kurallar ayrıca geçerlidir. 12 satırın tamamı (2+2+2+1+1+1+1+1+1) raporda bulunur. Aynı kuponu farklı hedeflerin altında tekrar etme; mevcut maç başına tek bacak, tekrar, portföy, asgari bahis sayısı ve fiyat tazeliği kuralları korunur. Beş maç tavanı bu pakete özeldir; beşe tamamlamak zorunlu değildir.
+- 1/2 ev ilk yarıyı önde kapatır, deplasman maçı kazanır; 2/1 tersi. 0 kodu beraberliktir. İY X, MS X, iki yarıda KG ve İY/MS senaryoları birbirine karıştırılmaz. İY/MS olasılığı ilk yarı ve maç sonunun ortak dağılımından hesaplanır. “En çok gol” bölümünde modelin toplam gol beklentisi ile bültendeki gerçek gol çizgisini ve o çizgiye ait olasılığı ayır. Devre veya özel pazar verisi yetersizse tahmin zorlanmaz.
+- Mevcut ortak model, ilgili pazar motoru, kalibrasyon ve doğrulanmış araştırma ile sırala. En yüksek oranı aramak yerine tutma olasılığını, fiyat değerini, veri kalitesini ve çeşitliliği birlikte değerlendir. Son fiyatı aynı maç ve aynı seçim anahtarıyla yeniden kontrol et. Her geçerli kupon için maç/saat/pazar, bacak oranı ve model olasılığı, toplam oran, ortak tutma tahmini ve varsayımları, beklenen getiri/kayıp ve kritik riski yaz.
+- Hedef dolmazsa o satıra **PAS / uygun kupon yok** ve somut nedeni yaz; oran, kanıt veya bacak uydurma, başlamış maçı ekleme, kuralları sessizce düşürme. “Garanti” yazma. Bu çıktı analiz ve taslaktır; yapay zekâ kullanıcı adına bahis oynamaz veya para işlemi yapmaz.
