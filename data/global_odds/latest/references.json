@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T16:45:49+00:00",
+ "generated_utc": "2026-12-07T19:59:26+00:00",
  "full_utc": "2026-12-07T16:45:49+00:00",
  "references": [
   {
@@ -10702,153 +10702,6 @@
   },
   {
    "source": "Matchbook (borsa)",
-   "home": "Hibernian",
-   "away": "Rangers",
-   "kickoff_utc": "2026-12-07T20:00:00.000Z",
-   "x12": [
-    6.0877,
-    4.6414,
-    1.6122
-   ],
-   "ou": [
-    2.5,
-    [
-     1.6975,
-     2.4336
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.0038,
-   "ou_spread": -0.0034
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Sevilla",
-   "away": "Málaga",
-   "kickoff_utc": "2026-12-07T20:00:00.000Z",
-   "x12": [
-    1.4716,
-    4.938,
-    8.4791
-   ],
-   "ou": [
-    2.5,
-    [
-     1.8319,
-     2.2021
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.0028,
-   "ou_spread": -0.006
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Alverca",
-   "away": "Moreirense FC",
-   "kickoff_utc": "2026-12-07T20:15:00.000Z",
-   "x12": [
-    1.951,
-    3.6174,
-    4.7397
-   ],
-   "ou": [
-    2.5,
-    [
-     2.2901,
-     1.7751
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.0026,
-   "ou_spread": -0.0032
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Molynes United FC",
-   "away": "Humble Lion FC",
-   "kickoff_utc": "2026-12-07T22:05:00.000Z",
-   "x12": [
-    1.5695,
-    5.0293,
-    6.0969
-   ],
-   "ou": [
-    2.5,
-    [
-     1.4762,
-     3.1001
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.008,
-   "ou_spread": -0.0208
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Blooming Santa Cruz",
-   "away": "Club Bamin Real Potosí",
-   "kickoff_utc": "2026-12-07T23:00:00.000Z",
-   "x12": [
-    2.7708,
-    3.5872,
-    2.7753
-   ],
-   "ou": [
-    2.5,
-    [
-     1.7127,
-     2.4032
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.0335,
-   "ou_spread": -0.0443
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Club Independiente Petrolero",
-   "away": "The Strongest",
-   "kickoff_utc": "2026-12-07T23:00:00.000Z",
-   "x12": [
-    1.5484,
-    5.2721,
-    6.0785
-   ],
-   "ou": [
-    2.5,
-    [
-     1.4826,
-     3.072
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.0204,
-   "ou_spread": -0.0591
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Nacional Potosi",
-   "away": "San Antonio",
-   "kickoff_utc": "2026-12-07T23:00:00.000Z",
-   "x12": [
-    1.1706,
-    11.0879,
-    18.0001
-   ],
-   "ou": [
-    2.5,
-    [
-     1.1839,
-     6.4368
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.0149,
-   "ou_spread": -0.0356
-  },
-  {
-   "source": "Matchbook (borsa)",
    "home": "Racing United FC",
    "away": "Cavalier",
    "kickoff_utc": "2026-12-08T01:00:00.000Z",
@@ -13813,182 +13666,6 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "41842975",
-   "home": "Sevilla",
-   "away": "Málaga",
-   "kickoff_utc": "2026-12-07T20:00:00Z",
-   "x12": [
-    1.4746,
-    4.8974,
-    8.4981
-   ],
-   "ou": [
-    2.5,
-    [
-     1.8319,
-     2.2021
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0083,
-   "ou_spread": 0.018,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.4912,
-     "NO|No": 0.5088
-    },
-    "Half-time/full-time": {
-     "HOME_HOME|Sevilla / Sevilla": 0.4386,
-     "HOME_AWAY|Sevilla / Málaga": 0.0108,
-     "HOME_DRAW|Sevilla / Draw": 0.0452,
-     "AWAY_HOME|Málaga / Sevilla": 0.0315,
-     "AWAY_AWAY|Málaga / Málaga": 0.06,
-     "AWAY_DRAW|Málaga / Draw": 0.0373,
-     "DRAW_HOME|Draw / Sevilla": 0.2017,
-     "DRAW_AWAY|Draw / Málaga": 0.0494,
-     "DRAW_DRAW|Draw / Draw": 0.1254
-    },
-    "Half-time result": {
-     "HOME|Sevilla": 0.5019,
-     "DRAW|Draw": 0.3714,
-     "AWAY|Málaga": 0.1266
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Sevilla / Yes": 0.2815,
-     "DRAW_YES|Draw / Yes": 0.1449,
-     "AWAY_YES|Málaga / Yes": 0.059,
-     "HOME_NO|Sevilla / No": 0.3997,
-     "DRAW_NO|Draw / No": 0.0559,
-     "AWAY_NO|Málaga / No": 0.059
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|Sevilla / Yes": 0.063,
-     "DRAW_YES|Draw / Yes": 0.1042,
-     "AWAY_YES|Málaga / Yes": 0.018,
-     "HOME_NO|Sevilla / No": 0.4327,
-     "DRAW_NO|Draw / No": 0.272,
-     "AWAY_NO|Málaga / No": 0.1101
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.5,
-     "EVEN|Even": 0.5
-    },
-    "Highest scoring half": {
-     "FIRST_HALF|First Half": 0.3033,
-     "EQUAL|Equal": 0.2489,
-     "SECOND_HALF|Second Half": 0.4478
-    },
-    "Goal range": {
-     "RANGE|0 - 1": 0.2186,
-     "RANGE|2 - 3": 0.4651,
-     "RANGE|4 - 6": 0.2915,
-     "RANGE|7 or more goals": 0.0248
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Sevilla / over 1.5 goals": 0.5579,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1453,
-     "AWAY_OVER|Málaga / over 1.5 goals": 0.0793,
-     "HOME_UNDER|Sevilla / under 1.5 goals": 0.1227,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0542,
-     "AWAY_UNDER|Málaga / under 1.5 goals": 0.0406
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Sevilla / over 2.5 goals": 0.4327,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.051,
-     "AWAY_OVER|Málaga / over 2.5 goals": 0.063,
-     "HOME_UNDER|Sevilla / under 2.5 goals": 0.2449,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1547,
-     "AWAY_UNDER|Málaga / under 2.5 goals": 0.0536
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Sevilla / over 3.5 goals": 0.2446,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0506,
-     "AWAY_OVER|Málaga / over 3.5 goals": 0.0251,
-     "HOME_UNDER|Sevilla / under 3.5 goals": 0.433,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1535,
-     "AWAY_UNDER|Málaga / under 3.5 goals": 0.0931
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Sevilla / over 4.5 goals": 0.1336,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0081,
-     "AWAY_OVER|Málaga / over 4.5 goals": 0.0166,
-     "HOME_UNDER|Sevilla / under 4.5 goals": 0.5436,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.1941,
-     "AWAY_UNDER|Málaga / under 4.5 goals": 0.1041
-    },
-    "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.3845,
-     "YES_UNDER|Yes / Under": 0.0977,
-     "NO_OVER|No / Over": 0.1581,
-     "NO_UNDER|No / Under": 0.3596
-    },
-    "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.2448,
-     "YES_UNDER|Yes / Under": 0.2348,
-     "NO_OVER|No / Over": 0.0698,
-     "NO_UNDER|No / Under": 0.4505
-    },
-    "Both teams to score and over/under 4.5": {
-     "YES_OVER|Yes / Over": 0.132,
-     "YES_UNDER|Yes / Under": 0.3486,
-     "NO_OVER|No / Over": 0.0326,
-     "NO_UNDER|No / Under": 0.4868
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0546,
-     "OVER|Over 0.5 goals": 0.9454
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.216,
-     "OVER|Over 1.5 goals": 0.784
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6825,
-     "OVER|Over 3.5 goals": 0.3175
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8437,
-     "OVER|Over 4.5 goals": 0.1563
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.93,
-     "OVER|Over 5.5 goals": 0.07
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9742,
-     "OVER|Over 6.5 goals": 0.0258
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2718,
-     "OVER|Over 0.5 goals": 0.7282
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.63,
-     "OVER|Over 1.5 goals": 0.37
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8641,
-     "OVER|Over 2.5 goals": 0.1359
-    },
-    "Second half result": {
-     "HOME|Sevilla": 0.541,
-     "DRAW|Draw": 0.3162,
-     "AWAY|Málaga": 0.1428
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.6214,
-     "NO_YES|No / Yes": 0.1967,
-     "YES_NO|Yes / No": 0.1378,
-     "YES_YES|Yes / Yes": 0.0442
-    },
-    "First half odd or even score": {
-     "ODD|Odd": 0.4635,
-     "EVEN|Even": 0.5365
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "30089013",
    "home": "Carrarese",
    "away": "Pisa",
@@ -14144,162 +13821,6 @@
     "First half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1971,
      "OVER|Over 0.5 goals": 0.8029
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "28284370",
-   "home": "Hibernian",
-   "away": "Rangers",
-   "kickoff_utc": "2026-12-07T20:00:00Z",
-   "x12": [
-    6.1137,
-    4.6099,
-    1.6142
-   ],
-   "ou": [
-    2.5,
-    [
-     1.6997,
-     2.4292
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0094,
-   "ou_spread": 0.0208,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.5551,
-     "NO|No": 0.4449
-    },
-    "Half-time/full-time": {
-     "HOME_HOME|Hibernian / Hibernian": 0.0863,
-     "HOME_AWAY|Hibernian / Rangers": 0.042,
-     "HOME_DRAW|Hibernian / Draw": 0.0487,
-     "AWAY_HOME|Rangers / Hibernian": 0.0188,
-     "AWAY_AWAY|Rangers / Rangers": 0.39,
-     "AWAY_DRAW|Rangers / Draw": 0.0501,
-     "DRAW_HOME|Draw / Hibernian": 0.0608,
-     "DRAW_AWAY|Draw / Rangers": 0.1828,
-     "DRAW_DRAW|Draw / Draw": 0.1205
-    },
-    "Half-time result": {
-     "HOME|Hibernian": 0.1637,
-     "DRAW|Draw": 0.379,
-     "AWAY|Rangers": 0.4573
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.5783,
-     "NO_YES|No / Yes": 0.2137,
-     "YES_NO|Yes / No": 0.1487,
-     "YES_YES|Yes / Yes": 0.0593
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Hibernian / Yes": 0.0924,
-     "DRAW_YES|Draw / Yes": 0.1601,
-     "AWAY_YES|Rangers / Yes": 0.2988,
-     "HOME_NO|Hibernian / No": 0.0751,
-     "DRAW_NO|Draw / No": 0.0478,
-     "AWAY_NO|Rangers / No": 0.3257
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|Hibernian / Yes": 0.0284,
-     "DRAW_YES|Draw / Yes": 0.115,
-     "AWAY_YES|Rangers / Yes": 0.0708,
-     "HOME_NO|Hibernian / No": 0.1385,
-     "DRAW_NO|Draw / No": 0.2604,
-     "AWAY_NO|Rangers / No": 0.387
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.5025,
-     "EVEN|Even": 0.4975
-    },
-    "First half odd or even score": {
-     "ODD|Odd": 0.4689,
-     "EVEN|Even": 0.5311
-    },
-    "Goal range": {
-     "RANGE|0 - 1": 0.1977,
-     "RANGE|2 - 3": 0.4519,
-     "RANGE|4 - 6": 0.3199,
-     "RANGE|7 or more goals": 0.0305
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Hibernian / over 1.5 goals": 0.1221,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1645,
-     "AWAY_OVER|Rangers / over 1.5 goals": 0.5189,
-     "HOME_UNDER|Hibernian / under 1.5 goals": 0.0438,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0491,
-     "AWAY_UNDER|Rangers / under 1.5 goals": 0.1016
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Hibernian / over 2.5 goals": 0.0972,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0667,
-     "AWAY_OVER|Rangers / over 2.5 goals": 0.4205,
-     "HOME_UNDER|Hibernian / under 2.5 goals": 0.0646,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1515,
-     "AWAY_UNDER|Rangers / under 2.5 goals": 0.1995
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Hibernian / over 3.5 goals": 0.0434,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0663,
-     "AWAY_OVER|Rangers / over 3.5 goals": 0.2423,
-     "HOME_UNDER|Hibernian / under 3.5 goals": 0.1223,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1517,
-     "AWAY_UNDER|Rangers / under 3.5 goals": 0.3739
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Hibernian / over 4.5 goals": 0.0285,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0132,
-     "AWAY_OVER|Rangers / over 4.5 goals": 0.1438,
-     "HOME_UNDER|Hibernian / under 4.5 goals": 0.1359,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2047,
-     "AWAY_UNDER|Rangers / under 4.5 goals": 0.4738
-    },
-    "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4466,
-     "YES_UNDER|Yes / Under": 0.1031,
-     "NO_OVER|No / Over": 0.1339,
-     "NO_UNDER|No / Under": 0.3165
-    },
-    "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.2938,
-     "YES_UNDER|Yes / Under": 0.253,
-     "NO_OVER|No / Over": 0.0576,
-     "NO_UNDER|No / Under": 0.3956
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1927,
-     "OVER|Over 1.5 goals": 0.8073
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6453,
-     "OVER|Over 3.5 goals": 0.3547
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8149,
-     "OVER|Over 4.5 goals": 0.1851
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.918,
-     "OVER|Over 5.5 goals": 0.082
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9689,
-     "OVER|Over 6.5 goals": 0.0311
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2563,
-     "OVER|Over 0.5 goals": 0.7437
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6153,
-     "OVER|Over 1.5 goals": 0.3847
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8506,
-     "OVER|Over 2.5 goals": 0.1494
     }
    }
   },
@@ -14601,86 +14122,6 @@
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8837,
      "OVER|Over 2.5 goals": 0.1163
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "29398187",
-   "home": "Alverca",
-   "away": "Moreirense",
-   "kickoff_utc": "2026-12-07T20:15:00Z",
-   "x12": [
-    1.9482,
-    3.596,
-    4.7932
-   ],
-   "ou": [
-    2.5,
-    [
-     2.308,
-     1.7645
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0087,
-   "ou_spread": 0.019,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.4869,
-     "NO|No": 0.5131
-    },
-    "Half-time/full-time": {
-     "HOME_HOME|Alverca / Alverca": 0.2984,
-     "HOME_AWAY|Alverca / Moreirense": 0.0143,
-     "HOME_DRAW|Alverca / Draw": 0.0507,
-     "AWAY_HOME|Moreirense / Alverca": 0.0253,
-     "AWAY_AWAY|Moreirense / Moreirense": 0.1072,
-     "AWAY_DRAW|Moreirense / Draw": 0.0486,
-     "DRAW_HOME|Draw / Alverca": 0.1844,
-     "DRAW_AWAY|Draw / Moreirense": 0.09,
-     "DRAW_DRAW|Draw / Draw": 0.181
-    },
-    "Half-time result": {
-     "HOME|Alverca": 0.3707,
-     "DRAW|Draw": 0.4433,
-     "AWAY|Moreirense": 0.186
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Alverca / Yes": 0.2026,
-     "DRAW_YES|Draw / Yes": 0.1878,
-     "AWAY_YES|Moreirense / Yes": 0.0917,
-     "HOME_NO|Alverca / No": 0.3084,
-     "DRAW_NO|Draw / No": 0.0938,
-     "AWAY_NO|Moreirense / No": 0.1157
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.4943,
-     "EVEN|Even": 0.5057
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Alverca / over 2.5 goals": 0.2756,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.056,
-     "AWAY_OVER|Moreirense / over 2.5 goals": 0.1054,
-     "HOME_UNDER|Alverca / under 2.5 goals": 0.2353,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2224,
-     "AWAY_UNDER|Moreirense / under 2.5 goals": 0.1054
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0907,
-     "OVER|Over 0.5 goals": 0.9093
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.3015,
-     "OVER|Over 1.5 goals": 0.6985
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7758,
-     "OVER|Over 3.5 goals": 0.2242
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3383,
-     "OVER|Over 0.5 goals": 0.6617
     }
    }
   },
@@ -15912,166 +15353,6 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "41986505",
-   "home": "Blooming Santa Cruz",
-   "away": "Club Bamin Real Potosí",
-   "kickoff_utc": "2026-12-07T23:00:00Z",
-   "x12": [
-    2.7957,
-    3.4207,
-    2.8573
-   ],
-   "ou": [
-    2.5,
-    [
-     1.7282,
-     2.3733
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0204,
-   "ou_spread": 0.037,
-   "markets": {
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2633,
-     "OVER|Over 0.5 goals": 0.7367
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8571,
-     "OVER|Over 2.5 goals": 0.1429
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "41986505",
-   "home": "Club Independiente Petrolero",
-   "away": "The Strongest",
-   "kickoff_utc": "2026-12-07T23:00:00Z",
-   "x12": [
-    1.5584,
-    5.241,
-    5.9689
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0224,
-   "markets": {
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7375,
-     "OVER|Over 4.5 goals": 0.2625
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8669,
-     "OVER|Over 5.5 goals": 0.1331
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2105,
-     "OVER|Over 0.5 goals": 0.7895
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "41986505",
-   "home": "Nacional Potosi",
-   "away": "San Antonio",
-   "kickoff_utc": "2026-12-07T23:00:00Z",
-   "x12": [
-    1.1714,
-    10.9197,
-    18.2688
-   ],
-   "ou": [
-    2.5,
-    [
-     1.1858,
-     6.3812
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0242,
-   "ou_spread": 0.0283,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.5795,
-     "NO|No": 0.4205
-    },
-    "Half-time/full-time": {
-     "HOME_HOME|Nacional Potosi / Nacional Potosi": 0.6501,
-     "HOME_AWAY|Nacional Potosi / San Antonio": 0.0068,
-     "HOME_DRAW|Nacional Potosi / Draw": 0.0303,
-     "AWAY_HOME|San Antonio / Nacional Potosi": 0.0374,
-     "AWAY_AWAY|San Antonio / San Antonio": 0.0295,
-     "AWAY_DRAW|San Antonio / Draw": 0.0245,
-     "DRAW_HOME|Draw / Nacional Potosi": 0.1546,
-     "DRAW_AWAY|Draw / San Antonio": 0.0225,
-     "DRAW_DRAW|Draw / Draw": 0.0443
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Nacional Potosi / Yes": 0.4658,
-     "DRAW_YES|Draw / Yes": 0.083,
-     "AWAY_YES|San Antonio / Yes": 0.0358,
-     "HOME_NO|Nacional Potosi / No": 0.3884,
-     "DRAW_NO|Draw / No": 0.0091,
-     "AWAY_NO|San Antonio / No": 0.0179
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|Nacional Potosi / Yes": 0.1454,
-     "DRAW_YES|Draw / Yes": 0.0998,
-     "AWAY_YES|San Antonio / Yes": 0.0228,
-     "HOME_NO|Nacional Potosi / No": 0.5608,
-     "DRAW_NO|Draw / No": 0.1118,
-     "AWAY_NO|San Antonio / No": 0.0594
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Nacional Potosi / over 2.5 goals": 0.7483,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0453,
-     "AWAY_OVER|San Antonio / over 2.5 goals": 0.0395,
-     "HOME_UNDER|Nacional Potosi / under 2.5 goals": 0.1031,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.0486,
-     "AWAY_UNDER|San Antonio / under 2.5 goals": 0.0152
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Nacional Potosi / over 3.5 goals": 0.5909,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.045,
-     "AWAY_OVER|San Antonio / over 3.5 goals": 0.022,
-     "HOME_UNDER|Nacional Potosi / under 3.5 goals": 0.261,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.0483,
-     "AWAY_UNDER|San Antonio / under 3.5 goals": 0.0328
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Nacional Potosi / over 4.5 goals": 0.4473,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0137,
-     "AWAY_OVER|San Antonio / over 4.5 goals": 0.0173,
-     "HOME_UNDER|Nacional Potosi / under 4.5 goals": 0.4051,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.0802,
-     "AWAY_UNDER|San Antonio / under 4.5 goals": 0.0364
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0094,
-     "OVER|Over 0.5 goals": 0.9906
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.0574,
-     "OVER|Over 1.5 goals": 0.9426
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.6941,
-     "OVER|Over 5.5 goals": 0.3059
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.3815,
-     "OVER|Over 1.5 goals": 0.6185
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.6672,
-     "OVER|Over 2.5 goals": 0.3328
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "29326976",
    "home": "Chelmsford City",
    "away": "Hemel Hempstead Town",
@@ -16111,31 +15392,6 @@
     "First half over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.6151,
      "OVER|Over 1.5 goals": 0.3849
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "42638193",
-   "home": "Molynes United FC",
-   "away": "Humble Lion FC",
-   "kickoff_utc": "2026-12-07T22:05:00Z",
-   "x12": [
-    1.5837,
-    4.9684,
-    5.9777
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0363,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.6118,
-     "NO|No": 0.3882
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5366,
-     "OVER|Over 3.5 goals": 0.4634
     }
    }
   },
@@ -19396,6 +18652,881 @@
    "ou": null,
    "fetched_utc": "2026-12-07T16:43:13+00:00",
    "x12_spread": 0.0207
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41842975",
+   "home": "Sevilla",
+   "away": "Málaga",
+   "kickoff_utc": "2026-12-07T20:00:00Z",
+   "x12": [
+    1.4879,
+    4.8758,
+    8.1409
+   ],
+   "ou": [
+    2.5,
+    [
+     1.7166,
+     2.3954
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:22+00:00",
+   "x12_spread": 0.0092,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5269,
+     "NO|No": 0.4731
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Sevilla / Sevilla": 0.447,
+     "HOME_AWAY|Sevilla / Málaga": 0.0126,
+     "HOME_DRAW|Sevilla / Draw": 0.0464,
+     "AWAY_HOME|Málaga / Sevilla": 0.0349,
+     "AWAY_AWAY|Málaga / Málaga": 0.0652,
+     "AWAY_DRAW|Málaga / Draw": 0.0399,
+     "DRAW_HOME|Draw / Sevilla": 0.1892,
+     "DRAW_AWAY|Draw / Málaga": 0.0491,
+     "DRAW_DRAW|Draw / Draw": 0.1157
+    },
+    "Second half result": {
+     "HOME|Sevilla": 0.5423,
+     "DRAW|Draw": 0.3087,
+     "AWAY|Málaga": 0.149
+    },
+    "Half-time result": {
+     "HOME|Sevilla": 0.5044,
+     "DRAW|Draw": 0.3581,
+     "AWAY|Málaga": 0.1375
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.5896,
+     "NO_YES|No / Yes": 0.2114,
+     "YES_NO|Yes / No": 0.1437,
+     "YES_YES|Yes / Yes": 0.0553
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Sevilla / Yes": 0.3027,
+     "DRAW_YES|Draw / Yes": 0.1573,
+     "AWAY_YES|Málaga / Yes": 0.0673,
+     "HOME_NO|Sevilla / No": 0.3674,
+     "DRAW_NO|Draw / No": 0.0483,
+     "AWAY_NO|Málaga / No": 0.0569
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Sevilla / Yes": 0.0721,
+     "DRAW_YES|Draw / Yes": 0.109,
+     "AWAY_YES|Málaga / Yes": 0.0208,
+     "HOME_NO|Sevilla / No": 0.4286,
+     "DRAW_NO|Draw / No": 0.2531,
+     "AWAY_NO|Málaga / No": 0.1164
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1953,
+     "NO|No": 0.8047
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.5007,
+     "EVEN|Even": 0.4993
+    },
+    "First half odd or even score": {
+     "ODD|Odd": 0.4685,
+     "EVEN|Even": 0.5315
+    },
+    "Highest scoring half": {
+     "FIRST_HALF|First Half": 0.3066,
+     "EQUAL|Equal": 0.2396,
+     "SECOND_HALF|Second Half": 0.4538
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.1992,
+     "RANGE|2 - 3": 0.4534,
+     "RANGE|4 - 6": 0.3157,
+     "RANGE|7 or more goals": 0.0317
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Sevilla / over 1.5 goals": 0.5645,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1499,
+     "AWAY_OVER|Málaga / over 1.5 goals": 0.0891,
+     "HOME_UNDER|Sevilla / under 1.5 goals": 0.1104,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0486,
+     "AWAY_UNDER|Málaga / under 1.5 goals": 0.0375
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Sevilla / over 2.5 goals": 0.4525,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0583,
+     "AWAY_OVER|Málaga / over 2.5 goals": 0.0733,
+     "HOME_UNDER|Sevilla / under 2.5 goals": 0.2178,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1472,
+     "AWAY_UNDER|Málaga / under 2.5 goals": 0.0508
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Sevilla / over 3.5 goals": 0.2679,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0581,
+     "AWAY_OVER|Málaga / over 3.5 goals": 0.0303,
+     "HOME_UNDER|Sevilla / under 3.5 goals": 0.4056,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1448,
+     "AWAY_UNDER|Málaga / under 3.5 goals": 0.0932
+    },
+    "Both teams to score and over/under 2.5": {
+     "YES_OVER|Yes / Over": 0.4212,
+     "YES_UNDER|Yes / Under": 0.098,
+     "NO_OVER|No / Over": 0.1551,
+     "NO_UNDER|No / Under": 0.3257
+    },
+    "Both teams to score and over/under 3.5": {
+     "YES_OVER|Yes / Over": 0.2768,
+     "YES_UNDER|Yes / Under": 0.2363,
+     "NO_OVER|No / Over": 0.0711,
+     "NO_UNDER|No / Under": 0.4158
+    },
+    "Both teams to score and over/under 4.5": {
+     "YES_OVER|Yes / Over": 0.1524,
+     "YES_UNDER|Yes / Under": 0.3591,
+     "NO_OVER|No / Over": 0.0328,
+     "NO_UNDER|No / Under": 0.4558
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0491,
+     "OVER|Over 0.5 goals": 0.9509
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1927,
+     "OVER|Over 1.5 goals": 0.8073
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6443,
+     "OVER|Over 3.5 goals": 0.3557
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8164,
+     "OVER|Over 4.5 goals": 0.1836
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9166,
+     "OVER|Over 5.5 goals": 0.0834
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9671,
+     "OVER|Over 6.5 goals": 0.0329
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2484,
+     "OVER|Over 0.5 goals": 0.7516
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.6067,
+     "OVER|Over 1.5 goals": 0.3933
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8488,
+     "OVER|Over 2.5 goals": 0.1512
+    },
+    "Second half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.1733,
+     "OVER|Over 0.5 goals": 0.8267
+    },
+    "Second half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.4895,
+     "OVER|Over 1.5 goals": 0.5105
+    },
+    "Second half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.7612,
+     "OVER|Over 2.5 goals": 0.2388
+    }
+   },
+   "ou_spread": 0.0203
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "28284370",
+   "home": "Hibernian",
+   "away": "Rangers",
+   "kickoff_utc": "2026-12-07T20:00:00Z",
+   "x12": [
+    5.6636,
+    4.609,
+    1.6489
+   ],
+   "ou": [
+    2.5,
+    [
+     1.6556,
+     2.5254
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:22+00:00",
+   "x12_spread": 0.0094,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5749,
+     "NO|No": 0.4251
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Hibernian / Hibernian": 0.0917,
+     "HOME_AWAY|Hibernian / Rangers": 0.0412,
+     "HOME_DRAW|Hibernian / Draw": 0.0488,
+     "AWAY_HOME|Rangers / Hibernian": 0.0187,
+     "AWAY_AWAY|Rangers / Rangers": 0.383,
+     "AWAY_DRAW|Rangers / Draw": 0.0518,
+     "DRAW_HOME|Draw / Hibernian": 0.0666,
+     "DRAW_AWAY|Draw / Rangers": 0.18,
+     "DRAW_DRAW|Draw / Draw": 0.1183
+    },
+    "Second half result": {
+     "HOME|Hibernian": 0.1878,
+     "DRAW|Draw": 0.3119,
+     "AWAY|Rangers": 0.5002
+    },
+    "Half-time result": {
+     "HOME|Hibernian": 0.1734,
+     "DRAW|Draw": 0.3739,
+     "AWAY|Rangers": 0.4528
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.5601,
+     "NO_YES|No / Yes": 0.2224,
+     "YES_NO|Yes / No": 0.1522,
+     "YES_YES|Yes / Yes": 0.0653
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Hibernian / Yes": 0.0971,
+     "DRAW_YES|Draw / Yes": 0.1723,
+     "AWAY_YES|Rangers / Yes": 0.3031,
+     "HOME_NO|Hibernian / No": 0.0779,
+     "DRAW_NO|Draw / No": 0.0441,
+     "AWAY_NO|Rangers / No": 0.3055
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Hibernian / Yes": 0.0301,
+     "DRAW_YES|Draw / Yes": 0.1213,
+     "AWAY_YES|Rangers / Yes": 0.0715,
+     "HOME_NO|Hibernian / No": 0.1485,
+     "DRAW_NO|Draw / No": 0.2509,
+     "AWAY_NO|Rangers / No": 0.3778
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.2167,
+     "NO|No": 0.7833
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.5006,
+     "EVEN|Even": 0.4994
+    },
+    "First half odd or even score": {
+     "ODD|Odd": 0.4701,
+     "EVEN|Even": 0.5299
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.1867,
+     "RANGE|2 - 3": 0.4483,
+     "RANGE|4 - 6": 0.3333,
+     "RANGE|7 or more goals": 0.0317
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Hibernian / over 1.5 goals": 0.1319,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1646,
+     "AWAY_OVER|Rangers / over 1.5 goals": 0.518,
+     "HOME_UNDER|Hibernian / under 1.5 goals": 0.0438,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0446,
+     "AWAY_UNDER|Rangers / under 1.5 goals": 0.0971
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Hibernian / over 2.5 goals": 0.112,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0729,
+     "AWAY_OVER|Rangers / over 2.5 goals": 0.4159,
+     "HOME_UNDER|Hibernian / under 2.5 goals": 0.0669,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1466,
+     "AWAY_UNDER|Rangers / under 2.5 goals": 0.1858
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Hibernian / over 3.5 goals": 0.0518,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0692,
+     "AWAY_OVER|Rangers / over 3.5 goals": 0.2456,
+     "HOME_UNDER|Hibernian / under 3.5 goals": 0.1262,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1511,
+     "AWAY_UNDER|Rangers / under 3.5 goals": 0.3562
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Hibernian / over 4.5 goals": 0.0315,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0145,
+     "AWAY_OVER|Rangers / over 4.5 goals": 0.1495,
+     "HOME_UNDER|Hibernian / under 4.5 goals": 0.1451,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2041,
+     "AWAY_UNDER|Rangers / under 4.5 goals": 0.4552
+    },
+    "Both teams to score and over/under 2.5": {
+     "YES_OVER|Yes / Over": 0.4825,
+     "YES_UNDER|Yes / Under": 0.0955,
+     "NO_OVER|No / Over": 0.1233,
+     "NO_UNDER|No / Under": 0.2987
+    },
+    "Both teams to score and over/under 3.5": {
+     "YES_OVER|Yes / Over": 0.3113,
+     "YES_UNDER|Yes / Under": 0.2574,
+     "NO_OVER|No / Over": 0.0542,
+     "NO_UNDER|No / Under": 0.3771
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0452,
+     "OVER|Over 0.5 goals": 0.9548
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1757,
+     "OVER|Over 1.5 goals": 0.8243
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6302,
+     "OVER|Over 3.5 goals": 0.3698
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8036,
+     "OVER|Over 4.5 goals": 0.1964
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9133,
+     "OVER|Over 5.5 goals": 0.0867
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9633,
+     "OVER|Over 6.5 goals": 0.0367
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2474,
+     "OVER|Over 0.5 goals": 0.7526
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.5975,
+     "OVER|Over 1.5 goals": 0.4025
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8427,
+     "OVER|Over 2.5 goals": 0.1573
+    }
+   },
+   "ou_spread": 0.0159
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "29398187",
+   "home": "Alverca",
+   "away": "Moreirense",
+   "kickoff_utc": "2026-12-07T20:15:00Z",
+   "x12": [
+    2.1686,
+    3.3079,
+    4.2271
+   ],
+   "ou": [
+    2.5,
+    [
+     2.3855,
+     1.7218
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:22+00:00",
+   "x12_spread": 0.0085,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.4924,
+     "NO|No": 0.5076
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Alverca / Yes": 0.1886,
+     "DRAW_YES|Draw / Yes": 0.1977,
+     "AWAY_YES|Moreirense / Yes": 0.1001,
+     "HOME_NO|Alverca / No": 0.2805,
+     "DRAW_NO|Draw / No": 0.1012,
+     "AWAY_NO|Moreirense / No": 0.1319
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0962,
+     "OVER|Over 0.5 goals": 0.9038
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.3166,
+     "OVER|Over 1.5 goals": 0.6834
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7886,
+     "OVER|Over 3.5 goals": 0.2114
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9097,
+     "OVER|Over 4.5 goals": 0.0903
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.967,
+     "OVER|Over 5.5 goals": 0.033
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Alverca / Alverca": 0.2664,
+     "HOME_AWAY|Alverca / Moreirense": 0.016,
+     "HOME_DRAW|Alverca / Draw": 0.0574,
+     "AWAY_HOME|Moreirense / Alverca": 0.0297,
+     "AWAY_AWAY|Moreirense / Moreirense": 0.1236,
+     "AWAY_DRAW|Moreirense / Draw": 0.0519,
+     "DRAW_HOME|Draw / Alverca": 0.1695,
+     "DRAW_AWAY|Draw / Moreirense": 0.0952,
+     "DRAW_DRAW|Draw / Draw": 0.1904
+    },
+    "Half-time result": {
+     "HOME|Alverca": 0.3413,
+     "DRAW|Draw": 0.4551,
+     "AWAY|Moreirense": 0.2036
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Alverca / Yes": 0.0381,
+     "DRAW_YES|Draw / Yes": 0.1073,
+     "AWAY_YES|Moreirense / Yes": 0.0223,
+     "HOME_NO|Alverca / No": 0.301,
+     "DRAW_NO|Draw / No": 0.3512,
+     "AWAY_NO|Moreirense / No": 0.18
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1686,
+     "NO|No": 0.8314
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.49,
+     "EVEN|Even": 0.51
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.3185,
+     "RANGE|2 - 3": 0.4712,
+     "RANGE|4 - 6": 0.2008,
+     "RANGE|7 or more goals": 0.0094
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Alverca / over 1.5 goals": 0.3223,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1936,
+     "AWAY_OVER|Moreirense / over 1.5 goals": 0.1554,
+     "HOME_UNDER|Alverca / under 1.5 goals": 0.1369,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.1038,
+     "AWAY_UNDER|Moreirense / under 1.5 goals": 0.088
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Alverca / over 2.5 goals": 0.2409,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0582,
+     "AWAY_OVER|Moreirense / over 2.5 goals": 0.1178,
+     "HOME_UNDER|Alverca / under 2.5 goals": 0.2223,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2357,
+     "AWAY_UNDER|Moreirense / under 2.5 goals": 0.1251
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Alverca / over 3.5 goals": 0.1105,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0581,
+     "AWAY_OVER|Moreirense / over 3.5 goals": 0.0448,
+     "HOME_UNDER|Alverca / under 3.5 goals": 0.351,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2376,
+     "AWAY_UNDER|Moreirense / under 3.5 goals": 0.1981
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Alverca / over 4.5 goals": 0.0615,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.008,
+     "AWAY_OVER|Moreirense / over 4.5 goals": 0.0245,
+     "HOME_UNDER|Alverca / under 4.5 goals": 0.4037,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2862,
+     "AWAY_UNDER|Moreirense / under 4.5 goals": 0.216
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.3485,
+     "OVER|Over 0.5 goals": 0.6515
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.7244,
+     "OVER|Over 1.5 goals": 0.2756
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.9143,
+     "OVER|Over 2.5 goals": 0.0857
+    }
+   },
+   "ou_spread": 0.0235
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41986505",
+   "home": "Blooming Santa Cruz",
+   "away": "Club Bamin Real Potosí",
+   "kickoff_utc": "2026-12-07T23:00:00Z",
+   "x12": [
+    2.7755,
+    3.3303,
+    2.9461
+   ],
+   "ou": [
+    2.5,
+    [
+     1.7717,
+     2.2958
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:22+00:00",
+   "x12_spread": 0.0136,
+   "ou_spread": 0.0285,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.6281,
+     "NO|No": 0.3719
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Blooming Santa Cruz / Blooming Santa Cruz": 0.2121,
+     "HOME_AWAY|Blooming Santa Cruz / Club Bamin Real Potosí": 0.0278,
+     "HOME_DRAW|Blooming Santa Cruz / Draw": 0.0605,
+     "AWAY_HOME|Club Bamin Real Potosí / Blooming Santa Cruz": 0.0284,
+     "AWAY_AWAY|Club Bamin Real Potosí / Club Bamin Real Potosí": 0.2095,
+     "AWAY_DRAW|Club Bamin Real Potosí / Draw": 0.0605,
+     "DRAW_HOME|Draw / Blooming Santa Cruz": 0.1249,
+     "DRAW_AWAY|Draw / Club Bamin Real Potosí": 0.1296,
+     "DRAW_DRAW|Draw / Draw": 0.1466
+    },
+    "Half-time result": {
+     "HOME|Blooming Santa Cruz": 0.3076,
+     "DRAW|Draw": 0.4027,
+     "AWAY|Club Bamin Real Potosí": 0.2897
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0568,
+     "OVER|Over 0.5 goals": 0.9432
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1967,
+     "OVER|Over 1.5 goals": 0.8033
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6507,
+     "OVER|Over 3.5 goals": 0.3493
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9178,
+     "OVER|Over 5.5 goals": 0.0823
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2685,
+     "OVER|Over 0.5 goals": 0.7315
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8538,
+     "OVER|Over 2.5 goals": 0.1462
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41986505",
+   "home": "Club Independiente Petrolero",
+   "away": "The Strongest",
+   "kickoff_utc": "2026-12-07T23:00:00Z",
+   "x12": [
+    1.3956,
+    6.3203,
+    7.9848
+   ],
+   "ou": [
+    2.5,
+    [
+     1.4111,
+     3.4326
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:22+00:00",
+   "x12_spread": 0.0224,
+   "ou_spread": 0.0355,
+   "markets": {
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.5113,
+     "OVER|Over 3.5 goals": 0.4887
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.702,
+     "OVER|Over 4.5 goals": 0.298
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.1993,
+     "OVER|Over 0.5 goals": 0.8007
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41986505",
+   "home": "Nacional Potosi",
+   "away": "San Antonio",
+   "kickoff_utc": "2026-12-07T23:00:00Z",
+   "x12": [
+    1.1738,
+    10.618,
+    18.5471
+   ],
+   "ou": [
+    2.5,
+    [
+     1.2137,
+     5.6797
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:22+00:00",
+   "x12_spread": 0.015,
+   "ou_spread": 0.0338,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5656,
+     "NO|No": 0.4344
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Nacional Potosi / Nacional Potosi": 0.6457,
+     "HOME_AWAY|Nacional Potosi / San Antonio": 0.0071,
+     "HOME_DRAW|Nacional Potosi / Draw": 0.0302,
+     "AWAY_HOME|San Antonio / Nacional Potosi": 0.0373,
+     "AWAY_AWAY|San Antonio / San Antonio": 0.0279,
+     "AWAY_DRAW|San Antonio / Draw": 0.0234,
+     "DRAW_HOME|Draw / Nacional Potosi": 0.1592,
+     "DRAW_AWAY|Draw / San Antonio": 0.0224,
+     "DRAW_DRAW|Draw / Draw": 0.0468
+    },
+    "Half-time result": {
+     "HOME|Nacional Potosi": 0.6763,
+     "DRAW|Draw": 0.2316,
+     "AWAY|San Antonio": 0.0921
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Nacional Potosi / Yes": 0.4478,
+     "DRAW_YES|Draw / Yes": 0.0847,
+     "AWAY_YES|San Antonio / Yes": 0.039,
+     "HOME_NO|Nacional Potosi / No": 0.3991,
+     "DRAW_NO|Draw / No": 0.0112,
+     "AWAY_NO|San Antonio / No": 0.0183
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Nacional Potosi / Yes": 0.1376,
+     "DRAW_YES|Draw / Yes": 0.1014,
+     "AWAY_YES|San Antonio / Yes": 0.0261,
+     "HOME_NO|Nacional Potosi / No": 0.5499,
+     "DRAW_NO|Draw / No": 0.1217,
+     "AWAY_NO|San Antonio / No": 0.0634
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Nacional Potosi / over 2.5 goals": 0.7327,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.043,
+     "AWAY_OVER|San Antonio / over 2.5 goals": 0.0422,
+     "HOME_UNDER|Nacional Potosi / under 2.5 goals": 0.1161,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.0495,
+     "AWAY_UNDER|San Antonio / under 2.5 goals": 0.0164
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Nacional Potosi / over 3.5 goals": 0.5696,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0433,
+     "AWAY_OVER|San Antonio / over 3.5 goals": 0.022,
+     "HOME_UNDER|Nacional Potosi / under 3.5 goals": 0.2817,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0482,
+     "AWAY_UNDER|San Antonio / under 3.5 goals": 0.0352
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Nacional Potosi / over 4.5 goals": 0.422,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.011,
+     "AWAY_OVER|San Antonio / over 4.5 goals": 0.0158,
+     "HOME_UNDER|Nacional Potosi / under 4.5 goals": 0.4256,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.0845,
+     "AWAY_UNDER|San Antonio / under 4.5 goals": 0.0411
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0105,
+     "OVER|Over 0.5 goals": 0.9895
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.0614,
+     "OVER|Over 1.5 goals": 0.9386
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.5373,
+     "OVER|Over 4.5 goals": 0.4627
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.7155,
+     "OVER|Over 5.5 goals": 0.2845
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.3958,
+     "OVER|Over 1.5 goals": 0.6042
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.6791,
+     "OVER|Over 2.5 goals": 0.3209
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "42638193",
+   "home": "Molynes United FC",
+   "away": "Humble Lion FC",
+   "kickoff_utc": "2026-12-07T22:05:00Z",
+   "x12": [
+    1.5312,
+    5.133,
+    6.5739
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-07T19:59:22+00:00",
+   "x12_spread": 0.0344,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.6084,
+     "NO|No": 0.3916
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.538,
+     "OVER|Over 3.5 goals": 0.462
+    }
+   }
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Hibernian",
+   "away": "Rangers",
+   "kickoff_utc": "2026-12-07T20:00:00.000Z",
+   "x12": [
+    5.6601,
+    4.6581,
+    1.643
+   ],
+   "ou": [
+    2.5,
+    [
+     1.6613,
+     2.5121
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:24+00:00",
+   "x12_spread": -0.0031,
+   "ou_spread": -0.0032
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Sevilla",
+   "away": "Málaga",
+   "kickoff_utc": "2026-12-07T20:00:00.000Z",
+   "x12": [
+    1.4858,
+    4.9521,
+    7.9992
+   ],
+   "ou": [
+    2.5,
+    [
+     1.7146,
+     2.3993
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:24+00:00",
+   "x12_spread": -0.0041,
+   "ou_spread": -0.0034
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Alverca",
+   "away": "Moreirense FC",
+   "kickoff_utc": "2026-12-07T20:15:00.000Z",
+   "x12": [
+    2.1767,
+    3.3544,
+    4.1243
+   ],
+   "ou": [
+    2.5,
+    [
+     2.3739,
+     1.7279
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:24+00:00",
+   "x12_spread": -0.0042,
+   "ou_spread": -0.0034
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Molynes United FC",
+   "away": "Humble Lion FC",
+   "kickoff_utc": "2026-12-07T22:05:00.000Z",
+   "x12": [
+    1.5387,
+    5.1725,
+    6.3787
+   ],
+   "ou": [
+    2.5,
+    [
+     1.4654,
+     3.1486
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:24+00:00",
+   "x12_spread": -0.0148,
+   "ou_spread": -0.0202
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Blooming Santa Cruz",
+   "away": "Club Bamin Real Potosí",
+   "kickoff_utc": "2026-12-07T23:00:00.000Z",
+   "x12": [
+    2.7469,
+    3.5585,
+    2.8174
+   ],
+   "ou": [
+    2.5,
+    [
+     1.7751,
+     2.2902
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:24+00:00",
+   "x12_spread": -0.0505,
+   "ou_spread": -0.0114
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Club Independiente Petrolero",
+   "away": "The Strongest",
+   "kickoff_utc": "2026-12-07T23:00:00.000Z",
+   "x12": [
+    1.3602,
+    6.5772,
+    8.8658
+   ],
+   "ou": [
+    2.5,
+    [
+     1.415,
+     3.4094
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:24+00:00",
+   "x12_spread": -0.0253,
+   "ou_spread": -0.0101
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Nacional Potosi",
+   "away": "San Antonio",
+   "kickoff_utc": "2026-12-07T23:00:00.000Z",
+   "x12": [
+    1.1723,
+    10.7333,
+    18.5955
+   ],
+   "ou": [
+    2.5,
+    [
+     1.2117,
+     5.7243
+    ]
+   ],
+   "fetched_utc": "2026-12-07T19:59:24+00:00",
+   "x12_spread": -0.0074,
+   "ou_spread": -0.0152
   }
  ]
 }

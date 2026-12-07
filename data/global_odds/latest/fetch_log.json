@@ -1,264 +1,201 @@
 {
- "started_utc": "2026-12-07T16:43:07+00:00",
+ "started_utc": "2026-12-07T19:59:22+00:00",
  "errors": [],
  "counts": {
-  "fixtures.csv": 164,
-  "new_league_fixtures.csv": 61,
-  "matchbook_events": 192,
-  "matchbook_references": 151,
-  "smarkets_events": 547,
-  "smarkets_markets": 48697,
-  "smarkets_contracts": 15168,
-  "smarkets_markets_illiquid": 3979,
-  "smarkets_references": 158,
+  "smarkets_events": 7,
+  "smarkets_markets": 702,
+  "smarkets_contracts": 758,
+  "smarkets_markets_illiquid": 121,
+  "smarkets_references": 7,
+  "matchbook_events": 197,
+  "matchbook_references": 7,
   "references_total": 534,
-  "usable_refreshed": 309,
-  "season_2627_files": 22,
-  "season_2627_rows": 2896,
-  "new_league_files": 16,
-  "new_league_rows": 11403
+  "usable_refreshed": 14
  },
  "samples": {
-  "fixtures.csv": {
-   "columns": [
-    "Div",
-    "Date",
-    "Time",
-    "HomeTeam",
-    "AwayTeam",
-    "Referee",
-    "B365H",
-    "B365D",
-    "B365A",
-    "BFDH",
-    "BFDD",
-    "BFDA",
-    "BVH",
-    "BVD",
-    "BVA",
-    "BWH",
-    "BWD",
-    "BWA",
-    "PPH",
-    "PPD",
-    "PPA",
-    "SKBH",
-    "SKBD",
-    "SKBA",
-    "MaxH",
-    "MaxD",
-    "MaxA",
-    "AvgH",
-    "AvgD",
-    "AvgA",
-    "BFEH",
-    "BFED",
-    "BFEA",
-    "B365>2.5",
-    "B365<2.5",
-    "Max>2.5",
-    "Max<2.5",
-    "Avg>2.5",
-    "Avg<2.5",
-    "BFE>2.5",
-    "BFE<2.5",
-    "AHh",
-    "B365AHH",
-    "B365AHA",
-    "MaxAHH",
-    "MaxAHA",
-    "AvgAHH",
-    "AvgAHA",
-    "BFEAHH",
-    "BFEAHA",
-    "B365CH",
-    "B365CD",
-    "B365CA",
-    "BFDCH",
-    "BFDCD",
-    "BFDCA",
-    "BVCH",
-    "BVCD",
-    "BVCA",
-    "BWCH",
-    "BWCD",
-    "BWCA",
-    "PPCH",
-    "PPCD",
-    "PPCA",
-    "SKBCH",
-    "SKBCD",
-    "SKBCA",
-    "MaxCH",
-    "MaxCD",
-    "MaxCA",
-    "AvgCH",
-    "AvgCD",
-    "AvgCA",
-    "BFECH",
-    "BFECD",
-    "BFECA",
-    "B365C>2.5",
-    "B365C<2.5",
-    "MaxC>2.5",
-    "MaxC<2.5",
-    "AvgC>2.5",
-    "AvgC<2.5",
-    "BFEC>2.5",
-    "BFEC<2.5",
-    "AHCh",
-    "B365CAHH",
-    "B365CAHA",
-    "MaxCAHH",
-    "MaxCAHA",
-    "AvgCAHH",
-    "AvgCAHA",
-    "BFECAHH",
-    "BFECAHA"
-   ],
-   "first": {
-    "Div": "D1",
-    "Date": "04/12/2026",
-    "Time": "19:30",
-    "HomeTeam": "Bayern Munich",
-    "AwayTeam": "Paderborn",
-    "Referee": "",
-    "B365H": "1.14",
-    "B365D": "9",
-    "B365A": "13",
-    "BFDH": "1.14",
-    "BFDD": "9",
-    "BFDA": "13",
-    "BVH": "1.11",
-    "BVD": "8",
-    "BVA": "13",
-    "BWH": "1.18",
-    "BWD": "9.5",
-    "BWA": "10.5",
-    "PPH": "1.13",
-    "PPD": "9",
-    "PPA": "15",
-    "SKBH": "1.11",
-    "SKBD": "9.5",
-    "SKBA": "15",
-    "MaxH": "1.18",
-    "MaxD": "10.5",
-    "MaxA": "15",
-    "AvgH": "1.15",
-    "AvgD": "8.94",
-    "AvgA": "12.66",
-    "BFEH": "1.18",
-    "BFED": "10",
-    "BFEA": "18",
-    "B365>2.5": "1.2",
-    "B365<2.5": "4.5",
-    "Max>2.5": "1.2",
-    "Max<2.5": "5.5",
-    "Avg>2.5": "1.17",
-    "Avg<2.5": "4.77",
-    "BFE>2.5": "1.21",
-    "BFE<2.5": "5.6",
-    "AHh": "-2.5",
-    "B365AHH": "2.03",
-    "B365AHA": "1.78",
-    "MaxAHH": "2.03",
-    "MaxAHA": "1.8",
-    "AvgAHH": "1.94",
-    "AvgAHA": "1.79",
-    "BFEAHH": "2.05",
-    "BFEAHA": "1.93",
-    "B365CH": "",
-    "B365CD": "",
-    "B365CA": "",
-    "BFDCH": "",
-    "BFDCD": "",
-    "BFDCA": "",
-    "BVCH": "",
-    "BVCD": "",
-    "BVCA": "",
-    "BWCH": "",
-    "BWCD": "",
-    "BWCA": "",
-    "PPCH": "",
-    "PPCD": "",
-    "PPCA": "",
-    "SKBCH": "",
-    "SKBCD": "",
-    "SKBCA": "",
-    "MaxCH": "",
-    "MaxCD": "",
-    "MaxCA": "",
-    "AvgCH": "",
-    "AvgCD": "",
-    "AvgCA": "",
-    "BFECH": "",
-    "BFECD": "",
-    "BFECA": "",
-    "B365C>2.5": "",
-    "B365C<2.5": "",
-    "MaxC>2.5": "",
-    "MaxC<2.5": "",
-    "AvgC>2.5": "",
-    "AvgC<2.5": "",
-    "BFEC>2.5": "",
-    "BFEC<2.5": "",
-    "AHCh": "",
-    "B365CAHH": "",
-    "B365CAHA": "",
-    "MaxCAHH": "",
-    "MaxCAHA": "",
-    "AvgCAHH": "",
-    "AvgCAHA": "",
-    "BFECAHH": "",
-    "BFECAHA": ""
+  "smarkets_event": {
+   "bet_allowed": true,
+   "bettable": true,
+   "chart_time_period": null,
+   "created": "2026-11-22T20:26:02.914223Z",
+   "description": null,
+   "display_order": -13,
+   "end_date": null,
+   "full_slug": "/sport/football/spain-la-liga/2026/12/07/20-00/sevilla-vs-malaga",
+   "hidden": false,
+   "id": "45458906",
+   "inplay_enabled": true,
+   "modified": "2026-12-07T19:58:36.233622Z",
+   "name": "Sevilla vs Málaga",
+   "parent_id": "41842975",
+   "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
+   "short_name": "SEV vs. MLA",
+   "slug": "sevilla-vs-malaga",
+   "special_rules": null,
+   "start_date": "2026-12-07",
+   "start_datetime": "2026-12-07T20:00:00Z",
+   "state": "upcoming",
+   "super_sub_enabled": true,
+   "type": "football_match",
+   "venue": {
+    "capacity": 42500,
+    "city": "Spain",
+    "country_code": "ESP",
+    "country_name": "Spain",
+    "latitude": 37.384,
+    "longitude": -5.9705,
+    "name": "Estadio Ramón Sánchez Pizjuán",
+    "neutral": false
    }
   },
-  "new_league_fixtures.csv": {
-   "columns": [
-    "Country",
-    "League",
-    "Date",
-    "Time",
-    "Home",
-    "Away",
-    "PSH",
-    "PSD",
-    "PSA",
-    "MaxH",
-    "MaxD",
-    "MaxA",
-    "AvgH",
-    "AvgD",
-    "AvgA",
-    "BFEH",
-    "BFED",
-    "BFEA",
-    "B365H",
-    "B365D",
-    "B365A"
+  "smarkets_market": {
+   "bet_delay": 0,
+   "cashout_enabled": true,
+   "categories": [
+    "winner",
+    "bet_builder",
+    "popular"
    ],
-   "first": {
-    "Country": "Argentina",
-    "League": "Liga Profesional",
-    "Date": "06/12/2026",
-    "Time": "22:00",
-    "Home": "River Plate",
-    "Away": "Independiente",
-    "PSH": "",
-    "PSD": "",
-    "PSA": "",
-    "MaxH": "1.53",
-    "MaxD": "4.25",
-    "MaxA": "7",
-    "AvgH": "1.46",
-    "AvgD": "4.05",
-    "AvgA": "6.51",
-    "BFEH": "1.5",
-    "BFED": "4.3",
-    "BFEA": "7",
-    "B365H": "1.46",
-    "B365D": "4.1",
-    "B365A": "7"
+   "category": "winner",
+   "complete": true,
+   "contract_selections": null,
+   "created": "2026-11-22T20:26:03.280Z",
+   "description": "",
+   "display_order": 0,
+   "display_type": "default",
+   "event_id": "45458906",
+   "hidden": false,
+   "id": "180633549",
+   "info": {
+    "reason": ""
+   },
+   "inplay_enabled": true,
+   "market_type": {
+    "name": "WINNER_3_WAY"
+   },
+   "modified": "2026-12-02T11:18:52.439Z",
+   "name": "Full-time result",
+   "slug": "winner",
+   "state": "open",
+   "winner_count": 1
+  },
+  "smarkets_market_names": {
+   "WINNER_3_WAY | Full-time result": 7,
+   "CORRECT_SCORE | Correct score": 7,
+   "BTTS | Both teams to score": 7,
+   "OVER_UNDER | Over/under 0.5": 7,
+   "OVER_UNDER | Over/under 1.5": 7,
+   "OVER_UNDER | Over/under 2.5": 7,
+   "OVER_UNDER | Over/under 3.5": 7,
+   "OVER_UNDER | Over/under 4.5": 7,
+   "OVER_UNDER | Over/under 5.5": 7,
+   "OVER_UNDER | Over/under 6.5": 7,
+   "WINNER_AND_BTTS | Winner and both teams to score": 7,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 7,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 7,
+   "DOUBLE_CHANCE | Double chance": 7,
+   "WINNER_DNB | Draw No Bet": 7,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 6,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 6,
+   "HALF_FULL | Half-time/full-time": 6,
+   "SCORE_RANGE | Goal range": 6,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 6,
+   "EXACT_GOALS | Exact goals": 6,
+   "ODD_EVEN | Odd or even score": 6,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 6,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 6,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 6,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 6,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 6,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 6,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 6,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 6,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 6,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 6,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 6,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 6,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 6,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 4,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 3,
+   "FIRST_GOALSCORER | First goalscorer": 3,
+   "LAST_GOALSCORER | Last goalscorer": 3,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 3,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 3,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 3,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 3,
+   "WIN_MARGIN | Winning margin": 3,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 3,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 3,
+   "LAST_TEAM_TO_SCORE | Last team to score": 3,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 3,
+   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 3,
+   "CORNER_RANGE | Total corners in range": 3,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 3,
+   "PLAYER_CARDED | Player to be carded": 2,
+   "PLAYER_SHOTS_ON_TARGET | Player to have over 0.5 shots on target": 2,
+   "PLAYER_SHOTS | Player to have over 0.5 shots": 2
+  },
+  "smarkets_contract": {
+   "competitor_id": 185483,
+   "contract_type": {
+    "name": "HOME"
+   },
+   "created": "2026-11-22T20:26:03.306Z",
+   "display_order": 0,
+   "hidden": false,
+   "id": "497621728",
+   "info": {},
+   "market_id": "180633549",
+   "modified": "2026-11-22T20:26:03.306Z",
+   "name": "Sevilla",
+   "outcome_timestamp": null,
+   "slug": "home",
+   "state_or_outcome": "open"
+  },
+  "smarkets_quote": {
+   "497621728": {
+    "bids": [
+     {
+      "price": 6711,
+      "quantity": 93163000
+     },
+     {
+      "price": 6623,
+      "quantity": 27405431
+     },
+     {
+      "price": 6579,
+      "quantity": 9911698
+     },
+     {
+      "price": 6452,
+      "quantity": 11123992
+     }
+    ],
+    "offers": [
+     {
+      "price": 6803,
+      "quantity": 180967660
+     },
+     {
+      "price": 6849,
+      "quantity": 3076321
+     },
+     {
+      "price": 6897,
+      "quantity": 25573786
+     },
+     {
+      "price": 9999,
+      "quantity": 494949
+     }
+    ]
    }
   },
   "matchbook_market": {
@@ -274,23 +211,12 @@
    "in-running-flag": true,
    "allow-live-betting": true,
    "volume": 0.0,
-   "back-overround": 126.20507,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 866.36552,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 5.5,
-       "decimal-odds": 5.5,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022032900002,
      "market-id": 35068022032700002,
@@ -301,18 +227,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 696.17753,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 6.6,
-       "decimal-odds": 6.6,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022033300002,
      "market-id": 35068022032700002,
@@ -323,18 +239,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 556.94462,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 8.0,
-       "decimal-odds": 8.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022033601002,
      "market-id": 35068022032700002,
@@ -345,18 +251,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 324.88545,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 13.0,
-       "decimal-odds": 13.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022033801002,
      "market-id": 35068022032700002,
@@ -367,18 +263,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 389.86254,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 11.0,
-       "decimal-odds": 11.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022034100002,
      "market-id": 35068022032700002,
@@ -389,18 +275,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 278.47881,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 15.0,
-       "decimal-odds": 15.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022034301002,
      "market-id": 35068022032700002,
@@ -411,18 +287,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 278.47881,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 15.0,
-       "decimal-odds": 15.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022034600002,
      "market-id": 35068022032700002,
@@ -433,18 +299,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 244.31386,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 17.0,
-       "decimal-odds": 17.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022034800002,
      "market-id": 35068022032700002,
@@ -455,18 +311,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 243.66409,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 17.0,
-       "decimal-odds": 17.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:58:27.107Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022035000002,
      "market-id": 35068022032700002,
@@ -477,18 +323,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 278.47881,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 15.0,
-       "decimal-odds": 15.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:58:27.107Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022035201002,
      "market-id": 35068022032700002,
@@ -499,18 +335,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 194.93127,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 21.0,
-       "decimal-odds": 21.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022035401002,
      "market-id": 35068022032700002,
@@ -521,18 +347,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 118.14134,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 34.0,
-       "decimal-odds": 34.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022035601002,
      "market-id": 35068022032700002,
@@ -543,18 +359,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 118.14134,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 34.0,
-       "decimal-odds": 34.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022035801002,
      "market-id": 35068022032700002,
@@ -565,18 +371,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 72.20254,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 55.0,
-       "decimal-odds": 55.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022036001002,
      "market-id": 35068022032700002,
@@ -587,18 +383,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 118.14134,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 34.0,
-       "decimal-odds": 34.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022036300002,
      "market-id": 35068022032700002,
@@ -609,18 +395,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 56.50408,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 70.0,
-       "decimal-odds": 70.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022036500002,
      "market-id": 35068022032700002,
@@ -631,18 +407,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 56.50408,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 70.0,
-       "decimal-odds": 70.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022036700002,
      "market-id": 35068022032700002,
@@ -653,18 +419,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 35.76339,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 110.0,
-       "decimal-odds": 110.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022036900002,
      "market-id": 35068022032700002,
@@ -675,18 +431,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 35.76339,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 110.0,
-       "decimal-odds": 110.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022037101002,
      "market-id": 35068022032700002,
@@ -697,18 +443,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 24.52235,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 160.0,
-       "decimal-odds": 160.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022037301002,
      "market-id": 35068022032700002,
@@ -719,18 +455,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022037501002,
      "market-id": 35068022032700002,
@@ -741,18 +467,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 24.52235,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 160.0,
-       "decimal-odds": 160.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022037701002,
      "market-id": 35068022032700002,
@@ -763,18 +479,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 35.76339,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 110.0,
-       "decimal-odds": 110.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022037901002,
      "market-id": 35068022032700002,
@@ -785,18 +491,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 18.64842,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 210.0,
-       "decimal-odds": 210.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022038101002,
      "market-id": 35068022032700002,
@@ -807,18 +503,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 24.52235,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 160.0,
-       "decimal-odds": 160.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022038301002,
      "market-id": 35068022032700002,
@@ -829,18 +515,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 24.52235,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 160.0,
-       "decimal-odds": 160.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022038501002,
      "market-id": 35068022032700002,
@@ -851,18 +527,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 24.52235,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 160.0,
-       "decimal-odds": 160.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:37.052Z",
      "event-id": 35067934936600002,
      "id": 35068022038701002,
      "market-id": 35068022032700002,
@@ -873,18 +539,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 18.64842,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 210.0,
-       "decimal-odds": 210.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022038901002,
      "market-id": 35068022032700002,
@@ -895,18 +551,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 18.64842,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 210.0,
-       "decimal-odds": 210.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022039101002,
      "market-id": 35068022032700002,
@@ -917,18 +563,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 18.64842,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 210.0,
-       "decimal-odds": 210.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022039301002,
      "market-id": 35068022032700002,
@@ -939,18 +575,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022039501002,
      "market-id": 35068022032700002,
@@ -961,18 +587,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 10.86417,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 360.0,
-       "decimal-odds": 360.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022039701002,
      "market-id": 35068022032700002,
@@ -983,18 +599,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 24.52235,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 160.0,
-       "decimal-odds": 160.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022039900002,
      "market-id": 35068022032700002,
@@ -1005,27 +611,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 2.59865,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1000.0,
-       "decimal-odds": 1000.0,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T16:28:30.619Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T19:35:56.191Z",
      "event-id": 35067934936600002,
      "id": 35068022040101002,
      "market-id": 35068022032700002,
@@ -1036,18 +623,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 7.6543,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 510.0,
-       "decimal-odds": 510.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022040300002,
      "market-id": 35068022032700002,
@@ -1058,18 +635,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022040501002,
      "market-id": 35068022032700002,
@@ -1080,18 +647,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022040701002,
      "market-id": 35068022032700002,
@@ -1102,18 +659,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022040901002,
      "market-id": 35068022032700002,
@@ -1124,18 +671,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022041101002,
      "market-id": 35068022032700002,
@@ -1146,18 +683,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 18.64842,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 210.0,
-       "decimal-odds": 210.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022041301002,
      "market-id": 35068022032700002,
@@ -1168,18 +695,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022041501002,
      "market-id": 35068022032700002,
@@ -1190,18 +707,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022041701002,
      "market-id": 35068022032700002,
@@ -1212,18 +719,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022042000002,
      "market-id": 35068022032700002,
@@ -1234,18 +731,8 @@
     },
     {
      "withdrawn": false,
-     "prices": [
-      {
-       "available-amount": 15.04869,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 260.0,
-       "decimal-odds": 260.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "prices": [],
+     "last-price-update-time": "2026-12-07T18:45:38.427Z",
      "event-id": 35067934936600002,
      "id": 35068022042101002,
      "market-id": 35068022032700002,
@@ -1257,219 +744,26 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 1933,
-   "total | Total": 1074,
-   "total | 1st Half Total": 491,
-   "other | Match Result and Total Goals": 470,
-   "total | Home Team Total Goals": 301,
-   "total | Away Team Total Goals": 292,
-   "one_x_two | Match Odds": 164,
-   "both_to_score | Both Teams To Score": 164,
-   "correct_score | Correct Score": 164,
-   "other | Double Chance": 164,
-   "other | Draw No Bet": 164,
-   "other | Half-time Result": 162,
-   "half_time_full_time | Half Time/Full Time": 143,
-   "other | Match Result and Both Teams To Score": 127,
-   "other | Odd or Even Total": 127,
-   "other | Home Team To Win To Nil": 81,
-   "other | Away Team To Win To Nil": 81,
-   "correct_score | Half-time Correct Score": 27,
-   "total | Feyenoord Goals Over / Under": 3,
-   "total | Viking FK Goals Over / Under": 3,
-   "total | Sabah FC Goals Over / Under": 3,
-   "total | Villarreal Goals Over / Under": 3,
-   "total | Galatasaray SK Goals Over / Under": 3,
-   "total | AEK Athens Goals Over / Under": 3,
-   "total | Sporting CP Goals Over / Under": 3,
-   "total | AS Roma Goals Over / Under": 3,
-   "total | Paris Saint-Germain Goals Over / Under": 3,
-   "total | Aston Villa Goals Over / Under": 3,
-   "total | Manchester City Goals Over / Under": 3,
-   "total | FC Barcelona Goals Over / Under": 3
-  },
-  "smarkets_event": {
-   "bet_allowed": true,
-   "bettable": true,
-   "chart_time_period": null,
-   "created": "2026-11-22T17:19:11.771100Z",
-   "description": null,
-   "display_order": 10,
-   "end_date": null,
-   "full_slug": "/sport/football/greece-super-league/2026/12/07/17-00/panetolikos-vs-atromitos-athens",
-   "hidden": false,
-   "id": "45458766",
-   "inplay_enabled": true,
-   "modified": "2026-12-07T16:32:53.877841Z",
-   "name": "Panetolikos vs Atromitos Athens",
-   "parent_id": "25509325",
-   "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "PAN vs. ATR",
-   "slug": "panetolikos-vs-atromitos-athens",
-   "special_rules": null,
-   "start_date": "2026-12-07",
-   "start_datetime": "2026-12-07T17:00:00Z",
-   "state": "upcoming",
-   "super_sub_enabled": false,
-   "type": "football_match",
-   "venue": {
-    "capacity": 5500,
-    "city": "Greece",
-    "country_code": "GRC",
-    "country_name": "Greece",
-    "latitude": 38.630362,
-    "longitude": 21.411916,
-    "name": "Panetolikos Stadium",
-    "neutral": false
-   }
-  },
-  "smarkets_market": {
-   "bet_delay": 0,
-   "cashout_enabled": true,
-   "categories": [
-    "winner",
-    "bet_builder",
-    "popular"
-   ],
-   "category": "winner",
-   "complete": true,
-   "contract_selections": null,
-   "created": "2026-11-16T13:47:43.879Z",
-   "description": "",
-   "display_order": 0,
-   "display_type": "default",
-   "event_id": "45446249",
-   "hidden": false,
-   "id": "179108240",
-   "info": {
-    "reason": ""
-   },
-   "inplay_enabled": true,
-   "market_type": {
-    "name": "WINNER_3_WAY"
-   },
-   "modified": "2026-12-02T11:20:00.417Z",
-   "name": "Full-time result",
-   "slug": "winner",
-   "state": "open",
-   "winner_count": 1
-  },
-  "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 547,
-   "CORRECT_SCORE | Correct score": 547,
-   "BTTS | Both teams to score": 547,
-   "OVER_UNDER | Over/under 0.5": 547,
-   "OVER_UNDER | Over/under 1.5": 547,
-   "OVER_UNDER | Over/under 2.5": 547,
-   "OVER_UNDER | Over/under 3.5": 547,
-   "OVER_UNDER | Over/under 4.5": 547,
-   "OVER_UNDER | Over/under 5.5": 547,
-   "OVER_UNDER | Over/under 6.5": 547,
-   "WINNER_AND_BTTS | Winner and both teams to score": 547,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 547,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 547,
-   "DOUBLE_CHANCE | Double chance": 547,
-   "WINNER_DNB | Draw No Bet": 547,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 535,
-   "HALF_FULL | Half-time/full-time": 528,
-   "SCORE_RANGE | Goal range": 528,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 528,
-   "ODD_EVEN | Odd or even score": 528,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 528,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 528,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 528,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 528,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 528,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 528,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 528,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 528,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 528,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 528,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 526,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 421,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 421,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 421,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 421,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 404,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 374,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 374,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 357,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 304,
-   "EXACT_GOALS | Exact goals": 270,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 227,
-   "LAST_TEAM_TO_SCORE | Last team to score": 227,
-   "NEXT_TEAM_TO_SCORE | Team to score first goal": 227,
-   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 227,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 226,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 226,
-   "WIN_MARGIN | Winning margin": 220,
-   "WHICH_TEAM_TO_SCORE | Which team to score": 220,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 184,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 184,
-   "FIRST_GOALSCORER | First goalscorer": 183,
-   "LAST_GOALSCORER | Last goalscorer": 183,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 178,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 175,
-   "CORNER_RANGE | Total corners in range": 163,
-   "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Header": 154,
-   "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Outside the Box": 154,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 151,
-   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 144
-  },
-  "smarkets_contract": {
-   "competitor_id": 203853,
-   "contract_type": {
-    "name": "HOME"
-   },
-   "created": "2026-11-16T13:47:44.102Z",
-   "display_order": 0,
-   "hidden": false,
-   "id": "493522481",
-   "info": {},
-   "market_id": "179108240",
-   "modified": "2026-11-16T13:47:44.102Z",
-   "name": "Guiseley",
-   "outcome_timestamp": null,
-   "slug": "home",
-   "state_or_outcome": "open"
-  },
-  "smarkets_quote": {
-   "493522481": {
-    "bids": [
-     {
-      "price": 1515,
-      "quantity": 259472
-     },
-     {
-      "price": 1471,
-      "quantity": 4571323
-     },
-     {
-      "price": 1429,
-      "quantity": 11505001
-     },
-     {
-      "price": 1389,
-      "quantity": 4729500
-     }
-    ],
-    "offers": [
-     {
-      "price": 1613,
-      "quantity": 1486793
-     },
-     {
-      "price": 1667,
-      "quantity": 22393977
-     },
-     {
-      "price": 9999,
-      "quantity": 494949
-     }
-    ]
-   }
+   "handicap | Handicap": 113,
+   "total | Total": 58,
+   "total | 1st Half Total": 22,
+   "other | Match Result and Total Goals": 8,
+   "one_x_two | Match Odds": 7,
+   "both_to_score | Both Teams To Score": 7,
+   "correct_score | Correct Score": 7,
+   "other | Draw No Bet": 7,
+   "other | Half-time Result": 7,
+   "other | Double Chance": 7,
+   "total | Home Team Total Goals": 7,
+   "total | Away Team Total Goals": 6,
+   "half_time_full_time | Half Time/Full Time": 4,
+   "other | Odd or Even Total": 3,
+   "other | Match Result and Both Teams To Score": 3,
+   "other | Home Team To Win To Nil": 1,
+   "other | Away Team To Win To Nil": 1
   }
  },
- "finished_utc": "2026-12-07T16:45:49+00:00",
+ "mode": "light (4 h)",
+ "finished_utc": "2026-12-07T19:59:26+00:00",
  "refresh_status": "published"
 }
