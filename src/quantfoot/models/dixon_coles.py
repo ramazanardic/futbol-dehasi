@@ -7,7 +7,11 @@ from typing import Iterable
 
 import numpy as np
 from scipy.optimize import minimize
-from scipy.special import gammaln
+from scipy.special import gammainc, gammaln
+
+
+_SCORE_TAIL_TOLERANCE = 1e-6
+_TAU_FLOOR = 1e-6
 
 
 class TimeDecayedDixonColes:
@@ -21,7 +25,9 @@ class TimeDecayedDixonColes:
     ) -> None:
         self.xi = xi
         self.l2_reg = l2_reg
-        self.max_goals = max_goals
+        if isinstance(max_goals, (bool, np.bool_)) or not isinstance(max_goals, (int, np.integer)) or max_goals < 1:
+            raise ValueError("max_goals must be an integer >= 1")
+        self.max_goals = int(max_goals)
 
         self.teams: list[str] = []
         self.team_to_idx: dict[str, int] = {}
@@ -58,10 +64,6 @@ class TimeDecayedDixonColes:
         a_idx = np.array([self.team_to_idx[t] for t in a_list], dtype=np.int32)
         hg = np.asarray(list(home_goals), dtype=np.float64)
         ag = np.asarray(list(away_goals), dtype=np.float64)
-        if goal_cap is not None:
-            hg = np.minimum(hg, goal_cap)
-            ag = np.minimum(ag, goal_cap)
-
         if xg_weight > 0.0 and home_xg is not None and away_xg is not None:
             hxg = np.asarray(list(home_xg), dtype=np.float64)
             axg = np.asarray(list(away_xg), dtype=np.float64)
@@ -70,6 +72,13 @@ class TimeDecayedDixonColes:
         else:
             hg_eff = hg
             ag_eff = ag
+
+        # The cap applies to the scoring target, not the original score used by tau.
+        if goal_cap is not None:
+            if not math.isfinite(goal_cap) or goal_cap <= 0:
+                raise ValueError("goal_cap must be finite and positive")
+            hg_eff = np.minimum(hg_eff, goal_cap)
+            ag_eff = np.minimum(ag_eff, goal_cap)
 
         weights = np.exp(-self.xi * np.asarray(list(days_ago), dtype=np.float64))
         if sample_weights is not None:
@@ -134,8 +143,10 @@ class TimeDecayedDixonColes:
         mu0 = params[2 * n_teams + 2]
         home_ind = 1.0 if is_home is None else is_home
 
-        eta_h = np.clip(mu0 + att_c[h_idx] - defn_c[a_idx] + h_adv * home_ind, -3.0, 2.5)
-        eta_a = np.clip(mu0 + att_c[a_idx] - defn_c[h_idx], -3.0, 2.5)
+        raw_h = mu0 + att_c[h_idx] - defn_c[a_idx] + h_adv * home_ind
+        raw_a = mu0 + att_c[a_idx] - defn_c[h_idx]
+        eta_h = np.clip(raw_h, -3.0, 2.5)
+        eta_a = np.clip(raw_a, -3.0, 2.5)
         lam = np.exp(eta_h)
         mu = np.exp(eta_a)
 
@@ -179,6 +190,9 @@ class TimeDecayedDixonColes:
 
         d_nll_d_eta_h -= w * d_tau_lam * lam
         d_nll_d_eta_a -= w * d_tau_mu * mu
+        # Rates are constant outside the clip interval; propagate the derivative of clip.
+        d_nll_d_eta_h *= (raw_h > -3.0) & (raw_h < 2.5)
+        d_nll_d_eta_a *= (raw_a > -3.0) & (raw_a < 2.5)
 
         g_att_c = np.bincount(h_idx, weights=d_nll_d_eta_h, minlength=n_teams) + np.bincount(
             a_idx, weights=d_nll_d_eta_a, minlength=n_teams
@@ -209,16 +223,25 @@ class TimeDecayedDixonColes:
         return lam, mu
 
     def score_matrix(self, home_team: str, away_team: str, neutral: bool = False) -> np.ndarray:
-        """Compute normalized (M+1, M+1) joint probability matrix P(X=i, Y=j)."""
+        """Joint score probabilities; grow beyond max_goals when the Poisson tail is material."""
         lam, mu = self.expected_goals(home_team, away_team, neutral=neutral)
-        g = np.arange(self.max_goals + 1)
+        limit = self.max_goals
+        # gammainc(k+1, rate) = P(Poisson(rate) > k); the sum bounds the joint omitted tail.
+        # The Dixon-Coles correction only moves mass inside the retained 2x2 block.
+        while gammainc(limit + 1, lam) + gammainc(limit + 1, mu) > _SCORE_TAIL_TOLERANCE:
+            limit += 1
+        g = np.arange(limit + 1)
         px = np.exp(-lam + g * math.log(lam) - gammaln(g + 1))
         py = np.exp(-mu + g * math.log(mu) - gammaln(g + 1))
         mat = np.outer(px, py)
-        mat[0, 0] *= max(1.0 - lam * mu * self.rho, 1e-6)
-        mat[0, 1] *= max(1.0 + lam * self.rho, 1e-6)
-        mat[1, 0] *= max(1.0 + mu * self.rho, 1e-6)
-        mat[1, 1] *= max(1.0 - self.rho, 1e-6)
+        # One fixture-specific rho keeps every tau positive and preserves both marginals.
+        # Clipping each tau independently instead would create/lose probability mass.
+        slack = 1.0 - _TAU_FLOOR
+        rho = float(np.clip(self.rho, -slack / max(lam, mu), slack / max(1.0, lam * mu)))
+        mat[0, 0] *= 1.0 - lam * mu * rho
+        mat[0, 1] *= 1.0 + lam * rho
+        mat[1, 0] *= 1.0 + mu * rho
+        mat[1, 1] *= 1.0 - rho
         mat /= np.sum(mat)
         return mat
 
