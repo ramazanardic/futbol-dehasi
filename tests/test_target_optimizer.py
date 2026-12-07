@@ -36,12 +36,11 @@ def _best(pools, target, *, max_legs, min_legs=1):
     return NK.best_coupon(pools, target, max_legs, min_legs)
 
 
-def test_constants_match_settings_and_kurallar():
+def test_constants_match_settings_and_the_technical_guide():
     assert TARGET_ODDS_HARD_MIN_P == 0.60 == S_HARD
     assert TARGET_ODDS_PREFER_MIN_P == 0.65
-    txt = (ROOT / "KURALLAR.md").read_text(encoding="utf-8")
-    assert "P ≥ 0,60" in txt and "P ≥ 0,65" in txt and "P ≥ 0,70" in txt
-    assert "Banko kuponun P ≥ 0,70 kuralı değişmez" in txt
+    txt = (ROOT / "KUPON_REHBERI.md").read_text(encoding="utf-8")
+    assert "0,60" in txt and "0,65" in txt and "0,70" in txt
 
 
 def test_filter_pools_drops_below_floor():

@@ -1,6 +1,6 @@
 # Kupon rehberi — tüm yapay zekâlar için tek yol
 
-> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır. Normal kupon: her tercihte kalibre P ≥ %60; 1,20 / 1,50 / 1,80 tekli oran eşiğidir. Düşük olasılıklı özel analizler ayrı tutulur; banko kuralları gevşetilmez.
+> Mevcut komut ve ayarları belgeleyen teknik kılavuzdur; genel AI kuralı veya varsayılan görev değildir. Genel kurallar [KURALLAR.md](KURALLAR.md) içindedir.
 
 Bu belge **araçtan bağımsızdır**: Gemini, Google Antigravity, Claude, ChatGPT, Grok Bot ve başka bir ajan aynı adımları izler. Bağlayıcı kural kaynağı **[KURALLAR.md](KURALLAR.md)**'dir; burası onun uygulama rehberidir. Çelişki olursa KURALLAR.md geçerlidir.
 
@@ -80,7 +80,7 @@ python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-yaz --mac KOD --jso
 python scripts/kupon_kur.py --hedef 2.5 --tarih YYYY-AA-GG --mod banko
 ```
 
-2,5 yalnızca yukarıdaki özel hedef örneğidir. Varsayılan günlük komut [12 kupon paketini](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) çalıştırır. İstenen hedef kurulamıyorsa kuralları gevşetme; "kupon kurulamadı, kural gevşetilmedi" de. Risk modu veya model türevi bacak yalnız kullanıcı açıkça isterse.
+2,5 yalnızca yukarıdaki özel hedef örneğidir. Kupon komutu açıkça çalıştırıldığında [12 kupon paketini](docs/MAC_KAPSAMI_VE_KUPON_PAKETI.md) çalıştırır. İstenen hedef kurulamıyorsa kuralları gevşetme; "kupon kurulamadı, kural gevşetilmedi" de. Risk modu veya model türevi bacak yalnız kullanıcı açıkça isterse.
 
 Kullanıcı "10 oran, 5 bacak" (veya "en fazla 5 bacak") derse **hedef oranlı eniyileyici** kullanılır — banko kuralları gevşetilmez:
 

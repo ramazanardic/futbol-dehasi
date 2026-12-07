@@ -1,6 +1,6 @@
-# Ortak sistem (v4) — her yapay zekâ için tek bağlayıcı yöntem
+# Ortak sistem | Teknik referans
 
-> **6 Aralık 2026 ortak kuralı:** [Tam maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı](MAC_KAPSAMI_VE_KUPON_PAKETI.md) tüm yapay zekâlar için bağlayıcıdır. Normal kupon: her tercihte kalibre P ≥ %60; 1,20 / 1,50 / 1,80 tekli oran eşiğidir. Düşük olasılıklı özel analizler ayrı tutulur; banko kuralları gevşetilmez.
+> Teknik referans: mevcut araç davranışı ve eski iş akışları. Genel çalışma sözleşmesi yalnız [KURALLAR.md](../KURALLAR.md); burada açıklanan işler kendiliğinden başlatılmaz.
 
 Bu depoya bağlanan **her** yapay zekâ (**Claude, Gemini, Antigravity, ChatGPT/Codex, Grok Bot**) tahmin, araştırma,
 kupon, kasa koruma, denetim ve öz-geliştirmeyi **birebir bu belgedeki ortak hatla** yürütür. Amaç tek: herkes aynı
@@ -105,7 +105,7 @@ kullanılır, canlı takipte asla; her istek `quantfoot.data.api_budget` bütçe
 varsayılan 60/gün). Banko kurallarına uyan bacak yoksa kupon **çıkmaz** — bu doğru sonuçtur; sabah keskin referanslar
 tazelenince yeniden dene.
 
-Varsayılan günlük çıktı [12 kupon paketidir](MAC_KAPSAMI_VE_KUPON_PAKETI.md). Açıkça istenen bir özel hedef banko kurallarıyla kurulamıyorsa bunu kullanıcıya
+Kupon komutunun mevcut teknik çıktısı [12 kupon paketidir](MAC_KAPSAMI_VE_KUPON_PAKETI.md). Açıkça istenen bir özel hedef banko kurallarıyla kurulamıyorsa bunu kullanıcıya
 açıkça söyle; kuralları gevşeterek hedefe ulaşma.
 
 ### Tüm futbol bahis aileleri
@@ -141,7 +141,7 @@ açıkça söyle; kuralları gevşeterek hedefe ulaşma.
 - **Beraberlik riski:** banko MS 1 / MS 2 bacağında adil P(X) ≥ 0,27 → ret; ≥ 0,24 → uyarı (`strategy/banko_guard.py`).
 - **Dürüstlük:** Kendi olasılığın her zaman `olasilik` sütununa 0–1 arası yazılır; "garanti", "%90 kesin" gibi ifadeler yok.
 
-## 3. Kupon kuralları (banko — varsayılan ve zorunlu)
+## 3. Kupon aracının mevcut ayarları
 
 **Tek kaynak: [KURALLAR.md](../KURALLAR.md).** Bacak olasılığı, oran aralığı, maç başına tek bacak, bacak sayısı, toplam oran
 sınırı, tüm bahis ailelerinin değerlendirilmesi, dürüst ret ve şeffaflık kuralları orada tablo olarak

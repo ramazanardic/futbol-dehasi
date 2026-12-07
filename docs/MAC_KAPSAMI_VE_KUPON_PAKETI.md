@@ -1,6 +1,6 @@
 # Maç kapsamı, bilgi doğruluğu ve 12 kuponluk çıktı
 
-6 Aralık 2026. Bu kural, aynı depoyu kullanan Claude, Gemini, Antigravity, ChatGPT/Codex ve Grok Bot için bağlayıcıdır. [KURALLAR.md](../KURALLAR.md) içindeki fiyat, olasılık, veri, portföy ve doğrulama kapıları korunur. Ortak motor bu paketi varsayılan olarak uygular; kalibrasyon ve bahis oynama yetkisi değişmez.
+> Tarihsel paket ve mevcut komut davranışı. Paket adetleri/eşikleri genel AI kuralı veya varsayılan görev değildir. Genel çalışma sözleşmesi: [KURALLAR.md](../KURALLAR.md).
 
 ## 1. Tüm kapsamı araştır, eksikliği görünür tut
 

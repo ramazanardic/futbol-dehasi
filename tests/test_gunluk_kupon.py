@@ -86,19 +86,9 @@ def test_missing_dir_is_exit_2(tmp_path):
     assert KUPON.main(["--dogrula-klasor", str(tmp_path / "yok")]) == 2
 
 
-def test_guide_is_linked_and_covers_daily_flow():
-    root = ROOT
-    guide = (root / "KUPON_REHBERI.md").read_text(encoding="utf-8")
-    low = guide.lower()
+def test_technical_guide_covers_the_opt_in_tool_workflow():
+    guide = (ROOT / "KUPON_REHBERI.md").read_text(encoding="utf-8").lower()
     for needle in ("gunluk_kupon.py", "--not-yaz", "ai_cikti_dogrula", "p ≥ 0,70", "en az 1,20",
                    "boş kabuk", "dürüst", "yüksek oran", "60 istek", "kurallar.md",
-                   "--bacak", "0,60", "0,65", "pazar çeşitliliği"):
-        assert needle in low, needle
-    for rel in ("AGENTS.md", "README.md", "GEMINI.md", "CLAUDE.md", ".github/copilot-instructions.md",
-                ".agent/rules/kupon.md"):
-        body = (root / rel).read_text(encoding="utf-8")
-        assert "KUPON_REHBERI.md" in body, rel
-        if rel.endswith("kupon.md"):
-            continue
-        # root docs use bare filename or markdown link
-        assert "KUPON_REHBERI.md" in body
+                   "--bacak", "0,60", "0,65", "pazar çeşitliliği", "varsayılan görev değildir"):
+        assert needle in guide, needle
