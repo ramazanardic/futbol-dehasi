@@ -1,229 +1,111 @@
 {
- "started_utc": "2026-12-07T01:19:34+00:00",
- "errors": [],
+ "started_utc": "2026-12-07T04:23:21+00:00",
+ "errors": [
+  "no fresh timestamped prices; previous odds snapshot unchanged"
+ ],
  "counts": {
-  "smarkets_events": 1,
-  "smarkets_markets": 130,
-  "smarkets_contracts": 127,
-  "smarkets_markets_illiquid": 16,
-  "smarkets_references": 1,
-  "matchbook_events": 187,
-  "matchbook_references": 1,
+  "smarkets_events": 0,
+  "smarkets_markets": 0,
+  "smarkets_contracts": 0,
+  "smarkets_markets_illiquid": 0,
+  "smarkets_references": 0,
+  "matchbook_events": 186,
+  "matchbook_references": 0,
   "references_total": 520,
-  "usable_refreshed": 2
+  "usable_refreshed": 0
  },
  "samples": {
-  "smarkets_event": {
-   "bet_allowed": true,
-   "bettable": true,
-   "chart_time_period": null,
-   "created": "2026-12-04T09:22:21.250572Z",
-   "description": null,
-   "display_order": 10,
-   "end_date": null,
-   "full_slug": "/sport/football/mexico-liga-mx/2026/12/07/02-07/cd-guadalajara-vs-monterrey",
-   "hidden": false,
-   "id": "45482834",
-   "inplay_enabled": true,
-   "modified": "2026-12-07T01:08:01.050347Z",
-   "name": "CD Guadalajara vs Monterrey",
-   "parent_id": "28959175",
-   "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "CDG vs. MON",
-   "slug": "cd-guadalajara-vs-monterrey",
-   "special_rules": null,
-   "start_date": "2026-12-07",
-   "start_datetime": "2026-12-07T02:07:00Z",
-   "state": "upcoming",
-   "super_sub_enabled": false,
-   "type": "football_match",
-   "venue": {
-    "capacity": 49850,
-    "city": "Mexico",
-    "country_code": "MEX",
-    "country_name": "Mexico",
-    "latitude": 20.68177,
-    "longitude": -103.46264,
-    "name": "Estadio Akron",
-    "neutral": false
-   }
-  },
-  "smarkets_market": {
-   "bet_delay": 0,
-   "cashout_enabled": true,
-   "categories": [
-    "winner",
-    "bet_builder",
-    "popular"
-   ],
-   "category": "winner",
-   "complete": true,
-   "contract_selections": null,
-   "created": "2026-12-04T09:22:21.695Z",
-   "description": "",
-   "display_order": 0,
-   "display_type": "default",
-   "event_id": "45482834",
-   "hidden": false,
-   "id": "183354492",
-   "info": {
-    "reason": ""
-   },
-   "inplay_enabled": true,
-   "market_type": {
-    "name": "WINNER_3_WAY"
-   },
-   "modified": "2026-12-06T13:21:31.293Z",
-   "name": "Full-time result",
-   "slug": "winner",
-   "state": "open",
-   "winner_count": 1
-  },
-  "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 1,
-   "CORRECT_SCORE | Correct score": 1,
-   "BTTS | Both teams to score": 1,
-   "OVER_UNDER | Over/under 0.5": 1,
-   "OVER_UNDER | Over/under 1.5": 1,
-   "OVER_UNDER | Over/under 2.5": 1,
-   "OVER_UNDER | Over/under 3.5": 1,
-   "OVER_UNDER | Over/under 4.5": 1,
-   "OVER_UNDER | Over/under 5.5": 1,
-   "OVER_UNDER | Over/under 6.5": 1,
-   "TO_QUALIFY | To qualify": 1,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 1,
-   "FIRST_GOALSCORER | First goalscorer": 1,
-   "LAST_GOALSCORER | Last goalscorer": 1,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 1,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 1,
-   "WINNER_AND_BTTS | Winner and both teams to score": 1,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -2.5 / Monterrey +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -2.0 / Monterrey +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -1.5 / Monterrey +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -1.0 / Monterrey +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -0.5 / Monterrey +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara +0.5 / Monterrey -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara +1.0 / Monterrey -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap CD Guadalajara +1.5 / Monterrey -1.5": 1,
-   "DOUBLE_CHANCE | Double chance": 1,
-   "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap CD Guadalajara -2.0 / Monterrey +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap CD Guadalajara -1.0 / Monterrey +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap CD Guadalajara +1.0 / Monterrey -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap CD Guadalajara +2.0 / Monterrey -2.0 (3-way)": 1,
-   "SCORE_RANGE | Goal range": 1,
-   "WINNER_DNB | Draw No Bet": 1,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
-   "EXACT_GOALS | Exact goals": 1,
-   "ODD_EVEN | Odd or even score": 1,
-   "WIN_MARGIN | Winning margin": 1,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap CD Guadalajara -1.0 / Monterrey +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap CD Guadalajara -0.5 / Monterrey +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap CD Guadalajara +0.5 / Monterrey -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara -2.0 / Monterrey +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara -1.0 / Monterrey +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara +1.0 / Monterrey -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara +2.0 / Monterrey -2.0 (3-way)": 1,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 1,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1
-  },
-  "smarkets_contract": {
-   "competitor_id": 198277,
-   "contract_type": {
-    "name": "HOME"
-   },
-   "created": "2026-12-04T09:22:21.743Z",
-   "display_order": 0,
-   "hidden": false,
-   "id": "504831043",
-   "info": {},
-   "market_id": "183354492",
-   "modified": "2026-12-04T09:22:21.743Z",
-   "name": "Guadalajara",
-   "outcome_timestamp": null,
-   "slug": "home",
-   "state_or_outcome": "open"
-  },
-  "smarkets_quote": {
-   "504831043": {
-    "bids": [
-     {
-      "price": 5236,
-      "quantity": 1254964
-     },
-     {
-      "price": 5208,
-      "quantity": 15441976
-     },
-     {
-      "price": 5181,
-      "quantity": 1171200
-     },
-     {
-      "price": 5128,
-      "quantity": 13858900
-     }
-    ],
-    "offers": [
-     {
-      "price": 5348,
-      "quantity": 765437
-     },
-     {
-      "price": 5376,
-      "quantity": 18734467
-     },
-     {
-      "price": 5405,
-      "quantity": 17714804
-     }
-    ]
-   }
-  },
+  "smarkets_market_names": {},
   "matchbook_market": {
-   "live": true,
-   "event-id": 35035556267000002,
-   "id": 35035556271900002,
+   "live": false,
+   "event-id": 35051054137700002,
+   "id": 35055636327500002,
    "name": "Match Odds",
    "product": "EXCHANGE",
-   "start": "2026-12-06T23:30:00.000Z",
+   "start": "2026-12-07T10:30:00.000Z",
    "status": "open",
    "market-type": "one_x_two",
    "type": "multirunner",
-   "in-running-flag": true,
+   "in-running-flag": false,
    "allow-live-betting": true,
-   "volume": 480.0727100000001,
-   "back-overround": 103.18076,
-   "lay-overround": 96.07889,
+   "volume": 17.341450000000002,
+   "back-overround": 101.5912,
+   "lay-overround": 98.1329,
    "number-of-winners": 1,
    "runners": [
     {
      "prices": [
       {
-       "available-amount": 2.59718,
+       "available-amount": 19.64736,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 5.4,
-       "decimal-odds": 5.4,
+       "odds": 9.2,
+       "decimal-odds": 9.2,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.59718,
+       "available-amount": 4.9086,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 10.5,
+       "decimal-odds": 10.5,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T04:22:10.458Z",
+     "event-id": 35051054137700002,
+     "id": 35055636328501002,
+     "market-id": 35055636327500002,
+     "name": "Araz-Naxçivan PFK",
+     "status": "open",
+     "volume": 12.121400000000001,
+     "event-participant-id": 35051054141000002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 61.12368,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.36,
+       "decimal-odds": 1.36,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 31.16886,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 1.39,
+       "decimal-odds": 1.39,
+       "side": "lay",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T04:22:38.511Z",
+     "event-id": 35051054137700002,
+     "id": 35055636329000002,
+     "market-id": 35055636327500002,
+     "name": "FK Qarabag",
+     "status": "open",
+     "volume": 5.2200500000000005,
+     "event-participant-id": 35051054141300002
+    },
+    {
+     "prices": [
+      {
+       "available-amount": 22.31925,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 5.5,
+       "decimal-odds": 5.5,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 378.69128,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 6.2,
@@ -232,90 +114,19 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-07T01:19:35.030Z",
-     "event-id": 35035556267000002,
-     "id": 35035556273000002,
-     "market-id": 35035556271900002,
-     "name": "Club Deportivo San Luis",
-     "status": "open",
-     "volume": 131.77847000000003,
-     "event-participant-id": 35035556271000002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 3.89578,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 14.0,
-       "decimal-odds": 14.0,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 2.59718,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 21.0,
-       "decimal-odds": 21.0,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T01:19:34.026Z",
-     "event-id": 35035556267000002,
-     "id": 35035556273201002,
-     "market-id": 35035556271900002,
-     "name": "Deportes Recoleta",
-     "status": "open",
-     "volume": 347.3304100000001,
-     "event-participant-id": 35035556271300002
-    },
-    {
-     "prices": [
-      {
-       "available-amount": 3.89578,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.29,
-       "decimal-odds": 1.29,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 11.68733,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.33,
-       "decimal-odds": 1.33,
-       "side": "lay",
-       "exchange-type": "back-lay"
-      }
-     ],
-     "last-price-update-time": "2026-12-07T01:19:35.031Z",
-     "event-id": 35035556267000002,
-     "id": 35035556273500002,
-     "market-id": 35035556271900002,
+     "last-price-update-time": "2026-12-07T04:22:59.568Z",
+     "event-id": 35051054137700002,
+     "id": 35055636329300002,
+     "market-id": 35055636327500002,
      "name": "Draw",
      "status": "open",
-     "volume": 0.96383
+     "volume": 0.0
     }
    ]
   },
-  "matchbook_market_names": {
-   "handicap | Handicap": 17,
-   "total | Total": 8,
-   "total | 1st Half Total": 3,
-   "one_x_two | Match Odds": 1,
-   "both_to_score | Both Teams To Score": 1,
-   "correct_score | Correct Score": 1,
-   "half_time_full_time | Half Time/Full Time": 1,
-   "other | Draw No Bet": 1,
-   "other | Half-time Result": 1,
-   "other | Double Chance": 1
-  }
+  "matchbook_market_names": {}
  },
  "mode": "light (4 h)",
- "finished_utc": "2026-12-07T01:19:36+00:00",
- "refresh_status": "published"
+ "finished_utc": "2026-12-07T04:23:23+00:00",
+ "refresh_status": "no_usable_quotes_snapshot_preserved"
 }
