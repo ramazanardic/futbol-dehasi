@@ -1,18 +1,18 @@
 {
- "started_utc": "2026-12-07T10:57:12+00:00",
+ "started_utc": "2026-12-07T16:43:07+00:00",
  "errors": [],
  "counts": {
   "fixtures.csv": 164,
   "new_league_fixtures.csv": 61,
-  "matchbook_events": 206,
-  "matchbook_references": 171,
-  "smarkets_events": 539,
-  "smarkets_markets": 47960,
-  "smarkets_contracts": 16628,
-  "smarkets_markets_illiquid": 4355,
-  "smarkets_references": 169,
-  "references_total": 565,
-  "usable_refreshed": 340,
+  "matchbook_events": 192,
+  "matchbook_references": 151,
+  "smarkets_events": 547,
+  "smarkets_markets": 48697,
+  "smarkets_contracts": 15168,
+  "smarkets_markets_illiquid": 3979,
+  "smarkets_references": 158,
+  "references_total": 534,
+  "usable_refreshed": 309,
   "season_2627_files": 22,
   "season_2627_rows": 2896,
   "new_league_files": 16,
@@ -263,132 +263,1018 @@
   },
   "matchbook_market": {
    "live": true,
-   "event-id": 35051054137700002,
-   "id": 35055636327500002,
-   "name": "Match Odds",
+   "event-id": 35067934936600002,
+   "id": 35068022032700002,
+   "name": "Winner",
    "product": "EXCHANGE",
-   "start": "2026-12-07T10:29:00.000Z",
+   "start": "2026-12-07T12:45:00.000Z",
    "status": "open",
-   "market-type": "one_x_two",
+   "market-type": "outright",
    "type": "multirunner",
    "in-running-flag": true,
    "allow-live-betting": true,
-   "volume": 1566.7267699999993,
-   "back-overround": 101.58119,
-   "lay-overround": 98.86011,
+   "volume": 0.0,
+   "back-overround": 126.20507,
    "number-of-winners": 1,
    "runners": [
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 23.39175,
+       "available-amount": 866.36552,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 9.8,
-       "decimal-odds": 9.8,
+       "odds": 5.5,
+       "decimal-odds": 5.5,
        "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 3.89863,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 10.5,
-       "decimal-odds": 10.5,
-       "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-07T10:57:12.009Z",
-     "event-id": 35051054137700002,
-     "id": 35055636328501002,
-     "market-id": 35055636327500002,
-     "name": "Araz-Naxçivan PFK",
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022032900002,
+     "market-id": 35068022032700002,
+     "name": "Arsenal",
      "status": "open",
-     "volume": 27.747079999999997,
-     "event-participant-id": 35051054141000002
+     "volume": 0.0,
+     "event-participant-id": 35067967385100002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 113.06014,
+       "available-amount": 696.17753,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.48,
-       "decimal-odds": 1.48,
+       "odds": 6.6,
+       "decimal-odds": 6.6,
        "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 3.89863,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 1.49,
-       "decimal-odds": 1.49,
-       "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-07T10:57:14.001Z",
-     "event-id": 35051054137700002,
-     "id": 35055636329000002,
-     "market-id": 35055636327500002,
-     "name": "FK Qarabag",
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022033300002,
+     "market-id": 35068022032700002,
+     "name": "Man City",
      "status": "open",
-     "volume": 1450.1138299999998,
-     "event-participant-id": 35051054141300002
+     "volume": 0.0,
+     "event-participant-id": 35067969012400002
     },
     {
+     "withdrawn": false,
      "prices": [
       {
-       "available-amount": 7.79725,
+       "available-amount": 556.94462,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.2,
-       "decimal-odds": 4.2,
+       "odds": 8.0,
+       "decimal-odds": 8.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022033601002,
+     "market-id": 35068022032700002,
+     "name": "Liverpool",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067970717300002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 324.88545,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 13.0,
+       "decimal-odds": 13.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022033801002,
+     "market-id": 35068022032700002,
+     "name": "Chelsea",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067973404300002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 389.86254,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 11.0,
+       "decimal-odds": 11.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022034100002,
+     "market-id": 35068022032700002,
+     "name": "Brighton & Hove Albion",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067974685700002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 278.47881,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 15.0,
+       "decimal-odds": 15.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022034301002,
+     "market-id": 35068022032700002,
+     "name": "Manchester United",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067977077200002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 278.47881,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 15.0,
+       "decimal-odds": 15.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022034600002,
+     "market-id": 35068022032700002,
+     "name": "AFC Bournemouth",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067977856700002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 244.31386,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 17.0,
+       "decimal-odds": 17.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:54:40.527Z",
+     "event-id": 35067934936600002,
+     "id": 35068022034800002,
+     "market-id": 35068022032700002,
+     "name": "Aston Villa",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067978879300002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 243.66409,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 17.0,
+       "decimal-odds": 17.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:58:27.107Z",
+     "event-id": 35067934936600002,
+     "id": 35068022035000002,
+     "market-id": 35068022032700002,
+     "name": "Tottenham Hotspur",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067980141400002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 278.47881,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 15.0,
+       "decimal-odds": 15.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:58:27.107Z",
+     "event-id": 35067934936600002,
+     "id": 35068022035201002,
+     "market-id": 35068022032700002,
+     "name": "Brentford",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067982069700002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 194.93127,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 21.0,
+       "decimal-odds": 21.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022035401002,
+     "market-id": 35068022032700002,
+     "name": "Leeds United",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067983120400002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 118.14134,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 34.0,
+       "decimal-odds": 34.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022035601002,
+     "market-id": 35068022032700002,
+     "name": "Newcastle",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067984133700002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 118.14134,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 34.0,
+       "decimal-odds": 34.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022035801002,
+     "market-id": 35068022032700002,
+     "name": "Everton",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067985001100002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 72.20254,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 55.0,
+       "decimal-odds": 55.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022036001002,
+     "market-id": 35068022032700002,
+     "name": "Fulham",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067985987900002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 118.14134,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 34.0,
+       "decimal-odds": 34.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022036300002,
+     "market-id": 35068022032700002,
+     "name": "Nottingham Forest",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067987545200002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 56.50408,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 70.0,
+       "decimal-odds": 70.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022036500002,
+     "market-id": 35068022032700002,
+     "name": "Sunderland",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067988472400002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 56.50408,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 70.0,
+       "decimal-odds": 70.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022036700002,
+     "market-id": 35068022032700002,
+     "name": "Crystal Palace",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067989822500002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 35.76339,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 110.0,
+       "decimal-odds": 110.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022036900002,
+     "market-id": 35068022032700002,
+     "name": "Ipswich Town",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067990882400002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 35.76339,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 110.0,
+       "decimal-odds": 110.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022037101002,
+     "market-id": 35068022032700002,
+     "name": "Coventry",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067991894800002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 24.52235,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 160.0,
+       "decimal-odds": 160.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022037301002,
+     "market-id": 35068022032700002,
+     "name": "Wolverhampton Wanderers",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067993325600002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022037501002,
+     "market-id": 35068022032700002,
+     "name": "Burnley",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067994354900002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 24.52235,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 160.0,
+       "decimal-odds": 160.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022037701002,
+     "market-id": 35068022032700002,
+     "name": "West Ham",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067995649200002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 35.76339,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 110.0,
+       "decimal-odds": 110.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022037901002,
+     "market-id": 35068022032700002,
+     "name": "Hull City",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067996496100002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 18.64842,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 210.0,
+       "decimal-odds": 210.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022038101002,
+     "market-id": 35068022032700002,
+     "name": "Wrexham",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067997219100002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 24.52235,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 160.0,
+       "decimal-odds": 160.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022038301002,
+     "market-id": 35068022032700002,
+     "name": "Norwich",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067998046800002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 24.52235,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 160.0,
+       "decimal-odds": 160.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.245Z",
+     "event-id": 35067934936600002,
+     "id": 35068022038501002,
+     "market-id": 35068022032700002,
+     "name": "Middlesbrough",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35067998878200002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 24.52235,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 160.0,
+       "decimal-odds": 160.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022038701002,
+     "market-id": 35068022032700002,
+     "name": "Southampton",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068000387700002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 18.64842,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 210.0,
+       "decimal-odds": 210.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022038901002,
+     "market-id": 35068022032700002,
+     "name": "Sheffield United",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068002344700002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 18.64842,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 210.0,
+       "decimal-odds": 210.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022039101002,
+     "market-id": 35068022032700002,
+     "name": "Birmingham",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068003133700002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 18.64842,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 210.0,
+       "decimal-odds": 210.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022039301002,
+     "market-id": 35068022032700002,
+     "name": "Stoke City",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068004490300002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022039501002,
+     "market-id": 35068022032700002,
+     "name": "Bristol City",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068005126300002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 10.86417,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 360.0,
+       "decimal-odds": 360.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022039701002,
+     "market-id": 35068022032700002,
+     "name": "Derby County",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068006108400002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 24.52235,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 160.0,
+       "decimal-odds": 160.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022039900002,
+     "market-id": 35068022032700002,
+     "name": "West Bromwich Albion",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068007460000002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 129.16146,
+       "available-amount": 2.59865,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 4.5,
-       "decimal-odds": 4.5,
+       "odds": 1000.0,
+       "decimal-odds": 1000.0,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-07T10:57:14.007Z",
-     "event-id": 35051054137700002,
-     "id": 35055636329300002,
-     "market-id": 35055636327500002,
-     "name": "Draw",
+     "last-price-update-time": "2026-12-07T16:28:30.619Z",
+     "event-id": 35067934936600002,
+     "id": 35068022040101002,
+     "market-id": 35068022032700002,
+     "name": "Millwall",
      "status": "open",
-     "volume": 88.86586
+     "volume": 0.0,
+     "event-participant-id": 35068008562500002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 7.6543,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 510.0,
+       "decimal-odds": 510.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:50:09.240Z",
+     "event-id": 35067934936600002,
+     "id": 35068022040300002,
+     "market-id": 35068022032700002,
+     "name": "Preston North End",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068009511300002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022040501002,
+     "market-id": 35068022032700002,
+     "name": "Watford",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068011068800002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022040701002,
+     "market-id": 35068022032700002,
+     "name": "Charlton",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068012007900002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022040901002,
+     "market-id": 35068022032700002,
+     "name": "Blackburn",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068012654300002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022041101002,
+     "market-id": 35068022032700002,
+     "name": "Lincoln City",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068013813600002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 18.64842,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 210.0,
+       "decimal-odds": 210.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022041301002,
+     "market-id": 35068022032700002,
+     "name": "Queens Park Rangers",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068016828500002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022041501002,
+     "market-id": 35068022032700002,
+     "name": "Portsmouth",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068017769000002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022041701002,
+     "market-id": 35068022032700002,
+     "name": "Swansea City",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068018567000002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022042000002,
+     "market-id": 35068022032700002,
+     "name": "Cardiff",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068019277100002
+    },
+    {
+     "withdrawn": false,
+     "prices": [
+      {
+       "available-amount": 15.04869,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 260.0,
+       "decimal-odds": 260.0,
+       "side": "back",
+       "exchange-type": "back-lay"
+      }
+     ],
+     "last-price-update-time": "2026-12-07T10:57:46.531Z",
+     "event-id": 35067934936600002,
+     "id": 35068022042101002,
+     "market-id": 35068022032700002,
+     "name": "Bolton",
+     "status": "open",
+     "volume": 0.0,
+     "event-participant-id": 35068020158500002
     }
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 2167,
-   "total | Total": 1202,
-   "total | 1st Half Total": 545,
+   "handicap | Handicap": 1933,
+   "total | Total": 1074,
+   "total | 1st Half Total": 491,
    "other | Match Result and Total Goals": 470,
    "total | Home Team Total Goals": 301,
    "total | Away Team Total Goals": 292,
-   "one_x_two | Match Odds": 184,
-   "both_to_score | Both Teams To Score": 184,
-   "correct_score | Correct Score": 184,
-   "other | Draw No Bet": 184,
-   "other | Double Chance": 184,
-   "other | Half-time Result": 181,
-   "half_time_full_time | Half Time/Full Time": 148,
+   "one_x_two | Match Odds": 164,
+   "both_to_score | Both Teams To Score": 164,
+   "correct_score | Correct Score": 164,
+   "other | Double Chance": 164,
+   "other | Draw No Bet": 164,
+   "other | Half-time Result": 162,
+   "half_time_full_time | Half Time/Full Time": 143,
    "other | Match Result and Both Teams To Score": 127,
    "other | Odd or Even Total": 127,
    "other | Home Team To Win To Nil": 81,
    "other | Away Team To Win To Nil": 81,
    "correct_score | Half-time Correct Score": 27,
-   "other | Half Time Result": 3,
    "total | Feyenoord Goals Over / Under": 3,
    "total | Viking FK Goals Over / Under": 3,
    "total | Sabah FC Goals Over / Under": 3,
@@ -399,39 +1285,41 @@
    "total | AS Roma Goals Over / Under": 3,
    "total | Paris Saint-Germain Goals Over / Under": 3,
    "total | Aston Villa Goals Over / Under": 3,
-   "total | Manchester City Goals Over / Under": 3
+   "total | Manchester City Goals Over / Under": 3,
+   "total | FC Barcelona Goals Over / Under": 3
   },
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-01T05:14:04.734080Z",
-   "description": "",
+   "created": "2026-11-22T17:19:11.771100Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/ukraine-premier-league/2026/12/07/11-00/nk-veres-rivne-vs-livyi-bereh",
+   "full_slug": "/sport/football/greece-super-league/2026/12/07/17-00/panetolikos-vs-atromitos-athens",
    "hidden": false,
-   "id": "45475793",
+   "id": "45458766",
    "inplay_enabled": true,
-   "modified": "2026-12-07T10:54:07.946163Z",
-   "name": "NK Veres Rivne vs Livyi Bereh",
-   "parent_id": "30092863",
+   "modified": "2026-12-07T16:32:53.877841Z",
+   "name": "Panetolikos vs Atromitos Athens",
+   "parent_id": "25509325",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "NKV vs. LIV",
-   "slug": "nk-veres-rivne-vs-livyi-bereh",
-   "special_rules": "",
+   "short_name": "PAN vs. ATR",
+   "slug": "panetolikos-vs-atromitos-athens",
+   "special_rules": null,
    "start_date": "2026-12-07",
-   "start_datetime": "2026-12-07T11:00:00Z",
+   "start_datetime": "2026-12-07T17:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "city": "Ukraine",
-    "country_code": "UKR",
-    "country_name": "Ukraine",
-    "latitude": 48.718607,
-    "longitude": 37.549274,
-    "name": "Avanhard",
+    "capacity": 5500,
+    "city": "Greece",
+    "country_code": "GRC",
+    "country_name": "Greece",
+    "latitude": 38.630362,
+    "longitude": 21.411916,
+    "name": "Panetolikos Stadium",
     "neutral": false
    }
   },
@@ -446,134 +1334,142 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-10-18T12:07:26.843Z",
+   "created": "2026-11-16T13:47:43.879Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45387014",
+   "event_id": "45446249",
    "hidden": false,
-   "id": "171820681",
+   "id": "179108240",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-11-30T13:51:06.983Z",
+   "modified": "2026-12-02T11:20:00.417Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 539,
-   "CORRECT_SCORE | Correct score": 539,
-   "BTTS | Both teams to score": 539,
-   "OVER_UNDER | Over/under 0.5": 539,
-   "OVER_UNDER | Over/under 1.5": 539,
-   "OVER_UNDER | Over/under 2.5": 539,
-   "OVER_UNDER | Over/under 3.5": 539,
-   "OVER_UNDER | Over/under 4.5": 539,
-   "OVER_UNDER | Over/under 5.5": 539,
-   "OVER_UNDER | Over/under 6.5": 539,
-   "WINNER_AND_BTTS | Winner and both teams to score": 539,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 539,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 539,
-   "DOUBLE_CHANCE | Double chance": 539,
-   "WINNER_DNB | Draw No Bet": 539,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 532,
-   "HALF_FULL | Half-time/full-time": 521,
-   "SCORE_RANGE | Goal range": 521,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 521,
-   "ODD_EVEN | Odd or even score": 521,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 521,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 521,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 521,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 521,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 521,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 521,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 521,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 521,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 521,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 521,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 520,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 424,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 424,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 424,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 424,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 408,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 381,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 381,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 354,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 310,
-   "EXACT_GOALS | Exact goals": 272,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 225,
-   "LAST_TEAM_TO_SCORE | Last team to score": 225,
-   "NEXT_TEAM_TO_SCORE | Team to score first goal": 225,
-   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 225,
-   "WIN_MARGIN | Winning margin": 219,
-   "WHICH_TEAM_TO_SCORE | Which team to score": 219,
+   "WINNER_3_WAY | Full-time result": 547,
+   "CORRECT_SCORE | Correct score": 547,
+   "BTTS | Both teams to score": 547,
+   "OVER_UNDER | Over/under 0.5": 547,
+   "OVER_UNDER | Over/under 1.5": 547,
+   "OVER_UNDER | Over/under 2.5": 547,
+   "OVER_UNDER | Over/under 3.5": 547,
+   "OVER_UNDER | Over/under 4.5": 547,
+   "OVER_UNDER | Over/under 5.5": 547,
+   "OVER_UNDER | Over/under 6.5": 547,
+   "WINNER_AND_BTTS | Winner and both teams to score": 547,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 547,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 547,
+   "DOUBLE_CHANCE | Double chance": 547,
+   "WINNER_DNB | Draw No Bet": 547,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 535,
+   "HALF_FULL | Half-time/full-time": 528,
+   "SCORE_RANGE | Goal range": 528,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 528,
+   "ODD_EVEN | Odd or even score": 528,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 528,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 528,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 528,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 528,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 528,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 528,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 528,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 528,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 528,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 528,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 526,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 421,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 421,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 421,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 421,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 404,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 374,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 374,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 357,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 304,
+   "EXACT_GOALS | Exact goals": 270,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 227,
+   "LAST_TEAM_TO_SCORE | Last team to score": 227,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 227,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 227,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 226,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 226,
+   "WIN_MARGIN | Winning margin": 220,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 220,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 184,
    "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 184,
+   "FIRST_GOALSCORER | First goalscorer": 183,
+   "LAST_GOALSCORER | Last goalscorer": 183,
    "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 178,
-   "FIRST_GOALSCORER | First goalscorer": 176,
-   "LAST_GOALSCORER | Last goalscorer": 176,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 167,
-   "CORNER_RANGE | Total corners in range": 157,
+   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 175,
+   "CORNER_RANGE | Total corners in range": 163,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Header": 154,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Outside the Box": 154,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 152,
-   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 139,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 137,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 134
+   "WINNER_AND_OVER | Winner and over/under 4.5": 151,
+   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 144
   },
   "smarkets_contract": {
-   "competitor_id": 215517,
+   "competitor_id": 203853,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-10-18T12:07:26.898Z",
+   "created": "2026-11-16T13:47:44.102Z",
    "display_order": 0,
    "hidden": false,
-   "id": "474141087",
+   "id": "493522481",
    "info": {},
-   "market_id": "171820681",
-   "modified": "2026-10-18T12:07:26.898Z",
-   "name": "Abha",
+   "market_id": "179108240",
+   "modified": "2026-11-16T13:47:44.102Z",
+   "name": "Guiseley",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "474141087": {
+   "493522481": {
     "bids": [
      {
-      "price": 2740,
-      "quantity": 591240
+      "price": 1515,
+      "quantity": 259472
      },
      {
-      "price": 2667,
-      "quantity": 13723531
+      "price": 1471,
+      "quantity": 4571323
+     },
+     {
+      "price": 1429,
+      "quantity": 11505001
+     },
+     {
+      "price": 1389,
+      "quantity": 4729500
      }
     ],
     "offers": [
      {
-      "price": 2985,
-      "quantity": 4793500
+      "price": 1613,
+      "quantity": 1486793
      },
      {
-      "price": 3077,
-      "quantity": 2888920
+      "price": 1667,
+      "quantity": 22393977
      },
      {
-      "price": 3125,
-      "quantity": 1454545
+      "price": 9999,
+      "quantity": 494949
      }
     ]
    }
   }
  },
- "finished_utc": "2026-12-07T10:59:38+00:00",
+ "finished_utc": "2026-12-07T16:45:49+00:00",
  "refresh_status": "published"
 }
