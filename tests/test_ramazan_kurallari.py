@@ -212,14 +212,13 @@ def test_unified_engine_removed():
     assert not (SCRIPTS / "temiz_kupon.py").exists()
 
 
-def test_rules_document_exists_and_states_core_rules():
+def test_general_rules_cover_forecasts_without_coupon_policy():
     txt = (ROOT / "KURALLAR.md").read_text(encoding="utf-8").lower()
-    for needle in ("0,70", "en az 1,20", "bacak başına tavan kaldırıldı", "maç başına tek bacak", "2–5", "dürüst", "20",
-                   "kendi sonucunu yazma yasak", "zayıf ref, banko değil", "yazı-tura",
-                   "en az 1,5", "en çok 2", "tek kupona", "0,60", "hedef oranlı"):
+    for needle in ("tek sistem", "TSİ".lower(), "alternatif", "piyasa tahmini",
+                   "maçtan önce", "ortak sonuç defteri", "aynı maçlarda"):
         assert needle in txt, needle
-    for f in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
-        assert "KURALLAR.md" in (ROOT / f).read_text(encoding="utf-8"), f
+    for copied_rule in ("kupon", "banko", "0,70", "1,20", "100 tl"):
+        assert copied_rule not in txt
 
 
 def test_2y_kg_yok_still_needs_p070_and_odds_floor():

@@ -20,48 +20,22 @@ def _norm(text: str) -> str:
     return text.replace("\r\n", "\n").strip()
 
 
-def test_all_ai_instruction_files_point_to_the_shared_contract():
-    """Her giriş kendi konumundan aynı bağlayıcı kurallara ve güvenlik kilitlerine bağlanır."""
+def test_ai_instruction_files_contain_only_their_prediction_folder():
     agents = _norm((ROOT / "AGENTS.md").read_text(encoding="utf-8"))
-    for needle in (
-        "KURALLAR.md",
-        "KUPON_REHBERI.md",
-        "docs/ORTAK_SISTEM.md",
-        "docs/ORTAK_ARASTIRMA.md",
-        "scripts/gunluk_kupon.py",
-        "scripts/gunluk_tahmin.py",
-        "scripts/kasa_koruma.py",
-        "scripts/oz_gelistirme.py",
-        "scripts/gun_degerlendirme.py",
-        "scripts/ai_cikti_dogrula.py",
-        "scripts/ortak_arastirma_dogrula.py",
-        "MATCH_COLS",
-        "COUPON_COLS",
-    ):
-        assert needle in agents, f"AGENTS.md içinde eksik: {needle}"
-
-    entry_files = (
-        ("CLAUDE.md", ""),
-        ("GEMINI.md", ""),
-        (".github/copilot-instructions.md", "../"),
-        (".agent/rules/kupon.md", "../../"),
-    )
-    for rel, prefix in entry_files:
-        body = _norm((ROOT / rel).read_text(encoding="utf-8"))
-        assert "\t" not in body, f"{rel} içinde bozuk sekme (tab) karakteri var!"
-        for doc in ("KURALLAR.md", "AGENTS.md", "KUPON_REHBERI.md", "docs/ORTAK_SISTEM.md", "docs/ORTAK_ARASTIRMA.md"):
-            assert f"]({prefix}{doc})" in body, f"{rel} -> {prefix}{doc} bağlantısı eksik!"
-        for needle in (
-            "scripts/gunluk_kupon.py",
-            "scripts/ai_cikti_dogrula.py",
-            "scripts/ortak_arastirma_dogrula.py",
-            "scripts/gun_degerlendirme.py",
-            "MATCH_COLS",
-            "COUPON_COLS",
-            "FotMob",
-        ):
-            assert needle in body, f"{rel} içinde zorunlu ortak kural eksik: {needle}"
-        assert "kendi sonucunu yazma" in body.lower(), f"{rel} içinde kendi sonucunu yazma yasağı eksik!"
+    assert "[KURALLAR.md](KURALLAR.md)" in agents
+    general = (ROOT / "KURALLAR.md").read_text(encoding="utf-8")
+    entries = {
+        "CLAUDE.md": "claudetahmin",
+        "GEMINI.md": "geminitahmin",
+        ".github/copilot-instructions.md": "chatgbttahmin",
+        ".agent/rules/kupon.md": "antigravitytahmin",
+        "GROK.md": "grokbottahmin",
+    }
+    assert set(entries.values()) == VALID_AIS
+    for rel, ai in entries.items():
+        path = f"tahminler/{ai}/"
+        assert (ROOT / rel).read_text(encoding="utf-8") == path + "\n"
+        assert path in general
 
 
 def test_no_stale_contradictory_rules_in_shared_docs():
