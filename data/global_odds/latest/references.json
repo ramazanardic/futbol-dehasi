@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-07T19:59:26+00:00",
+ "generated_utc": "2026-12-07T23:02:59+00:00",
  "full_utc": "2026-12-07T16:45:49+00:00",
  "references": [
   {
@@ -10702,27 +10702,6 @@
   },
   {
    "source": "Matchbook (borsa)",
-   "home": "Racing United FC",
-   "away": "Cavalier",
-   "kickoff_utc": "2026-12-08T01:00:00.000Z",
-   "x12": [
-    2.9022,
-    3.7281,
-    2.5826
-   ],
-   "ou": [
-    2.5,
-    [
-     1.7936,
-     2.2601
-    ]
-   ],
-   "fetched_utc": "2026-12-07T16:43:09+00:00",
-   "x12_spread": -0.018,
-   "ou_spread": -0.0428
-  },
-  {
-   "source": "Matchbook (borsa)",
    "home": "Benevento",
    "away": "Padova",
    "kickoff_utc": "2026-12-08T11:30:00.000Z",
@@ -15433,44 +15412,6 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "42638193",
-   "home": "Racing United FC",
-   "away": "Cavalier",
-   "kickoff_utc": "2026-12-08T01:00:00Z",
-   "x12": [
-    2.8942,
-    3.6993,
-    2.6031
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-07T16:43:13+00:00",
-   "x12_spread": 0.0371,
-   "markets": {
-    "Half-time result": {
-     "HOME|Racing United FC": 0.2899,
-     "DRAW|Draw": 0.395,
-     "AWAY|Cavalier": 0.3151
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.92,
-     "OVER|Over 5.5 goals": 0.08
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2597,
-     "OVER|Over 0.5 goals": 0.7403
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6185,
-     "OVER|Over 1.5 goals": 0.3815
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8563,
-     "OVER|Over 2.5 goals": 0.1437
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "25363462",
    "home": "Villarreal",
    "away": "Sabah FC",
@@ -19527,6 +19468,84 @@
    "fetched_utc": "2026-12-07T19:59:24+00:00",
    "x12_spread": -0.0074,
    "ou_spread": -0.0152
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "42638193",
+   "home": "Racing United FC",
+   "away": "Cavalier",
+   "kickoff_utc": "2026-12-08T01:00:00Z",
+   "x12": [
+    2.9042,
+    3.6635,
+    2.6129
+   ],
+   "ou": [
+    2.5,
+    [
+     1.7959,
+     2.2564
+    ]
+   ],
+   "fetched_utc": "2026-12-07T23:02:56+00:00",
+   "x12_spread": 0.0225,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5976,
+     "NO|No": 0.4024
+    },
+    "Half-time result": {
+     "HOME|Racing United FC": 0.2893,
+     "DRAW|Draw": 0.3989,
+     "AWAY|Cavalier": 0.3118
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6666,
+     "OVER|Over 3.5 goals": 0.3334
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8322,
+     "OVER|Over 4.5 goals": 0.1678
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9238,
+     "OVER|Over 5.5 goals": 0.0762
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2685,
+     "OVER|Over 0.5 goals": 0.7315
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.6269,
+     "OVER|Over 1.5 goals": 0.3731
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8613,
+     "OVER|Over 2.5 goals": 0.1387
+    }
+   },
+   "ou_spread": 0.0277
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Racing United FC",
+   "away": "Cavalier",
+   "kickoff_utc": "2026-12-08T01:00:00.000Z",
+   "x12": [
+    2.8944,
+    3.6775,
+    2.6138
+   ],
+   "ou": [
+    2.5,
+    [
+     1.8037,
+     2.2442
+    ]
+   ],
+   "fetched_utc": "2026-12-07T23:02:57+00:00",
+   "x12_spread": -0.012,
+   "ou_spread": -0.0123
   }
  ]
 }
