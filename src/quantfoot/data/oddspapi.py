@@ -149,5 +149,12 @@ def fetch_oddspapi_references(
     except (requests.RequestException, ValueError):
         return []
 
-    items = payload if isinstance(payload, list) else (payload.get("fixtures") or payload.get("data") or [])
+    if isinstance(payload, list):
+        items = payload
+    elif isinstance(payload, dict):
+        items = payload.get("fixtures") or payload.get("data")
+    else:
+        return []
+    if not isinstance(items, list):
+        return []
     return parse_oddspapi_fixtures(items)

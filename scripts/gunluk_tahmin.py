@@ -424,21 +424,27 @@ def run_audit(date: str, ai: str, *, current_files: set[str] | None = None,
     return audit
 
 
-ENV_KEYS = ("API_FOOTBALL_KEY", "THE_ODDS_API_KEY", "ODDSPAPI_API_KEY")  # .env anahtarları (kota/önbellek korumalı)
+ENV_KEYS = ("API_FOOTBALL_KEY", "THE_ODDS_API_KEY", "ODDSPAPI_KEY")
+ODDSPAPI_LEGACY_KEY = "ODDSPAPI_API_KEY"
 
 
 def load_env_keys(env_file: Path | None = None, environ: dict | None = None) -> list[str]:
     """Git'e girmeyen .env'deki anahtarları (değerleri yazdırmadan) alt süreçlere aktar; ortamdaki değer önce gelir."""
     env_file = env_file or ROOT / ".env"
     environ = os.environ if environ is None else environ
+    config = {}
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
+            name, sep, value = line.partition("=")
+            name, value = name.strip(), value.strip().strip('"').strip("'")
+            if sep and name in (*ENV_KEYS, ODDSPAPI_LEGACY_KEY) and value:
+                config.setdefault(name, value)
+    config["ODDSPAPI_KEY"] = (environ.get(ODDSPAPI_LEGACY_KEY) or config.get("ODDSPAPI_KEY")
+                            or config.get(ODDSPAPI_LEGACY_KEY))
     loaded = []
-    if not env_file.exists():
-        return loaded
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        name, sep, value = line.partition("=")
-        name, value = name.strip(), value.strip().strip('"').strip("'")
-        if sep and name in ENV_KEYS and value and not environ.get(name):
-            environ[name] = value
+    for name in ENV_KEYS:
+        if config.get(name) and not environ.get(name):
+            environ[name] = config[name]
             loaded.append(name)
     return loaded
 

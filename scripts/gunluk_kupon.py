@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import ai_cikti_dogrula as DOGRULA  # noqa: E402
 import gunluk_tahmin as G  # noqa: E402
+from quantfoot.data.nesine import betting_day  # noqa: E402
 from quantfoot.paths import VALID_AIS, QuantfootAIError, ai_name  # noqa: E402
 
 EXIT_OK = 0
@@ -76,10 +77,10 @@ def main(argv: list[str] | None = None) -> int:
         print(e, file=sys.stderr)
         return EXIT_MISSING
 
-    passthrough: list[str] = []
-    if args.tarih:
-        passthrough += ["--tarih", args.tarih]
-    passthrough += ["--ai", ai]
+    # Capture once: a run may straddle the 07:00 Istanbul betting-day boundary.
+    tarih = args.tarih or betting_day()
+    day = ROOT / "tahminler" / ai / tarih
+    passthrough: list[str] = ["--tarih", tarih, "--ai", ai]
     if args.hedef is not None:
         passthrough += ["--hedef", *[f"{t:g}" for t in args.hedef]]
     if args.yalniz:
@@ -91,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.kuru:
         passthrough.append("--kuru")
 
-    print(f"Günlük kupon — {ai}" + (f" — {args.tarih}" if args.tarih else "") + ": gunluk_tahmin + sert kilit")
+    print(f"Günlük kupon — {ai}" + f" — {tarih}" + ": gunluk_tahmin + sert kilit")
     rc = G.main(passthrough)
     if args.kuru:
         return rc
@@ -99,8 +100,7 @@ def main(argv: list[str] | None = None) -> int:
         return rc
     if rc not in (EXIT_OK,):
         # denetim 3, dogrula 1 veya beklenmeyen adım hatası → ihlali 1'e indirgeme (adım zaten yazdı)
-        day = ROOT / "tahminler" / ai / (args.tarih or "")
-        if args.tarih and day.is_dir():
+        if day.is_dir():
             code, rep = hard_validate(day)
             _print_report(rep)
             return EXIT_VIOLATION if code != EXIT_MISSING else code
@@ -108,11 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_VIOLATION
 
     # hat 0 dönse bile kilidi tekrar çalıştır (atlanmış dogrula / elle bozulmuş csv)
-    tarih = args.tarih
-    if not tarih:
-        from quantfoot.data.nesine import betting_day
-        tarih = betting_day()
-    code, rep = hard_validate(ROOT / "tahminler" / ai / tarih)
+    code, rep = hard_validate(day)
     _print_report(rep)
     return code
 
