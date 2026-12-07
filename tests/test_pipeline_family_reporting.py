@@ -84,7 +84,8 @@ def test_daily_scores_come_from_current_bulletin_not_code_only_archive(tmp_path,
     monkeypatch.setattr(sys, "argv", ["gunluk_analiz.py", "--tarih", date])
     ga.main()
     text = (out / "gunluk_analiz.md").read_text(encoding="utf-8")
-    assert "1-1 %18" in text and "9-9" not in text
+    assert "1-1 %18 (kısmi dağılım)" in text and "9-9" not in text
+    assert "1-1 %100" not in text
 
 
 @pytest.mark.parametrize("home,away,other", [

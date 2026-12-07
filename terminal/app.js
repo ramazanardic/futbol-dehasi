@@ -14,6 +14,11 @@ const probability = value => {
   const p = num(value);
   return p !== null && p >= 0 && p <= 1 ? p : null;
 };
+const outcomeTriplet = values => {
+  if (!Array.isArray(values) || values.length !== 3) return [];
+  const probs = values.map(probability);
+  return probs.every(p => p !== null) && Math.abs(probs.reduce((a,b) => a + b, 0) - 1) <= 0.002 ? probs : [];
+};
 const pct = value => value == null ? "—" : "%" + format.format(value * 100);
 const display = value => value == null ? "—" : format.format(value);
 const safeArray = value => Array.isArray(value) ? value : [];
@@ -151,10 +156,39 @@ function parseBulletin(text) {
     for (const key of ambiguous) deepRows.delete(key);
     return data.matches.filter(m=>m.price_tier !== "ozel_bahis").map(m => {
       const selections = safeArray(m.selections).filter(s => s && s.name);
-      const pricedByKey = new Map(selections.filter(s => s.key).map(s => [s.key, s]));
-      const offered = Array.isArray(m.offered_selections) ? m.offered_selections : selections;
-      const selectionsShown = offered.filter(o => o && (o.name || o.selection)).map(o => {
-        const s = pricedByKey.get(o.key) || o;
+      const keyOf = row => row.key == null || row.key === "" ? null : String(row.key);
+      const indexRows = (rows, signature) => {
+        const first = new Map(), conflicts = new Set(), names = new Set();
+        for (const row of rows) {
+          const key = keyOf(row);
+          if (key === null) continue;
+          if (!first.has(key)) { first.set(key, row); continue; }
+          const prior = first.get(key);
+          if (signature(prior) !== signature(row)) {
+            conflicts.add(key);
+            names.add(prior.name || prior.selection);
+            names.add(row.name || row.selection);
+          }
+        }
+        return {first, conflicts, names};
+      };
+      const signature = row => JSON.stringify([
+        String(row.name || row.selection), probability(row.fair_prob), num(row.odds)
+      ]);
+      const priced = indexRows(selections, signature);
+      const offered = (Array.isArray(m.offered_selections) ? m.offered_selections : selections)
+        .filter(o => o && (o.name || o.selection));
+      const offers = indexRows(offered, signature);
+      const ambiguousKeys = new Set([...priced.conflicts, ...offers.conflicts]);
+      const ambiguousNames = new Set([...priced.names, ...offers.names]);
+      for (const row of [...offered, ...selections]) {
+        if (ambiguousKeys.has(keyOf(row))) ambiguousNames.add(row.name || row.selection);
+      }
+      const selectionsShown = offered.filter(o => {
+        const key = keyOf(o);
+        return key === null || (!ambiguousKeys.has(key) && offers.first.get(key) === o);
+      }).map(o => {
+        const s = priced.first.get(keyOf(o)) || o;
         const name = String(s.name || s.selection);
         return {name, family:marketFamily(name), p:probability(s.fair_prob), odds:num(o.odds ?? s.odds)};
       });
@@ -162,19 +196,21 @@ function parseBulletin(text) {
         if (typeof name === "string") selectionsShown.push({name, family:"Eşlenemeyen Nesine pazarları", p:null, odds:null});
       }
       const top = Array.isArray(m.en_yuksek_5)
-        ? topFamilies(m.en_yuksek_5.filter(s => s && s.name).map(s => ({name:s.name, family:s.family || marketFamily(s.name), p:probability(s.p)})))
+        ? topFamilies(m.en_yuksek_5.filter(s => s && s.name && !ambiguousKeys.has(keyOf(s)) && !ambiguousNames.has(s.name)).map(s => ({name:s.name, family:s.family || marketFamily(s.name), p:probability(s.p)})))
         : [];
       const timestamp = zonedTimestamp(m.kickoff_iso || m.kickoff_utc);
       return {code:String(m.code), name:m.home + " - " + m.away, league:m.league || "Lig belirtilmemiş",
         timestamp:Number.isFinite(timestamp) ? timestamp : null, clock:typeof m.kickoff === "string" ? m.kickoff.slice(-5) : "",
-        xg:[num(m.mu_home),num(m.mu_away)], outcome:safeArray(m.fair_1x2).map(probability), source:m.reference, research:m.research, deep:deepRows.get(fixtureResearchKey(m)),
+        xg:[num(m.mu_home),num(m.mu_away)], outcome:outcomeTriplet(m.fair_1x2),
+        bulletinWarning: [m.fair_1x2 != null && !outcomeTriplet(m.fair_1x2).length ? "Geçersiz 1X2 gizlendi." : "",
+          ambiguousKeys.size ? "Çelişen seçimler gizlendi." : ""].filter(Boolean).join(" "), source:m.reference, research:m.research, deep:deepRows.get(fixtureResearchKey(m)),
         steam:safeArray(m.steam_1x2).map(num),
         top:top.length ? top : topFamilies(selectionsShown), adjusted:top.length > 0, other:selectionsShown, complete:true};
     });
   }
   return parseCsv(text, ["tarih","saat","mac","nesine_kodu"]).map(m => ({
     code:m.nesine_kodu, name:m.mac, league:m.lig || "Lig belirtilmemiş", timestamp:kickoffFromCsv(m.tarih,m.saat,m.kickoff_iso),
-    clock:m.saat, xg:[num(m.beklenen_gol_ev),num(m.beklenen_gol_dep)], outcome:[m.olasilik_1,m.olasilik_X,m.olasilik_2].map(probability),
+    clock:m.saat, xg:[num(m.beklenen_gol_ev),num(m.beklenen_gol_dep)], outcome:outcomeTriplet([m.olasilik_1,m.olasilik_X,m.olasilik_2]),
     source:m.fiyat_kaynagi, primary:m.secim_adi || m.ana_secim, primaryP:probability(m.olasilik),
     top:legacyTop(m.en_yuksek_5_olasilik), adjusted:true, other:[], complete:false
   }));
@@ -346,7 +382,8 @@ function openMatch(match) {
   const outcomes = match.outcome.slice(0,3).map((p,i) => '<span class="tag">' + labels[i] + ' ' + pct(p) + '</span>').join("");
   const topSource = match.adjusted ? "Raporda kayıtlı kalibre olasılıklar." : "Dosyadaki adil piyasa olasılıklarından sıralandı.";
   get("match-detail").innerHTML = '<h2 id="match-title">' + escapeHtml(match.name) + '</h2><p class="muted">' + escapeHtml(match.source || "Kaynak belirtilmemiş") +
-    ' · Ev / Dep. xG ' + match.xg.map(display).join(" / ") + '</p><div class="tags">' + outcomes + '</div>' +
+    ' · Ev / Dep. xG ' + match.xg.map(display).join(" / ") + '</p>' + (match.bulletinWarning ? '<p class="muted">' + escapeHtml(match.bulletinWarning) + '</p>' : '') +
+    '<div class="tags">' + outcomes + '</div>' +
     '<div class="section-tabs" aria-label="Maç ayrıntıları"><button class="btn" id="show-odds" aria-pressed="true">Olasılıklar</button><button class="btn" id="show-stats" aria-pressed="false">İstatistikler</button></div>'+
     '<div class="match-tab" id="match-odds"><h3>En yüksek 5 bahis ailesi</h3>' +
     (match.top.length ? '<p class="subtle">' + topSource + '</p>' : "") + probList(match.top) +

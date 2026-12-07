@@ -305,3 +305,23 @@ def test_market_fit_hits_1x2_and_over_targets(nu, alpha, kappa):
     assert matrix_over_probability(mat, 2.5) == pytest.approx(0.713, abs=0.01)
     # Overdispersed regimes trade a little draw probability for the O/U fit (2 parameters, 4 targets).
     assert matrix_1x2(mat) == pytest.approx(p1x2, abs=0.03)
+
+
+@pytest.mark.parametrize("matrix", [
+    np.zeros((2, 2)), np.empty((0, 2)), np.ones(2),
+    np.array([[np.nan, 1.0]]), np.array([[np.inf, 1.0]]), np.array([[-0.2, 1.2]]),
+])
+def test_score_matrix_pricing_rejects_invalid_mass(matrix):
+    for check in (
+        price_all_markets,
+        lambda m: over_under_probability(m, 2.5),
+        lambda m: expected_ah_ev(m, -0.5, 2.0),
+        lambda m: fair_ah_odds(m, -0.5),
+    ):
+        with pytest.raises(ValueError, match="Score matrix"):
+            check(matrix)
+
+
+def test_score_matrix_pricing_handles_large_finite_weights():
+    weights = np.full((2, 2), 1e308)
+    assert price_all_markets(weights)["1x2"] == pytest.approx({"H": .25, "D": .5, "A": .25})

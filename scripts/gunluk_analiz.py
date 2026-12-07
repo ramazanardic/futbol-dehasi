@@ -391,8 +391,14 @@ def main() -> None:
             for s in m.get("selections") or []
             if str(s.get("name", "")).startswith("Skor ") and valid_offered_odds(s.get("odds"))
         }
+        raw_ft = valid_score_dist(dist.get("ft"))
+        mass = math.fsum(raw_ft.values())
+        complete_ft = math.isclose(mass, 1.0, rel_tol=0.0, abs_tol=1e-3)
+        # Keep bulletin shortlist probabilities absolute.
+        if mass > 1.0 + 1e-3:
+            raw_ft = {}
         ranked_ft = rank_macro_coherent_scores(
-            valid_score_dist(dist.get("ft")),
+            raw_ft,
             f1x2=f1x2,
             p_o25=sel.get("2.5 Üst"),
             p_btts=sel.get("KG Var"),
@@ -403,6 +409,10 @@ def main() -> None:
             steam_1x2=m.get("steam_1x2"),
         )
         scores = ", ".join(f"{k} %{v * 100:.0f}" for k, v in ranked_ft[:3]) or "-"
+        if ranked_ft and not complete_ft:
+            scores += " (kısmi dağılım)"
+        elif mass > 1.0 + 1e-3:
+            scores = "Geçersiz skor dağılımı"
         htft = next(iter((dist.get("htft") or {}).items()), None)
         ht_scores = ", ".join(f"{k} %{v * 100:.0f}" for k, v in list((dist.get("ht") or {}).items())[:3]) or "-"
         special = [f"%{sel[n] * 100:.1f}" if n in sel else "-" for n in ("İki Yarıda KG Var", "6+ Gol")]

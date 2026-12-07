@@ -158,3 +158,27 @@ test("invalid imported calendar dates and duplicate CSV price headers fail close
   assert.equal(rows.find(r=>r.code==="3").timestamp, Date.parse("2028-02-29T15:30:00Z"));
   assert.throws(()=>app.renderCoupons("kupon,kupon_no,mac,secim,nesine_oran,nesine_oran\nK,1,A - B,MS 1,1.24,9.99\n","import"),/tekrar eden sütun/);
 });
+
+test("bulletin conceals non-normalized 1X2 and order-dependent selection conflicts", async () => {
+  const app = boot();
+  await app.ready();
+  const m = {code: 10, home:"A", away:"B", fair_1x2:[.8,.8,.8],
+    offered_selections:[{key:"a", name:"MS 1"}, {key:"b", name:"MS 2"}],
+    en_yuksek_5:[{name:"MS 1", p:.62}]};
+  const one = {key:"a", name:"MS 1", fair_prob:.31};
+  const two = {...one, fair_prob:.62};
+  const clean = {key:"b", name:"MS 2", fair_prob:.22};
+  const read = (fixture, selections) => app.parseBulletin(JSON.stringify({matches:[{...fixture,selections}]}))[0];
+  for (const selections of [[one,two,clean], [two,one,clean]]) {
+    const row = read(m,selections);
+    assert.equal(row.outcome.length,0);
+    assert.equal(row.other.length,1);
+    assert.equal(row.other[0].name,"MS 2");
+    assert.equal(row.top[0].name,"MS 2");
+    assert.ok(row.bulletinWarning);
+  }
+  const valid = read({...m, fair_1x2:[.5,.3,.2], offered_selections:[...m.offered_selections,m.offered_selections[0]]},[one,one,clean]);
+  assert.deepEqual(Array.from(valid.outcome),[.5,.3,.2]);
+  assert.equal(valid.other.length,2);
+  assert.equal(valid.bulletinWarning,"");
+});

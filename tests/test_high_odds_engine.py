@@ -220,6 +220,13 @@ def test_exact_scores_stale_odds_and_auto_blacklist():
     assert any(x.score == "2-1" and (x.ev or 0) > 0 for x in es.value_scores)
     assert len(es.comeback_scores) == 3
 
+    partial = analyze_exact_scores(m, ft_dist={"2-1": .09, "2-2": .05})
+    assert partial is not None
+    assert {s.score: s.prob for s in partial.top_coherent} == {"2-1": .09, "2-2": .05}
+    assert not partial.value_scores  # No uplift from dividing by the shortlist mass.
+    assert analyze_exact_scores(m, ft_dist={"2-1": .7, "2-2": .7}) is None
+    assert analyze_exact_scores(m, ft_dist={"2-1": .1, "2:1": .2}) is None
+
     anomalies = scan_nesine_value_anomalies([m])
     assert anomalies and anomalies[0].kind == "bayat_oran" and anomalies[0].selection_name == "MS 1"
 

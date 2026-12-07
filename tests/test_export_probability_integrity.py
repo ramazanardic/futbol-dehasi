@@ -9,6 +9,17 @@ import ai_tahmin as at
 import bahis_aileleri as ba
 from gunluk_analiz import best_pick
 
+@pytest.fixture(autouse=True)
+def _isolated_export(monkeypatch, tmp_path):
+    original = at.match_rows
+
+    def isolated(*args, **kwargs):
+        kwargs.setdefault("area", tmp_path)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(at, "match_rows", isolated)
+
+
 NOW = dt.datetime(2026, 12, 4, 10, tzinfo=dt.timezone.utc)
 
 

@@ -16,6 +16,17 @@ _OVER25_MASK = (_HG_8 + _AG_8) > 2
 _GD_8 = _HG_8 - _AG_8
 
 
+def _normalized_score_matrix(score_matrix: np.ndarray) -> np.ndarray:
+    mat = np.asarray(score_matrix, dtype=float)
+    if mat.ndim != 2 or not mat.size or not np.isfinite(mat).all() or np.any(mat < 0.0):
+        raise ValueError("Score matrix must be nonempty, two-dimensional, finite and nonnegative.")
+    peak = float(np.max(mat))
+    if peak <= 0.0:
+        raise ValueError("Score matrix must contain positive probability mass.")
+    scaled = mat / peak
+    return scaled / float(np.sum(scaled))
+
+
 def skellam_probabilities(
     mu_home: float,
     mu_away: float,
@@ -62,10 +73,7 @@ def settle_asian_handicap(goal_diff: float, line: float, odds: float, is_home: b
 
 def expected_ah_ev(score_matrix: np.ndarray, line: float, odds: float, is_home: bool = True) -> float:
     """Compute exact Expected Value of an Asian Handicap line from a joint score matrix."""
-    mat = np.asarray(score_matrix, dtype=float)
-    total = float(np.sum(mat))
-    if total > 0.0:
-        mat = mat / total
+    mat = _normalized_score_matrix(score_matrix)
     n_h, n_a = mat.shape
     gi, gj = np.meshgrid(np.arange(n_h), np.arange(n_a), indexing="ij")
     gd = (gi - gj).ravel()
@@ -82,10 +90,7 @@ def expected_ah_ev(score_matrix: np.ndarray, line: float, odds: float, is_home: 
 
 def fair_ah_odds(score_matrix: np.ndarray, line: float, is_home: bool = True) -> float:
     """Compute exact zero-margin fair decimal odds for an Asian Handicap line."""
-    mat = np.asarray(score_matrix, dtype=float)
-    total = float(np.sum(mat))
-    if total > 0.0:
-        mat = mat / total
+    mat = _normalized_score_matrix(score_matrix)
     n_h, n_a = mat.shape
     gi, gj = np.meshgrid(np.arange(n_h), np.arange(n_a), indexing="ij")
     gd = (gi - gj).ravel()
@@ -110,8 +115,7 @@ def over_under_probability(score_matrix: np.ndarray, line: float) -> tuple[float
     For a whole-goal line (2.0, 3.0) the push mass P(total == line) belongs to neither side, so the two
     probabilities sum to 1 - P(push). (Before 21 Nov the under side was 1 - P(over), i.e. it silently counted
     the push as an under win: +25 pp at line 2.0 for a 1.5 / 1.1 match.)"""
-    mat = np.asarray(score_matrix, dtype=float)
-    mat = mat / np.sum(mat)
+    mat = _normalized_score_matrix(score_matrix)
     n_h, n_a = mat.shape
     gi, gj = np.meshgrid(np.arange(n_h), np.arange(n_a), indexing="ij")
     tot = gi + gj
@@ -122,8 +126,7 @@ def over_under_probability(score_matrix: np.ndarray, line: float) -> tuple[float
 
 def price_all_markets(score_matrix: np.ndarray, top_scores: int = 5) -> dict[str, object]:
     """Derive coherent fair probabilities across 1X2, DC, O/U, BTTS, AH, and exact scores."""
-    mat = np.asarray(score_matrix, dtype=float)
-    mat = mat / np.sum(mat)
+    mat = _normalized_score_matrix(score_matrix)
     n_h, n_a = mat.shape
     gi, gj = np.meshgrid(np.arange(n_h), np.arange(n_a), indexing="ij")
     totals = gi + gj
