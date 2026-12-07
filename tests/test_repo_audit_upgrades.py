@@ -65,7 +65,8 @@ def test_gunluk_tahmin_loads_all_sharp_env_keys_and_unified_diag_context(tmp_pat
     )
     env: dict[str, str] = {}
     loaded = GT.load_env_keys(env_file=env_file, environ=env)
-    assert set(loaded) == {"API_FOOTBALL_KEY", "THE_ODDS_API_KEY", "ODDSPAPI_API_KEY"}
+    assert set(loaded) == {"API_FOOTBALL_KEY", "THE_ODDS_API_KEY", "ODDSPAPI_KEY"}
+    assert env["ODDSPAPI_KEY"] == "op_test"
     assert env["THE_ODDS_API_KEY"] == "toa_test"
 
     match_rec = {
