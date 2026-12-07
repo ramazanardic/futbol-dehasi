@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-06T21:43:50+00:00",
+ "generated_utc": "2026-12-07T01:19:36+00:00",
  "full_utc": "2026-12-06T21:43:50+00:00",
  "references": [
   {
@@ -10240,27 +10240,6 @@
   },
   {
    "source": "Matchbook (borsa)",
-   "home": "CD Guadalajara",
-   "away": "Monterrey",
-   "kickoff_utc": "2026-12-07T02:07:00.000Z",
-   "x12": [
-    1.8517,
-    4.0902,
-    4.6412
-   ],
-   "ou": [
-    2.5,
-    [
-     1.9827,
-     2.0176
-    ]
-   ],
-   "fetched_utc": "2026-12-06T21:42:14+00:00",
-   "x12_spread": -0.0029,
-   "ou_spread": -0.0076
-  },
-  {
-   "source": "Matchbook (borsa)",
    "home": "Abha",
    "away": "Al-Kholood Club",
    "kickoff_utc": "2026-12-07T13:40:00.000Z",
@@ -14517,160 +14496,6 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "28959175",
-   "home": "CD Guadalajara",
-   "away": "Monterrey",
-   "kickoff_utc": "2026-12-07T02:07:00Z",
-   "x12": [
-    1.8516,
-    4.0906,
-    4.6411
-   ],
-   "ou": [
-    2.5,
-    [
-     1.9828,
-     2.0175
-    ]
-   ],
-   "fetched_utc": "2026-12-06T21:42:16+00:00",
-   "x12_spread": 0.0119,
-   "ou_spread": 0.0197,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.5243,
-     "NO|No": 0.4757
-    },
-    "Half-time/full-time": {
-     "HOME_HOME|Guadalajara / Guadalajara": 0.327,
-     "HOME_AWAY|CD Guadalajara / Monterrey": 0.0179,
-     "HOME_DRAW|Guadalajara / Draw": 0.0475,
-     "AWAY_HOME|Monterrey / CD Guadalajara": 0.0294,
-     "AWAY_AWAY|Monterrey / Monterrey": 0.1088,
-     "AWAY_DRAW|Monterrey / Draw": 0.0439,
-     "DRAW_HOME|Draw / Guadalajara": 0.1837,
-     "DRAW_AWAY|Draw / Monterrey": 0.0862,
-     "DRAW_DRAW|Draw / Draw": 0.1556
-    },
-    "Half-time result": {
-     "HOME|Guadalajara": 0.3929,
-     "DRAW|Draw": 0.4195,
-     "AWAY|Monterrey": 0.1876
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.5967,
-     "NO_YES|No / Yes": 0.2089,
-     "YES_NO|Yes / No": 0.1468,
-     "YES_YES|Yes / Yes": 0.0477
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Guadalajara / Yes": 0.2416,
-     "DRAW_YES|Draw / Yes": 0.1776,
-     "AWAY_YES|Monterrey / Yes": 0.1057,
-     "HOME_NO|Guadalajara / No": 0.2948,
-     "DRAW_NO|Draw / No": 0.0724,
-     "AWAY_NO|Monterrey / No": 0.108
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|Guadalajara / Yes": 0.0489,
-     "DRAW_YES|Draw / Yes": 0.1149,
-     "AWAY_YES|Monterrey / Yes": 0.0286,
-     "HOME_NO|Guadalajara / No": 0.3448,
-     "DRAW_NO|Draw / No": 0.3041,
-     "AWAY_NO|Monterrey / No": 0.1587
-    },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.1939,
-     "NO|No": 0.8061
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.4975,
-     "EVEN|Even": 0.5025
-    },
-    "Goal range": {
-     "RANGE|0 - 1": 0.251,
-     "RANGE|2 - 3": 0.4706,
-     "RANGE|4 - 6": 0.2612,
-     "RANGE|7 or more goals": 0.0172
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Guadalajara / over 1.5 goals": 0.418,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1764,
-     "AWAY_OVER|Monterrey / over 1.5 goals": 0.1448,
-     "HOME_UNDER|Guadalajara / under 1.5 goals": 0.119,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0743,
-     "AWAY_UNDER|Monterrey / under 1.5 goals": 0.0675
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Guadalajara / over 2.5 goals": 0.3227,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0626,
-     "AWAY_OVER|Monterrey / over 2.5 goals": 0.116,
-     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.2136,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1895,
-     "AWAY_UNDER|Monterrey / under 2.5 goals": 0.0957
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Guadalajara / over 3.5 goals": 0.1661,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0605,
-     "AWAY_OVER|Monterrey / over 3.5 goals": 0.0472,
-     "HOME_UNDER|Guadalajara / under 3.5 goals": 0.3741,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1913,
-     "AWAY_UNDER|Monterrey / under 3.5 goals": 0.1608
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Guadalajara / over 4.5 goals": 0.0928,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0104,
-     "AWAY_OVER|Monterrey / over 4.5 goals": 0.0288,
-     "HOME_UNDER|Guadalajara / under 4.5 goals": 0.4476,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2391,
-     "AWAY_UNDER|Monterrey / under 4.5 goals": 0.1812
-    },
-    "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4069,
-     "YES_UNDER|Yes / Under": 0.1202,
-     "NO_OVER|No / Over": 0.0939,
-     "NO_UNDER|No / Under": 0.379
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0693,
-     "OVER|Over 0.5 goals": 0.9307
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2515,
-     "OVER|Over 1.5 goals": 0.7485
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7221,
-     "OVER|Over 3.5 goals": 0.2779
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8678,
-     "OVER|Over 4.5 goals": 0.1322
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9481,
-     "OVER|Over 5.5 goals": 0.0519
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9833,
-     "OVER|Over 6.5 goals": 0.0167
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3071,
-     "OVER|Over 0.5 goals": 0.6929
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6735,
-     "OVER|Over 1.5 goals": 0.3265
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8883,
-     "OVER|Over 2.5 goals": 0.1117
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "45393534",
    "home": "Alajuelense",
    "away": "C.S. Cartaginés",
@@ -17067,6 +16892,183 @@
    "ou": null,
    "fetched_utc": "2026-12-06T21:42:16+00:00",
    "x12_spread": 0.0257
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "28959175",
+   "home": "CD Guadalajara",
+   "away": "Monterrey",
+   "kickoff_utc": "2026-12-07T02:07:00Z",
+   "x12": [
+    1.8898,
+    4.0237,
+    4.4979
+   ],
+   "ou": [
+    2.5,
+    [
+     1.961,
+     2.0406
+    ]
+   ],
+   "fetched_utc": "2026-12-07T01:19:34+00:00",
+   "x12_spread": 0.0112,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5305,
+     "NO|No": 0.4695
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Guadalajara / Guadalajara": 0.3243,
+     "HOME_AWAY|CD Guadalajara / Monterrey": 0.0169,
+     "HOME_DRAW|Guadalajara / Draw": 0.049,
+     "AWAY_HOME|Monterrey / CD Guadalajara": 0.0304,
+     "AWAY_AWAY|Monterrey / Monterrey": 0.1156,
+     "AWAY_DRAW|Monterrey / Draw": 0.0461,
+     "DRAW_HOME|Draw / Guadalajara": 0.1811,
+     "DRAW_AWAY|Draw / Monterrey": 0.0858,
+     "DRAW_DRAW|Draw / Draw": 0.1508
+    },
+    "Half-time result": {
+     "HOME|Guadalajara": 0.392,
+     "DRAW|Draw": 0.4147,
+     "AWAY|Monterrey": 0.1933
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Guadalajara / Yes": 0.2409,
+     "DRAW_YES|Draw / Yes": 0.1835,
+     "AWAY_YES|Monterrey / Yes": 0.1101,
+     "HOME_NO|Guadalajara / No": 0.2876,
+     "DRAW_NO|Draw / No": 0.0678,
+     "AWAY_NO|Monterrey / No": 0.1101
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Guadalajara / Yes": 0.0532,
+     "DRAW_YES|Draw / Yes": 0.1172,
+     "AWAY_YES|Monterrey / Yes": 0.0275,
+     "HOME_NO|Guadalajara / No": 0.3398,
+     "DRAW_NO|Draw / No": 0.2989,
+     "AWAY_NO|Monterrey / No": 0.1634
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1939,
+     "NO|No": 0.8061
+    },
+    "Both teams to score in Second Half": {
+     "YES|Yes": 0.2713,
+     "NO|No": 0.7287
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4968,
+     "EVEN|Even": 0.5032
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.2472,
+     "RANGE|2 - 3": 0.4676,
+     "RANGE|4 - 6": 0.267,
+     "RANGE|7 or more goals": 0.0182
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Guadalajara / over 1.5 goals": 0.4158,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1837,
+     "AWAY_OVER|Monterrey / over 1.5 goals": 0.1523,
+     "HOME_UNDER|Guadalajara / under 1.5 goals": 0.1138,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0681,
+     "AWAY_UNDER|Monterrey / under 1.5 goals": 0.0662
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Guadalajara / over 2.5 goals": 0.3235,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0638,
+     "AWAY_OVER|Monterrey / over 2.5 goals": 0.1228,
+     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.2091,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1842,
+     "AWAY_UNDER|Monterrey / under 2.5 goals": 0.0966
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Guadalajara / over 3.5 goals": 0.166,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0659,
+     "AWAY_OVER|Monterrey / over 3.5 goals": 0.0537,
+     "HOME_UNDER|Guadalajara / under 3.5 goals": 0.3621,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1893,
+     "AWAY_UNDER|Monterrey / under 3.5 goals": 0.163
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Guadalajara / over 4.5 goals": 0.0926,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0116,
+     "AWAY_OVER|Monterrey / over 4.5 goals": 0.031,
+     "HOME_UNDER|Guadalajara / under 4.5 goals": 0.4388,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2402,
+     "AWAY_UNDER|Monterrey / under 4.5 goals": 0.1857
+    },
+    "Both teams to score and over/under 2.5": {
+     "YES_OVER|Yes / Over": 0.4126,
+     "YES_UNDER|Yes / Under": 0.1199,
+     "NO_OVER|No / Over": 0.0937,
+     "NO_UNDER|No / Under": 0.3738
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0668,
+     "OVER|Over 0.5 goals": 0.9332
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2462,
+     "OVER|Over 1.5 goals": 0.7538
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7157,
+     "OVER|Over 3.5 goals": 0.2843
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8664,
+     "OVER|Over 4.5 goals": 0.1336
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9454,
+     "OVER|Over 5.5 goals": 0.0546
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9823,
+     "OVER|Over 6.5 goals": 0.0177
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.3032,
+     "OVER|Over 0.5 goals": 0.6968
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.6688,
+     "OVER|Over 1.5 goals": 0.3312
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8832,
+     "OVER|Over 2.5 goals": 0.1168
+    },
+    "Second half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.5446,
+     "OVER|Over 1.5 goals": 0.4554
+    }
+   },
+   "ou_spread": 0.0192
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "CD Guadalajara",
+   "away": "Monterrey",
+   "kickoff_utc": "2026-12-07T02:07:00.000Z",
+   "x12": [
+    1.8822,
+    4.0543,
+    4.5032
+   ],
+   "ou": [
+    2.5,
+    [
+     1.9633,
+     2.0381
+    ]
+   ],
+   "fetched_utc": "2026-12-07T01:19:35+00:00",
+   "x12_spread": -0.0057,
+   "ou_spread": -0.0078
   }
  ]
 }
