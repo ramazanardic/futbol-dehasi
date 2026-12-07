@@ -1,0 +1,374 @@
+{
+ "club_id": "413",
+ "ok": true,
+ "max_minutes": 2171,
+ "num1_gk": "Lukas Jungwirth",
+ "top_scorers": [
+  {
+   "name": "Christoph Lang",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 14,
+   "assists": 2,
+   "minutes": 1251,
+   "min_pct": 57.6
+  },
+  {
+   "name": "Samuel Adeniran",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 11,
+   "assists": 4,
+   "minutes": 1152,
+   "min_pct": 53.1
+  },
+  {
+   "name": "Moses Usor",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 5,
+   "assists": 8,
+   "minutes": 1224,
+   "min_pct": 56.4
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Moses Usor",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 5,
+   "assists": 8,
+   "minutes": 1224,
+   "min_pct": 56.4
+  },
+  {
+   "name": "Krystof Danek",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 5,
+   "assists": 7,
+   "minutes": 1137,
+   "min_pct": 52.4
+  },
+  {
+   "name": "Sascha Horvath",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 2,
+   "assists": 7,
+   "minutes": 1846,
+   "min_pct": 85.0
+  }
+ ],
+ "players": [
+  {
+   "name": "Lukas Jungwirth",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 24,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2171,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Tobias Schützenauer",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 139,
+   "min_pct": 6.4
+  },
+  {
+   "name": "Christof Katzmayr",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Fabian Schillinger",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Xavier Mbuyamba",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 1974,
+   "min_pct": 90.9
+  },
+  {
+   "name": "Kasper Jørgensen",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 3,
+   "assists": 4,
+   "minutes": 1649,
+   "min_pct": 76.0
+  },
+  {
+   "name": "João Tornich",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 25,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 2097,
+   "min_pct": 96.6
+  },
+  {
+   "name": "George Bello",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1017,
+   "min_pct": 46.8
+  },
+  {
+   "name": "Andrés Andrade",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 1596,
+   "min_pct": 73.5
+  },
+  {
+   "name": "Daniel Elfadli",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 572,
+   "min_pct": 26.3
+  },
+  {
+   "name": "Yvan Dibango",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1234,
+   "min_pct": 56.8
+  },
+  {
+   "name": "Manoël Verhaeghe",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 177,
+   "min_pct": 8.2
+  },
+  {
+   "name": "Miguel Freckleton",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 764,
+   "min_pct": 35.2
+  },
+  {
+   "name": "Cheikne Kébé",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Amin Ibrahim",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Melayro Bogarde",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 1334,
+   "min_pct": 61.4
+  },
+  {
+   "name": "Robert Ljubičić",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 5,
+   "assists": 4,
+   "minutes": 1682,
+   "min_pct": 77.5
+  },
+  {
+   "name": "Krystof Danek",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 5,
+   "assists": 7,
+   "minutes": 1137,
+   "min_pct": 52.4
+  },
+  {
+   "name": "Sascha Horvath",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 2,
+   "assists": 7,
+   "minutes": 1846,
+   "min_pct": 85.0
+  },
+  {
+   "name": "Alessandro Schöpf",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 738,
+   "min_pct": 34.0
+  },
+  {
+   "name": "Art Smakaj",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Florian Flecker",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 2,
+   "minutes": 655,
+   "min_pct": 30.2
+  },
+  {
+   "name": "Jonas Ilk",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Mate Ivković",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Moses Usor",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 5,
+   "assists": 8,
+   "minutes": 1224,
+   "min_pct": 56.4
+  },
+  {
+   "name": "Samuel Adeniran",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 11,
+   "assists": 4,
+   "minutes": 1152,
+   "min_pct": 53.1
+  },
+  {
+   "name": "Sasa Kalajdzic",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 4,
+   "minutes": 814,
+   "min_pct": 37.5
+  },
+  {
+   "name": "Christoph Lang",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 14,
+   "assists": 2,
+   "minutes": 1251,
+   "min_pct": 57.6
+  },
+  {
+   "name": "Ramiz Harakaté",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 36,
+   "min_pct": 1.7
+  },
+  {
+   "name": "Nael Kane",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 131,
+   "min_pct": 6.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-07T14:14:21+00:00"
+}

@@ -5,7 +5,7 @@
   "1533": {
    "club_id": "1533",
    "name": "Eibar",
-   "rank": 4,
+   "rank": 5,
    "played": 16,
    "gd": "9",
    "points": 28,
@@ -24,8 +24,8 @@
    "club_id": "8733",
    "name": "Celta Fortuna",
    "rank": 19,
-   "played": 16,
-   "gd": "-7",
+   "played": 17,
+   "gd": "-8",
    "points": 15,
    "league_code": "ES2"
   },
@@ -33,18 +33,18 @@
    "club_id": "2448",
    "name": "Sporting Gijón",
    "rank": 10,
-   "played": 16,
+   "played": 17,
    "gd": "-4",
-   "points": 23,
+   "points": 24,
    "league_code": "ES2"
   },
   "237": {
    "club_id": "237",
    "name": "RCD Mallorca",
-   "rank": 9,
-   "played": 15,
-   "gd": "8",
-   "points": 25,
+   "rank": 6,
+   "played": 16,
+   "gd": "9",
+   "points": 28,
    "league_code": "ES2"
   },
   "2497": {
@@ -69,9 +69,9 @@
    "club_id": "1532",
    "name": "Albacete Balompié",
    "rank": 17,
-   "played": 16,
+   "played": 17,
    "gd": "-7",
-   "points": 16,
+   "points": 17,
    "league_code": "ES2"
   },
   "9899": {
@@ -86,7 +86,7 @@
   "993": {
    "club_id": "993",
    "name": "Córdoba CF",
-   "rank": 7,
+   "rank": 8,
    "played": 16,
    "gd": "5",
    "points": 26,
@@ -96,9 +96,9 @@
    "club_id": "2502",
    "name": "CD Castellón",
    "rank": 2,
-   "played": 15,
-   "gd": "21",
-   "points": 34,
+   "played": 16,
+   "gd": "23",
+   "points": 37,
    "league_code": "ES2"
   },
   "648": {
@@ -123,8 +123,8 @@
    "club_id": "3302",
    "name": "UD Almería",
    "rank": 1,
-   "played": 16,
-   "gd": "17",
+   "played": 17,
+   "gd": "15",
    "points": 38,
    "league_code": "ES2"
   },
@@ -132,24 +132,24 @@
    "club_id": "16795",
    "name": "Granada CF",
    "rank": 3,
-   "played": 15,
+   "played": 16,
    "gd": "9",
-   "points": 30,
+   "points": 31,
    "league_code": "ES2"
   },
   "12321": {
    "club_id": "12321",
    "name": "Girona FC",
-   "rank": 5,
-   "played": 16,
-   "gd": "11",
-   "points": 27,
+   "rank": 4,
+   "played": 17,
+   "gd": "13",
+   "points": 30,
    "league_code": "ES2"
   },
   "1536": {
    "club_id": "1536",
    "name": "Burgos CF",
-   "rank": 6,
+   "rank": 7,
    "played": 16,
    "gd": "1",
    "points": 27,
@@ -158,7 +158,7 @@
   "472": {
    "club_id": "472",
    "name": "UD Las Palmas",
-   "rank": 8,
+   "rank": 9,
    "played": 16,
    "gd": "2",
    "points": 26,
@@ -168,8 +168,8 @@
    "club_id": "366",
    "name": "Real Valladolid CF",
    "rank": 11,
-   "played": 16,
-   "gd": "3",
+   "played": 17,
+   "gd": "1",
    "points": 22,
    "league_code": "ES2"
   },
@@ -195,9 +195,9 @@
    "club_id": "8568",
    "name": "AD Ceuta FC",
    "rank": 22,
-   "played": 16,
+   "played": 17,
    "gd": "-25",
-   "points": 5,
+   "points": 6,
    "league_code": "ES2"
   }
  },
@@ -377,24 +377,6 @@
   ]
  },
  "suspensions": {
-  "16795": [
-   {
-    "name": "Rubén Alcaraz",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "237": [
-   {
-    "name": "Arnau Puigmal",
-    "pos": "Sağ Kanat",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "1536": [
    {
     "name": "Ignasi Vilarrasa",
@@ -433,5 +415,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:33:44+00:00"
+ "fetched_utc": "2026-12-07T14:08:56+00:00"
 }

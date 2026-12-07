@@ -5,10 +5,10 @@
   "244": {
    "club_id": "244",
    "name": "Olympique Marsilya",
-   "rank": 5,
-   "played": 12,
-   "gd": "9",
-   "points": 21,
+   "rank": 2,
+   "played": 13,
+   "gd": "10",
+   "points": 24,
    "league_code": "FR1"
   },
   "290": {
@@ -41,7 +41,7 @@
   "415": {
    "club_id": "415",
    "name": "Toulouse FC",
-   "rank": 11,
+   "rank": 12,
    "played": 13,
    "gd": "0",
    "points": 17,
@@ -50,43 +50,43 @@
   "417": {
    "club_id": "417",
    "name": "OGC Nice",
-   "rank": 7,
-   "played": 12,
-   "gd": "5",
+   "rank": 8,
+   "played": 13,
+   "gd": "4",
    "points": 20,
    "league_code": "FR1"
   },
   "273": {
    "club_id": "273",
    "name": "Stade Rennes",
-   "rank": 12,
-   "played": 12,
-   "gd": "-1",
-   "points": 17,
-   "league_code": "FR1"
-  },
-  "162": {
-   "club_id": "162",
-   "name": "AS Monaco",
-   "rank": 3,
+   "rank": 9,
    "played": 13,
-   "gd": "5",
-   "points": 23,
+   "gd": "0",
+   "points": 20,
    "league_code": "FR1"
   },
   "1041": {
    "club_id": "1041",
    "name": "Olympique Lyon",
-   "rank": 8,
-   "played": 12,
+   "rank": 4,
+   "played": 13,
+   "gd": "6",
+   "points": 23,
+   "league_code": "FR1"
+  },
+  "162": {
+   "club_id": "162",
+   "name": "AS Monaco",
+   "rank": 5,
+   "played": 13,
    "gd": "5",
-   "points": 20,
+   "points": 23,
    "league_code": "FR1"
   },
   "826": {
    "club_id": "826",
    "name": "RC Lens",
-   "rank": 10,
+   "rank": 11,
    "played": 13,
    "gd": "4",
    "points": 17,
@@ -95,7 +95,7 @@
   "1082": {
    "club_id": "1082",
    "name": "LOSC Lille",
-   "rank": 4,
+   "rank": 6,
    "played": 13,
    "gd": "5",
    "points": 22,
@@ -105,8 +105,8 @@
    "club_id": "1095",
    "name": "ESTAC Troyes",
    "rank": 16,
-   "played": 12,
-   "gd": "-11",
+   "played": 13,
+   "gd": "-12",
    "points": 11,
    "league_code": "FR1"
   },
@@ -119,15 +119,6 @@
    "points": 5,
    "league_code": "FR1"
   },
-  "1158": {
-   "club_id": "1158",
-   "name": "FC Lorient",
-   "rank": 9,
-   "played": 13,
-   "gd": "1",
-   "points": 19,
-   "league_code": "FR1"
-  },
   "1164": {
    "club_id": "1164",
    "name": "Le Mans FC",
@@ -137,19 +128,28 @@
    "points": 15,
    "league_code": "FR1"
   },
+  "1158": {
+   "club_id": "1158",
+   "name": "FC Lorient",
+   "rank": 10,
+   "played": 13,
+   "gd": "1",
+   "points": 19,
+   "league_code": "FR1"
+  },
   "3911": {
    "club_id": "3911",
    "name": "Stade Brest 29",
-   "rank": 6,
-   "played": 12,
-   "gd": "8",
+   "rank": 7,
+   "played": 13,
+   "gd": "7",
    "points": 21,
    "league_code": "FR1"
   },
   "10004": {
    "club_id": "10004",
    "name": "Paris FC",
-   "rank": 2,
+   "rank": 3,
    "played": 13,
    "gd": "10",
    "points": 24,
@@ -330,13 +330,6 @@
     "is_gk": false
    },
    {
-    "name": "Mohamed Abdelmonem",
-    "pos": "Stoper",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
     "name": "Antoine Mendy",
     "pos": "Stoper",
     "reason": "Çapraz bağ yırtığı",
@@ -365,42 +358,12 @@
     "reason": "Kalça sakatlığı",
     "mv_eur": 7000000.0,
     "is_gk": true
-   }
-  ],
-  "162": [
-   {
-    "name": "Philipp Köhn",
-    "pos": "Kaleci",
-    "reason": "Kas yaralanması",
-    "mv_eur": 3000000.0,
-    "is_gk": true
    },
    {
-    "name": "Paris Brunner",
-    "pos": "Santrafor",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Aleksandr Golovin",
-    "pos": "On Numara",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 18000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ansu Fati",
-    "pos": "Sol Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Stanis Idumbo",
-    "pos": "On Numara",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 10000000.0,
+    "name": "Mahdi Camara",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek burkulması",
+    "mv_eur": 12000000.0,
     "is_gk": false
    }
   ],
@@ -438,6 +401,36 @@
     "pos": "Sol Bek",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
+  "162": [
+   {
+    "name": "Philipp Köhn",
+    "pos": "Kaleci",
+    "reason": "Kas yaralanması",
+    "mv_eur": 3000000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Paris Brunner",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Aleksandr Golovin",
+    "pos": "On Numara",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ansu Fati",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 15000000.0,
     "is_gk": false
    }
   ],
@@ -512,17 +505,17 @@
   ],
   "738": [
    {
-    "name": "Joan Tincrès",
-    "pos": "Santrafor",
-    "reason": "Diş ameliyatı",
-    "mv_eur": 100000.0,
-    "is_gk": false
-   },
-   {
     "name": "Daren Mosengo",
     "pos": "Ön Libero",
     "reason": "Ayak bileği sakatlığı",
     "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Joan Tincrès",
+    "pos": "Santrafor",
+    "reason": "Diş ameliyatı",
+    "mv_eur": 100000.0,
     "is_gk": false
    },
    {
@@ -554,22 +547,6 @@
     "is_gk": false
    }
   ],
-  "1158": [
-   {
-    "name": "Isaak Touré",
-    "pos": "Stoper",
-    "reason": "Adductor rahatsızlığı",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Panos Katseris",
-    "pos": "Orta Saha Sağ",
-    "reason": "Kasık sakatlığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   }
-  ],
   "1164": [
    {
     "name": "Djibril Sidibé",
@@ -586,19 +563,21 @@
     "is_gk": false
    }
   ],
+  "1158": [
+   {
+    "name": "Panos Katseris",
+    "pos": "Orta Saha Sağ",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   }
+  ],
   "3911": [
    {
     "name": "Raphaël Le Guen",
     "pos": "Stoper",
     "reason": "Alt baldır kemiğinde yırtık",
     "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Brendan Chardonnet",
-    "pos": "Stoper",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 4000000.0,
     "is_gk": false
    }
   ],
@@ -651,5 +630,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:34:01+00:00"
+ "fetched_utc": "2026-12-07T14:09:15+00:00"
 }

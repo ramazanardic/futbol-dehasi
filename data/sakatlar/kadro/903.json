@@ -1,0 +1,424 @@
+{
+ "club_id": "903",
+ "ok": true,
+ "max_minutes": 2250,
+ "num1_gk": "Raphael Sallinger",
+ "top_scorers": [
+  {
+   "name": "Owen Elding",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 1378,
+   "min_pct": 61.2
+  },
+  {
+   "name": "Martin Boyle",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 6,
+   "assists": 1,
+   "minutes": 1322,
+   "min_pct": 58.8
+  },
+  {
+   "name": "Callum Wright",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 768,
+   "min_pct": 34.1
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Felix Passlack",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 1653,
+   "min_pct": 73.5
+  },
+  {
+   "name": "Owen Elding",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 1378,
+   "min_pct": 61.2
+  },
+  {
+   "name": "Callum Wright",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 768,
+   "min_pct": 34.1
+  }
+ ],
+ "players": [
+  {
+   "name": "Raphael Sallinger",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 25,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2250,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Murray Johnson",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Freddie Owens",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jordan Smith",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Felix Passlack",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 1653,
+   "min_pct": 73.5
+  },
+  {
+   "name": "Marko Ivezic",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 845,
+   "min_pct": 37.6
+  },
+  {
+   "name": "Adam Mayor",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1410,
+   "min_pct": 62.7
+  },
+  {
+   "name": "Jason Kerr",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 2160,
+   "min_pct": 96.0
+  },
+  {
+   "name": "Warren O'Hora",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 810,
+   "min_pct": 36.0
+  },
+  {
+   "name": "Rocky Bushiri",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Chris Cadden",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 27,
+   "min_pct": 1.2
+  },
+  {
+   "name": "Jack Iredale",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 691,
+   "min_pct": 30.7
+  },
+  {
+   "name": "Grant Hanley",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 524,
+   "min_pct": 23.3
+  },
+  {
+   "name": "Kanayo Megwa",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 302,
+   "min_pct": 13.4
+  },
+  {
+   "name": "Alex Williams",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 370,
+   "min_pct": 16.4
+  },
+  {
+   "name": "Jordan Obita",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1004,
+   "min_pct": 44.6
+  },
+  {
+   "name": "Joseph McGrath",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Josh Mulligan",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 25,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 2098,
+   "min_pct": 93.2
+  },
+  {
+   "name": "Miguel Chaiwa",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 25,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 1799,
+   "min_pct": 80.0
+  },
+  {
+   "name": "Josh Campbell",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 147,
+   "min_pct": 6.5
+  },
+  {
+   "name": "Callum Wright",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 768,
+   "min_pct": 34.1
+  },
+  {
+   "name": "Jamie McGrath",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 1179,
+   "min_pct": 52.4
+  },
+  {
+   "name": "Jacob Devaney",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 352,
+   "min_pct": 15.6
+  },
+  {
+   "name": "Rudi Molotnikov",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 30,
+   "min_pct": 1.3
+  },
+  {
+   "name": "Nicky Cadden",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 289,
+   "min_pct": 12.8
+  },
+  {
+   "name": "Azeem Abdulai",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 165,
+   "min_pct": 7.3
+  },
+  {
+   "name": "Joe Newell",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 793,
+   "min_pct": 35.2
+  },
+  {
+   "name": "Jacob MacIntyre",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Zach Bruce",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Thibault Klidjé",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 608,
+   "min_pct": 27.0
+  },
+  {
+   "name": "Owen Elding",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 6,
+   "assists": 2,
+   "minutes": 1378,
+   "min_pct": 61.2
+  },
+  {
+   "name": "Ante Suto",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 472,
+   "min_pct": 21.0
+  },
+  {
+   "name": "Rabbi Matondo",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 194,
+   "min_pct": 8.6
+  },
+  {
+   "name": "Nathan Lowe",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1045,
+   "min_pct": 46.4
+  },
+  {
+   "name": "Martin Boyle",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 6,
+   "assists": 1,
+   "minutes": 1322,
+   "min_pct": 58.8
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-07T14:12:58+00:00"
+}

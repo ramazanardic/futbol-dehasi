@@ -2,6 +2,15 @@
  "code": "A1",
  "ok": true,
  "clubs": {
+  "4441": {
+   "club_id": "4441",
+   "name": "Wolfsberger AC",
+   "rank": 12,
+   "played": 15,
+   "gd": "-18",
+   "points": 9,
+   "league_code": "A1"
+  },
   "409": {
    "club_id": "409",
    "name": "Red Bull Salzburg",
@@ -11,13 +20,13 @@
    "points": 34,
    "league_code": "A1"
   },
-  "4441": {
-   "club_id": "4441",
-   "name": "Wolfsberger AC",
-   "rank": 12,
-   "played": 14,
-   "gd": "-22",
-   "points": 6,
+  "14": {
+   "club_id": "14",
+   "name": "FK Austria Wien",
+   "rank": 9,
+   "played": 15,
+   "gd": "-9",
+   "points": 14,
    "league_code": "A1"
   },
   "413": {
@@ -29,30 +38,12 @@
    "points": 32,
    "league_code": "A1"
   },
-  "122": {
-   "club_id": "122",
-   "name": "SK Sturm Graz",
-   "rank": 6,
-   "played": 14,
-   "gd": "3",
-   "points": 19,
-   "league_code": "A1"
-  },
-  "14": {
-   "club_id": "14",
-   "name": "FK Austria Wien",
-   "rank": 9,
-   "played": 14,
-   "gd": "-8",
-   "points": 14,
-   "league_code": "A1"
-  },
   "541": {
    "club_id": "541",
    "name": "SC Austria Lustenau",
    "rank": 10,
-   "played": 14,
-   "gd": "-15",
+   "played": 15,
+   "gd": "-19",
    "points": 14,
    "league_code": "A1"
   },
@@ -68,19 +59,28 @@
   "4467": {
    "club_id": "4467",
    "name": "TSV Hartberg",
-   "rank": 4,
+   "rank": 6,
    "played": 15,
    "gd": "2",
    "points": 21,
    "league_code": "A1"
   },
+  "122": {
+   "club_id": "122",
+   "name": "SK Sturm Graz",
+   "rank": 5,
+   "played": 15,
+   "gd": "4",
+   "points": 22,
+   "league_code": "A1"
+  },
   "266": {
    "club_id": "266",
    "name": "SV Ried",
-   "rank": 5,
-   "played": 14,
-   "gd": "0",
-   "points": 20,
+   "rank": 4,
+   "played": 15,
+   "gd": "2",
+   "points": 23,
    "league_code": "A1"
   },
   "170": {
@@ -96,8 +96,8 @@
    "club_id": "2446",
    "name": "WSG Tirol",
    "rank": 8,
-   "played": 14,
-   "gd": "-3",
+   "played": 15,
+   "gd": "-5",
    "points": 16,
    "league_code": "A1"
   },
@@ -112,6 +112,71 @@
   }
  },
  "injuries": {
+  "4441": [
+   {
+    "name": "Lior Gliklich",
+    "pos": "Kaleci",
+    "reason": "Uyluk problemi",
+    "mv_eur": 200000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Emmanuel Agyemang",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lukas Gütlbauer",
+    "pos": "Kaleci",
+    "reason": "El sakatlığı",
+    "mv_eur": 500000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Marco Schabauer",
+    "pos": "On Numara",
+    "reason": "Kemik ödemi",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sankara Karamoko",
+    "pos": "Santrafor",
+    "reason": "Ayak parmak kırığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Giacomo Vrioni",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jack Lahne",
+    "pos": "Santrafor",
+    "reason": "Kas lifi yırtılması",
+    "mv_eur": 250000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Otar Mamageishvili",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nicolas Wimmer",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   }
+  ],
   "409": [
    {
     "name": "Jesper Lindstrøm",
@@ -163,54 +228,26 @@
     "is_gk": false
    }
   ],
-  "4441": [
+  "14": [
    {
-    "name": "Lukas Gütlbauer",
-    "pos": "Kaleci",
-    "reason": "El sakatlığı",
-    "mv_eur": 500000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Marco Schabauer",
-    "pos": "On Numara",
-    "reason": "Kemik ödemi",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Sankara Karamoko",
+    "name": "Kelvin Boateng",
     "pos": "Santrafor",
-    "reason": "Ayak parmak kırığı",
+    "reason": "Hasta",
     "mv_eur": 600000.0,
     "is_gk": false
    },
    {
-    "name": "Giacomo Vrioni",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jack Lahne",
-    "pos": "Santrafor",
-    "reason": "Kas lifi yırtılması",
-    "mv_eur": 250000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Otar Mamageishvili",
-    "pos": "Merkez Orta Saha",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 700000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nicolas Wimmer",
+    "name": "Philipp Wiesinger",
     "pos": "Stoper",
+    "reason": "Kas problemleri",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Manprit Sarkaria",
+    "pos": "Santrafor",
     "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 700000.0,
+    "mv_eur": 600000.0,
     "is_gk": false
    }
   ],
@@ -230,65 +267,12 @@
     "is_gk": false
    }
   ],
-  "122": [
-   {
-    "name": "Paul Koller",
-    "pos": "Stoper",
-    "reason": "Enfeksiyon",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Daniil Khudyakov",
-    "pos": "Kaleci",
-    "reason": "Alt baldır kırığı",
-    "mv_eur": 3500000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Filip Rózga",
-    "pos": "On Numara",
-    "reason": "Kas yaralanması",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Leon Grgić",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   }
-  ],
-  "14": [
-   {
-    "name": "Philipp Wiesinger",
-    "pos": "Stoper",
-    "reason": "Kas problemleri",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Manprit Sarkaria",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   }
-  ],
   "541": [
    {
     "name": "Novak Rajic",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 0.0,
-    "is_gk": false
-   },
-   {
-    "name": "Emmanuel Chukwu",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 500000.0,
     "is_gk": false
    }
   ],
@@ -338,6 +322,22 @@
     "is_gk": false
    }
   ],
+  "122": [
+   {
+    "name": "Daniil Khudyakov",
+    "pos": "Kaleci",
+    "reason": "Alt baldır kırığı",
+    "mv_eur": 3500000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Leon Grgić",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
   "266": [
    {
     "name": "Alessandro Goiginger",
@@ -374,28 +374,12 @@
   ]
  },
  "suspensions": {
-  "14": [
+  "541": [
    {
-    "name": "Aleksandar Dragovic",
-    "pos": "Stoper",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "413": [
-   {
-    "name": "Xavier Mbuyamba",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Melayro Bogarde",
-    "pos": "Ön Libero",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "14 Ara 2026",
+    "name": "Seydou Diarra",
+    "pos": "On Numara",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "",
     "is_gk": false
    }
   ],
@@ -416,8 +400,17 @@
     "until": "14 Ara 2026",
     "is_gk": false
    }
+  ],
+  "413": [
+   {
+    "name": "Melayro Bogarde",
+    "pos": "Ön Libero",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:35:44+00:00"
+ "fetched_utc": "2026-12-07T14:10:56+00:00"
 }

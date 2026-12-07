@@ -2,12 +2,21 @@
  "code": "NL1",
  "ok": true,
  "clubs": {
+  "234": {
+   "club_id": "234",
+   "name": "Feyenoord",
+   "rank": 6,
+   "played": 15,
+   "gd": "17",
+   "points": 26,
+   "league_code": "NL1"
+  },
   "317": {
    "club_id": "317",
    "name": "FC Twente Enschede",
-   "rank": 2,
-   "played": 14,
-   "gd": "20",
+   "rank": 3,
+   "played": 15,
+   "gd": "19",
    "points": 30,
    "league_code": "NL1"
   },
@@ -20,22 +29,22 @@
    "points": 7,
    "league_code": "NL1"
   },
-  "234": {
-   "club_id": "234",
-   "name": "Feyenoord",
-   "rank": 6,
+  "385": {
+   "club_id": "385",
+   "name": "Fortuna Sittard",
+   "rank": 7,
    "played": 15,
-   "gd": "17",
-   "points": 26,
+   "gd": "0",
+   "points": 24,
    "league_code": "NL1"
   },
   "610": {
    "club_id": "610",
    "name": "Ajax Amsterdam",
-   "rank": 3,
-   "played": 14,
-   "gd": "20",
-   "points": 29,
+   "rank": 2,
+   "played": 15,
+   "gd": "24",
+   "points": 32,
    "league_code": "NL1"
   },
   "383": {
@@ -50,25 +59,16 @@
   "1435": {
    "club_id": "1435",
    "name": "Go Ahead Eagles",
-   "rank": 11,
-   "played": 14,
-   "gd": "-8",
-   "points": 17,
-   "league_code": "NL1"
-  },
-  "385": {
-   "club_id": "385",
-   "name": "Fortuna Sittard",
-   "rank": 7,
+   "rank": 8,
    "played": 15,
-   "gd": "0",
-   "points": 24,
+   "gd": "-7",
+   "points": 20,
    "league_code": "NL1"
   },
   "467": {
    "club_id": "467",
    "name": "NEC Nijmegen",
-   "rank": 10,
+   "rank": 11,
    "played": 15,
    "gd": "-2",
    "points": 17,
@@ -77,18 +77,18 @@
   "133": {
    "club_id": "133",
    "name": "SC Cambuur Leeuwarden",
-   "rank": 8,
+   "rank": 9,
    "played": 15,
-   "gd": "0",
-   "points": 22,
+   "gd": "-2",
+   "points": 19,
    "league_code": "NL1"
   },
   "200": {
    "club_id": "200",
    "name": "FC Utrecht",
    "rank": 14,
-   "played": 14,
-   "gd": "-13",
+   "played": 15,
+   "gd": "-17",
    "points": 15,
    "league_code": "NL1"
   },
@@ -110,15 +110,6 @@
    "points": 17,
    "league_code": "NL1"
   },
-  "306": {
-   "club_id": "306",
-   "name": "SC Heerenveen",
-   "rank": 5,
-   "played": 15,
-   "gd": "10",
-   "points": 27,
-   "league_code": "NL1"
-  },
   "468": {
    "club_id": "468",
    "name": "Sparta Rotterdam",
@@ -131,7 +122,7 @@
   "1090": {
    "club_id": "1090",
    "name": "AZ Alkmaar",
-   "rank": 4,
+   "rank": 5,
    "played": 15,
    "gd": "11",
    "points": 27,
@@ -140,7 +131,7 @@
   "202": {
    "club_id": "202",
    "name": "FC Groningen",
-   "rank": 9,
+   "rank": 10,
    "played": 15,
    "gd": "-1",
    "points": 17,
@@ -155,6 +146,15 @@
    "points": 9,
    "league_code": "NL1"
   },
+  "306": {
+   "club_id": "306",
+   "name": "SC Heerenveen",
+   "rank": 4,
+   "played": 15,
+   "gd": "12",
+   "points": 30,
+   "league_code": "NL1"
+  },
   "798": {
    "club_id": "798",
    "name": "Excelsior Rotterdam",
@@ -166,6 +166,64 @@
   }
  },
  "injuries": {
+  "234": [
+   {
+    "name": "Anis Hadj Moussa",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 32000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Gjivai Zechiël",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 22000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tijme Wessels",
+    "pos": "Stoper",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jeremiah St. Juste",
+    "pos": "Stoper",
+    "reason": "Kaval kemiği sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jivayno Zinhagel",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jordan Bos",
+    "pos": "Sol Bek",
+    "reason": "Diz ameliyatı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bart Nieuwkoop",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thomas Beelen",
+    "pos": "Stoper",
+    "reason": "Bacak kırığı",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
   "317": [
    {
     "name": "Ruud Nijstad",
@@ -219,13 +277,6 @@
     "is_gk": false
    },
    {
-    "name": "Jari Schuurman",
-    "pos": "On Numara",
-    "reason": "Hasta",
-    "mv_eur": 250000.0,
-    "is_gk": false
-   },
-   {
     "name": "Uriël van Aalst",
     "pos": "On Numara",
     "reason": "Omuz sakatlığı",
@@ -254,54 +305,54 @@
     "is_gk": false
    }
   ],
-  "234": [
+  "385": [
    {
-    "name": "Gjivai Zechiël",
-    "pos": "Merkez Orta Saha",
-    "reason": "Bacak sakatlığı",
-    "mv_eur": 22000000.0,
+    "name": "Philip Brittijn",
+    "pos": "Ön Libero",
+    "reason": "Ayak sakatlığı",
+    "mv_eur": 2000000.0,
     "is_gk": false
    },
    {
-    "name": "Tijme Wessels",
-    "pos": "Stoper",
-    "reason": "Diz ameliyatı",
+    "name": "Mattijs Branderhorst",
+    "pos": "Kaleci",
+    "reason": "Bilek burkulması",
+    "mv_eur": 800000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Yassin Oukili",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilinmeyen sakatlık",
     "mv_eur": 600000.0,
     "is_gk": false
    },
    {
-    "name": "Jeremiah St. Juste",
-    "pos": "Stoper",
-    "reason": "Kaval kemiği sakatlığı",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jivayno Zinhagel",
-    "pos": "Sol Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jordan Bos",
+    "name": "Daley Sinkgraven",
     "pos": "Sol Bek",
-    "reason": "Diz ameliyatı",
-    "mv_eur": 10000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Bart Nieuwkoop",
-    "pos": "Sağ Bek",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1000000.0,
+    "mv_eur": 250000.0,
     "is_gk": false
    },
    {
-    "name": "Thomas Beelen",
-    "pos": "Stoper",
-    "reason": "Bacak kırığı",
+    "name": "Lequincio Zeefuik",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Edouard Michut",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
     "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ole Romeny",
+    "pos": "Santrafor",
+    "reason": "Bilek burkulması",
+    "mv_eur": 800000.0,
     "is_gk": false
    }
   ],
@@ -434,50 +485,6 @@
     "pos": "Stoper",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 75000.0,
-    "is_gk": false
-   }
-  ],
-  "385": [
-   {
-    "name": "Mattijs Branderhorst",
-    "pos": "Kaleci",
-    "reason": "Bilek burkulması",
-    "mv_eur": 800000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Yassin Oukili",
-    "pos": "Merkez Orta Saha",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Daley Sinkgraven",
-    "pos": "Sol Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 250000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lequincio Zeefuik",
-    "pos": "Santrafor",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Edouard Michut",
-    "pos": "Merkez Orta Saha",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ole Romeny",
-    "pos": "Santrafor",
-    "reason": "Bilek burkulması",
-    "mv_eur": 800000.0,
     "is_gk": false
    }
   ],
@@ -624,15 +631,6 @@
     "is_gk": false
    }
   ],
-  "306": [
-   {
-    "name": "Hristiyan Petrov",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   }
-  ],
   "468": [
    {
     "name": "Teo Quintero",
@@ -726,17 +724,7 @@
    }
   ]
  },
- "suspensions": {
-  "317": [
-   {
-    "name": "Ruud Nijstad",
-    "pos": "Stoper",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ]
- },
+ "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:34:44+00:00"
+ "fetched_utc": "2026-12-07T14:09:54+00:00"
 }

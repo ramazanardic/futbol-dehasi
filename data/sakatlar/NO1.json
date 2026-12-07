@@ -23,16 +23,16 @@
   "23184": {
    "club_id": "23184",
    "name": "KFUM-Kameratene Oslo",
-   "rank": 12,
-   "played": 28,
-   "gd": "-20",
-   "points": 31,
+   "rank": 10,
+   "played": 29,
+   "gd": "-19",
+   "points": 34,
    "league_code": "NO1"
   },
   "687": {
    "club_id": "687",
    "name": "Molde FK",
-   "rank": 5,
+   "rank": 6,
    "played": 29,
    "gd": "15",
    "points": 44,
@@ -42,44 +42,44 @@
    "club_id": "6399",
    "name": "Sandefjord Fotball",
    "rank": 13,
-   "played": 28,
+   "played": 29,
    "gd": "-8",
-   "points": 30,
+   "points": 31,
    "league_code": "NO1"
   },
   "1293": {
    "club_id": "1293",
    "name": "Tromsø IL",
-   "rank": 6,
-   "played": 28,
-   "gd": "4",
-   "points": 44,
+   "rank": 5,
+   "played": 29,
+   "gd": "9",
+   "points": 47,
    "league_code": "NO1"
   },
   "1100": {
    "club_id": "1100",
    "name": "SK Brann",
    "rank": 7,
-   "played": 28,
-   "gd": "6",
+   "played": 29,
+   "gd": "5",
    "points": 39,
    "league_code": "NO1"
   },
   "4309": {
    "club_id": "4309",
    "name": "Hamarkameratene",
-   "rank": 11,
-   "played": 28,
+   "rank": 12,
+   "played": 29,
    "gd": "-17",
-   "points": 31,
+   "points": 32,
    "league_code": "NO1"
   },
   "267": {
    "club_id": "267",
    "name": "IK Start",
    "rank": 16,
-   "played": 28,
-   "gd": "-30",
+   "played": 29,
+   "gd": "-35",
    "points": 25,
    "league_code": "NO1"
   },
@@ -95,25 +95,25 @@
   "3837": {
    "club_id": "3837",
    "name": "Fredrikstad FK",
-   "rank": 8,
-   "played": 28,
-   "gd": "-14",
+   "rank": 9,
+   "played": 29,
+   "gd": "-15",
    "points": 34,
    "league_code": "NO1"
   },
   "10217": {
    "club_id": "10217",
    "name": "Sarpsborg 08 FF",
-   "rank": 10,
-   "played": 28,
-   "gd": "-13",
-   "points": 31,
+   "rank": 8,
+   "played": 29,
+   "gd": "-12",
+   "points": 34,
    "league_code": "NO1"
   },
   "76": {
    "club_id": "76",
    "name": "Vålerenga Fotball Elite",
-   "rank": 9,
+   "rank": 11,
    "played": 29,
    "gd": "-10",
    "points": 33,
@@ -132,8 +132,8 @@
    "club_id": "353",
    "name": "Lillestrøm SK",
    "rank": 4,
-   "played": 28,
-   "gd": "8",
+   "played": 29,
+   "gd": "4",
    "points": 51,
    "league_code": "NO1"
   },
@@ -141,9 +141,9 @@
    "club_id": "21101",
    "name": "Kristiansund BK",
    "rank": 14,
-   "played": 28,
-   "gd": "-23",
-   "points": 27,
+   "played": 29,
+   "gd": "-19",
+   "points": 30,
    "league_code": "NO1"
   }
  },
@@ -400,31 +400,6 @@
     "reason": "Kırmızı kart cezalısı",
     "until": "",
     "is_gk": false
-   },
-   {
-    "name": "Sander Christiansen",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "21101": [
-   {
-    "name": "Júlíus Mar Júlíusson",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "4309": [
-   {
-    "name": "Blerton Isufi",
-    "pos": "On Numara",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
    }
   ],
   "687": [
@@ -465,5 +440,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:36:48+00:00"
+ "fetched_utc": "2026-12-07T14:11:48+00:00"
 }

@@ -2,6 +2,15 @@
  "code": "IT1",
  "ok": true,
  "clubs": {
+  "5": {
+   "club_id": "5",
+   "name": "AC Milan",
+   "rank": 4,
+   "played": 14,
+   "gd": "16",
+   "points": 33,
+   "league_code": "IT1"
+  },
   "1005": {
    "club_id": "1005",
    "name": "US Lecce",
@@ -11,28 +20,28 @@
    "points": 13,
    "league_code": "IT1"
   },
-  "5": {
-   "club_id": "5",
-   "name": "AC Milan",
-   "rank": 4,
-   "played": 13,
-   "gd": "15",
-   "points": 30,
+  "252": {
+   "club_id": "252",
+   "name": "Genoa CFC",
+   "rank": 11,
+   "played": 14,
+   "gd": "-7",
+   "points": 17,
    "league_code": "IT1"
   },
   "506": {
    "club_id": "506",
    "name": "Juventus",
-   "rank": 8,
-   "played": 13,
-   "gd": "4",
-   "points": 21,
+   "rank": 7,
+   "played": 14,
+   "gd": "8",
+   "points": 24,
    "league_code": "IT1"
   },
   "6574": {
    "club_id": "6574",
    "name": "US Sassuolo",
-   "rank": 18,
+   "rank": 17,
    "played": 13,
    "gd": "-15",
    "points": 9,
@@ -50,9 +59,9 @@
   "410": {
    "club_id": "410",
    "name": "Udinese Calcio",
-   "rank": 17,
-   "played": 13,
-   "gd": "-12",
+   "rank": 18,
+   "played": 14,
+   "gd": "-16",
    "points": 9,
    "league_code": "IT1"
   },
@@ -87,9 +96,9 @@
    "club_id": "800",
    "name": "Atalanta Bergamo",
    "rank": 10,
-   "played": 13,
+   "played": 14,
    "gd": "-2",
-   "points": 18,
+   "points": 19,
    "league_code": "IT1"
   },
   "8970": {
@@ -105,18 +114,9 @@
    "club_id": "130",
    "name": "Parma Calcio",
    "rank": 19,
-   "played": 13,
-   "gd": "-15",
-   "points": 8,
-   "league_code": "IT1"
-  },
-  "252": {
-   "club_id": "252",
-   "name": "Genoa CFC",
-   "rank": 11,
    "played": 14,
-   "gd": "-7",
-   "points": 17,
+   "gd": "-16",
+   "points": 8,
    "league_code": "IT1"
   },
   "6195": {
@@ -132,9 +132,9 @@
    "club_id": "398",
    "name": "SS Lazio",
    "rank": 1,
-   "played": 13,
+   "played": 14,
    "gd": "20",
-   "points": 35,
+   "points": 36,
    "league_code": "IT1"
   },
   "430": {
@@ -149,7 +149,7 @@
   "1025": {
    "club_id": "1025",
    "name": "Bologna FC",
-   "rank": 7,
+   "rank": 8,
    "played": 14,
    "gd": "3",
    "points": 22,
@@ -184,6 +184,57 @@
   }
  },
  "injuries": {
+  "5": [
+   {
+    "name": "Adrien Rabiot",
+    "pos": "Merkez Orta Saha",
+    "reason": "Kas yaralanması",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mario Gila",
+    "pos": "Stoper",
+    "reason": "Diz sorunu",
+    "mv_eur": 30000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ruben Loftus-Cheek",
+    "pos": "Merkez Orta Saha",
+    "reason": "Kas yaralanması",
+    "mv_eur": 8500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Samuel Chukwueze",
+    "pos": "Sağ Kanat",
+    "reason": "Kalça flexörü problemleri",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Matteo Gabbia",
+    "pos": "Stoper",
+    "reason": "Uyluk gerilmesi",
+    "mv_eur": 17000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Pietro Terracciano",
+    "pos": "Kaleci",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 900000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Alexis Saelemaekers",
+    "pos": "Orta Saha Sağ",
+    "reason": "Bilek ameliyatı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   }
+  ],
   "1005": [
    {
     "name": "Medon Berisha",
@@ -228,40 +279,40 @@
     "is_gk": false
    }
   ],
-  "5": [
+  "252": [
    {
-    "name": "Mario Gila",
+    "name": "Sebastian Otoa",
     "pos": "Stoper",
-    "reason": "Diz sorunu",
-    "mv_eur": 30000000.0,
+    "reason": "Ayak bileği problemleri",
+    "mv_eur": 2500000.0,
     "is_gk": false
    },
    {
-    "name": "Ruben Loftus-Cheek",
-    "pos": "Merkez Orta Saha",
-    "reason": "Kas yaralanması",
+    "name": "Tommaso Baldanzi",
+    "pos": "On Numara",
+    "reason": "Alt baldır problemleri",
     "mv_eur": 8500000.0,
     "is_gk": false
    },
    {
-    "name": "Samuel Chukwueze",
-    "pos": "Sağ Kanat",
-    "reason": "Kalça flexörü problemleri",
-    "mv_eur": 20000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Matteo Gabbia",
+    "name": "Leo Østigård",
     "pos": "Stoper",
-    "reason": "Uyluk gerilmesi",
-    "mv_eur": 17000000.0,
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 13000000.0,
     "is_gk": false
    },
    {
-    "name": "Alexis Saelemaekers",
-    "pos": "Orta Saha Sağ",
-    "reason": "Bilek ameliyatı",
-    "mv_eur": 18000000.0,
+    "name": "Lorenzo Colombo",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Joi Nuredini",
+    "pos": "Santrafor",
+    "reason": "Antrenman eksiği",
+    "mv_eur": 1000000.0,
     "is_gk": false
    }
   ],
@@ -271,13 +322,6 @@
     "pos": "Sol Bek",
     "reason": "Adductor kas yırtığı",
     "mv_eur": 7000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jeff Ekhator",
-    "pos": "Santrafor",
-    "reason": "Diz ezilmesi",
-    "mv_eur": 18000000.0,
     "is_gk": false
    },
    {
@@ -389,6 +433,13 @@
     "pos": "Santrafor",
     "reason": "Hamstring kas sakatlığı",
     "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Enzo Ebosse",
+    "pos": "Stoper",
+    "reason": "Ayak bileği problemleri",
+    "mv_eur": 2800000.0,
     "is_gk": false
    },
    {
@@ -506,36 +557,6 @@
     "pos": "Sağ Bek",
     "reason": "Uyluk sakatlığı",
     "mv_eur": 10000000.0,
-    "is_gk": false
-   }
-  ],
-  "252": [
-   {
-    "name": "Tommaso Baldanzi",
-    "pos": "On Numara",
-    "reason": "Alt baldır problemleri",
-    "mv_eur": 8500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Leo Østigård",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 13000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lorenzo Colombo",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 10000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Joi Nuredini",
-    "pos": "Santrafor",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 1000000.0,
     "is_gk": false
    }
   ],
@@ -689,13 +710,6 @@
     "reason": "Kas problemleri",
     "mv_eur": 2500000.0,
     "is_gk": false
-   },
-   {
-    "name": "Bartol Franjic",
-    "pos": "Stoper",
-    "reason": "Omuz sakatlığı",
-    "mv_eur": 1000000.0,
-    "is_gk": false
    }
   ],
   "12": [
@@ -716,6 +730,15 @@
   ]
  },
  "suspensions": {
+  "130": [
+   {
+    "name": "Lautaro Valenti",
+    "pos": "Stoper",
+    "reason": "Kadro dışı",
+    "until": "8 Ara 2026",
+    "is_gk": false
+   }
+  ],
   "416": [
    {
     "name": "Ricardo Rodríguez",
@@ -736,5 +759,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:33:50+00:00"
+ "fetched_utc": "2026-12-07T14:09:03+00:00"
 }

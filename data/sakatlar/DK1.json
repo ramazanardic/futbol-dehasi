@@ -2,6 +2,15 @@
  "code": "DK1",
  "ok": true,
  "clubs": {
+  "369": {
+   "club_id": "369",
+   "name": "Lyngby Boldklub",
+   "rank": 11,
+   "played": 17,
+   "gd": "-13",
+   "points": 12,
+   "league_code": "DK1"
+  },
   "1063": {
    "club_id": "1063",
    "name": "Viborg FF",
@@ -11,40 +20,31 @@
    "points": 30,
    "league_code": "DK1"
   },
-  "2778": {
-   "club_id": "2778",
-   "name": "FC Nordsjaelland",
-   "rank": 4,
-   "played": 16,
-   "gd": "12",
-   "points": 26,
-   "league_code": "DK1"
-  },
   "173": {
    "club_id": "173",
    "name": "Odense Boldklub",
    "rank": 6,
-   "played": 16,
+   "played": 17,
    "gd": "-1",
-   "points": 23,
+   "points": 24,
    "league_code": "DK1"
   },
   "190": {
    "club_id": "190",
    "name": "FC Kopenhag",
    "rank": 2,
-   "played": 16,
+   "played": 17,
    "gd": "12",
-   "points": 33,
+   "points": 34,
    "league_code": "DK1"
   },
   "865": {
    "club_id": "865",
    "name": "FC Midtjylland",
    "rank": 1,
-   "played": 16,
-   "gd": "14",
-   "points": 36,
+   "played": 17,
+   "gd": "16",
+   "points": 39,
    "league_code": "DK1"
   },
   "5724": {
@@ -60,8 +60,8 @@
    "club_id": "1177",
    "name": "Silkeborg IF",
    "rank": 10,
-   "played": 16,
-   "gd": "-11",
+   "played": 17,
+   "gd": "-13",
    "points": 15,
    "league_code": "DK1"
   },
@@ -69,9 +69,9 @@
    "club_id": "206",
    "name": "Brøndby IF",
    "rank": 5,
-   "played": 16,
+   "played": 17,
    "gd": "0",
-   "points": 23,
+   "points": 24,
    "league_code": "DK1"
   },
   "5817": {
@@ -92,26 +92,56 @@
    "points": 22,
    "league_code": "DK1"
   },
-  "369": {
-   "club_id": "369",
-   "name": "Lyngby Boldklub",
-   "rank": 11,
-   "played": 16,
-   "gd": "-13",
-   "points": 11,
+  "2778": {
+   "club_id": "2778",
+   "name": "FC Nordsjaelland",
+   "rank": 4,
+   "played": 17,
+   "gd": "12",
+   "points": 27,
    "league_code": "DK1"
   },
   "2414": {
    "club_id": "2414",
    "name": "AC Horsens",
    "rank": 8,
-   "played": 16,
+   "played": 17,
    "gd": "1",
-   "points": 19,
+   "points": 20,
    "league_code": "DK1"
   }
  },
  "injuries": {
+  "369": [
+   {
+    "name": "Oskar Buur",
+    "pos": "Sağ Bek",
+    "reason": "Darbe",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Daníel Freyr Kristjánsson",
+    "pos": "Sol Bek",
+    "reason": "Darbe",
+    "mv_eur": 550000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Munashe Garananga",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Oskar Snorre",
+    "pos": "Kaleci",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 150000.0,
+    "is_gk": true
+   }
+  ],
   "1063": [
    {
     "name": "Jeppe Grønning",
@@ -139,22 +169,6 @@
     "pos": "Sol Kanat",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 550000.0,
-    "is_gk": false
-   }
-  ],
-  "2778": [
-   {
-    "name": "Alexander Lind",
-    "pos": "Santrafor",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 4500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Souleymane Alio",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 25000.0,
     "is_gk": false
    }
   ],
@@ -294,17 +308,17 @@
   ],
   "1177": [
    {
-    "name": "Andreas Poulsen",
-    "pos": "Sol Bek",
-    "reason": "Darbe",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
     "name": "Mads Freundlich",
     "pos": "Merkez Orta Saha",
     "reason": "Darbe",
     "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Andreas Poulsen",
+    "pos": "Sol Bek",
+    "reason": "Darbe",
+    "mv_eur": 800000.0,
     "is_gk": false
    },
    {
@@ -357,7 +371,7 @@
    },
    {
     "name": "Mikael Anderson",
-    "pos": "Sol Kanat",
+    "pos": "On Numara",
     "reason": "Darbe",
     "mv_eur": 1800000.0,
     "is_gk": false
@@ -377,20 +391,13 @@
     "is_gk": false
    }
   ],
-  "369": [
+  "2778": [
    {
-    "name": "Munashe Garananga",
-    "pos": "Stoper",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 1500000.0,
+    "name": "Souleymane Alio",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 25000.0,
     "is_gk": false
-   },
-   {
-    "name": "Oskar Snorre",
-    "pos": "Kaleci",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 150000.0,
-    "is_gk": true
    }
   ],
   "2414": [
@@ -420,15 +427,6 @@
     "is_gk": false
    }
   ],
-  "173": [
-   {
-    "name": "Ismahila Ouédraogo",
-    "pos": "Ön Libero",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "1063": [
    {
     "name": "Jeppe Grønning",
@@ -437,8 +435,17 @@
     "until": "8 Ara 2026",
     "is_gk": false
    }
+  ],
+  "190": [
+   {
+    "name": "Ákos Markgráf",
+    "pos": "Stoper",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "1 Mar 2027",
+    "is_gk": false
+   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:35:54+00:00"
+ "fetched_utc": "2026-12-07T14:11:03+00:00"
 }

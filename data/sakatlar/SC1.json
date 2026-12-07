@@ -2,6 +2,15 @@
  "code": "SC1",
  "ok": true,
  "clubs": {
+  "43": {
+   "club_id": "43",
+   "name": "Heart of Midlothian FC",
+   "rank": 3,
+   "played": 16,
+   "gd": "22",
+   "points": 32,
+   "league_code": "SC1"
+  },
   "371": {
    "club_id": "371",
    "name": "Celtic Glasgow",
@@ -11,13 +20,13 @@
    "points": 40,
    "league_code": "SC1"
   },
-  "43": {
-   "club_id": "43",
-   "name": "Heart of Midlothian FC",
-   "rank": 3,
+  "903": {
+   "club_id": "903",
+   "name": "Hibernian FC",
+   "rank": 10,
    "played": 16,
-   "gd": "22",
-   "points": 32,
+   "gd": "-7",
+   "points": 17,
    "league_code": "SC1"
   },
   "465": {
@@ -45,15 +54,6 @@
    "played": 16,
    "gd": "-3",
    "points": 23,
-   "league_code": "SC1"
-  },
-  "903": {
-   "club_id": "903",
-   "name": "Hibernian FC",
-   "rank": 10,
-   "played": 16,
-   "gd": "-7",
-   "points": 17,
    "league_code": "SC1"
   },
   "124": {
@@ -112,23 +112,14 @@
   }
  },
  "injuries": {
-  "371": [
+  "43": [
    {
-    "name": "Mika Baur",
+    "name": "Ageu",
     "pos": "Merkez Orta Saha",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 8000000.0,
+    "reason": "Kas tutulması",
+    "mv_eur": 1000000.0,
     "is_gk": false
    },
-   {
-    "name": "Alistair Johnston",
-    "pos": "Sağ Bek",
-    "reason": "Bacak sakatlığı",
-    "mv_eur": 7000000.0,
-    "is_gk": false
-   }
-  ],
-  "43": [
    {
     "name": "Malachi Fagan-Walcott",
     "pos": "Stoper",
@@ -144,31 +135,31 @@
     "is_gk": false
    },
    {
+    "name": "Tómas Bent Magnússon",
+    "pos": "Merkez Orta Saha",
+    "reason": "Beyin sarsıntısı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
     "name": "Calvin Miller",
     "pos": "Orta Saha Sol",
     "reason": "Diz sakatlığı",
-    "mv_eur": 1000000.0,
+    "mv_eur": 1500000.0,
     "is_gk": false
    },
    {
     "name": "Harry Milne",
     "pos": "Sol Bek",
     "reason": "Diz sakatlığı",
-    "mv_eur": 500000.0,
+    "mv_eur": 400000.0,
     "is_gk": false
    },
    {
     "name": "Oisin McEntee",
     "pos": "Stoper",
     "reason": "Alt baldır problemleri",
-    "mv_eur": 750000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tom Renaud",
-    "pos": "Ön Libero",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 800000.0,
+    "mv_eur": 600000.0,
     "is_gk": false
    },
    {
@@ -179,12 +170,72 @@
     "is_gk": false
    }
   ],
+  "371": [
+   {
+    "name": "Mika Baur",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Alistair Johnston",
+    "pos": "Sağ Bek",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   }
+  ],
+  "903": [
+   {
+    "name": "Ante Suto",
+    "pos": "Santrafor",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nathan Lowe",
+    "pos": "Santrafor",
+    "reason": "Bel sakatlığı",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jamie McGrath",
+    "pos": "On Numara",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Adam Mayor",
+    "pos": "Sol Bek",
+    "reason": "Kasık gerilmesi",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nicky Cadden",
+    "pos": "Orta Saha Sol",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Rocky Bushiri",
+    "pos": "Stoper",
+    "reason": "Aşil tendonu problemleri",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
   "465": [
    {
     "name": "Nikolas Agrafiotis",
     "pos": "Santrafor",
     "reason": "Alt baldır sakatlığı",
-    "mv_eur": 400000.0,
+    "mv_eur": 350000.0,
     "is_gk": false
    },
    {
@@ -200,7 +251,7 @@
     "name": "Maksymilian Stryjek",
     "pos": "Kaleci",
     "reason": "Diz sakatlığı",
-    "mv_eur": 300000.0,
+    "mv_eur": 200000.0,
     "is_gk": true
    }
   ],
@@ -209,37 +260,7 @@
     "name": "Will Ferry",
     "pos": "Sol Bek",
     "reason": "Kas yaralanması",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   }
-  ],
-  "903": [
-   {
-    "name": "Jamie McGrath",
-    "pos": "On Numara",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Adam Mayor",
-    "pos": "Sol Bek",
-    "reason": "Kasık gerilmesi",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nicky Cadden",
-    "pos": "Orta Saha Sol",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Rocky Bushiri",
-    "pos": "Stoper",
-    "reason": "Aşil tendonu problemleri",
-    "mv_eur": 800000.0,
+    "mv_eur": 1400000.0,
     "is_gk": false
    }
   ],
@@ -255,21 +276,21 @@
     "name": "Daisuke Yokota",
     "pos": "Sağ Kanat",
     "reason": "Kasık ameliyatı",
-    "mv_eur": 3000000.0,
+    "mv_eur": 2500000.0,
     "is_gk": false
    },
    {
     "name": "Youssef Chermiti",
     "pos": "Santrafor",
     "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 15000000.0,
+    "mv_eur": 13000000.0,
     "is_gk": false
    },
    {
     "name": "John Souttar",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1500000.0,
+    "mv_eur": 1000000.0,
     "is_gk": false
    }
   ],
@@ -278,12 +299,22 @@
     "name": "Paul McGinn",
     "pos": "Sağ Bek",
     "reason": "Diz ameliyatı",
-    "mv_eur": 100000.0,
+    "mv_eur": 50000.0,
     "is_gk": false
    }
   ]
  },
- "suspensions": {},
+ "suspensions": {
+  "903": [
+   {
+    "name": "Joe Newell",
+    "pos": "Merkez Orta Saha",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "8 Ara 2026",
+    "is_gk": false
+   }
+  ]
+ },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:35:39+00:00"
+ "fetched_utc": "2026-12-07T14:10:49+00:00"
 }

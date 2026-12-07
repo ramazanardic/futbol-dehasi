@@ -1,0 +1,484 @@
+{
+ "club_id": "239",
+ "ok": true,
+ "max_minutes": 2554,
+ "num1_gk": "Arild Østbø",
+ "top_scorers": [
+  {
+   "name": "Peter Christiansen",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 31,
+   "goals": 20,
+   "assists": 9,
+   "minutes": 2486,
+   "min_pct": 97.3
+  },
+  {
+   "name": "Henrik Heggheim",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 34,
+   "goals": 10,
+   "assists": 3,
+   "minutes": 2409,
+   "min_pct": 94.3
+  },
+  {
+   "name": "Zlatko Tripic",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 34,
+   "goals": 9,
+   "assists": 28,
+   "minutes": 2554,
+   "min_pct": 100.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Zlatko Tripic",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 34,
+   "goals": 9,
+   "assists": 28,
+   "minutes": 2554,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Peter Christiansen",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 31,
+   "goals": 20,
+   "assists": 9,
+   "minutes": 2486,
+   "min_pct": 97.3
+  },
+  {
+   "name": "Vetle Auklend",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1316,
+   "min_pct": 51.5
+  }
+ ],
+ "players": [
+  {
+   "name": "Lubomir Belko",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1080,
+   "min_pct": 42.3
+  },
+  {
+   "name": "Thomas Kinn",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Arild Østbø",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 21,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1890,
+   "min_pct": 74.0
+  },
+  {
+   "name": "Kristoffer Klaesson",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 270,
+   "min_pct": 10.6
+  },
+  {
+   "name": "Erlend Jacobsen",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Arn-Sebastian Wiik Escobar",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Henrik Falchener",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 28,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 2231,
+   "min_pct": 87.4
+  },
+  {
+   "name": "Henrik Heggheim",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 34,
+   "goals": 10,
+   "assists": 3,
+   "minutes": 2409,
+   "min_pct": 94.3
+  },
+  {
+   "name": "Gianni Stensness",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 28,
+   "goals": 6,
+   "assists": 0,
+   "minutes": 2406,
+   "min_pct": 94.2
+  },
+  {
+   "name": "Jesper Daland",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 314,
+   "min_pct": 12.3
+  },
+  {
+   "name": "Essiën Bassey",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Martin Ove Roseth",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 152,
+   "min_pct": 6.0
+  },
+  {
+   "name": "Anders Bærtelsen",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1081,
+   "min_pct": 42.3
+  },
+  {
+   "name": "Vetle Auklend",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1316,
+   "min_pct": 51.5
+  },
+  {
+   "name": "Kristoffer Haugen",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 4,
+   "assists": 5,
+   "minutes": 1646,
+   "min_pct": 64.4
+  },
+  {
+   "name": "Herman Haugen",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 28,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 869,
+   "min_pct": 34.0
+  },
+  {
+   "name": "Sondre Bjørshol",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 657,
+   "min_pct": 25.7
+  },
+  {
+   "name": "Viljar Vevatne",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 286,
+   "min_pct": 11.2
+  },
+  {
+   "name": "Fillip Voster Botnen",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 4,
+   "min_pct": 0.2
+  },
+  {
+   "name": "Tobias Moi",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 26,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1402,
+   "min_pct": 54.9
+  },
+  {
+   "name": "Kristoffer Askildsen",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 32,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 2355,
+   "min_pct": 92.2
+  },
+  {
+   "name": "Joe Bell",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 26,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1761,
+   "min_pct": 69.0
+  },
+  {
+   "name": "Simen Kvia-Egeskog",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 36,
+   "goals": 9,
+   "assists": 5,
+   "minutes": 2249,
+   "min_pct": 88.1
+  },
+  {
+   "name": "Henrik Bjørdal",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 814,
+   "min_pct": 31.9
+  },
+  {
+   "name": "Jakob Segadal Hansen",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 483,
+   "min_pct": 18.9
+  },
+  {
+   "name": "Ruben Alte",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 534,
+   "min_pct": 20.9
+  },
+  {
+   "name": "Ola Visted",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 420,
+   "min_pct": 16.4
+  },
+  {
+   "name": "Yann-Erik de Lanlay",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 29,
+   "min_pct": 1.1
+  },
+  {
+   "name": "Jacob Nordbø Middelthon",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Edvin Austbø",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 721,
+   "min_pct": 28.2
+  },
+  {
+   "name": "Peter Christiansen",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 31,
+   "goals": 20,
+   "assists": 9,
+   "minutes": 2486,
+   "min_pct": 97.3
+  },
+  {
+   "name": "Erik Botheim",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 6,
+   "assists": 3,
+   "minutes": 848,
+   "min_pct": 33.2
+  },
+  {
+   "name": "Niklas Fuglestad",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 25,
+   "goals": 4,
+   "assists": 3,
+   "minutes": 1040,
+   "min_pct": 40.7
+  },
+  {
+   "name": "Zlatko Tripic",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 34,
+   "goals": 9,
+   "assists": 28,
+   "minutes": 2554,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Romano Postema",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 96,
+   "min_pct": 3.8
+  },
+  {
+   "name": "Sander Svendsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 6,
+   "assists": 0,
+   "minutes": 352,
+   "min_pct": 13.8
+  },
+  {
+   "name": "Amin Cosic",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 203,
+   "min_pct": 7.9
+  },
+  {
+   "name": "Nick D'Agostino",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 22,
+   "min_pct": 0.9
+  },
+  {
+   "name": "Veton Berisha",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 167,
+   "min_pct": 6.5
+  },
+  {
+   "name": "Hilmir Rafn Mikaelsson",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 406,
+   "min_pct": 15.9
+  },
+  {
+   "name": "Kelvin Frimpong",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-07T14:14:11+00:00"
+}

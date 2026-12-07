@@ -2,6 +2,15 @@
  "code": "BE1",
  "ok": true,
  "clubs": {
+  "3948": {
+   "club_id": "3948",
+   "name": "Union Saint-Gilloise",
+   "rank": 1,
+   "played": 13,
+   "gd": "26",
+   "points": 35,
+   "league_code": "BE1"
+  },
   "58": {
    "club_id": "58",
    "name": "RSC Anderlecht",
@@ -9,6 +18,15 @@
    "played": 13,
    "gd": "4",
    "points": 25,
+   "league_code": "BE1"
+  },
+  "354": {
+   "club_id": "354",
+   "name": "KV Mechelen",
+   "rank": 16,
+   "played": 13,
+   "gd": "-13",
+   "points": 12,
    "league_code": "BE1"
   },
   "1096": {
@@ -20,6 +38,15 @@
    "points": 12,
    "league_code": "BE1"
   },
+  "3508": {
+   "club_id": "3508",
+   "name": "SV Zulte Waregem",
+   "rank": 10,
+   "played": 13,
+   "gd": "-6",
+   "points": 15,
+   "league_code": "BE1"
+  },
   "28643": {
    "club_id": "28643",
    "name": "SK Beveren",
@@ -27,6 +54,15 @@
    "played": 13,
    "gd": "-9",
    "points": 14,
+   "league_code": "BE1"
+  },
+  "520": {
+   "club_id": "520",
+   "name": "Cercle Brugge",
+   "rank": 9,
+   "played": 13,
+   "gd": "-5",
+   "points": 15,
    "league_code": "BE1"
   },
   "475": {
@@ -47,15 +83,6 @@
    "points": 28,
    "league_code": "BE1"
   },
-  "354": {
-   "club_id": "354",
-   "name": "KV Mechelen",
-   "rank": 16,
-   "played": 13,
-   "gd": "-13",
-   "points": 12,
-   "league_code": "BE1"
-  },
   "601": {
    "club_id": "601",
    "name": "KV Kortrijk",
@@ -74,15 +101,6 @@
    "points": 16,
    "league_code": "BE1"
   },
-  "3948": {
-   "club_id": "3948",
-   "name": "Union Saint-Gilloise",
-   "rank": 1,
-   "played": 13,
-   "gd": "26",
-   "points": 35,
-   "league_code": "BE1"
-  },
   "3057": {
    "club_id": "3057",
    "name": "Standard Liège",
@@ -90,15 +108,6 @@
    "played": 13,
    "gd": "5",
    "points": 21,
-   "league_code": "BE1"
-  },
-  "520": {
-   "club_id": "520",
-   "name": "Cercle Brugge",
-   "rank": 9,
-   "played": 13,
-   "gd": "-5",
-   "points": 15,
    "league_code": "BE1"
   },
   "968": {
@@ -117,15 +126,6 @@
    "played": 13,
    "gd": "-12",
    "points": 10,
-   "league_code": "BE1"
-  },
-  "3508": {
-   "club_id": "3508",
-   "name": "SV Zulte Waregem",
-   "rank": 10,
-   "played": 13,
-   "gd": "-6",
-   "points": 15,
    "league_code": "BE1"
   },
   "2727": {
@@ -166,6 +166,36 @@
   }
  },
  "injuries": {
+  "3948": [
+   {
+    "name": "Ross Sykes",
+    "pos": "Stoper",
+    "reason": "Adductor rahatsızlığı",
+    "mv_eur": 4500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nikki Havenaar",
+    "pos": "Stoper",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mateo Biondić",
+    "pos": "Santrafor",
+    "reason": "Syndesmosis bağ yırtığı",
+    "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kevin Mac Allister",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 12000000.0,
+    "is_gk": false
+   }
+  ],
   "58": [
    {
     "name": "Tawfik Bentayeb",
@@ -189,6 +219,64 @@
     "is_gk": false
    }
   ],
+  "354": [
+   {
+    "name": "Benito Raman",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mike Eerdhuijzen",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bouke Boersma",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "José Marsà",
+    "pos": "Stoper",
+    "reason": "Gerilme",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Marco Decherf",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Adeshina Ayodele",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Leo Hjelde",
+    "pos": "Stoper",
+    "reason": "Patella tendonunda kısmi yırtık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tommy St. Jago",
+    "pos": "Stoper",
+    "reason": "Tendon yırtığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
   "1096": [
    {
     "name": "Semm Renders",
@@ -205,14 +293,23 @@
     "is_gk": false
    }
   ],
-  "28643": [
+  "3508": [
    {
-    "name": "Cheick Condé",
-    "pos": "Ön Libero",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 700000.0,
+    "name": "Laurent Lemoine",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1000000.0,
     "is_gk": false
    },
+   {
+    "name": "Salim Diakité",
+    "pos": "Sağ Bek",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
+  "28643": [
    {
     "name": "Ilyes Najim",
     "pos": "Sol Kanat",
@@ -225,6 +322,57 @@
     "pos": "Merkez Orta Saha",
     "reason": "Kas yaralanması",
     "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "520": [
+   {
+    "name": "Krys Kouassi",
+    "pos": "Santrafor",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lucas Michal",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Valy Konaté",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Abdoulie Manneh",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tayo Adaramola",
+    "pos": "Sol Bek",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lazare Amani",
+    "pos": "Merkez Orta Saha",
+    "reason": "Adductor sakatlığı",
+    "mv_eur": 700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Joel Ndala",
+    "pos": "Sol Kanat",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 2500000.0,
     "is_gk": false
    }
   ],
@@ -243,13 +391,6 @@
     "pos": "Merkez Orta Saha",
     "reason": "Ayak sakatlığı",
     "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Abdoul Ayinde",
-    "pos": "Sol Bek",
-    "reason": "Kas yaralanması",
-    "mv_eur": 600000.0,
     "is_gk": false
    },
    {
@@ -285,43 +426,6 @@
     "pos": "Stoper",
     "reason": "Ameliyat",
     "mv_eur": 200000.0,
-    "is_gk": false
-   }
-  ],
-  "354": [
-   {
-    "name": "José Marsà",
-    "pos": "Stoper",
-    "reason": "Gerilme",
-    "mv_eur": 3500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Marco Decherf",
-    "pos": "Merkez Orta Saha",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Adeshina Ayodele",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Leo Hjelde",
-    "pos": "Stoper",
-    "reason": "Patella tendonunda kısmi yırtık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tommy St. Jago",
-    "pos": "Stoper",
-    "reason": "Tendon yırtığı",
-    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -378,29 +482,6 @@
     "is_gk": false
    }
   ],
-  "3948": [
-   {
-    "name": "Nikki Havenaar",
-    "pos": "Stoper",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mateo Biondić",
-    "pos": "Santrafor",
-    "reason": "Syndesmosis bağ yırtığı",
-    "mv_eur": 7000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Kevin Mac Allister",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 12000000.0,
-    "is_gk": false
-   }
-  ],
   "3057": [
    {
     "name": "Marlon Fossey",
@@ -421,36 +502,6 @@
     "pos": "Stoper",
     "reason": "Aşil tendonu yırtığı",
     "mv_eur": 2000000.0,
-    "is_gk": false
-   }
-  ],
-  "520": [
-   {
-    "name": "Abdoulie Manneh",
-    "pos": "Sol Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tayo Adaramola",
-    "pos": "Sol Bek",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lazare Amani",
-    "pos": "Merkez Orta Saha",
-    "reason": "Adductor sakatlığı",
-    "mv_eur": 700000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Joel Ndala",
-    "pos": "Sol Kanat",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 2500000.0,
     "is_gk": false
    }
   ],
@@ -476,22 +527,6 @@
     "pos": "Santrafor",
     "reason": "Antrenman eksiği",
     "mv_eur": 500000.0,
-    "is_gk": false
-   }
-  ],
-  "3508": [
-   {
-    "name": "Salim Diakité",
-    "pos": "Sağ Bek",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Wilguens Paugain",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 800000.0,
     "is_gk": false
    }
   ],
@@ -610,5 +645,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:35:00+00:00"
+ "fetched_utc": "2026-12-07T14:10:15+00:00"
 }

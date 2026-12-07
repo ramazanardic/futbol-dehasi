@@ -2,15 +2,6 @@
  "code": "ES1",
  "ok": true,
  "clubs": {
-  "1049": {
-   "club_id": "1049",
-   "name": "Valencia CF",
-   "rank": 16,
-   "played": 14,
-   "gd": "-11",
-   "points": 13,
-   "league_code": "ES1"
-  },
   "131": {
    "club_id": "131",
    "name": "FC Barcelona",
@@ -20,10 +11,19 @@
    "points": 45,
    "league_code": "ES1"
   },
+  "1049": {
+   "club_id": "1049",
+   "name": "Valencia CF",
+   "rank": 15,
+   "played": 15,
+   "gd": "-8",
+   "points": 16,
+   "league_code": "ES1"
+  },
   "630": {
    "club_id": "630",
    "name": "Racing Santander",
-   "rank": 9,
+   "rank": 10,
    "played": 15,
    "gd": "-11",
    "points": 20,
@@ -33,9 +33,9 @@
    "club_id": "418",
    "name": "Real Madrid",
    "rank": 2,
-   "played": 15,
+   "played": 16,
    "gd": "25",
-   "points": 36,
+   "points": 37,
    "league_code": "ES1"
   },
   "3368": {
@@ -51,8 +51,8 @@
    "club_id": "13",
    "name": "Atlético Madrid",
    "rank": 3,
-   "played": 15,
-   "gd": "16",
+   "played": 16,
+   "gd": "15",
    "points": 34,
    "league_code": "ES1"
   },
@@ -60,8 +60,8 @@
    "club_id": "3709",
    "name": "Getafe CF",
    "rank": 17,
-   "played": 14,
-   "gd": "-13",
+   "played": 15,
+   "gd": "-16",
    "points": 13,
    "league_code": "ES1"
   },
@@ -77,7 +77,7 @@
   "714": {
    "club_id": "714",
    "name": "Espanyol Barcelona",
-   "rank": 13,
+   "rank": 14,
    "played": 15,
    "gd": "0",
    "points": 17,
@@ -104,16 +104,16 @@
   "621": {
    "club_id": "621",
    "name": "Athletic Bilbao",
-   "rank": 10,
-   "played": 13,
+   "rank": 8,
+   "played": 14,
    "gd": "4",
-   "points": 19,
+   "points": 20,
    "league_code": "ES1"
   },
   "367": {
    "club_id": "367",
    "name": "Rayo Vallecano",
-   "rank": 12,
+   "rank": 13,
    "played": 14,
    "gd": "-5",
    "points": 18,
@@ -122,7 +122,7 @@
   "1108": {
    "club_id": "1108",
    "name": "Deportivo Alavés",
-   "rank": 8,
+   "rank": 9,
    "played": 15,
    "gd": "1",
    "points": 20,
@@ -141,33 +141,33 @@
    "club_id": "150",
    "name": "Real Betis",
    "rank": 4,
-   "played": 14,
-   "gd": "4",
-   "points": 27,
-   "league_code": "ES1"
-  },
-  "897": {
-   "club_id": "897",
-   "name": "Deportivo A Coruña",
-   "rank": 11,
    "played": 15,
-   "gd": "-4",
-   "points": 18,
+   "gd": "5",
+   "points": 30,
    "league_code": "ES1"
   },
   "331": {
    "club_id": "331",
    "name": "CA Osasuna",
-   "rank": 14,
-   "played": 14,
-   "gd": "-10",
-   "points": 16,
+   "rank": 11,
+   "played": 15,
+   "gd": "-8",
+   "points": 19,
+   "league_code": "ES1"
+  },
+  "897": {
+   "club_id": "897",
+   "name": "Deportivo A Coruña",
+   "rank": 12,
+   "played": 15,
+   "gd": "-4",
+   "points": 18,
    "league_code": "ES1"
   },
   "940": {
    "club_id": "940",
    "name": "Celta Vigo",
-   "rank": 15,
+   "rank": 16,
    "played": 15,
    "gd": "-5",
    "points": 13,
@@ -177,37 +177,21 @@
    "club_id": "1531",
    "name": "Elche CF",
    "rank": 19,
-   "played": 14,
-   "gd": "-7",
+   "played": 15,
+   "gd": "-9",
    "points": 11,
    "league_code": "ES1"
   }
  },
  "injuries": {
-  "1049": [
-   {
-    "name": "Aliou Dieng",
-    "pos": "Ön Libero",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Diego López",
-    "pos": "Sağ Kanat",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 9000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Sergi Canós",
-    "pos": "Sol Kanat",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   }
-  ],
   "131": [
+   {
+    "name": "Pedri",
+    "pos": "Merkez Orta Saha",
+    "reason": "Adductor sakatlığı",
+    "mv_eur": 150000000.0,
+    "is_gk": false
+   },
    {
     "name": "Lamine Yamal",
     "pos": "Sağ Kanat",
@@ -237,13 +221,6 @@
     "is_gk": false
    },
    {
-    "name": "Marc Bernal",
-    "pos": "Ön Libero",
-    "reason": "Gerilme",
-    "mv_eur": 40000000.0,
-    "is_gk": false
-   },
-   {
     "name": "Xavi Espart",
     "pos": "Sağ Bek",
     "reason": "Ayak bileğinde sakatlık",
@@ -255,6 +232,29 @@
     "pos": "Sağ Kanat",
     "reason": "Çapraz bağlarda kısmi yırtık",
     "mv_eur": 8000000.0,
+    "is_gk": false
+   }
+  ],
+  "1049": [
+   {
+    "name": "Aliou Dieng",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Diego López",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 9000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sergi Canós",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 600000.0,
     "is_gk": false
    }
   ],
@@ -280,13 +280,6 @@
     "pos": "Stoper",
     "reason": "Gerilme",
     "mv_eur": 45000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Endrick",
-    "pos": "Santrafor",
-    "reason": "Kas yaralanması",
-    "mv_eur": 40000000.0,
     "is_gk": false
    },
    {
@@ -339,13 +332,6 @@
     "name": "Ademola Lookman",
     "pos": "Sol Kanat",
     "reason": "Diz sakatlığı",
-    "mv_eur": 40000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Cristian Romero",
-    "pos": "Stoper",
-    "reason": "Kas yaralanması",
     "mv_eur": 40000000.0,
     "is_gk": false
    }
@@ -448,13 +434,6 @@
     "is_gk": false
    },
    {
-    "name": "Augusto Batalla",
-    "pos": "Kaleci",
-    "reason": "Alt baldır kırığı",
-    "mv_eur": 6000000.0,
-    "is_gk": true
-   },
-   {
     "name": "Raúl de Tomás",
     "pos": "Santrafor",
     "reason": "Antrenman eksiği",
@@ -495,26 +474,7 @@
    }
   ]
  },
- "suspensions": {
-  "621": [
-   {
-    "name": "Iñigo Ruiz de Galarreta",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "1049": [
-   {
-    "name": "Guido Rodríguez",
-    "pos": "Ön Libero",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ]
- },
+ "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:33:38+00:00"
+ "fetched_utc": "2026-12-07T14:08:50+00:00"
 }

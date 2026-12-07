@@ -2,6 +2,33 @@
  "code": "L1",
  "ok": true,
  "clubs": {
+  "64": {
+   "club_id": "64",
+   "name": "SV 07 Elversberg",
+   "rank": 10,
+   "played": 12,
+   "gd": "-4",
+   "points": 16,
+   "league_code": "L1"
+  },
+  "16": {
+   "club_id": "16",
+   "name": "Borussia Dortmund",
+   "rank": 1,
+   "played": 12,
+   "gd": "10",
+   "points": 27,
+   "league_code": "L1"
+  },
+  "33": {
+   "club_id": "33",
+   "name": "Schalke 04",
+   "rank": 16,
+   "played": 12,
+   "gd": "-14",
+   "points": 7,
+   "league_code": "L1"
+  },
   "24": {
    "club_id": "24",
    "name": "Eintracht Frankfurt",
@@ -11,46 +38,28 @@
    "points": 19,
    "league_code": "L1"
   },
-  "18": {
-   "club_id": "18",
-   "name": "Borussia Mönchengladbach",
-   "rank": 18,
-   "played": 12,
-   "gd": "-16",
-   "points": 5,
-   "league_code": "L1"
-  },
-  "27": {
-   "club_id": "27",
-   "name": "FC Bayern Münih",
-   "rank": 1,
-   "played": 12,
-   "gd": "21",
-   "points": 26,
-   "league_code": "L1"
-  },
   "79": {
    "club_id": "79",
    "name": "VfB Stuttgart",
-   "rank": 11,
-   "played": 11,
-   "gd": "0",
+   "rank": 12,
+   "played": 12,
+   "gd": "-3",
    "points": 14,
    "league_code": "L1"
   },
-  "33": {
-   "club_id": "33",
-   "name": "Schalke 04",
-   "rank": 16,
-   "played": 11,
-   "gd": "-13",
-   "points": 7,
+  "60": {
+   "club_id": "60",
+   "name": "SC Freiburg",
+   "rank": 4,
+   "played": 12,
+   "gd": "11",
+   "points": 24,
    "league_code": "L1"
   },
-  "3": {
-   "club_id": "3",
-   "name": "1.FC Köln",
-   "rank": 12,
+  "127": {
+   "club_id": "127",
+   "name": "SC Paderborn 07",
+   "rank": 13,
    "played": 12,
    "gd": "-1",
    "points": 13,
@@ -65,19 +74,46 @@
    "points": 19,
    "league_code": "L1"
   },
-  "60": {
-   "club_id": "60",
-   "name": "SC Freiburg",
+  "15": {
+   "club_id": "15",
+   "name": "Bayer 04 Leverkusen",
    "rank": 3,
    "played": 12,
-   "gd": "11",
-   "points": 24,
+   "gd": "10",
+   "points": 25,
+   "league_code": "L1"
+  },
+  "27": {
+   "club_id": "27",
+   "name": "FC Bayern Münih",
+   "rank": 2,
+   "played": 12,
+   "gd": "21",
+   "points": 26,
+   "league_code": "L1"
+  },
+  "18": {
+   "club_id": "18",
+   "name": "Borussia Mönchengladbach",
+   "rank": 18,
+   "played": 12,
+   "gd": "-16",
+   "points": 5,
+   "league_code": "L1"
+  },
+  "3": {
+   "club_id": "3",
+   "name": "1.FC Köln",
+   "rank": 13,
+   "played": 12,
+   "gd": "-1",
+   "points": 13,
    "league_code": "L1"
   },
   "533": {
    "club_id": "533",
    "name": "TSG 1899 Hoffenheim",
-   "rank": 14,
+   "rank": 15,
    "played": 12,
    "gd": "-6",
    "points": 13,
@@ -92,40 +128,13 @@
    "points": 16,
    "league_code": "L1"
   },
-  "16": {
-   "club_id": "16",
-   "name": "Borussia Dortmund",
-   "rank": 4,
-   "played": 11,
-   "gd": "9",
-   "points": 24,
-   "league_code": "L1"
-  },
-  "64": {
-   "club_id": "64",
-   "name": "SV 07 Elversberg",
-   "rank": 15,
-   "played": 11,
-   "gd": "-7",
-   "points": 13,
-   "league_code": "L1"
-  },
   "41": {
    "club_id": "41",
    "name": "Hamburger SV",
-   "rank": 10,
+   "rank": 11,
    "played": 12,
    "gd": "-13",
    "points": 16,
-   "league_code": "L1"
-  },
-  "15": {
-   "club_id": "15",
-   "name": "Bayer 04 Leverkusen",
-   "rank": 2,
-   "played": 12,
-   "gd": "10",
-   "points": 25,
    "league_code": "L1"
   },
   "167": {
@@ -154,23 +163,153 @@
    "gd": "16",
    "points": 22,
    "league_code": "L1"
-  },
-  "127": {
-   "club_id": "127",
-   "name": "SC Paderborn 07",
-   "rank": 12,
-   "played": 12,
-   "gd": "-1",
-   "points": 13,
-   "league_code": "L1"
   }
  },
  "injuries": {
+  "64": [
+   {
+    "name": "Jan Gyamerah",
+    "pos": "Sağ Bek",
+    "reason": "Hasta",
+    "mv_eur": 900000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Cole Campbell",
+    "pos": "Sağ Kanat",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Luis Seifert",
+    "pos": "Stoper",
+    "reason": "Syndesmosis bağ kısmi yırtığı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   }
+  ],
+  "16": [
+   {
+    "name": "Julian Ryerson",
+    "pos": "Sağ Bek",
+    "reason": "Hasta",
+    "mv_eur": 25000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Daniel Svensson",
+    "pos": "Sol Bek",
+    "reason": "Kalça ezilmesi",
+    "mv_eur": 22000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Waldemar Anton",
+    "pos": "Stoper",
+    "reason": "Hasta",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Luca Reggiani",
+    "pos": "Stoper",
+    "reason": "Ayak sakatlığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Konstantinos Karetsas",
+    "pos": "On Numara",
+    "reason": "Bağ yaralanması",
+    "mv_eur": 35000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Samuele Inácio",
+    "pos": "Forvet Arkası",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mussa Kaba",
+    "pos": "Ön Libero",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Giannis Konstantelias",
+    "pos": "On Numara",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 22000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Justin Lerma",
+    "pos": "On Numara",
+    "reason": "Kas yaralanması",
+    "mv_eur": 3200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Emre Can",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   }
+  ],
+  "33": [
+   {
+    "name": "Satoshi Tanaka",
+    "pos": "Ön Libero",
+    "reason": "Hasta",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Junior Dina Ebimbe",
+    "pos": "Orta Saha Sağ",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Luca Vozar",
+    "pos": "Ön Libero",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ron Schallenberg",
+    "pos": "Ön Libero",
+    "reason": "Bacak sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Maximilian Wöber",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Emil Højlund",
+    "pos": "Santrafor",
+    "reason": "Aşil tendonu ameliyatı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
   "24": [
    {
     "name": "Robin Koch",
     "pos": "Stoper",
-    "reason": "Ameliyat",
+    "reason": "Uyluk sakatlığı",
     "mv_eur": 10000000.0,
     "is_gk": false
    },
@@ -187,56 +326,183 @@
     "reason": "Yaralanma",
     "mv_eur": 17000000.0,
     "is_gk": false
+   }
+  ],
+  "79": [
+   {
+    "name": "Maximilian Mittelstädt",
+    "pos": "Sol Bek",
+    "reason": "Kas problemleri",
+    "mv_eur": 18000000.0,
+    "is_gk": false
    },
    {
-    "name": "Jessic Ngankam",
-    "pos": "Santrafor",
-    "reason": "Uyluk gerilmesi",
-    "mv_eur": 700000.0,
+    "name": "Finn Jeltsch",
+    "pos": "Stoper",
+    "reason": "Kas problemleri",
+    "mv_eur": 35000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jeff Chabot",
+    "pos": "Stoper",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Yanik Spalt",
+    "pos": "Merkez Orta Saha",
+    "reason": "Kalça flexörü problemleri",
+    "mv_eur": 4000000.0,
     "is_gk": false
    }
   ],
-  "18": [
+  "60": [
    {
-    "name": "Fritz Fleck",
-    "pos": "On Numara",
-    "reason": "Yaralanma",
-    "mv_eur": 300000.0,
+    "name": "Niklas Beste",
+    "pos": "Sağ Kanat",
+    "reason": "Ayak bileği problemleri",
+    "mv_eur": 10000000.0,
     "is_gk": false
    },
    {
-    "name": "Robin Hack",
+    "name": "Derry Scherhant",
     "pos": "Sol Kanat",
+    "reason": "Ayak parmakları sakatlığı",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Florent Muslija",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   }
+  ],
+  "127": [
+   {
+    "name": "Laurin Curda",
+    "pos": "Orta Saha Sağ",
+    "reason": "Femur kırığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jano ter Horst",
+    "pos": "Stoper",
+    "reason": "Hasta",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Gabriel Vidović",
+    "pos": "Sol Kanat",
+    "reason": "Yaralanma",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Raphael Obermair",
+    "pos": "Orta Saha Sol",
+    "reason": "Kas problemleri",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Timur Gayret",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   }
+  ],
+  "86": [
+   {
+    "name": "Arthur",
+    "pos": "Sağ Bek",
+    "reason": "Kas problemleri",
+    "mv_eur": 8000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Niklas Stark",
+    "pos": "Stoper",
+    "reason": "Hasta",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Justin Njinmah",
+    "pos": "Sağ Kanat",
     "reason": "Kas problemleri",
     "mv_eur": 5000000.0,
     "is_gk": false
    },
    {
-    "name": "Lukas Ullrich",
-    "pos": "Sol Bek",
-    "reason": "Köprücük kemiğinde yırtık",
-    "mv_eur": 6000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Daiki Hashioka",
-    "pos": "Sağ Bek",
-    "reason": "Kas problemleri",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jan Leszczyński",
-    "pos": "Stoper",
-    "reason": "Diz sakatlığı",
+    "name": "Keke Topp",
+    "pos": "Santrafor",
+    "reason": "Antrenman eksiği",
     "mv_eur": 3000000.0,
     "is_gk": false
    },
    {
-    "name": "Enzo Leopold",
-    "pos": "Merkez Orta Saha",
-    "reason": "Çapraz bağ yırtığı",
+    "name": "Felix Agu",
+    "pos": "Sol Bek",
+    "reason": "Antrenman eksiği",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Salim Musah",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Moussa Ndiaye",
+    "pos": "Sol Bek",
+    "reason": "Kasık sorunları",
     "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jens Stage",
+    "pos": "Merkez Orta Saha",
+    "reason": "Tendon yırtığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   }
+  ],
+  "15": [
+   {
+    "name": "Montrell Culbreath",
+    "pos": "Sağ Kanat",
+    "reason": "Hasta",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Robert Andrich",
+    "pos": "Ön Libero",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kennet Eichhorn",
+    "pos": "Ön Libero",
+    "reason": "Antrenman eksiği",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Martin Terrier",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 8000000.0,
     "is_gk": false
    }
   ],
@@ -246,13 +512,6 @@
     "pos": "Sol Bek",
     "reason": "Antrenman eksiği",
     "mv_eur": 45000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Dayot Upamecano",
-    "pos": "Stoper",
-    "reason": "Diz sorunu",
-    "mv_eur": 75000000.0,
     "is_gk": false
    },
    {
@@ -298,63 +557,47 @@
     "is_gk": false
    }
   ],
-  "79": [
+  "18": [
    {
-    "name": "Finn Jeltsch",
-    "pos": "Stoper",
+    "name": "Fritz Fleck",
+    "pos": "On Numara",
+    "reason": "Yaralanma",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Robin Hack",
+    "pos": "Sol Kanat",
     "reason": "Kas problemleri",
-    "mv_eur": 35000000.0,
+    "mv_eur": 5000000.0,
     "is_gk": false
    },
    {
-    "name": "Jeff Chabot",
+    "name": "Lukas Ullrich",
+    "pos": "Sol Bek",
+    "reason": "Köprücük kemiğinde yırtık",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Daiki Hashioka",
+    "pos": "Sağ Bek",
+    "reason": "Kas problemleri",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Jan Leszczyński",
     "pos": "Stoper",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Yanik Spalt",
-    "pos": "Merkez Orta Saha",
-    "reason": "Kalça flexörü problemleri",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   }
-  ],
-  "33": [
-   {
-    "name": "Junior Dina Ebimbe",
-    "pos": "Orta Saha Sağ",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Luca Vozar",
-    "pos": "Ön Libero",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ron Schallenberg",
-    "pos": "Ön Libero",
-    "reason": "Bacak sakatlığı",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Maximilian Wöber",
-    "pos": "Stoper",
-    "reason": "Uyluk sakatlığı",
+    "reason": "Diz sakatlığı",
     "mv_eur": 3000000.0,
     "is_gk": false
    },
    {
-    "name": "Emil Højlund",
-    "pos": "Santrafor",
-    "reason": "Aşil tendonu ameliyatı",
-    "mv_eur": 500000.0,
+    "name": "Enzo Leopold",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 4000000.0,
     "is_gk": false
    }
   ],
@@ -406,80 +649,6 @@
     "pos": "Stoper",
     "reason": "Diz sakatlığı",
     "mv_eur": 1500000.0,
-    "is_gk": false
-   }
-  ],
-  "86": [
-   {
-    "name": "Niklas Stark",
-    "pos": "Stoper",
-    "reason": "Hasta",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Justin Njinmah",
-    "pos": "Sağ Kanat",
-    "reason": "Kas problemleri",
-    "mv_eur": 5000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Skelly Alvero",
-    "pos": "Ön Libero",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 1000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Keke Topp",
-    "pos": "Santrafor",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Felix Agu",
-    "pos": "Sol Bek",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 3500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Salim Musah",
-    "pos": "Santrafor",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Moussa Ndiaye",
-    "pos": "Sol Bek",
-    "reason": "Kasık sorunları",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Jens Stage",
-    "pos": "Merkez Orta Saha",
-    "reason": "Tendon yırtığı",
-    "mv_eur": 10000000.0,
-    "is_gk": false
-   }
-  ],
-  "60": [
-   {
-    "name": "Derry Scherhant",
-    "pos": "Sol Kanat",
-    "reason": "Ayak parmakları sakatlığı",
-    "mv_eur": 20000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Florent Muslija",
-    "pos": "Sol Kanat",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 1000000.0,
     "is_gk": false
    }
   ],
@@ -536,84 +705,10 @@
     "is_gk": false
    },
    {
-    "name": "Phillipp Mwene",
-    "pos": "Sol Bek",
-    "reason": "Ayak bileği problemleri",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
     "name": "Silas",
     "pos": "Sağ Kanat",
     "reason": "Antrenman eksiği",
     "mv_eur": 2000000.0,
-    "is_gk": false
-   }
-  ],
-  "16": [
-   {
-    "name": "Konstantinos Karetsas",
-    "pos": "On Numara",
-    "reason": "Bağ yaralanması",
-    "mv_eur": 35000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Samuele Inácio",
-    "pos": "Forvet Arkası",
-    "reason": "Menisküs sakatlığı",
-    "mv_eur": 20000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mussa Kaba",
-    "pos": "Ön Libero",
-    "reason": "Omuz sakatlığı",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Giannis Konstantelias",
-    "pos": "On Numara",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 22000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Justin Lerma",
-    "pos": "On Numara",
-    "reason": "Kas yaralanması",
-    "mv_eur": 3200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Emre Can",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   }
-  ],
-  "64": [
-   {
-    "name": "Cole Campbell",
-    "pos": "Sağ Kanat",
-    "reason": "Ayak bileği sakatlığı",
-    "mv_eur": 6000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nicholas Mickelson",
-    "pos": "Sol Bek",
-    "reason": "İç bağlar sakatlığı",
-    "mv_eur": 1000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Luis Seifert",
-    "pos": "Stoper",
-    "reason": "Syndesmosis bağ kısmi yırtığı",
-    "mv_eur": 200000.0,
     "is_gk": false
    }
   ],
@@ -661,36 +756,6 @@
     "is_gk": false
    }
   ],
-  "15": [
-   {
-    "name": "Robert Andrich",
-    "pos": "Ön Libero",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 5000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Kennet Eichhorn",
-    "pos": "Ön Libero",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 20000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lucas Vázquez",
-    "pos": "Sağ Bek",
-    "reason": "Yaralanma",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Martin Terrier",
-    "pos": "Sol Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 8000000.0,
-    "is_gk": false
-   }
-  ],
   "167": [
    {
     "name": "Noahkai Banks",
@@ -727,13 +792,6 @@
     "pos": "Sağ Bek",
     "reason": "Hasta",
     "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Livan Burcu",
-    "pos": "Sol Kanat",
-    "reason": "Yaralanma",
-    "mv_eur": 4000000.0,
     "is_gk": false
    },
    {
@@ -794,15 +852,6 @@
     "mv_eur": 22000000.0,
     "is_gk": false
    }
-  ],
-  "127": [
-   {
-    "name": "Timur Gayret",
-    "pos": "Merkez Orta Saha",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   }
   ]
  },
  "suspensions": {
@@ -835,5 +884,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:33:00+00:00"
+ "fetched_utc": "2026-12-07T14:08:11+00:00"
 }

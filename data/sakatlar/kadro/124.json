@@ -1,0 +1,424 @@
+{
+ "club_id": "124",
+ "ok": true,
+ "max_minutes": 2100,
+ "num1_gk": "Ivor Pandur",
+ "top_scorers": [
+  {
+   "name": "Ryan Naderi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 12,
+   "assists": 7,
+   "minutes": 1620,
+   "min_pct": 77.1
+  },
+  {
+   "name": "Kevin Kelsy",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 1,
+   "minutes": 832,
+   "min_pct": 39.6
+  },
+  {
+   "name": "Lawrence Shankland",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 4,
+   "assists": 0,
+   "minutes": 561,
+   "min_pct": 26.7
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Ryan Naderi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 12,
+   "assists": 7,
+   "minutes": 1620,
+   "min_pct": 77.1
+  },
+  {
+   "name": "Djeidi Gassama",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 2,
+   "assists": 6,
+   "minutes": 1409,
+   "min_pct": 67.1
+  },
+  {
+   "name": "James Penrice",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 1509,
+   "min_pct": 71.9
+  }
+ ],
+ "players": [
+  {
+   "name": "Ivor Pandur",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 23,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2100,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Liam Kelly",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Rydnn McGuire",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Emmanuel Fernandez",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 23,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 2099,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Olwethu Makhanya",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1920,
+   "min_pct": 91.4
+  },
+  {
+   "name": "Tuur Rommens",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 622,
+   "min_pct": 29.6
+  },
+  {
+   "name": "Kosta Nedeljković",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 173,
+   "min_pct": 8.2
+  },
+  {
+   "name": "Dujon Sterling",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1742,
+   "min_pct": 83.0
+  },
+  {
+   "name": "James Penrice",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 1509,
+   "min_pct": 71.9
+  },
+  {
+   "name": "Ben Godfrey",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 155,
+   "min_pct": 7.4
+  },
+  {
+   "name": "Ross McCrorie",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 206,
+   "min_pct": 9.8
+  },
+  {
+   "name": "John Souttar",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Zander Hutton",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nicolas Raskin",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 1599,
+   "min_pct": 76.1
+  },
+  {
+   "name": "Mohamed Diomandé",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 225,
+   "min_pct": 10.7
+  },
+  {
+   "name": "Vanja Dragojevic",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 289,
+   "min_pct": 13.8
+  },
+  {
+   "name": "Dan Neil",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1486,
+   "min_pct": 70.8
+  },
+  {
+   "name": "Tochi Chukwuani",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 498,
+   "min_pct": 23.7
+  },
+  {
+   "name": "Thelo Aasgaard",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 293,
+   "min_pct": 14.0
+  },
+  {
+   "name": "Connor Barron",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 77,
+   "min_pct": 3.7
+  },
+  {
+   "name": "José Cifuentes",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Cammy Devlin",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 409,
+   "min_pct": 19.5
+  },
+  {
+   "name": "Lyall Cameron",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kyle Glasgow",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Youssef Chermiti",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 171,
+   "min_pct": 8.1
+  },
+  {
+   "name": "Ryan Naderi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 12,
+   "assists": 7,
+   "minutes": 1620,
+   "min_pct": 77.1
+  },
+  {
+   "name": "Kevin Kelsy",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 6,
+   "assists": 1,
+   "minutes": 832,
+   "min_pct": 39.6
+  },
+  {
+   "name": "Min-su Kim",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1142,
+   "min_pct": 54.4
+  },
+  {
+   "name": "Badredine Bouanani",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 653,
+   "min_pct": 31.1
+  },
+  {
+   "name": "Djeidi Gassama",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 2,
+   "assists": 6,
+   "minutes": 1409,
+   "min_pct": 67.1
+  },
+  {
+   "name": "Lawrence Shankland",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 4,
+   "assists": 0,
+   "minutes": 561,
+   "min_pct": 26.7
+  },
+  {
+   "name": "Daisuke Yokota",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 412,
+   "min_pct": 19.6
+  },
+  {
+   "name": "Findlay Curtis",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 781,
+   "min_pct": 37.2
+  },
+  {
+   "name": "Bojan Miovski",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 77,
+   "min_pct": 3.7
+  },
+  {
+   "name": "Ross McCausland",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 27,
+   "min_pct": 1.3
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-07T14:13:09+00:00"
+}

@@ -14,16 +14,16 @@
   "1283": {
    "club_id": "1283",
    "name": "FC Emmen",
-   "rank": 7,
-   "played": 16,
-   "gd": "-3",
+   "rank": 8,
+   "played": 17,
+   "gd": "-10",
    "points": 25,
    "league_code": "NL2"
   },
   "642": {
    "club_id": "642",
    "name": "De Graafschap Doetinchem",
-   "rank": 8,
+   "rank": 10,
    "played": 17,
    "gd": "-6",
    "points": 24,
@@ -42,27 +42,18 @@
    "club_id": "132",
    "name": "NAC Breda",
    "rank": 2,
-   "played": 17,
-   "gd": "14",
+   "played": 18,
+   "gd": "13",
    "points": 34,
-   "league_code": "NL2"
-  },
-  "1304": {
-   "club_id": "1304",
-   "name": "Heracles Almelo",
-   "rank": 1,
-   "played": 17,
-   "gd": "31",
-   "points": 42,
    "league_code": "NL2"
   },
   "8817": {
    "club_id": "8817",
    "name": "Ajax Amsterdam U21",
-   "rank": 11,
-   "played": 17,
+   "rank": 9,
+   "played": 18,
    "gd": "-4",
-   "points": 23,
+   "points": 24,
    "league_code": "NL2"
   },
   "384": {
@@ -78,8 +69,8 @@
    "club_id": "192",
    "name": "Roda JC Kerkrade",
    "rank": 5,
-   "played": 17,
-   "gd": "1",
+   "played": 18,
+   "gd": "0",
    "points": 28,
    "league_code": "NL2"
   },
@@ -87,9 +78,18 @@
    "club_id": "404",
    "name": "FC Den Bosch",
    "rank": 13,
-   "played": 17,
+   "played": 18,
    "gd": "-5",
-   "points": 22,
+   "points": 23,
+   "league_code": "NL2"
+  },
+  "1304": {
+   "club_id": "1304",
+   "name": "Heracles Almelo",
+   "rank": 1,
+   "played": 18,
+   "gd": "38",
+   "points": 45,
    "league_code": "NL2"
   },
   "9715": {
@@ -104,7 +104,7 @@
   "235": {
    "club_id": "235",
    "name": "RKC Waalwijk",
-   "rank": 9,
+   "rank": 11,
    "played": 17,
    "gd": "10",
    "points": 23,
@@ -119,22 +119,22 @@
    "points": 31,
    "league_code": "NL2"
   },
-  "1228": {
-   "club_id": "1228",
-   "name": "TOP Oss",
-   "rank": 10,
-   "played": 17,
-   "gd": "1",
-   "points": 23,
-   "league_code": "NL2"
-  },
   "724": {
    "club_id": "724",
    "name": "FC Volendam",
+   "rank": 7,
+   "played": 17,
+   "gd": "7",
+   "points": 25,
+   "league_code": "NL2"
+  },
+  "1228": {
+   "club_id": "1228",
+   "name": "TOP Oss",
    "rank": 12,
-   "played": 16,
-   "gd": "6",
-   "points": 22,
+   "played": 17,
+   "gd": "1",
+   "points": 23,
    "league_code": "NL2"
   },
   "11368": {
@@ -146,10 +146,19 @@
    "points": 20,
    "league_code": "NL2"
   },
+  "3892": {
+   "club_id": "3892",
+   "name": "FC Eindhoven",
+   "rank": 16,
+   "played": 17,
+   "gd": "-10",
+   "points": 20,
+   "league_code": "NL2"
+  },
   "500": {
    "club_id": "500",
    "name": "Helmond Sport",
-   "rank": 16,
+   "rank": 17,
    "played": 17,
    "gd": "-5",
    "points": 18,
@@ -158,19 +167,10 @@
   "499": {
    "club_id": "499",
    "name": "Vitesse Arnhem",
-   "rank": 17,
+   "rank": 18,
    "played": 17,
    "gd": "-7",
    "points": 18,
-   "league_code": "NL2"
-  },
-  "3892": {
-   "club_id": "3892",
-   "name": "FC Eindhoven",
-   "rank": 18,
-   "played": 16,
-   "gd": "-11",
-   "points": 17,
    "league_code": "NL2"
   },
   "17596": {
@@ -292,22 +292,6 @@
     "is_gk": false
    }
   ],
-  "1304": [
-   {
-    "name": "Mario Engels",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 175000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Yvandro Borges Sanches",
-    "pos": "Sol Kanat",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 400000.0,
-    "is_gk": false
-   }
-  ],
   "8817": [
    {
     "name": "Mark Verkuijl",
@@ -351,6 +335,15 @@
     "is_gk": false
    }
   ],
+  "1304": [
+   {
+    "name": "Yvandro Borges Sanches",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
   "9715": [
    {
     "name": "Wessel Kuhn",
@@ -370,7 +363,17 @@
    }
   ]
  },
- "suspensions": {},
+ "suspensions": {
+  "1283": [
+   {
+    "name": "Stan van Manen",
+    "pos": "Santrafor",
+    "reason": "Sarı kart cezalısı",
+    "until": "",
+    "is_gk": false
+   }
+  ]
+ },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:34:50+00:00"
+ "fetched_utc": "2026-12-07T14:10:01+00:00"
 }

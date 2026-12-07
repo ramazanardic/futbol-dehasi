@@ -23,7 +23,7 @@
   "4172": {
    "club_id": "4172",
    "name": "Pisa Sporting Club",
-   "rank": 5,
+   "rank": 6,
    "played": 15,
    "gd": "5",
    "points": 23,
@@ -32,10 +32,10 @@
   "2331": {
    "club_id": "2331",
    "name": "US Avellino 1912",
-   "rank": 6,
-   "played": 14,
+   "rank": 5,
+   "played": 15,
    "gd": "8",
-   "points": 22,
+   "points": 23,
    "league_code": "IT2"
   },
   "3037": {
@@ -51,33 +51,33 @@
    "club_id": "749",
    "name": "Empoli FC",
    "rank": 20,
-   "played": 14,
+   "played": 15,
    "gd": "-13",
-   "points": 10,
+   "points": 11,
    "league_code": "IT2"
   },
   "4097": {
    "club_id": "4097",
    "name": "US Catanzaro",
-   "rank": 16,
-   "played": 14,
+   "rank": 15,
+   "played": 15,
    "gd": "-7",
-   "points": 15,
+   "points": 16,
    "league_code": "IT2"
   },
   "458": {
    "club_id": "458",
    "name": "Palermo FC",
-   "rank": 2,
-   "played": 14,
+   "rank": 1,
+   "played": 15,
    "gd": "16",
-   "points": 33,
+   "points": 34,
    "league_code": "IT2"
   },
   "5587": {
    "club_id": "5587",
    "name": "SS Juve Stabia",
-   "rank": 15,
+   "rank": 16,
    "played": 15,
    "gd": "-4",
    "points": 15,
@@ -86,7 +86,7 @@
   "1385": {
    "club_id": "1385",
    "name": "Modena FC",
-   "rank": 1,
+   "rank": 2,
    "played": 15,
    "gd": "18",
    "points": 33,
@@ -96,18 +96,18 @@
    "club_id": "276",
    "name": "Hellas Verona",
    "rank": 12,
-   "played": 14,
+   "played": 15,
    "gd": "3",
-   "points": 17,
+   "points": 18,
    "league_code": "IT2"
   },
   "20519": {
    "club_id": "20519",
    "name": "Virtus Entella",
    "rank": 18,
-   "played": 14,
+   "played": 15,
    "gd": "-5",
-   "points": 13,
+   "points": 14,
    "league_code": "IT2"
   },
   "408": {
@@ -123,9 +123,9 @@
    "club_id": "4554",
    "name": "FC Südtirol",
    "rank": 11,
-   "played": 14,
+   "played": 15,
    "gd": "-3",
-   "points": 18,
+   "points": 19,
    "league_code": "IT2"
   },
   "1429": {
@@ -168,9 +168,9 @@
    "club_id": "2239",
    "name": "US Cremonese",
    "rank": 10,
-   "played": 14,
+   "played": 15,
    "gd": "1",
-   "points": 18,
+   "points": 19,
    "league_code": "IT2"
   },
   "4255": {
@@ -221,13 +221,6 @@
     "reason": "Burkulma",
     "mv_eur": 750000.0,
     "is_gk": true
-   },
-   {
-    "name": "Francesco Conti",
-    "pos": "Merkez Orta Saha",
-    "reason": "Kas problemleri",
-    "mv_eur": 2000000.0,
-    "is_gk": false
    },
    {
     "name": "Karim Diop",
@@ -302,13 +295,6 @@
     "reason": "Alt baldır kas yırtığı",
     "mv_eur": 200000.0,
     "is_gk": true
-   },
-   {
-    "name": "Luca Di Maggio",
-    "pos": "Merkez Orta Saha",
-    "reason": "Alt baldır kas yırtığı",
-    "mv_eur": 1500000.0,
-    "is_gk": false
    },
    {
     "name": "Andrea Favilli",
@@ -516,26 +502,7 @@
    }
   ]
  },
- "suspensions": {
-  "4097": [
-   {
-    "name": "Ruggero Frosinini",
-    "pos": "Sağ Bek",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "2331": [
-   {
-    "name": "Michele Besaggio",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "7 Ara 2026",
-    "is_gk": false
-   }
-  ]
- },
+ "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:33:56+00:00"
+ "fetched_utc": "2026-12-07T14:09:08+00:00"
 }

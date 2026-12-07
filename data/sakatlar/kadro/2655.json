@@ -1,0 +1,374 @@
+{
+ "club_id": "2655",
+ "ok": true,
+ "max_minutes": 1440,
+ "num1_gk": "Riccardo Gagno",
+ "top_scorers": [
+  {
+   "name": "Tommaso Corazza",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 771,
+   "min_pct": 53.5
+  },
+  {
+   "name": "Nicola Rauti",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 669,
+   "min_pct": 46.5
+  },
+  {
+   "name": "Silvio Merkaj",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 952,
+   "min_pct": 66.1
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Nicola Rauti",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 669,
+   "min_pct": 46.5
+  },
+  {
+   "name": "Lorenzo Caferri",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1094,
+   "min_pct": 76.0
+  },
+  {
+   "name": "Filippo Costa",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 750,
+   "min_pct": 52.1
+  }
+ ],
+ "players": [
+  {
+   "name": "Riccardo Gagno",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 16,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1440,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Elia Tantalocchi",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Samuele Massolo",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Fabrizio Bagheria",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Mattia Basso",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Riccardo Marchizza",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 888,
+   "min_pct": 61.7
+  },
+  {
+   "name": "Giuseppe Cuomo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 792,
+   "min_pct": 55.0
+  },
+  {
+   "name": "Andrea Papetti",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 561,
+   "min_pct": 39.0
+  },
+  {
+   "name": "Thomas Sandon",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 648,
+   "min_pct": 45.0
+  },
+  {
+   "name": "Lorenzo Caferri",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1094,
+   "min_pct": 76.0
+  },
+  {
+   "name": "Maxime Leverbe",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 333,
+   "min_pct": 23.1
+  },
+  {
+   "name": "Filippo Costa",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 750,
+   "min_pct": 52.1
+  },
+  {
+   "name": "Nicolò Brighenti",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 877,
+   "min_pct": 60.9
+  },
+  {
+   "name": "Matteo Vescovi",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 122,
+   "min_pct": 8.5
+  },
+  {
+   "name": "Tommaso Corazza",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 771,
+   "min_pct": 53.5
+  },
+  {
+   "name": "Marco Carraro",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 604,
+   "min_pct": 41.9
+  },
+  {
+   "name": "Alessandro Pietrelli",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 390,
+   "min_pct": 27.1
+  },
+  {
+   "name": "Giulio Pellizzari",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 686,
+   "min_pct": 47.6
+  },
+  {
+   "name": "Alessandro Bellemo",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 842,
+   "min_pct": 58.5
+  },
+  {
+   "name": "Loris Zonta",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 845,
+   "min_pct": 58.7
+  },
+  {
+   "name": "Mattia Valoti",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 693,
+   "min_pct": 48.1
+  },
+  {
+   "name": "Armand Rada",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 158,
+   "min_pct": 11.0
+  },
+  {
+   "name": "Raul Talarico",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 201,
+   "min_pct": 14.0
+  },
+  {
+   "name": "Ettore Broggian",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Silvio Merkaj",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 952,
+   "min_pct": 66.1
+  },
+  {
+   "name": "Filippo Alessio",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 466,
+   "min_pct": 32.4
+  },
+  {
+   "name": "Gabriele Moncini",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 526,
+   "min_pct": 36.5
+  },
+  {
+   "name": "Nicola Rauti",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 669,
+   "min_pct": 46.5
+  },
+  {
+   "name": "Claudio Morra",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 480,
+   "min_pct": 33.3
+  },
+  {
+   "name": "Frank Tsadjout",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-07T14:13:19+00:00"
+}

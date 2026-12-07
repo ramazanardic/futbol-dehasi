@@ -6,9 +6,9 @@
    "club_id": "931",
    "name": "Fulham FC",
    "rank": 16,
-   "played": 13,
+   "played": 14,
    "gd": "-3",
-   "points": 12,
+   "points": 13,
    "league_code": "GB1"
   },
   "1237": {
@@ -33,36 +33,36 @@
    "club_id": "11",
    "name": "Arsenal",
    "rank": 1,
-   "played": 13,
+   "played": 14,
    "gd": "10",
-   "points": 30,
+   "points": 31,
+   "league_code": "GB1"
+  },
+  "1148": {
+   "club_id": "1148",
+   "name": "Brentford FC",
+   "rank": 6,
+   "played": 14,
+   "gd": "13",
+   "points": 22,
    "league_code": "GB1"
   },
   "762": {
    "club_id": "762",
    "name": "Newcastle United",
-   "rank": 11,
-   "played": 13,
-   "gd": "-1",
+   "rank": 12,
+   "played": 14,
+   "gd": "-2",
    "points": 19,
    "league_code": "GB1"
   },
   "289": {
    "club_id": "289",
    "name": "Sunderland AFC",
-   "rank": 19,
-   "played": 13,
-   "gd": "-12",
-   "points": 9,
-   "league_code": "GB1"
-  },
-  "148": {
-   "club_id": "148",
-   "name": "Tottenham Hotspur",
-   "rank": 10,
-   "played": 13,
-   "gd": "3",
-   "points": 19,
+   "rank": 18,
+   "played": 14,
+   "gd": "-11",
+   "points": 12,
    "league_code": "GB1"
   },
   "281": {
@@ -72,6 +72,15 @@
    "played": 14,
    "gd": "10",
    "points": 27,
+   "league_code": "GB1"
+  },
+  "148": {
+   "club_id": "148",
+   "name": "Tottenham Hotspur",
+   "rank": 10,
+   "played": 14,
+   "gd": "3",
+   "points": 20,
    "league_code": "GB1"
   },
   "3008": {
@@ -110,15 +119,6 @@
    "points": 22,
    "league_code": "GB1"
   },
-  "1148": {
-   "club_id": "1148",
-   "name": "Brentford FC",
-   "rank": 6,
-   "played": 14,
-   "gd": "13",
-   "points": 22,
-   "league_code": "GB1"
-  },
   "990": {
    "club_id": "990",
    "name": "Coventry City",
@@ -131,7 +131,7 @@
   "985": {
    "club_id": "985",
    "name": "Manchester United",
-   "rank": 18,
+   "rank": 19,
    "played": 14,
    "gd": "-12",
    "points": 11,
@@ -149,7 +149,7 @@
   "405": {
    "club_id": "405",
    "name": "Aston Villa",
-   "rank": 12,
+   "rank": 11,
    "played": 14,
    "gd": "-2",
    "points": 19,
@@ -168,9 +168,9 @@
    "club_id": "29",
    "name": "Everton FC",
    "rank": 13,
-   "played": 13,
+   "played": 14,
    "gd": "-3",
-   "points": 17,
+   "points": 18,
    "league_code": "GB1"
   },
   "677": {
@@ -186,10 +186,38 @@
  "injuries": {
   "931": [
    {
+    "name": "Ryan Sessegnon",
+    "pos": "Sol Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 22000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Hugo Larsson",
+    "pos": "Merkez Orta Saha",
+    "reason": "Yaralanma",
+    "mv_eur": 23000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Josh King",
+    "pos": "On Numara",
+    "reason": "Yaralanma",
+    "mv_eur": 40000000.0,
+    "is_gk": false
+   },
+   {
     "name": "Oscar Bobb",
     "pos": "Sağ Kanat",
     "reason": "Kasık sakatlığı",
     "mv_eur": 28000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Emile Smith Rowe",
+    "pos": "On Numara",
+    "reason": "Bel problemleri",
+    "mv_eur": 17000000.0,
     "is_gk": false
    },
    {
@@ -276,6 +304,22 @@
     "is_gk": false
    }
   ],
+  "1148": [
+   {
+    "name": "Nathan Collins",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 30000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Aaron Hickey",
+    "pos": "Sağ Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   }
+  ],
   "762": [
    {
     "name": "Ewen Jaouen",
@@ -322,6 +366,22 @@
     "is_gk": false
    }
   ],
+  "281": [
+   {
+    "name": "Matheus Nunes",
+    "pos": "Sağ Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 45000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Antoine Semenyo",
+    "pos": "Sağ Kanat",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 80000000.0,
+    "is_gk": false
+   }
+  ],
   "148": [
    {
     "name": "Mathys Tel",
@@ -349,22 +409,6 @@
     "pos": "Sol Kanat",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 18000000.0,
-    "is_gk": false
-   }
-  ],
-  "281": [
-   {
-    "name": "Matheus Nunes",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 45000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Antoine Semenyo",
-    "pos": "Sağ Kanat",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 80000000.0,
     "is_gk": false
    }
   ],
@@ -432,13 +476,6 @@
     "is_gk": false
    },
    {
-    "name": "Jorrel Hato",
-    "pos": "Sol Bek",
-    "reason": "Sırt problemleri",
-    "mv_eur": 45000000.0,
-    "is_gk": false
-   },
-   {
     "name": "Reece James",
     "pos": "Sağ Bek",
     "reason": "Diz ameliyatı",
@@ -450,15 +487,6 @@
     "pos": "Sol Kanat",
     "reason": "Ayak bileği sakatlığı",
     "mv_eur": 25000000.0,
-    "is_gk": false
-   }
-  ],
-  "1148": [
-   {
-    "name": "Rico Henry",
-    "pos": "Sol Bek",
-    "reason": "Kalça sakatlığı",
-    "mv_eur": 10000000.0,
     "is_gk": false
    }
   ],
@@ -531,8 +559,17 @@
     "until": "",
     "is_gk": false
    }
+  ],
+  "931": [
+   {
+    "name": "Calvin Bassey",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "13 Ara 2026",
+    "is_gk": false
+   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-06T12:32:44+00:00"
+ "fetched_utc": "2026-12-07T14:07:55+00:00"
 }

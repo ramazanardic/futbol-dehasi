@@ -1,0 +1,404 @@
+{
+ "club_id": "1025",
+ "ok": true,
+ "max_minutes": 1260,
+ "num1_gk": "Lukasz Skorupski",
+ "top_scorers": [
+  {
+   "name": "Tommaso Pobega",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 1002,
+   "min_pct": 79.5
+  },
+  {
+   "name": "Samuel Mbangula",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 261,
+   "min_pct": 20.7
+  },
+  {
+   "name": "Federico Bernardeschi",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 944,
+   "min_pct": 74.9
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Juan Miranda",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 768,
+   "min_pct": 61.0
+  },
+  {
+   "name": "Nicolò Cambiaghi",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1008,
+   "min_pct": 80.0
+  },
+  {
+   "name": "Jens Odgaard",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 767,
+   "min_pct": 60.9
+  }
+ ],
+ "players": [
+  {
+   "name": "Massimo Pessina",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 14.3
+  },
+  {
+   "name": "Lukasz Skorupski",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1080,
+   "min_pct": 85.7
+  },
+  {
+   "name": "Ukko Happonen",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Matteo Franceschelli",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Giacomo Giacomone",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Arthur Theate",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 898,
+   "min_pct": 71.3
+  },
+  {
+   "name": "Torbjørn Heggem",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 570,
+   "min_pct": 45.2
+  },
+  {
+   "name": "Juan Miranda",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 768,
+   "min_pct": 61.0
+  },
+  {
+   "name": "Martin Vitík",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 183,
+   "min_pct": 14.5
+  },
+  {
+   "name": "Emil Holm",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 279,
+   "min_pct": 22.1
+  },
+  {
+   "name": "Eivind Helland",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 349,
+   "min_pct": 27.7
+  },
+  {
+   "name": "Nadir Zortea",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 903,
+   "min_pct": 71.7
+  },
+  {
+   "name": "Nicolò Casale",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 768,
+   "min_pct": 61.0
+  },
+  {
+   "name": "Rahim Alhassane",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 383,
+   "min_pct": 30.4
+  },
+  {
+   "name": "Matteo Darmian",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 641,
+   "min_pct": 50.9
+  },
+  {
+   "name": "Lorenzo De Silvestri",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 32,
+   "min_pct": 2.5
+  },
+  {
+   "name": "Lewis Ferguson",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1260,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Jens Odgaard",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 767,
+   "min_pct": 60.9
+  },
+  {
+   "name": "Mikel Amondarain",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 122,
+   "min_pct": 9.7
+  },
+  {
+   "name": "Tommaso Pobega",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 1002,
+   "min_pct": 79.5
+  },
+  {
+   "name": "Nikola Moro",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 106,
+   "min_pct": 8.4
+  },
+  {
+   "name": "Oussama El Azzouzi",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 123,
+   "min_pct": 9.8
+  },
+  {
+   "name": "Marco Libra",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 94,
+   "min_pct": 7.5
+  },
+  {
+   "name": "Kwesi Sorotu Badori",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Luca Lo Monaco",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jonathan Rowe",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 30,
+   "min_pct": 2.4
+  },
+  {
+   "name": "Roberto Piccoli",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 536,
+   "min_pct": 42.5
+  },
+  {
+   "name": "Riccardo Orsolini",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 372,
+   "min_pct": 29.5
+  },
+  {
+   "name": "Artem Dovbyk",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 105,
+   "min_pct": 8.3
+  },
+  {
+   "name": "Nicolò Cambiaghi",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1008,
+   "min_pct": 80.0
+  },
+  {
+   "name": "Samuel Mbangula",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 261,
+   "min_pct": 20.7
+  },
+  {
+   "name": "Jay Enem",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 96,
+   "min_pct": 7.6
+  },
+  {
+   "name": "Federico Bernardeschi",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 944,
+   "min_pct": 74.9
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-07T14:13:05+00:00"
+}

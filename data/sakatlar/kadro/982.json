@@ -1,0 +1,404 @@
+{
+ "club_id": "982",
+ "ok": true,
+ "max_minutes": 1215,
+ "num1_gk": "Renato Marin",
+ "top_scorers": [
+  {
+   "name": "Miguel Baeza",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 990,
+   "min_pct": 81.5
+  },
+  {
+   "name": "Matchoi Djaló",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 426,
+   "min_pct": 35.1
+  },
+  {
+   "name": "Njoya Abdel",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 547,
+   "min_pct": 45.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Miguel Baeza",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 990,
+   "min_pct": 81.5
+  },
+  {
+   "name": "Léo Santos",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 405,
+   "min_pct": 33.3
+  },
+  {
+   "name": "Liziero",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 354,
+   "min_pct": 29.1
+  }
+ ],
+ "players": [
+  {
+   "name": "Renato Marin",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1170,
+   "min_pct": 96.3
+  },
+  {
+   "name": "João Gonçalves",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 7.4
+  },
+  {
+   "name": "Kevyn",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Zé Vítor",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1215,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Léo Santos",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 405,
+   "min_pct": 33.3
+  },
+  {
+   "name": "Ulisses",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Wesley Gasolina",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 519,
+   "min_pct": 42.7
+  },
+  {
+   "name": "José Gomes",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 76,
+   "min_pct": 6.3
+  },
+  {
+   "name": "Daniel de la Cruz",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 143,
+   "min_pct": 11.8
+  },
+  {
+   "name": "Ivanildo Fernandes",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 135,
+   "min_pct": 11.1
+  },
+  {
+   "name": "Chico Gonçalves",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 810,
+   "min_pct": 66.7
+  },
+  {
+   "name": "Matias Silva",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Matheus Dias",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1019,
+   "min_pct": 83.9
+  },
+  {
+   "name": "Liziero",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 354,
+   "min_pct": 29.1
+  },
+  {
+   "name": "Daniel Jr",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 524,
+   "min_pct": 43.1
+  },
+  {
+   "name": "Chiheb Labidi",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 693,
+   "min_pct": 57.0
+  },
+  {
+   "name": "Matchoi Djaló",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 426,
+   "min_pct": 35.1
+  },
+  {
+   "name": "William Kokolo",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 936,
+   "min_pct": 77.0
+  },
+  {
+   "name": "Filipe Soares",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 249,
+   "min_pct": 20.5
+  },
+  {
+   "name": "Miguel Baeza",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 990,
+   "min_pct": 81.5
+  },
+  {
+   "name": "Mateus Iseppe",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 10,
+   "min_pct": 0.8
+  },
+  {
+   "name": "Joel Silva",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 72,
+   "min_pct": 5.9
+  },
+  {
+   "name": "Danel Dongmo",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 182,
+   "min_pct": 15.0
+  },
+  {
+   "name": "Deivison",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 319,
+   "min_pct": 26.3
+  },
+  {
+   "name": "Josué Souza",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Min-kyu Song",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 625,
+   "min_pct": 51.4
+  },
+  {
+   "name": "Allen Obando",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 267,
+   "min_pct": 22.0
+  },
+  {
+   "name": "Njoya Abdel",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 547,
+   "min_pct": 45.0
+  },
+  {
+   "name": "Stavros Gavriel",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 538,
+   "min_pct": 44.3
+  },
+  {
+   "name": "Fernando Nava",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 40,
+   "min_pct": 3.3
+  },
+  {
+   "name": "Pablo Ruan",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 673,
+   "min_pct": 55.4
+  },
+  {
+   "name": "Markus Jensen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 820,
+   "min_pct": 67.5
+  },
+  {
+   "name": "Watts",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-07T14:14:51+00:00"
+}
