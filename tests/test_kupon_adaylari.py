@@ -2,6 +2,7 @@ import json
 from datetime import datetime, timedelta, timezone
 
 import kupon_adaylari as ranked
+from kupon_paketi import PACKAGE
 from quantfoot.evaluation.research_binding import match_basis
 
 
@@ -33,7 +34,13 @@ def test_reports_missing_evidence_and_prior_only_without_inventing_odds(tmp_path
     ranked.render_candidates(tmp_path, now)
     text = (tmp_path / "bahis_turu_adaylari.md").read_text(encoding="utf-8")
     scope = json.loads((tmp_path / "bahis_turu_arastirma_kapsami.json").read_text(encoding="utf-8"))
-    assert text.count("## ") == 9
+    normal_sections = [row[4] for row in PACKAGE]
+    assert len(normal_sections) == len(set(normal_sections)) == 9
+    assert [line[3:] for line in text.splitlines() if line.startswith("## ")] == [
+        *normal_sections,
+        "Özel analiz: maçın net skoru",
+        "Özel analiz: 6+ gol (5,5 Üst)",
+    ]
     assert "## Maç sonu beraberlik" in text and "· MS 0 ·" in text
     assert "simülasyon %99" not in text and "Yüzde üretilmedi" in text
     assert len(scope["maclar"]) == 4 and any("başlama saati" in m["durum"] for m in scope["maclar"])
