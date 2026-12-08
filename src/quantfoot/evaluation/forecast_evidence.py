@@ -23,7 +23,7 @@ def _record_hash(rec: dict) -> str:
 
 
 def _latest(records: dict, cutoff: dt.datetime) -> dict[str, dict]:
-    out: dict[str, dict] = {}
+    out: dict[str, tuple[dt.datetime, dict]] = {}
     for rec in records.values():
         snapshot = rec.get("snapshot")
         if not isinstance(snapshot, dict) or rec.get("sha256") != _record_hash(rec):
@@ -34,9 +34,9 @@ def _latest(records: dict, cutoff: dt.datetime) -> dict[str, dict]:
         if not (isinstance(code, str) and code.isdigit() and seen and kickoff and seen < kickoff and seen <= cutoff):
             continue
         prior = out.get(code)
-        if prior is None or (rec["recorded_at"], rec["id"]) > (prior["recorded_at"], prior["id"]):
-            out[code] = rec
-    return out
+        if prior is None or (seen, rec["id"]) > (prior[0], prior[1]["id"]):
+            out[code] = (seen, rec)
+    return {code: rec for code, (_seen, rec) in out.items()}
 
 
 @_serial_ledger

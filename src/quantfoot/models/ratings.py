@@ -45,6 +45,8 @@ class CausalRatingEngine:
         if gap >= self.offseason_days:
             center = TIER_ELO_CENTERS.get(div, 1500.0) if div is not None else 1500.0
             self.elo[team] = center + self.reversion_factor * (self.get_elo(team, div=div) - center)
+            if div is not None:
+                self.last_div[team] = div
             ph, pa = self.get_pi(team)
             self.pi_h[team] = self.reversion_factor * ph
             self.pi_a[team] = self.reversion_factor * pa

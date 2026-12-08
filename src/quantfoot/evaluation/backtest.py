@@ -490,7 +490,7 @@ def run_walk_forward_backtest(
                     )
         pending.append((max(timing[1] for timing in clocks), day_rows))
 
-    rdf = pd.DataFrame(records).sort_values("MatchDate").reset_index(drop=True)
+    rdf = pd.DataFrame(records).sort_values("MatchDate", kind="mergesort").reset_index(drop=True)
     test_ts = pd.Timestamp(test_start)
     cal_df = rdf[rdf["MatchDate"] < test_ts].reset_index(drop=True)
     test_df = rdf[rdf["MatchDate"] >= test_ts].reset_index(drop=True)
@@ -498,7 +498,9 @@ def run_walk_forward_backtest(
 
     # Expanding yearly causal refit of FundamentalEnsemble strictly < season_start
     if expanding_refit:
-        season_cuts = [test_start, "2022-08-01", "2023-08-01", "2024-08-01", "2025-08-01", "2099-01-01"]
+        max_year = int(test_df["MatchDate"].max().year) if len(test_df) else int(test_ts.year)
+        first_aug_year = int(test_ts.year) + (1 if test_ts >= pd.Timestamp(f"{test_ts.year}-08-01") else 0)
+        season_cuts = [test_start] + [f"{yr}-08-01" for yr in range(first_aug_year, max_year + 2)] + ["2099-01-01"]
         comp_chunks: dict[str, np.ndarray] = {}
         ensemble = FundamentalEnsemble()
         for idx in range(len(season_cuts) - 1):

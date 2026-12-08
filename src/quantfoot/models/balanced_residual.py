@@ -225,4 +225,10 @@ def predict_balanced_residual(
     raw = np.clip(raw, -0.40, 0.40)
     log_p = np.log(np.array([base], dtype=float))
     p_out = _softmax(log_p + alpha * raw)[0]
-    return (round(float(p_out[0]), 5), round(float(p_out[1]), 5), round(float(p_out[2]), 5))
+    scaled = [float(p_out[0]) * 100_000, float(p_out[1]) * 100_000, float(p_out[2]) * 100_000]
+    floors = [int(math.floor(v)) for v in scaled]
+    rem = 100_000 - sum(floors)
+    order = sorted(range(3), key=lambda i: scaled[i] - floors[i], reverse=True)
+    for i in range(max(0, rem)):
+        floors[order[i % 3]] += 1
+    return (floors[0] / 100_000.0, floors[1] / 100_000.0, floors[2] / 100_000.0)

@@ -302,17 +302,21 @@ class CornerCardRatings:
     def update(self, home: str, away: str, division: str | None, hc: float, ac: float, hy: float, ay: float) -> None:
         b = league_baseline(division)
         a = self.alpha
-        # Observed ratio divided by the opponent's current effect isolates each team's own effect.
+        # Snapshot pre-match ratings so attack/defense updates are simultaneous and order-independent.
         if np.isfinite(hc) and np.isfinite(ac):
-            self.corner_att[home] += a * (hc / (b[0] * self.corner_def[away]) - self.corner_att[home])
-            self.corner_att[away] += a * (ac / (b[1] * self.corner_def[home]) - self.corner_att[away])
-            self.corner_def[away] += a * (hc / (b[0] * self.corner_att[home]) - self.corner_def[away])
-            self.corner_def[home] += a * (ac / (b[1] * self.corner_att[away]) - self.corner_def[home])
+            att_h, att_a = self.corner_att[home], self.corner_att[away]
+            def_h, def_a = self.corner_def[home], self.corner_def[away]
+            self.corner_att[home] = att_h + a * (hc / (b[0] * def_a) - att_h)
+            self.corner_att[away] = att_a + a * (ac / (b[1] * def_h) - att_a)
+            self.corner_def[away] = def_a + a * (hc / (b[0] * att_h) - def_a)
+            self.corner_def[home] = def_h + a * (ac / (b[1] * att_a) - def_h)
         if np.isfinite(hy) and np.isfinite(ay):
-            self.yellow_rec[home] += a * (hy / (b[4] * self.yellow_prov[away]) - self.yellow_rec[home])
-            self.yellow_rec[away] += a * (ay / (b[5] * self.yellow_prov[home]) - self.yellow_rec[away])
-            self.yellow_prov[away] += a * (hy / (b[4] * self.yellow_rec[home]) - self.yellow_prov[away])
-            self.yellow_prov[home] += a * (ay / (b[5] * self.yellow_rec[away]) - self.yellow_prov[home])
+            rec_h, rec_a = self.yellow_rec[home], self.yellow_rec[away]
+            prov_h, prov_a = self.yellow_prov[home], self.yellow_prov[away]
+            self.yellow_rec[home] = rec_h + a * (hy / (b[4] * prov_a) - rec_h)
+            self.yellow_rec[away] = rec_a + a * (ay / (b[5] * prov_h) - rec_a)
+            self.yellow_prov[away] = prov_a + a * (hy / (b[4] * rec_h) - prov_a)
+            self.yellow_prov[home] = prov_h + a * (ay / (b[5] * rec_a) - prov_h)
         for d in (self.corner_att, self.corner_def, self.yellow_rec, self.yellow_prov):
             for t in (home, away):
                 d[t] = float(np.clip(d[t], 0.4, 2.5))

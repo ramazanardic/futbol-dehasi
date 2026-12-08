@@ -122,6 +122,11 @@ class GASPoissonModel:
         comp_weight: float = 1.0,
     ) -> None:
         """Update attack, defense, league goal baseline, and dynamic home advantage."""
+        if match_date is not None:
+            for team in (home, away):
+                prev = self.last_date.get(team)
+                if prev is not None and match_date < prev:
+                    raise ValueError(f"GASPoissonModel.update requires chronological order ({team}: {match_date} < {prev})")
         self._apply_offseason_reversion(home, match_date)
         self._apply_offseason_reversion(away, match_date)
 

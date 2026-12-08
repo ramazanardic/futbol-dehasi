@@ -119,7 +119,7 @@ açıkça söyle; kuralları gevşeterek hedefe ulaşma.
   tablosunda diğer olasılıklar da görünür. Kupon uygunluğu kendi denetiminde belirlenir.
 - Varsayılan kupon taraması doğrudan fiyatları ve mevcut model, değer ve güven filtrelerini geçen türetilmiş fiyatları
   değerlendirir. Kupon önerisine yalnız seçilen modun kurallarını ve son canlı denetimi geçen en uygun bacaklar girer.
-  Banko kuralları §3’teki ve [KURALLAR.md](../KURALLAR.md)’deki gibidir: **2–5 maç (en çok 6)**, toplam oran tavanı yok (4 Ara). Kurallara uyan kupon yoksa **dürüst ret** verilir; kural gevşetilmez. Bahis işlemi için kullanıcının açık onayı gerekir.
+  Banko kuralları §3’teki, [PAZAR_POLITIKASI.md](PAZAR_POLITIKASI.md)’deki ve `src/quantfoot/coupons/coupon_rules.py` içindeki gibidir: **2–5 maç (en çok 6)**, toplam oran tavanı yok (4 Ara). Kurallara uyan kupon yoksa **dürüst ret** verilir; kural gevşetilmez. Bahis işlemi için kullanıcının açık onayı gerekir.
 
 ## 2. Olasılık kalibrasyonu ve v3 kök-neden kalkanları
 
@@ -143,9 +143,7 @@ açıkça söyle; kuralları gevşeterek hedefe ulaşma.
 
 ## 3. Kupon aracının mevcut ayarları
 
-**Tek kaynak: [KURALLAR.md](../KURALLAR.md).** Bacak olasılığı, oran aralığı, maç başına tek bacak, bacak sayısı, toplam oran
-sınırı, tüm bahis ailelerinin değerlendirilmesi, dürüst ret ve şeffaflık kuralları orada tablo olarak
-durur ve `tests/test_ramazan_kurallari.py` ile kilitlidir; bu belgede kopyalanmaz (eski kopya KURALLAR.md ile ayrışıyordu).
+**Genel çalışma ilkeleri: [KURALLAR.md](../KURALLAR.md).** Sayısal kupon eşikleri, oran aralığı, maç başına tek bacak, bacak sayısı ve tüm bahis ailelerinin değerlendirilmesi [PAZAR_POLITIKASI.md](PAZAR_POLITIKASI.md) ile `src/quantfoot/coupons/coupon_rules.py` içinde tanımlı ve `tests/test_ramazan_kurallari.py` ile kilitlidir (eski kopyalar arasındaki çelişki giderilmiştir).
 Ek olarak: aynı tercih iki kupona konmaz (`PortfolioExposureGuard` + `audit_coupons`) ve kullanıcı açıkça onaylamadan
 bahis oynanmaz, para yatırılmaz/çekilmez, kupon bozdurulmaz; oynamadan önce oranlar yeniden kontrol edilir.
 

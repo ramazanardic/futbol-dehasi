@@ -164,7 +164,7 @@ def _verdict_class(v: str) -> str:
     return next((c for c, _ in VERDICT_CLASSES if (v or "").startswith(c)), "?")
 
 
-def research_verdicts(ai_dir: Path, results: dict[int, dict]) -> dict[str, dict]:
+def research_verdicts(ai_dir: Path, results: dict[int, dict], *, date: str | None = None) -> dict[str, dict]:
     """Settled legs of the AI's deep-research files (coupon legs and the day's researched picks) grouped by verdict:
     did ⚠ legs really lose more often?"""
     out: dict[str, dict] = {}
@@ -174,7 +174,11 @@ def research_verdicts(ai_dir: Path, results: dict[int, dict]) -> dict[str, dict]
         if not path.exists():
             continue
         for row in json.loads(path.read_text(encoding="utf-8")):
+            if date and forecast_timing(row, date) == "late":
+                continue
             res = results.get(int(row["code"])) if str(row.get("code", "")).isdigit() else None
+            if res is None or not result_matches_fixture(row, res):
+                continue
             legs = [x for x in row.get("legs") or [] if (str(row.get("code")), str(x.get("name"))) not in seen]
             seen |= {(str(row.get("code")), str(x.get("name"))) for x in legs}
             _count(out, legs, res)
@@ -207,7 +211,7 @@ def clv_of(ai_dir: Path) -> dict | None:
 SIM_CLASSES = ("üçlü onay", "kısmi onay", "çelişki", "eksik kanıt")
 
 
-def simulation_verdicts(ai_dir: Path, results: dict[int, dict]) -> dict[str, dict]:
+def simulation_verdicts(ai_dir: Path, results: dict[int, dict], *, date: str | None = None) -> dict[str, dict]:
     """Settled bets of the AI's simulation file (scripts/simulasyon.py) by verdict: do triple-confirmed bets really
     win as often as priced, and do 'çelişki' bets lose more?"""
     path = ai_dir / "simulasyon.json"
@@ -215,9 +219,13 @@ def simulation_verdicts(ai_dir: Path, results: dict[int, dict]) -> dict[str, dic
     if not path.exists():
         return out
     for row in json.loads(path.read_text(encoding="utf-8")):
+        if date and forecast_timing(row, date) == "late":
+            continue
         res = results.get(int(row["code"])) if str(row.get("code", "")).isdigit() else None
+        if res is None or not result_matches_fixture(row, res):
+            continue
         for b in row.get("bets") or []:
-            won = _settle(b.get("name"), res or {})
+            won = _settle(b.get("name"), res)
             if won is None:
                 continue
             g = out.setdefault(b["verdict"], {"n": 0, "won": 0, "p_sum": 0.0, "p_n": 0, "h_sum": 0.0, "h_n": 0})
@@ -365,8 +373,8 @@ def evaluate(date: str, results: dict[int, dict] | None = None) -> dict:
                          "lost_legs": [f"{x['match']} — {x['sel']}" for x in v if not x["won"]]} for k, v in sorted(settled.items())],
             "coupons_open": len(coupons) - len(settled),
             "biggest_misses": [{"p": p, "match": m, "pick": s, "score": sc} for p, m, s, sc in sorted(misses, reverse=True)[:10]],
-            "research_verdicts": research_verdicts(TAHMIN / ai / date, results),
-            "simulation_verdicts": simulation_verdicts(TAHMIN / ai / date, results),
+            "research_verdicts": research_verdicts(TAHMIN / ai / date, results, date=date),
+            "simulation_verdicts": simulation_verdicts(TAHMIN / ai / date, results, date=date),
             "clv": clv_of(TAHMIN / ai / date),
         }
     return report

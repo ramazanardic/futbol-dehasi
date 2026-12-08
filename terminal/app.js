@@ -374,36 +374,12 @@ function openMatch(match) {
   get("match-dialog").showModal();
 }
 
-function poisson(mean) {
-  const values = [Math.exp(-mean)];
-  for (let i = 1; i <= 30; i++) values.push(values[i-1] * mean / i);
-  return values;
-}
-
 function model(homeXg, awayXg) {
-  const scores = [];
-  const home = poisson(homeXg), away = poisson(awayXg);
-  for (const [h,p] of home.entries()) {
-    for (const [a,q] of away.entries()) scores.push({h,a,p:p*q});
+  const dc = globalThis.QuantFootDixonColes;
+  if (dc && typeof dc.dixonColesModel === "function") {
+    return dc.dixonColesModel(homeXg, awayXg, { formatLine: line => format.format(line) });
   }
-  const mass = scores.reduce((sum,s) => sum + s.p,0);
-  const chance = rule => Math.min(1, scores.reduce((sum,s) => rule(s.h,s.a) ? sum + s.p : sum,0)/mass);
-  const selections = [
-    ["MS 1","Maç sonucu",chance((h,a) => h>a)], ["MS X","Maç sonucu",chance((h,a) => h===a)], ["MS 2","Maç sonucu",chance((h,a) => h<a)],
-    ["KG Var","Karşılıklı gol",chance((h,a) => h>0&&a>0)], ["KG Yok","Karşılıklı gol",chance((h,a) => h===0||a===0)]
-  ];
-  for (const line of [1.5,2.5,3.5]) {
-    const label = format.format(line);
-    selections.push([label+" Alt","Alt/Üst",chance((h,a) => h+a<line)], [label+" Üst","Alt/Üst",chance((h,a) => h+a>line)]);
-  }
-  for (const line of [0.5,1.5,2.5]) {
-    const label = format.format(line);
-    for (const [team,fn] of [["Ev sahibi", (h,a) => h],["Deplasman",(h,a) => a]]) {
-      const family = team + " golleri";
-      selections.push([team+" "+label+" Alt",family,chance((h,a)=>fn(h,a)<line)], [team+" "+label+" Üst",family,chance((h,a)=>fn(h,a)>line)]);
-    }
-  }
-  return {selections:selections.map(([name,family,p])=>({name,family,p,odds:null})), scores:scores.sort((a,b)=>b.p-a.p).slice(0,4)};
+  throw new Error("Dixon-Coles simülasyon modülü yüklenemedi.");
 }
 
 function renderSimulation(event) {
@@ -415,10 +391,11 @@ function renderSimulation(event) {
     return;
   }
   get("sim-message").textContent = "";
-  const {selections,scores} = model(a,b);
+  const {selections, scores, rho} = model(a,b);
   const scoreTags = scores.filter(s=>s.p>0).map(s => '<span class="tag">' + s.h + "–" + s.a + " · " + pct(s.p) + '</span>').join("");
+  const rhoLabel = rho ? " · Dixon-Coles ρ = " + display(rho) : " · Poisson";
   get("sim-result").innerHTML = '<h2>' + escapeHtml(home) + ' – ' + escapeHtml(away) + '</h2><p class="muted">Manuel xG · ' +
-    display(a) + ' / ' + display(b) + '</p><div class="tags">' + scoreTags + '</div><h3 class="section-space">En yüksek 5 bahis ailesi</h3>' +
+    display(a) + ' / ' + display(b) + rhoLabel + '</p><div class="tags">' + scoreTags + '</div><h3 class="section-space">En yüksek 5 bahis ailesi</h3>' +
     probList(topFamilies(selections)) + '<h3 class="section-space">Hesaplanan tüm seçimler</h3>' + familyDetails(selections, false);
 }
 

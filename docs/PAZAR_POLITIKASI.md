@@ -32,9 +32,9 @@ Ev/Dep 0.5/1.5/2.5 Üst: her modda P ≥ 0,70; ölçülen eşik ve kapalı lig (
 Ölçüm (2025-07+, P ≥ 0,70): Ev 0.5 Üst 7626 / %81,1 (+0,7), Ev 1.5 Üst 444 / %78,1 (+1,3), Dep 0.5 Üst 4610 / %78,6 (+0,7),
 Dep 1.5 Üst 123 / %71,5 (−3,4). Ev/Dep 2.5 Üst örnek az → mevcut kural. Takım golü Alt ve diğer yasaklar aynen.
 
-## 2c. KG Var banko dışı açıldı (29 Kas, t287u)
+## 2c. Tarihsel not: KG Var banko dışı açıldı (29 Kas, t287u; 4 Ara ile banko yasağı kaldırıldı)
 
-Hedef oranlı kupon ve tekli listede P ≥ 0,60 (doğrulama 1469 / %61,8 / −1,6). Banko'da yasak (P ≥ 0,70: 50 / %58 / −14,2).
+29 Kasım ölçümünde hedef oranlı kupon ve tekli listede P ≥ 0,60 (doğrulama 1469 / %61,8 / −1,6), bankoda yasak olarak kaydedilmişti (P ≥ 0,70: 50 / %58 / −14,2). **4 Aralık güncellemesiyle** bahis ailesi bazında yasaklar kaldırıldığından KG Var banko havuzunda da sayısal kalibrasyon ve eşik kontrolüyle değerlendirilir.
 Not: KG Var "zor pazar" sayılır; doğrudan fiyatlıysa havuza girmesi için kalibre fiyat üstünde +%3 marj ister (21 Kas kuralı).
 
 ## 3. Güncel bilgi mi, arşiv mi? (sade dille)

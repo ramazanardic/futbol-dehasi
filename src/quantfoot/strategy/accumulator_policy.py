@@ -117,18 +117,15 @@ def margin_compounding_table(leg_ev: float, max_legs: int = 10) -> list[tuple[in
 
 
 def coupon_kelly_fraction(ev_: CouponEvaluation, cfg: PolicyConfig = PolicyConfig()) -> float:
-    """Kupon tek bir ikili bahis gibi: f* = (P·O − 1)/(O − 1); Baker-McHale küçültmesi ve tavan."""
-    o, p = ev_.odds, ev_.prob
-    if o <= 1.0 or p <= 0.0:
-        return 0.0
-    edge = p * o - 1.0
-    if edge <= 0.0:
-        return 0.0
-    full = edge / (o - 1.0)
-    p_sd = p * ev_.log_prob_sd
-    sigma_edge = o * p_sd
-    shrink = edge * edge / (edge * edge + sigma_edge * sigma_edge) if sigma_edge > 0 else 1.0
-    return float(min(cfg.kelly_multiplier * full * shrink, cfg.max_stake_frac))
+    """Kupon tek bir ikili bahis gibi: Baker-McHale küçültmeli kesirli Kelly ve tavan."""
+    p_sd = min(1.0, max(0.0, ev_.prob * ev_.log_prob_sd))
+    return baker_mchale_kelly_fraction(
+        ev_.prob,
+        ev_.odds,
+        prob_std=p_sd,
+        multiplier=cfg.kelly_multiplier,
+        max_stake=cfg.max_stake_frac,
+    )
 
 
 def check_coupon(legs: Sequence[Leg], cfg: PolicyConfig = PolicyConfig(),

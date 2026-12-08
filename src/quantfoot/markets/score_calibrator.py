@@ -148,8 +148,16 @@ def optimize_score_dutching(
             if cover_prob < min_cover_prob:
                 continue
             ev = cover_prob * eff_odds - 1.0
-            weights = tuple(round((1.0 / item[2]) / inv_sum, 4) for item in comb)
-            stakes = tuple(round(budget_tl * w, 2) for w in weights)
+            raw_weights = [(1.0 / item[2]) / inv_sum for item in comb]
+            weights = tuple(round(w, 4) for w in raw_weights)
+            total_cents = int(round(budget_tl * 100))
+            exact_cents = [budget_tl * 100.0 * w for w in raw_weights]
+            floor_cents = [int(math.floor(c)) for c in exact_cents]
+            rem_cents = total_cents - sum(floor_cents)
+            order = sorted(range(len(comb)), key=lambda i: exact_cents[i] - floor_cents[i], reverse=True)
+            for idx_i in range(max(0, rem_cents)):
+                floor_cents[order[idx_i % len(comb)]] += 1
+            stakes = tuple(round(c / 100.0, 2) for c in floor_cents)
             plans.append(
                 ScoreDutchingPlan(
                     scores=tuple(item[0] for item in comb),

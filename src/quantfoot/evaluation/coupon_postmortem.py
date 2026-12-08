@@ -136,9 +136,23 @@ def implied_prob(odds: float, overround: float) -> float:
 
 
 def binom_two_sided_p(k: int, n: int, p: float) -> float:
-    """Exact two-sided binomial p-value (sum of outcomes no more likely than k)."""
-    if n == 0:
+    """Exact two-sided binomial p-value (log-space, safe for arbitrarily large n)."""
+    if n <= 0:
         return 1.0
-    pmf = [math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(n + 1)]
-    pk = pmf[k]
-    return float(min(1.0, sum(x for x in pmf if x <= pk * (1 + 1e-9))))
+    if k < 0 or k > n:
+        return 0.0
+    if p <= 0.0:
+        return 1.0 if k == 0 else 0.0
+    if p >= 1.0:
+        return 1.0 if k == n else 0.0
+    lg_n1 = math.lgamma(n + 1)
+    log_p = math.log(p)
+    log_q = math.log1p(-p)
+    log_pmf = [lg_n1 - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * log_p + (n - i) * log_q for i in range(n + 1)]
+    log_pk = log_pmf[k] + 1e-12
+    tail_logs = [lp for lp in log_pmf if lp <= log_pk]
+    if not tail_logs:
+        return 0.0
+    m = max(tail_logs)
+    total = math.exp(m) * math.fsum(math.exp(lp - m) for lp in tail_logs)
+    return float(min(1.0, total))

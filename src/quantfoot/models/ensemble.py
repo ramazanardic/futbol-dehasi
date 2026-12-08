@@ -341,7 +341,8 @@ class FundamentalEnsemble:
             oof_blend /= np.sum(oof_blend, axis=1, keepdims=True)
             self.temperature = fit_temperature_scaling(oof_blend, y_oof)
 
-        for head in self._heads.values():
+        active_heads = {name: head for name, head in self._heads.items() if name in self.SUBMODEL_NAMES}
+        for head in active_heads.values():
             head.fit_full(cal_df, y, sample_weight=sw)
 
         if n < 400:
@@ -359,7 +360,8 @@ class FundamentalEnsemble:
             "gas_poisson": df[["gas_h", "gas_d", "gas_a"]].to_numpy(dtype=float),
         }
         for name, head in self._heads.items():
-            outputs[name] = head.predict(df)
+            if name in self.SUBMODEL_NAMES:
+                outputs[name] = head.predict(df)
         return outputs
 
     def _raw_blend_from_outputs(self, outputs: dict[str, np.ndarray]) -> np.ndarray:

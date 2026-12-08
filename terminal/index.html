@@ -7,6 +7,7 @@
 <meta name="description" content="İstek üzerine futbol bülteni, maç analizi ve kupon kayıtları.">
 <title>QuantFoot Terminal</title>
 <link rel="stylesheet" href="style.css">
+<script defer src="dixon_coles.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -76,7 +77,7 @@
     </section>
 
     <section id="simulation" class="view" hidden>
-      <header class="page-title"><h1>xG simülatörü</h1><p>Girdiğin gol beklentileriyle Poisson dağılımı hesapla.</p></header>
+      <header class="page-title"><h1>xG simülatörü</h1><p>Girdiğin gol beklentileriyle Dixon-Coles korelasyonlu skor dağılımı hesapla.</p></header>
       <div class="workspace">
         <form id="sim-form" class="panel padded">
           <h2>Maç bilgileri</h2>

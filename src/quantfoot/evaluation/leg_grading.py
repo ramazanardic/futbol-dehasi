@@ -4,7 +4,8 @@
 bacaklar için. ``leg``: market / sel / name alanları (Nesine pazar adı, seçim, kısa ad). ``result``: state ('bitti',
 'canlı', 'başlamadı', 'eşleşmedi'), ht/ft [ev, dep], score, minute. Sonuç uydurulmaz: belirlenemeyen None döner.
 
-``fetch_result`` FotMob'dan sonucu çeker (API-Football kullanılmaz); ``market_family`` kalibrasyon defteri için aile.
+``fetch_result`` ESPN arşivinden sonucu çeker (FotMob KURALLAR.md gereği devre dışıdır; API-Football kullanılmaz);
+``market_family`` kalibrasyon defteri için aile.
 """
 
 from __future__ import annotations
@@ -465,7 +466,8 @@ def early_decide(p: dict, r: dict) -> bool | None:
         if chars:
             return any({'1': ht[0] > ht[1], '2': ht[1] > ht[0], '0': ht[0] == ht[1], 'X': ht[0] == ht[1]}[c] for c in chars)
     if ht and (nm.startswith('İYMS') or nm.startswith('İY/MS')):
-        x = (sel.split('/')[0].strip() if '/' in sel else '')
+        src_part = sel if '/' in sel else (nm.split()[-1] if '/' in nm else '')
+        x = (src_part.split('/')[0].strip() if '/' in src_part else '')
         if x in ('1', '0', '2', 'X') and not {'1': ht[0] > ht[1], '2': ht[1] > ht[0], '0': ht[0] == ht[1], 'X': ht[0] == ht[1]}[x]:
             return False
 
@@ -560,6 +562,10 @@ def fetch_result(leg: dict, fotmob: Any, fm_list: list[dict], overrides: dict | 
                  state="bitti" if mm["finished"] else ("canlı" if mm["ongoing"] else "başlamadı"),
                  minute=mm.get("minute"), score=[mm["hg"], mm["ag"]])
         if mm["finished"] or mm["ongoing"]:
+            enabled_fn = getattr(fotmob, "enabled", None)
+            if fotmob is None or (callable(enabled_fn) and not enabled_fn()):
+                cache[key] = r
+                return r
             d = fotmob.details(mm["id"], ttl_s=None if mm["finished"] else 300) or {}
             verified = details_match_fixture(d, mm)
             st = ((d.get("header") or {}).get("status") or {}) if verified else {}

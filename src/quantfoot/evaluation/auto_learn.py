@@ -52,7 +52,9 @@ def _prob_band(p: float) -> str | None:
 
 def market_family(name: str) -> str:
     """Map a canonical Turkish selection name to its market family."""
-    n = str(name).replace("DEĞİL(", "").strip()
+    raw = str(name or "").strip()
+    m_neg = re.fullmatch(r"DEĞİL\((.*)\)", raw)
+    n = m_neg.group(1).strip() if m_neg else raw
     if not n:
         return "Diğer"
     if n.startswith("İY/MS"):
@@ -82,8 +84,6 @@ def market_family(name: str) -> str:
         ("KG", "Karşılıklı gol"),
         ("İY KG", "İY karşılıklı gol"),
         ("2Y KG", "2Y karşılıklı gol"),
-        ("İY Korner", "İY korner"),
-        ("Korner", "Korner"),
         ("İY ", "İlk yarı"),
         ("2Y ", "İkinci yarı"),
         ("Ev ", "Ev sahibi golleri"),
@@ -524,17 +524,25 @@ def run_auto_learn(
     daily_dir: Path | None = None,
     calibration_path: Path | None = None,
     report_path: Path | None = None,
+    allow_production_overwrite: bool = False,
 ) -> dict[str, Any]:
-    """Run the end-to-end self-learning pass and persist JSON + Markdown outputs."""
+    """Run the self-learning pass and persist outputs atomically without silently mutating production calibration."""
+    from quantfoot.paths import atomic_write_json, atomic_write_text
+
     repo = root or Path(__file__).resolve().parents[3]
     d_dir = daily_dir or ai_area(repo)
-    cal_out = calibration_path or (repo / "data" / "calibration" / "live_calibration.json")
+    if calibration_path is not None:
+        cal_out = calibration_path
+    elif allow_production_overwrite:
+        cal_out = repo / "data" / "calibration" / "live_calibration.json"
+    else:
+        cal_out = repo / "data" / "calibration" / "live_calibration_candidate.json"
     rep_out = report_path or (d_dir / "takip" / "ogrenme_raporu.md")
 
     snapshot = analyze_settled_history(d_dir)
     cal_out.parent.mkdir(parents=True, exist_ok=True)
-    cal_out.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(cal_out, snapshot, indent=2)
 
     rep_out.parent.mkdir(parents=True, exist_ok=True)
-    rep_out.write_text(render_learning_report(snapshot), encoding="utf-8")
+    atomic_write_text(rep_out, render_learning_report(snapshot))
     return snapshot

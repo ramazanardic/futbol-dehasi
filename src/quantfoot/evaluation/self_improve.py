@@ -27,7 +27,8 @@ from pathlib import Path
 import re
 from typing import Any
 
-from quantfoot.data.nesine import fetch_results
+from quantfoot.data.fixture_time import result_matches_fixture as _fixture_ok
+from quantfoot.data.nesine import confirmed_result_scores as _confirmed_scores, fetch_results
 from quantfoot.evaluation.auto_learn import market_family
 from quantfoot.evaluation.settlement import settle_selection
 from quantfoot.markets.market_diagnosis import canonical_name, diagnose_selection, parse_steam_pp
@@ -240,10 +241,10 @@ def run_self_audit(
             except (KeyError, TypeError, ValueError):
                 continue
             res = results.get(code)
-            if not res or not res.get("completed"):
+            scores = _confirmed_scores(res)
+            if scores is None or not _fixture_ok(m, res):
                 continue
-            ht = tuple(res["ht"])
-            ft90 = tuple(res["ft90"])
+            ht, ft90 = scores
             day_matches += 1
             settled_match_codes.add(code)
 
@@ -259,7 +260,7 @@ def run_self_audit(
                 if not cname:
                     continue
                 try:
-                    won = settle_selection(cname, ht, ft90)
+                    won = settle_selection(cname, ht, ft90, stats=res)
                 except (ValueError, KeyError, IndexError):
                     won = None
                 if won is None:
@@ -298,7 +299,8 @@ def run_self_audit(
                     if not code_s.isdigit():
                         continue
                     res = results.get(int(code_s))
-                    if not res or not res.get("completed"):
+                    scores = _confirmed_scores(res)
+                    if scores is None or not _fixture_ok(row, res):
                         continue
                     cname = canonical_name(row.get("secim_adi") or row.get("secim"))
                     p = _flt(row.get("olasilik"))
@@ -306,7 +308,7 @@ def run_self_audit(
                     if not cname or p is None:
                         continue
                     try:
-                        won = settle_selection(cname, tuple(res["ht"]), tuple(res["ft90"]))
+                        won = settle_selection(cname, scores[0], scores[1], stats=res)
                     except (ValueError, KeyError, IndexError):
                         won = None
                     if won is None:

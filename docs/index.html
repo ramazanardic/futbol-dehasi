@@ -98,8 +98,9 @@
     .pick-hi { color: #4ade80; font-weight: 600; }
     .muted { color: var(--muted); }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    #learningGrid { grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); }
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0;
     }
     .card h3 { margin: 0 0 10px; font-size: 1rem; }
     .bar-row { display: grid; grid-template-columns: 90px 1fr 110px; gap: 10px; align-items: center; margin: 7px 0; font-size: 0.82rem; }
@@ -138,6 +139,7 @@
     </div>
     <div class="header-controls">
       <select id="dateSelect" title="Tarih seç"></select>
+      <a href="/terminal/" title="Etkileşimli xG simülatörü ve arşiv terminali">Terminal ↗</a>
       <a href="https://github.com/ramazanardic/futbol-dehasi" target="_blank" rel="noopener">GitHub Repo ↗</a>
     </div>
   </header>
@@ -248,11 +250,11 @@
       document.getElementById("metaLine").textContent =
         `Arşiv günü: ${CURRENT_DAY.date} · Analiz kaydı: ${archiveTime(CURRENT_DAY.generated_at)} · Arşiv derlemesi: ${archiveTime(ROOT_DATA.built_utc || ROOT_DATA.built_tsi)} · Canlı veri değildir`;
       document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi"><div class="lbl">Global Fiyat Kapsamı</div><div class="val">${s.global_priced}/${s.real_matches}</div><div class="sub">%${s.global_pct} global · ${s.dusuk_guven} yalnız Nesine</div></div>
-        <div class="kpi"><div class="lbl">Keskin / Orta Güven</div><div class="val">${s.keskin} / ${s.global_buro}</div><div class="sub">Pinnacle·Borsa·BetInAsia / Büro</div></div>
-        <div class="kpi"><div class="lbl">Kayıtlı Araştırma</div><div class="val">${s.researched}/${s.real_matches}</div><div class="sub">ESPN + Transfermarkt 2026/27</div></div>
-        <div class="kpi"><div class="lbl">Analiz Anındaki Uyarılar</div><div class="val">⚡${s.steam_alerts} · 🩺${s.tm_alerts}</div><div class="sub">Sharp steam · Kritik eksik · 🌧️${s.weather_alerts || 0}</div></div>
-        <div class="kpi"><div class="lbl">Öz-Öğrenme (Brier)</div><div class="val">${ov.brier != null ? ov.brier.toFixed(4) : "-"}</div><div class="sub">${ov.n || 0} sonuçlanan seçim (${(cal.days || []).length} gün)</div></div>
+        <div class="kpi"><div class="lbl">Global Fiyat Kapsamı</div><div class="val">${esc(s.global_priced)}/${esc(s.real_matches)}</div><div class="sub">%${esc(s.global_pct)} global · ${esc(s.dusuk_guven)} yalnız Nesine</div></div>
+        <div class="kpi"><div class="lbl">Keskin / Orta Güven</div><div class="val">${esc(s.keskin)} / ${esc(s.global_buro)}</div><div class="sub">Pinnacle·Borsa·BetInAsia / Büro</div></div>
+        <div class="kpi"><div class="lbl">Kayıtlı Araştırma</div><div class="val">${esc(s.researched)}/${esc(s.real_matches)}</div><div class="sub">ESPN + Transfermarkt 2026/27</div></div>
+        <div class="kpi"><div class="lbl">Analiz Anındaki Uyarılar</div><div class="val">⚡${esc(s.steam_alerts)} · 🩺${esc(s.tm_alerts)}</div><div class="sub">Sharp steam · Kritik eksik · 🌧️${esc(s.weather_alerts || 0)}</div></div>
+        <div class="kpi"><div class="lbl">Öz-Öğrenme (Brier)</div><div class="val">${ov.brier != null && Number.isFinite(Number(ov.brier)) ? Number(ov.brier).toFixed(4) : "-"}</div><div class="sub">${esc(ov.n || 0)} sonuçlanan seçim (${esc((cal.days || []).length)} gün)</div></div>
       `;
     }
 
@@ -292,7 +294,7 @@
         const pk = m.best_pick
           ? `<span class="pick-hi">${esc(m.best_pick.name || m.best_pick.selection)}</span> ${fmtPct(m.best_pick.prob)} @${fmtNum(m.best_pick.odds, 2)}`
           : `<span class="muted">${esc(m.best_pick_note || "-")}</span>`;
-        const resTxt = esc(`${fmtSideBrief(m.research?.home)} | ${fmtSideBrief(m.research?.away)}`);
+        const resTxt = `${fmtSideBrief(m.research?.home)} | ${fmtSideBrief(m.research?.away)}`;
         return `<tr data-code="${esc(m.code)}">
           <td>${esc((m.kickoff || "").slice(11, 16))}</td>
           <td class="muted">${esc(m.league)}</td>
@@ -336,8 +338,8 @@
           <div class="card">
             <h3>Ev: ${esc(m.home)}</h3>
             <div class="muted" style="font-size:0.83rem;line-height:1.55;">
-              <div>Sıra/Puan: <strong>${esc(r.home?.rank || "-")}</strong> ${r.home?.points != null ? `(${r.home.points}p)` : ""}</div>
-              <div>Form: ${esc(r.home?.form || "-")} ${r.home?.rest_days ? `· ${r.home.rest_days}g dinlenme` : ""}</div>
+              <div>Sıra/Puan: <strong>${esc(r.home?.rank || "-")}</strong> ${r.home?.points != null ? `(${esc(r.home.points)}p)` : ""}</div>
+              <div>Form: ${esc(r.home?.form || "-")} ${r.home?.rest_days ? `· ${esc(r.home.rest_days)}g dinlenme` : ""}</div>
               <div>Golcüler: ${esc((r.home?.top_scorers || []).join(", ") || "-")}</div>
               <div>Eksikler (TM 2026/27): ${esc(r.home?.tm_brief || "-")}</div>
             </div>
@@ -345,8 +347,8 @@
           <div class="card">
             <h3>Deplasman: ${esc(m.away)}</h3>
             <div class="muted" style="font-size:0.83rem;line-height:1.55;">
-              <div>Sıra/Puan: <strong>${esc(r.away?.rank || "-")}</strong> ${r.away?.points != null ? `(${r.away.points}p)` : ""}</div>
-              <div>Form: ${esc(r.away?.form || "-")} ${r.away?.rest_days ? `· ${r.away.rest_days}g dinlenme` : ""}</div>
+              <div>Sıra/Puan: <strong>${esc(r.away?.rank || "-")}</strong> ${r.away?.points != null ? `(${esc(r.away.points)}p)` : ""}</div>
+              <div>Form: ${esc(r.away?.form || "-")} ${r.away?.rest_days ? `· ${esc(r.away.rest_days)}g dinlenme` : ""}</div>
               <div>Golcüler: ${esc((r.away?.top_scorers || []).join(", ") || "-")}</div>
               <div>Eksikler (TM 2026/27): ${esc(r.away?.tm_brief || "-")}</div>
             </div>
@@ -398,24 +400,24 @@
         if (!st.n) return "";
         const realW = Math.min(100, Math.round((st.realized || 0) * 100));
         const predPos = Math.min(100, Math.round((st.mean_pred || 0) * 100));
-        return `<div class="bar-row"><span>${esc(lbl)} (${st.n})</span><div class="bar-track"><div class="bar-fill" style="width:${realW}%"></div><div class="bar-mark" style="left:${predPos}%"></div></div><span>${fmtPct1(st.realized)} / ${fmtPct1(st.mean_pred)}</span></div>`;
+        return `<div class="bar-row"><span>${esc(lbl)} (${esc(st.n)})</span><div class="bar-track"><div class="bar-fill" style="width:${realW}%"></div><div class="bar-mark" style="left:${predPos}%"></div></div><span>${fmtPct1(st.realized)} / ${fmtPct1(st.mean_pred)}</span></div>`;
       }).join("");
 
       const fmtDelta = (v) => (v == null || !Number.isFinite(Number(v)) ? "-" : (Number(v) >= 0 ? "+" : "") + Number(v).toFixed(4));
 
       const srcRows = Object.entries(cal.sources || {}).map(([k, st]) =>
-        `<tr><td>${esc(k)}</td><td>${st.n ?? 0}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${fmtNum(st.brier, 4)}</td><td>${fmtDelta(st.sigma_delta)}</td></tr>`
+        `<tr><td>${esc(k)}</td><td>${esc(st.n ?? 0)}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${fmtNum(st.brier, 4)}</td><td>${fmtDelta(st.sigma_delta)}</td></tr>`
       ).join("");
 
       const famRows = Object.entries(cal.families || {}).slice(0, 12).map(([k, st]) =>
-        `<tr><td>${esc(k)}${st.auto_block_warn ? " ⚠" : ""}</td><td>${st.n ?? 0}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${fmtNum(st.brier, 4)}</td><td>${fmtDelta(st.sigma_delta)}</td></tr>`
+        `<tr><td>${esc(k)}${st.auto_block_warn ? " ⚠" : ""}</td><td>${esc(st.n ?? 0)}</td><td>${fmtPct1(st.mean_pred)}</td><td>${fmtPct1(st.realized)}</td><td>${fmtNum(st.brier, 4)}</td><td>${fmtDelta(st.sigma_delta)}</td></tr>`
       ).join("");
 
       box.innerHTML = `
         <div class="card">
           <h3>Olasılık Kalibrasyonu (Çubuk: Gerçekleşen · Sarı Çizgi: Tahmin)</h3>
           ${bandsHtml}
-          <div class="muted" style="font-size:0.78rem;margin-top:10px;">Toplam: ${cal.total_matches_settled ?? 0} maç, ${cal.overall.n ?? 0} seçim · Brier: ${fmtNum(cal.overall.brier, 4)}</div>
+          <div class="muted" style="font-size:0.78rem;margin-top:10px;">Toplam: ${esc(cal.total_matches_settled ?? 0)} maç, ${esc(cal.overall.n ?? 0)} seçim · Brier: ${fmtNum(cal.overall.brier, 4)}</div>
         </div>
         <div class="card">
           <h3>Kaynak Bazlı Öğrenme & Dinamik Δσ</h3>
@@ -449,7 +451,7 @@
         if (!res.ok) throw new Error("Arşiv dizini yüklenemedi.");
         ROOT_DATA = await res.json();
         const ds = document.getElementById("dateSelect");
-        ds.innerHTML = (ROOT_DATA.dates || []).map((d) => `<option value="${esc(d.date)}">${esc(d.date)} (${d.summary.global_priced}/${d.summary.real_matches})</option>`).join("");
+        ds.innerHTML = (ROOT_DATA.dates || []).map((d) => `<option value="${esc(d.date)}">${esc(d.date)} (${esc(d.summary?.global_priced ?? 0)}/${esc(d.summary?.real_matches ?? 0)})</option>`).join("");
         ds.disabled = !(ROOT_DATA.dates || []).length;
         if (ds.disabled) {
           document.getElementById("metaLine").textContent = "Resmî sonuçları doğrulanmış arşiv günü yok. Canlı veri gösterilmez.";
@@ -460,6 +462,15 @@
         ds.addEventListener("change", () => loadDay(ds.value));
         await loadDay(ds.value || ROOT_DATA.default_date);
         renderLearning();
+        if (!(CURRENT_DAY?.matches || []).length) {
+          const fallbackTab = (ROOT_DATA.calibration?.overall?.n > 0)
+            ? "learning"
+            : ((CURRENT_DAY?.coupons || []).length ? "coupons" : "matches");
+          if (fallbackTab !== "matches") {
+            const btn = document.querySelector(`.tab[data-tab="${fallbackTab}"]`);
+            if (btn) btn.click();
+          }
+        }
       } catch (e) {
         document.getElementById("metaLine").textContent = "Veri yüklenemedi: " + e;
       }

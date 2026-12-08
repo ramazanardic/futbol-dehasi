@@ -81,10 +81,10 @@ def paired_diff_ci(
     loss_b = fn(p_base, y)
     loss_c = fn(p_cand, y)
     if fixtures is not None:
-        groups = {}
+        groups: dict = {}
         for fixture, b, c in zip(fixtures, loss_b, loss_c, strict=True):
-            groups.setdefault(fixture, set()).add((float(b), float(c)))
-        means = np.asarray([np.mean(sorted(vals), axis=0) for vals in groups.values()])
+            groups.setdefault(fixture, []).append((float(b), float(c)))
+        means = np.asarray([np.mean(vals, axis=0) for vals in groups.values()])
         if len(means):
             loss_b, loss_c = means.T
     delta = loss_c - loss_b

@@ -213,7 +213,6 @@ def evaluate_multimarket_value(
             if min_odds <= o_val <= max_odds:
                 ev = expected_ah_ev(score_matrix, line, o_val, is_home=is_home)
                 if ev >= min_ev:
-                    # Effective binary win probability for approximate Kelly sizing
                     p_eff = (ev + 1.0) / o_val
                     opps.append(
                         BetOpportunity(
@@ -223,12 +222,86 @@ def evaluate_multimarket_value(
                             fair_odds=float(1.0 / max(p_eff, 1e-9)),
                             offered_odds=o_val,
                             expected_value=float(ev),
-                            kelly_stake=kelly_fraction(p_eff, o_val, multiplier=kelly_mult, max_stake=max_stake),
+                            kelly_stake=ah_kelly_fraction(
+                                score_matrix,
+                                line,
+                                o_val,
+                                is_home=is_home,
+                                multiplier=kelly_mult,
+                                max_stake=max_stake,
+                            ),
                         )
                     )
 
     opps.sort(key=lambda x: x.expected_value, reverse=True)
     return opps
+
+
+def ah_kelly_fraction(
+    score_matrix: np.ndarray,
+    line: float,
+    decimal_odds: float,
+    *,
+    is_home: bool = True,
+    multiplier: float = 0.25,
+    max_stake: float = 0.03,
+) -> float:
+    """Exact multi-outcome fractional Kelly stake for Asian Handicap (accounts for push and quarter-line half outcomes)."""
+    import math
+
+    if decimal_odds <= 1.0 or not math.isfinite(decimal_odds) or multiplier <= 0.0 or max_stake <= 0.0:
+        return 0.0
+    m = score_matrix.shape[0]
+    if abs(line * 4 - round(line * 4)) > 1e-6:
+        ev = expected_ah_ev(score_matrix, line, decimal_odds, is_home=is_home)
+        return kelly_fraction((ev + 1.0) / decimal_odds, decimal_odds, multiplier=multiplier, max_stake=max_stake)
+
+    # Quarter-lines split stake 50/50 across (line - 0.25) and (line + 0.25)
+    frac = abs(line) % 0.5
+    sub_lines = (line - 0.25, line + 0.25) if abs(frac - 0.25) < 1e-6 else (line,)
+    w_sub = 1.0 / len(sub_lines)
+    net_win = decimal_odds - 1.0
+
+    returns_probs: dict[float, float] = {}
+    for h in range(m):
+        for a in range(m):
+            p = float(score_matrix[h, a])
+            if p <= 0.0:
+                continue
+            gd = (h - a) if is_home else (a - h)
+            r = 0.0
+            for sl in sub_lines:
+                eff = gd + (sl if is_home else -sl)
+                if eff > 1e-9:
+                    r += w_sub * net_win
+                elif eff < -1e-9:
+                    r -= w_sub
+            r_key = round(r, 8)
+            returns_probs[r_key] = returns_probs.get(r_key, 0.0) + p
+
+    ev = sum(r * p for r, p in returns_probs.items())
+    if ev <= 0.0:
+        return 0.0
+
+    # Strictly concave 1D log-growth E[log(1 + f*R)] over f in [0, f_max)
+    min_r = min(returns_probs)
+    f_hi = 0.99 / abs(min_r) if min_r < 0.0 else 1.0
+    f_hi = min(f_hi, 0.99)
+    f_lo = 0.0
+    phi = (math.sqrt(5.0) - 1.0) / 2.0
+
+    def _growth(f: float) -> float:
+        return sum(p * math.log1p(f * r) for r, p in returns_probs.items())
+
+    for _ in range(60):
+        c = f_hi - phi * (f_hi - f_lo)
+        d = f_lo + phi * (f_hi - f_lo)
+        if _growth(c) < _growth(d):
+            f_lo = c
+        else:
+            f_hi = d
+    full_f = 0.5 * (f_lo + f_hi)
+    return float(min(multiplier * max(0.0, full_f), max_stake))
 
 
 def evaluate_halves_btts_value(

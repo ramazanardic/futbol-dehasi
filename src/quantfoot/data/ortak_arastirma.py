@@ -152,9 +152,66 @@ def _forbidden_keys(obj: Any, path: str, out: list[str], allow_ev: bool = False)
             _forbidden_keys(v, f"{path}[{i}]", out)
 
 
+_BLOCKED_HOST_SUFFIXES = (".local", ".internal", ".localhost", ".arpa")
+_BLOCKED_HOSTS = frozenset({"localhost", "metadata.google.internal", "metadata"})
+
+
+def _is_non_public_ip(raw_ip: str) -> bool:
+    import ipaddress
+
+    try:
+        ip = ipaddress.ip_address(raw_ip.split("%", 1)[0])
+    except ValueError:
+        return True
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    return (
+        ip.is_private
+        or ip.is_loopback
+        or ip.is_link_local
+        or ip.is_multicast
+        or ip.is_reserved
+        or ip.is_unspecified
+        or not ip.is_global
+    )
+
+
 def _url_ok(url: Any) -> bool:
-    u = urlparse(str(url or ""))
-    return u.scheme in ("http", "https") and bool(u.netloc) and "." in u.netloc
+    u = urlparse(str(url or "").strip())
+    if u.scheme not in ("http", "https") or not u.hostname:
+        return False
+    if u.username or u.password:
+        return False
+    host = u.hostname.strip().lower().rstrip(".")
+    if not host or "." not in host:
+        return False
+    if host in _BLOCKED_HOSTS or host.endswith(_BLOCKED_HOST_SUFFIXES):
+        return False
+    import ipaddress
+
+    try:
+        ipaddress.ip_address(host.split("%", 1)[0])
+        return not _is_non_public_ip(host)
+    except ValueError:
+        return True
+
+
+def _assert_public_url(url: str) -> str:
+    """Validate URL scheme/host and resolve DNS to ensure all target IPs are globally routable."""
+    import socket
+
+    if not _url_ok(url):
+        raise ValueError("güvensiz veya geçersiz URL")
+    u = urlparse(url)
+    host = (u.hostname or "").strip().lower().rstrip(".")
+    port = u.port or (443 if u.scheme == "https" else 80)
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    if not infos:
+        raise ValueError("host çözümlenemedi")
+    for _fam, _type, _proto, _canon, sockaddr in infos:
+        if _is_non_public_ip(str(sockaddr[0])):
+            raise ValueError("özel veya yerel ağ adresine erişim engellendi")
+    return url
 
 
 def validate_fact(f: Any, i: int, day: str | None = None, now: dt.datetime | None = None) -> list[str]:
@@ -331,8 +388,22 @@ def http_fetch(url: str, timeout: float = 15.0) -> tuple[int, str]:
     """Sayfayı indirir: (HTTP durumu, düz metin). Hata -> (0 ya da kod, ""). Kişisel bilgi göndermez."""
     import gzip
     import urllib.error
+    import urllib.parse
     import urllib.request
     import zlib
+
+    try:
+        _assert_public_url(url)
+    except (ValueError, OSError):
+        return 0, ""
+
+    class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+        max_redirections = 5
+
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            resolved = urllib.parse.urljoin(req.full_url, newurl)
+            _assert_public_url(resolved)
+            return super().redirect_request(req, fp, code, msg, headers, resolved)
 
     host = urlparse(url).netloc
     wait = _last_hit.get(host, 0.0) + DOMAIN_ARALIK_SN - time.monotonic()
@@ -348,8 +419,9 @@ def http_fetch(url: str, timeout: float = 15.0) -> tuple[int, str]:
             "Accept-Encoding": "gzip, deflate",
         },
     )
+    opener = urllib.request.build_opener(_SafeRedirectHandler)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (http/https denetlendi)
+        with opener.open(req, timeout=timeout) as r:  # noqa: S310 (public http/https + redirect denetlendi)
             raw = r.read(3_000_000)
             enc = str(r.headers.get("Content-Encoding") or "").lower()
             if "gzip" in enc:
@@ -369,7 +441,7 @@ def http_fetch(url: str, timeout: float = 15.0) -> tuple[int, str]:
             return int(getattr(r, "status", 200) or 200), html_to_text(raw.decode(charset, "replace"))
     except urllib.error.HTTPError as e:
         return int(e.code), ""
-    except Exception:  # noqa: BLE001 (zaman aşımı, DNS, TLS ...)
+    except Exception:  # noqa: BLE001 (zaman aşımı, DNS, TLS, engelli yönlendirme ...)
         return 0, ""
 
 

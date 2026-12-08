@@ -192,18 +192,24 @@ def load_division_rows(division: str, data_dir: str = str(SEASON_DATA_DIR)) -> t
     return tuple(rows)
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=32)
 def load_all_referee_profiles(
     data_dir: str = str(SEASON_DATA_DIR),
     min_matches: int = 4,
+    as_of: dt.date | None = None,
 ) -> dict[str, RefereeProfile]:
-    """Aggregate live 2026/27 referee profiles across every division CSV containing Referee data."""
+    """Aggregate strictly causal referee profiles across every division CSV containing Referee data."""
     root = Path(data_dir)
     if not root.exists():
         return {}
     all_rows: list[dict[str, Any]] = []
     for p in sorted(root.glob("*.csv")):
-        all_rows.extend(load_division_rows(p.stem, data_dir=data_dir))
+        for row in load_division_rows(p.stem, data_dir=data_dir):
+            if as_of is not None:
+                d = _parse_csv_date(row.get("Date"))
+                if d is None or d >= as_of:
+                    continue
+            all_rows.append(row)
     return build_referee_profiles(all_rows, min_matches=min_matches)
 
 
@@ -223,11 +229,12 @@ def lookup_referee_profile(
     *,
     data_dir: str = str(SEASON_DATA_DIR),
     min_matches: int = 4,
+    as_of: dt.date | None = None,
 ) -> RefereeProfile | None:
-    """Match an ESPN/FotMob full referee name against football-data abbreviated referee profiles."""
+    """Match an ESPN full referee name against football-data abbreviated referee profiles (causal if as_of is set)."""
     if not referee_name or not str(referee_name).strip():
         return None
-    profiles = load_all_referee_profiles(data_dir=data_dir, min_matches=min_matches)
+    profiles = load_all_referee_profiles(data_dir=data_dir, min_matches=min_matches, as_of=as_of)
     if not profiles:
         return None
     q_norm = _ascii_norm(referee_name)
@@ -820,7 +827,7 @@ def build_boxscore_match_view(
     max_date: dt.date | None = None
     for r in rows:
         d = _parse_csv_date(r.get("Date"))
-        if as_of is not None and d is not None and d >= as_of:
+        if as_of is not None and (d is None or d >= as_of):
             continue
         if d is not None and (max_date is None or d > max_date):
             max_date = d
@@ -1012,7 +1019,7 @@ def enrich_match_record(
     # 3. Referee card & goal tempo profile
     ref_name = res.get("referee")
     if ref_name and not res.get("referee_profile"):
-        ref_prof = lookup_referee_profile(str(ref_name), data_dir=data_dir)
+        ref_prof = lookup_referee_profile(str(ref_name), data_dir=data_dir, as_of=match_date)
         if ref_prof is not None:
             res["referee_profile"] = {
                 "referee": ref_prof.referee,

@@ -17,7 +17,6 @@ from typing import Any, Iterable
 
 import requests
 
-from quantfoot.markets.devig import devig
 from quantfoot.settings import MAX_PRICE_AGE_H
 
 THE_ODDS_API_BASE = "https://api.the-odds-api.com/v4"
@@ -133,7 +132,7 @@ def parse_the_odds_api_events(
             for mkt in bk.get("markets") or []:
                 mkey = str(mkt.get("key") or "").lower()
                 outcomes = mkt.get("outcomes") or []
-                raw_updated = mkt.get("last_update", last_upd)
+                raw_updated = mkt.get("last_update") or last_upd
                 at = _book_quote_time(ts, raw_updated)
                 member = {"source": src_lbl, "at": at}
                 if mkey == "h2h":
@@ -204,6 +203,8 @@ def parse_the_odds_api_events(
             if abs(pt - 2.5) < 1e-6:
                 ou_main = [2.5, pair]
                 ou_members = [member]
+            from quantfoot.markets.devig import devig
+
             probs = devig(pair, method="power").probabilities
             market_name = f"Over/Under {pt:.1f}"
             market_members[market_name] = [member]
@@ -400,8 +401,11 @@ def load_football_data_fixtures(
     return refs
 
 
+_MAX_FUTURE_SKEW_S = 300.0  # 5 min clock skew allowance; beyond this timestamp is invalid
+
+
 def reference_age_hours(ref: dict[str, Any], now_utc: dt.datetime | None = None) -> float | None:
-    """Return age of a reference snapshot in hours, or None if timestamp is missing."""
+    """Return age of a reference snapshot in hours, or None if timestamp is missing/invalid/future."""
     raw = ref.get("fetched_utc") or ref.get("book_updated_utc")
     if not raw:
         return None
@@ -412,7 +416,10 @@ def reference_age_hours(ref: dict[str, Any], now_utc: dt.datetime | None = None)
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     if ts.tzinfo is None:
         ts = ts.replace(tzinfo=dt.timezone.utc)
-    return max(0.0, (now - ts).total_seconds() / 3600.0)
+    delta_s = (now - ts).total_seconds()
+    if delta_s < -_MAX_FUTURE_SKEW_S:
+        return None
+    return max(0.0, delta_s / 3600.0)
 
 
 def filter_fresh_references(
@@ -421,11 +428,11 @@ def filter_fresh_references(
     max_age_hours: float = 3.0,
     now_utc: dt.datetime | None = None,
 ) -> list[dict[str, Any]]:
-    """Keep only references whose snapshot age is within ``max_age_hours``."""
+    """Keep only references with a valid, non-future timestamp within ``max_age_hours`` (fail-closed)."""
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     out: list[dict[str, Any]] = []
     for r in refs:
         age = reference_age_hours(r, now_utc=now)
-        if age is None or age <= max_age_hours:
+        if age is not None and 0.0 <= age <= max_age_hours:
             out.append(r)
     return out

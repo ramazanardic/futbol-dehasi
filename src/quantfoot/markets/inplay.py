@@ -4,7 +4,7 @@ Model (her parametre açıkça varsayımdır, ileri-yürüyen testle doğrulanma
 * Maç öncesi gol beklentileri (λ_ev, λ_dep) maç öncesi fiyattan (1X2 + 2,5 Alt/Üst) Poisson ile uydurulur.
 * Gol yoğunluğu maç boyunca artar (Dixon & Robinson 1998): r(t) ∝ 1 + k·t/90, k = 0.4. Kalan pay
   F(t) = ∫_t^T r / ∫_0^T r, T = 90 + uzatma (varsayılan 4 dk).
-* Kırmızı kart: eksik takımın yoğunluğu × 0.75, rakibin × 1.20 (kart başına) — varsayım.
+* Kırmızı kart: eksik takımın yoğunluğu × 0.72, rakibin × 1.34 (kart başına) — varsayım.
 * Skor durumu: geride olan takım × 1.10, önde olan × 0.95 (son 30 dk'da) — varsayım.
 * Baskı (xG vekili): isabetli şut × 0.30 + isabetsiz şut × 0.04 (+ korner × 0.02). Gözlenen vekilin, maç
   öncesi beklentinin geçen süreye düşen payına oranı, beklenen değere eşit ağırlıklı bir önselle büzülür

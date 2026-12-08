@@ -27,8 +27,6 @@ import unicodedata
 import requests
 from requests.adapters import HTTPAdapter
 
-from quantfoot.markets.devig import devig
-
 ODDSMATH_BASE_URL = "https://www.oddsmath.com/api/v1"
 ODDSMATH_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 TSI_TZ = dt.timezone(dt.timedelta(hours=3))
@@ -427,6 +425,8 @@ def parse_oddsmath_1x2_payload(payload: dict[str, Any], *, max_vig: float = 0.16
     res["book_rank"] = rk
     res["vig_1x2"] = round(vig, 4)
     if len(cands) >= 2:
+        from quantfoot.markets.devig import devig
+
         p_best = devig(vals, method="power").probabilities
         all_probs = [devig(c[4], method="power").probabilities for c in cands]
         med = []
@@ -436,6 +436,8 @@ def parse_oddsmath_1x2_payload(payload: dict[str, Any], *, max_vig: float = 0.16
             med.append(col[mid] if len(col) % 2 else 0.5 * (col[mid - 1] + col[mid]))
         res["consensus_gap"] = round(max(abs(float(p_best[i]) - float(med[i])) for i in range(3)), 4)
     if fvals:
+        from quantfoot.markets.devig import devig
+
         p0 = devig(fvals, method="power").probabilities
         p1 = devig(vals, method="power").probabilities
         res["steam_1x2"] = [round(float(p1[i] - p0[i]), 4) for i in range(3)]
@@ -625,6 +627,8 @@ def oddsmath_to_reference(
 
     # Populate direct devigged O/U markets in exact nesine_global.direct_probabilities format
     direct_markets: dict[str, dict[str, float]] = {}
+    if ou_map:
+        from quantfoot.markets.devig import devig
     for line_str, node in ou_map.items():
         p_ou = devig(node["odds"], method="power").probabilities
         direct_markets[f"Over/under {line_str}"] = {

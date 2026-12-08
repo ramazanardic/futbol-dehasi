@@ -386,15 +386,18 @@ def leg_decision(obj: Any, cal: Calibration | None = None, *,
     if p is not None:
         if is_rehabilitated:
             # Rehabilite edilmiş alt-dilim negatif aile/isim sapmasından arındırılmıştır;
-            # yalnız bant düzeltmesi ve varsa negatif teşhis düzeltmesi uygulanır.
+            # yalnız bant düzeltmesi ve varsa negatif teşhis düzeltmesinin en konservatif olanı uygulanır.
             b_raw, b_n = _band_residual(float(p), cal)
             band_delta = _clip_positive(shrink_residual(b_raw, b_n, cal.prior_n))
             diag_delta = min(0.0, float(diag.residual_adjustment)) if diag is not None else 0.0
-            p_cal = min(1.0, max(0.0, float(p) + band_delta + diag_delta))
+            p_cal = min(1.0, max(0.0, float(p) + min(band_delta, diag_delta)))
         else:
             base_cal = calibrate_p(p, name, cal, family)
+            cal_delta = base_cal - float(p)
             diag_delta = min(0.0, float(diag.residual_adjustment)) if diag is not None else 0.0
-            p_cal = min(1.0, max(0.0, base_cal + diag_delta))
+            # Çift-sayım önleme: örtüşen günlere uydurulan kalibrasyon ve teşhis cezaları toplanmaz,
+            # en konservatif (en negatif) olanı esas alınır.
+            p_cal = min(1.0, max(0.0, float(p) + min(cal_delta, diag_delta)))
         p_cal = min(1.0, max(0.0, p_cal + selection_bias_shrink(p_cal, name)))  # dar bant seçim yanlılığı (≤ 0)
     else:
         p_cal = None
@@ -540,11 +543,14 @@ def is_weak_reference(reference: str | None) -> bool:
 
 
 def weak_ref_banko_reason(league: str | None, reference: str | None) -> str | None:
-    """Asya/alt lig + zayıf referans (veya ince ligin kendisi) banko bacağı olamaz."""
-    if not is_thin_coverage_league(league):
-        return None
-    # İnce ligde tek borsa kotası bile zayıf sayılır (HK/Endonezya/Tayvan 29 Kas).
-    return WEAK_REF_REASON
+    """İnce kapsamlı lig veya açıkça zayıf/Nesine-yedek referans banko bacağı olamaz."""
+    if is_thin_coverage_league(league):
+        # İnce ligde tek borsa kotası bile zayıf sayılır (HK/Endonezya/Tayvan 29 Kas).
+        return WEAK_REF_REASON
+    ref = str(reference or "").strip()
+    if ref and is_weak_reference(ref):
+        return WEAK_REF_REASON
+    return None
 
 
 def parse_kickoff(ko: Any) -> dt.datetime | None:

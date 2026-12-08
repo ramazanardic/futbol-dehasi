@@ -135,7 +135,7 @@ def goal_scorecard(records, results):
         try:
             valid = (now and built and built <= now < f[1] and now-built <= WINDOW
                      and isinstance(p, dict) and set(p) == set(ARMS) and all(_prob(v) for v in p.values())
-                     and isinstance(q, dict) and _market(q, built, now) == p["sharp_market"]
+                     and isinstance(q, dict) and math.isclose(_market(q, built, now), p["sharp_market"], rel_tol=1e-9, abs_tol=1e-12)
                      and row.get("sha256") == fingerprint({k: v for k, v in row.items() if k != "sha256"}))
         except (ValueError, TypeError, ArithmeticError):
             valid = False

@@ -126,7 +126,7 @@ def _extract_history_metrics(row: Mapping[str, Any] | None) -> dict[str, float |
                 c2 += int(a2 >= 1)
                 bh_btts += int(f1 >= 1 and a1 >= 1 and f2 >= 1 and a2 >= 1)
                 n_half += 1
-            elif gf[1] is not None and ga[1] is not None:
+            elif gf[0] is None and ga[0] is None and gf[1] is not None and ga[1] is not None and not g.get("second_half_only"):
                 tot = int(gf[1]) + int(ga[1])
                 o35 += int(tot >= 4)
                 o45 += int(tot >= 5)

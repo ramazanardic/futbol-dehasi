@@ -134,8 +134,10 @@ class TimeDecayedDixonColes:
         mu0 = params[2 * n_teams + 2]
         home_ind = 1.0 if is_home is None else is_home
 
-        eta_h = np.clip(mu0 + att_c[h_idx] - defn_c[a_idx] + h_adv * home_ind, -3.0, 2.5)
-        eta_a = np.clip(mu0 + att_c[a_idx] - defn_c[h_idx], -3.0, 2.5)
+        raw_eta_h = mu0 + att_c[h_idx] - defn_c[a_idx] + h_adv * home_ind
+        raw_eta_a = mu0 + att_c[a_idx] - defn_c[h_idx]
+        eta_h = np.clip(raw_eta_h, -3.0, 2.5)
+        eta_a = np.clip(raw_eta_a, -3.0, 2.5)
         lam = np.exp(eta_h)
         mu = np.exp(eta_a)
 
@@ -179,6 +181,8 @@ class TimeDecayedDixonColes:
 
         d_nll_d_eta_h -= w * d_tau_lam * lam
         d_nll_d_eta_a -= w * d_tau_mu * mu
+        d_nll_d_eta_h = np.where((raw_eta_h > -3.0) & (raw_eta_h < 2.5), d_nll_d_eta_h, 0.0)
+        d_nll_d_eta_a = np.where((raw_eta_a > -3.0) & (raw_eta_a < 2.5), d_nll_d_eta_a, 0.0)
 
         g_att_c = np.bincount(h_idx, weights=d_nll_d_eta_h, minlength=n_teams) + np.bincount(
             a_idx, weights=d_nll_d_eta_a, minlength=n_teams

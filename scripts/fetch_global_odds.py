@@ -257,8 +257,17 @@ def football_data() -> list[dict]:
                         ah = [ah_line, [ah_h, ah_a]]
                         break
             if home and away and ko:
-                rec = {"source": source, "league": row.get("Div") or f"{row.get('Country', '')} {row.get('League', '')}".strip(),
-                       "home": home, "away": away, "kickoff_utc": ko, "x12": x12, "ou": ou, "ah": ah}
+                rec = {
+                    "source": source,
+                    "league": row.get("Div") or f"{row.get('Country', '')} {row.get('League', '')}".strip(),
+                    "home": home,
+                    "away": away,
+                    "kickoff_utc": ko,
+                    "fetched_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                    "x12": x12,
+                    "ou": ou,
+                    "ah": ah,
+                }
                 if len(books_x12) >= 2:
                     rec["n_books"] = len(books_x12)
                     rec["consensus_gap"] = gap

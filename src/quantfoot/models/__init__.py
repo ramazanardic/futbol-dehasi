@@ -1,43 +1,40 @@
 """Predictive football models, state-space ratings, GAP ratings, Weibull copula, and calibration."""
 
-from quantfoot.models.bivariate_poisson import DiagonalBivariatePoisson
-from quantfoot.models.dixon_coles import TimeDecayedDixonColes
-from quantfoot.models.ensemble import (
-    FundamentalEnsemble,
-    apply_dirichlet,
-    apply_temperature,
-    fit_dirichlet_odir,
-    fit_temperature_scaling,
-)
-from quantfoot.models.gap_ratings import WheatcroftGAPRatings
-from quantfoot.models.gas_poisson import GASPoissonModel
-from quantfoot.models.glicko2 import FootballGlicko2
-from quantfoot.models.kalman import KalmanPoissonModel
-from quantfoot.models.ordinal import OrderedLogit3Class
-from quantfoot.models.pyramid import PYRAMID_DIVISIONS
-from quantfoot.models.ratings import CausalRatingEngine
-from quantfoot.models.weibull_copula import (
-    frank_copula_score_matrix,
-    weibull_alpha_table,
-    weibull_count_pmf,
-)
+from __future__ import annotations
 
-__all__ = [
-    "CausalRatingEngine",
-    "DiagonalBivariatePoisson",
-    "FootballGlicko2",
-    "FundamentalEnsemble",
-    "GASPoissonModel",
-    "KalmanPoissonModel",
-    "OrderedLogit3Class",
-    "PYRAMID_DIVISIONS",
-    "TimeDecayedDixonColes",
-    "WheatcroftGAPRatings",
-    "apply_dirichlet",
-    "apply_temperature",
-    "fit_dirichlet_odir",
-    "fit_temperature_scaling",
-    "frank_copula_score_matrix",
-    "weibull_alpha_table",
-    "weibull_count_pmf",
-]
+from importlib import import_module
+
+_EXPORTS: dict[str, tuple[str, str]] = {
+    "CausalRatingEngine": ("quantfoot.models.ratings", "CausalRatingEngine"),
+    "DiagonalBivariatePoisson": ("quantfoot.models.bivariate_poisson", "DiagonalBivariatePoisson"),
+    "FootballGlicko2": ("quantfoot.models.glicko2", "FootballGlicko2"),
+    "FundamentalEnsemble": ("quantfoot.models.ensemble", "FundamentalEnsemble"),
+    "GASPoissonModel": ("quantfoot.models.gas_poisson", "GASPoissonModel"),
+    "KalmanPoissonModel": ("quantfoot.models.kalman", "KalmanPoissonModel"),
+    "OrderedLogit3Class": ("quantfoot.models.ordinal", "OrderedLogit3Class"),
+    "PYRAMID_DIVISIONS": ("quantfoot.models.pyramid", "PYRAMID_DIVISIONS"),
+    "TimeDecayedDixonColes": ("quantfoot.models.dixon_coles", "TimeDecayedDixonColes"),
+    "WheatcroftGAPRatings": ("quantfoot.models.gap_ratings", "WheatcroftGAPRatings"),
+    "apply_dirichlet": ("quantfoot.models.ensemble", "apply_dirichlet"),
+    "apply_temperature": ("quantfoot.models.ensemble", "apply_temperature"),
+    "fit_dirichlet_odir": ("quantfoot.models.ensemble", "fit_dirichlet_odir"),
+    "fit_temperature_scaling": ("quantfoot.models.ensemble", "fit_temperature_scaling"),
+    "frank_copula_score_matrix": ("quantfoot.models.weibull_copula", "frank_copula_score_matrix"),
+    "weibull_alpha_table": ("quantfoot.models.weibull_copula", "weibull_alpha_table"),
+    "weibull_count_pmf": ("quantfoot.models.weibull_copula", "weibull_count_pmf"),
+}
+
+__all__ = list(_EXPORTS)
+
+
+def __getattr__(name: str):
+    if name in _EXPORTS:
+        module_name, attr = _EXPORTS[name]
+        value = getattr(import_module(module_name), attr)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(__all__))

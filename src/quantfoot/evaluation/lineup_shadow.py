@@ -182,7 +182,7 @@ def score(pairs, results):
         key = _key(row)
         stamp = aware_timestamp(row.get("result_observed_at")) if key else None
         value = confirmed_result_scores(row) if key else None
-        if key and stamp and stamp > key[1] and value and row.get("status") == "MS":
+        if key and stamp and stamp > key[1] and value and row.get("status") in ("MS", "FT"):
             outcomes[key].add(value[1])
             if fixture_teams(row.get("home"), row.get("away")):
                 finals[key].append(row)

@@ -143,10 +143,40 @@ def evaluate_system(
             lo = sum(dp_lo[k] * stake_per_col for k in clean_sizes if k <= m)
             hi = sum(dp_hi[k] * stake_per_col for k in clean_sizes if k <= m)
             hit_table[m] = (round(lo, 2), round(hi, 2))
+        p_profit = 0.0
         for m in range(min(clean_sizes), n + 1):
-            if hit_table[m][0] > total_cost + 1e-9:
-                p_profit = p_tail[m]
+            lo_m, hi_m = hit_table[m]
+            if lo_m > total_cost + 1e-9:
+                p_profit += p_tail[m]
                 break
+            if hi_m <= total_cost + 1e-9:
+                continue
+            p_exact_m = p_tail[m] - (p_tail[m + 1] if m + 1 <= n else 0.0)
+            if p_exact_m <= 0.0:
+                continue
+            if math.comb(n, m) <= 4096:
+                for comb in itertools.combinations(range(n), m):
+                    comb_set = set(comb)
+                    dp_c = _esf_sum([odds[i] for i in comb], min(max_k, m))
+                    pay_c = sum(dp_c[k] * stake_per_col for k in clean_sizes if k <= m)
+                    if pay_c > total_cost + 1e-9:
+                        p_w = 1.0
+                        for i in range(n):
+                            p_w *= probs[i] if i in comb_set else (1.0 - probs[i])
+                        p_profit += p_w
+            else:
+                import random
+
+                rng = random.Random(hash((tuple(round(x, 4) for x in odds), tuple(round(x, 4) for x in probs), m)))
+                n_sim = 2000
+                hits_prof = 0
+                idx_pool = list(range(n))
+                for _ in range(n_sim):
+                    sample = rng.sample(idx_pool, m)
+                    dp_c = _esf_sum([odds[i] for i in sample], min(max_k, m))
+                    if sum(dp_c[k] * stake_per_col for k in clean_sizes if k <= m) > total_cost + 1e-9:
+                        hits_prof += 1
+                p_profit += p_exact_m * (hits_prof / n_sim)
         dp_exp = _esf_sum([probs[i] * odds[i] for i in range(n)], max_k)
         exp_ret = sum(dp_exp[k] * stake_per_col for k in clean_sizes)
 

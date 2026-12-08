@@ -68,17 +68,35 @@ def weibull_count_pmf(
     else:
         from decimal import Decimal, localcontext
 
-        prec = min(200, max(60, int(peak_log / 2.302585) + 35))
+        prec = min(200, max(60, int(peak_log / 2.302585) + 40))
         with localcontext() as ctx:
             ctx.prec = prec
+            dec_lam = Decimal(str(max(lam, 1e-12)))
+            dec_log_lam = dec_lam.ln()
+            dec_gamma_den = [Decimal(str(float(gammaln(shape_c * j + 1.0)))) for j in range(jmax_eff + 1)]
+            dec_ratios = [
+                (dec_gamma_den[k] - Decimal(str(float(gammaln(k + 1.0))))).exp()
+                for k in range(jmax_eff + 1)
+            ]
+            alpha_dec: list[list[Decimal]] = [[Decimal(0)] * (jmax_eff + 1) for _ in range(max_n + 1)]
+            alpha_dec[0] = list(dec_ratios)
+            for n in range(1, max_n + 1):
+                prev_row = alpha_dec[n - 1]
+                cur_row = alpha_dec[n]
+                for j in range(n, jmax_eff + 1):
+                    s = Decimal(0)
+                    for m in range(n - 1, j):
+                        s += prev_row[m] * dec_ratios[j - m]
+                    cur_row[j] = s
             for n in range(max_n + 1):
                 acc = Decimal(0)
+                row_dec = alpha_dec[n]
                 for j in range(n, jmax_eff + 1):
-                    a_val = float(alpha_table[n, j])
-                    if a_val <= 0.0 or not math.isfinite(a_val):
+                    a_dec = row_dec[j]
+                    if a_dec <= 0:
                         continue
-                    lt = j * log_lam + math.log(a_val) - float(gamma_den[j])
-                    term = Decimal(str(lt)).exp()
+                    lt_dec = Decimal(j) * dec_log_lam + a_dec.ln() - dec_gamma_den[j]
+                    term = lt_dec.exp()
                     acc += -term if ((j - n) % 2 == 1) else term
                 probs[n] = max(float(acc), 0.0) if acc > 0 else 0.0
 
