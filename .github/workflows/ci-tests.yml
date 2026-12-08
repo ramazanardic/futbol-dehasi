@@ -23,6 +23,7 @@ on:
       - "KUPON_REHBERI.md"
       - "server.js"
       - "package.json"
+      - "package-lock.json"
       - "docs/index.html"
       - "docs/ORTAK_SISTEM.md"
   pull_request:
@@ -132,14 +133,16 @@ jobs:
         run: pytest -q
       - name: Verify the tests did not modify tracked files
         run: git diff --exit-code HEAD
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install Node dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Syntax check and test JS/server
         run: |
-          if command -v node >/dev/null 2>&1; then
-            node --check server.js
-            node --check terminal/app.js
-            node --check terminal/dixon_coles.js
-            node --test tests/js/*.cjs
-          fi
+          npm run lint
+          npm test
       - name: Audit all accessible AI predictions and coupons (read-only)
         run: |
           python scripts/ai_history_audit.py --out /tmp/quantfoot-ai-audit
