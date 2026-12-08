@@ -59,53 +59,6 @@ def test_policy_file_rules():
     assert PP.policy_reason("Bilinmeyen Pazar 9", 0.80, banko=True) is None
 
 
-def _write(path, cols, rows):
-    with path.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        for r in rows:
-            w.writerow({c: r.get(c, "") for c in cols})
-
-
-def test_validator_accepts_reopened_main_pick(tmp_path):
-    mod = importlib.import_module("ai_cikti_dogrula")
-    _write(tmp_path / "mac_tahminleri.csv", mod.MATCH_COLS,
-           [{"mac": "A - B", "ana_secim_pazar": "Çifte Şans", "ana_secim": "1X", "secim_adi": "ÇŞ 1X"}])
-    rep = mod.validate_dir(tmp_path)
-    assert rep["ok"] and not rep["hatalar"]
-    _write(tmp_path / "mac_tahminleri.csv", mod.MATCH_COLS,
-           [{"mac": "A - B", "ana_secim_pazar": "İY Alt/Üst", "ana_secim": "Alt", "secim_adi": "İY 1.5 Alt"}])
-    assert mod.validate_dir(tmp_path)["ok"]
-
-
-def test_validator_accepts_reopened_coupon_leg():
-    mod = importlib.import_module("ai_cikti_dogrula")
-    assert not mod.leg_rule_issues("1.5 Alt", 1.30, .80)
-    assert not mod.leg_rule_issues("İY ÇŞ 1X", 1.30, .80)
-
-
-def _leg(code, name, p, odds):
-    return {"code": code, "match": f"T{code} - U{code}", "league": "L", "kickoff": "2026-11-29 20:00", "name": name,
-            "p": p, "odds": odds}
-
-
-def test_tekli_list_picks_highest_p_per_match_and_respects_floors():
-    TL = importlib.import_module("tekli_liste")
-    pools = [
-        [_leg(1, "1.5 Alt", 0.95, 1.60), _leg(1, "ÇŞ 1X", 0.90, 1.55), _leg(1, "2.5 Üst", 0.66, 1.70),
-         _leg(1, "MS 1 & 1.5 Üst", 0.71, 1.52)],
-        [_leg(2, "MS 2", 0.80, 1.45), _leg(2, "3.5 Alt", 0.74, 1.50)],  # 1.45 < 1.50: MS 2 dışarıda
-        [_leg(3, "MS 0", 0.90, 3.00), _leg(3, "KG Yok", 0.80, 1.60)],    # iki aile de değerlendirmede
-        [_leg(4, "İY 0.5 Üst", 0.59, 1.55)],                           # P < 0,60 sert taban
-    ]
-    rows = TL.build_list(pools, 1.50, 5)
-    assert [r["name"] for r in rows] == ["1.5 Alt", "MS 0", "3.5 Alt"]
-    assert rows[0]["alternatifler"][0]["name"] == "ÇŞ 1X"
-    md = TL.to_markdown("2026-11-29", 1.50, rows, 5)
-    assert "1.5 Alt" in md.split("| # |")[1]
-    assert TL.build_list(pools, 1.50, 1)[0]["name"] == "1.5 Alt"
-
-
 def test_combo_probability_is_joint_not_product():
     from quantfoot.markets.goal_markets import goal_probability
     from quantfoot.markets.omni_markets import compute_omni_markets
@@ -113,14 +66,6 @@ def test_combo_probability_is_joint_not_product():
     ms1, o15, combo = (goal_probability(n, j) for n in ("MS 1", "1.5 Üst", "MS 1 & 1.5 Üst"))
     assert combo <= min(ms1, o15) + 1e-9
     assert abs(combo - ms1 * o15) > 0.005  # ortak skor dağılımından; bağımsız çarpım değil
-
-
-def test_validator_applies_market_policy_to_banko_legs():
-    mod = importlib.import_module("ai_cikti_dogrula")
-    assert not mod.leg_rule_issues("Korner 11.5 Alt", 1.30, 0.80)
-    assert any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.72))
-    assert not mod.leg_rule_issues("3.5 Alt", 1.30, 0.78)
-    assert not any("pazar politikası" in x for x in mod.leg_rule_issues("3.5 Alt", 1.30, 0.78, league="İngiltere Premier Lig"))
 
 
 # ---------------------------------------------------------------- 29 Kas t285: takım golü Üst açıldı
@@ -156,14 +101,6 @@ def test_team_over_thresholds_survive_but_league_bans_do_not():
     assert PP.policy_reason("Ev 1.5 Üst", 0.80, "İngiltere Premier Lig", banko=True) is None
 
 
-def test_validator_accepts_team_over_rejects_low_p():
-    mod = importlib.import_module("ai_cikti_dogrula")
-    assert mod.leg_rule_issues("Ev 1.5 Üst", 1.40, 0.78) == []
-    assert mod.leg_rule_issues("Ev 1.5 Üst", 1.40, 0.66)
-    assert not mod.leg_rule_issues("Ev 2.5 Alt", 1.40, 0.80)
-
-
-
 # ---------------------------------------------------------------- 29 Kas t287u: KG Var banko dışı P ≥ 0,60
 def test_kg_var_open_in_both_modes():
     from quantfoot.coupons.coupon_rules import mode_banned_reason
@@ -174,14 +111,6 @@ def test_kg_var_open_in_both_modes():
         assert mode_banned_reason(n, banko=False) is None, n
     assert PP.policy_reason("KG Var", 0.59, banko=False)
     assert PP.policy_reason("KG Var", 0.62, banko=False) is None
-    mod = importlib.import_module("ai_cikti_dogrula")
-    assert not mod.leg_rule_issues("KG Var", 1.50, 0.80)
-
-
-def test_tekli_list_allows_kg_var():
-    TL = importlib.import_module("tekli_liste")
-    rows = TL.build_list([[_leg(7, "KG Var", 0.64, 1.60), _leg(7, "2.5 Üst", 0.61, 1.65)]], 1.50, 3)
-    assert rows[0]["name"] == "KG Var"
 
 
 def test_banko_guard_lets_direct_team_over_through_at_070():

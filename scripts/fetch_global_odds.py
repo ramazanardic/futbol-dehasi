@@ -102,13 +102,14 @@ def fetch_snapshot(*, light_hours: float | None = None) -> dict[str, Any]:
     api_key = os.environ.get("THE_ODDS_API_KEY", "").strip()
     if api_key:
         try:
-            from quantfoot.data.sharp_sources import fetch_the_odds_api  # type: ignore[attr-defined]
+            from quantfoot.data.sharp_sources import fetch_the_odds_api_references
 
-            extra = fetch_the_odds_api(api_key=api_key)
+            extra = fetch_the_odds_api_references(api_key=api_key)
             for rec in extra or []:
                 odds_api_count += 1
-                key = f"{str(rec.get('home', '')).lower()}||{str(rec.get('away', '')).lower()}||{str(rec.get('kickoff_utc', ''))[:10]}"
-                fresh_records[key] = rec
+                clean = {k: v for k, v in rec.items() if k != "kickoff"}
+                key = f"{str(clean.get('home', '')).lower()}||{str(clean.get('away', '')).lower()}||{str(clean.get('kickoff_utc', ''))[:10]}"
+                fresh_records[key] = clean
         except Exception:
             pass
 

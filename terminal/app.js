@@ -488,6 +488,8 @@ async function renderSimulation(event) {
     const compRows = [
       comp.dixon_coles_1x2 ? ["Dixon-Coles (xG)", comp.dixon_coles_1x2] : null,
       comp.bivariate_poisson_1x2 ? ["Bivariate Poisson (λ₃)", comp.bivariate_poisson_1x2] : null,
+      comp.gas_poisson_1x2 ? ["Dinamik GAS-Poisson", comp.gas_poisson_1x2] : null,
+      comp.pi_ratings_1x2 ? ["Pi-Ratings", comp.pi_ratings_1x2] : null,
       comp.elo_1x2 ? ["ClubElo", comp.elo_1x2] : null,
       serverData.market_1x2 ? ["Keskin Piyasa (Power Devig)", serverData.market_1x2] : null,
       ["Nihai Pro Füzyon", c1],
@@ -966,6 +968,10 @@ function applyLiveFixtures(payload) {
         },
         flags: [
           fc.uncertainty?.tier ? "Güven profili: " + fc.uncertainty.tier + " (" + pct(fc.uncertainty.confidence_score) + ")" : "",
+          f.home_elo != null && f.away_elo != null ? "ClubElo: Ev " + display(f.home_elo) + " · Dep " + display(f.away_elo) : "",
+          fc.lineup_adjustment && (fc.lineup_adjustment.home_xg_mult !== 1 || fc.lineup_adjustment.away_xg_mult !== 1)
+            ? "Sakatlık / Kadro xG çarpanı: Ev ×" + display(fc.lineup_adjustment.home_xg_mult) + " · Dep ×" + display(fc.lineup_adjustment.away_xg_mult)
+            : "",
           f.home_record || f.away_record ? "Sezon derecesi: Ev " + (f.home_record || "—") + " · Dep " + (f.away_record || "—") : "",
           f.home_form || f.away_form ? "Son form: Ev " + (f.home_form || "—") + " · Dep " + (f.away_form || "—") : "",
         ].filter(Boolean),
@@ -1017,12 +1023,21 @@ function applyOpenMatchdayForecast(payload) {
     const hs = f.home_stats || {};
     const as_ = f.away_stats || {};
     const xp = fc.xpts || {};
+    const la = fc.lineup_adjustment || {};
+    const mc = fc.model_components || {};
     const flags = [
       fc.uncertainty?.tier ? "Güven profili: " + fc.uncertainty.tier + " (" + pct(fc.uncertainty.confidence_score) + ")" : "",
+      f.home_elo != null && f.away_elo != null ? "ClubElo: Ev " + display(f.home_elo) + " · Dep " + display(f.away_elo) : "",
+      mc.gas_poisson_1x2 ? "Dinamik GAS-Poisson 1X2: " + pct(mc.gas_poisson_1x2.home) + " / " + pct(mc.gas_poisson_1x2.draw) + " / " + pct(mc.gas_poisson_1x2.away) : "",
+      (la.home_xg_mult && la.home_xg_mult !== 1) || (la.away_xg_mult && la.away_xg_mult !== 1)
+        ? "Sakatlık / Kadro xG etkisi: Ev ×" + display(la.home_xg_mult) + " (" + (f.home_absences_count || 0) + " eksik) · Dep ×" + display(la.away_xg_mult) + " (" + (f.away_absences_count || 0) + " eksik)"
+        : "",
+      la.home_key_absences?.length ? "Ev önemli eksikler: " + la.home_key_absences.slice(0, 3).join(", ") : "",
+      la.away_key_absences?.length ? "Dep önemli eksikler: " + la.away_key_absences.slice(0, 3).join(", ") : "",
       xp.home != null && xp.away != null ? "Beklenen Puan (xPTS): Ev " + display(xp.home) + " · Dep " + display(xp.away) : "",
       cor.total != null ? "Beklenen Korner: " + display(cor.total) + " (Ev " + display(cor.home) + " · Dep " + display(cor.away) + ")" : "",
       crd.total != null ? "Beklenen Kart: " + display(crd.total) + " (Ev " + display(crd.home) + " · Dep " + display(crd.away) + ")" : "",
-      f.n_books ? "Piyasa konsensüsü: " + f.n_books + " büro" : "Yalnızca lig içi model eğitimi (oran yok)",
+      f.n_books ? "Piyasa konsensüsü: " + f.n_books + " büro" : "Yalnızca lig içi 4-model + ClubElo eğitimi",
       fc.top_scores?.length ? "En olası skorlar: " + fc.top_scores.slice(0, 3).map(s => s.score + " (" + pct(s.prob) + ")").join(", ") : "",
     ].filter(Boolean);
     return {
@@ -1031,7 +1046,7 @@ function applyOpenMatchdayForecast(payload) {
       league: f.league || payload.league_name || "Open-Matchday",
       timestamp: zonedTimestamp(f.kickoff_utc),
       clock: [f.date, f.time].filter(Boolean).join(" "),
-      source: payload.source || "open-matchday + QuantFoot Pro",
+      source: payload.source || "open-matchday + QuantFoot Pro 5-Model",
       xg: [num(fc.lambda_home), num(fc.lambda_away)],
       outcome: [probability(c1.home), probability(c1.draw), probability(c1.away)],
       top,
@@ -1075,9 +1090,11 @@ function applyOpenMatchdayForecast(payload) {
   const leagues = [...new Set(list.map(m => m.league).filter(Boolean))].sort((a,b) => a.localeCompare(b,"tr"));
   get("league").replaceChildren(new Option("Tüm ligler",""), ...leagues.map(l => new Option(l,l)));
   get("status").value = "";
-  get("bulletin-source").textContent = (payload.league_name || payload.league_code) + " · " + payload.trained_matches + " maçla eğitildi (DC+BP+Pi)";
+  const cal = payload.calibration || {};
+  const calTag = cal.temperature ? " · T=" + display(cal.temperature) : "";
+  get("bulletin-source").textContent = (payload.league_name || payload.league_code) + " · " + payload.trained_matches + " maç (DC+BP+GAS+Pi+Elo" + calTag + ")";
   notice("bulletin", list.length
-    ? (payload.league_name || payload.league_code) + " (" + payload.trained_matches + " sezon maçı · ρ=" + display(payload.fitted_rho) + ") eğitildi ve " + list.length + " fikstür tahmin edildi. Ayrıntı için maça dokun."
+    ? (payload.league_name || payload.league_code) + " (" + payload.trained_matches + " sezon maçı · ρ=" + display(payload.fitted_rho) + calTag + " · Elo:" + (payload.club_elo_matched || 0) + " · Sakatlık:" + (payload.absences_matched || 0) + ") 5-model ile eğitildi ve " + list.length + " fikstür tahmin edildi. Ayrıntı için maça dokun."
     : (payload.league_name || payload.league_code) + " için gelecek fikstür bulunamadı.");
   renderBulletin();
 }
@@ -1087,7 +1104,7 @@ async function loadOpenMatchday(button) {
   const league = select ? select.value : "TUR_1_super-lig";
   button.disabled = true;
   if (select) select.disabled = true;
-  notice("bulletin", league + " sezon verileri çekiliyor ve Dixon-Coles + Bivariate Poisson + Pi-Ratings eğitiliyor…");
+  notice("bulletin", league + " sezon verileri çekiliyor; DC + Bivariate Poisson + GAS-Poisson + Pi-Ratings + OOS Kalibrasyon + ClubElo + Sakatlık çalıştırılıyor…");
   try {
     const resp = await fetch("/api/open-matchday/forecast?league=" + encodeURIComponent(league) + "&limit=12");
     const payload = await resp.json();

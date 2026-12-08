@@ -462,6 +462,22 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         out = json.loads(proc.stdout)
         self.assertEqual(out["markets"]["rho"], 0.0)
 
+        # 5. Backwards-compatible DiagonalBivariatePoisson wrapper for cli.py & test_models.py
+        from quantfoot.models.bivariate_poisson import DiagonalBivariatePoisson
+
+        dibp = DiagonalBivariatePoisson(xi=0.002, l2_reg=0.1).fit(
+            ["A", "B", "A", "C", "B", "C", "A", "B"],
+            ["B", "A", "C", "A", "C", "B", "B", "C"],
+            [2, 0, 3, 1, 1, 0, 2, 1],
+            [0, 1, 0, 2, 1, 1, 1, 0],
+            [40, 35, 30, 25, 20, 15, 10, 5],
+        )
+        dmat = dibp.score_matrix("A", "C")
+        self.assertAlmostEqual(sum(sum(row) for row in dmat), 1.0, places=9)
+        p1x2 = dibp.predict_1x2("A", "C")
+        self.assertAlmostEqual(sum(p1x2), 1.0, places=9)
+        self.assertGreater(p1x2[0], p1x2[2])
+
     def test_open_matchday_adapter_parsers_ssrf_and_forecast(self) -> None:
         from quantfoot.data.open_matchday import (
             _validate_open_matchday_url,
@@ -580,9 +596,130 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         self.assertTrue(fc_res["proxy_xg_enabled"])
         f0 = fc_res["fixtures"][0]
         self.assertGreater(f0["forecast"]["1x2"]["home"], 0.55)
+        self.assertIn("dynamic_gas_poisson", f0["forecast"]["sources"])
         self.assertIn("pi_ratings", f0["forecast"]["sources"])
         self.assertIn("sharp_market_power_devig", f0["forecast"]["sources"])
+        self.assertIsNotNone(f0["forecast"]["model_components"]["gas_poisson_1x2"])
         self.assertGreater(f0["steam_1x2"][0], 0.0)
+
+    def test_dynamic_gas_poisson_regime_shift_and_no_leakage(self) -> None:
+        from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
+
+        base = dt.date(2026, 8, 1)
+        # Team "Surge" starts weak, then dominates after matchday 10 (regime shift)
+        obs: list[MatchObservation] = []
+        for i in range(10):
+            obs.append(MatchObservation("Surge", "Steady", 0, 2, base + dt.timedelta(days=i * 7), home_xg=0.5, away_xg=1.9))
+        for i in range(10, 22):
+            obs.append(MatchObservation("Surge", "Steady", 3, 0, base + dt.timedelta(days=i * 7), home_xg=2.7, away_xg=0.5))
+
+        # Before regime shift: as_of cuts off future matches cleanly (zero leakage)
+        gas_early = DynamicGASPoissonModel().fit(obs, as_of=base + dt.timedelta(days=63))
+        p_early = gas_early.predict_match("Surge", "Steady")["1x2"]
+        self.assertGreater(p_early["away"], p_early["home"])
+
+        # After regime shift: online score-driven state adapts quickly
+        gas_late = DynamicGASPoissonModel().fit(obs)
+        p_late = gas_late.predict_match("Surge", "Steady")["1x2"]
+        self.assertAlmostEqual(p_late["home"] + p_late["draw"] + p_late["away"], 1.0, places=9)
+        self.assertGreater(p_late["home"], p_late["away"])
+
+        # Off-season gap decays latent states smoothly toward neutral 0
+        att_before = gas_late.team_state("Surge")[0]
+        gas_late.update(MatchObservation("Surge", "Steady", 1, 1, base + dt.timedelta(days=260), home_xg=1.2, away_xg=1.2))
+        att_after = gas_late.team_state("Surge")[0]
+        self.assertLess(abs(att_after), abs(att_before))
+
+    def test_clubelo_aliases_ssrf_and_local_sakatlar_absences(self) -> None:
+        from quantfoot.data.elo_context import (
+            _validate_clubelo_url,
+            load_local_absences,
+            resolve_clubelo_rating,
+        )
+
+        # Strict SSRF guard
+        with self.assertRaises(ValueError):
+            _validate_clubelo_url("http://api.clubelo.com/2026-12-08")
+        with self.assertRaises(ValueError):
+            _validate_clubelo_url("https://evil.example.com/2026-12-08")
+        with self.assertRaises(ValueError):
+            _validate_clubelo_url("https://api.clubelo.com/../../etc/passwd")
+        self.assertEqual(
+            _validate_clubelo_url("https://api.clubelo.com/2026-12-08"),
+            "https://api.clubelo.com/2026-12-08",
+        )
+
+        # Canonical alias & Turkish/European Unicode resolution
+        ratings = {
+            "man city": 2025.4,
+            "paris sg": 1978.0,
+            "fenerbahce": 1735.2,
+            "bueyueksehir": 1590.5,
+            "bayern": 2005.1,
+        }
+        self.assertAlmostEqual(resolve_clubelo_rating("Manchester City", ratings), 2025.4)
+        self.assertAlmostEqual(resolve_clubelo_rating("Paris Saint-Germain", ratings), 1978.0)
+        self.assertAlmostEqual(resolve_clubelo_rating("Fenerbahçe SK", ratings), 1735.2)
+        self.assertAlmostEqual(resolve_clubelo_rating("İstanbul Başakşehir", ratings), 1590.5)
+        self.assertAlmostEqual(resolve_clubelo_rating("FC Bayern München", ratings), 2005.1)
+
+        # Real local data/sakatlar/TR1.json integration (if present in workspace)
+        sdir = ROOT / "data" / "sakatlar"
+        if (sdir / "TR1.json").is_file():
+            # Verify path confinement & PlayerImpact conversion
+            absences = load_local_absences("Beşiktaş", league_id="TUR_1_super-lig", data_dir=sdir)
+            self.assertIsInstance(absences, tuple)
+            for p in absences:
+                self.assertIn(p.position, {"GK", "CB", "FB", "DM", "CM", "AM", "W", "ST"})
+                self.assertIn(p.status, {"injured", "suspended"})
+
+    def test_oos_learn_league_calibration_and_5_model_predictor(self) -> None:
+        from quantfoot.evaluation.walk_forward import learn_league_calibration, walk_forward_benchmark
+        from quantfoot.models.bivariate_poisson import BivariatePoissonModel
+        from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
+        from quantfoot.models.pi_ratings import PiRatingsModel
+
+        season = self._synthetic_season()
+        cal = learn_league_calibration(season, min_train=24, refit_every=12)
+        self.assertGreater(cal["oos_evaluated"], 0)
+        self.assertAlmostEqual(sum(cal["weights"].values()), 1.0, places=3)
+        self.assertTrue(0.75 <= cal["temperature"] <= 1.45)
+        for k in ("dixon_coles", "bivariate_poisson", "gas_poisson", "pi_ratings"):
+            self.assertIn(k, cal["weights"])
+            self.assertIn(k, cal["model_oos_rps"])
+
+        bm = walk_forward_benchmark(season, min_train=24, refit_every=12)
+        self.assertIn("gas_poisson", bm["models"])
+        self.assertIn("ensemble_auto_calibrated", bm["models"])
+
+        dc = HybridXGDixonColes().fit(season)
+        bp = BivariatePoissonModel().fit(season, iterations=20)
+        gas = DynamicGASPoissonModel().fit(season)
+        pi = PiRatingsModel().fit(season)
+
+        res = predict_match(
+            MatchForecastInput(
+                home="Alpha",
+                away="Zeta",
+                league="Demo",
+                home_elo=1880.0,
+                away_elo=1540.0,
+                sharp_1x2_odds=(1.45, 4.30, 7.00),
+                home_absences=(PlayerImpact("Key ST", "ST", status="injured", minutes_share=0.9, importance=1.3),),
+                temperature=cal["temperature"],
+            ),
+            dc_model=dc,
+            bp_model=bp,
+            gas_model=gas,
+            pi_model=pi,
+            model_weights=cal["weights"],
+        )
+        self.assertAlmostEqual(sum(res["calibrated_1x2"].values()), 1.0, places=3)
+        self.assertAlmostEqual(sum(res["ensemble_weights_used"].values()), 1.0, places=3)
+        self.assertIn("dynamic_gas_poisson", res["sources"])
+        self.assertIn("club_elo", res["sources"])
+        self.assertIsNotNone(res["model_components"]["gas_poisson_1x2"])
+        self.assertLess(res["lineup_adjustment"]["home_xg_mult"], 1.0)
 
 
 if __name__ == "__main__":

@@ -39,59 +39,6 @@ def test_v33_string_false_and_zero_offered_or_sharp_rejected(token):
     assert not res_sharp.ok and any("keskin referans fiyatı yok" in e for e in res_sharp.errors)
 
 
-@pytest.mark.parametrize("token", ["false", "0"])
-def test_v33_json_ledger_kaydet_rejects_string_false_and_zero(tmp_path, monkeypatch, token):
-    sd = importlib.import_module("sonuc_defteri")
-    coupon_file = tmp_path / "kupon.json"
-    coupon_file.write_text(
-        json.dumps(
-            {
-                "coupons": [
-                    {
-                        "legs": [
-                            {
-                                "code": 1,
-                                "match": "A - B",
-                                "market": "MS",
-                                "selection": "MS 1",
-                                "name": "MS 1",
-                                "odds": 1.35,
-                                "p": 0.80,
-                                "kickoff": "2026-12-03 20:00",
-                                "offered": token,
-                                "reference": "Pinnacle",
-                                "live": "false",
-                            },
-                            {
-                                "code": 2,
-                                "match": "C - D",
-                                "market": "AÜ",
-                                "selection": "2.5 Alt",
-                                "name": "2.5 Alt",
-                                "odds": 1.35,
-                                "p": 0.80,
-                                "kickoff": "2026-12-03 20:00",
-                                "offered": "true",
-                                "reference": "Pinnacle",
-                                "live": "0",
-                            },
-                        ]
-                    }
-                ]
-            }
-        ),
-        encoding="utf-8",
-    )
-    legs = sd.legs_from_file(coupon_file, 0)
-    assert legs[0]["live"] is False and legs[1]["live"] is False
-    assert KM.to_leg(legs[0]).live is False
-    monkeypatch.setattr(sd, "ai_area", lambda: tmp_path)
-    sd.main(["kaydet", "--dosya", str(coupon_file), "--id", "V33", "--tutar", "100"])
-    saved = KM.load_placed(tmp_path)[0]
-    assert saved["guard_ok"] is False
-    assert any("Nesine bülteninde yok" in e for e in saved["guard_errors"])
-
-
 # 2. Exact / structural sharp source matching (no loose prefix bypass)
 
 

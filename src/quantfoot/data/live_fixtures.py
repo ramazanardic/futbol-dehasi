@@ -17,6 +17,11 @@ from typing import Any
 from urllib.parse import urlparse
 import urllib.request
 
+from quantfoot.data.elo_context import (
+    fetch_clubelo_ratings as _fetch_clubelo_cached,
+    load_local_absences,
+    resolve_clubelo_rating,
+)
 from quantfoot.data.shot_xg_lineup import parse_clubelo_csv
 from quantfoot.predictor import MatchForecastInput, predict_match
 
@@ -133,9 +138,18 @@ def estimate_match_xg_from_espn(
     return round(max(0.45, min(3.20, h_xg)), 2), round(max(0.40, min(2.90, a_xg)), 2)
 
 
-def parse_espn_league_events(payload: dict[str, Any], league_slug: str, league_name: str) -> list[dict[str, Any]]:
+def parse_espn_league_events(
+    payload: dict[str, Any],
+    league_slug: str,
+    league_name: str,
+    *,
+    clubelo_ratings: dict[str, float] | None = None,
+    use_local_absences: bool = True,
+) -> list[dict[str, Any]]:
     """Parse an ESPN soccer scoreboard payload into normalized fixture records + Pro forecasts."""
     fixtures: list[dict[str, Any]] = []
+    elo_map = clubelo_ratings or {}
+    is_uefa = str(league_slug or "").startswith("uefa.")
     for ev in payload.get("events") or []:
         if not isinstance(ev, dict):
             continue
@@ -168,6 +182,11 @@ def parse_espn_league_events(payload: dict[str, Any], league_slug: str, league_n
         sharp_1x2 = _extract_espn_odds(comp)
         h_xg, a_xg = estimate_match_xg_from_espn(h_rec, a_rec, h_form, a_form)
 
+        h_elo = resolve_clubelo_rating(h_team, elo_map) if elo_map else None
+        a_elo = resolve_clubelo_rating(a_team, elo_map) if elo_map else None
+        h_abs = load_local_absences(h_team, league_id=league_slug) if use_local_absences else ()
+        a_abs = load_local_absences(a_team, league_id=league_slug) if use_local_absences else ()
+
         forecast = predict_match(
             MatchForecastInput(
                 home=h_team,
@@ -175,8 +194,13 @@ def parse_espn_league_events(payload: dict[str, Any], league_slug: str, league_n
                 league=league_name,
                 home_xg=h_xg,
                 away_xg=a_xg,
+                home_elo=h_elo,
+                away_elo=a_elo,
+                elo_weight=(0.25 if is_uefa else 0.15) if (h_elo is not None and a_elo is not None) else 0.0,
                 sharp_1x2_odds=sharp_1x2,
                 market_weight=0.50 if sharp_1x2 else 0.0,
+                home_absences=h_abs,
+                away_absences=a_abs,
             )
         )
 
@@ -189,6 +213,10 @@ def parse_espn_league_events(payload: dict[str, Any], league_slug: str, league_n
             "status_detail": status_label,
             "home_team": h_team,
             "away_team": a_team,
+            "home_elo": round(h_elo, 1) if h_elo is not None else None,
+            "away_elo": round(a_elo, 1) if a_elo is not None else None,
+            "home_absences_count": len(h_abs),
+            "away_absences_count": len(a_abs),
             "home_record": h_rec or "",
             "away_record": a_rec or "",
             "home_form": h_form or "",
@@ -200,6 +228,8 @@ def parse_espn_league_events(payload: dict[str, Any], league_slug: str, league_n
                 "lambda_home": forecast["final_xg"]["home"],
                 "lambda_away": forecast["final_xg"]["away"],
                 "1x2": forecast["calibrated_1x2"],
+                "model_components": forecast["model_components"],
+                "lineup_adjustment": forecast["lineup_adjustment"],
                 "over_under": forecast["markets"]["over_under"],
                 "btts": forecast["markets"]["btts"],
                 "asian_handicap_home": forecast["markets"]["asian_handicap_home"],
@@ -227,6 +257,7 @@ def fetch_live_fixtures(
         espn_date = today.strftime("%Y%m%d")
         iso_out = today.isoformat()
 
+    elo_map = _fetch_clubelo_cached(as_of_date=iso_out, timeout=min(4.0, timeout))
     all_fixtures: list[dict[str, Any]] = []
     leagues_checked = 0
     leagues_ok = 0
@@ -241,12 +272,14 @@ def fetch_live_fixtures(
         except ValueError:
             continue
         leagues_ok += 1
-        all_fixtures.extend(parse_espn_league_events(payload, slug, name))
+        all_fixtures.extend(
+            parse_espn_league_events(payload, slug, name, clubelo_ratings=elo_map)
+        )
 
     all_fixtures.sort(key=lambda f: (f["state"] != "pre", f["kickoff_utc"], f["league"], f["home_team"]))
     return {
         "date": iso_out,
-        "source": "ESPN Public Scoreboard + QuantFoot Pro Ensemble",
+        "source": "ESPN Public Scoreboard + ClubElo + Sakatlık + QuantFoot Pro",
         "leagues_checked": leagues_checked,
         "leagues_ok": leagues_ok,
         "count": len(all_fixtures),

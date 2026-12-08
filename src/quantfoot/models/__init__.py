@@ -5,14 +5,18 @@ from __future__ import annotations
 from importlib import import_module
 
 _EXPORTS: dict[str, tuple[str, str]] = {
+    "BivariatePoissonModel": ("quantfoot.models.bivariate_poisson", "BivariatePoissonModel"),
     "CausalRatingEngine": ("quantfoot.models.ratings", "CausalRatingEngine"),
     "DiagonalBivariatePoisson": ("quantfoot.models.bivariate_poisson", "DiagonalBivariatePoisson"),
+    "DynamicGASPoissonModel": ("quantfoot.models.dynamic_gas_poisson", "DynamicGASPoissonModel"),
     "FootballGlicko2": ("quantfoot.models.glicko2", "FootballGlicko2"),
     "FundamentalEnsemble": ("quantfoot.models.ensemble", "FundamentalEnsemble"),
     "GASPoissonModel": ("quantfoot.models.gas_poisson", "GASPoissonModel"),
+    "HybridXGDixonColes": ("quantfoot.models.xg_dixon_coles", "HybridXGDixonColes"),
     "KalmanPoissonModel": ("quantfoot.models.kalman", "KalmanPoissonModel"),
     "OrderedLogit3Class": ("quantfoot.models.ordinal", "OrderedLogit3Class"),
     "PYRAMID_DIVISIONS": ("quantfoot.models.pyramid", "PYRAMID_DIVISIONS"),
+    "PiRatingsModel": ("quantfoot.models.pi_ratings", "PiRatingsModel"),
     "TimeDecayedDixonColes": ("quantfoot.models.dixon_coles", "TimeDecayedDixonColes"),
     "WheatcroftGAPRatings": ("quantfoot.models.gap_ratings", "WheatcroftGAPRatings"),
     "apply_dirichlet": ("quantfoot.models.ensemble", "apply_dirichlet"),

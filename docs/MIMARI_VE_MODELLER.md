@@ -4,7 +4,7 @@ Bu belge, **Futbol Dehası (QuantFoot Pro)** tahmin motorunun tüm istatistiksel
 
 ---
 
-## 1. Çoklu Model Mimarisi (4 Temel Motor)
+## 1. Çoklu Model Mimarisi (5 Bağımsız Temel Motor)
 
 ### 1.1 Hibrit Gol + xG Zaman Sönümlemeli Dixon-Coles (`src/quantfoot/models/xg_dixon_coles.py`)
 - **Hedef değişken:** Saf gol gürültüsünü bastırmak için gerçek goller ile penaltısız beklenen gol (xG) harmanlanır (`xg_weight = 0.60`, aşırı fark tavanı `goal_cap = 4.5`).
@@ -18,22 +18,27 @@ Bu belge, **Futbol Dehası (QuantFoot Pro)** tahmin motorunun tüm istatistiksel
 - İsteğe bağlı çapraz şişirme (`diag_inflation`) ile $2\text{–}2, 3\text{–}3$ gibi açık maç beraberlikleri de doğru fiyatlanır.
 - Her skor matrisinden **Beklenen Puan (xPTS)** hesaplanır: $\text{xPTS}_{\text{ev}} = 3 P(1) + P(X)$.
 
-### 1.3 Constantinou-Fenton Ev/Deplasman Pi-Ratings (`src/quantfoot/models/pi_ratings.py`)
+### 1.3 Dinamik Durum-Uzayı GAS-Poisson (Koopman & Lit 2019 — `src/quantfoot/models/dynamic_gas_poisson.py`)
+- Statik/zaman-sönümlemeli pencere modellerinden farklı olarak her takımın hücum ($\alpha_{i,t}$) ve savunma ($\beta_{i,t}$) durumunu her maç sonrası **Poisson skor artığıyla** ($y - \lambda$) çevrimiçi olarak günceller:
+  $$\alpha_{i,t+1} = \phi\,\alpha_{i,t} + \kappa\, s_t,\quad s_t = (y_t - \lambda_t) / \sqrt{\lambda_t}$$
+- AR(1) ortalama-dönüşü ($\phi$) ve sezon arası boşluk sönümlemesiyle teknik direktör değişikliği, form patlaması veya çöküş gibi rejim kırılmalarını anında yakalar.
+
+### 1.4 Constantinou-Fenton Ev/Deplasman Pi-Ratings (`src/quantfoot/models/pi_ratings.py`)
 - Standart Elo’dan farklı olarak her takım için **ayrı Ev ($R_{i,H}$) ve Deplasman ($R_{i,A}$)** gücü tutar.
 - Beklenen gol farkı $\psi(r) = \text{sign}(r)\cdot(10^{|r|/c}-1)$ ($c = 3$) ile hesaplanır; fark sürprizi logaritmik olarak törpülenir ($\log_{10}(1 + |e|)$) ve çapraz saha yayılımı ($\gamma = 0.70$) ile her iki reyting güncellenir.
 
-### 1.4 Şut Geometrisi xG + Kadro/Eksik ve Yorgunluk Katmanı (`src/quantfoot/data/shot_xg_lineup.py`)
-- **Şut xG modeli (`compute_shot_xg`):** StatsBomb (`120×80`), Understat (`0–1`) ve normalize (`0–100`) koordinatlarından kale merkezine uzaklık, **görünür kale açısı**, kafa/penaltı/serbest vuruş/büyük şans bağlamıyla şut bazlı xG üretir.
-- **Kadro ve yorgunluk etkisi (`compute_lineup_adjustments`):** Mevki ağırlıklı (`GK, CB, DM, AM, W, ST`) sakat/cezalı oyuncu kayıpları, hafta içi Avrupa maçı ve dinlenme günü farkını $[0.72, 1.28]$ aralığında sınırlı xG çarpanlarına dönüştürür.
+### 1.5 Canlı ClubElo Köprüsü, Şut xG ve Yerel Sakatlık/Kadro Katmanı (`src/quantfoot/data/shot_xg_lineup.py`, `src/quantfoot/data/elo_context.py`)
+- **Canlı ClubElo (`fetch_clubelo_ratings` & `resolve_clubelo_rating`):** Yalnızca `https://api.clubelo.com/<YYYY-MM-DD>` ucundan günlük ligler-arası reytingleri çeker; Türkçe/Avrupa takma ad çözümleyiciyle Şampiyonlar/Avrupa Ligi gibi çapraz lig eşleşmelerinde güçlü öncül sağlar.
+- **Doğrulanmış Yerel Sakatlık & Cezalı Katmanı (`load_local_absences`):** `data/sakatlar/*.json` anlık kadro kayıtlarını mevki (`GK, CB, FB, DM, CM, AM, W, ST`) ve piyasa değeri ağırlığıyla `PlayerImpact` profiline dönüştürüp $[0.72, 1.28]$ aralığında sınırlı xG çarpanlarına çevirir.
+- **Şut xG modeli (`compute_shot_xg`):** StatsBomb (`120×80`), Understat (`0–1`) ve normalize (`0–100`) koordinatlarından kale uzaklığı ve görünür kale açısıyla şut bazlı xG üretir.
 
 ---
 
-## 2. Füzyon, Kalibrasyon ve Belirsizlik Ölçümü (`src/quantfoot/models/probability_fusion.py`)
+## 2. Füzyon, Otomatik Örneklem-Dışı Kalibrasyon ve Belirsizlik (`src/quantfoot/models/probability_fusion.py`)
 
 1. **Power Devig (`devig_power`):** Global keskin piyasa oranlarından ($o_1, o_X, o_2$) favori-sürpriz sapmasını (FLB) koruyarak $\sum (1/o_i)^k = 1$ denklemiyle marjı arındırır.
-2. **Logaritmik Görüş Havuzu (`log_opinion_pool`):** Temel skor ensemble’ı (Dixon-Coles + Bivariate Poisson), Pi-Ratings, ClubElo ve keskin piyasa dağılımlarını geometrik ortalamayla birleştirir:
+2. **Otomatik OOS Logaritmik Görüş Havuzu (`log_opinion_pool` + `learn_league_calibration`):** Her ligde kronolojik genişleyen pencere (walk-forward) artıklarından **sıfır sızıntıyla** optimal model ağırlıkları (`DC, BP, GAS, Pi`) ve **Sıcaklık Ölçekleme ($T$)** öğrenilir; ardından ClubElo ve 20 büro keskin piyasa dağılımlarıyla birleştirilir:
    $$P_{\text{fused}}(y) \propto \prod_m P_m(y)^{w_m},\quad \sum w_m = 1$$
-   Ağırlıklar geçmiş örneklem dışı maçlarda RPS veya Log-Loss minimize edilerek öğrenilebilir (`fit_log_pool_weights`).
 3. **Örneklem Dışı Kalibrasyon:** Çok sınıflı 1X2 için **Sıcaklık Ölçekleme (`TemperatureCalibrator`)**, ikili pazarlar (Alt/Üst, KG) için **Beta Kalibrasyon (`BetaCalibrator`)**.
 4. **Tahmin Güveni (`predictability_profile`):** Normalize Shannon Entropisi ($H / \ln 3$) ile model–piyasa Jensen-Shannon uyumunu birleştirerek her maçı `Yüksek Güven`, `Orta Güven` veya `Yüksek Belirsizlik` olarak sınıflandırır.
 
@@ -41,7 +46,7 @@ Bu belge, **Futbol Dehası (QuantFoot Pro)** tahmin motorunun tüm istatistiksel
 
 ## 3. Kronolojik Walk-Forward Kıyaslama (`src/quantfoot/evaluation/walk_forward.py`)
 
-Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bivariate Poisson**, **Pi-Ratings** ve **Log-Pool Ensemble** modellerini 4 doğru skorlama kuralıyla ölçer:
+Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bivariate Poisson**, **Dinamik GAS-Poisson**, **Pi-Ratings**, **Sabit Log-Pool Ensemble** ve **Otomatik Kalibreli Ensemble** modellerini 4 doğru skorlama kuralıyla ölçer:
 - **RPS (Ranked Probability Score):** 1X2 sıralı sonuç yapısı için birincil metrik (düşük = daha iyi).
 - **Log-Loss (Çapraz Entropi):** Aşırı özgüvenli yanlış tahminleri sert cezalandırır.
 - **Brier Score & ECE:** Genel kalibrasyon ve olasılık kova sapması.
@@ -50,9 +55,12 @@ Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bi
 
 ## 4. Birleşik Tahmin Hattı, Canlı Veri ve Web API
 
-- **Birleşik Motor (`src/quantfoot/predictor.py`):** Tüm katmanları tek çağrıda birleştirir; 1X2, Çifte Şans, Beraberlikte İade, KG, Alt/Üst (0.5–5.5), Takım Golleri, Asya Handikapları (-1.5..+1.5), İlk Yarı, xPTS ve 5×5 skor matrisi döndürür.
-- **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adlarına (`site.api.espn.com`, `api.clubelo.com`) bağlanarak 11 majör ligin günlük fikstürlerini ve Pro ensemble tahminlerini üretir.
+- **Birleşik Motor (`src/quantfoot/predictor.py`):** 5 istatistiksel modeli, ClubElo öncülünü, sakatlık/yorgunluk çarpanlarını ve keskin piyasa oranlarını tek çağrıda birleştirir; 1X2, Çifte Şans, Beraberlikte İade, KG, Alt/Üst (0.5–5.5), Takım Golleri, Asya Handikapları (-1.5..+1.5), İlk Yarı, xPTS ve 5×5 skor matrisi döndürür.
+- **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adlarına (`site.api.espn.com`, `api.clubelo.com`) bağlanarak 11 majör ligin günlük fikstürlerini ClubElo + yerel sakatlık verileriyle zenginleştirir.
+- **Open-Matchday 100+ Lig Adaptörü (`src/quantfoot/data/open_matchday.py`):** Yalnızca `oladeeayo/open-matchday` ham CSV kaynaklarına bağlanarak 100+ ligin sezon sonuçlarından şut tabanlı proxy xG hesaplar; 4 temel modeli (`DC + BP + GAS + Pi`) eğitip OOS ağırlık/sıcaklık kalibrasyonu, ClubElo, yerel sakatlıklar, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart Poisson beklentileriyle tahmin veya kronolojik walk-forward backtest üretir.
 - **Express REST API (`server.js` + `scripts/api_bridge.py`):**
   - `POST /api/predict` — Tek maç tam Pro ensemble JSON tahmini.
   - `GET /api/live-fixtures?date=YYYY-MM-DD` — Günün canlı global maçları ve anlık Pro tahminleri (3 dk bellek önbellekli).
+  - `GET /api/open-matchday/leagues` — Open-Matchday 100+ lig kataloğu.
+  - `GET /api/open-matchday/forecast?league=<CODE>&limit=12` — Seçilen ligde tam sezon eğitilmiş 5-model + OOS kalibrasyonlu tahminler (10 dk bellek önbellekli).
   - `GET /health` — Servis sağlık ucu.

@@ -29,21 +29,20 @@
       <header class="hero">
         <div class="hero-copy">
           <h1>Bugünün maçları</h1>
-          <p>Canlı global lig fikstürlerini çek, hibrit Dixon-Coles + Bivariate Poisson + piyasa füzyonu tahminlerini tek tıkla incele.</p>
+          <p>Canlı global lig fikstürlerini çek; Hibrit xG Dixon-Coles, Bivariate Poisson, Dinamik GAS-Poisson, Pi-Ratings, ClubElo ve sakatlık verileriyle kalibre tahminleri tek tıkla incele.</p>
           <div class="actions">
             <button class="btn primary" id="today-matches">Bugünün canlı maçlarını yükle</button>
-            <button class="btn" id="start-analysis">Derin araştırma &amp; dosya</button>
+            <button class="btn" id="start-analysis">Araştırma dosyası aç</button>
           </div>
         </div>
         <div class="pitch" aria-hidden="true"><i></i><b></b><em></em><span></span></div>
       </header>
       <div class="panel padded run-panel" id="deep-panel" hidden>
-        <div><h2>Derin araştırma</h2><p class="muted" id="engine-description">Kadro, sakatlık, form, lig tablosu, geçmiş maçlar, oran hareketi ve hava. Her maçta bulunan veriler gösterilir.</p></div>
+        <div><h2>Araştırma dosyası yükle</h2><p class="muted" id="engine-description">Yerel olarak üretilmiş maç araştırma JSON dosyasını açarak kadro, sakatlık, form ve oran hareketlerini incele.</p></div>
         <div class="actions" id="hosted-research">
-          <a class="btn primary" href="http://127.0.0.1:8765/">Yerel QuantFoot’u aç</a>
-          <label class="btn">Araştırma dosyası aç<input id="research-file" type="file" accept=".json,application/json"></label>
+          <label class="btn primary">Araştırma dosyası aç<input id="research-file" type="file" accept=".json,application/json"></label>
         </div>
-        <p class="muted" id="hosted-explanation">Canlı araştırmayı depo motoru bilgisayarında yapar. Bu panel araştırma dosyanı açar. Özel GitHub kayıtları web paneline otomatik gelmez; yetkili hesabınla indirip buradan aç veya yerel terminali kullan.</p>
+        <p class="muted" id="hosted-explanation">Bu panel bilgisayarındaki QuantFoot araştırma JSON dosyalarını güvenli biçimde tarayıcıda açar.</p>
         <progress id="engine-progress" aria-label="Araştırılan maç sayısı" hidden></progress>
         <p class="form-msg" role="status" id="engine-status"></p>
         <button class="btn" id="download-research" hidden>Araştırma dosyasını indir</button>
@@ -64,8 +63,8 @@
       </details>
       <div class="panel padded run-panel" id="open-matchday-bar">
         <div>
-          <h2>Open-Matchday 100+ Lig Modeli</h2>
-          <p class="muted">Seçilen ligin sezon sonuçlarıyla Hibrit xG Dixon-Coles + Bivariate Poisson + Pi-Ratings eğitir; 20 büro konsensüs oranları, korner ve kart beklentileriyle fikstürü tahmin eder.</p>
+          <h2>Open-Matchday 100+ Lig 5-Model Motoru</h2>
+          <p class="muted">Seçilen ligde Dixon-Coles, Bivariate Poisson, Dinamik GAS-Poisson ve Pi-Ratings modellerini otomatik OOS kalibrasyonla eğitir; ClubElo, sakatlıklar, 20 büro konsensüsü, korner ve kart beklentileriyle tahmin üretir.</p>
         </div>
         <div class="run-controls">
           <label>
@@ -135,7 +134,7 @@
       <div class="actions">
         <label class="btn primary">Kupon CSV yükle<input id="coupons-file" type="file" accept=".csv,text/csv"></label>
         <button class="btn" id="load-coupons" hidden>21 Kasım arşivini aç</button>
-        <button class="btn" id="github-coupons">Seçilen günün GitHub kuponları</button>
+        <button class="btn" id="github-coupons" hidden>Seçilen günün GitHub kuponları</button>
         <button class="btn" id="local-coupons" hidden>Kayıtlı yerel kuponları aç</button>
       </div>
       <div class="notice" id="coupons-notice" role="status">QuantFoot <code>kuponlar.csv</code> çıktısını yükleyebilirsin.</div>

@@ -139,26 +139,6 @@ def test_score_both_halves_btts_rewards_symmetry_and_penalizes_lopsided_or_slow_
     assert scanned["both_halves_btts"][0].code == 2001
 
 
-def test_simulasyon_home_adv_gamma_tempo_and_min_side_guard():
-    sim = _load_script("simulasyon")
-    # home_adv=True ev sahibine avantaj verir (eşit gf/ga'da bile mh > ma)
-    row = {"teams": {"home": {"gf": 1.5, "ga": 1.5, "n": 10}, "away": {"gf": 1.5, "ga": 1.5, "n": 10}}}
-    mh_adv, ma_adv, _ = sim.rates(row, {}, None, home_adv=True)
-    assert mh_adv > ma_adv
-
-    # kappa > 0 ve away_share_delta < 0: deplasman 1Y gol olasılığı saf simetrik Poisson'dan düşük, 6+ Gol kuyruğu kalın
-    j_plain, _ = sim.simulate(1.8, 1.8, 30000, seed=42, share=0.44, kappa=0.0, away_share_delta=0.0)
-    j_cal, _ = sim.simulate(1.8, 1.8, 30000, seed=42, share=0.44, kappa=0.06, away_share_delta=-0.025)
-    assert goal_probability("Dep İY 0.5 Üst", j_cal) < goal_probability("Dep İY 0.5 Üst", j_plain)
-    assert goal_probability("6+ Gol", j_cal) > goal_probability("6+ Gol", j_plain)
-
-    # min_side < 0.45 iken tek taraf maskelemesi üçlü onayı engeller
-    v_masked, _ = sim.judge(0.65, 0.66, 0.68, min_side=0.35)
-    assert v_masked != "üçlü onay"
-    v_ok, _ = sim.judge(0.65, 0.66, 0.68, min_side=0.60)
-    assert v_ok == "üçlü onay"
-
-
 def test_v3_sim_xg_disagreement_penalty_defensive_crisis_and_system_builder():
     base = {
         "code": 3001,

@@ -1,4 +1,4 @@
-"""Ortak araştırma alanının uydurma kalkanı (docs/ORTAK_ARASTIRMA.md).
+"""Ortak araştırma alanı doğrulama ve kaynak alıntı denetimi.
 
     python scripts/ortak_arastirma_dogrula.py --tarih 2026-12-05 [--ai claudetahmin] [--cevrimdisi]
 

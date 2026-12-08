@@ -27,11 +27,19 @@ from quantfoot.data.open_matchday import (  # noqa: E402
 
 
 def _print_forecast_markdown(data: dict) -> None:
+    cal = data.get("calibration") or {}
+    w = cal.get("weights") or {}
+    w_str = ", ".join(f"{k}={v:.2f}" for k, v in w.items()) if w else "-"
     print(f"# {data['league_name']} ({data['league_code']}) — Sezon {data['season']}")
     print(
         f"Eğitim maçı: {data['trained_matches']} (son maç: {data['latest_result_date']}) · "
         f"Proxy xG: {'Aktif' if data['proxy_xg_enabled'] else 'Yok'} · "
-        f"ρ = {data['fitted_rho']:+.3f} · Ev avantajı = {data['fitted_home_advantage']:+.3f}\n"
+        f"ρ = {data['fitted_rho']:+.3f} · Ev avantajı = {data['fitted_home_advantage']:+.3f}"
+    )
+    print(
+        f"OOS Kalibrasyon ({cal.get('source', '-')}): T = {cal.get('temperature', 1.0):.3f} · "
+        f"Ağırlıklar [{w_str}] · ClubElo eşleşme: {data.get('club_elo_matched', 0)} · "
+        f"Sakatlık eşleşme: {data.get('absences_matched', 0)}\n"
     )
     print("| Tarih | Maç | xG (Ev-Dep) | MS 1 / X / 2 | 2.5 Üst | KG Var | Korner | Kart | En Olası Skor |")
     print("|---|---|---:|---:|---:|---:|---:|---:|---|")
@@ -56,7 +64,10 @@ def _print_forecast_markdown(data: dict) -> None:
 def _print_backtest_markdown(data: dict) -> None:
     bm = data["benchmark"]
     print(f"# Walk-Forward Backtest — {data['league_name']} ({data['league_code']}, Sezon {data['season']})")
-    print(f"Toplam maç: {data['total_results']} · Out-of-sample test maçı: {bm['evaluated_matches']}\n")
+    print(
+        f"Toplam maç: {data['total_results']} · Out-of-sample test maçı: {bm['evaluated_matches']} · "
+        f"En iyi model (RPS): {bm.get('best_model_by_rps', '-')}\n"
+    )
     print("| Model | RPS (↓) | Log-Loss (↓) | Brier (↓) | İsabet (↑) | ECE (↓) |")
     print("|---|---:|---:|---:|---:|---:|")
     for name, m in bm["models"].items():

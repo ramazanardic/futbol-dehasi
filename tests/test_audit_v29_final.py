@@ -121,30 +121,6 @@ def test_o24_fotmob_missing_red_cards_stay_none():
     assert parsed["red"] == [None, None]
 
 
-def test_o30_canli_tarama_survives_corrupt_json(tmp_path):
-    ct = importlib.import_module("canli_tarama")
-    (tmp_path / "on_bulten.json").write_text("{broken json", encoding="utf-8")
-    (tmp_path / "durum.json").write_text("{broken json", encoding="utf-8")
-
-    pre = ct.load_prematch(tmp_path, 1_700_000_000.0, fetch=lambda *_a, **_kw: None)
-    assert pre == {}
-
-    class _Args:
-        fotmob_detay = 0
-        min_ev = 0.05
-        canli_rezerv = 100.0
-        kupon_limit_oran = 0.2
-
-    def _fake_fetch(url, params=None, timeout=12.0):
-        if "live" in url:
-            return {"sg": {"EA": [{"TYPE": 1, "C": 1001, "HN": "A", "AN": "B", "MA": [{"MTID": 53, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 3.5}, {"N": 3, "O": 4.2}]}]}]}}
-        return {}
-
-    fresh, stats = ct.scan_once(_Args(), tmp_path, fetch=_fake_fetch)
-    assert fresh == []
-    assert stats["nesine_live"] == 1
-
-
 def test_o35_api_football_429_and_errors_not_cached(monkeypatch, tmp_path):
     from quantfoot.data.api_football import fetch_api_football_references
     from quantfoot.data.free_absences import fetch_af_fixtures

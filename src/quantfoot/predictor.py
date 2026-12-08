@@ -1,22 +1,22 @@
 """Unified bookmaker-agnostic match forecasting pipeline (QuantFoot Pro Engine).
 
-Combines:
+Combines up to 6 independent probabilistic signals:
 1. Hybrid Goals + xG Time-Decayed Dixon-Coles expected goals & scoreline matrix
-2. Confirmed Starting XI / Absence & Rest-Days Fatigue lambda adjustments
-3. Optional ClubElo / rating 1X2 prior
-4. Optional Sharp Global Market Power-Devig + Logarithmic Opinion Pool fusion
-5. Out-of-sample Temperature Calibration
-6. Shannon Entropy & Model-vs-Market Agreement predictability profile
+2. Correlated Diagonal-Inflated Bivariate Poisson (Karlis & Ntzoufras)
+3. Online Score-Driven State-Space GAS-Poisson (Koopman & Lit 2019)
+4. Dynamic Pi-Ratings (Constantinou & Fenton 2013)
+5. Cross-League ClubElo prior + Confirmed Absence / Rest-Days Fatigue multipliers
+6. Sharp Global Market Power-Devig + Out-of-Sample Calibrated Log-Opinion-Pool + Temperature Scaling
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import math
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 from quantfoot.data.shot_xg_lineup import PlayerImpact, compute_lineup_adjustments, elo_to_1x2
-from quantfoot.models.bivariate_poisson import bivariate_poisson_matrix
+from quantfoot.models.bivariate_poisson import BivariatePoissonModel, bivariate_poisson_matrix
+from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
 from quantfoot.models.pi_ratings import PiRatingsModel
 from quantfoot.models.probability_fusion import (
     TemperatureCalibrator,
@@ -27,7 +27,6 @@ from quantfoot.models.probability_fusion import (
 from quantfoot.models.xg_dixon_coles import (
     HybridXGDixonColes,
     derive_markets_from_matrix,
-    derive_match_markets,
     score_matrix,
 )
 
@@ -113,7 +112,10 @@ def predict_match(
     inp: MatchForecastInput,
     *,
     dc_model: HybridXGDixonColes | None = None,
+    bp_model: BivariatePoissonModel | None = None,
+    gas_model: DynamicGASPoissonModel | None = None,
     pi_model: PiRatingsModel | None = None,
+    model_weights: Mapping[str, float] | None = None,
 ) -> dict[str, Any]:
     """Run the complete end-to-end bookmaker-agnostic match prediction pipeline."""
     # 1. Base expected goals from fitted Hybrid xG Dixon-Coles or explicit inputs
@@ -145,68 +147,139 @@ def predict_match(
         home_european_midweek=inp.home_european_midweek,
         away_european_midweek=inp.away_european_midweek,
     )
-    adj_h = base_h * lineup_adj["home_xg_mult"]
-    adj_a = base_a * lineup_adj["away_xg_mult"]
+    h_mult = lineup_adj["home_xg_mult"]
+    a_mult = lineup_adj["away_xg_mult"]
+    adj_h = base_h * h_mult
+    adj_a = base_a * a_mult
 
-    # 3. Fundamental Dixon-Coles + Bivariate Poisson ensemble
+    # 3. Dixon-Coles & Bivariate Poisson components (both lineup-adjusted)
     dc_mat = score_matrix(adj_h, adj_a, rho=rho)
-    bp_mat = bivariate_poisson_matrix(adj_h, adj_a, lambda3=inp.bivariate_lambda3, diag_inflation=0.02)
     dc_markets = derive_markets_from_matrix(dc_mat, adj_h, adj_a, rho=rho)
-    bp_markets = derive_markets_from_matrix(bp_mat, adj_h, adj_a, rho=0.0)
-    ens_mat = _blend_matrices(dc_mat, bp_mat, inp.bivariate_weight)
-    fund_markets = derive_markets_from_matrix(ens_mat, adj_h, adj_a, rho=rho)
-    fund_1x2 = [fund_markets["1x2"]["home"], fund_markets["1x2"]["draw"], fund_markets["1x2"]["away"]]
+    dc_1x2_vec = [dc_markets["1x2"]["home"], dc_markets["1x2"]["draw"], dc_markets["1x2"]["away"]]
 
-    # 4. Multi-model (DC+Bivariate, optional Pi-Ratings, optional ClubElo) + Sharp Market Log-Pool
-    components: list[list[float]] = [fund_1x2]
-    sources_used = [base_source, "bivariate_poisson"]
+    if bp_model is not None and inp.home_xg is None and inp.away_xg is None:
+        bp_h, bp_a = bp_model.predict_lambdas(inp.home, inp.away, neutral=inp.neutral)
+        bp_adj_h, bp_adj_a = bp_h * h_mult, bp_a * a_mult
+        bp_lam3 = bp_model.lambda3
+        bp_diag = bp_model.diag_inflation
+    else:
+        bp_adj_h, bp_adj_a = adj_h, adj_a
+        bp_lam3 = inp.bivariate_lambda3
+        bp_diag = 0.02
 
+    bp_mat = bivariate_poisson_matrix(bp_adj_h, bp_adj_a, lambda3=bp_lam3, diag_inflation=bp_diag)
+    bp_markets = derive_markets_from_matrix(bp_mat, bp_adj_h, bp_adj_a, rho=0.0)
+    bp_1x2_vec = [bp_markets["1x2"]["home"], bp_markets["1x2"]["draw"], bp_markets["1x2"]["away"]]
+
+    # 4. Dynamic Score-Driven State-Space GAS-Poisson (lineup-adjusted)
+    gas_1x2_vec: list[float] | None = None
+    gas_xg: tuple[float, float] | None = None
+    if gas_model is not None:
+        gh, ga = gas_model.expected_goals(inp.home, inp.away, neutral=inp.neutral)
+        gh_adj, ga_adj = gh * h_mult, ga * a_mult
+        gas_xg = (gh_adj, ga_adj)
+        gas_mat = score_matrix(gh_adj, ga_adj, rho=gas_model.rho)
+        gas_markets = derive_markets_from_matrix(gas_mat, gh_adj, ga_adj, rho=gas_model.rho)
+        gas_1x2_vec = [gas_markets["1x2"]["home"], gas_markets["1x2"]["draw"], gas_markets["1x2"]["away"]]
+
+    # 5. Pi-Ratings, Cross-League ClubElo, and Sharp Market Power-Devig
     pi_1x2_vec: list[float] | None = None
     if pi_model is not None:
         pm = pi_model.predict_match(inp.home, inp.away, neutral=inp.neutral)["1x2"]
         pi_1x2_vec = [pm["home"], pm["draw"], pm["away"]]
-        sources_used.append("pi_ratings")
 
     elo_1x2_vec: list[float] | None = None
     if inp.home_elo is not None and inp.away_elo is not None:
         e = elo_to_1x2(inp.home_elo, inp.away_elo, neutral=inp.neutral)
         elo_1x2_vec = [e["home"], e["draw"], e["away"]]
-        sources_used.append("club_elo")
 
     market_1x2_vec: list[float] | None = None
     if inp.sharp_1x2_odds is not None:
         market_1x2_vec = devig_power(inp.sharp_1x2_odds)
+
+    # 6. Multi-Model Logarithmic Opinion Pool (using OOS-learned weights when supplied)
+    sources_used = [base_source, "bivariate_poisson"]
+    if gas_1x2_vec is not None:
+        sources_used.append("dynamic_gas_poisson")
+    if pi_1x2_vec is not None:
+        sources_used.append("pi_ratings")
+    if elo_1x2_vec is not None:
+        sources_used.append("club_elo")
+    if market_1x2_vec is not None:
         sources_used.append("sharp_market_power_devig")
+
+    mw = dict(model_weights or {})
+    default_w = {
+        "dixon_coles": 0.35 if gas_1x2_vec is not None else 0.52,
+        "bivariate_poisson": 0.25 if gas_1x2_vec is not None else 0.30,
+        "gas_poisson": 0.25,
+        "pi_ratings": 0.15 if gas_1x2_vec is not None else 0.18,
+    }
+    raw_fund_items: list[tuple[str, list[float], float]] = [
+        ("dixon_coles", dc_1x2_vec, max(0.02, float(mw.get("dixon_coles", default_w["dixon_coles"])))),
+        ("bivariate_poisson", bp_1x2_vec, max(0.02, float(mw.get("bivariate_poisson", default_w["bivariate_poisson"])))),
+    ]
+    if gas_1x2_vec is not None:
+        raw_fund_items.append(
+            ("gas_poisson", gas_1x2_vec, max(0.02, float(mw.get("gas_poisson", default_w["gas_poisson"]))))
+        )
+    if pi_1x2_vec is not None:
+        raw_fund_items.append(
+            ("pi_ratings", pi_1x2_vec, max(0.02, float(mw.get("pi_ratings", default_w["pi_ratings"]))))
+        )
+
+    fund_w_sum = sum(w for _, _, w in raw_fund_items) or 1.0
+    fund_1x2 = log_opinion_pool(
+        [vec for _, vec, _ in raw_fund_items],
+        [w / fund_w_sum for _, _, w in raw_fund_items],
+    )
 
     w_mkt = max(0.0, min(0.85, float(inp.market_weight))) if market_1x2_vec is not None else 0.0
     w_elo = max(0.0, min(0.35, float(inp.elo_weight))) if elo_1x2_vec is not None else 0.0
-    w_pi = 0.15 if pi_1x2_vec is not None else 0.0
-    w_fund = max(0.10, 1.0 - w_mkt - w_elo - w_pi)
+    w_fund_budget = max(0.15, 1.0 - w_mkt - w_elo)
 
-    weights = [w_fund]
-    if pi_1x2_vec is not None:
-        components.append(pi_1x2_vec)
-        weights.append(w_pi)
+    components: list[list[float]] = []
+    weights: list[float] = []
+    weights_report: dict[str, float] = {}
+
+    for name, vec, raw_w in raw_fund_items:
+        eff_w = w_fund_budget * (raw_w / fund_w_sum)
+        components.append(vec)
+        weights.append(eff_w)
+        weights_report[name] = eff_w
+
     if elo_1x2_vec is not None:
         components.append(elo_1x2_vec)
         weights.append(w_elo)
+        weights_report["club_elo"] = w_elo
     if market_1x2_vec is not None:
         components.append(market_1x2_vec)
         weights.append(w_mkt)
+        weights_report["sharp_market"] = w_mkt
+
+    tot_w = sum(weights) or 1.0
+    weights_report = {k: round(v / tot_w, 4) for k, v in weights_report.items()}
 
     fused_1x2 = log_opinion_pool(components, weights)
 
-    # 5. Out-of-sample Temperature Calibration
+    # 7. Out-of-sample Temperature Calibration
     cal = TemperatureCalibrator(temperature=inp.temperature)
     cal_1x2 = cal.transform_one(fused_1x2)
 
-    # 6. Reconcile final scoreline matrix to fused 1X2 + optional sharp O/U 2.5 total anchor
+    # 8. Blend total-goal intensity anchor across DC + BP + GAS before reconciling to calibrated 1X2
+    anchor_h = adj_h
+    anchor_a = adj_a
+    if gas_xg is not None and inp.home_xg is None and inp.away_xg is None:
+        w_gas_xg = min(0.35, weights_report.get("gas_poisson", 0.20) / max(0.25, w_fund_budget))
+        anchor_h = (1.0 - w_gas_xg) * adj_h + w_gas_xg * gas_xg[0]
+        anchor_a = (1.0 - w_gas_xg) * adj_a + w_gas_xg * gas_xg[1]
+
     final_h, final_a = _reconcile_lambdas_to_1x2(
-        adj_h,
-        adj_a,
+        anchor_h,
+        anchor_a,
         cal_1x2,
         rho=rho,
-        bivariate_lambda3=inp.bivariate_lambda3,
+        bivariate_lambda3=bp_lam3,
         bivariate_weight=inp.bivariate_weight,
     )
     if inp.sharp_ou25_odds is not None:
@@ -216,7 +289,7 @@ def predict_match(
             mid = 0.5 * (lo_s + hi_s)
             ch, ca = final_h * mid, final_a * mid
             m_dc = score_matrix(ch, ca, rho=rho, max_goals=8)
-            m_bp = bivariate_poisson_matrix(ch, ca, lambda3=inp.bivariate_lambda3, diag_inflation=0.02, max_goals=8)
+            m_bp = bivariate_poisson_matrix(ch, ca, lambda3=bp_lam3, diag_inflation=bp_diag, max_goals=8)
             mat = _blend_matrices(m_dc, m_bp, inp.bivariate_weight)
             p_o25 = sum(mat[h][a] for h in range(len(mat)) for a in range(len(mat)) if h + a >= 3)
             if p_o25 < p_over25_mkt:
@@ -227,26 +300,24 @@ def predict_match(
         blend_scale = 1.0 + w_mkt * (scale_mkt - 1.0)
         final_h *= blend_scale
         final_a *= blend_scale
-        # Re-align 1X2 margin at the new scaled total goals so 1X2 & O/U 2.5 remain mutually coherent
         final_h, final_a = _reconcile_lambdas_to_1x2(
             final_h,
             final_a,
             cal_1x2,
             rho=rho,
-            bivariate_lambda3=inp.bivariate_lambda3,
+            bivariate_lambda3=bp_lam3,
             bivariate_weight=inp.bivariate_weight,
         )
 
     final_dc_mat = score_matrix(final_h, final_a, rho=rho)
-    final_bp_mat = bivariate_poisson_matrix(final_h, final_a, lambda3=inp.bivariate_lambda3, diag_inflation=0.02)
+    final_bp_mat = bivariate_poisson_matrix(final_h, final_a, lambda3=bp_lam3, diag_inflation=bp_diag)
     final_mat = _blend_matrices(final_dc_mat, final_bp_mat, inp.bivariate_weight)
     final_markets = derive_markets_from_matrix(final_mat, final_h, final_a, rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
 
-    # 7. Uncertainty / Confidence profile
+    # 9. Uncertainty / Confidence profile
     uncertainty = predictability_profile(final_1x2, market_1x2=market_1x2_vec)
 
-    # Top headline outcomes ranked by probability
     headline = [
         ("Ev Galibiyeti (1)", final_markets["1x2"]["home"]),
         ("Beraberlik (X)", final_markets["1x2"]["draw"]),
@@ -264,6 +335,8 @@ def predict_match(
         "match": f"{inp.home} - {inp.away}",
         "league": inp.league,
         "sources": sources_used,
+        "ensemble_weights_used": weights_report,
+        "temperature": round(float(inp.temperature), 4),
         "base_xg": {"home": round(base_h, 4), "away": round(base_a, 4)},
         "lineup_adjustment": lineup_adj,
         "final_xg": final_markets["expected_goals"],
@@ -271,6 +344,11 @@ def predict_match(
         "model_components": {
             "dixon_coles_1x2": {k: round(v, 4) for k, v in dc_markets["1x2"].items()},
             "bivariate_poisson_1x2": {k: round(v, 4) for k, v in bp_markets["1x2"].items()},
+            "gas_poisson_1x2": (
+                {"home": round(gas_1x2_vec[0], 4), "draw": round(gas_1x2_vec[1], 4), "away": round(gas_1x2_vec[2], 4)}
+                if gas_1x2_vec is not None
+                else None
+            ),
             "pi_ratings_1x2": (
                 {"home": round(pi_1x2_vec[0], 4), "draw": round(pi_1x2_vec[1], 4), "away": round(pi_1x2_vec[2], 4)}
                 if pi_1x2_vec is not None

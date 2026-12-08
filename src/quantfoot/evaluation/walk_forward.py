@@ -1,4 +1,4 @@
-"""Chronological Walk-Forward Backtester & Multi-Model Football Benchmark.
+"""Chronological Walk-Forward Backtester & Out-of-Sample Calibration Learner.
 
 Evaluates football forecasting models strictly out-of-sample (expanding window
 with zero future leakage) using proper scoring rules:
@@ -6,6 +6,10 @@ with zero future leakage) using proper scoring rules:
 - Log-Loss (multi-class cross-entropy)
 - Brier Score (3-way 1X2)
 - Expected Calibration Error (ECE)
+
+Also provides ``learn_league_calibration`` to learn out-of-sample simplex
+Log-Opinion-Pool model weights and temperature scaling directly from each
+league's strictly chronological walk-forward residuals.
 """
 
 from __future__ import annotations
@@ -13,15 +17,27 @@ from __future__ import annotations
 from typing import Any, Sequence
 
 from quantfoot.models.bivariate_poisson import BivariatePoissonModel
+from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
 from quantfoot.models.pi_ratings import PiRatingsModel
 from quantfoot.models.probability_fusion import (
+    TemperatureCalibrator,
     brier_score,
     expected_calibration_error,
+    fit_log_pool_weights,
     log_loss,
     log_opinion_pool,
     ranked_probability_score,
 )
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
+
+DEFAULT_FUNDAMENTAL_WEIGHTS: dict[str, float] = {
+    "dixon_coles": 0.35,
+    "bivariate_poisson": 0.25,
+    "gas_poisson": 0.25,
+    "pi_ratings": 0.15,
+}
+
+_MODEL_ORDER = ("dixon_coles", "bivariate_poisson", "gas_poisson", "pi_ratings")
 
 
 def _outcome_index(home_goals: float, away_goals: float) -> int:
@@ -32,58 +48,191 @@ def _outcome_index(home_goals: float, away_goals: float) -> int:
     return 2
 
 
-def walk_forward_benchmark(
-    matches: Sequence[MatchObservation],
+def _collect_oos_predictions(
+    ordered: Sequence[MatchObservation],
     *,
-    min_train: int = 24,
-    refit_every: int = 10,
-) -> dict[str, Any]:
-    """Run strictly chronological expanding-window walk-forward evaluation."""
-    ordered = sorted(matches, key=lambda m: m.date)
-    if len(ordered) <= min_train:
-        raise ValueError(f"Need more than min_train={min_train} matches (got {len(ordered)}).")
-
-    preds: dict[str, list[list[float]]] = {
-        "dixon_coles": [],
-        "bivariate_poisson": [],
-        "pi_ratings": [],
-        "ensemble_log_pool": [],
-    }
+    min_train: int,
+    refit_every: int,
+    bp_iterations: int = 22,
+) -> tuple[dict[str, list[list[float]]], list[int]]:
+    """Run strictly chronological expanding-window predictions for all 4 fundamental models."""
+    preds: dict[str, list[list[float]]] = {k: [] for k in _MODEL_ORDER}
     outcomes: list[int] = []
 
-    dc = HybridXGDixonColes().fit(ordered[:min_train], as_of=ordered[min_train - 1].date)
-    bp = BivariatePoissonModel().fit(ordered[:min_train], as_of=ordered[min_train - 1].date, iterations=25)
-    pi = PiRatingsModel().fit(ordered[:min_train])
+    init_slice = ordered[:min_train]
+    as_of_init = init_slice[-1].date
+    dc = HybridXGDixonColes().fit(init_slice, as_of=as_of_init)
+    bp = BivariatePoissonModel().fit(init_slice, as_of=as_of_init, iterations=bp_iterations)
+    gas = DynamicGASPoissonModel().fit(init_slice, as_of=as_of_init)
+    pi = PiRatingsModel().fit(init_slice)
 
     for idx in range(min_train, len(ordered)):
         if idx > min_train and (idx - min_train) % max(1, refit_every) == 0:
             train_slice = ordered[:idx]
             as_of_d = train_slice[-1].date
             dc = HybridXGDixonColes().fit(train_slice, as_of=as_of_d)
-            bp = BivariatePoissonModel().fit(train_slice, as_of=as_of_d, iterations=25)
+            bp = BivariatePoissonModel().fit(train_slice, as_of=as_of_d, iterations=bp_iterations)
 
         m = ordered[idx]
-        p_dc_dict = dc.predict(m.home, m.away, neutral=m.neutral)["1x2"]
-        p_bp_dict = bp.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
-        p_pi_dict = pi.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
+        p_dc = dc.predict(m.home, m.away, neutral=m.neutral)["1x2"]
+        p_bp = bp.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
+        p_gas = gas.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
+        p_pi = pi.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
 
-        v_dc = [p_dc_dict["home"], p_dc_dict["draw"], p_dc_dict["away"]]
-        v_bp = [p_bp_dict["home"], p_bp_dict["draw"], p_bp_dict["away"]]
-        v_pi = [p_pi_dict["home"], p_pi_dict["draw"], p_pi_dict["away"]]
-        v_ens = log_opinion_pool([v_dc, v_bp, v_pi], [0.45, 0.35, 0.20])
-
-        preds["dixon_coles"].append(v_dc)
-        preds["bivariate_poisson"].append(v_bp)
-        preds["pi_ratings"].append(v_pi)
-        preds["ensemble_log_pool"].append(v_ens)
+        preds["dixon_coles"].append([p_dc["home"], p_dc["draw"], p_dc["away"]])
+        preds["bivariate_poisson"].append([p_bp["home"], p_bp["draw"], p_bp["away"]])
+        preds["gas_poisson"].append([p_gas["home"], p_gas["draw"], p_gas["away"]])
+        preds["pi_ratings"].append([p_pi["home"], p_pi["draw"], p_pi["away"]])
         outcomes.append(_outcome_index(m.home_goals, m.away_goals))
 
+        # Online state-space updates AFTER recording the out-of-sample prediction
+        gas.update(m)
         hg = float(m.home_goals)
         ag = float(m.away_goals)
         if m.home_xg is not None and m.away_xg is not None:
             hg = 0.55 * hg + 0.45 * float(m.home_xg)
             ag = 0.55 * ag + 0.45 * float(m.away_xg)
         pi.update(m.home, m.away, hg, ag, neutral=m.neutral)
+
+    return preds, outcomes
+
+
+def _shrink_weights(learned: Sequence[float], n_obs: int) -> list[float]:
+    """Shrink learned simplex weights toward the domain prior on modest sample sizes."""
+    prior = [DEFAULT_FUNDAMENTAL_WEIGHTS[k] for k in _MODEL_ORDER]
+    # Full trust around 100+ OOS matches, smooth Empirical-Bayes shrinkage below that
+    alpha = min(0.85, max(0.25, float(n_obs) / 90.0))
+    blended = [alpha * float(w) + (1.0 - alpha) * p for w, p in zip(learned, prior)]
+    tot = sum(blended) or 1.0
+    return [w / tot for w in blended]
+
+
+def learn_league_calibration(
+    matches: Sequence[MatchObservation],
+    *,
+    min_train: int = 28,
+    refit_every: int = 15,
+) -> dict[str, Any]:
+    """Learn out-of-sample Log-Opinion-Pool weights and Temperature Scaling for a league.
+
+    If fewer than ``min_train + 12`` matches are available, returns safe domain priors.
+    """
+    ordered = sorted(matches, key=lambda m: m.date)
+    if len(ordered) < min_train + 12:
+        return {
+            "weights": dict(DEFAULT_FUNDAMENTAL_WEIGHTS),
+            "temperature": 1.0,
+            "oos_evaluated": 0,
+            "oos_rps_default": None,
+            "oos_rps_calibrated": None,
+            "model_oos_rps": {},
+            "source": "prior_insufficient_history",
+        }
+
+    preds, outcomes = _collect_oos_predictions(
+        ordered,
+        min_train=min_train,
+        refit_every=refit_every,
+        bp_iterations=20,
+    )
+    model_lists = [preds[k] for k in _MODEL_ORDER]
+    prior_vec = [DEFAULT_FUNDAMENTAL_WEIGHTS[k] for k in _MODEL_ORDER]
+
+    default_fused = [
+        log_opinion_pool([preds[k][i] for k in _MODEL_ORDER], prior_vec)
+        for i in range(len(outcomes))
+    ]
+    rps_default = ranked_probability_score(default_fused, outcomes)
+
+    raw_weights = fit_log_pool_weights(model_lists, outcomes, metric="rps", steps=80)
+    shrunk_weights = _shrink_weights(raw_weights, len(outcomes))
+
+    learned_fused = [
+        log_opinion_pool([preds[k][i] for k in _MODEL_ORDER], shrunk_weights)
+        for i in range(len(outcomes))
+    ]
+
+    cal = TemperatureCalibrator().fit(learned_fused, outcomes)
+    # Regularize temperature smoothly toward 1.0 on modest sample sizes and clamp to [0.90, 1.35]
+    t_alpha = min(0.80, max(0.20, len(outcomes) / 90.0))
+    reg_temp = max(0.90, min(1.35, 1.0 + t_alpha * (cal.temperature - 1.0)))
+    cal_final = TemperatureCalibrator(temperature=reg_temp)
+    cal_preds = [cal_final.transform_one(p) for p in learned_fused]
+    rps_cal = ranked_probability_score(cal_preds, outcomes)
+
+    # Guardrail: only adopt calibrated parameters if they match or beat default prior on OOS RPS
+    if rps_cal > rps_default + 0.0005:
+        final_weights = prior_vec
+        final_temp = 1.0
+        final_rps = rps_default
+        source = "prior_guardrail"
+    else:
+        final_weights = shrunk_weights
+        final_temp = reg_temp
+        final_rps = rps_cal
+        source = "oos_walk_forward_learned"
+
+    return {
+        "weights": {k: round(w, 4) for k, w in zip(_MODEL_ORDER, final_weights)},
+        "temperature": round(final_temp, 4),
+        "oos_evaluated": len(outcomes),
+        "oos_rps_default": round(rps_default, 5),
+        "oos_rps_calibrated": round(final_rps, 5),
+        "model_oos_rps": {
+            k: round(ranked_probability_score(preds[k], outcomes), 5)
+            for k in _MODEL_ORDER
+        },
+        "source": source,
+    }
+
+
+def walk_forward_benchmark(
+    matches: Sequence[MatchObservation],
+    *,
+    min_train: int = 24,
+    refit_every: int = 10,
+) -> dict[str, Any]:
+    """Run strictly chronological expanding-window walk-forward evaluation across all 4 models."""
+    ordered = sorted(matches, key=lambda m: m.date)
+    if len(ordered) <= min_train:
+        raise ValueError(f"Need more than min_train={min_train} matches (got {len(ordered)}).")
+
+    preds, outcomes = _collect_oos_predictions(
+        ordered,
+        min_train=min_train,
+        refit_every=refit_every,
+        bp_iterations=25,
+    )
+
+    prior_vec = [DEFAULT_FUNDAMENTAL_WEIGHTS[k] for k in _MODEL_ORDER]
+    preds["ensemble_log_pool"] = [
+        log_opinion_pool([preds[k][i] for k in _MODEL_ORDER], prior_vec)
+        for i in range(len(outcomes))
+    ]
+
+    # Strictly causal online-calibrated ensemble: learns weights & temperature ONLY from past OOS rows
+    online_cal_preds: list[list[float]] = []
+    cur_weights = list(prior_vec)
+    cur_cal = TemperatureCalibrator(temperature=1.0)
+    for i in range(len(outcomes)):
+        if i >= 20 and (i == 20 or i % max(1, refit_every) == 0):
+            past_lists = [preds[k][:i] for k in _MODEL_ORDER]
+            past_y = outcomes[:i]
+            raw_w = fit_log_pool_weights(past_lists, past_y, metric="rps", steps=60)
+            cur_weights = _shrink_weights(raw_w, i)
+            past_fused = [
+                log_opinion_pool([preds[k][j] for k in _MODEL_ORDER], cur_weights)
+                for j in range(i)
+            ]
+            fit_cal = TemperatureCalibrator().fit(past_fused, past_y)
+            t_alpha = min(0.80, max(0.20, i / 90.0))
+            cur_cal = TemperatureCalibrator(
+                temperature=max(0.90, min(1.35, 1.0 + t_alpha * (fit_cal.temperature - 1.0)))
+            )
+        p_row = log_opinion_pool([preds[k][i] for k in _MODEL_ORDER], cur_weights)
+        online_cal_preds.append(cur_cal.transform_one(p_row))
+
+    preds["ensemble_auto_calibrated"] = online_cal_preds
 
     summary: dict[str, dict[str, float]] = {}
     for name, p_list in preds.items():
@@ -102,5 +251,7 @@ def walk_forward_benchmark(
         "evaluated_matches": len(outcomes),
         "min_train": min_train,
         "best_model_by_rps": ranked[0][0],
+        "learned_weights_final": {k: round(w, 4) for k, w in zip(_MODEL_ORDER, cur_weights)},
+        "learned_temperature_final": round(cur_cal.temperature, 4),
         "models": summary,
     }

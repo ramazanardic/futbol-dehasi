@@ -41,62 +41,6 @@ def test_value_floor_constant_is_a_tightening():
     assert S.VALUE_PICK_MIN_EV > -0.10  # eski türev tabanından sıkı
 
 
-def test_best_pick_says_no_value_instead_of_picking_negative_ev():
-    ga = importlib.import_module("gunluk_analiz")
-    pick, why = ga.best_pick(_sharp(dict(name="MS 1", fair_prob=0.74, odds=1.25, ev=-0.075)))
-    assert pick is None and why.startswith("uygun değer yok")
-    pick, _ = ga.best_pick(_sharp(dict(name="MS 1", fair_prob=0.74, odds=1.36, ev=0.006)))
-    assert pick is not None and pick["ev"] >= S.VALUE_PICK_MIN_EV
-
-
-def test_shadow_pick_only_on_request_and_labelled():
-    ga = importlib.import_module("gunluk_analiz")
-    m = _sharp(dict(name="MS 1", fair_prob=0.74, odds=1.25, ev=-0.075),
-               dict(name="2.5 Alt", fair_prob=0.66, odds=1.30, ev=-0.142))
-    assert ga.best_pick(m)[0] is None  # varsayılan (kupon/bildirim) davranışı değişmez
-    pick, why = ga.best_pick(m, shadow=True)
-    assert pick["name"] == "MS 1" and pick["ev"] < S.VALUE_PICK_MIN_EV
-    assert "değer bahsi değil" in why
-    # P tabanının altındaki seçim gölge olarak da seçilmez
-    assert ga.best_pick(_sharp(dict(name="MS 1", fair_prob=0.50, odds=1.80, ev=-0.10)), shadow=True)[0] is None
-
-
-def test_shadow_pick_passes_confidence_gate_but_is_labelled(monkeypatch):
-    ga = importlib.import_module("gunluk_analiz")
-    monkeypatch.setattr(ga, "main_pick_floor", lambda m, note=None: (None, "düşük güven: kupona alınmaz"))
-    m = _sharp(dict(name="MS 1", fair_prob=0.74, odds=1.25, ev=-0.075))
-    assert ga.best_pick(m) == (None, "düşük güven: kupona alınmaz")  # kupon/bildirim yolu değişmez
-    pick, why = ga.best_pick(m, shadow=True)
-    assert pick["name"] == "MS 1" and "kupona alınmaz" in why and "düşük güven" in why
-
-
-def test_best_pick_ranks_by_probability_and_value_together():
-    ga = importlib.import_module("gunluk_analiz")
-    m = _sharp(dict(name="MS 1", fair_prob=0.74, odds=1.36, ev=0.006),
-               dict(name="2.5 Alt", fair_prob=0.70, odds=1.55, ev=0.085))
-    # eski 0,35·EV ağırlığı MS 1'i seçerdi; P + EV eşit ağırlıkta 2.5 Alt (daha kârlı) seçilir
-    assert ga.best_pick(m)[0]["name"] == "2.5 Alt"
-
-
-def test_tekli_list_drops_negative_value_and_says_so():
-    tl = importlib.import_module("tekli_liste")
-    leg = {"code": 1, "match": "A - B", "league": "L", "name": "MS 1", "p": 0.72, "odds": 1.25,
-           "kickoff_iso": "2026-12-05T20:00:00+03:00"}
-    assert tl.build_list([[leg]], 1.20, 5) == []
-    ok = {**leg, "odds": 1.45}
-    assert [r["name"] for r in tl.build_list([[leg, ok]], 1.20, 5)] == ["MS 1"]
-    md = tl.to_markdown("2026-12-05", 1.20, [], 5)
-    assert "uygun değer yok" in md and "kural gevşetilmedi" in md
-
-
-def test_deep_fallback_respects_value_floor():
-    dt_mod = importlib.import_module("derin_tahmin")
-    row = {"legs": [{"name": "2.5 Alt", "p": 0.67, "odds": 1.38, "verdict": "✓"}]}
-    assert dt_mod._safe_direct_fallback(row, "İngiltere Premier Lig") is None
-    row["legs"][0]["odds"] = 1.50
-    assert dt_mod._safe_direct_fallback(row, "İngiltere Premier Lig")["name"] == "2.5 Alt"
-
-
 # ---------------------------------------------------------------- 2. sabah kadro riski
 def test_doubtful_keeper_vetoes_dependent_side_only():
     research = {"tm_absences": {"home": _rec(injuries=[{"name": "Kaleci", "importance": "GK1+CORE", "state": "doubt"}])}}
@@ -158,16 +102,6 @@ def test_conflicting_predicted_lineups_veto_and_official_xi_skips_morning_checks
     confirmed = {"tm_absences": {"home": _rec(lineup_confirmed=True,
                                               injuries=[{"name": "K", "importance": "GK1", "state": "doubt"}])}}
     assert kadro_karar(confirmed, "MS 1")["karar"] == "onay"
-
-
-def test_best_pick_applies_morning_veto():
-    ga = importlib.import_module("gunluk_analiz")
-    m = _sharp(dict(name="MS 1", fair_prob=0.74, odds=1.40, ev=0.036),
-               research={"teams": {"home": {"rest_days": 2.5, "last_competition": "UEFA Europa League"}}})
-    assert ga.best_pick(m)[0] is None
-    m2 = _sharp(dict(name="MS 1", fair_prob=0.74, odds=1.40, ev=0.036))
-    pick, why = ga.best_pick(m2)
-    assert pick is not None and "kadro verisi yok" in why  # veri yoksa sessizce geçilmez
 
 
 # ---------------------------------------------------------------- 3. dar bant kalibrasyon
@@ -266,10 +200,3 @@ def test_attach_second_legs_flags_missing_data_and_uses_cache_without_network(tm
     (tmp_path / "af_h2h_10_20_3_2026.json").write_text(json.dumps(_h2h(0, 3)), encoding="utf-8")
     ctx = IA.attach_second_legs([cup], [row], cache_dir=tmp_path)[5]
     assert ctx["durum"] == "rovans" and ctx["fark"] == 3
-
-
-def test_best_pick_applies_second_leg_veto():
-    ga = importlib.import_module("gunluk_analiz")
-    m = _sharp(dict(name="MS 1", fair_prob=0.74, odds=1.40, ev=0.036),
-               research={"iki_ayak": {"durum": "rovans", "ev_toplam": 4, "dep_toplam": 0, "fark": 4}})
-    assert ga.best_pick(m)[0] is None

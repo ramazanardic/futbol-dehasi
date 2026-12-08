@@ -27,7 +27,14 @@ from typing import Any, Sequence
 from urllib.parse import urlparse
 import urllib.request
 
-from quantfoot.evaluation.walk_forward import walk_forward_benchmark
+from quantfoot.data.elo_context import (
+    fetch_clubelo_ratings,
+    load_local_absences,
+    resolve_clubelo_rating,
+)
+from quantfoot.evaluation.walk_forward import learn_league_calibration, walk_forward_benchmark
+from quantfoot.models.bivariate_poisson import BivariatePoissonModel
+from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
 from quantfoot.models.pi_ratings import PiRatingsModel
 from quantfoot.models.probability_fusion import devig_power
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
@@ -633,6 +640,9 @@ def forecast_from_league_data(
     *,
     limit: int = 12,
     market_weight: float = 0.45,
+    auto_calibrate: bool = True,
+    clubelo_ratings: dict[str, float] | None = None,
+    use_local_absences: bool = True,
 ) -> dict[str, Any]:
     """Pure offline-testable trainer + forecaster for an open-matchday league bundle."""
     if len(observations) < 10:
@@ -645,7 +655,34 @@ def forecast_from_league_data(
         xi=0.0020,
     ).fit(observations, as_of=latest_date)
 
+    bp = BivariatePoissonModel(
+        xg_weight=0.45 if has_proxy_xg else 0.0,
+        time_decay_xi=0.0020,
+    ).fit(observations, as_of=latest_date, iterations=30)
+
+    gas = DynamicGASPoissonModel(
+        xg_weight=0.50 if has_proxy_xg else 0.0,
+    ).fit(observations, as_of=latest_date)
+
     pi = PiRatingsModel().fit(observations, as_of=latest_date)
+
+    calibration = (
+        learn_league_calibration(observations, min_train=28, refit_every=15)
+        if auto_calibrate
+        else {
+            "weights": {"dixon_coles": 0.35, "bivariate_poisson": 0.25, "gas_poisson": 0.25, "pi_ratings": 0.15},
+            "temperature": 1.0,
+            "oos_evaluated": 0,
+            "oos_rps_default": None,
+            "oos_rps_calibrated": None,
+            "model_oos_rps": {},
+            "source": "disabled",
+        }
+    )
+
+    is_uefa = str(league_code or "").upper().startswith("UEFA_")
+    elo_weight_val = 0.25 if is_uefa else 0.12
+    elo_map = clubelo_ratings or {}
 
     # Prioritize upcoming fixtures with consensus odds first, then earliest kickoff dates
     max_n = max(1, min(40, int(limit)))
@@ -656,17 +693,43 @@ def forecast_from_league_data(
 
     steam_lookup = steam_map or {}
     out_fixtures: list[dict[str, Any]] = []
+    elo_matched = 0
+    absences_matched = 0
+
     for idx, fx in enumerate(upcoming, start=1):
         hp = profiles.get(fx.home)
         ap = profiles.get(fx.away)
+        h_elo = resolve_clubelo_rating(fx.home, elo_map) if elo_map else None
+        a_elo = resolve_clubelo_rating(fx.away, elo_map) if elo_map else None
+        if h_elo is not None and a_elo is not None:
+            elo_matched += 1
+
+        h_abs = load_local_absences(fx.home, league_id=league_code) if use_local_absences else ()
+        a_abs = load_local_absences(fx.away, league_id=league_code) if use_local_absences else ()
+        if h_abs or a_abs:
+            absences_matched += 1
+
         inp = MatchForecastInput(
             home=fx.home,
             away=fx.away,
             league=league_name,
+            home_elo=h_elo,
+            away_elo=a_elo,
+            elo_weight=elo_weight_val if (h_elo is not None and a_elo is not None) else 0.0,
             sharp_1x2_odds=fx.sharp_1x2_odds,
             market_weight=market_weight if fx.sharp_1x2_odds else 0.0,
+            home_absences=h_abs,
+            away_absences=a_abs,
+            temperature=float(calibration["temperature"]),
         )
-        pred = predict_match(inp, dc_model=dc, pi_model=pi)
+        pred = predict_match(
+            inp,
+            dc_model=dc,
+            bp_model=bp,
+            gas_model=gas,
+            pi_model=pi,
+            model_weights=calibration["weights"],
+        )
         cc = estimate_corners_and_cards(hp, ap, league_avgs)
         steam = steam_lookup.get(fx.match_id or "", [])
 
@@ -681,6 +744,10 @@ def forecast_from_league_data(
                 "league_code": league_code,
                 "home_team": fx.home,
                 "away_team": fx.away,
+                "home_elo": round(h_elo, 1) if h_elo is not None else None,
+                "away_elo": round(a_elo, 1) if a_elo is not None else None,
+                "home_absences_count": len(h_abs),
+                "away_absences_count": len(a_abs),
                 "n_books": fx.n_books,
                 "sharp_1x2_odds": list(fx.sharp_1x2_odds) if fx.sharp_1x2_odds else None,
                 "over25_odds": fx.over25_odds,
@@ -720,6 +787,9 @@ def forecast_from_league_data(
                     "1x2": pred["calibrated_1x2"],
                     "xpts": pred["xpts"],
                     "model_components": pred["model_components"],
+                    "ensemble_weights_used": pred["ensemble_weights_used"],
+                    "temperature": pred["temperature"],
+                    "lineup_adjustment": pred["lineup_adjustment"],
                     "over_under": pred["markets"]["over_under"],
                     "btts": pred["markets"]["btts"],
                     "asian_handicap_home": pred["markets"]["asian_handicap_home"],
@@ -732,7 +802,7 @@ def forecast_from_league_data(
         )
 
     return {
-        "source": f"open-matchday ({OPEN_MATCHDAY_REPO}) + QuantFoot Pro",
+        "source": f"open-matchday ({OPEN_MATCHDAY_REPO}) + QuantFoot Pro 5-Model",
         "league_code": league_code,
         "league_name": league_name,
         "season": season,
@@ -742,6 +812,9 @@ def forecast_from_league_data(
         "proxy_xg_enabled": has_proxy_xg,
         "fitted_rho": round(dc.rho, 4),
         "fitted_home_advantage": round(dc.home_adv, 4),
+        "calibration": calibration,
+        "club_elo_matched": elo_matched,
+        "absences_matched": absences_matched,
         "league_averages": league_avgs,
         "count": len(out_fixtures),
         "fixtures": out_fixtures,
@@ -755,9 +828,13 @@ def forecast_open_matchday_league(
     market_weight: float = 0.45,
     season: str | None = None,
     timeout: float = 15.0,
+    auto_calibrate: bool = True,
+    use_clubelo: bool = True,
+    use_local_absences: bool = True,
 ) -> dict[str, Any]:
-    """Fetch live `open-matchday` CSVs, fit DC + Bivariate Poisson + Pi-Ratings, and forecast fixtures."""
+    """Fetch live `open-matchday` CSVs + ClubElo + local absences, fit 4 models + OOS calibration, and forecast."""
     bundle = fetch_league_bundle(league_code, season=season, timeout=timeout)
+    elo_map = fetch_clubelo_ratings(timeout=min(6.0, timeout)) if use_clubelo else {}
     return forecast_from_league_data(
         bundle["league_code"],
         bundle["league_name"],
@@ -769,6 +846,9 @@ def forecast_open_matchday_league(
         bundle["steam_map"],
         limit=limit,
         market_weight=market_weight,
+        auto_calibrate=auto_calibrate,
+        clubelo_ratings=elo_map,
+        use_local_absences=use_local_absences,
     )
 
 

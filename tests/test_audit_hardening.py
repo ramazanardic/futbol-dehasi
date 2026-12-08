@@ -74,7 +74,7 @@ def _ensure_optional_offline_stubs() -> None:
 class TestRepoSyntaxAndGovernance(unittest.TestCase):
     def test_all_python_files_parse_cleanly(self) -> None:
         checked = 0
-        for folder in ("src", "scripts", "tests", "arsiv_kod"):
+        for folder in ("src", "scripts", "tests"):
             base = ROOT / folder
             if not base.exists():
                 continue

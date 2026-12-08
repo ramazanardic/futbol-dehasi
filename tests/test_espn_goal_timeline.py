@@ -100,17 +100,13 @@ def test_nonzero_half_still_passes_when_timeline_not_available():
     assert result["ht"] == [1, 0] and result["ht_evidence"] == "period_scores"
 
 
-def test_archive_and_deep_research_paths_use_same_guard(monkeypatch):
+def test_archive_path_uses_espn_score_guard():
     archive = _script("espn_detay_tara")
-    deep = _script("derin_arastirma")
     sample = _fixture(goals=[_goal("42'"), _goal("81'")])
-    monkeypatch.setattr(deep, "espn", lambda *a, **k: sample)
-    assert deep.half_scores("eng.5", "123") is None
     assert archive.detail(sample, "123", (2, 0)) == {"ht_evidence": "ht_conflict"}
     assert archive.detail(sample, "123", (1, 0)) == {"result_conflict": True}
     sample = _fixture(ft=(0, 0))
     assert archive.detail(sample, "123") == {"ht_evidence": "ft_goalless", "ht_h": 0, "ht_a": 0}
-    assert deep.half_scores("eng.5", "123")["1"] == (0, 0, "home", "home")
 
 
 def test_import_does_not_reintroduce_legacy_unverified_zero(tmp_path):

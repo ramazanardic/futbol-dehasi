@@ -286,3 +286,94 @@ class BivariatePoissonModel:
             "diag_inflation": self.diag_inflation,
             **markets,
         }
+
+
+class DiagonalBivariatePoisson:
+    """Backwards-compatible array-API Diagonal-Inflated Bivariate Poisson model (used by cli.py & test_models.py).
+
+    Wraps ``BivariatePoissonModel`` so callers passing ``(home, away, hg, ag, days)`` arrays
+    get a normalized score matrix (``numpy.ndarray`` when NumPy is installed, else nested list).
+    """
+
+    def __init__(
+        self,
+        *,
+        xi: float = 0.002,
+        l2_reg: float = 0.1,
+        max_goals: int = 10,
+        xg_weight: float = 0.5,
+    ) -> None:
+        self.xi = float(xi)
+        self.l2_reg = float(l2_reg)
+        self.max_goals = int(max_goals)
+        self.xg_weight = float(xg_weight)
+        self._model = BivariatePoissonModel(
+            xg_weight=self.xg_weight,
+            time_decay_xi=self.xi,
+            reg_lambda=self.l2_reg,
+            max_goals=self.max_goals,
+        )
+        self.lambda3: float = self._model.lambda3
+        self.diag_inflation: float = self._model.diag_inflation
+
+    def fit(
+        self,
+        home: Sequence[str],
+        away: Sequence[str],
+        home_goals: Sequence[float],
+        away_goals: Sequence[float],
+        days_ago: Sequence[float] | None = None,
+        *,
+        home_xg: Sequence[float] | None = None,
+        away_xg: Sequence[float] | None = None,
+        iterations: int = 25,
+    ) -> "DiagonalBivariatePoisson":
+        ref = dt.date(2026, 12, 1)
+        n = len(home)
+        obs: list[MatchObservation] = []
+        for i in range(n):
+            d_ago = int(round(float(days_ago[i]))) if days_ago is not None else (n - 1 - i)
+            m_date = ref - dt.timedelta(days=max(0, d_ago))
+            hxg = float(home_xg[i]) if home_xg is not None and math.isfinite(float(home_xg[i])) else None
+            axg = float(away_xg[i]) if away_xg is not None and math.isfinite(float(away_xg[i])) else None
+            obs.append(
+                MatchObservation(
+                    home=str(home[i]),
+                    away=str(away[i]),
+                    home_goals=float(home_goals[i]),
+                    away_goals=float(away_goals[i]),
+                    date=m_date,
+                    home_xg=hxg,
+                    away_xg=axg,
+                )
+            )
+        self._model.fit(obs, as_of=ref, iterations=iterations)
+        self.lambda3 = self._model.lambda3
+        self.diag_inflation = self._model.diag_inflation
+        return self
+
+    def score_matrix(self, home: str, away: str, *, neutral: bool = False) -> Any:
+        lh, la = self._model.predict_lambdas(home, away, neutral=neutral)
+        mat = bivariate_poisson_matrix(
+            lh,
+            la,
+            lambda3=self._model.lambda3,
+            diag_inflation=self._model.diag_inflation,
+            max_goals=self.max_goals,
+        )
+        try:
+            import numpy as np  # type: ignore[import-not-found]
+
+            return np.asarray(mat, dtype=float)
+        except ModuleNotFoundError:
+            return mat
+
+    def predict_1x2(self, home: str, away: str, *, neutral: bool = False) -> Any:
+        pred = self._model.predict_match(home, away, neutral=neutral)["1x2"]
+        vec = [pred["home"], pred["draw"], pred["away"]]
+        try:
+            import numpy as np  # type: ignore[import-not-found]
+
+            return np.asarray(vec, dtype=float)
+        except ModuleNotFoundError:
+            return vec
