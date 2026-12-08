@@ -1,0 +1,374 @@
+{
+ "club_id": "10718",
+ "ok": true,
+ "max_minutes": 1433,
+ "num1_gk": "Pau López",
+ "top_scorers": [
+  {
+   "name": "Jordi Cano",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 5,
+   "assists": 2,
+   "minutes": 715,
+   "min_pct": 49.9
+  },
+  {
+   "name": "Hugo López",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 4,
+   "assists": 0,
+   "minutes": 839,
+   "min_pct": 58.5
+  },
+  {
+   "name": "Moró Sidibe",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 3,
+   "minutes": 1101,
+   "min_pct": 76.8
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Moró Sidibe",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 3,
+   "minutes": 1101,
+   "min_pct": 76.8
+  },
+  {
+   "name": "Jordi Cano",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 5,
+   "assists": 2,
+   "minutes": 715,
+   "min_pct": 49.9
+  },
+  {
+   "name": "Nacho Quintana",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 551,
+   "min_pct": 38.5
+  }
+ ],
+ "players": [
+  {
+   "name": "Pau López",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 900,
+   "min_pct": 62.8
+  },
+  {
+   "name": "Jesús Owono",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 540,
+   "min_pct": 37.7
+  },
+  {
+   "name": "Nico Ratti",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 210,
+   "min_pct": 14.7
+  },
+  {
+   "name": "Jan Lagunas",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Gael Alonso",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 174,
+   "min_pct": 12.1
+  },
+  {
+   "name": "Thomas Carrique",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1433,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Marc Bombardó",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1276,
+   "min_pct": 89.0
+  },
+  {
+   "name": "Diego Alende",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1125,
+   "min_pct": 78.5
+  },
+  {
+   "name": "Lautaro Spatz",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 723,
+   "min_pct": 50.5
+  },
+  {
+   "name": "Juan Sebastián",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 532,
+   "min_pct": 37.1
+  },
+  {
+   "name": "Martí Vilà",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 674,
+   "min_pct": 47.0
+  },
+  {
+   "name": "Andoni López",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 342,
+   "min_pct": 23.9
+  },
+  {
+   "name": "Efe Akman",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1063,
+   "min_pct": 74.2
+  },
+  {
+   "name": "Marc Doménech",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1227,
+   "min_pct": 85.6
+  },
+  {
+   "name": "Sergio Molina",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 859,
+   "min_pct": 59.9
+  },
+  {
+   "name": "Hugo Solozábal",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 759,
+   "min_pct": 53.0
+  },
+  {
+   "name": "Randy Schneider",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 502,
+   "min_pct": 35.0
+  },
+  {
+   "name": "Nacho Quintana",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 551,
+   "min_pct": 38.5
+  },
+  {
+   "name": "Théo Le Normand",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Diego Díaz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 548,
+   "min_pct": 38.2
+  },
+  {
+   "name": "Tiago Olmedo",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 12.6
+  },
+  {
+   "name": "Hugo López",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 4,
+   "assists": 0,
+   "minutes": 839,
+   "min_pct": 58.5
+  },
+  {
+   "name": "Lautaro de León",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 678,
+   "min_pct": 47.3
+  },
+  {
+   "name": "Julian Rijkhoff",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 390,
+   "min_pct": 27.2
+  },
+  {
+   "name": "Enes Sali",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 150,
+   "min_pct": 10.5
+  },
+  {
+   "name": "Jordi Cano",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 5,
+   "assists": 2,
+   "minutes": 715,
+   "min_pct": 49.9
+  },
+  {
+   "name": "Álex Calvo",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 212,
+   "min_pct": 14.8
+  },
+  {
+   "name": "Aitor Uzkudun",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Moró Sidibe",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 3,
+   "minutes": 1101,
+   "min_pct": 76.8
+  },
+  {
+   "name": "Stefan Golubović",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 368,
+   "min_pct": 25.7
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:57:03+00:00"
+}

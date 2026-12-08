@@ -1,0 +1,424 @@
+{
+ "club_id": "1110",
+ "ok": true,
+ "max_minutes": 1710,
+ "num1_gk": "Matty Young",
+ "top_scorers": [
+  {
+   "name": "Joe Taylor",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 13,
+   "assists": 3,
+   "minutes": 1461,
+   "min_pct": 85.4
+  },
+  {
+   "name": "Derensili Sanches Fernandes",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 7,
+   "assists": 6,
+   "minutes": 1471,
+   "min_pct": 86.0
+  },
+  {
+   "name": "Bojan Radulović",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 648,
+   "min_pct": 37.9
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Derensili Sanches Fernandes",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 7,
+   "assists": 6,
+   "minutes": 1471,
+   "min_pct": 86.0
+  },
+  {
+   "name": "Cameron Humphreys",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 5,
+   "minutes": 1305,
+   "min_pct": 76.3
+  },
+  {
+   "name": "Archie Collins",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1173,
+   "min_pct": 68.6
+  }
+ ],
+ "players": [
+  {
+   "name": "Matty Young",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 19,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1710,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Jak Alnwick",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 270,
+   "min_pct": 15.8
+  },
+  {
+   "name": "Nik Tzanev",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Bali Mumba",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1155,
+   "min_pct": 67.5
+  },
+  {
+   "name": "Seán Roughan",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 941,
+   "min_pct": 55.0
+  },
+  {
+   "name": "Ibane Bowat",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1447,
+   "min_pct": 84.6
+  },
+  {
+   "name": "Ilias Bronkhorst",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 1530,
+   "min_pct": 89.5
+  },
+  {
+   "name": "Joe Low",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 903,
+   "min_pct": 52.8
+  },
+  {
+   "name": "Radinio Balker",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1398,
+   "min_pct": 81.8
+  },
+  {
+   "name": "Lasse Sørensen",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 391,
+   "min_pct": 22.9
+  },
+  {
+   "name": "Jack Whatmough",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 10.5
+  },
+  {
+   "name": "Lynden Gooch",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 282,
+   "min_pct": 16.5
+  },
+  {
+   "name": "Murray Wallace",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 733,
+   "min_pct": 42.9
+  },
+  {
+   "name": "Jay Smith-Sway",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 498,
+   "min_pct": 29.1
+  },
+  {
+   "name": "Marlie Neil",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 77,
+   "min_pct": 4.5
+  },
+  {
+   "name": "Max Murray",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 123,
+   "min_pct": 7.2
+  },
+  {
+   "name": "Ian Togo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 37,
+   "min_pct": 2.2
+  },
+  {
+   "name": "Dylan Tawodzera",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ryan Ledson",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 739,
+   "min_pct": 43.2
+  },
+  {
+   "name": "Archie Collins",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1173,
+   "min_pct": 68.6
+  },
+  {
+   "name": "Cameron Humphreys",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 5,
+   "minutes": 1305,
+   "min_pct": 76.3
+  },
+  {
+   "name": "Marcus Harness",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1157,
+   "min_pct": 67.7
+  },
+  {
+   "name": "Herbie Kane",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "David Kasumu",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 177,
+   "min_pct": 10.4
+  },
+  {
+   "name": "Marcus McGuane",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ethan Brierley",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 345,
+   "min_pct": 20.2
+  },
+  {
+   "name": "Cameron Ashia",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 213,
+   "min_pct": 12.5
+  },
+  {
+   "name": "Luke Schofield",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 8,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Derensili Sanches Fernandes",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 7,
+   "assists": 6,
+   "minutes": 1471,
+   "min_pct": 86.0
+  },
+  {
+   "name": "Joe Taylor",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 13,
+   "assists": 3,
+   "minutes": 1461,
+   "min_pct": 85.4
+  },
+  {
+   "name": "Bojan Radulović",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 648,
+   "min_pct": 37.9
+  },
+  {
+   "name": "Ashley Fletcher",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 1110,
+   "min_pct": 64.9
+  },
+  {
+   "name": "Samson Tovide",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 125,
+   "min_pct": 7.3
+  },
+  {
+   "name": "George Sebine",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 8,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Jamie Spencer",
+   "pos": "Forvet",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 55,
+   "min_pct": 3.2
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:57:08+00:00"
+}

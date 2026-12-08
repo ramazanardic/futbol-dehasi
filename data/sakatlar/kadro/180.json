@@ -1,0 +1,404 @@
+{
+ "club_id": "180",
+ "ok": true,
+ "max_minutes": 1890,
+ "num1_gk": "Daniel Peretz",
+ "top_scorers": [
+  {
+   "name": "Cyle Larin",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 9,
+   "assists": 0,
+   "minutes": 1009,
+   "min_pct": 53.4
+  },
+  {
+   "name": "Finn Azaz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 5,
+   "assists": 8,
+   "minutes": 1619,
+   "min_pct": 85.7
+  },
+  {
+   "name": "Kuryu Matsuki",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 1396,
+   "min_pct": 73.9
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Finn Azaz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 5,
+   "assists": 8,
+   "minutes": 1619,
+   "min_pct": 85.7
+  },
+  {
+   "name": "Ryan Manning",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 2,
+   "assists": 4,
+   "minutes": 1437,
+   "min_pct": 76.0
+  },
+  {
+   "name": "Léo Scienza",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 1108,
+   "min_pct": 58.6
+  }
+ ],
+ "players": [
+  {
+   "name": "Daniel Peretz",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 21,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1890,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Aaron Ramsdale",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "George Long",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jamie Jones",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Taylor Harwood-Bellis",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 9.5
+  },
+  {
+   "name": "Nathan Wood",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 726,
+   "min_pct": 38.4
+  },
+  {
+   "name": "Keven Schlotterbeck",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1268,
+   "min_pct": 67.1
+  },
+  {
+   "name": "Joshua Quarshie",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Zach Abbott",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 304,
+   "min_pct": 16.1
+  },
+  {
+   "name": "Mads Roerslev",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 92,
+   "min_pct": 4.9
+  },
+  {
+   "name": "Welington",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 486,
+   "min_pct": 25.7
+  },
+  {
+   "name": "Ryan Manning",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 2,
+   "assists": 4,
+   "minutes": 1437,
+   "min_pct": 76.0
+  },
+  {
+   "name": "James Bree",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 1656,
+   "min_pct": 87.6
+  },
+  {
+   "name": "Joachim Kayi Sanda",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jack Stephens",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1356,
+   "min_pct": 71.7
+  },
+  {
+   "name": "Shea Charles",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Finn Azaz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 5,
+   "assists": 8,
+   "minutes": 1619,
+   "min_pct": 85.7
+  },
+  {
+   "name": "Caspar Jander",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 229,
+   "min_pct": 12.1
+  },
+  {
+   "name": "Flynn Downes",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 1327,
+   "min_pct": 70.2
+  },
+  {
+   "name": "Tom Fellows",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 576,
+   "min_pct": 30.5
+  },
+  {
+   "name": "Kuryu Matsuki",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 1396,
+   "min_pct": 73.9
+  },
+  {
+   "name": "Cameron Bragg",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 713,
+   "min_pct": 37.7
+  },
+  {
+   "name": "James Ward-Prowse",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1409,
+   "min_pct": 74.6
+  },
+  {
+   "name": "Barnaby Williams",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Romeo Akachukwu",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 71,
+   "min_pct": 3.8
+  },
+  {
+   "name": "Cameron Archer",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 15,
+   "min_pct": 0.8
+  },
+  {
+   "name": "Léo Scienza",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 1108,
+   "min_pct": 58.6
+  },
+  {
+   "name": "Lewis Dobbin",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 883,
+   "min_pct": 46.7
+  },
+  {
+   "name": "Divin Mubama",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 412,
+   "min_pct": 21.8
+  },
+  {
+   "name": "Ben Brereton Díaz",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 63,
+   "min_pct": 3.3
+  },
+  {
+   "name": "Samuel Edozie",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 527,
+   "min_pct": 27.9
+  },
+  {
+   "name": "Cyle Larin",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 9,
+   "assists": 0,
+   "minutes": 1009,
+   "min_pct": 53.4
+  },
+  {
+   "name": "Princewill Ehibhatiomhan",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:57:10+00:00"
+}

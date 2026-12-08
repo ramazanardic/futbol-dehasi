@@ -6,9 +6,27 @@
    "club_id": "1066",
    "name": "Nagoya Grampus",
    "rank": 12,
-   "played": 17,
+   "played": 18,
    "gd": "-6",
-   "points": 21,
+   "points": 22,
+   "league_code": "JAP1"
+  },
+  "9598": {
+   "club_id": "9598",
+   "name": "Kawasaki Frontale",
+   "rank": 7,
+   "played": 18,
+   "gd": "4",
+   "points": 28,
+   "league_code": "JAP1"
+  },
+  "596": {
+   "club_id": "596",
+   "name": "Gamba Osaka",
+   "rank": 18,
+   "played": 17,
+   "gd": "-8",
+   "points": 16,
    "league_code": "JAP1"
   },
   "6631": {
@@ -24,44 +42,35 @@
    "club_id": "23581",
    "name": "V-Varen Nagasaki",
    "rank": 19,
-   "played": 17,
+   "played": 18,
    "gd": "-7",
-   "points": 14,
-   "league_code": "JAP1"
-  },
-  "596": {
-   "club_id": "596",
-   "name": "Gamba Osaka",
-   "rank": 17,
-   "played": 16,
-   "gd": "-8",
    "points": 15,
    "league_code": "JAP1"
   },
   "21975": {
    "club_id": "21975",
    "name": "Mito HollyHock",
-   "rank": 13,
-   "played": 17,
+   "rank": 14,
+   "played": 18,
    "gd": "-11",
-   "points": 18,
+   "points": 19,
    "league_code": "JAP1"
   },
   "3828": {
    "club_id": "3828",
    "name": "Yokohama F. Marinos",
-   "rank": 7,
-   "played": 17,
+   "rank": 6,
+   "played": 18,
    "gd": "7",
-   "points": 27,
+   "points": 28,
    "league_code": "JAP1"
   },
   "593": {
    "club_id": "593",
    "name": "Kyoto Sanga",
    "rank": 11,
-   "played": 16,
-   "gd": "0",
+   "played": 17,
+   "gd": "-1",
    "points": 22,
    "league_code": "JAP1"
   },
@@ -69,44 +78,44 @@
    "club_id": "22171",
    "name": "Fagiano Okayama",
    "rank": 9,
-   "played": 17,
+   "played": 18,
    "gd": "-3",
-   "points": 24,
+   "points": 25,
    "league_code": "JAP1"
   },
   "2241": {
    "club_id": "2241",
    "name": "Kashima Antlers",
    "rank": 8,
-   "played": 16,
-   "gd": "5",
+   "played": 17,
+   "gd": "4",
    "points": 25,
    "league_code": "JAP1"
   },
   "1062": {
    "club_id": "1062",
    "name": "Shimizu S-Pulse",
-   "rank": 14,
-   "played": 17,
+   "rank": 15,
+   "played": 18,
    "gd": "-14",
-   "points": 18,
+   "points": 19,
    "league_code": "JAP1"
   },
   "672": {
    "club_id": "672",
    "name": "JEF United Chiba",
-   "rank": 16,
-   "played": 17,
-   "gd": "-10",
-   "points": 16,
+   "rank": 13,
+   "played": 18,
+   "gd": "-9",
+   "points": 19,
    "league_code": "JAP1"
   },
   "2697": {
    "club_id": "2697",
    "name": "Sanfrecce Hiroshima",
-   "rank": 4,
-   "played": 17,
-   "gd": "20",
+   "rank": 5,
+   "played": 18,
+   "gd": "19",
    "points": 32,
    "league_code": "JAP1"
   },
@@ -114,71 +123,62 @@
    "club_id": "6632",
    "name": "Kashiwa Reysol",
    "rank": 2,
-   "played": 16,
-   "gd": "12",
-   "points": 34,
-   "league_code": "JAP1"
-  },
-  "9598": {
-   "club_id": "9598",
-   "name": "Kawasaki Frontale",
-   "rank": 6,
-   "played": 18,
-   "gd": "4",
-   "points": 28,
+   "played": 17,
+   "gd": "13",
+   "points": 37,
    "league_code": "JAP1"
   },
   "3734": {
    "club_id": "3734",
    "name": "Tokyo Verdy",
-   "rank": 18,
-   "played": 17,
-   "gd": "-14",
-   "points": 15,
+   "rank": 17,
+   "played": 18,
+   "gd": "-13",
+   "points": 18,
    "league_code": "JAP1"
   },
   "1022": {
    "club_id": "1022",
    "name": "Cerezo Osaka",
-   "rank": 15,
-   "played": 17,
+   "rank": 16,
+   "played": 18,
    "gd": "-15",
-   "points": 18,
+   "points": 19,
    "league_code": "JAP1"
   },
   "3958": {
    "club_id": "3958",
    "name": "Vissel Kobe",
-   "rank": 5,
-   "played": 16,
-   "gd": "10",
-   "points": 30,
+   "rank": 4,
+   "played": 17,
+   "gd": "11",
+   "points": 33,
    "league_code": "JAP1"
   },
   "23568": {
    "club_id": "23568",
    "name": "Machida Zelvia",
    "rank": 3,
-   "played": 16,
+   "played": 17,
    "gd": "23",
-   "points": 33,
+   "points": 34,
    "league_code": "JAP1"
   },
   "828": {
    "club_id": "828",
    "name": "Urawa Red Diamonds",
    "rank": 10,
-   "played": 17,
+   "played": 18,
    "gd": "-8",
-   "points": 23,
+   "points": 24,
    "league_code": "JAP1"
   },
   "9597": {
    "club_id": "9597",
    "name": "Avispa Fukuoka",
    "rank": 20,
-   "played": 17,
-   "gd": "-14",
+   "played": 18,
+   "gd": "-15",
    "points": 8,
    "league_code": "JAP1"
   }
@@ -204,6 +204,115 @@
     "pos": "Santrafor",
     "reason": "Kaval ve alt baldır kemiğinde kırık",
     "mv_eur": 800000.0,
+    "is_gk": false
+   }
+  ],
+  "9598": [
+   {
+    "name": "Yuki Yamamoto",
+    "pos": "Merkez Orta Saha",
+    "reason": "Ayak bileğinde bağ yırtığı",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Hiroto Noda",
+    "pos": "Sağ Bek",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 75000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Shunsuke Hayashi",
+    "pos": "Stoper",
+    "reason": "Diz iç bağlarında yırtık",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kazuya Konno",
+    "pos": "Sağ Kanat",
+    "reason": "Ayak sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lazar Romanić",
+    "pos": "Santrafor",
+    "reason": "Ayak sakatlığı",
+    "mv_eur": 900000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ten Miyagi",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 350000.0,
+    "is_gk": false
+   }
+  ],
+  "596": [
+   {
+    "name": "Daichi Hayashi",
+    "pos": "Santrafor",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Genta Miura",
+    "pos": "Stoper",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 250000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Eli Adams",
+    "pos": "Sağ Kanat",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 650000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Welton",
+    "pos": "Sol Kanat",
+    "reason": "Üst adale yırtığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Rui Araki",
+    "pos": "Kaleci",
+    "reason": "Dirsek kemiğinde kırık",
+    "mv_eur": 400000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Asahi Uenaka",
+    "pos": "Santrafor",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 600000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kanji Okunuki",
+    "pos": "Sol Kanat",
+    "reason": "Ayak parmakları sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Riku Handa",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Yuya Yokoi",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 0.0,
     "is_gk": false
    }
   ],
@@ -267,64 +376,6 @@
     "is_gk": false
    }
   ],
-  "596": [
-   {
-    "name": "Genta Miura",
-    "pos": "Stoper",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 250000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Eli Adams",
-    "pos": "Sağ Kanat",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 650000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Welton",
-    "pos": "Sol Kanat",
-    "reason": "Üst adale yırtığı",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Rui Araki",
-    "pos": "Kaleci",
-    "reason": "Dirsek kemiğinde kırık",
-    "mv_eur": 400000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Asahi Uenaka",
-    "pos": "Santrafor",
-    "reason": "Menisküs sakatlığı",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Kanji Okunuki",
-    "pos": "Sol Kanat",
-    "reason": "Ayak parmakları sakatlığı",
-    "mv_eur": 400000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Riku Handa",
-    "pos": "Sağ Bek",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Yuya Yokoi",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 0.0,
-    "is_gk": false
-   }
-  ],
   "21975": [
    {
     "name": "Shuhei Matsubara",
@@ -332,13 +383,6 @@
     "reason": "Aşil tendonunda kısmi yırtık",
     "mv_eur": 100000.0,
     "is_gk": true
-   },
-   {
-    "name": "Yoshiki Torikai",
-    "pos": "On Numara",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 650000.0,
-    "is_gk": false
    },
    {
     "name": "Akinari Kawazura",
@@ -420,6 +464,13 @@
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 0.0,
     "is_gk": false
+   },
+   {
+    "name": "Yuta Ueda",
+    "pos": "Sol Bek",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 50000.0,
+    "is_gk": false
    }
   ],
   "22171": [
@@ -498,28 +549,21 @@
     "reason": "Alt baldır kemiğinde yırtık",
     "mv_eur": 300000.0,
     "is_gk": false
-   },
-   {
-    "name": "Yuta Ueda",
-    "pos": "Sol Bek",
-    "reason": "Menisküs sakatlığı",
-    "mv_eur": 50000.0,
-    "is_gk": false
    }
   ],
   "2697": [
-   {
-    "name": "Takumu Kawamura",
-    "pos": "Merkez Orta Saha",
-    "reason": "Diz iç bağlarında yırtık",
-    "mv_eur": 1000000.0,
-    "is_gk": false
-   },
    {
     "name": "Mutsuki Kato",
     "pos": "Santrafor",
     "reason": "Diz iç bağlarında yırtık",
     "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Takumu Kawamura",
+    "pos": "Merkez Orta Saha",
+    "reason": "Diz iç bağlarında yırtık",
+    "mv_eur": 1000000.0,
     "is_gk": false
    },
    {
@@ -557,43 +601,6 @@
     "pos": "Ön Libero",
     "reason": "Çapraz bağ sakatlığı",
     "mv_eur": 275000.0,
-    "is_gk": false
-   }
-  ],
-  "9598": [
-   {
-    "name": "Hiroto Noda",
-    "pos": "Sağ Bek",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 75000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Shunsuke Hayashi",
-    "pos": "Stoper",
-    "reason": "Diz iç bağlarında yırtık",
-    "mv_eur": 100000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Kazuya Konno",
-    "pos": "Sağ Kanat",
-    "reason": "Ayak sakatlığı",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lazar Romanić",
-    "pos": "Santrafor",
-    "reason": "Ayak sakatlığı",
-    "mv_eur": 900000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ten Miyagi",
-    "pos": "Sol Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 350000.0,
     "is_gk": false
    }
   ],
@@ -640,16 +647,52 @@
   ]
  },
  "suspensions": {
-  "3734": [
+  "2241": [
    {
-    "name": "Yuta Arai",
+    "name": "Kento Misao",
+    "pos": "Ön Libero",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "21975": [
+   {
+    "name": "Takumi Mase",
+    "pos": "Sağ Bek",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "593": [
+   {
+    "name": "Rafael Elias",
+    "pos": "Santrafor",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "1022": [
+   {
+    "name": "Ayumu Ohata",
+    "pos": "Sol Bek",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "2697": [
+   {
+    "name": "Daiki Suga",
     "pos": "Orta Saha Sol",
     "reason": "Kırmızı kart cezalısı",
-    "until": "7 Ara 2026",
+    "until": "21 Ara 2026",
     "is_gk": false
    }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-04T13:54:54+00:00"
+ "fetched_utc": "2026-12-08T14:55:56+00:00"
 }

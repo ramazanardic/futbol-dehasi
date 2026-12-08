@@ -1,0 +1,474 @@
+{
+ "club_id": "1047",
+ "ok": true,
+ "max_minutes": 1658,
+ "num1_gk": "Jean Butez",
+ "top_scorers": [
+  {
+   "name": "Anastasios Douvikas",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 13,
+   "assists": 2,
+   "minutes": 1478,
+   "min_pct": 89.1
+  },
+  {
+   "name": "Nico Paz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 7,
+   "assists": 9,
+   "minutes": 1467,
+   "min_pct": 88.5
+  },
+  {
+   "name": "Martin Baturina",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1019,
+   "min_pct": 61.5
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Nico Paz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 7,
+   "assists": 9,
+   "minutes": 1467,
+   "min_pct": 88.5
+  },
+  {
+   "name": "Yan Couto",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1427,
+   "min_pct": 86.1
+  },
+  {
+   "name": "Martin Baturina",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1019,
+   "min_pct": 61.5
+  }
+ ],
+ "players": [
+  {
+   "name": "Robert Sánchez",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 540,
+   "min_pct": 32.6
+  },
+  {
+   "name": "Jean Butez",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1260,
+   "min_pct": 76.0
+  },
+  {
+   "name": "Emil Audero",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Noel Törnqvist",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Mauro Vigorito",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Lorenzo Ginelli",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jacobo Ramón",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 1658,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Trevoh Chalobah",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 885,
+   "min_pct": 53.4
+  },
+  {
+   "name": "Yan Couto",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1427,
+   "min_pct": 86.1
+  },
+  {
+   "name": "Kaiki",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 812,
+   "min_pct": 49.0
+  },
+  {
+   "name": "Álex Valle",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 1096,
+   "min_pct": 66.1
+  },
+  {
+   "name": "Alberto Dossena",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 100,
+   "min_pct": 6.0
+  },
+  {
+   "name": "Marc Oliver Kempf",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 962,
+   "min_pct": 58.0
+  },
+  {
+   "name": "Ivan Smolčić",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 448,
+   "min_pct": 27.0
+  },
+  {
+   "name": "Willy Kambwala",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 52,
+   "min_pct": 3.1
+  },
+  {
+   "name": "Edoardo Goldaniga",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Cristiano De Paoli",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Federico Grilli",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nico Paz",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 7,
+   "assists": 9,
+   "minutes": 1467,
+   "min_pct": 88.5
+  },
+  {
+   "name": "Martin Baturina",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1019,
+   "min_pct": 61.5
+  },
+  {
+   "name": "Máximo Perrone",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1168,
+   "min_pct": 70.4
+  },
+  {
+   "name": "Lucas Da Cunha",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1366,
+   "min_pct": 82.4
+  },
+  {
+   "name": "Samuele Ricci",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 564,
+   "min_pct": 34.0
+  },
+  {
+   "name": "Maxence Caqueret",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 671,
+   "min_pct": 40.5
+  },
+  {
+   "name": "Adrian Lahdo",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 101,
+   "min_pct": 6.1
+  },
+  {
+   "name": "Mattia Liberali",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 351,
+   "min_pct": 21.2
+  },
+  {
+   "name": "Luis Milla",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1148,
+   "min_pct": 69.2
+  },
+  {
+   "name": "Riccardo Cassano",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Matteo Papaccioli",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 35,
+   "min_pct": 2.1
+  },
+  {
+   "name": "Cristian Mazzara",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ettore Broggian",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Assane Diao",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 4,
+   "assists": 1,
+   "minutes": 637,
+   "min_pct": 38.4
+  },
+  {
+   "name": "Moise Kean",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 158,
+   "min_pct": 9.5
+  },
+  {
+   "name": "Jesús Rodríguez",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 242,
+   "min_pct": 14.6
+  },
+  {
+   "name": "Anastasios Douvikas",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 13,
+   "assists": 2,
+   "minutes": 1478,
+   "min_pct": 89.1
+  },
+  {
+   "name": "Jayden Addai",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 156,
+   "min_pct": 9.4
+  },
+  {
+   "name": "Iván Azón",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Álvaro Morata",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Zebedee Kennedy",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kevin Fustini",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:56:59+00:00"
+}

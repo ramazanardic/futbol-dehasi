@@ -2,6 +2,15 @@
  "code": "NL1",
  "ok": true,
  "clubs": {
+  "317": {
+   "club_id": "317",
+   "name": "FC Twente Enschede",
+   "rank": 3,
+   "played": 15,
+   "gd": "19",
+   "points": 30,
+   "league_code": "NL1"
+  },
   "234": {
    "club_id": "234",
    "name": "Feyenoord",
@@ -11,13 +20,13 @@
    "points": 26,
    "league_code": "NL1"
   },
-  "317": {
-   "club_id": "317",
-   "name": "FC Twente Enschede",
-   "rank": 3,
+  "1435": {
+   "club_id": "1435",
+   "name": "Go Ahead Eagles",
+   "rank": 8,
    "played": 15,
-   "gd": "19",
-   "points": 30,
+   "gd": "-7",
+   "points": 20,
    "league_code": "NL1"
   },
   "403": {
@@ -54,15 +63,6 @@
    "played": 15,
    "gd": "33",
    "points": 35,
-   "league_code": "NL1"
-  },
-  "1435": {
-   "club_id": "1435",
-   "name": "Go Ahead Eagles",
-   "rank": 8,
-   "played": 15,
-   "gd": "-7",
-   "points": 20,
    "league_code": "NL1"
   },
   "467": {
@@ -166,19 +166,77 @@
   }
  },
  "injuries": {
+  "317": [
+   {
+    "name": "Wout Weghorst",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1700000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Aske Adelgaard",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Bart van Rooij",
+    "pos": "Sağ Bek",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ruud Nijstad",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 20000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Thomas van den Belt",
+    "pos": "Merkez Orta Saha",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Krzysztof Kurowski",
+    "pos": "Sol Bek",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Filip Thorvaldsen",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lars Unnerstall",
+    "pos": "Kaleci",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 500000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Max Bruns",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 2500000.0,
+    "is_gk": false
+   }
+  ],
   "234": [
    {
     "name": "Anis Hadj Moussa",
     "pos": "Sağ Kanat",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 32000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Gjivai Zechiël",
-    "pos": "Merkez Orta Saha",
-    "reason": "Bacak sakatlığı",
-    "mv_eur": 22000000.0,
     "is_gk": false
    },
    {
@@ -224,47 +282,47 @@
     "is_gk": false
    }
   ],
-  "317": [
+  "1435": [
    {
-    "name": "Ruud Nijstad",
-    "pos": "Stoper",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 20000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Thomas van den Belt",
+    "name": "Melle Meulensteen",
     "pos": "Merkez Orta Saha",
-    "reason": "Bilinmeyen sakatlık",
+    "reason": "Diz sakatlığı",
     "mv_eur": 2500000.0,
     "is_gk": false
    },
    {
-    "name": "Krzysztof Kurowski",
-    "pos": "Sol Bek",
+    "name": "Richonell Margaret",
+    "pos": "Santrafor",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 450000.0,
     "is_gk": false
    },
    {
-    "name": "Filip Thorvaldsen",
-    "pos": "Sağ Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 5000000.0,
+    "name": "Dean James",
+    "pos": "Sol Bek",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1500000.0,
     "is_gk": false
    },
    {
-    "name": "Lars Unnerstall",
+    "name": "Evert Linthorst",
+    "pos": "Ön Libero",
+    "reason": "Hafif sakatlık",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nick Marsman",
     "pos": "Kaleci",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 500000.0,
+    "reason": "Diz sakatlığı",
+    "mv_eur": 100000.0,
     "is_gk": true
    },
    {
-    "name": "Max Bruns",
+    "name": "Pim Saathof",
     "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2500000.0,
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 75000.0,
     "is_gk": false
    }
   ],
@@ -448,43 +506,6 @@
     "pos": "Ön Libero",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 10000000.0,
-    "is_gk": false
-   }
-  ],
-  "1435": [
-   {
-    "name": "Richonell Margaret",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Dean James",
-    "pos": "Sol Bek",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Evert Linthorst",
-    "pos": "Ön Libero",
-    "reason": "Hafif sakatlık",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nick Marsman",
-    "pos": "Kaleci",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 100000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Pim Saathof",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 75000.0,
     "is_gk": false
    }
   ],
@@ -726,5 +747,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-07T14:09:54+00:00"
+ "fetched_utc": "2026-12-08T14:53:54+00:00"
 }

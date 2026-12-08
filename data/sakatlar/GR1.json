@@ -2,6 +2,15 @@
  "code": "GR1",
  "ok": true,
  "clubs": {
+  "6418": {
+   "club_id": "6418",
+   "name": "Panetolikos",
+   "rank": 9,
+   "played": 13,
+   "gd": "-13",
+   "points": 15,
+   "league_code": "GR1"
+  },
   "30120": {
    "club_id": "30120",
    "name": "Kifisia FC",
@@ -9,6 +18,15 @@
    "played": 13,
    "gd": "-1",
    "points": 18,
+   "league_code": "GR1"
+  },
+  "653": {
+   "club_id": "653",
+   "name": "OFI Girit",
+   "rank": 5,
+   "played": 13,
+   "gd": "3",
+   "points": 23,
    "league_code": "GR1"
   },
   "265": {
@@ -29,15 +47,6 @@
    "points": 22,
    "league_code": "GR1"
   },
-  "653": {
-   "club_id": "653",
-   "name": "OFI Girit",
-   "rank": 5,
-   "played": 13,
-   "gd": "3",
-   "points": 23,
-   "league_code": "GR1"
-  },
   "1091": {
    "club_id": "1091",
    "name": "PAOK",
@@ -47,21 +56,12 @@
    "points": 25,
    "league_code": "GR1"
   },
-  "6418": {
-   "club_id": "6418",
-   "name": "Panetolikos",
-   "rank": 10,
-   "played": 12,
-   "gd": "-14",
-   "points": 12,
-   "league_code": "GR1"
-  },
   "3060": {
    "club_id": "3060",
    "name": "Atromitos",
    "rank": 12,
-   "played": 11,
-   "gd": "-7",
+   "played": 12,
+   "gd": "-8",
    "points": 7,
    "league_code": "GR1"
   },
@@ -113,7 +113,7 @@
   "47": {
    "club_id": "47",
    "name": "Iraklis Selanik",
-   "rank": 9,
+   "rank": 10,
    "played": 13,
    "gd": "-6",
    "points": 13,
@@ -130,6 +130,36 @@
   }
  },
  "injuries": {
+  "6418": [
+   {
+    "name": "Salifou Soumah",
+    "pos": "Sağ Kanat",
+    "reason": "Hasta",
+    "mv_eur": 900000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Konstantinos Thymianis",
+    "pos": "Ön Libero",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 450000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mateo Mejía",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mahala Opoku",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
   "30120": [
    {
     "name": "Ioannis Kousoulos",
@@ -157,6 +187,43 @@
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "653": [
+   {
+    "name": "Giannis Apostolakis",
+    "pos": "Merkez Orta Saha",
+    "reason": "Aşil tendonu problemleri",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Lorenzo Dickmann",
+    "pos": "Sağ Bek",
+    "reason": "Kas yaralanması",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Achilleas Poungouras",
+    "pos": "Stoper",
+    "reason": "Apandisit",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Borja González",
+    "pos": "Sağ Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kenan Kodro",
+    "pos": "Santrafor",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 450000.0,
     "is_gk": false
    }
   ],
@@ -248,43 +315,6 @@
     "is_gk": false
    }
   ],
-  "653": [
-   {
-    "name": "Giannis Apostolakis",
-    "pos": "Merkez Orta Saha",
-    "reason": "Aşil tendonu problemleri",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Lorenzo Dickmann",
-    "pos": "Sağ Bek",
-    "reason": "Kas yaralanması",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Achilleas Poungouras",
-    "pos": "Stoper",
-    "reason": "Apandisit",
-    "mv_eur": 400000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Borja González",
-    "pos": "Sağ Bek",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Kenan Kodro",
-    "pos": "Santrafor",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   }
-  ],
   "1091": [
    {
     "name": "Jonjoe Kenny",
@@ -308,18 +338,18 @@
     "is_gk": false
    },
    {
-    "name": "Taha Ali",
-    "pos": "Sol Kanat",
-    "reason": "Omuz sakatlığı",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
     "name": "Jiri Pavlenka",
     "pos": "Kaleci",
     "reason": "Omuz sakatlığı",
     "mv_eur": 700000.0,
     "is_gk": true
+   },
+   {
+    "name": "Taha Ali",
+    "pos": "Sol Kanat",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
    },
    {
     "name": "Fedor Chalov",
@@ -333,43 +363,6 @@
     "pos": "Ön Libero",
     "reason": "Kalça sakatlığı",
     "mv_eur": 1600000.0,
-    "is_gk": false
-   }
-  ],
-  "6418": [
-   {
-    "name": "Konstantinos Thymianis",
-    "pos": "Ön Libero",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Amine Bassi",
-    "pos": "On Numara",
-    "reason": "Kas yaralanması",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "David Galiatsos",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Moussa Djenepo",
-    "pos": "Sol Kanat",
-    "reason": "Kas gerilmesi",
-    "mv_eur": 900000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Giannis Satsias",
-    "pos": "Merkez Orta Saha",
-    "reason": "Plantar fasya kısmi yırtığı",
-    "mv_eur": 600000.0,
     "is_gk": false
    }
   ],
@@ -492,86 +485,6 @@
   ]
  },
  "suspensions": {
-  "60949": [
-   {
-    "name": "Vasilios Grosdis",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Lazaros Labrou",
-    "pos": "Sol Kanat",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Gustavo Furtado",
-    "pos": "Sol Kanat",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Matías González",
-    "pos": "On Numara",
-    "reason": "Sarı kart cezalısı",
-    "until": "15 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "47": [
-   {
-    "name": "Yohan Roche",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Praxitelis Vouros",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "21 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "605": [
-   {
-    "name": "Tino Kadewere",
-    "pos": "Santrafor",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "2672": [
-   {
-    "name": "Marios Vichos",
-    "pos": "Sol Bek",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Giannis Kosti",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı kart cezalısı",
-    "until": "21 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "1091": [
-   {
-    "name": "Cherif Ndiaye",
-    "pos": "Santrafor",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "2441": [
    {
     "name": "Aboubakary Koita",
@@ -581,12 +494,19 @@
     "is_gk": false
    }
   ],
-  "3060": [
+  "9": [
    {
-    "name": "Mattheos Mountes",
-    "pos": "Sağ Bek",
+    "name": "Rodrigues",
+    "pos": "Stoper",
     "reason": "Sarı kart cezalısı",
     "until": "15 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Jovanny Bolívar",
+    "pos": "Santrafor",
+    "reason": "Sarı kart cezalısı",
+    "until": "11 Oca 2027",
     "is_gk": false
    }
   ],
@@ -606,19 +526,30 @@
     "is_gk": false
    }
   ],
-  "9": [
+  "60949": [
    {
-    "name": "Rodrigues",
-    "pos": "Stoper",
+    "name": "Matías González",
+    "pos": "On Numara",
     "reason": "Sarı kart cezalısı",
     "until": "15 Ara 2026",
     "is_gk": false
-   },
+   }
+  ],
+  "3060": [
    {
-    "name": "Jovanny Bolívar",
-    "pos": "Santrafor",
+    "name": "Mattheos Mountes",
+    "pos": "Sağ Bek",
     "reason": "Sarı kart cezalısı",
-    "until": "11 Oca 2027",
+    "until": "15 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "2672": [
+   {
+    "name": "Giannis Kosti",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı kart cezalısı",
+    "until": "21 Ara 2026",
     "is_gk": false
    }
   ],
@@ -653,8 +584,17 @@
     "until": "11 Oca 2027",
     "is_gk": false
    }
+  ],
+  "47": [
+   {
+    "name": "Praxitelis Vouros",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "21 Ara 2026",
+    "is_gk": false
+   }
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-07T14:11:10+00:00"
+ "fetched_utc": "2026-12-08T14:54:53+00:00"
 }

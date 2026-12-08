@@ -1,0 +1,404 @@
+{
+ "club_id": "6631",
+ "ok": true,
+ "max_minutes": 1755,
+ "num1_gk": "Seung-gyu Kim",
+ "top_scorers": [
+  {
+   "name": "Motoki Nagakura",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 12,
+   "assists": 3,
+   "minutes": 1538,
+   "min_pct": 87.6
+  },
+  {
+   "name": "Teruhito Nakagawa",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 7,
+   "assists": 2,
+   "minutes": 519,
+   "min_pct": 29.6
+  },
+  {
+   "name": "Marcelo Ryan",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1001,
+   "min_pct": 57.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Motoki Nagakura",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 12,
+   "assists": 3,
+   "minutes": 1538,
+   "min_pct": 87.6
+  },
+  {
+   "name": "Marcelo Ryan",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1001,
+   "min_pct": 57.0
+  },
+  {
+   "name": "Takahiro Ko",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 1605,
+   "min_pct": 91.5
+  }
+ ],
+ "players": [
+  {
+   "name": "Hayate Tanaka",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 10.3
+  },
+  {
+   "name": "Seung-gyu Kim",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 18,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1620,
+   "min_pct": 92.3
+  },
+  {
+   "name": "Wataru Goto",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Matthew Watanabe",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alexander Scholz",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1755,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Hirokazu Ishihara",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 890,
+   "min_pct": 50.7
+  },
+  {
+   "name": "Kento Hashimoto",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 548,
+   "min_pct": 31.2
+  },
+  {
+   "name": "Hayato Inamura",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1514,
+   "min_pct": 86.3
+  },
+  {
+   "name": "Rio Omori",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 562,
+   "min_pct": 32.0
+  },
+  {
+   "name": "Sei Muroya",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 855,
+   "min_pct": 48.7
+  },
+  {
+   "name": "Kashif Bangnagande",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 624,
+   "min_pct": 35.6
+  },
+  {
+   "name": "Shuto Nagano",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 427,
+   "min_pct": 24.3
+  },
+  {
+   "name": "Yuto Nagatomo",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 73,
+   "min_pct": 4.2
+  },
+  {
+   "name": "Masato Morishige",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 339,
+   "min_pct": 19.3
+  },
+  {
+   "name": "Haruto Tanaka",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Takahiro Ko",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 1605,
+   "min_pct": 91.5
+  },
+  {
+   "name": "Soma Anzai",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 5,
+   "assists": 0,
+   "minutes": 1328,
+   "min_pct": 75.7
+  },
+  {
+   "name": "Kento Hashimoto",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 412,
+   "min_pct": 23.5
+  },
+  {
+   "name": "Shion Homma",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 533,
+   "min_pct": 30.4
+  },
+  {
+   "name": "Kyota Tokiwa",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1165,
+   "min_pct": 66.4
+  },
+  {
+   "name": "Yuta Sugawara",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kio Tanaka",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kaede Suzuki",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 69,
+   "min_pct": 3.9
+  },
+  {
+   "name": "Nicolai Vallys",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Marcelo Ryan",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1001,
+   "min_pct": 57.0
+  },
+  {
+   "name": "Kein Sato",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 1002,
+   "min_pct": 57.1
+  },
+  {
+   "name": "Kota Tawaratsumida",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 727,
+   "min_pct": 41.4
+  },
+  {
+   "name": "Dani Gómez",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 5,
+   "assists": 0,
+   "minutes": 256,
+   "min_pct": 14.6
+  },
+  {
+   "name": "Motoki Nagakura",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 12,
+   "assists": 3,
+   "minutes": 1538,
+   "min_pct": 87.6
+  },
+  {
+   "name": "Fuki Yamada",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 186,
+   "min_pct": 10.6
+  },
+  {
+   "name": "Teruhito Nakagawa",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 7,
+   "assists": 2,
+   "minutes": 519,
+   "min_pct": 29.6
+  },
+  {
+   "name": "Divine Chinedu Otani",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Tsuna Kominato",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.1
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:56:04+00:00"
+}

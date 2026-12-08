@@ -15,8 +15,8 @@
    "club_id": "979",
    "name": "Moreirense FC",
    "rank": 12,
-   "played": 12,
-   "gd": "-7",
+   "played": 13,
+   "gd": "-9",
    "points": 14,
    "league_code": "PO1"
   },
@@ -95,10 +95,10 @@
   "2521": {
    "club_id": "2521",
    "name": "FC Alverca",
-   "rank": 10,
-   "played": 12,
-   "gd": "0",
-   "points": 15,
+   "rank": 9,
+   "played": 13,
+   "gd": "2",
+   "points": 18,
    "league_code": "PO1"
   },
   "720": {
@@ -140,7 +140,7 @@
   "3329": {
    "club_id": "3329",
    "name": "FC Famalicão",
-   "rank": 9,
+   "rank": 10,
    "played": 13,
    "gd": "-1",
    "points": 16,
@@ -236,7 +236,7 @@
    {
     "name": "Ulisses",
     "pos": "Stoper",
-    "reason": "Bilek çatlağı",
+    "reason": "Ayak bileği kırığı",
     "mv_eur": 1000000.0,
     "is_gk": false
    }
@@ -335,5 +335,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-07T14:10:07+00:00"
+ "fetched_utc": "2026-12-08T14:54:05+00:00"
 }

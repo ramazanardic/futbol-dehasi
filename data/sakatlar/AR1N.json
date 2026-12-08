@@ -325,13 +325,6 @@
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 1700000.0,
     "is_gk": false
-   },
-   {
-    "name": "Juan Carlos Portillo",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 3200000.0,
-    "is_gk": false
    }
   ],
   "1775": [
@@ -404,7 +397,7 @@
    {
     "name": "Lucas Gamba",
     "pos": "Santrafor",
-    "reason": "Tendinit",
+    "reason": "Tendon iltihabı",
     "mv_eur": 50000.0,
     "is_gk": false
    },
@@ -544,5 +537,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-07T14:12:13+00:00"
+ "fetched_utc": "2026-12-08T14:55:51+00:00"
 }

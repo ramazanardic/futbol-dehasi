@@ -309,7 +309,7 @@
    {
     "name": "Nathan Patten",
     "pos": "Stoper",
-    "reason": "Bilek çatlağı",
+    "reason": "Ayak bileği kırığı",
     "mv_eur": 0.0,
     "is_gk": false
    }
@@ -419,5 +419,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-07T14:08:05+00:00"
+ "fetched_utc": "2026-12-08T14:52:31+00:00"
 }

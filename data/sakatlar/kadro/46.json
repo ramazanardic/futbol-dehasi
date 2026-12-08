@@ -1,0 +1,394 @@
+{
+ "club_id": "46",
+ "ok": true,
+ "max_minutes": 1432,
+ "num1_gk": "Josep Martínez",
+ "top_scorers": [
+  {
+   "name": "Marcus Thuram",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 9,
+   "assists": 5,
+   "minutes": 1336,
+   "min_pct": 93.3
+  },
+  {
+   "name": "Pio Esposito",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 9,
+   "assists": 2,
+   "minutes": 1011,
+   "min_pct": 70.6
+  },
+  {
+   "name": "Lautaro Martínez",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 8,
+   "assists": 3,
+   "minutes": 779,
+   "min_pct": 54.4
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Andy Diouf",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1083,
+   "min_pct": 75.6
+  },
+  {
+   "name": "Marcus Thuram",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 9,
+   "assists": 5,
+   "minutes": 1336,
+   "min_pct": 93.3
+  },
+  {
+   "name": "Federico Dimarco",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1135,
+   "min_pct": 79.3
+  }
+ ],
+ "players": [
+  {
+   "name": "Josep Martínez",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1350,
+   "min_pct": 94.3
+  },
+  {
+   "name": "Ivan Provedel",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 450,
+   "min_pct": 31.4
+  },
+  {
+   "name": "Alain Taho",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Raffaele Di Gennaro",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alessandro Bastoni",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1200,
+   "min_pct": 83.8
+  },
+  {
+   "name": "Yann Bisseck",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1247,
+   "min_pct": 87.1
+  },
+  {
+   "name": "Federico Dimarco",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1135,
+   "min_pct": 79.3
+  },
+  {
+   "name": "Djed Spence",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 722,
+   "min_pct": 50.4
+  },
+  {
+   "name": "Carlos Augusto",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 3,
+   "minutes": 1217,
+   "min_pct": 85.0
+  },
+  {
+   "name": "Manuel Akanji",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 1379,
+   "min_pct": 96.3
+  },
+  {
+   "name": "John Stones",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 355,
+   "min_pct": 24.8
+  },
+  {
+   "name": "Benjamin Pavard",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 440,
+   "min_pct": 30.7
+  },
+  {
+   "name": "Leon Jakirović",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Leonardo Bovio",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Francesco Stante",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nicolò Barella",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 1,
+   "assists": 4,
+   "minutes": 1432,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Petar Sučić",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 4,
+   "assists": 0,
+   "minutes": 995,
+   "min_pct": 69.5
+  },
+  {
+   "name": "Curtis Jones",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 433,
+   "min_pct": 30.2
+  },
+  {
+   "name": "Aleksandar Stanković",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 198,
+   "min_pct": 13.8
+  },
+  {
+   "name": "Andy Diouf",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 6,
+   "minutes": 1083,
+   "min_pct": 75.6
+  },
+  {
+   "name": "Luis Henrique",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 260,
+   "min_pct": 18.2
+  },
+  {
+   "name": "Hakan Çalhanoğlu",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 761,
+   "min_pct": 53.1
+  },
+  {
+   "name": "Piotr Zieliński",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 3,
+   "assists": 2,
+   "minutes": 1008,
+   "min_pct": 70.4
+  },
+  {
+   "name": "Henrikh Mkhitaryan",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 568,
+   "min_pct": 39.7
+  },
+  {
+   "name": "Leonardo Bovo",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Lautaro Martínez",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 8,
+   "assists": 3,
+   "minutes": 779,
+   "min_pct": 54.4
+  },
+  {
+   "name": "Marcus Thuram",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 9,
+   "assists": 5,
+   "minutes": 1336,
+   "min_pct": 93.3
+  },
+  {
+   "name": "Pio Esposito",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 9,
+   "assists": 2,
+   "minutes": 1011,
+   "min_pct": 70.6
+  },
+  {
+   "name": "Ange-Yoan Bonny",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 409,
+   "min_pct": 28.6
+  },
+  {
+   "name": "Jamal Iddrissou",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Mattia Mosconi",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Matteo Lavelli",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 12,
+   "min_pct": 0.8
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:56:16+00:00"
+}

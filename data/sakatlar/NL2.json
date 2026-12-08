@@ -6,9 +6,9 @@
    "club_id": "1455",
    "name": "FC Dordrecht",
    "rank": 19,
-   "played": 17,
-   "gd": "-19",
-   "points": 15,
+   "played": 18,
+   "gd": "-18",
+   "points": 18,
    "league_code": "NL2"
   },
   "1283": {
@@ -24,8 +24,8 @@
    "club_id": "642",
    "name": "De Graafschap Doetinchem",
    "rank": 10,
-   "played": 17,
-   "gd": "-6",
+   "played": 18,
+   "gd": "-8",
    "points": 24,
    "league_code": "NL2"
   },
@@ -77,7 +77,7 @@
   "404": {
    "club_id": "404",
    "name": "FC Den Bosch",
-   "rank": 13,
+   "rank": 15,
    "played": 18,
    "gd": "-5",
    "points": 23,
@@ -95,10 +95,10 @@
   "9715": {
    "club_id": "9715",
    "name": "PSV Eindhoven U21",
-   "rank": 15,
-   "played": 17,
-   "gd": "-5",
-   "points": 20,
+   "rank": 14,
+   "played": 18,
+   "gd": "-3",
+   "points": 23,
    "league_code": "NL2"
   },
   "235": {
@@ -114,8 +114,8 @@
    "club_id": "723",
    "name": "Almere City FC",
    "rank": 4,
-   "played": 17,
-   "gd": "16",
+   "played": 18,
+   "gd": "14",
    "points": 31,
    "league_code": "NL2"
   },
@@ -132,18 +132,18 @@
    "club_id": "1228",
    "name": "TOP Oss",
    "rank": 12,
-   "played": 17,
-   "gd": "1",
+   "played": 18,
+   "gd": "0",
    "points": 23,
    "league_code": "NL2"
   },
   "11368": {
    "club_id": "11368",
    "name": "AZ Alkmaar U21",
-   "rank": 14,
-   "played": 17,
-   "gd": "-2",
-   "points": 20,
+   "rank": 13,
+   "played": 18,
+   "gd": "-1",
+   "points": 23,
    "league_code": "NL2"
   },
   "3892": {
@@ -168,8 +168,8 @@
    "club_id": "499",
    "name": "Vitesse Arnhem",
    "rank": 18,
-   "played": 17,
-   "gd": "-7",
+   "played": 18,
+   "gd": "-8",
    "points": 18,
    "league_code": "NL2"
   },
@@ -177,9 +177,9 @@
    "club_id": "17596",
    "name": "FC Utrecht U21",
    "rank": 20,
-   "played": 17,
-   "gd": "-13",
-   "points": 14,
+   "played": 18,
+   "gd": "-11",
+   "points": 17,
    "league_code": "NL2"
   }
  },
@@ -375,5 +375,5 @@
   ]
  },
  "credits": 2.0,
- "fetched_utc": "2026-12-07T14:10:01+00:00"
+ "fetched_utc": "2026-12-08T14:54:00+00:00"
 }

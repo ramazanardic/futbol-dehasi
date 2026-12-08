@@ -285,7 +285,7 @@
    {
     "name": "Jesse Lingard",
     "pos": "On Numara",
-    "reason": "Tendinit",
+    "reason": "Tendon iltihabı",
     "mv_eur": 1500000.0,
     "is_gk": false
    },
@@ -550,7 +550,7 @@
    {
     "name": "Tchê Tchê",
     "pos": "Merkez Orta Saha",
-    "reason": "Tendinit",
+    "reason": "Tendon iltihabı",
     "mv_eur": 800000.0,
     "is_gk": false
    },
@@ -682,5 +682,5 @@
  },
  "suspensions": {},
  "credits": 2.0,
- "fetched_utc": "2026-12-07T14:11:59+00:00"
+ "fetched_utc": "2026-12-08T14:55:06+00:00"
 }

@@ -1,0 +1,384 @@
+{
+ "club_id": "458",
+ "ok": true,
+ "max_minutes": 1430,
+ "num1_gk": "Mattia Perin",
+ "top_scorers": [
+  {
+   "name": "Dennis Johnsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 11,
+   "assists": 8,
+   "minutes": 1280,
+   "min_pct": 89.5
+  },
+  {
+   "name": "Dominic Vavassori",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 10,
+   "assists": 4,
+   "minutes": 1285,
+   "min_pct": 89.9
+  },
+  {
+   "name": "Joel Pohjanpalo",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 8,
+   "assists": 4,
+   "minutes": 1187,
+   "min_pct": 83.0
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Dennis Johnsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 11,
+   "assists": 8,
+   "minutes": 1280,
+   "min_pct": 89.5
+  },
+  {
+   "name": "Dominic Vavassori",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 10,
+   "assists": 4,
+   "minutes": 1285,
+   "min_pct": 89.9
+  },
+  {
+   "name": "Joel Pohjanpalo",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 8,
+   "assists": 4,
+   "minutes": 1187,
+   "min_pct": 83.0
+  }
+ ],
+ "players": [
+  {
+   "name": "Mattia Fortin",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 535,
+   "min_pct": 37.4
+  },
+  {
+   "name": "Mattia Perin",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 990,
+   "min_pct": 69.2
+  },
+  {
+   "name": "Jesse Joronen",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 5,
+   "min_pct": 0.3
+  },
+  {
+   "name": "Manfredi Nespola",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nils Balaguss",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Niccolò Pierozzi",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 333,
+   "min_pct": 23.3
+  },
+  {
+   "name": "Andrea Bozzolan",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 6.3
+  },
+  {
+   "name": "Patryk Peda",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 685,
+   "min_pct": 47.9
+  },
+  {
+   "name": "Tommaso Cassandro",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1180,
+   "min_pct": 82.5
+  },
+  {
+   "name": "Pietro Ceccaroni",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1204,
+   "min_pct": 84.2
+  },
+  {
+   "name": "Mattia Bani",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 626,
+   "min_pct": 43.8
+  },
+  {
+   "name": "Tommaso Augello",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 1430,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Giangiacomo Magnani",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 466,
+   "min_pct": 32.6
+  },
+  {
+   "name": "Federico Barba",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 192,
+   "min_pct": 13.4
+  },
+  {
+   "name": "Riccardo Sciortino",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Filippo Ranocchia",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 2,
+   "assists": 3,
+   "minutes": 1157,
+   "min_pct": 80.9
+  },
+  {
+   "name": "Antonio Palumbo",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 507,
+   "min_pct": 35.5
+  },
+  {
+   "name": "Jacopo Segre",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 1183,
+   "min_pct": 82.7
+  },
+  {
+   "name": "Nahuel Estévez",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 484,
+   "min_pct": 33.8
+  },
+  {
+   "name": "Hernani",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 812,
+   "min_pct": 56.8
+  },
+  {
+   "name": "Luca Mazzitelli",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 229,
+   "min_pct": 16.0
+  },
+  {
+   "name": "Claudio Gomes",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 262,
+   "min_pct": 18.3
+  },
+  {
+   "name": "Emmanuel Gyasi",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 175,
+   "min_pct": 12.2
+  },
+  {
+   "name": "Francesco Balsamo",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Dominic Vavassori",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 10,
+   "assists": 4,
+   "minutes": 1285,
+   "min_pct": 89.9
+  },
+  {
+   "name": "Gabriel Strefezza",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 197,
+   "min_pct": 13.8
+  },
+  {
+   "name": "Joel Pohjanpalo",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 8,
+   "assists": 4,
+   "minutes": 1187,
+   "min_pct": 83.0
+  },
+  {
+   "name": "Dennis Johnsen",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 11,
+   "assists": 8,
+   "minutes": 1280,
+   "min_pct": 89.5
+  },
+  {
+   "name": "Jérémy Le Douaron",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 50,
+   "min_pct": 3.5
+  },
+  {
+   "name": "Pietro Bertolino",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Alessandro Gabrielloni",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 284,
+   "min_pct": 19.9
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:57:53+00:00"
+}

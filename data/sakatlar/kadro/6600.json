@@ -1,0 +1,604 @@
+{
+ "club_id": "6600",
+ "ok": true,
+ "max_minutes": 4025,
+ "num1_gk": "Anthoni",
+ "top_scorers": [
+  {
+   "name": "Alexandro Bernabei",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 43,
+   "goals": 10,
+   "assists": 4,
+   "minutes": 3436,
+   "min_pct": 85.4
+  },
+  {
+   "name": "Vitinho",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 50,
+   "goals": 10,
+   "assists": 4,
+   "minutes": 3592,
+   "min_pct": 89.2
+  },
+  {
+   "name": "Alan Patrick",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 43,
+   "goals": 9,
+   "assists": 9,
+   "minutes": 3159,
+   "min_pct": 78.5
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Alan Patrick",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 43,
+   "goals": 9,
+   "assists": 9,
+   "minutes": 3159,
+   "min_pct": 78.5
+  },
+  {
+   "name": "Johan Carbonero",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 43,
+   "goals": 8,
+   "assists": 6,
+   "minutes": 2796,
+   "min_pct": 69.5
+  },
+  {
+   "name": "Alerrandro",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 39,
+   "goals": 7,
+   "assists": 6,
+   "minutes": 1969,
+   "min_pct": 48.9
+  }
+ ],
+ "players": [
+  {
+   "name": "Anthoni",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 20,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1723,
+   "min_pct": 42.8
+  },
+  {
+   "name": "Matheus Cunha",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 992,
+   "min_pct": 24.6
+  },
+  {
+   "name": "Sergio Rochet",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 17,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1530,
+   "min_pct": 38.0
+  },
+  {
+   "name": "Ivan",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 90,
+   "min_pct": 2.2
+  },
+  {
+   "name": "Kauan",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 703,
+   "min_pct": 17.5
+  },
+  {
+   "name": "Diego Esser",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alexandro Bernabei",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 43,
+   "goals": 10,
+   "assists": 4,
+   "minutes": 3436,
+   "min_pct": 85.4
+  },
+  {
+   "name": "Bruno Gomes",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 50,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 4025,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Victor Gabriel",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 26,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1865,
+   "min_pct": 46.3
+  },
+  {
+   "name": "Matheus Bahia",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 31,
+   "goals": 3,
+   "assists": 3,
+   "minutes": 2117,
+   "min_pct": 52.6
+  },
+  {
+   "name": "Braian Aguirre",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 40,
+   "goals": 4,
+   "assists": 3,
+   "minutes": 2192,
+   "min_pct": 54.5
+  },
+  {
+   "name": "Guillermo Maripán",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1508,
+   "min_pct": 37.5
+  },
+  {
+   "name": "Félix Torres",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 28,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1979,
+   "min_pct": 49.2
+  },
+  {
+   "name": "Clayton",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 366,
+   "min_pct": 9.1
+  },
+  {
+   "name": "Juninho",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 28,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1708,
+   "min_pct": 42.4
+  },
+  {
+   "name": "Alan Benítez",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 203,
+   "min_pct": 5.0
+  },
+  {
+   "name": "Gabriel Mercado",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 36,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 2939,
+   "min_pct": 73.0
+  },
+  {
+   "name": "Yan",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Pablo",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 1.1
+  },
+  {
+   "name": "Carlos Eduardo",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Pedro Kauã",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Lázaro",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Alisson",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 207,
+   "min_pct": 5.1
+  },
+  {
+   "name": "Denis Marfo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 43,
+   "min_pct": 1.1
+  },
+  {
+   "name": "Luiz Felipe",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 126,
+   "min_pct": 3.1
+  },
+  {
+   "name": "Rodrigo Villagra",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 39,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 2925,
+   "min_pct": 72.7
+  },
+  {
+   "name": "Niclas Eliasson",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 36,
+   "min_pct": 0.9
+  },
+  {
+   "name": "Alan Rodríguez",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 363,
+   "min_pct": 9.0
+  },
+  {
+   "name": "Alan Patrick",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 43,
+   "goals": 9,
+   "assists": 9,
+   "minutes": 3159,
+   "min_pct": 78.5
+  },
+  {
+   "name": "Ronaldo",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 30,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 1579,
+   "min_pct": 39.2
+  },
+  {
+   "name": "Thiago Maia",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 28,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1302,
+   "min_pct": 32.3
+  },
+  {
+   "name": "Calebe",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 180,
+   "min_pct": 4.5
+  },
+  {
+   "name": "Paulinho Paula",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 38,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1718,
+   "min_pct": 42.7
+  },
+  {
+   "name": "Allex",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 26,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1247,
+   "min_pct": 31.0
+  },
+  {
+   "name": "Richard",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Yago Noal",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 54,
+   "min_pct": 1.3
+  },
+  {
+   "name": "Bruno Henrique",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 42,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 2254,
+   "min_pct": 56.0
+  },
+  {
+   "name": "Kauan Alves",
+   "pos": "Orta saha",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 56,
+   "min_pct": 1.4
+  },
+  {
+   "name": "João Kempes",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Benjamin",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 216,
+   "min_pct": 5.4
+  },
+  {
+   "name": "Johan Carbonero",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 43,
+   "goals": 8,
+   "assists": 6,
+   "minutes": 2796,
+   "min_pct": 69.5
+  },
+  {
+   "name": "Kayky",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 174,
+   "min_pct": 4.3
+  },
+  {
+   "name": "Vitinho",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 50,
+   "goals": 10,
+   "assists": 4,
+   "minutes": 3592,
+   "min_pct": 89.2
+  },
+  {
+   "name": "Rafael Santos Borré",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 28,
+   "goals": 9,
+   "assists": 2,
+   "minutes": 1734,
+   "min_pct": 43.1
+  },
+  {
+   "name": "Gustavo Prado",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 199,
+   "min_pct": 4.9
+  },
+  {
+   "name": "Alerrandro",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 39,
+   "goals": 7,
+   "assists": 6,
+   "minutes": 1969,
+   "min_pct": 48.9
+  },
+  {
+   "name": "Antonio Sanabria",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 198,
+   "min_pct": 4.9
+  },
+  {
+   "name": "Bruno Tabata",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 749,
+   "min_pct": 18.6
+  },
+  {
+   "name": "Raykkonen",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 91,
+   "min_pct": 2.3
+  },
+  {
+   "name": "Diego Coser",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 23,
+   "min_pct": 0.6
+  },
+  {
+   "name": "Leandro Kauã",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 23,
+   "min_pct": 0.6
+  },
+  {
+   "name": "João Victor",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 398,
+   "min_pct": 9.9
+  },
+  {
+   "name": "João Bezerra",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 383,
+   "min_pct": 9.5
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:56:19+00:00"
+}

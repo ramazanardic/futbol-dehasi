@@ -1,0 +1,504 @@
+{
+ "club_id": "593",
+ "ok": true,
+ "max_minutes": 1927,
+ "num1_gk": "Halls",
+ "top_scorers": [
+  {
+   "name": "Rafael Elias",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 11,
+   "assists": 4,
+   "minutes": 1463,
+   "min_pct": 75.9
+  },
+  {
+   "name": "Haruki Arai",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 5,
+   "assists": 6,
+   "minutes": 1833,
+   "min_pct": 95.1
+  },
+  {
+   "name": "Alex Souza",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 826,
+   "min_pct": 42.9
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Haruki Arai",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 5,
+   "assists": 6,
+   "minutes": 1833,
+   "min_pct": 95.1
+  },
+  {
+   "name": "Rafael Elias",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 11,
+   "assists": 4,
+   "minutes": 1463,
+   "min_pct": 75.9
+  },
+  {
+   "name": "Masaya Okugawa",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 279,
+   "min_pct": 14.5
+  }
+ ],
+ "players": [
+  {
+   "name": "Halls",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 18,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1614,
+   "min_pct": 83.8
+  },
+  {
+   "name": "Masaaki Murakami",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Gakuji Ota",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 576,
+   "min_pct": 29.9
+  },
+  {
+   "name": "Kentaro Kakoi",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Akira Fantini",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kei Kondo",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Kyo Sato",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1927,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Ren Kato",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 543,
+   "min_pct": 28.2
+  },
+  {
+   "name": "Yusuke Ishida",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 945,
+   "min_pct": 49.0
+  },
+  {
+   "name": "Henrique Trevisan",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 2.3
+  },
+  {
+   "name": "Weverton",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 851,
+   "min_pct": 44.2
+  },
+  {
+   "name": "Takaaki Shichi",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 843,
+   "min_pct": 43.7
+  },
+  {
+   "name": "Yoshinori Suzuki",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1591,
+   "min_pct": 82.6
+  },
+  {
+   "name": "Hisashi Appiah Tawiah",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1056,
+   "min_pct": 54.8
+  },
+  {
+   "name": "Ryosuke Yamanaka",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 57,
+   "min_pct": 3.0
+  },
+  {
+   "name": "Kodai Nagata",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1183,
+   "min_pct": 61.4
+  },
+  {
+   "name": "Yuta Ueda",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Sota Yamamoto",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1,
+   "min_pct": 0.1
+  },
+  {
+   "name": "Taiki Hirato",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 160,
+   "min_pct": 8.3
+  },
+  {
+   "name": "Shinnosuke Fukuda",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 360,
+   "min_pct": 18.7
+  },
+  {
+   "name": "Shimpei Fukuoka",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1104,
+   "min_pct": 57.3
+  },
+  {
+   "name": "Taiyo Hiraoka",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Haruki Arai",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 5,
+   "assists": 6,
+   "minutes": 1833,
+   "min_pct": 95.1
+  },
+  {
+   "name": "Temma Matsuda",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 375,
+   "min_pct": 19.5
+  },
+  {
+   "name": "João Pedro",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 1475,
+   "min_pct": 76.5
+  },
+  {
+   "name": "Sung-jun Yoon",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1223,
+   "min_pct": 63.5
+  },
+  {
+   "name": "Fuchi Honda",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 63,
+   "min_pct": 3.3
+  },
+  {
+   "name": "Hiroto Morooka",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 691,
+   "min_pct": 35.9
+  },
+  {
+   "name": "Mitsuki Saito",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Ryuma Nakano",
+   "pos": "Orta Saha Sağ",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 1254,
+   "min_pct": 65.1
+  },
+  {
+   "name": "Takuji Yonemoto",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 10,
+   "min_pct": 0.5
+  },
+  {
+   "name": "Thiago",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 108,
+   "min_pct": 5.6
+  },
+  {
+   "name": "Haruto Tatsukawa",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Rafael Elias",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 11,
+   "assists": 4,
+   "minutes": 1463,
+   "min_pct": 75.9
+  },
+  {
+   "name": "Masaya Okugawa",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 279,
+   "min_pct": 14.5
+  },
+  {
+   "name": "Marco Túlio",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 269,
+   "min_pct": 14.0
+  },
+  {
+   "name": "Alex Souza",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 5,
+   "assists": 1,
+   "minutes": 826,
+   "min_pct": 42.9
+  },
+  {
+   "name": "Sora Hiraga",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Takumi Kato",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 427,
+   "min_pct": 22.2
+  },
+  {
+   "name": "David Silva",
+   "pos": "Forvet",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Shun Nagasawa",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 312,
+   "min_pct": 16.2
+  },
+  {
+   "name": "Everton Maceió",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 640,
+   "min_pct": 33.2
+  },
+  {
+   "name": "Ko Sakai",
+   "pos": "Forvet",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 1.0,
+ "fetched_utc": "2026-12-08T14:56:01+00:00"
+}
