@@ -78,3 +78,11 @@ def __getattr__(name: str):
 
 def __dir__() -> list[str]:
     return sorted(set(globals()) | set(__all__))
+
+
+# Eagerly bind symbols whose names collide with a submodule (e.g. quantfoot.markets.devig)
+# so importing the submodule first never shadows the re-exported function with the module object.
+try:
+    from quantfoot.markets.devig import devig as devig
+except ImportError:
+    pass

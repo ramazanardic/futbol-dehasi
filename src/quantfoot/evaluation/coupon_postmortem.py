@@ -153,6 +153,8 @@ def binom_two_sided_p(k: int, n: int, p: float) -> float:
     tail_logs = [lp for lp in log_pmf if lp <= log_pk]
     if not tail_logs:
         return 0.0
+    if len(tail_logs) == n + 1:
+        return 1.0
     m = max(tail_logs)
     total = math.exp(m) * math.fsum(math.exp(lp - m) for lp in tail_logs)
     return float(min(1.0, total))

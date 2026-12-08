@@ -29,7 +29,10 @@ test("server.js sets security headers and serves /health and /terminal/dixon_col
     assert.equal(res.headers.get("x-content-type-options"), "nosniff");
     assert.equal(res.headers.get("referrer-policy"), "no-referrer");
     assert.equal(res.headers.get("cross-origin-resource-policy"), "same-origin");
-    assert.ok((res.headers.get("content-security-policy") || "").includes("default-src 'self'"));
+    const csp = res.headers.get("content-security-policy") || "";
+    assert.ok(csp.includes("default-src 'self'"));
+    assert.ok(csp.includes("connect-src 'self' https://raw.githubusercontent.com"));
+    assert.ok(csp.includes("object-src 'none'"));
     const body = await res.json();
     assert.equal(body.ok, true);
     assert.equal(body.service, "quantfoot-dashboard");

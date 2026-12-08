@@ -307,15 +307,24 @@ class TestRulesAndEvaluationHardening(unittest.TestCase):
     def test_coupon_postmortem_binom_handles_large_n_without_overflow(self) -> None:
         from quantfoot.evaluation.coupon_postmortem import binom_two_sided_p
 
-        p_exact = binom_two_sided_p(5, 10, 0.5)
-        self.assertAlmostEqual(p_exact, 1.0, places=6)
+        self.assertEqual(binom_two_sided_p(5, 10, 0.5), 1.0)
 
         p_large = binom_two_sided_p(1000, 2000, 0.5)
         self.assertTrue(math.isfinite(p_large))
-        self.assertAlmostEqual(p_large, 1.0, places=6)
+        self.assertEqual(p_large, 1.0)
 
         p_extreme = binom_two_sided_p(1200, 2000, 0.5)
         self.assertTrue(0.0 <= p_extreme < 1e-10)
+
+    def test_markets_devig_export_not_shadowed_by_submodule(self) -> None:
+        if importlib.util.find_spec("numpy") is not None:
+            import quantfoot.markets.devig  # noqa: F401
+            from quantfoot.markets import devig
+
+            self.assertTrue(callable(devig))
+        else:
+            src = (ROOT / "src" / "quantfoot" / "markets" / "__init__.py").read_text(encoding="utf-8")
+            self.assertIn("from quantfoot.markets.devig import devig as devig", src)
 
     def test_aware_timestamp_ordering_across_timezones(self) -> None:
         from quantfoot.evaluation.forecast_timing import aware_timestamp
