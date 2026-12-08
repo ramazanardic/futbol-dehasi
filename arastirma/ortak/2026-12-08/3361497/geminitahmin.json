@@ -1,0 +1,155 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361497,
+  "ev": "LR Vicenza V.",
+  "deplasman": "Mantova 1911",
+  "kickoff_iso": "2026-12-08T17:00:00+03:00",
+  "lig": "İtalya Serie B"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Filippo Alessio",
+    "durum": "oynamiyor",
+    "rol": "Forvet Arkası",
+    "neden": "Kas yaralanması",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 200000.0, \"is_gk\": false }, { \"name\": \"Filippo Alessio\", \"pos\": \"Forvet Arkası\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 600000.0, \"is_gk\": false }, { \"name\": \"Frank",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Claudio Morra",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Kas yorgunluğu",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"IT2\" } }, \"injuries\": { \"2655\": [ { \"name\": \"Claudio Morra\", \"pos\": \"Santrafor\", \"reason\": \"Kas yorgunluğu\", \"mv_eur\": 450000.0, \"is_gk\": false }, { \"name\": \"Armand Rada\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Frank Tsadjout",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Ameliyat",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 600000.0, \"is_gk\": false }, { \"name\": \"Frank Tsadjout\", \"pos\": \"Santrafor\", \"reason\": \"Ameliyat\", \"mv_eur\": 300000.0, \"is_gk\": false } ], \"1038\": [ { \"name\": \"Peter",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Armand Rada",
+    "durum": "oynamiyor",
+    "rol": "Ön Libero",
+    "neden": "Burkulma",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 450000.0, \"is_gk\": false }, { \"name\": \"Armand Rada\", \"pos\": \"Ön Libero\", \"reason\": \"Burkulma\", \"mv_eur\": 200000.0, \"is_gk\": false }, { \"name\": \"Filippo Alessio\", \"pos\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "19",
+    "puan": "12",
+    "mac": "15",
+    "averaj": "-11",
+    "ozet": "Vicenza: 19. sıra, 12 puan (15 maç, av -11)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899502",
+   "alinti": "teams\":[{\"team\":{\"id\":\"120\",\"uid\":\"s:600~t:120\",\"slug\":\"ita.vicenza\",\"location\":\"Vicenza\",\"name\":\"Vicenza\",\"abbreviation\":\"VIC\",\"displayName\":\"Vicenza\",\"shortDisplayName\":\"Vicenza\",\"color",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "LDLDD",
+    "son_mac": "2026-12-05 Italian Serie B 1-1 (D) @ Padova"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899502",
+   "alinti": "ttps://www.espn.com/soccer/match/_/gameId/401899512/vicenza-padova\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T16:15Z\",\"score\":\"1-1\",\"homeTeamId\":\"3952\",\"awayTeamId\":\"120\",\"hom",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Padova",
+    "skor": "1-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899502",
+   "alinti": "2/vicenza-padova\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T16:15Z\",\"score\":\"1-1\",\"homeTeamId\":\"3952\",\"awayTeamId\":\"120\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"1\",\"homeAggregateScor",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "3",
+    "puan": "26",
+    "mac": "15",
+    "averaj": "+6",
+    "ozet": "Mantova: 3. sıra, 26 puan (15 maç, av +6)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899502",
+   "alinti": "ome\"},{\"team\":{\"id\":\"3991\",\"uid\":\"s:600~t:3991\",\"slug\":\"ita.mantova\",\"location\":\"Mantova\",\"name\":\"Mantova\",\"abbreviation\":\"MAN\",\"displayName\":\"Mantova\",\"shortDisplayName\":\"Mantova\",\"color",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "DLWWD",
+    "son_mac": "2026-12-05 Italian Serie B 2-2 (D) vs Ascoli"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899502",
+   "alinti": "ttps://www.espn.com/soccer/match/_/gameId/401899548/vicenza-ascoli\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-11-21T14:00Z\",\"score\":\"2-2\",\"homeTeamId\":\"3346\",\"awayTeamId\":\"120\",\"hom",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Ascoli",
+    "skor": "2-2"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899502",
+   "alinti": "2/vicenza-padova\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T16:15Z\",\"score\":\"1-1\",\"homeTeamId\":\"3952\",\"awayTeamId\":\"120\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"1\",\"homeAggregateScor",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

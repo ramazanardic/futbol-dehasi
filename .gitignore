@@ -99,3 +99,5 @@ data/arsiv/espn_son_gunler.jsonl.gz
 downloaded_files/
 .aistudio/
 .playwright-cli/
+public/assets/aistudio/
+

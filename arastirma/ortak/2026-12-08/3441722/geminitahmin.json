@@ -1,0 +1,149 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3441722,
+  "ev": "VVV Venlo",
+  "deplasman": "Waalwijk",
+  "kickoff_iso": "2026-12-08T20:45:00+03:00",
+  "lig": "Hollanda 1. Lig"
+ },
+ "olgular": [
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alex Schalk",
+    "durum": "oynuyor",
+    "neden": "kadroda ancak teknik direktör Dijkhuizen ilk 11 için erken olduğunu açıkladı",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.vvv-venlo.nl/nieuws/vvv-venlo-jaagt-tegen-rkc-waalwijk-op-tweede-plaats",
+   "alinti": "Alex Schalk is dinsdag weer inzetbaar",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "teknik_direktor",
+   "takim": "ev",
+   "deger": {
+    "ad": "Marinus Dijkhuizen"
+   },
+   "kaynak_url": "https://www.vvv-venlo.nl/nieuws/vvv-venlo-jaagt-tegen-rkc-waalwijk-op-tweede-plaats",
+   "alinti": "een overwinning klimt de ploeg van hoofdtrainer Marinus Dijkhuizen naar de tweede plaats in de Keuken Kampioen Divisie. Om 18.45 uur wordt er afgetrapt. Schalk leidt VVV naar",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Yousri el Anbri",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Kalça sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/NL2.json",
+   "alinti": "325000.0, \"is_gk\": false } ], \"1426\": [ { \"name\": \"Yousri el Anbri\", \"pos\": \"Stoper\", \"reason\": \"Kalça sakatlığı\", \"mv_eur\": 75000.0, \"is_gk\": false } ], \"132\": [ { \"name\": \"Jan Van den",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Bjarn Zorgdrager",
+    "durum": "oynamiyor",
+    "rol": "Sağ Bek",
+    "neden": "Bilinmeyen sakatlık",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/NL2.json",
+   "alinti": "500000.0, \"is_gk\": false } ], \"235\": [ { \"name\": \"Bjarn Zorgdrager\", \"pos\": \"Sağ Bek\", \"reason\": \"Bilinmeyen sakatlık\", \"mv_eur\": 50000.0, \"is_gk\": false } ] }, \"suspensions\": { \"1283\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "3",
+    "puan": "32",
+    "mac": "17",
+    "averaj": "+14",
+    "ozet": "VVV-Venlo: 3. sıra, 32 puan (17 maç, av +14)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/summary?event=401876061",
+   "alinti": "31\",\"uid\":\"s:600~t:3731\",\"slug\":\"ned.vvv_venlo\",\"location\":\"VVV-Venlo\",\"name\":\"VVV-Venlo\",\"abbreviation\":\"VVV\",\"displayName\":\"VVV-Venlo\",\"shortDisplayName\":\"VVV",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WDLLW",
+    "son_mac": "2026-12-04 Keuken Kampioen Divisie 3-2 (W) @ Vitesse"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/summary?event=401876061",
+   "alinti": "ps://www.espn.com/soccer/match/_/gameId/401876066/vvv-venlo-vitesse\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-04T19:00Z\",\"score\":\"3-2\",\"homeTeamId\":\"154\",\"awayTeamId\":\"3731\",\"hom",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Keuken Kampioen Divisie",
+    "mac_tarihi": "2026-12-04",
+    "rakip": "Vitesse",
+    "skor": "3-2"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/summary?event=401876061",
+   "alinti": "vv-venlo-vitesse\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-04T19:00Z\",\"score\":\"3-2\",\"homeTeamId\":\"154\",\"awayTeamId\":\"3731\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"3\",\"homeAggregateScor",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "11",
+    "puan": "23",
+    "mac": "17",
+    "averaj": "+10",
+    "ozet": "RKC Waalwijk: 11. sıra, 23 puan (17 maç, av +10)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/summary?event=401876061",
+   "alinti": "\",\"uid\":\"s:600~t:155\",\"slug\":\"ned.rkc_waalwijk\",\"location\":\"RKC Waalwijk\",\"name\":\"RKC Waalwijk\",\"abbreviation\":\"RKC\",\"displayName\":\"RKC Waalwijk\",\"shortDisplayName\":\"RKC",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "DWLLW",
+    "son_mac": "2026-12-04 Keuken Kampioen Divisie 4-0 (W) vs Jong AZ"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/summary?event=401876061",
+   "alinti": "pponent\":{\"id\":\"18748\",\"uid\":\"s:600~t:18748\",\"displayName\":\"Jong AZ\",\"abbreviation\":\"JAZ\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/18748/jong-az\",\"text\":\"Clubhouse\"},{\"href",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Keuken Kampioen Divisie",
+    "mac_tarihi": "2026-12-04",
+    "rakip": "Jong AZ",
+    "skor": "4-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.2/summary?event=401876061",
+   "alinti": "vv-venlo-vitesse\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-04T19:00Z\",\"score\":\"3-2\",\"homeTeamId\":\"154\",\"awayTeamId\":\"3731\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"3\",\"homeAggregateScor",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

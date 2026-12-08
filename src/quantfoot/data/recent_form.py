@@ -22,7 +22,7 @@ from pathlib import Path
 
 from quantfoot.data.arsiv import espn_completed_phase
 from quantfoot.data.match_dossier import _norm, team_match_score
-from quantfoot.data.nesine import finished_score_pairs
+from quantfoot.data.match_results import finished_score_pairs
 from quantfoot.paths import REPO_ROOT
 
 CACHE = REPO_ROOT / "data" / "cache" / "recent_form"

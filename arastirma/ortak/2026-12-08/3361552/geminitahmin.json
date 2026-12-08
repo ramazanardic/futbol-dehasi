@@ -1,0 +1,169 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361552,
+  "ev": "Wrexham",
+  "deplasman": "Charlton",
+  "kickoff_iso": "2026-12-08T22:45:00+03:00",
+  "lig": "İngiltere Championship"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Ben Sheaf",
+    "durum": "oynamiyor",
+    "rol": "Ön Libero",
+    "neden": "Kas yaralanması",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "800000.0, \"is_gk\": false } ], \"1112\": [ { \"name\": \"Ben Sheaf\", \"pos\": \"Ön Libero\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 5000000.0, \"is_gk\": false }, { \"name\": \"Sam Smith\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Sam Smith",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Diz ameliyatı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "\"mv_eur\": 5000000.0, \"is_gk\": false }, { \"name\": \"Sam Smith\", \"pos\": \"Santrafor\", \"reason\": \"Diz ameliyatı\", \"mv_eur\": 1000000.0, \"is_gk\": false }, { \"name\": \"Sebastian Revan\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Sebastian Revan",
+    "durum": "oynamiyor",
+    "rol": "Sol Bek",
+    "neden": "Uyluk sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "\"mv_eur\": 1000000.0, \"is_gk\": false }, { \"name\": \"Sebastian Revan\", \"pos\": \"Sol Bek\", \"reason\": \"Uyluk sakatlığı\", \"mv_eur\": 500000.0, \"is_gk\": false } ], \"22\": [ { \"name\": \"Henrik",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Micah Mbick",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Diz sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "\"mv_eur\": 250000.0, \"is_gk\": false }, { \"name\": \"Micah Mbick\", \"pos\": \"Santrafor\", \"reason\": \"Diz sakatlığı\", \"mv_eur\": 400000.0, \"is_gk\": false } ], \"2288\": [ { \"name\": \"Josh",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Zach Mitchell",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Diz ameliyatı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "5000000.0, \"is_gk\": false } ], \"358\": [ { \"name\": \"Zach Mitchell\", \"pos\": \"Stoper\", \"reason\": \"Diz ameliyatı\", \"mv_eur\": 250000.0, \"is_gk\": false }, { \"name\": \"Micah Mbick\", \"pos\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "13",
+    "puan": "26",
+    "mac": "19",
+    "averaj": "0",
+    "ozet": "Wrexham: 13. sıra, 26 puan (19 maç, av 0)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880105",
+   "alinti": "teams\":[{\"team\":{\"id\":\"352\",\"uid\":\"s:600~t:352\",\"slug\":\"eng.wrexham\",\"location\":\"Wrexham\",\"name\":\"Wrexham\",\"abbreviation\":\"WXM\",\"displayName\":\"Wrexham\",\"shortDisplayName\":\"Wrexham\",\"color",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "DWDWD",
+    "son_mac": "2026-12-05 EFL Championship 1-1 (D) @ Norwich City"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880105",
+   "alinti": "\",\"opponent\":{\"id\":\"381\",\"uid\":\"s:600~t:381\",\"displayName\":\"Norwich City\",\"abbreviation\":\"NOR\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/381/norwich-city\",\"text\":\"Clubhouse\"},{\"h",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "EFL Championship",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Norwich City",
+    "skor": "1-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880105",
+   "alinti": "ham-norwich-city\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"1-1\",\"homeTeamId\":\"381\",\"awayTeamId\":\"352\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "16",
+    "puan": "23",
+    "mac": "19",
+    "averaj": "-7",
+    "ozet": "Charlton Athletic: 16. sıra, 23 puan (19 maç, av -7)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880105",
+   "alinti": "\"372\",\"uid\":\"s:600~t:372\",\"slug\":\"eng.charlton\",\"location\":\"Charlton Athletic\",\"name\":\"Charlton Athletic\",\"abbreviation\":\"CHA\",\"displayName\":\"Charlton",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WLWLW",
+    "son_mac": "2026-12-05 EFL Championship 2-1 (W) vs Birmingham City"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880105",
+   "alinti": "\",\"opponent\":{\"id\":\"392\",\"uid\":\"s:600~t:392\",\"displayName\":\"Birmingham City\",\"abbreviation\":\"BIR\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/392/birmingham-city\",\"text\":\"Clubhouse\"},",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "EFL Championship",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Birmingham City",
+    "skor": "2-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880105",
+   "alinti": "ham-norwich-city\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"1-1\",\"homeTeamId\":\"381\",\"awayTeamId\":\"352\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

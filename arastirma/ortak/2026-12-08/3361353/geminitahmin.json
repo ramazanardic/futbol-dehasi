@@ -1,0 +1,100 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361353,
+  "ev": "Kidderminster Harriers",
+  "deplasman": "Carlisle",
+  "kickoff_iso": "2026-12-08T22:45:00+03:00",
+  "lig": "İngiltere Ulusal Lig"
+ },
+ "olgular": [
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "14",
+    "puan": "26",
+    "mac": "20",
+    "averaj": "+1",
+    "ozet": "Kidderminster Harriers: 14. sıra, 26 puan (20 maç, av +1)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889154",
+   "alinti": "Kidderminster Harriers",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "DDLWL",
+    "son_mac": "2026-12-05 English FA Cup 3-3 (L) @ Barrow"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889154",
+   "alinti": ".com/soccer/match/_/gameId/401933791/kidderminster-harriers-barrow\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T20:00Z\",\"score\":\"3-3\",\"homeTeamId\":\"642\",\"awayTeamId\":\"319\",\"home",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "English FA Cup",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Barrow",
+    "skor": "3-3"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889154",
+   "alinti": "-harriers-barrow\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T20:00Z\",\"score\":\"3-3\",\"homeTeamId\":\"642\",\"awayTeamId\":\"319\",\"homeTeamScore\":\"3\",\"awayTeamScore\":\"3\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "6",
+    "puan": "35",
+    "mac": "20",
+    "averaj": "+15",
+    "ozet": "Carlisle United: 6. sıra, 35 puan (20 maç, av +15)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889154",
+   "alinti": "\"322\",\"uid\":\"s:600~t:322\",\"slug\":\"eng.carlisle\",\"location\":\"Carlisle United\",\"name\":\"Carlisle United\",\"abbreviation\":\"CAR\",\"displayName\":\"Carlisle",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WWLWL",
+    "son_mac": "2026-12-05 English FA Cup 6-2 (L) @ York City"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889154",
+   "alinti": "ue\",\"awayTeamAdvance\":\"false\",\"gameResult\":\"L\",\"matchNote\":\"York City advances.\",\"competitionName\":\"2026-27 English FA Cup\",\"roundName\":\"Second Round\",\"leagueName\":\"English FA",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "English FA Cup",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "York City",
+    "skor": "6-2"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889154",
+   "alinti": "-harriers-barrow\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T20:00Z\",\"score\":\"3-3\",\"homeTeamId\":\"642\",\"awayTeamId\":\"319\",\"homeTeamScore\":\"3\",\"awayTeamScore\":\"3\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

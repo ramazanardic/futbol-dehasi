@@ -1,81 +1,40 @@
-# QuantFoot — futbol tahmin ve kupon sistemi (futbol-dehası)
+# Futbol Dehası (QuantFoot Pro)
 
-Nesine bülteninin her seçimini **keskin global referans fiyata** (canlı anlıkta Smarkets, Matchbook ve Betfair borsası;
-ayrıntı ve Pinnacle'ın 2026/27'de neden olmadığı: [docs/nesine.md](docs/nesine.md)) göre fiyatlar, olasılığı arşivle
-kalibre eder ve Ramazan'ın kurallarına uyan **banko kuponu** kurar. Kurallara uyan kupon yoksa sonuç dürüstçe
-"kupon yok"tur; kural gevşetilmez. Kullanıcı onayı olmadan bahis oynanmaz.
+Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol karşılaşması tahmin motoru.
 
-Bağlayıcı kurallar tek yerdedir: **[KURALLAR.md](KURALLAR.md)** (P ≥ 0,70 · oran ≥ 1,20 · maç başına tek bacak ·
-2–5 bacak · bütün bahis aileleri değerlendirilir). Yapay zekâ çalışma sözleşmesi: [AGENTS.md](AGENTS.md) ve [docs/ORTAK_SISTEM.md](docs/ORTAK_SISTEM.md).
-Beş yapay zekâ (`claudetahmin`, `geminitahmin`, `antigravitytahmin`, `chatgbttahmin`, `grokbottahmin`) aynı koddan
-çalışır ve yalnız kendi `tahminler/<klasör>/` dizinine yazar (`QUANTFOOT_AI` zorunlu).
+## Temel Mimari
+- **Hibrit Gol + xG Dixon-Coles (`src/quantfoot/models/xg_dixon_coles.py`):** Zaman sönümlemeli (`exp(-xi * gün)`), gol ve penaltısız xG karışımlı, yüksek skor uç değerlerini törpüleyen, küçük örneklemde Bayes büzmeli ve yeni yükselen takım öncüllü skor matrisi motoru.
+- **Karlis-Ntzoufras Bivariate Poisson (`src/quantfoot/models/bivariate_poisson.py`):** Paylaşılan maç temposu kovaryansı (`lambda3`) ve çapraz şişirme ile yüksek tempolu/açık maçlarda doğru skor ve beklenen puan (`xPTS`) dağılımı.
+- **Constantinou-Fenton Pi-Ratings (`src/quantfoot/models/pi_ratings.py`):** Her takım için ayrı Ev ve Deplasman reytingi, logaritmik fark törpüsü ve çapraz saha yayılımı.
+- **Şut Geometrisi xG, İlk 11 / Eksik Etkisi ve Açık Veri (`src/quantfoot/data/shot_xg_lineup.py`):** StatsBomb (120×80), Understat (0–1), ESPN maç özeti ve ClubElo günlük CSV için açık veri adaptörleri; şut uzaklığı/açısına dayalı xG hesaplayıcı ve eksik/rotasyon/dinlenme günü xG çarpanı.
+- **Çoklu Model Log-Havuzu Füzyonu, Kalibrasyon ve Belirsizlik (`src/quantfoot/models/probability_fusion.py`):** Power marj arındırma, temel ensemble + Pi-Ratings + ClubElo + keskin global piyasa Logarithmic Opinion Pool füzyonu, örneklem dışı Sıcaklık / Beta kalibrasyonu, RPS / Log-Loss / Brier / ECE metrikleri ve Shannon entropi tabanlı güven profili.
+- **Kronolojik Walk-Forward Kıyaslama (`src/quantfoot/evaluation/walk_forward.py`, `scripts/backtest_karsilastir.py`):** Gelecek verisi sızdırmadan tüm modelleri RPS, Log-Loss, Brier ve ECE üzerinde karşılaştırır.
+- **Canlı Fikstürler, Birleşik Tahmin Hattı & Web Terminali (`src/quantfoot/data/live_fixtures.py`, `src/quantfoot/predictor.py`, `server.js`, `terminal/`):** 11 majör lig için canlı global fikstür + anlık Pro ensemble tahmini, `/api/predict` ve `/api/live-fixtures` uçları, model karşılaştırma tablosu, Asya handikapları ve 0–4×0–4 skor ısı haritası.
 
-## Kurulum
+## Belgeler
+- [Kullanım Rehberi](docs/REHBER.md)
+- [Mimari ve Matematiksel Modeller](docs/MIMARI_VE_MODELLER.md)
+- [Pazar Tanımları](docs/markets.md)
 
+## Hızlı Kullanım
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .\.venv\Scripts\Activate.ps1
-pip install -e . pytest
-pytest -q                                              # tamamı yeşil olmalı
+# Tek maç Pro tahmini (CLI)
+PYTHONPATH=src python3 scripts/mac_tahmin.py \
+  --home "Arsenal" --away "Chelsea" --league "Premier League" \
+  --home-xg 1.85 --away-xg 1.05 \
+  --home-elo 1980 --away-elo 1860 \
+  --sharp-1x2 1.72 3.85 4.90 --sharp-ou25 1.82 2.02
+
+# Walk-forward model kıyaslama
+make backtest
+
+# Web Terminali & REST API (http://localhost:3000/terminal/)
+npm start
+
+# Tüm testler
+make test
 ```
 
-API anahtarları (API-Football, Telegram) yalnızca git'e girmeyen `.env` dosyasındadır. API-Football günde en çok 60 istek.
-
-**5 Aralık 2026:** FotMob tüm çalışma yollarında kapalıdır; canlı istek, önbellek ve yeni kanıtlarda kullanılmaz.
-
-## Günlük akış (yalnız kullanıcı isteyince)
-
-Adım adım, araçtan bağımsız rehber: [KUPON_REHBERI.md](KUPON_REHBERI.md). Tek komut (hattı çalıştırır, kural ihlalinde çıkış 1):
-
-```bash
-export QUANTFOOT_AI=<klasörün>
-python scripts/gunluk_kupon.py --tarih YYYY-AA-GG     # bülten → … → dogrula + sert kilit (--kuru: yalnız komutları göster)
-python scripts/gunluk_tahmin.py --tarih YYYY-AA-GG     # aynı hat, sarmalayıcısız
-python scripts/mac_web_arastirma.py --tarih YYYY-AA-GG --not-oku --bos   # boş kabuklar; --not-yaz ile doldur (boş not araştırılmış sayılmaz)
-python scripts/ai_cikti_dogrula.py --ai $QUANTFOOT_AI --tarih YYYY-AA-GG   # hattın son adımı da bunu çalıştırır; çıkış 1 ise önerme
-python scripts/gun_degerlendirme.py --tarih YYYY-AA-GG # ertesi gün ortak nesnel karne → degerlendirme/
-python scripts/kasa_koruma.py --tarih YYYY-AA-GG --kasa <TL>   # 3 maçlık düşük marjlı plan
-python scripts/oz_gelistirme.py                        # kendi klasörünün çok-günlük öz-denetimi
-```
-
-Tek tek adımlar: `scripts/nesine_global.py --date D` (fiyatlama), `scripts/gunluk_analiz.py --tarih D`,
-`scripts/kupon_kur.py --hedef 2.5 --tarih D --mod banko`. Ayrıntı: [docs/nesine.md](docs/nesine.md).
-
-## Katmanlar
-
-| Katman | Ne yapar | Durum |
-|---|---|---|
-| Banko kupon | `nesine_kupon.py` + `coupon_rules` + `market_diagnosis` kalkanları + 20.000'lik bağımsız simülasyon | günlük hatta, zorunlu |
-| Toplam korner Alt/Üst | **banko ailesi** (P ≥ 0,70, oran ≥ 1,20; KURALLAR.md 6b): ileri-yürüyen kalibrasyon `python scripts/korner_olcum.py`; `QF_KORNER_BANKO=0` kapatır | günlük akışta (Nesine korner oranı varsa) |
-| Yüksek oranlı pazarlar | kesin skor, İY skoru, İY/MS, 2Y KG için **yalnız analiz**: `python scripts/yuksek_oran_pazarlar.py backtest` / `tahmin --lig E0 --ev A --dep B --oran 1 X 2`. Banko kupona **girmez** | isteğe bağlı |
-| Web araştırma | günlük hatta başlamamış her maç için form, ev/deplasman geçmişi, kadro ve eksik verisi aranır. Kaynaksız alanlar bilinmiyor olarak gösterilir. [Yöntem](docs/WEB_ARASTIRMA.md) | açık (`QF_WEB_RESEARCH=0` kapatır) |
-| GFI, form | GFI öncülleri, son-120-gün formu; ölçümde anlamlı olasılık iyileşmesi yok | **varsayılan kapalı** (`settings.py`) |
-| Sakat/kadro kontrolü | API-Football sakatlık (günde 1 istek) + yakındaki adaylarda ilk 11; kota ≤60/gün. `kadro_karar` veto/uyarı notu yazar, P değişmez | **varsayılan açık** (`QF_FREE_ABSENCES=0` / `QF_WEB_AF=0` kapatır) |
-| Arşiv genişletme | `data/arsiv/` ~646 bin ek maç (1888–2026), yarışma/takım katalogları, oyuncu özetleri; lisans ve kapsam: [data/arsiv/BENIOKU.md](data/arsiv/BENIOKU.md) | veri |
-
-## Veri
-
-`data/matches.csv` (kulüp maçları, Elo/form özellikli, 2000–bugün), `data/international_results.csv` (milli maçlar),
-`data/global_odds/latest/` (keskin fiyatlar; GitHub iş akışı `global-odds.yml` her gün 05:00, 08:00, 13:00, 17:00 TSİ'de ve istek üzerine yenilenir),
-`data/calibration/` (kalibrasyon dosyaları), `data/arsiv/` (ek arşiv), `data/gfi/`, `data/form/`.
-Arşiv `python scripts/arsiv_guncelle.py` ile güncellenir (yalnız yeni maçlar eklenir; `--espn-gun 14` son günlerin ESPN skorunu tazeler, `--dry-run` yazmaz). HK/IDN/KOR/TPE/J2 modele eklenmedi; toplanırsa yalnız son 2 sezon (`scripts/arsiv_eksik_ligler.py`, gerekçe: [data/arsiv/BENIOKU.md](data/arsiv/BENIOKU.md)). Model adayları: [docs/MODEL_ADAYLARI.md](docs/MODEL_ADAYLARI.md). **Veri ve tahmin arşivleri silinmez.**
-
-## Depo düzeni
-
-`src/quantfoot/` çekirdek (veri, pazarlar, modeller, kupon, değerlendirme) · `scripts/` komut satırı araçları ·
-`tests/` · `docs/` belgeler (`ORTAK_SISTEM.md`, `nesine.md`, `markets.md`, `WEB_ARASTIRMA.md`, `REHBER.md` eski ayrıntılı rehber,
-`research/` araştırma notları) · `tahminler/` her yapay zekânın kayıtları · `degerlendirme/` ortak karne ·
-`reports/` rapor ve kayıtlar · `terminal/` + `server.js` yerel web paneli (`python scripts/terminal.py`) ·
-`arsiv_kod/` emekli tek seferlik betikler.
-
-## Test ve CI
-
-Yeni model/katman yalnız `python scripts/kabul_kapisi.py` kapısından geçerse üretime alınır (holdout log-loss %95 GA < 0). Ölçülmeyen aday açılmaz.
-
-`pytest -q` yerelde ve GitHub'da (`ci-tests`: tam test paketi + salt-okunur yapay zekâ geçmişi denetimi) çalışır.
-Kural testleri (`tests/test_ramazan_kurallari.py`, `tests/test_ai_cikti_dogrula.py`) KURALLAR.md'ye kilitlidir;
-bunları gevşeten değişiklik birleştirilmez. Değişiklik için dal + PR açın, CI yeşilken birleştirin; force-push yok.
-
-Eski ayrıntılı komut kataloğu ve çalışma notları: [docs/REHBER.md](docs/REHBER.md).
-
-Kupon araması ve dokuz yönlü özel pazar taraması:
-[Seçim ve doğrulama rehberi](docs/SECIM_DOGRULAMA.md).
+## Veri ve Açık Kaynak Ekosistemi
+- `data/arsiv/maclar.csv.gz` (655 bin+ kulüp maçı arşivi), `data/international_results.csv`, `data/global_odds/latest/` (keskin piyasa anlıkları), `data/sakatlar/` (lig sakatlık ve kadro verileri).
+- İsteğe bağlı açık veri kütüphaneleri: `pip install -e ".[opendata]"` (`penaltyblog`, `soccerdata`, `statsbombpy`, `understatapi`).

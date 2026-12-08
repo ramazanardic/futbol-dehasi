@@ -1,0 +1,85 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3430258,
+  "ev": "Oxford",
+  "deplasman": "Brentford U21",
+  "kickoff_iso": "2026-12-08T22:00:00+03:00",
+  "lig": "İngiltere Trophy Kupası, Elm. Turu"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Frankie Kent",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Çapraz bağ sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB3.json",
+   "alinti": "\"mv_eur\": 150000.0, \"is_gk\": true } ], \"988\": [ { \"name\": \"Frankie Kent\", \"pos\": \"Stoper\", \"reason\": \"Çapraz bağ sakatlığı\", \"mv_eur\": 350000.0, \"is_gk\": false } ], \"1098\": [ { \"name\": \"Brad",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WWDWD",
+    "son_mac": "2026-12-05 EFL League One 1-1 (D) @ Peterborough United"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936554",
+   "alinti": "\",\"opponent\":{\"id\":\"342\",\"uid\":\"s:600~t:342\",\"displayName\":\"Peterborough United\",\"abbreviation\":\"PET\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/342/peterborough-united\",\"text\":\"Clubhous",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "EFL League One",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Peterborough United",
+    "skor": "1-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936554",
+   "alinti": "erborough-united\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"1-1\",\"homeTeamId\":\"342\",\"awayTeamId\":\"311\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WLW",
+    "son_mac": "2026-11-10 EFL Trophy 2-1 (W) @ Crawley Town"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936554",
+   "alinti": "\"opponent\":{\"id\":\"2594\",\"uid\":\"s:600~t:2594\",\"displayName\":\"Crawley Town\",\"abbreviation\":\"CRA\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/2594/crawley-town\",\"text\":\"Clubhouse\"},{\"",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "EFL Trophy",
+    "mac_tarihi": "2026-11-10",
+    "rakip": "Crawley Town",
+    "skor": "2-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936554",
+   "alinti": "u21-crawley-town\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-11-10T19:30Z\",\"score\":\"2-1\",\"homeTeamId\":\"2594\",\"awayTeamId\":\"132923\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"2\",\"homeAggregateS",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

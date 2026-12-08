@@ -14,7 +14,7 @@ from scipy.stats import skellam
 from quantfoot.data.archive_quality import regulation_rows
 from quantfoot.data.arsiv import team_key
 from quantfoot.data.fixture_time import ISTANBUL, fixture_teams, recorded_kickoff, result_matches_fixture
-from quantfoot.data.nesine import FINISHED
+from quantfoot.data.match_results import FINISHED
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.markets.devig import devig
 from quantfoot.strategy.kupon_modu import is_known_sharp_ref

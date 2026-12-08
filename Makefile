@@ -1,14 +1,18 @@
-# Tek hedef: günlük kupon hattı + sert kural kilidi. TARIH verilmezse betik bahis gününü kullanır.
-# Örnek: make kupon QUANTFOOT_AI=geminitahmin TARIH=2026-11-29
-PYTHON ?= python
-TARIH  ?=
-AI     ?= $(QUANTFOOT_AI)
+PYTHON ?= python3
 
-.PHONY: kupon kuru
-kupon:
-	@if [ -n "$(AI)" ]; then export QUANTFOOT_AI="$(AI)"; fi; \
-	$(PYTHON) scripts/gunluk_kupon.py $(if $(TARIH),--tarih $(TARIH),) $(if $(AI),--ai $(AI),)
+.PHONY: test test-py test-js forecast backtest
 
-kuru:
-	@if [ -n "$(AI)" ]; then export QUANTFOOT_AI="$(AI)"; fi; \
-	$(PYTHON) scripts/gunluk_kupon.py --kuru $(if $(TARIH),--tarih $(TARIH),) $(if $(AI),--ai $(AI),)
+test: test-py test-js
+
+test-py:
+	PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -p "test_world_class_predictor.py" -v
+	PYTHONPATH=src $(PYTHON) -m unittest tests/test_audit_hardening.py -v
+
+test-js:
+	npm test
+
+forecast:
+	PYTHONPATH=src $(PYTHON) scripts/mac_tahmin.py --help
+
+backtest:
+	PYTHONPATH=src $(PYTHON) scripts/backtest_karsilastir.py

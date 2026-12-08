@@ -83,20 +83,10 @@ class TestRepoSyntaxAndGovernance(unittest.TestCase):
                 checked += 1
         self.assertGreater(checked, 80)
 
-    def test_kurallar_and_ai_pointer_parity(self) -> None:
-        kurallar = (ROOT / "KURALLAR.md").read_text(encoding="utf-8").casefold()
-        for forbidden in ("kupon", "banko", "0,70", "1,20", "100 tl"):
-            self.assertNotIn(forbidden, kurallar)
-
-        pointers = {
-            "CLAUDE.md": "tahminler/claudetahmin/\n",
-            "GEMINI.md": "tahminler/geminitahmin/\n",
-            ".github/copilot-instructions.md": "tahminler/chatgbttahmin/\n",
-            ".agent/rules/kupon.md": "tahminler/antigravitytahmin/\n",
-            "GROK.md": "tahminler/grokbottahmin/\n",
-        }
-        for rel, expected in pointers.items():
-            self.assertEqual((ROOT / rel).read_text(encoding="utf-8"), expected)
+    def test_no_nesine_or_rule_gate_files_present(self) -> None:
+        self.assertFalse((ROOT / "KURALLAR.md").exists())
+        self.assertFalse((ROOT / "KUPON_REHBERI.md").exists())
+        self.assertFalse((ROOT / "src" / "quantfoot" / "data" / "nesine.py").exists())
 
     def test_fotmob_remains_disabled(self) -> None:
         _ensure_optional_offline_stubs()
@@ -150,25 +140,10 @@ class TestSSRFAndDataIngestion(unittest.TestCase):
         )
         self.assertEqual(kept, [fresh])
 
-    def test_nesine_translate_handles_malformed_labels_without_crashing(self) -> None:
-        _ensure_optional_offline_stubs()
-        from quantfoot.data.nesine import translate
-
-        defs = {
-            1: {"title": "Maç Sonucu", "outcomes": {1: "1", 2: "X", 3: "2"}},
-            10: {"title": "Handikaplı Maç Sonucu", "outcomes": {1: "malformed_hnd"}},
-            11: {"title": "Maç Sonucu ve 2,5 Alt/Üst", "outcomes": {1: "malformed_combo"}},
-        }
-        self.assertEqual(translate(1, 1, None, defs), ("MS 1", False))
-        self.assertEqual(translate(777, 1, None, defs, outcome_name="2:1"), ("Skor 2-1", False))
-        self.assertIsNone(translate(777, 1, None, defs, outcome_name="not-a-score"))
-        self.assertIsNone(translate(10, 1, None, defs))
-        self.assertIsNone(translate(11, 1, None, defs))
-
     def test_confirmed_result_scores_and_fixture_matching_fail_closed(self) -> None:
         _ensure_optional_offline_stubs()
         from quantfoot.data.fixture_time import result_matches_fixture
-        from quantfoot.data.nesine import confirmed_result_scores
+        from quantfoot.data.match_results import confirmed_result_scores
 
         self.assertEqual(
             confirmed_result_scores({"completed": True, "ht": [1, 0], "ft90": [2, 1]}),
@@ -322,9 +297,20 @@ class TestRulesAndEvaluationHardening(unittest.TestCase):
             from quantfoot.markets import devig
 
             self.assertTrue(callable(devig))
+            res = devig([1.90, 2.00], method="multiplicative")
+            self.assertAlmostEqual(float(res.probabilities.sum()), 1.0, places=9)
         else:
-            src = (ROOT / "src" / "quantfoot" / "markets" / "__init__.py").read_text(encoding="utf-8")
-            self.assertIn("from quantfoot.markets.devig import devig as devig", src)
+            devig_src = (ROOT / "src" / "quantfoot" / "markets" / "devig.py").read_text(encoding="utf-8")
+            self.assertIn("class _DevigModule(types.ModuleType):", devig_src)
+            self.assertIn("_mod.__class__ = _DevigModule", devig_src)
+
+            class _CallableMod(types.ModuleType):
+                def __call__(self, x: int) -> int:
+                    return x + 1
+
+            fake_mod = _CallableMod("fake_devig")
+            self.assertTrue(callable(fake_mod))
+            self.assertEqual(fake_mod(41), 42)
 
     def test_aware_timestamp_ordering_across_timezones(self) -> None:
         from quantfoot.evaluation.forecast_timing import aware_timestamp

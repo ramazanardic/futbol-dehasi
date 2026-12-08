@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quantfoot"
-version = "0.1.0"
-description = "Research-grade quantitative football prediction, devigging, and fractional Kelly betting engine"
+version = "0.2.0"
+description = "Bookmaker-agnostic quantitative football match forecasting engine with hybrid Goals+xG Dixon-Coles, shot-level xG, lineup impact, sharp-market log-pool fusion, and out-of-sample calibration"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -25,6 +25,11 @@ dependencies = [
 
 [project.optional-dependencies]
 soccerdata = [
+    "soccerdata @ git+https://github.com/probberechts/soccerdata.git",
+]
+opendata = [
+    "statsbombpy>=1.14",
+    "understatapi>=0.6",
     "soccerdata @ git+https://github.com/probberechts/soccerdata.git",
 ]
 

@@ -31,7 +31,7 @@ from typing import Any, Mapping
 import numpy as np
 from filelock import FileLock
 
-from quantfoot.data.nesine import FINISHED
+from quantfoot.data.match_results import FINISHED
 from quantfoot.evaluation.auto_learn import market_family
 from quantfoot.evaluation.clv_tracker import (
     clv_significance,

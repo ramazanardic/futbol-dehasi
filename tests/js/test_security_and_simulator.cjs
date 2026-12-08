@@ -44,6 +44,16 @@ test("server.js sets security headers and serves /health and /terminal/dixon_col
 
     const missing = await fetch(`${baseUrl}/terminal/archive/nonexistent.json`);
     assert.equal(missing.status, 404);
+
+    const arena18 = await fetch(`${baseUrl}/terminal/archive/arena-2026-11-18.json`);
+    assert.equal(arena18.status, 200);
+    const arena18Body = await arena18.json();
+    assert.equal(arena18Body.date, "2026-11-18");
+
+    const arena24 = await fetch(`${baseUrl}/terminal/archive/arena-2026-11-24.json`);
+    assert.equal(arena24.status, 200);
+    const arenaBody = await arena24.json();
+    assert.equal(arenaBody.date, "2026-11-24");
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
@@ -96,3 +106,67 @@ test("Dixon-Coles simulator handles boundary xG values cleanly without negative 
     assert.ok(res.selections.every((s) => s.p >= 0 && s.p <= 1 && Number.isFinite(s.p)));
   }
 });
+
+test("Pro Match Forecaster fuses lineup impact, ClubElo, and Power-devigged sharp odds via Log-Pool", () => {
+  const fair = dc.devigPower([1.70, 3.85, 5.10]);
+  assert.ok(Math.abs(fair.reduce((a, b) => a + b, 0) - 1.0) < 1e-10);
+  assert.ok(fair[0] > fair[1] && fair[1] > fair[2]);
+
+  const res = dc.proMatchForecast({
+    homeXg: 1.85,
+    awayXg: 1.05,
+    homeLineupPct: -8,
+    awayLineupPct: 5,
+    homeElo: 1960,
+    awayElo: 1840,
+    sharpOdds1x2: [1.75, 3.80, 4.90],
+    marketWeight: 0.45,
+  });
+  assert.ok(Math.abs(res.fused1x2.reduce((a, b) => a + b, 0) - 1.0) < 1e-9);
+  assert.ok(res.fused1x2[0] > res.fused1x2[2]);
+  assert.equal(res.matrix5x5.length, 5);
+  assert.equal(res.matrix5x5[0].length, 5);
+  assert.ok(res.uncertainty.confidence >= 0 && res.uncertainty.confidence <= 1);
+  assert.ok(["Yüksek Güven", "Orta Güven", "Yüksek Belirsizlik"].includes(res.uncertainty.tier));
+});
+
+test("POST /api/predict returns Pro ensemble forecast and rejects bad inputs cleanly", async () => {
+  const { server, baseUrl } = await listenEphemeral(app);
+  try {
+    const okResp = await fetch(`${baseUrl}/api/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        home: "Arsenal",
+        away: "Chelsea",
+        home_xg: 1.85,
+        away_xg: 1.05,
+        home_elo: 1980,
+        away_elo: 1860,
+        sharp_1x2_odds: [1.72, 3.85, 4.90],
+        market_weight: 0.45,
+      }),
+    });
+    assert.equal(okResp.status, 200);
+    const data = await okResp.json();
+    assert.equal(data.match, "Arsenal - Chelsea");
+    assert.ok(data.calibrated_1x2.home > data.calibrated_1x2.away);
+    assert.ok(data.model_components.dixon_coles_1x2);
+    assert.ok(data.model_components.bivariate_poisson_1x2);
+    assert.ok(data.xpts.home > data.xpts.away);
+    assert.equal(data.markets.matrix_5x5.length, 5);
+
+    const badResp = await fetch(`${baseUrl}/api/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ home: "", away: "Chelsea", home_xg: -5, away_xg: 1 }),
+    });
+    assert.equal(badResp.status, 400);
+
+    const badDate = await fetch(`${baseUrl}/api/live-fixtures?date=not-a-date`);
+    assert.equal(badDate.status, 400);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+

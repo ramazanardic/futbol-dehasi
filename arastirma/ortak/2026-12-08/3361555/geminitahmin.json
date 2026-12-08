@@ -1,0 +1,295 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361555,
+  "ev": "Barcelona",
+  "deplasman": "Man. City",
+  "kickoff_iso": "2026-12-08T23:00:00+03:00",
+  "lig": "UEFA Şampiyonlar Ligi"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Lamine Yamal",
+    "durum": "oynamiyor",
+    "neden": "sağ uyluk biceps femoris kas sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/injuries-complicate-barcelona-s-preparations-ahead-of-manchester-city-clash-2026-12-06",
+   "alinti": "will be available against the Citizens. Barcelona Without Lamine Yamal and Facing Defensive Concerns The absence of Lamine Yamal presents another significant challenge for Flick . The",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Pedri",
+    "durum": "oynamiyor",
+    "neden": "uyluk/adductor sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/injuries-complicate-barcelona-s-preparations-ahead-of-manchester-city-clash-2026-12-06",
+   "alinti": "their squad. The latest concern for Hansi Flick is Pedri . The Catalan club confirmed on Sunday that the Spanish midfielder has suffered a mild right adductor injury, putting",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Frenkie de Jong",
+    "durum": "oynamiyor",
+    "neden": "baldır sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/barcelona/champions-league/team-news/barcelona-vs-man-city-injury-suspension-list-predicted-xis_610630.html",
+   "alinti": "Yamal (thigh), Roony Bardghji (ACL), Xavi Espart (ankle), Frenkie de Jong (calf), Hamza Abdelkarim (thigh), Andreas Christensen (muscle) Doubtful: Joao Cancelo (knock), Marc Bernal (hip)",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Andreas Christensen",
+    "durum": "oynamiyor",
+    "neden": "kas sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/barcelona/champions-league/team-news/barcelona-vs-man-city-injury-suspension-list-predicted-xis_610630.html",
+   "alinti": "Frenkie de Jong (calf), Hamza Abdelkarim (thigh), Andreas Christensen (muscle) Doubtful: Joao Cancelo (knock), Marc Bernal (hip) Sports Mole's predicted XI: J. Garcia; Kounde, Cubarsi, E.",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Mateo Kovacic",
+    "durum": "supheli",
+    "neden": "Brentford maçı sonrası kuadriseps şüphesi",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/injuries-complicate-barcelona-s-preparations-ahead-of-manchester-city-clash-2026-12-06",
+   "alinti": "at Spotify Camp Nou with a depleted squad, with Mateo Kovačić and Matheus Nunes among the players whose availability remains uncertain. Both Hansi Flick and Enzo Maresca will",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "teknik_direktor",
+   "takim": "ev",
+   "deger": {
+    "ad": "Hansi Flick"
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/injuries-complicate-barcelona-s-preparations-ahead-of-manchester-city-clash-2026-12-06",
+   "alinti": "Preparations Ahead of Manchester City Clash Hansi Flick faces one of the most demanding fixtures of the European season with several key absences and uncertainty surrounding",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "teknik_direktor",
+   "takim": "dep",
+   "deger": {
+    "ad": "Enzo Maresca"
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/injuries-complicate-barcelona-s-preparations-ahead-of-manchester-city-clash-2026-12-06",
+   "alinti": "UEFA Champions League Pedri sustains hamstring injury Maresca Also Faces Injury Concerns Injury problems are not exclusive to the Catalan side. As previously reported, Manchester",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Lamine Yamal",
+    "durum": "oynamiyor",
+    "rol": "Sağ Kanat",
+    "neden": "Kas yaralanması",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/ES1.json",
+   "alinti": "\"mv_eur\": 150000000.0, \"is_gk\": false }, { \"name\": \"Lamine Yamal\", \"pos\": \"Sağ Kanat\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 220000000.0, \"is_gk\": false }, { \"name\": \"Andreas",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Pedri",
+    "durum": "oynamiyor",
+    "rol": "Merkez Orta Saha",
+    "neden": "Adductor sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/ES1.json",
+   "alinti": "\"ES1\" } }, \"injuries\": { \"131\": [ { \"name\": \"Pedri\", \"pos\": \"Merkez Orta Saha\", \"reason\": \"Adductor sakatlığı\", \"mv_eur\": 150000000.0, \"is_gk\": false }, { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Frenkie de Jong",
+    "durum": "oynamiyor",
+    "rol": "Merkez Orta Saha",
+    "neden": "Alt baldır sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/ES1.json",
+   "alinti": "\"mv_eur\": 8000000.0, \"is_gk\": false }, { \"name\": \"Frenkie de Jong\", \"pos\": \"Merkez Orta Saha\", \"reason\": \"Alt baldır sakatlığı\", \"mv_eur\": 25000000.0, \"is_gk\": false }, { \"name\": \"Xavi",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Xavi Espart",
+    "durum": "oynamiyor",
+    "rol": "Sağ Bek",
+    "neden": "Ayak bileğinde sakatlık",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/ES1.json",
+   "alinti": "\"mv_eur\": 25000000.0, \"is_gk\": false }, { \"name\": \"Xavi Espart\", \"pos\": \"Sağ Bek\", \"reason\": \"Ayak bileğinde sakatlık\", \"mv_eur\": 25000000.0, \"is_gk\": false }, { \"name\": \"Roony",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Andreas Christensen",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Alt baldır problemleri",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/ES1.json",
+   "alinti": "\"mv_eur\": 220000000.0, \"is_gk\": false }, { \"name\": \"Andreas Christensen\", \"pos\": \"Stoper\", \"reason\": \"Alt baldır problemleri\", \"mv_eur\": 8000000.0, \"is_gk\": false }, { \"name\": \"Hamza",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Hamza Abdelkarim",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Kas yaralanması",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/ES1.json",
+   "alinti": "\"mv_eur\": 8000000.0, \"is_gk\": false }, { \"name\": \"Hamza Abdelkarim\", \"pos\": \"Santrafor\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 8000000.0, \"is_gk\": false }, { \"name\": \"Frenkie de Jong\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Antoine Semenyo",
+    "durum": "oynamiyor",
+    "rol": "Sağ Kanat",
+    "neden": "Diz sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB1.json",
+   "alinti": "\"mv_eur\": 45000000.0, \"is_gk\": false }, { \"name\": \"Antoine Semenyo\", \"pos\": \"Sağ Kanat\", \"reason\": \"Diz sakatlığı\", \"mv_eur\": 80000000.0, \"is_gk\": false } ], \"148\": [ { \"name\": \"Mathys",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Matheus Nunes",
+    "durum": "oynamiyor",
+    "rol": "Sağ Bek",
+    "neden": "Bilinmeyen sakatlık",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB1.json",
+   "alinti": "5000000.0, \"is_gk\": false } ], \"281\": [ { \"name\": \"Matheus Nunes\", \"pos\": \"Sağ Bek\", \"reason\": \"Bilinmeyen sakatlık\", \"mv_eur\": 45000000.0, \"is_gk\": false }, { \"name\": \"Antoine",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "4",
+    "puan": "12",
+    "mac": "5",
+    "averaj": "+11",
+    "ozet": "Barcelona: 4. sıra, 12 puan (5 maç, av +11)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915285",
+   "alinti": "{\"teams\":[{\"team\":{\"id\":\"83\",\"uid\":\"s:600~t:83\",\"slug\":\"esp.barcelona\",\"location\":\"Barcelona\",\"name\":\"Barcelona\",\"abbreviation\":\"BAR\",\"displayName\":\"Barcelona\",\"shortDisplayName\":\"Barcelona",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WWWWW",
+    "son_mac": "2026-12-05 LALIGA 4-1 (W) vs Celta Vigo"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915285",
+   "alinti": "GA\",\"opponent\":{\"id\":\"85\",\"uid\":\"s:600~t:85\",\"displayName\":\"Celta Vigo\",\"abbreviation\":\"CEL\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/85/celta-vigo\",\"text\":\"Clubhouse\"},{\"href",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "LALIGA",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Celta Vigo",
+    "skor": "4-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915285",
+   "alinti": "-vigo-barcelona\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T20:00Z\",\"score\":\"4-1\",\"homeTeamId\":\"83\",\"awayTeamId\":\"85\",\"homeTeamScore\":\"4\",\"awayTeamScore\":\"1\",\"homeAggregateScore\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "8",
+    "puan": "10",
+    "mac": "5",
+    "averaj": "+5",
+    "ozet": "Manchester City: 8. sıra, 10 puan (5 maç, av +5)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915285",
+   "alinti": "\"382\",\"uid\":\"s:600~t:382\",\"slug\":\"eng.man_city\",\"location\":\"Manchester City\",\"name\":\"Manchester City\",\"abbreviation\":\"MNC\",\"displayName\":\"Manchester City\",\"shortDisplayName\":\"Man",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "DDDWD",
+    "son_mac": "2026-12-05 Premier League 1-1 (D) @ Brentford"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915285",
+   "alinti": "ww.espn.com/soccer/match/_/gameId/401879214/manchester-city-brentford\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T20:00Z\",\"score\":\"1-1\",\"homeTeamId\":\"337\",\"awayTeamId\":\"382\",\"home",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Premier League",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Brentford",
+    "skor": "1-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915285",
+   "alinti": "-vigo-barcelona\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T20:00Z\",\"score\":\"4-1\",\"homeTeamId\":\"83\",\"awayTeamId\":\"85\",\"homeTeamScore\":\"4\",\"awayTeamScore\":\"1\",\"homeAggregateScore\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

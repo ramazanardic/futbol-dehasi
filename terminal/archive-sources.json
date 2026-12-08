@@ -1,5 +1,30 @@
 {
-  "arena-2026-11-20.json": ["degerlendirme/2026-11-20.json", "application/json"],
-  "arena-2026-11-21.json": ["degerlendirme/2026-11-21.json", "application/json"],
-  "arena-2026-11-22.json": ["degerlendirme/2026-11-22.json", "application/json"]
+  "arena-2026-11-18.json": [
+    "degerlendirme/2026-11-18.json",
+    "application/json"
+  ],
+  "arena-2026-11-19.json": [
+    "degerlendirme/2026-11-19.json",
+    "application/json"
+  ],
+  "arena-2026-11-20.json": [
+    "degerlendirme/2026-11-20.json",
+    "application/json"
+  ],
+  "arena-2026-11-21.json": [
+    "degerlendirme/2026-11-21.json",
+    "application/json"
+  ],
+  "arena-2026-11-22.json": [
+    "degerlendirme/2026-11-22.json",
+    "application/json"
+  ],
+  "arena-2026-11-24.json": [
+    "degerlendirme/2026-11-24.json",
+    "application/json"
+  ],
+  "arena-2026-11-25.json": [
+    "degerlendirme/2026-11-25.json",
+    "application/json"
+  ]
 }

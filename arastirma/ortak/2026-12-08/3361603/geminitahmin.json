@@ -1,0 +1,141 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361603,
+  "ev": "Ascoli",
+  "deplasman": "Juve Stabia",
+  "kickoff_iso": "2026-12-08T19:15:00+03:00",
+  "lig": "İtalya Serie B"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Manuel Alagna",
+    "durum": "oynamiyor",
+    "rol": "Sağ Bek",
+    "neden": "Çapraz bağ ameliyatı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "175000.0, \"is_gk\": false } ], \"408\": [ { \"name\": \"Manuel Alagna\", \"pos\": \"Sağ Bek\", \"reason\": \"Çapraz bağ ameliyatı\", \"mv_eur\": 400000.0, \"is_gk\": false } ], \"4554\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Nicola Pietrangeli",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Kas yaralanması",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 200000.0, \"is_gk\": false }, { \"name\": \"Nicola Pietrangeli\", \"pos\": \"Stoper\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 1300000.0, \"is_gk\": false } ], \"1385\": [ { \"name\": \"Giuseppe",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Romeo Sandrucci",
+    "durum": "oynamiyor",
+    "rol": "Sağ Kanat",
+    "neden": "Kas yaralanması",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "500000.0, \"is_gk\": true } ], \"5587\": [ { \"name\": \"Romeo Sandrucci\", \"pos\": \"Sağ Kanat\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 200000.0, \"is_gk\": false }, { \"name\": \"Nicola",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "4",
+    "puan": "25",
+    "mac": "15",
+    "averaj": "+8",
+    "ozet": "Ascoli: 4. sıra, 25 puan (15 maç, av +8)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899508",
+   "alinti": "ams\":[{\"team\":{\"id\":\"3346\",\"uid\":\"s:600~t:3346\",\"slug\":\"ita.ascoli\",\"location\":\"Ascoli\",\"name\":\"Ascoli\",\"abbreviation\":\"ASC\",\"displayName\":\"Ascoli\",\"shortDisplayName\":\"Ascoli\",\"color\":\"a",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "DDLWD",
+    "son_mac": "2026-12-05 Italian Serie B 2-2 (D) @ Mantova"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899508",
+   "alinti": "https://www.espn.com/soccer/match/_/gameId/401899514/ascoli-mantova\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T14:00Z\",\"score\":\"2-2\",\"homeTeamId\":\"3991\",\"awayTeamId\":\"3346\",\"ho",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Mantova",
+    "skor": "2-2"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899508",
+   "alinti": "4/ascoli-mantova\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T14:00Z\",\"score\":\"2-2\",\"homeTeamId\":\"3991\",\"awayTeamId\":\"3346\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"2\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "16",
+    "puan": "15",
+    "mac": "15",
+    "averaj": "-4",
+    "ozet": "Juve Stabia: 16. sıra, 15 puan (15 maç, av -4)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899508",
+   "alinti": "\",\"uid\":\"s:600~t:3975\",\"slug\":\"ita.juve_stabia\",\"location\":\"Juve Stabia\",\"name\":\"Juve Stabia\",\"abbreviation\":\"JVS\",\"displayName\":\"Juve Stabia\",\"shortDisplayName\":\"Juve",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WLLLW",
+    "son_mac": "2026-12-05 Italian Serie B 2-1 (W) vs Benevento"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899508",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401899515/benevento-juve-stabia\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T18:30Z\",\"score\":\"2-1\",\"homeTeamId\":\"3975\",\"awayTeamI",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Benevento",
+    "skor": "2-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899508",
+   "alinti": "4/ascoli-mantova\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T14:00Z\",\"score\":\"2-2\",\"homeTeamId\":\"3991\",\"awayTeamId\":\"3346\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"2\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

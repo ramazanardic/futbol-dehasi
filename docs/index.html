@@ -250,7 +250,7 @@
       document.getElementById("metaLine").textContent =
         `Arşiv günü: ${CURRENT_DAY.date} · Analiz kaydı: ${archiveTime(CURRENT_DAY.generated_at)} · Arşiv derlemesi: ${archiveTime(ROOT_DATA.built_utc || ROOT_DATA.built_tsi)} · Canlı veri değildir`;
       document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi"><div class="lbl">Global Fiyat Kapsamı</div><div class="val">${esc(s.global_priced)}/${esc(s.real_matches)}</div><div class="sub">%${esc(s.global_pct)} global · ${esc(s.dusuk_guven)} yalnız Nesine</div></div>
+        <div class="kpi"><div class="lbl">Global Fiyat Kapsamı</div><div class="val">${esc(s.global_priced)}/${esc(s.real_matches)}</div><div class="sub">%${esc(s.global_pct)} global · ${esc(s.dusuk_guven)} düşük güven</div></div>
         <div class="kpi"><div class="lbl">Keskin / Orta Güven</div><div class="val">${esc(s.keskin)} / ${esc(s.global_buro)}</div><div class="sub">Pinnacle·Borsa·BetInAsia / Büro</div></div>
         <div class="kpi"><div class="lbl">Kayıtlı Araştırma</div><div class="val">${esc(s.researched)}/${esc(s.real_matches)}</div><div class="sub">ESPN + Transfermarkt 2026/27</div></div>
         <div class="kpi"><div class="lbl">Analiz Anındaki Uyarılar</div><div class="val">⚡${esc(s.steam_alerts)} · 🩺${esc(s.tm_alerts)}</div><div class="sub">Sharp steam · Kritik eksik · 🌧️${esc(s.weather_alerts || 0)}</div></div>
@@ -354,10 +354,10 @@
             </div>
           </div>
         </div>
-        <h3 style="margin:14px 0 8px;">En Yüksek Olasılıklı Seçimler (Nesine ≥ 1,20)</h3>
+        <h3 style="margin:14px 0 8px;">En Yüksek Olasılıklı Seçimler</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Pazar</th><th>Seçim</th><th>Olasılık</th><th>Nesine</th><th>EV</th><th>Fiyat</th></tr></thead>
+            <thead><tr><th>Pazar</th><th>Seçim</th><th>Olasılık</th><th>Oran</th><th>EV</th><th>Fiyat</th></tr></thead>
             <tbody>${selsRows || '<tr><td colspan="6" class="muted">Uygun seçim yok.</td></tr>'}</tbody>
           </table>
         </div>

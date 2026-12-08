@@ -1,0 +1,100 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3451327,
+  "ev": "Siwelele",
+  "deplasman": "Durban City 2024",
+  "kickoff_iso": "2026-12-08T20:30:00+03:00",
+  "lig": "Güney Afrika Premier Lig"
+ },
+ "olgular": [
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "15",
+    "puan": "7",
+    "mac": "10",
+    "averaj": "-7",
+    "ozet": "Siwelele: 15. sıra, 7 puan (10 maç, av -7)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901994",
+   "alinti": "d\":\"131361\",\"uid\":\"s:600~t:131361\",\"slug\":\"siw\",\"location\":\"Siwelele\",\"name\":\"Siwelele\",\"abbreviation\":\"SIW\",\"displayName\":\"Siwelele\",\"shortDisplayName\":\"Siwelele\",\"color\":\"057932\",\"altern",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "LDWLD",
+    "son_mac": "2026-11-29 South African Premiership 0-0 (D) @ Sekhukhune United FC"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901994",
+   "alinti": "Sekhukhune United FC",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "South African Premiership",
+    "mac_tarihi": "2026-11-29",
+    "rakip": "Sekhukhune United FC",
+    "skor": "0-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901994",
+   "alinti": "ukhune-united-fc\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-11-29T16:00Z\",\"score\":\"0-0\",\"homeTeamId\":\"20814\",\"awayTeamId\":\"131361\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"0\",\"homeAggregate",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "10",
+    "puan": "10",
+    "mac": "10",
+    "averaj": "-3",
+    "ozet": "Durban City: 10. sıra, 10 puan (10 maç, av -3)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901994",
+   "alinti": "348\",\"uid\":\"s:600~t:22348\",\"slug\":\"durban_city\",\"location\":\"Durban City\",\"name\":\"Durban City\",\"abbreviation\":\"DUR\",\"displayName\":\"Durban",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WLWLL",
+    "son_mac": "2026-12-04 CAF Confederation Cup 1-0 (L) vs Azam FC"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901994",
+   "alinti": "lse\",\"awayTeamAdvance\":\"true\",\"gameResult\":\"L\",\"matchNote\":\"Azam FC advances.\",\"competitionName\":\"2026-27 CAF Confederation Cup\",\"roundName\":\"Group",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "CAF Confederation Cup",
+    "mac_tarihi": "2026-12-04",
+    "rakip": "Azam FC",
+    "skor": "1-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901994",
+   "alinti": "-fc-durban-city\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-04T16:00Z\",\"score\":\"1-0\",\"homeTeamId\":\"22348\",\"awayTeamId\":\"131551\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"1\",\"homeAggregate",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

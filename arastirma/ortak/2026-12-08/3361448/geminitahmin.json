@@ -1,0 +1,127 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361448,
+  "ev": "Carrarese C. 1908",
+  "deplasman": "AC Pisa",
+  "kickoff_iso": "2026-12-08T17:00:00+03:00",
+  "lig": "İtalya Serie B"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Andrea Petagna",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Alt baldır kas yırtığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "400000.0, \"is_gk\": false } ], \"4172\": [ { \"name\": \"Andrea Petagna\", \"pos\": \"Santrafor\", \"reason\": \"Alt baldır kas yırtığı\", \"mv_eur\": 700000.0, \"is_gk\": false }, { \"name\": \"Mateus",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Mateus Lusuardi",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Çapraz bağ sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "yırtığı\", \"mv_eur\": 700000.0, \"is_gk\": false }, { \"name\": \"Mateus Lusuardi\", \"pos\": \"Stoper\", \"reason\": \"Çapraz bağ sakatlığı\", \"mv_eur\": 700000.0, \"is_gk\": false } ], \"2331\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "8",
+    "puan": "22",
+    "mac": "15",
+    "averaj": "+1",
+    "ozet": "Carrarese: 8. sıra, 22 puan (15 maç, av +1)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899506",
+   "alinti": "ams\":[{\"team\":{\"id\":\"3988\",\"uid\":\"s:600~t:3988\",\"slug\":\"ita.carrarese\",\"location\":\"Carrarese\",\"name\":\"Carrarese\",\"abbreviation\":\"CAR\",\"displayName\":\"Carrarese\",\"shortDisplayName\":\"Carrarese",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "LWWWW",
+    "son_mac": "2026-12-05 Italian Serie B 2-0 (W) @ Cesena"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899506",
+   "alinti": "ps://www.espn.com/soccer/match/_/gameId/401899518/carrarese-cesena\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T14:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"3337\",\"awayTeamId\":\"3988\",\"ho",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Cesena",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899506",
+   "alinti": "carrarese-cesena\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T14:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"3337\",\"awayTeamId\":\"3988\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"2\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "6",
+    "puan": "23",
+    "mac": "15",
+    "averaj": "+5",
+    "ozet": "Pisa: 6. sıra, 23 puan (15 maç, av +5)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899506",
+   "alinti": "ome\"},{\"team\":{\"id\":\"3956\",\"uid\":\"s:600~t:3956\",\"slug\":\"ita.pisa\",\"location\":\"Pisa\",\"name\":\"Pisa\",\"abbreviation\":\"PIS\",\"displayName\":\"Pisa\",\"shortDisplayName\":\"Pisa\",\"color\":\"1a1a1a\",\"",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "DWDLW",
+    "son_mac": "2026-12-04 Italian Serie B 2-0 (W) vs Sampdoria"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899506",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401899557/sampdoria-carrarese\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-11-08T16:15Z\",\"score\":\"1-0\",\"homeTeamId\":\"3988\",\"awayTeamId\"",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-04",
+    "rakip": "Sampdoria",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899506",
+   "alinti": "/sampdoria-pisa\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-04T19:30Z\",\"score\":\"2-0\",\"homeTeamId\":\"3956\",\"awayTeamId\":\"2734\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"0\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

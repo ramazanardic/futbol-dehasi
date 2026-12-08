@@ -1,0 +1,100 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361522,
+  "ev": "Southend",
+  "deplasman": "Boston Utd",
+  "kickoff_iso": "2026-12-08T22:45:00+03:00",
+  "lig": "İngiltere Ulusal Lig"
+ },
+ "olgular": [
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "3",
+    "puan": "39",
+    "mac": "21",
+    "averaj": "+14",
+    "ozet": "Southend United: 3. sıra, 39 puan (21 maç, av +14)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889151",
+   "alinti": "\"310\",\"uid\":\"s:600~t:310\",\"slug\":\"eng.southend\",\"location\":\"Southend United\",\"name\":\"Southend United\",\"abbreviation\":\"SOUT\",\"displayName\":\"Southend United\",\"shortDisplayName\":\"Southend",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WLWWD",
+    "son_mac": "2026-12-05 National League 1-1 (D) vs Harrogate Town"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889151",
+   "alinti": "pponent\":{\"id\":\"19262\",\"uid\":\"s:600~t:19262\",\"displayName\":\"Harrogate Town\",\"abbreviation\":\"HAR\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/19262/harrogate-town\",\"text\":\"Clubhouse\"}",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "National League",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Harrogate Town",
+    "skor": "1-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889151",
+   "alinti": "southend-united\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"1-1\",\"homeTeamId\":\"310\",\"awayTeamId\":\"19262\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"1\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "22",
+    "puan": "18",
+    "mac": "21",
+    "averaj": "-16",
+    "ozet": "Boston United: 22. sıra, 18 puan (21 maç, av -16)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889151",
+   "alinti": "d\":\"s:600~t:3256\",\"slug\":\"eng.boston_united_fc\",\"location\":\"Boston United\",\"name\":\"Boston United\",\"abbreviation\":\"BOST\",\"displayName\":\"Boston United\",\"shortDisplayName\":\"Boston",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "LLLLL",
+    "son_mac": "2026-12-05 National League 2-0 (L) @ Worthing"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889151",
+   "alinti": "/www.espn.com/soccer/match/_/gameId/401889160/boston-united-worthing\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"128663\",\"awayTeamId\":\"3256\",\"",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "National League",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Worthing",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889151",
+   "alinti": "southend-united\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"1-1\",\"homeTeamId\":\"310\",\"awayTeamId\":\"19262\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"1\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

@@ -1,0 +1,101 @@
+"""Safe JSON stdin/stdout bridge for Express server.js -> QuantFoot Pro Python engine."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from quantfoot.data.live_fixtures import fetch_live_fixtures  # noqa: E402
+from quantfoot.predictor import MatchForecastInput, predict_match  # noqa: E402
+
+
+def _opt_float(val: Any, lo: float, hi: float) -> float | None:
+    if val is None or val == "" or isinstance(val, bool):
+        return None
+    n = float(val)
+    if n < lo or n > hi:
+        raise ValueError(f"Value {n} out of range [{lo}, {hi}]")
+    return n
+
+
+def handle_predict(payload: dict[str, Any]) -> dict[str, Any]:
+    home = str(payload.get("home") or "").strip()[:80]
+    away = str(payload.get("away") or "").strip()[:80]
+    if not home or not away:
+        raise ValueError("home and away team names are required")
+
+    home_xg = _opt_float(payload.get("home_xg"), 0.05, 8.0)
+    away_xg = _opt_float(payload.get("away_xg"), 0.05, 8.0)
+    if home_xg is None or away_xg is None:
+        raise ValueError("home_xg and away_xg are required in [0.05, 8.0]")
+
+    h_pct = _opt_float(payload.get("home_lineup_pct"), -30.0, 30.0) or 0.0
+    a_pct = _opt_float(payload.get("away_lineup_pct"), -30.0, 30.0) or 0.0
+    adj_h = max(0.05, min(8.0, home_xg * (1.0 + h_pct / 100.0)))
+    adj_a = max(0.05, min(8.0, away_xg * (1.0 + a_pct / 100.0)))
+
+    home_elo = _opt_float(payload.get("home_elo"), 900.0, 2600.0)
+    away_elo = _opt_float(payload.get("away_elo"), 900.0, 2600.0)
+    market_weight = _opt_float(payload.get("market_weight"), 0.0, 0.85)
+    if market_weight is None:
+        market_weight = 0.45
+
+    sharp_raw = payload.get("sharp_1x2_odds")
+    sharp_tuple: tuple[float, float, float] | None = None
+    if isinstance(sharp_raw, list) and len(sharp_raw) == 3:
+        vals = [float(x) for x in sharp_raw]
+        if all(1.01 < v < 100.0 for v in vals):
+            sharp_tuple = (vals[0], vals[1], vals[2])
+
+    inp = MatchForecastInput(
+        home=home,
+        away=away,
+        league=str(payload.get("league") or "")[:80],
+        home_xg=adj_h,
+        away_xg=adj_a,
+        rho=_opt_float(payload.get("rho"), -0.25, 0.20) or -0.10,
+        bivariate_lambda3=_opt_float(payload.get("bivariate_lambda3"), 0.0, 0.40) or 0.10,
+        neutral=bool(payload.get("neutral", False)),
+        home_elo=home_elo,
+        away_elo=away_elo,
+        sharp_1x2_odds=sharp_tuple,
+        market_weight=market_weight,
+        home_rest_days=_opt_float(payload.get("home_rest_days"), 1.0, 21.0),
+        away_rest_days=_opt_float(payload.get("away_rest_days"), 1.0, 21.0),
+        home_european_midweek=bool(payload.get("home_european_midweek", False)),
+        away_european_midweek=bool(payload.get("away_european_midweek", False)),
+    )
+    return predict_match(inp)
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print(json.dumps({"error": "missing command"}))
+        return 2
+    cmd = sys.argv[1]
+    try:
+        if cmd == "predict":
+            raw = sys.stdin.read()
+            payload = json.loads(raw) if raw.strip() else {}
+            res = handle_predict(payload)
+            print(json.dumps(res, ensure_ascii=False))
+            return 0
+        if cmd == "live-fixtures":
+            date_iso = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
+            res = fetch_live_fixtures(date_iso=date_iso)
+            print(json.dumps(res, ensure_ascii=False))
+            return 0
+        print(json.dumps({"error": f"unknown command: {cmd}"}))
+        return 2
+    except Exception as exc:
+        print(json.dumps({"error": str(exc)}, ensure_ascii=False))
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,265 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361304,
+  "ev": "Man. Utd",
+  "deplasman": "Leipzig",
+  "kickoff_iso": "2026-12-08T23:00:00+03:00",
+  "lig": "UEFA Şampiyonlar Ligi"
+ },
+ "olgular": [
+  {
+   "alan": "hakem",
+   "takim": "mac",
+   "deger": {
+    "ad": "Davide Massa",
+    "ulke": "ITA"
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/manchester-united-vs-rb-leipzig-date-time-and-everything-you-need-to-know-about-pochettino-s-champions-league-test-2026-12-08",
+   "alinti": "Pochettino and Martín Demichelis, with Italian referee Davide Massa officiating the match. UEFA Champions League Barça vs Man. City: Everything You Need to Know How Manchester United Are",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Benjamin Šeško",
+    "durum": "oynamiyor",
+    "neden": "sakatlık",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/manchester-united-vs-rb-leipzig-date-time-and-everything-you-need-to-know-about-pochettino-s-champions-league-test-2026-12-08",
+   "alinti": "will be without several important players, including Benjamin Šeško, Marcus Rashford, Carlos Baleba and Manuel Ugarte. How RB Leipzig Are Shaping Up Martín Demichelis' RB Leipzig",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Marcus Rashford",
+    "durum": "oynamiyor",
+    "neden": "kalça sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/manchester-united-vs-rb-leipzig-date-time-and-everything-you-need-to-know-about-pochettino-s-champions-league-test-2026-12-08",
+   "alinti": "several important players, including Benjamin Šeško, Marcus Rashford, Carlos Baleba and Manuel Ugarte. How RB Leipzig Are Shaping Up Martín Demichelis' RB Leipzig occupy 23rd place in the",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Carlos Baleba",
+    "durum": "oynamiyor",
+    "neden": "hamstring sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/manchester-united-vs-rb-leipzig-date-time-and-everything-you-need-to-know-about-pochettino-s-champions-league-test-2026-12-08",
+   "alinti": "players, including Benjamin Šeško, Marcus Rashford, Carlos Baleba and Manuel Ugarte. How RB Leipzig Are Shaping Up Martín Demichelis' RB Leipzig occupy 23rd place in the standings with",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Manuel Ugarte",
+    "durum": "oynamiyor",
+    "neden": "çapraz bağ sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/manchester-united-vs-rb-leipzig-date-time-and-everything-you-need-to-know-about-pochettino-s-champions-league-test-2026-12-08",
+   "alinti": "Benjamin Šeško, Marcus Rashford, Carlos Baleba and Manuel Ugarte. How RB Leipzig Are Shaping Up Martín Demichelis' RB Leipzig occupy 23rd place in the standings with six points",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "teknik_direktor",
+   "takim": "ev",
+   "deger": {
+    "ad": "Mauricio Pochettino"
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/manchester-united-vs-rb-leipzig-date-time-and-everything-you-need-to-know-about-pochettino-s-champions-league-test-2026-12-08",
+   "alinti": "securing his first victory as Manchester United manager, Mauricio Pochettino looks to build on that momentum against RB Leipzig. When and Where Is Manchester United vs RB Leipzig? Manchester",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "teknik_direktor",
+   "takim": "dep",
+   "deger": {
+    "ad": "Martín Demichelis"
+   },
+   "kaynak_url": "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/manchester-united-vs-rb-leipzig-date-time-and-everything-you-need-to-know-about-pochettino-s-champions-league-test-2026-12-08",
+   "alinti": "two Argentine managers, Mauricio Pochettino and Martín Demichelis, with Italian referee Davide Massa officiating the match. UEFA Champions League Barça vs Man. City: Everything You",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Benjamin Šeško",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Kaval kemiği sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB1.json",
+   "alinti": "15000000.0, \"is_gk\": false } ], \"985\": [ { \"name\": \"Benjamin Šeško\", \"pos\": \"Santrafor\", \"reason\": \"Kaval kemiği sakatlığı\", \"mv_eur\": 75000000.0, \"is_gk\": false }, { \"name\": \"Manuel",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Manuel Ugarte",
+    "durum": "oynamiyor",
+    "rol": "Ön Libero",
+    "neden": "Çapraz bağ yırtığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB1.json",
+   "alinti": "\"mv_eur\": 75000000.0, \"is_gk\": false }, { \"name\": \"Manuel Ugarte\", \"pos\": \"Ön Libero\", \"reason\": \"Çapraz bağ yırtığı\", \"mv_eur\": 20000000.0, \"is_gk\": false } ], \"873\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Assan Ouédraogo",
+    "durum": "oynamiyor",
+    "rol": "Merkez Orta Saha",
+    "neden": "Omuz sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"mv_eur\": 5000000.0, \"is_gk\": false }, { \"name\": \"Assan Ouédraogo\", \"pos\": \"Merkez Orta Saha\", \"reason\": \"Omuz sakatlığı\", \"mv_eur\": 22000000.0, \"is_gk\": false } ] }, \"suspensions\": {",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Marc Guiu",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Antrenman eksiği",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "300000.0, \"is_gk\": false } ], \"23826\": [ { \"name\": \"Marc Guiu\", \"pos\": \"Santrafor\", \"reason\": \"Antrenman eksiği\", \"mv_eur\": 12000000.0, \"is_gk\": false }, { \"name\": \"Benno",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Samba Konaté",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Adductor rahatsızlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"Yaralanma\", \"mv_eur\": 0.0, \"is_gk\": false }, { \"name\": \"Samba Konaté\", \"pos\": \"Santrafor\", \"reason\": \"Adductor rahatsızlığı\", \"mv_eur\": 5000000.0, \"is_gk\": false }, { \"name\": \"Assan",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Benno Kaltefleiter",
+    "durum": "oynamiyor",
+    "rol": "Ön Libero",
+    "neden": "Yaralanma",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"mv_eur\": 12000000.0, \"is_gk\": false }, { \"name\": \"Benno Kaltefleiter\", \"pos\": \"Ön Libero\", \"reason\": \"Yaralanma\", \"mv_eur\": 0.0, \"is_gk\": false }, { \"name\": \"Samba Konaté\", \"pos\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "19",
+    "puan": "7",
+    "mac": "5",
+    "averaj": "0",
+    "ozet": "Manchester United: 19. sıra, 7 puan (5 maç, av 0)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915371",
+   "alinti": ":\"360\",\"uid\":\"s:600~t:360\",\"slug\":\"eng.man_utd\",\"location\":\"Manchester United\",\"name\":\"Manchester United\",\"abbreviation\":\"MAN\",\"displayName\":\"Manchester United\",\"shortDisplayName\":\"Man",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "LDLLW",
+    "son_mac": "2026-12-05 Premier League 3-1 (W) vs Coventry City"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915371",
+   "alinti": "\",\"opponent\":{\"id\":\"388\",\"uid\":\"s:600~t:388\",\"displayName\":\"Coventry City\",\"abbreviation\":\"COV\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/388/coventry-city\",\"text\":\"Clubhouse\"},{\"",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Premier League",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Coventry City",
+    "skor": "3-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915371",
+   "alinti": "nchester-united\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T16:35Z\",\"score\":\"3-1\",\"homeTeamId\":\"360\",\"awayTeamId\":\"388\",\"homeTeamScore\":\"3\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "23",
+    "puan": "6",
+    "mac": "5",
+    "averaj": "-4",
+    "ozet": "RB Leipzig: 23. sıra, 6 puan (5 maç, av -4)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915371",
+   "alinti": "\",\"uid\":\"s:600~t:11420\",\"slug\":\"ger.rb_leipzig\",\"location\":\"RB Leipzig\",\"name\":\"RB Leipzig\",\"abbreviation\":\"RBL\",\"displayName\":\"RB Leipzig\",\"shortDisplayName\":\"RB",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WWDWL",
+    "son_mac": "2026-12-05 Bundesliga 3-1 (L) vs Mainz"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915371",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401884717/mainz-rb-leipzig\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T14:30Z\",\"score\":\"3-1\",\"homeTeamId\":\"11420\",\"awayTeamI",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Bundesliga",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Mainz",
+    "skor": "3-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915371",
+   "alinti": "nchester-united\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T16:35Z\",\"score\":\"3-1\",\"homeTeamId\":\"360\",\"awayTeamId\":\"388\",\"homeTeamScore\":\"3\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hava_zemin"
+ ]
+}

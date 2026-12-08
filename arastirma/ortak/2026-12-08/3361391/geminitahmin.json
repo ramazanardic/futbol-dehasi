@@ -1,0 +1,252 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361391,
+  "ev": "Sampdoria",
+  "deplasman": "Modena",
+  "kickoff_iso": "2026-12-08T21:30:00+03:00",
+  "lig": "İtalya Serie B"
+ },
+ "olgular": [
+  {
+   "alan": "kaleci_durumu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Peter Vindahl",
+    "durum": "oynamiyor",
+    "rol": "GK",
+    "neden": "Burkulma",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "300000.0, \"is_gk\": false } ], \"1038\": [ { \"name\": \"Peter Vindahl\", \"pos\": \"Kaleci\", \"reason\": \"Burkulma\", \"mv_eur\": 750000.0, \"is_gk\": true }, { \"name\": \"Karim Diop\", \"pos\": \"Stoper\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Salvatore Esposito",
+    "durum": "oynamiyor",
+    "rol": "Ön Libero",
+    "neden": "Kas problemleri",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 750000.0, \"is_gk\": false }, { \"name\": \"Salvatore Esposito\", \"pos\": \"Ön Libero\", \"reason\": \"Kas problemleri\", \"mv_eur\": 2500000.0, \"is_gk\": false }, { \"name\": \"Danel Sinani\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Danel Sinani",
+    "durum": "oynamiyor",
+    "rol": "On Numara",
+    "neden": "Çapraz bağ sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 2500000.0, \"is_gk\": false }, { \"name\": \"Danel Sinani\", \"pos\": \"On Numara\", \"reason\": \"Çapraz bağ sakatlığı\", \"mv_eur\": 2500000.0, \"is_gk\": false }, { \"name\": \"Mattia",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Mattia Viti",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Çapraz bağ yırtığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 2500000.0, \"is_gk\": false }, { \"name\": \"Mattia Viti\", \"pos\": \"Stoper\", \"reason\": \"Çapraz bağ yırtığı\", \"mv_eur\": 2500000.0, \"is_gk\": false }, { \"name\": \"Nikola Sekulov\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Manuel Cicconi",
+    "durum": "oynamiyor",
+    "rol": "Sol Bek",
+    "neden": "Adductor rahatsızlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 400000.0, \"is_gk\": false }, { \"name\": \"Manuel Cicconi\", \"pos\": \"Sol Bek\", \"reason\": \"Adductor rahatsızlığı\", \"mv_eur\": 750000.0, \"is_gk\": false }, { \"name\": \"Salvatore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Karim Diop",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Adductor rahatsızlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 750000.0, \"is_gk\": true }, { \"name\": \"Karim Diop\", \"pos\": \"Stoper\", \"reason\": \"Adductor rahatsızlığı\", \"mv_eur\": 400000.0, \"is_gk\": false }, { \"name\": \"Manuel",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Giuseppe Caso",
+    "durum": "oynamiyor",
+    "rol": "On Numara",
+    "neden": "Çapraz bağ sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "1300000.0, \"is_gk\": false } ], \"1385\": [ { \"name\": \"Giuseppe Caso\", \"pos\": \"On Numara\", \"reason\": \"Çapraz bağ sakatlığı\", \"mv_eur\": 1500000.0, \"is_gk\": false }, { \"name\": \"Francesco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Alessandro Sersanti",
+    "durum": "oynamiyor",
+    "rol": "Merkez Orta Saha",
+    "neden": "Çapraz bağ yırtığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "yırtığı\", \"mv_eur\": 600000.0, \"is_gk\": false }, { \"name\": \"Alessandro Sersanti\", \"pos\": \"Merkez Orta Saha\", \"reason\": \"Çapraz bağ yırtığı\", \"mv_eur\": 1500000.0, \"is_gk\": false }, { \"name\": \"Joris",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Francesco Zampano",
+    "durum": "oynamiyor",
+    "rol": "Orta Saha Sağ",
+    "neden": "Tendonlarda kısmi yırtık",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 1500000.0, \"is_gk\": false }, { \"name\": \"Francesco Zampano\", \"pos\": \"Orta Saha Sağ\", \"reason\": \"Tendonlarda kısmi yırtık\", \"mv_eur\": 800000.0, \"is_gk\": false }, { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Stênio",
+    "durum": "oynamiyor",
+    "rol": "Sağ Kanat",
+    "neden": "Tendon yırtığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "yırtık\", \"mv_eur\": 800000.0, \"is_gk\": false }, { \"name\": \"Stênio\", \"pos\": \"Sağ Kanat\", \"reason\": \"Tendon yırtığı\", \"mv_eur\": 600000.0, \"is_gk\": false }, { \"name\": \"Alessandro",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Joris Manquant",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Çapraz bağ yırtığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT2.json",
+   "alinti": "\"mv_eur\": 1500000.0, \"is_gk\": false }, { \"name\": \"Joris Manquant\", \"pos\": \"Santrafor\", \"reason\": \"Çapraz bağ yırtığı\", \"mv_eur\": 400000.0, \"is_gk\": false } ], \"276\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "14",
+    "puan": "17",
+    "mac": "15",
+    "averaj": "-7",
+    "ozet": "Sampdoria: 14. sıra, 17 puan (15 maç, av -7)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899500",
+   "alinti": "ams\":[{\"team\":{\"id\":\"2734\",\"uid\":\"s:600~t:2734\",\"slug\":\"ita.sampdoria\",\"location\":\"Sampdoria\",\"name\":\"Sampdoria\",\"abbreviation\":\"SAM\",\"displayName\":\"Sampdoria\",\"shortDisplayName\":\"Sampdoria",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WWWLL",
+    "son_mac": "2026-12-04 Italian Serie B 2-0 (L) @ Pisa"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899500",
+   "alinti": "ps://www.espn.com/soccer/match/_/gameId/401899511/sampdoria-pisa\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-04T19:30Z\",\"score\":\"2-0\",\"homeTeamId\":\"3956\",\"awayTeamId\":\"2734\",\"ho",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-04",
+    "rakip": "Pisa",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899500",
+   "alinti": "1/sampdoria-pisa\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-04T19:30Z\",\"score\":\"2-0\",\"homeTeamId\":\"3956\",\"awayTeamId\":\"2734\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"0\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "2",
+    "puan": "33",
+    "mac": "15",
+    "averaj": "+18",
+    "ozet": "Modena: 2. sıra, 33 puan (15 maç, av +18)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899500",
+   "alinti": "ome\"},{\"team\":{\"id\":\"2573\",\"uid\":\"s:600~t:2573\",\"slug\":\"ita.modena\",\"location\":\"Modena\",\"name\":\"Modena\",\"abbreviation\":\"MOD\",\"displayName\":\"Modena\",\"shortDisplayName\":\"Modena\",\"color\":\"0",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WWDWW",
+    "son_mac": "2026-12-05 Italian Serie B 3-0 (W) vs Arezzo"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899500",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401899513/arezzo-modena\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T14:00Z\",\"score\":\"3-0\",\"homeTeamId\":\"2573\",\"awayTeamId\":\"3",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Italian Serie B",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Arezzo",
+    "skor": "3-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899500",
+   "alinti": "3/arezzo-modena\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T14:00Z\",\"score\":\"3-0\",\"homeTeamId\":\"2573\",\"awayTeamId\":\"3345\",\"homeTeamScore\":\"3\",\"awayTeamScore\":\"0\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

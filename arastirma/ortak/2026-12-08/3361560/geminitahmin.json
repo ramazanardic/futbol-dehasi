@@ -1,0 +1,141 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361560,
+  "ev": "W. Bromwich",
+  "deplasman": "Cardiff City",
+  "kickoff_iso": "2026-12-08T22:45:00+03:00",
+  "lig": "İngiltere Championship"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Mikey Johnston",
+    "durum": "oynamiyor",
+    "rol": "Sol Kanat",
+    "neden": "Stres kırığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "900000.0, \"is_gk\": false } ], \"984\": [ { \"name\": \"Mikey Johnston\", \"pos\": \"Sol Kanat\", \"reason\": \"Stres kırığı\", \"mv_eur\": 3200000.0, \"is_gk\": false } ], \"512\": [ { \"name\": \"Junior",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Dylan Lawlor",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Diz sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "\"mv_eur\": 900000.0, \"is_gk\": false }, { \"name\": \"Dylan Lawlor\", \"pos\": \"Stoper\", \"reason\": \"Diz sakatlığı\", \"mv_eur\": 1800000.0, \"is_gk\": false } ], \"1123\": [ { \"name\": \"Oscar",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Isaak Davies",
+    "durum": "oynamiyor",
+    "rol": "Sol Kanat",
+    "neden": "Kas yaralanması",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "1800000.0, \"is_gk\": false } ], \"603\": [ { \"name\": \"Isaak Davies\", \"pos\": \"Sol Kanat\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 900000.0, \"is_gk\": false }, { \"name\": \"Dylan Lawlor\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "2",
+    "puan": "38",
+    "mac": "19",
+    "averaj": "+13",
+    "ozet": "West Bromwich Albion: 2. sıra, 38 puan (19 maç, av +13)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880107",
+   "alinti": "West Bromwich Albion",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WDWWW",
+    "son_mac": "2026-12-05 EFL Championship 2-0 (W) @ Portsmouth"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880107",
+   "alinti": "pn.com/soccer/match/_/gameId/401880117/west-bromwich-albion-portsmouth\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"385\",\"awayTeamId\":\"383\",\"home",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "EFL Championship",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Portsmouth",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880107",
+   "alinti": "lbion-portsmouth\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"385\",\"awayTeamId\":\"383\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"2\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "18",
+    "puan": "21",
+    "mac": "19",
+    "averaj": "-7",
+    "ozet": "Cardiff City: 18. sıra, 21 puan (19 maç, av -7)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880107",
+   "alinti": ":\"347\",\"uid\":\"s:600~t:347\",\"slug\":\"eng.cardiff\",\"location\":\"Cardiff City\",\"name\":\"Cardiff City\",\"abbreviation\":\"CAR\",\"displayName\":\"Cardiff",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WLLLW",
+    "son_mac": "2026-12-05 EFL Championship 3-2 (W) vs Lincoln City"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880107",
+   "alinti": "\",\"opponent\":{\"id\":\"314\",\"uid\":\"s:600~t:314\",\"displayName\":\"Lincoln City\",\"abbreviation\":\"LCN\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/314/lincoln-city\",\"text\":\"Clubhouse\"},{\"h",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "EFL Championship",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Lincoln City",
+    "skor": "3-2"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880107",
+   "alinti": "lbion-portsmouth\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"385\",\"awayTeamId\":\"383\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"2\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

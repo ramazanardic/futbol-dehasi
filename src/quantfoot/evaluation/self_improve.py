@@ -28,7 +28,12 @@ import re
 from typing import Any
 
 from quantfoot.data.fixture_time import result_matches_fixture as _fixture_ok
-from quantfoot.data.nesine import confirmed_result_scores as _confirmed_scores, fetch_results
+from quantfoot.data.match_results import confirmed_result_scores as _confirmed_scores
+
+
+def fetch_results(*_args: Any, **_kwargs: Any) -> dict[int, dict[str, Any]]:
+    """Bookmaker-agnostic default result fetcher hook (override via results_by_day or ESPN cache)."""
+    return {}
 from quantfoot.evaluation.auto_learn import market_family
 from quantfoot.evaluation.settlement import settle_selection
 from quantfoot.markets.market_diagnosis import canonical_name, diagnose_selection, parse_steam_pp

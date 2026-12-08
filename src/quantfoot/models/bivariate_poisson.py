@@ -1,179 +1,285 @@
-"""Diagonal-Inflated Bivariate Poisson model (Karlis & Ntzoufras, 2003)."""
+"""Bivariate Poisson & Diagonal-Inflated Football Goal Model (Karlis & Ntzoufras 2003).
+
+Inspired by Karlis & Ntzoufras (2003, *The Statistician*) and open-source
+implementations such as ``penaltyblog``. Unlike independent Poisson or
+Dixon-Coles (which only adjusts 0-0/1-0/0-1/1-1), the Bivariate Poisson models
+positive covariance across ALL scorelines via a shared match-tempo component
+``lambda3``:
+
+    HomeGoals = U1 + U3,  AwayGoals = U2 + U3
+    U1 ~ Poisson(lambda1), U2 ~ Poisson(lambda2), U3 ~ Poisson(lambda3)
+    E[HomeGoals] = lambda1 + lambda3,  E[AwayGoals] = lambda2 + lambda3
+    Cov(HomeGoals, AwayGoals) = lambda3
+
+Pure Python + ``math``, zero external dependencies.
+"""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+import datetime as dt
 import math
-from typing import Iterable
+from typing import Any, Sequence
 
-import numpy as np
-from scipy.optimize import minimize
-from scipy.special import gammaln, logsumexp
-
-
-def _bivariate_poisson_log_pmf(
-    x: np.ndarray,
-    y: np.ndarray,
-    lam1: np.ndarray,
-    lam2: np.ndarray,
-    lam3: np.ndarray,
-) -> np.ndarray:
-    """Evaluate log P(X=x, Y=y) for Bivariate Poisson(lam1, lam2, lam3) safely."""
-    max_k = int(np.max(np.minimum(x, y))) if len(x) else 0
-    k_vals = np.arange(max_k + 1, dtype=np.float64)[None, :]  # (1, K)
-    min_xy = np.minimum(x, y)[:, None]  # (N, 1)
-    valid = k_vals <= min_xy
-
-    x_col = x[:, None]
-    y_col = y[:, None]
-    safe_l1 = np.maximum(lam1[:, None], 1e-9)
-    safe_l2 = np.maximum(lam2[:, None], 1e-9)
-    safe_l3 = np.maximum(lam3[:, None], 1e-12)
-
-    terms = (
-        (x_col - k_vals) * np.log(safe_l1)
-        - gammaln(np.maximum(x_col - k_vals + 1.0, 1.0))
-        + (y_col - k_vals) * np.log(safe_l2)
-        - gammaln(np.maximum(y_col - k_vals + 1.0, 1.0))
-        + k_vals * np.log(safe_l3)
-        - gammaln(k_vals + 1.0)
-    )
-    terms = np.where(valid, terms, -np.inf)
-    return -(lam1 + lam2 + lam3) + logsumexp(terms, axis=1)
+from quantfoot.models.xg_dixon_coles import (
+    DEFAULT_MAX_GOALS,
+    MatchObservation,
+    derive_markets_from_matrix,
+)
 
 
-class DiagonalBivariatePoisson:
-    """Karlis & Ntzoufras (2003) Bivariate Poisson with geometric diagonal inflation."""
+def _poisson_pmf(lam: float, k: int) -> float:
+    if lam <= 0.0:
+        return 1.0 if k == 0 else 0.0
+    if k < 0:
+        return 0.0
+    return math.exp(-lam + k * math.log(lam) - math.lgamma(k + 1))
 
-    def __init__(self, xi: float = 0.0020, l2_reg: float = 0.08, max_goals: int = 8) -> None:
-        self.xi = xi
-        self.l2_reg = l2_reg
-        self.max_goals = max_goals
 
-        self.teams: list[str] = []
-        self.team_to_idx: dict[str, int] = {}
-        self.attack: np.ndarray = np.array([])
-        self.defense: np.ndarray = np.array([])
-        self.home_adv: float = 0.25
-        self.intercept: float = 0.0
-        self.lambda3: float = 0.06
-        self.diag_weight: float = 0.02
-        self.diag_theta: float = 0.45
-        self.is_fitted: bool = False
+def bivariate_poisson_matrix(
+    lambda_home: float,
+    lambda_away: float,
+    *,
+    lambda3: float = 0.12,
+    diag_inflation: float = 0.0,
+    max_goals: int = DEFAULT_MAX_GOALS,
+) -> list[list[float]]:
+    """Compute exact normalized Bivariate Poisson scoreline matrix ``P(H=h, A=a)``."""
+    lh = max(0.05, float(lambda_home))
+    la = max(0.05, float(lambda_away))
+    l3 = max(0.0, min(float(lambda3), 0.70 * min(lh, la)))
+    l1 = max(0.01, lh - l3)
+    l2 = max(0.01, la - l3)
+    p_diag = max(0.0, min(0.25, float(diag_inflation)))
+
+    p1 = [_poisson_pmf(l1, k) for k in range(max_goals + 1)]
+    p2 = [_poisson_pmf(l2, k) for k in range(max_goals + 1)]
+    p3 = [_poisson_pmf(l3, k) for k in range(max_goals + 1)]
+
+    draw_weights = [math.exp(-0.75 * d) for d in range(max_goals + 1)]
+    draw_sum = sum(draw_weights)
+    draw_dist = [w / draw_sum for w in draw_weights]
+
+    mat: list[list[float]] = []
+    total = 0.0
+    for h in range(max_goals + 1):
+        row: list[float] = []
+        for a in range(max_goals + 1):
+            lim = min(h, a)
+            val = 0.0
+            for k in range(lim + 1):
+                val += p1[h - k] * p2[a - k] * p3[k]
+            if p_diag > 0.0:
+                val = (1.0 - p_diag) * val + (p_diag * draw_dist[h] if h == a else 0.0)
+            val = max(0.0, val)
+            row.append(val)
+            total += val
+        mat.append(row)
+
+    if total <= 0.0:
+        mat[0][0] = 1.0
+        return mat
+    return [[v / total for v in row] for row in mat]
+
+
+def expected_points_from_matrix(mat: Sequence[Sequence[float]]) -> dict[str, float]:
+    """Compute Expected Points (xPTS) for home and away teams from a score matrix."""
+    p_home = 0.0
+    p_draw = 0.0
+    p_away = 0.0
+    for h, row in enumerate(mat):
+        for a, p in enumerate(row):
+            if h > a:
+                p_home += p
+            elif h == a:
+                p_draw += p
+            else:
+                p_away += p
+    return {
+        "home_xpts": round(3.0 * p_home + 1.0 * p_draw, 4),
+        "away_xpts": round(3.0 * p_away + 1.0 * p_draw, 4),
+        "p_home": round(p_home, 4),
+        "p_draw": round(p_draw, 4),
+        "p_away": round(p_away, 4),
+    }
+
+
+def estimate_tempo_covariance(matches: Sequence[MatchObservation]) -> float:
+    """Estimate empirical shared goal covariance ``lambda3`` from historical scores."""
+    if len(matches) < 8:
+        return 0.12
+    hs = [float(m.home_goals) for m in matches]
+    as_ = [float(m.away_goals) for m in matches]
+    mh = sum(hs) / len(hs)
+    ma = sum(as_) / len(as_)
+    cov = sum((h - mh) * (a - ma) for h, a in zip(hs, as_)) / max(1, len(matches) - 1)
+    return round(max(0.04, min(0.30, cov if cov > 0.04 else 0.10)), 4)
+
+
+@dataclass
+class BivariatePoissonModel:
+    """Time-decayed Hybrid Goals+xG Bivariate Poisson match model."""
+
+    xg_weight: float = 0.60
+    time_decay_xi: float = 0.0018
+    reg_lambda: float = 0.06
+    goal_cap: float = 4.5
+    max_goals: int = DEFAULT_MAX_GOALS
+
+    attack: dict[str, float] | None = None
+    defense: dict[str, float] | None = None
+    home_adv: float = 0.24
+    intercept: float = 0.22
+    lambda3: float = 0.12
+    diag_inflation: float = 0.02
+    league_avg_home: float = 1.48
+    league_avg_away: float = 1.18
+
+    def _effective_goals(self, obs: MatchObservation) -> tuple[float, float]:
+        hg = min(float(obs.home_goals), self.goal_cap)
+        ag = min(float(obs.away_goals), self.goal_cap)
+        if obs.home_xg is not None and obs.away_xg is not None:
+            w = max(0.0, min(1.0, self.xg_weight))
+            eh = (1.0 - w) * hg + w * min(float(obs.home_xg), self.goal_cap)
+            ea = (1.0 - w) * ag + w * min(float(obs.away_xg), self.goal_cap)
+            return max(0.05, eh), max(0.05, ea)
+        return max(0.05, hg), max(0.05, ag)
 
     def fit(
         self,
-        home_teams: Iterable[str],
-        away_teams: Iterable[str],
-        home_goals: Iterable[float],
-        away_goals: Iterable[float],
-        days_ago: Iterable[float],
-    ) -> "DiagonalBivariatePoisson":
-        """Fit BVP team strengths, shared covariance lambda3, and diagonal inflation."""
-        h_list = list(home_teams)
-        a_list = list(away_teams)
-        teams = sorted(set(h_list).union(set(a_list)))
-        self.teams = teams
-        self.team_to_idx = {t: i for i, t in enumerate(teams)}
-        n_teams = len(teams)
+        matches: Sequence[MatchObservation],
+        *,
+        as_of: dt.date | None = None,
+        iterations: int = 35,
+    ) -> "BivariatePoissonModel":
+        if not matches:
+            self.attack = {}
+            self.defense = {}
+            return self
 
-        h_idx = np.array([self.team_to_idx[t] for t in h_list], dtype=np.int32)
-        a_idx = np.array([self.team_to_idx[t] for t in a_list], dtype=np.int32)
-        hg = np.rint(np.asarray(list(home_goals), dtype=np.float64)).astype(np.int32)
-        ag = np.rint(np.asarray(list(away_goals), dtype=np.float64)).astype(np.int32)
-        w = np.exp(-self.xi * np.asarray(list(days_ago), dtype=np.float64))
-        w /= np.mean(w)
+        ref_date = as_of or max(m.date for m in matches)
+        teams = sorted({m.home for m in matches} | {m.away for m in matches})
+        attack = {t: 0.0 for t in teams}
+        defense = {t: 0.0 for t in teams}
+        home_adv = 0.24
+        intercept = 0.22
 
-        is_diag = hg == ag
-        x0 = np.zeros(2 * n_teams + 5, dtype=np.float64)
-        x0[2 * n_teams] = 0.25
-        x0[2 * n_teams + 1] = math.log(max(float(np.mean(ag)), 0.4))
-        x0[2 * n_teams + 2] = -2.8  # log(lambda3) ~ 0.06
-        x0[2 * n_teams + 3] = -3.5  # logit(diag_weight) ~ 0.03
-        x0[2 * n_teams + 4] = 0.0   # logit(diag_theta) ~ 0.50
+        weights = [
+            max(1e-4, float(m.weight) * math.exp(-self.time_decay_xi * max(0, (ref_date - m.date).days)))
+            for m in matches
+        ]
+        eff = [self._effective_goals(m) for m in matches]
+        w_sum = sum(weights)
+        self.league_avg_home = sum(w * e[0] for w, e in zip(weights, eff)) / w_sum
+        self.league_avg_away = sum(w * e[1] for w, e in zip(weights, eff)) / w_sum
 
-        def _loss(params: np.ndarray) -> float:
-            att = params[:n_teams]
-            defn = params[n_teams : 2 * n_teams]
-            att_c = att - np.mean(att)
-            defn_c = defn - np.mean(defn)
-            h_adv = params[2 * n_teams]
-            mu0 = params[2 * n_teams + 1]
-            lam3 = math.exp(float(np.clip(params[2 * n_teams + 2], -6.0, -0.7)))
-            w_diag = 1.0 / (1.0 + math.exp(-float(np.clip(params[2 * n_teams + 3], -7.0, -1.0))))
-            theta = 1.0 / (1.0 + math.exp(-float(np.clip(params[2 * n_teams + 4], -3.0, 3.0))))
+        for _ in range(iterations):
+            g_att = {t: 0.0 for t in teams}
+            h_att = {t: self.reg_lambda for t in teams}
+            g_def = {t: 0.0 for t in teams}
+            h_def = {t: self.reg_lambda for t in teams}
+            g_ha = 0.0
+            h_ha = self.reg_lambda
+            g_int = 0.0
+            h_int = self.reg_lambda
 
-            lam1 = np.exp(np.clip(mu0 + att_c[h_idx] - defn_c[a_idx] + h_adv, -4.0, 2.5))
-            lam2 = np.exp(np.clip(mu0 + att_c[a_idx] - defn_c[h_idx], -4.0, 2.5))
-            lam3_arr = np.full_like(lam1, lam3)
+            for m, w, (eh, ea) in zip(matches, weights, eff):
+                ha = 0.0 if m.neutral else home_adv
+                lh = math.exp(max(-3.0, min(3.0, intercept + ha + attack[m.home] - defense[m.away])))
+                la = math.exp(max(-3.0, min(3.0, intercept + attack[m.away] - defense[m.home])))
+                dh = eh - lh
+                da = ea - la
 
-            bp_prob = np.exp(_bivariate_poisson_log_pmf(hg, ag, lam1, lam2, lam3_arr))
-            # Geometric distribution on diagonal d = 0, 1, 2, ...
-            diag_pmf = np.where(is_diag, theta * ((1.0 - theta) ** hg), 0.0)
-            mix_prob = np.maximum((1.0 - w_diag) * bp_prob + w_diag * diag_pmf, 1e-12)
+                g_att[m.home] += w * dh
+                h_att[m.home] += w * lh
+                g_def[m.away] -= w * dh
+                h_def[m.away] += w * lh
 
-            reg = 0.5 * self.l2_reg * (np.sum(att**2) + np.sum(defn**2)) + 10.0 * (
-                np.mean(att) ** 2 + np.mean(defn) ** 2
-            )
-            return float(-np.sum(w * np.log(mix_prob)) + reg)
+                g_att[m.away] += w * da
+                h_att[m.away] += w * la
+                g_def[m.home] -= w * da
+                h_def[m.home] += w * la
 
-        bounds = (
-            [(-2.5, 2.5)] * (2 * n_teams)
-            + [(-0.5, 1.5), (-1.5, 1.5), (-6.0, -0.7), (-7.0, -1.0), (-3.0, 3.0)]
-        )
-        res = minimize(_loss, x0, method="L-BFGS-B", bounds=bounds, options={"maxiter": 180})
-        p = res.x
-        self.attack = p[:n_teams] - np.mean(p[:n_teams])
-        self.defense = p[n_teams : 2 * n_teams] - np.mean(p[n_teams : 2 * n_teams])
-        self.home_adv = float(p[2 * n_teams])
-        self.intercept = float(p[2 * n_teams + 1])
-        self.lambda3 = math.exp(float(p[2 * n_teams + 2]))
-        self.diag_weight = 1.0 / (1.0 + math.exp(-float(p[2 * n_teams + 3])))
-        self.diag_theta = 1.0 / (1.0 + math.exp(-float(p[2 * n_teams + 4])))
-        self.is_fitted = True
+                if not m.neutral:
+                    g_ha += w * dh
+                    h_ha += w * lh
+                g_int += w * (dh + da)
+                h_int += w * (lh + la)
+
+            for t in teams:
+                attack[t] += max(-0.4, min(0.4, (g_att[t] - self.reg_lambda * attack[t]) / max(1e-6, h_att[t])))
+                defense[t] += max(-0.4, min(0.4, (g_def[t] - self.reg_lambda * defense[t]) / max(1e-6, h_def[t])))
+
+            mean_att = sum(attack.values()) / len(teams)
+            mean_def = sum(defense.values()) / len(teams)
+            for t in teams:
+                attack[t] -= mean_att
+                defense[t] -= mean_def
+
+            home_adv += max(-0.25, min(0.25, (g_ha - self.reg_lambda * (home_adv - 0.24)) / max(1e-6, h_ha)))
+            intercept += max(-0.25, min(0.25, g_int / max(1e-6, h_int)))
+
+        self.attack = attack
+        self.defense = defense
+        self.home_adv = round(home_adv, 5)
+        self.intercept = round(intercept, 5)
+
+        base_cov = estimate_tempo_covariance(matches)
+        best_ll = -1e18
+        best_l3 = base_cov
+        best_diag = 0.02
+        for cand_l3 in (0.04, 0.08, 0.12, 0.18, 0.24, base_cov):
+            for cand_diag in (0.0, 0.02, 0.05):
+                ll = 0.0
+                for m, w in zip(matches, weights):
+                    lh, la = self.predict_lambdas(m.home, m.away, neutral=m.neutral)
+                    hg_i = max(0, int(round(m.home_goals)))
+                    ag_i = max(0, int(round(m.away_goals)))
+                    mat = bivariate_poisson_matrix(
+                        lh, la, lambda3=cand_l3, diag_inflation=cand_diag, max_goals=max(6, hg_i, ag_i)
+                    )
+                    ll += w * math.log(max(1e-12, mat[hg_i][ag_i]))
+                if ll > best_ll:
+                    best_ll = ll
+                    best_l3 = cand_l3
+                    best_diag = cand_diag
+
+        self.lambda3 = round(best_l3, 4)
+        self.diag_inflation = round(best_diag, 4)
         return self
 
-    def score_matrix(self, home_team: str, away_team: str) -> np.ndarray:
-        """Compute normalized (M+1, M+1) DIBP joint probability matrix."""
-        if not self.is_fitted:
-            raise RuntimeError("DiagonalBivariatePoisson must be fitted before predicting.")
+    def predict_lambdas(self, home: str, away: str, *, neutral: bool = False) -> tuple[float, float]:
+        att = self.attack or {}
+        df = self.defense or {}
+        ha = 0.0 if neutral else self.home_adv
+        lh = math.exp(max(-2.5, min(2.5, self.intercept + ha + att.get(home, -0.08) - df.get(away, -0.08))))
+        la = math.exp(max(-2.5, min(2.5, self.intercept + att.get(away, -0.08) - df.get(home, -0.08))))
+        return round(lh, 4), round(la, 4)
 
-        ha = float(self.attack[self.team_to_idx[home_team]]) if home_team in self.team_to_idx else 0.0
-        hd = float(self.defense[self.team_to_idx[home_team]]) if home_team in self.team_to_idx else 0.0
-        aa = float(self.attack[self.team_to_idx[away_team]]) if away_team in self.team_to_idx else 0.0
-        ad = float(self.defense[self.team_to_idx[away_team]]) if away_team in self.team_to_idx else 0.0
-
-        lam1 = math.exp(float(np.clip(self.intercept + ha - ad + self.home_adv, -3.0, 2.5)))
-        lam2 = math.exp(float(np.clip(self.intercept + aa - hd, -3.0, 2.5)))
-        lam3 = self.lambda3
-
-        m = self.max_goals + 1
-        gi, gj = np.meshgrid(np.arange(m), np.arange(m), indexing="ij")
-        x_flat = gi.ravel()
-        y_flat = gj.ravel()
-        n = len(x_flat)
-
-        bp_flat = np.exp(
-            _bivariate_poisson_log_pmf(
-                x_flat,
-                y_flat,
-                np.full(n, lam1),
-                np.full(n, lam2),
-                np.full(n, lam3),
-            )
+    def predict_match(
+        self,
+        home: str,
+        away: str,
+        *,
+        neutral: bool = False,
+        lambda3: float | None = None,
+    ) -> dict[str, Any]:
+        lh, la = self.predict_lambdas(home, away, neutral=neutral)
+        l3 = self.lambda3 if lambda3 is None else float(lambda3)
+        mat = bivariate_poisson_matrix(
+            lh,
+            la,
+            lambda3=l3,
+            diag_inflation=self.diag_inflation,
+            max_goals=self.max_goals,
         )
-        mat = (1.0 - self.diag_weight) * bp_flat.reshape(m, m)
-        for d in range(m):
-            mat[d, d] += self.diag_weight * self.diag_theta * ((1.0 - self.diag_theta) ** d)
-        mat /= np.sum(mat)
-        return mat
-
-    def predict_1x2(self, home_team: str, away_team: str) -> np.ndarray:
-        """Return [P(H), P(D), P(A)] derived from the DIBP score matrix."""
-        mat = self.score_matrix(home_team, away_team)
-        return np.array(
-            [
-                float(np.sum(np.tril(mat, -1))),
-                float(np.sum(np.diag(mat))),
-                float(np.sum(np.triu(mat, 1))),
-            ]
-        )
+        markets = derive_markets_from_matrix(mat, lh, la, rho=0.0)
+        return {
+            "home": home,
+            "away": away,
+            "lambda_home": lh,
+            "lambda_away": la,
+            "lambda3": round(l3, 4),
+            "diag_inflation": self.diag_inflation,
+            **markets,
+        }

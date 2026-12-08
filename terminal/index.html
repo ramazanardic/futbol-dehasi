@@ -16,11 +16,11 @@
   <div class="logo"><span class="mark" aria-hidden="true">Q</span><div><strong>QuantFoot</strong><small>FUTBOL TERMİNALİ</small></div></div>
   <nav aria-label="Çalışma alanı">
     <button type="button" data-tab="bulletin" aria-current="page"><span aria-hidden="true">▤</span> Maç bülteni</button>
-    <button type="button" data-tab="simulation"><span aria-hidden="true">∿</span> xG simülatörü</button>
+    <button type="button" data-tab="simulation"><span aria-hidden="true">∿</span> Pro Tahmin</button>
     <button type="button" data-tab="coupons"><span aria-hidden="true">◇</span> Kuponlar</button>
     <button type="button" data-tab="arena"><span aria-hidden="true">▥</span> AI Arena</button>
   </nav>
-  <div class="sidebar-note"><span></span> Elle çalışma modu</div>
+  <div class="sidebar-note"><span></span> QuantFoot Pro Motoru</div>
 </aside>
 <main>
   <div class="topbar"><span>Çalışma alanı</span><span id="local-date">TSİ</span></div>
@@ -29,10 +29,10 @@
       <header class="hero">
         <div class="hero-copy">
           <h1>Bugünün maçları</h1>
-          <p>Başlamamış maçları, takım istatistiklerini ve en yüksek beş bahis olasılığını incele.</p>
+          <p>Canlı global lig fikstürlerini çek, hibrit Dixon-Coles + Bivariate Poisson + piyasa füzyonu tahminlerini tek tıkla incele.</p>
           <div class="actions">
-            <button class="btn primary" id="start-analysis">Derin araştırmayı başlat</button>
-            <button class="btn" id="today-matches">Bugünün bültenini aç</button>
+            <button class="btn primary" id="today-matches">Bugünün canlı maçlarını yükle</button>
+            <button class="btn" id="start-analysis">Derin araştırma &amp; dosya</button>
           </div>
         </div>
         <div class="pitch" aria-hidden="true"><i></i><b></b><em></em><span></span></div>
@@ -77,20 +77,26 @@
     </section>
 
     <section id="simulation" class="view" hidden>
-      <header class="page-title"><h1>xG simülatörü</h1><p>Girdiğin gol beklentileriyle Dixon-Coles korelasyonlu skor dağılımı hesapla.</p></header>
+      <header class="page-title"><h1>Pro Maç Tahmin Motoru</h1><p>Hibrit xG + Dixon-Coles korelasyonu + kadro/eksik etkisi + keskin piyasa log-havuzu füzyonu.</p></header>
       <div class="workspace">
         <form id="sim-form" class="panel padded">
-          <h2>Maç bilgileri</h2>
+          <h2>Karşılaşma girdileri</h2>
           <div class="form-grid">
-            <label><span>Ev sahibi</span><input id="home" placeholder="Takım adı" maxlength="80" required></label>
-            <label><span>Deplasman</span><input id="away" placeholder="Takım adı" maxlength="80" required></label>
-            <label><span>Ev sahibi xG</span><input id="home-xg" inputmode="decimal" placeholder="1,60" required></label>
-            <label><span>Deplasman xG</span><input id="away-xg" inputmode="decimal" placeholder="1,10" required></label>
+            <label><span>Ev sahibi</span><input id="home" placeholder="Örn. Arsenal" maxlength="80" required></label>
+            <label><span>Deplasman</span><input id="away" placeholder="Örn. Chelsea" maxlength="80" required></label>
+            <label><span>Ev sahibi xG</span><input id="home-xg" inputmode="decimal" placeholder="1,75" required></label>
+            <label><span>Deplasman xG</span><input id="away-xg" inputmode="decimal" placeholder="1,05" required></label>
+            <label><span>Ev kadro / eksik etkisi (%)</span><input id="home-lineup" inputmode="decimal" value="0" placeholder="-10 .. +10"></label>
+            <label><span>Dep kadro / eksik etkisi (%)</span><input id="away-lineup" inputmode="decimal" value="0" placeholder="-10 .. +10"></label>
+            <label><span>Ev ClubElo (isteğe bağlı)</span><input id="home-elo" inputmode="decimal" placeholder="1950"></label>
+            <label><span>Dep ClubElo (isteğe bağlı)</span><input id="away-elo" inputmode="decimal" placeholder="1840"></label>
+            <label><span>Keskin piyasa 1 / X / 2</span><input id="sharp-odds" placeholder="1,75 / 3,80 / 4,90"></label>
+            <label><span>Piyasa ağırlığı (%)</span><input id="market-weight" inputmode="decimal" value="45" placeholder="0–85"></label>
           </div>
-          <button class="btn primary" type="submit">Olasılıkları hesapla</button>
+          <button class="btn primary" type="submit">Pro tahmini hesapla</button>
           <div class="form-msg" id="sim-message" role="status"></div>
         </form>
-        <div id="sim-result" class="panel padded" aria-live="polite"><h2>Simülasyon sonucu</h2><p class="muted">İki takım için xG girerek hesaplamayı başlat.</p></div>
+        <div id="sim-result" class="panel padded" aria-live="polite"><h2>Tahmin sonucu</h2><p class="muted">İki takım için xG (ve istersen kadro etkisi, ClubElo veya keskin piyasa 1X2 oranları) girerek Pro tahmini başlat.</p></div>
       </div>
     </section>
 

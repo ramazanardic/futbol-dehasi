@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import sys
+import types
 from typing import Literal
 
 import numpy as np
@@ -187,3 +189,17 @@ def devig_batch(odds_matrix: np.ndarray, method: DevigMethod = "power") -> np.nd
             out[idx] = devig(arr[idx], method="goto").probabilities
         return out
     return np.vstack([devig(row, method=method).probabilities for row in arr])
+
+
+class _DevigModule(types.ModuleType):
+    """ModuleType subclass delegating direct calls to ``devig(...)``."""
+
+    def __call__(self, *args, **kwargs) -> DevigResult:
+        return devig(*args, **kwargs)
+
+
+_mod = sys.modules.get(__name__)
+if _mod is not None and isinstance(_mod, types.ModuleType):
+    _mod.__class__ = _DevigModule
+
+

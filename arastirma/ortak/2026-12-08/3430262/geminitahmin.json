@@ -1,0 +1,85 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3430262,
+  "ev": "MK Dons",
+  "deplasman": "Chelsea U21",
+  "kickoff_iso": "2026-12-08T22:00:00+03:00",
+  "lig": "İngiltere Trophy Kupası, Elm. Turu"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Kane Wilson",
+    "durum": "oynamiyor",
+    "rol": "Sağ Bek",
+    "neden": "Diz sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB3.json",
+   "alinti": "\"mv_eur\": 50000.0, \"is_gk\": false } ], \"991\": [ { \"name\": \"Kane Wilson\", \"pos\": \"Sağ Bek\", \"reason\": \"Diz sakatlığı\", \"mv_eur\": 250000.0, \"is_gk\": false } ], \"1031\": [ { \"name\": \"Shandon",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WDDDW",
+    "son_mac": "2026-12-04 English FA Cup 2-0 (W) @ Wycombe Wanderers"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936561",
+   "alinti": "\",\"opponent\":{\"id\":\"344\",\"uid\":\"s:600~t:344\",\"displayName\":\"Wycombe Wanderers\",\"abbreviation\":\"WYC\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/344/wycombe-wanderers\",\"text\":\"Clubhouse\"",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "English FA Cup",
+    "mac_tarihi": "2026-12-04",
+    "rakip": "Wycombe Wanderers",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936561",
+   "alinti": "ycombe-wanderers\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-04T19:45Z\",\"score\":\"2-0\",\"homeTeamId\":\"344\",\"awayTeamId\":\"390\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"2\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "LLWLW",
+    "son_mac": "2026-10-13 EFL Trophy 2-0 (W) @ Reading"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936561",
+   "alinti": "://www.espn.com/soccer/match/_/gameId/401906254/chelsea-u21-reading\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-10-13T18:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"338\",\"awayTeamId\":\"18775\",\"ho",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "EFL Trophy",
+    "mac_tarihi": "2026-10-13",
+    "rakip": "Reading",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936561",
+   "alinti": "lsea-u21-reading\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-10-13T18:00Z\",\"score\":\"2-0\",\"homeTeamId\":\"338\",\"awayTeamId\":\"18775\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"2\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

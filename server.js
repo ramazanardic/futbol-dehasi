@@ -1,5 +1,6 @@
 const express = require("express");
 const path = require("path");
+const { execFile } = require("child_process");
 const archiveSources = require("./terminal/archive-sources.json");
 
 const app = express();
@@ -9,8 +10,49 @@ const HOST = "0.0.0.0";
 const rootDir = path.resolve(__dirname);
 const docsDir = path.join(rootDir, "docs");
 const terminalDir = path.join(rootDir, "terminal");
+const bridgeScript = path.join(rootDir, "scripts", "api_bridge.py");
+
+const liveCache = new Map();
+const LIVE_CACHE_TTL_MS = 3 * 60 * 1000;
+
+function runPythonBridge(args, stdinText, timeoutMs = 15000) {
+  return new Promise((resolve, reject) => {
+    const child = execFile(
+      "python3",
+      [bridgeScript, ...args],
+      {
+        cwd: rootDir,
+        timeout: timeoutMs,
+        maxBuffer: 4 * 1024 * 1024,
+        env: { ...process.env, PYTHONPATH: path.join(rootDir, "src") },
+      },
+      (err, stdout, stderr) => {
+        if (err) {
+          let msg = stderr || err.message || "Prediction engine error";
+          try {
+            const parsed = JSON.parse(stdout || "{}");
+            if (parsed.error) msg = parsed.error;
+          } catch {}
+          reject(new Error(msg));
+          return;
+        }
+        try {
+          resolve(JSON.parse(stdout));
+        } catch {
+          reject(new Error("Invalid JSON returned from prediction engine"));
+        }
+      }
+    );
+    if (stdinText !== undefined && stdinText !== null) {
+      child.stdin.end(String(stdinText));
+    } else {
+      child.stdin.end();
+    }
+  });
+}
 
 app.disable("x-powered-by");
+app.use(express.json({ limit: "64kb" }));
 
 app.use((_req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -26,6 +68,38 @@ app.use((_req, res, next) => {
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "quantfoot-dashboard" });
+});
+
+app.post("/api/predict", async (req, res) => {
+  try {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const result = await runPythonBridge(["predict"], JSON.stringify(body), 10000);
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Prediction failed" });
+  }
+});
+
+app.get("/api/live-fixtures", async (req, res) => {
+  const rawDate = typeof req.query.date === "string" ? req.query.date.trim() : "";
+  if (rawDate && !/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+    res.status(400).json({ error: "Invalid date format (expected YYYY-MM-DD)" });
+    return;
+  }
+  const cacheKey = rawDate || "today";
+  const cached = liveCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < LIVE_CACHE_TTL_MS) {
+    res.json({ ...cached.data, cached: true });
+    return;
+  }
+  try {
+    const args = rawDate ? ["live-fixtures", rawDate] : ["live-fixtures"];
+    const data = await runPythonBridge(args, "", 25000);
+    liveCache.set(cacheKey, { at: Date.now(), data });
+    res.json({ ...data, cached: false });
+  } catch (err) {
+    res.status(502).json({ error: err.message || "Live fixtures fetch failed" });
+  }
 });
 
 app.use("/api", (_req, res) => {
@@ -45,8 +119,6 @@ for (const [name, [filename, mime]] of Object.entries(archiveSources)) {
 app.use("/terminal", express.static(terminalDir, { extensions: ["html"] }));
 app.use(express.static(docsDir, { extensions: ["html"] }));
 
-// Both entry points are served by express.static. A missing script, stylesheet
-// or archive is not a successful HTML response.
 app.use((_req, res) => {
   res.status(404).type("text").send("Not found");
 });

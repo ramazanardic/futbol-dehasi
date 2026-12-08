@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from quantfoot.data.fixture_time import fixture_teams, result_matches_fixture
-from quantfoot.data.nesine import FINISHED, confirmed_result_scores
+from quantfoot.data.match_results import FINISHED, confirmed_result_scores
 from quantfoot.evaluation import joint_score_experiment as js, yuksek_oran_backtest as bt
 from quantfoot.evaluation.clv_ledger import (
     MAX_NESINE_AGE, MAX_REF_AGE, UTC, _fingerprint, _model_revision, _serial_ledger, _utc, load_ledger, save_ledger,

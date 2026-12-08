@@ -2,7 +2,7 @@
   "name": "quantfoot-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "QuantFoot — Canlı Futbol İstihbarat, Kalibrasyon ve Kupon Paneli",
+  "description": "QuantFoot — Büro Bağımsız Futbol Maç Tahmin ve Kalibrasyon Paneli",
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",

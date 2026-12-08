@@ -841,7 +841,7 @@ def _cmd_intel(args: argparse.Namespace) -> None:
         format_tm_absence_brief,
         resolve_tm_league_codes,
     )
-    from quantfoot.data.nesine import TSI, fetch_bulletin, league_names, parse_bulletin
+    from quantfoot.data.match_results import TSI
     from quantfoot.data.oddsmath import fetch_oddsmath_day, fetch_oddsmath_event_odds
 
     day = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(TSI).date()
@@ -900,17 +900,10 @@ def _cmd_intel(args: argparse.Namespace) -> None:
         export["oddsmath"] = om_rows
 
     if run_tm:
-        nxt = day + dt.timedelta(days=1)
-        payload = fetch_bulletin()
-        lg_map = league_names(payload)
-        events = [
-            e
-            for e in parse_bulletin(payload)
-            if (e.kickoff.date() == day and e.kickoff.hour >= 7) or (e.kickoff.date() == nxt and e.kickoff.hour < 7)
-        ]
+        om_events = fetch_oddsmath_day(day.isoformat())
         match_dicts = [
-            {"code": e.code, "league": lg_map.get(e.league_code, ""), "home": e.home, "away": e.away}
-            for e in events[: max(args.limit * 2, 40)]
+            {"code": ev["id"], "league": ev.get("league", ""), "home": ev["home"], "away": ev["away"]}
+            for ev in om_events[: max(args.limit * 2, 40)]
         ]
         tm_map = fetch_matchday_absences(match_dicts)
         print(f"\n=== Transfermarkt 2026/27 Maç Günü Eksikleri ({day.isoformat()}) — {len(tm_map)} maç ===")
@@ -1056,7 +1049,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_in = sub.add_parser("intel", help="Live OddsMath sharp/steam & Transfermarkt 2026/27 absence intelligence")
     p_in.add_argument("--date", default=None, help="YYYY-MM-DD date (default: today TSİ)")
     p_in.add_argument("--oddsmath", action="store_true", help="Fetch OddsMath live sharp 1X2, O/U & opening-to-live steam")
-    p_in.add_argument("--tm", action="store_true", help="Fetch Transfermarkt 2026/27 injuries, suspensions & squad importance for Nesine slate")
+    p_in.add_argument("--tm", action="store_true", help="Fetch Transfermarkt 2026/27 injuries, suspensions & squad importance for matchday slate")
     p_in.add_argument("--league", default=None, help="Inspect one Transfermarkt league (e.g. T1, E0, L1, TR2, 'Almanya Bundesliga')")
     p_in.add_argument("--limit", type=int, default=15, help="Max items to fetch/print")
     p_in.add_argument("--json", default=None, help="Write structured intelligence output to JSON")

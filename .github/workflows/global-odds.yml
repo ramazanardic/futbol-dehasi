@@ -1,8 +1,7 @@
 name: global-odds
 
-# Fetches sharp global prices from GitHub's servers, because these sources are not
-# reachable from Turkey. Results are committed to data/global_odds/latest/ and read
-# locally by scripts/nesine_global.py after `git pull`.
+# Fetches sharp global prices from GitHub's servers. Results are committed to
+# data/global_odds/latest/ and read by the QuantFoot Pro forecasting engine.
 #
 # Live snapshot sources (measured 2026-11-29): Matchbook, Smarkets, and Betfair
 # Exchange (football-data BFE*). Pinnacle PS*/P* columns are absent or empty in

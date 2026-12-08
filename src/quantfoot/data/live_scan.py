@@ -1,10 +1,6 @@
-"""Canlı tarama: Nesine canlı bülteni (yalnız okuma) + ESPN canlı durum/istatistik + canlı gol modeli.
+"""Canlı maç tarama: ESPN canlı durum/istatistik + canlı gol modeli (bookmaker-bağımsız).
 
-API-Football KULLANILMAZ (kullanıcı kararı, 21 Kasım: kota yalnız maç öncesine). Kaynaklar:
-* Nesine canlı bülten  https://bulten.nesine.com/api/bulten/getlivebultenfull  (oranlar; skor/dakika yok)
-* Nesine maç öncesi bülten (önbellek; maç başlamadan önceki son fiyat → maç öncesi λ)
-* ESPN scoreboard + summary (dakika, skor, kırmızı kart, şut, isabetli şut, korner, topla oynama)
-Bu modül hiçbir zaman bahis yapmaz; yalnız uyarı üretir.
+Kaynak: ESPN scoreboard + summary (dakika, skor, kırmızı kart, şut, isabetli şut, korner, topla oynama).
 """
 
 from __future__ import annotations
@@ -15,25 +11,18 @@ import re
 from typing import Any
 
 from quantfoot.data.match_dossier import team_match_score
-from quantfoot.data.nesine import _score_integer
+from quantfoot.data.match_results import _score_integer
 from quantfoot.markets import inplay
 
-NESINE_LIVE_URL = "https://bulten.nesine.com/api/bulten/getlivebultenfull"
-NESINE_PRE_URL = "https://cdnbulten.nesine.com/api/bulten/getprebultenfull"
 ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary"
 
 LIVE_MS = 53                      # canlı Maç Sonucu
 LIVE_TOTALS = {66: 1.5, 67: 2.5, 68: 3.5}   # canlı toplam gol Alt/Üst (1 = Alt, 2 = Üst)
 PRE_MS, PRE_OU25 = 1, 12
-# Nesine market durumu (MA[].MS): 1 = açık, 0 = kapalı, -2 = askıda. Yalnız açık market fiyatlanır
-# (21 Kasım denetimi: kapalı/askıdaki marketlerin son fiyatı fırsat gibi görünüp kupon reddine yol açtı).
 MARKET_OPEN = 1
-# Canlı model parametreleri doğrulanmadı; 21 Kasım'da oynanan 3 canlı bacakta model P piyasadan ortalama
-# +14 puan yüksekti (Kokand 0.32 vs 0.21, Khor Fakkan 0.81 vs 0.63, Reading 0.64 vs 0.51). Karar P'si
-# model ile marjsız Nesine canlı fiyatının karışımıdır; model ağırlığı kalibrasyon kanıtı gelene kadar ≤ 0.5.
 LIVE_MODEL_WEIGHT = 0.5
-LIVE_MODEL_WEIGHT_NO_STATS = 0.3   # şut/xG istatistiği yoksa modele daha da az güven
+LIVE_MODEL_WEIGHT_NO_STATS = 0.3   # şut/xG istatistiği yoksa modele daha az güven
 
 
 def _odd(x: Any) -> float | None:

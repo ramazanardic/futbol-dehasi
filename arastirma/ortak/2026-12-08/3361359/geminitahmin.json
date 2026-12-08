@@ -1,0 +1,283 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361359,
+  "ev": "Napoli",
+  "deplasman": "Club Brugge",
+  "kickoff_iso": "2026-12-08T23:00:00+03:00",
+  "lig": "UEFA Şampiyonlar Ligi"
+ },
+ "olgular": [
+  {
+   "alan": "kaleci_durumu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alex Meret",
+    "durum": "oynamiyor",
+    "neden": "sakatlık (1. kaleci)",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+   "alinti": "Alessandro Buongiorno, Antonio Vergara and goalkeeper Alex Meret are all injured. Set to support Rasmus Hojlund up front, Noa Lang scored 38 goals in 125 games for Club Brugge between",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Stanislav Lobotka",
+    "durum": "oynamiyor",
+    "neden": "sakatlık",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+   "alinti": "can return from a one-match UEFA ban, Alisson Santos, Stanislav Lobotka, Alessandro Buongiorno, Antonio Vergara and goalkeeper Alex Meret are all injured. Set to support Rasmus Hojlund up",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alessandro Buongiorno",
+    "durum": "oynamiyor",
+    "neden": "sakatlık",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+   "alinti": "Alessandro Buongiorno",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alisson Santos",
+    "durum": "oynamiyor",
+    "neden": "sakatlık",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+   "alinti": "Though Rafa Marin can return from a one-match UEFA ban, Alisson Santos, Stanislav Lobotka, Alessandro Buongiorno, Antonio Vergara and goalkeeper Alex Meret are all injured. Set to support",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Kevin De Bruyne",
+    "durum": "supheli",
+    "neden": "kas yorgunluğu sonrası tam idmana döndü",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+   "alinti": "Team News © Imago / Sports Press Photo Napoli hope to have Kevin De Bruyne back from a brief layoff, after muscular fatigue ruled him out of the games against Sassuolo and Lecce. The hosts' top",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Joel Ordonez",
+    "durum": "oynamiyor",
+    "neden": "ayak ameliyatı sonrası iyileşme",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+   "alinti": "the Blauw-Zwart will be without highly-rated defender Joel Ordonez, who is still recovering from foot surgery. Napoli possible starting lineup: Milinkovic-Savic; Di Lorenzo, Rrahmani,",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "teknik_direktor",
+   "takim": "ev",
+   "deger": {
+    "ad": "Massimiliano Allegri"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+   "alinti": "Massimiliano Allegri",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "kaleci_durumu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alex Meret",
+    "durum": "oynamiyor",
+    "rol": "GK",
+    "neden": "Lomber kırığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT1.json",
+   "alinti": "\"mv_eur\": 20000000.0, \"is_gk\": false }, { \"name\": \"Alex Meret\", \"pos\": \"Kaleci\", \"reason\": \"Lomber kırığı\", \"mv_eur\": 8000000.0, \"is_gk\": true }, { \"name\": \"Stanislav Lobotka\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alisson Santos",
+    "durum": "oynamiyor",
+    "rol": "Sol Kanat",
+    "neden": "Hamstring kas sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT1.json",
+   "alinti": "\"mv_eur\": 10000000.0, \"is_gk\": false }, { \"name\": \"Alisson Santos\", \"pos\": \"Sol Kanat\", \"reason\": \"Hamstring kas sakatlığı\", \"mv_eur\": 28000000.0, \"is_gk\": false }, { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alessandro Buongiorno",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Diz ameliyatı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT1.json",
+   "alinti": "Alessandro Buongiorno",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Antonio Vergara",
+    "durum": "oynamiyor",
+    "rol": "On Numara",
+    "neden": "Hamstring kas sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT1.json",
+   "alinti": "\"mv_eur\": 8000000.0, \"is_gk\": false }, { \"name\": \"Antonio Vergara\", \"pos\": \"On Numara\", \"reason\": \"Hamstring kas sakatlığı\", \"mv_eur\": 20000000.0, \"is_gk\": false }, { \"name\": \"Alex",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Stanislav Lobotka",
+    "durum": "oynamiyor",
+    "rol": "Ön Libero",
+    "neden": "Ayak bileğinde sakatlık",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT1.json",
+   "alinti": "kırığı\", \"mv_eur\": 8000000.0, \"is_gk\": true }, { \"name\": \"Stanislav Lobotka\", \"pos\": \"Ön Libero\", \"reason\": \"Ayak bileğinde sakatlık\", \"mv_eur\": 10000000.0, \"is_gk\": false }, { \"name\": \"Alisson",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Kevin De Bruyne",
+    "durum": "oynamiyor",
+    "rol": "On Numara",
+    "neden": "Kas yorgunluğu",
+    "onem": 2
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/IT1.json",
+   "alinti": "10000000.0, \"is_gk\": false } ], \"6195\": [ { \"name\": \"Kevin De Bruyne\", \"pos\": \"On Numara\", \"reason\": \"Kas yorgunluğu\", \"mv_eur\": 8000000.0, \"is_gk\": false }, { \"name\": \"Antonio Vergara\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Joel Ordóñez",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Ayak tarak kemiği",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/BE1.json",
+   "alinti": "400000.0, \"is_gk\": false } ], \"2282\": [ { \"name\": \"Joel Ordóñez\", \"pos\": \"Stoper\", \"reason\": \"Ayak tarak kemiği\", \"mv_eur\": 33000000.0, \"is_gk\": false } ] }, \"suspensions\": { \"1096\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "28",
+    "puan": "4",
+    "mac": "5",
+    "averaj": "-5",
+    "ozet": "Napoli: 28. sıra, 4 puan (5 maç, av -5)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915287",
+   "alinti": "teams\":[{\"team\":{\"id\":\"114\",\"uid\":\"s:600~t:114\",\"slug\":\"ita.napoli\",\"location\":\"Napoli\",\"name\":\"Napoli\",\"abbreviation\":\"NAP\",\"displayName\":\"Napoli\",\"shortDisplayName\":\"Napoli\",\"color\":\"0",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "DWDDL",
+    "son_mac": "2026-12-05 Serie A 1-0 (L) vs Lecce"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915287",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401874788/lecce-napoli\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T19:45Z\",\"score\":\"1-0\",\"homeTeamId\":\"114\",\"awayTeamId\":\"11",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Serie A",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Lecce",
+    "skor": "1-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915287",
+   "alinti": "88/lecce-napoli\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T19:45Z\",\"score\":\"1-0\",\"homeTeamId\":\"114\",\"awayTeamId\":\"113\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "13",
+    "puan": "9",
+    "mac": "5",
+    "averaj": "+1",
+    "ozet": "Club Brugge: 13. sıra, 9 puan (5 maç, av +1)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915287",
+   "alinti": "0\",\"uid\":\"s:600~t:570\",\"slug\":\"bel.club_brugge\",\"location\":\"Club Brugge\",\"name\":\"Club Brugge\",\"abbreviation\":\"BRU\",\"displayName\":\"Club Brugge\",\"shortDisplayName\":\"Club",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WDWLL",
+    "son_mac": "2026-11-29 Belgian Pro League 3-1 (L) @ Standard Liege"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915287",
+   "alinti": "\",\"opponent\":{\"id\":\"559\",\"uid\":\"s:600~t:559\",\"displayName\":\"Standard Liege\",\"abbreviation\":\"STL\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/559/standard-liege\",\"text\":\"Clubhouse\"},{",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "Belgian Pro League",
+    "mac_tarihi": "2026-11-29",
+    "rakip": "Standard Liege",
+    "skor": "3-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915287",
+   "alinti": "/napoli-sassuolo\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-11-29T14:00Z\",\"score\":\"0-0\",\"homeTeamId\":\"3997\",\"awayTeamId\":\"114\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"0\",\"homeAggregateScor",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

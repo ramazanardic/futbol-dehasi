@@ -1,11 +1,10 @@
-"""Bacak notlama — Nesine tarzı seçim adlarını İY/MS skoruyla karara bağlar (21 Kasım denetiminden repoya taşındı).
+"""Seçim notlama — standart futbol pazarı seçim adlarını İY/MS skoruyla karara bağlar.
 
 ``grade(leg, result)`` maç bittiğinde True/False/None, ``early_decide`` canlıda matematiksel olarak kesinleşmiş
-bacaklar için. ``leg``: market / sel / name alanları (Nesine pazar adı, seçim, kısa ad). ``result``: state ('bitti',
+seçimler için. ``leg``: market / sel / name alanları. ``result``: state ('bitti',
 'canlı', 'başlamadı', 'eşleşmedi'), ht/ft [ev, dep], score, minute. Sonuç uydurulmaz: belirlenemeyen None döner.
 
-``fetch_result`` ESPN arşivinden sonucu çeker (FotMob KURALLAR.md gereği devre dışıdır; API-Football kullanılmaz);
-``market_family`` kalibrasyon defteri için aile.
+``fetch_result`` ESPN arşivinden sonucu çeker; ``market_family`` kalibrasyon defteri için aile döndürür.
 """
 
 from __future__ import annotations

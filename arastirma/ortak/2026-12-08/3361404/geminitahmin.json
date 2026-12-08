@@ -1,0 +1,140 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361404,
+  "ev": "Swansea City",
+  "deplasman": "Bolton",
+  "kickoff_iso": "2026-12-08T22:45:00+03:00",
+  "lig": "İngiltere Championship"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Josh Key",
+    "durum": "oynamiyor",
+    "rol": "Sağ Bek",
+    "neden": "Hamstring kas sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "400000.0, \"is_gk\": false } ], \"2288\": [ { \"name\": \"Josh Key\", \"pos\": \"Sağ Bek\", \"reason\": \"Hamstring kas sakatlığı\", \"mv_eur\": 1200000.0, \"is_gk\": false }, { \"name\": \"Cameron",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Cameron Burgess",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Aşil tendonu yırtığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "\"mv_eur\": 1200000.0, \"is_gk\": false }, { \"name\": \"Cameron Burgess\", \"pos\": \"Stoper\", \"reason\": \"Aşil tendonu yırtığı\", \"mv_eur\": 1000000.0, \"is_gk\": false } ], \"350\": [ { \"name\": \"Femi",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "kaleci_durumu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Gavin Bazunu",
+    "durum": "oynamiyor",
+    "rol": "GK",
+    "neden": "Bilinmeyen sakatlık",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB2.json",
+   "alinti": "3500000.0, \"is_gk\": false } ], \"355\": [ { \"name\": \"Gavin Bazunu\", \"pos\": \"Kaleci\", \"reason\": \"Bilinmeyen sakatlık\", \"mv_eur\": 7000000.0, \"is_gk\": true } ], \"1132\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "5",
+    "puan": "33",
+    "mac": "19",
+    "averaj": "+8",
+    "ozet": "Swansea City: 5. sıra, 33 puan (19 maç, av +8)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880108",
+   "alinti": ":\"318\",\"uid\":\"s:600~t:318\",\"slug\":\"eng.swansea\",\"location\":\"Swansea City\",\"name\":\"Swansea City\",\"abbreviation\":\"SWA\",\"displayName\":\"Swansea",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "LDLWW",
+    "son_mac": "2026-12-05 EFL Championship 4-2 (W) @ Bristol City"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880108",
+   "alinti": "\",\"opponent\":{\"id\":\"333\",\"uid\":\"s:600~t:333\",\"displayName\":\"Bristol City\",\"abbreviation\":\"BRC\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/333/bristol-city\",\"text\":\"Clubhouse\"},{\"h",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "EFL Championship",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Bristol City",
+    "skor": "4-2"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880108",
+   "alinti": "ity-bristol-city\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T12:30Z\",\"score\":\"4-2\",\"homeTeamId\":\"333\",\"awayTeamId\":\"318\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"4\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "15",
+    "puan": "24",
+    "mac": "19",
+    "averaj": "-7",
+    "ozet": "Bolton Wanderers: 15. sıra, 24 puan (19 maç, av -7)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880108",
+   "alinti": "\":\"358\",\"uid\":\"s:600~t:358\",\"slug\":\"eng.bolton\",\"location\":\"Bolton Wanderers\",\"name\":\"Bolton Wanderers\",\"abbreviation\":\"BOL\",\"displayName\":\"Bolton",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "LDLWW",
+    "son_mac": "2026-12-05 EFL Championship 3-1 (W) vs Blackburn Rovers"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880108",
+   "alinti": "\",\"opponent\":{\"id\":\"365\",\"uid\":\"s:600~t:365\",\"displayName\":\"Blackburn Rovers\",\"abbreviation\":\"BLK\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/365/blackburn-rovers\",\"text\":\"Clubhouse\"}",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "EFL Championship",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Blackburn Rovers",
+    "skor": "3-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/summary?event=401880108",
+   "alinti": "ity-bristol-city\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T12:30Z\",\"score\":\"4-2\",\"homeTeamId\":\"333\",\"awayTeamId\":\"318\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"4\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

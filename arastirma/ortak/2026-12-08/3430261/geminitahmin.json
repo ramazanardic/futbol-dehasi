@@ -1,0 +1,72 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3430261,
+  "ev": "Cambridge",
+  "deplasman": "Exeter City",
+  "kickoff_iso": "2026-12-08T22:00:00+03:00",
+  "lig": "İngiltere Trophy Kupası, Elm. Turu"
+ },
+ "olgular": [
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WLLWW",
+    "son_mac": "2026-12-01 EFL League One 3-0 (W) vs Leicester City"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936578",
+   "alinti": "\",\"opponent\":{\"id\":\"375\",\"uid\":\"s:600~t:375\",\"displayName\":\"Leicester City\",\"abbreviation\":\"LEI\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/375/leicester-city\",\"text\":\"Clubhouse\"},{",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "EFL League One",
+    "mac_tarihi": "2026-12-01",
+    "rakip": "Leicester City",
+    "skor": "3-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936578",
+   "alinti": "ambridge-united\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-01T19:45Z\",\"score\":\"3-0\",\"homeTeamId\":\"351\",\"awayTeamId\":\"375\",\"homeTeamScore\":\"3\",\"awayTeamScore\":\"0\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WDDLW",
+    "son_mac": "2026-12-05 English FA Cup 3-1 (W) vs Stevenage"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936578",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401933816/stevenage-exeter-city\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"3-1\",\"homeTeamId\":\"324\",\"awayTeamId",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "English FA Cup",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Stevenage",
+    "skor": "3-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936578",
+   "alinti": "age-exeter-city\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"3-1\",\"homeTeamId\":\"324\",\"awayTeamId\":\"285\",\"homeTeamScore\":\"3\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

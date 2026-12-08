@@ -1,0 +1,292 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361294,
+  "ev": "Bayern Münih",
+  "deplasman": "Slavia Prag",
+  "kickoff_iso": "2026-12-08T23:00:00+03:00",
+  "lig": "UEFA Şampiyonlar Ligi"
+ },
+ "olgular": [
+  {
+   "alan": "hakem",
+   "takim": "mac",
+   "deger": {
+    "ad": "Goga Kikacheishvili",
+    "ulke": "GEO",
+    "var": "Dennis Higler (NED)"
+   },
+   "kaynak_url": "https://www.uefa.com/uefachampionsleague/match/2049643--bayern-munchen-vs-slavia-praha/matchinfo/",
+   "alinti": "app Not now Fußball Arena München Munich Referees Referee Goga Kikacheishvili GEO Assistant referees David Akhvlediani GEO Davit Gabisonia GEO Video Assistant Referee Dennis Higler NED Assistant",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Harry Kane",
+    "durum": "oynamiyor",
+    "neden": "ayak bileği sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+   "alinti": "will be assessed after missing the Paderborn victory. Without Kane, who had scored four goals and provided three assists in the Champions League, the Bundesliga giants will rely on",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Stepan Chaloupek",
+    "durum": "oynamiyor",
+    "neden": "kas sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+   "alinti": "FK. Like Bayern, Slavia Prague have a swathe of absentees: Stepan Chaloupek (muscle), Danijel Sturm (muscle), David Moses (hamstring) and Adonija Ouanda, while Lukas Provod and Toumani Diakite",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Danijel Sturm",
+    "durum": "oynamiyor",
+    "neden": "kas sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+   "alinti": "have a swathe of absentees: Stepan Chaloupek (muscle), Danijel Sturm (muscle), David Moses (hamstring) and Adonija Ouanda, while Lukas Provod and Toumani Diakite are both to be assessed",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "David Moses",
+    "durum": "oynamiyor",
+    "neden": "hamstring sakatlığı",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+   "alinti": "Stepan Chaloupek (muscle), Danijel Sturm (muscle), David Moses (hamstring) and Adonija Ouanda, while Lukas Provod and Toumani Diakite are both to be assessed ahead of Tuesday. Tomas",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Tomas Chory",
+    "durum": "oynamiyor",
+    "neden": "kadro dışı / disiplin sorunu",
+    "onem": 3
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+   "alinti": "Toumani Diakite are both to be assessed ahead of Tuesday. Tomas Chory is not injured, but the forward is effectively persona non grata in the Slavia squad due to disciplinary issues likely",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "supheli_oyuncu",
+   "takim": "dep",
+   "deger": {
+    "oyuncu": "Lukas Provod",
+    "durum": "supheli",
+    "neden": "maç önü kontrol edilecek",
+    "onem": 2
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+   "alinti": "David Moses (hamstring) and Adonija Ouanda, while Lukas Provod and Toumani Diakite are both to be assessed ahead of Tuesday. Tomas Chory is not injured, but the forward is",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "teknik_direktor",
+   "takim": "ev",
+   "deger": {
+    "ad": "Vincent Kompany"
+   },
+   "kaynak_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+   "alinti": "complicating their top-eight Champions League prospects. Vincent Kompany 's men have won just two of their five matches in the league phase, losing 2-1 to Lille in the previous matchweek,",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "kaleci_durumu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Manuel Neuer",
+    "durum": "oynamiyor",
+    "rol": "GK",
+    "neden": "Ayak sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"mv_eur\": 60000000.0, \"is_gk\": false }, { \"name\": \"Manuel Neuer\", \"pos\": \"Kaleci\", \"reason\": \"Ayak sakatlığı\", \"mv_eur\": 4000000.0, \"is_gk\": true }, { \"name\": \"Ismael Saibari\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Jamal Musiala",
+    "durum": "oynamiyor",
+    "rol": "On Numara",
+    "neden": "Kas yaralanması",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"mv_eur\": 18000000.0, \"is_gk\": false }, { \"name\": \"Jamal Musiala\", \"pos\": \"On Numara\", \"reason\": \"Kas yaralanması\", \"mv_eur\": 80000000.0, \"is_gk\": false }, { \"name\": \"Harry Kane\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Harry Kane",
+    "durum": "oynamiyor",
+    "rol": "Santrafor",
+    "neden": "Syndesmosis bağ yırtığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"mv_eur\": 80000000.0, \"is_gk\": false }, { \"name\": \"Harry Kane\", \"pos\": \"Santrafor\", \"reason\": \"Syndesmosis bağ yırtığı\", \"mv_eur\": 60000000.0, \"is_gk\": false }, { \"name\": \"Manuel",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Ismael Saibari",
+    "durum": "oynamiyor",
+    "rol": "On Numara",
+    "neden": "Syndesmosis bağ yırtığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"mv_eur\": 4000000.0, \"is_gk\": true }, { \"name\": \"Ismael Saibari\", \"pos\": \"On Numara\", \"reason\": \"Syndesmosis bağ yırtığı\", \"mv_eur\": 55000000.0, \"is_gk\": false } ], \"18\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Alphonso Davies",
+    "durum": "oynamiyor",
+    "rol": "Sol Bek",
+    "neden": "Antrenman eksiği",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "8000000.0, \"is_gk\": false } ], \"27\": [ { \"name\": \"Alphonso Davies\", \"pos\": \"Sol Bek\", \"reason\": \"Antrenman eksiği\", \"mv_eur\": 45000000.0, \"is_gk\": false }, { \"name\": \"Konrad Laimer\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Konrad Laimer",
+    "durum": "oynamiyor",
+    "rol": "Sağ Bek",
+    "neden": "Ayak bileği sakatlığı",
+    "onem": 3
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"mv_eur\": 45000000.0, \"is_gk\": false }, { \"name\": \"Konrad Laimer\", \"pos\": \"Sağ Bek\", \"reason\": \"Ayak bileği sakatlığı\", \"mv_eur\": 32000000.0, \"is_gk\": false }, { \"name\": \"Serge",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "diger",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Joshua Kimmich",
+    "durum": "yerel_lig_cezasi_notu",
+    "neden": "L1 TM cezalı kaydı (Kırmızı kart cezalısı); UEFA geçerliliği ayrıca kontrol edilmeli"
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/L1.json",
+   "alinti": "\"is_gk\": false } ] }, \"suspensions\": { \"27\": [ { \"name\": \"Joshua Kimmich\", \"pos\": \"Ön Libero\", \"reason\": \"Kırmızı kart cezalısı\", \"until\": \"19 Ara 2026\", \"is_gk\": false } ], \"15\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "15",
+    "puan": "8",
+    "mac": "5",
+    "averaj": "+6",
+    "ozet": "Bayern Munich: 15. sıra, 8 puan (5 maç, av +6)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915284",
+   "alinti": ",\"uid\":\"s:600~t:132\",\"slug\":\"ger.bayern_munich\",\"location\":\"Bayern Munich\",\"name\":\"Bayern Munich\",\"abbreviation\":\"MUN\",\"displayName\":\"Bayern",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "DLDWW",
+    "son_mac": "2026-12-04 Bundesliga 1-0 (W) vs SC Paderborn 07"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915284",
+   "alinti": "\"opponent\":{\"id\":\"3307\",\"uid\":\"s:600~t:3307\",\"displayName\":\"SC Paderborn 07\",\"abbreviation\":\"SCP\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/3307/sc-paderborn-07\",\"text\":\"Clubhouse\"}",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "Bundesliga",
+    "mac_tarihi": "2026-12-04",
+    "rakip": "SC Paderborn 07",
+    "skor": "1-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915284",
+   "alinti": "7-bayern-munich\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-04T19:30Z\",\"score\":\"1-0\",\"homeTeamId\":\"132\",\"awayTeamId\":\"3307\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"0\",\"homeAggregateScor",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "35",
+    "puan": "1",
+    "mac": "5",
+    "averaj": "-5",
+    "ozet": "Slavia Prague: 35. sıra, 1 puan (5 maç, av -5)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915284",
+   "alinti": "494\",\"uid\":\"s:600~t:494\",\"slug\":\"slavia_prague\",\"location\":\"Slavia Prague\",\"name\":\"Slavia Prague\",\"abbreviation\":\"SLP\",\"displayName\":\"Slavia Prague\",\"shortDisplayName\":\"Slavia",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "LLDLL",
+    "son_mac": "2026-11-25 UEFA Champions League 1-0 (L) vs Villarreal"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915284",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401915293/villarreal-slavia-prague\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-11-25T17:45Z\",\"score\":\"1-0\",\"homeTeamId\":\"494\",\"awayTeam",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "UEFA Champions League",
+    "mac_tarihi": "2026-11-25",
+    "rakip": "Villarreal",
+    "skor": "1-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915284",
+   "alinti": "ern-munich-lille\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-11-25T20:00Z\",\"score\":\"2-1\",\"homeTeamId\":\"166\",\"awayTeamId\":\"132\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hava_zemin"
+ ]
+}

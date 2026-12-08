@@ -1,8 +1,8 @@
 """Unified sharp odds aggregation: The Odds API v4, football-data fixtures, and freshness merging.
 
 All external connectors are strictly optional and activate only when their API key environment
-variable is configured (e.g. ``THE_ODDS_API_KEY``). Every parser emits the exact reference
-schema consumed by ``scripts/nesine_global.py`` so all 5 AIs share identical sharp coverage.
+variable is configured (e.g. ``THE_ODDS_API_KEY``). Every parser emits the unified sharp reference
+schema consumed by the QuantFoot Pro forecasting engine.
 """
 
 from __future__ import annotations

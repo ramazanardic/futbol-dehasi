@@ -11,7 +11,7 @@ import math
 
 from scipy.stats import skellam
 
-from quantfoot.data.nesine import confirmed_result_scores
+from quantfoot.data.match_results import confirmed_result_scores
 from quantfoot.data.fixture_time import fixture_teams, result_matches_fixture
 from quantfoot.markets.devig import devig
 from quantfoot.evaluation.forecast_timing import aware_timestamp

@@ -1,0 +1,85 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3430253,
+  "ev": "Stockport",
+  "deplasman": "Port Vale",
+  "kickoff_iso": "2026-12-08T22:00:00+03:00",
+  "lig": "İngiltere Trophy Kupası, Elm. Turu"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Brad Hills",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Çapraz bağ sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB3.json",
+   "alinti": "350000.0, \"is_gk\": false } ], \"1098\": [ { \"name\": \"Brad Hills\", \"pos\": \"Stoper\", \"reason\": \"Çapraz bağ sakatlığı\", \"mv_eur\": 600000.0, \"is_gk\": false } ], \"2454\": [ { \"name\":",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WWLWL",
+    "son_mac": "2026-12-05 English FA Cup 2-1 (L) @ Reading"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936556",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401880745/reading-stockport-county\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-11-14T15:00Z\",\"score\":\"3-1\",\"homeTeamId\":\"400\",\"awayT",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "English FA Cup",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Reading",
+    "skor": "2-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936556",
+   "alinti": "t-county-reading\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-1\",\"homeTeamId\":\"338\",\"awayTeamId\":\"400\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "LDWWL",
+    "son_mac": "2026-12-05 English FA Cup 2-2 (L) vs Leyton Orient"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936556",
+   "alinti": "\",\"opponent\":{\"id\":\"309\",\"uid\":\"s:600~t:309\",\"displayName\":\"Leyton Orient\",\"abbreviation\":\"LEY\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/309/leyton-orient\",\"text\":\"Clubhouse\"},{\"",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "English FA Cup",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Leyton Orient",
+    "skor": "2-2"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936556",
+   "alinti": "t-county-reading\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-1\",\"homeTeamId\":\"338\",\"awayTeamId\":\"400\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"1\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

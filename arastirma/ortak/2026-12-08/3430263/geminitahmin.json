@@ -1,0 +1,113 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3430263,
+  "ev": "Huddersfield",
+  "deplasman": "Newcastle U21",
+  "kickoff_iso": "2026-12-08T22:00:00+03:00",
+  "lig": "İngiltere Trophy Kupası, Elm. Turu"
+ },
+ "olgular": [
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Herbie Kane",
+    "durum": "oynamiyor",
+    "rol": "Merkez Orta Saha",
+    "neden": "Üst adale yırtığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB3.json",
+   "alinti": "\"mv_eur\": 400000.0, \"is_gk\": false }, { \"name\": \"Herbie Kane\", \"pos\": \"Merkez Orta Saha\", \"reason\": \"Üst adale yırtığı\", \"mv_eur\": 600000.0, \"is_gk\": false } ], \"1150\": [ {",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Jack Whatmough",
+    "durum": "oynamiyor",
+    "rol": "Stoper",
+    "neden": "Alt baldır sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB3.json",
+   "alinti": "\"mv_eur\": 0.0, \"is_gk\": false } ], \"1110\": [ { \"name\": \"Jack Whatmough\", \"pos\": \"Stoper\", \"reason\": \"Alt baldır sakatlığı\", \"mv_eur\": 500000.0, \"is_gk\": false }, { \"name\": \"Marcus McGuane\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "eksik_oyuncu",
+   "takim": "ev",
+   "deger": {
+    "oyuncu": "Marcus McGuane",
+    "durum": "oynamiyor",
+    "rol": "Ön Libero",
+    "neden": "Çapraz bağ sakatlığı",
+    "onem": 1
+   },
+   "kaynak_url": "https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/data/sakatlar/GB3.json",
+   "alinti": "\"mv_eur\": 500000.0, \"is_gk\": false }, { \"name\": \"Marcus McGuane\", \"pos\": \"Ön Libero\", \"reason\": \"Çapraz bağ sakatlığı\", \"mv_eur\": 400000.0, \"is_gk\": false }, { \"name\": \"Herbie Kane\",",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "LWLWW",
+    "son_mac": "2026-12-01 EFL League One 1-0 (W) vs Stevenage"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936557",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401880713/stevenage-huddersfield-town\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-01T19:45Z\",\"score\":\"1-0\",\"homeTeamId\":\"335\",\"away",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "EFL League One",
+    "mac_tarihi": "2026-12-01",
+    "rakip": "Stevenage",
+    "skor": "1-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936557",
+   "alinti": "ddersfield-town\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-01T19:45Z\",\"score\":\"1-0\",\"homeTeamId\":\"335\",\"awayTeamId\":\"285\",\"homeTeamScore\":\"1\",\"awayTeamScore\":\"0\",\"homeAggregateScore",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "WLWLW",
+    "son_mac": "2026-11-03 EFL Trophy 1-0 (W) @ Rotherham United"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936557",
+   "alinti": "\",\"opponent\":{\"id\":\"402\",\"uid\":\"s:600~t:402\",\"displayName\":\"Rotherham United\",\"abbreviation\":\"ROT\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/402/rotherham-united\",\"text\":\"Clubhouse\"}",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "EFL Trophy",
+    "mac_tarihi": "2026-11-03",
+    "rakip": "Rotherham United",
+    "skor": "1-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/summary?event=401936557",
+   "alinti": "rotherham-united\",\"text\":\"Summary\"}],\"atVs\":\"@\",\"gameDate\":\"2026-11-03T19:00Z\",\"score\":\"1-0\",\"homeTeamId\":\"402\",\"awayTeamId\":\"18781\",\"homeTeamScore\":\"0\",\"awayTeamScore\":\"1\",\"homeAggregateSco",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

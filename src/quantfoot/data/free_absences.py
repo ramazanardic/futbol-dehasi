@@ -542,7 +542,7 @@ def _tm_squad(path: Path, now: dt.datetime, max_age_d: float) -> dict[str, Any] 
 def fetch_fpl(timeout: int = 30) -> dict[str, dict[str, Any]]:
     """Canlı FPL bootstrap (saatlik önbellek) -> kulüp kayıtları."""
     f = CACHE / "fpl_bootstrap.json"
-    if not (f.exists() and (dt.datetime.now().timestamp() - f.stat().st_mtime) < 3600):
+    if not (f.exists() and (dt.datetime.now(dt.timezone.utc).timestamp() - f.stat().st_mtime) < 3600):
         r = requests.get(FPL_BOOTSTRAP, headers=UA, timeout=timeout)
         r.raise_for_status()
         from quantfoot.paths import atomic_write_text

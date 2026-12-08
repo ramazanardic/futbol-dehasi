@@ -1,0 +1,100 @@
+{
+ "surum": 1,
+ "tarih": "2026-12-08",
+ "ai": "geminitahmin",
+ "olusturma_zamani": "2026-12-08T09:02:32+03:00",
+ "mac": {
+  "nesine_kodu": 3361539,
+  "ev": "Solihull Moors",
+  "deplasman": "Worthing",
+  "kickoff_iso": "2026-12-08T22:45:00+03:00",
+  "lig": "İngiltere Ulusal Lig"
+ },
+ "olgular": [
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "ev",
+   "deger": {
+    "sira": "20",
+    "puan": "22",
+    "mac": "21",
+    "averaj": "-20",
+    "ozet": "Solihull Moors: 20. sıra, 22 puan (21 maç, av -20)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889152",
+   "alinti": "d\":\"s:600~t:13061\",\"slug\":\"uefa.solihull_moors\",\"location\":\"Solihull Moors\",\"name\":\"Solihull Moors\",\"abbreviation\":\"SOL\",\"displayName\":\"Solihull",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "ev",
+   "deger": {
+    "son5": "WWLLW",
+    "son_mac": "2026-12-05 National League 2-1 (W) vs Eastleigh"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889152",
+   "alinti": "href\":\"https://www.espn.com/soccer/match/_/gameId/401889164/eastleigh-solihull-moors\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-1\",\"homeTeamId\":\"13061\",\"awayT",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "ev",
+   "deger": {
+    "yarisma": "National League",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Eastleigh",
+    "skor": "2-1"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889152",
+   "alinti": "-solihull-moors\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-1\",\"homeTeamId\":\"13061\",\"awayTeamId\":\"3897\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"1\",\"homeAggregateSc",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "puan_durumu_motivasyon",
+   "takim": "dep",
+   "deger": {
+    "sira": "4",
+    "puan": "36",
+    "mac": "21",
+    "averaj": "+9",
+    "ozet": "Worthing: 4. sıra, 36 puan (21 maç, av +9)"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889152",
+   "alinti": "ome\"},{\"team\":{\"id\":\"128663\",\"uid\":\"s:600~t:128663\",\"slug\":\"worthing\",\"location\":\"Worthing\",\"name\":\"Worthing\",\"abbreviation\":\"WOR\",\"displayName\":\"Worthing\",\"shortDisplayName\":\"Worthing\",\"c",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "son_maclar",
+   "takim": "dep",
+   "deger": {
+    "son5": "DWLDW",
+    "son_mac": "2026-12-05 National League 2-0 (W) vs Boston United"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889152",
+   "alinti": "\"opponent\":{\"id\":\"3256\",\"uid\":\"s:600~t:3256\",\"displayName\":\"Boston United\",\"abbreviation\":\"BOST\",\"links\":[{\"href\":\"https://www.espn.com/soccer/club/_/id/3256/boston-united\",\"text\":\"Clubhouse\"},",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  },
+  {
+   "alan": "avrupa_kupa_yuku",
+   "takim": "dep",
+   "deger": {
+    "yarisma": "National League",
+    "mac_tarihi": "2026-12-05",
+    "rakip": "Boston United",
+    "skor": "2-0"
+   },
+   "kaynak_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889152",
+   "alinti": "-solihull-moors\",\"text\":\"Summary\"}],\"atVs\":\"vs\",\"gameDate\":\"2026-12-05T15:00Z\",\"score\":\"2-1\",\"homeTeamId\":\"13061\",\"awayTeamId\":\"3897\",\"homeTeamScore\":\"2\",\"awayTeamScore\":\"1\",\"homeAggregateSc",
+   "erisim_zamani": "2026-12-08T09:02:32+03:00"
+  }
+ ],
+ "bulunamayan_alanlar": [
+  "eksik_oyuncu",
+  "supheli_oyuncu",
+  "kaleci_durumu",
+  "tahmini_ilk11",
+  "kesin_ilk11",
+  "hakem",
+  "hava_zemin"
+ ]
+}

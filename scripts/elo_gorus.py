@@ -36,16 +36,22 @@ MIN_BIN = 200
 def fetch(day: dt.date | None = None, out: Path = RATINGS) -> int:
     import requests
     import time
-    day = day or dt.date.today()
+    day = day or dt.datetime.now(dt.timezone.utc).date()
+    headers = {"User-Agent": "quantfoot-clubelo/1.0 (+https://github.com/ramazanardic/futbol-dehasi)"}
     r = None
-    for back in (0, 1, 2):  # the API answered 502 on 20 Nov: retry, then fall back to the previous days' table
-        for wait in (0, 20):
-            time.sleep(wait)
-            try:
-                r = requests.get(f"http://api.clubelo.com/{(day - dt.timedelta(days=back)).isoformat()}", timeout=20)  # 24 Kas: 60 sn × 6 deneme işi iptal ettirdi
-            except requests.RequestException:
-                continue
-            if r.status_code == 200 and r.text.startswith("Rank,Club"):
+    for back in (0, 1, 2):  # the API often answers 502: retry across schemes, then fall back to prior days
+        target_day = (day - dt.timedelta(days=back)).isoformat()
+        for wait in (0, 5, 15):
+            if wait:
+                time.sleep(wait)
+            for scheme in ("https", "http"):
+                try:
+                    r = requests.get(f"{scheme}://api.clubelo.com/{target_day}", headers=headers, timeout=20)
+                except requests.RequestException:
+                    continue
+                if r.status_code == 200 and r.text.startswith("Rank,Club"):
+                    break
+            if r is not None and r.status_code == 200 and r.text.startswith("Rank,Club"):
                 break
         if r is not None and r.status_code == 200 and r.text.startswith("Rank,Club"):
             break
