@@ -84,7 +84,7 @@ def paired_diff_ci(
         groups: dict = {}
         for fixture, b, c in zip(fixtures, loss_b, loss_c, strict=True):
             groups.setdefault(fixture, []).append((float(b), float(c)))
-        means = np.asarray([np.mean(vals, axis=0) for vals in groups.values()])
+        means = np.asarray([vals[0] if len(set(vals)) == 1 else np.mean(vals, axis=0) for vals in groups.values()])
         if len(means):
             loss_b, loss_c = means.T
     delta = loss_c - loss_b

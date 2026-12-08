@@ -138,11 +138,13 @@ class TestSSRFAndDataIngestion(unittest.TestCase):
         stale = {"source": "Pinnacle", "fetched_utc": "2026-12-07T01:00:00Z"}
         missing_ts = {"source": "Pinnacle"}
         future_ts = {"source": "Pinnacle", "fetched_utc": "2026-12-07T14:00:00Z"}
+        future_5s = {"source": "Betfair", "fetched_utc": "2026-12-07T12:00:05Z"}
 
         self.assertIsNone(ss.reference_age_hours(missing_ts, now_utc=now))
         self.assertIsNone(ss.reference_age_hours(future_ts, now_utc=now))
+        self.assertIsNone(ss.reference_age_hours(future_5s, now_utc=now))
         kept = ss.filter_fresh_references(
-            [fresh, stale, missing_ts, future_ts],
+            [fresh, stale, missing_ts, future_ts, future_5s],
             max_age_hours=2.0,
             now_utc=now,
         )
@@ -198,16 +200,33 @@ class TestSSRFAndDataIngestion(unittest.TestCase):
                     return False
 
                 @classmethod
-                def match_result(cls, *_args, **_kwargs):
+                def details(cls, *_args, **_kwargs):
                     cls.called = True
-                    return {"completed": True, "ht": (1, 0), "ft90": (2, 0)}
+                    return {}
 
+            fm_list = [
+                {
+                    "id": 999,
+                    "home": "Team Alpha",
+                    "away": "Team Beta",
+                    "utc": "2026-12-07T18:00:00Z",
+                    "finished": True,
+                    "ongoing": False,
+                    "hg": 2,
+                    "ag": 1,
+                }
+            ]
             out = lg.fetch_result(
-                {"code": 123, "match": "A - B", "date": "2026-12-07"},
-                fotmob=DisabledFotMob,
+                {
+                    "code": 123,
+                    "match": "Team Alpha - Team Beta",
+                    "kickoff_iso": "2026-12-07T18:00:00+00:00",
+                },
+                DisabledFotMob,
+                fm_list,
             )
             self.assertFalse(DisabledFotMob.called)
-            self.assertEqual(out.get("state"), "eşleşmedi")
+            self.assertEqual(out.get("state"), "bitti")
         else:
             src = (ROOT / "src" / "quantfoot" / "evaluation" / "leg_grading.py").read_text(encoding="utf-8")
             self.assertIn("callable(enabled_fn) and not enabled_fn()", src)

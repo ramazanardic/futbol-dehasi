@@ -137,7 +137,8 @@ jobs:
           if command -v node >/dev/null 2>&1; then
             node --check server.js
             node --check terminal/app.js
-            node --test tests/js/test_terminal_archives.cjs
+            node --check terminal/dixon_coles.js
+            node --test tests/js/*.cjs
           fi
       - name: Audit all accessible AI predictions and coupons (read-only)
         run: |

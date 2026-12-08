@@ -401,9 +401,6 @@ def load_football_data_fixtures(
     return refs
 
 
-_MAX_FUTURE_SKEW_S = 300.0  # 5 min clock skew allowance; beyond this timestamp is invalid
-
-
 def reference_age_hours(ref: dict[str, Any], now_utc: dt.datetime | None = None) -> float | None:
     """Return age of a reference snapshot in hours, or None if timestamp is missing/invalid/future."""
     raw = ref.get("fetched_utc") or ref.get("book_updated_utc")
@@ -417,9 +414,9 @@ def reference_age_hours(ref: dict[str, Any], now_utc: dt.datetime | None = None)
     if ts.tzinfo is None:
         ts = ts.replace(tzinfo=dt.timezone.utc)
     delta_s = (now - ts).total_seconds()
-    if delta_s < -_MAX_FUTURE_SKEW_S:
+    if delta_s < 0.0:
         return None
-    return max(0.0, delta_s / 3600.0)
+    return delta_s / 3600.0
 
 
 def filter_fresh_references(
