@@ -9,7 +9,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 - **Şut Geometrisi xG, İlk 11 / Eksik Etkisi ve Açık Veri (`src/quantfoot/data/shot_xg_lineup.py`):** StatsBomb (120×80), Understat (0–1), ESPN maç özeti ve ClubElo günlük CSV için açık veri adaptörleri; şut uzaklığı/açısına dayalı xG hesaplayıcı ve eksik/rotasyon/dinlenme günü xG çarpanı.
 - **Çoklu Model Log-Havuzu Füzyonu, Kalibrasyon ve Belirsizlik (`src/quantfoot/models/probability_fusion.py`):** Power marj arındırma, temel ensemble + Pi-Ratings + ClubElo + keskin global piyasa Logarithmic Opinion Pool füzyonu, örneklem dışı Sıcaklık / Beta kalibrasyonu, RPS / Log-Loss / Brier / ECE metrikleri ve Shannon entropi tabanlı güven profili.
 - **Kronolojik Walk-Forward Kıyaslama (`src/quantfoot/evaluation/walk_forward.py`, `scripts/backtest_karsilastir.py`):** Gelecek verisi sızdırmadan tüm modelleri RPS, Log-Loss, Brier ve ECE üzerinde karşılaştırır.
-- **Canlı Fikstürler, Birleşik Tahmin Hattı & Web Terminali (`src/quantfoot/data/live_fixtures.py`, `src/quantfoot/predictor.py`, `server.js`, `terminal/`):** 11 majör lig için canlı global fikstür + anlık Pro ensemble tahmini, `/api/predict` ve `/api/live-fixtures` uçları, model karşılaştırma tablosu, Asya handikapları ve 0–4×0–4 skor ısı haritası.
+- **Canlı Fikstürler, Open-Matchday (100+ Lig) & Web Terminali (`src/quantfoot/data/live_fixtures.py`, `src/quantfoot/data/open_matchday.py`, `src/quantfoot/predictor.py`, `server.js`, `terminal/`):** 11 majör lig canlı ESPN bülteni + `oladeeayo/open-matchday` 100+ lig günlük CSV (sonuçlar, şut tabanlı proxy xG, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart beklentileri) ile tam sezon DC + Bivariate Poisson + Pi-Ratings eğitimi ve tahmini.
 
 ## Belgeler
 - [Kullanım Rehberi](docs/REHBER.md)
@@ -25,8 +25,11 @@ PYTHONPATH=src python3 scripts/mac_tahmin.py \
   --home-elo 1980 --away-elo 1860 \
   --sharp-1x2 1.72 3.85 4.90 --sharp-ou25 1.82 2.02
 
-# Walk-forward model kıyaslama
-make backtest
+# Open-Matchday 100+ ligden birini eğit & gelecek fikstürleri tahmin et (ör. Süper Lig)
+make open-matchday LEAGUE=TUR_1_super-lig
+
+# Gerçek sezon verisi üzerinde kronolojik walk-forward backtest (ör. Premier League)
+make open-matchday-backtest LEAGUE=ENG_1_premier-league
 
 # Web Terminali & REST API (http://localhost:3000/terminal/)
 npm start

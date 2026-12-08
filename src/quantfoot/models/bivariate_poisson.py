@@ -56,9 +56,11 @@ def bivariate_poisson_matrix(
     p2 = [_poisson_pmf(l2, k) for k in range(max_goals + 1)]
     p3 = [_poisson_pmf(l3, k) for k in range(max_goals + 1)]
 
-    draw_weights = [math.exp(-0.75 * d) for d in range(max_goals + 1)]
+    # Match-scaled Poisson draw distribution preserves expected scoring level on the diagonal
+    diag_mean = max(0.25, math.sqrt(lh * la))
+    draw_weights = [_poisson_pmf(diag_mean, d) for d in range(max_goals + 1)]
     draw_sum = sum(draw_weights)
-    draw_dist = [w / draw_sum for w in draw_weights]
+    draw_dist = [w / draw_sum for w in draw_weights] if draw_sum > 0 else [1.0] + [0.0] * max_goals
 
     mat: list[list[float]] = []
     total = 0.0
@@ -152,13 +154,14 @@ class BivariatePoissonModel:
         as_of: dt.date | None = None,
         iterations: int = 35,
     ) -> "BivariatePoissonModel":
-        if not matches:
+        valid = [m for m in matches if as_of is None or m.date <= as_of]
+        if not valid:
             self.attack = {}
             self.defense = {}
             return self
 
-        ref_date = as_of or max(m.date for m in matches)
-        teams = sorted({m.home for m in matches} | {m.away for m in matches})
+        ref_date = as_of or max(m.date for m in valid)
+        teams = sorted({m.home for m in valid} | {m.away for m in valid})
         attack = {t: 0.0 for t in teams}
         defense = {t: 0.0 for t in teams}
         home_adv = 0.24
@@ -166,9 +169,9 @@ class BivariatePoissonModel:
 
         weights = [
             max(1e-4, float(m.weight) * math.exp(-self.time_decay_xi * max(0, (ref_date - m.date).days)))
-            for m in matches
+            for m in valid
         ]
-        eff = [self._effective_goals(m) for m in matches]
+        eff = [self._effective_goals(m) for m in valid]
         w_sum = sum(weights)
         self.league_avg_home = sum(w * e[0] for w, e in zip(weights, eff)) / w_sum
         self.league_avg_away = sum(w * e[1] for w, e in zip(weights, eff)) / w_sum
@@ -183,7 +186,7 @@ class BivariatePoissonModel:
             g_int = 0.0
             h_int = self.reg_lambda
 
-            for m, w, (eh, ea) in zip(matches, weights, eff):
+            for m, w, (eh, ea) in zip(valid, weights, eff):
                 ha = 0.0 if m.neutral else home_adv
                 lh = math.exp(max(-3.0, min(3.0, intercept + ha + attack[m.home] - defense[m.away])))
                 la = math.exp(max(-3.0, min(3.0, intercept + attack[m.away] - defense[m.home])))
@@ -224,14 +227,14 @@ class BivariatePoissonModel:
         self.home_adv = round(home_adv, 5)
         self.intercept = round(intercept, 5)
 
-        base_cov = estimate_tempo_covariance(matches)
+        base_cov = estimate_tempo_covariance(valid)
         best_ll = -1e18
         best_l3 = base_cov
         best_diag = 0.02
         for cand_l3 in (0.04, 0.08, 0.12, 0.18, 0.24, base_cov):
             for cand_diag in (0.0, 0.02, 0.05):
                 ll = 0.0
-                for m, w in zip(matches, weights):
+                for m, w in zip(valid, weights):
                     lh, la = self.predict_lambdas(m.home, m.away, neutral=m.neutral)
                     hg_i = max(0, int(round(m.home_goals)))
                     ag_i = max(0, int(round(m.away_goals)))

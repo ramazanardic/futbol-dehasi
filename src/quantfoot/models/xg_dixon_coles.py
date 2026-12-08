@@ -50,6 +50,15 @@ def _poisson_pmf_vector(lam: float, max_goals: int) -> list[float]:
     return probs
 
 
+def effective_rho(lam_h: float, lam_a: float, rho: float) -> float:
+    """Enforce exact Dixon-Coles positivity constraints for tau(0,0), tau(0,1), tau(1,0), tau(1,1)."""
+    if not math.isfinite(rho) or rho == 0.0 or lam_h <= 0.0 or lam_a <= 0.0:
+        return 0.0
+    if rho < 0.0:
+        return max(rho, -0.95 / max(lam_h, lam_a, 1e-9))
+    return min(rho, 0.95 / max(lam_h * lam_a, 1.0, 1e-9))
+
+
 def score_matrix(
     lam_h: float,
     lam_a: float,
@@ -60,7 +69,7 @@ def score_matrix(
     """Compute a strictly non-negative, unit-normalized Dixon-Coles scoreline matrix."""
     lam_h = max(0.05, min(10.0, float(lam_h)))
     lam_a = max(0.05, min(10.0, float(lam_a)))
-    rho = max(-0.35, min(0.25, float(rho)))
+    rho = effective_rho(lam_h, lam_a, max(-0.35, min(0.25, float(rho))))
     ph = _poisson_pmf_vector(lam_h, max_goals)
     pa = _poisson_pmf_vector(lam_a, max_goals)
 
@@ -270,7 +279,7 @@ class HybridXGDixonColes:
         self.reference_date = ref
 
         teams = sorted({t for m in valid for t in (m.home, m.away)})
-        rows: list[tuple[str, str, float, float, float, bool]] = []
+        rows: list[tuple[str, str, float, float, int, int, float, bool]] = []
         tot_w = 0.0
         tot_g = 0.0
         eff_n: dict[str, float] = {t: 0.0 for t in teams}
@@ -280,7 +289,9 @@ class HybridXGDixonColes:
             w = max(1e-6, float(m.weight) * math.exp(-self.xi * age))
             gh = self._effective_goals(m.home_goals, m.home_xg)
             ga = self._effective_goals(m.away_goals, m.away_xg)
-            rows.append((m.home, m.away, gh, ga, w, m.neutral))
+            raw_ih = max(0, int(round(m.home_goals)))
+            raw_ia = max(0, int(round(m.away_goals)))
+            rows.append((m.home, m.away, gh, ga, raw_ih, raw_ia, w, m.neutral))
             tot_w += w
             tot_g += w * (gh + ga)
             eff_n[m.home] += w
@@ -298,7 +309,7 @@ class HybridXGDixonColes:
             # Update home advantage on non-neutral fixtures
             g_hfa = 0.0
             h_hfa = 0.0
-            for h, a, gh, _ga, w, neutral in rows:
+            for h, a, gh, _ga, _ih, _ia, w, neutral in rows:
                 if neutral:
                     continue
                 lam_h = math.exp(max(-4.0, min(3.0, mu + hfa + att[h] + dfn[a])))
@@ -312,7 +323,7 @@ class HybridXGDixonColes:
             grad_d = {t: -l2 * dfn[t] for t in teams}
             hess_d = {t: l2 for t in teams}
 
-            for h, a, gh, ga, w, neutral in rows:
+            for h, a, gh, ga, _ih, _ia, w, neutral in rows:
                 lh = math.exp(max(-4.0, min(3.0, mu + (0.0 if neutral else hfa) + att[h] + dfn[a])))
                 la = math.exp(max(-4.0, min(3.0, mu + att[a] + dfn[h])))
                 grad_a[h] += w * (gh - lh)
@@ -337,19 +348,19 @@ class HybridXGDixonColes:
                 dfn[t] -= mean_d
             mu = max(-0.8, min(1.2, mu + mean_a + mean_d))
 
-        # Fit Dixon-Coles rho via 1D grid search maximizing weighted low-score log-likelihood
+        # Fit Dixon-Coles rho on ACTUAL observed discrete match scores (not rounded xG)
         best_rho = -0.10
         best_ll = -1e18
         for step in range(-25, 11):
             cand_rho = step * 0.01
             ll = -2.0 * (cand_rho + 0.10) ** 2  # mild shrinkage prior around -0.10
-            for h, a, gh, ga, w, neutral in rows:
-                ih, ia = int(round(gh)), int(round(ga))
+            for h, a, _gh, _ga, ih, ia, w, neutral in rows:
                 if ih > 1 or ia > 1:
                     continue
                 lh = math.exp(max(-4.0, min(3.0, mu + (0.0 if neutral else hfa) + att[h] + dfn[a])))
                 la = math.exp(max(-4.0, min(3.0, mu + att[a] + dfn[h])))
-                tv = _tau(ih, ia, lh, la, cand_rho)
+                eff_r = effective_rho(lh, la, cand_rho)
+                tv = _tau(ih, ia, lh, la, eff_r)
                 ll += w * math.log(max(1e-9, tv))
             if ll > best_ll:
                 best_ll = ll

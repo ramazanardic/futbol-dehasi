@@ -425,6 +425,165 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         self.assertGreater(f["forecast"]["1x2"]["home"], 0.60)
         self.assertIsNotNone(f["sharp_1x2_odds"])
 
+    def test_algorithm_audit_regressions(self) -> None:
+        from quantfoot.models.bivariate_poisson import BivariatePoissonModel, bivariate_poisson_matrix
+        from quantfoot.models.pi_ratings import PiRatingsModel
+        from quantfoot.models.xg_dixon_coles import effective_rho, score_matrix
+
+        # 1. No future data leakage when as_of is passed to BivariatePoissonModel & PiRatingsModel
+        m_past = MatchObservation("Strong", "Weak", 3, 0, dt.date(2026, 9, 1))
+        m_future = MatchObservation("Strong", "Weak", 0, 5, dt.date(2026, 12, 1))
+        bp = BivariatePoissonModel().fit([m_past, m_future], as_of=dt.date(2026, 10, 1))
+        lh, la = bp.predict_lambdas("Strong", "Weak")
+        self.assertGreater(lh, la)
+
+        pi = PiRatingsModel().fit([m_past, m_future], as_of=dt.date(2026, 10, 1))
+        self.assertGreater(pi.overall_rating("Strong"), pi.overall_rating("Weak"))
+
+        # 2. Dixon-Coles effective_rho prevents tau collapse on extreme lambdas
+        eff_r = effective_rho(5.0, 0.2, -0.35)
+        self.assertAlmostEqual(eff_r, -0.19, places=6)
+        mat_dc = score_matrix(5.0, 0.2, rho=-0.35)
+        self.assertGreater(mat_dc[0][1], 1e-5)
+
+        # 3. Bivariate Poisson diagonal inflation preserves expected goal mean on high-xG matches
+        mat_bp = bivariate_poisson_matrix(4.0, 4.0, lambda3=0.5, diag_inflation=0.20, max_goals=14)
+        eh = sum(h * mat_bp[h][a] for h in range(len(mat_bp)) for a in range(len(mat_bp)))
+        self.assertLess(abs(eh - 4.0), 0.08)
+
+        # 4. api_bridge respects explicit 0.0 for rho and bivariate_lambda3
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "api_bridge.py"), "predict"],
+            input=json.dumps({"home": "A", "away": "B", "home_xg": 1.6, "away_xg": 1.1, "rho": 0.0, "bivariate_lambda3": 0.0}),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        out = json.loads(proc.stdout)
+        self.assertEqual(out["markets"]["rho"], 0.0)
+
+    def test_open_matchday_adapter_parsers_ssrf_and_forecast(self) -> None:
+        from quantfoot.data.open_matchday import (
+            _validate_open_matchday_url,
+            estimate_corners_and_cards,
+            estimate_shot_proxy_xg,
+            forecast_from_league_data,
+            parse_fixtures_csv,
+            parse_odds_1x2_steam_csv,
+            parse_odds_fixtures_csv,
+            parse_results_csv,
+            validate_league_code,
+        )
+
+        # 1. SSRF & League code input validation
+        with self.assertRaises(ValueError):
+            validate_league_code("../etc/passwd")
+        with self.assertRaises(ValueError):
+            validate_league_code("ENG_1/../../evil")
+        self.assertEqual(validate_league_code("TUR_1_super-lig"), "TUR_1_super-lig")
+
+        with self.assertRaises(ValueError):
+            _validate_open_matchday_url("http://raw.githubusercontent.com/oladeeayo/open-matchday/master/build_summary.json")
+        with self.assertRaises(ValueError):
+            _validate_open_matchday_url("https://evil.example.com/oladeeayo/open-matchday/master/build_summary.json")
+        with self.assertRaises(ValueError):
+            _validate_open_matchday_url("https://raw.githubusercontent.com/other/repo/master/data.csv")
+        self.assertTrue(
+            _validate_open_matchday_url(
+                "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/TUR_1_super-lig/results_2627.csv"
+            ).startswith("https://raw.githubusercontent.com/")
+        )
+
+        # 2. Calibrated shot-volume proxy xG (empty => None, never 0)
+        self.assertIsNone(estimate_shot_proxy_xg(None, None))
+        pxg_dom = estimate_shot_proxy_xg(20, 8)
+        pxg_weak = estimate_shot_proxy_xg(4, 1)
+        self.assertIsNotNone(pxg_dom)
+        self.assertIsNotNone(pxg_weak)
+        self.assertGreater(pxg_dom, 2.0)
+        self.assertLess(pxg_weak, 0.6)
+
+        # 3. Real-schema CSV parsing + team profiles + steam + corners/cards + full DC+BP+Pi league forecast
+        teams = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"]
+        rows = [
+            "gw,date,time,home,away,ft_home,ft_away,ft_result,ht_home,ht_away,ht_result,"
+            "home_shots,away_shots,home_target,away_target,home_fouls,away_fouls,"
+            "home_corners,away_corners,home_corners_1h,away_corners_1h,home_corners_2h,away_corners_2h,"
+            "home_yellow,away_yellow,home_red,away_red,goal_minutes,source"
+        ]
+        day = 1
+        for i, h in enumerate(teams):
+            for j, a in enumerate(teams):
+                if i == j:
+                    continue
+                gh = 2 if i < j else 1
+                ga = 0 if i < j else 1
+                res_char = "H" if gh > ga else ("A" if ga > gh else "D")
+                d_str = f"2026-09-{day:02d}" if day <= 28 else f"2026-10-{(day - 28):02d}"
+                day += 1
+                rows.append(
+                    f"1,{d_str},18:00,{h},{a},{gh},{ga},{res_char},1,0,H,"
+                    f"{16 - i},{8 + i},{6 if i < j else 3},{2 if i < j else 4},10,12,"
+                    f"{7 if i < j else 4},{4 if i < j else 5},,,,,2,3,0,0,\"12,64\",fixturedl"
+                )
+        obs, profiles, avgs = parse_results_csv("\n".join(rows), league_code="TST_1_demo")
+        self.assertEqual(len(obs), 30)
+        self.assertIn("Alpha", profiles)
+        self.assertIsNotNone(obs[0].home_xg)
+        self.assertGreater(avgs["corners_per_match"], 6.0)
+
+        fx_csv = "gw,date,time,home,away\n10,2026-12-12,18:00,Alpha,Zeta\n"
+        fixtures = parse_fixtures_csv(fx_csv)
+        self.assertEqual(len(fixtures), 1)
+
+        od_csv = (
+            "gw,date,time,home,away,match_id,event_id,kickoff_utc,n_books,home_odds,draw_odds,away_odds,btts_yes,over25,over25_book,update_utc\n"
+            "10,2026-12-12,18:00,Alpha,Zeta,TST_alpha_vs_zeta,ev1,2026-12-12T18:00:00Z,20,1.55,4.10,6.20,1.90,1.78,bet365,2026-12-08T10:00:00Z\n"
+        )
+        odds_map = parse_odds_fixtures_csv(od_csv)
+        od = odds_map[("2026-12-12", "Alpha", "Zeta")]
+        self.assertEqual(od["n_books"], 20)
+
+        steam_csv = (
+            "match_id,event_id,bookmaker,home,draw,away,home_open,draw_open,away_open\n"
+            "TST_alpha_vs_zeta,ev1,Betfair,1.50,4.20,6.50,1.70,3.90,5.20\n"
+            "TST_alpha_vs_zeta,ev1,Pinnacle,1.52,4.15,6.40,1.68,3.95,5.30\n"
+        )
+        steam_map = parse_odds_1x2_steam_csv(steam_csv)
+        self.assertGreater(steam_map["TST_alpha_vs_zeta"][0], 0.03)  # Home shortened => positive steam
+
+        cc = estimate_corners_and_cards(profiles["Alpha"], profiles["Zeta"], avgs)
+        self.assertGreater(cc["expected_corners"]["total"], 6.0)
+        self.assertTrue(0.0 < cc["expected_corners"]["over_9_5"] < 1.0)
+        self.assertTrue(0.0 < cc["expected_cards"]["over_3_5"] < 1.0)
+
+        from quantfoot.data.open_matchday import OpenMatchdayFixture
+        enriched = [
+            OpenMatchdayFixture(
+                gw=10,
+                date="2026-12-12",
+                time="18:00",
+                home="Alpha",
+                away="Zeta",
+                kickoff_utc=od["kickoff_utc"],
+                match_id=od["match_id"],
+                n_books=od["n_books"],
+                sharp_1x2_odds=od["sharp_1x2_odds"],
+                btts_yes_odds=od["btts_yes_odds"],
+                over25_odds=od["over25_odds"],
+            )
+        ]
+        fc_res = forecast_from_league_data(
+            "TST_1_demo", "Demo League", "2627", obs, profiles, avgs, enriched, steam_map, limit=5
+        )
+        self.assertEqual(fc_res["count"], 1)
+        self.assertTrue(fc_res["proxy_xg_enabled"])
+        f0 = fc_res["fixtures"][0]
+        self.assertGreater(f0["forecast"]["1x2"]["home"], 0.55)
+        self.assertIn("pi_ratings", f0["forecast"]["sources"])
+        self.assertIn("sharp_market_power_devig", f0["forecast"]["sources"])
+        self.assertGreater(f0["steam_1x2"][0], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

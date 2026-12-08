@@ -37,6 +37,18 @@ PYTHONPATH=src python3 scripts/backtest_karsilastir.py
 PYTHONPATH=src python3 scripts/backtest_karsilastir.py --csv yol/maclar.csv --min-train 40
 ```
 
+### Open-Matchday 100+ Lig Eğitim, Tahmin ve Gerçek Backtest (`scripts/open_matchday_tahmin.py`)
+```bash
+# Mevcut 100+ ligi listele
+PYTHONPATH=src python3 scripts/open_matchday_tahmin.py --list-leagues
+
+# Seçilen ligde tüm sezonla DC + Bivariate Poisson + Pi-Ratings eğit ve gelecek maçları tahmin et
+PYTHONPATH=src python3 scripts/open_matchday_tahmin.py --league TUR_1_super-lig --limit 10
+
+# Gerçek sezon sonuçlarında sızıntısız kronolojik walk-forward kıyaslama çalıştır
+PYTHONPATH=src python3 scripts/open_matchday_tahmin.py --league ENG_1_premier-league --backtest
+```
+
 ### Canlı Global Fikstür & Oran Anlığı (`scripts/fetch_global_odds.py`)
 ```bash
 # Dry-run özeti
@@ -56,7 +68,7 @@ npm start
 # http://localhost:3000/terminal/  -> QuantFoot Pro Web Terminali
 ```
 
-- **Maç bülteni sekmesi:** *"Bugünün canlı maçlarını yükle"* butonu `GET /api/live-fixtures` üzerinden 11 majör ligin gerçek maçlarını ve Pro ensemble tahminlerini yükler.
+- **Maç bülteni sekmesi:** *"Bugünün canlı maçlarını yükle"* butonu `GET /api/live-fixtures` üzerinden 11 majör ligin canlı maçlarını çeker; **Open-Matchday 100+ Lig Modeli** paneli `GET /api/open-matchday/forecast` ile seçilen ligde tam sezon modelini eğitip 20 büro konsensüs oranları, steam hareketi, korner ve kart beklentileriyle tahmin üretir.
 - **Pro Tahmin sekmesi:** `POST /api/predict` üzerinden Dixon-Coles, Bivariate Poisson, ClubElo ve keskin piyasa (Power Devig) karşılaştırmasını, beklenen puanı (`xPTS`), Asya handikaplarını ve 0–4×0–4 skor ısı haritasını canlı olarak hesaplar.
 - **AI Arena sekmesi:** `degerlendirme/` altındaki geçmiş günlük değerlendirme karnelerini karşılaştırır.
 

@@ -102,6 +102,55 @@ app.get("/api/live-fixtures", async (req, res) => {
   }
 });
 
+const OPEN_MATCHDAY_TTL_MS = 10 * 60 * 1000;
+const openMatchdayCache = new Map();
+
+app.get("/api/open-matchday/leagues", async (_req, res) => {
+  const cached = openMatchdayCache.get("__leagues__");
+  if (cached && Date.now() - cached.at < OPEN_MATCHDAY_TTL_MS) {
+    res.json({ ...cached.data, cached: true });
+    return;
+  }
+  try {
+    const data = await runPythonBridge(["open-matchday-leagues"], "", 20000);
+    openMatchdayCache.set("__leagues__", { at: Date.now(), data });
+    res.json({ ...data, cached: false });
+  } catch (err) {
+    res.status(502).json({ error: err.message || "Open-Matchday league catalog fetch failed" });
+  }
+});
+
+app.get("/api/open-matchday/forecast", async (req, res) => {
+  const rawLeague = typeof req.query.league === "string" ? req.query.league.trim() : "TUR_1_super-lig";
+  if (!/^[A-Za-z0-9_-]{3,64}$/.test(rawLeague) || rawLeague.includes("..")) {
+    res.status(400).json({ error: "Invalid league code format" });
+    return;
+  }
+  const rawLimit = typeof req.query.limit === "string" ? req.query.limit.trim() : "12";
+  const parsedLimit = Number.parseInt(rawLimit, 10);
+  if (!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 30) {
+    res.status(400).json({ error: "Invalid limit (expected integer 1..30)" });
+    return;
+  }
+  const cacheKey = `${rawLeague}:${parsedLimit}`;
+  const cached = openMatchdayCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < OPEN_MATCHDAY_TTL_MS) {
+    res.json({ ...cached.data, cached: true });
+    return;
+  }
+  try {
+    const data = await runPythonBridge(
+      ["open-matchday-forecast", rawLeague, String(parsedLimit)],
+      "",
+      35000
+    );
+    openMatchdayCache.set(cacheKey, { at: Date.now(), data });
+    res.json({ ...data, cached: false });
+  } catch (err) {
+    res.status(502).json({ error: err.message || "Open-Matchday league forecast failed" });
+  }
+});
+
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "API endpoint not found" });
 });

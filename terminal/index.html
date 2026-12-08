@@ -62,7 +62,37 @@
           <a class="btn" id="family-report" hidden>Bahis aileleri raporunu indir</a>
         </div>
       </details>
-      <div class="notice" id="bulletin-notice" role="status">Bugünün kaydını aç veya derin araştırmayı başlat.</div>
+      <div class="panel padded run-panel" id="open-matchday-bar">
+        <div>
+          <h2>Open-Matchday 100+ Lig Modeli</h2>
+          <p class="muted">Seçilen ligin sezon sonuçlarıyla Hibrit xG Dixon-Coles + Bivariate Poisson + Pi-Ratings eğitir; 20 büro konsensüs oranları, korner ve kart beklentileriyle fikstürü tahmin eder.</p>
+        </div>
+        <div class="run-controls">
+          <label>
+            <span>Lig seç (Open-Matchday)</span>
+            <select id="open-matchday-league" aria-label="Open-Matchday lig seçimi">
+              <option value="TUR_1_super-lig">Türkiye Süper Lig</option>
+              <option value="TUR_2_1-lig">Türkiye 1. Lig</option>
+              <option value="ENG_1_premier-league">Premier League</option>
+              <option value="ENG_2_championship">Championship</option>
+              <option value="ESP_1_la-liga">La Liga</option>
+              <option value="ITA_1_serie-a">Serie A</option>
+              <option value="GER_1_bundesliga">Bundesliga</option>
+              <option value="FRA_1_ligue-1">Ligue 1</option>
+              <option value="NED_1_eredivisie">Eredivisie</option>
+              <option value="POR_1_primeira-liga">Primeira Liga</option>
+              <option value="BEL_1_pro-league">Belçika Pro League</option>
+              <option value="SCO_1_premiership">İskoçya Premiership</option>
+              <option value="BRA_1_serie-a">Brezilya Serie A</option>
+              <option value="UEFA_1_champions-league">UEFA Şampiyonlar Ligi</option>
+              <option value="UEFA_1_europa-league">UEFA Avrupa Ligi</option>
+              <option value="UEFA_1_conference-league">UEFA Konferans Ligi</option>
+            </select>
+          </label>
+          <button type="button" class="btn primary" id="load-open-matchday">Ligi eğit ve tahmin et</button>
+        </div>
+      </div>
+      <div class="notice" id="bulletin-notice" role="status">Bugünün kaydını aç, Open-Matchday ligi eğit veya derin araştırmayı başlat.</div>
       <div class="metrics" id="metrics" hidden></div>
       <div class="panel">
         <div class="panel-head"><h2>Karşılaşmalar</h2><span class="source" id="bulletin-source">Dosya bekleniyor</span></div>

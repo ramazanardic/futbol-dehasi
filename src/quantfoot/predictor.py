@@ -83,16 +83,25 @@ def _reconcile_lambdas_to_1x2(
     target_1x2: Sequence[float],
     *,
     rho: float,
+    bivariate_lambda3: float = 0.10,
+    bivariate_weight: float = 0.35,
 ) -> tuple[float, float]:
-    """Gently shift (lam_h, lam_a) while preserving total goals so 1X2 aligns with fused consensus."""
+    """Shift (lam_h, lam_a) while preserving total goals so blended DC+BP 1X2 aligns with consensus."""
     total = max(0.3, lam_h + lam_a)
     target_margin = float(target_1x2[0]) - float(target_1x2[2])
-    lo, hi = 0.08, 0.92
-    for _ in range(28):
+    lo, hi = 0.05, 0.95
+    for _ in range(26):
         mid = 0.5 * (lo + hi)
-        cand = derive_match_markets(total * mid, total * (1.0 - mid), rho=rho, max_goals=8)
-        margin = cand["1x2"]["home"] - cand["1x2"]["away"]
-        if margin < target_margin:
+        ch, ca = total * mid, total * (1.0 - mid)
+        m_dc = score_matrix(ch, ca, rho=rho, max_goals=8)
+        if bivariate_weight > 0.0:
+            m_bp = bivariate_poisson_matrix(ch, ca, lambda3=bivariate_lambda3, diag_inflation=0.02, max_goals=8)
+            mat = _blend_matrices(m_dc, m_bp, bivariate_weight)
+        else:
+            mat = m_dc
+        p_home = sum(mat[h][a] for h in range(len(mat)) for a in range(len(mat)) if h > a)
+        p_away = sum(mat[h][a] for h in range(len(mat)) for a in range(len(mat)) if h < a)
+        if (p_home - p_away) < target_margin:
             lo = mid
         else:
             hi = mid
@@ -192,13 +201,24 @@ def predict_match(
     cal_1x2 = cal.transform_one(fused_1x2)
 
     # 6. Reconcile final scoreline matrix to fused 1X2 + optional sharp O/U 2.5 total anchor
-    final_h, final_a = _reconcile_lambdas_to_1x2(adj_h, adj_a, cal_1x2, rho=rho)
+    final_h, final_a = _reconcile_lambdas_to_1x2(
+        adj_h,
+        adj_a,
+        cal_1x2,
+        rho=rho,
+        bivariate_lambda3=inp.bivariate_lambda3,
+        bivariate_weight=inp.bivariate_weight,
+    )
     if inp.sharp_ou25_odds is not None:
         p_over25_mkt = devig_power(inp.sharp_ou25_odds)[0]
         lo_s, hi_s = 0.55, 1.55
         for _ in range(22):
             mid = 0.5 * (lo_s + hi_s)
-            p_o25 = derive_match_markets(final_h * mid, final_a * mid, rho=rho, max_goals=8)["over_under"]["2.5"]["over"]
+            ch, ca = final_h * mid, final_a * mid
+            m_dc = score_matrix(ch, ca, rho=rho, max_goals=8)
+            m_bp = bivariate_poisson_matrix(ch, ca, lambda3=inp.bivariate_lambda3, diag_inflation=0.02, max_goals=8)
+            mat = _blend_matrices(m_dc, m_bp, inp.bivariate_weight)
+            p_o25 = sum(mat[h][a] for h in range(len(mat)) for a in range(len(mat)) if h + a >= 3)
             if p_o25 < p_over25_mkt:
                 lo_s = mid
             else:
@@ -207,6 +227,15 @@ def predict_match(
         blend_scale = 1.0 + w_mkt * (scale_mkt - 1.0)
         final_h *= blend_scale
         final_a *= blend_scale
+        # Re-align 1X2 margin at the new scaled total goals so 1X2 & O/U 2.5 remain mutually coherent
+        final_h, final_a = _reconcile_lambdas_to_1x2(
+            final_h,
+            final_a,
+            cal_1x2,
+            rho=rho,
+            bivariate_lambda3=inp.bivariate_lambda3,
+            bivariate_weight=inp.bivariate_weight,
+        )
 
     final_dc_mat = score_matrix(final_h, final_a, rho=rho)
     final_bp_mat = bivariate_poisson_matrix(final_h, final_a, lambda3=inp.bivariate_lambda3, diag_inflation=0.02)

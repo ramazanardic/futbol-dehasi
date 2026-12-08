@@ -1,0 +1,802 @@
+"""Adapter for `oladeeayo/open-matchday` (100+ leagues daily CSVs: results, fixtures, odds, shots, corners, cards).
+
+Pure-Python stdlib implementation (no numpy/pandas/requests required).
+Provides:
+1. SSRF-safe GitHub raw/API fetcher strictly allowlisted to `oladeeayo/open-matchday`.
+2. Parsers for `results_<season>.csv`, `fixtures_<season>.csv`, `odds_fixtures_<season>.csv`,
+   and `odds_1x2_<season>.csv` (including opening-to-current sharp steam drift).
+3. Calibrated shot-volume proxy xG estimation (from shots & shots on target) so
+   `HybridXGDixonColes`, `BivariatePoissonModel`, and `PiRatingsModel` train directly on
+   real multi-league matchdays.
+4. Shrinkage-regularized Corner & Card Poisson market estimators.
+5. End-to-end league training + upcoming fixture forecasting and chronological walk-forward backtest.
+"""
+
+from __future__ import annotations
+
+import csv
+from dataclasses import dataclass
+import datetime as dt
+from datetime import datetime, timezone
+import io
+import json
+import math
+import re
+from statistics import median
+from typing import Any, Sequence
+from urllib.parse import urlparse
+import urllib.request
+
+from quantfoot.evaluation.walk_forward import walk_forward_benchmark
+from quantfoot.models.pi_ratings import PiRatingsModel
+from quantfoot.models.probability_fusion import devig_power
+from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
+from quantfoot.predictor import MatchForecastInput, predict_match
+
+OPEN_MATCHDAY_REPO = "oladeeayo/open-matchday"
+OPEN_MATCHDAY_BRANCH = "master"
+OPEN_MATCHDAY_RAW_BASE = f"https://raw.githubusercontent.com/{OPEN_MATCHDAY_REPO}/{OPEN_MATCHDAY_BRANCH}"
+OPEN_MATCHDAY_SUMMARY_URL = f"{OPEN_MATCHDAY_RAW_BASE}/build_summary.json"
+MAX_RESPONSE_BYTES = 8 * 1024 * 1024  # 8 MB cap per CSV/JSON payload
+
+_LEAGUE_CODE_RE = re.compile(r"^[A-Za-z0-9_-]{3,64}$")
+_SEASON_RE = re.compile(r"^\d{4}$")
+
+POPULAR_LEAGUES: dict[str, str] = {
+    "TUR_1_super-lig": "Türkiye Süper Lig",
+    "TUR_2_1-lig": "Türkiye 1. Lig",
+    "ENG_1_premier-league": "Premier League",
+    "ENG_2_championship": "Championship",
+    "ESP_1_la-liga": "La Liga",
+    "ITA_1_serie-a": "Serie A",
+    "GER_1_bundesliga": "Bundesliga",
+    "FRA_1_ligue-1": "Ligue 1",
+    "NED_1_eredivisie": "Eredivisie",
+    "POR_1_primeira-liga": "Primeira Liga",
+    "BEL_1_pro-league": "Belçika Pro League",
+    "SCO_1_premiership": "İskoçya Premiership",
+    "BRA_1_serie-a": "Brezilya Serie A",
+    "UEFA_1_champions-league": "UEFA Şampiyonlar Ligi",
+    "UEFA_1_europa-league": "UEFA Avrupa Ligi",
+    "UEFA_1_conference-league": "UEFA Konferans Ligi",
+}
+
+
+@dataclass(frozen=True)
+class OpenMatchdayFixture:
+    gw: int | None
+    date: str
+    time: str
+    home: str
+    away: str
+    kickoff_utc: str | None = None
+    match_id: str | None = None
+    n_books: int | None = None
+    sharp_1x2_odds: tuple[float, float, float] | None = None
+    btts_yes_odds: float | None = None
+    over25_odds: float | None = None
+
+
+@dataclass(frozen=True)
+class TeamMatchdayProfile:
+    team: str
+    matches: int
+    home_matches: int
+    away_matches: int
+    goals_for_pg: float
+    goals_against_pg: float
+    proxy_xg_for_pg: float | None
+    proxy_xg_against_pg: float | None
+    shots_for_pg: float | None
+    sot_for_pg: float | None
+    corners_for_pg: float | None
+    corners_against_pg: float | None
+    yellow_cards_pg: float | None
+    red_cards_pg: float | None
+    over25_rate: float
+    btts_rate: float
+    recent_form: str
+
+
+def validate_league_code(league_code: str) -> str:
+    code = str(league_code or "").strip()
+    if not _LEAGUE_CODE_RE.match(code) or ".." in code:
+        raise ValueError(f"Invalid open-matchday league code: {league_code!r}")
+    return code
+
+
+def validate_season(season: str) -> str:
+    s = str(season or "").strip()
+    if not _SEASON_RE.match(s):
+        raise ValueError(f"Invalid open-matchday season code: {season!r}")
+    return s
+
+
+def _validate_open_matchday_url(url: str) -> str:
+    parsed = urlparse(url)
+    if parsed.scheme != "https":
+        raise ValueError(f"Refusing non-HTTPS URL: {url}")
+    if parsed.username or parsed.password:
+        raise ValueError("Refusing URL with embedded credentials")
+    if parsed.hostname != "raw.githubusercontent.com":
+        raise ValueError(f"Disallowed host for open-matchday: {parsed.hostname}")
+    expected_prefix = f"/{OPEN_MATCHDAY_REPO}/{OPEN_MATCHDAY_BRANCH}/"
+    if not parsed.path.startswith(expected_prefix) or ".." in parsed.path:
+        raise ValueError(f"Disallowed repository path: {parsed.path}")
+    return url
+
+
+def _fetch_text(url: str, timeout: float = 15.0) -> str:
+    safe_url = _validate_open_matchday_url(url)
+    req = urllib.request.Request(
+        safe_url,
+        headers={
+            "User-Agent": "QuantFoot-Pro/2.0 (open-matchday adapter)",
+            "Accept": "text/csv,application/json,text/plain,*/*",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = resp.read(MAX_RESPONSE_BYTES + 1)
+    if len(data) > MAX_RESPONSE_BYTES:
+        raise ValueError(f"Response exceeded {MAX_RESPONSE_BYTES} byte safety cap")
+    return data.decode("utf-8", errors="replace")
+
+
+def _opt_int(raw: Any) -> int | None:
+    s = str(raw if raw is not None else "").strip()
+    if not s:
+        return None
+    try:
+        return int(float(s))
+    except ValueError:
+        return None
+
+
+def _opt_float(raw: Any) -> float | None:
+    s = str(raw if raw is not None else "").strip()
+    if not s:
+        return None
+    try:
+        val = float(s)
+        return val if math.isfinite(val) else None
+    except ValueError:
+        return None
+
+
+def estimate_shot_proxy_xg(shots: int | None, shots_on_target: int | None) -> float | None:
+    """Estimate expected goals from shot volume + shots on target (empirical European calibration).
+
+    Empirical benchmark across Top-10 leagues:
+      ~0.285 xG per shot on target + ~0.042 xG per off-target/blocked shot.
+    Returns None when shot stats are unavailable (DATA_DICTIONARY: empty means unavailable, never 0).
+    """
+    if shots is None and shots_on_target is None:
+        return None
+    if shots_on_target is not None and shots is not None:
+        sot = max(0, shots_on_target)
+        off_target = max(0, shots - sot)
+        xg = 0.285 * sot + 0.042 * off_target
+    elif shots_on_target is not None:
+        xg = 0.34 * max(0, shots_on_target)
+    else:
+        xg = 0.115 * max(0, shots or 0)
+    return round(max(0.08, min(5.50, xg)), 4)
+
+
+def _poisson_tail_over(lam: float, line: float) -> float:
+    """Compute P(X > line) for X ~ Poisson(lam)."""
+    lam = max(0.01, float(lam))
+    k_max = int(math.floor(line))
+    cdf = 0.0
+    term = math.exp(-lam)
+    for k in range(k_max + 1):
+        if k > 0:
+            term *= lam / k
+        cdf += term
+    return max(0.0, min(1.0, 1.0 - cdf))
+
+
+def parse_results_csv(
+    csv_text: str,
+    *,
+    league_code: str = "",
+) -> tuple[list[MatchObservation], dict[str, TeamMatchdayProfile], dict[str, float]]:
+    """Parse `results_<season>.csv` into MatchObservations, per-team profiles, and league averages."""
+    reader = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
+    observations: list[MatchObservation] = []
+
+    team_acc: dict[str, dict[str, Any]] = {}
+
+    def _slot(name: str) -> dict[str, Any]:
+        if name not in team_acc:
+            team_acc[name] = {
+                "matches": 0,
+                "home_matches": 0,
+                "away_matches": 0,
+                "gf": 0,
+                "ga": 0,
+                "xg_f": [],
+                "xg_a": [],
+                "shots_f": [],
+                "sot_f": [],
+                "corners_f": [],
+                "corners_a": [],
+                "yellow": [],
+                "red": [],
+                "over25": 0,
+                "btts": 0,
+                "results": [],  # (date, 'W'|'D'|'L')
+            }
+        return team_acc[name]
+
+    all_corners: list[float] = []
+    all_cards: list[float] = []
+    all_goals: list[float] = []
+
+    for row in reader:
+        date_str = str(row.get("date") or "").strip()
+        home = str(row.get("home") or "").strip()
+        away = str(row.get("away") or "").strip()
+        ft_h = _opt_int(row.get("ft_home"))
+        ft_a = _opt_int(row.get("ft_away"))
+        if not date_str or not home or not away or ft_h is None or ft_a is None:
+            continue
+
+        h_shots = _opt_int(row.get("home_shots"))
+        a_shots = _opt_int(row.get("away_shots"))
+        h_sot = _opt_int(row.get("home_target"))
+        a_sot = _opt_int(row.get("away_target"))
+        h_xg = estimate_shot_proxy_xg(h_shots, h_sot)
+        a_xg = estimate_shot_proxy_xg(a_shots, a_sot)
+
+        try:
+            match_date = dt.date.fromisoformat(date_str)
+        except ValueError:
+            continue
+
+        observations.append(
+            MatchObservation(
+                home=home,
+                away=away,
+                home_goals=float(ft_h),
+                away_goals=float(ft_a),
+                date=match_date,
+                home_xg=h_xg,
+                away_xg=a_xg,
+            )
+        )
+
+        all_goals.append(float(ft_h + ft_a))
+        h_cor = _opt_int(row.get("home_corners"))
+        a_cor = _opt_int(row.get("away_corners"))
+        h_yel = _opt_int(row.get("home_yellow"))
+        a_yel = _opt_int(row.get("away_yellow"))
+        h_red = _opt_int(row.get("home_red"))
+        a_red = _opt_int(row.get("away_red"))
+
+        if h_cor is not None and a_cor is not None:
+            all_corners.append(float(h_cor + a_cor))
+        if h_yel is not None and a_yel is not None:
+            all_cards.append(float(h_yel + a_yel + (h_red or 0) + (a_red or 0)))
+
+        hs = _slot(home)
+        as_ = _slot(away)
+        hs["matches"] += 1
+        hs["home_matches"] += 1
+        hs["gf"] += ft_h
+        hs["ga"] += ft_a
+        as_["matches"] += 1
+        as_["away_matches"] += 1
+        as_["gf"] += ft_a
+        as_["ga"] += ft_h
+
+        over25 = 1 if (ft_h + ft_a) >= 3 else 0
+        btts = 1 if (ft_h > 0 and ft_a > 0) else 0
+        hs["over25"] += over25
+        as_["over25"] += over25
+        hs["btts"] += btts
+        as_["btts"] += btts
+
+        if ft_h > ft_a:
+            hs["results"].append((date_str, "W"))
+            as_["results"].append((date_str, "L"))
+        elif ft_h < ft_a:
+            hs["results"].append((date_str, "L"))
+            as_["results"].append((date_str, "W"))
+        else:
+            hs["results"].append((date_str, "D"))
+            as_["results"].append((date_str, "D"))
+
+        if h_xg is not None and a_xg is not None:
+            hs["xg_f"].append(h_xg)
+            hs["xg_a"].append(a_xg)
+            as_["xg_f"].append(a_xg)
+            as_["xg_a"].append(h_xg)
+        if h_shots is not None:
+            hs["shots_f"].append(float(h_shots))
+        if a_shots is not None:
+            as_["shots_f"].append(float(a_shots))
+        if h_sot is not None:
+            hs["sot_f"].append(float(h_sot))
+        if a_sot is not None:
+            as_["sot_f"].append(float(a_sot))
+        if h_cor is not None and a_cor is not None:
+            hs["corners_f"].append(float(h_cor))
+            hs["corners_a"].append(float(a_cor))
+            as_["corners_f"].append(float(a_cor))
+            as_["corners_a"].append(float(h_cor))
+        if h_yel is not None:
+            hs["yellow"].append(float(h_yel))
+        if a_yel is not None:
+            as_["yellow"].append(float(a_yel))
+        if h_red is not None:
+            hs["red"].append(float(h_red))
+        if a_red is not None:
+            as_["red"].append(float(a_red))
+
+    observations.sort(key=lambda m: (m.date, m.home, m.away))
+
+    def _avg(vals: list[float]) -> float | None:
+        return round(sum(vals) / len(vals), 3) if vals else None
+
+    profiles: dict[str, TeamMatchdayProfile] = {}
+    for team, d in team_acc.items():
+        n = max(1, d["matches"])
+        sorted_res = sorted(d["results"], key=lambda x: x[0])
+        form = "".join(r for _, r in sorted_res[-5:])
+        profiles[team] = TeamMatchdayProfile(
+            team=team,
+            matches=d["matches"],
+            home_matches=d["home_matches"],
+            away_matches=d["away_matches"],
+            goals_for_pg=round(d["gf"] / n, 3),
+            goals_against_pg=round(d["ga"] / n, 3),
+            proxy_xg_for_pg=_avg(d["xg_f"]),
+            proxy_xg_against_pg=_avg(d["xg_a"]),
+            shots_for_pg=_avg(d["shots_f"]),
+            sot_for_pg=_avg(d["sot_f"]),
+            corners_for_pg=_avg(d["corners_f"]),
+            corners_against_pg=_avg(d["corners_a"]),
+            yellow_cards_pg=_avg(d["yellow"]),
+            red_cards_pg=_avg(d["red"]),
+            over25_rate=round(d["over25"] / n, 3),
+            btts_rate=round(d["btts"] / n, 3),
+            recent_form=form,
+        )
+
+    league_avgs = {
+        "goals_per_match": round(sum(all_goals) / len(all_goals), 3) if all_goals else 2.65,
+        "corners_per_match": round(sum(all_corners) / len(all_corners), 3) if all_corners else 9.6,
+        "cards_per_match": round(sum(all_cards) / len(all_cards), 3) if all_cards else 4.2,
+    }
+    return observations, profiles, league_avgs
+
+
+def parse_fixtures_csv(csv_text: str) -> list[OpenMatchdayFixture]:
+    """Parse `fixtures_<season>.csv`."""
+    reader = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
+    out: list[OpenMatchdayFixture] = []
+    for row in reader:
+        date_str = str(row.get("date") or "").strip()
+        home = str(row.get("home") or "").strip()
+        away = str(row.get("away") or "").strip()
+        if not date_str or not home or not away:
+            continue
+        time_str = str(row.get("time") or "").strip()
+        kickoff_utc = f"{date_str}T{time_str}:00Z" if re.match(r"^\d{2}:\d{2}$", time_str) else None
+        out.append(
+            OpenMatchdayFixture(
+                gw=_opt_int(row.get("gw")),
+                date=date_str,
+                time=time_str,
+                home=home,
+                away=away,
+                kickoff_utc=kickoff_utc,
+            )
+        )
+    out.sort(key=lambda f: (f.date, f.time, f.home))
+    return out
+
+
+def parse_odds_fixtures_csv(csv_text: str) -> dict[tuple[str, str, str], dict[str, Any]]:
+    """Parse `odds_fixtures_<season>.csv` keyed by (date, home, away)."""
+    reader = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
+    out: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for row in reader:
+        date_str = str(row.get("date") or "").strip()
+        home = str(row.get("home") or "").strip()
+        away = str(row.get("away") or "").strip()
+        if not date_str or not home or not away:
+            continue
+        ho = _opt_float(row.get("home_odds"))
+        do = _opt_float(row.get("draw_odds"))
+        ao = _opt_float(row.get("away_odds"))
+        triple = (ho, do, ao) if (ho and do and ao and ho > 1.01 and do > 1.01 and ao > 1.01) else None
+        out[(date_str, home, away)] = {
+            "match_id": str(row.get("match_id") or "").strip() or None,
+            "kickoff_utc": str(row.get("kickoff_utc") or "").strip() or None,
+            "n_books": _opt_int(row.get("n_books")),
+            "sharp_1x2_odds": triple,
+            "btts_yes_odds": _opt_float(row.get("btts_yes")),
+            "over25_odds": _opt_float(row.get("over25")),
+        }
+    return out
+
+
+def parse_odds_1x2_steam_csv(csv_text: str) -> dict[str, list[float]]:
+    """Compute opening-to-current devigged 1X2 probability drift (steam) per `match_id`."""
+    reader = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
+    grouped: dict[str, list[tuple[list[float], list[float]]]] = {}
+    for row in reader:
+        mid = str(row.get("match_id") or "").strip()
+        if not mid:
+            continue
+        h = _opt_float(row.get("home"))
+        d = _opt_float(row.get("draw"))
+        a = _opt_float(row.get("away"))
+        ho = _opt_float(row.get("home_open"))
+        do = _opt_float(row.get("draw_open"))
+        ao = _opt_float(row.get("away_open"))
+        if not all(v is not None and v > 1.01 for v in (h, d, a, ho, do, ao)):
+            continue
+        try:
+            cur_p = devig_power((h, d, a))
+            opn_p = devig_power((ho, do, ao))
+        except ValueError:
+            continue
+        grouped.setdefault(mid, []).append((opn_p, cur_p))
+
+    steam: dict[str, list[float]] = {}
+    for mid, pairs in grouped.items():
+        deltas = [
+            round(median(cur[i] - opn[i] for opn, cur in pairs), 4)
+            for i in range(3)
+        ]
+        steam[mid] = deltas
+    return steam
+
+
+def estimate_corners_and_cards(
+    home_profile: TeamMatchdayProfile | None,
+    away_profile: TeamMatchdayProfile | None,
+    league_avgs: dict[str, float],
+) -> dict[str, Any]:
+    """Shrinkage-regularized Poisson expectations for match corners and cards."""
+    lg_cor_side = league_avgs.get("corners_per_match", 9.6) / 2.0
+    lg_card_side = league_avgs.get("cards_per_match", 4.2) / 2.0
+    prior_n = 5.0
+
+    def _shrink(val: float | None, n: int, prior: float) -> float:
+        if val is None or n <= 0:
+            return prior
+        return (val * n + prior * prior_n) / (n + prior_n)
+
+    hn = home_profile.matches if home_profile else 0
+    an = away_profile.matches if away_profile else 0
+
+    h_cor_f = _shrink(home_profile.corners_for_pg if home_profile else None, hn, lg_cor_side)
+    h_cor_a = _shrink(home_profile.corners_against_pg if home_profile else None, hn, lg_cor_side)
+    a_cor_f = _shrink(away_profile.corners_for_pg if away_profile else None, an, lg_cor_side)
+    a_cor_a = _shrink(away_profile.corners_against_pg if away_profile else None, an, lg_cor_side)
+
+    # Home corner advantage (~+7%) + opponent conceded rate
+    exp_cor_h = max(1.5, min(11.0, 0.5 * (h_cor_f + a_cor_a) * 1.07))
+    exp_cor_a = max(1.2, min(10.0, 0.5 * (a_cor_f + h_cor_a) * 0.93))
+    exp_cor_tot = exp_cor_h + exp_cor_a
+
+    h_cards_obs = (
+        (home_profile.yellow_cards_pg or 0.0) + (home_profile.red_cards_pg or 0.0)
+        if (home_profile and home_profile.yellow_cards_pg is not None)
+        else None
+    )
+    a_cards_obs = (
+        (away_profile.yellow_cards_pg or 0.0) + (away_profile.red_cards_pg or 0.0)
+        if (away_profile and away_profile.yellow_cards_pg is not None)
+        else None
+    )
+    exp_card_h = max(0.5, min(5.5, _shrink(h_cards_obs, hn, lg_card_side * 0.95)))
+    exp_card_a = max(0.5, min(5.5, _shrink(a_cards_obs, an, lg_card_side * 1.05)))
+    exp_card_tot = exp_card_h + exp_card_a
+
+    return {
+        "expected_corners": {
+            "home": round(exp_cor_h, 2),
+            "away": round(exp_cor_a, 2),
+            "total": round(exp_cor_tot, 2),
+            "over_8_5": round(_poisson_tail_over(exp_cor_tot, 8.5), 4),
+            "over_9_5": round(_poisson_tail_over(exp_cor_tot, 9.5), 4),
+            "over_10_5": round(_poisson_tail_over(exp_cor_tot, 10.5), 4),
+        },
+        "expected_cards": {
+            "home": round(exp_card_h, 2),
+            "away": round(exp_card_a, 2),
+            "total": round(exp_card_tot, 2),
+            "over_3_5": round(_poisson_tail_over(exp_card_tot, 3.5), 4),
+            "over_4_5": round(_poisson_tail_over(exp_card_tot, 4.5), 4),
+        },
+    }
+
+
+def fetch_open_matchday_catalog(timeout: float = 15.0) -> dict[str, Any]:
+    """Fetch `build_summary.json` (current season + all 100+ available competitions)."""
+    raw = _fetch_text(OPEN_MATCHDAY_SUMMARY_URL, timeout=timeout)
+    data = json.loads(raw)
+    season = validate_season(str(data.get("season") or "2627"))
+    leagues = []
+    for item in data.get("leagues") or []:
+        folder = str(item.get("folder") or "")
+        code = folder.split("/")[-1] if "/" in folder else folder
+        if not _LEAGUE_CODE_RE.match(code):
+            continue
+        leagues.append(
+            {
+                "code": code,
+                "name": POPULAR_LEAGUES.get(code, str(item.get("league") or code)),
+                "results": int(item.get("results") or 0),
+                "fixtures": int(item.get("fixtures") or 0),
+                "latest": str(item.get("latest") or ""),
+            }
+        )
+    return {
+        "season": season,
+        "generated_utc": data.get("generated_utc"),
+        "league_count": len(leagues),
+        "leagues": leagues,
+    }
+
+
+def fetch_league_bundle(
+    league_code: str,
+    *,
+    season: str | None = None,
+    timeout: float = 15.0,
+) -> dict[str, Any]:
+    """Fetch played results, upcoming fixtures, consensus odds, and steam for a competition."""
+    code = validate_league_code(league_code)
+    if season is None:
+        try:
+            catalog = fetch_open_matchday_catalog(timeout=timeout)
+            season_code = catalog["season"]
+        except Exception:
+            season_code = "2627"
+    else:
+        season_code = validate_season(season)
+
+    league_base = f"{OPEN_MATCHDAY_RAW_BASE}/data/{code}"
+    results_csv = _fetch_text(f"{league_base}/results_{season_code}.csv", timeout=timeout)
+    observations, profiles, league_avgs = parse_results_csv(results_csv, league_code=code)
+
+    fixtures: list[OpenMatchdayFixture] = []
+    try:
+        fixtures_csv = _fetch_text(f"{league_base}/fixtures_{season_code}.csv", timeout=timeout)
+        fixtures = parse_fixtures_csv(fixtures_csv)
+    except Exception:
+        fixtures = []
+
+    odds_map: dict[tuple[str, str, str], dict[str, Any]] = {}
+    try:
+        odds_csv = _fetch_text(f"{league_base}/odds_fixtures_{season_code}.csv", timeout=timeout)
+        odds_map = parse_odds_fixtures_csv(odds_csv)
+    except Exception:
+        odds_map = {}
+
+    steam_map: dict[str, list[float]] = {}
+    try:
+        odds_1x2_csv = _fetch_text(f"{league_base}/odds_1x2_{season_code}.csv", timeout=timeout)
+        steam_map = parse_odds_1x2_steam_csv(odds_1x2_csv)
+    except Exception:
+        steam_map = {}
+
+    enriched_fixtures: list[OpenMatchdayFixture] = []
+    for fx in fixtures:
+        od = odds_map.get((fx.date, fx.home, fx.away))
+        if od:
+            enriched_fixtures.append(
+                OpenMatchdayFixture(
+                    gw=fx.gw,
+                    date=fx.date,
+                    time=fx.time,
+                    home=fx.home,
+                    away=fx.away,
+                    kickoff_utc=od["kickoff_utc"] or fx.kickoff_utc,
+                    match_id=od["match_id"],
+                    n_books=od["n_books"],
+                    sharp_1x2_odds=od["sharp_1x2_odds"],
+                    btts_yes_odds=od["btts_yes_odds"],
+                    over25_odds=od["over25_odds"],
+                )
+            )
+        else:
+            enriched_fixtures.append(fx)
+
+    return {
+        "league_code": code,
+        "league_name": POPULAR_LEAGUES.get(code, code),
+        "season": season_code,
+        "observations": observations,
+        "profiles": profiles,
+        "league_avgs": league_avgs,
+        "fixtures": enriched_fixtures,
+        "steam_map": steam_map,
+    }
+
+
+def forecast_from_league_data(
+    league_code: str,
+    league_name: str,
+    season: str,
+    observations: Sequence[MatchObservation],
+    profiles: dict[str, TeamMatchdayProfile],
+    league_avgs: dict[str, float],
+    fixtures: Sequence[OpenMatchdayFixture],
+    steam_map: dict[str, list[float]] | None = None,
+    *,
+    limit: int = 12,
+    market_weight: float = 0.45,
+) -> dict[str, Any]:
+    """Pure offline-testable trainer + forecaster for an open-matchday league bundle."""
+    if len(observations) < 10:
+        raise ValueError(f"Need at least 10 played matches to train league models (got {len(observations)})")
+
+    latest_date = max(m.date for m in observations)
+    has_proxy_xg = any(m.home_xg is not None and m.away_xg is not None for m in observations)
+    dc = HybridXGDixonColes(
+        xg_weight=0.50 if has_proxy_xg else 0.0,
+        xi=0.0020,
+    ).fit(observations, as_of=latest_date)
+
+    pi = PiRatingsModel().fit(observations, as_of=latest_date)
+
+    # Prioritize upcoming fixtures with consensus odds first, then earliest kickoff dates
+    max_n = max(1, min(40, int(limit)))
+    upcoming = sorted(
+        fixtures,
+        key=lambda f: (0 if f.sharp_1x2_odds else 1, f.date, f.time, f.home),
+    )[:max_n]
+
+    steam_lookup = steam_map or {}
+    out_fixtures: list[dict[str, Any]] = []
+    for idx, fx in enumerate(upcoming, start=1):
+        hp = profiles.get(fx.home)
+        ap = profiles.get(fx.away)
+        inp = MatchForecastInput(
+            home=fx.home,
+            away=fx.away,
+            league=league_name,
+            sharp_1x2_odds=fx.sharp_1x2_odds,
+            market_weight=market_weight if fx.sharp_1x2_odds else 0.0,
+        )
+        pred = predict_match(inp, dc_model=dc, pi_model=pi)
+        cc = estimate_corners_and_cards(hp, ap, league_avgs)
+        steam = steam_lookup.get(fx.match_id or "", [])
+
+        out_fixtures.append(
+            {
+                "id": fx.match_id or f"{league_code}-{fx.date}-{idx}",
+                "gw": fx.gw,
+                "date": fx.date,
+                "time": fx.time,
+                "kickoff_utc": fx.kickoff_utc,
+                "league": league_name,
+                "league_code": league_code,
+                "home_team": fx.home,
+                "away_team": fx.away,
+                "n_books": fx.n_books,
+                "sharp_1x2_odds": list(fx.sharp_1x2_odds) if fx.sharp_1x2_odds else None,
+                "over25_odds": fx.over25_odds,
+                "btts_yes_odds": fx.btts_yes_odds,
+                "steam_1x2": steam,
+                "home_form": hp.recent_form if hp else "",
+                "away_form": ap.recent_form if ap else "",
+                "home_stats": {
+                    "matches": hp.matches,
+                    "gf_pg": hp.goals_for_pg,
+                    "ga_pg": hp.goals_against_pg,
+                    "proxy_xg_pg": hp.proxy_xg_for_pg,
+                    "shots_pg": hp.shots_for_pg,
+                    "corners_pg": hp.corners_for_pg,
+                    "cards_pg": hp.yellow_cards_pg,
+                    "over25_rate": hp.over25_rate,
+                    "btts_rate": hp.btts_rate,
+                }
+                if hp
+                else None,
+                "away_stats": {
+                    "matches": ap.matches,
+                    "gf_pg": ap.goals_for_pg,
+                    "ga_pg": ap.goals_against_pg,
+                    "proxy_xg_pg": ap.proxy_xg_for_pg,
+                    "shots_pg": ap.shots_for_pg,
+                    "corners_pg": ap.corners_for_pg,
+                    "cards_pg": ap.yellow_cards_pg,
+                    "over25_rate": ap.over25_rate,
+                    "btts_rate": ap.btts_rate,
+                }
+                if ap
+                else None,
+                "forecast": {
+                    "lambda_home": pred["final_xg"]["home"],
+                    "lambda_away": pred["final_xg"]["away"],
+                    "1x2": pred["calibrated_1x2"],
+                    "xpts": pred["xpts"],
+                    "model_components": pred["model_components"],
+                    "over_under": pred["markets"]["over_under"],
+                    "btts": pred["markets"]["btts"],
+                    "asian_handicap_home": pred["markets"]["asian_handicap_home"],
+                    "top_scores": pred["markets"]["top_scores"][:5],
+                    "uncertainty": pred["uncertainty"],
+                    "corners_cards": cc,
+                    "sources": pred["sources"],
+                },
+            }
+        )
+
+    return {
+        "source": f"open-matchday ({OPEN_MATCHDAY_REPO}) + QuantFoot Pro",
+        "league_code": league_code,
+        "league_name": league_name,
+        "season": season,
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "trained_matches": len(observations),
+        "latest_result_date": latest_date.isoformat(),
+        "proxy_xg_enabled": has_proxy_xg,
+        "fitted_rho": round(dc.rho, 4),
+        "fitted_home_advantage": round(dc.home_adv, 4),
+        "league_averages": league_avgs,
+        "count": len(out_fixtures),
+        "fixtures": out_fixtures,
+    }
+
+
+def forecast_open_matchday_league(
+    league_code: str,
+    *,
+    limit: int = 12,
+    market_weight: float = 0.45,
+    season: str | None = None,
+    timeout: float = 15.0,
+) -> dict[str, Any]:
+    """Fetch live `open-matchday` CSVs, fit DC + Bivariate Poisson + Pi-Ratings, and forecast fixtures."""
+    bundle = fetch_league_bundle(league_code, season=season, timeout=timeout)
+    return forecast_from_league_data(
+        bundle["league_code"],
+        bundle["league_name"],
+        bundle["season"],
+        bundle["observations"],
+        bundle["profiles"],
+        bundle["league_avgs"],
+        bundle["fixtures"],
+        bundle["steam_map"],
+        limit=limit,
+        market_weight=market_weight,
+    )
+
+
+def backtest_open_matchday_league(
+    league_code: str,
+    *,
+    min_train_matches: int = 50,
+    refit_every: int = 10,
+    season: str | None = None,
+    timeout: float = 15.0,
+) -> dict[str, Any]:
+    """Run strictly chronological walk-forward benchmark on real `open-matchday` league results."""
+    bundle = fetch_league_bundle(league_code, season=season, timeout=timeout)
+    obs = bundle["observations"]
+    if len(obs) <= min_train_matches:
+        raise ValueError(
+            f"League {bundle['league_code']} has {len(obs)} played matches, need > {min_train_matches}"
+        )
+    report = walk_forward_benchmark(
+        obs,
+        min_train=min_train_matches,
+        refit_every=refit_every,
+    )
+    return {
+        "source": f"open-matchday ({OPEN_MATCHDAY_REPO})",
+        "league_code": bundle["league_code"],
+        "league_name": bundle["league_name"],
+        "season": bundle["season"],
+        "total_results": len(obs),
+        "benchmark": report,
+    }

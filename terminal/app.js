@@ -259,7 +259,7 @@ function familyDetails(options, includeOdds = true) {
     groups.get(o.family).push(o);
   }
   return [...groups.entries()].map(([family, selections]) =>
-    '<details><summary>' + escapeHtml(family) + ' · ' + selections.length + ' seçim</summary><div class="scroll"><table><thead><tr><th>Seçim</th><th>Olasılık</th>' + (includeOdds ? '<th>Nesine oranı</th>' : '') + '</tr></thead><tbody>' +
+    '<details><summary>' + escapeHtml(family) + ' · ' + selections.length + ' seçim</summary><div class="scroll"><table><thead><tr><th>Seçim</th><th>Olasılık</th>' + (includeOdds ? '<th>Piyasa oranı</th>' : '') + '</tr></thead><tbody>' +
     selections.sort((a,b) => (b.p ?? -1) - (a.p ?? -1)).map(s => '<tr><td>' + escapeHtml(s.name) + '</td><td class="num">' + pct(s.p) + '</td>' + (includeOdds ? '<td class="num">' + display(s.odds) + '</td>' : '') + '</tr>').join("") +
     '</tbody></table></div></details>').join("");
 }
@@ -986,6 +986,121 @@ function applyLiveFixtures(payload) {
   renderBulletin();
 }
 
+function applyOpenMatchdayForecast(payload) {
+  const list = safeArray(payload?.fixtures).map(f => {
+    const fc = f.forecast || {};
+    const c1 = fc["1x2"] || {};
+    const ou = fc.over_under || {};
+    const bt = fc.btts || {};
+    const cc = fc.corners_cards || {};
+    const cor = cc.expected_corners || {};
+    const crd = cc.expected_cards || {};
+    const other = [
+      { name: "MS 1", family: "Maç sonucu", p: probability(c1.home), odds: f.sharp_1x2_odds?.[0] ?? null },
+      { name: "MS X", family: "Maç sonucu", p: probability(c1.draw), odds: f.sharp_1x2_odds?.[1] ?? null },
+      { name: "MS 2", family: "Maç sonucu", p: probability(c1.away), odds: f.sharp_1x2_odds?.[2] ?? null },
+      { name: "ÇŞ 1X", family: "Çifte şans", p: probability((c1.home ?? 0) + (c1.draw ?? 0)), odds: null },
+      { name: "ÇŞ X2", family: "Çifte şans", p: probability((c1.draw ?? 0) + (c1.away ?? 0)), odds: null },
+      { name: "KG Var", family: "Karşılıklı gol", p: probability(bt.yes), odds: f.btts_yes_odds ?? null },
+      { name: "KG Yok", family: "Karşılıklı gol", p: probability(bt.no), odds: null },
+      { name: "1,5 Üst", family: "Alt/Üst", p: probability(ou["1.5"]?.over), odds: null },
+      { name: "2,5 Üst", family: "Alt/Üst", p: probability(ou["2.5"]?.over), odds: f.over25_odds ?? null },
+      { name: "2,5 Alt", family: "Alt/Üst", p: probability(ou["2.5"]?.under), odds: null },
+      { name: "3,5 Alt", family: "Alt/Üst", p: probability(ou["3.5"]?.under), odds: null },
+      { name: "Korner 8,5 Üst", family: "Korner", p: probability(cor.over_8_5), odds: null },
+      { name: "Korner 9,5 Üst", family: "Korner", p: probability(cor.over_9_5), odds: null },
+      { name: "Korner 10,5 Üst", family: "Korner", p: probability(cor.over_10_5), odds: null },
+      { name: "Kart 3,5 Üst", family: "Kart", p: probability(crd.over_3_5), odds: null },
+      { name: "Kart 4,5 Üst", family: "Kart", p: probability(crd.over_4_5), odds: null },
+    ].filter(x => x.p !== null);
+    const top = topFamilies(other);
+    const hs = f.home_stats || {};
+    const as_ = f.away_stats || {};
+    const xp = fc.xpts || {};
+    const flags = [
+      fc.uncertainty?.tier ? "Güven profili: " + fc.uncertainty.tier + " (" + pct(fc.uncertainty.confidence_score) + ")" : "",
+      xp.home != null && xp.away != null ? "Beklenen Puan (xPTS): Ev " + display(xp.home) + " · Dep " + display(xp.away) : "",
+      cor.total != null ? "Beklenen Korner: " + display(cor.total) + " (Ev " + display(cor.home) + " · Dep " + display(cor.away) + ")" : "",
+      crd.total != null ? "Beklenen Kart: " + display(crd.total) + " (Ev " + display(crd.home) + " · Dep " + display(crd.away) + ")" : "",
+      f.n_books ? "Piyasa konsensüsü: " + f.n_books + " büro" : "Yalnızca lig içi model eğitimi (oran yok)",
+      fc.top_scores?.length ? "En olası skorlar: " + fc.top_scores.slice(0, 3).map(s => s.score + " (" + pct(s.prob) + ")").join(", ") : "",
+    ].filter(Boolean);
+    return {
+      code: String(f.id || ""),
+      name: f.home_team + " - " + f.away_team,
+      league: f.league || payload.league_name || "Open-Matchday",
+      timestamp: zonedTimestamp(f.kickoff_utc),
+      clock: [f.date, f.time].filter(Boolean).join(" "),
+      source: payload.source || "open-matchday + QuantFoot Pro",
+      xg: [num(fc.lambda_home), num(fc.lambda_away)],
+      outcome: [probability(c1.home), probability(c1.draw), probability(c1.away)],
+      top,
+      other,
+      primary: top[0]?.name || "",
+      primaryP: top[0]?.p ?? null,
+      adjusted: true,
+      research: {
+        teams: {
+          home: { form: f.home_form },
+          away: { form: f.away_form },
+        },
+        flags,
+      },
+      deep: {
+        teams: {
+          home: {
+            form: f.home_form,
+            n: hs.matches,
+            gf: hs.gf_pg,
+            ga: hs.ga_pg,
+            over25: hs.over25_rate,
+            btts: hs.btts_rate,
+          },
+          away: {
+            form: f.away_form,
+            n: as_.matches,
+            gf: as_.gf_pg,
+            ga: as_.ga_pg,
+            over25: as_.over25_rate,
+            btts: as_.btts_rate,
+          },
+        },
+      },
+      steam: safeArray(f.steam_1x2).map(num),
+      complete: true,
+    };
+  });
+  state.matches = list;
+  state.page = 0;
+  const leagues = [...new Set(list.map(m => m.league).filter(Boolean))].sort((a,b) => a.localeCompare(b,"tr"));
+  get("league").replaceChildren(new Option("Tüm ligler",""), ...leagues.map(l => new Option(l,l)));
+  get("status").value = "";
+  get("bulletin-source").textContent = (payload.league_name || payload.league_code) + " · " + payload.trained_matches + " maçla eğitildi (DC+BP+Pi)";
+  notice("bulletin", list.length
+    ? (payload.league_name || payload.league_code) + " (" + payload.trained_matches + " sezon maçı · ρ=" + display(payload.fitted_rho) + ") eğitildi ve " + list.length + " fikstür tahmin edildi. Ayrıntı için maça dokun."
+    : (payload.league_name || payload.league_code) + " için gelecek fikstür bulunamadı.");
+  renderBulletin();
+}
+
+async function loadOpenMatchday(button) {
+  const select = get("open-matchday-league");
+  const league = select ? select.value : "TUR_1_super-lig";
+  button.disabled = true;
+  if (select) select.disabled = true;
+  notice("bulletin", league + " sezon verileri çekiliyor ve Dixon-Coles + Bivariate Poisson + Pi-Ratings eğitiliyor…");
+  try {
+    const resp = await fetch("/api/open-matchday/forecast?league=" + encodeURIComponent(league) + "&limit=12");
+    const payload = await resp.json();
+    if (!resp.ok) throw new Error(payload?.error || "Open-Matchday lig tahmini alınamadı.");
+    applyOpenMatchdayForecast(payload);
+  } catch (error) {
+    notice("bulletin", error.message || "Open-Matchday bağlantısı başarısız.", true);
+  } finally {
+    button.disabled = false;
+    if (select) select.disabled = false;
+  }
+}
+
 async function openDay(day, button) {
   button.disabled = true;
   notice("bulletin", day + " canlı fikstürleri ve Pro tahminleri yükleniyor…");
@@ -1058,3 +1173,6 @@ get("local-coupons").onclick = async ()=>{
     renderCoupons(await readText("/api/reports/"+day+"/kupon","Bu güne ait yerel kupon yok."),day+" · Yerel QuantFoot");
   } catch (error) { notice("coupons",error.message,true); }
 };
+if (get("load-open-matchday")) {
+  get("load-open-matchday").onclick = event => loadOpenMatchday(event.currentTarget);
+}

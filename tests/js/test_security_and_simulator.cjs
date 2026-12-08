@@ -165,6 +165,12 @@ test("POST /api/predict returns Pro ensemble forecast and rejects bad inputs cle
 
     const badDate = await fetch(`${baseUrl}/api/live-fixtures?date=not-a-date`);
     assert.equal(badDate.status, 400);
+
+    const badLeague = await fetch(`${baseUrl}/api/open-matchday/forecast?league=../../etc/passwd`);
+    assert.equal(badLeague.status, 400);
+
+    const badLimit = await fetch(`${baseUrl}/api/open-matchday/forecast?league=TUR_1_super-lig&limit=999`);
+    assert.equal(badLimit.status, 400);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

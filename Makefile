@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test test-py test-js forecast backtest
+.PHONY: test test-py test-js forecast backtest open-matchday open-matchday-backtest
 
 test: test-py test-js
 
@@ -16,3 +16,9 @@ forecast:
 
 backtest:
 	PYTHONPATH=src $(PYTHON) scripts/backtest_karsilastir.py
+
+open-matchday:
+	PYTHONPATH=src $(PYTHON) scripts/open_matchday_tahmin.py --league $(or $(LEAGUE),TUR_1_super-lig) --limit 10
+
+open-matchday-backtest:
+	PYTHONPATH=src $(PYTHON) scripts/open_matchday_tahmin.py --league $(or $(LEAGUE),ENG_1_premier-league) --backtest

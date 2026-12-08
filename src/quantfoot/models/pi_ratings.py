@@ -8,6 +8,7 @@ Pure Python + ``math``, zero external dependencies.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import datetime as dt
 import math
 from typing import Any, Sequence
 
@@ -92,9 +93,16 @@ class PiRatingsModel:
         self.matches_processed += 1
         return err
 
-    def fit(self, matches: Sequence[MatchObservation], *, xg_blend: float = 0.45) -> "PiRatingsModel":
-        """Fit chronologically (oldest ``date`` first) using Goals + optional xG."""
-        ordered = sorted(matches, key=lambda m: m.date)
+    def fit(
+        self,
+        matches: Sequence[MatchObservation],
+        *,
+        as_of: dt.date | None = None,
+        xg_blend: float = 0.45,
+    ) -> "PiRatingsModel":
+        """Fit chronologically (oldest ``date`` first) strictly on matches ``<= as_of``."""
+        valid = [m for m in matches if as_of is None or m.date <= as_of]
+        ordered = sorted(valid, key=lambda m: m.date)
         totals: list[float] = []
         for m in ordered:
             hg = float(m.home_goals)

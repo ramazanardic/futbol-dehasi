@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data.live_fixtures import fetch_live_fixtures  # noqa: E402
+from quantfoot.data.open_matchday import (  # noqa: E402
+    POPULAR_LEAGUES,
+    fetch_open_matchday_catalog,
+    forecast_open_matchday_league,
+)
 from quantfoot.predictor import MatchForecastInput, predict_match  # noqa: E402
 
 
@@ -52,14 +57,17 @@ def handle_predict(payload: dict[str, Any]) -> dict[str, Any]:
         if all(1.01 < v < 100.0 for v in vals):
             sharp_tuple = (vals[0], vals[1], vals[2])
 
+    rho_val = _opt_float(payload.get("rho"), -0.25, 0.20)
+    l3_val = _opt_float(payload.get("bivariate_lambda3"), 0.0, 0.40)
+
     inp = MatchForecastInput(
         home=home,
         away=away,
         league=str(payload.get("league") or "")[:80],
         home_xg=adj_h,
         away_xg=adj_a,
-        rho=_opt_float(payload.get("rho"), -0.25, 0.20) or -0.10,
-        bivariate_lambda3=_opt_float(payload.get("bivariate_lambda3"), 0.0, 0.40) or 0.10,
+        rho=-0.10 if rho_val is None else rho_val,
+        bivariate_lambda3=0.10 if l3_val is None else l3_val,
         neutral=bool(payload.get("neutral", False)),
         home_elo=home_elo,
         away_elo=away_elo,
@@ -88,6 +96,23 @@ def main() -> int:
         if cmd == "live-fixtures":
             date_iso = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
             res = fetch_live_fixtures(date_iso=date_iso)
+            print(json.dumps(res, ensure_ascii=False))
+            return 0
+        if cmd == "open-matchday-leagues":
+            try:
+                res = fetch_open_matchday_catalog()
+            except Exception:
+                res = {
+                    "season": "2627",
+                    "league_count": len(POPULAR_LEAGUES),
+                    "leagues": [{"code": k, "name": v} for k, v in POPULAR_LEAGUES.items()],
+                }
+            print(json.dumps(res, ensure_ascii=False))
+            return 0
+        if cmd == "open-matchday-forecast":
+            league_code = sys.argv[2] if len(sys.argv) > 2 else "TUR_1_super-lig"
+            limit = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 12
+            res = forecast_open_matchday_league(league_code, limit=limit)
             print(json.dumps(res, ensure_ascii=False))
             return 0
         print(json.dumps({"error": f"unknown command: {cmd}"}))
