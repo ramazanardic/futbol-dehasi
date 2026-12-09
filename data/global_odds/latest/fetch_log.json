@@ -1,9 +1,9 @@
 {
-  "fetched_utc": "2026-12-09T18:44:06.612792Z",
-  "mode": "full",
-  "fixtures_seen": 32,
+  "fetched_utc": "2026-12-09T23:34:34.433992Z",
+  "mode": "light_4.0h",
+  "fixtures_seen": 14,
   "leagues_ok": 11,
-  "priced_fresh": 31,
+  "priced_fresh": 0,
   "odds_api_count": 0,
   "total_stored": 31
 }
