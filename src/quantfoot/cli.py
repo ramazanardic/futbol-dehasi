@@ -255,8 +255,9 @@ def _cmd_analyze(args: argparse.Namespace) -> None:
         weibull_count_pmf(mu_g, 1.08, max_n=8, alpha_table=alpha_w),
         theta=-0.20,
     )
-    mat_blend = 0.28 * mat_g + 0.28 * mat_kal + 0.20 * mat_gas + 0.12 * mat_b + 0.12 * mat_w
-    mat_blend /= np.sum(mat_blend)
+    mat_blend = _blend_score_matrices(
+        (mat_g, mat_kal, mat_gas, mat_b, mat_w), (0.28, 0.28, 0.20, 0.12, 0.12)
+    )
 
     priced = price_all_markets(mat_blend)
     exp_sot_h, exp_sot_a = gap_sot.expected_stats(home, away, div=args.league)
@@ -363,6 +364,19 @@ def _intl_comp_weight(tournament: str) -> float:
     return 1.0
 
 
+def _blend_score_matrices(
+    matrices: tuple[np.ndarray, ...], weights: tuple[float, ...]
+) -> np.ndarray:
+    """Blend score distributions with different supports, aligned by score."""
+    rows = max(m.shape[0] for m in matrices)
+    cols = max(m.shape[1] for m in matrices)
+    blended = np.zeros((rows, cols), dtype=float)
+    for weight, matrix in zip(weights, matrices, strict=True):
+        r, c = matrix.shape
+        blended[:r, :c] += weight * matrix
+    return blended / blended.sum()
+
+
 def _ou_share(mat: np.ndarray, line: float) -> float:
     """Over share of a two-way O/U market, push excluded (whole-goal lines)."""
     p_over, p_under = over_under_probability(mat, line)
@@ -378,8 +392,7 @@ def _score_live_fixture(
     portfolio_candidates: list[dict],
 ) -> None:
     """Evaluate steam, Bayesian log-odds blend, multi-market +EV, and Baker-McHale Kelly on a live fixture."""
-    mat = sum(w * m for w, m in zip(weights, sub_mats))
-    mat /= np.sum(mat)
+    mat = _blend_score_matrices(sub_mats, weights)
 
     sub_1x2 = np.vstack([
         [float(np.sum(np.tril(m, -1))), float(np.sum(np.diag(m))), float(np.sum(np.triu(m, 1)))]

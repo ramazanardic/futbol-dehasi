@@ -911,8 +911,22 @@ def analyze_exact_scores(
         home_1h_urgency_shift=h_shift,
         away_1h_urgency_shift=a_shift,
     )
-    if ft_dist:
-        dist_map = {str(k): float(v) for k, v in ft_dist.items() if float(v) > 0}
+    supplied_dist = ft_dist is not None
+    if supplied_dist:
+        dist_map: dict[str, float] = {}
+        for key, raw in ft_dist.items():
+            label = re.fullmatch(r"([0-9]+)[:-]([0-9]+)", str(key).strip())
+            p = _flt(raw)
+            if label is None or p is None or not 0.0 <= p <= 1.0:
+                return None
+            score = f"{int(label[1])}-{int(label[2])}"
+            if score in dist_map and not math.isclose(dist_map[score], p, abs_tol=1e-12, rel_tol=0.0):
+                return None
+            dist_map[score] = p
+        dist_map = {score: p for score, p in dist_map.items() if p > 0.0}
+        supplied_mass = math.fsum(dist_map.values())
+        if not 0.0 < supplied_mass <= 1.0 + 1e-3:
+            return None
     else:
         joint = bundle.joint
         assert joint is not None

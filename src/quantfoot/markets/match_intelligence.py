@@ -29,6 +29,7 @@ import re
 from typing import Any, Mapping
 import unicodedata
 
+from quantfoot.data.protected_team_names import madrid_team_identity
 from quantfoot.markets.lineup_xg import (
     LineupShock,
     RefereeProfile,
@@ -105,7 +106,11 @@ def _norm_team(name: str) -> str:
 
 
 def _match_team_name(query: str, candidates: Mapping[str, Any], min_sim: float = 0.68) -> str | None:
-    """Fuzzy-match a Nesine/ESPN team name against football-data season CSV team keys."""
+    """Fuzzy-match a team name against season CSV team keys."""
+    protected = madrid_team_identity(query)
+    if protected is not None:
+        exact = [key for key in candidates if madrid_team_identity(key) == protected]
+        return exact[0] if len(exact) == 1 else None
     nq = _norm_team(query)
     if not nq:
         return None
@@ -113,6 +118,8 @@ def _match_team_name(query: str, candidates: Mapping[str, Any], min_sim: float =
     best_s = 0.0
     qt = set(nq.split())
     for k in candidates:
+        if madrid_team_identity(k) is not None:
+            continue
         nk = _norm_team(k)
         if not nk:
             continue

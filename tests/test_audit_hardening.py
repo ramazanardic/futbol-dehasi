@@ -322,6 +322,36 @@ class TestRulesAndEvaluationHardening(unittest.TestCase):
         self.assertIsNotNone(t_utc)
         self.assertLess(t_tsi, t_utc)
 
+    def test_protected_madrid_names_and_research_offer_binding(self) -> None:
+        from quantfoot.data.protected_team_names import madrid_team_identity, protected_team_score
+        from quantfoot.evaluation.research_binding import match_basis, selection_basis
+
+        self.assertEqual(madrid_team_identity("Atl. Madrid"), ("atletico madrid", "first"))
+        self.assertEqual(madrid_team_identity("Real Madrid Castilla"), ("real madrid", "b"))
+        self.assertEqual(protected_team_score("Ath Madrid", "Atlético Madrid"), 1.0)
+        self.assertEqual(protected_team_score("Ath Madrid", "Real Madrid"), 0.0)
+        self.assertEqual(protected_team_score("Atl Madrid", "Atl Madrid B"), 0.0)
+        self.assertIsNone(protected_team_score("Arsenal", "Chelsea"))
+
+        base_match = {
+            "code": "101",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "league": "Premier League",
+            "kickoff_iso": "2026-12-08T20:00:00+03:00",
+            "selections": [{"key": "ms1", "name": "MS 1", "market": "1x2", "selection": "1", "odds": 1.9, "fair_prob": 0.5}],
+            "offered_selections": [{"key": "ms1", "name": "MS 1", "market": "1x2", "selection": "1", "odds": 1.9}],
+        }
+        changed_offer = {
+            **base_match,
+            "offered_selections": [{"key": "ms1", "name": "MS 1", "market": "1x2", "selection": "1", "odds": 2.1}],
+        }
+        b1, b2 = match_basis(base_match), match_basis(changed_offer)
+        self.assertIsNotNone(b1)
+        self.assertNotEqual(b1, b2)
+        self.assertNotEqual(selection_basis(base_match, "ms1"), selection_basis(changed_offer, "ms1"))
+
 
 if __name__ == "__main__":
     unittest.main()
+
