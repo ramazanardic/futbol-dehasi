@@ -14,6 +14,20 @@ const bridgeScript = path.join(rootDir, "scripts", "api_bridge.py");
 
 const liveCache = new Map();
 const LIVE_CACHE_TTL_MS = 3 * 60 * 1000;
+const LIVE_CACHE_MAX_ENTRIES = 64;
+
+function setBoundedCache(cache, key, value, maxEntries, ttlMs) {
+  const now = Date.now();
+  if (cache.has(key)) cache.delete(key);
+  cache.set(key, { at: now, data: value });
+  for (const [k, entry] of cache) {
+    if (now - entry.at >= ttlMs) cache.delete(k);
+  }
+  while (cache.size > maxEntries) {
+    const oldestKey = cache.keys().next().value;
+    cache.delete(oldestKey);
+  }
+}
 
 function runPythonBridge(args, stdinText, timeoutMs = 15000) {
   return new Promise((resolve, reject) => {
@@ -95,7 +109,7 @@ app.get("/api/live-fixtures", async (req, res) => {
   try {
     const args = rawDate ? ["live-fixtures", rawDate] : ["live-fixtures"];
     const data = await runPythonBridge(args, "", 25000);
-    liveCache.set(cacheKey, { at: Date.now(), data });
+    setBoundedCache(liveCache, cacheKey, data, LIVE_CACHE_MAX_ENTRIES, LIVE_CACHE_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
     res.status(502).json({ error: err.message || "Live fixtures fetch failed" });
@@ -103,6 +117,7 @@ app.get("/api/live-fixtures", async (req, res) => {
 });
 
 const OPEN_MATCHDAY_TTL_MS = 10 * 60 * 1000;
+const OPEN_MATCHDAY_MAX_ENTRIES = 160;
 const openMatchdayCache = new Map();
 
 app.get("/api/open-matchday/leagues", async (_req, res) => {
@@ -113,7 +128,7 @@ app.get("/api/open-matchday/leagues", async (_req, res) => {
   }
   try {
     const data = await runPythonBridge(["open-matchday-leagues"], "", 20000);
-    openMatchdayCache.set("__leagues__", { at: Date.now(), data });
+    setBoundedCache(openMatchdayCache, "__leagues__", data, OPEN_MATCHDAY_MAX_ENTRIES, OPEN_MATCHDAY_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
     res.status(502).json({ error: err.message || "Open-Matchday league catalog fetch failed" });
@@ -145,7 +160,7 @@ app.get("/api/open-matchday/forecast", async (req, res) => {
       "",
       35000
     );
-    openMatchdayCache.set(cacheKey, { at: Date.now(), data });
+    setBoundedCache(openMatchdayCache, cacheKey, data, OPEN_MATCHDAY_MAX_ENTRIES, OPEN_MATCHDAY_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
     res.status(502).json({ error: err.message || "Open-Matchday league forecast failed" });
@@ -167,7 +182,7 @@ app.get("/api/open-matchday/backtest", async (req, res) => {
   }
   try {
     const data = await runPythonBridge(["open-matchday-backtest", rawLeague], "", 45000);
-    openMatchdayCache.set(cacheKey, { at: Date.now(), data });
+    setBoundedCache(openMatchdayCache, cacheKey, data, OPEN_MATCHDAY_MAX_ENTRIES, OPEN_MATCHDAY_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
     res.status(502).json({ error: err.message || "Open-Matchday league backtest failed" });

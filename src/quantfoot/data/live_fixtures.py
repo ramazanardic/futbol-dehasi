@@ -23,10 +23,9 @@ from quantfoot.data.elo_context import (
     load_local_absences,
     resolve_clubelo_rating,
 )
-from quantfoot.data.shot_xg_lineup import parse_clubelo_csv
 from quantfoot.predictor import MatchForecastInput, predict_match
 
-ALLOWED_HOSTS = frozenset({"site.api.espn.com", "api.clubelo.com"})
+ALLOWED_HOSTS = frozenset({"site.api.espn.com"})
 USER_AGENT = "QuantFoot-Pro/2.0 (+https://github.com/futbol-dehasi)"
 
 DEFAULT_LEAGUES: tuple[tuple[str, str], ...] = (
@@ -286,13 +285,3 @@ def fetch_live_fixtures(
         "count": len(all_fixtures),
         "fixtures": all_fixtures,
     }
-
-
-def fetch_clubelo_ratings(*, date_iso: str | None = None, timeout: float = 3.5) -> dict[str, float]:
-    """Fetch ClubElo CSV ratings (returns empty dict gracefully if unreachable)."""
-    day = date_iso if (date_iso and re.match(r"^\d{4}-\d{2}-\d{2}$", date_iso)) else dt.datetime.now(dt.timezone.utc).date().isoformat()
-    for scheme in ("https", "http"):
-        raw = _safe_fetch_text(f"{scheme}://api.clubelo.com/{day}", timeout=timeout)
-        if raw and "Club,Country" in raw:
-            return parse_clubelo_csv(raw)
-    return {}

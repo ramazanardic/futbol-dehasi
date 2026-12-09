@@ -64,6 +64,11 @@ def fetch(day: dt.date | None = None, out: Path = RATINGS) -> int:
 
 def calibrate(archive: Path = ARCHIVE, out: Path = TABLE) -> dict:
     import pandas as pd
+
+    if not archive.exists():
+        raise FileNotFoundError(
+            f"Elo calibration archive not found at {archive}. Pass a CSV with HomeElo, AwayElo, FTResult via --archive."
+        )
     d = pd.read_csv(archive, low_memory=False, usecols=["HomeElo", "AwayElo", "FTResult"]).dropna()
     d = d[d["FTResult"].isin(["H", "D", "A"])]
     diff = (d["HomeElo"] - d["AwayElo"]).clip(-CLIP, CLIP)
@@ -108,30 +113,42 @@ def ratings() -> dict[str, float]:
 
 
 def match_view(m: dict) -> dict | None:
-    """{name: probability} for the 1X2 / double-chance bets of a Nesine match, or None (club not rated)."""
-    import wiki_gecmis as wg  # lazy: the cloud fetch needs only requests
+    """{name: probability} for the 1X2 / double-chance bets of a match, or None (club not rated)."""
+    from quantfoot.data.elo_context import resolve_clubelo_rating
+
     rt = ratings()
     if not rt:
         return None
-    names = {k: k for k in rt}
-    h, a = wg.match_team(m["home"], names), wg.match_team(m["away"], names)
-    if not h or not a or h == a:
+    lower_map = {k.strip().casefold(): v for k, v in rt.items()}
+    home_raw = str(m.get("home") or "").strip()
+    away_raw = str(m.get("away") or "").strip()
+    h_elo = resolve_clubelo_rating(home_raw, lower_map)
+    a_elo = resolve_clubelo_rating(away_raw, lower_map)
+    if h_elo is None or a_elo is None or home_raw.casefold() == away_raw.casefold():
         return None
-    p = probs_1x2(rt[h] - rt[a])
+    p = probs_1x2(h_elo - a_elo)
     if p is None:
         return None
     p1, px, p2 = p
-    return {"MS 1": p1, "MS 0": px, "MS 2": p2, "ÇŞ 1X": p1 + px, "ÇŞ 12": p1 + p2, "ÇŞ X2": px + p2,
-            "_clubs": f"{h} {rt[h]:.0f} – {a} {rt[a]:.0f}"}
+    return {
+        "MS 1": p1,
+        "MS 0": px,
+        "MS 2": p2,
+        "ÇŞ 1X": p1 + px,
+        "ÇŞ 12": p1 + p2,
+        "ÇŞ X2": px + p2,
+        "_clubs": f"{home_raw} {h_elo:.0f} – {away_raw} {a_elo:.0f}",
+    }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--kalibre", action="store_true")
+    ap.add_argument("--archive", type=Path, default=ARCHIVE, help="Optional CSV with HomeElo, AwayElo, FTResult")
     ap.add_argument("--cek", action="store_true")
     args = ap.parse_args()
     if args.kalibre:
-        t = calibrate()
+        t = calibrate(archive=args.archive)
         print(f"Elo -> 1X2 tablosu: {t['n']} maç, {len(t['rows'])} aralık -> {TABLE}")
     if args.cek:
         print(f"Club Elo: {fetch()} kulüp -> {RATINGS}")

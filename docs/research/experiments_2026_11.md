@@ -5,7 +5,7 @@ Hepsi örneklem dışıdır ve `arsiv_kod/research_experiments.py` ile yeniden �
 
 ## 1. Modeller piyasaya bilgi katıyor mu? — Hayır
 
-`research_experiments.py cache` + `pool` · ayrıntı: [pooling_test.md](../../reports/research/pooling_test.md)
+`research_experiments.py cache` + `pool` · arşiv kaydı: `reports/research/pooling_test.md` (arşivlendi)
 
 İleri-yürüyen backtest (her sezon yalnızca önceki verilerle yeniden eğitim), 16.423 test maçı,
 9 lig, 2021-08 – 2026-09. Model ile Bet365'in marjsız fiyatı logaritmik havuzda birleştirildi.
@@ -21,7 +21,7 @@ Bu, Pitcan (2026, arXiv:2608.11505) bulgusunun bu repo verisinde bağımsız tek
 
 ## 2. Dinlenme günü piyasanın ötesinde bilgi taşıyor mu? — Pratikte hayır
 
-`research_experiments.py rest` · ayrıntı: [rest_days.md](../../reports/research/rest_days.md)
+`research_experiments.py rest` · arşiv kaydı: `reports/research/rest_days.md` (arşivlendi)
 
 51.245 test maçı (2021-07+). Piyasa logitlerine dinlenme özellikleri eklenince maç başı log-olabilirlik
 kazancı +0.00009 (%95 GA +0.00003 – +0.00016): istatistiksel olarak anlamlı ama log-loss
@@ -30,7 +30,7 @@ dinlenme eksik ölçülüyor; daha iyi fikstür verisiyle tekrar edilebilir.
 
 ## 3. Keskin–yumuşak oran farkı — Evet, güçlü kanıt
 
-`research_experiments.py sharp-soft` · ayrıntı: [sharp_soft.md](../../reports/research/sharp_soft.md)
+`research_experiments.py sharp-soft` · arşiv kaydı: `reports/research/sharp_soft.md` (arşivlendi)
 
 `tipsaudit.csv`, 7.348 maç (2026-06 – 2026-10). Kural: marjsız Pinnacle açılış olasılığı × en iyi
 yumuşak oran − 1 ≥ eşik.
@@ -55,7 +55,7 @@ Canlı karşılaştırma ESPN (DraftKings) ile yapılır: `scripts/nesine_global
 
 ## 4. Türev pazarların kalibrasyonu (piyasaya sabitlenmiş motor)
 
-`research_experiments.py derivative` · ayrıntı: [derivative_calibration.md](../../reports/research/derivative_calibration.md)
+`research_experiments.py derivative` · arşiv kaydı: `reports/research/derivative_calibration.md` (arşivlendi)
 
 12.000 rastgele maç (2022-07+). Gol beklentisi Bet365 marjsız 1X2 + 2.5 Alt/Üst'e uydurulup türev
 olasılıklar ortak tensörden hesaplandı. Piyasanın kendisi kalibre (2.5 Üst: piyasa %50.9, gerçekleşen
@@ -75,7 +75,7 @@ bkz. §5.
 
 ## 5. Gol dağılımı rejiminin yeniden kalibrasyonu
 
-`research_experiments.py calibrate-regime` · ayrıntı: [regime_calibration.md](../../reports/research/regime_calibration.md)
+`research_experiments.py calibrate-regime` · arşiv kaydı: `reports/research/regime_calibration.md` (arşivlendi)
 
 ν (COM-Poisson) × ρ (Dixon-Coles) × κ (ortak tempo) ızgarası yalnızca kalibrasyon döneminde
 (2019-07 – 2022-07, 2.500 maç) tarandı; en iyisi **ν = 1.0, ρ = −0.03, κ = 0** (eski: 1.10 / −0.07 / 0).

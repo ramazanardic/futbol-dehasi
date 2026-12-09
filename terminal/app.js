@@ -1387,10 +1387,6 @@ async function openDay(day, button) {
       const resp = await fetch("/api/live-fixtures?date=" + encodeURIComponent(day));
       if (resp.ok) {
         const payload = await resp.json();
-        if (payload && Array.isArray(payload.fixtures) && payload.fixtures.length > 0) {
-          applyLiveFixtures(payload);
-          return;
-        }
         if (payload && Array.isArray(payload.fixtures)) {
           applyLiveFixtures(payload);
           return;

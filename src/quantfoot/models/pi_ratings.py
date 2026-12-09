@@ -12,6 +12,7 @@ import datetime as dt
 import math
 from typing import Any, Sequence
 
+from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.models.xg_dixon_coles import MatchObservation, derive_markets_from_matrix, score_matrix
 
 
@@ -33,10 +34,10 @@ def _weighted_error(error: float, c: float = 3.0) -> float:
 class PiRatingsModel:
     """Constantinou & Fenton (2013) Home/Away Pi-Rating system for football."""
 
-    lam: float = 0.035
-    gamma: float = 0.70
-    c: float = 3.0
-    base_total_goals: float = 2.65
+    lam: float = DEFAULT_CONFIG.pi_ratings.lam
+    gamma: float = DEFAULT_CONFIG.pi_ratings.gamma
+    c: float = DEFAULT_CONFIG.pi_ratings.c
+    base_total_goals: float = DEFAULT_CONFIG.pi_ratings.base_total_goals
     home_ratings: dict[str, float] = field(default_factory=dict)
     away_ratings: dict[str, float] = field(default_factory=dict)
     matches_processed: int = 0
@@ -98,9 +99,13 @@ class PiRatingsModel:
         matches: Sequence[MatchObservation],
         *,
         as_of: dt.date | None = None,
-        xg_blend: float = 0.45,
+        xg_blend: float = DEFAULT_CONFIG.pi_ratings.xg_blend,
     ) -> "PiRatingsModel":
         """Fit chronologically (oldest ``date`` first) strictly on matches ``<= as_of``."""
+        self.home_ratings = {}
+        self.away_ratings = {}
+        self.matches_processed = 0
+        self.base_total_goals = DEFAULT_CONFIG.pi_ratings.base_total_goals
         valid = [m for m in matches if as_of is None or m.date <= as_of]
         ordered = sorted(valid, key=lambda m: m.date)
         totals: list[float] = []

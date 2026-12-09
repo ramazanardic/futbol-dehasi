@@ -317,7 +317,6 @@
       const m = CURRENT_DAY.matches.find((x) => x.code === code);
       if (!m) return;
       const r = m.research || {};
-      const dossierUrl = `https://github.com/ramazanardic/futbol-dehasi/blob/main/reports/daily/${encodeURIComponent(CURRENT_DAY.date)}/mac_dosyalari/${encodeURIComponent(m.code)}.md`;
       const flagsHtml = (m.flags || []).length
         ? `<div style="margin:10px 0;padding:10px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.84rem;">⚠ ${m.flags.map(esc).join(" · ")}</div>`
         : "";
@@ -329,7 +328,7 @@
           <div>
             <div class="muted" style="font-size:0.8rem;">${esc(m.kickoff)} · ${esc(m.league)}</div>
             <h2 style="margin:4px 0;">${esc(m.home)} - ${esc(m.away)}</h2>
-            <div>${tierBadge(m)} · xG: <strong>${m.mu_home != null && m.mu_away != null ? `${fmtNum(m.mu_home, 2)} - ${fmtNum(m.mu_away, 2)}` : "-"}</strong> · <a href="${esc(dossierUrl)}" target="_blank" rel="noopener">Tam Maç Dosyası (GitHub) ↗</a></div>
+            <div>${tierBadge(m)} · xG: <strong>${m.mu_home != null && m.mu_away != null ? `${fmtNum(m.mu_home, 2)} - ${fmtNum(m.mu_away, 2)}` : "-"}</strong> · <a href="/terminal/">QuantFoot Pro Terminali ↗</a></div>
           </div>
           <button class="close-btn" id="closeModalBtn">Kapat</button>
         </div>

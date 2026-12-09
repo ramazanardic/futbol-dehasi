@@ -794,7 +794,11 @@ def forecast_from_league_data(
                     "gf_pg": hp.goals_for_pg,
                     "ga_pg": hp.goals_against_pg,
                     "proxy_xg_pg": hp.proxy_xg_for_pg,
-                    "finishing_delta": round(hp.goals_for_pg - hp.proxy_xg_for_pg, 2),
+                    "finishing_delta": (
+                        round(hp.goals_for_pg - hp.proxy_xg_for_pg, 2)
+                        if hp.proxy_xg_for_pg is not None
+                        else None
+                    ),
                     "shots_pg": hp.shots_for_pg,
                     "corners_pg": hp.corners_for_pg,
                     "cards_pg": hp.yellow_cards_pg,
@@ -808,7 +812,11 @@ def forecast_from_league_data(
                     "gf_pg": ap.goals_for_pg,
                     "ga_pg": ap.goals_against_pg,
                     "proxy_xg_pg": ap.proxy_xg_for_pg,
-                    "finishing_delta": round(ap.goals_for_pg - ap.proxy_xg_for_pg, 2),
+                    "finishing_delta": (
+                        round(ap.goals_for_pg - ap.proxy_xg_for_pg, 2)
+                        if ap.proxy_xg_for_pg is not None
+                        else None
+                    ),
                     "shots_pg": ap.shots_for_pg,
                     "corners_pg": ap.corners_for_pg,
                     "cards_pg": ap.yellow_cards_pg,

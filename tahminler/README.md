@@ -23,8 +23,8 @@ Her yapay zekâ **yalnız kendi klasörüne** yazar; başkasının klasörüne d
   `QUANTFOOT_AI=<klasör> python scripts/gunluk_kupon.py --tarih <gün>` (sarmalayıcı: `scripts/gunluk_tahmin.py` +
   `scripts/ai_cikti_dogrula.py` sert kural kilidi), kasa koruma planı:
   `QUANTFOOT_AI=<klasör> python scripts/kasa_koruma.py --tarih <gün> --kasa <TL>`, öz-denetim:
-  `QUANTFOOT_AI=<klasör> python scripts/oz_gelistirme.py`, ortak maç araştırması:
-  [docs/ORTAK_ARASTIRMA.md](../docs/ORTAK_ARASTIRMA.md).
+  `QUANTFOOT_AI=<klasör> python scripts/oz_gelistirme.py`, mimari ve rehber:
+  [docs/REHBER.md](../docs/REHBER.md) · [docs/MIMARI_VE_MODELLER.md](../docs/MIMARI_VE_MODELLER.md).
 - **Sistem yalnız kullanıcı sorduğunda çalışır**; otomatik zamanlanmış analiz yoktur. Kullanıcı hangi yapay zekâya
   sorduysa o yapay zekâ araştırır ve yazar. Sabah raporu, Windows kupon izleyicisi (`QuantFoot\KuponIzle`) ve diğer
   zamanlanmış futbol işleri emekliye ayrılmıştır. Analiz, oran yenileme, kupon kontrolü ve sonuç arşivi yalnız istek
@@ -41,8 +41,8 @@ Her yapay zekâ **yalnız kendi klasörüne** yazar; başkasının klasörüne d
 
 ## Günlük kupon (güncel bağlayıcı kurallar — her yapay zekâ aynısını yapar)
 
-Tek bağlayıcı kural kaynağı: **[KURALLAR.md](../KURALLAR.md)** · adım adım rehber: **[KUPON_REHBERI.md](../KUPON_REHBERI.md)** ·
-ortak sistem: [docs/ORTAK_SISTEM.md](../docs/ORTAK_SISTEM.md). Özetle:
+Tek bağlayıcı kural kaynağı: **[AGENTS.md](../AGENTS.md)** · kullanım rehberi: **[docs/REHBER.md](../docs/REHBER.md)** ·
+mimari: **[docs/MIMARI_VE_MODELLER.md](../docs/MIMARI_VE_MODELLER.md)**. Özetle:
 
 - Düzeltilmiş **P ≥ 0,70**, bacak başına Nesine oranı **≥ 1,20** (bacak başına oran tavanı ve toplam oran tavanı yok — 4 Ara).
 - **2–5 bacak** (gerekçeliyse en çok **6**); tek maçlık banko yok; maç başına tek bacak (`mac_limit = 1`), bir maç en çok tek kupona girer.

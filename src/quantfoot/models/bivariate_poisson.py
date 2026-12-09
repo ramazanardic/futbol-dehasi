@@ -21,6 +21,7 @@ import datetime as dt
 import math
 from typing import Any, Sequence
 
+from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.models.xg_dixon_coles import (
     DEFAULT_MAX_GOALS,
     MatchObservation,
@@ -34,6 +35,38 @@ def _poisson_pmf(lam: float, k: int) -> float:
     if k < 0:
         return 0.0
     return math.exp(-lam + k * math.log(lam) - math.lgamma(k + 1))
+
+
+def bivariate_poisson_cell_prob(
+    lambda_home: float,
+    lambda_away: float,
+    home_goals: int,
+    away_goals: int,
+    *,
+    lambda3: float = 0.12,
+    diag_inflation: float = 0.0,
+) -> float:
+    """Compute exact single-cell Bivariate Poisson PMF ``P(H=h, A=a)`` in O(min(h, a))."""
+    h = max(0, int(home_goals))
+    a = max(0, int(away_goals))
+    lh = max(0.05, float(lambda_home))
+    la = max(0.05, float(lambda_away))
+    l3 = max(0.0, min(float(lambda3), 0.70 * min(lh, la)))
+    l1 = max(0.01, lh - l3)
+    l2 = max(0.01, la - l3)
+    p_diag = max(0.0, min(0.25, float(diag_inflation)))
+
+    lim = min(h, a)
+    val = 0.0
+    for k in range(lim + 1):
+        val += _poisson_pmf(l1, h - k) * _poisson_pmf(l2, a - k) * _poisson_pmf(l3, k)
+    if p_diag > 0.0:
+        if h == a:
+            diag_mean = max(0.25, math.sqrt(lh * la))
+            val = (1.0 - p_diag) * val + p_diag * _poisson_pmf(diag_mean, h)
+        else:
+            val = (1.0 - p_diag) * val
+    return max(0.0, val)
 
 
 def bivariate_poisson_matrix(
@@ -122,18 +155,18 @@ def estimate_tempo_covariance(matches: Sequence[MatchObservation]) -> float:
 class BivariatePoissonModel:
     """Time-decayed Hybrid Goals+xG Bivariate Poisson match model."""
 
-    xg_weight: float = 0.60
-    time_decay_xi: float = 0.0018
-    reg_lambda: float = 0.06
-    goal_cap: float = 4.5
-    max_goals: int = DEFAULT_MAX_GOALS
+    xg_weight: float = DEFAULT_CONFIG.bivariate_poisson.xg_weight
+    time_decay_xi: float = DEFAULT_CONFIG.bivariate_poisson.time_decay_xi
+    reg_lambda: float = DEFAULT_CONFIG.bivariate_poisson.reg_lambda
+    goal_cap: float = DEFAULT_CONFIG.bivariate_poisson.goal_cap
+    max_goals: int = DEFAULT_CONFIG.bivariate_poisson.max_goals
 
     attack: dict[str, float] | None = None
     defense: dict[str, float] | None = None
-    home_adv: float = 0.24
-    intercept: float = 0.22
-    lambda3: float = 0.12
-    diag_inflation: float = 0.02
+    home_adv: float = DEFAULT_CONFIG.bivariate_poisson.home_adv
+    intercept: float = DEFAULT_CONFIG.bivariate_poisson.intercept
+    lambda3: float = DEFAULT_CONFIG.bivariate_poisson.lambda3
+    diag_inflation: float = DEFAULT_CONFIG.bivariate_poisson.diag_inflation
     league_avg_home: float = 1.48
     league_avg_away: float = 1.18
 
@@ -228,20 +261,26 @@ class BivariatePoissonModel:
         self.intercept = round(intercept, 5)
 
         base_cov = estimate_tempo_covariance(valid)
+        precomputed = [
+            (
+                *self.predict_lambdas(m.home, m.away, neutral=m.neutral),
+                max(0, int(round(m.home_goals))),
+                max(0, int(round(m.away_goals))),
+                w,
+            )
+            for m, w in zip(valid, weights)
+        ]
         best_ll = -1e18
         best_l3 = base_cov
-        best_diag = 0.02
+        best_diag = DEFAULT_CONFIG.bivariate_poisson.diag_inflation
         for cand_l3 in (0.04, 0.08, 0.12, 0.18, 0.24, base_cov):
             for cand_diag in (0.0, 0.02, 0.05):
                 ll = 0.0
-                for m, w in zip(valid, weights):
-                    lh, la = self.predict_lambdas(m.home, m.away, neutral=m.neutral)
-                    hg_i = max(0, int(round(m.home_goals)))
-                    ag_i = max(0, int(round(m.away_goals)))
-                    mat = bivariate_poisson_matrix(
-                        lh, la, lambda3=cand_l3, diag_inflation=cand_diag, max_goals=max(6, hg_i, ag_i)
+                for lh, la, hg_i, ag_i, w in precomputed:
+                    p_cell = bivariate_poisson_cell_prob(
+                        lh, la, hg_i, ag_i, lambda3=cand_l3, diag_inflation=cand_diag
                     )
-                    ll += w * math.log(max(1e-12, mat[hg_i][ag_i]))
+                    ll += w * math.log(max(1e-12, p_cell))
                 if ll > best_ll:
                     best_ll = ll
                     best_l3 = cand_l3

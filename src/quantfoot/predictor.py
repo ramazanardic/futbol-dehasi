@@ -84,6 +84,7 @@ def _reconcile_lambdas_to_1x2(
     *,
     rho: float,
     bivariate_lambda3: float = 0.10,
+    bivariate_diag_inflation: float = 0.02,
     bivariate_weight: float = 0.35,
 ) -> tuple[float, float]:
     """Shift (lam_h, lam_a) while preserving total goals so blended DC+BP 1X2 aligns with consensus."""
@@ -95,7 +96,13 @@ def _reconcile_lambdas_to_1x2(
         ch, ca = total * mid, total * (1.0 - mid)
         m_dc = score_matrix(ch, ca, rho=rho, max_goals=8)
         if bivariate_weight > 0.0:
-            m_bp = bivariate_poisson_matrix(ch, ca, lambda3=bivariate_lambda3, diag_inflation=0.02, max_goals=8)
+            m_bp = bivariate_poisson_matrix(
+                ch,
+                ca,
+                lambda3=bivariate_lambda3,
+                diag_inflation=bivariate_diag_inflation,
+                max_goals=8,
+            )
             mat = _blend_matrices(m_dc, m_bp, bivariate_weight)
         else:
             mat = m_dc
@@ -281,6 +288,7 @@ def predict_match(
         cal_1x2,
         rho=rho,
         bivariate_lambda3=bp_lam3,
+        bivariate_diag_inflation=bp_diag,
         bivariate_weight=inp.bivariate_weight,
     )
     if inp.sharp_ou25_odds is not None:
@@ -307,6 +315,7 @@ def predict_match(
             cal_1x2,
             rho=rho,
             bivariate_lambda3=bp_lam3,
+            bivariate_diag_inflation=bp_diag,
             bivariate_weight=inp.bivariate_weight,
         )
 

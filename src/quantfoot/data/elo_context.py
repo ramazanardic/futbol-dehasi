@@ -45,35 +45,62 @@ LEAGUE_TO_SAKATLAR_CODE: dict[str, str] = {
     "ENG_2": "GB2",
     "ENG_3": "GB3",
     "ESP_1": "ES1",
+    "ESP_2": "ES2",
     "ITA_1": "IT1",
     "ITA_2": "IT2",
     "GER_1": "L1",
+    "GER_2": "L2",
     "FRA_1": "FR1",
+    "FRA_2": "FR2",
     "TUR_1": "TR1",
+    "TUR_2": "TR2",
     "NED_1": "NL1",
     "NED_2": "NL2",
     "POR_1": "PO1",
     "BEL_1": "BE1",
     "AUT_1": "A1",
     "GRE_1": "GR1",
+    "DEN_1": "DK1",
     "NOR_1": "NO1",
+    "SWE_1": "SE1",
+    "SCO_1": "SC1",
+    "SUI_1": "C1",
+    "POL_1": "PL1",
+    "RUS_1": "RU1",
     "BRA_1": "BRA1",
     "ARG_1": "AR1N",
     "USA_1": "MLS1",
     "JPN_1": "JAP1",
     "eng.1": "GB1",
     "eng.2": "GB2",
+    "eng.3": "GB3",
     "esp.1": "ES1",
+    "esp.2": "ES2",
     "ita.1": "IT1",
+    "ita.2": "IT2",
     "ger.1": "L1",
+    "ger.2": "L2",
     "fra.1": "FR1",
+    "fra.2": "FR2",
     "tur.1": "TR1",
+    "tur.2": "TR2",
     "ned.1": "NL1",
+    "ned.2": "NL2",
     "por.1": "PO1",
     "bel.1": "BE1",
+    "aut.1": "A1",
     "gre.1": "GR1",
+    "den.1": "DK1",
+    "nor.1": "NO1",
+    "swe.1": "SE1",
+    "sco.1": "SC1",
+    "sui.1": "C1",
+    "pol.1": "PL1",
+    "rus.1": "RU1",
     "bra.1": "BRA1",
+    "arg.1": "AR1N",
     "usa.1": "MLS1",
+    "jpn.1": "JAP1",
 }
 
 # Canonical normalized key -> ClubElo club key (lowercase)
@@ -537,7 +564,8 @@ def fetch_clubelo_ratings(
     if allow_local_fallback:
         fallback = load_local_elo_fallback()
         if fallback:
-            _CLUBELO_CACHE[date_str] = (now, fallback)
+            # Return fallback without caching it under _CLUBELO_TTL_SECONDS (6h);
+            # _CLUBELO_FAIL_UNTIL already throttles live retries for 10 minutes.
             return fallback
     return {}
 

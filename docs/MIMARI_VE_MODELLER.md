@@ -53,14 +53,16 @@ Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bi
 
 ---
 
-## 4. Birleşik Tahmin Hattı, Canlı Veri ve Web API
+## 4. Birleşik Tahmin Hattı, Merkezi Konfigürasyon, Canlı Veri ve Web API
 
-- **Birleşik Motor (`src/quantfoot/predictor.py`):** 5 istatistiksel modeli, ClubElo öncülünü, sakatlık/yorgunluk çarpanlarını ve keskin piyasa oranlarını tek çağrıda birleştirir; 1X2, Çifte Şans, Beraberlikte İade, KG, Alt/Üst (0.5–5.5), Takım Golleri, Asya Handikapları (-1.5..+1.5), İlk Yarı, xPTS ve 5×5 skor matrisi döndürür.
-- **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adlarına (`site.api.espn.com`, `api.clubelo.com`) bağlanarak 11 majör ligin günlük fikstürlerini ClubElo + yerel sakatlık verileriyle zenginleştirir.
-- **Open-Matchday 100+ Lig Adaptörü (`src/quantfoot/data/open_matchday.py`):** Yalnızca `oladeeayo/open-matchday` ham CSV kaynaklarına bağlanarak 100+ ligin sezon sonuçlarından şut tabanlı proxy xG hesaplar; 4 temel modeli (`DC + BP + GAS + Pi`) eğitip OOS ağırlık/sıcaklık kalibrasyonu, ClubElo, yerel sakatlıklar, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart Poisson beklentileriyle tahmin veya kronolojik walk-forward backtest üretir.
+- **Merkezi Konfigürasyon (`src/quantfoot/config.py`):** Tüm 4 temel modelin (`DixonColesConfig`, `BivariatePoissonConfig`, `GASPoissonConfig`, `PiRatingsConfig`) ve kalibrasyon katmanının (`CalibrationConfig`) hiperparametreleri tek bir değiştirilemez `DEFAULT_CONFIG` kaynağında toplanır.
+- **Birleşik Motor (`src/quantfoot/predictor.py`):** 5 istatistiksel modeli, ClubElo öncülünü, sakatlık/yorgunluk çarpanlarını ve keskin piyasa oranlarını tek çağrıda birleştirir; 1X2, Çifte Şans, Beraberlikte İade, KG, Alt/Üst (0.5–5.5), Takım Golleri, Asya Handikapları (-1.5..+1.5), İlk Yarı, xPTS, 5×5 skor matrisi, **Modeller Arası Uzlaşı (`ensemble_agreement`)** ve keskin piyasa oranları mevcutsa **Piyasa Edge / EV / Çeyrek-Kelly (`market_edge_1x2`)** çıktısı üretir.
+- **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adına (`site.api.espn.com`) bağlanarak 11 majör ligin günlük fikstürlerini ClubElo (`elo_context.py`) + yerel sakatlık verileriyle zenginleştirir.
+- **Open-Matchday 100+ Lig Adaptörü (`src/quantfoot/data/open_matchday.py`):** Yalnızca `oladeeayo/open-matchday` ham CSV kaynaklarına bağlanarak 100+ ligin sezon sonuçlarından şut tabanlı proxy xG ve bitiricilik farkı (`finishing_delta`), dinlenme günü / 14 günlük fikstür yoğunluğu (`schedule_context`), 4 temel model (`DC + BP + GAS + Pi`), OOS ağırlık/sıcaklık kalibrasyonu, ClubElo, yerel sakatlıklar, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart Poisson beklentileriyle tahmin veya kronolojik walk-forward backtest üretir.
 - **Express REST API (`server.js` + `scripts/api_bridge.py`):**
   - `POST /api/predict` — Tek maç tam Pro ensemble JSON tahmini.
-  - `GET /api/live-fixtures?date=YYYY-MM-DD` — Günün canlı global maçları ve anlık Pro tahminleri (3 dk bellek önbellekli).
+  - `GET /api/live-fixtures?date=YYYY-MM-DD` — Günün canlı global maçları ve anlık Pro tahminleri (3 dk sınırlı bellek önbellekli).
   - `GET /api/open-matchday/leagues` — Open-Matchday 100+ lig kataloğu.
-  - `GET /api/open-matchday/forecast?league=<CODE>&limit=12` — Seçilen ligde tam sezon eğitilmiş 5-model + OOS kalibrasyonlu tahminler (10 dk bellek önbellekli).
+  - `GET /api/open-matchday/forecast?league=<CODE>&limit=12` — Seçilen ligde tam sezon eğitilmiş 5-model + OOS kalibrasyonlu tahminler (10 dk sınırlı bellek önbellekli).
+  - `GET /api/open-matchday/backtest?league=<CODE>` — Seçilen ligde sıfır sızıntılı kronolojik OOS walk-forward kıyaslama raporu (RPS, Log-Loss, Brier, ECE).
   - `GET /health` — Servis sağlık ucu.

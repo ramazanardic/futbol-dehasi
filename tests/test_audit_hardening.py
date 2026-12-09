@@ -352,6 +352,119 @@ class TestRulesAndEvaluationHardening(unittest.TestCase):
         self.assertNotEqual(selection_basis(base_match, "ms1"), selection_basis(changed_offer, "ms1"))
 
 
+class TestEngineAndIntegrityRegressions(unittest.TestCase):
+    def test_open_matchday_handles_shotless_league_without_type_error(self) -> None:
+        from quantfoot.data import open_matchday as om
+
+        csv_lines = ["date,home,away,ft_home,ft_away"]
+        teams = ["Alpha FC", "Beta FC", "Gamma FC", "Delta FC"]
+        for i in range(12):
+            d = (dt.date(2026, 9, 1) + dt.timedelta(days=i * 7)).isoformat()
+            h = teams[i % len(teams)]
+            a = teams[(i + 1) % len(teams)]
+            csv_lines.append(f"{d},{h},{a},{2 if i % 3 == 0 else 1},{1 if i % 2 == 0 else 0}")
+        obs, profiles, league_avgs = om.parse_results_csv("\n".join(csv_lines))
+        self.assertIsNone(profiles["Alpha FC"].proxy_xg_for_pg)
+
+        fixtures = [
+            om.OpenMatchdayFixture(
+                gw=13,
+                date="2026-12-12",
+                time="15:00",
+                home="Alpha FC",
+                away="Beta FC",
+                kickoff_utc="2026-12-12T15:00:00Z",
+            )
+        ]
+        out = om.forecast_from_league_data(
+            "TEST_2_shotless",
+            "Test Shotless League",
+            "2627",
+            obs,
+            profiles,
+            league_avgs,
+            fixtures,
+            auto_calibrate=False,
+            use_local_absences=False,
+        )
+        self.assertEqual(len(out["fixtures"]), 1)
+        fx = out["fixtures"][0]
+        self.assertIsNone(fx["home_stats"]["finishing_delta"])
+        self.assertIsNone(fx["away_stats"]["finishing_delta"])
+
+    def test_pi_ratings_fit_is_idempotent(self) -> None:
+        from quantfoot.models.pi_ratings import PiRatingsModel
+        from quantfoot.models.xg_dixon_coles import MatchObservation
+
+        obs = [
+            MatchObservation(home="A", away="B", home_goals=2, away_goals=0, date=dt.date(2026, 9, 1)),
+            MatchObservation(home="B", away="A", home_goals=1, away_goals=1, date=dt.date(2026, 9, 8)),
+            MatchObservation(home="A", away="C", home_goals=3, away_goals=1, date=dt.date(2026, 9, 15)),
+            MatchObservation(home="C", away="B", home_goals=0, away_goals=2, date=dt.date(2026, 9, 22)),
+        ]
+        model = PiRatingsModel().fit(obs)
+        snap1 = (dict(model.home_ratings), dict(model.away_ratings), model.matches_processed)
+        model.fit(obs)
+        snap2 = (dict(model.home_ratings), dict(model.away_ratings), model.matches_processed)
+        self.assertEqual(snap1, snap2)
+
+    def test_bivariate_poisson_cell_prob_matches_matrix_and_uses_default_config(self) -> None:
+        from quantfoot.config import DEFAULT_CONFIG
+        from quantfoot.models.bivariate_poisson import (
+            BivariatePoissonModel,
+            bivariate_poisson_cell_prob,
+            bivariate_poisson_matrix,
+        )
+
+        m = BivariatePoissonModel()
+        self.assertEqual(m.xg_weight, DEFAULT_CONFIG.bivariate_poisson.xg_weight)
+        self.assertEqual(m.time_decay_xi, DEFAULT_CONFIG.bivariate_poisson.time_decay_xi)
+        for diag in (0.0, 0.02, 0.05):
+            mat = bivariate_poisson_matrix(1.65, 1.15, lambda3=0.12, diag_inflation=diag, max_goals=10)
+            for h in range(5):
+                for a in range(5):
+                    cell = bivariate_poisson_cell_prob(1.65, 1.15, h, a, lambda3=0.12, diag_inflation=diag)
+                    self.assertAlmostEqual(cell, mat[h][a], places=4)
+
+    def test_elo_context_maps_all_sakatlar_leagues_and_does_not_pin_fallback_cache(self) -> None:
+        from quantfoot.data import elo_context as ec
+
+        sakat_dir = ROOT / "data" / "sakatlar"
+        sakat_codes = {p.stem for p in sakat_dir.glob("*.json")}
+        mapped_codes = set(ec.LEAGUE_TO_SAKATLAR_CODE.values())
+        self.assertEqual(sakat_codes - mapped_codes, set())
+
+        prev_cache = dict(ec._CLUBELO_CACHE)
+        prev_fail = ec._CLUBELO_FAIL_UNTIL
+        try:
+            ec._CLUBELO_CACHE.clear()
+            ec._CLUBELO_FAIL_UNTIL = 9e18  # force fallback path without network
+            res = ec.fetch_clubelo_ratings(as_of_date="2026-12-09", allow_local_fallback=True)
+            self.assertGreater(len(res), 0)
+            self.assertNotIn("2026-12-09", ec._CLUBELO_CACHE)
+        finally:
+            ec._CLUBELO_CACHE.clear()
+            ec._CLUBELO_CACHE.update(prev_cache)
+            ec._CLUBELO_FAIL_UNTIL = prev_fail
+
+    def test_no_dead_relative_markdown_links_across_repo(self) -> None:
+        import re
+
+        link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+        dead: list[str] = []
+        for md in sorted(ROOT.rglob("*.md")):
+            if "node_modules" in md.parts or ".aistudio" in md.parts:
+                continue
+            for match in link_re.finditer(md.read_text(encoding="utf-8")):
+                target = match.group(1).strip()
+                if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                path_part = target.split("#", 1)[0].split("?", 1)[0]
+                if path_part and not (md.parent / path_part).resolve().exists():
+                    dead.append(f"{md.relative_to(ROOT)} -> {target}")
+        self.assertEqual(dead, [])
+
+
 if __name__ == "__main__":
     unittest.main()
 

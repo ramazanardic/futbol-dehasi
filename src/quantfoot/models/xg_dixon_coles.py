@@ -306,7 +306,9 @@ class HybridXGDixonColes:
         att = {t: 0.0 for t in teams}
         dfn = {t: 0.0 for t in teams}
         hfa = 0.22
-        l2 = max(0.5, float(self.prior_strength)) * 0.5
+        # Light numerical-stability ridge only; empirical-Bayes shrinkage toward
+        # the prior is applied once in team_params() to avoid double shrinkage.
+        l2 = 0.25
 
         # Penalized coordinate Newton updates for exact regularized Poisson MLE
         for _ in range(max(5, n_iter)):
