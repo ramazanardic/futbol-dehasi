@@ -165,8 +165,13 @@ def fit_log_pool_weights(
     metric: str = "log_loss",
     l2: float = 0.02,
     steps: int = 120,
+    tol: float = 1e-6,
 ) -> list[float]:
     """Learn optimal non-negative simplex weights for log-opinion pooling across M models.
+
+    Uses precomputed log-probabilities and exact analytical gradients (for both multi-class
+    log-loss and ordinal Ranked Probability Score) with projected gradient descent and
+    early convergence stopping.
 
     ``model_predictions`` has shape ``[M][N][K]`` (M models, N settled matches, K classes).
     """
@@ -179,34 +184,104 @@ def fit_log_pool_weights(
     if n_obs == 0:
         return [1.0 / m_models] * m_models
 
-    w = [1.0 / m_models] * m_models
-    uniform = 1.0 / m_models
+    k_classes = len(model_predictions[0][0])
+    use_rps = metric == "rps" and k_classes >= 2
 
-    def objective(weights: Sequence[float]) -> float:
-        fused = [log_opinion_pool([model_predictions[m][i] for m in range(m_models)], weights) for i in range(n_obs)]
-        base = ranked_probability_score(fused, outcomes) if metric == "rps" else log_loss(fused, outcomes)
-        reg = l2 * sum((wt - uniform) ** 2 for wt in weights)
-        return base + reg
+    # Precompute log-probabilities once: log_table[i][m][k] = log(p_{m,i,k})
+    log_table: list[list[list[float]]] = []
+    y_ints: list[int] = [int(y) for y in outcomes]
+    for i in range(n_obs):
+        obs_logs: list[list[float]] = []
+        for m in range(m_models):
+            normed = _normalize(model_predictions[m][i])
+            obs_logs.append([math.log(p) for p in normed])
+        log_table.append(obs_logs)
+
+    uniform = 1.0 / m_models
+    inv_n = 1.0 / n_obs
+    inv_km1 = 1.0 / max(1, k_classes - 1)
+    w = [uniform] * m_models
+
+    def loss_and_grad(weights: Sequence[float]) -> tuple[float, list[float]]:
+        total_loss = 0.0
+        grad = [0.0] * m_models
+
+        for i in range(n_obs):
+            obs_logs = log_table[i]
+            yi = y_ints[i]
+
+            # Combined log-opinion logits z_k = sum_m w_m * log(p_{m,i,k})
+            z = [0.0] * k_classes
+            for m in range(m_models):
+                wm = weights[m]
+                if wm == 0.0:
+                    continue
+                lm = obs_logs[m]
+                for k in range(k_classes):
+                    z[k] += wm * lm[k]
+
+            z_max = max(z)
+            exps = [math.exp(v - z_max) for v in z]
+            exp_sum = sum(exps) or EPS
+            q = [v / exp_sum for v in exps]
+
+            if use_rps:
+                # RPS = (1/(K-1)) * sum_{r=0}^{K-2} (C_r - Y_r)^2
+                cdf_p = 0.0
+                cdf_y = 0.0
+                diffs: list[float] = []
+                acc = 0.0
+                for r in range(k_classes - 1):
+                    cdf_p += q[r]
+                    if r == yi:
+                        cdf_y = 1.0
+                    d = cdf_p - cdf_y
+                    diffs.append(d)
+                    acc += d * d
+                total_loss += acc * inv_km1
+
+                # g_k = d(RPS)/d(q_k) = (2/(K-1)) * sum_{r=k}^{K-2} (C_r - Y_r)
+                g_q = [0.0] * k_classes
+                running = 0.0
+                for r in range(k_classes - 2, -1, -1):
+                    running += diffs[r]
+                    g_q[r] = 2.0 * inv_km1 * running
+
+                dot_qg = sum(q[k] * g_q[k] for k in range(k_classes))
+                dz = [q[k] * (g_q[k] - dot_qg) for k in range(k_classes)]
+            else:
+                total_loss -= math.log(max(EPS, q[yi]))
+                dz = [q[k] - (1.0 if k == yi else 0.0) for k in range(k_classes)]
+
+            for m in range(m_models):
+                lm = obs_logs[m]
+                g_m = 0.0
+                for k in range(k_classes):
+                    g_m += dz[k] * lm[k]
+                grad[m] += g_m
+
+        reg_loss = l2 * sum((wt - uniform) ** 2 for wt in weights)
+        mean_loss = total_loss * inv_n + reg_loss
+        for m in range(m_models):
+            grad[m] = grad[m] * inv_n + 2.0 * l2 * (weights[m] - uniform)
+        return mean_loss, grad
 
     best_w = list(w)
-    best_loss = objective(best_w)
-    lr = 0.25
-    eps_fd = 1e-4
+    best_loss, grad = loss_and_grad(best_w)
+    lr = 0.6 if use_rps else 0.35
 
     for step in range(steps):
-        cur_loss = objective(w)
-        grad = []
-        for m in range(m_models):
-            wp = list(w)
-            wp[m] += eps_fd
-            grad.append((objective(wp) - cur_loss) / eps_fd)
-        step_size = lr / math.sqrt(1.0 + 0.08 * step)
+        step_size = lr / math.sqrt(1.0 + 0.05 * step)
         cand = _project_simplex([w[m] - step_size * grad[m] for m in range(m_models)])
-        cand_loss = objective(cand)
+        delta = max(abs(cand[m] - w[m]) for m in range(m_models))
+        cand_loss, cand_grad = loss_and_grad(cand)
         if cand_loss < best_loss:
             best_loss = cand_loss
             best_w = cand
         w = cand
+        grad = cand_grad
+        if delta < tol:
+            break
     return best_w
 
 
@@ -226,16 +301,29 @@ class TemperatureCalibrator:
     def fit(self, probs: Sequence[Sequence[float]], outcomes: Sequence[int]) -> "TemperatureCalibrator":
         if not probs:
             return self
+        log_probs = [[math.log(p) for p in _normalize(vec)] for vec in probs]
+        y_ints = [int(y) for y in outcomes]
+        inv_n = 1.0 / len(log_probs)
+
+        def _eval_temp(t: float) -> float:
+            inv_t = 1.0 / t
+            total = 0.0
+            for lp, yi in zip(log_probs, y_ints):
+                scaled = [v * inv_t for v in lp]
+                m = max(scaled)
+                exps = [math.exp(v - m) for v in scaled]
+                total -= math.log(max(EPS, exps[yi] / (sum(exps) or EPS)))
+            return total * inv_n
+
         best_t = 1.0
-        best_ll = log_loss(probs, outcomes)
-        # Coarse-to-fine golden search over T in [0.5, 2.5]
+        best_ll = _eval_temp(1.0)
+        # Coarse-to-fine search over T in [0.5, 2.5]
         lo, hi = 0.5, 2.5
         for _ in range(3):
             step = (hi - lo) / 40.0
             for i in range(41):
                 t = lo + i * step
-                self.temperature = t
-                ll = log_loss([self.transform_one(p) for p in probs], outcomes)
+                ll = _eval_temp(t)
                 if ll < best_ll:
                     best_ll = ll
                     best_t = t

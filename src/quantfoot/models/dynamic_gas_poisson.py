@@ -21,6 +21,7 @@ import datetime as dt
 import math
 from typing import Any, Sequence
 
+from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.models.xg_dixon_coles import (
     DEFAULT_MAX_GOALS,
     MatchObservation,
@@ -28,23 +29,25 @@ from quantfoot.models.xg_dixon_coles import (
     score_matrix,
 )
 
+_GAS_CFG = DEFAULT_CONFIG.gas_poisson
+
 
 @dataclass
 class DynamicGASPoissonModel:
     """Koopman & Lit (2019) score-driven dynamic attack/defense Poisson model."""
 
-    kappa_att: float = 0.085
-    kappa_def: float = 0.080
-    phi: float = 0.985
-    offseason_days: int = 45
-    offseason_reversion: float = 0.65
-    xg_weight: float = 0.55
-    goal_cap: float = 4.5
-    rho: float = -0.08
+    kappa_att: float = _GAS_CFG.kappa_att
+    kappa_def: float = _GAS_CFG.kappa_def
+    phi: float = _GAS_CFG.phi
+    offseason_days: int = _GAS_CFG.offseason_days
+    offseason_reversion: float = _GAS_CFG.offseason_reversion
+    xg_weight: float = _GAS_CFG.xg_weight
+    goal_cap: float = _GAS_CFG.goal_cap
+    rho: float = _GAS_CFG.rho
     max_goals: int = DEFAULT_MAX_GOALS
 
-    mu_home: float = math.log(1.48)
-    mu_away: float = math.log(1.18)
+    mu_home: float = _GAS_CFG.mu_home
+    mu_away: float = _GAS_CFG.mu_away
     attack: dict[str, float] = field(default_factory=dict)
     defense: dict[str, float] = field(default_factory=dict)
     last_played: dict[str, dt.date] = field(default_factory=dict)

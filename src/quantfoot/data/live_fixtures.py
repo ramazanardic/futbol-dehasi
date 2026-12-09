@@ -14,6 +14,7 @@ import json
 import math
 import re
 from typing import Any
+import urllib.error
 from urllib.parse import urlparse
 import urllib.request
 
@@ -55,7 +56,7 @@ def _safe_fetch_text(url: str, *, timeout: float = 4.5) -> str | None:
             if resp.status != 200:
                 return None
             return resp.read().decode("utf-8", errors="replace")
-    except Exception:
+    except (urllib.error.URLError, TimeoutError, OSError):
         return None
 
 

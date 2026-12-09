@@ -24,6 +24,7 @@ import math
 import re
 from statistics import median
 from typing import Any, Sequence
+import urllib.error
 from urllib.parse import urlparse
 import urllib.request
 
@@ -564,7 +565,7 @@ def fetch_league_bundle(
         try:
             catalog = fetch_open_matchday_catalog(timeout=timeout)
             season_code = catalog["season"]
-        except Exception:
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError):
             season_code = "2627"
     else:
         season_code = validate_season(season)
@@ -577,21 +578,21 @@ def fetch_league_bundle(
     try:
         fixtures_csv = _fetch_text(f"{league_base}/fixtures_{season_code}.csv", timeout=timeout)
         fixtures = parse_fixtures_csv(fixtures_csv)
-    except Exception:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
         fixtures = []
 
     odds_map: dict[tuple[str, str, str], dict[str, Any]] = {}
     try:
         odds_csv = _fetch_text(f"{league_base}/odds_fixtures_{season_code}.csv", timeout=timeout)
         odds_map = parse_odds_fixtures_csv(odds_csv)
-    except Exception:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
         odds_map = {}
 
     steam_map: dict[str, list[float]] = {}
     try:
         odds_1x2_csv = _fetch_text(f"{league_base}/odds_1x2_{season_code}.csv", timeout=timeout)
         steam_map = parse_odds_1x2_steam_csv(odds_1x2_csv)
-    except Exception:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
         steam_map = {}
 
     enriched_fixtures: list[OpenMatchdayFixture] = []

@@ -13,6 +13,10 @@ import datetime as dt
 import math
 from typing import Any, Sequence
 
+from quantfoot.config import DEFAULT_CONFIG
+
+_DC_CFG = DEFAULT_CONFIG.dixon_coles
+
 
 @dataclass(frozen=True)
 class MatchObservation:
@@ -242,15 +246,15 @@ def derive_match_markets(
 class HybridXGDixonColes:
     """Time-decayed Dixon-Coles model blending goals and non-penalty xG with Bayesian shrinkage."""
 
-    xi: float = 0.0018
-    xg_weight: float = 0.60
-    prior_strength: float = 4.0
-    max_goal_credit: float = 4.5
-    promoted_attack_prior: float = -0.18
-    promoted_defense_prior: float = 0.18
-    home_adv: float = 0.24
-    rho: float = -0.10
-    league_log_rate: float = math.log(1.30)
+    xi: float = _DC_CFG.xi
+    xg_weight: float = _DC_CFG.xg_weight
+    prior_strength: float = _DC_CFG.prior_strength
+    max_goal_credit: float = _DC_CFG.max_goal_credit
+    promoted_attack_prior: float = _DC_CFG.promoted_attack_prior
+    promoted_defense_prior: float = _DC_CFG.promoted_defense_prior
+    home_adv: float = _DC_CFG.home_adv
+    rho: float = _DC_CFG.rho
+    league_log_rate: float = _DC_CFG.league_log_rate
     attack: dict[str, float] = field(default_factory=dict)
     defense: dict[str, float] = field(default_factory=dict)
     team_eff_n: dict[str, float] = field(default_factory=dict)

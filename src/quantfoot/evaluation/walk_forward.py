@@ -28,14 +28,11 @@ from quantfoot.models.probability_fusion import (
     log_opinion_pool,
     ranked_probability_score,
 )
+from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
 
-DEFAULT_FUNDAMENTAL_WEIGHTS: dict[str, float] = {
-    "dixon_coles": 0.35,
-    "bivariate_poisson": 0.25,
-    "gas_poisson": 0.25,
-    "pi_ratings": 0.15,
-}
+_CAL_CFG = DEFAULT_CONFIG.calibration
+DEFAULT_FUNDAMENTAL_WEIGHTS: dict[str, float] = _CAL_CFG.fundamental_weights()
 
 _MODEL_ORDER = ("dixon_coles", "bivariate_poisson", "gas_poisson", "pi_ratings")
 
@@ -153,15 +150,18 @@ def learn_league_calibration(
     ]
 
     cal = TemperatureCalibrator().fit(learned_fused, outcomes)
-    # Regularize temperature smoothly toward 1.0 on modest sample sizes and clamp to [0.90, 1.35]
+    # Regularize temperature smoothly toward 1.0 on modest sample sizes and clamp to config bounds
     t_alpha = min(0.80, max(0.20, len(outcomes) / 90.0))
-    reg_temp = max(0.90, min(1.35, 1.0 + t_alpha * (cal.temperature - 1.0)))
+    reg_temp = max(
+        _CAL_CFG.min_temperature,
+        min(_CAL_CFG.max_temperature, 1.0 + t_alpha * (cal.temperature - 1.0)),
+    )
     cal_final = TemperatureCalibrator(temperature=reg_temp)
     cal_preds = [cal_final.transform_one(p) for p in learned_fused]
     rps_cal = ranked_probability_score(cal_preds, outcomes)
 
     # Guardrail: only adopt calibrated parameters if they match or beat default prior on OOS RPS
-    if rps_cal > rps_default + 0.0005:
+    if rps_cal > rps_default + _CAL_CFG.rps_guardrail_tolerance:
         final_weights = prior_vec
         final_temp = 1.0
         final_rps = rps_default
