@@ -12,6 +12,7 @@ Combines up to 6 independent probabilistic signals:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Any, Mapping, Sequence
 
 from quantfoot.data.shot_xg_lineup import PlayerImpact, compute_lineup_adjustments, elo_to_1x2
@@ -315,8 +316,75 @@ def predict_match(
     final_markets = derive_markets_from_matrix(final_mat, final_h, final_a, rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
 
-    # 9. Uncertainty / Confidence profile
+    # 9. Uncertainty / Confidence profile + Cross-model Ensemble Agreement + Market Edge
     uncertainty = predictability_profile(final_1x2, market_1x2=market_1x2_vec)
+
+    agree_vecs = [vec for _, vec, _ in raw_fund_items]
+    if elo_1x2_vec is not None:
+        agree_vecs.append(elo_1x2_vec)
+    n_agree = len(agree_vecs)
+    if n_agree >= 2:
+        stds: list[float] = []
+        for idx_c in range(3):
+            vals = [v[idx_c] for v in agree_vecs]
+            mu_c = sum(vals) / n_agree
+            var_c = sum((x - mu_c) ** 2 for x in vals) / n_agree
+            stds.append(math.sqrt(var_c))
+        max_std = max(stds)
+        mean_std = sum(stds) / 3.0
+        agree_score = max(0.0, min(1.0, 1.0 - max_std / 0.15))
+        verdict = (
+            "Güçlü Uzlaşı"
+            if max_std <= 0.04
+            else ("Dengeli Uzlaşı" if max_std <= 0.08 else "Model Ayrışması")
+        )
+    else:
+        max_std = 0.0
+        mean_std = 0.0
+        agree_score = 1.0
+        verdict = "Tek Model"
+
+    ensemble_agreement = {
+        "model_count": n_agree,
+        "max_std": round(max_std, 4),
+        "mean_std": round(mean_std, 4),
+        "agreement_score": round(agree_score, 4),
+        "verdict": verdict,
+    }
+
+    market_edge_1x2: dict[str, Any] | None = None
+    if market_1x2_vec is not None and inp.sharp_1x2_odds is not None:
+        sides = ("home", "draw", "away")
+        edge_rows: dict[str, dict[str, float]] = {}
+        best_side: str | None = None
+        best_edge = 0.0
+        for idx_s, side in enumerate(sides):
+            odds_val = float(inp.sharp_1x2_odds[idx_s])
+            p_cal = float(final_1x2[idx_s])
+            p_fund = float(fund_1x2[idx_s])
+            p_mkt = float(market_1x2_vec[idx_s])
+            edge_pp = p_cal - p_mkt
+            fund_edge_pp = p_fund - p_mkt
+            ev = p_cal * odds_val - 1.0
+            full_kelly = max(0.0, ev / max(0.01, odds_val - 1.0))
+            q_kelly = min(0.05, 0.25 * full_kelly)
+            edge_rows[side] = {
+                "odds": round(odds_val, 3),
+                "market_prob": round(p_mkt, 4),
+                "model_prob": round(p_cal, 4),
+                "edge_pp": round(edge_pp, 4),
+                "fundamental_edge_pp": round(fund_edge_pp, 4),
+                "ev": round(ev, 4),
+                "quarter_kelly": round(q_kelly, 4),
+            }
+            if edge_pp > best_edge:
+                best_edge = edge_pp
+                best_side = side
+        market_edge_1x2 = {
+            **edge_rows,
+            "best_side": best_side if best_edge >= 0.015 else None,
+            "best_edge_pp": round(best_edge, 4) if best_edge > 0.0 else 0.0,
+        }
 
     headline = [
         ("Ev Galibiyeti (1)", final_markets["1x2"]["home"]),
@@ -371,6 +439,8 @@ def predict_match(
             "draw": round(final_1x2[1], 4),
             "away": round(final_1x2[2], 4),
         },
+        "ensemble_agreement": ensemble_agreement,
+        "market_edge_1x2": market_edge_1x2,
         "markets": {k: v for k, v in final_markets.items() if k != "matrix"},
         "uncertainty": uncertainty,
         "top_probabilities": [{"outcome": k, "prob": round(v, 4)} for k, v in headline[:5]],

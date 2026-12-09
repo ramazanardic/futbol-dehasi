@@ -132,9 +132,10 @@ app.get("/api/open-matchday/forecast", async (req, res) => {
     res.status(400).json({ error: "Invalid limit (expected integer 1..30)" });
     return;
   }
+  const bypassCache = req.query.refresh === "1";
   const cacheKey = `${rawLeague}:${parsedLimit}`;
   const cached = openMatchdayCache.get(cacheKey);
-  if (cached && Date.now() - cached.at < OPEN_MATCHDAY_TTL_MS) {
+  if (!bypassCache && cached && Date.now() - cached.at < OPEN_MATCHDAY_TTL_MS) {
     res.json({ ...cached.data, cached: true });
     return;
   }
@@ -148,6 +149,28 @@ app.get("/api/open-matchday/forecast", async (req, res) => {
     res.json({ ...data, cached: false });
   } catch (err) {
     res.status(502).json({ error: err.message || "Open-Matchday league forecast failed" });
+  }
+});
+
+app.get("/api/open-matchday/backtest", async (req, res) => {
+  const rawLeague = typeof req.query.league === "string" ? req.query.league.trim() : "TUR_1_super-lig";
+  if (!/^[A-Za-z0-9_-]{3,64}$/.test(rawLeague) || rawLeague.includes("..")) {
+    res.status(400).json({ error: "Invalid league code format" });
+    return;
+  }
+  const bypassCache = req.query.refresh === "1";
+  const cacheKey = `bt:${rawLeague}`;
+  const cached = openMatchdayCache.get(cacheKey);
+  if (!bypassCache && cached && Date.now() - cached.at < OPEN_MATCHDAY_TTL_MS) {
+    res.json({ ...cached.data, cached: true });
+    return;
+  }
+  try {
+    const data = await runPythonBridge(["open-matchday-backtest", rawLeague], "", 45000);
+    openMatchdayCache.set(cacheKey, { at: Date.now(), data });
+    res.json({ ...data, cached: false });
+  } catch (err) {
+    res.status(502).json({ error: err.message || "Open-Matchday league backtest failed" });
   }
 });
 

@@ -89,7 +89,15 @@
             </select>
           </label>
           <button type="button" class="btn primary" id="load-open-matchday">Ligi eğit ve tahmin et</button>
+          <button type="button" class="btn" id="run-open-matchday-backtest">Lig Backtest (OOS)</button>
         </div>
+      </div>
+      <div class="panel backtest-panel" id="backtest-panel" hidden>
+        <div class="panel-head">
+          <div><h2 id="backtest-title">Out-of-Sample Doğrulama</h2><span class="source" id="backtest-meta"></span></div>
+          <button type="button" class="btn" id="close-backtest">Kapat</button>
+        </div>
+        <div id="backtest-body"></div>
       </div>
       <div class="notice" id="bulletin-notice" role="status">Bugünün kaydını aç, Open-Matchday ligi eğit veya derin araştırmayı başlat.</div>
       <div class="metrics" id="metrics" hidden></div>

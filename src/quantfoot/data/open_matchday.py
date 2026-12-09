@@ -692,6 +692,26 @@ def forecast_from_league_data(
         key=lambda f: (0 if f.sharp_1x2_odds else 1, f.date, f.time, f.home),
     )[:max_n]
 
+    # Build per-team historical match dates for real rest-days & 14-day schedule congestion
+    team_dates: dict[str, list[dt.date]] = {}
+    for obs_m in observations:
+        team_dates.setdefault(obs_m.home, []).append(obs_m.date)
+        team_dates.setdefault(obs_m.away, []).append(obs_m.date)
+    for d_list in team_dates.values():
+        d_list.sort()
+
+    def _schedule_context(team: str, fx_date_str: str) -> tuple[float | None, int]:
+        try:
+            fx_d = dt.date.fromisoformat(str(fx_date_str)[:10])
+        except ValueError:
+            return None, 0
+        prior = [d for d in team_dates.get(team, ()) if d < fx_d]
+        if not prior:
+            return None, 0
+        rest = max(1.0, min(14.0, float((fx_d - prior[-1]).days)))
+        recent_14d = sum(1 for d in prior if (fx_d - d).days <= 14)
+        return rest, recent_14d
+
     steam_lookup = steam_map or {}
     out_fixtures: list[dict[str, Any]] = []
     elo_matched = 0
@@ -710,6 +730,9 @@ def forecast_from_league_data(
         if h_abs or a_abs:
             absences_matched += 1
 
+        h_rest, h_14d = _schedule_context(fx.home, fx.date)
+        a_rest, a_14d = _schedule_context(fx.away, fx.date)
+
         inp = MatchForecastInput(
             home=fx.home,
             away=fx.away,
@@ -721,6 +744,10 @@ def forecast_from_league_data(
             market_weight=market_weight if fx.sharp_1x2_odds else 0.0,
             home_absences=h_abs,
             away_absences=a_abs,
+            home_rest_days=h_rest,
+            away_rest_days=a_rest,
+            home_european_midweek=bool(h_rest is not None and h_rest <= 3.5 and h_14d >= 3),
+            away_european_midweek=bool(a_rest is not None and a_rest <= 3.5 and a_14d >= 3),
             temperature=float(calibration["temperature"]),
         )
         pred = predict_match(
@@ -749,6 +776,12 @@ def forecast_from_league_data(
                 "away_elo": round(a_elo, 1) if a_elo is not None else None,
                 "home_absences_count": len(h_abs),
                 "away_absences_count": len(a_abs),
+                "schedule_context": {
+                    "home_rest_days": h_rest,
+                    "away_rest_days": a_rest,
+                    "home_matches_14d": h_14d,
+                    "away_matches_14d": a_14d,
+                },
                 "n_books": fx.n_books,
                 "sharp_1x2_odds": list(fx.sharp_1x2_odds) if fx.sharp_1x2_odds else None,
                 "over25_odds": fx.over25_odds,
@@ -761,6 +794,7 @@ def forecast_from_league_data(
                     "gf_pg": hp.goals_for_pg,
                     "ga_pg": hp.goals_against_pg,
                     "proxy_xg_pg": hp.proxy_xg_for_pg,
+                    "finishing_delta": round(hp.goals_for_pg - hp.proxy_xg_for_pg, 2),
                     "shots_pg": hp.shots_for_pg,
                     "corners_pg": hp.corners_for_pg,
                     "cards_pg": hp.yellow_cards_pg,
@@ -774,6 +808,7 @@ def forecast_from_league_data(
                     "gf_pg": ap.goals_for_pg,
                     "ga_pg": ap.goals_against_pg,
                     "proxy_xg_pg": ap.proxy_xg_for_pg,
+                    "finishing_delta": round(ap.goals_for_pg - ap.proxy_xg_for_pg, 2),
                     "shots_pg": ap.shots_for_pg,
                     "corners_pg": ap.corners_for_pg,
                     "cards_pg": ap.yellow_cards_pg,
@@ -786,15 +821,20 @@ def forecast_from_league_data(
                     "lambda_home": pred["final_xg"]["home"],
                     "lambda_away": pred["final_xg"]["away"],
                     "1x2": pred["calibrated_1x2"],
+                    "fundamental_1x2": pred["fundamental_1x2"],
+                    "market_1x2": pred["market_1x2"],
                     "xpts": pred["xpts"],
                     "model_components": pred["model_components"],
                     "ensemble_weights_used": pred["ensemble_weights_used"],
+                    "ensemble_agreement": pred["ensemble_agreement"],
+                    "market_edge_1x2": pred["market_edge_1x2"],
                     "temperature": pred["temperature"],
                     "lineup_adjustment": pred["lineup_adjustment"],
                     "over_under": pred["markets"]["over_under"],
                     "btts": pred["markets"]["btts"],
                     "asian_handicap_home": pred["markets"]["asian_handicap_home"],
                     "top_scores": pred["markets"]["top_scores"][:5],
+                    "matrix_5x5": pred["markets"]["matrix_5x5"],
                     "uncertainty": pred["uncertainty"],
                     "corners_cards": cc,
                     "sources": pred["sources"],
@@ -856,7 +896,7 @@ def forecast_open_matchday_league(
 def backtest_open_matchday_league(
     league_code: str,
     *,
-    min_train_matches: int = 50,
+    min_train_matches: int = 45,
     refit_every: int = 10,
     season: str | None = None,
     timeout: float = 15.0,
@@ -864,13 +904,14 @@ def backtest_open_matchday_league(
     """Run strictly chronological walk-forward benchmark on real `open-matchday` league results."""
     bundle = fetch_league_bundle(league_code, season=season, timeout=timeout)
     obs = bundle["observations"]
-    if len(obs) <= min_train_matches:
+    if len(obs) < 32:
         raise ValueError(
-            f"League {bundle['league_code']} has {len(obs)} played matches, need > {min_train_matches}"
+            f"League {bundle['league_code']} has {len(obs)} played matches, need at least 32 for OOS backtest"
         )
+    effective_min_train = min(min_train_matches, max(20, len(obs) // 2))
     report = walk_forward_benchmark(
         obs,
-        min_train=min_train_matches,
+        min_train=effective_min_train,
         refit_every=refit_every,
     )
     return {
@@ -879,5 +920,6 @@ def backtest_open_matchday_league(
         "league_name": bundle["league_name"],
         "season": bundle["season"],
         "total_results": len(obs),
+        "min_train_matches": effective_min_train,
         "benchmark": report,
     }

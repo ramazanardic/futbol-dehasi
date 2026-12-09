@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data.live_fixtures import fetch_live_fixtures  # noqa: E402
 from quantfoot.data.open_matchday import (  # noqa: E402
     POPULAR_LEAGUES,
+    backtest_open_matchday_league,
     fetch_open_matchday_catalog,
     forecast_open_matchday_league,
 )
@@ -113,6 +114,11 @@ def main() -> int:
             league_code = sys.argv[2] if len(sys.argv) > 2 else "TUR_1_super-lig"
             limit = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 12
             res = forecast_open_matchday_league(league_code, limit=limit)
+            print(json.dumps(res, ensure_ascii=False))
+            return 0
+        if cmd == "open-matchday-backtest":
+            league_code = sys.argv[2] if len(sys.argv) > 2 else "TUR_1_super-lig"
+            res = backtest_open_matchday_league(league_code)
             print(json.dumps(res, ensure_ascii=False))
             return 0
         print(json.dumps({"error": f"unknown command: {cmd}"}))

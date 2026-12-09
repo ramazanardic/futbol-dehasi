@@ -382,38 +382,117 @@ function renderResearch(match) {
     '<p class="research-note">Çizgi, ilgili istatistiğin dosyada bulunmadığını gösterir. İstatistik kapsamı maça ve kaynağa göre değişir.</p>';
 }
 
+function renderEnsemblePanel(match) {
+  const ens = match.ensemble;
+  if (!ens) return '<p class="muted">Bu karşılaşmada 5-model ayrımı bulunmuyor.</p>';
+  const mc = ens.components || {};
+  const w = ens.weights || {};
+  const agr = ens.agreement || {};
+  const sched = ens.schedule || {};
+  const metaParts = [];
+  if (agr.verdict) {
+    metaParts.push("Uzlaşı: <strong>" + escapeHtml(agr.verdict) + "</strong> (max σ=" + pct(agr.max_std) + ")");
+  }
+  if (ens.temperature != null) metaParts.push("Sıcaklık T=" + display(ens.temperature));
+  if (sched.home_rest_days != null || sched.away_rest_days != null) {
+    metaParts.push("Dinlenme: Ev " + (sched.home_rest_days != null ? whole.format(Math.round(sched.home_rest_days)) + "g" : "—")
+      + " / Dep " + (sched.away_rest_days != null ? whole.format(Math.round(sched.away_rest_days)) + "g" : "—"));
+  }
+  if (ens.homeElo != null && ens.awayElo != null) {
+    const diff = ens.homeElo - ens.awayElo;
+    metaParts.push("ClubElo: " + display(ens.homeElo) + " vs " + display(ens.awayElo) + " (" + (diff >= 0 ? "+" : "") + display(diff) + ")");
+  }
+
+  const rows = [
+    ["Hibrit xG Dixon-Coles", mc.dixon_coles_1x2, w.dixon_coles, false],
+    ["Bivariate Poisson", mc.bivariate_poisson_1x2, w.bivariate_poisson, false],
+    ["Dinamik GAS-Poisson", mc.gas_poisson_1x2, w.gas_poisson, false],
+    ["Pi-Ratings", mc.pi_ratings_1x2, w.pi_ratings, false],
+    ["ClubElo (Ligler Arası)", mc.elo_1x2, w.club_elo, false],
+    ["Saf Model Konsensüsü", ens.fundamental1x2, null, false],
+    ["Piyasa Konsensüsü (De-vig)", ens.market1x2, w.sharp_market, false],
+    ["Kalibre 5-Model Final", ens.calibrated1x2, 1.0, true],
+  ].filter(([, vec]) => vec && vec.home != null);
+
+  let html = (metaParts.length ? '<div class="meta-line">' + metaParts.join(' <span aria-hidden="true">·</span> ') + '</div>' : '')
+    + '<h3>5-Model 1X2 Karşılaştırması</h3>'
+    + '<div class="scroll"><table class="model-table"><thead><tr><th>Model</th><th>MS 1</th><th>MS X</th><th>MS 2</th><th>Ağırlık</th></tr></thead><tbody>'
+    + rows.map(([label, vec, weight, isFinal]) =>
+      '<tr' + (isFinal ? ' class="best-row"' : '') + '><td>' + escapeHtml(label) + '</td>'
+      + '<td class="num">' + pct(vec.home) + '</td>'
+      + '<td class="num">' + pct(vec.draw) + '</td>'
+      + '<td class="num">' + pct(vec.away) + '</td>'
+      + '<td class="num">' + (isFinal ? "Final" : (weight != null ? pct(weight) : "—")) + '</td></tr>'
+    ).join("")
+    + '</tbody></table></div>';
+
+  const edge = ens.marketEdge;
+  if (edge && edge.home) {
+    const sideDefs = [["home", "MS 1"], ["draw", "MS X"], ["away", "MS 2"]];
+    html += '<h3 class="section-space">Model – Piyasa Farkı (Edge &amp; ¼ Kelly)</h3>'
+      + '<div class="scroll"><table class="model-table"><thead><tr><th>Seçim</th><th>Oran</th><th>Piyasa</th><th>Model</th><th>Fark</th><th>EV</th><th>¼ Kelly</th></tr></thead><tbody>'
+      + sideDefs.map(([key, label]) => {
+        const r = edge[key];
+        const diffPct = (r.edge_pp >= 0 ? "+" : "") + format.format(r.edge_pp * 100) + " pp";
+        const evPct = (r.ev >= 0 ? "+" : "") + format.format(r.ev * 100) + "%";
+        const cls = r.edge_pp >= 0.015 ? ' class="edge-pos"' : ' class="edge-neg"';
+        return '<tr><td>' + label + '</td><td class="num">' + display(r.odds) + '</td>'
+          + '<td class="num">' + pct(r.market_prob) + '</td><td class="num">' + pct(r.model_prob) + '</td>'
+          + '<td class="num"><span' + cls + '>' + diffPct + '</span></td>'
+          + '<td class="num"><span' + (r.ev > 0 ? ' class="edge-pos"' : ' class="edge-neg"') + '>' + evPct + '</span></td>'
+          + '<td class="num">' + (r.quarter_kelly > 0 ? pct(r.quarter_kelly) : "—") + '</td></tr>';
+      }).join("")
+      + '</tbody></table></div>';
+  }
+
+  if (Array.isArray(ens.matrix_5x5) && ens.matrix_5x5.length) {
+    html += '<h3 class="section-space">5×5 Kesin Skor Olasılık Matrisi</h3>' + renderScoreMatrix(ens.matrix_5x5);
+  }
+  return html;
+}
+
 function openMatch(match) {
   get("dialog-league").textContent = match.league;
   const labels = ["MS 1", "MS X", "MS 2"];
   const outcomes = match.outcome.slice(0,3).map((p,i) => '<span class="tag">' + labels[i] + ' ' + pct(p) + '</span>').join("");
   const topSource = match.adjusted ? "Raporda kayıtlı kalibre olasılıklar." : "Dosyadaki adil piyasa olasılıklarından sıralandı.";
+  const hasEns = Boolean(match.ensemble);
+  const tabKeys = hasEns ? ["odds", "models", "stats"] : ["odds", "stats"];
   get("match-detail").innerHTML = '<h2 id="match-title">' + escapeHtml(match.name) + '</h2><p class="muted">' + escapeHtml(match.source || "Kaynak belirtilmemiş") +
     ' · Ev / Dep. xG ' + match.xg.map(display).join(" / ") + '</p>' +
     (match.bulletinWarning ? '<p class="muted">' + escapeHtml(match.bulletinWarning) + '</p>' : '') +
     (outcomes && match.outcomeOrigin ? '<p class="muted">' + escapeHtml(match.outcomeOrigin) + '</p>' : '') +
     '<div class="tags">' + outcomes + '</div>' +
-    '<div class="section-tabs" aria-label="Maç ayrıntıları"><button class="btn" id="show-odds" aria-pressed="true">Olasılıklar</button><button class="btn" id="show-stats" aria-pressed="false">İstatistikler</button></div>'+
+    '<div class="section-tabs" aria-label="Maç ayrıntıları"><button class="btn" id="show-odds" aria-pressed="true">Olasılıklar</button>' +
+    (hasEns ? '<button class="btn" id="show-models" aria-pressed="false">5-Model &amp; Matris</button>' : '') +
+    '<button class="btn" id="show-stats" aria-pressed="false">İstatistikler</button></div>' +
     '<div class="match-tab" id="match-odds"><h3>En yüksek 5 bahis ailesi</h3>' +
     (match.top.length ? '<p class="subtle">' + topSource + '</p>' : "") + probList(match.top) +
     '<h3 class="section-space">Tüm bahis aileleri</h3>' + (match.other.length ? '<p class="subtle">Ayrıntıda dosyadaki adil piyasa olasılıkları ve kayıtlı oranlar gösterilir.</p>' + familyDetails(match.other) : '<p class="muted">Bu dosyada aile ayrıntıları bulunmuyor.</p>') +
-    (match.xg.every(x => x !== null) ? '<button class="btn section-space" id="simulate-match">Bu xG ile simüle et</button>' : "") +
-    '</div><div class="match-tab" id="match-stats" hidden><h3>Takım karşılaştırması</h3>' + renderResearch(match) + '</div>';
-  for (const side of ["odds","stats"]) {
+    (match.xg.every(x => x !== null) ? '<button class="btn section-space" id="simulate-match">Bu maçı Pro Simülatörde aç</button>' : "") +
+    '</div>' +
+    (hasEns ? '<div class="match-tab" id="match-models" hidden>' + renderEnsemblePanel(match) + '</div>' : '') +
+    '<div class="match-tab" id="match-stats" hidden><h3>Takım karşılaştırması</h3>' + renderResearch(match) + '</div>';
+  for (const side of tabKeys) {
     get("show-"+side).onclick = () => {
-      for (const pane of ["odds","stats"]) {
+      for (const pane of tabKeys) {
         get("match-"+pane).hidden = side !== pane;
         get("show-"+pane).setAttribute("aria-pressed",String(side === pane));
       }
     };
   }
   if (get("simulate-match")) get("simulate-match").onclick = () => {
-    const [home, ...away] = match.name.split(" - ");
+    const [home, ...away] = match.name.split(/\s[-–]\s/);
     get("match-dialog").close();
     switchTab("simulation");
     get("home").value = home;
     get("away").value = away.join(" - ") || "Deplasman";
     get("home-xg").value = String(match.xg[0]);
     get("away-xg").value = String(match.xg[1]);
+    if (get("home-elo")) get("home-elo").value = match.ensemble?.homeElo != null ? String(match.ensemble.homeElo) : "";
+    if (get("away-elo")) get("away-elo").value = match.ensemble?.awayElo != null ? String(match.ensemble.awayElo) : "";
+    if (get("sharp-odds")) get("sharp-odds").value = Array.isArray(match.ensemble?.sharpOdds) && match.ensemble.sharpOdds.length === 3
+      ? match.ensemble.sharpOdds.map(v => Number(v).toFixed(2)).join(" / ") : "";
     get("sim-form").requestSubmit();
   };
   get("match-dialog").showModal();
@@ -1070,10 +1149,24 @@ function applyOpenMatchdayForecast(payload) {
     const xp = fc.xpts || {};
     const la = fc.lineup_adjustment || {};
     const mc = fc.model_components || {};
+    const agr = fc.ensemble_agreement || {};
+    const sched = f.schedule_context || {};
+    const edge = fc.market_edge_1x2 || null;
     const flags = [
       fc.uncertainty?.tier ? "Güven profili: " + fc.uncertainty.tier + " (" + pct(fc.uncertainty.confidence_score) + ")" : "",
+      agr.verdict ? "5-Model Uzlaşısı: " + agr.verdict + " (max σ=" + pct(agr.max_std) + ")" : "",
       f.home_elo != null && f.away_elo != null ? "ClubElo: Ev " + display(f.home_elo) + " · Dep " + display(f.away_elo) : "",
+      sched.home_rest_days != null || sched.away_rest_days != null
+        ? "Dinlenme / Yoğunluk: Ev " + (sched.home_rest_days != null ? whole.format(Math.round(sched.home_rest_days)) + " gün (" + (sched.home_matches_14d || 0) + " maç/14g)" : "—")
+          + " · Dep " + (sched.away_rest_days != null ? whole.format(Math.round(sched.away_rest_days)) + " gün (" + (sched.away_matches_14d || 0) + " maç/14g)" : "—")
+        : "",
+      hs.finishing_delta != null && as_.finishing_delta != null
+        ? "Bitiricilik (Gol−xG): Ev " + (hs.finishing_delta >= 0 ? "+" : "") + display(hs.finishing_delta) + " · Dep " + (as_.finishing_delta >= 0 ? "+" : "") + display(as_.finishing_delta)
+        : "",
       mc.gas_poisson_1x2 ? "Dinamik GAS-Poisson 1X2: " + pct(mc.gas_poisson_1x2.home) + " / " + pct(mc.gas_poisson_1x2.draw) + " / " + pct(mc.gas_poisson_1x2.away) : "",
+      edge && edge.best_side
+        ? "Model – Piyasa Farkı: " + ({home:"MS 1",draw:"MS X",away:"MS 2"}[edge.best_side]) + " +" + format.format(edge.best_edge_pp * 100) + " pp"
+        : "",
       (la.home_xg_mult && la.home_xg_mult !== 1) || (la.away_xg_mult && la.away_xg_mult !== 1)
         ? "Sakatlık / Kadro xG etkisi: Ev ×" + display(la.home_xg_mult) + " (" + (f.home_absences_count || 0) + " eksik) · Dep ×" + display(la.away_xg_mult) + " (" + (f.away_absences_count || 0) + " eksik)"
         : "",
@@ -1099,6 +1192,21 @@ function applyOpenMatchdayForecast(payload) {
       primary: top[0]?.name || "",
       primaryP: top[0]?.p ?? null,
       adjusted: true,
+      ensemble: {
+        components: mc,
+        weights: fc.ensemble_weights_used || {},
+        agreement: agr,
+        marketEdge: edge,
+        fundamental1x2: fc.fundamental_1x2 || null,
+        market1x2: fc.market_1x2 || null,
+        calibrated1x2: c1,
+        temperature: fc.temperature,
+        matrix_5x5: fc.matrix_5x5 || null,
+        schedule: sched,
+        homeElo: f.home_elo,
+        awayElo: f.away_elo,
+        sharpOdds: f.sharp_1x2_odds || null,
+      },
       research: {
         teams: {
           home: { form: f.home_form },
@@ -1139,17 +1247,19 @@ function applyOpenMatchdayForecast(payload) {
   const calTag = cal.temperature ? " · T=" + display(cal.temperature) : "";
   get("bulletin-source").textContent = (payload.league_name || payload.league_code) + " · " + payload.trained_matches + " maç (DC+BP+GAS+Pi+Elo" + calTag + ")";
   notice("bulletin", list.length
-    ? (payload.league_name || payload.league_code) + " (" + payload.trained_matches + " sezon maçı · ρ=" + display(payload.fitted_rho) + calTag + " · Elo:" + (payload.club_elo_matched || 0) + " · Sakatlık:" + (payload.absences_matched || 0) + ") 5-model ile eğitildi ve " + list.length + " fikstür tahmin edildi. Ayrıntı için maça dokun."
+    ? (payload.league_name || payload.league_code) + " (" + payload.trained_matches + " sezon maçı · ρ=" + display(payload.fitted_rho) + calTag + " · Elo:" + (payload.club_elo_matched || 0) + " · Sakatlık:" + (payload.absences_matched || 0) + ") 5-model ile eğitildi ve " + list.length + " fikstür tahmin edildi. 5-model ve skor matrisi için maça dokun."
     : (payload.league_name || payload.league_code) + " için gelecek fikstür bulunamadı.");
   renderBulletin();
 }
 
 async function loadOpenMatchday(button) {
   const select = get("open-matchday-league");
+  const btBtn = get("run-open-matchday-backtest");
   const league = select ? select.value : "TUR_1_super-lig";
   button.disabled = true;
+  if (btBtn) btBtn.disabled = true;
   if (select) select.disabled = true;
-  notice("bulletin", league + " sezon verileri çekiliyor; DC + Bivariate Poisson + GAS-Poisson + Pi-Ratings + OOS Kalibrasyon + ClubElo + Sakatlık çalıştırılıyor…");
+  notice("bulletin", league + " sezon verileri çekiliyor; DC + Bivariate Poisson + GAS-Poisson + Pi-Ratings + OOS Kalibrasyon + ClubElo + Sakatlık + Dinlenme günleri hesaplanıyor…");
   try {
     const resp = await fetch("/api/open-matchday/forecast?league=" + encodeURIComponent(league) + "&limit=12");
     const payload = await resp.json();
@@ -1159,7 +1269,109 @@ async function loadOpenMatchday(button) {
     notice("bulletin", error.message || "Open-Matchday bağlantısı başarısız.", true);
   } finally {
     button.disabled = false;
+    if (btBtn) btBtn.disabled = false;
     if (select) select.disabled = false;
+  }
+}
+
+function renderBacktestReport(payload) {
+  const panel = get("backtest-panel");
+  const title = get("backtest-title");
+  const meta = get("backtest-meta");
+  const body = get("backtest-body");
+  if (!panel || !body) return;
+  const bm = payload.benchmark || {};
+  const models = bm.models || {};
+  const labels = {
+    dixon_coles: "Hibrit xG Dixon-Coles",
+    bivariate_poisson: "Bivariate Poisson",
+    gas_poisson: "Dinamik GAS-Poisson",
+    pi_ratings: "Pi-Ratings",
+    ensemble_log_pool: "Log-Pool Konsensüs (Sabit)",
+    ensemble_auto_calibrated: "Otomatik OOS Kalibre Ensemble",
+  };
+  const entries = Object.entries(labels)
+    .filter(([key]) => models[key])
+    .map(([key, name]) => ({ key, name, ...models[key] }));
+  const bestRps = entries.length ? Math.min(...entries.map(e => Number(e.rps))) : null;
+
+  if (title) title.textContent = (payload.league_name || payload.league_code) + " · Out-of-Sample Walk-Forward Doğrulama";
+  if (meta) {
+    meta.textContent = (bm.evaluated_matches || 0) + " test maçı · " + (payload.total_results || 0)
+      + " sezon maçı · Eğitim penceresi ≥" + (payload.min_train_matches || 45)
+      + (bm.learned_temperature_final ? " · Sıcaklık T=" + display(bm.learned_temperature_final) : "")
+      + (payload.cached ? " · Önbellek" : "");
+  }
+  const fmt4 = v => v == null ? "—" : new Intl.NumberFormat("tr-TR", {minimumFractionDigits: 4, maximumFractionDigits: 4}).format(v);
+  body.innerHTML = '<div class="scroll"><table class="model-table"><thead><tr>'
+    + '<th>Model</th><th>RPS ↓</th><th>Log-Loss ↓</th><th>Brier ↓</th><th>1X2 İsabet</th><th>ECE ↓</th></tr></thead><tbody>'
+    + entries.map(e => {
+      const isBest = bestRps !== null && Math.abs(Number(e.rps) - bestRps) < 1e-6;
+      const acc = e.accuracy ?? e.accuracy_1x2;
+      const ece = e.ece ?? e.ece_home;
+      return '<tr' + (isBest ? ' class="best-row"' : '') + '><td>' + escapeHtml(e.name) + (isBest ? " · En İyi" : "") + '</td>'
+        + '<td class="num">' + fmt4(e.rps) + '</td>'
+        + '<td class="num">' + fmt4(e.log_loss) + '</td>'
+        + '<td class="num">' + fmt4(e.brier) + '</td>'
+        + '<td class="num">' + pct(acc) + '</td>'
+        + '<td class="num">' + fmt4(ece) + '</td></tr>';
+    }).join("")
+    + '</tbody></table></div>';
+  panel.hidden = false;
+}
+
+async function runOpenMatchdayBacktest(button) {
+  const select = get("open-matchday-league");
+  const loadBtn = get("load-open-matchday");
+  const league = select ? select.value : "TUR_1_super-lig";
+  button.disabled = true;
+  if (loadBtn) loadBtn.disabled = true;
+  if (select) select.disabled = true;
+  notice("bulletin", league + " için kronolojik Out-of-Sample (sıfır gelecek sızıntısı) walk-forward backtest çalıştırılıyor…");
+  try {
+    const resp = await fetch("/api/open-matchday/backtest?league=" + encodeURIComponent(league));
+    const payload = await resp.json();
+    if (!resp.ok) throw new Error(payload?.error || "Lig backtest çalıştırılamadı.");
+    renderBacktestReport(payload);
+    notice("bulletin", (payload.league_name || league) + " için " + (payload.benchmark?.evaluated_matches || 0) + " maçlık kronolojik Out-of-Sample doğrulama tamamlandı.");
+  } catch (error) {
+    notice("bulletin", error.message || "Backtest çalıştırılırken hata oluştu.", true);
+  } finally {
+    button.disabled = false;
+    if (loadBtn) loadBtn.disabled = false;
+    if (select) select.disabled = false;
+  }
+}
+
+async function hydrateOpenMatchdayLeagues() {
+  const select = get("open-matchday-league");
+  if (!select || typeof document.createElement !== "function") return;
+  try {
+    const resp = await fetch("/api/open-matchday/leagues");
+    if (!resp.ok) return;
+    const payload = await resp.json();
+    const list = safeArray(payload?.leagues);
+    if (list.length <= 16) return;
+    const current = select.value;
+    const popularCodes = new Set([...select.options].map(o => o.value));
+    const popGroup = document.createElement("optgroup");
+    popGroup.label = "Popüler Ligler";
+    for (const opt of [...select.options]) {
+      popGroup.appendChild(new Option(opt.textContent, opt.value));
+    }
+    const rest = list
+      .filter(l => l.code && !popularCodes.has(l.code) && (l.results || 0) >= 10)
+      .sort((a, b) => String(a.name || a.code).localeCompare(String(b.name || b.code), "tr"));
+    if (!rest.length) return;
+    const allGroup = document.createElement("optgroup");
+    allGroup.label = "Tüm Open-Matchday Ligleri (" + (popularCodes.size + rest.length) + ")";
+    for (const l of rest) {
+      allGroup.appendChild(new Option(l.name || l.code, l.code));
+    }
+    select.replaceChildren(popGroup, allGroup);
+    if (current) select.value = current;
+  } catch {
+    // Keep built-in 16 popular leagues when offline/static
   }
 }
 
@@ -1237,4 +1449,13 @@ get("local-coupons").onclick = async ()=>{
 };
 if (get("load-open-matchday")) {
   get("load-open-matchday").onclick = event => loadOpenMatchday(event.currentTarget);
+}
+if (get("run-open-matchday-backtest")) {
+  get("run-open-matchday-backtest").onclick = event => runOpenMatchdayBacktest(event.currentTarget);
+}
+if (get("close-backtest")) {
+  get("close-backtest").onclick = () => { get("backtest-panel").hidden = true; };
+}
+if (typeof window !== "undefined") {
+  hydrateOpenMatchdayLeagues();
 }

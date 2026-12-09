@@ -721,6 +721,95 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         self.assertIsNotNone(res["model_components"]["gas_poisson_1x2"])
         self.assertLess(res["lineup_adjustment"]["home_xg_mult"], 1.0)
 
+    def test_ensemble_agreement_market_edge_schedule_context_and_config(self) -> None:
+        from quantfoot.config import DEFAULT_CONFIG
+        from quantfoot.data.open_matchday import OpenMatchdayFixture, forecast_from_league_data, parse_results_csv
+        from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
+
+        # 1. Central config matches defaults and is frozen/immutable
+        self.assertAlmostEqual(HybridXGDixonColes().xi, DEFAULT_CONFIG.dixon_coles.xi)
+        self.assertAlmostEqual(HybridXGDixonColes().xg_weight, DEFAULT_CONFIG.dixon_coles.xg_weight)
+        self.assertAlmostEqual(DynamicGASPoissonModel().xg_weight, DEFAULT_CONFIG.gas_poisson.xg_weight)
+        with self.assertRaises(Exception):
+            DEFAULT_CONFIG.dixon_coles.xi = 0.5  # type: ignore[misc]
+
+        # 2. predict_match returns ensemble_agreement and market_edge_1x2 with bounded Quarter-Kelly
+        res = predict_match(
+            MatchForecastInput(
+                home="Alpha",
+                away="Zeta",
+                home_xg=2.15,
+                away_xg=0.75,
+                home_elo=1920.0,
+                away_elo=1620.0,
+                sharp_1x2_odds=(1.95, 3.60, 4.10),
+            )
+        )
+        ag = res["ensemble_agreement"]
+        self.assertGreaterEqual(ag["model_count"], 3)
+        self.assertTrue(0.0 <= ag["agreement_score"] <= 100.0)
+        self.assertIn(ag["verdict"], ("Güçlü Uzlaşı", "Dengeli Uzlaşı", "Model Ayrışması"))
+
+        edge = res["market_edge_1x2"]
+        self.assertIsNotNone(edge)
+        self.assertIn(edge["best_side"], ("home", "draw", "away"))
+        for side in ("home", "draw", "away"):
+            self.assertIn("edge_pp", edge[side])
+            self.assertIn("ev", edge[side])
+            self.assertTrue(0.0 <= edge[side]["quarter_kelly"] <= 0.05)
+
+        # 3. Open-Matchday schedule_context (rest days & congestion) + finishing_delta + matrix_5x5
+        teams = ["Alpha", "Beta", "Gamma", "Delta"]
+        rows = [
+            "gw,date,time,home,away,ft_home,ft_away,ft_result,ht_home,ht_away,ht_result,"
+            "home_shots,away_shots,home_target,away_target,home_fouls,away_fouls,"
+            "home_corners,away_corners,home_corners_1h,away_corners_1h,home_corners_2h,away_corners_2h,"
+            "home_yellow,away_yellow,home_red,away_red,goal_minutes,source"
+        ]
+        # Alpha played 3 days before kickoff (2026-12-09), Delta played 7 days before (2026-12-05)
+        match_dates = [
+            ("2026-11-01", "Alpha", "Beta", 2, 0, 15, 7, 6, 2),
+            ("2026-11-04", "Gamma", "Delta", 1, 1, 11, 10, 4, 4),
+            ("2026-11-08", "Beta", "Gamma", 2, 1, 13, 9, 5, 3),
+            ("2026-11-11", "Delta", "Alpha", 0, 2, 8, 16, 2, 6),
+            ("2026-11-15", "Alpha", "Gamma", 3, 1, 17, 8, 7, 3),
+            ("2026-11-18", "Beta", "Delta", 1, 0, 12, 8, 4, 2),
+            ("2026-11-25", "Delta", "Gamma", 1, 2, 9, 12, 3, 4),
+            ("2026-11-28", "Alpha", "Beta", 3, 0, 18, 6, 7, 2),
+            ("2026-12-01", "Gamma", "Alpha", 0, 2, 7, 15, 2, 6),
+            ("2026-12-05", "Delta", "Beta", 1, 1, 10, 10, 4, 4),
+            ("2026-12-05", "Alpha", "Gamma", 2, 0, 16, 8, 6, 3),
+            ("2026-12-09", "Beta", "Alpha", 1, 2, 9, 14, 3, 5),
+        ]
+        for idx, (d_str, h, a, gh, ga, hs, as_, ht, at) in enumerate(match_dates, start=1):
+            rc = "H" if gh > ga else ("A" if ga > gh else "D")
+            rows.append(
+                f"{idx},{d_str},18:00,{h},{a},{gh},{ga},{rc},1,0,H,{hs},{as_},{ht},{at},10,11,6,4,,,,,2,2,0,0,,fixturedl"
+            )
+        obs, profiles, avgs = parse_results_csv("\n".join(rows), league_code="TST_1_sched")
+        fx = [
+            OpenMatchdayFixture(
+                gw=7,
+                date="2026-12-12",
+                time="18:00",
+                home="Alpha",
+                away="Delta",
+                sharp_1x2_odds=(1.60, 3.90, 5.80),
+            )
+        ]
+        fc = forecast_from_league_data("TST_1_sched", "Sched Demo", "2627", obs, profiles, avgs, fx, {}, limit=5)
+        f0 = fc["fixtures"][0]
+        self.assertAlmostEqual(f0["schedule_context"]["home_rest_days"], 3.0)
+        self.assertAlmostEqual(f0["schedule_context"]["away_rest_days"], 7.0)
+        self.assertGreaterEqual(f0["schedule_context"]["home_matches_14d"], 3)
+        self.assertIn("finishing_delta", f0["home_stats"])
+        self.assertIn("finishing_delta", f0["away_stats"])
+        self.assertEqual(len(f0["forecast"]["matrix_5x5"]), 5)
+        self.assertEqual(len(f0["forecast"]["matrix_5x5"][0]), 5)
+        self.assertIsNotNone(f0["forecast"]["ensemble_agreement"])
+        self.assertIsNotNone(f0["forecast"]["market_edge_1x2"])
+
 
 if __name__ == "__main__":
     unittest.main()
+
