@@ -85,18 +85,19 @@ def cmd_cache(args: argparse.Namespace) -> None:
 
 
 # ---------------------------------------------------------------------------------------- metrics
+from quantfoot.evaluation.metrics import (
+    binary_ece as ece,
+    binary_log_loss_vec as _ll_vec,
+    bootstrap_mean_ci as _bootstrap_mean_ci,
+)
+
+
 def logloss(p: np.ndarray, y: np.ndarray) -> float:
-    p = np.clip(p, 1e-6, 1 - 1e-6)
-    return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+    return float(np.mean(_ll_vec(p, y)))
 
 
 def brier(p: np.ndarray, y: np.ndarray) -> float:
     return float(np.mean((p - y) ** 2))
-
-
-def ece(p: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
-    b = np.minimum((p * bins).astype(int), bins - 1)
-    return float(sum(abs(p[b == k].mean() - y[b == k].mean()) * (b == k).mean() for k in range(bins) if (b == k).any()))
 
 
 def reliability(p: np.ndarray, y: np.ndarray, edges=(0, .2, .3, .4, .5, .55, .6, .65, .7, .8, 1.0001)) -> list[dict]:
@@ -111,15 +112,7 @@ def reliability(p: np.ndarray, y: np.ndarray, edges=(0, .2, .3, .4, .5, .55, .6,
 
 def boot_ci(a: np.ndarray, n: int = 400, seed: int = 7) -> tuple[float, float]:
     """95 % bootstrap CI of the mean of per-match log-loss differences."""
-    rng = np.random.default_rng(seed)
-    idx = rng.integers(0, len(a), size=(n, len(a)))
-    means = a[idx].mean(axis=1)
-    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
-
-
-def _ll_vec(p: np.ndarray, y: np.ndarray) -> np.ndarray:
-    p = np.clip(p, 1e-6, 1 - 1e-6)
-    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+    return _bootstrap_mean_ci(a, n_boot=n, seed=seed)
 
 
 # ---------------------------------------------------------------------------------------- features

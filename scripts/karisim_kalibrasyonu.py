@@ -28,6 +28,9 @@ from scipy.optimize import minimize
 from scipy.stats import poisson
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.evaluation.metrics import binary_log_loss_vec, bootstrap_mean_ci
+
 CACHE = ROOT / "reports" / "research" / "backtest_cache_pazar_kalibrasyonu.csv.gz"
 MATCHES = ROOT / "data" / "matches.csv"
 OUT_JSON = ROOT / "data" / "calibration" / "blend_weights.json"
@@ -141,7 +144,7 @@ def apply_blend(lm, lmod, w, a, b):
 
 def metrics(p: np.ndarray, y: np.ndarray) -> dict:
     p = np.clip(p, EPS, 1 - EPS)
-    ll = -(y * np.log(p) + (1 - y) * np.log(1 - p))
+    ll = binary_log_loss_vec(p, y, eps=EPS)
     idx = np.digitize(p, BANDS[1:-1])
     ece = sum(abs(p[idx == k].mean() - y[idx == k].mean()) * (idx == k).sum() for k in np.unique(idx)) / len(p)
     return {"n": int(len(p)), "mean_p": float(p.mean()), "hit": float(y.mean()), "logloss": float(ll.mean()),
@@ -149,9 +152,7 @@ def metrics(p: np.ndarray, y: np.ndarray) -> dict:
 
 
 def boot_ci(d: np.ndarray, n_boot: int = 1000, seed: int = 7) -> tuple[float, float]:
-    rng = np.random.default_rng(seed)
-    means = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(n_boot)]
-    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+    return bootstrap_mean_ci(d, n_boot=n_boot, seed=seed)
 
 
 def buckets(p: np.ndarray, y: np.ndarray) -> list[tuple[str, int, float, float]]:

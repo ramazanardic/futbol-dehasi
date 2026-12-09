@@ -188,6 +188,19 @@ test("POST /api/predict returns Pro ensemble forecast and rejects bad inputs cle
       });
       assert.equal(r.status, 400);
     }
+
+    const clvResp = await fetch(`${baseUrl}/api/calibration-loop`);
+    assert.equal(clvResp.status, 200);
+    const clvData = await clvResp.json();
+    assert.equal(typeof clvData.total_records, "number");
+    assert.equal(typeof clvData.settled_count, "number");
+    assert.equal(typeof clvData.active_temperature, "number");
+    assert.equal(typeof clvData.active_weights, "object");
+
+    for (const mod of ["parsers.js", "ensemble_views.js", "pro_simulator.js"]) {
+      const mResp = await fetch(`${baseUrl}/terminal/modules/${mod}`);
+      assert.equal(mResp.status, 200, `Expected 200 for /terminal/modules/${mod}`);
+    }
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

@@ -196,6 +196,15 @@ app.get("/api/open-matchday/backtest", async (req, res) => {
   }
 });
 
+app.get("/api/calibration-loop", async (_req, res) => {
+  try {
+    const data = await runPythonBridge(["calibration-loop"], "", 10000);
+    res.json(data);
+  } catch (err) {
+    res.status(502).json({ error: err.message || "Calibration loop status failed" });
+  }
+});
+
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "API endpoint not found" });
 });

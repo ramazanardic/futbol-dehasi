@@ -6,7 +6,12 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "../..");
-const src = fs.readFileSync(path.join(root, "terminal/app.js"), "utf8");
+const src = [
+  "terminal/modules/parsers.js",
+  "terminal/modules/ensemble_views.js",
+  "terminal/modules/pro_simulator.js",
+  "terminal/app.js",
+].map(rel => fs.readFileSync(path.join(root, rel), "utf8")).join("\n");
 const manifest = require(path.join(root, "terminal/archive-sources.json"));
 const archiveRoot = "/terminal/archive/";
 const localCsv = {

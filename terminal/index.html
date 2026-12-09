@@ -10,6 +10,9 @@
 <title>QuantFoot Terminal</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="dixon_coles.js"></script>
+<script defer src="modules/parsers.js"></script>
+<script defer src="modules/ensemble_views.js"></script>
+<script defer src="modules/pro_simulator.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -136,6 +139,10 @@
           <div class="form-msg" id="sim-message" role="status"></div>
         </form>
         <div id="sim-result" class="panel padded" aria-live="polite"><h2>Tahmin sonucu</h2><p class="muted">İki takım için xG (ve istersen kadro etkisi, ClubElo veya keskin piyasa 1X2 oranları) girerek Pro tahmini başlat.</p></div>
+      </div>
+      <div id="clv-loop-panel" class="panel padded section-space" aria-live="polite" hidden>
+        <h2>Günlük Kalibrasyon &amp; Kapanış Oranı (CLV) Döngüsü</h2>
+        <div id="clv-loop-body"></div>
       </div>
     </section>
 

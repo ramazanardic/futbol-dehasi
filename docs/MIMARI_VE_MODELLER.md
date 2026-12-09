@@ -65,4 +65,25 @@ Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bi
   - `GET /api/open-matchday/leagues` — Open-Matchday 100+ lig kataloğu.
   - `GET /api/open-matchday/forecast?league=<CODE>&limit=12` — Seçilen ligde tam sezon eğitilmiş 5-model + OOS kalibrasyonlu tahminler (10 dk sınırlı bellek önbellekli).
   - `GET /api/open-matchday/backtest?league=<CODE>` — Seçilen ligde sıfır sızıntılı kronolojik OOS walk-forward kıyaslama raporu (RPS, Log-Loss, Brier, ECE).
+  - `GET /api/calibration-loop` — Günlük kapalı döngü kalibrasyon & kapanış oranı (CLV) defter özeti.
   - `GET /health` — Servis sağlık ucu.
+
+---
+
+## 5. Kapalı Döngü Günlük Kalibrasyon & CLV Takibi, Modüler Arayüz ve Katman Ayrımı
+
+- **Kapalı Döngü Kalibrasyon & CLV Motoru (`src/quantfoot/evaluation/daily_clv_loop.py` + `scripts/gunluk_kalibrasyon_dongusu.py`):**
+  - Maç öncesi tahminleri açılış keskin oranlarıyla değiştirilemez JSONL defterine (`data/calibration/pro_clv_ledger.jsonl`) kaydeder.
+  - Maç başlangıcı öncesi kapanış keskin oranlarıyla Power-devig tabanlı **Closing Line Value (CLV)** hesaplar.
+  - Maç bittiğinde skorları kapatıp hem birleşik tahmin hem de her alt model için RPS, Log-Loss ve Brier skorlarını üretir.
+  - Yeterli kapanan maç biriktiğinde (`DEFAULT_CONFIG.calibration.min_train_matches`), öncül ağırlıklara büzmeli (shrinkage) Log-Pool + Sıcaklık yeniden kalibrasyonu çalıştırır; yeni parametreleri **yalnızca Log-Loss ve Brier iyileşmesi doğrulandığında** (`data/calibration/pro_live_calibration.json`) devreye alır.
+- **Modüler Terminal Ön Yüzü (`terminal/`):**
+  - `terminal/dixon_coles.js` — İstemci tarafı Dixon-Coles & Pro füzyon yedeği.
+  - `terminal/modules/parsers.js` — Biçimlendiriciler, CSV ve zaman damgası ayrıştırıcıları.
+  - `terminal/modules/ensemble_views.js` — 5-Model karşılaştırma, 5×5 skor matrisi, backtest ve CLV görünüm bileşenleri.
+  - `terminal/modules/pro_simulator.js` — Pro Tahmin simülasyon akışı ve CLV kartı besleyicisi.
+  - `terminal/app.js` — Bülten, canlı fikstür, Open-Matchday, kupon ve AI Arena orkestrasyonu.
+- **Pro Çekirdek vs. Araştırma/Miras Katmanı Ayrımı:**
+  - `quantfoot` üst paketinin birincil API’si sıfır harici bağımlılıklı **QuantFoot Pro** (`WorldClassPredictor`, `predict_match`, `MatchForecastInput`, `DEFAULT_CONFIG`, `DailyCalibrationLoop`) motorudur.
+  - Eski NumPy/SciPy araştırma modülleri (`dixon_coles.py`, `gas_poisson.py`, `ensemble.py`, `cli.py`) geriye dönük uyumluluk ve tarihsel arşiv backtest’leri için korunur.
+

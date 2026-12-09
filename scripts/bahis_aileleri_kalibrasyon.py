@@ -193,15 +193,11 @@ def cmd_cache(args: argparse.Namespace) -> None:
 
 
 # ------------------------------------------------------------------------------------------ metrics
-def ll_vec(p: np.ndarray, y: np.ndarray) -> np.ndarray:
-    p = np.clip(p, 1e-6, 1 - 1e-6)
-    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
-
-
-def ece(p: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
-    """Equal-width 10-bin expected calibration error."""
-    b = np.minimum((p * bins).astype(int), bins - 1)
-    return float(sum(abs(p[b == k].mean() - y[b == k].mean()) * (b == k).mean() for k in range(bins) if (b == k).any()))
+from quantfoot.evaluation.metrics import (
+    binary_ece as ece,
+    binary_log_loss_vec as ll_vec,
+    bootstrap_mean_ci as _bootstrap_mean_ci,
+)
 
 
 def ece_q(p: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
@@ -216,11 +212,7 @@ def reliability(p: np.ndarray, y: np.ndarray, bins: int = 5) -> list[list[float]
 
 def boot_ci(a: np.ndarray, n: int = 500, seed: int = 11) -> tuple[float, float]:
     """95 % bootstrap CI of the mean (match-level resampling)."""
-    rng = np.random.default_rng(seed)
-    means = np.empty(n)
-    for k in range(n):
-        means[k] = a[rng.integers(0, len(a), len(a))].mean()
-    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+    return _bootstrap_mean_ci(a, n_boot=n, seed=seed)
 
 
 def _wf_one(job: tuple) -> dict:

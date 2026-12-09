@@ -93,6 +93,46 @@ def classwise_ece(probs: np.ndarray, y_idx: np.ndarray, n_bins: int = 10) -> flo
     return float(ece_total / probs.shape[1])
 
 
+def binary_log_loss_vec(p: np.ndarray, y: np.ndarray, eps: float = 1e-6) -> np.ndarray:
+    """Element-wise binary cross-entropy log-loss for calibrated probability vectors."""
+    clipped = np.clip(np.asarray(p, dtype=float), eps, 1.0 - eps)
+    target = np.asarray(y, dtype=float)
+    return -(target * np.log(clipped) + (1.0 - target) * np.log(1.0 - clipped))
+
+
+def binary_ece(p: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
+    """Equal-width Expected Calibration Error (ECE) for binary probability forecasts."""
+    probs = np.asarray(p, dtype=float)
+    target = np.asarray(y, dtype=float)
+    if probs.size == 0:
+        return 0.0
+    bin_idx = np.clip((probs * bins).astype(int), 0, bins - 1)
+    return float(
+        sum(
+            abs(probs[bin_idx == k].mean() - target[bin_idx == k].mean()) * (bin_idx == k).mean()
+            for k in range(bins)
+            if (bin_idx == k).any()
+        )
+    )
+
+
+def bootstrap_mean_ci(
+    values: np.ndarray,
+    n_boot: int = 500,
+    seed: int = 7,
+) -> tuple[float, float]:
+    """95% percentile bootstrap confidence interval for the sample mean."""
+    arr = np.asarray(values, dtype=float)
+    if arr.size == 0:
+        return 0.0, 0.0
+    rng = np.random.default_rng(seed)
+    n = arr.size
+    means = np.empty(n_boot, dtype=float)
+    for k in range(n_boot):
+        means[k] = arr[rng.integers(0, n, n)].mean()
+    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
 def betting_metrics(returns: np.ndarray, odds_taken: np.ndarray | None = None) -> dict[str, float]:
     """Compute ROI, hit rate, t-statistic, one-sided p-value, and per-bet Sharpe."""
     n = len(returns)

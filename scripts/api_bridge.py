@@ -18,6 +18,7 @@ from quantfoot.data.open_matchday import (  # noqa: E402
     fetch_open_matchday_catalog,
     forecast_open_matchday_league,
 )
+from quantfoot.evaluation.daily_clv_loop import DailyCalibrationLoop  # noqa: E402
 from quantfoot.predictor import MatchForecastInput, predict_match  # noqa: E402
 
 
@@ -130,6 +131,10 @@ def main() -> int:
         if cmd == "open-matchday-backtest":
             league_code = sys.argv[2] if len(sys.argv) > 2 else "TUR_1_super-lig"
             res = backtest_open_matchday_league(league_code)
+            print(json.dumps(res, ensure_ascii=False, allow_nan=False))
+            return 0
+        if cmd == "calibration-loop":
+            res = DailyCalibrationLoop().summary()
             print(json.dumps(res, ensure_ascii=False, allow_nan=False))
             return 0
         print(json.dumps({"error": f"unknown command: {cmd}"}))

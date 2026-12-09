@@ -587,6 +587,38 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
         with self.assertRaises(ValueError):
             mt_mod._parse_absences(["Saka:W:out:NaN"])
 
+    def test_deduplicated_calibration_helpers_and_no_dead_leftovers(self) -> None:
+        import hashlib
+
+        for script_name in (
+            "bahis_aileleri_kalibrasyon.py",
+            "pazar_kalibrasyonu.py",
+            "karisim_kalibrasyonu.py",
+        ):
+            src = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
+            self.assertIn("from quantfoot.evaluation.metrics import", src, script_name)
+
+        removed = [
+            ROOT / "src" / "quantfoot" / "coupons" / "target_optimizer.py",
+            ROOT / "src" / "quantfoot" / "evaluation" / "goal_triplet.py",
+            ROOT / "src" / "quantfoot" / "evaluation" / "lineup_shadow.py",
+            ROOT / "scripts" / "arsiv_oncul_olcumu.py",
+            ROOT / "scripts" / "kalkan_etki_olcumu.py",
+            ROOT / "scripts" / "kaynak_etki_olcumu.py",
+        ]
+        for path in removed:
+            self.assertFalse(path.exists(), f"Dead leftover still present: {path}")
+
+        skip = {".git", "node_modules", "__pycache__", ".venv", "dist", ".aistudio", ".pytest_cache", ".playwright-cli"}
+        seen: dict[tuple[str, int], Path] = {}
+        for p in sorted(ROOT.rglob("*")):
+            if not p.is_file() or any(part in skip for part in p.parts):
+                continue
+            raw = p.read_bytes()
+            key = (hashlib.sha256(raw).hexdigest(), len(raw))
+            self.assertNotIn(key, seen, f"Exact duplicate files: {seen.get(key)} == {p}")
+            seen[key] = p
+
 
 if __name__ == "__main__":
     unittest.main()
