@@ -197,26 +197,10 @@ test("POST /api/predict returns Pro ensemble forecast and rejects bad inputs cle
     assert.equal(typeof clvData.active_temperature, "number");
     assert.equal(typeof clvData.active_weights, "object");
 
-    for (const mod of ["parsers.js", "ensemble_views.js", "pro_simulator.js", "live_intel.js"]) {
+    for (const mod of ["parsers.js", "ensemble_views.js", "pro_simulator.js"]) {
       const mResp = await fetch(`${baseUrl}/terminal/modules/${mod}`);
       assert.equal(mResp.status, 200, `Expected 200 for /terminal/modules/${mod}`);
     }
-
-    const badIntel = await fetch(`${baseUrl}/api/search-intel`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: "ab" }),
-    });
-    assert.equal(badIntel.status, 400);
-    const badIntelData = await badIntel.json();
-    assert.ok(typeof badIntelData.error === "string" && badIntelData.error.length > 0);
-
-    const badIntelDate = await fetch(`${baseUrl}/api/search-intel`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ home: "Arsenal", away: "Chelsea", date: "not-a-date" }),
-    });
-    assert.equal(badIntelDate.status, 400);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

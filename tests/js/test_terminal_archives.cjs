@@ -10,7 +10,6 @@ const src = [
   "terminal/modules/parsers.js",
   "terminal/modules/ensemble_views.js",
   "terminal/modules/pro_simulator.js",
-  "terminal/modules/live_intel.js",
   "terminal/app.js",
 ].map(rel => fs.readFileSync(path.join(root, rel), "utf8")).join("\n");
 const manifest = require(path.join(root, "terminal/archive-sources.json"));

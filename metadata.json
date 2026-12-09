@@ -1,8 +1,5 @@
 {
   "name": "QuantFoot Terminal",
-  "description": "QuantFoot — Büro Bağımsız Futbol Maç Tahmin, Kalibrasyon ve Google Arama Destekli Canlı İstihbarat Paneli.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "description": "QuantFoot — Büro Bağımsız Futbol Maç Tahmin ve Kalibrasyon Paneli.",
+  "requestFramePermissions": []
 }
