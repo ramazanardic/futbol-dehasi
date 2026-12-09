@@ -197,10 +197,17 @@ test("POST /api/predict returns Pro ensemble forecast and rejects bad inputs cle
     assert.equal(typeof clvData.active_temperature, "number");
     assert.equal(typeof clvData.active_weights, "object");
 
-    for (const mod of ["parsers.js", "ensemble_views.js", "pro_simulator.js"]) {
+    for (const mod of ["parsers.js", "ensemble_views.js", "pro_simulator.js", "web_news.js"]) {
       const mResp = await fetch(`${baseUrl}/terminal/modules/${mod}`);
       assert.equal(mResp.status, 200, `Expected 200 for /terminal/modules/${mod}`);
     }
+
+    const badNews = await fetch(`${baseUrl}/api/web-search`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: "ab" }),
+    });
+    assert.equal(badNews.status, 400);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

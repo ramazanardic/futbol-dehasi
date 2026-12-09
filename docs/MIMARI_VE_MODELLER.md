@@ -82,6 +82,7 @@ Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bi
   - `terminal/modules/parsers.js` — Biçimlendiriciler, CSV ve zaman damgası ayrıştırıcıları.
   - `terminal/modules/ensemble_views.js` — 5-Model karşılaştırma, 5×5 skor matrisi, backtest ve CLV görünüm bileşenleri.
   - `terminal/modules/pro_simulator.js` — Pro Tahmin simülasyon akışı ve CLV kartı besleyicisi.
+  - `terminal/modules/web_news.js` — Firecrawl tabanlı canlı maç haberleri ve sakatlık taraması görünümü (`POST /api/web-search`).
   - `terminal/app.js` — Bülten, canlı fikstür, Open-Matchday, kupon ve AI Arena orkestrasyonu.
 - **Pro Çekirdek vs. Araştırma/Miras Katmanı Ayrımı:**
   - `quantfoot` üst paketinin birincil API’si sıfır harici bağımlılıklı **QuantFoot Pro** (`WorldClassPredictor`, `predict_match`, `MatchForecastInput`, `DEFAULT_CONFIG`, `DailyCalibrationLoop`) motorudur.

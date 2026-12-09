@@ -13,6 +13,7 @@
 <script defer src="modules/parsers.js"></script>
 <script defer src="modules/ensemble_views.js"></script>
 <script defer src="modules/pro_simulator.js"></script>
+<script defer src="modules/web_news.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -135,10 +136,21 @@
             <label><span>Keskin piyasa 1 / X / 2</span><input id="sharp-odds" placeholder="1,75 / 3,80 / 4,90"></label>
             <label><span>Piyasa ağırlığı (%)</span><input id="market-weight" inputmode="decimal" value="45" placeholder="0–85"></label>
           </div>
-          <button class="btn primary" type="submit">Pro tahmini hesapla</button>
+          <div class="actions">
+            <button class="btn primary" type="submit">Pro tahmini hesapla</button>
+            <button class="btn" type="button" id="sim-web-news">Canlı web haberleri</button>
+          </div>
           <div class="form-msg" id="sim-message" role="status"></div>
         </form>
         <div id="sim-result" class="panel padded" aria-live="polite"><h2>Tahmin sonucu</h2><p class="muted">İki takım için xG (ve istersen kadro etkisi, ClubElo veya keskin piyasa 1X2 oranları) girerek Pro tahmini başlat.</p></div>
+      </div>
+      <div id="sim-news-panel" class="panel padded section-space" aria-live="polite" hidden>
+        <div class="news-panel-head">
+          <h2>Canlı Maç Haberleri &amp; Sakatlık Taraması</h2>
+          <button type="button" class="btn" id="close-sim-news">Kapat</button>
+        </div>
+        <p class="form-msg" role="status" id="sim-news-status"></p>
+        <div id="sim-news-body" hidden></div>
       </div>
       <div id="clv-loop-panel" class="panel padded section-space" aria-live="polite" hidden>
         <h2>Günlük Kalibrasyon &amp; Kapanış Oranı (CLV) Döngüsü</h2>
