@@ -412,21 +412,6 @@ async function readText(url, missing) {
   return response.text();
 }
 
-function fromGithub(button, path, handler, target) {
-  get(button).addEventListener("click", async event => {
-    const control = event.currentTarget;
-    control.disabled = true;
-    try {
-      const day = selectedDay();
-      handler(await readText(rawRoot + path(day),"GitHub dosyası erişilebilir değil. Yetkili hesabınla indirip buradan açabilir veya yerel terminali kullanabilirsin."),day + " · GitHub main");
-    } catch (error) {
-      notice(target,error.message,true);
-    } finally {
-      control.disabled = false;
-    }
-  });
-}
-
 async function loadLocalBulletin(day, freshOutputs = null) {
   const unavailable = [];
   const fresh = key => freshOutputs === null || freshOutputs.includes(key);
@@ -549,7 +534,13 @@ async function startRun(mode, day = selectedDay()) {
 
 get("engine-date").value = currentDay();
 importFile("research-file",useMatchSource,"bulletin");
-fromGithub("github-coupons",day=>"tahminler/chatgbttahmin/"+day+"/kuponlar.csv",renderCoupons,"coupons");
+const githubCouponsBtn = get("github-coupons");
+if (githubCouponsBtn) {
+  githubCouponsBtn.hidden = true;
+  githubCouponsBtn.addEventListener("click", () => {
+    notice("coupons","Kupon dosyaları artık GitHub üzerinde tutulmuyor. Yerel kuponlar.csv dosyanı yükleyebilirsin.",true);
+  });
+}
 get("github-arena").addEventListener("click", async event => {
   const control = event.currentTarget;
   control.disabled = true;
@@ -919,9 +910,7 @@ async function openDay(day, button) {
       const archived = await archiveText("bulletin-" + day + ".json");
       useMatchSource(archived, day + " · Arşiv bülteni", day === currentDay());
     } catch {
-      const path = "tahminler/chatgbttahmin/"+day+"/mac_tahminleri.csv";
-      const text = await readText(rawRoot+path,"GitHub raporu tarayıcıdan erişilebilir değil. Yerel QuantFoot’u kullanabilir veya indirdiğin araştırma dosyasını açabilirsin.");
-      useMatchSource(text,day+" · GitHub main",day === currentDay());
+      throw new Error("Bu gün için canlı fikstür veya kayıtlı bülten arşivi bulunamadı. Yerel QuantFoot’u kullanabilir veya bir araştırma dosyası yükleyebilirsin.");
     }
   } catch (error) {
     notice("bulletin",error.message,true);

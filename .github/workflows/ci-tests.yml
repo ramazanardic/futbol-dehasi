@@ -36,9 +36,7 @@ jobs:
           node-version: "20"
       - name: Install JS dependencies
         run: npm install --no-audit --no-fund
-      - name: Syntax check and test JS/server
+      - name: Lint and test JS/server
         run: |
-          node --check server.js
-          node --check terminal/app.js
-          node --check terminal/dixon_coles.js
-          node --test tests/js/*.cjs
+          npm run lint
+          npm test
