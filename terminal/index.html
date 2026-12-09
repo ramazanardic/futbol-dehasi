@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="QuantFoot — Büro Bağımsız Futbol Maç Tahmin ve Kalibrasyon Paneli.">
+<meta name="description" content="QuantFoot — Büro Bağımsız Futbol Maç Tahmin, Kalibrasyon ve Google Arama Destekli Canlı İstihbarat Paneli.">
 <meta property="og:title" content="QuantFoot Terminal">
-<meta property="og:description" content="QuantFoot — Büro Bağımsız Futbol Maç Tahmin ve Kalibrasyon Paneli.">
+<meta property="og:description" content="QuantFoot — Büro Bağımsız Futbol Maç Tahmin, Kalibrasyon ve Google Arama Destekli Canlı İstihbarat Paneli.">
 <title>QuantFoot Terminal</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="dixon_coles.js"></script>
 <script defer src="modules/parsers.js"></script>
 <script defer src="modules/ensemble_views.js"></script>
 <script defer src="modules/pro_simulator.js"></script>
+<script defer src="modules/live_intel.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -104,6 +105,21 @@
         </div>
         <div id="backtest-body"></div>
       </div>
+      <div class="panel padded run-panel" id="live-intel-bar">
+        <div>
+          <h2>Canlı Web İstihbaratı (Google Arama)</h2>
+          <p class="muted">Karşılaşma veya takım adı yazarak güncel sakatlık, cezalı, muhtemel ilk 11 ve son form haberlerini doğrulanmış web kaynaklarıyla anında çek.</p>
+        </div>
+        <form id="bulletin-intel-form" class="run-controls intel-form">
+          <label class="intel-query-field">
+            <span>Maç veya takım sorgusu</span>
+            <input type="search" id="bulletin-intel-query" maxlength="300" placeholder="Örn. Arsenal Chelsea sakatlıklar ve muhtemel 11">
+          </label>
+          <button type="submit" class="btn primary" id="bulletin-intel-submit">Web’de araştır</button>
+        </form>
+        <p class="form-msg" role="status" id="bulletin-intel-status"></p>
+        <div id="bulletin-intel-result" aria-live="polite" hidden></div>
+      </div>
       <div class="notice" id="bulletin-notice" role="status">Bugünün kaydını aç, Open-Matchday ligi eğit veya derin araştırmayı başlat.</div>
       <div class="metrics" id="metrics" hidden></div>
       <div class="panel">
@@ -135,10 +151,21 @@
             <label><span>Keskin piyasa 1 / X / 2</span><input id="sharp-odds" placeholder="1,75 / 3,80 / 4,90"></label>
             <label><span>Piyasa ağırlığı (%)</span><input id="market-weight" inputmode="decimal" value="45" placeholder="0–85"></label>
           </div>
-          <button class="btn primary" type="submit">Pro tahmini hesapla</button>
+          <div class="actions">
+            <button class="btn primary" type="submit">Pro tahmini hesapla</button>
+            <button class="btn" type="button" id="sim-live-intel">Canlı web istihbaratı</button>
+          </div>
           <div class="form-msg" id="sim-message" role="status"></div>
         </form>
         <div id="sim-result" class="panel padded" aria-live="polite"><h2>Tahmin sonucu</h2><p class="muted">İki takım için xG (ve istersen kadro etkisi, ClubElo veya keskin piyasa 1X2 oranları) girerek Pro tahmini başlat.</p></div>
+      </div>
+      <div id="sim-intel-panel" class="panel padded section-space" aria-live="polite" hidden>
+        <div class="intel-panel-head">
+          <h2>Canlı Web İstihbaratı (Google Arama)</h2>
+          <button type="button" class="btn" id="close-sim-intel">Kapat</button>
+        </div>
+        <p class="form-msg" role="status" id="sim-intel-status"></p>
+        <div id="sim-intel-body"></div>
       </div>
       <div id="clv-loop-panel" class="panel padded section-space" aria-live="polite" hidden>
         <h2>Günlük Kalibrasyon &amp; Kapanış Oranı (CLV) Döngüsü</h2>

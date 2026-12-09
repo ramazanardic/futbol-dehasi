@@ -177,7 +177,12 @@ function openMatch(match) {
     '<div class="match-tab" id="match-odds"><h3>En yüksek 5 bahis ailesi</h3>' +
     (match.top.length ? '<p class="subtle">' + topSource + '</p>' : "") + probList(match.top) +
     '<h3 class="section-space">Tüm bahis aileleri</h3>' + (match.other.length ? '<p class="subtle">Ayrıntıda dosyadaki adil piyasa olasılıkları ve kayıtlı oranlar gösterilir.</p>' + familyDetails(match.other) : '<p class="muted">Bu dosyada aile ayrıntıları bulunmuyor.</p>') +
-    (match.xg.every(x => x !== null) ? '<button class="btn section-space" id="simulate-match">Bu maçı Pro Simülatörde aç</button>' : "") +
+    '<div class="actions section-space">' +
+    (match.xg.every(x => x !== null) ? '<button class="btn" id="simulate-match">Bu maçı Pro Simülatörde aç</button>' : "") +
+    '<button class="btn" type="button" id="dialog-live-intel">Canlı web istihbaratı</button>' +
+    '</div>' +
+    '<p class="form-msg" role="status" id="dialog-intel-status"></p>' +
+    '<div id="dialog-intel-body" class="section-space" hidden></div>' +
     '</div>' +
     (hasEns ? '<div class="match-tab" id="match-models" hidden>' + renderEnsemblePanel(match) + '</div>' : '') +
     '<div class="match-tab" id="match-stats" hidden><h3>Takım karşılaştırması</h3>' + renderResearch(match) + '</div>';
@@ -187,6 +192,20 @@ function openMatch(match) {
         get("match-"+pane).hidden = side !== pane;
         get("show-"+pane).setAttribute("aria-pressed",String(side === pane));
       }
+    };
+  }
+  if (get("dialog-live-intel") && typeof requestLiveIntel === "function") {
+    get("dialog-live-intel").onclick = () => {
+      const [home, ...away] = match.name.split(/\s[-–]\s/);
+      const awayTeam = away.join(" - ").trim();
+      const reqPayload = home && awayTeam
+        ? { home: home.trim(), away: awayTeam, league: match.league || "" }
+        : { query: match.name, league: match.league || "" };
+      requestLiveIntel(reqPayload, {
+        statusEl: get("dialog-intel-status"),
+        containerEl: get("dialog-intel-body"),
+        buttonEl: get("dialog-live-intel"),
+      });
     };
   }
   if (get("simulate-match")) get("simulate-match").onclick = () => {
@@ -952,6 +971,9 @@ if (get("run-open-matchday-backtest")) {
 }
 if (get("close-backtest")) {
   get("close-backtest").onclick = () => { get("backtest-panel").hidden = true; };
+}
+if (typeof initLiveIntel === "function") {
+  initLiveIntel();
 }
 if (typeof window !== "undefined") {
   hydrateOpenMatchdayLeagues();

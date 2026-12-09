@@ -2,6 +2,11 @@ const express = require("express");
 const path = require("path");
 const { execFile } = require("child_process");
 const archiveSources = require("./terminal/archive-sources.json");
+const {
+  validateSearchIntelInput,
+  classifyGeminiError,
+  runSearchGrounding,
+} = require("./lib/gemini_search");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -202,6 +207,32 @@ app.get("/api/calibration-loop", async (_req, res) => {
     res.json(data);
   } catch (err) {
     res.status(502).json({ error: err.message || "Calibration loop status failed" });
+  }
+});
+
+const SEARCH_INTEL_TTL_MS = 5 * 60 * 1000;
+const SEARCH_INTEL_MAX_ENTRIES = 64;
+const searchIntelCache = new Map();
+
+app.post("/api/search-intel", async (req, res) => {
+  const validated = validateSearchIntelInput(req.body);
+  if (!validated.ok) {
+    res.status(400).json({ error: validated.error });
+    return;
+  }
+  const bypassCache = Boolean(req.body && req.body.refresh === true);
+  const cached = searchIntelCache.get(validated.cacheKey);
+  if (!bypassCache && cached && Date.now() - cached.at < SEARCH_INTEL_TTL_MS) {
+    res.json({ ...cached.data, cached: true });
+    return;
+  }
+  try {
+    const data = await runSearchGrounding(validated);
+    setBoundedCache(searchIntelCache, validated.cacheKey, data, SEARCH_INTEL_MAX_ENTRIES, SEARCH_INTEL_TTL_MS);
+    res.json({ ...data, cached: false });
+  } catch (err) {
+    const classified = classifyGeminiError(err);
+    res.status(classified.status).json({ error: classified.error });
   }
 });
 
