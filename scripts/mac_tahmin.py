@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -29,14 +30,20 @@ def _parse_absences(raw: list[str]) -> tuple[PlayerImpact, ...]:
     out = []
     for item in raw:
         parts = [p.strip() for p in item.split(":")]
-        if len(parts) < 2:
+        if len(parts) < 2 or not parts[0] or not parts[1]:
             continue
+        share = 0.80
+        if len(parts) >= 4 and parts[3]:
+            val = float(parts[3])
+            if not math.isfinite(val):
+                raise ValueError(f"Invalid non-finite minutes_share in absence spec: {item!r}")
+            share = max(0.0, min(1.0, val))
         out.append(
             PlayerImpact(
                 name=parts[0],
                 position=parts[1].upper(),
                 status=parts[2] if len(parts) >= 3 and parts[2] else "out",
-                minutes_share=float(parts[3]) if len(parts) >= 4 and parts[3] else 0.80,
+                minutes_share=share,
             )
         )
     return tuple(out)
@@ -83,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     res = predict_match(inp)
     if args.json:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        print(json.dumps(res, ensure_ascii=False, indent=2, allow_nan=False))
     else:
         print(format_forecast_markdown(res))
     return 0

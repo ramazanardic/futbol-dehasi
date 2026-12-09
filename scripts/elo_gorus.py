@@ -39,19 +39,16 @@ def fetch(day: dt.date | None = None, out: Path = RATINGS) -> int:
     day = day or dt.datetime.now(dt.timezone.utc).date()
     headers = {"User-Agent": "quantfoot-clubelo/1.0 (+https://github.com/ramazanardic/futbol-dehasi)"}
     r = None
-    for back in (0, 1, 2):  # the API often answers 502: retry across schemes, then fall back to prior days
+    for back in (0, 1, 2):  # the API often answers 502: retry with backoff, then fall back to prior days
         target_day = (day - dt.timedelta(days=back)).isoformat()
         for wait in (0, 5, 15):
             if wait:
                 time.sleep(wait)
-            for scheme in ("https", "http"):
-                try:
-                    r = requests.get(f"{scheme}://api.clubelo.com/{target_day}", headers=headers, timeout=20)
-                except requests.RequestException:
-                    continue
-                if r.status_code == 200 and r.text.startswith("Rank,Club"):
-                    break
-            if r is not None and r.status_code == 200 and r.text.startswith("Rank,Club"):
+            try:
+                r = requests.get(f"https://api.clubelo.com/{target_day}", headers=headers, timeout=20)
+            except requests.RequestException:
+                continue
+            if r.status_code == 200 and r.text.startswith("Rank,Club"):
                 break
         if r is not None and r.status_code == 200 and r.text.startswith("Rank,Club"):
             break

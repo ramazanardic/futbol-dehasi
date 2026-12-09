@@ -11,6 +11,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -19,6 +20,16 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.evaluation.walk_forward import walk_forward_benchmark  # noqa: E402
 from quantfoot.models.xg_dixon_coles import MatchObservation  # noqa: E402
+
+
+def _opt_xg(raw: object) -> float | None:
+    if raw in (None, ""):
+        return None
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return val if math.isfinite(val) and val >= 0.0 else None
 
 
 def _load_csv(path: Path, limit: int | None = None) -> list[MatchObservation]:
@@ -32,12 +43,12 @@ def _load_csv(path: Path, limit: int | None = None) -> list[MatchObservation]:
                 away = str(r.get("away") or r.get("AwayTeam") or "").strip()
                 hg = float(r.get("home_goals") if r.get("home_goals") not in (None, "") else r["FTHG"])
                 ag = float(r.get("away_goals") if r.get("away_goals") not in (None, "") else r["FTAG"])
-            except Exception:
+            except (KeyError, TypeError, ValueError):
                 continue
-            if not home or not away:
+            if not home or not away or not (math.isfinite(hg) and math.isfinite(ag)):
                 continue
-            h_xg = float(r["home_xg"]) if r.get("home_xg") not in (None, "") else None
-            a_xg = float(r["away_xg"]) if r.get("away_xg") not in (None, "") else None
+            h_xg = _opt_xg(r.get("home_xg"))
+            a_xg = _opt_xg(r.get("away_xg"))
             rows.append(MatchObservation(home=home, away=away, home_goals=hg, away_goals=ag, date=d, home_xg=h_xg, away_xg=a_xg))
     rows.sort(key=lambda m: m.date)
     return rows[-limit:] if limit and len(rows) > limit else rows
@@ -75,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
     matches = _load_csv(args.csv, limit=args.limit) if args.csv else _demo_season()
     report = walk_forward_benchmark(matches, min_train=args.min_train, refit_every=args.refit_every)
     if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+        print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
         return 0
 
     print(f"Walk-Forward Benchmark ({report['evaluated_matches']} maç, min_train={report['min_train']})")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train QuantFoot Pro (Hybrid xG Dixon-Coles + Bivariate Poisson + Pi-Ratings) on any of 100+
+"""Train QuantFoot Pro (Hybrid xG Dixon-Coles + Bivariate Poisson + Dynamic GAS-Poisson + Pi-Ratings) on any of 100+
 `oladeeayo/open-matchday` leagues and forecast upcoming fixtures or run chronological walk-forward backtests.
 
 Examples:
@@ -93,14 +93,14 @@ def main() -> int:
     if args.list_leagues:
         try:
             cat = fetch_open_matchday_catalog()
-        except Exception:
+        except (OSError, ValueError):
             cat = {
                 "season": "2627",
                 "league_count": len(POPULAR_LEAGUES),
                 "leagues": [{"code": k, "name": v} for k, v in POPULAR_LEAGUES.items()],
             }
         if args.json:
-            print(json.dumps(cat, ensure_ascii=False, indent=2))
+            print(json.dumps(cat, ensure_ascii=False, indent=2, allow_nan=False))
         else:
             print(f"Sezon: {cat['season']} · Toplam lig: {cat['league_count']}")
             for item in cat["leagues"]:
@@ -116,7 +116,7 @@ def main() -> int:
             season=args.season,
         )
         if args.json:
-            print(json.dumps(res, ensure_ascii=False, indent=2))
+            print(json.dumps(res, ensure_ascii=False, indent=2, allow_nan=False))
         else:
             _print_backtest_markdown(res)
         return 0
@@ -128,7 +128,7 @@ def main() -> int:
         season=args.season,
     )
     if args.json:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        print(json.dumps(res, ensure_ascii=False, indent=2, allow_nan=False))
     else:
         _print_forecast_markdown(res)
     return 0

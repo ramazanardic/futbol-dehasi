@@ -62,6 +62,10 @@ def test_manual_dispatch_config_never_interpolates_input_in_run_script():
     assert text.count('--light "$LIGHT_WINDOW"') == 2
 
 
+@pytest.mark.skipif(
+    not (ROOT / "data/matches.csv").exists(),
+    reason="data/matches.csv archive is not tracked in this repo",
+)
 def test_verified_wolves_halftime_in_main_data():
     with (ROOT / "data/matches.csv").open(encoding="utf-8", newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if (r["Division"],r["MatchDate"],r["HomeTeam"],r["AwayTeam"]) ==

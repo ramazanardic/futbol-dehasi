@@ -464,7 +464,132 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
                     dead.append(f"{md.relative_to(ROOT)} -> {target}")
         self.assertEqual(dead, [])
 
+    def test_api_bridge_rejects_non_finite_values_and_clamps_limit(self) -> None:
+        spec = importlib.util.spec_from_file_location("api_bridge_mod", ROOT / "scripts" / "api_bridge.py")
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        for bad in ("NaN", "Infinity", "-Infinity", float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                mod._opt_float(bad, 0.05, 8.0)
+
+        with self.assertRaises(ValueError):
+            mod.handle_predict(
+                {"home": "A", "away": "B", "home_xg": "NaN", "away_xg": 1.1}
+            )
+        with self.assertRaises(ValueError):
+            mod.handle_predict(
+                {
+                    "home": "A",
+                    "away": "B",
+                    "home_xg": 1.4,
+                    "away_xg": 1.1,
+                    "sharp_1x2_odds": ["NaN", 3.4, 4.2],
+                }
+            )
+        ok = mod.handle_predict({"home": "A", "away": "B", "home_xg": 1.4, "away_xg": 1.1})
+        serialized = json.dumps(ok, ensure_ascii=False, allow_nan=False)
+        self.assertIn('"match": "A - B"', serialized)
+
+    def test_walk_forward_uses_default_config_and_beta_calibrator_handles_non_finite(self) -> None:
+        import inspect
+        from quantfoot.config import DEFAULT_CONFIG
+        from quantfoot.evaluation import walk_forward as wf
+        from quantfoot.models.probability_fusion import BetaCalibrator, _normalize
+
+        sig = inspect.signature(wf.learn_league_calibration)
+        self.assertEqual(sig.parameters["min_train"].default, DEFAULT_CONFIG.calibration.min_train_matches)
+        self.assertEqual(sig.parameters["refit_every"].default, DEFAULT_CONFIG.calibration.refit_every)
+
+        normed = _normalize([0.5, float("nan"), 0.5])
+        self.assertTrue(all(math.isfinite(x) for x in normed))
+        self.assertAlmostEqual(sum(normed), 1.0, places=9)
+
+        probs = [0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.25, 0.35, 0.65, 0.75, 0.85, 0.15]
+        outs = [0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0]
+        cal = BetaCalibrator().fit(probs, outs)
+        self.assertGreater(cal.transform_one(0.8), cal.transform_one(0.2))
+        with self.assertRaises(ValueError):
+            cal.transform_one(float("nan"))
+
+    def test_elo_gorus_uses_https_only_and_dot_repair_guards_missing_archive(self) -> None:
+        elo_src = (ROOT / "scripts" / "elo_gorus.py").read_text(encoding="utf-8")
+        self.assertNotIn('("https", "http")', elo_src)
+        self.assertIn("https://api.clubelo.com/", elo_src)
+
+        dot_src = (ROOT / "tests" / "test_dot_repair_basics.py").read_text(encoding="utf-8")
+        self.assertIn("pytest.mark.skipif", dot_src)
+
+    def test_live_fixtures_enforces_https_calendar_dates_and_forwards_ensemble(self) -> None:
+        from quantfoot.data import live_fixtures as lf
+
+        with self.assertRaises(ValueError):
+            lf._safe_fetch_text("http://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard")
+        with self.assertRaises(ValueError):
+            lf.fetch_live_fixtures(date_iso="2026-02-31")
+
+        sample = {
+            "events": [
+                {
+                    "id": "9001",
+                    "date": "2026-12-09T19:00:00Z",
+                    "competitions": [
+                        {
+                            "competitors": [
+                                {"homeAway": "home", "team": {"displayName": "Arsenal"}, "records": [{"name": "overall", "summary": "10-2-1"}], "form": "WWDWW"},
+                                {"homeAway": "away", "team": {"displayName": "Chelsea"}, "records": [{"name": "overall", "summary": "7-3-3"}], "form": "WDLWW"},
+                            ],
+                            "status": {"type": {"state": "pre", "shortDetail": "22:00"}},
+                            "odds": [{"homeTeamOdds": {"moneyLine": -135}, "drawOdds": {"moneyLine": 280}, "awayTeamOdds": {"moneyLine": 380}}],
+                        }
+                    ],
+                }
+            ]
+        }
+        parsed = lf.parse_espn_league_events(sample, "eng.1", "Premier League", use_local_absences=False)
+        self.assertEqual(len(parsed), 1)
+        fc = parsed[0]["forecast"]
+        self.assertIn("ensemble_agreement", fc)
+        self.assertIn("market_edge_1x2", fc)
+        self.assertIn("fundamental_1x2", fc)
+        self.assertIn("ensemble_weights_used", fc)
+        self.assertEqual(len(fc["matrix_5x5"]), 5)
+
+    def test_cli_helpers_handle_malformed_xg_and_non_finite_absences(self) -> None:
+        bt_spec = importlib.util.spec_from_file_location("bt_mod", ROOT / "scripts" / "backtest_karsilastir.py")
+        assert bt_spec is not None and bt_spec.loader is not None
+        bt_mod = importlib.util.module_from_spec(bt_spec)
+        bt_spec.loader.exec_module(bt_mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "sample.csv"
+            p.write_text(
+                "date,home,away,home_goals,away_goals,home_xg,away_xg\n"
+                "2026-10-01,Arsenal,Chelsea,2,1,N/A,1.1\n"
+                "2026-10-02,Liverpool,Everton,3,0,2.4,NaN\n",
+                encoding="utf-8",
+            )
+            obs = bt_mod._load_csv(p)
+            self.assertEqual(len(obs), 2)
+            self.assertIsNone(obs[0].home_xg)
+            self.assertEqual(obs[0].away_xg, 1.1)
+            self.assertEqual(obs[1].home_xg, 2.4)
+            self.assertIsNone(obs[1].away_xg)
+
+        mt_spec = importlib.util.spec_from_file_location("mt_mod", ROOT / "scripts" / "mac_tahmin.py")
+        assert mt_spec is not None and mt_spec.loader is not None
+        mt_mod = importlib.util.module_from_spec(mt_spec)
+        mt_spec.loader.exec_module(mt_mod)
+
+        parsed = mt_mod._parse_absences(["Saka:W:out:1.5"])
+        self.assertEqual(parsed[0].minutes_share, 1.0)
+        with self.assertRaises(ValueError):
+            mt_mod._parse_absences(["Saka:W:out:NaN"])
+
 
 if __name__ == "__main__":
     unittest.main()
+
+
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import sys
 from typing import Any
@@ -24,6 +25,8 @@ def _opt_float(val: Any, lo: float, hi: float) -> float | None:
     if val is None or val == "" or isinstance(val, bool):
         return None
     n = float(val)
+    if not math.isfinite(n):
+        raise ValueError(f"Value must be finite (got {val!r})")
     if n < lo or n > hi:
         raise ValueError(f"Value {n} out of range [{lo}, {hi}]")
     return n
@@ -54,7 +57,14 @@ def handle_predict(payload: dict[str, Any]) -> dict[str, Any]:
     sharp_raw = payload.get("sharp_1x2_odds")
     sharp_tuple: tuple[float, float, float] | None = None
     if isinstance(sharp_raw, list) and len(sharp_raw) == 3:
-        vals = [float(x) for x in sharp_raw]
+        vals: list[float] = []
+        for x in sharp_raw:
+            if isinstance(x, bool):
+                raise ValueError("sharp_1x2_odds must contain finite numeric odds > 1.01")
+            v = float(x)
+            if not math.isfinite(v):
+                raise ValueError("sharp_1x2_odds must contain finite numeric odds")
+            vals.append(v)
         if all(1.01 < v < 100.0 for v in vals):
             sharp_tuple = (vals[0], vals[1], vals[2])
 
@@ -92,12 +102,12 @@ def main() -> int:
             raw = sys.stdin.read()
             payload = json.loads(raw) if raw.strip() else {}
             res = handle_predict(payload)
-            print(json.dumps(res, ensure_ascii=False))
+            print(json.dumps(res, ensure_ascii=False, allow_nan=False))
             return 0
         if cmd == "live-fixtures":
             date_iso = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
             res = fetch_live_fixtures(date_iso=date_iso)
-            print(json.dumps(res, ensure_ascii=False))
+            print(json.dumps(res, ensure_ascii=False, allow_nan=False))
             return 0
         if cmd == "open-matchday-leagues":
             try:
@@ -108,18 +118,19 @@ def main() -> int:
                     "league_count": len(POPULAR_LEAGUES),
                     "leagues": [{"code": k, "name": v} for k, v in POPULAR_LEAGUES.items()],
                 }
-            print(json.dumps(res, ensure_ascii=False))
+            print(json.dumps(res, ensure_ascii=False, allow_nan=False))
             return 0
         if cmd == "open-matchday-forecast":
             league_code = sys.argv[2] if len(sys.argv) > 2 else "TUR_1_super-lig"
-            limit = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 12
+            raw_limit = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 12
+            limit = max(1, min(30, raw_limit))
             res = forecast_open_matchday_league(league_code, limit=limit)
-            print(json.dumps(res, ensure_ascii=False))
+            print(json.dumps(res, ensure_ascii=False, allow_nan=False))
             return 0
         if cmd == "open-matchday-backtest":
             league_code = sys.argv[2] if len(sys.argv) > 2 else "TUR_1_super-lig"
             res = backtest_open_matchday_league(league_code)
-            print(json.dumps(res, ensure_ascii=False))
+            print(json.dumps(res, ensure_ascii=False, allow_nan=False))
             return 0
         print(json.dumps({"error": f"unknown command: {cmd}"}))
         return 2

@@ -96,9 +96,16 @@ app.post("/api/predict", async (req, res) => {
 
 app.get("/api/live-fixtures", async (req, res) => {
   const rawDate = typeof req.query.date === "string" ? req.query.date.trim() : "";
-  if (rawDate && !/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
-    res.status(400).json({ error: "Invalid date format (expected YYYY-MM-DD)" });
-    return;
+  if (rawDate) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+      res.status(400).json({ error: "Invalid date format (expected YYYY-MM-DD)" });
+      return;
+    }
+    const parsedDate = new Date(`${rawDate}T00:00:00Z`);
+    if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== rawDate) {
+      res.status(400).json({ error: "Invalid calendar date" });
+      return;
+    }
   }
   const cacheKey = rawDate || "today";
   const cached = liveCache.get(cacheKey);

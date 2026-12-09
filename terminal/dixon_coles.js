@@ -158,8 +158,9 @@
       ? opts.formatLine
       : (line) => String(line).replace(".", ",");
 
-    const home = poissonDist(homeXg);
-    const away = poissonDist(awayXg);
+    const cap = Number.isInteger(opts.maxGoals) && opts.maxGoals > 0 ? opts.maxGoals : MAX_GOALS;
+    const home = poissonDist(homeXg, cap);
+    const away = poissonDist(awayXg, cap);
     const rawScores = [];
     let mass = 0;
 
@@ -234,11 +235,12 @@
   function reconcileLambdas(homeXg, awayXg, target1x2, rho) {
     const total = Math.max(0.2, homeXg + awayXg);
     const targetMargin = target1x2[0] - target1x2[2];
+    const searchCap = Math.min(MAX_GOALS, Math.max(8, Math.ceil(total + 5)));
     let lo = 0.08;
     let hi = 0.92;
     for (let i = 0; i < 24; i += 1) {
       const mid = 0.5 * (lo + hi);
-      const cand = dixonColesModel(total * mid, total * (1 - mid), { rho });
+      const cand = dixonColesModel(total * mid, total * (1 - mid), { rho, maxGoals: searchCap });
       const p1 = cand.selections.find((s) => s.name === "MS 1").p;
       const p2 = cand.selections.find((s) => s.name === "MS 2").p;
       if (p1 - p2 < targetMargin) lo = mid;
@@ -250,11 +252,18 @@
 
   function proMatchForecast(params) {
     const opts = params || {};
+    const rawHomeXg = Number(opts.homeXg);
+    const rawAwayXg = Number(opts.awayXg);
+    if (!Number.isFinite(rawHomeXg) || !Number.isFinite(rawAwayXg) || rawHomeXg < 0 || rawAwayXg < 0) {
+      throw new RangeError("homeXg and awayXg must be finite non-negative numbers");
+    }
     const rhoReq = typeof opts.rho === "number" && Number.isFinite(opts.rho) ? opts.rho : DEFAULT_RHO;
-    const hAdj = Math.max(0.72, Math.min(1.28, 1 + (Number(opts.homeLineupPct) || 0) / 100));
-    const aAdj = Math.max(0.72, Math.min(1.28, 1 + (Number(opts.awayLineupPct) || 0) / 100));
-    const adjH = Math.max(0.05, Math.min(10, Number(opts.homeXg) * hAdj));
-    const adjA = Math.max(0.05, Math.min(10, Number(opts.awayXg) * aAdj));
+    const hPct = Number(opts.homeLineupPct);
+    const aPct = Number(opts.awayLineupPct);
+    const hAdj = Math.max(0.72, Math.min(1.28, 1 + (Number.isFinite(hPct) ? hPct : 0) / 100));
+    const aAdj = Math.max(0.72, Math.min(1.28, 1 + (Number.isFinite(aPct) ? aPct : 0) / 100));
+    const adjH = Math.max(0.05, Math.min(10, rawHomeXg * hAdj));
+    const adjA = Math.max(0.05, Math.min(10, rawAwayXg * aAdj));
 
     const fund = dixonColesModel(adjH, adjA, { rho: rhoReq, formatLine: opts.formatLine });
     const getSel = (m, name) => m.selections.find((s) => s.name === name).p;
@@ -272,7 +281,8 @@
       market1x2 = devigPower(opts.sharpOdds1x2);
     }
 
-    const wMkt = market1x2 ? Math.max(0, Math.min(0.85, Number(opts.marketWeight ?? 0.45))) : 0;
+    const rawMktW = Number(opts.marketWeight ?? 0.45);
+    const wMkt = market1x2 ? Math.max(0, Math.min(0.85, Number.isFinite(rawMktW) ? rawMktW : 0.45)) : 0;
     const wElo = elo1x2 ? 0.15 : 0;
     const wFund = Math.max(0.10, 1 - wMkt - wElo);
 

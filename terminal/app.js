@@ -427,20 +427,22 @@ function renderEnsemblePanel(match) {
     + '</tbody></table></div>';
 
   const edge = ens.marketEdge;
-  if (edge && edge.home) {
+  if (edge && edge.home && typeof edge.home === "object" && Number.isFinite(edge.home.edge_pp)) {
     const sideDefs = [["home", "MS 1"], ["draw", "MS X"], ["away", "MS 2"]];
     html += '<h3 class="section-space">Model – Piyasa Farkı (Edge &amp; ¼ Kelly)</h3>'
       + '<div class="scroll"><table class="model-table"><thead><tr><th>Seçim</th><th>Oran</th><th>Piyasa</th><th>Model</th><th>Fark</th><th>EV</th><th>¼ Kelly</th></tr></thead><tbody>'
       + sideDefs.map(([key, label]) => {
-        const r = edge[key];
-        const diffPct = (r.edge_pp >= 0 ? "+" : "") + format.format(r.edge_pp * 100) + " pp";
-        const evPct = (r.ev >= 0 ? "+" : "") + format.format(r.ev * 100) + "%";
-        const cls = r.edge_pp >= 0.015 ? ' class="edge-pos"' : ' class="edge-neg"';
+        const r = edge[key] && typeof edge[key] === "object" ? edge[key] : {};
+        const hasEdge = Number.isFinite(r.edge_pp);
+        const hasEv = Number.isFinite(r.ev);
+        const diffPct = hasEdge ? (r.edge_pp >= 0 ? "+" : "") + format.format(r.edge_pp * 100) + " pp" : "—";
+        const evPct = hasEv ? (r.ev >= 0 ? "+" : "") + format.format(r.ev * 100) + "%" : "—";
+        const cls = hasEdge && r.edge_pp >= 0.015 ? ' class="edge-pos"' : ' class="edge-neg"';
         return '<tr><td>' + label + '</td><td class="num">' + display(r.odds) + '</td>'
           + '<td class="num">' + pct(r.market_prob) + '</td><td class="num">' + pct(r.model_prob) + '</td>'
           + '<td class="num"><span' + cls + '>' + diffPct + '</span></td>'
-          + '<td class="num"><span' + (r.ev > 0 ? ' class="edge-pos"' : ' class="edge-neg"') + '>' + evPct + '</span></td>'
-          + '<td class="num">' + (r.quarter_kelly > 0 ? pct(r.quarter_kelly) : "—") + '</td></tr>';
+          + '<td class="num"><span' + (hasEv && r.ev > 0 ? ' class="edge-pos"' : ' class="edge-neg"') + '>' + evPct + '</span></td>'
+          + '<td class="num">' + (Number.isFinite(r.quarter_kelly) && r.quarter_kelly > 0 ? pct(r.quarter_kelly) : "—") + '</td></tr>';
       }).join("")
       + '</tbody></table></div>';
   }
@@ -1071,6 +1073,10 @@ function applyLiveFixtures(payload) {
       { name: "3,5 Alt", family: "Alt/Üst", p: probability(ou["3.5"]?.under), odds: null },
     ].filter(x => x.p !== null);
     const top = topFamilies(other);
+    const mc = fc.model_components || {};
+    const agr = fc.ensemble_agreement || {};
+    const edge = fc.market_edge_1x2 || null;
+    const xp = fc.xpts || {};
     return {
       code: String(f.id || ""),
       name: f.home_team + " – " + f.away_team,
@@ -1085,6 +1091,21 @@ function applyLiveFixtures(payload) {
       primary: top[0]?.name || "",
       primaryP: top[0]?.p ?? null,
       adjusted: true,
+      ensemble: {
+        components: mc,
+        weights: fc.ensemble_weights_used || {},
+        agreement: agr,
+        marketEdge: edge,
+        fundamental1x2: fc.fundamental_1x2 || null,
+        market1x2: fc.market_1x2 || null,
+        calibrated1x2: c1,
+        temperature: fc.temperature,
+        matrix_5x5: fc.matrix_5x5 || null,
+        schedule: {},
+        homeElo: f.home_elo,
+        awayElo: f.away_elo,
+        sharpOdds: f.sharp_1x2_odds || null,
+      },
       research: {
         teams: {
           home: { record: f.home_record, form: f.home_form },
@@ -1092,7 +1113,12 @@ function applyLiveFixtures(payload) {
         },
         flags: [
           fc.uncertainty?.tier ? "Güven profili: " + fc.uncertainty.tier + " (" + pct(fc.uncertainty.confidence_score) + ")" : "",
+          agr.verdict ? "Model Uzlaşısı: " + agr.verdict + " (max σ=" + pct(agr.max_std) + ")" : "",
           f.home_elo != null && f.away_elo != null ? "ClubElo: Ev " + display(f.home_elo) + " · Dep " + display(f.away_elo) : "",
+          edge && edge.best_side
+            ? "Model – Piyasa Farkı: " + ({home:"MS 1",draw:"MS X",away:"MS 2"}[edge.best_side]) + " +" + format.format(edge.best_edge_pp * 100) + " pp"
+            : "",
+          xp.home != null && xp.away != null ? "Beklenen Puan (xPTS): Ev " + display(xp.home) + " · Dep " + display(xp.away) : "",
           fc.lineup_adjustment && (fc.lineup_adjustment.home_xg_mult !== 1 || fc.lineup_adjustment.away_xg_mult !== 1)
             ? "Sakatlık / Kadro xG çarpanı: Ev ×" + display(fc.lineup_adjustment.home_xg_mult) + " · Dep ×" + display(fc.lineup_adjustment.away_xg_mult)
             : "",

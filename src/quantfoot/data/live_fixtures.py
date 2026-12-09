@@ -47,7 +47,7 @@ _RECORD_RE = re.compile(r"^\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*$")
 
 def _safe_fetch_text(url: str, *, timeout: float = 4.5) -> str | None:
     parsed = urlparse(url)
-    if parsed.scheme not in {"https", "http"} or parsed.hostname not in ALLOWED_HOSTS:
+    if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
         raise ValueError(f"Blocked non-allowlisted URL host: {parsed.hostname}")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json,text/plain,*/*"})
     try:
@@ -228,7 +228,13 @@ def parse_espn_league_events(
                 "lambda_home": forecast["final_xg"]["home"],
                 "lambda_away": forecast["final_xg"]["away"],
                 "1x2": forecast["calibrated_1x2"],
+                "fundamental_1x2": forecast["fundamental_1x2"],
+                "market_1x2": forecast["market_1x2"],
+                "temperature": forecast["temperature"],
                 "model_components": forecast["model_components"],
+                "ensemble_weights_used": forecast["ensemble_weights_used"],
+                "ensemble_agreement": forecast["ensemble_agreement"],
+                "market_edge_1x2": forecast["market_edge_1x2"],
                 "lineup_adjustment": forecast["lineup_adjustment"],
                 "over_under": forecast["markets"]["over_under"],
                 "btts": forecast["markets"]["btts"],
@@ -249,9 +255,12 @@ def fetch_live_fixtures(
     timeout: float = 4.0,
 ) -> dict[str, Any]:
     """Fetch real matches for ``date_iso`` (YYYY-MM-DD, default today UTC) from ESPN."""
-    if date_iso and re.match(r"^\d{4}-\d{2}-\d{2}$", date_iso):
-        espn_date = date_iso.replace("-", "")
-        iso_out = date_iso
+    if date_iso:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_iso):
+            raise ValueError(f"Invalid date_iso format (expected YYYY-MM-DD): {date_iso!r}")
+        parsed_day = dt.date.fromisoformat(date_iso)
+        espn_date = parsed_day.strftime("%Y%m%d")
+        iso_out = parsed_day.isoformat()
     else:
         today = dt.datetime.now(dt.timezone.utc).date()
         espn_date = today.strftime("%Y%m%d")

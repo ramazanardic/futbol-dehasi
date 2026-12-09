@@ -32,6 +32,7 @@ from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
 
 _CAL_CFG = DEFAULT_CONFIG.calibration
+_PI_CFG = DEFAULT_CONFIG.pi_ratings
 DEFAULT_FUNDAMENTAL_WEIGHTS: dict[str, float] = _CAL_CFG.fundamental_weights()
 
 _MODEL_ORDER = ("dixon_coles", "bivariate_poisson", "gas_poisson", "pi_ratings")
@@ -61,7 +62,7 @@ def _collect_oos_predictions(
     dc = HybridXGDixonColes().fit(init_slice, as_of=as_of_init)
     bp = BivariatePoissonModel().fit(init_slice, as_of=as_of_init, iterations=bp_iterations)
     gas = DynamicGASPoissonModel().fit(init_slice, as_of=as_of_init)
-    pi = PiRatingsModel().fit(init_slice)
+    pi = PiRatingsModel().fit(init_slice, as_of=as_of_init)
 
     for idx in range(min_train, len(ordered)):
         if idx > min_train and (idx - min_train) % max(1, refit_every) == 0:
@@ -87,8 +88,9 @@ def _collect_oos_predictions(
         hg = float(m.home_goals)
         ag = float(m.away_goals)
         if m.home_xg is not None and m.away_xg is not None:
-            hg = 0.55 * hg + 0.45 * float(m.home_xg)
-            ag = 0.55 * ag + 0.45 * float(m.away_xg)
+            w_xg = _PI_CFG.xg_blend
+            hg = (1.0 - w_xg) * hg + w_xg * float(m.home_xg)
+            ag = (1.0 - w_xg) * ag + w_xg * float(m.away_xg)
         pi.update(m.home, m.away, hg, ag, neutral=m.neutral)
 
     return preds, outcomes
@@ -107,8 +109,8 @@ def _shrink_weights(learned: Sequence[float], n_obs: int) -> list[float]:
 def learn_league_calibration(
     matches: Sequence[MatchObservation],
     *,
-    min_train: int = 28,
-    refit_every: int = 15,
+    min_train: int = _CAL_CFG.min_train_matches,
+    refit_every: int = _CAL_CFG.refit_every,
 ) -> dict[str, Any]:
     """Learn out-of-sample Log-Opinion-Pool weights and Temperature Scaling for a league.
 
@@ -227,7 +229,10 @@ def walk_forward_benchmark(
             fit_cal = TemperatureCalibrator().fit(past_fused, past_y)
             t_alpha = min(0.80, max(0.20, i / 90.0))
             cur_cal = TemperatureCalibrator(
-                temperature=max(0.90, min(1.35, 1.0 + t_alpha * (fit_cal.temperature - 1.0)))
+                temperature=max(
+                    _CAL_CFG.min_temperature,
+                    min(_CAL_CFG.max_temperature, 1.0 + t_alpha * (fit_cal.temperature - 1.0)),
+                )
             )
         p_row = log_opinion_pool([preds[k][i] for k in _MODEL_ORDER], cur_weights)
         online_cal_preds.append(cur_cal.transform_one(p_row))

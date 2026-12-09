@@ -18,7 +18,10 @@ EPS = 1e-12
 
 
 def _normalize(probs: Sequence[float]) -> list[float]:
-    clipped = [max(EPS, float(p)) for p in probs]
+    clipped: list[float] = []
+    for p in probs:
+        val = float(p)
+        clipped.append(max(EPS, val) if math.isfinite(val) else EPS)
     total = sum(clipped)
     return [p / total for p in clipped]
 
@@ -342,35 +345,55 @@ class BetaCalibrator:
     c: float = 0.0
 
     def transform_one(self, p: float) -> float:
-        pc = max(1e-6, min(1.0 - 1e-6, float(p)))
+        pf = float(p)
+        if not math.isfinite(pf):
+            raise ValueError(f"Probability must be finite (got {p!r})")
+        pc = max(1e-6, min(1.0 - 1e-6, pf))
         z = self.a * math.log(pc) - self.b * math.log(1.0 - pc) + self.c
         if z >= 0:
             return 1.0 / (1.0 + math.exp(-z))
         ez = math.exp(z)
         return ez / (1.0 + ez)
 
-    def fit(self, probs: Sequence[float], outcomes: Sequence[int], *, steps: int = 120) -> "BetaCalibrator":
+    def fit(
+        self,
+        probs: Sequence[float],
+        outcomes: Sequence[int],
+        *,
+        steps: int = 120,
+        tol: float = 1e-6,
+    ) -> "BetaCalibrator":
         if len(probs) < 10:
+            return self
+        rows: list[tuple[float, float, float]] = []
+        for p, y in zip(probs, outcomes):
+            pf = float(p)
+            if not math.isfinite(pf):
+                continue
+            pc = max(1e-6, min(1.0 - 1e-6, pf))
+            rows.append((math.log(pc), math.log(1.0 - pc), float(y)))
+        if len(rows) < 10:
             return self
         a, b, c = 1.0, 1.0, 0.0
         lr = 0.15
-        n = float(len(probs))
+        inv_n = 1.0 / float(len(rows))
         for _ in range(steps):
             ga = gb = gc = 0.0
-            for p, y in zip(probs, outcomes):
-                pc = max(1e-6, min(1.0 - 1e-6, float(p)))
-                lp = math.log(pc)
-                lq = math.log(1.0 - pc)
+            for lp, lq, yf in rows:
                 z = a * lp - b * lq + c
                 pred = 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, z))))
-                err = pred - float(y)
+                err = pred - yf
                 ga += err * lp
                 gb += -err * lq
                 gc += err
             # Mild regularization toward identity (a=1, b=1, c=0)
-            a = max(0.1, min(4.0, a - lr * (ga / n + 0.02 * (a - 1.0))))
-            b = max(0.1, min(4.0, b - lr * (gb / n + 0.02 * (b - 1.0))))
-            c = max(-2.0, min(2.0, c - lr * (gc / n + 0.02 * c)))
+            na = max(0.1, min(4.0, a - lr * (ga * inv_n + 0.02 * (a - 1.0))))
+            nb = max(0.1, min(4.0, b - lr * (gb * inv_n + 0.02 * (b - 1.0))))
+            nc = max(-2.0, min(2.0, c - lr * (gc * inv_n + 0.02 * c)))
+            delta = max(abs(na - a), abs(nb - b), abs(nc - c))
+            a, b, c = na, nb, nc
+            if delta < tol:
+                break
         self.a, self.b, self.c = round(a, 4), round(b, 4), round(c, 4)
         return self
 

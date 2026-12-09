@@ -166,13 +166,40 @@ test("POST /api/predict returns Pro ensemble forecast and rejects bad inputs cle
     const badDate = await fetch(`${baseUrl}/api/live-fixtures?date=not-a-date`);
     assert.equal(badDate.status, 400);
 
+    const impossibleDate = await fetch(`${baseUrl}/api/live-fixtures?date=2026-02-31`);
+    assert.equal(impossibleDate.status, 400);
+
     const badLeague = await fetch(`${baseUrl}/api/open-matchday/forecast?league=../../etc/passwd`);
     assert.equal(badLeague.status, 400);
 
     const badLimit = await fetch(`${baseUrl}/api/open-matchday/forecast?league=TUR_1_super-lig&limit=999`);
     assert.equal(badLimit.status, 400);
+
+    for (const badPayload of [
+      { home: "Arsenal", away: "Chelsea", home_xg: "NaN", away_xg: 1.05 },
+      { home: "Arsenal", away: "Chelsea", home_xg: 1.85, away_xg: "Infinity" },
+      { home: "Arsenal", away: "Chelsea", home_xg: 1.85, away_xg: 1.05, home_elo: "NaN" },
+      { home: "Arsenal", away: "Chelsea", home_xg: 1.85, away_xg: 1.05, sharp_1x2_odds: ["NaN", 3.5, 4.2] },
+    ]) {
+      const r = await fetch(`${baseUrl}/api/predict`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(badPayload),
+      });
+      assert.equal(r.status, 400);
+    }
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test("dixon_coles.js rejects non-finite xG inputs cleanly and supports custom maxGoals", () => {
+  assert.throws(() => dc.proMatchForecast({ homeXg: NaN, awayXg: 1.2 }), RangeError);
+  assert.throws(() => dc.proMatchForecast({ homeXg: 1.5, awayXg: Infinity }), RangeError);
+  assert.throws(() => dc.proMatchForecast({ homeXg: -0.5, awayXg: 1.2 }), RangeError);
+  const fast = dc.dixonColesModel(1.5, 1.1, { maxGoals: 8 });
+  const mass = fast.allScores.reduce((acc, s) => acc + s.p, 0);
+  assert.ok(Math.abs(mass - 1.0) < 1e-12);
+});
+
 

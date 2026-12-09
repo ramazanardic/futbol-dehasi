@@ -40,4 +40,4 @@ make test
 
 ## Veri ve Açık Kaynak Ekosistemi
 - `data/arsiv/maclar.csv.gz` (655 bin+ kulüp maçı arşivi), `data/international_results.csv`, `data/global_odds/latest/` (keskin piyasa anlıkları), `data/sakatlar/` (lig sakatlık ve kadro verileri).
-- İsteğe bağlı açık veri kütüphaneleri: `pip install -e ".[opendata]"` (`penaltyblog`, `soccerdata`, `statsbombpy`, `understatapi`).
+- İsteğe bağlı açık veri kütüphaneleri: `pip install -e ".[opendata]"` (`soccerdata`, `statsbombpy`, `understatapi`).
