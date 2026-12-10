@@ -19,24 +19,27 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 import datetime as dt
 import math
-from typing import Any, Iterable, Sequence
-
-import numpy as np
-from scipy.special import gammaln
+from typing import TYPE_CHECKING, Any, Iterable, Sequence
 
 from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
 
+if TYPE_CHECKING:
+    import numpy as np
+
+# numpy is imported where it is used: the API bridge imports this module in environments without numpy,
+# and only the price inversion needs it.
 _CFG = DEFAULT_CONFIG.market_ratings
-_GOALS = np.arange(11)
-_LOG_FACT = gammaln(_GOALS + 1)
-_HOME_WINS = _GOALS[:, None] > _GOALS[None, :]
-_AWAY_WINS = _GOALS[:, None] < _GOALS[None, :]
+_MAX_GOALS = 10
 
 
-def _poisson_rows(lam: np.ndarray) -> np.ndarray:
+def _poisson_rows(lam: "np.ndarray") -> "np.ndarray":
+    import numpy as np
+
+    goals = np.arange(_MAX_GOALS + 1)
+    log_fact = np.cumsum(np.log(np.maximum(goals, 1)))
     lam = np.maximum(np.asarray(lam, dtype=float), 1e-9)[:, None]
-    return np.exp(_GOALS[None, :] * np.log(lam) - lam - _LOG_FACT[None, :])
+    return np.exp(goals[None, :] * np.log(lam) - lam - log_fact[None, :])
 
 
 def implied_goal_rates(
@@ -45,12 +48,17 @@ def implied_goal_rates(
     p_over25: Sequence[float] | np.ndarray,
     *,
     iterations: int = 40,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> "tuple[np.ndarray, np.ndarray]":
     """Independent-Poisson goal rates (home, away) that reproduce fair P(home), P(away) and P(over 2.5).
 
     The total rate is solved from P(over 2.5); the supremacy from P(home) - P(away) at that total. Both are
     monotone one-dimensional problems, solved by vectorised bisection.
     """
+    import numpy as np
+
+    goals = np.arange(_MAX_GOALS + 1)
+    home_wins = goals[:, None] > goals[None, :]
+    away_wins = goals[:, None] < goals[None, :]
     ph = np.asarray(p_home, dtype=float)
     pa = np.asarray(p_away, dtype=float)
     po = np.clip(np.asarray(p_over25, dtype=float), 0.02, 0.98)
@@ -68,7 +76,7 @@ def implied_goal_rates(
     for _ in range(iterations):
         mid = 0.5 * (lo + hi)
         grid = _poisson_rows(0.5 * (total + mid))[:, :, None] * _poisson_rows(0.5 * (total - mid))[:, None, :]
-        diff = (grid * _HOME_WINS).sum(axis=(1, 2)) - (grid * _AWAY_WINS).sum(axis=(1, 2))
+        diff = (grid * home_wins).sum(axis=(1, 2)) - (grid * away_wins).sum(axis=(1, 2))
         below = diff < target
         lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
     sup = 0.5 * (lo + hi)
@@ -88,7 +96,7 @@ def _fair(odds: Sequence[float]) -> list[float] | None:
 
 
 def _p_over25(total: float) -> float:
-    return float(1.0 - _poisson_rows(np.asarray([total]))[0, :3].sum())
+    return 1.0 - sum(math.exp(-total) * total ** k / math.factorial(k) for k in range(3))
 
 
 def implied_rates_from_odds(
