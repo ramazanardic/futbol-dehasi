@@ -160,6 +160,12 @@ def high_odds_pick_ok(name: str | None, p_model: float | None, odds: float, p_sh
 
     if not is_high_odds_market(name):
         return False, "yüksek oranlı pazar değil", None
+    if not math.isfinite(odds) or odds <= 1:
+        return False, "geçersiz ondalık oran", None
+    if any(p is not None and not (0 < p <= 1) for p in (p_model, p_sharp)):
+        return False, "geçersiz olasılık", None
+    if min_ev is not None and not math.isfinite(min_ev):
+        return False, "geçersiz EV eşiği", None
     if odds > S.HIGH_ODDS_MAX_ODDS:
         return False, f"oran {odds:.2f} > {S.HIGH_ODDS_MAX_ODDS:.0f} (piyango)", None
     floor = max(S.HIGH_ODDS_MIN_EV, family_rule(normalize_name(name))[0]) if min_ev is None else min_ev

@@ -27,3 +27,7 @@ open-matchday-backtest:
 
 daily-clv:
 	PYTHONPATH=src $(PYTHON) scripts/gunluk_kalibrasyon_dongusu.py --status
+
+.PHONY: season-odds-report
+season-odds-report:
+	$(PYTHON) scripts/sezon_oran_karnesi.py $(if $(AS_OF),--as-of $(AS_OF))

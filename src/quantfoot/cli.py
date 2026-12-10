@@ -186,7 +186,7 @@ def _cmd_backtest(args: argparse.Namespace) -> None:
 
 
 def _cmd_analyze(args: argparse.Namespace) -> None:
-    df = load_matches(leagues=[args.league], min_date="2014-01-01", require_odds=False)
+    df = load_matches(leagues=[args.league], min_date="2014-01-01", require_odds=False, include_season_history=True)
     if len(df) < 150:
         raise ValueError(f"Insufficient matches found for league '{args.league}'.")
     if not args.no_sync and args.league in ESPN_CLUB_LEAGUES:
@@ -557,7 +557,7 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
 
 def _run_club_slate(args: argparse.Namespace, portfolio_candidates: list[dict]) -> None:
     print("Loading Pyramid club matches & syncing 2026-27 ESPN club results ...")
-    df = load_matches(leagues=list(PYRAMID_DIVISIONS), min_date="2018-01-01", require_odds=False)
+    df = load_matches(leagues=list(PYRAMID_DIVISIONS), min_date="2018-01-01", require_odds=False, include_season_history=True)
     if not args.no_sync:
         df = sync_club_recent_results(df, divisions=DEFAULT_LEAGUES)
     df = df.sort_values(["MatchDate", "Division"]).reset_index(drop=True)

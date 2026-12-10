@@ -370,22 +370,18 @@ class DiagonalBivariatePoisson:
         ref = dt.date(2026, 12, 1)
         n = len(home)
         obs: list[MatchObservation] = []
-        for i in range(n):
-            d_ago = int(round(float(days_ago[i]))) if days_ago is not None else (n - 1 - i)
-            m_date = ref - dt.timedelta(days=max(0, d_ago))
-            hxg = float(home_xg[i]) if home_xg is not None and math.isfinite(float(home_xg[i])) else None
-            axg = float(away_xg[i]) if away_xg is not None and math.isfinite(float(away_xg[i])) else None
-            obs.append(
-                MatchObservation(
-                    home=str(home[i]),
-                    away=str(away[i]),
-                    home_goals=float(home_goals[i]),
-                    away_goals=float(away_goals[i]),
-                    date=m_date,
-                    home_xg=hxg,
-                    away_xg=axg,
-                )
-            )
+        rows = zip(home, away, home_goals, away_goals,
+                   days_ago if days_ago is not None else reversed(range(n)),
+                   home_xg if home_xg is not None else [None] * n,
+                   away_xg if away_xg is not None else [None] * n, strict=True)
+        for h, a, hg, ag, age, hxg, axg in rows:
+            d_ago = max(0, round(float(age)))
+            obs.append(MatchObservation(
+                home=str(h), away=str(a), home_goals=float(hg), away_goals=float(ag),
+                date=ref - dt.timedelta(days=d_ago),
+                home_xg=float(hxg) if hxg is not None and math.isfinite(float(hxg)) else None,
+                away_xg=float(axg) if axg is not None and math.isfinite(float(axg)) else None,
+            ))
         self._model.fit(obs, as_of=ref, iterations=iterations)
         self.lambda3 = self._model.lambda3
         self.diag_inflation = self._model.diag_inflation
