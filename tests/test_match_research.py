@@ -2,7 +2,15 @@
 
 import datetime as dt
 
+import pytest
+
 from quantfoot.data import match_research as mr
+
+
+@pytest.fixture(autouse=True)
+def _offline_espn(monkeypatch):
+    """research() also pulls roster/news/team-stat endpoints; keep every test off the network."""
+    monkeypatch.setattr(mr, "_get", lambda *a, **k: None)
 
 
 def _roster(team_id, players):
