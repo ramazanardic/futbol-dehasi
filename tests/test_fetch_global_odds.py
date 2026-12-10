@@ -194,3 +194,74 @@ def test_pinnacle_ah_and_season_history_feed_loader(tmp_path, monkeypatch):
     merged = loader.load_matches(data_dir=data_root, leagues=["E0"], include_season_history=True)
     assert set(merged["HomeTeam"]) == {"Chelsea", "Arsenal"}
     assert merged.loc[merged["HomeTeam"] == "Arsenal", "PinHome"].iloc[0] == pytest.approx(2.15)
+
+
+def _odds_api_stub(monkeypatch, *, remaining, kickoffs):
+    """Stub The Odds API: free events listing per sport, odds calls charged per market."""
+    import datetime as dt
+
+    from quantfoot.data import sharp_sources as ss
+
+    calls = []
+    state = {"remaining": remaining}
+
+    class Resp:
+        def __init__(self, payload):
+            self.status_code = 200
+            self._payload = payload
+            self.headers = {"x-requests-remaining": str(state["remaining"])}
+
+        def json(self):
+            return self._payload
+
+    def fake_get(url, params=None, timeout=None):
+        sport = url.split("/sports/")[1].split("/")[0]
+        calls.append((sport, url.rsplit("/", 1)[1]))
+        ko = kickoffs.get(sport)
+        started = {"id": "live", "commence_time": "2020-01-01T00:00:00Z", "home_team": "Live H", "away_team": "Live A",
+                   "bookmakers": [{"key": "pinnacle", "markets": [{"key": "h2h", "outcomes": [
+                       {"name": "Live H", "price": 9.0}, {"name": "Live A", "price": 1.1}, {"name": "Draw", "price": 7.0}]}]}]}
+        events = [] if ko is None else [started, {
+            "id": sport, "sport_key": sport, "sport_title": sport, "commence_time": ko.isoformat().replace("+00:00", "Z"),
+            "home_team": f"{sport} H", "away_team": f"{sport} A",
+            "bookmakers": [{"key": "pinnacle", "last_update": ko.isoformat(), "markets": [
+                {"key": "h2h", "outcomes": [{"name": f"{sport} H", "price": 2.0}, {"name": f"{sport} A", "price": 3.6},
+                                            {"name": "Draw", "price": 3.4}]}]}],
+        }]
+        if url.endswith("/odds"):
+            state["remaining"] -= len(params["markets"].split(","))
+            assert "regions" not in params  # bookmakers alone: one region's charge
+        return Resp(events)
+
+    monkeypatch.setattr(ss.requests, "get", fake_get)
+    return ss, calls, dt
+
+
+def test_odds_api_prices_only_leagues_with_soon_kickoffs_within_budget(monkeypatch):
+    import datetime as dt
+
+    now = dt.datetime(2026, 12, 10, 14, tzinfo=dt.timezone.utc)
+    kickoffs = {"a": now + dt.timedelta(hours=30), "b": now + dt.timedelta(hours=5),
+                "c": now + dt.timedelta(hours=10), "far": now + dt.timedelta(days=6)}
+    ss, calls, _ = _odds_api_stub(monkeypatch, remaining=500, kickoffs=kickoffs)
+    usage: dict = {}
+    refs = ss.fetch_the_odds_api_references(api_key="k", sports=["a", "b", "c", "far", "none"], now=now,
+                                            max_credits=4, usage=usage)
+    priced = [s for s, kind in calls if kind == "odds"]
+    assert priced == ["b", "c"]  # soonest first, stops when the next league would exceed the budget
+    assert {r["home"] for r in refs} == {"b H", "c H"}
+    assert usage["credits_spent"] == 4 and usage["leagues_due"] == 3 and usage["remaining"] == 496
+
+
+def test_odds_api_default_budget_spreads_quota_over_the_month(monkeypatch):
+    import datetime as dt
+
+    from quantfoot.data.sharp_sources import odds_api_run_budget
+
+    now = dt.datetime(2026, 12, 10, 14, tzinfo=dt.timezone.utc)
+    assert odds_api_run_budget(500, now) == 500 // (22 * 3)
+    assert odds_api_run_budget(500, dt.datetime(2026, 12, 31, tzinfo=dt.timezone.utc)) == 500 // 3
+    assert odds_api_run_budget(2, now) == 0
+    ss, calls, _ = _odds_api_stub(monkeypatch, remaining=2, kickoffs={"a": now + dt.timedelta(hours=3)})
+    assert ss.fetch_the_odds_api_references(api_key="k", sports=["a"], now=now) == []
+    assert [kind for _, kind in calls] == ["events"]  # an exhausted month spends nothing

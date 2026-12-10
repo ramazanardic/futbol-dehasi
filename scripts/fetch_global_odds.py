@@ -649,8 +649,10 @@ def the_odds_api() -> list[dict]:
         sys.path.insert(0, src)
     from quantfoot.data.sharp_sources import fetch_the_odds_api_references
 
-    refs = [{k: v for k, v in r.items() if k != "kickoff"} for r in fetch_the_odds_api_references()]
+    usage: dict = {}
+    refs = [{k: v for k, v in r.items() if k != "kickoff"} for r in fetch_the_odds_api_references(usage=usage)]
     LOG["counts"]["the_odds_api_references"] = len(refs)
+    LOG["the_odds_api"] = usage
     return refs
 
 

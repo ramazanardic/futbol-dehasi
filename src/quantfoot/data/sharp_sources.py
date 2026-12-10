@@ -248,6 +248,31 @@ def parse_the_odds_api_events(
     return refs
 
 
+#: Odds API credits are charged per market per region; the five sharp books count as one region.
+ODDS_API_MARKETS = "h2h,totals"
+_ODDS_API_BOOKMAKERS = "pinnacle,betfair_ex_eu,betfair_ex_uk,matchbook,smarkets"
+#: Full fetch runs per day in .github/workflows/global-odds.yml (light runs never call the API).
+ODDS_API_RUNS_PER_DAY = 3
+
+
+def odds_api_run_budget(remaining: int, now: dt.datetime, *, runs_per_day: int = ODDS_API_RUNS_PER_DAY) -> int:
+    """Credits one run may spend so the monthly quota lasts until the calendar month ends.
+
+    The free plan gives 500 credits a month; one odds call costs one credit per market, so an
+    unguarded run over 13 leagues would spend the month's quota in a single day.
+    """
+    first_next = (now.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
+    days_left = max(1, (first_next.date() - now.date()).days)
+    return max(0, int(remaining) // max(1, days_left * runs_per_day))
+
+
+def _credits_remaining(resp: Any, previous: int | None) -> int | None:
+    try:
+        return int(float(resp.headers.get("x-requests-remaining", "")))
+    except (AttributeError, TypeError, ValueError):
+        return previous
+
+
 def fetch_the_odds_api_references(
     *,
     api_key: str | None = None,
@@ -255,17 +280,30 @@ def fetch_the_odds_api_references(
     cache_dir: Path | None = None,
     cache_ttl_h: float = 2.0,
     timeout: int = 15,
+    markets: str = ODDS_API_MARKETS,
+    horizon_h: float = 48.0,
+    max_credits: int | None = None,
+    now: dt.datetime | None = None,
+    usage: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Fetch fresh sharp odds from The Odds API v4 when ``THE_ODDS_API_KEY`` is configured.
 
-    Returns an empty list cleanly with zero network traffic when no key is configured.
+    Returns an empty list cleanly with zero network traffic when no key is configured. The
+    events listing is free, so it is read first: only leagues with a kick-off inside
+    ``horizon_h`` are priced, soonest first, and only while the run's credit budget lasts
+    (``max_credits``; by default the share of the remaining monthly quota this run may use).
+    ``usage`` receives the credits spent, the budget and the quota left.
     """
     key = (api_key or os.environ.get("THE_ODDS_API_KEY", "")).strip()
     if not key:
         return []
 
-    ts = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    now = now or dt.datetime.now(dt.timezone.utc)
+    ts = now.isoformat(timespec="seconds")
+    cost = max(1, len([m for m in markets.split(",") if m.strip()]))
     all_refs: list[dict[str, Any]] = []
+    due: list[tuple[dt.datetime, str]] = []
+    remaining: int | None = None
     for sport in sports:
         cached = Path(cache_dir) / f"the_odds_api_{sport}.json" if cache_dir is not None else None
         if cached is not None and cached.exists() and time.time() - cached.stat().st_mtime < cache_ttl_h * 3600:
@@ -278,23 +316,51 @@ def fetch_the_odds_api_references(
             except (OSError, ValueError, KeyError, TypeError):
                 pass
         try:
+            resp = requests.get(f"{THE_ODDS_API_BASE}/sports/{sport}/events", params={"apiKey": key}, timeout=timeout)
+            if resp.status_code != 200:
+                continue
+            remaining = _credits_remaining(resp, remaining)
+            events = resp.json()
+        except (requests.RequestException, ValueError):
+            continue
+        kickoffs = []
+        for ev in events if isinstance(events, list) else []:
+            try:
+                ko = dt.datetime.fromisoformat(str(ev.get("commence_time")).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if now <= ko <= now + dt.timedelta(hours=horizon_h):
+                kickoffs.append(ko)
+        if kickoffs:
+            due.append((min(kickoffs), sport))
+
+    budget = max_credits if max_credits is not None else odds_api_run_budget(remaining or 0, now)
+    spent = 0
+    for _, sport in sorted(due):
+        if spent + cost > budget or (remaining is not None and remaining < cost):
+            break
+        try:
             resp = requests.get(
                 f"{THE_ODDS_API_BASE}/sports/{sport}/odds",
                 params={
                     "apiKey": key,
-                    "regions": "eu,uk",
-                    "markets": "h2h,totals,spreads",
+                    "markets": markets,
                     "oddsFormat": "decimal",
-                    "bookmakers": "pinnacle,betfair_ex_eu,betfair_ex_uk,matchbook,smarkets",
+                    "bookmakers": _ODDS_API_BOOKMAKERS,
                 },
                 timeout=timeout,
             )
             if resp.status_code != 200:
                 continue
+            spent += cost
+            remaining = _credits_remaining(resp, remaining)
             payload = resp.json()
         except (requests.RequestException, ValueError):
             continue
-        parsed = parse_the_odds_api_events(payload if isinstance(payload, list) else [], fetched_utc=ts)
+        # the odds endpoint also returns matches in play: their prices are not pre-match prices
+        parsed = [r for r in parse_the_odds_api_events(payload if isinstance(payload, list) else [], fetched_utc=ts)
+                  if r["kickoff"] > now]
+        cached = Path(cache_dir) / f"the_odds_api_{sport}.json" if cache_dir is not None else None
         if cached is not None:
             try:
                 from quantfoot.paths import atomic_write_json
@@ -303,6 +369,9 @@ def fetch_the_odds_api_references(
             except OSError:
                 pass
         all_refs.extend(parsed)
+    if usage is not None:
+        usage.update({"credits_spent": spent, "budget": budget, "remaining": remaining,
+                      "leagues_due": len(due), "leagues_priced": len({r.get("league") for r in all_refs})})
     return all_refs
 
 
