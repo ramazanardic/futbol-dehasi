@@ -21,12 +21,12 @@ import sys
 import math
 
 import numpy as np
-from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.models.sklearn_compat import logistic_regression  # noqa: E402
 from quantfoot.data.archive_team_aliases import archive_team_identity
 from global_arsiv_tarih_onar import LEAGUES
 
@@ -125,7 +125,7 @@ def replay(matches):
 
 
 def _learn(train_x, target, test_x):
-    predictor = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=600))
+    predictor = make_pipeline(StandardScaler(), logistic_regression(C=1.0, max_iter=600))
     predictor.fit(train_x, target)
     assert np.array_equal(predictor[-1].classes_, np.array([0, 1, 2]))
     return predictor.predict_proba(test_x)

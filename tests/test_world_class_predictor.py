@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import math
 from pathlib import Path
 import subprocess
 import sys
@@ -759,7 +758,6 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
             self.assertTrue(0.0 <= edge[side]["quarter_kelly"] <= 0.05)
 
         # 3. Open-Matchday schedule_context (rest days & congestion) + finishing_delta + matrix_5x5
-        teams = ["Alpha", "Beta", "Gamma", "Delta"]
         rows = [
             "gw,date,time,home,away,ft_home,ft_away,ft_result,ht_home,ht_away,ht_result,"
             "home_shots,away_shots,home_target,away_target,home_fouls,away_fouls,"

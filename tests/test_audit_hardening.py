@@ -211,7 +211,6 @@ class TestSSRFAndDataIngestion(unittest.TestCase):
 class TestRulesAndEvaluationHardening(unittest.TestCase):
     def test_coupon_rules_avoids_double_counting_and_blocks_weak_ref_on_major_league(self) -> None:
         from quantfoot.coupons import coupon_rules as cr
-        from quantfoot.markets.market_diagnosis import MarketDiagnosis
 
         # Explicit weak reference rejected even on major league
         self.assertIsNotNone(cr.weak_ref_banko_reason("İngiltere Premier Lig", "Nesine (fallback)"))

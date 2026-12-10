@@ -319,7 +319,6 @@ def diagnose_selection(
         is_home_team = family == "Ev sahibi golleri"
         team_mu = mu_h if is_home_team else mu_a
         opp_gk_out = a_gk_out if is_home_team else h_gk_out
-        my_gk_out = h_gk_out if is_home_team else a_gk_out
         my_sc_out = h_sc_out if is_home_team else a_sc_out
         my_gf = h_gf if is_home_team else a_gf
         opp_ga = a_ga if is_home_team else h_ga

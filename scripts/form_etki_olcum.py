@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 CACHE = ROOT / "reports" / "research" / "backtest_cache_bahis_aileleri.npz"
 OUT_MD = ROOT / "reports" / "research" / "form_etki_2026-11-29.md"
 OUT_JSON = ROOT / "reports" / "research" / "form_etki_2026-11-29.json"
@@ -65,7 +66,7 @@ def ll(p, y):
 
 
 def main() -> None:
-    from sklearn.linear_model import LogisticRegression
+    from quantfoot.models.sklearn_compat import logistic_regression
     z = np.load(CACHE)
     sel = [str(s) for s in z["sel"]]
     keep = z["date"] >= "2023-07-01"
@@ -107,8 +108,8 @@ def main() -> None:
             y = z["Y"][rows_idx, k].astype(float)
         f = feats[fk].to_numpy(float)
         X0, X1 = logit(p)[:, None], np.c_[logit(p), f]
-        b0 = LogisticRegression(C=1e4).fit(X0[tr], y[tr])
-        b1 = LogisticRegression(C=1e4).fit(X1[tr], y[tr])
+        b0 = logistic_regression(C=1e4).fit(X0[tr], y[tr])
+        b1 = logistic_regression(C=1e4).fit(X1[tr], y[tr])
         d = ll(b1.predict_proba(X1[te])[:, 1], y[te]) - ll(b0.predict_proba(X0[te])[:, 1], y[te])
         bs = d[rng.integers(0, len(d), (400, len(d)))].mean(1)
         lo, hi = np.percentile(bs, [2.5, 97.5])
