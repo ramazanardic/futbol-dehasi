@@ -19,9 +19,13 @@ Kullanım:
 from __future__ import annotations
 
 import argparse
+import dataclasses
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
 import datetime as dt
 import json
 import math
+import os
 from pathlib import Path
 import sys
 
@@ -31,14 +35,15 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.evaluation.market_benchmark import pooling_test  # noqa: E402
+from quantfoot.evaluation.market_benchmark import log_pool, pooling_test  # noqa: E402
 from quantfoot.evaluation.walk_forward import (  # noqa: E402
-    _MODEL_ORDER,
-    DEFAULT_FUNDAMENTAL_WEIGHTS,
     _collect_oos_predictions,
     _shrink_weights,
+    prior_weights,
 )
 from quantfoot.markets.devig import devig_batch  # noqa: E402
+from quantfoot.config import DEFAULT_CONFIG  # noqa: E402
+from quantfoot.models.market_ratings import attach_market_rates, implied_goal_rates  # noqa: E402
 from quantfoot.models.probability_fusion import fit_log_pool_weights, log_opinion_pool  # noqa: E402
 from quantfoot.models.xg_dixon_coles import MatchObservation  # noqa: E402
 
@@ -53,10 +58,11 @@ LEAGUE_NAMES = {
 }
 MODEL_LABELS = {
     "dixon_coles": "Dixon-Coles (hibrit)", "bivariate_poisson": "Bivariate Poisson", "gas_poisson": "GAS-Poisson",
-    "pi_ratings": "Pi-Ratings", "ensemble_prior": "Topluluk (öncül ağırlık)",
+    "pi_ratings": "Pi-Ratings", "market_ratings": "Piyasa-türevli reyting", "ensemble_prior": "Topluluk (öncül ağırlık)",
     "ensemble_learned": "Topluluk (öğrenilen ağırlık)", "market": "Pinnacle kapanış",
 }
 OUT_DIR = ROOT / "reports" / "research"
+CAL = DEFAULT_CONFIG.calibration
 
 
 # ---------------------------------------------------------------- scoring (vectorised, per match)
@@ -86,36 +92,78 @@ def summarize(p: np.ndarray, y: np.ndarray) -> dict[str, float]:
 
 
 # ---------------------------------------------------------------- data
-def load_league(df: pd.DataFrame, league: str, history_start: str, eval_start: str, eval_end: str):
+def load_league(df: pd.DataFrame, league: str, history_start: str, eval_start: str, eval_end: str,
+                use_market: bool = True):
     d = df[(df.Division == league) & (df.MatchDate >= history_start) & (df.MatchDate < eval_end)]
     d = d.dropna(subset=["FTHome", "FTAway", "HomeTeam", "AwayTeam"])
     d = d.sort_values(["MatchDate", "MatchTime"], na_position="first", kind="stable").reset_index(drop=True)
     obs = [MatchObservation(str(r.HomeTeam), str(r.AwayTeam), float(r.FTHome), float(r.FTAway),
                             dt.date.fromisoformat(str(r.MatchDate)[:10])) for r in d.itertuples()]
+    if use_market:
+        obs = attach_market_rates(obs, past_market_rates(d))
     n_train = int((d.MatchDate < eval_start).sum())
     return d, obs, n_train
 
 
-def learned_pool(preds: dict[str, list[list[float]]], y: list[int], refit_every: int = 50, warmup: int = 60):
+def _odds(d: pd.DataFrame, primary: list[str], fallback: list[str]) -> np.ndarray:
+    o = d[primary].to_numpy(dtype=float)
+    alt = d[fallback].to_numpy(dtype=float)
+    bad = ~(np.isfinite(o).all(axis=1) & (o > 1).all(axis=1))
+    o[bad] = alt[bad]
+    return o
+
+
+def past_market_rates(d: pd.DataFrame) -> list[tuple[float, float] | None]:
+    """Each match's closing-implied goal rates (Pinnacle, else market average). The walk-forward only lets a
+    model train on a match after that match has been predicted, so no forecast sees its own price."""
+    x12 = _odds(d, ["PSCHome", "PSCDraw", "PSCAway"], ["OddHome", "OddDraw", "OddAway"])
+    ou = _odds(d, ["PSCOver25", "PSCUnder25"], ["Over25", "Under25"])
+    ok = (np.isfinite(x12).all(axis=1) & (x12 > 1).all(axis=1) & np.isfinite(ou).all(axis=1) & (ou > 1).all(axis=1))
+    out: list[tuple[float, float] | None] = [None] * len(d)
+    idx = np.flatnonzero(ok)
+    if len(idx):
+        p = devig_batch(x12[idx], method="power")
+        q = devig_batch(ou[idx], method="power")
+        lh, la = implied_goal_rates(p[:, 0], p[:, 2], q[:, 0])
+        for j, i in enumerate(idx):
+            out[i] = (float(lh[j]), float(la[j]))
+    return out
+
+
+def learned_pool(preds: dict[str, list[list[float]]], models: tuple[str, ...], y: list[int],
+                 refit_every: int = 50, warmup: int = 60):
     """Causal: weights at match i are fitted only on OOS predictions of matches < i."""
-    weights = [DEFAULT_FUNDAMENTAL_WEIGHTS[k] for k in _MODEL_ORDER]
+    pw = prior_weights(models)
+    weights = [pw[k] for k in models]
     out = []
     for i in range(len(y)):
         if i >= warmup and (i - warmup) % refit_every == 0:
-            raw = fit_log_pool_weights([preds[k][:i] for k in _MODEL_ORDER], y[:i], metric="rps", steps=60)
-            weights = _shrink_weights(raw, i)
-        out.append(log_opinion_pool([preds[k][i] for k in _MODEL_ORDER], weights))
+            raw = fit_log_pool_weights([preds[k][:i] for k in models], y[:i], metric="rps",
+                                       l2=CAL.log_pool_l2, prior=[pw[k] for k in models])
+            weights = _shrink_weights(raw, i, models)
+        out.append(log_opinion_pool([preds[k][i] for k in models], weights))
     return out, weights
 
 
+_DF: pd.DataFrame | None = None
+
+
+def _run_by_code(job):
+    league, args = job
+    return run_league(_DF, league, args)
+
+
 def run_league(df, league, args) -> dict | None:
-    d, obs, n_train = load_league(df, league, args.history_start, args.eval_start, args.eval_end)
+    d, obs, n_train = load_league(df, league, args.history_start, args.eval_start, args.eval_end,
+                                  use_market=not args.no_market)
     if n_train < 200 or len(obs) - n_train < 100:
         return None
     preds, y = _collect_oos_predictions(obs, min_train=n_train, refit_every=args.refit_every)
-    prior = [DEFAULT_FUNDAMENTAL_WEIGHTS[k] for k in _MODEL_ORDER]
-    preds["ensemble_prior"] = [log_opinion_pool([preds[k][i] for k in _MODEL_ORDER], prior) for i in range(len(y))]
-    preds["ensemble_learned"], final_w = learned_pool(preds, y)
+    models = tuple(preds)
+    pw = prior_weights(models)
+    prior = [pw[k] for k in models]
+    preds["ensemble_prior"] = [log_opinion_pool([preds[k][i] for k in models], prior) for i in range(len(y))]
+    preds["ensemble_learned"], final_w = learned_pool(preds, models, y)
 
     ev = d.iloc[n_train:].reset_index(drop=True)
     odds = ev[["PSCHome", "PSCDraw", "PSCAway"]].to_numpy(dtype=float)
@@ -124,8 +172,13 @@ def run_league(df, league, args) -> dict | None:
     market = devig_batch(odds[ok], method="power")
     probs = {k: np.asarray(v, dtype=float)[ok] for k, v in preds.items()}
     probs["market"] = market
-    return {"league": league, "n_eval": int(ok.sum()), "n_eval_total": len(y), "n_train": n_train,
-            "final_learned_weights": {k: round(w, 3) for k, w in zip(_MODEL_ORDER, final_w)},
+    opening = np.full((int(ok.sum()), 3), np.nan)
+    op = ev[["PSHome", "PSDraw", "PSAway"]].to_numpy(dtype=float)[ok]
+    has_open = np.isfinite(op).all(axis=1) & (op > 1.0).all(axis=1)
+    if has_open.any():
+        opening[has_open] = devig_batch(op[has_open], method="power")
+    return {"opening": opening,"league": league, "n_eval": int(ok.sum()), "n_eval_total": len(y), "n_train": n_train,
+            "final_learned_weights": {k: round(w, 3) for k, w in zip(models, final_w)},
             "y": yy, "probs": probs, "dates": ev.MatchDate[ok].tolist()}
 
 
@@ -146,8 +199,21 @@ def build(results: list[dict], args) -> dict:
     pool = pooling_test(p_all["market"], p_all[best], y_all, n_boot=500)
     pooled_probs = None
     if pool.weight > 0:
-        from quantfoot.evaluation.market_benchmark import log_pool
         pooled_probs = log_pool(p_all["market"], p_all[best], pool.weight)
+
+    # Fusion weight: how much model weight should a forecast made at the opening price carry?
+    open_all = np.concatenate([r["opening"] for r in results])
+    has_open = np.isfinite(open_all).all(axis=1)
+    fusion = None
+    if has_open.sum() >= 500:
+        yo, po = y_all[has_open], open_all[has_open]
+        grid = [0.0, 0.05, 0.10, 0.15, 0.25, 0.40, 0.55]
+        fusion = {"n": int(has_open.sum()), "rps_opening": float(rps_rows(po, yo).mean()),
+                  "rps_closing": float(rps_rows(p_all["market"][has_open], yo).mean()),
+                  "grid": {m: {f"{w:.2f}": float(rps_rows(log_pool(po, p_all[m][has_open], w), yo).mean())
+                               for w in grid}
+                           for m in dict.fromkeys((best, "ensemble_prior")) if m in p_all},
+                  "opening_pool_test": dataclasses.asdict(pooling_test(po, p_all[best][has_open], yo, n_boot=300))}
 
     leagues = []
     for r in results:
@@ -187,6 +253,7 @@ def build(results: list[dict], args) -> dict:
                          "logloss_pool": pool.logloss_pool,
                          "rps_pool": float(rps_rows(pooled_probs, y_all).mean()) if pooled_probs is not None else None},
         "calibration": {"market": calib(p_all["market"]), best: calib(p_all[best])},
+        "fusion_vs_opening": fusion,
         "leagues": leagues,
     }
 
@@ -232,8 +299,23 @@ def to_markdown(rep: dict) -> str:
                    "bildiği her şeyi zaten içeriyor.")
     else:
         verdict = "Aralık 0'ı içeriyor: modelin piyasaya bilgi eklediği istatistiksel olarak kanıtlanamıyor."
-    lines += [f"- **Yorum:** {verdict}", "",
-              "## Lig bazında (en iyi model vs piyasa)", "",
+    lines += [f"- **Yorum:** {verdict}", ""]
+    fu = rep.get("fusion_vs_opening")
+    if fu:
+        cols = list(next(iter(fu["grid"].values())).keys())
+        lines += ["## Füzyon ağırlığı: açılış fiyatı varken modele ne kadar ağırlık verilmeli?", "",
+                  f"Pinnacle açılış fiyatı olan {fu['n']:,} maçta `açılış^(1-w) · model^w` havuzunun RPS'i "
+                  f"(açılış tek başına {fu['rps_opening']:.4f}, kapanış {fu['rps_closing']:.4f}). Canlı motor, fiyat "
+                  "varken modele `1 - market_weight` ağırlık verir.", "",
+                  "| Model \\ w | " + " | ".join(cols) + " |", "|---|" + "---:|" * len(cols)]
+        for m, g in fu["grid"].items():
+            lo = min(g.values())
+            lines.append(f"| {MODEL_LABELS.get(m, m)} | "
+                         + " | ".join(f"**{v:.4f}**" if v == lo else f"{v:.4f}" for v in g.values()) + " |")
+        ot = fu["opening_pool_test"]
+        lines += ["", f"Havuzlama testi (açılışa karşı, {MODEL_LABELS[best]}): w = {ot['weight']:.2f} "
+                      f"[{ot['ci_low']:.2f}, {ot['ci_high']:.2f}].", ""]
+    lines += ["## Lig bazında (en iyi model vs piyasa)", "",
               "| Lig | Maç | Piyasa RPS | Model RPS | ΔRPS [%95 GA] | Havuz w [GA] |", "|---|---:|---:|---:|---:|---:|"]
     for lg in rep["leagues"]:
         lines.append(f"| {lg['name']} ({lg['league']}) | {lg['n']} | {lg['market_rps']:.4f} | {lg['best_model_rps']:.4f} | "
@@ -245,8 +327,9 @@ def to_markdown(rep: dict) -> str:
         "- Pinnacle kapanışı, kamuya açık en verimli futbol fiyatıdır; yalnız skordan eğitilen modellerin onu "
         "geçmesi beklenmez. Bu raporun amacı aradaki farkı ölçüp zamanla izlemektir: yeni bir katman (xG, kadro, "
         "sakatlık) ancak bu farkı daraltıyor ya da havuz ağırlığı w'yi 0'ın üstüne taşıyorsa gerçek katkıdır.",
-        "- Bu deney yalnızca gol skorlarını kullanır (bu dönemde maç başı xG, kadro ve sakatlık verisi arşivde yok); "
-        "canlı motorun xG/kadro katmanlarının katkısı burada ölçülmüyor.", "",
+        "- Modeller gol skorlarını ve (piyasa-türevli reyting için) yalnızca daha önce oynanmış maçların kapanış "
+        "fiyatlarını kullanır; tahmin edilen maçın kendi fiyatı asla görülmez. Bu dönemde maç başı xG, kadro ve "
+        "sakatlık verisi arşivde yok; canlı motorun o katmanlarının katkısı burada ölçülmüyor.", "",
         "## Yöntem notları", "",
         "- Kıyas fiyatı Pinnacle kapanışıdır (football-data `PSCH/PSCD/PSCA`), Power yöntemiyle marjdan arındırıldı. "
         "Kapanış oranı olmayan maçlar değerlendirmeden çıkarıldı.",
@@ -267,17 +350,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--refit-every", type=int, default=10)
     ap.add_argument("--matches", type=Path, default=ROOT / "data" / "matches.csv")
     ap.add_argument("--out", type=Path, default=OUT_DIR)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
+    ap.add_argument("--no-market", action="store_true",
+                    help="Train without past prices (no market-implied ratings model)")
     args = ap.parse_args(argv)
 
-    df = pd.read_csv(args.matches, low_memory=False)
+    global _DF
+    _DF = pd.read_csv(args.matches, low_memory=False)
     results = []
-    for lg in args.leagues:
-        r = run_league(df, lg, args)
-        if r is None:
-            print(f"{lg}: yetersiz veri, atlandı", file=sys.stderr)
-            continue
-        print(f"{lg}: {r['n_eval']} maç", file=sys.stderr)
-        results.append(r)
+    ctx = multiprocessing.get_context("fork") if "fork" in multiprocessing.get_all_start_methods() else None
+    with ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as ex:
+        for lg, r in zip(args.leagues, ex.map(_run_by_code, [(lg, args) for lg in args.leagues])):
+            if r is None:
+                print(f"{lg}: yetersiz veri, atlandı", file=sys.stderr)
+                continue
+            print(f"{lg}: {r['n_eval']} maç", file=sys.stderr)
+            results.append(r)
     if not results:
         print("Değerlendirilecek lig yok.", file=sys.stderr)
         return 1

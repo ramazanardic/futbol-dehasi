@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 import math
 from typing import Any, Mapping, Sequence
 
+from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.data.shot_xg_lineup import PlayerImpact, compute_lineup_adjustments, elo_to_1x2
 from quantfoot.models.bivariate_poisson import BivariatePoissonModel, bivariate_poisson_matrix
 from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
@@ -51,7 +52,7 @@ class MatchForecastInput:
     away_elo: float | None = None
     sharp_1x2_odds: tuple[float, float, float] | None = None
     sharp_ou25_odds: tuple[float, float] | None = None
-    market_weight: float = 0.45
+    market_weight: float = DEFAULT_CONFIG.fusion.market_weight
     elo_weight: float = 0.15
     home_absences: Sequence[PlayerImpact] = field(default_factory=tuple)
     away_absences: Sequence[PlayerImpact] = field(default_factory=tuple)
@@ -123,6 +124,7 @@ def predict_match(
     bp_model: BivariatePoissonModel | None = None,
     gas_model: DynamicGASPoissonModel | None = None,
     pi_model: PiRatingsModel | None = None,
+    mr_model: Any | None = None,
     model_weights: Mapping[str, float] | None = None,
 ) -> dict[str, Any]:
     """Run the complete end-to-end bookmaker-agnostic match prediction pipeline."""
@@ -196,6 +198,14 @@ def predict_match(
         pm = pi_model.predict_match(inp.home, inp.away, neutral=inp.neutral)["1x2"]
         pi_1x2_vec = [pm["home"], pm["draw"], pm["away"]]
 
+    # Market-implied ratings (fitted on past matches' sharp prices): the strongest price-free model
+    mr_1x2_vec: list[float] | None = None
+    if mr_model is not None and getattr(mr_model, "coverage", 0.0) > 0.0:
+        mh, ma = mr_model.expected_goals(inp.home, inp.away, neutral=inp.neutral)
+        mr_mk = derive_markets_from_matrix(score_matrix(mh * h_mult, ma * a_mult, rho=rho), mh * h_mult,
+                                           ma * a_mult, rho=rho)["1x2"]
+        mr_1x2_vec = [mr_mk["home"], mr_mk["draw"], mr_mk["away"]]
+
     elo_1x2_vec: list[float] | None = None
     if inp.home_elo is not None and inp.away_elo is not None:
         e = elo_to_1x2(inp.home_elo, inp.away_elo, neutral=inp.neutral)
@@ -211,6 +221,8 @@ def predict_match(
         sources_used.append("dynamic_gas_poisson")
     if pi_1x2_vec is not None:
         sources_used.append("pi_ratings")
+    if mr_1x2_vec is not None:
+        sources_used.append("market_ratings")
     if elo_1x2_vec is not None:
         sources_used.append("club_elo")
     if market_1x2_vec is not None:
@@ -235,6 +247,14 @@ def predict_match(
         raw_fund_items.append(
             ("pi_ratings", pi_1x2_vec, max(0.02, float(mw.get("pi_ratings", default_w["pi_ratings"]))))
         )
+    if mr_1x2_vec is not None:
+        share = DEFAULT_CONFIG.market_ratings.ensemble_prior_weight
+        if "market_ratings" in mw:
+            mr_w = max(0.02, float(mw["market_ratings"]))
+        else:  # no learned weights: give it its prior share of the fundamental pool
+            others = sum(w for _, _, w in raw_fund_items)
+            mr_w = others * share / max(1e-9, 1.0 - share)
+        raw_fund_items.append(("market_ratings", mr_1x2_vec, mr_w))
 
     fund_w_sum = sum(w for _, _, w in raw_fund_items) or 1.0
     fund_1x2 = log_opinion_pool(
@@ -242,9 +262,12 @@ def predict_match(
         [w / fund_w_sum for _, _, w in raw_fund_items],
     )
 
-    w_mkt = max(0.0, min(0.85, float(inp.market_weight))) if market_1x2_vec is not None else 0.0
-    w_elo = max(0.0, min(0.35, float(inp.elo_weight))) if elo_1x2_vec is not None else 0.0
-    w_fund_budget = max(0.15, 1.0 - w_mkt - w_elo)
+    w_mkt = (max(0.0, min(DEFAULT_CONFIG.fusion.max_market_weight, float(inp.market_weight)))
+             if market_1x2_vec is not None else 0.0)
+    elo_share = max(0.0, min(0.35, float(inp.elo_weight))) if elo_1x2_vec is not None else 0.0
+    # Elo and the fundamental models share what the sharp price leaves; the price weight is not diluted.
+    w_elo = (1.0 - w_mkt) * elo_share
+    w_fund_budget = (1.0 - w_mkt) * (1.0 - elo_share)
 
     components: list[list[float]] = []
     weights: list[float] = []

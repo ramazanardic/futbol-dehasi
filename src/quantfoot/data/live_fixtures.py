@@ -18,6 +18,7 @@ import urllib.error
 from urllib.parse import urlparse
 import urllib.request
 
+from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.data.elo_context import (
     fetch_clubelo_ratings as _fetch_clubelo_cached,
     load_local_absences,
@@ -198,7 +199,7 @@ def parse_espn_league_events(
                 away_elo=a_elo,
                 elo_weight=(0.25 if is_uefa else 0.15) if (h_elo is not None and a_elo is not None) else 0.0,
                 sharp_1x2_odds=sharp_1x2,
-                market_weight=0.50 if sharp_1x2 else 0.0,
+                market_weight=DEFAULT_CONFIG.fusion.market_weight if sharp_1x2 else 0.0,
                 home_absences=h_abs,
                 away_absences=a_abs,
             )
