@@ -1,0 +1,25 @@
+{
+  "veri_zamani": "2026-12-10T23:06:42+03:00",
+  "motor_revizyonu": "5e378a1d3eb2a91a5edf6492d0ca1ab3cf4bf89a",
+  "hesap": "Canlı motor, maç önü 1X2 ve ana toplam çizgisinden uyarlanmış gol hızıyla çalıştırıldı.",
+  "satirlar": [
+    {"id":"401915792","ev":"Hajduk Split","dep":"FC Nordsjælland","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2772,"mac_onu_ms_x":0.2856,"beraberlik_skorlari":[["1-1",0.1319],["0-0",0.0853]]},
+    {"id":"401915628","ev":"Mjällby AIF","dep":"Pafos","dakika":4,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2753,"mac_onu_ms_x":0.2864,"beraberlik_skorlari":[["1-1",0.131],["0-0",0.0839]]},
+    {"id":"401915485","ev":"Lyon","dep":"Union St.-Gilloise","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2661,"mac_onu_ms_x":0.2749,"beraberlik_skorlari":[["1-1",0.1265],["0-0",0.0722]]},
+    {"id":"401915493","ev":"AC Milan","dep":"Sunderland","dakika":4,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2623,"mac_onu_ms_x":0.2728,"beraberlik_skorlari":[["1-1",0.1244],["0-0",0.0849]]},
+    {"id":"401915795","ev":"AGF","dep":"FC Twente","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2604,"mac_onu_ms_x":0.2698,"beraberlik_skorlari":[["1-1",0.1236]]},
+    {"id":"401915486","ev":"Lech Poznan","dep":"Ferencvaros","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2585,"mac_onu_ms_x":0.2684,"beraberlik_skorlari":[["1-1",0.1218],["0-0",0.0628]]},
+    {"id":"401915510","ev":"Levski Sofia","dep":"Lillestrom","dakika":5,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2566,"mac_onu_ms_x":0.2641,"beraberlik_skorlari":[["1-1",0.1198],["0-0",0.0934]]},
+    {"id":"401915794","ev":"FC Thun","dep":"KAA Gent","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2459,"mac_onu_ms_x":0.2967,"beraberlik_skorlari":[["1-1",0.1126],["2-2",0.064]]},
+    {"id":"401915630","ev":"Sint-Truidense","dep":"Ajax Amsterdam","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2375,"mac_onu_ms_x":0.2802,"beraberlik_skorlari":[["1-1",0.1051],["2-2",0.0673]]},
+    {"id":"401915629","ev":"Egnatia","dep":"Kauno Zalgiris","dakika":5,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.234,"mac_onu_ms_x":0.245,"beraberlik_skorlari":[["1-1",0.1114],["0-0",0.0697]]},
+    {"id":"401915489","ev":"RB Salzburg","dep":"Sparta Prague","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2315,"mac_onu_ms_x":0.283,"beraberlik_skorlari":[["1-1",0.1012],["2-2",0.0671]]},
+    {"id":"401880702","ev":"Leicester City","dep":"Sheffield Wednesday","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2091,"mac_onu_ms_x":0.2516,"beraberlik_skorlari":[["1-1",0.0964]]},
+    {"id":"401915732","ev":"Brighton & Hove Albion","dep":"AS Monaco","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2082,"mac_onu_ms_x":0.2218,"beraberlik_skorlari":[["1-1",0.0991]]},
+    {"id":"401915793","ev":"Heart of Midlothian","dep":"Borac Banja Luka","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.2002,"mac_onu_ms_x":0.2432,"beraberlik_skorlari":[["1-1",0.0943]]},
+    {"id":"401915488","ev":"AFC Bournemouth","dep":"Viktoria Plzen","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.199,"mac_onu_ms_x":0.207,"beraberlik_skorlari":[["1-1",0.0948]]},
+    {"id":"401915492","ev":"Bayer Leverkusen","dep":"Besiktas","dakika":0,"skor":[0,0],"kirmizi":[0,0],"durum":"pre","ms_x":0.1612,"mac_onu_ms_x":0.2185,"beraberlik_skorlari":[["1-1",0.0688]]},
+    {"id":"401915490","ev":"Real Sociedad","dep":"Torreense","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.0706,"mac_onu_ms_x":0.1372,"beraberlik_skorlari":[]},
+    {"id":"401915491","ev":"Benfica","dep":"OFI Crete","dakika":6,"skor":[0,0],"kirmizi":[0,0],"durum":"in","ms_x":0.0498,"mac_onu_ms_x":0.1018,"beraberlik_skorlari":[]}
+  ]
+}
