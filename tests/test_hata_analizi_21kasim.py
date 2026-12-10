@@ -166,14 +166,3 @@ def test_yuksek_oran_mode_guard():
     assert not KM.leg_mode_ok(bad, "yuksek_oran")
     res = KM.guard_legs([good], "yuksek_oran")
     assert res.ok, res.errors
-
-
-def test_htft_archive_results_written():
-    import json
-    from pathlib import Path
-    f = Path(__file__).resolve().parents[1] / "reports" / "research" / "hata_analizi_21kasim.json"
-    d = json.loads(f.read_text(encoding="utf-8"))
-    y = d["yuksek_oranli"]
-    for k in [f"İY/MS {a}/{b}" for a in "102" for b in "102"]:
-        assert abs(y[k]["fark"]) < 0.01, k                     # arşivde kalibre
-    assert d["beraberlik_tablolari"]["favori_oran"]

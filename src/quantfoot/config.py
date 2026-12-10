@@ -14,7 +14,9 @@ import math
 class DixonColesConfig:
     """Defaults for Hybrid Goals + xG Time-Decayed Dixon-Coles."""
 
-    xi: float = 0.0018
+    # xi 0.0018 -> 0.003 (half-life ~230 days): walk-forward vs Pinnacle closing, 22 leagues,
+    # validation seasons 2021/22-2022/23: RPS gap 3.44% -> 3.32% (scripts/model_piyasa_karsilastirma.py).
+    xi: float = 0.003
     xg_weight: float = 0.60
     prior_strength: float = 4.0
     max_goal_credit: float = 4.5
@@ -24,6 +26,22 @@ class DixonColesConfig:
     rho: float = -0.10
     league_log_rate: float = math.log(1.30)
     max_goals: int = 10
+
+
+@dataclass(frozen=True)
+class MarketRatingsConfig:
+    """Defaults for the market-implied ratings model (quantfoot.models.market_ratings).
+
+    Chosen on validation seasons 2021/22-2022/23 (22 leagues, 15,621 matches) against the Pinnacle
+    closing price: RPS gap 3.44% (goals-only Dixon-Coles) -> 1.59%. Fast decay and light shrinkage
+    only pay off because implied rates are far less noisy than goals; on goals alone they hurt.
+    """
+
+    xi: float = 0.012
+    prior_strength: float = 0.3
+    market_weight: float = 0.80
+    min_coverage: float = 0.30
+    ensemble_prior_weight: float = 0.85
 
 
 @dataclass(frozen=True)
@@ -55,7 +73,8 @@ class CalibrationConfig:
     min_temperature: float = 0.90
     max_temperature: float = 1.35
     rps_guardrail_tolerance: float = 0.0005
-    log_pool_l2: float = 0.02
+    # Ridge toward the prior weights (not uniform). Chosen on 2021/22 -> 2022/23 walk-forward predictions.
+    log_pool_l2: float = 0.0005
     log_pool_steps: int = 120
 
     def fundamental_weights(self) -> dict[str, float]:
@@ -94,14 +113,31 @@ class PiRatingsConfig:
 
 
 @dataclass(frozen=True)
+class FusionConfig:
+    """Weight of the sharp price in the final forecast when one is available (quantfoot.predictor).
+
+    Walk-forward, 22 leagues, 2023/24-2024/25, 15,445 matches with a Pinnacle opening price
+    (reports/research/model_vs_piyasa.md): pooling any model into the opening price raises RPS
+    (w_model 0 -> 0.2025, 0.10 -> 0.2026, 0.55 -> 0.2034), and the pooling test puts the model weight at
+    0.00 [0.00, 0.03]. 0.90 keeps a small model share so confirmed line-up and absence adjustments, which
+    are applied on the model side and could not be measured on this archive, still move the forecast.
+    """
+
+    market_weight: float = 0.90
+    max_market_weight: float = 0.97
+
+
+@dataclass(frozen=True)
 class QuantFootConfig:
     """Top-level immutable configuration bundle."""
 
     dixon_coles: DixonColesConfig = field(default_factory=DixonColesConfig)
+    market_ratings: MarketRatingsConfig = field(default_factory=MarketRatingsConfig)
     bivariate_poisson: BivariatePoissonConfig = field(default_factory=BivariatePoissonConfig)
     gas_poisson: GASPoissonConfig = field(default_factory=GASPoissonConfig)
     pi_ratings: PiRatingsConfig = field(default_factory=PiRatingsConfig)
     calibration: CalibrationConfig = field(default_factory=CalibrationConfig)
+    fusion: FusionConfig = field(default_factory=FusionConfig)
 
 
 DEFAULT_CONFIG = QuantFootConfig()

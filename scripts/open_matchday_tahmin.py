@@ -18,6 +18,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.config import DEFAULT_CONFIG  # noqa: E402
 from quantfoot.data.open_matchday import (  # noqa: E402
     POPULAR_LEAGUES,
     backtest_open_matchday_league,
@@ -82,7 +83,8 @@ def main() -> int:
     ap.add_argument("--league", default="TUR_1_super-lig", help="Lig kodu (ör. TUR_1_super-lig, ENG_1_premier-league)")
     ap.add_argument("--season", default=None, help="Opsiyonel 4 haneli sezon kodu (ör. 2627)")
     ap.add_argument("--limit", type=int, default=12, help="Tahmin edilecek maksimum fikstür sayısı")
-    ap.add_argument("--market-weight", type=float, default=0.45, help="Piyasa konsensüs füzyon ağırlığı (0.0-0.85)")
+    ap.add_argument("--market-weight", type=float, default=DEFAULT_CONFIG.fusion.market_weight,
+                    help="Piyasa konsensüs füzyon ağırlığı (0.0-0.97)")
     ap.add_argument("--backtest", action="store_true", help="Kronolojik walk-forward backtest çalıştır")
     ap.add_argument("--min-train", type=int, default=50, help="Backtest minimum başlangıç eğitim maçı")
     ap.add_argument("--refit-every", type=int, default=10, help="Backtest kaç maçta bir model yeniden eğitilsin")

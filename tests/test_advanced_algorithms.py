@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import datetime as dt
-import math
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.coupons.system_builder import SystemLeg  # noqa: E402
 from quantfoot.markets.club_half_dna import (  # noqa: E402
     ClubHalfDNA,
     club_omni_adjustments,

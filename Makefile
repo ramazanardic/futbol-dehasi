@@ -1,13 +1,14 @@
 PYTHON ?= python3
 
-.PHONY: test test-py test-js forecast backtest open-matchday open-matchday-backtest daily-clv
+.PHONY: test test-py test-js lint forecast backtest open-matchday open-matchday-backtest daily-clv
 
 test: test-py test-js
 
 test-py:
-	PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -p "test_world_class_predictor.py" -v
-	PYTHONPATH=src $(PYTHON) -m unittest tests/test_audit_hardening.py -v
-	PYTHONPATH=src $(PYTHON) -m unittest tests/test_daily_clv_loop.py -v
+	$(PYTHON) -m pytest -q
+
+lint:
+	$(PYTHON) -m ruff check src scripts tests
 
 test-js:
 	npm test

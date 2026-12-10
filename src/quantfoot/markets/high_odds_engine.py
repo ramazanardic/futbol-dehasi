@@ -262,7 +262,7 @@ def analyze_close_match(
         return None
     p1_m, px_m, p2_m = mkt_tuple
     odds_map = _extract_nesine_1x2_odds(match)
-    o1, ox, o2 = odds_map["MS 1"], odds_map["MS 0"], odds_map["MS 2"]
+    o1, o2 = odds_map["MS 1"], odds_map["MS 2"]
     lg = str(match.get("league") or "")
     res = match.get("research") or {}
 

@@ -14,7 +14,6 @@ from quantfoot.markets.extreme_goals import (
     score_both_halves_btts_match,
     tail_6plus_probability,
 )
-from quantfoot.markets.goal_markets import goal_probability
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))

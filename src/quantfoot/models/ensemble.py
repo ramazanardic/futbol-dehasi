@@ -10,7 +10,7 @@ import pandas as pd
 from lightgbm import LGBMClassifier
 from scipy.optimize import minimize, minimize_scalar
 from scipy.special import softmax
-from sklearn.linear_model import LogisticRegression
+from quantfoot.models.sklearn_compat import logistic_regression
 from sklearn.metrics import log_loss
 from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import StandardScaler
@@ -234,11 +234,11 @@ class FundamentalEnsemble:
         self.weights_ /= np.sum(self.weights_)
 
         self._heads: dict[str, _ScaledClassifier] = {
-            "elo": _ScaledClassifier(self.ELO_COLS, lambda: LogisticRegression(C=1.0, max_iter=500)),
-            "glicko2": _ScaledClassifier(self.GLICKO_COLS, lambda: LogisticRegression(C=0.5, max_iter=500)),
-            "pyramid_rating": _ScaledClassifier(self.PYRAMID_RATING_COLS, lambda: LogisticRegression(C=0.5, max_iter=500)),
-            "pi": _ScaledClassifier(self.PI_COLS, lambda: LogisticRegression(C=1.0, max_iter=500)),
-            "gap_elo": _ScaledClassifier(self.GAP_COLS, lambda: LogisticRegression(C=0.4, max_iter=500)),
+            "elo": _ScaledClassifier(self.ELO_COLS, lambda: logistic_regression(C=1.0, max_iter=500)),
+            "glicko2": _ScaledClassifier(self.GLICKO_COLS, lambda: logistic_regression(C=0.5, max_iter=500)),
+            "pyramid_rating": _ScaledClassifier(self.PYRAMID_RATING_COLS, lambda: logistic_regression(C=0.5, max_iter=500)),
+            "pi": _ScaledClassifier(self.PI_COLS, lambda: logistic_regression(C=1.0, max_iter=500)),
+            "gap_elo": _ScaledClassifier(self.GAP_COLS, lambda: logistic_regression(C=0.4, max_iter=500)),
             "gap_ordered": _ScaledClassifier(
                 self.GAP_COLS, lambda: OrderedLogit3Class(l2_reg=2.0), supports_sample_weight=False
             ),

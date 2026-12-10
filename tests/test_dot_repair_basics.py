@@ -1,6 +1,4 @@
 import csv
-import datetime as dt
-import re
 from pathlib import Path
 
 import pytest

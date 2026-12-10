@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.config import DEFAULT_CONFIG  # noqa: E402
 from quantfoot.data.shot_xg_lineup import PlayerImpact  # noqa: E402
 from quantfoot.predictor import MatchForecastInput, format_forecast_markdown, predict_match  # noqa: E402
 
@@ -62,7 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--away-elo", type=float, default=None, help="Deplasman ClubElo puanı")
     ap.add_argument("--sharp-1x2", type=float, nargs=3, metavar=("O1", "OX", "O2"), help="Keskin piyasa 1X2 oranları")
     ap.add_argument("--sharp-ou25", type=float, nargs=2, metavar=("OVER", "UNDER"), help="Keskin piyasa 2.5 Üst/Alt oranları")
-    ap.add_argument("--market-weight", type=float, default=0.45, help="Piyasa log-havuzu ağırlığı (0..0.85)")
+    ap.add_argument("--market-weight", type=float, default=DEFAULT_CONFIG.fusion.market_weight,
+                    help="Keskin fiyat varken piyasa log-havuzu ağırlığı (0..0.97)")
     ap.add_argument("--home-out", action="append", default=[], help="Ev eksik (Ad:POZ:durum[:dakika_payi])")
     ap.add_argument("--away-out", action="append", default=[], help="Dep eksik (Ad:POZ:durum[:dakika_payi])")
     ap.add_argument("--home-rest", type=float, default=None, help="Ev sahibi dinlenme günü")

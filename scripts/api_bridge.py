@@ -11,6 +11,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.config import DEFAULT_CONFIG  # noqa: E402
 from quantfoot.data.live_fixtures import fetch_live_fixtures  # noqa: E402
 from quantfoot.data.open_matchday import (  # noqa: E402
     POPULAR_LEAGUES,
@@ -51,9 +52,9 @@ def handle_predict(payload: dict[str, Any]) -> dict[str, Any]:
 
     home_elo = _opt_float(payload.get("home_elo"), 900.0, 2600.0)
     away_elo = _opt_float(payload.get("away_elo"), 900.0, 2600.0)
-    market_weight = _opt_float(payload.get("market_weight"), 0.0, 0.85)
+    market_weight = _opt_float(payload.get("market_weight"), 0.0, DEFAULT_CONFIG.fusion.max_market_weight)
     if market_weight is None:
-        market_weight = 0.45
+        market_weight = DEFAULT_CONFIG.fusion.market_weight
 
     sharp_raw = payload.get("sharp_1x2_odds")
     sharp_tuple: tuple[float, float, float] | None = None

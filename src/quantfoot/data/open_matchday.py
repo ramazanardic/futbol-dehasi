@@ -28,10 +28,17 @@ import urllib.error
 from urllib.parse import urlparse
 import urllib.request
 
+from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.data.elo_context import (
     fetch_clubelo_ratings,
     load_local_absences,
     resolve_clubelo_rating,
+)
+from quantfoot.models.market_ratings import (
+    MarketRatingsModel,
+    attach_market_rates,
+    implied_rates_from_odds,
+    market_coverage,
 )
 from quantfoot.evaluation.walk_forward import learn_league_calibration, walk_forward_benchmark
 from quantfoot.models.bivariate_poisson import BivariatePoissonModel
@@ -553,6 +560,24 @@ def fetch_open_matchday_catalog(timeout: float = 15.0) -> dict[str, Any]:
     }
 
 
+def attach_played_match_prices(
+    observations: Sequence[MatchObservation],
+    odds_map: dict[tuple[str, str, str], dict[str, Any]],
+    league_goals_per_match: float | None,
+) -> list[MatchObservation]:
+    """Attach market-implied goal rates to played matches whose consensus 1X2 price is known.
+
+    The consensus file carries no Over/Under pair, so the league's goals per match fixes the total and only
+    the supremacy is read from the price. Played matches without a price are returned unchanged.
+    """
+    rates = []
+    for m in observations:
+        od = odds_map.get((m.date.isoformat(), m.home, m.away)) or {}
+        triple = od.get("sharp_1x2_odds")
+        rates.append(implied_rates_from_odds(triple, None, total_goals=league_goals_per_match) if triple else None)
+    return attach_market_rates(observations, rates)
+
+
 def fetch_league_bundle(
     league_code: str,
     *,
@@ -587,6 +612,8 @@ def fetch_league_bundle(
         odds_map = parse_odds_fixtures_csv(odds_csv)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
         odds_map = {}
+
+    observations = attach_played_match_prices(observations, odds_map, league_avgs.get("goals_per_match"))
 
     steam_map: dict[str, list[float]] = {}
     try:
@@ -640,7 +667,7 @@ def forecast_from_league_data(
     steam_map: dict[str, list[float]] | None = None,
     *,
     limit: int = 12,
-    market_weight: float = 0.45,
+    market_weight: float = DEFAULT_CONFIG.fusion.market_weight,
     auto_calibrate: bool = True,
     clubelo_ratings: dict[str, float] | None = None,
     use_local_absences: bool = True,
@@ -666,6 +693,8 @@ def forecast_from_league_data(
     ).fit(observations, as_of=latest_date)
 
     pi = PiRatingsModel().fit(observations, as_of=latest_date)
+    mr = (MarketRatingsModel().fit(observations, as_of=latest_date)
+          if market_coverage(observations) >= DEFAULT_CONFIG.market_ratings.min_coverage else None)
 
     calibration = (
         learn_league_calibration(observations, min_train=28, refit_every=15)
@@ -756,6 +785,7 @@ def forecast_from_league_data(
             bp_model=bp,
             gas_model=gas,
             pi_model=pi,
+            mr_model=mr,
             model_weights=calibration["weights"],
         )
         cc = estimate_corners_and_cards(hp, ap, league_avgs)
@@ -874,7 +904,7 @@ def forecast_open_matchday_league(
     league_code: str,
     *,
     limit: int = 12,
-    market_weight: float = 0.45,
+    market_weight: float = DEFAULT_CONFIG.fusion.market_weight,
     season: str | None = None,
     timeout: float = 15.0,
     auto_calibrate: bool = True,

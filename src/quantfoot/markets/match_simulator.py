@@ -18,8 +18,8 @@ Basit "iki yarı bağımsız Poisson" yerine gerçek futbol dinamiklerini 6 takt
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from dataclasses import asdict, dataclass, field
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass
 import math
 from numbers import Real
 from typing import Any
@@ -27,7 +27,7 @@ from typing import Any
 import numpy as np
 
 from quantfoot.markets.families import bet_family
-from quantfoot.markets.goal_markets import GoalGrid, goal_event_mask, goal_probability
+from quantfoot.markets.goal_markets import GoalGrid, goal_event_mask
 from quantfoot.markets.league_halves import league_first_half_share
 
 # Empirical club-football 15-minute goal intensity shares (sum = 1.0; 1H = 0.438, 2H = 0.562)

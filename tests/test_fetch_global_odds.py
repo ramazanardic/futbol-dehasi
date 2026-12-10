@@ -1,0 +1,196 @@
+"""Offline contract tests for scripts/fetch_global_odds.py (sharp exchange + football-data fetcher).
+
+The fetcher feeds four downstream readers, so these tests pin the snapshot schema they rely on:
+``references.json`` -> ``{"references": [...]}`` (scripts/sakat_cek.py, quantfoot.markets.consensus) and
+``season_2627/*.csv`` (quantfoot.data.loader, quantfoot.markets.match_intelligence, scripts/arsiv_guncelle.py).
+No test touches the network: every HTTP call is replaced by a fake.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+from types import SimpleNamespace
+
+import pandas as pd
+import pytest
+import requests
+
+import fetch_global_odds as fgo
+import arsiv_guncelle as ag
+import sakat_cek
+from quantfoot.data import loader
+
+NOW = dt.datetime.now(dt.timezone.utc)
+RECENT = (NOW - dt.timedelta(minutes=5)).isoformat()
+KO = (NOW + dt.timedelta(hours=2)).isoformat()
+
+
+def quote(**kwargs):
+    return {"home": "Example City", "away": "Example Town", "kickoff_utc": KO, "x12": [1.32, 5.1, 8],
+            "fetched_utc": RECENT, "source": "Smarkets (borsa)"} | kwargs
+
+
+@pytest.fixture
+def isolated(tmp_path, monkeypatch):
+    monkeypatch.setattr(fgo, "OUT", tmp_path)
+    monkeypatch.setattr(fgo, "LOG", {"counts": {}, "errors": [], "samples": {}})
+    monkeypatch.delenv("THE_ODDS_API_KEY", raising=False)
+    monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py"])
+    return tmp_path
+
+
+def test_new_league_mapping_matches_archive_codes():
+    assert fgo.NEW_LEAGUES == ag.NEW_LEAGUES
+
+
+def test_snapshot_schema_is_readable_by_injury_scanner(isolated):
+    assert fgo._write([quote()])
+    snap = json.loads((isolated / "references.json").read_text(encoding="utf-8"))
+    assert set(snap) == {"generated_utc", "full_utc", "references"}
+    teams = sakat_cek.upcoming_teams(isolated / "references.json", now=NOW)
+    assert teams == {"Example City", "Example Town"}
+
+
+def test_empty_refresh_keeps_prior_snapshot_time_and_payload(isolated, monkeypatch):
+    p = isolated / "references.json"
+    p.write_text(json.dumps({"references": [quote()], "generated_utc": RECENT, "full_utc": RECENT}))
+    before = p.read_bytes()
+    for key in ("smarkets", "matchbook", "football_data", "fetch_season_history", "fetch_new_league_history"):
+        monkeypatch.setattr(fgo, key, lambda **_: [])
+    fgo.light(2)
+    assert p.read_bytes() == before
+    fgo.main()
+    assert p.read_bytes() == before
+
+
+def test_full_refresh_preserves_only_fresh_missing_prices_of_failed_provider(isolated, monkeypatch):
+    def q(source, home, *, age=30, starts=90):
+        return dict(source=source, home=home, away="Away", x12=[1.9, 3.1, 4.0],
+                    fetched_utc=(NOW - dt.timedelta(minutes=age)).isoformat(),
+                    kickoff_utc=(NOW + dt.timedelta(minutes=starts)).isoformat())
+
+    a, b = "Matchbook (borsa)", "Smarkets (borsa)"
+    carry = q(a, "Carry")
+    prev = [carry, q(a, "Expired", age=181), q(a, "Started", starts=-1), q(b, "Closed")]
+    fresh = q(b, "New", age=0)
+    monkeypatch.setattr(fgo, "football_data", lambda: [])
+
+    def matchbook_timeout():
+        raise RuntimeError("provider timeout")
+
+    monkeypatch.setattr(fgo, "matchbook", matchbook_timeout)
+    monkeypatch.setattr(fgo, "smarkets", lambda: [fresh])
+    monkeypatch.setattr(fgo, "fetch_season_history", lambda: None)
+    monkeypatch.setattr(fgo, "fetch_new_league_history", lambda: None)
+    assert fgo._write(prev)
+    fgo.main()
+    merged = json.loads((isolated / "references.json").read_text())
+    assert merged["references"] == [fresh, carry]
+    assert merged["generated_utc"] == merged["full_utc"]
+    assert fgo.LOG["counts"]["usable_refreshed"] == 1
+    assert fgo.LOG["counts"]["usable_carried"] == 1
+
+    monkeypatch.setattr(fgo, "smarkets", lambda: [])
+    frozen = (isolated / "references.json").read_bytes()
+    fgo.main()
+    assert (isolated / "references.json").read_bytes() == frozen
+    assert fgo.LOG["refresh_status"] == "no_usable_quotes_snapshot_preserved"
+
+
+def test_optional_odds_api_provider_is_silent_without_key(isolated, monkeypatch):
+    monkeypatch.setattr(fgo, "_get", lambda *a, **k: pytest.fail("no request expected"))
+    assert fgo.the_odds_api() == []
+
+
+def test_season_history_uses_pooled_session_and_time_threshold(tmp_path, monkeypatch):
+    assert isinstance(fgo._HTTP_SESSION, requests.Session)
+    body = b"Date,HomeTeam,AwayTeam,FTHG,FTAG\n05/12/2026,Arsenal,Chelsea,2,1\n"
+    monkeypatch.setattr(fgo, "_get", lambda url, **kw: SimpleNamespace(status_code=200, content=body))
+    monkeypatch.setattr(fgo, "_time_left", lambda: 25.0)
+    assert fgo.fetch_season_history(season="2627", divisions=("E0",), out_dir=tmp_path) == 1
+    assert (tmp_path / "season_2627" / "E0.csv").exists()
+    monkeypatch.setattr(fgo, "_time_left", lambda: 10.0)
+    assert fgo.fetch_season_history(season="2627", divisions=("E1",), out_dir=tmp_path) == 0
+
+
+def test_smarkets_skips_contracts_when_quotes_have_no_two_sided_book(monkeypatch):
+    calls: list[str] = []
+    ko = (NOW + dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def fake_get(url: str, **params):
+        calls.append(url)
+        if "/events/" in url and "/markets/" not in url:
+            events = [{"id": "10", "name": "Alpha vs Beta", "start_datetime": ko, "parent_id": "1"}]
+            return SimpleNamespace(status_code=200,
+                                   json=lambda: {"events": events if params.get("start_datetime_min") else []})
+        if "/events/" in url and "/markets/" in url:
+            return SimpleNamespace(status_code=200, json=lambda: {"markets": [
+                {"id": "100", "event_id": "10", "name": "Full-time result", "market_type": {"name": "WINNER_3_WAY"}}]})
+        if "/quotes/" in url:
+            return SimpleNamespace(status_code=200, json=lambda: {"c1": {"bids": [], "offers": []}})
+        if "/contracts/" in url:
+            raise AssertionError("contracts/ should be skipped when quotes have no two-sided book")
+        return SimpleNamespace(status_code=404, json=lambda: {})
+
+    monkeypatch.setattr(fgo, "_get", fake_get)
+    monkeypatch.setattr(fgo, "_time_left", lambda: 500.0)
+    assert fgo.smarkets(window_hours=4) == []
+    assert any("/quotes/" in u for u in calls)
+    assert not any("/contracts/" in u for u in calls)
+
+
+def test_stdlib_log_pool_consensus():
+    books = {"PS": [1.95, 3.55, 4.15], "BFE": [1.98, 3.60, 4.20], "B365": [1.91, 3.50, 4.00]}
+    odds, gap = fgo._log_pool_consensus_x12(books)
+    assert len(odds) == 3
+    assert sum(1.0 / o for o in odds) == pytest.approx(1.0, abs=1e-3)
+    assert 0.0 <= gap < 0.02
+
+
+def test_pinnacle_ah_and_season_history_feed_loader(tmp_path, monkeypatch):
+    monkeypatch.setattr(fgo, "OUT", tmp_path)
+    fixtures_csv = (
+        "Div,Date,Time,HomeTeam,AwayTeam,PSH,PSD,PSA,P>2.5,P<2.5,AHh,PAHH,PAHA\n"
+        "E0,21/11/2026,15:00,Arsenal,Chelsea,1.85,3.70,4.50,1.78,2.10,-0.75,2.04,1.88\n"
+    )
+    season_csv = (
+        "Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HS,AS,HST,AST,HC,AC,HY,AY,HR,AR,"
+        "B365H,B365D,B365A,PSH,PSD,PSA,AHh,PAHH,PAHA\n"
+        "E0,15/11/2026,15:00,Arsenal,Liverpool,2,1,H,1,0,H,15,9,6,3,7,4,1,2,0,0,"
+        "2.10,3.50,3.40,2.15,3.60,3.50,-0.25,1.90,2.00\n"
+    )
+
+    def fake_get(url: str, **params):
+        ok = dict(status_code=200, raise_for_status=lambda: None)
+        if "fixtures.csv" in url and "new_league" not in url:
+            return SimpleNamespace(content=fixtures_csv.encode(), **ok)
+        if "new_league_fixtures.csv" in url:
+            return SimpleNamespace(content=b"Country,League,Date,Time,Home,Away\n", **ok)
+        if "/mmz4281/2627/E0.csv" in url:
+            return SimpleNamespace(content=season_csv.encode(), **ok)
+        return SimpleNamespace(status_code=404, content=b"Not Found", raise_for_status=lambda: None)
+
+    monkeypatch.setattr(fgo, "_get", fake_get)
+    refs = fgo.football_data()
+    assert len(refs) == 1
+    assert refs[0]["source"] == "Pinnacle (football-data)"
+    assert refs[0]["ou"] == [2.5, [1.78, 2.10]]
+    assert refs[0]["ah"] == [-0.75, [2.04, 1.88]]
+
+    assert fgo.fetch_season_history(season="2627", divisions=("E0", "BAD"), out_dir=tmp_path) == 1
+    assert (tmp_path / "season_2627" / "E0.csv").exists()
+    assert not (tmp_path / "season_2627" / "BAD.csv").exists()
+
+    data_root = tmp_path / "data"
+    season_dir = data_root / "global_odds" / "latest" / "season_2627"
+    season_dir.mkdir(parents=True)
+    (season_dir / "E0.csv").write_text(season_csv, encoding="utf-8")
+    pd.DataFrame([{"Division": "E0", "MatchDate": "2026-11-01", "MatchTime": "15:00", "HomeTeam": "Chelsea",
+                   "AwayTeam": "Tottenham", "FTHome": 1, "FTAway": 1, "FTResult": "D", "OddHome": 2.0,
+                   "OddDraw": 3.5, "OddAway": 3.6, "HandiSize": -0.3}]).to_csv(data_root / "matches.csv", index=False)
+    assert len(loader.load_matches(data_dir=data_root, leagues=["E0"], include_season_history=False)) == 1
+    merged = loader.load_matches(data_dir=data_root, leagues=["E0"], include_season_history=True)
+    assert set(merged["HomeTeam"]) == {"Chelsea", "Arsenal"}
+    assert merged.loc[merged["HomeTeam"] == "Arsenal", "PinHome"].iloc[0] == pytest.approx(2.15)
