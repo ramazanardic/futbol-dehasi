@@ -53,9 +53,12 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - name: Install
-        run: pip install requests numpy
+        run: pip install requests numpy scipy
       - name: Fetch global odds
         timeout-minutes: 14
+        env:
+          # Optional: enables the keyed The Odds API provider (Pinnacle/Betfair/Matchbook/Smarkets books).
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: |
           if [[ -n "$LIGHT_WINDOW" && ! "$LIGHT_WINDOW" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
             echo "Invalid light refresh window (expected a number)." >&2
