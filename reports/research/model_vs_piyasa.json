@@ -1,0 +1,969 @@
+{
+ "generated_utc": "2026-12-10T18:16:37+00:00",
+ "config": {
+  "leagues": [
+   "E0",
+   "E1",
+   "E2",
+   "E3",
+   "EC",
+   "SC0",
+   "SC1",
+   "D1",
+   "D2",
+   "SP1",
+   "SP2",
+   "I1",
+   "I2",
+   "F1",
+   "F2",
+   "N1",
+   "B1",
+   "P1",
+   "T1",
+   "G1",
+   "SC2",
+   "SC3"
+  ],
+  "history_start": "2020-07-01",
+  "eval_start": "2023-07-01",
+  "eval_end": "2025-07-01",
+  "refit_every": 10,
+  "benchmark": "Pinnacle closing 1X2 (PSCH/PSCD/PSCA), power devig"
+ },
+ "n_matches": 15477,
+ "outcome_rates": {
+  "home": 0.4339342249790011,
+  "draw": 0.2616786198875751,
+  "away": 0.3043871551334238
+ },
+ "best_model": "ensemble_learned",
+ "overall": {
+  "dixon_coles": {
+   "rps": 0.2086405655926139,
+   "log_loss": 1.0166576489653714,
+   "brier": 0.6091417057442483,
+   "accuracy": 0.4918911933837307,
+   "delta_rps_vs_market": [
+    0.007139135945952476,
+    0.006149979261439497,
+    0.008060819997525878
+   ],
+   "delta_ll_vs_market": [
+    0.023005873075704612,
+    0.019823290736220696,
+    0.025870248760193632
+   ]
+  },
+  "bivariate_poisson": {
+   "rps": 0.20980328156507197,
+   "log_loss": 1.023124634515982,
+   "brier": 0.6119568904280249,
+   "accuracy": 0.4902112812560574,
+   "delta_rps_vs_market": [
+    0.008301851918410501,
+    0.007178210567475077,
+    0.009384130415741666
+   ],
+   "delta_ll_vs_market": [
+    0.02947285862631537,
+    0.025554220167705772,
+    0.0333796822838295
+   ]
+  },
+  "gas_poisson": {
+   "rps": 0.21386446368044884,
+   "log_loss": 1.033546437511932,
+   "brier": 0.6204804824729143,
+   "accuracy": 0.4792272404212703,
+   "delta_rps_vs_market": [
+    0.012363034033787381,
+    0.011165587356465048,
+    0.013620368127517846
+   ],
+   "delta_ll_vs_market": [
+    0.03989466162226538,
+    0.03612366033999572,
+    0.04385075631266862
+   ]
+  },
+  "pi_ratings": {
+   "rps": 0.208562491396084,
+   "log_loss": 1.0167361832517943,
+   "brier": 0.6090912498477679,
+   "accuracy": 0.4902758932609679,
+   "delta_rps_vs_market": [
+    0.0070610617494225505,
+    0.006007074296755671,
+    0.008038210748074094
+   ],
+   "delta_ll_vs_market": [
+    0.023084407362127767,
+    0.0197235365636563,
+    0.026180791011022397
+   ]
+  },
+  "ensemble_prior": {
+   "rps": 0.20849021253660874,
+   "log_loss": 1.0161817531269193,
+   "brier": 0.6088120912250139,
+   "accuracy": 0.4903405052658784,
+   "delta_rps_vs_market": [
+    0.006988782889947334,
+    0.006046507518534183,
+    0.00793926533763611
+   ],
+   "delta_ll_vs_market": [
+    0.022529977237252807,
+    0.019559884984700165,
+    0.025456119429497173
+   ]
+  },
+  "ensemble_learned": {
+   "rps": 0.20833640174030887,
+   "log_loss": 1.0156063502198291,
+   "brier": 0.6084521741792528,
+   "accuracy": 0.4918911933837307,
+   "delta_rps_vs_market": [
+    0.006834972093647429,
+    0.005882175168184794,
+    0.007778572650722445
+   ],
+   "delta_ll_vs_market": [
+    0.021954574330162638,
+    0.019057775578521917,
+    0.024922074070058763
+   ]
+  },
+  "market": {
+   "rps": 0.20150142964666143,
+   "log_loss": 0.9936517758896667,
+   "brier": 0.5934870924925556,
+   "accuracy": 0.5115332428765265
+  }
+ },
+ "pooling_test": {
+  "model": "ensemble_learned",
+  "weight": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "logloss_market": 0.9936517758896667,
+  "logloss_model": 1.0156063502198291,
+  "logloss_pool": 0.9936517758896667,
+  "rps_pool": null
+ },
+ "calibration": {
+  "market": [
+   {
+    "p_mean": 0.11807624604369343,
+    "freq": 0.11843238587424634,
+    "n": 4644
+   },
+   {
+    "p_mean": 0.19850638062330353,
+    "freq": 0.19750161533491278,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.23841420140821082,
+    "freq": 0.23217747146241655,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.26278224324540195,
+    "freq": 0.2599612319620935,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.2824940017745882,
+    "freq": 0.2939909541244885,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.3056158846286858,
+    "freq": 0.30368296360111996,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.34589026629112435,
+    "freq": 0.3441740254146026,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.4132567336510043,
+    "freq": 0.41352573766961015,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.498328752794897,
+    "freq": 0.4945078612965755,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.6700149845108666,
+    "freq": 0.67542537152703,
+    "n": 4643
+   }
+  ],
+  "ensemble_learned": [
+   {
+    "p_mean": 0.14361388779568354,
+    "freq": 0.13587424633936263,
+    "n": 4644
+   },
+   {
+    "p_mean": 0.22105270149127237,
+    "freq": 0.22097781606719794,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.2504914064165237,
+    "freq": 0.2522076243807883,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.2687222470857346,
+    "freq": 0.2786991169502477,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.2854890508523324,
+    "freq": 0.28300667671763946,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.30839962982182517,
+    "freq": 0.30885203532199007,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.34953758172506627,
+    "freq": 0.3357742838681887,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.40630439788493383,
+    "freq": 0.40060305836743487,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.47715888314821264,
+    "freq": 0.477493000215378,
+    "n": 4643
+   },
+   {
+    "p_mean": 0.6226044085042832,
+    "freq": 0.6398880034460478,
+    "n": 4643
+   }
+  ]
+ },
+ "leagues": [
+  {
+   "league": "SC3",
+   "name": "Scottish L2",
+   "n": 360,
+   "market_rps": 0.22364349737709932,
+   "best_model_rps": 0.22429010413072734,
+   "delta_rps": [
+    0.0006466067536280118,
+    -0.006905843765508306,
+    0.007883104160256905
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.2246979049426142,
+    "bivariate_poisson": 0.2266475986779957,
+    "gas_poisson": 0.22975103151178378,
+    "pi_ratings": 0.22338965468216293,
+    "ensemble_prior": 0.22457062235348815,
+    "ensemble_learned": 0.22429010413072734,
+    "market": 0.22364349737709932
+   },
+   "pool_weight": 0.44,
+   "pool_ci": [
+    0.0,
+    0.9652499999999997
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.255,
+    "bivariate_poisson": 0.224,
+    "gas_poisson": 0.246,
+    "pi_ratings": 0.275
+   }
+  },
+  {
+   "league": "D2",
+   "name": "2. Bundesliga",
+   "n": 609,
+   "market_rps": 0.21910228724112457,
+   "best_model_rps": 0.22222077690427064,
+   "delta_rps": [
+    0.003118489663146114,
+    -0.0017191261233102612,
+    0.00806908667517569
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.22165560613302548,
+    "bivariate_poisson": 0.22370312631341852,
+    "gas_poisson": 0.228743682066736,
+    "pi_ratings": 0.2212520015053171,
+    "ensemble_prior": 0.2223534568157095,
+    "ensemble_learned": 0.22222077690427064,
+    "market": 0.21910228724112457
+   },
+   "pool_weight": 0.17,
+   "pool_ci": [
+    0.0,
+    0.63
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.278,
+    "bivariate_poisson": 0.243,
+    "gas_poisson": 0.213,
+    "pi_ratings": 0.266
+   }
+  },
+  {
+   "league": "EC",
+   "name": "National League",
+   "n": 1104,
+   "market_rps": 0.21620691631921565,
+   "best_model_rps": 0.2198655241494679,
+   "delta_rps": [
+    0.003658607830252257,
+    -0.00027185921784030656,
+    0.007022235934131937
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.2199098631149953,
+    "bivariate_poisson": 0.221537511872856,
+    "gas_poisson": 0.2246205007559955,
+    "pi_ratings": 0.22128625946527838,
+    "ensemble_prior": 0.219812495448725,
+    "ensemble_learned": 0.2198655241494679,
+    "market": 0.21620691631921565
+   },
+   "pool_weight": 0.21,
+   "pool_ci": [
+    0.0,
+    0.5157499999999994
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.273,
+    "bivariate_poisson": 0.245,
+    "gas_poisson": 0.241,
+    "pi_ratings": 0.241
+   }
+  },
+  {
+   "league": "E2",
+   "name": "League One",
+   "n": 1104,
+   "market_rps": 0.21267590468616382,
+   "best_model_rps": 0.21652827593855375,
+   "delta_rps": [
+    0.003852371252389908,
+    0.0007330624872260615,
+    0.007241380591303123
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.2161777847516188,
+    "bivariate_poisson": 0.21757413686241517,
+    "gas_poisson": 0.2221204548683385,
+    "pi_ratings": 0.2185234983796372,
+    "ensemble_prior": 0.21651561225977053,
+    "ensemble_learned": 0.21652827593855375,
+    "market": 0.21267590468616382
+   },
+   "pool_weight": 0.03,
+   "pool_ci": [
+    0.0,
+    0.37524999999999975
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.278,
+    "bivariate_poisson": 0.253,
+    "gas_poisson": 0.224,
+    "pi_ratings": 0.245
+   }
+  },
+  {
+   "league": "E1",
+   "name": "Championship",
+   "n": 1104,
+   "market_rps": 0.21006405496331945,
+   "best_model_rps": 0.21552892557115522,
+   "delta_rps": [
+    0.0054648706078357645,
+    0.001784446478968326,
+    0.008943986970708544
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.2143150993250445,
+    "bivariate_poisson": 0.21587522552327662,
+    "gas_poisson": 0.2219737094781815,
+    "pi_ratings": 0.21652515761920713,
+    "ensemble_prior": 0.2155274722179288,
+    "ensemble_learned": 0.21552892557115522,
+    "market": 0.21006405496331945
+   },
+   "pool_weight": 0.01,
+   "pool_ci": [
+    0.0,
+    0.33
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.29,
+    "bivariate_poisson": 0.259,
+    "gas_poisson": 0.208,
+    "pi_ratings": 0.243
+   }
+  },
+  {
+   "league": "SC0",
+   "name": "Scottish Prem.",
+   "n": 456,
+   "market_rps": 0.19020346017781814,
+   "best_model_rps": 0.19567334662955335,
+   "delta_rps": [
+    0.005469886451735246,
+    0.0017038091474756408,
+    0.00906339873143094
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.19508680093261402,
+    "bivariate_poisson": 0.1951471679940155,
+    "gas_poisson": 0.20432476328687113,
+    "pi_ratings": 0.1953347714477436,
+    "ensemble_prior": 0.19581296097332712,
+    "ensemble_learned": 0.19567334662955335,
+    "market": 0.19020346017781814
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.3057499999999993
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.277,
+    "bivariate_poisson": 0.261,
+    "gas_poisson": 0.206,
+    "pi_ratings": 0.256
+   }
+  },
+  {
+   "league": "B1",
+   "name": "Pro League",
+   "n": 624,
+   "market_rps": 0.19446811495022365,
+   "best_model_rps": 0.20046927432990794,
+   "delta_rps": [
+    0.006001159379684264,
+    0.0018495471776650359,
+    0.010524347537816416
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.20078441651944784,
+    "bivariate_poisson": 0.20287432528375618,
+    "gas_poisson": 0.20449262097272328,
+    "pi_ratings": 0.19933748178558794,
+    "ensemble_prior": 0.2005828411835669,
+    "ensemble_learned": 0.20046927432990794,
+    "market": 0.19446811495022365
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.2752499999999998
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.273,
+    "bivariate_poisson": 0.223,
+    "gas_poisson": 0.242,
+    "pi_ratings": 0.263
+   }
+  },
+  {
+   "league": "SP2",
+   "name": "Segunda",
+   "n": 924,
+   "market_rps": 0.2062617492724839,
+   "best_model_rps": 0.21226330409103727,
+   "delta_rps": [
+    0.006001554818553414,
+    0.0022550037700832266,
+    0.009698073704742015
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.21245382949699992,
+    "bivariate_poisson": 0.2145631199705478,
+    "gas_poisson": 0.21609742406320198,
+    "pi_ratings": 0.2109397006252011,
+    "ensemble_prior": 0.2124073441114788,
+    "ensemble_learned": 0.21226330409103727,
+    "market": 0.2062617492724839
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.26
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.269,
+    "bivariate_poisson": 0.225,
+    "gas_poisson": 0.241,
+    "pi_ratings": 0.265
+   }
+  },
+  {
+   "league": "F1",
+   "name": "Ligue 1",
+   "n": 612,
+   "market_rps": 0.20379223901176252,
+   "best_model_rps": 0.2103906706286007,
+   "delta_rps": [
+    0.0065984316168381605,
+    0.0024924543635468878,
+    0.010738373293273316
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.2107143333419065,
+    "bivariate_poisson": 0.21062504814819982,
+    "gas_poisson": 0.21786610884782254,
+    "pi_ratings": 0.20938098203062366,
+    "ensemble_prior": 0.2106544154172688,
+    "ensemble_learned": 0.2103906706286007,
+    "market": 0.20379223901176252
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.3452499999999998
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.268,
+    "bivariate_poisson": 0.254,
+    "gas_poisson": 0.217,
+    "pi_ratings": 0.261
+   }
+  },
+  {
+   "league": "I1",
+   "name": "Serie A",
+   "n": 760,
+   "market_rps": 0.18382921088057533,
+   "best_model_rps": 0.19059952982455686,
+   "delta_rps": [
+    0.006770318943981521,
+    0.003382905762460363,
+    0.009979498655931698
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.19133576093318627,
+    "bivariate_poisson": 0.1916966922039322,
+    "gas_poisson": 0.1948488963380347,
+    "pi_ratings": 0.1903746532900836,
+    "ensemble_prior": 0.1906637621622585,
+    "ensemble_learned": 0.19059952982455686,
+    "market": 0.18382921088057533
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.10574999999999932
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.263,
+    "bivariate_poisson": 0.245,
+    "gas_poisson": 0.243,
+    "pi_ratings": 0.249
+   }
+  },
+  {
+   "league": "E3",
+   "name": "League Two",
+   "n": 1104,
+   "market_rps": 0.21985530043885756,
+   "best_model_rps": 0.22698746345363652,
+   "delta_rps": [
+    0.007132163014778904,
+    0.003185433902054014,
+    0.011042837815494028
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.22772395798145978,
+    "bivariate_poisson": 0.2306465227014259,
+    "gas_poisson": 0.23014061140696782,
+    "pi_ratings": 0.22702826333490483,
+    "ensemble_prior": 0.22724449611607817,
+    "ensemble_learned": 0.22698746345363652,
+    "market": 0.21985530043885756
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.22524999999999978
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.267,
+    "bivariate_poisson": 0.211,
+    "gas_poisson": 0.267,
+    "pi_ratings": 0.254
+   }
+  },
+  {
+   "league": "SP1",
+   "name": "La Liga",
+   "n": 760,
+   "market_rps": 0.18488112482315394,
+   "best_model_rps": 0.19219460227209528,
+   "delta_rps": [
+    0.007313477448941296,
+    0.003598993352806771,
+    0.011271056828472757
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.19283775852326066,
+    "bivariate_poisson": 0.19193906698394148,
+    "gas_poisson": 0.19913781970501654,
+    "pi_ratings": 0.19113787147543201,
+    "ensemble_prior": 0.19244631592609462,
+    "ensemble_learned": 0.19219460227209528,
+    "market": 0.18488112482315394
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.15049999999999955
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.265,
+    "bivariate_poisson": 0.263,
+    "gas_poisson": 0.214,
+    "pi_ratings": 0.257
+   }
+  },
+  {
+   "league": "P1",
+   "name": "Primeira Liga",
+   "n": 612,
+   "market_rps": 0.17872873761788266,
+   "best_model_rps": 0.18611878549628835,
+   "delta_rps": [
+    0.007390047878405708,
+    0.003764132185693044,
+    0.01105853830597657
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.18619841442236082,
+    "bivariate_poisson": 0.18589343589234766,
+    "gas_poisson": 0.19483377767560647,
+    "pi_ratings": 0.18568669166697202,
+    "ensemble_prior": 0.18656893582541936,
+    "ensemble_learned": 0.18611878549628835,
+    "market": 0.17872873761788266
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.0
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.275,
+    "bivariate_poisson": 0.263,
+    "gas_poisson": 0.197,
+    "pi_ratings": 0.265
+   }
+  },
+  {
+   "league": "G1",
+   "name": "Super League GR",
+   "n": 473,
+   "market_rps": 0.18596959490130505,
+   "best_model_rps": 0.19376498126804598,
+   "delta_rps": [
+    0.007795386366740938,
+    0.002409540265392424,
+    0.01350327558616586
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.19266364738109706,
+    "bivariate_poisson": 0.1938446357483876,
+    "gas_poisson": 0.20086080908195822,
+    "pi_ratings": 0.1946442441557206,
+    "ensemble_prior": 0.19360116702574337,
+    "ensemble_learned": 0.19376498126804598,
+    "market": 0.18596959490130505
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.2804999999999995
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.287,
+    "bivariate_poisson": 0.254,
+    "gas_poisson": 0.216,
+    "pi_ratings": 0.243
+   }
+  },
+  {
+   "league": "SC1",
+   "name": "Scottish Champ.",
+   "n": 360,
+   "market_rps": 0.2076178966820358,
+   "best_model_rps": 0.21541555439863241,
+   "delta_rps": [
+    0.0077976577165966105,
+    0.002112250081279266,
+    0.014029895072492434
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.21690894145443884,
+    "bivariate_poisson": 0.216762426188165,
+    "gas_poisson": 0.21870316421304517,
+    "pi_ratings": 0.22162362583369782,
+    "ensemble_prior": 0.21528321863593522,
+    "ensemble_learned": 0.21541555439863241,
+    "market": 0.2076178966820358
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.27574999999999933
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.249,
+    "bivariate_poisson": 0.264,
+    "gas_poisson": 0.283,
+    "pi_ratings": 0.204
+   }
+  },
+  {
+   "league": "F2",
+   "name": "Ligue 2",
+   "n": 685,
+   "market_rps": 0.21645913134844508,
+   "best_model_rps": 0.22486921069109503,
+   "delta_rps": [
+    0.008410079342649944,
+    0.004143644305475989,
+    0.012755379524653127
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.22395910883961762,
+    "bivariate_poisson": 0.22775440878706224,
+    "gas_poisson": 0.23135496521264748,
+    "pi_ratings": 0.2233992163681465,
+    "ensemble_prior": 0.22509969384010703,
+    "ensemble_learned": 0.22486921069109503,
+    "market": 0.21645913134844508
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.12049999999999955
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.286,
+    "bivariate_poisson": 0.223,
+    "gas_poisson": 0.216,
+    "pi_ratings": 0.275
+   }
+  },
+  {
+   "league": "E0",
+   "name": "Premier League",
+   "n": 760,
+   "market_rps": 0.18812788649070394,
+   "best_model_rps": 0.19659441237955894,
+   "delta_rps": [
+    0.00846652588885497,
+    0.004545044373829197,
+    0.012687344187672157
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.19743162807725273,
+    "bivariate_poisson": 0.1968273441105048,
+    "gas_poisson": 0.20300087215744655,
+    "pi_ratings": 0.19852704817198286,
+    "ensemble_prior": 0.19668830257652675,
+    "ensemble_learned": 0.19659441237955894,
+    "market": 0.18812788649070394
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.16049999999999956
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.264,
+    "bivariate_poisson": 0.269,
+    "gas_poisson": 0.231,
+    "pi_ratings": 0.236
+   }
+  },
+  {
+   "league": "N1",
+   "name": "Eredivisie",
+   "n": 612,
+   "market_rps": 0.17849861856529325,
+   "best_model_rps": 0.18761994431362425,
+   "delta_rps": [
+    0.009121325748330984,
+    0.004856186662927137,
+    0.013375162325471748
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.1889115908322289,
+    "bivariate_poisson": 0.18941164655876072,
+    "gas_poisson": 0.193371639741081,
+    "pi_ratings": 0.18635500783034625,
+    "ensemble_prior": 0.187857224870425,
+    "ensemble_learned": 0.18761994431362425,
+    "market": 0.17849861856529325
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.05524999999999977
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.256,
+    "bivariate_poisson": 0.234,
+    "gas_poisson": 0.239,
+    "pi_ratings": 0.272
+   }
+  },
+  {
+   "league": "D1",
+   "name": "Bundesliga",
+   "n": 612,
+   "market_rps": 0.19258599875202967,
+   "best_model_rps": 0.201790086651306,
+   "delta_rps": [
+    0.009204087899276328,
+    0.004871393773113884,
+    0.013707554259429341
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.2037643004742055,
+    "bivariate_poisson": 0.2036553865771175,
+    "gas_poisson": 0.20576610399884224,
+    "pi_ratings": 0.20294036020134074,
+    "ensemble_prior": 0.20191183041715682,
+    "ensemble_learned": 0.201790086651306,
+    "market": 0.19258599875202967
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.07524999999999978
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.248,
+    "bivariate_poisson": 0.246,
+    "gas_poisson": 0.257,
+    "pi_ratings": 0.249
+   }
+  },
+  {
+   "league": "SC2",
+   "name": "Scottish L1",
+   "n": 360,
+   "market_rps": 0.20659188191664918,
+   "best_model_rps": 0.2158476390824115,
+   "delta_rps": [
+    0.00925575716576234,
+    0.0011351085752196073,
+    0.01769487927440172
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.21632332436032795,
+    "bivariate_poisson": 0.2179806235819303,
+    "gas_poisson": 0.22376078709341146,
+    "pi_ratings": 0.21812454052629562,
+    "ensemble_prior": 0.21609690118339747,
+    "ensemble_learned": 0.2158476390824115,
+    "market": 0.20659188191664918
+   },
+   "pool_weight": 0.16,
+   "pool_ci": [
+    0.0,
+    0.6004999999999995
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.262,
+    "bivariate_poisson": 0.258,
+    "gas_poisson": 0.214,
+    "pi_ratings": 0.266
+   }
+  },
+  {
+   "league": "I2",
+   "name": "Serie B",
+   "n": 760,
+   "market_rps": 0.20630738543764102,
+   "best_model_rps": 0.21569380571662478,
+   "delta_rps": [
+    0.009386420278983742,
+    0.0051918867277969995,
+    0.013801489777400896
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.21576027757950114,
+    "bivariate_poisson": 0.21718019767512836,
+    "gas_poisson": 0.22001478303492325,
+    "pi_ratings": 0.21691088579765722,
+    "ensemble_prior": 0.21572845330651838,
+    "ensemble_learned": 0.21569380571662478,
+    "market": 0.20630738543764102
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.10049999999999955
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.269,
+    "bivariate_poisson": 0.251,
+    "gas_poisson": 0.236,
+    "pi_ratings": 0.244
+   }
+  },
+  {
+   "league": "T1",
+   "name": "Süper Lig",
+   "n": 722,
+   "market_rps": 0.18193546405898417,
+   "best_model_rps": 0.19583279327632688,
+   "delta_rps": [
+    0.013897329217342725,
+    0.008673526433977298,
+    0.018723574426717876
+   ],
+   "per_model_rps": {
+    "dixon_coles": 0.1987683725841534,
+    "bivariate_poisson": 0.19955366032900138,
+    "gas_poisson": 0.20033314378935665,
+    "pi_ratings": 0.19396315344073656,
+    "ensemble_prior": 0.1966701317664287,
+    "ensemble_learned": 0.19583279327632688,
+    "market": 0.18193546405898417
+   },
+   "pool_weight": 0.0,
+   "pool_ci": [
+    0.0,
+    0.0
+   ],
+   "final_learned_weights": {
+    "dixon_coles": 0.235,
+    "bivariate_poisson": 0.215,
+    "gas_poisson": 0.257,
+    "pi_ratings": 0.294
+   }
+  }
+ ]
+}
