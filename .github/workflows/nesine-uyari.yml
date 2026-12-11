@@ -1,0 +1,85 @@
+name: nesine-uyari
+
+# Anlık Nesine gecikme uyarısı (scripts/nesine_uyari.py): ARALIK_DK'da bir, başlamasına PENCERE_SAAT'ten az kalan maçlar
+# için Nesine bülteni ve Smarkets + Matchbook borsa fiyatı aynı anda okunur. Nesine oranı taze adil oranı %4 ya da daha
+# fazla geçince repodaki "Nesine gecikme uyarıları" konusuna (issue) yorum yazılır ve repo sahibi etiketlenir: GitHub
+# mobil uygulaması telefona bildirim gönderir. TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID sırları tanımlıysa Telegram'a da
+# gider (isteğe bağlı, docs/NESINE_UYARI.md). Aynı maç ve seçim bir kez bildirilir.
+#
+# oran-tazele gibi cron'a güvenmez: tek çalıştırma SURE_DK boyunca döner, sonunda kendini workflow_dispatch ile yeniden
+# başlatır; zincir koparsa 3 saatte bir cron yeniden başlatır. Durdurmak için: Actions > nesine-uyari > Disable
+# workflow (yalnız bildirimi durdurmak için konuyu kapatmak yeter).
+#
+# Nesine'ye yük: 10 dakikada bir tek bülten isteği (saatte 6). Borsalara: Smarkets yalnız MS ve 2,5 pazarları, Matchbook
+# tek liste; anahtarsız ve kotasız açık API'ler. Maliyet: repo herkese açık, standart çalıştırıcı dakikaları ücretsiz
+# (repo özel olursa bu iş ayda ~43.000 dakika harcar, ücretsiz kotayı aşar: o zaman kapat).
+# Yazdığı tek dosya data/ileri_kayit/<ay>/uyari.jsonl (yalnız uyarı çıkınca); ileri-kayit ve oran-tazele ile aynı
+# dosyaya dokunmaz.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */3 * * *"   # zincir koparsa yeniden başlatır; döngü çalışıyorsa sıraya girer
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: nesine-uyari
+  cancel-in-progress: false
+
+jobs:
+  uyari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350   # GitHub sınırı 360
+    env:
+      PENCERE_SAAT: "8"
+      ARALIK_DK: "10"
+      SURE_DK: "320"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock
+      - name: Uyarı döngüsü
+        timeout-minutes: 335
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git config user.name "nesine-uyari-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          start=$(date +%s)
+          while :; do
+            t0=$(date +%s)
+            # En yeni defter ve lig karnesiyle başla (ileri-kayit ve oran-tazele araya commit atmış olabilir).
+            git fetch -q --depth=1 origin main && git reset -q --hard origin/main
+            python scripts/nesine_uyari.py --pencere "$PENCERE_SAAT" || echo "uyarı turu başarısız"
+            git add data/ileri_kayit/*/uyari.jsonl 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -q -m "data(nesine-uyari): $(date -u +%Y-%m-%dT%H:%MZ)"
+              c=$(git rev-parse HEAD)
+              for i in 1 2 3 4; do
+                git push -q && break
+                # Araya başka iş commit attı: yalnız bizim satırları (cherry-pick) en yeni main'in üstüne koy.
+                # Yorum zaten gönderildi; turu yeniden çalıştırmak çift bildirim olurdu.
+                echo "push çakıştı, yeniden"; sleep 5
+                git fetch -q --depth=1 origin main && git reset -q --hard origin/main && git cherry-pick "$c" >/dev/null
+              done
+            fi
+            now=$(date +%s)
+            if [ $(( now - start + ARALIK_DK * 60 )) -ge $(( SURE_DK * 60 )) ]; then break; fi
+            wait=$(( t0 + ARALIK_DK * 60 - now ))
+            if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          done
+      - name: Zinciri sürdür
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run nesine-uyari.yml --ref main --repo "$GITHUB_REPOSITORY"

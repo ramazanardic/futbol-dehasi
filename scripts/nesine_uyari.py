@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Anlık Nesine gecikme uyarısı: bir tur (bülten + taze borsa fiyatı → aday → bildirim → deftere kayıt).
+
+    python scripts/nesine_uyari.py                 # canlı: Nesine + Smarkets + Matchbook, bildirim gönderir
+    python scripts/nesine_uyari.py --kuru          # bildirim ve kayıt yok, adayları yazar
+    python scripts/nesine_uyari.py --bulten b.json --referans r.json --kuru   # kayıtlı dosyalarla
+
+``nesine-uyari`` iş akışı bunu 10 dakikada bir çalıştırır. Kural ve eşik: ``src/quantfoot/markets/nesine_uyari.py``.
+
+Bildirim yolları (ikisi de ücretsiz):
+- GitHub: ``GH_TOKEN`` (ya da ``GITHUB_TOKEN``) ve ``GITHUB_REPOSITORY`` varsa repodaki "Nesine gecikme uyarıları"
+  konusuna (issue) yorum yazılır, repo sahibi etiketlenir; GitHub mobil uygulaması bildirim gönderir. Konu yoksa
+  açılır. Konu kapatılırsa bildirim durur (uyarılar deftere yazılmaya devam eder); yeniden açılınca sürer.
+- Telegram (isteğe bağlı): ``TELEGRAM_BOT_TOKEN`` ve ``TELEGRAM_CHAT_ID`` tanımlıysa aynı uyarı oraya da gider
+  (kurulum: ``docs/NESINE_UYARI.md``).
+
+Aynı maç ve seçim bir kez bildirilir: defterdeki ``uyari.jsonl`` ve konudaki gizli işaretler birlikte kontrol edilir.
+Firecrawl ya da ücretli servis kullanılmaz.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (ROOT / "src", ROOT / "scripts"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
+from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
+from quantfoot.markets import nesine_deger as nd  # noqa: E402
+from quantfoot.markets import nesine_uyari as NU  # noqa: E402
+
+KONU = "Nesine gecikme uyarıları"
+API = "https://api.github.com"
+KONU_GOVDE = (
+    "Bu konu otomatik açıldı. `nesine-uyari` iş akışı 10 dakikada bir Nesine oranlarını borsa (Smarkets, Matchbook) "
+    "adil oranıyla karşılaştırır; Nesine oranı adil oranı %4 ya da daha fazla geçince buraya yorum yazar.\n\n"
+    "- Aynı maç ve seçim bir kez bildirilir.\n- Bildirimleri durdurmak için bu konuyu kapat; açınca yeniden başlar.\n"
+    "- Kural ve gerekçe: `docs/NESINE_UYARI.md`. Bahis tavsiyesi değildir; hiçbir seçim garanti değildir.")
+
+
+# ------------------------------------------------------------------------------------------------ GitHub
+class GitHub:
+    def __init__(self, repo: str, token: str, session=None):
+        import requests
+
+        self.repo, self.s = repo, session or requests.Session()
+        self.s.headers.update({"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                               "X-GitHub-Api-Version": "2022-11-28"})
+
+    def _get(self, path: str, **params) -> Any:
+        r = self.s.get(f"{API}{path}", params=params, timeout=30)
+        r.raise_for_status()
+        return r.json()
+
+    def konu(self, bahset: str | None) -> dict:
+        """"Nesine gecikme uyarıları" konusu (açık ya da kapalı); yoksa açar."""
+        for page in range(1, 6):
+            got = self._get(f"/repos/{self.repo}/issues", state="all", per_page=100, page=page,
+                            sort="created", direction="asc")
+            for it in got:
+                if it.get("title") == KONU and "pull_request" not in it:
+                    return it
+            if len(got) < 100:
+                break
+        body = (f"@{bahset} " if bahset else "") + KONU_GOVDE
+        r = self.s.post(f"{API}/repos/{self.repo}/issues", json={"title": KONU, "body": body}, timeout=30)
+        r.raise_for_status()
+        return r.json()
+
+    def yorumlar(self, number: int) -> list[str]:
+        out: list[str] = []
+        for page in range(1, 21):
+            got = self._get(f"/repos/{self.repo}/issues/{number}/comments", per_page=100, page=page)
+            out += [str(c.get("body") or "") for c in got]
+            if len(got) < 100:
+                break
+        return out
+
+    def yorum(self, number: int, body: str) -> None:
+        r = self.s.post(f"{API}/repos/{self.repo}/issues/{number}/comments", json={"body": body}, timeout=30)
+        r.raise_for_status()
+
+
+def telegram(text: str, token: str, chat_id: str, session=None) -> None:
+    import requests
+
+    s = session or requests
+    r = s.post(f"https://api.telegram.org/bot{token}/sendMessage", json={"chat_id": chat_id, "text": text},
+               timeout=30)
+    r.raise_for_status()
+
+
+# ------------------------------------------------------------------------------------------------ veri
+def taze_fiyatlar(pencere_h: float) -> tuple[list[dict], list[str]]:
+    """Smarkets + Matchbook'tan pencere içindeki maçların MS ve 2,5 fiyatı (türev pazarlar yok: hızlı)."""
+    import fetch_global_odds as fga
+
+    fga.DEADLINE = time.monotonic() + 5 * 60
+    refs, errors = [], []
+    for name, fn in (("smarkets", lambda: fga.smarkets(window_hours=pencere_h, direct_hours=0.0)),
+                     ("matchbook", lambda: fga.matchbook(window_hours=pencere_h))):
+        try:
+            refs += fn()
+        except Exception as exc:  # noqa: BLE001 - bir borsa düşerse öbürüyle sürer
+            errors.append(f"{name}: {type(exc).__name__}: {str(exc)[:150]}")
+    return refs, errors
+
+
+def _ledger_id(row: dict, tahminler: list[dict]) -> str | None:
+    import gunun_maclari as G
+
+    m = {"home": row.get("home"), "away": row.get("away"), "kickoff_utc": row.get("kickoff_utc")}
+    for t in reversed(tahminler):
+        try:
+            if G.same_match(m, t):
+                return t["id"]
+        except (KeyError, TypeError, ValueError):
+            continue
+    return None
+
+
+def _gun_kullanilan(rows: list[dict]) -> dict[str, float]:
+    from quantfoot.strategy.bahis_miktari import _gun
+
+    out: dict[str, float] = {}
+    for r in rows:
+        day = _gun(r.get("kickoff_utc"))
+        out[day] = out.get(day, 0.0) + float(r.get("miktar_pay") or 0.0)
+    return out
+
+
+def kayit_satiri(row: dict, now: dt.datetime, mid: str | None, bildirim: list[str]) -> dict[str, Any]:
+    ko = NU._utc(row.get("kickoff_utc"))
+    return {"id": mid, "kickoff_utc": IK.iso(ko) if ko else row.get("kickoff_utc"), "kayit_utc": IK.iso(now),
+            "tur": "uyari", "secim": IK.norm_market(row["selection"]), "oran": float(row["nesine_odds"]),
+            "adil_p": row["fair_prob"], "ev": row["ev"], "keskin": row["sharp_source"], "lig_adi": row.get("league"),
+            "nesine_kod": row.get("code"), "home": row.get("home"), "away": row.get("away"),
+            "miktar_pay": row.get("miktar_pay"), "anahtar": NU.anahtar(row), "bildirim": bildirim}
+
+
+# ------------------------------------------------------------------------------------------------ tur
+def tur(args, now: dt.datetime) -> dict[str, Any]:
+    from quantfoot.evaluation.lig_karnesi import dislanan_ligler
+
+    run: dict[str, Any] = {"kayit_utc": IK.iso(now)}
+    payload = json.loads(Path(args.bulten).read_text(encoding="utf-8")) if args.bulten else nd.fetch_prebulten()
+    bulten = nd.parse_prebulten(payload)
+    if args.referans:
+        refs = nd.load_references(args.referans)
+        run["keskin_hata"] = []
+    else:
+        refs, run["keskin_hata"] = taze_fiyatlar(args.pencere)
+    ledger = IK.Ledger(args.kok)
+    onceki = ledger.read("uyari")
+    sent = {str(u.get("anahtar")) for u in onceki if u.get("anahtar")}
+    dislanan = dislanan_ligler(args.rapor / "lig_karnesi.json")
+    rows = NU.adaylar(bulten, refs, now, esik=args.esik, pencere_h=args.pencere, dislanan=dislanan,
+                      gun_kullanilan=_gun_kullanilan(onceki))
+    run.update(nesine_mac=len(bulten), keskin=len(refs), aday=len(rows), dislanan_lig=sorted(dislanan))
+
+    gh = None
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    bahset = args.bahset or os.environ.get("GITHUB_REPOSITORY_OWNER")
+    tg = (os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip())
+    konu = None
+    if not args.kuru and token and repo and rows:
+        gh = GitHub(repo, token)
+        konu = gh.konu(bahset)
+        sent |= NU.gonderilmis(gh.yorumlar(int(konu["number"])))
+        run["konu"] = {"numara": konu["number"], "durum": konu.get("state")}
+
+    new, yeni_satir = [], []
+    for r in rows:
+        key = NU.anahtar(r)
+        if key in sent:
+            continue
+        sent.add(key)
+        new.append(r)
+        if args.kuru:
+            print(NU.mesaj(r, now, bahset), "\n")
+            continue
+        bildirim: list[str] = []
+        if gh is not None and konu is not None:
+            if konu.get("state") == "open":
+                try:
+                    gh.yorum(int(konu["number"]), NU.mesaj(r, now, bahset))
+                    bildirim.append("github")
+                except Exception as exc:  # noqa: BLE001
+                    run.setdefault("hata", []).append(f"github: {str(exc)[:150]}")
+                    sent.discard(key)
+                    continue  # gönderilemedi: deftere yazma, bir sonraki turda yeniden dene
+            else:
+                bildirim.append("github: konu kapalı")
+        if all(tg):
+            try:
+                telegram(NU.mesaj(r, now, markdown=False), *tg)
+                bildirim.append("telegram")
+            except Exception as exc:  # noqa: BLE001
+                run.setdefault("hata", []).append(f"telegram: {type(exc).__name__}")
+        yeni_satir.append(kayit_satiri(r, now, _ledger_id(r, ledger.read("tahminler")), bildirim))
+    if yeni_satir:
+        ledger.append("uyari", yeni_satir)
+    run.update(yeni_uyari=len(new), kayit=len(yeni_satir))
+    return run
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--esik", type=float, default=NU.ESIK, help="Nesine oranı × adil olasılık − 1 alt sınırı")
+    ap.add_argument("--pencere", type=float, default=NU.PENCERE_H, help="başlamasına bu kadar saat kalan maçlar")
+    ap.add_argument("--bulten", type=Path, help="kayıtlı Nesine bülten JSON'u (verilmezse indirilir)")
+    ap.add_argument("--referans", type=Path, help="kayıtlı keskin fiyat dosyası (verilmezse borsalardan çekilir)")
+    ap.add_argument("--kok", type=Path, default=ROOT / "data" / "ileri_kayit", help="defter klasörü")
+    ap.add_argument("--rapor", type=Path, default=ROOT / "reports" / "ileri_kayit", help="lig karnesi klasörü")
+    ap.add_argument("--bahset", help="bildirimde etiketlenecek GitHub kullanıcısı (varsayılan repo sahibi)")
+    ap.add_argument("--kuru", action="store_true", help="bildirim ve kayıt yok; adayları yazdır")
+    ap.add_argument("--simdi", help="ISO saat (test için)")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    now = IK.utc(args.simdi) if args.simdi else dt.datetime.now(dt.timezone.utc)
+    try:
+        run = tur(args, now)
+    except RuntimeError as exc:  # Nesine erişilemedi: bu tur atlanır
+        print(json.dumps({"kayit_utc": IK.iso(now), "hata": str(exc)[:300]}, ensure_ascii=False))
+        print(f"::warning::Nesine bülteni okunamadı: {str(exc)[:200]}")
+        return 0
+    print(json.dumps(run, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

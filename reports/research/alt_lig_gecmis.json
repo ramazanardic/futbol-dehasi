@@ -1,0 +1,107 @@
+{
+ "gruplar": {
+  "alt": {
+   "ligler": [
+    "D2",
+    "E2",
+    "E3",
+    "EC",
+    "F2",
+    "I2",
+    "SC1",
+    "SC2",
+    "SC3",
+    "SP2"
+   ],
+   "n_egitim": 11896,
+   "n_test": 10290,
+   "logloss": {
+    "fiyat": 1.03728,
+    "fiyat_gecmis": 1.03725,
+    "yalniz_gecmis": 1.05631
+   },
+   "logloss_kapanis": 1.0342,
+   "gecmis_katkisi": [
+    -3e-05,
+    0.00057
+   ],
+   "deger_fiyat": {
+    "n": 675,
+    "clv": [
+     0.03799,
+     0.00706
+    ],
+    "getiri": [
+     0.0423,
+     0.11601
+    ]
+   },
+   "deger_fiyat_gecmis": {
+    "n": 1715,
+    "clv": [
+     0.00793,
+     0.00419
+    ],
+    "getiri": [
+     0.0323,
+     0.06808
+    ]
+   }
+  },
+  "ek": {
+   "ligler": [
+    "ARG",
+    "AUT",
+    "BRA",
+    "CHN",
+    "DEN",
+    "FIN",
+    "IRL",
+    "JAP",
+    "MEX",
+    "NOR",
+    "POL",
+    "ROM",
+    "RUS",
+    "SUI",
+    "SWE",
+    "USA"
+   ],
+   "n_egitim": 14986,
+   "n_test": 13421,
+   "logloss": {
+    "fiyat": 1.0085,
+    "fiyat_gecmis": 1.00846,
+    "yalniz_gecmis": 1.03164
+   },
+   "logloss_kapanis": 1.00832,
+   "gecmis_katkisi": [
+    -4e-05,
+    0.00028
+   ],
+   "deger_fiyat": {
+    "n": 1762,
+    "clv": [
+     0.07329,
+     0.00367
+    ],
+    "getiri": [
+     0.03622,
+     0.07853
+    ]
+   },
+   "deger_fiyat_gecmis": {
+    "n": 2321,
+    "clv": [
+     0.05704,
+     0.00302
+    ],
+    "getiri": [
+     0.08341,
+     0.0695
+    ]
+   }
+  }
+ },
+ "karar": "Geçmiş veri hiçbir grupta fiyatı anlamlı iyileştirmiyor; modele eklenmedi."
+}

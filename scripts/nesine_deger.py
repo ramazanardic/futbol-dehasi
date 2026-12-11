@@ -44,13 +44,18 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     matches = nd.parse_prebulten(payload)
     refs = nd.load_references(args.referans)
-    rows = nd.value_bets(matches, refs, min_ev=args.min_ev, min_odds=args.min_oran)
+    from quantfoot.evaluation.lig_karnesi import dislanan_ligler
+
+    dislanan = dislanan_ligler()
+    rows = nd.value_bets(matches, refs, min_ev=args.min_ev, min_odds=args.min_oran, dislanan=dislanan)
     if args.kasa is not None:
         rows = miktar_ekle(rows, kasa=args.kasa)
     if args.json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
     print(f"Nesine maçı: {len(matches)} · keskin referans: {len(refs)} · değerli seçim: {len(rows)}")
+    if dislanan:
+        print("Lig karnesine göre dışlanan ligler (kapanışı düzenli kaybettirdi): " + ", ".join(sorted(dislanan)))
     for r in rows:
         print(f"{r['kickoff_utc'] or '?':.16} {r['home']} - {r['away']} | {r['selection']} "
               f"Nesine {r['nesine_odds']:.2f} · adil {r['fair_odds']:.2f} · avantaj %{100 * r['ev']:.1f} "
