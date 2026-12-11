@@ -15,6 +15,8 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 ## Ölçülen Performans
 [`reports/research/model_vs_piyasa.md`](reports/research/model_vs_piyasa.md): 22 lig, 2023/24–2024/25, 15.477 maç; her model kronolojik walk-forward ile Pinnacle kapanışına karşı (RPS, log-loss, eşleştirilmiş bootstrap, havuzlama testi). Aynı rapor, keskin fiyat varken füzyonda modele verilecek ağırlığı da ölçer: açılış fiyatına model eklemek tahmini iyileştirmiyor, bu yüzden `FusionConfig.market_weight = 0.90`. Yeniden üretmek için: `PYTHONPATH=src python3 scripts/model_piyasa_karsilastirma.py`.
 
+[`reports/research/ilk11_piyasa.md`](reports/research/ilk11_piyasa.md): 5 büyük lig, 10.267 maç; kesin ilk 11 Pinnacle kapanışına bilgi eklemiyor, açılıştan kapanışa olan iyileşmenin ≈ %23'ünü açıklıyor. İlk 11'in değeri zamanlamada: erken fiyatla yapılan tahmin kadro açıklanınca yenilenmeli.
+
 ## Belgeler
 - [Kullanım Rehberi](docs/REHBER.md)
 - [Mimari ve Matematiksel Modeller](docs/MIMARI_VE_MODELLER.md)

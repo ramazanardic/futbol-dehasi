@@ -1,0 +1,128 @@
+{
+ "matches": 10267,
+ "leagues": [
+  "D1",
+  "E0",
+  "F1",
+  "I1",
+  "SP1"
+ ],
+ "split": "2022-07-01",
+ "opening": {
+  "1x2": {
+   "n_test": 5179,
+   "rps_price": 0.19549,
+   "rps_delta": -0.00023,
+   "ci95": [
+    -0.00049,
+    4e-05
+   ],
+   "beta": {
+    "regulars_missing": 0.0146,
+    "xi_regularity": 0.0508,
+    "new_goalkeeper": 0.0527
+   }
+  },
+  "goals": {
+   "n_test": 5179,
+   "goal_loglik_delta": 0.00109,
+   "ci95": [
+    -0.00025,
+    0.00244
+   ],
+   "pct_goal_rate_per_missing_regular": {
+    "own_GK": [
+     1.3,
+     2.2
+    ],
+    "own_DEF": [
+     -1.0,
+     0.9
+    ],
+    "own_MID": [
+     -1.0,
+     0.7
+    ],
+    "own_FWD": [
+     -1.0,
+     1.4
+    ],
+    "opp_GK": [
+     6.3,
+     2.2
+    ],
+    "opp_DEF": [
+     3.3,
+     0.9
+    ],
+    "opp_MID": [
+     -0.8,
+     0.7
+    ],
+    "opp_FWD": [
+     -1.4,
+     1.4
+    ]
+   }
+  }
+ },
+ "closing": {
+  "1x2": {
+   "n_test": 5187,
+   "rps_price": 0.19449,
+   "rps_delta": -3e-05,
+   "ci95": [
+    -0.00015,
+    0.0001
+   ],
+   "beta": {
+    "regulars_missing": 0.003,
+    "xi_regularity": -0.0512,
+    "new_goalkeeper": 0.0549
+   }
+  },
+  "goals": {
+   "n_test": 5187,
+   "goal_loglik_delta": 0.0001,
+   "ci95": [
+    -0.00098,
+    0.00117
+   ],
+   "pct_goal_rate_per_missing_regular": {
+    "own_GK": [
+     1.9,
+     2.2
+    ],
+    "own_DEF": [
+     -0.5,
+     0.9
+    ],
+    "own_MID": [
+     0.2,
+     0.7
+    ],
+    "own_FWD": [
+     1.0,
+     1.4
+    ],
+    "opp_GK": [
+     4.2,
+     2.1
+    ],
+    "opp_DEF": [
+     1.8,
+     0.9
+    ],
+    "opp_MID": [
+     -1.4,
+     0.7
+    ],
+    "opp_FWD": [
+     -1.8,
+     1.4
+    ]
+   }
+  }
+ },
+ "corr_open_to_close_move_vs_missing_diff": 0.272
+}
