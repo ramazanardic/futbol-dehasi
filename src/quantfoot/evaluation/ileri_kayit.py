@@ -420,11 +420,18 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     if n < SMALL_SAMPLE:
         lines += [f"> **Örneklem küçük ({n} maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; "
                   f"yorum için en az ~{SMALL_SAMPLE} sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.", ""]
-    if not n and not picks:
-        lines.append("Henüz sonuçlanmış maç yok.")
-        return "\n".join(lines) + "\n"
+    if not n:
+        lines += ["Henüz sonuçlanmış maç yok; pazar isabeti ilk sonuçlarla birlikte burada görünür.", ""]
+        if not picks:
+            return "\n".join(lines)
+    else:
+        lines += _market_section(rows)
+    lines += _pick_section(picks)
+    return "\n".join(lines)
 
-    lines += ["## Pazar bazında isabet ve kalibrasyon", "",
+
+def _market_section(rows: Sequence[Joined]) -> list[str]:
+    lines = ["## Pazar bazında isabet ve kalibrasyon", "",
               "Motor: ilk kayıt anındaki Kapanış/Yarı Motoru. Kapanış piyasası: başlamadan önceki son keskin fiyatın "
               "marjsız hâli (motor bunu geçebiliyor mu?). Log-loss ve Brier düşük olan iyidir.", "",
               "| Pazar | Maç | İsabet | Brier | Log-loss | Kapanış piyasası log-loss |",
@@ -444,8 +451,11 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
                   "| Band | n | Tahmin | Gerçekleşen |", "| --- | ---: | ---: | ---: |"]
         lines += [f"| {c['bant']} | {c['n']} | {_pct(c['tahmin'])} | {_pct(c['gercek'])} |" for c in cal]
         lines.append("")
+    return lines
 
-    lines += ["## Seçimler: CLV ve sanal kâr/zarar (sabit 1 birim)", ""]
+
+def _pick_section(picks: Sequence[Mapping[str, Any]]) -> list[str]:
+    lines = ["## Seçimler: CLV ve sanal kâr/zarar (sabit 1 birim)", ""]
     if not picks:
         lines += ["Seçim yok (Nesine bülteni bu dönemde okunamadı ya da değerli seçim çıkmadı).", ""]
     else:
@@ -463,7 +473,7 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
         if small:
             lines += [f"> Sonuçlanan seçim {SMALL_BETS}'den az olan türlerde ROI tamamen şansa açık; "
                       "± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.", ""]
-    return "\n".join(lines) + "\n"
+    return lines
 
 
 TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en güvenli tercih",
