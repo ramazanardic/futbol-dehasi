@@ -53,7 +53,7 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - name: Install
-        run: pip install requests numpy scipy
+        run: pip install -c requirements-lock.txt requests numpy scipy
       - name: Fetch global odds
         timeout-minutes: 14
         env:

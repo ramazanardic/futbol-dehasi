@@ -27,6 +27,9 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 
 ## Hızlı Kullanım
 ```bash
+# Kurulum (testlerin geçtiği sabit sürümlerle)
+pip install -c requirements-lock.txt -e . pytest ruff
+
 # Tek maç Pro tahmini (CLI)
 PYTHONPATH=src python3 scripts/mac_tahmin.py \
   --home "Arsenal" --away "Chelsea" --league "Premier League" \
