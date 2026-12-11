@@ -39,10 +39,10 @@ def test_correlated_kelly_reduces_stakes_under_positive_correlation():
 
     assert np.sum(dep["fractions"]) < np.sum(indep["fractions"])
     assert kelly_fraction(0.40, 2.00) == 0.0  # negative EV -> zero stake
-    f0 = baker_mchale_kelly_fraction(0.55, 2.00, prob_std=0.0)
-    f1 = baker_mchale_kelly_fraction(0.55, 2.00, prob_std=0.02)
-    f2 = baker_mchale_kelly_fraction(0.55, 2.00, prob_std=0.06)
-    assert f0 == pytest.approx(kelly_fraction(0.55, 2.00))
+    f0 = baker_mchale_kelly_fraction(0.55, 2.00, prob_std=0.0, max_stake=1.0)
+    f1 = baker_mchale_kelly_fraction(0.55, 2.00, prob_std=0.02, max_stake=1.0)
+    f2 = baker_mchale_kelly_fraction(0.55, 2.00, prob_std=0.06, max_stake=1.0)
+    assert f0 == pytest.approx(kelly_fraction(0.55, 2.00, max_stake=1.0))
     assert f0 > f1 > f2 > 0.0
 
 
@@ -120,8 +120,8 @@ def test_multimarket_value_scans_btts_alt_ou_and_halves():
 def test_baker_mchale_shrinks_before_capping():
     from quantfoot.strategy.kelly import baker_mchale_kelly_fraction
 
-    # Uncapped quarter-Kelly 0.0833 shrunk by ~0.94 is still above the 3% cap.
-    assert baker_mchale_kelly_fraction(0.6, 2.5, prob_std=0.05) == pytest.approx(0.03)
+    # Uncapped quarter-Kelly 0.0833 shrunk by ~0.94 is still above the 2% cap.
+    assert baker_mchale_kelly_fraction(0.6, 2.5, prob_std=0.05) == pytest.approx(0.02)
     # Below the cap the shrinkage still applies.
     small = baker_mchale_kelly_fraction(0.52, 2.0, prob_std=0.05, max_stake=1.0)
     assert 0.0 < small < 0.25 * (0.52 * 2.0 - 1.0) / 1.0

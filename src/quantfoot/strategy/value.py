@@ -12,6 +12,7 @@ from quantfoot.markets.halves_btts import compute_halves_btts, half_model_params
 from quantfoot.markets.pricing import expected_ah_ev, price_all_markets
 from quantfoot.markets.tail_goals import matrix_over_probability
 from quantfoot.strategy.kelly import baker_mchale_kelly_fraction, kelly_fraction
+from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
 
 @dataclass(frozen=True)
@@ -46,7 +47,7 @@ def evaluate_1x2_value(
     min_odds: float = 1.25,
     max_odds: float = 3.50,
     kelly_mult: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
 ) -> BetOpportunity | None:
     """Pick the single highest-+EV 1X2 side passing odds bounds (avoiding longshot bias)."""
     probs = np.asarray(fair_probs, dtype=float)
@@ -127,7 +128,7 @@ def evaluate_multimarket_value(
     min_odds: float = 1.25,
     max_odds: float = 3.50,
     kelly_mult: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
     fundamental_1x2_override: np.ndarray | None = None,
 ) -> list[BetOpportunity]:
     """Scan 1X2, O/U 2.5, Alt O/U, BTTS, and Asian Handicap for +EV opportunities."""
@@ -244,7 +245,7 @@ def ah_kelly_fraction(
     *,
     is_home: bool = True,
     multiplier: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
 ) -> float:
     """Exact multi-outcome fractional Kelly stake for Asian Handicap (accounts for push and quarter-line half outcomes)."""
     import math
@@ -315,7 +316,7 @@ def evaluate_halves_btts_value(
     min_odds: float = 1.25,
     max_odds: float = 15.0,
     kelly_mult: float = 0.25,
-    max_stake: float = 0.02,
+    max_stake: float = SECIM_TAVAN,
     prob_std: float = 0.015,
 ) -> list[BetOpportunity]:
     """Identify +EV opportunities across 1H BTTS, 2H BTTS, and Both-Halves BTTS."""

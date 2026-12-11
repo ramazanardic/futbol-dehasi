@@ -9,6 +9,7 @@ from scipy.stats import t as student_t
 from sklearn.metrics import log_loss
 
 from quantfoot.strategy.kelly import kelly_fraction
+from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
 
 def _normalize_probs(probs: np.ndarray) -> np.ndarray:
@@ -167,7 +168,7 @@ def simulate_kelly_equity(
     won: np.ndarray,
     initial_bankroll: float = 1000.0,
     kelly_mult: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
 ) -> dict[str, object]:
     """Simulate chronological fractional Kelly bankroll trajectory and max drawdown."""
     bank = float(initial_bankroll)

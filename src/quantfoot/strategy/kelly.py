@@ -8,13 +8,14 @@ from decimal import Decimal, ROUND_DOWN
 import numpy as np
 from scipy.optimize import minimize
 from scipy.stats import norm
+from quantfoot.strategy.bahis_miktari import GUN_TAVAN, SECIM_TAVAN
 
 
 def kelly_fraction(
     prob: float,
     decimal_odds: float,
     multiplier: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
 ) -> float:
     """Compute capped fractional Kelly stake fraction for a single binary bet."""
     if not (all(math.isfinite(x) for x in (prob, decimal_odds, multiplier, max_stake))
@@ -29,7 +30,7 @@ def baker_mchale_kelly_fraction(
     decimal_odds: float,
     prob_std: float = 0.0,
     multiplier: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
 ) -> float:
     """Compute Baker & McHale (2013) parameter-uncertainty shrunken fractional Kelly stake."""
     if not (math.isfinite(prob_std) and 0 <= prob_std <= 1
@@ -101,8 +102,8 @@ def optimize_correlated_kelly(
     odds: np.ndarray | list[float],
     corr_matrix: np.ndarray | None = None,
     multiplier: float = 0.25,
-    max_per_bet: float = 0.03,
-    max_total: float = 0.15,
+    max_per_bet: float = SECIM_TAVAN,
+    max_total: float = GUN_TAVAN,
     n_scenarios: int = 8000,
     seed: int = 42,
 ) -> dict[str, object]:
@@ -180,7 +181,7 @@ def adaptive_kelly_stake(
     daily_exposure: float = 0.0,
     prob_std: float = 0.02,
     base_multiplier: float = 0.25,
-    max_per_bet: float = 0.03,
+    max_per_bet: float = SECIM_TAVAN,
     max_daily_exposure: float = 0.10,
     daily_loss_limit: float = 0.05,
     weekly_loss_limit: float = 0.12,

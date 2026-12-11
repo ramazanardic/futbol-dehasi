@@ -9,7 +9,7 @@ def test_kelly_invalid_inputs_are_zero_and_extreme_valid_inputs_remain_finite():
     assert kelly_fraction(1.1, 2) == 0
     assert kelly_fraction(.7, math.inf) == 0
     assert baker_mchale_kelly_fraction(.7, 2, prob_std=math.nan) == 0
-    assert baker_mchale_kelly_fraction(.7, 1e300, prob_std=.02) == pytest.approx(.03)
+    assert baker_mchale_kelly_fraction(.7, 1e300, prob_std=.02) == pytest.approx(.02)
 
 
 def test_adaptive_invalid_risk_and_subcent_amount_are_not_allowed():
