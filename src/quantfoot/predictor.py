@@ -12,6 +12,7 @@ Combines up to 6 independent probabilistic signals:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import datetime as dt
 import math
 from typing import Any, Mapping, Sequence
 
@@ -68,6 +69,8 @@ class MatchForecastInput:
     home_european_midweek: bool = False
     away_european_midweek: bool = False
     temperature: float = 1.0
+    # Kick-off day; lets date-aware models (dynamic GAS) decay ratings over the gap since each team last played.
+    match_date: dt.date | None = None
 
 
 def _blend_matrices(mat_a: Sequence[Sequence[float]], mat_b: Sequence[Sequence[float]], w_b: float) -> list[list[float]]:
@@ -191,6 +194,14 @@ def _ht_ft_from_matrix(mat: Sequence[Sequence[float]], target_1x2: Sequence[floa
     raise ArithmeticError("HT/FT marginal fit did not converge")
 
 
+def _grid_means(mat: Sequence[Sequence[float]]) -> tuple[float, float]:
+    """Expected home and away goals of a score grid."""
+    n = len(mat)
+    total = sum(map(sum, mat)) or 1.0
+    return (sum(h * mat[h][a] for h in range(n) for a in range(n)) / total,
+            sum(a * mat[h][a] for h in range(n) for a in range(n)) / total)
+
+
 def _reconcile_lambdas_to_1x2(
     lam_h: float,
     lam_a: float,
@@ -298,7 +309,7 @@ def predict_match(
     gas_1x2_vec: list[float] | None = None
     gas_xg: tuple[float, float] | None = None
     if gas_model is not None:
-        gh, ga = gas_model.expected_goals(inp.home, inp.away, neutral=inp.neutral)
+        gh, ga = gas_model.expected_goals(inp.home, inp.away, neutral=inp.neutral, match_date=inp.match_date)
         gh_adj, ga_adj = gh * h_mult, ga * a_mult
         gas_xg = (gh_adj, ga_adj)
         gas_mat = score_matrix(gh_adj, ga_adj, rho=gas_model.rho)
@@ -471,7 +482,9 @@ def predict_match(
             target_over25 = _over25(_rake_matrix(final_mat, cal_1x2))
         final_mat = _tilt_total_goals(final_mat, inp.goal_dispersion)
     final_mat = _rake_matrix(final_mat, cal_1x2, target_over25)
-    final_markets = derive_markets_from_matrix(final_mat, final_h, final_a, rho=rho)
+    # xG and the first-half markets follow the raked grid, not the pre-rake rates (they differed by up to
+    # ~0.03 goals once the price had moved the grid).
+    final_markets = derive_markets_from_matrix(final_mat, *_grid_means(final_mat), rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
     half_1x2 = [final_markets["first_half"]["1x2"][k] for k in ("home", "draw", "away")]
     ht_ft = _ht_ft_from_matrix(final_mat, final_1x2, half_1x2, inp.league)

@@ -115,7 +115,7 @@ def _collect_oos_predictions(
 
         p_dc = dc.predict(m.home, m.away, neutral=m.neutral)["1x2"]
         p_bp = bp.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
-        p_gas = gas.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
+        p_gas = gas.predict_match(m.home, m.away, neutral=m.neutral, match_date=m.date)["1x2"]
         p_pi = pi.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
 
         preds["dixon_coles"].append([p_dc["home"], p_dc["draw"], p_dc["away"]])
