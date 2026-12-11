@@ -48,6 +48,20 @@ def test_btts_raise_keeps_goal_lines_and_result():
         assert after[market][0] == pytest.approx(before[market][0], abs=1e-5)
 
 
+def test_btts_raise_holds_25_line_without_an_over_price():
+    # No over/under price: the BTTS calibration must still leave every goal line, 2.5 included, where it was.
+    p = devig_power_batch(np.array([[2.0, 3.5, 4.0], [1.3, 5.5, 11.0]]))
+    over = np.full(2, np.nan)
+    raw = score_grid_from_market(p, over, btts_calibration=None)
+    before = market_probabilities(raw)
+    after = market_probabilities(raise_btts(raw, p, over, before["KG Var"] + 0.02))
+    assert np.allclose(after["KG Var"], before["KG Var"] + 0.02, atol=1e-5)
+    for market in ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst", "3.5 Üst", "4.5 Üst"):
+        assert np.allclose(after[market], before[market], atol=1e-5), market
+    cal = market_probabilities(score_grid_from_market(p, None))
+    assert np.allclose(cal["2.5 Üst"], before["2.5 Üst"], atol=1e-5)
+
+
 def test_default_engine_raises_btts_above_raw_grid():
     p = devig_power_batch(np.array([[2.1, 3.4, 3.6]]))
     raw = market_probabilities(score_grid_from_market(p, np.array([0.5]), btts_calibration=None))

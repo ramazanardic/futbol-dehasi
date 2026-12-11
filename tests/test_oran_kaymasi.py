@@ -54,4 +54,16 @@ def test_training_uses_only_past_and_learns_direction(tmp_path):
 def test_live_features_without_elo():
     X = ok.live_features([2.1, 3.4, 3.6], {"B365": [2.0, 3.3, 3.5], "BFE": [2.15, 3.5, 3.7]})
     assert X.shape[0] == 1 and np.isnan(X["elo"].iloc[0])
+    # A few books' maximum is not the market maximum the model was trained on: left empty unless given.
+    assert np.isnan(X["gap_best_0"].iloc[0])
+    X = ok.live_features([2.1, 3.4, 3.6], {"B365": [2.0, 3.3, 3.5]}, best=[2.2, 3.6, 3.8])
     assert np.isfinite(X["gap_best_0"].iloc[0])
+    expected = ok.build_features(np.array([[2.1, 3.4, 3.6]]), np.array([[2.0, 3.3, 3.5]]), np.array([[2.2, 3.6, 3.8]]))
+    assert X["gap_best_0"].iloc[0] == expected["gap_best_0"].iloc[0]
+
+
+def test_trained_model_predicts_without_market_maximum():
+    df = _synthetic()
+    model = ok.train(df, "MS", str(df.MatchDate.iloc[2000].date()))
+    X = ok.live_features([2.1, 3.4, 3.6], {"B365": [2.0, 3.3, 3.5]})
+    assert np.isfinite(model.predict(X)).all()

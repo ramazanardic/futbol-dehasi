@@ -68,6 +68,15 @@ function createRateLimiter(max, windowMs) {
 
 let bridgeActive = 0;
 
+// The engine's own JSON error is meant for the user; a raw Python traceback (paths, code) stays in the log.
+function bridgeErrorMessage(err, stdout) {
+  try {
+    const parsed = JSON.parse(stdout || "{}");
+    if (parsed && parsed.error) return String(parsed.error);
+  } catch {}
+  return err && err.killed ? "Prediction engine timed out" : "Prediction engine error";
+}
+
 function runPythonBridge(args, stdinText, timeoutMs = 15000) {
   if (bridgeActive >= BRIDGE_MAX_CONCURRENT) {
     const busy = new Error("Prediction engine busy, try again shortly");
@@ -88,12 +97,8 @@ function runPythonBridge(args, stdinText, timeoutMs = 15000) {
       (err, stdout, stderr) => {
         bridgeActive -= 1;
         if (err) {
-          let msg = stderr || err.message || "Prediction engine error";
-          try {
-            const parsed = JSON.parse(stdout || "{}");
-            if (parsed.error) msg = parsed.error;
-          } catch {}
-          reject(new Error(msg));
+          if (stderr) console.error(`api_bridge ${args[0] || ""} failed:`, String(stderr).slice(-4000));
+          reject(new Error(bridgeErrorMessage(err, stdout)));
           return;
         }
         try {
@@ -112,6 +117,31 @@ function runPythonBridge(args, stdinText, timeoutMs = 15000) {
 }
 
 app.disable("x-powered-by");
+
+// DNS rebinding koruması: panel yalnız bu bilgisayara açıkken, adresi bu bilgisayara yönlendirilmiş başka bir
+// alan adından gelen istekler reddedilir; yoksa herhangi bir web sitesi paneli okuyup Firecrawl araması başlatabilir.
+const LOOPBACK_NAMES = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+function hostnameOf(hostHeader) {
+  const value = String(hostHeader || "").trim().toLowerCase();
+  if (value.startsWith("[")) {
+    const end = value.indexOf("]");
+    return end === -1 ? value : value.slice(0, end + 1);
+  }
+  const colon = value.indexOf(":");
+  return colon === -1 ? value : value.slice(0, colon);
+}
+
+if (LOOPBACK_NAMES.has(HOST)) {
+  app.use((req, res, next) => {
+    if (LOOPBACK_NAMES.has(hostnameOf(req.headers.host))) {
+      next();
+      return;
+    }
+    res.status(403).type("text").send("Forbidden host");
+  });
+}
+
 app.use(express.json({ limit: "64kb" }));
 
 app.use((_req, res, next) => {
@@ -310,4 +340,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, createRateLimiter };
+module.exports = { app, createRateLimiter, hostnameOf, bridgeErrorMessage };

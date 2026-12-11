@@ -104,7 +104,11 @@ def raise_btts(m: np.ndarray, p1x2: np.ndarray, p_over25: np.ndarray, p_btts: np
     so only how goals split between the teams changes (e.g. 2-0 towards 1-1)."""
     total = _H + _A
     holds = [(total >= k, _mass(m, total >= k)) for k in (2, 4, 5)]
-    return _rake(m, p1x2, [(_OVER25, p_over25), (_BTTS, p_btts), *holds], 80)
+    # Without an over 2.5 price the line is still held where the grid already has it; a NaN target would
+    # leave it free and the BTTS move would shift it.
+    over = np.asarray(p_over25, dtype=float).reshape(len(m))
+    over = np.where(np.isfinite(over), over, _mass(m, _OVER25))
+    return _rake(m, p1x2, [(_OVER25, over), (_BTTS, p_btts), *holds], 80)
 
 
 def calibrate_btts(p_grid: np.ndarray, calibration: tuple[float, float] = BTTS_CALIBRATION) -> np.ndarray:

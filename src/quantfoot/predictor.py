@@ -561,12 +561,11 @@ def predict_match(
             "best_edge_pp": round(best_edge, 4) if best_edge > 0.0 else 0.0,
         }
 
+    # Çifte Şans is never a headline (AGENTS.md); it stays only in the full market list.
     headline = [
         ("Ev Galibiyeti (1)", final_markets["1x2"]["home"]),
         ("Beraberlik (X)", final_markets["1x2"]["draw"]),
         ("Deplasman Galibiyeti (2)", final_markets["1x2"]["away"]),
-        ("Çifte Şans 1X", final_markets["double_chance"]["1X"]),
-        ("Çifte Şans X2", final_markets["double_chance"]["X2"]),
         ("2.5 Üst", final_markets["over_under"]["2.5"]["over"]),
         ("2.5 Alt", final_markets["over_under"]["2.5"]["under"]),
         ("KG Var", final_markets["btts"]["yes"]),
