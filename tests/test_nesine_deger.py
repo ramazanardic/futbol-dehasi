@@ -1,0 +1,88 @@
+"""Nesine – keskin piyasa değer listesi."""
+
+from __future__ import annotations
+
+import datetime as dt
+
+from quantfoot.markets import nesine_deger as nd
+
+NOW = dt.datetime(2026, 12, 12, 10, 0, tzinfo=dt.timezone.utc)
+
+
+def _payload():
+    return {"sg": {"EA": [
+        {"TYPE": 1, "C": 101, "HN": "Galatasaray", "AN": "Fenerbahçe", "LN": "Süper Lig", "ESD": "2026-12-12T20:00:00",
+         "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.30}, {"N": 2, "O": 3.40}, {"N": 3, "O": 2.90}]},
+                {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.80}, {"N": 2, "O": 1.95}]}]},
+        {"TYPE": 1, "C": 102, "HN": "Kapalı", "AN": "Pazar", "ESD": "2026-12-12T20:00:00",
+         "MA": [{"MTID": 1, "MS": 0, "OCA": [{"N": 1, "O": 2.0}, {"N": 2, "O": 3.0}, {"N": 3, "O": 4.0}]}]},
+        {"TYPE": 2, "C": 103, "HN": "Basket", "AN": "Maçı", "MA": []},
+    ]}}
+
+
+def _ref(**kw):
+    r = {"source": "Pinnacle (TheOddsAPI)", "home": "Galatasaray", "away": "Fenerbahce",
+         "kickoff_utc": "2026-12-12T17:00:00+00:00", "fetched_utc": "2026-12-12T08:00:00+00:00",
+         "x12": [2.10, 3.60, 3.70], "ou": [2.5, [1.85, 2.02]]}
+    r.update(kw)
+    return r
+
+
+def test_parse_skips_closed_markets_and_other_sports():
+    rows = nd.parse_prebulten(_payload())
+    assert [r["code"] for r in rows] == [101]
+    assert rows[0]["odds"] == {"MS 1": 2.30, "MS X": 3.40, "MS 2": 2.90, "2,5 Alt": 1.80, "2,5 Üst": 1.95}
+    assert rows[0]["kickoff_utc"].startswith("2026-12-12T17:00")  # TSİ -> UTC
+
+
+def test_devig_power_sums_to_one_and_keeps_longshot():
+    p = nd.devig_power([1.03, 13.0, 26.0])
+    assert abs(sum(p) - 1) < 1e-9 and p[2] > 0.005
+
+
+def test_value_bets_lists_only_edges_above_threshold():
+    rows = nd.value_bets(nd.parse_prebulten(_payload()), [_ref()], now=NOW)
+    sels = {r["selection"]: r for r in rows}
+    assert "MS 1" in sels and sels["MS 1"]["ev"] >= nd.MIN_EV
+    assert all(r["ev"] >= nd.MIN_EV for r in rows)
+    assert "MS 2" not in sels  # Nesine 2.90 < adil ~3.9
+    assert rows == sorted(rows, key=lambda r: -r["ev"])
+
+
+def test_stale_wrong_time_or_wrong_team_reference_is_ignored():
+    m = nd.parse_prebulten(_payload())
+    assert nd.value_bets(m, [_ref(fetched_utc="2026-12-11T08:00:00+00:00")], now=NOW) == []
+    assert nd.value_bets(m, [_ref(kickoff_utc="2026-12-13T17:00:00+00:00")], now=NOW) == []
+    assert nd.value_bets(m, [_ref(home="Besiktas")], now=NOW) == []
+
+
+def test_min_odds_and_implausible_edges_are_dropped():
+    m = [{"home": "Galatasaray", "away": "Fenerbahçe", "kickoff_utc": "2026-12-12T17:00:00+00:00",
+          "odds": {"MS 1": 1.25, "MS 2": 9.0}}]
+    low = nd.value_bets(m, [_ref(x12=[1.20, 6.0, 15.0])], now=NOW, min_ev=-1.0)
+    assert all(r["selection"] != "MS 1" for r in low)  # 1,25 < 1,30
+    big = nd.value_bets(m, [_ref(x12=[1.5, 4.0, 5.0])], now=NOW, min_ev=0.0)
+    assert all(r["ev"] < nd.MAX_EV for r in big)
+
+
+def test_pinnacle_preferred_over_exchange():
+    m = nd.parse_prebulten(_payload())
+    ex = _ref(source="Smarkets (borsa)", x12=[2.5, 3.4, 3.0])
+    rows = nd.value_bets(m, [ex, _ref()], now=NOW, min_ev=-1.0)
+    assert {r["sharp_source"] for r in rows} == {"Pinnacle (TheOddsAPI)"}
+
+
+def test_fetch_reports_http_error(monkeypatch):
+    class R:
+        status_code = 403
+
+    class S:
+        def get(self, *a, **k):
+            return R()
+
+    try:
+        nd.fetch_prebulten(session=S())
+    except RuntimeError as exc:
+        assert "403" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("hata bekleniyordu")
