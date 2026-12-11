@@ -351,6 +351,16 @@ def ece(cal: Sequence[Mapping[str, Any]]) -> float | None:
     return sum(c["n"] * abs(c["tahmin"] - c["gercek"]) for c in cal) / total
 
 
+def _seen_after(row: Mapping[str, Any], pick_utc: Any) -> bool:
+    """Fiyat satırı seçim kaydından sonra mı alınmış? Seçim zamanı yoksa eski davranış (kabul)."""
+    if not pick_utc:
+        return True
+    try:
+        return utc(row.get("fetched_utc") or row["kayit_utc"]) > utc(pick_utc)
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
 def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dict],
                  fiyatlar: list[dict]) -> list[dict[str, Any]]:
     """Her seçim (aynı maç-tür-seçim için ilk kayıt) + sonuç + kapanışa göre CLV + 1 birim kâr/zarar."""
@@ -370,7 +380,12 @@ def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dic
             continue
         seen.add(key)
         sel, odds = key[2], float(p["oran"])
-        fair_close = fair_from_prices(closing.get(p["id"])).get(sel)
+        close_row = closing.get(p["id"])
+        # Kapanış, seçimden SONRA görülmüş bir fiyat olmalı; yoksa CLV seçimi
+        # kendinden eski bir fiyatla kıyaslar ve anlamsız olur.
+        if close_row is not None and not _seen_after(close_row, p.get("kayit_utc")):
+            close_row = None
+        fair_close = fair_from_prices(close_row).get(sel)
         r = res.get(p["id"])
         won = outcome(sel, r.get("ft"), r.get("ht")) if r else None
         out.append({**p, "secim": sel, "kickoff_utc": first_t[p["id"]]["kickoff_utc"],

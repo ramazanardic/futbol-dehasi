@@ -276,3 +276,16 @@ def test_hourly_ledger_is_started_by_the_odds_refresh_loop():
     ik = (ROOT / ".github" / "workflows" / "ileri-kayit.yml").read_text(encoding="utf-8")
     assert "workflow_dispatch:" in ik and 'cron: "47 * * * *"' in ik
     assert "group: ileri-kayit" in ik and "cancel-in-progress: false" in ik
+
+
+def test_clv_needs_closing_price_seen_after_the_pick():
+    from quantfoot.evaluation import ileri_kayit as IK
+
+    t = [{"id": "m", "kickoff_utc": "2026-12-11T17:00:00+00:00"}]
+    pick = {"id": "m", "tur": "deger", "secim": "2.5 Üst", "oran": 2.1, "kayit_utc": "2026-12-11T16:53:00+00:00"}
+    old = {"id": "m", "kayit_utc": "2026-12-11T16:53:00+00:00", "fetched_utc": "2026-12-11T07:02:00+00:00",
+           "ou25": [1.9, 1.9]}
+    fresh = {**old, "fetched_utc": "2026-12-11T16:58:00+00:00", "kayit_utc": "2026-12-11T16:58:00+00:00"}
+    assert IK.settle_picks([pick], t, [], [old])[0]["clv"] is None
+    clv = IK.settle_picks([pick], t, [], [old, fresh])[0]["clv"]
+    assert clv is not None and abs(clv - (2.1 * 0.5 - 1)) < 1e-9

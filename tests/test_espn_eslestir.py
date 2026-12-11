@@ -38,3 +38,4 @@ def test_parse_day_events_keeps_only_finished():
     assert [r["id"] for r in rows] == ["1"]
 
 
+

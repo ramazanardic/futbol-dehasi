@@ -824,6 +824,15 @@ def resolve_clubelo_rating(
     if not norm:
         return None
 
+    # 0. Namesakes and reserve sides must never borrow another club's
+    #    rating through the fuzzy steps below (Barcelona SC is not
+    #    Barcelona, Benfica B is not Benfica).
+    if norm in _DISAMBIGUATED_CLUBS:
+        key = _DISAMBIGUATED_CLUBS[norm]
+        return float(ratings_map[key]) if key in ratings_map else None
+    if _RESERVE_RE.search(norm):
+        return float(ratings_map[norm]) if norm in ratings_map else None
+
     # 1. Curated alias lookup (both full normalized and affix-stripped)
     stripped = _strip_affixes(norm)
     for cand_key in (norm, stripped):
