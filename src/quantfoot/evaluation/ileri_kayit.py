@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
-KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma")
+KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro")  # kadro: scripts/ilk11_guncelle.py
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
@@ -403,7 +403,7 @@ def _signed_pct(x: float | None, nd: int = 1) -> str:
 
 
 def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: list[dict], secimler: list[dict],
-           calisma: list[dict] | None = None) -> str:
+           calisma: list[dict] | None = None, kadro: list[dict] | None = None) -> str:
     """Bir dönem (hafta ya da tüm zaman) için Markdown özet."""
     rows = join(tahminler, sonuclar, fiyatlar)
     ids = {t["id"] for t in tahminler}
@@ -422,12 +422,61 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
                   f"yorum için en az ~{SMALL_SAMPLE} sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.", ""]
     if not n:
         lines += ["Henüz sonuçlanmış maç yok; pazar isabeti ilk sonuçlarla birlikte burada görünür.", ""]
-        if not picks:
-            return "\n".join(lines)
     else:
         lines += _market_section(rows)
-    lines += _pick_section(picks)
+    if n or picks:
+        lines += _pick_section(picks)
+    if kadro:
+        lines += _kadro_section(kadro, sonuclar)
     return "\n".join(lines)
+
+
+KADRO_GROUPS = (("MS (1X2)", "kapanis", ("MS 1", "MS X", "MS 2")), ("2.5 Alt/Üst", "kapanis", ("2.5 Üst",)),
+                ("KG", "kapanis", ("KG Var",)), ("İY (1X2)", "yari", ("İY 1", "İY X", "İY 2")))
+
+
+def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
+    """İlk 11 güncellemesi: düzeltme uygulanan maçlarda log-loss farkı (sonra − önce; negatif = iyileşme)."""
+    res: dict[str, dict] = {}
+    for x in sonuclar:
+        if x.get("ft") is not None:
+            res.setdefault(x["id"], x)
+    first: dict[str, dict] = {}
+    for k in kadro:
+        first.setdefault(k["id"], k)
+    applied = [k for k in first.values() if k.get("uygulandi")]
+    out: dict[str, Any] = {"kayit": len(first), "uygulanan": len(applied), "gruplar": []}
+    for name, field, keys in KADRO_GROUPS:
+        diffs = []
+        for k in applied:
+            s = res.get(k["id"])
+            if s is None:
+                continue
+            a = _vector((k.get("sonra") or {}).get(field) or {}, keys)
+            b = _vector((k.get("once") or {}).get(field) or {}, keys)
+            i = _index(keys, s.get("ft"), s.get("ht"))
+            if a is None or b is None or i is None:
+                continue
+            diffs.append(math.log(max(b[i], EPS)) - math.log(max(a[i], EPS)))
+        if diffs:
+            m = sum(diffs) / len(diffs)
+            sd = math.sqrt(sum((d - m) ** 2 for d in diffs) / max(len(diffs) - 1, 1))
+            out["gruplar"].append({"pazar": name, "n": len(diffs), "fark": m,
+                                   "ci": 1.96 * sd / math.sqrt(len(diffs))})
+    return out
+
+
+def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
+    ks = kadro_scores(kadro, sonuclar)
+    lines = ["## İlk 11 güncellemesi", "",
+             f"İlk 11'i görülen maç: {ks['kayit']}; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli "
+             f"oyuncu eksiği var): {ks['uygulanan']}. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = "
+             "güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.", ""]
+    if not ks["gruplar"]:
+        return lines + ["Güncellenen ve sonuçlanan maç henüz yok.", ""]
+    lines += ["| Pazar | Maç | Log-loss farkı |", "| --- | ---: | ---: |"]
+    lines += [f"| {g['pazar']} | {g['n']} | {g['fark']:+.4f} ±{g['ci']:.4f} |" for g in ks["gruplar"]]
+    return lines + [""]
 
 
 def _market_section(rows: Sequence[Joined]) -> list[str]:
@@ -483,7 +532,8 @@ TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç
 def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     """Haftalık dosyalar (başlama haftası, TSİ) + GENEL.md. Yalnız içerik değiştiyse yazar."""
     out_dir = Path(out_dir)
-    t, s, f, p, c = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma"))
+    t, s, f, p, c, kd = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
+                                                  "kadro"))
     weeks: dict[str, list[dict]] = defaultdict(list)
     for row in t:
         weeks[week_key(row["kickoff_utc"])].append(row)
@@ -499,10 +549,11 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
         ids = {r["id"] for r in rows}
         _write(out_dir / "haftalik" / f"{wk}.md",
                render(f"İleriye dönük kayıt: {wk} haftası", rows, [x for x in s if x["id"] in ids],
-                      [x for x in f if x["id"] in ids], [x for x in p if x["id"] in ids]))
+                      [x for x in f if x["id"] in ids], [x for x in p if x["id"] in ids],
+                      kadro=[x for x in kd if x["id"] in ids]))
     head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
             "`data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: "
             "`haftalik/`.\n\n")
-    body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c)
+    body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     return written

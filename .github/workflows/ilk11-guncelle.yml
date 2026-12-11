@@ -1,0 +1,72 @@
+name: ilk11-guncelle
+
+# Kesin ilk 11'ler açıklanınca tahminleri güncelle (scripts/ilk11_guncelle.py, ESPN, ücretsiz).
+# Başlamasına 100 dakikadan az kalan ve ileri kayıt defterinde tahmini olan maçların ilk 11'ine bakar; açıklanmışsa
+# eksik düzenli oyuncuları ve güncel Kapanış/Yarı Motoru tahminini data/ileri_kayit/*/kadro.jsonl'e bir kez ekler.
+# ileri-kayit işi (her saat :47) GENEL.md'de önce/sonra isabetini ölçer.
+#
+# Zamanlama: 15 dakikada bir. GitHub zamanlanmış işleri yoğun saatlerde 1-2 saat gecikebilir; ilk 11 yaklaşık
+# 60 dakika önce açıklandığı için bazı maçlar kaçabilir. Kaçmasın istenirse aynı betik bilgisayarda
+# `--dongu 10` ile çalıştırılır (docs/ILK11_GUNCELLEME.md).
+
+on:
+  schedule:
+    - cron: "4,19,34,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ilk11-guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/cache/espn_ilk11_canli
+          key: espn-ilk11-canli-${{ github.run_id }}
+          restore-keys: espn-ilk11-canli-
+      - name: İlk 11'lere bak
+        timeout-minutes: 10
+        run: |
+          mkdir -p data/cache/espn_ilk11_canli
+          git pull -q --ff-only || true
+          python scripts/ilk11_guncelle.py --defter
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/cache/espn_ilk11_canli
+          key: espn-ilk11-canli-${{ github.run_id }}
+      - name: Yalnız ekleme denetimi
+        run: |
+          git add -N data/ileri_kayit
+          deleted=$(git diff --numstat -- data/ileri_kayit | awk '{s += $2} END {print s + 0}')
+          if [ "$deleted" -ne 0 ]; then
+            echo "::error::data/ileri_kayit içinde $deleted satır silindi ya da değişti; defter yalnız büyür."
+            exit 1
+          fi
+      - name: Commit
+        timeout-minutes: 3
+        run: |
+          git config user.name "ilk11-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ileri_kayit
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "data(ilk11): $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

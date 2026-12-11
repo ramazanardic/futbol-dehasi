@@ -177,7 +177,10 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
 def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], *, min_ev: float = MIN_EV,
                min_odds: float = MIN_ODDS, max_ev: float = MAX_EV, now: dt.datetime | None = None,
                max_age_h: float = MAX_SHARP_AGE_H) -> list[dict[str, Any]]:
-    """Nesine oranı × keskin adil olasılık − 1 ≥ ``min_ev`` olan seçimler, EV'ye göre azalan."""
+    """Nesine oranı × keskin adil olasılık − 1 ≥ ``min_ev`` olan seçimler, EV'ye göre azalan.
+
+    Her satırda ``miktar_pay``: kasanın önerilen oranı (``strategy/bahis_miktari.py``; 0 = Pas).
+    """
     now = now or dt.datetime.now(dt.timezone.utc)
     rows = []
     for m in matches:
@@ -201,7 +204,9 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
                              "sharp_source": ref.get("source"),
                              "sharp_age_h": round(age_h, 1) if age_h is not None else None})
     rows.sort(key=lambda r: -r["ev"])
-    return rows
+    from quantfoot.strategy.bahis_miktari import miktar_ekle
+
+    return miktar_ekle(rows)  # çeyrek Kelly, seçim/maç %2, gün %10 tavanı (strategy/bahis_miktari.py)
 
 
 def nesine_margin(odds: Mapping[str, float]) -> dict[str, float]:
