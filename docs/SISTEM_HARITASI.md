@@ -9,7 +9,7 @@ panel neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 | Kaynak | Ne getirir | Nereye yazar | Kim çalıştırır |
 | --- | --- | --- | --- |
 | `scripts/fetch_global_odds.py` | Keskin piyasa fiyatları (borsa, Pinnacle benzeri bürolar) | `data/global_odds/latest/` | `global-odds` iş akışı |
-| `scripts/elo_gorus.py --cek`, `scripts/clubelo_izle.py` | Club Elo reytingleri ve tazelik kontrolü | `data/` altında Elo anlığı | `global-odds` iş akışı |
+| `scripts/elo_yerel_guncelle.py` | Yerel kulüp Elo'su, ESPN sonuçlarıyla her gün ilerletilir (Club Elo GitHub sunucularından gelen bağlantıyı kabul etmiyor; `elo_gorus.py --cek` 8 sn'de vazgeçer) | `data/clubelo_fallback.json` | `global-odds` iş akışı |
 | `scripts/sakat_cek.py` | Transfermarkt sakat/cezalı listeleri | `data/sakatlar/<lig>.json` | `sakatlar` iş akışı ve AGENTS.md adımları |
 | football-data.co.uk (`scripts/arsiv_guncelle.py`) | Sonuçlar, açılış/kapanış oranları (Pinnacle dahil) | `data/matches.csv` | Elle |
 | Geniş arşiv (`scripts/arsiv_*.py`) | 655 bin+ maç | `data/arsiv/` | Elle |
@@ -37,9 +37,9 @@ Panel her maçta hangi motorun kullanıldığını yazar.
 - **Ölçüm ve öğrenme:** `evaluation/` (walk-forward, CLV defteri, günlük kalibrasyon döngüsü, öz-denetim).
   Panelin **Kalibrasyon** düğmesi `daily_clv_loop.py`'yi çağırır.
 
-Açık PR'larla gelecek katmanlar: gol uçları ayarı (#147, ilk motorun içinde), Nesine–Pinnacle değer listesi (#149),
-oran kayması (#150), piyasa bilgili korner/kart ve alt lig ölçümü (#151), kadro haber izleyici (#152).
-Bunlar ayrı scriptlerle çalışır, paneli değiştirmez.
+Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine–Pinnacle değer listesi (`markets/nesine_deger.py`),
+oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), kadro haber izleyici
+(`markets/kadro_haber.py`). Bunları günün maçları komutu ve ayrı scriptler kullanır, panel kullanmaz.
 
 ## 4. Site / panel
 
@@ -68,14 +68,21 @@ yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini bi
 | İş akışı | Ne zaman | Ne yapar |
 | --- | --- | --- |
 | `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri + JS testleri |
-| `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, Elo'yu çeker, değişikliği commit eder |
+| `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, tam çalışmada yerel Elo'yu ESPN sonuçlarıyla ilerletir, değişikliği commit eder |
 | `sakatlar` | Yalnız elle (Actions sekmesi) | Firecrawl API ile sakat/cezalı listelerini tazeler, commit eder; kredi bitince (402) uyarı verip yeşil kalır. Günlük maç araştırması buna bağlı değil: sakatları yapay zekâ web'de araştırır |
+| `dal-temizligi` | Yalnız elle | Eski dalları listeler; "sil" işaretliyse PR'ı birleşmiş dalları siler |
 
 ## 7. Kod sağlığı notları
 
 - 11 Aralık temizliğinde hiçbir yerden çağrılmayan dört modül silindi: `evaluation/matchday_triplet.py`,
   `markets/match_simulator.py`, `markets/goal_tail_fit.py`, `markets/form_priors.py` (kapalı ve ölçümde kazanç
   göstermeyen form öncülü; `settings.RECENT_FORM_ENABLED` de kaldırıldı).
-- Yalnızca testlerden çağrılan, ileride karar verilecek modüller (silinmedi): canlı maç tarama
-  (`data/live_scan.py`, `markets/inplay.py`, `markets/inplay_engine.py`), `strategy/accumulator_policy.py`,
-  `evaluation/prospective_scores.py`, `evaluation/research_binding.py`, `evaluation/coupon_postmortem.py`.
+- Aynı gün ikinci temizlikte, çağıran scriptleri 8 Aralık'ta silinmiş dört modül testleriyle birlikte kaldırıldı:
+  `strategy/accumulator_policy.py`, `evaluation/prospective_scores.py`, `evaluation/research_binding.py`,
+  `evaluation/coupon_postmortem.py`. Gerekirse git geçmişinden geri alınabilir.
+- Canlı maç modülleri (`data/live_scan.py`, `markets/inplay.py`, `markets/inplay_engine.py`) script'e bağlı değil ama
+  kullanılıyor: 10 Aralık canlı tahminleri (`reports/daily/2026-12-10/`) bunlarla üretildi, 11 Aralık'ta uzatma
+  dakikaları için güncellendi. Elle çağrılır.
+- `docs/index.html` ve `docs/data/` eski statik sayfadır; GitHub Pages'te yayında olabileceği için duruyor.
+- `dal-temizligi` iş akışı (yalnız elle): PR'ı birleşmiş ya da main'de olmayan commit'i bulunmayan dalları önce listeler,
+  "sil" işaretlenirse siler. Birleşmemiş iş taşıyan dallara dokunmaz.
