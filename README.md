@@ -24,6 +24,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 - [Kullanım Rehberi](docs/REHBER.md)
 - [Mimari ve Matematiksel Modeller](docs/MIMARI_VE_MODELLER.md)
 - [Pazar Tanımları](docs/markets.md)
+- [Script Kataloğu](scripts/README.md): 66 script amacına göre gruplu
 
 ## Hızlı Kullanım
 ```bash
