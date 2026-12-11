@@ -5,7 +5,7 @@ AGENTS.md / GEMINI.md izolasyon kuralına sıkı biçimde uyar:
   * Başka hiçbir yapay zekânın klasörüne dokunmaz, listelemez, okumaz.
 
 Her bitmiş maçtaki kupon bölgesi seçimleri (``oran >= 1.20`` ve ``P >= 0.60``) ile ana tahminleri
-resmî Nesine sonuçlarıyla (``fetch_results`` + ``settle_selection``) çözer ve:
+ESPN sonuçlarıyla (ad + başlama saati eşlemesi, ``fetch_results`` + ``settle_selection``) çözer ve:
   1. Alt-pazar (exact selection name) bazında James-Stein büzüştürülmüş artık (``shrunk_residual``)
   2. Olasılık dilimleri (``%60-65``, ``%65-70``, ``%70-75``, ``%75-85``, ``%85+``)
   3. Fiyat kaynağı (doğrudan keskin piyasa vs türetilmiş model)
@@ -31,12 +31,11 @@ from quantfoot.data.fixture_time import result_matches_fixture as _fixture_ok
 from quantfoot.data.match_results import confirmed_result_scores as _confirmed_scores
 
 
-def fetch_results(*_args: Any, **_kwargs: Any) -> dict[int, dict[str, Any]]:
-    """Bookmaker-agnostic default result fetcher hook (override via results_by_day or ESPN cache)."""
-    return {}
+from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
 from quantfoot.evaluation.auto_learn import market_family
 from quantfoot.evaluation.settlement import settle_selection
 from quantfoot.markets.market_diagnosis import canonical_name, diagnose_selection, parse_steam_pp
+from quantfoot.paths import REPO_ROOT
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -52,6 +51,165 @@ PROB_BANDS = (
     (0.75, 0.85, "75-85%"),
     (0.85, 1.01, "85-100%"),
 )
+
+
+# ---------------------------------------------------------------------------
+# Sonuç kaynağı: ESPN herkese açık scoreboard + maç özeti (ücretsiz, anahtarsız).
+# Nesine sonuç uç noktası depodan çıkarıldığı için sonuçlar takım adı + başlama saatiyle eşlenir.
+# ---------------------------------------------------------------------------
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
+ESPN_UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)"}
+RESULT_CACHE = REPO_ROOT / "data" / "cache" / "oz_denetim"
+KICKOFF_TOLERANCE = dt.timedelta(minutes=20)
+MIN_NAME_SCORE = 0.80
+AMBIGUITY_MARGIN = 0.02
+
+
+def parse_day_events(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """ESPN ``all/scoreboard`` yanıtı -> bitmiş görünen maçlar (kimlik, ad alternatifleri, başlama saati)."""
+    from quantfoot.data.arsiv import espn_completed_phase
+
+    out: list[dict[str, Any]] = []
+    for e in payload.get("events") or []:
+        try:
+            comp = (e.get("competitions") or [{}])[0]
+            if espn_completed_phase((comp.get("status") or {}).get("type") or {}) is None:
+                continue
+            sides = {c.get("homeAway"): c for c in comp.get("competitors") or []}
+            names = {}
+            for side in ("home", "away"):
+                team = sides[side]["team"]
+                names[side] = [n for n in dict.fromkeys(
+                    team.get(k) for k in ("displayName", "shortDisplayName", "name")) if isinstance(n, str) and n]
+            if not names["home"] or not names["away"] or not str(e.get("id", "")).isdigit():
+                continue
+            out.append({"id": str(e["id"]), "kickoff": e.get("date"),
+                        "home_names": names["home"], "away_names": names["away"]})
+        except (KeyError, TypeError, AttributeError, IndexError):
+            continue
+    return out
+
+
+def espn_day_events(day: str) -> list[dict[str, Any]] | None:
+    """Bir günün ESPN scoreboard'u (tek istek). Hata durumunda None."""
+    import requests
+
+    try:
+        r = requests.get(ESPN_SCOREBOARD, params={"dates": day.replace("-", ""), "limit": 1000},
+                         headers=ESPN_UA, timeout=30)
+        if r.status_code != 200:
+            return None
+        return parse_day_events(r.json())
+    except (requests.RequestException, ValueError):
+        return None
+
+
+def match_event(fixture: Mapping[str, Any], events: Sequence[Mapping[str, Any]]) -> Mapping[str, Any] | None:
+    """Ev/deplasman adları ve başlama saati tutan tek ESPN maçını seç; belirsizse hiçbirini seçme."""
+    from quantfoot.data.match_dossier import name_similarity
+
+    ko = recorded_kickoff(fixture)
+    home, away = fixture.get("home"), fixture.get("away")
+    if ko is None or not isinstance(home, str) or not isinstance(away, str):
+        return None
+    scored = []
+    for ev in events:
+        ev_ko = fixture_time(ev.get("kickoff"))
+        if ev_ko is None or abs(ev_ko - ko) > KICKOFF_TOLERANCE:
+            continue
+        sh = max((name_similarity(home, n) for n in ev["home_names"]), default=0.0)
+        sa = max((name_similarity(away, n) for n in ev["away_names"]), default=0.0)
+        if min(sh, sa) >= MIN_NAME_SCORE:
+            scored.append((min(sh, sa), ev))
+    if not scored:
+        return None
+    scored.sort(key=lambda t: -t[0])
+    if len(scored) > 1 and scored[1][0] >= scored[0][0] - AMBIGUITY_MARGIN:
+        return None
+    return scored[0][1]
+
+
+def _cached_event(event_id: str, fetch_event, cache_dir: Path | None) -> dict[str, Any]:
+    from quantfoot.evaluation.espn_score_cache import espn_cache_needs_refresh, refresh_cached_espn_score
+
+    path = cache_dir / f"{event_id}.json" if cache_dir is not None else None
+    cached = None
+    if path is not None and path.exists():
+        try:
+            cached = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cached = None
+    if isinstance(cached, dict) and not espn_cache_needs_refresh(cached):
+        return cached
+    rec = refresh_cached_espn_score(cached, fetch_event(event_id))
+    if path is not None and isinstance(rec, dict) and rec.get("completed") is True:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            pass
+    return rec if isinstance(rec, dict) else {}
+
+
+def fetch_results(
+    dates: Sequence[str],
+    fixtures: Mapping[int, Mapping[str, Any]] | None = None,
+    *,
+    day_events=None,
+    fetch_event=None,
+    cache_dir: Path | None | str = "auto",
+    stats: dict[str, Any] | None = None,
+) -> dict[int, dict[str, Any]]:
+    """Nesine maç kodu -> doğrulanmış ESPN sonucu.
+
+    Her maç, başlama saati ±20 dk içinde ve iki takım adı da tutan tek bir ESPN maçına eşlenir. Eşleşme
+    belirsizse maç atlanır. Skorlar ESPN maç özetinden okunur (``fetch_espn_result``); yarı skoru
+    doğrulanamayan maçlar denetime girmez. ``stats`` verilirse eşleşme sayıları içine yazılır.
+    """
+    stats = stats if stats is not None else {}
+    stats.update(source="ESPN", fixtures=len(fixtures or {}), matched=0, settled=0, failed_days=[])
+    if not fixtures:
+        return {}
+    if day_events is None:
+        day_events = espn_day_events
+    if cache_dir == "auto":
+        cache_dir = RESULT_CACHE
+    if fetch_event is None:
+        from quantfoot.evaluation.settlement import fetch_espn_result
+
+        fetch_event = fetch_espn_result
+
+    query: set[str] = set(dates)
+    for f in fixtures.values():
+        ko = recorded_kickoff(f)
+        if ko is not None:
+            query.update((ko.date() + dt.timedelta(days=k)).isoformat() for k in (-1, 0, 1))
+    events: dict[str, Mapping[str, Any]] = {}
+    for day in sorted(query):
+        got = day_events(day)
+        if got is None:
+            stats["failed_days"].append(day)
+            continue
+        for ev in got:
+            events.setdefault(ev["id"], ev)
+    pool = list(events.values())
+
+    out: dict[int, dict[str, Any]] = {}
+    for code, f in fixtures.items():
+        ev = match_event(f, pool)
+        if ev is None:
+            continue
+        stats["matched"] += 1
+        rec = _cached_event(ev["id"], fetch_event, cache_dir)
+        if _confirmed_scores(rec) is None:
+            continue
+        stats["settled"] += 1
+        # Eşleşme ad + saatle doğrulandı; ESPN adları ve saati ayrı alanlarda kanıt olarak kalır.
+        out[int(code)] = {**rec, "home": f["home"], "away": f["away"],
+                          "home_aliases": list(ev["home_names"]), "away_aliases": list(ev["away_names"]),
+                          "kickoff_iso": recorded_kickoff(f).isoformat(), "espn_event": ev["id"],
+                          "espn_kickoff": ev.get("kickoff")}
+    return out
 
 
 def _flt(val: Any) -> float | None:
@@ -182,16 +340,21 @@ def list_ai_dates(ai_dir: Path) -> list[str]:
     )
 
 
-def _fetch_dates_with_next_day(dates: Sequence[str]) -> dict[int, dict[str, Any]]:
-    query_dates: set[str] = set()
+def _priced_fixtures(ai_path: Path, dates: Sequence[str]) -> dict[int, dict[str, Any]]:
+    fixtures: dict[int, dict[str, Any]] = {}
     for d in dates:
-        query_dates.add(d)
-        try:
-            nxt = dt.date.fromisoformat(d) + dt.timedelta(days=1)
-            query_dates.add(nxt.isoformat())
-        except ValueError:
-            pass
-    return fetch_results(sorted(query_dates))
+        ng_path = ai_path / d / "nesine_global.json"
+        if not ng_path.exists():
+            continue
+        for m in json.loads(ng_path.read_text(encoding="utf-8")).get("matches") or []:
+            if m.get("status") != "fiyatlandı":
+                continue
+            try:
+                code = int(m["code"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            fixtures.setdefault(code, {k: m.get(k) for k in ("home", "away", "kickoff_iso", "kickoff")})
+    return fixtures
 
 
 def run_self_audit(
@@ -209,10 +372,15 @@ def run_self_audit(
     available = list_ai_dates(ai_path)
     target_dates = [d for d in (dates or available) if d in available]
 
+    source: dict[str, Any] = {}
     if results_by_code is None:
-        results = _fetch_dates_with_next_day(target_dates) if target_dates else {}
+        fixtures = _priced_fixtures(ai_path, target_dates)
+        results = fetch_results(target_dates, fixtures, stats=source) if fixtures else {}
+        if not fixtures:
+            source.update(source="ESPN", fixtures=0, matched=0, settled=0, failed_days=[])
     else:
         results = {int(k): dict(v) for k, v in results_by_code.items()}
+        source.update(source="verilen", fixtures=None, matched=None, settled=len(results), failed_days=[])
 
     overall = _Acc()
     main_picks_acc = _Acc()
@@ -393,6 +561,7 @@ def run_self_audit(
         "generated_at": dt.datetime.now(TSI).isoformat(timespec="minutes"),
         "dates": target_dates,
         "settled_matches": len(settled_match_codes),
+        "result_source": source,
         "filters": {"min_p": min_p, "min_odds": min_odds, "prior_n": prior_n, "min_n": min_n},
         "overall_coupon_zone": overall.summarize(prior_n),
         "corp_calibration": corp_calibration,
@@ -412,6 +581,18 @@ def run_self_audit(
     }
 
 
+def _source_lines(src: Mapping[str, Any]) -> list[str]:
+    if not src or src.get("source") != "ESPN":
+        return []
+    lines = [f"- **Sonuç kaynağı:** ESPN — {src.get('fixtures', 0)} fiyatlı maçtan {src.get('matched', 0)} eşleşti, "
+             f"{src.get('settled', 0)} doğrulanmış skorla çözüldü"]
+    if src.get("failed_days"):
+        lines.append(f"- **Uyarı:** ESPN'e ulaşılamayan günler: {', '.join(src['failed_days'])}")
+    if not src.get("settled"):
+        lines.append("- **Uyarı:** Hiç sonuç bulunamadı; aşağıdaki tablolar boş ve bir isabet ölçüsü değil.")
+    return lines
+
+
 def render_markdown(report: Mapping[str, Any]) -> str:
     """Öz-geliştirme denetim raporunu okunaklı Türkçe Markdown olarak biçimlendir."""
     ov = report["overall_coupon_zone"]
@@ -427,6 +608,7 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         f"- **Ana tahminler (`mac_tahminleri.csv`):** "
         f"**{mp['hits']}/{mp['n']} (%{100*mp['hit_rate']:.1f})** vs beklenen %{100*mp['mean_p']:.1f} "
         f"(artık **{100*mp['raw_residual']:+.1f}p**)",
+        *_source_lines(report.get("result_source") or {}),
         "",
         "## 1. `market_diagnosis` v3 Ayrıştırma Başarımı",
         "",
