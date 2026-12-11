@@ -1,0 +1,58 @@
+name: xg-guncelle
+
+# Ücretsiz maç xG'si (Understat: EPL, La Liga, Bundesliga, Serie A, Ligue 1, RFPL) -> data/xg/understat_maclar.csv.gz.
+# Günde bir kez bu sezon + geçen sezon Understat'tan (site bakımdaysa satırlar korunur).
+# Pazartesileri ve elle "arsiv" seçilince aynı Understat verisinin worldfootballR_data GitHub arşivi de indirilir
+# (2014/15'ten; Understat kapalıyken geçmişi doldurur). Elle "hepsi" seçilirse Understat'ta tüm sezonlar denenir.
+# Public repoda Actions dakikası ücretsizdir; repo özel yapılırsa bu iş ayda ~30 dakika harcar.
+
+on:
+  schedule:
+    - cron: "37 7 * * *"
+  workflow_dispatch:
+    inputs:
+      hepsi:
+        description: "2014/15'ten tüm sezonlar (true/false)"
+        required: false
+        default: "false"
+      arsiv:
+        description: "worldfootballR arşivini de indir (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xg-guncelle
+  cancel-in-progress: false
+
+jobs:
+  xg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt -e . pyreadr==0.5.9
+      - name: Fetch xG
+        env:
+          HEPSI: ${{ github.event.inputs.hepsi }}
+          ARSIV: ${{ github.event.inputs.arsiv }}
+        run: |
+          ek=""
+          if [ "$ARSIV" = "true" ] || [ "$(date -u +%u)" = "1" ]; then ek="--arsiv"; fi
+          if [ "$HEPSI" = "true" ]; then python scripts/xg_guncelle.py --hepsi $ek; else python scripts/xg_guncelle.py $ek; fi
+      - name: Commit data
+        run: |
+          git config user.name "xg-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/xg/understat_maclar.csv.gz
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "data(xg): $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
+          exit 1

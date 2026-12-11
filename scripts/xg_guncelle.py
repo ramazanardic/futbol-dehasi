@@ -1,0 +1,45 @@
+"""Understat'tan ücretsiz maç xG'sini çek -> data/xg/understat_maclar.csv.gz (bkz. quantfoot.data.xg_arsiv).
+
+    python scripts/xg_guncelle.py                    # bu sezon + geçen sezon (günlük güncelleme)
+    python scripts/xg_guncelle.py --hepsi            # 2014/15'ten bugüne tüm sezonlar (ilk kurulum, ~80 istek)
+    python scripts/xg_guncelle.py --sezon 2023 2024 --lig EPL RFPL
+    python scripts/xg_guncelle.py --arsiv --sezon        # yalnız worldfootballR arşivi (Understat kapalıyken)
+
+--arsiv: Understat şutlarının worldfootballR_data GitHub sürümündeki arşivini de indirir (pyreadr gerekir).
+
+İstekler arasında varsayılan 3 sn beklenir. GitHub Actions'ta .github/workflows/xg-guncelle.yml çalıştırır.
+Erişilemeyen lig-sezon yalnız uyarı verir; eski satırlar korunur.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from quantfoot.data.xg_arsiv import FIRST_SEASON, LEAGUES, current_season, update  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--hepsi", action="store_true", help=f"{FIRST_SEASON}'ten bu sezona tüm sezonlar")
+    ap.add_argument("--sezon", type=int, nargs="*", help="sezon başlangıç yılları (2025 = 2025/26)")
+    ap.add_argument("--lig", nargs="*", choices=sorted(LEAGUES), help="Understat lig kodları")
+    ap.add_argument("--arsiv", action="store_true", help="worldfootballR arşivini de indir (geçmiş, pyreadr)")
+    ap.add_argument("--bekle", type=float, default=3.0, help="istekler arası saniye")
+    args = ap.parse_args(argv)
+    now = current_season()
+    seasons = args.sezon if args.sezon is not None else (list(range(FIRST_SEASON, now + 1)) if args.hepsi else [now - 1, now])
+    res = update(seasons, args.lig or tuple(LEAGUES), pause_s=args.bekle, arsiv=args.arsiv)
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+    ok = sum(1 for v in res["durum"].values() if v.startswith("tamam"))
+    print(f"Başarılı lig-sezon: {ok}/{len(res['durum'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
