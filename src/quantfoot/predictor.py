@@ -428,6 +428,10 @@ def predict_match(
         bivariate_weight=inp.bivariate_weight,
     )
     target_over25: float | None = None
+    # The O/U price keeps its own weight: market_weight even when no 1X2 price exists, so a model-only
+    # run (market_weight=0) no longer publishes the market's over 2.5 while its goal rates ignore it.
+    w_ou = (w_mkt if market_1x2_vec is not None
+            else max(0.0, min(DEFAULT_CONFIG.fusion.max_market_weight, float(inp.market_weight))))
     if inp.sharp_ou25_odds is not None:
         p_over25_mkt = devig_power(inp.sharp_ou25_odds)[0]
         lo_s, hi_s = 0.55, 1.55
@@ -443,7 +447,7 @@ def predict_match(
             else:
                 hi_s = mid
         scale_mkt = 0.5 * (lo_s + hi_s)
-        blend_scale = 1.0 + w_mkt * (scale_mkt - 1.0)
+        blend_scale = 1.0 + w_ou * (scale_mkt - 1.0)
         final_h *= blend_scale
         final_a *= blend_scale
         final_h, final_a = _reconcile_lambdas_to_1x2(
@@ -461,7 +465,7 @@ def predict_match(
     final_mat = _blend_matrices(final_dc_mat, final_bp_mat, inp.bivariate_weight)
     if inp.sharp_ou25_odds is not None:
         p_o25_model = sum(final_mat[h][a] for h in range(len(final_mat)) for a in range(len(final_mat)) if h + a >= 3)
-        target_over25 = p_over25_mkt if w_mkt <= 0 else w_mkt * p_over25_mkt + (1.0 - w_mkt) * p_o25_model
+        target_over25 = w_ou * p_over25_mkt + (1.0 - w_ou) * p_o25_model
     if inp.goal_dispersion:
         if target_over25 is None:  # keep the over 2.5 that a 1X2-only rake would give
             target_over25 = _over25(_rake_matrix(final_mat, cal_1x2))
