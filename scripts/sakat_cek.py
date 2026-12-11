@@ -2,8 +2,8 @@
 
 Transfermarkt answers direct requests (Python, curl, GitHub runners) with an AWS WAF challenge, so the pages are fetched
 through the Firecrawl API (key: FIRECRAWL_API_KEY, a GitHub secret) and parsed with the existing parsers in
-``quantfoot.data.absences``. Runs in .github/workflows/sakatlar.yml; the daily research reads the files through
-``free_absences.tm_cache_records``.
+``quantfoot.data.absences``. Runs in .github/workflows/sakatlar.yml, on a manual run only since 11 Dec (no schedule);
+the daily research reads the files through ``free_absences.tm_cache_records``.
 
     python scripts/sakat_cek.py                 # leagues with a sharp-priced match in the next 40 h
     python scripts/sakat_cek.py --lig TR1 FR2   # given league codes only

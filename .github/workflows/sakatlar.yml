@@ -1,21 +1,11 @@
 name: sakatlar
 
 # Transfermarkt injury/suspension pages through Firecrawl (Transfermarkt blocks direct requests with an AWS WAF
-# challenge). Only leagues with a sharp-priced match in the next 40 h are fetched (scripts/sakat_cek.py).
-# Results go to data/sakatlar/<code>.json; the local daily research reads them after `git pull`.
-# 11 Ara: with no Firecrawl credits (HTTP 402) the job now warns and stays green instead of failing on every
-# global-odds run. The daily research (AGENTS.md, scripts/gunun_maclari.py) fetches the same pages with the AI
-# session's own tools, so this job is a free head start when credits exist, not the only source.
+# challenge). Results go to data/sakatlar/<code>.json.
+# 11 Ara: the schedule and the run after every global-odds refresh are switched off at the owner's request. Injuries
+# are researched when the daily research runs (AGENTS.md). This job stays for a manual run from the Actions tab.
 
 on:
-  schedule:
-    - cron: "37 3 * * *"   # 06:37 TSİ, before the 08:00 coupon
-  # 11 Ara: GitHub started the cron above 9-15 h late every day (12:31-18:50Z), after the morning coupon. Also run
-  # after each global-odds refresh, which reaches the fresh kick-off list; leagues fetched in the last 8 h are
-  # skipped (scripts/sakat_cek.py REFETCH_H), so the extra runs cost credits only for leagues that are due.
-  workflow_run:
-    workflows: [global-odds]
-    types: [completed]
   workflow_dispatch:
     inputs:
       lig:
@@ -32,7 +22,6 @@ concurrency:
 
 jobs:
   fetch:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
