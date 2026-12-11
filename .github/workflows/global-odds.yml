@@ -9,13 +9,16 @@ name: global-odds
 # Club Elo is attempted after the odds commit and is monitored if missing/stale.
 
 on:
-  # 05:00, 08:00, 17:00 TSİ (Turkey is permanently UTC+3).
-  # 3 Ara: repo private -> 2,000 Actions min/month. 13:00 full run dropped (light runs cover it), light every 2 h.
+  # 05:00, 08:00, 13:00, 17:00 TSİ (Turkey is permanently UTC+3).
+  # 3 Ara: repo was private (2,000 Actions min/month), so the 13:00 full run was dropped.
+  # 11 Ara: repo is public, standard GitHub-hosted runners are free, so the 13:00 full run is back.
+  # If the repo goes private again, drop it to stay under the monthly minutes.
   # Daily: the global bulletin has matches on most days; GitHub cron can lag a few minutes.
   # Manual runs still work (optional light window).
   schedule:
     - cron: "0 2 * * *"   # 05:00 TSİ
     - cron: "0 5 * * *"   # 08:00 TSİ
+    - cron: "0 10 * * *"  # 13:00 TSİ (full fetch: new lines for evening kick-offs)
     - cron: "0 14 * * *"  # 17:00 TSİ
     # 3 Ara: scheduled runs started ~2.5 h late (14:00Z ran 16:24Z), so evening kick-offs missed the 3 h
     # reference-freshness rule. Light refresh every 2 h (Smarkets + Matchbook, matches within 4 h) 12:23-00:23 TSİ;
