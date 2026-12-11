@@ -59,6 +59,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `backtest_karsilastir.py`: modellerin kronolojik walk-forward kıyası (`make backtest`).
 - `backtest_htft.py`: İY/MS dokuz durum için çevrimdışı kıyas.
 - `backtest_score_archive.py`: İY ve MS kesin skor kıyası.
+- `skor_tahmin_olcum.py`: skor tahmini ve beraberlik ölçümü (2019-2022 öğren, 2023+ sına); 2.5 fiyatı yokken MS fiyatından gol katsayıları (`--fit`) → `reports/research/skor_tahmini.md`.
 - `archive_calendar_backtest.py`: arşiv takvim onarımı öncesi/sonrası 1X2.
 - `ilk11_piyasa_testi.py`: ilk 11 fiyata bilgi ekliyor mu.
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.

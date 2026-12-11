@@ -214,7 +214,7 @@ def test_match_without_goal_price_still_gets_half_scores_marked_low_confidence(t
     assert "2.5 fiyatı olmayan 1 maçta düşük güven" in note
     assert len(m.skorlar["iy"]) == 2 and len(m.skorlar["2y"]) == 2 and m.skorlar["dusuk_guven"] is True
     assert not any("Skor" in k for k in m.yari)  # gol pazarı tercih listesine yine girmez
-    assert G.score_line(m.skorlar).endswith("(2.5 fiyatı yok: gol sayısı varsayılan ortalamadan, güven düşük)")
+    assert G.score_line(m.skorlar).endswith("(2.5 fiyatı yok: gol sayısı MS fiyatından türetildi, güven düşük)")
 
 
 def test_stale_match_prices_are_flagged_in_report(tmp_path):
@@ -279,3 +279,51 @@ def test_main_exits_nonzero_when_a_stage_failed_but_still_writes_report(tmp_path
 
     monkeypatch.setattr(G, "run_stages", lambda ctx, *a, **k: [G.Stage("mac_listesi", "tamam", "")])
     assert G.main(["--git-yok", "--cikti", str(tmp_path)]) == 0
+
+
+def _priced_match(tmp_path, fetched="2026-12-11T13:30:00+00:00"):
+    ctx = _ctx(tmp_path, [_ref("Rayo Majadahonda", "Huesca", "2026-12-11T18:00:00+00:00", fetched_utc=fetched)])
+    G.st_mac_listesi(ctx)
+    G.st_kapanis(ctx)
+    m = ctx.matches[0]
+    m.nesine_ad = ["Majadahonda", "Huesca"]
+    m.nesine = {"MS 1": 2.40, "MS X": 3.30, "2.5 Alt": 1.70}
+    m.tercih = {"en_guvenli": {"market": "2.5 Alt", "probability": 0.52, "odds": 1.70, "edge": -0.1},
+                "degerli": [{"market": "MS 1", "probability": 0.47, "odds": 2.40, "edge": 0.13}]}
+    ctx.value_rows = [{"home": "Majadahonda", "away": "Huesca", "selection": "MS 1", "nesine_odds": 2.4, "ev": 0.13}]
+    return ctx, m
+
+
+def test_stale_price_drops_the_pick(tmp_path):
+    ctx, m = _priced_match(tmp_path, fetched="2026-12-11T07:02:00+00:00")  # 7 saat önce: 11 Ara Majadahonda
+    note = G.st_eleme(ctx)
+    assert m.tercih == {} and "eski" in m.elenen[0]["neden"] and "1 maçın" in note
+    assert "Tercih: Pas (fiyat eski)" in G.render(ctx, [])
+
+
+def test_research_contradiction_drops_only_named_picks(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    m.arastirma = {"basliklar": {}, "eksik": [], "celisen": G.celisen_secimler({"celisen_secimler": ["ms 1"]})}
+    G.st_eleme(ctx)
+    assert m.tercih["degerli"] == [] and m.tercih["en_guvenli"]["market"] == "2.5 Alt"
+    assert ctx.value_rows == [] and m.elenen == [{"secim": "MS 1", "neden": "araştırma motorla çelişiyor"}]
+
+
+def test_research_contradiction_all_and_text_forms(tmp_path):
+    assert G.celisen_secimler({"celisen_secimler": "2,5 Üst; MS 2"}) == ["2.5 üst", "ms 2"]
+    assert G.celisen_secimler({"celisen_secimler": ["yok"]}) == [] and G.celisen_secimler(None) == []
+    ctx, m = _priced_match(tmp_path)
+    m.arastirma = {"celisen": ["hepsi"]}
+    G.st_eleme(ctx)
+    assert m.tercih == {"en_guvenli": None, "degerli": []} and ctx.value_rows == []
+
+
+def test_research_template_has_contradiction_field(tmp_path):
+    ctx, _ = _priced_match(tmp_path)
+    tpl = G.research_template(ctx)
+    assert tpl["maclar"][0]["celisen_secimler"] == [] and "celisen_secimler" in tpl["nasil"]
+
+
+def test_score_line_without_goal_price_says_derived():
+    s = {"ms": [{"skor": "1-0", "olasilik": 0.12}], "iy": [], "2y": [], "dusuk_guven": True}
+    assert "MS fiyatından türetildi" in G.score_line(s)

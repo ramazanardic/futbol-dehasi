@@ -1,0 +1,86 @@
+{
+ "egitim": "2019-2022 sezonları",
+ "test": "2023+ sezonları",
+ "test_mac": 18381,
+ "turetilen_katsayi": [
+  -1.7714,
+  -1.9939,
+  -0.4607
+ ],
+ "tablolar": {
+  "fiyatli": {
+   "log_loss": 2.8687,
+   "top1": 0.1361,
+   "top3": 0.3468,
+   "gol_tahmin": 2.7137,
+   "gol_gercek": 2.7287,
+   "iy_top1": 0.3001,
+   "iy_top2": 0.5164,
+   "iy_beraberlik_tahmin": 0.4073,
+   "iy_beraberlik_gercek": 0.4056
+  },
+  "sabit_265": {
+   "log_loss": 2.8982,
+   "top1": 0.1298,
+   "top3": 0.3409,
+   "gol_tahmin": 2.6345,
+   "gol_gercek": 2.7287,
+   "iy_top1": 0.2965,
+   "iy_top2": 0.5162,
+   "iy_beraberlik_tahmin": 0.4114,
+   "iy_beraberlik_gercek": 0.4056
+  },
+  "turetilen": {
+   "log_loss": 2.8761,
+   "top1": 0.1349,
+   "top3": 0.3457,
+   "gol_tahmin": 2.6895,
+   "gol_gercek": 2.7287,
+   "iy_top1": 0.2998,
+   "iy_top2": 0.517,
+   "iy_beraberlik_tahmin": 0.4092,
+   "iy_beraberlik_gercek": 0.4056
+  }
+ },
+ "ust25_log_loss": {
+  "fiyat": 0.6745,
+  "turetilen": 0.6782,
+  "sabit_265": 0.6901
+ },
+ "ms_beraberlik": {
+  "tahmin": 0.2565,
+  "gercek": 0.2629,
+  "dilimler": [
+   {
+    "aralik": "0.00-0.22",
+    "mac": 3334,
+    "tahmin": 0.1716,
+    "gercek": 0.1788
+   },
+   {
+    "aralik": "0.22-0.25",
+    "mac": 2967,
+    "tahmin": 0.2372,
+    "gercek": 0.2363
+   },
+   {
+    "aralik": "0.25-0.28",
+    "mac": 5753,
+    "tahmin": 0.2656,
+    "gercek": 0.2686
+   },
+   {
+    "aralik": "0.28-0.31",
+    "mac": 4537,
+    "tahmin": 0.2931,
+    "gercek": 0.3123
+   },
+   {
+    "aralik": "0.31-1.00",
+    "mac": 1790,
+    "tahmin": 0.3247,
+    "gercek": 0.3201
+   }
+  ]
+ }
+}

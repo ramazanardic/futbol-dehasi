@@ -22,12 +22,17 @@ neden eksik kaldığını yazar. Rapor yine yazılır ama komut 1 koduyla çıka
   8. korner_kart    piyasa bilgili korner/kart modeli (Model tahmini)
   9. kadro_haber    doğrulanmış yeni sakat/cezalı haberleri
  10. arastirma      arastirma.json'daki web araştırmasını maçlara bağlar; boş başlıkları sayar
- 11. tam_dosya      --tam-dosya N ve API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası (scripts/tam_analiz.py)
- 12. rapor          rapor.md + rapor.json; arastirma.json yoksa ya da yeni maç varsa şablonu yazar/tamamlar
+ 11. eleme          fiyatı eski maçın tercihini ve araştırmanın ters düştüğü seçimleri çıkarır
+ 12. tam_dosya      --tam-dosya N ve API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası (scripts/tam_analiz.py)
+ 13. rapor          rapor.md + rapor.json; arastirma.json yoksa ya da yeni maç varsa şablonu yazar/tamamlar
 
 Skor tahmini (5. adımda): Yarı Motoru'nun skor tablosundan (Kapanış Motoru tablosu + skor hücresi düzeltmesi) en olası
-3 maç sonu, 2 ilk yarı ve 2 ikinci yarı skoru. 2.5 fiyatı olmayan maçta gol sayısı varsayılan ortalamadan gelir; skorlar
-yine yazılır ama "düşük güven" diye işaretlenir.
+3 maç sonu, 2 ilk yarı ve 2 ikinci yarı skoru. 2.5 fiyatı olmayan maçta gol sayısı MS fiyatındaki beraberlik oranından
+türetilir (kapanis_motoru.implied_over25); skorlar yazılır ama "düşük güven" diye işaretlenir.
+
+Tercih eleme (araştırmadan sonra): fiyatı TAZE_FIYAT_SA'dan eski maçta tercih verilmez (değer listesine de girmez);
+araştırma kaydının ``celisen_secimler`` alanında yazılı seçim ("hepsi" ise maçın tüm seçimleri) tercih ve değer
+listesinden çıkarılır. Neden: 11 Aralık'ta sabahki eski fiyatla ve araştırmanın ters düştüğü bir seçim listede kaldı.
 
 Fiyat tazeliği: fiyatlar GitHub Actions'ta oran-tazele işiyle (yarım saatte bir) yenilenir. Fiyatı TAZE_FIYAT_SA'dan eski
 maçlar raporda işaretlenir; yenilemek için ``gh workflow run oran-tazele.yml`` çalıştırılıp birkaç dakika sonra komut
@@ -130,6 +135,8 @@ class Match:
     tercih: dict[str, Any] = field(default_factory=dict)
     skorlar: dict[str, Any] = field(default_factory=dict)
     arastirma: dict[str, Any] = field(default_factory=dict)
+    nesine_ad: list[str] = field(default_factory=list)  # bültendeki ev, dep adı (değer listesiyle eşleşme için)
+    elenen: list[dict[str, str]] = field(default_factory=list)  # tercihten çıkarılan seçimler ve nedeni
     notlar: list[str] = field(default_factory=list)
 
     @property
@@ -510,7 +517,7 @@ def score_line(s: dict[str, Any]) -> str:
     text = " · ".join(p for p in (part("MS", s.get("ms") or []), part("İY", s.get("iy") or []),
                                   part("2Y", s.get("2y") or [])) if p)
     if s.get("dusuk_guven"):
-        text += " (2.5 fiyatı yok: gol sayısı varsayılan ortalamadan, güven düşük)"
+        text += " (2.5 fiyatı yok: gol sayısı MS fiyatından türetildi, güven düşük)"
     return text
 
 
@@ -530,7 +537,8 @@ def st_deger(ctx: Ctx) -> str:
     refs = nd.load_references(ctx.args.referans)
     from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
-    ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now, dislanan=dislanan_ligler())
+    # Değer listesi yalnız taze keskin fiyatla: eski fiyat maça kadar kaçabilir (11 Ara: MS 1 1,95 -> 2,91).
+    ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now, dislanan=dislanan_ligler(), max_age_h=TAZE_FIYAT_SA)
     paired = 0
     for m in ctx.matches:
         best, score = None, 0.0
@@ -543,6 +551,7 @@ def st_deger(ctx: Ctx) -> str:
         if best is None or score < nd.MIN_NAME_SCORE:
             continue
         paired += 1
+        m.nesine_ad = [str(best.get("home") or ""), str(best.get("away") or "")]
         m.nesine = {NESINE_TO_MOTOR[k]: v for k, v in (best.get("odds") or {}).items() if k in NESINE_TO_MOTOR}
         if m.kapanis and m.nesine:
             picks = select_picks(m.kapanis, m.nesine, min_odds=MIN_ODDS)
@@ -650,7 +659,8 @@ def st_arastirma(ctx: Ctx) -> str:
         m.arastirma = {"basliklar": filled,
                        "eksik": [k for k in ARASTIRMA_BASLIKLARI if k not in filled],
                        "yorum": str((e or {}).get("yorum") or "").strip(),
-                       "kaynaklar": [str(x) for x in (e or {}).get("kaynaklar") or [] if _filled(x)]}
+                       "kaynaklar": [str(x) for x in (e or {}).get("kaynaklar") or [] if _filled(x)],
+                       "celisen": celisen_secimler(e)}
         if not filled:
             empty += 1
         elif m.arastirma["eksik"]:
@@ -675,17 +685,75 @@ def research_template(ctx: Ctx, old: dict | None = None) -> dict:
             "id": m.key, "mac": f"{m.home} - {m.away}", "baslama_tsi": f"{m.ko.astimezone(TSI):%d.%m %H:%M}",
             "lig": m.league or "", "motor": motor,
             "arastirma": {k: "" for k in ARASTIRMA_BASLIKLARI},
-            "yorum": "", "kaynaklar": [],
+            "yorum": "", "celisen_secimler": [], "kaynaklar": [],
         })
     return {
         "tarih": ctx.day.isoformat(),
         "nasil": ("Her maçın her başlığını kendi web arama/okuma aracınla araştır ve kısa, somut yaz (sayı, tarih, "
                   "isim). Bulamadığına \"bulunamadı\" yaz; asla uydurma. Kaynakları 'site - sayfa adresi - tarih' "
                   "olarak ekle. 'yorum': araştırma motorun olasılıklarını destekliyor mu, hangi yöne çekiyor. "
+                  "'celisen_secimler': araştırmanın açıkça ters düştüğü seçimler (ör. [\"MS 1\"], [\"2.5 Üst\"]; "
+                  "maçın tamamıysa [\"hepsi\"]); bunlar tercihten çıkarılır. Destekliyor ya da belirsizse boş bırak. "
                   "Sonra komutu tekrar çalıştır; rapor araştırmayla birleşir."),
         "basliklar": {k: f"{label}: {hint}" for k, (label, hint) in ARASTIRMA_BASLIKLARI.items()},
         "maclar": entries,
     }
+
+
+HEPSI = {"hepsi", "tümü", "tumu", "tum", "tüm", "all"}
+
+
+def _secim_anahtari(name: Any) -> str:
+    """Seçim adını karşılaştırmak için sadeleştirir: "2,5 Üst" -> "2.5 üst", " ms  1 " -> "ms 1"."""
+    return " ".join(str(name or "").replace(",", ".").lower().split())
+
+
+def celisen_secimler(entry: dict | None) -> list[str]:
+    """Araştırma kaydının ``celisen_secimler`` alanı (liste ya da virgüllü metin); boş/eksikse []."""
+    raw = (entry or {}).get("celisen_secimler")
+    items = raw.split(";") if isinstance(raw, str) else raw if isinstance(raw, list) else []
+    return [_secim_anahtari(x) for x in items if _filled(x) and str(x).strip().lower() not in ("yok", "-")]
+
+
+def _celisiyor(market: Any, celisen: list[str]) -> bool:
+    return bool(celisen) and (any(c in HEPSI for c in celisen) or _secim_anahtari(market) in celisen)
+
+
+def st_eleme(ctx: Ctx) -> str:
+    """Fiyatı eski maçın tercihini ve araştırmanın ters düştüğü seçimleri tercihten ve değer listesinden çıkarır."""
+    _need_matches(ctx)
+    stale = {id(m) for m in stale_matches(ctx)}
+    n_stale = n_celiski = 0
+    for m in ctx.matches:
+        celisen = (m.arastirma or {}).get("celisen") or []
+        if id(m) in stale:
+            age = m.price_age_h(ctx.now)
+            neden = (f"fiyat {age:.1f} sa eski" if age is not None else "fiyatın zaman damgası yok") + \
+                f" (sınır {TAZE_FIYAT_SA:g} sa); taze fiyatla yeniden çalıştır"
+            if m.tercih:
+                m.elenen.append({"secim": "tüm tercihler", "neden": neden})
+                m.tercih = {}
+                n_stale += 1
+        elif celisen and m.tercih:
+            safest, value = m.tercih.get("en_guvenli"), m.tercih.get("degerli") or []
+            keep = [p for p in value if not _celisiyor(p["market"], celisen)]
+            gone = [p["market"] for p in value if _celisiyor(p["market"], celisen)]
+            if safest and _celisiyor(safest["market"], celisen):
+                gone.append(safest["market"])
+                safest = None
+            if gone:
+                m.elenen += [{"secim": g, "neden": "araştırma motorla çelişiyor"} for g in dict.fromkeys(gone)]
+                n_celiski += 1
+            m.tercih = {"en_guvenli": safest, "degerli": keep}
+        if celisen and m.nesine_ad:
+            before = len(ctx.value_rows)
+            ctx.value_rows = [r for r in ctx.value_rows
+                              if not ([str(r.get("home")), str(r.get("away"))] == m.nesine_ad
+                                      and _celisiyor(r.get("selection"), celisen))]
+            if len(ctx.value_rows) < before and not any(e["neden"].startswith("araştırma") for e in m.elenen):
+                m.elenen.append({"secim": "değer listesi", "neden": "araştırma motorla çelişiyor"})
+                n_celiski += 1
+    return f"eski fiyatlı {n_stale} maçın tercihi, araştırmayla çelişen {n_celiski} maçın seçimi çıkarıldı"
 
 
 def st_tam_dosya(ctx: Ctx) -> str:
@@ -819,7 +887,11 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             offers = " · ".join(f"{k} {v:.2f}" for k, v in m.nesine.items())
             lines.append(f"- Nesine: {offers}")
             safest, value = m.tercih.get("en_guvenli"), m.tercih.get("degerli") or []
-            if value:
+            if m.elenen:
+                lines.append("- Tercihten çıkarılan: " + "; ".join(f"{e['secim']} ({e['neden']})" for e in m.elenen))
+            if m.elenen and not m.tercih:
+                lines.append("- Tercih: Pas (fiyat eski).")
+            elif value:
                 lines.append("- Tercih (değerli): " + "; ".join(
                     f"{p['market']} @ {p['odds']:.2f} (olasılık {_pct(p['probability'])}, avantaj "
                     f"%{100 * p['edge']:.1f})" for p in value))
@@ -867,7 +939,7 @@ STAGES: list[tuple[str, Callable[[Ctx], str]]] = [
     ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakatlar", st_sakatlar),
     ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger),
     ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart), ("kadro_haber", st_kadro_haber),
-    ("arastirma", st_arastirma), ("tam_dosya", st_tam_dosya),
+    ("arastirma", st_arastirma), ("eleme", st_eleme), ("tam_dosya", st_tam_dosya),
 ]
 
 

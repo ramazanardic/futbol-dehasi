@@ -10,6 +10,7 @@ import pytest
 
 from quantfoot.models.kapanis_motoru import (
     devig_power_batch,
+    implied_over25,
     market_probabilities,
     predict_from_odds,
     raise_btts,
@@ -139,3 +140,19 @@ def test_kickoff_with_seconds_is_parsed():
     row = pd.Series({"MatchDate": pd.Timestamp("2024-03-02"), "MatchTime": "15:00:00"})
     kickoff, _ = _available_clocks(type("R", (), row.to_dict())())
     assert kickoff == pd.Timestamp("2024-03-02 15:00")
+
+
+def test_no_goal_price_reads_the_total_from_the_draw_price():
+    # Without an over/under price the grid takes its 2.5 line from the 1X2 price: a dearer draw means more goals,
+    # a lopsided match too; with implied_total=False the old fixed 2.65 goals stay available.
+    p = devig_power_batch(np.array([[2.6, 2.9, 3.1], [2.1, 3.4, 3.6], [1.3, 5.5, 10.0]]))
+    over = implied_over25(p)
+    assert over[0] < over[1] < over[2]
+    grid = market_probabilities(score_grid_from_market(p, None))
+    assert np.allclose(grid["2.5 Üst"], over, atol=1e-4)
+    assert np.allclose(grid["MS X"], p[:, 1], atol=1e-6)
+    fixed = score_grid_from_market(p, None, implied_total=False)
+    goals = np.arange(11)[:, None] + np.arange(11)[None, :]
+    assert np.allclose((fixed * goals).sum(axis=(1, 2)), 2.65, atol=0.08)
+    priced = market_probabilities(score_grid_from_market(p, np.array([0.55, 0.55, 0.55])))
+    assert np.allclose(priced["2.5 Üst"], 0.55, atol=1e-4)  # a real price always wins
