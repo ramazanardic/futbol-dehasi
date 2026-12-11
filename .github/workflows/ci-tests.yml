@@ -42,3 +42,25 @@ jobs:
         run: |
           npm run lint
           npm test
+
+  repo-size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - name: Guard tracked file sizes (GitHub rejects pushes with files over 100 MB)
+        run: |
+          # data/matches.csv is ~51 MB and grows with every archive update; warn early, fail before GitHub does.
+          fail=0
+          while IFS= read -r -d '' f; do
+            [ -f "$f" ] || continue
+            size=$(stat -c%s "$f")
+            mb=$(( size / 1048576 ))
+            if [ "$size" -gt $(( 90 * 1048576 )) ]; then
+              echo "::error file=$f::$f is ${mb} MB; GitHub refuses files over 100 MB. Compress or split it."
+              fail=1
+            elif [ "$size" -gt $(( 50 * 1048576 )) ]; then
+              echo "::warning file=$f::$f is ${mb} MB (GitHub warns at 50 MB, rejects at 100 MB)."
+            fi
+          done < <(git ls-files -z)
+          exit $fail
