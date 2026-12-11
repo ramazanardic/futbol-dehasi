@@ -518,7 +518,9 @@ def load_international_history(
                                 "home_score": hg,
                                 "away_score": ag,
                                 "tournament": (ev.get("season") or {}).get("slug", "ESPN Sync"),
-                                "neutral": False,
+                                # ESPN tarafsız sahayı competitions[].neutralSite ile verir; milli maçların
+                                # ~%35'i tarafsız sahada (2022+), ev avantajı bu maçlarda yok sayılmalı.
+                                "neutral": bool(comp.get("neutralSite")),
                             }
                         )
             if extra_rows:

@@ -45,6 +45,7 @@ from quantfoot.strategy.kelly import (
     optimize_correlated_kelly,
 )
 from quantfoot.strategy.value import bayesian_log_odds_blend, evaluate_1x2_value, evaluate_multimarket_value
+from quantfoot.strategy.bahis_miktari import GUN_TAVAN, SECIM_TAVAN
 
 
 def _resolve_team_name(name: str, known_teams: list[str]) -> str:
@@ -476,7 +477,7 @@ def _score_live_fixture(
     else:
         match_key = f"{fx.home_team} vs {fx.away_team}"
         for mkt, sel, p_val, o_val, ev, p_std, has_warn in match_opps:
-            stake = baker_mchale_kelly_fraction(p_val, o_val, prob_std=p_std, multiplier=args.kelly_mult, max_stake=0.03)
+            stake = baker_mchale_kelly_fraction(p_val, o_val, prob_std=p_std, multiplier=args.kelly_mult, max_stake=SECIM_TAVAN)
             print(
                 f"  +EV [{mkt:9s}] {sel:34s} | P={p_val:.1%} (±{p_std:.1%}) | "
                 f"Odds={o_val:.3f} | EV={ev*100:+5.2f}% | BM-Kelly={stake*100:.2f}%"
@@ -661,8 +662,8 @@ def _cmd_slate(args: argparse.Namespace) -> None:
             odds=[x["odds"] for x in top],
             corr_matrix=corr,
             multiplier=args.kelly_mult,
-            max_per_bet=0.03,
-            max_total=0.15,
+            max_per_bet=SECIM_TAVAN,
+            max_total=GUN_TAVAN,
         )
         print("\n=== Slate Correlated Fractional Kelly Portfolio ===")
         for item, f_frac in zip(top, res["fractions"]):
@@ -914,8 +915,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pf = sub.add_parser("portfolio", help="Optimize simultaneous correlated Kelly stakes from JSON")
     p_pf.add_argument("--bets-json", required=True, help="Path to JSON file with bets and correlation_matrix")
     p_pf.add_argument("--kelly-mult", type=float, default=0.25)
-    p_pf.add_argument("--max-stake", type=float, default=0.03)
-    p_pf.add_argument("--max-total", type=float, default=0.15)
+    p_pf.add_argument("--max-stake", type=float, default=SECIM_TAVAN)
+    p_pf.add_argument("--max-total", type=float, default=GUN_TAVAN)
     p_pf.add_argument("--bankroll", type=float, default=1000.0)
     p_pf.set_defaults(func=_cmd_portfolio)
 

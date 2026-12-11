@@ -31,6 +31,7 @@ from quantfoot.models.pyramid import PYRAMID_DIVISIONS
 from quantfoot.models.ratings import CausalRatingEngine
 from quantfoot.strategy.clv_filter import CLVPreservationFilter
 from quantfoot.strategy.kelly import baker_mchale_kelly_fraction
+from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
 
 def _evaluate_selection_strategy(
@@ -41,7 +42,7 @@ def _evaluate_selection_strategy(
     min_odds: float,
     max_odds: float,
     kelly_mult: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
 ) -> dict[str, object]:
     ev_mat = probs_mat * odds_mat - 1.0
     best_c = np.argmax(ev_mat, axis=1)
@@ -78,7 +79,7 @@ def _evaluate_masked_bm_kelly(
     mask: np.ndarray,
     prob_std: np.ndarray | float = 0.012,
     kelly_mult: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
     initial_bankroll: float = 1000.0,
 ) -> dict[str, object]:
     sel_won = won[mask]
@@ -145,7 +146,7 @@ def _evaluate_joint_portfolio(
     max_odds_ou: float = 3.00,
     min_odds: float = 1.25,
     kelly_mult: float = 0.25,
-    max_stake: float = 0.03,
+    max_stake: float = SECIM_TAVAN,
     same_match_corr_damp: float = 0.85,
     prob_std: float = 0.01,
     initial_bankroll: float = 1000.0,

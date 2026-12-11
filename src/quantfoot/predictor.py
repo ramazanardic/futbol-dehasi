@@ -32,6 +32,7 @@ from quantfoot.models.xg_dixon_coles import (
     derive_markets_from_matrix,
     score_matrix,
 )
+from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
 
 @dataclass(frozen=True)
@@ -542,7 +543,7 @@ def predict_match(
             fund_edge_pp = p_fund - p_mkt
             ev = p_cal * odds_val - 1.0
             full_kelly = max(0.0, ev / max(0.01, odds_val - 1.0))
-            q_kelly = min(0.05, 0.25 * full_kelly)
+            q_kelly = min(SECIM_TAVAN, 0.25 * full_kelly)
             edge_rows[side] = {
                 "odds": round(odds_val, 3),
                 "market_prob": round(p_mkt, 4),
