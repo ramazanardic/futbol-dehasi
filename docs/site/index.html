@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futbol Dehası</title>
+<meta name="description" content="Futbol Dehası: saf olasılık odaklı, açık kaynak futbol maç tahmin motoru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--zemin:#FFFFFF;--mur:#0B0F1A;--lac:#1F3BFF;--lac-acik:#C9D0FF;--risk:#E0007A;--ikincil:#8A90A2;--iz:#C9CCD6;--panel:#F4F5F8;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--zemin:#0B0F1A;--mur:#FFFFFF;--lac:#5B72FF;--lac-acik:#1C2550;--risk:#FF3D9A;--ikincil:#8A90A2;--iz:#3A4050;--panel:#131826}}
+:root[data-theme="dark"]{--zemin:#0B0F1A;--mur:#FFFFFF;--lac:#5B72FF;--lac-acik:#1C2550;--risk:#FF3D9A;--ikincil:#8A90A2;--iz:#3A4050;--panel:#131826}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--zemin);color:var(--mur);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.k{max-width:1080px;margin:0 auto;padding:0 16px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ikincil)}
+</style>
+</head>
+<body>
+<header>
+  <div class="k" style="display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;gap:12px;flex-wrap:wrap">
+    <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+      <span aria-hidden="true" style="display:flex;gap:4px"><span style="width:10px;height:28px;background:var(--mur)"></span><span style="width:10px;height:28px;background:var(--lac)"></span><span style="width:10px;height:28px;background:var(--risk)"></span></span>
+      <span style="font-weight:800;font-size:20px;letter-spacing:-.02em">FUTBOL DEHASI</span>
+    </a>
+    <a href="https://github.com/ramazanardic/futbol-dehasi" style="font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid var(--mur);border-radius:999px;padding:8px 16px 6px">GitHub</a>
+  </div>
+  <div class="k"><div style="height:2px;background:var(--mur)"></div></div>
+  <div class="k" style="padding-top:48px;padding-bottom:56px">
+    <div style="font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--risk)">Açık kaynak · Futbol tahmin motoru</div>
+    <h1 style="font-weight:800;font-size:clamp(40px,8vw,88px);line-height:1.02;letter-spacing:-.04em;margin:16px 0 20px">Her maç için<br>en güvenilir olasılık.</h1>
+    <p style="font-size:clamp(17px,2.2vw,21px);max-width:640px;margin:0 0 28px;color:var(--mur)">Futbol Dehası, bürodan ve kupon kurallarından bağımsız çalışan bir maç tahmin motoru. Skor tablosunu kurar, tüm pazarları aynı tablodan çıkarır ve her sonucu geçmiş maçlarla ölçer.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="https://github.com/ramazanardic/futbol-dehasi" style="background:var(--lac);color:#FFFFFF;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px">Kodu incele</a>
+      <a href="#baslangic" style="border:2px solid var(--mur);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px">Hızlı başlangıç</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.sayilar{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--mur);border-bottom:2px solid var(--mur)}
+.sayilar>div{padding:24px 16px 22px 0}
+.sayilar>div+div{border-left:2px solid var(--iz);padding-left:16px}
+.sayilar>div:nth-child(3){border-left:none;padding-left:0;border-top:2px solid var(--iz)}
+.sayilar>div:nth-child(4){border-top:2px solid var(--iz)}
+.sayi{font-weight:800;font-size:clamp(36px,6vw,60px);line-height:1;letter-spacing:-.04em}
+@media(min-width:760px){.sayilar{grid-template-columns:repeat(4,1fr)}.sayilar>div:nth-child(3){border-left:2px solid var(--iz);padding-left:16px;border-top:none}.sayilar>div:nth-child(4){border-top:none}}
+</style>
+<section class="k" aria-label="Rakamlar">
+  <div class="sayilar">
+    <div><div class="sayi">655B+</div><div class="mono" style="margin-top:10px">Arşivdeki kulüp maçı</div></div>
+    <div><div class="sayi" style="color:var(--lac)">100+</div><div class="mono" style="margin-top:10px">Günlük takip edilen lig</div></div>
+    <div><div class="sayi">48.502</div><div class="mono" style="margin-top:10px">Denetimde koşulan maç</div></div>
+    <div><div class="sayi" style="color:var(--risk)">5</div><div class="mono" style="margin-top:10px">Birlikte çalışan model</div></div>
+  </div>
+</section>
+
+<style>
+.bolum{padding-top:72px}
+.baslik{font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 28px}
+.izgara{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.izgara{grid-template-columns:repeat(3,1fr)}}
+.kart{border:2px solid var(--mur);padding:22px;border-radius:4px}
+.kart h3{font-weight:800;font-size:22px;letter-spacing:-.02em;margin:14px 0 8px}
+.kart p{margin:0;font-size:16px}
+.cizgi{width:56px;height:8px}
+</style>
+<section class="k bolum" id="nasil">
+  <div class="mono">Nasıl çalışır</div>
+  <h2 class="baslik">Veriden kupona değil,<br>veriden olasılığa.</h2>
+  <div class="izgara">
+    <div class="kart"><div class="cizgi" style="background:var(--mur)"></div><h3>1. Veri</h3><p>655 binden fazla maçlık arşiv, günlük fikstürler, şut tabanlı xG, sakat ve cezalı listeleri, keskin piyasa fiyatları.</p></div>
+    <div class="kart"><div class="cizgi" style="background:var(--lac)"></div><h3>2. Modeller</h3><p>Dixon-Coles, Bivariate Poisson, GAS-Poisson, Pi-Ratings ve piyasa türevli reyting aynı maçı ayrı ayrı okur.</p></div>
+    <div class="kart"><div class="cizgi" style="background:var(--risk)"></div><h3>3. Füzyon</h3><p>Ağırlıklar her ligde geçmişe sızmadan, kronolojik testle öğrenilir. Sonuç tek bir skor tablosudur.</p></div>
+  </div>
+</section>
+
+<style>
+.pazar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--iz)}
+.pazar:first-child{border-top:2px solid var(--mur)}
+.pazar b{font-weight:800;font-size:clamp(20px,3vw,26px);letter-spacing:-.02em}
+.etiket{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px 4px;white-space:nowrap}
+</style>
+<section class="k bolum" id="pazarlar">
+  <div class="mono">Pazarlar</div>
+  <h2 class="baslik">Tek skor tablosu,<br>bütün pazarlar.</h2>
+  <div>
+    <div class="pazar"><div><b>İY/MS dönüşleri</b><div class="mono" style="margin-top:6px">2/1 · 1/2 · 1/0 · 0/1 · 2/0 · 0/2</div></div><span class="etiket" style="background:var(--risk);color:#FFFFFF">Yüksek oran</span></div>
+    <div class="pazar"><div><b>Devre skorları</b><div class="mono" style="margin-top:6px">İlk yarı ve ikinci yarı ayrı ayrı</div></div><span class="etiket" style="background:var(--risk);color:#FFFFFF">Yüksek oran</span></div>
+    <div class="pazar"><div><b>İki yarıda KG ve 5.5 Üst</b><div class="mono" style="margin-top:6px">Açık maç senaryoları</div></div><span class="etiket" style="background:var(--risk);color:#FFFFFF">Yüksek oran</span></div>
+    <div class="pazar"><div><b>Maç sonucu ve Alt/Üst</b><div class="mono" style="margin-top:6px">1X2 · 2.5 Alt/Üst · KG</div></div><span class="etiket" style="background:var(--lac);color:#FFFFFF">Temel</span></div>
+    <div class="pazar"><div><b>Korner ve kart beklentisi</b><div class="mono" style="margin-top:6px">İstatistiği olan liglerde</div></div><span class="etiket" style="border:2px solid var(--mur)">Ek</span></div>
+  </div>
+</section>
+
+<section class="k bolum" id="olcum">
+  <div class="mono">Ölçülen performans</div>
+  <h2 class="baslik">Söz değil, ölçüm.</h2>
+  <div class="izgara">
+    <div style="background:var(--panel);padding:22px;border-radius:4px"><div class="sayi" style="font-size:44px">15.477</div><p style="margin:10px 0 0">22 ligde, 2023/24 ve 2024/25 sezonlarında her model Pinnacle kapanışına karşı tek tek sınandı.</p></div>
+    <div style="background:var(--panel);padding:22px;border-radius:4px"><div class="sayi" style="font-size:44px;color:var(--lac)">%3,4 → %1,7</div><p style="margin:10px 0 0">Fiyatı olmayan maçlarda piyasa türevli reyting, kapanış fiyatına olan farkı yarıya indirdi.</p></div>
+    <div style="background:var(--panel);padding:22px;border-radius:4px"><div class="sayi" style="font-size:44px;color:var(--risk)">%2,81</div><p style="margin:10px 0 0">2/1 dönüşü için motorun tahmini. Arşivde gerçekleşen oran %2,88.</p></div>
+  </div>
+  <p class="mono" style="margin-top:16px;text-transform:none;letter-spacing:.02em">Tüm raporlar repodaki reports/research klasöründe, yeniden üretme komutlarıyla birlikte.</p>
+</section>
+
+<style>
+pre{background:var(--mur);color:var(--zemin);font-family:var(--mono);font-size:14px;line-height:1.6;padding:20px;border-radius:4px;overflow-x:auto;margin:0}
+pre .y{color:var(--ikincil)}
+</style>
+<section class="k bolum" id="baslangic">
+  <div class="mono">Hızlı başlangıç</div>
+  <h2 class="baslik">Günün maçları,<br>tek komut.</h2>
+  <pre><span class="y"># Kurulum</span>
+pip install -c requirements-lock.txt -e . pytest ruff
+
+<span class="y"># Günün tüm maçları → tahminler/gunluk/&lt;tarih&gt;/rapor.md</span>
+python scripts/gunun_maclari.py
+
+<span class="y"># Web terminali (http://localhost:3000/terminal/)</span>
+npm start</pre>
+  <p style="margin:16px 0 0">Herhangi bir yapay zekâ aracında “bugün oynanacak tüm maçları araştır” demek de yeterli. Adımlar AGENTS.md dosyasında.</p>
+</section>
+
+<style>
+.belgeler{display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--mur)}
+@media(min-width:760px){.belgeler{grid-template-columns:1fr 1fr}}
+.belgeler a{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:2px solid var(--iz);text-decoration:none;font-weight:700;font-size:18px}
+@media(min-width:760px){.belgeler a:nth-child(odd){padding-right:24px}.belgeler a:nth-child(even){padding-left:24px;border-left:2px solid var(--iz)}}
+.belgeler a span{color:var(--lac)}
+</style>
+<section class="k bolum" id="belgeler">
+  <div class="mono">Belgeler</div>
+  <h2 class="baslik">Derinlemesine.</h2>
+  <div class="belgeler">
+    <a href="https://github.com/ramazanardic/futbol-dehasi/blob/main/docs/SISTEM_HARITASI.md">Sistem haritası <span>→</span></a>
+    <a href="https://github.com/ramazanardic/futbol-dehasi/blob/main/docs/REHBER.md">Kullanım rehberi <span>→</span></a>
+    <a href="https://github.com/ramazanardic/futbol-dehasi/blob/main/docs/MIMARI_VE_MODELLER.md">Mimari ve modeller <span>→</span></a>
+    <a href="https://github.com/ramazanardic/futbol-dehasi/blob/main/docs/markets.md">Pazar tanımları <span>→</span></a>
+  </div>
+</section>
+
+<footer class="k" style="padding-top:72px;padding-bottom:40px">
+  <div style="height:2px;background:var(--mur)"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:20px">
+    <span style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="display:flex;gap:3px"><span style="width:7px;height:18px;background:var(--mur)"></span><span style="width:7px;height:18px;background:var(--lac)"></span><span style="width:7px;height:18px;background:var(--risk)"></span></span><span style="font-weight:800">FUTBOL DEHASI</span></span>
+    <span class="mono" style="text-transform:none;letter-spacing:.02em">Tahminler olasılıktır, kesinlik değildir. 18 yaş altı için değildir.</span>
+  </div>
+</footer>
+</body>
+</html>
