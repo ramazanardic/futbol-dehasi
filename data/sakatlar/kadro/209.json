@@ -1,0 +1,564 @@
+{
+ "club_id": "209",
+ "ok": true,
+ "max_minutes": 4301,
+ "num1_gk": "Santiago Beltrán",
+ "top_scorers": [
+  {
+   "name": "Sebastián Driussi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 31,
+   "goals": 10,
+   "assists": 0,
+   "minutes": 1859,
+   "min_pct": 43.2
+  },
+  {
+   "name": "Ángel Correa",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 9,
+   "assists": 3,
+   "minutes": 1670,
+   "min_pct": 38.8
+  },
+  {
+   "name": "Gonzalo Montiel",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 36,
+   "goals": 8,
+   "assists": 5,
+   "minutes": 3078,
+   "min_pct": 71.6
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Tomás Galván",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 46,
+   "goals": 7,
+   "assists": 6,
+   "minutes": 3429,
+   "min_pct": 79.7
+  },
+  {
+   "name": "Gonzalo Montiel",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 36,
+   "goals": 8,
+   "assists": 5,
+   "minutes": 3078,
+   "min_pct": 71.6
+  },
+  {
+   "name": "Juan Fernando Quintero",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 4,
+   "assists": 4,
+   "minutes": 948,
+   "min_pct": 22.0
+  }
+ ],
+ "players": [
+  {
+   "name": "Santiago Beltrán",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 48,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 4301,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Ezequiel Centurión",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Franco Armani",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 135,
+   "min_pct": 3.1
+  },
+  {
+   "name": "Franco Jaroszewicz",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Francisco Ortega",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 647,
+   "min_pct": 15.0
+  },
+  {
+   "name": "Lautaro Rivero",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 33,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 2788,
+   "min_pct": 64.8
+  },
+  {
+   "name": "Gonzalo Montiel",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 36,
+   "goals": 8,
+   "assists": 5,
+   "minutes": 3078,
+   "min_pct": 71.6
+  },
+  {
+   "name": "Lucas Martínez Quarta",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 41,
+   "goals": 3,
+   "assists": 3,
+   "minutes": 3466,
+   "min_pct": 80.6
+  },
+  {
+   "name": "Tobías Ramírez",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 45,
+   "min_pct": 1.0
+  },
+  {
+   "name": "Juan Carlos Portillo",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 7,
+   "min_pct": 0.2
+  },
+  {
+   "name": "Matías Viña",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 887,
+   "min_pct": 20.6
+  },
+  {
+   "name": "Paulo Díaz",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 379,
+   "min_pct": 8.8
+  },
+  {
+   "name": "Giovanni González",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 442,
+   "min_pct": 10.3
+  },
+  {
+   "name": "Fabricio Bustos",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 702,
+   "min_pct": 16.3
+  },
+  {
+   "name": "Marcos Acuña",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 32,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 2276,
+   "min_pct": 52.9
+  },
+  {
+   "name": "Nicolás Otamendi",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 21,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1878,
+   "min_pct": 43.7
+  },
+  {
+   "name": "Germán Pezzella",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 507,
+   "min_pct": 11.8
+  },
+  {
+   "name": "Facundo González",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 511,
+   "min_pct": 11.9
+  },
+  {
+   "name": "Ulises Giménez",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 109,
+   "min_pct": 2.5
+  },
+  {
+   "name": "Valentín Lucero",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 18,
+   "min_pct": 0.4
+  },
+  {
+   "name": "Agustín Obregón",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Thiago Almada",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 17,
+   "goals": 5,
+   "assists": 2,
+   "minutes": 1290,
+   "min_pct": 30.0
+  },
+  {
+   "name": "Tobías Andrada",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 18,
+   "goals": 2,
+   "assists": 2,
+   "minutes": 1406,
+   "min_pct": 32.7
+  },
+  {
+   "name": "Aníbal Moreno",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 33,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 2796,
+   "min_pct": 65.0
+  },
+  {
+   "name": "Kendry Páez",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 461,
+   "min_pct": 10.7
+  },
+  {
+   "name": "Mauro Arambarri",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 213,
+   "min_pct": 5.0
+  },
+  {
+   "name": "Kevin Castaño",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 220,
+   "min_pct": 5.1
+  },
+  {
+   "name": "Fausto Vera",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 34,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 2485,
+   "min_pct": 57.8
+  },
+  {
+   "name": "Matías Galarza",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Tomás Galván",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 46,
+   "goals": 7,
+   "assists": 6,
+   "minutes": 3429,
+   "min_pct": 79.7
+  },
+  {
+   "name": "Giuliano Galoppo",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 554,
+   "min_pct": 12.9
+  },
+  {
+   "name": "Juan Fernando Quintero",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 4,
+   "assists": 4,
+   "minutes": 948,
+   "min_pct": 22.0
+  },
+  {
+   "name": "Juan Cruz Meza",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 0,
+   "assists": 2,
+   "minutes": 772,
+   "min_pct": 17.9
+  },
+  {
+   "name": "Santiago Lencina",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 240,
+   "min_pct": 5.6
+  },
+  {
+   "name": "Lautaro Pereyra",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 428,
+   "min_pct": 10.0
+  },
+  {
+   "name": "Lucas Silva",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 14,
+   "goals": 2,
+   "assists": 1,
+   "minutes": 555,
+   "min_pct": 12.9
+  },
+  {
+   "name": "Santiago Espíndola",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 351,
+   "min_pct": 8.2
+  },
+  {
+   "name": "Ángel Correa",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 20,
+   "goals": 9,
+   "assists": 3,
+   "minutes": 1670,
+   "min_pct": 38.8
+  },
+  {
+   "name": "Lucas Beltrán",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 1,
+   "assists": 3,
+   "minutes": 920,
+   "min_pct": 21.4
+  },
+  {
+   "name": "Facundo Colidio",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 24,
+   "goals": 5,
+   "assists": 3,
+   "minutes": 1601,
+   "min_pct": 37.2
+  },
+  {
+   "name": "Joaquín Freitas",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 29,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 1486,
+   "min_pct": 34.6
+  },
+  {
+   "name": "Sebastián Driussi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 31,
+   "goals": 10,
+   "assists": 0,
+   "minutes": 1859,
+   "min_pct": 43.2
+  },
+  {
+   "name": "Maximiliano Salas",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 19,
+   "goals": 3,
+   "assists": 0,
+   "minutes": 791,
+   "min_pct": 18.4
+  },
+  {
+   "name": "Ian Subiabre",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 22,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 985,
+   "min_pct": 22.9
+  },
+  {
+   "name": "Rafael Santos Borré",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 15,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 504,
+   "min_pct": 11.7
+  },
+  {
+   "name": "Leonel Jaime",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 18,
+   "min_pct": 0.4
+  },
+  {
+   "name": "Agustín Ruberto",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 229,
+   "min_pct": 5.3
+  },
+  {
+   "name": "Maximiliano Meza",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 196,
+   "min_pct": 4.6
+  },
+  {
+   "name": "Jonathan Spiff",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 13,
+   "min_pct": 0.3
+  }
+ ],
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:36:11+00:00"
+}

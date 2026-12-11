@@ -20,15 +20,6 @@
    "points": 19,
    "league_code": "TR1"
   },
-  "2832": {
-   "club_id": "2832",
-   "name": "Gaziantep FK",
-   "rank": 17,
-   "played": 14,
-   "gd": "-14",
-   "points": 8,
-   "league_code": "TR1"
-  },
   "7160": {
    "club_id": "7160",
    "name": "Eyüpspor",
@@ -36,6 +27,15 @@
    "played": 14,
    "gd": "-32",
    "points": 4,
+   "league_code": "TR1"
+  },
+  "2832": {
+   "club_id": "2832",
+   "name": "Gaziantep FK",
+   "rank": 17,
+   "played": 14,
+   "gd": "-14",
+   "points": 8,
    "league_code": "TR1"
   },
   "10484": {
@@ -47,15 +47,6 @@
    "points": 24,
    "league_code": "TR1"
   },
-  "37951": {
-   "club_id": "37951",
-   "name": "Çorum FK",
-   "rank": 11,
-   "played": 14,
-   "gd": "-6",
-   "points": 16,
-   "league_code": "TR1"
-  },
   "2293": {
    "club_id": "2293",
    "name": "Konyaspor",
@@ -65,13 +56,13 @@
    "points": 14,
    "league_code": "TR1"
   },
-  "36": {
-   "club_id": "36",
-   "name": "Fenerbahçe SK",
-   "rank": 5,
+  "37951": {
+   "club_id": "37951",
+   "name": "Çorum FK",
+   "rank": 11,
    "played": 14,
-   "gd": "22",
-   "points": 24,
+   "gd": "-6",
+   "points": 16,
    "league_code": "TR1"
   },
   "39722": {
@@ -128,13 +119,13 @@
    "points": 35,
    "league_code": "TR1"
   },
-  "449": {
-   "club_id": "449",
-   "name": "Trabzonspor",
-   "rank": 2,
+  "152": {
+   "club_id": "152",
+   "name": "Samsunspor",
+   "rank": 16,
    "played": 14,
-   "gd": "23",
-   "points": 34,
+   "gd": "-18",
+   "points": 10,
    "league_code": "TR1"
   },
   "820": {
@@ -146,6 +137,24 @@
    "points": 15,
    "league_code": "TR1"
   },
+  "36": {
+   "club_id": "36",
+   "name": "Fenerbahçe SK",
+   "rank": 5,
+   "played": 14,
+   "gd": "22",
+   "points": 24,
+   "league_code": "TR1"
+  },
+  "449": {
+   "club_id": "449",
+   "name": "Trabzonspor",
+   "rank": 2,
+   "played": 14,
+   "gd": "23",
+   "points": 34,
+   "league_code": "TR1"
+  },
   "11282": {
    "club_id": "11282",
    "name": "Alanyaspor",
@@ -154,19 +163,24 @@
    "gd": "-11",
    "points": 13,
    "league_code": "TR1"
-  },
-  "152": {
-   "club_id": "152",
-   "name": "Samsunspor",
-   "rank": 16,
-   "played": 14,
-   "gd": "-18",
-   "points": 10,
-   "league_code": "TR1"
   }
  },
  "injuries": {
   "114": [
+   {
+    "name": "Leandro Trossard",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Wilfred Ndidi",
+    "pos": "Ön Libero",
+    "reason": "Kasık sorunları",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
    {
     "name": "Emmanuel Agbadou",
     "pos": "Stoper",
@@ -175,17 +189,17 @@
     "is_gk": false
    },
    {
-    "name": "Dušan Vlahović",
-    "pos": "Santrafor",
-    "reason": "Uyluk gerilmesi",
-    "mv_eur": 32000000.0,
-    "is_gk": false
-   },
-   {
     "name": "Amir Murillo",
     "pos": "Sağ Bek",
     "reason": "Uyluk gerilmesi",
     "mv_eur": 7000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Dušan Vlahović",
+    "pos": "Santrafor",
+    "reason": "Uyluk gerilmesi",
+    "mv_eur": 32000000.0,
     "is_gk": false
    }
   ],
@@ -226,6 +240,29 @@
     "is_gk": false
    }
   ],
+  "7160": [
+   {
+    "name": "Yiğit Demir",
+    "pos": "Stoper",
+    "reason": "Burun kırığı",
+    "mv_eur": 150000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Konrad Michalak",
+    "pos": "Sol Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ahmed Abdullahi",
+    "pos": "Santrafor",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
   "2832": [
    {
     "name": "Drissa Camara",
@@ -242,13 +279,6 @@
     "is_gk": true
    },
    {
-    "name": "Abakar Sylla",
-    "pos": "Stoper",
-    "reason": "Kas yaralanması",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
     "name": "Trivante Stewart",
     "pos": "Santrafor",
     "reason": "Kas yaralanması",
@@ -263,42 +293,12 @@
     "is_gk": false
    }
   ],
-  "7160": [
-   {
-    "name": "Konrad Michalak",
-    "pos": "Sol Kanat",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Talha Ülvan",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ahmed Abdullahi",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   }
-  ],
   "10484": [
    {
     "name": "Jakob Jessen",
     "pos": "Sol Bek",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 1000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Kerem Demirbay",
-    "pos": "Merkez Orta Saha",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 800000.0,
     "is_gk": false
    },
    {
@@ -313,43 +313,6 @@
     "pos": "Sağ Bek",
     "reason": "Aşil tendonu yırtığı",
     "mv_eur": 50000.0,
-    "is_gk": false
-   }
-  ],
-  "37951": [
-   {
-    "name": "Hüseyin Bulut",
-    "pos": "Sağ Bek",
-    "reason": "Adductor sakatlığı",
-    "mv_eur": 450000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Cengiz Ünder",
-    "pos": "Sağ Kanat",
-    "reason": "Adductor sakatlığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Gökhan Sazdağı",
-    "pos": "Sağ Bek",
-    "reason": "Alt baldır problemleri",
-    "mv_eur": 800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Emircan Gürlük",
-    "pos": "Sol Kanat",
-    "reason": "Tendon yırtığı",
-    "mv_eur": 1200000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Berat Özdemir",
-    "pos": "Ön Libero",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -383,19 +346,33 @@
     "is_gk": false
    }
   ],
-  "36": [
+  "37951": [
    {
-    "name": "Jayden Oosterwolde",
-    "pos": "Stoper",
-    "reason": "Antrenman eksiği",
-    "mv_eur": 17000000.0,
+    "name": "Cengiz Ünder",
+    "pos": "Sağ Kanat",
+    "reason": "Adductor sakatlığı",
+    "mv_eur": 3000000.0,
     "is_gk": false
    },
    {
-    "name": "Marco Asensio",
-    "pos": "On Numara",
-    "reason": "Kıkırdak hasarı",
-    "mv_eur": 12000000.0,
+    "name": "Gökhan Sazdağı",
+    "pos": "Sağ Bek",
+    "reason": "Alt baldır problemleri",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Emircan Gürlük",
+    "pos": "Sol Kanat",
+    "reason": "Tendon yırtığı",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Berat Özdemir",
+    "pos": "Ön Libero",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -493,13 +470,6 @@
   ],
   "126": [
    {
-    "name": "Yahia Fofana",
-    "pos": "Kaleci",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 6000000.0,
-    "is_gk": true
-   },
-   {
     "name": "Taha Şahin",
     "pos": "Sağ Bek",
     "reason": "Kasık sakatlığı",
@@ -537,19 +507,12 @@
     "is_gk": false
    }
   ],
-  "449": [
+  "152": [
    {
-    "name": "Aral Şimşir",
-    "pos": "Sol Kanat",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Okay Yokuşlu",
-    "pos": "Ön Libero",
-    "reason": "Kıkırdak hasarı",
-    "mv_eur": 800000.0,
+    "name": "Celil Yüksel",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1000000.0,
     "is_gk": false
    }
   ],
@@ -566,6 +529,24 @@
     "pos": "Sol Bek",
     "reason": "Kas yaralanması",
     "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
+  "36": [
+   {
+    "name": "Marco Asensio",
+    "pos": "On Numara",
+    "reason": "Kıkırdak hasarı",
+    "mv_eur": 12000000.0,
+    "is_gk": false
+   }
+  ],
+  "449": [
+   {
+    "name": "Okay Yokuşlu",
+    "pos": "Ön Libero",
+    "reason": "Kıkırdak hasarı",
+    "mv_eur": 800000.0,
     "is_gk": false
    }
   ]
@@ -777,6 +758,6 @@
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:51:55+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:03+00:00"
 }

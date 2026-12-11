@@ -14,7 +14,7 @@
   "371": {
    "club_id": "371",
    "name": "Celtic Glasgow",
-   "rank": 1,
+   "rank": 2,
    "played": 17,
    "gd": "25",
    "points": 40,
@@ -24,8 +24,8 @@
    "club_id": "903",
    "name": "Hibernian FC",
    "rank": 10,
-   "played": 16,
-   "gd": "-7",
+   "played": 17,
+   "gd": "-8",
    "points": 17,
    "league_code": "SC1"
   },
@@ -59,10 +59,10 @@
   "124": {
    "club_id": "124",
    "name": "Glasgow Rangers",
-   "rank": 2,
-   "played": 16,
-   "gd": "18",
-   "points": 39,
+   "rank": 1,
+   "played": 17,
+   "gd": "19",
+   "points": 42,
    "league_code": "SC1"
   },
   "987": {
@@ -304,17 +304,7 @@
    }
   ]
  },
- "suspensions": {
-  "903": [
-   {
-    "name": "Joe Newell",
-    "pos": "Merkez Orta Saha",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   }
-  ]
- },
- "credits": 2.0,
- "fetched_utc": "2026-12-07T14:10:49+00:00"
+ "suspensions": {},
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:04+00:00"
 }

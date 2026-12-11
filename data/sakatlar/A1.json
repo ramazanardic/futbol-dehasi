@@ -2,6 +2,15 @@
  "code": "A1",
  "ok": true,
  "clubs": {
+  "2446": {
+   "club_id": "2446",
+   "name": "WSG Tirol",
+   "rank": 8,
+   "played": 15,
+   "gd": "-5",
+   "points": 16,
+   "league_code": "A1"
+  },
   "4441": {
    "club_id": "4441",
    "name": "Wolfsberger AC",
@@ -9,6 +18,15 @@
    "played": 15,
    "gd": "-18",
    "points": 9,
+   "league_code": "A1"
+  },
+  "413": {
+   "club_id": "413",
+   "name": "LASK",
+   "rank": 3,
+   "played": 15,
+   "gd": "17",
+   "points": 32,
    "league_code": "A1"
   },
   "409": {
@@ -27,15 +45,6 @@
    "played": 15,
    "gd": "-9",
    "points": 14,
-   "league_code": "A1"
-  },
-  "413": {
-   "club_id": "413",
-   "name": "LASK",
-   "rank": 3,
-   "played": 15,
-   "gd": "17",
-   "points": 32,
    "league_code": "A1"
   },
   "541": {
@@ -92,15 +101,6 @@
    "points": 39,
    "league_code": "A1"
   },
-  "2446": {
-   "club_id": "2446",
-   "name": "WSG Tirol",
-   "rank": 8,
-   "played": 15,
-   "gd": "-5",
-   "points": 16,
-   "league_code": "A1"
-  },
   "3551": {
    "club_id": "3551",
    "name": "SCR Altach",
@@ -112,11 +112,34 @@
   }
  },
  "injuries": {
+  "2446": [
+   {
+    "name": "David Gugganig",
+    "pos": "Stoper",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 300000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Nikolai Baden Frederiksen",
+    "pos": "Santrafor",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Quincy Butler",
+    "pos": "Orta Saha Sağ",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
   "4441": [
    {
     "name": "Lior Gliklich",
     "pos": "Kaleci",
-    "reason": "Uyluk problemi",
+    "reason": "Uyluk sakatlığı",
     "mv_eur": 200000.0,
     "is_gk": true
    },
@@ -177,6 +200,29 @@
     "is_gk": false
    }
   ],
+  "413": [
+   {
+    "name": "Lukas Jungwirth",
+    "pos": "Kaleci",
+    "reason": "Kaburga ezilmesi",
+    "mv_eur": 3500000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Andrés Andrade",
+    "pos": "Stoper",
+    "reason": "Ayak bileği sakatlığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Ramiz Harakaté",
+    "pos": "Santrafor",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   }
+  ],
   "409": [
    {
     "name": "Jesper Lindstrøm",
@@ -230,13 +276,6 @@
   ],
   "14": [
    {
-    "name": "Kelvin Boateng",
-    "pos": "Santrafor",
-    "reason": "Hasta",
-    "mv_eur": 600000.0,
-    "is_gk": false
-   },
-   {
     "name": "Philipp Wiesinger",
     "pos": "Stoper",
     "reason": "Kas problemleri",
@@ -248,22 +287,6 @@
     "pos": "Santrafor",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 600000.0,
-    "is_gk": false
-   }
-  ],
-  "413": [
-   {
-    "name": "Andrés Andrade",
-    "pos": "Stoper",
-    "reason": "Ayak bileği sakatlığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Ramiz Harakaté",
-    "pos": "Santrafor",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 1500000.0,
     "is_gk": false
    }
   ],
@@ -362,27 +385,9 @@
     "mv_eur": 1000000.0,
     "is_gk": false
    }
-  ],
-  "2446": [
-   {
-    "name": "Quincy Butler",
-    "pos": "Orta Saha Sağ",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 400000.0,
-    "is_gk": false
-   }
   ]
  },
  "suspensions": {
-  "541": [
-   {
-    "name": "Seydou Diarra",
-    "pos": "On Numara",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "",
-    "is_gk": false
-   }
-  ],
   "3551": [
    {
     "name": "Filip Milojevic",
@@ -409,8 +414,17 @@
     "until": "14 Ara 2026",
     "is_gk": false
    }
+  ],
+  "541": [
+   {
+    "name": "Seydou Diarra",
+    "pos": "On Numara",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "25 Oca 2027",
+    "is_gk": false
+   }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:54:49+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:04+00:00"
 }

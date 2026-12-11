@@ -5,9 +5,9 @@
   "1035": {
    "club_id": "1035",
    "name": "Sheffield Wednesday",
-   "rank": 6,
-   "played": 18,
-   "gd": "8",
+   "rank": 7,
+   "played": 19,
+   "gd": "6",
    "points": 27,
    "league_code": "GB3"
   },
@@ -32,7 +32,7 @@
   "1027": {
    "club_id": "1027",
    "name": "Bradford City",
-   "rank": 5,
+   "rank": 6,
    "played": 17,
    "gd": "5",
    "points": 28,
@@ -59,7 +59,7 @@
   "1150": {
    "club_id": "1150",
    "name": "Leyton Orient",
-   "rank": 8,
+   "rank": 9,
    "played": 16,
    "gd": "10",
    "points": 26,
@@ -68,10 +68,10 @@
   "1003": {
    "club_id": "1003",
    "name": "Leicester City",
-   "rank": 9,
-   "played": 17,
-   "gd": "2",
-   "points": 26,
+   "rank": 5,
+   "played": 18,
+   "gd": "4",
+   "points": 29,
    "league_code": "GB3"
   },
   "2805": {
@@ -131,7 +131,7 @@
   "986": {
    "club_id": "986",
    "name": "Cambridge United",
-   "rank": 7,
+   "rank": 8,
    "played": 17,
    "gd": "1",
    "points": 27,
@@ -418,6 +418,6 @@
   ]
  },
  "suspensions": {},
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:52:31+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:03+00:00"
 }

@@ -2,6 +2,15 @@
  "code": "TR2",
  "ok": true,
  "clubs": {
+  "3173": {
+   "club_id": "3173",
+   "name": "Van Spor FK",
+   "rank": 16,
+   "played": 17,
+   "gd": "-9",
+   "points": 17,
+   "league_code": "TR2"
+  },
   "20": {
    "club_id": "20",
    "name": "Bursaspor",
@@ -14,7 +23,7 @@
   "68377": {
    "club_id": "68377",
    "name": "Mardin 1969 Spor",
-   "rank": 7,
+   "rank": 8,
    "played": 16,
    "gd": "2",
    "points": 25,
@@ -23,19 +32,37 @@
   "44006": {
    "club_id": "44006",
    "name": "Bodrum FK",
-   "rank": 4,
+   "rank": 5,
    "played": 17,
    "gd": "12",
    "points": 30,
    "league_code": "TR2"
   },
+  "3205": {
+   "club_id": "3205",
+   "name": "Kayserispor",
+   "rank": 2,
+   "played": 17,
+   "gd": "22",
+   "points": 34,
+   "league_code": "TR2"
+  },
+  "2378": {
+   "club_id": "2378",
+   "name": "Muğlaspor",
+   "rank": 12,
+   "played": 17,
+   "gd": "-6",
+   "points": 22,
+   "league_code": "TR2"
+  },
   "74664": {
    "club_id": "74664",
    "name": "Iğdır FK",
-   "rank": 5,
+   "rank": 4,
    "played": 17,
-   "gd": "5",
-   "points": 30,
+   "gd": "6",
+   "points": 32,
    "league_code": "TR2"
   },
   "2381": {
@@ -43,8 +70,8 @@
    "name": "Sivasspor",
    "rank": 18,
    "played": 17,
-   "gd": "-12",
-   "points": 14,
+   "gd": "-13",
+   "points": 13,
    "league_code": "TR2"
   },
   "3211": {
@@ -60,27 +87,9 @@
    "club_id": "3207",
    "name": "Boluspor",
    "rank": 20,
-   "played": 16,
-   "gd": "-27",
+   "played": 17,
+   "gd": "-28",
    "points": 5,
-   "league_code": "TR2"
-  },
-  "20760": {
-   "club_id": "20760",
-   "name": "Bandırma Spor",
-   "rank": 15,
-   "played": 17,
-   "gd": "-2",
-   "points": 18,
-   "league_code": "TR2"
-  },
-  "3205": {
-   "club_id": "3205",
-   "name": "Kayserispor",
-   "rank": 2,
-   "played": 17,
-   "gd": "22",
-   "points": 34,
    "league_code": "TR2"
   },
   "12388": {
@@ -95,10 +104,10 @@
   "45269": {
    "club_id": "45269",
    "name": "Esenler Erokspor",
-   "rank": 8,
-   "played": 16,
-   "gd": "5",
-   "points": 24,
+   "rank": 7,
+   "played": 17,
+   "gd": "6",
+   "points": 27,
    "league_code": "TR2"
   },
   "589": {
@@ -110,40 +119,31 @@
    "points": 24,
    "league_code": "TR2"
   },
-  "2378": {
-   "club_id": "2378",
-   "name": "Muğlaspor",
-   "rank": 10,
-   "played": 17,
-   "gd": "-6",
-   "points": 22,
-   "league_code": "TR2"
-  },
   "6646": {
    "club_id": "6646",
    "name": "Fatih Karagümrük",
-   "rank": 11,
-   "played": 16,
-   "gd": "1",
-   "points": 20,
-   "league_code": "TR2"
-  },
-  "518": {
-   "club_id": "518",
-   "name": "Sarıyer",
-   "rank": 12,
-   "played": 16,
-   "gd": "-5",
-   "points": 20,
+   "rank": 10,
+   "played": 17,
+   "gd": "3",
+   "points": 23,
    "league_code": "TR2"
   },
   "24245": {
    "club_id": "24245",
    "name": "Ümraniyespor",
+   "rank": 11,
+   "played": 17,
+   "gd": "4",
+   "points": 22,
+   "league_code": "TR2"
+  },
+  "518": {
+   "club_id": "518",
+   "name": "Sarıyer",
    "rank": 13,
    "played": 16,
-   "gd": "3",
-   "points": 19,
+   "gd": "-5",
+   "points": 20,
    "league_code": "TR2"
   },
   "48913": {
@@ -155,21 +155,21 @@
    "points": 18,
    "league_code": "TR2"
   },
-  "3173": {
-   "club_id": "3173",
-   "name": "Van Spor FK",
-   "rank": 16,
-   "played": 16,
-   "gd": "-7",
-   "points": 17,
+  "20760": {
+   "club_id": "20760",
+   "name": "Bandırma Spor",
+   "rank": 15,
+   "played": 17,
+   "gd": "-2",
+   "points": 18,
    "league_code": "TR2"
   },
   "3209": {
    "club_id": "3209",
    "name": "Pendikspor",
    "rank": 17,
-   "played": 16,
-   "gd": "-9",
+   "played": 17,
+   "gd": "-10",
    "points": 17,
    "league_code": "TR2"
   },
@@ -184,6 +184,15 @@
   }
  },
  "injuries": {
+  "3173": [
+   {
+    "name": "Hikmet Çiftçi",
+    "pos": "Merkez Orta Saha",
+    "reason": "Hamstring kas sakatlığı",
+    "mv_eur": 500000.0,
+    "is_gk": false
+   }
+  ],
   "20": [
    {
     "name": "Halil Akbunar",
@@ -246,6 +255,31 @@
     "is_gk": false
    }
   ],
+  "3205": [
+   {
+    "name": "Ataol Taylan Karapınar",
+    "pos": "Sol Kanat",
+    "reason": "Diz iç bağlarında gerilme",
+    "mv_eur": 50000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Kayra Cihan",
+    "pos": "Stoper",
+    "reason": "Hamstring kas sakatlığı",
+    "mv_eur": 100000.0,
+    "is_gk": false
+   }
+  ],
+  "2378": [
+   {
+    "name": "Ahmet Engin",
+    "pos": "Sağ Kanat",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
   "74664": [
    {
     "name": "Alperen Selvi",
@@ -281,57 +315,9 @@
     "mv_eur": 50000.0,
     "is_gk": false
    }
-  ],
-  "20760": [
-   {
-    "name": "Cédric Hountondji",
-    "pos": "Stoper",
-    "reason": "Aşil tendonu yırtığı",
-    "mv_eur": 300000.0,
-    "is_gk": false
-   }
   ]
  },
  "suspensions": {
-  "3173": [
-   {
-    "name": "Mehmet Özcan",
-    "pos": "Ön Libero",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "74664": [
-   {
-    "name": "Soner Gönül",
-    "pos": "Sol Bek",
-    "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Loïc Kouagba",
-    "pos": "Stoper",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Efe Kaan Şıhlaroğlu",
-    "pos": "Merkez Orta Saha",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   },
-   {
-    "name": "Felix Afena-Gyan",
-    "pos": "Sol Kanat",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "8 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "48913": [
    {
     "name": "Kadir Kaan Yurdakul",
@@ -357,6 +343,38 @@
     "is_gk": false
    }
   ],
+  "3209": [
+   {
+    "name": "Thuram",
+    "pos": "Santrafor",
+    "reason": "Sarı kart cezalısı",
+    "until": "13 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Mesut Özdemir",
+    "pos": "Ön Libero",
+    "reason": "Sarı kart cezalısı",
+    "until": "13 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "3173": [
+   {
+    "name": "Kadir Seven",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "15 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Muhammed Çoksu",
+    "pos": "Sol Kanat",
+    "reason": "Oynama izni yok",
+    "until": "1 Oca 2027",
+    "is_gk": false
+   }
+  ],
   "2378": [
    {
     "name": "İsa Güler",
@@ -366,16 +384,16 @@
     "is_gk": false
    }
   ],
-  "12388": [
+  "20760": [
    {
-    "name": "Alper Duman",
-    "pos": "Ön Libero",
+    "name": "Joseph Namatane",
+    "pos": "Merkez Orta Saha",
     "reason": "Oynama izni yok",
     "until": "1 Oca 2027",
     "is_gk": false
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-07T14:12:51+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:05+00:00"
 }

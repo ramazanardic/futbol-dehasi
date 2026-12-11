@@ -1,0 +1,374 @@
+{
+ "club_id": "4",
+ "ok": true,
+ "max_minutes": 1470,
+ "num1_gk": "Jan Reichert",
+ "top_scorers": [
+  {
+   "name": "Piet Scobel",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 7,
+   "assists": 1,
+   "minutes": 1249,
+   "min_pct": 85.0
+  },
+  {
+   "name": "Mohamed Alì Zoma",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 7,
+   "assists": 0,
+   "minutes": 713,
+   "min_pct": 48.5
+  },
+  {
+   "name": "Julian Justvan",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 1321,
+   "min_pct": 89.9
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Adam Markhiev",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 3,
+   "assists": 5,
+   "minutes": 1470,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Eric Porstner",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1318,
+   "min_pct": 89.7
+  },
+  {
+   "name": "Javier Fernández",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1414,
+   "min_pct": 96.2
+  }
+ ],
+ "players": [
+  {
+   "name": "Jan Reichert",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 16,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1470,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Robin Lisewski",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Christian Mathenia",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Nicolas Ortegel",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Mikayil Faye",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 1,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 6,
+   "min_pct": 0.4
+  },
+  {
+   "name": "Alexios Kalogeropoulos",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 1416,
+   "min_pct": 96.3
+  },
+  {
+   "name": "Fynn Otto",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1136,
+   "min_pct": 77.3
+  },
+  {
+   "name": "Tim Janisch",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 1203,
+   "min_pct": 81.8
+  },
+  {
+   "name": "Eric Porstner",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 5,
+   "minutes": 1318,
+   "min_pct": 89.7
+  },
+  {
+   "name": "Kristian Mandic",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 131,
+   "min_pct": 8.9
+  },
+  {
+   "name": "Styopa Mkrtchyan",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 257,
+   "min_pct": 17.5
+  },
+  {
+   "name": "Giannis Masouras",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 277,
+   "min_pct": 18.8
+  },
+  {
+   "name": "Andrea Ceresoli",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 135,
+   "min_pct": 9.2
+  },
+  {
+   "name": "Tobias Heß",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 67,
+   "min_pct": 4.6
+  },
+  {
+   "name": "Khalid Abu El Haija",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Adam Markhiev",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 3,
+   "assists": 5,
+   "minutes": 1470,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Javier Fernández",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 0,
+   "assists": 4,
+   "minutes": 1414,
+   "min_pct": 96.2
+  },
+  {
+   "name": "Rafael Lubach",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 771,
+   "min_pct": 52.4
+  },
+  {
+   "name": "Julian Justvan",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 4,
+   "assists": 2,
+   "minutes": 1321,
+   "min_pct": 89.9
+  },
+  {
+   "name": "Finn Becker",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 6,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 444,
+   "min_pct": 30.2
+  },
+  {
+   "name": "Marko Soldic",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 30,
+   "min_pct": 2.0
+  },
+  {
+   "name": "Winners Osawe",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Marc Kornwachs Barjuan",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 12,
+   "min_pct": 0.8
+  },
+  {
+   "name": "Mohamed Alì Zoma",
+   "pos": "Forvet Arkası",
+   "is_gk": false,
+   "apps": 9,
+   "goals": 7,
+   "assists": 0,
+   "minutes": 713,
+   "min_pct": 48.5
+  },
+  {
+   "name": "William Bøving",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "minutes": 581,
+   "min_pct": 39.5
+  },
+  {
+   "name": "Piet Scobel",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 16,
+   "goals": 7,
+   "assists": 1,
+   "minutes": 1249,
+   "min_pct": 85.0
+  },
+  {
+   "name": "Rayan Ghrieb",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 1,
+   "minutes": 376,
+   "min_pct": 25.6
+  },
+  {
+   "name": "Sigurd Haugen",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 236,
+   "min_pct": 16.1
+  },
+  {
+   "name": "Adriano Grimaldi",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 49,
+   "min_pct": 3.3
+  },
+  {
+   "name": "Can Moustfa",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 77,
+   "min_pct": 5.2
+  }
+ ],
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:36:10+00:00"
+}

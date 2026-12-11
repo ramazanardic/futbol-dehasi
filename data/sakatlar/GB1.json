@@ -29,15 +29,6 @@
    "points": 25,
    "league_code": "GB1"
   },
-  "11": {
-   "club_id": "11",
-   "name": "Arsenal",
-   "rank": 1,
-   "played": 14,
-   "gd": "10",
-   "points": 31,
-   "league_code": "GB1"
-  },
   "1148": {
    "club_id": "1148",
    "name": "Brentford FC",
@@ -63,15 +54,6 @@
    "played": 14,
    "gd": "-11",
    "points": 12,
-   "league_code": "GB1"
-  },
-  "281": {
-   "club_id": "281",
-   "name": "Manchester City",
-   "rank": 2,
-   "played": 14,
-   "gd": "10",
-   "points": 27,
    "league_code": "GB1"
   },
   "148": {
@@ -119,6 +101,15 @@
    "points": 22,
    "league_code": "GB1"
   },
+  "11": {
+   "club_id": "11",
+   "name": "Arsenal",
+   "rank": 1,
+   "played": 14,
+   "gd": "10",
+   "points": 31,
+   "league_code": "GB1"
+  },
   "990": {
    "club_id": "990",
    "name": "Coventry City",
@@ -164,6 +155,15 @@
    "points": 23,
    "league_code": "GB1"
   },
+  "281": {
+   "club_id": "281",
+   "name": "Manchester City",
+   "rank": 2,
+   "played": 14,
+   "gd": "10",
+   "points": 27,
+   "league_code": "GB1"
+  },
   "29": {
    "club_id": "29",
    "name": "Everton FC",
@@ -186,10 +186,10 @@
  "injuries": {
   "931": [
    {
-    "name": "Ryan Sessegnon",
-    "pos": "Sol Bek",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 22000000.0,
+    "name": "Josh King",
+    "pos": "On Numara",
+    "reason": "Bilek sakatlığı",
+    "mv_eur": 40000000.0,
     "is_gk": false
    },
    {
@@ -200,10 +200,10 @@
     "is_gk": false
    },
    {
-    "name": "Josh King",
-    "pos": "On Numara",
-    "reason": "Yaralanma",
-    "mv_eur": 40000000.0,
+    "name": "Ryan Sessegnon",
+    "pos": "Sol Bek",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 22000000.0,
     "is_gk": false
    },
    {
@@ -214,25 +214,11 @@
     "is_gk": false
    },
    {
-    "name": "Emile Smith Rowe",
-    "pos": "On Numara",
-    "reason": "Bel problemleri",
-    "mv_eur": 17000000.0,
-    "is_gk": false
-   },
-   {
     "name": "Benjamin Lecomte",
     "pos": "Kaleci",
     "reason": "Aşil tendonu yırtığı",
     "mv_eur": 800000.0,
     "is_gk": true
-   },
-   {
-    "name": "Joachim Andersen",
-    "pos": "Stoper",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 16000000.0,
-    "is_gk": false
    }
   ],
   "1237": [
@@ -285,22 +271,6 @@
     "pos": "Stoper",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 25000000.0,
-    "is_gk": false
-   }
-  ],
-  "11": [
-   {
-    "name": "Martín Zubimendi",
-    "pos": "Ön Libero",
-    "reason": "Uyluk problemi",
-    "mv_eur": 65000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Bukayo Saka",
-    "pos": "Sağ Kanat",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 110000000.0,
     "is_gk": false
    }
   ],
@@ -363,22 +333,6 @@
     "pos": "Sol Kanat",
     "reason": "Menisküs sakatlığı",
     "mv_eur": 5000000.0,
-    "is_gk": false
-   }
-  ],
-  "281": [
-   {
-    "name": "Matheus Nunes",
-    "pos": "Sağ Bek",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 45000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Antoine Semenyo",
-    "pos": "Sağ Kanat",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 80000000.0,
     "is_gk": false
    }
   ],
@@ -490,6 +444,15 @@
     "is_gk": false
    }
   ],
+  "11": [
+   {
+    "name": "Bukayo Saka",
+    "pos": "Sağ Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 110000000.0,
+    "is_gk": false
+   }
+  ],
   "990": [
    {
     "name": "Aurèle Amenda",
@@ -570,6 +533,6 @@
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:52:11+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:03+00:00"
 }

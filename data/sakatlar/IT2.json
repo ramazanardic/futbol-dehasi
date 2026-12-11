@@ -6,9 +6,9 @@
    "club_id": "1038",
    "name": "Sampdoria",
    "rank": 13,
-   "played": 15,
-   "gd": "-7",
-   "points": 17,
+   "played": 16,
+   "gd": "-6",
+   "points": 20,
    "league_code": "IT2"
   },
   "2655": {
@@ -16,32 +16,32 @@
    "name": "LR Vicenza",
    "rank": 19,
    "played": 16,
-   "gd": "-15",
+   "gd": "-14",
    "points": 12,
    "league_code": "IT2"
   },
   "4172": {
    "club_id": "4172",
    "name": "Pisa Sporting Club",
-   "rank": 5,
+   "rank": 7,
    "played": 16,
-   "gd": "5",
-   "points": 24,
+   "gd": "3",
+   "points": 23,
    "league_code": "IT2"
   },
   "2331": {
    "club_id": "2331",
    "name": "US Avellino 1912",
    "rank": 6,
-   "played": 15,
-   "gd": "8",
+   "played": 16,
+   "gd": "7",
    "points": 23,
    "league_code": "IT2"
   },
   "3037": {
    "club_id": "3037",
    "name": "Calcio Padova",
-   "rank": 14,
+   "rank": 16,
    "played": 16,
    "gd": "-7",
    "points": 17,
@@ -51,62 +51,53 @@
    "club_id": "749",
    "name": "Empoli FC",
    "rank": 20,
-   "played": 15,
-   "gd": "-13",
+   "played": 16,
+   "gd": "-15",
    "points": 11,
-   "league_code": "IT2"
-  },
-  "4097": {
-   "club_id": "4097",
-   "name": "US Catanzaro",
-   "rank": 15,
-   "played": 15,
-   "gd": "-7",
-   "points": 16,
    "league_code": "IT2"
   },
   "458": {
    "club_id": "458",
    "name": "Palermo FC",
    "rank": 1,
-   "played": 15,
+   "played": 16,
    "gd": "16",
-   "points": 34,
+   "points": 35,
    "league_code": "IT2"
   },
   "5587": {
    "club_id": "5587",
    "name": "SS Juve Stabia",
-   "rank": 16,
-   "played": 15,
+   "rank": 17,
+   "played": 16,
    "gd": "-4",
-   "points": 15,
+   "points": 16,
    "league_code": "IT2"
   },
   "1385": {
    "club_id": "1385",
    "name": "Modena FC",
    "rank": 2,
-   "played": 15,
-   "gd": "18",
+   "played": 16,
+   "gd": "17",
    "points": 33,
    "league_code": "IT2"
   },
   "276": {
    "club_id": "276",
    "name": "Hellas Verona",
-   "rank": 12,
-   "played": 15,
-   "gd": "3",
-   "points": 18,
+   "rank": 11,
+   "played": 16,
+   "gd": "4",
+   "points": 21,
    "league_code": "IT2"
   },
   "20519": {
    "club_id": "20519",
    "name": "Virtus Entella",
    "rank": 18,
-   "played": 15,
-   "gd": "-5",
+   "played": 16,
+   "gd": "-7",
    "points": 14,
    "league_code": "IT2"
   },
@@ -114,26 +105,26 @@
    "club_id": "408",
    "name": "Ascoli Calcio",
    "rank": 4,
-   "played": 15,
+   "played": 16,
    "gd": "8",
-   "points": 25,
+   "points": 26,
    "league_code": "IT2"
   },
   "4554": {
    "club_id": "4554",
    "name": "FC Südtirol",
-   "rank": 11,
-   "played": 15,
-   "gd": "-3",
-   "points": 19,
+   "rank": 10,
+   "played": 16,
+   "gd": "-1",
+   "points": 22,
    "league_code": "IT2"
   },
   "1429": {
    "club_id": "1429",
    "name": "Cesena FC",
    "rank": 9,
-   "played": 15,
-   "gd": "2",
+   "played": 16,
+   "gd": "1",
    "points": 22,
    "league_code": "IT2"
   },
@@ -142,17 +133,17 @@
    "name": "Mantova 1911",
    "rank": 3,
    "played": 16,
-   "gd": "10",
+   "gd": "9",
    "points": 29,
    "league_code": "IT2"
   },
   "4159": {
    "club_id": "4159",
    "name": "Carrarese Calcio 1908",
-   "rank": 7,
+   "rank": 5,
    "played": 16,
-   "gd": "1",
-   "points": 23,
+   "gd": "3",
+   "points": 25,
    "league_code": "IT2"
   },
   "4171": {
@@ -167,24 +158,40 @@
   "2239": {
    "club_id": "2239",
    "name": "US Cremonese",
-   "rank": 10,
-   "played": 15,
+   "rank": 12,
+   "played": 16,
    "gd": "1",
+   "points": 20,
+   "league_code": "IT2"
+  },
+  "4097": {
+   "club_id": "4097",
+   "name": "US Catanzaro",
+   "rank": 14,
+   "played": 16,
+   "gd": "-5",
    "points": 19,
    "league_code": "IT2"
   },
   "4255": {
    "club_id": "4255",
    "name": "SS Arezzo",
-   "rank": 17,
-   "played": 15,
-   "gd": "-16",
-   "points": 15,
+   "rank": 15,
+   "played": 16,
+   "gd": "-15",
+   "points": 18,
    "league_code": "IT2"
   }
  },
  "injuries": {
   "1038": [
+   {
+    "name": "Lorenzo Insigne",
+    "pos": "Sol Kanat",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 1400000.0,
+    "is_gk": false
+   },
    {
     "name": "Alessandro Di Pardo",
     "pos": "Sağ Bek",
@@ -350,26 +357,10 @@
   ],
   "749": [
    {
-    "name": "Bogdan Popov",
-    "pos": "Santrafor",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
     "name": "Salvatore Monaco",
     "pos": "Santrafor",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 300000.0,
-    "is_gk": false
-   }
-  ],
-  "4097": [
-   {
-    "name": "Simone Pafundi",
-    "pos": "On Numara",
-    "reason": "Alt baldır sakatlığı",
-    "mv_eur": 4500000.0,
     "is_gk": false
    }
   ],
@@ -510,48 +501,39 @@
   ]
  },
  "suspensions": {
-  "1385": [
-   {
-    "name": "Antonio Imputato",
-    "pos": "Orta Saha Sağ",
-    "reason": "Sarı-kırmızı kart cezalısı",
-    "until": "9 Ara 2026",
-    "is_gk": false
-   }
-  ],
-  "3037": [
-   {
-    "name": "Alessandro Dellavalle",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "9 Ara 2026",
-    "is_gk": false
-   }
-  ],
   "4172": [
    {
-    "name": "Andrea Primasso",
-    "pos": "Stoper",
-    "reason": "Sarı kart cezalısı",
-    "until": "9 Ara 2026",
+    "name": "Giuseppe Leone",
+    "pos": "Ön Libero",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "13 Ara 2026",
     "is_gk": false
    }
   ],
-  "4171": [
+  "1385": [
    {
-    "name": "Stefano Scognamillo",
-    "pos": "Stoper",
+    "name": "Alessandro Bianco",
+    "pos": "Merkez Orta Saha",
     "reason": "Sarı kart cezalısı",
-    "until": "9 Ara 2026",
+    "until": "14 Ara 2026",
     "is_gk": false
    }
   ],
-  "5587": [
+  "4097": [
    {
-    "name": "Giuseppe Sibilli",
-    "pos": "On Numara",
+    "name": "Jacopo Petriccione",
+    "pos": "Ön Libero",
     "reason": "Sarı kart cezalısı",
-    "until": "9 Ara 2026",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "4159": [
+   {
+    "name": "Fabio Andrea Ruggeri",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
     "is_gk": false
    }
   ],
@@ -565,6 +547,6 @@
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:53:43+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:04+00:00"
 }

@@ -2,6 +2,15 @@
  "code": "DK1",
  "ok": true,
  "clubs": {
+  "190": {
+   "club_id": "190",
+   "name": "FC Kopenhag",
+   "rank": 2,
+   "played": 17,
+   "gd": "12",
+   "points": 34,
+   "league_code": "DK1"
+  },
   "369": {
    "club_id": "369",
    "name": "Lyngby Boldklub",
@@ -15,9 +24,9 @@
    "club_id": "1063",
    "name": "Viborg FF",
    "rank": 3,
-   "played": 16,
-   "gd": "11",
-   "points": 30,
+   "played": 17,
+   "gd": "13",
+   "points": 33,
    "league_code": "DK1"
   },
   "173": {
@@ -27,24 +36,6 @@
    "played": 17,
    "gd": "-1",
    "points": 24,
-   "league_code": "DK1"
-  },
-  "190": {
-   "club_id": "190",
-   "name": "FC Kopenhag",
-   "rank": 2,
-   "played": 17,
-   "gd": "12",
-   "points": 34,
-   "league_code": "DK1"
-  },
-  "865": {
-   "club_id": "865",
-   "name": "FC Midtjylland",
-   "rank": 1,
-   "played": 17,
-   "gd": "16",
-   "points": 39,
    "league_code": "DK1"
   },
   "5724": {
@@ -78,8 +69,8 @@
    "club_id": "5817",
    "name": "Sønderjyske Fodbold",
    "rank": 12,
-   "played": 16,
-   "gd": "-15",
+   "played": 17,
+   "gd": "-17",
    "points": 10,
    "league_code": "DK1"
   },
@@ -90,6 +81,15 @@
    "played": 17,
    "gd": "2",
    "points": 22,
+   "league_code": "DK1"
+  },
+  "865": {
+   "club_id": "865",
+   "name": "FC Midtjylland",
+   "rank": 1,
+   "played": 17,
+   "gd": "16",
+   "points": 39,
    "league_code": "DK1"
   },
   "2778": {
@@ -112,19 +112,49 @@
   }
  },
  "injuries": {
+  "190": [
+   {
+    "name": "Andreas Cornelius",
+    "pos": "Santrafor",
+    "reason": "Alt baldır sakatlığı",
+    "mv_eur": 250000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Asger Sørensen",
+    "pos": "Stoper",
+    "reason": "Bilinmeyen sakatlık",
+    "mv_eur": 1200000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Diant Ramaj",
+    "pos": "Kaleci",
+    "reason": "Kasık sakatlığı",
+    "mv_eur": 6500000.0,
+    "is_gk": true
+   },
+   {
+    "name": "Magnus Mattsson",
+    "pos": "Merkez Orta Saha",
+    "reason": "Çapraz bağ sakatlığı",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   }
+  ],
   "369": [
    {
     "name": "Oskar Buur",
     "pos": "Sağ Bek",
     "reason": "Darbe",
-    "mv_eur": 450000.0,
+    "mv_eur": 500000.0,
     "is_gk": false
    },
    {
     "name": "Daníel Freyr Kristjánsson",
     "pos": "Sol Bek",
     "reason": "Darbe",
-    "mv_eur": 550000.0,
+    "mv_eur": 500000.0,
     "is_gk": false
    },
    {
@@ -147,7 +177,7 @@
     "name": "Jeppe Grønning",
     "pos": "Ön Libero",
     "reason": "Göğüs sakatlığı",
-    "mv_eur": 100000.0,
+    "mv_eur": 75000.0,
     "is_gk": false
    },
    {
@@ -177,21 +207,21 @@
     "name": "Alexander Ahl-Holmström",
     "pos": "Santrafor",
     "reason": "Bilek sakatlığı",
-    "mv_eur": 600000.0,
+    "mv_eur": 500000.0,
     "is_gk": false
    },
    {
     "name": "Mikkel Rakneberg",
     "pos": "Sol Bek",
     "reason": "Darbe",
-    "mv_eur": 700000.0,
+    "mv_eur": 600000.0,
     "is_gk": false
    },
    {
     "name": "Anssi Suhonen",
     "pos": "Merkez Orta Saha",
     "reason": "Darbe",
-    "mv_eur": 400000.0,
+    "mv_eur": 350000.0,
     "is_gk": false
    },
    {
@@ -209,86 +239,26 @@
     "is_gk": false
    }
   ],
-  "190": [
-   {
-    "name": "Asger Sørensen",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Diant Ramaj",
-    "pos": "Kaleci",
-    "reason": "Kasık sakatlığı",
-    "mv_eur": 6500000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Marvin Nasnas",
-    "pos": "Merkez Orta Saha",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 400000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Magnus Mattsson",
-    "pos": "Merkez Orta Saha",
-    "reason": "Çapraz bağ sakatlığı",
-    "mv_eur": 4000000.0,
-    "is_gk": false
-   }
-  ],
-  "865": [
-   {
-    "name": "Ousmane Diao",
-    "pos": "Stoper",
-    "reason": "Bilek sakatlığı",
-    "mv_eur": 8000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nordin Bakker",
-    "pos": "Kaleci",
-    "reason": "Kas yaralanması",
-    "mv_eur": 350000.0,
-    "is_gk": true
-   },
-   {
-    "name": "Mikel Gogorza",
-    "pos": "Sol Kanat",
-    "reason": "Kasık sakatlığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Júnior Brumado",
-    "pos": "Santrafor",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 700000.0,
-    "is_gk": false
-   }
-  ],
   "5724": [
    {
     "name": "Daniel Høegh",
     "pos": "Stoper",
     "reason": "Kasık sakatlığı",
-    "mv_eur": 75000.0,
+    "mv_eur": 50000.0,
     "is_gk": false
    },
    {
     "name": "Paul Izzo",
     "pos": "Kaleci",
     "reason": "Darbe",
-    "mv_eur": 450000.0,
+    "mv_eur": 350000.0,
     "is_gk": true
    },
    {
     "name": "Wessel Dammers",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 750000.0,
+    "mv_eur": 700000.0,
     "is_gk": false
    },
    {
@@ -302,7 +272,7 @@
     "name": "Lucas Lissens",
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 650000.0,
+    "mv_eur": 600000.0,
     "is_gk": false
    }
   ],
@@ -311,14 +281,14 @@
     "name": "Mads Freundlich",
     "pos": "Merkez Orta Saha",
     "reason": "Darbe",
-    "mv_eur": 1500000.0,
+    "mv_eur": 1200000.0,
     "is_gk": false
    },
    {
     "name": "Andreas Poulsen",
     "pos": "Sol Bek",
     "reason": "Darbe",
-    "mv_eur": 800000.0,
+    "mv_eur": 650000.0,
     "is_gk": false
    },
    {
@@ -334,7 +304,7 @@
     "name": "Luis Binks",
     "pos": "Stoper",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 4000000.0,
+    "mv_eur": 4500000.0,
     "is_gk": false
    }
   ],
@@ -343,7 +313,7 @@
     "name": "Anders Hoeg",
     "pos": "Merkez Orta Saha",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 100000.0,
+    "mv_eur": 400000.0,
     "is_gk": false
    },
    {
@@ -366,28 +336,37 @@
     "name": "Janni Serra",
     "pos": "Santrafor",
     "reason": "Darbe",
-    "mv_eur": 450000.0,
+    "mv_eur": 550000.0,
     "is_gk": false
    },
    {
     "name": "Mikael Anderson",
     "pos": "On Numara",
     "reason": "Darbe",
-    "mv_eur": 1800000.0,
+    "mv_eur": 1500000.0,
     "is_gk": false
    },
    {
     "name": "Kevin Yakob",
     "pos": "Merkez Orta Saha",
     "reason": "Diz ameliyatı",
-    "mv_eur": 850000.0,
+    "mv_eur": 800000.0,
     "is_gk": false
    },
    {
     "name": "Nicolai Poulsen",
     "pos": "Merkez Orta Saha",
     "reason": "Aşil tendonunda tahriş",
-    "mv_eur": 150000.0,
+    "mv_eur": 100000.0,
+    "is_gk": false
+   }
+  ],
+  "865": [
+   {
+    "name": "Júnior Brumado",
+    "pos": "Santrafor",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 600000.0,
     "is_gk": false
    }
   ],
@@ -411,28 +390,26 @@
   ]
  },
  "suspensions": {
-  "1177": [
+  "206": [
    {
-    "name": "William Møller",
-    "pos": "Stoper",
-    "reason": "Kırmızı kart cezalısı",
-    "until": "8 Ara 2026",
+    "name": "Max Ejdum",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı kart cezalısı",
+    "until": "23 Şub 2027",
     "is_gk": false
    },
    {
-    "name": "Alexander Priesborg",
-    "pos": "Stoper",
+    "name": "Mads Frøkjær",
+    "pos": "On Numara",
     "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
+    "until": "23 Şub 2027",
     "is_gk": false
-   }
-  ],
-  "1063": [
+   },
    {
-    "name": "Jeppe Grønning",
-    "pos": "Ön Libero",
+    "name": "Marcus Younis",
+    "pos": "Sağ Kanat",
     "reason": "Sarı kart cezalısı",
-    "until": "8 Ara 2026",
+    "until": "23 Şub 2027",
     "is_gk": false
    }
   ],
@@ -446,6 +423,6 @@
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-07T14:11:03+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:05+00:00"
 }

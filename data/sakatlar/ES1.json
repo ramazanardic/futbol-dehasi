@@ -77,7 +77,7 @@
   "1050": {
    "club_id": "1050",
    "name": "Villarreal CF",
-   "rank": 7,
+   "rank": 8,
    "played": 15,
    "gd": "4",
    "points": 21,
@@ -104,7 +104,7 @@
   "681": {
    "club_id": "681",
    "name": "Real Sociedad",
-   "rank": 6,
+   "rank": 7,
    "played": 16,
    "gd": "-8",
    "points": 22,
@@ -113,18 +113,18 @@
   "621": {
    "club_id": "621",
    "name": "Athletic Bilbao",
-   "rank": 8,
-   "played": 14,
-   "gd": "4",
-   "points": 20,
+   "rank": 6,
+   "played": 15,
+   "gd": "9",
+   "points": 23,
    "league_code": "ES1"
   },
   "367": {
    "club_id": "367",
    "name": "Rayo Vallecano",
    "rank": 13,
-   "played": 14,
-   "gd": "-5",
+   "played": 15,
+   "gd": "-10",
    "points": 18,
    "league_code": "ES1"
   },
@@ -181,10 +181,22 @@
    "gd": "-9",
    "points": 11,
    "league_code": "ES1"
+  },
+  "2464": {
+   "club_id": "2464",
+   "name": "FC Barcelona Atlètic",
+   "league_code": "ES1"
   }
  },
  "injuries": {
   "940": [
+   {
+    "name": "Álvaro Núñez",
+    "pos": "Sağ Bek",
+    "reason": "Apandisit",
+    "mv_eur": 4000000.0,
+    "is_gk": false
+   },
    {
     "name": "Iago Aspas",
     "pos": "Santrafor",
@@ -483,7 +495,60 @@
    }
   ]
  },
- "suspensions": {},
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:52:54+00:00"
+ "suspensions": {
+  "2464": [
+   {
+    "name": "Ebrima Tunkara",
+    "pos": "On Numara",
+    "reason": "Milli takımda",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   },
+   {
+    "name": "Jordi Pesquer",
+    "pos": "Sol Bek",
+    "reason": "Milli takımda",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "3709": [
+   {
+    "name": "Sebastián Boselli",
+    "pos": "Stoper",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "630": [
+   {
+    "name": "Pablo Ramón",
+    "pos": "Stoper",
+    "reason": "Sarı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "418": [
+   {
+    "name": "Aurélien Tchouaméni",
+    "pos": "Ön Libero",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "14 Ara 2026",
+    "is_gk": false
+   }
+  ],
+  "714": [
+   {
+    "name": "Omar El Hilali",
+    "pos": "Sağ Bek",
+    "reason": "Kırmızı kart cezalısı",
+    "until": "15 Ara 2026",
+    "is_gk": false
+   }
+  ]
+ },
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:04+00:00"
 }

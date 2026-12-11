@@ -175,13 +175,6 @@
     "is_gk": false
    },
    {
-    "name": "Bright Arrey-Mbi",
-    "pos": "Stoper",
-    "reason": "Bilinmeyen sakatlık",
-    "mv_eur": 9000000.0,
-    "is_gk": false
-   },
-   {
     "name": "Sikou Niakaté",
     "pos": "Stoper",
     "reason": "Aşil tendonu yırtığı",
@@ -334,6 +327,6 @@
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:54:05+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:04+00:00"
 }

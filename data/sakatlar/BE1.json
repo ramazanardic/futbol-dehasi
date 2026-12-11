@@ -2,6 +2,15 @@
  "code": "BE1",
  "ok": true,
  "clubs": {
+  "3057": {
+   "club_id": "3057",
+   "name": "Standard Liège",
+   "rank": 6,
+   "played": 13,
+   "gd": "5",
+   "points": 21,
+   "league_code": "BE1"
+  },
   "3948": {
    "club_id": "3948",
    "name": "Union Saint-Gilloise",
@@ -74,15 +83,6 @@
    "points": 13,
    "league_code": "BE1"
   },
-  "157": {
-   "club_id": "157",
-   "name": "KAA Gent",
-   "rank": 4,
-   "played": 13,
-   "gd": "11",
-   "points": 28,
-   "league_code": "BE1"
-  },
   "601": {
    "club_id": "601",
    "name": "KV Kortrijk",
@@ -101,13 +101,13 @@
    "points": 16,
    "league_code": "BE1"
   },
-  "3057": {
-   "club_id": "3057",
-   "name": "Standard Liège",
-   "rank": 6,
+  "157": {
+   "club_id": "157",
+   "name": "KAA Gent",
+   "rank": 4,
    "played": 13,
-   "gd": "5",
-   "points": 21,
+   "gd": "11",
+   "points": 28,
    "league_code": "BE1"
   },
   "968": {
@@ -166,6 +166,43 @@
   }
  },
  "injuries": {
+  "3057": [
+   {
+    "name": "Dennis Eckert Ayensa",
+    "pos": "Santrafor",
+    "reason": "Gerilme",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Gustav Mortensen",
+    "pos": "Sol Bek",
+    "reason": "Gerilme",
+    "mv_eur": 4500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Marlon Fossey",
+    "pos": "Sağ Bek",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 3500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mohammed El Hankouri",
+    "pos": "On Numara",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Josué Homawoo",
+    "pos": "Stoper",
+    "reason": "Aşil tendonu yırtığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
   "3948": [
    {
     "name": "Ross Sykes",
@@ -385,50 +422,6 @@
     "is_gk": false
    }
   ],
-  "157": [
-   {
-    "name": "László Bénes",
-    "pos": "Merkez Orta Saha",
-    "reason": "Ayak sakatlığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tibe De Vlieger",
-    "pos": "Merkez Orta Saha",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 8000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Christian Burgess",
-    "pos": "Stoper",
-    "reason": "Kaval kemiğinde kırık",
-    "mv_eur": 1800000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Michel-Ange Balikwisha",
-    "pos": "Sol Kanat",
-    "reason": "Kas yaralanması",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mouhamed Ngom",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 3000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Hannes Vernemmen",
-    "pos": "Stoper",
-    "reason": "Ameliyat",
-    "mv_eur": 200000.0,
-    "is_gk": false
-   }
-  ],
   "601": [
    {
     "name": "Marko Ilic",
@@ -482,26 +475,40 @@
     "is_gk": false
    }
   ],
-  "3057": [
+  "157": [
    {
-    "name": "Marlon Fossey",
-    "pos": "Sağ Bek",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 3500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mohammed El Hankouri",
-    "pos": "On Numara",
+    "name": "Tibe De Vlieger",
+    "pos": "Merkez Orta Saha",
     "reason": "Uyluk sakatlığı",
-    "mv_eur": 800000.0,
+    "mv_eur": 8000000.0,
     "is_gk": false
    },
    {
-    "name": "Josué Homawoo",
+    "name": "Christian Burgess",
     "pos": "Stoper",
-    "reason": "Aşil tendonu yırtığı",
-    "mv_eur": 2000000.0,
+    "reason": "Kaval kemiğinde kırık",
+    "mv_eur": 1800000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Michel-Ange Balikwisha",
+    "pos": "Sol Kanat",
+    "reason": "Kas yaralanması",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mouhamed Ngom",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 3000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Hannes Vernemmen",
+    "pos": "Stoper",
+    "reason": "Ameliyat",
+    "mv_eur": 200000.0,
     "is_gk": false
    }
   ],
@@ -589,24 +596,6 @@
   ]
  },
  "suspensions": {
-  "1096": [
-   {
-    "name": "Xander Dierckx",
-    "pos": "Merkez Orta Saha",
-    "reason": "Milli takımda",
-    "until": "",
-    "is_gk": false
-   }
-  ],
-  "601": [
-   {
-    "name": "Anthony Philips",
-    "pos": "On Numara",
-    "reason": "Milli takımda",
-    "until": "",
-    "is_gk": false
-   }
-  ],
   "2727": [
    {
     "name": "Jamie Lawrence",
@@ -644,6 +633,6 @@
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:54:10+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:04+00:00"
 }
