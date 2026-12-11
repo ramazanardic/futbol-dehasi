@@ -282,8 +282,8 @@ def test_odds_api_default_budget_spreads_quota_over_the_month(monkeypatch):
     from quantfoot.data.sharp_sources import odds_api_run_budget
 
     now = dt.datetime(2026, 12, 10, 14, tzinfo=dt.timezone.utc)
-    assert odds_api_run_budget(500, now) == 500 // (22 * 3)
-    assert odds_api_run_budget(500, dt.datetime(2026, 12, 31, tzinfo=dt.timezone.utc)) == 500 // 3
+    assert odds_api_run_budget(500, now) == 500 // (22 * 4)
+    assert odds_api_run_budget(500, dt.datetime(2026, 12, 31, tzinfo=dt.timezone.utc)) == 500 // 4
     assert odds_api_run_budget(2, now) == 0
     ss, calls, _ = _odds_api_stub(monkeypatch, remaining=2, kickoffs={"a": now + dt.timedelta(hours=3)})
     assert ss.fetch_the_odds_api_references(api_key="k", sports=["a"], now=now) == []

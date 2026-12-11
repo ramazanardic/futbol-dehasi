@@ -251,8 +251,8 @@ def parse_the_odds_api_events(
 #: Odds API credits are charged per market per region; the five sharp books count as one region.
 ODDS_API_MARKETS = "h2h,totals"
 _ODDS_API_BOOKMAKERS = "pinnacle,betfair_ex_eu,betfair_ex_uk,matchbook,smarkets"
-#: Full fetch runs per day in .github/workflows/global-odds.yml (light runs never call the API).
-ODDS_API_RUNS_PER_DAY = 3
+#: Full fetch runs per day in .github/workflows/global-odds.yml: 02, 05, 10 and 14 UTC (light runs never call the API).
+ODDS_API_RUNS_PER_DAY = 4
 
 
 def odds_api_run_budget(remaining: int, now: dt.datetime, *, runs_per_day: int = ODDS_API_RUNS_PER_DAY) -> int:

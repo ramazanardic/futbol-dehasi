@@ -662,7 +662,13 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
     odds = dossier.get("odds")
     if odds and not historical:
         snap_file = http.cache_dir / f"odds_snapshots_{fid}.jsonl"
-        lines = snap_file.read_text(encoding="utf-8").splitlines() if snap_file.exists() else []
+        lines = []
+        for raw in (snap_file.read_text(encoding="utf-8").splitlines() if snap_file.exists() else []):
+            try:  # yarım yazılmış son satır dosyayı okunmaz yapmasın
+                json.loads(raw)
+            except ValueError:
+                continue
+            lines.append(raw)
         if not lines or json.loads(lines[-1]).get("update") != odds.get("update"):
             with snap_file.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps({"update": odds.get("update"), "1X2": odds.get("1X2")}) + "\n")

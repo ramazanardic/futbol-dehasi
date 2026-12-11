@@ -419,7 +419,7 @@ def assess_motivation_risk(
         flags.append("iki takım da hedefsiz (dead rubber — rotasyon/tempo oynaklığı)")
         return MotivationAssessment("dead_rubber", True, False, False, tuple(flags))
     if (h_high and a_dead) or (a_high and h_dead):
-        side = "ev" if h_high else "dep"
+        side = "ev" if (h_high and a_dead) else "dep"
         flags.append(f"tek taraflı motivasyon ({side} hedef maçı, rakip hedefsiz)")
         return MotivationAssessment("one_sided", False, True, False, tuple(flags))
     if h_high and a_high:

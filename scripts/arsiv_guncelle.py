@@ -387,10 +387,22 @@ def refresh_espn_days(days: int, out: Path = ESPN_RECENT, fetch_day=None, ligler
                 if row.get("id") and row.get("slug"):
                     id_to_slug[str(row["id"])] = row["slug"]
     today = dt.date.today()
+    onceki: dict[str, list[dict]] = {}  # okunamayan gün boş sayılmasın: önceki kaydı koru
+    if Path(out).exists():
+        try:
+            with gzip.open(out, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    r = json.loads(line)
+                    onceki.setdefault(str(r.get("d") or ""), []).append(r)
+        except (OSError, ValueError, EOFError):
+            onceki = {}
     rows = []
     for i in range(days, 0, -1):
         day = today - dt.timedelta(days=i - 1)
         payload = fetch_day(day)
+        if payload is None:
+            rows.extend(onceki.get(str(day), []))
+            continue
         events = payload if isinstance(payload, list) else []
         # fetch_day in arsiv_espn_tara returns compact list already
         for r in events or []:

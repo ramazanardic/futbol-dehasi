@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+import multiprocessing as mp
 import json
 import os
 from pathlib import Path
@@ -73,7 +74,8 @@ def main() -> None:
     price, pou = _fair(d[X12].to_numpy(float)), _fair(d[OU].to_numpy(float))
     d["lh"], d["la"] = implied_goal_rates(price[:, 0], price[:, 2], pou[:, 0])
     _ROWS = d
-    with ProcessPoolExecutor(args.workers) as ex:  # fork start method: workers inherit _ROWS
+    # Workers inherit _ROWS only under fork; ask for it explicitly (spawn/forkserver would see None).
+    with ProcessPoolExecutor(args.workers, mp_context=mp.get_context("fork")) as ex:
         out = np.array(list(ex.map(_one, range(len(d)), chunksize=300)))
 
     hg, ag = d.FTHome.to_numpy(int), d.FTAway.to_numpy(int)

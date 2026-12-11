@@ -117,7 +117,8 @@ def nedenler(p: Mapping[str, Any]) -> list[str]:
         out.append("kapanis_aleyhte")
     if p.get("fiyat_yasi_saat") is not None and p["fiyat_yasi_saat"] > ESKI_FIYAT_SAAT:
         out.append("eski_fiyat")
-    if "pinnacle" not in str(p.get("keskin", "")).lower():
+    keskin = str(p.get("keskin") or "").lower()
+    if keskin and keskin != "bilinmiyor" and "pinnacle" not in keskin:
         out.append("borsa_fiyati")
     beklenen = p.get("beklenen_p")
     if beklenen is not None and beklenen < UZUN_ORAN_P:
