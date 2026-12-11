@@ -79,7 +79,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 ## Gözden geçirilecekler
 
 Şu script'ler ne testlerden, ne iş akışlarından çağrılıyor; veri yeniden kurulurken ya da elle ölçümde kullanılır
-(11 Ara 2026): `arsiv_eksik_ligler.py`, `arsiv_espn_ligler.py`, `arsiv_yari_oranlari.py`, `clv_analiz.py`.
+(11 Ara 2026): `arsiv_espn_ligler.py`, `arsiv_yari_oranlari.py`.
 11 Ara üçüncü denetimde emekli kupon sistemine ve biten deneylere ait `ai_history_audit.py`,
 `historical_coupon_summary.py`, `post_lineup_recheck.py`, `ortak_skor_deneyi.py`, `yuksek_oran_yeni_pazar.py`,
 `form_etki_olcum.py` silindi (git geçmişinde duruyor).

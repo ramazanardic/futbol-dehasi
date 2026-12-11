@@ -52,23 +52,21 @@ Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bi
 
 ---
 
-## 4. Birleşik Tahmin Hattı, Merkezi Konfigürasyon, Canlı Veri ve Web API
+## 4. Birleşik Tahmin Hattı, Merkezi Konfigürasyon ve Canlı Veri
 
 - **Merkezi Konfigürasyon (`src/quantfoot/config.py`):** Tüm 4 temel modelin (`DixonColesConfig`, `BivariatePoissonConfig`, `GASPoissonConfig`, `PiRatingsConfig`) ve kalibrasyon katmanının (`CalibrationConfig`) hiperparametreleri tek bir değiştirilemez `DEFAULT_CONFIG` kaynağında toplanır.
 - **Birleşik Motor (`src/quantfoot/predictor.py`):** 5 istatistiksel modeli, ClubElo öncülünü, sakatlık/yorgunluk çarpanlarını ve keskin piyasa oranlarını tek çağrıda birleştirir; 1X2, Çifte Şans, Beraberlikte İade, KG, Alt/Üst (0.5–5.5), Takım Golleri, Asya Handikapları (-1.5..+1.5), İlk Yarı, xPTS, 5×5 skor matrisi, **Modeller Arası Uzlaşı (`ensemble_agreement`)** ve keskin piyasa oranları mevcutsa **Piyasa Edge / EV / Çeyrek-Kelly (`market_edge_1x2`)** çıktısı üretir.
-- **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adına (`site.api.espn.com`) bağlanarak 11 majör ligin günlük fikstürlerini ClubElo (`elo_context.py`) ile zenginleştirir.
+- **Canlı Fikstür (`src/quantfoot/data/live_espn.py`):** ESPN'den günlük fikstür ve sonuçları okur; takım gücü ESPN sonuçlarıyla güncellenen yerel Elo'dan (`elo_context.py`) gelir.
 - **Open-Matchday 100+ Lig Adaptörü (`src/quantfoot/data/open_matchday.py`):** Yalnızca `oladeeayo/open-matchday` ham CSV kaynaklarına bağlanarak 100+ ligin sezon sonuçlarından şut tabanlı proxy xG ve bitiricilik farkı (`finishing_delta`), dinlenme günü / 14 günlük fikstür yoğunluğu (`schedule_context`), 4 temel model (`DC + BP + GAS + Pi`), OOS ağırlık/sıcaklık kalibrasyonu, ClubElo, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart Poisson beklentileriyle tahmin veya kronolojik walk-forward backtest üretir.
 
 ---
 
-## 5. Kapalı Döngü Günlük Kalibrasyon & CLV Takibi ve Katman Ayrımı
+## 5. Ölçüm ve Katman Ayrımı
 
-- **Kapalı Döngü Kalibrasyon & CLV Motoru (`src/quantfoot/evaluation/daily_clv_loop.py` + `scripts/gunluk_kalibrasyon_dongusu.py`):**
-  - Maç öncesi tahminleri açılış keskin oranlarıyla değiştirilemez JSONL defterine (`data/calibration/pro_clv_ledger.jsonl`) kaydeder.
-  - Maç başlangıcı öncesi kapanış keskin oranlarıyla Power-devig tabanlı **Closing Line Value (CLV)** hesaplar.
-  - Maç bittiğinde skorları kapatıp hem birleşik tahmin hem de her alt model için RPS, Log-Loss ve Brier skorlarını üretir.
-  - Yeterli kapanan maç biriktiğinde (`DEFAULT_CONFIG.calibration.min_train_matches`), öncül ağırlıklara büzmeli (shrinkage) Log-Pool + Sıcaklık yeniden kalibrasyonu çalıştırır; yeni parametreleri **yalnızca Log-Loss ve Brier iyileşmesi doğrulandığında** (`data/calibration/pro_live_calibration.json`) devreye alır.
-- **Pro Çekirdek vs. Araştırma/Miras Katmanı Ayrımı:**
-  - `quantfoot` üst paketinin birincil API’si sıfır harici bağımlılıklı **QuantFoot Pro** (`WorldClassPredictor`, `predict_match`, `MatchForecastInput`, `DEFAULT_CONFIG`, `DailyCalibrationLoop`) motorudur.
-  - Eski NumPy/SciPy araştırma modülleri (`dixon_coles.py`, `gas_poisson.py`, `ensemble.py`, `cli.py`) geriye dönük uyumluluk ve tarihsel arşiv backtest’leri için korunur.
-
+- **İleri kayıt (`src/quantfoot/evaluation/ileri_kayit.py` + `scripts/ileri_kayit.py`):** Maç öncesi tahmin, değer seçimi ve
+  keskin fiyatları değiştirilemez JSONL defterine (`data/ileri_kayit/<AY>/`) yazar; sonuçları ESPN'den kapatır; seçimden sonra
+  görülmüş kapanış fiyatına göre **CLV**, Brier/RPS ve lig karnesi üretir. Haftalık özet `evaluation/haftalik_karne.py`.
+- Eski kapalı döngü kalibrasyon ve CLV defteri (`daily_clv_loop.py`, `gunluk_kalibrasyon_dongusu.py`) Aralık 2026 denetiminde
+  kaldırıldı; yerini ileri kayıt aldı.
+- Eski NumPy/SciPy araştırma modülleri (`dixon_coles.py`, `gas_poisson.py`, `ensemble.py`, `cli.py`) tarihsel arşiv
+  backtest'leri için korunur.
