@@ -7,6 +7,10 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 ## 1. Günlük kullanım: tahmin ve panel
 
 - `mac_tahmin.py`: tek maç Pro tahmini (CLI).
+- `kapanis_tahmin.py`: Kapanış Motoru ile tek maç; Pinnacle fiyatından tüm varsayılan pazarlar.
+- `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).
+- `nesine_deger.py`: günlük değer listesi; Nesine oranı keskin piyasanın adil oranından yüksek mi.
+- `kadro_haber.py`: yeni sakat/cezalı haberi ve fiyatın haberden önce mi alındığı.
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
 - `open_matchday_tahmin.py`: Open-Matchday 100+ ligden birini eğitip fikstür tahmini veya backtest (`make open-matchday`).
 - `api_bridge.py`: `server.js` ile Python motoru arasındaki JSON köprüsü.
@@ -37,6 +41,13 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 - `model_piyasa_karsilastirma.py`: modeller vs Pinnacle kapanışı, walk-forward (`reports/research/model_vs_piyasa.md`).
 - `motor_denetimi.py`: tam motor arşivde Pinnacle fiyatıyla (`reports/research/motor_denetimi.md`).
+- `kapanis_motoru_backtest.py`: Kapanış Motoru ileri-yürüyen ölçümü (`reports/research/kapanis_motoru.md`).
+- `yari_motoru_backtest.py`: Yarı Motoru ölçümü ve canlı parametre dosyası (`reports/research/yari_motoru.md`).
+- `nesine_deger_backtest.py`: Nesine–Pinnacle değer mantığının arşivde vekil ölçümü (`reports/research/nesine_deger.md`).
+- `oran_kaymasi.py`: oran kayması modeli; ölçüm ve canlı model dosyaları (`reports/research/oran_kaymasi.md`).
+- `korner_kart_olcum.py`: piyasa bilgili korner/kart modeli; ölçüm ve canlı model dosyaları.
+- `alt_lig_olcum.py`: Pinnacle alt liglerde daha mı zayıf, lig kademesine göre ölçüm.
+- `kadro_haber_olcum.py`: kadro haberleri fiyata ne zaman yansıyor, git geçmişinden ölçüm.
 - `backtest_karsilastir.py`: modellerin kronolojik walk-forward kıyası (`make backtest`).
 - `backtest_htft.py`: İY/MS dokuz durum için çevrimdışı kıyas.
 - `backtest_score_archive.py`: İY ve MS kesin skor kıyası.
