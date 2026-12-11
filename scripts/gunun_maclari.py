@@ -11,7 +11,8 @@ neden eksik kaldığını yazar:
 
   1. guncelle       git pull (GitHub Actions'ın çektiği fiyat/sakat verisi); --oran-tazele ile yerelde hafif fiyat çekimi
   2. mac_listesi    data/global_odds/latest/references.json -> günün başlamamış maçları (kaynaklar birleştirilir)
-  3. sakat_ice      --html-dir verildiyse sakat sayfalarını data/sakatlar/'a aktarır (scripts/sakat_cek.py)
+  3. sakat_ice      sakatları o an tazeler: --html-dir verildiyse kayıtlı sayfaları, yoksa Firecrawl API'sinden çeker;
+                    kredi/anahtar yoksa uyarır ve repodaki son sakat dosyalarıyla devam eder (scripts/sakat_cek.py)
   4. sakatlar       her maçta iki takımın sakat/cezalıları (Transfermarkt dosyaları + Premier Lig için FPL)
   5. kapanis        Kapanış Motoru: tam maç pazarları
   6. yari           Yarı Motoru: İY, İY/MS, iki yarıda KG
@@ -268,13 +269,25 @@ def st_mac_listesi(ctx: Ctx) -> str:
 
 
 def st_sakat_ice(ctx: Ctx) -> str:
-    if not ctx.args.html_dir:
-        raise Skip("--html-dir verilmedi; repodaki data/sakatlar dosyaları kullanılıyor")
-    r = _run([sys.executable, "scripts/sakat_cek.py", "--html-dir", str(ctx.args.html_dir)])
+    """Sakatları o an tazeler: --html-dir verildiyse kaydedilen sayfaları içe aktarır; verilmediyse ve
+    FIRECRAWL_API_KEY varsa sayfaları Firecrawl API'sinden çeker. Kredi bitmişse (402) ya da anahtar yoksa uyarır ve
+    repodaki son sakat dosyalarıyla devam edilir (GitHub'daki otomatik sakatlar işi 11 Aralık'tan beri kapalı)."""
+    if ctx.args.html_dir:
+        cmd = [sys.executable, "scripts/sakat_cek.py", "--html-dir", str(ctx.args.html_dir)]
+    elif os.environ.get("FIRECRAWL_API_KEY", "").strip():
+        cmd = [sys.executable, "scripts/sakat_cek.py"]
+    else:
+        raise RuntimeError("sakatlar tazelenmedi: --html-dir yok ve FIRECRAWL_API_KEY yok; repodaki son sakat "
+                           "dosyaları kullanılıyor (sayfaları AGENTS.md 2. adımdaki gibi çekip --html-dir ver)")
+    r = _run(cmd)
     out = (r.stdout or "").strip().splitlines()
     if r.returncode not in (0, 1):
         raise RuntimeError(f"sakat_cek çıkış {r.returncode}: {(r.stderr or '').strip()[-300:]}")
     summary = " | ".join(line for line in out if line.startswith(("ligler", "kadro sayfası", "toplam")))
+    if any("kredisi bitti" in line for line in out):
+        raise RuntimeError("Firecrawl kredisi bitti (402): sakatlar tazelenemedi; repodaki son sakat dosyaları "
+                           "kullanılıyor (sayfaları AGENTS.md 2. adımdaki gibi çekip --html-dir ver)"
+                           + (f" [{summary}]" if summary else ""))
     return summary + (" (bazı sayfalar okunamadı)" if r.returncode == 1 else "")
 
 
