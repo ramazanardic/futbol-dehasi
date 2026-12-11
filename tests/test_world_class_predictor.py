@@ -620,10 +620,9 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         att_after = gas_late.team_state("Surge")[0]
         self.assertLess(abs(att_after), abs(att_before))
 
-    def test_clubelo_aliases_ssrf_and_local_sakatlar_absences(self) -> None:
+    def test_clubelo_aliases_and_ssrf(self) -> None:
         from quantfoot.data.elo_context import (
             _validate_clubelo_url,
-            load_local_absences,
             resolve_clubelo_rating,
         )
 
@@ -652,16 +651,6 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         self.assertAlmostEqual(resolve_clubelo_rating("Fenerbahçe SK", ratings), 1735.2)
         self.assertAlmostEqual(resolve_clubelo_rating("İstanbul Başakşehir", ratings), 1590.5)
         self.assertAlmostEqual(resolve_clubelo_rating("FC Bayern München", ratings), 2005.1)
-
-        # Real local data/sakatlar/TR1.json integration (if present in workspace)
-        sdir = ROOT / "data" / "sakatlar"
-        if (sdir / "TR1.json").is_file():
-            # Verify path confinement & PlayerImpact conversion
-            absences = load_local_absences("Beşiktaş", league_id="TUR_1_super-lig", data_dir=sdir)
-            self.assertIsInstance(absences, tuple)
-            for p in absences:
-                self.assertIn(p.position, {"GK", "CB", "FB", "DM", "CM", "AM", "W", "ST"})
-                self.assertIn(p.status, {"injured", "suspended"})
 
     def test_oos_learn_league_calibration_and_5_model_predictor(self) -> None:
         from quantfoot.evaluation.walk_forward import learn_league_calibration, walk_forward_benchmark

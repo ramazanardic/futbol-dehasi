@@ -70,7 +70,7 @@ def test_league_forecast_routes_priced_fixtures_to_kapanis():
                                       sharp_1x2_odds=(2.40, 3.30, 3.00))
     unpriced = om.OpenMatchdayFixture(gw=None, date="2026-01-11", time="15:00", home="E", away="F")
     out = om.forecast_from_league_data("TST", "Test", "2526", obs, {}, {"goals_per_match": 2.6},
-                                       [priced, only_1x2, unpriced], auto_calibrate=False, use_local_absences=False)
+                                       [priced, only_1x2, unpriced], auto_calibrate=False)
     by_home = {f["home_team"]: f["forecast"] for f in out["fixtures"]}
     assert out["kapanis_count"] == 1
     kap = by_home["A"]
@@ -85,6 +85,6 @@ def test_league_forecast_routes_priced_fixtures_to_kapanis():
         assert by_home[home]["engine"] == om.FIRST_ENGINE_NAME
         assert "first_engine_1x2" not in by_home[home]
     off = om.forecast_from_league_data("TST", "Test", "2526", obs, {}, {"goals_per_match": 2.6}, [priced],
-                                       auto_calibrate=False, use_local_absences=False, use_kapanis=False)
+                                       auto_calibrate=False, use_kapanis=False)
     assert off["kapanis_count"] == 0
     assert off["fixtures"][0]["forecast"]["engine"] == om.FIRST_ENGINE_NAME

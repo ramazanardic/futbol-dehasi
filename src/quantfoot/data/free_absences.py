@@ -1,4 +1,4 @@
-"""Ücretsiz ve izinli kaynaklardan sakat/cezalı ve kadro bilgisi — Transfermarkt erişilemediğinde yedek.
+"""Ücretsiz ve izinli kaynaklardan sakat/cezalı ve kadro bilgisi.
 
 ``absences.fetch_matchday_absences`` ile AYNI kayıt şeklini (``gk1_out``, ``top_scorer_out``, ``def_core_out``,
 ``att_core_out``, ``critical_absences``, ``injuries``) üretir, böylece mevcut banko kalkanı (market_diagnosis) hiç
@@ -494,65 +494,6 @@ def fetch_free_absences(matches: list[dict], *, fpl: dict | None = None, af: dic
         if pair["home"] or pair["away"]:
             out[key] = pair
     return out
-
-
-TM_CACHE = REPO_ROOT / "data" / "sakatlar"
-
-
-def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = None,
-                     max_age_h: float = 36.0, squad_max_age_d: float = 21.0,
-                     susp_max_age_h: float | None = None) -> dict[str, dict[str, Any]]:
-    """Transfermarkt lig sayfaları (``scripts/sakat_cek.py``, GitHub'da Firecrawl ile) -> {kulüp adı: kayıt}.
-
-    Önem (GK1 / golcü / CORE ...) ``kadro/<kulüp_id>.json`` sezon kadro istatistiğinden gelir (en çok
-    ``squad_max_age_d`` gün eski); dosya yoksa oyuncu "UNKNOWN" kalır. ``max_age_h``'dan eski lig dosyası okunmaz.
-    ``susp_max_age_h`` verilirse bundan eski dosyanın cezalıları atılır (ceza bir maçta biter, sakatlık yavaş değişir)
-    ve kayıtta ``ceza_eski`` işaretlenir. Her kayıt dosyanın yaşını ``kayit_saat`` olarak taşır."""
-    from quantfoot.data.absences import annotate_club_absences
-
-    now = now or dt.datetime.now(dt.timezone.utc)
-    out: dict[str, dict[str, Any]] = {}
-    d = cache_dir or TM_CACHE
-    for f in sorted(d.glob("*.json")) if d.exists() else []:
-        try:
-            data = json.loads(f.read_text(encoding="utf-8"))
-            age_h = (now - dt.datetime.fromisoformat(data["fetched_utc"])).total_seconds() / 3600
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-        if not data.get("ok") or not 0 <= age_h <= max_age_h:
-            continue
-        old_susp = susp_max_age_h is not None and age_h > susp_max_age_h
-        for cid, club in (data.get("clubs") or {}).items():
-            rec = annotate_club_absences(club, (data.get("injuries") or {}).get(cid, []),
-                                         [] if old_susp else (data.get("suspensions") or {}).get(cid, []),
-                                         _tm_squad(d / "kadro" / f"{cid}.json", now, squad_max_age_d))
-            rec.update(kayit_saat=round(age_h, 1), ceza_eski=old_susp)
-            for x in rec["injuries"] + rec["suspensions"]:
-                x.setdefault("importance", "UNKNOWN")
-                x.setdefault("state", "out")
-            tm_name = club.get("name") or cid
-            rec.update(name=tm_reserve_name(tm_name), tm_name=tm_name, source="transfermarkt", lineup_confirmed=False)
-            out[rec["name"]] = rec
-    return out
-
-
-_TM_RESERVE_END = re.compile(r"\s+u[\s-]?2[1-3]\s*$", re.IGNORECASE)
-
-
-def tm_reserve_name(name: str) -> str:
-    """Transfermarkt lists reserve sides playing in a senior league as "Ajax Amsterdam U21"; fixtures and odds call
-    them "Jong Ajax" / "Ajax II". The league files hold senior leagues only, so such a club is the reserve team:
-    "Ajax Amsterdam U21" -> "Ajax Amsterdam II", which matches "Jong Ajax" and never the first team."""
-    return _TM_RESERVE_END.sub(" II", str(name)) if _TM_RESERVE_END.search(str(name)) else str(name)
-
-
-def _tm_squad(path: Path, now: dt.datetime, max_age_d: float) -> dict[str, Any] | None:
-    try:
-        sq = json.loads(path.read_text(encoding="utf-8"))
-        age_d = (now - dt.datetime.fromisoformat(sq["fetched_utc"])).total_seconds() / 86400
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
-    return sq if sq.get("ok") and str(sq.get("club_id")) == path.stem and 0 <= age_d <= max_age_d else None
 
 
 def fetch_fpl(timeout: int = 30) -> dict[str, dict[str, Any]]:

@@ -62,13 +62,7 @@ def test_best_team_rejects_one_shared_word():
     assert G.best_team("Al-Salt SC", names) is None
     assert G.best_team("Fortuna Düsseldorf", names) is None
     assert G.best_team("Udinese", names) == "Udinese Calcio"
-
-
-def test_loose_tm_match_needs_opponent_in_same_league():
-    tm = {"Legia Varşova": {"league_code": "PL1"}, "Pogon Szczecin": {"league_code": "PL1"},
-          "Fortuna Sittard": {"league_code": "NL1"}, "1.FC Köln": {"league_code": "L1"}}
-    assert G.match_tm_clubs("Legia Warszawa", "Pogon Szczecin", tm) == {"ev": "Legia Varşova", "dep": "Pogon Szczecin"}
-    assert G.match_tm_clubs("Viktoria Köln", "Fortuna Düsseldorf", tm) == {"ev": None, "dep": None}
+    assert G.best_team("Jong Ajax", {"Ajax Amsterdam": {}}) is None  # yedek takım A takımına eşleşmez
 
 
 def test_failed_stage_does_not_stop_the_rest_and_is_reported(tmp_path):
@@ -247,25 +241,6 @@ def test_odds_refresh_workflow_is_a_free_self_restarting_loop():
     aralik = int(wf.split('ARALIK_DK: "')[1].split('"')[0])
     assert sure < step < job < 360 and 15 <= aralik <= 60
     assert wf.index("git add data/global_odds/latest/references.json") < wf.index("git diff --cached --quiet")
-
-
-def test_jong_teams_match_transfermarkt_u21_names_and_never_the_first_team(tmp_path):
-    from quantfoot.data import free_absences as fa
-
-    clubs = {"1": "Ajax Amsterdam U21", "2": "PSV Eindhoven U21", "3": "AZ Alkmaar U21", "4": "FC Utrecht U21",
-             "5": "FC Dordrecht", "6": "Ajax Amsterdam"}
-    data = {"code": "NL2", "ok": True, "fetched_utc": NOW.isoformat(),
-            "clubs": {k: {"club_id": k, "name": v, "league_code": "NL2"} for k, v in clubs.items()},
-            "injuries": {"2": [{"name": "A B", "pos": "Stoper", "reason": "Diz", "is_gk": False}]}, "suspensions": {}}
-    (tmp_path / "NL2.json").write_text(json.dumps(data), encoding="utf-8")
-    tm = fa.tm_cache_records(tmp_path, now=NOW)
-    assert tm["PSV Eindhoven II"]["tm_name"] == "PSV Eindhoven U21"
-    assert G.match_tm_clubs("Jong PSV Eindhoven", "FC Dordrecht", tm) == {"ev": "PSV Eindhoven II", "dep": "FC Dordrecht"}
-    assert G.match_tm_clubs("Jong AZ Alkmaar", "Jong FC Utrecht", tm) == {"ev": "AZ Alkmaar II", "dep": "FC Utrecht II"}
-    assert G.match_tm_clubs("Jong Ajax", "FC Dordrecht", tm)["ev"] == "Ajax Amsterdam II"
-    assert G.match_tm_clubs("Ajax", "FC Dordrecht", tm)["ev"] == "Ajax Amsterdam"  # first team stays first team
-    assert G.best_team("Jong Ajax", {"Ajax Amsterdam": {}}) is None
-    assert fa.tm_reserve_name("Jong Ajax") == "Jong Ajax" and fa.tm_reserve_name("Sparta U23") == "Sparta II"
 
 
 def test_main_exits_nonzero_when_a_stage_failed_but_still_writes_report(tmp_path, monkeypatch):

@@ -148,7 +148,7 @@ def test_open_matchday_uses_played_match_prices_for_unpriced_fixtures():
     assert market_coverage(obs) == 1.0
     fx = om.OpenMatchdayFixture(gw=None, date="2026-01-10", time="15:00", home="S", away="W")
     out = om.forecast_from_league_data("TST", "Test", "2526", obs, {}, {"goals_per_match": 2.6}, [fx],
-                                       auto_calibrate=False, use_local_absences=False)
+                                       auto_calibrate=False)
     forecast = next(v for v in out["fixtures"][0].values() if isinstance(v, dict) and "sources" in v)
     assert "market_ratings" in forecast["sources"]
     assert forecast["1x2"]["home"] > forecast["1x2"]["away"]

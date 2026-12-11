@@ -31,7 +31,6 @@ import urllib.request
 from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.data.elo_context import (
     fetch_clubelo_ratings,
-    load_local_absences,
     resolve_clubelo_rating,
 )
 from quantfoot.models.market_ratings import (
@@ -677,7 +676,6 @@ def forecast_from_league_data(
     market_weight: float = DEFAULT_CONFIG.fusion.market_weight,
     auto_calibrate: bool = True,
     clubelo_ratings: dict[str, float] | None = None,
-    use_local_absences: bool = True,
     use_kapanis: bool = True,
 ) -> dict[str, Any]:
     """Pure offline-testable trainer + forecaster for an open-matchday league bundle.
@@ -762,7 +760,6 @@ def forecast_from_league_data(
     steam_lookup = steam_map or {}
     out_fixtures: list[dict[str, Any]] = []
     elo_matched = 0
-    absences_matched = 0
     kapanis_count = 0
 
     for idx, fx in enumerate(upcoming, start=1):
@@ -772,11 +769,6 @@ def forecast_from_league_data(
         a_elo = resolve_clubelo_rating(fx.away, elo_map) if elo_map else None
         if h_elo is not None and a_elo is not None:
             elo_matched += 1
-
-        h_abs = load_local_absences(fx.home, league_id=league_code) if use_local_absences else ()
-        a_abs = load_local_absences(fx.away, league_id=league_code) if use_local_absences else ()
-        if h_abs or a_abs:
-            absences_matched += 1
 
         h_rest, h_14d = _schedule_context(fx.home, fx.date)
         a_rest, a_14d = _schedule_context(fx.away, fx.date)
@@ -790,8 +782,6 @@ def forecast_from_league_data(
             elo_weight=elo_weight_val if (h_elo is not None and a_elo is not None) else 0.0,
             sharp_1x2_odds=fx.sharp_1x2_odds,
             market_weight=market_weight if fx.sharp_1x2_odds else 0.0,
-            home_absences=h_abs,
-            away_absences=a_abs,
             home_rest_days=h_rest,
             away_rest_days=a_rest,
             home_european_midweek=bool(h_rest is not None and h_rest <= 3.5 and h_14d >= 3),
@@ -868,8 +858,6 @@ def forecast_from_league_data(
                 "away_team": fx.away,
                 "home_elo": round(h_elo, 1) if h_elo is not None else None,
                 "away_elo": round(a_elo, 1) if a_elo is not None else None,
-                "home_absences_count": len(h_abs),
-                "away_absences_count": len(a_abs),
                 "schedule_context": {
                     "home_rest_days": h_rest,
                     "away_rest_days": a_rest,
@@ -947,7 +935,6 @@ def forecast_from_league_data(
         "fitted_home_advantage": round(dc.home_adv, 4),
         "calibration": calibration,
         "club_elo_matched": elo_matched,
-        "absences_matched": absences_matched,
         "league_averages": league_avgs,
         "count": len(out_fixtures),
         "kapanis_count": kapanis_count,
@@ -964,9 +951,8 @@ def forecast_open_matchday_league(
     timeout: float = 15.0,
     auto_calibrate: bool = True,
     use_clubelo: bool = True,
-    use_local_absences: bool = True,
 ) -> dict[str, Any]:
-    """Fetch live `open-matchday` CSVs + ClubElo + local absences, fit 4 models + OOS calibration, and forecast."""
+    """Fetch live `open-matchday` CSVs + ClubElo, fit 4 models + OOS calibration, and forecast."""
     bundle = fetch_league_bundle(league_code, season=season, timeout=timeout)
     elo_map = fetch_clubelo_ratings(timeout=min(6.0, timeout)) if use_clubelo else {}
     return forecast_from_league_data(
@@ -982,7 +968,6 @@ def forecast_open_matchday_league(
         market_weight=market_weight,
         auto_calibrate=auto_calibrate,
         clubelo_ratings=elo_map,
-        use_local_absences=use_local_absences,
     )
 
 

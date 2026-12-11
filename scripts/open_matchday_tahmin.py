@@ -39,8 +39,7 @@ def _print_forecast_markdown(data: dict) -> None:
     )
     print(
         f"OOS Kalibrasyon ({cal.get('source', '-')}): T = {cal.get('temperature', 1.0):.3f} · "
-        f"Ağırlıklar [{w_str}] · ClubElo eşleşme: {data.get('club_elo_matched', 0)} · "
-        f"Sakatlık eşleşme: {data.get('absences_matched', 0)}\n"
+        f"Ağırlıklar [{w_str}] · ClubElo eşleşme: {data.get('club_elo_matched', 0)}\n"
     )
     print("| Tarih | Maç | xG (Ev-Dep) | MS 1 / X / 2 | 2.5 Üst | KG Var | Korner | Kart | En Olası Skor |")
     print("|---|---|---:|---:|---:|---:|---:|---:|---|")

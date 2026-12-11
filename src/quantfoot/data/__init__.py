@@ -46,7 +46,6 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "fetch_clubelo_ratings": ("quantfoot.data.elo_context", "fetch_clubelo_ratings"),
     "fetch_open_matchday_catalog": ("quantfoot.data.open_matchday", "fetch_open_matchday_catalog"),
     "forecast_open_matchday_league": ("quantfoot.data.open_matchday", "forecast_open_matchday_league"),
-    "load_local_absences": ("quantfoot.data.elo_context", "load_local_absences"),
     "parse_open_matchday_results_csv": ("quantfoot.data.open_matchday", "parse_results_csv"),
     "resolve_clubelo_rating": ("quantfoot.data.elo_context", "resolve_clubelo_rating"),
     "resolve_tm_league_codes": ("quantfoot.data.absences", "resolve_tm_league_codes"),
