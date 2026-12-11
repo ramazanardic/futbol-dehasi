@@ -27,10 +27,10 @@ Kullanıcı maç incelemesi/tahmini istediğinde analizden ÖNCE sakat ve cezal�
 Bu kurallar, depoya göre verilen tüm futbol analizi ve tercih yanıtlarının varsayılanıdır. Motorun saf olasılık hesabını değil, seçeneklerin filtrelenmesini ve sunulmasını düzenler.
 
 - Her zaman sade, anlaşılır Türkçe kullan. Her tercih için maçı, pazarı, seçimi, gerçek bülten oranını ve kontrol zamanını, model olasılığını ve varsa piyasa desteğini ayrı göster.
-- Önerilen her seçimin yayımlanmış ondalık oranı **en az 1,40** olmalı; bu eşik her tek seçenek için geçerlidir, kuponun toplam oranı için değil. Oran bulunamazsa veya doğrulanamazsa önerme; modelin adil oranını bülten oranı yerine kullanma.
+- Önerilen her seçimin yayımlanmış ondalık oranı **en az 1,30** olmalı; bu eşik her tek seçenek için geçerlidir, kuponun toplam oranı için değil. Oran bulunamazsa veya doğrulanamazsa önerme; modelin adil oranını bülten oranı yerine kullanma.
 - **Çifte Şans (1X, X2, 12)** hiçbir yarı veya tam maçta önerilmez. Takvim taramasında veri eksikliği, başlayan/ertelenen maçlar ve gerçekten modellenen maçlar ayrı gösterilir.
 - Kombine, kart, korner ve benzeri pazarlarda aynı seçim ve çizgi için doğrulanabilen çoklu büro verisi yoksa açıkça **Model tahmini** yaz. Bu etiketli olasılıklar piyasa onaylı tercih değildir.
-- **Resmî kasa onayı** yalnızca Ana Motor'un mevcut değer şartlarını ve piyasa doğrulamasını karşılayan, güncel fiyatı teyit edilmiş seçeneklerde verilir. Salt yüksek model olasılığı veya 1,40 eşiğinin aşılması yeterli değildir. Koşulu geçen yoksa **Pas** de. Hiçbir tahmini garanti olarak sunma.
+- **Resmî kasa onayı** yalnızca Ana Motor'un mevcut değer şartlarını ve piyasa doğrulamasını karşılayan, güncel fiyatı teyit edilmiş seçeneklerde verilir. Salt yüksek model olasılığı veya 1,30 eşiğinin aşılması yeterli değildir. Koşulu geçen yoksa **Pas** de. Hiçbir tahmini garanti olarak sunma.
 - Kombine seçimin olasılığını, bağımlı olayları ayrı olasılıkları çarparak değil, doğrulanmış ortak dağılımdan hesapla. Yetersiz girdi veya olmayan pazar için sayı uydurma.
 
 ### Varsayılan tercih pazarları
