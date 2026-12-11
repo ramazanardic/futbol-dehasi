@@ -18,6 +18,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 [`reports/research/ilk11_piyasa.md`](reports/research/ilk11_piyasa.md): 5 büyük lig, 10.267 maç; kesin ilk 11 Pinnacle kapanışına bilgi eklemiyor, açılıştan kapanışa olan iyileşmenin ≈ %23'ünü açıklıyor. İlk 11'in değeri zamanlamada: erken fiyatla yapılan tahmin kadro açıklanınca yenilenmeli.
 
 [`reports/research/motor_denetimi.md`](reports/research/motor_denetimi.md): tam motor 48.502 maçta Pinnacle kapanışıyla çalıştırıldı. Skor matrisi artık füzyonun 1X2'sine ve 2.5 alt/üst hedefine tam oturtuluyor (motorun 1X2'si fiyatla aynı); ilk yarı beraberliği düzeltildi; kalan sapma (uç gol sayıları ≈ 1 puan geniş) raporda.
+[`reports/research/iyms_motor.md`](reports/research/iyms_motor.md): İY/MS artık ana motor çıktısında (`markets["ht_ft"]`). İkinci yarı devre skoruna bağlı (geride kapatan ~%9 daha çok atar); 2/1 ve 1/2 arşivde tutuyor (2/1: %2.81 tahmin, %2.88 gerçek), bağımsız yarılar modeline göre log-loss −0.0028.
 
 ## Belgeler
 - [Kullanım Rehberi](docs/REHBER.md)
