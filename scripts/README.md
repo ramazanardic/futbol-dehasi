@@ -25,6 +25,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `elo_gorus.py`: Club Elo görüşü ve `--cek` ile günlük Elo çekimi.
 - `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir; Club Elo GitHub'dan erişilemediği için tahminler bunu kullanır.
 - `clubelo_izle.py`: Club Elo anlığının varlığı ve tazeliği.
+- `ileri_kayit.py`: ileriye dönük tahmin defteri; maç öncesi tahmin ve fiyat, maç sonrası ESPN skoru, haftalık isabet/CLV/kâr özeti → `data/ileri_kayit/`, `reports/ileri_kayit/` (`ileri-kayit` işi, saatte bir).
 
 ## 3. Sonuç, getiri ve kalibrasyon takibi
 

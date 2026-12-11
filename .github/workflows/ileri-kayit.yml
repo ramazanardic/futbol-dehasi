@@ -1,0 +1,64 @@
+name: ileri-kayit
+
+# İleriye dönük tahmin defteri (scripts/ileri_kayit.py):
+#   kaydet  başlamasına 12 saatten az kalan maçlar için Kapanış + Yarı Motoru tahmini, keskin fiyat ve Nesine seçimleri;
+#           kayıtlı maçların fiyat değişimleri (başlamadan önceki son satır = kapanış)
+#   sonuc   bitmiş maçların ESPN skoru
+#   ozet    reports/ileri_kayit/GENEL.md ve haftalik/
+# Dosyalar yalnız büyür: var olan satır değişirse ya da silinirse iş commit etmeden durur.
+#
+# Zamanlama: her saatin 47. dakikası. global-odds tam çekimleri :00'da, hafif yenilemeleri :23'te başlar; bu iş onların
+# commit ettiği references.json'u okur ve yalnız data/ileri_kayit + reports/ileri_kayit yazar, yani aynı dosyaya
+# dokunmaz. Repo herkese açık olduğu için standart çalıştırıcı dakikaları ücretsiz.
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ileri-kayit
+  cancel-in-progress: false
+
+jobs:
+  kayit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock
+      - name: Kaydet, sonuçla, özetle
+        timeout-minutes: 10
+        run: |
+          git pull -q --ff-only || true   # kuyrukta beklerken gelen en yeni fiyat dosyası
+          python scripts/ileri_kayit.py
+      - name: Yalnız ekleme denetimi
+        run: |
+          git add -N data/ileri_kayit
+          deleted=$(git diff --numstat -- data/ileri_kayit | awk '{s += $2} END {print s + 0}')
+          if [ "$deleted" -ne 0 ]; then
+            echo "::error::data/ileri_kayit içinde $deleted satır silindi ya da değişti; defter yalnız büyür."
+            git diff --stat -- data/ileri_kayit
+            exit 1
+          fi
+      - name: Commit
+        timeout-minutes: 3
+        run: |
+          git config user.name "ileri-kayit-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ileri_kayit reports/ileri_kayit
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "data(ileri-kayit): $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
