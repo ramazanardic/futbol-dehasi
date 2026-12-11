@@ -340,7 +340,9 @@ def test_run_once_records_all_markets_unless_main_only(tmp_path, monkeypatch):
     yalniz_skor = {**_ea(kod=303), "HN": "Alanya", "AN": "Rize",
                    "MA": [{"MTID": 205, "MS": 1, "OCA": [{"N": 1, "O": 6.5}]}]}  # MS/2,5 yok: yine kaydedilir
     payload = {"sg": {"EA": [{**_ea(), "MA": _ea()["MA"] + [
-        {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.95}]}]}, yalniz_skor]}}
+        {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.95}]},
+        {"MTID": 701, "MS": 1, "MN": "Golü Atacak Oyuncu", "OCA": [{"N": 1, "O": 2.5, "ON": "E. Haaland"}]}]},
+        yalniz_skor]}}
     for ana, beklenen in ((False, True), (True, False)):
         args = argparse.Namespace(kok=tmp_path / f"k{ana}", defter=tmp_path / "defter", ufuk=168, keskin=False,
                                   git_pull=False, git_push=True, ana_pazar=ana)
@@ -351,7 +353,67 @@ def test_run_once_records_all_markets_unless_main_only(tmp_path, monkeypatch):
         assert ("p" in rows[0]) is beklenen
         if beklenen:
             assert rows[1]["p"] == {"205": [6.5]} and rows[1]["home"] == "Alanya" and "x12" not in rows[1]
+            assert rows[0]["ad"] == {"701": {"b": "Golü Atacak Oyuncu", "s": ["E. Haaland"]}}
+            assert NK.adlandir(rows[0]["p"], rows[0]["ad"])["Golü Atacak Oyuncu: E. Haaland"] == 2.5
         # Yerel kayıt dosyası tüm pazarları taşımaz (boyut).
         assert '"p"' not in "".join(p.read_text() for p in (tmp_path / f"k{ana}").rglob("*.jsonl"))
     d = NK.durum_oku(tmp_path / "gitFalse")
     assert d["bugun_kb"] >= 0
+
+
+def _oyuncu_ea(kod=101, mn="Golü Atacak Oyuncu", on=True):
+    oca = [{"N": 1, "O": 2.5, **({"ON": "E. Haaland"} if on else {})},
+           {"N": 2, "O": 4.1, **({"ON": "C. Palmer"} if on else {})}]
+    ma = [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.3}, {"N": 2, "O": 3.4}, {"N": 3, "O": 2.9}]},
+          {"MTID": 701, "MS": 1, **({"MN": mn} if mn else {}), "OCA": oca},
+          {"MTID": 777, "MS": 1, "OCA": [{"N": 1, "O": 7.5, "ON": "1-0"}, {"N": 2, "O": 9.0, "ON": "2-0"}]}]
+    return {"TYPE": 1, "C": kod, "HN": "Man. City", "AN": "Chelsea", "ESD": "2026-12-12T20:00:00", "MA": ma}
+
+
+def test_unknown_markets_take_names_from_the_bulletin(tmp_path):
+    payload = {"sg": {"EA": [_oyuncu_ea()]}}
+    ad = NK.pazar_etiketleri(payload)[101]
+    assert "1" not in ad                                             # tabloda olan pazarın adı yazılmaz
+    assert ad["701"] == {"b": "Golü Atacak Oyuncu", "s": ["E. Haaland", "C. Palmer"]}
+    assert ad["777"] == {"s": ["1-0", "2-0"]}                          # adı tabloda, sonuçları bültende
+    p = NK.tum_pazarlar(payload)[101]
+    names = NK.adlandir(p, ad, ogrenilen={})
+    assert names["Golü Atacak Oyuncu: E. Haaland"] == 2.5 and names["Maç Skoru: 2-0"] == 9.0
+    assert names["Maç Sonucu: 1"] == 2.3
+    assert NK.adsiz(p, ad, {}) == set()
+    # Sonuç adı yoksa öğrenilen pazar adı ve sıra numarası; hiç ad yoksa "Pazar <MTID>" ve adsiz listesi.
+    assert NK.adlandir({"701": [2.5]}, ogrenilen={"701": "Golü Atacak Oyuncu"}) == {"Golü Atacak Oyuncu: 1": 2.5}
+    assert NK.adlandir({"999|1.5": [2.0]}, ogrenilen={}) == {"Pazar 999 (1.5): 1": 2.0}
+    assert NK.adsiz({"999|1.5": [2.0], "1": [2.0, 3.0, 4.0]}, None, {}) == {"999"}
+
+
+def test_names_are_recorded_once_per_day_and_learned(tmp_path):
+    a = NK.Ayna(tmp_path, NOW)
+    payload = {"sg": {"EA": [_oyuncu_ea()]}}
+    p, ad = NK.tum_pazarlar(payload)[101], NK.pazar_etiketleri(payload)[101]
+    assert a.ekle([{**_row(NOW), "p": p, "ad": ad}]) == 1
+    assert a.ekle([{**_row(NOW + dt.timedelta(minutes=10)), "p": p, "ad": ad}]) == 0   # değişmeyen ad yazılmaz
+    assert json.loads((tmp_path / NK.PAZAR_ADLARI).read_text()) == {"701": "Golü Atacak Oyuncu"}
+    ad2 = {**ad, "701": {"b": "Golü Atacak Oyuncu", "s": ["E. Haaland", "C. Palmer", "P. Foden"]}}
+    assert a.ekle([{**_row(NOW + dt.timedelta(minutes=20)), "p": p, "ad": ad2}]) == 1
+    raw = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-12.jsonl").read_text().splitlines()]
+    assert set(raw[0]["ad"]) == {"701", "777"} and set(raw[1]["ad"]) == {"701"}
+    by_kod, _ = NK.kapanis(NK.oku(tmp_path))
+    assert by_kod[101]["ad"]["701"]["s"][2] == "P. Foden"
+    assert NK.adlandir(by_kod[101]["p"], by_kod[101]["ad"])["Golü Atacak Oyuncu: C. Palmer"] == 4.1
+    # Ertesi gün maçın ilk satırı bütün adları yeniden taşır; yeniden başlayan kayıt adları dosyadan kurar.
+    ertesi = NOW + dt.timedelta(days=1)
+    b = NK.Ayna(tmp_path, ertesi)
+    assert b.ekle([{**_row(ertesi), "p": p, "ad": ad2}]) == 1
+    son = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-13.jsonl").read_text().splitlines()]
+    assert set(son[0]["ad"]) == {"701", "777"}
+    assert b.ekle([{**_row(ertesi + dt.timedelta(minutes=10)), "p": p, "ad": ad2}]) == 0
+
+
+def test_unnamed_markets_are_listed_in_status(tmp_path):
+    a = NK.Ayna(tmp_path, NOW)
+    payload = {"sg": {"EA": [_oyuncu_ea(mn=None, on=False)]}}
+    p, ad = NK.tum_pazarlar(payload)[101], NK.pazar_etiketleri(payload).get(101)
+    a.ekle([{**_row(NOW), "p": p, "ad": ad}])
+    a.durum_yaz(NOW, [], 0)
+    assert NK.durum_oku(tmp_path)["adsiz_pazarlar"] == ["701"]

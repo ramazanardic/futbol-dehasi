@@ -270,9 +270,15 @@ def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict 
             bilinen = {r.get("nesine_kod") for r in nes}
             ayna_rows += [r for r in nesine_rows(diger_maclar(payload, bilinen), records, now, args.ufuk)
                           if r.get("nesine_kod") in pz]
-            ayna_rows = [{**r, "p": pz.get(r.get("nesine_kod"))} for r in ayna_rows]
+            ads = NK.pazar_etiketleri(payload)
+            ayna_rows = [{**r, "p": pz.get(r.get("nesine_kod")), "ad": ads.get(r.get("nesine_kod"))}
+                         for r in ayna_rows]
         out["git_satir"] = ayna.ekle(ayna_rows)
         ayna.durum_yaz(now, nes, len(nes))
+        if ayna.adsiz:
+            out["adsiz"] = sorted(ayna.adsiz, key=lambda x: (len(x), x))
+            print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: adı bulunamayan pazar kimlikleri: "
+                  + ", ".join(out["adsiz"]), file=sys.stderr)
         ayna.arsivle(now)
         if push:
             out["git"] = git_gonder(now)

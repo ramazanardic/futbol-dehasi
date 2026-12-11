@@ -25,6 +25,14 @@ sonuç sırasıyla (``N`` = 1, 2, ...) oranlar. Yalnız **değişen** pazarlar y
 Bir maçın o anki tüm oranları önceki satırların ``p``'si üst üste birleştirilerek bulunur (``kapanis`` bunu yapar).
 Ad ve sonuç etiketleri ``quantfoot/data/nesine_pazarlar.json``'dan (Nesine sitesinin kendi pazar tanım tablosu,
 ``CCAll.min.js``'ten çıkarılmış) okunur: ``adlandir``.
+
+Tabloda olmayan pazarlar (``ad``)
+Oyuncu pazarları (gol atacak oyuncu gibi) ve tabloya sonradan eklenen pazarlar ``CCAll.min.js``'te yoktur; sonuç
+adları (oyuncu adları) maça göre değişir. Bunların adını bülten kendisi taşır: pazar adı ``MN``, sonuç adı ``ON``.
+Kayıt bunları ``ad`` alanına yazar (``{"701": {"b": pazar adı, "s": [N=1 adı, N=2 adı, ...]}}``): maç bir gün
+dosyasında ilk kez geçince tamamı, sonra yalnız değişen ya da yeni eklenen. Tabloda olmayan her pazarın adı ayrıca
+``<kök>/pazar_adlari.json``'a (``{MTID: pazar adı}``) yazılır. Adı hiçbir yerden bulunamayan pazarlar
+``durum.json``'da ``adsiz_pazarlar`` listesinde görünür.
 """
 
 from __future__ import annotations
@@ -45,6 +53,7 @@ DURUM = "durum.json"
 YAKIN_H = 12.0          # durum.json'a kodu yazılan maçlar: başlamasına bu kadar saat kalanlar
 UYARI_YAS_DK = 20.0     # uyarı işi son turu bundan eskiyse kaydı kullanmaz
 PAZAR_TANIM = Path(__file__).resolve().parents[1] / "data" / "nesine_pazarlar.json"
+PAZAR_ADLARI = "pazar_adlari.json"   # <kök>/pazar_adlari.json: bültenden öğrenilen pazar adları
 
 
 # ------------------------------------------------------------------------------------------------ tüm pazarlar
@@ -98,6 +107,56 @@ def tum_pazarlar(payload: Mapping[str, Any] | None) -> dict[Any, dict[str, list[
     return out
 
 
+def _metin(v: Any) -> str | None:
+    return v.strip() if isinstance(v, str) and v.strip() else None
+
+
+def tanimsiz(mtid: Any) -> bool:
+    """Tanım tablosunda sonuç adları olmayan pazar (adı bültenden alınır)."""
+    return not (pazar_tanimlari().get(str(mtid)) or {}).get("outcomes")
+
+
+def pazar_etiketleri(payload: Mapping[str, Any] | None) -> dict[Any, dict[str, dict[str, Any]]]:
+    """Tabloda olmayan pazarların bültendeki adları: ``{maç kodu: {pazar anahtarı: {"b": MN, "s": [ON...]}}}``.
+
+    ``s`` sonuç sırasıyla (``N`` = 1, 2, ...); adı olmayan sonuç ``None``. Hiç adı olmayan pazar alınmaz."""
+    out: dict[Any, dict[str, dict[str, Any]]] = {}
+    for e in ((payload or {}).get("sg") or {}).get("EA") or []:
+        if e.get("TYPE") not in (1, None) or e.get("C") is None:
+            continue
+        ad: dict[str, dict[str, Any]] = {}
+        for m in e.get("MA") or []:
+            if "MS" in m and str(m.get("MS")) != "1":
+                continue
+            if m.get("MTID") is None or not tanimsiz(m.get("MTID")):
+                continue
+            sonuc: dict[int, str | None] = {}
+            for o in m.get("OCA") or []:
+                try:
+                    sonuc[int(o.get("N"))] = _metin(o.get("ON"))
+                except (TypeError, ValueError):
+                    continue
+            d: dict[str, Any] = {}
+            if (b := _metin(m.get("MN"))):
+                d["b"] = b
+            if any(sonuc.values()):
+                d["s"] = [sonuc.get(i) for i in range(1, max(sonuc) + 1)]
+            if d:
+                ad[pazar_anahtari(m.get("MTID"), m.get("SOV"))] = d
+        if ad:
+            out[e["C"]] = ad
+    return out
+
+
+def ogrenilen_adlar(root: Path | str = None) -> dict[str, str]:  # type: ignore[assignment]
+    """``<kök>/pazar_adlari.json``: bültenden öğrenilen ``{MTID: pazar adı}``."""
+    try:
+        d = json.loads((Path(root or DEFAULT_ROOT) / PAZAR_ADLARI).read_text(encoding="utf-8"))
+        return {str(k): v for k, v in d.items() if isinstance(v, str)}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
 def _fark(eski: Mapping[str, Any], yeni: Mapping[str, Any]) -> dict[str, Any]:
     d: dict[str, Any] = {k: v for k, v in yeni.items() if eski.get(k) != v}
     d.update({k: None for k in eski if k not in yeni})
@@ -126,29 +185,64 @@ def pazar_tanimlari() -> dict[str, dict]:
     return _TANIM
 
 
-def adlandir(p: Mapping[str, Any]) -> dict[str, float]:
+def adlandir(p: Mapping[str, Any], ad: Mapping[str, Any] | None = None,
+             ogrenilen: Mapping[str, str] | None = None) -> dict[str, float]:
     """Ham ``p`` -> ``{"Toplam Gol Aralığı: 0-1 Gol": 3.1, "Maç Skoru: 2-1": 9.5, ...}``.
 
-    Tanım tablosunda olmayan pazar ``"Pazar <MTID> (<çizgi>): <N>"`` adıyla döner (veri kaybolmaz)."""
+    Ad sırası: tanım tablosu, maçın ``ad`` alanı (bültenin kendi adları), ``pazar_adlari.json``. Hiçbirinde
+    olmayan pazar ``"Pazar <MTID> (<çizgi>): <N>"`` adıyla döner (veri kaybolmaz)."""
     defs = pazar_tanimlari()
+    ogrenilen = ogrenilen_adlar() if ogrenilen is None else ogrenilen
+    ad = ad or {}
     out: dict[str, float] = {}
+    sahip: dict[str, str] = {}
     for key, odds in p.items():
         if not odds:
             continue
         mtid, _, cizgi = str(key).partition("|")
-        d = defs.get(mtid)
+        d = defs.get(mtid) or {}
+        a = ad.get(str(key)) or ad.get(mtid) or {}
+        etiket = a.get("s") or []
         for i, o in enumerate(odds, start=1):
             if o is None:
                 continue
-            if d and str(i) in d.get("outcomes", {}):
+            if str(i) in d.get("outcomes", {}):
                 title = d["title"].replace("{{handicap}}", cizgi or "")
                 sonuc = d["outcomes"][str(i)].replace("{{SOV}}", cizgi or "")
                 if cizgi and "{{handicap}}" not in d["title"] and "{{SOV}}" not in d["outcomes"][str(i)]:
                     title += f" ({cizgi})"
-                name = f"{title}: {sonuc}"
             else:
-                name = f"Pazar {mtid}" + (f" ({cizgi})" if cizgi else "") + f": {i}"
+                title = d.get("title") or a.get("b") or ogrenilen.get(mtid)
+                sonuc = etiket[i - 1] if i <= len(etiket) and etiket[i - 1] else None
+                if title:
+                    title = title.replace("{{handicap}}", cizgi or "")
+                    if cizgi and cizgi not in title:
+                        title += f" ({cizgi})"
+                else:
+                    title = f"Pazar {mtid}" + (f" ({cizgi})" if cizgi else "")
+                sonuc = sonuc or str(i)
+            name = f"{title}: {sonuc}"
+            if name in out and sahip.get(name) != key:  # iki pazar aynı adı alırsa ikincisi kimliğiyle ayrılır
+                name = f"{title} [{mtid}]: {sonuc}"
+            sahip[name] = key
             out[name] = o
+    return out
+
+
+def adsiz(p: Mapping[str, Any], ad: Mapping[str, Any] | None = None,
+          ogrenilen: Mapping[str, str] | None = None) -> set[str]:
+    """Adı hiçbir yerden bulunamayan pazar kimlikleri (MTID)."""
+    defs = pazar_tanimlari()
+    ogrenilen = ogrenilen_adlar() if ogrenilen is None else ogrenilen
+    ad = ad or {}
+    out = set()
+    for key, odds in p.items():
+        mtid = str(key).partition("|")[0]
+        if not odds or (defs.get(mtid) or {}).get("outcomes"):
+            continue
+        a = ad.get(str(key)) or {}
+        if not ((defs.get(mtid) or {}).get("title") or a.get("b") or ogrenilen.get(mtid)) or not a.get("s"):
+            out.add(mtid)
     return out
 
 
@@ -240,21 +334,31 @@ class Ayna:
         self.last: dict[Any, str] = {}
         self.last_p: dict[Any, dict[str, Any]] = {}
         self.meta_gun: dict[str, set] = {}
+        self.last_ad: dict[Any, dict[str, Any]] = {}
+        self.ad_gun: dict[str, set] = {}
+        self.adsiz: set[str] = set()
         # Ufuk en çok 7 gün: 9 gün önceki kayıtlar başlamış maçlara aittir, okumaya gerek yok.
         since = gun(now - dt.timedelta(days=9))
         for r in oku(self.root, since):
             self.last[_anahtar(r)] = _imza(r)
             if r.get("p"):
                 _birlestir(self.last_p.setdefault(_anahtar(r), {}), r["p"])
+            if r.get("ad"):
+                self.last_ad.setdefault(_anahtar(r), {}).update(r["ad"])
         for p in dosyalar(self.root, gun(now - dt.timedelta(days=1))):  # meta yazılmış kodlar (dün ve bugün)
             for r in _satirlar(p):
                 if any(k in r for k in META):
                     self.meta_gun.setdefault(gun(r["t"]), set()).add(_anahtar(r))
+                if r.get("ad"):
+                    self.ad_gun.setdefault(gun(r["t"]), set()).add(_anahtar(r))
 
     def ekle(self, rows: Iterable[Mapping[str, Any]]) -> int:
         """``nesine_rows`` satırlarından değişenleri yazar; yazılan satır sayısı."""
         by_day: dict[str, list[str]] = {}
         n = 0
+        ogrenilen = ogrenilen_adlar(self.root)
+        yeni_ad: dict[str, str] = {}
+        self.adsiz = set()
         for row in rows:
             if row.get("kaynak", "Nesine") != "Nesine":
                 continue
@@ -265,12 +369,26 @@ class Ayna:
             fark: dict[str, Any] = {}
             if row.get("p") is not None:  # tüm pazarlar okunduysa: yalnız değişen pazarlar
                 fark = _fark(self.last_p.get(key, {}), row["p"])
-            if self.last.get(key) == sig and not fark:
+            eski_ad = self.last_ad.get(key, {})
+            ad_fark = {k: v for k, v in (row.get("ad") or {}).items() if eski_ad.get(k) != v}
+            for k, v in (row.get("ad") or {}).items():
+                mtid = str(k).partition("|")[0]
+                if v.get("b") and not ogrenilen.get(mtid) and not (pazar_tanimlari().get(mtid) or {}).get("title"):
+                    yeni_ad.setdefault(mtid, v["b"])
+            if row.get("p"):
+                self.adsiz |= adsiz(row["p"], {**eski_ad, **(row.get("ad") or {})}, {**ogrenilen, **yeni_ad})
+            day = gun(r["t"])
+            ad_seen = self.ad_gun.setdefault(day, set())
+            if self.last.get(key) == sig and not fark and not ad_fark and (key in ad_seen or not eski_ad):
                 continue
             if fark:
                 r["p"] = fark
                 _birlestir(self.last_p.setdefault(key, {}), fark)
-            day = gun(r["t"])
+            if ad_fark or (eski_ad and key not in ad_seen):
+                tum = {**eski_ad, **ad_fark}
+                r["ad"] = ad_fark if key in ad_seen else tum  # günün ilk satırında maçın bütün adları
+                self.last_ad[key] = tum
+                ad_seen.add(key)
             seen = self.meta_gun.setdefault(day, set())
             if key not in seen:
                 r.update({k: row[k] for k in META if row.get(k) is not None})
@@ -283,6 +401,13 @@ class Ayna:
             p.parent.mkdir(parents=True, exist_ok=True)
             with p.open("a", encoding="utf-8", newline="\n") as fh:
                 fh.write("".join(line + "\n" for line in lines))
+        if yeni_ad:
+            self.root.mkdir(parents=True, exist_ok=True)
+            hepsi = {**ogrenilen, **yeni_ad}
+            text = json.dumps(dict(sorted(hepsi.items(), key=lambda kv: (len(kv[0]), kv[0]))),
+                              ensure_ascii=False, indent=1)
+            with (self.root / PAZAR_ADLARI).open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text + "\n")
         return n
 
     def durum_yaz(self, now: dt.datetime, rows: Iterable[Mapping[str, Any]], mac: int) -> None:
@@ -291,8 +416,10 @@ class Ayna:
         self.root.mkdir(parents=True, exist_ok=True)
         bugun = _gun_yolu(self.root, gun(now))
         kb = round(bugun.stat().st_size / 1024) if bugun.exists() else 0
-        text = json.dumps({"son_tur_utc": IK.iso(now), "mac": mac, "yakin": yakin, "bugun_kb": kb},
-                          ensure_ascii=False)
+        d: dict[str, Any] = {"son_tur_utc": IK.iso(now), "mac": mac, "yakin": yakin, "bugun_kb": kb}
+        if self.adsiz:
+            d["adsiz_pazarlar"] = sorted(self.adsiz, key=lambda x: (len(x), x))
+        text = json.dumps(d, ensure_ascii=False)
         with (self.root / DURUM).open("w", encoding="utf-8", newline="\n") as fh:
             fh.write(text + "\n")
 
@@ -376,9 +503,11 @@ def kapanis(rows: Iterable[Mapping[str, Any]]) -> tuple[dict[Any, dict], dict[An
             if key is None:
                 continue
             cur = idx.setdefault(key, {})
-            cur.update({k: v for k, v in r.items() if v is not None and k != "p"})
+            cur.update({k: v for k, v in r.items() if v is not None and k not in ("p", "ad")})
             if r.get("p"):
                 cur["p"] = _birlestir(dict(cur.get("p") or {}), r["p"])
+            if r.get("ad"):
+                cur["ad"] = {**(cur.get("ad") or {}), **r["ad"]}
     return by_kod, by_id
 
 

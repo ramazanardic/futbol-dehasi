@@ -44,6 +44,13 @@ Nesine'ye ulaşamazsa son 20 dakikadaki kaydı kullanır. Bilgisayardaki başka 
   `src/quantfoot/data/nesine_pazarlar.json`'dan (Nesine sitesinin kendi pazar tanım tablosu) okunur:
   `nesine_kayit.adlandir(p)` → `{"Toplam Gol Aralığı: 0-1 Gol": 3.1, "Maç Skoru: 2-1": 9.5, ...}`. Hangi pazarların
   geldiği Nesine bültenine bağlıdır; bültende olmayan pazar kaydedilemez. Yalnız ana pazarlar için `--ana-pazar`.
+- **Tabloda olmayan pazarlar:** oyuncu pazarları (gol atacak oyuncu gibi, sonuç adları maça göre değişir) ve
+  tabloya sonradan giren pazarlar `CCAll.min.js`'te yok. Bunların adını bültenin kendisi taşır (pazar adı `MN`,
+  sonuç adı `ON`); kayıt bunları satırın `ad` alanına yazar (maç bir gün dosyasında ilk geçtiğinde tamamı, sonra
+  yalnız değişen) ve öğrendiği pazar adlarını `data/nesine_kayit/pazar_adlari.json`'a ekler.
+  `nesine_kayit.adlandir(p, ad)` bunları kullanır; adı hiçbir yerden bulunamayan pazar `"Pazar <kimlik>: <N>"`
+  olarak kalır ve `durum.json`'daki `adsiz_pazarlar` listesinde, kayıt günlüğünde görünür. Yeni bir pazar çıkınca
+  ayrıca bir şey yapmak gerekmez.
 - Biten gün `.jsonl.gz` olarak sıkıştırılır; `durum.json` son turun saatini ve 12 saat içindeki maçları tutar.
 - Boyut (sentetik ölçüm, gerçek veriyle ilk gün kontrol edilmeli): tüm pazarlarla 600 maç, maç başına 39 pazar ve
   günde 6 yeniden fiyatlamada o günün dosyası ~2,8 MB, sıkıştırılmış gün ~0,8 MB; yılda tahminen 300–600 MB.
