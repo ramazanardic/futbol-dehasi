@@ -1,1 +1,5 @@
 data/calibration/*.txt text eol=lf
+data/nesine_kayit/**/*.jsonl text eol=lf
+data/nesine_kayit/**/*.json text eol=lf
+data/nesine_kayit/**/*.gz binary
+scripts/*.ps1 text eol=crlf

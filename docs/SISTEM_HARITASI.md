@@ -121,5 +121,6 @@ az kalan kayıtlı maçların ESPN ilk 11'i okunur, son 10 lig maçına göre ek
 alınmışsa tahmin değişmez. Satır `kadro.jsonl`'e maç başına bir kez eklenir, `GENEL.md` önce/sonra log-loss farkını
 ölçer. GitHub gecikmesine karşı yerel yol ve ayrıntı: `docs/ILK11_GUNCELLEME.md`.
 
-**Yerel oran kaydı** (`scripts/oran_kaydi.py`, kendi bilgisayarında): Nesine MS ve 2,5 oranlarını birkaç dakikada bir
-okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına yazar. Kurulum: `docs/ORAN_KAYDI.md`.
+**Yerel oran kaydı** (`scripts/oran_kaydi.py`, kendi bilgisayarında): Nesine MS, 2,5, İY ve İY/MS oranlarını birkaç dakikada bir
+okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına yazar; `--git-push` ile kısa biçimini
+`data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne ve Nesine uyarısı kullanır). Kurulum: `docs/ORAN_KAYDI.md`.

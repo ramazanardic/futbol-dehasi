@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Yerel oran kaydı: Nesine bülteninin MS ve 2,5 Alt/Üst oranlarını gün içinde sık aralıkla kaydet.
+"""Yerel oran kaydı: Nesine bülteninin MS, 2,5 Alt/Üst, İY ve İY/MS oranlarını gün içinde sık aralıkla kaydet.
 
 Neden yerelde: GitHub sunucuları saatte bir çalışır ve gecikebilir; Nesine oranı gün içinde değişir. Bu betik
 Ramazan'ın bilgisayarında (Türkiye'den Nesine'ye erişim sorunsuz) birkaç dakikada bir çalışır ve yalnız **değişen**
@@ -7,7 +7,9 @@ oranları yazar.
 
 Kayıt biçimi ``data/ileri_kayit`` defteriyle aynı (``evaluation/ileri_kayit.Ledger``): ``<kök>/<YYYY-AA>/fiyatlar.jsonl``,
 satır başına ``id, kayit_utc, fetched_utc, kaynak, kickoff_utc, x12, ou25`` (+ ``nesine_kod, home, away, lig, oranlar``).
-``x12`` = [MS 1, MS X, MS 2], ``ou25`` = [2,5 Üst, 2,5 Alt]. Maç ileri kayıt defterinde varsa (önce ``git pull``)
+``x12`` = [MS 1, MS X, MS 2], ``ou25`` = [2,5 Üst, 2,5 Alt], ``iy`` = [İY 1, İY X, İY 2], ``iyms`` = 9 İY/MS oranı
+(sıra 1/1 1/0 1/2 0/1 0/0 0/2 2/1 2/0 2/2). Bültendeki önümüzdeki 7 günün maçları yazılır (``--ufuk``). Maç ileri
+kayıt defterinde varsa (önce ``git pull``)
 aynı ``id`` kullanılır, böylece iki kayıt birleştirilebilir; yoksa ``id`` Nesine adlarından üretilir ve
 ``eslesme`` alanı ``yok`` olur.
 
@@ -15,13 +17,22 @@ aynı ``id`` kullanılır, böylece iki kayıt birleştirilebilir; yoksa ``id`` 
 fiyatları da değiştikçe aynı dosyaya yazılır (``kaynak`` alanı kaynağı söyler). ``--git-pull`` her turdan önce
 depoyu günceller.
 
+``--git-push`` her turda değişen Nesine oranlarını ``data/nesine_kayit`` altına da yazar (kısa biçim:
+``quantfoot/evaluation/nesine_kayit.py``), yalnız o klasörü commit edip GitHub'a gönderir; haftalık karne ve Nesine
+uyarısı bu kaydı kullanır. Gönderim başarısız olursa döngü durmaz; commit bilgisayarda kalır, sonraki turda yeniden
+gönderilir.
+
+Tur aralığı: ``--dongu`` dakikada bir; ayrıca bir maçın başlamasına ``--kapanis-dk`` dakika kala ek tur atılır (kapanış
+oranı tam yakalansın diye). İki tur arası en az 2 dakika; Nesine'ye saatte en çok ~10 istek gider.
+
 Kullanım::
 
     python scripts/oran_kaydi.py                       # bir kez kaydet
     python scripts/oran_kaydi.py --dongu 10            # 10 dakikada bir, Ctrl+C ile dur
     python scripts/oran_kaydi.py --dongu 10 --git-pull --keskin
+    python scripts/oran_kaydi.py --dongu 10 --git-pull --git-push --keskin --log tahminler/oran_kaydi.log
 
-Varsayılan kök ``tahminler/oran_kaydi`` (git'e girmez). Kurulum: docs/ORAN_KAYDI.md.
+Windows'ta pencere açmadan arka planda: ``scripts/oran_kaydi_arkaplan.ps1``. Varsayılan kök ``tahminler/oran_kaydi`` (git'e girmez). Kurulum: docs/ORAN_KAYDI.md.
 """
 
 from __future__ import annotations
@@ -29,6 +40,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -41,9 +53,16 @@ for p in (ROOT / "src", ROOT / "scripts"):
         sys.path.insert(0, str(p))
 
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
+from quantfoot.evaluation import nesine_kayit as NK  # noqa: E402
 
 DEFAULT_ROOT = ROOT / "tahminler" / "oran_kaydi"
-UFUK_H = 48          # başlamasına bundan çok kalan maç yazılmaz (bülten çok büyük)
+UFUK_H = 168         # başlamasına bundan çok kalan maç yazılmaz (bültenin en uzak maçı genelde bir hafta içinde)
+KAPANIS_DK = 3       # maç başlamasına bu kadar dakika kala ek tur (0 = kapalı)
+EN_AZ_ARA_DK = 2     # iki tur arası en az (Nesine'ye yük)
+GIT_DIR = "data/nesine_kayit"
+GIT_TIMEOUT = 120
+# Windows'ta pythonw (pencere yok) altında git her çağrıldığında konsol penceresi açılmasın.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
 
 
 def nesine_rows(matches: list[dict], records: list[dict], now: dt.datetime, ufuk_h: float = UFUK_H) -> list[dict]:
@@ -62,8 +81,11 @@ def nesine_rows(matches: list[dict], records: list[dict], now: dt.datetime, ufuk
         if not 0 < hours <= ufuk_h:
             continue
         odds = m.get("odds") or {}
+        yari = m.get("yari_odds") or {}
         x12 = [odds.get(k) for k in ("MS 1", "MS X", "MS 2")]
         ou = [odds.get("2,5 Üst"), odds.get("2,5 Alt")]
+        iy = [yari.get(k) for k in ("İY 1", "İY X", "İY 2")]
+        iyms = [yari.get(f"İY/MS {k}") for k in NK.HTFT_ORDER]
         rec = None
         near = [r for r in records if abs((IK.utc(r["kickoff_utc"]) - IK.utc(ko)).total_seconds()) <= 3 * 3600]
         for r in near:
@@ -75,7 +97,8 @@ def nesine_rows(matches: list[dict], records: list[dict], now: dt.datetime, ufuk
                     "kaynak": "Nesine", "kickoff_utc": IK.iso(IK.utc(ko)), "nesine_kod": m.get("code"),
                     "home": m.get("home"), "away": m.get("away"), "lig": m.get("league"),
                     "x12": x12 if all(x12) else None, "ou25": ou if all(ou) else None,
-                    "oranlar": {k: odds[k] for k in sorted(odds)}})
+                    "iy": iy if all(iy) else None, "iyms": iyms if all(iyms) else None,
+                    "oranlar": {k: v for k, v in sorted({**odds, **yari}.items())}})
     return out
 
 
@@ -102,12 +125,17 @@ def sharp_rows(nes: list[dict], refs: list[dict]) -> list[dict]:
 
 
 def _key(row: dict) -> tuple:
+    # Nesine satırı maç koduyla tanınır: uzak maç önce adlardan üretilen kimlikle yazılır, ileri kayda girince kimliği
+    # değişir; kod değişmez (aynı oran iki kez yazılmaz).
+    if row["kaynak"] == "Nesine" and row.get("nesine_kod") is not None:
+        return (row["nesine_kod"], row["kaynak"])
     return (row["id"], row["kaynak"])
 
 
 def _sig(row: dict) -> str:
     return json.dumps([row.get("x12"), row.get("ou25"), row.get("oranlar"),
-                       None if row["kaynak"] == "Nesine" else row.get("fetched_utc")], sort_keys=True)
+                       None if row["kaynak"] == "Nesine" else row.get("fetched_utc"), row.get("kickoff_utc")],
+                      sort_keys=True)
 
 
 class Recorder:
@@ -121,6 +149,7 @@ class Recorder:
 
     def add(self, rows: list[dict]) -> int:
         new = [r for r in rows if self.last.get(_key(r)) != _sig(r)]
+        self.son = new
         if new:
             self.ledger.append("fiyatlar", new)
             for r in new:
@@ -128,17 +157,84 @@ class Recorder:
         return len(new)
 
 
-def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict | None = None) -> dict[str, Any]:
+# ------------------------------------------------------------------------------------------------ git
+def _git(*args: str, timeout: int = GIT_TIMEOUT, env: dict | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=timeout,
+                          env=env, creationflags=NO_WINDOW, check=False)
+
+
+def _git_env() -> dict:
+    # Kimlik bilgisi yoksa git terminalde soru sorup döngüyü dondurmasın; hata verip devam edilsin.
+    return {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
+
+
+def git_pull(push: bool) -> str | None:
+    """Depoyu güncelle. ``push`` açıkken bilgisayarda gönderilmemiş kayıt commit'i olabilir: rebase ile çekilir."""
+    args = ["pull", "-q", "--rebase", "--autostash", "origin", "main"] if push else ["pull", "-q", "--ff-only"]
+    try:
+        r = _git(*args, env=_git_env())
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return f"git pull: {type(exc).__name__}"
+    if r.returncode != 0:
+        if push:
+            _git("rebase", "--abort")
+        lines = (r.stderr or r.stdout).strip().splitlines()
+        return "git pull başarısız" + (f": {lines[-1][:200]}" if lines else "")
+    return None
+
+
+def git_gonder(now: dt.datetime, deneme: int = 3) -> str:
+    """``data/nesine_kayit``'ı commit edip GitHub'a gönderir. Sonuç: "gönderildi", "değişiklik yok" ya da hata."""
+    try:
+        branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+        if branch != "main":
+            return f"gönderilmedi: depo '{branch}' dalında (main olmalı)"
+        _git("add", "-A", "--", GIT_DIR)
+        if _git("diff", "--cached", "--quiet", "--", GIT_DIR).returncode != 0:
+            ident = []
+            if not _git("config", "user.email").stdout.strip():
+                ident = ["-c", "user.name=oran-kaydi", "-c", "user.email=oran-kaydi@users.noreply.github.com"]
+            # [skip ci]: her 10 dakikadaki veri commit'i testleri (ci-tests) boşuna çalıştırmasın.
+            msg = f"data(nesine-kayit): {now:%Y-%m-%dT%H:%MZ} [skip ci]"
+            c = _git(*ident, "commit", "-q", "-m", msg, "--", GIT_DIR)
+            if c.returncode != 0:
+                return "commit başarısız: " + (c.stderr or c.stdout).strip()[:200]
+        ahead = _git("rev-list", "--count", "origin/main..HEAD").stdout.strip()
+        if ahead in ("", "0"):
+            return "değişiklik yok"
+        env = _git_env()
+        err = ""
+        for i in range(deneme):
+            p = _git("push", "-q", "origin", "HEAD:main", env=env)
+            if p.returncode == 0:
+                return "gönderildi"
+            err = (p.stderr or p.stdout).strip()
+            # Araya GitHub işleri commit attı: en yeni main'in üstüne al (yalnız data/nesine_kayit'a dokunduğumuz
+            # için çakışma olmaz) ve yeniden dene.
+            if git_pull(push=True):
+                break
+            time.sleep(3 * (i + 1))
+        son = err.splitlines()[-1][:200] if err else ""
+        return "gönderilemedi (sonraki turda yeniden denenecek)" + (f": {son}" if son else "")
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return f"gönderilemedi: {type(exc).__name__}"
+
+
+# ------------------------------------------------------------------------------------------------ tur
+def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict | None = None,
+             ayna: NK.Ayna | None = None) -> dict[str, Any]:
     from quantfoot.markets import nesine_deger as nd
 
     now = now or dt.datetime.now(dt.timezone.utc)
-    if args.git_pull:
-        subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "--ff-only"], check=False, timeout=120)
+    push = bool(getattr(args, "git_push", False))
+    if args.git_pull or push:
+        if (hata := git_pull(push)):
+            print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: {hata}", file=sys.stderr)
     try:
         payload = payload if payload is not None else nd.fetch_prebulten()
     except RuntimeError as exc:
         print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: Nesine okunamadı: {exc}", file=sys.stderr)
-        return {"nesine": "hata", "yeni": 0}
+        return {"nesine": "hata", "yeni": 0, "baslamalar": []}
     records = IK.Ledger(args.defter).read("tahminler")
     nes = nesine_rows(nd.parse_prebulten(payload), records, now, args.ufuk)
     n = rec.add(nes)
@@ -146,9 +242,36 @@ def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict 
     if args.keskin:
         refs = nd.load_references(ROOT / "data" / "global_odds" / "latest" / "references.json")
         k = rec.add(sharp_rows(nes, refs))
+    out: dict[str, Any] = {"nesine": "tamam", "mac": len(nes), "yeni": n, "keskin": k,
+                           "baslamalar": sorted({r["kickoff_utc"] for r in nes})}
+    ek = ""
+    if ayna is not None:
+        out["git_satir"] = ayna.ekle(nes)
+        ayna.durum_yaz(now, nes, len(nes))
+        ayna.arsivle(now)
+        if push:
+            out["git"] = git_gonder(now)
+            ek = f"; GitHub: {out['git_satir']} satır, {out['git']}"
     print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: Nesine {len(nes)} maç, değişen {n} satır yazıldı"
-          + (f"; keskin {k} satır" if args.keskin else "") + f" ({args.kok}).")
-    return {"nesine": "tamam", "mac": len(nes), "yeni": n, "keskin": k}
+          + (f"; keskin {k} satır" if args.keskin else "") + ek + f" ({args.kok}).", flush=True)
+    return out
+
+
+def bekleme_sn(now: dt.datetime, baslamalar: list[str], aralik_dk: float, kapanis_dk: float = KAPANIS_DK,
+               en_az_dk: float = EN_AZ_ARA_DK) -> float:
+    """Sonraki tura kadar beklenecek saniye: normalde ``aralik_dk``; bir maçın başlamasına ``kapanis_dk`` kala
+    ek tur (kapanış oranı). İki tur arası en az ``en_az_dk``."""
+    nxt = now + dt.timedelta(minutes=aralik_dk)
+    if kapanis_dk > 0:
+        alt = now + dt.timedelta(minutes=en_az_dk)
+        for ko in baslamalar:
+            try:
+                target = IK.utc(ko) - dt.timedelta(minutes=kapanis_dk)
+            except (TypeError, ValueError):
+                continue
+            if alt <= target < nxt:
+                nxt = target
+    return max((nxt - now).total_seconds(), 0.0)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -160,24 +283,72 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--dongu", type=float, default=0, help="N dakikada bir tekrarla (0 = bir kez)")
     ap.add_argument("--keskin", action="store_true", help="references.json'daki keskin fiyatları da yaz")
     ap.add_argument("--git-pull", action="store_true", help="her turdan önce git pull (güncel defter ve fiyatlar)")
+    ap.add_argument("--git-push", action="store_true",
+                    help=f"değişen Nesine oranlarını {GIT_DIR} altına yazıp GitHub'a gönder (her turda)")
+    ap.add_argument("--git-kok", type=Path, default=ROOT / GIT_DIR, help=argparse.SUPPRESS)
+    ap.add_argument("--kapanis-dk", type=float, default=KAPANIS_DK,
+                    help="maç başlamasına bu kadar dakika kala ek tur (0 = kapalı)")
+    ap.add_argument("--log", type=Path, help="çıktıyı bu dosyaya ekle (arka planda, pencere yokken)")
     return ap
+
+
+def _log_ac(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fh = path.open("a", encoding="utf-8", buffering=1)
+    sys.stdout = sys.stderr = fh
+
+
+def tek_kopya(path: Path):
+    """Döngü tek kopya çalışsın: kilit dosyası alınamazsa ``None`` (başka kopya çalışıyor)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fh = path.open("a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    return fh
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.log:
+        _log_ac(args.log)
+    kilit = None
+    if args.dongu > 0:
+        kilit = tek_kopya(Path(args.kok) / ".kilit")
+        if kilit is None:
+            print("Kayıt zaten çalışıyor (başka bir kopya); bu kopya çıkıyor.", flush=True)
+            return 0
     rec = Recorder(args.kok)
+    ayna = NK.Ayna(args.git_kok) if args.git_push else None
     if args.dongu <= 0:
-        return 0 if run_once(args, rec)["nesine"] == "tamam" else 2
-    print(f"Her {args.dongu:g} dakikada bir kaydedilecek; durdurmak için Ctrl+C.")
+        return 0 if run_once(args, rec, ayna=ayna)["nesine"] == "tamam" else 2
+    print(f"Her {args.dongu:g} dakikada bir kaydedilecek"
+          + (f", maç başlamasına {args.kapanis_dk:g} dakika kala ek tur" if args.kapanis_dk > 0 else "")
+          + "; durdurmak için Ctrl+C.", flush=True)
     try:
         while True:
+            baslamalar: list[str] = []
             try:
-                run_once(args, rec)
+                baslamalar = run_once(args, rec, ayna=ayna).get("baslamalar", [])
             except Exception as exc:  # noqa: BLE001 - döngü tek hatada durmasın
-                print(f"hata: {exc}", file=sys.stderr)
-            time.sleep(args.dongu * 60)
+                print(f"hata: {exc}", file=sys.stderr, flush=True)
+            now = dt.datetime.now(dt.timezone.utc)
+            time.sleep(bekleme_sn(now, baslamalar, args.dongu, args.kapanis_dk))
     except KeyboardInterrupt:
         return 0
+    finally:
+        if kilit is not None:
+            kilit.close()
 
 
 if __name__ == "__main__":

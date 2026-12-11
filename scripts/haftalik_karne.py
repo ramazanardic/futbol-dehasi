@@ -32,11 +32,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--defter", default=str(DEFAULT_ROOT), help="ileri kayıt klasörü")
     ap.add_argument("--cikti", default=str(DEFAULT_OUT), help="yazılacak Markdown")
+    ap.add_argument("--kayit", help="sık Nesine kaydı klasörü (varsayılan defterin yanındaki nesine_kayit)")
     ap.add_argument("--simdi", help="şimdiki zaman yerine (ISO, UTC); deneme için")
     args = ap.parse_args(argv)
     now = IK.utc(args.simdi) if args.simdi else dt.datetime.now(dt.timezone.utc)
     start, end = HK.gecen_hafta(now)
-    changed = HK.yaz(IK.Ledger(args.defter), args.cikti, now)
+    changed = HK.yaz(IK.Ledger(args.defter), args.cikti, now, args.kayit)
     print(f"{args.cikti}: {start:%Y-%m-%d} – {(end - dt.timedelta(days=1)):%Y-%m-%d} "
           f"({'yazıldı' if changed else 'değişiklik yok'})")
     return 0
