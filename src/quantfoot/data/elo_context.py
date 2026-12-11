@@ -451,6 +451,52 @@ def load_local_elo_fallback(fallback_path: Path | None = None) -> dict[str, floa
     return {}
 
 
+def _elo_step(elo: dict[str, float], comp: str, hk: str, ak: str, hg: int, ag: int) -> None:
+    """One result's Elo update (home advantage 55, goal-margin K, x1.3 in UEFA club competitions)."""
+    rh = elo.get(hk, 1500.0)
+    ra = elo.get(ak, 1500.0)
+    exp_h = 1.0 / (1.0 + 10.0 ** (-(rh - ra + 55.0) / 400.0))
+    obs_h = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
+    gd = abs(hg - ag)
+    k = 20.0 * (1.0 + 0.35 * min(3, max(0, gd - 1)))
+    comp_l = comp.lower()
+    if any(tag in comp_l for tag in ("ucl", "champions", "uel", "europa", "uecl", "conference")):
+        k *= 1.30
+    delta = k * (obs_h - exp_h)
+    elo[hk] = rh + delta
+    elo[ak] = ra - delta
+
+
+def advance_local_elo(payload: dict, results: list[dict]) -> int:
+    """Carry the local Elo snapshot forward with finished results newer than its ``through_date``.
+
+    ``results`` use the archive schema (``tarih``, ``yarisma``, ``ev``, ``dep``, ``hg``, ``ag``, ``durum``), e.g. ESPN
+    scoreboard rows through ``quantfoot.data.arsiv.espn_rows``. api.clubelo.com does not accept connections from
+    GitHub's servers, so this keeps the Elo view fresh without it. Only matches between two clubs already rated are
+    applied (an unrated club would enter at 1500 and pull its opponent off); the same update rule as
+    ``build_local_elo_from_archive`` is used. Returns the number of results applied; updates the payload in place."""
+    ratings = payload.setdefault("ratings", {})
+    elo = {str(k): float(v) for k, v in ratings.items()}
+    through = str(payload.get("through_date") or "")
+    rows = []
+    for r in results:
+        d = str(r.get("tarih") or "")
+        if d <= through or r.get("durum") != "FT" or r.get("hg") is None or r.get("ag") is None:
+            continue
+        nh, na = normalize_team_key(str(r.get("ev") or "")), normalize_team_key(str(r.get("dep") or ""))
+        if _RESERVE_RE.search(nh) or _RESERVE_RE.search(na):
+            continue
+        hk, ak = _canonical_club_key(str(r.get("ev") or "")), _canonical_club_key(str(r.get("dep") or ""))
+        if hk and ak and hk != ak and hk in elo and ak in elo:
+            rows.append((d, str(r.get("yarisma") or ""), hk, ak, int(r["hg"]), int(r["ag"])))
+    rows.sort(key=lambda x: x[0])
+    for _, comp, hk, ak, hg, ag in rows:
+        _elo_step(elo, comp, hk, ak, hg, ag)
+    payload["ratings"] = {k: round(v, 1) for k, v in sorted(elo.items(), key=lambda kv: kv[1], reverse=True)}
+    payload["matches_processed"] = int(payload.get("matches_processed") or 0) + len(rows)
+    return len(rows)
+
+
 def build_local_elo_from_archive(
     archive_path: Path | None = None,
     *,
@@ -488,18 +534,7 @@ def build_local_elo_from_archive(
     elo: dict[str, float] = {}
     counts: dict[str, int] = {}
     for _, comp, hk, ak, hg, ag in rows:
-        rh = elo.get(hk, 1500.0)
-        ra = elo.get(ak, 1500.0)
-        exp_h = 1.0 / (1.0 + 10.0 ** (-(rh - ra + 55.0) / 400.0))
-        obs_h = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
-        gd = abs(hg - ag)
-        k = 20.0 * (1.0 + 0.35 * min(3, max(0, gd - 1)))
-        comp_l = comp.lower()
-        if any(tag in comp_l for tag in ("ucl", "champions", "uel", "europa", "uecl", "conference")):
-            k *= 1.30
-        delta = k * (obs_h - exp_h)
-        elo[hk] = rh + delta
-        elo[ak] = ra - delta
+        _elo_step(elo, comp, hk, ak, hg, ag)
         counts[hk] = counts.get(hk, 0) + 1
         counts[ak] = counts.get(ak, 0) + 1
 
@@ -509,6 +544,7 @@ def build_local_elo_from_archive(
         payload = {
             "source": "QuantFoot Local Cross-League Elo (data/arsiv/maclar.csv.gz)",
             "since_date": since_date,
+            "through_date": rows[-1][0] if rows else since_date,
             "matches_processed": len(rows),
             "clubs": len(filtered),
             "ratings": dict(sorted(filtered.items(), key=lambda kv: kv[1], reverse=True)),
