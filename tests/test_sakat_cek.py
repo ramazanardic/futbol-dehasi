@@ -193,3 +193,24 @@ def test_wrong_club_squad_is_not_used_and_naive_cache_clock_does_not_abort(tmp_p
     assert SC.squad_targets({"Nantes"}, tmp_path, now=NOW) == ["995"]
     path.write_text(json.dumps(_squad(NOW.replace(tzinfo=None))), encoding="utf-8")
     assert SC.squad_targets({"Nantes"}, tmp_path, now=NOW) == ["995"]
+
+
+def test_out_of_credits_stops_after_the_first_request(tmp_path, monkeypatch, capsys):
+    import requests
+
+    calls = []
+
+    def fake_fetch(code, key):
+        calls.append(code)
+        resp = requests.Response()
+        resp.status_code = 402
+        raise requests.HTTPError("402 Client Error: Payment Required", response=resp)
+
+    monkeypatch.setenv("FIRECRAWL_API_KEY", "x")
+    monkeypatch.setattr(SC, "OUT", tmp_path)
+    monkeypatch.setattr(SC, "upcoming_teams", lambda: set())
+    monkeypatch.setattr(SC, "fetch_league", fake_fetch)
+    monkeypatch.setattr(sys, "argv", ["sakat_cek.py", "--lig", "TR1", "GB1", "ES1"])
+    assert SC.main() == 0
+    assert calls == ["TR1"]
+    assert "402" in capsys.readouterr().out

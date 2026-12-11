@@ -207,6 +207,16 @@ def main() -> int:
     for code in codes:
         try:
             d = fetch_league(code, key)
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 402:
+                # Out of Firecrawl credits: every further request fails the same way. Stop without a red run on
+                # each global-odds refresh; the engine ignores league files older than 36 h, so nothing stale is used.
+                print("::warning title=sakatlar::Firecrawl kredisi bitti (402); sakat verisi güncellenmedi. "
+                      "FIRECRAWL_API_KEY için kredi/yeni anahtar gerekiyor.")
+                return 0
+            failed.append(code)
+            print(f"{code}: HATA {type(exc).__name__}: {exc}")
+            continue
         except Exception as exc:  # noqa: BLE001 - one league failing must not stop the rest
             failed.append(code)
             print(f"{code}: HATA {type(exc).__name__}: {exc}")
