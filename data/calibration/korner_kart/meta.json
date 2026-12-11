@@ -1,0 +1,30 @@
+{
+ "corner_ratio": 1.404,
+ "total_corner_ratio": 1.147,
+ "trained_until": "2026-12-12",
+ "features": [
+  "p_h",
+  "p_d",
+  "p_a",
+  "p_o",
+  "sup",
+  "h_cf_e",
+  "h_ca_e",
+  "a_cf_e",
+  "a_ca_e",
+  "h_yf_e",
+  "h_ya_e",
+  "a_yf_e",
+  "a_ya_e",
+  "h_n",
+  "a_n",
+  "lg_c",
+  "lg_y"
+ ],
+ "trees": {
+  "hc": 258,
+  "ac": 245,
+  "hk": 191,
+  "ak": 243
+ }
+}
