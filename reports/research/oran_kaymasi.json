@@ -1,0 +1,192 @@
+{
+ "MS": {
+  "n_test": 22494,
+  "sonuclar": {
+   "MS 1": {
+    "r2": 0.0062,
+    "korelasyon": 0.101,
+    "gercek_kayma_erken_al": [
+     0.0128,
+     0.0036
+    ],
+    "gercek_kayma_bekle": [
+     -0.0253,
+     0.0046
+    ],
+    "gercek_kayma_hepsi": [
+     -0.0051,
+     0.002
+    ],
+    "n_erken_al": 7114,
+    "n_bekle": 5170,
+    "log_oran_kazanci_hep_erken": [
+     -0.012,
+     0.0011
+    ],
+    "log_oran_kazanci_kural": [
+     -0.006,
+     0.0009
+    ],
+    "deger_clv_erken_al": [
+     0.0367,
+     0.0108
+    ],
+    "deger_clv_diger": [
+     0.0246,
+     0.0079
+    ],
+    "n_deger_erken_al": 248,
+    "n_deger_diger": 854
+   },
+   "MS X": {
+    "r2": 0.0097,
+    "korelasyon": 0.218,
+    "gercek_kayma_erken_al": [
+     0.0361,
+     0.0024
+    ],
+    "gercek_kayma_bekle": [
+     -0.0085,
+     0.0022
+    ],
+    "gercek_kayma_hepsi": [
+     0.0147,
+     0.0011
+    ],
+    "n_erken_al": 5411,
+    "n_bekle": 6304,
+    "log_oran_kazanci_hep_erken": [
+     0.0011,
+     0.0008
+    ],
+    "log_oran_kazanci_kural": [
+     0.005,
+     0.0006
+    ],
+    "deger_clv_erken_al": [
+     0.03,
+     0.0235
+    ],
+    "deger_clv_diger": [
+     0.0307,
+     0.0029
+    ],
+    "n_deger_erken_al": 13,
+    "n_deger_diger": 1481
+   },
+   "MS 2": {
+    "r2": -0.0005,
+    "korelasyon": 0.105,
+    "gercek_kayma_erken_al": [
+     0.0008,
+     0.0048
+    ],
+    "gercek_kayma_bekle": [
+     -0.0358,
+     0.004
+    ],
+    "gercek_kayma_hepsi": [
+     -0.0187,
+     0.0021
+    ],
+    "n_erken_al": 4720,
+    "n_bekle": 6983,
+    "log_oran_kazanci_hep_erken": [
+     -0.0244,
+     0.0014
+    ],
+    "log_oran_kazanci_kural": [
+     -0.0111,
+     0.0011
+    ],
+    "deger_clv_erken_al": [
+     0.0183,
+     0.0229
+    ],
+    "deger_clv_diger": [
+     0.0124,
+     0.0092
+    ],
+    "n_deger_erken_al": 102,
+    "n_deger_diger": 1063
+   }
+  }
+ },
+ "2,5": {
+  "n_test": 22425,
+  "sonuclar": {
+   "2,5 Üst": {
+    "r2": 0.0305,
+    "korelasyon": 0.189,
+    "gercek_kayma_erken_al": [
+     0.0201,
+     0.0033
+    ],
+    "gercek_kayma_bekle": [
+     -0.0297,
+     0.0029
+    ],
+    "gercek_kayma_hepsi": [
+     -0.0086,
+     0.0016
+    ],
+    "n_erken_al": 6759,
+    "n_bekle": 6215,
+    "log_oran_kazanci_hep_erken": [
+     -0.0112,
+     0.0007
+    ],
+    "log_oran_kazanci_kural": [
+     -0.005,
+     0.0006
+    ],
+    "deger_clv_erken_al": [
+     0.0336,
+     0.0131
+    ],
+    "deger_clv_diger": [
+     0.013,
+     0.01
+    ],
+    "n_deger_erken_al": 117,
+    "n_deger_diger": 174
+   },
+   "2,5 Alt": {
+    "r2": 0.0305,
+    "korelasyon": 0.189,
+    "gercek_kayma_erken_al": [
+     0.0297,
+     0.0029
+    ],
+    "gercek_kayma_bekle": [
+     -0.0201,
+     0.0033
+    ],
+    "gercek_kayma_hepsi": [
+     0.0086,
+     0.0016
+    ],
+    "n_erken_al": 6215,
+    "n_bekle": 6759,
+    "log_oran_kazanci_hep_erken": [
+     -0.0029,
+     0.0008
+    ],
+    "log_oran_kazanci_kural": [
+     0.0024,
+     0.0006
+    ],
+    "deger_clv_erken_al": [
+     0.0363,
+     0.0157
+    ],
+    "deger_clv_diger": [
+     0.0293,
+     0.0092
+    ],
+    "n_deger_erken_al": 73,
+    "n_deger_diger": 323
+   }
+  }
+ }
+}
