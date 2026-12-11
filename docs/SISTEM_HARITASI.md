@@ -1,7 +1,7 @@
 # Sistem haritası (11 Aralık 2026)
 
 Bu belge sistemin uçtan uca nasıl çalıştığını kısaca anlatır: veri nereden gelir, hangi motor hangi pazarı hesaplar,
-panel neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER.md](REHBER.md),
+rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER.md](REHBER.md),
 [MIMARI_VE_MODELLER.md](MIMARI_VE_MODELLER.md), script listesi için `scripts/README.md`.
 
 ## 1. Veri çekimi
@@ -12,19 +12,19 @@ panel neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 | `scripts/elo_yerel_guncelle.py` | Yerel kulüp Elo'su, ESPN sonuçlarıyla her gün ilerletilir (Club Elo GitHub sunucularından gelen bağlantıyı kabul etmiyor; `elo_gorus.py --cek` 8 sn'de vazgeçer) | `data/clubelo_fallback.json` | `global-odds` iş akışı |
 | football-data.co.uk (`scripts/arsiv_guncelle.py`) | Sonuçlar, açılış/kapanış oranları (Pinnacle dahil) | `data/matches.csv` | Elle |
 | Geniş arşiv (`scripts/arsiv_*.py`) | 655 bin+ maç | `data/arsiv/` | Elle |
-| Open-Matchday CSV'leri | 100+ lig fikstür, sonuç ve 20 büro oranı | Bellek (anlık indirilir) | Panel ve `open_matchday_tahmin.py` |
-| ESPN | Canlı fikstürler ve sonuçlar | Bellek | Panel (`live-fixtures`) |
+| Open-Matchday CSV'leri | 100+ lig fikstür, sonuç ve 20 büro oranı | Bellek (anlık indirilir) | `open_matchday_tahmin.py` |
+| ESPN | Canlı fikstürler ve sonuçlar | `data/ileri_kayit/` (sonuç) | `ileri-kayit`, `ilk11-guncelle`, canlı modüller |
 
 ## 2. Motorlar ve beslediği pazarlar
 
 | Motor | Dosya | Girdi | Pazarlar | Nerede kullanılır |
 | --- | --- | --- | --- | --- |
-| **İlk motor** (Pro Engine) | `src/quantfoot/predictor.py` (`predict_match`) | Takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, GAS, Pi, piyasa-türevli reyting, Elo) + varsa keskin fiyat, füzyon ve kalibrasyon | Tüm aileler: MS, gol Alt/Üst, KG, takım golü, İY, İY/MS (`markets/yuksek_oran_modeli.py`), skor, korner/kart beklentisi | `mac_tahmin.py`, panelde **Pro Tahmin** ekranı, ESPN canlı listesi, Open-Matchday'de fiyatı olmayan maçlar, `quantfoot` CLI |
-| **Kapanış Motoru** | `src/quantfoot/models/kapanis_motoru.py` | Yalnızca fiyat: 1X2 + 2.5 Alt/Üst | Tam maç pazarlarının hepsi (fiyata oturtulmuş skor tablosundan) | `kapanis_tahmin.py`; panelde lig ekranında 1X2 **ve** 2.5 fiyatı olan maçlar (`models/kapanis_site.py`) |
-| **Yarı Motoru** | `src/quantfoot/models/yari_motoru.py` | Kapanış Motoru'nun skor tablosu | İY/MS, İY skoru, 2. yarı skoru, iki yarıda KG, 5.5 Üst | `yari_tahmin.py`; panelde Kapanış Motoru'nun kullandığı maçlarda İY ve İY/MS |
+| **İlk motor** (Pro Engine) | `src/quantfoot/predictor.py` (`predict_match`) | Takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, GAS, Pi, piyasa-türevli reyting, Elo) + varsa keskin fiyat, füzyon ve kalibrasyon | Tüm aileler: MS, gol Alt/Üst, KG, takım golü, İY, İY/MS (`markets/yuksek_oran_modeli.py`), skor, korner/kart beklentisi | `mac_tahmin.py`, canlı maç modülleri, Open-Matchday'de fiyatı olmayan maçlar, `quantfoot` CLI |
+| **Kapanış Motoru** | `src/quantfoot/models/kapanis_motoru.py` | Yalnızca fiyat: 1X2 + 2.5 Alt/Üst | Tam maç pazarlarının hepsi (fiyata oturtulmuş skor tablosundan) | `kapanis_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; Open-Matchday'de 1X2 **ve** 2.5 fiyatı olan maçlar (`models/kapanis_site.py`) |
+| **Yarı Motoru** | `src/quantfoot/models/yari_motoru.py` | Kapanış Motoru'nun skor tablosu | İY/MS, İY skoru, 2. yarı skoru, iki yarıda KG, 5.5 Üst | `yari_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; Kapanış Motoru'nun kullandığı maçlarda İY ve İY/MS |
 
-Kural: aynı maç için panel tek motor gösterir. 1X2 ve 2.5 fiyatı varsa Kapanış + Yarı Motoru, yoksa ilk motor.
-Panel her maçta hangi motorun kullanıldığını yazar.
+Kural: aynı maç için tek motor kullanılır. Keskin 1X2 fiyatı varsa Kapanış + Yarı Motoru (2.5 fiyatı yoksa gol
+pazarları "güven düşük"), yoksa ilk motor. Rapor her maçta hangi motorun kullanıldığını yazar.
 
 ## 3. Katmanlar (`src/quantfoot/markets/`, `strategy/`, `coupons/`)
 
@@ -32,9 +32,9 @@ Panel her maçta hangi motorun kullanıldığını yazar.
   korner/kart (`corners_cards.py`, `korner_banko.py`), pazar kalibrasyonu ve güvenilirlik (`market_calibration.py`,
   `market_reliability.py`), tüm pazar ağacı (`omni_markets.py`).
 - **Kupon ve strateji:** `strategy/` (değer, Kelly, banko koruması, kupon modu) ve `coupons/` (kupon kuralları, pazar politikası).
-  Bunları scriptler kullanır; panel kullanmaz.
+  Bunları ayrı scriptler kullanır; günlük rapor ve ileri kayıt kullanmaz.
 - **Ölçüm ve öğrenme:** `evaluation/` (walk-forward, CLV defteri, günlük kalibrasyon döngüsü, öz-denetim).
-  Panelin **Kalibrasyon** düğmesi `daily_clv_loop.py`'yi çağırır.
+  `gunluk_kalibrasyon_dongusu.py` (`make daily-clv`) `daily_clv_loop.py`'yi çağırır.
 
 Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine–Pinnacle değer listesi (`markets/nesine_deger.py`),
 oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), eksik oyuncu etkisi
@@ -64,10 +64,14 @@ yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini bi
 
 | İş akışı | Ne zaman | Ne yapar |
 | --- | --- | --- |
-| `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri + JS testleri |
+| `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri |
 | `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, tam çalışmada yerel Elo'yu ESPN sonuçlarıyla ilerletir, değişikliği commit eder |
 | `oran-tazele` | Sürekli: tek çalıştırma ~5,5 sa döner, sonunda kendini yeniden başlatır; zincir koparsa 3 sa'te bir cron | Başlamasına 8 saatten az kalan maçların Smarkets + Matchbook fiyatını yarım saatte bir yeniler, saatte bir `ileri-kayit`'i başlatır (GitHub cron'u güvenilmez: 11 Ara'da 15 global-odds cron'undan 3'ü çalıştı). Herkese açık repoda ücretsiz, oran API'lerinde kota yok |
 | `ileri-kayit` | Saatte bir: oran-tazele döngüsü fiyat yeniledikten sonra başlatır; :47 cron'u yedek | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini, maç sonrası ESPN skorunu yazar, özeti üretir, commit eder (bölüm 8) |
+| `ilk11-guncelle` | oran-tazele döngüsü bakılacak maç varken başlatır; 15 dk'lık cron yedek | ESPN ilk 11'inden eksik düzenli oyuncuları bulur, `kadro.jsonl`'e yazar (bölüm 8) |
+| `nesine-uyari` | Sürekli döngü (10 dk), 3 sa'te bir cron yeniden başlatır | Nesine oranı taze borsa adil oranını %4+ geçince GitHub konusuna yorum yazar (`docs/NESINE_UYARI.md`) |
+| `xg-guncelle` | Günlük 07:37 UTC (cron_yedek 26 sa'te bir dener) | Understat xG'sini dener, pazartesi arşivi yeniler |
+| `haftalik-karne` | Pazartesi 02:41 UTC (cron_yedek yedek) | `reports/ileri_kayit/HAFTALIK.md` haftalık karne |
 | `dal-temizligi` | Yalnız elle | Eski dalları listeler; "sil" işaretliyse PR'ı birleşmiş dalları siler |
 
 ## 7. Kod sağlığı notları
@@ -90,12 +94,12 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
 (`ileri-kayit` iş akışı, saatte bir) üç adım çalıştırır:
 
 1. **kaydet:** `references.json`'da başlamasına 12 saatten az kalan ve kaydı olmayan her maç için o anki keskin fiyat
-   (Pinnacle önce, yoksa borsa), Kapanış ve Yarı Motoru olasılıkları zaman damgası ve kod sürümüyle yazılır. 2.5 fiyatı
+   (taze olanlar arasında Pinnacle, sonra Smarkets/Matchbook, en son football-data; marjı bozuk fiyat atlanır), Kapanış ve Yarı Motoru olasılıkları zaman damgası ve kod sürümüyle yazılır. 2.5 fiyatı
    olmayan maçta yalnız sonuç pazarları (bölüm 2 kuralı). Kayıtlı maçın fiyatı değiştikçe yeni fiyat satırı eklenir;
    başlamadan önceki son satır kapanış fiyatıdır. Nesine bülteni okunabilirse değer listesi, maç başına en güvenli tercih
    ve motorun değerli seçimi alınan oranla yazılır; okunamazsa nedeni `calisma.jsonl`'a düşer. Eşleşen maçın Nesine
    oranları (MS, 2,5, İY, İY/MS) motorun aynı andaki olasılığı, adil oranı ve EV'siyle, oran değiştikçe
-   `nesine.jsonl`'a eklenir; İY ve İY/MS'te Yarı Motoru'nun ≥ %3 avantaj gördüğü seçimler `yari_deger` türüyle seçimlere
+   `nesine.jsonl`'a eklenir; İY ve İY/MS'te Yarı Motoru'nun ≥ %5 avantaj gördüğü seçimler `yari_deger` türüyle seçimlere
    girer. İY ve İY/MS pazarları bülten kimliğiyle değil oranlarla tanınır (İY/MS'in maç sonu toplamı Nesine MS'ini,
    İY'nin olasılıkları İY/MS'in ilk yarı toplamını tutmalı); seçilen kimlik satıra, bültendeki 3 ve 9 seçenekli
    pazarlar `calisma.jsonl`'a yazılır. Her çalışmada `reports/ileri_kayit/son_oranlar.json` baştan yazılır: 24 saat

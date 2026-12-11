@@ -36,6 +36,11 @@ BTTS_CALIBRATION = (0.889, 0.045)
 # (a fixed 2.65 goals) to 2.876; the real 2.5 price reaches 2.869 (reports/research/skor_tahmini.md).
 IMPLIED_OVER25 = (-1.754, -2.0102, -0.4758)
 MIN_ODDS = 1.30
+# Değer eşiği tek yerde: günün raporundaki maç tercihi, değer listesi (nesine_deger) ve ileri kayıt aynı eşiği kullanır.
+# Önceden maç tercihi %3, değer listesi %2 istiyordu ve tercihte üst sınır yoktu: aynı seçim listede değerli,
+# maçın altında "Pas" görünebiliyordu; %50+ avantaj (yanlış eşleşme / eski fiyat) yalnız tercihte kalıyordu.
+MIN_EDGE = 0.02
+MAX_EDGE = 0.50
 
 _H = np.arange(GRID_GOALS)[:, None]
 _A = np.arange(GRID_GOALS)[None, :]
@@ -233,13 +238,14 @@ class Pick:
     probability: float
     odds: float
     edge: float  # p * odds - 1
-    kelly_fraction: float  # quarter Kelly, 0 when there is no edge
+    kelly_fraction: float  # çeyrek Kelly, seçim tavanı %2 (strategy/bahis_miktari.ham_pay); avantaj yoksa 0
 
 
 def _pick(market: str, p: float, odds: float) -> Pick:
+    from quantfoot.strategy.bahis_miktari import ham_pay
+
     edge = p * odds - 1.0
-    kelly = max(0.0, edge / (odds - 1.0)) * 0.25 if odds > 1.0 else 0.0
-    return Pick(market, round(p, 4), odds, round(edge, 4), round(kelly, 4))
+    return Pick(market, round(p, 4), odds, round(edge, 4), round(ham_pay(p, odds), 4))
 
 
 def select_picks(
@@ -247,7 +253,8 @@ def select_picks(
     offered_odds: Mapping[str, float],
     *,
     min_odds: float = MIN_ODDS,
-    min_edge: float = 0.03,
+    min_edge: float = MIN_EDGE,
+    max_edge: float = MAX_EDGE,
 ) -> dict[str, object]:
     """The safest pick and the value picks among markets with a real offered price of at least ``min_odds``.
 
@@ -266,7 +273,7 @@ def select_picks(
             continue
         candidates.append(_pick(market, float(probabilities[market]), o))
     safest = max(candidates, key=lambda c: c.probability, default=None)
-    value = sorted((c for c in candidates if c.edge >= min_edge), key=lambda c: c.edge, reverse=True)
+    value = sorted((c for c in candidates if min_edge <= c.edge < max_edge), key=lambda c: c.edge, reverse=True)
     return {
         "en_guvenli": safest,
         "degerli": value,

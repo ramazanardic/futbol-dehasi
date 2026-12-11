@@ -77,7 +77,7 @@ def _match_id(ref: dict) -> str:
 
 
 def _prices(head: dict, group: list[dict]) -> dict[str, Any]:
-    ou = next((G._ou25(r) for r in group if G._ou25(r)), None)
+    ou = G._ou25(head) or next((G._ou25(r) for r in sorted(group, key=G._rank) if G._ou25(r)), None)
     return {"kaynak": str(head.get("source") or "?"), "fetched_utc": head.get("fetched_utc"),
             "x12": [round(float(x), 4) for x in head["x12"]], "ou25": ou}
 
@@ -159,12 +159,13 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None) ->
 def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[dict] | None,
            ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None) -> dict[str, int]:
     from quantfoot.markets import nesine_deger as nd
+    from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import select_picks
 
     refs = []
     for r in refs_data.get("references") or []:
         try:
-            if IK.utc(r["kickoff_utc"]) > now and G._valid(r.get("x12"), 3):
+            if IK.utc(r["kickoff_utc"]) > now and G._sharp_x12(r):
                 refs.append(r)
         except (KeyError, ValueError, TypeError):
             continue
@@ -183,7 +184,10 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     new_t, new_p, new_s, new_n = [], [], [], []
     ids = {t["id"] for t in existing}
     for group in G.group_references(refs):
-        head = group[0]
+        # Kayıt, raporla aynı fiyatı kullanır: taze satır önce (G.head_of). Önceden grubun ilk satırı (kaynak sırası)
+        # alınıyordu; sabahki Pinnacle ya da football-data fiyatı taze borsa fiyatının yerine seçim üretiyordu.
+        head = G.head_of(group, now)
+        fresh = (G._age_h(head, now) is not None and G._age_h(head, now) <= G.TAZE_FIYAT_SA)
         ko = IK.utc(head["kickoff_utc"])
         rec = _find_record(group, live)
         prices = _prices(head, group)
@@ -222,7 +226,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                 "lig_adi": b.get("league")}
         # Lig karnesinin dışladığı ligde de değer seçimi kaydedilir (``lig_disi``): ölçüm sürer, lig düzelirse döner.
         disi = {"lig_disi": True} if dislanan and str(b.get("league") or "") in dislanan else {}
-        for v in nd.value_bets([b], group, now=now):
+        for v in nd.value_bets([b], group, now=now, max_age_h=G.TAZE_FIYAT_SA):
             sel = IK.norm_market(v["selection"])
             if (rec["id"], "deger", sel) in have_pick:
                 continue
@@ -242,11 +246,14 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             row = nesine_row(base, oranlar, full, yari, b.get("yari_mtid"))
             new_n.append(row)
             last_nes[rec["id"]] = row
+        if not fresh:
+            continue  # raporun kuralı: fiyatı TAZE_FIYAT_SA'dan eski maçta tercih yok (Nesine oranları yine kaydedildi)
         picks = select_picks(full, offered, min_odds=G.MIN_ODDS)
         chosen = ([("en_guvenli", picks["en_guvenli"])] if picks["en_guvenli"] else [])
         chosen += [("motor_deger", p) for p in picks["degerli"]]
         if yari_offered:
-            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS)["degerli"]]
+            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS,
+                                                                min_edge=ym.YARI_MIN_EDGE)["degerli"]]
         for tur, p in chosen:
             sel = IK.norm_market(p.market)
             if (rec["id"], tur, sel) in have_pick:

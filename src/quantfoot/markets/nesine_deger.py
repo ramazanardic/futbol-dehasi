@@ -28,9 +28,13 @@ NESINE_HEADERS = {
 }
 REFERENCES_PATH = Path(__file__).resolve().parents[3] / "data" / "global_odds" / "latest" / "references.json"
 
-MIN_EV = 0.02            # geçmişte CLV'nin belirgin pozitif olduğu en düşük eşik
-MAX_EV = 0.50            # bunun üstü çoğunlukla yanlış eşleşme / eski fiyat: listeye alınmaz
-MIN_ODDS = 1.30          # sahibin kuralı: her seçim en az 1,30
+from quantfoot.models.kapanis_motoru import MAX_EDGE as MAX_EV  # noqa: E402  bunun üstü çoğunlukla yanlış eşleşme
+from quantfoot.models.kapanis_motoru import MIN_EDGE as MIN_EV  # noqa: E402  CLV'nin belirgin pozitif olduğu eşik
+from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  sahibin kuralı: her seçim en az 1,30
+# Keskin fiyatın makul marj aralığı (Σ 1/oran). Borsa orta fiyatı 1,00, Pinnacle ~1,03–1,05, football-data'nın Betfair
+# geri fiyatı 1,00–1,09. 11 Ara dosyasında 232 football-data satırının 7'si 1,13–2,97 (ör. FCSB–Sepsi 1,37/5,30/1,39;
+# Otelul–Petrolul 1,01/1,01/1,01): ince piyasanın bozuk fiyatı. Aralık dışı fiyat keskin referans sayılmaz.
+MARJ_ALT, MARJ_UST = 0.97, 1.12
 MIN_NAME_SCORE = 0.80
 MAX_KICKOFF_GAP_H = 3.0
 MAX_SHARP_AGE_H = 12.0
@@ -54,6 +58,17 @@ def _odd(x: Any) -> float | None:
     except (TypeError, ValueError):
         return None
     return o if math.isfinite(o) and o > 1.01 else None
+
+
+def makul_marj(odds: Iterable[Any]) -> bool:
+    """Oranlar geçerli ve toplam ters oran (1 + marj) ``MARJ_ALT``–``MARJ_UST`` arasında mı."""
+    try:
+        vals = [float(o) for o in odds]
+    except (TypeError, ValueError):
+        return False
+    if len(vals) < 2 or not all(math.isfinite(v) and v > 1.0 for v in vals):
+        return False
+    return MARJ_ALT <= sum(1.0 / v for v in vals) <= MARJ_UST
 
 
 def devig_power(odds: Iterable[float]) -> list[float] | None:
@@ -251,21 +266,33 @@ def sharp_fair(ref: Mapping[str, Any]) -> dict[str, float]:
     """Keskin referanstan marjsız olasılıklar (MS üçlüsü ve 2,5 Alt/Üst)."""
     out: dict[str, float] = {}
     x12 = ref.get("x12")
-    if x12 and len(x12) == 3 and all(_odd(o) for o in x12):
+    if x12 and len(x12) == 3 and all(_odd(o) for o in x12) and makul_marj(x12):
         p = devig_power(x12)
         if p:
             out.update({"MS 1": p[0], "MS X": p[1], "MS 2": p[2]})
     ou = ref.get("ou")
-    if ou and len(ou) == 2 and float(ou[0]) == 2.5 and ou[1] and all(_odd(o) for o in ou[1]):
+    if ou and len(ou) == 2 and float(ou[0]) == 2.5 and ou[1] and all(_odd(o) for o in ou[1]) and makul_marj(ou[1]):
         p = devig_power(ou[1])  # [Üst, Alt]
         if p:
             out.update({"2,5 Üst": p[0], "2,5 Alt": p[1]})
     return out
 
 
-def _source_rank(source: str) -> int:
-    s = (source or "").lower()
-    return 0 if "pinnacle" in s else 1 if ("betfair" in s or "borsa" in s) else 2
+def source_rank(source: Any) -> int:
+    """Keskin kaynak sırası (küçük önce): 0 canlı Pinnacle, 1 canlı borsa orta fiyatı (Smarkets, Matchbook),
+    2 football-data dosyası, 3 diğer.
+
+    football-data'nın fiyatı canlı değil: dosyadaki oranlar sitenin dosyayı güncellediği anda toplanır (hafta sonu
+    maçları için çoğunlukla cuma, hafta içi için salı) ve Betfair için orta değil geri (back) fiyattır. Önceden
+    "betfair" adı yüzünden borsalarla aynı sırada, 2.5 fiyatı ve büro sayısı yüzünden çoğu maçta canlı borsanın
+    önüne geçiyordu (11 Ara: 151 maçta)."""
+    s = str(source or "").lower()
+    if "football-data" in s:
+        return 2
+    return 0 if "pinnacle" in s else 1 if ("betfair" in s or "borsa" in s) else 3
+
+
+_source_rank = source_rank
 
 
 def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
@@ -304,8 +331,9 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     skip = {str(x) for x in dislanan or ()}
     # Eski referanslar eşleşmeden önce elenir: yoksa ad/kaynak sırasıyla seçilen eski bir Pinnacle satırı, aynı maçın
     # taze borsa fiyatını gölgeler ve maç tümden atlanırdı.
-    refs = [r for r in refs if (f := _parse_time(r.get("fetched_utc"))) is None
-            or (now - f).total_seconds() / 3600 <= max_age_h]
+    # Zaman damgası olmayan fiyat da eski sayılır (günün raporu da öyle sayıyor; önceden burada geçiyordu).
+    refs = [r for r in refs if (f := _parse_time(r.get("fetched_utc"))) is not None
+            and (now - f).total_seconds() / 3600 <= max_age_h]
     rows = []
     for m in matches:
         if skip and str(m.get("league") or "") in skip:

@@ -185,17 +185,45 @@ def _valid(odds: Any, n: int) -> bool:
         return False
 
 
+def _sharp_x12(ref: dict) -> bool:
+    """Geçerli ve marjı makul (bozuk değil) keskin 1X2 fiyatı var mı (``nesine_deger.makul_marj``)."""
+    from quantfoot.markets.nesine_deger import makul_marj
+
+    return _valid(ref.get("x12"), 3) and makul_marj(ref["x12"])
+
+
 def _ou25(ref: dict) -> list[float] | None:
+    from quantfoot.markets.nesine_deger import makul_marj
+
     ou = ref.get("ou")
-    if isinstance(ou, list) and len(ou) == 2 and ou[0] == 2.5 and _valid(ou[1], 2):
+    if isinstance(ou, list) and len(ou) == 2 and ou[0] == 2.5 and _valid(ou[1], 2) and makul_marj(ou[1]):
         return [float(x) for x in ou[1]]
     return None
 
 
 def _rank(ref: dict) -> tuple:
-    s = str(ref.get("source") or "").lower()
-    src = 0 if "pinnacle" in s else 1 if ("betfair" in s or "borsa" in s) else 2
-    return (src, _ou25(ref) is None, -int(ref.get("n_books") or 0))
+    from quantfoot.markets.nesine_deger import source_rank
+
+    return (source_rank(ref.get("source")), _ou25(ref) is None, -int(ref.get("n_books") or 0))
+
+
+def _age_h(ref: dict, now: dt.datetime) -> float | None:
+    try:
+        return (now - _utc(ref.get("fetched_utc"))).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return None
+
+
+def head_of(group: list[dict], now: dt.datetime) -> dict:
+    """Grubun kullanılacak fiyatı: taze (``TAZE_FIYAT_SA`` içinde) satırlar önce, sonra kaynak sırası (``_rank``),
+    eşitlikte en yeni. Hiç taze satır yoksa en yeni satır. Önceden yalnız kaynak sırasına bakılıyordu: sabahki Pinnacle
+    ya da cuma günkü football-data fiyatı, aynı maçın yarım saatlik borsa fiyatının önüne geçiyor, maç "eski fiyat"
+    diye Pas'a düşüyor ya da motor eski fiyatla hesaplanıyordu."""
+    def key(r: dict) -> tuple:
+        age = _age_h(r, now)
+        stale = age is None or age > TAZE_FIYAT_SA
+        return (stale, *(_rank(r) if not stale else ()), age if age is not None else float("inf"))
+    return min(group, key=key)
 
 
 def _fd_league(value: Any) -> str | None:
@@ -301,15 +329,17 @@ def st_mac_listesi(ctx: Ctx) -> str:
             ko = _utc(ref["kickoff_utc"])
         except (KeyError, ValueError, TypeError):
             continue
-        if ko.astimezone(TSI).date() != ctx.day or not _valid(ref.get("x12"), 3):
+        if ko.astimezone(TSI).date() != ctx.day or not _sharp_x12(ref):
             continue
         if ko <= ctx.now:
             ctx.skipped_started += 1
             continue
         day_refs.append(ref)
     for g in group_references(day_refs):
-        head = g[0]
-        ou = next((_ou25(r) for r in g if _ou25(r)), None)
+        head = head_of(g, ctx.now)
+        # 2.5 fiyatı önce seçilen satırın kendisinden, yoksa aynı sırayla grubun öbür satırlarından.
+        ou = _ou25(head) or next((_ou25(r) for r in sorted(g, key=lambda r: (r is not head, _rank(r))) if _ou25(r)),
+                                 None)
         league = next((_fd_league(r.get("league")) for r in g if _fd_league(r.get("league"))), None)
         books = next((r.get("books_x12") for r in g if r.get("books_x12")), {}) or {}
         ctx.matches.append(Match(
@@ -691,6 +721,11 @@ def st_eleme(ctx: Ctx) -> str:
             if len(ctx.value_rows) < before and not any(e["neden"].startswith("araştırma") for e in m.elenen):
                 m.elenen.append({"secim": "değer listesi", "neden": "araştırma motorla çelişiyor"})
                 n_celiski += 1
+    # Miktar tavanları (maç %2, gün %10) yalnız listede kalan seçimlere göre: çıkarılan seçim günün tavanını
+    # paylaşmasın (önceden miktar elemeden önce hesaplanıyor, kalan seçimler gereksiz küçülüyordu).
+    from quantfoot.strategy.bahis_miktari import miktar_ekle
+
+    ctx.value_rows = miktar_ekle(ctx.value_rows)
     return f"eski fiyatlı {n_stale} maçın tercihi, araştırmayla çelişen {n_celiski} maçın seçimi çıkarıldı"
 
 

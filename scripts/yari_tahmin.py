@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--referans", default=str(ROOT / "data" / "global_odds" / "latest" / "references.json"))
     ap.add_argument("--en-fazla", type=int, default=40)
     ap.add_argument("--min-oran", type=float, default=MIN_ODDS)
-    ap.add_argument("--min-avantaj", type=float, default=0.05, help="değerli tercih için olasılık×oran−1 eşiği")
+    ap.add_argument("--min-avantaj", type=float, default=ym.YARI_MIN_EDGE, help="değerli tercih için olasılık×oran−1 eşiği")
     args = ap.parse_args(argv)
     if args.bulten:
         return bulten(args)
