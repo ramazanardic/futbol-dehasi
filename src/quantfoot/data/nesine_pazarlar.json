@@ -4879,5 +4879,13 @@
 "1": "{{SOV}} Alt",
 "2": "{{SOV}} Üst"
 }
+},
+"777": {
+"title": "Maç Skoru",
+"outcomes": {}
+},
+"779": {
+"title": "1. Yarı Skoru",
+"outcomes": {}
 }
 }
