@@ -97,8 +97,9 @@ def run(slug: str, start: dt.date, end: dt.date, out: Path, gap: float = 0.3) ->
             except (KeyError, ValueError, TypeError):
                 continue
             sm = _get(s, BASE.format(slug=slug, what="summary"), {"event": e["id"]}, gap)
-            if sm:
-                row.update(detail(sm, str(e["id"]), (row["hg"], row["ag"])))
+            if not sm:
+                continue  # özet okunamadı: kaydetme, bir sonraki taramada yeniden dene
+            row.update(detail(sm, str(e["id"]), (row["hg"], row["ag"])))
             done[e["id"]] = row
             new += 1
         if new and new % 200 == 0:

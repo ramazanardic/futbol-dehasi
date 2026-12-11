@@ -115,9 +115,9 @@ def _extract_espn_odds(comp: dict[str, Any]) -> tuple[float, float, float] | Non
         if not isinstance(item, dict):
             continue
         ml = item.get("moneyline") or {}
-        h = _american_to_decimal((ml.get("home") or {}).get("close", {}).get("odds") or (item.get("homeTeamOdds") or {}).get("moneyLine"))
-        d = _american_to_decimal((ml.get("draw") or {}).get("close", {}).get("odds") or (item.get("drawOdds") or {}).get("moneyLine"))
-        a = _american_to_decimal((ml.get("away") or {}).get("close", {}).get("odds") or (item.get("awayTeamOdds") or {}).get("moneyLine"))
+        h = _american_to_decimal(((ml.get("home") or {}).get("close") or {}).get("odds") or (item.get("homeTeamOdds") or {}).get("moneyLine"))
+        d = _american_to_decimal(((ml.get("draw") or {}).get("close") or {}).get("odds") or (item.get("drawOdds") or {}).get("moneyLine"))
+        a = _american_to_decimal(((ml.get("away") or {}).get("close") or {}).get("odds") or (item.get("awayTeamOdds") or {}).get("moneyLine"))
         if h and d and a and min(h, d, a) > 1.02:
             return (h, d, a)
     return None

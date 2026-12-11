@@ -5,13 +5,10 @@ from __future__ import annotations
 from importlib import import_module
 
 _EXPORTS: dict[str, tuple[str, str]] = {
-    # QuantFoot Pro (Zero-Dependency 5-Model Engine)
     "DEFAULT_CONFIG": ("quantfoot.config", "DEFAULT_CONFIG"),
     "DailyCalibrationLoop": ("quantfoot.evaluation.daily_clv_loop", "DailyCalibrationLoop"),
     "MatchForecastInput": ("quantfoot.predictor", "MatchForecastInput"),
-    "WorldClassPredictor": ("quantfoot.predictor", "WorldClassPredictor"),
     "predict_match": ("quantfoot.predictor", "predict_match"),
-    # Legacy / Research NumPy-SciPy Exports (kept for backwards compatibility)
     "CausalRatingEngine": ("quantfoot.models.ratings", "CausalRatingEngine"),
     "DiagonalBivariatePoisson": ("quantfoot.models.bivariate_poisson", "DiagonalBivariatePoisson"),
     "TimeDecayedDixonColes": ("quantfoot.models.dixon_coles", "TimeDecayedDixonColes"),

@@ -201,6 +201,7 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
         run["konu"] = {"numara": konu["number"], "durum": konu.get("state")}
 
     new, yeni_satir = [], []
+    tahminler = None  # defter bir kez okunur
     for r in rows:
         key = NU.anahtar(r)
         if key in sent:
@@ -228,7 +229,9 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
                 bildirim.append("telegram")
             except Exception as exc:  # noqa: BLE001
                 run.setdefault("hata", []).append(f"telegram: {type(exc).__name__}")
-        yeni_satir.append(kayit_satiri(r, now, _ledger_id(r, ledger.read("tahminler")), bildirim))
+        if tahminler is None:
+            tahminler = ledger.read("tahminler")
+        yeni_satir.append(kayit_satiri(r, now, _ledger_id(r, tahminler), bildirim))
     if yeni_satir:
         ledger.append("uyari", yeni_satir)
     run.update(yeni_uyari=len(new), kayit=len(yeni_satir))

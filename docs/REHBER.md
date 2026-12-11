@@ -48,11 +48,11 @@ PYTHONPATH=src python3 scripts/open_matchday_tahmin.py --league ENG_1_premier-le
 
 ### Canlı Global Fikstür & Oran Anlığı (`scripts/fetch_global_odds.py`)
 ```bash
-# Dry-run özeti
-PYTHONPATH=src python3 scripts/fetch_global_odds.py --dry-run
-
-# data/global_odds/latest/ güncellemesi
+# data/global_odds/latest/ tam güncellemesi
 PYTHONPATH=src python3 scripts/fetch_global_odds.py
+
+# Yalnız önümüzdeki 8 saatin maçları için hafif fiyat tazeleme
+PYTHONPATH=src python3 scripts/fetch_global_odds.py --light 8
 ```
 
 ---

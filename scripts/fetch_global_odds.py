@@ -789,7 +789,14 @@ def _preserve_degraded_prices(refs: list[dict], degraded: set[str], now: dt.date
     return [r for r in refs if _key(r) not in carry_keys] + carry
 
 
+USAGE = "kullanım: fetch_global_odds.py [--light SAAT | --season-history [SEZON]]"
+
+
 def main() -> None:
+    args = sys.argv[1:]
+    if args and (args[0] not in ("--light", "--season-history") or (args[0] == "--light" and len(args) != 2)
+                 or len(args) > 2):
+        sys.exit(USAGE)  # bilinmeyen seçenek tam çekime dönüşüp latest/ dosyasının üstüne yazmasın
     OUT.mkdir(parents=True, exist_ok=True)
     if len(sys.argv) > 2 and sys.argv[1] == "--light":
         light(float(sys.argv[2]))
