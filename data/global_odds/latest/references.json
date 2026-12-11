@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10T20:40:37+00:00",
+ "generated_utc": "2026-12-11T02:46:37+00:00",
  "full_utc": "2026-12-10T20:40:37+00:00",
  "references": [
   {
@@ -2036,27 +2036,6 @@
    "fetched_utc": "2026-12-10T20:39:10+00:00",
    "x12_spread": -0.0092,
    "ou_spread": -0.0151
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Adelaide United Women",
-   "away": "Sydney FC Women",
-   "kickoff_utc": "2026-12-11T05:50:00.000Z",
-   "x12": [
-    2.1775,
-    3.9631,
-    3.4669
-   ],
-   "ou": [
-    2.5,
-    [
-     1.7121,
-     2.4043
-    ]
-   ],
-   "fetched_utc": "2026-12-10T20:39:10+00:00",
-   "x12_spread": -0.0286,
-   "ou_spread": -0.0306
   },
   {
    "source": "Matchbook (borsa)",
@@ -7994,66 +7973,6 @@
   {
    "source": "Smarkets (borsa)",
    "league": "42509487",
-   "home": "Adelaide United Women",
-   "away": "Sydney FC Women",
-   "kickoff_utc": "2026-12-11T05:50:00Z",
-   "x12": [
-    2.1771,
-    4.0098,
-    3.4331
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-10T20:39:15+00:00",
-   "x12_spread": 0.0383,
-   "markets": {
-    "Half-time/full-time": {
-     "HOME_HOME|Adelaide United Women / Adelaide United Women": 0.2712,
-     "HOME_AWAY|Adelaide United Women / Sydney FC Women": 0.0271,
-     "HOME_DRAW|Adelaide United Women / Draw": 0.0571,
-     "AWAY_HOME|Sydney FC Women / Adelaide United Women": 0.0329,
-     "AWAY_AWAY|Sydney FC Women / Sydney FC Women": 0.158,
-     "AWAY_DRAW|Sydney FC Women / Draw": 0.0558,
-     "DRAW_HOME|Draw / Adelaide United Women": 0.1517,
-     "DRAW_AWAY|Draw / Sydney FC Women": 0.105,
-     "DRAW_DRAW|Draw / Draw": 0.1412
-    },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.2412,
-     "NO|No": 0.7588
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Adelaide United Women / over 2.5 goals": 0.3077,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.089,
-     "AWAY_OVER|Sydney FC Women / over 2.5 goals": 0.1877,
-     "HOME_UNDER|Adelaide United Women / under 2.5 goals": 0.1466,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1656,
-     "AWAY_UNDER|Sydney FC Women / under 2.5 goals": 0.1033
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0494,
-     "OVER|Over 0.5 goals": 0.9506
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1946,
-     "OVER|Over 1.5 goals": 0.8054
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9121,
-     "OVER|Over 5.5 goals": 0.0879
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8473,
-     "OVER|Over 2.5 goals": 0.1527
-    },
-    "Second half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.172,
-     "OVER|Over 0.5 goals": 0.828
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "42509487",
    "home": "Western Sydney Wanderers Women",
    "away": "Newcastle United Jets Women",
    "kickoff_utc": "2026-12-11T08:00:00Z",
@@ -11239,6 +11158,133 @@
    "ou": null,
    "fetched_utc": "2026-12-10T20:39:15+00:00",
    "x12_spread": 0.0162
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "42509487",
+   "home": "Adelaide United Women",
+   "away": "Sydney FC Women",
+   "kickoff_utc": "2026-12-11T05:50:00Z",
+   "x12": [
+    2.1599,
+    4.0097,
+    3.4768
+   ],
+   "ou": [
+    2.5,
+    [
+     1.728,
+     2.3737
+    ]
+   ],
+   "fetched_utc": "2026-12-11T02:46:34+00:00",
+   "x12_spread": 0.0252,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.6021,
+     "NO|No": 0.3979
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Adelaide United Women / Adelaide United Women": 0.2699,
+     "HOME_AWAY|Adelaide United Women / Sydney FC Women": 0.0273,
+     "HOME_DRAW|Adelaide United Women / Draw": 0.0569,
+     "AWAY_HOME|Sydney FC Women / Adelaide United Women": 0.0328,
+     "AWAY_AWAY|Sydney FC Women / Sydney FC Women": 0.1615,
+     "AWAY_DRAW|Sydney FC Women / Draw": 0.0556,
+     "DRAW_HOME|Draw / Adelaide United Women": 0.151,
+     "DRAW_AWAY|Draw / Sydney FC Women": 0.1045,
+     "DRAW_DRAW|Draw / Draw": 0.1405
+    },
+    "Half-time result": {
+     "HOME|Adelaide United Women": 0.3566,
+     "DRAW|Draw": 0.393,
+     "AWAY|Sydney FC Women": 0.2504
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Adelaide United Women / Yes": 0.2405,
+     "DRAW_YES|Draw / Yes": 0.1986,
+     "AWAY_YES|Sydney FC Women / Yes": 0.1631,
+     "HOME_NO|Adelaide United Women / No": 0.2159,
+     "DRAW_NO|Draw / No": 0.0531,
+     "AWAY_NO|Sydney FC Women / No": 0.1287
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Adelaide United Women / Yes": 0.0617,
+     "DRAW_YES|Draw / Yes": 0.1356,
+     "AWAY_YES|Sydney FC Women / Yes": 0.0449,
+     "HOME_NO|Adelaide United Women / No": 0.2923,
+     "DRAW_NO|Draw / No": 0.2563,
+     "AWAY_NO|Sydney FC Women / No": 0.2092
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.2412,
+     "NO|No": 0.7588
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.1961,
+     "RANGE|2 - 3": 0.4465,
+     "RANGE|4 - 6": 0.3244,
+     "RANGE|7 or more goals": 0.033
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Adelaide United Women / over 2.5 goals": 0.3053,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0891,
+     "AWAY_OVER|Sydney FC Women / over 2.5 goals": 0.1879,
+     "HOME_UNDER|Adelaide United Women / under 2.5 goals": 0.1486,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1657,
+     "AWAY_UNDER|Sydney FC Women / under 2.5 goals": 0.1034
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0519,
+     "OVER|Over 0.5 goals": 0.9481
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1985,
+     "OVER|Over 1.5 goals": 0.8015
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6452,
+     "OVER|Over 3.5 goals": 0.3548
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8131,
+     "OVER|Over 4.5 goals": 0.1869
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9121,
+     "OVER|Over 5.5 goals": 0.0879
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8479,
+     "OVER|Over 2.5 goals": 0.1521
+    },
+    "Second half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.172,
+     "OVER|Over 0.5 goals": 0.828
+    }
+   },
+   "ou_spread": 0.0302
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Adelaide United Women",
+   "away": "Sydney FC Women",
+   "kickoff_utc": "2026-12-11T05:50:00.000Z",
+   "x12": [
+    2.1497,
+    4.0177,
+    3.4974
+   ],
+   "ou": [
+    2.5,
+    [
+     1.7251,
+     2.3791
+    ]
+   ],
+   "fetched_utc": "2026-12-11T02:46:35+00:00",
+   "x12_spread": -0.013,
+   "ou_spread": -0.0283
   }
  ]
 }
