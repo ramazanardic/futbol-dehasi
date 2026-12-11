@@ -1,7 +1,6 @@
 # Sürüm kilidi (constraints). Testlerin geçtiği tam paket sürümleri; Python 3.12 ve 3.13 için.
 # Kullanım:  pip install -c requirements-lock.txt -e . pytest ruff
 # Yenileme:  make lock   (temiz bir sanal ortamda kurar, testleri çalıştırır, bu dosyayı yeniden yazar)
-beautifulsoup4==4.15.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 cloudpickle==3.1.3
@@ -30,7 +29,6 @@ requests==2.34.2
 ruff==0.17.7
 scikit-learn==1.10.0
 scipy==1.18.1
-soupsieve==4.1.4
 threadpoolctl==3.8.0
 typing_extensions==4.16.0
 tzdata==2026.6
