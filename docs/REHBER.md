@@ -96,4 +96,4 @@ make test-py
 - **`ci-tests.yml`:** Her push ve PR’da `pytest` ve `npm test` çalıştırır.
 - **`global-odds.yml`:** Planlı olarak `scripts/fetch_global_odds.py` ve `scripts/elo_gorus.py` ile `data/global_odds/latest/` anlıklarını günceller.
 - **`sakatlar.yml`:** `scripts/sakat_cek.py` ile sakatlık/kadro JSON kayıtlarını günceller. 11 Aralık'tan beri
-  zamanlanmış değil, yalnız Actions sekmesinden elle çalışır; sakatlar günün maçları komutu çalışınca tazelenir.
+  zamanlanmış değil, yalnız Actions sekmesinden elle çalışır; sakatlar günlük maç araştırmasında araştırılır.

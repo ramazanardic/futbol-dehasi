@@ -129,38 +129,3 @@ def test_match_without_goal_price_gets_no_goal_markets_or_goal_picks(tmp_path):
     G.st_deger(ctx)
     picks = [ctx.matches[0].tercih.get("en_guvenli")] + list(ctx.matches[0].tercih.get("degerli") or [])
     assert all(p is None or p["market"].startswith("MS ") for p in picks)
-
-
-def test_injury_refresh_uses_firecrawl_and_warns_when_it_cannot(tmp_path, monkeypatch):
-    import subprocess
-
-    import pytest
-
-    calls = []
-
-    def fake_run(cmd, timeout=900):
-        calls.append(cmd)
-        return subprocess.CompletedProcess(cmd, 0, stdout=stdout, stderr="")
-
-    monkeypatch.setattr(G, "_run", fake_run)
-    ctx = _ctx(tmp_path, [])
-    # anahtar yoksa: çekim denenmez, uyarı verilir (adım düşer, rapor "Eksik kalanlar"a yazar), son kayıtla devam
-    monkeypatch.delenv("FIRECRAWL_API_KEY", raising=False)
-    stdout = ""
-    with pytest.raises(RuntimeError, match="son sakat dosyaları"):
-        G.st_sakat_ice(ctx)
-    assert calls == []
-    # anahtar varsa: sakat_cek.py Firecrawl API'si ile o an çalışır
-    monkeypatch.setenv("FIRECRAWL_API_KEY", "x")
-    stdout = "ligler (1): TR1\nTR1: kulüp 18, sakat 20, cezalı 3, kredi 2\nkadro sayfası 0/0\ntoplam kredi 2; başarısız: -"
-    assert G.st_sakat_ice(ctx).startswith("ligler (1): TR1")
-    assert calls[-1][-1].endswith("sakat_cek.py")
-    # kredi bitmişse (402): sakat_cek uyarıp 0 döner, burada uyarı olarak raporlanır
-    stdout = "ligler (1): TR1\n::warning title=sakatlar::Firecrawl kredisi bitti (402); TR1 ve kalan ligler yenilenemedi."
-    with pytest.raises(RuntimeError, match="kredisi bitti"):
-        G.st_sakat_ice(ctx)
-    # --html-dir verildiyse API değil kayıtlı sayfalar okunur
-    ctx.args.html_dir = tmp_path
-    stdout = "ligler (0): \nkadro sayfası 0/0"
-    G.st_sakat_ice(ctx)
-    assert calls[-1][-2:] == ["--html-dir", str(tmp_path)]

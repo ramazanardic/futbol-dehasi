@@ -3,9 +3,7 @@ name: sakatlar
 # Transfermarkt injury/suspension pages through Firecrawl (Transfermarkt blocks direct requests with an AWS WAF
 # challenge). Results go to data/sakatlar/<code>.json.
 # 11 Ara: the schedule and the run after every global-odds refresh are switched off at the owner's request. Injuries
-# are now fetched when the daily research runs (scripts/gunun_maclari.py tries the Firecrawl API first, then the AI
-# session's own tools per AGENTS.md, and falls back to the last saved files with a warning). This job stays for a
-# manual run from the Actions tab.
+# are researched when the daily research runs (AGENTS.md). This job stays for a manual run from the Actions tab.
 
 on:
   workflow_dispatch:

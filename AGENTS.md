@@ -31,8 +31,7 @@ gelince sırayla şunu yap. Tarih belirtilmişse her komuta `--tarih YYYY-MM-DD`
    ve her maça bağlanması (Transfermarkt + Premier Lig için ücretsiz FPL), Kapanış Motoru (tam maç pazarları),
    Yarı Motoru (İY, İY/MS), Nesine değer listesi ve maç başına tercih, oran kayması, korner/kart (Model tahmini),
    kadro haberleri. Bir adım düşerse diğerleri sürer. Rapor: `tahminler/gunluk/<tarih>/rapor.md` (+ `rapor.json`).
-   2. adım yapılamadıysa `--html-dir` olmadan çalıştır: `FIRECRAWL_API_KEY` varsa sakatlar o an Firecrawl API'sinden
-   çekilir; anahtar ya da kredi yoksa rapor uyarır ve repodaki son sakat dosyaları kullanılır.
+   2. adım yapılamadıysa `--html-dir` olmadan çalıştır; repodaki son sakat dosyaları kullanılır.
    İçe aktarmadan sonra `--plan` eksik oyuncusu olan kulüplerin kadro sayfalarını da listeler (oyuncu önemi:
    GK1/golcü/CORE); onları aynı klasöre çekip 3. adımı tekrarla.
 4. Raporun "Eksik kalanlar" bölümünü kapat:
@@ -52,7 +51,7 @@ kapalı olabilir). Kısayol: `make gunun-maclari ARGS="--html-dir /tmp/sakat"`.
 ## Tek maç incelemesi istendiğinde: tüm sakat ve cezalılar
 
 Kullanıcı tek maç incelemesi/tahmini istediğinde analizden ÖNCE sakat ve cezalı listesi tazelenir (GitHub'daki
-otomatik `sakatlar` işi 11 Aralık'tan beri kapalı, yalnız elle çalıştırılır; bu adım ona güvenmez):
+`sakatlar` işi Firecrawl API kredisine bağlıdır; kredi bitince uyarı verip geçer, bu adım ona güvenmez):
 
 1. `python scripts/sakat_cek.py --plan` → bugün gereken Transfermarkt sayfaları (dosya adı + URL). Son 8 saatte çekilmiş ligler listede yoktur.
 2. Her URL'yi yukarıdaki 2. adımdaki gibi çek ve bir geçici klasöre `<dosya adı>.json` olarak kaydet.
