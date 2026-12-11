@@ -168,15 +168,18 @@ def train(d: pd.DataFrame, until: str, valid_from: str | None = None) -> KornerK
     valid_from = valid_from or str((pd.Timestamp(until) - pd.DateOffset(years=1)).date())
     tr, va = d[d.MatchDate < valid_from], d[d.MatchDate >= valid_from]
     boosters, ratios, trees = {}, {}, {}
+    # Yerel lgb.train: sklearn sarmalayıcısının eval_set argümanı LightGBM 4.7'de kullanımdan kalkıyor.
     for t in TARGETS:
-        m = lgb.LGBMRegressor(n_estimators=1000, **LGB_PARAMS)
-        m.fit(tr[FEATURES], tr[t], eval_set=[(va[FEATURES], va[t])], callbacks=[lgb.early_stopping(50, verbose=False)])
-        trees[t] = int(m.best_iteration_ or 300)
-        ratios[t] = m.predict(va[FEATURES])
+        dtr = lgb.Dataset(tr[FEATURES], tr[t])
+        dva = lgb.Dataset(va[FEATURES], va[t], reference=dtr)
+        m = lgb.train(LGB_PARAMS, dtr, num_boost_round=1000, valid_sets=[dva],
+                      callbacks=[lgb.early_stopping(50, verbose=False)])
+        trees[t] = int(m.best_iteration or 300)
+        ratios[t] = m.predict(va[FEATURES], num_iteration=trees[t])
     corner_ratio = _dispersion(np.r_[va.hc, va.ac], np.r_[ratios["hc"], ratios["ac"]])
     total_ratio = _dispersion((va.hc + va.ac).to_numpy(), ratios["hc"] + ratios["ac"])
     for t in TARGETS:
-        boosters[t] = lgb.LGBMRegressor(n_estimators=trees[t], **LGB_PARAMS).fit(d[FEATURES], d[t])
+        boosters[t] = lgb.train(LGB_PARAMS, lgb.Dataset(d[FEATURES], d[t]), num_boost_round=trees[t])
     return KornerKartModel(boosters, round(corner_ratio, 3), round(total_ratio, 3), until, {"trees": trees})
 
 
