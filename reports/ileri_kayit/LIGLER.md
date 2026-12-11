@@ -8,4 +8,4 @@ Dışlanan lig: yok.
 
 | Lig | Seçim | Kapanışlı | Ort. CLV (±%95) | Sonuçlanan | Tutan | Kâr (birim) | ROI | Durum |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| bilinmiyor | 3 | 3 | −%3.30 ±%25.95 | 0 | 0 | +0.00 | - | örnek az (3/50) |
+| bilinmiyor | 3 | 1 | −%29.50 | 0 | 0 | +0.00 | - | örnek az (1/50) |

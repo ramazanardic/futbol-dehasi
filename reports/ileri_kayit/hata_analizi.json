@@ -1,0 +1,161 @@
+{
+ "toplam": {
+  "secim": 6,
+  "sonuclanan": 0,
+  "tutan": 0,
+  "kar": 0,
+  "clv": -0.2949736182601751,
+  "clv_n": 2,
+  "clv_ust": -0.2949736182601751
+ },
+ "kayip_sayisi": 0,
+ "neden_dagilimi": {},
+ "tek_nedenli": {},
+ "son_gun": null,
+ "son_gun_kayiplar": [],
+ "son_gun_ozet": {
+  "secim": 0,
+  "sonuclanan": 0,
+  "tutan": 0,
+  "kar": 0
+ },
+ "kaliplar": [
+  {
+   "boyut": "pazar",
+   "deger": "MS",
+   "secim": 6,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 2,
+   "clv_ust": -0.2949736182601751,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "tur",
+   "deger": "deger",
+   "secim": 3,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 1,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "tur",
+   "deger": "motor_deger",
+   "secim": 3,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 1,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "lig",
+   "deger": "bilinmiyor",
+   "secim": 6,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 2,
+   "clv_ust": -0.2949736182601751,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "oran_bandi",
+   "deger": "2.00–3.00",
+   "secim": 6,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 2,
+   "clv_ust": -0.2949736182601751,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "fiyat_yasi",
+   "deger": "> 2 sa",
+   "secim": 4,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 2,
+   "clv_ust": -0.2949736182601751,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "fiyat_yasi",
+   "deger": "≤ 2 sa",
+   "secim": 2,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "keskin",
+   "deger": "Matchbook (borsa)",
+   "secim": 4,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 2,
+   "clv_ust": -0.2949736182601751,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "keskin",
+   "deger": "Smarkets (borsa)",
+   "secim": 2,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "durum": "izleniyor",
+   "isaret": []
+  },
+  {
+   "boyut": "ev_bandi",
+   "deger": "EV ≥ %5",
+   "secim": 6,
+   "sonuclanan": 0,
+   "tutan": 0,
+   "kar": 0,
+   "clv": -0.2949736182601751,
+   "clv_n": 2,
+   "clv_ust": -0.2949736182601751,
+   "durum": "izleniyor",
+   "isaret": []
+  }
+ ],
+ "oneriler": [],
+ "min_n": 30,
+ "pas": {
+  "secim": 77,
+  "sonuclanan": 29,
+  "tutan": 17,
+  "kar": -3.16,
+  "roi": -0.10896551724137932,
+  "beklenen_tutan": 15.94,
+  "z": 0.4,
+  "clv": -0.18956126771718565,
+  "clv_n": 61,
+  "clv_ust": -0.17805893774385737,
+  "kayip": 12
+ }
+}
