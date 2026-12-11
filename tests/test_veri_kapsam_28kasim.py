@@ -143,7 +143,7 @@ def test_global_odds_workflow_commits_before_club_elo():
     elo = wf[wf.index("name: Club Elo ratings"):]
     assert "continue-on-error: true" in elo and "timeout-minutes: 4" in elo
     assert "timeout-minutes: 25" in wf
-    assert 'timeout=20' in (ROOT / "scripts" / "elo_gorus.py").read_text(encoding="utf-8")
+    assert 'timeout=(8, 20)' in (ROOT / "scripts" / "elo_gorus.py").read_text(encoding="utf-8")
 
 
 def test_matches_csv_has_pinnacle_columns_and_marked_espn_rows():

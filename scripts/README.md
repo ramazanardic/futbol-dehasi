@@ -23,6 +23,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 - `fetch_global_odds.py`: keskin global fiyatlar → `data/global_odds/latest/` (`global-odds` işi).
 - `elo_gorus.py`: Club Elo görüşü ve `--cek` ile günlük Elo çekimi.
+- `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir; Club Elo GitHub'dan erişilemediği için tahminler bunu kullanır.
 - `clubelo_izle.py`: Club Elo anlığının varlığı ve tazeliği.
 
 ## 3. Sonuç, getiri ve kalibrasyon takibi
