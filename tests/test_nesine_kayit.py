@@ -337,15 +337,20 @@ def test_run_once_records_all_markets_unless_main_only(tmp_path, monkeypatch):
     mod = _mod()
     monkeypatch.setattr(mod, "git_pull", lambda push: None)
     monkeypatch.setattr(mod, "git_gonder", lambda now: "gönderildi")
+    yalniz_skor = {**_ea(kod=303), "HN": "Alanya", "AN": "Rize",
+                   "MA": [{"MTID": 205, "MS": 1, "OCA": [{"N": 1, "O": 6.5}]}]}  # MS/2,5 yok: yine kaydedilir
     payload = {"sg": {"EA": [{**_ea(), "MA": _ea()["MA"] + [
-        {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.95}]}]}]}}
+        {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.95}]}]}, yalniz_skor]}}
     for ana, beklenen in ((False, True), (True, False)):
         args = argparse.Namespace(kok=tmp_path / f"k{ana}", defter=tmp_path / "defter", ufuk=168, keskin=False,
                                   git_pull=False, git_push=True, ana_pazar=ana)
         ayna = NK.Ayna(tmp_path / f"git{ana}", NOW)
         mod.run_once(args, mod.Recorder(args.kok), now=NOW, payload=payload, ayna=ayna)
-        [r] = NK.oku(tmp_path / f"git{ana}")
-        assert ("p" in r) is beklenen
+        rows = NK.oku(tmp_path / f"git{ana}")
+        assert [r["kod"] for r in rows] == ([101, 303] if beklenen else [101])
+        assert ("p" in rows[0]) is beklenen
+        if beklenen:
+            assert rows[1]["p"] == {"205": [6.5]} and rows[1]["home"] == "Alanya" and "x12" not in rows[1]
         # Yerel kayıt dosyası tüm pazarları taşımaz (boyut).
         assert '"p"' not in "".join(p.read_text() for p in (tmp_path / f"k{ana}").rglob("*.jsonl"))
     d = NK.durum_oku(tmp_path / "gitFalse")

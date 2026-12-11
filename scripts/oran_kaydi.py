@@ -103,6 +103,23 @@ def nesine_rows(matches: list[dict], records: list[dict], now: dt.datetime, ufuk
     return out
 
 
+def diger_maclar(payload: dict, bilinen: set) -> list[dict]:
+    """Bültende olup MS ya da 2,5 oranı açık olmadığı için ``parse_prebulten``'in atladığı futbol maçları (yalnız
+    kimlik ve başlama; tüm pazarlarını kaydetmek için)."""
+    from quantfoot.markets import nesine_deger as nd
+
+    ligler = nd.league_names(payload)
+    out = []
+    for e in ((payload or {}).get("sg") or {}).get("EA") or []:
+        if e.get("TYPE") not in (1, None) or e.get("C") is None or e.get("C") in bilinen:
+            continue
+        ko = nd._parse_time(e.get("ESD")) or nd._parse_time(f"{e.get('D', '')}T{e.get('T', '')}")
+        out.append({"code": e.get("C"), "home": e.get("HN"), "away": e.get("AN"),
+                    "league": e.get("LN") or ligler.get(str(e.get("LC"))),
+                    "kickoff_utc": ko.isoformat() if ko else None, "odds": {}})
+    return out
+
+
 def sharp_rows(nes: list[dict], refs: list[dict]) -> list[dict]:
     """Nesine'de eşleşen maçların keskin fiyatları (references.json), defter biçiminde."""
     import gunun_maclari as G
@@ -248,7 +265,13 @@ def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict 
     ek = ""
     if ayna is not None:
         pz = NK.tum_pazarlar(payload) if not getattr(args, "ana_pazar", False) else {}
-        out["git_satir"] = ayna.ekle([{**r, "p": pz.get(r.get("nesine_kod"))} if pz else r for r in nes])
+        ayna_rows = list(nes)
+        if pz:  # MS/2,5'i kapalı ama başka pazarı açık maçlar da yazılsın
+            bilinen = {r.get("nesine_kod") for r in nes}
+            ayna_rows += [r for r in nesine_rows(diger_maclar(payload, bilinen), records, now, args.ufuk)
+                          if r.get("nesine_kod") in pz]
+            ayna_rows = [{**r, "p": pz.get(r.get("nesine_kod"))} for r in ayna_rows]
+        out["git_satir"] = ayna.ekle(ayna_rows)
         ayna.durum_yaz(now, nes, len(nes))
         ayna.arsivle(now)
         if push:
