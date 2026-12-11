@@ -35,8 +35,11 @@ HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
 KAPANIS_KEYS = ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst", "3.5 Üst", "KG Var", "Ev 1.5 Üst", "Dep 1.5 Üst")
+# İY ve 2Y skoru: 0..3 her taraf + "Diğer" (Yarı Motoru'nun yazdığı 17 hücre; tümü olmadan ölçülmez).
+HALF_SCORE_CELLS = tuple(f"{x}-{y}" for x in range(4) for y in range(4)) + ("Diğer",)
 YARI_KEYS = ("İY 1", "İY X", "İY 2", *(f"İY/MS {x}" for x in HTFT), "İY 1.5 Üst", "2Y 1.5 Üst",
-             "İki Yarıda KG Var")
+             "İki Yarıda KG Var", "5.5 Üst", "6.5 Üst", *(f"İY Skor {c}" for c in HALF_SCORE_CELLS),
+             *(f"2Y Skor {c}" for c in HALF_SCORE_CELLS))
 
 # Ölçüm grupları: (ad, motor alanı, seçimler). Tek seçimli grup ikili pazardır (olur / olmaz).
 GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
@@ -52,6 +55,10 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("İY 1.5 Üst", "yari", ("İY 1.5 Üst",)),
     ("2Y 1.5 Üst", "yari", ("2Y 1.5 Üst",)),
     ("İki Yarıda KG", "yari", ("İki Yarıda KG Var",)),
+    ("5.5 Alt/Üst", "yari", ("5.5 Üst",)),
+    ("6.5 Alt/Üst", "yari", ("6.5 Üst",)),
+    ("İY skoru", "yari", tuple(f"İY Skor {c}" for c in HALF_SCORE_CELLS)),
+    ("2Y skoru", "yari", tuple(f"2Y Skor {c}" for c in HALF_SCORE_CELLS)),
 )
 SMALL_SAMPLE = 300          # bundan az sonuçlanmış maçta "örneklem küçük" uyarısı
 SMALL_BETS = 200            # bahis türünde aynı uyarı
@@ -175,6 +182,16 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
     if m in ("İki Yarıda KG Var", "İki Yarıda KG Yok"):
         both = h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
         return both == m.endswith("Var")
+    if m.startswith(("İY Skor ", "2Y Skor ")):
+        x, y = (h1, a1) if m.startswith("İY") else (h2, a2)
+        cell = m[8:]
+        if cell == "Diğer":
+            return not (x <= 3 and y <= 3)
+        try:
+            cx, cy = (int(v) for v in cell.split("-"))
+        except ValueError:
+            return None
+        return (x, y) == (cx, cy)
     return None
 
 
