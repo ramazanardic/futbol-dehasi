@@ -57,6 +57,13 @@ def main() -> None:
         f"Ana tahminler: {mp['hits']}/{mp['n']} (%{100*mp['hit_rate']:.1f}) | "
         f"Altın: {len(report['golden_pools'])}, Alarm: {len(report['toxic_alarms'])}"
     )
+    src = report.get("result_source") or {}
+    if src.get("source") == "ESPN":
+        print(f"Sonuç kaynağı ESPN: {src.get('fixtures', 0)} maçtan {src.get('matched', 0)} eşleşti, "
+              f"{src.get('settled', 0)} çözüldü"
+              + (f" | ulaşılamayan gün: {', '.join(src['failed_days'])}" if src.get("failed_days") else ""))
+        if not src.get("settled"):
+            print("UYARI: hiç sonuç bulunamadı; tablolar boş, isabet ölçüsü değil.")
     print(f"Rapor: {md_path}")
     print(f"JSON : {json_path}")
 
