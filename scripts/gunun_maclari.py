@@ -339,6 +339,15 @@ def stale_matches(ctx: Ctx) -> list[Match]:
     return out
 
 
+def _kayit_yasi(e: dict) -> str:
+    """36 saatten eski Transfermarkt kaydının yaşı: ", 3 gün önce alındı, cezalılar eski olduğu için yok"."""
+    h = e.get("kayit_saat")
+    if h is None or h <= 36:
+        return ""
+    yas = f"{h / 24:.0f} gün" if h >= 48 else f"{h:.0f} saat"
+    return f", {yas} önce alındı" + (", cezalılar eski olduğu için yok" if e.get("ceza_eski") else "")
+
+
 def _absence_line(x: dict) -> str:
     imp = x.get("importance") or "UNKNOWN"
     tag = "" if imp == "UNKNOWN" else f" [{imp}]"
@@ -382,8 +391,10 @@ def st_sakatlar(ctx: Ctx) -> str:
     _need_matches(ctx)
     from quantfoot.data import free_absences as fa
 
-    tm = fa.tm_cache_records(max_age_h=ctx.args.sakat_saat)
-    notes = [f"Transfermarkt: son {ctx.args.sakat_saat:g} saatte {len(tm)} kulüp"]
+    tm = fa.tm_cache_records(max_age_h=ctx.args.sakat_saat, susp_max_age_h=ctx.args.ceza_saat)
+    eski = sum(1 for r in tm.values() if r.get("ceza_eski"))
+    notes = [f"Transfermarkt: son {ctx.args.sakat_saat:g} saatte {len(tm)} kulüp"
+             + (f" ({eski} kulübün kaydı {ctx.args.ceza_saat:g} saatten eski, cezalılar gösterilmiyor)" if eski else "")]
     fpl: dict[str, dict] = {}
     try:  # Premier Lig: resmî FPL verisi ücretsiz ve anahtarsız
         fpl = fa.fetch_fpl()
@@ -408,6 +419,9 @@ def st_sakatlar(ctx: Ctx) -> str:
                 "kaynak": ", ".join(sorted({str(r.get("source")) for r in recs})),
                 "liste": [f"{_absence_line(x)} – {x['durum']}" for x in items],
                 "kritik": bool(rec.get("gk1_out") or rec.get("top_scorer_out")),
+                "kayit_saat": max((float(r["kayit_saat"]) for r in recs if r.get("kayit_saat") is not None),
+                                  default=None),
+                "ceza_eski": any(r.get("ceza_eski") for r in recs),
             }
     ctx.no_absence_teams = missing
     notes.append(f"verisi olmayan takım: {len(missing)}")
@@ -782,7 +796,7 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                 lines.append(f"- Kayıtlı eksikler {team}: repoda kayıt yok")
             else:
                 body = "; ".join(e["liste"]) if e["liste"] else "yok"
-                lines.append(f"- Kayıtlı eksikler {team} ({e['kaynak']}, repodaki son kayıt)"
+                lines.append(f"- Kayıtlı eksikler {team} ({e['kaynak']}, repodaki son kayıt{_kayit_yasi(e)})"
                              f"{' ⚠ kritik' if e['kritik'] else ''}: {body}")
         r = m.arastirma
         if r.get("basliklar"):
@@ -885,7 +899,10 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--git-yok", action="store_true", help="git pull yapma")
     ap.add_argument("--oran-tazele", type=float, default=0, metavar="SAAT",
                     help="yerelde fetch_global_odds --light SAAT çalıştır (Türkiye'den kaynaklar kapalı olabilir)")
-    ap.add_argument("--sakat-saat", type=float, default=36.0, help="bundan eski sakat dosyası okunmaz")
+    ap.add_argument("--sakat-saat", type=float, default=168.0,
+                    help="bundan eski sakat dosyası okunmaz (sakatlık yavaş değişir; yaşı raporda yazılır)")
+    ap.add_argument("--ceza-saat", type=float, default=36.0,
+                    help="bundan eski dosyanın cezalıları gösterilmez (ceza bir maçta biter)")
     ap.add_argument("--tam-dosya", type=int, default=0, metavar="N", help="ilk N maç için tam maç dosyası")
     ap.add_argument("--en-fazla", type=int, default=0, help="en fazla bu kadar maç (0 = hepsi)")
     ap.add_argument("--atla", nargs="*", default=[], choices=[n for n, _ in STAGES], help="atlanacak adımlar")
