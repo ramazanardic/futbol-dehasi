@@ -1,0 +1,75 @@
+name: oran-tazele
+
+# Sürekli hafif fiyat yenileme (scripts/fetch_global_odds.py --light): başlamasına PENCERE_SAAT'ten az kalan maçların
+# Smarkets + Matchbook fiyatı ARALIK_DK'da bir yenilenip data/global_odds/latest/references.json'a yazılır.
+#
+# Neden ayrı iş: GitHub zamanlanmış işleri yoğunlukta geciktiriyor ve çoğunu hiç başlatmıyor. 11 Ara'da global-odds'un
+# 15 cron'undan yalnız 3'ü çalıştı; günlük rapor 4,8 sa eski dosyayı, akşam maçları 10 sa eski fiyatı kullandı.
+# Bu iş cron'a güvenmez: tek çalıştırma SURE_DK boyunca döner, sonunda kendini workflow_dispatch ile yeniden başlatır
+# (GITHUB_TOKEN'la tetiklenen workflow_dispatch yeni çalıştırma açar). Zincir koparsa 3 saatte bir cron yeniden
+# başlatır; concurrency aynı anda tek çalıştırma tutar, bekleyen en fazla bir tane olur (eskisi iptal edilir).
+# Durdurmak için: Actions > oran-tazele > Disable workflow.
+#
+# Maliyet: repo herkese açık; standart GitHub çalıştırıcı dakikaları ücretsiz ve sınırsız (repo özel olursa bu iş
+# ayda ~43.000 dakika harcar, 2.000'lik ücretsiz kotayı aşar: o zaman kapat). Smarkets ve Matchbook açık API'leri
+# anahtarsız ve aylık kotasız; The Odds API anahtarı bu işe verilmez, o kota harcanmaz.
+# Yalnız references.json değiştiğinde commit edilir (GITHUB_TOKEN commit'i CI'yi tetiklemez).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 */3 * * *"   # zincir koparsa yeniden başlatır; döngü çalışıyorsa sıraya girer
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: oran-tazele
+  cancel-in-progress: false
+
+jobs:
+  tazele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350   # GitHub sınırı 360
+    env:
+      PENCERE_SAAT: "8"
+      ARALIK_DK: "30"
+      SURE_DK: "320"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt requests numpy scipy
+      - name: Fiyatları yenile (döngü)
+        timeout-minutes: 335
+        run: |
+          git config user.name "global-odds-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          start=$(date +%s)
+          while :; do
+            t0=$(date +%s)
+            for i in 1 2 3 4; do
+              # Her turda en yeni veriden başla: global-odds'un tam çekimi araya girmiş olabilir.
+              git fetch -q --depth=1 origin main && git reset -q --hard origin/main
+              python scripts/fetch_global_odds.py --light "$PENCERE_SAAT" || echo "fiyat çekimi başarısız"
+              git add data/global_odds/latest/references.json
+              if git diff --cached --quiet; then echo "yeni fiyat yok"; break; fi
+              git add data/global_odds/latest/fetch_log.json
+              git commit -q -m "data(oran-tazele): $(date -u +%Y-%m-%dT%H:%MZ)"
+              git push -q && break
+              echo "push çakıştı, en yeni veriyle yeniden"; sleep 5
+            done
+            now=$(date +%s)
+            if [ $(( now - start + ARALIK_DK * 60 )) -ge $(( SURE_DK * 60 )) ]; then break; fi
+            wait=$(( t0 + ARALIK_DK * 60 - now ))
+            if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          done
+      - name: Zinciri sürdür
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run oran-tazele.yml --ref main --repo "$GITHUB_REPOSITORY"

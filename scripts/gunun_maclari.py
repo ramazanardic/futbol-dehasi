@@ -25,6 +25,14 @@ neden eksik kaldığını yazar:
  11. tam_dosya      --tam-dosya N ve API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası (scripts/tam_analiz.py)
  12. rapor          rapor.md + rapor.json; arastirma.json yoksa ya da yeni maç varsa şablonu yazar/tamamlar
 
+Skor tahmini (5. adımda): Yarı Motoru'nun skor tablosundan (Kapanış Motoru tablosu + skor hücresi düzeltmesi) en olası
+3 maç sonu, 2 ilk yarı ve 2 ikinci yarı skoru. 2.5 fiyatı olmayan maçta gol sayısı varsayılan ortalamadan gelir; skorlar
+yine yazılır ama "düşük güven" diye işaretlenir.
+
+Fiyat tazeliği: fiyatlar GitHub Actions'ta oran-tazele işiyle (yarım saatte bir) yenilenir. Fiyatı TAZE_FIYAT_SA'dan eski
+maçlar raporda işaretlenir; yenilemek için ``gh workflow run oran-tazele.yml`` çalıştırılıp birkaç dakika sonra komut
+tekrarlanır.
+
 Rapordaki hiçbir olasılık garanti değildir; bahis tavsiyesi değildir. Tercih yalnız gerçek bülten oranıyla verilir.
 """
 
@@ -55,7 +63,9 @@ OUT_ROOT = ROOT / "tahminler" / "gunluk"
 MIN_ODDS = 1.30
 SAME_MATCH_SIM = 0.80
 SAME_MATCH_GAP_H = 3.0
-STALE_PRICE_H = 6.0
+STALE_PRICE_H = 6.0  # fiyat dosyasının tamamı bundan eskiyse Actions bozuk olabilir
+TAZE_FIYAT_SA = 2.0  # maçın fiyatı bundan eskiyse raporda "eski fiyat" uyarısı
+SKOR_MS_N, SKOR_YARI_N = 3, 2
 FD_CODE = re.compile(r"^(?:[A-Z]{1,3}\d{0,2}|[A-Z]{3})$")  # football-data lig kodu: E0, SP1, T1, ARG ...
 
 KAPANIS_SHOW = ("MS 1", "MS X", "MS 2", "2.5 Üst", "2.5 Alt", "3.5 Üst", "KG Var", "KG Yok", "Ev 1.5 Üst",
@@ -118,6 +128,7 @@ class Match:
     kadro_haber: list[dict] = field(default_factory=list)
     nesine: dict[str, float] = field(default_factory=dict)
     tercih: dict[str, Any] = field(default_factory=dict)
+    skorlar: dict[str, Any] = field(default_factory=dict)
     arastirma: dict[str, Any] = field(default_factory=dict)
     notlar: list[str] = field(default_factory=list)
 
@@ -128,6 +139,15 @@ class Match:
     @property
     def title(self) -> str:
         return f"{self.ko.astimezone(TSI):%H:%M} {self.home} - {self.away}"
+
+    def price_age_h(self, now: dt.datetime) -> float | None:
+        """Keskin fiyatın yaşı (saat); zaman damgası yoksa None."""
+        if not self.fetched_utc:
+            return None
+        try:
+            return max(0.0, (now - _utc(self.fetched_utc)).total_seconds() / 3600)
+        except (TypeError, ValueError):
+            return None
 
     @property
     def key(self) -> str:
@@ -303,8 +323,20 @@ def st_mac_listesi(ctx: Ctx) -> str:
     if not ctx.matches:
         raise RuntimeError(f"{ctx.day} için başlamamış ve keskin fiyatı olan maç yok "
                            f"(başlamış {ctx.skipped_started}){age}")
+    stale = stale_matches(ctx)
+    old = f"; fiyatı {TAZE_FIYAT_SA:g} saatten eski {len(stale)} maç" if stale else ""
     return (f"{len(ctx.matches)} maç ({len(day_refs)} fiyat satırı birleştirildi), "
-            f"başlamış {ctx.skipped_started}{age}")
+            f"başlamış {ctx.skipped_started}{age}{old}")
+
+
+def stale_matches(ctx: Ctx) -> list[Match]:
+    """Fiyatı TAZE_FIYAT_SA'dan eski (ya da zaman damgasız) maçlar."""
+    out = []
+    for m in ctx.matches:
+        age = m.price_age_h(ctx.now)
+        if age is None or age > TAZE_FIYAT_SA:
+            out.append(m)
+    return out
 
 
 def _absence_line(x: dict) -> str:
@@ -416,14 +448,56 @@ def st_yari(ctx: Ctx) -> str:
     from quantfoot.models import yari_motoru as ym
 
     params = ym.load_params()
-    n = 0
+    n = low = 0
     for m in ctx.matches:
         try:
-            m.yari = _result_only(ym.predict_from_odds(m.x12, m.ou25, division=m.league, params=params), m.ou25)
-            n += 1
+            grid = ym.score_grid(m.x12, m.ou25, params)
+            half = ym.half_markets(ym.joint(grid, params.table(m.league)))
         except ValueError as exc:
             m.notlar.append(f"Yarı Motoru: {exc}")
-    return f"{n} maç"
+            continue
+        m.yari = _result_only(half, m.ou25)
+        m.skorlar = score_predictions(grid, half, has_goal_price=m.ou25 is not None)
+        n += 1
+        low += m.ou25 is None
+    note = f"{n} maç; skor tahmini {n} maç"
+    return note + (f" (2.5 fiyatı olmayan {low} maçta düşük güven)" if low else "")
+
+
+def top_scores(grid: Any, n: int) -> list[dict[str, Any]]:
+    """Skor tablosunun (ev golü x dep golü) en olası n hücresi: [{"skor": "2-1", "olasilik": 0.09}, ...]."""
+    import numpy as np
+
+    g = np.asarray(grid, dtype=float)
+    flat = np.argsort(-g.ravel(), kind="stable")[:n]
+    return [{"skor": f"{h}-{a}", "olasilik": round(float(g[h, a]), 4)}
+            for h, a in zip(*np.unravel_index(flat, g.shape))]
+
+
+def top_half_scores(half: dict[str, float], name: str, n: int) -> list[dict[str, Any]]:
+    """Yarı Motoru çıktısından ("İY Skor 1-0" ...) en olası n yarı skoru; "Diğer" sayılmaz."""
+    prefix = f"{name} Skor "
+    rows = sorted(((k[len(prefix):], v) for k, v in half.items()
+                   if k.startswith(prefix) and not k.endswith("Diğer")), key=lambda kv: -kv[1])[:n]
+    return [{"skor": s, "olasilik": round(float(p), 4)} for s, p in rows]
+
+
+def score_predictions(grid: Any, half: dict[str, float], *, has_goal_price: bool) -> dict[str, Any]:
+    """Raporun skor satırı: maç sonu (3), ilk yarı (2), ikinci yarı (2). 2.5 fiyatı yoksa gol sayısı motorun
+    varsayılan ortalamasından gelir; o zaman ``dusuk_guven`` işaretlenir."""
+    return {"ms": top_scores(grid, SKOR_MS_N), "iy": top_half_scores(half, "İY", SKOR_YARI_N),
+            "2y": top_half_scores(half, "2Y", SKOR_YARI_N), "dusuk_guven": not has_goal_price}
+
+
+def score_line(s: dict[str, Any]) -> str:
+    def part(label: str, rows: list[dict]) -> str:
+        return f"{label} " + ", ".join(f"{r['skor']} {_pct(r['olasilik'])}" for r in rows) if rows else ""
+
+    text = " · ".join(p for p in (part("MS", s.get("ms") or []), part("İY", s.get("iy") or []),
+                                  part("2Y", s.get("2y") or [])) if p)
+    if s.get("dusuk_guven"):
+        text += " (2.5 fiyatı yok: gol sayısı varsayılan ortalamadan, güven düşük)"
+    return text
 
 
 def st_deger(ctx: Ctx) -> str:
@@ -652,7 +726,13 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                                                            if m.arastirma.get("basliklar") else "")
                                  for m in todo[:20]) + (" ..." if len(todo) > 20 else "")
                      + f". {research_path(ctx).name} doldurulup komut tekrar çalıştırılmalı.")
-    if not gaps and not ctx.no_absence_teams and not todo:
+    stale = stale_matches(ctx)
+    if stale:
+        lines.append(f"- Fiyatı {TAZE_FIYAT_SA:g} saatten eski maçlar ({len(stale)}/{len(ctx.matches)}): "
+                     + ", ".join(f"{m.home} - {m.away}" for m in stale[:20]) + (" ..." if len(stale) > 20 else "")
+                     + ". Olasılıklar eski fiyatla hesaplandı; `gh workflow run oran-tazele.yml` ile fiyatlar "
+                     "yenilenip birkaç dakika sonra komut tekrar çalıştırılmalı.")
+    if not gaps and not ctx.no_absence_teams and not todo and not stale:
         lines.append("- Yok.")
 
     lines += ["", "## Değer listesi (Nesine oranı keskin adil oranın üstünde)", ""]
@@ -672,7 +752,10 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         lig = f" · {m.league}" if m.league else ""
         lines.append(f"### {m.title}{lig}")
         ou = f" · 2.5 Üst/Alt {m.ou25[0]:.2f} / {m.ou25[1]:.2f}" if m.ou25 else " · 2.5 fiyatı yok"
-        fetched = f", {_utc(m.fetched_utc).astimezone(TSI):%H:%M} TSİ" if m.fetched_utc else ""
+        fetched = f", {_utc(m.fetched_utc).astimezone(TSI):%H:%M} TSİ" if m.fetched_utc else ", zaman damgası yok"
+        age = m.price_age_h(ctx.now)
+        if age is not None and age > TAZE_FIYAT_SA:
+            fetched += f", {age:.1f} sa önce: ESKİ"
         lines.append(f"- Keskin fiyat ({m.source}{fetched}): MS {m.x12[0]:.2f} / {m.x12[1]:.2f} / {m.x12[2]:.2f}{ou}")
         if m.kapanis:
             gol = "" if m.ou25 else " (2.5 fiyatı yok: gol pazarları gösterilmiyor)"
@@ -681,6 +764,8 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             top = sorted(((k, v) for k, v in m.yari.items() if k.startswith("İY/MS")), key=lambda kv: -kv[1])[:2]
             lines.append(f"- Yarı Motoru: {_market_row(m.yari, YARI_SHOW)} · İY/MS en olası "
                          + ", ".join(f"{k[6:]} {_pct(v)}" for k, v in top))
+        if m.skorlar:
+            lines.append(f"- Skor tahmini: {score_line(m.skorlar)}")
         if m.korner_kart:
             lines.append(f"- Korner/kart (Model tahmini): beklenen korner {m.korner_kart['Beklenen korner']:.1f}, "
                          f"kart {m.korner_kart['Beklenen kart']:.1f} · {_market_row(m.korner_kart, KORNER_SHOW)}")

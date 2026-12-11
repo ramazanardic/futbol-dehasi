@@ -178,3 +178,72 @@ def test_research_file_never_overwritten_when_corrupt(tmp_path):
     assert done[-1].status == "hata"
     G.st_rapor(ctx, done)
     assert bad.read_text(encoding="utf-8") == "{yarım"
+
+
+def test_score_predictions_in_report_full_and_both_halves(tmp_path):
+    """Her maçın altında en olası 3 maç sonu, 2 ilk yarı, 2 ikinci yarı skoru; motorun skor tablosuyla aynı."""
+    from quantfoot.models import yari_motoru as ym
+
+    ctx = _ctx(tmp_path, [_ref("Heracles Almelo", "FC Volendam", "2026-12-11T19:00:00+00:00",
+                               x12=(1.40, 5.20, 7.40), ou=(2.5, [1.70, 2.25]))])
+    done = G.run_stages(ctx, [("mac_listesi", G.st_mac_listesi), ("kapanis", G.st_kapanis), ("yari", G.st_yari)],
+                        log=lambda *_: None)
+    assert done[-1].status == "tamam" and "skor tahmini 1 maç" in done[-1].note
+    s = ctx.matches[0].skorlar
+    assert [len(s["ms"]), len(s["iy"]), len(s["2y"])] == [3, 2, 2] and s["dusuk_guven"] is False
+    for rows in (s["ms"], s["iy"], s["2y"]):
+        probs = [r["olasilik"] for r in rows]
+        assert probs == sorted(probs, reverse=True) and all(0 < p < 1 for p in probs)
+    grid = ym.score_grid([1.40, 5.20, 7.40], [1.70, 2.25])
+    best = max(((h, a) for h in range(grid.shape[0]) for a in range(grid.shape[1])), key=lambda c: grid[c])
+    assert s["ms"][0]["skor"] == f"{best[0]}-{best[1]}"
+    text = G.st_rapor(ctx, done).read_text(encoding="utf-8")
+    line = next(x for x in text.splitlines() if x.startswith("- Skor tahmini: "))
+    assert line.startswith(f"- Skor tahmini: MS {s['ms'][0]['skor']} %") and " · İY " in line and " · 2Y " in line
+    assert "güven düşük" not in line
+    saved = json.loads((tmp_path / "out" / "rapor.json").read_text(encoding="utf-8"))
+    assert saved["maclar"][0]["skorlar"]["iy"] == s["iy"]
+
+
+def test_match_without_goal_price_still_gets_half_scores_marked_low_confidence(tmp_path):
+    ctx = _ctx(tmp_path, [_ref("KAS Eupen", "KAA Gent II", "2026-12-11T19:00:00+00:00", x12=(1.47, 5.4, 7.3),
+                               ou=None)])
+    G.st_mac_listesi(ctx)
+    note = G.st_yari(ctx)
+    m = ctx.matches[0]
+    assert "2.5 fiyatı olmayan 1 maçta düşük güven" in note
+    assert len(m.skorlar["iy"]) == 2 and len(m.skorlar["2y"]) == 2 and m.skorlar["dusuk_guven"] is True
+    assert not any("Skor" in k for k in m.yari)  # gol pazarı tercih listesine yine girmez
+    assert G.score_line(m.skorlar).endswith("(2.5 fiyatı yok: gol sayısı varsayılan ortalamadan, güven düşük)")
+
+
+def test_stale_match_prices_are_flagged_in_report(tmp_path):
+    fresh = _ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00")
+    old = _ref("Genk", "Leuven", "2026-12-11T19:45:00+00:00")
+    old["fetched_utc"] = "2026-12-11T07:02:00+00:00"
+    nostamp = _ref("Udinese", "Frosinone", "2026-12-11T19:45:00+00:00")
+    del nostamp["fetched_utc"]
+    ctx = _ctx(tmp_path, [fresh, old, nostamp])
+    note = G.st_mac_listesi(ctx)
+    assert "fiyatı 2 saatten eski 2 maç" in note
+    assert {m.home for m in G.stale_matches(ctx)} == {"Genk", "Udinese"}
+    text = G.st_rapor(ctx, [G.Stage("mac_listesi", "tamam", note)]).read_text(encoding="utf-8")
+    assert "Fiyatı 2 saatten eski maçlar (2/3)" in text and "oran-tazele.yml" in text
+    assert "10:02 TSİ, 7.0 sa önce: ESKİ" in text and "zaman damgası yok" in text
+    assert "Elche CF - Sevilla" not in text.split("Fiyatı 2 saatten eski maçlar")[1].split("\n")[0]
+
+
+def test_odds_refresh_workflow_is_a_free_self_restarting_loop():
+    """oran-tazele: cron'a güvenmez, kendini yeniden başlatır; anahtarlı API kullanmaz; yalnız fiyat değişince yazar."""
+    wf = (ROOT / ".github" / "workflows" / "oran-tazele.yml").read_text(encoding="utf-8")
+    assert "workflow_dispatch:" in wf and "gh workflow run oran-tazele.yml --ref main" in wf
+    assert "if: ${{ !cancelled() }}" in wf and "actions: write" in wf
+    assert "group: oran-tazele" in wf and "cancel-in-progress: false" in wf
+    assert "THE_ODDS_API_KEY" not in wf  # aylık kotası olan anahtarlı kaynak bu döngüde çağrılmaz
+    assert 'fetch_global_odds.py --light "$PENCERE_SAAT"' in wf
+    job = int(wf.split("timeout-minutes: ")[1].split()[0])
+    step = int(wf.split("timeout-minutes: ")[2].split()[0])
+    sure = int(wf.split('SURE_DK: "')[1].split('"')[0])
+    aralik = int(wf.split('ARALIK_DK: "')[1].split('"')[0])
+    assert sure < step < job < 360 and 15 <= aralik <= 60
+    assert wf.index("git add data/global_odds/latest/references.json") < wf.index("git diff --cached --quiet")
