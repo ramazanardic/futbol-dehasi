@@ -71,9 +71,9 @@ yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini bi
 | --- | --- | --- |
 | `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri + JS testleri |
 | `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, tam çalışmada yerel Elo'yu ESPN sonuçlarıyla ilerletir, değişikliği commit eder |
-| `oran-tazele` | Sürekli: tek çalıştırma ~5,5 sa döner, sonunda kendini yeniden başlatır; zincir koparsa 3 sa'te bir cron | Başlamasına 8 saatten az kalan maçların Smarkets + Matchbook fiyatını yarım saatte bir yeniler (GitHub cron'u güvenilmez: 11 Ara'da 15 global-odds cron'undan 3'ü çalıştı). Herkese açık repoda ücretsiz, oran API'lerinde kota yok |
+| `oran-tazele` | Sürekli: tek çalıştırma ~5,5 sa döner, sonunda kendini yeniden başlatır; zincir koparsa 3 sa'te bir cron | Başlamasına 8 saatten az kalan maçların Smarkets + Matchbook fiyatını yarım saatte bir yeniler, saatte bir `ileri-kayit`'i başlatır (GitHub cron'u güvenilmez: 11 Ara'da 15 global-odds cron'undan 3'ü çalıştı). Herkese açık repoda ücretsiz, oran API'lerinde kota yok |
 | `sakatlar` | Yalnız elle (Actions sekmesi) | Firecrawl API ile sakat/cezalı listelerini tazeler, commit eder; kredi bitince (402) uyarı verip yeşil kalır. Günlük maç araştırması buna bağlı değil: sakatları yapay zekâ web'de araştırır |
-| `ileri-kayit` | Her saatin 47. dakikası | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini, maç sonrası ESPN skorunu yazar, özeti üretir, commit eder (bölüm 8) |
+| `ileri-kayit` | Saatte bir: oran-tazele döngüsü fiyat yeniledikten sonra başlatır; :47 cron'u yedek | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini, maç sonrası ESPN skorunu yazar, özeti üretir, commit eder (bölüm 8) |
 | `dal-temizligi` | Yalnız elle | Eski dalları listeler; "sil" işaretliyse PR'ı birleşmiş dalları siler |
 
 ## 7. Kod sağlığı notları

@@ -7,9 +7,10 @@ name: ileri-kayit
 #   ozet    reports/ileri_kayit/GENEL.md ve haftalik/
 # Dosyalar yalnız büyür: var olan satır değişirse ya da silinirse iş commit etmeden durur.
 #
-# Zamanlama: her saatin 47. dakikası. global-odds tam çekimleri :00'da, hafif yenilemeleri :23'te başlar; bu iş onların
-# commit ettiği references.json'u okur ve yalnız data/ileri_kayit + reports/ileri_kayit yazar, yani aynı dosyaya
-# dokunmaz. Repo herkese açık olduğu için standart çalıştırıcı dakikaları ücretsiz.
+# Zamanlama: asıl tetik oran-tazele döngüsü (saatte bir, fiyat yenilendikten hemen sonra workflow_dispatch); GitHub
+# cron'u güvenilmez olduğu için (11 Ara'da 15 global-odds cron'undan 3'ü çalıştı) :47 cron'u yalnız yedektir.
+# Bu iş global-odds ve oran-tazele'nin commit ettiği references.json'u okur ve yalnız data/ileri_kayit +
+# reports/ileri_kayit yazar, yani onlarla aynı dosyaya dokunmaz. Repo herkese açık olduğu için standart çalıştırıcı dakikaları ücretsiz.
 
 on:
   schedule:
