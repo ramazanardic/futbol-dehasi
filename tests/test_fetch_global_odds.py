@@ -149,6 +149,30 @@ def test_stdlib_log_pool_consensus():
     assert 0.0 <= gap < 0.02
 
 
+def test_sharp_anchor_price_is_not_replaced_by_soft_book_consensus(tmp_path, monkeypatch):
+    monkeypatch.setattr(fgo, "OUT", tmp_path)
+    csv_text = (
+        "Div,Date,Time,HomeTeam,AwayTeam,PSH,PSD,PSA,B365H,B365D,B365A,AvgH,AvgD,AvgA\n"
+        "E0,21/11/2026,15:00,Arsenal,Chelsea,1.85,3.70,4.50,1.80,3.60,4.33,1.82,3.62,4.30\n"
+    )
+
+    def fake_get(url: str, **params):
+        if "fixtures.csv" in url and "new_league" not in url:
+            return SimpleNamespace(status_code=200, content=csv_text.encode(), raise_for_status=lambda: None)
+        return SimpleNamespace(status_code=200, content=b"Country,League,Date,Time,Home,Away\n",
+                               raise_for_status=lambda: None)
+
+    monkeypatch.setattr(fgo, "_get", fake_get)
+    refs = fgo.football_data()
+    assert len(refs) == 1
+    assert refs[0]["source"] == "Pinnacle (football-data)"
+    assert refs[0]["x12"] == [1.85, 3.70, 4.50]
+    assert refs[0]["books_x12"]["B365"] == [1.80, 3.60, 4.33]
+    cons = refs[0]["x12_consensus"]
+    assert len(cons) == 3 and sum(1.0 / o for o in cons) == pytest.approx(1.0, abs=1e-3)
+    assert refs[0]["consensus_gap"] is not None
+
+
 def test_pinnacle_ah_and_season_history_feed_loader(tmp_path, monkeypatch):
     monkeypatch.setattr(fgo, "OUT", tmp_path)
     fixtures_csv = (

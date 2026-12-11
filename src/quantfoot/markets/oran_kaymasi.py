@@ -57,15 +57,21 @@ def _logit(p: np.ndarray) -> np.ndarray:
     return np.log(p / (1 - p))
 
 
-def build_features(early: np.ndarray, soft: np.ndarray, best: np.ndarray, elo_diff: np.ndarray | None = None,
+def build_features(early: np.ndarray, soft: np.ndarray, best: np.ndarray | None, elo_diff: np.ndarray | None = None,
                    form_diff: np.ndarray | None = None, month: np.ndarray | None = None) -> pd.DataFrame:
-    """Erken anda bilinen girdiler. ``early``/``soft``/``best``: (n, k) ondalık oranlar."""
-    early, soft, best = (np.asarray(a, dtype=float) for a in (early, soft, best))
+    """Erken anda bilinen girdiler. ``early``/``soft``/``best``: (n, k) ondalık oranlar.
+
+    ``best`` piyasanın en yüksek oranıdır (tüm bürolar); bilinmiyorsa ``None`` verilir ve sapması boş kalır.
+    """
+    early, soft = (np.asarray(a, dtype=float) for a in (early, soft))
     n, k = early.shape
     pe = _devig_power(early)
     ps = _devig_power(soft)
-    pb = 1.0 / best
-    pb = pb / pb.sum(1, keepdims=True)
+    if best is None:
+        pb = np.full((n, k), np.nan)
+    else:
+        pb = 1.0 / np.asarray(best, dtype=float)
+        pb = pb / pb.sum(1, keepdims=True)
     f: dict[str, np.ndarray] = {}
     for j in range(k):
         f[f"lo_{j}"] = _logit(pe[:, j])
@@ -161,6 +167,9 @@ def train(df: pd.DataFrame, market: str, until: str, seed: int = 7) -> DriftMode
     rng = np.random.default_rng(seed)
     mask = rng.random(len(X)) < MISSING_SHARE
     X.loc[mask, ["elo", "elo_gap", "form"]] = np.nan
+    # Canlıda piyasa en yüksek oranı çoğu zaman bilinmez: model o girdisiz satırları da görerek eğitilir.
+    best_cols = [c for c in X.columns if c.startswith("gap_best_")]
+    X.loc[rng.random(len(X)) < MISSING_SHARE, best_cols] = np.nan
     ok = np.all(np.isfinite(y), axis=1)
     boosters, lo, hi = [], [], []
     for j in range(y.shape[1]):
@@ -173,12 +182,16 @@ def train(df: pd.DataFrame, market: str, until: str, seed: int = 7) -> DriftMode
 
 
 def live_features(sharp_early: Sequence[float], books: Mapping[str, Sequence[float]], elo_diff: float | None = None,
-                  form_diff: float | None = None, month: int | None = None) -> pd.DataFrame:
-    """Canlı tek maç: ``books`` örn. references.json ``books_x12`` (Bet365 = ``B365``)."""
+                  form_diff: float | None = None, month: int | None = None,
+                  best: Sequence[float] | None = None) -> pd.DataFrame:
+    """Canlı tek maç: ``books`` örn. references.json ``books_x12`` (Bet365 = ``B365``).
+
+    ``best``: piyasanın tüm bürolardaki en yüksek oranı (eğitimdeki ``Max*`` ile aynı anlam). Birkaç büronun
+    en yükseği onun yerine geçmez; verilmezse bu girdi boş kalır (model eğitimde bunu da gördü).
+    """
     early = np.array([sharp_early], dtype=float)
     soft = np.array([books.get("B365") or books.get("Avg") or sharp_early], dtype=float)
-    vals = [np.asarray(v, dtype=float) for v in books.values() if v and len(v) == len(sharp_early)]
-    best = np.max(np.vstack(vals + [early[0]]), axis=0)[None, :]
-    return build_features(early, soft, best, None if elo_diff is None else np.array([elo_diff]),
+    best_arr = None if best is None else np.array([best], dtype=float)
+    return build_features(early, soft, best_arr, None if elo_diff is None else np.array([elo_diff]),
                           None if form_diff is None else np.array([form_diff]),
                           None if month is None else np.array([month]))

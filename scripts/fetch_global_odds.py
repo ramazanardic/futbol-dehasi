@@ -170,7 +170,10 @@ def _fd_kickoff(date_s: str, time_s: str) -> str | None:
 
 
 def _log_pool_consensus_x12(books: dict[str, list[float]]) -> tuple[list[float], float]:
-    """Pure-stdlib precision-weighted log-opinion-pool consensus (prior / sqrt(overround)) across sharp books."""
+    """Pure-stdlib precision-weighted log-opinion-pool consensus (prior / sqrt(overround)) across sharp and soft books.
+
+    Returned as fair (margin-free) odds; it is never the sharp anchor price itself.
+    """
     priors = {"PS": 1.35, "P": 1.35, "BFE": 1.40, "B365": 0.85, "BV": 0.85, "Avg": 0.90}
     valid: list[tuple[list[float], float]] = []
     for key, odds in books.items():
@@ -233,7 +236,7 @@ def football_data() -> list[dict]:
                         continue
                     books_x12[prefix] = cand
             # Sharpest anchor required: Pinnacle (PS*/P*) or Betfair Exchange (BFE*).
-            x12, source, gap = None, None, None
+            x12, source = None, None
             for prefix, label in (("PS", "Pinnacle (football-data)"), ("P", "Pinnacle (football-data)"),
                                   ("BFE", "Betfair Borsası (football-data)")):
                 if prefix in books_x12:
@@ -241,10 +244,9 @@ def football_data() -> list[dict]:
                     break
             if x12 is None:
                 continue
-            if len(books_x12) >= 2:
-                cons_x12, cand_gap = _log_pool_consensus_x12(books_x12)
-                if cand_gap <= 0.06:
-                    x12, gap = cons_x12, cand_gap
+            # x12 stays the sharp anchor's own price, as its source says: Nesine value and odds drift compare
+            # soft books against it. The multi-book consensus (soft books included) is kept beside it, labelled.
+            cons_x12, gap = (_log_pool_consensus_x12(books_x12) if len(books_x12) >= 2 else (None, None))
             ou = None
             for prefix in ("P", "BFE"):
                 over, under = _f(row, f"{prefix}>2.5"), _f(row, f"{prefix}<2.5")
@@ -274,6 +276,7 @@ def football_data() -> list[dict]:
                 if len(books_x12) >= 2:
                     rec["n_books"] = len(books_x12)
                     rec["consensus_gap"] = gap
+                    rec["x12_consensus"] = cons_x12
                     rec["books_x12"] = books_x12
                 refs.append(rec)
     return refs
