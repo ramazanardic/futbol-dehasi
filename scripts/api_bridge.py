@@ -79,7 +79,7 @@ def handle_predict(payload: dict[str, Any]) -> dict[str, Any]:
         league=str(payload.get("league") or "")[:80],
         home_xg=adj_h,
         away_xg=adj_a,
-        rho=-0.10 if rho_val is None else rho_val,
+        rho=MatchForecastInput.rho if rho_val is None else rho_val,
         bivariate_lambda3=0.10 if l3_val is None else l3_val,
         neutral=bool(payload.get("neutral", False)),
         home_elo=home_elo,

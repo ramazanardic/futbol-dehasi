@@ -119,11 +119,15 @@ class FusionConfig:
     Walk-forward, 22 leagues, 2023/24-2024/25, 15,445 matches with a Pinnacle opening price
     (reports/research/model_vs_piyasa.md): pooling any model into the opening price raises RPS
     (w_model 0 -> 0.2025, 0.10 -> 0.2026, 0.55 -> 0.2034), and the pooling test puts the model weight at
-    0.00 [0.00, 0.03]. 0.90 keeps a small model share so confirmed line-up and absence adjustments, which
-    are applied on the model side and could not be measured on this archive, still move the forecast.
+    0.00 [0.00, 0.03]; 0.97 sits at the upper end of that interval. Confirmed line-ups do not justify a
+    larger model share: on 10,267 big-five matches the starting XI adds nothing to the closing price and
+    about a quarter of the opening-to-closing improvement to the opening price
+    (reports/research/ilk11_piyasa.md), so the remedy for an early price is a fresh price after line-ups.
+    The engine audit (reports/research/motor_denetimi.md) measured the old 0.90 against the closing
+    price: it moved the draw from 26.0% to 26.5% (actual 26.3%) and raised the log-loss.
     """
 
-    market_weight: float = 0.90
+    market_weight: float = 0.97
     max_market_weight: float = 0.97
 
 
