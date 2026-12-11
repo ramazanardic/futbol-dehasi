@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T20:37:46+00:00",
+ "generated_utc": "2026-12-11T20:45:29+00:00",
  "full_utc": "2026-12-11T20:37:46+00:00",
  "references": [
   {
@@ -11924,153 +11924,6 @@
   },
   {
    "source": "Matchbook (borsa)",
-   "home": "Club Aurora",
-   "away": "Blooming Santa Cruz",
-   "kickoff_utc": "2026-12-11T22:30:00.000Z",
-   "x12": [
-    1.293,
-    7.3512,
-    11.0431
-   ],
-   "ou": [
-    2.5,
-    [
-     1.3948,
-     3.5329
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:24+00:00",
-   "x12_spread": -0.0313,
-   "ou_spread": -0.0104
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "The Strongest",
-   "away": "Guabira",
-   "kickoff_utc": "2026-12-11T22:30:00.000Z",
-   "x12": [
-    1.341,
-    6.768,
-    9.3877
-   ],
-   "ou": [
-    2.5,
-    [
-     1.2832,
-     4.5306
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:24+00:00",
-   "x12_spread": -0.0339,
-   "ou_spread": -0.0182
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Oriente Petrolero",
-   "away": "CDT Real Oruro",
-   "kickoff_utc": "2026-12-12T00:30:00.000Z",
-   "x12": [
-    1.3609,
-    6.7409,
-    8.5584
-   ],
-   "ou": [
-    2.5,
-    [
-     1.2846,
-     4.5141
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:24+00:00",
-   "x12_spread": -0.0083,
-   "ou_spread": -0.0099
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Pumas UNAM Women",
-   "away": "América Women",
-   "kickoff_utc": "2026-12-12T01:00:00.000Z",
-   "x12": [
-    7.4381,
-    6.0786,
-    1.4264
-   ],
-   "ou": [
-    2.5,
-    [
-     1.3896,
-     3.5666
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:24+00:00",
-   "x12_spread": -0.005,
-   "ou_spread": -0.0845
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Auckland FC",
-   "away": "Sydney FC",
-   "kickoff_utc": "2026-12-12T04:00:00.000Z",
-   "x12": [
-    2.6081,
-    3.5205,
-    3.0073
-   ],
-   "ou": [
-    2.5,
-    [
-     1.973,
-     2.0278
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:24+00:00",
-   "x12_spread": -0.0199,
-   "ou_spread": -0.0231
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Ventforet Kofu",
-   "away": "Blaublitz Akita",
-   "kickoff_utc": "2026-12-12T04:30:00.000Z",
-   "x12": [
-    3.8974,
-    3.2997,
-    2.2709
-   ],
-   "ou": [
-    2.5,
-    [
-     2.4445,
-     1.6923
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:24+00:00",
-   "x12_spread": -0.0264,
-   "ou_spread": -0.03
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Hokkaido Consadole Sapporo",
-   "away": "Kataller Toyama",
-   "kickoff_utc": "2026-12-12T04:45:00.000Z",
-   "x12": [
-    2.6792,
-    3.8832,
-    2.7083
-   ],
-   "ou": [
-    2.5,
-    [
-     1.7516,
-     2.3305
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:24+00:00",
-   "x12_spread": -0.0264,
-   "ou_spread": -0.0327
-  },
-  {
-   "source": "Matchbook (borsa)",
    "home": "Cerezo Osaka",
    "away": "Machida Zelvia",
    "kickoff_utc": "2026-12-12T05:00:00.000Z",
@@ -18000,67 +17853,6 @@
   {
    "source": "Smarkets (borsa)",
    "league": "29626177",
-   "home": "Auckland FC",
-   "away": "Sydney FC",
-   "kickoff_utc": "2026-12-12T04:00:00Z",
-   "x12": [
-    2.612,
-    3.5003,
-    3.017
-   ],
-   "ou": [
-    2.5,
-    [
-     1.9806,
-     2.0198
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:28+00:00",
-   "x12_spread": 0.0163,
-   "ou_spread": 0.0248,
-   "markets": {
-    "Winner and both teams to score": {
-     "HOME_YES|Auckland FC / Yes": 0.1921,
-     "DRAW_YES|Draw / Yes": 0.2077,
-     "AWAY_YES|Sydney / Yes": 0.1667,
-     "HOME_NO|Auckland FC / No": 0.1953,
-     "DRAW_NO|Draw / No": 0.0715,
-     "AWAY_NO|Sydney / No": 0.1667
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0741,
-     "OVER|Over 0.5 goals": 0.9259
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8673,
-     "OVER|Over 4.5 goals": 0.1327
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9444,
-     "OVER|Over 5.5 goals": 0.0556
-    },
-    "Half-time result": {
-     "HOME|Auckland FC": 0.3045,
-     "DRAW|Draw": 0.4254,
-     "AWAY|Sydney": 0.27
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.4931,
-     "EVEN|Even": 0.5069
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3072,
-     "OVER|Over 0.5 goals": 0.6928
-    },
-    "Second half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.214,
-     "OVER|Over 0.5 goals": 0.786
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "29626177",
    "home": "Central Coast Mariners",
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-12T06:00:00Z",
@@ -18265,38 +18057,6 @@
      "HOME_NO|Chesterfield / No": 0.2277,
      "DRAW_NO|Draw / No": 0.0574,
      "AWAY_NO|Grimsby / No": 0.1176
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "29112680",
-   "home": "Ventforet Kofu",
-   "away": "Blaublitz Akita",
-   "kickoff_utc": "2026-12-12T04:30:00Z",
-   "x12": [
-    3.9044,
-    3.3127,
-    2.2624
-   ],
-   "ou": [
-    2.5,
-    [
-     2.4957,
-     1.6686
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:28+00:00",
-   "x12_spread": 0.0228,
-   "ou_spread": 0.0391,
-   "markets": {
-    "Odd or even score": {
-     "ODD|Odd": 0.4906,
-     "EVEN|Even": 0.5094
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9195,
-     "OVER|Over 4.5 goals": 0.0805
     }
    }
   },
@@ -19136,63 +18896,6 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "41986505",
-   "home": "Oriente Petrolero",
-   "away": "CDT Real Oruro",
-   "kickoff_utc": "2026-12-12T00:30:00Z",
-   "x12": [
-    1.3709,
-    6.4903,
-    8.5869
-   ],
-   "ou": [
-    2.5,
-    [
-     1.285,
-     4.509
-    ]
-   ],
-   "fetched_utc": "2026-12-11T20:33:28+00:00",
-   "x12_spread": 0.0213,
-   "ou_spread": 0.0245,
-   "markets": {
-    "Half-time result": {
-     "HOME|Oriente Petrolero": 0.5741,
-     "DRAW|Draw": 0.2836,
-     "AWAY|CDT Real Oruro": 0.1424
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.018,
-     "OVER|Over 0.5 goals": 0.982
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.0794,
-     "OVER|Over 1.5 goals": 0.9206
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.4065,
-     "OVER|Over 3.5 goals": 0.5935
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6031,
-     "OVER|Over 4.5 goals": 0.3969
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.7638,
-     "OVER|Over 5.5 goals": 0.2362
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4415,
-     "OVER|Over 1.5 goals": 0.5585
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.7216,
-     "OVER|Over 2.5 goals": 0.2784
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "44550616",
    "home": "Persija Jakarta",
    "away": "Bali United",
@@ -19349,60 +19052,6 @@
     "Second half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8159,
      "OVER|Over 2.5 goals": 0.1841
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "41986505",
-   "home": "The Strongest",
-   "away": "Guabira",
-   "kickoff_utc": "2026-12-11T22:30:00Z",
-   "x12": [
-    1.3187,
-    7.3984,
-    9.39
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T20:33:28+00:00",
-   "x12_spread": 0.0147,
-   "markets": {
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.0893,
-     "OVER|Over 1.5 goals": 0.9107
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.5935,
-     "OVER|Over 4.5 goals": 0.4065
-    },
-    "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4305,
-     "OVER|Over 1.5 goals": 0.5695
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "41986505",
-   "home": "Club Aurora",
-   "away": "Blooming Santa Cruz",
-   "kickoff_utc": "2026-12-11T22:30:00Z",
-   "x12": [
-    1.2734,
-    7.5703,
-    12.1079
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T20:33:28+00:00",
-   "x12_spread": 0.0185,
-   "markets": {
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0231,
-     "OVER|Over 0.5 goals": 0.9769
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9168,
-     "OVER|Over 6.5 goals": 0.0832
     }
    }
   },
@@ -25404,6 +25053,442 @@
    "ou": null,
    "fetched_utc": "2026-12-11T20:33:28+00:00",
    "x12_spread": 0.0142
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "29626177",
+   "home": "Auckland FC",
+   "away": "Sydney FC",
+   "kickoff_utc": "2026-12-12T04:00:00Z",
+   "x12": [
+    2.626,
+    3.4953,
+    3.0021
+   ],
+   "ou": [
+    2.5,
+    [
+     1.9806,
+     2.0198
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:24+00:00",
+   "x12_spread": 0.0146,
+   "ou_spread": 0.0248,
+   "markets": {
+    "Winner and both teams to score": {
+     "HOME_YES|Auckland FC / Yes": 0.1921,
+     "DRAW_YES|Draw / Yes": 0.2077,
+     "AWAY_YES|Sydney / Yes": 0.1667,
+     "HOME_NO|Auckland FC / No": 0.1953,
+     "DRAW_NO|Draw / No": 0.0715,
+     "AWAY_NO|Sydney / No": 0.1667
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4931,
+     "EVEN|Even": 0.5069
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0741,
+     "OVER|Over 0.5 goals": 0.9259
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8673,
+     "OVER|Over 4.5 goals": 0.1327
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9444,
+     "OVER|Over 5.5 goals": 0.0556
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.309,
+     "OVER|Over 0.5 goals": 0.691
+    },
+    "Second half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.214,
+     "OVER|Over 0.5 goals": 0.786
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "29112680",
+   "home": "Ventforet Kofu",
+   "away": "Blaublitz Akita",
+   "kickoff_utc": "2026-12-12T04:30:00Z",
+   "x12": [
+    3.9044,
+    3.3127,
+    2.2624
+   ],
+   "ou": [
+    2.5,
+    [
+     2.4957,
+     1.6686
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:24+00:00",
+   "x12_spread": 0.0228,
+   "ou_spread": 0.0391,
+   "markets": {
+    "Odd or even score": {
+     "ODD|Odd": 0.4906,
+     "EVEN|Even": 0.5094
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9195,
+     "OVER|Over 4.5 goals": 0.0805
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41986505",
+   "home": "Oriente Petrolero",
+   "away": "CDT Real Oruro",
+   "kickoff_utc": "2026-12-12T00:30:00Z",
+   "x12": [
+    1.3695,
+    6.5071,
+    8.6092
+   ],
+   "ou": [
+    2.5,
+    [
+     1.2702,
+     4.7004
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:24+00:00",
+   "x12_spread": 0.0161,
+   "markets": {
+    "Half-time result": {
+     "HOME|Oriente Petrolero": 0.5759,
+     "DRAW|Draw": 0.2816,
+     "AWAY|CDT Real Oruro": 0.1425
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Oriente Petrolero / over 3.5 goals": 0.4635,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0818,
+     "AWAY_OVER|CDT Real Oruro / over 3.5 goals": 0.0539,
+     "HOME_UNDER|Oriente Petrolero / under 3.5 goals": 0.2615,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0775,
+     "AWAY_UNDER|CDT Real Oruro / under 3.5 goals": 0.0617
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.018,
+     "OVER|Over 0.5 goals": 0.982
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.08,
+     "OVER|Over 1.5 goals": 0.92
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.7638,
+     "OVER|Over 5.5 goals": 0.2362
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.4389,
+     "OVER|Over 1.5 goals": 0.5611
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.7216,
+     "OVER|Over 2.5 goals": 0.2784
+    }
+   },
+   "ou_spread": 0.0273
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41986505",
+   "home": "The Strongest",
+   "away": "Guabira",
+   "kickoff_utc": "2026-12-11T22:30:00Z",
+   "x12": [
+    1.3219,
+    7.4218,
+    9.1923
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T20:45:24+00:00",
+   "x12_spread": 0.0227,
+   "markets": {
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.0871,
+     "OVER|Over 1.5 goals": 0.9129
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.5869,
+     "OVER|Over 4.5 goals": 0.4131
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.4334,
+     "OVER|Over 1.5 goals": 0.5666
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41986505",
+   "home": "Club Aurora",
+   "away": "Blooming Santa Cruz",
+   "kickoff_utc": "2026-12-11T22:30:00Z",
+   "x12": [
+    1.2772,
+    7.5021,
+    11.9416
+   ],
+   "ou": [
+    2.5,
+    [
+     1.3451,
+     3.8979
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:24+00:00",
+   "x12_spread": 0.0185,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5728,
+     "NO|No": 0.4272
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Club Aurora / Club Aurora": 0.5612,
+     "HOME_AWAY|Club Aurora / Blooming Santa Cruz": 0.0098,
+     "HOME_DRAW|Club Aurora / Draw": 0.0325,
+     "AWAY_HOME|Blooming Santa Cruz / Club Aurora": 0.0367,
+     "AWAY_AWAY|Blooming Santa Cruz / Blooming Santa Cruz": 0.0447,
+     "AWAY_DRAW|Blooming Santa Cruz / Draw": 0.0325,
+     "DRAW_HOME|Draw / Club Aurora": 0.1794,
+     "DRAW_AWAY|Draw / Blooming Santa Cruz": 0.035,
+     "DRAW_DRAW|Draw / Draw": 0.0681
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Club Aurora / Yes": 0.4023,
+     "DRAW_YES|Draw / Yes": 0.1093,
+     "AWAY_YES|Blooming Santa Cruz / Yes": 0.0522,
+     "HOME_NO|Club Aurora / No": 0.3776,
+     "DRAW_NO|Draw / No": 0.0243,
+     "AWAY_NO|Blooming Santa Cruz / No": 0.0342
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Club Aurora / Yes": 0.1096,
+     "DRAW_YES|Draw / Yes": 0.1099,
+     "AWAY_YES|Blooming Santa Cruz / Yes": 0.0276,
+     "HOME_NO|Club Aurora / No": 0.5064,
+     "DRAW_NO|Draw / No": 0.162,
+     "AWAY_NO|Blooming Santa Cruz / No": 0.0845
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.5118,
+     "EVEN|Even": 0.4882
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Club Aurora / over 1.5 goals": 0.7081,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1107,
+     "AWAY_OVER|Blooming Santa Cruz / over 1.5 goals": 0.0674,
+     "HOME_UNDER|Club Aurora / under 1.5 goals": 0.0683,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0236,
+     "AWAY_UNDER|Blooming Santa Cruz / under 1.5 goals": 0.0219
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Club Aurora / over 2.5 goals": 0.6228,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0515,
+     "AWAY_OVER|Blooming Santa Cruz / over 2.5 goals": 0.0566,
+     "HOME_UNDER|Club Aurora / under 2.5 goals": 0.1581,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.0803,
+     "AWAY_UNDER|Blooming Santa Cruz / under 2.5 goals": 0.0307
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Club Aurora / over 3.5 goals": 0.4402,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0524,
+     "AWAY_OVER|Blooming Santa Cruz / over 3.5 goals": 0.0288,
+     "HOME_UNDER|Club Aurora / under 3.5 goals": 0.3416,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0803,
+     "AWAY_UNDER|Blooming Santa Cruz / under 3.5 goals": 0.0566
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Club Aurora / over 4.5 goals": 0.2986,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0131,
+     "AWAY_OVER|Blooming Santa Cruz / over 4.5 goals": 0.02,
+     "HOME_UNDER|Club Aurora / under 4.5 goals": 0.4809,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.1195,
+     "AWAY_UNDER|Blooming Santa Cruz / under 4.5 goals": 0.0679
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.023,
+     "OVER|Over 0.5 goals": 0.977
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1093,
+     "OVER|Over 1.5 goals": 0.8907
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.6635,
+     "OVER|Over 4.5 goals": 0.3365
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8155,
+     "OVER|Over 5.5 goals": 0.1845
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.172,
+     "OVER|Over 0.5 goals": 0.828
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.7426,
+     "OVER|Over 2.5 goals": 0.2574
+    }
+   },
+   "ou_spread": 0.0166
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Club Aurora",
+   "away": "Blooming Santa Cruz",
+   "kickoff_utc": "2026-12-11T22:30:00.000Z",
+   "x12": [
+    1.2977,
+    7.2166,
+    11.0121
+   ],
+   "ou": [
+    2.5,
+    [
+     1.3449,
+     3.8992
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:27+00:00",
+   "x12_spread": -0.0248,
+   "ou_spread": -0.0055
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "The Strongest",
+   "away": "Guabira",
+   "kickoff_utc": "2026-12-11T22:30:00.000Z",
+   "x12": [
+    1.3412,
+    6.8438,
+    9.2338
+   ],
+   "ou": [
+    2.5,
+    [
+     1.2713,
+     4.6866
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:27+00:00",
+   "x12_spread": -0.0339,
+   "ou_spread": -0.0248
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Oriente Petrolero",
+   "away": "CDT Real Oruro",
+   "kickoff_utc": "2026-12-12T00:30:00.000Z",
+   "x12": [
+    1.3619,
+    6.6961,
+    8.5936
+   ],
+   "ou": [
+    2.5,
+    [
+     1.26,
+     4.8458
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:27+00:00",
+   "x12_spread": -0.0108,
+   "ou_spread": -0.0126
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Pumas UNAM Women",
+   "away": "América Women",
+   "kickoff_utc": "2026-12-12T01:00:00.000Z",
+   "x12": [
+    7.4381,
+    6.0786,
+    1.4264
+   ],
+   "ou": [
+    2.5,
+    [
+     1.3753,
+     3.6644
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:27+00:00",
+   "x12_spread": -0.005,
+   "ou_spread": -0.0334
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Auckland FC",
+   "away": "Sydney FC",
+   "kickoff_utc": "2026-12-12T04:00:00.000Z",
+   "x12": [
+    2.6081,
+    3.5205,
+    3.0073
+   ],
+   "ou": [
+    2.5,
+    [
+     1.973,
+     2.0278
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:27+00:00",
+   "x12_spread": -0.0199,
+   "ou_spread": -0.0231
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Ventforet Kofu",
+   "away": "Blaublitz Akita",
+   "kickoff_utc": "2026-12-12T04:30:00.000Z",
+   "x12": [
+    3.8974,
+    3.2997,
+    2.2709
+   ],
+   "ou": [
+    2.5,
+    [
+     2.4445,
+     1.6923
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:27+00:00",
+   "x12_spread": -0.0264,
+   "ou_spread": -0.03
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Hokkaido Consadole Sapporo",
+   "away": "Kataller Toyama",
+   "kickoff_utc": "2026-12-12T04:45:00.000Z",
+   "x12": [
+    2.6581,
+    3.8924,
+    2.7257
+   ],
+   "ou": [
+    2.5,
+    [
+     1.7538,
+     2.3265
+    ]
+   ],
+   "fetched_utc": "2026-12-11T20:45:27+00:00",
+   "x12_spread": -0.0264,
+   "ou_spread": -0.0292
   }
  ]
 }
