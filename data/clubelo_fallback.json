@@ -1,6 +1,7 @@
 {
  "source": "QuantFoot Local Cross-League Elo (data/arsiv/maclar.csv.gz)",
  "since_date": "2023-07-01",
+ "through_date": "2026-11-28",
  "matches_processed": 116126,
  "clubs": 3375,
  "ratings": {

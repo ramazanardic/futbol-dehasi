@@ -1,7 +1,9 @@
 """Club Elo as one more independent view of 1X2 bets (user request, 21 Nov).
 
-* Ratings: api.clubelo.com (free, Europe's top ~2 divisions, daily) is not reachable from Turkey, so the global-odds
-  workflow saves today's table to data/global_odds/latest/clubelo.csv (``fetch`` below, run on GitHub's servers).
+* Ratings: api.clubelo.com (free, Europe's top ~2 divisions, daily) is not reachable from Turkey, and since at least
+  29 Nov it does not accept connections from GitHub's servers either, so data/global_odds/latest/clubelo.csv
+  (``fetch`` below) is never written. Forecasts use the local Elo in data/clubelo_fallback.json, carried forward
+  daily with ESPN results by scripts/elo_yerel_guncelle.py.
   The API often returns 502 even from abroad; missing or stale files are recorded by ``scripts/clubelo_izle.py``
   into data/global_odds/latest/clubelo_status.json after the Elo step (odds commit is not blocked).
 * Elo difference -> probability: measured, not assumed — on the archive data/matches.csv (pre-match HomeElo /
@@ -45,7 +47,12 @@ def fetch(day: dt.date | None = None, out: Path = RATINGS) -> int:
             if wait:
                 time.sleep(wait)
             try:
-                r = requests.get(f"https://api.clubelo.com/{target_day}", headers=headers, timeout=20)
+                r = requests.get(f"https://api.clubelo.com/{target_day}", headers=headers, timeout=(8, 20))
+            except requests.ConnectionError as exc:
+                # 11 Ara: api.clubelo.com never accepts a connection from GitHub's servers (80 and 443 time out).
+                # Retrying only burned the step's 4 minutes; fail at once, the local Elo (elo_yerel_guncelle.py) is
+                # what the forecasts use.
+                raise RuntimeError(f"Club Elo unreachable ({type(exc).__name__})") from exc
             except requests.RequestException:
                 continue
             if r.status_code == 200 and r.text.startswith("Rank,Club"):

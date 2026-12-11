@@ -1,0 +1,81 @@
+"""Yerel Elo'nun ESPN sonuçlarıyla ilerletilmesi ve Club Elo'ya erişilemezken hızlı vazgeçme."""
+
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import elo_gorus  # noqa: E402
+import elo_yerel_guncelle as Y  # noqa: E402
+
+from quantfoot.data.elo_context import _canonical_club_key, advance_local_elo  # noqa: E402
+
+
+def _row(d, h, a, hg, ag, durum="FT", comp="espn/eng.1"):
+    return {"tarih": d, "yarisma": comp, "ev": h, "dep": a, "hg": hg, "ag": ag, "durum": durum}
+
+
+def _payload():
+    a, b = _canonical_club_key("Arsenal"), _canonical_club_key("Chelsea")
+    return {"through_date": "2026-11-28", "matches_processed": 10, "ratings": {a: 1700.0, b: 1650.0}}, a, b
+
+
+def test_advance_applies_only_new_finished_matches_between_rated_clubs():
+    p, a, b = _payload()
+    n = advance_local_elo(p, [
+        _row("2026-11-28", "Arsenal", "Chelsea", 0, 3),        # through_date'te: zaten arşivde
+        _row("2026-11-30", "Arsenal", "Chelsea", 0, 3, "AET"),  # uzatma: arşiv kuralıyla atlanır
+        _row("2026-11-30", "Arsenal", "Unknown Town FC", 0, 5),  # puansız rakip: atlanır
+        _row("2026-11-30", "Chelsea", "Arsenal", 2, 0),          # uygulanır
+    ])
+    assert n == 1 and p["matches_processed"] == 11
+    assert p["ratings"][b] > 1650.0 and p["ratings"][a] < 1700.0
+    assert abs(p["ratings"][a] + p["ratings"][b] - 3350.0) < 0.2  # Elo toplamı korunur
+    assert "unknown town fc" not in p["ratings"]
+
+
+def test_daily_update_stops_at_the_first_unread_day(tmp_path):
+    p, a, b = _payload()
+    path = tmp_path / "elo.json"
+    path.write_text(json.dumps(p), encoding="utf-8")
+    game = {"d": "2026-11-29", "l": "23", "s": "2026-27-english-premier-league", "h": "Arsenal", "a": "Chelsea",
+            "hg": 2, "ag": 0, "st": "FT"}
+    days = {dt.date(2026, 11, 29): [game], dt.date(2026, 11, 30): None, dt.date(2026, 12, 1): []}
+    out = Y.run(path, today=dt.date(2026, 12, 2), get_day=days.get)
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert out == {"through_date": "2026-11-29", "days_read": 1, "applied": 1, "stopped_at": "2026-11-30"}
+    assert saved["through_date"] == "2026-11-29" and saved["ratings"][a] > 1700.0
+    # ertesi gün okunabilirse 30 Kasım'dan devam eder, 29 Kasım maçı ikinci kez uygulanmaz
+    days[dt.date(2026, 11, 30)] = [game]
+    out = Y.run(path, today=dt.date(2026, 12, 2), get_day=days.get)
+    assert out["through_date"] == "2026-12-01" and out["applied"] == 0
+
+
+def test_due_days_is_capped_and_ends_yesterday():
+    assert Y.due_days("2026-11-28", dt.date(2026, 12, 1)) == [dt.date(2026, 11, 29), dt.date(2026, 11, 30)]
+    assert len(Y.due_days("2020-01-01", dt.date(2026, 12, 1), max_days=5)) == 5
+
+
+def test_club_elo_fetch_gives_up_at_once_when_the_host_refuses_connections(monkeypatch, tmp_path):
+    import requests
+
+    calls = []
+
+    def refuse(*a, **k):
+        calls.append(a)
+        raise requests.ConnectTimeout("timed out")
+
+    monkeypatch.setattr(requests, "get", refuse)
+    with pytest.raises(RuntimeError, match="unreachable"):
+        elo_gorus.fetch(dt.date(2026, 12, 11), out=tmp_path / "c.csv")
+    assert len(calls) == 1 and not (tmp_path / "c.csv").exists()
+
+
+def test_shipped_local_elo_is_carried_forward_from_its_archive_end():
+    d = json.loads((ROOT / "data" / "clubelo_fallback.json").read_text(encoding="utf-8"))
+    assert d.get("through_date") and len(d["ratings"]) > 3000
