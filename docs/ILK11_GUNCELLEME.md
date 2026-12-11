@@ -21,7 +21,12 @@
 - `reports/research/ilk11_piyasa.md`: açılış fiyatına karşı kaleci eksiği rakibin gol oranını ≈ %6, düzenli defans
   eksiği ≈ %3 artırıyor; orta saha / forvet eksiği anlamsız; kapanış fiyatına karşı katkı yok.
 - `reports/research/ilk11_guncelleme.md`: üretim kodunun kendisiyle, etkiler yalnız 2022 öncesinde öğrenilip
-  sonrasında uygulanarak yapılan geçmiş testi.
+  sonrasında uygulanarak yapılan geçmiş testi. **Sonuç: kanıt çıkmadı.** Maç sonucu tahmini değişmiyor, ilk yarı
+  hafif kötüleşiyor (anlamsız); KG Var'daki küçük iyileşme kapanış fiyatına karşı da aynı çıktığı için ilk 11
+  bilgisinden değil genel bir sapmadan geliyor.
+- Bu yüzden güncellenmiş tahmin **deneme** olarak tutulur: resmi tahmin ve seçimler ilk tahminden gelir, güncel
+  tahmin yalnız `kadro.jsonl`'e yazılır ve GENEL.md'de ilk tahminle karşılaştırılır. Gerçek maçlarda belirgin bir
+  iyileşme görülmeden seçimlere bağlanmaz.
 
 ## Zamanlama ve yerel çalıştırma
 
