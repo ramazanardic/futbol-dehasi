@@ -8,7 +8,8 @@
 --arsiv: Understat şutlarının worldfootballR_data GitHub sürümündeki arşivini de indirir (pyreadr gerekir).
 
 İstekler arasında varsayılan 3 sn beklenir. GitHub Actions'ta .github/workflows/xg-guncelle.yml çalıştırır.
-Erişilemeyen lig-sezon yalnız uyarı verir; eski satırlar korunur.
+Erişilemeyen lig-sezon atlanır, eski satırlar korunur. Hiçbir Understat lig-sezonu okunamazsa komut 1 koduyla çıkar
+(GitHub Actions'ta iş kırmızı görünür; arşivden gelen satırlar yine kaydedilir).
 """
 
 from __future__ import annotations
@@ -38,7 +39,20 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps(res, ensure_ascii=False, indent=1))
     ok = sum(1 for v in res["durum"].values() if v.startswith("tamam"))
     print(f"Başarılı lig-sezon: {ok}/{len(res['durum'])}")
+    if not basarili(res["durum"]):
+        print("::error title=xg-guncelle::Understat'tan hiçbir lig-sezon okunamadı; xG verisi güncellenmedi "
+              "(eski satırlar korundu)")
+        return 1
     return 0
+
+
+def basarili(durum: dict[str, str]) -> bool:
+    """İstenen Understat lig-sezonlarından en az biri okunduysa True. Yalnız arşiv istendiyse (``--sezon`` boş)
+    arşivden en az bir lig yeterli. worldfootballR arşivi durağan olduğundan Understat kapalıyken onu okumak güncel
+    veri getirmez; iş başarılı sayılmaz."""
+    understat = [v for k, v in durum.items() if not k.endswith("/arsiv")]
+    secilen = understat if understat else list(durum.values())
+    return any(v.startswith("tamam") for v in secilen)
 
 
 if __name__ == "__main__":

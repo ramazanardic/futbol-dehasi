@@ -346,6 +346,251 @@ CLUBELO_ALIASES: dict[str, str] = {
     "lech poznan": "lech",
 }
 
+# Same club under two names in data/arsiv/maclar.csv.gz (different sources: openfootball, ESPN, Wikipedia,
+# OpenLigaDB). Each pair below played the same opponent, at the same venue, on the same day in several seasons, so the
+# local Elo was splitting one club's results across two ratings (e.g. "1. FC Köln" and "FC Cologne"). Keys are
+# affix-stripped normalized names; values are the key the club is rated under. Generic names that two different clubs
+# share ("racing", "al ittihad", "sport", "rapid", "nacional", "santos" ...) are deliberately left out.
+_SAME_CLUB_ALIASES: dict[str, str] = {
+    # Germany
+    "koln": "koeln", "1 koln": "koeln",
+    "1 mainz": "mainz",
+    "1 kaiserslautern": "kaiserslautern",
+    "1 union berlin": "union berlin",
+    "1 saarbrucken": "saarbrucken",
+    "1 heidenheim 1846": "heidenheim", "heidenheim 1846": "heidenheim",
+    "1 nurnberg": "nurnberg",
+    "1 magdeburg": "magdeburg",
+    "1 slovacko": "slovacko",
+    "07 elversberg": "elversberg",
+    "dsc arminia bielefeld": "arminia bielefeld",
+    "ssv jahn regensburg": "jahn regensburg",
+    "ssv ulm": "ssv ulm 1846",
+    "hertha": "hertha berlin",
+    "bochum 1848": "bochum",
+    "bor monchengladbach": "gladbach",
+    # Austria
+    "rapid vienna": "rapid wien",
+    "scr altach": "rheindorf altach",
+    "wsg swarovski tirol": "wsg tirol",
+    "lask linz": "lask",
+    "josko ried": "ried",
+    "austria vienna": "austria wien",
+    "wolfsberg": "wolfsberger",
+    "ertl glas amstetten": "sku amstetten",
+    "first vienna 1894": "first vienna",
+    "fac wien": "floridsdorfer",
+    # Russia, Ukraine, Belarus
+    "gazovik orenburg": "orenburg",
+    "pari nizhny novgorod": "nizhny novgorod",
+    "zenit saint petersburg": "zenit st petersburg",
+    "cska moskva": "cska moscow",
+    "dinamo moskva": "dynamo moscow", "dinamo moscow": "dynamo moscow",
+    "dinamo makhachkala": "dynamo makhachkala",
+    "ural yekaterinburg": "ural ekaterinburg",
+    "dinamo kiev": "dynamo kyiv",
+    "chernomorets odessa": "chornomorets odesa",
+    "nk veres": "veres rivne",
+    "obolon": "obolon kyiv",
+    "dinamo brest": "dynamo brest",
+    "slaviya mozyr": "slavia mozyr",
+    "shakhtyor soligorsk": "shakhter soligorsk",
+    # Denmark, Norway, Sweden, Finland, Iceland
+    "f c kobenhavn": "fc kobenhavn", "kobenhavn": "fc kobenhavn",
+    "aarhus gf": "agf",
+    "vejle": "vejle boldklub", "vejle bk": "vejle boldklub",
+    "lyngby": "lyngby boldklub", "lyngby bk": "lyngby boldklub",
+    "ob": "odense boldklub", "odense bk": "odense boldklub",
+    "sonderjyske fodbold": "sonderjyske",
+    "aalborg bk": "aab",
+    "hamkam": "hamarkameratene",
+    "aik solna": "aik",
+    "tromso il": "tromso",
+    "gais goteborg": "gais",
+    "odds bk": "odd",
+    "stromsgodset if": "stromsgodset",
+    "stabaek if": "stabaek",
+    "kfum": "kfum oslo",
+    "brei ablik": "breidablik",
+    "umf stjarnan": "stjarnan",
+    "ilves tampere": "ilves",
+    "sjk seinajoki": "sjk",
+    "vaasan ps": "vps",
+    "kuopion ps": "kups", "kups kuopio": "kups",
+    "hjk helsinki": "hjk",
+    "haka valkeakoski": "haka",
+    "ifk mariehamn": "mariehamn",
+    # Belgium, Netherlands, Luxembourg
+    "union st gilloise": "saint-gilloise", "royale union saint gilloise": "saint-gilloise",
+    "racing genk": "genk",
+    "sporting charleroi": "royal charleroi",
+    "oud heverlee leuven": "oh leuven",
+    "sint truidense vv": "sint truidense",
+    "rwd molenbeek": "rwdm",
+    "fcv dender eh": "dender",
+    "rfcu luxemburg": "racing union",
+    "mondorf": "mondorf bains",
+    "u n kaerjeng 97": "un kaerjeng",
+    "rodange 91": "rodange",
+    "mvv": "mvv maastricht",
+    "az alkmaar j": "jong az",
+    "utrecht j": "jong utrecht",
+    "excelsior": "sbv excelsior",
+    "az": "alkmaar",
+    "twente 65": "twente",
+    "nec nijmegen": "nec",
+    "sbv vitesse": "vitesse",
+    "telstar 1963": "telstar",
+    # Portugal, Spain, Italy, France, Switzerland
+    "sporting portugal": "sporting",
+    "sport lisboa e benfica": "benfica",
+    "uniao torreense": "torreense",
+    "os belenenses": "belenenses",
+    "lank vilaverdense": "vilaverdense",
+    "gd chaves": "chaves",
+    "gd estoril praia": "estoril",
+    "espanyol barcelona": "espanyol",
+    "real madrid c f": "real madrid",
+    "rayo vallecano madrid": "rayo vallecano",
+    "acf fiorentina": "fiorentina",
+    "lazio roma": "lazio",
+    "bologna 1909": "bologna",
+    "udinese calcio": "udinese",
+    "parma calcio 1913": "parma",
+    "spezia calcio": "spezia",
+    "ssc napoli": "napoli",
+    "internazionale milano": "inter",
+    "stade rennais 1901": "rennes",
+    "rodez af": "rodez aveyron",
+    "racing lens": "lens",
+    "angers sco": "angers",
+    "estac troyes": "troyes",
+    "usl dunkerque": "dunkerque",
+    "stade laval": "stade lavallois",
+    "girondins bordeaux": "bordeaux",
+    "basel 1893": "basel",
+    "thun berner oberland": "thun",
+    "stade nyonnais": "nyon",
+    "neuchatel xamax fcs": "xamax",
+    "wil 1900": "wil",
+    # Greece, Cyprus, Turkey, Israel
+    "olympiakos piraeus": "olympiakos", "pae olympiakos sfp": "olympiakos",
+    "paok saloniki": "paok",
+    "aris saloniki": "aris",
+    "ofi crete": "ofi", "ofi heraklion": "ofi",
+    "athens kallithea": "gs kallithea",
+    "ae kifisias": "kifisia",
+    "volos": "volos nfc",
+    "asteras tripoli": "asteras tripolis",
+    "ae larissa": "larissa",
+    "omonia nikosia": "omonia",
+    "apoel nikosia": "apoel",
+    "paphos": "pafos",
+    "ae zakakiou": "aez zakakiou",
+    "mke ankaragucu": "ankaragucu",
+    "bnei sachnin": "bnei sakhnin",
+    # Central and Eastern Europe, Balkans
+    "dynamo ceske budejovice": "ceske budejovice",
+    "bohemians praha": "bohemians",
+    "dukla praha": "dukla prague",
+    "fastav zlin": "zlin",
+    "mfk karvina": "karvina",
+    "zeleziarne podbrezova": "podbrezova",
+    "msk zilina": "zilina",
+    "dac 1904": "dac dunajska streda",
+    "kfc komarno": "komarno",
+    "fks stal mielec": "stal mielec",
+    "ks cracovia": "cracovia",
+    "jagiellonia bia ystok": "jagiellonia bialystok",
+    "puskas akademia": "puskas",
+    "arda": "arda kardzhali",
+    "tsc": "tsc backa topola",
+    "napredak krusevac": "napredak",
+    "imt beograd": "imt",
+    "javor": "javor matis",
+    "ns mura": "mura",
+    "nd primorje": "primorje",
+    "kf tirane": "tirana",
+    "egnatia rrogozhine": "egnatia",
+    "kf teuta durres": "teuta",
+    "kf skenderbeu": "skenderbeu",
+    "kf laci": "laci",
+    "ballkani": "kf ballkani",
+    "erzeni shijak": "erzeni",
+    "kf bylis ballsh": "bylis",
+    "af elbasani": "elbasani",
+    "kf drita": "drita gjilan",
+    "decic": "decic tuzi",
+    "amrun spartans": "hamrun spartans",
+    "fiorita": "sp fiorita",
+    "levadia tallinn": "fci levadia",
+    "rigas futbola skola": "rfs",
+    "zimbru chisinau": "zimbru",
+    "milsami orhei": "milsami",
+    "sheriff tiraspol": "sheriff",
+    "qarabag agdam": "qarabag",
+    "kairat almaty": "kairat",
+    "tobyl kostanay": "tobol", "tobol kostanay": "tobol",
+    "kaysar kyzylorda": "kaisar",
+    "zhetysu taldykorgan": "zhetysu",
+    "yelimay": "elimai",
+    "shakhter karagandy": "shakter karaganda",
+    "caspiy": "kaspiy aktau",
+    "makhtaaral": "maktaaral",
+    # Americas
+    "cr flamengo": "flamengo", "flamengo rj": "flamengo",
+    "se palmeiras": "palmeiras",
+    "gremio fbpa": "gremio",
+    "red bull bragantino": "bragantino",
+    "ec bahia": "bahia",
+    "ec vitoria": "vitoria", "vitoria ba": "vitoria",
+    "ec juventude": "juventude",
+    "ceara ce": "ceara",
+    "cr brasil al": "crb",
+    "gremio novorizontino sp": "novorizontino",
+    "goias go": "goias", "goias ec": "goias",
+    "cuiaba ec": "cuiaba", "cuiaba mt": "cuiaba",
+    "atletico mg": "atletico mineiro", "ca mineiro": "atletico mineiro",
+    "ca paranaense": "athletico paranaense", "athletico pr": "athletico paranaense",
+    "abc rn": "abc",
+    "remo pa": "remo",
+    "uanl tigres": "tigres uanl", "uanl": "tigres uanl",
+    "unam": "pumas unam",
+    "gallos blancos": "queretaro",
+    "atlas guadalajara": "atlas",
+    "coyotes tlaxcala": "tlaxcala",
+    "equidad": "internacional bogota",
+    "ldu quito": "liga quito",
+    "jorge wilstermann": "wilstermann",
+    "santa fe": "independiente santa fe",
+    "deportes copiapo": "copiapo",
+    "deportes serena": "serena",
+    "iquique": "deportes iquique",
+    "manta f c": "manta",
+    "universidad central": "ucv",
+    "municipal perez zeledon": "perez zeledon",
+    "ld alajuelense": "alajuelense",
+    "new york": "red bull new york",
+    "los angeles": "lafc",
+    # Asia, Africa
+    "hokkaido consadole sapporo": "consadole sapporo",
+    "mohun bagan": "mohun bagan super giant",
+    "bendel": "bendel insurance",
+    "rangers international": "enugu rangers",
+    "al ra ed": "al raed",
+    "baladeyet al mahalla": "baladiyat el mahalla",
+    "ghazl al mehalla": "ghazl el mahalla",
+    "el dakhleya": "el daklyeh",
+    "far": "far rabat",
+    "petro atletico": "petro luanda",
+    "gd sagrada esperanca": "sagrada esperanca",
+    "stade d abidjan": "stade abidjan",
+    "amed": "amed sfk",
+    "magpies": "fcb magpies",
+}
+for _alias, _target in _SAME_CLUB_ALIASES.items():
+    CLUBELO_ALIASES.setdefault(_alias, _target)
+
 _CLUB_STOPWORDS = frozenset({
     "fc", "cf", "sc", "ac", "sk", "fk", "jk", "as", "ss", "us", "rc", "cd", "ud", "sd",
     "sv", "bv", "tsg", "vfb", "vfl", "fsv", "bsc", "rb", "afc", "cfc", "rcd", "sl", "ogc",
@@ -497,6 +742,32 @@ def advance_local_elo(payload: dict, results: list[dict]) -> int:
     return len(rows)
 
 
+# The archive keeps every source's copy of a match (openfootball, ESPN, Wikipedia ...), and their dates can differ by a
+# day (local kick-off date vs UTC). A club never hosts the same opponent again the next day (a cup tie and a league
+# game between the same two clubs can fall three days apart, so the window stays at one day).
+_DUPLICATE_WINDOW_DAYS = 1
+
+
+def _drop_cross_source_duplicates(
+    rows: list[tuple[str, str, str, str, int, int]],
+) -> list[tuple[str, str, str, str, int, int]]:
+    """Sort by date and keep one copy of a fixture (same home and away club) seen again within a few days."""
+    last_seen: dict[tuple[str, str], dt.date] = {}
+    kept: list[tuple[str, str, str, str, int, int]] = []
+    for row in sorted(rows, key=lambda x: x[0]):
+        try:
+            day = dt.date.fromisoformat(row[0][:10])
+        except ValueError:
+            continue
+        key = (row[2], row[3])
+        prev = last_seen.get(key)
+        if prev is not None and (day - prev).days <= _DUPLICATE_WINDOW_DAYS:
+            continue
+        last_seen[key] = day
+        kept.append(row)
+    return kept
+
+
 def build_local_elo_from_archive(
     archive_path: Path | None = None,
     *,
@@ -530,7 +801,7 @@ def build_local_elo_from_archive(
                 continue
             rows.append((d, str(row.get("yarisma") or ""), hk, ak, int(hg_s), int(ag_s)))
 
-    rows.sort(key=lambda x: x[0])
+    rows = _drop_cross_source_duplicates(rows)
     elo: dict[str, float] = {}
     counts: dict[str, int] = {}
     for _, comp, hk, ak, hg, ag in rows:

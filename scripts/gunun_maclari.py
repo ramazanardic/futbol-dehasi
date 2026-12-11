@@ -10,7 +10,7 @@ kadro, hakem, motivasyon gibi başlıklarını komutu çalıştıran yapay zekâ
 ``tahminler/gunluk/<tarih>/arastirma.json`` dosyasını doldurur. Script ücretli servis ya da Firecrawl kullanmaz.
 
 Adımlar sırayla çalışır; biri başarısız olursa diğerleri devam eder ve raporun başında "Eksik kalanlar" bölümü neyin
-neden eksik kaldığını yazar:
+neden eksik kaldığını yazar. Rapor yine yazılır ama komut 1 koduyla çıkar (GitHub Actions'ta iş kırmızı görünür):
 
   1. guncelle       git pull (GitHub Actions'ın çektiği fiyat verisi); --oran-tazele ile yerelde hafif fiyat çekimi
   2. mac_listesi    data/global_odds/latest/references.json -> günün başlamamış maçları (kaynaklar birleştirilir)
@@ -928,6 +928,9 @@ def main(argv: list[str] | None = None) -> int:
     if todo:
         print(f"Web araştırması bekleyen maç: {todo}/{len(ctx.matches)} → {rel(research_path(ctx))} doldurulup "
               "komut tekrar çalıştırılmalı (AGENTS.md).")
+    if bad:  # rapor yazıldı ama bir adım düştü: başarılı görünmesin
+        print(f"::error title=gunun-maclari::hata veren adım: {', '.join(bad)}")
+        return 1
     return 0
 
 

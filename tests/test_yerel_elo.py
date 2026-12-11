@@ -88,3 +88,59 @@ def test_club_elo_fetch_gives_up_at_once_when_the_host_refuses_connections(monke
 def test_shipped_local_elo_is_carried_forward_from_its_archive_end():
     d = json.loads((ROOT / "data" / "clubelo_fallback.json").read_text(encoding="utf-8"))
     assert d.get("through_date") and len(d["ratings"]) > 3000
+
+
+@pytest.mark.parametrize("a,b", [
+    ("1. FC Köln", "FC Cologne"), ("1. FSV Mainz 05", "Mainz"), ("CR Flamengo", "Flamengo"),
+    ("SE Palmeiras", "Palmeiras"), ("UANL Tigres", "Tigres UANL"), ("Sporting Clube de Portugal", "Sporting CP"),
+    ("F.C. København", "FC Copenhagen"), ("Rapid Vienna", "SK Rapid Wien"), ("Union St.-Gilloise", "Union SG"),
+])
+def test_same_club_under_two_archive_names_shares_one_rating(a, b):
+    assert _canonical_club_key(a) == _canonical_club_key(b)
+
+
+def test_different_clubs_with_shared_words_stay_apart():
+    assert _canonical_club_key("Racing Club") != _canonical_club_key("Racing (Montevideo)")
+    assert _canonical_club_key("Santos") != _canonical_club_key("Santos Laguna")
+    assert _canonical_club_key("Universitatea Craiova") != _canonical_club_key("FCU 1948 Craiova")
+
+
+def test_same_club_aliases_point_at_final_keys():
+    from quantfoot.data.elo_context import _SAME_CLUB_ALIASES, _strip_affixes
+
+    for alias, target in _SAME_CLUB_ALIASES.items():
+        assert _strip_affixes(alias) == alias  # anahtar ekleri atılmış haliyle yazılır
+        assert target not in _SAME_CLUB_ALIASES  # zincir yok: hedef bir kez çözülür
+
+
+def test_archive_build_counts_a_match_once_across_sources(tmp_path):
+    import csv
+    import gzip
+
+    from quantfoot.data.elo_context import build_local_elo_from_archive
+
+    cols = ["tarih", "sezon", "yarisma", "tur", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "durum", "ham_skor", "kaynak"]
+    rows = []
+    for i in range(12):
+        d = (dt.date(2024, 8, 1) + dt.timedelta(days=7 * i)).isoformat()
+        nxt = (dt.date(2024, 8, 2) + dt.timedelta(days=7 * i)).isoformat()
+        h, a = ("1. FC Köln", "SC Freiburg") if i % 2 == 0 else ("SC Freiburg", "1. FC Köln")
+        rows.append({"tarih": d, "yarisma": "germany/1-bundesliga", "ev": h, "dep": a, "hg": 2, "ag": 1,
+                     "durum": "FT", "kaynak": "openfootball"})
+        # aynı maç ESPN'de UTC tarihiyle (ertesi gün) ve başka adla
+        rows.append({"tarih": nxt, "yarisma": "espn/ger.1", "ev": h.replace("1. FC Köln", "FC Cologne"),
+                     "dep": a.replace("1. FC Köln", "FC Cologne"), "hg": 2, "ag": 1, "durum": "FT", "kaynak": "espn"})
+    # aynı iki kulüp üç gün sonra kupada yeniden: ayrı maç, sayılır
+    rows.append({"tarih": "2024-10-20", "yarisma": "germany/cup", "ev": "SC Freiburg", "dep": "1. FC Köln", "hg": 0,
+                 "ag": 1, "durum": "FT", "kaynak": "openfootball"})
+    arch = tmp_path / "maclar.csv.gz"
+    with gzip.open(arch, "wt", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, cols)
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c, "") for c in cols})
+    out = tmp_path / "elo.json"
+    ratings = build_local_elo_from_archive(arch, since_date="2024-01-01", min_matches=12, output_path=out)
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert payload["matches_processed"] == 13
+    assert set(ratings) == {_canonical_club_key("FC Cologne"), _canonical_club_key("SC Freiburg")}

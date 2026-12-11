@@ -38,6 +38,9 @@ jobs:
       PENCERE_SAAT: "8"
       ARALIK_DK: "10"
       SURE_DK: "320"
+      # Bu kadar tur başarısız olursa (Nesine okunamadı, borsa fiyatı yok, bildirim gitmedi) iş kırmızı biter.
+      # Döngü yine sonuna kadar sürer ve zincir yeniden başlar; tek tük geçici hata yeşil bırakır.
+      HATA_ESIK: "3"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -56,11 +59,17 @@ jobs:
           git config user.name "nesine-uyari-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           start=$(date +%s)
+          tur=0
+          hatali=0
           while :; do
+            tur=$((tur + 1))
             t0=$(date +%s)
             # En yeni defter ve lig karnesiyle başla (ileri-kayit ve oran-tazele araya commit atmış olabilir).
             git fetch -q --depth=1 origin main && git reset -q --hard origin/main
-            python scripts/nesine_uyari.py --pencere "$PENCERE_SAAT" || echo "uyarı turu başarısız"
+            if ! python scripts/nesine_uyari.py --pencere "$PENCERE_SAAT"; then
+              hatali=$((hatali + 1))
+              echo "uyarı turu başarısız ($hatali/$tur)"
+            fi
             git add data/ileri_kayit/*/uyari.jsonl 2>/dev/null || true
             if ! git diff --cached --quiet; then
               git commit -q -m "data(nesine-uyari): $(date -u +%Y-%m-%dT%H:%MZ)"
@@ -78,6 +87,11 @@ jobs:
             wait=$(( t0 + ARALIK_DK * 60 - now ))
             if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
           done
+          echo "tur: $tur, başarısız: $hatali"
+          if [ "$hatali" -ge "$HATA_ESIK" ]; then
+            echo "::error title=nesine-uyari::$tur turdan $hatali tanesi başarısız; uyarılar eksik kalmış olabilir"
+            exit 1
+          fi
       - name: Zinciri sürdür
         if: ${{ !cancelled() }}
         env:
