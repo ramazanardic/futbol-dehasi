@@ -331,7 +331,7 @@ def _final_scores(rec: dict) -> tuple[list[int], list[int] | None, str] | None:
 
 def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = None,
           fetch_event: Callable | None = None) -> dict[str, Any]:
-    from quantfoot.evaluation import self_improve as SI
+    from quantfoot.data import espn_eslestir as SI
 
     if day_events is None:
         day_events = SI.espn_day_events

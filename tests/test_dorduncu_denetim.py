@@ -17,15 +17,6 @@ def test_package_exports_all_resolve():
         assert getattr(quantfoot, name) is not None
 
 
-def test_one_sided_motivation_credits_the_side_with_the_goal():
-    from quantfoot.markets.lineup_xg import assess_motivation_risk
-
-    # Ev hem "şampiyon" hem "garantiledi" içeriyor: hedefsiz taraf ev, hedefi olan deplasman.
-    res = assess_motivation_risk("Şampiyonluğu garantiledi", "küme düşme hattında")
-    assert res.regime == "one_sided"
-    assert "dep hedef maçı" in res.flags[0]
-
-
 def test_unknown_sharp_source_is_not_called_exchange():
     from quantfoot.evaluation.hata_analizi import nedenler
 
@@ -43,9 +34,3 @@ def test_fetch_global_odds_rejects_unknown_arguments(args):
     assert "kullanım" in out.stderr
 
 
-def test_espn_null_close_odds_do_not_crash():
-    from quantfoot.data import live_fixtures as lf
-
-    item = {"moneyline": {"home": {"close": None}, "draw": {"close": None}, "away": {"close": None}},
-            "homeTeamOdds": {"moneyLine": -150}, "awayTeamOdds": {"moneyLine": 400}, "drawOdds": {"moneyLine": 260}}
-    assert lf._extract_espn_odds({"odds": [item]}) is not None

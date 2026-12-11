@@ -164,7 +164,7 @@ def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: 
 # ------------------------------------------------------------------------------------------------ tek maç
 def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.datetime) -> dict | None:
     """İlk 11 açıklanmışsa defter satırı (``kadro``), açıklanmamışsa None."""
-    from quantfoot.evaluation.self_improve import match_event
+    from quantfoot.data.espn_eslestir import match_event
 
     ev = match_event({"home": rec["home"], "away": rec["away"], "kickoff_utc": rec["kickoff_utc"]}, events)
     if ev is None:

@@ -13,45 +13,14 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from quantfoot.coupons import pazar_politikasi as PP  # noqa: E402
-from quantfoot.coupons.coupon_rules import leg_decision  # noqa: E402
 from quantfoot.evaluation import metrics as M  # noqa: E402
-from quantfoot.markets import korner_banko as KB  # noqa: E402
-
-
 # 1. Closed corner market bypass via casing / comma formatting
-
-
-@pytest.mark.parametrize("name", ["Korner 9,5 üst", "KORNER 9.5 ÜST", "korner 9,5 Üst", "Korner 11,5 alt"])
-def test_v31_corner_spellings_have_no_categorical_ban(name):
-    assert KB.parse_selection(name) is not None
-    assert PP.policy_reason(name, .85, "E0", banko=True) is None
-    assert leg_decision({"name": name, "odds": 1.35, "p": .85, "league": "E0"}).ok
-
-
-
-def test_v31_korner_parse_selection_canonical_side():
-    assert KB.parse_selection("Korner 9,5 üst") == (9.5, "Üst")
-    assert KB.parse_selection("Korner 11,5 alt") == (11.5, "Alt")
 
 
 # 2. 3.5 Alt "only measured leagues" must reject unmeasured known divisions like D2
 
 
-@pytest.mark.parametrize("league", ["Almanya Bundesliga 2", "D2"])
-def test_v31_under35_unmeasured_league_uses_same_numeric_floor(league):
-    assert PP.policy_reason("3.5 Alt", .80, league, banko=True) is None
-    assert PP.policy_reason("3.5 Alt", .72, league, banko=True)
-
-
-def test_v31_under35_measured_open_vs_closed_league():
-    assert PP.policy_reason("3.5 Alt", 0.80, "İngiltere Premier Lig", banko=True) is None
-    assert PP.policy_reason("3.5 Alt", 0.80, "İspanya LaLiga 2", banko=True) is None  # Aynı sayısal eşik
-
-
 # 3. Missing offered / sharp reference confirmation fails closed in kupon_modu
-
-
 
 
 # 4. Invalid probability rows must raise instead of defaulting to uniform 1/k

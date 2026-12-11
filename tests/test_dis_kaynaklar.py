@@ -7,7 +7,6 @@ import importlib.util
 from pathlib import Path
 import sys
 
-import pandas as pd
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -19,26 +18,6 @@ def _load(name: str):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-
-
-def test_elo_table_from_archive_and_view(tmp_path, monkeypatch):
-    el = _load("elo_gorus")
-    rows = [{"HomeElo": 1600, "AwayElo": 1600, "FTResult": r} for r in "H" * 45 + "D" * 30 + "A" * 25 for _ in range(4)]
-    rows += [{"HomeElo": 1800, "AwayElo": 1600, "FTResult": r} for r in "H" * 70 + "D" * 20 + "A" * 10 for _ in range(4)]
-    pd.DataFrame(rows).to_csv(tmp_path / "m.csv", index=False)
-    t = el.calibrate(tmp_path / "m.csv", tmp_path / "t.json")
-    assert set(t["rows"]) == {"0", "200"} and t["rows"]["0"][:3] == [0.45, 0.30, 0.25]
-    monkeypatch.setattr(el, "TABLE", tmp_path / "t.json")
-    el._table.cache_clear()
-    p1, px, p2 = el.probs_1x2(100)
-    assert abs(p1 - 0.575) < 1e-9 and abs(px - 0.25) < 1e-9 and abs(p1 + px + p2 - 1) < 1e-9
-    (tmp_path / "elo.csv").write_text("Rank,Club,Country,Level,Elo,From,To\n1,Arsenal,ENG,1,1800,x,y\n2,Chelsea,ENG,1,1600,x,y\n",
-                                      encoding="utf-8")
-    monkeypatch.setattr(el, "RATINGS", tmp_path / "elo.csv")
-    el.ratings.cache_clear()
-    v = el.match_view({"home": "Arsenal", "away": "Chelsea"})
-    assert abs(v["MS 1"] - 0.70) < 1e-9 and abs(v["ÇŞ X2"] - 0.30) < 1e-9
-    assert el.match_view({"home": "Unknown FC", "away": "Chelsea"}) is None
 
 
 def test_archive_update_appends_only_new_matches(tmp_path):

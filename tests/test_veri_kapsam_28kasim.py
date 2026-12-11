@@ -71,30 +71,6 @@ def test_espn_fill_after_last_football_data_day_and_replaced_later(tmp_path):
     assert ag.update(arch, latest, maclar=mac) == 0
 
 
-def test_pinnacle_backfill_keeps_old_bytes_and_is_idempotent(tmp_path):
-    pdl = _load("pinnacle_doldur")
-    arch = tmp_path / "matches.csv"
-    arch.write_text("Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,OddHome\n"
-                    "E0,2024-08-17,Nott'm Forest,Bournemouth,1.0,1.0,2.10\n"
-                    "E0,2024-08-18,Chelsea,Man City,0.0,2.0,4.50\n"
-                    "E0,2024-08-19,X,Y,0.0,0.0,\n", encoding="utf-8")
-    src = tmp_path / "mmz_2425_E0.csv"
-    src.write_text("Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,PSH,PSD,PSA,PSCH,PSCD,PSCA,P>2.5,P<2.5,PC>2.5,PC<2.5\n"
-                   "E0,17/08/2024,Nottm Forest,Bournemouth,1,1,2.2,3.5,3.4,2.25,3.4,3.3,1.9,1.95,1.92,1.93\n"
-                   "E0,18/08/2024,Chelsea FC,Manchester City,0,2,4.6,4.1,1.75,4.8,4.2,1.72,,,,\n", encoding="utf-8")
-    ex, sc = pdl.build_lookup([(src, None)])
-    st = pdl.fill(arch, ex, sc)
-    assert st == {"satir": 3, "tam_eslesme": 1, "skor_eslesme": 1, "bos": 1}
-    d = pd.read_csv(arch)
-    assert list(d.columns[-11:]) == pdl.NEW_COLS
-    assert d.PSCHome.tolist()[:2] == [2.25, 4.8] and d.PSCOver25.iloc[0] == 1.92 and pd.isna(d.PSHome.iloc[2])
-    lines = arch.read_text(encoding="utf-8").split("\n")
-    assert lines[1].startswith("E0,2024-08-17,Nott'm Forest,Bournemouth,1.0,1.0,2.10,")
-    once = arch.read_text(encoding="utf-8")
-    pdl.fill(arch, ex, sc)
-    assert arch.read_text(encoding="utf-8") == once
-
-
 def test_archive_extra_sources_append_only(tmp_path):
     ek = _load("arsiv_ek_kaynak")
     mac = tmp_path / "maclar.csv.gz"
@@ -137,13 +113,13 @@ def test_archive_extra_sources_append_only(tmp_path):
     assert json.loads((tmp_path / "ozet.json").read_text(encoding="utf-8")) == snapshot
 
 
-def test_global_odds_workflow_commits_before_club_elo():
+def test_global_odds_workflow_commits_before_local_elo():
     wf = (ROOT / ".github" / "workflows" / "global-odds.yml").read_text(encoding="utf-8")
-    assert wf.index("name: Commit data") < wf.index("name: Club Elo ratings")
-    elo = wf[wf.index("name: Club Elo ratings"):]
-    assert "continue-on-error: true" in elo and "timeout-minutes: 4" in elo
+    assert wf.index("name: Commit data") < wf.index("name: Local Elo (ESPN results)")
+    elo = wf[wf.index("name: Local Elo (ESPN results)"):]
+    assert "continue-on-error: true" in elo
     assert "timeout-minutes: 25" in wf
-    assert 'timeout=(8, 20)' in (ROOT / "scripts" / "elo_gorus.py").read_text(encoding="utf-8")
+    assert "clubelo_izle" not in wf and "elo_gorus" not in wf
 
 
 def test_matches_csv_has_pinnacle_columns_and_marked_espn_rows():

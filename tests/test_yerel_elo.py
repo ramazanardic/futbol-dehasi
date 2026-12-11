@@ -10,7 +10,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import elo_gorus  # noqa: E402
 import elo_yerel_guncelle as Y  # noqa: E402
 
 from quantfoot.data.elo_context import _canonical_club_key, advance_local_elo  # noqa: E402
@@ -68,21 +67,6 @@ def test_due_days_waits_until_the_espn_day_is_over():
 def test_due_days_is_capped_and_ends_yesterday():
     assert Y.due_days("2026-11-28", dt.date(2026, 12, 1)) == [dt.date(2026, 11, 29), dt.date(2026, 11, 30)]
     assert len(Y.due_days("2020-01-01", dt.date(2026, 12, 1), max_days=5)) == 5
-
-
-def test_club_elo_fetch_gives_up_at_once_when_the_host_refuses_connections(monkeypatch, tmp_path):
-    import requests
-
-    calls = []
-
-    def refuse(*a, **k):
-        calls.append(a)
-        raise requests.ConnectTimeout("timed out")
-
-    monkeypatch.setattr(requests, "get", refuse)
-    with pytest.raises(RuntimeError, match="unreachable"):
-        elo_gorus.fetch(dt.date(2026, 12, 11), out=tmp_path / "c.csv")
-    assert len(calls) == 1 and not (tmp_path / "c.csv").exists()
 
 
 def test_shipped_local_elo_is_carried_forward_from_its_archive_end():

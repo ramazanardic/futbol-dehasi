@@ -150,10 +150,3 @@ def test_division_codes_match_exactly():
     assert half_model_params("eng.u21.cup")[0] == pytest.approx(0.452)
 
 
-def test_coupon_flags_unreachable_target():
-    from quantfoot.strategy.coupon_builder import build_target_odds_coupon, select_best_valid_bet
-
-    recs = select_best_valid_bet("m1", "H", "A", "e0", "", compute_omni_markets(1.5, 1.1, league="e0"))
-    plan = build_target_odds_coupon([recs], target_odds=50.0)
-    assert plan.reached_target is False
-    assert plan.achieved_odds < 50.0

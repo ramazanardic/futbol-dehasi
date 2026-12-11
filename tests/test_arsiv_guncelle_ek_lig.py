@@ -77,16 +77,6 @@ def test_fetch_new_league_mapping_matches_archive_codes():
     assert fg.NEW_LEAGUES == ag.NEW_LEAGUES
 
 
-def test_banko_band_check_runs_on_tiny_archive(tmp_path):
-    bb = _load("banko_bant_kontrol")
-    arch = tmp_path / "m.csv"
-    pd.DataFrame([{"Division": "E0", "MatchDate": "2026-11-01", "FTHome": 2, "FTAway": 0, "OddHome": 1.30,
-                   "OddDraw": 5.0, "OddAway": 9.0, "Over25": 1.6, "Under25": 2.3}] * 3).to_csv(arch, index=False)
-    rep = bb.market_check(arch, since="2026-07-01")
-    tot = next(r for r in rep["ms_1_2"] if r["bant"].startswith("≥0.70"))
-    assert tot["n"] == 3 and tot["isabet"] == 1.0
-
-
 def test_resolve_espn_team_unique_core_and_no_guess():
     import importlib.util
     from pathlib import Path

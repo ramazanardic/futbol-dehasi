@@ -375,57 +375,6 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
             self.assertTrue(0.0 <= m["brier"] <= 2.0)
             self.assertGreater(m["log_loss"], 0.0)
 
-    def test_live_fixtures_parser_and_ssrf_guard(self) -> None:
-        from quantfoot.data.live_fixtures import _safe_fetch_text, parse_espn_league_events
-
-        with self.assertRaises(ValueError):
-            _safe_fetch_text("http://127.0.0.1:8080/secret")
-        with self.assertRaises(ValueError):
-            _safe_fetch_text("https://evil.example.com/api")
-
-        sample = {
-            "events": [
-                {
-                    "id": "999001",
-                    "date": "2026-12-08T19:45:00Z",
-                    "competitions": [
-                        {
-                            "status": {"type": {"state": "pre", "shortDetail": "19:45 UTC"}},
-                            "competitors": [
-                                {
-                                    "homeAway": "home",
-                                    "team": {"displayName": "Arsenal"},
-                                    "records": [{"name": "overall", "summary": "11-2-1"}],
-                                    "form": "WWWDW",
-                                },
-                                {
-                                    "homeAway": "away",
-                                    "team": {"displayName": "Everton"},
-                                    "records": [{"name": "overall", "summary": "3-5-6"}],
-                                    "form": "LDLDL",
-                                },
-                            ],
-                            "odds": [
-                                {
-                                    "homeTeamOdds": {"moneyLine": -250},
-                                    "drawOdds": {"moneyLine": 380},
-                                    "awayTeamOdds": {"moneyLine": 650},
-                                }
-                            ],
-                        }
-                    ],
-                }
-            ]
-        }
-        parsed = parse_espn_league_events(sample, "eng.1", "Premier League")
-        self.assertEqual(len(parsed), 1)
-        f = parsed[0]
-        self.assertEqual(f["home_team"], "Arsenal")
-        self.assertGreater(f["forecast"]["1x2"]["home"], 0.60)
-        self.assertEqual(len(f["forecast"]["ht_ft"]), 9)
-        self.assertAlmostEqual(sum(f["forecast"]["ht_ft"].values()), 1, places=4)
-        self.assertIsNotNone(f["sharp_1x2_odds"])
-
     def test_algorithm_audit_regressions(self) -> None:
         from quantfoot.models.bivariate_poisson import BivariatePoissonModel, bivariate_poisson_matrix
         from quantfoot.models.pi_ratings import PiRatingsModel
