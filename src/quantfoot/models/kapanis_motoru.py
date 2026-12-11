@@ -29,6 +29,12 @@ DEFAULT_RHO = -0.06
 # 2019-2025 (scripts/kapanis_motoru_backtest.py --fit). Walk-forward the same form lowers BTTS log-loss on
 # 2023+ seasons (see the report).
 BTTS_CALIBRATION = (0.889, 0.045)
+# Without an over/under 2.5 price the total is read from the 1X2 price: the lower the draw price, the fewer goals
+# the market expects, and a lopsided match has more goals. logit(P(over 2.5)) = a + b * logit(P(draw)) +
+# c * |log(P(home) / P(away))|, fitted on Pinnacle closing prices 2019-2025 (scripts/skor_tahmin_olcum.py --fit).
+# Fitted on 2019-2022 and tested on 2023+ (18 thousand matches) it lowers the exact-score log-loss from 2.898
+# (a fixed 2.65 goals) to 2.876; the real 2.5 price reaches 2.869 (reports/research/skor_tahmini.md).
+IMPLIED_OVER25 = (-1.754, -2.0102, -0.4758)
 MIN_ODDS = 1.30
 
 _H = np.arange(GRID_GOALS)[:, None]
@@ -124,16 +130,20 @@ def score_grid_from_market(
     rho: float = DEFAULT_RHO,
     btts_calibration: tuple[float, float] | None = BTTS_CALIBRATION,
     outer_iterations: int = 8,
+    implied_total: bool = True,
 ) -> np.ndarray:
     """Score grids (n, 11, 11) whose 1X2 and over 2.5 equal the given fair prices exactly.
 
     Goal rates are solved so the home/away ratio matches the price's home/away ratio and the total matches the
-    over 2.5 price (or 2.65 goals without one); the grid is then raked onto the price and, when a calibration is
-    given, onto the calibrated both-teams-to-score probability.
+    over 2.5 price. Without one the over 2.5 probability comes from the 1X2 price (``implied_over25``), or with
+    ``implied_total=False`` the total is a fixed 2.65 goals. The grid is then raked onto the price and, when a
+    calibration is given, onto the calibrated both-teams-to-score probability.
     """
     p = np.atleast_2d(np.asarray(p1x2, dtype=float))
     n = len(p)
     over = np.full(n, np.nan) if p_over25 is None else np.asarray(p_over25, dtype=float).reshape(n)
+    if implied_total:
+        over = np.where(np.isfinite(over), over, implied_over25(p))
     has_over = np.isfinite(over)
     target_sup = np.log(p[:, 0] / p[:, 2])
     total = np.full(n, 2.65)
@@ -163,6 +173,15 @@ def score_grid_from_market(
     if btts_calibration is not None:
         m = raise_btts(m, p, over, calibrate_btts(_mass(m, _BTTS), btts_calibration))
     return m
+
+
+def implied_over25(p1x2: np.ndarray, coefficients: Sequence[float] = IMPLIED_OVER25) -> np.ndarray:
+    """Over 2.5 probability read from fair 1X2 probabilities (rows) when no goal price is known."""
+    p = np.clip(np.atleast_2d(np.asarray(p1x2, dtype=float)), 1e-6, 1.0)
+    a, b, c = coefficients
+    draw = np.clip(p[:, 1], 1e-6, 1.0 - 1e-6)
+    z = a + b * np.log(draw / (1.0 - draw)) + c * np.abs(np.log(p[:, 0] / p[:, 2]))
+    return np.clip(1.0 / (1.0 + np.exp(-z)), 0.05, 0.95)
 
 
 def market_probabilities(grids: np.ndarray) -> dict[str, np.ndarray]:
