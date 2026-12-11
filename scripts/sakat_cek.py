@@ -15,8 +15,9 @@ Player importance: for clubs that play in the next 40 h and have someone out, th
 assists) is fetched into data/sakatlar/kadro/<club_id>.json, at most once a week per club and at most ``--kadro-limit``
 clubs per run (one credit each). ``free_absences.tm_cache_records`` uses it to mark GK1 / top scorer / core players.
 
-Without API credits (402), the same pages can be fetched elsewhere (e.g. by Claude's Firecrawl connector during a match
-analysis, see AGENTS.md) and imported with the same parsers:
+Without API credits (402) the run only warns and exits 0. The same pages can be fetched elsewhere (e.g. by an AI
+assistant's own scraping tool during the daily research, see AGENTS.md and scripts/gunun_maclari.py) and imported with
+the same parsers:
 
     python scripts/sakat_cek.py --plan                  # page URLs due now and the file name to save each under
     python scripts/sakat_cek.py --html-dir DIR [--lig ...]   # parse DIR/<name>.html|.json -> data/sakatlar/
@@ -239,6 +240,15 @@ def fetch_squad(club_id: str, key: str | None = None, get=None) -> dict:
     return d
 
 
+def _out_of_credits(what: str) -> int:
+    """No Firecrawl credits (402) is not a code failure: the daily research fetches the same pages with the session's
+    own tools (AGENTS.md, scripts/gunun_maclari.py --plan / --html-dir). Warn and exit 0 so the job is not red; leagues
+    fetched before the 402 are still written and committed."""
+    print(f"::warning title=sakatlar::Firecrawl kredisi bitti (402); {what} yenilenemedi. Günlük araştırma "
+          "sayfaları kendi araçlarıyla çeker (AGENTS.md).")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--lig", nargs="*", help="TM league codes (default: picked from upcoming sharp-priced matches)")
@@ -280,8 +290,7 @@ def main() -> int:
             d = fetch_league(code, key, get)
         except requests.HTTPError as exc:
             if exc.response is not None and exc.response.status_code == 402:
-                print(f"::error title=sakatlar::Firecrawl kredisi bitti (402); {code} ve kalan ligler yenilenemedi.")
-                return 3
+                return _out_of_credits(f"{code} ve kalan ligler")
             failed.append(code)
             print(f"{code}: HATA {type(exc).__name__}: {exc}")
             continue
@@ -308,8 +317,7 @@ def main() -> int:
             d = fetch_squad(cid, key, get)
         except requests.HTTPError as exc:
             if exc.response is not None and exc.response.status_code == 402:
-                print(f"::error title=sakatlar::Firecrawl kredisi bitti (402); kadro {cid} ve kalan kadrolar yenilenemedi.")
-                return 3
+                return _out_of_credits(f"kadro {cid} ve kalan kadrolar")
             print(f"kadro {cid}: HATA {exc}")
             continue
         except Exception as exc:  # noqa: BLE001

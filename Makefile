@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test test-py test-js lint lock forecast backtest open-matchday open-matchday-backtest daily-clv
+.PHONY: test test-py test-js lint lock forecast backtest open-matchday open-matchday-backtest daily-clv gunun-maclari
 
 test: test-py test-js
 
@@ -31,6 +31,10 @@ open-matchday-backtest:
 
 daily-clv:
 	PYTHONPATH=src $(PYTHON) scripts/gunluk_kalibrasyon_dongusu.py --status
+
+# Günün tüm maçları: tek komutla rapor (AGENTS.md). Ör. make gunun-maclari ARGS="--html-dir /tmp/sakat"
+gunun-maclari:
+	PYTHONPATH=src $(PYTHON) scripts/gunun_maclari.py $(ARGS)
 
 .PHONY: season-odds-report
 season-odds-report:

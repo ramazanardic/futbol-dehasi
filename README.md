@@ -28,6 +28,14 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 - [Script Kataloğu](scripts/README.md): script'ler amacına göre gruplu
 
 ## Hızlı Kullanım
+
+Günün tüm maçları tek komutla (herhangi bir yapay zekâ aracında "bugün oynanacak tüm maçları araştır" demek yeterli;
+adımlar [AGENTS.md](AGENTS.md)'de):
+
+```bash
+python scripts/gunun_maclari.py            # → tahminler/gunluk/<tarih>/rapor.md
+```
+
 ```bash
 # Kurulum (testlerin geçtiği sabit sürümlerle)
 pip install -c requirements-lock.txt -e . pytest ruff

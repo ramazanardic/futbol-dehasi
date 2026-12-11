@@ -50,15 +50,25 @@ Bunlar ayrı scriptlerle çalışır, paneli değiştirmez.
 - Arayüz dosyaları `terminal/` altında. `docs/index.html` ve `docs/data/` ayrı, eski bir statik sayfa; repodaki kod
   onu güncellemiyor.
 
-## 5. GitHub Actions
+## 5. Günün tüm maçları (tek komut)
+
+`python scripts/gunun_maclari.py` (ayrıntı: AGENTS.md). Herhangi bir yapay zekâ aracı ya da kişi çalıştırabilir.
+Sırayla: `git pull` → `references.json`'dan günün başlamamış maçları (aynı maçın farklı kaynakları birleştirilir) →
+`--html-dir` ile sakat sayfalarının içe aktarılması → her maça sakat/cezalı (Transfermarkt + FPL) → Kapanış Motoru →
+Yarı Motoru → Nesine değer listesi ve maç başına tercih (≥ 1,30, çifte şans yok) → oran kayması (Bet365 fiyatı olan
+maçlar) → korner/kart (Model tahmini) → kadro haberleri → isteğe bağlı tam maç dosyası. Her adım bağımsızdır; düşen
+adım raporun "Eksik kalanlar" bölümüne yazılır. Çıktı `tahminler/gunluk/<tarih>/rapor.md` ve `rapor.json`
+(git'e girmez). Sakat sayfalarını çekmek komutun değil, onu çalıştıran oturumun işidir (`--plan` listeyi verir).
+
+## 6. GitHub Actions
 
 | İş akışı | Ne zaman | Ne yapar |
 | --- | --- | --- |
 | `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri + JS testleri |
 | `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, Elo'yu çeker, değişikliği commit eder |
-| `sakatlar` | 06:37 TSİ ve `global-odds` bittikten sonra | Sakat/cezalı listelerini tazeler, commit eder |
+| `sakatlar` | 06:37 TSİ ve `global-odds` bittikten sonra | Sakat/cezalı listelerini tazeler, commit eder. Firecrawl kredisi bitince (402) uyarı verip yeşil kalır; o durumda sayfaları günlük araştırma kendi araçlarıyla çeker |
 
-## 6. Kod sağlığı notları
+## 7. Kod sağlığı notları
 
 - 11 Aralık temizliğinde hiçbir yerden çağrılmayan dört modül silindi: `evaluation/matchday_triplet.py`,
   `markets/match_simulator.py`, `markets/goal_tail_fit.py`, `markets/form_priors.py` (kapalı ve ölçümde kazanç

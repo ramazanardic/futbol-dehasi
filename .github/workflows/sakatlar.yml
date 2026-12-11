@@ -3,6 +3,9 @@ name: sakatlar
 # Transfermarkt injury/suspension pages through Firecrawl (Transfermarkt blocks direct requests with an AWS WAF
 # challenge). Only leagues with a sharp-priced match in the next 40 h are fetched (scripts/sakat_cek.py).
 # Results go to data/sakatlar/<code>.json; the local daily research reads them after `git pull`.
+# 11 Ara: with no Firecrawl credits (HTTP 402) the job now warns and stays green instead of failing on every
+# global-odds run. The daily research (AGENTS.md, scripts/gunun_maclari.py) fetches the same pages with the AI
+# session's own tools, so this job is a free head start when credits exist, not the only source.
 
 on:
   schedule:
