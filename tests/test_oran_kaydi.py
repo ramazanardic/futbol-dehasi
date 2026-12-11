@@ -42,7 +42,8 @@ def test_records_only_changes_with_ledger_id(tmp_path):
     args = _args(tmp_path)
     rec = mod.Recorder(args.kok)
     first = mod.run_once(args, rec, now=NOW, payload=_payload())
-    assert first == {"nesine": "tamam", "mac": 1, "yeni": 1, "keskin": 0}  # uzak maç ufkun dışında
+    assert first == {"nesine": "tamam", "mac": 1, "yeni": 1, "keskin": 0,  # uzak maç ufkun dışında
+                     "baslamalar": ["2026-12-12T17:00:00+00:00"]}
     rows = IK.Ledger(args.kok).read("fiyatlar")
     r = rows[0]
     assert r["id"] == "202612121700-galatasaray-fenerbahce" and r["eslesme"] == "ileri_kayit"

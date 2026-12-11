@@ -1,6 +1,6 @@
 # Yerel Nesine oran kaydı (kendi bilgisayarında)
 
-`scripts/oran_kaydi.py`, Nesine bülteninin MS ve 2,5 Alt/Üst oranlarını birkaç dakikada bir okur ve yalnız
+`scripts/oran_kaydi.py`, Nesine bülteninin MS, 2,5 Alt/Üst, İY ve İY/MS oranlarını birkaç dakikada bir okur ve yalnız
 **değişen** oranları yazar. GitHub işleri saatte bir çalışır ve gecikebilir; Nesine oranı gün içinde değişir. Bu
 kayıt hangi saatte hangi oranın alınabildiğini gösterir (CLV ve "erken mi geç mi oynamalı" sorusu için).
 
@@ -8,7 +8,9 @@ kayıt hangi saatte hangi oranın alınabildiğini gösterir (CLV ve "erken mi g
 
 - Klasör: `tahminler/oran_kaydi/<YYYY-AA>/fiyatlar.jsonl` (git'e girmez, yalnız bilgisayarında kalır).
 - Biçim `data/ileri_kayit` defteriyle aynı: `id, kayit_utc, fetched_utc, kaynak, kickoff_utc, x12, ou25`
-  (+ `nesine_kod, home, away, lig, oranlar, eslesme`). `x12` = [MS 1, MS X, MS 2], `ou25` = [2,5 Üst, 2,5 Alt].
+  (+ `nesine_kod, home, away, lig, oranlar, eslesme`, Nesine satırlarında `iy`, `iyms`). `x12` = [MS 1, MS X, MS 2],
+  `ou25` = [2,5 Üst, 2,5 Alt], `iy` = [İY 1, İY X, İY 2], `iyms` = 1/1, 1/0, 1/2, 0/1, 0/0, 0/2, 2/1, 2/0, 2/2
+  (0 = beraberlik).
 - Maç ileri kayıt defterinde varsa aynı `id` kullanılır (`eslesme: ileri_kayit`), böylece Nesine oranı ile keskin
   fiyat ve maç sonucu birleştirilebilir. Bunun için `--git-pull` ile depoyu güncel tut.
 - `--keskin` ile depodaki `references.json`'un (GitHub işi tazeler) eşleşen fiyatları da değiştikçe yazılır.
@@ -26,12 +28,64 @@ kayıt hangi saatte hangi oranın alınabildiğini gösterir (CLV ve "erken mi g
 
 3. Dene: `python scripts/oran_kaydi.py` → "Nesine N maç, değişen N satır yazıldı" görmelisin.
 
-## Çalıştırma
+## GitHub'a gönderme (`--git-push`)
 
-Bilgisayar açıkken pencereyi açık bırakmak en basit yol (10 dakikada bir; Ctrl+C ile durur):
+`--git-push` ile her tur değişen Nesine oranları ayrıca depodaki `data/nesine_kayit/` klasörüne yazılır, yalnız bu
+klasör commit edilir ve `main`'e gönderilir. Haftalık karne Nesine kapanışını buradan ölçer; `nesine-uyari` işi
+Nesine'ye ulaşamazsa son 20 dakikadaki kaydı kullanır. Bilgisayardaki başka değişiklikler commit'e girmez.
+
+- Biçim: gün başına bir dosya, `data/nesine_kayit/<YYYY-AA>/<YYYY-AA-GG>.jsonl` (gün TSİ). Satır kısa:
+  `t` (kayıt anı), `kod` (Nesine kodu), `id`, `ko` (başlama), `x12`, `ou25`, `iy`, `iyms`; maç adı ve lig günde bir
+  kez yazılır. Yalnız oranı değişen maç yazılır.
+- Biten gün `.jsonl.gz` olarak sıkıştırılır; `durum.json` son turun saatini ve 12 saat içindeki maçları tutar.
+- Boyut (sentetik ölçüm, gerçek veriyle ilk hafta kontrol edilmeli): satır ~240 bayt; günde 3–10 bin değişiklikte
+  o günün dosyası 1–2,5 MB, sıkıştırılmış gün 0,1–0,4 MB, yılda tahminen 40–150 MB. Kontrol:
+  `git count-objects -vH` ya da GitHub'da klasör boyutu.
+- Commit mesajı `data(nesine-kayit): ... [skip ci]`; testler bu gönderimlerde çalışmaz (`ci-tests` bu klasörü
+  yok sayar).
+- Gönderim çakışırsa (GitHub işleri aynı anda commit attıysa) `pull --rebase` ile en yeni `main`'in üstüne alınır ve
+  3 kez denenir. Başarısız olursa günlüğe yazılır, döngü durmaz; bir sonraki tur birikmiş değişiklikleri gönderir.
+- Bilgisayardaki klasör `main` dalında olmalı; başka daldaysa gönderilmez ("gönderilmedi" yazar).
+- Git kimliği tanımlı değilse commit `oran-kaydi` adıyla atılır.
+
+### GitHub girişi (Windows, bir kez)
+
+Git for Windows, Git Credential Manager ile gelir. İlk gönderimde tarayıcıda GitHub girişi ister; sonra hatırlar.
+Arka plan görevi pencere açamadığı için ilk gönderimi önde yap (arka plan betiği bunu kendisi yapar):
 
 ```bash
-python scripts/oran_kaydi.py --dongu 10 --git-pull --keskin
+python scripts/oran_kaydi.py --git-pull --git-push --keskin
+```
+
+Çıktıda `git: gönderildi` görmelisin. Arka planda giriş istenirse beklemez (`GIT_TERMINAL_PROMPT=0`), günlüğe hata
+yazar; o zaman yukarıdaki komutu bir kez önde çalıştır.
+
+## Çalıştırma
+
+### Arka planda, pencere açmadan (Windows, önerilen)
+
+Depo klasöründe PowerShell'de tek komut:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1
+```
+
+Bu komut önce bir turu önde çalıştırır (GitHub girişi gerekirse o an ister), sonra oturum açılınca gizli başlayan
+"Nesine oran kaydi" zamanlanmış görevini kurar ya da günceller ve başlatır. Görev `pythonw` ile çalışır, pencere
+açmaz; 10 dakikada bir tur atar, kapanmadan önce 5 dakikada bir yeniden başlar, tek kopya çalışır.
+
+- Günlük: `tahminler\oran_kaydi.log` (`Get-Content tahminler\oran_kaydi.log -Tail 20`).
+- Kod güncellenince (`git pull` sonrası) yeniden başlat: `powershell -ExecutionPolicy Bypass -File scripts\oran_kaydi_arkaplan.ps1 -Yeniden`
+- Durdur: `... oran_kaydi_arkaplan.ps1 -Durdur` (görev kalır, `Start-ScheduledTask -TaskName "Nesine oran kaydi"` ile başlar).
+- Tamamen kaldır: `... oran_kaydi_arkaplan.ps1 -Kaldir` (ya da `Unregister-ScheduledTask -TaskName "Nesine oran kaydi"`).
+- GitHub'a göndermeden kurmak: `-GitHubsuz`.
+
+### Pencerede
+
+Pencereyi açık bırakmak da olur (10 dakikada bir; Ctrl+C ile durur):
+
+```bash
+python scripts/oran_kaydi.py --dongu 10 --git-pull --git-push --keskin
 ```
 
 İlk 11 güncellemesini de bilgisayarda çalıştırmak istersen ikinci bir pencerede:
@@ -40,20 +94,22 @@ python scripts/oran_kaydi.py --dongu 10 --git-pull --keskin
 python scripts/ilk11_guncelle.py --dongu 10 --git-pull
 ```
 
-İstersen Windows açılışta kendisi başlatsın (Görev Zamanlayıcı, tek komut; yolu kendi klasörünle değiştir):
-
-```bat
-schtasks /Create /SC ONLOGON /TN "Nesine oran kaydi" /TR "cmd /c cd /d C:\futbol-dehasi && python scripts\oran_kaydi.py --dongu 10 --git-pull --keskin >> tahminler\oran_kaydi.log 2>&1"
-```
-
 macOS / Linux için `crontab -e` satırı (10 dakikada bir, tek tur):
 
 ```
-*/10 * * * * cd ~/futbol-dehasi && python3 scripts/oran_kaydi.py --git-pull --keskin >> tahminler/oran_kaydi.log 2>&1
+*/10 * * * * cd ~/futbol-dehasi && python3 scripts/oran_kaydi.py --git-pull --git-push --keskin >> tahminler/oran_kaydi.log 2>&1
 ```
+
+### Kapanış oranı
+
+Normal aralık 10 dakika. Bir maçın başlamasına 10 dakikadan az kalmışsa, başlamadan 3 dakika önce (`--kapanis-dk`)
+fazladan bir tur atılır; böylece kapanış oranı en fazla birkaç dakika eskidir. Her tur bültenin tamamını tek istekle
+okur; ek turlarla birlikte saatte en çok 6–10 istek olur.
 
 ## Sınırlar
 
-- Yalnız MS ve 2,5 Alt/Üst okunur (bülten ayrıştırıcısı `markets/nesine_deger.parse_prebulten`).
-- Başlamasına 48 saatten fazla kalan maç yazılmaz (`--ufuk`).
+- MS, 2,5 Alt/Üst, İY ve İY/MS okunur (`markets/nesine_deger.parse_prebulten`). İY ve İY/MS, Nesine pazar
+  kimliği yerine oranların MS ile tutarlılığından tanınır; diğer pazarların kimliği depoda doğrulanmadığı için
+  eklenmedi (yanlış kimlik sessizce yanlış oran yazar).
+- Başlamasına 7 günden (168 saat) fazla kalan maç yazılmaz (`--ufuk`); bülten zaten genelde bir haftalıktır.
 - Bilgisayar kapalıyken kayıt olmaz; GitHub'daki `ileri-kayit` işi saatlik Nesine seçimlerini yine de yazar.

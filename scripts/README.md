@@ -12,7 +12,8 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).
 - `nesine_deger.py`: günlük değer listesi; Nesine oranı keskin piyasanın adil oranından yüksek mi; önerilen miktar (`--kasa` ile TL).
 - `nesine_uyari.py`: anlık Nesine gecikme uyarısı; Nesine oranı taze borsa adil oranını %4 geçince GitHub konusuna (isteğe bağlı Telegram) bildirim → `data/ileri_kayit/*/uyari.jsonl` (`nesine-uyari` işi, 10 dakikada bir; `docs/NESINE_UYARI.md`). Nesine ya da borsa fiyatı okunamayan, bildirimi gitmeyen tur 1 döner; bir çalıştırmada 3 tur böyle olursa iş kırmızı biter.
-- `oran_kaydi.py`: yerel Nesine oran kaydı; birkaç dakikada bir, yalnız değişen oranlar → `tahminler/oran_kaydi/` (`docs/ORAN_KAYDI.md`).
+- `oran_kaydi.py`: yerel Nesine oran kaydı; birkaç dakikada bir, yalnız değişen oranlar → `tahminler/oran_kaydi/`, `--git-push` ile `data/nesine_kayit/` (`docs/ORAN_KAYDI.md`).
+- `oran_kaydi_arkaplan.ps1`: oran kaydını Windows'ta pencere açmadan arka planda kurar / durdurur / kaldırır.
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
 - `open_matchday_tahmin.py`: Open-Matchday 100+ ligden birini eğitip fikstür tahmini veya backtest (`make open-matchday`).
 - `tahmin_zaman_damgasi.py`: tahmin makbuzu hazırlar/doğrular (ağ kullanmaz).

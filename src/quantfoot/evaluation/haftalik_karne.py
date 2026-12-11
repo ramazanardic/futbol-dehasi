@@ -12,16 +12,22 @@ sabahı okunmak üzere ``haftalik-karne`` iş akışı üretir.
 - CLV: alınan oran × kapanış adil olasılığı − 1. Kapanış fiyatı yalnız MS ve 2,5 için tutulur; İY ve İY/MS
   seçimlerinde CLV yoktur.
 - Hafta: maçın başlama saatine göre (TSİ). Uyarıların haftası da maç saatine göredir.
+- Nesine kapanışı: seçimin Nesine'deki başlamadan önceki son oranı. Kaynak önce Ramazan'ın bilgisayarının sık kaydı
+  (``data/nesine_kayit``, 10 dakikada bir ve başlamaya 3 dakika kala), yoksa GitHub'ın saatlik kaydı
+  (``data/ileri_kayit/*/nesine.jsonl``). Oran farkı = alınan oran / Nesine kapanış oranı − 1 (erken almak kazandırdı
+  mı); Nesine CLV = alınan oran × Nesine kapanışının marjsız olasılığı − 1. İY ve İY/MS dahil bütün pazarlarda ölçülür.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import math
+from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 from quantfoot.evaluation import ileri_kayit as IK
 from quantfoot.evaluation import lig_karnesi as LK
+from quantfoot.evaluation import nesine_kayit as NK
 
 TSI = IK.TSI
 AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım",
@@ -129,13 +135,66 @@ def ozet(picks: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def veri(ledger: IK.Ledger) -> dict[str, Any]:
-    """Defterin tamamı + ölçülmüş seçimler."""
-    t, s, f, sec, c, u = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
-                                                   "uyari"))
-    settled = IK.settle_picks(sec + [x for x in u if x.get("id")], t, s, f)
+def nesine_kapanis_ekle(picks: Sequence[Mapping[str, Any]], sik: Iterable[Mapping[str, Any]],
+                        saatlik: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Seçimlere Nesine kapanış oranı (``nesine_kapanis``), oran farkı, Nesine CLV ve kaynağı ekler."""
+    kaynaklar = [("sık kayıt", NK.kapanis(sik)), ("saatlik kayıt", NK.kapanis(saatlik))]
+    out = []
+    for p in picks:
+        q = dict(p)
+        for ad, (by_kod, by_id) in kaynaklar:
+            row = by_kod.get(p.get("nesine_kod")) if p.get("nesine_kod") is not None else None
+            row = row or by_id.get(p.get("id"))
+            sel = IK.norm_market(p.get("secim", ""))
+            oran = NK.piyasa(row).get(sel) if row else None
+            if not oran:
+                continue
+            fair = NK.adil(row).get(sel)
+            taken = float(p["oran"])
+            q.update(nesine_kapanis=oran, nesine_fark=taken / oran - 1.0, nesine_kaynak=ad,
+                     nesine_clv=taken * fair - 1.0 if fair else None)
+            break
+        out.append(q)
+    return out
+
+
+def veri(ledger: IK.Ledger, kayit_kok: Path | str | None = None) -> dict[str, Any]:
+    """Defterin tamamı + ölçülmüş seçimler. ``kayit_kok``: sık Nesine kaydı (varsayılan defterin yanındaki
+    ``nesine_kayit``; yoksa yalnız saatlik kayıt kullanılır)."""
+    t, s, f, sec, c, u, n = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
+                                                      "uyari", "nesine"))
+    kok = Path(kayit_kok) if kayit_kok is not None else Path(ledger.root).parent / "nesine_kayit"
+    sik = NK.oku(kok)
+    settled = nesine_kapanis_ekle(IK.settle_picks(sec + [x for x in u if x.get("id")], t, s, f), sik,
+                                  NK.saatlik_satirlar(n))
     degerli = kelly_ekle(tekil(p for p in settled if p.get("tur") in DEGERLI_TURLER))
-    return {"tahminler": t, "sonuclar": s, "calisma": c, "uyari": u, "settled": settled, "degerli": degerli}
+    return {"tahminler": t, "sonuclar": s, "calisma": c, "uyari": u, "settled": settled, "degerli": degerli,
+            "sik_kayit": sik}
+
+
+PAZAR_GRUPLARI = (("MS", ("MS ",)), ("2,5 Alt/Üst", ("2.5 ",)), ("İY", ("İY 1", "İY X", "İY 2")),
+                  ("İY/MS", ("İY/MS ",)))
+
+
+def nesine_ozet(picks: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    olc = [p for p in picks if p.get("nesine_kapanis")]
+    farks = [float(p["nesine_fark"]) for p in olc]
+    clvs = [float(p["nesine_clv"]) for p in olc if p.get("nesine_clv") is not None]
+    return {"n": len(olc), "fark": sum(farks) / len(farks) if farks else None,
+            "iyi": sum(1 for x in farks if x > 1e-9) / len(farks) if farks else None,
+            "kotu": sum(1 for x in farks if x < -1e-9) / len(farks) if farks else None,
+            "clv": sum(clvs) / len(clvs) if clvs else None, "clv_ci": _ci(clvs),
+            "sik": sum(1 for p in olc if p.get("nesine_kaynak") == "sık kayıt")}
+
+
+def _nesine_satir(baslik: str, picks: Sequence[Mapping[str, Any]]) -> str:
+    o = nesine_ozet(picks)
+    if not o["n"]:
+        return f"- {baslik}: Nesine kapanış oranı bilinen değerli seçim yok."
+    ci = f" ±{_pct(o['clv_ci'], 2, signed=False)}" if o.get("clv_ci") is not None else ""
+    return (f"- {baslik}: {o['n']} seçim; alınan oran Nesine kapanışından ortalama {_pct(o['fark'], 2)} "
+            f"(kapanıştan iyi {_pct(o['iyi'], 0, signed=False)}, kötü {_pct(o['kotu'], 0, signed=False)}); "
+            f"Nesine CLV {_pct(o['clv'], 2)}{ci}.")
 
 
 # ------------------------------------------------------------------------------------------------ metin
@@ -237,8 +296,9 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
     for ad, turler in MOTORLAR:
         lines.append(f"- {ad}: {_satir_ozet(ozet([p for p in hafta_settled if p.get('tur') in turler]))}.")
     lines.append("- İlk motor (fiyatsız ve canlı maçlar): ileri kayda seçim yazmıyor, bu karnede ölçülmüyor.")
-    lines.append("- Not: İY ve İY/MS için kapanış fiyatı tutulmadığından Yarı Motoru seçimlerinde CLV yok; "
-                 "en güvenli tercih Nesine marjıyla alındığı için CLV'si doğal olarak eksidir.")
+    lines.append("- Not: İY ve İY/MS için keskin kapanış fiyatı tutulmadığından Yarı Motoru seçimlerinde CLV yok "
+                 "(Nesine kapanışına göre ölçü aşağıda); en güvenli tercih Nesine marjıyla alındığı için CLV'si "
+                 "doğal olarak eksidir.")
     lines.append("")
 
     # Lig karnesi (başlangıçtan bugüne; kural bütün geçmişe bakar)
@@ -278,18 +338,34 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
         lines.append(f"- Sonuç: {_satir_ozet(ozet(u_olc))}.")
     lines.append("")
 
+    # Nesine kapanışı (sık kayıt varsa onunla): İY ve İY/MS dahil
+    lines += ["## Nesine kapanışına göre (İY ve İY/MS dahil)", ""]
+    lines.append(_nesine_satir("Bu hafta", hafta_degerli))
+    for ad, prefix in PAZAR_GRUPLARI:
+        grup = [p for p in hafta_degerli if str(p.get("secim", "")).startswith(prefix)]
+        if any(p.get("nesine_kapanis") for p in grup):
+            lines.append("  " + _nesine_satir(ad, grup))
+    lines.append(_nesine_satir("Başlangıçtan bugüne", degerli))
+    sik_mac = {r.get("kod") for r in v.get("sik_kayit") or [] if _in({"kickoff_utc": r.get("ko")}, start, end)}
+    o_h = nesine_ozet(hafta_degerli)
+    if sik_mac:
+        lines.append(f"- Sık kayıt (bilgisayardan, 10 dakikada bir): bu hafta {len(sik_mac)} maç; ölçülen seçimlerin "
+                     f"{o_h['sik']} tanesi bu kayıttan, kalanı saatlik kayıttan.")
+    else:
+        lines.append("- Sık kayıt (bilgisayardan, 10 dakikada bir) bu hafta yok; ölçü GitHub'ın saatlik kaydıyla "
+                     "(kapanışa en çok bir saat kala oran).")
+    lines.append("")
+
     lines += _blok("Başlangıçtan bugüne: değerli seçimler", o_tum)
     lines += ["## Yorum", "", _yorum(o_tum, o_hafta), ""]
     return "\n".join(lines)
 
 
-def yaz(ledger: IK.Ledger, path, now: dt.datetime | None = None) -> bool:
+def yaz(ledger: IK.Ledger, path, now: dt.datetime | None = None, kayit_kok: Path | str | None = None) -> bool:
     """``path``'e geçen haftanın karnesini yazar. İçerik (üretim saati hariç) değişmediyse dosyaya dokunmaz."""
-    from pathlib import Path
-
     now = now or dt.datetime.now(dt.timezone.utc)
     start, end = gecen_hafta(now)
-    text = render(veri(ledger), start, end, now)
+    text = render(veri(ledger, kayit_kok), start, end, now)
     path = Path(path)
 
     def _govde(x: str) -> list[str]:

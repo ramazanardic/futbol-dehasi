@@ -1,0 +1,290 @@
+"""Sık Nesine kaydının GitHub kopyası: yalnız değişen satır, gün dosyası ve arşiv, kapanış, git gönderimi, tur saati,
+uyarı yedeği ve haftalık karnede Nesine kapanışı (ağsız)."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+from quantfoot.evaluation import haftalik_karne as HK
+from quantfoot.evaluation import ileri_kayit as IK
+from quantfoot.evaluation import nesine_kayit as NK
+
+ROOT = Path(__file__).resolve().parents[1]
+UTC = dt.timezone.utc
+NOW = dt.datetime(2026, 12, 12, 9, 0, tzinfo=UTC)
+IYMS = [4.1, 15.0, 30.0, 6.0, 5.5, 12.0, 25.0, 16.0, 9.0]
+
+
+def _mod():
+    spec = importlib.util.spec_from_file_location("oran_kaydi_nk", ROOT / "scripts" / "oran_kaydi.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
+def _row(t, ms1=2.30, kod=101, ko="2026-12-12T17:00:00+00:00", iyms=True):
+    return {"id": "202612121700-galatasaray-fenerbahce", "eslesme": "ileri_kayit", "kayit_utc": IK.iso(t),
+            "fetched_utc": IK.iso(t), "kaynak": "Nesine", "kickoff_utc": ko, "nesine_kod": kod,
+            "home": "Galatasaray", "away": "Fenerbahçe", "lig": "Süper Lig", "x12": [ms1, 3.40, 2.90],
+            "ou25": [1.95, 1.80], "iy": [3.0, 2.1, 3.6], "iyms": IYMS if iyms else None}
+
+
+def test_mirror_writes_only_changes_with_meta_once_per_day(tmp_path):
+    a = NK.Ayna(tmp_path, NOW)
+    assert a.ekle([_row(NOW)]) == 1
+    assert a.ekle([_row(NOW + dt.timedelta(minutes=10))]) == 0          # aynı oran
+    assert a.ekle([_row(NOW + dt.timedelta(minutes=20), ms1=2.25)]) == 1
+    p = tmp_path / "2026-12" / "2026-12-12.jsonl"
+    raw = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]
+    assert raw[0]["home"] == "Galatasaray" and "home" not in raw[1]          # maç bilgisi günde bir kez
+    assert raw[1]["x12"] == [2.25, 3.4, 2.9] and raw[1]["iyms"] == IYMS and "kaynak" not in raw[1]
+    assert b"\r\n" not in p.read_bytes()
+    # Yeniden başlayınca son durum dosyadan okunur: değişmeyen oran tekrar yazılmaz.
+    again = NK.Ayna(tmp_path, NOW + dt.timedelta(hours=1))
+    assert again.ekle([_row(NOW + dt.timedelta(hours=1), ms1=2.25)]) == 0
+    rows = NK.oku(tmp_path)
+    assert len(rows) == 2 and rows[1]["home"] == "Galatasaray"              # okuyucu taşır
+    # Keskin satırlar kopyalanmaz (zaten depoda).
+    assert again.ekle([{**_row(NOW, ms1=9.0), "kaynak": "Pinnacle"}]) == 0
+
+
+def test_old_days_are_gzipped_once_and_still_read(tmp_path):
+    a = NK.Ayna(tmp_path, NOW)
+    a.ekle([_row(NOW)])
+    nxt = NOW + dt.timedelta(days=1)
+    a.ekle([_row(nxt, ms1=2.1, ko="2026-12-13T17:00:00+00:00")])
+    changed = a.arsivle(nxt)
+    assert (tmp_path / "2026-12" / "2026-12-12.jsonl.gz").exists()
+    assert not (tmp_path / "2026-12" / "2026-12-12.jsonl").exists() and len(changed) == 2
+    assert (tmp_path / "2026-12" / "2026-12-13.jsonl").exists()            # bugün düz kalır
+    assert a.arsivle(nxt) == []
+    assert [r["x12"][0] for r in NK.oku(tmp_path)] == [2.30, 2.1]
+    gz = (tmp_path / "2026-12" / "2026-12-12.jsonl.gz").read_bytes()
+    a2 = NK.Ayna(tmp_path / "b", NOW)
+    a2.ekle([_row(NOW)])
+    a2.arsivle(nxt)
+    assert (tmp_path / "b" / "2026-12" / "2026-12-12.jsonl.gz").read_bytes() == gz  # aynı içerik aynı dosya
+
+
+def test_closing_is_last_row_before_kickoff_and_fair_by_group():
+    rows = [NK.satir(_row(NOW)), NK.satir(_row(NOW + dt.timedelta(hours=7), ms1=2.0)),
+            NK.satir(_row(NOW + dt.timedelta(hours=9), ms1=1.5))]               # başladıktan sonra: sayılmaz
+    by_kod, by_id = NK.kapanis(rows)
+    assert by_kod[101]["x12"][0] == 2.0 and by_id["202612121700-galatasaray-fenerbahce"]["x12"][0] == 2.0
+    m = NK.piyasa(by_kod[101])
+    assert m["İY/MS 1/0"] == 15.0 and m["2.5 Üst"] == 1.95 and m["İY X"] == 2.1
+    f = NK.adil(by_kod[101])
+    assert abs(sum(v for k, v in f.items() if k.startswith("İY/MS")) - 1) < 1e-6
+    assert abs(f["2.5 Üst"] + f["2.5 Alt"] - 1) < 1e-6
+
+
+def test_hourly_rows_convert():
+    n = [{"kayit_utc": "2026-12-12T10:00:00+00:00", "kickoff_utc": "2026-12-12T17:00:00+00:00", "nesine_kod": 5,
+          "id": "x", "oranlar": {"MS 1": 2.0, "MS X": 3.0, "MS 2": 4.0, "İY 1": 2.5, "İY X": 2.0, "İY 2": 4.5}}]
+    [r] = NK.saatlik_satirlar(n)
+    assert r["x12"] == [2.0, 3.0, 4.0] and r["iy"] == [2.5, 2.0, 4.5] and "ou25" not in r and "iyms" not in r
+
+
+def test_bulten_fallback_only_when_fresh(tmp_path):
+    a = NK.Ayna(tmp_path, NOW)
+    rows = [_row(NOW), _row(NOW, kod=202, ko="2026-12-15T17:00:00+00:00")]  # ikincisi 12 saatten uzak
+    a.ekle(rows)
+    a.durum_yaz(NOW, rows, 2)
+    [b] = NK.bulten(tmp_path, NOW + dt.timedelta(minutes=5))
+    assert b["code"] == 101 and b["odds"] == {"MS 1": 2.3, "MS X": 3.4, "MS 2": 2.9, "2,5 Üst": 1.95,
+                                               "2,5 Alt": 1.8}
+    assert b["yari_odds"]["İY/MS 2/2"] == 9.0 and b["home"] == "Galatasaray"
+    assert NK.bulten(tmp_path, NOW + dt.timedelta(minutes=40)) is None       # kayıt eski
+    assert NK.bulten(tmp_path / "yok", NOW) is None
+
+
+def test_uyari_uses_fresh_record_when_nesine_unreachable(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import nesine_uyari as S
+    from quantfoot.markets import nesine_deger as nd
+
+    def down(*a, **k):
+        raise RuntimeError("HTTP 403")
+
+    monkeypatch.setattr(nd, "fetch_prebulten", down)
+    ref = {"source": "Smarkets (borsa)", "home": "Galatasaray", "away": "Fenerbahce",
+           "kickoff_utc": "2026-12-12T17:00:00+00:00", "fetched_utc": "2026-12-12T13:55:00+00:00",
+           "x12": [2.10, 3.60, 3.70], "ou": [2.5, [1.85, 2.02]]}
+    r = tmp_path / "r.json"
+    r.write_text(json.dumps({"references": [ref]}), encoding="utf-8")
+    now = dt.datetime(2026, 12, 12, 14, 0, tzinfo=UTC)
+    args = S.build_parser().parse_args(["--referans", str(r), "--kok", str(tmp_path / "led"), "--rapor",
+                                        str(tmp_path / "rap"), "--kayit-kok", str(tmp_path / "kayit"), "--kuru"])
+    with pytest.raises(RuntimeError):  # kayıt yok: eskisi gibi hata
+        S.tur(args, now)
+    a = NK.Ayna(tmp_path / "kayit", now)
+    rows = [{**_row(now - dt.timedelta(minutes=8)), "x12": [2.40, 3.40, 3.00]}]
+    a.ekle(rows)
+    a.durum_yaz(now - dt.timedelta(minutes=8), rows, 1)
+    out = S.tur(args, now)
+    assert out["nesine_kaynak"] == "yerel kayıt" and out["nesine_mac"] == 1 and out["aday"] >= 1
+
+
+def test_wait_adds_a_turn_just_before_kickoff():
+    mod = _mod()
+    now = dt.datetime(2026, 12, 12, 16, 50, tzinfo=UTC)
+    assert mod.bekleme_sn(now, [], 10) == 600
+    assert mod.bekleme_sn(now, ["2026-12-12T17:00:00+00:00"], 10) == 7 * 60     # 16:57
+    assert mod.bekleme_sn(now, ["2026-12-12T16:52:00+00:00"], 10) == 600        # en az 2 dk kuralı
+    assert mod.bekleme_sn(now, ["2026-12-12T17:00:00+00:00"], 10, kapanis_dk=0) == 600
+
+
+def test_parse_rows_include_half_markets(tmp_path):
+    mod = _mod()
+    from quantfoot.markets import nesine_deger as nd
+
+    ms = [2.0, 3.4, 4.0]
+    # İY/MS oranları MS'le tutarlı (marjsız toplamlar örtüşsün diye MS'ten türetilir).
+    p_ms = [1 / o for o in ms]
+    p_ms = [x / sum(p_ms) for x in p_ms]
+    ht = [0.42, 0.40, 0.18]
+    p9 = [ht[i // 3] * p_ms[i % 3] / 1.0 for i in range(9)]
+    for j in range(3):  # sütun toplamlarını MS'e eşitle
+        col = sum(p9[i] for i in range(9) if i % 3 == j)
+        for i in range(9):
+            if i % 3 == j:
+                p9[i] *= p_ms[j] / col
+    o9 = [round(1 / (x * 1.08), 2) for x in p9]
+    hts = [sum(p9[3 * j: 3 * j + 3]) for j in range(3)]
+    o3 = [round(1 / (x * 1.06), 2) for x in hts]
+    payload = {"sg": {"EA": [{"TYPE": 1, "C": 101, "HN": "A", "AN": "B", "LN": "L", "ESD": "2026-12-14T20:00:00",
+                              "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": i + 1, "O": o} for i, o in enumerate(ms)]},
+                                     {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.95}]},
+                                     {"MTID": 5, "MS": 1, "OCA": [{"N": i + 1, "O": o} for i, o in enumerate(o9)]},
+                                     {"MTID": 7, "MS": 1, "OCA": [{"N": i + 1, "O": o} for i, o in enumerate(o3)]}]}]}}
+    [r] = mod.nesine_rows(nd.parse_prebulten(payload), [], NOW)  # 2,5 gün sonra: 7 günlük ufkun içinde
+    assert r["iy"] == o3 and r["iyms"] == o9 and r["oranlar"]["İY/MS 1/1"] == o9[0]
+
+
+def _git(cwd, *a):
+    return subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git yok")
+def test_git_push_commits_only_record_and_survives_race(tmp_path, monkeypatch):
+    mod = _mod()
+    origin = tmp_path / "origin.git"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    work, other = tmp_path / "work", tmp_path / "other"
+    for d in (work, other):
+        subprocess.run(["git", "clone", "-q", str(origin), str(d)], check=True, capture_output=True)
+        _git(d, "config", "user.email", "t@example.com")
+        _git(d, "config", "user.name", "t")
+        _git(d, "checkout", "-q", "-B", "main")
+    (work / "README").write_text("x\n")
+    _git(work, "add", "README")
+    _git(work, "commit", "-q", "-m", "ilk")
+    _git(work, "push", "-q", "origin", "main")
+    _git(other, "pull", "-q", "origin", "main")
+    (work / "yerel.txt").write_text("commit edilmemiş\n")  # kullanıcının başka değişikliği: commit'e girmez
+    monkeypatch.setattr(mod, "ROOT", work)
+
+    a = NK.Ayna(work / "data" / "nesine_kayit", NOW)
+    a.ekle([_row(NOW)])
+    assert mod.git_gonder(NOW) == "gönderildi"
+    msg = _git(origin, "log", "-1", "--format=%s", "main")
+    assert msg.startswith("data(nesine-kayit): ") and "[skip ci]" in msg
+    assert _git(origin, "show", "--name-only", "--format=", "main") == "data/nesine_kayit/2026-12/2026-12-12.jsonl"
+    assert mod.git_gonder(NOW) == "değişiklik yok"
+
+    # Araya başka iş commit attı (GitHub'ın saatlik işi): rebase ile alınır, gönderim yine olur.
+    (other / "data").mkdir()
+    (other / "data" / "baska.txt").write_text("y\n")
+    _git(other, "pull", "-q", "origin", "main")
+    _git(other, "add", "data/baska.txt")
+    _git(other, "commit", "-q", "-m", "github işi")
+    _git(other, "push", "-q", "origin", "main")
+    a.ekle([_row(NOW + dt.timedelta(minutes=10), ms1=2.2)])
+    assert mod.git_gonder(NOW) == "gönderildi"
+    log = _git(origin, "log", "--format=%s", "main").splitlines()
+    assert log[0].startswith("data(nesine-kayit)") and log[1] == "github işi"
+    assert (work / "yerel.txt").exists() and "yerel.txt" not in _git(origin, "ls-tree", "-r", "--name-only", "main")
+
+    # Başka dalda: göndermez.
+    _git(work, "checkout", "-q", "-b", "deneme")
+    assert mod.git_gonder(NOW).startswith("gönderilmedi")
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git yok")
+def test_run_once_with_push_writes_mirror_and_status(tmp_path, monkeypatch):
+    mod = _mod()
+    calls = []
+    monkeypatch.setattr(mod, "git_pull", lambda push: calls.append(push))
+    monkeypatch.setattr(mod, "git_gonder", lambda now: "gönderildi")
+    payload = {"sg": {"EA": [{"TYPE": 1, "C": 101, "HN": "Galatasaray", "AN": "Fenerbahçe", "LN": "Süper Lig",
+                              "ESD": "2026-12-12T20:00:00",
+                              "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.3}, {"N": 2, "O": 3.4},
+                                                                  {"N": 3, "O": 2.9}]}]}]}}
+    args = argparse.Namespace(kok=tmp_path / "kayit", defter=tmp_path / "defter", ufuk=168, keskin=False,
+                              git_pull=False, git_push=True)
+    ayna = NK.Ayna(tmp_path / "git", NOW)
+    out = mod.run_once(args, mod.Recorder(args.kok), now=NOW, payload=payload, ayna=ayna)
+    assert calls == [True] and out["git"] == "gönderildi" and out["git_satir"] == 1
+    d = NK.durum_oku(tmp_path / "git")
+    assert d["son_tur_utc"] == IK.iso(NOW) and d["yakin"] == [101] and d["mac"] == 1
+
+
+def test_single_instance_lock(tmp_path):
+    mod = _mod()
+    first = mod.tek_kopya(tmp_path / ".kilit")
+    assert first is not None
+    assert mod.tek_kopya(tmp_path / ".kilit") is None
+    first.close()
+    assert mod.tek_kopya(tmp_path / ".kilit") is not None
+
+
+def test_karne_uses_dense_record_for_nesine_closing(tmp_path):
+    led = IK.Ledger(tmp_path / "ileri_kayit")
+    ko = "2026-12-10T17:00:00+00:00"
+    led.append("tahminler", [{"id": "m", "kickoff_utc": ko}])
+    led.append("sonuclar", [{"id": "m", "kickoff_utc": ko, "ft": [1, 0], "ht": [1, 0]}])
+    led.append("secimler", [{"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T08:00:00+00:00",
+                             "tur": "yari_deger", "secim": "İY/MS 1/1", "oran": 4.6, "adil_p": 0.25,
+                             "nesine_kod": 7},
+                            {"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T08:00:00+00:00",
+                             "tur": "deger", "secim": "MS 1", "oran": 2.4, "adil_p": 0.45, "nesine_kod": 7}])
+    # Saatlik kayıt: MS kapanışı 2,30 (16:00). Sık kayıt: 16:57'de 2,20 ve İY/MS.
+    led.append("nesine", [{"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T16:00:00+00:00",
+                           "nesine_kod": 7, "oranlar": {"MS 1": 2.3, "MS X": 3.3, "MS 2": 3.1}}])
+    mon = dt.datetime(2026, 12, 14, 3, 0, tzinfo=UTC)
+    s, e = HK.gecen_hafta(mon)
+    v = HK.veri(led)  # sık kayıt yok
+    ms = next(p for p in v["degerli"] if p["secim"] == "MS 1")
+    assert ms["nesine_kapanis"] == 2.3 and ms["nesine_kaynak"] == "saatlik kayıt"
+    assert "Sık kayıt (bilgisayardan, 10 dakikada bir) bu hafta yok" in HK.render(v, s, e, mon)
+
+    a = NK.Ayna(tmp_path / "nesine_kayit", NOW)
+    t = dt.datetime(2026, 12, 10, 16, 57, tzinfo=UTC)
+    a.ekle([{**_row(t, ms1=2.2, kod=7, ko=ko), "x12": [2.2, 3.4, 3.2], "iyms": [4.0] + IYMS[1:]}])
+    v = HK.veri(led)
+    ms = next(p for p in v["degerli"] if p["secim"] == "MS 1")
+    iyms = next(p for p in v["degerli"] if p["secim"] == "İY/MS 1/1")
+    assert ms["nesine_kapanis"] == 2.2 and ms["nesine_kaynak"] == "sık kayıt"
+    assert abs(ms["nesine_fark"] - (2.4 / 2.2 - 1)) < 1e-9
+    assert iyms["nesine_kapanis"] == 4.0 and iyms["nesine_clv"] is not None
+    text = HK.render(v, s, e, mon)
+    sec = text.split("## Nesine kapanışına göre")[1].split("\n## ")[0]
+    assert "- Bu hafta: 2 seçim;" in sec and "İY/MS: 1 seçim" in sec
+    assert "bu hafta 1 maç; ölçülen seçimlerin 2 tanesi bu kayıttan" in sec
+    assert "|" not in text
+
+
+def test_ci_skips_record_pushes_and_gitattributes():
+    wf = (ROOT / ".github" / "workflows" / "ci-tests.yml").read_text(encoding="utf-8")
+    assert "paths-ignore" in wf and "data/nesine_kayit/**" in wf
+    attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    assert "data/nesine_kayit/** -text" in attrs or "data/nesine_kayit/**/*.jsonl text eol=lf" in attrs
