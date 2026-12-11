@@ -500,11 +500,14 @@ TM_CACHE = REPO_ROOT / "data" / "sakatlar"
 
 
 def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = None,
-                     max_age_h: float = 36.0, squad_max_age_d: float = 21.0) -> dict[str, dict[str, Any]]:
+                     max_age_h: float = 36.0, squad_max_age_d: float = 21.0,
+                     susp_max_age_h: float | None = None) -> dict[str, dict[str, Any]]:
     """Transfermarkt lig sayfaları (``scripts/sakat_cek.py``, GitHub'da Firecrawl ile) -> {kulüp adı: kayıt}.
 
     Önem (GK1 / golcü / CORE ...) ``kadro/<kulüp_id>.json`` sezon kadro istatistiğinden gelir (en çok
-    ``squad_max_age_d`` gün eski); dosya yoksa oyuncu "UNKNOWN" kalır. ``max_age_h``'dan eski lig dosyası okunmaz."""
+    ``squad_max_age_d`` gün eski); dosya yoksa oyuncu "UNKNOWN" kalır. ``max_age_h``'dan eski lig dosyası okunmaz.
+    ``susp_max_age_h`` verilirse bundan eski dosyanın cezalıları atılır (ceza bir maçta biter, sakatlık yavaş değişir)
+    ve kayıtta ``ceza_eski`` işaretlenir. Her kayıt dosyanın yaşını ``kayit_saat`` olarak taşır."""
     from quantfoot.data.absences import annotate_club_absences
 
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -518,10 +521,12 @@ def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = No
             continue
         if not data.get("ok") or not 0 <= age_h <= max_age_h:
             continue
+        old_susp = susp_max_age_h is not None and age_h > susp_max_age_h
         for cid, club in (data.get("clubs") or {}).items():
             rec = annotate_club_absences(club, (data.get("injuries") or {}).get(cid, []),
-                                         (data.get("suspensions") or {}).get(cid, []),
+                                         [] if old_susp else (data.get("suspensions") or {}).get(cid, []),
                                          _tm_squad(d / "kadro" / f"{cid}.json", now, squad_max_age_d))
+            rec.update(kayit_saat=round(age_h, 1), ceza_eski=old_susp)
             for x in rec["injuries"] + rec["suspensions"]:
                 x.setdefault("importance", "UNKNOWN")
                 x.setdefault("state", "out")

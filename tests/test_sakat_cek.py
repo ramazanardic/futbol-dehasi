@@ -250,3 +250,26 @@ def test_saved_pages_import_without_an_api_key(tmp_path, monkeypatch):
     out = json.loads((tmp_path / "out" / "TR1.json").read_text(encoding="utf-8"))
     assert out["ok"] and out["injuries"]["1"][0]["name"] == "X"
     assert not (tmp_path / "out" / "GB1.json").exists()
+
+
+def test_old_file_keeps_injuries_but_drops_suspensions_and_reports_its_age(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW - dt.timedelta(hours=60))), encoding="utf-8")
+    assert FA.tm_cache_records(tmp_path, now=NOW) == {}  # default 36 h: unchanged for the research veto path
+    recs = FA.tm_cache_records(tmp_path, now=NOW, max_age_h=168, susp_max_age_h=36)
+    assert recs["FC Nantes"]["injuries"][0]["name"] == "Tylel Tati"
+    assert recs["Montpellier HSC"]["suspensions"] == [] and recs["Montpellier HSC"]["ceza_eski"]
+    assert recs["FC Nantes"]["kayit_saat"] == 60.0
+    fresh = tmp_path / "fresh"
+    fresh.mkdir()
+    (fresh / "FR2.json").write_text(json.dumps(_league("FR2", NOW - dt.timedelta(hours=3))), encoding="utf-8")
+    recs = FA.tm_cache_records(fresh, now=NOW, max_age_h=168, susp_max_age_h=36)
+    assert recs["Montpellier HSC"]["suspensions"][0]["name"] == "X Y" and not recs["Montpellier HSC"]["ceza_eski"]
+
+
+def test_report_line_names_the_age_of_an_old_record():
+    import gunun_maclari as G
+
+    assert G._kayit_yasi({"kayit_saat": 20.0}) == ""
+    assert G._kayit_yasi({"kayit_saat": 40.0, "ceza_eski": True}) == ", 40 saat önce alındı, cezalılar eski olduğu için yok"
+    assert G._kayit_yasi({"kayit_saat": 72.0}) == ", 3 gün önce alındı"
+    assert G.build_parser().parse_args([]).sakat_saat == 168.0
