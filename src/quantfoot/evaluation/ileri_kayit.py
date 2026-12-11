@@ -8,6 +8,8 @@ Dosyalar ``data/ileri_kayit/<YYYY-AA>/`` altında, başlama ayına göre (TSİ) 
 * ``tahminler.jsonl``  maç başına tek satır: ilk kayıt anındaki keskin fiyat, Kapanış ve Yarı Motoru olasılıkları
 * ``fiyatlar.jsonl``   başlamadan önce keskin fiyatın her değişimi; başlamadan önceki son satır = kapanış fiyatı
 * ``secimler.jsonl``   Nesine değer listesi ve maç başına tercih (alınan oran, o anki adil olasılık)
+* ``nesine.jsonl``     eşleşen maçın Nesine oranları (MS, 2,5, İY, İY/MS; yalnız değişince) ve motorun aynı andaki
+                       olasılığı, adil oranı ve EV'si
 * ``sonuclar.jsonl``   ESPN'den doğrulanmış tam maç (ve varsa ilk yarı) skoru
 * ``calisma.jsonl``    her çalışmanın özeti (kaç kayıt, hangi kaynak erişilemedi)
 
@@ -26,7 +28,8 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
-KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro")  # kadro: scripts/ilk11_guncelle.py
+KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
+         "nesine")
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
@@ -412,6 +415,10 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     lines = [f"# {title}", ""]
     lines.append(f"Kayıtlı maç: {len(ids)}, sonucu doğrulanan: {n}, sonuç bekleyen ya da ESPN'de bulunamayan: "
                  f"{len(ids) - n}. Seçim: {len(picks)}.")
+    if n:
+        with_ht = sum(1 for j in rows if j.ht is not None)
+        lines.append(f"İlk yarı skoru doğrulanan: {with_ht}/{n} (İY, İY/MS ve yarı seçimleri yalnız bunlarda "
+                     "sonuçlanır).")
     if calisma:
         nes_fail = sum(1 for c in calisma if str(c.get("nesine") or "").startswith("hata"))
         espn_fail = sum(1 for c in calisma if c.get("espn_hata"))
@@ -526,7 +533,8 @@ def _pick_section(picks: Sequence[Mapping[str, Any]]) -> list[str]:
 
 
 TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en güvenli tercih",
-           "motor_deger": "Motor değerli seçimi (≥ %3 avantaj)"}
+           "motor_deger": "Motor değerli seçimi (≥ %3 avantaj)",
+           "yari_deger": "Yarı Motoru değerli seçimi (İY, İY/MS; ≥ %3 avantaj)"}
 
 
 def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:

@@ -99,9 +99,16 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
    (Pinnacle önce, yoksa borsa), Kapanış ve Yarı Motoru olasılıkları zaman damgası ve kod sürümüyle yazılır. 2.5 fiyatı
    olmayan maçta yalnız sonuç pazarları (bölüm 2 kuralı). Kayıtlı maçın fiyatı değiştikçe yeni fiyat satırı eklenir;
    başlamadan önceki son satır kapanış fiyatıdır. Nesine bülteni okunabilirse değer listesi, maç başına en güvenli tercih
-   ve motorun değerli seçimi alınan oranla yazılır; okunamazsa nedeni `calisma.jsonl`'a düşer.
+   ve motorun değerli seçimi alınan oranla yazılır; okunamazsa nedeni `calisma.jsonl`'a düşer. Eşleşen maçın Nesine
+   oranları (MS, 2,5, İY, İY/MS) motorun aynı andaki olasılığı, adil oranı ve EV'siyle, oran değiştikçe
+   `nesine.jsonl`'a eklenir; İY ve İY/MS'te Yarı Motoru'nun ≥ %3 avantaj gördüğü seçimler `yari_deger` türüyle seçimlere
+   girer. İY ve İY/MS pazarları bülten kimliğiyle değil oranlarla tanınır (İY/MS'in maç sonu toplamı Nesine MS'ini,
+   İY'nin olasılıkları İY/MS'in ilk yarı toplamını tutmalı); seçilen kimlik satıra, bültendeki 3 ve 9 seçenekli
+   pazarlar `calisma.jsonl`'a yazılır. Her çalışmada `reports/ileri_kayit/son_oranlar.json` baştan yazılır: 24 saat
+   içinde başlayacak her maçın güncel açık oranları ve pazarların açık/kapalı durumu.
 2. **sonuc:** başlamasının üstünden 2,5 saat geçen maçlar ESPN'de ad + başlama saatiyle eşlenir; doğrulanmış 90 dakika
-   skoru (ve doğrulanabildiyse ilk yarı) yazılır.
+   skoru (ve doğrulanabildiyse ilk yarı) yazılır. İY, İY/MS ve `yari_deger` seçimleri yalnız ilk yarısı doğrulanan
+   maçlarda sonuçlanır; `GENEL.md` kaç maçta ilk yarının doğrulandığını yazar.
 3. **ozet:** `reports/ileri_kayit/GENEL.md` ve `haftalik/<yıl>-H<hafta>.md`: pazar bazında isabet, Brier, log-loss,
    kapanış piyasasıyla kıyas, kalibrasyon bantları, seçimlerde kapanışa göre CLV ve sabit 1 birimlik sanal kâr/zarar.
    300 maçtan azsa "örneklem küçük" uyarısı ve ±%95 aralıklar.
