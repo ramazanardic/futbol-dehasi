@@ -42,11 +42,12 @@ class MatchForecastInput:
     league: str = ""
     home_xg: float | None = None
     away_xg: float | None = None
-    rho: float = -0.10
+    # Score-grid shape. The final grid is raked to the fused 1X2, so the low-score correction no longer has to
+    # produce the draw; on 2023+ closing prices rho 0 with a 0.30 bivariate-Poisson share gave the lowest
+    # correct-score log-loss (reports/research/motor_denetimi.md). A fitted Dixon-Coles model's rho still wins.
+    rho: float = 0.0
     bivariate_lambda3: float = 0.10
-    # Share of the bivariate-Poisson matrix in the final score grid; 0.35 -> 0.60 lowered the correct-score
-    # log-loss on 2023+ closing prices (reports/research/motor_denetimi.md).
-    bivariate_weight: float = 0.60
+    bivariate_weight: float = 0.30
     neutral: bool = False
     home_promoted: bool = False
     away_promoted: bool = False
@@ -132,7 +133,7 @@ def _reconcile_lambdas_to_1x2(
     rho: float,
     bivariate_lambda3: float = 0.10,
     bivariate_diag_inflation: float = 0.02,
-    bivariate_weight: float = 0.60,
+    bivariate_weight: float = 0.30,
 ) -> tuple[float, float]:
     """Shift (lam_h, lam_a) while preserving total goals so blended DC+BP 1X2 aligns with consensus."""
     total = max(0.3, lam_h + lam_a)

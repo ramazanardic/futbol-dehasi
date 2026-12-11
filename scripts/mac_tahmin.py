@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--league", default="", help="Lig adı")
     ap.add_argument("--home-xg", type=float, default=None, help="Ev sahibi temel xG")
     ap.add_argument("--away-xg", type=float, default=None, help="Deplasman temel xG")
-    ap.add_argument("--rho", type=float, default=-0.10, help="Dixon-Coles düşük skor korelasyonu")
+    ap.add_argument("--rho", type=float, default=MatchForecastInput.rho, help="Dixon-Coles düşük skor korelasyonu")
     ap.add_argument("--neutral", action="store_true", help="Tarafsız saha")
     ap.add_argument("--home-elo", type=float, default=None, help="Ev sahibi ClubElo puanı")
     ap.add_argument("--away-elo", type=float, default=None, help="Deplasman ClubElo puanı")

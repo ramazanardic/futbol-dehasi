@@ -139,3 +139,33 @@ def test_open_matchday_uses_played_match_prices_for_unpriced_fixtures():
     forecast = next(v for v in out["fixtures"][0].values() if isinstance(v, dict) and "sources" in v)
     assert "market_ratings" in forecast["sources"]
     assert forecast["1x2"]["home"] > forecast["1x2"]["away"]
+
+
+def test_score_grid_keeps_the_fused_1x2_and_over25():
+    """Two goal rates cannot hit three outcome probabilities; the raked grid must reproduce them exactly."""
+    from quantfoot.models.probability_fusion import devig_power
+    from quantfoot.predictor import MatchForecastInput, _rake_matrix, predict_match
+
+    odds, ou = (2.10, 3.40, 3.80), (1.90, 1.95)
+    res = predict_match(MatchForecastInput(home="H", away="A", home_xg=1.5, away_xg=1.1,
+                                           sharp_1x2_odds=odds, sharp_ou25_odds=ou, market_weight=0.97))
+    mkt = devig_power(odds)
+    final = res["markets"]["1x2"]
+    assert abs(final["draw"] - mkt[1]) < 0.002          # the price's draw survives (was 0.274 against 0.283)
+    assert abs(final["home"] - mkt[0]) < 0.005
+    assert abs(res["markets"]["over_under"]["2.5"]["over"] - devig_power(ou)[0]) < 0.01
+
+    grid = [[0.1, 0.05, 0.02], [0.1, 0.2, 0.05], [0.1, 0.2, 0.18]]
+    raked = _rake_matrix(grid, (0.5, 0.3, 0.2), 0.4)
+    home = sum(raked[h][a] for h in range(3) for a in range(3) if h > a)
+    draw = sum(raked[h][a] for h in range(3) for a in range(3) if h == a)
+    over = sum(raked[h][a] for h in range(3) for a in range(3) if h + a >= 3)
+    assert abs(home - 0.5) < 1e-6 and abs(draw - 0.3) < 1e-6 and abs(over - 0.4) < 1e-6
+
+
+def test_half_time_grid_has_no_low_score_correction():
+    from quantfoot.models.xg_dixon_coles import derive_match_markets
+
+    with_rho = derive_match_markets(1.4, 1.1, rho=-0.10)["first_half"]["1x2"]["draw"]
+    without = derive_match_markets(1.4, 1.1, rho=0.0)["first_half"]["1x2"]["draw"]
+    assert abs(with_rho - without) < 1e-12          # half-time ignores the full-time rho
