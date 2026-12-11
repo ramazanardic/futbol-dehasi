@@ -100,9 +100,13 @@ class Espn:
             return slim
         return None
 
-    def team_history(self, league: str, team_id: str, before: dt.datetime) -> list[list[tuple]]:
-        """Takımın ``before`` öncesi son 10 lig maçındaki ilk 11'leri, en eskiden en yeniye."""
+    def team_history(self, league: str, team_id: str, before: dt.datetime) -> list[list[tuple]] | None:
+        """Takımın ``before`` öncesi son 10 lig maçındaki ilk 11'leri, en eskiden en yeniye.
+
+        Fikstür okunamazsa (ağ hatası) None: "geçmiş yetersiz" diye kalıcı kayda geçmesin, sonraki turda denensin."""
         schedule = self.get(f"{ESPN}/{league}/teams/{team_id}/schedule")
+        if schedule is None:
+            return None
         out = []
         for eid in reversed(M.completed_league_events(schedule, before)):
             st = self.past_starters(eid)
@@ -173,6 +177,9 @@ def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.date
     miss = {}
     for side in ("home", "away"):
         hist = espn.team_history(league, st[side]["team_id"], ko) if league and st[side]["team_id"] else []
+        if hist is None:  # ESPN geçici olarak okunamadı: satır yazılmaz, maç sonraki turda yeniden denenir
+            print(f"{rec['home']} - {rec['away']}: takım geçmişi okunamadı, sonraki turda denenecek", file=sys.stderr)
+            return None
         miss[side] = M.missing_regulars(hist, st[side]["xi"])
     seen = M.lineup_time(IK.iso(now), rec["kickoff_utc"])
     u = M.update_forecast(price["x12"], price.get("ou25"), miss["home"], miss["away"],

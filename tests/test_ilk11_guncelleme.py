@@ -176,6 +176,32 @@ def test_script_waits_when_lineup_missing_or_price_late(tmp_path, monkeypatch):
     assert len(rows) == 1 and not rows[0]["uygulandi"] and rows[0]["once"] == rows[0]["sonra"]
 
 
+def test_espn_outage_is_retried_not_recorded_as_short_history(tmp_path, monkeypatch):
+    # Takım fikstürü okunamayınca eskiden "geçmiş yetersiz" satırı yazılıyor ve maç bir daha denenmiyordu.
+    mod = _script()
+    mod._ISLENEN.clear()
+    monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
+
+    class Down(FakeEspn):
+        def team_history(self, league, team_id, before):
+            return None
+
+    led = _ledger(tmp_path)
+    args = argparse.Namespace(kok=led.root, cikti=tmp_path / "c", ufuk=100, defter=True)
+    now = dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc)
+    assert mod.run_once(args, espn=Down(), now=now, load_refs=lambda: None) == []
+    assert led.read("kadro") == []
+    rows = mod.run_once(args, espn=FakeEspn(), now=now + dt.timedelta(minutes=15), load_refs=lambda: None)
+    assert len(rows) == 1 and rows[0]["uygulandi"]
+
+
+def test_espn_team_history_none_when_schedule_unreadable(tmp_path):
+    mod = _script()
+    espn = mod.Espn(cache=tmp_path, session=object(), pause=0)
+    espn.get = lambda url, **kw: None
+    assert espn.team_history("eng.1", "1", dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)) is None
+
+
 def test_far_matches_are_not_candidates(tmp_path):
     mod = _script()
     mod._ISLENEN.clear()

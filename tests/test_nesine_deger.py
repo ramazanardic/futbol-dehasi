@@ -89,6 +89,15 @@ def test_pinnacle_preferred_over_exchange():
     assert {r["sharp_source"] for r in rows} == {"Pinnacle (TheOddsAPI)"}
 
 
+def test_stale_pinnacle_does_not_hide_fresh_exchange_price():
+    # Eski Pinnacle satırı ad/kaynak sırasıyla önce seçilip yaşı yüzünden atılınca maç tümden kayboluyordu.
+    m = nd.parse_prebulten(_payload())
+    old = _ref(fetched_utc="2026-12-11T08:00:00+00:00")  # 26 saat önce
+    fresh = _ref(source="Smarkets (borsa)", fetched_utc="2026-12-12T09:50:00+00:00")
+    rows = nd.value_bets(m, [old, fresh], now=NOW)
+    assert rows and {r["sharp_source"] for r in rows} == {"Smarkets (borsa)"}
+
+
 def test_fetch_reports_http_error(monkeypatch):
     class R:
         status_code = 403

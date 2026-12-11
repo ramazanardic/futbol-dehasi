@@ -159,12 +159,17 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
         run["keskin_hata"] = []
     else:
         refs, run["keskin_hata"] = taze_fiyatlar(args.pencere)
+        if not args.simdi:
+            # Borsa fiyatları çekildikleri anın saatini taşır; tur saati çekimden önce alınırsa hepsi "gelecekte"
+            # görünür ve taze sayılmaz (hiç uyarı çıkmaz). Saat çekimden sonra yenilenir.
+            now = dt.datetime.now(dt.timezone.utc)
+            run["kayit_utc"] = IK.iso(now)
     ledger = IK.Ledger(args.kok)
     onceki = ledger.read("uyari")
     sent = {str(u.get("anahtar")) for u in onceki if u.get("anahtar")}
     dislanan = dislanan_ligler(args.rapor / "lig_karnesi.json")
     rows = NU.adaylar(bulten, refs, now, esik=args.esik, pencere_h=args.pencere, dislanan=dislanan,
-                      gun_kullanilan=_gun_kullanilan(onceki))
+                      gun_kullanilan=_gun_kullanilan(onceki), haric=sent)
     run.update(nesine_mac=len(bulten), keskin=len(refs), aday=len(rows), dislanan_lig=sorted(dislanan))
 
     gh = None

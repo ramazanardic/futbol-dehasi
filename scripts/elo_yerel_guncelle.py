@@ -3,11 +3,11 @@
 api.clubelo.com GitHub sunucularından gelen bağlantıyı kabul etmiyor (11 Ara ölçümü: 80 ve 443'te bağlantı zaman
 aşımı), bu yüzden data/global_odds/latest/clubelo.csv hiç oluşmadı ve tahminler arşivden hesaplanan yerel Elo'yu
 kullanıyor (``elo_context.fetch_clubelo_ratings`` -> ``load_local_elo_fallback``). Arşiv elle güncellendiği için bu
-tablo eskiyordu. Bu betik ``through_date``'ten dünkü güne kadar her gün için ESPN'in herkese açık scoreboard'ını bir
-kez okur (scripts/arsiv_espn_tara.py ile aynı uç nokta) ve sonuçları aynı Elo kuralıyla uygular. Okunamayan ilk günde
-durur, böylece ``through_date`` hep kesintisiz kalır. global-odds iş akışı günde bir çalıştırır.
+tablo eskiyordu. Bu betik ``through_date``'ten bütün maçları bitmiş son güne (``KAPANIS_SAAT``) kadar her gün için
+ESPN'in herkese açık scoreboard'ını bir kez okur (scripts/arsiv_espn_tara.py ile aynı uç nokta) ve sonuçları aynı Elo
+kuralıyla uygular. Okunamayan ilk günde durur, böylece ``through_date`` hep kesintisiz kalır. global-odds iş akışı günde bir çalıştırır.
 
-    python scripts/elo_yerel_guncelle.py            # through_date'ten dünkü güne
+    python scripts/elo_yerel_guncelle.py            # through_date'ten bitmiş son güne
     python scripts/elo_yerel_guncelle.py --gun 10   # en fazla son 10 gün
 """
 
@@ -33,6 +33,10 @@ from quantfoot.data.elo_context import advance_local_elo  # noqa: E402
 FALLBACK = ROOT / "data" / "clubelo_fallback.json"
 LEAGUES = ROOT / "data" / "arsiv" / "espn_ligler.csv"
 MAX_DAYS = 30
+# ESPN günü ABD (Doğu) saatiyle: bir günün son maçları ertesi gün ~03:00-06:00 UTC'de biter ve scoreboard bitmemiş
+# maçları vermez. Gün, bitişinden bu kadar saat sonra (ertesi gün 09:00 UTC) okunur; 02:00 UTC'deki çalıştırma dünkü
+# günü okuyup ``through_date``'i ilerletirse o gece süren maçlar bir daha hiç uygulanmazdı.
+KAPANIS_SAAT = 9
 
 
 def espn_leagues(path: Path = LEAGUES) -> dict[str, tuple[str, str]]:
@@ -40,14 +44,23 @@ def espn_leagues(path: Path = LEAGUES) -> dict[str, tuple[str, str]]:
         return {r["id"]: (r["slug"], r["ad"]) for r in csv.DictReader(fh)}
 
 
-def due_days(through: str, today: dt.date, max_days: int = MAX_DAYS) -> list[dt.date]:
+def due_days(through: str, now: dt.date | dt.datetime, max_days: int = MAX_DAYS,
+             kapanis_saat: float = KAPANIS_SAAT) -> list[dt.date]:
+    """Okunacak günler. ``now`` saat ise yalnız bütün maçları bitmiş günler (gün sonu + ``kapanis_saat``);
+    yalın tarih ise o tarihten önceki her gün."""
+    if isinstance(now, dt.datetime):
+        end = (now.astimezone(dt.timezone.utc) - dt.timedelta(hours=24 + kapanis_saat)).date() + dt.timedelta(days=1)
+        today = now.astimezone(dt.timezone.utc).date()
+    else:
+        end = today = now
     start = dt.date.fromisoformat(through) + dt.timedelta(days=1)
     start = max(start, today - dt.timedelta(days=max_days))
-    return [start + dt.timedelta(days=i) for i in range((today - start).days)]
+    return [start + dt.timedelta(days=i) for i in range((end - start).days)]
 
 
-def run(path: Path = FALLBACK, today: dt.date | None = None, max_days: int = MAX_DAYS, get_day=None) -> dict:
-    today = today or dt.datetime.now(dt.timezone.utc).date()
+def run(path: Path = FALLBACK, today: dt.date | dt.datetime | None = None, max_days: int = MAX_DAYS,
+        get_day=None) -> dict:
+    today = today or dt.datetime.now(dt.timezone.utc)
     payload = json.loads(path.read_text(encoding="utf-8"))
     through = str(payload.get("through_date") or "")
     if not through:
