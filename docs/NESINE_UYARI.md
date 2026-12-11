@@ -12,6 +12,10 @@ Nesine oranları borsalara göre geç değişir. İş, 8 saat içinde başlayaca
 4. Miktar çeyrek Kelly'dir (`strategy/bahis_miktari.py`): seçim/maç kasanın en çok %2'si, gün toplamı %10.
    Gün içinde daha önce gönderilen uyarılar günlük tavandan düşülür.
 
+Nesine bülteni ya da iki borsanın fiyatı okunamayan, bildirimi gönderilemeyen tur başarısız sayılır. Bir
+çalıştırmada (yaklaşık 5 saat, 32 tur) 3 tur başarısız olursa iş GitHub'da kırmızı biter; döngü yine sonuna kadar sürer
+ve kendini yeniden başlatır.
+
 Aynı maç + aynı seçim için bir kez uyarır (`data/ileri_kayit/<YYYY-AA>/uyari.jsonl` defteri ve konu yorumundaki
 gizli işaret). Uyarı satırları ileri kayıtta `uyari` türüyle sonuçlanır; kapanışa göre CLV'leri `GENEL.md` ve
 `LIGLER.md`'de görünür.

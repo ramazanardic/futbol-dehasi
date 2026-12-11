@@ -233,17 +233,29 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
+def tur_sorunlari(run: dict[str, Any]) -> list[str]:
+    """Turun işini yapamadığı durumlar: bildirim gönderilemedi ya da hiç borsa fiyatı alınamadı (uyarı çıkamaz)."""
+    out = [str(h) for h in run.get("hata") or []]
+    if run.get("keskin_hata") and not run.get("keskin"):
+        out.append("borsa fiyatı alınamadı: " + "; ".join(run["keskin_hata"]))
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
+    """Tur işini yapamazsa 1 döner (iş akışı başarısız turları sayar ve iş kırmızı biter)."""
     args = build_parser().parse_args(argv)
     now = IK.utc(args.simdi) if args.simdi else dt.datetime.now(dt.timezone.utc)
     try:
         run = tur(args, now)
-    except RuntimeError as exc:  # Nesine erişilemedi: bu tur atlanır
+    except RuntimeError as exc:  # Nesine erişilemedi: bu tur atlanır, sonraki turda yeniden denenir
         print(json.dumps({"kayit_utc": IK.iso(now), "hata": str(exc)[:300]}, ensure_ascii=False))
-        print(f"::warning::Nesine bülteni okunamadı: {str(exc)[:200]}")
-        return 0
+        print(f"::error title=nesine-uyari::Nesine bülteni okunamadı: {str(exc)[:200]}")
+        return 1
     print(json.dumps(run, ensure_ascii=False, indent=1))
-    return 0
+    sorun = tur_sorunlari(run)
+    for s in sorun:
+        print(f"::error title=nesine-uyari::{s[:300]}")
+    return 1 if sorun else 0
 
 
 if __name__ == "__main__":

@@ -266,3 +266,16 @@ def test_jong_teams_match_transfermarkt_u21_names_and_never_the_first_team(tmp_p
     assert G.match_tm_clubs("Ajax", "FC Dordrecht", tm)["ev"] == "Ajax Amsterdam"  # first team stays first team
     assert G.best_team("Jong Ajax", {"Ajax Amsterdam": {}}) is None
     assert fa.tm_reserve_name("Jong Ajax") == "Jong Ajax" and fa.tm_reserve_name("Sparta U23") == "Sparta II"
+
+
+def test_main_exits_nonzero_when_a_stage_failed_but_still_writes_report(tmp_path, monkeypatch):
+    def fake_stages(ctx, *a, **k):
+        return [G.Stage("mac_listesi", "tamam", ""), G.Stage("deger", "hata", "RuntimeError: Nesine kapalı")]
+
+    written = []
+    monkeypatch.setattr(G, "run_stages", fake_stages)
+    monkeypatch.setattr(G, "st_rapor", lambda ctx, stages: written.append(stages) or (tmp_path / "rapor.md"))
+    assert G.main(["--git-yok", "--cikti", str(tmp_path)]) == 1 and written
+
+    monkeypatch.setattr(G, "run_stages", lambda ctx, *a, **k: [G.Stage("mac_listesi", "tamam", "")])
+    assert G.main(["--git-yok", "--cikti", str(tmp_path)]) == 0

@@ -197,3 +197,21 @@ def test_already_sent_alert_does_not_eat_the_day_cap_twice():
     [new] = NU.adaylar(bulten, refs, NOW, gun_kullanilan=used, haric={sent_key})
     assert NU.anahtar(new) != sent_key
     assert new["miktar_pay"] == min(rows[1]["miktar_pay"], 0.015)
+
+
+def test_round_problems_make_the_step_fail():
+    assert S.tur_sorunlari({"keskin": 5, "keskin_hata": ["smarkets: Timeout"]}) == []  # öbür borsa çalıştı
+    assert S.tur_sorunlari({"keskin": 0, "keskin_hata": []}) == []  # pencerede maç yok
+    assert S.tur_sorunlari({"keskin": 0, "keskin_hata": ["smarkets: x", "matchbook: y"]})
+    assert S.tur_sorunlari({"keskin": 3, "keskin_hata": [], "hata": ["github: HTTP 502"]}) == ["github: HTTP 502"]
+
+
+def test_main_returns_error_when_nesine_unreachable(monkeypatch, capsys):
+    def down(*a, **k):
+        raise RuntimeError("HTTP 403")
+
+    monkeypatch.setattr(S, "tur", down)
+    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00"]) == 1
+    assert "::error" in capsys.readouterr().out
+    monkeypatch.setattr(S, "tur", lambda args, now: {"keskin": 4, "keskin_hata": [], "aday": 0})
+    assert S.main(["--simdi", "2026-12-11T14:00:00+00:00"]) == 0
