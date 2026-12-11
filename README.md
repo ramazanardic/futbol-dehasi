@@ -11,7 +11,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 - **Kulüp Elo'su, Şut xG ve Yerel Sakatlık/Kadro Katmanı (`src/quantfoot/data/shot_xg_lineup.py`, `src/quantfoot/data/elo_context.py`):** Çapraz lig Elo köprüsü (Club Elo GitHub sunucularına kapalı olduğu için arşivden kurulan ve ESPN sonuçlarıyla her gün ilerletilen yerel Elo, `data/clubelo_fallback.json`), StatsBomb/Understat/ESPN açık veri adaptörleri.
 - **Otomatik OOS Kalibreli Log-Havuzu Füzyonu & Belirsizlik (`src/quantfoot/models/probability_fusion.py`, `src/quantfoot/evaluation/walk_forward.py`):** Her ligde sıfır sızıntılı kronolojik walk-forward artıklarından otomatik öğrenilen model ağırlıkları ve Sıcaklık Ölçekleme ($T$), Power marj arındırma, 20 büro piyasa füzyonu, RPS / Log-Loss / Brier / ECE kıyaslaması ve Shannon entropi güven profili.
 - **Kapanış ve Yarı Motoru (`src/quantfoot/models/kapanis_motoru.py`, `src/quantfoot/models/yari_motoru.py`):** 1X2 ve 2.5 Alt/Üst fiyatı olan maçlarda skor tablosunu yalnız fiyattan kurar; tam maç pazarları, İY/MS, devre skorları, iki yarıda KG ve 5.5 Üst buradan gelir. Fiyatı olmayan maçlarda ilk motor (`predictor.py`) kullanılır.
-- **Canlı Fikstürler, Open-Matchday (100+ Lig) & Web Terminali (`src/quantfoot/data/live_fixtures.py`, `src/quantfoot/data/open_matchday.py`, `src/quantfoot/predictor.py`, `server.js`, `terminal/`):** 11 majör lig canlı ESPN bülteni + `oladeeayo/open-matchday` 100+ lig günlük CSV (sonuçlar, şut tabanlı proxy xG, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart beklentileri) ile tam sezon 5-model eğitimi ve tahmini.
+- **Canlı Fikstürler ve Open-Matchday (100+ Lig) (`src/quantfoot/data/live_fixtures.py`, `src/quantfoot/data/open_matchday.py`, `src/quantfoot/predictor.py`):** 11 majör lig canlı ESPN bülteni + `oladeeayo/open-matchday` 100+ lig günlük CSV (sonuçlar, şut tabanlı proxy xG, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart beklentileri) ile tam sezon 5-model eğitimi ve tahmini.
 
 ## Ölçülen Performans
 [`reports/research/model_vs_piyasa.md`](reports/research/model_vs_piyasa.md): 22 lig, 2023/24–2024/25, 15.477 maç; her model kronolojik walk-forward ile Pinnacle kapanışına karşı (RPS, log-loss, eşleştirilmiş bootstrap, havuzlama testi). Aynı rapor, keskin fiyat varken füzyonda modele verilecek ağırlığı da ölçer: açılış fiyatına model eklemek tahmini iyileştirmiyor, bu yüzden `FusionConfig.market_weight = 0.90`. Yeniden üretmek için: `PYTHONPATH=src python3 scripts/model_piyasa_karsilastirma.py`.
@@ -54,9 +54,6 @@ make open-matchday LEAGUE=TUR_1_super-lig
 
 # Gerçek sezon verisi üzerinde kronolojik walk-forward backtest (ör. Premier League)
 make open-matchday-backtest LEAGUE=ENG_1_premier-league
-
-# Web Terminali & REST API (http://localhost:3000/terminal/)
-npm start
 
 # Tüm testler
 make test

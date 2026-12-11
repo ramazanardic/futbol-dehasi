@@ -16,7 +16,6 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `kadro_haber.py`: yeni sakat/cezalı haberi ve fiyatın haberden önce mi alındığı.
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
 - `open_matchday_tahmin.py`: Open-Matchday 100+ ligden birini eğitip fikstür tahmini veya backtest (`make open-matchday`).
-- `api_bridge.py`: `server.js` ile Python motoru arasındaki JSON köprüsü.
 - `tahmin_zaman_damgasi.py`: tahmin makbuzu hazırlar/doğrular (ağ kullanmaz).
 - `post_lineup_recheck.py`: ilk 11 açıklandıktan sonra kupon kontrolü (seçimleri değiştirmez).
 

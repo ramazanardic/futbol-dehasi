@@ -432,34 +432,6 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
                     dead.append(f"{md.relative_to(ROOT)} -> {target}")
         self.assertEqual(dead, [])
 
-    def test_api_bridge_rejects_non_finite_values_and_clamps_limit(self) -> None:
-        spec = importlib.util.spec_from_file_location("api_bridge_mod", ROOT / "scripts" / "api_bridge.py")
-        assert spec is not None and spec.loader is not None
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-
-        for bad in ("NaN", "Infinity", "-Infinity", float("nan"), float("inf")):
-            with self.assertRaises(ValueError):
-                mod._opt_float(bad, 0.05, 8.0)
-
-        with self.assertRaises(ValueError):
-            mod.handle_predict(
-                {"home": "A", "away": "B", "home_xg": "NaN", "away_xg": 1.1}
-            )
-        with self.assertRaises(ValueError):
-            mod.handle_predict(
-                {
-                    "home": "A",
-                    "away": "B",
-                    "home_xg": 1.4,
-                    "away_xg": 1.1,
-                    "sharp_1x2_odds": ["NaN", 3.4, 4.2],
-                }
-            )
-        ok = mod.handle_predict({"home": "A", "away": "B", "home_xg": 1.4, "away_xg": 1.1})
-        serialized = json.dumps(ok, ensure_ascii=False, allow_nan=False)
-        self.assertIn('"match": "A - B"', serialized)
-
     def test_walk_forward_uses_default_config_and_beta_calibrator_handles_non_finite(self) -> None:
         import inspect
         from quantfoot.config import DEFAULT_CONFIG

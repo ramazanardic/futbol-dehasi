@@ -47,21 +47,6 @@ jobs:
       - name: Verify tests did not modify tracked files
         run: git diff --exit-code HEAD
 
-  js-tests:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Install JS dependencies
-        run: npm install --no-audit --no-fund
-      - name: Lint and test JS/server
-        run: |
-          npm run lint
-          npm test
-
   repo-size:
     runs-on: ubuntu-latest
     timeout-minutes: 3
