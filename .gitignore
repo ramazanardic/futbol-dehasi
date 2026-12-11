@@ -41,6 +41,8 @@ reports/DURUM.md
 data/soccerdata/
 
 # Legacy local AI workspace outputs stay private and untracked if generated locally.
+# Exception: four raw bulletin snapshots (21-22 Nov, ~43 MB, ~4 MB compressed) are already tracked. They stay:
+# untracking them would delete them from every clone on the next pull and would not shrink history.
 tahminler/
 
 # ESPN responses cached by scripts/derin_arastirma.py
