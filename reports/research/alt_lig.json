@@ -1,0 +1,87 @@
+{
+ "üst": {
+  "ligler": [
+   "D1",
+   "E0",
+   "F1",
+   "I1",
+   "SP1"
+  ],
+  "n_test": 5466,
+  "logloss_pinnacle_erken": 0.96608,
+  "logloss_pinnacle_kapanis": 0.96382,
+  "birlesim_farki": [
+   -4e-05,
+   0.00103
+  ],
+  "pinnacle_marj_medyan": 0.0338,
+  "deger_n": 1189,
+  "deger_getiri": [
+   -0.0279,
+   0.095
+  ],
+  "deger_clv": [
+   0.0282,
+   0.0062
+  ]
+ },
+ "orta": {
+  "ligler": [
+   "B1",
+   "E1",
+   "G1",
+   "N1",
+   "P1",
+   "SC0",
+   "T1"
+  ],
+  "n_test": 5861,
+  "logloss_pinnacle_erken": 0.96237,
+  "logloss_pinnacle_kapanis": 0.95671,
+  "birlesim_farki": [
+   0.00153,
+   0.00117
+  ],
+  "pinnacle_marj_medyan": 0.0398,
+  "deger_n": 739,
+  "deger_getiri": [
+   -0.0338,
+   0.129
+  ],
+  "deger_clv": [
+   0.0212,
+   0.0083
+  ]
+ },
+ "alt": {
+  "ligler": [
+   "D2",
+   "E2",
+   "E3",
+   "EC",
+   "F2",
+   "I2",
+   "SC1",
+   "SC2",
+   "SC3",
+   "SP2"
+  ],
+  "n_test": 4788,
+  "logloss_pinnacle_erken": 1.04101,
+  "logloss_pinnacle_kapanis": 1.03777,
+  "birlesim_farki": [
+   0.00095,
+   0.00121
+  ],
+  "pinnacle_marj_medyan": 0.0413,
+  "deger_n": 852,
+  "deger_getiri": [
+   0.0703,
+   0.1018
+  ],
+  "deger_clv": [
+   0.0222,
+   0.0054
+  ]
+ }
+}
