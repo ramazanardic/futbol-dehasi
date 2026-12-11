@@ -208,6 +208,33 @@ def _log_pool_consensus_x12(books: dict[str, list[float]]) -> tuple[list[float],
     return [round(1.0 / max(c, 1e-6), 4) for c in cons], round(max_gap, 4)
 
 
+def _sane(odds: list[float]) -> bool:
+    """Bozuk (ince piyasa) fiyatı ele: toplam ters oran 0,97–1,12 arasında mı. Sınırlar
+    ``quantfoot.markets.nesine_deger.MARJ_ALT/MARJ_UST`` ile aynı; bu iş paketi kurmadan çalıştığı için burada yazılı
+    (tests/test_fetch_global_odds.py ikisinin eşit kaldığını denetler)."""
+    try:
+        vals = [float(o) for o in odds]
+    except (TypeError, ValueError):
+        return False
+    return all(math.isfinite(v) and v > 1.0 for v in vals) and 0.97 <= sum(1.0 / v for v in vals) <= 1.12
+
+
+def fd_price_time(last_modified: str | None, now: dt.datetime | None = None) -> str:
+    """football-data satırlarının fiyat zamanı: dosyanın Last-Modified başlığı (oranlar dosya güncellenirken
+    toplanır). Önceden indirme anı yazılıyordu; cuma günü toplanmış fiyat pazar günü "taze" görünüyordu. Başlık
+    yoksa ya da okunamazsa indirme anı (eski davranış)."""
+    import email.utils
+
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try:
+        t = email.utils.parsedate_to_datetime(last_modified) if last_modified else None
+    except (TypeError, ValueError):
+        t = None
+    if t is None or t.tzinfo is None or t > now:
+        t = now
+    return t.astimezone(dt.timezone.utc).isoformat(timespec="seconds")
+
+
 def football_data() -> list[dict]:
     refs = []
     for name, url in FD_FILES.items():
@@ -220,6 +247,7 @@ def football_data() -> list[dict]:
             continue
         text = r.content.decode("utf-8-sig", errors="replace")
         (OUT / name).write_text(text, encoding="utf-8")
+        stamp = fd_price_time((getattr(r, "headers", None) or {}).get("Last-Modified"))
         rows = list(csv.DictReader(io.StringIO(text)))
         LOG["counts"][name] = len(rows)
         LOG["samples"][name] = {"columns": list(rows[0].keys()) if rows else [], "first": rows[0] if rows else None}
@@ -239,7 +267,7 @@ def football_data() -> list[dict]:
             x12, source = None, None
             for prefix, label in (("PS", "Pinnacle (football-data)"), ("P", "Pinnacle (football-data)"),
                                   ("BFE", "Betfair Borsası (football-data)")):
-                if prefix in books_x12:
+                if prefix in books_x12 and _sane(books_x12[prefix]):
                     x12, source = books_x12[prefix], label
                     break
             if x12 is None:
@@ -250,7 +278,7 @@ def football_data() -> list[dict]:
             ou = None
             for prefix in ("P", "BFE"):
                 over, under = _f(row, f"{prefix}>2.5"), _f(row, f"{prefix}<2.5")
-                if over and under:
+                if over and under and _sane([over, under]):
                     ou = [2.5, [over, under]]
                     break
             ah = None
@@ -268,7 +296,7 @@ def football_data() -> list[dict]:
                     "home": home,
                     "away": away,
                     "kickoff_utc": ko,
-                    "fetched_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                    "fetched_utc": stamp,
                     "x12": x12,
                     "ou": ou,
                     "ah": ah,

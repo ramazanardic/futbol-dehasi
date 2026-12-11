@@ -132,7 +132,7 @@ def _events(day):
 
 def _value_payload():
     o9, o3 = _half_odds()
-    o9[6] = round(o9[6] * 1.8, 2)  # 2/1 Nesine'de motora göre çok yüksek
+    o9[6] = round(o9[6] * 1.3, 2)  # 2/1 Nesine'de motora göre yüksek (avantaj %5–50 arası)
     return _payload(iyms=o9, iy=o3)
 
 
@@ -142,7 +142,7 @@ def test_half_value_picks_settle_with_first_half_score(tmp_path, ht, tuttu):
     S.kaydet(led, _refs(), T0, nd.parse_prebulten(_value_payload()))
     yari = [p for p in led.read("secimler") if p["tur"] == "yari_deger"]
     assert any(p["secim"] == "İY/MS 2/1" for p in yari)
-    assert all(p["secim"].startswith("İY") and p["ev"] >= 0.03 for p in yari)
+    assert all(p["secim"].startswith("İY") and 0.05 <= p["ev"] < 0.5 for p in yari)
 
     def espn(_e):
         return {"completed": True, "status": "FT", "ft90": [2, 1], "ht": list(ht) if ht else None,

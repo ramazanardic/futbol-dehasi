@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.models.kapanis_motoru import MIN_ODDS, predict_from_odds, select_picks  # noqa: E402
+from quantfoot.models.kapanis_motoru import MIN_EDGE, MIN_ODDS, predict_from_odds, select_picks  # noqa: E402
 
 
 def _parse_offer(raw: str) -> tuple[str, float]:
@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pinnacle-ou25", nargs=2, type=float, metavar=("UST", "ALT"))
     ap.add_argument("--oran", action="append", type=_parse_offer, default=[], help="'Pazar=oran', tekrarlanabilir")
     ap.add_argument("--min-oran", type=float, default=MIN_ODDS)
-    ap.add_argument("--min-avantaj", type=float, default=0.03, help="değerli tercih için olasılık×oran−1 eşiği")
+    ap.add_argument("--min-avantaj", type=float, default=MIN_EDGE, help="değerli tercih için olasılık×oran−1 eşiği")
     args = ap.parse_args(argv)
 
     probs = predict_from_odds(args.pinnacle, args.pinnacle_ou25)
