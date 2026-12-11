@@ -49,6 +49,7 @@ from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
 from quantfoot.predictor import MatchForecastInput, predict_match
 
 OPEN_MATCHDAY_REPO = "oladeeayo/open-matchday"
+FIRST_ENGINE_NAME = "İlk motor (5 model)"
 OPEN_MATCHDAY_BRANCH = "master"
 OPEN_MATCHDAY_RAW_BASE = f"https://raw.githubusercontent.com/{OPEN_MATCHDAY_REPO}/{OPEN_MATCHDAY_BRANCH}"
 OPEN_MATCHDAY_SUMMARY_URL = f"{OPEN_MATCHDAY_RAW_BASE}/build_summary.json"
@@ -671,8 +672,13 @@ def forecast_from_league_data(
     auto_calibrate: bool = True,
     clubelo_ratings: dict[str, float] | None = None,
     use_local_absences: bool = True,
+    use_kapanis: bool = True,
 ) -> dict[str, Any]:
-    """Pure offline-testable trainer + forecaster for an open-matchday league bundle."""
+    """Pure offline-testable trainer + forecaster for an open-matchday league bundle.
+
+    A fixture with both a 1X2 and an over 2.5 price is priced by the Kapanış Motoru (``forecast.engine``);
+    the fitted models (first engine) still run for every fixture and price the ones without those prices.
+    """
     if len(observations) < 10:
         raise ValueError(f"Need at least 10 played matches to train league models (got {len(observations)})")
 
@@ -751,6 +757,7 @@ def forecast_from_league_data(
     out_fixtures: list[dict[str, Any]] = []
     elo_matched = 0
     absences_matched = 0
+    kapanis_count = 0
 
     for idx, fx in enumerate(upcoming, start=1):
         hp = profiles.get(fx.home)
@@ -797,6 +804,50 @@ def forecast_from_league_data(
         )
         cc = estimate_corners_and_cards(hp, ap, league_avgs)
         steam = steam_lookup.get(fx.match_id or "", [])
+        # 1X2 ve 2.5 Üst fiyatı olan maçta olasılıklar Kapanış Motoru'ndan; fiyatsız maç ilk motorda kalır.
+        kap = None
+        if use_kapanis and fx.sharp_1x2_odds and fx.over25_odds:
+            # numpy is imported here, not at module level, so the bridge's other commands keep working
+            # where only the standard library is installed.
+            from quantfoot.models.kapanis_site import kapanis_site_forecast
+
+            kap = kapanis_site_forecast(fx.sharp_1x2_odds, fx.over25_odds)
+        if kap is not None:
+            kapanis_count += 1
+            mk = kap["markets"]
+            shown = {
+                "engine": kap["engine"],
+                "lambda_home": kap["final_xg"]["home"],
+                "lambda_away": kap["final_xg"]["away"],
+                "1x2": kap["1x2"],
+                "market_1x2": kap["1x2"],
+                "first_engine_1x2": pred["calibrated_1x2"],
+                "xpts": mk["xpts"],
+                "market_edge_1x2": None,
+                "over_under": mk["over_under"],
+                "btts": mk["btts"],
+                "asian_handicap_home": mk["asian_handicap_home"],
+                "top_scores": mk["top_scores"][:5],
+                "matrix_5x5": mk["matrix_5x5"],
+                "first_half": mk["first_half"],
+                "ht_ft": mk["ht_ft"],
+            }
+        else:
+            shown = {
+                "engine": FIRST_ENGINE_NAME,
+                "lambda_home": pred["final_xg"]["home"],
+                "lambda_away": pred["final_xg"]["away"],
+                "1x2": pred["calibrated_1x2"],
+                "market_1x2": pred["market_1x2"],
+                "xpts": pred["xpts"],
+                "market_edge_1x2": pred["market_edge_1x2"],
+                "over_under": pred["markets"]["over_under"],
+                "btts": pred["markets"]["btts"],
+                "asian_handicap_home": pred["markets"]["asian_handicap_home"],
+                "top_scores": pred["markets"]["top_scores"][:5],
+                "matrix_5x5": pred["markets"]["matrix_5x5"],
+                "ht_ft": pred["markets"].get("ht_ft"),
+            }
 
         out_fixtures.append(
             {
@@ -863,23 +914,13 @@ def forecast_from_league_data(
                 if ap
                 else None,
                 "forecast": {
-                    "lambda_home": pred["final_xg"]["home"],
-                    "lambda_away": pred["final_xg"]["away"],
-                    "1x2": pred["calibrated_1x2"],
+                    **shown,
                     "fundamental_1x2": pred["fundamental_1x2"],
-                    "market_1x2": pred["market_1x2"],
-                    "xpts": pred["xpts"],
                     "model_components": pred["model_components"],
                     "ensemble_weights_used": pred["ensemble_weights_used"],
                     "ensemble_agreement": pred["ensemble_agreement"],
-                    "market_edge_1x2": pred["market_edge_1x2"],
                     "temperature": pred["temperature"],
                     "lineup_adjustment": pred["lineup_adjustment"],
-                    "over_under": pred["markets"]["over_under"],
-                    "btts": pred["markets"]["btts"],
-                    "asian_handicap_home": pred["markets"]["asian_handicap_home"],
-                    "top_scores": pred["markets"]["top_scores"][:5],
-                    "matrix_5x5": pred["markets"]["matrix_5x5"],
                     "uncertainty": pred["uncertainty"],
                     "corners_cards": cc,
                     "sources": pred["sources"],
@@ -888,7 +929,7 @@ def forecast_from_league_data(
         )
 
     return {
-        "source": f"open-matchday ({OPEN_MATCHDAY_REPO}) + QuantFoot Pro 5-Model",
+        "source": f"open-matchday ({OPEN_MATCHDAY_REPO}) + Kapanış Motoru / QuantFoot Pro 5-Model",
         "league_code": league_code,
         "league_name": league_name,
         "season": season,
@@ -903,6 +944,7 @@ def forecast_from_league_data(
         "absences_matched": absences_matched,
         "league_averages": league_avgs,
         "count": len(out_fixtures),
+        "kapanis_count": kapanis_count,
         "fixtures": out_fixtures,
     }
 
