@@ -21,3 +21,28 @@ Kullanıcı maç incelemesi/tahmini istediğinde analizden ÖNCE sakat ve cezal�
 3. `python scripts/sakat_cek.py --html-dir <klasör>` → `data/sakatlar/<lig>.json`. Ardından `--plan`'ı tekrar çalıştır: kadro sayfaları (oyuncu önemi: GK1/golcü/CORE) lig dosyalarından sonra belirlenir; onları da çekip aynı komutla içe aktar.
 4. Bu ligler dışındaki takımlar (ör. Avrupa kupalarında başka liglerden rakipler) için web'de güncel takım haberlerini ara; her sakat/cezalıyı kaynak ve zamanla yaz, bulunamayanı "bilinmiyor" bırak, asla uydurma.
 5. Analizde her maç için iki takımın eksiklerini (önemiyle) göster; `data/sakatlar` değişikliklerini commit et.
+
+## Maç tahmini ve tercih yanıtları
+
+Bu kurallar, depoya göre verilen tüm futbol analizi ve tercih yanıtlarının varsayılanıdır. Motorun saf olasılık hesabını değil, seçeneklerin filtrelenmesini ve sunulmasını düzenler.
+
+- Her zaman sade, anlaşılır Türkçe kullan. Her tercih için maçı, pazarı, seçimi, gerçek bülten oranını ve kontrol zamanını, model olasılığını ve varsa piyasa desteğini ayrı göster.
+- Önerilen her seçimin yayımlanmış ondalık oranı **en az 1,40** olmalı; bu eşik her tek seçenek için geçerlidir, kuponun toplam oranı için değil. Oran bulunamazsa veya doğrulanamazsa önerme; modelin adil oranını bülten oranı yerine kullanma.
+- **Çifte Şans (1X, X2, 12)** hiçbir yarı veya tam maçta önerilmez. Takvim taramasında veri eksikliği, başlayan/ertelenen maçlar ve gerçekten modellenen maçlar ayrı gösterilir.
+- Kombine, kart, korner ve benzeri pazarlarda aynı seçim ve çizgi için doğrulanabilen çoklu büro verisi yoksa açıkça **Model tahmini** yaz. Bu etiketli olasılıklar piyasa onaylı tercih değildir.
+- **Resmî kasa onayı** yalnızca Ana Motor'un mevcut değer şartlarını ve piyasa doğrulamasını karşılayan, güncel fiyatı teyit edilmiş seçeneklerde verilir. Salt yüksek model olasılığı veya 1,40 eşiğinin aşılması yeterli değildir. Koşulu geçen yoksa **Pas** de. Hiçbir tahmini garanti olarak sunma.
+- Kombine seçimin olasılığını, bağımlı olayları ayrı olasılıkları çarparak değil, doğrulanmış ortak dağılımdan hesapla. Yetersiz girdi veya olmayan pazar için sayı uydurma.
+
+### Varsayılan tercih pazarları
+
+| Grup | Pazarlar |
+| --- | --- |
+| Taraf | Maç Sonucu (MS), İlk Yarı (İY) ve İkinci Yarı (2Y): her birinde 1, X, 2. |
+| Maç golü | 2,5 Alt/Üst; 3,5 Üst; 4,5 Üst. |
+| Yarı golü | İY 1,5 Alt/Üst ve 2Y 1,5 Alt/Üst. |
+| Karşılıklı gol ve takım golü | KG Var/Yok; ev sahibi 1,5 gol üstü; deplasman 1,5 gol üstü. |
+| Kart ve korner | Toplam kart Alt/Üst ve takım kartı; toplam korner Alt/Üst ve takım korneri. Takım ve çizgi açık yazılır. |
+| MS + maç golü | MS 1, X veya 2 + 1,5 Üst; MS 1, X veya 2 + 2,5 / 3,5 / 4,5 Alt veya Üst. |
+| Maç golü + KG | Maç toplam gol Üst + KG Var/Yok veya maç toplam gol Alt + KG Var/Yok. Gol çizgisi açık yazılır. |
+
+Açıkça sorulan başka bir pazar ayrıca analiz edilebilir (ör. İY/MS 1/2 veya 2/1); bu, asgari oranı, Çifte Şans yasağını veya kasa onayı şartlarını kaldırmaz.
