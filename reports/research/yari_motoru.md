@@ -2,7 +2,8 @@
 
 Pazarlar: İY/MS (özellikle 2/1, 1/2, 1/0, 0/1, 2/0, 0/2), iki yarıda karşılıklı gol, 5.5 Üst, İY skoru, 2. yarı skoru.
 Kod: `src/quantfoot/models/yari_motoru.py`. Ölçüm: `scripts/yari_motoru_backtest.py` (sayılar `yari_motoru.json`).
-Tek maç / bülten: `scripts/yari_tahmin.py`.
+Tek maç / bülten: `scripts/yari_tahmin.py`. 11 Ara denetimi (16 sürüm, 2026/27 kalibrasyonu, 6.5 Üst):
+`yari_motoru_denetim.md`.
 
 ## Yöntem
 

@@ -29,6 +29,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `cron_yedek.py`: GitHub cron'u başlatmayan seyrek işlerin yedeği; `global-odds` 6 saattir tam çekim yapmadıysa (`references.json` `full_utc`; hafif çalıştırmalar sayılmaz), `xg-guncelle` 26 saattir çalışmadıysa, `haftalik-karne` pazartesi 02:30 UTC'den beri çalışmadıysa başlatır (`oran-tazele` döngüsünden saatte bir).
 - `xg_guncelle.py`: ücretsiz maç xG'si (Understat; site kapalıyken worldfootballR arşivi) → `data/xg/understat_maclar.csv.gz` (`xg-guncelle` işi, günde bir; arşiv pazartesileri). Understat'tan hiçbir lig-sezon okunamazsa iş kırmızı biter.
 - `ileri_kayit.py`: ileriye dönük tahmin defteri; maç öncesi tahmin ve fiyat, maç sonrası ESPN skoru, haftalık isabet/CLV/kâr özeti ve lig karnesi (kaybettiren lig değer listesinden çıkar) → `data/ileri_kayit/`, `reports/ileri_kayit/` (`ileri-kayit` işi, saatte bir).
+- `hata_analizi.py`: tutmayan ve kapanışa kaybeden seçimlerin nedenleri; pazar, lig, oran bandı, fiyat yaşı, fiyat kaynağı ve EV bandına göre gruplar, ≥30 örnekte tekrarlayan kalıbı işaretler, kural değiştirmez, yalnız öneri yazar → `reports/ileri_kayit/HATALAR.md`, `hata_analizi.json` (`ileri-kayit` işi, saatte bir).
 - `haftalik_karne.py`: geçen haftanın (pazartesi–pazar, TSİ) kısa, tablosuz karnesi: değerli seçimler, birim ve çeyrek Kelly kâr/getiri, CLV, motor dökümü, lig karnesi, Nesine uyarıları, başlangıçtan bugüne toplam → `reports/ileri_kayit/HAFTALIK.md` (`haftalik-karne` işi, pazartesi 05:41 TSİ).
 
 ## 3. Sonuç, getiri ve kalibrasyon takibi

@@ -5,6 +5,7 @@ name: ileri-kayit
 #           kayıtlı maçların fiyat değişimleri (başlamadan önceki son satır = kapanış)
 #   sonuc   bitmiş maçların ESPN skoru
 #   ozet    reports/ileri_kayit/GENEL.md ve haftalik/
+#   hata    reports/ileri_kayit/HATALAR.md: tutmayan seçimlerin nedenleri ve tekrarlayan kalıplar (scripts/hata_analizi.py)
 # Dosyalar yalnız büyür: var olan satır değişirse ya da silinirse iş commit etmeden durur.
 #
 # Zamanlama: asıl tetik oran-tazele döngüsü (saatte bir, fiyat yenilendikten hemen sonra workflow_dispatch); GitHub
@@ -41,6 +42,9 @@ jobs:
         run: |
           git pull -q --ff-only || true   # kuyrukta beklerken gelen en yeni fiyat dosyası
           python scripts/ileri_kayit.py
+      - name: Hata analizi (tutmayan seçimlerin nedenleri)
+        # reports/ileri_kayit/HATALAR.md + hata_analizi.json; yalnız defteri okur, kural değiştirmez.
+        run: python scripts/hata_analizi.py || echo "::warning::hata analizi üretilemedi"
       - name: Yalnız ekleme denetimi
         run: |
           git add -N data/ileri_kayit

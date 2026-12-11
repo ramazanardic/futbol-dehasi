@@ -1,4 +1,4 @@
-"""Yarı Motoru: İY/MS, iki yarıda KG, 5.5 Üst, İY skoru ve 2. yarı skoru tek ortak dağılımdan.
+"""Yarı Motoru: İY/MS, iki yarıda KG, 5.5 / 6.5 Üst, İY skoru ve 2. yarı skoru tek ortak dağılımdan.
 
 Neden bu yapı (reports/research/yari_motoru.md):
 
@@ -295,7 +295,7 @@ def half_markets(j: np.ndarray) -> dict[str, float]:
     out["İki Yarıda KG Var"] = both
     out["İki Yarıda KG Yok"] = 1.0 - both
     ft = j.sum(axis=(2, 3))
-    for line in (3.5, 4.5, 5.5):
+    for line in (3.5, 4.5, 5.5, 6.5):
         over = float(ft[_TOT > line].sum())
         out[f"{line} Üst"] = over
         out[f"{line} Alt"] = 1.0 - over
@@ -349,6 +349,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "2Y Skor": tuple(f"2Y Skor {x}-{y}" for x, y in _SCORES) + ("2Y Skor Diğer",),
     "İki Yarıda KG": ("İki Yarıda KG Var", "İki Yarıda KG Yok"),
     "5.5 Gol": ("5.5 Üst", "5.5 Alt"),
+    "6.5 Gol": ("6.5 Üst", "6.5 Alt"),
 }
 
 
