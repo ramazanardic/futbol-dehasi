@@ -23,8 +23,24 @@ jobs:
           pip install -e . pytest ruff lxml
       - name: Lint (correctness rules)
         run: ruff check src scripts tests
-      - name: Run full Python test suite (network blocked by tests/conftest.py)
-        run: pytest -q -W error::FutureWarning
+      - name: Run full Python test suite with coverage (network blocked by tests/conftest.py)
+        run: |
+          pip install pytest-cov
+          pytest -q -W error::FutureWarning --cov --cov-report=term:skip-covered --cov-report=xml
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f .coverage ]; then
+            echo "## Test kapsamı (src/quantfoot)" >> "$GITHUB_STEP_SUMMARY"
+            python -m coverage report --format=markdown --sort=cover >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: ignore
       - name: Verify tests did not modify tracked files
         run: git diff --exit-code HEAD
 
