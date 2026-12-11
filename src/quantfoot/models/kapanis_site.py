@@ -2,7 +2,7 @@
 
 Panelin lig tahmini ekranı, bir maçın hem 1X2 hem de 2.5 Üst fiyatı varsa olasılıkları Kapanış Motoru'ndan
 alır: tam maç pazarları fiyata oturtulmuş skor tablosundan, İY ve İY/MS Yarı Motoru'ndan gelir. Çıktı, ilk
-motorun (``quantfoot.predictor.predict_match``) pazar sözlüğüyle aynı biçimdedir, böylece panel değişmeden okur.
+motorun (``quantfoot.predictor.predict_match``) pazar sözlüğüyle aynı biçimdedir, böylece Open-Matchday değişmeden okur.
 
 Neden yalnızca gol fiyatı olduğunda (karşılaştırma, 22.425 maç, 22 lig, 2023-01 → 2026-01, gün kümeli bootstrap):
 
@@ -25,7 +25,7 @@ from quantfoot.models.kapanis_motoru import DEFAULT_RHO, devig_power_batch, scor
 from quantfoot.models.xg_dixon_coles import derive_markets_from_matrix
 
 ENGINE_NAME = "Kapanış Motoru"
-# Yarı Motoru İY/MS etiketleri 0 = beraberlik kullanır; panel ve ilk motor X kullanır.
+# Yarı Motoru İY/MS etiketleri 0 = beraberlik kullanır; ilk motor X kullanır.
 _HTFT_SITE = {lab: lab.replace("0", "X") for lab in ym.HTFT_LABELS}
 
 
