@@ -3,11 +3,12 @@ name: ilk11-guncelle
 # Kesin ilk 11'ler açıklanınca tahminleri güncelle (scripts/ilk11_guncelle.py, ESPN, ücretsiz).
 # Başlamasına 100 dakikadan az kalan ve ileri kayıt defterinde tahmini olan maçların ilk 11'ine bakar; açıklanmışsa
 # eksik düzenli oyuncuları ve güncel Kapanış/Yarı Motoru tahminini data/ileri_kayit/*/kadro.jsonl'e bir kez ekler.
-# ileri-kayit işi (her saat :47) GENEL.md'de önce/sonra isabetini ölçer.
+# ileri-kayit işi (saatte bir) GENEL.md'de önce/sonra isabetini ölçer.
 #
-# Zamanlama: 15 dakikada bir. GitHub zamanlanmış işleri yoğun saatlerde 1-2 saat gecikebilir; ilk 11 yaklaşık
-# 60 dakika önce açıklandığı için bazı maçlar kaçabilir. Kaçmasın istenirse aynı betik bilgisayarda
-# `--dongu 10` ile çalıştırılır (docs/ILK11_GUNCELLEME.md).
+# Zamanlama: asıl tetikleyici oran-tazele döngüsüdür; 15 dakikada bir, başlamasına 100 dakikadan az kalan ve ilk 11'i
+# bakılmamış maç varsa bu işi workflow_dispatch ile başlatır (scripts/ilk11_guncelle.py --bekleyen). 11 Ara: aşağıdaki
+# cron birleşmeden sonraki 80 dakikada bir kez bile başlamadı, akşam maçlarının ilk 11'i kaçtı; cron yalnız yedektir.
+# Bilgisayarda aynı betik `--dongu 10` ile de çalıştırılabilir (docs/ILK11_GUNCELLEME.md).
 
 on:
   schedule:

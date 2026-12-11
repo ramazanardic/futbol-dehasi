@@ -19,6 +19,12 @@ name: oran-tazele
 # workflow_dispatch ile başlatılır, yani saatlik kayıt cron'u beklemez ve en taze fiyatı görür. İki iş aynı dosyaya
 # yazmaz (bu iş references.json, ileri-kayit data/ileri_kayit + reports/ileri_kayit); ileri-kayit'in kendi
 # concurrency grubu aynı anda tek kayıt tutar. ileri-kayit'in :47 cron'u yedek olarak durur.
+#
+# Diğer cron'ların yedeği de bu döngüde (11 Ara: ilk11-guncelle'nin 15 dk'lık cron'u birleşmeden sonraki 80 dakikada
+# bir kez bile başlamadı, akşam maçlarının ilk 11'i kaçtı). Döngü TUR_DK'da bir döner: fiyat ARALIK_DK'da bir
+# yenilenir; her turda başlamasına 100 dakikadan az kalan, ilk 11'i bakılmamış maç varsa ilk11-guncelle başlatılır
+# (yoksa boş çalıştırma açılmaz); saatte bir scripts/cron_yedek.py global-odds (6 sa) ve xg-guncelle (26 sa) son
+# çalıştırmasına bakar, cron başlatmadıysa başlatır. Hiçbir iş kendi tasarlanan sıklığından sık çalışmaz.
 
 on:
   workflow_dispatch:
@@ -40,7 +46,9 @@ jobs:
     env:
       PENCERE_SAAT: "8"
       ARALIK_DK: "30"
+      TUR_DK: "15"
       KAYIT_DK: "60"
+      YEDEK_DK: "60"
       SURE_DK: "320"
     steps:
       - uses: actions/checkout@v7
@@ -59,27 +67,44 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           start=$(date +%s)
           son_kayit=0
+          son_fiyat=0
+          son_yedek=0
           while :; do
             t0=$(date +%s)
-            for i in 1 2 3 4; do
-              # Her turda en yeni veriden başla: global-odds'un tam çekimi araya girmiş olabilir.
-              git fetch -q --depth=1 origin main && git reset -q --hard origin/main
-              python scripts/fetch_global_odds.py --light "$PENCERE_SAAT" || echo "fiyat çekimi başarısız"
-              git add data/global_odds/latest/references.json
-              if git diff --cached --quiet; then echo "yeni fiyat yok"; break; fi
-              git add data/global_odds/latest/fetch_log.json
-              git commit -q -m "data(oran-tazele): $(date -u +%Y-%m-%dT%H:%MZ)"
-              git push -q && break
-              echo "push çakıştı, en yeni veriyle yeniden"; sleep 5
-            done
-            # Saatlik ileri kayıt; 5 dk pay, döngü turları birkaç saniye kayabilir.
-            if [ $(( $(date +%s) - son_kayit )) -ge $(( KAYIT_DK * 60 - 300 )) ]; then
-              gh workflow run ileri-kayit.yml --ref main --repo "$GITHUB_REPOSITORY" \
-                && son_kayit=$(date +%s) || echo "ileri-kayit başlatılamadı"
+            # Fiyat ARALIK_DK'da bir (2 dk pay: turlar birkaç saniye kayabilir).
+            if [ $(( t0 - son_fiyat )) -ge $(( ARALIK_DK * 60 - 120 )) ]; then
+              son_fiyat=$t0
+              for i in 1 2 3 4; do
+                # Her turda en yeni veriden başla: global-odds'un tam çekimi araya girmiş olabilir.
+                git fetch -q --depth=1 origin main && git reset -q --hard origin/main
+                python scripts/fetch_global_odds.py --light "$PENCERE_SAAT" || echo "fiyat çekimi başarısız"
+                git add data/global_odds/latest/references.json
+                if git diff --cached --quiet; then echo "yeni fiyat yok"; break; fi
+                git add data/global_odds/latest/fetch_log.json
+                git commit -q -m "data(oran-tazele): $(date -u +%Y-%m-%dT%H:%MZ)"
+                git push -q && break
+                echo "push çakıştı, en yeni veriyle yeniden"; sleep 5
+              done
+              # Saatlik ileri kayıt; 5 dk pay, döngü turları birkaç saniye kayabilir.
+              if [ $(( $(date +%s) - son_kayit )) -ge $(( KAYIT_DK * 60 - 300 )) ]; then
+                gh workflow run ileri-kayit.yml --ref main --repo "$GITHUB_REPOSITORY" \
+                  && son_kayit=$(date +%s) || echo "ileri-kayit başlatılamadı"
+              fi
+            else
+              git fetch -q --depth=1 origin main && git reset -q --hard origin/main || true
+            fi
+            # İlk 11: yalnız bakılacak maç varken (en yeni defterle; ağa çıkmaz).
+            if python scripts/ilk11_guncelle.py --bekleyen >/dev/null; then
+              gh workflow run ilk11-guncelle.yml --ref main --repo "$GITHUB_REPOSITORY" \
+                || echo "ilk11-guncelle başlatılamadı"
+            fi
+            # Cron'u başlamayan günlük/seyrek işlerin yedeği.
+            if [ $(( $(date +%s) - son_yedek )) -ge $(( YEDEK_DK * 60 - 300 )) ]; then
+              python scripts/cron_yedek.py && son_yedek=$(date +%s) || echo "cron yedeği çalışmadı"
             fi
             now=$(date +%s)
-            if [ $(( now - start + ARALIK_DK * 60 )) -ge $(( SURE_DK * 60 )) ]; then break; fi
-            wait=$(( t0 + ARALIK_DK * 60 - now ))
+            if [ $(( now - start + TUR_DK * 60 )) -ge $(( SURE_DK * 60 )) ]; then break; fi
+            wait=$(( t0 + TUR_DK * 60 - now ))
             if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
           done
       - name: Zinciri sürdür

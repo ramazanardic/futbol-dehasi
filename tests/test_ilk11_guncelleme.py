@@ -183,3 +183,16 @@ def test_far_matches_are_not_candidates(tmp_path):
     assert mod.candidates(led, dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)) == []
     assert len(mod.candidates(led, dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc))) == 1
     assert mod.candidates(led, dt.datetime(2026, 12, 11, 20, 30, tzinfo=dt.timezone.utc)) == []
+
+
+def test_bekleyen_counts_without_network(tmp_path, capsys):
+    """oran-tazele döngüsü işi yalnız bakılacak maç varken başlatır; --bekleyen ağa çıkmaz."""
+    mod = _script()
+    mod._ISLENEN.clear()
+    led = _ledger(tmp_path)
+    near = dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc)
+    far = dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)
+    assert mod.main(["--kok", str(led.root), "--bekleyen"], now=near) == 0
+    assert capsys.readouterr().out.strip() == "1"
+    assert mod.main(["--kok", str(led.root), "--bekleyen"], now=far) == 1
+    assert capsys.readouterr().out.strip() == "0"

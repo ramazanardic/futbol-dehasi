@@ -30,7 +30,9 @@
 
 ## Zamanlama ve yerel çalıştırma
 
-GitHub zamanlanmış işleri yoğun saatlerde 1-2 saate kadar gecikebilir. İlk 11 başlamadan yaklaşık 60 dakika önce
+GitHub zamanlanmış işleri yoğun saatlerde 1-2 saate kadar gecikebilir ya da hiç başlamaz (11 Ara: 15 dakikalık cron
+80 dakikada bir kez bile başlamadı). Bu yüzden işi asıl `oran-tazele` döngüsü başlatır: 15 dakikada bir, bakılacak
+maç varsa (`--bekleyen`). Döngü durursa ya da gecikirse, ilk 11 başlamadan yaklaşık 60 dakika önce
 açıklandığı için gecikmeli bir çalışma bazı maçları kaçırır (maç başladıktan 10 dakika sonrasına kadar yine bakılır,
 ama o zaman fiyat çoğunlukla ilk 11'den sonra alınmış olur ve tahmin değişmez). Kaçırmamak için aynı betik
 bilgisayarda çalıştırılabilir:

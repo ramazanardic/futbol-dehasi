@@ -90,12 +90,27 @@ def _parse_time(value: Any) -> dt.datetime | None:
     return t.astimezone(dt.timezone.utc)
 
 
+def league_names(payload: Mapping[str, Any]) -> dict[str, str]:
+    """Bültenin lig tablosu: lig kodu -> lig adı.
+
+    Gerçek bültende maç satırında lig adı yoktur; maçın ``LC`` alanı ``sg.LA`` listesindeki ligin ``LID``'sidir
+    (11 Ara canlı bülten: ``LA`` = ``[{"LID": 584, "N": "Türkiye Süper Ligi", ...}]``). ``LN`` yalnız bazı yan
+    listelerde (``EWMA``) bulunur; testler onu kullandığı için o da okunur. Anahtar metin: ``LC`` bazen sayı bazen
+    metin gelir."""
+    out: dict[str, str] = {}
+    for lg in ((payload or {}).get("sg") or {}).get("LA") or []:
+        if isinstance(lg, Mapping) and lg.get("LID") is not None and lg.get("N"):
+            out[str(lg["LID"])] = str(lg["N"]).strip()
+    return out
+
+
 def parse_prebulten(payload: Mapping[str, Any], include_closed: bool = False) -> list[dict[str, Any]]:
     """Nesine maç öncesi bülteninden futbol maçlarının açık MS ve 2,5 Alt/Üst oranları (``odds``), tanınabildiyse
     açık İY ve İY/MS oranları (``yari_odds``) ve bu pazarların açık/kapalı durumu (``durum``).
 
     Açık MS ya da 2,5 oranı olmayan maç atlanır; ``include_closed`` ile pazarları kapalı maçlar da (durumuyla) döner."""
     out = []
+    ligler = league_names(payload)
     for e in ((payload or {}).get("sg") or {}).get("EA") or []:
         if e.get("TYPE") not in (1, None):
             continue
@@ -125,7 +140,8 @@ def parse_prebulten(payload: Mapping[str, Any], include_closed: bool = False) ->
         if not (odds or (include_closed and (yari or durum))):
             continue
         kickoff = _parse_time(e.get("ESD")) or _parse_time(f"{e.get('D', '')}T{e.get('T', '')}")
-        row = {"code": e.get("C"), "home": e.get("HN"), "away": e.get("AN"), "league": e.get("LN"),
+        row = {"code": e.get("C"), "home": e.get("HN"), "away": e.get("AN"),
+               "league": e.get("LN") or ligler.get(str(e.get("LC"))),
                "kickoff_utc": kickoff.isoformat() if kickoff else None, "odds": odds, "durum": durum}
         if yari:  # "odds" yalnız MS ve 2,5 kalır: onu okuyan eski kod değişmez
             row.update(yari_odds=yari, yari_mtid=ids)
