@@ -1,7 +1,7 @@
 """Offline contract tests for scripts/fetch_global_odds.py (sharp exchange + football-data fetcher).
 
 The fetcher feeds four downstream readers, so these tests pin the snapshot schema they rely on:
-``references.json`` -> ``{"references": [...]}`` (scripts/sakat_cek.py, quantfoot.markets.consensus) and
+``references.json`` -> ``{"references": [...]}`` (quantfoot.markets.consensus) and
 ``season_2627/*.csv`` (quantfoot.data.loader, quantfoot.markets.match_intelligence, scripts/arsiv_guncelle.py).
 No test touches the network: every HTTP call is replaced by a fake.
 """
@@ -19,7 +19,6 @@ import requests
 
 import fetch_global_odds as fgo
 import arsiv_guncelle as ag
-import sakat_cek
 from quantfoot.data import loader
 
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -45,12 +44,12 @@ def test_new_league_mapping_matches_archive_codes():
     assert fgo.NEW_LEAGUES == ag.NEW_LEAGUES
 
 
-def test_snapshot_schema_is_readable_by_injury_scanner(isolated):
+def test_snapshot_schema_keeps_references(isolated):
     assert fgo._write([quote()])
     snap = json.loads((isolated / "references.json").read_text(encoding="utf-8"))
     assert set(snap) == {"generated_utc", "full_utc", "references"}
-    teams = sakat_cek.upcoming_teams(isolated / "references.json", now=NOW)
-    assert teams == {"Example City", "Example Town"}
+    (ref,) = snap["references"]
+    assert (ref["home"], ref["away"]) == ("Example City", "Example Town")
 
 
 def test_empty_refresh_keeps_prior_snapshot_time_and_payload(isolated, monkeypatch):

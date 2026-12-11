@@ -1,6 +1,6 @@
 """Fetch sharp global football prices on a server outside Turkey (GitHub Actions) and store them in the repo.
 
-Runs in .github/workflows/global-odds.yml. Downstream readers: scripts/sakat_cek.py (upcoming teams),
+Runs in .github/workflows/global-odds.yml. Downstream readers:
 quantfoot.data.loader / quantfoot.markets.match_intelligence / scripts/arsiv_guncelle.py (season_2627 and
 new_leagues CSVs) and quantfoot.markets.consensus (precision-weighted sharp consensus).
 
