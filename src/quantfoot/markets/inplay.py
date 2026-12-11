@@ -43,6 +43,7 @@ class LiveState:
     stats: dict[str, dict[str, float]] = field(default_factory=dict)  # {"home": {"sot":..,"shots":..,"corners":..}, "away": ...}
     last_goal_minute: float | None = None
     last_goal_side: str | None = None  # "home" | "away"
+    finished: bool = False
 
 
 def hawkes_goal_boost(
@@ -78,9 +79,14 @@ def next_goal_probabilities(lh_rem: float, la_rem: float, rho: float = DEFAULT_I
     }
 
 
+def live_minutes_left(minute: float, stoppage: float) -> float:
+    """Announced added time is a minimum. Allow one estimated minute while play continues."""
+    return max(1.0, 90.0 + max(0.0, stoppage) - minute)
+
+
 def remaining_share(minute: float, stoppage: float = 4.0, k: float = INTENSITY_SLOPE) -> float:
-    T = 90.0 + stoppage
-    t = min(max(minute, 0.0), T)
+    t = max(minute, 0.0)
+    T = t + live_minutes_left(t, stoppage)
 
     def cum(x: float) -> float:
         return x + k * x * x / 180.0
@@ -193,7 +199,7 @@ def pressure_multiplier(observed: float | None, expected_so_far: float) -> float
 
 def remaining_lambdas(lh: float, la: float, s: LiveState) -> tuple[float, float, list[str]]:
     """Maç öncesi λ'lardan kalan süre yoğunlukları + uygulanan ayarların açıklaması."""
-    share = remaining_share(s.minute, s.stoppage)
+    share = 0.0 if s.finished else remaining_share(s.minute, s.stoppage)
     rh, ra = lh * share, la * share
     notes = [f"kalan pay {share:.2f}"]
     dr = s.home_red - s.away_red

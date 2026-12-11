@@ -145,7 +145,8 @@ def parse_minute(clock: str | None, period: int | None = None) -> float | None:
     m = re.match(r"(\d+)'?(?:\+(\d+))?", c)
     if not m:
         return None
-    return float(m.group(1)) + (float(m.group(2)) if m.group(2) else 0.0) * 0.0  # uzatma dakikası "90" sayılır
+    base = int(m.group(1))
+    return float(base + int(m.group(2) or 0)) if base == 90 else float(base)
 
 
 from quantfoot.data.live_espn import american_to_decimal  # tek kaynak: EVEN/OFF desteği dahil
@@ -297,6 +298,8 @@ def live_from_fotmob(m: dict, details: dict | None) -> dict | None:
     """FotMob canlı listesi + maç ayrıntısı → evaluate() ile uyumlu canlı durum."""
     from quantfoot.data.fotmob import parse_details
     d = parse_details(details or {}) if details else {"red": [0, 0], "stats": {}}
+    if m.get("finished") or d.get("finished"):
+        return None
     scores = (d.get("score"), [m.get("hg"), m.get("ag")])
     for candidate in scores:
         if isinstance(candidate, (tuple, list)) and len(candidate) == 2:
@@ -345,12 +348,13 @@ def prematch_lambdas(pre: dict | None, espn_odds: dict | None) -> tuple[float, f
 def evaluate(nes: dict, live: dict, lambdas: tuple[float, float, str], stats: dict | None, *,
              min_ev: float, reserve: float, kelly_mult: float, cap_frac: float, step: float, min_stake: float,
              max_minute: float = 85.0, model_weight: float | None = None) -> list[dict]:
-    if live.get("minute") is None or live["minute"] >= max_minute:
+    if live.get("finished") or live.get("minute") is None or live["minute"] >= max_minute:
         return []
     lh, la, src = lambdas
     reds = red_cards([live.get("home_red"), live.get("away_red")], stats)
     s = inplay.LiveState(minute=live["minute"], home_goals=live["hg"], away_goals=live["ag"],
                          home_red=reds[0], away_red=reds[1], stats=stats or {},
+                         stoppage=live.get("stoppage", 4.0),
                          last_goal_minute=live.get("last_goal_minute"),
                          last_goal_side=live.get("last_goal_side"))
     rh, ra, notes = inplay.remaining_lambdas(lh, la, s)

@@ -41,6 +41,14 @@ def parse_minute(live_time: dict | None) -> float | None:
     if not live_time:
         return None
     long_ = str(live_time.get("long") or "")
+    short = str(live_time.get("short") or "")
+    detailed = re.fullmatch(r"(\d+):(\d{2})", long_.strip())
+    if detailed and int(detailed[1]) > 90:
+        return int(detailed[1]) + int(detailed[2]) / 60
+    for clock in (long_, short):
+        added = re.match(r"^90[’']?\s*\+\s*(\d+)(?::(\d{2}))?", clock.strip())
+        if added:
+            return 90 + int(added[1]) + int(added[2] or 0) / 60
     m = re.match(r"(\d+):(\d+)", long_)
     if m:
         return int(m.group(1)) + int(m.group(2)) / 60.0
@@ -142,6 +150,8 @@ def parse_details(payload: dict) -> dict[str, Any]:
     st = header.get("status") or {}
     out: dict[str, Any] = {"red": [st.get("numberOfHomeRedCards"), st.get("numberOfAwayRedCards")],
                            "stats": {"home": {}, "away": {}}}
+    if isinstance(st.get("finished"), bool):
+        out["finished"] = st["finished"]
     teams = header.get("teams") or []
     if len(teams) == 2:
         out["score"] = [teams[0].get("score"), teams[1].get("score")]

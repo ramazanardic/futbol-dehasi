@@ -128,17 +128,17 @@ def _rake_matrix(
 HT_FT_LABELS = ("1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2")
 
 
-def _ht_ft_from_matrix(mat: Sequence[Sequence[float]], target_1x2: Sequence[float], league: str = "") -> dict[str, float] | None:
+def _ht_ft_from_matrix(mat: Sequence[Sequence[float]], target_1x2: Sequence[float],
+                       half_1x2: Sequence[float], league: str = "") -> dict[str, float] | None:
     """İY/MS (9 hücre) from the final score grid, consistent with its full-time 1X2.
 
     Second-half scoring depends on the half-time state (`yuksek_oran_modeli`: the side trailing at the
     break scores ~8-10% more after it, the leading side ~4-5% less) and the cells carry the archive
-    calibration. Each full-time column is then scaled to ``target_1x2`` so İY/MS sums back to the engine's
-    1X2. On 18,378 matches from 2023-07 this beat the state-independent split by 0.0028 log-loss
-    [0.0017, 0.0038]; 2/1 and 1/2 came out 2.81%/2.30% against 2.88%/2.32% observed (independent halves:
-    2.29%/1.80%). See reports/research/iyms_motor.md. Returns None without numpy/scipy.
+    calibration. Iterative proportional fitting preserves cell associations while
+    matching the published half-time rows and full-time columns. Returns None without numpy/scipy.
     """
     try:
+        import numpy as np
         from quantfoot.markets import yuksek_oran_modeli as ym
     except ImportError:
         return None
@@ -147,11 +147,16 @@ def _ht_ft_from_matrix(mat: Sequence[Sequence[float]], target_1x2: Sequence[floa
     mu = sum(a * mat[h][a] for h in range(n) for a in range(n))
     if not (lam > 0.0 and mu > 0.0):
         return None
-    cells = list(ym.predict_markets(lam, mu, division=league or None)["İY/MS"].values())
-    cols = [sum(cells[r * 3 + c] for r in range(3)) for c in range(3)]
-    out = [cells[r * 3 + c] * float(target_1x2[c]) / cols[c] if cols[c] > 0 else 0.0 for r in range(3) for c in range(3)]
-    total = sum(out) or 1.0
-    return {lab: round(v / total, 5) for lab, v in zip(HT_FT_LABELS, out)}
+    seed = ym.predict_markets(lam, mu, division=league or None)["İY/MS"]
+    cells = np.array([seed[f"İY/MS {lab}"] for lab in ym.HTFT_LABELS]).reshape(3, 3)
+    rows = np.asarray(half_1x2)[:, None]
+    cols = np.asarray(target_1x2)
+    for _ in range(500):
+        cells *= rows / cells.sum(axis=1, keepdims=True)
+        cells *= cols / cells.sum(axis=0)
+        if np.max(np.abs(cells.sum(axis=1, keepdims=True) - rows)) < 1e-10:
+            return dict(zip(HT_FT_LABELS, cells.ravel().tolist()))
+    raise ArithmeticError("HT/FT marginal fit did not converge")
 
 
 def _reconcile_lambdas_to_1x2(
@@ -428,7 +433,8 @@ def predict_match(
     final_mat = _rake_matrix(final_mat, cal_1x2, target_over25)
     final_markets = derive_markets_from_matrix(final_mat, final_h, final_a, rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
-    ht_ft = _ht_ft_from_matrix(final_mat, final_1x2, inp.league)
+    half_1x2 = [final_markets["first_half"]["1x2"][k] for k in ("home", "draw", "away")]
+    ht_ft = _ht_ft_from_matrix(final_mat, final_1x2, half_1x2, inp.league)
     if ht_ft is not None:
         final_markets["ht_ft"] = ht_ft
 

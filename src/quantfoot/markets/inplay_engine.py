@@ -23,6 +23,7 @@ from quantfoot.markets.inplay import (
     RED_OPP as RED_OPP_ATTACK_MULT,
     RED_SELF as RED_OWN_ATTACK_MULT,
     xg_proxy as _inplay_xg_proxy,
+    live_minutes_left,
 )
 from quantfoot.markets.tail_goals import DEFAULT_RHO, league_tail_regime, regime_score_matrix
 
@@ -96,6 +97,8 @@ class InPlayState:
     league: str = ""
     home: str = "Ev"
     away: str = "Dep"
+    stoppage: float = 5.0
+    finished: bool = False
 
 
 @dataclass(frozen=True)
@@ -120,17 +123,25 @@ class InPlayPricing:
 
 def reprice_inplay(state: InPlayState) -> InPlayPricing:
     """Compute exact live remaining-time probabilities given score, minute, red cards, and live xG/SOT."""
-    m = _clip(state.minute, 0.0, 95.0)
+    m = max(0.0, float(state.minute))
     sh, sa = max(0, int(state.score_home)), max(0, int(state.score_away))
     rh, ra = max(0, min(3, int(state.red_home))), max(0, min(3, int(state.red_away)))
 
     # Remaining goal fractions for home & away
-    el_h = elapsed_goal_fraction(m, first_half_share=state.home_1h_share)
-    el_a = elapsed_goal_fraction(m, first_half_share=state.away_1h_share)
-    rem_frac_h = max(0.0, 1.0 - el_h)
-    rem_frac_a = max(0.0, 1.0 - el_a)
+    def remaining_fraction(share: float) -> float:
+        if state.finished:
+            return 0.0
+        # The reference curve assigns five minutes to added time. Adjust its tail
+        # at the same per-minute rate for a longer or shorter referee announcement.
+        tail_rate = (1.0 - elapsed_goal_fraction(90, first_half_share=share)) / 5.0
+        total_mass = 1.0 + (live_minutes_left(90, state.stoppage) - 5.0) * tail_rate
+        if m >= 90:
+            return tail_rate * live_minutes_left(m, state.stoppage) / total_mass
+        return 1.0 - elapsed_goal_fraction(m, first_half_share=share) / total_mass
 
-    # Live tempo update from live xG (or SOT proxy) with Empirical-Bayes elapsed-time weight
+    rem_frac_h = remaining_fraction(state.home_1h_share)
+    rem_frac_a = remaining_fraction(state.away_1h_share)
+    el_h, el_a = 1.0 - rem_frac_h, 1.0 - rem_frac_a
     eff_mu_h = max(0.15, float(state.pre_mu_home))
     eff_mu_a = max(0.15, float(state.pre_mu_away))
     notes: list[str] = []
@@ -176,7 +187,7 @@ def reprice_inplay(state: InPlayState) -> InPlayPricing:
         rem_a *= (RED_OWN_ATTACK_MULT ** min(ra, 2)) * (RED_OPP_ATTACK_MULT ** min(rh, 2))
         notes.append(f"Kırmızı kart etkisi (Ev {rh}K / Dep {ra}K): kalan xG {rem_h:.2f}–{rem_a:.2f}")
 
-    # Build remaining-goals score matrix (or degenerate point mass at minute >= 95)
+    # Build remaining-goals score matrix (or a point mass after the final whistle)
     if rem_h + rem_a <= 1e-5:
         mat = np.zeros((1, 1), dtype=float)
         mat[0, 0] = 1.0
@@ -277,6 +288,7 @@ def from_fotmob_details(
     home: str = "Ev",
     away: str = "Dep",
     league: str = "",
+    stoppage: float = 5.0,
 ) -> InPlayState:
     """Adapter converting ``quantfoot.data.fotmob.parse_details`` output into ``InPlayState``."""
     score = details.get("score") or [0, 0]
@@ -286,6 +298,8 @@ def from_fotmob_details(
     as_ = stats.get("away") or {}
     return InPlayState(
         minute=float(minute),
+        stoppage=stoppage,
+        finished=details.get("finished") is True,
         score_home=int(score[0] or 0),
         score_away=int(score[1] or 0),
         pre_mu_home=float(pre_mu_home),

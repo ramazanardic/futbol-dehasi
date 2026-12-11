@@ -38,3 +38,13 @@ def test_reversals_follow_the_favourite():
 def test_markdown_shows_ht_ft():
     md = format_forecast_markdown(_forecast())
     assert "İY/MS" in md and "2/1" in md
+
+
+@pytest.mark.parametrize("home,away", [(0.6, 0.6), (1.6, 1.1), (1.1, 1.6), (3.4, 0.4), (0.4, 3.4), (2.6, 2.5)])
+def test_joint_matches_both_published_markets(home, away):
+    markets = _forecast(home_xg=home, away_xg=away, sharp_1x2_odds=None, sharp_ou25_odds=None)["markets"]
+    cells = markets["ht_ft"]
+    assert min(cells.values()) >= 0
+    for side, key in zip("1X2", ("home", "draw", "away")):
+        assert sum(cells[f"{side}/{f}"] for f in "1X2") == pytest.approx(markets["first_half"]["1x2"][key], abs=1e-9)
+        assert sum(cells[f"{h}/{side}"] for h in "1X2") == pytest.approx(markets["1x2"][key], abs=1e-9)
