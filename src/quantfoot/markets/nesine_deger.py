@@ -37,6 +37,14 @@ MAX_SHARP_AGE_H = 12.0
 
 PRE_MS, PRE_OU25 = 1, 12  # Nesine bülten pazar kimlikleri (MS, 2,5 Alt/Üst)
 
+# İY ve İY/MS pazarları kimlikle değil oranların kendisiyle tanınır: kimlikleri bu repoda hiç doğrulanmadı ve
+# yanlış kimlik sessizce yanlış oran yazdırır. İY/MS: N 1..9 olan, sırası 1/1 1/X 1/2 X/1 X/X X/2 2/1 2/X 2/2
+# kabul edildiğinde maç sonu toplamları Nesine MS'iyle örtüşen pazar. İY: N 1..3 olan, olasılıkları İY/MS'in ilk yarı
+# toplamlarıyla örtüşen pazar. Birden çok aday varsa en iyi örtüşen seçilir; seçilen kimlik satıra yazılır.
+HTFT_ORDER = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
+IYMS_TOL = 0.07   # MS toplamı farkı; yanlış sıra X'te ~0,12+ fark verir
+IY_TOL = 0.05     # İY olasılıkları ile İY/MS ilk yarı toplamı farkı
+
 
 def _odd(x: Any) -> float | None:
     if isinstance(x, bool):
@@ -82,27 +90,120 @@ def _parse_time(value: Any) -> dt.datetime | None:
     return t.astimezone(dt.timezone.utc)
 
 
-def parse_prebulten(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
-    """Nesine maç öncesi bülteninden futbol maçlarının MS ve 2,5 Alt/Üst oranları."""
+def parse_prebulten(payload: Mapping[str, Any], include_closed: bool = False) -> list[dict[str, Any]]:
+    """Nesine maç öncesi bülteninden futbol maçlarının açık MS ve 2,5 Alt/Üst oranları (``odds``), tanınabildiyse
+    açık İY ve İY/MS oranları (``yari_odds``) ve bu pazarların açık/kapalı durumu (``durum``).
+
+    Açık MS ya da 2,5 oranı olmayan maç atlanır; ``include_closed`` ile pazarları kapalı maçlar da (durumuyla) döner."""
     out = []
     for e in ((payload or {}).get("sg") or {}).get("EA") or []:
         if e.get("TYPE") not in (1, None):
             continue
         odds: dict[str, float] = {}
+        every: list[tuple[Any, dict]] = []   # açık ya da kapalı, pazar tanıma ve durum için
+        is_open: dict[Any, bool] = {}
+        any_ms: dict[str, float] = {}
         for m in e.get("MA") or []:
-            if "MS" in m and str(m.get("MS")) not in ("1",):
-                continue  # kapalı / askıda pazar
             oc = {o.get("N"): _odd(o.get("O")) for o in m.get("OCA") or []}
-            if m.get("MTID") == PRE_MS and all(oc.get(n) for n in (1, 2, 3)):
+            mtid, opened = m.get("MTID"), not ("MS" in m and str(m.get("MS")) not in ("1",))
+            every.append((mtid, oc))
+            is_open[mtid] = is_open.get(mtid, False) or opened
+            if mtid == PRE_MS and all(oc.get(n) for n in (1, 2, 3)):
+                any_ms = {"MS 1": oc[1], "MS X": oc[2], "MS 2": oc[3]}
+            if not opened:
+                continue  # kapalı / askıda pazar: oranı alınmaz
+            if mtid == PRE_MS and all(oc.get(n) for n in (1, 2, 3)):
                 odds.update({"MS 1": oc[1], "MS X": oc[2], "MS 2": oc[3]})
-            elif m.get("MTID") == PRE_OU25 and oc.get(1) and oc.get(2):
+            elif mtid == PRE_OU25 and oc.get(1) and oc.get(2):
                 odds.update({"2,5 Alt": oc[1], "2,5 Üst": oc[2]})
-        if not odds:
+        yari, ids = half_markets(every, any_ms)
+        durum = {name: ("açık" if is_open[mtid] else "kapalı")
+                 for name, mtid in (("MS", PRE_MS), ("2,5 Alt/Üst", PRE_OU25), ("İY", ids.get("iy")),
+                                    ("İY/MS", ids.get("iyms"))) if mtid is not None and mtid in is_open}
+        yari = {k: v for k, v in yari.items()
+                if is_open[ids["iyms"] if k.startswith("İY/MS") else ids["iy"]]}
+        if not (odds or (include_closed and (yari or durum))):
             continue
         kickoff = _parse_time(e.get("ESD")) or _parse_time(f"{e.get('D', '')}T{e.get('T', '')}")
-        out.append({"code": e.get("C"), "home": e.get("HN"), "away": e.get("AN"), "league": e.get("LN"),
-                    "kickoff_utc": kickoff.isoformat() if kickoff else None, "odds": odds})
+        row = {"code": e.get("C"), "home": e.get("HN"), "away": e.get("AN"), "league": e.get("LN"),
+               "kickoff_utc": kickoff.isoformat() if kickoff else None, "odds": odds, "durum": durum}
+        if yari:  # "odds" yalnız MS ve 2,5 kalır: onu okuyan eski kod değişmez
+            row.update(yari_odds=yari, yari_mtid=ids)
+        out.append(row)
     return out
+
+
+def _full(oc: Mapping[Any, float | None], n: int) -> list[float] | None:
+    """N 1..n'in hepsi geçerli ve fazlası yoksa oranlar (sırayla)."""
+    keys = {k for k, v in oc.items() if v}
+    if keys != set(range(1, n + 1)):
+        return None
+    return [float(oc[i]) for i in range(1, n + 1)]  # type: ignore[arg-type]
+
+
+def _both(odds: list[float]) -> list[list[float]]:
+    """Marj iki yolla atılır (power ve orantılı); büro marjı hangi biçimde koyduysa biri ona yakın düşer."""
+    inv = [1.0 / o for o in odds]
+    prop = [v / sum(inv) for v in inv]
+    return [devig_power(odds) or prop, prop]
+
+
+def half_markets(markets: Iterable[tuple[Any, Mapping[Any, float | None]]],
+                 ms_odds: Mapping[str, float]) -> tuple[dict[str, float], dict[str, Any]]:
+    """Maçın açık pazarlarından İY ve İY/MS oranları ({"İY 1": .., "İY/MS 2/1": ..}) ve seçilen pazar kimlikleri.
+
+    Tanıma oranlarla yapılır (yukarıdaki not). MS yoksa ya da örtüşen pazar yoksa boş döner.
+    """
+    trio = [ms_odds.get(k) for k in ("MS 1", "MS X", "MS 2")]
+    if not all(trio):
+        return {}, {}
+    ms_ps = _both([float(o) for o in trio])  # type: ignore[arg-type]
+    markets = list(markets)
+    best9 = None
+    for mtid, oc in markets:
+        o9 = _full(oc, 9)
+        if not o9:
+            continue
+        for p9, ms_p in zip(_both(o9), ms_ps):
+            ft = [sum(p9[i] for i in range(9) if i % 3 == j) for j in range(3)]  # j: 1, X, 2
+            gap = max(abs(a - b) for a, b in zip(ft, ms_p))
+            if gap <= IYMS_TOL and (best9 is None or gap < best9[0]):
+                best9 = (gap, mtid, o9)
+    if best9 is None:
+        return {}, {}
+    _g, mtid9, o9 = best9
+    hts = [[sum(p9[3 * j: 3 * j + 3]) for j in range(3)] for p9 in _both(o9)]
+    out = {f"İY/MS {k}": round(o, 2) for k, o in zip(HTFT_ORDER, o9)}
+    ids: dict[str, Any] = {"iyms": mtid9}
+    best3 = None
+    for mtid, oc in markets:
+        if mtid in (PRE_MS, mtid9):
+            continue
+        o3 = _full(oc, 3)
+        if not o3:
+            continue
+        for p3, ht in zip(_both(o3), hts):
+            gap = max(abs(a - b) for a, b in zip(p3, ht))
+            if gap <= IY_TOL and (best3 is None or gap < best3[0]):
+                best3 = (gap, mtid, o3)
+    if best3 is not None:
+        out.update({"İY 1": round(best3[2][0], 2), "İY X": round(best3[2][1], 2), "İY 2": round(best3[2][2], 2)})
+        ids["iy"] = best3[1]
+    return out, ids
+
+
+def market_catalog(payload: Mapping[str, Any]) -> dict[str, int]:
+    """Bültendeki açık pazar kimlikleri ve kaç maçta göründükleri ("MTID/seçenek sayısı" → maç). Tanı için."""
+    seen: dict[str, int] = {}
+    for e in ((payload or {}).get("sg") or {}).get("EA") or []:
+        if e.get("TYPE") not in (1, None):
+            continue
+        for m in e.get("MA") or []:
+            if "MS" in m and str(m.get("MS")) not in ("1",):
+                continue
+            key = f"{m.get('MTID')}/{len(m.get('OCA') or [])}"
+            seen[key] = seen.get(key, 0) + 1
+    return dict(sorted(seen.items(), key=lambda kv: -kv[1]))
 
 
 def fetch_prebulten(timeout: int = 30, session=None) -> dict[str, Any]:

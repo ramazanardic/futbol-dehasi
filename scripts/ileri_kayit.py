@@ -12,10 +12,17 @@ kaydet  ``references.json``'daki keskin fiyattan (Pinnacle varsa o, yoksa borsa)
         kalmış ve henüz kaydı olmayan her maç için Kapanış + Yarı Motoru olasılıklarını yazar. Kayıtlı ve başlamamış
         maçların fiyatı değiştiyse yeni fiyat satırı ekler (başlamadan önceki son satır = kapanış). Nesine bülteni
         okunabilirse değer listesini ve maç başına tercihi alınan oranla yazar; okunamazsa nedenini not eder.
+        Eşleşen her maçın Nesine oranlarını (MS, 2,5, İY, İY/MS) motorun o anki olasılığı ve adil oranıyla
+        ``nesine.jsonl``'a yazar (yalnız oran değiştiğinde); İY ve İY/MS'te Yarı Motoru'nun değerli bulduğu seçimler
+        ``yari_deger`` türüyle seçimlere girer ve ilk yarı skoruyla sonuçlanır.
         2.5 fiyatı olmayan maçta yalnız sonuç pazarları kaydedilir (SISTEM_HARITASI kuralı).
 sonuc   başlamasının üstünden 2,5 saat geçmiş, sonucu olmayan maçları ESPN'de ad + başlama saatiyle eşler; doğrulanmış
         90 dakika skorunu (ve doğrulanabildiyse ilk yarıyı) ekler. 10 günde bulunamayan maç ölçüme girmez.
 ozet    ``reports/ileri_kayit/GENEL.md`` ve ``haftalik/<yıl>-H<hafta>.md``.
+
+Nesine okunabildiyse her çalışmada ``reports/ileri_kayit/son_oranlar.json`` baştan yazılır: başlamasına ``--son-ufuk``
+saatten az kalmış her futbol maçının o anki açık MS, 2,5, İY ve İY/MS oranları ve bu pazarların açık/kapalı durumu.
+Defter değil anlık görüntüdür (geçmişi git'te); okunamazsa önceki dosya kendi saatiyle kalır.
 
 Hiçbir adım var olan satırı değiştirmez ya da silmez. Firecrawl ya da ücretli servis kullanılmaz.
 """
@@ -46,6 +53,7 @@ DEFAULT_REPORTS = ROOT / "reports" / "ileri_kayit"
 UFUK_H = 12.0              # başlamasına bundan az kalan maç kaydedilir
 SONUC_BEKLE_H = 2.5        # başlamadan bu kadar sonra sonuç aranır
 SONUC_PENCERE_G = 10       # bundan eski maç için sonuç aranmaz
+SON_UFUK_H = 24.0          # son_oranlar.json: başlamasına bundan az kalan maçlar
 STEPS = ("kaydet", "sonuc", "ozet")
 
 
@@ -123,8 +131,11 @@ def _pair_bulten(rec: dict, bulten: list[dict]) -> dict | None:
     return best if best is not None and score >= nd.MIN_NAME_SCORE else None
 
 
-def load_bulten(args) -> tuple[list[dict] | None, str]:
-    """(bülten maçları ya da None, durum). Hata kaydı durur, iş durmaz."""
+def load_bulten(args, catalog: dict | None = None, every: list | None = None) -> tuple[list[dict] | None, str]:
+    """(bülten maçları ya da None, durum). Hata kaydı durur, iş durmaz.
+
+    ``catalog`` verilirse bültendeki 3 ve 9 seçenekli açık pazar kimlikleri (İY ve İY/MS adayları) içine yazılır;
+    ``every`` verilirse pazarları kapalı olanlar dahil bütün maçlar (durumlarıyla) eklenir."""
     from quantfoot.markets import nesine_deger as nd
 
     if args.nesine_yok:
@@ -134,6 +145,10 @@ def load_bulten(args) -> tuple[list[dict] | None, str]:
             payload = json.loads(Path(args.bulten).read_text(encoding="utf-8"))
         else:
             payload = nd.fetch_prebulten()
+        if catalog is not None:
+            catalog.update({k: v for k, v in nd.market_catalog(payload).items() if k.endswith(("/3", "/9"))})
+        if every is not None:
+            every.extend(nd.parse_prebulten(payload, include_closed=True))
         return nd.parse_prebulten(payload), "tamam"
     except Exception as exc:  # noqa: BLE001 - erişim engeli, değişen uç nokta: not düşülür
         return None, f"hata: {str(exc)[:200]}"
@@ -158,9 +173,12 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     for p in ledger.read("fiyatlar"):
         last_price[p["id"]] = p
     have_pick = {(p["id"], p["tur"], IK.norm_market(p["secim"])) for p in ledger.read("secimler")}
+    last_nes: dict[str, dict] = {}
+    for r in ledger.read("nesine"):
+        last_nes[r["id"]] = r
     stamp = IK.iso(now)
 
-    new_t, new_p, new_s = [], [], []
+    new_t, new_p, new_s, new_n = [], [], [], []
     ids = {t["id"] for t in existing}
     for group in G.group_references(refs):
         head = group[0]
@@ -207,15 +225,23 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             new_s.append({**base, "tur": "deger", "secim": sel, "oran": float(v["nesine_odds"]),
                           "adil_p": v["fair_prob"], "ev": v["ev"], "keskin": v["sharp_source"]})
         offered = {G.NESINE_TO_MOTOR[k]: v for k, v in (b.get("odds") or {}).items() if k in G.NESINE_TO_MOTOR}
-        if not offered:
+        yari_offered = {k: float(v) for k, v in (b.get("yari_odds") or {}).items()}
+        if not offered and not yari_offered:
             continue
         try:
-            _k, _y, full = _probs(prices["x12"], prices["ou25"], league)
+            _k, yari, full = _probs(prices["x12"], prices["ou25"], league)
         except ValueError:
             continue
+        oranlar = {**{IK.norm_market(k): float(v) for k, v in (b.get("odds") or {}).items()}, **yari_offered}
+        if (last_nes.get(rec["id"]) or {}).get("oranlar") != oranlar:
+            row = nesine_row(base, oranlar, full, yari, b.get("yari_mtid"))
+            new_n.append(row)
+            last_nes[rec["id"]] = row
         picks = select_picks(full, offered, min_odds=G.MIN_ODDS)
         chosen = ([("en_guvenli", picks["en_guvenli"])] if picks["en_guvenli"] else [])
         chosen += [("motor_deger", p) for p in picks["degerli"]]
+        if yari_offered:
+            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS)["degerli"]]
         for tur, p in chosen:
             sel = IK.norm_market(p.market)
             if (rec["id"], tur, sel) in have_pick:
@@ -226,7 +252,48 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     ledger.append("tahminler", new_t)
     ledger.append("fiyatlar", new_p)
     ledger.append("secimler", new_s)
-    return {"yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s)}
+    ledger.append("nesine", new_n)
+    return {"yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s), "nesine_oran": len(new_n),
+            "nesine_yari": sum(1 for r in new_n if any(k.startswith("İY") for k in r["oranlar"]))}
+
+
+def nesine_row(base: dict, oranlar: dict[str, float], full: dict, yari: dict, mtid: dict | None) -> dict[str, Any]:
+    """Nesine oranları + motorun aynı andaki olasılığı ve adil oranı (MS/2,5: Kapanış, İY ve İY/MS: Yarı Motoru).
+
+    ``ev`` = Nesine oranı × motor olasılığı − 1; pozitif olan seçim motora göre değerli."""
+    motor_p, adil, ev = {}, {}, {}
+    for k, o in oranlar.items():
+        p = (yari if k.startswith("İY") else full).get(k)
+        if p is None or not p > 0:
+            continue
+        motor_p[k] = round(float(p), 4)
+        adil[k] = round(1.0 / float(p), 2)
+        ev[k] = round(o * float(p) - 1.0, 4)
+    return {**base, "oranlar": oranlar, "motor_p": motor_p, "adil_oran": adil, "ev": ev,
+            "pazar_kimlik": mtid or None}
+
+
+def son_oranlar(rows: list[dict], now: dt.datetime, ufuk_h: float = SON_UFUK_H) -> str:
+    """Başlamamış ve ``ufuk_h`` saat içinde başlayacak maçların güncel Nesine oranları (JSON, maç başına bir satır)."""
+    keep = []
+    for b in rows:
+        try:
+            ko = IK.utc(b["kickoff_utc"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not now < ko <= now + dt.timedelta(hours=ufuk_h):
+            continue
+        oranlar = {**{IK.norm_market(k): float(v) for k, v in (b.get("odds") or {}).items()},
+                   **{k: float(v) for k, v in (b.get("yari_odds") or {}).items()}}
+        keep.append((ko, {"kod": b.get("code"), "ev": b.get("home"), "dep": b.get("away"), "lig": b.get("league"),
+                          "kickoff_utc": IK.iso(ko), "oranlar": oranlar, "durum": b.get("durum") or {}}))
+    keep.sort(key=lambda x: (x[0], str(x[1]["kod"])))
+    lines = [json.dumps(m, ensure_ascii=False, sort_keys=True) for _, m in keep]
+    head = json.dumps({"kayit_utc": IK.iso(now), "kaynak": "Nesine maç öncesi bülteni", "ufuk_saat": ufuk_h,
+                       "mac_sayisi": len(lines),
+                       "not": "Yalnız açık pazarların oranı yazılır; durum kapalı olan pazar o an oynanamaz."},
+                      ensure_ascii=False, sort_keys=True)
+    return head[:-1] + ', "maclar": [\n' + ",\n".join(lines) + "\n]}\n"
 
 
 def _final_scores(rec: dict) -> tuple[list[int], list[int] | None, str] | None:
@@ -312,6 +379,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--kok", type=Path, default=DEFAULT_ROOT, help="defter klasörü")
     ap.add_argument("--rapor", type=Path, default=DEFAULT_REPORTS, help="özet klasörü")
     ap.add_argument("--ufuk", type=float, default=UFUK_H, help="başlamasına bu kadar saat kalan maç kaydedilir")
+    ap.add_argument("--son-ufuk", type=float, default=SON_UFUK_H,
+                    help="son_oranlar.json'a başlamasına bu kadar saat kalan maçlar girer")
     ap.add_argument("--simdi", help="ISO saat (test için; varsayılan şimdi)")
     return ap
 
@@ -326,7 +395,16 @@ def main(argv: list[str] | None = None) -> int:
         try:
             refs = json.loads(Path(args.referans).read_text(encoding="utf-8"))
             run["referans_uretim"] = refs.get("generated_utc")
-            bulten, run["nesine"] = load_bulten(args)
+            catalog: dict[str, int] = {}
+            every: list[dict] = []
+            bulten, run["nesine"] = load_bulten(args, catalog, every)
+            if bulten is not None:
+                args.rapor.mkdir(parents=True, exist_ok=True)
+                (args.rapor / "son_oranlar.json").write_text(son_oranlar(every, now, args.son_ufuk), encoding="utf-8")
+            if catalog:
+                run["nesine_pazar"] = catalog
+            if bulten:
+                run["nesine_yari_mac"] = sum(1 for b in bulten if b.get("yari_odds"))
             run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version()))
         except Exception as exc:  # noqa: BLE001
             failed = True

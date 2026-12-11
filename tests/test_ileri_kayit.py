@@ -50,14 +50,14 @@ def test_records_once_within_horizon_and_merges_sources(tmp_path):
     far = _ref(home="Ajax", away="PSV", ko="2026-12-13T19:00:00+00:00")
     refs = _refs(_ref(), _ref(source="Matchbook (borsa)", away="Fenerbahçe SK"), far)
     out = S.kaydet(led, refs, T0, None)
-    assert out == {"yeni_tahmin": 1, "fiyat": 1, "secim": 0}
+    assert out == {"yeni_tahmin": 1, "fiyat": 1, "secim": 0, "nesine_oran": 0, "nesine_yari": 0}
     [t] = led.read("tahminler")
     assert t["kaynak"] == "Pinnacle (TheOddsAPI)" and len(t["kaynaklar"]) == 2
     assert abs(sum(t["kapanis"][k] for k in ("MS 1", "MS X", "MS 2")) - 1) < 1e-3
     assert {"2.5 Üst", "KG Var", "İY/MS 1/1"} <= set(t["kapanis"]) | set(t["yari"])
     # Bir saat sonra aynı fiyat: yeni satır yok.
     out = S.kaydet(led, refs, T0 + dt.timedelta(hours=1), None)
-    assert out == {"yeni_tahmin": 0, "fiyat": 0, "secim": 0}
+    assert out == {"yeni_tahmin": 0, "fiyat": 0, "secim": 0, "nesine_oran": 0, "nesine_yari": 0}
     # Ertesi gün 08:00'de, başlamasına 11 saat kalan maç kaydedilir.
     out = S.kaydet(led, refs, T0 + dt.timedelta(hours=24), None)
     assert out["yeni_tahmin"] == 1 and len(led.read("tahminler")) == 2
