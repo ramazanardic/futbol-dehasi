@@ -3,7 +3,7 @@
 
     python scripts/oran_kaymasi.py              # ölç + raporu yaz (reports/research/oran_kaymasi.json)
     python scripts/oran_kaymasi.py --kaydet     # tüm geçmişle eğitip data/calibration/oran_kaymasi/ yaz
-    python scripts/oran_kaymasi.py --mac 2.10 3.40 3.60 --b365 2.05 3.30 3.50 --elo 120
+    python scripts/oran_kaymasi.py --mac 2.10 3.40 3.60 --b365 2.05 3.30 3.50 --max 2.20 3.55 3.75 --elo 120
 
 Sinyal: "erken al" = tahmini kayma eğitim döneminin üst çeyreği (oran düşecek), "bekle" = alt çeyrek.
 Garanti değildir; ölçüt kapanış oranına göre kazançtır.
@@ -74,13 +74,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--kaydet", action="store_true")
     ap.add_argument("--mac", nargs=3, type=float, metavar=("EV", "BER", "DEP"), help="erken keskin MS oranı")
     ap.add_argument("--b365", nargs=3, type=float)
+    ap.add_argument("--max", nargs=3, type=float, help="piyasanın en yüksek MS oranları (tüm bürolar)")
     ap.add_argument("--elo", type=float, help="ev − deplasman Elo")
     args = ap.parse_args(argv)
 
     if args.mac:
         model = ok.load("MS")
         books = {"B365": args.b365} if args.b365 else {}
-        X = ok.live_features(args.mac, books, args.elo, None, dt.date.today().month)
+        X = ok.live_features(args.mac, books, args.elo, None, dt.date.today().month, best=args.max)
         print(json.dumps(model.signals(X)[0], ensure_ascii=False, indent=1))
         return 0
 

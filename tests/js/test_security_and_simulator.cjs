@@ -7,7 +7,7 @@ const path = require("node:path");
 const http = require("node:http");
 
 const rootDir = path.resolve(__dirname, "..", "..");
-const { app, hostnameOf } = require(path.join(rootDir, "server.js"));
+const { app, hostnameOf, bridgeErrorMessage } = require(path.join(rootDir, "server.js"));
 const dc = require(path.join(rootDir, "terminal", "dixon_coles.js"));
 
 function listenEphemeral(expressApp) {
@@ -87,6 +87,14 @@ test("server.js rejects foreign Host headers while bound to loopback (DNS rebind
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
+});
+
+test("bridge errors return the engine's JSON message but never a raw traceback", () => {
+  assert.equal(bridgeErrorMessage(new Error("exit 1"), '{"error":"invalid league code"}'), "invalid league code");
+  const crash = bridgeErrorMessage(new Error('Traceback (most recent call last):\n  File "/home/x/src/a.py"'), "");
+  assert.equal(crash, "Prediction engine error");
+  const killed = Object.assign(new Error("killed"), { killed: true });
+  assert.equal(bridgeErrorMessage(killed, "not json"), "Prediction engine timed out");
 });
 
 test("docs/index.html single-escapes resTxt and escapes dynamic fields", () => {

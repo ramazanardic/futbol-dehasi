@@ -48,3 +48,11 @@ def test_joint_matches_both_published_markets(home, away):
     for side, key in zip("1X2", ("home", "draw", "away")):
         assert sum(cells[f"{side}/{f}"] for f in "1X2") == pytest.approx(markets["first_half"]["1x2"][key], abs=1e-9)
         assert sum(cells[f"{h}/{side}"] for h in "1X2") == pytest.approx(markets["1x2"][key], abs=1e-9)
+
+
+def test_headline_probabilities_never_show_double_chance():
+    # AGENTS.md: Çifte Şans is never offered; it stays only in the full market list.
+    out = _forecast()
+    assert out["top_probabilities"]
+    assert not any("Çifte" in row["outcome"] for row in out["top_probabilities"])
+    assert "double_chance" in out["markets"]

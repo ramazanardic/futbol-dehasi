@@ -9,7 +9,10 @@ sayılar: `oran_kaymasi.json`. Model dosyaları: `data/calibration/oran_kaymasi/
 - Hedef: marjsız Pinnacle olasılığının erken (football-data PS*) → kapanış (PSC*) logit farkı.
 - Girdiler yalnız erken anda bilinenler: erken Pinnacle fiyatı ve marjı, Bet365 ve piyasa en yüksek oranının
   Pinnacle'dan sapması, Elo farkı ve Elo'nun piyasadan sapması, form farkı, ay. Elo/form canlıda eksik
-  olabileceği için eğitimde satırların %20'sinde boş bırakıldı.
+  olabileceği için eğitimde satırların %20'sinde boş bırakıldı. Piyasa en yüksek oranı (tüm bürolar) canlıda
+  çoğu zaman bilinmediği için o sapma da ayrı %20 satırda boş bırakıldı; canlıda verilmezse boş kalır (birkaç
+  büronun en yükseği onun yerine kullanılmaz). 2023+ testte bu girdi olmadan korelasyon MS 1 0,098, MS X 0,217,
+  MS 2 0,095, 2,5 Üst/Alt 0,192; eski vekille (erken ve Bet365'in en yükseği) 0,095 / 0,216 / 0,090 / 0,188.
 - LightGBM (sonuç başına bir regresyon). Ridge ve yalnız oran girdili sürüm denendi; ikisi de daha zayıftı
   (ör. MS 1 korelasyonu Ridge 0,087, yalnız oran 0,082, LightGBM+Elo 0,101).
 - Eğitim 2019-07..2022, test 2023+ (MS 22.494, 2,5 22.425 maç). Sinyal eşikleri eğitim tahminlerinin çeyrekleri.

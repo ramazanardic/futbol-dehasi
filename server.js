@@ -68,6 +68,15 @@ function createRateLimiter(max, windowMs) {
 
 let bridgeActive = 0;
 
+// The engine's own JSON error is meant for the user; a raw Python traceback (paths, code) stays in the log.
+function bridgeErrorMessage(err, stdout) {
+  try {
+    const parsed = JSON.parse(stdout || "{}");
+    if (parsed && parsed.error) return String(parsed.error);
+  } catch {}
+  return err && err.killed ? "Prediction engine timed out" : "Prediction engine error";
+}
+
 function runPythonBridge(args, stdinText, timeoutMs = 15000) {
   if (bridgeActive >= BRIDGE_MAX_CONCURRENT) {
     const busy = new Error("Prediction engine busy, try again shortly");
@@ -88,12 +97,8 @@ function runPythonBridge(args, stdinText, timeoutMs = 15000) {
       (err, stdout, stderr) => {
         bridgeActive -= 1;
         if (err) {
-          let msg = stderr || err.message || "Prediction engine error";
-          try {
-            const parsed = JSON.parse(stdout || "{}");
-            if (parsed.error) msg = parsed.error;
-          } catch {}
-          reject(new Error(msg));
+          if (stderr) console.error(`api_bridge ${args[0] || ""} failed:`, String(stderr).slice(-4000));
+          reject(new Error(bridgeErrorMessage(err, stdout)));
           return;
         }
         try {
@@ -335,4 +340,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, createRateLimiter, hostnameOf };
+module.exports = { app, createRateLimiter, hostnameOf, bridgeErrorMessage };
