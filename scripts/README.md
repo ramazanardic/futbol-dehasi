@@ -17,7 +17,6 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
 - `open_matchday_tahmin.py`: Open-Matchday 100+ ligden birini eğitip fikstür tahmini veya backtest (`make open-matchday`).
 - `api_bridge.py`: `server.js` ile Python motoru arasındaki JSON köprüsü.
-- `sakat_cek.py`: Transfermarkt sakat/cezalı sayfaları → `data/sakatlar/` (AGENTS.md'deki maç incelemesi adımları).
 - `tahmin_zaman_damgasi.py`: tahmin makbuzu hazırlar/doğrular (ağ kullanmaz).
 - `post_lineup_recheck.py`: ilk 11 açıklandıktan sonra kupon kontrolü (seçimleri değiştirmez).
 
@@ -57,7 +56,6 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `korner_kart_olcum.py`: piyasa bilgili korner/kart modeli; ölçüm ve canlı model dosyaları.
 - `alt_lig_gecmis_katki.py`: Alt ve ek liglerde football-data sonuç arşivinden Elo/form fiyata katkı yapıyor mu (yapmıyor, `reports/research/alt_lig_gecmis.md`).
 - `alt_lig_olcum.py`: Pinnacle alt liglerde daha mı zayıf, lig kademesine göre ölçüm.
-- `kadro_haber_olcum.py`: kadro haberleri fiyata ne zaman yansıyor, git geçmişinden ölçüm.
 - `backtest_karsilastir.py`: modellerin kronolojik walk-forward kıyası (`make backtest`).
 - `backtest_htft.py`: İY/MS dokuz durum için çevrimdışı kıyas.
 - `backtest_score_archive.py`: İY ve MS kesin skor kıyası.
