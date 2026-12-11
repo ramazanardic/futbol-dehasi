@@ -24,6 +24,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 - [Kullanım Rehberi](docs/REHBER.md)
 - [Mimari ve Matematiksel Modeller](docs/MIMARI_VE_MODELLER.md)
 - [Pazar Tanımları](docs/markets.md)
+- [Sistem Haritası](docs/SISTEM_HARITASI.md): veri → motorlar → panel → Actions, hangi motor hangi pazarı besliyor
 
 ## Hızlı Kullanım
 ```bash
