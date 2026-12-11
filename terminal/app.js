@@ -700,6 +700,9 @@ function applyOpenMatchdayForecast(payload) {
       { name: "Korner 10,5 Üst", family: "Korner", p: probability(cor.over_10_5), odds: null },
       { name: "Kart 3,5 Üst", family: "Kart", p: probability(crd.over_3_5), odds: null },
       { name: "Kart 4,5 Üst", family: "Kart", p: probability(crd.over_4_5), odds: null },
+      ...Object.entries(fc.ht_ft || {}).map(([selection, value]) => ({
+        name: "İY/MS " + selection, family: "İY/MS", p: probability(value), odds: null
+      })),
     ].filter(x => x.p !== null);
     const top = topFamilies(other);
     const hs = f.home_stats || {};
@@ -711,6 +714,7 @@ function applyOpenMatchdayForecast(payload) {
     const sched = f.schedule_context || {};
     const edge = fc.market_edge_1x2 || null;
     const flags = [
+      fc.engine ? "Motor: " + fc.engine + (fc.first_engine_1x2 ? " (ilk motor 1X2: " + pct(fc.first_engine_1x2.home) + " / " + pct(fc.first_engine_1x2.draw) + " / " + pct(fc.first_engine_1x2.away) + ")" : "") : "",
       fc.uncertainty?.tier ? "Güven profili: " + fc.uncertainty.tier + " (" + pct(fc.uncertainty.confidence_score) + ")" : "",
       agr.verdict ? "5-Model Uzlaşısı: " + agr.verdict + " (max σ=" + pct(agr.max_std) + ")" : "",
       f.home_elo != null && f.away_elo != null ? "ClubElo: Ev " + display(f.home_elo) + " · Dep " + display(f.away_elo) : "",
@@ -805,7 +809,7 @@ function applyOpenMatchdayForecast(payload) {
   const calTag = cal.temperature ? " · T=" + display(cal.temperature) : "";
   get("bulletin-source").textContent = (payload.league_name || payload.league_code) + " · " + payload.trained_matches + " maç (DC+BP+GAS+Pi+Elo" + calTag + ")";
   notice("bulletin", list.length
-    ? (payload.league_name || payload.league_code) + " (" + payload.trained_matches + " sezon maçı · ρ=" + display(payload.fitted_rho) + calTag + " · Elo:" + (payload.club_elo_matched || 0) + " · Sakatlık:" + (payload.absences_matched || 0) + ") 5-model ile eğitildi ve " + list.length + " fikstür tahmin edildi. 5-model ve skor matrisi için maça dokun."
+    ? (payload.league_name || payload.league_code) + " (" + payload.trained_matches + " sezon maçı · ρ=" + display(payload.fitted_rho) + calTag + " · Elo:" + (payload.club_elo_matched || 0) + " · Sakatlık:" + (payload.absences_matched || 0) + ") için " + list.length + " fikstür tahmin edildi: " + (payload.kapanis_count || 0) + " maç Kapanış Motoru ile (1X2 ve 2,5 Üst fiyatından), kalanı fiyatsız olduğu için ilk motorla. Ayrıntı ve skor matrisi için maça dokun."
     : (payload.league_name || payload.league_code) + " için gelecek fikstür bulunamadı.");
   renderBulletin();
 }
@@ -817,7 +821,7 @@ async function loadOpenMatchday(button) {
   button.disabled = true;
   if (btBtn) btBtn.disabled = true;
   if (select) select.disabled = true;
-  notice("bulletin", league + " sezon verileri çekiliyor; DC + Bivariate Poisson + GAS-Poisson + Pi-Ratings + OOS Kalibrasyon + ClubElo + Sakatlık + Dinlenme günleri hesaplanıyor…");
+  notice("bulletin", league + " sezon verileri çekiliyor; 1X2 ve 2,5 Üst fiyatı olan maçlar Kapanış Motoru ile, fiyatsız maçlar ilk motorla (DC + Bivariate Poisson + GAS-Poisson + Pi-Ratings + ClubElo + Sakatlık + Dinlenme) hesaplanıyor…");
   try {
     const resp = await fetch("/api/open-matchday/forecast?league=" + encodeURIComponent(league) + "&limit=12");
     const payload = await resp.json();
