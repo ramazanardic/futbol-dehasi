@@ -37,10 +37,18 @@ Nesine'ye ulaşamazsa son 20 dakikadaki kaydı kullanır. Bilgisayardaki başka 
 - Biçim: gün başına bir dosya, `data/nesine_kayit/<YYYY-AA>/<YYYY-AA-GG>.jsonl` (gün TSİ). Satır kısa:
   `t` (kayıt anı), `kod` (Nesine kodu), `id`, `ko` (başlama), `x12`, `ou25`, `iy`, `iyms`; maç adı ve lig günde bir
   kez yazılır. Yalnız oranı değişen maç yazılır.
+- **Tüm pazarlar:** bültende maçın açık olan bütün pazarları (maç skoru, İY skoru, KG var/yok ve yarı KG'leri,
+  toplam gol aralığı, 1,5 / 3,5 / 4,5 Alt/Üst, yarı Alt/Üst, korner, kart, handikap, çifte şans...) satırın `p`
+  alanına ham yazılır: anahtar Nesine pazar kimliği (çizgili pazarda `kimlik|çizgi`, ör. `216|9.5` = 9,5 korner),
+  değer sonuç sırasıyla oranlar. Yalnız değişen pazarlar yazılır, kapanan pazar `null` olur. Adlar
+  `src/quantfoot/data/nesine_pazarlar.json`'dan (Nesine sitesinin kendi pazar tanım tablosu) okunur:
+  `nesine_kayit.adlandir(p)` → `{"Toplam Gol Aralığı: 0-1 Gol": 3.1, "Maç Skoru: 2-1": 9.5, ...}`. Hangi pazarların
+  geldiği Nesine bültenine bağlıdır; bültende olmayan pazar kaydedilemez. Yalnız ana pazarlar için `--ana-pazar`.
 - Biten gün `.jsonl.gz` olarak sıkıştırılır; `durum.json` son turun saatini ve 12 saat içindeki maçları tutar.
-- Boyut (sentetik ölçüm, gerçek veriyle ilk hafta kontrol edilmeli): satır ~240 bayt; günde 3–10 bin değişiklikte
-  o günün dosyası 1–2,5 MB, sıkıştırılmış gün 0,1–0,4 MB, yılda tahminen 40–150 MB. Kontrol:
-  `git count-objects -vH` ya da GitHub'da klasör boyutu.
+- Boyut (sentetik ölçüm, gerçek veriyle ilk gün kontrol edilmeli): tüm pazarlarla 600 maç, maç başına 39 pazar ve
+  günde 6 yeniden fiyatlamada o günün dosyası ~2,8 MB, sıkıştırılmış gün ~0,8 MB; yılda tahminen 300–600 MB.
+  Yalnız ana pazarlarla (`--ana-pazar`) yılda 40–150 MB. Bugünün dosya boyutu `durum.json`'da (`bugun_kb`).
+  Depo 1 GB'a yaklaşırsa tüm pazar ayrıntısı ayrı bir dala taşınmalı.
 - Commit mesajı `data(nesine-kayit): ... [skip ci]`; testler bu gönderimlerde çalışmaz (`ci-tests` bu klasörü
   yok sayar).
 - Gönderim çakışırsa (GitHub işleri aynı anda commit attıysa) `pull --rebase` ile en yeni `main`'in üstüne alınır ve

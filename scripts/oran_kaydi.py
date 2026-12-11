@@ -18,7 +18,8 @@ fiyatları da değiştikçe aynı dosyaya yazılır (``kaynak`` alanı kaynağı
 depoyu günceller.
 
 ``--git-push`` her turda değişen Nesine oranlarını ``data/nesine_kayit`` altına da yazar (kısa biçim:
-``quantfoot/evaluation/nesine_kayit.py``), yalnız o klasörü commit edip GitHub'a gönderir; haftalık karne ve Nesine
+``quantfoot/evaluation/nesine_kayit.py``; bültendeki bütün pazarlar ``p`` alanında, ``--ana-pazar`` ile yalnız
+MS, 2,5, İY, İY/MS), yalnız o klasörü commit edip GitHub'a gönderir; haftalık karne ve Nesine
 uyarısı bu kaydı kullanır. Gönderim başarısız olursa döngü durmaz; commit bilgisayarda kalır, sonraki turda yeniden
 gönderilir.
 
@@ -246,7 +247,8 @@ def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict 
                            "baslamalar": sorted({r["kickoff_utc"] for r in nes})}
     ek = ""
     if ayna is not None:
-        out["git_satir"] = ayna.ekle(nes)
+        pz = NK.tum_pazarlar(payload) if not getattr(args, "ana_pazar", False) else {}
+        out["git_satir"] = ayna.ekle([{**r, "p": pz.get(r.get("nesine_kod"))} if pz else r for r in nes])
         ayna.durum_yaz(now, nes, len(nes))
         ayna.arsivle(now)
         if push:
@@ -288,6 +290,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--git-kok", type=Path, default=ROOT / GIT_DIR, help=argparse.SUPPRESS)
     ap.add_argument("--kapanis-dk", type=float, default=KAPANIS_DK,
                     help="maç başlamasına bu kadar dakika kala ek tur (0 = kapalı)")
+    ap.add_argument("--ana-pazar", action="store_true",
+                    help="GitHub kopyasına yalnız MS, 2,5, İY, İY/MS yaz (tüm pazarları değil; boyut sorun olursa)")
     ap.add_argument("--log", type=Path, help="çıktıyı bu dosyaya ekle (arka planda, pencere yokken)")
     return ap
 

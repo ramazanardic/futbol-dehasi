@@ -288,3 +288,65 @@ def test_ci_skips_record_pushes_and_gitattributes():
     assert "paths-ignore" in wf and "data/nesine_kayit/**" in wf
     attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8")
     assert "data/nesine_kayit/** -text" in attrs or "data/nesine_kayit/**/*.jsonl text eol=lf" in attrs
+
+
+def _ea(kod=101, ms="1", skor_o=9.5, korner_sov="9.5", extra=True):
+    ma = [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.3}, {"N": 2, "O": 3.4}, {"N": 3, "O": 2.9}]},
+          {"MTID": 43, "MS": 1, "OCA": [{"N": i, "O": o} for i, o in ((1, 3.1), (2, 1.9), (3, 3.6), (4, 9.0))]},
+          {"MTID": 205, "MS": 1, "OCA": [{"N": 1, "O": 7.0}, {"N": 3, "O": skor_o}]},
+          {"MTID": 216, "SOV": korner_sov, "MS": ms, "OCA": [{"N": 1, "O": 1.85}, {"N": 2, "O": 1.85}]},
+          {"MTID": 38, "MS": 1, "OCA": [{"N": 1, "O": "1,72"}, {"N": 2, "O": 1.95}]}]
+    if not extra:
+        ma = ma[:4]
+    return {"TYPE": 1, "C": kod, "HN": "Galatasaray", "AN": "Fenerbahçe", "LN": "Süper Lig",
+            "ESD": "2026-12-12T20:00:00", "MA": ma}
+
+
+def test_all_markets_are_parsed_raw_and_named():
+    pz = NK.tum_pazarlar({"sg": {"EA": [_ea(), {**_ea(kod=5), "TYPE": 2}]}})
+    assert list(pz) == [101]                                              # yalnız futbol
+    p = pz[101]
+    assert p["43"] == [3.1, 1.9, 3.6, 9.0] and p["205"] == [7.0, None, 9.5] and p["38"] == [1.72, 1.95]
+    assert p["216|9.5"] == [1.85, 1.85]
+    assert "216|9.5" not in NK.tum_pazarlar({"sg": {"EA": [_ea(ms="0")]}})[101]  # kapalı pazar alınmaz
+    names = NK.adlandir(p)
+    assert names["Toplam Gol Aralığı: 0-1 Gol"] == 3.1 and names["Toplam Gol Aralığı: 6+ Gol"] == 9.0
+    assert names["Maç Skoru: 1-0"] == 7.0 and names["Karşılıklı Gol: Var"] == 1.72
+    assert names["9.5 Korner Alt/Üst: Üst"] == 1.85 and names["Maç Sonucu: X"] == 3.4
+    assert NK.adlandir({"99999|1.5": [2.0]}) == {"Pazar 99999 (1.5): 1": 2.0}
+
+
+def test_mirror_writes_only_changed_markets_and_closes(tmp_path):
+    a = NK.Ayna(tmp_path, NOW)
+    p1 = NK.tum_pazarlar({"sg": {"EA": [_ea()]}})[101]
+    assert a.ekle([{**_row(NOW), "p": p1}]) == 1
+    assert a.ekle([{**_row(NOW + dt.timedelta(minutes=10)), "p": p1}]) == 0    # hiçbir şey değişmedi
+    p2 = NK.tum_pazarlar({"sg": {"EA": [_ea(skor_o=10.0, ms="0")]}})[101]          # skor değişti, korner kapandı
+    assert a.ekle([{**_row(NOW + dt.timedelta(minutes=20)), "p": p2}]) == 1     # MS aynı: yalnız pazar farkı
+    raw = [json.loads(x) for x in (tmp_path / "2026-12" / "2026-12-12.jsonl").read_text().splitlines()]
+    assert len(raw[0]["p"]) == 5 and raw[1]["p"] == {"205": [7.0, None, 10.0], "216|9.5": None}
+    # Yeniden başlayınca son durum dosyadan kurulur.
+    b = NK.Ayna(tmp_path, NOW + dt.timedelta(hours=1))
+    assert b.ekle([{**_row(NOW + dt.timedelta(hours=1)), "p": p2}]) == 0
+    by_kod, _ = NK.kapanis(NK.oku(tmp_path))
+    assert by_kod[101]["p"] == p2 and "216|9.5" not in by_kod[101]["p"]
+    assert NK.adlandir(by_kod[101]["p"])["Maç Skoru: 2-1"] == 10.0
+
+
+def test_run_once_records_all_markets_unless_main_only(tmp_path, monkeypatch):
+    mod = _mod()
+    monkeypatch.setattr(mod, "git_pull", lambda push: None)
+    monkeypatch.setattr(mod, "git_gonder", lambda now: "gönderildi")
+    payload = {"sg": {"EA": [{**_ea(), "MA": _ea()["MA"] + [
+        {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 1.95}]}]}]}}
+    for ana, beklenen in ((False, True), (True, False)):
+        args = argparse.Namespace(kok=tmp_path / f"k{ana}", defter=tmp_path / "defter", ufuk=168, keskin=False,
+                                  git_pull=False, git_push=True, ana_pazar=ana)
+        ayna = NK.Ayna(tmp_path / f"git{ana}", NOW)
+        mod.run_once(args, mod.Recorder(args.kok), now=NOW, payload=payload, ayna=ayna)
+        [r] = NK.oku(tmp_path / f"git{ana}")
+        assert ("p" in r) is beklenen
+        # Yerel kayıt dosyası tüm pazarları taşımaz (boyut).
+        assert '"p"' not in "".join(p.read_text() for p in (tmp_path / f"k{ana}").rglob("*.jsonl"))
+    d = NK.durum_oku(tmp_path / "gitFalse")
+    assert d["bugun_kb"] >= 0
