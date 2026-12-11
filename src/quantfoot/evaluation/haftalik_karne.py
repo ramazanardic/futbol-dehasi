@@ -34,10 +34,11 @@ AYLAR = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
          "Aralık")
 DEGERLI_TURLER = ("deger", "motor_deger", "yari_deger", "uyari")  # avantajlı görülen (oynanacak) seçimler
 MOTORLAR: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("Kapanış Motoru (maç başına en güvenli tercih + değerli seçim)", ("en_guvenli", "motor_deger")),
+    ("Kapanış Motoru (değerli seçim)", ("motor_deger",)),
     ("Yarı Motoru (İY, İY/MS değerli seçim)", ("yari_deger",)),
     ("Değer listesi (Nesine > keskin adil oran)", ("deger",)),
 )
+PAS_TURLERI = ("en_guvenli",)  # "en olası ≥1,30" tercih; raporda Pas, oynanmaz, motor başarısına sayılmaz
 KARAR_N = 200   # kapanışı bilinen değerli seçim bundan azsa "karar için erken"
 Z = 1.96
 
@@ -297,8 +298,16 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
         lines.append(f"- {ad}: {_satir_ozet(ozet([p for p in hafta_settled if p.get('tur') in turler]))}.")
     lines.append("- İlk motor (fiyatsız ve canlı maçlar): ileri kayda seçim yazmıyor, bu karnede ölçülmüyor.")
     lines.append("- Not: İY ve İY/MS için keskin kapanış fiyatı tutulmadığından Yarı Motoru seçimlerinde CLV yok "
-                 "(Nesine kapanışına göre ölçü aşağıda); en güvenli tercih Nesine marjıyla alındığı için CLV'si "
-                 "doğal olarak eksidir.")
+                 "(Nesine kapanışına göre ölçü aşağıda).")
+    lines.append("")
+
+    # Pas tercihleri: motor başarısından ayrı
+    pas = [p for p in hafta_settled if p.get("tur") in PAS_TURLERI]
+    lines += ["## Pas tercihleri (bu hafta, oynanmaz)", ""]
+    lines.append(f"- Maç başına en güvenli tercih: {_satir_ozet(ozet(pas))}.")
+    lines.append("- Bunlar değer değil, değerli seçimi olmayan maçta 1,30 ve üstü en olası seçenek; raporda Pas "
+                 "yazar. Nesine marjıyla alındığı için CLV'si doğal olarak eksidir; yukarıdaki motor ve değerli "
+                 "seçim sayılarına girmez.")
     lines.append("")
 
     # Lig karnesi (başlangıçtan bugüne; kural bütün geçmişe bakar)

@@ -9,7 +9,7 @@ from quantfoot.evaluation import ileri_kayit as IK
 
 
 def _ledger(tmp_path, n: int, won_every: int, ev: float, keskin: str = "Pinnacle (TheOddsAPI)",
-            fiyat_saat: str = "16:00"):
+            fiyat_saat: str = "16:00", tur: str = "motor_deger"):
     led = IK.Ledger(tmp_path)
     tah, fiy, sec, son = [], [], [], []
     for i in range(n):
@@ -22,7 +22,7 @@ def _ledger(tmp_path, n: int, won_every: int, ev: float, keskin: str = "Pinnacle
                     "fetched_utc": f"2026-12-{1 + i % 9:02d}T17:50:00+00:00", "x12": [2.0, 3.6, 4.0],
                     "ou25": [1.9, 1.9]})
         sec.append({"id": mid, "kickoff_utc": ko, "kayit_utc": f"2026-12-{1 + i % 9:02d}T17:00:00+00:00",
-                    "secim": "2.5 Üst", "oran": 1.6, "adil_p": 0.5, "ev": ev, "keskin": keskin, "tur": "en_guvenli"})
+                    "secim": "2.5 Üst", "oran": 1.6, "adil_p": 0.5, "ev": ev, "keskin": keskin, "tur": tur})
         won = i % won_every == 0
         son.append({"id": mid, "kickoff_utc": ko, "ft": [2, 1] if won else [0, 0], "ht": [1, 0] if won else [0, 0]})
     led.append("tahminler", tah)
@@ -71,4 +71,15 @@ def test_az_ornek_kalip_sayilmaz(tmp_path):
 def test_bos_defter(tmp_path):
     a = HA.yaz(IK.Ledger(tmp_path / "yok"), tmp_path / "H.md", tmp_path / "h.json")
     assert a["toplam"]["sonuclanan"] == 0
-    assert "Henüz sonuçlanmış seçim yok" in (tmp_path / "H.md").read_text(encoding="utf-8")
+    assert "Henüz sonuçlanmış değerli seçim yok" in (tmp_path / "H.md").read_text(encoding="utf-8")
+
+
+def test_pas_tercihleri_ayri_sayilir(tmp_path):
+    # En güvenli tercihler (Pas) kalıp ve neden hesabına girmez, ayrı özetlenir.
+    led = _ledger(tmp_path / "d", 40, 4, ev=-0.2, tur="en_guvenli")
+    a = HA.yaz(led, tmp_path / "H.md", tmp_path / "h.json")
+    assert a["toplam"]["sonuclanan"] == 0 and not a["neden_dagilimi"]
+    assert not [k for k in a["kaliplar"] if k["durum"] == "kalip"]
+    assert a["pas"]["sonuclanan"] == 40 and a["pas"]["kayip"] == 30
+    md = (tmp_path / "H.md").read_text(encoding="utf-8")
+    assert "## Pas tercihleri (oynanmaz)" in md and "Kayıtlı 40, sonuçlanan 40, tutan 10" in md
