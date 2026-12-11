@@ -7,6 +7,10 @@ test: test-py test-js
 test-py:
 	$(PYTHON) -m pytest -q
 
+.PHONY: coverage
+coverage:
+	$(PYTHON) -m pytest -q --cov --cov-report=term:skip-covered --cov-report=html
+
 lint:
 	$(PYTHON) -m ruff check src scripts tests
 

@@ -42,6 +42,14 @@ where = ["src"]
 testpaths = ["tests"]
 pythonpath = ["src", "scripts"]
 
+[tool.coverage.run]
+source = ["quantfoot"]
+branch = true
+
+[tool.coverage.report]
+skip_empty = true
+precision = 1
+
 [tool.ruff]
 target-version = "py311"
 line-length = 120
