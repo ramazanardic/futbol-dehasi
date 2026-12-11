@@ -38,15 +38,6 @@
    "points": 43,
    "league_code": "AR1N"
   },
-  "1775": {
-   "club_id": "1775",
-   "name": "CA San Lorenzo de Almagro",
-   "rank": 24,
-   "played": 27,
-   "gd": "-6",
-   "points": 29,
-   "league_code": "AR1N"
-  },
   "1418": {
    "club_id": "1418",
    "name": "CA Rosario Central",
@@ -126,6 +117,15 @@
    "played": 27,
    "gd": "12",
    "points": 46,
+   "league_code": "AR1N"
+  },
+  "1775": {
+   "club_id": "1775",
+   "name": "CA San Lorenzo de Almagro",
+   "rank": 24,
+   "played": 27,
+   "gd": "-6",
+   "points": 29,
    "league_code": "AR1N"
   },
   "11831": {
@@ -327,22 +327,6 @@
     "is_gk": false
    }
   ],
-  "1775": [
-   {
-    "name": "Facundo Farías",
-    "pos": "On Numara",
-    "reason": "Kas yırtığı",
-    "mv_eur": 2500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Nahuel Barrios",
-    "pos": "Sol Kanat",
-    "reason": "Çapraz bağlarda kısmi yırtık",
-    "mv_eur": 900000.0,
-    "is_gk": false
-   }
-  ],
   "1418": [
    {
     "name": "Federico Navarro",
@@ -473,6 +457,15 @@
     "is_gk": false
    }
   ],
+  "1775": [
+   {
+    "name": "Nahuel Barrios",
+    "pos": "Sol Kanat",
+    "reason": "Çapraz bağlarda kısmi yırtık",
+    "mv_eur": 900000.0,
+    "is_gk": false
+   }
+  ],
   "11831": [
    {
     "name": "Ramón Arias",
@@ -536,6 +529,6 @@
   ]
  },
  "suspensions": {},
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:55:51+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:05+00:00"
 }

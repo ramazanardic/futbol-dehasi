@@ -14,6 +14,13 @@ data/global_odds/latest/references.json are fetched; a core league never fetched
 Player importance: for clubs that play in the next 40 h and have someone out, the season squad page (minutes, goals,
 assists) is fetched into data/sakatlar/kadro/<club_id>.json, at most once a week per club and at most ``--kadro-limit``
 clubs per run (one credit each). ``free_absences.tm_cache_records`` uses it to mark GK1 / top scorer / core players.
+
+Without API credits (402), the same pages can be fetched elsewhere (e.g. by Claude's Firecrawl connector during a match
+analysis, see AGENTS.md) and imported with the same parsers:
+
+    python scripts/sakat_cek.py --plan                  # page URLs due now and the file name to save each under
+    python scripts/sakat_cek.py --html-dir DIR [--lig ...]   # parse DIR/<name>.html|.json -> data/sakatlar/
+A saved page is either raw HTML or a Firecrawl result JSON with a ``rawHtml`` field.
 """
 
 from __future__ import annotations
@@ -75,15 +82,57 @@ def scrape(url: str, key: str, timeout: int = 90, retries: int = 8, sleep=time.s
     return data.get("rawHtml") or "", float(meta.get("creditsUsed") or 0)
 
 
-def fetch_league(code: str, key: str) -> dict:
+def league_urls(code: str) -> tuple[str, str]:
+    return (f"{TM_BASE_URL}/x/verletztespieler/wettbewerb/{code}", f"{TM_BASE_URL}/x/sperrenausfaelle/wettbewerb/{code}")
+
+
+def squad_url(club_id: str) -> str:
+    return f"{TM_BASE_URL}/x/leistungsdaten/verein/{club_id}/plus/1"
+
+
+def page_name(url: str) -> str:
+    """File stem a saved page is looked up under: <code>_sakat, <code>_ceza or kadro_<club_id>."""
+    parts = url.rstrip("/").split("/")
+    if "verletztespieler" in parts:
+        return f"{parts[-1]}_sakat"
+    if "sperrenausfaelle" in parts:
+        return f"{parts[-1]}_ceza"
+    if "leistungsdaten" in parts:
+        return f"kadro_{parts[parts.index('verein') + 1]}"
+    raise ValueError(f"unknown Transfermarkt page: {url}")
+
+
+def saved_page_getter(html_dir: Path):
+    """``get(url) -> (html, 0.0)`` reading pages saved under ``page_name(url)``; FileNotFoundError if missing."""
+    def get(url: str) -> tuple[str, float]:
+        stem = page_name(url)
+        for ext in (".html", ".json"):
+            f = html_dir / f"{stem}{ext}"
+            if f.exists():
+                text = f.read_text(encoding="utf-8")
+                if ext == ".json":
+                    payload = json.loads(text)
+                    text = payload.get("rawHtml") or (payload.get("data") or {}).get("rawHtml") or ""
+                return text, 0.0
+        raise FileNotFoundError(f"{stem}.html/.json not in {html_dir}")
+    return get
+
+
+def _has_page(html_dir: Path, url: str) -> bool:
+    return any((html_dir / f"{page_name(url)}{ext}").exists() for ext in (".html", ".json"))
+
+
+def fetch_league(code: str, key: str | None = None, get=None) -> dict:
     """Same shape as ``absences.fetch_tm_league`` plus ``fetched_utc`` / ``credits``."""
+    get = get or (lambda url: scrape(url, key))
+    inj_url, sus_url = league_urls(code)
     out = {"code": code, "ok": False, "clubs": {}, "injuries": {}, "suspensions": {}, "credits": 0.0}
-    html, cr = scrape(f"{TM_BASE_URL}/x/verletztespieler/wettbewerb/{code}", key)
+    html, cr = get(inj_url)
     out["credits"] += cr
     clubs, inj = parse_tm_injuries_html(html, code)
     out["clubs"].update(clubs)
     out["injuries"].update(inj)
-    html, cr = scrape(f"{TM_BASE_URL}/x/sperrenausfaelle/wettbewerb/{code}", key)
+    html, cr = get(sus_url)
     out["credits"] += cr
     clubs2, sus = parse_tm_suspensions_html(html, code)
     for cid, c in clubs2.items():
@@ -181,8 +230,9 @@ def squad_targets(teams: set[str], out_dir: Path = OUT, squad_dir: Path | None =
     return sorted(found, key=lambda c: (-found[c], c))
 
 
-def fetch_squad(club_id: str, key: str) -> dict:
-    html, cr = scrape(f"{TM_BASE_URL}/x/leistungsdaten/verein/{club_id}/plus/1", key)
+def fetch_squad(club_id: str, key: str | None = None, get=None) -> dict:
+    get = get or (lambda url: scrape(url, key))
+    html, cr = get(squad_url(club_id))
     d = parse_tm_squad_stats_html(html, club_id)
     d["credits"] = cr
     d["fetched_utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -194,19 +244,40 @@ def main() -> int:
     ap.add_argument("--lig", nargs="*", help="TM league codes (default: picked from upcoming sharp-priced matches)")
     ap.add_argument("--kadro-limit", type=int, default=SQUAD_LIMIT,
                     help=f"most club squad pages per run, one credit each (default {SQUAD_LIMIT}; 0 = none)")
+    ap.add_argument("--plan", action="store_true",
+                    help="print the pages due now (URL and file name) without fetching anything")
+    ap.add_argument("--html-dir", type=Path,
+                    help="parse pages saved in this directory instead of calling the Firecrawl API")
     a = ap.parse_args()
-    key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
-    if not key:
-        print("FIRECRAWL_API_KEY yok", file=sys.stderr)
-        return 2
-    OUT.mkdir(parents=True, exist_ok=True)
     teams = upcoming_teams()
     codes = a.lig or pick_leagues(teams)
+    if a.plan:
+        squads = squad_targets(teams)[:max(0, a.kadro_limit)]
+        for code in codes:
+            for url in league_urls(code):
+                print(f"{page_name(url)}\t{url}")
+        for cid in squads:
+            print(f"{page_name(squad_url(cid))}\t{squad_url(cid)}")
+        print(f"# {len(codes)} lig, {len(squads)} kadro sayfası (kadro listesi taze lig dosyalarından; "
+              "lig dosyaları içe aktarıldıktan sonra --plan tekrar çalıştırılmalı)", file=sys.stderr)
+        return 0
+    get = None
+    key = ""
+    if a.html_dir:
+        get = saved_page_getter(a.html_dir)
+    else:
+        key = os.environ.get("FIRECRAWL_API_KEY", "").strip()
+        if not key:
+            print("FIRECRAWL_API_KEY yok", file=sys.stderr)
+            return 2
+    OUT.mkdir(parents=True, exist_ok=True)
+    if a.html_dir and not a.lig:  # import only what was saved
+        codes = [c for c in codes if all(_has_page(a.html_dir, u) for u in league_urls(c))]
     print(f"ligler ({len(codes)}): {' '.join(codes)}")
     total, failed = 0.0, []
     for code in codes:
         try:
-            d = fetch_league(code, key)
+            d = fetch_league(code, key, get)
         except requests.HTTPError as exc:
             if exc.response is not None and exc.response.status_code == 402:
                 # Out of Firecrawl credits: every further request fails the same way. Stop without a red run on
@@ -230,12 +301,14 @@ def main() -> int:
         else:
             failed.append(code)
     squads = squad_targets(teams)[:max(0, a.kadro_limit)]
+    if a.html_dir:
+        squads = [c for c in squads if _has_page(a.html_dir, squad_url(c))]
     if squads:
         SQUAD_DIR.mkdir(parents=True, exist_ok=True)
     n_ok = 0
     for cid in squads:
         try:
-            d = fetch_squad(cid, key)
+            d = fetch_squad(cid, key, get)
         except Exception as exc:  # noqa: BLE001
             print(f"kadro {cid}: HATA {type(exc).__name__}: {exc}")
             continue

@@ -2,6 +2,15 @@
  "code": "FR1",
  "ok": true,
  "clubs": {
+  "1041": {
+   "club_id": "1041",
+   "name": "Olympique Lyon",
+   "rank": 4,
+   "played": 13,
+   "gd": "6",
+   "points": 23,
+   "league_code": "FR1"
+  },
   "244": {
    "club_id": "244",
    "name": "Olympique Marsilya",
@@ -29,15 +38,6 @@
    "points": 32,
    "league_code": "FR1"
   },
-  "667": {
-   "club_id": "667",
-   "name": "RC Strasbourg Alsace",
-   "rank": 14,
-   "played": 13,
-   "gd": "-5",
-   "points": 13,
-   "league_code": "FR1"
-  },
   "415": {
    "club_id": "415",
    "name": "Toulouse FC",
@@ -45,6 +45,15 @@
    "played": 13,
    "gd": "0",
    "points": 17,
+   "league_code": "FR1"
+  },
+  "667": {
+   "club_id": "667",
+   "name": "RC Strasbourg Alsace",
+   "rank": 14,
+   "played": 13,
+   "gd": "-5",
+   "points": 13,
    "league_code": "FR1"
   },
   "417": {
@@ -71,15 +80,6 @@
    "rank": 5,
    "played": 13,
    "gd": "5",
-   "points": 23,
-   "league_code": "FR1"
-  },
-  "1041": {
-   "club_id": "1041",
-   "name": "Olympique Lyon",
-   "rank": 4,
-   "played": 13,
-   "gd": "6",
    "points": 23,
    "league_code": "FR1"
   },
@@ -171,6 +171,50 @@
   }
  },
  "injuries": {
+  "1041": [
+   {
+    "name": "Alejandro Gomes Rodríguez",
+    "pos": "Santrafor",
+    "reason": "Yaralanma",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mads Bidstrup",
+    "pos": "Merkez Orta Saha",
+    "reason": "Ayak sakatlığı",
+    "mv_eur": 15000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Clinton Mata",
+    "pos": "Stoper",
+    "reason": "Kas yaralanması",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Tyler Morton",
+    "pos": "Ön Libero",
+    "reason": "Sporcu kasığı",
+    "mv_eur": 30000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Pavel Sulc",
+    "pos": "On Numara",
+    "reason": "Menisküs sakatlığı",
+    "mv_eur": 18000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Mohamed Ouédraogo",
+    "pos": "Sol Bek",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
   "244": [
    {
     "name": "Alexi Koum",
@@ -261,6 +305,22 @@
     "is_gk": false
    }
   ],
+  "415": [
+   {
+    "name": "Rasmus Nicolaisen",
+    "pos": "Stoper",
+    "reason": "Diz sakatlığı",
+    "mv_eur": 5000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Rafik Messali",
+    "pos": "Sağ Bek",
+    "reason": "Uyluk çarpması",
+    "mv_eur": 2000000.0,
+    "is_gk": false
+   }
+  ],
   "667": [
    {
     "name": "Ismaël Doukouré",
@@ -302,22 +362,6 @@
     "pos": "Santrafor",
     "reason": "Çapraz bağ yırtığı",
     "mv_eur": 25000000.0,
-    "is_gk": false
-   }
-  ],
-  "415": [
-   {
-    "name": "Rasmus Nicolaisen",
-    "pos": "Stoper",
-    "reason": "Diz sakatlığı",
-    "mv_eur": 5000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Rafik Messali",
-    "pos": "Sağ Bek",
-    "reason": "Uyluk çarpması",
-    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -387,43 +431,6 @@
     "pos": "Sol Kanat",
     "reason": "Uyluk sakatlığı",
     "mv_eur": 12000000.0,
-    "is_gk": false
-   }
-  ],
-  "1041": [
-   {
-    "name": "Mads Bidstrup",
-    "pos": "Merkez Orta Saha",
-    "reason": "Ayak sakatlığı",
-    "mv_eur": 15000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Clinton Mata",
-    "pos": "Stoper",
-    "reason": "Kas yaralanması",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Tyler Morton",
-    "pos": "Ön Libero",
-    "reason": "Sporcu kasığı",
-    "mv_eur": 30000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Pavel Sulc",
-    "pos": "On Numara",
-    "reason": "Menisküs sakatlığı",
-    "mv_eur": 18000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Mohamed Ouédraogo",
-    "pos": "Sol Bek",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 2000000.0,
     "is_gk": false
    }
   ],
@@ -620,8 +627,17 @@
     "until": "13 Ara 2026",
     "is_gk": false
    }
+  ],
+  "583": [
+   {
+    "name": "Senny Mayulu",
+    "pos": "Merkez Orta Saha",
+    "reason": "Sarı-kırmızı kart cezalısı",
+    "until": "13 Ara 2026",
+    "is_gk": false
+   }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:53:49+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:04+00:00"
 }

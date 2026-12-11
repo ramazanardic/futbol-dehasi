@@ -200,7 +200,7 @@ def test_out_of_credits_stops_after_the_first_request(tmp_path, monkeypatch, cap
 
     calls = []
 
-    def fake_fetch(code, key):
+    def fake_fetch(code, key, get=None):
         calls.append(code)
         resp = requests.Response()
         resp.status_code = 402
@@ -214,3 +214,38 @@ def test_out_of_credits_stops_after_the_first_request(tmp_path, monkeypatch, cap
     assert SC.main() == 0
     assert calls == ["TR1"]
     assert "402" in capsys.readouterr().out
+
+
+def test_page_names_cover_league_and_squad_pages():
+    inj, sus = SC.league_urls("TR1")
+    assert SC.page_name(inj) == "TR1_sakat" and SC.page_name(sus) == "TR1_ceza"
+    assert SC.page_name(SC.squad_url("141")) == "kadro_141"
+
+
+def test_saved_pages_import_without_an_api_key(tmp_path, monkeypatch):
+    pages = tmp_path / "pages"
+    pages.mkdir()
+    (pages / "TR1_sakat.json").write_text(json.dumps({"rawHtml": "<html>sakat</html>"}), encoding="utf-8")
+    (pages / "TR1_ceza.html").write_text("<html>ceza</html>", encoding="utf-8")
+    seen = []
+
+    def inj(html, code):
+        seen.append(html)
+        return {"1": {"name": "Galatasaray SK"}}, {"1": [{"name": "X", "is_gk": False}]}
+
+    def sus(html, code):
+        seen.append(html)
+        return {}, {}
+
+    monkeypatch.delenv("FIRECRAWL_API_KEY", raising=False)
+    monkeypatch.setattr(SC, "OUT", tmp_path / "out")
+    monkeypatch.setattr(SC, "upcoming_teams", lambda: set())
+    monkeypatch.setattr(SC, "parse_tm_injuries_html", inj)
+    monkeypatch.setattr(SC, "parse_tm_suspensions_html", sus)
+    monkeypatch.setattr(SC, "pick_leagues", lambda teams: ["TR1", "GB1"])  # GB1 not saved -> skipped
+    monkeypatch.setattr(sys, "argv", ["sakat_cek.py", "--html-dir", str(pages), "--kadro-limit", "0"])
+    assert SC.main() == 0
+    assert seen == ["<html>sakat</html>", "<html>ceza</html>"]
+    out = json.loads((tmp_path / "out" / "TR1.json").read_text(encoding="utf-8"))
+    assert out["ok"] and out["injuries"]["1"][0]["name"] == "X"
+    assert not (tmp_path / "out" / "GB1.json").exists()

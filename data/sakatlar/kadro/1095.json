@@ -1,0 +1,374 @@
+{
+ "club_id": "1095",
+ "ok": true,
+ "max_minutes": 1170,
+ "num1_gk": "Patrick Beach",
+ "top_scorers": [
+  {
+   "name": "Antoine Mille",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1073,
+   "min_pct": 91.7
+  },
+  {
+   "name": "Lucas Maronnier",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 902,
+   "min_pct": 77.1
+  },
+  {
+   "name": "Mouhamed Diop",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1078,
+   "min_pct": 92.1
+  }
+ ],
+ "top_assists": [
+  {
+   "name": "Anis Ouzenadji",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 696,
+   "min_pct": 59.5
+  },
+  {
+   "name": "Kandet Diawara",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 671,
+   "min_pct": 57.4
+  },
+  {
+   "name": "Antoine Mille",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1073,
+   "min_pct": 91.7
+  }
+ ],
+ "players": [
+  {
+   "name": "Patrick Beach",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 630,
+   "min_pct": 53.8
+  },
+  {
+   "name": "Hillel Konaté",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 6,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 540,
+   "min_pct": 46.2
+  },
+  {
+   "name": "Zacharie Boucher",
+   "pos": "Kaleci",
+   "is_gk": true,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Junior Diaz",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 990,
+   "min_pct": 84.6
+  },
+  {
+   "name": "Anis Ouzenadji",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 8,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 696,
+   "min_pct": 59.5
+  },
+  {
+   "name": "Ismaël Boura",
+   "pos": "Sol Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 301,
+   "min_pct": 25.7
+  },
+  {
+   "name": "Yvann Titi",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 117,
+   "min_pct": 10.0
+  },
+  {
+   "name": "Lucas Maronnier",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 902,
+   "min_pct": 77.1
+  },
+  {
+   "name": "Paolo Gozzi",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 310,
+   "min_pct": 26.5
+  },
+  {
+   "name": "Noah Donkor",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 177,
+   "min_pct": 15.1
+  },
+  {
+   "name": "Adrien Monfray",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 1170,
+   "min_pct": 100.0
+  },
+  {
+   "name": "Enisio Carneiro",
+   "pos": "Sağ Bek",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Lassana Simakha",
+   "pos": "Stoper",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Mouhamed Diop",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 1078,
+   "min_pct": 92.1
+  },
+  {
+   "name": "Dermane Karim",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 12,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 981,
+   "min_pct": 83.8
+  },
+  {
+   "name": "Antoine Mille",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 3,
+   "assists": 1,
+   "minutes": 1073,
+   "min_pct": 91.7
+  },
+  {
+   "name": "Hugo Picard",
+   "pos": "Orta Saha Sol",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 431,
+   "min_pct": 36.8
+  },
+  {
+   "name": "Iron Gomis",
+   "pos": "Merkez Orta Saha",
+   "is_gk": false,
+   "apps": 11,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 371,
+   "min_pct": 31.7
+  },
+  {
+   "name": "Alexandre Phliponeau",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 4,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 35,
+   "min_pct": 3.0
+  },
+  {
+   "name": "Idrissa Soukouna",
+   "pos": "On Numara",
+   "is_gk": false,
+   "apps": 3,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 37,
+   "min_pct": 3.2
+  },
+  {
+   "name": "Roman Murcy",
+   "pos": "Ön Libero",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Jérémy Le Douaron",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 0,
+   "minutes": 485,
+   "min_pct": 41.5
+  },
+  {
+   "name": "Merwan Ifnaoui",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 805,
+   "min_pct": 68.8
+  },
+  {
+   "name": "Timothé Nkada",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 10,
+   "goals": 1,
+   "assists": 1,
+   "minutes": 359,
+   "min_pct": 30.7
+  },
+  {
+   "name": "Kandet Diawara",
+   "pos": "Sol Kanat",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 0,
+   "assists": 3,
+   "minutes": 671,
+   "min_pct": 57.4
+  },
+  {
+   "name": "Christ Batola",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 19,
+   "min_pct": 1.6
+  },
+  {
+   "name": "Renaud Ripart",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 13,
+   "goals": 2,
+   "assists": 0,
+   "minutes": 666,
+   "min_pct": 56.9
+  },
+  {
+   "name": "Yacouba Koné",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 5,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 29,
+   "min_pct": 2.5
+  },
+  {
+   "name": "Ibrahim Traoré",
+   "pos": "Santrafor",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  },
+  {
+   "name": "Amadou Diakité",
+   "pos": "Sağ Kanat",
+   "is_gk": false,
+   "apps": 0,
+   "goals": 0,
+   "assists": 0,
+   "minutes": 0,
+   "min_pct": 0.0
+  }
+ ],
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:36:11+00:00"
+}

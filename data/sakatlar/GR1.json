@@ -20,15 +20,6 @@
    "points": 18,
    "league_code": "GR1"
   },
-  "653": {
-   "club_id": "653",
-   "name": "OFI Girit",
-   "rank": 5,
-   "played": 13,
-   "gd": "3",
-   "points": 23,
-   "league_code": "GR1"
-  },
   "265": {
    "club_id": "265",
    "name": "Panathinaikos",
@@ -36,6 +27,15 @@
    "played": 13,
    "gd": "25",
    "points": 36,
+   "league_code": "GR1"
+  },
+  "653": {
+   "club_id": "653",
+   "name": "OFI Girit",
+   "rank": 5,
+   "played": 13,
+   "gd": "3",
+   "points": 23,
    "league_code": "GR1"
   },
   "605": {
@@ -146,15 +146,15 @@
     "is_gk": false
    },
    {
-    "name": "Mateo Mejía",
-    "pos": "Santrafor",
+    "name": "Mahala Opoku",
+    "pos": "Sağ Kanat",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 400000.0,
     "is_gk": false
    },
    {
-    "name": "Mahala Opoku",
-    "pos": "Sağ Kanat",
+    "name": "Mateo Mejía",
+    "pos": "Santrafor",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 400000.0,
     "is_gk": false
@@ -187,6 +187,50 @@
     "pos": "Stoper",
     "reason": "Bilinmeyen sakatlık",
     "mv_eur": 400000.0,
+    "is_gk": false
+   }
+  ],
+  "265": [
+   {
+    "name": "Anass Salah-Eddine",
+    "pos": "Sol Bek",
+    "reason": "Adductor rahatsızlığı",
+    "mv_eur": 10000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sotiris Kontouris",
+    "pos": "Merkez Orta Saha",
+    "reason": "Burkulma",
+    "mv_eur": 1500000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Santino Andino",
+    "pos": "Orta Saha Sol",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 6000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Azzedine Ounahi",
+    "pos": "Merkez Orta Saha",
+    "reason": "Uyluk sakatlığı",
+    "mv_eur": 16000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Pavlos Pantelidis",
+    "pos": "Sağ Kanat",
+    "reason": "Kaval ve alt baldır kemiğinde kırık",
+    "mv_eur": 1000000.0,
+    "is_gk": false
+   },
+   {
+    "name": "Sverrir Ingi Ingason",
+    "pos": "Stoper",
+    "reason": "Çapraz bağ yırtığı",
+    "mv_eur": 1500000.0,
     "is_gk": false
    }
   ],
@@ -224,57 +268,6 @@
     "pos": "Santrafor",
     "reason": "Uyluk sakatlığı",
     "mv_eur": 450000.0,
-    "is_gk": false
-   }
-  ],
-  "265": [
-   {
-    "name": "Anass Salah-Eddine",
-    "pos": "Sol Bek",
-    "reason": "Adductor rahatsızlığı",
-    "mv_eur": 10000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Sotiris Kontouris",
-    "pos": "Merkez Orta Saha",
-    "reason": "Burkulma",
-    "mv_eur": 1500000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Georgios Kyriakopoulos",
-    "pos": "Sol Bek",
-    "reason": "Kas yaralanması",
-    "mv_eur": 2000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Santino Andino",
-    "pos": "Orta Saha Sol",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 6000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Azzedine Ounahi",
-    "pos": "Merkez Orta Saha",
-    "reason": "Uyluk sakatlığı",
-    "mv_eur": 16000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Pavlos Pantelidis",
-    "pos": "Sağ Kanat",
-    "reason": "Kaval ve alt baldır kemiğinde kırık",
-    "mv_eur": 1000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Sverrir Ingi Ingason",
-    "pos": "Stoper",
-    "reason": "Çapraz bağ yırtığı",
-    "mv_eur": 1500000.0,
     "is_gk": false
    }
   ],
@@ -338,18 +331,18 @@
     "is_gk": false
    },
    {
-    "name": "Jiri Pavlenka",
-    "pos": "Kaleci",
-    "reason": "Omuz sakatlığı",
-    "mv_eur": 700000.0,
-    "is_gk": true
-   },
-   {
     "name": "Taha Ali",
     "pos": "Sol Kanat",
     "reason": "Omuz sakatlığı",
     "mv_eur": 2000000.0,
     "is_gk": false
+   },
+   {
+    "name": "Jiri Pavlenka",
+    "pos": "Kaleci",
+    "reason": "Omuz sakatlığı",
+    "mv_eur": 700000.0,
+    "is_gk": true
    },
    {
     "name": "Fedor Chalov",
@@ -395,13 +388,6 @@
     "pos": "Merkez Orta Saha",
     "reason": "İç bağlar sakatlığı",
     "mv_eur": 18000000.0,
-    "is_gk": false
-   },
-   {
-    "name": "Santiago Hezze",
-    "pos": "Ön Libero",
-    "reason": "İç bağlar sakatlığı",
-    "mv_eur": 14000000.0,
     "is_gk": false
    },
    {
@@ -595,6 +581,6 @@
    }
   ]
  },
- "credits": 2.0,
- "fetched_utc": "2026-12-08T14:54:53+00:00"
+ "credits": 0.0,
+ "fetched_utc": "2026-12-11T07:35:05+00:00"
 }
