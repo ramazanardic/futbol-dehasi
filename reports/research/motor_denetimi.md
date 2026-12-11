@@ -54,18 +54,42 @@ Motorun 1X2'si artık kendisine verilen fiyatla aynı. Tüm örneklemde log-loss
 
 Seçilen ayar rho = 0 ile iki değişkenli Poisson (BP) payı 0,30. KG ve alt/üst log-loss'ları bu seçeneklerde 0,0003'ten az farklı. CLI ve API köprüsü de varsayılanı bu değerden alıyor. Uydurulmuş bir Dixon-Coles modelinin kendi rho'su verildiğinde o kullanılmaya devam ediyor.
 
-## Kalan bilinen sapma
+### 5. Toplam gol dağılımı uçlarda genişti
 
-Toplam gol dağılımı uçlarda biraz geniş:
+- **Ne oluyordu:** Poisson şekilli skor matrisi 0 gole ve 6+ gole fazla, 2-3 gole az olasılık veriyordu. Fiyattan türetilen bağımsız Poisson da aynı hatayı yapıyor, yani gerçek goller verilen gol beklentisine göre Poisson'dan daha dar dağılıyor.
+- **Sonuç:** 4.5 üst ve 5.5 üst yaklaşık 1 puan yüksek, KG ve takımların gol atma olasılığı düşük çıkıyordu.
+- **Düzeltme:** Matris, IPF'den hemen önce toplam gole göre Conway-Maxwell-Poisson tarzı bir ağırlıkla daraltılıyor (`predictor._tilt_total_goals`, `MatchForecastInput.goal_dispersion`). Ardından IPF 1X2'yi ve 2.5 alt/üst hedefini eskisi gibi tam tutturuyor, yani fiyatı verilen pazarlar değişmiyor. 2.5 alt/üst fiyatı yoksa matrisin kendi 2.5 üst olasılığı korunuyor.
+- **Ayar:** 0, 0,05, 0,08, 0,10, 0,12, 0,15, 0,20, 0,25, 0,30 ve 0,40 denendi. 2023-07-01 öncesindeki 30.121 maçta en iyisi 0,08 (0,10 neredeyse aynı); varsayılan bu.
+
+| 2023+ maçlar (18.381) | Önce (0) | Sonra (0,08) | Fark [%95 GA] |
+|---|---|---|---|
+| Toplam gol (0…6+) log-loss | 1,79834 | **1,79709** | −0,00125 [−0,00189, −0,00061] |
+| KG log-loss | 0,68390 | **0,68378** | −0,00012 [−0,00018, −0,00005] |
+| Ev sahibi gol atar log-loss | 0,51052 | **0,51028** | −0,00024 [−0,00039, −0,00010] |
+| Deplasman gol atar log-loss | 0,58631 | **0,58613** | −0,00018 [−0,00029, −0,00008] |
+| 4.5 üst log-loss | 0,39293 | 0,39259 | −0,00033 [−0,00078, +0,00011] |
+| 3.5 üst log-loss | 0,58764 | 0,58759 | −0,00005 [−0,00030, +0,00023] |
+| 1X2 ve 2.5 üst log-loss | 0,99640 / 0,67450 | 0,99640 / 0,67450 | değişmedi |
+
+Kazanç küçük ama yönü her gol pazarında aynı; 3.5 ve 4.5 üstte tek başına anlamlı değil. Ortalama olasılıklar artık gerçeğe yakın:
+
+| 2023+ maçlar | 3.5 üst | 4.5 üst | 5.5 üst | KG |
+|---|---|---|---|---|
+| Önce | %29,9 | %15,1 | %6,9 | %52,0 |
+| Sonra | %29,1 | %14,0 | %6,0 | %52,2 |
+| Gerçek | %29,4 | %14,1 | %5,9 | %53,6 |
+
+Tüm örneklemde (48.502 maç) toplam gol dağılımı:
 
 | Toplam gol | 0 | 1 | 2 | 3 | 4 | 5 | 6+ |
 |---|---|---|---|---|---|---|---|
-| Motor | 7,9 | 18,1 | 24,2 | 20,8 | 14,6 | 7,9 | 6,5 |
+| Önce | 7,9 | 18,1 | 24,2 | 20,8 | 14,6 | 7,9 | 6,5 |
+| Sonra | 7,5 | 17,9 | 24,8 | 21,6 | 14,9 | 7,7 | 5,7 |
 | Gerçek | 7,4 | 18,0 | 24,6 | 22,0 | 14,7 | 8,0 | 5,5 |
 
-- 3.5 üst ve 4.5 üst yaklaşık 1 puan yüksek, KG ve takımların gol atma olasılığı yaklaşık 1 puan düşük. 2.5 alt/üst fiyata sabitlendiği için doğru.
-- Fiyattan türetilen bağımsız Poisson da 6+ golü yüksek veriyor (%6,4). Yani gerçek goller, verilen gol beklentisine göre Poisson'dan daha dar dağılıyor.
-- Bunu düzeltmek dağılım ailesini değiştirmeyi gerektirir, örneğin Weibull sayım ya da Conway-Maxwell-Poisson. Bu yapılmadı, ölçümü bu raporda.
+KG hâlâ yaklaşık 1,4 puan düşük. Toplam gol dağılımı daraltmayla düzeliyor ama golün iki takım arasında nasıl bölündüğü ayrı bir konu; bu düzeltme ona dokunmuyor.
+
+Yeniden üretmek için: `python scripts/motor_denetimi.py` (yeni ayar) ve `python scripts/motor_denetimi.py --goal-dispersion 0` (eski davranış).
 
 ## Dünkü 17 kupa maçı hakkında
 

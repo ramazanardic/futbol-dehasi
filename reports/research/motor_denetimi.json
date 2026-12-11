@@ -2,6 +2,7 @@
  "matches": 48502,
  "from": "2019-07-26",
  "to": "2026-01-14",
+ "goal_dispersion": 0.08,
  "1x2": {
   "engine_logloss": 0.99901,
   "price_proportional_devig_logloss": 0.9993,
@@ -23,14 +24,14 @@
  },
  "markets": {
   "over_0.5": {
-   "predicted": 0.9208,
+   "predicted": 0.9253,
    "actual": 0.9261,
-   "logloss": 0.25797
+   "logloss": 0.25781
   },
   "over_1.5": {
-   "predicted": 0.7403,
+   "predicted": 0.7462,
    "actual": 0.7463,
-   "logloss": 0.55295
+   "logloss": 0.55286
   },
   "over_2.5": {
    "predicted": 0.4986,
@@ -38,34 +39,34 @@
    "logloss": 0.67453
   },
   "over_3.5": {
-   "predicted": 0.2904,
+   "predicted": 0.2822,
    "actual": 0.2812,
-   "logloss": 0.57605
+   "logloss": 0.57584
   },
   "over_4.5": {
-   "predicted": 0.1443,
+   "predicted": 0.1337,
    "actual": 0.1347,
-   "logloss": 0.38088
+   "logloss": 0.3805
   },
   "over_5.5": {
-   "predicted": 0.0649,
+   "predicted": 0.0572,
    "actual": 0.0551,
-   "logloss": 0.2047
+   "logloss": 0.20388
   },
   "btts": {
-   "predicted": 0.5128,
+   "predicted": 0.5149,
    "actual": 0.5231,
-   "logloss": 0.6849
+   "logloss": 0.68482
   },
   "home_scores": {
-   "predicted": 0.7544,
+   "predicted": 0.7581,
    "actual": 0.7617,
-   "logloss": 0.52112
+   "logloss": 0.52095
   },
   "away_scores": {
-   "predicted": 0.6793,
+   "predicted": 0.6821,
    "actual": 0.6875,
-   "logloss": 0.59387
+   "logloss": 0.59377
   },
   "half_time_draw": {
    "predicted": 0.4154,
@@ -75,13 +76,13 @@
  },
  "total_goals_0_to_6plus": {
   "predicted": [
-   0.0792,
-   0.1805,
-   0.2417,
-   0.2081,
-   0.1462,
-   0.0793,
-   0.0649
+   0.0747,
+   0.1791,
+   0.2476,
+   0.2164,
+   0.1485,
+   0.0765,
+   0.0572
   ],
   "actual": [
    0.0739,
