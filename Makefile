@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: test test-py test-js lint forecast backtest open-matchday open-matchday-backtest daily-clv
+.PHONY: test test-py test-js lint lock forecast backtest open-matchday open-matchday-backtest daily-clv
 
 test: test-py test-js
 
@@ -31,3 +31,11 @@ daily-clv:
 .PHONY: season-odds-report
 season-odds-report:
 	$(PYTHON) scripts/sezon_oran_karnesi.py $(if $(AS_OF),--as-of $(AS_OF))
+
+# Rebuild requirements-lock.txt from a clean virtualenv after the test suite passes.
+lock:
+	rm -rf .venv-lock && $(PYTHON) -m venv .venv-lock
+	.venv-lock/bin/pip install -q -e . pytest ruff
+	.venv-lock/bin/python -m pytest -q
+	{ head -n 3 requirements-lock.txt; .venv-lock/bin/pip freeze | grep -v -i '^-e\|^quantfoot'; } > requirements-lock.txt.new
+	mv requirements-lock.txt.new requirements-lock.txt && rm -rf .venv-lock
