@@ -2,11 +2,11 @@
 
 Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: `data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: `haftalik/`.
 
-Kayıtlı maç: 83, sonucu doğrulanan: 4, sonuç bekleyen ya da ESPN'de bulunamayan: 79. Seçim: 74.
-İlk yarı skoru doğrulanan: 4/4 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 7; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Kayıtlı maç: 89, sonucu doğrulanan: 5, sonuç bekleyen ya da ESPN'de bulunamayan: 84. Seçim: 78.
+İlk yarı skoru doğrulanan: 5/5 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
+Çalışma: 8; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
 
-> **Örneklem küçük (4 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
+> **Örneklem küçük (5 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -14,41 +14,41 @@ Motor: ilk kayıt anındaki Kapanış/Yarı Motoru. Kapanış piyasası: başlam
 
 | Pazar | Maç | İsabet | Brier | Log-loss | Kapanış piyasası log-loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| MS (1X2) | 4 | %0.0 ±0.0 | 0.818 | 1.314 | 1.316 (n 4) |
-| 1.5 Alt/Üst | 4 | %100.0 ±0.0 | 0.075 | 0.210 | - |
-| 2.5 Alt/Üst | 4 | %50.0 ±49.0 | 0.672 | 0.872 | 0.874 (n 4) |
-| 3.5 Alt/Üst | 4 | %50.0 ±49.0 | 0.693 | 0.903 | - |
-| KG | 4 | %75.0 ±42.4 | 0.392 | 0.581 | - |
-| Ev 1.5 Üst | 4 | %50.0 ±49.0 | 0.524 | 0.719 | - |
-| Dep 1.5 Üst | 4 | %25.0 ±42.4 | 0.647 | 0.849 | - |
-| İY (1X2) | 4 | %25.0 ±42.4 | 0.651 | 1.065 | - |
-| İY/MS | 4 | %0.0 ±0.0 | 0.902 | 2.119 | - |
-| İY 1.5 Üst | 4 | %50.0 ±49.0 | 0.632 | 0.832 | - |
-| 2Y 1.5 Üst | 4 | %25.0 ±42.4 | 0.551 | 0.745 | - |
-| İki Yarıda KG | 4 | %75.0 ±42.4 | 0.460 | 0.802 | - |
+| MS (1X2) | 5 | %20.0 ±35.1 | 0.736 | 1.199 | 1.206 (n 5) |
+| 1.5 Alt/Üst | 5 | %100.0 ±0.0 | 0.072 | 0.206 | - |
+| 2.5 Alt/Üst | 5 | %60.0 ±42.9 | 0.601 | 0.799 | 0.797 (n 5) |
+| 3.5 Alt/Üst | 5 | %40.0 ±42.9 | 0.708 | 0.916 | - |
+| KG | 5 | %60.0 ±42.9 | 0.466 | 0.658 | - |
+| Ev 1.5 Üst | 5 | %60.0 ±42.9 | 0.477 | 0.670 | - |
+| Dep 1.5 Üst | 5 | %40.0 ±42.9 | 0.603 | 0.803 | - |
+| İY (1X2) | 5 | %20.0 ±35.1 | 0.643 | 1.053 | - |
+| İY/MS | 5 | %20.0 ±35.1 | 0.841 | 1.946 | - |
+| İY 1.5 Üst | 5 | %40.0 ±42.9 | 0.649 | 0.849 | - |
+| 2Y 1.5 Üst | 5 | %40.0 ±42.9 | 0.533 | 0.726 | - |
+| İki Yarıda KG | 5 | %80.0 ±35.1 | 0.371 | 0.659 | - |
 
-### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %25.2)
+### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %13.2)
 
 | Band | n | Tahmin | Gerçekleşen |
 | --- | ---: | ---: | ---: |
-| %20-30 | 6 | %24.8 | %50.0 |
+| %20-30 | 8 | %25.1 | %37.5 |
 | %30-40 | 3 | %35.1 | %33.3 |
-| %40-50 | 2 | %45.6 | %0.0 |
+| %40-50 | 3 | %46.4 | %33.3 |
 | %50-60 | 1 | %54.7 | %0.0 |
 
-### Kalibrasyon: 2.5 Üst (ortalama sapma %57.3)
+### Kalibrasyon: 2.5 Üst (ortalama sapma %37.9)
 
 | Band | n | Tahmin | Gerçekleşen |
 | --- | ---: | ---: | ---: |
 | %50-60 | 2 | %51.4 | %100.0 |
-| %60-70 | 2 | %66.0 | %0.0 |
+| %60-70 | 3 | %64.1 | %33.3 |
 
-### Kalibrasyon: KG Var (ortalama sapma %20.4)
+### Kalibrasyon: KG Var (ortalama sapma %4.0)
 
 | Band | n | Tahmin | Gerçekleşen |
 | --- | ---: | ---: | ---: |
 | %50-60 | 2 | %56.2 | %50.0 |
-| %60-70 | 2 | %65.3 | %100.0 |
+| %60-70 | 3 | %64.2 | %66.7 |
 
 ## Seçimler: CLV ve sanal kâr/zarar (sabit 1 birim)
 
@@ -57,7 +57,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%3.30 ±25.95 (n 3) |
-| Maç başına en güvenli tercih | 68 | 2 | 1 | 1.45 | -0.41 | −%20.5 ±155.8 | −%18.05 ±0.80 (n 68) |
+| Maç başına en güvenli tercih | 72 | 3 | 2 | 1.43 | -0.02 | −%0.7 ±98.0 | −%18.51 ±0.95 (n 72) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%3.30 ±25.95 (n 3) |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
