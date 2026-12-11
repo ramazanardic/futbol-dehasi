@@ -46,7 +46,6 @@ from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
 from quantfoot.models.pi_ratings import PiRatingsModel
 from quantfoot.models.probability_fusion import devig_power
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
-from quantfoot.models.kapanis_site import kapanis_site_forecast
 from quantfoot.predictor import MatchForecastInput, predict_match
 
 OPEN_MATCHDAY_REPO = "oladeeayo/open-matchday"
@@ -806,7 +805,13 @@ def forecast_from_league_data(
         cc = estimate_corners_and_cards(hp, ap, league_avgs)
         steam = steam_lookup.get(fx.match_id or "", [])
         # 1X2 ve 2.5 Üst fiyatı olan maçta olasılıklar Kapanış Motoru'ndan; fiyatsız maç ilk motorda kalır.
-        kap = kapanis_site_forecast(fx.sharp_1x2_odds, fx.over25_odds) if use_kapanis else None
+        kap = None
+        if use_kapanis and fx.sharp_1x2_odds and fx.over25_odds:
+            # numpy is imported here, not at module level, so the bridge's other commands keep working
+            # where only the standard library is installed.
+            from quantfoot.models.kapanis_site import kapanis_site_forecast
+
+            kap = kapanis_site_forecast(fx.sharp_1x2_odds, fx.over25_odds)
         if kap is not None:
             kapanis_count += 1
             mk = kap["markets"]
