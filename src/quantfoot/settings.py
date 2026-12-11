@@ -20,9 +20,6 @@ BANKO_MAX_LEG_ODDS: float | None = None  # Bankoda bacak başına yalnız oran t
 BANKO_SELECT_MIN_ODDS = 1.22   # seçerken 1.20 tabanına tampon: 1.20–1.21'lik bacaklar oynarken 1.17–1.19'a düştü
 BANKO_MAX_COUPONS_PER_MATCH = 1  # banko: bir maç en çok tek kupona girer (KURALLAR.md). Risk/yüksek oran modunda nesine_kupon varsayılanı 2 kalır (--mac-limit ile).
 LOTTERY_P_WIN = 0.05           # P(kupon) bunun altındaysa "piyango kuponu" uyarısı (banko modunda reddedilir)
-BANKO_PREFER_MIN_ODDS = 1.25   # kurarken tercih edilen en düşük oran (oynayana kadar oran kayması tamponu)
-BANKO_MIN_LEGS = 2             # Ramazan'ın kuralı (kural onarımı 28 Kas): banko kupon 2–5 bacak; kurulamazsa dürüst ret
-BANKO_MAX_LEGS = 5             # varsayılan üst sınır (açıkça istenirse 6: BANKO_HARD_MAX_LEGS)
 BANKO_HARD_MAX_LEGS = 6        # banko kupon hiçbir koşulda 6 bacağı aşmaz
 # Akşam denetimi dersleri (21 Kas 2026, ~320 bitmiş maç, TEK GÜN — küçük örnek; bkz. reports/research/kalibrasyon_dersleri_21kasim.md).
 # Ana tercihler %67 beklenip %63,4 tuttu; %60–65 bandı %50, %70–75 bandı %64; "diğer" ligler %59,5 (P %66,7);
@@ -32,11 +29,8 @@ BANKO_HARD_MAX_LEGS = 6        # banko kupon hiçbir koşulda 6 bacağı aşmaz
 # NESINE_TO_DIVISION) kalibre (arşiv artığı ≈ 0; canlı n=778 en iyi k = 0,005), alan dışında iki bağımsız günde de
 # k = 0,147 / 0,148. Pazar başına canlı sapmalar günden güne tutarsız (korelasyon ≈ 0, EB τ = 0) → pazar düzeltmesi yok.
 SHRINK_DERIVED = 0.15          # türetilmiş P, lig arşiv kalibrasyon alanı DIŞINDA (ya da lig bilinmiyor): p' = 0.5 + (p − 0.5)·(1 − k)
-SHRINK_DERIVED_IN_DOMAIN = 0.0  # türetilmiş P, lig arşiv kalibrasyon alanında (Platt eğrileri orada sınandı) — büzme yok
 SHRINK_DIRECT = 0.0            # doğrudan keskin fiyatlı seçimler piyasa P'si zaten — büzme yok (canlı: k = −0,035)
 SHRINK_OTHER_TIER_EXTRA = 0.05  # "2-diğer" kademe ek büzme (türetilmişte birikerek → toplam ≈ 0,19, eskisiyle aynı; doğrudanda yarısı)
-SHRINK_UNTESTED_MARKET_EXTRA = 0.15  # arşivde sınanamayan pazar (İlk Gol, "İY KG Yok & 2Y KG Yok" …) türetilmiş P'sine ek büzme
-UNTESTED_MARKET_P_LOW_PENALTY = 0.0  # kurucularda sıralama için ek p_low cezası (P'ye yansıyan büzme zaten sıralamaya girer)
 WEAK_FAMILIES: tuple[str, ...] = ("ev_golleri", "cifte_sans")  # banko'da yalnız doğrudan keskin fiyatla + ek P
 WEAK_FAMILY_EXTRA_MIN_PROB = 0.05  # zayıf aile doğrudan fiyatlıysa banko P tabanı + 5 puan (%70)
 WEAK_FAMILY_REQUIRE_DIRECT = True  # zayıf aile türetilmiş P ile banko bacağı olamaz
@@ -54,37 +48,20 @@ HIGH_ODDS_MAX_MODEL_SHARP_GAP = 0.15  # keskin fiyat varsa |model − keskin| / 
 HIGH_ODDS_NO_SHARP_HAIRCUT = 0.10     # keskin fiyat yoksa model P × 0.90 (yalnız arşivde sınanmış pazar)
 HIGH_ODDS_MIN_EV = 0.06               # EV tabanı (aile tabanıyla büyüğü); Nesine ödemesi İY/MS'te ≈ .75
 HIGH_ODDS_MAX_ODDS = 15.0             # üstü piyango sayılır
-HIGH_ODDS_MAX_LEGS = 2                # bu modda kupon en çok 2 maç (tekli tercih edilir)
 # Risk modu: yalnız kullanıcı banko ile ulaşılamayan bir hedef (ör. "en az 2.000 TL") isterse.
-RISK_MAX_LEG_ODDS = 2.10       # tek bacak en çok 2.10 (3–4 oranlı beraberlik/İY bacakları yok)
 # Hedef oranlı kupon (29 Kas, Ramazan): sert kalibre P tabanı 0,60; tercih 0,65. Banko 0,70 ayrıdır.
 TARGET_ODDS_HARD_MIN_P = 0.60
-RISK_MIN_PROB = TARGET_ODDS_HARD_MIN_P  # normal kupon: kalibre edilmiş bacak tabanı
-TARGET_ODDS_PREFER_MIN_P = 0.65
-RISK_MIN_LEGS = 3
-RISK_MAX_LEGS = 6
-MAX_LEGS = 7
-MAX_LEGS_HIGH = 8
-HIGH_TARGET = 20.0
-STANDARD_COUPON_TARGETS: tuple[float, ...] = (5.0, 10.0, 20.0, 30.0, 50.0)
-MIN_LEG_PROB_OPTIMUM = 0.55
-MIN_LEG_PROB_SAFE = 0.60
 
 # ESPN/model-only daily.py coupon scanner (NOT the official Nesine coupon).
 # These legs are fitted to the same book's odds; they are not a betting edge.
-MODEL_ONLY_MIN_EV = 0.02
-MODEL_ONLY_TARGETS: tuple[float, ...] = (3.0, 5.0, 10.0)
-MODEL_ONLY_MAX_LEGS = 4
 
 # Global reference age. Analysis may still *price* older snapshots (clearly marked).
 # Anything betting-related (coupons, official picks) must not use prices older than this.
 MAX_PRICE_AGE_H = 3.0
 # How old a references.json snapshot may be before global_references() drops it
 # entirely (analysis can pass a larger cap to still render a report).
-REFERENCE_LOAD_AGE_H = 30.0
 
 # Selections with EV above this are listed as "reference error suspected", never as tips.
-MAX_PLAUSIBLE_EV = 0.25
 
 # Main pick of a match (derin_tahmin.choose / simulasyon.update_picks): value, not just probability.
 # A pick needs calibrated EV = p × Nesine odds − 1 ≥ this; evidence verdicts only FILTER (⚠ / not triple-confirmed).
@@ -100,7 +77,6 @@ VALUE_PICK_MIN_EV = -0.03
 # "Hard" markets the user lost most on (21 Nov post-mortem: Üst 2.5/3.5, KG Var, weak-favourite MS 1, İY/MS).
 # Not banned: they enter a coupon only with a larger margin over the calibrated global fair price.
 HARD_MARKET_MIN_EV = 0.03
-HARD_MARKET_SIGMA_ADD = 0.010
 
 # Score-matrix margin tilt applied before raking onto the quotes (tail_goals.rake_score_matrix_to_markets): the raked
 # joint over-priced big wins (Fark Ev 3+ 0.104 vs 0.094 realised, Fark Ev 1 0.205 vs 0.219). θ chosen on seasons
@@ -147,14 +123,6 @@ FAMILY_VALUE_RULES: dict[str, tuple[float, float]] = {
 
 # Kasa / pay politikası (kullanıcı kararı, 21 Kasım: %2 / %6 çok düşük bulundu). Hepsi CLI ile değiştirilebilir:
 # scripts/kupon_politikasi.py --kasa 250 --gunluk-limit-oran 1.0 --kupon-limit-oran 0.2
-STAKE_DAILY_FRAC = 1.0      # gün içinde +EV kuponlara dağıtılabilecek en çok kasa oranı
-STAKE_COUPON_FRAC = 0.2     # tek kupona en çok kasa oranı (250 TL → 50 TL)
-STAKE_STEP_TL = 5.0         # paylar 5 TL'nin katı
-MIN_STAKE_TL = 5.0          # Nesine'nin resmî asgari kupon tutarı doğrulanmadı; güvenli varsayım 5 TL
-MIN_COUPON_EV = 0.02        # kupon EV eşiği (her bacak ayrıca EV ≥ 0 olmalı)
-KELLY_MULTIPLIER = 0.25
-LIVE_MIN_EV = 0.05          # canlı fırsat eşiği (model belirsizliği yüksek)
-LIVE_RESERVE_TL = 0.0       # canlı için ayrılan kasa (CLI --canli-rezerv)
 
 # GLOBAL FOOTBALL INTELLIGENCE türetilmiş öncülleri (data/gfi/, scripts/gfi_turet.py). 18–28 Kas denetim seçimlerinde
 # zaman sızıntısız ölçüm (reports/research/gfi_etki_2026-11-28.md) iyileşme göstermedikçe KAPALI. Ortam değişkeni

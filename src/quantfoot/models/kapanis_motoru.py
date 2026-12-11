@@ -39,7 +39,9 @@ MIN_ODDS = 1.30
 # Değer eşiği tek yerde: günün raporundaki maç tercihi, değer listesi (nesine_deger) ve ileri kayıt aynı eşiği kullanır.
 # Önceden maç tercihi %3, değer listesi %2 istiyordu ve tercihte üst sınır yoktu: aynı seçim listede değerli,
 # maçın altında "Pas" görünebiliyordu; %50+ avantaj (yanlış eşleşme / eski fiyat) yalnız tercihte kalıyordu.
-MIN_EDGE = 0.02
+# 11 Ara: %2'den %4'e (Ramazan'ın kararı). reports/research/nesine_deger.md (2023+): Nesine'ye en yakın kitabın adil
+# oranını %2 geçince kapanışa göre CLV +%0,6 (±%2,3, sıfırdan ayrışmıyor), %4 geçince +%2,5; nesine-uyari da %4 kullanır.
+MIN_EDGE = 0.04
 MAX_EDGE = 0.50
 
 _H = np.arange(GRID_GOALS)[:, None]

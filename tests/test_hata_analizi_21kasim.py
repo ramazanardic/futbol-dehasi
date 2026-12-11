@@ -7,7 +7,6 @@ import pytest
 from quantfoot import settings as S
 from quantfoot.markets import market_reliability as MR
 from quantfoot.strategy import banko_guard as bg
-from quantfoot.strategy import kupon_modu as KM
 
 
 def test_tail_file_has_only_validated_small_shifts():
@@ -86,25 +85,8 @@ def test_banko_rejects_ms_leg_with_high_draw_risk_and_warns_medium():
     assert not any("beraberlik" in x for x in err + warn)
 
 
-def test_risk_mode_draw_pick_filter():
-    pol = KM.policy("risk")
-    bad = bg.BankoLeg(1, "Sampdoria MS 0", 2.91, 0.30, direct=True, name="MS 0", p_draw=0.303, p_over25=0.459)
-    err, _ = bg.check_leg(bad, pol.guard)
-    assert any("beraberlik seçimi süzgeci" in e for e in err)
-    good_ok, why = MR.draw_pick_ok(0.33, 0.38, 3.30)
-    assert good_ok, why
-    assert not MR.draw_pick_ok(0.33, 0.38, 2.80)[0]               # Nesine payı: EV negatif
-    assert not MR.draw_pick_ok(None, 0.38, 3.30)[0]
-    # banko modu MS 0 süzgecini uygulamaz (zaten P < %65 ile reddedilir)
-    assert KM.policy("banko").guard.draw_pick_filter is False
 
 
-def test_to_leg_carries_name_and_draw_inputs():
-    leg = KM.to_leg({"code": 5, "match": "A - B", "name": "MS 1", "odds": 1.4, "p": 0.7, "fair_1x2": [0.7, 0.2, 0.1],
-                     "p_over25": 0.5, "direct": True})
-    assert leg.name == "MS 1" and leg.p_draw == pytest.approx(0.2) and leg.p_over25 == pytest.approx(0.5)
-    leg2 = KM.to_leg({"code": 6, "name": "2.5 Alt", "odds": 1.4, "p": 0.7, "p_draw": 0.3})
-    assert leg2.p_draw == pytest.approx(0.3) and leg2.p_over25 is None
 
 
 def test_today_draw_picks_all_filtered():
@@ -155,14 +137,3 @@ def test_select_high_odds_orders_by_ev():
     assert [x["name"] for x in out] == ["İY 2", "İY 1"]
 
 
-def test_yuksek_oran_mode_guard():
-    pol = KM.policy("yuksek_oran")
-    assert "yuksek_oran" in KM.MODES and pol.max_legs == S.HIGH_ODDS_MAX_LEGS
-    good = {"code": 1, "match": "A - B", "name": "İY/MS 1/1", "odds": 3.6, "p": 0.30, "direct": True,
-            "offered": True, "tier": "keskin"}
-    bad = {"code": 2, "match": "C - D", "name": "MS 1", "odds": 1.9, "p": 0.6, "direct": True,
-           "offered": True, "tier": "keskin"}
-    assert KM.leg_mode_ok(good, "yuksek_oran")
-    assert not KM.leg_mode_ok(bad, "yuksek_oran")
-    res = KM.guard_legs([good], "yuksek_oran")
-    assert res.ok, res.errors

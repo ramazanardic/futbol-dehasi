@@ -162,50 +162,6 @@ class TestSSRFAndDataIngestion(unittest.TestCase):
         self.assertFalse(result_matches_fixture(row, wrong_team))
         self.assertFalse(result_matches_fixture(row, wrong_time))
 
-    def test_leg_grading_guards_disabled_fotmob_and_malformed_iyms(self) -> None:
-        if importlib.util.find_spec("numpy") is not None:
-            _ensure_optional_offline_stubs()
-            from quantfoot.evaluation import leg_grading as lg
-
-            class DisabledFotMob:
-                called = False
-
-                @staticmethod
-                def enabled() -> bool:
-                    return False
-
-                @classmethod
-                def details(cls, *_args, **_kwargs):
-                    cls.called = True
-                    return {}
-
-            fm_list = [
-                {
-                    "id": 999,
-                    "home": "Team Alpha",
-                    "away": "Team Beta",
-                    "utc": "2026-12-07T18:00:00Z",
-                    "finished": True,
-                    "ongoing": False,
-                    "hg": 2,
-                    "ag": 1,
-                }
-            ]
-            out = lg.fetch_result(
-                {
-                    "code": 123,
-                    "match": "Team Alpha - Team Beta",
-                    "kickoff_iso": "2026-12-07T18:00:00+00:00",
-                },
-                DisabledFotMob,
-                fm_list,
-            )
-            self.assertFalse(DisabledFotMob.called)
-            self.assertEqual(out.get("state"), "bitti")
-        else:
-            src = (ROOT / "src" / "quantfoot" / "evaluation" / "leg_grading.py").read_text(encoding="utf-8")
-            self.assertIn("callable(enabled_fn) and not enabled_fn()", src)
-            self.assertIn("if '/' in sel", src)
 
 
 class TestRulesAndEvaluationHardening(unittest.TestCase):

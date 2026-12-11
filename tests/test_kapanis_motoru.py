@@ -73,7 +73,7 @@ def test_default_engine_raises_btts_above_raw_grid():
 def test_picks_need_real_odds_of_at_least_130_and_skip_double_chance():
     probs = predict_from_odds((2.1, 3.4, 3.6), (1.95, 1.9))
     probs = {**probs, "Çifte Şans 1X": 0.73}
-    out = select_picks(probs, {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.25, "KG Var": 1.70, "Yok": 3.0})
+    out = select_picks(probs, {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.35, "KG Var": 1.70, "Yok": 3.0})
     assert out["en_guvenli"].market == "KG Var"
     assert [c.market for c in out["degerli"]] == ["MS 1"]
     assert select_picks(probs, {"1.5 Üst": 1.20})["en_guvenli"] is None

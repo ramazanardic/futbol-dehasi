@@ -29,7 +29,7 @@ NESINE_HEADERS = {
 REFERENCES_PATH = Path(__file__).resolve().parents[3] / "data" / "global_odds" / "latest" / "references.json"
 
 from quantfoot.models.kapanis_motoru import MAX_EDGE as MAX_EV  # noqa: E402  bunun üstü çoğunlukla yanlış eşleşme
-from quantfoot.models.kapanis_motoru import MIN_EDGE as MIN_EV  # noqa: E402  CLV'nin belirgin pozitif olduğu eşik
+from quantfoot.models.kapanis_motoru import MIN_EDGE as MIN_EV  # noqa: E402  %4: CLV'nin gürültüden ayrıştığı eşik
 from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  sahibin kuralı: her seçim en az 1,30
 # Keskin fiyatın makul marj aralığı (Σ 1/oran). Borsa orta fiyatı 1,00, Pinnacle ~1,03–1,05, football-data'nın Betfair
 # geri fiyatı 1,00–1,09. 11 Ara dosyasında 232 football-data satırının 7'si 1,13–2,97 (ör. FCSB–Sepsi 1,37/5,30/1,39;

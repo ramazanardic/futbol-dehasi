@@ -31,7 +31,7 @@ pazarları "güven düşük"), yoksa ilk motor. Rapor her maçta hangi motorun k
 - **Pazar katmanları:** marj arındırma (`devig.py`, `consensus.py`), uç gol dağılımı (`tail_goals.py`, `extreme_goals.py`),
   korner/kart (`corners_cards.py`, `korner_banko.py`), pazar kalibrasyonu ve güvenilirlik (`market_calibration.py`,
   `market_reliability.py`), tüm pazar ağacı (`omni_markets.py`).
-- **Kupon ve strateji:** `strategy/` (değer, Kelly, banko koruması, kupon modu) ve `coupons/` (kupon kuralları, pazar politikası).
+- **Kupon ve strateji:** `strategy/` (değer, Kelly, banko koruması, bahis miktarı) ve `coupons/` (kupon kuralları, pazar politikası).
   Bunları ayrı scriptler kullanır; günlük rapor ve ileri kayıt kullanmaz.
 - **Ölçüm ve öğrenme:** `evaluation/` (walk-forward, CLV defteri, günlük kalibrasyon döngüsü, öz-denetim).
   `gunluk_kalibrasyon_dongusu.py` (`make daily-clv`) `daily_clv_loop.py`'yi çağırır.

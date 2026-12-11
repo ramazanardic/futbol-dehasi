@@ -1,8 +1,6 @@
-import datetime as dt
 import json
 
 from quantfoot.evaluation.auto_learn import analyze_settled_history
-from quantfoot.strategy.kupon_modu import open_exposure
 
 
 def test_own_history_counts_same_coupon_once_without_merging_different_quotes(tmp_path):
@@ -33,15 +31,3 @@ def test_unknown_and_nonfinite_rows_do_not_bias_learning(tmp_path):
     assert analyze_settled_history(own)["overall"]["n"] == 1
 
 
-def test_exposure_matches_iso_utc_and_local_and_counts_tickets_not_legs():
-    now = dt.datetime(2026, 11, 26, 16, tzinfo=dt.timezone.utc)
-    legs = [
-        {"code": 11, "kickoff_iso": "2026-11-26T13:00:00Z"},
-        {"code": 12, "ko": "2026-11-26T16:00:00+03:00"},
-        {"code": 13, "ko": "2026-11-26 18:30"},
-        {"code": 13, "kickoff": "2026-11-26T15:30:00Z"},
-        {"code": 14, "ko": "doğrulanmadı"},
-        {"code": 15, "ko": "2026-11-26"},  # date-only is not a reliable start time
-        {"ko": "2026-11-26 18:30"},
-    ]
-    assert open_exposure(coupons=[{"status": "açık", "legs": legs}], now=now) == {"13": 1, "14": 1, "15": 1}
