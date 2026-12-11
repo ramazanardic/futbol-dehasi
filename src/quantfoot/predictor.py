@@ -49,6 +49,10 @@ class MatchForecastInput:
     rho: float = 0.0
     bivariate_lambda3: float = 0.10
     bivariate_weight: float = 0.30
+    # Total-goal tail correction (COM-Poisson-style tilt, 0 = off). Poisson-shaped grids put too much mass on
+    # 0 and 6+ goals; 0.08 was chosen on pre-2023 closing prices and cut 2023+ total-goal log-loss
+    # (reports/research/motor_denetimi.md). The rake below keeps 1X2 and over 2.5 unchanged.
+    goal_dispersion: float = 0.08
     neutral: bool = False
     home_promoted: bool = False
     away_promoted: bool = False
@@ -126,6 +130,34 @@ def _rake_matrix(
             break
     total = sum(map(sum, out)) or 1.0
     return [[v / total for v in row] for row in out]
+
+
+def _tilt_total_goals(mat: Sequence[Sequence[float]], delta: float) -> list[list[float]]:
+    """Narrow the total-goal distribution around its mean, COM-Poisson style.
+
+    Each cell is weighted by ``(mu^t / t!)^delta`` where ``t = h + a`` and ``mu`` is the grid's expected total,
+    so a Poisson total becomes a Conway-Maxwell-Poisson total with ``nu = 1 + delta`` (under-dispersed for
+    ``delta > 0``). Only the total's shape changes; the caller rakes the grid back to its 1X2 and over 2.5.
+    """
+    if delta == 0.0:
+        return [list(map(float, row)) for row in mat]
+    n = len(mat)
+    total = sum(map(sum, mat)) or 1.0
+    mu = sum(mat[h][a] * (h + a) for h in range(n) for a in range(n)) / total
+    if mu <= 0.0:
+        return [list(map(float, row)) for row in mat]
+    log_mu = math.log(mu)
+    lw = [delta * (t * log_mu - math.lgamma(t + 1)) for t in range(2 * n - 1)]
+    top = max(lw)
+    w = [math.exp(x - top) for x in lw]
+    out = [[float(mat[h][a]) * w[h + a] for a in range(n)] for h in range(n)]
+    s = sum(map(sum, out)) or 1.0
+    return [[v / s for v in row] for row in out]
+
+
+def _over25(mat: Sequence[Sequence[float]]) -> float:
+    n = len(mat)
+    return sum(mat[h][a] for h in range(n) for a in range(n) if h + a >= 3) / (sum(map(sum, mat)) or 1.0)
 
 
 HT_FT_LABELS = ("1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2")
@@ -445,6 +477,10 @@ def predict_match(
     if inp.sharp_ou25_odds is not None:
         p_o25_model = sum(final_mat[h][a] for h in range(len(final_mat)) for a in range(len(final_mat)) if h + a >= 3)
         target_over25 = w_ou * p_over25_mkt + (1.0 - w_ou) * p_o25_model
+    if inp.goal_dispersion:
+        if target_over25 is None:  # keep the over 2.5 that a 1X2-only rake would give
+            target_over25 = _over25(_rake_matrix(final_mat, cal_1x2))
+        final_mat = _tilt_total_goals(final_mat, inp.goal_dispersion)
     final_mat = _rake_matrix(final_mat, cal_1x2, target_over25)
     # xG and the first-half markets follow the raked grid, not the pre-rake rates (they differed by up to
     # ~0.03 goals once the price had moved the grid).

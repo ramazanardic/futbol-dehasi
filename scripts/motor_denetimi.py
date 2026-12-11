@@ -6,6 +6,7 @@ engine's 1X2 against the price it was given, and the full-time / half-time goal 
 
     python scripts/motor_denetimi.py                 # all matches with closing prices
     python scripts/motor_denetimi.py --since 2023-07-01
+    python scripts/motor_denetimi.py --goal-dispersion 0   # total-goal tail correction off
 
 Writes reports/research/motor_denetimi.json (see motor_denetimi.md for the findings).
 """
@@ -32,6 +33,7 @@ OUT = ROOT / "reports" / "research" / "motor_denetimi.json"
 X12 = ["PSCHome", "PSCDraw", "PSCAway"]
 OU = ["PSCOver25", "PSCUnder25"]
 _ROWS: pd.DataFrame | None = None
+_EXTRA: dict = {}
 
 
 def _fair(odds: np.ndarray) -> np.ndarray:
@@ -42,7 +44,7 @@ def _fair(odds: np.ndarray) -> np.ndarray:
 def _one(i: int) -> list[float]:
     r = _ROWS.iloc[i]
     res = predict_match(MatchForecastInput(home="H", away="A", home_xg=float(r.lh), away_xg=float(r.la),
-                                           sharp_1x2_odds=tuple(r[X12]), sharp_ou25_odds=tuple(r[OU])))
+                                           sharp_1x2_odds=tuple(r[X12]), sharp_ou25_odds=tuple(r[OU]), **_EXTRA))
     mk = res["markets"]
     ou = [mk["over_under"][k]["over"] for k in ("0.5", "1.5", "2.5", "3.5", "4.5", "5.5")]
     return [*(mk["1x2"][k] for k in ("home", "draw", "away")), *ou, mk["btts"]["yes"],
@@ -56,11 +58,15 @@ def _logloss(p: np.ndarray, y: np.ndarray) -> float:
 
 
 def main() -> None:
-    global _ROWS
+    global _ROWS, _EXTRA
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--since", default="")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--goal-dispersion", type=float, default=None,
+                    help="MatchForecastInput.goal_dispersion (default: the engine's own value)")
     args = ap.parse_args()
+    if args.goal_dispersion is not None:
+        _EXTRA = {"goal_dispersion": args.goal_dispersion}
     m = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False)
     d = m.dropna(subset=X12 + OU + ["FTHome", "FTAway"])
     d = d[(d[X12 + OU] > 1.0).all(axis=1) & (d.MatchDate >= args.since)].sort_values("MatchDate").reset_index(drop=True)
@@ -75,7 +81,8 @@ def main() -> None:
     y = np.select([hg > ag, hg == ag], [0, 1], 2)
     eng = out[:, :3]
     idx = np.arange(len(d))
-    result: dict = {"matches": len(d), "from": d.MatchDate.iloc[0], "to": d.MatchDate.iloc[-1]}
+    disp = _EXTRA.get("goal_dispersion", MatchForecastInput(home="H", away="A").goal_dispersion)
+    result: dict = {"matches": len(d), "from": d.MatchDate.iloc[0], "to": d.MatchDate.iloc[-1], "goal_dispersion": disp}
     result["1x2"] = {
         "engine_logloss": round(float(-np.log(eng[idx, y]).mean()), 5),
         "price_proportional_devig_logloss": round(float(-np.log(price[idx, y]).mean()), 5),
