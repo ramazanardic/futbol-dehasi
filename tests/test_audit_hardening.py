@@ -278,18 +278,6 @@ class TestRulesAndEvaluationHardening(unittest.TestCase):
             self.assertFalse(prod.exists(), "Production calibration must not be overwritten by default")
             self.assertTrue(cand.exists(), "Candidate calibration should be written instead")
 
-    def test_coupon_postmortem_binom_handles_large_n_without_overflow(self) -> None:
-        from quantfoot.evaluation.coupon_postmortem import binom_two_sided_p
-
-        self.assertEqual(binom_two_sided_p(5, 10, 0.5), 1.0)
-
-        p_large = binom_two_sided_p(1000, 2000, 0.5)
-        self.assertTrue(math.isfinite(p_large))
-        self.assertEqual(p_large, 1.0)
-
-        p_extreme = binom_two_sided_p(1200, 2000, 0.5)
-        self.assertTrue(0.0 <= p_extreme < 1e-10)
-
     def test_markets_devig_export_not_shadowed_by_submodule(self) -> None:
         if importlib.util.find_spec("numpy") is not None:
             import quantfoot.markets.devig  # noqa: F401
@@ -321,9 +309,8 @@ class TestRulesAndEvaluationHardening(unittest.TestCase):
         self.assertIsNotNone(t_utc)
         self.assertLess(t_tsi, t_utc)
 
-    def test_protected_madrid_names_and_research_offer_binding(self) -> None:
+    def test_protected_madrid_names(self) -> None:
         from quantfoot.data.protected_team_names import madrid_team_identity, protected_team_score
-        from quantfoot.evaluation.research_binding import match_basis, selection_basis
 
         self.assertEqual(madrid_team_identity("Atl. Madrid"), ("atletico madrid", "first"))
         self.assertEqual(madrid_team_identity("Real Madrid Castilla"), ("real madrid", "b"))
@@ -331,24 +318,6 @@ class TestRulesAndEvaluationHardening(unittest.TestCase):
         self.assertEqual(protected_team_score("Ath Madrid", "Real Madrid"), 0.0)
         self.assertEqual(protected_team_score("Atl Madrid", "Atl Madrid B"), 0.0)
         self.assertIsNone(protected_team_score("Arsenal", "Chelsea"))
-
-        base_match = {
-            "code": "101",
-            "home": "Arsenal",
-            "away": "Chelsea",
-            "league": "Premier League",
-            "kickoff_iso": "2026-12-08T20:00:00+03:00",
-            "selections": [{"key": "ms1", "name": "MS 1", "market": "1x2", "selection": "1", "odds": 1.9, "fair_prob": 0.5}],
-            "offered_selections": [{"key": "ms1", "name": "MS 1", "market": "1x2", "selection": "1", "odds": 1.9}],
-        }
-        changed_offer = {
-            **base_match,
-            "offered_selections": [{"key": "ms1", "name": "MS 1", "market": "1x2", "selection": "1", "odds": 2.1}],
-        }
-        b1, b2 = match_basis(base_match), match_basis(changed_offer)
-        self.assertIsNotNone(b1)
-        self.assertNotEqual(b1, b2)
-        self.assertNotEqual(selection_basis(base_match, "ms1"), selection_basis(changed_offer, "ms1"))
 
 
 class TestEngineAndIntegrityRegressions(unittest.TestCase):

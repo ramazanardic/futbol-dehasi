@@ -1,0 +1,67 @@
+name: dal-temizligi
+
+# Manual clean-up of old branches. A branch is deleted only if its pull request was merged, or if it holds no
+# commit that main lacks. Branches with an open pull request, or with unmerged work, are listed and kept.
+# Run from the Actions tab: first with "sil" unticked to see the list, then ticked to delete.
+# A deleted branch whose pull request was merged can be restored from that pull request's page.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sil:
+        description: "Delete the listed branches (unticked = only list them)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: dal-temizligi
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      SIL: ${{ inputs.sil }}
+    steps:
+      - name: List or delete old branches
+        run: |
+          set -u
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          gh api --paginate "repos/$REPO/pulls?state=all&per_page=100" \
+            --jq '.[] | [.head.ref, .state, (.merged_at != null | tostring)] | @tsv' > prs.tsv
+          gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name' > branches.txt
+          deleted=0; kept=0
+          while read -r b; do
+            [ "$b" = "$default" ] && continue
+            if awk -F'\t' -v b="$b" '$1==b && $2=="open"{f=1} END{exit !f}' prs.tsv; then
+              echo "KEEP   $b (open pull request)"; kept=$((kept+1)); continue
+            fi
+            reason=""
+            if awk -F'\t' -v b="$b" '$1==b && $3=="true"{f=1} END{exit !f}' prs.tsv; then
+              reason="pull request merged"
+            else
+              ahead=$(gh api "repos/$REPO/compare/$default...$b" --jq .ahead_by || echo "?")
+              [ "$ahead" = "0" ] && reason="nothing that $default lacks"
+            fi
+            if [ -z "$reason" ]; then
+              echo "KEEP   $b (unmerged work)"; kept=$((kept+1)); continue
+            fi
+            if [ "$SIL" = "true" ]; then
+              if gh api -X DELETE "repos/$REPO/git/refs/heads/$b" >/dev/null; then
+                echo "DELETED $b ($reason)"; deleted=$((deleted+1))
+              else
+                echo "FAILED $b"
+              fi
+            else
+              echo "WOULD DELETE $b ($reason)"; deleted=$((deleted+1))
+            fi
+          done < branches.txt
+          echo "::notice title=dal-temizligi::delete=$deleted keep=$kept (sil=$SIL)"
