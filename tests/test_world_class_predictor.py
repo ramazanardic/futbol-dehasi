@@ -452,17 +452,6 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         eh = sum(h * mat_bp[h][a] for h in range(len(mat_bp)) for a in range(len(mat_bp)))
         self.assertLess(abs(eh - 4.0), 0.08)
 
-        # 4. api_bridge respects explicit 0.0 for rho and bivariate_lambda3
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "api_bridge.py"), "predict"],
-            input=json.dumps({"home": "A", "away": "B", "home_xg": 1.6, "away_xg": 1.1, "rho": 0.0, "bivariate_lambda3": 0.0}),
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        out = json.loads(proc.stdout)
-        self.assertEqual(out["markets"]["rho"], 0.0)
-
         # 5. Backwards-compatible DiagonalBivariatePoisson wrapper for cli.py & test_models.py
         from quantfoot.models.bivariate_poisson import DiagonalBivariatePoisson
 

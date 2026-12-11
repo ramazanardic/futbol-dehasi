@@ -1,8 +1,8 @@
 PYTHON ?= python3
 
-.PHONY: test test-py test-js lint lock forecast backtest open-matchday open-matchday-backtest daily-clv gunun-maclari
+.PHONY: test test-py lint lock forecast backtest open-matchday open-matchday-backtest daily-clv gunun-maclari
 
-test: test-py test-js
+test: test-py
 
 test-py:
 	$(PYTHON) -m pytest -q
@@ -13,9 +13,6 @@ coverage:
 
 lint:
 	$(PYTHON) -m ruff check src scripts tests
-
-test-js:
-	npm test
 
 forecast:
 	PYTHONPATH=src $(PYTHON) scripts/mac_tahmin.py --help

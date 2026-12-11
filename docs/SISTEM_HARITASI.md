@@ -40,16 +40,12 @@ Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine�
 oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), kadro haber izleyici
 (`markets/kadro_haber.py`), ilk 11 güncellemesi (`markets/ilk11_guncelleme.py`, bölüm 8) ve değer listesindeki bahis
 miktarı kuralı (`strategy/bahis_miktari.py`: çeyrek Kelly; seçim ve maç başına kasanın %2'si, gün başına %10, %0,25'lik
-adımlara aşağı yuvarlama). Bunları günün maçları komutu ve ayrı scriptler kullanır, panel kullanmaz.
+adımlara aşağı yuvarlama). Bunları günün maçları komutu ve ayrı scriptler kullanır.
 
 ## 4. Site / panel
 
-- `npm start` → `server.js` (Express, http://localhost:3000/terminal/). Her istek `scripts/api_bridge.py`'yi çağırır.
-- `api_bridge.py` komutları: `predict` (Pro Tahmin, ilk motor), `live-fixtures` (ESPN, ilk motor),
-  `open-matchday-leagues`, `open-matchday-forecast` (lig ekranı: Kapanış/Yarı ya da ilk motor),
-  `open-matchday-backtest`, `calibration-loop`.
-- Arayüz dosyaları `terminal/` altında. `docs/index.html` ve `docs/data/` ayrı, eski bir statik sayfa; repodaki kod
-  onu güncellemiyor.
+Web paneli (`server.js`, `terminal/`, `scripts/api_bridge.py`) ve eski statik sayfa (`docs/index.html`)
+11 Aralık'ta kaldırıldı. Gerekirse git geçmişinden geri alınabilir.
 
 ## 5. Günün tüm maçları (tek komut + web araştırması)
 
@@ -85,7 +81,6 @@ yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini bi
 - Canlı maç modülleri (`data/live_scan.py`, `markets/inplay.py`, `markets/inplay_engine.py`) script'e bağlı değil ama
   kullanılıyor: 10 Aralık canlı tahminleri (`reports/daily/2026-12-10/`) bunlarla üretildi, 11 Aralık'ta uzatma
   dakikaları için güncellendi. Elle çağrılır.
-- `docs/index.html` ve `docs/data/` eski statik sayfadır; GitHub Pages'te yayında olabileceği için duruyor.
 - `dal-temizligi` iş akışı (yalnız elle): PR'ı birleşmiş ya da main'de olmayan commit'i bulunmayan dalları önce listeler,
   "sil" işaretlenirse siler. Birleşmemiş iş taşıyan dallara dokunmaz.
 

@@ -59,31 +59,16 @@ Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bi
 - **Birleşik Motor (`src/quantfoot/predictor.py`):** 5 istatistiksel modeli, ClubElo öncülünü, sakatlık/yorgunluk çarpanlarını ve keskin piyasa oranlarını tek çağrıda birleştirir; 1X2, Çifte Şans, Beraberlikte İade, KG, Alt/Üst (0.5–5.5), Takım Golleri, Asya Handikapları (-1.5..+1.5), İlk Yarı, xPTS, 5×5 skor matrisi, **Modeller Arası Uzlaşı (`ensemble_agreement`)** ve keskin piyasa oranları mevcutsa **Piyasa Edge / EV / Çeyrek-Kelly (`market_edge_1x2`)** çıktısı üretir.
 - **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adına (`site.api.espn.com`) bağlanarak 11 majör ligin günlük fikstürlerini ClubElo (`elo_context.py`) + yerel sakatlık verileriyle zenginleştirir.
 - **Open-Matchday 100+ Lig Adaptörü (`src/quantfoot/data/open_matchday.py`):** Yalnızca `oladeeayo/open-matchday` ham CSV kaynaklarına bağlanarak 100+ ligin sezon sonuçlarından şut tabanlı proxy xG ve bitiricilik farkı (`finishing_delta`), dinlenme günü / 14 günlük fikstür yoğunluğu (`schedule_context`), 4 temel model (`DC + BP + GAS + Pi`), OOS ağırlık/sıcaklık kalibrasyonu, ClubElo, yerel sakatlıklar, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart Poisson beklentileriyle tahmin veya kronolojik walk-forward backtest üretir.
-- **Express REST API (`server.js` + `scripts/api_bridge.py`):**
-  - `POST /api/predict` — Tek maç tam Pro ensemble JSON tahmini.
-  - `GET /api/live-fixtures?date=YYYY-MM-DD` — Günün canlı global maçları ve anlık Pro tahminleri (3 dk sınırlı bellek önbellekli).
-  - `GET /api/open-matchday/leagues` — Open-Matchday 100+ lig kataloğu.
-  - `GET /api/open-matchday/forecast?league=<CODE>&limit=12` — Seçilen ligde tam sezon eğitilmiş 5-model + OOS kalibrasyonlu tahminler (10 dk sınırlı bellek önbellekli).
-  - `GET /api/open-matchday/backtest?league=<CODE>` — Seçilen ligde sıfır sızıntılı kronolojik OOS walk-forward kıyaslama raporu (RPS, Log-Loss, Brier, ECE).
-  - `GET /api/calibration-loop` — Günlük kapalı döngü kalibrasyon & kapanış oranı (CLV) defter özeti.
-  - `GET /health` — Servis sağlık ucu.
 
 ---
 
-## 5. Kapalı Döngü Günlük Kalibrasyon & CLV Takibi, Modüler Arayüz ve Katman Ayrımı
+## 5. Kapalı Döngü Günlük Kalibrasyon & CLV Takibi ve Katman Ayrımı
 
 - **Kapalı Döngü Kalibrasyon & CLV Motoru (`src/quantfoot/evaluation/daily_clv_loop.py` + `scripts/gunluk_kalibrasyon_dongusu.py`):**
   - Maç öncesi tahminleri açılış keskin oranlarıyla değiştirilemez JSONL defterine (`data/calibration/pro_clv_ledger.jsonl`) kaydeder.
   - Maç başlangıcı öncesi kapanış keskin oranlarıyla Power-devig tabanlı **Closing Line Value (CLV)** hesaplar.
   - Maç bittiğinde skorları kapatıp hem birleşik tahmin hem de her alt model için RPS, Log-Loss ve Brier skorlarını üretir.
   - Yeterli kapanan maç biriktiğinde (`DEFAULT_CONFIG.calibration.min_train_matches`), öncül ağırlıklara büzmeli (shrinkage) Log-Pool + Sıcaklık yeniden kalibrasyonu çalıştırır; yeni parametreleri **yalnızca Log-Loss ve Brier iyileşmesi doğrulandığında** (`data/calibration/pro_live_calibration.json`) devreye alır.
-- **Modüler Terminal Ön Yüzü (`terminal/`):**
-  - `terminal/dixon_coles.js` — İstemci tarafı Dixon-Coles & Pro füzyon yedeği.
-  - `terminal/modules/parsers.js` — Biçimlendiriciler, CSV ve zaman damgası ayrıştırıcıları.
-  - `terminal/modules/ensemble_views.js` — 5-Model karşılaştırma, 5×5 skor matrisi, backtest ve CLV görünüm bileşenleri.
-  - `terminal/modules/pro_simulator.js` — Pro Tahmin simülasyon akışı ve CLV kartı besleyicisi.
-  - `terminal/modules/web_news.js` — Firecrawl tabanlı canlı maç haberleri ve sakatlık taraması görünümü (`POST /api/web-search`).
-  - `terminal/app.js` — Bülten, canlı fikstür, Open-Matchday, kupon ve AI Arena orkestrasyonu.
 - **Pro Çekirdek vs. Araştırma/Miras Katmanı Ayrımı:**
   - `quantfoot` üst paketinin birincil API’si sıfır harici bağımlılıklı **QuantFoot Pro** (`WorldClassPredictor`, `predict_match`, `MatchForecastInput`, `DEFAULT_CONFIG`, `DailyCalibrationLoop`) motorudur.
   - Eski NumPy/SciPy araştırma modülleri (`dixon_coles.py`, `gas_poisson.py`, `ensemble.py`, `cli.py`) geriye dönük uyumluluk ve tarihsel arşiv backtest’leri için korunur.
