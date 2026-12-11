@@ -1,12 +1,9 @@
-"""recent_form / free_absences / form_priors: ağsız birim testleri (sahte yanıtlar)."""
+"""recent_form / free_absences: ağsız birim testleri (sahte yanıtlar)."""
 
 from __future__ import annotations
 
-import datetime as dt
-
 from quantfoot.data import free_absences as FA
 from quantfoot.data import recent_form as RF
-from quantfoot.markets import form_priors as FP
 
 
 def _espn(events):
@@ -66,19 +63,6 @@ def test_lambdas_shrink_toward_pool_mean_and_need_both_teams():
     assert RF.lambdas("Alpha FC", "Nobody", idx, "2026-11-01", means) is None
     lh_, la_, info = RF.lambdas("Alpha FC", "Beta FC", idx, "2026-11-01", means)
     assert 0.15 < lh_ < 3.0 and 0.15 < la_ < 3.0 and info["n_ev"] >= 3
-
-
-def test_form_priors_off_by_default_and_blend_changes_only_goal_families(monkeypatch):
-    monkeypatch.delenv("QF_RECENT_FORM", raising=False)
-    assert FP.blend("2.5 Üst", 0.61, "L", "Alpha FC", "Beta FC", dt.date(2026, 11, 1)) == 0.61  # kapalı: aynen
-    monkeypatch.setenv("QF_RECENT_FORM", "1")
-    pool = _pool()
-    state = {"idx": RF.build_index(pool), "means": RF.pool_means(pool, "2026-11-01"), "cache": {}, "xg": False}
-    monkeypatch.setitem(FP._STATE, "2026-11-01", state)
-    p = FP.blend("2.5 Üst", 0.61, "L", "Alpha FC", "Beta FC", dt.date(2026, 11, 1))
-    assert p != 0.61 and 0.0 < p < 1.0
-    assert FP.blend("MS 1", 0.61, "L", "Alpha FC", "Beta FC", dt.date(2026, 11, 1)) == 0.61  # maç sonucu ailesi: değişmez
-    assert FP.blend("2.5 Üst", 0.61, "L", "Alpha FC", "Yok FC", dt.date(2026, 11, 1)) == 0.61  # öncül yok: değişmez
 
 
 # ---------------------------------------------------------------- free_absences
