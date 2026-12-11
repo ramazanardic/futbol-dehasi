@@ -1,0 +1,251 @@
+"""Kapanış Motoru: closing-anchored market engine with calibrated derived markets and honest pick selection.
+
+Why this design (reports/research/kapanis_motoru.md):
+
+* The latest Pinnacle price is the best free probability for 1X2 and 2.5 goals. On 2023+ matches no model,
+  rating or soft-book signal we tried lowered log-loss below Pinnacle's pre-closing price out of sample, and
+  only the closing price beats it. So 1X2 and over/under 2.5 are taken from the freshest sharp price as is.
+* Markets the sharp price does not quote (other goal lines, both teams to score, team goals, result + goals
+  combinations) come from one score grid raked to that price, so every market is priced from the same joint
+  distribution. A grid fitted to 1X2 and 2.5 goals prices "both teams score" about 1.5 points too low on
+  every season since 2019 (the first with Pinnacle goal prices); a two-parameter logistic correction learned
+  on past seasons removes most of it, and the grid is raked to the corrected value so combinations stay consistent.
+* Picks: the "safest" pick is the highest calibrated probability among markets offered at the minimum odds
+  or more (default 1.30, double chance never offered). A "value" pick needs the offered price to beat the
+  sharp fair price by a margin. Neither is a guarantee.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+from typing import Mapping, Sequence
+
+import numpy as np
+
+GRID_GOALS = 11
+DEFAULT_RHO = -0.06
+# logit(KG_cal) = slope * logit(KG_grid) + intercept, fitted on Pinnacle bet-time 1X2 + 2.5 goals prices for
+# 2019-2025 (scripts/kapanis_motoru_backtest.py --fit). Walk-forward the same form lowers BTTS log-loss on
+# 2023+ seasons (see the report).
+BTTS_CALIBRATION = (0.889, 0.045)
+MIN_ODDS = 1.30
+
+_H = np.arange(GRID_GOALS)[:, None]
+_A = np.arange(GRID_GOALS)[None, :]
+_HOME = _H > _A
+_DRAW = _H == _A
+_AWAY = _H < _A
+_OVER25 = (_H + _A) >= 3
+_BTTS = (_H > 0) & (_A > 0)
+_LOG_FACT = np.array([math.lgamma(k + 1) for k in range(GRID_GOALS)])
+
+
+def devig_power_batch(odds: np.ndarray) -> np.ndarray:
+    """Power-method fair probabilities for rows of decimal odds; rows with a missing or invalid price are NaN."""
+    arr = np.atleast_2d(np.asarray(odds, dtype=float))
+    out = np.full(arr.shape, np.nan)
+    ok = np.isfinite(arr).all(axis=1) & (arr > 1.0).all(axis=1)
+    if not ok.any():
+        return out
+    inv = 1.0 / arr[ok]
+    lo = np.full(len(inv), 0.2)
+    hi = np.full(len(inv), 5.0)
+    for _ in range(70):
+        k = 0.5 * (lo + hi)
+        total = (inv ** k[:, None]).sum(axis=1)
+        hi = np.where(total < 1.0, k, hi)
+        lo = np.where(total < 1.0, lo, k)
+    p = inv ** (0.5 * (lo + hi))[:, None]
+    out[ok] = p / p.sum(axis=1, keepdims=True)
+    return out
+
+
+def _poisson(rate: np.ndarray) -> np.ndarray:
+    k = np.arange(GRID_GOALS)
+    return np.exp(-rate[:, None] + k * np.log(np.maximum(rate[:, None], 1e-12)) - _LOG_FACT)
+
+
+def _grid(lh: np.ndarray, la: np.ndarray, rho: float) -> np.ndarray:
+    m = _poisson(lh)[:, :, None] * _poisson(la)[:, None, :]
+    if rho:
+        m[:, 0, 0] *= 1.0 - lh * la * rho
+        m[:, 0, 1] *= 1.0 + lh * rho
+        m[:, 1, 0] *= 1.0 + la * rho
+        m[:, 1, 1] *= 1.0 - rho
+    m = np.maximum(m, 0.0)
+    return m / m.sum(axis=(1, 2), keepdims=True)
+
+
+def _mass(m: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    return (m * mask).sum(axis=(1, 2))
+
+
+def _rake(m: np.ndarray, p1x2: np.ndarray, margins: Sequence[tuple[np.ndarray, np.ndarray]], iterations: int) -> np.ndarray:
+    """Iterative proportional fitting: the smallest (KL) change that matches the 1X2 and each (cell mask, target)
+    margin; a NaN target leaves that margin free for that row."""
+    fitted = [(mask, tgt, np.isfinite(tgt)) for mask, tgt in margins]
+    for _ in range(iterations):
+        f = p1x2 / np.stack([_mass(m, _HOME), _mass(m, _DRAW), _mass(m, _AWAY)], axis=1)
+        m = m * (_HOME * f[:, 0, None, None] + _DRAW * f[:, 1, None, None] + _AWAY * f[:, 2, None, None])
+        for mask, target, has in fitted:
+            if not has.any():
+                continue
+            cur = _mass(m, mask)
+            tgt = np.where(has, target, cur)
+            up = np.where(cur > 0, tgt / np.maximum(cur, 1e-15), 1.0)
+            down = np.where(cur < 1, (1.0 - tgt) / np.maximum(1.0 - cur, 1e-15), 1.0)
+            m = m * (mask * up[:, None, None] + (~mask) * down[:, None, None])
+    return m / m.sum(axis=(1, 2), keepdims=True)
+
+
+def raise_btts(m: np.ndarray, p1x2: np.ndarray, p_over25: np.ndarray, p_btts: np.ndarray) -> np.ndarray:
+    """Move the grid onto a target BTTS while 1X2 and the 1.5, 2.5, 3.5 and 4.5 goal lines stay where they are,
+    so only how goals split between the teams changes (e.g. 2-0 towards 1-1)."""
+    total = _H + _A
+    holds = [(total >= k, _mass(m, total >= k)) for k in (2, 4, 5)]
+    return _rake(m, p1x2, [(_OVER25, p_over25), (_BTTS, p_btts), *holds], 80)
+
+
+def calibrate_btts(p_grid: np.ndarray, calibration: tuple[float, float] = BTTS_CALIBRATION) -> np.ndarray:
+    p = np.clip(np.asarray(p_grid, dtype=float), 1e-6, 1.0 - 1e-6)
+    z = calibration[0] * np.log(p / (1.0 - p)) + calibration[1]
+    return 1.0 / (1.0 + np.exp(-z))
+
+
+def score_grid_from_market(
+    p1x2: np.ndarray,
+    p_over25: np.ndarray | None = None,
+    *,
+    rho: float = DEFAULT_RHO,
+    btts_calibration: tuple[float, float] | None = BTTS_CALIBRATION,
+    outer_iterations: int = 8,
+) -> np.ndarray:
+    """Score grids (n, 11, 11) whose 1X2 and over 2.5 equal the given fair prices exactly.
+
+    Goal rates are solved so the home/away ratio matches the price's home/away ratio and the total matches the
+    over 2.5 price (or 2.65 goals without one); the grid is then raked onto the price and, when a calibration is
+    given, onto the calibrated both-teams-to-score probability.
+    """
+    p = np.atleast_2d(np.asarray(p1x2, dtype=float))
+    n = len(p)
+    over = np.full(n, np.nan) if p_over25 is None else np.asarray(p_over25, dtype=float).reshape(n)
+    has_over = np.isfinite(over)
+    target_sup = np.log(p[:, 0] / p[:, 2])
+    total = np.full(n, 2.65)
+    ratio = np.zeros(n)
+    for _ in range(outer_iterations):
+        lo, hi = np.full(n, -5.0), np.full(n, 5.0)
+        for _ in range(28):
+            mid = 0.5 * (lo + hi)
+            lh = total / (1.0 + np.exp(-mid))
+            g = _grid(lh, total - lh, rho)
+            sup = np.log(_mass(g, _HOME) / _mass(g, _AWAY))
+            hi = np.where(sup > target_sup, mid, hi)
+            lo = np.where(sup > target_sup, lo, mid)
+        ratio = 0.5 * (lo + hi)
+        if not has_over.any():
+            break
+        lo, hi = np.full(n, 0.3), np.full(n, 8.0)
+        for _ in range(28):
+            mid = 0.5 * (lo + hi)
+            lh = mid / (1.0 + np.exp(-ratio))
+            o = _mass(_grid(lh, mid - lh, rho), _OVER25)
+            hi = np.where(o > over, mid, hi)
+            lo = np.where(o > over, lo, mid)
+        total = np.where(has_over, 0.5 * (lo + hi), total)
+    lh = total / (1.0 + np.exp(-ratio))
+    m = _rake(_grid(lh, total - lh, rho), p, [(_OVER25, over)], 40)
+    if btts_calibration is not None:
+        m = raise_btts(m, p, over, calibrate_btts(_mass(m, _BTTS), btts_calibration))
+    return m
+
+
+def market_probabilities(grids: np.ndarray) -> dict[str, np.ndarray]:
+    """Every default market of AGENTS.md (full time; double chance deliberately absent) from score grids."""
+    m = np.asarray(grids, dtype=float)
+    if m.ndim == 2:
+        m = m[None]
+    total = _H + _A
+    out: dict[str, np.ndarray] = {"MS 1": _mass(m, _HOME), "MS X": _mass(m, _DRAW), "MS 2": _mass(m, _AWAY)}
+    for line in (1.5, 2.5, 3.5, 4.5):
+        under = _mass(m, total < line)
+        out[f"{line} Alt"] = under
+        out[f"{line} Üst"] = 1.0 - under
+    out["KG Var"] = _mass(m, _BTTS)
+    out["KG Yok"] = 1.0 - out["KG Var"]
+    out["Ev 1.5 Üst"] = _mass(m, _H >= 2)
+    out["Dep 1.5 Üst"] = _mass(m, _A >= 2)
+    for side, mask in (("1", _HOME), ("X", _DRAW), ("2", _AWAY)):
+        out[f"MS {side} + 1.5 Üst"] = _mass(m, mask & (total > 1.5))
+        for line in (2.5, 3.5, 4.5):
+            out[f"MS {side} + {line} Üst"] = _mass(m, mask & (total > line))
+            out[f"MS {side} + {line} Alt"] = _mass(m, mask & (total < line))
+    for line in (2.5, 3.5):
+        out[f"{line} Üst + KG Var"] = _mass(m, (total > line) & _BTTS)
+        out[f"{line} Üst + KG Yok"] = _mass(m, (total > line) & ~_BTTS)
+        out[f"{line} Alt + KG Var"] = _mass(m, (total < line) & _BTTS)
+        out[f"{line} Alt + KG Yok"] = _mass(m, (total < line) & ~_BTTS)
+    return out
+
+
+def predict_from_odds(
+    sharp_1x2_odds: Sequence[float],
+    sharp_ou25_odds: Sequence[float] | None = None,
+) -> dict[str, float]:
+    """Fair probabilities for one match from its sharp (Pinnacle) 1X2 and, if known, over/under 2.5 prices."""
+    p = devig_power_batch(np.array([sharp_1x2_odds], dtype=float))
+    if not np.isfinite(p).all():
+        raise ValueError("A valid 1X2 price (three decimal odds above 1) is required.")
+    over = np.array([np.nan])
+    if sharp_ou25_odds is not None:
+        over = devig_power_batch(np.array([sharp_ou25_odds], dtype=float))[:, 0]
+    grid = score_grid_from_market(p, over)
+    return {k: float(v[0]) for k, v in market_probabilities(grid).items()}
+
+
+@dataclass(frozen=True)
+class Pick:
+    market: str
+    probability: float
+    odds: float
+    edge: float  # p * odds - 1
+    kelly_fraction: float  # quarter Kelly, 0 when there is no edge
+
+
+def _pick(market: str, p: float, odds: float) -> Pick:
+    edge = p * odds - 1.0
+    kelly = max(0.0, edge / (odds - 1.0)) * 0.25 if odds > 1.0 else 0.0
+    return Pick(market, round(p, 4), odds, round(edge, 4), round(kelly, 4))
+
+
+def select_picks(
+    probabilities: Mapping[str, float],
+    offered_odds: Mapping[str, float],
+    *,
+    min_odds: float = MIN_ODDS,
+    min_edge: float = 0.03,
+) -> dict[str, object]:
+    """The safest pick and the value picks among markets with a real offered price of at least ``min_odds``.
+
+    ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
+    model's fair price is never used in its place. Double chance is never picked.
+    """
+    candidates: list[Pick] = []
+    for market, odds in offered_odds.items():
+        if market not in probabilities or "Çifte" in market or market.upper().startswith("CS"):
+            continue
+        try:
+            o = float(odds)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(o) or o < min_odds:
+            continue
+        candidates.append(_pick(market, float(probabilities[market]), o))
+    safest = max(candidates, key=lambda c: c.probability, default=None)
+    value = sorted((c for c in candidates if c.edge >= min_edge), key=lambda c: c.edge, reverse=True)
+    return {
+        "en_guvenli": safest,
+        "degerli": value,
+        "not": "Olasılıklar garanti değildir; en güvenli tercih bile kaybedebilir.",
+    }
