@@ -1,0 +1,185 @@
+"""İlk 11 güncellemesi: ESPN ayrıştırma, düzenli oyuncu eksikleri, kural ve betik (ağsız)."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+from quantfoot.evaluation import ileri_kayit as IK
+from quantfoot.markets import ilk11_guncelleme as M
+
+ROOT = Path(__file__).resolve().parents[1]
+POS = ["G", "CD", "CD", "LB", "RB", "CM", "CM", "AM", "LW", "RW", "CF"]
+EFFECTS = {"own_GK": 0.0, "own_DEF": 0.0, "own_MID": 0.0, "own_FWD": 0.0,
+           "opp_GK": 0.06, "opp_DEF": 0.03, "opp_MID": 0.0, "opp_FWD": 0.0}
+
+
+def _xi(team: str, swap_gk: bool = False) -> list[tuple]:
+    xi = [(f"{team}{i}", POS[i], f"Oyuncu {team}{i}") for i in range(11)]
+    if swap_gk:
+        xi[0] = (f"{team}yedekgk", "G", "Yedek kaleci")
+    return xi
+
+
+def _summary(home_xi, away_xi, league="eng.1"):
+    def roster(side, tid, xi):
+        players = [{"starter": True, "athlete": {"id": p[0], "displayName": p[2]}, "position": {"abbreviation": p[1]}}
+                   for p in xi]
+        players.append({"starter": False, "athlete": {"id": f"{tid}-sub"}, "position": {"abbreviation": "CM"}})
+        return {"homeAway": side, "team": {"id": tid}, "roster": players}
+
+    return {"rosters": [roster("home", "1", home_xi), roster("away", "2", away_xi)],
+            "header": {"league": {"slug": league}, "competitions": [{"date": "2026-12-11T20:00Z"}]}}
+
+
+def test_summary_starters_needs_two_full_elevens():
+    st = M.summary_starters(_summary(_xi("H"), _xi("A")))
+    assert st["home"]["team_id"] == "1" and len(st["away"]["xi"]) == 11 and st["league"] == "eng.1"
+    assert M.summary_starters(_summary(_xi("H")[:10], _xi("A"))) is None
+    assert M.summary_starters({"rosters": []}) is None
+
+
+def test_parse_scoreboard_skips_finished():
+    def ev(i, state):
+        return {"id": str(i), "date": "2026-12-11T20:00Z", "competitions": [{
+            "status": {"type": {"state": state}},
+            "competitors": [{"homeAway": "home", "team": {"id": "1", "displayName": "Ev"}},
+                            {"homeAway": "away", "team": {"id": "2", "displayName": "Dep"}}]}]}
+
+    rows = M.parse_scoreboard({"events": [ev(1, "pre"), ev(2, "post"), ev(3, "in")]})
+    assert [r["id"] for r in rows] == ["1", "3"] and rows[0]["home_names"] == ["Ev"]
+
+
+def test_completed_league_events_newest_first_and_before():
+    before = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)
+    sched = {"events": [{"id": str(i), "date": f"2026-11-{i:02d}T15:00Z",
+                         "competitions": [{"status": {"type": {"completed": i != 5}}}]} for i in range(1, 15)]}
+    sched["events"].append({"id": "99", "date": "2026-12-12T15:00Z",
+                            "competitions": [{"status": {"type": {"completed": True}}}]})
+    ids = M.completed_league_events(sched, before, limit=3)
+    assert ids == ["14", "13", "12"]
+
+
+def test_missing_regulars_finds_dropped_keeper():
+    hist = [_xi("H") for _ in range(10)]
+    m = M.missing_regulars(hist, _xi("H", swap_gk=True))
+    assert m.usable and m.by_group["GK"] == pytest.approx(1.0) and m.by_group["DEF"] == 0
+    assert m.players[0]["ad"] == "Oyuncu H0"
+    assert not M.missing_regulars(hist[:4], _xi("H")).usable
+
+
+def test_lineup_time_takes_earlier_bound():
+    assert M.lineup_time("2026-12-11T19:30:00+00:00", "2026-12-11T20:00:00Z").startswith("2026-12-11T18:45")
+    assert M.lineup_time("2026-12-11T18:00:00+00:00", "2026-12-11T20:00:00Z").startswith("2026-12-11T18:00")
+    assert M.lineup_time(None, "2026-12-11T20:00:00Z") is None
+
+
+def _miss(gk=0.0, history=10):
+    return M.Missing(history=history, by_group={"GK": gk, "DEF": 0.0, "MID": 0.0, "FWD": 0.0})
+
+
+def test_update_only_when_price_precedes_lineup():
+    x12, ou = [2.1, 3.4, 3.6], [1.95, 1.9]
+    kw = dict(league="E0", effects=EFFECTS)
+    u = M.update_forecast(x12, ou, _miss(gk=1.0), _miss(), price_fetched="2026-12-11T10:00:00Z",
+                          lineup_seen="2026-12-11T18:45:00Z", **kw)
+    assert u.applied
+    assert u.after["MS 2"] > u.before["MS 2"] and u.after["2.5 Üst"] > u.before["2.5 Üst"]
+    assert u.yari_after["İY 2"] > u.yari_before["İY 2"]
+    late = M.update_forecast(x12, ou, _miss(gk=1.0), _miss(), price_fetched="2026-12-11T19:00:00Z",
+                             lineup_seen="2026-12-11T18:45:00Z", **kw)
+    assert not late.applied and late.after == late.before and "sonra" in late.reason
+    short = M.update_forecast(x12, ou, _miss(gk=1.0, history=3), _miss(), price_fetched="2026-12-11T10:00:00Z",
+                              lineup_seen="2026-12-11T18:45:00Z", **kw)
+    assert not short.applied and "yetersiz" in short.reason
+    none = M.update_forecast(x12, ou, _miss(), _miss(), price_fetched="2026-12-11T10:00:00Z",
+                             lineup_seen="2026-12-11T18:45:00Z", **kw)
+    assert not none.applied
+
+
+def test_no_ou_price_keeps_result_markets_only():
+    u = M.update_forecast([2.1, 3.4, 3.6], None, _miss(gk=1.0), _miss(), price_fetched="2026-12-11T10:00:00Z",
+                          lineup_seen="2026-12-11T18:45:00Z", league="E0", effects=EFFECTS)
+    assert u.applied and "MS 1" in u.after and not any("Üst" in k for k in u.after)
+
+
+# ------------------------------------------------------------------------------------------------ betik
+def _script():
+    spec = importlib.util.spec_from_file_location("ilk11_guncelle", ROOT / "scripts" / "ilk11_guncelle.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
+class FakeEspn:
+    calls = 0
+
+    def __init__(self, lineup: bool = True):
+        self.lineup = lineup
+
+    def scoreboard(self, day):
+        return [{"id": "777", "kickoff": "2026-12-11T20:00Z", "state": "pre", "home_names": ["Arsenal"],
+                 "away_names": ["Chelsea"], "home_id": "1", "away_id": "2"}]
+
+    def starters(self, eid):
+        if not self.lineup:
+            return None
+        return M.summary_starters(_summary(_xi("H", swap_gk=True), _xi("A")))
+
+    def team_history(self, league, team_id, before):
+        return [_xi("H" if team_id == "1" else "A") for _ in range(10)]
+
+
+def _ledger(tmp_path: Path, fetched="2026-12-11T09:00:00+00:00") -> IK.Ledger:
+    led = IK.Ledger(tmp_path / "defter")
+    led.append("tahminler", [{"id": "202612112000-arsenal-chelsea", "home": "Arsenal", "away": "Chelsea",
+                              "kickoff_utc": "2026-12-11T20:00:00+00:00", "fetched_utc": fetched, "kaynak": "Pinnacle",
+                              "x12": [2.1, 3.4, 3.6], "ou25": [1.95, 1.9], "lig": "E0"}])
+    return led
+
+
+def test_script_writes_one_ledger_row_per_match(tmp_path, monkeypatch):
+    mod = _script()
+    mod._ISLENEN.clear()
+    monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
+    led = _ledger(tmp_path)
+    args = argparse.Namespace(kok=led.root, cikti=tmp_path / "cikti", ufuk=100, defter=True)
+    now = dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc)
+    rows = mod.run_once(args, espn=FakeEspn(), now=now, load_refs=lambda: None)
+    assert len(rows) == 1 and rows[0]["uygulandi"]
+    assert rows[0]["eksik"]["ev"][0]["mevki"] == "GK" and rows[0]["eksik"]["dep"] == []
+    assert rows[0]["sonra"]["kapanis"]["MS 2"] > rows[0]["once"]["kapanis"]["MS 2"]
+    assert len(led.read("kadro")) == 1
+    assert mod.run_once(args, espn=FakeEspn(), now=now, load_refs=lambda: None) == []  # ikinci kez yazılmaz
+    assert "Yedek" not in (tmp_path / "cikti" / "2026-12-11.md").read_text(encoding="utf-8")
+    report = IK.render("t", led.read("tahminler"), [{"id": rows[0]["id"], "ft": [0, 2], "ht": [0, 1]}], [], [],
+                       kadro=led.read("kadro"))
+    assert "İlk 11 güncellemesi" in report and "MS (1X2) | 1 |" in report
+
+
+def test_script_waits_when_lineup_missing_or_price_late(tmp_path, monkeypatch):
+    mod = _script()
+    mod._ISLENEN.clear()
+    monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
+    now = dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc)
+    led = _ledger(tmp_path)
+    args = argparse.Namespace(kok=led.root, cikti=tmp_path / "c", ufuk=100, defter=True)
+    assert mod.run_once(args, espn=FakeEspn(lineup=False), now=now, load_refs=lambda: None) == []
+    assert led.read("kadro") == []
+    led2 = _ledger(tmp_path / "b", fetched="2026-12-11T18:55:00+00:00")
+    args2 = argparse.Namespace(kok=led2.root, cikti=tmp_path / "c2", ufuk=100, defter=True)
+    rows = mod.run_once(args2, espn=FakeEspn(), now=now, load_refs=lambda: None)
+    assert len(rows) == 1 and not rows[0]["uygulandi"] and rows[0]["once"] == rows[0]["sonra"]
+
+
+def test_far_matches_are_not_candidates(tmp_path):
+    mod = _script()
+    mod._ISLENEN.clear()
+    led = _ledger(tmp_path)
+    assert mod.candidates(led, dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.timezone.utc)) == []
+    assert len(mod.candidates(led, dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc))) == 1
+    assert mod.candidates(led, dt.datetime(2026, 12, 11, 20, 30, tzinfo=dt.timezone.utc)) == []

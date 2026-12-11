@@ -625,6 +625,8 @@ def _market_row(probs: dict[str, float], names: tuple[str, ...]) -> str:
 
 
 def render(ctx: Ctx, stages: list[Stage]) -> str:
+    from quantfoot.strategy.bahis_miktari import metin
+
     lines = [f"# Günün maçları – {ctx.day:%d.%m.%Y}", ""]
     gen = ctx.refs_meta.get("generated_utc")
     lines.append(f"Hazırlanma: {ctx.now.astimezone(TSI):%d.%m.%Y %H:%M} TSİ · fiyat dosyası: "
@@ -658,7 +660,8 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         if ctx.value_rows:
             for r in ctx.value_rows[:15]:
                 lines.append(f"- {r['home']} - {r['away']}: {r['selection']} @ {r['nesine_odds']:.2f} (adil "
-                             f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']})")
+                             f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']}; "
+                             f"{metin(r)})")
         else:
             lines.append("- Eşiği geçen seçim yok: Pas.")
     else:

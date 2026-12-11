@@ -236,6 +236,22 @@ def _result_only(probs: Mapping[str, float]) -> dict[str, float]:
             if k.startswith(_RESULT_PREFIXES) and not any(w in k for w in _GOAL_WORDS)}
 
 
+LINEUP_EARLIEST_MIN = 75             # ilk 11 en erken başlamadan bu kadar önce açıklanmış sayılır (temkinli)
+
+
+def lineup_time(first_seen: Any, kickoff: Any) -> str | None:
+    """İlk 11'in açıklandığı kabul edilen an: ilk görüldüğü an ile (başlama − 75 dk) arasından erken olanı.
+
+    İş ilk 11'i açıklandıktan bir süre sonra görebilir (GitHub zamanlayıcısı gecikir); o arada alınmış bir fiyat
+    kadroyu zaten içeriyor olabilir. Erken ucu kabul etmek çift sayımı önler, pahası bazı maçları düzeltmemektir."""
+    a, k = _utc(first_seen), _utc(kickoff)
+    if a is None:
+        return None
+    if k is not None:
+        a = min(a, k - dt.timedelta(minutes=LINEUP_EARLIEST_MIN))
+    return a.isoformat()
+
+
 def price_before_lineup(price_fetched: Any, lineup_seen: Any) -> bool | None:
     """Fiyat ilk 11 görülmeden önce mi alındı? Bilinmiyorsa ``None`` (o zaman düzeltme yapılmaz)."""
     a, b = _utc(price_fetched), _utc(lineup_seen)

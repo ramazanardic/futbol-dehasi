@@ -39,7 +39,9 @@ Panel her maçta hangi motorun kullanıldığını yazar.
 
 Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine–Pinnacle değer listesi (`markets/nesine_deger.py`),
 oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), kadro haber izleyici
-(`markets/kadro_haber.py`). Bunları günün maçları komutu ve ayrı scriptler kullanır, panel kullanmaz.
+(`markets/kadro_haber.py`), ilk 11 güncellemesi (`markets/ilk11_guncelleme.py`, bölüm 8) ve değer listesindeki bahis
+miktarı kuralı (`strategy/bahis_miktari.py`: çeyrek Kelly; seçim ve maç başına kasanın %2'si, gün başına %10, %0,25'lik
+adımlara aşağı yuvarlama). Bunları günün maçları komutu ve ayrı scriptler kullanır, panel kullanmaz.
 
 ## 4. Site / panel
 
@@ -107,3 +109,12 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
 Veri `data/ileri_kayit/<YYYY-AA>/*.jsonl` altında, yalnız eklenir; iş akışı silinen ya da değişen satır görürse commit
 etmeden durur. Yerelde (Türkiye'den Nesine erişilebilir) `python scripts/ileri_kayit.py --adim kaydet` çalıştırıp
 commit etmek o günün seçimlerini de deftere ekler.
+
+**İlk 11 güncellemesi** (`scripts/ilk11_guncelle.py`, `ilk11-guncelle` işi, 15 dakikada bir): başlamasına 100 dakikadan
+az kalan kayıtlı maçların ESPN ilk 11'i okunur, son 10 lig maçına göre eksik düzenli oyuncular bulunur. Fiyat ilk
+11'den önce alınmışsa ölçülen eksik etkisi (kaleci, defans) uygulanıp Kapanış ve Yarı Motoru yeniden çalışır; sonra
+alınmışsa tahmin değişmez. Satır `kadro.jsonl`'e maç başına bir kez eklenir, `GENEL.md` önce/sonra log-loss farkını
+ölçer. GitHub gecikmesine karşı yerel yol ve ayrıntı: `docs/ILK11_GUNCELLEME.md`.
+
+**Yerel oran kaydı** (`scripts/oran_kaydi.py`, kendi bilgisayarında): Nesine MS ve 2,5 oranlarını birkaç dakikada bir
+okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına yazar. Kurulum: `docs/ORAN_KAYDI.md`.
