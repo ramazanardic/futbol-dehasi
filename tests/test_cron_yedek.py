@@ -44,11 +44,12 @@ def test_main_dispatches_only_stale_workflows():
             return json.dumps({"workflow_runs": runs[args[1].split("/workflows/")[1].split("/")[0]]})
         return ""
 
-    assert m.main(["--repo", "o/r"], now=NOW, gh=gh) == 0
+    son_tam = lambda wf: m._utc("2026-12-11T10:00:00Z")  # noqa: E731
+    assert m.main(["--repo", "o/r"], now=NOW, gh=gh, son_tam=son_tam) == 0
     started = [a[2] for a in calls if a[:2] == ["workflow", "run"]]
     assert started == ["global-odds.yml"]
     calls.clear()
-    assert m.main(["--repo", "o/r", "--kuru"], now=NOW, gh=gh) == 0
+    assert m.main(["--repo", "o/r", "--kuru"], now=NOW, gh=gh, son_tam=son_tam) == 0
     assert not [a for a in calls if a[:2] == ["workflow", "run"]]
 
 
@@ -118,5 +119,36 @@ def test_main_starts_weekly_report_on_monday_morning():
             return json.dumps({"workflow_runs": [{"run_started_at": started, "conclusion": "success"}]})
         return ""
 
-    assert m.main(["--repo", "o/r"], now=mon, gh=gh) == 0
+    assert m.main(["--repo", "o/r"], now=mon, gh=gh, son_tam=lambda wf: m._utc("2026-12-14T02:55:00Z")) == 0
     assert [a[2] for a in calls if a[:2] == ["workflow", "run"]] == ["haftalik-karne.yml"]
+
+
+def test_light_runs_do_not_hide_a_missing_full_fetch():
+    # 11 Ara: tam çekim 17:40'ta; hafif cron'lar saat başı çalışınca eski kural yedeği hiç tetiklemiyordu.
+    m = _mod()
+    now = dt.datetime(2026, 12, 12, 1, 0, tzinfo=dt.timezone.utc)
+    light = [{"run_started_at": "2026-12-12T00:23:00Z", "conclusion": "success", "status": "completed",
+              "event": "schedule"}]
+    full = m._utc("2026-12-11T17:40:20Z")
+    assert not m.gerekli(light, now, 6)          # eski kural: kaçırılmamış sanıyordu
+    assert m.tam_gerekli(light, now, 6, full)    # 7 saat 20 dk: tam çekim gerekli
+    assert not m.tam_gerekli(light, now, 6, m._utc("2026-12-11T20:00:00Z"))
+    # Sırada/süren bir çalıştırma ya da son 6 saatteki yedek başlatma varken yeniden başlatılmaz.
+    queued = [{"created_at": "2026-12-12T00:55:00Z", "conclusion": None, "status": "queued", "event": "schedule"}]
+    assert not m.tam_gerekli(queued, now, 6, full)
+    dispatched = [{"run_started_at": "2026-12-11T21:00:00Z", "conclusion": "failure", "status": "completed",
+                   "event": "workflow_dispatch"}] + light
+    assert not m.tam_gerekli(dispatched, now, 6, full)
+    assert m.tam_gerekli(dispatched, now + dt.timedelta(hours=3), 6, full)
+    # Dosya okunamazsa (None) tam çekim gerekli sayılır, aynı sınırlarla.
+    assert m.tam_gerekli(light, now, 6, None)
+
+
+def test_full_fetch_marker_is_read_from_references(tmp_path, monkeypatch):
+    m = _mod()
+    f = tmp_path / "references.json"
+    f.write_text(json.dumps({"full_utc": "2026-12-11T17:40:20+00:00", "references": []}), encoding="utf-8")
+    monkeypatch.setitem(m.TAM_ISARET, "global-odds.yml", (f, "full_utc"))
+    assert m.son_tam_oku("global-odds.yml") == m._utc("2026-12-11T17:40:20Z")
+    f.write_text("{", encoding="utf-8")
+    assert m.son_tam_oku("global-odds.yml") is None

@@ -56,6 +56,15 @@ def test_daily_update_stops_at_the_first_unread_day(tmp_path):
     assert out["through_date"] == "2026-12-01" and out["applied"] == 0
 
 
+def test_due_days_waits_until_the_espn_day_is_over():
+    # ESPN günü ABD saatiyle; 12 Ara 02:00 UTC'de 11 Ara'nın akşam maçları sürüyor: o gün henüz okunmaz.
+    early = dt.datetime(2026, 12, 12, 2, 0, tzinfo=dt.timezone.utc)
+    assert Y.due_days("2026-12-09", early) == [dt.date(2026, 12, 10)]
+    late = dt.datetime(2026, 12, 12, 10, 0, tzinfo=dt.timezone.utc)
+    assert Y.due_days("2026-12-09", late) == [dt.date(2026, 12, 10), dt.date(2026, 12, 11)]
+    assert Y.due_days("2026-12-11", early) == []
+
+
 def test_due_days_is_capped_and_ends_yesterday():
     assert Y.due_days("2026-11-28", dt.date(2026, 12, 1)) == [dt.date(2026, 11, 29), dt.date(2026, 11, 30)]
     assert len(Y.due_days("2020-01-01", dt.date(2026, 12, 1), max_days=5)) == 5

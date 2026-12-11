@@ -25,10 +25,10 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 - `fetch_global_odds.py`: keskin global fiyatlar → `data/global_odds/latest/` (`global-odds` işi).
 - `elo_gorus.py`: Club Elo görüşü ve `--cek` ile günlük Elo çekimi.
-- `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir; Club Elo GitHub'dan erişilemediği için tahminler bunu kullanır.
+- `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir (bir gün, ABD'deki son maçları bitince, ertesi gün 09:00 UTC'den sonra okunur); Club Elo GitHub'dan erişilemediği için tahminler bunu kullanır.
 - `clubelo_izle.py`: Club Elo anlığının varlığı ve tazeliği.
 - `ilk11_guncelle.py`: kesin ilk 11 açıklanınca eksik düzenli oyuncular ve güncel tahmin → `data/ileri_kayit/*/kadro.jsonl` (`ilk11-guncelle` işi; bakılacak maç varken `oran-tazele` döngüsü 15 dakikada bir başlatır, `--bekleyen`; yerelde `--dongu 10 --git-pull`).
-- `cron_yedek.py`: GitHub cron'u başlatmayan seyrek işlerin yedeği; `global-odds` 6, `xg-guncelle` 26 saattir çalışmadıysa, `haftalik-karne` pazartesi 02:30 UTC'den beri çalışmadıysa başlatır (`oran-tazele` döngüsünden saatte bir).
+- `cron_yedek.py`: GitHub cron'u başlatmayan seyrek işlerin yedeği; `global-odds` 6 saattir tam çekim yapmadıysa (`references.json` `full_utc`; hafif çalıştırmalar sayılmaz), `xg-guncelle` 26 saattir çalışmadıysa, `haftalik-karne` pazartesi 02:30 UTC'den beri çalışmadıysa başlatır (`oran-tazele` döngüsünden saatte bir).
 - `xg_guncelle.py`: ücretsiz maç xG'si (Understat; site kapalıyken worldfootballR arşivi) → `data/xg/understat_maclar.csv.gz` (`xg-guncelle` işi, günde bir; arşiv pazartesileri).
 - `ileri_kayit.py`: ileriye dönük tahmin defteri; maç öncesi tahmin ve fiyat, maç sonrası ESPN skoru, haftalık isabet/CLV/kâr özeti ve lig karnesi (kaybettiren lig değer listesinden çıkar) → `data/ileri_kayit/`, `reports/ileri_kayit/` (`ileri-kayit` işi, saatte bir).
 - `haftalik_karne.py`: geçen haftanın (pazartesi–pazar, TSİ) kısa, tablosuz karnesi: değerli seçimler, birim ve çeyrek Kelly kâr/getiri, CLV, motor dökümü, lig karnesi, Nesine uyarıları, başlangıçtan bugüne toplam → `reports/ileri_kayit/HAFTALIK.md` (`haftalik-karne` işi, pazartesi 05:41 TSİ).

@@ -7,6 +7,8 @@ ileri-kayit'in :47 cron'u gün boyu hiç başlamadı. oran-tazele döngüsü ken
 bu betik o döngüden saatte bir çağrılır ve aşağıdaki işlerden son çalıştırması (başarısız da olsa, sıradaki ya
 da süren de olsa) ``saat`` değerinden eski olanı başlatır. Böylece hiçbir iş tasarlanandan sık çalışmaz:
 global-odds'un tam çekimi (The Odds API kotası) cron'la günde 4 kez tasarlanmıştır, yedek en fazla 6 saatte bir.
+global-odds'ta çalıştırma yaşı yerine son tam çekimin saatine bakılır (``TAM_ISARET``): hafif cron çalıştırmaları
+tam çekim yapmaz ama çalıştırma olarak görünür.
 
 Haftalık işler (``HAFTALIK``) saat yaşına değil takvime bakar: haftanın belirtilen gününde belirtilen UTC saatinden
 sonra o eşikten beri başlamış (iptal edilmemiş) bir çalıştırma yoksa başlatılır. Başarısız çalıştırma da sayılır ama
@@ -27,7 +29,10 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 from typing import Callable, Iterable, Mapping
+
+ROOT = Path(__file__).resolve().parents[1]
 
 # iş akışı dosyası -> en fazla kaç saatte bir çalışmalı
 YEDEK: dict[str, float] = {
@@ -40,6 +45,13 @@ HAFTALIK: dict[str, tuple[int, int, int]] = {
     "haftalik-karne.yml": (0, 2, 30),   # pazartesi 05:30 TSİ; dosya 08:00 TSİ'den önce hazır olmalı
 }
 HAFTALIK_DENEME = 3
+
+# iş akışı -> (çıktı dosyası, alan): son TAM çalıştırmanın saati. global-odds'un hafif cron'ları (yalnız yakın maçlar,
+# günde ~12 kez) da global-odds çalıştırması olarak görünür; çalıştırma yaşına bakılırsa tam çekim hiç kaçırılmamış
+# sayılır. Bu işlerde yedek, son tam çekimin saatine bakar (fetch_global_odds.py hafif çalıştırmada alanı korur).
+TAM_ISARET: dict[str, tuple[Path, str]] = {
+    "global-odds.yml": (ROOT / "data" / "global_odds" / "latest" / "references.json", "full_utc"),
+}
 
 
 def _utc(s: str) -> dt.datetime:
@@ -58,6 +70,37 @@ def gerekli(runs: Iterable[Mapping], now: dt.datetime, saat: float) -> bool:
             continue
         son = t if son is None or t > son else son
     return son is None or (now - son).total_seconds() > saat * 3600
+
+
+def son_tam_oku(wf: str) -> dt.datetime | None:
+    """``TAM_ISARET``'teki dosyadan son tam çalıştırmanın saati; okunamazsa None."""
+    path, alan = TAM_ISARET[wf]
+    try:
+        return _utc(json.loads(path.read_text(encoding="utf-8"))[alan])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def tam_gerekli(runs: Iterable[Mapping], now: dt.datetime, saat: float, son_tam: dt.datetime | None) -> bool:
+    """Son tam çalıştırma ``saat``'ten eskiyse True; ama sırada/süren bir çalıştırma varsa ya da yedek (elle başlatma)
+    son ``saat`` içinde zaten başlattıysa False. Böylece tam çekim başarısız kalsa bile yedek en fazla ``saat``'te bir
+    başlatır."""
+    if son_tam is not None and (now - son_tam).total_seconds() <= saat * 3600:
+        return False
+    for r in runs:
+        if r.get("conclusion") == "cancelled":
+            continue
+        if r.get("status") not in (None, "completed") or (r.get("status") is None and r.get("conclusion") is None):
+            return False  # sırada ya da sürüyor: çift başlatma olmasın
+        if r.get("event") != "workflow_dispatch":
+            continue
+        try:
+            t = _utc(r.get("run_started_at") or r.get("created_at"))
+        except (TypeError, ValueError):
+            continue
+        if (now - t).total_seconds() <= saat * 3600:
+            return False
+    return True
 
 
 def son_esik(now: dt.datetime, gun: int, saat: int, dakika: int) -> dt.datetime:
@@ -97,7 +140,8 @@ def son_calistirmalar(repo: str, wf: str, gh: Callable[[list[str]], str] = _gh) 
 
 
 def main(argv: list[str] | None = None, now: dt.datetime | None = None,
-         gh: Callable[[list[str]], str] = _gh) -> int:
+         gh: Callable[[list[str]], str] = _gh,
+         son_tam: Callable[[str], dt.datetime | None] = son_tam_oku) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
     ap.add_argument("--kuru", action="store_true", help="başlatma, yalnız ne yapılacağını yaz")
@@ -107,7 +151,10 @@ def main(argv: list[str] | None = None, now: dt.datetime | None = None,
         print("repo bilinmiyor (GITHUB_REPOSITORY ya da --repo)", file=sys.stderr)
         return 2
     isler = [(wf, lambda runs, saat=saat: gerekli(runs, now, saat), f"son {saat:g} saatte çalışmış",
-              f"{saat:g} saattir çalışmamış") for wf, saat in YEDEK.items()]
+              f"{saat:g} saattir çalışmamış") for wf, saat in YEDEK.items() if wf not in TAM_ISARET]
+    isler += [(wf, lambda runs, wf=wf, saat=saat: tam_gerekli(runs, now, saat, son_tam(wf)),
+               f"son {saat:g} saatte tam çalışmış ya da sırada", f"{saat:g} saattir tam çalışmamış")
+              for wf, saat in YEDEK.items() if wf in TAM_ISARET]
     isler += [(wf, lambda runs, z=z: haftalik_gerekli(runs, now, *z), "bu haftanın çalıştırması var",
                "bu hafta çalışmamış") for wf, z in HAFTALIK.items()]
     for wf, kontrol, tamam, neden in isler:

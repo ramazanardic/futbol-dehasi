@@ -302,6 +302,10 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     skip = {str(x) for x in dislanan or ()}
+    # Eski referanslar eşleşmeden önce elenir: yoksa ad/kaynak sırasıyla seçilen eski bir Pinnacle satırı, aynı maçın
+    # taze borsa fiyatını gölgeler ve maç tümden atlanırdı.
+    refs = [r for r in refs if (f := _parse_time(r.get("fetched_utc"))) is None
+            or (now - f).total_seconds() / 3600 <= max_age_h]
     rows = []
     for m in matches:
         if skip and str(m.get("league") or "") in skip:

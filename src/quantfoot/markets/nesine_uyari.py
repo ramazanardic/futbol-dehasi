@@ -30,6 +30,7 @@ SUPHE_EV = 0.25      # üstünde "eşleşmeyi kontrol et" notu (yanlış eşleş
 PENCERE_H = 8.0      # başlamasına bundan az kalan maçlar
 EN_YAKIN_DK = 5.0    # başlamasına bundan az kalan maç uyarılmaz (oynamaya vakit yok, oran kapanıyor)
 TAZE_DK = 20.0       # keskin fiyat bundan eskiyse kullanılmaz
+SAAT_KAYMA_DK = 2.0  # fiyat saatinin turun saatinden bu kadar ileride olması saat farkı sayılır, fiyat atılmaz
 TSI = dt.timezone(dt.timedelta(hours=3))
 _TR = str.maketrans("çğıöşüâîûÇĞİÖŞÜ", "cgiosuaiucgiosu")
 
@@ -56,11 +57,11 @@ def nd_norm(sel: Any) -> str:
 
 
 def taze(refs: Iterable[Mapping[str, Any]], now: dt.datetime, taze_dk: float = TAZE_DK) -> list[Mapping[str, Any]]:
-    """Yalnız ``taze_dk`` dakikadan yeni ve geleceğe ait fiyatlar."""
+    """Yalnız ``taze_dk`` dakikadan yeni fiyatlar (``SAAT_KAYMA_DK``'dan fazla ileri tarihli olanlar da atılır)."""
     out = []
     for r in refs:
         f = _utc(r.get("fetched_utc"))
-        if f is None or not dt.timedelta(0) <= now - f <= dt.timedelta(minutes=taze_dk):
+        if f is None or not -dt.timedelta(minutes=SAAT_KAYMA_DK) <= now - f <= dt.timedelta(minutes=taze_dk):
             continue
         out.append(r)
     return out
@@ -88,11 +89,13 @@ def _all_fair(match: Mapping[str, Any], sel: str, refs: Iterable[Mapping[str, An
 
 def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now: dt.datetime, *,
             esik: float = ESIK, pencere_h: float = PENCERE_H, taze_dk: float = TAZE_DK,
-            dislanan: Iterable[str] | None = None, gun_kullanilan: Mapping[str, float] | None = None
-            ) -> list[dict[str, Any]]:
+            dislanan: Iterable[str] | None = None, gun_kullanilan: Mapping[str, float] | None = None,
+            haric: Iterable[str] | None = None) -> list[dict[str, Any]]:
     """Uyarı adayları: eşiği her taze borsaya göre geçen seçimler, EV'ye göre azalan, miktarlı.
 
-    ``gun_kullanilan``: TSİ günü → o gün daha önce bildirilen uyarıların toplam payı (gün tavanı %10 için)."""
+    ``gun_kullanilan``: TSİ günü → o gün daha önce bildirilen uyarıların toplam payı (gün tavanı %10 için).
+    ``haric``: daha önce bildirilmiş anahtarlar (``anahtar``); miktar hesabından önce çıkarılır, yoksa payları
+    ``gun_kullanilan`` içinde ve aday olarak iki kez sayılır ve yeni uyarıların miktarı gereksiz küçülür."""
     from quantfoot.strategy import bahis_miktari as bm
 
     lo, hi = now + dt.timedelta(minutes=EN_YAKIN_DK), now + dt.timedelta(hours=pencere_h)
@@ -112,7 +115,10 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
         ev, p, _src = min(((odds * p - 1.0, p, s) for p, s in fairs), key=lambda x: x[0])
         if ev < esik:
             continue  # bir borsa farkı doğrulamıyor
-        out.append({**r, "code": b.get("code"), "fair_prob": round(p, 4), "fair_odds": round(1 / p, 3),
+        row = {**r, "code": b.get("code")}
+        if haric and anahtar(row) in haric:
+            continue
+        out.append({**row, "fair_prob": round(p, 4), "fair_odds": round(1 / p, 3),
                     "ev": round(ev, 4), "sharp_source": " + ".join(sorted({s for _p, s in fairs})),
                     "sharp_n": len(fairs)})
     out.sort(key=lambda r: -r["ev"])

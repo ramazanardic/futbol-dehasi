@@ -154,3 +154,46 @@ def test_failed_post_is_retried_next_round(tmp_path, monkeypatch):
     assert out["kayit"] == 0 and out["hata"]
     gh = FakeGH()
     assert _run(tmp_path, monkeypatch, gh)["yeni_uyari"] == 1 and len(gh.posted) == 1
+
+
+def test_live_round_reads_clock_after_fetching_prices(tmp_path, monkeypatch):
+    # Canlı turda borsa fiyatları çekildiği anın saatini taşır; tur saati çekimden önce alınırsa fiyatlar "gelecekte"
+    # kalır ve hiç uyarı çıkmazdı.
+    real = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    ko = real + dt.timedelta(hours=3)
+    esd = ko.astimezone(NU.TSI).strftime("%Y-%m-%dT%H:%M:%S")
+    fetched = real + dt.timedelta(seconds=30)  # fiyat, tur başladıktan sonra çekildi
+    live = {**_ref(fetched=fetched.isoformat()), "kickoff_utc": ko.isoformat()}
+    monkeypatch.setattr(S, "taze_fiyatlar", lambda pencere: ([live], []))
+    b = tmp_path / "b.json"
+    b.write_text(json.dumps(_payload(ko=esd)), encoding="utf-8")
+    args = S.build_parser().parse_args(["--bulten", str(b), "--kok", str(tmp_path / "led"),
+                                        "--rapor", str(tmp_path / "rap"), "--kuru"])
+    out = S.tur(args, real)
+    assert out["aday"] == 1 and out["yeni_uyari"] == 1
+
+
+def test_small_clock_skew_is_tolerated_but_future_prices_are_not():
+    ahead = _ref(fetched="2026-12-12T14:01:00+00:00")
+    assert len(NU.taze([ahead], NOW)) == 1
+    far_ahead = _ref(fetched="2026-12-12T14:10:00+00:00")
+    assert NU.taze([far_ahead], NOW) == []
+
+
+def _two_match_payload():
+    one = _payload()["sg"]["EA"][0]
+    two = {**one, "C": 202, "HN": "Beşiktaş", "AN": "Trabzonspor"}
+    return {"sg": {"EA": [one, two]}}
+
+
+def test_already_sent_alert_does_not_eat_the_day_cap_twice():
+    bulten = nd.parse_prebulten(_two_match_payload())
+    refs = [_ref(), _ref(home="Besiktas", away="Trabzonspor")]
+    rows = NU.adaylar(bulten, refs, NOW)
+    assert len(rows) == 2
+    sent_key = NU.anahtar(rows[0])
+    used = {"2026-12-12": 0.085}  # gönderilen uyarı dahil o güne yazılmış pay
+    # Gönderilen uyarı aday listesinde kalırsa kalan %1,5'i yeni uyarıyla paylaşır ve yeni miktar yarıya iner.
+    [new] = NU.adaylar(bulten, refs, NOW, gun_kullanilan=used, haric={sent_key})
+    assert NU.anahtar(new) != sent_key
+    assert new["miktar_pay"] == min(rows[1]["miktar_pay"], 0.015)
