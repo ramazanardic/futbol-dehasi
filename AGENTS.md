@@ -12,12 +12,49 @@ Temel mimari:
 
 Ayrıntılı belgeler: [docs/REHBER.md](docs/REHBER.md) · [docs/MIMARI_VE_MODELLER.md](docs/MIMARI_VE_MODELLER.md).
 
-## Maç incelemesi istendiğinde: tüm sakat ve cezalılar
+Bu dosya araçtan bağımsızdır: Claude, Codex, Gemini, Cursor, Copilot ya da elle çalışan bir kişi aynı adımları izler
+(`CLAUDE.md` ve `GEMINI.md` yalnızca buraya yönlendirir). Bir adım aracında yoksa atla ve raporda "eksik" yaz.
 
-Kullanıcı maç incelemesi/tahmini istediğinde analizden ÖNCE sakat ve cezalı listesi tazelenir (GitHub'daki `sakatlar` işi Firecrawl kredisine bağlıdır ve geç çalışabilir; bu adım ona güvenmez):
+## "Bugün oynanacak tüm maçları araştır" (ve benzeri istekler)
+
+"Bugünün maçlarını en detaylı şekilde araştır", "yarının maçlarını tara", "günün bültenini çıkar" gibi bir istek
+gelince sırayla şunu yap. Tarih belirtilmişse her komuta `--tarih YYYY-MM-DD` ekle (TSİ günü).
+
+0. Kurulum (bir kez): `pip install -c requirements-lock.txt -e .`
+1. `python scripts/gunun_maclari.py --plan` → çekilmesi gereken Transfermarkt sakat/cezalı sayfaları (dosya adı + URL).
+   Liste boşsa 3. adıma geç.
+2. Bu sayfaları aracının kendi sayfa çekme özelliğiyle çek (ör. Firecrawl bağlayıcısı: `firecrawl_scrape`,
+   `formats: ["rawHtml"]`, `proxy: "auto"`, `maxAge: 21600000`) ve bir geçici klasöre `<dosya adı>.json` (ham HTML ise
+   `.html`) olarak kaydet. Aracın sayfayı alamıyorsa atla; engeli aşmaya çalışma.
+3. `python scripts/gunun_maclari.py --html-dir <klasör>` → tek komut, her şeyi sırayla çalıştırır:
+   fiyatların güncellenmesi (`git pull`; fiyatları GitHub Actions çeker), günün maç listesi, sakatların içe aktarılması
+   ve her maça bağlanması (Transfermarkt + Premier Lig için ücretsiz FPL), Kapanış Motoru (tam maç pazarları),
+   Yarı Motoru (İY, İY/MS), Nesine değer listesi ve maç başına tercih, oran kayması, korner/kart (Model tahmini),
+   kadro haberleri. Bir adım düşerse diğerleri sürer. Rapor: `tahminler/gunluk/<tarih>/rapor.md` (+ `rapor.json`).
+   2. adım yapılamadıysa `--html-dir` olmadan çalıştır; repodaki son sakat dosyaları kullanılır.
+   İçe aktarmadan sonra `--plan` eksik oyuncusu olan kulüplerin kadro sayfalarını da listeler (oyuncu önemi:
+   GK1/golcü/CORE); onları aynı klasöre çekip 3. adımı tekrarla.
+4. Raporun "Eksik kalanlar" bölümünü kapat:
+   - "Sakat/cezalı verisi bulunamayan takımlar" için web'de güncel takım haberlerini ara; her sakat/cezalıyı kaynak ve
+     zamanla yaz, bulunamayanı "bilinmiyor" bırak, asla uydurma.
+   - Nesine bülteni okunamadıysa (Türkiye dışından kapalı olabilir) ve aracın
+     `https://bulten.nesine.com/api/bulten/getprebultenfull` JSON'unu alabiliyorsa bir dosyaya kaydet ve 3. adımı
+     `--bulten <dosya>` ile tekrarla. Alınamıyorsa tercih verme; maçları yalnız olasılıklarla göster.
+5. Kullanıcıya sade Türkçe özet ver: önce eksik kalanlar (bir satır), sonra değerli seçimler, sonra maç maç kısa
+   özet (aşağıdaki "Maç tahmini ve tercih yanıtları" kuralları geçerli). Raporun tamamını kopyalama.
+6. `data/sakatlar` değiştiyse commit et (rapor `tahminler/` altında, git'e girmez).
+
+Ek seçenekler: `--tam-dosya N` (API_FOOTBALL_KEY varsa ilk N maç için hava, hakem, form, karşılaşma geçmişi içeren tam
+maç dosyası), `--en-fazla N`, `--atla <adım ...>`, `--oran-tazele SAAT` (fiyatları yerelde çek; Türkiye'den kaynaklar
+kapalı olabilir). Kısayol: `make gunun-maclari ARGS="--html-dir /tmp/sakat"`.
+
+## Tek maç incelemesi istendiğinde: tüm sakat ve cezalılar
+
+Kullanıcı tek maç incelemesi/tahmini istediğinde analizden ÖNCE sakat ve cezalı listesi tazelenir (GitHub'daki
+`sakatlar` işi Firecrawl API kredisine bağlıdır; kredi bitince uyarı verip geçer, bu adım ona güvenmez):
 
 1. `python scripts/sakat_cek.py --plan` → bugün gereken Transfermarkt sayfaları (dosya adı + URL). Son 8 saatte çekilmiş ligler listede yoktur.
-2. Her URL'yi oturumun Firecrawl bağlayıcısıyla çek (`firecrawl_scrape`, `formats: ["rawHtml"]`, `proxy: "auto"`, `maxAge: 21600000`) ve sonucu bir geçici klasöre `<dosya adı>.json` olarak kaydet.
+2. Her URL'yi yukarıdaki 2. adımdaki gibi çek ve bir geçici klasöre `<dosya adı>.json` olarak kaydet.
 3. `python scripts/sakat_cek.py --html-dir <klasör>` → `data/sakatlar/<lig>.json`. Ardından `--plan`'ı tekrar çalıştır: kadro sayfaları (oyuncu önemi: GK1/golcü/CORE) lig dosyalarından sonra belirlenir; onları da çekip aynı komutla içe aktar.
 4. Bu ligler dışındaki takımlar (ör. Avrupa kupalarında başka liglerden rakipler) için web'de güncel takım haberlerini ara; her sakat/cezalıyı kaynak ve zamanla yaz, bulunamayanı "bilinmiyor" bırak, asla uydurma.
 5. Analizde her maç için iki takımın eksiklerini (önemiyle) göster; `data/sakatlar` değişikliklerini commit et.

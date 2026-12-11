@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+"""Günün tüm maçları: tek komutla uçtan uca araştırma ve günlük rapor.
+
+    python scripts/gunun_maclari.py                   # bugün (TSİ), repodaki en yeni veriyle
+    python scripts/gunun_maclari.py --plan            # önce çekilmesi gereken sakat sayfaları (AGENTS.md adım 1)
+    python scripts/gunun_maclari.py --html-dir DIR    # DIR'e kaydedilen sakat sayfalarını içe aktar, sonra her şey
+    python scripts/gunun_maclari.py --tarih 2026-12-12 --bulten nesine.json --git-yok
+
+Adımlar sırayla çalışır; biri başarısız olursa diğerleri devam eder ve raporun başında "Eksik kalanlar" bölümü neyin
+neden eksik kaldığını yazar:
+
+  1. guncelle       git pull (GitHub Actions'ın çektiği fiyat/sakat verisi); --oran-tazele ile yerelde hafif fiyat çekimi
+  2. mac_listesi    data/global_odds/latest/references.json -> günün başlamamış maçları (kaynaklar birleştirilir)
+  3. sakat_ice      --html-dir verildiyse sakat sayfalarını data/sakatlar/'a aktarır (scripts/sakat_cek.py)
+  4. sakatlar       her maçta iki takımın sakat/cezalıları (Transfermarkt dosyaları + Premier Lig için FPL)
+  5. kapanis        Kapanış Motoru: tam maç pazarları
+  6. yari           Yarı Motoru: İY, İY/MS, iki yarıda KG
+  7. deger          Nesine bülteni: keskin adil orana göre değerli seçimler ve maç başına tercih
+  8. oran_kaymasi   oran kayması sinyali (yalnız Bet365 fiyatı olan maçlar)
+  9. korner_kart    piyasa bilgili korner/kart modeli (Model tahmini)
+ 10. kadro_haber    doğrulanmış yeni sakat/cezalı haberleri
+ 11. tam_dosya      --tam-dosya N ve API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası (scripts/tam_analiz.py)
+ 12. rapor          tahminler/gunluk/<tarih>/rapor.md ve rapor.json
+
+Rapordaki hiçbir olasılık garanti değildir; bahis tavsiyesi değildir. Tercih yalnız gerçek bülten oranıyla verilir.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import importlib.util
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import time
+import traceback
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+TSI = dt.timezone(dt.timedelta(hours=3))
+REFS = ROOT / "data" / "global_odds" / "latest" / "references.json"
+OUT_ROOT = ROOT / "tahminler" / "gunluk"
+MIN_ODDS = 1.30
+SAME_MATCH_SIM = 0.80
+SAME_MATCH_GAP_H = 3.0
+STALE_PRICE_H = 6.0
+FD_CODE = re.compile(r"^(?:[A-Z]{1,3}\d{0,2}|[A-Z]{3})$")  # football-data lig kodu: E0, SP1, T1, ARG ...
+
+KAPANIS_SHOW = ("MS 1", "MS X", "MS 2", "2.5 Üst", "2.5 Alt", "3.5 Üst", "KG Var", "KG Yok", "Ev 1.5 Üst",
+                "Dep 1.5 Üst")
+YARI_SHOW = ("İY 1", "İY X", "İY 2", "İY 1.5 Üst", "2Y 1.5 Üst", "İki Yarıda KG Var")
+KORNER_SHOW = ("Korner 8.5 Üst", "Korner 9.5 Üst", "Korner 10.5 Üst", "Kart 3.5 Üst", "Kart 4.5 Üst")
+NESINE_TO_MOTOR = {"MS 1": "MS 1", "MS X": "MS X", "MS 2": "MS 2", "2,5 Üst": "2.5 Üst", "2,5 Alt": "2.5 Alt"}
+
+
+class Skip(Exception):
+    """Adım bilerek atlandı (girdi yok, seçenek kapalı)."""
+
+
+@dataclass
+class Stage:
+    name: str
+    status: str  # tamam | atlandı | hata
+    note: str = ""
+    seconds: float = 0.0
+
+
+@dataclass
+class Match:
+    home: str
+    away: str
+    kickoff_utc: str
+    league: str | None
+    source: str
+    x12: list[float]
+    ou25: list[float] | None
+    books_x12: dict[str, list[float]] = field(default_factory=dict)
+    fetched_utc: str | None = None
+    sources: list[str] = field(default_factory=list)
+    kapanis: dict[str, float] = field(default_factory=dict)
+    yari: dict[str, float] = field(default_factory=dict)
+    korner_kart: dict[str, float] = field(default_factory=dict)
+    oran_kaymasi: dict[str, Any] = field(default_factory=dict)
+    eksikler: dict[str, Any] = field(default_factory=dict)
+    kadro_haber: list[dict] = field(default_factory=list)
+    nesine: dict[str, float] = field(default_factory=dict)
+    tercih: dict[str, Any] = field(default_factory=dict)
+    notlar: list[str] = field(default_factory=list)
+
+    @property
+    def ko(self) -> dt.datetime:
+        return _utc(self.kickoff_utc)
+
+    @property
+    def title(self) -> str:
+        return f"{self.ko.astimezone(TSI):%H:%M} {self.home} - {self.away}"
+
+
+@dataclass
+class Ctx:
+    args: argparse.Namespace
+    now: dt.datetime
+    day: dt.date
+    refs_meta: dict[str, Any] = field(default_factory=dict)
+    matches: list[Match] = field(default_factory=list)
+    skipped_started: int = 0
+    value_rows: list[dict] = field(default_factory=list)
+    no_absence_teams: list[str] = field(default_factory=list)
+    extra: dict[str, Any] = field(default_factory=dict)
+
+
+# ---------------------------------------------------------------------------------------------------- yardımcılar
+def _utc(text: Any) -> dt.datetime:
+    d = dt.datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def _valid(odds: Any, n: int) -> bool:
+    try:
+        return len(odds) == n and all(math.isfinite(float(o)) and float(o) > 1.0 for o in odds)
+    except (TypeError, ValueError):
+        return False
+
+
+def _ou25(ref: dict) -> list[float] | None:
+    ou = ref.get("ou")
+    if isinstance(ou, list) and len(ou) == 2 and ou[0] == 2.5 and _valid(ou[1], 2):
+        return [float(x) for x in ou[1]]
+    return None
+
+
+def _rank(ref: dict) -> tuple:
+    s = str(ref.get("source") or "").lower()
+    src = 0 if "pinnacle" in s else 1 if ("betfair" in s or "borsa" in s) else 2
+    return (src, _ou25(ref) is None, -int(ref.get("n_books") or 0))
+
+
+def _fd_league(value: Any) -> str | None:
+    v = str(value or "")
+    return v if FD_CODE.match(v) else None
+
+
+def _pct(p: float | None) -> str:
+    return "-" if p is None else f"%{100 * p:.0f}"
+
+
+def _run(cmd: list[str], timeout: int = 900) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+
+
+def _load_script(name: str):
+    spec = importlib.util.spec_from_file_location(f"_script_{name}", ROOT / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
+def _need_matches(ctx: Ctx) -> None:
+    if not ctx.matches:
+        raise Skip("maç listesi boş")
+
+
+# ---------------------------------------------------------------------------------------------------- adımlar
+def st_guncelle(ctx: Ctx) -> str:
+    notes = []
+    if ctx.args.git_yok:
+        notes.append("git pull atlandı (--git-yok)")
+    else:
+        r = _run(["git", "pull", "-q", "--ff-only"], timeout=180)
+        if r.returncode != 0:
+            raise RuntimeError(f"git pull başarısız: {(r.stderr or r.stdout).strip()[:300]}")
+        notes.append("git pull tamam")
+    if ctx.args.oran_tazele:
+        r = _run([sys.executable, "scripts/fetch_global_odds.py", "--light", str(ctx.args.oran_tazele)])
+        if r.returncode != 0:
+            raise RuntimeError("yerel fiyat çekimi başarısız (Türkiye'den kaynaklar kapalı olabilir; "
+                               f"Actions verisi kullanılıyor): {(r.stderr or r.stdout).strip()[-300:]}")
+        notes.append(f"yerel hafif fiyat çekimi tamam ({ctx.args.oran_tazele} sa)")
+    return "; ".join(notes)
+
+
+def _tokens(name: str) -> set[str]:
+    from quantfoot.data.match_dossier import _norm
+
+    return {t for t in _norm(name).split() if len(t) >= 3}
+
+
+def same_match(a: dict, b: dict) -> bool:
+    """İki fiyat satırı aynı maç mı? İki taraf da benzer adlıysa evet. Başlama saati aynıysa (±5 dk) bir tarafın
+    benzer olması ve öbür tarafın ortak bir kelime taşıması yeter ("NAC" / "NAC Breda", "Admira Wacker" /
+    "FC Flyeralarm Admira")."""
+    from quantfoot.data.match_dossier import name_similarity
+
+    gap_h = abs((_utc(a["kickoff_utc"]) - _utc(b["kickoff_utc"])).total_seconds()) / 3600
+    if gap_h > SAME_MATCH_GAP_H:
+        return False
+    sh = name_similarity(str(a["home"]), str(b["home"]))
+    sa = name_similarity(str(a["away"]), str(b["away"]))
+    if min(sh, sa) >= SAME_MATCH_SIM:
+        return True
+    if gap_h > 5 / 60 or max(sh, sa) < SAME_MATCH_SIM:
+        return False
+    weak = ("home", "away")[sh >= SAME_MATCH_SIM]
+    ta, tb = _tokens(str(a[weak])), _tokens(str(b[weak]))
+    return bool(ta & tb) or (not ta or not tb) and str(a[weak]).split()[0].lower() == str(b[weak]).split()[0].lower()
+
+
+def group_references(refs: list[dict]) -> list[list[dict]]:
+    """Aynı maçın farklı kaynaklardaki fiyatlarını bir araya toplar (ad benzerliği + başlama saati)."""
+    groups: list[list[dict]] = []
+    for ref in sorted(refs, key=_rank):
+        for g in groups:
+            head = g[0]
+            if same_match(head, ref):
+                g.append(ref)
+                break
+        else:
+            groups.append([ref])
+    return groups
+
+
+def st_mac_listesi(ctx: Ctx) -> str:
+    data = json.loads(Path(ctx.args.referans).read_text(encoding="utf-8"))
+    ctx.refs_meta = {"generated_utc": data.get("generated_utc"), "full_utc": data.get("full_utc")}
+    day_refs = []
+    for ref in data.get("references") or []:
+        try:
+            ko = _utc(ref["kickoff_utc"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        if ko.astimezone(TSI).date() != ctx.day or not _valid(ref.get("x12"), 3):
+            continue
+        if ko <= ctx.now:
+            ctx.skipped_started += 1
+            continue
+        day_refs.append(ref)
+    for g in group_references(day_refs):
+        head = g[0]
+        ou = next((_ou25(r) for r in g if _ou25(r)), None)
+        league = next((_fd_league(r.get("league")) for r in g if _fd_league(r.get("league"))), None)
+        books = next((r.get("books_x12") for r in g if r.get("books_x12")), {}) or {}
+        ctx.matches.append(Match(
+            home=str(head["home"]), away=str(head["away"]), kickoff_utc=str(head["kickoff_utc"]), league=league,
+            source=str(head.get("source") or "?"), x12=[float(x) for x in head["x12"]], ou25=ou, books_x12=books,
+            fetched_utc=head.get("fetched_utc"), sources=sorted({str(r.get("source")) for r in g})))
+    ctx.matches.sort(key=lambda m: (m.ko, m.home))
+    if ctx.args.en_fazla:
+        ctx.matches = ctx.matches[: ctx.args.en_fazla]
+    age = ""
+    if ctx.refs_meta.get("generated_utc"):
+        hours = (ctx.now - _utc(ctx.refs_meta["generated_utc"])).total_seconds() / 3600
+        age = f"; fiyat dosyası {hours:.1f} sa önce üretildi" + (" (ESKİ, Actions'ı kontrol et)"
+                                                                  if hours > STALE_PRICE_H else "")
+    if not ctx.matches:
+        raise RuntimeError(f"{ctx.day} için başlamamış ve keskin fiyatı olan maç yok "
+                           f"(başlamış {ctx.skipped_started}){age}")
+    return (f"{len(ctx.matches)} maç ({len(day_refs)} fiyat satırı birleştirildi), "
+            f"başlamış {ctx.skipped_started}{age}")
+
+
+def st_sakat_ice(ctx: Ctx) -> str:
+    if not ctx.args.html_dir:
+        raise Skip("--html-dir verilmedi; repodaki data/sakatlar dosyaları kullanılıyor")
+    r = _run([sys.executable, "scripts/sakat_cek.py", "--html-dir", str(ctx.args.html_dir)])
+    out = (r.stdout or "").strip().splitlines()
+    if r.returncode not in (0, 1):
+        raise RuntimeError(f"sakat_cek çıkış {r.returncode}: {(r.stderr or '').strip()[-300:]}")
+    summary = " | ".join(line for line in out if line.startswith(("ligler", "kadro sayfası", "toplam")))
+    return summary + (" (bazı sayfalar okunamadı)" if r.returncode == 1 else "")
+
+
+def _absence_line(x: dict) -> str:
+    imp = x.get("importance") or "UNKNOWN"
+    tag = "" if imp == "UNKNOWN" else f" [{imp}]"
+    why = f" ({x['reason']})" if x.get("reason") else ""
+    return f"{x.get('name')}{tag}{why}"
+
+
+def best_team(name: str, names: dict[str, Any], min_sim: float = SAME_MATCH_SIM) -> str | None:
+    """En benzer kulüp adı. ``match_dossier.name_similarity`` kullanılır: "Al-Salt SC" ile "Real Salt Lake" gibi tek
+    ortak kelimeli farklı kulüpleri reddeder; kadın/altyapı takımlarını ana takımla eşleştirmez."""
+    from quantfoot.data.match_dossier import name_similarity
+
+    if name in names:
+        return name
+    best, score = None, 0.0
+    for n in names:
+        s = name_similarity(name, n)
+        if s > score:
+            best, score = n, s
+    return best if score >= min_sim else None
+
+
+def match_tm_clubs(home: str, away: str, tm: dict[str, dict]) -> dict[str, str | None]:
+    """Maçın iki takımı için Transfermarkt kulübü. Önce sıkı ad eşleşmesi (``best_team``); Türkçe/yerel yazım
+    farkı için ("Legia Warszawa" / "Legia Varşova") gevşek eşleşme ancak öbür takım sıkı eşleşmiş ve iki kulüp
+    aynı ligdeyse kabul edilir ("Fortuna Düsseldorf" -> "Fortuna Sittard" gibi yanlış eşleşmeleri önler)."""
+    from quantfoot.data import free_absences as fa
+
+    strict = {"ev": best_team(home, tm), "dep": best_team(away, tm)}
+    out = dict(strict)
+    for side, team, other in (("ev", home, "dep"), ("dep", away, "ev")):
+        if out[side] or not strict[other]:
+            continue
+        loose = fa._match_key(team, tm)
+        if loose and tm[loose].get("league_code") == tm[strict[other]].get("league_code"):
+            out[side] = loose
+    return out
+
+
+def st_sakatlar(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    from quantfoot.data import free_absences as fa
+
+    tm = fa.tm_cache_records(max_age_h=ctx.args.sakat_saat)
+    notes = [f"Transfermarkt: son {ctx.args.sakat_saat:g} saatte {len(tm)} kulüp"]
+    fpl: dict[str, dict] = {}
+    try:  # Premier Lig: resmî FPL verisi ücretsiz ve anahtarsız
+        fpl = fa.fetch_fpl()
+        notes.append(f"FPL: {len(fpl)} kulüp")
+    except Exception as exc:  # noqa: BLE001 - ağ yoksa Transfermarkt ile devam
+        notes.append(f"FPL okunamadı ({type(exc).__name__})")
+    missing: list[str] = []
+    for m in ctx.matches:
+        tm_keys = match_tm_clubs(m.home, m.away, tm)
+        for side, team in (("ev", m.home), ("dep", m.away)):
+            recs = [tm[k] for k in [tm_keys[side]] if k]
+            if fpl and (key := best_team(team, fpl)):
+                recs.append(fpl[key])
+            if not recs:
+                m.eksikler[side] = None
+                missing.append(team)
+                continue
+            rec = fa.merge_records(*recs) or recs[0]
+            items = [{**x, "durum": "sakat"} for x in rec.get("injuries") or []]
+            items += [{**x, "durum": "cezalı"} for x in rec.get("suspensions") or []]
+            m.eksikler[side] = {
+                "kaynak": ", ".join(sorted({str(r.get("source")) for r in recs})),
+                "liste": [f"{_absence_line(x)} – {x['durum']}" for x in items],
+                "kritik": bool(rec.get("gk1_out") or rec.get("top_scorer_out")),
+            }
+    ctx.no_absence_teams = missing
+    notes.append(f"verisi olmayan takım: {len(missing)}")
+    return "; ".join(notes)
+
+
+# 2.5 fiyatı olmayan maçta Kapanış/Yarı Motoru'nun gol pazarları yalnız MS fiyatından ve sabit bir gol ortalamasından
+# türer; ölçümde bu maçlarda gol pazarları zayıf (SISTEM_HARITASI: 2.5 fiyatı yoksa Kapanış kullanılmaz). Bu yüzden
+# o maçlarda yalnız fiyata doğrudan oturan sonuç pazarları tutulur; gol pazarı ne gösterilir ne seçilir.
+_RESULT_PREFIXES = ("MS ", "İY ", "2Y ", "İY/MS ")
+_GOAL_WORDS = ("Üst", "Alt", "KG", "Skor")
+
+
+def _result_only(probs: dict[str, float], ou25: list[float] | None) -> dict[str, float]:
+    if ou25:
+        return probs
+    return {k: v for k, v in probs.items()
+            if k.startswith(_RESULT_PREFIXES) and not any(w in k for w in _GOAL_WORDS)}
+
+
+def st_kapanis(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    from quantfoot.models.kapanis_motoru import predict_from_odds
+
+    n, no_ou = 0, 0
+    for m in ctx.matches:
+        try:
+            m.kapanis = _result_only(predict_from_odds(m.x12, m.ou25), m.ou25)
+            n += 1
+            no_ou += m.ou25 is None
+        except ValueError as exc:
+            m.notlar.append(f"Kapanış Motoru: {exc}")
+    return f"{n} maç (2.5 fiyatı olmayan {no_ou}: yalnız MS; gol pazarları gösterilmez)"
+
+
+def st_yari(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    from quantfoot.models import yari_motoru as ym
+
+    params = ym.load_params()
+    n = 0
+    for m in ctx.matches:
+        try:
+            m.yari = _result_only(ym.predict_from_odds(m.x12, m.ou25, division=m.league, params=params), m.ou25)
+            n += 1
+        except ValueError as exc:
+            m.notlar.append(f"Yarı Motoru: {exc}")
+    return f"{n} maç"
+
+
+def st_deger(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    from quantfoot.data.match_dossier import name_similarity
+    from quantfoot.markets import nesine_deger as nd
+    from quantfoot.models.kapanis_motoru import select_picks
+
+    if ctx.args.bulten:
+        payload = json.loads(Path(ctx.args.bulten).read_text(encoding="utf-8"))
+        origin = f"kayıtlı bülten {ctx.args.bulten}"
+    else:
+        payload = nd.fetch_prebulten()  # RuntimeError: rapora "hata" olarak geçer
+        origin = "Nesine canlı bülten"
+    bulten = nd.parse_prebulten(payload)
+    refs = nd.load_references(ctx.args.referans)
+    ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now)
+    paired = 0
+    for m in ctx.matches:
+        best, score = None, 0.0
+        for b in bulten:
+            if b.get("kickoff_utc") and abs((_utc(b["kickoff_utc"]) - m.ko).total_seconds()) > 3 * 3600:
+                continue
+            s = min(name_similarity(m.home, str(b.get("home") or "")), name_similarity(m.away, str(b.get("away") or "")))
+            if s > score:
+                best, score = b, s
+        if best is None or score < nd.MIN_NAME_SCORE:
+            continue
+        paired += 1
+        m.nesine = {NESINE_TO_MOTOR[k]: v for k, v in (best.get("odds") or {}).items() if k in NESINE_TO_MOTOR}
+        if m.kapanis and m.nesine:
+            picks = select_picks(m.kapanis, m.nesine, min_odds=MIN_ODDS)
+            m.tercih = {"en_guvenli": asdict(picks["en_guvenli"]) if picks["en_guvenli"] else None,
+                        "degerli": [asdict(p) for p in picks["degerli"]]}
+    return f"{origin}: {len(bulten)} maç, günün maçlarıyla eşleşen {paired}, değerli seçim {len(ctx.value_rows)}"
+
+
+def st_oran_kaymasi(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    from quantfoot.markets import oran_kaymasi as ok
+
+    targets = [m for m in ctx.matches if _valid((m.books_x12 or {}).get("B365"), 3)]
+    if not targets:
+        raise Skip("Bet365 fiyatı olan maç yok (model Bet365 ile keskin fiyat farkından öğrenir)")
+    model = ok.load("MS")
+    for m in targets:
+        X = ok.live_features(m.x12, m.books_x12, None, None, ctx.now.month)
+        m.oran_kaymasi = model.signals(X)[0]
+    return f"{len(targets)} maç"
+
+
+def st_korner_kart(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    import pandas as pd
+
+    from quantfoot.markets import korner_kart_piyasa as kk
+
+    df = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, parse_dates=["MatchDate"])
+    d = kk.prepare(df[df.MatchDate >= "2018-07-01"].dropna(subset=["FTHome"]))
+    state = kk.team_state(d)
+    last_div = dict(zip(d.HomeTeam, d.Division)) | dict(zip(d.AwayTeam, d.Division))
+    model = kk.load()
+    n, unknown = 0, 0
+    for m in ctx.matches:
+        h = best_team(m.home, state["teams"])
+        a = best_team(m.away, state["teams"])
+        if not h or not a:
+            unknown += 1
+            continue
+        div = m.league or last_div.get(h)
+        row = kk.live_row(state, h, a, div, m.x12, m.ou25)
+        probs = model.line_probs(row).iloc[0].to_dict()
+        m.korner_kart = {k: float(v) for k, v in probs.items()}
+        n += 1
+    return f"{n} maç (arşivde takımı bulunmayan {unknown})"
+
+
+def st_kadro_haber(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    from quantfoot.data.match_dossier import name_similarity
+
+    kh = _load_script("kadro_haber")
+    signals, _notes = kh.run(ctx.now, 36.0, 72.0)
+    hit = 0
+    for s in signals:
+        home, _, away = s.match.partition(" - ")
+        for m in ctx.matches:
+            if min(name_similarity(home, m.home), name_similarity(away, m.away)) >= SAME_MATCH_SIM:
+                m.kadro_haber.append({"secim": s.selection, "fiyat": s.price_prob, "haberle": s.news_prob,
+                                      "en_az_oran": s.min_odds, "durum": s.status, "haber": s.news})
+                hit += 1
+    return f"{len(signals)} sinyal, günün maçlarına düşen {hit}"
+
+
+def st_tam_dosya(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    n = ctx.args.tam_dosya
+    if not n:
+        raise Skip("--tam-dosya verilmedi")
+    if not os.environ.get("API_FOOTBALL_KEY") and not (ROOT / ".env").exists():
+        raise Skip("API_FOOTBALL_KEY yok")
+    done, failed = 0, []
+    for m in ctx.matches[:n]:
+        r = _run([sys.executable, "scripts/tam_analiz.py", "--tarih", ctx.day.isoformat(), "--ev", m.home,
+                  "--dep", m.away, "--gecmis-yok"], timeout=300)
+        if r.returncode == 0:
+            done += 1
+            m.notlar.append("tam maç dosyası: tahminler/<AI>/<tarih>/mac_dosyalari_tam/")
+        else:
+            failed.append(m.title)
+    if failed and not done:
+        raise RuntimeError(f"hiçbir maç dosyası üretilemedi ({len(failed)} deneme)")
+    return f"{done}/{min(n, len(ctx.matches))} maç dosyası"
+
+
+# ---------------------------------------------------------------------------------------------------- rapor
+def _market_row(probs: dict[str, float], names: tuple[str, ...]) -> str:
+    return " · ".join(f"{k} {_pct(probs[k])}" for k in names if k in probs)
+
+
+def render(ctx: Ctx, stages: list[Stage]) -> str:
+    lines = [f"# Günün maçları – {ctx.day:%d.%m.%Y}", ""]
+    gen = ctx.refs_meta.get("generated_utc")
+    lines.append(f"Hazırlanma: {ctx.now.astimezone(TSI):%d.%m.%Y %H:%M} TSİ · fiyat dosyası: "
+                 f"{_utc(gen).astimezone(TSI):%d.%m %H:%M} TSİ" if gen else
+                 f"Hazırlanma: {ctx.now.astimezone(TSI):%d.%m.%Y %H:%M} TSİ")
+    lines.append(f"Maç: {len(ctx.matches)} (başlamış ve atlanan: {ctx.skipped_started})")
+    lines += ["", "## Adımlar", ""]
+    for s in stages:
+        mark = {"tamam": "✓", "atlandı": "–", "hata": "✗"}[s.status]
+        lines.append(f"- {mark} **{s.name}**: {s.note or s.status}")
+    gaps = [s for s in stages if s.status != "tamam"]
+    lines += ["", "## Eksik kalanlar", ""]
+    if gaps:
+        lines += [f"- {s.name} ({s.status}): {s.note}" for s in gaps]
+    if ctx.no_absence_teams:
+        lines.append(f"- Sakat/cezalı verisi bulunamayan takımlar ({len(ctx.no_absence_teams)}): "
+                     + ", ".join(sorted(set(ctx.no_absence_teams))) + ". Güncel takım haberleri ayrıca "
+                     "aranmalı; bulunamayan \"bilinmiyor\" kalır.")
+    if not gaps and not ctx.no_absence_teams:
+        lines.append("- Yok.")
+
+    lines += ["", "## Değer listesi (Nesine oranı keskin adil oranın üstünde)", ""]
+    if any(s.name == "deger" and s.status == "tamam" for s in stages):
+        if ctx.value_rows:
+            for r in ctx.value_rows[:15]:
+                lines.append(f"- {r['home']} - {r['away']}: {r['selection']} @ {r['nesine_odds']:.2f} (adil "
+                             f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']})")
+        else:
+            lines.append("- Eşiği geçen seçim yok: Pas.")
+    else:
+        lines.append("- Bülten oranı okunamadı; değer listesi ve tercih yok.")
+
+    lines += ["", "## Maçlar", ""]
+    for m in ctx.matches:
+        lig = f" · {m.league}" if m.league else ""
+        lines.append(f"### {m.title}{lig}")
+        ou = f" · 2.5 Üst/Alt {m.ou25[0]:.2f} / {m.ou25[1]:.2f}" if m.ou25 else " · 2.5 fiyatı yok"
+        fetched = f", {_utc(m.fetched_utc).astimezone(TSI):%H:%M} TSİ" if m.fetched_utc else ""
+        lines.append(f"- Keskin fiyat ({m.source}{fetched}): MS {m.x12[0]:.2f} / {m.x12[1]:.2f} / {m.x12[2]:.2f}{ou}")
+        if m.kapanis:
+            gol = "" if m.ou25 else " (2.5 fiyatı yok: gol pazarları gösterilmiyor)"
+            lines.append(f"- Kapanış Motoru: {_market_row(m.kapanis, KAPANIS_SHOW)}{gol}")
+        if m.yari:
+            top = sorted(((k, v) for k, v in m.yari.items() if k.startswith("İY/MS")), key=lambda kv: -kv[1])[:2]
+            lines.append(f"- Yarı Motoru: {_market_row(m.yari, YARI_SHOW)} · İY/MS en olası "
+                         + ", ".join(f"{k[6:]} {_pct(v)}" for k, v in top))
+        if m.korner_kart:
+            lines.append(f"- Korner/kart (Model tahmini): beklenen korner {m.korner_kart['Beklenen korner']:.1f}, "
+                         f"kart {m.korner_kart['Beklenen kart']:.1f} · {_market_row(m.korner_kart, KORNER_SHOW)}")
+        if m.oran_kaymasi:
+            sig = ", ".join(f"{k}: {v['sinyal']}" for k, v in m.oran_kaymasi.items() if v["sinyal"] != "nötr")
+            lines.append(f"- Oran kayması: {sig or 'belirgin sinyal yok'}")
+        for side, team in (("ev", m.home), ("dep", m.away)):
+            if side not in m.eksikler:
+                continue
+            e = m.eksikler[side]
+            if e is None:
+                lines.append(f"- Eksikler {team}: bilinmiyor (veri yok)")
+            else:
+                body = "; ".join(e["liste"]) if e["liste"] else "yok"
+                lines.append(f"- Eksikler {team} ({e['kaynak']}){' ⚠ kritik' if e['kritik'] else ''}: {body}")
+        for k in m.kadro_haber:
+            lines.append(f"- Kadro haberi: {k['secim']} %{100 * k['fiyat']:.0f} → %{100 * k['haberle']:.0f} "
+                         f"({k['durum']}); " + "; ".join(k["haber"]))
+        if m.nesine:
+            offers = " · ".join(f"{k} {v:.2f}" for k, v in m.nesine.items())
+            lines.append(f"- Nesine: {offers}")
+            safest, value = m.tercih.get("en_guvenli"), m.tercih.get("degerli") or []
+            if value:
+                lines.append("- Tercih (değerli): " + "; ".join(
+                    f"{p['market']} @ {p['odds']:.2f} (olasılık {_pct(p['probability'])}, avantaj "
+                    f"%{100 * p['edge']:.1f})" for p in value))
+            elif safest:
+                lines.append(f"- Tercih: değerli seçim yok, Pas. En olası ≥{MIN_ODDS:.2f}: {safest['market']} @ "
+                             f"{safest['odds']:.2f} ({_pct(safest['probability'])}, beklenen getiri "
+                             f"%{100 * safest['edge']:.1f})")
+            else:
+                lines.append(f"- Tercih: {MIN_ODDS:.2f} ve üstü oranla seçenek yok, Pas.")
+        else:
+            lines.append("- Tercih: bülten oranı yok, öneri yok.")
+        for n in m.notlar:
+            lines.append(f"- Not: {n}")
+        lines.append("")
+    lines.append("Olasılıklar garanti değildir; bahis tavsiyesi değildir. Fiyatları maçtan önce yeniden kontrol et.")
+    return "\n".join(lines) + "\n"
+
+
+def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
+    out = Path(ctx.args.cikti) if ctx.args.cikti else OUT_ROOT / ctx.day.isoformat()
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "rapor.md").write_text(render(ctx, stages), encoding="utf-8")
+    payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
+               "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
+               "sakat_verisi_olmayan": sorted(set(ctx.no_absence_teams)), "deger_listesi": ctx.value_rows,
+               "maclar": [asdict(m) for m in ctx.matches]}
+    (out / "rapor.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    return out / "rapor.md"
+
+
+STAGES: list[tuple[str, Callable[[Ctx], str]]] = [
+    ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakat_ice", st_sakat_ice),
+    ("sakatlar", st_sakatlar), ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger),
+    ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart), ("kadro_haber", st_kadro_haber),
+    ("tam_dosya", st_tam_dosya),
+]
+
+
+def run_stages(ctx: Ctx, stages=STAGES, log=print) -> list[Stage]:
+    done: list[Stage] = []
+    for name, fn in stages:
+        if name in ctx.args.atla:
+            done.append(Stage(name, "atlandı", "--atla ile kapatıldı"))
+            continue
+        t = time.monotonic()
+        try:
+            note, status = fn(ctx) or "", "tamam"
+        except Skip as exc:
+            note, status = str(exc), "atlandı"
+        except Exception as exc:  # noqa: BLE001 - bir adım düşerse diğerleri çalışmaya devam eder
+            note, status = f"{type(exc).__name__}: {str(exc)[:240]}", "hata"
+            traceback.print_exc(file=sys.stderr)
+        done.append(Stage(name, status, note, round(time.monotonic() - t, 1)))
+        log(f"[{status:7}] {name}: {note}")
+    return done
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tarih", help="YYYY-MM-DD, TSİ (varsayılan bugün)")
+    ap.add_argument("--plan", action="store_true", help="yalnız çekilmesi gereken sakat sayfalarını yaz ve çık")
+    ap.add_argument("--html-dir", type=Path, help="kaydedilmiş Transfermarkt sayfaları (sakat_cek --html-dir)")
+    ap.add_argument("--bulten", type=Path, help="kayıtlı Nesine bülten JSON'u (verilmezse indirilir)")
+    ap.add_argument("--referans", default=str(REFS))
+    ap.add_argument("--git-yok", action="store_true", help="git pull yapma")
+    ap.add_argument("--oran-tazele", type=float, default=0, metavar="SAAT",
+                    help="yerelde fetch_global_odds --light SAAT çalıştır (Türkiye'den kaynaklar kapalı olabilir)")
+    ap.add_argument("--sakat-saat", type=float, default=36.0, help="bundan eski sakat dosyası okunmaz")
+    ap.add_argument("--tam-dosya", type=int, default=0, metavar="N", help="ilk N maç için tam maç dosyası")
+    ap.add_argument("--en-fazla", type=int, default=0, help="en fazla bu kadar maç (0 = hepsi)")
+    ap.add_argument("--atla", nargs="*", default=[], choices=[n for n, _ in STAGES], help="atlanacak adımlar")
+    ap.add_argument("--cikti", help="rapor klasörü (varsayılan tahminler/gunluk/<tarih>)")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.plan:
+        r = _run([sys.executable, "scripts/sakat_cek.py", "--plan"])
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+        return r.returncode
+    now = dt.datetime.now(dt.timezone.utc)
+    day = dt.date.fromisoformat(args.tarih) if args.tarih else now.astimezone(TSI).date()
+    ctx = Ctx(args=args, now=now, day=day)
+    stages = run_stages(ctx)
+    try:
+        path = st_rapor(ctx, stages)
+    except Exception as exc:  # noqa: BLE001
+        print(f"Rapor yazılamadı: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    bad = [s.name for s in stages if s.status == "hata"]
+    print(f"\nRapor: {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}"
+          + (f" · eksik adım: {', '.join(bad)}" if bad else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
