@@ -11,6 +11,9 @@
   z = (tutan − beklenen) / √Σp(1−p). En az ``MIN_N`` sonuçlanmış seçimde z ≤ −1,96 ya da kapanış CLV'si %95 güvenle
   eksi ise grup "tekrarlayan hata" olarak işaretlenir.
 
+Maç başına en güvenli tercih (``en_guvenli``) oynanmaz, raporda Pas yazar; motorun ve değerli seçimlerin hatasına
+karışmasın diye neden ve kalıp hesabının dışında, ayrı bir bölümde özetlenir.
+
 Kalıp bulunduğunda hiçbir kural otomatik değişmez; rapor öneri yazar, kararı insan verir. Haftalık karne
 (``haftalik_karne.py``) geçen haftanın getirisini özetler; bu dosya kayıpların nedenine bakar, aynı şeyi saymaz.
 """
@@ -30,6 +33,7 @@ MIN_N = 30            # kalıp işaretlemek için en az sonuçlanmış seçim
 Z_ESIK = -1.96        # tutan sayısı beklenenden bu kadar standart sapma aşağıdaysa kalıp
 ESKI_FIYAT_SAAT = 2.0
 UZUN_ORAN_P = 0.40
+PAS_TURLERI = ("en_guvenli",)  # değer değil, "en olası ≥1,30"; oynanmaz, hata analizine girmez
 
 NEDEN_ACIKLAMA = {
     "negatif_ev": "seçim anında keskin fiyata göre değersizdi (EV < 0)",
@@ -222,7 +226,9 @@ def _gun(kickoff: str) -> str:
 def analiz(ledger: IK.Ledger, min_n: int = MIN_N) -> dict[str, Any]:
     sec, tah, son, fiy, nes = (ledger.read(k) for k in ("secimler", "tahminler", "sonuclar", "fiyatlar", "nesine"))
     settled = IK.settle_picks(sec, tah, son, fiy)
-    rows = zenginlestir(settled, sec, tah, fiy, nes)
+    tum = zenginlestir(settled, sec, tah, fiy, nes)
+    rows = [r for r in tum if r.get("tur") not in PAS_TURLERI]
+    pas = [r for r in tum if r.get("tur") in PAS_TURLERI]
     kayip = [r for r in rows if r.get("tuttu") is False]
     neden_say = Counter(n for r in kayip for n in r["nedenler"])
     tek_neden = Counter(r["nedenler"][0] for r in kayip if len(r["nedenler"]) == 1)
@@ -243,6 +249,7 @@ def analiz(ledger: IK.Ledger, min_n: int = MIN_N) -> dict[str, Any]:
         "kaliplar": k,
         "oneriler": [oneri(x) for x in k if x["durum"] == "kalip"],
         "min_n": min_n,
+        "pas": {**grup_ozet(pas), "kayip": sum(1 for r in pas if r.get("tuttu") is False)},
     }
 
 
@@ -252,10 +259,19 @@ def render(a: Mapping[str, Any]) -> str:
          "Her saat ileri-kayit işinde yeniden üretilir (saat yazılmaz; içerik değişmezse commit olmaz). "
          "Kaynak: `data/ileri_kayit` (yalnız okunur). "
          "Hesap: `src/quantfoot/evaluation/hata_analizi.py`. Kalıp bulunsa da hiçbir kural otomatik değişmez.", ""]
+    pas = a.get("pas") or {}
+    pas_satir = []
+    if pas.get("secim"):
+        pas_satir = ["## Pas tercihleri (oynanmaz)", "",
+                     "Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta 1,30 ve üstü en olası "
+                     "seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.", "",
+                     f"Kayıtlı {pas['secim']}, sonuçlanan {pas['sonuclanan']}, tutan {pas['tutan']} (beklenen "
+                     f"{pas.get('beklenen_tutan', '–')}). Oynansaydı kâr/zarar {pas['kar']:+.2f} birim, kapanışa "
+                     f"göre CLV {_pct(pas.get('clv'), True)} ({pas.get('clv_n', 0)} seçim).", ""]
     if not t["sonuclanan"]:
-        L += ["Henüz sonuçlanmış seçim yok.", ""]
-        return "\n".join(L) + "\n"
-    L += [f"Sonuçlanan {t['sonuclanan']} seçimden {t['tutan']} tuttu; beklenen {t.get('beklenen_tutan', '–')} "
+        L += ["Henüz sonuçlanmış değerli seçim yok.", ""]
+        return "\n".join(L + pas_satir) + "\n"
+    L += [f"Sonuçlanan {t['sonuclanan']} değerli seçimden {t['tutan']} tuttu; beklenen {t.get('beklenen_tutan', '–')} "
           f"(z = {t.get('z', '–')}). Kâr/zarar {t['kar']:+.2f} birim, getiri {_pct(t.get('roi'), True)}, "
           f"kapanışa göre CLV {_pct(t.get('clv'), True)}.", ""]
     L += ["## Kayıpların nedenleri", "",
@@ -299,7 +315,7 @@ def render(a: Mapping[str, Any]) -> str:
             L.append(f"| {BOYUT_AD[k['boyut']]} | {k['deger']} | {k['sonuclanan']} | {k['tutan']} / "
                      f"{k.get('beklenen_tutan', '–')} | {k['z']} |")
         L.append("")
-    return "\n".join(L) + "\n"
+    return "\n".join(L + pas_satir) + "\n"
 
 
 def yaz(ledger: IK.Ledger, md_path: Path | str, json_path: Path | str, min_n: int = MIN_N) -> dict[str, Any]:
