@@ -211,7 +211,7 @@ def test_out_of_credits_stops_after_the_first_request(tmp_path, monkeypatch, cap
     monkeypatch.setattr(SC, "upcoming_teams", lambda: set())
     monkeypatch.setattr(SC, "fetch_league", fake_fetch)
     monkeypatch.setattr(sys, "argv", ["sakat_cek.py", "--lig", "TR1", "GB1", "ES1"])
-    assert SC.main() == 0
+    assert SC.main() == 3
     assert calls == ["TR1"]
     assert "402" in capsys.readouterr().out
 

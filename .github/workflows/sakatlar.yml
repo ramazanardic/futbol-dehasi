@@ -41,6 +41,7 @@ jobs:
       - name: Install
         run: pip install -e .
       - name: Fetch injuries
+        id: refresh
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           LIG: ${{ github.event.inputs.lig }}
@@ -48,6 +49,7 @@ jobs:
           if [[ -n "$LIG" && ! "$LIG" =~ ^[A-Z0-9\ ]+$ ]]; then echo "Invalid league codes" >&2; exit 2; fi
           if [ -n "$LIG" ]; then python scripts/sakat_cek.py --lig $LIG; else python scripts/sakat_cek.py; fi
       - name: Commit data
+        if: "!cancelled() && (steps.refresh.outcome == 'success' || steps.refresh.outcome == 'failure')"
         run: |
           git config user.name "sakatlar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

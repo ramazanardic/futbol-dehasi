@@ -176,7 +176,7 @@ def parse_espn_league_events(
         a_form = away.get("form")
 
         status_type = ((comp.get("status") or {}).get("type") or {})
-        state = str(status_type.get("state") or "pre").lower()
+        state = str(status_type.get("state") or "unknown").lower()
         status_label = str(status_type.get("shortDetail") or status_type.get("description") or "")
         h_score = home.get("score")
         a_score = away.get("score")
@@ -238,6 +238,7 @@ def parse_espn_league_events(
                 "market_edge_1x2": forecast["market_edge_1x2"],
                 "lineup_adjustment": forecast["lineup_adjustment"],
                 "over_under": forecast["markets"]["over_under"],
+                "ht_ft": forecast["markets"].get("ht_ft"),
                 "btts": forecast["markets"]["btts"],
                 "asian_handicap_home": forecast["markets"]["asian_handicap_home"],
                 "top_scores": forecast["markets"]["top_scores"][:5],

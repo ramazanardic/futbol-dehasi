@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -16,6 +17,11 @@ from quantfoot.evaluation.daily_clv_loop import DailyCalibrationLoop, compute_cl
 
 
 class TestDailyCalibrationCLVLoop(unittest.TestCase):
+    def setUp(self):
+        clock = patch("quantfoot.evaluation.daily_clv_loop._utc_now_iso", return_value="2026-11-01T00:00:00Z")
+        self.clock = clock.start()
+        self.addCleanup(clock.stop)
+
     def test_compute_clv_1x2_positive_when_closing_moves_toward_model_pick(self) -> None:
         # Opening sharp odds imply ~45% home, model estimates 55% home, closing sharp shortens toward home (~52%)
         clv = compute_clv_1x2(
@@ -42,6 +48,7 @@ class TestDailyCalibrationCLVLoop(unittest.TestCase):
             rec = loop.record_forecast(
                 match_id="m-101",
                 date="2026-12-09",
+                kickoff_utc="2026-12-09T20:00:00Z",
                 league="Premier League",
                 home="Arsenal",
                 away="Chelsea",
@@ -58,6 +65,7 @@ class TestDailyCalibrationCLVLoop(unittest.TestCase):
             rec2 = loop.record_forecast(
                 match_id="m-101",
                 date="2026-12-09",
+                kickoff_utc="2026-12-09T20:00:00Z",
                 league="Premier League",
                 home="Arsenal",
                 away="Chelsea",
@@ -66,6 +74,9 @@ class TestDailyCalibrationCLVLoop(unittest.TestCase):
             )
             self.assertEqual(rec2["opening_sharp_odds"], [1.9, 3.6, 4.2])
             self.assertEqual(rec2["recorded_at_utc"], rec["recorded_at_utc"])
+
+            self.assertEqual(rec2["model_1x2"], rec["model_1x2"])
+            self.assertEqual(rec2["revisions"][0]["model_1x2"]["home"], 0.58)
 
             # Closing odds -> positive CLV
             upd = loop.update_closing_odds("m-101", [1.74, 3.85, 4.85])
@@ -96,6 +107,7 @@ class TestDailyCalibrationCLVLoop(unittest.TestCase):
             loop.record_forecast(
                 match_id="small-1",
                 date="2026-12-01",
+                kickoff_utc="2026-12-01T20:00:00Z",
                 league="Test",
                 home="A",
                 away="B",
@@ -129,6 +141,7 @@ class TestDailyCalibrationCLVLoop(unittest.TestCase):
                 loop.record_forecast(
                     match_id=mid,
                     date=f"2026-11-{(idx % 28) + 1:02d}",
+                    kickoff_utc=f"2026-11-{(idx % 28) + 1:02d}T20:00:00Z",
                     league="Test League",
                     home=f"H{idx}",
                     away=f"A{idx}",
@@ -157,6 +170,7 @@ class TestDailyCalibrationCLVLoop(unittest.TestCase):
             loop.record_forecast(
                 match_id="cli-1",
                 date="2026-12-09",
+                kickoff_utc="2026-12-09T20:00:00Z",
                 league="Super Lig",
                 home="Galatasaray",
                 away="Fenerbahce",
@@ -194,3 +208,42 @@ class TestDailyCalibrationCLVLoop(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_live_recording_excludes_started_and_unverified_fixtures(tmp_path, monkeypatch, capsys):
+    import gunluk_kalibrasyon_dongusu as runner
+
+    forecast = {"1x2": {"home": .5, "draw": .3, "away": .2}}
+    future = "2026-12-11T12:00:00+00:00"
+    now = "2026-12-11T12:00:00+03:00"
+    monkeypatch.setattr("quantfoot.evaluation.daily_clv_loop._utc_now_iso", lambda: now)
+    fixtures = [
+        {"id": str(i), "state": phase, "kickoff_utc": kickoff, "forecast": forecast}
+        for i, (phase, kickoff) in enumerate([
+            ("pre", future), ("in", future), ("post", future), ("pre", now),
+            ("pre", "2026-12-11T08:59:00Z"), ("pre", None), ("pre", "invalid"),
+            ("pre", "2026-12-11T14:00:00"), ("unknown", future)])
+    ]
+    monkeypatch.setattr(runner, "fetch_live_fixtures", lambda date_iso: {"fixtures": fixtures})
+    path = tmp_path / "ledger"
+    runner.main(["--record-live", "--ledger", str(path)])
+    result = json.loads(capsys.readouterr().out)
+    assert result["recorded_live"] == 1 and result["skipped_outside_prematch"] == 8
+    assert json.loads(path.read_text())["match_id"] == "0"
+
+
+def test_closed_forecast_is_immutable(tmp_path, monkeypatch):
+    import pytest
+    from quantfoot.evaluation.daily_clv_loop import ForecastWindowClosed
+
+    monkeypatch.setattr("quantfoot.evaluation.daily_clv_loop._utc_now_iso", lambda: "2026-12-11T09:00:00Z")
+    ledger = tmp_path / "records.jsonl"
+    loop = DailyCalibrationLoop(ledger_path=ledger)
+    args = dict(match_id="m", date="2026-12-11", home="A", away="B", league="E0",
+                kickoff_utc="2026-12-11T12:00:00Z")
+    loop.record_forecast(**args, model_1x2=[.5,.3,.2])
+    loop.settle_result("m", 2, 0)
+    before = ledger.read_bytes()
+    with pytest.raises(ForecastWindowClosed):
+        loop.record_forecast(**args, model_1x2=[.9,.05,.05])
+    assert ledger.read_bytes() == before

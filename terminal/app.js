@@ -600,6 +600,9 @@ function applyLiveFixtures(payload) {
       { name: "2,5 Üst", family: "Alt/Üst", p: probability(ou["2.5"]?.over), odds: null },
       { name: "2,5 Alt", family: "Alt/Üst", p: probability(ou["2.5"]?.under), odds: null },
       { name: "3,5 Alt", family: "Alt/Üst", p: probability(ou["3.5"]?.under), odds: null },
+      ...Object.entries(fc.ht_ft || {}).map(([selection, value]) => ({
+        name: "İY/MS " + selection, family: "İY/MS", p: probability(value), odds: null
+      })),
     ].filter(x => x.p !== null);
     const top = topFamilies(other);
     const mc = fc.model_components || {};

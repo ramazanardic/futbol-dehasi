@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data.live_fixtures import fetch_live_fixtures  # noqa: E402
-from quantfoot.evaluation.daily_clv_loop import DailyCalibrationLoop  # noqa: E402
+from quantfoot.evaluation.daily_clv_loop import DailyCalibrationLoop, ForecastWindowClosed  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -50,23 +50,33 @@ def main(argv: list[str] | None = None) -> int:
     if args.record_live:
         live = fetch_live_fixtures(date_iso=args.date)
         recorded = 0
+        skipped = 0
         for f in live.get("fixtures", []):
+            if f.get("state") != "pre":
+                skipped += 1
+                continue
             fc = f.get("forecast") or {}
             c1 = fc.get("1x2")
             if not c1:
                 continue
-            loop.record_forecast(
-                match_id=str(f.get("id") or f"{live.get('date')}_{f.get('home_team')}_{f.get('away_team')}"),
-                date=str(live.get("date") or ""),
-                league=str(f.get("league") or "Global"),
-                home=str(f.get("home_team") or ""),
-                away=str(f.get("away_team") or ""),
-                model_1x2=c1,
-                fundamental_1x2=fc.get("fundamental_1x2"),
-                components=fc.get("model_components"),
-                opening_sharp_odds=f.get("sharp_1x2_odds"),
-            )
+            try:
+                loop.record_forecast(
+                    match_id=str(f.get("id") or f"{live.get('date')}_{f.get('home_team')}_{f.get('away_team')}"),
+                    kickoff_utc=f.get("kickoff_utc"),
+                    date=str(live.get("date") or ""),
+                    league=str(f.get("league") or "Global"),
+                    home=str(f.get("home_team") or ""),
+                    away=str(f.get("away_team") or ""),
+                    model_1x2=c1,
+                    fundamental_1x2=fc.get("fundamental_1x2"),
+                    components=fc.get("model_components"),
+                    opening_sharp_odds=f.get("sharp_1x2_odds"),
+                )
+            except ForecastWindowClosed:
+                skipped += 1
+                continue
             recorded += 1
+        out["skipped_outside_prematch"] = skipped
         out["recorded_live"] = recorded
 
     if args.closing_odds:

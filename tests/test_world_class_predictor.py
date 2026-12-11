@@ -422,6 +422,8 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         f = parsed[0]
         self.assertEqual(f["home_team"], "Arsenal")
         self.assertGreater(f["forecast"]["1x2"]["home"], 0.60)
+        self.assertEqual(len(f["forecast"]["ht_ft"]), 9)
+        self.assertAlmostEqual(sum(f["forecast"]["ht_ft"].values()), 1, places=4)
         self.assertIsNotNone(f["sharp_1x2_odds"])
 
     def test_algorithm_audit_regressions(self) -> None:

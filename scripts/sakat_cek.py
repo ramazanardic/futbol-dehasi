@@ -280,11 +280,8 @@ def main() -> int:
             d = fetch_league(code, key, get)
         except requests.HTTPError as exc:
             if exc.response is not None and exc.response.status_code == 402:
-                # Out of Firecrawl credits: every further request fails the same way. Stop without a red run on
-                # each global-odds refresh; the engine ignores league files older than 36 h, so nothing stale is used.
-                print("::warning title=sakatlar::Firecrawl kredisi bitti (402); sakat verisi güncellenmedi. "
-                      "FIRECRAWL_API_KEY için kredi/yeni anahtar gerekiyor.")
-                return 0
+                print(f"::error title=sakatlar::Firecrawl kredisi bitti (402); {code} ve kalan ligler yenilenemedi.")
+                return 3
             failed.append(code)
             print(f"{code}: HATA {type(exc).__name__}: {exc}")
             continue
@@ -309,6 +306,12 @@ def main() -> int:
     for cid in squads:
         try:
             d = fetch_squad(cid, key, get)
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 402:
+                print(f"::error title=sakatlar::Firecrawl kredisi bitti (402); kadro {cid} ve kalan kadrolar yenilenemedi.")
+                return 3
+            print(f"kadro {cid}: HATA {exc}")
+            continue
         except Exception as exc:  # noqa: BLE001
             print(f"kadro {cid}: HATA {type(exc).__name__}: {exc}")
             continue
@@ -318,7 +321,7 @@ def main() -> int:
             (SQUAD_DIR / f"{cid}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"kadro sayfası {n_ok}/{len(squads)}")
     print(f"toplam kredi {total:g}; başarısız: {' '.join(failed) or '-'}")
-    return 1 if codes and len(failed) == len(codes) else 0
+    return 1 if failed or n_ok < len(squads) else 0
 
 
 if __name__ == "__main__":

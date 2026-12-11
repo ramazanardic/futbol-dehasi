@@ -10,6 +10,7 @@ evidence improves accuracy.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from functools import wraps
 import datetime as dt
 import json
 import math
@@ -149,6 +150,21 @@ class CLVRecord:
         return asdict(self)
 
 
+class ForecastWindowClosed(ValueError):
+    """The fixture cannot accept a verified pre-match forecast."""
+
+
+def _ledger_write(method):
+    @wraps(method)
+    def locked(self, *args, **kwargs):
+        from filelock import FileLock
+
+        self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        with FileLock(str(self.ledger_path) + ".lock"):
+            return method(self, *args, **kwargs)
+    return locked
+
+
 class DailyCalibrationLoop:
     """Append-safe JSONL ledger & conservative auto-recalibration engine."""
 
@@ -213,11 +229,13 @@ class DailyCalibrationLoop:
         tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         tmp.replace(self.state_path)
 
+    @_ledger_write
     def record_forecast(
         self,
         *,
         match_id: str,
         date: str,
+        kickoff_utc: str,
         league: str,
         home: str,
         away: str,
@@ -249,36 +267,48 @@ class DailyCalibrationLoop:
 
         records = self.load_records()
         existing = records.get(mid)
+        now = _utc_now_iso()
+        if existing and (existing.get("settled_at_utc") or existing.get("metrics")
+                         or existing.get("closing_sharp_odds")):
+            raise ForecastWindowClosed("Forecast already closed")
+        for value in (kickoff_utc, (existing or {}).get("kickoff_utc", kickoff_utc)):
+            try:
+                kickoff = dt.datetime.fromisoformat(value)
+            except (ValueError, TypeError) as exc:
+                raise ForecastWindowClosed("Missing or invalid kickoff") from exc
+            if kickoff.tzinfo is None or kickoff <= dt.datetime.fromisoformat(now):
+                raise ForecastWindowClosed("Pre-match recording requires a future zoned kickoff")
         rec = CLVRecord(
             match_id=mid,
             date=str(date).strip()[:10],
             league=str(league).strip()[:80],
             home=str(home).strip()[:80],
             away=str(away).strip()[:80],
-            recorded_at_utc=existing["recorded_at_utc"] if existing and existing.get("recorded_at_utc") else _utc_now_iso(),
+            recorded_at_utc=now,
             model_1x2={"home": round(p_mod[0], 5), "draw": round(p_mod[1], 5), "away": round(p_mod[2], 5)},
-            fundamental_1x2=(
-                {"home": round(p_fund[0], 5), "draw": round(p_fund[1], 5), "away": round(p_fund[2], 5)}
-                if p_fund is not None
-                else (existing.get("fundamental_1x2") if existing else None)
-            ),
-            components=clean_components or (existing.get("components") if existing else None),
-            opening_sharp_odds=(
-                existing["opening_sharp_odds"]
-                if existing and existing.get("opening_sharp_odds")
-                else clean_open
-            ),
-            closing_sharp_odds=existing.get("closing_sharp_odds") if existing else None,
-            clv=existing.get("clv") if existing else None,
-            home_goals=existing.get("home_goals") if existing else None,
-            away_goals=existing.get("away_goals") if existing else None,
-            settled_at_utc=existing.get("settled_at_utc") if existing else None,
-            metrics=existing.get("metrics") if existing else None,
+            fundamental_1x2=({k: round(p, 5) for k, p in zip(("home", "draw", "away"), p_fund)}
+                             if p_fund is not None else None),
+            components=clean_components or None,
+            opening_sharp_odds=clean_open,
         ).to_dict()
+        rec["kickoff_utc"] = kickoff_utc
+        if existing:
+            snapshot = {"model_1x2": rec["model_1x2"], "components": rec["components"],
+                        "fundamental_1x2": rec["fundamental_1x2"], "observed_odds": clean_open,
+                        "kickoff_utc": kickoff_utc}
+            revisions = existing.setdefault("revisions", [])
+            previous = revisions[-1] if revisions else {
+                **existing, "observed_odds": existing.get("opening_sharp_odds")
+            }
+            if all(previous.get(k) == v for k, v in snapshot.items()):
+                return existing
+            revisions.append({**snapshot, "recorded_at_utc": now})
+            rec = existing
         records[mid] = rec
         self._save_records(records)
         return rec
 
+    @_ledger_write
     def update_closing_odds(self, match_id: str, closing_sharp_odds: Sequence[float]) -> dict[str, Any]:
         mid = str(match_id).strip()
         records = self.load_records()
@@ -295,6 +325,7 @@ class DailyCalibrationLoop:
         self._save_records(records)
         return rec
 
+    @_ledger_write
     def settle_result(self, match_id: str, home_goals: int, away_goals: int) -> dict[str, Any]:
         mid = str(match_id).strip()
         if isinstance(home_goals, bool) or isinstance(away_goals, bool):
