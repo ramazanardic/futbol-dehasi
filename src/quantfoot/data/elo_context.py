@@ -1,4 +1,4 @@
-"""Live Cross-League ClubElo Bridge & Local Squad Injury/Suspension Context.
+"""Live Cross-League ClubElo Bridge.
 
 Pure Python standard library (zero external runtime dependencies):
 1. Fetches daily cross-league ClubElo ratings exclusively from the allowlisted
@@ -6,9 +6,6 @@ Pure Python standard library (zero external runtime dependencies):
    and graceful offline fallback.
 2. Resolves team names across Open-Matchday, ESPN, Football-Data, and Transfermarkt
    using Unicode folding, club-affix normalization, and curated European aliases.
-3. Loads verified local injury & suspension snapshots from ``data/sakatlar/*.json``
-   (strictly path-confined) and maps absent players into calibrated ``PlayerImpact``
-   records for ``compute_lineup_adjustments``.
 """
 
 from __future__ import annotations
@@ -20,13 +17,13 @@ import json
 from pathlib import Path
 import re
 import time
-from typing import Any, Mapping
+from typing import Mapping
 import unicodedata
 from urllib.error import URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from quantfoot.data.shot_xg_lineup import PlayerImpact, parse_clubelo_csv
+from quantfoot.data.shot_xg_lineup import parse_clubelo_csv
 
 CLUBELO_HOST = "api.clubelo.com"
 USER_AGENT = "QuantFoot-Pro/4.1 (+https://api.clubelo.com)"
@@ -36,72 +33,6 @@ _CLUBELO_CACHE: dict[str, tuple[float, dict[str, float]]] = {}
 _CLUBELO_TTL_SECONDS = 6 * 3600
 _CLUBELO_FAIL_UNTIL: float = 0.0
 _CLUBELO_FAIL_COOLDOWN = 600.0
-
-_SAKATLAR_CACHE: dict[str, tuple[float, dict[str, list[dict[str, Any]]]]] = {}
-
-# Map Open-Matchday / ESPN league prefixes to Transfermarkt data/sakatlar codes
-LEAGUE_TO_SAKATLAR_CODE: dict[str, str] = {
-    "ENG_1": "GB1",
-    "ENG_2": "GB2",
-    "ENG_3": "GB3",
-    "ESP_1": "ES1",
-    "ESP_2": "ES2",
-    "ITA_1": "IT1",
-    "ITA_2": "IT2",
-    "GER_1": "L1",
-    "GER_2": "L2",
-    "FRA_1": "FR1",
-    "FRA_2": "FR2",
-    "TUR_1": "TR1",
-    "TUR_2": "TR2",
-    "NED_1": "NL1",
-    "NED_2": "NL2",
-    "POR_1": "PO1",
-    "BEL_1": "BE1",
-    "AUT_1": "A1",
-    "GRE_1": "GR1",
-    "DEN_1": "DK1",
-    "NOR_1": "NO1",
-    "SWE_1": "SE1",
-    "SCO_1": "SC1",
-    "SUI_1": "C1",
-    "POL_1": "PL1",
-    "RUS_1": "RU1",
-    "BRA_1": "BRA1",
-    "ARG_1": "AR1N",
-    "USA_1": "MLS1",
-    "JPN_1": "JAP1",
-    "eng.1": "GB1",
-    "eng.2": "GB2",
-    "eng.3": "GB3",
-    "esp.1": "ES1",
-    "esp.2": "ES2",
-    "ita.1": "IT1",
-    "ita.2": "IT2",
-    "ger.1": "L1",
-    "ger.2": "L2",
-    "fra.1": "FR1",
-    "fra.2": "FR2",
-    "tur.1": "TR1",
-    "tur.2": "TR2",
-    "ned.1": "NL1",
-    "ned.2": "NL2",
-    "por.1": "PO1",
-    "bel.1": "BE1",
-    "aut.1": "A1",
-    "gre.1": "GR1",
-    "den.1": "DK1",
-    "nor.1": "NO1",
-    "swe.1": "SE1",
-    "sco.1": "SC1",
-    "sui.1": "C1",
-    "pol.1": "PL1",
-    "rus.1": "RU1",
-    "bra.1": "BRA1",
-    "arg.1": "AR1N",
-    "usa.1": "MLS1",
-    "jpn.1": "JAP1",
-}
 
 # Canonical normalized key -> ClubElo club key (lowercase)
 CLUBELO_ALIASES: dict[str, str] = {
@@ -935,224 +866,3 @@ def resolve_clubelo_rating(
             return matches[0]
 
     return None
-
-
-# ── Local Transfermarkt Injury / Suspension Context (data/sakatlar/*.json) ────
-
-def _map_tm_position(pos_raw: str, *, is_gk: bool = False) -> str:
-    if is_gk:
-        return "GK"
-    p = normalize_team_key(pos_raw)
-    if any(k in p for k in ("kaleci", "goalkeeper", "keeper", "gk")):
-        return "GK"
-    if any(k in p for k in ("stoper", "centre back", "center back", "central defender", "cb")):
-        return "CB"
-    if any(k in p for k in ("sag bek", "sol bek", "right back", "left back", "full back", "wing back", "fb")):
-        return "FB"
-    if any(k in p for k in ("on libero", "defensive midfield", "holding midfield", "dm")):
-        return "DM"
-    if any(k in p for k in ("on numara", "attacking midfield", "am")):
-        return "AM"
-    if any(k in p for k in ("kanat", "winger", "right midfield", "left midfield", "lw", "rw")):
-        return "W"
-    if any(k in p for k in ("santrafor", "centre forward", "center forward", "striker", "second striker", "forvet", "st", "cf")):
-        return "ST"
-    if any(k in p for k in ("orta saha", "midfield", "cm")):
-        return "CM"
-    return "CM"
-
-
-def _estimate_impact_from_mv(mv_eur: float | None, *, top5_league: bool) -> tuple[float, float]:
-    """Convert market value (EUR) into bounded (minutes_share, importance) priors."""
-    mv = float(mv_eur or 0.0)
-    scale = 1.0 if top5_league else 0.35
-    if mv <= 0.0:
-        return 0.55, 0.78
-    if mv >= 25_000_000 * scale:
-        return 0.88, 1.38
-    if mv >= 10_000_000 * scale:
-        return 0.80, 1.18
-    if mv >= 3_000_000 * scale:
-        return 0.70, 0.98
-    if mv >= 1_000_000 * scale:
-        return 0.55, 0.78
-    return 0.35, 0.52
-
-
-def _default_sakatlar_dir() -> Path:
-    return Path(__file__).resolve().parents[3] / "data" / "sakatlar"
-
-
-def _safe_sakatlar_files(data_dir: Path, league_code: str | None = None) -> list[Path]:
-    base = data_dir.resolve()
-    if not base.exists() or not base.is_dir():
-        return []
-    files: list[Path] = []
-    if league_code:
-        safe_code = re.sub(r"[^A-Za-z0-9_]", "", league_code)
-        cand = (base / f"{safe_code}.json").resolve()
-        if cand.parent == base and cand.is_file():
-            return [cand]
-    for p in sorted(base.glob("*.json")):
-        rp = p.resolve()
-        if rp.parent == base and rp.is_file():
-            files.append(rp)
-    return files
-
-
-def _load_sakatlar_index(data_dir: Path, league_code: str | None = None) -> dict[str, list[dict[str, Any]]]:
-    """Load and cache normalized club_key -> list of raw injury/suspension dicts."""
-    files = _safe_sakatlar_files(data_dir, league_code=league_code)
-    if not files:
-        return {}
-    cache_key = f"{data_dir.resolve()}::{league_code or 'ALL'}"
-    latest_mtime = max(f.stat().st_mtime for f in files)
-    cached = _SAKATLAR_CACHE.get(cache_key)
-    if cached and cached[0] == latest_mtime:
-        return cached[1]
-
-    top5_codes = {"GB1", "ES1", "IT1", "L1", "FR1"}
-    club_absences: dict[str, list[dict[str, Any]]] = {}
-
-    for fp in files:
-        try:
-            payload = json.loads(fp.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if not isinstance(payload, dict):
-            continue
-        file_code = fp.stem.upper()
-        is_top5 = file_code in top5_codes
-        clubs = payload.get("clubs") or {}
-        injuries = payload.get("injuries") or {}
-        suspensions = payload.get("suspensions") or {}
-
-        for cid, info in clubs.items():
-            if not isinstance(info, dict):
-                continue
-            cname = str(info.get("name") or "").strip()
-            if not cname:
-                continue
-            nk = normalize_team_key(cname)
-            sk = _strip_affixes(nk)
-            entries: list[dict[str, Any]] = []
-            seen_names: set[str] = set()
-
-            for status_label, bucket in (("injured", injuries.get(str(cid)) or []), ("suspended", suspensions.get(str(cid)) or [])):
-                for row in bucket:
-                    if not isinstance(row, dict):
-                        continue
-                    pname = str(row.get("name") or "").strip()
-                    if not pname:
-                        continue
-                    reason = str(row.get("reason") or "")
-                    # Skip non-registered fringe players with no market value
-                    if "oynama izni yok" in reason.lower() and not row.get("mv_eur"):
-                        continue
-                    pnorm = normalize_team_key(pname)
-                    if pnorm in seen_names:
-                        continue
-                    seen_names.add(pnorm)
-                    entries.append({
-                        "name": pname,
-                        "pos": str(row.get("pos") or ""),
-                        "is_gk": bool(row.get("is_gk")),
-                        "mv_eur": row.get("mv_eur"),
-                        "status": status_label,
-                        "reason": reason,
-                        "is_top5": is_top5,
-                    })
-
-            if entries:
-                club_absences[nk] = entries
-                if sk and sk not in club_absences:
-                    club_absences[sk] = entries
-                # Also register alias target if any
-                alias = CLUBELO_ALIASES.get(nk) or CLUBELO_ALIASES.get(sk)
-                if alias and alias not in club_absences:
-                    club_absences[alias] = entries
-
-    _SAKATLAR_CACHE[cache_key] = (latest_mtime, club_absences)
-    return club_absences
-
-
-def resolve_tm_code_for_league(league_id: str | None) -> str | None:
-    """Resolve an Open-Matchday or ESPN league code (e.g. ``ENG_1_premier-league``) to a ``data/sakatlar`` code."""
-    if not league_id:
-        return None
-    raw = str(league_id).strip()
-    if raw in LEAGUE_TO_SAKATLAR_CODE:
-        return LEAGUE_TO_SAKATLAR_CODE[raw]
-    parts = raw.split("_")
-    if len(parts) >= 2:
-        prefix = f"{parts[0].upper()}_{parts[1]}"
-        if prefix in LEAGUE_TO_SAKATLAR_CODE:
-            return LEAGUE_TO_SAKATLAR_CODE[prefix]
-    return None
-
-
-def load_local_absences(
-    team_name: str,
-    *,
-    league_id: str | None = None,
-    data_dir: Path | None = None,
-    max_players: int = 6,
-) -> tuple[PlayerImpact, ...]:
-    """Load verified injured/suspended squad members for ``team_name`` from ``data/sakatlar/``.
-
-    Returns an empty tuple if no local snapshot matches the club.
-    """
-    if not team_name:
-        return ()
-    sdir = data_dir if data_dir is not None else _default_sakatlar_dir()
-    tm_code = resolve_tm_code_for_league(league_id)
-
-    # Try league-specific file first (fast), then fall back to cross-league index (UEFA matches)
-    index = _load_sakatlar_index(sdir, league_code=tm_code) if tm_code else {}
-    entries = _lookup_club_entries(team_name, index)
-    if not entries:
-        all_index = _load_sakatlar_index(sdir, league_code=None)
-        entries = _lookup_club_entries(team_name, all_index)
-    if not entries:
-        return ()
-
-    impacts: list[tuple[float, PlayerImpact]] = []
-    for row in entries:
-        pos = _map_tm_position(row["pos"], is_gk=row["is_gk"])
-        share, imp = _estimate_impact_from_mv(row.get("mv_eur"), top5_league=bool(row.get("is_top5")))
-        score = share * imp * (1.25 if pos in ("GK", "ST", "CB") else 1.0)
-        impacts.append((
-            score,
-            PlayerImpact(
-                name=row["name"],
-                position=pos,
-                status=row["status"],
-                minutes_share=share,
-                xg_xa_per90=0.35 if pos in ("ST", "W", "AM") and imp >= 1.15 else 0.0,
-                importance=imp,
-            ),
-        ))
-
-    impacts.sort(key=lambda x: x[0], reverse=True)
-    return tuple(p for _, p in impacts[: max(1, int(max_players))])
-
-
-def _lookup_club_entries(team_name: str, index: Mapping[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
-    if not index:
-        return []
-    norm = normalize_team_key(team_name)
-    stripped = _strip_affixes(norm)
-    alias = CLUBELO_ALIASES.get(norm) or CLUBELO_ALIASES.get(stripped)
-    for key in (norm, stripped, alias):
-        if key and key in index:
-            return index[key]
-    compact = stripped.replace(" ", "")
-    for k, v in index.items():
-        if k.replace(" ", "") == compact and compact:
-            return v
-    tokens = [t for t in stripped.split() if len(t) >= 4]
-    if tokens:
-        matches = [v for k, v in index.items() if all(tok in k.split() for tok in tokens)]
-        if len(matches) == 1:
-            return matches[0]
-    return []

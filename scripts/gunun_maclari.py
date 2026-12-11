@@ -14,17 +14,16 @@ neden eksik kaldığını yazar. Rapor yine yazılır ama komut 1 koduyla çıka
 
   1. guncelle       git pull (GitHub Actions'ın çektiği fiyat verisi); --oran-tazele ile yerelde hafif fiyat çekimi
   2. mac_listesi    data/global_odds/latest/references.json -> günün başlamamış maçları (kaynaklar birleştirilir)
-  3. sakatlar       repodaki son sakat/cezalı kayıtları (Transfermarkt dosyaları + Premier Lig için FPL); yalnız ön bilgi
+  3. sakatlar       Premier Lig maçlarında FPL'nin sakat/cezalı listesi (ücretsiz, canlı); öbür ligler web araştırmasından
   4. kapanis        Kapanış Motoru: tam maç pazarları
   5. yari           Yarı Motoru: İY, İY/MS, iki yarıda KG
   6. deger          Nesine bülteni: keskin adil orana göre değerli seçimler ve maç başına tercih
   7. oran_kaymasi   oran kayması sinyali (yalnız Bet365 fiyatı olan maçlar)
   8. korner_kart    piyasa bilgili korner/kart modeli (Model tahmini)
-  9. kadro_haber    doğrulanmış yeni sakat/cezalı haberleri
- 10. arastirma      arastirma.json'daki web araştırmasını maçlara bağlar; boş başlıkları sayar
- 11. eleme          fiyatı eski maçın tercihini ve araştırmanın ters düştüğü seçimleri çıkarır
- 12. tam_dosya      --tam-dosya N ve API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası (scripts/tam_analiz.py)
- 13. rapor          rapor.md + rapor.json; arastirma.json yoksa ya da yeni maç varsa şablonu yazar/tamamlar
+  9. arastirma      arastirma.json'daki web araştırmasını maçlara bağlar; boş başlıkları sayar
+ 10. eleme          fiyatı eski maçın tercihini ve araştırmanın ters düştüğü seçimleri çıkarır
+ 11. tam_dosya      --tam-dosya N ve API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası (scripts/tam_analiz.py)
+ 12. rapor          rapor.md + rapor.json; arastirma.json yoksa ya da yeni maç varsa şablonu yazar/tamamlar
 
 Skor tahmini (5. adımda): Yarı Motoru'nun skor tablosundan (Kapanış Motoru tablosu + skor hücresi düzeltmesi) en olası
 3 maç sonu, 2 ilk yarı ve 2 ikinci yarı skoru. 2.5 fiyatı olmayan maçta gol sayısı MS fiyatındaki beraberlik oranından
@@ -130,7 +129,6 @@ class Match:
     korner_kart: dict[str, float] = field(default_factory=dict)
     oran_kaymasi: dict[str, Any] = field(default_factory=dict)
     eksikler: dict[str, Any] = field(default_factory=dict)
-    kadro_haber: list[dict] = field(default_factory=list)
     nesine: dict[str, float] = field(default_factory=dict)
     tercih: dict[str, Any] = field(default_factory=dict)
     skorlar: dict[str, Any] = field(default_factory=dict)
@@ -171,7 +169,6 @@ class Ctx:
     matches: list[Match] = field(default_factory=list)
     skipped_started: int = 0
     value_rows: list[dict] = field(default_factory=list)
-    no_absence_teams: list[str] = field(default_factory=list)
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -346,15 +343,6 @@ def stale_matches(ctx: Ctx) -> list[Match]:
     return out
 
 
-def _kayit_yasi(e: dict) -> str:
-    """36 saatten eski Transfermarkt kaydının yaşı: ", 3 gün önce alındı, cezalılar eski olduğu için yok"."""
-    h = e.get("kayit_saat")
-    if h is None or h <= 36:
-        return ""
-    yas = f"{h / 24:.0f} gün" if h >= 48 else f"{h:.0f} saat"
-    return f", {yas} önce alındı" + (", cezalılar eski olduğu için yok" if e.get("ceza_eski") else "")
-
-
 def _absence_line(x: dict) -> str:
     imp = x.get("importance") or "UNKNOWN"
     tag = "" if imp == "UNKNOWN" else f" [{imp}]"
@@ -377,62 +365,29 @@ def best_team(name: str, names: dict[str, Any], min_sim: float = SAME_MATCH_SIM)
     return best if score >= min_sim else None
 
 
-def match_tm_clubs(home: str, away: str, tm: dict[str, dict]) -> dict[str, str | None]:
-    """Maçın iki takımı için Transfermarkt kulübü. Önce sıkı ad eşleşmesi (``best_team``); Türkçe/yerel yazım
-    farkı için ("Legia Warszawa" / "Legia Varşova") gevşek eşleşme ancak öbür takım sıkı eşleşmiş ve iki kulüp
-    aynı ligdeyse kabul edilir ("Fortuna Düsseldorf" -> "Fortuna Sittard" gibi yanlış eşleşmeleri önler)."""
-    from quantfoot.data import free_absences as fa
-
-    strict = {"ev": best_team(home, tm), "dep": best_team(away, tm)}
-    out = dict(strict)
-    for side, team, other in (("ev", home, "dep"), ("dep", away, "ev")):
-        if out[side] or not strict[other]:
-            continue
-        loose = fa._match_key(team, tm)
-        if loose and tm[loose].get("league_code") == tm[strict[other]].get("league_code"):
-            out[side] = loose
-    return out
-
-
 def st_sakatlar(ctx: Ctx) -> str:
+    """Premier Lig takımlarının sakat/cezalıları resmî FPL verisinden (ücretsiz, anahtarsız). Öbür liglerin
+    sakat/cezalı bilgisi günlük web araştırmasından gelir (arastirma.json)."""
     _need_matches(ctx)
     from quantfoot.data import free_absences as fa
 
-    tm = fa.tm_cache_records(max_age_h=ctx.args.sakat_saat, susp_max_age_h=ctx.args.ceza_saat)
-    eski = sum(1 for r in tm.values() if r.get("ceza_eski"))
-    notes = [f"Transfermarkt: son {ctx.args.sakat_saat:g} saatte {len(tm)} kulüp"
-             + (f" ({eski} kulübün kaydı {ctx.args.ceza_saat:g} saatten eski, cezalılar gösterilmiyor)" if eski else "")]
-    fpl: dict[str, dict] = {}
-    try:  # Premier Lig: resmî FPL verisi ücretsiz ve anahtarsız
+    try:
         fpl = fa.fetch_fpl()
-        notes.append(f"FPL: {len(fpl)} kulüp")
-    except Exception as exc:  # noqa: BLE001 - ağ yoksa Transfermarkt ile devam
-        notes.append(f"FPL okunamadı ({type(exc).__name__})")
-    missing: list[str] = []
+    except Exception as exc:  # noqa: BLE001 - ağ yoksa rapor web araştırmasıyla devam eder
+        return f"FPL okunamadı ({type(exc).__name__})"
+    found = 0
     for m in ctx.matches:
-        tm_keys = match_tm_clubs(m.home, m.away, tm)
         for side, team in (("ev", m.home), ("dep", m.away)):
-            recs = [tm[k] for k in [tm_keys[side]] if k]
-            if fpl and (key := best_team(team, fpl)):
-                recs.append(fpl[key])
-            if not recs:
-                m.eksikler[side] = None
-                missing.append(team)
+            key = best_team(team, fpl) if fpl else None
+            if not key:
                 continue
-            rec = fa.merge_records(*recs) or recs[0]
+            rec = fa.merge_records(fpl[key]) or fpl[key]
             items = [{**x, "durum": "sakat"} for x in rec.get("injuries") or []]
             items += [{**x, "durum": "cezalı"} for x in rec.get("suspensions") or []]
-            m.eksikler[side] = {
-                "kaynak": ", ".join(sorted({str(r.get("source")) for r in recs})),
-                "liste": [f"{_absence_line(x)} – {x['durum']}" for x in items],
-                "kritik": bool(rec.get("gk1_out") or rec.get("top_scorer_out")),
-                "kayit_saat": max((float(r["kayit_saat"]) for r in recs if r.get("kayit_saat") is not None),
-                                  default=None),
-                "ceza_eski": any(r.get("ceza_eski") for r in recs),
-            }
-    ctx.no_absence_teams = missing
-    notes.append(f"verisi olmayan takım: {len(missing)}")
-    return "; ".join(notes)
+            m.eksikler[side] = {"kaynak": "FPL", "liste": [f"{_absence_line(x)} – {x['durum']}" for x in items],
+                                "kritik": bool(rec.get("gk1_out") or rec.get("top_scorer_out"))}
+            found += 1
+    return f"FPL: {len(fpl)} kulüp, günün maçlarında {found} takım"
 
 
 # 2.5 fiyatı olmayan maçta Kapanış/Yarı Motoru'nun gol pazarları yalnız MS fiyatından ve sabit bir gol ortalamasından
@@ -598,23 +553,6 @@ def st_korner_kart(ctx: Ctx) -> str:
         m.korner_kart = {k: float(v) for k, v in probs.items()}
         n += 1
     return f"{n} maç (arşivde takımı bulunmayan {unknown})"
-
-
-def st_kadro_haber(ctx: Ctx) -> str:
-    _need_matches(ctx)
-    from quantfoot.data.match_dossier import name_similarity
-
-    kh = _load_script("kadro_haber")
-    signals, _notes = kh.run(ctx.now, 36.0, 72.0)
-    hit = 0
-    for s in signals:
-        home, _, away = s.match.partition(" - ")
-        for m in ctx.matches:
-            if min(name_similarity(home, m.home), name_similarity(away, m.away)) >= SAME_MATCH_SIM:
-                m.kadro_haber.append({"secim": s.selection, "fiyat": s.price_prob, "haberle": s.news_prob,
-                                      "en_az_oran": s.min_odds, "durum": s.status, "haber": s.news})
-                hit += 1
-    return f"{len(signals)} sinyal, günün maçlarına düşen {hit}"
 
 
 # ---------------------------------------------------------------------------------------------------- araştırma
@@ -799,10 +737,6 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
     lines += ["", "## Eksik kalanlar", ""]
     if gaps:
         lines += [f"- {s.name} ({s.status}): {s.note}" for s in gaps]
-    if ctx.no_absence_teams:
-        lines.append(f"- Sakat/cezalı verisi bulunamayan takımlar ({len(ctx.no_absence_teams)}): "
-                     + ", ".join(sorted(set(ctx.no_absence_teams))) + ". Güncel takım haberleri ayrıca "
-                     "aranmalı; bulunamayan \"bilinmiyor\" kalır.")
     todo = [m for m in ctx.matches if not m.arastirma or m.arastirma["eksik"]]
     if todo:
         lines.append(f"- Web araştırması eksik maçlar ({len(todo)}/{len(ctx.matches)}): "
@@ -816,7 +750,7 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                      + ", ".join(f"{m.home} - {m.away}" for m in stale[:20]) + (" ..." if len(stale) > 20 else "")
                      + ". Olasılıklar eski fiyatla hesaplandı; `gh workflow run oran-tazele.yml` ile fiyatlar "
                      "yenilenip birkaç dakika sonra komut tekrar çalıştırılmalı.")
-    if not gaps and not ctx.no_absence_teams and not todo and not stale:
+    if not gaps and not todo and not stale:
         lines.append("- Yok.")
 
     lines += ["", "## Değer listesi (Nesine oranı keskin adil oranın üstünde)", ""]
@@ -857,15 +791,11 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             sig = ", ".join(f"{k}: {v['sinyal']}" for k, v in m.oran_kaymasi.items() if v["sinyal"] != "nötr")
             lines.append(f"- Oran kayması: {sig or 'belirgin sinyal yok'}")
         for side, team in (("ev", m.home), ("dep", m.away)):
-            if side not in m.eksikler:
+            e = m.eksikler.get(side)
+            if not e:
                 continue
-            e = m.eksikler[side]
-            if e is None:
-                lines.append(f"- Kayıtlı eksikler {team}: repoda kayıt yok")
-            else:
-                body = "; ".join(e["liste"]) if e["liste"] else "yok"
-                lines.append(f"- Kayıtlı eksikler {team} ({e['kaynak']}, repodaki son kayıt{_kayit_yasi(e)})"
-                             f"{' ⚠ kritik' if e['kritik'] else ''}: {body}")
+            body = "; ".join(e["liste"]) if e["liste"] else "yok"
+            lines.append(f"- FPL eksikleri {team}{' ⚠ kritik' if e['kritik'] else ''}: {body}")
         r = m.arastirma
         if r.get("basliklar"):
             found = sum(1 for t in r["basliklar"].values() if t.strip().lower() != BULUNAMADI)
@@ -880,9 +810,6 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             lines.append(f"- Araştırma yorumu: {r['yorum']}")
         if r.get("kaynaklar"):
             lines.append("- Kaynaklar: " + "; ".join(r["kaynaklar"]))
-        for k in m.kadro_haber:
-            lines.append(f"- Kadro haberi: {k['secim']} %{100 * k['fiyat']:.0f} → %{100 * k['haberle']:.0f} "
-                         f"({k['durum']}); " + "; ".join(k["haber"]))
         if m.nesine:
             offers = " · ".join(f"{k} {v:.2f}" for k, v in m.nesine.items())
             lines.append(f"- Nesine: {offers}")
@@ -929,7 +856,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
     (out / "rapor.md").write_text(render(ctx, stages), encoding="utf-8")
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
-               "sakat_verisi_olmayan": sorted(set(ctx.no_absence_teams)), "deger_listesi": ctx.value_rows,
+               "deger_listesi": ctx.value_rows,
                "maclar": [asdict(m) for m in ctx.matches]}
     (out / "rapor.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return out / "rapor.md"
@@ -938,7 +865,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
 STAGES: list[tuple[str, Callable[[Ctx], str]]] = [
     ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakatlar", st_sakatlar),
     ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger),
-    ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart), ("kadro_haber", st_kadro_haber),
+    ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart),
     ("arastirma", st_arastirma), ("eleme", st_eleme), ("tam_dosya", st_tam_dosya),
 ]
 
@@ -971,10 +898,6 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--git-yok", action="store_true", help="git pull yapma")
     ap.add_argument("--oran-tazele", type=float, default=0, metavar="SAAT",
                     help="yerelde fetch_global_odds --light SAAT çalıştır (Türkiye'den kaynaklar kapalı olabilir)")
-    ap.add_argument("--sakat-saat", type=float, default=168.0,
-                    help="bundan eski sakat dosyası okunmaz (sakatlık yavaş değişir; yaşı raporda yazılır)")
-    ap.add_argument("--ceza-saat", type=float, default=36.0,
-                    help="bundan eski dosyanın cezalıları gösterilmez (ceza bir maçta biter)")
     ap.add_argument("--tam-dosya", type=int, default=0, metavar="N", help="ilk N maç için tam maç dosyası")
     ap.add_argument("--en-fazla", type=int, default=0, help="en fazla bu kadar maç (0 = hepsi)")
     ap.add_argument("--atla", nargs="*", default=[], choices=[n for n, _ in STAGES], help="atlanacak adımlar")

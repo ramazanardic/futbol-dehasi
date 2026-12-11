@@ -27,9 +27,8 @@ Bu belge, **Futbol Dehası (QuantFoot Pro)** tahmin motorunun tüm istatistiksel
 - Standart Elo’dan farklı olarak her takım için **ayrı Ev ($R_{i,H}$) ve Deplasman ($R_{i,A}$)** gücü tutar.
 - Beklenen gol farkı $\psi(r) = \text{sign}(r)\cdot(10^{|r|/c}-1)$ ($c = 3$) ile hesaplanır; fark sürprizi logaritmik olarak törpülenir ($\log_{10}(1 + |e|)$) ve çapraz saha yayılımı ($\gamma = 0.70$) ile her iki reyting güncellenir.
 
-### 1.5 Canlı ClubElo Köprüsü, Şut xG ve Yerel Sakatlık/Kadro Katmanı (`src/quantfoot/data/shot_xg_lineup.py`, `src/quantfoot/data/elo_context.py`)
+### 1.5 Canlı ClubElo Köprüsü ve Şut xG (`src/quantfoot/data/shot_xg_lineup.py`, `src/quantfoot/data/elo_context.py`)
 - **Canlı ClubElo (`fetch_clubelo_ratings` & `resolve_clubelo_rating`):** Yalnızca `https://api.clubelo.com/<YYYY-MM-DD>` ucundan günlük ligler-arası reytingleri çeker; Türkçe/Avrupa takma ad çözümleyiciyle Şampiyonlar/Avrupa Ligi gibi çapraz lig eşleşmelerinde güçlü öncül sağlar.
-- **Doğrulanmış Yerel Sakatlık & Cezalı Katmanı (`load_local_absences`):** `data/sakatlar/*.json` anlık kadro kayıtlarını mevki (`GK, CB, FB, DM, CM, AM, W, ST`) ve piyasa değeri ağırlığıyla `PlayerImpact` profiline dönüştürüp $[0.72, 1.28]$ aralığında sınırlı xG çarpanlarına çevirir.
 - **Şut xG modeli (`compute_shot_xg`):** StatsBomb (`120×80`), Understat (`0–1`) ve normalize (`0–100`) koordinatlarından kale uzaklığı ve görünür kale açısıyla şut bazlı xG üretir.
 
 ---
@@ -57,8 +56,8 @@ Hiçbir gelecek verisi sızdırmadan genişleyen pencerede **Dixon-Coles**, **Bi
 
 - **Merkezi Konfigürasyon (`src/quantfoot/config.py`):** Tüm 4 temel modelin (`DixonColesConfig`, `BivariatePoissonConfig`, `GASPoissonConfig`, `PiRatingsConfig`) ve kalibrasyon katmanının (`CalibrationConfig`) hiperparametreleri tek bir değiştirilemez `DEFAULT_CONFIG` kaynağında toplanır.
 - **Birleşik Motor (`src/quantfoot/predictor.py`):** 5 istatistiksel modeli, ClubElo öncülünü, sakatlık/yorgunluk çarpanlarını ve keskin piyasa oranlarını tek çağrıda birleştirir; 1X2, Çifte Şans, Beraberlikte İade, KG, Alt/Üst (0.5–5.5), Takım Golleri, Asya Handikapları (-1.5..+1.5), İlk Yarı, xPTS, 5×5 skor matrisi, **Modeller Arası Uzlaşı (`ensemble_agreement`)** ve keskin piyasa oranları mevcutsa **Piyasa Edge / EV / Çeyrek-Kelly (`market_edge_1x2`)** çıktısı üretir.
-- **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adına (`site.api.espn.com`) bağlanarak 11 majör ligin günlük fikstürlerini ClubElo (`elo_context.py`) + yerel sakatlık verileriyle zenginleştirir.
-- **Open-Matchday 100+ Lig Adaptörü (`src/quantfoot/data/open_matchday.py`):** Yalnızca `oladeeayo/open-matchday` ham CSV kaynaklarına bağlanarak 100+ ligin sezon sonuçlarından şut tabanlı proxy xG ve bitiricilik farkı (`finishing_delta`), dinlenme günü / 14 günlük fikstür yoğunluğu (`schedule_context`), 4 temel model (`DC + BP + GAS + Pi`), OOS ağırlık/sıcaklık kalibrasyonu, ClubElo, yerel sakatlıklar, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart Poisson beklentileriyle tahmin veya kronolojik walk-forward backtest üretir.
+- **Canlı Fikstür Çekici (`src/quantfoot/data/live_fixtures.py`):** Yalnızca izinli alan adına (`site.api.espn.com`) bağlanarak 11 majör ligin günlük fikstürlerini ClubElo (`elo_context.py`) ile zenginleştirir.
+- **Open-Matchday 100+ Lig Adaptörü (`src/quantfoot/data/open_matchday.py`):** Yalnızca `oladeeayo/open-matchday` ham CSV kaynaklarına bağlanarak 100+ ligin sezon sonuçlarından şut tabanlı proxy xG ve bitiricilik farkı (`finishing_delta`), dinlenme günü / 14 günlük fikstür yoğunluğu (`schedule_context`), 4 temel model (`DC + BP + GAS + Pi`), OOS ağırlık/sıcaklık kalibrasyonu, ClubElo, 20 büro konsensüs oranları, açılış–güncel steam hareketi, korner ve kart Poisson beklentileriyle tahmin veya kronolojik walk-forward backtest üretir.
 
 ---
 

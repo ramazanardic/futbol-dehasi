@@ -37,8 +37,8 @@ Panel her maçta hangi motorun kullanıldığını yazar.
   Panelin **Kalibrasyon** düğmesi `daily_clv_loop.py`'yi çağırır.
 
 Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine–Pinnacle değer listesi (`markets/nesine_deger.py`),
-oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), kadro haber izleyici
-(`markets/kadro_haber.py`), ilk 11 güncellemesi (`markets/ilk11_guncelleme.py`, bölüm 8) ve değer listesindeki bahis
+oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), eksik oyuncu etkisi
+(`markets/kadro_haber.py`, ilk 11 güncellemesi kullanır), ilk 11 güncellemesi (`markets/ilk11_guncelleme.py`, bölüm 8) ve değer listesindeki bahis
 miktarı kuralı (`strategy/bahis_miktari.py`: çeyrek Kelly; seçim ve maç başına kasanın %2'si, gün başına %10, %0,25'lik
 adımlara aşağı yuvarlama). Bunları günün maçları komutu ve ayrı scriptler kullanır.
 
@@ -52,9 +52,9 @@ Web paneli (`server.js`, `terminal/`, `scripts/api_bridge.py`) ve eski statik sa
 `python scripts/gunun_maclari.py` (ayrıntı: AGENTS.md). Herhangi bir yapay zekâ aracı ya da kişi çalıştırabilir.
 İş bölümü: script sayısal kısmı yapar, komutu çalıştıran yapay zekâ her maçı kendi web araştırmasıyla inceler.
 Script sırayla: `git pull` → `references.json`'dan günün başlamamış maçları (aynı maçın farklı kaynakları birleştirilir)
-→ repodaki son sakat/cezalı kayıtları (ön bilgi) → Kapanış Motoru → Yarı Motoru → Nesine değer listesi ve maç başına
-tercih (≥ 1,30, çifte şans yok) → oran kayması (Bet365 fiyatı olan maçlar) → korner/kart (Model tahmini) → kadro
-haberleri → `arastirma.json`'daki araştırma → isteğe bağlı tam maç dosyası. Her adım bağımsızdır; düşen adım raporun
+→ Premier Lig için FPL sakat/cezalı listesi → Kapanış Motoru → Yarı Motoru → Nesine değer listesi ve maç başına
+tercih (≥ 1,30, çifte şans yok) → oran kayması (Bet365 fiyatı olan maçlar) → korner/kart (Model tahmini) →
+`arastirma.json`'daki araştırma → isteğe bağlı tam maç dosyası. Her adım bağımsızdır; düşen adım raporun
 "Eksik kalanlar" bölümüne yazılır. Çıktı `tahminler/gunluk/<tarih>/` altında `rapor.md`, `rapor.json` ve
 `arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` her maç için 15 boş başlıkla (form, ligdeki durum,
 lig ve oyuncu istatistikleri, sakat/cezalı, muhtemel kadro, aralarındaki maçlar, xG, hakem, motivasyon, fikstür...)

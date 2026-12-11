@@ -353,7 +353,6 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
             league_avgs,
             fixtures,
             auto_calibrate=False,
-            use_local_absences=False,
         )
         self.assertEqual(len(out["fixtures"]), 1)
         fx = out["fixtures"][0]
@@ -394,13 +393,8 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
                     cell = bivariate_poisson_cell_prob(1.65, 1.15, h, a, lambda3=0.12, diag_inflation=diag)
                     self.assertAlmostEqual(cell, mat[h][a], places=4)
 
-    def test_elo_context_maps_all_sakatlar_leagues_and_does_not_pin_fallback_cache(self) -> None:
+    def test_elo_context_does_not_pin_fallback_cache(self) -> None:
         from quantfoot.data import elo_context as ec
-
-        sakat_dir = ROOT / "data" / "sakatlar"
-        sakat_codes = {p.stem for p in sakat_dir.glob("*.json")}
-        mapped_codes = set(ec.LEAGUE_TO_SAKATLAR_CODE.values())
-        self.assertEqual(sakat_codes - mapped_codes, set())
 
         prev_cache = dict(ec._CLUBELO_CACHE)
         prev_fail = ec._CLUBELO_FAIL_UNTIL
@@ -487,7 +481,7 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
                 }
             ]
         }
-        parsed = lf.parse_espn_league_events(sample, "eng.1", "Premier League", use_local_absences=False)
+        parsed = lf.parse_espn_league_events(sample, "eng.1", "Premier League")
         self.assertEqual(len(parsed), 1)
         fc = parsed[0]["forecast"]
         self.assertIn("ensemble_agreement", fc)

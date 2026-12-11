@@ -1,9 +1,8 @@
-"""Kadro haber katmanı: yeni sakatlık/ceza haberi piyasa fiyatına yansımış mı?
+"""Kadro haber katmanı: eksik oyuncu haberi piyasa fiyatına yansımış mı?
 
-Kaynak ücretsiz ve zaten repoda: ``data/sakatlar/<TM kodu>.json`` (Transfermarkt sakat ve cezalı listeleri,
-``sakatlar.yml``) ile ``data/global_odds/latest/references.json`` (keskin referans fiyatları,
-``global-odds.yml``). İkisi de git'e zaman damgalı anlık görüntü olarak işlendiği için git geçmişi, haberin
-görüldüğü an ile o anki fiyatın ücretsiz kaydıdır.
+Eskiden Transfermarkt sakat dosyalarını (``data/sakatlar``) okuyordu; o dosyalar 11 Aralık 2026'da silindi. Bugün
+yalnız ilk 11 güncellemesi (``markets/ilk11_guncelleme.py``) buradaki fiyat ve eksik etkisi hesaplarını
+(``devig_power``, ``load_effects``, ``adjust``) kullanır.
 
 Etki büyüklükleri ``reports/research/ilk11_piyasa.json`` ölçümünden gelir (açılış fiyatına göre sürpriz eksik
 düzenli oyuncunun gol oranına etkisi, %). Tahmin standart hatasına göre küçültülerek kullanılır, böylece

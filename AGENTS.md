@@ -26,8 +26,8 @@ komuta `--tarih YYYY-MM-DD` ekle (TSİ günü).
 
 0. Kurulum (bir kez): `pip install -c requirements-lock.txt -e .`
 1. `python scripts/gunun_maclari.py` → günün başlamamış maçları, her maç için Kapanış Motoru (MS, 2.5, KG...), Yarı
-   Motoru (İY, İY/MS), Nesine değer listesi ve tercih, oran kayması, korner/kart (Model tahmini) ve repodaki son
-   sakat kayıtları. Bir adım düşerse diğerleri sürer. Çıktılar `tahminler/gunluk/<tarih>/` altında:
+   Motoru (İY, İY/MS), Nesine değer listesi ve tercih, oran kayması, korner/kart (Model tahmini) ve Premier Lig maçlarında
+   FPL'nin sakat listesi. Bir adım düşerse diğerleri sürer. Çıktılar `tahminler/gunluk/<tarih>/` altında:
    `rapor.md` (+ `rapor.json`) ve araştırma şablonu `arastirma.json` (her maç ve her başlık boş).
 2. `arastirma.json`'daki her maç için şu başlıkların hepsini web'de araştır ve kısa, somut yaz (sayı, skor, tarih,
    isim). Başlıkların açıklaması dosyanın `basliklar` alanında da var:
@@ -36,8 +36,8 @@ komuta `--tarih YYYY-MM-DD` ekle (TSİ günü).
    - `lig_durumu`: sıra, puan, averaj, oynanan maç; hedef (şampiyonluk, Avrupa, küme hattı)
    - `lig_istatistik`: maç başı atılan/yenen gol, 2.5 üst ve KG oranı, gol yemeden biten maç, korner ve kart ortalaması
    - `oyuncu_istatistik`: gol/asist liderleri, kilit oyuncuların formu, kaleci
-   - `sakat_cezali`: sakat, cezalı, şüpheli ve dönen oyuncular; ilk 11 oyuncusu mu (raporun "Kayıtlı eksikler" satırı
-     eski olabilir, güncelini doğrula)
+   - `sakat_cezali`: sakat, cezalı, şüpheli ve dönen oyuncular; ilk 11 oyuncusu mu (repoda otomatik sakat verisi yok;
+     yalnız Premier Lig'de raporda FPL satırı var)
    - `muhtemel_11`: muhtemel ilk 11 ve diziliş, rotasyon ihtimali
    - `aralarindaki`: son karşılaşmalar (tarih, skor), bu sezonki maç
    - `gol_beklentisi`: xG/xGA, şut ve pozisyon üretimi

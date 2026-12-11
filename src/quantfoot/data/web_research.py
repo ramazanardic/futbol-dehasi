@@ -438,24 +438,6 @@ def match_any(name: str, names: dict | None) -> str | None:
     return matches[0] if len(matches) == 1 else None
 
 
-def tm_match(name: str, league: str | None, recs: dict | None) -> str | None:
-    """Transfermarkt club key for ``name``. TM names carry prefixes (AS Roma, Red Bull Salzburg, 1.FC Union Berlin), so
-    besides an exact/alias match a whole-token short name is accepted, but only among the clubs of the match's own TM
-    league(s) and only when exactly one club fits."""
-    if not recs:
-        return None
-    k = match_any(name, recs)
-    if k:
-        return k
-    from quantfoot.data.absences import resolve_tm_league_codes
-
-    codes = set(resolve_tm_league_codes(league))
-    aliases = variants(name)
-    hits = [k for k, r in recs.items() if r.get("league_code") in codes
-            and any(name_similarity(k, v) >= .88 for v in aliases)]
-    return hits[0] if len(hits) == 1 else None
-
-
 # ---------------------------------------------------------------------------- takım kaydı
 def last_games(history: list[dict], asof: str, n: int = 10) -> list[dict]:
     lo = (dt.date.fromisoformat(asof) - dt.timedelta(days=RF.WINDOW_DAYS)).isoformat()
@@ -551,7 +533,6 @@ class Ctx:
         self.om_tables = {lg: table_from_pool(self.pool, lg, asof) for lg in {r.get("league") for r in self.pool if r.get("league")}}
         self.fpl, self.af, self.lineups = fpl, af, lineups or {}
         self.iki_ayak: dict = {}  # kupa rövanş bağlamı (quantfoot.data.iki_ayak), kod -> bağlam
-        self.tm: dict = {}  # Transfermarkt (data/sakatlar, Firecrawl ile GitHub'da çekilir)
         self._wiki, self._wiki_cache = wiki, {}
         self._lock = threading.Lock()
 
@@ -610,9 +591,6 @@ def research_match(m: dict, ctx: Ctx) -> dict:
             k = match_any(m[side], src)
             if k:
                 recs.append(src[k])
-        k = tm_match(m[side], m.get("league"), getattr(ctx, "tm", None))
-        if k:
-            recs.append(ctx.tm[k])
         lu = lineup_from_espn(m[side], espn_rec)
         if lu:
             recs.append(lu)
@@ -659,7 +637,7 @@ def research_match(m: dict, ctx: Ctx) -> dict:
 
 def normalize_into(rec: dict, web: dict, *, shield: bool) -> None:
     """``web`` kaydını mevcut research yapısına işler: eksik ``teams[taraf]`` alanları doldurulur (ESPN'e dokunulmaz);
-    ``shield`` açıksa ve Transfermarkt verisi yoksa ``tm_absences`` aynı şekilde yazılır (banko kalkanı okur)."""
+    ``shield`` açıksa ve kadro verisi yoksa ``tm_absences`` aynı şekilde yazılır (banko kalkanı okur)."""
     res = rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
     res["web"] = web
     if isinstance(web.get("iki_ayak"), dict):
@@ -742,11 +720,6 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
                 ctx.iki_ayak = IA.attach_second_legs(cands, fixtures)
             except Exception:  # noqa: BLE001
                 ctx.iki_ayak = {}
-        if not FA._in_pytest():
-            try:
-                ctx.tm = FA.tm_cache_records()
-            except Exception:  # noqa: BLE001
-                ctx.tm = {}
     summary["havuz_hazirlik_sn"] = round(time.time() - t0, 1)
     per = []
     for m in cands:

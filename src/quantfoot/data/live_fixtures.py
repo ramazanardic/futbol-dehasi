@@ -21,7 +21,6 @@ import urllib.request
 from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.data.elo_context import (
     fetch_clubelo_ratings as _fetch_clubelo_cached,
-    load_local_absences,
     resolve_clubelo_rating,
 )
 from quantfoot.predictor import MatchForecastInput, predict_match
@@ -145,7 +144,6 @@ def parse_espn_league_events(
     league_name: str,
     *,
     clubelo_ratings: dict[str, float] | None = None,
-    use_local_absences: bool = True,
 ) -> list[dict[str, Any]]:
     """Parse an ESPN soccer scoreboard payload into normalized fixture records + Pro forecasts."""
     fixtures: list[dict[str, Any]] = []
@@ -185,8 +183,6 @@ def parse_espn_league_events(
 
         h_elo = resolve_clubelo_rating(h_team, elo_map) if elo_map else None
         a_elo = resolve_clubelo_rating(a_team, elo_map) if elo_map else None
-        h_abs = load_local_absences(h_team, league_id=league_slug) if use_local_absences else ()
-        a_abs = load_local_absences(a_team, league_id=league_slug) if use_local_absences else ()
 
         forecast = predict_match(
             MatchForecastInput(
@@ -200,8 +196,6 @@ def parse_espn_league_events(
                 elo_weight=(0.25 if is_uefa else 0.15) if (h_elo is not None and a_elo is not None) else 0.0,
                 sharp_1x2_odds=sharp_1x2,
                 market_weight=DEFAULT_CONFIG.fusion.market_weight if sharp_1x2 else 0.0,
-                home_absences=h_abs,
-                away_absences=a_abs,
             )
         )
 
@@ -216,8 +210,6 @@ def parse_espn_league_events(
             "away_team": a_team,
             "home_elo": round(h_elo, 1) if h_elo is not None else None,
             "away_elo": round(a_elo, 1) if a_elo is not None else None,
-            "home_absences_count": len(h_abs),
-            "away_absences_count": len(a_abs),
             "home_record": h_rec or "",
             "away_record": a_rec or "",
             "home_form": h_form or "",
