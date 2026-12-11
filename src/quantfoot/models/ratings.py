@@ -198,7 +198,10 @@ class CausalRatingEngine:
         exp_h = 1.0 / (1.0 + 10.0 ** (-((e_h + hfa) - e_a) / 400.0))
         actual_h = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
         gd = abs(hg - ag)
-        mult = math.log1p(gd) * (2.2 / ((abs(e_h - e_a) * 0.001) + 2.2)) if gd > 0 else 1.0
+        # FiveThirtyEight autocorrelation term: winner's rating minus loser's, with its sign, so an upset
+        # (negative gap) moves ratings more than a favourite's expected win of the same margin.
+        winner_gap = ((e_h + hfa) - e_a) if hg > ag else (e_a - (e_h + hfa))
+        mult = math.log1p(gd) * (2.2 / (max(-2000.0, winner_gap) * 0.001 + 2.2)) if gd > 0 else 1.0
         min_mult = 1.0 if gd >= 1 else 0.8
         delta = self.elo_k * max(mult, min_mult) * (actual_h - exp_h)
         self.elo[home] = e_h + delta

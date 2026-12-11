@@ -14,6 +14,7 @@ league's strictly chronological walk-forward residuals.
 
 from __future__ import annotations
 
+import bisect
 from typing import Any, Sequence
 
 from quantfoot.models.bivariate_poisson import BivariatePoissonModel
@@ -90,19 +91,31 @@ def _collect_oos_predictions(
     gas = DynamicGASPoissonModel().fit(init_slice, as_of=as_of_init)
     pi = PiRatingsModel().fit(init_slice, as_of=as_of_init)
 
+    # Results become known only after the day ends: same-day matches (often simultaneous kick-offs) must not
+    # feed each other's forecasts, so refits use strictly earlier days and online updates are released per day.
+    pending: list[Any] = []
+    pending_day = None
+
     for idx in range(min_train, len(ordered)):
+        m = ordered[idx]
+        if pending and m.date != pending_day:
+            for done in pending:
+                _online_update(gas, pi, done)
+            pending = []
         if idx > min_train and (idx - min_train) % max(1, refit_every) == 0:
-            train_slice = ordered[:idx]
+            train_slice = [x for x in ordered[:idx] if x.date < m.date]
+        else:
+            train_slice = []
+        if train_slice:
             as_of_d = train_slice[-1].date
             dc = HybridXGDixonColes().fit(train_slice, as_of=as_of_d)
             bp = BivariatePoissonModel().fit(train_slice, as_of=as_of_d, iterations=bp_iterations)
             if mr is not None:
                 mr = MarketRatingsModel().fit(train_slice, as_of=as_of_d)
 
-        m = ordered[idx]
         p_dc = dc.predict(m.home, m.away, neutral=m.neutral)["1x2"]
         p_bp = bp.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
-        p_gas = gas.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
+        p_gas = gas.predict_match(m.home, m.away, neutral=m.neutral, match_date=m.date)["1x2"]
         p_pi = pi.predict_match(m.home, m.away, neutral=m.neutral)["1x2"]
 
         preds["dixon_coles"].append([p_dc["home"], p_dc["draw"], p_dc["away"]])
@@ -114,17 +127,22 @@ def _collect_oos_predictions(
             preds[MARKET_MODEL].append([p_mr["home"], p_mr["draw"], p_mr["away"]])
         outcomes.append(_outcome_index(m.home_goals, m.away_goals))
 
-        # Online state-space updates AFTER recording the out-of-sample prediction
-        gas.update(m)
-        hg = float(m.home_goals)
-        ag = float(m.away_goals)
-        if m.home_xg is not None and m.away_xg is not None:
-            w_xg = _PI_CFG.xg_blend
-            hg = (1.0 - w_xg) * hg + w_xg * float(m.home_xg)
-            ag = (1.0 - w_xg) * ag + w_xg * float(m.away_xg)
-        pi.update(m.home, m.away, hg, ag, neutral=m.neutral)
+        # Online state-space updates AFTER the day's out-of-sample predictions are recorded
+        pending.append(m)
+        pending_day = m.date
 
     return preds, outcomes
+
+
+def _online_update(gas: Any, pi: Any, m: Any) -> None:
+    gas.update(m)
+    hg = float(m.home_goals)
+    ag = float(m.away_goals)
+    if m.home_xg is not None and m.away_xg is not None:
+        w_xg = _PI_CFG.xg_blend
+        hg = (1.0 - w_xg) * hg + w_xg * float(m.home_xg)
+        ag = (1.0 - w_xg) * ag + w_xg * float(m.away_xg)
+    pi.update(m.home, m.away, hg, ag, neutral=m.neutral)
 
 
 def _shrink_weights(learned: Sequence[float], n_obs: int, models: Sequence[str] = _MODEL_ORDER) -> list[float]:
@@ -171,41 +189,38 @@ def learn_league_calibration(
     pw = prior_weights(models)
     prior_vec = [pw[k] for k in models]
 
-    default_fused = [
-        log_opinion_pool([preds[k][i] for k in models], prior_vec)
-        for i in range(len(outcomes))
-    ]
-    rps_default = ranked_probability_score(default_fused, outcomes)
+    def _fit(lists: Sequence[Sequence[Sequence[float]]], ys: Sequence[int]) -> tuple[list[float], float]:
+        raw = fit_log_pool_weights(lists, ys, metric="rps", l2=_CAL_CFG.log_pool_l2,
+                                   prior=prior_vec, steps=_CAL_CFG.log_pool_steps)
+        weights = _shrink_weights(raw, len(ys), models)
+        fused = [log_opinion_pool([lst[i] for lst in lists], weights) for i in range(len(ys))]
+        cal = TemperatureCalibrator().fit(fused, ys)
+        # Regularize temperature smoothly toward 1.0 on modest sample sizes and clamp to config bounds
+        t_alpha = min(0.80, max(0.20, len(ys) / 90.0))
+        temp = max(_CAL_CFG.min_temperature, min(_CAL_CFG.max_temperature, 1.0 + t_alpha * (cal.temperature - 1.0)))
+        return weights, temp
 
-    raw_weights = fit_log_pool_weights(model_lists, outcomes, metric="rps", l2=_CAL_CFG.log_pool_l2,
-                                       prior=prior_vec, steps=_CAL_CFG.log_pool_steps)
-    shrunk_weights = _shrink_weights(raw_weights, len(outcomes), models)
+    # Guardrail on a chronological holdout: weights and temperature are fitted on the earlier 70% of the OOS
+    # rows and judged on the later 30%, so the comparison is not scored on the rows it was fitted to.
+    n_fit = max(12, int(round(0.7 * len(outcomes))))
+    n_fit = min(n_fit, len(outcomes) - 6)
+    hold = range(n_fit, len(outcomes))
+    hold_y = [outcomes[i] for i in hold]
+    fit_weights, fit_temp = _fit([lst[:n_fit] for lst in model_lists], outcomes[:n_fit])
+    default_hold = [log_opinion_pool([preds[k][i] for k in models], prior_vec) for i in hold]
+    cal_hold = TemperatureCalibrator(temperature=fit_temp)
+    learned_hold = [cal_hold.transform_one(log_opinion_pool([preds[k][i] for k in models], fit_weights)) for i in hold]
+    rps_default = ranked_probability_score(default_hold, hold_y)
+    rps_cal = ranked_probability_score(learned_hold, hold_y)
 
-    learned_fused = [
-        log_opinion_pool([preds[k][i] for k in models], shrunk_weights)
-        for i in range(len(outcomes))
-    ]
-
-    cal = TemperatureCalibrator().fit(learned_fused, outcomes)
-    # Regularize temperature smoothly toward 1.0 on modest sample sizes and clamp to config bounds
-    t_alpha = min(0.80, max(0.20, len(outcomes) / 90.0))
-    reg_temp = max(
-        _CAL_CFG.min_temperature,
-        min(_CAL_CFG.max_temperature, 1.0 + t_alpha * (cal.temperature - 1.0)),
-    )
-    cal_final = TemperatureCalibrator(temperature=reg_temp)
-    cal_preds = [cal_final.transform_one(p) for p in learned_fused]
-    rps_cal = ranked_probability_score(cal_preds, outcomes)
-
-    # Guardrail: only adopt calibrated parameters if they match or beat default prior on OOS RPS
     if rps_cal > rps_default + _CAL_CFG.rps_guardrail_tolerance:
         final_weights = prior_vec
         final_temp = 1.0
         final_rps = rps_default
         source = "prior_guardrail"
     else:
-        final_weights = shrunk_weights
-        final_temp = reg_temp
+        # Passed on unseen rows: refit on every OOS row for the parameters actually used going forward.
+        final_weights, final_temp = _fit(model_lists, outcomes)
         final_rps = rps_cal
         source = "oos_walk_forward_learned"
 
@@ -215,6 +230,7 @@ def learn_league_calibration(
         "oos_evaluated": len(outcomes),
         "oos_rps_default": round(rps_default, 5),
         "oos_rps_calibrated": round(final_rps, 5),
+        "holdout_evaluated": len(hold_y),
         "model_oos_rps": {
             k: round(ranked_probability_score(preds[k], outcomes), 5)
             for k in models
@@ -253,19 +269,22 @@ def walk_forward_benchmark(
     online_cal_preds: list[list[float]] = []
     cur_weights = list(prior_vec)
     cur_cal = TemperatureCalibrator(temperature=1.0)
+    oos_dates = [m.date for m in ordered[min_train:]]
     for i in range(len(outcomes)):
-        if i >= 20 and (i == 20 or i % max(1, refit_every) == 0):
-            past_lists = [preds[k][:i] for k in models]
-            past_y = outcomes[:i]
+        # Only rows from strictly earlier days are settled when row i is forecast.
+        n_past = bisect.bisect_left(oos_dates, oos_dates[i])
+        if n_past >= 20 and (i == 20 or i % max(1, refit_every) == 0):
+            past_lists = [preds[k][:n_past] for k in models]
+            past_y = outcomes[:n_past]
             raw_w = fit_log_pool_weights(past_lists, past_y, metric="rps", l2=_CAL_CFG.log_pool_l2,
                                          prior=prior_vec, steps=_CAL_CFG.log_pool_steps)
-            cur_weights = _shrink_weights(raw_w, i, models)
+            cur_weights = _shrink_weights(raw_w, n_past, models)
             past_fused = [
                 log_opinion_pool([preds[k][j] for k in models], cur_weights)
-                for j in range(i)
+                for j in range(n_past)
             ]
             fit_cal = TemperatureCalibrator().fit(past_fused, past_y)
-            t_alpha = min(0.80, max(0.20, i / 90.0))
+            t_alpha = min(0.80, max(0.20, n_past / 90.0))
             cur_cal = TemperatureCalibrator(
                 temperature=max(
                     _CAL_CFG.min_temperature,

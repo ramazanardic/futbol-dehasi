@@ -1,0 +1,127 @@
+"""Kapanış Motoru and the regression tests for the bugs fixed with it."""
+
+from __future__ import annotations
+
+import datetime as dt
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from quantfoot.models.kapanis_motoru import (
+    devig_power_batch,
+    market_probabilities,
+    predict_from_odds,
+    raise_btts,
+    score_grid_from_market,
+    select_picks,
+)
+
+
+def test_devig_rows_sum_to_one_and_bad_rows_are_nan():
+    p = devig_power_batch(np.array([[2.1, 3.4, 3.6], [1.03, 13.0, 26.0], [np.nan, 3.0, 3.0], [1.0, 3.0, 3.0]]))
+    assert np.allclose(p[:2].sum(1), 1.0)
+    assert np.isnan(p[2:]).all()
+    assert p[1, 2] > 0.005  # the power method keeps a real longshot probability
+
+
+def test_grid_matches_price_exactly():
+    p = devig_power_batch(np.array([[2.1, 3.4, 3.6], [1.35, 5.2, 9.0]]))
+    over = np.array([0.48, 0.62])
+    mk = market_probabilities(score_grid_from_market(p, over))
+    assert np.allclose(np.column_stack([mk["MS 1"], mk["MS X"], mk["MS 2"]]), p, atol=1e-6)
+    assert np.allclose(mk["2.5 Üst"], over, atol=1e-6)
+    assert np.allclose(mk["2.5 Üst"] + mk["2.5 Alt"], 1.0)
+    # combinations come from the same grid
+    assert np.allclose(mk["MS 1 + 2.5 Üst"] + mk["MS 1 + 2.5 Alt"], mk["MS 1"], atol=1e-9)
+    assert np.allclose(mk["2.5 Üst + KG Var"] + mk["2.5 Üst + KG Yok"], mk["2.5 Üst"], atol=1e-9)
+
+
+def test_btts_raise_keeps_goal_lines_and_result():
+    p = devig_power_batch(np.array([[2.1, 3.4, 3.6]]))
+    over = np.array([0.5])
+    raw = score_grid_from_market(p, over, btts_calibration=None)
+    before = market_probabilities(raw)
+    after = market_probabilities(raise_btts(raw, p, over, before["KG Var"] + 0.01))
+    assert after["KG Var"][0] == pytest.approx(before["KG Var"][0] + 0.01, abs=1e-5)
+    for market in ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst", "3.5 Üst", "4.5 Üst"):
+        assert after[market][0] == pytest.approx(before[market][0], abs=1e-5)
+
+
+def test_default_engine_raises_btts_above_raw_grid():
+    p = devig_power_batch(np.array([[2.1, 3.4, 3.6]]))
+    raw = market_probabilities(score_grid_from_market(p, np.array([0.5]), btts_calibration=None))
+    cal = market_probabilities(score_grid_from_market(p, np.array([0.5])))
+    assert cal["KG Var"][0] > raw["KG Var"][0]
+
+
+def test_picks_need_real_odds_of_at_least_130_and_skip_double_chance():
+    probs = predict_from_odds((2.1, 3.4, 3.6), (1.95, 1.9))
+    probs = {**probs, "Çifte Şans 1X": 0.73}
+    out = select_picks(probs, {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.25, "KG Var": 1.70, "Yok": 3.0})
+    assert out["en_guvenli"].market == "KG Var"
+    assert [c.market for c in out["degerli"]] == ["MS 1"]
+    assert select_picks(probs, {"1.5 Üst": 1.20})["en_guvenli"] is None
+
+
+def test_predict_from_odds_requires_valid_price():
+    with pytest.raises(ValueError):
+        predict_from_odds((1.0, 3.0, 3.0))
+
+
+# ---------------------------------------------------------------- regression tests for fixed bugs
+def test_model_only_run_does_not_publish_market_over25():
+    from quantfoot.predictor import MatchForecastInput, predict_match
+
+    market_ou = (1.40, 2.95)  # ~69% over 2.5
+    model_only = predict_match(MatchForecastInput("A", "B", sharp_ou25_odds=market_ou, market_weight=0.0))
+    priced = predict_match(MatchForecastInput("A", "B", sharp_ou25_odds=market_ou))
+    over_model_only = model_only["markets"]["over_under"]["2.5"]["over"]
+    over_priced = priced["markets"]["over_under"]["2.5"]["over"]
+    assert over_model_only < over_priced - 0.05
+
+
+def test_walk_forward_same_day_results_do_not_leak():
+    from quantfoot.evaluation import walk_forward as wf
+    from quantfoot.models.xg_dixon_coles import MatchObservation
+
+    day0 = dt.date(2024, 1, 1)
+    matches = []
+    teams = [f"T{i}" for i in range(8)]
+    for r in range(8):
+        for i in range(0, 8, 2):
+            matches.append(MatchObservation(date=day0 + dt.timedelta(days=7 * r), home=teams[(i + r) % 8],
+                                            away=teams[(i + r + 1) % 8], home_goals=(i + r) % 3, away_goals=r % 2))
+    last = day0 + dt.timedelta(days=7 * 8)
+    a = MatchObservation(date=last, home="T0", away="T1", home_goals=0, away_goals=0)
+    b = MatchObservation(date=last, home="T2", away="T0", home_goals=0, away_goals=0)
+    b_after_big_win = MatchObservation(date=last, home="T0", away="T3", home_goals=9, away_goals=0)
+    preds_quiet, _ = wf._collect_oos_predictions(matches + [a, b], min_train=24, refit_every=5, bp_iterations=5)
+    preds_loud, _ = wf._collect_oos_predictions(matches + [b_after_big_win, b], min_train=24, refit_every=5,
+                                                bp_iterations=5)
+    for model in preds_quiet:  # the forecast of b is the same whatever T0 did earlier the same day
+        assert preds_quiet[model][-1] == pytest.approx(preds_loud[model][-1])
+
+
+def test_mov_elo_moves_more_after_an_upset():
+    from quantfoot.models.ratings import CausalRatingEngine
+
+    def delta(underdog_wins: bool) -> float:
+        eng = CausalRatingEngine()
+        eng.elo["Fav"] = 1700.0
+        eng.elo["Dog"] = 1400.0
+        hg, ag = (0, 2) if underdog_wins else (2, 0)
+        eng.update("Fav", "Dog", hg, ag, 1.0, 1.0, 3, 3, 10, 10, pd.Timestamp("2024-01-01"))
+        return abs(eng.get_elo("Fav") - 1700.0)
+
+    exp_fav = 1.0 / (1.0 + 10.0 ** (-(300.0 + CausalRatingEngine().elo_hfa) / 400.0))
+    # per unit of surprise, an upset moves ratings more than a favourite's win by the same margin
+    assert delta(True) / exp_fav > delta(False) / (1.0 - exp_fav)
+
+
+def test_kickoff_with_seconds_is_parsed():
+    from quantfoot.evaluation.backtest import _available_clocks
+
+    row = pd.Series({"MatchDate": pd.Timestamp("2024-03-02"), "MatchTime": "15:00:00"})
+    kickoff, _ = _available_clocks(type("R", (), row.to_dict())())
+    assert kickoff == pd.Timestamp("2024-03-02 15:00")
