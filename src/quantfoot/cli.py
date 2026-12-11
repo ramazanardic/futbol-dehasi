@@ -849,94 +849,32 @@ def _cmd_soccerdata(args: argparse.Namespace) -> None:
 
 
 def _cmd_intel(args: argparse.Namespace) -> None:
-    """Fetch live OddsMath sharp odds/steam and/or Transfermarkt 2026/27 absence intelligence."""
-    from quantfoot.data.absences import (
-        fetch_matchday_absences,
-        fetch_tm_league,
-        format_tm_absence_brief,
-        resolve_tm_league_codes,
-    )
+    """Fetch live OddsMath sharp odds and opening-to-live steam."""
     from quantfoot.data.match_results import TSI
     from quantfoot.data.oddsmath import fetch_oddsmath_day, fetch_oddsmath_event_odds
 
     day = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(TSI).date()
     export: dict[str, object] = {"date": day.isoformat()}
 
-    if args.league:
-        codes = resolve_tm_league_codes(args.league) or [args.league.upper()]
-        print(f"=== Transfermarkt Canlı Lig İstihbaratı: {args.league} ({', '.join(codes)}) ===")
-        leagues_out = {}
-        for code in codes:
-            ld = fetch_tm_league(code)
-            leagues_out[code] = ld
-            n_clubs = len(ld["clubs"])
-            n_inj = sum(len(v) for v in ld["injuries"].values())
-            n_sus = sum(len(v) for v in ld["suspensions"].values())
-            print(f"  [{code}] ok={ld['ok']} | kulüp={n_clubs} | sakat={n_inj} | cezalı={n_sus}")
-            shown = 0
-            for cid, cinfo in sorted(ld["clubs"].items(), key=lambda kv: kv[1].get("rank") or 999):
-                injs = ld["injuries"].get(cid, [])
-                suss = ld["suspensions"].get(cid, [])
-                if not injs and not suss:
-                    continue
-                rk = f"#{cinfo['rank']} " if cinfo.get("rank") else ""
-                print(f"    {rk}{cinfo['name']:24s} | {len(injs)} sakat, {len(suss)} cezalı")
-                shown += 1
-                if shown >= args.limit:
-                    break
-        export["tm_league"] = leagues_out
-        if args.json:
-            Path(args.json).write_text(json.dumps(export, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
-            print(f"\nJSON: {args.json}")
-        return
-
-    run_om = args.oddsmath or (not args.oddsmath and not args.tm)
-    run_tm = args.tm
-
-    if run_om:
-        om_events = fetch_oddsmath_day(day.isoformat())
-        print(f"=== OddsMath Canlı Sharp & Steam ({day.isoformat()}) — {len(om_events)} maç ===")
-        om_rows = []
-        for ev in om_events[: args.limit]:
-            od = fetch_oddsmath_event_odds(ev["id"])
-            if not od.get("1x2"):
-                continue
-            ko_tsi = ev["kickoff"].astimezone(TSI).strftime("%H:%M")
-            o1, ox, o2 = od["1x2"]
-            ou25 = od["ou"].get("2.5")
-            ou_s = f"O/U2.5={ou25['odds'][0]:.2f}/{ou25['odds'][1]:.2f}" if ou25 else "O/U2.5=-"
-            st = od.get("steam_1x2")
-            st_s = f"steam=({st[0]*100:+.1f}p/{st[1]*100:+.1f}p/{st[2]*100:+.1f}p)" if st else ""
-            print(
-                f"  {ko_tsi} | {ev['league'][:24]:24s} | {ev['home']} - {ev['away']} | "
-                f"{od['book_1x2']} 1X2={o1:.2f}/{ox:.2f}/{o2:.2f} (vig {od['vig_1x2']*100:.1f}%) | {ou_s} {st_s}"
-            )
-            om_rows.append({**ev, "odds": od})
-        export["oddsmath"] = om_rows
-
-    if run_tm:
-        om_events = fetch_oddsmath_day(day.isoformat())
-        match_dicts = [
-            {"code": ev["id"], "league": ev.get("league", ""), "home": ev["home"], "away": ev["away"]}
-            for ev in om_events[: max(args.limit * 2, 40)]
-        ]
-        tm_map = fetch_matchday_absences(match_dicts)
-        print(f"\n=== Transfermarkt 2026/27 Maç Günü Eksikleri ({day.isoformat()}) — {len(tm_map)} maç ===")
-        shown = 0
-        for m in match_dicts:
-            rec = tm_map.get(m["code"])
-            if not rec or not rec.get("alerts"):
-                continue
-            print(f"  [{m['league']}] {m['home']} - {m['away']}")
-            print(f"    Uyarılar: {'; '.join(rec['alerts'])}")
-            print(f"    Ev : {format_tm_absence_brief(rec.get('home'))}")
-            print(f"    Dep: {format_tm_absence_brief(rec.get('away'))}")
-            shown += 1
-            if shown >= args.limit:
-                break
-        if shown == 0:
-            print("  (Kritik GK1 / golcü / 2+ kilit eksik uyarısı olan maç yok.)")
-        export["transfermarkt"] = tm_map
+    om_events = fetch_oddsmath_day(day.isoformat())
+    print(f"=== OddsMath Canlı Sharp & Steam ({day.isoformat()}) — {len(om_events)} maç ===")
+    om_rows = []
+    for ev in om_events[: args.limit]:
+        od = fetch_oddsmath_event_odds(ev["id"])
+        if not od.get("1x2"):
+            continue
+        ko_tsi = ev["kickoff"].astimezone(TSI).strftime("%H:%M")
+        o1, ox, o2 = od["1x2"]
+        ou25 = od["ou"].get("2.5")
+        ou_s = f"O/U2.5={ou25['odds'][0]:.2f}/{ou25['odds'][1]:.2f}" if ou25 else "O/U2.5=-"
+        st = od.get("steam_1x2")
+        st_s = f"steam=({st[0]*100:+.1f}p/{st[1]*100:+.1f}p/{st[2]*100:+.1f}p)" if st else ""
+        print(
+            f"  {ko_tsi} | {ev['league'][:24]:24s} | {ev['home']} - {ev['away']} | "
+            f"{od['book_1x2']} 1X2={o1:.2f}/{ox:.2f}/{o2:.2f} (vig {od['vig_1x2']*100:.1f}%) | {ou_s} {st_s}"
+        )
+        om_rows.append({**ev, "odds": od})
+    export["oddsmath"] = om_rows
 
     if args.json:
         Path(args.json).write_text(json.dumps(export, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
@@ -1061,11 +999,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_sd.add_argument("--json", default=None, help="Write fetched output to this JSON file")
     p_sd.set_defaults(func=_cmd_soccerdata)
 
-    p_in = sub.add_parser("intel", help="Live OddsMath sharp/steam & Transfermarkt 2026/27 absence intelligence")
+    p_in = sub.add_parser("intel", help="Live OddsMath sharp 1X2, O/U & opening-to-live steam")
     p_in.add_argument("--date", default=None, help="YYYY-MM-DD date (default: today TSİ)")
-    p_in.add_argument("--oddsmath", action="store_true", help="Fetch OddsMath live sharp 1X2, O/U & opening-to-live steam")
-    p_in.add_argument("--tm", action="store_true", help="Fetch Transfermarkt 2026/27 injuries, suspensions & squad importance for matchday slate")
-    p_in.add_argument("--league", default=None, help="Inspect one Transfermarkt league (e.g. T1, E0, L1, TR2, 'Almanya Bundesliga')")
     p_in.add_argument("--limit", type=int, default=15, help="Max items to fetch/print")
     p_in.add_argument("--json", default=None, help="Write structured intelligence output to JSON")
     p_in.set_defaults(func=_cmd_intel)

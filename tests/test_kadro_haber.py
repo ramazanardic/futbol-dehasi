@@ -1,14 +1,8 @@
-import datetime as dt
 
 from quantfoot.markets import kadro_haber as kh
 
 EFFECTS = {"own_GK": 0.0, "opp_GK": 0.06, "own_DEF": 0.0, "opp_DEF": 0.03,
            "own_MID": 0.0, "opp_MID": 0.0, "own_FWD": 0.0, "opp_FWD": 0.0}
-
-
-def _league(fetched: str, injuries: dict) -> dict:
-    clubs = {"1": {"club_id": "1", "name": "Alpha FC"}, "2": {"club_id": "2", "name": "Beta United"}}
-    return {"ok": True, "fetched_utc": fetched, "clubs": clubs, "injuries": injuries, "suspensions": {}}
 
 
 def test_position_groups_and_weights():
@@ -39,37 +33,3 @@ def test_adjust_moves_toward_team_facing_weakened_defence():
     assert abs(none["shift"]["1"]) < 1e-12
 
 
-def test_news_needs_two_snapshots():
-    p = {"name": "Kaleci Bir", "pos": "Kaleci", "reason": "Diz", "mv_eur": 1e6, "is_gk": True}
-    a = _league("2026-12-01T00:00:00+00:00", {})
-    b = _league("2026-12-02T00:00:00+00:00", {"1": [p]})
-    c = _league("2026-12-03T00:00:00+00:00", {"1": [p]})
-    flap = _league("2026-12-03T00:00:00+00:00", {})
-    out = kh.news_confirmed(a, b, c)
-    assert [(e["club"], e["change"], e["name"]) for e in out] == [("Alpha FC", "out", "Kaleci Bir")]
-    assert kh.news_confirmed(a, b, flap) == []          # bir görüntüde görünüp kaybolan sayılmaz
-    back = kh.news_confirmed(c, a, a)
-    assert [e["change"] for e in back] == ["back"]
-
-
-def test_find_match_rejects_name_of_other_club():
-    after = dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc)
-    refs = [{"home": "FC St. Gallen", "away": "Grasshopper Club Zurich", "kickoff_utc": "2026-12-02T18:00:00Z"},
-            {"home": "FC Zurich", "away": "FC Basel", "kickoff_utc": "2026-12-03T18:00:00Z"}]
-    rivals = ["FC Zürich", "Grasshopper Club Zürich", "FC St. Gallen 1879", "FC Basel 1893"]
-    ref, side = kh.find_match("FC Zürich", refs, set(), after, rivals=rivals)
-    assert ref["home"] == "FC Zurich" and side == "home"
-
-
-def test_signal_status_depends_on_price_time():
-    ref = {"home": "Alpha", "away": "Beta", "kickoff_utc": "2026-12-03T18:00:00+00:00",
-           "fetched_utc": "2026-12-02T10:00:00+00:00", "x12": [2.1, 3.4, 3.6], "ou": [2.5, [1.95, 1.9]]}
-    ev = [{"club": "Beta", "name": "K", "pos": "Kaleci", "is_gk": True, "importance": "GK1+CORE", "change": "out"},
-          {"club": "Beta", "name": "S", "pos": "Stoper", "importance": "CORE", "change": "out"}]
-    news_at = dt.datetime(2026, 12, 2, 12, tzinfo=dt.timezone.utc)
-    sig = kh.signals_for_match(ref, {"away": ev}, EFFECTS, news_at)
-    sels = {s.selection: s for s in sig}
-    assert "1" in sels and sels["1"].status == "fiyatlanmamış_olabilir"
-    assert sels["1"].news_prob > sels["1"].price_prob
-    later = kh.signals_for_match({**ref, "fetched_utc": "2026-12-02T13:00:00+00:00"}, {"away": ev}, EFFECTS, news_at)
-    assert all(s.status == "fiyat_sonra" for s in later)

@@ -1,6 +1,6 @@
 """Ücretsiz ve izinli kaynaklardan sakat/cezalı ve kadro bilgisi.
 
-``absences.fetch_matchday_absences`` ile AYNI kayıt şeklini (``gk1_out``, ``top_scorer_out``, ``def_core_out``,
+Eski Transfermarkt kaydıyla AYNI kayıt şeklini (``gk1_out``, ``top_scorer_out``, ``def_core_out``,
 ``att_core_out``, ``critical_absences``, ``injuries``) üretir, böylece mevcut banko kalkanı (market_diagnosis) hiç
 değişmeden okur. Kaynaklar:
 
