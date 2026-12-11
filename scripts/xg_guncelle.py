@@ -3,6 +3,9 @@
     python scripts/xg_guncelle.py                    # bu sezon + geçen sezon (günlük güncelleme)
     python scripts/xg_guncelle.py --hepsi            # 2014/15'ten bugüne tüm sezonlar (ilk kurulum, ~80 istek)
     python scripts/xg_guncelle.py --sezon 2023 2024 --lig EPL RFPL
+    python scripts/xg_guncelle.py --arsiv --sezon        # yalnız worldfootballR arşivi (Understat kapalıyken)
+
+--arsiv: Understat şutlarının worldfootballR_data GitHub sürümündeki arşivini de indirir (pyreadr gerekir).
 
 İstekler arasında varsayılan 3 sn beklenir. GitHub Actions'ta .github/workflows/xg-guncelle.yml çalıştırır.
 Erişilemeyen lig-sezon yalnız uyarı verir; eski satırlar korunur.
@@ -26,11 +29,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hepsi", action="store_true", help=f"{FIRST_SEASON}'ten bu sezona tüm sezonlar")
     ap.add_argument("--sezon", type=int, nargs="*", help="sezon başlangıç yılları (2025 = 2025/26)")
     ap.add_argument("--lig", nargs="*", choices=sorted(LEAGUES), help="Understat lig kodları")
+    ap.add_argument("--arsiv", action="store_true", help="worldfootballR arşivini de indir (geçmiş, pyreadr)")
     ap.add_argument("--bekle", type=float, default=3.0, help="istekler arası saniye")
     args = ap.parse_args(argv)
     now = current_season()
-    seasons = args.sezon or (list(range(FIRST_SEASON, now + 1)) if args.hepsi else [now - 1, now])
-    res = update(seasons, args.lig or tuple(LEAGUES), pause_s=args.bekle)
+    seasons = args.sezon if args.sezon is not None else (list(range(FIRST_SEASON, now + 1)) if args.hepsi else [now - 1, now])
+    res = update(seasons, args.lig or tuple(LEAGUES), pause_s=args.bekle, arsiv=args.arsiv)
     print(json.dumps(res, ensure_ascii=False, indent=1))
     ok = sum(1 for v in res["durum"].values() if v.startswith("tamam"))
     print(f"Başarılı lig-sezon: {ok}/{len(res['durum'])}")

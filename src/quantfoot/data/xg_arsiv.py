@@ -5,6 +5,10 @@ Understat 2025'ten beri lig verisini sayfaya gömmüyor; sayfanın kendi kulland
 ``JSON.parse('...')`` biçimi de yedek olarak çözülür. Giriş, ücret ya da bot korumasını aşma yok; düz GET, istekler
 arası bekleme.
 
+Understat kapalıyken (Aralık 2026'da bakımda) geçmiş, aynı Understat şutlarının worldfootballR_data GitHub sürümündeki
+ücretsiz arşivinden doldurulur (``fetch_wfr_league``, ``pyreadr`` gerekir). İlk motor bu dosyayı
+``real_xg_lookup`` ile kullanır.
+
 Saklanan dosya ``data/xg/understat_maclar.csv.gz`` (biten maçlar):
 ``tarih,lig,sezon,us_id,ev,dep,hg,ag,ev_xg,dep_xg,div,ev_fd,dep_fd``. ``div/ev_fd/dep_fd`` ``data/matches.csv``
 ile aynı maçın (±1 gün, aynı skor) lig kodu ve takım adlarıdır; eşleşmeyen satırda boş kalır.
@@ -19,6 +23,7 @@ import difflib
 import gzip
 import json
 import math
+import os
 from pathlib import Path
 import re
 import time
@@ -116,6 +121,71 @@ def fetch_league_season(session, league: str, season: int, *, timeout: float = 3
         return [], f"{page_status}; getLeagueData HTTP {r.status_code}, veri yok"
     except requests.RequestException as exc:
         return [], f"{page_status}; getLeagueData hata: {type(exc).__name__}"
+
+
+WFR_URL = "https://github.com/JaseZiv/worldfootballR_data/releases/download/understat_shots/{league}_shot_data.rds"
+
+
+def shots_to_matches(shots, league: str) -> list[dict]:
+    """worldfootballR şut tablosu (Understat şutları) -> maç satırları; xG iki takımın şutlarının toplamı.
+
+    Hiç şutu olmayan taraf 0 xG alır; tarihi/skoru bozuk maç atlanır."""
+    import pandas as pd
+
+    need = {"match_id", "date", "home_team", "away_team", "home_goals", "away_goals", "h_a", "xG", "season"}
+    if shots is None or len(shots) == 0 or not need.issubset(shots.columns):
+        return []
+    df = shots[list(need)].copy()
+    if "home_away" in shots.columns:  # 2022/23'ten sonra taraf bu sütunda
+        df["h_a"] = df["h_a"].where(df["h_a"].isin(["h", "a"]), shots["home_away"])
+    df["xG"] = pd.to_numeric(df["xG"], errors="coerce").fillna(0.0).clip(lower=0)
+    xg = df.pivot_table(index="match_id", columns="h_a", values="xG", aggfunc="sum", fill_value=0.0)
+    meta = df.drop_duplicates("match_id").set_index("match_id")
+    xg = xg.reindex(meta.index, fill_value=0.0)
+    rows = []
+    for mid, m in meta.iterrows():
+        try:
+            stamp = str(m["date"])[:10]
+            dt.date.fromisoformat(stamp)
+            hg, ag, season = int(m["home_goals"]), int(m["away_goals"]), int(m["season"])
+        except (TypeError, ValueError):
+            continue
+        home, away = str(m["home_team"]).strip(), str(m["away_team"]).strip()
+        if not home or not away:
+            continue
+        hx = float(xg.at[mid, "h"]) if "h" in xg.columns else 0.0
+        ax = float(xg.at[mid, "a"]) if "a" in xg.columns else 0.0
+        rows.append({"tarih": stamp, "lig": league, "sezon": season, "us_id": str(int(mid)),
+                     "ev": home, "dep": away, "hg": hg, "ag": ag, "ev_xg": round(hx, 4), "dep_xg": round(ax, 4),
+                     "div": "", "ev_fd": "", "dep_fd": ""})
+    return rows
+
+
+def fetch_wfr_league(session, league: str, *, timeout: float = 120.0) -> tuple[list[dict], str]:
+    """Understat şutlarının worldfootballR_data GitHub sürümündeki arşivi (2014/15'ten, ara ara güncellenir).
+
+    Understat sitesi kapalıyken geçmişi doldurmak için. ``pyreadr`` gerekir (yalnız bu kaynakta)."""
+    import tempfile
+
+    try:
+        import pyreadr
+    except ImportError:
+        return [], "pyreadr kurulu değil"
+    try:
+        r = session.get(WFR_URL.format(league=league), headers={"User-Agent": UA}, timeout=timeout)
+    except Exception as exc:  # noqa: BLE001
+        return [], f"arşiv hata: {type(exc).__name__}"
+    if r.status_code != 200 or not r.content:
+        return [], f"arşiv HTTP {r.status_code}"
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "shots.rds"
+        f.write_bytes(r.content)
+        try:
+            shots = next(iter(pyreadr.read_r(str(f)).values()))
+        except Exception as exc:  # noqa: BLE001
+            return [], f"arşiv okunamadı: {type(exc).__name__}"
+    rows = shots_to_matches(shots, league)
+    return rows, "tamam (arşiv)" if rows else "arşiv boş"
 
 
 def _loads(text: str):
@@ -260,8 +330,12 @@ def merge(old: list[dict], new: list[dict]) -> list[dict]:
 
 
 def update(seasons: Iterable[int], leagues: Iterable[str] = tuple(LEAGUES), *, pause_s: float = 3.0,
-           session=None, path: Path | None = None, fd_path: Path | None = None) -> dict[str, Any]:
-    """Seçilen lig-sezonları çek, dosyaya birleştir, matches.csv adlarını yeniden eşle."""
+           session=None, path: Path | None = None, fd_path: Path | None = None,
+           arsiv: bool = False) -> dict[str, Any]:
+    """Seçilen lig-sezonları çek, dosyaya birleştir, matches.csv adlarını yeniden eşle.
+
+    ``arsiv=True``: önce her lig için worldfootballR arşivini indir (geçmiş), sonra Understat'ı dene (güncel).
+    Understat aynı maç için veri verirse onunki kalır (merge sırası)."""
     import requests
 
     session = session or requests.Session()
@@ -269,6 +343,12 @@ def update(seasons: Iterable[int], leagues: Iterable[str] = tuple(LEAGUES), *, p
     new: list[dict] = []
     durum: dict[str, str] = {}
     first = True
+    leagues = list(leagues)
+    if arsiv:
+        for league in leagues:
+            rows, status = fetch_wfr_league(session, league)
+            durum[f"{league}/arsiv"] = f"{status}, {len(rows)} maç"
+            new.extend(rows)
     for league in leagues:
         for season in seasons:
             if not first:
@@ -295,3 +375,67 @@ def team_lookup(rows: list[dict]) -> dict[tuple[str, str, str, str], tuple[float
             k = (r["div"], (d + dt.timedelta(days=shift)).isoformat(), r["ev_fd"], r["dep_fd"])
             out.setdefault(k, (float(r["ev_xg"]), float(r["dep_xg"])))
     return out
+
+
+# ------------------------------------------------------------------------------------------------ ilk motor bağlantısı
+# Açık maç günü (ilk motor) lig kodu -> matches.csv bölümü. Rusya ligi ilk motorun lig listesinde yok.
+OPEN_MATCHDAY_DIV = {"ENG_1_premier-league": "E0", "ESP_1_la-liga": "SP1", "ITA_1_serie-a": "I1",
+                     "GER_1_bundesliga": "D1", "FRA_1_ligue-1": "F1"}
+_XG_CACHE: dict[str, tuple[float, list[dict]]] = {}
+
+
+def _cached_xg(path: Path | None = None) -> list[dict]:
+    path = path or XG_FILE
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return []
+    hit = _XG_CACHE.get(str(path))
+    if hit is None or hit[0] != mtime:
+        hit = (mtime, read_xg(path))
+        _XG_CACHE[str(path)] = hit
+    return hit[1]
+
+
+def real_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | None = None) -> dict[tuple[str, str, str], tuple[float, float]]:
+    """İlk motorun oynanmış maç satırları (date, home, away, ft_home, ft_away) için Understat xG'si.
+
+    Dönen: (tarih, ev, dep) -> (ev_xg, dep_xg), adlar ilk motorun adlarıyla. Eşleşmeyen maç yok sayılır; çağıran
+    şut tahminine döner. ``QUANTFOOT_GERCEK_XG=0`` ile kapatılır. Geçmiş testte gerçek xG, şut tahminine göre 1X2 RPS'i
+    −0,0013 ve gol log-olabilirliğini +0,009 iyileştirdi (reports/research/xg_etki.md)."""
+    if os.environ.get("QUANTFOOT_GERCEK_XG", "1") == "0":
+        return {}
+    div = OPEN_MATCHDAY_DIV.get(league_code)
+    lig = next((k for k, v in LEAGUES.items() if v == div), None)
+    if lig is None:
+        return {}
+    xg_rows = [r for r in _cached_xg(path) if r["lig"] == lig]
+    if not xg_rows:
+        return {}
+    fd = []
+    for r in results:
+        try:
+            day = str(r.get("date") or "").strip()[:10]
+            dt.date.fromisoformat(day)
+            hg, ag = int(float(r["ft_home"])), int(float(r["ft_away"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        home, away = str(r.get("home") or "").strip(), str(r.get("away") or "").strip()
+        if home and away:
+            fd.append({"div": div, "date": day, "home": home, "away": away, "hg": hg, "ag": ag})
+    if not fd:
+        return {}
+    first = min(f["date"] for f in fd)
+    first = (dt.date.fromisoformat(first) - dt.timedelta(days=2)).isoformat()
+    xg_rows = [r for r in xg_rows if r["tarih"] >= first]
+    tmap = build_team_map(xg_rows, fd)
+    idx: dict[tuple[str, str, str], tuple[float, float]] = {}
+    for r in xg_rows:
+        h, a = tmap.get((lig, r["ev"])), tmap.get((lig, r["dep"]))
+        if not h or not a:
+            continue
+        d = dt.date.fromisoformat(r["tarih"])
+        for shift in (0, -1, 1):
+            idx.setdefault(((d + dt.timedelta(days=shift)).isoformat(), h, a), (float(r["ev_xg"]), float(r["dep_xg"])))
+    return {(f["date"], f["home"], f["away"]): idx[(f["date"], f["home"], f["away"])]
+            for f in fd if (f["date"], f["home"], f["away"]) in idx}

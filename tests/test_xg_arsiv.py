@@ -1,5 +1,8 @@
 import datetime as dt
 import json
+import types
+
+import pytest
 
 from quantfoot.data import xg_arsiv as X
 
@@ -112,3 +115,90 @@ def test_fetch_uses_ajax_headers_and_reports_failure():
 def test_current_season():
     assert X.current_season(dt.date(2026, 12, 11)) == 2026
     assert X.current_season(dt.date(2026, 3, 1)) == 2025
+
+
+def test_shots_to_matches_sums_xg_and_uses_home_away_column():
+    import pandas as pd
+
+    from quantfoot.data.xg_arsiv import shots_to_matches
+
+    shots = pd.DataFrame({
+        "match_id": [1.0, 1.0, 1.0, 2.0, 2.0, 3.0],
+        "date": ["2023-08-12 14:00:00"] * 3 + ["2023-08-13 16:30:00"] * 2 + ["bozuk"],
+        "home_team": ["Arsenal"] * 3 + ["Chelsea"] * 2 + ["X"],
+        "away_team": ["Fulham"] * 3 + ["Liverpool"] * 2 + ["Y"],
+        "home_goals": [2.0] * 3 + [1.0] * 2 + [0.0],
+        "away_goals": [0.0] * 3 + [1.0] * 2 + [0.0],
+        "season": [2023.0] * 6,
+        "h_a": ["h", "h", "a", None, None, "h"],
+        "home_away": [None, None, None, "a", "a", None],
+        "xG": [0.5, 0.25, 0.1, 0.3, 0.2, 0.1],
+    })
+    rows = {r["us_id"]: r for r in shots_to_matches(shots, "EPL")}
+    assert set(rows) == {"1", "2"}  # bozuk tarihli maç atlanır
+    assert rows["1"]["ev_xg"] == 0.75 and rows["1"]["dep_xg"] == 0.1 and rows["1"]["tarih"] == "2023-08-12"
+    assert rows["2"]["ev_xg"] == 0.0 and rows["2"]["dep_xg"] == 0.5  # ev sahibinin şutu yok -> 0
+    assert rows["2"]["hg"] == 1 and rows["2"]["sezon"] == 2023
+
+
+def test_fetch_wfr_league_reads_rds(tmp_path):
+    pyreadr = pytest.importorskip("pyreadr")
+    import pandas as pd
+
+    from quantfoot.data.xg_arsiv import fetch_wfr_league
+
+    shots = pd.DataFrame({"match_id": [7.0, 7.0], "date": ["2020-01-01 15:00:00"] * 2, "home_team": ["A", "A"],
+                          "away_team": ["B", "B"], "home_goals": [1.0, 1.0], "away_goals": [0.0, 0.0],
+                          "season": [2019.0, 2019.0], "h_a": ["h", "a"], "xG": [0.4, 0.2]})
+    f = tmp_path / "x.rds"
+    pyreadr.write_rds(str(f), shots)
+
+    class _S:
+        def get(self, url, **kw):
+            assert "worldfootballR_data" in url and "Serie_A_shot_data.rds" in url
+            return types.SimpleNamespace(status_code=200, content=f.read_bytes())
+
+    rows, status = fetch_wfr_league(_S(), "Serie_A")
+    assert status == "tamam (arşiv)" and len(rows) == 1 and rows[0]["ev_xg"] == 0.4
+
+
+def _xg_file(tmp_path):
+    rows = []
+    teams = [("Manchester United", "Fulham"), ("Arsenal", "Wolverhampton Wanderers"), ("Fulham", "Arsenal"),
+             ("Wolverhampton Wanderers", "Manchester United"), ("Arsenal", "Manchester United"),
+             ("Fulham", "Wolverhampton Wanderers")]
+    for i, (h, a) in enumerate(teams):
+        day = (dt.date(2026, 8, 15) + dt.timedelta(days=7 * i)).isoformat()
+        rows.append({"tarih": day, "lig": "EPL", "sezon": 2026, "us_id": str(i), "ev": h, "dep": a, "hg": i % 3,
+                     "ag": 1, "ev_xg": 1.0 + i / 10, "dep_xg": 0.5, "div": "", "ev_fd": "", "dep_fd": ""})
+    path = tmp_path / "xg.csv.gz"
+    X.write_xg(rows, path)
+    om = {"Manchester United": "Man Utd", "Fulham": "Fulham FC", "Arsenal": "Arsenal FC",
+          "Wolverhampton Wanderers": "Wolves"}
+    results = [{"date": r["tarih"], "home": om[r["ev"]], "away": om[r["dep"]], "ft_home": str(r["hg"]),
+                "ft_away": str(r["ag"])} for r in rows]
+    return path, results
+
+
+def test_real_xg_lookup_maps_first_engine_names(tmp_path, monkeypatch):
+    path, results = _xg_file(tmp_path)
+    out = X.real_xg_lookup("ENG_1_premier-league", results, path=path)
+    assert len(out) == 6
+    assert out[("2026-08-15", "Man Utd", "Fulham FC")] == (1.0, 0.5)
+    assert X.real_xg_lookup("TUR_1_super-lig", results, path=path) == {}  # Understat'ta yok
+    monkeypatch.setenv("QUANTFOOT_GERCEK_XG", "0")
+    assert X.real_xg_lookup("ENG_1_premier-league", results, path=path) == {}
+
+
+def test_first_engine_uses_real_xg_when_matched(tmp_path, monkeypatch):
+    from quantfoot.data import open_matchday as OM
+
+    path, results = _xg_file(tmp_path)
+    monkeypatch.setattr(X, "XG_FILE", path)
+    head = "date,home,away,ft_home,ft_away,home_shots,away_shots,home_target,away_target\n"
+    body = "".join(f"{r['date']},{r['home']},{r['away']},{r['ft_home']},{r['ft_away']},10,10,4,4\n" for r in results)
+    obs, _, _ = OM.parse_results_csv(head + body, league_code="ENG_1_premier-league")
+    assert obs[0].home_xg == 1.0 and obs[0].away_xg == 0.5
+    proxy = OM.estimate_shot_proxy_xg(10, 4)
+    obs, _, _ = OM.parse_results_csv(head + body, league_code="TUR_1_super-lig")
+    assert obs[0].home_xg == proxy

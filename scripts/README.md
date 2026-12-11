@@ -28,6 +28,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir; Club Elo GitHub'dan erişilemediği için tahminler bunu kullanır.
 - `clubelo_izle.py`: Club Elo anlığının varlığı ve tazeliği.
 - `ilk11_guncelle.py`: kesin ilk 11 açıklanınca eksik düzenli oyuncular ve güncel tahmin → `data/ileri_kayit/*/kadro.jsonl` (`ilk11-guncelle` işi, 15 dakikada bir; yerelde `--dongu 10 --git-pull`).
+- `xg_guncelle.py`: ücretsiz maç xG'si (Understat; site kapalıyken worldfootballR arşivi) → `data/xg/understat_maclar.csv.gz` (`xg-guncelle` işi, günde bir; arşiv pazartesileri).
 - `ileri_kayit.py`: ileriye dönük tahmin defteri; maç öncesi tahmin ve fiyat, maç sonrası ESPN skoru, haftalık isabet/CLV/kâr özeti ve lig karnesi (kaybettiren lig değer listesinden çıkar) → `data/ileri_kayit/`, `reports/ileri_kayit/` (`ileri-kayit` işi, saatte bir).
 
 ## 3. Sonuç, getiri ve kalibrasyon takibi
@@ -61,6 +62,8 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `archive_calendar_backtest.py`: arşiv takvim onarımı öncesi/sonrası 1X2.
 - `ilk11_piyasa_testi.py`: ilk 11 fiyata bilgi ekliyor mu.
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.
+- `kadro_onem_olcum.py`: eksik oyuncunun önemi (süre + piyasa değeri, transfermarkt-datasets) fiyata bir şey katıyor mu → `reports/research/kadro_onem.md`.
+- `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
 - `form_etki_olcum.py`: sezon içi form pazar olasılığına bilgi katıyor mu.
 - `pazar_politikasi_olcum.py`: her pazar için son 2 sezon isabet ve kalibrasyon.
 - `pinnacle_kalibrasyon_olcumu.py`: üretim kalibrasyonu Pinnacle fiyatlı girdilerde doğru mu.

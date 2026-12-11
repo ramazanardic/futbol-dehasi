@@ -1,0 +1,154 @@
+{
+ "ligler": {
+  "D1": 1620,
+  "E0": 2010,
+  "F1": 1777,
+  "I1": 2020,
+  "RUS": 1333,
+  "SP1": 2029
+ },
+ "dogrulama": [
+  "2019-07-01",
+  "2021-07-01"
+ ],
+ "toplam": {
+  "n_dogrulama": 4031,
+  "n_olcum": 10789,
+  "xg_kapsam_olcum_%": 76.9,
+  "secilen_xg_agirligi": 0.75,
+  "dogrulama_xg_agirliklari": {
+   "xg_0.3": 0.20429,
+   "xg_0.45": 0.20397,
+   "xg_0.6": 0.20378,
+   "xg_0.75": 0.20374,
+   "xg_0.9": 0.20384
+  },
+  "gol_0.0": {
+   "rps": 0.20148,
+   "gol_ll": -2.92282,
+   "ou25_ll": -0.68325,
+   "rps_fark_sut": 3e-05,
+   "rps_ci95": [
+    -0.00056,
+    0.00061
+   ],
+   "gol_ll_fark_sut": -0.00073,
+   "gol_ll_ci95": [
+    -0.00499,
+    0.00343
+   ],
+   "ou25_ll_fark_sut": -0.00233,
+   "ou25_ll_ci95": [
+    -0.0052,
+    0.00052
+   ]
+  },
+  "sut_0.6": {
+   "rps": 0.20145,
+   "gol_ll": -2.92209,
+   "ou25_ll": -0.68092
+  },
+  "xg_0.75": {
+   "rps": 0.2002,
+   "gol_ll": -2.91289,
+   "ou25_ll": -0.67809,
+   "rps_fark_sut": -0.00126,
+   "rps_ci95": [
+    -0.0017,
+    -0.0008
+   ],
+   "gol_ll_fark_sut": 0.0092,
+   "gol_ll_ci95": [
+    0.00662,
+    0.01179
+   ],
+   "ou25_ll_fark_sut": 0.00283,
+   "ou25_ll_ci95": [
+    0.0011,
+    0.00452
+   ]
+  },
+  "piyasa_erken": {
+   "sut_0.6": {
+    "w": 0.0,
+    "rps_piyasa": 0.19446,
+    "rps_fark": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "xg_0.75": {
+    "w": 0.0,
+    "rps_piyasa": 0.19446,
+    "rps_fark": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "piyasa_kapanis": {
+   "sut_0.6": {
+    "w": 0.0,
+    "rps_piyasa": 0.19426,
+    "rps_fark": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "xg_0.75": {
+    "w": 0.0,
+    "rps_piyasa": 0.19426,
+    "rps_fark": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "D1": {
+  "n_olcum": 1620,
+  "xg_kapsam_olcum_%": 75.8,
+  "secilen_xg_agirligi": 0.9,
+  "rps_fark_sut": -0.00158,
+  "gol_ll_fark_sut": 0.00389
+ },
+ "E0": {
+  "n_olcum": 2010,
+  "xg_kapsam_olcum_%": 76.3,
+  "secilen_xg_agirligi": 0.6,
+  "rps_fark_sut": -0.00099,
+  "gol_ll_fark_sut": 0.00684
+ },
+ "F1": {
+  "n_olcum": 1777,
+  "xg_kapsam_olcum_%": 79.1,
+  "secilen_xg_agirligi": 0.9,
+  "rps_fark_sut": -0.00105,
+  "gol_ll_fark_sut": 0.00197
+ },
+ "I1": {
+  "n_olcum": 2020,
+  "xg_kapsam_olcum_%": 76.3,
+  "secilen_xg_agirligi": 0.6,
+  "rps_fark_sut": -0.00121,
+  "gol_ll_fark_sut": 0.01988
+ },
+ "RUS": {
+  "n_olcum": 1333,
+  "xg_kapsam_olcum_%": 76.7,
+  "secilen_xg_agirligi": 0.9,
+  "rps_fark_sut": 0.00019,
+  "gol_ll_fark_sut": 0.00474
+ },
+ "SP1": {
+  "n_olcum": 2029,
+  "xg_kapsam_olcum_%": 76.9,
+  "secilen_xg_agirligi": 0.6,
+  "rps_fark_sut": -0.00197,
+  "gol_ll_fark_sut": 0.0126
+ }
+}
