@@ -10,6 +10,7 @@ Dosyalar ``data/ileri_kayit/<YYYY-AA>/`` altında, başlama ayına göre (TSİ) 
 * ``secimler.jsonl``   Nesine değer listesi ve maç başına tercih (alınan oran, o anki adil olasılık)
 * ``nesine.jsonl``     eşleşen maçın Nesine oranları (MS, 2,5, İY, İY/MS; yalnız değişince) ve motorun aynı andaki
                        olasılığı, adil oranı ve EV'si
+* ``uyari.jsonl``     anlık Nesine gecikme uyarıları (``scripts/nesine_uyari.py``; taze borsa fiyatına göre)
 * ``sonuclar.jsonl``   ESPN'den doğrulanmış tam maç (ve varsa ilk yarı) skoru
 * ``calisma.jsonl``    her çalışmanın özeti (kaç kayıt, hangi kaynak erişilemedi)
 
@@ -29,7 +30,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
-         "nesine")
+         "nesine", "uyari")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
@@ -534,7 +535,8 @@ def _pick_section(picks: Sequence[Mapping[str, Any]]) -> list[str]:
 
 TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en güvenli tercih",
            "motor_deger": "Motor değerli seçimi (≥ %3 avantaj)",
-           "yari_deger": "Yarı Motoru değerli seçimi (İY, İY/MS; ≥ %3 avantaj)"}
+           "yari_deger": "Yarı Motoru değerli seçimi (İY, İY/MS; ≥ %3 avantaj)",
+           "uyari": "Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4)"}
 
 
 def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
@@ -542,6 +544,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     out_dir = Path(out_dir)
     t, s, f, p, c, kd = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
                                                   "kadro"))
+    p = p + [u for u in ledger.read("uyari") if u.get("id")]  # anlık uyarılar da seçim olarak ölçülür
     weeks: dict[str, list[dict]] = defaultdict(list)
     for row in t:
         weeks[week_key(row["kickoff_utc"])].append(row)

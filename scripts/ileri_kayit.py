@@ -18,7 +18,9 @@ kaydet  ``references.json``'daki keskin fiyattan (Pinnacle varsa o, yoksa borsa)
         2.5 fiyatı olmayan maçta yalnız sonuç pazarları kaydedilir (SISTEM_HARITASI kuralı).
 sonuc   başlamasının üstünden 2,5 saat geçmiş, sonucu olmayan maçları ESPN'de ad + başlama saatiyle eşler; doğrulanmış
         90 dakika skorunu (ve doğrulanabildiyse ilk yarıyı) ekler. 10 günde bulunamayan maç ölçüme girmez.
-ozet    ``reports/ileri_kayit/GENEL.md`` ve ``haftalik/<yıl>-H<hafta>.md``.
+ozet    ``reports/ileri_kayit/GENEL.md``, ``haftalik/<yıl>-H<hafta>.md`` ve lig karnesi (``LIGLER.md`` +
+        ``lig_karnesi.json``: kapanışı düzenli kaybettiren ligler değer listesinden ve uyarılardan çıkar;
+        ``src/quantfoot/evaluation/lig_karnesi.py``).
 
 Nesine okunabildiyse her çalışmada ``reports/ileri_kayit/son_oranlar.json`` baştan yazılır: başlamasına ``--son-ufuk``
 saatten az kalmış her futbol maçının o anki açık MS, 2,5, İY ve İY/MS oranları ve bu pazarların açık/kapalı durumu.
@@ -155,7 +157,7 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None) ->
 
 
 def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[dict] | None,
-           ufuk_h: float = UFUK_H, version: str | None = None) -> dict[str, int]:
+           ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None) -> dict[str, int]:
     from quantfoot.markets import nesine_deger as nd
     from quantfoot.models.kapanis_motoru import select_picks
 
@@ -216,14 +218,17 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         b = _pair_bulten(rec, bulten)
         if b is None:
             continue
-        base = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, "nesine_kod": b.get("code")}
+        base = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, "nesine_kod": b.get("code"),
+                "lig_adi": b.get("league")}
+        # Lig karnesinin dışladığı ligde de değer seçimi kaydedilir (``lig_disi``): ölçüm sürer, lig düzelirse döner.
+        disi = {"lig_disi": True} if dislanan and str(b.get("league") or "") in dislanan else {}
         for v in nd.value_bets([b], group, now=now):
             sel = IK.norm_market(v["selection"])
             if (rec["id"], "deger", sel) in have_pick:
                 continue
             have_pick.add((rec["id"], "deger", sel))
             new_s.append({**base, "tur": "deger", "secim": sel, "oran": float(v["nesine_odds"]),
-                          "adil_p": v["fair_prob"], "ev": v["ev"], "keskin": v["sharp_source"]})
+                          "adil_p": v["fair_prob"], "ev": v["ev"], "keskin": v["sharp_source"], **disi})
         offered = {G.NESINE_TO_MOTOR[k]: v for k, v in (b.get("odds") or {}).items() if k in G.NESINE_TO_MOTOR}
         yari_offered = {k: float(v) for k, v in (b.get("yari_odds") or {}).items()}
         if not offered and not yari_offered:
@@ -405,7 +410,10 @@ def main(argv: list[str] | None = None) -> int:
                 run["nesine_pazar"] = catalog
             if bulten:
                 run["nesine_yari_mac"] = sum(1 for b in bulten if b.get("yari_odds"))
-            run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version()))
+            from quantfoot.evaluation.lig_karnesi import dislanan_ligler
+
+            run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version(),
+                              dislanan_ligler(args.rapor / "lig_karnesi.json")))
         except Exception as exc:  # noqa: BLE001
             failed = True
             run["kaydet_hata"] = f"{type(exc).__name__}: {exc}"[:300]
@@ -420,7 +428,9 @@ def main(argv: list[str] | None = None) -> int:
     if "kaydet" in args.adim or "sonuc" in args.adim:
         ledger.append("calisma", [run], month_of=lambda r: IK.month_key(r["kayit_utc"]))
     if "ozet" in args.adim:
-        written = IK.write_reports(ledger, args.rapor)
+        from quantfoot.evaluation import lig_karnesi as LK
+
+        written = IK.write_reports(ledger, args.rapor) + LK.yaz(ledger, args.rapor)
         run["rapor"] = [str(p.relative_to(args.rapor)) if p.is_relative_to(args.rapor) else str(p) for p in written]
     print(json.dumps(run, ensure_ascii=False, indent=1))
     if str(run.get("nesine", "")).startswith("hata"):

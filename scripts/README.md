@@ -11,6 +11,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `kapanis_tahmin.py`: Kapanış Motoru ile tek maç; Pinnacle fiyatından tüm varsayılan pazarlar.
 - `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).
 - `nesine_deger.py`: günlük değer listesi; Nesine oranı keskin piyasanın adil oranından yüksek mi; önerilen miktar (`--kasa` ile TL).
+- `nesine_uyari.py`: anlık Nesine gecikme uyarısı; Nesine oranı taze borsa adil oranını %4 geçince GitHub konusuna (isteğe bağlı Telegram) bildirim → `data/ileri_kayit/*/uyari.jsonl` (`nesine-uyari` işi, 10 dakikada bir; `docs/NESINE_UYARI.md`).
 - `oran_kaydi.py`: yerel Nesine oran kaydı; birkaç dakikada bir, yalnız değişen oranlar → `tahminler/oran_kaydi/` (`docs/ORAN_KAYDI.md`).
 - `kadro_haber.py`: yeni sakat/cezalı haberi ve fiyatın haberden önce mi alındığı.
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
@@ -27,7 +28,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir; Club Elo GitHub'dan erişilemediği için tahminler bunu kullanır.
 - `clubelo_izle.py`: Club Elo anlığının varlığı ve tazeliği.
 - `ilk11_guncelle.py`: kesin ilk 11 açıklanınca eksik düzenli oyuncular ve güncel tahmin → `data/ileri_kayit/*/kadro.jsonl` (`ilk11-guncelle` işi, 15 dakikada bir; yerelde `--dongu 10 --git-pull`).
-- `ileri_kayit.py`: ileriye dönük tahmin defteri; maç öncesi tahmin ve fiyat, maç sonrası ESPN skoru, haftalık isabet/CLV/kâr özeti → `data/ileri_kayit/`, `reports/ileri_kayit/` (`ileri-kayit` işi, saatte bir).
+- `ileri_kayit.py`: ileriye dönük tahmin defteri; maç öncesi tahmin ve fiyat, maç sonrası ESPN skoru, haftalık isabet/CLV/kâr özeti ve lig karnesi (kaybettiren lig değer listesinden çıkar) → `data/ileri_kayit/`, `reports/ileri_kayit/` (`ileri-kayit` işi, saatte bir).
 
 ## 3. Sonuç, getiri ve kalibrasyon takibi
 
@@ -51,6 +52,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `nesine_deger_backtest.py`: Nesine–Pinnacle değer mantığının arşivde vekil ölçümü (`reports/research/nesine_deger.md`).
 - `oran_kaymasi.py`: oran kayması modeli; ölçüm ve canlı model dosyaları (`reports/research/oran_kaymasi.md`).
 - `korner_kart_olcum.py`: piyasa bilgili korner/kart modeli; ölçüm ve canlı model dosyaları.
+- `alt_lig_gecmis_katki.py`: Alt ve ek liglerde football-data sonuç arşivinden Elo/form fiyata katkı yapıyor mu (yapmıyor, `reports/research/alt_lig_gecmis.md`).
 - `alt_lig_olcum.py`: Pinnacle alt liglerde daha mı zayıf, lig kademesine göre ölçüm.
 - `kadro_haber_olcum.py`: kadro haberleri fiyata ne zaman yansıyor, git geçmişinden ölçüm.
 - `backtest_karsilastir.py`: modellerin kronolojik walk-forward kıyası (`make backtest`).

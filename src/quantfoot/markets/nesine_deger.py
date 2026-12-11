@@ -277,14 +277,19 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
 
 def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], *, min_ev: float = MIN_EV,
                min_odds: float = MIN_ODDS, max_ev: float = MAX_EV, now: dt.datetime | None = None,
-               max_age_h: float = MAX_SHARP_AGE_H) -> list[dict[str, Any]]:
+               max_age_h: float = MAX_SHARP_AGE_H, dislanan: Iterable[str] | None = None) -> list[dict[str, Any]]:
     """Nesine oranı × keskin adil olasılık − 1 ≥ ``min_ev`` olan seçimler, EV'ye göre azalan.
 
     Her satırda ``miktar_pay``: kasanın önerilen oranı (``strategy/bahis_miktari.py``; 0 = Pas).
+    ``dislanan``: lig karnesinin çıkardığı Nesine lig adları (``evaluation/lig_karnesi.py``); bu liglerin maçları
+    listeye ve miktar tavanlarına girmez.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
+    skip = {str(x) for x in dislanan or ()}
     rows = []
     for m in matches:
+        if skip and str(m.get("league") or "") in skip:
+            continue
         ref = match_reference(m, refs)
         if ref is None:
             continue

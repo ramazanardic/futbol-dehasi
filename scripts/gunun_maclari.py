@@ -514,7 +514,9 @@ def st_deger(ctx: Ctx) -> str:
         origin = "Nesine canlı bülten"
     bulten = nd.parse_prebulten(payload)
     refs = nd.load_references(ctx.args.referans)
-    ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now)
+    from quantfoot.evaluation.lig_karnesi import dislanan_ligler
+
+    ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now, dislanan=dislanan_ligler())
     paired = 0
     for m in ctx.matches:
         best, score = None, 0.0
