@@ -83,7 +83,12 @@ def _collect_oos_predictions(
     preds: dict[str, list[list[float]]] = {k: [] for k in models}
     outcomes: list[int] = []
 
-    init_slice = ordered[:min_train]
+    # The first forecast day must not see its own results: matches of the warm-up window played on that same
+    # day are held back from the initial fit and released with the day's other results.
+    first_day = ordered[min_train].date
+    init_slice = [x for x in ordered[:min_train] if x.date < first_day]
+    if not init_slice:
+        raise ValueError("Need at least one match before the first forecast day to fit the initial models.")
     as_of_init = init_slice[-1].date
     dc = HybridXGDixonColes().fit(init_slice, as_of=as_of_init)
     mr = MarketRatingsModel().fit(init_slice, as_of=as_of_init) if MARKET_MODEL in models else None
@@ -93,8 +98,8 @@ def _collect_oos_predictions(
 
     # Results become known only after the day ends: same-day matches (often simultaneous kick-offs) must not
     # feed each other's forecasts, so refits use strictly earlier days and online updates are released per day.
-    pending: list[Any] = []
-    pending_day = None
+    pending: list[Any] = [x for x in ordered[:min_train] if x.date == first_day]
+    pending_day = first_day if pending else None
 
     for idx in range(min_train, len(ordered)):
         m = ordered[idx]

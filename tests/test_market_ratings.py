@@ -89,6 +89,19 @@ def test_walk_forward_never_uses_the_predicted_match_price():
     assert preds[wf.MARKET_MODEL][-1] == preds2[wf.MARKET_MODEL][-1]
 
 
+def test_walk_forward_warm_up_never_sees_the_first_forecast_day():
+    # A warm-up match played on the first forecast day is a same-day result: it must not move that day's forecasts.
+    season = sorted(_season(with_market=False), key=lambda m: m.date)
+    season[23] = dataclasses.replace(season[23], date=season[24].date)
+    preds, outcomes = wf._collect_oos_predictions(season, min_train=24, refit_every=5)
+    tampered = list(season)
+    tampered[23] = dataclasses.replace(season[23], home_goals=7.0, away_goals=0.0)
+    preds2, _ = wf._collect_oos_predictions(tampered, min_train=24, refit_every=5)
+    assert len(outcomes) == len(season) - 24
+    for model in wf.active_models(season):
+        assert preds[model][0] == preds2[model][0], model
+
+
 def test_pool_learner_finds_dominant_model_and_accepts_mappings():
     rng = np.random.default_rng(0)
     n = 1500

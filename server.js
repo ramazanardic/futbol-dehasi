@@ -112,6 +112,31 @@ function runPythonBridge(args, stdinText, timeoutMs = 15000) {
 }
 
 app.disable("x-powered-by");
+
+// DNS rebinding koruması: panel yalnız bu bilgisayara açıkken, adresi bu bilgisayara yönlendirilmiş başka bir
+// alan adından gelen istekler reddedilir; yoksa herhangi bir web sitesi paneli okuyup Firecrawl araması başlatabilir.
+const LOOPBACK_NAMES = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+function hostnameOf(hostHeader) {
+  const value = String(hostHeader || "").trim().toLowerCase();
+  if (value.startsWith("[")) {
+    const end = value.indexOf("]");
+    return end === -1 ? value : value.slice(0, end + 1);
+  }
+  const colon = value.indexOf(":");
+  return colon === -1 ? value : value.slice(0, colon);
+}
+
+if (LOOPBACK_NAMES.has(HOST)) {
+  app.use((req, res, next) => {
+    if (LOOPBACK_NAMES.has(hostnameOf(req.headers.host))) {
+      next();
+      return;
+    }
+    res.status(403).type("text").send("Forbidden host");
+  });
+}
+
 app.use(express.json({ limit: "64kb" }));
 
 app.use((_req, res, next) => {
@@ -310,4 +335,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, createRateLimiter };
+module.exports = { app, createRateLimiter, hostnameOf };

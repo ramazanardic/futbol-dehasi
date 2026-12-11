@@ -7,7 +7,7 @@ const path = require("node:path");
 const http = require("node:http");
 
 const rootDir = path.resolve(__dirname, "..", "..");
-const { app } = require(path.join(rootDir, "server.js"));
+const { app, hostnameOf } = require(path.join(rootDir, "server.js"));
 const dc = require(path.join(rootDir, "terminal", "dixon_coles.js"));
 
 function listenEphemeral(expressApp) {
@@ -54,6 +54,36 @@ test("server.js sets security headers and serves /health and /terminal/dixon_col
     assert.equal(arena24.status, 200);
     const arenaBody = await arena24.json();
     assert.equal(arenaBody.date, "2026-11-24");
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+function getWithHost(baseUrl, pathname, host) {
+  const url = new URL(pathname, baseUrl);
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      { hostname: url.hostname, port: url.port, path: url.pathname, method: "GET", headers: { Host: host } },
+      (res) => {
+        res.resume();
+        res.on("end", () => resolve(res.statusCode));
+      }
+    );
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+test("server.js rejects foreign Host headers while bound to loopback (DNS rebinding)", async () => {
+  assert.equal(hostnameOf("localhost:3000"), "localhost");
+  assert.equal(hostnameOf("[::1]:3000"), "[::1]");
+  assert.equal(hostnameOf("Evil.Example"), "evil.example");
+  const { server, baseUrl } = await listenEphemeral(app);
+  try {
+    assert.equal(await getWithHost(baseUrl, "/health", "evil.example:3000"), 403);
+    assert.equal(await getWithHost(baseUrl, "/api/open-matchday/leagues", "attacker.test"), 403);
+    assert.equal(await getWithHost(baseUrl, "/health", "localhost:3000"), 200);
+    assert.equal(await getWithHost(baseUrl, "/health", "127.0.0.1"), 200);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
