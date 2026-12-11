@@ -250,3 +250,11 @@ def test_closing_rows_follow_the_freshest_source(tmp_path):
     assert last["ou25"] == [1.85, 2.02]  # 2.5 fiyatı grubun en tazesinden
     [t] = led.read("tahminler")
     assert t["kaynak"] == "Pinnacle (TheOddsAPI)"  # tahmin günlük akıştaki gibi Pinnacle önce
+
+
+def test_report_without_results_has_no_empty_market_table(tmp_path):
+    led = IK.Ledger(tmp_path / "d")
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    IK.write_reports(led, tmp_path / "r")
+    text = (tmp_path / "r" / "GENEL.md").read_text(encoding="utf-8")
+    assert "Henüz sonuçlanmış maç yok" in text and "| Pazar |" not in text and "| Tür |" in text
