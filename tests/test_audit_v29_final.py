@@ -167,10 +167,8 @@ def test_o35_api_football_429_and_errors_not_cached(monkeypatch, tmp_path):
 def test_o36_o38_o40_shared_devig_and_red_xg_constants():
     from quantfoot.markets import inplay, inplay_engine
     from quantfoot.markets.devig import devig
-    from quantfoot.markets.goal_tail_fit import devig2
 
     p_central = devig([1.90, 1.90], method="power").probabilities
-    assert devig2((1.90, 1.90)) == pytest.approx(float(p_central[0]), abs=1e-12)
     assert inplay.devig_power([1.90, 1.90]) == pytest.approx([float(p_central[0]), float(p_central[1])], abs=1e-12)
 
     assert inplay_engine.RED_OWN_ATTACK_MULT == inplay.RED_SELF

@@ -1,37 +1,7 @@
-import numpy as np
 import pytest
 
 from quantfoot.evaluation.leg_grading import grade
 from quantfoot.evaluation.settlement import settle_selection
-from quantfoot.markets.match_simulator import (
-    CORE_21_SELECTIONS, MatchSimConfig, _first_goal_home_share, precision_fuse_probabilities, simulate_deep_match,
-)
-
-
-def test_first_goal_in_shared_segment_is_conditional_on_drawn_counts():
-    assert np.allclose(_first_goal_home_share(np.array([1, 3, 1]), np.array([1, 1, 3])),
-                       [.5, .75, .25])
-
-
-def test_asymmetric_cards_change_expected_goals_not_just_variance():
-    common = dict(mu_home=1.6, mu_away=1.3, game_state=False, away_red_prob=0, kappa=0)
-    normal = simulate_deep_match(MatchSimConfig(**common, home_red_prob=0), n=60_000, seed=4)
-    cards = simulate_deep_match(MatchSimConfig(**common, home_red_prob=.65), n=60_000, seed=4)
-    assert cards.diagnostics["red_card_match_prob"] == pytest.approx(.65, abs=.012)
-    h, a = zip(*normal.segment_goal_means.values())
-    base_h, base_a = sum(h), sum(a)
-    h, a = zip(*cards.segment_goal_means.values())
-    assert sum(h) < base_h - .07
-    assert sum(a) > base_a + .06
-
-
-def test_rare_probability_fusion_stays_inside_source_estimates():
-    p, sd, _ = precision_fuse_probabilities(.002, .004, .006, .25, direct_market=True)
-    assert .002 <= p <= .025 and sd > 0
-    p, _, _ = precision_fuse_probabilities(float("nan"), .001, -1, float("inf"))
-    assert p == pytest.approx(.001)
-    assert precision_fuse_probabilities(0.0, 0.0)[0] == 0
-    assert all(f"İY/MS {h}/{a}" in CORE_21_SELECTIONS for h in "102" for a in "102")
 
 
 @pytest.mark.parametrize("name, expected", [("İki Yarıda KG Var", True), ("KGKG", True),

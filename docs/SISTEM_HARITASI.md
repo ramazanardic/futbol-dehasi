@@ -1,0 +1,68 @@
+# Sistem haritası (11 Aralık 2026)
+
+Bu belge sistemin uçtan uca nasıl çalıştığını kısaca anlatır: veri nereden gelir, hangi motor hangi pazarı hesaplar,
+panel neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER.md](REHBER.md),
+[MIMARI_VE_MODELLER.md](MIMARI_VE_MODELLER.md), script listesi için `scripts/README.md`.
+
+## 1. Veri çekimi
+
+| Kaynak | Ne getirir | Nereye yazar | Kim çalıştırır |
+| --- | --- | --- | --- |
+| `scripts/fetch_global_odds.py` | Keskin piyasa fiyatları (borsa, Pinnacle benzeri bürolar) | `data/global_odds/latest/` | `global-odds` iş akışı |
+| `scripts/elo_gorus.py --cek`, `scripts/clubelo_izle.py` | Club Elo reytingleri ve tazelik kontrolü | `data/` altında Elo anlığı | `global-odds` iş akışı |
+| `scripts/sakat_cek.py` | Transfermarkt sakat/cezalı listeleri | `data/sakatlar/<lig>.json` | `sakatlar` iş akışı ve AGENTS.md adımları |
+| football-data.co.uk (`scripts/arsiv_guncelle.py`) | Sonuçlar, açılış/kapanış oranları (Pinnacle dahil) | `data/matches.csv` | Elle |
+| Geniş arşiv (`scripts/arsiv_*.py`) | 655 bin+ maç | `data/arsiv/` | Elle |
+| Open-Matchday CSV'leri | 100+ lig fikstür, sonuç ve 20 büro oranı | Bellek (anlık indirilir) | Panel ve `open_matchday_tahmin.py` |
+| ESPN | Canlı fikstürler ve sonuçlar | Bellek | Panel (`live-fixtures`) |
+
+## 2. Motorlar ve beslediği pazarlar
+
+| Motor | Dosya | Girdi | Pazarlar | Nerede kullanılır |
+| --- | --- | --- | --- | --- |
+| **İlk motor** (Pro Engine) | `src/quantfoot/predictor.py` (`predict_match`) | Takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, GAS, Pi, piyasa-türevli reyting, Elo) + varsa keskin fiyat, füzyon ve kalibrasyon | Tüm aileler: MS, gol Alt/Üst, KG, takım golü, İY, İY/MS (`markets/yuksek_oran_modeli.py`), skor, korner/kart beklentisi | `mac_tahmin.py`, panelde **Pro Tahmin** ekranı, ESPN canlı listesi, Open-Matchday'de fiyatı olmayan maçlar, `quantfoot` CLI |
+| **Kapanış Motoru** | `src/quantfoot/models/kapanis_motoru.py` | Yalnızca fiyat: 1X2 + 2.5 Alt/Üst | Tam maç pazarlarının hepsi (fiyata oturtulmuş skor tablosundan) | `kapanis_tahmin.py`; panelde lig ekranında 1X2 **ve** 2.5 fiyatı olan maçlar (`models/kapanis_site.py`) |
+| **Yarı Motoru** | `src/quantfoot/models/yari_motoru.py` | Kapanış Motoru'nun skor tablosu | İY/MS, İY skoru, 2. yarı skoru, iki yarıda KG, 5.5 Üst | `yari_tahmin.py`; panelde Kapanış Motoru'nun kullandığı maçlarda İY ve İY/MS |
+
+Kural: aynı maç için panel tek motor gösterir. 1X2 ve 2.5 fiyatı varsa Kapanış + Yarı Motoru, yoksa ilk motor.
+Panel her maçta hangi motorun kullanıldığını yazar.
+
+## 3. Katmanlar (`src/quantfoot/markets/`, `strategy/`, `coupons/`)
+
+- **Pazar katmanları:** marj arındırma (`devig.py`, `consensus.py`), uç gol dağılımı (`tail_goals.py`, `extreme_goals.py`),
+  korner/kart (`corners_cards.py`, `korner_banko.py`), pazar kalibrasyonu ve güvenilirlik (`market_calibration.py`,
+  `market_reliability.py`), tüm pazar ağacı (`omni_markets.py`).
+- **Kupon ve strateji:** `strategy/` (değer, Kelly, banko koruması, kupon modu) ve `coupons/` (kupon kuralları, pazar politikası).
+  Bunları scriptler kullanır; panel kullanmaz.
+- **Ölçüm ve öğrenme:** `evaluation/` (walk-forward, CLV defteri, günlük kalibrasyon döngüsü, öz-denetim).
+  Panelin **Kalibrasyon** düğmesi `daily_clv_loop.py`'yi çağırır.
+
+Açık PR'larla gelecek katmanlar: gol uçları ayarı (#147, ilk motorun içinde), Nesine–Pinnacle değer listesi (#149),
+oran kayması (#150), piyasa bilgili korner/kart ve alt lig ölçümü (#151), kadro haber izleyici (#152).
+Bunlar ayrı scriptlerle çalışır, paneli değiştirmez.
+
+## 4. Site / panel
+
+- `npm start` → `server.js` (Express, http://localhost:3000/terminal/). Her istek `scripts/api_bridge.py`'yi çağırır.
+- `api_bridge.py` komutları: `predict` (Pro Tahmin, ilk motor), `live-fixtures` (ESPN, ilk motor),
+  `open-matchday-leagues`, `open-matchday-forecast` (lig ekranı: Kapanış/Yarı ya da ilk motor),
+  `open-matchday-backtest`, `calibration-loop`.
+- Arayüz dosyaları `terminal/` altında. `docs/index.html` ve `docs/data/` ayrı, eski bir statik sayfa; repodaki kod
+  onu güncellemiyor.
+
+## 5. GitHub Actions
+
+| İş akışı | Ne zaman | Ne yapar |
+| --- | --- | --- |
+| `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri + JS testleri |
+| `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, Elo'yu çeker, değişikliği commit eder |
+| `sakatlar` | 06:37 TSİ ve `global-odds` bittikten sonra | Sakat/cezalı listelerini tazeler, commit eder |
+
+## 6. Kod sağlığı notları
+
+- 11 Aralık temizliğinde hiçbir yerden çağrılmayan dört modül silindi: `evaluation/matchday_triplet.py`,
+  `markets/match_simulator.py`, `markets/goal_tail_fit.py`, `markets/form_priors.py` (kapalı ve ölçümde kazanç
+  göstermeyen form öncülü; `settings.RECENT_FORM_ENABLED` de kaldırıldı).
+- Yalnızca testlerden çağrılan, ileride karar verilecek modüller (silinmedi): canlı maç tarama
+  (`data/live_scan.py`, `markets/inplay.py`, `markets/inplay_engine.py`), `strategy/accumulator_policy.py`,
+  `evaluation/prospective_scores.py`, `evaluation/research_binding.py`, `evaluation/coupon_postmortem.py`.

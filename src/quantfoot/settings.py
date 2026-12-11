@@ -181,10 +181,6 @@ WEB_RESEARCH_AF = True
 # 18–28 Kas ölçümü olasılığa katınca kazanç göstermedi; bu yüzden yalnız not/kalkan olarak açıldı.
 FREE_ABSENCES_ENABLED = True
 
-# Son-120-gün takım formu öncülü (markets/form_priors.py): gol aileleri için 0.6·P + 0.4·öncül. Ölçüm anlamlı kazanç
-# göstermediği için varsayılan KAPALI; QF_RECENT_FORM=1 ile açılır (QF_RECENT_FORM_XG=1: xG vekili).
-RECENT_FORM_ENABLED = False
-
 
 # Named low-margin sources eligible for direct pre-match comparison.
 SHARP_SOURCE_PREFIXES = (
