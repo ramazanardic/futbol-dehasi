@@ -741,6 +741,12 @@ def forecast_from_league_data(
         recent_14d = sum(1 for d in prior if (fx_d - d).days <= 14)
         return rest, recent_14d
 
+    def _fixture_day(value: str) -> dt.date | None:
+        try:
+            return dt.date.fromisoformat(str(value)[:10])
+        except ValueError:
+            return None
+
     steam_lookup = steam_map or {}
     out_fixtures: list[dict[str, Any]] = []
     elo_matched = 0
@@ -778,6 +784,7 @@ def forecast_from_league_data(
             home_european_midweek=bool(h_rest is not None and h_rest <= 3.5 and h_14d >= 3),
             away_european_midweek=bool(a_rest is not None and a_rest <= 3.5 and a_14d >= 3),
             temperature=float(calibration["temperature"]),
+            match_date=_fixture_day(fx.date),
         )
         pred = predict_match(
             inp,
