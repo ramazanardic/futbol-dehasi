@@ -205,7 +205,8 @@ def describe(row: dict) -> list[str]:
             for k in sorted(a, key=lambda k: -abs(a[k] - b.get(k, a[k]))):
                 if k in b and abs(a[k] - b[k]) * 100 >= M.REPORT_MIN_SHIFT_PP:
                     ch.append(f"{k} %{100 * b[k]:.1f} → %{100 * a[k]:.1f}")
-        lines.append("- Değişen tahminler: " + ("; ".join(ch[:6]) if ch else "hepsi 1 puandan az") + ".")
+        lines.append("- Güncellenmiş tahmin (deneme; geçmiş testte kanıtlanmış iyileşme yok): "
+                     + ("; ".join(ch[:6]) if ch else "hepsi 1 puandan az") + ".")
     lines.append("")
     return lines
 
