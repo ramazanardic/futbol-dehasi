@@ -2,8 +2,8 @@
 
 Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: `data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: `haftalik/`.
 
-Kayıtlı maç: 80, sonucu doğrulanan: 0, sonuç bekleyen ya da ESPN'de bulunamayan: 80. Seçim: 66.
-Çalışma: 3; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Kayıtlı maç: 82, sonucu doğrulanan: 0, sonuç bekleyen ya da ESPN'de bulunamayan: 82. Seçim: 68.
+Çalışma: 4; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
 
 > **Örneklem küçük (0 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
@@ -15,9 +15,9 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Değer listesi (Nesine > keskin adil) | 2 | 0 | 0 | - | +0.00 | - | −%11.50 ±35.28 (n 2) |
-| Maç başına en güvenli tercih | 62 | 0 | 0 | - | +0.00 | - | −%18.13 ±0.76 (n 62) |
-| Motor değerli seçimi (≥ %3 avantaj) | 2 | 0 | 0 | - | +0.00 | - | −%11.50 ±35.28 (n 2) |
+| Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%3.30 ±25.95 (n 3) |
+| Maç başına en güvenli tercih | 62 | 0 | 0 | - | +0.00 | - | −%18.02 ±0.77 (n 62) |
+| Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%3.30 ±25.95 (n 3) |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
 
