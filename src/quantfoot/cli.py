@@ -246,7 +246,8 @@ def _cmd_analyze(args: argparse.Namespace) -> None:
 
     mat_g = dc_g.score_matrix(home, away)
     mat_kal = kalman.score_matrix(home, away, match_date=max_date, div=args.league)
-    mat_gas = gas.score_matrix(home, away)
+    # Off-season reversion is owed for the time between the last result and today.
+    mat_gas = gas.score_matrix(home, away, match_date=max(pd.Timestamp.now().normalize(), max_date))
     mat_b = dibp.score_matrix(home, away)
     lam_g, mu_g = dc_g.expected_goals(home, away)
     alpha_w = weibull_alpha_table(1.08, max_n=8)
@@ -540,7 +541,8 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
 
         mat_dc = dc.score_matrix(fx.home_canonical, fx.away_canonical)
         mat_kal = kalman.score_matrix(fx.home_canonical, fx.away_canonical, match_date=max_d)
-        mat_gas = gas.score_matrix(fx.home_canonical, fx.away_canonical)
+        mat_gas = gas.score_matrix(fx.home_canonical, fx.away_canonical,
+                                   match_date=pd.Timestamp(kickoff_tsi.date()))
         mat_dibp = dibp.score_matrix(fx.home_canonical, fx.away_canonical)
         lam_dc, mu_dc = dc.expected_goals(fx.home_canonical, fx.away_canonical)
         mat_wc = frank_copula_score_matrix(

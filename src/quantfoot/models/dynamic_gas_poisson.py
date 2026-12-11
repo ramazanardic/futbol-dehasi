@@ -63,30 +63,37 @@ class DynamicGASPoissonModel:
             return eh, ea
         return gh, ga
 
-    def _revert_for_gap(self, team: str, current_date: dt.date) -> None:
+    def _gap_factor(self, team: str, current_date: dt.date | None) -> float:
+        """State shrink owed for the days since the team's last match (1.0 when unknown or same day)."""
         prev = self.last_played.get(team)
-        if prev is None:
+        if prev is None or current_date is None:
+            return 1.0
+        gap = max(0, (current_date - prev).days)
+        if gap >= self.offseason_days:
+            return self.offseason_reversion
+        # Gentle continuous mean-reversion across match gaps
+        return self.phi ** (gap / 7.0) if gap > 0 else 1.0
+
+    def _revert_for_gap(self, team: str, current_date: dt.date) -> None:
+        if team not in self.last_played:
             self.attack.setdefault(team, 0.0)
             self.defense.setdefault(team, 0.0)
             return
-        gap = max(0, (current_date - prev).days)
-        if gap >= self.offseason_days:
-            self.attack[team] *= self.offseason_reversion
-            self.defense[team] *= self.offseason_reversion
-        elif gap > 0:
-            # Gentle continuous mean-reversion across match gaps
-            decay = self.phi ** (gap / 7.0)
-            self.attack[team] *= decay
-            self.defense[team] *= decay
+        decay = self._gap_factor(team, current_date)
+        self.attack[team] *= decay
+        self.defense[team] *= decay
 
-    def team_state(self, team: str) -> tuple[float, float]:
-        return (self.attack.get(team, 0.0), self.defense.get(team, 0.0))
+    def team_state(self, team: str, match_date: dt.date | None = None) -> tuple[float, float]:
+        decay = self._gap_factor(team, match_date)
+        return (self.attack.get(team, 0.0) * decay, self.defense.get(team, 0.0) * decay)
 
-    def expected_goals(self, home: str, away: str, *, neutral: bool = False) -> tuple[float, float]:
-        ah = self.attack.get(home, 0.0)
-        dh = self.defense.get(home, 0.0)
-        aa = self.attack.get(away, 0.0)
-        da = self.defense.get(away, 0.0)
+    def expected_goals(
+        self, home: str, away: str, *, neutral: bool = False, match_date: dt.date | None = None
+    ) -> tuple[float, float]:
+        """Pre-match goal rates. With ``match_date`` the states first get the same gap decay that the
+        next ``update`` applies, so a forecast after a break is not made from stale ratings."""
+        ah, dh = self.team_state(home, match_date)
+        aa, da = self.team_state(away, match_date)
         if neutral:
             base = 0.5 * (self.mu_home + self.mu_away)
             lh = math.exp(max(-2.2, min(2.2, base + ah - da)))
@@ -175,8 +182,9 @@ class DynamicGASPoissonModel:
         away: str,
         *,
         neutral: bool = False,
+        match_date: dt.date | None = None,
     ) -> dict[str, Any]:
-        lh, la = self.expected_goals(home, away, neutral=neutral)
+        lh, la = self.expected_goals(home, away, neutral=neutral, match_date=match_date)
         mat = score_matrix(lh, la, rho=self.rho, max_goals=self.max_goals)
         markets = derive_markets_from_matrix(mat, lh, la, rho=self.rho)
         return {

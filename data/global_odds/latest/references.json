@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T07:06:57+00:00",
+ "generated_utc": "2026-12-11T12:10:12+00:00",
  "full_utc": "2026-12-11T07:06:57+00:00",
  "references": [
   {
@@ -2144,174 +2144,6 @@
   },
   {
    "source": "Matchbook (borsa)",
-   "home": "Viettel",
-   "away": "Ha Noi FC",
-   "kickoff_utc": "2026-12-11T12:15:00.000Z",
-   "x12": [
-    3.2632,
-    3.565,
-    2.421
-   ],
-   "ou": [
-    2.5,
-    [
-     1.99,
-     2.0101
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0159,
-   "ou_spread": -0.0419
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "El Seka Elhadeed",
-   "away": "El Dakhleya SC",
-   "kickoff_utc": "2026-12-11T12:30:00.000Z",
-   "x12": [
-    2.3254,
-    2.9889,
-    4.2481
-   ],
-   "ou": [
-    2.5,
-    [
-     3.0884,
-     1.4788
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0045,
-   "ou_spread": -0.0926
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Ethiopia Nigd Bank",
-   "away": "Halaba Ketema",
-   "kickoff_utc": "2026-12-11T12:30:00.000Z",
-   "x12": [
-    2.4492,
-    2.9214,
-    4.0096
-   ],
-   "ou": [
-    2.5,
-    [
-     3.3267,
-     1.4298
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.043,
-   "ou_spread": -0.049
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "FK Qäbälä",
-   "away": "FC Kapaz",
-   "kickoff_utc": "2026-12-11T12:30:00.000Z",
-   "x12": [
-    2.4469,
-    3.3705,
-    3.3942
-   ],
-   "ou": [
-    2.5,
-    [
-     2.337,
-     1.748
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0132,
-   "ou_spread": -0.0219
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Ismaily",
-   "away": "Kahraba Ismailia",
-   "kickoff_utc": "2026-12-11T12:30:00.000Z",
-   "x12": [
-    4.886,
-    3.1195,
-    2.1063
-   ],
-   "ou": [
-    2.5,
-    [
-     3.1454,
-     1.4661
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0154,
-   "ou_spread": -0.0947
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "La Viena FC",
-   "away": "El Mansoura",
-   "kickoff_utc": "2026-12-11T12:30:00.000Z",
-   "x12": [
-    3.1519,
-    2.9779,
-    2.8824
-   ],
-   "ou": [
-    2.5,
-    [
-     2.9243,
-     1.5197
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.017,
-   "ou_spread": -0.0474
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Tanta",
-   "away": "Baladeyet Al-Mahalla",
-   "kickoff_utc": "2026-12-11T12:30:00.000Z",
-   "x12": [
-    3.3534,
-    2.6764,
-    3.0472
-   ],
-   "ou": [
-    2.5,
-    [
-     4.0131,
-     1.3319
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0028,
-   "ou_spread": -0.0393
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Telecom Egypt SC",
-   "away": "FC Masar",
-   "kickoff_utc": "2026-12-11T12:30:00.000Z",
-   "x12": [
-    3.9094,
-    2.9433,
-    2.4725
-   ],
-   "ou": [
-    2.5,
-    [
-     3.1476,
-     1.4656
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0115,
-   "ou_spread": -0.0483
-  },
-  {
-   "source": "Matchbook (borsa)",
    "home": "Al-Ula FC",
    "away": "Al Jeel",
    "kickoff_utc": "2026-12-11T12:35:00.000Z",
@@ -2330,321 +2162,6 @@
    "fetched_utc": "2026-12-11T07:02:33+00:00",
    "x12_spread": -0.0189,
    "ou_spread": -0.0424
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Al Baqa'a",
-   "away": "Al Hussein SC",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    10.9348,
-    5.6065,
-    1.3695
-   ],
-   "ou": [
-    2.5,
-    [
-     1.7992,
-     2.2512
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0083,
-   "ou_spread": -0.0392
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "FC Ashdod",
-   "away": "Hapoel Afula",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    1.4676,
-    5.1656,
-    7.998
-   ],
-   "ou": [
-    2.5,
-    [
-     1.6302,
-     2.5867
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0188,
-   "ou_spread": -0.0475
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "FC Kafr Qasim",
-   "away": "Hapoel Kfar Shelem",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    4.589,
-    4.1253,
-    1.853
-   ],
-   "ou": [
-    2.5,
-    [
-     1.6902,
-     2.4488
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0175,
-   "ou_spread": -0.0453
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "FC Maccabi Kiryat Gat Dudu",
-   "away": "Hapoel Acre",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    1.9091,
-    3.8959,
-    4.5555
-   ],
-   "ou": [
-    2.5,
-    [
-     2.0055,
-     1.9945
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0163,
-   "ou_spread": -0.0446
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Hapoel Kfar Saba",
-   "away": "Hapoel Ironi Rishon LeZion",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    3.9915,
-    4.0917,
-    1.9799
-   ],
-   "ou": [
-    2.5,
-    [
-     1.6647,
-     2.5044
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0204,
-   "ou_spread": -0.047
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Hawassa Kima FC",
-   "away": "Ethio Electric SC",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    3.8187,
-    2.861,
-    2.5733
-   ],
-   "ou": [
-    2.5,
-    [
-     3.3945,
-     1.4176
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0476,
-   "ou_spread": -0.0559
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Kiryat Yam SC",
-   "away": "Maccabi Kabilio Jaffa",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    1.6345,
-    4.6659,
-    5.751
-   ],
-   "ou": [
-    2.5,
-    [
-     1.6237,
-     2.6034
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0232,
-   "ou_spread": -0.0442
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Terengganu FC",
-   "away": "Kelantan Red Warrior FC",
-   "kickoff_utc": "2026-12-11T13:00:00.000Z",
-   "x12": [
-    1.1879,
-    9.9257,
-    17.4165
-   ],
-   "ou": [
-    2.5,
-    [
-     1.3272,
-     4.0561
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0099,
-   "ou_spread": -0.0453
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Arda FK",
-   "away": "Hebar Pazardzhik",
-   "kickoff_utc": "2026-12-11T14:00:00.000Z",
-   "x12": [
-    1.311,
-    6.5518,
-    11.824
-   ],
-   "ou": [
-    2.5,
-    [
-     1.5333,
-     2.8752
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0212,
-   "ou_spread": -0.0467
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Hajer Club",
-   "away": "Al Orubah",
-   "kickoff_utc": "2026-12-11T14:35:00.000Z",
-   "x12": [
-    3.1566,
-    3.2517,
-    2.6619
-   ],
-   "ou": [
-    2.5,
-    [
-     2.3681,
-     1.731
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.038,
-   "ou_spread": -0.0464
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Al-Kholood Club",
-   "away": "Al-Hilal Riyadh",
-   "kickoff_utc": "2026-12-11T14:50:00.000Z",
-   "x12": [
-    13.6248,
-    8.3739,
-    1.2389
-   ],
-   "ou": [
-    2.5,
-    [
-     1.471,
-     3.1233
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0114,
-   "ou_spread": -0.0256
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Aali Club",
-   "away": "Al Ahli Club",
-   "kickoff_utc": "2026-12-11T15:00:00.000Z",
-   "x12": [
-    4.8452,
-    3.7234,
-    1.9046
-   ],
-   "ou": [
-    2.5,
-    [
-     2.1624,
-     1.8603
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0108,
-   "ou_spread": -0.0548
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Al-Najma",
-   "away": "Al-Ittifaq Maqaba",
-   "kickoff_utc": "2026-12-11T15:00:00.000Z",
-   "x12": [
-    4.3533,
-    3.6544,
-    2.0135
-   ],
-   "ou": [
-    2.5,
-    [
-     2.1734,
-     1.8522
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0149,
-   "ou_spread": -0.0554
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "CS FC Dinamo Bucuresti",
-   "away": "ACSM Cetatea 1932 Suceava",
-   "kickoff_utc": "2026-12-11T15:00:00.000Z",
-   "x12": [
-    13.4475,
-    7.5527,
-    1.2607
-   ],
-   "ou": [
-    2.5,
-    [
-     1.4777,
-     3.0933
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0245,
-   "ou_spread": -0.0641
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Al-Wehdat",
-   "away": "Al-Salt SC",
-   "kickoff_utc": "2026-12-11T16:00:00.000Z",
-   "x12": [
-    2.1452,
-    3.3798,
-    4.2022
-   ],
-   "ou": [
-    2.5,
-    [
-     2.2768,
-     1.7832
-    ]
-   ],
-   "fetched_utc": "2026-12-11T07:02:33+00:00",
-   "x12_spread": -0.0175,
-   "ou_spread": -0.0839
   },
   {
    "source": "Matchbook (borsa)",
@@ -9644,107 +9161,6 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "25349331",
-   "home": "Al-Kholood Club",
-   "away": "Al-Hilal Riyadh",
-   "kickoff_utc": "2026-12-11T14:50:00Z",
-   "x12": [
-    14.0035,
-    8.3046,
-    1.2374
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.0087,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.4862,
-     "NO|No": 0.5138
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1353,
-     "OVER|Over 1.5 goals": 0.8647
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Al-Kholood Club / Yes": 0.0423,
-     "DRAW_YES|Draw / Yes": 0.0926,
-     "AWAY_YES|Al-Hilal Riyadh / Yes": 0.3476,
-     "HOME_NO|Al-Kholood Club / No": 0.03,
-     "DRAW_NO|Draw / No": 0.0272,
-     "AWAY_NO|Al-Hilal Riyadh / No": 0.4603
-    },
-    "Goal range": {
-     "RANGE|0 - 1": 0.1364,
-     "RANGE|2 - 3": 0.4068,
-     "RANGE|4 - 6": 0.3941,
-     "RANGE|7 or more goals": 0.0628
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Al-Kholood Club / over 1.5 goals": 0.0497,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.0927,
-     "AWAY_OVER|Al-Hilal Riyadh / over 1.5 goals": 0.7197,
-     "HOME_UNDER|Al-Kholood Club / under 1.5 goals": 0.02,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0272,
-     "AWAY_UNDER|Al-Hilal Riyadh / under 1.5 goals": 0.0906
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Al-Kholood Club / over 4.5 goals": 0.0121,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0081,
-     "AWAY_OVER|Al-Hilal Riyadh / over 4.5 goals": 0.2429,
-     "HOME_UNDER|Al-Kholood Club / under 4.5 goals": 0.0595,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.1117,
-     "AWAY_UNDER|Al-Hilal Riyadh / under 4.5 goals": 0.5657
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5417,
-     "OVER|Over 3.5 goals": 0.4583
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7312,
-     "OVER|Over 4.5 goals": 0.2688
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8629,
-     "OVER|Over 5.5 goals": 0.1371
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9387,
-     "OVER|Over 6.5 goals": 0.0613
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "25153245",
-   "home": "CS FC Dinamo Bucuresti",
-   "away": "ACSM Cetatea 1932 Suceava",
-   "kickoff_utc": "2026-12-11T15:00:00Z",
-   "x12": [
-    14.6625,
-    7.2469,
-    1.2597
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.0342
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "45469198",
-   "home": "Al-Wehdat",
-   "away": "Al-Salt SC",
-   "kickoff_utc": "2026-12-11T16:00:00Z",
-   "x12": [
-    2.1561,
-    3.3817,
-    4.1581
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.022
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "41615151",
    "home": "USM Alger",
    "away": "MC Oran",
@@ -9770,36 +9186,6 @@
      "OVER|Over 1.5 goals": 0.2406
     }
    }
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "41615497",
-   "home": "Al-Najma",
-   "away": "Al-Ittifaq Maqaba",
-   "kickoff_utc": "2026-12-11T15:00:00Z",
-   "x12": [
-    4.3537,
-    3.6543,
-    2.0135
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.0159
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "41615497",
-   "home": "Aali Club",
-   "away": "Al Ahli Club",
-   "kickoff_utc": "2026-12-11T15:00:00Z",
-   "x12": [
-    4.8382,
-    3.7178,
-    1.9072
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.0128
   },
   {
    "source": "Smarkets (borsa)",
@@ -9938,36 +9324,6 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "41615187",
-   "home": "Viettel",
-   "away": "Ha Noi FC",
-   "kickoff_utc": "2026-12-11T12:15:00Z",
-   "x12": [
-    3.2467,
-    3.5726,
-    2.4266
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.0172
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "43234999",
-   "home": "FK Qäbälä",
-   "away": "FC Kapaz",
-   "kickoff_utc": "2026-12-11T12:30:00Z",
-   "x12": [
-    2.4468,
-    3.3704,
-    3.3944
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.0173
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "43234999",
    "home": "Keshla Baku",
    "away": "FK Sumgayit",
@@ -10067,27 +9423,6 @@
    "ou": null,
    "fetched_utc": "2026-12-11T07:02:37+00:00",
    "x12_spread": 0.0359
-  },
-  {
-   "source": "Smarkets (borsa)",
-   "league": "42109619",
-   "home": "Terengganu FC",
-   "away": "Kelantan Red Warrior FC",
-   "kickoff_utc": "2026-12-11T13:00:00Z",
-   "x12": [
-    1.1877,
-    9.8469,
-    17.6951
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-11T07:02:37+00:00",
-   "x12_spread": 0.0288,
-   "markets": {
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6473,
-     "OVER|Over 4.5 goals": 0.3527
-    }
-   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -16392,6 +15727,766 @@
    "ou": null,
    "fetched_utc": "2026-12-11T07:02:37+00:00",
    "x12_spread": 0.0042
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "25349331",
+   "home": "Al-Kholood Club",
+   "away": "Al-Hilal Riyadh",
+   "kickoff_utc": "2026-12-11T14:50:00Z",
+   "x12": [
+    13.4268,
+    8.3847,
+    1.2403
+   ],
+   "ou": [
+    2.5,
+    [
+     1.4777,
+     3.0935
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.013,
+   "ou_spread": 0.0274,
+   "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.4895,
+     "NO|No": 0.5105
+    },
+    "Second half result": {
+     "HOME|Al-Kholood Club": 0.0974,
+     "DRAW|Draw": 0.2475,
+     "AWAY|Al-Hilal Riyadh": 0.6552
+    },
+    "Half-time result": {
+     "HOME|Al-Kholood Club": 0.0974,
+     "DRAW|Draw": 0.3028,
+     "AWAY|Al-Hilal Riyadh": 0.5998
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Al-Kholood Club / Yes": 0.0165,
+     "DRAW_YES|Draw / Yes": 0.093,
+     "AWAY_YES|Al-Hilal Riyadh / Yes": 0.0854,
+     "HOME_NO|Al-Kholood Club / No": 0.0786,
+     "DRAW_NO|Draw / No": 0.212,
+     "AWAY_NO|Al-Hilal Riyadh / No": 0.5146
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1971,
+     "NO|No": 0.8029
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.1373,
+     "RANGE|2 - 3": 0.4164,
+     "RANGE|4 - 6": 0.3919,
+     "RANGE|7 or more goals": 0.0543
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Al-Kholood Club / over 4.5 goals": 0.0124,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0055,
+     "AWAY_OVER|Al-Hilal Riyadh / over 4.5 goals": 0.2322,
+     "HOME_UNDER|Al-Kholood Club / under 4.5 goals": 0.0641,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.1183,
+     "AWAY_UNDER|Al-Hilal Riyadh / under 4.5 goals": 0.5675
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1396,
+     "OVER|Over 1.5 goals": 0.8604
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.5518,
+     "OVER|Over 3.5 goals": 0.4482
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.7415,
+     "OVER|Over 4.5 goals": 0.2585
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8696,
+     "OVER|Over 5.5 goals": 0.1304
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9449,
+     "OVER|Over 6.5 goals": 0.0551
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2134,
+     "OVER|Over 0.5 goals": 0.7866
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8042,
+     "OVER|Over 2.5 goals": 0.1958
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "25153245",
+   "home": "CS FC Dinamo Bucuresti",
+   "away": "ACSM Cetatea 1932 Suceava",
+   "kickoff_utc": "2026-12-11T15:00:00Z",
+   "x12": [
+    14.5805,
+    7.634,
+    1.2493
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0318
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45469198",
+   "home": "Al Baqa'a",
+   "away": "Al Hussein SC",
+   "kickoff_utc": "2026-12-11T13:00:00Z",
+   "x12": [
+    6.5169,
+    4.5022,
+    1.6014
+   ],
+   "ou": [
+    2.5,
+    [
+     1.8727,
+     2.1459
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0354,
+   "markets": {
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0662,
+     "OVER|Over 0.5 goals": 0.9338
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6944,
+     "OVER|Over 3.5 goals": 0.3056
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9368,
+     "OVER|Over 5.5 goals": 0.0632
+    },
+    "Half-time result": {
+     "HOME|Al Baqa'a": 0.1685,
+     "DRAW|Draw": 0.3923,
+     "AWAY|Al Hussein SC": 0.4392
+    }
+   },
+   "ou_spread": 0.0303
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45469198",
+   "home": "Al-Wehdat",
+   "away": "Al-Salt SC",
+   "kickoff_utc": "2026-12-11T16:00:00Z",
+   "x12": [
+    2.2455,
+    3.1682,
+    4.1837
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0227,
+   "markets": {
+    "Half-time result": {
+     "HOME|Al-Wehdat": 0.3284,
+     "DRAW|Draw": 0.4673,
+     "AWAY|Al-Salt SC": 0.2043
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.1231,
+     "OVER|Over 0.5 goals": 0.8769
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.3636,
+     "OVER|Over 1.5 goals": 0.6364
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9297,
+     "OVER|Over 4.5 goals": 0.0703
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41615497",
+   "home": "Al-Najma",
+   "away": "Al-Ittifaq Maqaba",
+   "kickoff_utc": "2026-12-11T15:00:00Z",
+   "x12": [
+    5.3443,
+    3.9489,
+    1.7868
+   ],
+   "ou": [
+    2.5,
+    [
+     1.9775,
+     2.023
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0193,
+   "ou_spread": 0.0334,
+   "markets": {
+    "Half-time result": {
+     "HOME|Al-Najma": 0.1771,
+     "DRAW|Draw": 0.4138,
+     "AWAY|Al-Ittifaq Maqaba": 0.4091
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2519,
+     "OVER|Over 1.5 goals": 0.7481
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7113,
+     "OVER|Over 3.5 goals": 0.2887
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8594,
+     "OVER|Over 4.5 goals": 0.1406
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9432,
+     "OVER|Over 5.5 goals": 0.0568
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8886,
+     "OVER|Over 2.5 goals": 0.1114
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41615497",
+   "home": "Aali Club",
+   "away": "Al Ahli Club",
+   "kickoff_utc": "2026-12-11T15:00:00Z",
+   "x12": [
+    4.6951,
+    3.6259,
+    1.9561
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0181
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41615187",
+   "home": "Viettel",
+   "away": "Ha Noi FC",
+   "kickoff_utc": "2026-12-11T12:15:00Z",
+   "x12": [
+    3.4104,
+    3.5914,
+    2.3346
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0299
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "43234999",
+   "home": "FK Qäbälä",
+   "away": "FC Kapaz",
+   "kickoff_utc": "2026-12-11T12:30:00Z",
+   "x12": [
+    2.5068,
+    3.2383,
+    3.4214
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0338
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "42109619",
+   "home": "Terengganu FC",
+   "away": "Kelantan Red Warrior FC",
+   "kickoff_utc": "2026-12-11T13:00:00Z",
+   "x12": [
+    1.1942,
+    9.7741,
+    16.5822
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:09+00:00",
+   "x12_spread": 0.0357
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Viettel",
+   "away": "Ha Noi FC",
+   "kickoff_utc": "2026-12-11T12:15:00.000Z",
+   "x12": [
+    3.3732,
+    3.6476,
+    2.3289
+   ],
+   "ou": [
+    2.5,
+    [
+     2.072,
+     1.9328
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0037,
+   "ou_spread": -0.0266
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "El Seka Elhadeed",
+   "away": "El Dakhleya SC",
+   "kickoff_utc": "2026-12-11T12:30:00.000Z",
+   "x12": [
+    2.3495,
+    2.9928,
+    4.1626
+   ],
+   "ou": [
+    2.5,
+    [
+     3.199,
+     1.4548
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0045,
+   "ou_spread": -0.0098
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Ethiopia Nigd Bank",
+   "away": "Halaba Ketema",
+   "kickoff_utc": "2026-12-11T12:30:00.000Z",
+   "x12": [
+    2.4242,
+    2.8996,
+    4.1217
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0291
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "FK Qäbälä",
+   "away": "FC Kapaz",
+   "kickoff_utc": "2026-12-11T12:30:00.000Z",
+   "x12": [
+    2.4636,
+    3.3544,
+    3.3786
+   ],
+   "ou": [
+    2.5,
+    [
+     2.1612,
+     1.8612
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0066,
+   "ou_spread": -0.0172
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Ismaily",
+   "away": "Kahraba Ismailia",
+   "kickoff_utc": "2026-12-11T12:30:00.000Z",
+   "x12": [
+    4.974,
+    3.1618,
+    2.0718
+   ],
+   "ou": [
+    2.5,
+    [
+     3.0697,
+     1.4832
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0149,
+   "ou_spread": -0.0136
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "La Viena FC",
+   "away": "El Mansoura",
+   "kickoff_utc": "2026-12-11T12:30:00.000Z",
+   "x12": [
+    3.6518,
+    2.992,
+    2.5514
+   ],
+   "ou": [
+    2.5,
+    [
+     2.9826,
+     1.5044
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0022,
+   "ou_spread": -0.0132
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Tanta",
+   "away": "Baladeyet Al-Mahalla",
+   "kickoff_utc": "2026-12-11T12:30:00.000Z",
+   "x12": [
+    3.3953,
+    2.6865,
+    3.0008
+   ],
+   "ou": [
+    2.5,
+    [
+     3.5072,
+     1.3989
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0083,
+   "ou_spread": -0.0154
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Telecom Egypt SC",
+   "away": "FC Masar",
+   "kickoff_utc": "2026-12-11T12:30:00.000Z",
+   "x12": [
+    3.9012,
+    2.9929,
+    2.4417
+   ],
+   "ou": [
+    2.5,
+    [
+     3.1001,
+     1.4762
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0022,
+   "ou_spread": -0.0208
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Al Baqa'a",
+   "away": "Al Hussein SC",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    6.2977,
+    4.4306,
+    1.6247
+   ],
+   "ou": [
+    2.5,
+    [
+     1.8786,
+     2.1382
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0075,
+   "ou_spread": -0.017
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "FC Ashdod",
+   "away": "Hapoel Afula",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    1.4396,
+    5.1917,
+    8.8709
+   ],
+   "ou": [
+    2.5,
+    [
+     1.6783,
+     2.4744
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0127,
+   "ou_spread": -0.0164
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "FC Kafr Qasim",
+   "away": "Hapoel Kfar Shelem",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    4.5505,
+    4.2403,
+    1.8368
+   ],
+   "ou": [
+    2.5,
+    [
+     1.6252,
+     2.5995
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0145,
+   "ou_spread": -0.0178
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "FC Maccabi Kiryat Gat Dudu",
+   "away": "Hapoel Acre",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    1.8938,
+    3.97,
+    4.5438
+   ],
+   "ou": [
+    2.5,
+    [
+     1.9853,
+     2.0149
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0145,
+   "ou_spread": -0.0152
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Hapoel Kfar Saba",
+   "away": "Hapoel Ironi Rishon LeZion",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    4.0667,
+    4.0594,
+    1.9694
+   ],
+   "ou": [
+    2.5,
+    [
+     1.657,
+     2.5221
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0119,
+   "ou_spread": -0.0183
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Hawassa Kima FC",
+   "away": "Ethio Electric SC",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    3.7886,
+    2.8609,
+    2.5873
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0418
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Kiryat Yam SC",
+   "away": "Maccabi Kabilio Jaffa",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    1.7058,
+    4.4679,
+    5.2651
+   ],
+   "ou": [
+    2.5,
+    [
+     1.6339,
+     2.5775
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0143,
+   "ou_spread": -0.018
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Terengganu FC",
+   "away": "Kelantan Red Warrior FC",
+   "kickoff_utc": "2026-12-11T13:00:00.000Z",
+   "x12": [
+    1.1953,
+    9.8113,
+    16.2645
+   ],
+   "ou": [
+    2.5,
+    [
+     1.3276,
+     4.0528
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0135,
+   "ou_spread": -0.0171
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Arda FK",
+   "away": "Hebar Pazardzhik",
+   "kickoff_utc": "2026-12-11T14:00:00.000Z",
+   "x12": [
+    1.3152,
+    6.5774,
+    11.4159
+   ],
+   "ou": [
+    2.5,
+    [
+     1.5498,
+     2.8188
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0152,
+   "ou_spread": -0.0151
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Hajer Club",
+   "away": "Al Orubah",
+   "kickoff_utc": "2026-12-11T14:35:00.000Z",
+   "x12": [
+    3.0818,
+    3.4012,
+    2.6213
+   ],
+   "ou": [
+    2.5,
+    [
+     2.3127,
+     1.7618
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0371,
+   "ou_spread": -0.0522
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Al-Kholood Club",
+   "away": "Al-Hilal Riyadh",
+   "kickoff_utc": "2026-12-11T14:50:00.000Z",
+   "x12": [
+    13.3744,
+    8.4099,
+    1.2402
+   ],
+   "ou": [
+    2.5,
+    [
+     1.4894,
+     3.0435
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0065,
+   "ou_spread": -0.0323
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Aali Club",
+   "away": "Al Ahli Club",
+   "kickoff_utc": "2026-12-11T15:00:00.000Z",
+   "x12": [
+    4.7072,
+    3.6356,
+    1.9512
+   ],
+   "ou": [
+    2.5,
+    [
+     2.175,
+     1.851
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0114,
+   "ou_spread": -0.0145
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Al-Najma",
+   "away": "Al-Ittifaq Maqaba",
+   "kickoff_utc": "2026-12-11T15:00:00.000Z",
+   "x12": [
+    5.3064,
+    3.9815,
+    1.7845
+   ],
+   "ou": [
+    2.5,
+    [
+     1.9632,
+     2.0382
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0126,
+   "ou_spread": -0.0096
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "CS FC Dinamo Bucuresti",
+   "away": "ACSM Cetatea 1932 Suceava",
+   "kickoff_utc": "2026-12-11T15:00:00.000Z",
+   "x12": [
+    13.9269,
+    7.6085,
+    1.2551
+   ],
+   "ou": [
+    2.5,
+    [
+     1.464,
+     3.1551
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0169,
+   "ou_spread": -0.0371
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Al-Wehdat",
+   "away": "Al-Salt SC",
+   "kickoff_utc": "2026-12-11T16:00:00.000Z",
+   "x12": [
+    2.2566,
+    3.1707,
+    4.1413
+   ],
+   "ou": [
+    2.5,
+    [
+     2.7753,
+     1.5633
+    ]
+   ],
+   "fetched_utc": "2026-12-11T12:10:11+00:00",
+   "x12_spread": -0.0149,
+   "ou_spread": -0.0204
   }
  ]
 }

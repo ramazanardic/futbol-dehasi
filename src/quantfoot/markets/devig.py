@@ -83,8 +83,7 @@ def _solve_goto(inv: np.ndarray) -> tuple[np.ndarray, float]:
     standard-error units ``se_i = sqrt((p_i - p_i^2) / p_i) = sqrt(1 - p_i)`` so
     ``sum(p_i - step * se_i) = 1``. Longshots carry larger relative standard error
     and therefore absorb proportionally more bookmaker margin than heavy favorites.
-    When an extreme longshot would be pushed non-positive, the step is iteratively
-    projected onto the positive simplex while preserving monotonicity.
+    When an extreme longshot would be pushed non-positive, the row falls back to the power method.
     """
     p = np.asarray(inv, dtype=float)
     se = np.sqrt(np.maximum(1.0 - p, 1e-15))
@@ -100,30 +99,10 @@ def _solve_goto(inv: np.ndarray) -> tuple[np.ndarray, float]:
     if np.all(probs > eps):
         return probs / float(np.sum(probs)), float(step)
 
-    # Boundary-safe active-set projection when extreme longshots would hit <= 0.
-    active = np.ones_like(p, dtype=bool)
-    out = np.full_like(p, eps)
-    eff_step = step
-    for _ in range(len(p)):
-        if not np.any(active):
-            break
-        rem_target = 1.0 - float(np.sum(out[~active]))
-        rem_excess = float(np.sum(p[active])) - rem_target
-        rem_se = float(np.sum(se[active]))
-        if rem_se <= 1e-15:
-            out[active] = p[active] / float(np.sum(p[active])) * rem_target
-            break
-        eff_step = rem_excess / rem_se
-        cand = p[active] - eff_step * se[active]
-        bad = cand <= eps
-        if not np.any(bad):
-            out[active] = cand
-            break
-        active_idx = np.flatnonzero(active)
-        out[active_idx[bad]] = eps
-        active[active_idx[bad]] = False
-    out = np.clip(out, eps, None)
-    return out / float(np.sum(out)), float(eff_step)
+    # An extreme longshot would be pushed to <= 0. The former active-set projection then priced it at 1e-9
+    # (a 15.0-50.0 longshot as impossible; 62 Bet365 and 13 Pinnacle closing rows in data/matches.csv).
+    # The power method keeps every outcome positive; it is used for these rows only.
+    return _solve_power(p)
 
 
 def _solve_ensemble(inv: np.ndarray) -> tuple[np.ndarray, float]:
