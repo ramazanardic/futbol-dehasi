@@ -3,6 +3,8 @@ name: ci-tests
 on:
   push:
     branches: [main]
+    # Bilgisayardaki oran kaydının 10 dakikalık gönderimleri test gerektirmez.
+    paths-ignore: ['data/nesine_kayit/**']
   pull_request:
     branches: [main]
   workflow_dispatch:

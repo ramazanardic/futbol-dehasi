@@ -4,7 +4,9 @@
 
 Nesine oranları borsalara göre geç değişir. İş, 8 saat içinde başlayacak maçlar için 10 dakikada bir:
 
-1. Nesine bültenini okur (MS 1/X/2 ve 2,5 Alt/Üst).
+1. Nesine bültenini okur (MS 1/X/2 ve 2,5 Alt/Üst). Nesine'ye ulaşılamazsa, bilgisayardaki oran kaydının GitHub'a
+   gönderdiği `data/nesine_kayit` son 20 dakika içinde güncellendiyse 12 saat içindeki maçları oradan alır
+   (`nesine_kaynak: yerel kayıt`); kayıt yoksa ya da eskiyse tur eskisi gibi başarısız sayılır.
 2. Smarkets ve Matchbook borsa fiyatlarını **o turda yeniden** çeker (ücretsiz, üyelik yok). 20 dakikadan eski
    keskin fiyatla asla uyarı vermez.
 3. Nesine oranı, adil oranı en az **%4** geçiyorsa (EV = Nesine oranı × adil olasılık − 1 ≥ 0,04) ve maç eşleşen

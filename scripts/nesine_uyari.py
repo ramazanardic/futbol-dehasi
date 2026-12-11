@@ -15,6 +15,9 @@ Bildirim yolları (ikisi de ücretsiz):
   (kurulum: ``docs/NESINE_UYARI.md``).
 
 Aynı maç ve seçim bir kez bildirilir: defterdeki ``uyari.jsonl`` ve konudaki gizli işaretler birlikte kontrol edilir.
+
+Nesine bülteni okunamazsa Ramazan'ın bilgisayarının GitHub'a gönderdiği sık kayıt (``data/nesine_kayit``, son tur en çok
+20 dakika önce) yedek olarak kullanılır; o da yoksa tur eskisi gibi hata verir.
 Firecrawl ya da ücretli servis kullanılmaz.
 """
 
@@ -35,6 +38,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
         sys.path.insert(0, str(p))
 
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
+from quantfoot.evaluation import nesine_kayit as NK  # noqa: E402
 from quantfoot.markets import nesine_deger as nd  # noqa: E402
 from quantfoot.markets import nesine_uyari as NU  # noqa: E402
 
@@ -152,8 +156,20 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
     from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
     run: dict[str, Any] = {"kayit_utc": IK.iso(now)}
-    payload = json.loads(Path(args.bulten).read_text(encoding="utf-8")) if args.bulten else nd.fetch_prebulten()
-    bulten = nd.parse_prebulten(payload)
+    if args.bulten:
+        bulten = nd.parse_prebulten(json.loads(Path(args.bulten).read_text(encoding="utf-8")))
+        run["nesine_kaynak"] = "dosya"
+    else:
+        try:
+            bulten = nd.parse_prebulten(nd.fetch_prebulten())
+            run["nesine_kaynak"] = "canlı"
+        except RuntimeError as exc:
+            # Bülten okunamadı: Ramazan'ın bilgisayarındaki sık kayıt (data/nesine_kayit) tazeyse onu kullan.
+            yedek = NK.bulten(args.kayit_kok, now)
+            if yedek is None:
+                raise
+            bulten = yedek
+            run.update(nesine_kaynak="yerel kayıt", nesine_hata=str(exc)[:200])
     if args.referans:
         refs = nd.load_references(args.referans)
         run["keskin_hata"] = []
@@ -226,6 +242,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--bulten", type=Path, help="kayıtlı Nesine bülten JSON'u (verilmezse indirilir)")
     ap.add_argument("--referans", type=Path, help="kayıtlı keskin fiyat dosyası (verilmezse borsalardan çekilir)")
     ap.add_argument("--kok", type=Path, default=ROOT / "data" / "ileri_kayit", help="defter klasörü")
+    ap.add_argument("--kayit-kok", type=Path, default=NK.DEFAULT_ROOT,
+                    help="bülten okunamazsa kullanılacak sık Nesine kaydı (scripts/oran_kaydi.py --git-push)")
     ap.add_argument("--rapor", type=Path, default=ROOT / "reports" / "ileri_kayit", help="lig karnesi klasörü")
     ap.add_argument("--bahset", help="bildirimde etiketlenecek GitHub kullanıcısı (varsayılan repo sahibi)")
     ap.add_argument("--kuru", action="store_true", help="bildirim ve kayıt yok; adayları yazdır")
