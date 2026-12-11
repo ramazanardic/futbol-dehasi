@@ -273,8 +273,8 @@ def _available_clocks(row) -> tuple[pd.Timestamp, pd.Timestamp]:
 
     kickoff = utc_clock("kickoff_utc")
     if kickoff is None and isinstance(clock := getattr(row, "MatchTime", None), str):
-        if re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", clock.strip()):
-            hours, mins = map(int, clock.strip().split(":"))
+        if re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?", clock.strip()):
+            hours, mins = map(int, clock.strip().split(":")[:2])
             kickoff = day + pd.Timedelta(hours=hours, minutes=mins)
     # Never treat a date-only record as known at midnight. Uncertain days may be delayed.
     available = utc_clock("result_available_utc")
@@ -433,7 +433,7 @@ def run_walk_forward_backtest(
                     exp_sot_h, exp_sot_a = gap_sot.expected_stats(home, away, div=div)
                     exp_vol_h, exp_vol_a = gap_vol.expected_stats(home, away, div=div)
                     exp_xg_h, exp_xg_a = gap_xg.expected_stats(home, away, div=div)
-                    gas_p = gas_map[div].predict_1x2(home, away)
+                    gas_p = gas_map[div].predict_1x2(home, away, match_date=mdate)
                     g1 = price_all_markets(dc_goals_map[div].score_matrix(home, away))["1x2"]
                     dh_p = dc_hybrid_map[div].predict_1x2(home, away)
                     lg_g, lg_h, lg_n = lg_stats[div]

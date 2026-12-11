@@ -12,6 +12,7 @@ Combines up to 6 independent probabilistic signals:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import datetime as dt
 import math
 from typing import Any, Mapping, Sequence
 
@@ -64,6 +65,8 @@ class MatchForecastInput:
     home_european_midweek: bool = False
     away_european_midweek: bool = False
     temperature: float = 1.0
+    # Kick-off day; lets date-aware models (dynamic GAS) decay ratings over the gap since each team last played.
+    match_date: dt.date | None = None
 
 
 def _blend_matrices(mat_a: Sequence[Sequence[float]], mat_b: Sequence[Sequence[float]], w_b: float) -> list[list[float]]:
@@ -157,6 +160,14 @@ def _ht_ft_from_matrix(mat: Sequence[Sequence[float]], target_1x2: Sequence[floa
         if np.max(np.abs(cells.sum(axis=1, keepdims=True) - rows)) < 1e-10:
             return dict(zip(HT_FT_LABELS, cells.ravel().tolist()))
     raise ArithmeticError("HT/FT marginal fit did not converge")
+
+
+def _grid_means(mat: Sequence[Sequence[float]]) -> tuple[float, float]:
+    """Expected home and away goals of a score grid."""
+    n = len(mat)
+    total = sum(map(sum, mat)) or 1.0
+    return (sum(h * mat[h][a] for h in range(n) for a in range(n)) / total,
+            sum(a * mat[h][a] for h in range(n) for a in range(n)) / total)
 
 
 def _reconcile_lambdas_to_1x2(
@@ -266,7 +277,7 @@ def predict_match(
     gas_1x2_vec: list[float] | None = None
     gas_xg: tuple[float, float] | None = None
     if gas_model is not None:
-        gh, ga = gas_model.expected_goals(inp.home, inp.away, neutral=inp.neutral)
+        gh, ga = gas_model.expected_goals(inp.home, inp.away, neutral=inp.neutral, match_date=inp.match_date)
         gh_adj, ga_adj = gh * h_mult, ga * a_mult
         gas_xg = (gh_adj, ga_adj)
         gas_mat = score_matrix(gh_adj, ga_adj, rho=gas_model.rho)
@@ -396,6 +407,10 @@ def predict_match(
         bivariate_weight=inp.bivariate_weight,
     )
     target_over25: float | None = None
+    # The O/U price keeps its own weight: market_weight even when no 1X2 price exists, so a model-only
+    # run (market_weight=0) no longer publishes the market's over 2.5 while its goal rates ignore it.
+    w_ou = (w_mkt if market_1x2_vec is not None
+            else max(0.0, min(DEFAULT_CONFIG.fusion.max_market_weight, float(inp.market_weight))))
     if inp.sharp_ou25_odds is not None:
         p_over25_mkt = devig_power(inp.sharp_ou25_odds)[0]
         lo_s, hi_s = 0.55, 1.55
@@ -411,7 +426,7 @@ def predict_match(
             else:
                 hi_s = mid
         scale_mkt = 0.5 * (lo_s + hi_s)
-        blend_scale = 1.0 + w_mkt * (scale_mkt - 1.0)
+        blend_scale = 1.0 + w_ou * (scale_mkt - 1.0)
         final_h *= blend_scale
         final_a *= blend_scale
         final_h, final_a = _reconcile_lambdas_to_1x2(
@@ -429,9 +444,11 @@ def predict_match(
     final_mat = _blend_matrices(final_dc_mat, final_bp_mat, inp.bivariate_weight)
     if inp.sharp_ou25_odds is not None:
         p_o25_model = sum(final_mat[h][a] for h in range(len(final_mat)) for a in range(len(final_mat)) if h + a >= 3)
-        target_over25 = p_over25_mkt if w_mkt <= 0 else w_mkt * p_over25_mkt + (1.0 - w_mkt) * p_o25_model
+        target_over25 = w_ou * p_over25_mkt + (1.0 - w_ou) * p_o25_model
     final_mat = _rake_matrix(final_mat, cal_1x2, target_over25)
-    final_markets = derive_markets_from_matrix(final_mat, final_h, final_a, rho=rho)
+    # xG and the first-half markets follow the raked grid, not the pre-rake rates (they differed by up to
+    # ~0.03 goals once the price had moved the grid).
+    final_markets = derive_markets_from_matrix(final_mat, *_grid_means(final_mat), rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
     half_1x2 = [final_markets["first_half"]["1x2"][k] for k in ("home", "draw", "away")]
     ht_ft = _ht_ft_from_matrix(final_mat, final_1x2, half_1x2, inp.league)
