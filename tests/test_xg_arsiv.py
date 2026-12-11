@@ -75,7 +75,8 @@ def test_write_read_merge_roundtrip(tmp_path):
 
 class _Resp:
     def __init__(self, code, payload=None, text=""):
-        self.status_code, self._p, self.text = code, payload, text
+        self.status_code, self._p, self.headers = code, payload, {"Content-Type": "text/html"}
+        self.text = json.dumps(payload) if payload is not None else text
 
     def json(self):
         if self._p is None:
@@ -98,11 +99,14 @@ def test_fetch_uses_ajax_headers_and_reports_failure():
     s = _Session(_Resp(200, {"dates": [_m(1, "2024-08-17", "A", "B", 1, 0, 1.5, 0.5)], "teams": {}}))
     rows, status = X.fetch_league_season(s, "EPL", 2024)
     assert status == "tamam" and len(rows) == 1
-    url, hdr = s.calls[0]
+    assert s.calls[0][0].endswith("/league/EPL/2024")  # önce sayfa (çerez + eski biçim)
+    url, hdr = s.calls[1]
     assert url.endswith("/getLeagueData/EPL/2024") and hdr["X-Requested-With"] == "XMLHttpRequest"
     assert hdr["Referer"].endswith("/league/EPL/2024")
     rows, status = X.fetch_league_season(_Session(_Resp(404)), "EPL", 2024)
     assert rows == [] and "404" in status and "veri yok" in status
+    rows, status = X.fetch_league_season(_Session(_Resp(200, None, text="<html>bakım</html>")), "EPL", 2024)
+    assert rows == [] and "JSON değil" in status
 
 
 def test_current_season():

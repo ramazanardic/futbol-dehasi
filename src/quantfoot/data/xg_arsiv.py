@@ -91,25 +91,38 @@ def fetch_league_season(session, league: str, season: int, *, timeout: float = 3
     import requests
 
     page = f"{BASE}/league/{league}/{season}"
-    headers = {"User-Agent": UA, "X-Requested-With": "XMLHttpRequest", "Referer": page,
+    base_headers = {"User-Agent": UA, "Accept-Encoding": "gzip, deflate", "Accept-Language": "en-US,en;q=0.9"}
+    html = None
+    try:  # önce sayfa: hem eski gömülü biçim hem de sitenin kendi çerezleri için
+        r = session.get(page, headers={**base_headers, "Accept": "text/html,application/xhtml+xml"}, timeout=timeout)
+        html = r.text if r.status_code == 200 else None
+        page_status = f"sayfa HTTP {r.status_code}"
+    except requests.RequestException as exc:
+        page_status = f"sayfa hata: {type(exc).__name__}"
+    dates = dates_from_html(html) if html else None
+    if dates is not None:
+        return parse_dates(dates, league, season), "tamam (sayfa)"
+    headers = {**base_headers, "X-Requested-With": "XMLHttpRequest", "Referer": page,
                "Accept": "application/json, text/javascript, */*; q=0.01"}
     try:
         r = session.get(f"{BASE}/getLeagueData/{league}/{season}", headers=headers, timeout=timeout)
         if r.status_code == 200:
-            data = r.json()
+            data = _loads(r.text)
             if isinstance(data, dict) and isinstance(data.get("dates"), list):
                 return parse_dates(data["dates"], league, season), "tamam"
-        status = f"getLeagueData HTTP {r.status_code}"
-    except (requests.RequestException, ValueError) as exc:
-        status = f"getLeagueData hata: {type(exc).__name__}"
-    try:  # eski gömülü biçim
-        r = session.get(page, headers={"User-Agent": UA}, timeout=timeout)
-        dates = dates_from_html(r.text) if r.status_code == 200 else None
-        if dates is not None:
-            return parse_dates(dates, league, season), "tamam (sayfa)"
-        return [], f"{status}; sayfa HTTP {r.status_code}, veri yok"
+            snippet = re.sub(r"\s+", " ", r.text[:160])
+            return [], (f"{page_status}; getLeagueData HTTP 200 ama JSON değil "
+                        f"({r.headers.get('Content-Type', '?')}, {len(r.text)} bayt): {snippet!r}")
+        return [], f"{page_status}; getLeagueData HTTP {r.status_code}, veri yok"
     except requests.RequestException as exc:
-        return [], f"{status}; sayfa hata: {type(exc).__name__}"
+        return [], f"{page_status}; getLeagueData hata: {type(exc).__name__}"
+
+
+def _loads(text: str):
+    try:
+        return json.loads(text.lstrip("\ufeff"))
+    except ValueError:
+        return None
 
 
 # --------------------------------------------------------------------------- takım adı eşleme

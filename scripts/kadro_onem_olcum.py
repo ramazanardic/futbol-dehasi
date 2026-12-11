@@ -289,6 +289,32 @@ def test_move(df: pd.DataFrame, measure: str) -> dict:
             "korelasyon": round(float(np.corrcoef(pred, move[~tr])[0, 1]), 3)}
 
 
+def test_alert_move(df: pd.DataFrame, measure: str, top: float = 0.10) -> dict:
+    """"Kilit eksik, fiyat henüz kıpırdamadı": hareket tahmini en büyük %10'luk dilimdeyse (eşik eğitimden),
+    tahmin edilen yöne erken fiyattan oyna; kapanışa karşı CLV ve gerçek getiri."""
+    df = df.dropna(subset=OPEN_1X2 + CLOSE_1X2)
+    po = fair(df[OPEN_1X2].to_numpy(float))
+    pc = fair(df[CLOSE_1X2].to_numpy(float))
+    move = np.log(pc[:, 0] / pc[:, 2]) - np.log(po[:, 0] / po[:, 2])
+    f = MEASURES[measure]
+    X = np.column_stack([np.ones(len(df))] + [a - h for h, a in zip(f(df, "h"), f(df, "a"))])
+    tr = (df.date < SPLIT).to_numpy()
+    beta = np.linalg.lstsq(X[tr], move[tr], rcond=None)[0]
+    pred = X @ beta - beta[0]
+    thr = float(np.quantile(np.abs(pred[tr]), 1 - top))
+    sel = (~tr) & (np.abs(pred) >= thr)
+    side = np.where(pred > 0, 0, 2)
+    rows = np.arange(len(df))
+    o = df[OPEN_1X2].to_numpy(float)[rows, side][sel]
+    clv = o * pc[rows, side][sel] - 1
+    y = df.res.map({"H": 0, "D": 1, "A": 2}).to_numpy()
+    ret = np.where(y[sel] == side[sel], o - 1, -1.0)
+    moved = np.sign(move[sel]) == np.sign(pred[sel])
+    return {"secim": int(sel.sum()), "hareket_yonu_tuttu_%": round(100 * float(moved.mean()), 1),
+            "ort_clv_%": round(100 * float(clv.mean()), 2), "clv_pozitif_%": round(100 * float((clv > 0).mean()), 1),
+            "getiri_%": round(100 * float(ret.mean()), 2)}
+
+
 def test_alert(df: pd.DataFrame, measure: str) -> dict:
     """Erken fiyata göre ölçü-düzeltmeli değer >= %3 olan 1X2 seçimi: kapanışa karşı CLV ve gerçek getiri."""
     df = df.dropna(subset=OPEN_1X2 + CLOSE_1X2 + OPEN_OU)
@@ -317,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.parse_args(argv)
     tables = {t: load_table(t) for t in TABLES}
-    print({t: (len(df), list(df.columns)[:14]) for t, df in tables.items()}, flush=True)
+    print({t: len(df) for t, df in tables.items()}, flush=True)
     feat = build_features(tables)
     matches = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False)
     df = join_prices(feat, matches)
@@ -329,7 +355,8 @@ def main(argv: list[str] | None = None) -> int:
     for meas in MEASURES:
         res[meas] = {"erken": test_price(df, OPEN_1X2, OPEN_OU, meas, rng),
                      "kapanis": test_price(df, CLOSE_1X2, CLOSE_OU, meas, rng),
-                     "hareket": test_move(df, meas), "uyari": test_alert(df, meas)}
+                     "hareket": test_move(df, meas), "uyari": test_alert(df, meas),
+                     "uyari_hareket": test_alert_move(df, meas)}
     # kilit oyuncu eksikliğinin ham etkisi (tanımlayıcı)
     k = df.dropna(subset=CLOSE_1X2)
     res["kilit_eksik_oran_%"] = round(100 * float(((k.h_kilit_eksik + k.a_kilit_eksik) > 0).mean()), 1)

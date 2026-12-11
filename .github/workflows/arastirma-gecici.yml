@@ -28,12 +28,14 @@ jobs:
         run: python scripts/xg_guncelle.py --hepsi 2>&1 | tee reports/research/_xg_cekim.log
       - name: Kadro önem ölçümü
         continue-on-error: true
-        run: python scripts/kadro_onem_olcum.py 2>&1 | tail -150 | tee reports/research/_kadro_onem.log
+        run: python scripts/kadro_onem_olcum.py 2>&1 | tail -400 | tee reports/research/_kadro_onem.log
       - name: Commit
         run: |
           git config user.name "arastirma-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/xg reports/research/kadro_onem.json reports/research/_xg_cekim.log reports/research/_kadro_onem.log || true
+          for p in data/xg reports/research/kadro_onem.json reports/research/_xg_cekim.log reports/research/_kadro_onem.log; do
+            [ -e "$p" ] && git add -f "$p"
+          done
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "data(arastirma): xG arşivi + kadro önem ölçümü"
           git push -q origin HEAD:claude/xg-kadro-onem
