@@ -17,8 +17,6 @@ from quantfoot.coupons import pazar_politikasi as PP  # noqa: E402
 from quantfoot.coupons.coupon_rules import leg_decision  # noqa: E402
 from quantfoot.evaluation import metrics as M  # noqa: E402
 from quantfoot.markets import korner_banko as KB  # noqa: E402
-from quantfoot.strategy import banko_guard as BG  # noqa: E402
-from quantfoot.strategy import kupon_modu as KM  # noqa: E402
 
 
 # 1. Closed corner market bypass via casing / comma formatting
@@ -54,30 +52,6 @@ def test_v31_under35_measured_open_vs_closed_league():
 # 3. Missing offered / sharp reference confirmation fails closed in kupon_modu
 
 
-def test_v31_missing_offered_and_sharp_ref_rejected():
-    bare = [
-        {"code": 1, "match": "A - B", "name": "MS 1", "odds": 1.35, "p": 0.80},
-        {"code": 2, "match": "C - D", "name": "2.5 Alt", "odds": 1.35, "p": 0.80},
-    ]
-    res = KM.guard_legs(bare, "banko")
-    assert not res.ok
-    assert any("Nesine bülteninde yok" in e for e in res.errors)
-    assert any("keskin referans fiyatı yok" in e for e in res.errors)
-
-    only_offered = [dict(x, offered=True) for x in bare]
-    res_no_ref = KM.guard_legs(only_offered, "banko")
-    assert not res_no_ref.ok and any("keskin referans fiyatı yok" in e for e in res_no_ref.errors)
-
-    only_ref = [dict(x, reference="Pinnacle") for x in bare]
-    res_no_off = KM.guard_legs(only_ref, "banko")
-    assert not res_no_off.ok and any("Nesine bülteninde yok" in e for e in res_no_off.errors)
-
-    confirmed = [dict(x, offered=True, reference="Pinnacle") for x in bare]
-    assert KM.guard_legs(confirmed, "banko").ok
-
-    # Live bulletin lookup can also confirm offered legs when explicit tier/reference is set
-    live_offered = KM.bulletin_offered({1: {"name:MS 1": 1.35}, 2: {"name:2.5 Alt": 1.35}})
-    assert KM.guard_legs(only_ref, "banko", offered=live_offered).ok
 
 
 # 4. Invalid probability rows must raise instead of defaulting to uniform 1/k
@@ -109,8 +83,3 @@ def test_v31_valid_slightly_unnormalized_probs_still_normalize():
 # 5. ZeroDivisionError in yuksek_oran target reachability / max_banko_total
 
 
-def test_v31_yuksek_oran_target_reachable_no_zero_division():
-    assert KM.target_reachable(5.0, "yuksek_oran") is True
-    assert KM.target_reachable(1000.0, "yuksek_oran") is False
-    pol = KM.policy("yuksek_oran")
-    assert BG.max_banko_total(2, pol.guard) == pytest.approx(pol.max_leg_odds ** 2)

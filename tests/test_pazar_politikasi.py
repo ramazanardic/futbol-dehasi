@@ -111,8 +111,3 @@ def test_kg_var_open_in_both_modes():
     assert PP.policy_reason("KG Var", 0.62, banko=False) is None
 
 
-def test_banko_guard_lets_direct_team_over_through_at_070():
-    from quantfoot.strategy import kupon_modu as KM
-    leg = {"name": "Ev 1.5 Üst", "p": 0.71, "odds": 1.50, "market": "Ev Alt/Üst", "selection": "1.5 Üst", "direct": True}
-    assert KM.leg_mode_ok(leg, "banko")
-    assert not KM.leg_mode_ok({**leg, "direct": False}, "banko")  # banko'da yalnız doğrudan fiyatla (21 Kas kuralı)

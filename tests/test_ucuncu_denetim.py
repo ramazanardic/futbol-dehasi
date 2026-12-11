@@ -94,10 +94,10 @@ def test_broken_price_is_not_a_sharp_price():
 
 # ------------------------------------------------------------------------------------------------ değer eşiği
 def test_value_list_and_match_pick_use_one_threshold():
-    assert nd.MIN_EV == km.MIN_EDGE == 0.02 and nd.MAX_EV == km.MAX_EDGE == 0.50
+    assert nd.MIN_EV == km.MIN_EDGE == 0.04 and nd.MAX_EV == km.MAX_EDGE == 0.50
     probs = {"MS 1": 0.52, "MS X": 0.25, "MS 2": 0.23}
-    # MS 1: 0,52 × 1,97 − 1 = %2,4 (değerli); MS 2: 0,23 × 7 − 1 = %61 (yanlış eşleşme şüphesi, dışarıda)
-    picks = km.select_picks(probs, {"MS 1": 1.97, "MS X": 3.6, "MS 2": 7.0})
+    # MS 1: 0,52 × 2,02 − 1 = %5 (değerli); MS 2: 0,23 × 7 − 1 = %61 (yanlış eşleşme şüphesi, dışarıda)
+    picks = km.select_picks(probs, {"MS 1": 2.02, "MS X": 3.6, "MS 2": 7.0})
     assert [p.market for p in picks["degerli"]] == ["MS 1"]
 
 
