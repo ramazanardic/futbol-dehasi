@@ -258,3 +258,21 @@ def test_report_without_results_has_no_empty_market_table(tmp_path):
     IK.write_reports(led, tmp_path / "r")
     text = (tmp_path / "r" / "GENEL.md").read_text(encoding="utf-8")
     assert "Henüz sonuçlanmış maç yok" in text and "| Pazar |" not in text and "| Tür |" in text
+
+
+def test_hourly_ledger_is_started_by_the_odds_refresh_loop():
+    """GitHub cron'u güvenilmez: ileri-kayit'i saatte bir oran-tazele döngüsü başlatır, :47 cron'u yedek kalır."""
+    wf = (ROOT / ".github" / "workflows" / "oran-tazele.yml").read_text(encoding="utf-8")
+    loop = wf.split("name: Fiyatları yenile (döngü)")[1].split("name: Zinciri sürdür")[0]
+    assert "gh workflow run ileri-kayit.yml --ref main" in loop
+    assert "GH_TOKEN: ${{ github.token }}" in loop and "actions: write" in wf
+    # Kayıt fiyat yenilendikten sonra başlar ki en taze fiyatı görsün.
+    assert loop.index("git push -q && break") < loop.index("gh workflow run ileri-kayit.yml")
+    kayit = int(wf.split('KAYIT_DK: "')[1].split('"')[0])
+    aralik = int(wf.split('ARALIK_DK: "')[1].split('"')[0])
+    assert kayit == 60 and kayit % aralik == 0
+    # Başlatılamazsa döngü durmaz.
+    assert 'echo "ileri-kayit başlatılamadı"' in loop
+    ik = (ROOT / ".github" / "workflows" / "ileri-kayit.yml").read_text(encoding="utf-8")
+    assert "workflow_dispatch:" in ik and 'cron: "47 * * * *"' in ik
+    assert "group: ileri-kayit" in ik and "cancel-in-progress: false" in ik

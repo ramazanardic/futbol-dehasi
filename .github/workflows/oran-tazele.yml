@@ -14,6 +14,11 @@ name: oran-tazele
 # ayda ~43.000 dakika harcar, 2.000'lik ücretsiz kotayı aşar: o zaman kapat). Smarkets ve Matchbook açık API'leri
 # anahtarsız ve aylık kotasız; The Odds API anahtarı bu işe verilmez, o kota harcanmaz.
 # Yalnız references.json değiştiğinde commit edilir (GITHUB_TOKEN commit'i CI'yi tetiklemez).
+#
+# İleri kayıt da bu döngüye bağlı: KAYIT_DK'da bir (fiyat yenilendikten hemen sonra) ileri-kayit iş akışı
+# workflow_dispatch ile başlatılır, yani saatlik kayıt cron'u beklemez ve en taze fiyatı görür. İki iş aynı dosyaya
+# yazmaz (bu iş references.json, ileri-kayit data/ileri_kayit + reports/ileri_kayit); ileri-kayit'in kendi
+# concurrency grubu aynı anda tek kayıt tutar. ileri-kayit'in :47 cron'u yedek olarak durur.
 
 on:
   workflow_dispatch:
@@ -35,6 +40,7 @@ jobs:
     env:
       PENCERE_SAAT: "8"
       ARALIK_DK: "30"
+      KAYIT_DK: "60"
       SURE_DK: "320"
     steps:
       - uses: actions/checkout@v7
@@ -46,10 +52,13 @@ jobs:
         run: pip install -c requirements-lock.txt requests numpy scipy
       - name: Fiyatları yenile (döngü)
         timeout-minutes: 335
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "global-odds-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           start=$(date +%s)
+          son_kayit=0
           while :; do
             t0=$(date +%s)
             for i in 1 2 3 4; do
@@ -63,6 +72,11 @@ jobs:
               git push -q && break
               echo "push çakıştı, en yeni veriyle yeniden"; sleep 5
             done
+            # Saatlik ileri kayıt; 5 dk pay, döngü turları birkaç saniye kayabilir.
+            if [ $(( $(date +%s) - son_kayit )) -ge $(( KAYIT_DK * 60 - 300 )) ]; then
+              gh workflow run ileri-kayit.yml --ref main --repo "$GITHUB_REPOSITORY" \
+                && son_kayit=$(date +%s) || echo "ileri-kayit başlatılamadı"
+            fi
             now=$(date +%s)
             if [ $(( now - start + ARALIK_DK * 60 )) -ge $(( SURE_DK * 60 )) ]; then break; fi
             wait=$(( t0 + ARALIK_DK * 60 - now ))
