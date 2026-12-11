@@ -1,0 +1,18 @@
+{
+ "dislanan": [],
+ "kural": "kapanışlı değer seçimi ≥ 50 ve ortalama CLV'nin %95 üst sınırı < 0 ise lig dışlanır",
+ "ligler": [
+  {
+   "clv": -0.03297,
+   "clv_ci": 0.25946,
+   "clv_n": 3,
+   "dislandi": false,
+   "kar": 0,
+   "lig": "bilinmiyor",
+   "roi": null,
+   "secim": 3,
+   "sonuclanan": 0,
+   "tutan": 0
+  }
+ ]
+}
