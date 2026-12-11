@@ -65,9 +65,12 @@ def _norm(name: str) -> str:
     s = re.sub(r"\bu[\s-]*(\d{2})\b", r"u\1", s)
     s = re.sub(r"\b(?:jong|primavera|reserves?)\b|\s+(?:ii|b)\s*$", " reserve ", s)
     s = re.sub(r"\b(fc|cf|sc|ac|afc|sk|fk|cd|ud|sv|bk|if|club|de|calcio)\b", " ", s)
-    tokens = re.sub(r"[^a-z0-9]+", " ", s).split()
-    result = " ".join(_ALIASES.get(t, t) for t in tokens)
-    return "az alkmaar" if result in ("az", "alkmaar") else result
+    tokens = [_ALIASES.get(t, t) for t in re.sub(r"[^a-z0-9]+", " ", s).split()]
+    # Squad tags go last, once: "Jong PSV Eindhoven" and "PSV Eindhoven II" are the same name.
+    tags = list(dict.fromkeys(t for t in tokens if t in ("reserve", "women", "youth") or re.fullmatch(r"u\d{2}", t)))
+    base = " ".join(t for t in tokens if t not in tags)
+    base = "az alkmaar" if base in ("az", "alkmaar") else base
+    return " ".join([base, *tags]).strip()
 
 
 _ALIASES = {"man": "manchester", "utd": "united", "wolves": "wolverhampton", "spurs": "tottenham",

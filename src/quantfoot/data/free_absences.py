@@ -525,9 +525,20 @@ def tm_cache_records(cache_dir: Path | None = None, now: dt.datetime | None = No
             for x in rec["injuries"] + rec["suspensions"]:
                 x.setdefault("importance", "UNKNOWN")
                 x.setdefault("state", "out")
-            rec.update(name=club.get("name") or cid, source="transfermarkt", lineup_confirmed=False)
+            tm_name = club.get("name") or cid
+            rec.update(name=tm_reserve_name(tm_name), tm_name=tm_name, source="transfermarkt", lineup_confirmed=False)
             out[rec["name"]] = rec
     return out
+
+
+_TM_RESERVE_END = re.compile(r"\s+u[\s-]?2[1-3]\s*$", re.IGNORECASE)
+
+
+def tm_reserve_name(name: str) -> str:
+    """Transfermarkt lists reserve sides playing in a senior league as "Ajax Amsterdam U21"; fixtures and odds call
+    them "Jong Ajax" / "Ajax II". The league files hold senior leagues only, so such a club is the reserve team:
+    "Ajax Amsterdam U21" -> "Ajax Amsterdam II", which matches "Jong Ajax" and never the first team."""
+    return _TM_RESERVE_END.sub(" II", str(name)) if _TM_RESERVE_END.search(str(name)) else str(name)
 
 
 def _tm_squad(path: Path, now: dt.datetime, max_age_d: float) -> dict[str, Any] | None:
