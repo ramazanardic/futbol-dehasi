@@ -35,7 +35,8 @@ def test_main_dispatches_only_stale_workflows():
     m = _mod()
     calls = []
     runs = {"global-odds.yml": [{"run_started_at": "2026-12-11T10:00:00Z", "conclusion": "success"}],
-            "xg-guncelle.yml": [{"run_started_at": "2026-12-11T18:54:04Z", "conclusion": "success"}]}
+            "xg-guncelle.yml": [{"run_started_at": "2026-12-11T18:54:04Z", "conclusion": "success"}],
+            "haftalik-karne.yml": [{"run_started_at": "2026-12-07T02:41:00Z", "conclusion": "success"}]}
 
     def gh(args):
         calls.append(args)
@@ -54,7 +55,7 @@ def test_main_dispatches_only_stale_workflows():
 def test_backup_never_runs_full_fetch_more_often_than_designed():
     m = _mod()
     assert m.YEDEK["global-odds.yml"] >= 6  # cron'la günde 4 tam çekim; The Odds API kotası aşılmasın
-    assert set(m.YEDEK) <= {p.name for p in (ROOT / ".github" / "workflows").glob("*.yml")}
+    assert set(m.YEDEK) | set(m.HAFTALIK) <= {p.name for p in (ROOT / ".github" / "workflows").glob("*.yml")}
 
 
 def test_odds_loop_starts_lineups_and_backups():
@@ -71,3 +72,51 @@ def test_odds_loop_starts_lineups_and_backups():
     assert 'sleep "$wait"' in loop and "TUR_DK * 60" in loop
     ik = (ROOT / ".github" / "workflows" / "ilk11-guncelle.yml").read_text(encoding="utf-8")
     assert "workflow_dispatch:" in ik and "group: ilk11-guncelle" in ik
+
+
+def test_son_esik_is_last_monday_threshold():
+    m = _mod()
+    utc = dt.timezone.utc
+    assert m.son_esik(NOW, 0, 2, 30) == dt.datetime(2026, 12, 7, 2, 30, tzinfo=utc)
+    # Pazartesi eşikten önce: geçen haftanın eşiği; eşikte ve sonrasında: bugünün.
+    assert m.son_esik(dt.datetime(2026, 12, 14, 2, 29, tzinfo=utc), 0, 2, 30) == dt.datetime(2026, 12, 7, 2, 30,
+                                                                                               tzinfo=utc)
+    assert m.son_esik(dt.datetime(2026, 12, 14, 2, 30, tzinfo=utc), 0, 2, 30) == dt.datetime(2026, 12, 14, 2, 30,
+                                                                                               tzinfo=utc)
+
+
+def test_weekly_job_runs_once_after_monday_threshold_with_limited_retries():
+    m = _mod()
+    mon = dt.datetime(2026, 12, 14, 3, 30, tzinfo=dt.timezone.utc)
+    z = m.HAFTALIK["haftalik-karne.yml"]
+    assert z == (0, 2, 30)
+    # Geçen haftanın çalıştırması bu haftayı karşılamaz.
+    assert m.haftalik_gerekli([{"run_started_at": "2026-12-07T02:41:00Z", "conclusion": "success"}], mon, *z)
+    assert m.haftalik_gerekli([], mon, *z)
+    # Bu haftanın başarılısı, sıradaki ya da süreni varsa yeniden başlatılmaz.
+    assert not m.haftalik_gerekli([{"run_started_at": "2026-12-14T02:45:00Z", "conclusion": "success"}], mon, *z)
+    assert not m.haftalik_gerekli([{"created_at": "2026-12-14T03:20:00Z", "conclusion": None}], mon, *z)
+    # İptal sayılmaz; başarısız sayılır ama en fazla HAFTALIK_DENEME kez denenir.
+    assert m.haftalik_gerekli([{"run_started_at": "2026-12-14T02:45:00Z", "conclusion": "cancelled"}], mon, *z)
+    fails = [{"run_started_at": f"2026-12-14T0{h}:00:00Z", "conclusion": "failure"} for h in (2, 3)]
+    fails[0]["run_started_at"] = "2026-12-14T02:40:00Z"
+    assert m.haftalik_gerekli(fails, mon, *z)
+    fails.append({"run_started_at": "2026-12-14T03:10:00Z", "conclusion": "failure"})
+    assert not m.haftalik_gerekli(fails, mon, *z)
+
+
+def test_main_starts_weekly_report_on_monday_morning():
+    m = _mod()
+    mon = dt.datetime(2026, 12, 14, 3, 0, tzinfo=dt.timezone.utc)
+    calls = []
+
+    def gh(args):
+        calls.append(args)
+        if args[0] == "api":
+            wf = args[1].split("/workflows/")[1].split("/")[0]
+            started = "2026-12-07T02:41:00Z" if wf == "haftalik-karne.yml" else "2026-12-14T02:50:00Z"
+            return json.dumps({"workflow_runs": [{"run_started_at": started, "conclusion": "success"}]})
+        return ""
+
+    assert m.main(["--repo", "o/r"], now=mon, gh=gh) == 0
+    assert [a[2] for a in calls if a[:2] == ["workflow", "run"]] == ["haftalik-karne.yml"]

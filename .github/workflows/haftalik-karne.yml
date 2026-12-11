@@ -1,0 +1,52 @@
+name: haftalik-karne
+
+# Haftalık karne (scripts/haftalik_karne.py): geçen haftanın (pazartesi–pazar, TSİ) ileri kayıt özeti
+# reports/ileri_kayit/HAFTALIK.md'ye yazılır. Pazartesi 09:00 TSİ'de herkese açık raw adresinden okunur, bu yüzden
+# dosya 08:00 TSİ'den (05:00 UTC) önce güncel olmalı.
+#
+# Zamanlama: asıl tetik pazartesi 02:41 UTC cron'u. GitHub cron'u güvenilmez (11 Ara'da çoğu başlamadı); başlamazsa
+# oran-tazele döngüsündeki scripts/cron_yedek.py (saatte bir) pazartesi 02:30 UTC'den sonra bu haftanın çalıştırması
+# yoksa workflow_dispatch ile başlatır (başarısızsa en fazla 3 deneme). Elle: gh workflow run haftalik-karne.yml
+#
+# Yalnız data/ileri_kayit'i okur ve yalnız reports/ileri_kayit/HAFTALIK.md yazar; ileri-kayit işiyle aynı dosyaya
+# dokunmaz. Ağa çıkmaz. Repo herkese açık olduğu için standart çalıştırıcı dakikaları ücretsiz.
+
+on:
+  schedule:
+    - cron: "41 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haftalik-karne
+  cancel-in-progress: false
+
+jobs:
+  karne:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install
+        run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock
+      - name: Karneyi üret
+        run: python scripts/haftalik_karne.py
+      - name: Commit
+        timeout-minutes: 3
+        run: |
+          git config user.name "haftalik-karne-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/ileri_kayit/HAFTALIK.md
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "data(haftalik-karne): $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

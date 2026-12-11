@@ -23,7 +23,7 @@ name: oran-tazele
 # Diğer cron'ların yedeği de bu döngüde (11 Ara: ilk11-guncelle'nin 15 dk'lık cron'u birleşmeden sonraki 80 dakikada
 # bir kez bile başlamadı, akşam maçlarının ilk 11'i kaçtı). Döngü TUR_DK'da bir döner: fiyat ARALIK_DK'da bir
 # yenilenir; her turda başlamasına 100 dakikadan az kalan, ilk 11'i bakılmamış maç varsa ilk11-guncelle başlatılır
-# (yoksa boş çalıştırma açılmaz); saatte bir scripts/cron_yedek.py global-odds (6 sa) ve xg-guncelle (26 sa) son
+# (yoksa boş çalıştırma açılmaz); saatte bir scripts/cron_yedek.py global-odds (6 sa), xg-guncelle (26 sa) ve haftalik-karne (pazartesi) son
 # çalıştırmasına bakar, cron başlatmadıysa başlatır. Hiçbir iş kendi tasarlanan sıklığından sık çalışmaz.
 
 on:
