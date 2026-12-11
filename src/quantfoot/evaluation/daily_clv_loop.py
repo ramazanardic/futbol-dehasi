@@ -407,8 +407,8 @@ class DailyCalibrationLoop:
             candidate_weights = {k: round(v / w_sum, 4) for k, v in blended.items()}
             pooled_probs = [
                 log_opinion_pool(
-                    {k: _clean_probs_1x2(r["components"][k]) for k in model_keys},
-                    candidate_weights,
+                    [_clean_probs_1x2(r["components"][k]) for k in model_keys],
+                    [candidate_weights[k] for k in model_keys],
                 )
                 for r in settled
             ]

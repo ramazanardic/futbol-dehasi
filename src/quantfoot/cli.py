@@ -129,7 +129,7 @@ def _cmd_backtest(args: argparse.Namespace) -> None:
         ("Pin Open vs BestSoft (Base)", po, pin["mean_closing_ev_clv_pct"]),
         ("Pin Open High-Liq (B>=12, O<=3.5)", phl, pin["high_liq_clv_pct"]),
         ("Pin Open WF CLV-ML (P>=0.70, O<=3.5)", pwf, pin["wf_clv_ml_pct"]),
-        ("Pin Close vs BestSoft", pc, None),
+        ("Pin Close vs BestSoft (ileriye bakış, oynanamaz)", pc, None),
     ):
         m, k = st["metrics"], st["kelly"]
         clv_txt = f" | CLV={clv_val:+.2f}%" if clv_val is not None else ""

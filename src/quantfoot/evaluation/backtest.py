@@ -273,8 +273,8 @@ def _available_clocks(row) -> tuple[pd.Timestamp, pd.Timestamp]:
 
     kickoff = utc_clock("kickoff_utc")
     if kickoff is None and isinstance(clock := getattr(row, "MatchTime", None), str):
-        if re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", clock.strip()):
-            hours, mins = map(int, clock.strip().split(":"))
+        if re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?", clock.strip()):
+            hours, mins = map(int, clock.strip().split(":")[:2])
             kickoff = day + pd.Timedelta(hours=hours, minutes=mins)
     # Never treat a date-only record as known at midnight. Uncertain days may be delayed.
     available = utc_clock("result_available_utc")
