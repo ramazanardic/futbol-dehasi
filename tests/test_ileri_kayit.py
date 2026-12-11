@@ -1,0 +1,252 @@
+"""İleriye dönük tahmin defteri: yalnız ekleme, tekrar kayıt yok, kapanış fiyatı, sonuç eşleme, CLV ve özet."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import ileri_kayit as S  # noqa: E402
+
+from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
+
+T0 = dt.datetime(2026, 12, 12, 8, 0, tzinfo=dt.timezone.utc)
+KO = "2026-12-12T17:00:00+00:00"
+
+
+def _ref(home="Galatasaray", away="Fenerbahce", ko=KO, source="Pinnacle (TheOddsAPI)", x12=(2.10, 3.60, 3.70),
+         ou=(1.85, 2.02), fetched="2026-12-12T07:30:00+00:00"):
+    return {"source": source, "home": home, "away": away, "kickoff_utc": ko, "fetched_utc": fetched,
+            "x12": list(x12), "ou": [2.5, list(ou)] if ou else None}
+
+
+def _refs(*refs):
+    return {"generated_utc": "2026-12-12T07:30:00+00:00", "references": list(refs)}
+
+
+def _bulten(ms=(2.30, 3.40, 2.90), ou=(1.80, 1.95)):
+    from quantfoot.markets import nesine_deger as nd
+
+    payload = {"sg": {"EA": [{"TYPE": 1, "C": 101, "HN": "Galatasaray", "AN": "Fenerbahçe", "LN": "Süper Lig",
+                              "ESD": "2026-12-12T20:00:00",
+                              "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": i + 1, "O": o} for i, o in enumerate(ms)]},
+                                     {"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": ou[0]}, {"N": 2, "O": ou[1]}]}]}]}}
+    return nd.parse_prebulten(payload)
+
+
+def _lines(root: Path) -> dict[str, list[str]]:
+    return {p.name: p.read_text(encoding="utf-8").splitlines() for p in sorted(root.glob("*/*.jsonl"))}
+
+
+# ------------------------------------------------------------------------------------------------ kaydet
+def test_records_once_within_horizon_and_merges_sources(tmp_path):
+    led = IK.Ledger(tmp_path)
+    far = _ref(home="Ajax", away="PSV", ko="2026-12-13T19:00:00+00:00")
+    refs = _refs(_ref(), _ref(source="Matchbook (borsa)", away="Fenerbahçe SK"), far)
+    out = S.kaydet(led, refs, T0, None)
+    assert out == {"yeni_tahmin": 1, "fiyat": 1, "secim": 0}
+    [t] = led.read("tahminler")
+    assert t["kaynak"] == "Pinnacle (TheOddsAPI)" and len(t["kaynaklar"]) == 2
+    assert abs(sum(t["kapanis"][k] for k in ("MS 1", "MS X", "MS 2")) - 1) < 1e-3
+    assert {"2.5 Üst", "KG Var", "İY/MS 1/1"} <= set(t["kapanis"]) | set(t["yari"])
+    # Bir saat sonra aynı fiyat: yeni satır yok.
+    out = S.kaydet(led, refs, T0 + dt.timedelta(hours=1), None)
+    assert out == {"yeni_tahmin": 0, "fiyat": 0, "secim": 0}
+    # Ertesi gün 08:00'de, başlamasına 11 saat kalan maç kaydedilir.
+    out = S.kaydet(led, refs, T0 + dt.timedelta(hours=24), None)
+    assert out["yeni_tahmin"] == 1 and len(led.read("tahminler")) == 2
+
+
+def test_ledger_is_append_only_and_price_changes_add_rows(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    before = _lines(tmp_path)
+    moved = _ref(x12=(1.95, 3.70, 4.10), fetched="2026-12-12T15:30:00+00:00")
+    out = S.kaydet(led, _refs(moved), T0 + dt.timedelta(hours=8), None)
+    after = _lines(tmp_path)
+    assert out["yeni_tahmin"] == 0 and out["fiyat"] == 1
+    for name, rows in before.items():
+        assert after[name][: len(rows)] == rows  # eski satırlar aynen duruyor
+    [t] = led.read("tahminler")
+    assert t["x12"] == [2.10, 3.60, 3.70]  # tahmin ilk kayıttaki fiyatla kalır
+    # Başlamış maça fiyat yazılmaz.
+    assert S.kaydet(led, _refs(_ref(fetched="2026-12-12T17:30:00+00:00")), T0 + dt.timedelta(hours=10), None)[
+        "fiyat"] == 0
+
+
+def test_without_ou25_only_result_markets_are_kept(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref(ou=None)), T0, None)
+    [t] = led.read("tahminler")
+    assert set(t["kapanis"]) == {"MS 1", "MS X", "MS 2"}
+    assert "İY 1.5 Üst" not in t["yari"] and "İY 1" in t["yari"] and t["not"]
+
+
+def test_nesine_picks_are_recorded_once_with_taken_odds(tmp_path):
+    led = IK.Ledger(tmp_path)
+    out = S.kaydet(led, _refs(_ref()), T0, _bulten())
+    picks = led.read("secimler")
+    assert out["secim"] == len(picks) > 0
+    turs = {p["tur"] for p in picks}
+    assert {"deger", "en_guvenli"} <= turs
+    deger = [p for p in picks if p["tur"] == "deger"]
+    assert all(p["secim"] in ("MS 1", "MS X", "MS 2", "2.5 Üst", "2.5 Alt") for p in picks)
+    assert any(p["secim"] == "MS 1" and p["oran"] == 2.30 for p in deger)
+    assert all(p["oran"] >= 1.30 for p in picks)
+    # Oran değişse de aynı seçim ikinci kez yazılmaz.
+    assert S.kaydet(led, _refs(_ref()), T0 + dt.timedelta(hours=1), _bulten(ms=(2.40, 3.40, 2.90)))["secim"] == 0
+
+
+def test_bulten_errors_are_noted_not_fatal(tmp_path, monkeypatch):
+    from quantfoot.markets import nesine_deger as nd
+
+    def boom(*a, **k):
+        raise RuntimeError("Nesine bülteni HTTP 403 döndü")
+
+    monkeypatch.setattr(nd, "fetch_prebulten", boom)
+    args = S.build_parser().parse_args([])
+    bulten, status = S.load_bulten(args)
+    assert bulten is None and status.startswith("hata") and "403" in status
+
+
+# ------------------------------------------------------------------------------------------------ sonuç
+def _events(day):
+    return [{"id": "777", "kickoff": "2026-12-12T17:00Z", "home_names": ["Galatasaray"],
+             "away_names": ["Fenerbahce", "Fenerbahçe"]},
+            {"id": "778", "kickoff": "2026-12-12T17:05Z", "home_names": ["Ajax"], "away_names": ["PSV"]}]
+
+
+def _espn(ft=(2, 1), ht=(1, 0), **kw):
+    return {"completed": True, "status": "FT", "ft90": list(ft), "ht": list(ht) if ht else None,
+            "ht_evidence": "timeline", **kw}
+
+
+def test_results_matched_by_name_and_time_once(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    early = S.sonuc(led, T0 + dt.timedelta(hours=10), day_events=_events, fetch_event=lambda e: _espn())
+    assert early["aranan"] == 0  # bitiş + bekleme dolmadı
+    later = T0 + dt.timedelta(hours=12)
+    got = S.sonuc(led, later, day_events=_events, fetch_event=lambda e: _espn())
+    assert got["sonuc"] == 1
+    [r] = led.read("sonuclar")
+    assert r["ft"] == [2, 1] and r["ht"] == [1, 0] and r["espn_event"] == "777"
+    assert S.sonuc(led, later, day_events=_events, fetch_event=lambda e: _espn())["aranan"] == 0
+
+
+@pytest.mark.parametrize("rec", [
+    {"completed": False, "status": "Postponed"},
+    _espn(result_conflict=True),
+    {"completed": True, "status": "FT", "ft90": [-1, 0], "ht": None},
+])
+def test_unconfirmed_results_are_not_written(tmp_path, rec):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    got = S.sonuc(led, T0 + dt.timedelta(hours=12), day_events=_events, fetch_event=lambda e: rec)
+    assert got["sonuc"] == 0 and led.read("sonuclar") == []
+
+
+def test_impossible_half_is_dropped_full_time_kept(tmp_path):
+    assert S._final_scores(_espn(ft=(1, 0), ht=(2, 0)))[:2] == ([1, 0], None)
+
+
+def test_espn_day_failure_is_reported(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    got = S.sonuc(led, T0 + dt.timedelta(hours=12), day_events=lambda d: None, fetch_event=lambda e: _espn())
+    assert got["sonuc"] == 0 and len(got["espn_hata"]) == 3
+
+
+# ------------------------------------------------------------------------------------------------ ölçüm
+@pytest.mark.parametrize("market,ft,ht,expected", [
+    ("MS 1", (2, 1), None, True), ("MS X", (1, 1), None, True), ("MS 2", (2, 1), None, False),
+    ("2.5 Üst", (2, 1), None, True), ("2,5 Alt", (2, 1), None, False), ("KG Var", (2, 0), None, False),
+    ("Ev 1.5 Üst", (2, 0), None, True), ("Dep 1.5 Üst", (2, 1), None, False),
+    ("İY 1", (2, 1), (1, 0), True), ("İY/MS 0/1", (2, 1), (1, 1), True), ("İY/MS 1/1", (2, 1), (1, 1), False),
+    ("İY 1.5 Üst", (3, 1), (1, 0), False), ("2Y 1.5 Üst", (3, 1), (1, 0), True),
+    ("İki Yarıda KG Var", (2, 2), (1, 1), True), ("İki Yarıda KG Var", (2, 2), (2, 1), False),
+    ("İY 1", (2, 1), None, None),
+])
+def test_outcome(market, ft, ht, expected):
+    assert IK.outcome(market, ft, ht) is expected
+
+
+def test_closing_price_is_last_before_kickoff():
+    rows = [{"id": "a", "kayit_utc": "2026-12-12T08:00:00+00:00", "fetched_utc": "2026-12-12T07:00:00+00:00",
+             "x12": [2.0, 3.5, 4.0]},
+            {"id": "a", "kayit_utc": "2026-12-12T16:00:00+00:00", "fetched_utc": "2026-12-12T15:50:00+00:00",
+             "x12": [1.9, 3.6, 4.4]},
+            {"id": "a", "kayit_utc": "2026-12-12T18:00:00+00:00", "fetched_utc": "2026-12-12T17:30:00+00:00",
+             "x12": [1.2, 6.0, 15.0]}]
+    assert IK.closing_prices(rows, {"a": KO})["a"]["x12"] == [1.9, 3.6, 4.4]
+
+
+def test_clv_and_flat_stake_profit(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    S.kaydet(led, _refs(_ref(x12=(1.90, 3.70, 4.30), fetched="2026-12-12T16:30:00+00:00")),
+             T0 + dt.timedelta(hours=8), None)
+    S.sonuc(led, T0 + dt.timedelta(hours=12), day_events=_events, fetch_event=lambda e: _espn())
+    settled = IK.settle_picks(*(led.read(k) for k in ("secimler", "tahminler", "sonuclar", "fiyatlar")))
+    ms1 = next(p for p in settled if p["tur"] == "deger" and p["secim"] == "MS 1")
+    fair = IK.fair_from_prices({"x12": [1.90, 3.70, 4.30]})["MS 1"]
+    assert ms1["clv"] == pytest.approx(2.30 * fair - 1)
+    assert ms1["tuttu"] is True and ms1["kar"] == pytest.approx(1.30)
+    summary = {r["tur"]: r for r in IK.pick_summary(settled)}
+    assert summary["deger"]["sonuclanan"] >= 1
+
+
+def test_scores_and_report(tmp_path):
+    led = IK.Ledger(tmp_path / "d")
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    S.sonuc(led, T0 + dt.timedelta(hours=12), day_events=_events, fetch_event=lambda e: _espn())
+    rows = IK.join(*(led.read(k) for k in ("tahminler", "sonuclar", "fiyatlar")))
+    scores = {s["pazar"]: s for s in IK.market_scores(rows)}
+    assert scores["MS (1X2)"]["motor"]["n"] == 1 and scores["MS (1X2)"]["motor"]["isabet"] == 1.0
+    assert scores["MS (1X2)"]["kapanis_piyasa"]["n"] == 1
+    assert "İY/MS" in scores
+    written = IK.write_reports(led, tmp_path / "r")
+    text = (tmp_path / "r" / "GENEL.md").read_text(encoding="utf-8")
+    assert "Örneklem küçük (1 maç)" in text and "MS (1X2)" in text and "CLV" in text
+    assert (tmp_path / "r" / "haftalik" / "2026-H50.md").exists()
+    assert IK.write_reports(led, tmp_path / "r") == [] and written  # içerik aynıysa dosyalar yeniden yazılmaz
+
+
+def test_broken_line_is_skipped_not_rewritten(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    p = next(tmp_path.glob("*/tahminler.jsonl"))
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write('{"id": "yarim')
+    raw = p.read_text(encoding="utf-8")
+    assert len(led.read("tahminler")) == 1 and p.read_text(encoding="utf-8") == raw
+
+
+def test_main_runs_all_steps_offline(tmp_path):
+    refs = tmp_path / "references.json"
+    refs.write_text(json.dumps(_refs(_ref())), encoding="utf-8")
+    rc = S.main(["--referans", str(refs), "--nesine-yok", "--kok", str(tmp_path / "d"), "--rapor",
+                 str(tmp_path / "r"), "--adim", "kaydet", "ozet", "--simdi", T0.isoformat()])
+    assert rc == 0
+    [run] = IK.Ledger(tmp_path / "d").read("calisma")
+    assert run["yeni_tahmin"] == 1 and run["nesine"].startswith("atlandı")
+    assert (tmp_path / "r" / "GENEL.md").exists()
+
+
+def test_closing_rows_follow_the_freshest_source(tmp_path):
+    led = IK.Ledger(tmp_path)
+    pin = _ref(fetched="2026-12-12T07:00:00+00:00")
+    S.kaydet(led, _refs(pin), T0, None)
+    fresh = _ref(source="Smarkets (borsa)", x12=(1.95, 3.70, 4.20), ou=None, fetched="2026-12-12T15:23:00+00:00")
+    S.kaydet(led, _refs(pin, fresh), T0 + dt.timedelta(hours=8), None)
+    last = led.read("fiyatlar")[-1]
+    assert last["kaynak"] == "Smarkets (borsa)" and last["x12"] == [1.95, 3.70, 4.20]
+    assert last["ou25"] == [1.85, 2.02]  # 2.5 fiyatı grubun en tazesinden
+    [t] = led.read("tahminler")
+    assert t["kaynak"] == "Pinnacle (TheOddsAPI)"  # tahmin günlük akıştaki gibi Pinnacle önce

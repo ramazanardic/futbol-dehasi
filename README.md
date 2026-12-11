@@ -23,6 +23,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 
 ## Belgeler
 - [Sistem Haritası](docs/SISTEM_HARITASI.md): veri → motorlar → panel → Actions, hangi motor hangi pazarı besliyor
+- [İleriye dönük kayıt](reports/ileri_kayit/GENEL.md): maç öncesi kaydedilen tahminlerin gerçek sonuçlarla karnesi (saatte bir güncellenir)
 - [Kullanım Rehberi](docs/REHBER.md)
 - [Mimari ve Matematiksel Modeller](docs/MIMARI_VE_MODELLER.md)
 - [Pazar Tanımları](docs/markets.md)

@@ -70,6 +70,7 @@ yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini bi
 | `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri + JS testleri |
 | `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, tam çalışmada yerel Elo'yu ESPN sonuçlarıyla ilerletir, değişikliği commit eder |
 | `sakatlar` | Yalnız elle (Actions sekmesi) | Firecrawl API ile sakat/cezalı listelerini tazeler, commit eder; kredi bitince (402) uyarı verip yeşil kalır. Günlük maç araştırması buna bağlı değil: sakatları yapay zekâ web'de araştırır |
+| `ileri-kayit` | Her saatin 47. dakikası | İleriye dönük tahmin defteri: maç öncesi tahmin, fiyat ve Nesine seçimlerini, maç sonrası ESPN skorunu yazar, özeti üretir, commit eder (bölüm 8) |
 | `dal-temizligi` | Yalnız elle | Eski dalları listeler; "sil" işaretliyse PR'ı birleşmiş dalları siler |
 
 ## 7. Kod sağlığı notları
@@ -86,3 +87,23 @@ yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini bi
 - `docs/index.html` ve `docs/data/` eski statik sayfadır; GitHub Pages'te yayında olabileceği için duruyor.
 - `dal-temizligi` iş akışı (yalnız elle): PR'ı birleşmiş ya da main'de olmayan commit'i bulunmayan dalları önce listeler,
   "sil" işaretlenirse siler. Birleşmemiş iş taşıyan dallara dokunmaz.
+
+## 8. İleriye dönük kayıt (motorun gerçek başarısı)
+
+Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz. `scripts/ileri_kayit.py`
+(`ileri-kayit` iş akışı, saatte bir) üç adım çalıştırır:
+
+1. **kaydet:** `references.json`'da başlamasına 12 saatten az kalan ve kaydı olmayan her maç için o anki keskin fiyat
+   (Pinnacle önce, yoksa borsa), Kapanış ve Yarı Motoru olasılıkları zaman damgası ve kod sürümüyle yazılır. 2.5 fiyatı
+   olmayan maçta yalnız sonuç pazarları (bölüm 2 kuralı). Kayıtlı maçın fiyatı değiştikçe yeni fiyat satırı eklenir;
+   başlamadan önceki son satır kapanış fiyatıdır. Nesine bülteni okunabilirse değer listesi, maç başına en güvenli tercih
+   ve motorun değerli seçimi alınan oranla yazılır; okunamazsa nedeni `calisma.jsonl`'a düşer.
+2. **sonuc:** başlamasının üstünden 2,5 saat geçen maçlar ESPN'de ad + başlama saatiyle eşlenir; doğrulanmış 90 dakika
+   skoru (ve doğrulanabildiyse ilk yarı) yazılır.
+3. **ozet:** `reports/ileri_kayit/GENEL.md` ve `haftalik/<yıl>-H<hafta>.md`: pazar bazında isabet, Brier, log-loss,
+   kapanış piyasasıyla kıyas, kalibrasyon bantları, seçimlerde kapanışa göre CLV ve sabit 1 birimlik sanal kâr/zarar.
+   300 maçtan azsa "örneklem küçük" uyarısı ve ±%95 aralıklar.
+
+Veri `data/ileri_kayit/<YYYY-AA>/*.jsonl` altında, yalnız eklenir; iş akışı silinen ya da değişen satır görürse commit
+etmeden durur. Yerelde (Türkiye'den Nesine erişilebilir) `python scripts/ileri_kayit.py --adim kaydet` çalıştırıp
+commit etmek o günün seçimlerini de deftere ekler.

@@ -1,0 +1,498 @@
+"""İleriye dönük tahmin defteri: motorun gerçek (maç öncesi kaydedilmiş) başarısı.
+
+Geçmiş test (backtest) modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz. Her tahmin maçtan önce zaman
+damgasıyla yazılır, sonuç maçtan sonra ayrı dosyaya eklenir ve ölçüm yalnız ikisinin birleşiminden yapılır.
+
+Dosyalar ``data/ileri_kayit/<YYYY-AA>/`` altında, başlama ayına göre (TSİ) bölünmüş, **yalnız eklenen** JSON satırları:
+
+* ``tahminler.jsonl``  maç başına tek satır: ilk kayıt anındaki keskin fiyat, Kapanış ve Yarı Motoru olasılıkları
+* ``fiyatlar.jsonl``   başlamadan önce keskin fiyatın her değişimi; başlamadan önceki son satır = kapanış fiyatı
+* ``secimler.jsonl``   Nesine değer listesi ve maç başına tercih (alınan oran, o anki adil olasılık)
+* ``sonuclar.jsonl``   ESPN'den doğrulanmış tam maç (ve varsa ilk yarı) skoru
+* ``calisma.jsonl``    her çalışmanın özeti (kaç kayıt, hangi kaynak erişilemedi)
+
+Bir satır bir kez yazılır; düzeltme gerekirse yeni satır eklenir, eskisi silinmez. Ölçüm: isabet, Brier, log-loss,
+kalibrasyon, kapanış oranına göre CLV ve sabit 1 birimlik bahisle sanal kâr/zarar.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence
+
+TSI = dt.timezone(dt.timedelta(hours=3))
+KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma")
+HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
+
+# Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
+KAPANIS_KEYS = ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst", "3.5 Üst", "KG Var", "Ev 1.5 Üst", "Dep 1.5 Üst")
+YARI_KEYS = ("İY 1", "İY X", "İY 2", *(f"İY/MS {x}" for x in HTFT), "İY 1.5 Üst", "2Y 1.5 Üst",
+             "İki Yarıda KG Var")
+
+# Ölçüm grupları: (ad, motor alanı, seçimler). Tek seçimli grup ikili pazardır (olur / olmaz).
+GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("MS (1X2)", "kapanis", ("MS 1", "MS X", "MS 2")),
+    ("1.5 Alt/Üst", "kapanis", ("1.5 Üst",)),
+    ("2.5 Alt/Üst", "kapanis", ("2.5 Üst",)),
+    ("3.5 Alt/Üst", "kapanis", ("3.5 Üst",)),
+    ("KG", "kapanis", ("KG Var",)),
+    ("Ev 1.5 Üst", "kapanis", ("Ev 1.5 Üst",)),
+    ("Dep 1.5 Üst", "kapanis", ("Dep 1.5 Üst",)),
+    ("İY (1X2)", "yari", ("İY 1", "İY X", "İY 2")),
+    ("İY/MS", "yari", tuple(f"İY/MS {x}" for x in HTFT)),
+    ("İY 1.5 Üst", "yari", ("İY 1.5 Üst",)),
+    ("2Y 1.5 Üst", "yari", ("2Y 1.5 Üst",)),
+    ("İki Yarıda KG", "yari", ("İki Yarıda KG Var",)),
+)
+SMALL_SAMPLE = 300          # bundan az sonuçlanmış maçta "örneklem küçük" uyarısı
+SMALL_BETS = 200            # bahis türünde aynı uyarı
+CAL_BANDS = tuple(i / 10 for i in range(11))
+EPS = 1e-12
+
+
+# ------------------------------------------------------------------------------------------------ defter (yalnız ekleme)
+class Ledger:
+    """``root/<YYYY-AA>/<tür>.jsonl`` dosyaları. Yalnız ekler; var olan satırı değiştiren yöntem yoktur."""
+
+    def __init__(self, root: Path | str):
+        self.root = Path(root)
+
+    def path(self, kind: str, month: str) -> Path:
+        if kind not in KINDS:
+            raise ValueError(f"bilinmeyen tür: {kind}")
+        return self.root / month / f"{kind}.jsonl"
+
+    def append(self, kind: str, rows: Iterable[Mapping[str, Any]], month_of=None) -> int:
+        """Satırları ay dosyalarının sonuna ekler. ``month_of(row)`` ayı verir (varsayılan: başlama ayı, TSİ)."""
+        month_of = month_of or (lambda r: month_key(r["kickoff_utc"]))
+        by_month: dict[str, list[str]] = defaultdict(list)
+        for r in rows:
+            by_month[month_of(r)].append(json.dumps(r, ensure_ascii=False, sort_keys=True))
+        n = 0
+        for month, lines in sorted(by_month.items()):
+            p = self.path(kind, month)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with p.open("a", encoding="utf-8") as fh:
+                for line in lines:
+                    fh.write(line + "\n")
+                    n += 1
+        return n
+
+    def read(self, kind: str) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        if not self.root.exists():
+            return out
+        for p in sorted(self.root.glob(f"*/{kind}.jsonl")):
+            for line in p.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    continue  # yarım kalmış satır (yazma kesildi): ölçüme girmez, dosya yine değiştirilmez
+        return out
+
+
+# ------------------------------------------------------------------------------------------------ yardımcılar
+def utc(text: Any) -> dt.datetime:
+    d = dt.datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+
+
+def month_key(kickoff_utc: Any) -> str:
+    return f"{utc(kickoff_utc).astimezone(TSI):%Y-%m}"
+
+
+def iso(d: dt.datetime) -> str:
+    return d.astimezone(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def slim(probs: Mapping[str, float], keys: Sequence[str]) -> dict[str, float]:
+    return {k: round(float(probs[k]), 4) for k in keys if k in probs and math.isfinite(float(probs[k]))}
+
+
+def devig_power(odds: Sequence[float]) -> list[float] | None:
+    """Power devig (``nesine_deger`` ve Kapanış Motoru ile aynı yöntem)."""
+    from quantfoot.markets.nesine_deger import devig_power as _dp
+
+    return _dp(odds)
+
+
+def norm_market(name: str) -> str:
+    """Nesine yazımı "2,5 Üst" -> "2.5 Üst"."""
+    return str(name).replace(",", ".").strip()
+
+
+def _res(h: int, a: int) -> str:
+    return "1" if h > a else "2" if h < a else "0"
+
+
+def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> bool | None:
+    """Seçim tuttu mu? Skor yoksa ya da pazar bilinmiyorsa None (ölçüme girmez)."""
+    m = norm_market(market)
+    if ft is None:
+        return None
+    h, a = int(ft[0]), int(ft[1])
+    if m in ("MS 1", "MS X", "MS 2"):
+        return _res(h, a) == {"1": "1", "X": "0", "2": "2"}[m[-1]]
+    if m in ("KG Var", "KG Yok"):
+        return (h > 0 and a > 0) == (m == "KG Var")
+    if m == "Ev 1.5 Üst":
+        return h >= 2
+    if m == "Dep 1.5 Üst":
+        return a >= 2
+    parts = m.split()
+    if len(parts) == 2 and parts[1] in ("Üst", "Alt"):
+        try:
+            line = float(parts[0])
+        except ValueError:
+            return None
+        return (h + a > line) == (parts[1] == "Üst")
+    if ht is None:
+        return None
+    h1, a1 = int(ht[0]), int(ht[1])
+    h2, a2 = h - h1, a - a1
+    if h2 < 0 or a2 < 0:
+        return None
+    if m in ("İY 1", "İY X", "İY 2"):
+        return _res(h1, a1) == {"1": "1", "X": "0", "2": "2"}[m[-1]]
+    if m.startswith("İY/MS "):
+        return m[6:] == f"{_res(h1, a1)}/{_res(h, a)}"
+    if m == "İY 1.5 Üst":
+        return h1 + a1 >= 2
+    if m == "2Y 1.5 Üst":
+        return h2 + a2 >= 2
+    if m in ("İki Yarıda KG Var", "İki Yarıda KG Yok"):
+        both = h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
+        return both == m.endswith("Var")
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ kapanış fiyatı
+def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, str]) -> dict[str, dict[str, Any]]:
+    """Maç başına başlamadan önce alınmış son fiyat satırı (alındığı saate göre)."""
+    best: dict[str, dict[str, Any]] = {}
+    for p in prices:
+        mid = p.get("id")
+        if mid not in kickoffs:
+            continue
+        try:
+            seen = utc(p.get("fetched_utc") or p["kayit_utc"])
+            if seen >= utc(kickoffs[mid]):
+                continue
+        except (KeyError, ValueError, TypeError):
+            continue
+        cur = best.get(mid)
+        if cur is None or seen >= utc(cur.get("fetched_utc") or cur["kayit_utc"]):
+            best[mid] = dict(p)
+    return best
+
+
+def fair_from_prices(row: Mapping[str, Any] | None) -> dict[str, float]:
+    """Fiyat satırından marjsız MS ve 2.5 olasılıkları."""
+    out: dict[str, float] = {}
+    if not row:
+        return out
+    x12 = row.get("x12")
+    if x12 and len(x12) == 3 and (p := devig_power([float(o) for o in x12])):
+        out.update({"MS 1": p[0], "MS X": p[1], "MS 2": p[2]})
+    ou = row.get("ou25")
+    if ou and len(ou) == 2 and (p := devig_power([float(o) for o in ou])):
+        out.update({"2.5 Üst": p[0], "2.5 Alt": p[1]})
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ metrikler
+@dataclass
+class Score:
+    n: int = 0
+    hits: int = 0
+    brier: float = 0.0
+    logloss: float = 0.0
+
+    def add(self, probs: Sequence[float], k: int) -> None:
+        self.n += 1
+        self.hits += int(max(range(len(probs)), key=lambda i: probs[i]) == k)
+        self.brier += sum((p - (i == k)) ** 2 for i, p in enumerate(probs))
+        self.logloss += -math.log(max(probs[k], EPS))
+
+    def row(self) -> dict[str, Any]:
+        if not self.n:
+            return {"n": 0}
+        acc = self.hits / self.n
+        return {"n": self.n, "isabet": acc, "isabet_ci": 1.96 * math.sqrt(acc * (1 - acc) / self.n),
+                "brier": self.brier / self.n, "logloss": self.logloss / self.n}
+
+
+def _vector(probs: Mapping[str, float], keys: Sequence[str]) -> list[float] | None:
+    if any(k not in probs for k in keys):
+        return None
+    if len(keys) == 1:
+        p = min(max(float(probs[keys[0]]), 0.0), 1.0)
+        return [p, 1.0 - p]
+    v = [max(float(probs[k]), 0.0) for k in keys]
+    s = sum(v)
+    return [x / s for x in v] if s > 0 else None
+
+
+def _index(keys: Sequence[str], ft, ht) -> int | None:
+    if len(keys) == 1:
+        o = outcome(keys[0], ft, ht)
+        return None if o is None else (0 if o else 1)
+    for i, k in enumerate(keys):
+        o = outcome(k, ft, ht)
+        if o is None:
+            return None
+        if o:
+            return i
+    return None
+
+
+@dataclass
+class Joined:
+    tahmin: dict[str, Any]
+    sonuc: dict[str, Any]
+    kapanis_fiyat: dict[str, Any] | None
+
+    @property
+    def ft(self):
+        return self.sonuc.get("ft")
+
+    @property
+    def ht(self):
+        return self.sonuc.get("ht")
+
+
+def join(tahminler: list[dict], sonuclar: list[dict], fiyatlar: list[dict]) -> list[Joined]:
+    """Tahmin + ilk geçerli sonuç + kapanış fiyatı. Aynı maç için birden çok tahmin satırı varsa ilki geçerlidir."""
+    first: dict[str, dict] = {}
+    for t in tahminler:
+        first.setdefault(t["id"], t)
+    res: dict[str, dict] = {}
+    for s in sonuclar:
+        if s.get("ft") is not None:
+            res.setdefault(s["id"], s)
+    closing = closing_prices(fiyatlar, {k: v["kickoff_utc"] for k, v in first.items()})
+    return [Joined(t, res[mid], closing.get(mid)) for mid, t in first.items() if mid in res]
+
+
+def market_scores(rows: Sequence[Joined]) -> list[dict[str, Any]]:
+    """Pazar grubu başına motor puanı; MS ve 2.5 için kapanış piyasası kıyası."""
+    out = []
+    for name, field, keys in GROUPS:
+        motor, market = Score(), Score()
+        for j in rows:
+            vec = _vector(j.tahmin.get(field) or {}, keys)
+            k = _index(keys, j.ft, j.ht)
+            if vec is None or k is None:
+                continue
+            motor.add(vec, k)
+            if name in ("MS (1X2)", "2.5 Alt/Üst"):
+                fair = fair_from_prices(j.kapanis_fiyat)
+                mv = _vector(fair, keys)
+                if mv is not None:
+                    market.add(mv, k)
+        if motor.n:
+            out.append({"pazar": name, "motor": motor.row(), "kapanis_piyasa": market.row() if market.n else None})
+    return out
+
+
+def calibration(rows: Sequence[Joined], keys: Sequence[str], field: str = "kapanis") -> list[dict[str, Any]]:
+    """Her seçim ayrı olay: olasılık bandına göre ortalama tahmin ve gerçekleşen oran."""
+    bands = [[0, 0.0, 0] for _ in range(len(CAL_BANDS) - 1)]
+    for j in rows:
+        probs = j.tahmin.get(field) or {}
+        for k in keys:
+            if k not in probs:
+                continue
+            o = outcome(k, j.ft, j.ht)
+            if o is None:
+                continue
+            p = float(probs[k])
+            i = min(int(p * 10), 9)
+            bands[i][0] += 1
+            bands[i][1] += p
+            bands[i][2] += int(o)
+    return [{"bant": f"%{int(CAL_BANDS[i] * 100)}-{int(CAL_BANDS[i + 1] * 100)}", "n": n,
+             "tahmin": s / n, "gercek": w / n} for i, (n, s, w) in enumerate(bands) if n]
+
+
+def ece(cal: Sequence[Mapping[str, Any]]) -> float | None:
+    total = sum(c["n"] for c in cal)
+    if not total:
+        return None
+    return sum(c["n"] * abs(c["tahmin"] - c["gercek"]) for c in cal) / total
+
+
+def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dict],
+                 fiyatlar: list[dict]) -> list[dict[str, Any]]:
+    """Her seçim (aynı maç-tür-seçim için ilk kayıt) + sonuç + kapanışa göre CLV + 1 birim kâr/zarar."""
+    first_t: dict[str, dict] = {}
+    for t in tahminler:
+        first_t.setdefault(t["id"], t)
+    res: dict[str, dict] = {}
+    for s in sonuclar:
+        if s.get("ft") is not None:
+            res.setdefault(s["id"], s)
+    closing = closing_prices(fiyatlar, {k: v["kickoff_utc"] for k, v in first_t.items()})
+    seen: set[tuple] = set()
+    out = []
+    for p in secimler:
+        key = (p.get("id"), p.get("tur"), norm_market(p.get("secim", "")))
+        if key in seen or p.get("id") not in first_t:
+            continue
+        seen.add(key)
+        sel, odds = key[2], float(p["oran"])
+        fair_close = fair_from_prices(closing.get(p["id"])).get(sel)
+        r = res.get(p["id"])
+        won = outcome(sel, r.get("ft"), r.get("ht")) if r else None
+        out.append({**p, "secim": sel, "kickoff_utc": first_t[p["id"]]["kickoff_utc"],
+                    "kapanis_adil": fair_close,
+                    "clv": odds * fair_close - 1.0 if fair_close else None,
+                    "tuttu": won, "kar": None if won is None else (odds - 1.0 if won else -1.0)})
+    return out
+
+
+def pick_summary(settled: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    groups: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    for p in settled:
+        groups[str(p.get("tur"))].append(p)
+    out = []
+    for tur, ps in sorted(groups.items()):
+        done = [p for p in ps if p["kar"] is not None]
+        clvs = [p["clv"] for p in ps if p["clv"] is not None]
+        profits = [p["kar"] for p in done]
+        row: dict[str, Any] = {"tur": tur, "secim": len(ps), "sonuclanan": len(done),
+                               "tutan": sum(1 for p in done if p["tuttu"]), "kar": sum(profits),
+                               "clv_n": len(clvs), "clv": sum(clvs) / len(clvs) if clvs else None,
+                               "ort_oran": sum(float(p["oran"]) for p in done) / len(done) if done else None}
+        if done:
+            mean = row["kar"] / len(done)
+            sd = math.sqrt(sum((x - mean) ** 2 for x in profits) / max(len(done) - 1, 1))
+            row.update(roi=mean, roi_ci=1.96 * sd / math.sqrt(len(done)))
+        if len(clvs) > 1:
+            m = row["clv"]
+            sd = math.sqrt(sum((x - m) ** 2 for x in clvs) / (len(clvs) - 1))
+            row["clv_ci"] = 1.96 * sd / math.sqrt(len(clvs))
+        out.append(row)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ rapor
+def week_key(kickoff_utc: Any) -> str:
+    y, w, _ = utc(kickoff_utc).astimezone(TSI).isocalendar()
+    return f"{y}-H{w:02d}"
+
+
+def _f(x: float | None, nd: int = 3) -> str:
+    return "-" if x is None else f"{x:.{nd}f}"
+
+
+def _pct(x: float | None, nd: int = 1) -> str:
+    return "-" if x is None else f"%{100 * x:.{nd}f}"
+
+
+def _signed_pct(x: float | None, nd: int = 1) -> str:
+    return "-" if x is None else f"{'+' if x >= 0 else '−'}%{abs(100 * x):.{nd}f}"
+
+
+def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: list[dict], secimler: list[dict],
+           calisma: list[dict] | None = None) -> str:
+    """Bir dönem (hafta ya da tüm zaman) için Markdown özet."""
+    rows = join(tahminler, sonuclar, fiyatlar)
+    ids = {t["id"] for t in tahminler}
+    picks = settle_picks(secimler, tahminler, sonuclar, fiyatlar)
+    n = len(rows)
+    lines = [f"# {title}", ""]
+    lines.append(f"Kayıtlı maç: {len(ids)}, sonucu doğrulanan: {n}, sonuç bekleyen ya da ESPN'de bulunamayan: "
+                 f"{len(ids) - n}. Seçim: {len(picks)}.")
+    if calisma:
+        nes_fail = sum(1 for c in calisma if str(c.get("nesine") or "").startswith("hata"))
+        espn_fail = sum(1 for c in calisma if c.get("espn_hata"))
+        lines.append(f"Çalışma: {len(calisma)}; Nesine erişilemeyen: {nes_fail}; ESPN günü okunamayan: {espn_fail}.")
+    lines.append("")
+    if n < SMALL_SAMPLE:
+        lines += [f"> **Örneklem küçük ({n} maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; "
+                  f"yorum için en az ~{SMALL_SAMPLE} sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.", ""]
+    if not n and not picks:
+        lines.append("Henüz sonuçlanmış maç yok.")
+        return "\n".join(lines) + "\n"
+
+    lines += ["## Pazar bazında isabet ve kalibrasyon", "",
+              "Motor: ilk kayıt anındaki Kapanış/Yarı Motoru. Kapanış piyasası: başlamadan önceki son keskin fiyatın "
+              "marjsız hâli (motor bunu geçebiliyor mu?). Log-loss ve Brier düşük olan iyidir.", "",
+              "| Pazar | Maç | İsabet | Brier | Log-loss | Kapanış piyasası log-loss |",
+              "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for s in market_scores(rows):
+        m, k = s["motor"], s["kapanis_piyasa"]
+        bench = f"{_f(k['logloss'])} (n {k['n']})" if k else "-"
+        lines.append(f"| {s['pazar']} | {m['n']} | {_pct(m['isabet'])} ±{_pct(m['isabet_ci'])[1:]} | "
+                     f"{_f(m['brier'])} | {_f(m['logloss'])} | {bench} |")
+    lines.append("")
+    for label, keys in (("MS (her seçim ayrı)", ("MS 1", "MS X", "MS 2")), ("2.5 Üst", ("2.5 Üst",)),
+                        ("KG Var", ("KG Var",))):
+        cal = calibration(rows, keys)
+        if not cal:
+            continue
+        lines += [f"### Kalibrasyon: {label} (ortalama sapma {_pct(ece(cal))})", "",
+                  "| Band | n | Tahmin | Gerçekleşen |", "| --- | ---: | ---: | ---: |"]
+        lines += [f"| {c['bant']} | {c['n']} | {_pct(c['tahmin'])} | {_pct(c['gercek'])} |" for c in cal]
+        lines.append("")
+
+    lines += ["## Seçimler: CLV ve sanal kâr/zarar (sabit 1 birim)", ""]
+    if not picks:
+        lines += ["Seçim yok (Nesine bülteni bu dönemde okunamadı ya da değerli seçim çıkmadı).", ""]
+    else:
+        lines += ["CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan iyi fiyat alındı). "
+                  "Uzun vadede kârı en iyi öngören ölçü budur; kâr/zarar çok daha gürültülüdür.", "",
+                  "| Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+        for r in pick_summary(picks):
+            roi = (f"{_signed_pct(r['roi'])} ±{_pct(r['roi_ci'])[1:]}" if r.get("roi") is not None else "-")
+            clv = _signed_pct(r["clv"], 2) + (f" ±{_pct(r['clv_ci'], 2)[1:]}" if r.get("clv_ci") else "")
+            lines.append(f"| {TUR_ADI.get(r['tur'], r['tur'])} | {r['secim']} | {r['sonuclanan']} | {r['tutan']} | "
+                         f"{_f(r['ort_oran'], 2)} | {r['kar']:+.2f} | {roi} | {clv} (n {r['clv_n']}) |")
+        lines.append("")
+        small = [r for r in pick_summary(picks) if r["sonuclanan"] < SMALL_BETS]
+        if small:
+            lines += [f"> Sonuçlanan seçim {SMALL_BETS}'den az olan türlerde ROI tamamen şansa açık; "
+                      "± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.", ""]
+    return "\n".join(lines) + "\n"
+
+
+TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en güvenli tercih",
+           "motor_deger": "Motor değerli seçimi (≥ %3 avantaj)"}
+
+
+def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
+    """Haftalık dosyalar (başlama haftası, TSİ) + GENEL.md. Yalnız içerik değiştiyse yazar."""
+    out_dir = Path(out_dir)
+    t, s, f, p, c = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma"))
+    weeks: dict[str, list[dict]] = defaultdict(list)
+    for row in t:
+        weeks[week_key(row["kickoff_utc"])].append(row)
+    written = []
+
+    def _write(path: Path, text: str) -> None:
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            written.append(path)
+
+    for wk, rows in sorted(weeks.items()):
+        ids = {r["id"] for r in rows}
+        _write(out_dir / "haftalik" / f"{wk}.md",
+               render(f"İleriye dönük kayıt: {wk} haftası", rows, [x for x in s if x["id"] in ids],
+                      [x for x in f if x["id"] in ids], [x for x in p if x["id"] in ids]))
+    head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
+            "`data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: "
+            "`haftalik/`.\n\n")
+    body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c)
+    _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
+    return written
