@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-11T19:07:01+00:00",
+ "started_utc": "2026-12-11T19:15:26+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 30,
   "smarkets_markets": 2848,
   "smarkets_contracts": 3132,
-  "smarkets_markets_illiquid": 616,
-  "smarkets_references": 23,
-  "matchbook_events": 288,
-  "matchbook_references": 24,
+  "smarkets_markets_illiquid": 619,
+  "smarkets_references": 22,
+  "matchbook_events": 289,
+  "matchbook_references": 22,
   "references_total": 766,
-  "usable_refreshed": 47
+  "usable_refreshed": 42
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45485778",
    "inplay_enabled": true,
-   "modified": "2026-12-11T18:14:04.841235Z",
+   "modified": "2026-12-11T19:08:25.767217Z",
    "name": "Stade Lausanne-Ouchy vs FC Aarau",
    "parent_id": "30092788",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -1033,16 +1033,16 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 376,
-   "total | Total": 203,
-   "total | 1st Half Total": 80,
+   "handicap | Handicap": 341,
+   "total | Total": 187,
+   "total | 1st Half Total": 74,
    "other | Match Result and Total Goals": 26,
-   "one_x_two | Match Odds": 25,
-   "both_to_score | Both Teams To Score": 25,
-   "correct_score | Correct Score": 25,
-   "other | Draw No Bet": 25,
-   "other | Double Chance": 25,
-   "other | Half-time Result": 24,
+   "one_x_two | Match Odds": 23,
+   "both_to_score | Both Teams To Score": 23,
+   "correct_score | Correct Score": 23,
+   "other | Draw No Bet": 23,
+   "other | Double Chance": 23,
+   "other | Half-time Result": 22,
    "total | Home Team Total Goals": 21,
    "total | Away Team Total Goals": 21,
    "half_time_full_time | Half Time/Full Time": 11,
@@ -1054,6 +1054,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-11T19:07:10+00:00",
+ "finished_utc": "2026-12-11T19:15:34+00:00",
  "refresh_status": "published"
 }
