@@ -742,6 +742,8 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
                 home_elo=1920.0,
                 away_elo=1620.0,
                 sharp_1x2_odds=(1.95, 3.60, 4.10),
+                # the default price weight (0.97) leaves no edge to report; a lower one exercises the edge path
+                market_weight=0.5,
             )
         )
         ag = res["ensemble_agreement"]

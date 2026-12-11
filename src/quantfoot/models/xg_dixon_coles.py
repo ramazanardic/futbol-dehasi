@@ -187,9 +187,11 @@ def derive_markets_from_matrix(
 
     scores.sort(key=lambda item: item[1], reverse=True)
 
-    # First-half independent Dixon-Coles split
+    # First half: independent Poisson split. Fitted on 48,492 archived matches with Pinnacle closing prices,
+    # the half-time share is 0.44 and the low-score correlation 0.007 (≈ 0); the former rho * 0.75 put the
+    # half-time draw at 42.6% against 40.6% observed (reports/research/motor_denetimi.md).
     ht_share = max(0.35, min(0.55, float(ht_share)))
-    ht_mat = score_matrix(lam_h * ht_share, lam_a * ht_share, rho=rho * 0.75, max_goals=6)
+    ht_mat = score_matrix(lam_h * ht_share, lam_a * ht_share, rho=0.0, max_goals=6)
     ht_h = sum(ht_mat[h][a] for h in range(7) for a in range(7) if h > a)
     ht_d = sum(ht_mat[h][a] for h in range(7) for a in range(7) if h == a)
     ht_a = sum(ht_mat[h][a] for h in range(7) for a in range(7) if h < a)

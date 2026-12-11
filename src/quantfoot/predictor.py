@@ -44,7 +44,9 @@ class MatchForecastInput:
     away_xg: float | None = None
     rho: float = -0.10
     bivariate_lambda3: float = 0.10
-    bivariate_weight: float = 0.35
+    # Share of the bivariate-Poisson matrix in the final score grid; 0.35 -> 0.60 lowered the correct-score
+    # log-loss on 2023+ closing prices (reports/research/motor_denetimi.md).
+    bivariate_weight: float = 0.60
     neutral: bool = False
     home_promoted: bool = False
     away_promoted: bool = False
@@ -78,6 +80,50 @@ def _blend_matrices(mat_a: Sequence[Sequence[float]], mat_b: Sequence[Sequence[f
     return [[v / tot for v in row] for row in out]
 
 
+def _rake_matrix(
+    mat: Sequence[Sequence[float]],
+    target_1x2: Sequence[float],
+    target_over25: float | None = None,
+    *,
+    iterations: int = 50,
+) -> list[list[float]]:
+    """Scale a score grid so its 1X2 (and over 2.5, when given) equal the targets exactly.
+
+    Two goal rates cannot match three outcome probabilities, so the reconciled grid keeps the draw its
+    shape implies and loses the price's draw information. Iterative proportional fitting over the
+    {home, draw, away} and {under, over 2.5} cells is the smallest change (in KL divergence) that
+    honours both targets; the shape inside each cell group is kept.
+    """
+    out = [[max(0.0, float(v)) for v in row] for row in mat]
+    n = len(out)
+
+    def side(h: int, a: int) -> int:
+        return 0 if h > a else 1 if h == a else 2
+
+    for _ in range(iterations):
+        sums = [0.0, 0.0, 0.0]
+        for h in range(n):
+            for a in range(n):
+                sums[side(h, a)] += out[h][a]
+        f = [float(t) / s if s > 0 else 1.0 for t, s in zip(target_1x2, sums)]
+        for h in range(n):
+            for a in range(n):
+                out[h][a] *= f[side(h, a)]
+        if target_over25 is None:
+            break
+        over = sum(out[h][a] for h in range(n) for a in range(n) if h + a >= 3)
+        under = sum(out[h][a] for h in range(n) for a in range(n) if h + a < 3)
+        fo = target_over25 / over if over > 0 else 1.0
+        fu = (1.0 - target_over25) / under if under > 0 else 1.0
+        for h in range(n):
+            for a in range(n):
+                out[h][a] *= fo if h + a >= 3 else fu
+        if max(abs(x - 1.0) for x in (*f, fo, fu)) < 1e-9:
+            break
+    total = sum(map(sum, out)) or 1.0
+    return [[v / total for v in row] for row in out]
+
+
 def _reconcile_lambdas_to_1x2(
     lam_h: float,
     lam_a: float,
@@ -86,7 +132,7 @@ def _reconcile_lambdas_to_1x2(
     rho: float,
     bivariate_lambda3: float = 0.10,
     bivariate_diag_inflation: float = 0.02,
-    bivariate_weight: float = 0.35,
+    bivariate_weight: float = 0.60,
 ) -> tuple[float, float]:
     """Shift (lam_h, lam_a) while preserving total goals so blended DC+BP 1X2 aligns with consensus."""
     total = max(0.3, lam_h + lam_a)
@@ -314,6 +360,7 @@ def predict_match(
         bivariate_diag_inflation=bp_diag,
         bivariate_weight=inp.bivariate_weight,
     )
+    target_over25: float | None = None
     if inp.sharp_ou25_odds is not None:
         p_over25_mkt = devig_power(inp.sharp_ou25_odds)[0]
         lo_s, hi_s = 0.55, 1.55
@@ -345,6 +392,10 @@ def predict_match(
     final_dc_mat = score_matrix(final_h, final_a, rho=rho)
     final_bp_mat = bivariate_poisson_matrix(final_h, final_a, lambda3=bp_lam3, diag_inflation=bp_diag)
     final_mat = _blend_matrices(final_dc_mat, final_bp_mat, inp.bivariate_weight)
+    if inp.sharp_ou25_odds is not None:
+        p_o25_model = sum(final_mat[h][a] for h in range(len(final_mat)) for a in range(len(final_mat)) if h + a >= 3)
+        target_over25 = p_over25_mkt if w_mkt <= 0 else w_mkt * p_over25_mkt + (1.0 - w_mkt) * p_o25_model
+    final_mat = _rake_matrix(final_mat, cal_1x2, target_over25)
     final_markets = derive_markets_from_matrix(final_mat, final_h, final_a, rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
 

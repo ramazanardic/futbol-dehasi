@@ -29,7 +29,7 @@ async function renderSimulation(event) {
   }
   const mktWeightPct = num(get("market-weight")?.value);
   // Walk-forward evidence (reports/research/model_vs_piyasa.md): the sharp price should dominate.
-  const marketWeight = mktWeightPct === null ? 0.9 : Math.max(0, Math.min(97, mktWeightPct)) / 100;
+  const marketWeight = mktWeightPct === null ? 0.97 : Math.max(0, Math.min(97, mktWeightPct)) / 100;
   get("sim-message").textContent = "Hesaplanıyor…";
 
   const dc = globalThis.QuantFootDixonColes;
