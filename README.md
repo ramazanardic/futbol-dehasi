@@ -22,7 +22,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 [`reports/research/iyms_motor.md`](reports/research/iyms_motor.md): İY/MS artık ana motor çıktısında (`markets["ht_ft"]`). İkinci yarı devre skoruna bağlı (geride kapatan ~%9 daha çok atar); 2/1 ve 1/2 arşivde tutuyor (2/1: %2.81 tahmin, %2.88 gerçek), bağımsız yarılar modeline göre log-loss −0.0028.
 
 ## Belgeler
-- [Sistem Haritası](docs/SISTEM_HARITASI.md): veri → motorlar → panel → Actions, hangi motor hangi pazarı besliyor
+- [Sistem Haritası](docs/SISTEM_HARITASI.md): veri → motorlar → rapor → Actions, hangi motor hangi pazarı besliyor
 - [İleriye dönük kayıt](reports/ileri_kayit/GENEL.md): maç öncesi kaydedilen tahminlerin gerçek sonuçlarla karnesi (saatte bir güncellenir)
 - [Kullanım Rehberi](docs/REHBER.md)
 - [Mimari ve Matematiksel Modeller](docs/MIMARI_VE_MODELLER.md)

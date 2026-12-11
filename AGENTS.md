@@ -2,13 +2,12 @@
 
 Büro/bahisçi ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol karşılaşması tahmin motoru.
 
-Temel mimari:
-- Hibrit Gol + xG zaman sönümlemeli Dixon-Coles (`src/quantfoot/models/xg_dixon_coles.py`)
-- Karlis-Ntzoufras çapraz şişirmeli Bivariate Poisson (`src/quantfoot/models/bivariate_poisson.py`)
-- Constantinou-Fenton Ev/Deplasman Pi-Ratings (`src/quantfoot/models/pi_ratings.py`)
-- Şut geometrisi xG + ilk 11/eksik-yorgunluk katmanı (`src/quantfoot/data/shot_xg_lineup.py`)
-- Power devig + Logaritmik Görüş Havuzu füzyonu, Sıcaklık/Beta kalibrasyonu ve entropi güven profili (`src/quantfoot/models/probability_fusion.py`)
-- Kronolojik walk-forward kıyaslama (`src/quantfoot/evaluation/walk_forward.py`), canlı global fikstürler (`src/quantfoot/data/live_fixtures.py`) ve 100+ lig Open-Matchday adaptörü (`src/quantfoot/data/open_matchday.py`)
+Üç motor (hangisinin hangi maçta çalıştığı: [docs/SISTEM_HARITASI.md](docs/SISTEM_HARITASI.md)):
+- **Kapanış Motoru** (`src/quantfoot/models/kapanis_motoru.py`): keskin 1X2 (+ varsa 2,5) fiyatı power yöntemiyle
+  marjdan arındırır, skor tablosunu fiyata oturtur; fiyatlı maçların tüm tam maç pazarları.
+- **Yarı Motoru** (`src/quantfoot/models/yari_motoru.py`): Kapanış Motoru'nun skor tablosundan İY, İY/MS ve yarı skorları.
+- **İlk motor** (`src/quantfoot/predictor.py`): takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, Pi, Elo) ve
+  füzyon; keskin fiyatı olmayan maçlar, canlı maçlar ve `mac_tahmin.py`.
 
 Ayrıntılı belgeler: [docs/REHBER.md](docs/REHBER.md) · [docs/MIMARI_VE_MODELLER.md](docs/MIMARI_VE_MODELLER.md).
 
@@ -94,7 +93,7 @@ Bu kurallar, depoya göre verilen tüm futbol analizi ve tercih yanıtlarının 
 - Önerilen her seçimin yayımlanmış ondalık oranı **en az 1,30** olmalı; bu eşik her tek seçenek için geçerlidir, kuponun toplam oranı için değil. Oran bulunamazsa veya doğrulanamazsa önerme; modelin adil oranını bülten oranı yerine kullanma.
 - **Çifte Şans (1X, X2, 12)** hiçbir yarı veya tam maçta önerilmez. Takvim taramasında veri eksikliği, başlayan/ertelenen maçlar ve gerçekten modellenen maçlar ayrı gösterilir.
 - Kombine, kart, korner ve benzeri pazarlarda aynı seçim ve çizgi için doğrulanabilen çoklu büro verisi yoksa açıkça **Model tahmini** yaz. Bu etiketli olasılıklar piyasa onaylı tercih değildir.
-- **Resmî kasa onayı** yalnızca Ana Motor'un mevcut değer şartlarını ve piyasa doğrulamasını karşılayan, güncel fiyatı teyit edilmiş seçeneklerde verilir. Salt yüksek model olasılığı veya 1,30 eşiğinin aşılması yeterli değildir. Koşulu geçen yoksa **Pas** de. Hiçbir tahmini garanti olarak sunma.
+- **Resmî kasa onayı** yalnızca değer şartını karşılayan seçeneklerde verilir: 2 saatten taze keskin fiyattan (sıra: Pinnacle, Smarkets/Matchbook borsası, en son football-data dosyası; marjı %97–%112 dışındaki bozuk fiyat sayılmaz) hesaplanan avantaj tam maçta %2 ile %50 arası, İY ve İY/MS'te en az %5 (eşikler tek yerde: `kapanis_motoru.MIN_EDGE/MAX_EDGE`, `yari_motoru.YARI_MIN_EDGE`). %50 ve üstü avantaj yanlış eşleşme şüphesidir, önerilmez. Salt yüksek model olasılığı veya 1,30 eşiğinin aşılması yeterli değildir. Koşulu geçen yoksa **Pas** de. Hiçbir tahmini garanti olarak sunma.
 - Kombine seçimin olasılığını, bağımlı olayları ayrı olasılıkları çarparak değil, doğrulanmış ortak dağılımdan hesapla. Yetersiz girdi veya olmayan pazar için sayı uydurma.
 
 ### Varsayılan tercih pazarları

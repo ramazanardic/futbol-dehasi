@@ -4,7 +4,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 `src/` içindeki mesajlar bu yollara bağlı. Yeni bir script eklerken aşağıdaki gruplardan birine bir satır ekle;
 `tests/test_scripts_katalog.py` listede olmayan script'i yakalar.
 
-## 1. Günlük kullanım: tahmin ve panel
+## 1. Günlük kullanım: tahmin ve rapor
 
 - `gunun_maclari.py`: günün tüm maçları tek komutla; fiyat, Kapanış ve Yarı motorları, değer, oran kayması, korner/kart, kadro haberi + yapay zekânın doldurduğu web araştırması (`arastirma.json`) → `tahminler/gunluk/<tarih>/rapor.md` (AGENTS.md, `make gunun-maclari`). Bir adım düşerse rapor yine yazılır ama komut 1 koduyla çıkar.
 - `mac_tahmin.py`: tek maç Pro tahmini (CLI).
@@ -17,7 +17,6 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
 - `open_matchday_tahmin.py`: Open-Matchday 100+ ligden birini eğitip fikstür tahmini veya backtest (`make open-matchday`).
 - `tahmin_zaman_damgasi.py`: tahmin makbuzu hazırlar/doğrular (ağ kullanmaz).
-- `post_lineup_recheck.py`: ilk 11 açıklandıktan sonra kupon kontrolü (seçimleri değiştirmez).
 
 ## 2. GitHub Actions'ın çalıştırdıkları
 
@@ -37,8 +36,6 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `ledger_report.py`: oynanan bahisleri sonuçla kapatır, kalibrasyon ve kâr ölçer.
 - `getiri_raporu.py`: hangi bahis türü Nesine'de gerçekten kazandırıyor.
 - `clv_analiz.py`: CLV, marj arındırma kıyası ve Brier ayrıştırması.
-- `ai_history_audit.py`: bütün yapay zekâların geçmiş tahmin ve kuponlarını bağımsız sonuçlar.
-- `historical_coupon_summary.py`: arşivlenmiş kuponları ve işlemleri ayrı ayrı toplar.
 - `oz_gelistirme.py`: aktif yapay zekânın bitmiş günleri için öz-geliştirme raporu.
 - `banko_bant_kontrol.py`: P ≥ 0,70 banko bandı hâlâ tutuyor mu.
 - `sezon_oran_karnesi.py`: 2026/27 MS açılış oranları karnesi (`make season-odds-report`).
@@ -64,14 +61,11 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.
 - `kadro_onem_olcum.py`: eksik oyuncunun önemi (süre + piyasa değeri, transfermarkt-datasets) fiyata bir şey katıyor mu → `reports/research/kadro_onem.md`.
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
-- `form_etki_olcum.py`: sezon içi form pazar olasılığına bilgi katıyor mu.
 - `pazar_politikasi_olcum.py`: her pazar için son 2 sezon isabet ve kalibrasyon.
 - `pinnacle_kalibrasyon_olcumu.py`: üretim kalibrasyonu Pinnacle fiyatlı girdilerde doğru mu.
 - `yari_kg_walkforward.py`: 2Y KG ve iki yarıda KG walk-forward.
 - `iki_yari_kg_arastirma.py`: "İki yarıda KG Var" araştırması.
 - `iyms_2ykg_arastirma.py`: İY/MS ve 2Y KG Var araştırması.
-- `ortak_skor_deneyi.py`: tekrarlanabilir İY/MS skor deneyi.
-- `yuksek_oran_yeni_pazar.py`: yüksek oran katmanı için aday pazarlar.
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 
 ## 5. Kalibrasyon ve türetilmiş tablo üretenler (`data/` altına yazar)
@@ -114,7 +108,8 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## Gözden geçirilecekler
 
-Şu script'ler ne testlerden, ne iş akışlarından, ne de başka bir dosyadan çağrılıyor (11 Ara 2026). Elle kullanmıyorsan
-emekliye ayırmaya adaylar: `arsiv_eksik_ligler.py`, `arsiv_espn_ligler.py`, `arsiv_yari_oranlari.py`, `clv_analiz.py`,
-`form_etki_olcum.py`, `historical_coupon_summary.py`, `ortak_skor_deneyi.py`, `post_lineup_recheck.py`,
-`yuksek_oran_yeni_pazar.py`.
+Şu script'ler ne testlerden, ne iş akışlarından çağrılıyor; veri yeniden kurulurken ya da elle ölçümde kullanılır
+(11 Ara 2026): `arsiv_eksik_ligler.py`, `arsiv_espn_ligler.py`, `arsiv_yari_oranlari.py`, `clv_analiz.py`.
+11 Ara üçüncü denetimde emekli kupon sistemine ve biten deneylere ait `ai_history_audit.py`,
+`historical_coupon_summary.py`, `post_lineup_recheck.py`, `ortak_skor_deneyi.py`, `yuksek_oran_yeni_pazar.py`,
+`form_etki_olcum.py` silindi (git geçmişinde duruyor).
