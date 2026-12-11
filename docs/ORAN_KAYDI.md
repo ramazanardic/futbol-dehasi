@@ -113,3 +113,17 @@ okur; ek turlarla birlikte saatte en çok 6–10 istek olur.
   eklenmedi (yanlış kimlik sessizce yanlış oran yazar).
 - Başlamasına 7 günden (168 saat) fazla kalan maç yazılmaz (`--ufuk`); bülten zaten genelde bir haftalıktır.
 - Bilgisayar kapalıyken kayıt olmaz; GitHub'daki `ileri-kayit` işi saatlik Nesine seçimlerini yine de yazar.
+
+## Geriye dönük oranlar (4–10 Aralık 2026)
+
+Nesine kaydı 11 Aralık 2026'da başladı; Nesine ve iddaa.com geçmiş günlerin oranını göstermiyor. Önceki günler için
+tek bulunan kaynak, iddaa'nın resmî bülten servisini günde 1-3 kez kaydeden açık GitHub deposu
+`alibingul-dev/iddaa-scanner` (lisans dosyası yok). Servisin `wodd` oranı 11 Aralık'ta bizim Nesine kaydımızla
+birebir aynı çıktı, bu yüzden o kullanılıyor.
+
+- Dosya: `data/ileri_kayit/2026-12/nesine_geriye.jsonl` (`x12` = [MS 1, X, 2], `ou25` = [2,5 Üst, 2,5 Alt]).
+- Her satır bir anlık görüntü; `son: true` maç başlamadan görülen son oran, `dk_once` başlamaya kaç dakika kaldığı.
+  Kapanış oranı değildir (son görüntü çoğu maçta 4-8 saat önce).
+- İY ve İY/MS yok. Arşivin yakalamadığı maç dosyada da yok; uydurma oran yazılmaz.
+- Yeniden üretmek için: `git clone https://github.com/alibingul-dev/iddaa-scanner /tmp/iddaa-scanner` sonra
+  `python scripts/nesine_geriye_doldur.py --kaynak-depo /tmp/iddaa-scanner --baslangic 2026-12-04 --bitis 2026-12-10`.
