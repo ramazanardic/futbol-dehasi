@@ -49,6 +49,16 @@ def test_pick_leagues_bootstraps_and_filters_by_upcoming_clubs(tmp_path):
     assert SC.pick_leagues(set(), tmp_path, core) == ["TR1"]
 
 
+def test_pick_leagues_skips_recently_fetched_leagues(tmp_path):
+    (tmp_path / "FR2.json").write_text(json.dumps(_league("FR2", NOW - dt.timedelta(hours=2))), encoding="utf-8")
+    (tmp_path / "FR1.json").write_text(json.dumps(_league("FR1", NOW - dt.timedelta(hours=20))), encoding="utf-8")
+    (tmp_path / "L1.json").write_text(json.dumps(_league("L1", NOW - dt.timedelta(hours=2), ok=False)), encoding="utf-8")
+    core = ("FR2", "FR1", "L1")
+    # FR2 is fresh; FR1 is stale; L1 is fresh but did not parse, so it is fetched again.
+    assert SC.pick_leagues({"Nantes"}, tmp_path, core, now=NOW) == ["FR1", "L1"]
+    assert SC.pick_leagues({"Nantes"}, tmp_path, core, now=NOW, fresh_h=0) == ["FR2", "FR1", "L1"]
+
+
 def test_upcoming_teams_uses_horizon(tmp_path):
     refs = {"references": [
         {"home": "Nantes", "away": "Montpellier", "kickoff_utc": (NOW + dt.timedelta(hours=10)).isoformat()},

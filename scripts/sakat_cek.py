@@ -45,6 +45,9 @@ MIN_SIM = 0.72
 SQUAD_DIR = OUT / "kadro"
 SQUAD_MAX_AGE_D = 7.0
 SQUAD_LIMIT = 25
+# The job runs after every global-odds refresh as well as on its own cron (GitHub starts that cron 9-15 h late), so a
+# league fetched in the last REFETCH_H hours is skipped: Transfermarkt changes slowly and each league costs 2 credits.
+REFETCH_H = 8.0
 
 
 def scrape(url: str, key: str, timeout: int = 90, retries: int = 8, sleep=time.sleep) -> tuple[str, float]:
@@ -111,8 +114,12 @@ def upcoming_teams(refs_path: Path = REFS, now: dt.datetime | None = None, horiz
     return teams
 
 
-def pick_leagues(teams: set[str], out_dir: Path = OUT, core: tuple[str, ...] = CORE) -> list[str]:
-    """Core leagues with a club playing soon (by the clubs stored last time) plus core leagues never fetched."""
+def pick_leagues(teams: set[str], out_dir: Path = OUT, core: tuple[str, ...] = CORE, now: dt.datetime | None = None,
+                 fresh_h: float = REFETCH_H) -> list[str]:
+    """Core leagues with a club playing soon (by the clubs stored last time) plus core leagues never fetched.
+
+    A league whose good file is younger than ``fresh_h`` hours is skipped."""
+    now = now or dt.datetime.now(dt.timezone.utc)
     picked = []
     for code in core:
         f = out_dir / f"{code}.json"
@@ -120,9 +127,17 @@ def pick_leagues(teams: set[str], out_dir: Path = OUT, core: tuple[str, ...] = C
             picked.append(code)
             continue
         try:
-            clubs = json.loads(f.read_text(encoding="utf-8")).get("clubs") or {}
+            payload = json.loads(f.read_text(encoding="utf-8"))
+            clubs = payload.get("clubs") or {}
         except ValueError:
             picked.append(code)
+            continue
+        try:
+            fetched = dt.datetime.fromisoformat(str(payload.get("fetched_utc")))
+            age_h = (now - fetched).total_seconds() / 3600 if fetched.utcoffset() is not None else None
+        except ValueError:
+            age_h = None
+        if payload.get("ok") and age_h is not None and 0 <= age_h < fresh_h:
             continue
         names = [c.get("name") or "" for c in clubs.values()]
         if any(_name_sim(t, n) >= MIN_SIM for t in teams for n in names):
