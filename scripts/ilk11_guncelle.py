@@ -274,11 +274,18 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--defter", action="store_true", help="sonucu data/ileri_kayit/*/kadro.jsonl defterine ekle")
     ap.add_argument("--dongu", type=float, default=0, help="N dakikada bir tekrarla (0 = bir kez)")
     ap.add_argument("--git-pull", action="store_true", help="her turdan önce git pull (güncel defter ve fiyatlar)")
+    ap.add_argument("--bekleyen", action="store_true",
+                    help="ağa çıkmadan yalnız bakılacak maç var mı: sayıyı yazar, varsa 0, yoksa 1 ile çıkar "
+                         "(oran-tazele döngüsü işi boşuna başlatmasın diye)")
     return ap
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, now: dt.datetime | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.bekleyen:
+        n = len(candidates(IK.Ledger(args.kok), now or dt.datetime.now(dt.timezone.utc), args.ufuk))
+        print(n)
+        return 0 if n else 1
     if args.dongu <= 0:
         run_once(args)
         return 0

@@ -35,6 +35,23 @@ def test_parse_skips_closed_markets_and_other_sports():
     assert rows[0]["kickoff_utc"].startswith("2026-12-12T17:00")  # TSİ -> UTC
 
 
+def test_league_name_comes_from_league_table():
+    """Canlı bültende maç satırında LN yok: lig adı LC -> sg.LA[LID].N ile bulunur (11 Ara: 511 maçın hepsi boştu)."""
+    pay = _payload()
+    ev = pay["sg"]["EA"][0]
+    del ev["LN"]
+    ev["LC"] = 584
+    pay["sg"]["LA"] = [{"LID": 584, "N": "Türkiye Süper Ligi", "CC": "TR"}, {"LID": "12", "N": "İngiltere 2. Lig"}]
+    assert nd.parse_prebulten(pay)[0]["league"] == "Türkiye Süper Ligi"
+    ev["LC"] = "584"  # kod metin gelse de eşleşir
+    assert nd.parse_prebulten(pay)[0]["league"] == "Türkiye Süper Ligi"
+    ev["LC"] = 999  # tabloda yoksa boş kalır, hata vermez
+    assert nd.parse_prebulten(pay)[0]["league"] is None
+    ev["LN"] = "Süper Lig"  # satırda ad varsa o kullanılır
+    assert nd.parse_prebulten(pay)[0]["league"] == "Süper Lig"
+    assert nd.league_names({}) == {} and nd.league_names({"sg": {"LA": [{"LID": 1}, "x"]}}) == {}
+
+
 def test_devig_power_sums_to_one_and_keeps_longshot():
     p = nd.devig_power([1.03, 13.0, 26.0])
     assert abs(sum(p) - 1) < 1e-9 and p[2] > 0.005
