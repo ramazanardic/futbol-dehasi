@@ -5,7 +5,6 @@ from __future__ import annotations
 import ast
 import datetime as dt
 import importlib.util
-import json
 import math
 from pathlib import Path
 import sys
@@ -88,37 +87,7 @@ class TestRepoSyntaxAndGovernance(unittest.TestCase):
         self.assertFalse((ROOT / "KUPON_REHBERI.md").exists())
         self.assertFalse((ROOT / "src" / "quantfoot" / "data" / "nesine.py").exists())
 
-    def test_fotmob_remains_disabled(self) -> None:
-        _ensure_optional_offline_stubs()
-        from quantfoot.data import fotmob
-
-        self.assertFalse(fotmob.enabled())
-
-
 class TestSSRFAndDataIngestion(unittest.TestCase):
-    def test_ortak_arastirma_blocks_private_loopback_metadata_and_credentials(self) -> None:
-        from quantfoot.data import ortak_arastirma as oa
-
-        blocked = [
-            "http://127.0.0.1:8080/secret",
-            "http://localhost/admin",
-            "http://169.254.169.254/latest/meta-data/",
-            "http://10.0.0.5/internal",
-            "http://192.168.1.1/",
-            "http://[::1]/",
-            "https://service.internal/data",
-            "https://printer.local/status",
-            "https://user:pass@example.com/path",
-            "file:///etc/passwd",
-            "ftp://example.com/file",
-        ]
-        for url in blocked:
-            self.assertFalse(oa._url_ok(url), f"Expected blocked URL: {url}")
-            status, body = oa.http_fetch(url)
-            self.assertEqual((status, body), (0, ""))
-
-        self.assertTrue(oa._url_ok("https://www.bbc.com/sport/football"))
-
     def test_sharp_sources_fail_closed_freshness_and_null_last_update(self) -> None:
         _ensure_optional_offline_stubs()
         from quantfoot.data import sharp_sources as ss
@@ -163,77 +132,7 @@ class TestSSRFAndDataIngestion(unittest.TestCase):
         self.assertFalse(result_matches_fixture(row, wrong_time))
 
 
-
 class TestRulesAndEvaluationHardening(unittest.TestCase):
-    def test_coupon_rules_avoids_double_counting_and_blocks_weak_ref_on_major_league(self) -> None:
-        from quantfoot.coupons import coupon_rules as cr
-
-        # Explicit weak reference rejected even on major league
-        self.assertIsNotNone(cr.weak_ref_banko_reason("İngiltere Premier Lig", "Nesine (fallback)"))
-        self.assertIsNone(cr.weak_ref_banko_reason("Japonya J1 Ligi", "Matchbook (borsa)"))
-        self.assertIsNone(cr.weak_ref_banko_reason("İngiltere Premier Lig", None))
-
-        # When diagnostic context (mu_home/mu_away) triggers a penalty, calibrate_p and diag_delta
-        # are combined via conservative envelope min(cal_delta, diag_delta) instead of double-counting.
-        leg = {
-            "code": 1,
-            "match": "A - B",
-            "league": "İngiltere Premier Lig",
-            "name": "KG Var",
-            "odds": 1.40,
-            "p": 0.80,
-            "mu_home": 1.6,
-            "mu_away": 1.2,
-            "direct": True,
-        }
-        dec = cr.leg_decision(leg)
-        cal = cr.default_calibration()
-        cal_delta = cr.calibrate_p(0.80, "KG Var", cal) - 0.80
-        self.assertLessEqual(dec.p_cal, 0.80)
-        # Must not drop more than cal_delta + diag_delta combined
-        self.assertGreaterEqual(dec.p_cal, 0.80 + cal_delta - 0.08)
-
-    def test_system_builder_p_profit_for_large_n_is_positive_in_transitional_band(self) -> None:
-        from quantfoot.coupons.system_builder import SystemLeg, evaluate_system
-
-        # 14 legs with distinct odds so m=1 hits can be either profitable or losing
-        legs = [
-            SystemLeg(
-                match_id=str(100 + i),
-                match=f"T{i} - U{i}",
-                league="Test Lig",
-                name="2/1",
-                odds=10.0 + i * 2.0,
-                p=0.15,
-            )
-            for i in range(14)
-        ]
-        ev = evaluate_system(legs, [1], stake_per_col=1.0)
-        # Unit stake = 1 TL, total_cost = 14 TL. Legs with odds >= 14 win >= 14 TL on m=1.
-        self.assertGreater(ev.p_profit, 0.0)
-        self.assertLessEqual(ev.p_profit, 1.0)
-
-    def test_auto_learn_degil_classification_and_candidate_isolation(self) -> None:
-        from quantfoot.evaluation import auto_learn as al
-
-        self.assertEqual(al.market_family("DEĞİL(İki Yarıda KG Var)"), "Yarı karşılıklı gol")
-        self.assertEqual(al.market_family("DEĞİL(MS 1)"), "Maç sonucu")
-
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            daily = root / "daily"
-            daily.mkdir()
-            (daily / "2026-12-06.json").write_text(
-                json.dumps({"date": "2026-12-06", "ais": {}}), encoding="utf-8"
-            )
-            rep = root / "report.md"
-
-            al.run_auto_learn(root=root, daily_dir=daily, report_path=rep)
-            prod = root / "data" / "calibration" / "live_calibration.json"
-            cand = root / "data" / "calibration" / "live_calibration_candidate.json"
-            self.assertFalse(prod.exists(), "Production calibration must not be overwritten by default")
-            self.assertTrue(cand.exists(), "Candidate calibration should be written instead")
-
     def test_markets_devig_export_not_shadowed_by_submodule(self) -> None:
         if importlib.util.find_spec("numpy") is not None:
             import quantfoot.markets.devig  # noqa: F401
@@ -403,49 +302,6 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
         with self.assertRaises(ValueError):
             cal.transform_one(float("nan"))
 
-    def test_elo_gorus_uses_https_only_and_dot_repair_guards_missing_archive(self) -> None:
-        elo_src = (ROOT / "scripts" / "elo_gorus.py").read_text(encoding="utf-8")
-        self.assertNotIn('("https", "http")', elo_src)
-        self.assertIn("https://api.clubelo.com/", elo_src)
-
-        dot_src = (ROOT / "tests" / "test_dot_repair_basics.py").read_text(encoding="utf-8")
-        self.assertIn("pytest.mark.skipif", dot_src)
-
-    def test_live_fixtures_enforces_https_calendar_dates_and_forwards_ensemble(self) -> None:
-        from quantfoot.data import live_fixtures as lf
-
-        with self.assertRaises(ValueError):
-            lf._safe_fetch_text("http://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard")
-        with self.assertRaises(ValueError):
-            lf.fetch_live_fixtures(date_iso="2026-02-31")
-
-        sample = {
-            "events": [
-                {
-                    "id": "9001",
-                    "date": "2026-12-09T19:00:00Z",
-                    "competitions": [
-                        {
-                            "competitors": [
-                                {"homeAway": "home", "team": {"displayName": "Arsenal"}, "records": [{"name": "overall", "summary": "10-2-1"}], "form": "WWDWW"},
-                                {"homeAway": "away", "team": {"displayName": "Chelsea"}, "records": [{"name": "overall", "summary": "7-3-3"}], "form": "WDLWW"},
-                            ],
-                            "status": {"type": {"state": "pre", "shortDetail": "22:00"}},
-                            "odds": [{"homeTeamOdds": {"moneyLine": -135}, "drawOdds": {"moneyLine": 280}, "awayTeamOdds": {"moneyLine": 380}}],
-                        }
-                    ],
-                }
-            ]
-        }
-        parsed = lf.parse_espn_league_events(sample, "eng.1", "Premier League")
-        self.assertEqual(len(parsed), 1)
-        fc = parsed[0]["forecast"]
-        self.assertIn("ensemble_agreement", fc)
-        self.assertIn("market_edge_1x2", fc)
-        self.assertIn("fundamental_1x2", fc)
-        self.assertIn("ensemble_weights_used", fc)
-        self.assertEqual(len(fc["matrix_5x5"]), 5)
-
     def test_cli_helpers_handle_malformed_xg_and_non_finite_absences(self) -> None:
         bt_spec = importlib.util.spec_from_file_location("bt_mod", ROOT / "scripts" / "backtest_karsilastir.py")
         assert bt_spec is not None and bt_spec.loader is not None
@@ -480,14 +336,6 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
     def test_deduplicated_calibration_helpers_and_no_dead_leftovers(self) -> None:
         import hashlib
 
-        for script_name in (
-            "bahis_aileleri_kalibrasyon.py",
-            "pazar_kalibrasyonu.py",
-            "karisim_kalibrasyonu.py",
-        ):
-            src = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
-            self.assertIn("from quantfoot.evaluation.metrics import", src, script_name)
-
         removed = [
             ROOT / "src" / "quantfoot" / "coupons" / "target_optimizer.py",
             ROOT / "src" / "quantfoot" / "evaluation" / "goal_triplet.py",
@@ -512,6 +360,5 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
 
 

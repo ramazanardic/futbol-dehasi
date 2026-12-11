@@ -94,17 +94,6 @@ jobs:
             sleep 3
           done
           exit 1
-      - name: Club Elo ratings
-        if: env.LIGHT_WINDOW == ''
-        timeout-minutes: 4
-        continue-on-error: true
-        run: |
-          python scripts/elo_gorus.py --cek || { echo "Club Elo unavailable"; exit 0; }
-          git add data/global_odds/latest/clubelo.csv data/calibration/elo_1x2.json 2>/dev/null || true
-          if git diff --cached --quiet; then echo "no elo changes"; exit 0; fi
-          git commit -q -m "data(club-elo): $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
-          echo "elo push failed (data commit already pushed)"
       - name: Local Elo (ESPN results)
         # api.clubelo.com refuses GitHub's servers, so the forecasts use the local Elo in data/clubelo_fallback.json;
         # carry it forward with yesterday's results (one ESPN scoreboard request per missing day).
@@ -120,16 +109,3 @@ jobs:
           git commit -q -m "data(local-elo): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
           echo "local elo push failed (odds commit already pushed)"
-      - name: Club Elo monitor
-        if: always() && env.LIGHT_WINDOW == ''
-        timeout-minutes: 2
-        continue-on-error: true
-        run: |
-          git config user.name "global-odds-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python scripts/clubelo_izle.py --annotate
-          git add data/global_odds/latest/clubelo_status.json
-          if git diff --cached --quiet; then echo "no clubelo status change"; exit 0; fi
-          git commit -q -m "data(club-elo-status): $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
-          echo "clubelo status push failed (odds commit already pushed)"

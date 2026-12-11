@@ -22,7 +22,6 @@ from pathlib import Path
 
 import numpy as np
 
-from quantfoot.coupons.coupon_rules import normalize_leg_name
 from quantfoot.data.oddsmath import _norm_team, _team_sim
 from quantfoot.markets import league_halves as lh
 
@@ -31,6 +30,21 @@ FORM_K = 5.0            # takım son-10 ortalamasının lig ortalamasına büzü
 FORM_MAX_AGE_DAYS = 120  # daha eski form kullanılmaz (world_results 2025-09'da biter)
 MIN_N = 80
 MAX_GOALS = 10
+
+_SECOND_HALF_BTTS_NO = re.compile(r"^(2Y|2\.?\s*Yarı|İkinci\s*Yarı)\s*KG\s*Yok$", re.IGNORECASE)
+
+
+def normalize_leg_name(name: str) -> str:
+    """Eşanlamlı yazımları tek ada indir ("2. Yarı KG Yok" → "2Y KG Yok", "Herhangi Bir Yarıyı" → "En Az Bir Yarıyı")."""
+    n = " ".join((name or "").split())
+    if _SECOND_HALF_BTTS_NO.match(n):
+        return "2Y KG Yok"
+    n = re.sub(r"herhangi\s+bir\s+yarıyı", "En Az Bir Yarıyı", n, flags=re.IGNORECASE)
+    m = re.match(r"^(.*Yarıyı)\s+Kazanamaz$", n, re.IGNORECASE)
+    if m:  # "Dep En Az Bir Yarıyı Kazanamaz" = Nesine'deki DEĞİL(Dep En Az Bir Yarıyı Kazanır)
+        n = f"DEĞİL({m.group(1)} Kazanır)"
+    return n
+
 
 # Nesine ülke sözcüğü -> world_results ülke anahtarı (o ülkenin üst ligi)
 COUNTRY_SLUG = {

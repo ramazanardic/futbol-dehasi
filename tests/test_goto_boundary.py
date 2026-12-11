@@ -2,7 +2,6 @@
 
 import numpy as np
 
-from quantfoot.markets.consensus import BookmakerQuote, precision_weighted_consensus
 from quantfoot.markets.devig import devig, devig_batch
 
 
@@ -26,7 +25,3 @@ def test_ordinary_rows_unchanged():
     assert np.allclose(p, [0.4871, 0.2788, 0.2342], atol=5e-4)
 
 
-def test_consensus_keeps_longshot():
-    cons = precision_weighted_consensus([BookmakerQuote("pinnacle", (1.02, 26.0, 67.0)),
-                                         BookmakerQuote("bet365", (1.01, 21.0, 51.0))])
-    assert min(cons.probabilities) > 1e-3

@@ -4,16 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quantfoot.markets.market_reliability import high_odds_pick_ok
 from sezon_oran_karnesi import evaluate
-
-
-@pytest.mark.parametrize("odds,model,sharp", [
-    (float("nan"), .4, .4), (3., float("nan"), .4), (3., .4, float("nan")),
-    (3., 1.2, 1.2), (float("inf"), .4, .4),
-])
-def test_high_odds_rejects_invalid_inputs(odds, model, sharp):
-    assert not high_odds_pick_ok("İY 1", model, odds, p_sharp=sharp)[0]
 
 
 def test_only_prior_dates_inform_season_form(tmp_path):

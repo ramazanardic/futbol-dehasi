@@ -1,8 +1,7 @@
 """Fetch sharp global football prices on a server outside Turkey (GitHub Actions) and store them in the repo.
 
 Runs in .github/workflows/global-odds.yml. Downstream readers:
-quantfoot.data.loader / quantfoot.markets.match_intelligence / scripts/arsiv_guncelle.py (season_2627 and
-new_leagues CSVs) and quantfoot.markets.consensus (precision-weighted sharp consensus).
+quantfoot.data.loader / scripts/arsiv_guncelle.py (season_2627 and new_leagues CSVs).
 
 Sources (free, no key, no quota; blocked from Turkey, hence the remote runner):
   * football-data.co.uk fixtures files — Betfair Exchange 1X2 / O/U (`BFE*`) for upcoming matches

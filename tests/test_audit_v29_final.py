@@ -17,31 +17,6 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 
-def test_o02_o03_metrics_normalization_student_t_and_brier_identity():
-    from quantfoot.evaluation.clv_tracker import brier_decomposition
-    from quantfoot.evaluation.metrics import betting_metrics, multiclass_log_loss
-
-    # O03: rows summing to 1.02 must be normalized cleanly for log-loss
-    unnorm = np.array([[0.51, 0.30, 0.21], [0.20, 0.32, 0.50]])
-    ll = multiclass_log_loss(unnorm, np.array([0, 2]))
-    assert np.isfinite(ll) and ll > 0.0
-
-    # O02: betting_metrics uses Student-t df=n-1 and avoids fake certainty at n=1
-    m1 = betting_metrics(np.array([0.25]))
-    assert m1["t_stat"] == 0.0 and m1["p_value"] == 1.0
-
-    rets = np.array([0.40, -0.10, 0.30, 0.20])
-    m4 = betting_metrics(rets)
-    expected_p = float(student_t.sf(m4["t_stat"], df=len(rets) - 1))
-    assert m4["p_value"] == pytest.approx(expected_p, abs=1e-12)
-
-    # O02: continuous probabilities within bins still satisfy Brier == MCB - DSC + UNC
-    y_true = np.array([1, 0, 1, 1, 0, 0, 1, 0, 1, 0], dtype=float)
-    y_prob = np.array([0.82, 0.88, 0.84, 0.19, 0.11, 0.14, 0.56, 0.44, 0.71, 0.35], dtype=float)
-    dec = brier_decomposition(y_true, y_prob, n_bins=5)
-    assert dec.brier == pytest.approx(dec.mcb - dec.dsc + dec.unc, abs=1e-5)
-
-
 def test_o13_omni_ht_1x2_matches_joint_marginal():
     from quantfoot.markets.omni_markets import compute_omni_markets
 
@@ -113,75 +88,19 @@ def test_o21_kadro_karar_combo_and_negation():
     assert kadro_karar(res_home_gk, "DEĞİL(2.5 Alt)")["karar"] == "uyari"
 
 
-def test_o24_fotmob_missing_red_cards_stay_none():
-    from quantfoot.data.fotmob import parse_details
+def test_o02_o03_metrics_normalization_and_student_t():
+    from quantfoot.evaluation.metrics import betting_metrics, multiclass_log_loss
 
-    parsed = parse_details({})
-    assert parsed["red"] == [None, None]
+    # O03: rows summing to 1.02 must be normalized cleanly for log-loss
+    unnorm = np.array([[0.51, 0.30, 0.21], [0.20, 0.32, 0.50]])
+    ll = multiclass_log_loss(unnorm, np.array([0, 2]))
+    assert np.isfinite(ll) and ll > 0.0
 
+    # O02: betting_metrics uses Student-t df=n-1 and avoids fake certainty at n=1
+    m1 = betting_metrics(np.array([0.25]))
+    assert m1["t_stat"] == 0.0 and m1["p_value"] == 1.0
 
-def test_o35_api_football_429_and_errors_not_cached(monkeypatch, tmp_path):
-    from quantfoot.data.api_football import fetch_api_football_references
-    from quantfoot.data.free_absences import fetch_af_fixtures
-
-    calls: list[str] = []
-
-    class _Resp:
-        def __init__(self, status_code: int, payload: dict):
-            self.status_code = status_code
-            self._payload = payload
-
-        def json(self):
-            return self._payload
-
-        def raise_for_status(self):
-            if self.status_code >= 400:
-                raise RuntimeError(f"HTTP {self.status_code}")
-
-    class _Budget:
-        def spend(self, n=1, what=""):
-            return True
-
-    def _fake_get_429(url, params=None, headers=None, timeout=20):
-        calls.append(f"{url}:{params}")
-        return _Resp(429, {"errors": {"requests": "limit reached"}})
-
-    monkeypatch.setattr("quantfoot.data.api_football.requests.get", _fake_get_429)
-    cache_dir = tmp_path / "af_cache"
-    refs = fetch_api_football_references(["2026-12-03", "2026-12-04"], api_key="k", budget=_Budget(), cache_dir=cache_dir)
-    assert refs == []
-    assert len(calls) == 1  # stops immediately on 429 without looping to second date
-    assert not list(cache_dir.glob("odds_refs_*.json"))
-
-    # free_absences.fetch_af_fixtures does not cache API-Football errors payload
-    monkeypatch.setattr(
-        "quantfoot.data.free_absences.requests.get",
-        lambda *a, **kw: _Resp(200, {"errors": {"plan": "quota exceeded"}, "response": []}),
-    )
-    abs_cache = tmp_path / "abs_cache"
-    rows = fetch_af_fixtures("2026-12-03", budget=_Budget(), key="k", cache_dir=abs_cache)
-    assert rows == []
-    assert not (abs_cache / "af_fixtures_2026-12-03.json").exists()
-
-
-def test_o36_o38_o40_shared_devig_and_red_xg_constants():
-    from quantfoot.markets import inplay, inplay_engine
-    from quantfoot.markets.devig import devig
-
-    p_central = devig([1.90, 1.90], method="power").probabilities
-    assert inplay.devig_power([1.90, 1.90]) == pytest.approx([float(p_central[0]), float(p_central[1])], abs=1e-12)
-
-    assert inplay_engine.RED_OWN_ATTACK_MULT == inplay.RED_SELF
-    assert inplay_engine.RED_OPP_ATTACK_MULT == inplay.RED_OPP
-
-
-def test_v30_comma_policy_preserves_numeric_thresholds_without_league_bans():
-    from quantfoot.coupons.pazar_politikasi import policy_reason
-
-    for name in ("Korner 9.5 Üst", "Korner 9,5 Üst"):
-        assert policy_reason(name, .85, "E0", banko=True) is None
-    for name in ("3.5 Alt", "3,5 Alt"):
-        for league in (None, "", "Bilinmeyen Lig", "E0"):
-            assert policy_reason(name, .85, league, banko=True) is None
-            assert policy_reason(name, .72, league, banko=True)
-
+    rets = np.array([0.40, -0.10, 0.30, 0.20])
+    m4 = betting_metrics(rets)
+    expected_p = float(student_t.sf(m4["t_stat"], df=len(rets) - 1))
+    assert m4["p_value"] == pytest.approx(expected_p, abs=1e-12)

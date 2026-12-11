@@ -2,31 +2,7 @@ import math
 
 import pytest
 
-from quantfoot.coupons.system_builder import SystemLeg, build_capital_shield_plan
 from quantfoot.strategy.kelly import adaptive_kelly_stake, baker_mchale_kelly_fraction, kelly_fraction
-
-
-def _legs():
-    return [SystemLeg(str(i), str(i), "sample", 1.40, .80) for i in range(3)]
-
-
-@pytest.mark.parametrize("kwargs", [{"bankroll_tl": math.inf}, {"step_tl": 0}, {"drawdown_pct": math.nan}])
-def test_capital_shield_bad_configuration_fails_closed(kwargs):
-    assert build_capital_shield_plan(_legs(), **kwargs).tickets == ()
-
-
-@pytest.mark.parametrize("value", [math.nan, math.inf, 1.01])
-def test_capital_shield_drops_invalid_probability(value):
-    legs = _legs()
-    legs[-1] = SystemLeg("2", "2", "sample", 1.40, value)
-    assert build_capital_shield_plan(legs).tickets == ()
-
-
-def test_capital_shield_does_not_round_up_through_per_ticket_cap_or_offer_zero():
-    amount = 333.20
-    plan = build_capital_shield_plan(_legs(), bankroll_tl=amount)
-    assert 0 < plan.tickets[0].stake_tl <= (.03 * amount)
-    assert build_capital_shield_plan(_legs(), bankroll_tl=.10).tickets == ()
 
 
 def test_kelly_invalid_inputs_are_zero_and_extreme_valid_inputs_remain_finite():

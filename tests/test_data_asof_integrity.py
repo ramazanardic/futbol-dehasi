@@ -1,5 +1,5 @@
 """Strict input boundaries for parallel form, live, and archive paths."""
-from quantfoot.data import arsiv, live_scan, match_research, recent_form
+from quantfoot.data import arsiv, match_research, recent_form
 
 
 def test_form_parser_ignores_malformed_rows_without_inventing_scores():
@@ -19,28 +19,6 @@ def test_form_and_archive_do_not_merge_distinct_team_prefixes():
     archive = [{'tarih': '2026-12-02', 'ev': t, 'dep': 'Boreal', 'hg': 1, 'ag': 0,
                 'sezon': '2026', 'kaynak': 'espn'} for t in teams]
     assert len(arsiv.dedupe(archive, {})[0]) == 2
-
-
-def test_live_and_prematch_ties_use_kickoff_and_reject_ambiguous():
-    base = {'home': 'Atlas', 'away': 'Boreal'}
-    nes = {**base, 'code': 77, 'kickoff_ms': 1795251600000}
-    wrong = {**base, 'kickoff_ms': 1795255200000}
-    right = {**base, 'kickoff_ms': 1795251600000}
-    assert live_scan.match_live(nes, [wrong, right]) is right
-    assert live_scan.match_prematch(nes, {1: wrong, 2: right}) is right
-    assert live_scan.match_live(nes, [right, dict(right)]) is None
-
-
-def test_live_espn_and_fotmob_require_explicit_scores():
-    home = {'homeAway': 'home', 'team': {'id': '1', 'displayName': 'Atlas'}}
-    away = {'homeAway': 'away', 'team': {'id': '2', 'displayName': 'Boreal'}, 'score': 1}
-    event = {'id': '1', 'date': '2026-11-21T09:00:00Z',
-             'status': {'type': {'state': 'in'}}, 'competitions': [{'competitors': [home, away]}]}
-    assert live_scan.parse_espn_scoreboard({'events': [event]}) == []
-    home['score'] = '0'
-    rec = live_scan.parse_espn_scoreboard({'events': [event]})[0]
-    assert (rec['hg'], rec['ag'], rec['kickoff_ms']) == (0, 1, 1795251600000)
-    assert live_scan.live_from_fotmob({'id': 1, 'home': 'Atlas', 'away': 'Boreal', 'ag': 1}, None) is None
 
 
 def test_research_filters_future_target_and_incomplete_before_squad_fetch(monkeypatch):

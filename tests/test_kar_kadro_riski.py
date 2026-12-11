@@ -9,8 +9,6 @@ import sys
 
 import pytest
 
-from quantfoot import settings as S
-from quantfoot.coupons import coupon_rules as CR
 from quantfoot.data import free_absences as FA
 from quantfoot.data import iki_ayak as IA
 from quantfoot.data.kadro_kontrol import (
@@ -35,11 +33,6 @@ def _rec(**kw):
 
 
 # ---------------------------------------------------------------- 1. kâra göre seçim
-def test_value_floor_constant_is_a_tightening():
-    assert S.VALUE_PICK_MIN_EV == -0.03
-    assert S.VALUE_PICK_MIN_EV > -0.10  # eski türev tabanından sıkı
-
-
 # ---------------------------------------------------------------- 2. sabah kadro riski
 def test_doubtful_keeper_vetoes_dependent_side_only():
     research = {"tm_absences": {"home": _rec(injuries=[{"name": "Kaleci", "importance": "GK1+CORE", "state": "doubt"}])}}
@@ -104,28 +97,6 @@ def test_conflicting_predicted_lineups_veto_and_official_xi_skips_morning_checks
 
 
 # ---------------------------------------------------------------- 3. dar bant kalibrasyon
-def test_selection_bias_shrink_amounts_and_monotonicity():
-    f = CR.selection_bias_shrink
-    assert f(0.62, "MS 1") == pytest.approx(CR.SELECTION_BIAS_BAND_SHRINK)
-    for p in (0.55, 0.70, 0.80):
-        assert f(p, "MS 1") == pytest.approx(0.0, abs=1e-12)
-    assert CR.SELECTION_BIAS_BAND_SHRINK < f(0.675, "MS 1") < 0
-    assert f(0.80, "KG Var") == pytest.approx(-0.012)
-    assert f(0.80, "Ev İY 0.5 Üst") == pytest.approx(-0.007)
-    assert f(0.62, "KG Var") == pytest.approx(CR.SELECTION_BIAS_BAND_SHRINK)  # büyüğü alınır, toplanmaz
-    grid = [0.50 + i / 1000 for i in range(300)]
-    for name in ("MS 1", "KG Var", "Dep İY 0.5 Alt"):
-        vals = [p + f(p, name) for p in grid]
-        assert all(b >= a - 1e-12 for a, b in zip(vals, vals[1:])), name  # P sırası bozulmaz
-        assert all(f(p, name) <= 0 for p in grid)  # asla yükseltmez
-
-
-def test_leg_decision_applies_selection_bias_shrink():
-    leg = {"code": 1, "match": "A - B", "name": "KG Var", "odds": 1.40, "p": 0.80}
-    base = CR.calibrate_p(0.80, "KG Var")
-    assert CR.leg_decision(leg).p_cal == pytest.approx(base - 0.012)
-
-
 # ---------------------------------------------------------------- 4. ağırlıklı eksik endeksi
 def test_weighted_absence_index_uses_minutes_and_value():
     rec = _rec(injuries=[

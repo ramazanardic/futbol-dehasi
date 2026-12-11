@@ -1,6 +1,6 @@
 """Yüksek oranlı pazarlar için yarı-bazlı skor modeli (analiz katmanı, banko kupona GİRMEZ).
 
-Pazarlar: kesin skor, İY skoru, İY/MS (9 hücre), 2. yarı KG. (Korner alt/üst 28 Kas'ta banko ailesine taşındı: `markets/korner_banko.py`.)
+Pazarlar: kesin skor, İY skoru, İY/MS (9 hücre), 2. yarı KG.
 
 Model (28 Kas 2026, `scripts/yuksek_oran_pazarlar.py backtest` ile seçildi ve ölçüldü):
 

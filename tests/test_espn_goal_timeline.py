@@ -1,6 +1,4 @@
-import gzip
 import importlib.util
-import json
 from pathlib import Path
 
 import pytest
@@ -109,14 +107,3 @@ def test_archive_path_uses_espn_score_guard():
     assert archive.detail(sample, "123") == {"ht_evidence": "ft_goalless", "ht_h": 0, "ht_a": 0}
 
 
-def test_import_does_not_reintroduce_legacy_unverified_zero(tmp_path):
-    importer = _script("mac_detay_doldur")
-    common = dict(d="2025-01-01", h="A", a="B", hg=1, ag=0, ht_h=0, ht_a=0, c_h=5)
-    rows = [common, dict(common, ht_evidence="timeline"), dict(common, hg=0),
-            dict(common, result_conflict=True)]
-    with gzip.open(tmp_path / "test.jsonl.gz", "wt", encoding="utf-8") as f:
-        for row in rows:
-            print(json.dumps(row), file=f)
-    got = [row["alanlar"] for row in importer.load_source("espn", tmp_path, {"test": "E0"})]
-    verified = {"HTHome": 0, "HTAway": 0, "HomeCorners": 5}
-    assert got == [{"HomeCorners": 5}, verified, verified]

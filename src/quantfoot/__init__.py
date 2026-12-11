@@ -6,7 +6,6 @@ from importlib import import_module
 
 _EXPORTS: dict[str, tuple[str, str]] = {
     "DEFAULT_CONFIG": ("quantfoot.config", "DEFAULT_CONFIG"),
-    "DailyCalibrationLoop": ("quantfoot.evaluation.daily_clv_loop", "DailyCalibrationLoop"),
     "MatchForecastInput": ("quantfoot.predictor", "MatchForecastInput"),
     "predict_match": ("quantfoot.predictor", "predict_match"),
     "CausalRatingEngine": ("quantfoot.models.ratings", "CausalRatingEngine"),

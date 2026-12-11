@@ -171,17 +171,6 @@ def test_duplicate_fixtures_need_a_separate_kickoff_anchor():
                            kickoff="2026-11-21T21:00:00+03:00") == late
 
 
-def test_fotmob_match_requires_same_fixture_time_if_supplied():
-    from quantfoot.data.fotmob import find_match
-
-    f1 = {"id": 1, "home": "Real Madrid", "away": "Valencia", "utc": "2026-11-21T12:00:00Z"}
-    f2 = {**f1, "id": 2, "utc": "2026-11-21T18:00:00Z"}
-    rows = [f1, f2]
-    assert find_match(rows, "Real Madrid", "Valencia") is None
-    assert find_match(rows, "Real Madrid", "Valencia", kickoff="2026-11-21T21:00:00+03:00") == f2
-    assert find_match(rows, "Real Madrid", "Valencia", kickoff="2026-11-21T23:00:00+03:00") is None
-
-
 def test_dossier_drops_bad_price_without_losing_other_bookmaker():
     payload = _odds_resp()
     payload[0]["bookmakers"][0]["bets"][0]["values"][0]["odd"] = "0"
