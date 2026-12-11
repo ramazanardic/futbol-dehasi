@@ -107,3 +107,25 @@ def test_value_stage_uses_saved_bulletin_and_never_picks_below_min_odds(tmp_path
     assert m.nesine["MS 1"] == 1.20
     picks = [m.tercih.get("en_guvenli")] + list(m.tercih.get("degerli") or [])
     assert all(p is None or (p["odds"] >= G.MIN_ODDS and p["market"] != "MS 1") for p in picks)
+
+
+def test_match_without_goal_price_gets_no_goal_markets_or_goal_picks(tmp_path):
+    ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00", source="Pinnacle (TheOddsAPI)",
+                               x12=(2.1, 3.4, 3.6), ou=None)])
+    G.st_mac_listesi(ctx)
+    G.st_kapanis(ctx)
+    G.st_yari(ctx)
+    m = ctx.matches[0]
+    assert m.ou25 is None
+    assert set(m.kapanis) == {"MS 1", "MS X", "MS 2"}
+    assert "İY 1" in m.yari and "İY/MS 2/1" in m.yari
+    assert not any(w in k for k in m.yari for w in ("Üst", "Alt", "KG", "Skor"))
+    bulten = {"sg": {"EA": [{"TYPE": 1, "C": 1, "HN": "Elche", "AN": "Sevilla", "LN": "İspanya",
+                             "ESD": "2026-12-11T23:00:00+03:00",
+                             "MA": [{"MTID": 12, "MS": 1, "OCA": [{"N": 1, "O": 1.40}, {"N": 2, "O": 3.20}]}]}]}}
+    path = tmp_path / "bulten.json"
+    path.write_text(json.dumps(bulten), encoding="utf-8")
+    ctx.args.bulten = path
+    G.st_deger(ctx)
+    picks = [ctx.matches[0].tercih.get("en_guvenli")] + list(ctx.matches[0].tercih.get("degerli") or [])
+    assert all(p is None or p["market"].startswith("MS ") for p in picks)

@@ -353,6 +353,20 @@ def st_sakatlar(ctx: Ctx) -> str:
     return "; ".join(notes)
 
 
+# 2.5 fiyatı olmayan maçta Kapanış/Yarı Motoru'nun gol pazarları yalnız MS fiyatından ve sabit bir gol ortalamasından
+# türer; ölçümde bu maçlarda gol pazarları zayıf (SISTEM_HARITASI: 2.5 fiyatı yoksa Kapanış kullanılmaz). Bu yüzden
+# o maçlarda yalnız fiyata doğrudan oturan sonuç pazarları tutulur; gol pazarı ne gösterilir ne seçilir.
+_RESULT_PREFIXES = ("MS ", "İY ", "2Y ", "İY/MS ")
+_GOAL_WORDS = ("Üst", "Alt", "KG", "Skor")
+
+
+def _result_only(probs: dict[str, float], ou25: list[float] | None) -> dict[str, float]:
+    if ou25:
+        return probs
+    return {k: v for k, v in probs.items()
+            if k.startswith(_RESULT_PREFIXES) and not any(w in k for w in _GOAL_WORDS)}
+
+
 def st_kapanis(ctx: Ctx) -> str:
     _need_matches(ctx)
     from quantfoot.models.kapanis_motoru import predict_from_odds
@@ -360,12 +374,12 @@ def st_kapanis(ctx: Ctx) -> str:
     n, no_ou = 0, 0
     for m in ctx.matches:
         try:
-            m.kapanis = predict_from_odds(m.x12, m.ou25)
+            m.kapanis = _result_only(predict_from_odds(m.x12, m.ou25), m.ou25)
             n += 1
             no_ou += m.ou25 is None
         except ValueError as exc:
             m.notlar.append(f"Kapanış Motoru: {exc}")
-    return f"{n} maç (2.5 fiyatı olmayan {no_ou}: gol pazarları yalnız MS fiyatından)"
+    return f"{n} maç (2.5 fiyatı olmayan {no_ou}: yalnız MS; gol pazarları gösterilmez)"
 
 
 def st_yari(ctx: Ctx) -> str:
@@ -376,7 +390,7 @@ def st_yari(ctx: Ctx) -> str:
     n = 0
     for m in ctx.matches:
         try:
-            m.yari = ym.predict_from_odds(m.x12, m.ou25, division=m.league, params=params)
+            m.yari = _result_only(ym.predict_from_odds(m.x12, m.ou25, division=m.league, params=params), m.ou25)
             n += 1
         except ValueError as exc:
             m.notlar.append(f"Yarı Motoru: {exc}")
@@ -542,7 +556,8 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         fetched = f", {_utc(m.fetched_utc).astimezone(TSI):%H:%M} TSİ" if m.fetched_utc else ""
         lines.append(f"- Keskin fiyat ({m.source}{fetched}): MS {m.x12[0]:.2f} / {m.x12[1]:.2f} / {m.x12[2]:.2f}{ou}")
         if m.kapanis:
-            lines.append(f"- Kapanış Motoru: {_market_row(m.kapanis, KAPANIS_SHOW)}")
+            gol = "" if m.ou25 else " (2.5 fiyatı yok: gol pazarları gösterilmiyor)"
+            lines.append(f"- Kapanış Motoru: {_market_row(m.kapanis, KAPANIS_SHOW)}{gol}")
         if m.yari:
             top = sorted(((k, v) for k, v in m.yari.items() if k.startswith("İY/MS")), key=lambda kv: -kv[1])[:2]
             lines.append(f"- Yarı Motoru: {_market_row(m.yari, YARI_SHOW)} · İY/MS en olası "
