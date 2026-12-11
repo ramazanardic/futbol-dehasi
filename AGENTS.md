@@ -67,6 +67,11 @@ Ek seçenekler: `--tam-dosya N` (API_FOOTBALL_KEY varsa ilk N maç için tam ma�
 `--atla <adım ...>`, `--arastirma <dosya>`, `--oran-tazele SAAT` (fiyatları yerelde çek; Türkiye'den kaynaklar
 kapalı olabilir). Kısayol: `make gunun-maclari ARGS="--git-yok"`.
 
+Rapor her maçın altında skor tahminini yazar (en olası 3 maç sonu, 2 ilk yarı, 2 ikinci yarı skoru; 2.5 fiyatı
+olmayan maçta "güven düşük"). Fiyatlar `oran-tazele` iş akışıyla yarım saatte bir yenilenir; raporun "Eksik kalanlar"
+bölümü fiyatı 2 saatten eski maçları sayarsa `gh workflow run oran-tazele.yml --repo ramazanardic/futbol-dehasi`
+çalıştır, birkaç dakika bekle ve komutu (git pull'lu) tekrarla. Yapamıyorsan kullanıcıya fiyatların eski olduğunu söyle.
+
 ## Tek maç incelemesi istendiğinde
 
 Kullanıcı tek maç incelemesi/tahmini istediğinde de yukarıdaki 2. adımdaki başlıkların hepsini o maç için kendi web
