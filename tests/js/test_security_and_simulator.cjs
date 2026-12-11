@@ -223,3 +223,24 @@ test("dixon_coles.js rejects non-finite xG inputs cleanly and supports custom ma
 });
 
 
+
+test("server.js binds to localhost by default and rate-limits /api per client", async () => {
+  const src = fs.readFileSync(path.join(rootDir, "server.js"), "utf8");
+  assert.ok(src.includes('process.env.HOST || "127.0.0.1"'), "default bind must be localhost");
+
+  const { createRateLimiter } = require(path.join(rootDir, "server.js"));
+  const express = require("express");
+  const limited = express();
+  limited.use("/api", createRateLimiter(2, 60 * 1000));
+  limited.get("/api/ping", (_req, res) => res.json({ ok: true }));
+  const { server, baseUrl } = await listenEphemeral(limited);
+  try {
+    assert.equal((await fetch(`${baseUrl}/api/ping`)).status, 200);
+    assert.equal((await fetch(`${baseUrl}/api/ping`)).status, 200);
+    const third = await fetch(`${baseUrl}/api/ping`);
+    assert.equal(third.status, 429);
+    assert.ok(Number(third.headers.get("retry-after")) > 0);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

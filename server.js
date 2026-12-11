@@ -10,7 +10,16 @@ const {
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const HOST = "0.0.0.0";
+// Panel yalnızca bu bilgisayardan açılır. Aynı ağdaki başka cihazlara açmak için HOST=0.0.0.0 verin
+// (o durumda /api/web-search Firecrawl kredinizi herkese açar).
+const HOST = process.env.HOST || "127.0.0.1";
+
+// Her /api isteği bir Python süreci (veya ücretli Firecrawl araması) başlatır: IP başına dakikalık sınır
+// ve aynı anda çalışan Python süreci sınırı, panelin kazara ya da kötü niyetle boğulmasını önler.
+const API_RATE_WINDOW_MS = 60 * 1000;
+const API_RATE_MAX = Number(process.env.API_RATE_MAX) || 60;
+const WEB_SEARCH_RATE_MAX = Number(process.env.WEB_SEARCH_RATE_MAX) || 10;
+const BRIDGE_MAX_CONCURRENT = Number(process.env.BRIDGE_MAX_CONCURRENT) || 4;
 
 const rootDir = path.resolve(__dirname);
 const docsDir = path.join(rootDir, "docs");
@@ -34,7 +43,38 @@ function setBoundedCache(cache, key, value, maxEntries, ttlMs) {
   }
 }
 
+function createRateLimiter(max, windowMs) {
+  const hits = new Map();
+  return function rateLimit(req, res, next) {
+    const now = Date.now();
+    const key = req.ip || (req.socket && req.socket.remoteAddress) || "unknown";
+    let entry = hits.get(key);
+    if (!entry || now - entry.start >= windowMs) {
+      entry = { start: now, count: 0 };
+      hits.set(key, entry);
+    }
+    entry.count += 1;
+    if (hits.size > 1024) {
+      for (const [k, e] of hits) if (now - e.start >= windowMs) hits.delete(k);
+    }
+    if (entry.count > max) {
+      res.setHeader("Retry-After", String(Math.ceil((entry.start + windowMs - now) / 1000)));
+      res.status(429).json({ error: "Too many requests, try again shortly" });
+      return;
+    }
+    next();
+  };
+}
+
+let bridgeActive = 0;
+
 function runPythonBridge(args, stdinText, timeoutMs = 15000) {
+  if (bridgeActive >= BRIDGE_MAX_CONCURRENT) {
+    const busy = new Error("Prediction engine busy, try again shortly");
+    busy.status = 503;
+    return Promise.reject(busy);
+  }
+  bridgeActive += 1;
   return new Promise((resolve, reject) => {
     const child = execFile(
       "python3",
@@ -46,6 +86,7 @@ function runPythonBridge(args, stdinText, timeoutMs = 15000) {
         env: { ...process.env, PYTHONPATH: path.join(rootDir, "src") },
       },
       (err, stdout, stderr) => {
+        bridgeActive -= 1;
         if (err) {
           let msg = stderr || err.message || "Prediction engine error";
           try {
@@ -85,6 +126,9 @@ app.use((_req, res, next) => {
   next();
 });
 
+app.use("/api", createRateLimiter(API_RATE_MAX, API_RATE_WINDOW_MS));
+app.use("/api/web-search", createRateLimiter(WEB_SEARCH_RATE_MAX, API_RATE_WINDOW_MS));
+
 app.get("/health", (_req, res) => {
   res.json({ ok: true, service: "quantfoot-dashboard" });
 });
@@ -95,7 +139,7 @@ app.post("/api/predict", async (req, res) => {
     const result = await runPythonBridge(["predict"], JSON.stringify(body), 10000);
     res.json(result);
   } catch (err) {
-    res.status(400).json({ error: err.message || "Prediction failed" });
+    res.status(err.status || 400).json({ error: err.message || "Prediction failed" });
   }
 });
 
@@ -124,7 +168,7 @@ app.get("/api/live-fixtures", async (req, res) => {
     setBoundedCache(liveCache, cacheKey, data, LIVE_CACHE_MAX_ENTRIES, LIVE_CACHE_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
-    res.status(502).json({ error: err.message || "Live fixtures fetch failed" });
+    res.status(err.status || 502).json({ error: err.message || "Live fixtures fetch failed" });
   }
 });
 
@@ -143,7 +187,7 @@ app.get("/api/open-matchday/leagues", async (_req, res) => {
     setBoundedCache(openMatchdayCache, "__leagues__", data, OPEN_MATCHDAY_MAX_ENTRIES, OPEN_MATCHDAY_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
-    res.status(502).json({ error: err.message || "Open-Matchday league catalog fetch failed" });
+    res.status(err.status || 502).json({ error: err.message || "Open-Matchday league catalog fetch failed" });
   }
 });
 
@@ -175,7 +219,7 @@ app.get("/api/open-matchday/forecast", async (req, res) => {
     setBoundedCache(openMatchdayCache, cacheKey, data, OPEN_MATCHDAY_MAX_ENTRIES, OPEN_MATCHDAY_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
-    res.status(502).json({ error: err.message || "Open-Matchday league forecast failed" });
+    res.status(err.status || 502).json({ error: err.message || "Open-Matchday league forecast failed" });
   }
 });
 
@@ -197,7 +241,7 @@ app.get("/api/open-matchday/backtest", async (req, res) => {
     setBoundedCache(openMatchdayCache, cacheKey, data, OPEN_MATCHDAY_MAX_ENTRIES, OPEN_MATCHDAY_TTL_MS);
     res.json({ ...data, cached: false });
   } catch (err) {
-    res.status(502).json({ error: err.message || "Open-Matchday league backtest failed" });
+    res.status(err.status || 502).json({ error: err.message || "Open-Matchday league backtest failed" });
   }
 });
 
@@ -206,7 +250,7 @@ app.get("/api/calibration-loop", async (_req, res) => {
     const data = await runPythonBridge(["calibration-loop"], "", 10000);
     res.json(data);
   } catch (err) {
-    res.status(502).json({ error: err.message || "Calibration loop status failed" });
+    res.status(err.status || 502).json({ error: err.message || "Calibration loop status failed" });
   }
 });
 
@@ -260,7 +304,10 @@ app.use((_req, res) => {
 if (require.main === module) {
   app.listen(PORT, HOST, () => {
     console.log(`QuantFoot paneli çalışıyor: http://${HOST}:${PORT}`);
+    if (HOST !== "127.0.0.1" && HOST !== "localhost" && HOST !== "::1") {
+      console.warn("Uyarı: panel ağa açık ve kimlik doğrulaması yok; /api/web-search Firecrawl kredisi harcar.");
+    }
   });
 }
 
-module.exports = { app };
+module.exports = { app, createRateLimiter };
