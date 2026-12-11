@@ -50,15 +50,18 @@ Bunlar ayrı scriptlerle çalışır, paneli değiştirmez.
 - Arayüz dosyaları `terminal/` altında. `docs/index.html` ve `docs/data/` ayrı, eski bir statik sayfa; repodaki kod
   onu güncellemiyor.
 
-## 5. Günün tüm maçları (tek komut)
+## 5. Günün tüm maçları (tek komut + web araştırması)
 
 `python scripts/gunun_maclari.py` (ayrıntı: AGENTS.md). Herhangi bir yapay zekâ aracı ya da kişi çalıştırabilir.
-Sırayla: `git pull` → `references.json`'dan günün başlamamış maçları (aynı maçın farklı kaynakları birleştirilir) →
-`--html-dir` ile sakat sayfalarının içe aktarılması → her maça sakat/cezalı (Transfermarkt + FPL) → Kapanış Motoru →
-Yarı Motoru → Nesine değer listesi ve maç başına tercih (≥ 1,30, çifte şans yok) → oran kayması (Bet365 fiyatı olan
-maçlar) → korner/kart (Model tahmini) → kadro haberleri → isteğe bağlı tam maç dosyası. Her adım bağımsızdır; düşen
-adım raporun "Eksik kalanlar" bölümüne yazılır. Çıktı `tahminler/gunluk/<tarih>/rapor.md` ve `rapor.json`
-(git'e girmez). Sakat sayfalarını çekmek komutun değil, onu çalıştıran oturumun işidir (`--plan` listeyi verir).
+İş bölümü: script sayısal kısmı yapar, komutu çalıştıran yapay zekâ her maçı kendi web araştırmasıyla inceler.
+Script sırayla: `git pull` → `references.json`'dan günün başlamamış maçları (aynı maçın farklı kaynakları birleştirilir)
+→ repodaki son sakat/cezalı kayıtları (ön bilgi) → Kapanış Motoru → Yarı Motoru → Nesine değer listesi ve maç başına
+tercih (≥ 1,30, çifte şans yok) → oran kayması (Bet365 fiyatı olan maçlar) → korner/kart (Model tahmini) → kadro
+haberleri → `arastirma.json`'daki araştırma → isteğe bağlı tam maç dosyası. Her adım bağımsızdır; düşen adım raporun
+"Eksik kalanlar" bölümüne yazılır. Çıktı `tahminler/gunluk/<tarih>/` altında `rapor.md`, `rapor.json` ve
+`arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` her maç için 15 boş başlıkla (form, ligdeki durum,
+lig ve oyuncu istatistikleri, sakat/cezalı, muhtemel kadro, aralarındaki maçlar, xG, hakem, motivasyon, fikstür...)
+yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini birleştirir. Bu akış Firecrawl kullanmaz.
 
 ## 6. GitHub Actions
 
@@ -66,7 +69,7 @@ adım raporun "Eksik kalanlar" bölümüne yazılır. Çıktı `tahminler/gunluk
 | --- | --- | --- |
 | `ci-tests` | Her PR ve main'e her push | `ruff` + tüm Python testleri + JS testleri |
 | `global-odds` | 05:00, 08:00, 17:00 TSİ tam; gün içinde 2 saatte bir hafif | Fiyatları çeker, Elo'yu çeker, değişikliği commit eder |
-| `sakatlar` | 06:37 TSİ ve `global-odds` bittikten sonra | Sakat/cezalı listelerini tazeler, commit eder. Firecrawl kredisi bitince (402) uyarı verip yeşil kalır; o durumda sayfaları günlük araştırma kendi araçlarıyla çeker |
+| `sakatlar` | Yalnız elle (Actions sekmesi) | Firecrawl API ile sakat/cezalı listelerini tazeler, commit eder; kredi bitince (402) uyarı verip yeşil kalır. Günlük maç araştırması buna bağlı değil: sakatları yapay zekâ web'de araştırır |
 
 ## 7. Kod sağlığı notları
 

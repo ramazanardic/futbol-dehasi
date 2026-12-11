@@ -6,7 +6,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 1. Günlük kullanım: tahmin ve panel
 
-- `gunun_maclari.py`: günün tüm maçları tek komutla; fiyat, sakat/cezalı, Kapanış ve Yarı motorları, değer, oran kayması, korner/kart, kadro haberi → `tahminler/gunluk/<tarih>/rapor.md` (AGENTS.md, `make gunun-maclari`).
+- `gunun_maclari.py`: günün tüm maçları tek komutla; fiyat, Kapanış ve Yarı motorları, değer, oran kayması, korner/kart, kadro haberi + yapay zekânın doldurduğu web araştırması (`arastirma.json`) → `tahminler/gunluk/<tarih>/rapor.md` (AGENTS.md, `make gunun-maclari`).
 - `mac_tahmin.py`: tek maç Pro tahmini (CLI).
 - `kapanis_tahmin.py`: Kapanış Motoru ile tek maç; Pinnacle fiyatından tüm varsayılan pazarlar.
 - `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).

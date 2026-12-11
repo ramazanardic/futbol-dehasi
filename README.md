@@ -33,7 +33,7 @@ Günün tüm maçları tek komutla (herhangi bir yapay zekâ aracında "bugün o
 adımlar [AGENTS.md](AGENTS.md)'de):
 
 ```bash
-python scripts/gunun_maclari.py            # → tahminler/gunluk/<tarih>/rapor.md
+python scripts/gunun_maclari.py            # → tahminler/gunluk/<tarih>/rapor.md + arastirma.json
 ```
 
 ```bash
