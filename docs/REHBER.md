@@ -69,4 +69,4 @@ make test-py
 
 ### Otomatik GitHub İş Akışları (`.github/workflows/`)
 - **`ci-tests.yml`:** Her push ve PR’da `pytest` çalıştırır.
-- **`global-odds.yml`:** Planlı olarak `scripts/fetch_global_odds.py` ve `scripts/elo_gorus.py` ile `data/global_odds/latest/` anlıklarını günceller.
+- **`global-odds.yml`:** Planlı olarak `scripts/fetch_global_odds.py` ile `data/global_odds/latest/` anlıklarını, `scripts/elo_yerel_guncelle.py` ile yerel Elo'yu günceller.

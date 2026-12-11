@@ -51,7 +51,7 @@ fiyatı için %2'de +%2,4 (±%0,35), %4'te +%3,6 (±%0,7). %4, gürültüyü ele
 
 ## Lig karnesi (`src/quantfoot/evaluation/lig_karnesi.py`)
 
-İleri kayıt özeti (`scripts/ileri_kayit.py --ozet`) her çalıştığında `reports/ileri_kayit/LIGLER.md` ve
+İleri kayıt özeti (`scripts/ileri_kayit.py --adim ozet`) her çalıştığında `reports/ileri_kayit/LIGLER.md` ve
 `lig_karnesi.json` yazılır: lig başına seçim sayısı, kapanışa göre CLV (%95 aralığıyla), sonuçlanan, tutan, kâr,
 ROI. Lig adı Nesine'nin lig adıdır.
 

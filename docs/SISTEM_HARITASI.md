@@ -9,7 +9,7 @@ rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 | Kaynak | Ne getirir | Nereye yazar | Kim çalıştırır |
 | --- | --- | --- | --- |
 | `scripts/fetch_global_odds.py` | Keskin piyasa fiyatları (borsa, Pinnacle benzeri bürolar) | `data/global_odds/latest/` | `global-odds` iş akışı |
-| `scripts/elo_yerel_guncelle.py` | Yerel kulüp Elo'su, ESPN sonuçlarıyla her gün ilerletilir (Club Elo GitHub sunucularından gelen bağlantıyı kabul etmiyor; `elo_gorus.py --cek` 8 sn'de vazgeçer) | `data/clubelo_fallback.json` | `global-odds` iş akışı |
+| `scripts/elo_yerel_guncelle.py` | Yerel kulüp Elo'su, ESPN sonuçlarıyla her gün ilerletilir (Club Elo GitHub sunucularından gelen bağlantıyı kabul etmediği için Club Elo okuması kaldırıldı) | `data/clubelo_fallback.json` | `global-odds` iş akışı |
 | football-data.co.uk (`scripts/arsiv_guncelle.py`) | Sonuçlar, açılış/kapanış oranları (Pinnacle dahil) | `data/matches.csv` | Elle |
 | Geniş arşiv (`scripts/arsiv_*.py`) | 655 bin+ maç | `data/arsiv/` | Elle |
 | Open-Matchday CSV'leri | 100+ lig fikstür, sonuç ve 20 büro oranı | Bellek (anlık indirilir) | `open_matchday_tahmin.py` |
@@ -26,15 +26,12 @@ rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 Kural: aynı maç için tek motor kullanılır. Keskin 1X2 fiyatı varsa Kapanış + Yarı Motoru (2.5 fiyatı yoksa gol
 pazarları "güven düşük"), yoksa ilk motor. Rapor her maçta hangi motorun kullanıldığını yazar.
 
-## 3. Katmanlar (`src/quantfoot/markets/`, `strategy/`, `coupons/`)
+## 3. Katmanlar (`src/quantfoot/markets/`, `strategy/`, `evaluation/`)
 
-- **Pazar katmanları:** marj arındırma (`devig.py`, `consensus.py`), uç gol dağılımı (`tail_goals.py`, `extreme_goals.py`),
-  korner/kart (`corners_cards.py`, `korner_banko.py`), pazar kalibrasyonu ve güvenilirlik (`market_calibration.py`,
-  `market_reliability.py`), tüm pazar ağacı (`omni_markets.py`).
-- **Kupon ve strateji:** `strategy/` (değer, Kelly, banko koruması, bahis miktarı) ve `coupons/` (kupon kuralları, pazar politikası).
-  Bunları ayrı scriptler kullanır; günlük rapor ve ileri kayıt kullanmaz.
-- **Ölçüm ve öğrenme:** `evaluation/` (walk-forward, CLV defteri, günlük kalibrasyon döngüsü, öz-denetim).
-  `gunluk_kalibrasyon_dongusu.py` (`make daily-clv`) `daily_clv_loop.py`'yi çağırır.
+- **Pazar katmanları:** marj arındırma (`devig.py`), uç gol dağılımı (`tail_goals.py`), korner/kart (`corners_cards.py`,
+  `korner_kart_piyasa.py`), tüm pazar ağacı (`omni_markets.py`).
+- **Strateji:** `strategy/` (değer, Kelly, CLV süzgeci, bahis miktarı). Eski kupon katmanı (`coupons/`) Aralık 2026'da kaldırıldı.
+- **Ölçüm:** `evaluation/` (walk-forward, ileri kayıt, haftalık karne, lig karnesi, hata analizi, Nesine kapanış kaydı).
 
 Ek katmanlar (hepsi main'de): gol uçları ayarı (ilk motorun içinde), Nesine–Pinnacle değer listesi (`markets/nesine_deger.py`),
 oran kayması (`markets/oran_kaymasi.py`), piyasa bilgili korner/kart (`markets/korner_kart_piyasa.py`), eksik oyuncu etkisi
@@ -82,9 +79,10 @@ yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini bi
 - Aynı gün ikinci temizlikte, çağıran scriptleri 8 Aralık'ta silinmiş dört modül testleriyle birlikte kaldırıldı:
   `strategy/accumulator_policy.py`, `evaluation/prospective_scores.py`, `evaluation/research_binding.py`,
   `evaluation/coupon_postmortem.py`. Gerekirse git geçmişinden geri alınabilir.
-- Canlı maç modülleri (`data/live_scan.py`, `markets/inplay.py`, `markets/inplay_engine.py`) script'e bağlı değil ama
-  kullanılıyor: 10 Aralık canlı tahminleri (`reports/daily/2026-12-10/`) bunlarla üretildi, 11 Aralık'ta uzatma
-  dakikaları için güncellendi. Elle çağrılır.
+- 11 Aralık dördüncü denetimde, hiçbir iş akışından, testten ya da canlı betikten çağrılmayan 32 ölçüm/deney betiği ve
+  43 modül silindi: kupon katmanı (`coupons/`), canlı maç modülleri (`live_scan`, `inplay`, `inplay_engine`), eski CLV
+  döngüsü (`daily_clv_loop`, `clv_ledger`), Club Elo izleme, API-Football ve FotMob okuyucuları ve benzerleri.
+  ESPN maç eşleştirme `data/espn_eslestir.py`'ye taşındı. Gerekirse git geçmişinden geri alınabilir.
 - `dal-temizligi` iş akışı (yalnız elle): PR'ı birleşmiş ya da main'de olmayan commit'i bulunmayan dalları önce listeler,
   "sil" işaretlenirse siler. Birleşmemiş iş taşıyan dallara dokunmaz.
 

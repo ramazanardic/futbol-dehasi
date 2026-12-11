@@ -239,10 +239,6 @@ def sabah_kadro_riski(research: dict | None, selection: str = "", note: dict | N
             veto.append(f"{lab}: ağırlıklı eksik endeksi {idx:.2f} ≥ {ABSENCE_INDEX_VETO:g}")
         elif idx >= ABSENCE_INDEX_WARN:
             warn.append(f"{lab}: ağırlıklı eksik endeksi {idx:.2f}")
-    # ortak araştırma: kaynağı erişilemeyen (doğrulanamayan) olgular yalnız uyarıdır, tek başına veto üretmez
-    ortak = (note or {}).get("ortak_arastirma") if isinstance(note, dict) else None
-    if isinstance(ortak, dict):
-        warn += [f"ortak araştırma {u}" for u in ortak.get("uyarilar") or [] if isinstance(u, str)]
     return {"veto": list(dict.fromkeys(veto)), "uyari": list(dict.fromkeys(warn))}
 
 

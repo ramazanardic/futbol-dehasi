@@ -1,8 +1,8 @@
 """Ücretsiz ve izinli kaynaklardan sakat/cezalı ve kadro bilgisi.
 
 Eski Transfermarkt kaydıyla AYNI kayıt şeklini (``gk1_out``, ``top_scorer_out``, ``def_core_out``,
-``att_core_out``, ``critical_absences``, ``injuries``) üretir, böylece mevcut banko kalkanı (market_diagnosis) hiç
-değişmeden okur. Kaynaklar:
+``att_core_out``, ``critical_absences``, ``injuries``) üretir; web araştırması ve günün maçları bu şekli okur.
+Kaynaklar:
 
 * **FPL resmî oyun API'si** (fantasy.premierleague.com/api/bootstrap-static/): yalnız Premier League; oyuncu durumu
   (sakat/şüpheli/cezalı, oynama şansı) ve sezon dakikası. Anahtarsız, ücretsiz, robots kısıtı yok.
