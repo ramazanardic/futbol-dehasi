@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
-"""Günün tüm maçları: tek komutla uçtan uca araştırma ve günlük rapor.
+"""Günün tüm maçları: motorların sayısal kısmı + yapay zekânın web araştırması, tek raporda.
 
-    python scripts/gunun_maclari.py                   # bugün (TSİ), repodaki en yeni veriyle
-    python scripts/gunun_maclari.py --plan            # önce çekilmesi gereken sakat sayfaları (AGENTS.md adım 1)
-    python scripts/gunun_maclari.py --html-dir DIR    # DIR'e kaydedilen sakat sayfalarını içe aktar, sonra her şey
-    python scripts/gunun_maclari.py --tarih 2026-12-12 --bulten nesine.json --git-yok
+    python scripts/gunun_maclari.py                   # bugün (TSİ): motorlar + araştırma şablonu
+    python scripts/gunun_maclari.py --git-yok         # araştırma dolduktan sonra tekrar: rapor araştırmayla birleşir
+    python scripts/gunun_maclari.py --tarih 2026-12-12 --bulten nesine.json
+
+İş bölümü (AGENTS.md): sayısal kısmı bu script yapar; her maçın form, lig durumu, istatistik, sakat/cezalı, muhtemel
+kadro, hakem, motivasyon gibi başlıklarını komutu çalıştıran yapay zekâ kendi web arama/okuma araçlarıyla araştırır ve
+``tahminler/gunluk/<tarih>/arastirma.json`` dosyasını doldurur. Script ücretli servis ya da Firecrawl kullanmaz.
 
 Adımlar sırayla çalışır; biri başarısız olursa diğerleri devam eder ve raporun başında "Eksik kalanlar" bölümü neyin
 neden eksik kaldığını yazar:
 
-  1. guncelle       git pull (GitHub Actions'ın çektiği fiyat/sakat verisi); --oran-tazele ile yerelde hafif fiyat çekimi
+  1. guncelle       git pull (GitHub Actions'ın çektiği fiyat verisi); --oran-tazele ile yerelde hafif fiyat çekimi
   2. mac_listesi    data/global_odds/latest/references.json -> günün başlamamış maçları (kaynaklar birleştirilir)
-  3. sakat_ice      --html-dir verildiyse sakat sayfalarını data/sakatlar/'a aktarır (scripts/sakat_cek.py)
-  4. sakatlar       her maçta iki takımın sakat/cezalıları (Transfermarkt dosyaları + Premier Lig için FPL)
-  5. kapanis        Kapanış Motoru: tam maç pazarları
-  6. yari           Yarı Motoru: İY, İY/MS, iki yarıda KG
-  7. deger          Nesine bülteni: keskin adil orana göre değerli seçimler ve maç başına tercih
-  8. oran_kaymasi   oran kayması sinyali (yalnız Bet365 fiyatı olan maçlar)
-  9. korner_kart    piyasa bilgili korner/kart modeli (Model tahmini)
- 10. kadro_haber    doğrulanmış yeni sakat/cezalı haberleri
+  3. sakatlar       repodaki son sakat/cezalı kayıtları (Transfermarkt dosyaları + Premier Lig için FPL); yalnız ön bilgi
+  4. kapanis        Kapanış Motoru: tam maç pazarları
+  5. yari           Yarı Motoru: İY, İY/MS, iki yarıda KG
+  6. deger          Nesine bülteni: keskin adil orana göre değerli seçimler ve maç başına tercih
+  7. oran_kaymasi   oran kayması sinyali (yalnız Bet365 fiyatı olan maçlar)
+  8. korner_kart    piyasa bilgili korner/kart modeli (Model tahmini)
+  9. kadro_haber    doğrulanmış yeni sakat/cezalı haberleri
+ 10. arastirma      arastirma.json'daki web araştırmasını maçlara bağlar; boş başlıkları sayar
  11. tam_dosya      --tam-dosya N ve API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası (scripts/tam_analiz.py)
- 12. rapor          tahminler/gunluk/<tarih>/rapor.md ve rapor.json
+ 12. rapor          rapor.md + rapor.json; arastirma.json yoksa ya da yeni maç varsa şablonu yazar/tamamlar
 
 Rapordaki hiçbir olasılık garanti değildir; bahis tavsiyesi değildir. Tercih yalnız gerçek bülten oranıyla verilir.
 """
@@ -59,6 +62,27 @@ KAPANIS_SHOW = ("MS 1", "MS X", "MS 2", "2.5 Üst", "2.5 Alt", "3.5 Üst", "KG V
                 "Dep 1.5 Üst")
 YARI_SHOW = ("İY 1", "İY X", "İY 2", "İY 1.5 Üst", "2Y 1.5 Üst", "İki Yarıda KG Var")
 KORNER_SHOW = ("Korner 8.5 Üst", "Korner 9.5 Üst", "Korner 10.5 Üst", "Kart 3.5 Üst", "Kart 4.5 Üst")
+# Yapay zekânın her maç için web'de araştırdığı başlıklar (AGENTS.md). Sıra rapordaki sıradır.
+ARASTIRMA_BASLIKLARI: dict[str, tuple[str, str]] = {
+    "form": ("Güncel form", "son 5-6 maç (tüm turnuvalar): sonuç, skor, seri; attığı/yediği gol"),
+    "ic_dis": ("İç saha / deplasman", "ev sahibinin bu sezon evinde, konuğun deplasmanda performansı"),
+    "lig_durumu": ("Ligdeki durum", "sıra, puan, averaj, oynanan maç; hedef (şampiyonluk, Avrupa, küme hattı)"),
+    "lig_istatistik": ("Lig istatistikleri", "maç başı atılan/yenen gol, 2.5 üst ve KG oranı, gol yemeden biten "
+                       "maç, korner ve kart ortalaması"),
+    "oyuncu_istatistik": ("Oyuncu istatistikleri", "gol/asist liderleri, kilit oyuncuların formu, kaleci"),
+    "sakat_cezali": ("Sakat / cezalı", "sakat, cezalı, şüpheli ve dönen oyuncular; ilk 11 oyuncusu mu"),
+    "muhtemel_11": ("Muhtemel kadrolar", "muhtemel ilk 11 ve diziliş, rotasyon ihtimali"),
+    "aralarindaki": ("Aralarındaki maçlar", "son karşılaşmalar (tarih, skor), bu sezonki maç"),
+    "gol_beklentisi": ("Gol beklentisi (xG)", "xG/xGA (son maçlar ya da sezon), şut ve pozisyon üretimi"),
+    "hakem": ("Hakem", "maçın hakemi; maç başı kart ve penaltı ortalaması"),
+    "motivasyon": ("Motivasyon", "maçın önemi: derbi, küme/şampiyonluk yarışı, kupa veya Avrupa önceliği"),
+    "fikstur": ("Fikstür yoğunluğu", "son maçtan bu yana gün, araya giren maç, uzun yolculuk"),
+    "teknik_direktor": ("Teknik direktör", "hoca değişikliği, taktik yaklaşım, basın toplantısı notları"),
+    "hava_saha": ("Hava / saha", "hava durumu, zemin, seyirci yasağı gibi durumlar"),
+    "haberler": ("Diğer haberler", "iç karışıklık, maaş sorunu, transfer, özel durumlar"),
+}
+BULUNAMADI = "bulunamadı"
+
 NESINE_TO_MOTOR = {"MS 1": "MS 1", "MS X": "MS X", "MS 2": "MS 2", "2,5 Üst": "2.5 Üst", "2,5 Alt": "2.5 Alt"}
 
 
@@ -94,6 +118,7 @@ class Match:
     kadro_haber: list[dict] = field(default_factory=list)
     nesine: dict[str, float] = field(default_factory=dict)
     tercih: dict[str, Any] = field(default_factory=dict)
+    arastirma: dict[str, Any] = field(default_factory=dict)
     notlar: list[str] = field(default_factory=list)
 
     @property
@@ -103,6 +128,11 @@ class Match:
     @property
     def title(self) -> str:
         return f"{self.ko.astimezone(TSI):%H:%M} {self.home} - {self.away}"
+
+    @property
+    def key(self) -> str:
+        """arastirma.json'daki kimlik: başlama saati (TSİ) ve iki takım."""
+        return f"{self.ko.astimezone(TSI):%H%M}-{_slug(self.home)}-{_slug(self.away)}"
 
 
 @dataclass
@@ -147,6 +177,16 @@ def _rank(ref: dict) -> tuple:
 def _fd_league(value: Any) -> str | None:
     v = str(value or "")
     return v if FD_CODE.match(v) else None
+
+
+_TR = str.maketrans("çğıöşüâîûÇĞİÖŞÜ", "cgiosuaiucgiosu")
+
+
+def _slug(name: str) -> str:
+    import unicodedata
+
+    text = unicodedata.normalize("NFKD", name.translate(_TR)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
 def _pct(p: float | None) -> str:
@@ -265,17 +305,6 @@ def st_mac_listesi(ctx: Ctx) -> str:
                            f"(başlamış {ctx.skipped_started}){age}")
     return (f"{len(ctx.matches)} maç ({len(day_refs)} fiyat satırı birleştirildi), "
             f"başlamış {ctx.skipped_started}{age}")
-
-
-def st_sakat_ice(ctx: Ctx) -> str:
-    if not ctx.args.html_dir:
-        raise Skip("--html-dir verilmedi; repodaki data/sakatlar dosyaları kullanılıyor")
-    r = _run([sys.executable, "scripts/sakat_cek.py", "--html-dir", str(ctx.args.html_dir)])
-    out = (r.stdout or "").strip().splitlines()
-    if r.returncode not in (0, 1):
-        raise RuntimeError(f"sakat_cek çıkış {r.returncode}: {(r.stderr or '').strip()[-300:]}")
-    summary = " | ".join(line for line in out if line.startswith(("ligler", "kadro sayfası", "toplam")))
-    return summary + (" (bazı sayfalar okunamadı)" if r.returncode == 1 else "")
 
 
 def _absence_line(x: dict) -> str:
@@ -489,6 +518,86 @@ def st_kadro_haber(ctx: Ctx) -> str:
     return f"{len(signals)} sinyal, günün maçlarına düşen {hit}"
 
 
+# ---------------------------------------------------------------------------------------------------- araştırma
+def out_dir(ctx: Ctx) -> Path:
+    return Path(ctx.args.cikti) if ctx.args.cikti else OUT_ROOT / ctx.day.isoformat()
+
+
+def research_path(ctx: Ctx) -> Path:
+    return Path(ctx.args.arastirma) if getattr(ctx.args, "arastirma", None) else out_dir(ctx) / "arastirma.json"
+
+
+def _filled(value: Any) -> bool:
+    return bool(str(value or "").strip())
+
+
+def find_research(m: Match, entries: list[dict]) -> dict | None:
+    """Maçın araştırma kaydı: önce kimlik (saat + takımlar), yoksa iki takım adı benzerliği (yazım farkı için)."""
+    from quantfoot.data.match_dossier import name_similarity
+
+    for e in entries:
+        if e.get("id") == m.key:
+            return e
+    for e in entries:
+        home, _, away = str(e.get("mac") or "").partition(" - ")
+        if home and away and min(name_similarity(home, m.home), name_similarity(away, m.away)) >= SAME_MATCH_SIM:
+            return e
+    return None
+
+
+def st_arastirma(ctx: Ctx) -> str:
+    _need_matches(ctx)
+    path = research_path(ctx)
+    if not path.exists():
+        raise Skip(f"{path.name} yok; şablon rapordan sonra yazılır, web araştırmasıyla doldurulmalı (AGENTS.md)")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entries = [e for e in data.get("maclar") or [] if isinstance(e, dict)]
+    full = partial = empty = 0
+    for m in ctx.matches:
+        e = find_research(m, entries)
+        found = (e or {}).get("arastirma") or {}
+        filled = {k: str(found[k]).strip() for k in ARASTIRMA_BASLIKLARI if _filled(found.get(k))}
+        m.arastirma = {"basliklar": filled,
+                       "eksik": [k for k in ARASTIRMA_BASLIKLARI if k not in filled],
+                       "yorum": str((e or {}).get("yorum") or "").strip(),
+                       "kaynaklar": [str(x) for x in (e or {}).get("kaynaklar") or [] if _filled(x)]}
+        if not filled:
+            empty += 1
+        elif m.arastirma["eksik"]:
+            partial += 1
+        else:
+            full += 1
+    note = f"tam {full}, eksik başlıklı {partial}, araştırılmamış {empty} maç"
+    if not full and not partial:
+        raise Skip(f"{path.name} boş: {note}")
+    return note
+
+
+def research_template(ctx: Ctx, old: dict | None = None) -> dict:
+    """arastirma.json şablonu. Var olan kayıtlar (doldurulmuş araştırma) korunur; yalnız yeni maçlar eklenir."""
+    old_entries = [e for e in (old or {}).get("maclar") or [] if isinstance(e, dict)]
+    entries = list(old_entries)
+    for m in ctx.matches:
+        if find_research(m, old_entries):
+            continue
+        motor = _market_row(m.kapanis, ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var")) if m.kapanis else ""
+        entries.append({
+            "id": m.key, "mac": f"{m.home} - {m.away}", "baslama_tsi": f"{m.ko.astimezone(TSI):%d.%m %H:%M}",
+            "lig": m.league or "", "motor": motor,
+            "arastirma": {k: "" for k in ARASTIRMA_BASLIKLARI},
+            "yorum": "", "kaynaklar": [],
+        })
+    return {
+        "tarih": ctx.day.isoformat(),
+        "nasil": ("Her maçın her başlığını kendi web arama/okuma aracınla araştır ve kısa, somut yaz (sayı, tarih, "
+                  "isim). Bulamadığına \"bulunamadı\" yaz; asla uydurma. Kaynakları 'site - sayfa adresi - tarih' "
+                  "olarak ekle. 'yorum': araştırma motorun olasılıklarını destekliyor mu, hangi yöne çekiyor. "
+                  "Sonra komutu tekrar çalıştır; rapor araştırmayla birleşir."),
+        "basliklar": {k: f"{label}: {hint}" for k, (label, hint) in ARASTIRMA_BASLIKLARI.items()},
+        "maclar": entries,
+    }
+
+
 def st_tam_dosya(ctx: Ctx) -> str:
     _need_matches(ctx)
     n = ctx.args.tam_dosya
@@ -534,7 +643,14 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         lines.append(f"- Sakat/cezalı verisi bulunamayan takımlar ({len(ctx.no_absence_teams)}): "
                      + ", ".join(sorted(set(ctx.no_absence_teams))) + ". Güncel takım haberleri ayrıca "
                      "aranmalı; bulunamayan \"bilinmiyor\" kalır.")
-    if not gaps and not ctx.no_absence_teams:
+    todo = [m for m in ctx.matches if not m.arastirma or m.arastirma["eksik"]]
+    if todo:
+        lines.append(f"- Web araştırması eksik maçlar ({len(todo)}/{len(ctx.matches)}): "
+                     + ", ".join(f"{m.home} - {m.away}" + (f" ({len(m.arastirma['eksik'])} başlık)"
+                                                           if m.arastirma.get("basliklar") else "")
+                                 for m in todo[:20]) + (" ..." if len(todo) > 20 else "")
+                     + f". {research_path(ctx).name} doldurulup komut tekrar çalıştırılmalı.")
+    if not gaps and not ctx.no_absence_teams and not todo:
         lines.append("- Yok.")
 
     lines += ["", "## Değer listesi (Nesine oranı keskin adil oranın üstünde)", ""]
@@ -573,10 +689,25 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                 continue
             e = m.eksikler[side]
             if e is None:
-                lines.append(f"- Eksikler {team}: bilinmiyor (veri yok)")
+                lines.append(f"- Kayıtlı eksikler {team}: repoda kayıt yok")
             else:
                 body = "; ".join(e["liste"]) if e["liste"] else "yok"
-                lines.append(f"- Eksikler {team} ({e['kaynak']}){' ⚠ kritik' if e['kritik'] else ''}: {body}")
+                lines.append(f"- Kayıtlı eksikler {team} ({e['kaynak']}, repodaki son kayıt)"
+                             f"{' ⚠ kritik' if e['kritik'] else ''}: {body}")
+        r = m.arastirma
+        if r.get("basliklar"):
+            found = sum(1 for t in r["basliklar"].values() if t.strip().lower() != BULUNAMADI)
+            lines.append(f"- Araştırma ({len(ARASTIRMA_BASLIKLARI)} başlığın {found} tanesinde bilgi bulundu):")
+            for k, text in r["basliklar"].items():
+                lines.append(f"  - {ARASTIRMA_BASLIKLARI[k][0]}: {text}")
+            if r["eksik"]:
+                lines.append("  - Araştırılmadı: " + ", ".join(ARASTIRMA_BASLIKLARI[k][0] for k in r["eksik"]))
+        else:
+            lines.append("- Araştırma: yapılmadı")
+        if r.get("yorum"):
+            lines.append(f"- Araştırma yorumu: {r['yorum']}")
+        if r.get("kaynaklar"):
+            lines.append("- Kaynaklar: " + "; ".join(r["kaynaklar"]))
         for k in m.kadro_haber:
             lines.append(f"- Kadro haberi: {k['secim']} %{100 * k['fiyat']:.0f} → %{100 * k['haberle']:.0f} "
                          f"({k['durum']}); " + "; ".join(k["haber"]))
@@ -604,8 +735,21 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
 
 
 def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
-    out = Path(ctx.args.cikti) if ctx.args.cikti else OUT_ROOT / ctx.day.isoformat()
+    out = out_dir(ctx)
     out.mkdir(parents=True, exist_ok=True)
+    if ctx.matches:
+        rpath = research_path(ctx)
+        old = None
+        if rpath.exists():
+            try:
+                old = json.loads(rpath.read_text(encoding="utf-8"))
+            except ValueError:  # bozuk dosyanın üstüne yazma; raporda adım hatası zaten görünür
+                old = False
+        if old is not False:
+            tpl = research_template(ctx, old)
+            if old is None or len(tpl["maclar"]) != len(old.get("maclar") or []):
+                rpath.parent.mkdir(parents=True, exist_ok=True)
+                rpath.write_text(json.dumps(tpl, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "rapor.md").write_text(render(ctx, stages), encoding="utf-8")
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
@@ -616,10 +760,10 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
 
 
 STAGES: list[tuple[str, Callable[[Ctx], str]]] = [
-    ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakat_ice", st_sakat_ice),
-    ("sakatlar", st_sakatlar), ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger),
+    ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakatlar", st_sakatlar),
+    ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger),
     ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart), ("kadro_haber", st_kadro_haber),
-    ("tam_dosya", st_tam_dosya),
+    ("arastirma", st_arastirma), ("tam_dosya", st_tam_dosya),
 ]
 
 
@@ -645,8 +789,7 @@ def run_stages(ctx: Ctx, stages=STAGES, log=print) -> list[Stage]:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tarih", help="YYYY-MM-DD, TSİ (varsayılan bugün)")
-    ap.add_argument("--plan", action="store_true", help="yalnız çekilmesi gereken sakat sayfalarını yaz ve çık")
-    ap.add_argument("--html-dir", type=Path, help="kaydedilmiş Transfermarkt sayfaları (sakat_cek --html-dir)")
+    ap.add_argument("--arastirma", type=Path, help="araştırma dosyası (varsayılan <rapor klasörü>/arastirma.json)")
     ap.add_argument("--bulten", type=Path, help="kayıtlı Nesine bülten JSON'u (verilmezse indirilir)")
     ap.add_argument("--referans", default=str(REFS))
     ap.add_argument("--git-yok", action="store_true", help="git pull yapma")
@@ -662,11 +805,6 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.plan:
-        r = _run([sys.executable, "scripts/sakat_cek.py", "--plan"])
-        sys.stdout.write(r.stdout)
-        sys.stderr.write(r.stderr)
-        return r.returncode
     now = dt.datetime.now(dt.timezone.utc)
     day = dt.date.fromisoformat(args.tarih) if args.tarih else now.astimezone(TSI).date()
     ctx = Ctx(args=args, now=now, day=day)
@@ -677,8 +815,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Rapor yazılamadı: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
     bad = [s.name for s in stages if s.status == "hata"]
-    print(f"\nRapor: {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}"
-          + (f" · eksik adım: {', '.join(bad)}" if bad else ""))
+    rel = (lambda x: x.relative_to(ROOT) if x.is_relative_to(ROOT) else x)
+    print(f"\nRapor: {rel(path)}" + (f" · eksik adım: {', '.join(bad)}" if bad else ""))
+    todo = sum(1 for m in ctx.matches if not m.arastirma or m.arastirma["eksik"])
+    if todo:
+        print(f"Web araştırması bekleyen maç: {todo}/{len(ctx.matches)} → {rel(research_path(ctx))} doldurulup "
+              "komut tekrar çalıştırılmalı (AGENTS.md).")
     return 0
 
 

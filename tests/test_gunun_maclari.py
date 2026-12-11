@@ -129,3 +129,52 @@ def test_match_without_goal_price_gets_no_goal_markets_or_goal_picks(tmp_path):
     G.st_deger(ctx)
     picks = [ctx.matches[0].tercih.get("en_guvenli")] + list(ctx.matches[0].tercih.get("degerli") or [])
     assert all(p is None or p["market"].startswith("MS ") for p in picks)
+
+
+def test_research_template_then_merge_into_report(tmp_path):
+    """İlk çalıştırma araştırma şablonunu yazar; yapay zekâ doldurunca rapor araştırmayı motorlarla birleştirir."""
+    ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00"),
+                          _ref("Legia Warszawa", "Pogoń Szczecin", "2026-12-11T19:30:00+00:00")])
+    stages = [("mac_listesi", G.st_mac_listesi), ("kapanis", G.st_kapanis), ("arastirma", G.st_arastirma)]
+    done = G.run_stages(ctx, stages, log=lambda *_: None)
+    assert done[-1].status == "atlandı"
+    report = G.st_rapor(ctx, done)
+    tpl_path = report.parent / "arastirma.json"
+    tpl = json.loads(tpl_path.read_text(encoding="utf-8"))
+    assert [e["id"] for e in tpl["maclar"]] == ["2230-legia-warszawa-pogon-szczecin", "2300-elche-cf-sevilla"]
+    assert set(tpl["maclar"][0]["arastirma"]) == set(G.ARASTIRMA_BASLIKLARI) and "MS 1 %" in tpl["maclar"][0]["motor"]
+    assert "Web araştırması eksik maçlar (2/2)" in report.read_text(encoding="utf-8")
+
+    legia = tpl["maclar"][0]
+    legia["arastirma"] = {k: "bulunamadı" for k in G.ARASTIRMA_BASLIKLARI}
+    legia["arastirma"]["form"] = "Son 5: G G B M G"
+    legia["yorum"] = "Araştırma ev sahibini destekliyor."
+    legia["kaynaklar"] = ["Ekstraklasa - ekstraklasa.org - 11.12"]
+    tpl["maclar"][1]["mac"] = "Elche - Sevilla FC"  # yazım farkı: ad benzerliğiyle yine eşleşir
+    tpl["maclar"][1]["id"] = "eski-kimlik"
+    tpl["maclar"][1]["arastirma"]["hakem"] = "bulunamadı"
+    tpl_path.write_text(json.dumps(tpl, ensure_ascii=False), encoding="utf-8")
+
+    ctx2 = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00"),
+                           _ref("Legia Warszawa", "Pogoń Szczecin", "2026-12-11T19:30:00+00:00")])
+    done2 = G.run_stages(ctx2, stages, log=lambda *_: None)
+    assert done2[-1].status == "tamam" and done2[-1].note.startswith("tam 1, eksik başlıklı 1")
+    text = G.st_rapor(ctx2, done2).read_text(encoding="utf-8")
+    assert f"- Araştırma ({len(G.ARASTIRMA_BASLIKLARI)} başlığın 1 tanesinde bilgi bulundu):" in text
+    assert "  - Güncel form: Son 5: G G B M G" in text and "Araştırma yorumu: Araştırma ev sahibini" in text
+    assert "Web araştırması eksik maçlar (1/2): Elche CF - Sevilla" in text
+    # doldurulmuş araştırma korunur, yeni maç eklenmediği için dosyaya dokunulmaz
+    kept = json.loads(tpl_path.read_text(encoding="utf-8"))
+    assert kept["maclar"][0]["arastirma"]["form"] == "Son 5: G G B M G" and len(kept["maclar"]) == 2
+
+
+def test_research_file_never_overwritten_when_corrupt(tmp_path):
+    ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00")])
+    (tmp_path / "out").mkdir()
+    bad = tmp_path / "out" / "arastirma.json"
+    bad.write_text("{yarım", encoding="utf-8")
+    done = G.run_stages(ctx, [("mac_listesi", G.st_mac_listesi), ("arastirma", G.st_arastirma)],
+                        log=lambda *_: None)
+    assert done[-1].status == "hata"
+    G.st_rapor(ctx, done)
+    assert bad.read_text(encoding="utf-8") == "{yarım"
