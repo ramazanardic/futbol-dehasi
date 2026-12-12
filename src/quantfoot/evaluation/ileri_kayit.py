@@ -30,7 +30,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 KINDS = ("pro", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
-         "nesine", "uyari", "mac_onu")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
+         "nesine", "uyari", "mac_onu", "kor_pazar")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
@@ -673,6 +673,7 @@ TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç
 def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     """Haftalık dosyalar (başlama haftası, TSİ) + GENEL.md. Yalnız içerik değiştiyse yazar."""
     from quantfoot.evaluation.ileri_piyasa import render as render_piyasa
+    from quantfoot.evaluation.kor_pazar import render as render_kor
 
     out_dir = Path(out_dir)
     t, s, f, p, c, kd, u, nes = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
@@ -697,7 +698,8 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                       kadro=[x for x in kd if x["id"] in ids]))
     head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
             "`data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: "
-            "`haftalik/`. Aynı anda kaydedilen oran kıyası: [PIYASA.md](PIYASA.md).\n\n")
+            "`haftalik/`. Aynı anda kaydedilen oran kıyası: [PIYASA.md](PIYASA.md). "
+            "Pazar pazar kör test: [KOR_PAZAR.md](KOR_PAZAR.md).\n\n")
     obs, = ledger.read_canonical("mac_onu")
     if obs:
         counts: dict[str, set[str]] = defaultdict(set)
@@ -731,4 +733,6 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     _write(out_dir / "PIYASA.md", render_piyasa(nes, s))
+    broad, = ledger.read_canonical("kor_pazar")
+    _write(out_dir / "KOR_PAZAR.md", render_kor(broad, s))
     return written

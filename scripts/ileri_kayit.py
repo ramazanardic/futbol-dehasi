@@ -61,14 +61,14 @@ STEPS = ("kaydet", "sonuc", "ozet")
 
 def _version() -> str | None:
     sha = os.environ.get("GITHUB_SHA")
-    if sha:
-        return sha[:10]
     try:
         r = subprocess.run(["git", "rev-parse", "--short=10", "HEAD"], cwd=ROOT, capture_output=True, text=True,
                            timeout=10)
-        return r.stdout.strip() or None
+        if r.stdout.strip():
+            return r.stdout.strip()
     except (OSError, subprocess.SubprocessError):
-        return None
+        pass
+    return sha[:10] if sha else None
 
 
 def _match_id(ref: dict) -> str:
@@ -208,8 +208,9 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None,
 
 def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[dict] | None,
            ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None,
-           *, clock=None, bulten_gozlem: dt.datetime | None = None) -> dict[str, int]:
+           *, clock=None, bulten_gozlem: dt.datetime | None = None, stat_forecast=None) -> dict[str, int]:
     from quantfoot.evaluation.ileri_piyasa import verified_at
+    from quantfoot.evaluation.kor_pazar import forecasts as broad_forecasts
     from quantfoot.markets import nesine_deger as nd
     from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import select_picks
@@ -236,8 +237,9 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         last_nes[r["id"]] = r
     stamp = IK.iso(now)
 
-    new_t, new_p, new_s, new_n = [], [], [], []
+    new_t, new_p, new_s, new_n, new_broad = [], [], [], [], []
     ids = {t["id"] for t in existing}
+    broad_ids = {r["id"] for r in ledger.read("kor_pazar")} if clock is not None else set()
     for group, b in _nesine_groups(refs, bulten, now):
         # Kayıt, raporla aynı fiyatı kullanır: taze satır önce (G.head_of). Önceden grubun ilk satırı (kaynak sırası)
         # alınıyordu; sabahki Pinnacle ya da football-data fiyatı taze borsa fiyatının yerine seçim üretiyordu.
@@ -256,7 +258,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             if ko > horizon:
                 continue
             try:
-                kap, yari, _full = _probs(prices["x12"], prices["ou25"], league)
+                kap, yari, _ = _probs(prices["x12"], prices["ou25"], league)
             except ValueError:
                 continue
             mid = _match_id(head)
@@ -272,6 +274,29 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             by_id[mid] = rec
         if IK.utc(rec["kickoff_utc"]) <= now:
             continue
+        # A fixture already in the old report can enter the new ledger only while still upcoming,
+        # with the current (not reconstructed) input prices and a real observation clock.
+        if (clock is not None and fresh and rec["id"] not in broad_ids
+                and ko <= horizon and abs(IK.utc(rec["kickoff_utc"]) - ko) <= dt.timedelta(minutes=5)):
+            goal_seen = prices.get("ou25_fetched_utc")
+            if prices["ou25"] is None or (goal_seen and dt.timedelta(0) <= now - IK.utc(goal_seen)
+                                           <= dt.timedelta(hours=G.TAZE_FIYAT_SA)):
+                try:
+                    _, wide_half, wide_full = _probs(prices["x12"], prices["ou25"], league)
+                except ValueError:
+                    wide_half, wide_full = {}, {}
+                if wide_half or wide_full:
+                    broad = broad_forecasts(prices["x12"], prices["ou25"], league, wide_full, wide_half)
+                    if stat_forecast is not None and league:
+                        context = stat_forecast(rec["home"], rec["away"], league, prices["x12"], prices["ou25"])
+                        if context:
+                            broad["Korner/Kart"] = context
+                    new_broad.append({
+                        "id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, "surum": version,
+                        "model_kickoff_utc": IK.iso(ko), "fetched_utc": prices["fetched_utc"],
+                        "ou25_fetched_utc": goal_seen, "markets": broad,
+                    })
+                    broad_ids.add(rec["id"])
         obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **_latest_prices(group, now)}
         prev = last_price.get(rec["id"])
         if prev is None or any(prev.get(k) != obs[k] for k in ("kaynak", "fetched_utc", "x12", "ou25", "ou25_source", "ou25_fetched_utc")):
@@ -336,15 +361,22 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                           "ev": p.edge, "keskin": prices["kaynak"]})
     if clock is not None:
         finished = clock()
-        for batch in (new_t, new_p, new_s, new_n):
-            batch[:] = [row for row in batch if finished < IK.utc(row["kickoff_utc"])]
+        for batch in (new_t, new_p, new_s, new_n, new_broad):
+            batch[:] = [row for row in batch
+                        if finished < min(IK.utc(row["kickoff_utc"]),
+                                          IK.utc(row.get("model_kickoff_utc", row["kickoff_utc"])))]
             for row in batch:
                 row["kayit_utc"] = IK.iso(finished)
+        new_broad[:] = [row for row in new_broad
+                        if all(dt.timedelta(0) <= finished - IK.utc(row[key]) <= dt.timedelta(hours=2)
+                               for key in ("fetched_utc", "ou25_fetched_utc") if row.get(key))]
     ledger.append("tahminler", new_t)
     ledger.append("fiyatlar", new_p)
     ledger.append("secimler", new_s)
     ledger.append("nesine", new_n)
-    return {"yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s), "nesine_oran": len(new_n),
+    ledger.append("kor_pazar", new_broad, month_of=lambda r: IK.utc(r["kickoff_utc"]).astimezone(IK.TSI).date().isoformat())
+
+    return {"yeni_tahmin": len(new_t), "fiyat": len(new_p), "secim": len(new_s), "nesine_oran": len(new_n), "kor_pazar": len(new_broad),
             "nesine_yari": sum(1 for r in new_n if any(k.startswith("İY") for k in r["oranlar"]))}
 
 
@@ -449,15 +481,24 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         if ev is None:
             continue
         try:
-            got = _final_scores(fetch_event(ev["id"]))
+            observed = fetch_event(ev["id"])
+            got = _final_scores(observed)
         except Exception:  # noqa: BLE001 - tek maçın hatası diğerlerini durdurmaz
             continue
         if got is None:
             continue
         ft, ht, status = got
+        from quantfoot.data.arsiv import espn_score_status
+        from quantfoot.evaluation.settlement import stats_from
+
+        details = {}
+        if espn_score_status(status) == "FT":
+            counts = {k: v for k, v in stats_from(observed).items() if v is not None and max(v) <= 40}
+            if counts:
+                details = {"stats": {**counts, "status": status, "stats_regulation": True}}
         rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"], "kayit_utc": IK.iso(now), "ft": ft, "ht": ht,
                      "durum": status, "espn_event": ev["id"], "espn_ev": ev["home_names"][0],
-                     "espn_dep": ev["away_names"][0]})
+                     "espn_dep": ev["away_names"][0], **details})
     stats["sonuc"] = ledger.append("sonuclar", rows)
     return stats
 
@@ -503,8 +544,17 @@ def main(argv: list[str] | None = None) -> int:
                 run["nesine_yari_mac"] = sum(1 for b in bulten if b.get("yari_odds"))
             from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
-            run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version(),
-                              dislanan_ligler(args.rapor / "lig_karnesi.json"), bulten_gozlem=bulten_gozlem,
+            stat_forecast = None
+            if not args.simdi:
+                from quantfoot.evaluation.kor_pazar import corner_card_forecaster
+
+                try:
+                    stat_forecast = corner_card_forecaster(ROOT / "data/matches.csv", now.date())
+                except (OSError, ValueError, ImportError) as exc:
+                    run["korner_kart_durum"] = f"{type(exc).__name__}: {exc}"
+                    print(f"::warning::Korner/kart kör kaydı bu turda atlandı: {exc}")
+            run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version(), stat_forecast=stat_forecast,
+                              dislanan=dislanan_ligler(args.rapor / "lig_karnesi.json"), bulten_gozlem=bulten_gozlem,
                               clock=None if args.simdi else lambda: dt.datetime.now(dt.timezone.utc)))
             if not args.simdi:
                 from quantfoot.evaluation.pro_forward import record
