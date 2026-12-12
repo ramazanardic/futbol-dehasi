@@ -75,6 +75,9 @@ def test_league_forecast_routes_priced_fixtures_to_kapanis():
     assert out["kapanis_count"] == 1
     kap = by_home["A"]
     assert kap["engine"] == ENGINE_NAME
+    assert kap["engine_sources"]["ht_ft"] == "Yarı Motoru"
+    assert kap["engine_sources"]["uncertainty"] == om.FIRST_ENGINE_NAME
+    assert by_home["C"]["engine_sources"]["ht_ft"] == om.FIRST_ENGINE_NAME
     fair = devig_power_batch(np.array([[1.80, 3.70, 4.60]]))[0]
     assert kap["1x2"]["home"] == pytest.approx(fair[0], abs=1e-9)
     assert kap["over_under"]["2.5"]["over"] == pytest.approx(1 / 1.85, abs=1e-3)

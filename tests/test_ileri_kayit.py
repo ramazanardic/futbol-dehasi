@@ -289,3 +289,35 @@ def test_clv_needs_closing_price_seen_after_the_pick():
     assert IK.settle_picks([pick], t, [], [old])[0]["clv"] is None
     clv = IK.settle_picks([pick], t, [], [old, fresh])[0]["clv"]
     assert clv is not None and abs(clv - (2.1 * 0.5 - 1)) < 1e-9
+
+
+def test_second_half_uses_score_difference_and_full_precision(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten())
+    [t] = led.read("tahminler")
+    assert sum(t["yari"][k] for k in ("2Y 1", "2Y X", "2Y 2")) == pytest.approx(1, abs=0.0002)
+    assert IK.outcome("2Y 2", [3, 2], [3, 0])
+    assert IK.outcome("2Y X", [2, 1], [1, 0])
+    assert IK.outcome("2Y 1", [1, 1], None) is None
+    assert IK.outcome("2Y X", [1, 1], [2, 0]) is None
+    _, half, full = S._probs([2.1, 3.6, 3.7], [1.9, 1.9], None)
+    row = S.nesine_row({}, {"2Y X": 3, "İY 1.5 Alt": 2}, full, half, None)
+    assert row["motor_p"]["2Y X"] == half["2Y X"]
+    assert row["ev"]["İY 1.5 Alt"] == round(2 * half["İY 1.5 Alt"] - 1, 4)
+
+
+def test_benchmark_uses_only_common_fixtures():
+    t = {"kapanis": {"MS 1": .8, "MS X": .1, "MS 2": .1}}
+    rows = [IK.Joined(t, {"ft": [1, 0]}, {"x12": [2, 3, 4]}), IK.Joined(t, {"ft": [0, 1]}, None)]
+    [score] = IK.market_scores(rows)
+    assert score["motor"]["n"] == 2
+    assert score["eslesen_motor"]["n"] == score["kapanis_piyasa"]["n"] == 1
+    assert score["eslesen_motor"]["isabet"] == 1
+    assert score["motor"]["isabet"] == .5
+
+
+def test_odds_band_excludes_upper_boundary_and_pending_profit():
+    pick = {"tur": "test", "kar": .8, "tuttu": True, "oran": 1.8, "clv": None}
+    lines = IK._pick_section([pick, {**pick, "oran": 5, "kar": -1, "tuttu": False},
+                              {**pick, "oran": 2, "kar": None, "clv": .02}])
+    assert "| test | 1 | %100.0 | +%80.0 | 1 | +%2.00 |" in lines

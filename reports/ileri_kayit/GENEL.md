@@ -10,22 +10,22 @@ Kayıtlı maç: 226, sonucu doğrulanan: 34, sonuç bekleyen ya da ESPN'de bulun
 
 ## Pazar bazında isabet ve kalibrasyon
 
-Motor: ilk kayıt anındaki Kapanış/Yarı Motoru. Kapanış piyasası: başlamadan önceki son keskin fiyatın marjsız hâli (motor bunu geçebiliyor mu?). Log-loss ve Brier düşük olan iyidir.
+İlk kayıtlar kullanılır. Pro Engine tahminleri bu deftere kaydedilmez. Yarı Motoru, Kapanış Motoru’nun skor dağılımını kullanır. Son iki sütun yalnızca her iki tarafta da fiyat veya tahmin bulunan aynı maçları karşılaştırır. Brier ve log-loss için düşük değer daha iyidir.
 
-| Pazar | Maç | İsabet | Brier | Log-loss | Kapanış piyasası log-loss |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MS (1X2) | 34 | %47.1 ±16.8 | 0.602 | 1.003 | 1.003 (n 34) |
-| 1.5 Alt/Üst | 34 | %91.2 ±9.5 | 0.163 | 0.303 | - |
-| 2.5 Alt/Üst | 34 | %73.5 ±14.8 | 0.423 | 0.610 | 0.603 (n 34) |
-| 3.5 Alt/Üst | 34 | %55.9 ±16.7 | 0.558 | 0.756 | - |
-| KG | 34 | %61.8 ±16.3 | 0.456 | 0.647 | - |
-| Ev 1.5 Üst | 34 | %70.6 ±15.3 | 0.395 | 0.583 | - |
-| Dep 1.5 Üst | 34 | %58.8 ±16.5 | 0.521 | 0.716 | - |
-| İY (1X2) | 34 | %47.1 ±16.8 | 0.599 | 0.982 | - |
-| İY/MS | 34 | %44.1 ±16.7 | 0.758 | 1.789 | - |
-| İY 1.5 Üst | 34 | %47.1 ±16.8 | 0.555 | 0.749 | - |
-| 2Y 1.5 Üst | 34 | %50.0 ±16.8 | 0.500 | 0.693 | - |
-| İki Yarıda KG | 34 | %85.3 ±11.9 | 0.264 | 0.459 | - |
+| Motor | Pazar | Maç | İsabet | Brier | Log-loss | Ortak maç | Ortak log-loss (motor / piyasa) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kapanış | MS (1X2) | 34 | %47.1 ±16.8 | 0.602 | 1.003 | 34 | 1.003 / 1.003 |
+| Kapanış | 1.5 Alt/Üst | 34 | %91.2 ±9.5 | 0.163 | 0.303 | - | - |
+| Kapanış | 2.5 Alt/Üst | 34 | %73.5 ±14.8 | 0.423 | 0.610 | 34 | 0.610 / 0.603 |
+| Kapanış | 3.5 Alt/Üst | 34 | %55.9 ±16.7 | 0.558 | 0.756 | - | - |
+| Kapanış | KG | 34 | %61.8 ±16.3 | 0.456 | 0.647 | - | - |
+| Kapanış | Ev 1.5 Üst | 34 | %70.6 ±15.3 | 0.395 | 0.583 | - | - |
+| Kapanış | Dep 1.5 Üst | 34 | %58.8 ±16.5 | 0.521 | 0.716 | - | - |
+| Yarı | İY (1X2) | 34 | %47.1 ±16.8 | 0.599 | 0.982 | - | - |
+| Yarı | İY/MS | 34 | %44.1 ±16.7 | 0.758 | 1.789 | - | - |
+| Yarı | İY 1.5 Üst | 34 | %47.1 ±16.8 | 0.555 | 0.749 | - | - |
+| Yarı | 2Y 1.5 Üst | 34 | %50.0 ±16.8 | 0.500 | 0.693 | - | - |
+| Yarı | İki Yarıda KG | 34 | %85.3 ±11.9 | 0.264 | 0.459 | - | - |
 
 ### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %3.6)
 
@@ -68,6 +68,16 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 | Maç başına en güvenli tercih (Pas, oynanmaz) | 105 | 31 | 17 | 1.81 | -5.16 | −%16.6 ±27.2 | −%18.54 ±0.98 (n 79) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
+
+### 1,80 dahil, 5,00 hariç seçimler
+
+Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI yalnız sonuçlanan seçimleri, CLV ise sonraki fiyatı bulunan seçimleri kapsar. Az sayıda seçimden kalıcı avantaj çıkarılamaz.
+
+| Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Değer listesi (Nesine > keskin adil) | 0 | - | - | 1 | −%29.50 |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 1 | %0.0 | −%100.0 | 9 | −%21.51 |
+| Motor değerli seçimi (≥ %3 avantaj) | 0 | - | - | 1 | −%29.50 |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
 

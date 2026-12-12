@@ -37,7 +37,7 @@ HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 KAPANIS_KEYS = ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst", "3.5 Üst", "KG Var", "Ev 1.5 Üst", "Dep 1.5 Üst")
 # İY ve 2Y skoru: 0..3 her taraf + "Diğer" (Yarı Motoru'nun yazdığı 17 hücre; tümü olmadan ölçülmez).
 HALF_SCORE_CELLS = tuple(f"{x}-{y}" for x in range(4) for y in range(4)) + ("Diğer",)
-YARI_KEYS = ("İY 1", "İY X", "İY 2", *(f"İY/MS {x}" for x in HTFT), "İY 1.5 Üst", "2Y 1.5 Üst",
+YARI_KEYS = ("2Y 1", "2Y X", "2Y 2", "İY 1", "İY X", "İY 2", *(f"İY/MS {x}" for x in HTFT), "İY 1.5 Üst", "2Y 1.5 Üst",
              "İki Yarıda KG Var", "5.5 Üst", "6.5 Üst", *(f"İY Skor {c}" for c in HALF_SCORE_CELLS),
              *(f"2Y Skor {c}" for c in HALF_SCORE_CELLS))
 
@@ -51,6 +51,7 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("Ev 1.5 Üst", "kapanis", ("Ev 1.5 Üst",)),
     ("Dep 1.5 Üst", "kapanis", ("Dep 1.5 Üst",)),
     ("İY (1X2)", "yari", ("İY 1", "İY X", "İY 2")),
+    ("2Y (1X2)", "yari", ("2Y 1", "2Y X", "2Y 2")),
     ("İY/MS", "yari", tuple(f"İY/MS {x}" for x in HTFT)),
     ("İY 1.5 Üst", "yari", ("İY 1.5 Üst",)),
     ("2Y 1.5 Üst", "yari", ("2Y 1.5 Üst",)),
@@ -173,6 +174,8 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
         return None
     if m in ("İY 1", "İY X", "İY 2"):
         return _res(h1, a1) == {"1": "1", "X": "0", "2": "2"}[m[-1]]
+    if m in ("2Y 1", "2Y X", "2Y 2"):
+        return _res(h2, a2) == {"1": "1", "X": "0", "2": "2"}[m[-1]]
     if m.startswith("İY/MS "):
         return m[6:] == f"{_res(h1, a1)}/{_res(h, a)}"
     if m == "İY 1.5 Üst":
@@ -307,7 +310,7 @@ def market_scores(rows: Sequence[Joined]) -> list[dict[str, Any]]:
     """Pazar grubu başına motor puanı; MS ve 2.5 için kapanış piyasası kıyası."""
     out = []
     for name, field, keys in GROUPS:
-        motor, market = Score(), Score()
+        motor, paired, market = Score(), Score(), Score()
         for j in rows:
             vec = _vector(j.tahmin.get(field) or {}, keys)
             k = _index(keys, j.ft, j.ht)
@@ -318,9 +321,12 @@ def market_scores(rows: Sequence[Joined]) -> list[dict[str, Any]]:
                 fair = fair_from_prices(j.kapanis_fiyat)
                 mv = _vector(fair, keys)
                 if mv is not None:
+                    paired.add(vec, k)
                     market.add(mv, k)
         if motor.n:
-            out.append({"pazar": name, "motor": motor.row(), "kapanis_piyasa": market.row() if market.n else None})
+            out.append({"pazar": name, "kaynak": field, "motor": motor.row(),
+                        "eslesen_motor": paired.row() if paired.n else None,
+                        "kapanis_piyasa": market.row() if market.n else None})
     return out
 
 
@@ -534,15 +540,18 @@ def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
 
 def _market_section(rows: Sequence[Joined]) -> list[str]:
     lines = ["## Pazar bazında isabet ve kalibrasyon", "",
-              "Motor: ilk kayıt anındaki Kapanış/Yarı Motoru. Kapanış piyasası: başlamadan önceki son keskin fiyatın "
-              "marjsız hâli (motor bunu geçebiliyor mu?). Log-loss ve Brier düşük olan iyidir.", "",
-              "| Pazar | Maç | İsabet | Brier | Log-loss | Kapanış piyasası log-loss |",
-              "| --- | ---: | ---: | ---: | ---: | ---: |"]
+              "İlk kayıtlar kullanılır. Pro Engine tahminleri bu deftere kaydedilmez. "
+              "Yarı Motoru, Kapanış Motoru’nun skor dağılımını kullanır. "
+              "Son iki sütun yalnızca her iki tarafta da fiyat veya tahmin bulunan aynı maçları karşılaştırır. "
+              "Brier ve log-loss için düşük değer daha iyidir.", "",
+              "| Motor | Pazar | Maç | İsabet | Brier | Log-loss | Ortak maç | Ortak log-loss (motor / piyasa) |",
+              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for s in market_scores(rows):
-        m, k = s["motor"], s["kapanis_piyasa"]
-        bench = f"{_f(k['logloss'])} (n {k['n']})" if k else "-"
-        lines.append(f"| {s['pazar']} | {m['n']} | {_pct(m['isabet'])} ±{_pct(m['isabet_ci'])[1:]} | "
-                     f"{_f(m['brier'])} | {_f(m['logloss'])} | {bench} |")
+        m, k, paired = s["motor"], s["kapanis_piyasa"], s["eslesen_motor"]
+        source = "Kapanış" if s["kaynak"] == "kapanis" else "Yarı"
+        bench = f"{_f(paired['logloss'])} / {_f(k['logloss'])}" if k else "-"
+        lines.append(f"| {source} | {s['pazar']} | {m['n']} | {_pct(m['isabet'])} ±{_pct(m['isabet_ci'])[1:]} | "
+                     f"{_f(m['brier'])} | {_f(m['logloss'])} | {k['n'] if k else '-'} | {bench} |")
     lines.append("")
     for label, keys in (("MS (her seçim ayrı)", ("MS 1", "MS X", "MS 2")), ("2.5 Üst", ("2.5 Üst",)),
                         ("KG Var", ("KG Var",))):
@@ -571,6 +580,20 @@ def _pick_section(picks: Sequence[Mapping[str, Any]]) -> list[str]:
             lines.append(f"| {TUR_ADI.get(r['tur'], r['tur'])} | {r['secim']} | {r['sonuclanan']} | {r['tutan']} | "
                          f"{_f(r['ort_oran'], 2)} | {r['kar']:+.2f} | {roi} | {clv} (n {r['clv_n']}) |")
         lines.append("")
+        band = pick_summary([p for p in picks if 1.80 <= float(p["oran"]) < 5.00])
+        if band:
+            lines += ["### 1,80 dahil, 5,00 hariç seçimler", "",
+                      "Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. "
+                      "İsabet ve ROI yalnız sonuçlanan seçimleri, CLV ise sonraki fiyatı bulunan seçimleri kapsar. "
+                      "Az sayıda seçimden kalıcı avantaj çıkarılamaz.", "",
+                      "| Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |",
+                      "| --- | ---: | ---: | ---: | ---: | ---: |"]
+            for r in band:
+                n = r["sonuclanan"]
+                acc = _pct(r["tutan"] / n) if n else "-"
+                lines.append(f"| {TUR_ADI.get(r['tur'], r['tur'])} | {n} | {acc} | {_signed_pct(r.get('roi'))} | "
+                             f"{r['clv_n']} | {_signed_pct(r['clv'], 2)} |")
+            lines.append("")
         small = [r for r in pick_summary(picks) if r["sonuclanan"] < SMALL_BETS]
         if small:
             lines += [f"> Sonuçlanan seçim {SMALL_BETS}'den az olan türlerde ROI tamamen şansa açık; "

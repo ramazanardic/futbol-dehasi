@@ -100,13 +100,13 @@ def _latest_prices(group: list[dict]) -> dict[str, Any]:
 
 
 def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
-    """(saklanacak Kapanış, saklanacak Yarı, seçim için tam Kapanış) olasılıkları."""
+    """(saklanacak Kapanış, tam Yarı, seçim için tam Kapanış) olasılıkları."""
     from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import predict_from_odds
 
     full = G._result_only(predict_from_odds(x12, ou25), ou25)
     yari = G._result_only(ym.predict_from_odds(x12, ou25, division=league), ou25)
-    return IK.slim(full, IK.KAPANIS_KEYS), IK.slim(yari, IK.YARI_KEYS), full
+    return IK.slim(full, IK.KAPANIS_KEYS), yari, full
 
 
 def _find_record(group: list[dict], candidates: list[dict]) -> dict | None:
@@ -205,7 +205,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             ids.add(mid)
             rec = {"id": mid, "kayit_utc": stamp, "kickoff_utc": IK.iso(ko), "home": str(head["home"]),
                    "away": str(head["away"]), "lig": league, "kaynaklar": sorted({str(r.get("source")) for r in group}),
-                   **prices, "kapanis": kap, "yari": yari, "surum": version,
+                   **prices, "kapanis": kap, "yari": IK.slim(yari, IK.YARI_KEYS), "surum": version,
                    "not": None if prices["ou25"] else "2.5 fiyatı yok: yalnız sonuç pazarları"}
             new_t.append(rec)
             live.append(rec)
@@ -275,10 +275,10 @@ def nesine_row(base: dict, oranlar: dict[str, float], full: dict, yari: dict, mt
     ``ev`` = Nesine oranı × motor olasılığı − 1; pozitif olan seçim motora göre değerli."""
     motor_p, adil, ev = {}, {}, {}
     for k, o in oranlar.items():
-        p = (yari if k.startswith("İY") else full).get(k)
+        p = (yari if k.startswith(("İY", "2Y ", "İki Yarıda ")) else full).get(k)
         if p is None or not p > 0:
             continue
-        motor_p[k] = round(float(p), 4)
+        motor_p[k] = float(p)
         adil[k] = round(1.0 / float(p), 2)
         ev[k] = round(o * float(p) - 1.0, 4)
     return {**base, "oranlar": oranlar, "motor_p": motor_p, "adil_oran": adil, "ev": ev,

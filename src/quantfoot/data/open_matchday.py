@@ -909,6 +909,12 @@ def forecast_from_league_data(
                 else None,
                 "forecast": {
                     **shown,
+                    "engine_sources": {
+                        "1x2": shown["engine"],
+                        "ht_ft": "Yarı Motoru" if kap is not None else FIRST_ENGINE_NAME,
+                        "model_components": FIRST_ENGINE_NAME,
+                        "uncertainty": FIRST_ENGINE_NAME,
+                    },
                     "fundamental_1x2": pred["fundamental_1x2"],
                     "model_components": pred["model_components"],
                     "ensemble_weights_used": pred["ensemble_weights_used"],

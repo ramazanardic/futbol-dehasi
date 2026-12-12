@@ -74,7 +74,7 @@ FD_CODE = re.compile(r"^(?:[A-Z]{1,3}\d{0,2}|[A-Z]{3})$")  # football-data lig k
 
 KAPANIS_SHOW = ("MS 1", "MS X", "MS 2", "2.5 Üst", "2.5 Alt", "3.5 Üst", "KG Var", "KG Yok", "Ev 1.5 Üst",
                 "Dep 1.5 Üst")
-YARI_SHOW = ("İY 1", "İY X", "İY 2", "İY 1.5 Üst", "2Y 1.5 Üst", "İki Yarıda KG Var")
+YARI_SHOW = ("İY 1", "İY X", "İY 2", "2Y 1", "2Y X", "2Y 2", "İY 1.5 Üst", "2Y 1.5 Üst", "İki Yarıda KG Var")
 KORNER_SHOW = ("Korner 8.5 Üst", "Korner 9.5 Üst", "Korner 10.5 Üst", "Kart 3.5 Üst", "Kart 4.5 Üst")
 # Yapay zekânın her maç için web'de araştırdığı başlıklar (AGENTS.md). Sıra rapordaki sıradır.
 ARASTIRMA_BASLIKLARI: dict[str, tuple[str, str]] = {
