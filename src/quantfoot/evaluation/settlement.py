@@ -520,6 +520,10 @@ def parse_espn_score_evidence(data: dict, event_id: str | None = None) -> dict:
     rec.update(completed=True, ht=list(half) if half is not None else None, ft90=list(ft), ht_evidence=evidence)
     if phase == "FT":
         rec.update(parse_espn_boxscore(data))
+        from quantfoot.data.espn_prior_features import read_completed_features
+
+        if features := read_completed_features(data, competitors, rec.get("shots")):
+            rec["prior_performance"] = features
     return rec
 
 
@@ -535,6 +539,9 @@ def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 1
             if r.status_code != 200:
                 continue
             result = parse_espn_score_evidence(r.json(), event_id)
+            if result.get("prior_performance"):
+                result["prior_performance_seen_utc"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+                result["prior_performance_event_id"] = str(event_id)
             if (result.get("completed") or result.get("result_conflict")
                     or result.get("status") not in (None, "FT", "AET", "PEN")):
                 return result  # never override a known non-final or contradictory status
