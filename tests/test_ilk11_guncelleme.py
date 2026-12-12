@@ -222,3 +222,12 @@ def test_bekleyen_counts_without_network(tmp_path, capsys):
     assert capsys.readouterr().out.strip() == "1"
     assert mod.main(["--kok", str(led.root), "--bekleyen"], now=far) == 1
     assert capsys.readouterr().out.strip() == "0"
+
+
+def test_kadro_scores_exclude_late_and_unverifiable_updates():
+    base = dict(kickoff_utc="2026-12-11T20:00:00Z", uygulandi=True)
+    rows = [dict(base, id=str(i), kayit_utc=stamp) for i, stamp in enumerate([
+        "2026-12-11T22:59:59+03:00", "2026-12-11T20:00:00Z", "2026-12-11T20:00:01Z", None])]
+    result = IK.kadro_scores(rows, [])
+    assert result["kayit"] == result["uygulanan"] == 1
+    assert result["haric"] == 3

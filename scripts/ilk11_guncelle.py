@@ -221,6 +221,7 @@ def describe(row: dict) -> list[str]:
 # ------------------------------------------------------------------------------------------------ çalışma
 def run_once(args, espn: Espn | None = None, now: dt.datetime | None = None,
              load_refs: Callable[[], list[dict] | None] | None = None) -> list[dict]:
+    fixed_now = now
     now = now or dt.datetime.now(dt.timezone.utc)
     if getattr(args, "git_pull", False):
         import subprocess
@@ -246,6 +247,7 @@ def run_once(args, espn: Espn | None = None, now: dt.datetime | None = None,
             print(f"{rec['home']} - {rec['away']}: atlandı ({exc})", file=sys.stderr)
             continue
         if row is not None:
+            row["kayit_utc"] = IK.iso(fixed_now or dt.datetime.now(dt.timezone.utc))
             rows.append(row)
     waiting = len(todo) - len(rows)
     print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: {len(todo)} maç bakıldı, ilk 11'i açıklanan {len(rows)}, "

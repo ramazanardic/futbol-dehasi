@@ -11,6 +11,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.markets.devig import devig  # noqa: E402
 from quantfoot.models.season_market_form import SeasonMarketForm  # noqa: E402
 
+from quantfoot.models.pi_ratings import PiRatingsModel
+from quantfoot.models.kapanis_motoru import MIN_EDGE, MAX_EDGE
+
 BANDS = [(1, 1.8), (1.8, 2.5), (2.5, 3.5), (3.5, 5), (5, np.inf)]
 
 
@@ -28,28 +31,38 @@ def evaluate(folder, as_of):
         if frame.duplicated(["day", "HomeTeam", "AwayTeam"]).any():
             raise ValueError(f"Conflicting fixture rows: {path}")
         model = SeasonMarketForm()
+        ratings = PiRatingsModel()
         for day, batch in frame.groupby("day", sort=True):
             updates = []
+            results = []
             for row in batch.to_dict("records"):
+                home, away = row["HomeTeam"], row["AwayTeam"]
                 result = row.get("FTR")
+                if result in ("H", "D", "A") and pd.notna(row.get("FTHG")) and pd.notna(row.get("FTAG")):
+                    results.append((home, away, row["FTHG"], row["FTAG"]))
                 avg = quotes(row, "Avg")
                 if result not in ("H", "D", "A") or avg is None:
                     continue
-                home, away = row["HomeTeam"], row["AwayTeam"]
                 market, anchor, form = model.predict(home, away, day, avg, quotes(row, "BFE"))
                 y = "HDA".index(result)
                 updates.append((home, away, day, anchor, y))
                 offered = quotes(row, "B365")
                 if offered is None:
                     continue
+                independent = ratings.predict_match(home, away)["1x2"]
+                pi = np.array([independent[key] for key in ("home", "draw", "away")])
+                blend = market ** 0.90 * pi ** 0.10
+                blend /= blend.sum()
                 closing = quotes(row, "AvgC")
                 closing_p = devig(closing, method="power").probabilities if closing is not None else [np.nan] * 3
                 for side, price in enumerate(offered):
                     records.append((day, path.stem, home, away, side, price, float(side == y),
-                                    market[side], anchor[side], form[side], closing_p[side]))
+                                    market[side], anchor[side], form[side], closing_p[side], pi[side], blend[side]))
+            for result_row in results:
+                ratings.update(*result_row)
             for update in updates:
                 model.observe(*update)
-    return pd.DataFrame(records, columns="day league home away side price win market anchor form closing".split())
+    return pd.DataFrame(records, columns="day league home away side price win market anchor form closing pi blend".split())
 
 
 def weekly_interval(rows, values):
@@ -68,7 +81,7 @@ def report(frame, split):
     if frame.empty:
         raise ValueError("No eligible completed fixtures")
     lines = ["# 2026/27 maç sonu 1X2 oran karnesi", "",
-             f"{frame.day.min()} – {frame.day.max()} · {len(frame)//3} maç · {frame.league.nunique()} lig.",
+             f"{frame.day.min()} – {frame.day.max()} · {len(frame)//3} maç · {frame.league.nunique()} lig. Son dönem {split} tarihinde başlar.",
              "", "Oran bantları Bet365 açılış fiyatıdır (alt sınır dahil). Piyasa kıyası marjı temizlenmiş "
              "ortalama açılıştır. Konsensüs bunu varsa Betfair Exchange açılışıyla eşit log ağırlığında birleştirir. "
              "Form adayı geçmiş maçların beklenenden sapmasını kullanır (60 günlük yarı ömür, 20 maçlık öncül). "
@@ -103,6 +116,32 @@ def report(frame, split):
             lines.append(f"| {name} | {len(picks)} | {picks.win.mean():.1%} | {pnl.mean():+.1%} | "
                          f"{weekly_interval(picks, pnl)} | {closing_label} |")
         lines.append("")
+    lines.extend(["## Bağımsız takım gücü deneyi · 1,80 ≤ oran < 5,00", "",
+                  "Pi reytingi her ligde sezon başında sıfırdan başlar ve sadece önceki günlerin skorlarını kullanır. "
+                  "Karma tahmin, açılış piyasasına %10 Pi ağırlığı ekler (logaritmik havuz). "
+                  "Brier ve piyasa farkı aynı sonuç adaylarından hesaplanır. Getiri için maç başına en fazla bir seçim, "
+                  f"beklenen getiri aralığı [{MIN_EDGE:.0%}, {MAX_EDGE:.0%}). Kapanış yalnızca ölçümde kullanılır.",
+                  "", "| Dönem | Model | Brier | Fark %95 aralık | Seçim | İsabet | Getiri | Kapanış değeri |",
+                  "|---|---|---:|---|---:|---:|---:|---:|"])
+    for label, part in (("İlk", frame[frame.day < split]), ("Son", frame[frame.day >= split])):
+        band = part[part.price.between(1.8, 5, inclusive="left")]
+        if band.empty:
+            continue
+        baseline = (band.market - band.win) ** 2
+        for column, title in (("market", "Piyasa"), ("pi", "Pi"), ("blend", "Karma")):
+            loss = (band[column] - band.win) ** 2
+            interval = weekly_interval(band, loss - baseline) if column != "market" else "—"
+            ranked = band.assign(edge=band.price * band[column] - 1)
+            picks = (ranked[ranked.edge.between(MIN_EDGE, MAX_EDGE, inclusive="left")]
+                     .sort_values(["edge", "side"], ascending=[False, True])
+                     .drop_duplicates(["day", "league", "home", "away"]))
+            metrics = "— | — | —"
+            if len(picks):
+                clv = (picks.price * picks.closing - 1).dropna()
+                closing = f"{clv.mean():+.1%} ({len(clv)})" if len(clv) else "—"
+                metrics = f"{picks.win.mean():.1%} | {(picks.price * picks.win - 1).mean():+.1%} | {closing}"
+            lines.append(f"| {label} | {title} | {loss.mean():.6f} | {interval} | {len(picks)} | {metrics} |")
+    lines.append("")
     lines.append("Brier düşük oldukça olasılıklar daha isabetlidir. Bant isabeti o banttaki tüm sonuçların "
                  "gerçekleşme sıklığıdır. Kısa dönem haftalık aralıklar keşif amaçlıdır. Arşiv açılış "
                  "fiyatlarının eşzamanlı alınabildiği ve işlemin gerçekleştiği doğrulanmamıştır.")

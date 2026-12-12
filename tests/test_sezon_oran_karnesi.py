@@ -33,3 +33,19 @@ def test_score_model_accepts_sliced_match_history():
     model = DiagonalBivariatePoisson().fit(teams, teams[::-1], goals, goals[::-1],
                                            days_ago=goals, home_xg=goals, iterations=1)
     assert model.score_matrix("A", "B").sum() == pytest.approx(1)
+
+
+def test_pi_signal_only_depends_on_previous_days_scores(tmp_path):
+    rows = [dict(Date=day, HomeTeam="A", AwayTeam=team, FTR="H", FTHG=2, FTAG=0,
+                 AvgH=2, AvgD=3, AvgA=4, B365H=2, B365D=3, B365A=4)
+            for day, team in [("01/08/2026", "B"), ("01/08/2026", "C"), ("02/08/2026", "D")]]
+    path = tmp_path / "E0.csv"
+    pd.DataFrame(rows).to_csv(path, index=False)
+    a = evaluate(tmp_path, date(2026, 8, 2))
+    rows[0].update(AvgH=4, AvgA=2)
+    pd.DataFrame(rows).to_csv(path, index=False)
+    b = evaluate(tmp_path, date(2026, 8, 2))
+    np.testing.assert_allclose(a.pi, b.pi)
+    np.testing.assert_allclose(a.pi[:3], a.pi[3:6])
+    assert a.pi[6] > a.pi[0]
+    np.testing.assert_allclose(a.blend.to_numpy().reshape(-1, 3).sum(axis=1), 1)

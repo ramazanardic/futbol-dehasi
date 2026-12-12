@@ -482,10 +482,22 @@ def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
         if x.get("ft") is not None:
             res.setdefault(x["id"], x)
     first: dict[str, dict] = {}
+    excluded = set()
     for k in kadro:
-        first.setdefault(k["id"], k)
+        try:
+            recorded = utc(k.get("kayit_utc"))
+            kickoff = utc(k.get("kickoff_utc"))
+            price = utc(k["fiyat_utc"]) if k.get("fiyat_utc") else recorded
+        except (TypeError, ValueError):
+            excluded.add(k["id"])
+            continue
+        if recorded >= kickoff or price > recorded:
+            excluded.add(k["id"])
+            continue
+        if k["id"] not in first or recorded < utc(first[k["id"]]["kayit_utc"]):
+            first[k["id"]] = k
     applied = [k for k in first.values() if k.get("uygulandi")]
-    out: dict[str, Any] = {"kayit": len(first), "uygulanan": len(applied), "gruplar": []}
+    out: dict[str, Any] = {"kayit": len(first), "haric": len(excluded.difference(first)), "uygulanan": len(applied), "gruplar": []}
     for name, field, keys in KADRO_GROUPS:
         diffs = []
         for k in applied:
@@ -509,7 +521,8 @@ def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
 def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
     ks = kadro_scores(kadro, sonuclar)
     lines = ["## İlk 11 güncellemesi", "",
-             f"İlk 11'i görülen maç: {ks['kayit']}; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli "
+             f"Geç veya zamanı doğrulanamayan {ks['haric']} maç ölçüm dışında. "
+             f"Maç öncesi ilk 11 kaydı olan maç: {ks['kayit']}; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli "
              f"oyuncu eksiği var): {ks['uygulanan']}. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = "
              "güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.", ""]
     if not ks["gruplar"]:

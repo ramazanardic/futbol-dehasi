@@ -1,6 +1,6 @@
 # 2026/27 maç sonu 1X2 oran karnesi
 
-2026-07-31 – 2026-12-09 · 3095 maç · 22 lig.
+2026-07-31 – 2026-12-09 · 3095 maç · 22 lig. Son dönem 2026-11-01 tarihinde başlar.
 
 Oran bantları Bet365 açılış fiyatıdır (alt sınır dahil). Piyasa kıyası marjı temizlenmiş ortalama açılıştır. Konsensüs bunu varsa Betfair Exchange açılışıyla eşit log ağırlığında birleştirir. Form adayı geçmiş maçların beklenenden sapmasını kullanır (60 günlük yarı ömür, 20 maçlık öncül). Aynı günün tüm tahminleri günün sonuçlarından önce üretilir.
 
@@ -37,5 +37,18 @@ Oran bantları Bet365 açılış fiyatıdır (alt sınır dahil). Piyasa kıyas�
 |---|---:|---:|---:|---|---:|
 | Piyasa | 14 | 21.4% | -31.1% | [-1.00000, +0.60667] | +0.3% (14) |
 | Sezon formu | 112 | 29.5% | -18.5% | [-0.58201, +0.17744] | -6.9% (112) |
+
+## Bağımsız takım gücü deneyi · 1,80 ≤ oran < 5,00
+
+Pi reytingi her ligde sezon başında sıfırdan başlar ve sadece önceki günlerin skorlarını kullanır. Karma tahmin, açılış piyasasına %10 Pi ağırlığı ekler (logaritmik havuz). Brier ve piyasa farkı aynı sonuç adaylarından hesaplanır. Getiri için maç başına en fazla bir seçim, beklenen getiri aralığı [4%, 50%). Kapanış yalnızca ölçümde kullanılır.
+
+| Dönem | Model | Brier | Fark %95 aralık | Seçim | İsabet | Getiri | Kapanış değeri |
+|---|---|---:|---|---:|---:|---:|---:|
+| İlk | Piyasa | 0.205809 | — | 0 | — | — | — |
+| İlk | Pi | 0.211668 | [+0.00340, +0.00878] | 1343 | 25.5% | -9.7% | -9.5% (1343) |
+| İlk | Karma | 0.205962 | [-0.00010, +0.00044] | 10 | 20.0% | -9.2% | -3.4% (10) |
+| Son | Piyasa | 0.203799 | — | 2 | 0.0% | -100.0% | -2.2% (2) |
+| Son | Pi | 0.208387 | [+0.00284, +0.00663] | 606 | 25.1% | -11.6% | -10.0% (606) |
+| Son | Karma | 0.203839 | [-0.00015, +0.00027] | 6 | 0.0% | -100.0% | -7.6% (6) |
 
 Brier düşük oldukça olasılıklar daha isabetlidir. Bant isabeti o banttaki tüm sonuçların gerçekleşme sıklığıdır. Kısa dönem haftalık aralıklar keşif amaçlıdır. Arşiv açılış fiyatlarının eşzamanlı alınabildiği ve işlemin gerçekleştiği doğrulanmamıştır.
