@@ -32,7 +32,9 @@ from quantfoot.markets.goal_markets import goal_probability
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
 ROOT = Path(__file__).resolve().parents[3]
 FD_SEASON = ROOT / "data" / "global_odds" / "latest" / "season_2627"
-_ESPN_STAT = {"wonCorners": "corners", "yellowCards": "yellows", "redCards": "reds"}
+ESPN_TEAM_COUNTS = {"totalShots": "shots", "shotsOnTarget": "shots_on_target",
+                    "totalPasses": "total_passes", "accuratePasses": "accurate_passes"}
+_ESPN_STAT = {"wonCorners": "corners", "yellowCards": "yellows", "redCards": "reds", **ESPN_TEAM_COUNTS}
 _IY_CORNER = re.compile(r"^İY Korner (\d+\.5) (Üst|Alt)$")
 _RED_ONLY = re.compile(r"(?:(Ev|Dep) )?Kırmızı Kart (Var|Yok)")
 _STAT_KEYS = ("corners", "corners_ht", "yellows", "reds")
@@ -379,7 +381,7 @@ def settle_selection(
 
 
 def parse_espn_boxscore(payload: dict) -> dict:
-    """Extract [home, away] corner / yellow / red totals from an ESPN summary payload."""
+    """Extract paired team totals from an ESPN summary payload."""
     teams = ((payload or {}).get("boxscore") or {}).get("teams") or []
     sides: dict[str, dict[str, set[int]]] = {"home": {}, "away": {}}
     if not isinstance(teams, list):
@@ -403,7 +405,7 @@ def parse_espn_boxscore(payload: dict) -> dict:
             if (count := _espn_count(raw)) is not None:
                 vals.setdefault(key, set()).add(count)
     out: dict = {}
-    for key in ("corners", "yellows", "reds"):
+    for key in _ESPN_STAT.values():
         home, away = (sides[side].get(key, set()) for side in ("home", "away"))
         if len(home) == len(away) == 1:
             out[key] = [next(iter(home)), next(iter(away))]
