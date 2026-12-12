@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-12T22:03:48+00:00",
+ "started_utc": "2026-12-12T22:33:47+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 27,
-  "smarkets_markets": 2618,
-  "smarkets_contracts": 2987,
-  "smarkets_markets_illiquid": 812,
+  "smarkets_events": 26,
+  "smarkets_markets": 2603,
+  "smarkets_contracts": 2949,
+  "smarkets_markets_illiquid": 784,
   "smarkets_references": 18,
   "matchbook_events": 209,
   "matchbook_references": 23,
@@ -17,29 +17,34 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-10T14:24:21.442772Z",
-   "description": "",
-   "display_order": 10,
+   "created": "2026-12-06T19:06:59.627463Z",
+   "description": null,
+   "display_order": -2,
    "end_date": null,
-   "full_slug": "/sport/football/aruba-division-di-honor/2026/12/12/22-30/sv-river-plate-vs-sv-sporting-aruba",
+   "full_slug": "/sport/football/us-major-league-soccer/2026/12/12/23-30/new-england-revolution-vs-charlotte-fc",
    "hidden": false,
-   "id": "45495132",
-   "inplay_enabled": false,
-   "modified": "2026-12-12T13:36:11.576579Z",
-   "name": "SV River Plate vs SV Sporting Aruba",
-   "parent_id": "45423153",
+   "id": "45487595",
+   "inplay_enabled": true,
+   "modified": "2026-12-12T22:31:39.836869Z",
+   "name": "New England vs Charlotte",
+   "parent_id": "41602473",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "SVR vs. SVS",
-   "slug": "sv-river-plate-vs-sv-sporting-aruba",
-   "special_rules": "",
+   "short_name": "NEW vs. CHA",
+   "slug": "new-england-revolution-vs-charlotte-fc",
+   "special_rules": null,
    "start_date": "2026-12-12",
-   "start_datetime": "2026-12-12T22:30:00Z",
+   "start_datetime": "2026-12-12T23:30:00Z",
    "state": "upcoming",
-   "super_sub_enabled": false,
+   "super_sub_enabled": true,
    "type": "football_match",
    "venue": {
-    "country_code": "ABW",
-    "country_name": "Aruba",
+    "capacity": 66829,
+    "city": "United States of America",
+    "country_code": "USA",
+    "country_name": "United States",
+    "latitude": 42.090944,
+    "longitude": -71.264344,
+    "name": "Gillette Stadium",
     "neutral": false
    }
   },
@@ -75,21 +80,21 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 27,
-   "CORRECT_SCORE | Correct score": 27,
-   "BTTS | Both teams to score": 27,
-   "OVER_UNDER | Over/under 0.5": 27,
-   "OVER_UNDER | Over/under 1.5": 27,
-   "OVER_UNDER | Over/under 2.5": 27,
-   "OVER_UNDER | Over/under 3.5": 27,
-   "OVER_UNDER | Over/under 4.5": 27,
-   "OVER_UNDER | Over/under 5.5": 27,
-   "OVER_UNDER | Over/under 6.5": 27,
-   "WINNER_AND_BTTS | Winner and both teams to score": 27,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 27,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 27,
-   "DOUBLE_CHANCE | Double chance": 27,
-   "WINNER_DNB | Draw No Bet": 27,
+   "WINNER_3_WAY | Full-time result": 26,
+   "CORRECT_SCORE | Correct score": 26,
+   "BTTS | Both teams to score": 26,
+   "OVER_UNDER | Over/under 0.5": 26,
+   "OVER_UNDER | Over/under 1.5": 26,
+   "OVER_UNDER | Over/under 2.5": 26,
+   "OVER_UNDER | Over/under 3.5": 26,
+   "OVER_UNDER | Over/under 4.5": 26,
+   "OVER_UNDER | Over/under 5.5": 26,
+   "OVER_UNDER | Over/under 6.5": 26,
+   "WINNER_AND_BTTS | Winner and both teams to score": 26,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 26,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 26,
+   "DOUBLE_CHANCE | Double chance": 26,
+   "WINNER_DNB | Draw No Bet": 26,
    "HALF_FULL | Half-time/full-time": 25,
    "SCORE_RANGE | Goal range": 25,
    "HIGHEST_SCORING_HALF | Highest scoring half": 25,
@@ -161,30 +166,22 @@
       "quantity": 100838
      },
      {
-      "price": 3817,
-      "quantity": 654964
-     },
-     {
       "price": 3788,
-      "quantity": 5039300
-     },
-     {
-      "price": 3731,
-      "quantity": 2680247
+      "quantity": 8339194
      }
     ],
     "offers": [
      {
       "price": 4032,
-      "quantity": 247269
+      "quantity": 439957
      },
      {
       "price": 4065,
       "quantity": 55982
      },
      {
-      "price": 4132,
-      "quantity": 1303458
+      "price": 4098,
+      "quantity": 4431796
      },
      {
       "price": 4202,
@@ -1081,6 +1078,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-12T22:03:56+00:00",
+ "finished_utc": "2026-12-12T22:33:57+00:00",
  "refresh_status": "published"
 }
