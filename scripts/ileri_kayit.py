@@ -77,9 +77,10 @@ def _match_id(ref: dict) -> str:
 
 
 def _prices(head: dict, group: list[dict]) -> dict[str, Any]:
-    ou = G._ou25(head) or next((G._ou25(r) for r in sorted(group, key=G._rank) if G._ou25(r)), None)
+    ou_ref = head if G._ou25(head) else next((r for r in sorted(group, key=G._rank) if G._ou25(r)), {})
     return {"kaynak": str(head.get("source") or "?"), "fetched_utc": head.get("fetched_utc"),
-            "x12": [round(float(x), 4) for x in head["x12"]], "ou25": ou}
+            "x12": [round(float(x), 4) for x in head["x12"]], "ou25": G._ou25(ou_ref),
+            "ou25_fetched_utc": ou_ref.get("fetched_utc")}
 
 
 def _fetched(ref: dict) -> dt.datetime:
@@ -212,7 +213,9 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None,
 
 
 def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[dict] | None,
-           ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None) -> dict[str, int]:
+           ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None,
+           *, bulten_gozlem: dt.datetime | None = None) -> dict[str, int]:
+    from quantfoot.evaluation.ileri_piyasa import verified_at
     from quantfoot.markets import nesine_deger as nd
     from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import select_picks
@@ -306,8 +309,20 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         except ValueError:
             continue
         oranlar = {**{IK.norm_market(k): float(v) for k, v in (b.get("odds") or {}).items()}, **yari_offered}
-        if (last_nes.get(rec["id"]) or {}).get("oranlar") != oranlar:
-            row = nesine_row(base, oranlar, full, yari, b.get("yari_mtid"))
+        onceki_nes = last_nes.get(rec["id"]) or {}
+        kiyas = {}
+        if bulten_gozlem is not None:
+            measured = dt.datetime.now(dt.timezone.utc)
+            cutoff = min(ko, IK.utc(rec["kickoff_utc"]), IK.utc(b["kickoff_utc"]))
+            if measured >= cutoff:
+                continue
+            kiyas = {"bulten_gozlem_utc": IK.iso(bulten_gozlem), "model_fiyat_utc": prices["fetched_utc"],
+                     "kiyas_utc": IK.iso(measured), "model_fiyat_kaynak": prices["kaynak"],
+                     "model_ou25_kullanildi": prices["ou25"] is not None,
+                     "model_ou25_utc": prices["ou25_fetched_utc"]}
+        yeni_kanit = kiyas and verified_at({**base, **kiyas}) and not verified_at(onceki_nes)
+        if onceki_nes.get("oranlar") != oranlar or yeni_kanit:
+            row = nesine_row({**base, **kiyas}, oranlar, full, yari, b.get("yari_mtid"))
             new_n.append(row)
             last_nes[rec["id"]] = row
         if not fresh:
@@ -475,6 +490,10 @@ def main(argv: list[str] | None = None) -> int:
             catalog: dict[str, int] = {}
             every: list[dict] = []
             bulten, run["nesine"] = load_bulten(args, catalog, every, now=now)
+            bulten_gozlem = (dt.datetime.now(dt.timezone.utc)
+                             if run["nesine"] == "tamam" and not args.bulten and not args.simdi else None)
+            if bulten_gozlem is not None:
+                now = bulten_gozlem
             if run["nesine"] == "tamam":
                 args.rapor.mkdir(parents=True, exist_ok=True)
                 (args.rapor / "son_oranlar.json").write_text(son_oranlar(every, now, args.son_ufuk), encoding="utf-8")
@@ -485,7 +504,7 @@ def main(argv: list[str] | None = None) -> int:
             from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
             run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version(),
-                              dislanan_ligler(args.rapor / "lig_karnesi.json")))
+                              dislanan_ligler(args.rapor / "lig_karnesi.json"), bulten_gozlem=bulten_gozlem))
         except Exception as exc:  # noqa: BLE001
             failed = True
             run["kaydet_hata"] = f"{type(exc).__name__}: {exc}"[:300]

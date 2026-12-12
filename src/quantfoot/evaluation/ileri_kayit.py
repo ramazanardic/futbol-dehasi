@@ -640,9 +640,11 @@ TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç
 
 def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     """Haftalık dosyalar (başlama haftası, TSİ) + GENEL.md. Yalnız içerik değiştiyse yazar."""
+    from quantfoot.evaluation.ileri_piyasa import render as render_piyasa
+
     out_dir = Path(out_dir)
-    t, s, f, p, c, kd, u = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
-                                                "kadro", "uyari")
+    t, s, f, p, c, kd, u, nes = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
+                                                "kadro", "uyari", "nesine")
     p = p + [r for r in u if r.get("id")]  # anlık uyarılar da seçim olarak ölçülür
     weeks: dict[str, list[dict]] = defaultdict(list)
     for row in t:
@@ -663,7 +665,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                       kadro=[x for x in kd if x["id"] in ids]))
     head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
             "`data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: "
-            "`haftalik/`.\n\n")
+            "`haftalik/`. Aynı anda kaydedilen oran kıyası: [PIYASA.md](PIYASA.md).\n\n")
     obs, = ledger.read_canonical("mac_onu")
     if obs:
         counts: dict[str, set[str]] = defaultdict(set)
@@ -678,4 +680,5 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                  "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
+    _write(out_dir / "PIYASA.md", render_piyasa(nes, s))
     return written
