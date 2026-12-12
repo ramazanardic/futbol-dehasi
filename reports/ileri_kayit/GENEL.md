@@ -6,9 +6,9 @@ Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaş
 
 Pro Motoru maç öncesi 1X2 kaydı: 103. Sonuçlanan ortak maç: 0. 
 
-Kayıtlı maç: 383, sonucu doğrulanan: 38, sonuç bekleyen ya da ESPN'de bulunamayan: 345. Seçim: 330.
+Kayıtlı maç: 384, sonucu doğrulanan: 38, sonuç bekleyen ya da ESPN'de bulunamayan: 346. Seçim: 333.
 İlk yarı skoru doğrulanan: 38/38 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 24; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Çalışma: 25; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
 
 > **Örneklem küçük (38 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
@@ -70,7 +70,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 324 | 37 | 21 | 1.78 | -4.62 | −%12.5 ±25.1 | −%18.19 ±0.52 (n 246) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 327 | 37 | 21 | 1.78 | -4.62 | −%12.5 ±25.1 | −%18.17 ±0.51 (n 249) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler
@@ -80,7 +80,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 0 | - | - | 1 | −%29.50 |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 1 | %0.0 | −%100.0 | 42 | −%19.26 |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 1 | %0.0 | −%100.0 | 42 | −%19.29 |
 | Motor değerli seçimi (≥ %3 avantaj) | 0 | - | - | 1 | −%29.50 |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
