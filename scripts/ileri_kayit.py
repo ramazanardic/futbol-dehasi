@@ -293,8 +293,11 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                             broad["Korner/Kart"] = context
                     new_broad.append({
                         "id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, "surum": version,
-                        "model_kickoff_utc": IK.iso(ko), "fetched_utc": prices["fetched_utc"],
-                        "ou25_fetched_utc": goal_seen, "markets": broad,
+                        "model_kickoff_utc": IK.iso(ko),
+                        # Freeze the exact, possibly different, sources and input prices used by this row.
+                        # The separate price archive may have picked a newer or different source.
+                        **prices,
+                        "markets": broad,
                     })
                     broad_ids.add(rec["id"])
         obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **_latest_prices(group, now)}
