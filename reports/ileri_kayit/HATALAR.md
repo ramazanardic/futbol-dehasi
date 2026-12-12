@@ -8,5 +8,5 @@ Henüz sonuçlanmış değerli seçim yok.
 
 Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta 1,30 ve üstü en olası seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.
 
-Kayıtlı 350, sonuçlanan 59, tutan 36 (beklenen 31.5). Oynansaydı kâr/zarar -3.59 birim, kapanışa göre CLV %-18,3 (278 seçim).
+Kayıtlı 355, sonuçlanan 71, tutan 43 (beklenen 37.68). Oynansaydı kâr/zarar -5.19 birim, kapanışa göre CLV %-18,4 (280 seçim).
 
