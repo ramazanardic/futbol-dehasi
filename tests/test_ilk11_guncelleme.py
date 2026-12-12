@@ -137,7 +137,8 @@ class FakeEspn:
 def _ledger(tmp_path: Path, fetched="2026-12-11T09:00:00+00:00") -> IK.Ledger:
     led = IK.Ledger(tmp_path / "defter")
     led.append("tahminler", [{"id": "202612112000-arsenal-chelsea", "home": "Arsenal", "away": "Chelsea",
-                              "kickoff_utc": "2026-12-11T20:00:00+00:00", "fetched_utc": fetched, "kaynak": "Pinnacle",
+                              "kickoff_utc": "2026-12-11T20:00:00+00:00", "kayit_utc": fetched,
+                              "fetched_utc": fetched, "kaynak": "Pinnacle",
                               "x12": [2.1, 3.4, 3.6], "ou25": [1.95, 1.9], "lig": "E0"}])
     return led
 
@@ -231,3 +232,83 @@ def test_kadro_scores_exclude_late_and_unverifiable_updates():
     result = IK.kadro_scores(rows, [])
     assert result["kayit"] == result["uygulanan"] == 1
     assert result["haric"] == 3
+
+
+def test_public_xi_is_archived_before_history_outage_and_exactly_once(tmp_path):
+    mod = _script()
+    mod._ISLENEN.clear()
+    led = _ledger(tmp_path)
+    args = argparse.Namespace(kok=led.root, cikti=tmp_path / "c", ufuk=100, defter=True)
+    now = dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc)
+    mid = led.read("tahminler")[0]["id"]
+    led.append("fiyatlar", [
+        {"id": mid, "kickoff_utc": "2026-12-11T20:00:00Z", "kayit_utc": "2026-12-11T18:57:00Z",
+         "fetched_utc": "2026-12-11T18:53:00Z", "x12": [2.0, 3.4, 3.7], "kaynak": "borsa"},
+        {"id": mid, "kickoff_utc": "2026-12-11T20:00:00Z", "kayit_utc": "2026-12-11T19:01:00Z",
+         "fetched_utc": "2026-12-11T18:58:00Z", "x12": [2.5, 3.4, 3.0], "kaynak": "geç gelen"},
+    ])
+
+    class Down(FakeEspn):
+        def team_history(self, league, team_id, before):
+            assert led.read("mac_onu")  # raw observation persisted before the secondary lookup
+            return None
+
+    for delay in (0, 5):
+        assert mod.run_once(args, espn=Down(), now=now + dt.timedelta(minutes=delay), load_refs=lambda: None) == []
+    [row] = led.read("mac_onu")
+    assert row["tur"] == "ilk11" and row["gozlem_utc"] == now.isoformat()
+    assert len(row["ilk11"]["ev"]) == len(row["ilk11"]["dep"]) == 11
+    assert row["fiyat_ilk"]["x12"] == [2.1, 3.4, 3.6]
+    assert row["fiyat_son"]["x12"] == [2.0, 3.4, 3.7]
+    assert led.read("kadro") == []
+
+
+def test_started_match_is_never_written_to_prematch_archive(tmp_path, monkeypatch):
+    mod = _script()
+    mod._ISLENEN.clear()
+    monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
+    led = _ledger(tmp_path)
+    args = argparse.Namespace(kok=led.root, cikti=tmp_path / "c", ufuk=100, defter=True)
+    now = dt.datetime(2026, 12, 11, 20, 1, tzinfo=dt.timezone.utc)
+    [row] = mod.run_once(args, espn=FakeEspn(), now=now, load_refs=lambda: None)
+    assert row["ilk11_mac_onu"] is False and not row["uygulandi"]
+    assert row["once"] == row["sonra"]
+    assert led.read("mac_onu") == []
+
+
+def test_fpl_reasons_are_not_inferred_from_xi_and_can_be_saved_before_xi(tmp_path):
+    mod = _script()
+    mod._ISLENEN.clear()
+    led = _ledger(tmp_path)
+    args = argparse.Namespace(kok=led.root, cikti=tmp_path / "c", ufuk=100, defter=True)
+    now = dt.datetime(2026, 12, 11, 19, 0, tzinfo=dt.timezone.utc)
+
+    class Provider(FakeEspn):
+        def fpl_status(self):
+            return {"teams": [{"id": 1, "name": "Arsenal"}, {"id": 2, "name": "Chelsea"}],
+                    "elements": [
+                        {"id": 11, "team": 1, "web_name": "Bir", "status": "s", "news": "Banned"},
+                        {"id": 12, "team": 1, "web_name": "İki", "status": "i", "news": "Ankle"},
+                        {"id": 13, "team": 2, "web_name": "Üç", "status": "n", "news": "Unavailable"},
+                        {"id": 14, "team": 2, "web_name": "Dört", "status": "a"},
+                    ]}
+
+    for second in (0, 5):
+        assert mod.run_once(args, espn=Provider(lineup=False), now=now + dt.timedelta(seconds=second),
+                            load_refs=lambda: None) == []
+    [row] = led.read("mac_onu")
+    assert row["tur"] == "fpl_durum"
+    assert [p["durum"] for p in row["oyuncular"]["ev"]] == ["cezalı", "sakat"]
+    assert [p["durum"] for p in row["oyuncular"]["dep"]] == ["uygun_değil"]
+    assert led.read("kadro") == []
+
+
+def test_pregame_report_counts_evidence_without_counting_late_rows(tmp_path):
+    led = IK.Ledger(tmp_path / "defter")
+    base = {"id": "arsenal-chelsea", "kickoff_utc": "2026-12-11T20:00:00Z", "gozlem_utc": "2026-12-11T19:00:00Z"}
+    led.append("mac_onu", [{**base, "tur": "ilk11"}, {**base, "tur": "fpl_durum"},
+                          {**base, "id": "late", "tur": "ilk11", "gozlem_utc": base["kickoff_utc"]}])
+    IK.write_reports(led, tmp_path / "r")
+    report = (tmp_path / "r" / "GENEL.md").read_text(encoding="utf-8")
+    assert "ESPN ilk 11 1 maç" in report and "FPL durum bilgisi 1 maç" in report
+    assert "tahmin başarısı sayımına dahil değil" in report

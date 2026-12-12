@@ -5,7 +5,7 @@ Ne yapar
 1. ``data/ileri_kayit`` defterinde başlamasına ``--ufuk`` dakikadan az kalmış (ya da 10 dakikadan kısa süre önce
    başlamış) ve ilk 11'i henüz işlenmemiş maçları seçer.
 2. ESPN günlük fikstüründe maçı ad + saat ile bulur, maç özetinden iki takımın ilk 11'ini okur. İlk 11 yoksa
-   (henüz açıklanmamış) maçı bir sonraki çalışmaya bırakır.
+   (henüz açıklanmamış) maçı bir sonraki çalışmaya bırakır. Görülen ilk 11, geçmiş sorgularından önce ayrı yazılır.
 3. Her takımın son 10 lig maçının ilk 11'inden "düzenli oyuncu"ları çıkarır; bugünkü ilk 11'de olmayanlar eksiktir.
 4. ``markets/ilk11_guncelleme.update_forecast`` kuralı: fiyat ilk 11'den önce alınmışsa ölçülen eksik etkisi
    uygulanır (kaleci, defans), sonra alınmışsa tahmin değişmez (piyasa kadroyu zaten fiyatlıyor).
@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -83,6 +84,18 @@ class Espn:
     def starters(self, event_id: str) -> dict | None:
         return M.summary_starters(self.get(f"{ESPN}/all/summary", event=event_id))
 
+    def fpl_status(self) -> dict | None:
+        """Ağdan tek okuma; önbellekten yeni bir gözlem saati üretme."""
+        import requests
+        from quantfoot.data.free_absences import FPL_BOOTSTRAP
+
+        try:
+            self.calls += 1
+            response = self.s.get(FPL_BOOTSTRAP, headers=UA, timeout=8)
+            return response.json() if response.status_code == 200 else None
+        except (requests.RequestException, ValueError):
+            return None
+
     def past_starters(self, event_id: str) -> dict | None:
         """Bitmiş maçın ilk 11'i (önbellekli)."""
         path = self.cache / f"{event_id}.json"
@@ -123,7 +136,8 @@ def candidates(ledger: IK.Ledger, now: dt.datetime, ufuk_dk: int = UFUK_DK) -> l
     """Başlamasına ``ufuk_dk``'dan az kalmış, defterde tahmini olan ve ilk 11'i işlenmemiş maçlar."""
     done = {k["id"] for k in ledger.read("kadro")} | _ISLENEN
     seen, out = set(), []
-    for t in ledger.read("tahminler"):
+    (predictions,) = ledger.read_canonical("tahminler")
+    for t in predictions:
         if t["id"] in done or t["id"] in seen:
             continue
         mins = (IK.utc(t["kickoff_utc"]) - now).total_seconds() / 60
@@ -133,45 +147,111 @@ def candidates(ledger: IK.Ledger, now: dt.datetime, ufuk_dk: int = UFUK_DK) -> l
     return sorted(out, key=lambda t: t["kickoff_utc"])
 
 
+def _timestamp(x):
+    try:
+        return IK.utc(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _valid_price(value, n: int) -> bool:
+    return isinstance(value, (list, tuple)) and len(value) == n and all(
+        type(x) in (int, float) and math.isfinite(x) and x > 1.0 for x in value
+    )
+
+
+def _observed_prices(rec: dict, rows: list[dict], now: dt.datetime) -> list[dict]:
+    """Yalnız o anda defterde bulunduğu doğrulanabilen, zaman damgalı fiyatlar."""
+    ko = IK.utc(rec["kickoff_utc"])
+    eligible = []
+    for row in [rec, *(r for r in rows if r.get("id") == rec["id"])]:
+        quote = _timestamp(row.get("fetched_utc"))
+        recorded = _timestamp(row.get("kayit_utc"))
+        if not quote or not recorded or not _valid_price(row.get("x12"), 3) or not quote <= recorded <= now or quote >= ko:
+            continue
+        eligible.append({"fiyat_utc": IK.iso(quote), "deftere_giris_utc": IK.iso(recorded),
+                         "kaynak": row.get("kaynak"), "x12": row["x12"],
+                         "ou25": row["ou25"] if _valid_price(row.get("ou25"), 2) else None})
+    return sorted(eligible, key=lambda r: (r["fiyat_utc"], r["deftere_giris_utc"]))
+
+
 def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: dt.datetime) -> dict:
-    """Maçın şu ana kadarki en taze keskin fiyatı: defterdeki fiyat satırları ve (varsa) references.json."""
-    rows = [{"kaynak": rec.get("kaynak"), "fetched_utc": rec.get("fetched_utc"), "x12": rec.get("x12"),
-             "ou25": rec.get("ou25")}]
-    rows += [f for f in fiyatlar if f.get("id") == rec["id"]]
+    """Defter ve varsa eşleşen referans: bilinmeyen veya ileride kaydedilen fiyat kullanılmaz."""
+    rows = _observed_prices(rec, fiyatlar, now)
     if refs:
         import gunun_maclari as G
         import ileri_kayit as IKS
 
         for group in G.group_references(refs):
             if IKS._find_record(group, [rec]) is not None:
-                rows.append(IKS._latest_prices(group))
+                latest = IKS._latest_prices(group)
+                q = _timestamp(latest.get("fetched_utc"))
+                if q is not None and q <= now and q < IK.utc(rec["kickoff_utc"]) and _valid_price(latest.get("x12"), 3):
+                    rows.append({**latest, "fiyat_utc": IK.iso(q)})
                 break
 
-    def _t(r):
-        try:
-            return IK.utc(r.get("fetched_utc"))
-        except (TypeError, ValueError):
-            return dt.datetime.min.replace(tzinfo=dt.timezone.utc)
-
-    rows = [r for r in rows if r.get("x12") and _t(r) <= now]
-    best = max(rows, key=_t)
+    if not rows:
+        return {}
+    rows.sort(key=lambda r: r["fiyat_utc"])
+    best = rows[-1]
     if not best.get("ou25"):  # 2.5 fiyatı aynı satırda yoksa en tazesi
-        ou = next((r["ou25"] for r in sorted(rows, key=_t, reverse=True) if r.get("ou25")), None)
+        ou = next((r["ou25"] for r in reversed(rows) if r.get("ou25")), None)
         best = {**best, "ou25": ou}
-    return best
+    return {**best, "fetched_utc": best["fiyat_utc"]}
 
 
-# ------------------------------------------------------------------------------------------------ tek maç
-def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.datetime) -> dict | None:
-    """İlk 11 açıklanmışsa defter satırı (``kadro``), açıklanmamışsa None."""
+def _context_row(rec: dict, kind: str, now: dt.datetime, **data) -> dict:
+    return {k: rec[k] for k in ("id", "kickoff_utc", "home", "away")} | {
+        "tur": kind, "gozlem_utc": IK.iso(now), **data}
+
+
+def _fpl_players(payload: dict, fixture: dict) -> dict | None:
+    """Nedeni yalnız FPL durum kodundan etiketle; ilk 11 dışında kalmak sakatlık/ceza değildir."""
+    from quantfoot.data.match_dossier import name_similarity
+
+    teams = payload.get("teams") or []
+    players = payload.get("elements") or []
+    if not teams or not players:
+        return None
+    ids = {}
+    for side in ("home", "away"):
+        ranked = sorted(((name_similarity(fixture[side], str(t.get("name") or "")), t.get("id"))
+                         for t in teams if t.get("id") is not None), key=lambda p: p[0], reverse=True)
+        if not ranked or ranked[0][0] < .85 or (len(ranked) > 1 and ranked[0][0] - ranked[1][0] < .08):
+            return None
+        ids[side] = ranked[0][1]
+    if ids["home"] == ids["away"] or not set(ids.values()).issubset({p.get("team") for p in players}):
+        return None
+    reasons = {"i": "sakat", "s": "cezalı", "d": "şüpheli", "n": "uygun_değil"}
+    return {out: [{"id": p.get("id"), "ad": p.get("web_name"), "durum": reasons[p["status"]],
+                   "kaynak_kodu": p["status"], "haber": str(p.get("news") or "")[:160],
+                   "oynama_yuzdesi": p.get("chance_of_playing_next_round"),
+                   "dakika": p.get("minutes"), "gol": p.get("goals_scored")}
+                  for p in players if p.get("team") == ids[side] and p.get("status") in reasons]
+            for side, out in (("home", "ev"), ("away", "dep"))}
+
+
+def _observe(rec: dict, espn: Espn, events: list[dict], clock):
     from quantfoot.data.espn_eslestir import match_event
 
     ev = match_event({"home": rec["home"], "away": rec["away"], "kickoff_utc": rec["kickoff_utc"]}, events)
-    if ev is None:
-        return None
-    st = espn.starters(ev["id"])
+    st = espn.starters(ev["id"]) if ev else None
+    at = clock()  # Response completion, not run start or guessed publication time.
     if st is None:
         return None
+    if any(ev.get(side + "_id") and str(st[side].get("team_id")) != str(ev[side + "_id"])
+           for side in ("home", "away")):
+        return None
+    return ev, st, at
+
+
+# ------------------------------------------------------------------------------------------------ tek maç
+def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.datetime, *, observed=None) -> dict | None:
+    """İlk 11'den tahmin denemesi; ham gözlem bu hesaplamadan ayrı saklanır."""
+    item = observed or _observe(rec, espn, events, lambda: now)
+    if item is None or not price.get("x12"):
+        return None
+    ev, st, first_seen = item
     ko = IK.utc(rec["kickoff_utc"])
     league = st.get("league")
     miss = {}
@@ -181,13 +261,16 @@ def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.date
             print(f"{rec['home']} - {rec['away']}: takım geçmişi okunamadı, sonraki turda denenecek", file=sys.stderr)
             return None
         miss[side] = M.missing_regulars(hist, st[side]["xi"])
-    seen = M.lineup_time(IK.iso(now), rec["kickoff_utc"])
+    is_prematch = first_seen < ko and ev.get("state") == "pre"
+    seen = M.lineup_time(IK.iso(first_seen), rec["kickoff_utc"]) if is_prematch else None
     u = M.update_forecast(price["x12"], price.get("ou25"), miss["home"], miss["away"],
                           price_fetched=price.get("fetched_utc"), lineup_seen=seen, league=rec.get("lig"))
     return {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": IK.iso(now), "home": rec["home"],
             "away": rec["away"], "espn_id": ev["id"], "espn_lig": league, "ilk11_kabul_utc": seen,
+            "ilk11_gozlem_utc": IK.iso(first_seen), "ilk11_mac_onu": is_prematch,
             "fiyat_utc": price.get("fetched_utc"), "kaynak": price.get("kaynak"), "x12": price["x12"],
-            "ou25": price.get("ou25"), "uygulandi": u.applied, "neden": u.reason,
+            "ou25": price.get("ou25"), "uygulandi": u.applied,
+            "neden": u.reason if is_prematch else "ilk 11 maç öncesinde gözlenmedi: yalnız denetim",
             "gecmis": {"ev": miss["home"].history, "dep": miss["away"].history},
             "eksik": {"ev": miss["home"].players, "dep": miss["away"].players},
             "eksik_grup": {"ev": M.round_probs(miss["home"].by_group), "dep": M.round_probs(miss["away"].by_group)},
@@ -239,16 +322,66 @@ def run_once(args, espn: Espn | None = None, now: dt.datetime | None = None,
     events = [e for d in days for e in espn.scoreboard(d)]
     refs = (load_refs or _load_refs)()
     fiyatlar = ledger.read("fiyatlar")
-    rows = []
+    def clock():
+        return fixed_now or dt.datetime.now(dt.timezone.utc)
+
+    done = {(r["id"], r.get("tur")) for r in ledger.read("mac_onu")} if args.defter else set()
+    observations = []
+    archived = 0
+    # Gather and save every public XI first. A slower or failed team-history lookup must not delay or erase it.
     for rec in todo:
         try:
-            row = process(rec, latest_price(rec, fiyatlar, refs, now), espn, events, now)
-        except (KeyError, TypeError, ValueError) as exc:  # bozuk veri: maç atlanır, iş durmaz
+            item = _observe(rec, espn, events, clock)
+            if item is None:
+                continue
+            observations.append((rec, item))
+            ev, st, seen = item
+            if (args.defter and ev.get("state") == "pre" and seen < IK.utc(rec["kickoff_utc"])
+                    and (rec["id"], "ilk11") not in done):
+                known = _observed_prices(rec, fiyatlar, seen)
+                ledger.append("mac_onu", [_context_row(
+                    rec, "ilk11", seen, kaynak="ESPN", espn_id=ev["id"],
+                    ilk11={"ev": st["home"]["xi"], "dep": st["away"]["xi"]},
+                    fiyat_ilk=known[0] if known else None, fiyat_son=known[-1] if known else None)])
+                done.add((rec["id"], "ilk11"))
+                archived += 1
+        except (KeyError, TypeError, ValueError) as exc:
+            print(f"{rec['home']} - {rec['away']}: ilk 11 gözlemi atlandı ({exc})", file=sys.stderr)
+
+    fpl_targets = [r for r in todo if args.defter and r.get("lig") == "E0"
+                   and (r["id"], "fpl_durum") not in done and clock() < IK.utc(r["kickoff_utc"])]
+    provider = getattr(espn, "fpl_status", None)
+    if fpl_targets and provider is not None:
+        payload = provider()
+        fpl_seen = clock()
+        if isinstance(payload, dict):
+            for rec in fpl_targets:
+                if fpl_seen >= IK.utc(rec["kickoff_utc"]):
+                    continue
+                players = _fpl_players(payload, rec)
+                if players is not None:
+                    ledger.append("mac_onu", [_context_row(rec, "fpl_durum", fpl_seen, kaynak="Premier League FPL",
+                                                           oyuncular=players)])
+                    archived += 1
+
+    rows = []
+    for rec, item in observations:
+        try:
+            _, _, seen = item
+            row = process(rec, latest_price(rec, fiyatlar, refs, seen), espn, events, seen, observed=item)
+        except (KeyError, TypeError, ValueError) as exc:
             print(f"{rec['home']} - {rec['away']}: atlandı ({exc})", file=sys.stderr)
             continue
         if row is not None:
-            row["kayit_utc"] = IK.iso(fixed_now or dt.datetime.now(dt.timezone.utc))
+            finished_at = clock()
+            row["kayit_utc"] = IK.iso(finished_at)
+            if finished_at >= IK.utc(rec["kickoff_utc"]):
+                row["uygulandi"] = False
+                row["neden"] = "maç başlamadan hesap tamamlanmadı: yalnız denetim"
+                row["sonra"] = row["once"]
             rows.append(row)
+    if archived:
+        print(f"Maç önü veri arşivi: {archived} zaman damgalı gözlem.")
     waiting = len(todo) - len(rows)
     print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: {len(todo)} maç bakıldı, ilk 11'i açıklanan {len(rows)}, "
           f"bekleyen {waiting}. ESPN isteği: {espn.calls}.")
@@ -280,7 +413,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--kok", type=Path, default=ROOT / "data" / "ileri_kayit", help="ileri kayıt defteri")
     ap.add_argument("--cikti", type=Path, default=OUT, help="Markdown özetlerin klasörü")
     ap.add_argument("--ufuk", type=int, default=UFUK_DK, help="başlamasına kaç dakikadan az kalan maçlara bakılır")
-    ap.add_argument("--defter", action="store_true", help="sonucu data/ileri_kayit/*/kadro.jsonl defterine ekle")
+    ap.add_argument("--defter", action="store_true", help="kadro ve maç önü gözlemlerini ileri kayıt defterine ekle")
     ap.add_argument("--dongu", type=float, default=0, help="N dakikada bir tekrarla (0 = bir kez)")
     ap.add_argument("--git-pull", action="store_true", help="her turdan önce git pull (güncel defter ve fiyatlar)")
     ap.add_argument("--bekleyen", action="store_true",

@@ -42,3 +42,20 @@ python scripts/ilk11_guncelle.py --dongu 10 --git-pull   # 10 dakikada bir, her 
 ```
 
 Yerel çalıştırma deftere yazmaz (`--defter` verilmedikçe); özet `tahminler/ilk11/<gün>.md`'ye ve ekrana yazılır.
+
+## Kör test için maç önü veri kanıtı
+
+`--defter` ile zaman damgalı gözlemler ayrıca `data/ileri_kayit/<ay>/mac_onu.jsonl` dosyasına **yalnızca eklenir**.
+Başlamış maç veya cevabı başlama saatinden sonra dönen istek, maç önü gözlemi sayılmaz.
+
+- **`ilk11`:** ESPN'de iki tam ilk 11'in gerçekten görüldüğü UTC an, kaynak maç kimliği, oyuncu kimliği/adı ve
+  mevkii. Takım geçmişi ikinci aşamada sorgulanır; bu sorgu hata verse de ilk 11 kaybolmaz.
+- **Fiyat kanıtı:** İlk 11 görülene kadar deftere girmiş, alış ve deftere giriş saati belli olan ilk/son fiyat
+  (`fiyat_ilk`, `fiyat_son`, 1X2 ve aynı satırda varsa 2,5). İlk kayıt bayinin gerçek açılışı değildir;
+  son kayıt da maçın kapanışı değil, kadro gözlemi anındaki en son doğrulanmış fiyattır.
+- **`fpl_durum`:** Premier League'de, iki kulüp emin biçimde eşleştirilebilirse resmî FPL'den zaman damgalı
+  sakat, cezalı, şüpheli veya uygun değil etiketleri ve gözlem anındaki oyuncu dakika/gol bilgisi.
+  Başka ligde veri yoksa boş kalır. ESPN ilk 11'inde yer almamak tek başına sakatlık veya ceza sayılmaz.
+- Eski `kadro.jsonl` dosyalarına geriye dönük zaman damgası yazılmaz.
+  Yeni kayıtlarda `ilk11_gozlem_utc` gerçek gözlem, `ilk11_kabul_utc` ise fiyat karşılaştırması için kullanılan
+  mevcut temkinli varsayımdır. İkisi aynı şey değildir; araştırma kaydı model ağırlıklarını değiştirmez.

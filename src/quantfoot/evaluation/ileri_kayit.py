@@ -30,7 +30,7 @@ from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
-         "nesine", "uyari")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
+         "nesine", "uyari", "mac_onu")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
@@ -528,7 +528,7 @@ def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
         except (TypeError, ValueError):
             excluded.add(k["id"])
             continue
-        if recorded >= kickoff or price > recorded:
+        if recorded >= kickoff or price > recorded or k.get("ilk11_mac_onu") is False:
             excluded.add(k["id"])
             continue
         if k["id"] not in first or recorded < utc(first[k["id"]]["kayit_utc"]):
@@ -664,6 +664,18 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
             "`data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: "
             "`haftalik/`.\n\n")
+    obs, = ledger.read_canonical("mac_onu")
+    if obs:
+        counts: dict[str, set[str]] = defaultdict(set)
+        for row in obs:
+            try:
+                if utc(row["gozlem_utc"]) < utc(row["kickoff_utc"]):
+                    counts[row["tur"]].add(row["id"])
+            except (KeyError, TypeError, ValueError):
+                continue
+        head += (f"**Maç önü veri kanıtı:** ESPN ilk 11 {len(counts['ilk11'])} maç; "
+                 f"Premier League FPL durum bilgisi {len(counts['fpl_durum'])} maç. "
+                 "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     return written
