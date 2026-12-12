@@ -1,12 +1,14 @@
 # İleriye dönük kayıt: tüm dönem
 
-Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: `data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: `haftalik/`.
+Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: `data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: `haftalik/`. Aynı anda kaydedilen oran kıyası: [PIYASA.md](PIYASA.md).
 
-Kayıtlı maç: 291, sonucu doğrulanan: 33, sonuç bekleyen ya da ESPN'de bulunamayan: 258. Seçim: 237.
-İlk yarı skoru doğrulanan: 33/33 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 18; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+**Maç önü veri kanıtı:** ESPN ilk 11 1 maç; Premier League FPL durum bilgisi 0 maç. Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.
 
-> **Örneklem küçük (33 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
+Kayıtlı maç: 300, sonucu doğrulanan: 34, sonuç bekleyen ya da ESPN'de bulunamayan: 266. Seçim: 242.
+İlk yarı skoru doğrulanan: 34/34 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
+Çalışma: 19; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+
+> **Örneklem küçük (34 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -14,48 +16,48 @@ Kayıtlı maç: 291, sonucu doğrulanan: 33, sonuç bekleyen ya da ESPN'de bulun
 
 | Motor | Pazar | Maç | İsabet | Brier | Log-loss | Ortak maç | Ortak log-loss (motor / piyasa) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kapanış | MS (1X2) | 33 | %48.5 ±17.1 | 0.598 | 0.998 | 33 | 0.998 / 0.997 |
-| Kapanış | 1.5 Alt/Üst | 33 | %90.9 ±9.8 | 0.165 | 0.304 | - | - |
-| Kapanış | 2.5 Alt/Üst | 33 | %72.7 ±15.2 | 0.421 | 0.608 | 33 | 0.608 / 0.600 |
-| Kapanış | 3.5 Alt/Üst | 33 | %57.6 ±16.9 | 0.544 | 0.741 | - | - |
-| Kapanış | KG | 33 | %60.6 ±16.7 | 0.458 | 0.649 | - | - |
-| Kapanış | Ev 1.5 Üst | 33 | %72.7 ±15.2 | 0.387 | 0.575 | - | - |
-| Kapanış | Dep 1.5 Üst | 33 | %60.6 ±16.7 | 0.511 | 0.706 | - | - |
-| Yarı | İY (1X2) | 33 | %48.5 ±17.1 | 0.596 | 0.978 | - | - |
-| Yarı | İY/MS | 33 | %45.5 ±17.0 | 0.748 | 1.729 | - | - |
-| Yarı | İY 1.5 Üst | 33 | %48.5 ±17.1 | 0.544 | 0.739 | - | - |
-| Yarı | 2Y 1.5 Üst | 33 | %51.5 ±17.1 | 0.497 | 0.690 | - | - |
-| Yarı | İki Yarıda KG | 33 | %84.8 ±12.2 | 0.272 | 0.471 | - | - |
+| Kapanış | MS (1X2) | 34 | %47.1 ±16.8 | 0.600 | 1.000 | 34 | 1.000 / 1.003 |
+| Kapanış | 1.5 Alt/Üst | 34 | %88.2 ±10.8 | 0.194 | 0.337 | - | - |
+| Kapanış | 2.5 Alt/Üst | 34 | %70.6 ±15.3 | 0.424 | 0.611 | 34 | 0.611 / 0.602 |
+| Kapanış | 3.5 Alt/Üst | 34 | %58.8 ±16.5 | 0.533 | 0.729 | - | - |
+| Kapanış | KG | 34 | %58.8 ±16.5 | 0.463 | 0.654 | - | - |
+| Kapanış | Ev 1.5 Üst | 34 | %73.5 ±14.8 | 0.386 | 0.573 | - | - |
+| Kapanış | Dep 1.5 Üst | 34 | %61.8 ±16.3 | 0.504 | 0.699 | - | - |
+| Yarı | İY (1X2) | 34 | %50.0 ±16.8 | 0.593 | 0.975 | - | - |
+| Yarı | İY/MS | 34 | %44.1 ±16.7 | 0.752 | 1.739 | - | - |
+| Yarı | İY 1.5 Üst | 34 | %50.0 ±16.8 | 0.535 | 0.729 | - | - |
+| Yarı | 2Y 1.5 Üst | 34 | %52.9 ±16.8 | 0.493 | 0.687 | - | - |
+| Yarı | İki Yarıda KG | 34 | %85.3 ±11.9 | 0.264 | 0.459 | - | - |
 
-### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %3.1)
+### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %3.6)
 
 | Band | n | Tahmin | Gerçekleşen |
 | --- | ---: | ---: | ---: |
 | %0-10 | 1 | %9.9 | %0.0 |
 | %10-20 | 15 | %16.0 | %13.3 |
-| %20-30 | 41 | %24.9 | %24.4 |
-| %30-40 | 12 | %33.6 | %41.7 |
+| %20-30 | 42 | %25.0 | %23.8 |
+| %30-40 | 14 | %34.0 | %42.9 |
 | %40-50 | 12 | %45.2 | %50.0 |
 | %50-60 | 8 | %53.1 | %50.0 |
 | %60-70 | 7 | %62.3 | %57.1 |
 | %70-80 | 3 | %74.2 | %66.7 |
 
-### Kalibrasyon: 2.5 Üst (ortalama sapma %18.0)
+### Kalibrasyon: 2.5 Üst (ortalama sapma %16.0)
 
 | Band | n | Tahmin | Gerçekleşen |
 | --- | ---: | ---: | ---: |
 | %40-50 | 5 | %47.0 | %20.0 |
-| %50-60 | 11 | %54.6 | %72.7 |
+| %50-60 | 12 | %54.3 | %66.7 |
 | %60-70 | 11 | %64.4 | %54.5 |
 | %70-80 | 5 | %73.4 | %100.0 |
 | %80-90 | 1 | %81.3 | %100.0 |
 
-### Kalibrasyon: KG Var (ortalama sapma %10.3)
+### Kalibrasyon: KG Var (ortalama sapma %8.3)
 
 | Band | n | Tahmin | Gerçekleşen |
 | --- | ---: | ---: | ---: |
 | %40-50 | 2 | %45.3 | %100.0 |
-| %50-60 | 14 | %55.9 | %64.3 |
+| %50-60 | 15 | %56.0 | %60.0 |
 | %60-70 | 15 | %63.7 | %60.0 |
 | %70-80 | 2 | %71.5 | %100.0 |
 
@@ -66,7 +68,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 231 | 30 | 16 | 1.82 | -5.77 | −%19.2 ±27.7 | −%18.46 ±0.75 (n 116) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 236 | 32 | 17 | 1.80 | -6.12 | −%19.1 ±26.9 | −%18.20 ±0.67 (n 135) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler
@@ -76,14 +78,14 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 0 | - | - | 1 | −%29.50 |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 1 | %0.0 | −%100.0 | 12 | −%22.07 |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 1 | %0.0 | −%100.0 | 13 | −%21.19 |
 | Motor değerli seçimi (≥ %3 avantaj) | 0 | - | - | 1 | −%29.50 |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
 
 ## İlk 11 güncellemesi
 
-Geç veya zamanı doğrulanamayan 18 maç ölçüm dışında. Maç öncesi ilk 11 kaydı olan maç: 17; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli oyuncu eksiği var): 2. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.
+Geç veya zamanı doğrulanamayan 18 maç ölçüm dışında. Maç öncesi ilk 11 kaydı olan maç: 18; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli oyuncu eksiği var): 2. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.
 
 | Pazar | Maç | Log-loss farkı |
 | --- | ---: | ---: |
