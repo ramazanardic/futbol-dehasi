@@ -2,9 +2,9 @@
 
 Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: `data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: `haftalik/`.
 
-Kayıtlı maç: 290, sonucu doğrulanan: 33, sonuç bekleyen ya da ESPN'de bulunamayan: 257. Seçim: 236.
+Kayıtlı maç: 291, sonucu doğrulanan: 33, sonuç bekleyen ya da ESPN'de bulunamayan: 258. Seçim: 237.
 İlk yarı skoru doğrulanan: 33/33 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 17; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Çalışma: 18; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
 
 > **Örneklem küçük (33 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
@@ -66,7 +66,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 230 | 30 | 16 | 1.82 | -5.77 | −%19.2 ±27.7 | −%18.80 ±0.94 (n 92) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 231 | 30 | 16 | 1.82 | -5.77 | −%19.2 ±27.7 | −%18.46 ±0.75 (n 116) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler
@@ -76,7 +76,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 0 | - | - | 1 | −%29.50 |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 1 | %0.0 | −%100.0 | 11 | −%22.66 |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 1 | %0.0 | −%100.0 | 12 | −%22.07 |
 | Motor değerli seçimi (≥ %3 avantaj) | 0 | - | - | 1 | −%29.50 |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
