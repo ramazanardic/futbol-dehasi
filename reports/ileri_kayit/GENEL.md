@@ -4,9 +4,9 @@ Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaş
 
 **Maç önü veri kanıtı:** ESPN ilk 11 2 maç; Premier League FPL durum bilgisi 0 maç. Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.
 
-Kayıtlı maç: 364, sonucu doğrulanan: 37, sonuç bekleyen ya da ESPN'de bulunamayan: 327. Seçim: 310.
+Kayıtlı maç: 364, sonucu doğrulanan: 37, sonuç bekleyen ya da ESPN'de bulunamayan: 327. Seçim: 311.
 İlk yarı skoru doğrulanan: 37/37 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 21; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Çalışma: 22; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
 
 > **Örneklem küçük (37 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
@@ -68,7 +68,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 304 | 35 | 19 | 1.79 | -5.81 | −%16.6 ±25.9 | −%18.17 ±0.51 (n 240) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 305 | 35 | 19 | 1.79 | -5.81 | −%16.6 ±25.9 | −%18.17 ±0.51 (n 240) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler
