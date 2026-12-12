@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
-KINDS = ("pro", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
+KINDS = ("pro", "pro_golge", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
          "nesine", "uyari", "mac_onu", "kor_pazar")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
@@ -750,6 +750,15 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
         head += (f"Ortak maçlarda log-loss (Pro / Kapanış): {pro_score.row()['logloss']:.4f} / "
                  f"{closing_score.row()['logloss']:.4f}.")
     head += "\n\n"
+    shadow = prematch(ledger.read_canonical("pro_golge")[0])
+    if shadow:
+        leagues: dict[str, int] = defaultdict(int)
+        for row in shadow.values():
+            leagues[str(row.get("lig") or "belirsiz")] += 1
+        names = ", ".join(f"{league}: {n}" for league, n in sorted(leagues.items()))
+        head += (f"**Pro ek lig deneyi:** {len(shadow)} zaman damgalı kayıt ({names}). "
+                 "Yalnız önceki skorlar; ana performansa ve seçimlere dahil değildir. "
+                 "Ham kayıt: `pro_golge.jsonl`.\n\n")
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     _write(out_dir / "PIYASA.md", render_piyasa(nes, s))

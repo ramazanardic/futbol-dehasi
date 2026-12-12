@@ -584,6 +584,15 @@ def main(argv: list[str] | None = None) -> int:
 
                 run["pro"] = record(ledger, ROOT / "data/global_odds/latest", now,
                                     lambda: dt.datetime.now(dt.timezone.utc), _version())
+                from quantfoot.evaluation.pro_expanded import record as record_expanded
+
+                try:
+                    run["pro_golge"] = record_expanded(ledger, ROOT / "data/global_odds/latest", refs, now,
+                                                       lambda: dt.datetime.now(dt.timezone.utc), _version(),
+                                                       horizon_hours=args.ufuk)
+                except Exception as exc:  # noqa: BLE001 - araştırma akışı mevcut motorları durdurmaz
+                    run["pro_golge_hata"] = f"{type(exc).__name__}: {exc}"[:300]
+                    print(f"::warning::Pro ek lig arşivi bu turda atlandı: {exc}")
 
         except Exception as exc:  # noqa: BLE001
             failed = True
