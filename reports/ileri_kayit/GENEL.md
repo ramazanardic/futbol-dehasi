@@ -2,13 +2,13 @@
 
 Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: `data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: `haftalik/`. Aynı anda kaydedilen oran kıyası: [PIYASA.md](PIYASA.md). Pazar pazar kör test: [KOR_PAZAR.md](KOR_PAZAR.md).
 
-**Maç önü veri kanıtı:** ESPN ilk 11 75 maç (mevki bilgisi kullanılabilir 56 maç); Premier League FPL durum bilgisi 3 maç. Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.
+**Maç önü veri kanıtı:** ESPN ilk 11 78 maç (mevki bilgisi kullanılabilir 58 maç); Premier League FPL durum bilgisi 4 maç. Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.
 
 Pro Motoru maç öncesi 1X2 kaydı: 103. Sonuçlanan ortak maç: 15. Ortak maçlarda log-loss (Pro / Kapanış): 1.0062 / 0.9853.
 
-Kayıtlı maç: 398, sonucu doğrulanan: 58, sonuç bekleyen ya da ESPN'de bulunamayan: 340. Seçim: 354.
+Kayıtlı maç: 398, sonucu doğrulanan: 58, sonuç bekleyen ya da ESPN'de bulunamayan: 340. Seçim: 355.
 İlk yarı skoru doğrulanan: 58/58 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 30; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Çalışma: 31; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
 
 > **Örneklem küçük (58 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
@@ -75,7 +75,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 348 | 58 | 35 | 1.69 | -4.20 | −%7.2 ±20.0 | −%18.31 ±0.53 (n 276) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 349 | 58 | 35 | 1.69 | -4.20 | −%7.2 ±20.0 | −%18.31 ±0.53 (n 278) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler
@@ -85,14 +85,14 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 0 | - | - | 1 | −%29.50 |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 2 | %50.0 | +%30.0 | 48 | −%19.01 |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 2 | %50.0 | +%30.0 | 48 | −%19.04 |
 | Motor değerli seçimi (≥ %3 avantaj) | 0 | - | - | 1 | −%29.50 |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
 
 ## İlk 11 güncellemesi
 
-Geç veya zamanı doğrulanamayan 18 maç ölçüm dışında. Maç öncesi ilk 11 kaydı olan maç: 95; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli oyuncu eksiği var): 2. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.
+Geç veya zamanı doğrulanamayan 18 maç ölçüm dışında. Maç öncesi ilk 11 kaydı olan maç: 98; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli oyuncu eksiği var): 2. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.
 
 | Pazar | Maç | Log-loss farkı |
 | --- | ---: | ---: |
