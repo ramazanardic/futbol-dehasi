@@ -1,0 +1,53 @@
+"""Exercise the real Pro recorder against a temporary append-only ledger."""
+from __future__ import annotations
+
+import datetime as dt
+
+from quantfoot.evaluation import ileri_kayit as ik, pro_forward as pro
+
+NOW = dt.datetime(2026, 12, 12, 9, tzinfo=dt.timezone.utc)
+KO = NOW + dt.timedelta(hours=2)
+
+
+def prepare(tmp_path):
+    root = tmp_path / "odds"
+    csv = root / "season_2627" / "E0.csv"
+    csv.parent.mkdir(parents=True)
+    header = "Date,HomeTeam,AwayTeam,FTHG,FTAG,HxG,AxG"
+    training = [f"{i:02}/12/2026,North City,South Town,2,1,1.3,0.8" for i in range(1, 11)]
+    late = ["12/12/2026,North City,South Town,20,0,,", "13/12/2026,North City,South Town,50,0,,"]
+    csv.write_text("\n".join([header, *training, *late]), encoding="utf-8")
+    ledger = ik.Ledger(tmp_path / "ledger")
+    assert ledger.append("tahminler", [{"id": "fixture", "home": "North City", "away": "South Town",
+                                        "lig": "E0", "kickoff_utc": ik.iso(KO), "kayit_utc": ik.iso(NOW)}]) == 1
+    return ledger, root
+
+
+def predict_only_prior(league, name, season, matches, _odds1, _odds2, batch, **options):
+    assert (league, name, season) == ("E0", "E0", "2627")
+    assert len(matches) == 10 and max(m.date for m in matches) == dt.date(2026, 12, 10)
+    assert options == {"limit": 1, "use_kapanis": False, "auto_calibrate": False, "market_weight": 0.0}
+    (fixture,) = batch
+    return {"latest_result_date": "2026-12-10", "fixtures": [
+        {"id": fixture.match_id, "kickoff_utc": fixture.kickoff_utc,
+         "forecast": {"1x2": {"home": 0.51, "draw": 0.25, "away": 0.24}}},
+    ]}
+
+
+def test_pro_records_once_with_an_observed_prematch_timestamp(tmp_path, monkeypatch):
+    ledger, root = prepare(tmp_path)
+    monkeypatch.setattr(pro, "forecast_from_league_data", predict_only_prior)
+    seen = NOW + dt.timedelta(seconds=33)
+    assert pro.record(ledger, root, NOW, lambda: seen, "revision") == 1
+    assert ledger.read("pro") == [{"id": "fixture", "lig": "E0", "kickoff_utc": ik.iso(KO),
+                                   "kayit_utc": ik.iso(seen), "surum": "revision", "son_egitim_tarihi": "2026-12-10",
+                                   "pro": {"MS 1": 0.51, "MS X": 0.25, "MS 2": 0.24}}]
+    assert pro.record(ledger, root, NOW, lambda: seen, "revision") == 0
+    assert len(ledger.read("pro")) == 1
+
+
+def test_pro_does_not_write_a_prediction_completed_at_kickoff(tmp_path, monkeypatch):
+    ledger, root = prepare(tmp_path)
+    monkeypatch.setattr(pro, "forecast_from_league_data", predict_only_prior)
+    assert pro.record(ledger, root, NOW, lambda: KO, "revision") == 0
+    assert ledger.read("pro") == []

@@ -26,7 +26,8 @@ def test_manual_dispatch_config_never_interpolates_input_in_run_script():
     text = (ROOT / ".github/workflows/global-odds.yml").read_text()
     refs = [s.strip() for s in text.splitlines() if "github.event.inputs.light" in s]
     assert refs and all(s.startswith("LIGHT_WINDOW:") for s in refs)
-    assert text.count('--light "$LIGHT_WINDOW"') == 2
+    assert text.count('--light "$LIGHT_WINDOW"') == 1  # retry reconciles saved prices without refetching
+    assert '--reconcile-refresh "$backup"' in text
 
 
 @pytest.mark.skipif(

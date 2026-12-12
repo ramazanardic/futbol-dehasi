@@ -267,7 +267,7 @@ def test_hourly_ledger_is_started_by_the_odds_refresh_loop():
     assert "gh workflow run ileri-kayit.yml --ref main" in loop
     assert "GH_TOKEN: ${{ github.token }}" in loop and "actions: write" in wf
     # Kayıt fiyat yenilendikten sonra başlar ki en taze fiyatı görsün.
-    assert loop.index("git push -q && break") < loop.index("gh workflow run ileri-kayit.yml")
+    assert loop.index("if git push -q; then") < loop.index("gh workflow run ileri-kayit.yml")
     kayit = int(wf.split('KAYIT_DK: "')[1].split('"')[0])
     aralik = int(wf.split('ARALIK_DK: "')[1].split('"')[0])
     assert kayit == 60 and kayit % aralik == 0

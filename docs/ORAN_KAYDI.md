@@ -151,3 +151,12 @@ birbirinden ayırt edilemeyen iki bülten adayı varsa otomatik oran bağlantıs
 ve en fazla 5 dakika farkla açılan çift kayıtlar özetlerde ilk tahmine indirgenir; ham satırlar silinmez.
 Bir saat değişikliği bu kuralla eski maçın üzerine yazılmaz. Canlı bülten okunamazsa ileri kayıt, son turu
 en fazla 20 dakika önce olan yerel arşivi kullanabilir. Eksik ana pazarlar tahmin defterine uydurularak eklenmez.
+
+### Global borsa yenilemesinin sağlığı
+
+`oran-tazele` düzenli hafif çekimi yapar; `global-odds` tam çekimi ve cron yedeğini sürdürür.
+GitHub gönderiminde çakışma olursa borsalar yeniden sorgulanmaz: aynı kaynak ve fikstürde
+en yeni kullanılabilir fiyat korunur, fiyatın zamanı değiştirilmez. Hiç kullanılabilir taze
+fiyat yoksa önceki dosya korunur; tek seferlik çekim başarısız olur, döngü uyarı yazıp
+denemeye devam eder. Hiç başarılı fiyat turu olmayan döngü başarısız işaretlenir ve
+sonraki döngüyü yine sıraya koyar. Bu davranış Windows'taki Nesine kayıt işini değiştirmez.

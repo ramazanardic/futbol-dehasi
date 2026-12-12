@@ -78,18 +78,22 @@ jobs:
         run: |
           git config user.name "global-odds-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -rf /tmp/ours && mkdir -p /tmp/ours && cp -a data/global_odds/latest/. /tmp/ours/
+          backup=$(mktemp -d)
+          cp -a data/global_odds/latest/. "$backup/"
           for i in 1 2 3 4; do
             git add data/global_odds
             if git diff --cached --quiet; then echo "no changes"; exit 0; fi
             git commit -q -m "data(global-odds): $(date -u +%Y-%m-%dT%H:%MZ)"
             git push -q && exit 0
-            # Another run pushed first. Never line-merge the JSON: start from the newest data and rebuild on it.
-            git fetch -q origin main && git reset -q --hard origin/main
-            if [ -n "$LIGHT_WINDOW" ]; then
-              python scripts/fetch_global_odds.py --light "$LIGHT_WINDOW"   # re-merge into newest
-            else
-              cp -a /tmp/ours/. data/global_odds/latest/   # a full fetch is a complete, newer snapshot
+            [ "$i" -lt 4 ] || break
+            # Keep a concurrent price update; don't re-fetch or restore the older JSON wholesale.
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python scripts/fetch_global_odds.py --reconcile-refresh "$backup"
+            if [ -z "$LIGHT_WINDOW" ]; then
+              for path in "$backup/"*.csv "$backup/"season_* "$backup/new_leagues"; do
+                [ ! -e "$path" ] || cp -a "$path" data/global_odds/latest/
+              done
             fi
             sleep 3
           done
