@@ -138,9 +138,9 @@ def yaz(ledger, out_dir: Path | str, min_n: int = MIN_N) -> list[Path]:
     """``LIGLER.md`` ve ``lig_karnesi.json``'u defterden yeniden üretir; yalnız içerik değiştiyse yazar."""
     from quantfoot.evaluation import ileri_kayit as IK
 
-    t, s, f = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar"))
-    picks = [p for p in ledger.read("secimler") if p.get("tur") == "deger"]
-    picks += [u for u in ledger.read("uyari") if u.get("id")]
+    t, s, f, sec, alerts = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "uyari")
+    picks = [p for p in sec if p.get("tur") == "deger"]
+    picks += [u for u in alerts if u.get("id")]
     rows = ozet(IK.settle_picks(picks, t, s, f), t, min_n=min_n)
     out_dir = Path(out_dir)
     written = []

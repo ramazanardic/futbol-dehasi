@@ -110,6 +110,37 @@ class Ledger:
                     continue  # yarım kalmış satır (yazma kesildi): ölçüme girmez, dosya yine değiştirilmez
         return out
 
+    def nesine_identities(self) -> tuple[dict[str, str], dict[str, str]]:
+        """Kod -> tekil tahmin ve mükerrer ID -> asıl ID. Ham defter değişmez."""
+        predictions = {r["id"]: r for r in self.read("tahminler")}
+        by_code: dict[str, set[str]] = defaultdict(set)
+        by_id: dict[str, set[str]] = defaultdict(set)
+        for row in self.read("nesine") + self.read("secimler"):
+            mid, code = row.get("id"), row.get("nesine_kod")
+            if mid in predictions and code is not None:
+                code = str(code)
+                by_code[code].add(mid)
+                by_id[mid].add(code)
+        canonical, duplicates = {}, {}
+        for code, ids in by_code.items():
+            if any(len(by_id[mid]) != 1 for mid in ids):
+                continue  # çelişkili kimliği otomatik birleştirme
+            try:
+                times = [utc(predictions[mid]["kickoff_utc"]) for mid in ids]
+                if max(times) - min(times) > dt.timedelta(minutes=5):
+                    continue  # saat değişikliği, ayrı inceleme gerektirir
+                mid = min(ids, key=lambda x: (utc(predictions[x]["kayit_utc"]), x))
+            except (KeyError, TypeError, ValueError):
+                continue
+            canonical[code] = mid
+            duplicates.update({other: mid for other in ids - {mid}})
+        return canonical, duplicates
+
+    def read_canonical(self, *kinds: str) -> list[list[dict[str, Any]]]:
+        """Raporlar aynı karşılaşmayı iki kere ölçmez; ham satırlar denetim için kalır."""
+        _, duplicates = self.nesine_identities()
+        return [[r for r in self.read(kind) if r.get("id") not in duplicates] for kind in kinds]
+
 
 # ------------------------------------------------------------------------------------------------ yardımcılar
 def utc(text: Any) -> dt.datetime:
@@ -610,9 +641,9 @@ TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç
 def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     """Haftalık dosyalar (başlama haftası, TSİ) + GENEL.md. Yalnız içerik değiştiyse yazar."""
     out_dir = Path(out_dir)
-    t, s, f, p, c, kd = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
-                                                  "kadro"))
-    p = p + [u for u in ledger.read("uyari") if u.get("id")]  # anlık uyarılar da seçim olarak ölçülür
+    t, s, f, p, c, kd, u = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
+                                                "kadro", "uyari")
+    p = p + [r for r in u if r.get("id")]  # anlık uyarılar da seçim olarak ölçülür
     weeks: dict[str, list[dict]] = defaultdict(list)
     for row in t:
         weeks[week_key(row["kickoff_utc"])].append(row)

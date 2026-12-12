@@ -142,3 +142,12 @@ birebir aynı çıktı, bu yüzden o kullanılıyor.
 - İY ve İY/MS yok. Arşivin yakalamadığı maç dosyada da yok; uydurma oran yazılmaz.
 - Yeniden üretmek için: `git clone https://github.com/alibingul-dev/iddaa-scanner /tmp/iddaa-scanner` sonra
   `python scripts/nesine_geriye_doldur.py --kaynak-depo /tmp/iddaa-scanner --baslangic 2026-12-04 --bitis 2026-12-10`.
+
+## Aynı karşılaşma birden fazla kaynaktan gelirse
+
+İleri kayıt, benzer takım adlarının yanında başlama saatini de kontrol eder (en fazla 30 dakika).
+Aynı saatteki kaynak satırları tek bir Nesine koduyla doğrulanırsa ayrı tahmin açılmaz. Bir maç için
+birbirinden ayırt edilemeyen iki bülten adayı varsa otomatik oran bağlantısı kurulmaz. Eski defterde aynı kodla
+ve en fazla 5 dakika farkla açılan çift kayıtlar özetlerde ilk tahmine indirgenir; ham satırlar silinmez.
+Bir saat değişikliği bu kuralla eski maçın üzerine yazılmaz. Canlı bülten okunamazsa ileri kayıt, son turu
+en fazla 20 dakika önce olan yerel arşivi kullanabilir. Eksik ana pazarlar tahmin defterine uydurularak eklenmez.

@@ -253,7 +253,7 @@ def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict 
     except RuntimeError as exc:
         print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: Nesine okunamadı: {exc}", file=sys.stderr)
         return {"nesine": "hata", "yeni": 0, "baslamalar": []}
-    records = IK.Ledger(args.defter).read("tahminler")
+    (records,) = IK.Ledger(args.defter).read_canonical("tahminler")
     nes = nesine_rows(nd.parse_prebulten(payload), records, now, args.ufuk)
     n = rec.add(nes)
     k = 0

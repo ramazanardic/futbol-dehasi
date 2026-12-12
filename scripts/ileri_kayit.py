@@ -112,28 +112,77 @@ def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tu
 def _find_record(group: list[dict], candidates: list[dict]) -> dict | None:
     for rec in candidates:
         for r in group:
-            if G.same_match({"home": rec["home"], "away": rec["away"], "kickoff_utc": rec["kickoff_utc"]}, r):
+            if (abs(IK.utc(rec["kickoff_utc"]) - IK.utc(r["kickoff_utc"])) <= dt.timedelta(minutes=30)
+                    and G.same_match(rec, r)):
                 return rec
     return None
 
 
-def _pair_bulten(rec: dict, bulten: list[dict]) -> dict | None:
+def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = 30) -> dict | None:
     from quantfoot.data.match_dossier import name_similarity
     from quantfoot.markets import nesine_deger as nd
 
     ko = IK.utc(rec["kickoff_utc"])
-    best, score = None, 0.0
+    candidates: dict[str, tuple[tuple[float, float], dict]] = {}
     for b in bulten:
-        if b.get("kickoff_utc") and abs((IK.utc(b["kickoff_utc"]) - ko).total_seconds()) > 3 * 3600:
+        if b.get("code") is None:
             continue
-        s = min(name_similarity(rec["home"], str(b.get("home") or "")),
-                name_similarity(rec["away"], str(b.get("away") or "")))
-        if s > score:
-            best, score = b, s
-    return best if best is not None and score >= nd.MIN_NAME_SCORE else None
+        try:
+            gap = abs((IK.utc(b.get("kickoff_utc")) - ko).total_seconds())
+        except (TypeError, ValueError):
+            continue
+        if gap > max_minutes * 60:
+            continue
+        home = b.get("home") or ""
+        away = b.get("away") or ""
+        # Resmî fikstürle doğrulanmış tek sağlayıcı etiketi; Clydebank için genel bir takma ad değil.
+        if (str(b["code"]) == "3373240" and home.casefold() == "clyde bank"
+                and away.casefold() == "elgin city" and ko == IK.utc("2026-12-12T15:00:00Z")):
+            home = "Clyde"
+        score = min(name_similarity(rec["home"], home), name_similarity(rec["away"], away))
+        if score < nd.MIN_NAME_SCORE:
+            continue
+        key = str(b["code"])
+        rank = (score, -gap)
+        if key not in candidates or rank > candidates[key][0]:
+            candidates[key] = (rank, b)
+    ranked = sorted(candidates.values(), key=lambda v: v[0], reverse=True)
+    if not ranked or (len(ranked) > 1 and ranked[0][0] == ranked[1][0]):
+        return None
+    return ranked[0][1]
 
 
-def load_bulten(args, catalog: dict | None = None, every: list | None = None) -> tuple[list[dict] | None, str]:
+def _nesine_groups(refs: list[dict], bulten: list[dict] | None, now: dt.datetime):
+    """İki kaynak grubunu yalnız aynı tekil Nesine kodu ve yakın başlama saatiyle birleştir."""
+    if not bulten:
+        return [(group, None) for group in G.group_references(refs)]
+    anchored: dict[str, tuple[list[dict], dict]] = {}
+    unanchored = []
+    def add(group: list[dict], b: dict) -> None:
+        code = str(b["code"])
+        if code not in anchored:
+            anchored[code] = ([], b)
+        anchored[code][0].extend(group)
+
+    for group in G.group_references(refs):
+        pairs = [(ref, _pair_bulten(ref, bulten, max_minutes=5)) for ref in group]
+        codes = {str(b["code"]) for _, b in pairs if b is not None}
+        if len(codes) == 1:
+            add(group, next(b for _, b in pairs if b is not None))
+        elif codes:
+            # Ad temelli grup çelişiyorsa iki farklı Nesine maçının fiyatlarını ayır.
+            for ref, b in pairs:
+                if b is not None:
+                    add([ref], b)
+                else:
+                    unanchored.append(([ref], None))
+        else:
+            unanchored.append((group, _pair_bulten(G.head_of(group, now), bulten)))
+    return list(anchored.values()) + unanchored
+
+
+def load_bulten(args, catalog: dict | None = None, every: list | None = None,
+                *, now: dt.datetime | None = None) -> tuple[list[dict] | None, str]:
     """(bülten maçları ya da None, durum). Hata kaydı durur, iş durmaz.
 
     ``catalog`` verilirse bültendeki 3 ve 9 seçenekli açık pazar kimlikleri (İY ve İY/MS adayları) içine yazılır;
@@ -153,6 +202,12 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None) ->
             every.extend(nd.parse_prebulten(payload, include_closed=True))
         return nd.parse_prebulten(payload), "tamam"
     except Exception as exc:  # noqa: BLE001 - erişim engeli, değişen uç nokta: not düşülür
+        if now is not None and not args.bulten:
+            from quantfoot.evaluation import nesine_kayit as NK
+
+            fallback = NK.bulten(Path(args.kok).parent / "nesine_kayit", now)
+            if fallback:
+                return fallback, f"taze yerel arşiv (canlı bülten okunamadı: {str(exc)[:120]})"
         return None, f"hata: {str(exc)[:200]}"
 
 
@@ -170,8 +225,11 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         except (KeyError, ValueError, TypeError):
             continue
     existing = ledger.read("tahminler")
+    by_id = {row["id"]: row for row in existing}
+    owners, duplicates = ledger.nesine_identities()
     horizon = now + dt.timedelta(hours=ufuk_h)
-    live = [t for t in existing if IK.utc(t["kickoff_utc"]) > now - dt.timedelta(hours=G.SAME_MATCH_GAP_H)]
+    live = [t for t in existing if t["id"] not in duplicates
+            and IK.utc(t["kickoff_utc"]) > now - dt.timedelta(hours=G.SAME_MATCH_GAP_H)]
     last_price: dict[str, dict] = {}
     for p in ledger.read("fiyatlar"):
         last_price[p["id"]] = p
@@ -183,13 +241,18 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
 
     new_t, new_p, new_s, new_n = [], [], [], []
     ids = {t["id"] for t in existing}
-    for group in G.group_references(refs):
+    for group, b in _nesine_groups(refs, bulten, now):
         # Kayıt, raporla aynı fiyatı kullanır: taze satır önce (G.head_of). Önceden grubun ilk satırı (kaynak sırası)
         # alınıyordu; sabahki Pinnacle ya da football-data fiyatı taze borsa fiyatının yerine seçim üretiyordu.
         head = G.head_of(group, now)
         fresh = (G._age_h(head, now) is not None and G._age_h(head, now) <= G.TAZE_FIYAT_SA)
         ko = IK.utc(head["kickoff_utc"])
+        code = str(b["code"]) if b is not None else None
+        owner = by_id.get(owners.get(code))
         rec = _find_record(group, live)
+        if (owner and abs(IK.utc(owner["kickoff_utc"]) - ko) <= dt.timedelta(minutes=5)
+                and b is not None and _pair_bulten(owner, [b]) is not None):
+            rec = owner
         prices = _prices(head, group)
         league = next((G._fd_league(r.get("league")) for r in group if G._fd_league(r.get("league"))), None)
         if rec is None:
@@ -209,6 +272,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                    "not": None if prices["ou25"] else "2.5 fiyatı yok: yalnız sonuç pazarları"}
             new_t.append(rec)
             live.append(rec)
+            by_id[mid] = rec
         if IK.utc(rec["kickoff_utc"]) <= now:
             continue
         obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **_latest_prices(group)}
@@ -217,11 +281,11 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             new_p.append(obs)
             last_price[rec["id"]] = obs
 
-        if not bulten:
+        if b is None or _pair_bulten(rec, [b]) is None:
             continue
-        b = _pair_bulten(rec, bulten)
-        if b is None:
-            continue
+        if owner and owner["id"] != rec["id"]:
+            continue  # aynı kodu ikinci tahmine bağlama (saat değişmiş olsa bile)
+        owners[code] = rec["id"]
         base = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, "nesine_kod": b.get("code"),
                 "lig_adi": b.get("league")}
         # Lig karnesinin dışladığı ligde de değer seçimi kaydedilir (``lig_disi``): ölçüm sürer, lig düzelirse döner.
@@ -342,7 +406,8 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
     done = {s["id"] for s in ledger.read("sonuclar")}
     seen: set[str] = set()
     todo = []
-    for t in ledger.read("tahminler"):
+    (predictions,) = ledger.read_canonical("tahminler")
+    for t in predictions:
         if t["id"] in done or t["id"] in seen:
             continue
         seen.add(t["id"])
@@ -409,8 +474,8 @@ def main(argv: list[str] | None = None) -> int:
             run["referans_uretim"] = refs.get("generated_utc")
             catalog: dict[str, int] = {}
             every: list[dict] = []
-            bulten, run["nesine"] = load_bulten(args, catalog, every)
-            if bulten is not None:
+            bulten, run["nesine"] = load_bulten(args, catalog, every, now=now)
+            if run["nesine"] == "tamam":
                 args.rapor.mkdir(parents=True, exist_ok=True)
                 (args.rapor / "son_oranlar.json").write_text(son_oranlar(every, now, args.son_ufuk), encoding="utf-8")
             if catalog:

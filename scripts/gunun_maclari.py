@@ -283,7 +283,22 @@ def st_guncelle(ctx: Ctx) -> str:
 def _tokens(name: str) -> set[str]:
     from quantfoot.data.match_dossier import _norm
 
-    return {t for t in _norm(name).split() if len(t) >= 3}
+    # "United" gibi ortak ekler, farklı kulüpleri aynı maç saymaya yetmez.
+    generic = {"united", "city", "town", "county", "athletic", "sporting", "real", "reserve", "women", "youth"}
+    return {t for t in _norm(name).split() if len(t) >= 3 and t not in generic}
+
+
+# Tam sağlayıcı adları; genel benzerlik eşiğini gevşetmeden doğrulanmış yazımları birleştir.
+_FIXTURE_NAME_ALIASES = {
+    "al hazem saudi": "al hazem", "al hazm": "al hazem",
+    "stade lavallois": "laval", "usl dunkerque": "dunkerque",
+}
+
+
+def _fixture_name(name: str) -> str:
+    from quantfoot.data.match_dossier import _norm
+
+    return _FIXTURE_NAME_ALIASES.get(_norm(name), name)
 
 
 def same_match(a: dict, b: dict) -> bool:
@@ -295,15 +310,18 @@ def same_match(a: dict, b: dict) -> bool:
     gap_h = abs((_utc(a["kickoff_utc"]) - _utc(b["kickoff_utc"])).total_seconds()) / 3600
     if gap_h > SAME_MATCH_GAP_H:
         return False
-    sh = name_similarity(str(a["home"]), str(b["home"]))
-    sa = name_similarity(str(a["away"]), str(b["away"]))
+    sh = name_similarity(_fixture_name(str(a["home"])), _fixture_name(str(b["home"])))
+    sa = name_similarity(_fixture_name(str(a["away"])), _fixture_name(str(b["away"])))
     if min(sh, sa) >= SAME_MATCH_SIM:
         return True
     if gap_h > 5 / 60 or max(sh, sa) < SAME_MATCH_SIM:
         return False
     weak = ("home", "away")[sh >= SAME_MATCH_SIM]
     ta, tb = _tokens(str(a[weak])), _tokens(str(b[weak]))
-    return bool(ta & tb) or (not ta or not tb) and str(a[weak]).split()[0].lower() == str(b[weak]).split()[0].lower()
+    if ta & tb:
+        return True
+    aa, bb = str(a[weak]).split(), str(b[weak]).split()
+    return bool(aa and bb and aa[0].lower() == bb[0].lower() and 1 < len(aa[0]) < 3)
 
 
 def group_references(refs: list[dict]) -> list[list[dict]]:

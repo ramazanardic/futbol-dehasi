@@ -302,3 +302,13 @@ def test_research_template_has_contradiction_field(tmp_path):
 def test_score_line_without_goal_price_says_derived():
     s = {"ms": [{"skor": "1-0", "olasilik": 0.12}], "iy": [], "2y": [], "dusuk_guven": True}
     assert "MS fiyatından türetildi" in G.score_line(s)
+
+
+def test_verified_fixture_aliases_group_without_nesine_and_keep_england_separate():
+    ko = "2026-12-12T15:00:00+00:00"
+    for a, b in (
+        (_ref("Al-Ettifaq", "Al-Hazem Saudi Club", ko), _ref("Al-Ettifaq", "Al Hazm", ko)),
+        (_ref("Stade Lavallois", "USL Dunkerque", ko), _ref("Laval", "Dunkerque", ko)),
+    ):
+        assert G.same_match(a, b)
+    assert not G.same_match(_ref("Sheff Utd", "Burnley", ko), _ref("Peterborough United", "Barnsley", ko))

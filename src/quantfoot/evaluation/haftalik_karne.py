@@ -162,8 +162,8 @@ def nesine_kapanis_ekle(picks: Sequence[Mapping[str, Any]], sik: Iterable[Mappin
 def veri(ledger: IK.Ledger, kayit_kok: Path | str | None = None) -> dict[str, Any]:
     """Defterin tamamı + ölçülmüş seçimler. ``kayit_kok``: sık Nesine kaydı (varsayılan defterin yanındaki
     ``nesine_kayit``; yoksa yalnız saatlik kayıt kullanılır)."""
-    t, s, f, sec, c, u, n = (ledger.read(k) for k in ("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
-                                                      "uyari", "nesine"))
+    t, s, f, sec, c, u, n = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
+                                                 "uyari", "nesine")
     kok = Path(kayit_kok) if kayit_kok is not None else Path(ledger.root).parent / "nesine_kayit"
     sik = NK.oku(kok)
     settled = nesine_kapanis_ekle(IK.settle_picks(sec + [x for x in u if x.get("id")], t, s, f), sik,

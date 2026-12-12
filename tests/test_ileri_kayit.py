@@ -321,3 +321,72 @@ def test_odds_band_excludes_upper_boundary_and_pending_profit():
     lines = IK._pick_section([pick, {**pick, "oran": 5, "kar": -1, "tuttu": False},
                               {**pick, "oran": 2, "kar": None, "clv": .02}])
     assert "| test | 1 | %100.0 | +%80.0 | 1 | +%2.00 |" in lines
+
+
+def _hazem_refs():
+    return _refs(
+        _ref("Al-Ettifaq", "Al-Hazem Saudi Club", source="Matchbook (borsa)"),
+        _ref("Al-Ettifaq", "Al Hazm", source="Smarkets (borsa)"),
+    )
+
+
+def test_same_nesine_code_groups_provider_aliases_before_prediction(tmp_path, monkeypatch):
+    monkeypatch.setattr(S.G, "_FIXTURE_NAME_ALIASES", {})
+    led = IK.Ledger(tmp_path)
+    bulten = [{**_bulten()[0], "code": 3389756, "home": "AL Ettifaq", "away": "AL Hazem"}]
+    assert S.kaydet(led, _hazem_refs(), T0, bulten)["yeni_tahmin"] == 1
+    [rec] = led.read("tahminler")
+    [row] = led.read("nesine")
+    assert rec["id"] == row["id"]
+    assert row["nesine_kod"] == 3389756
+    assert set(rec["kaynaklar"]) == {"Matchbook (borsa)", "Smarkets (borsa)"}
+
+
+def test_nesine_pair_must_be_close_and_unambiguous():
+    rec = _ref()
+    [row] = _bulten()
+    assert S._pair_bulten(rec, [{**row, "kickoff_utc": "2026-12-12T19:00:00+00:00"}]) is None
+    assert S._pair_bulten(rec, [row, {**row, "code": 102}]) is None
+    assert S._pair_bulten(rec, [{**row, "kickoff_utc": "2026-12-12T17:20:00+00:00"}, row]) == row
+
+
+def test_historical_duplicate_keeps_first_prediction_without_rewriting(tmp_path):
+    led = IK.Ledger(tmp_path)
+    old = [{**ref, "id": S._match_id(ref), "kayit_utc": T0.isoformat()} for ref in _hazem_refs()["references"]]
+    assert led.append("tahminler", old) == 2
+    for rec in old:
+        led.append("nesine", [{"id": rec["id"], "kickoff_utc": KO, "nesine_kod": 3389756}])
+    before = _lines(tmp_path)
+    (tahminler,) = led.read_canonical("tahminler")
+    assert tahminler == [min(old, key=lambda row: (row["kayit_utc"], row["id"]))]
+    assert _lines(tmp_path) == before
+
+
+def test_historical_reschedule_is_not_silently_merged(tmp_path):
+    led = IK.Ledger(tmp_path)
+    old = {"id": "old", "kickoff_utc": KO, "kayit_utc": T0.isoformat()}
+    new = {**old, "id": "new", "kickoff_utc": "2026-12-12T18:00:00+00:00"}
+    led.append("tahminler", [old, new])
+    led.append("nesine", [{**rec, "nesine_kod": 3373023} for rec in (old, new)])
+    assert led.read_canonical("tahminler") == [[old, new]]
+
+
+def test_failed_live_feed_uses_only_fresh_archive_and_keeps_chindia_link(tmp_path, monkeypatch):
+    from quantfoot.evaluation import nesine_kayit as NK
+    from quantfoot.markets import nesine_deger as nd
+
+    def unavailable():
+        raise RuntimeError("live unavailable")
+
+    row = {**_bulten()[0], "code": 3373549, "home": "Chindia", "away": "Dumbravita"}
+    monkeypatch.setattr(nd, "fetch_prebulten", unavailable)
+    monkeypatch.setattr(NK, "bulten", lambda root, now: [row] if now == T0 else None)
+    args = S.build_parser().parse_args(["--kok", str(tmp_path / "defter")])
+    bulten, status = S.load_bulten(args, now=T0)
+    assert "arşiv" in status and bulten == [row]
+    led = IK.Ledger(tmp_path / "defter")
+    S.kaydet(led, _refs(_ref("FC Chindia Targoviste", "CSC Dumbrăviţa")), T0, bulten)
+    assert led.read("nesine")[0]["nesine_kod"] == 3373549
+    assert S.load_bulten(args, now=T0 + dt.timedelta(minutes=21))[0] is None
+    args.nesine_yok = True
+    assert S.load_bulten(args, now=T0)[0] is None
