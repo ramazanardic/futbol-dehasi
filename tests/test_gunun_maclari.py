@@ -240,7 +240,10 @@ def test_odds_refresh_workflow_is_a_free_self_restarting_loop():
     sure = int(wf.split('SURE_DK: "')[1].split('"')[0])
     aralik = int(wf.split('ARALIK_DK: "')[1].split('"')[0])
     assert sure < step < job < 360 and 15 <= aralik <= 60
-    assert wf.index("git add data/global_odds/latest/references.json") < wf.index("git diff --cached --quiet")
+    assert wf.index("git add data/global_odds/latest/{references,fetch_log}.json") < wf.index("git diff --cached --quiet")
+    assert wf.count('fetch_global_odds.py --light "$PENCERE_SAAT"') == 1
+    assert 'fetch_global_odds.py --reconcile-refresh "$backup"' in wf
+    assert 'if [ "$saglikli_tur" -eq 0 ]' in wf
 
 
 def test_main_exits_nonzero_when_a_stage_failed_but_still_writes_report(tmp_path, monkeypatch):

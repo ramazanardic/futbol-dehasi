@@ -13,7 +13,8 @@ name: oran-tazele
 # Maliyet: repo herkese açık; standart GitHub çalıştırıcı dakikaları ücretsiz ve sınırsız (repo özel olursa bu iş
 # ayda ~43.000 dakika harcar, 2.000'lik ücretsiz kotayı aşar: o zaman kapat). Smarkets ve Matchbook açık API'leri
 # anahtarsız ve aylık kotasız; The Odds API anahtarı bu işe verilmez, o kota harcanmaz.
-# Yalnız references.json değiştiğinde commit edilir (GITHUB_TOKEN commit'i CI'yi tetiklemez).
+# Yalnız başarılı bir fiyat turu commit edilir. Çekim başarısızsa önceki fiyat korunur ve uyarı yazılır.
+# Push çakışırsa eldeki fiyatlar saatlerine göre birleştirilir; aynı borsaya tekrar istek atılmaz.
 #
 # İleri kayıt da bu döngüye bağlı: KAYIT_DK'da bir (fiyat yenilendikten hemen sonra) ileri-kayit iş akışı
 # workflow_dispatch ile başlatılır, yani saatlik kayıt cron'u beklemez ve en taze fiyatı görür. İki iş aynı dosyaya
@@ -69,22 +70,43 @@ jobs:
           son_kayit=0
           son_fiyat=0
           son_yedek=0
+          saglikli_tur=0
+          backup=$(mktemp -d)
+          trap 'rm -rf "$backup"' EXIT
           while :; do
             t0=$(date +%s)
             # Fiyat ARALIK_DK'da bir (2 dk pay: turlar birkaç saniye kayabilir).
             if [ $(( t0 - son_fiyat )) -ge $(( ARALIK_DK * 60 - 120 )) ]; then
               son_fiyat=$t0
-              for i in 1 2 3 4; do
-                # Her turda en yeni veriden başla: global-odds'un tam çekimi araya girmiş olabilir.
-                git fetch -q --depth=1 origin main && git reset -q --hard origin/main
-                python scripts/fetch_global_odds.py --light "$PENCERE_SAAT" || echo "fiyat çekimi başarısız"
-                git add data/global_odds/latest/references.json
-                if git diff --cached --quiet; then echo "yeni fiyat yok"; break; fi
-                git add data/global_odds/latest/fetch_log.json
-                git commit -q -m "data(oran-tazele): $(date -u +%Y-%m-%dT%H:%MZ)"
-                git push -q && break
-                echo "push çakıştı, en yeni veriyle yeniden"; sleep 5
-              done
+              git fetch -q --depth=1 origin main
+              git reset -q --hard origin/main
+              if python scripts/fetch_global_odds.py --light "$PENCERE_SAAT"; then
+                cp data/global_odds/latest/{references,fetch_log}.json "$backup/"
+                gonderildi=0
+                for i in 1 2 3 4; do
+                  git add data/global_odds/latest/{references,fetch_log}.json
+                  if git diff --cached --quiet; then
+                    echo "yeni fiyat yok"
+                    gonderildi=1
+                    break
+                  fi
+                  git commit -q -m "data(oran-tazele): $(date -u +%Y-%m-%dT%H:%MZ)"
+                  if git push -q; then gonderildi=1; break; fi
+                  [ "$i" -lt 4 ] || break
+                  echo "push çakıştı; fiyatlar saatlerine göre birleştiriliyor"
+                  git fetch -q --depth=1 origin main
+                  git reset -q --hard origin/main
+                  python scripts/fetch_global_odds.py --reconcile-refresh "$backup"
+                  sleep 5
+                done
+                if [ "$gonderildi" -eq 1 ]; then
+                  saglikli_tur=$((saglikli_tur + 1))
+                else
+                  echo "::warning::Oranlar çekildi ama GitHub'a gönderilemedi."
+                fi
+              else
+                echo "::warning::Kullanılabilir taze borsa oranı alınamadı; önceki oran kaydı korundu."
+              fi
               # Saatlik ileri kayıt; 5 dk pay, döngü turları birkaç saniye kayabilir.
               if [ $(( $(date +%s) - son_kayit )) -ge $(( KAYIT_DK * 60 - 300 )) ]; then
                 gh workflow run ileri-kayit.yml --ref main --repo "$GITHUB_REPOSITORY" \
@@ -107,6 +129,10 @@ jobs:
             wait=$(( t0 + TUR_DK * 60 - now ))
             if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
           done
+          if [ "$saglikli_tur" -eq 0 ]; then
+            echo "::error::Döngü boyunca hiçbir başarılı oran turu tamamlanmadı."
+            exit 1
+          fi
       - name: Zinciri sürdür
         if: ${{ !cancelled() }}
         env:

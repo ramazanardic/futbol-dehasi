@@ -58,9 +58,9 @@ def test_empty_refresh_keeps_prior_snapshot_time_and_payload(isolated, monkeypat
     before = p.read_bytes()
     for key in ("smarkets", "matchbook", "football_data", "fetch_season_history", "fetch_new_league_history"):
         monkeypatch.setattr(fgo, key, lambda **_: [])
-    fgo.light(2)
+    assert fgo.light(2) is False
     assert p.read_bytes() == before
-    fgo.main()
+    assert fgo.main() == 1
     assert p.read_bytes() == before
 
 
@@ -84,7 +84,7 @@ def test_full_refresh_preserves_only_fresh_missing_prices_of_failed_provider(iso
     monkeypatch.setattr(fgo, "fetch_season_history", lambda: None)
     monkeypatch.setattr(fgo, "fetch_new_league_history", lambda: None)
     assert fgo._write(prev)
-    fgo.main()
+    assert fgo.main() == 0
     merged = json.loads((isolated / "references.json").read_text())
     assert merged["references"] == [fresh, carry]
     assert merged["generated_utc"] == merged["full_utc"]
@@ -93,7 +93,7 @@ def test_full_refresh_preserves_only_fresh_missing_prices_of_failed_provider(iso
 
     monkeypatch.setattr(fgo, "smarkets", lambda: [])
     frozen = (isolated / "references.json").read_bytes()
-    fgo.main()
+    assert fgo.main() == 1
     assert (isolated / "references.json").read_bytes() == frozen
     assert fgo.LOG["refresh_status"] == "no_usable_quotes_snapshot_preserved"
 
@@ -288,3 +288,66 @@ def test_odds_api_default_budget_spreads_quota_over_the_month(monkeypatch):
     ss, calls, _ = _odds_api_stub(monkeypatch, remaining=2, kickoffs={"a": now + dt.timedelta(hours=3)})
     assert ss.fetch_the_odds_api_references(api_key="k", sports=["a"], now=now) == []
     assert [kind for _, kind in calls] == ["events"]  # an exhausted month spends nothing
+
+
+def test_retry_keeps_newer_concurrent_quotes_without_reviving_old_rows(isolated):
+    def at(minutes):
+        return (NOW + dt.timedelta(minutes=minutes)).isoformat()
+
+    fresh = quote(fetched_utc=at(-2), x12=[1.5, 4, 6])
+    other = quote(home="Added by light worker", fetched_utc=at(-2))
+    started = quote(home="Started", kickoff_utc=at(-1), fetched_utc=at(-2))
+    saved = quote(fetched_utc=at(-4), x12=[1.6, 4, 6])
+    added_by_full = quote(home="Full fetch only", fetched_utc=at(-4))
+    latest = {"generated_utc": at(-1), "full_utc": at(-180), "references": [
+        fresh, other, started, quote(home="Gone before collection started", fetched_utc=at(-8)),
+    ]}
+    candidate = {"generated_utc": at(-3), "full_utc": at(-3), "references": [saved, added_by_full]}
+    (isolated / "references.json").write_text(json.dumps(latest))
+    backup = isolated / "backup"
+    backup.mkdir()
+    (backup / "references.json").write_text(json.dumps(candidate))
+    (backup / "fetch_log.json").write_text(json.dumps({"started_utc": at(-5)}))
+    fgo.reconcile_refresh(backup, now=NOW)
+    result = json.loads((isolated / "references.json").read_text())
+    assert result == {"generated_utc": at(-1), "full_utc": at(-3), "references": [fresh, added_by_full, other]}
+
+
+def test_light_refresh_does_not_overwrite_newer_quote(isolated, monkeypatch):
+    fresh = quote(fetched_utc=(NOW - dt.timedelta(minutes=1)).isoformat())
+    stale = quote(x12=[1.5, 4, 6])
+    isolated.joinpath("references.json").write_text(json.dumps({"references": [fresh], "full_utc": RECENT}))
+    monkeypatch.setattr(fgo, "smarkets", lambda **_: [stale])
+    monkeypatch.setattr(fgo, "matchbook", lambda **_: [])
+    assert fgo.light(2) is True
+    result = json.loads(isolated.joinpath("references.json").read_text())
+    assert result["references"] == [fresh]
+
+
+def test_light_cli_propagates_empty_snapshot_failure(isolated, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py", "--light", "8"])
+    monkeypatch.setattr(fgo, "smarkets", lambda **_: [])
+    monkeypatch.setattr(fgo, "matchbook", lambda **_: [])
+    assert fgo.main() == 1
+    assert not (isolated / "references.json").exists()
+    assert fgo.LOG["refresh_status"] == "no_usable_quotes_snapshot_preserved"
+
+
+def test_light_replay_respects_fixture_set_of_a_newer_full_run(isolated):
+    def at(minutes):
+        return (NOW + dt.timedelta(minutes=minutes)).isoformat()
+
+    current = quote(home="Current full only", fetched_utc=at(-3))
+    closed = quote(home="Removed by full", fetched_utc=at(-8))
+    later = quote(home="New price after full", fetched_utc=at(-2))
+    full = {"generated_utc": at(-3), "full_utc": at(-3), "references": [current]}
+    light = {"generated_utc": at(-1), "full_utc": at(-50), "references": [closed, later]}
+    (isolated / "references.json").write_text(json.dumps(full))
+    backup = isolated / "backup"
+    backup.mkdir()
+    (backup / "references.json").write_text(json.dumps(light))
+    (backup / "fetch_log.json").write_text(json.dumps({"started_utc": at(-9)}))
+    fgo.reconcile_refresh(backup, now=NOW)
+    assert json.loads((isolated / "references.json").read_text()) == {
+        "generated_utc": at(-1), "full_utc": at(-3), "references": [current, later],
+    }

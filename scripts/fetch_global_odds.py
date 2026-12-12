@@ -701,16 +701,25 @@ def _atomic_json(path: Path, value) -> None:
         tmp.unlink(missing_ok=True)
 
 
+def _timestamp(value) -> dt.datetime | None:
+    try:
+        stamp = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return stamp if stamp.tzinfo is not None else None
+    except ValueError:
+        return None
+
+
 def _usable_fresh(refs: list[dict], now: dt.datetime) -> int:
     """Count timestamped main odds on upcoming fixtures, not just returned rows."""
     count = 0
     for ref in refs:
         try:
-            stamp = dt.datetime.fromisoformat(str(ref["fetched_utc"]).replace("Z", "+00:00"))
-            kickoff = dt.datetime.fromisoformat(str(ref["kickoff_utc"]).replace("Z", "+00:00"))
+            stamp = _timestamp(ref.get("fetched_utc"))
+            kickoff = _timestamp(ref.get("kickoff_utc"))
             odds = list(map(float, ref["x12"]))
             count += (len(odds) == 3 and all(math.isfinite(o) and o > 1 for o in odds)
-                      and kickoff > now and dt.timedelta(0) <= now - stamp <= dt.timedelta(hours=3))
+                      and kickoff is not None and kickoff > now and stamp is not None
+                      and dt.timedelta(0) <= now - stamp <= dt.timedelta(hours=3))
         except (KeyError, ValueError, TypeError):
             continue
     return count
@@ -730,7 +739,9 @@ def _write(refs: list[dict], full_utc: str | None = None, *, fresh: list[dict] |
         LOG["refresh_status"] = "published"
     else:
         LOG["refresh_status"] = "no_usable_quotes_snapshot_preserved"
-        LOG["errors"].append("no fresh timestamped prices; previous odds snapshot unchanged")
+        warning = "no fresh timestamped prices; previous odds snapshot unchanged"
+        LOG["errors"].append(warning)
+        _say(warning)
     _atomic_json(OUT / "fetch_log.json", LOG)
     _say(json.dumps(LOG["counts"]) + f" errors: {len(LOG['errors'])}")
     return bool(accepted)
@@ -740,13 +751,65 @@ def _key(r: dict) -> tuple:
     return (r.get("source"), r.get("home"), r.get("away"), r.get("kickoff_utc"))
 
 
-def light(window_hours: float) -> None:
+def _merge_prices(rows: list[dict], incoming: list[dict], now: dt.datetime, *,
+                  add_after: dt.datetime | None = None, add_missing: bool = True) -> list[dict]:
+    """Keep the newest usable price per book/fixture; never extend a quote's recorded lifetime."""
+    merged = {_key(row): row for row in rows}
+    cutoff = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+    for ref in incoming:
+        if not _usable_fresh([ref], now):
+            continue
+        key = _key(ref)
+        stamp = _timestamp(ref.get("fetched_utc"))
+        old = merged.get(key)
+        if old is None:
+            if add_missing and (add_after is None or stamp >= add_after):
+                merged[key] = ref
+        elif not _usable_fresh([old], now) or stamp > (_timestamp(old.get("fetched_utc")) or cutoff):
+            merged[key] = ref
+    return list(merged.values())
+
+
+def _snapshot() -> dict:
+    path = OUT / "references.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def reconcile_refresh(backup: Path, *, now: dt.datetime | None = None) -> None:
+    """Replay a completed collection over the current branch without another provider request."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    saved = json.loads((backup / "references.json").read_text(encoding="utf-8"))
+    log = json.loads((backup / "fetch_log.json").read_text(encoding="utf-8"))
+    current = _snapshot()
+    started = _timestamp(log.get("started_utc"))
+    if started is None:
+        raise ValueError("Collection start time is missing; refusing to replay the snapshot")
+    epoch = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+
+    def field_newest(field: str):
+        return max((saved.get(field), current.get(field)), key=lambda v: _timestamp(v) or epoch)
+
+    # For a full refresh use the newly collected fixture set, but carry rows collected in parallel.
+    # If main has an even newer full refresh, never restore rows it intentionally dropped.
+    current_full = _timestamp(current.get("full_utc")) or epoch
+    if current_full > (_timestamp(saved.get("full_utc")) or epoch):
+        rows = _merge_prices(current["references"], saved["references"], now, add_after=current_full)
+    else:
+        rows = _merge_prices(saved["references"], current.get("references", []), now, add_after=started)
+    _atomic_json(OUT / "references.json", {"generated_utc": field_newest("generated_utc"),
+                                          "full_utc": field_newest("full_utc"), "references": rows})
+    path = OUT / "fetch_log.json"
+    latest_log = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if (_timestamp(latest_log.get("finished_utc")) or epoch) > (_timestamp(log.get("finished_utc")) or epoch):
+        log = latest_log
+    _atomic_json(path, log)
+
+
+def light(window_hours: float) -> bool:
     """Pre-kick-off refresh: re-fetch Smarkets (all stored markets) only for matches starting within the window
     and merge them into the last full snapshot, so line-up news is priced in without a full 5-minute run."""
-    old, full_utc = [], None
-    if (OUT / "references.json").exists():
-        prev = json.loads((OUT / "references.json").read_text(encoding="utf-8"))
-        old, full_utc = prev.get("references", []), prev.get("full_utc") or prev.get("generated_utc")
+    prev = _snapshot()
+    old, full_utc = prev.get("references", []), prev.get("full_utc", prev.get("generated_utc"))
     LOG["mode"] = f"light ({window_hours:g} h)"
     try:
         fresh = smarkets(window_hours=window_hours)
@@ -759,8 +822,8 @@ def light(window_hours: float) -> None:
     except Exception as exc:
         LOG["errors"].append(f"light matchbook: {type(exc).__name__}: {exc}")
         logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
-    keys = {_key(r) for r in fresh}
-    _write([r for r in old if _key(r) not in keys] + fresh, full_utc=full_utc, fresh=fresh)
+    merged = _merge_prices(old, fresh, dt.datetime.now(dt.timezone.utc))
+    return _write(merged, full_utc=full_utc, fresh=fresh)
 
 
 def _preserve_degraded_prices(refs: list[dict], degraded: set[str], now: dt.datetime) -> list[dict]:
@@ -788,23 +851,27 @@ def _preserve_degraded_prices(refs: list[dict], degraded: set[str], now: dt.date
     return [r for r in refs if _key(r) not in carry_keys] + carry
 
 
-USAGE = "kullanım: fetch_global_odds.py [--light SAAT | --season-history [SEZON]]"
+USAGE = "kullanım: fetch_global_odds.py [--light SAAT | --season-history [SEZON] | --reconcile-refresh KLASÖR]"
 
 
-def main() -> None:
+def main() -> int:
     args = sys.argv[1:]
-    if args and (args[0] not in ("--light", "--season-history") or (args[0] == "--light" and len(args) != 2)
-                 or len(args) > 2):
-        sys.exit(USAGE)  # bilinmeyen seçenek tam çekime dönüşüp latest/ dosyasının üstüne yazmasın
+    if args:
+        flag, *values = args
+        if ((flag == "--season-history" and len(values) > 1)
+                or (flag in ("--light", "--reconcile-refresh") and len(values) != 1)
+                or flag not in ("--light", "--season-history", "--reconcile-refresh")):
+            sys.exit(USAGE)  # bilinmeyen seçenek tam çekime dönüşüp latest/ dosyasının üstüne yazmasın
     OUT.mkdir(parents=True, exist_ok=True)
-    if len(sys.argv) > 2 and sys.argv[1] == "--light":
-        light(float(sys.argv[2]))
-        return
-    if len(sys.argv) > 1 and sys.argv[1] == "--season-history":
-        season = sys.argv[2] if len(sys.argv) > 2 else None
-        fetch_season_history(season=season)
+    if args and args[0] == "--light":
+        return 0 if light(float(args[1])) else 1
+    if args and args[0] == "--reconcile-refresh":
+        reconcile_refresh(Path(args[1]))
+        return 0
+    if args and args[0] == "--season-history":
+        fetch_season_history(season=args[1] if len(args) == 2 else None)
         fetch_new_league_history()
-        return
+        return 0
     refs: list[dict] = []
     # Pinnacle (football-data) first: small, fast, most reliable. Saved before the exchange fetch.
     degraded: set[str] = set()
@@ -829,8 +896,11 @@ def main() -> None:
             degraded.update(sources)
     # Give the live providers the first use of the time budget; publish only the
     # completed collection, then update optional historical inputs separately.
-    merged = _preserve_degraded_prices(refs, degraded, dt.datetime.now(dt.timezone.utc))
-    _write(merged, fresh=refs, full_refresh=True)
+    now = dt.datetime.now(dt.timezone.utc)
+    merged = _preserve_degraded_prices(refs, degraded, now)
+    merged = _merge_prices(merged, _snapshot().get("references", []), now, add_missing=False)
+    if not _write(merged, fresh=refs, full_refresh=True):
+        return 1
     _say(f"--- fetch_season_history (time left {_time_left():.0f}s)")
     try:
         fetch_season_history()
@@ -840,8 +910,8 @@ def main() -> None:
         logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
         _say(f"fetch_season_history failed: {type(exc).__name__}: {exc}")
     _atomic_json(OUT / "fetch_log.json", LOG)
-
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
