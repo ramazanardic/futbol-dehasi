@@ -5,6 +5,7 @@ import datetime as dt
 import math
 import re
 from collections import defaultdict
+from dataclasses import replace
 
 import numpy as np
 
@@ -24,8 +25,35 @@ def _bounded(prob: float) -> float:
     return round(min(1.0, max(0.0, float(prob))), 6)
 
 
+REFERENCE = "Sabit devre referansı"
+_REFERENCE_SHARE = 0.45
+_REFERENCE_TABLE = ym.binomial_table(_REFERENCE_SHARE)
+_DRAW_MARKETS = ("MS X", "İY X", "2Y X", "İY/MS 0/0")
+
+
 ASIAN_STATES = (BetResult.WIN, BetResult.HALF_WIN, BetResult.PUSH, BetResult.HALF_LOSS, BetResult.LOSS)
 ASIAN_NAMES = ("tuttu", "yarım tuttu", "iade", "yarım yattı", "yattı")
+
+
+def _half_grid(j: np.ndarray) -> np.ndarray:
+    """Convert [full home, full away, half home, half away] into the two half scores."""
+    fh, fa, h1, a1 = np.nonzero(j)
+    valid = (fh >= h1) & (fa >= a1)
+    fh, fa, h1, a1 = (x[valid] for x in (fh, fa, h1, a1))
+    grid = np.zeros_like(j)
+    grid[h1, a1, fh - h1, fa - a1] = j[fh, fa, h1, a1]
+    return grid
+
+
+def _reference_forecasts(raw: np.ndarray, closing: dict) -> dict:
+    """Same score market inputs; no Yarı fitted score factors or league-specific split."""
+    grid = GoalGrid(_half_grid(ym.joint(raw, _REFERENCE_TABLE)))
+    keys = set(_DRAW_MARKETS)
+    keys.update(f"{scope}Skor {h}-{a}" for scope in ("", "İY ", "2Y ") for h in range(7) for a in range(7))
+    out = {k: _bounded(grid.prob(goal_event_mask(k, grid))) for k in sorted(keys)}
+    if "MS X" in closing:
+        out["MS X"] = closing["MS X"]  # both use the same de-vigged 1X2 anchor
+    return out
 
 
 def forecasts(x12, ou25, division, full, half) -> dict:
@@ -36,15 +64,12 @@ def forecasts(x12, ou25, division, full, half) -> dict:
     if ou25 is None:
         return out  # same no-goal-data restriction as the production motors
     params = ym.load_params()
-    j = ym.joint(ym.score_grid(x12, ou25, params), params.table(division))
-    fh, fa, h1, a1 = np.nonzero(j)
-    valid = (fh >= h1) & (fa >= a1)
-    fh, fa, h1, a1 = (x[valid] for x in (fh, fa, h1, a1))
-    # Yarı uses J[FT home, FT away, HT home, HT away], the market parser uses each half separately.
-    grid = np.zeros_like(j)
-    grid[h1, a1, fh - h1, fa - a1] = j[fh, fa, h1, a1]
+    raw = ym.score_grid(x12, ou25, replace(params, score_factors=None))
+    fit = ym.apply_score_factors(raw, params.score_factors)
+    grid = _half_grid(ym.joint(fit, params.table(division)))
     g = GoalGrid(grid)
     standard = {_canonical(k) for f in price_goal_markets(grid).values() for k in f}
+    out[REFERENCE] = _reference_forecasts(raw, closing)
     for scope, limit in (("", 15), ("İY ", 10), ("2Y ", 10), ("Ev ", 10), ("Dep ", 10),
                          ("Ev İY ", 8), ("Dep İY ", 8), ("Ev 2Y ", 8), ("Dep 2Y ", 8)):
         standard.update(f"{scope}{i}.5 {side}" for i in range(limit) for side in ("Alt", "Üst"))
@@ -161,7 +186,8 @@ def _verified_pairs(records, results):
         if ready:
             results_by_id.setdefault(row["id"], row)
     first = ik.prematch(r for r in records if r.get("markets"))
-    for row in first.values():
+    seen_sources = set()
+    for row in sorted(first.values(), key=lambda r: (ik.utc(r["kayit_utc"]), r["id"])):
         result = results_by_id.get(row["id"])
         try:
             if (result is None or ik.utc(result["kickoff_utc"]) != ik.utc(row["kickoff_utc"])
@@ -173,6 +199,11 @@ def _verified_pairs(records, results):
                 continue
         except (ValueError, TypeError, KeyError):
             continue
+        event = str(result.get("espn_event") or "").strip()
+        if event.isdigit():
+            if event in seen_sources:
+                continue
+            seen_sources.add(event)
         yield row, result
 
 
@@ -188,6 +219,8 @@ def score(records, results) -> tuple[int, list[dict]]:
         verified += 1
         seen = {}
         for motor, selections in row["markets"].items():
+            if motor == REFERENCE:
+                continue  # independently paired below rather than blended into the general tally
             for label, p in selections.items():
                 if motor == "Yarı / Asya":
                     grade = settle_bet(label, result.get("ht"), result["ft"])
@@ -277,13 +310,65 @@ def _render_exact(rows) -> list[str]:
     return lines + [""]
 
 
+def paired_draw_summary(records, results) -> list[dict]:
+    """Only compare forecasts frozen in the same row before the same fixture."""
+    totals = defaultdict(lambda: [[0, 0, 0., 0., 0., 0], [0, 0, 0., 0., 0., 0]])
+    for row, result in _verified_pairs(records, results):
+        main = row["markets"].get("Yarı") or {}
+        ref = row["markets"].get(REFERENCE) or {}
+        if not ref or (observed := _slice(result)) is None:
+            continue
+        for key in _DRAW_MARKETS:
+            a, b = main.get(key), ref.get(key)
+            if not all(isinstance(p, (int, float)) and not isinstance(p, bool) and 0 <= p <= 1
+                       for p in (a, b)):
+                continue
+            outcome = _result(key, *observed)
+            if outcome is None:
+                continue
+            _accumulate(totals[key][0], a, outcome)
+            _accumulate(totals[key][1], b, outcome)
+    return [{"pazar": key, "n": a[0], "oldu": a[1], "y_beklenen": a[2], "r_beklenen": b[2],
+             "y_brier": a[3]/a[0], "r_brier": b[3]/a[0], "fark": (a[4]-b[4])/a[0]}
+            for key in _DRAW_MARKETS if key in totals for a, b in (totals[key],)]
+
+
+def _render_paired(records, results) -> list[str]:
+    lines = ["## Aynı maçlarda beraberlik ve tam skor", "",
+             "Sabit referans aynı oranları alır ve her takımın gollerini %45 ilk devre payıyla böler. "
+             "Lig, devre skoru ve özel uyarlama katsayılarını öğrenmez. MS X aynı fiyata bağlıdır; "
+             "bu kalemde iki bağımsız tahmin yoktur.", "",
+             "Yalnız aynı maç önü kaydında iki tahmini de olan maçlar. "
+             "Beklenen adet = olasılıkların toplamı. Brier ve log-loss farkında düşük daha iyi.", ""]
+    draws = paired_draw_summary(records, results)
+    if not draws:
+        return lines + ["Henüz iki tahmini de maç öncesinde kaydedilmiş, sonucu doğrulanmış ortak maç yok.", ""]
+    lines += ["| Pazar | Maç | Gerçekleşen | Beklenen Yarı / referans | Brier Yarı / referans | Log-loss farkı |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for r in draws:
+        label = "İY/MS X/X" if r["pazar"] == "İY/MS 0/0" else r["pazar"]
+        lines.append(f"| {label} | {r['n']} | {r['oldu']} | {r['y_beklenen']:.1f} / {r['r_beklenen']:.1f} | "
+                     f"{r['y_brier']:.4f} / {r['r_brier']:.4f} | {r['fark']:+.4f} |")
+    matched = [(r, s) for r, s in _verified_pairs(records, results) if REFERENCE in r["markets"]]
+    exact = {(r["motor"], r["devre"]): r for r in exact_score_summary(
+        [r for r, _ in matched], [s for _, s in matched])}
+    lines += ["", "| Tam skor | Ortak maç | İlk skor Yarı / referans | İlk üç Yarı / referans |",
+              "|---|---:|---:|---:|"]
+    for scope in _EXACT_SCOPES:
+        a, b = exact.get(("Yarı", scope)), exact.get((REFERENCE, scope))
+        if a and b and a["n"] == b["n"]:
+            lines.append(f"| {scope} | {a['n']} | {a['ilk1']} / {b['ilk1']} | {a['ilk3']} / {b['ilk3']} |")
+    return lines + [""]
+
+
 def render(records, results) -> str:
+    records, results = list(records), list(results)
     frozen = len(ik.prematch(r for r in records if r.get("markets")))
     verified, rows = score(records, results)
     lines = ["# Pazar pazar kör test", "",
              f"Maç öncesi dondurulan: **{frozen}**. Zamanı ve sonucu doğrulanan: **{verified}**.",
              f"Ölçülen motor-seçim satırı: **{len(rows)}**.", "",
-             "Yalnız ilk uygun maç önü kayıtları kullanılır; eski maçlara tahmin yazılmaz.",
+             "Yalnız ilk uygun maç önü kayıtları kullanılır; aynı ESPN maçı iki kez sayılmaz. Eski maçlara tahmin yazılmaz.",
              "Gol ve skor pazarları 90 dakika üzerinden; ilk yarı doğrulanmadıysa İY, 2Y ve İY/MS sayılmaz.",
              "Bir motorun olasılık üretmesi o pazarın Nesine'de açık olduğunu veya oynanabilir fiyat olduğunu göstermez.",
              "Bu rapor bahis getirisi ya da Nesine üstünlüğü ölçmez; [eşzamanlı fiyat kıyası](PIYASA.md) ayrıdır.",
@@ -291,7 +376,8 @@ def render(records, results) -> str:
              "Asya çizgilerinde iade, yarım sonuç ve tam sonuç ayrı olaylar olarak ölçülür.",
              "Oyuncu olayları ve gol dakikası henüz bu raporda ölçülmez.",
              "Nadir seçimlerde gerçekleşen adet ve Brier/log-loss, 0,50 eşikli doğruluk sayısından daha önemlidir.", ""]
-    lines.extend(_render_exact(exact_score_summary(records, results)))
+    lines.extend(_render_exact([r for r in exact_score_summary(records, results) if r["motor"] != REFERENCE]))
+    lines.extend(_render_paired(records, results))
     if rows:
         lines += ["## Seçim bazında olasılıkların ölçümü", ""]
         lines += ["| Motor | Seçim | Maç | Gerçekleşti | ≥%50 kararı doğru | Ortalama P | Brier | Log-loss |",

@@ -112,6 +112,12 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
    kapanış piyasasıyla kıyas, kalibrasyon bantları, seçimlerde kapanışa göre CLV ve sabit 1 birimlik sanal kâr/zarar.
    300 maçtan azsa "örneklem küçük" uyarısı ve ±%95 aralıklar.
 
+**Kör skor ve beraberlik kıyası:** `reports/ileri_kayit/KOR_PAZAR.md` mevcut Yarı Motoru ile aynı oranları
+kullanan %45 sabit ilk devre referansını yalnız aynı maç önü kaydında iki tahmini de olan maçlarda karşılaştırır.
+Referans öneri üretmez; eski deftere sonradan eklenmez. İY X, 2Y X ve X/X'te gerçekleşen sayının yanına beklenen
+sayı ve olasılık hatası yazılır; MS X aynı 1X2 fiyatını kullandığı için ayrı motor isabeti değildir. Bir ESPN
+sonucu farklı iç maç kimliklerinde görünürse en erken doğrulanabilir maç önü tahmini yalnız bir kez ölçülür.
+
 Veri `data/ileri_kayit/<YYYY-AA>/*.jsonl` altında, yalnız eklenir; iş akışı silinen ya da değişen satır görürse commit
 etmeden durur. Yerelde (Türkiye'den Nesine erişilebilir) `python scripts/ileri_kayit.py --adim kaydet` çalıştırıp
 commit etmek o günün seçimlerini de deftere ekler.

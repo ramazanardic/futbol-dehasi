@@ -87,3 +87,37 @@ def test_exact_score_ranks_first_and_top_three_not_other_bucket():
     assert math.isclose(scores["MS"]["p3"], .5)
     assert kp.exact_score_summary([row(markets=p)], [result(ft=(7, 0), ht=(0, 0))])[0]["ilk3"] == 0
     assert "Kesin skor: ilk tahmin ve ilk üç" in kp.render(forecasts, results)
+
+
+def test_same_espn_event_cannot_be_scored_twice_under_team_aliases():
+    forecasts = [row("later", observed=-20, markets={"Yarı": {"MS X": .8}}),
+                 row("earlier", observed=-25, markets={"Yarı": {"MS X": .2}})]
+    outcomes = [result(mid, ft=(1, 1), ht=(0, 0)) | {"espn_event": "777"}
+                for mid in ("earlier", "later")]
+    n, metrics = kp.score(forecasts, outcomes)
+    assert n == 1 and metrics[0]["p"] == .2
+
+
+def test_equal_market_input_benchmark_is_saved_but_not_a_new_motor():
+    x, ou = [2.1, 3.6, 3.7], [1.9, 1.9]
+    k = kapanis_motoru.predict_from_odds(x, ou)
+    y = yari_motoru.predict_from_odds(x, ou)
+    out = kp.forecasts(x, ou, "E0", k, y)
+    ref = out[kp.REFERENCE]
+    assert ref["MS X"] == out["Kapanış"]["MS X"] == out["Yarı"]["MS X"]
+    assert all(0 < ref[key] < 1 for key in ("İY X", "2Y X", "İY/MS 0/0", "Skor 1-1", "İY Skor 0-0"))
+    assert kp.REFERENCE not in kp.forecasts(x, None, "E0", k, y)
+
+
+def test_paired_draw_check_uses_only_common_timely_data_and_keeps_halves_unverified():
+    m = {"Yarı": {"MS X": .3, "İY X": .46}, kp.REFERENCE: {"MS X": .3, "İY X": .36}}
+    predictions = [row(markets=m), row("legacy", markets={"Yarı": {"İY X": .75}}),
+                   row("missing", markets=m), row("late", observed=1, markets=m)]
+    outcomes = [result(ft=(1, 1), ht=(0, 0)), result("legacy", ft=(1, 1), ht=(0, 0)),
+                result("missing", ft=(1, 0), ht=None), result("late", ft=(1, 1), ht=(0, 0))]
+    paired = {r["pazar"]: r for r in kp.paired_draw_summary(predictions, outcomes)}
+    assert paired["MS X"]["n"] == 2 and paired["MS X"]["oldu"] == 1
+    assert paired["MS X"]["fark"] == 0
+    assert paired["İY X"]["n"] == 1 and paired["İY X"]["oldu"] == 1
+    assert paired["İY X"]["fark"] < 0
+    assert "Aynı maçlarda beraberlik" in kp.render(predictions, outcomes)
