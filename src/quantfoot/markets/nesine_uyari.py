@@ -69,7 +69,7 @@ def taze(refs: Iterable[Mapping[str, Any]], now: dt.datetime, taze_dk: float = T
 
 def _all_fair(match: Mapping[str, Any], sel: str, refs: Iterable[Mapping[str, Any]]) -> list[tuple[float, str]]:
     """Maçla eşleşen her taze referansın o seçim için adil olasılığı (kaynak adıyla)."""
-    from quantfoot.data.match_dossier import name_similarity
+    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
 
     ko = _utc(match.get("kickoff_utc"))
     out = []
@@ -79,7 +79,7 @@ def _all_fair(match: Mapping[str, Any], sel: str, refs: Iterable[Mapping[str, An
         if min(sh, sa) < nd.MIN_NAME_SCORE:
             continue
         rko = _utc(r.get("kickoff_utc"))
-        if ko and rko and abs((ko - rko).total_seconds()) / 3600 > nd.MAX_KICKOFF_GAP_H:
+        if not ko or not rko or abs((ko - rko).total_seconds()) / 3600 > nd.MAX_KICKOFF_GAP_H:
             continue
         p = nd.sharp_fair(r).get(sel)
         if p:

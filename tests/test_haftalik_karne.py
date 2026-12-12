@@ -19,7 +19,8 @@ def _ledger(tmp_path: Path) -> IK.Ledger:
     led = IK.Ledger(tmp_path / "defter")
 
     def tahmin(mid, ko, lig="Test"):
-        return {"id": mid, "kickoff_utc": ko, "lig": lig, "kapanis": {"MS 1": 0.5, "MS X": 0.3, "MS 2": 0.2}}
+        return {"id": mid, "kickoff_utc": ko, "kayit_utc": (IK.utc(ko) - dt.timedelta(days=1)).isoformat(),
+                "lig": lig, "kapanis": {"MS 1": 0.5, "MS X": 0.3, "MS 2": 0.2}}
 
     t = [tahmin("a", "2026-12-08T18:00:00+00:00"),   # bu hafta
          tahmin("b", "2026-12-12T15:00:00+00:00"),   # bu hafta
@@ -29,6 +30,7 @@ def _ledger(tmp_path: Path) -> IK.Ledger:
     led.append("tahminler", t)
     # Kapanış: adil MS 1 olasılığı ~0,5 (marjsız 2.0 / 3.5 / 6.0'a yakın).
     led.append("fiyatlar", [{"id": x["id"], "kickoff_utc": x["kickoff_utc"], "x12": [1.95, 3.6, 6.5],
+                             "kayit_utc": (IK.utc(x["kickoff_utc"]) - dt.timedelta(minutes=59)).isoformat(),
                              "fetched_utc": (IK.utc(x["kickoff_utc"]) - dt.timedelta(hours=1)).isoformat()}
                             for x in t])
     led.append("sonuclar", [{"id": "a", "kickoff_utc": t[0]["kickoff_utc"], "ft": [2, 0], "ht": [1, 0]},
@@ -43,7 +45,7 @@ def _ledger(tmp_path: Path) -> IK.Ledger:
     led.append("secimler", [sec("a", "deger", 2.3), sec("a", "motor_deger", 2.3),  # aynı seçim: bir kez oynanır
                             sec("a", "en_guvenli", 1.8, adil=0.5),
                             sec("b", "deger", 2.4, lig="Premier Lig"), sec("c", "deger", 2.2, lig="La Liga"),
-                            sec("d", "deger", 2.5), sec("e", "deger", 2.1, lig="Premier Lig"),
+                            sec("d", "deger", 2.5), sec("e", "deger", 2.1, lig="Premier Lig", saat="2026-12-01T10:00:00Z"),
                             sec("b", "yari_deger", 4.0, adil=0.3, secim="İY 1")])
     led.append("uyari", [{**sec("b", "uyari", 2.5, lig="Premier Lig", saat="2026-12-12T13:00:00+00:00"),
                           "miktar_pay": 0.01},

@@ -250,7 +250,7 @@ def test_single_instance_lock(tmp_path):
 def test_karne_uses_dense_record_for_nesine_closing(tmp_path):
     led = IK.Ledger(tmp_path / "ileri_kayit")
     ko = "2026-12-10T17:00:00+00:00"
-    led.append("tahminler", [{"id": "m", "kickoff_utc": ko}])
+    led.append("tahminler", [{"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T07:55:00Z"}])
     led.append("sonuclar", [{"id": "m", "kickoff_utc": ko, "ft": [1, 0], "ht": [1, 0]}])
     led.append("secimler", [{"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T08:00:00+00:00",
                              "tur": "yari_deger", "secim": "İY/MS 1/1", "oran": 4.6, "adil_p": 0.25,

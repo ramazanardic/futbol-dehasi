@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
-KINDS = ("tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
+KINDS = ("pro", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
          "nesine", "uyari", "mac_onu")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
@@ -232,20 +232,34 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
 # ------------------------------------------------------------------------------------------------ kapanış fiyatı
 def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, str]) -> dict[str, dict[str, Any]]:
     """Maç başına başlamadan önce alınmış son fiyat satırı (alındığı saate göre)."""
-    best: dict[str, dict[str, Any]] = {}
+    best = {}
+    timestamps = {}
     for p in prices:
         mid = p.get("id")
         if mid not in kickoffs:
             continue
-        try:
-            seen = utc(p.get("fetched_utc") or p["kayit_utc"])
-            if seen >= utc(kickoffs[mid]):
+        for field, stamp_key in (("x12", "fetched_utc"), ("ou25", "ou25_fetched_utc")):
+            if not p.get(field):
                 continue
-        except (KeyError, ValueError, TypeError):
-            continue
-        cur = best.get(mid)
-        if cur is None or seen >= utc(cur.get("fetched_utc") or cur["kayit_utc"]):
-            best[mid] = dict(p)
+            try:
+                seen = utc(p[stamp_key])
+                recorded = utc(p["kayit_utc"])
+                if not seen <= recorded < utc(kickoffs[mid]):
+                    continue
+                if field == "ou25" and recorded - seen > dt.timedelta(hours=2):
+                    continue
+            except (KeyError, TypeError, ValueError):
+                continue
+            key = (mid, field)
+            if key in timestamps and seen < timestamps[key]:
+                continue
+            timestamps[key] = seen
+            row = best.setdefault(mid, {"id": mid})
+            row.update({field: p[field], stamp_key: p[stamp_key]})
+            if field == "x12":
+                row.update(kayit_utc=p["kayit_utc"], kaynak=p.get("kaynak"))
+            else:
+                row["ou25_source"] = p.get("ou25_source")
     return best
 
 
@@ -324,11 +338,25 @@ class Joined:
         return self.sonuc.get("ht")
 
 
+def prematch(rows):
+    """Keep the earliest verifiable pre-kickoff forecast for each fixture."""
+    first = {}
+    for row in rows:
+        try:
+            stamp = utc(row["kayit_utc"])
+            if stamp >= utc(row["kickoff_utc"]) or (row.get("fetched_utc") and utc(row["fetched_utc"]) > stamp):
+                continue
+            mid = row["id"]
+        except (KeyError, ValueError, TypeError):
+            continue
+        if mid not in first or stamp < utc(first[mid]["kayit_utc"]):
+            first[mid] = row
+    return first
+
+
 def join(tahminler: list[dict], sonuclar: list[dict], fiyatlar: list[dict]) -> list[Joined]:
     """Tahmin + ilk geçerli sonuç + kapanış fiyatı. Aynı maç için birden çok tahmin satırı varsa ilki geçerlidir."""
-    first: dict[str, dict] = {}
-    for t in tahminler:
-        first.setdefault(t["id"], t)
+    first = prematch(tahminler)
     res: dict[str, dict] = {}
     for s in sonuclar:
         if s.get("ft") is not None:
@@ -388,12 +416,10 @@ def ece(cal: Sequence[Mapping[str, Any]]) -> float | None:
     return sum(c["n"] * abs(c["tahmin"] - c["gercek"]) for c in cal) / total
 
 
-def _seen_after(row: Mapping[str, Any], pick_utc: Any) -> bool:
-    """Fiyat satırı seçim kaydından sonra mı alınmış? Seçim zamanı yoksa eski davranış (kabul)."""
-    if not pick_utc:
-        return True
+def _seen_after(row: Mapping[str, Any], pick_utc: Any, selection: str) -> bool:
+    """Seçilen pazarın fiyatı seçim kaydından sonra mı alınmış?"""
     try:
-        return utc(row.get("fetched_utc") or row["kayit_utc"]) > utc(pick_utc)
+        return utc(row.get("ou25_fetched_utc" if selection.startswith("2.5") else "fetched_utc")) > utc(pick_utc)
     except (KeyError, ValueError, TypeError):
         return False
 
@@ -401,9 +427,7 @@ def _seen_after(row: Mapping[str, Any], pick_utc: Any) -> bool:
 def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dict],
                  fiyatlar: list[dict]) -> list[dict[str, Any]]:
     """Her seçim (aynı maç-tür-seçim için ilk kayıt) + sonuç + kapanışa göre CLV + 1 birim kâr/zarar."""
-    first_t: dict[str, dict] = {}
-    for t in tahminler:
-        first_t.setdefault(t["id"], t)
+    first_t = prematch(tahminler)
     res: dict[str, dict] = {}
     for s in sonuclar:
         if s.get("ft") is not None:
@@ -411,7 +435,15 @@ def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dic
     closing = closing_prices(fiyatlar, {k: v["kickoff_utc"] for k, v in first_t.items()})
     seen: set[tuple] = set()
     out = []
+    eligible = []
     for p in secimler:
+        try:
+            stamp = utc(p["kayit_utc"])
+            if stamp < utc(first_t[p["id"]]["kickoff_utc"]):
+                eligible.append((stamp, p))
+        except (KeyError, TypeError, ValueError):
+            continue
+    for _, p in sorted(eligible, key=lambda item: item[0]):
         key = (p.get("id"), p.get("tur"), norm_market(p.get("secim", "")))
         if key in seen or p.get("id") not in first_t:
             continue
@@ -420,7 +452,7 @@ def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dic
         close_row = closing.get(p["id"])
         # Kapanış, seçimden SONRA görülmüş bir fiyat olmalı; yoksa CLV seçimi
         # kendinden eski bir fiyatla kıyaslar ve anlamsız olur.
-        if close_row is not None and not _seen_after(close_row, p.get("kayit_utc")):
+        if close_row is not None and not _seen_after(close_row, p.get("kayit_utc"), sel):
             close_row = None
         fair_close = fair_from_prices(close_row).get(sel)
         r = res.get(p["id"])
@@ -479,7 +511,7 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
            calisma: list[dict] | None = None, kadro: list[dict] | None = None) -> str:
     """Bir dönem (hafta ya da tüm zaman) için Markdown özet."""
     rows = join(tahminler, sonuclar, fiyatlar)
-    ids = {t["id"] for t in tahminler}
+    ids = set(prematch(tahminler))
     picks = settle_picks(secimler, tahminler, sonuclar, fiyatlar)
     n = len(rows)
     lines = [f"# {title}", ""]
@@ -571,7 +603,7 @@ def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
 
 def _market_section(rows: Sequence[Joined]) -> list[str]:
     lines = ["## Pazar bazında isabet ve kalibrasyon", "",
-              "İlk kayıtlar kullanılır. Pro Engine tahminleri bu deftere kaydedilmez. "
+              "İlk kayıtlar kullanılır. "
               "Yarı Motoru, Kapanış Motoru’nun skor dağılımını kullanır. "
               "Son iki sütun yalnızca her iki tarafta da fiyat veya tahmin bulunan aynı maçları karşılaştırır. "
               "Brier ve log-loss için düşük değer daha iyidir.", "",
@@ -678,6 +710,24 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
         head += (f"**Maç önü veri kanıtı:** ESPN ilk 11 {len(counts['ilk11'])} maç; "
                  f"Premier League FPL durum bilgisi {len(counts['fpl_durum'])} maç. "
                  "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
+    pro = prematch(ledger.read_canonical("pro")[0])
+    keys = ("MS 1", "MS X", "MS 2")
+    pro_score, closing_score = Score(), Score()
+    for joined in join(t, s, []):
+        mid = joined.tahmin["id"]
+        if mid not in pro:
+            continue
+        pv = _vector(pro[mid].get("pro") or {}, keys)
+        cv = _vector(joined.tahmin.get("kapanis") or {}, keys)
+        k = _index(keys, joined.ft, joined.ht)
+        if pv and cv and k is not None:
+            pro_score.add(pv, k)
+            closing_score.add(cv, k)
+    head += f"Pro Motoru maç öncesi 1X2 kaydı: {len(pro)}. Sonuçlanan ortak maç: {pro_score.n}. "
+    if pro_score.n:
+        head += (f"Ortak maçlarda log-loss (Pro / Kapanış): {pro_score.row()['logloss']:.4f} / "
+                 f"{closing_score.row()['logloss']:.4f}.")
+    head += "\n\n"
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     _write(out_dir / "PIYASA.md", render_piyasa(nes, s))

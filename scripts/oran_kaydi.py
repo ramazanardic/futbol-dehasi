@@ -88,7 +88,7 @@ def nesine_rows(matches: list[dict], records: list[dict], now: dt.datetime, ufuk
         iy = [yari.get(k) for k in ("İY 1", "İY X", "İY 2")]
         iyms = [yari.get(f"İY/MS {k}") for k in NK.HTFT_ORDER]
         rec = None
-        near = [r for r in records if abs((IK.utc(r["kickoff_utc"]) - IK.utc(ko)).total_seconds()) <= 3 * 3600]
+        near = [r for r in records if abs((IK.utc(r["kickoff_utc"]) - IK.utc(ko)).total_seconds()) <= G.MAX_GAP_MINUTES * 60]
         for r in near:
             if IKS._pair_bulten(r, [m]) is not None:
                 rec = r
@@ -135,10 +135,11 @@ def sharp_rows(nes: list[dict], refs: list[dict]) -> list[dict]:
         rec = IKS._find_record(group, candidates)
         if rec is None:
             continue
-        p = IKS._latest_prices(group)
         n = by_id[rec["id"]]
+        p = IKS._latest_prices(group, IK.utc(n["kayit_utc"]))
         out.append({"id": rec["id"], "kayit_utc": n["kayit_utc"], "fetched_utc": p["fetched_utc"],
-                    "kaynak": p["kaynak"], "kickoff_utc": n["kickoff_utc"], "x12": p["x12"], "ou25": p["ou25"]})
+                    "kaynak": p["kaynak"], "kickoff_utc": n["kickoff_utc"], "x12": p["x12"], "ou25": p["ou25"],
+                    "ou25_fetched_utc": p["ou25_fetched_utc"], "ou25_source": p["ou25_source"]})
     return out
 
 

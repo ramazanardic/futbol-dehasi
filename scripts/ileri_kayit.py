@@ -76,11 +76,11 @@ def _match_id(ref: dict) -> str:
     return f"{ko:%Y%m%d%H%M}-{G._slug(str(ref['home']))}-{G._slug(str(ref['away']))}"
 
 
-def _prices(head: dict, group: list[dict]) -> dict[str, Any]:
-    ou_ref = head if G._ou25(head) else next((r for r in sorted(group, key=G._rank) if G._ou25(r)), {})
+def _prices(head: dict, group: list[dict], now: dt.datetime) -> dict[str, Any]:
+    ou_ref = G.goal_ref(group, now)
     return {"kaynak": str(head.get("source") or "?"), "fetched_utc": head.get("fetched_utc"),
             "x12": [round(float(x), 4) for x in head["x12"]], "ou25": G._ou25(ou_ref),
-            "ou25_fetched_utc": ou_ref.get("fetched_utc")}
+            "ou25_source": ou_ref.get("source"), "ou25_fetched_utc": ou_ref.get("fetched_utc")}
 
 
 def _fetched(ref: dict) -> dt.datetime:
@@ -90,14 +90,8 @@ def _fetched(ref: dict) -> dt.datetime:
         return dt.datetime.min.replace(tzinfo=dt.timezone.utc)
 
 
-def _latest_prices(group: list[dict]) -> dict[str, Any]:
-    """Kapanış için en taze fiyat: hafif yenilemeler yalnız borsaları tazelediği için Pinnacle'ın sabahki fiyatı
-    öne geçmesin. 2.5 fiyatı aynı kaynaktan, yoksa grubun en taze 2.5 fiyatından."""
-    fresh = sorted(group, key=_fetched, reverse=True)
-    head = fresh[0]
-    ou = G._ou25(head) or next((G._ou25(r) for r in fresh if G._ou25(r)), None)
-    return {"kaynak": str(head.get("source") or "?"), "fetched_utc": head.get("fetched_utc"),
-            "x12": [round(float(x), 4) for x in head["x12"]], "ou25": ou}
+def _latest_prices(group: list[dict], now: dt.datetime) -> dict[str, Any]:
+    return _prices(max(group, key=_fetched), group, now)
 
 
 def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
@@ -119,8 +113,8 @@ def _find_record(group: list[dict], candidates: list[dict]) -> dict | None:
     return None
 
 
-def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = 30) -> dict | None:
-    from quantfoot.data.match_dossier import name_similarity
+def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = G.MAX_GAP_MINUTES) -> dict | None:
+    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
     from quantfoot.markets import nesine_deger as nd
 
     ko = IK.utc(rec["kickoff_utc"])
@@ -214,7 +208,7 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None,
 
 def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[dict] | None,
            ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None,
-           *, bulten_gozlem: dt.datetime | None = None) -> dict[str, int]:
+           *, clock=None, bulten_gozlem: dt.datetime | None = None) -> dict[str, int]:
     from quantfoot.evaluation.ileri_piyasa import verified_at
     from quantfoot.markets import nesine_deger as nd
     from quantfoot.models import yari_motoru as ym
@@ -223,7 +217,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     refs = []
     for r in refs_data.get("references") or []:
         try:
-            if IK.utc(r["kickoff_utc"]) > now and G._sharp_x12(r):
+            if G._age_h(r, now) is not None and _fetched(r) <= now < IK.utc(r["kickoff_utc"]) and G._sharp_x12(r):
                 refs.append(r)
         except (KeyError, ValueError, TypeError):
             continue
@@ -256,7 +250,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         if (owner and abs(IK.utc(owner["kickoff_utc"]) - ko) <= dt.timedelta(minutes=5)
                 and b is not None and _pair_bulten(owner, [b]) is not None):
             rec = owner
-        prices = _prices(head, group)
+        prices = _prices(head, group, now)
         league = next((G._fd_league(r.get("league")) for r in group if G._fd_league(r.get("league"))), None)
         if rec is None:
             if ko > horizon:
@@ -278,9 +272,9 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             by_id[mid] = rec
         if IK.utc(rec["kickoff_utc"]) <= now:
             continue
-        obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **_latest_prices(group)}
+        obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **_latest_prices(group, now)}
         prev = last_price.get(rec["id"])
-        if prev is None or any(prev.get(k) != obs[k] for k in ("kaynak", "fetched_utc", "x12", "ou25")):
+        if prev is None or any(prev.get(k) != obs[k] for k in ("kaynak", "fetched_utc", "x12", "ou25", "ou25_source", "ou25_fetched_utc")):
             new_p.append(obs)
             last_price[rec["id"]] = obs
 
@@ -340,6 +334,12 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             have_pick.add((rec["id"], tur, sel))
             new_s.append({**base, "tur": tur, "secim": sel, "oran": float(p.odds), "adil_p": p.probability,
                           "ev": p.edge, "keskin": prices["kaynak"]})
+    if clock is not None:
+        finished = clock()
+        for batch in (new_t, new_p, new_s, new_n):
+            batch[:] = [row for row in batch if finished < IK.utc(row["kickoff_utc"])]
+            for row in batch:
+                row["kayit_utc"] = IK.iso(finished)
     ledger.append("tahminler", new_t)
     ledger.append("fiyatlar", new_p)
     ledger.append("secimler", new_s)
@@ -504,7 +504,14 @@ def main(argv: list[str] | None = None) -> int:
             from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
             run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version(),
-                              dislanan_ligler(args.rapor / "lig_karnesi.json"), bulten_gozlem=bulten_gozlem))
+                              dislanan_ligler(args.rapor / "lig_karnesi.json"), bulten_gozlem=bulten_gozlem,
+                              clock=None if args.simdi else lambda: dt.datetime.now(dt.timezone.utc)))
+            if not args.simdi:
+                from quantfoot.evaluation.pro_forward import record
+
+                run["pro"] = record(ledger, ROOT / "data/global_odds/latest", now,
+                                    lambda: dt.datetime.now(dt.timezone.utc), _version())
+
         except Exception as exc:  # noqa: BLE001
             failed = True
             run["kaydet_hata"] = f"{type(exc).__name__}: {exc}"[:300]

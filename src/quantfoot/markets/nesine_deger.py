@@ -20,6 +20,8 @@ from typing import Any, Iterable, Mapping
 
 import numpy as np
 
+from quantfoot.data.fixture_identity import MAX_GAP_MINUTES
+
 NESINE_PREBULTEN_URL = "https://bulten.nesine.com/api/bulten/getprebultenfull"
 NESINE_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -36,7 +38,8 @@ from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  sahibin kura
 # Otelul–Petrolul 1,01/1,01/1,01): ince piyasanın bozuk fiyatı. Aralık dışı fiyat keskin referans sayılmaz.
 MARJ_ALT, MARJ_UST = 0.97, 1.12
 MIN_NAME_SCORE = 0.80
-MAX_KICKOFF_GAP_H = 3.0
+
+MAX_KICKOFF_GAP_H = MAX_GAP_MINUTES / 60
 MAX_SHARP_AGE_H = 12.0
 
 PRE_MS, PRE_OU25 = 1, 12  # Nesine bülten pazar kimlikleri (MS, 2,5 Alt/Üst)
@@ -298,7 +301,7 @@ _source_rank = source_rank
 def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
                     min_score: float = MIN_NAME_SCORE) -> Mapping[str, Any] | None:
     """Ad benzerliği + başlama saati ile en iyi keskin referans (Pinnacle önce)."""
-    from quantfoot.data.match_dossier import name_similarity
+    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
 
     ko = _parse_time(match.get("kickoff_utc"))
     best, best_key = None, None
@@ -308,7 +311,7 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
         if min(sh, sa) < min_score:
             continue
         rko = _parse_time(r.get("kickoff_utc"))
-        if ko and rko and abs((ko - rko).total_seconds()) / 3600 > MAX_KICKOFF_GAP_H:
+        if not ko or not rko or abs((ko - rko).total_seconds()) / 3600 > MAX_KICKOFF_GAP_H:
             continue
         if not sharp_fair(r):
             continue

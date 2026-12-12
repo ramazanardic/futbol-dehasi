@@ -171,6 +171,7 @@ def _observed_prices(rec: dict, rows: list[dict], now: dt.datetime) -> list[dict
             continue
         eligible.append({"fiyat_utc": IK.iso(quote), "deftere_giris_utc": IK.iso(recorded),
                          "kaynak": row.get("kaynak"), "x12": row["x12"],
+                         "ou25_fetched_utc": row.get("ou25_fetched_utc"), "ou25_source": row.get("ou25_source"),
                          "ou25": row["ou25"] if _valid_price(row.get("ou25"), 2) else None})
     return sorted(eligible, key=lambda r: (r["fiyat_utc"], r["deftere_giris_utc"]))
 
@@ -184,7 +185,7 @@ def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: 
 
         for group in G.group_references(refs):
             if IKS._find_record(group, [rec]) is not None:
-                latest = IKS._latest_prices(group)
+                latest = IKS._latest_prices(group, now)
                 q = _timestamp(latest.get("fetched_utc"))
                 if q is not None and q <= now and q < IK.utc(rec["kickoff_utc"]) and _valid_price(latest.get("x12"), 3):
                     rows.append({**latest, "fiyat_utc": IK.iso(q)})
@@ -194,10 +195,15 @@ def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: 
         return {}
     rows.sort(key=lambda r: r["fiyat_utc"])
     best = rows[-1]
-    if not best.get("ou25"):  # 2.5 fiyatı aynı satırda yoksa en tazesi
-        ou = next((r["ou25"] for r in reversed(rows) if r.get("ou25")), None)
-        best = {**best, "ou25": ou}
-    return {**best, "fetched_utc": best["fiyat_utc"]}
+    goals = []
+    for row in rows:
+        stamp = _timestamp(row.get("ou25_fetched_utc"))
+        recorded = _timestamp(row.get("deftere_giris_utc")) or now
+        if row.get("ou25") and stamp and now - dt.timedelta(hours=2) <= stamp <= recorded and stamp < IK.utc(rec["kickoff_utc"]):
+            goals.append((stamp, row))
+    goal = max(goals, key=lambda item: item[0])[1] if goals else {}
+    return {**best, "fetched_utc": best["fiyat_utc"], "ou25": goal.get("ou25"),
+            "ou25_source": goal.get("ou25_source"), "ou25_fetched_utc": goal.get("ou25_fetched_utc")}
 
 
 def _context_row(rec: dict, kind: str, now: dt.datetime, **data) -> dict:

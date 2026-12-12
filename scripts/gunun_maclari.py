@@ -61,12 +61,14 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
+
 TSI = dt.timezone(dt.timedelta(hours=3))
 REFS = ROOT / "data" / "global_odds" / "latest" / "references.json"
 OUT_ROOT = ROOT / "tahminler" / "gunluk"
 MIN_ODDS = 1.30
 SAME_MATCH_SIM = 0.80
-SAME_MATCH_GAP_H = 3.0
+SAME_MATCH_GAP_H = MAX_GAP_MINUTES / 60
 STALE_PRICE_H = 6.0  # fiyat dosyasının tamamı bundan eskiyse Actions bozuk olabilir
 TAZE_FIYAT_SA = 2.0  # maçın fiyatı bundan eskiyse raporda "eski fiyat" uyarısı
 SKOR_MS_N, SKOR_YARI_N = 3, 2
@@ -214,6 +216,11 @@ def _age_h(ref: dict, now: dt.datetime) -> float | None:
         return None
 
 
+def goal_ref(group: list[dict], now: dt.datetime) -> dict:
+    valid = [r for r in group if _ou25(r) and (age := _age_h(r, now)) is not None and 0 <= age <= TAZE_FIYAT_SA]
+    return max(valid, key=lambda r: _utc(r["fetched_utc"]), default={})
+
+
 def head_of(group: list[dict], now: dt.datetime) -> dict:
     """Grubun kullanılacak fiyatı: taze (``TAZE_FIYAT_SA`` içinde) satırlar önce, sonra kaynak sırası (``_rank``),
     eşitlikte en yeni. Hiç taze satır yoksa en yeni satır. Önceden yalnız kaynak sırasına bakılıyordu: sabahki Pinnacle
@@ -280,48 +287,11 @@ def st_guncelle(ctx: Ctx) -> str:
     return "; ".join(notes)
 
 
-def _tokens(name: str) -> set[str]:
-    from quantfoot.data.match_dossier import _norm
-
-    # "United" gibi ortak ekler, farklı kulüpleri aynı maç saymaya yetmez.
-    generic = {"united", "city", "town", "county", "athletic", "sporting", "real", "reserve", "women", "youth"}
-    return {t for t in _norm(name).split() if len(t) >= 3 and t not in generic}
-
-
-# Tam sağlayıcı adları; genel benzerlik eşiğini gevşetmeden doğrulanmış yazımları birleştir.
-_FIXTURE_NAME_ALIASES = {
-    "al hazem saudi": "al hazem", "al hazm": "al hazem",
-    "stade lavallois": "laval", "usl dunkerque": "dunkerque",
-}
-
-
-def _fixture_name(name: str) -> str:
-    from quantfoot.data.match_dossier import _norm
-
-    return _FIXTURE_NAME_ALIASES.get(_norm(name), name)
-
-
 def same_match(a: dict, b: dict) -> bool:
-    """İki fiyat satırı aynı maç mı? İki taraf da benzer adlıysa evet. Başlama saati aynıysa (±5 dk) bir tarafın
-    benzer olması ve öbür tarafın ortak bir kelime taşıması yeter ("NAC" / "NAC Breda", "Admira Wacker" /
-    "FC Flyeralarm Admira")."""
-    from quantfoot.data.match_dossier import name_similarity
-
-    gap_h = abs((_utc(a["kickoff_utc"]) - _utc(b["kickoff_utc"])).total_seconds()) / 3600
-    if gap_h > SAME_MATCH_GAP_H:
-        return False
-    sh = name_similarity(_fixture_name(str(a["home"])), _fixture_name(str(b["home"])))
-    sa = name_similarity(_fixture_name(str(a["away"])), _fixture_name(str(b["away"])))
-    if min(sh, sa) >= SAME_MATCH_SIM:
-        return True
-    if gap_h > 5 / 60 or max(sh, sa) < SAME_MATCH_SIM:
-        return False
-    weak = ("home", "away")[sh >= SAME_MATCH_SIM]
-    ta, tb = _tokens(str(a[weak])), _tokens(str(b[weak]))
-    if ta & tb:
-        return True
-    aa, bb = str(a[weak]).split(), str(b[weak]).split()
-    return bool(aa and bb and aa[0].lower() == bb[0].lower() and 1 < len(aa[0]) < 3)
+    gap = abs(_utc(a["kickoff_utc"]) - _utc(b["kickoff_utc"]))
+    return gap <= dt.timedelta(minutes=MAX_GAP_MINUTES) and all(
+        fixture_similarity(str(a[side]), str(b[side])) >= SAME_MATCH_SIM for side in ("home", "away")
+    )
 
 
 def group_references(refs: list[dict]) -> list[list[dict]]:
@@ -329,8 +299,7 @@ def group_references(refs: list[dict]) -> list[list[dict]]:
     groups: list[list[dict]] = []
     for ref in sorted(refs, key=_rank):
         for g in groups:
-            head = g[0]
-            if same_match(head, ref):
+            if all(same_match(other, ref) for other in g):
                 g.append(ref)
                 break
         else:
@@ -347,7 +316,7 @@ def st_mac_listesi(ctx: Ctx) -> str:
             ko = _utc(ref["kickoff_utc"])
         except (KeyError, ValueError, TypeError):
             continue
-        if ko.astimezone(TSI).date() != ctx.day or not _sharp_x12(ref):
+        if ko.astimezone(TSI).date() != ctx.day or not _sharp_x12(ref) or (_age_h(ref, ctx.now) or 0) < 0:
             continue
         if ko <= ctx.now:
             ctx.skipped_started += 1
@@ -355,9 +324,7 @@ def st_mac_listesi(ctx: Ctx) -> str:
         day_refs.append(ref)
     for g in group_references(day_refs):
         head = head_of(g, ctx.now)
-        # 2.5 fiyatı önce seçilen satırın kendisinden, yoksa aynı sırayla grubun öbür satırlarından.
-        ou = _ou25(head) or next((_ou25(r) for r in sorted(g, key=lambda r: (r is not head, _rank(r))) if _ou25(r)),
-                                 None)
+        ou = _ou25(goal_ref(g, ctx.now))
         league = next((_fd_league(r.get("league")) for r in g if _fd_league(r.get("league"))), None)
         books = next((r.get("books_x12") for r in g if r.get("books_x12")), {}) or {}
         ctx.matches.append(Match(
@@ -526,7 +493,7 @@ def score_line(s: dict[str, Any]) -> str:
 
 def st_deger(ctx: Ctx) -> str:
     _need_matches(ctx)
-    from quantfoot.data.match_dossier import name_similarity
+    from ileri_kayit import _pair_bulten
     from quantfoot.markets import nesine_deger as nd
     from quantfoot.models.kapanis_motoru import select_picks
 
@@ -544,14 +511,8 @@ def st_deger(ctx: Ctx) -> str:
     ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now, dislanan=dislanan_ligler(), max_age_h=TAZE_FIYAT_SA)
     paired = 0
     for m in ctx.matches:
-        best, score = None, 0.0
-        for b in bulten:
-            if b.get("kickoff_utc") and abs((_utc(b["kickoff_utc"]) - m.ko).total_seconds()) > 3 * 3600:
-                continue
-            s = min(name_similarity(m.home, str(b.get("home") or "")), name_similarity(m.away, str(b.get("away") or "")))
-            if s > score:
-                best, score = b, s
-        if best is None or score < nd.MIN_NAME_SCORE:
+        best = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
+        if best is None:
             continue
         paired += 1
         m.nesine_ad = [str(best.get("home") or ""), str(best.get("away") or "")]

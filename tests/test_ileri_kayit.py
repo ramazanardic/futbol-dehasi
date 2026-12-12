@@ -68,7 +68,7 @@ def test_ledger_is_append_only_and_price_changes_add_rows(tmp_path):
     S.kaydet(led, _refs(_ref()), T0, None)
     before = _lines(tmp_path)
     moved = _ref(x12=(1.95, 3.70, 4.10), fetched="2026-12-12T15:30:00+00:00")
-    out = S.kaydet(led, _refs(moved), T0 + dt.timedelta(hours=8), None)
+    out = S.kaydet(led, _refs(moved), T0 + dt.timedelta(hours=8, minutes=31), None)
     after = _lines(tmp_path)
     assert out["yeni_tahmin"] == 0 and out["fiyat"] == 1
     for name, rows in before.items():
@@ -191,7 +191,7 @@ def test_clv_and_flat_stake_profit(tmp_path):
     led = IK.Ledger(tmp_path)
     S.kaydet(led, _refs(_ref()), T0, _bulten())
     S.kaydet(led, _refs(_ref(x12=(1.90, 3.70, 4.30), fetched="2026-12-12T16:30:00+00:00")),
-             T0 + dt.timedelta(hours=8), None)
+             T0 + dt.timedelta(hours=8, minutes=31), None)
     S.sonuc(led, T0 + dt.timedelta(hours=12), day_events=_events, fetch_event=lambda e: _espn())
     settled = IK.settle_picks(*(led.read(k) for k in ("secimler", "tahminler", "sonuclar", "fiyatlar")))
     ms1 = next(p for p in settled if p["tur"] == "deger" and p["secim"] == "MS 1")
@@ -244,10 +244,10 @@ def test_closing_rows_follow_the_freshest_source(tmp_path):
     pin = _ref(fetched="2026-12-12T07:00:00+00:00")
     S.kaydet(led, _refs(pin), T0, None)
     fresh = _ref(source="Smarkets (borsa)", x12=(1.95, 3.70, 4.20), ou=None, fetched="2026-12-12T15:23:00+00:00")
-    S.kaydet(led, _refs(pin, fresh), T0 + dt.timedelta(hours=8), None)
+    S.kaydet(led, _refs(pin, fresh), T0 + dt.timedelta(hours=8, minutes=31), None)
     last = led.read("fiyatlar")[-1]
     assert last["kaynak"] == "Smarkets (borsa)" and last["x12"] == [1.95, 3.70, 4.20]
-    assert last["ou25"] == [1.85, 2.02]  # 2.5 fiyatı grubun en tazesinden
+    assert last["ou25"] is None and last["ou25_fetched_utc"] is None
     [t] = led.read("tahminler")
     assert t["kaynak"] == "Pinnacle (TheOddsAPI)"  # tahmin günlük akıştaki gibi Pinnacle önce
 
@@ -281,11 +281,11 @@ def test_hourly_ledger_is_started_by_the_odds_refresh_loop():
 def test_clv_needs_closing_price_seen_after_the_pick():
     from quantfoot.evaluation import ileri_kayit as IK
 
-    t = [{"id": "m", "kickoff_utc": "2026-12-11T17:00:00+00:00"}]
+    t = [{"id": "m", "kayit_utc": "2026-12-11T09:00:00Z", "kickoff_utc": "2026-12-11T17:00:00+00:00"}]
     pick = {"id": "m", "tur": "deger", "secim": "2.5 Üst", "oran": 2.1, "kayit_utc": "2026-12-11T16:53:00+00:00"}
     old = {"id": "m", "kayit_utc": "2026-12-11T16:53:00+00:00", "fetched_utc": "2026-12-11T07:02:00+00:00",
            "ou25": [1.9, 1.9]}
-    fresh = {**old, "fetched_utc": "2026-12-11T16:58:00+00:00", "kayit_utc": "2026-12-11T16:58:00+00:00"}
+    fresh = {**old, "ou25_fetched_utc": "2026-12-11T16:58:00Z", "fetched_utc": "2026-12-11T16:58:00+00:00", "kayit_utc": "2026-12-11T16:58:00+00:00"}
     assert IK.settle_picks([pick], t, [], [old])[0]["clv"] is None
     clv = IK.settle_picks([pick], t, [], [old, fresh])[0]["clv"]
     assert clv is not None and abs(clv - (2.1 * 0.5 - 1)) < 1e-9
@@ -331,7 +331,8 @@ def _hazem_refs():
 
 
 def test_same_nesine_code_groups_provider_aliases_before_prediction(tmp_path, monkeypatch):
-    monkeypatch.setattr(S.G, "_FIXTURE_NAME_ALIASES", {})
+    from quantfoot.data import fixture_identity
+    monkeypatch.setattr(fixture_identity, "_FIXTURE_NAME_ALIASES", {})
     led = IK.Ledger(tmp_path)
     bulten = [{**_bulten()[0], "code": 3389756, "home": "AL Ettifaq", "away": "AL Hazem"}]
     assert S.kaydet(led, _hazem_refs(), T0, bulten)["yeni_tahmin"] == 1
@@ -390,3 +391,27 @@ def test_failed_live_feed_uses_only_fresh_archive_and_keeps_chindia_link(tmp_pat
     assert S.load_bulten(args, now=T0 + dt.timedelta(minutes=21))[0] is None
     args.nesine_yok = True
     assert S.load_bulten(args, now=T0)[0] is None
+
+
+def test_fixture_identity_rejects_rivals_squads_and_late_starts():
+    ref = _ref("QPR", "Manchester City")
+    assert S.G.same_match(ref, {**ref, "home": "Queens Park Rangers"})
+    for changed in ({"away": "Manchester United"}, {"away": "Manchester City U21"},
+                    {"kickoff_utc": IK.iso(IK.utc(ref["kickoff_utc"]) + dt.timedelta(minutes=31))}):
+        assert not S.G.same_match(ref, {**ref, **changed})
+
+
+def test_pre_match_clocks_and_goal_provenance(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten(), clock=lambda: IK.utc(KO))
+    assert all(not led.read(kind) for kind in ("tahminler", "secimler", "nesine", "fiyatlar"))
+    t = {"id": "m", "kickoff_utc": KO, "kayit_utc": IK.iso(T0)}
+    late = {**t, "kayit_utc": KO}
+    assert IK.prematch([late, t]) == {"m": t}
+    assert IK.settle_picks([{**late, "tur": "deger", "secim": "MS 1", "oran": 2}], [t], [], []) == []
+    quote = {**t, "kayit_utc": IK.iso(T0 + dt.timedelta(hours=1)), "fetched_utc": IK.iso(T0 + dt.timedelta(hours=1)),
+             "ou25_fetched_utc": IK.iso(T0), "ou25": [2, 2], "x12": [2, 3, 4]}
+    for market, expected in (("2.5 Üst", False), ("MS 1", True)):
+        pick = {**t, "tur": "deger", "secim": market, "oran": 2}
+        [graded] = IK.settle_picks([pick], [t], [], [quote])
+        assert (graded["clv"] is not None) == expected

@@ -69,7 +69,7 @@ def test_json_roundtrip_and_value_bets_filter(tmp_path):
 def test_ozet_step_writes_league_report_from_ledger(tmp_path):
     led = IK.Ledger(tmp_path / "led")
     ko = "2026-12-12T17:00:00+00:00"
-    led.append("tahminler", [{"id": "m1", "kickoff_utc": ko, "home": "A", "away": "B", "lig": None}])
+    led.append("tahminler", [{"id": "m1", "kickoff_utc": ko, "kayit_utc": "2026-12-12T09:00:00Z", "home": "A", "away": "B", "lig": None}])
     led.append("fiyatlar", [{"id": "m1", "kickoff_utc": ko, "kayit_utc": "2026-12-12T16:50:00+00:00",
                              "fetched_utc": "2026-12-12T16:50:00+00:00", "x12": [2.0, 3.5, 4.0], "ou25": None}])
     led.append("secimler", [{"id": "m1", "kickoff_utc": ko, "kayit_utc": "2026-12-12T10:00:00+00:00", "tur": "deger",
