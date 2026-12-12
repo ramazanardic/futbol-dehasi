@@ -1,6 +1,6 @@
 # Pazar pazar kör test
 
-Maç öncesi dondurulan: **258**. Zamanı ve sonucu doğrulanan: **0**.
+Maç öncesi dondurulan: **260**. Zamanı ve sonucu doğrulanan: **0**.
 Ölçülen motor-seçim satırı: **0**.
 
 Yalnız ilk uygun maç önü kayıtları kullanılır; eski maçlara tahmin yazılmaz.
