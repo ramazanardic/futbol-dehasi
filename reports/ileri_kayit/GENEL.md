@@ -2,9 +2,9 @@
 
 Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: `data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: `haftalik/`.
 
-Kayıtlı maç: 103, sonucu doğrulanan: 31, sonuç bekleyen ya da ESPN'de bulunamayan: 72. Seçim: 84.
+Kayıtlı maç: 112, sonucu doğrulanan: 31, sonuç bekleyen ya da ESPN'de bulunamayan: 81. Seçim: 84.
 İlk yarı skoru doğrulanan: 31/31 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 11; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Çalışma: 12; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
 
 > **Örneklem küçük (31 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
@@ -64,14 +64,14 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 78 | 29 | 17 | 1.54 | -3.16 | −%10.9 ±27.9 | −%18.95 ±1.15 (n 61) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 78 | 29 | 17 | 1.54 | -3.16 | −%10.9 ±27.9 | −%18.89 ±1.13 (n 62) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 
 > Sonuçlanan seçim 200'den az olan türlerde ROI tamamen şansa açık; ± aralığı sıfırı içeriyorsa kâr da zarar da kanıt değildir.
 
 ## İlk 11 güncellemesi
 
-İlk 11'i görülen maç: 31; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli oyuncu eksiği var): 6. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.
+İlk 11'i görülen maç: 32; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli oyuncu eksiği var): 6. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.
 
 | Pazar | Maç | Log-loss farkı |
 | --- | ---: | ---: |
