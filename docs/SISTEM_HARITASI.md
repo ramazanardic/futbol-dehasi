@@ -102,9 +102,12 @@ Geçmiş test modeli kurarken görülen veriye dokunabilir; bu defter dokunamaz.
    İY'nin olasılıkları İY/MS'in ilk yarı toplamını tutmalı); seçilen kimlik satıra, bültendeki 3 ve 9 seçenekli
    pazarlar `calisma.jsonl`'a yazılır. Her çalışmada `reports/ileri_kayit/son_oranlar.json` baştan yazılır: 24 saat
    içinde başlayacak her maçın güncel açık oranları ve pazarların açık/kapalı durumu.
-2. **sonuc:** başlamasının üstünden 2,5 saat geçen maçlar ESPN'de ad + başlama saatiyle eşlenir; doğrulanmış 90 dakika
+2. **sonuc:** başlamasının üstünden en az 90 dakika geçen maçlar bitmiş ESPN maçlarıyla ad + başlama saatiyle eşlenir; doğrulanmış 90 dakika
    skoru (ve doğrulanabildiyse ilk yarı) yazılır. İY, İY/MS ve `yari_deger` seçimleri yalnız ilk yarısı doğrulanan
    maçlarda sonuçlanır; `GENEL.md` kaç maçta ilk yarının doğrulandığını yazar.
+   Uzatma ve penaltı hariç normal süre için ESPN yayımlarsa takım şut, isabetli şut ve pas sayıları da saklanır.
+   Bunlar maç/ takım toplamıdır; devre veya oyuncu verisi sayılmaz ve mevcut motor tahminlerini değiştirmez.
+   Son turda bitmiş ESPN maçına eşleşmeyenler, teyitsiz skorlar ve özet erişim hataları ayrı görünür.
 3. **ozet:** `reports/ileri_kayit/GENEL.md` ve `haftalik/<yıl>-H<hafta>.md`: pazar bazında isabet, Brier, log-loss,
    kapanış piyasasıyla kıyas, kalibrasyon bantları, seçimlerde kapanışa göre CLV ve sabit 1 birimlik sanal kâr/zarar.
    300 maçtan azsa "örneklem küçük" uyarısı ve ±%95 aralıklar.

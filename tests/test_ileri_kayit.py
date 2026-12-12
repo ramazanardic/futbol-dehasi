@@ -130,8 +130,8 @@ def _espn(ft=(2, 1), ht=(1, 0), **kw):
 def test_results_matched_by_name_and_time_once(tmp_path):
     led = IK.Ledger(tmp_path)
     S.kaydet(led, _refs(_ref()), T0, None)
-    early = S.sonuc(led, T0 + dt.timedelta(hours=10), day_events=_events, fetch_event=lambda e: _espn())
-    assert early["aranan"] == 0  # bitiş + bekleme dolmadı
+    early = S.sonuc(led, T0 + dt.timedelta(hours=10, minutes=20), day_events=_events, fetch_event=lambda e: _espn())
+    assert early["aranan"] == 0  # 90 dakikalık en erken sonuç sorgusu dolmadı
     later = T0 + dt.timedelta(hours=12)
     got = S.sonuc(led, later, day_events=_events, fetch_event=lambda e: _espn())
     assert got["sonuc"] == 1
@@ -139,6 +139,34 @@ def test_results_matched_by_name_and_time_once(tmp_path):
     assert r["ft"] == [2, 1] and r["ht"] == [1, 0] and r["espn_event"] == "777"
     assert S.sonuc(led, later, day_events=_events, fetch_event=lambda e: _espn())["aranan"] == 0
 
+
+
+def test_finished_match_is_verified_without_waiting_two_and_a_half_hours(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    at = IK.utc(KO) + dt.timedelta(minutes=105)
+    seen = []
+    def fetch(event):
+        seen.append(event)
+        return _espn(shots=[17, 9], shots_on_target=[3, 3], total_passes=[535, 344])
+
+    run = S.sonuc(led, at, day_events=_events, fetch_event=fetch)
+    assert seen == ["777"] and run["sonuc"] == 1
+    [row] = led.read("sonuclar")
+    assert row["takim_istatistikleri"] == {
+        "90dk": {"shots": [17, 9], "shots_on_target": [3, 3], "total_passes": [535, 344]},
+        "kaynak": "ESPN",
+    }
+
+
+def test_result_run_distinguishes_match_gap_and_unverified_score(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref(), _ref(home="Missing Home", away="Missing Away")), T0, None)
+    run = S.sonuc(led, T0 + dt.timedelta(hours=12), day_events=_events,
+                  fetch_event=lambda e: {"completed": False, "status": "LIVE"})
+    assert run["aranan"] == 2 and run["sonuc"] == 0
+    assert run["sonuc_eslesmedi"] == 1 and run["sonuc_teyitsiz"] == 1
+    assert led.read("sonuclar") == []
 
 @pytest.mark.parametrize("rec", [
     {"completed": False, "status": "Postponed"},

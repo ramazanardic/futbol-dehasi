@@ -16,7 +16,7 @@ kaydet  ``references.json``'daki keskin fiyattan (Pinnacle varsa o, yoksa borsa)
         ``nesine.jsonl``'a yazar (yalnız oran değiştiğinde); İY ve İY/MS'te Yarı Motoru'nun değerli bulduğu seçimler
         ``yari_deger`` türüyle seçimlere girer ve ilk yarı skoruyla sonuçlanır.
         2.5 fiyatı olmayan maçta yalnız sonuç pazarları kaydedilir (SISTEM_HARITASI kuralı).
-sonuc   başlamasının üstünden 2,5 saat geçmiş, sonucu olmayan maçları ESPN'de ad + başlama saatiyle eşler; doğrulanmış
+sonuc   başlamasının üstünden 90 dk geçmiş, sonucu olmayan maçları ESPN'de ad + başlama saatiyle eşler; doğrulanmış
         90 dakika skorunu (ve doğrulanabildiyse ilk yarıyı) ekler. 10 günde bulunamayan maç ölçüme girmez.
 ozet    ``reports/ileri_kayit/GENEL.md``, ``haftalik/<yıl>-H<hafta>.md`` ve lig karnesi (``LIGLER.md`` +
         ``lig_karnesi.json``: kapanışı düzenli kaybettiren ligler değer listesinden ve uyarılardan çıkar;
@@ -53,7 +53,7 @@ from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 DEFAULT_ROOT = ROOT / "data" / "ileri_kayit"
 DEFAULT_REPORTS = ROOT / "reports" / "ileri_kayit"
 UFUK_H = 12.0              # başlamasına bundan az kalan maç kaydedilir
-SONUC_BEKLE_H = 2.5        # başlamadan bu kadar sonra sonuç aranır
+SONUC_BEKLE_DK = 90       # sorgu için alt sınır; sonuç için bitiş durumu ve skor kanıtı şart
 SONUC_PENCERE_G = 10       # bundan eski maç için sonuç aranmaz
 SON_UFUK_H = 24.0          # son_oranlar.json: başlamasına bundan az kalan maçlar
 STEPS = ("kaydet", "sonuc", "ozet")
@@ -459,9 +459,10 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
             continue
         seen.add(t["id"])
         ko = IK.utc(t["kickoff_utc"])
-        if now - dt.timedelta(days=SONUC_PENCERE_G) < ko <= now - dt.timedelta(hours=SONUC_BEKLE_H):
+        if now - dt.timedelta(days=SONUC_PENCERE_G) < ko <= now - dt.timedelta(minutes=SONUC_BEKLE_DK):
             todo.append(t)
-    stats: dict[str, Any] = {"aranan": len(todo), "sonuc": 0, "espn_hata": []}
+    stats: dict[str, Any] = {"aranan": len(todo), "sonuc": 0, "espn_hata": [],
+                             "sonuc_eslesmedi": 0, "sonuc_teyitsiz": 0, "sonuc_istek_hata": 0}
     if not todo:
         return stats
     days = sorted({(IK.utc(t["kickoff_utc"]).date() + dt.timedelta(days=k)).isoformat()
@@ -475,27 +476,46 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         for ev in got:
             pool.setdefault(ev["id"], ev)
     events = list(pool.values())
+    from quantfoot.data.arsiv import espn_score_status
+    from quantfoot.evaluation.settlement import ESPN_TEAM_COUNTS, _pair, stats_from
+
     rows = []
+    fetched: dict[str, dict | None] = {}
     for t in todo:
         ev = SI.match_event({"home": t["home"], "away": t["away"], "kickoff_utc": t["kickoff_utc"]}, events)
         if ev is None:
+            stats["sonuc_eslesmedi"] += 1
             continue
-        try:
-            observed = fetch_event(ev["id"])
-            got = _final_scores(observed)
-        except Exception:  # noqa: BLE001 - tek maçın hatası diğerlerini durdurmaz
+        eid = ev["id"]
+        if eid not in fetched:
+            try:
+                fetched[eid] = fetch_event(eid)
+            except Exception:  # noqa: BLE001 - tek maçın hatası diğerlerini durdurmaz
+                fetched[eid] = None
+        observed = fetched[eid]
+        if not isinstance(observed, dict) or str(observed.get("status") or "").startswith("hata:"):
+            stats["sonuc_istek_hata"] += 1
             continue
+        got = _final_scores(observed)
         if got is None:
+            stats["sonuc_teyitsiz"] += 1
             continue
         ft, ht, status = got
-        from quantfoot.data.arsiv import espn_score_status
-        from quantfoot.evaluation.settlement import stats_from
 
         details = {}
         if espn_score_status(status) == "FT":
             counts = {k: v for k, v in stats_from(observed).items() if v is not None and max(v) <= 40}
             if counts:
-                details = {"stats": {**counts, "status": status, "stats_regulation": True}}
+                details["stats"] = {**counts, "status": status, "stats_regulation": True}
+            team_counts = {k: list(pair) for k in ESPN_TEAM_COUNTS.values()
+                           if (pair := _pair(observed.get(k))) is not None
+                           and max(pair) <= (2000 if k.endswith("passes") else 100)}
+            for part, total in (("shots_on_target", "shots"), ("accurate_passes", "total_passes")):
+                if part in team_counts and total in team_counts and any(
+                        a > b for a, b in zip(team_counts[part], team_counts[total])):
+                    team_counts.pop(part)
+            if team_counts:
+                details["takim_istatistikleri"] = {"90dk": team_counts, "kaynak": "ESPN"}
         rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"], "kayit_utc": IK.iso(now), "ft": ft, "ht": ht,
                      "durum": status, "espn_event": ev["id"], "espn_ev": ev["home_names"][0],
                      "espn_dep": ev["away_names"][0], **details})

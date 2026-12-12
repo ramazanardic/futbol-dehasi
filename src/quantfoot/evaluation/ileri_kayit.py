@@ -525,6 +525,12 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
         nes_fail = sum(1 for c in calisma if str(c.get("nesine") or "").startswith("hata"))
         espn_fail = sum(1 for c in calisma if c.get("espn_hata"))
         lines.append(f"Çalışma: {len(calisma)}; Nesine erişilemeyen: {nes_fail}; ESPN günü okunamayan: {espn_fail}.")
+        scans = [c for c in calisma if "sonuc_eslesmedi" in c]
+        if scans:
+            last = max(scans, key=lambda c: c.get("kayit_utc", ""))
+            lines.append(f"Son sonuç turu ({last['kayit_utc']}): {last['aranan']} arandı, {last['sonuc']} eklendi; "
+                         f"{last['sonuc_eslesmedi']} bitmiş ESPN maçına eşleşmedi, "
+                         f"{last['sonuc_teyitsiz']} skor teyidi yok, {last['sonuc_istek_hata']} özet erişim hatası.")
     lines.append("")
     if n < SMALL_SAMPLE:
         lines += [f"> **Örneklem küçük ({n} maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; "

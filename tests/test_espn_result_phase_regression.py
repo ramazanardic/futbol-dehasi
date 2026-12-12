@@ -72,3 +72,19 @@ def test_invalid_boxscore_count_is_not_rounded():
         {"homeAway": "away", "statistics": [{"name": "wonCorners", "displayValue": "6"}]},
     ]}}
     assert s.parse_espn_boxscore(data) == {}
+
+def test_team_count_archive_requires_both_sides_and_consistency():
+    teams = [
+        {"homeAway": "home", "statistics": [
+            {"name": "totalShots", "displayValue": "17"},
+            {"name": "shotsOnTarget", "value": 3.0},
+            {"name": "totalPasses", "displayValue": "535"},
+        ]},
+        {"homeAway": "away", "statistics": [
+            {"name": "totalShots", "displayValue": "9"},
+            {"name": "shotsOnTarget", "value": 3.0},
+            {"name": "totalShots", "displayValue": "10"},
+        ]},
+    ]
+    stats = s.parse_espn_boxscore({"boxscore": {"teams": teams}})
+    assert stats == {"shots_on_target": [3, 3], "stats_source": "espn"}
