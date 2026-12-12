@@ -47,6 +47,13 @@ def position_group(abbr: Any) -> str:
     return "MID"
 
 
+def lineup_positions_usable(xi: Sequence[Sequence[Any]]) -> bool:
+    """ESPN oyuncuyu starter olarak işaretlese de mevkii geçici olarak SUB/boş gelebilir."""
+    return (len(xi) == 11
+            and all(len(p) >= 2 and str(p[1] or "").strip().upper() not in ("", "SUB") for p in xi)
+            and len({p[0] for p in xi}) == 11)
+
+
 def _team_id(team: Mapping[str, Any]) -> str | None:
     tid = (team.get("team") or {}).get("id")
     return str(tid) if tid not in (None, "") else None
@@ -161,7 +168,8 @@ def missing_regulars(history: Sequence[Sequence[tuple]], xi: Iterable[tuple]) ->
     Ağırlık: en yeni maç 1, bir öncesi 0,85, ... (toplam 1'e ölçeklenir). Payı ``REGULAR`` ve üstü olup bugünkü ilk
     11'de olmayan oyuncu, en sık oynadığı mevki grubunda payı kadar "eksik" sayılır.
     """
-    past = list(history)[-WINDOW:]
+    # Bugünkü kimlikler tek başına yeterli; mevki kullanan geçmişe SUB/boş etiketleri giremez.
+    past = [xi for xi in list(history)[-WINDOW:] if lineup_positions_usable(xi)]
     if len(past) < MIN_HISTORY:
         return Missing(history=len(past), by_group={g: 0.0 for g in GROUPS})
     w = DECAY ** np.arange(len(past) - 1, -1, -1.0)

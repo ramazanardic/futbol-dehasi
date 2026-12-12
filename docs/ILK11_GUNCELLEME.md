@@ -50,6 +50,9 @@ Başlamış maç veya cevabı başlama saatinden sonra dönen istek, maç önü 
 
 - **`ilk11`:** ESPN'de iki tam ilk 11'in gerçekten görüldüğü UTC an, kaynak maç kimliği, oyuncu kimliği/adı ve
   mevkii. Takım geçmişi ikinci aşamada sorgulanır; bu sorgu hata verse de ilk 11 kaybolmaz.
+  Bir ilk 11 oyuncusu geçici olarak `SUB` veya boş mevkiyle gelebilir: ham kayıt ve oyuncu kimliği korunur,
+  ancak bu etiketleri içeren takım geçmişi mevkiye göre eksik hesabına girmez. Genel rapor kadro kapsamını
+  ESPN maç kimliği başına bir kez sayar, kullanılabilir mevki kapsamını ayrıca gösterir.
 - **Fiyat kanıtı:** İlk 11 görülene kadar deftere girmiş, alış ve deftere giriş saati belli olan ilk/son fiyat
   (`fiyat_ilk`, `fiyat_son`, 1X2 ve aynı satırda varsa 2,5). İlk kayıt bayinin gerçek açılışı değildir;
   son kayıt da maçın kapanışı değil, kadro gözlemi anındaki en son doğrulanmış fiyattır.

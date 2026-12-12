@@ -72,6 +72,16 @@ def test_missing_regulars_finds_dropped_keeper():
     assert not M.missing_regulars(hist[:4], _xi("H")).usable
 
 
+def test_historical_sub_labels_do_not_count_as_position_evidence():
+    unknown = [(pid, "SUB", name) for pid, _, name in _xi("H")]
+    st = M.summary_starters(_summary(unknown, _xi("A")))
+    assert st["home"]["xi"] == unknown  # player IDs can still be genuine starters
+    m = M.missing_regulars([_xi("H")] * 4 + [unknown] * 6, _xi("H", swap_gk=True))
+    assert m.history == 4 and not m.usable
+    clean = M.missing_regulars([unknown] * 5 + [_xi("H")] * 5, _xi("H", swap_gk=True))
+    assert clean.history == 5 and clean.by_group["GK"] == pytest.approx(1.0)
+
+
 def test_lineup_time_takes_earlier_bound():
     assert M.lineup_time("2026-12-11T19:30:00+00:00", "2026-12-11T20:00:00Z").startswith("2026-12-11T18:45")
     assert M.lineup_time("2026-12-11T18:00:00+00:00", "2026-12-11T20:00:00Z").startswith("2026-12-11T18:00")
@@ -306,9 +316,13 @@ def test_fpl_reasons_are_not_inferred_from_xi_and_can_be_saved_before_xi(tmp_pat
 def test_pregame_report_counts_evidence_without_counting_late_rows(tmp_path):
     led = IK.Ledger(tmp_path / "defter")
     base = {"id": "arsenal-chelsea", "kickoff_utc": "2026-12-11T20:00:00Z", "gozlem_utc": "2026-12-11T19:00:00Z"}
-    led.append("mac_onu", [{**base, "tur": "ilk11"}, {**base, "tur": "fpl_durum"},
-                          {**base, "id": "late", "tur": "ilk11", "gozlem_utc": base["kickoff_utc"]}])
+    clean = {**base, "tur": "ilk11", "espn_id": "123", "ilk11": {"ev": _xi("H"), "dep": _xi("A")}}
+    suspect = {**clean, "id": "other", "espn_id": "456", "ilk11": {
+        "ev": [(pid, "SUB", name) for pid, _, name in _xi("H")], "dep": _xi("A")}}
+    led.append("mac_onu", [clean, {**clean, "id": "alias"}, suspect, {**base, "tur": "fpl_durum"},
+                          {**clean, "id": "late", "espn_id": "789", "gozlem_utc": base["kickoff_utc"]}])
     IK.write_reports(led, tmp_path / "r")
     report = (tmp_path / "r" / "GENEL.md").read_text(encoding="utf-8")
-    assert "ESPN ilk 11 1 maç" in report and "FPL durum bilgisi 1 maç" in report
+    assert "ESPN ilk 11 2 maç" in report and "FPL durum bilgisi 1 maç" in report
+    assert "mevki bilgisi kullanılabilir 1 maç" in report
     assert "tahmin başarısı sayımına dahil değil" in report
