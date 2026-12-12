@@ -456,3 +456,20 @@ def test_wide_ledger_starts_with_a_real_clock_and_remains_append_only(tmp_path):
     assert "İY/MS 1/2" in row["markets"]["Yarı"]
     assert S.kaydet(led, refs, T0, None, clock=lambda: finished)["kor_pazar"] == 0
     assert led.read("kor_pazar") == [row]
+
+def test_wide_archive_keeps_exact_cross_source_inputs(tmp_path):
+    led = IK.Ledger(tmp_path)
+    x12 = _ref(ou=None, fetched="2026-12-12T07:50:00+00:00")
+    uo = _ref(source="Smarkets (borsa)", x12=(2.08, 3.62, 3.72), ou=(1.91, 1.98),
+              fetched="2026-12-12T07:55:00+00:00")
+    finished = T0 + dt.timedelta(seconds=5)
+    assert S.kaydet(led, _refs(x12, uo), T0, None, clock=lambda: finished)["kor_pazar"] == 1
+    (row,) = led.read("kor_pazar")
+    assert (row["kaynak"], row["x12"], row["fetched_utc"]) == (
+        x12["source"], x12["x12"], x12["fetched_utc"],
+    )
+    assert (row["ou25_source"], row["ou25"], row["ou25_fetched_utc"]) == (
+        uo["source"], uo["ou"][1], uo["fetched_utc"],
+    )
+    assert S.kaydet(led, _refs(x12, uo), T0, None, clock=lambda: finished)["kor_pazar"] == 0
+    assert led.read("kor_pazar") == [row]
