@@ -702,14 +702,28 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
             "Pazar pazar kör test: [KOR_PAZAR.md](KOR_PAZAR.md).\n\n")
     obs, = ledger.read_canonical("mac_onu")
     if obs:
+        from quantfoot.markets.ilk11_guncelleme import lineup_positions_usable
+
         counts: dict[str, set[str]] = defaultdict(set)
         for row in obs:
             try:
-                if utc(row["gozlem_utc"]) < utc(row["kickoff_utc"]):
-                    counts[row["tur"]].add(row["id"])
+                if utc(row["gozlem_utc"]) >= utc(row["kickoff_utc"]):
+                    continue
+                kind = row["tur"]
+                if kind == "ilk11":
+                    event = str(row.get("espn_id") or "").strip()
+                    if not event.isdigit():
+                        continue
+                    counts[kind].add(event)
+                    xi = row.get("ilk11") or {}
+                    if all(lineup_positions_usable(xi.get(side) or []) for side in ("ev", "dep")):
+                        counts["ilk11_mevki"].add(event)
+                else:
+                    counts[kind].add(row["id"])
             except (KeyError, TypeError, ValueError):
                 continue
-        head += (f"**Maç önü veri kanıtı:** ESPN ilk 11 {len(counts['ilk11'])} maç; "
+        head += (f"**Maç önü veri kanıtı:** ESPN ilk 11 {len(counts['ilk11'])} maç "
+                 f"(mevki bilgisi kullanılabilir {len(counts['ilk11_mevki'])} maç); "
                  f"Premier League FPL durum bilgisi {len(counts['fpl_durum'])} maç. "
                  "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
     pro = prematch(ledger.read_canonical("pro")[0])
