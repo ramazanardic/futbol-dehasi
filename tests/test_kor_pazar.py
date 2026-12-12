@@ -68,3 +68,22 @@ def test_asian_push_and_half_loss_are_separate_classes():
     selections = {"Yarı / Asya": {"Asya 2.00 Üst": [.5, 0, .2, 0, .3], "Asya 2.25 Üst": [.5, 0, 0, .2, .3]}}
     _, scores = kp.score([row(markets=selections)], [result(ft=(1, 1), ht=None)])
     assert {m["secim"] for m in scores if m["oldu"]} == {"Asya 2.00 Üst — iade", "Asya 2.25 Üst — yarım yattı"}
+
+
+def test_exact_score_ranks_first_and_top_three_not_other_bucket():
+    labels = {}
+    for prefix in ("", "İY ", "2Y "):
+        labels.update({f"{prefix}Skor 1-0": .2, f"{prefix}Skor 2-0": .15, f"{prefix}Skor 0-0": .15,
+                       f"{prefix}Skor 0-2": .10, f"{prefix}Skor Diğer": .4})
+    p = {"Yarı": labels}
+    forecasts = [row(markets=p), row("nohalf", markets=p), row("late", observed=0, markets=p)]
+    results = [result(ft=(2, 0), ht=(1, 0)), result("nohalf", ft=(0, 0), ht=None),
+               result("late", ft=(1, 0), ht=(1, 0))]
+    scores = {r["devre"]: r for r in kp.exact_score_summary(forecasts, results)}
+    assert {k: (r["n"], r["ilk1"], r["ilk3"]) for k, r in scores.items()} == {
+        "MS": (2, 0, 2), "İY": (1, 1, 1), "2Y": (1, 1, 1),
+    }
+    assert math.isclose(scores["MS"]["p1"], .2)
+    assert math.isclose(scores["MS"]["p3"], .5)
+    assert kp.exact_score_summary([row(markets=p)], [result(ft=(7, 0), ht=(0, 0))])[0]["ilk3"] == 0
+    assert "Kesin skor: ilk tahmin ve ilk üç" in kp.render(forecasts, results)
