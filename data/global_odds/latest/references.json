@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12T02:01:08+00:00",
+ "generated_utc": "2026-12-12T02:31:08+00:00",
  "full_utc": "2026-12-11T21:50:19+00:00",
  "references": [
   {
@@ -11921,27 +11921,6 @@
      4.97
     ]
    }
-  },
-  {
-   "source": "Matchbook (borsa)",
-   "home": "Erzurumspor FK",
-   "away": "Kasimpasa SK",
-   "kickoff_utc": "2026-12-12T10:30:00.000Z",
-   "x12": [
-    2.7135,
-    3.3898,
-    2.972
-   ],
-   "ou": [
-    2.5,
-    [
-     2.1576,
-     1.8639
-    ]
-   ],
-   "fetched_utc": "2026-12-11T21:45:56+00:00",
-   "x12_spread": -0.026,
-   "ou_spread": -0.0317
   },
   {
    "source": "Matchbook (borsa)",
@@ -24476,22 +24455,30 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "45472499",
-   "home": "PSPS Pekanbaru",
-   "away": "Semen Padang",
-   "kickoff_utc": "2026-12-12T08:30:00Z",
+   "league": "42509487",
+   "home": "Perth Glory Women",
+   "away": "Melbourne City FC Women",
+   "kickoff_utc": "2026-12-12T09:00:00Z",
    "x12": [
-    1.8343,
-    4.114,
-    4.7224
+    5.905,
+    3.9089,
+    1.7396
    ],
    "ou": null,
-   "fetched_utc": "2026-12-12T01:00:58+00:00",
-   "x12_spread": 0.0363,
+   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "x12_spread": 0.0361,
    "markets": {
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0632,
-     "OVER|Over 0.5 goals": 0.9368
+     "UNDER|Under 0.5 goals": 0.0879,
+     "OVER|Over 0.5 goals": 0.9121
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8941,
+     "OVER|Over 4.5 goals": 0.1059
+    },
+    "Second half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8484,
+     "OVER|Over 2.5 goals": 0.1516
     }
    }
   },
@@ -24502,9 +24489,9 @@
    "away": "Newcastle United Jets",
    "kickoff_utc": "2026-12-12T08:40:00Z",
    "x12": [
-    2.0791,
-    4.264,
-    3.515
+    2.0896,
+    4.2183,
+    3.5164
    ],
    "ou": [
     2.5,
@@ -24513,8 +24500,8 @@
      2.7791
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
-   "x12_spread": 0.0166,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0185,
    "ou_spread": 0.0387,
    "markets": {
     "Over/under 1.5": {
@@ -24522,29 +24509,21 @@
      "OVER|Over 1.5 goals": 0.8433
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5808,
-     "OVER|Over 3.5 goals": 0.4192
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8882,
-     "OVER|Over 5.5 goals": 0.1118
+     "UNDER|Under 3.5 goals": 0.5794,
+     "OVER|Over 3.5 goals": 0.4206
     },
     "Half-time result": {
-     "HOME|Melbourne Victory": 0.372,
-     "DRAW|Draw": 0.3738,
-     "AWAY|Newcastle United Jets": 0.2542
+     "HOME|Melbourne Victory": 0.3701,
+     "DRAW|Draw": 0.3731,
+     "AWAY|Newcastle United Jets": 0.2568
     },
     "Odd or even score": {
      "ODD|Odd": 0.4975,
      "EVEN|Even": 0.5025
     },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Melbourne Victory / over 3.5 goals": 0.21,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.095,
-     "AWAY_OVER|Newcastle United Jets / over 3.5 goals": 0.118,
-     "HOME_UNDER|Melbourne Victory / under 3.5 goals": 0.2612,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1449,
-     "AWAY_UNDER|Newcastle United Jets / under 3.5 goals": 0.1709
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8882,
+     "OVER|Over 5.5 goals": 0.1118
     },
     "Second half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1488,
@@ -24559,28 +24538,28 @@
    "away": "Sydney FC",
    "kickoff_utc": "2026-12-12T04:00:00Z",
    "x12": [
-    2.5612,
-    3.6153,
-    3.0034
+    2.5278,
+    3.6205,
+    3.047
    ],
    "ou": [
     2.5,
     [
-     1.954,
-     2.0482
+     1.961,
+     2.0406
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
-   "x12_spread": 0.0092,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0114,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5683,
-     "NO|No": 0.4317
+     "YES|Yes": 0.5689,
+     "NO|No": 0.4311
     },
     "Half-time result": {
-     "HOME|Auckland FC": 0.3088,
-     "DRAW|Draw": 0.4184,
-     "AWAY|Sydney": 0.2729
+     "HOME|Auckland FC": 0.3093,
+     "DRAW|Draw": 0.4173,
+     "AWAY|Sydney": 0.2734
     },
     "Winner and both teams to score": {
      "HOME_YES|Auckland FC / Yes": 0.1931,
@@ -24590,33 +24569,29 @@
      "DRAW_NO|Draw / No": 0.0719,
      "AWAY_NO|Sydney / No": 0.1675
     },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.211,
-     "NO|No": 0.789
-    },
     "Odd or even score": {
      "ODD|Odd": 0.4932,
      "EVEN|Even": 0.5068
     },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Auckland FC / over 1.5 goals": 0.2919,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2089,
-     "AWAY_OVER|Sydney / over 1.5 goals": 0.2459,
-     "HOME_UNDER|Auckland FC / under 1.5 goals": 0.0933,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0719,
-     "AWAY_UNDER|Sydney / under 1.5 goals": 0.0881
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Auckland FC / over 3.5 goals": 0.1236,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0783,
+     "AWAY_OVER|Sydney / over 3.5 goals": 0.0938,
+     "HOME_UNDER|Auckland FC / under 3.5 goals": 0.2701,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1991,
+     "AWAY_UNDER|Sydney / under 3.5 goals": 0.2351
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0684,
-     "OVER|Over 0.5 goals": 0.9316
+     "UNDER|Under 0.5 goals": 0.0693,
+     "OVER|Over 0.5 goals": 0.9307
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2441,
-     "OVER|Over 1.5 goals": 0.7559
+     "UNDER|Under 1.5 goals": 0.2434,
+     "OVER|Over 1.5 goals": 0.7566
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7133,
-     "OVER|Over 3.5 goals": 0.2867
+     "UNDER|Under 3.5 goals": 0.7117,
+     "OVER|Over 3.5 goals": 0.2883
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8583,
@@ -24639,7 +24614,7 @@
      "OVER|Over 2.5 goals": 0.125
     }
    },
-   "ou_spread": 0.0238
+   "ou_spread": 0.0192
   },
   {
    "source": "Smarkets (borsa)",
@@ -24659,13 +24634,13 @@
      2.318
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0124,
    "ou_spread": 0.0258,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6011,
-     "NO|No": 0.3989
+     "YES|Yes": 0.6002,
+     "NO|No": 0.3998
     },
     "Half-time/full-time": {
      "HOME_HOME|Central Coast Mariners / Central Coast Mariners": 0.1596,
@@ -24684,8 +24659,8 @@
      "AWAY|Brisbane Roar": 0.3898
     },
     "Half-time result": {
-     "HOME|Central Coast Mariners": 0.2496,
-     "DRAW|Draw": 0.3954,
+     "HOME|Central Coast Mariners": 0.249,
+     "DRAW|Draw": 0.396,
      "AWAY|Brisbane Roar": 0.355
     },
     "Winner and both teams to score": {
@@ -24709,8 +24684,8 @@
      "NO|No": 0.6878
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4975,
-     "EVEN|Even": 0.5025
+     "ODD|Odd": 0.495,
+     "EVEN|Even": 0.505
     },
     "Goal range": {
      "RANGE|0 - 1": 0.2047,
@@ -24806,11 +24781,11 @@
    "ou": [
     2.5,
     [
-     2.4717,
-     1.6795
+     2.4671,
+     1.6816
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0135,
    "ou_spread": 0.0265,
    "markets": {
@@ -24834,8 +24809,8 @@
      "OVER|Over 0.5 goals": 0.9005
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.3209,
-     "OVER|Over 1.5 goals": 0.6791
+     "UNDER|Under 1.5 goals": 0.3216,
+     "OVER|Over 1.5 goals": 0.6784
     },
     "Over/under 3.5": {
      "UNDER|Under 3.5 goals": 0.7977,
@@ -24873,7 +24848,7 @@
      2.2324
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.012,
    "ou_spread": 0.0399,
    "markets": {
@@ -24882,9 +24857,9 @@
      "NO|No": 0.4085
     },
     "Second half result": {
-     "HOME|Fujieda MYFC": 0.3372,
-     "DRAW|Draw": 0.3518,
-     "AWAY|Tochigi City FC": 0.311
+     "HOME|Fujieda MYFC": 0.3382,
+     "DRAW|Draw": 0.35,
+     "AWAY|Tochigi City FC": 0.3118
     },
     "Half-time result": {
      "HOME|Fujieda MYFC": 0.3062,
@@ -24907,6 +24882,12 @@
      "DRAW_NO|Draw / No": 0.2761,
      "AWAY_NO|Tochigi City FC / No": 0.2372
     },
+    "Goal range": {
+     "RANGE|0 - 1": 0.2164,
+     "RANGE|2 - 3": 0.4535,
+     "RANGE|4 - 6": 0.3043,
+     "RANGE|7 or more goals": 0.0258
+    },
     "Winner and over/under 1.5": {
      "HOME_OVER|Fujieda MYFC / over 1.5 goals": 0.3041,
      "DRAW_OVER|Draw / over 1.5 goals": 0.2069,
@@ -24916,20 +24897,20 @@
      "AWAY_UNDER|Tochigi City FC / under 1.5 goals": 0.0781
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Fujieda MYFC / over 2.5 goals": 0.2475,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0853,
-     "AWAY_OVER|Tochigi City FC / over 2.5 goals": 0.2185,
-     "HOME_UNDER|Fujieda MYFC / under 2.5 goals": 0.141,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1798,
-     "AWAY_UNDER|Tochigi City FC / under 2.5 goals": 0.1278
+     "HOME_OVER|Fujieda MYFC / over 2.5 goals": 0.2471,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0867,
+     "AWAY_OVER|Tochigi City FC / over 2.5 goals": 0.2182,
+     "HOME_UNDER|Fujieda MYFC / under 2.5 goals": 0.1408,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1796,
+     "AWAY_UNDER|Tochigi City FC / under 2.5 goals": 0.1276
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Fujieda MYFC / over 3.5 goals": 0.1333,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0856,
-     "AWAY_OVER|Tochigi City FC / over 3.5 goals": 0.1126,
-     "HOME_UNDER|Fujieda MYFC / under 3.5 goals": 0.2577,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1805,
-     "AWAY_UNDER|Tochigi City FC / under 3.5 goals": 0.2303
+     "HOME_OVER|Fujieda MYFC / over 3.5 goals": 0.1331,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.087,
+     "AWAY_OVER|Tochigi City FC / over 3.5 goals": 0.1124,
+     "HOME_UNDER|Fujieda MYFC / under 3.5 goals": 0.2573,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1802,
+     "AWAY_UNDER|Tochigi City FC / under 3.5 goals": 0.2299
     },
     "Winner and over/under 4.5": {
      "HOME_OVER|Fujieda MYFC / over 4.5 goals": 0.0791,
@@ -24947,6 +24928,10 @@
      "UNDER|Under 1.5 goals": 0.214,
      "OVER|Over 1.5 goals": 0.786
     },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6722,
+     "OVER|Over 3.5 goals": 0.3278
+    },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8322,
      "OVER|Over 4.5 goals": 0.1678
@@ -24960,8 +24945,8 @@
      "OVER|Over 0.5 goals": 0.7231
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6426,
-     "OVER|Over 1.5 goals": 0.3574
+     "UNDER|Under 1.5 goals": 0.6418,
+     "OVER|Over 1.5 goals": 0.3582
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.869,
@@ -24972,8 +24957,8 @@
      "OVER|Over 0.5 goals": 0.809
     },
     "Second half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.7897,
-     "OVER|Over 2.5 goals": 0.2103
+     "UNDER|Under 2.5 goals": 0.786,
+     "OVER|Over 2.5 goals": 0.214
     }
    }
   },
@@ -24995,17 +24980,13 @@
      2.1262
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0123,
    "ou_spread": 0.0357,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5539,
-     "NO|No": 0.4461
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.066,
-     "OVER|Over 0.5 goals": 0.934
+     "YES|Yes": 0.553,
+     "NO|No": 0.447
     },
     "Winner and both teams to score": {
      "HOME_YES|Sagan Tosu / Yes": 0.2195,
@@ -25018,6 +24999,10 @@
     "Both teams to score in First Half": {
      "YES|Yes": 0.211,
      "NO|No": 0.789
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.066,
+     "OVER|Over 0.5 goals": 0.934
     },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.2381,
@@ -25057,7 +25042,7 @@
     2.1684
    ],
    "ou": null,
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0217,
    "markets": {
     "Over/under 0.5": {
@@ -25076,53 +25061,24 @@
   },
   {
    "source": "Smarkets (borsa)",
-   "league": "42509487",
-   "home": "Perth Glory Women",
-   "away": "Melbourne City FC Women",
-   "kickoff_utc": "2026-12-12T09:00:00Z",
-   "x12": [
-    5.905,
-    3.9089,
-    1.7396
-   ],
-   "ou": null,
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
-   "x12_spread": 0.0361,
-   "markets": {
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0879,
-     "OVER|Over 0.5 goals": 0.9121
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8941,
-     "OVER|Over 4.5 goals": 0.1059
-    },
-    "Second half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8484,
-     "OVER|Over 2.5 goals": 0.1516
-    }
-   }
-  },
-  {
-   "source": "Smarkets (borsa)",
    "league": "29112680",
    "home": "Iwaki FC",
    "away": "Tokushima Vortis",
    "kickoff_utc": "2026-12-12T06:00:00Z",
    "x12": [
-    1.939,
-    3.7664,
-    4.571
+    1.9523,
+    3.7479,
+    4.5257
    ],
    "ou": [
     2.5,
     [
-     2.1201,
-     1.8928
+     2.1229,
+     1.8906
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
-   "x12_spread": 0.0071,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0099,
    "ou_spread": 0.0397,
    "markets": {
     "Both teams to score": {
@@ -25146,17 +25102,9 @@
      "AWAY|Tokushima Vortis": 0.2129
     },
     "Half-time result": {
-     "HOME|Iwaki FC": 0.3786,
-     "DRAW|Draw": 0.4342,
-     "AWAY|Tokushima Vortis": 0.1872
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Iwaki FC / Yes": 0.2254,
-     "DRAW_YES|Draw / Yes": 0.1837,
-     "AWAY_YES|Tokushima Vortis / Yes": 0.0984,
-     "HOME_NO|Iwaki FC / No": 0.2982,
-     "DRAW_NO|Draw / No": 0.079,
-     "AWAY_NO|Tokushima Vortis / No": 0.1154
+     "HOME|Iwaki FC": 0.3799,
+     "DRAW|Draw": 0.4322,
+     "AWAY|Tokushima Vortis": 0.1879
     },
     "First half winner and both teams to score": {
      "HOME_YES|Iwaki FC / Yes": 0.0455,
@@ -25195,20 +25143,16 @@
      "AWAY_UNDER|Tokushima Vortis / under 3.5 goals": 0.1699
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Iwaki FC / over 4.5 goals": 0.0793,
+     "HOME_OVER|Iwaki FC / over 4.5 goals": 0.0792,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0097,
-     "AWAY_OVER|Tokushima Vortis / over 4.5 goals": 0.0275,
-     "HOME_UNDER|Iwaki FC / under 4.5 goals": 0.4495,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2481,
-     "AWAY_UNDER|Tokushima Vortis / under 4.5 goals": 0.1859
+     "AWAY_OVER|Tokushima Vortis / over 4.5 goals": 0.0281,
+     "HOME_UNDER|Iwaki FC / under 4.5 goals": 0.4472,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.248,
+     "AWAY_UNDER|Tokushima Vortis / under 4.5 goals": 0.1878
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0785,
      "OVER|Over 0.5 goals": 0.9215
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2787,
-     "OVER|Over 1.5 goals": 0.7213
     },
     "Over/under 3.5": {
      "UNDER|Under 3.5 goals": 0.7521,
@@ -25246,17 +25190,17 @@
    "ou": [
     2.5,
     [
-     1.6659,
-     2.5016
+     1.6631,
+     2.5081
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0106,
-   "ou_spread": 0.0286,
+   "ou_spread": 0.0252,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6084,
-     "NO|No": 0.3916
+     "YES|Yes": 0.6093,
+     "NO|No": 0.3907
     },
     "Winner and over/under 2.5": {
      "HOME_OVER|Omiya Ardija / over 2.5 goals": 0.1753,
@@ -25299,9 +25243,9 @@
    "away": "Kataller Toyama",
    "kickoff_utc": "2026-12-12T04:45:00Z",
    "x12": [
-    2.6814,
-    3.8518,
-    2.7215
+    2.6823,
+    3.8288,
+    2.7321
    ],
    "ou": [
     2.5,
@@ -25310,8 +25254,8 @@
      2.3652
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
-   "x12_spread": 0.0112,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0134,
    "ou_spread": 0.0254,
    "markets": {
     "Both teams to score": {
@@ -25410,8 +25354,8 @@
      "OVER|Over 1.5 goals": 0.7973
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6563,
-     "OVER|Over 3.5 goals": 0.3437
+     "UNDER|Under 3.5 goals": 0.658,
+     "OVER|Over 3.5 goals": 0.342
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9206,
@@ -25434,35 +25378,35 @@
    "away": "Vissel Kobe",
    "kickoff_utc": "2026-12-12T05:00:00Z",
    "x12": [
-    4.1045,
-    3.6807,
-    2.0632
+    4.1203,
+    3.6433,
+    2.0712
    ],
    "ou": [
     2.5,
     [
-     2.1798,
-     1.8476
+     2.1781,
+     1.8488
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0119,
-   "ou_spread": 0.0292,
+   "ou_spread": 0.0253,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5125,
-     "NO|No": 0.4875
+     "YES|Yes": 0.5112,
+     "NO|No": 0.4888
     },
     "Half-time/full-time": {
-     "HOME_HOME|Shimizu S-Pulse / Shimizu S-Pulse": 0.1259,
-     "HOME_AWAY|Shimizu S-Pulse / Vissel Kobe": 0.0269,
-     "HOME_DRAW|Shimizu S-Pulse / Draw": 0.051,
+     "HOME_HOME|Shimizu S-Pulse / Shimizu S-Pulse": 0.1257,
+     "HOME_AWAY|Shimizu S-Pulse / Vissel Kobe": 0.0268,
+     "HOME_DRAW|Shimizu S-Pulse / Draw": 0.0509,
      "AWAY_HOME|Vissel Kobe / Shimizu S-Pulse": 0.0171,
-     "AWAY_AWAY|Vissel Kobe / Vissel Kobe": 0.2824,
-     "AWAY_DRAW|Vissel Kobe / Draw": 0.054,
-     "DRAW_HOME|Draw / Shimizu S-Pulse": 0.0935,
-     "DRAW_AWAY|Draw / Vissel Kobe": 0.1702,
-     "DRAW_DRAW|Draw / Draw": 0.179
+     "AWAY_AWAY|Vissel Kobe / Vissel Kobe": 0.2818,
+     "AWAY_DRAW|Vissel Kobe / Draw": 0.0539,
+     "DRAW_HOME|Draw / Shimizu S-Pulse": 0.0933,
+     "DRAW_AWAY|Draw / Vissel Kobe": 0.1699,
+     "DRAW_DRAW|Draw / Draw": 0.1806
     },
     "Half-time result": {
      "HOME|Shimizu S-Pulse": 0.2063,
@@ -25522,12 +25466,12 @@
      "OVER|Over 4.5 goals": 0.108
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3355,
-     "OVER|Over 0.5 goals": 0.6645
+     "UNDER|Under 0.5 goals": 0.3348,
+     "OVER|Over 0.5 goals": 0.6652
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.7058,
-     "OVER|Over 1.5 goals": 0.2942
+     "UNDER|Under 1.5 goals": 0.7034,
+     "OVER|Over 1.5 goals": 0.2966
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.9045,
@@ -25557,7 +25501,7 @@
      1.9104
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0122,
    "ou_spread": 0.0363,
    "markets": {
@@ -25619,20 +25563,20 @@
      "AWAY_UNDER|Tegevajaro Miyazaki / under 1.5 goals": 0.1277
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Oita Trinita / over 2.5 goals": 0.1062,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0642,
-     "AWAY_OVER|Tegevajaro Miyazaki / over 2.5 goals": 0.3144,
-     "HOME_UNDER|Oita Trinita / under 2.5 goals": 0.0941,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1998,
-     "AWAY_UNDER|Tegevajaro Miyazaki / under 2.5 goals": 0.2213
+     "HOME_OVER|Oita Trinita / over 2.5 goals": 0.1083,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.064,
+     "AWAY_OVER|Tegevajaro Miyazaki / over 2.5 goals": 0.3137,
+     "HOME_UNDER|Oita Trinita / under 2.5 goals": 0.0939,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1993,
+     "AWAY_UNDER|Tegevajaro Miyazaki / under 2.5 goals": 0.2208
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Oita Trinita / over 3.5 goals": 0.0436,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0641,
-     "AWAY_OVER|Tegevajaro Miyazaki / over 3.5 goals": 0.1567,
-     "HOME_UNDER|Oita Trinita / under 3.5 goals": 0.1567,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1996,
-     "AWAY_UNDER|Tegevajaro Miyazaki / under 3.5 goals": 0.3792
+     "HOME_OVER|Oita Trinita / over 3.5 goals": 0.0451,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.064,
+     "AWAY_OVER|Tegevajaro Miyazaki / over 3.5 goals": 0.1565,
+     "HOME_UNDER|Oita Trinita / under 3.5 goals": 0.1565,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1993,
+     "AWAY_UNDER|Tegevajaro Miyazaki / under 3.5 goals": 0.3786
     },
     "Winner and over/under 4.5": {
      "HOME_OVER|Oita Trinita / over 4.5 goals": 0.0275,
@@ -25690,13 +25634,13 @@
      1.9075
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0108,
    "ou_spread": 0.0272,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5123,
-     "NO|No": 0.4877
+     "YES|Yes": 0.5129,
+     "NO|No": 0.4871
     },
     "Half-time result": {
      "HOME|Gamba Osaka": 0.3773,
@@ -25704,24 +25648,24 @@
      "AWAY|Tokyo Verdy": 0.1902
     },
     "Winner and both teams to score": {
-     "HOME_YES|Gamba Osaka / Yes": 0.2217,
+     "HOME_YES|Gamba Osaka / Yes": 0.2245,
      "DRAW_YES|Draw / Yes": 0.1869,
      "AWAY_YES|Tokyo Verdy / Yes": 0.1015,
      "HOME_NO|Gamba Osaka / No": 0.2934,
      "DRAW_NO|Draw / No": 0.0789,
-     "AWAY_NO|Tokyo Verdy / No": 0.1175
+     "AWAY_NO|Tokyo Verdy / No": 0.1149
     },
     "Odd or even score": {
      "ODD|Odd": 0.4957,
      "EVEN|Even": 0.5043
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Gamba Osaka / over 2.5 goals": 0.2971,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0637,
-     "AWAY_OVER|Tokyo Verdy / over 2.5 goals": 0.1171,
-     "HOME_UNDER|Gamba Osaka / under 2.5 goals": 0.2122,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2084,
-     "AWAY_UNDER|Tokyo Verdy / under 2.5 goals": 0.1016
+     "HOME_OVER|Gamba Osaka / over 2.5 goals": 0.2963,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0635,
+     "AWAY_OVER|Tokyo Verdy / over 2.5 goals": 0.1168,
+     "HOME_UNDER|Gamba Osaka / under 2.5 goals": 0.2143,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2078,
+     "AWAY_UNDER|Tokyo Verdy / under 2.5 goals": 0.1013
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0777,
@@ -25740,8 +25684,8 @@
      "OVER|Over 4.5 goals": 0.1184
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3179,
-     "OVER|Over 0.5 goals": 0.6821
+     "UNDER|Under 0.5 goals": 0.3186,
+     "OVER|Over 0.5 goals": 0.6814
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8916,
@@ -25760,9 +25704,9 @@
    "away": "Machida Zelvia",
    "kickoff_utc": "2026-12-12T05:00:00Z",
    "x12": [
-    4.5051,
-    3.8557,
-    1.928
+    4.4972,
+    3.875,
+    1.9246
    ],
    "ou": [
     2.5,
@@ -25771,22 +25715,22 @@
      2.0456
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0099,
    "ou_spread": 0.0263,
    "markets": {
     "Half-time result": {
-     "HOME|Cerezo Osaka": 0.2049,
-     "DRAW|Draw": 0.4174,
-     "AWAY|Machida Zelvia": 0.3777
+     "HOME|Cerezo Osaka": 0.2033,
+     "DRAW|Draw": 0.4199,
+     "AWAY|Machida Zelvia": 0.3768
     },
     "Winner and both teams to score": {
-     "HOME_YES|Cerezo Osaka / Yes": 0.1098,
-     "DRAW_YES|Draw / Yes": 0.1919,
-     "AWAY_YES|Machida Zelvia / Yes": 0.2377,
-     "HOME_NO|Cerezo Osaka / No": 0.1123,
-     "DRAW_NO|Draw / No": 0.069,
-     "AWAY_NO|Machida Zelvia / No": 0.2793
+     "HOME_YES|Cerezo Osaka / Yes": 0.1101,
+     "DRAW_YES|Draw / Yes": 0.1923,
+     "AWAY_YES|Machida Zelvia / Yes": 0.2382,
+     "HOME_NO|Cerezo Osaka / No": 0.1103,
+     "DRAW_NO|Draw / No": 0.0692,
+     "AWAY_NO|Machida Zelvia / No": 0.2799
     },
     "Both teams to score in First Half": {
      "YES|Yes": 0.1996,
@@ -25837,16 +25781,31 @@
   {
    "source": "Smarkets (borsa)",
    "league": "25153245",
+   "home": "Metalul Buzau",
+   "away": "CSM Resita",
+   "kickoff_utc": "2026-12-12T10:00:00Z",
+   "x12": [
+    2.159,
+    3.3245,
+    4.237
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0278
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "25153245",
    "home": "FC Chindia Targoviste",
    "away": "CSC Dumbrăviţa",
    "kickoff_utc": "2026-12-12T09:00:00Z",
    "x12": [
-    1.2018,
-    8.1174,
-    22.3589
+    1.1987,
+    8.2699,
+    22.3011
    ],
    "ou": null,
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.035,
    "markets": {
     "Over/under 1.5": {
@@ -25877,10 +25836,14 @@
      2.0911
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0222,
    "ou_spread": 0.0229,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.562,
+     "NO|No": 0.438
+    },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0664,
      "OVER|Over 0.5 goals": 0.9336
@@ -25906,9 +25869,9 @@
    "away": "Sagamihara",
    "kickoff_utc": "2026-12-12T06:00:00Z",
    "x12": [
-    2.7912,
-    3.5277,
-    2.7912
+    2.7876,
+    3.5368,
+    2.7892
    ],
    "ou": [
     2.5,
@@ -25917,8 +25880,8 @@
      2.0022
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
-   "x12_spread": 0.0234,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0262,
    "ou_spread": 0.0327,
    "markets": {
     "Over/under 0.5": {
@@ -25938,9 +25901,9 @@
    "away": "Nara Club",
    "kickoff_utc": "2026-12-12T06:00:00Z",
    "x12": [
-    2.6238,
-    3.8698,
-    2.7743
+    2.6202,
+    3.8646,
+    2.7809
    ],
    "ou": [
     2.5,
@@ -25949,13 +25912,13 @@
      2.4991
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
-   "x12_spread": 0.021,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0206,
    "ou_spread": 0.0385,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6191,
-     "NO|No": 0.3809
+     "YES|Yes": 0.6201,
+     "NO|No": 0.3799
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9121,
@@ -25981,38 +25944,38 @@
      2.0128
     ]
    ],
-   "fetched_utc": "2026-12-12T02:00:59+00:00",
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
    "x12_spread": 0.0128,
    "ou_spread": 0.0253,
    "markets": {
     "Half-time/full-time": {
-     "HOME_HOME|Gwangju FC / Gwangju FC": 0.3081,
-     "HOME_AWAY|Gwangju FC / Seoul E-Land FC": 0.0191,
-     "HOME_DRAW|Gwangju FC / Draw": 0.0552,
-     "AWAY_HOME|Seoul E-Land FC / Gwangju FC": 0.0317,
-     "AWAY_AWAY|Seoul E-Land FC / Seoul E-Land FC": 0.1178,
-     "AWAY_DRAW|Seoul E-Land FC / Draw": 0.0516,
-     "DRAW_HOME|Draw / Gwangju FC": 0.1705,
-     "DRAW_AWAY|Draw / Seoul E-Land FC": 0.0899,
-     "DRAW_DRAW|Draw / Draw": 0.1561
+     "HOME_HOME|Gwangju FC / Gwangju FC": 0.3093,
+     "HOME_AWAY|Gwangju FC / Seoul E-Land FC": 0.019,
+     "HOME_DRAW|Gwangju FC / Draw": 0.055,
+     "AWAY_HOME|Seoul E-Land FC / Gwangju FC": 0.029,
+     "AWAY_AWAY|Seoul E-Land FC / Seoul E-Land FC": 0.115,
+     "AWAY_DRAW|Seoul E-Land FC / Draw": 0.0513,
+     "DRAW_HOME|Draw / Gwangju FC": 0.1723,
+     "DRAW_AWAY|Draw / Seoul E-Land FC": 0.0895,
+     "DRAW_DRAW|Draw / Draw": 0.1596
     },
     "Second half result": {
-     "HOME|Gwangju FC": 0.417,
-     "DRAW|Draw": 0.3627,
-     "AWAY|Seoul E-Land FC": 0.2203
+     "HOME|Gwangju FC": 0.42,
+     "DRAW|Draw": 0.3638,
+     "AWAY|Seoul E-Land FC": 0.2162
     },
     "Half-time result": {
-     "HOME|Gwangju FC": 0.3759,
-     "DRAW|Draw": 0.4217,
-     "AWAY|Seoul E-Land FC": 0.2024
+     "HOME|Gwangju FC": 0.3745,
+     "DRAW|Draw": 0.4201,
+     "AWAY|Seoul E-Land FC": 0.2054
     },
     "Winner and both teams to score": {
-     "HOME_YES|Gwangju FC / Yes": 0.2339,
-     "DRAW_YES|Draw / Yes": 0.1955,
-     "AWAY_YES|Seoul E-Land FC / Yes": 0.1121,
-     "HOME_NO|Gwangju FC / No": 0.2723,
-     "DRAW_NO|Draw / No": 0.0716,
-     "AWAY_NO|Seoul E-Land FC / No": 0.1146
+     "HOME_YES|Gwangju FC / Yes": 0.232,
+     "DRAW_YES|Draw / Yes": 0.1958,
+     "AWAY_YES|Seoul E-Land FC / Yes": 0.1112,
+     "HOME_NO|Gwangju FC / No": 0.2745,
+     "DRAW_NO|Draw / No": 0.0717,
+     "AWAY_NO|Seoul E-Land FC / No": 0.1148
     },
     "First half winner and both teams to score": {
      "HOME_YES|Gwangju FC / Yes": 0.0509,
@@ -26022,45 +25985,41 @@
      "DRAW_NO|Draw / No": 0.3019,
      "AWAY_NO|Seoul E-Land FC / No": 0.1709
     },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.1971,
-     "NO|No": 0.8029
-    },
     "Odd or even score": {
-     "ODD|Odd": 0.4957,
-     "EVEN|Even": 0.5043
+     "ODD|Odd": 0.4964,
+     "EVEN|Even": 0.5036
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Gwangju FC / over 1.5 goals": 0.3892,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1955,
-     "AWAY_OVER|Seoul E-Land FC / over 1.5 goals": 0.1619,
-     "HOME_UNDER|Gwangju FC / under 1.5 goals": 0.1131,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0716,
-     "AWAY_UNDER|Seoul E-Land FC / under 1.5 goals": 0.0687
+     "HOME_OVER|Gwangju FC / over 1.5 goals": 0.3909,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1963,
+     "AWAY_OVER|Seoul E-Land FC / over 1.5 goals": 0.1584,
+     "HOME_UNDER|Gwangju FC / under 1.5 goals": 0.1136,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0719,
+     "AWAY_UNDER|Seoul E-Land FC / under 1.5 goals": 0.069
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Gwangju FC / over 2.5 goals": 0.307,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0719,
-     "AWAY_OVER|Seoul E-Land FC / over 2.5 goals": 0.1199,
-     "HOME_UNDER|Gwangju FC / under 2.5 goals": 0.2016,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1981,
-     "AWAY_UNDER|Seoul E-Land FC / under 2.5 goals": 0.1015
+     "HOME_OVER|Gwangju FC / over 2.5 goals": 0.3042,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0709,
+     "AWAY_OVER|Seoul E-Land FC / over 2.5 goals": 0.1256,
+     "HOME_UNDER|Gwangju FC / under 2.5 goals": 0.2015,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1963,
+     "AWAY_UNDER|Seoul E-Land FC / under 2.5 goals": 0.1014
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Gwangju FC / over 3.5 goals": 0.1556,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0726,
-     "AWAY_OVER|Seoul E-Land FC / over 3.5 goals": 0.0487,
-     "HOME_UNDER|Gwangju FC / under 3.5 goals": 0.3532,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1983,
-     "AWAY_UNDER|Seoul E-Land FC / under 3.5 goals": 0.1716
+     "HOME_OVER|Gwangju FC / over 3.5 goals": 0.1539,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0709,
+     "AWAY_OVER|Seoul E-Land FC / over 3.5 goals": 0.0559,
+     "HOME_UNDER|Gwangju FC / under 3.5 goals": 0.3533,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1962,
+     "AWAY_UNDER|Seoul E-Land FC / under 3.5 goals": 0.1698
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Gwangju FC / over 4.5 goals": 0.0901,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0124,
-     "AWAY_OVER|Seoul E-Land FC / over 4.5 goals": 0.027,
-     "HOME_UNDER|Gwangju FC / under 4.5 goals": 0.4212,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2518,
-     "AWAY_UNDER|Seoul E-Land FC / under 4.5 goals": 0.1975
+     "HOME_OVER|Gwangju FC / over 4.5 goals": 0.0892,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0123,
+     "AWAY_OVER|Seoul E-Land FC / over 4.5 goals": 0.0336,
+     "HOME_UNDER|Gwangju FC / under 4.5 goals": 0.4203,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2491,
+     "AWAY_UNDER|Seoul E-Land FC / under 4.5 goals": 0.1955
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0734,
@@ -26071,8 +26030,8 @@
      "OVER|Over 1.5 goals": 0.749
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.717,
-     "OVER|Over 3.5 goals": 0.283
+     "UNDER|Under 3.5 goals": 0.7185,
+     "OVER|Over 3.5 goals": 0.2815
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8686,
@@ -26090,13 +26049,112 @@
      "UNDER|Under 2.5 goals": 0.8839,
      "OVER|Over 2.5 goals": 0.1161
     },
-    "Second half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2161,
-     "OVER|Over 0.5 goals": 0.7839
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1971,
+     "NO|No": 0.8029
     },
     "Both teams to score in Second Half": {
-     "YES|Yes": 0.2729,
-     "NO|No": 0.7271
+     "YES|Yes": 0.2648,
+     "NO|No": 0.7352
+    },
+    "Second half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2213,
+     "OVER|Over 0.5 goals": 0.7787
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45494483",
+   "home": "Termez Surkhon",
+   "away": "Olimpik Mobiuz",
+   "kickoff_utc": "2026-12-12T10:00:00Z",
+   "x12": [
+    1.9807,
+    3.7615,
+    4.3616
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0285,
+   "markets": {
+    "Winner and both teams to score": {
+     "HOME_YES|Termez Surkhon / Yes": 0.229,
+     "DRAW_YES|Draw / Yes": 0.1952,
+     "AWAY_YES|Olimpik Mobiuz / Yes": 0.1108,
+     "HOME_NO|Termez Surkhon / No": 0.2703,
+     "DRAW_NO|Draw / No": 0.0814,
+     "AWAY_NO|Olimpik Mobiuz / No": 0.1134
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Termez Surkhon / over 2.5 goals": 0.3042,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0723,
+     "AWAY_OVER|Olimpik Mobiuz / over 2.5 goals": 0.129,
+     "HOME_UNDER|Termez Surkhon / under 2.5 goals": 0.1973,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1973,
+     "AWAY_UNDER|Olimpik Mobiuz / under 2.5 goals": 0.0998
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0816,
+     "OVER|Over 0.5 goals": 0.9184
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8668,
+     "OVER|Over 4.5 goals": 0.1332
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9455,
+     "OVER|Over 5.5 goals": 0.0545
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41859430",
+   "home": "North District",
+   "away": "Eastern District",
+   "kickoff_utc": "2026-12-12T07:00:00Z",
+   "x12": [
+    1.8161,
+    4.3518,
+    4.5545
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0372,
+   "markets": {
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.172,
+     "OVER|Over 1.5 goals": 0.828
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8973,
+     "OVER|Over 5.5 goals": 0.1027
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.828,
+     "OVER|Over 2.5 goals": 0.172
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45472499",
+   "home": "PSPS Pekanbaru",
+   "away": "Semen Padang",
+   "kickoff_utc": "2026-12-12T08:30:00Z",
+   "x12": [
+    1.8293,
+    4.0634,
+    4.8252
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-12T02:30:58+00:00",
+   "x12_spread": 0.0394,
+   "markets": {
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0632,
+     "OVER|Over 0.5 goals": 0.9368
     }
    }
   },
@@ -26106,9 +26164,9 @@
    "away": "Sydney FC",
    "kickoff_utc": "2026-12-12T04:00:00.000Z",
    "x12": [
-    2.5365,
-    3.6193,
-    3.0353
+    2.4715,
+    3.612,
+    3.1393
    ],
    "ou": [
     2.5,
@@ -26117,8 +26175,8 @@
      2.0593
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0114,
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0101,
    "ou_spread": -0.0189
   },
   {
@@ -26138,7 +26196,7 @@
      1.7021
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0119,
    "ou_spread": -0.0305
   },
@@ -26148,19 +26206,19 @@
    "away": "Kataller Toyama",
    "kickoff_utc": "2026-12-12T04:45:00.000Z",
    "x12": [
-    2.7061,
-    3.7932,
-    2.7261
+    2.7106,
+    3.7756,
+    2.7306
    ],
    "ou": [
     2.5,
     [
-     1.7504,
-     2.3327
+     1.7538,
+     2.3265
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0134,
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0105,
    "ou_spread": -0.0292
   },
   {
@@ -26169,9 +26227,9 @@
    "away": "Machida Zelvia",
    "kickoff_utc": "2026-12-12T05:00:00.000Z",
    "x12": [
-    4.4877,
-    3.8388,
-    1.9355
+    4.4939,
+    3.8441,
+    1.933
    ],
    "ou": [
     2.5,
@@ -26180,7 +26238,7 @@
      2.0485
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0099,
    "ou_spread": -0.0236
   },
@@ -26190,9 +26248,9 @@
    "away": "Tochigi City FC",
    "kickoff_utc": "2026-12-12T05:00:00.000Z",
    "x12": [
-    2.5628,
-    3.7881,
-    2.8917
+    2.5671,
+    3.7706,
+    2.8965
    ],
    "ou": [
     2.5,
@@ -26201,8 +26259,8 @@
      2.235
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0139,
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0105,
    "ou_spread": -0.0276
   },
   {
@@ -26211,20 +26269,20 @@
    "away": "Fukushima United F.C.",
    "kickoff_utc": "2026-12-12T05:00:00.000Z",
    "x12": [
-    2.5763,
-    4.1741,
-    2.6862
+    2.5735,
+    4.1262,
+    2.7095
    ],
    "ou": [
     2.5,
     [
-     1.5939,
-     2.6839
+     1.618,
+     2.618
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0375,
-   "ou_spread": -0.0354
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0325,
+   "ou_spread": -0.0534
   },
   {
    "source": "Matchbook (borsa)",
@@ -26232,20 +26290,20 @@
    "away": "Seoul E-Land FC",
    "kickoff_utc": "2026-12-12T05:00:00.000Z",
    "x12": [
-    1.9688,
-    3.8194,
-    4.3431
+    1.9664,
+    3.8242,
+    4.3486
    ],
    "ou": [
     2.5,
     [
-     2.0,
-     2.0
+     2.0026,
+     1.9974
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0155,
-   "ou_spread": -0.03
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.013,
+   "ou_spread": -0.0274
   },
   {
    "source": "Matchbook (borsa)",
@@ -26264,7 +26322,7 @@
      1.9374
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.008,
    "ou_spread": -0.0319
   },
@@ -26285,7 +26343,7 @@
      2.4755
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0069,
    "ou_spread": -0.026
   },
@@ -26306,7 +26364,7 @@
      2.0427
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.041,
    "ou_spread": -0.0493
   },
@@ -26327,7 +26385,7 @@
      2.0779
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0114,
    "ou_spread": -0.0278
   },
@@ -26344,13 +26402,13 @@
    "ou": [
     2.5,
     [
-     2.1609,
-     1.8614
+     2.1666,
+     1.8572
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0114,
-   "ou_spread": -0.0231
+   "ou_spread": -0.0212
   },
   {
    "source": "Matchbook (borsa)",
@@ -26369,7 +26427,7 @@
      2.0854
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0399,
    "ou_spread": -0.0505
   },
@@ -26379,9 +26437,9 @@
    "away": "Wellington Phoenix Women",
    "kickoff_utc": "2026-12-12T06:00:00.000Z",
    "x12": [
-    3.5492,
-    3.871,
-    2.1743
+    3.5754,
+    3.8599,
+    2.1681
    ],
    "ou": [
     2.5,
@@ -26390,7 +26448,7 @@
      2.2409
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0172,
    "ou_spread": -0.0239
   },
@@ -26411,7 +26469,7 @@
      2.3309
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.01,
    "ou_spread": -0.0258
   },
@@ -26421,9 +26479,9 @@
    "away": "Sagamihara",
    "kickoff_utc": "2026-12-12T06:00:00.000Z",
    "x12": [
-    2.7665,
-    3.5399,
-    2.8087
+    2.7538,
+    3.582,
+    2.7958
    ],
    "ou": [
     2.5,
@@ -26432,7 +26490,7 @@
      1.9955
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0353,
    "ou_spread": -0.0501
   },
@@ -26453,7 +26511,7 @@
      2.4587
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0476,
    "ou_spread": -0.0491
   },
@@ -26463,9 +26521,9 @@
    "away": "Tokushima Vortis",
    "kickoff_utc": "2026-12-12T06:00:00.000Z",
    "x12": [
-    1.9331,
-    3.8438,
-    4.4936
+    1.9355,
+    3.8388,
+    4.4877
    ],
    "ou": [
     2.5,
@@ -26474,8 +26532,8 @@
      1.9008
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.008,
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0099,
    "ou_spread": -0.0277
   },
   {
@@ -26495,7 +26553,7 @@
      1.9236
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0106,
    "ou_spread": -0.0215
   },
@@ -26516,7 +26574,7 @@
      2.6792
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0242,
    "ou_spread": -0.0197
   },
@@ -26526,20 +26584,20 @@
    "away": "Lee Man FC",
    "kickoff_utc": "2026-12-12T07:00:00.000Z",
    "x12": [
-    7.1216,
-    5.7853,
-    1.4562
+    7.1042,
+    5.7711,
+    1.4578
    ],
    "ou": [
     2.5,
     [
-     1.4367,
-     3.29
+     1.4403,
+     3.2714
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0152,
-   "ou_spread": -0.0184
+   "ou_spread": -0.0193
   },
   {
    "source": "Matchbook (borsa)",
@@ -26547,9 +26605,9 @@
    "away": "Isenmulang Kalteng F.C.",
    "kickoff_utc": "2026-12-12T08:30:00.000Z",
    "x12": [
-    1.5973,
-    4.6469,
-    6.2997
+    1.5959,
+    4.6262,
+    6.3607
    ],
    "ou": [
     2.5,
@@ -26558,8 +26616,8 @@
      2.4341
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0152,
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0196,
    "ou_spread": -0.0336
   },
   {
@@ -26568,20 +26626,20 @@
    "away": "Newcastle United Jets",
    "kickoff_utc": "2026-12-12T08:40:00.000Z",
    "x12": [
-    2.0845,
-    4.2803,
-    3.4887
+    2.0898,
+    4.2451,
+    3.4975
    ],
    "ou": [
     2.5,
     [
-     1.5576,
-     2.7932
+     1.5555,
+     2.8001
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0137,
-   "ou_spread": -0.0247
+   "ou_spread": -0.0228
   },
   {
    "source": "Matchbook (borsa)",
@@ -26600,7 +26658,7 @@
      5.2874
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0087,
    "ou_spread": -0.066
   },
@@ -26610,9 +26668,9 @@
    "away": "SC Popesti-Leordeni",
    "kickoff_utc": "2026-12-12T09:00:00.000Z",
    "x12": [
-    2.7683,
-    4.2216,
-    2.4883
+    2.7894,
+    4.2118,
+    2.4748
    ],
    "ou": [
     2.5,
@@ -26621,8 +26679,8 @@
      2.8489
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0231,
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0256,
    "ou_spread": -0.0546
   },
   {
@@ -26631,9 +26689,9 @@
    "away": "ACS Fotbal Club Bacau",
    "kickoff_utc": "2026-12-12T09:00:00.000Z",
    "x12": [
-    6.3901,
-    4.2126,
-    1.6498
+    6.3792,
+    4.2054,
+    1.6517
    ],
    "ou": [
     2.5,
@@ -26642,7 +26700,7 @@
      2.0963
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0266,
    "ou_spread": -0.0546
   },
@@ -26652,20 +26710,20 @@
    "away": "CSL Stefanestii de Jos",
    "kickoff_utc": "2026-12-12T09:00:00.000Z",
    "x12": [
-    1.3427,
-    6.0958,
-    10.9674
+    1.2972,
+    6.499,
+    13.2907
    ],
    "ou": [
     2.5,
     [
-     1.6384,
-     2.5664
+     1.6018,
+     2.6616
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
-   "x12_spread": -0.0325,
-   "ou_spread": -0.0615
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0298,
+   "ou_spread": -0.0697
   },
   {
    "source": "Matchbook (borsa)",
@@ -26673,9 +26731,9 @@
    "away": "CSC Dumbrăviţa",
    "kickoff_utc": "2026-12-12T09:00:00.000Z",
    "x12": [
-    1.2022,
-    8.0864,
-    22.4479
+    1.1991,
+    8.2373,
+    22.39
    ],
    "ou": [
     2.5,
@@ -26684,7 +26742,7 @@
      3.0072
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.006,
    "ou_spread": -0.0691
   },
@@ -26694,9 +26752,9 @@
    "away": "CS Gloria 2018 Bistrita-Nasaud",
    "kickoff_utc": "2026-12-12T09:00:00.000Z",
    "x12": [
-    2.2285,
-    3.5569,
-    3.702
+    2.2225,
+    3.5647,
+    3.7101
    ],
    "ou": [
     2.5,
@@ -26705,7 +26763,7 @@
      1.8716
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0318,
    "ou_spread": -0.0567
   },
@@ -26726,7 +26784,7 @@
      2.2119
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0378,
    "ou_spread": -0.057
   },
@@ -26736,9 +26794,9 @@
    "away": "Melbourne City FC Women",
    "kickoff_utc": "2026-12-12T09:00:00.000Z",
    "x12": [
-    5.9264,
-    3.8406,
-    1.7517
+    5.9381,
+    3.8481,
+    1.7491
    ],
    "ou": [
     2.5,
@@ -26747,7 +26805,7 @@
      1.8203
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0256,
    "ou_spread": -0.0407
   },
@@ -26757,9 +26815,9 @@
    "away": "CSM Resita",
    "kickoff_utc": "2026-12-12T10:00:00.000Z",
    "x12": [
-    2.1584,
-    3.3254,
-    4.2379
+    2.1534,
+    3.332,
+    4.2464
    ],
    "ou": [
     2.5,
@@ -26768,9 +26826,93 @@
      1.7885
     ]
    ],
-   "fetched_utc": "2026-12-12T02:01:06+00:00",
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
    "x12_spread": -0.0136,
    "ou_spread": -0.0529
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Erzurumspor FK",
+   "away": "Kasimpasa SK",
+   "kickoff_utc": "2026-12-12T10:30:00.000Z",
+   "x12": [
+    2.656,
+    3.2568,
+    3.1602
+   ],
+   "ou": [
+    2.5,
+    [
+     2.1663,
+     1.8574
+    ]
+   ],
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0149,
+   "ou_spread": -0.0289
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Keciörengücü",
+   "away": "Mardin 1969 Spor",
+   "kickoff_utc": "2026-12-12T10:30:00.000Z",
+   "x12": [
+    1.8443,
+    4.2497,
+    4.4946
+   ],
+   "ou": [
+    2.5,
+    [
+     1.6913,
+     2.4465
+    ]
+   ],
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.039,
+   "ou_spread": -0.1316
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Sardarapat FC",
+   "away": "Shirak Gumri",
+   "kickoff_utc": "2026-12-12T10:30:00.000Z",
+   "x12": [
+    2.9787,
+    3.723,
+    2.5273
+   ],
+   "ou": [
+    2.5,
+    [
+     1.8219,
+     2.2167
+    ]
+   ],
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0347,
+   "ou_spread": -0.0599
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Sivasspor",
+   "away": "Fatih Karagümrük Istanbul",
+   "kickoff_utc": "2026-12-12T10:30:00.000Z",
+   "x12": [
+    4.1221,
+    3.7504,
+    2.0376
+   ],
+   "ou": [
+    2.5,
+    [
+     1.9512,
+     2.0513
+    ]
+   ],
+   "fetched_utc": "2026-12-12T02:31:06+00:00",
+   "x12_spread": -0.0174,
+   "ou_spread": -0.0403
   }
  ]
 }
