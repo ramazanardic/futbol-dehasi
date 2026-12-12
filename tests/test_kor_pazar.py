@@ -1,0 +1,70 @@
+import datetime as dt
+import math
+
+from quantfoot.evaluation import kor_pazar as kp
+from quantfoot.models import kapanis_motoru, yari_motoru
+
+KO = dt.datetime(2026, 12, 12, 16, tzinfo=dt.timezone.utc)
+
+
+def row(mid="a", *, observed=-20, quote=-30, markets=None):
+    return {"id": mid, "kickoff_utc": KO.isoformat(),
+            "kayit_utc": (KO + dt.timedelta(minutes=observed)).isoformat(),
+            "fetched_utc": (KO + dt.timedelta(minutes=quote)).isoformat(),
+            "markets": markets or {"Yarı": {"İY/MS 1/2": 0.1}}}
+
+
+def result(mid="a", *, ft=(1, 2), ht=(1, 0)):
+    return {"id": mid, "kickoff_utc": KO.isoformat(), "kayit_utc": (KO + dt.timedelta(hours=3)).isoformat(),
+            "ft": ft, "ht": ht}
+
+
+def test_books_are_frozen_before_kickoff_once_and_late_prices_are_rejected():
+    x = row()
+    duplicate = row(observed=-10, markets={"Yarı": {"İY/MS 1/2": 0.99}})
+    rows = [duplicate, x, row("late", observed=0), row("future-input", quote=-2), row("stale", quote=-180)]
+    n, metrics = kp.score(rows, [result(mid) for mid in ("a", "late", "future-input", "stale")])
+    assert n == 1
+    assert metrics[0]["oldu"] == 1
+    assert metrics[0]["p"] == 0.1 and math.isclose(metrics[0]["logloss"], -math.log(0.1))
+
+
+def test_both_halves_goal_grading_and_missing_ht_no_guessing():
+    p = {"Yarı": {s: .3 for s in ("İki Yarıda KG Var", "İki Yarıda KG Yok", "İY Skor 1-1", "2Y 1.5 Üst",
+                                  "Skor 2-2", "Ev 2Y 0.5 Üst", "İY/MS 1/2")}}
+    _, report = kp.score([row(markets=p), row("missing", markets=p)],
+                         [result(ft=(2, 2), ht=(1, 1)), result("missing", ft=(2, 2), ht=None)])
+    m = {r["secim"]: (r["n"], r["oldu"]) for r in report}
+    assert m == {"İki Yarıda KG Var": (1, 1), "İki Yarıda KG Yok": (1, 0), "İY Skor 1-1": (1, 1),
+                 "2Y 1.5 Üst": (1, 1), "Skor 2-2": (2, 2), "Ev 2Y 0.5 Üst": (1, 1), "İY/MS 1/2": (1, 0)}
+    _, other = kp.score([row(markets=p)], [result(ft=(2, 1), ht=(1, 1))])
+    assert {r["secim"]: r["oldu"] for r in other}["İki Yarıda KG Yok"] == 1
+
+
+def test_build_uses_existing_models_and_keeps_goal_scopes_separate():
+    x, ou = [2.1, 3.6, 3.7], [1.9, 1.9]
+    k, y = kapanis_motoru.predict_from_odds(x, ou), yari_motoru.predict_from_odds(x, ou)
+    actual = kp.forecasts(x, ou, "E0", k, y)
+    assert actual["Yarı"]["İY/MS 0/2"] == round(y["İY/MS 0/2"], 6)
+    assert math.isclose(actual["Yarı"]["Ev 2Y 0.5 Üst"] + actual["Yarı"]["Ev 2Y 0.5 Alt"], 1.0)
+    assert actual["Yarı"]["2Y 4.5 Üst"] <= actual["Yarı"]["4.5 Üst"]
+    assert "Skor 4-2" in actual["Yarı"] and "7.5 Üst" in actual["Yarı"]
+    assert kp.forecasts(x, None, None, {"MS X": .3}, {"İY 1": .4}) == {
+        "Kapanış": {"MS X": .3}, "Yarı": {"İY 1": .4},
+    }
+
+
+def test_corner_and_card_predictions_require_actual_published_counts():
+    rows = [row(markets={"Korner/Kart": {"Korner 9.5 Üst": .6, "Kart 3.5 Üst": .4}})]
+    assert kp.score(rows, [result()])[1] == []
+    actual = result() | {"stats": {"corners": (5, 6), "yellows": (1, 2), "reds": (0, 1),
+                                   "status": "STATUS_FULL_TIME", "stats_regulation": True}}
+    assert {r["secim"]: r["oldu"] for r in kp.score(rows, [actual])[1]} == {"Korner 9.5 Üst": 1, "Kart 3.5 Üst": 1}
+    actual["stats"].pop("reds")
+    assert [r["secim"] for r in kp.score(rows, [actual])[1]] == ["Korner 9.5 Üst"]
+
+
+def test_asian_push_and_half_loss_are_separate_classes():
+    selections = {"Yarı / Asya": {"Asya 2.00 Üst": [.5, 0, .2, 0, .3], "Asya 2.25 Üst": [.5, 0, 0, .2, .3]}}
+    _, scores = kp.score([row(markets=selections)], [result(ft=(1, 1), ht=None)])
+    assert {m["secim"] for m in scores if m["oldu"]} == {"Asya 2.00 Üst — iade", "Asya 2.25 Üst — yarım yattı"}

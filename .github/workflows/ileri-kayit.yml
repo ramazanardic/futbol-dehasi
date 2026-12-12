@@ -28,6 +28,8 @@ concurrency:
 jobs:
   kayit:
     runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "2"
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -36,7 +38,7 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - name: Install
-        run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock
+        run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock lightgbm scikit-learn
       - name: Kaydet, sonuçla, özetle
         timeout-minutes: 10
         run: |
