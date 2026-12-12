@@ -263,19 +263,23 @@ def select_picks(
     ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
     model's fair price is never used in its place. Double chance is never picked.
     """
-    candidates: list[Pick] = []
+    candidates: list[tuple[str, float, float]] = []
     for market, odds in offered_odds.items():
         if market not in probabilities or "Çifte" in market or market.upper().startswith("CS"):
             continue
         try:
-            o = float(odds)
-        except (TypeError, ValueError):
+            o, p = float(odds), float(probabilities[market])
+        except (TypeError, ValueError, OverflowError):
             continue
-        if not math.isfinite(o) or o < min_odds:
+        if not (math.isfinite(o) and o > 1.0 and o >= min_odds and math.isfinite(p) and 0 <= p <= 1):
             continue
-        candidates.append(_pick(market, float(probabilities[market]), o))
-    safest = max(candidates, key=lambda c: c.probability, default=None)
-    value = sorted((c for c in candidates if min_edge <= c.edge < max_edge), key=lambda c: c.edge, reverse=True)
+        candidates.append((market, p, o))
+    # Pick fields are rounded for display. Decisions must use the unrounded inputs.
+    best = max(candidates, key=lambda c: c[1], default=None)
+    safest = _pick(*best) if best is not None else None
+    # Compare p * odds to the gross-return threshold, avoiding cancellation at the exact edge boundary.
+    raw_value = (c for c in candidates if 1.0 + min_edge <= c[1] * c[2] < 1.0 + max_edge)
+    value = [_pick(*c) for c in sorted(raw_value, key=lambda c: c[1] * c[2], reverse=True)]
     return {
         "en_guvenli": safest,
         "degerli": value,

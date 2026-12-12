@@ -156,3 +156,20 @@ def test_no_goal_price_reads_the_total_from_the_draw_price():
     assert np.allclose((fixed * goals).sum(axis=(1, 2)), 2.65, atol=0.08)
     priced = market_probabilities(score_grid_from_market(p, np.array([0.55, 0.55, 0.55])))
     assert np.allclose(priced["2.5 Üst"], 0.55, atol=1e-4)  # a real price always wins
+
+
+def test_pick_rejects_invalid_probabilities_without_hiding_valid_candidates():
+    p = {"MS 1": float("nan"), "MS X": 1.2, "MS 2": 0.61, "KG Var": None, "KG Yok": -0.08}
+    picks = select_picks(p, {k: 1.50 for k in p})
+    assert picks["en_guvenli"].market == "MS 2"
+    assert not picks["degerli"]
+
+
+def test_pick_ranks_and_filters_before_display_rounding():
+    p = {"MS 1": 0.51998, "MS X": 0.51999}
+    picks = select_picks(p, {"MS 1": 2.0, "MS X": 2.0})
+    assert picks["en_guvenli"].market == "MS X"
+    assert picks["degerli"] == []
+    p = {"MS 1": 0.74999}
+    picks = select_picks(p, {"MS 1": 2.0})
+    assert [x.market for x in picks["degerli"]] == ["MS 1"]
