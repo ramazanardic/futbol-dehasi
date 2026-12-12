@@ -444,9 +444,10 @@ def _final_scores(rec: dict) -> tuple[list[int], list[int] | None, str] | None:
 
 
 def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = None,
-          fetch_event: Callable | None = None) -> dict[str, Any]:
+          fetch_event: Callable | None = None, clock: Callable | None = None) -> dict[str, Any]:
     from quantfoot.data import espn_eslestir as SI
 
+    clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
     if day_events is None:
         day_events = SI.espn_day_events
     if fetch_event is None:
@@ -519,6 +520,15 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
                     team_counts.pop(part)
             if team_counts:
                 details["takim_istatistikleri"] = {"90dk": team_counts, "kaynak": "ESPN"}
+            performance = observed.get("prior_performance")
+            if isinstance(performance, dict) and performance and observed.get("prior_performance_event_id") == str(eid):
+                try:
+                    observed_at = IK.utc(observed["prior_performance_seen_utc"])
+                    if IK.utc(t["kickoff_utc"]) < observed_at <= clock():
+                        details["gecmis_performans"] = {**performance, "kaynak": "ESPN",
+                                                           "espn_event": str(eid), "gozlem_utc": IK.iso(observed_at)}
+                except (KeyError, TypeError, ValueError):
+                    pass
         rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"], "kayit_utc": IK.iso(now), "ft": ft, "ht": ht,
                      "durum": status, "espn_event": ev["id"], "espn_ev": ev["home_names"][0],
                      "espn_dep": ev["away_names"][0], **details})

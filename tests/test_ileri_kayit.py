@@ -473,3 +473,24 @@ def test_wide_archive_keeps_exact_cross_source_inputs(tmp_path):
     )
     assert S.kaydet(led, _refs(x12, uo), T0, None, clock=lambda: finished)["kor_pazar"] == 0
     assert led.read("kor_pazar") == [row]
+
+
+@pytest.mark.parametrize("stamp_offset,event_id,saved", [(-1, "777", False), (109, "777", True),
+                                                         (121, "777", False), (109, "778", False)])
+def test_result_append_stores_only_observed_regulation_performance(tmp_path, stamp_offset, event_id, saved):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    ko = IK.utc(KO)
+    sample = {"shots_by_half": {"iy": [3, 2], "2y": [1, 4]}}
+    stamp = IK.iso(ko + dt.timedelta(minutes=stamp_offset))
+    at = ko + dt.timedelta(minutes=120)
+    def fetch(_):
+        return _espn(prior_performance=sample, prior_performance_event_id=event_id, prior_performance_seen_utc=stamp)
+    assert S.sonuc(led, at, day_events=_events, fetch_event=fetch, clock=lambda: at)["sonuc"] == 1
+    [row] = led.read("sonuclar")
+    if saved:
+        assert row["gecmis_performans"] == {**sample, "kaynak": "ESPN", "espn_event": "777", "gozlem_utc": stamp}
+    else:
+        assert "gecmis_performans" not in row
+    assert S.sonuc(led, at, day_events=_events, fetch_event=fetch, clock=lambda: at)["sonuc"] == 0
+    assert led.read("sonuclar") == [row]
