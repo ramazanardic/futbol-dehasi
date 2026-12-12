@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import math
+import re
 from collections import defaultdict
 
 import numpy as np
@@ -148,8 +149,8 @@ def _accumulate(agg, p, won):
     agg[5] += int((p >= .5) == won)
 
 
-def score(records, results) -> tuple[int, list[dict]]:
-    """Each match/motor/selection is read once, from its first verifiable prematch row."""
+def _verified_pairs(records, results):
+    """Join the first verifiable prematch row to the verified regulation result."""
     results_by_id = {}
     for row in sorted(results, key=lambda x: str(x.get("kayit_utc") or "")):
         try:
@@ -159,10 +160,7 @@ def score(records, results) -> tuple[int, list[dict]]:
             continue
         if ready:
             results_by_id.setdefault(row["id"], row)
-    totals = defaultdict(lambda: [0, 0, 0.0, 0.0, 0.0, 0])
-    records = [r for r in records if r.get("markets")]
-    first = ik.prematch(records)
-    verified = 0
+    first = ik.prematch(r for r in records if r.get("markets"))
     for row in first.values():
         result = results_by_id.get(row["id"])
         try:
@@ -175,6 +173,14 @@ def score(records, results) -> tuple[int, list[dict]]:
                 continue
         except (ValueError, TypeError, KeyError):
             continue
+        yield row, result
+
+
+def score(records, results) -> tuple[int, list[dict]]:
+    """Each match/motor/selection is read once, from its first verifiable prematch row."""
+    totals = defaultdict(lambda: [0, 0, 0.0, 0.0, 0.0, 0])
+    verified = 0
+    for row, result in _verified_pairs(records, results):
         sliced = _slice(result)
         if sliced is None:
             continue
@@ -210,6 +216,67 @@ def score(records, results) -> tuple[int, list[dict]]:
     ]
 
 
+_EXACT = re.compile(r"(?:(İY|2Y) )?Skor ([0-9]+)-([0-9]+)")
+_EXACT_SCOPES = ("MS", "İY", "2Y")
+
+
+def exact_score_summary(records, results) -> list[dict]:
+    """Evaluate exact numeric scores; a residual 'other score' can never count as an exact hit."""
+    totals = defaultdict(lambda: [0, 0, 0, 0.0, 0.0])
+    for row, result in _verified_pairs(records, results):
+        ft, ht = _pair(result.get("ft")), _pair(result.get("ht"))
+        if ft is None or (ht is not None and any(h > f for h, f in zip(ht, ft))):
+            continue
+        actual = {"MS": ft}
+        if ht is not None:
+            actual.update({"İY": ht, "2Y": tuple(f - h for f, h in zip(ft, ht))})
+        for motor, probs in row["markets"].items():
+            buckets = defaultdict(dict)
+            for label, p in probs.items():
+                match = _EXACT.fullmatch(label)
+                if (match is not None and isinstance(p, (int, float)) and not isinstance(p, bool)
+                        and math.isfinite(p) and 0 <= p <= 1):
+                    scope, h, a = match.groups()
+                    spot = (int(h), int(a))
+                    current = buckets[scope or "MS"].get(spot, 0.0)
+                    buckets[scope or "MS"][spot] = max(current, float(p))
+            for scope, target in actual.items():
+                ranking = sorted(buckets[scope].items(), key=lambda pair: (-pair[1], pair[0]))
+                if len(ranking) < 3 or ranking[0][1] <= 0:
+                    continue  # no complete 3-score ranking
+                top = ranking[:3]
+                a = totals[motor, scope]
+                a[0] += 1
+                a[1] += int(target == top[0][0])
+                a[2] += int(any(target == k for k, _ in top))
+                a[3] += top[0][1]
+                a[4] += sum(p for _, p in top)
+    return [
+        {"motor": motor, "devre": scope, "n": n, "ilk1": one, "ilk3": three,
+         "p1": p1 / n, "p3": p3 / n}
+        for (motor, scope), (n, one, three, p1, p3) in
+        sorted(totals.items(), key=lambda item: (item[0][0], _EXACT_SCOPES.index(item[0][1])))
+    ]
+
+
+def _render_exact(rows) -> list[str]:
+    lines = ["## Kesin skor: ilk tahmin ve ilk üç", "",
+             "Sıralama yalnız maç öncesinde kaydedilen olasılıklara göre yapılır. "
+             "Eşitlikte sayısal skor sırası kullanılır. «Diğer» tam skor değildir.",
+             "İkinci yarı skoru, yalnız ikinci yarıda atılan golleri sayar. "
+             "Devre skoru doğrulanamayan maç yalnız maç sonu satırına girebilir.", ""]
+    if not rows:
+        return lines + ["Henüz bu ölçüm için doğrulanmış ortak maç yok.", ""]
+    lines += ["| Motor | Bölüm | Maç | İlk tahmin doğru | İlk tahmin yanlış | İlk üçte | Ortalama tahmin: ilk / ilk üç |",
+              "|---|---|---:|---:|---:|---:|---:|"]
+    for row in rows:
+        m, scope, n = row["motor"], row["devre"], row["n"]
+        one, three = row["ilk1"], row["ilk3"]
+        lines.append(f"| {m} | {scope} | {n} | {one} (%{100*one/n:.1f}) | {n-one} | "
+                     f"{three} (%{100*three/n:.1f}) | %{100*row['p1']:.1f} / %{100*row['p3']:.1f} |")
+    return lines + [""]
+
+
 def render(records, results) -> str:
     frozen = len(ik.prematch(r for r in records if r.get("markets")))
     verified, rows = score(records, results)
@@ -224,7 +291,9 @@ def render(records, results) -> str:
              "Asya çizgilerinde iade, yarım sonuç ve tam sonuç ayrı olaylar olarak ölçülür.",
              "Oyuncu olayları ve gol dakikası henüz bu raporda ölçülmez.",
              "Nadir seçimlerde gerçekleşen adet ve Brier/log-loss, 0,50 eşikli doğruluk sayısından daha önemlidir.", ""]
+    lines.extend(_render_exact(exact_score_summary(records, results)))
     if rows:
+        lines += ["## Seçim bazında olasılıkların ölçümü", ""]
         lines += ["| Motor | Seçim | Maç | Gerçekleşti | ≥%50 kararı doğru | Ortalama P | Brier | Log-loss |",
                   "|---|---|---:|---:|---:|---:|---:|---:|"]
         lines += [f"| {r['motor']} | {r['secim']} | {r['n']} | {r['oldu']} | {r['dogru']} | "
