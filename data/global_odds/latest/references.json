@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T15:51:36+00:00",
+ "generated_utc": "2026-12-13T16:21:32+00:00",
  "full_utc": "2026-12-13T15:31:14+00:00",
  "references": [
   {
@@ -12277,20 +12277,20 @@
    "away": "FC Bayern München",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    3.6368,
-    4.3638,
-    2.0166
+    3.4679,
+    4.4406,
+    2.0557
    ],
    "ou": [
     2.5,
     [
-     1.3272,
-     4.0562
+     1.3318,
+     4.014
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0038,
-   "ou_spread": -0.0057
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0041,
+   "ou_spread": -0.0056
   },
   {
    "source": "Matchbook (borsa)",
@@ -12298,20 +12298,20 @@
    "away": "S.S. Monopoli 1966",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    2.1185,
-    3.3497,
-    4.3584
+    2.2593,
+    3.2854,
+    3.9524
    ],
    "ou": [
     2.5,
     [
-     2.5285,
-     1.6543
+     2.556,
+     1.6427
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0221,
-   "ou_spread": -0.0156
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0198,
+   "ou_spread": -0.0111
   },
   {
    "source": "Matchbook (borsa)",
@@ -12319,18 +12319,18 @@
    "away": "Aston Villa",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    4.2452,
-    3.7711,
-    2.0029
+    4.2191,
+    3.7479,
+    2.0155
    ],
    "ou": [
     2.5,
     [
-     1.7383,
-     2.3545
+     1.7321,
+     2.366
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0035,
    "ou_spread": -0.0033
   },
@@ -12340,20 +12340,20 @@
    "away": "NK Celik Zenica",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    1.3876,
-    5.2372,
-    11.3142
+    1.3995,
+    5.255,
+    10.5099
    ],
    "ou": [
     2.5,
     [
-     1.9278,
-     2.0778
+     1.8965,
+     2.1154
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0152,
-   "ou_spread": -0.0185
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0051,
+   "ou_spread": -0.0222
   },
   {
    "source": "Matchbook (borsa)",
@@ -12361,20 +12361,20 @@
    "away": "Wisla Kraków",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    2.5468,
-    3.6941,
-    2.9705
+    2.4849,
+    3.731,
+    3.0345
    ],
    "ou": [
     2.5,
     [
-     1.7831,
-     2.2769
+     1.7776,
+     2.286
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0146,
-   "ou_spread": -0.022
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0065,
+   "ou_spread": -0.0253
   },
   {
    "source": "Matchbook (borsa)",
@@ -12382,20 +12382,20 @@
    "away": "Grosseto",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    1.3642,
-    6.2812,
-    9.2781
+    1.3394,
+    6.0822,
+    11.235
    ],
    "ou": [
     2.5,
     [
-     1.4585,
-     3.1811
+     1.4775,
+     3.0941
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0163,
-   "ou_spread": -0.0142
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0209,
+   "ou_spread": -0.0091
   },
   {
    "source": "Matchbook (borsa)",
@@ -12403,20 +12403,20 @@
    "away": "Pescara",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    2.8954,
-    3.623,
-    2.6413
+    2.7819,
+    3.6063,
+    2.7529
    ],
    "ou": [
     2.5,
     [
-     1.8487,
-     2.1783
+     1.8342,
+     2.1987
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0264,
-   "ou_spread": -0.0168
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.019,
+   "ou_spread": -0.0149
   },
   {
    "source": "Matchbook (borsa)",
@@ -12424,20 +12424,20 @@
    "away": "Guidonia",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    1.5074,
-    4.7145,
-    8.0311
+    1.5738,
+    4.4235,
+    7.2198
    ],
    "ou": [
     2.5,
     [
-     1.8465,
-     2.1814
+     1.881,
+     2.1351
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0153,
-   "ou_spread": -0.0147
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0103,
+   "ou_spread": -0.0141
   },
   {
    "source": "Matchbook (borsa)",
@@ -12445,20 +12445,20 @@
    "away": "Catania",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    3.2779,
-    3.5753,
-    2.4083
+    3.3528,
+    3.6982,
+    2.3183
    ],
    "ou": [
     2.5,
     [
-     1.9512,
-     2.0513
+     1.9537,
+     2.0485
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0427,
-   "ou_spread": -0.0143
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0173,
+   "ou_spread": -0.0131
   },
   {
    "source": "Matchbook (borsa)",
@@ -12466,20 +12466,20 @@
    "away": "FC Vado",
    "kickoff_utc": "2026-12-13T16:30:00.000Z",
    "x12": [
-    2.6403,
-    3.509,
-    2.9738
+    2.3322,
+    3.5521,
+    3.4519
    ],
    "ou": [
     2.5,
     [
-     2.0228,
-     1.9777
+     2.0175,
+     1.9828
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0271,
-   "ou_spread": -0.0171
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0159,
+   "ou_spread": -0.0152
   },
   {
    "source": "Matchbook (borsa)",
@@ -12487,20 +12487,20 @@
    "away": "Al Naser",
    "kickoff_utc": "2026-12-13T16:35:00.000Z",
    "x12": [
-    1.6281,
-    4.3535,
-    6.4065
+    1.5717,
+    4.5173,
+    7.0247
    ],
    "ou": [
     2.5,
     [
-     1.914,
-     2.0941
+     1.8915,
+     2.1217
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0098,
-   "ou_spread": -0.011
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0082,
+   "ou_spread": -0.0089
   },
   {
    "source": "Matchbook (borsa)",
@@ -12508,20 +12508,20 @@
    "away": "Asociacion Deportiva Sarchi",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    1.5973,
-    4.2905,
-    7.0986
+    1.5732,
+    4.375,
+    7.3653
    ],
    "ou": [
     2.5,
     [
-     1.9633,
-     2.0381
+     1.9607,
+     2.041
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0422,
-   "ou_spread": -0.0648
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.028,
+   "ou_spread": -0.0621
   },
   {
    "source": "Matchbook (borsa)",
@@ -12529,20 +12529,20 @@
    "away": "NFC Volos",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    1.1765,
-    9.3342,
-    23.3355
+    1.1638,
+    9.7562,
+    26.1277
    ],
    "ou": [
     2.5,
     [
-     1.4571,
-     3.1879
+     1.462,
+     3.1645
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0055,
-   "ou_spread": -0.0282
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0072,
+   "ou_spread": -0.0233
   },
   {
    "source": "Matchbook (borsa)",
@@ -12550,20 +12550,20 @@
    "away": "Aris Limassol",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    3.2779,
-    3.7046,
-    2.353
+    3.2165,
+    3.4921,
+    2.483
    ],
    "ou": [
     2.5,
     [
-     1.9778,
-     2.0227
+     2.2195,
+     1.82
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0073,
-   "ou_spread": -0.0077
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0098,
+   "ou_spread": -0.0121
   },
   {
    "source": "Matchbook (borsa)",
@@ -12571,20 +12571,20 @@
    "away": "Sporting San Jose FC",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    2.2158,
-    3.3189,
-    4.0421
+    2.2927,
+    3.2132,
+    3.9587
    ],
    "ou": [
     2.5,
     [
-     2.2287,
-     1.8139
+     2.2772,
+     1.783
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0045,
-   "ou_spread": -0.0121
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0076,
+   "ou_spread": -0.0154
   },
   {
    "source": "Matchbook (borsa)",
@@ -12592,20 +12592,20 @@
    "away": "Olympiakos Nicosia",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    2.4953,
-    3.467,
-    3.2174
+    2.4892,
+    3.4727,
+    3.2227
    ],
    "ou": [
     2.5,
     [
-     2.1989,
-     1.8341
+     2.1784,
+     1.8486
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0064,
-   "ou_spread": -0.0083
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0097,
+   "ou_spread": -0.0084
   },
   {
    "source": "Matchbook (borsa)",
@@ -12613,20 +12613,20 @@
    "away": "NK Varaždin",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    2.5804,
-    3.45,
-    3.0998
+    2.6293,
+    3.4112,
+    3.0626
    ],
    "ou": [
     2.5,
     [
-     2.1217,
-     1.8915
+     2.1157,
+     1.8963
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.006,
-   "ou_spread": -0.0089
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0043,
+   "ou_spread": -0.0055
   },
   {
    "source": "Matchbook (borsa)",
@@ -12634,20 +12634,20 @@
    "away": "Fiorentina",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    5.2376,
-    3.9404,
-    1.8009
+    5.6405,
+    3.9685,
+    1.7522
    ],
    "ou": [
     2.5,
     [
-     1.9467,
-     2.0563
+     1.9561,
+     2.0459
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0031,
-   "ou_spread": -0.0053
+   "ou_spread": -0.0048
   },
   {
    "source": "Matchbook (borsa)",
@@ -12655,20 +12655,20 @@
    "away": "FC Slovan Liberec",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    1.5504,
-    4.6843,
-    7.0668
+    1.5927,
+    4.4914,
+    6.689
    ],
    "ou": [
     2.5,
     [
-     1.8698,
-     2.1496
+     1.9632,
+     2.0382
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0091,
-   "ou_spread": -0.0114
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0039,
+   "ou_spread": -0.0096
   },
   {
    "source": "Matchbook (borsa)",
@@ -12676,9 +12676,9 @@
    "away": "DAC Dunajská Streda",
    "kickoff_utc": "2026-12-13T17:00:00.000Z",
    "x12": [
-    2.3129,
-    4.0125,
-    3.1405
+    2.2773,
+    3.993,
+    3.2212
    ],
    "ou": [
     2.5,
@@ -12687,8 +12687,8 @@
      2.476
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0093,
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0048,
    "ou_spread": -0.013
   },
   {
@@ -12697,9 +12697,9 @@
    "away": "Merida AD",
    "kickoff_utc": "2026-12-13T17:15:00.000Z",
    "x12": [
-    2.3295,
-    3.8796,
-    3.1952
+    2.3059,
+    3.897,
+    3.2287
    ],
    "ou": [
     2.5,
@@ -12708,7 +12708,7 @@
      2.2817
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0258,
    "ou_spread": -0.0497
   },
@@ -12718,20 +12718,20 @@
    "away": "CD Castellon",
    "kickoff_utc": "2026-12-13T17:30:00.000Z",
    "x12": [
-    2.7348,
-    3.9682,
-    2.6155
+    2.7399,
+    3.9243,
+    2.6302
    ],
    "ou": [
     2.5,
     [
-     1.6057,
-     2.6511
+     1.5948,
+     2.6811
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0032,
-   "ou_spread": -0.0028
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0087,
+   "ou_spread": -0.0078
   },
   {
    "source": "Matchbook (borsa)",
@@ -12739,20 +12739,20 @@
    "away": "Union Saint Gilloise",
    "kickoff_utc": "2026-12-13T17:30:00.000Z",
    "x12": [
-    8.3072,
-    5.3575,
-    1.4431
+    8.4838,
+    5.3422,
+    1.439
    ],
    "ou": [
     2.5,
     [
-     1.685,
-     2.46
+     1.6822,
+     2.4658
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0087,
-   "ou_spread": -0.0066
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0083,
+   "ou_spread": -0.0098
   },
   {
    "source": "Matchbook (borsa)",
@@ -12760,20 +12760,20 @@
    "away": "Panathinaikos",
    "kickoff_utc": "2026-12-13T17:30:00.000Z",
    "x12": [
-    2.9988,
-    3.467,
-    2.6448
+    2.9768,
+    3.4156,
+    2.6933
    ],
    "ou": [
     2.5,
     [
-     2.0588,
-     1.9445
+     2.0562,
+     1.9468
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0085,
-   "ou_spread": -0.0238
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.011,
+   "ou_spread": -0.0263
   },
   {
    "source": "Matchbook (borsa)",
@@ -12781,20 +12781,20 @@
    "away": "Burgos CF",
    "kickoff_utc": "2026-12-13T17:30:00.000Z",
    "x12": [
-    1.6529,
-    4.0309,
-    6.8064
+    1.6569,
+    4.0162,
+    6.7816
    ],
    "ou": [
     2.5,
     [
-     2.3757,
-     1.7269
+     2.366,
+     1.7321
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0073,
-   "ou_spread": -0.0067
+   "ou_spread": -0.0033
   },
   {
    "source": "Matchbook (borsa)",
@@ -12802,20 +12802,20 @@
    "away": "Getafe",
    "kickoff_utc": "2026-12-13T17:30:00.000Z",
    "x12": [
-    1.5877,
-    4.3569,
-    7.1107
+    1.6104,
+    4.2636,
+    6.9216
    ],
    "ou": [
     2.5,
     [
-     1.9324,
-     2.0725
+     1.9827,
+     2.0176
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.004,
-   "ou_spread": -0.0047
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0039,
+   "ou_spread": -0.0076
   },
   {
    "source": "Matchbook (borsa)",
@@ -12823,9 +12823,9 @@
    "away": "Alverca",
    "kickoff_utc": "2026-12-13T18:00:00.000Z",
    "x12": [
-    2.0539,
-    3.6318,
-    4.2057
+    2.0374,
+    3.6205,
+    4.2925
    ],
    "ou": [
     2.5,
@@ -12834,7 +12834,7 @@
      1.9537
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0038,
    "ou_spread": -0.0026
   },
@@ -12844,9 +12844,9 @@
    "away": "Maghreb de Fès",
    "kickoff_utc": "2026-12-13T18:00:00.000Z",
    "x12": [
-    2.5078,
-    2.979,
-    3.7656
+    2.4967,
+    2.9878,
+    3.7767
    ],
    "ou": [
     2.5,
@@ -12855,8 +12855,8 @@
      1.5256
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0317,
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0291,
    "ou_spread": -0.0557
   },
   {
@@ -12865,20 +12865,20 @@
    "away": "Sint-Truidense VV",
    "kickoff_utc": "2026-12-13T18:15:00.000Z",
    "x12": [
-    2.4797,
-    3.6491,
-    3.099
+    2.4493,
+    3.6483,
+    3.1484
    ],
    "ou": [
     2.5,
     [
-     1.8,
-     2.25
+     1.7864,
+     2.2717
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0065,
-   "ou_spread": -0.004
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0033,
+   "ou_spread": -0.0031
   },
   {
    "source": "Matchbook (borsa)",
@@ -12893,13 +12893,13 @@
    "ou": [
     2.5,
     [
-     1.487,
-     3.0535
+     1.4854,
+     3.0604
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0076,
-   "ou_spread": -0.0108
+   "ou_spread": -0.0091
   },
   {
    "source": "Matchbook (borsa)",
@@ -12907,20 +12907,20 @@
    "away": "SC Verl",
    "kickoff_utc": "2026-12-13T18:30:00.000Z",
    "x12": [
-    1.6851,
-    4.7986,
-    5.0462
+    1.6745,
+    4.8678,
+    5.0666
    ],
    "ou": [
     2.5,
     [
-     1.5224,
-     2.9141
+     1.5298,
+     2.8874
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0087,
-   "ou_spread": -0.0129
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0077,
+   "ou_spread": -0.0171
   },
   {
    "source": "Matchbook (borsa)",
@@ -12928,9 +12928,9 @@
    "away": "Catanzaro",
    "kickoff_utc": "2026-12-13T18:30:00.000Z",
    "x12": [
-    1.5465,
-    4.7025,
-    7.1056
+    1.5394,
+    4.7632,
+    7.1191
    ],
    "ou": [
     2.5,
@@ -12939,7 +12939,7 @@
      2.1989
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.004,
    "ou_spread": -0.0083
   },
@@ -12949,9 +12949,9 @@
    "away": "AFC UTA Arad",
    "kickoff_utc": "2026-12-13T18:30:00.000Z",
    "x12": [
-    1.6785,
-    4.2066,
-    6.0062
+    1.6846,
+    4.1969,
+    5.9486
    ],
    "ou": [
     2.5,
@@ -12960,8 +12960,8 @@
      2.0697
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0107,
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0028,
    "ou_spread": -0.0134
   },
   {
@@ -12970,9 +12970,9 @@
    "away": "Bayer 04 Leverkusen",
    "kickoff_utc": "2026-12-13T18:30:00.000Z",
    "x12": [
-    3.9634,
-    4.2372,
-    1.9543
+    3.921,
+    4.2453,
+    1.9631
    ],
    "ou": [
     2.5,
@@ -12981,8 +12981,8 @@
      3.5268
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0032,
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0026,
    "ou_spread": -0.004
   },
   {
@@ -12991,9 +12991,9 @@
    "away": "Cambuur Leeuwarden",
    "kickoff_utc": "2026-12-13T19:00:00.000Z",
    "x12": [
-    1.3071,
-    7.179,
-    10.4537
+    1.3111,
+    7.1735,
+    10.214
    ],
    "ou": [
     2.5,
@@ -13002,8 +13002,8 @@
      4.396
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0077,
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0048,
    "ou_spread": -0.006
   },
   {
@@ -13012,20 +13012,20 @@
    "away": "Manchester United",
    "kickoff_utc": "2026-12-13T19:00:00.000Z",
    "x12": [
-    3.4185,
-    3.9675,
-    2.1958
+    3.4113,
+    3.9592,
+    2.2013
    ],
    "ou": [
     2.5,
     [
-     1.5612,
-     2.782
+     1.5497,
+     2.8193
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0032,
-   "ou_spread": -0.0052
+   "ou_spread": -0.005
   },
   {
    "source": "Matchbook (borsa)",
@@ -13033,20 +13033,20 @@
    "away": "Barcelona SC",
    "kickoff_utc": "2026-12-13T19:00:00.000Z",
    "x12": [
-    1.3489,
-    6.1163,
-    10.507
+    1.3262,
+    6.468,
+    10.9465
    ],
    "ou": [
     2.5,
     [
-     1.6362,
-     2.5718
+     1.6294,
+     2.5888
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0054,
-   "ou_spread": -0.0091
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0083,
+   "ou_spread": -0.0075
   },
   {
    "source": "Matchbook (borsa)",
@@ -13065,7 +13065,7 @@
      1.8007
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0448,
    "ou_spread": -0.0433
   },
@@ -13075,20 +13075,20 @@
    "away": "AC Milan",
    "kickoff_utc": "2026-12-13T19:45:00.000Z",
    "x12": [
-    2.3109,
-    3.5764,
-    3.4763
+    2.3377,
+    3.5716,
+    3.4217
    ],
    "ou": [
     2.5,
     [
-     1.8258,
-     2.2109
+     1.8081,
+     2.2375
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0037,
-   "ou_spread": -0.003
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0039,
+   "ou_spread": -0.0061
   },
   {
    "source": "Matchbook (borsa)",
@@ -13096,20 +13096,20 @@
    "away": "Olympique Marseille",
    "kickoff_utc": "2026-12-13T19:45:00.000Z",
    "x12": [
-    2.2958,
-    3.5686,
-    3.5187
+    2.2902,
+    3.5753,
+    3.5253
    ],
    "ou": [
     2.5,
     [
-     1.8698,
-     2.1497
+     1.8525,
+     2.173
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0039,
-   "ou_spread": -0.0043
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0038,
+   "ou_spread": -0.0042
   },
   {
    "source": "Matchbook (borsa)",
@@ -13117,20 +13117,20 @@
    "away": "Always Ready",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    7.3311,
-    5.4437,
-    1.4708
+    7.3125,
+    5.3683,
+    1.4772
    ],
    "ou": [
     2.5,
     [
-     1.4914,
-     3.0349
+     1.5479,
+     2.825
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0372,
-   "ou_spread": -0.0224
+   "ou_spread": -0.0167
   },
   {
    "source": "Matchbook (borsa)",
@@ -13138,20 +13138,20 @@
    "away": "Arsenal de Sarandi",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    2.8873,
-    2.7279,
-    3.4834
+    2.8012,
+    2.8129,
+    3.4782
    ],
    "ou": [
     2.5,
     [
-     3.418,
-     1.4136
+     3.4263,
+     1.4121
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0143,
-   "ou_spread": -0.0213
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0163,
+   "ou_spread": -0.0201
   },
   {
    "source": "Matchbook (borsa)",
@@ -13159,20 +13159,20 @@
    "away": "Osasuna",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    1.139,
-    12.2887,
-    24.5773
+    1.1424,
+    11.7183,
+    25.433
    ],
    "ou": [
     2.5,
     [
-     1.3221,
-     4.1044
+     1.3209,
+     4.1161
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0017,
-   "ou_spread": -0.0115
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0015,
+   "ou_spread": -0.0058
   },
   {
    "source": "Matchbook (borsa)",
@@ -13180,9 +13180,9 @@
    "away": "CD Tenerife",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    1.8826,
-    3.6204,
-    5.1918
+    1.8768,
+    3.6432,
+    5.1894
    ],
    "ou": [
     2.5,
@@ -13191,8 +13191,8 @@
      1.8258
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0038,
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0057,
    "ou_spread": -0.0041
   },
   {
@@ -13201,20 +13201,20 @@
    "away": "Club Bolívar",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    26.8746,
-    14.1181,
-    1.1211
+    28.9807,
+    13.6322,
+    1.1209
    ],
    "ou": [
     2.5,
     [
-     1.2351,
-     5.2533
+     1.2342,
+     5.2698
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.016,
-   "ou_spread": -0.039
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0106,
+   "ou_spread": -0.0328
   },
   {
    "source": "Matchbook (borsa)",
@@ -13222,20 +13222,20 @@
    "away": "Portmore United FC",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    5.3183,
-    3.9645,
-    1.7866
+    5.246,
+    4.0035,
+    1.787
    ],
    "ou": [
     2.5,
     [
-     1.9166,
-     2.091
+     1.8988,
+     2.1126
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0158,
-   "ou_spread": -0.041
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0125,
+   "ou_spread": -0.0357
   },
   {
    "source": "Matchbook (borsa)",
@@ -13243,20 +13243,20 @@
    "away": "Mount Pleasant FA",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    18.3364,
-    6.8403,
-    1.2511
+    16.7056,
+    6.9696,
+    1.2552
    ],
    "ou": [
     2.5,
     [
-     1.6211,
-     2.6102
+     1.6255,
+     2.5988
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0126,
-   "ou_spread": -0.0341
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0082,
+   "ou_spread": -0.0377
   },
   {
    "source": "Matchbook (borsa)",
@@ -13264,20 +13264,20 @@
    "away": "FAR Rabat",
    "kickoff_utc": "2026-12-13T20:00:00.000Z",
    "x12": [
-    5.1334,
-    3.666,
-    1.8782
+    5.2857,
+    3.6786,
+    1.8554
    ],
    "ou": [
     2.5,
     [
-     2.3834,
-     1.7229
+     2.3739,
+     1.7279
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0344,
-   "ou_spread": -0.0438
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0262,
+   "ou_spread": -0.0401
   },
   {
    "source": "Matchbook (borsa)",
@@ -13285,20 +13285,20 @@
    "away": "Club Football Estrela",
    "kickoff_utc": "2026-12-13T20:30:00.000Z",
    "x12": [
-    1.1587,
-    10.2335,
-    25.4643
+    1.1531,
+    10.459,
+    26.9187
    ],
    "ou": [
     2.5,
     [
-     1.5809,
-     2.7215
+     1.5769,
+     2.7333
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0015,
-   "ou_spread": -0.0054
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0027,
+   "ou_spread": -0.0027
   },
   {
    "source": "Matchbook (borsa)",
@@ -13317,7 +13317,7 @@
      3.2488
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0066,
    "ou_spread": -0.0095
   },
@@ -13327,20 +13327,20 @@
    "away": "Universidad de Chile",
    "kickoff_utc": "2026-12-13T21:00:00.000Z",
    "x12": [
-    2.679,
-    3.3482,
-    3.0482
+    2.6733,
+    3.3651,
+    3.0417
    ],
    "ou": [
     2.5,
     [
-     2.1076,
-     1.9029
+     2.1023,
+     1.9072
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0056,
-   "ou_spread": -0.0135
+   "ou_spread": -0.0083
   },
   {
    "source": "Matchbook (borsa)",
@@ -13348,20 +13348,20 @@
    "away": "Aucas",
    "kickoff_utc": "2026-12-13T21:30:00.000Z",
    "x12": [
-    4.0838,
-    3.4842,
-    2.1362
+    4.1338,
+    3.4603,
+    2.1318
    ],
    "ou": [
     2.5,
     [
-     2.429,
-     1.6998
+     2.4453,
+     1.6919
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0124,
-   "ou_spread": -0.0138
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0058,
+   "ou_spread": -0.01
   },
   {
    "source": "Matchbook (borsa)",
@@ -13376,13 +13376,13 @@
    "ou": [
     2.5,
     [
-     1.7979,
-     2.2533
+     1.7943,
+     2.259
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0073,
-   "ou_spread": -0.0093
+   "ou_spread": -0.0078
   },
   {
    "source": "Matchbook (borsa)",
@@ -13390,20 +13390,20 @@
    "away": "Universitario de Deportes",
    "kickoff_utc": "2026-12-13T22:00:00.000Z",
    "x12": [
-    2.1399,
-    3.296,
-    4.3613
+    2.1377,
+    3.3446,
+    4.2876
    ],
    "ou": [
     2.5,
     [
-     2.4435,
-     1.6928
+     2.496,
+     1.6685
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
-   "x12_spread": -0.0216,
-   "ou_spread": -0.0434
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0175,
+   "ou_spread": -0.0321
   },
   {
    "source": "Matchbook (borsa)",
@@ -13422,7 +13422,7 @@
      1.4469
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0189,
    "ou_spread": -0.1093
   },
@@ -13439,13 +13439,13 @@
    "ou": [
     2.5,
     [
-     2.2241,
-     1.8169
+     2.207,
+     1.8285
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0128,
-   "ou_spread": -0.0525
+   "ou_spread": -0.0452
   },
   {
    "source": "Matchbook (borsa)",
@@ -13464,7 +13464,7 @@
      1.7273
     ]
    ],
-   "fetched_utc": "2026-12-13T15:51:35+00:00",
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
    "x12_spread": -0.0043,
    "ou_spread": -0.0267
   },
@@ -13474,20 +13474,20 @@
    "away": "Xelajú MC",
    "kickoff_utc": "2026-12-14T00:00:00.000Z",
    "x12": [
-    1.5633,
-    4.6924,
-    6.7932
+    1.5399,
+    4.6235,
+    7.4457
    ],
    "ou": [
     2.5,
     [
-     1.7725,
-     2.2946
+     1.7802,
+     2.2817
     ]
    ],
-   "fetched_utc": "2026-12-13T15:28:46+00:00",
-   "x12_spread": -0.0174,
-   "ou_spread": -0.0455
+   "fetched_utc": "2026-12-13T16:21:30+00:00",
+   "x12_spread": -0.0179,
+   "ou_spread": -0.0409
   },
   {
    "source": "Matchbook (borsa)",
@@ -15388,49 +15388,77 @@
    "away": "NFC Volos",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    1.1768,
-    9.2101,
-    23.9904
+    1.167,
+    9.5551,
+    25.9987
    ],
    "ou": [
     2.5,
     [
-     1.4565,
-     3.1905
+     1.4604,
+     3.1721
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0072,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0149,
    "ou_spread": 0.0282,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4282,
-     "NO|No": 0.5718
+     "YES|Yes": 0.4188,
+     "NO|No": 0.5812
+    },
+    "Half-time result": {
+     "HOME|AEK Athens": 0.648,
+     "DRAW|Draw": 0.2797,
+     "AWAY|NFC Volos": 0.0723
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|AEK Athens / Yes": 0.316,
+     "DRAW_YES|Draw / Yes": 0.0794,
+     "AWAY_YES|NFC Volos / Yes": 0.0186,
+     "HOME_NO|AEK Athens / No": 0.5388,
+     "DRAW_NO|Draw / No": 0.0296,
+     "AWAY_NO|NFC Volos / No": 0.0176
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|AEK Athens / over 2.5 goals": 0.6318,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0284,
+     "AWAY_OVER|NFC Volos / over 2.5 goals": 0.0205,
+     "HOME_UNDER|AEK Athens / under 2.5 goals": 0.2227,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.079,
+     "AWAY_UNDER|NFC Volos / under 2.5 goals": 0.0176
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|AEK Athens / over 3.5 goals": 0.4251,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0285,
+     "AWAY_OVER|NFC Volos / over 3.5 goals": 0.0074,
+     "HOME_UNDER|AEK Athens / under 3.5 goals": 0.4324,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0793,
+     "AWAY_UNDER|NFC Volos / under 3.5 goals": 0.0273
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1329,
-     "OVER|Over 1.5 goals": 0.8671
+     "UNDER|Under 1.5 goals": 0.1322,
+     "OVER|Over 1.5 goals": 0.8678
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5372,
-     "OVER|Over 3.5 goals": 0.4628
+     "UNDER|Under 3.5 goals": 0.5368,
+     "OVER|Over 3.5 goals": 0.4632
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.7271,
+     "OVER|Over 4.5 goals": 0.2729
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.8593,
      "OVER|Over 5.5 goals": 0.1407
     },
-    "Half-time result": {
-     "HOME|AEK Athens": 0.645,
-     "DRAW|Draw": 0.2784,
-     "AWAY|NFC Volos": 0.0766
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9403,
+     "OVER|Over 6.5 goals": 0.0597
     },
-    "Winner and both teams to score": {
-     "HOME_YES|AEK Athens / Yes": 0.3261,
-     "DRAW_YES|Draw / Yes": 0.0854,
-     "AWAY_YES|NFC Volos / Yes": 0.0241,
-     "HOME_NO|AEK Athens / No": 0.516,
-     "DRAW_NO|Draw / No": 0.0289,
-     "AWAY_NO|NFC Volos / No": 0.0194
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.5341,
+     "OVER|Over 1.5 goals": 0.4659
     }
    }
   },
@@ -15441,61 +15469,57 @@
    "away": "Panathinaikos",
    "kickoff_utc": "2026-12-13T17:30:00Z",
    "x12": [
-    3.0157,
-    3.451,
-    2.6411
+    2.9605,
+    3.4259,
+    2.7004
    ],
    "ou": [
     2.5,
     [
-     2.056,
-     1.947
+     2.0352,
+     1.966
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0084,
-   "ou_spread": 0.0283,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0109,
+   "ou_spread": 0.0289,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.555,
-     "NO|No": 0.445
+     "YES|Yes": 0.5556,
+     "NO|No": 0.4444
     },
     "Half-time result": {
-     "HOME|PAOK": 0.2724,
-     "DRAW|Draw": 0.4283,
-     "AWAY|Panathinaikos": 0.2992
+     "HOME|PAOK": 0.2731,
+     "DRAW|Draw": 0.4294,
+     "AWAY|Panathinaikos": 0.2976
     },
     "Winner and both teams to score": {
-     "HOME_YES|PAOK / Yes": 0.1597,
-     "DRAW_YES|Draw / Yes": 0.2115,
-     "AWAY_YES|Panathinaikos / Yes": 0.1779,
-     "HOME_NO|PAOK / No": 0.1725,
-     "DRAW_NO|Draw / No": 0.0817,
-     "AWAY_NO|Panathinaikos / No": 0.1968
+     "HOME_YES|PAOK / Yes": 0.1626,
+     "DRAW_YES|Draw / Yes": 0.2125,
+     "AWAY_YES|Panathinaikos / Yes": 0.1801,
+     "HOME_NO|PAOK / No": 0.1733,
+     "DRAW_NO|Draw / No": 0.078,
+     "AWAY_NO|Panathinaikos / No": 0.1935
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|PAOK / over 2.5 goals": 0.1932,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0719,
-     "AWAY_OVER|Panathinaikos / over 2.5 goals": 0.223,
-     "HOME_UNDER|PAOK / under 2.5 goals": 0.1405,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2188,
-     "AWAY_UNDER|Panathinaikos / under 2.5 goals": 0.1526
+     "HOME_OVER|PAOK / over 2.5 goals": 0.1978,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.074,
+     "AWAY_OVER|Panathinaikos / over 2.5 goals": 0.219,
+     "HOME_UNDER|PAOK / under 2.5 goals": 0.141,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2169,
+     "AWAY_UNDER|Panathinaikos / under 2.5 goals": 0.1513
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2661,
-     "OVER|Over 1.5 goals": 0.7339
+     "UNDER|Under 1.5 goals": 0.2626,
+     "OVER|Over 1.5 goals": 0.7374
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.736,
-     "OVER|Over 3.5 goals": 0.264
+     "UNDER|Under 3.5 goals": 0.7319,
+     "OVER|Over 3.5 goals": 0.2681
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8737,
-     "OVER|Over 4.5 goals": 0.1263
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8935,
-     "OVER|Over 2.5 goals": 0.1065
+     "UNDER|Under 4.5 goals": 0.8721,
+     "OVER|Over 4.5 goals": 0.1279
     }
    }
   },
@@ -15506,148 +15530,156 @@
    "away": "Getafe",
    "kickoff_utc": "2026-12-13T17:30:00Z",
    "x12": [
-    1.586,
-    4.3651,
-    7.1238
+    1.5807,
+    4.3233,
+    7.3505
    ],
    "ou": [
     2.5,
     [
-     1.9304,
-     2.0749
+     1.9731,
+     2.0277
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.008,
-   "ou_spread": 0.0187,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0079,
+   "ou_spread": 0.0217,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4888,
-     "NO|No": 0.5112
+     "YES|Yes": 0.4843,
+     "NO|No": 0.5157
     },
     "Half-time/full-time": {
-     "HOME_HOME|Real Sociedad / Real Sociedad": 0.403,
-     "HOME_AWAY|Real Sociedad / Getafe": 0.01,
-     "HOME_DRAW|Real Sociedad / Draw": 0.0456,
-     "AWAY_HOME|Getafe / Real Sociedad": 0.0297,
-     "AWAY_AWAY|Getafe / Getafe": 0.0722,
-     "AWAY_DRAW|Getafe / Draw": 0.0406,
-     "DRAW_HOME|Draw / Real Sociedad": 0.2023,
-     "DRAW_AWAY|Draw / Getafe": 0.0575,
-     "DRAW_DRAW|Draw / Draw": 0.1392
+     "HOME_HOME|Real Sociedad / Real Sociedad": 0.3998,
+     "HOME_AWAY|Real Sociedad / Getafe": 0.0108,
+     "HOME_DRAW|Real Sociedad / Draw": 0.0452,
+     "AWAY_HOME|Getafe / Real Sociedad": 0.0295,
+     "AWAY_AWAY|Getafe / Getafe": 0.0706,
+     "AWAY_DRAW|Getafe / Draw": 0.0402,
+     "DRAW_HOME|Draw / Real Sociedad": 0.2087,
+     "DRAW_AWAY|Draw / Getafe": 0.057,
+     "DRAW_DRAW|Draw / Draw": 0.1381
     },
     "Half-time result": {
-     "HOME|Real Sociedad": 0.4599,
-     "DRAW|Draw": 0.3975,
-     "AWAY|Getafe": 0.1426
+     "HOME|Real Sociedad": 0.4565,
+     "DRAW|Draw": 0.4013,
+     "AWAY|Getafe": 0.1422
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.6335,
+     "NO_YES|No / Yes": 0.1912,
+     "YES_NO|Yes / No": 0.1348,
+     "YES_YES|Yes / Yes": 0.0405
     },
     "Winner and both teams to score": {
-     "HOME_YES|Real Sociedad / Yes": 0.2628,
-     "DRAW_YES|Draw / Yes": 0.1611,
-     "AWAY_YES|Getafe / Yes": 0.0647,
-     "HOME_NO|Real Sociedad / No": 0.3726,
-     "DRAW_NO|Draw / No": 0.0656,
-     "AWAY_NO|Getafe / No": 0.0732
+     "HOME_YES|Real Sociedad / Yes": 0.2563,
+     "DRAW_YES|Draw / Yes": 0.1603,
+     "AWAY_YES|Getafe / Yes": 0.0643,
+     "HOME_NO|Real Sociedad / No": 0.3777,
+     "DRAW_NO|Draw / No": 0.0675,
+     "AWAY_NO|Getafe / No": 0.074
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Real Sociedad / Yes": 0.0582,
-     "DRAW_YES|Draw / Yes": 0.1055,
-     "AWAY_YES|Getafe / Yes": 0.019,
-     "HOME_NO|Real Sociedad / No": 0.4058,
-     "DRAW_NO|Draw / No": 0.2937,
-     "AWAY_NO|Getafe / No": 0.1178
+     "HOME_YES|Real Sociedad / Yes": 0.0583,
+     "DRAW_YES|Draw / Yes": 0.1043,
+     "AWAY_YES|Getafe / Yes": 0.0169,
+     "HOME_NO|Real Sociedad / No": 0.4063,
+     "DRAW_NO|Draw / No": 0.2964,
+     "AWAY_NO|Getafe / No": 0.1179
     },
     "Odd or even score": {
      "ODD|Odd": 0.4957,
      "EVEN|Even": 0.5043
     },
+    "First half odd or even score": {
+     "ODD|Odd": 0.4567,
+     "EVEN|Even": 0.5433
+    },
     "Goal range": {
-     "RANGE|0 - 1": 0.2406,
-     "RANGE|2 - 3": 0.466,
-     "RANGE|4 - 6": 0.2731,
-     "RANGE|7 or more goals": 0.0202
+     "RANGE|0 - 1": 0.2486,
+     "RANGE|2 - 3": 0.4666,
+     "RANGE|4 - 6": 0.2646,
+     "RANGE|7 or more goals": 0.0203
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Real Sociedad / over 1.5 goals": 0.504,
+     "HOME_OVER|Real Sociedad / over 1.5 goals": 0.4979,
      "DRAW_OVER|Draw / over 1.5 goals": 0.1597,
-     "AWAY_OVER|Getafe / over 1.5 goals": 0.0933,
-     "HOME_UNDER|Real Sociedad / under 1.5 goals": 0.1283,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.067,
+     "AWAY_OVER|Getafe / over 1.5 goals": 0.0905,
+     "HOME_UNDER|Real Sociedad / under 1.5 goals": 0.1333,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0709,
      "AWAY_UNDER|Getafe / under 1.5 goals": 0.0477
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Real Sociedad / over 2.5 goals": 0.3912,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0531,
-     "AWAY_OVER|Getafe / over 2.5 goals": 0.0737,
-     "HOME_UNDER|Real Sociedad / under 2.5 goals": 0.2425,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1735,
-     "AWAY_UNDER|Getafe / under 2.5 goals": 0.0661
+     "HOME_OVER|Real Sociedad / over 2.5 goals": 0.3841,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0509,
+     "AWAY_OVER|Getafe / over 2.5 goals": 0.0694,
+     "HOME_UNDER|Real Sociedad / under 2.5 goals": 0.2506,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1791,
+     "AWAY_UNDER|Getafe / under 2.5 goals": 0.0659
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Real Sociedad / over 3.5 goals": 0.2088,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0528,
-     "AWAY_OVER|Getafe / over 3.5 goals": 0.0292,
-     "HOME_UNDER|Real Sociedad / under 3.5 goals": 0.426,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1728,
-     "AWAY_UNDER|Getafe / under 3.5 goals": 0.1103
+     "HOME_OVER|Real Sociedad / over 3.5 goals": 0.2041,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0508,
+     "AWAY_OVER|Getafe / over 3.5 goals": 0.028,
+     "HOME_UNDER|Real Sociedad / under 3.5 goals": 0.4286,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1785,
+     "AWAY_UNDER|Getafe / under 3.5 goals": 0.11
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Real Sociedad / over 4.5 goals": 0.1142,
+     "HOME_OVER|Real Sociedad / over 4.5 goals": 0.1091,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0085,
-     "AWAY_OVER|Getafe / over 4.5 goals": 0.0184,
-     "HOME_UNDER|Real Sociedad / under 4.5 goals": 0.5208,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2171,
-     "AWAY_UNDER|Getafe / under 4.5 goals": 0.121
+     "AWAY_OVER|Getafe / over 4.5 goals": 0.0174,
+     "HOME_UNDER|Real Sociedad / under 4.5 goals": 0.5246,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2196,
+     "AWAY_UNDER|Getafe / under 4.5 goals": 0.1209
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.3773,
-     "YES_UNDER|Yes / Under": 0.1095,
-     "NO_OVER|No / Over": 0.136,
-     "NO_UNDER|No / Under": 0.3773
+     "YES_OVER|Yes / Over": 0.3698,
+     "YES_UNDER|Yes / Under": 0.1087,
+     "NO_OVER|No / Over": 0.1332,
+     "NO_UNDER|No / Under": 0.3883
     },
     "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.2318,
-     "YES_UNDER|Yes / Under": 0.2522,
-     "NO_OVER|No / Over": 0.058,
-     "NO_UNDER|No / Under": 0.458
+     "YES_OVER|Yes / Over": 0.2248,
+     "YES_UNDER|Yes / Under": 0.2527,
+     "NO_OVER|No / Over": 0.0554,
+     "NO_UNDER|No / Under": 0.4672
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0657,
-     "OVER|Over 0.5 goals": 0.9343
+     "UNDER|Under 0.5 goals": 0.0671,
+     "OVER|Over 0.5 goals": 0.9329
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2422,
-     "OVER|Over 1.5 goals": 0.7578
+     "UNDER|Under 1.5 goals": 0.2453,
+     "OVER|Over 1.5 goals": 0.7547
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7105,
-     "OVER|Over 3.5 goals": 0.2895
+     "UNDER|Under 3.5 goals": 0.7186,
+     "OVER|Over 3.5 goals": 0.2814
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8612,
-     "OVER|Over 4.5 goals": 0.1388
+     "UNDER|Under 4.5 goals": 0.8664,
+     "OVER|Over 4.5 goals": 0.1336
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9423,
-     "OVER|Over 5.5 goals": 0.0577
+     "UNDER|Under 5.5 goals": 0.9444,
+     "OVER|Over 5.5 goals": 0.0556
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9746,
+     "OVER|Over 6.5 goals": 0.0254
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2993,
-     "OVER|Over 0.5 goals": 0.7007
+     "UNDER|Under 0.5 goals": 0.3032,
+     "OVER|Over 0.5 goals": 0.6968
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.664,
-     "OVER|Over 1.5 goals": 0.336
+     "UNDER|Under 1.5 goals": 0.6696,
+     "OVER|Over 1.5 goals": 0.3304
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8812,
-     "OVER|Over 2.5 goals": 0.1188
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.6266,
-     "NO_YES|No / Yes": 0.1954,
-     "YES_NO|Yes / No": 0.1374,
-     "YES_YES|Yes / Yes": 0.0405
+     "UNDER|Under 2.5 goals": 0.8857,
+     "OVER|Over 2.5 goals": 0.1143
     }
    }
   },
@@ -15658,174 +15690,157 @@
    "away": "Fiorentina",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    5.204,
-    3.9296,
-    1.8071
+    5.6782,
+    3.9168,
+    1.7588
    ],
    "ou": [
     2.5,
     [
-     1.9397,
-     2.0642
+     1.9634,
+     2.038
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0074,
-   "ou_spread": 0.014,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0132,
+   "ou_spread": 0.0192,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5373,
-     "NO|No": 0.4627
-    },
-    "Half-time/full-time": {
-     "HOME_HOME|Parma / Parma": 0.1004,
-     "HOME_AWAY|Parma / Fiorentina": 0.0315,
-     "HOME_DRAW|Parma / Draw": 0.0468,
-     "AWAY_HOME|Fiorentina / Parma": 0.0165,
-     "AWAY_AWAY|Fiorentina / Fiorentina": 0.3328,
-     "AWAY_DRAW|Fiorentina / Draw": 0.0517,
-     "DRAW_HOME|Draw / Parma": 0.0787,
-     "DRAW_AWAY|Draw / Fiorentina": 0.1878,
-     "DRAW_DRAW|Draw / Draw": 0.1538
-    },
-    "Second half result": {
-     "HOME|Parma": 0.1978,
-     "DRAW|Draw": 0.342,
-     "AWAY|Fiorentina": 0.4602
-    },
-    "Half-time result": {
-     "HOME|Parma": 0.1833,
-     "DRAW|Draw": 0.4108,
-     "AWAY|Fiorentina": 0.4058
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.6141,
-     "NO_YES|No / Yes": 0.1985,
-     "YES_NO|Yes / No": 0.1379,
-     "YES_YES|Yes / Yes": 0.0494
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Parma / Yes": 0.0973,
-     "DRAW_YES|Draw / Yes": 0.192,
-     "AWAY_YES|Fiorentina / Yes": 0.2477,
-     "HOME_NO|Parma / No": 0.0951,
-     "DRAW_NO|Draw / No": 0.0634,
-     "AWAY_NO|Fiorentina / No": 0.3045
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|Parma / Yes": 0.0256,
-     "DRAW_YES|Draw / Yes": 0.1115,
-     "AWAY_YES|Fiorentina / Yes": 0.0527,
-     "HOME_NO|Parma / No": 0.1597,
-     "DRAW_NO|Draw / No": 0.2997,
-     "AWAY_NO|Fiorentina / No": 0.3507
-    },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.1884,
-     "NO|No": 0.8116
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.4956,
-     "EVEN|Even": 0.5044
-    },
-    "First half odd or even score": {
-     "ODD|Odd": 0.4579,
-     "EVEN|Even": 0.5421
-    },
-    "Highest scoring half": {
-     "FIRST_HALF|First Half": 0.2946,
-     "EQUAL|Equal": 0.2726,
-     "SECOND_HALF|Second Half": 0.4328
-    },
-    "Goal range": {
-     "RANGE|0 - 1": 0.2411,
-     "RANGE|2 - 3": 0.4647,
-     "RANGE|4 - 6": 0.272,
-     "RANGE|7 or more goals": 0.0222
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Parma / over 1.5 goals": 0.1373,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1866,
-     "AWAY_OVER|Fiorentina / over 1.5 goals": 0.434,
-     "HOME_UNDER|Parma / under 1.5 goals": 0.0574,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0681,
-     "AWAY_UNDER|Fiorentina / under 1.5 goals": 0.1166
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Parma / over 2.5 goals": 0.109,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0694,
-     "AWAY_OVER|Fiorentina / over 2.5 goals": 0.3379,
-     "HOME_UNDER|Parma / under 2.5 goals": 0.0836,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1891,
-     "AWAY_UNDER|Fiorentina / under 2.5 goals": 0.211
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Parma / over 3.5 goals": 0.0477,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0662,
-     "AWAY_OVER|Fiorentina / over 3.5 goals": 0.1774,
-     "HOME_UNDER|Parma / under 3.5 goals": 0.1509,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1875,
-     "AWAY_UNDER|Fiorentina / under 3.5 goals": 0.3703
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Parma / over 4.5 goals": 0.0296,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0123,
-     "AWAY_OVER|Fiorentina / over 4.5 goals": 0.1,
-     "HOME_UNDER|Parma / under 4.5 goals": 0.1661,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.241,
-     "AWAY_UNDER|Fiorentina / under 4.5 goals": 0.4511
-    },
-    "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4009,
-     "YES_UNDER|Yes / Under": 0.1211,
-     "NO_OVER|No / Over": 0.1055,
-     "NO_UNDER|No / Under": 0.3725
-    },
-    "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.241,
-     "YES_UNDER|Yes / Under": 0.2756,
-     "NO_OVER|No / Over": 0.0401,
-     "NO_UNDER|No / Under": 0.4433
+     "YES|Yes": 0.523,
+     "NO|No": 0.477
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0681,
-     "OVER|Over 0.5 goals": 0.9319
+     "UNDER|Under 0.5 goals": 0.069,
+     "OVER|Over 0.5 goals": 0.931
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Parma / Parma": 0.0925,
+     "HOME_AWAY|Parma / Fiorentina": 0.0312,
+     "HOME_DRAW|Parma / Draw": 0.0464,
+     "AWAY_HOME|Fiorentina / Parma": 0.016,
+     "AWAY_AWAY|Fiorentina / Fiorentina": 0.3467,
+     "AWAY_DRAW|Fiorentina / Draw": 0.0497,
+     "DRAW_HOME|Draw / Parma": 0.0748,
+     "DRAW_AWAY|Draw / Fiorentina": 0.1884,
+     "DRAW_DRAW|Draw / Draw": 0.1542
+    },
+    "Second half result": {
+     "HOME|Parma": 0.1882,
+     "DRAW|Draw": 0.3412,
+     "AWAY|Fiorentina": 0.4706
+    },
+    "Half-time result": {
+     "HOME|Parma": 0.1751,
+     "DRAW|Draw": 0.4107,
+     "AWAY|Fiorentina": 0.4142
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.6247,
+     "NO_YES|No / Yes": 0.1948,
+     "YES_NO|Yes / No": 0.1346,
+     "YES_YES|Yes / Yes": 0.0458
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Parma / Yes": 0.091,
+     "DRAW_YES|Draw / Yes": 0.1824,
+     "AWAY_YES|Fiorentina / Yes": 0.2484,
+     "HOME_NO|Parma / No": 0.0886,
+     "DRAW_NO|Draw / No": 0.0665,
+     "AWAY_NO|Fiorentina / No": 0.3231
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Parma / Yes": 0.0232,
+     "DRAW_YES|Draw / Yes": 0.1065,
+     "AWAY_YES|Fiorentina / Yes": 0.0528,
+     "HOME_NO|Parma / No": 0.152,
+     "DRAW_NO|Draw / No": 0.3021,
+     "AWAY_NO|Fiorentina / No": 0.3633
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4938,
+     "EVEN|Even": 0.5062
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.2466,
+     "RANGE|2 - 3": 0.4699,
+     "RANGE|4 - 6": 0.2625,
+     "RANGE|7 or more goals": 0.0209
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Parma / over 1.5 goals": 0.1229,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1792,
+     "AWAY_OVER|Fiorentina / over 1.5 goals": 0.4558,
+     "HOME_UNDER|Parma / under 1.5 goals": 0.0564,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0675,
+     "AWAY_UNDER|Fiorentina / under 1.5 goals": 0.1183
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Parma / over 2.5 goals": 0.0974,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0635,
+     "AWAY_OVER|Fiorentina / over 2.5 goals": 0.3491,
+     "HOME_UNDER|Parma / under 2.5 goals": 0.0818,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1886,
+     "AWAY_UNDER|Fiorentina / under 2.5 goals": 0.2196
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Parma / over 3.5 goals": 0.0428,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0626,
+     "AWAY_OVER|Fiorentina / over 3.5 goals": 0.1791,
+     "HOME_UNDER|Parma / under 3.5 goals": 0.1433,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1878,
+     "AWAY_UNDER|Fiorentina / under 3.5 goals": 0.3845
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Parma / over 4.5 goals": 0.0267,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0111,
+     "AWAY_OVER|Fiorentina / over 4.5 goals": 0.101,
+     "HOME_UNDER|Parma / under 4.5 goals": 0.1569,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2365,
+     "AWAY_UNDER|Fiorentina / under 4.5 goals": 0.4677
+    },
+    "Both teams to score and over/under 2.5": {
+     "YES_OVER|Yes / Over": 0.3882,
+     "YES_UNDER|Yes / Under": 0.1203,
+     "NO_OVER|No / Over": 0.1121,
+     "NO_UNDER|No / Under": 0.3793
+    },
+    "Both teams to score and over/under 3.5": {
+     "YES_OVER|Yes / Over": 0.2333,
+     "YES_UNDER|Yes / Under": 0.2708,
+     "NO_OVER|No / Over": 0.0448,
+     "NO_UNDER|No / Under": 0.4512
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2395,
-     "OVER|Over 1.5 goals": 0.7605
+     "UNDER|Under 1.5 goals": 0.2429,
+     "OVER|Over 1.5 goals": 0.7571
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7045,
-     "OVER|Over 3.5 goals": 0.2955
+     "UNDER|Under 3.5 goals": 0.7171,
+     "OVER|Over 3.5 goals": 0.2829
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8607,
-     "OVER|Over 4.5 goals": 0.1393
+     "UNDER|Under 4.5 goals": 0.8644,
+     "OVER|Over 4.5 goals": 0.1356
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9423,
-     "OVER|Over 5.5 goals": 0.0577
+     "UNDER|Under 5.5 goals": 0.9474,
+     "OVER|Over 5.5 goals": 0.0526
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.976,
-     "OVER|Over 6.5 goals": 0.024
+     "UNDER|Under 6.5 goals": 0.9701,
+     "OVER|Over 6.5 goals": 0.0299
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2933,
-     "OVER|Over 0.5 goals": 0.7067
+     "UNDER|Under 0.5 goals": 0.2986,
+     "OVER|Over 0.5 goals": 0.7014
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6637,
-     "OVER|Over 1.5 goals": 0.3363
+     "UNDER|Under 1.5 goals": 0.6688,
+     "OVER|Over 1.5 goals": 0.3312
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8803,
-     "OVER|Over 2.5 goals": 0.1197
-    },
-    "Second half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.5614,
-     "OVER|Over 1.5 goals": 0.4386
+     "UNDER|Under 2.5 goals": 0.8841,
+     "OVER|Over 2.5 goals": 0.1159
     }
    }
   },
@@ -15986,161 +16001,166 @@
    "away": "Aston Villa",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    4.2611,
-    3.7851,
-    1.9955
+    4.2396,
+    3.766,
+    2.0056
    ],
    "ou": [
     2.5,
     [
-     1.7351,
-     2.3604
+     1.7259,
+     2.3775
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0055,
-   "ou_spread": 0.0232,
+   "ou_spread": 0.0178,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6069,
-     "NO|No": 0.3931
+     "YES|Yes": 0.6098,
+     "NO|No": 0.3902
     },
     "Half-time/full-time": {
-     "HOME_HOME|Coventry / Coventry": 0.1273,
-     "HOME_AWAY|Coventry / Aston Villa": 0.039,
-     "HOME_DRAW|Coventry / Draw": 0.0602,
-     "AWAY_HOME|Aston Villa / Coventry": 0.0249,
-     "AWAY_AWAY|Aston Villa / Aston Villa": 0.3008,
-     "AWAY_DRAW|Aston Villa / Draw": 0.0592,
-     "DRAW_HOME|Draw / Coventry": 0.0864,
-     "DRAW_AWAY|Draw / Aston Villa": 0.1602,
-     "DRAW_DRAW|Draw / Draw": 0.1419
+     "HOME_HOME|Coventry / Coventry": 0.1232,
+     "HOME_AWAY|Coventry / Aston Villa": 0.0402,
+     "HOME_DRAW|Coventry / Draw": 0.0597,
+     "AWAY_HOME|Aston Villa / Coventry": 0.0229,
+     "AWAY_AWAY|Aston Villa / Aston Villa": 0.2964,
+     "AWAY_DRAW|Aston Villa / Draw": 0.0616,
+     "DRAW_HOME|Draw / Coventry": 0.0879,
+     "DRAW_AWAY|Draw / Aston Villa": 0.1629,
+     "DRAW_DRAW|Draw / Draw": 0.145
     },
     "Second half result": {
-     "HOME|Coventry": 0.2344,
-     "DRAW|Draw": 0.3309,
-     "AWAY|Aston Villa": 0.4347
+     "HOME|Coventry": 0.2343,
+     "DRAW|Draw": 0.3295,
+     "AWAY|Aston Villa": 0.4362
     },
     "Half-time result": {
-     "HOME|Coventry": 0.2211,
-     "DRAW|Draw": 0.3963,
-     "AWAY|Aston Villa": 0.3826
+     "HOME|Coventry": 0.2222,
+     "DRAW|Draw": 0.3904,
+     "AWAY|Aston Villa": 0.3873
     },
     "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.5528,
-     "NO_YES|No / Yes": 0.2248,
-     "YES_NO|Yes / No": 0.1533,
-     "YES_YES|Yes / Yes": 0.0691
+     "NO_NO|No / No": 0.5545,
+     "NO_YES|No / Yes": 0.2232,
+     "YES_NO|Yes / No": 0.1528,
+     "YES_YES|Yes / Yes": 0.0695
     },
     "Winner and both teams to score": {
-     "HOME_YES|Coventry / Yes": 0.133,
-     "DRAW_YES|Draw / Yes": 0.2119,
-     "AWAY_YES|Aston Villa / Yes": 0.2604,
-     "HOME_NO|Coventry / No": 0.1004,
-     "DRAW_NO|Draw / No": 0.0542,
-     "AWAY_NO|Aston Villa / No": 0.2402
+     "HOME_YES|Coventry / Yes": 0.1329,
+     "DRAW_YES|Draw / Yes": 0.2118,
+     "AWAY_YES|Aston Villa / Yes": 0.2637,
+     "HOME_NO|Coventry / No": 0.1038,
+     "DRAW_NO|Draw / No": 0.0533,
+     "AWAY_NO|Aston Villa / No": 0.2345
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Coventry / Yes": 0.0366,
-     "DRAW_YES|Draw / Yes": 0.1254,
-     "AWAY_YES|Aston Villa / Yes": 0.0618,
-     "HOME_NO|Coventry / No": 0.1819,
-     "DRAW_NO|Draw / No": 0.2664,
-     "AWAY_NO|Aston Villa / No": 0.3279
+     "HOME_YES|Coventry / Yes": 0.0367,
+     "DRAW_YES|Draw / Yes": 0.1258,
+     "AWAY_YES|Aston Villa / Yes": 0.062,
+     "HOME_NO|Coventry / No": 0.1824,
+     "DRAW_NO|Draw / No": 0.2653,
+     "AWAY_NO|Aston Villa / No": 0.3278
+    },
+    "Both teams to score in Second Half": {
+     "YES|Yes": 0.3012,
+     "NO|No": 0.6988
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4913,
-     "EVEN|Even": 0.5087
+     "ODD|Odd": 0.4919,
+     "EVEN|Even": 0.5081
     },
     "First half odd or even score": {
-     "ODD|Odd": 0.467,
-     "EVEN|Even": 0.533
+     "ODD|Odd": 0.4685,
+     "EVEN|Even": 0.5315
+    },
+    "Highest scoring half": {
+     "FIRST_HALF|First Half": 0.2962,
+     "EQUAL|Equal": 0.2589,
+     "SECOND_HALF|Second Half": 0.4449
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.1971,
-     "RANGE|2 - 3": 0.4568,
-     "RANGE|4 - 6": 0.3143,
+     "RANGE|0 - 1": 0.1975,
+     "RANGE|2 - 3": 0.4556,
+     "RANGE|4 - 6": 0.315,
      "RANGE|7 or more goals": 0.0318
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Coventry / over 1.5 goals": 0.1827,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2007,
-     "AWAY_OVER|Aston Villa / over 1.5 goals": 0.4179,
-     "HOME_UNDER|Coventry / under 1.5 goals": 0.0533,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0552,
-     "AWAY_UNDER|Aston Villa / under 1.5 goals": 0.0902
+     "HOME_OVER|Coventry / over 1.5 goals": 0.1834,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2014,
+     "AWAY_OVER|Aston Villa / over 1.5 goals": 0.4158,
+     "HOME_UNDER|Coventry / under 1.5 goals": 0.0535,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0554,
+     "AWAY_UNDER|Aston Villa / under 1.5 goals": 0.0905
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Coventry / over 2.5 goals": 0.1516,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0914,
-     "AWAY_OVER|Aston Villa / over 2.5 goals": 0.3365,
+     "HOME_OVER|Coventry / over 2.5 goals": 0.1563,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0913,
+     "AWAY_OVER|Aston Villa / over 2.5 goals": 0.3338,
      "HOME_UNDER|Coventry / under 2.5 goals": 0.0836,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1768,
-     "AWAY_UNDER|Aston Villa / under 2.5 goals": 0.16
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1752,
+     "AWAY_UNDER|Aston Villa / under 2.5 goals": 0.1598
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Coventry / over 3.5 goals": 0.0738,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0888,
-     "AWAY_OVER|Aston Villa / over 3.5 goals": 0.1864,
-     "HOME_UNDER|Coventry / under 3.5 goals": 0.162,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1779,
-     "AWAY_UNDER|Aston Villa / under 3.5 goals": 0.3112
+     "HOME_OVER|Coventry / over 3.5 goals": 0.0732,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0915,
+     "AWAY_OVER|Aston Villa / over 3.5 goals": 0.1902,
+     "HOME_UNDER|Coventry / under 3.5 goals": 0.1625,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1753,
+     "AWAY_UNDER|Aston Villa / under 3.5 goals": 0.3073
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Coventry / over 4.5 goals": 0.0453,
+     "HOME_OVER|Coventry / over 4.5 goals": 0.0469,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0185,
-     "AWAY_OVER|Aston Villa / over 4.5 goals": 0.1129,
-     "HOME_UNDER|Coventry / under 4.5 goals": 0.1937,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2375,
-     "AWAY_UNDER|Aston Villa / under 4.5 goals": 0.3921
+     "AWAY_OVER|Aston Villa / over 4.5 goals": 0.1128,
+     "HOME_UNDER|Coventry / under 4.5 goals": 0.1924,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.238,
+     "AWAY_UNDER|Aston Villa / under 4.5 goals": 0.3914
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4688,
-     "YES_UNDER|Yes / Under": 0.1217,
-     "NO_OVER|No / Over": 0.097,
-     "NO_UNDER|No / Under": 0.3126
+     "YES_OVER|Yes / Over": 0.472,
+     "YES_UNDER|Yes / Under": 0.1207,
+     "NO_OVER|No / Over": 0.0953,
+     "NO_UNDER|No / Under": 0.312
     },
     "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.3036,
+     "YES_OVER|Yes / Over": 0.3061,
      "YES_UNDER|Yes / Under": 0.2802,
-     "NO_OVER|No / Over": 0.0401,
-     "NO_UNDER|No / Under": 0.3761
+     "NO_OVER|No / Over": 0.0375,
+     "NO_UNDER|No / Under": 0.3762
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0542,
-     "OVER|Over 0.5 goals": 0.9458
+     "UNDER|Under 0.5 goals": 0.0523,
+     "OVER|Over 0.5 goals": 0.9477
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1962,
-     "OVER|Over 1.5 goals": 0.8038
+     "UNDER|Under 1.5 goals": 0.1909,
+     "OVER|Over 1.5 goals": 0.8091
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.65,
-     "OVER|Over 3.5 goals": 0.35
+     "UNDER|Under 3.5 goals": 0.6461,
+     "OVER|Over 3.5 goals": 0.3539
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.823,
-     "OVER|Over 4.5 goals": 0.177
+     "UNDER|Under 4.5 goals": 0.8184,
+     "OVER|Over 4.5 goals": 0.1816
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9204,
-     "OVER|Over 5.5 goals": 0.0796
+     "UNDER|Under 5.5 goals": 0.9184,
+     "OVER|Over 5.5 goals": 0.0816
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9673,
-     "OVER|Over 6.5 goals": 0.0327
+     "UNDER|Under 6.5 goals": 0.9667,
+     "OVER|Over 6.5 goals": 0.0333
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2651,
-     "OVER|Over 0.5 goals": 0.7349
+     "UNDER|Under 0.5 goals": 0.2583,
+     "OVER|Over 0.5 goals": 0.7417
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6242,
-     "OVER|Over 1.5 goals": 0.3758
-    },
-    "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8589,
-     "OVER|Over 2.5 goals": 0.1411
+     "UNDER|Under 1.5 goals": 0.6193,
+     "OVER|Over 1.5 goals": 0.3807
     }
    }
   },
@@ -16297,174 +16317,160 @@
    "away": "Bayern Munich",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    3.672,
-    4.3475,
-    2.0094
+    3.52,
+    4.3938,
+    2.0479
    ],
    "ou": [
     2.5,
     [
-     1.3245,
-     4.0815
+     1.3233,
+     4.0934
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0111,
-   "ou_spread": 0.0227,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0142,
+   "ou_spread": 0.0285,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.7377,
-     "NO|No": 0.2623
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0209,
-     "OVER|Over 0.5 goals": 0.9791
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.094,
-     "OVER|Over 1.5 goals": 0.906
+     "YES|Yes": 0.741,
+     "NO|No": 0.259
     },
     "Half-time/full-time": {
-     "HOME_HOME|Hoffenheim / Hoffenheim": 0.1594,
-     "HOME_AWAY|Hoffenheim / Bayern": 0.0447,
-     "HOME_DRAW|Hoffenheim / Draw": 0.0615,
-     "AWAY_HOME|Bayern / Hoffenheim": 0.0317,
-     "AWAY_AWAY|Bayern / Bayern": 0.3081,
-     "AWAY_DRAW|Bayern / Draw": 0.0623,
-     "DRAW_HOME|Draw / Hoffenheim": 0.0886,
-     "DRAW_AWAY|Draw / Bayern": 0.1401,
-     "DRAW_DRAW|Draw / Draw": 0.1036
-    },
-    "Second half result": {
-     "HOME|Hoffenheim": 0.275,
-     "DRAW|Draw": 0.2806,
-     "AWAY|Bayern": 0.4444
+     "HOME_HOME|Hoffenheim / Hoffenheim": 0.1674,
+     "HOME_AWAY|Hoffenheim / Bayern": 0.0452,
+     "HOME_DRAW|Hoffenheim / Draw": 0.0618,
+     "AWAY_HOME|Bayern / Hoffenheim": 0.0315,
+     "AWAY_AWAY|Bayern / Bayern": 0.2987,
+     "AWAY_DRAW|Bayern / Draw": 0.0618,
+     "DRAW_HOME|Draw / Hoffenheim": 0.0921,
+     "DRAW_AWAY|Draw / Bayern": 0.1389,
+     "DRAW_DRAW|Draw / Draw": 0.1028
     },
     "Half-time result": {
-     "HOME|Hoffenheim": 0.2622,
-     "DRAW|Draw": 0.3364,
-     "AWAY|Bayern": 0.4015
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.3981,
-     "NO_YES|No / Yes": 0.2788,
-     "YES_NO|Yes / No": 0.1817,
-     "YES_YES|Yes / Yes": 0.1414
+     "HOME|Hoffenheim": 0.268,
+     "DRAW|Draw": 0.3344,
+     "AWAY|Bayern": 0.3976
     },
     "Winner and both teams to score": {
-     "HOME_YES|Hoffenheim / Yes": 0.1994,
-     "DRAW_YES|Draw / Yes": 0.2035,
-     "AWAY_YES|Bayern / Yes": 0.3361,
-     "HOME_NO|Hoffenheim / No": 0.0802,
-     "DRAW_NO|Draw / No": 0.0224,
-     "AWAY_NO|Bayern / No": 0.1584
+     "HOME_YES|Hoffenheim / Yes": 0.2081,
+     "DRAW_YES|Draw / Yes": 0.2058,
+     "AWAY_YES|Bayern / Yes": 0.3304,
+     "HOME_NO|Hoffenheim / No": 0.0803,
+     "DRAW_NO|Draw / No": 0.0215,
+     "AWAY_NO|Bayern / No": 0.1538
     },
     "First half winner and both teams to score": {
      "HOME_YES|Hoffenheim / Yes": 0.0691,
      "DRAW_YES|Draw / Yes": 0.1586,
-     "AWAY_YES|Bayern / Yes": 0.1005,
-     "HOME_NO|Hoffenheim / No": 0.194,
-     "DRAW_NO|Draw / No": 0.171,
-     "AWAY_NO|Bayern / No": 0.3068
-    },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.3263,
-     "NO|No": 0.6737
+     "AWAY_YES|Bayern / Yes": 0.0984,
+     "HOME_NO|Hoffenheim / No": 0.202,
+     "DRAW_NO|Draw / No": 0.1695,
+     "AWAY_NO|Bayern / No": 0.3024
     },
     "Odd or even score": {
-     "ODD|Odd": 0.495,
-     "EVEN|Even": 0.505
+     "ODD|Odd": 0.4937,
+     "EVEN|Even": 0.5063
     },
     "First half odd or even score": {
-     "ODD|Odd": 0.4925,
-     "EVEN|Even": 0.5075
-    },
-    "Highest scoring half": {
-     "FIRST_HALF|First Half": 0.2982,
-     "EQUAL|Equal": 0.2273,
-     "SECOND_HALF|Second Half": 0.4746
+     "ODD|Odd": 0.4938,
+     "EVEN|Even": 0.5062
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.096,
-     "RANGE|2 - 3": 0.3578,
-     "RANGE|4 - 6": 0.4484,
-     "RANGE|7 or more goals": 0.0979
+     "RANGE|0 - 1": 0.0975,
+     "RANGE|2 - 3": 0.3551,
+     "RANGE|4 - 6": 0.4507,
+     "RANGE|7 or more goals": 0.0967
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Hoffenheim / over 1.5 goals": 0.2486,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1982,
-     "AWAY_OVER|Bayern / over 1.5 goals": 0.4541,
+     "HOME_OVER|Hoffenheim / over 1.5 goals": 0.2605,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.197,
+     "AWAY_OVER|Bayern / over 1.5 goals": 0.4455,
      "HOME_UNDER|Hoffenheim / under 1.5 goals": 0.0304,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0239,
-     "AWAY_UNDER|Bayern / under 1.5 goals": 0.0449
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.023,
+     "AWAY_UNDER|Bayern / under 1.5 goals": 0.0436
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Hoffenheim / over 2.5 goals": 0.2233,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.1217,
-     "AWAY_OVER|Bayern / over 2.5 goals": 0.4068,
-     "HOME_UNDER|Hoffenheim / under 2.5 goals": 0.054,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1057,
-     "AWAY_UNDER|Bayern / under 2.5 goals": 0.0886
+     "HOME_OVER|Hoffenheim / over 2.5 goals": 0.234,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.1218,
+     "AWAY_OVER|Bayern / over 2.5 goals": 0.3975,
+     "HOME_UNDER|Hoffenheim / under 2.5 goals": 0.0572,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1025,
+     "AWAY_UNDER|Bayern / under 2.5 goals": 0.087
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Hoffenheim / over 3.5 goals": 0.1467,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.1171,
-     "AWAY_OVER|Bayern / over 3.5 goals": 0.2822,
-     "HOME_UNDER|Hoffenheim / under 3.5 goals": 0.1348,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1072,
-     "AWAY_UNDER|Bayern / under 3.5 goals": 0.2119
+     "HOME_OVER|Hoffenheim / over 3.5 goals": 0.1513,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.1172,
+     "AWAY_OVER|Bayern / over 3.5 goals": 0.2768,
+     "HOME_UNDER|Hoffenheim / under 3.5 goals": 0.1386,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1062,
+     "AWAY_UNDER|Bayern / under 3.5 goals": 0.21
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Hoffenheim / over 4.5 goals": 0.1052,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.041,
-     "AWAY_OVER|Bayern / over 4.5 goals": 0.2012,
-     "HOME_UNDER|Hoffenheim / under 4.5 goals": 0.1724,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.1848,
-     "AWAY_UNDER|Bayern / under 4.5 goals": 0.2953
+     "HOME_OVER|Hoffenheim / over 4.5 goals": 0.1117,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0411,
+     "AWAY_OVER|Bayern / over 4.5 goals": 0.1979,
+     "HOME_UNDER|Hoffenheim / under 4.5 goals": 0.1786,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.1852,
+     "AWAY_UNDER|Bayern / under 4.5 goals": 0.2854
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.6465,
-     "YES_UNDER|Yes / Under": 0.0866,
-     "NO_OVER|No / Over": 0.0944,
-     "NO_UNDER|No / Under": 0.1724
+     "YES_OVER|Yes / Over": 0.65,
+     "YES_UNDER|Yes / Under": 0.0852,
+     "NO_OVER|No / Over": 0.0926,
+     "NO_UNDER|No / Under": 0.1722
     },
     "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.4963,
-     "YES_UNDER|Yes / Under": 0.2318,
+     "YES_OVER|Yes / Over": 0.4987,
+     "YES_UNDER|Yes / Under": 0.2316,
      "NO_OVER|No / Over": 0.0455,
-     "NO_UNDER|No / Under": 0.2264
+     "NO_UNDER|No / Under": 0.2241
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.022,
+     "OVER|Over 0.5 goals": 0.978
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.095,
+     "OVER|Over 1.5 goals": 0.905
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.4451,
-     "OVER|Over 3.5 goals": 0.5549
+     "UNDER|Under 3.5 goals": 0.4431,
+     "OVER|Over 3.5 goals": 0.5569
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6476,
-     "OVER|Over 4.5 goals": 0.3524
+     "UNDER|Under 4.5 goals": 0.6468,
+     "OVER|Over 4.5 goals": 0.3532
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8,
-     "OVER|Over 5.5 goals": 0.2
+     "UNDER|Under 5.5 goals": 0.7974,
+     "OVER|Over 5.5 goals": 0.2026
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9018,
-     "OVER|Over 6.5 goals": 0.0982
+     "UNDER|Under 6.5 goals": 0.9037,
+     "OVER|Over 6.5 goals": 0.0963
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1728,
-     "OVER|Over 0.5 goals": 0.8272
+     "UNDER|Under 0.5 goals": 0.1722,
+     "OVER|Over 0.5 goals": 0.8278
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4856,
-     "OVER|Over 1.5 goals": 0.5144
+     "UNDER|Under 1.5 goals": 0.4819,
+     "OVER|Over 1.5 goals": 0.5181
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.755,
-     "OVER|Over 2.5 goals": 0.245
+     "UNDER|Under 2.5 goals": 0.7543,
+     "OVER|Over 2.5 goals": 0.2457
     },
-    "Second half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.3587,
-     "OVER|Over 1.5 goals": 0.6413
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.3937,
+     "NO_YES|No / Yes": 0.2799,
+     "YES_NO|Yes / No": 0.183,
+     "YES_YES|Yes / Yes": 0.1434
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.327,
+     "NO|No": 0.673
     }
    }
   },
@@ -16609,83 +16615,87 @@
    "away": "FC Copenhagen",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    2.1815,
-    3.5182,
-    3.8854
+    2.563,
+    3.4778,
+    3.1027
    ],
    "ou": [
     2.5,
     [
-     2.0966,
-     1.9119
+     2.1696,
+     1.855
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0228,
-   "ou_spread": 0.0229,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0124,
+   "ou_spread": 0.0212,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5269,
-     "NO|No": 0.4731
+     "YES|Yes": 0.5213,
+     "NO|No": 0.4787
     },
     "Half-time result": {
-     "HOME|Midtjylland": 0.3431,
-     "DRAW|Draw": 0.4361,
-     "AWAY|København": 0.2208
+     "HOME|Midtjylland": 0.3035,
+     "DRAW|Draw": 0.4425,
+     "AWAY|København": 0.254
     },
     "Winner and both teams to score": {
-     "HOME_YES|Midtjylland / Yes": 0.2087,
-     "DRAW_YES|Draw / Yes": 0.2015,
-     "AWAY_YES|København / Yes": 0.1219,
-     "HOME_NO|Midtjylland / No": 0.2557,
-     "DRAW_NO|Draw / No": 0.0753,
-     "AWAY_NO|København / No": 0.1369
+     "HOME_YES|Midtjylland / Yes": 0.1805,
+     "DRAW_YES|Draw / Yes": 0.2063,
+     "AWAY_YES|København / Yes": 0.1479,
+     "HOME_NO|Midtjylland / No": 0.2132,
+     "DRAW_NO|Draw / No": 0.0818,
+     "AWAY_NO|København / No": 0.1703
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4932,
+     "EVEN|Even": 0.5068
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.269,
-     "RANGE|2 - 3": 0.4723,
-     "RANGE|4 - 6": 0.2402,
-     "RANGE|7 or more goals": 0.0185
+     "RANGE|0 - 1": 0.2803,
+     "RANGE|2 - 3": 0.4714,
+     "RANGE|4 - 6": 0.2356,
+     "RANGE|7 or more goals": 0.0127
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Midtjylland / over 1.5 goals": 0.3549,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2043,
-     "AWAY_OVER|København / over 1.5 goals": 0.1792,
-     "HOME_UNDER|Midtjylland / under 1.5 goals": 0.1141,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0676,
-     "AWAY_UNDER|København / under 1.5 goals": 0.0799
+     "HOME_OVER|Midtjylland / over 1.5 goals": 0.2815,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2073,
+     "AWAY_OVER|København / over 1.5 goals": 0.2287,
+     "HOME_UNDER|Midtjylland / under 1.5 goals": 0.1069,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.085,
+     "AWAY_UNDER|København / under 1.5 goals": 0.0906
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Midtjylland / over 2.5 goals": 0.27,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0685,
-     "AWAY_OVER|København / over 2.5 goals": 0.1406,
-     "HOME_UNDER|Midtjylland / under 2.5 goals": 0.195,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2093,
-     "AWAY_UNDER|København / under 2.5 goals": 0.1167
+     "HOME_OVER|Midtjylland / over 2.5 goals": 0.221,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0715,
+     "AWAY_OVER|København / over 2.5 goals": 0.1733,
+     "HOME_UNDER|Midtjylland / under 2.5 goals": 0.169,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2183,
+     "AWAY_UNDER|København / under 2.5 goals": 0.1468
     },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Midtjylland / over 3.5 goals": 0.1309,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0693,
-     "AWAY_OVER|København / over 3.5 goals": 0.0604,
-     "HOME_UNDER|Midtjylland / under 3.5 goals": 0.3309,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2097,
-     "AWAY_UNDER|København / under 3.5 goals": 0.1989
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Midtjylland / over 4.5 goals": 0.0574,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0112,
+     "AWAY_OVER|København / over 4.5 goals": 0.0426,
+     "HOME_UNDER|Midtjylland / under 4.5 goals": 0.3302,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2784,
+     "AWAY_UNDER|København / under 4.5 goals": 0.2801
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0744,
-     "OVER|Over 0.5 goals": 0.9256
+     "UNDER|Under 0.5 goals": 0.0861,
+     "OVER|Over 0.5 goals": 0.9139
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2738,
-     "OVER|Over 1.5 goals": 0.7262
+     "UNDER|Under 1.5 goals": 0.2815,
+     "OVER|Over 1.5 goals": 0.7185
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7473,
-     "OVER|Over 3.5 goals": 0.2527
+     "UNDER|Under 3.5 goals": 0.7566,
+     "OVER|Over 3.5 goals": 0.2434
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8863,
-     "OVER|Over 4.5 goals": 0.1137
+     "UNDER|Under 4.5 goals": 0.8907,
+     "OVER|Over 4.5 goals": 0.1093
     }
    }
   },
@@ -17981,37 +17991,61 @@
    "away": "Wisla Kraków",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    2.5558,
-    3.6481,
-    2.9885
+    2.5145,
+    3.6895,
+    3.0188
    ],
    "ou": [
     2.5,
     [
-     1.7773,
-     2.2866
+     1.7696,
+     2.2993
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0152,
-   "ou_spread": 0.0252,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0146,
+   "ou_spread": 0.0191,
    "markets": {
     "Half-time result": {
-     "HOME|GKS Katowice": 0.3179,
-     "DRAW|Draw": 0.4019,
-     "AWAY|Wisla Kraków": 0.2803
+     "HOME|GKS Katowice": 0.3156,
+     "DRAW|Draw": 0.4024,
+     "AWAY|Wisla Kraków": 0.2821
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|GKS Katowice / Yes": 0.2124,
+     "DRAW_YES|Draw / Yes": 0.206,
+     "AWAY_YES|Wisla Kraków / Yes": 0.1832,
+     "HOME_NO|GKS Katowice / No": 0.1866,
+     "DRAW_NO|Draw / No": 0.058,
+     "AWAY_NO|Wisla Kraków / No": 0.1539
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4964,
+     "EVEN|Even": 0.5036
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|GKS Katowice / over 2.5 goals": 0.2586,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0877,
+     "AWAY_OVER|Wisla Kraków / over 2.5 goals": 0.2144,
+     "HOME_UNDER|GKS Katowice / under 2.5 goals": 0.1386,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1827,
+     "AWAY_UNDER|Wisla Kraków / under 2.5 goals": 0.118
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2118,
+     "OVER|Over 1.5 goals": 0.7882
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6618,
-     "OVER|Over 3.5 goals": 0.3382
+     "UNDER|Under 3.5 goals": 0.6607,
+     "OVER|Over 3.5 goals": 0.3393
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9165,
-     "OVER|Over 5.5 goals": 0.0835
+     "UNDER|Under 5.5 goals": 0.9251,
+     "OVER|Over 5.5 goals": 0.0749
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2697,
-     "OVER|Over 0.5 goals": 0.7303
+     "UNDER|Under 0.5 goals": 0.2725,
+     "OVER|Over 0.5 goals": 0.7275
     }
    }
   },
@@ -18022,33 +18056,53 @@
    "away": "FC Slovan Liberec",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    1.5683,
-    4.5716,
-    6.9629
+    1.5886,
+    4.4407,
+    6.8812
    ],
    "ou": [
     2.5,
     [
-     1.859,
-     2.1641
+     1.9209,
+     2.0859
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.019,
-   "ou_spread": 0.0262,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0152,
+   "ou_spread": 0.0277,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5043,
-     "NO|No": 0.4957
+     "YES|Yes": 0.5019,
+     "NO|No": 0.4981
     },
     "Half-time result": {
-     "HOME|Slavia Prague": 0.4608,
-     "DRAW|Draw": 0.3873,
-     "AWAY|Slovan Liberec": 0.152
+     "HOME|Slavia Prague": 0.4598,
+     "DRAW|Draw": 0.3918,
+     "AWAY|Slovan Liberec": 0.1484
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Slavia Prague / Yes": 0.2625,
+     "DRAW_YES|Draw / Yes": 0.1602,
+     "AWAY_YES|Slovan Liberec / Yes": 0.0698,
+     "HOME_NO|Slavia Prague / No": 0.3667,
+     "DRAW_NO|Draw / No": 0.0634,
+     "AWAY_NO|Slovan Liberec / No": 0.0773
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0753,
+     "OVER|Over 0.5 goals": 0.9247
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6919,
-     "OVER|Over 3.5 goals": 0.3081
+     "UNDER|Under 3.5 goals": 0.7037,
+     "OVER|Over 3.5 goals": 0.2963
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.29,
+     "OVER|Over 0.5 goals": 0.71
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.6521,
+     "OVER|Over 1.5 goals": 0.3479
     }
    }
   },
@@ -18059,20 +18113,20 @@
    "away": "NK Varaždin",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    2.5733,
-    3.4432,
-    3.1156
+    2.6173,
+    3.4073,
+    3.0822
    ],
    "ou": [
     2.5,
     [
-     2.1245,
-     1.8893
+     2.1158,
+     1.8962
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0122,
-   "ou_spread": 0.0267,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0173,
+   "ou_spread": 0.0221,
    "markets": {
     "Half-time result": {
      "HOME|Osijek": 0.3044,
@@ -18080,12 +18134,8 @@
      "AWAY|Varaždin": 0.2663
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7396,
-     "OVER|Over 3.5 goals": 0.2604
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8892,
-     "OVER|Over 4.5 goals": 0.1108
+     "UNDER|Under 3.5 goals": 0.7402,
+     "OVER|Over 3.5 goals": 0.2598
     }
    }
   },
@@ -18096,9 +18146,9 @@
    "away": "DAC Dunajská Streda",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    2.2903,
-    4.0089,
-    3.1854
+    2.2694,
+    3.9895,
+    3.2394
    ],
    "ou": [
     2.5,
@@ -18107,21 +18157,17 @@
      2.502
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0227,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0158,
    "ou_spread": 0.0287,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6202,
-     "NO|No": 0.3798
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6285,
-     "OVER|Over 3.5 goals": 0.3715
+     "YES|Yes": 0.6207,
+     "NO|No": 0.3793
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6045,
-     "OVER|Over 1.5 goals": 0.3955
+     "UNDER|Under 1.5 goals": 0.6052,
+     "OVER|Over 1.5 goals": 0.3948
     }
    }
   },
@@ -18372,24 +18418,24 @@
    "away": "Olympiakos Nicosia",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    2.5014,
-    3.4598,
-    3.2134
+    2.5188,
+    3.4617,
+    3.1835
    ],
    "ou": [
     2.5,
     [
-     2.1862,
-     1.843
+     2.1811,
+     1.8466
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0207,
-   "ou_spread": 0.0292,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0249,
+   "ou_spread": 0.0253,
    "markets": {
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7552,
-     "OVER|Over 3.5 goals": 0.2448
+     "UNDER|Under 3.5 goals": 0.7546,
+     "OVER|Over 3.5 goals": 0.2454
     }
    }
   },
@@ -18400,45 +18446,29 @@
    "away": "Aris Limassol",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    3.2719,
-    3.7016,
-    2.3573
+    3.2233,
+    3.4733,
+    2.4885
    ],
    "ou": [
     2.5,
     [
-     1.9703,
-     2.0306
+     2.2044,
+     1.8303
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.019,
-   "ou_spread": 0.0181,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0168,
+   "ou_spread": 0.0268,
    "markets": {
     "Half-time result": {
-     "HOME|Apollon Limassol": 0.2576,
-     "DRAW|Draw": 0.4157,
-     "AWAY|Aris Limassol": 0.3267
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0672,
-     "OVER|Over 0.5 goals": 0.9328
+     "HOME|Apollon Limassol": 0.2532,
+     "DRAW|Draw": 0.4366,
+     "AWAY|Aris Limassol": 0.3102
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2452,
-     "OVER|Over 1.5 goals": 0.7548
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7082,
-     "OVER|Over 3.5 goals": 0.2918
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8613,
-     "OVER|Over 4.5 goals": 0.1387
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9423,
-     "OVER|Over 5.5 goals": 0.0577
+     "UNDER|Under 1.5 goals": 0.3012,
+     "OVER|Over 1.5 goals": 0.6988
     }
    }
   },
@@ -18464,24 +18494,24 @@
    "away": "Catania",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    3.2325,
-    3.5871,
-    2.428
+    3.4097,
+    3.46,
+    2.3941
    ],
    "ou": [
     2.5,
     [
-     1.9563,
-     2.0457
+     1.9494,
+     2.0533
     ]
    ],
-   "fetched_utc": "2026-12-13T15:28:49+00:00",
-   "x12_spread": 0.0241,
-   "ou_spread": 0.0289,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0299,
+   "ou_spread": 0.0308,
    "markets": {
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7073,
-     "OVER|Over 3.5 goals": 0.2927
+     "UNDER|Under 3.5 goals": 0.7126,
+     "OVER|Over 3.5 goals": 0.2874
     }
    }
   },
@@ -18492,25 +18522,17 @@
    "away": "S.S. Monopoli 1966",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    2.1399,
-    3.3838,
-    4.2164
+    2.2523,
+    3.2828,
+    3.9777
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0278,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0276,
    "markets": {
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1088,
-     "OVER|Over 0.5 goals": 0.8912
-    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.807,
-     "OVER|Over 3.5 goals": 0.193
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9168,
-     "OVER|Over 4.5 goals": 0.0832
+     "UNDER|Under 3.5 goals": 0.8054,
+     "OVER|Over 3.5 goals": 0.1946
     }
    }
   },
@@ -18521,36 +18543,24 @@
    "away": "Grosseto",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    1.3637,
-    6.193,
-    9.5021
+    1.3574,
+    6.1756,
+    9.8646
    ],
    "ou": [
     2.5,
     [
-     1.4604,
-     3.1721
+     1.4777,
+     3.0933
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0217,
-   "ou_spread": 0.0282,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.022,
+   "ou_spread": 0.0321,
    "markets": {
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1448,
-     "OVER|Over 1.5 goals": 0.8552
-    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5337,
-     "OVER|Over 3.5 goals": 0.4663
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8632,
-     "OVER|Over 5.5 goals": 0.1368
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9393,
-     "OVER|Over 6.5 goals": 0.0607
+     "UNDER|Under 3.5 goals": 0.544,
+     "OVER|Over 3.5 goals": 0.456
     }
    }
   },
@@ -18561,20 +18571,26 @@
    "away": "Guidonia",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    1.5033,
-    4.7246,
-    8.1215
+    1.5648,
+    4.4682,
+    7.2929
    ],
    "ou": [
     2.5,
     [
-     1.851,
-     2.1751
+     1.8788,
+     2.1379
     ]
    ],
-   "fetched_utc": "2026-12-13T15:28:49+00:00",
-   "x12_spread": 0.018,
-   "ou_spread": 0.0383
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0325,
+   "ou_spread": 0.0349,
+   "markets": {
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2312,
+     "OVER|Over 1.5 goals": 0.7688
+    }
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -18583,72 +18599,41 @@
    "away": "Pescara",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    2.9264,
-    3.4814,
-    2.6951
+    2.8588,
+    3.4603,
+    2.7685
    ],
-   "ou": [
-    2.5,
-    [
-     1.8592,
-     2.1639
-    ]
-   ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0138,
-   "ou_spread": 0.0344,
+   "ou": null,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0105,
    "markets": {
     "Winner and both teams to score": {
-     "HOME_YES|Reggiana / Yes": 0.1742,
-     "DRAW_YES|Draw / Yes": 0.2153,
-     "AWAY_YES|Pescara / Yes": 0.1889,
-     "HOME_NO|Reggiana / No": 0.1699,
-     "DRAW_NO|Draw / No": 0.0628,
-     "AWAY_NO|Pescara / No": 0.1889
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Reggiana / over 1.5 goals": 0.2624,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2151,
-     "AWAY_OVER|Pescara / over 1.5 goals": 0.2916,
-     "HOME_UNDER|Reggiana / under 1.5 goals": 0.0788,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0627,
-     "AWAY_UNDER|Pescara / under 1.5 goals": 0.0895
+     "HOME_YES|Reggiana / Yes": 0.1869,
+     "DRAW_YES|Draw / Yes": 0.2171,
+     "AWAY_YES|Pescara / Yes": 0.1905,
+     "HOME_NO|Reggiana / No": 0.1714,
+     "DRAW_NO|Draw / No": 0.061,
+     "AWAY_NO|Pescara / No": 0.1731
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Reggiana / over 2.5 goals": 0.2112,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0874,
-     "AWAY_OVER|Pescara / over 2.5 goals": 0.2334,
-     "HOME_UNDER|Reggiana / under 2.5 goals": 0.1295,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1919,
-     "AWAY_UNDER|Pescara / under 2.5 goals": 0.1465
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Reggiana / over 3.5 goals": 0.1082,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0885,
-     "AWAY_OVER|Pescara / over 3.5 goals": 0.1263,
-     "HOME_UNDER|Reggiana / under 3.5 goals": 0.2314,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1941,
-     "AWAY_UNDER|Pescara / under 3.5 goals": 0.2515
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Reggiana / over 4.5 goals": 0.0698,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.017,
-     "AWAY_OVER|Pescara / over 4.5 goals": 0.0764,
-     "HOME_UNDER|Reggiana / under 4.5 goals": 0.2773,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2573,
-     "AWAY_UNDER|Pescara / under 4.5 goals": 0.3022
+     "HOME_OVER|Reggiana / over 2.5 goals": 0.2223,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0897,
+     "AWAY_OVER|Pescara / over 2.5 goals": 0.2305,
+     "HOME_UNDER|Reggiana / under 2.5 goals": 0.1284,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1965,
+     "AWAY_UNDER|Pescara / under 2.5 goals": 0.1325
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0656,
      "OVER|Over 0.5 goals": 0.9344
     },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8456,
-     "OVER|Over 4.5 goals": 0.1544
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2144,
+     "OVER|Over 1.5 goals": 0.7856
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9316,
-     "OVER|Over 5.5 goals": 0.0684
+     "UNDER|Under 5.5 goals": 0.9219,
+     "OVER|Over 5.5 goals": 0.0781
     }
    }
   },
@@ -18659,17 +18644,22 @@
    "away": "FC Vado",
    "kickoff_utc": "2026-12-13T16:30:00Z",
    "x12": [
-    2.5851,
-    3.4791,
-    3.07
+    2.341,
+    3.4683,
+    3.5149
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0207,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0332,
    "markets": {
+    "Half-time result": {
+     "HOME|Vis Pesaro": 0.3261,
+     "DRAW|Draw": 0.4243,
+     "AWAY|FC Vado": 0.2496
+    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7239,
-     "OVER|Over 3.5 goals": 0.2761
+     "UNDER|Under 3.5 goals": 0.7232,
+     "OVER|Over 3.5 goals": 0.2768
     }
    }
   },
@@ -18801,46 +18791,13 @@
    "away": "Sporting San Jose FC",
    "kickoff_utc": "2026-12-13T17:00:00Z",
    "x12": [
-    2.2126,
-    3.3035,
-    4.0761
+    2.2635,
+    3.2454,
+    3.9988
    ],
-   "ou": [
-    2.5,
-    [
-     2.2102,
-     1.8263
-    ]
-   ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0151,
-   "ou_spread": 0.0287,
-   "markets": {
-    "Winner and both teams to score": {
-     "HOME_YES|C.S. Cartaginés / Yes": 0.1995,
-     "DRAW_YES|Draw / Yes": 0.2103,
-     "AWAY_YES|Sporting San Jose FC / Yes": 0.1029,
-     "HOME_NO|C.S. Cartaginés / No": 0.2521,
-     "DRAW_NO|Draw / No": 0.0987,
-     "AWAY_NO|Sporting San Jose FC / No": 0.1364
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|C.S. Cartaginés / over 1.5 goals": 0.3297,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2089,
-     "AWAY_OVER|Sporting San Jose FC / over 1.5 goals": 0.1581,
-     "HOME_UNDER|C.S. Cartaginés / under 1.5 goals": 0.1221,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.1022,
-     "AWAY_UNDER|Sporting San Jose FC / under 1.5 goals": 0.0789
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|C.S. Cartaginés / over 2.5 goals": 0.254,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0647,
-     "AWAY_OVER|Sporting San Jose FC / over 2.5 goals": 0.1217,
-     "HOME_UNDER|C.S. Cartaginés / under 2.5 goals": 0.201,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2385,
-     "AWAY_UNDER|Sporting San Jose FC / under 2.5 goals": 0.1202
-    }
-   }
+   "ou": null,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0277
   },
   {
    "source": "Smarkets (borsa)",
@@ -18849,9 +18806,9 @@
    "away": "Catanzaro",
    "kickoff_utc": "2026-12-13T18:30:00Z",
    "x12": [
-    1.5497,
-    4.7129,
-    7.015
+    1.543,
+    4.7228,
+    7.1345
    ],
    "ou": [
     2.5,
@@ -18860,29 +18817,29 @@
      2.1902
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0091,
    "ou_spread": 0.0237,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5099,
-     "NO|No": 0.4901
+     "YES|Yes": 0.5098,
+     "NO|No": 0.4902
     },
     "Half-time result": {
-     "HOME|Modena FC 2018": 0.4691,
-     "DRAW|Draw": 0.3805,
-     "AWAY|Catanzaro": 0.1504
+     "HOME|Modena FC 2018": 0.4703,
+     "DRAW|Draw": 0.3797,
+     "AWAY|Catanzaro": 0.1501
     },
     "Winner and both teams to score": {
-     "HOME_YES|Modena FC 2018 / Yes": 0.2764,
-     "DRAW_YES|Draw / Yes": 0.1582,
-     "AWAY_YES|Catanzaro / Yes": 0.0734,
-     "HOME_NO|Modena FC 2018 / No": 0.3615,
-     "DRAW_NO|Draw / No": 0.0595,
-     "AWAY_NO|Catanzaro / No": 0.0708
+     "HOME_YES|Modena FC 2018 / Yes": 0.2809,
+     "DRAW_YES|Draw / Yes": 0.1551,
+     "AWAY_YES|Catanzaro / Yes": 0.0737,
+     "HOME_NO|Modena FC 2018 / No": 0.3626,
+     "DRAW_NO|Draw / No": 0.0567,
+     "AWAY_NO|Catanzaro / No": 0.071
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Modena FC 2018 / over 2.5 goals": 0.4116,
+     "HOME_OVER|Modena FC 2018 / over 2.5 goals": 0.4117,
      "DRAW_OVER|Draw / over 2.5 goals": 0.0521,
      "AWAY_OVER|Catanzaro / over 2.5 goals": 0.0795,
      "HOME_UNDER|Modena FC 2018 / under 2.5 goals": 0.2331,
@@ -18893,9 +18850,13 @@
      "UNDER|Under 0.5 goals": 0.0585,
      "OVER|Over 0.5 goals": 0.9415
     },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2213,
+     "OVER|Over 1.5 goals": 0.7787
+    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6875,
-     "OVER|Over 3.5 goals": 0.3125
+     "UNDER|Under 3.5 goals": 0.6896,
+     "OVER|Over 3.5 goals": 0.3104
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8431,
@@ -18914,9 +18875,9 @@
    "away": "AFC UTA Arad",
    "kickoff_utc": "2026-12-13T18:30:00Z",
    "x12": [
-    1.683,
-    4.2052,
-    5.9513
+    1.6801,
+    4.1853,
+    6.0287
    ],
    "ou": [
     2.5,
@@ -18925,13 +18886,13 @@
      2.0698
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0142,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0113,
    "ou_spread": 0.024,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5138,
-     "NO|No": 0.4862
+     "YES|Yes": 0.5131,
+     "NO|No": 0.4869
     },
     "Half-time result": {
      "HOME|Rapid Bucuresti": 0.4335,
@@ -18955,8 +18916,12 @@
      "OVER|Over 0.5 goals": 0.9297
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2387,
-     "OVER|Over 1.5 goals": 0.7613
+     "UNDER|Under 1.5 goals": 0.2381,
+     "OVER|Over 1.5 goals": 0.7619
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7092,
+     "OVER|Over 3.5 goals": 0.2908
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8552,
@@ -18975,76 +18940,88 @@
    "away": "Cambuur Leeuwarden",
    "kickoff_utc": "2026-12-13T19:00:00Z",
    "x12": [
-    1.3096,
-    7.0955,
-    10.4741
+    1.3111,
+    7.1734,
+    10.2162
    ],
    "ou": [
     2.5,
     [
-     1.2986,
-     4.3492
+     1.2948,
+     4.3919
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0116,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0078,
    "ou_spread": 0.0298,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6235,
-     "NO|No": 0.3765
+     "YES|Yes": 0.6236,
+     "NO|No": 0.3764
     },
     "Half-time/full-time": {
-     "HOME_HOME|Ajax / Ajax": 0.5304,
+     "HOME_HOME|Ajax / Ajax": 0.5315,
      "HOME_AWAY|Ajax / Cambuur Leeuwarden": 0.013,
-     "HOME_DRAW|Ajax / Draw": 0.0377,
-     "AWAY_HOME|Cambuur Leeuwarden / Ajax": 0.0442,
-     "AWAY_AWAY|Cambuur Leeuwarden / Cambuur Leeuwarden": 0.0573,
-     "AWAY_DRAW|Cambuur Leeuwarden / Draw": 0.0358,
-     "DRAW_HOME|Draw / Ajax": 0.1756,
-     "DRAW_AWAY|Draw / Cambuur Leeuwarden": 0.0358,
-     "DRAW_DRAW|Draw / Draw": 0.07
+     "HOME_DRAW|Ajax / Draw": 0.0376,
+     "AWAY_HOME|Cambuur Leeuwarden / Ajax": 0.0441,
+     "AWAY_AWAY|Cambuur Leeuwarden / Cambuur Leeuwarden": 0.0572,
+     "AWAY_DRAW|Cambuur Leeuwarden / Draw": 0.0342,
+     "DRAW_HOME|Draw / Ajax": 0.1778,
+     "DRAW_AWAY|Draw / Cambuur Leeuwarden": 0.0357,
+     "DRAW_DRAW|Draw / Draw": 0.0689
     },
     "Half-time result": {
-     "HOME|Ajax": 0.5805,
-     "DRAW|Draw": 0.2874,
-     "AWAY|Cambuur Leeuwarden": 0.1322
+     "HOME|Ajax": 0.5829,
+     "DRAW|Draw": 0.2837,
+     "AWAY|Cambuur Leeuwarden": 0.1335
     },
     "Winner and both teams to score": {
-     "HOME_YES|Ajax / Yes": 0.4343,
-     "DRAW_YES|Draw / Yes": 0.1211,
-     "AWAY_YES|Cambuur Leeuwarden / Yes": 0.0642,
-     "HOME_NO|Ajax / No": 0.3355,
-     "DRAW_NO|Draw / No": 0.0172,
-     "AWAY_NO|Cambuur Leeuwarden / No": 0.0277
+     "HOME_YES|Ajax / Yes": 0.4364,
+     "DRAW_YES|Draw / Yes": 0.1229,
+     "AWAY_YES|Cambuur Leeuwarden / Yes": 0.0632,
+     "HOME_NO|Ajax / No": 0.3308,
+     "DRAW_NO|Draw / No": 0.0163,
+     "AWAY_NO|Cambuur Leeuwarden / No": 0.0305
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Ajax / Yes": 0.1153,
+     "DRAW_YES|Draw / Yes": 0.1254,
+     "AWAY_YES|Cambuur Leeuwarden / Yes": 0.0325,
+     "HOME_NO|Ajax / No": 0.464,
+     "DRAW_NO|Draw / No": 0.1614,
+     "AWAY_NO|Cambuur Leeuwarden / No": 0.1013
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.5068,
+     "EVEN|Even": 0.4932
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Ajax / over 2.5 goals": 0.6314,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0694,
-     "AWAY_OVER|Cambuur Leeuwarden / over 2.5 goals": 0.0703,
-     "HOME_UNDER|Ajax / under 2.5 goals": 0.1314,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.0713,
-     "AWAY_UNDER|Cambuur Leeuwarden / under 2.5 goals": 0.0261
+     "HOME_OVER|Ajax / over 2.5 goals": 0.6309,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0698,
+     "AWAY_OVER|Cambuur Leeuwarden / over 2.5 goals": 0.0708,
+     "HOME_UNDER|Ajax / under 2.5 goals": 0.1321,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.0718,
+     "AWAY_UNDER|Cambuur Leeuwarden / under 2.5 goals": 0.0246
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.0912,
-     "OVER|Over 1.5 goals": 0.9088
+     "UNDER|Under 1.5 goals": 0.089,
+     "OVER|Over 1.5 goals": 0.911
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.4279,
-     "OVER|Over 3.5 goals": 0.5721
+     "UNDER|Under 3.5 goals": 0.4311,
+     "OVER|Over 3.5 goals": 0.5689
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6294,
-     "OVER|Over 4.5 goals": 0.3706
+     "UNDER|Under 4.5 goals": 0.6286,
+     "OVER|Over 4.5 goals": 0.3714
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.788,
-     "OVER|Over 5.5 goals": 0.212
+     "UNDER|Under 5.5 goals": 0.7847,
+     "OVER|Over 5.5 goals": 0.2153
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.8923,
-     "OVER|Over 6.5 goals": 0.1077
+     "UNDER|Under 6.5 goals": 0.8909,
+     "OVER|Over 6.5 goals": 0.1091
     },
     "First half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1641,
@@ -19082,9 +19059,9 @@
    "away": "Osasuna",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    1.1424,
-    11.9491,
-    24.4247
+    1.1443,
+    11.7369,
+    24.4651
    ],
    "ou": [
     2.5,
@@ -19093,26 +19070,38 @@
      4.0969
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0076,
    "ou_spread": 0.0289,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4612,
-     "NO|No": 0.5388
+     "YES|Yes": 0.4614,
+     "NO|No": 0.5386
     },
     "Half-time result": {
-     "HOME|Real Madrid": 0.6818,
-     "DRAW|Draw": 0.2506,
-     "AWAY|Osasuna": 0.0676
+     "HOME|Real Madrid": 0.6809,
+     "DRAW|Draw": 0.2503,
+     "AWAY|Osasuna": 0.0689
     },
     "Winner and both teams to score": {
-     "HOME_YES|Real Madrid / Yes": 0.3736,
-     "DRAW_YES|Draw / Yes": 0.0653,
+     "HOME_YES|Real Madrid / Yes": 0.3719,
+     "DRAW_YES|Draw / Yes": 0.0674,
      "AWAY_YES|Osasuna / Yes": 0.0232,
-     "HOME_NO|Real Madrid / No": 0.503,
+     "HOME_NO|Real Madrid / No": 0.5026,
      "DRAW_NO|Draw / No": 0.0182,
      "AWAY_NO|Osasuna / No": 0.0167
+    },
+    "First half winner and both teams to score": {
+     "HOME_YES|Real Madrid / Yes": 0.0951,
+     "DRAW_YES|Draw / Yes": 0.0876,
+     "AWAY_YES|Osasuna / Yes": 0.0126,
+     "HOME_NO|Real Madrid / No": 0.5833,
+     "DRAW_NO|Draw / No": 0.1668,
+     "AWAY_NO|Osasuna / No": 0.0545
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1971,
+     "NO|No": 0.8029
     },
     "Odd or even score": {
      "ODD|Odd": 0.5112,
@@ -19135,11 +19124,11 @@
      "AWAY_UNDER|Osasuna / under 2.5 goals": 0.0149
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Real Madrid / over 3.5 goals": 0.5052,
+     "HOME_OVER|Real Madrid / over 3.5 goals": 0.5035,
      "DRAW_OVER|Draw / over 3.5 goals": 0.0286,
-     "AWAY_OVER|Osasuna / over 3.5 goals": 0.0108,
-     "HOME_UNDER|Real Madrid / under 3.5 goals": 0.3689,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.0554,
+     "AWAY_OVER|Osasuna / over 3.5 goals": 0.0112,
+     "HOME_UNDER|Real Madrid / under 3.5 goals": 0.3692,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0564,
      "AWAY_UNDER|Osasuna / under 3.5 goals": 0.031
     },
     "Over/under 0.5": {
@@ -19147,44 +19136,32 @@
      "OVER|Over 0.5 goals": 0.9824
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.0967,
-     "OVER|Over 1.5 goals": 0.9033
+     "UNDER|Under 1.5 goals": 0.0959,
+     "OVER|Over 1.5 goals": 0.9041
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.4559,
-     "OVER|Over 3.5 goals": 0.5441
+     "UNDER|Under 3.5 goals": 0.4537,
+     "OVER|Over 3.5 goals": 0.5463
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6523,
-     "OVER|Over 4.5 goals": 0.3477
+     "UNDER|Under 4.5 goals": 0.6515,
+     "OVER|Over 4.5 goals": 0.3485
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.805,
-     "OVER|Over 5.5 goals": 0.195
+     "UNDER|Under 5.5 goals": 0.8043,
+     "OVER|Over 5.5 goals": 0.1957
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9027,
-     "OVER|Over 6.5 goals": 0.0973
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|Real Madrid / Yes": 0.0951,
-     "DRAW_YES|Draw / Yes": 0.0876,
-     "AWAY_YES|Osasuna / Yes": 0.0126,
-     "HOME_NO|Real Madrid / No": 0.5833,
-     "DRAW_NO|Draw / No": 0.1668,
-     "AWAY_NO|Osasuna / No": 0.0545
-    },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.1971,
-     "NO|No": 0.8029
+     "UNDER|Under 6.5 goals": 0.9004,
+     "OVER|Over 6.5 goals": 0.0996
     },
     "First half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1705,
      "OVER|Over 0.5 goals": 0.8295
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4762,
-     "OVER|Over 1.5 goals": 0.5238
+     "UNDER|Under 1.5 goals": 0.4737,
+     "OVER|Over 1.5 goals": 0.5263
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.7437,
@@ -19199,77 +19176,51 @@
    "away": "AC Milan",
    "kickoff_utc": "2026-12-13T19:45:00Z",
    "x12": [
-    2.311,
-    3.5762,
-    3.4762
+    2.3321,
+    3.578,
+    3.4279
    ],
    "ou": [
     2.5,
     [
-     1.8283,
-     2.2073
+     1.8126,
+     2.2307
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0042,
-   "ou_spread": 0.0205,
+   "ou_spread": 0.0159,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5957,
-     "NO|No": 0.4043
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0619,
-     "OVER|Over 0.5 goals": 0.9381
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.216,
-     "OVER|Over 1.5 goals": 0.784
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6781,
-     "OVER|Over 3.5 goals": 0.3219
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8406,
-     "OVER|Over 4.5 goals": 0.1594
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9293,
-     "OVER|Over 5.5 goals": 0.0707
+     "YES|Yes": 0.5976,
+     "NO|No": 0.4024
     },
     "Half-time/full-time": {
-     "HOME_HOME|Napoli / Napoli": 0.2551,
-     "HOME_AWAY|Napoli / AC Milan": 0.0228,
-     "HOME_DRAW|Napoli / Draw": 0.0615,
-     "AWAY_HOME|AC Milan / Napoli": 0.0304,
-     "AWAY_AWAY|Milan / Milan": 0.1595,
-     "AWAY_DRAW|Milan / Draw": 0.0587,
-     "DRAW_HOME|Draw / Napoli": 0.1507,
-     "DRAW_AWAY|Draw / Milan": 0.1058,
-     "DRAW_DRAW|Draw / Draw": 0.1555
+     "HOME_HOME|Napoli / Napoli": 0.2542,
+     "HOME_AWAY|Napoli / AC Milan": 0.0227,
+     "HOME_DRAW|Napoli / Draw": 0.0622,
+     "AWAY_HOME|AC Milan / Napoli": 0.0309,
+     "AWAY_AWAY|Milan / Milan": 0.1613,
+     "AWAY_DRAW|Milan / Draw": 0.0592,
+     "DRAW_HOME|Draw / Napoli": 0.1502,
+     "DRAW_AWAY|Draw / Milan": 0.1066,
+     "DRAW_DRAW|Draw / Draw": 0.1527
     },
     "Second half result": {
-     "HOME|Napoli": 0.3726,
-     "DRAW|Draw": 0.3517,
-     "AWAY|Milan": 0.2758
+     "HOME|Napoli": 0.3705,
+     "DRAW|Draw": 0.3525,
+     "AWAY|Milan": 0.277
     },
     "Half-time result": {
-     "HOME|Napoli": 0.3372,
-     "DRAW|Draw": 0.4122,
-     "AWAY|Milan": 0.2505
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.5416,
-     "NO_YES|No / Yes": 0.2321,
-     "YES_NO|Yes / No": 0.1566,
-     "YES_YES|Yes / Yes": 0.0697
+     "HOME|Napoli": 0.3383,
+     "DRAW|Draw": 0.4125,
+     "AWAY|Milan": 0.2491
     },
     "Winner and both teams to score": {
-     "HOME_YES|Napoli / Yes": 0.2271,
-     "DRAW_YES|Draw / Yes": 0.2126,
+     "HOME_YES|Napoli / Yes": 0.2247,
+     "DRAW_YES|Draw / Yes": 0.2172,
      "AWAY_YES|Milan / Yes": 0.1562,
-     "HOME_NO|Napoli / No": 0.2082,
+     "HOME_NO|Napoli / No": 0.2059,
      "DRAW_NO|Draw / No": 0.0627,
      "AWAY_NO|Milan / No": 0.1334
     },
@@ -19286,95 +19237,106 @@
      "NO|No": 0.6956
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4894,
-     "EVEN|Even": 0.5106
+     "ODD|Odd": 0.4887,
+     "EVEN|Even": 0.5113
     },
     "First half odd or even score": {
-     "ODD|Odd": 0.4671,
-     "EVEN|Even": 0.5329
-    },
-    "Highest scoring half": {
-     "FIRST_HALF|First Half": 0.2948,
-     "EQUAL|Equal": 0.2605,
-     "SECOND_HALF|Second Half": 0.4447
+     "ODD|Odd": 0.467,
+     "EVEN|Even": 0.533
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.2185,
-     "RANGE|2 - 3": 0.4584,
-     "RANGE|4 - 6": 0.2977,
-     "RANGE|7 or more goals": 0.0253
+     "RANGE|0 - 1": 0.2168,
+     "RANGE|2 - 3": 0.4572,
+     "RANGE|4 - 6": 0.3006,
+     "RANGE|7 or more goals": 0.0254
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Napoli / over 1.5 goals": 0.3433,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2108,
-     "AWAY_OVER|Milan / over 1.5 goals": 0.2247,
-     "HOME_UNDER|Napoli / under 1.5 goals": 0.0899,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.063,
-     "AWAY_UNDER|Milan / under 1.5 goals": 0.0682
+     "HOME_OVER|Napoli / over 1.5 goals": 0.3416,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2111,
+     "AWAY_OVER|Milan / over 1.5 goals": 0.2274,
+     "HOME_UNDER|Napoli / under 1.5 goals": 0.09,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0616,
+     "AWAY_UNDER|Milan / under 1.5 goals": 0.0683
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Napoli / over 2.5 goals": 0.2765,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0872,
-     "AWAY_OVER|Milan / over 2.5 goals": 0.1827,
-     "HOME_UNDER|Napoli / under 2.5 goals": 0.1556,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1897,
-     "AWAY_UNDER|Milan / under 2.5 goals": 0.1084
+     "HOME_OVER|Napoli / over 2.5 goals": 0.2775,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.087,
+     "AWAY_OVER|Milan / over 2.5 goals": 0.185,
+     "HOME_UNDER|Napoli / under 2.5 goals": 0.1514,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1904,
+     "AWAY_UNDER|Milan / under 2.5 goals": 0.1087
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Napoli / over 3.5 goals": 0.1468,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0866,
-     "AWAY_OVER|Milan / over 3.5 goals": 0.0912,
-     "HOME_UNDER|Napoli / under 3.5 goals": 0.2824,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1897,
-     "AWAY_UNDER|Milan / under 3.5 goals": 0.2034
+     "HOME_OVER|Napoli / over 3.5 goals": 0.147,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0868,
+     "AWAY_OVER|Milan / over 3.5 goals": 0.0932,
+     "HOME_UNDER|Napoli / under 3.5 goals": 0.281,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1883,
+     "AWAY_UNDER|Milan / under 3.5 goals": 0.2037
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Napoli / over 4.5 goals": 0.0894,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0179,
-     "AWAY_OVER|Milan / over 4.5 goals": 0.0549,
-     "HOME_UNDER|Napoli / under 4.5 goals": 0.344,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2567,
-     "AWAY_UNDER|Milan / under 4.5 goals": 0.2371
+     "HOME_OVER|Napoli / over 4.5 goals": 0.09,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.018,
+     "AWAY_OVER|Milan / over 4.5 goals": 0.0553,
+     "HOME_UNDER|Napoli / under 4.5 goals": 0.3427,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2553,
+     "AWAY_UNDER|Milan / under 4.5 goals": 0.2387
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4678,
-     "YES_UNDER|Yes / Under": 0.1304,
-     "NO_OVER|No / Over": 0.0754,
-     "NO_UNDER|No / Under": 0.3263
+     "YES_OVER|Yes / Over": 0.4665,
+     "YES_UNDER|Yes / Under": 0.1306,
+     "NO_OVER|No / Over": 0.0763,
+     "NO_UNDER|No / Under": 0.3265
     },
-    "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.2929,
-     "YES_UNDER|Yes / Under": 0.2973,
-     "NO_OVER|No / Over": 0.0317,
-     "NO_UNDER|No / Under": 0.3781
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0611,
+     "OVER|Over 0.5 goals": 0.9389
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.216,
+     "OVER|Over 1.5 goals": 0.784
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6758,
+     "OVER|Over 3.5 goals": 0.3242
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8406,
+     "OVER|Over 4.5 goals": 0.1594
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9293,
+     "OVER|Over 5.5 goals": 0.0707
     },
     "Over/under 6.5": {
      "UNDER|Under 6.5 goals": 0.9735,
      "OVER|Over 6.5 goals": 0.0265
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2866,
-     "OVER|Over 0.5 goals": 0.7134
+     "UNDER|Under 0.5 goals": 0.2844,
+     "OVER|Over 0.5 goals": 0.7156
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6414,
-     "OVER|Over 1.5 goals": 0.3586
+     "UNDER|Under 1.5 goals": 0.6406,
+     "OVER|Over 1.5 goals": 0.3594
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8689,
-     "OVER|Over 2.5 goals": 0.1311
+     "UNDER|Under 2.5 goals": 0.8659,
+     "OVER|Over 2.5 goals": 0.1341
     },
     "Second half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1971,
      "OVER|Over 0.5 goals": 0.8029
     },
-    "Second half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.5287,
-     "OVER|Over 1.5 goals": 0.4713
-    },
     "Second half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.789,
      "OVER|Over 2.5 goals": 0.211
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.5392,
+     "NO_YES|No / Yes": 0.2329,
+     "YES_NO|Yes / No": 0.1586,
+     "YES_YES|Yes / Yes": 0.0692
     }
    }
   },
@@ -19385,75 +19347,115 @@
    "away": "Man Utd",
    "kickoff_utc": "2026-12-13T19:00:00Z",
    "x12": [
-    3.4253,
-    3.9754,
-    2.1905
+    3.4181,
+    3.9466,
+    2.2024
    ],
    "ou": [
     2.5,
     [
-     1.5629,
-     2.7766
+     1.5535,
+     2.8068
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0042,
-   "ou_spread": 0.0286,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0086,
+   "ou_spread": 0.029,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6584,
-     "NO|No": 0.3416
-    },
-    "Half-time/full-time": {
-     "HOME_HOME|Crystal Palace / Crystal Palace": 0.166,
-     "HOME_AWAY|Crystal Palace / Man Utd": 0.0414,
-     "HOME_DRAW|Crystal Palace / Draw": 0.0637,
-     "AWAY_HOME|Man Utd / Crystal Palace": 0.0315,
-     "AWAY_AWAY|Man Utd / Man Utd": 0.2703,
-     "AWAY_DRAW|Man Utd / Draw": 0.0628,
-     "DRAW_HOME|Draw / Crystal Palace": 0.0983,
-     "DRAW_AWAY|Draw / Man Utd": 0.141,
-     "DRAW_DRAW|Draw / Draw": 0.1249
-    },
-    "Second half result": {
-     "HOME|Crystal Palace": 0.2891,
-     "DRAW|Draw": 0.3174,
-     "AWAY|Man Utd": 0.3934
-    },
-    "Half-time result": {
-     "HOME|Crystal Palace": 0.2667,
-     "DRAW|Draw": 0.3748,
-     "AWAY|Man Utd": 0.3585
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.4906,
-     "NO_YES|No / Yes": 0.249,
-     "YES_NO|Yes / No": 0.1662,
-     "YES_YES|Yes / Yes": 0.0941
+     "YES|Yes": 0.6591,
+     "NO|No": 0.3409
     },
     "Winner and both teams to score": {
-     "HOME_YES|Crystal Palace / Yes": 0.179,
-     "DRAW_YES|Draw / Yes": 0.209,
-     "AWAY_YES|Man Utd / Yes": 0.2656,
-     "HOME_NO|Crystal Palace / No": 0.1153,
-     "DRAW_NO|Draw / No": 0.0419,
-     "AWAY_NO|Man Utd / No": 0.1892
+     "HOME_YES|Crystal Palace / Yes": 0.1779,
+     "DRAW_YES|Draw / Yes": 0.212,
+     "AWAY_YES|Man Utd / Yes": 0.2675,
+     "HOME_NO|Crystal Palace / No": 0.1146,
+     "DRAW_NO|Draw / No": 0.0401,
+     "AWAY_NO|Man Utd / No": 0.188
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Crystal Palace / over 1.5 goals": 0.2423,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2119,
+     "AWAY_OVER|Man Utd / over 1.5 goals": 0.3875,
+     "HOME_UNDER|Crystal Palace / under 1.5 goals": 0.0519,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.039,
+     "AWAY_UNDER|Man Utd / under 1.5 goals": 0.0675
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Crystal Palace / over 2.5 goals": 0.2101,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.1016,
+     "AWAY_OVER|Man Utd / over 2.5 goals": 0.3307,
+     "HOME_UNDER|Crystal Palace / under 2.5 goals": 0.0852,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1491,
+     "AWAY_UNDER|Man Utd / under 2.5 goals": 0.1232
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0416,
+     "OVER|Over 0.5 goals": 0.9584
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1568,
+     "OVER|Over 1.5 goals": 0.8432
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.578,
+     "OVER|Over 3.5 goals": 0.422
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.7649,
+     "OVER|Over 4.5 goals": 0.2351
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8843,
+     "OVER|Over 5.5 goals": 0.1157
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9499,
+     "OVER|Over 6.5 goals": 0.0501
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Crystal Palace / Crystal Palace": 0.1662,
+     "HOME_AWAY|Crystal Palace / Man Utd": 0.0405,
+     "HOME_DRAW|Crystal Palace / Draw": 0.0638,
+     "AWAY_HOME|Man Utd / Crystal Palace": 0.0315,
+     "AWAY_AWAY|Man Utd / Man Utd": 0.2706,
+     "AWAY_DRAW|Man Utd / Draw": 0.0628,
+     "DRAW_HOME|Draw / Crystal Palace": 0.0984,
+     "DRAW_AWAY|Draw / Man Utd": 0.1412,
+     "DRAW_DRAW|Draw / Draw": 0.125
+    },
+    "Second half result": {
+     "HOME|Crystal Palace": 0.2898,
+     "DRAW|Draw": 0.3159,
+     "AWAY|Man Utd": 0.3943
+    },
+    "Half-time result": {
+     "HOME|Crystal Palace": 0.2642,
+     "DRAW|Draw": 0.3733,
+     "AWAY|Man Utd": 0.3624
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.4887,
+     "NO_YES|No / Yes": 0.2514,
+     "YES_NO|Yes / No": 0.166,
+     "YES_YES|Yes / Yes": 0.094
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Crystal Palace / Yes": 0.0542,
-     "DRAW_YES|Draw / Yes": 0.1406,
-     "AWAY_YES|Man Utd / Yes": 0.069,
-     "HOME_NO|Crystal Palace / No": 0.212,
-     "DRAW_NO|Draw / No": 0.2265,
-     "AWAY_NO|Man Utd / No": 0.2977
+     "HOME_YES|Crystal Palace / Yes": 0.0554,
+     "DRAW_YES|Draw / Yes": 0.1414,
+     "AWAY_YES|Man Utd / Yes": 0.0694,
+     "HOME_NO|Crystal Palace / No": 0.2091,
+     "DRAW_NO|Draw / No": 0.2254,
+     "AWAY_NO|Man Utd / No": 0.2993
     },
     "Both teams to score in First Half": {
      "YES|Yes": 0.2604,
      "NO|No": 0.7396
     },
     "Both teams to score in Second Half": {
-     "YES|Yes": 0.3505,
-     "NO|No": 0.6495
+     "YES|Yes": 0.355,
+     "NO|No": 0.645
     },
     "Odd or even score": {
      "ODD|Odd": 0.4863,
@@ -19469,94 +19471,62 @@
      "SECOND_HALF|Second Half": 0.4553
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.1572,
-     "RANGE|2 - 3": 0.4249,
-     "RANGE|4 - 6": 0.3713,
-     "RANGE|7 or more goals": 0.0466
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Crystal Palace / over 1.5 goals": 0.2441,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2112,
-     "AWAY_OVER|Man Utd / over 1.5 goals": 0.3847,
-     "HOME_UNDER|Crystal Palace / under 1.5 goals": 0.0518,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0401,
-     "AWAY_UNDER|Man Utd / under 1.5 goals": 0.0681
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Crystal Palace / over 2.5 goals": 0.2099,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.1039,
-     "AWAY_OVER|Man Utd / over 2.5 goals": 0.3289,
-     "HOME_UNDER|Crystal Palace / under 2.5 goals": 0.0851,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.149,
-     "AWAY_UNDER|Man Utd / under 2.5 goals": 0.1231
+     "RANGE|0 - 1": 0.157,
+     "RANGE|2 - 3": 0.4243,
+     "RANGE|4 - 6": 0.3708,
+     "RANGE|7 or more goals": 0.0479
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Crystal Palace / over 3.5 goals": 0.1202,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.1028,
-     "AWAY_OVER|Man Utd / over 3.5 goals": 0.1975,
-     "HOME_UNDER|Crystal Palace / under 3.5 goals": 0.1765,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.149,
-     "AWAY_UNDER|Man Utd / under 3.5 goals": 0.2539
+     "HOME_OVER|Crystal Palace / over 3.5 goals": 0.1218,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.1016,
+     "AWAY_OVER|Man Utd / over 3.5 goals": 0.2014,
+     "HOME_UNDER|Crystal Palace / under 3.5 goals": 0.1768,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1491,
+     "AWAY_UNDER|Man Utd / under 3.5 goals": 0.2493
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Crystal Palace / over 4.5 goals": 0.0785,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0289,
-     "AWAY_OVER|Man Utd / over 4.5 goals": 0.1278,
-     "HOME_UNDER|Crystal Palace / under 4.5 goals": 0.2184,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2207,
-     "AWAY_UNDER|Man Utd / under 4.5 goals": 0.3258
+     "HOME_OVER|Crystal Palace / over 4.5 goals": 0.0787,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.029,
+     "AWAY_OVER|Man Utd / over 4.5 goals": 0.1281,
+     "HOME_UNDER|Crystal Palace / under 4.5 goals": 0.2164,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2212,
+     "AWAY_UNDER|Man Utd / under 4.5 goals": 0.3266
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.5435,
-     "YES_UNDER|Yes / Under": 0.1086,
-     "NO_OVER|No / Over": 0.091,
-     "NO_UNDER|No / Under": 0.257
+     "YES_OVER|Yes / Over": 0.5445,
+     "YES_UNDER|Yes / Under": 0.1106,
+     "NO_OVER|No / Over": 0.0906,
+     "NO_UNDER|No / Under": 0.2543
     },
     "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.3731,
-     "YES_UNDER|Yes / Under": 0.2741,
-     "NO_OVER|No / Over": 0.0376,
-     "NO_UNDER|No / Under": 0.3153
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0418,
-     "OVER|Over 0.5 goals": 0.9582
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1568,
-     "OVER|Over 1.5 goals": 0.8432
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5787,
-     "OVER|Over 3.5 goals": 0.4213
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7678,
-     "OVER|Over 4.5 goals": 0.2322
-    },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.885,
-     "OVER|Over 5.5 goals": 0.115
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9517,
-     "OVER|Over 6.5 goals": 0.0483
+     "YES_OVER|Yes / Over": 0.3768,
+     "YES_UNDER|Yes / Under": 0.2747,
+     "NO_OVER|No / Over": 0.0374,
+     "NO_UNDER|No / Under": 0.3111
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2332,
-     "OVER|Over 0.5 goals": 0.7668
+     "UNDER|Under 0.5 goals": 0.232,
+     "OVER|Over 0.5 goals": 0.768
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.5766,
-     "OVER|Over 1.5 goals": 0.4234
+     "UNDER|Under 1.5 goals": 0.5744,
+     "OVER|Over 1.5 goals": 0.4256
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8229,
-     "OVER|Over 2.5 goals": 0.1771
+     "UNDER|Under 2.5 goals": 0.8203,
+     "OVER|Over 2.5 goals": 0.1797
+    },
+    "Second half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.1483,
+     "OVER|Over 0.5 goals": 0.8517
     },
     "Second half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4604,
-     "OVER|Over 1.5 goals": 0.5396
+     "UNDER|Under 1.5 goals": 0.4517,
+     "OVER|Over 1.5 goals": 0.5483
+    },
+    "Second half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.7259,
+     "OVER|Over 2.5 goals": 0.2741
     }
    }
   },
@@ -19567,24 +19537,24 @@
    "away": "Marseille",
    "kickoff_utc": "2026-12-13T19:45:00Z",
    "x12": [
-    2.2959,
-    3.5684,
-    3.5187
+    2.2902,
+    3.5752,
+    3.5254
    ],
    "ou": [
     2.5,
     [
-     1.87,
-     2.1495
+     1.855,
+     2.1696
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0076,
-   "ou_spread": 0.0217,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.004,
+   "ou_spread": 0.0212,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5866,
-     "NO|No": 0.4134
+     "YES|Yes": 0.5901,
+     "NO|No": 0.4099
     },
     "Half-time/full-time": {
      "HOME_HOME|Lyon / Lyon": 0.2543,
@@ -19598,66 +19568,71 @@
      "DRAW_DRAW|Draw / Draw": 0.1566
     },
     "Second half result": {
-     "HOME|Lyon": 0.3701,
-     "DRAW|Draw": 0.3556,
-     "AWAY|Marseille": 0.2743
+     "HOME|Lyon": 0.3717,
+     "DRAW|Draw": 0.3521,
+     "AWAY|Marseille": 0.2762
     },
     "Half-time result": {
-     "HOME|Lyon": 0.3372,
-     "DRAW|Draw": 0.4176,
-     "AWAY|Marseille": 0.2452
+     "HOME|Lyon": 0.336,
+     "DRAW|Draw": 0.4178,
+     "AWAY|Marseille": 0.2462
     },
     "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.553,
-     "NO_YES|No / Yes": 0.2278,
-     "YES_NO|Yes / No": 0.1553,
-     "YES_YES|Yes / Yes": 0.0639
+     "NO_NO|No / No": 0.5493,
+     "NO_YES|No / Yes": 0.2298,
+     "YES_NO|Yes / No": 0.1556,
+     "YES_YES|Yes / Yes": 0.0653
     },
     "Winner and both teams to score": {
-     "HOME_YES|Lyon / Yes": 0.2213,
-     "DRAW_YES|Draw / Yes": 0.2118,
-     "AWAY_YES|Marseille / Yes": 0.1514,
-     "HOME_NO|Lyon / No": 0.2165,
-     "DRAW_NO|Draw / No": 0.0645,
-     "AWAY_NO|Marseille / No": 0.1346
+     "HOME_YES|Lyon / Yes": 0.2216,
+     "DRAW_YES|Draw / Yes": 0.2121,
+     "AWAY_YES|Marseille / Yes": 0.1537,
+     "HOME_NO|Lyon / No": 0.2144,
+     "DRAW_NO|Draw / No": 0.0634,
+     "AWAY_NO|Marseille / No": 0.1348
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Lyon / Yes": 0.0518,
-     "DRAW_YES|Draw / Yes": 0.1283,
-     "AWAY_YES|Marseille / Yes": 0.0383,
-     "HOME_NO|Lyon / No": 0.2867,
-     "DRAW_NO|Draw / No": 0.2848,
-     "AWAY_NO|Marseille / No": 0.21
+     "HOME_YES|Lyon / Yes": 0.0528,
+     "DRAW_YES|Draw / Yes": 0.1284,
+     "AWAY_YES|Marseille / Yes": 0.0392,
+     "HOME_NO|Lyon / No": 0.2868,
+     "DRAW_NO|Draw / No": 0.2827,
+     "AWAY_NO|Marseille / No": 0.2101
     },
     "Odd or even score": {
      "ODD|Odd": 0.4919,
      "EVEN|Even": 0.5081
     },
     "First half odd or even score": {
-     "ODD|Odd": 0.4628,
-     "EVEN|Even": 0.5372
+     "ODD|Odd": 0.4635,
+     "EVEN|Even": 0.5365
+    },
+    "Highest scoring half": {
+     "FIRST_HALF|First Half": 0.2942,
+     "EQUAL|Equal": 0.262,
+     "SECOND_HALF|Second Half": 0.4438
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.2325,
-     "RANGE|2 - 3": 0.459,
-     "RANGE|4 - 6": 0.283,
+     "RANGE|0 - 1": 0.2275,
+     "RANGE|2 - 3": 0.4596,
+     "RANGE|4 - 6": 0.2874,
      "RANGE|7 or more goals": 0.0255
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Lyon / over 1.5 goals": 0.3414,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2103,
-     "AWAY_OVER|Marseille / over 1.5 goals": 0.217,
-     "HOME_UNDER|Lyon / under 1.5 goals": 0.0923,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0671,
-     "AWAY_UNDER|Marseille / under 1.5 goals": 0.072
+     "HOME_OVER|Lyon / over 1.5 goals": 0.341,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2101,
+     "AWAY_OVER|Marseille / over 1.5 goals": 0.2167,
+     "HOME_UNDER|Lyon / under 1.5 goals": 0.0933,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.067,
+     "AWAY_UNDER|Marseille / under 1.5 goals": 0.0719
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Lyon / over 2.5 goals": 0.275,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0817,
-     "AWAY_OVER|Marseille / over 2.5 goals": 0.175,
-     "HOME_UNDER|Lyon / under 2.5 goals": 0.1609,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1975,
-     "AWAY_UNDER|Marseille / under 2.5 goals": 0.1099
+     "HOME_OVER|Lyon / over 2.5 goals": 0.2777,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0819,
+     "AWAY_OVER|Marseille / over 2.5 goals": 0.1786,
+     "HOME_UNDER|Lyon / under 2.5 goals": 0.1589,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1941,
+     "AWAY_UNDER|Marseille / under 2.5 goals": 0.1088
     },
     "Winner and over/under 3.5": {
      "HOME_OVER|Lyon / over 3.5 goals": 0.1422,
@@ -19668,38 +19643,44 @@
      "AWAY_UNDER|Marseille / under 3.5 goals": 0.2028
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Lyon / over 4.5 goals": 0.0855,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0165,
-     "AWAY_OVER|Marseille / over 4.5 goals": 0.0512,
-     "HOME_UNDER|Lyon / under 4.5 goals": 0.3513,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2584,
-     "AWAY_UNDER|Marseille / under 4.5 goals": 0.237
+     "HOME_OVER|Lyon / over 4.5 goals": 0.0858,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0166,
+     "AWAY_OVER|Marseille / over 4.5 goals": 0.0515,
+     "HOME_UNDER|Lyon / under 4.5 goals": 0.3515,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2595,
+     "AWAY_UNDER|Marseille / under 4.5 goals": 0.235
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4542,
-     "YES_UNDER|Yes / Under": 0.1307,
-     "NO_OVER|No / Over": 0.0756,
-     "NO_UNDER|No / Under": 0.3395
+     "YES_OVER|Yes / Over": 0.4599,
+     "YES_UNDER|Yes / Under": 0.1306,
+     "NO_OVER|No / Over": 0.0755,
+     "NO_UNDER|No / Under": 0.334
+    },
+    "Both teams to score and over/under 3.5": {
+     "YES_OVER|Yes / Over": 0.2853,
+     "YES_UNDER|Yes / Under": 0.2982,
+     "NO_OVER|No / Over": 0.0313,
+     "NO_UNDER|No / Under": 0.3852
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0648,
-     "OVER|Over 0.5 goals": 0.9352
+     "UNDER|Under 0.5 goals": 0.0638,
+     "OVER|Over 0.5 goals": 0.9362
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2245,
-     "OVER|Over 1.5 goals": 0.7755
+     "UNDER|Under 1.5 goals": 0.2238,
+     "OVER|Over 1.5 goals": 0.7762
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6913,
-     "OVER|Over 3.5 goals": 0.3087
+     "UNDER|Under 3.5 goals": 0.6898,
+     "OVER|Over 3.5 goals": 0.3102
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8484,
-     "OVER|Over 4.5 goals": 0.1516
+     "UNDER|Under 4.5 goals": 0.8466,
+     "OVER|Over 4.5 goals": 0.1534
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9362,
-     "OVER|Over 5.5 goals": 0.0638
+     "UNDER|Under 5.5 goals": 0.9343,
+     "OVER|Over 5.5 goals": 0.0657
     },
     "Over/under 6.5": {
      "UNDER|Under 6.5 goals": 0.9761,
@@ -19710,12 +19691,12 @@
      "OVER|Over 0.5 goals": 0.7163
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6523,
-     "OVER|Over 1.5 goals": 0.3477
+     "UNDER|Under 1.5 goals": 0.6499,
+     "OVER|Over 1.5 goals": 0.3501
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.875,
-     "OVER|Over 2.5 goals": 0.125
+     "UNDER|Under 2.5 goals": 0.8746,
+     "OVER|Over 2.5 goals": 0.1254
     }
    }
   },
@@ -19726,67 +19707,56 @@
    "away": "Bayer Leverkusen",
    "kickoff_utc": "2026-12-13T18:30:00Z",
    "x12": [
-    3.9684,
-    4.2424,
-    1.952
+    3.926,
+    4.2505,
+    1.9607
    ],
    "ou": [
     2.5,
     [
-     1.3959,
-     3.5262
+     1.4002,
+     3.499
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0055,
-   "ou_spread": 0.0257,
+   "ou_spread": 0.0306,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.706,
-     "NO|No": 0.294
+     "YES|Yes": 0.7036,
+     "NO|No": 0.2964
     },
     "Half-time/full-time": {
-     "HOME_HOME|Werder Bremen / Werder Bremen": 0.1539,
-     "HOME_AWAY|Werder Bremen / Bayer Leverkusen": 0.0392,
-     "HOME_DRAW|Werder Bremen / Draw": 0.0596,
+     "HOME_HOME|Werder Bremen / Werder Bremen": 0.1535,
+     "HOME_AWAY|Werder Bremen / Bayer Leverkusen": 0.0391,
+     "HOME_DRAW|Werder Bremen / Draw": 0.0595,
      "AWAY_HOME|Bayer Leverkusen / Werder Bremen": 0.0246,
-     "AWAY_AWAY|Bayer Leverkusen / Bayer Leverkusen": 0.3192,
-     "AWAY_DRAW|Bayer Leverkusen / Draw": 0.0582,
-     "DRAW_HOME|Draw / Werder Bremen": 0.0876,
-     "DRAW_AWAY|Draw / Bayer Leverkusen": 0.1447,
-     "DRAW_DRAW|Draw / Draw": 0.1129
-    },
-    "Second half result": {
-     "HOME|Werder Bremen": 0.2561,
-     "DRAW|Draw": 0.2909,
-     "AWAY|Bayer Leverkusen": 0.453
+     "AWAY_AWAY|Bayer Leverkusen / Bayer Leverkusen": 0.3184,
+     "AWAY_DRAW|Bayer Leverkusen / Draw": 0.0585,
+     "DRAW_HOME|Draw / Werder Bremen": 0.0873,
+     "DRAW_AWAY|Draw / Bayer Leverkusen": 0.1464,
+     "DRAW_DRAW|Draw / Draw": 0.1126
     },
     "Half-time result": {
-     "HOME|Werder Bremen": 0.2492,
-     "DRAW|Draw": 0.345,
-     "AWAY|Bayer Leverkusen": 0.4058
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.4359,
-     "NO_YES|No / Yes": 0.2686,
-     "YES_NO|Yes / No": 0.1762,
-     "YES_YES|Yes / Yes": 0.1193
+     "HOME|Werder Bremen": 0.2496,
+     "DRAW|Draw": 0.3455,
+     "AWAY|Bayer Leverkusen": 0.4048
     },
     "Winner and both teams to score": {
-     "HOME_YES|Werder Bremen / Yes": 0.1719,
-     "DRAW_YES|Draw / Yes": 0.2036,
-     "AWAY_YES|Bayer Leverkusen / Yes": 0.3277,
-     "HOME_NO|Werder Bremen / No": 0.0816,
+     "HOME_YES|Werder Bremen / Yes": 0.1716,
+     "DRAW_YES|Draw / Yes": 0.2074,
+     "AWAY_YES|Bayer Leverkusen / Yes": 0.3246,
+     "HOME_NO|Werder Bremen / No": 0.0815,
      "DRAW_NO|Draw / No": 0.029,
-     "AWAY_NO|Bayer Leverkusen / No": 0.1862
+     "AWAY_NO|Bayer Leverkusen / No": 0.1859
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Werder Bremen / Yes": 0.057,
-     "DRAW_YES|Draw / Yes": 0.1494,
-     "AWAY_YES|Bayer Leverkusen / Yes": 0.0933,
-     "HOME_NO|Werder Bremen / No": 0.1868,
-     "DRAW_NO|Draw / No": 0.1921,
-     "AWAY_NO|Bayer Leverkusen / No": 0.3214
+     "HOME_YES|Werder Bremen / Yes": 0.0571,
+     "DRAW_YES|Draw / Yes": 0.1497,
+     "AWAY_YES|Bayer Leverkusen / Yes": 0.0919,
+     "HOME_NO|Werder Bremen / No": 0.1872,
+     "DRAW_NO|Draw / No": 0.1945,
+     "AWAY_NO|Bayer Leverkusen / No": 0.3196
     },
     "Odd or even score": {
      "ODD|Odd": 0.4957,
@@ -19803,9 +19773,9 @@
      "RANGE|7 or more goals": 0.0726
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Werder Bremen / over 1.5 goals": 0.2187,
+     "HOME_OVER|Werder Bremen / over 1.5 goals": 0.2209,
      "DRAW_OVER|Draw / over 1.5 goals": 0.1975,
-     "AWAY_OVER|Bayer Leverkusen / over 1.5 goals": 0.463,
+     "AWAY_OVER|Bayer Leverkusen / over 1.5 goals": 0.4608,
      "HOME_UNDER|Werder Bremen / under 1.5 goals": 0.0357,
      "DRAW_UNDER|Draw / under 1.5 goals": 0.0299,
      "AWAY_UNDER|Bayer Leverkusen / under 1.5 goals": 0.0553
@@ -19819,12 +19789,12 @@
      "AWAY_UNDER|Bayer Leverkusen / under 2.5 goals": 0.104
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Werder Bremen / over 3.5 goals": 0.1184,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.1092,
-     "AWAY_OVER|Bayer Leverkusen / over 3.5 goals": 0.2733,
-     "HOME_UNDER|Werder Bremen / under 3.5 goals": 0.134,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.123,
-     "AWAY_UNDER|Bayer Leverkusen / under 3.5 goals": 0.2421
+     "HOME_OVER|Werder Bremen / over 3.5 goals": 0.1182,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.1091,
+     "AWAY_OVER|Bayer Leverkusen / over 3.5 goals": 0.2728,
+     "HOME_UNDER|Werder Bremen / under 3.5 goals": 0.1354,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1228,
+     "AWAY_UNDER|Bayer Leverkusen / under 3.5 goals": 0.2417
     },
     "Winner and over/under 4.5": {
      "HOME_OVER|Werder Bremen / over 4.5 goals": 0.0855,
@@ -19835,32 +19805,32 @@
      "AWAY_UNDER|Bayer Leverkusen / under 4.5 goals": 0.3245
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.6067,
-     "YES_UNDER|Yes / Under": 0.093,
-     "NO_OVER|No / Over": 0.1001,
-     "NO_UNDER|No / Under": 0.2003
+     "YES_OVER|Yes / Over": 0.6046,
+     "YES_UNDER|Yes / Under": 0.0929,
+     "NO_OVER|No / Over": 0.1,
+     "NO_UNDER|No / Under": 0.2025
     },
     "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.4504,
-     "YES_UNDER|Yes / Under": 0.2437,
-     "NO_OVER|No / Over": 0.0467,
-     "NO_UNDER|No / Under": 0.2592
+     "YES_OVER|Yes / Over": 0.448,
+     "YES_UNDER|Yes / Under": 0.2462,
+     "NO_OVER|No / Over": 0.0466,
+     "NO_UNDER|No / Under": 0.2591
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0279,
-     "OVER|Over 0.5 goals": 0.9721
+     "UNDER|Under 0.5 goals": 0.0288,
+     "OVER|Over 0.5 goals": 0.9712
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1168,
-     "OVER|Over 1.5 goals": 0.8832
+     "UNDER|Under 1.5 goals": 0.1144,
+     "OVER|Over 1.5 goals": 0.8856
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.4982,
-     "OVER|Over 3.5 goals": 0.5018
+     "UNDER|Under 3.5 goals": 0.4963,
+     "OVER|Over 3.5 goals": 0.5037
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6938,
-     "OVER|Over 4.5 goals": 0.3062
+     "UNDER|Under 4.5 goals": 0.6946,
+     "OVER|Over 4.5 goals": 0.3054
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.8389,
@@ -19875,12 +19845,23 @@
      "OVER|Over 0.5 goals": 0.8058
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.5212,
-     "OVER|Over 1.5 goals": 0.4788
+     "UNDER|Under 1.5 goals": 0.5218,
+     "OVER|Over 1.5 goals": 0.4782
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.7827,
      "OVER|Over 2.5 goals": 0.2173
+    },
+    "Second half result": {
+     "HOME|Werder Bremen": 0.2569,
+     "DRAW|Draw": 0.292,
+     "AWAY|Bayer Leverkusen": 0.4511
+    },
+    "Both teams to score in first half / second half": {
+     "NO_NO|No / No": 0.4359,
+     "NO_YES|No / Yes": 0.2686,
+     "YES_NO|Yes / No": 0.1762,
+     "YES_YES|Yes / Yes": 0.1193
     }
    }
   },
@@ -19891,9 +19872,9 @@
    "away": "Union Saint Gilloise",
    "kickoff_utc": "2026-12-13T17:30:00Z",
    "x12": [
-    8.1279,
-    5.2651,
-    1.4555
+    8.3852,
+    5.2943,
+    1.4454
    ],
    "ou": [
     2.5,
@@ -19902,30 +19883,38 @@
      2.4597
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0109,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0144,
    "ou_spread": 0.0247,
    "markets": {
-    "Half-time result": {
-     "HOME|KV Mechelen": 0.1348,
-     "DRAW|Draw": 0.3591,
-     "AWAY|Union Saint Gilloise": 0.5061
+    "Both teams to score": {
+     "YES|Yes": 0.5043,
+     "NO|No": 0.4957
     },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.1971,
      "OVER|Over 1.5 goals": 0.8029
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6425,
-     "OVER|Over 3.5 goals": 0.3575
+     "UNDER|Under 3.5 goals": 0.6419,
+     "OVER|Over 3.5 goals": 0.3581
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9143,
      "OVER|Over 5.5 goals": 0.0857
     },
+    "Half-time result": {
+     "HOME|KV Mechelen": 0.1362,
+     "DRAW|Draw": 0.3585,
+     "AWAY|Union Saint Gilloise": 0.5052
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.5043,
+     "EVEN|Even": 0.4957
+    },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.254,
-     "OVER|Over 0.5 goals": 0.746
+     "UNDER|Under 0.5 goals": 0.2569,
+     "OVER|Over 0.5 goals": 0.7431
     }
    }
   },
@@ -19936,76 +19925,76 @@
    "away": "Sint-Truidense",
    "kickoff_utc": "2026-12-13T18:15:00Z",
    "x12": [
-    2.4799,
-    3.649,
-    3.0989
+    2.455,
+    3.6424,
+    3.1434
    ],
    "ou": [
     2.5,
     [
-     1.7979,
-     2.2533
+     1.8002,
+     2.2497
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0104,
-   "ou_spread": 0.0218,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0132,
+   "ou_spread": 0.0197,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6002,
-     "NO|No": 0.3998
+     "YES|Yes": 0.6012,
+     "NO|No": 0.3988
     },
     "Half-time/full-time": {
-     "HOME_HOME|Gent / Gent": 0.2334,
-     "HOME_AWAY|Gent / Sint-Truiden": 0.0254,
-     "HOME_DRAW|Gent / Draw": 0.0578,
-     "AWAY_HOME|Sint-Truiden / Gent": 0.0284,
-     "AWAY_AWAY|Sint-Truiden / Sint-Truiden": 0.1867,
-     "AWAY_DRAW|Sint-Truiden / Draw": 0.0578,
-     "DRAW_HOME|Draw / Gent": 0.1395,
-     "DRAW_AWAY|Draw / Sint-Truiden": 0.118,
-     "DRAW_DRAW|Draw / Draw": 0.153
+     "HOME_HOME|Gent / Gent": 0.2337,
+     "HOME_AWAY|Gent / Sint-Truiden": 0.0265,
+     "HOME_DRAW|Gent / Draw": 0.0579,
+     "AWAY_HOME|Sint-Truiden / Gent": 0.0262,
+     "AWAY_AWAY|Sint-Truiden / Sint-Truiden": 0.187,
+     "AWAY_DRAW|Sint-Truiden / Draw": 0.0579,
+     "DRAW_HOME|Draw / Gent": 0.1396,
+     "DRAW_AWAY|Draw / Sint-Truiden": 0.1182,
+     "DRAW_DRAW|Draw / Draw": 0.1531
     },
     "Half-time result": {
-     "HOME|Gent": 0.3221,
-     "DRAW|Draw": 0.4012,
-     "AWAY|Sint-Truiden": 0.2766
+     "HOME|Gent": 0.3228,
+     "DRAW|Draw": 0.4021,
+     "AWAY|Sint-Truiden": 0.2751
     },
     "Winner and both teams to score": {
-     "HOME_YES|Gent / Yes": 0.2129,
-     "DRAW_YES|Draw / Yes": 0.2129,
-     "AWAY_YES|Sint-Truiden / Yes": 0.1737,
-     "HOME_NO|Gent / No": 0.1901,
-     "DRAW_NO|Draw / No": 0.0583,
-     "AWAY_NO|Sint-Truiden / No": 0.1522
+     "HOME_YES|Gent / Yes": 0.2138,
+     "DRAW_YES|Draw / Yes": 0.2138,
+     "AWAY_YES|Sint-Truiden / Yes": 0.1744,
+     "HOME_NO|Gent / No": 0.1909,
+     "DRAW_NO|Draw / No": 0.0585,
+     "AWAY_NO|Sint-Truiden / No": 0.1487
     },
     "Odd or even score": {
-     "ODD|Odd": 0.492,
-     "EVEN|Even": 0.508
+     "ODD|Odd": 0.4908,
+     "EVEN|Even": 0.5092
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Gent / over 1.5 goals": 0.3228,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2098,
-     "AWAY_OVER|Sint-Truiden / over 1.5 goals": 0.2497,
-     "HOME_UNDER|Gent / under 1.5 goals": 0.0857,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0597,
-     "AWAY_UNDER|Sint-Truiden / under 1.5 goals": 0.0723
+     "HOME_OVER|Gent / over 1.5 goals": 0.3234,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2102,
+     "AWAY_OVER|Sint-Truiden / over 1.5 goals": 0.2484,
+     "HOME_UNDER|Gent / under 1.5 goals": 0.0859,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0598,
+     "AWAY_UNDER|Sint-Truiden / under 1.5 goals": 0.0724
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Gent / over 2.5 goals": 0.2582,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0887,
-     "AWAY_OVER|Sint-Truiden / over 2.5 goals": 0.2106,
-     "HOME_UNDER|Gent / under 2.5 goals": 0.1402,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.185,
-     "AWAY_UNDER|Sint-Truiden / under 2.5 goals": 0.1173
+     "HOME_OVER|Gent / over 2.5 goals": 0.2607,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0896,
+     "AWAY_OVER|Sint-Truiden / over 2.5 goals": 0.2088,
+     "HOME_UNDER|Gent / under 2.5 goals": 0.1415,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1868,
+     "AWAY_UNDER|Sint-Truiden / under 2.5 goals": 0.1126
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Gent / over 3.5 goals": 0.144,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0896,
-     "AWAY_OVER|Sint-Truiden / over 3.5 goals": 0.1052,
-     "HOME_UNDER|Gent / under 3.5 goals": 0.2607,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1853,
-     "AWAY_UNDER|Sint-Truiden / under 3.5 goals": 0.2152
+     "HOME_OVER|Gent / over 3.5 goals": 0.1433,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0891,
+     "AWAY_OVER|Sint-Truiden / over 3.5 goals": 0.1047,
+     "HOME_UNDER|Gent / under 3.5 goals": 0.2672,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1843,
+     "AWAY_UNDER|Sint-Truiden / under 3.5 goals": 0.2115
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0597,
@@ -20016,8 +20005,8 @@
      "OVER|Over 1.5 goals": 0.786
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6745,
-     "OVER|Over 3.5 goals": 0.3255
+     "UNDER|Under 3.5 goals": 0.673,
+     "OVER|Over 3.5 goals": 0.327
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8314,
@@ -20032,12 +20021,12 @@
      "OVER|Over 0.5 goals": 0.722
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6364,
-     "OVER|Over 1.5 goals": 0.3636
+     "UNDER|Under 1.5 goals": 0.6356,
+     "OVER|Over 1.5 goals": 0.3644
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8593,
-     "OVER|Over 2.5 goals": 0.1407
+     "UNDER|Under 2.5 goals": 0.8574,
+     "OVER|Over 2.5 goals": 0.1426
     }
    }
   },
@@ -20048,9 +20037,9 @@
    "away": "Alverca",
    "kickoff_utc": "2026-12-13T18:00:00Z",
    "x12": [
-    2.053,
-    3.6127,
-    4.2352
+    2.0528,
+    3.6131,
+    4.2356
    ],
    "ou": [
     2.5,
@@ -20059,32 +20048,26 @@
      1.9585
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0094,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0188,
    "ou_spread": 0.0192,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5299,
-     "NO|No": 0.4701
+     "YES|Yes": 0.5293,
+     "NO|No": 0.4707
     },
-    "Half-time/full-time": {
-     "HOME_HOME|Guimaraes / Guimaraes": 0.2901,
-     "HOME_AWAY|Guimaraes / Alverca": 0.0167,
-     "HOME_DRAW|Guimaraes / Draw": 0.0555,
-     "AWAY_HOME|Alverca / Guimaraes": 0.0261,
-     "AWAY_AWAY|Alverca / Alverca": 0.1303,
-     "AWAY_DRAW|Alverca / Draw": 0.0515,
-     "DRAW_HOME|Draw / Guimaraes": 0.1665,
-     "DRAW_AWAY|Draw / Alverca": 0.095,
-     "DRAW_DRAW|Draw / Draw": 0.1683
+    "Half-time result": {
+     "HOME|Guimaraes": 0.3656,
+     "DRAW|Draw": 0.4245,
+     "AWAY|Alverca": 0.2099
     },
     "Winner and both teams to score": {
-     "HOME_YES|Guimaraes / Yes": 0.2195,
-     "DRAW_YES|Draw / Yes": 0.1965,
-     "AWAY_YES|Alverca / Yes": 0.1126,
-     "HOME_NO|Guimaraes / No": 0.268,
-     "DRAW_NO|Draw / No": 0.0789,
-     "AWAY_NO|Alverca / No": 0.1245
+     "HOME_YES|Guimaraes / Yes": 0.2198,
+     "DRAW_YES|Draw / Yes": 0.1967,
+     "AWAY_YES|Alverca / Yes": 0.1117,
+     "HOME_NO|Guimaraes / No": 0.2682,
+     "DRAW_NO|Draw / No": 0.079,
+     "AWAY_NO|Alverca / No": 0.1246
     },
     "Odd or even score": {
      "ODD|Odd": 0.4957,
@@ -20103,17 +20086,12 @@
      "OVER|Over 1.5 goals": 0.7329
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7381,
-     "OVER|Over 3.5 goals": 0.2619
+     "UNDER|Under 3.5 goals": 0.7357,
+     "OVER|Over 3.5 goals": 0.2643
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8806,
      "OVER|Over 4.5 goals": 0.1194
-    },
-    "Half-time result": {
-     "HOME|Guimaraes": 0.3656,
-     "DRAW|Draw": 0.4245,
-     "AWAY|Alverca": 0.2099
     }
    }
   },
@@ -20124,9 +20102,9 @@
    "away": "SC Verl",
    "kickoff_utc": "2026-12-13T18:30:00Z",
    "x12": [
-    1.6905,
-    4.7751,
-    5.0242
+    1.6756,
+    4.8861,
+    5.0366
    ],
    "ou": [
     2.5,
@@ -20135,8 +20113,8 @@
      2.9146
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.016,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0142,
    "ou_spread": 0.0301,
    "markets": {
     "Both teams to score": {
@@ -20163,6 +20141,10 @@
      "UNDER|Under 1.5 goals": 0.1511,
      "OVER|Over 1.5 goals": 0.8489
     },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.5682,
+     "OVER|Over 3.5 goals": 0.4318
+    },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.8738,
      "OVER|Over 5.5 goals": 0.1262
@@ -20187,13 +20169,31 @@
    "ou": [
     2.5,
     [
-     1.4808,
-     3.0798
+     1.4758,
+     3.1017
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0133,
-   "ou_spread": 0.0365
+   "ou_spread": 0.0279,
+   "markets": {
+    "Winner and both teams to score": {
+     "HOME_YES|SC Lokeren-Temse / Yes": 0.3408,
+     "DRAW_YES|Draw / Yes": 0.1659,
+     "AWAY_YES|Club NXT / Yes": 0.1091,
+     "HOME_NO|SC Lokeren-Temse / No": 0.2767,
+     "DRAW_NO|Draw / No": 0.0352,
+     "AWAY_NO|Club NXT / No": 0.0723
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|SC Lokeren-Temse / over 1.5 goals": 0.5455,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1673,
+     "AWAY_OVER|Club NXT / over 1.5 goals": 0.1431,
+     "HOME_UNDER|SC Lokeren-Temse / under 1.5 goals": 0.0722,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0385,
+     "AWAY_UNDER|Club NXT / under 1.5 goals": 0.0333
+    }
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -20202,97 +20202,85 @@
    "away": "Estrela Amadora",
    "kickoff_utc": "2026-12-13T20:30:00Z",
    "x12": [
-    1.1626,
-    10.1217,
-    24.3415
+    1.1559,
+    10.3764,
+    25.9948
    ],
    "ou": [
     2.5,
     [
-     1.5809,
-     2.7215
+     1.5789,
+     2.7276
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0074,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0111,
    "ou_spread": 0.0241,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.3814,
-     "NO|No": 0.6186
+     "YES|Yes": 0.3798,
+     "NO|No": 0.6202
+    },
+    "Half-time result": {
+     "HOME|Porto": 0.6465,
+     "DRAW|Draw": 0.2921,
+     "AWAY|Estrela": 0.0614
     },
     "Winner and both teams to score": {
-     "HOME_YES|Porto / Yes": 0.2883,
-     "DRAW_YES|Draw / Yes": 0.0669,
-     "AWAY_YES|Estrela / Yes": 0.0179,
-     "HOME_NO|Porto / No": 0.5717,
-     "DRAW_NO|Draw / No": 0.033,
-     "AWAY_NO|Estrela / No": 0.0221
+     "HOME_YES|Porto / Yes": 0.2901,
+     "DRAW_YES|Draw / Yes": 0.0667,
+     "AWAY_YES|Estrela / Yes": 0.0173,
+     "HOME_NO|Porto / No": 0.5715,
+     "DRAW_NO|Draw / No": 0.0329,
+     "AWAY_NO|Estrela / No": 0.0214
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.5111,
+     "EVEN|Even": 0.4889
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Porto / over 1.5 goals": 0.7407,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.067,
-     "AWAY_OVER|Estrela / over 1.5 goals": 0.0242,
-     "HOME_UNDER|Porto / under 1.5 goals": 0.1185,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0331,
-     "AWAY_UNDER|Estrela / under 1.5 goals": 0.0166
+     "HOME_OVER|Porto / over 1.5 goals": 0.7414,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.0674,
+     "AWAY_OVER|Estrela / over 1.5 goals": 0.0223,
+     "HOME_UNDER|Porto / under 1.5 goals": 0.1191,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0332,
+     "AWAY_UNDER|Estrela / under 1.5 goals": 0.0167
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Porto / over 2.5 goals": 0.588,
+     "HOME_OVER|Porto / over 2.5 goals": 0.5908,
      "DRAW_OVER|Draw / over 2.5 goals": 0.0202,
-     "AWAY_OVER|Estrela / over 2.5 goals": 0.019,
-     "HOME_UNDER|Porto / under 2.5 goals": 0.2687,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.0832,
-     "AWAY_UNDER|Estrela / under 2.5 goals": 0.0208
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Porto / over 3.5 goals": 0.3706,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0203,
-     "AWAY_OVER|Estrela / over 3.5 goals": 0.0075,
-     "HOME_UNDER|Porto / under 3.5 goals": 0.484,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.0835,
-     "AWAY_UNDER|Estrela / under 3.5 goals": 0.034
+     "AWAY_OVER|Estrela / over 2.5 goals": 0.0185,
+     "HOME_UNDER|Porto / under 2.5 goals": 0.2673,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.0831,
+     "AWAY_UNDER|Estrela / under 2.5 goals": 0.0202
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Porto / over 4.5 goals": 0.2114,
+     "HOME_OVER|Porto / over 4.5 goals": 0.2154,
      "DRAW_OVER|Draw / over 4.5 goals": 0.006,
-     "AWAY_OVER|Estrela / over 4.5 goals": 0.0067,
-     "HOME_UNDER|Porto / under 4.5 goals": 0.6446,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.0958,
-     "AWAY_UNDER|Estrela / under 4.5 goals": 0.0355
+     "AWAY_OVER|Estrela / over 4.5 goals": 0.0055,
+     "HOME_UNDER|Porto / under 4.5 goals": 0.6452,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.0934,
+     "AWAY_UNDER|Estrela / under 4.5 goals": 0.0346
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1659,
-     "OVER|Over 1.5 goals": 0.8341
+     "UNDER|Under 1.5 goals": 0.1639,
+     "OVER|Over 1.5 goals": 0.8361
     },
     "Over/under 3.5": {
      "UNDER|Under 3.5 goals": 0.5993,
      "OVER|Over 3.5 goals": 0.4007
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.782,
-     "OVER|Over 4.5 goals": 0.218
+     "UNDER|Under 4.5 goals": 0.7782,
+     "OVER|Over 4.5 goals": 0.2218
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.8941,
      "OVER|Over 5.5 goals": 0.1059
     },
-    "Half-time result": {
-     "HOME|Porto": 0.6435,
-     "DRAW|Draw": 0.2926,
-     "AWAY|Estrela": 0.0639
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.5105,
-     "EVEN|Even": 0.4895
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2329,
-     "OVER|Over 0.5 goals": 0.7671
-    },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.5762,
-     "OVER|Over 1.5 goals": 0.4238
+     "UNDER|Under 1.5 goals": 0.5754,
+     "OVER|Over 1.5 goals": 0.4246
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8253,
@@ -20398,41 +20386,41 @@
    "ou": [
     2.5,
     [
-     2.376,
-     1.7267
+     2.3757,
+     1.7269
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0093,
-   "ou_spread": 0.0267,
+   "ou_spread": 0.02,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4196,
-     "NO|No": 0.5804
+     "YES|Yes": 0.4189,
+     "NO|No": 0.5811
     },
     "Half-time/full-time": {
-     "HOME_HOME|Mallorca / Mallorca": 0.3787,
+     "HOME_HOME|Mallorca / Mallorca": 0.378,
      "HOME_AWAY|Real Mallorca / Burgos CF": 0.0095,
-     "HOME_DRAW|Mallorca / Draw": 0.0402,
+     "HOME_DRAW|Mallorca / Draw": 0.0401,
      "AWAY_HOME|Burgos CF / Real Mallorca": 0.0259,
-     "AWAY_AWAY|Burgos CF / Burgos CF": 0.0669,
-     "AWAY_DRAW|Burgos CF / Draw": 0.0379,
-     "DRAW_HOME|Draw / Mallorca": 0.2113,
-     "DRAW_AWAY|Draw / Burgos CF": 0.0599,
-     "DRAW_DRAW|Draw / Draw": 0.1697
+     "AWAY_AWAY|Burgos CF / Burgos CF": 0.0668,
+     "AWAY_DRAW|Burgos CF / Draw": 0.0378,
+     "DRAW_HOME|Draw / Mallorca": 0.2109,
+     "DRAW_AWAY|Draw / Burgos CF": 0.0605,
+     "DRAW_DRAW|Draw / Draw": 0.1704
     },
     "Half-time result": {
-     "HOME|Mallorca": 0.4269,
-     "DRAW|Draw": 0.4381,
-     "AWAY|Burgos CF": 0.135
+     "HOME|Mallorca": 0.4275,
+     "DRAW|Draw": 0.439,
+     "AWAY|Burgos CF": 0.1336
     },
     "Winner and both teams to score": {
-     "HOME_YES|Mallorca / Yes": 0.2071,
-     "DRAW_YES|Draw / Yes": 0.153,
-     "AWAY_YES|Burgos CF / Yes": 0.0581,
-     "HOME_NO|Mallorca / No": 0.3976,
-     "DRAW_NO|Draw / No": 0.0947,
-     "AWAY_NO|Burgos CF / No": 0.0893
+     "HOME_YES|Mallorca / Yes": 0.2072,
+     "DRAW_YES|Draw / Yes": 0.1531,
+     "AWAY_YES|Burgos CF / Yes": 0.0596,
+     "HOME_NO|Mallorca / No": 0.3943,
+     "DRAW_NO|Draw / No": 0.0948,
+     "AWAY_NO|Burgos CF / No": 0.091
     },
     "First half winner and both teams to score": {
      "HOME_YES|Mallorca / Yes": 0.041,
@@ -20451,34 +20439,58 @@
      "EVEN|Even": 0.5
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.3262,
-     "RANGE|2 - 3": 0.4704,
-     "RANGE|4 - 6": 0.1922,
-     "RANGE|7 or more goals": 0.0113
+     "RANGE|0 - 1": 0.3269,
+     "RANGE|2 - 3": 0.4714,
+     "RANGE|4 - 6": 0.1926,
+     "RANGE|7 or more goals": 0.0091
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|Mallorca / over 1.5 goals": 0.4277,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1533,
+     "AWAY_OVER|Burgos CF / over 1.5 goals": 0.0849,
+     "HOME_UNDER|Mallorca / under 1.5 goals": 0.1691,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.1026,
+     "AWAY_UNDER|Burgos CF / under 1.5 goals": 0.0624
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Mallorca / over 2.5 goals": 0.3109,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0376,
-     "AWAY_OVER|Burgos CF / over 2.5 goals": 0.0647,
-     "HOME_UNDER|Mallorca / under 2.5 goals": 0.2929,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2119,
-     "AWAY_UNDER|Burgos CF / under 2.5 goals": 0.082
+     "HOME_OVER|Mallorca / over 2.5 goals": 0.3102,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0375,
+     "AWAY_OVER|Burgos CF / over 2.5 goals": 0.0668,
+     "HOME_UNDER|Mallorca / under 2.5 goals": 0.2923,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2114,
+     "AWAY_UNDER|Burgos CF / under 2.5 goals": 0.0818
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|Mallorca / over 3.5 goals": 0.1485,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0379,
+     "AWAY_OVER|Burgos CF / over 3.5 goals": 0.0209,
+     "HOME_UNDER|Mallorca / under 3.5 goals": 0.452,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2141,
+     "AWAY_UNDER|Burgos CF / under 3.5 goals": 0.1265
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Mallorca / over 4.5 goals": 0.0694,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0073,
+     "AWAY_OVER|Burgos CF / over 4.5 goals": 0.0124,
+     "HOME_UNDER|Mallorca / under 4.5 goals": 0.532,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2456,
+     "AWAY_UNDER|Burgos CF / under 4.5 goals": 0.1333
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.3183,
-     "OVER|Over 1.5 goals": 0.6817
+     "UNDER|Under 1.5 goals": 0.3207,
+     "OVER|Over 1.5 goals": 0.6793
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.791,
-     "OVER|Over 3.5 goals": 0.209
+     "UNDER|Under 3.5 goals": 0.7958,
+     "OVER|Over 3.5 goals": 0.2042
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.9107,
      "OVER|Over 4.5 goals": 0.0893
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3487,
-     "OVER|Over 0.5 goals": 0.6513
+     "UNDER|Under 0.5 goals": 0.3479,
+     "OVER|Over 0.5 goals": 0.6521
     },
     "First half over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.7206,
@@ -20497,32 +20509,37 @@
    "away": "CD Castellon",
    "kickoff_utc": "2026-12-13T17:30:00Z",
    "x12": [
-    2.7522,
-    3.9386,
-    2.6127
+    2.7701,
+    3.9117,
+    2.6085
    ],
    "ou": [
     2.5,
     [
-     1.6077,
-     2.6455
+     1.6034,
+     2.6574
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0105,
-   "ou_spread": 0.0231,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0178,
+   "ou_spread": 0.0271,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6413,
-     "NO|No": 0.3587
+     "YES|Yes": 0.6436,
+     "NO|No": 0.3564
+    },
+    "Half-time result": {
+     "HOME|Córdoba CF": 0.3044,
+     "DRAW|Draw": 0.3816,
+     "AWAY|CD Castellon": 0.314
     },
     "Winner and both teams to score": {
-     "HOME_YES|Córdoba CF / Yes": 0.2085,
-     "DRAW_YES|Draw / Yes": 0.2091,
-     "AWAY_YES|CD Castellon / Yes": 0.2205,
-     "HOME_NO|Córdoba CF / No": 0.1523,
-     "DRAW_NO|Draw / No": 0.0473,
-     "AWAY_NO|CD Castellon / No": 0.1623
+     "HOME_YES|Córdoba CF / Yes": 0.208,
+     "DRAW_YES|Draw / Yes": 0.2105,
+     "AWAY_YES|CD Castellon / Yes": 0.2172,
+     "HOME_NO|Córdoba CF / No": 0.1506,
+     "DRAW_NO|Draw / No": 0.0487,
+     "AWAY_NO|CD Castellon / No": 0.165
     },
     "Winner and over/under 2.5": {
      "HOME_OVER|Córdoba CF / over 2.5 goals": 0.2569,
@@ -20533,13 +20550,8 @@
      "AWAY_UNDER|CD Castellon / under 2.5 goals": 0.1167
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6102,
-     "OVER|Over 3.5 goals": 0.3898
-    },
-    "Half-time result": {
-     "HOME|Córdoba CF": 0.3037,
-     "DRAW|Draw": 0.3807,
-     "AWAY|CD Castellon": 0.3156
+     "UNDER|Under 3.5 goals": 0.6059,
+     "OVER|Over 3.5 goals": 0.3941
     }
    }
   },
@@ -20550,50 +20562,21 @@
    "away": "CD Tenerife",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    1.8877,
-    3.614,
-    5.1667
+    1.8819,
+    3.6366,
+    5.1644
    ],
    "ou": [
     2.5,
     [
-     2.2073,
-     1.8283
+     2.2125,
+     1.8247
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0113,
-   "ou_spread": 0.0205,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0114,
+   "ou_spread": 0.0244,
    "markets": {
-    "Half-time result": {
-     "HOME|Valladolid": 0.3862,
-     "DRAW|Draw": 0.4333,
-     "AWAY|Tenerife": 0.1805
-    },
-    "Winner and both teams to score": {
-     "HOME_YES|Valladolid / Yes": 0.2164,
-     "DRAW_YES|Draw / Yes": 0.1857,
-     "AWAY_YES|Tenerife / Yes": 0.0884,
-     "HOME_NO|Valladolid / No": 0.3082,
-     "DRAW_NO|Draw / No": 0.0892,
-     "AWAY_NO|Tenerife / No": 0.1121
-    },
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Valladolid / over 2.5 goals": 0.2923,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0586,
-     "AWAY_OVER|Tenerife / over 2.5 goals": 0.098,
-     "HOME_UNDER|Valladolid / under 2.5 goals": 0.2373,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2147,
-     "AWAY_UNDER|Tenerife / under 2.5 goals": 0.0991
-    },
-    "Winner and over/under 3.5": {
-     "HOME_OVER|Valladolid / over 3.5 goals": 0.1442,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0593,
-     "AWAY_OVER|Tenerife / over 3.5 goals": 0.0415,
-     "HOME_UNDER|Valladolid / under 3.5 goals": 0.3822,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2128,
-     "AWAY_UNDER|Tenerife / under 3.5 goals": 0.1601
-    },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0893,
      "OVER|Over 0.5 goals": 0.9107
@@ -20605,6 +20588,27 @@
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8986,
      "OVER|Over 4.5 goals": 0.1014
+    },
+    "Half-time result": {
+     "HOME|Valladolid": 0.3862,
+     "DRAW|Draw": 0.4333,
+     "AWAY|Tenerife": 0.1805
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Valladolid / Yes": 0.216,
+     "DRAW_YES|Draw / Yes": 0.1854,
+     "AWAY_YES|Tenerife / Yes": 0.0883,
+     "HOME_NO|Valladolid / No": 0.3121,
+     "DRAW_NO|Draw / No": 0.0891,
+     "AWAY_NO|Tenerife / No": 0.1091
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Valladolid / over 2.5 goals": 0.2923,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0586,
+     "AWAY_OVER|Tenerife / over 2.5 goals": 0.098,
+     "HOME_UNDER|Valladolid / under 2.5 goals": 0.2373,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2147,
+     "AWAY_UNDER|Tenerife / under 2.5 goals": 0.0991
     }
    }
   },
@@ -20615,20 +20619,20 @@
    "away": "Aucas",
    "kickoff_utc": "2026-12-13T21:30:00Z",
    "x12": [
-    4.093,
-    3.4924,
-    2.1306
+    4.0745,
+    3.4766,
+    2.1416
    ],
    "ou": [
     2.5,
     [
-     2.4266,
-     1.7009
+     2.4433,
+     1.6929
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0178,
-   "ou_spread": 0.0274
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0151,
+   "ou_spread": 0.021
   },
   {
    "source": "Smarkets (borsa)",
@@ -20637,9 +20641,9 @@
    "away": "Barcelona SC",
    "kickoff_utc": "2026-12-13T19:00:00Z",
    "x12": [
-    1.3429,
-    6.1541,
-    10.7706
+    1.3291,
+    6.3903,
+    10.9709
    ],
    "ou": [
     2.5,
@@ -20648,15 +20652,9 @@
      2.5726
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0133,
-   "ou_spread": 0.0298,
-   "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.4804,
-     "NO|No": 0.5196
-    }
-   }
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0113,
+   "ou_spread": 0.0298
   },
   {
    "source": "Smarkets (borsa)",
@@ -20672,14 +20670,18 @@
    "ou": [
     2.5,
     [
-     1.798,
-     2.2531
+     1.7943,
+     2.259
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0166,
-   "ou_spread": 0.0279,
+   "ou_spread": 0.0218,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5777,
+     "NO|No": 0.4223
+    },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9238,
      "OVER|Over 5.5 goals": 0.0762
@@ -20693,20 +20695,26 @@
    "away": "Universitario de Deportes",
    "kickoff_utc": "2026-12-13T22:00:00Z",
    "x12": [
-    2.1488,
-    3.3454,
-    4.2428
+    2.1764,
+    3.3337,
+    4.1571
    ],
    "ou": [
     2.5,
     [
-     2.5092,
-     1.6626
+     2.4921,
+     1.6702
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0178,
-   "ou_spread": 0.0329
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0174,
+   "ou_spread": 0.0321,
+   "markets": {
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.8079,
+     "OVER|Over 3.5 goals": 0.1921
+    }
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -20745,13 +20753,20 @@
    "away": "Always Ready",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    7.4414,
-    5.6195,
-    1.4542
+    7.4607,
+    5.5067,
+    1.4612
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0192
+   "ou": [
+    2.5,
+    [
+     1.5468,
+     2.8289
+    ]
+   ],
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0147,
+   "ou_spread": 0.0348
   },
   {
    "source": "Smarkets (borsa)",
@@ -20760,61 +20775,45 @@
    "away": "Club Bolívar",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    27.7133,
-    11.9333,
-    1.1362
+    29.5199,
+    12.654,
+    1.1273
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0237,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5245,
-     "NO|No": 0.4755
+     "YES|Yes": 0.5267,
+     "NO|No": 0.4733
     },
     "Winner and both teams to score": {
-     "HOME_YES|San Antonio / Yes": 0.0223,
-     "DRAW_YES|Draw / Yes": 0.0665,
-     "AWAY_YES|Bolívar / Yes": 0.4066,
-     "HOME_NO|San Antonio / No": 0.0134,
-     "DRAW_NO|Draw / No": 0.013,
-     "AWAY_NO|Bolívar / No": 0.4782
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|San Antonio / over 1.5 goals": 0.0384,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.0661,
-     "AWAY_OVER|Bolívar / over 1.5 goals": 0.8274,
-     "HOME_UNDER|San Antonio / under 1.5 goals": 0.0086,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0118,
-     "AWAY_UNDER|Bolívar / under 1.5 goals": 0.0476
+     "HOME_YES|San Antonio / Yes": 0.0204,
+     "DRAW_YES|Draw / Yes": 0.0639,
+     "AWAY_YES|Bolívar / Yes": 0.409,
+     "HOME_NO|San Antonio / No": 0.0123,
+     "DRAW_NO|Draw / No": 0.0114,
+     "AWAY_NO|Bolívar / No": 0.483
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|San Antonio / over 2.5 goals": 0.0242,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0296,
-     "AWAY_OVER|Bolívar / over 2.5 goals": 0.7519,
-     "HOME_UNDER|San Antonio / under 2.5 goals": 0.0101,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.0476,
-     "AWAY_UNDER|Bolívar / under 2.5 goals": 0.1367
+     "HOME_OVER|San Antonio / over 2.5 goals": 0.0224,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.03,
+     "AWAY_OVER|Bolívar / over 2.5 goals": 0.7576,
+     "HOME_UNDER|San Antonio / under 2.5 goals": 0.0114,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.0438,
+     "AWAY_UNDER|Bolívar / under 2.5 goals": 0.1349
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|San Antonio / over 3.5 goals": 0.0126,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0308,
-     "AWAY_OVER|Bolívar / over 3.5 goals": 0.5816,
-     "HOME_UNDER|San Antonio / under 3.5 goals": 0.0245,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.0473,
-     "AWAY_UNDER|Bolívar / under 3.5 goals": 0.3032
+     "HOME_OVER|San Antonio / over 3.5 goals": 0.0113,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.031,
+     "AWAY_OVER|Bolívar / over 3.5 goals": 0.5845,
+     "HOME_UNDER|San Antonio / under 3.5 goals": 0.0223,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0464,
+     "AWAY_UNDER|Bolívar / under 3.5 goals": 0.3045
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.0688,
-     "OVER|Over 1.5 goals": 0.9312
-    },
-    "First half winner and both teams to score": {
-     "HOME_YES|San Antonio / Yes": 0.0184,
-     "DRAW_YES|Draw / Yes": 0.0909,
-     "AWAY_YES|Bolívar / Yes": 0.1137,
-     "HOME_NO|San Antonio / No": 0.0569,
-     "DRAW_NO|Draw / No": 0.1351,
-     "AWAY_NO|Bolívar / No": 0.585
+     "UNDER|Under 1.5 goals": 0.0639,
+     "OVER|Over 1.5 goals": 0.9361
     }
    }
   },
@@ -20825,9 +20824,9 @@
    "away": "Jamaica",
    "kickoff_utc": "2026-12-13T20:30:00Z",
    "x12": [
-    1.2351,
-    7.7224,
-    16.4235
+    1.2338,
+    7.714,
+    16.7061
    ],
    "ou": [
     2.5,
@@ -20836,13 +20835,13 @@
      3.29
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0132,
    "ou_spread": 0.0193,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4745,
-     "NO|No": 0.5255
+     "YES|Yes": 0.4795,
+     "NO|No": 0.5205
     },
     "Half-time/full-time": {
      "HOME_HOME|USA / USA": 0.5781,
@@ -20861,30 +20860,30 @@
      "AWAY|Jamaica": 0.0868
     },
     "Winner and both teams to score": {
-     "HOME_YES|USA / Yes": 0.3493,
+     "HOME_YES|USA / Yes": 0.3491,
      "DRAW_YES|Draw / Yes": 0.0981,
      "AWAY_YES|Jamaica / Yes": 0.0352,
-     "HOME_NO|USA / No": 0.4589,
+     "HOME_NO|USA / No": 0.4586,
      "DRAW_NO|Draw / No": 0.0301,
-     "AWAY_NO|Jamaica / No": 0.0283
+     "AWAY_NO|Jamaica / No": 0.0289
     },
     "First half winner and both teams to score": {
-     "HOME_YES|USA / Yes": 0.0912,
-     "DRAW_YES|Draw / Yes": 0.0912,
+     "HOME_YES|USA / Yes": 0.0884,
+     "DRAW_YES|Draw / Yes": 0.0905,
      "AWAY_YES|Jamaica / Yes": 0.0141,
-     "HOME_NO|USA / No": 0.5396,
-     "DRAW_NO|Draw / No": 0.1941,
-     "AWAY_NO|Jamaica / No": 0.0698
+     "HOME_NO|USA / No": 0.5435,
+     "DRAW_NO|Draw / No": 0.195,
+     "AWAY_NO|Jamaica / No": 0.0685
     },
     "Odd or even score": {
      "ODD|Odd": 0.508,
      "EVEN|Even": 0.492
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.1354,
-     "RANGE|2 - 3": 0.406,
-     "RANGE|4 - 6": 0.3981,
-     "RANGE|7 or more goals": 0.0605
+     "RANGE|0 - 1": 0.135,
+     "RANGE|2 - 3": 0.4049,
+     "RANGE|4 - 6": 0.3999,
+     "RANGE|7 or more goals": 0.0603
     },
     "Winner and over/under 1.5": {
      "HOME_OVER|USA / over 1.5 goals": 0.7206,
@@ -20895,28 +20894,28 @@
      "AWAY_UNDER|Jamaica / under 1.5 goals": 0.0196
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|USA / over 2.5 goals": 0.6091,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0374,
-     "AWAY_OVER|Jamaica / over 2.5 goals": 0.0383,
-     "HOME_UNDER|USA / under 2.5 goals": 0.2005,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.0883,
-     "AWAY_UNDER|Jamaica / under 2.5 goals": 0.0264
+     "HOME_OVER|USA / over 2.5 goals": 0.6101,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0375,
+     "AWAY_OVER|Jamaica / over 2.5 goals": 0.0384,
+     "HOME_UNDER|USA / under 2.5 goals": 0.1991,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.0885,
+     "AWAY_UNDER|Jamaica / under 2.5 goals": 0.0265
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|USA / over 3.5 goals": 0.4052,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0403,
+     "HOME_OVER|USA / over 3.5 goals": 0.4058,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0404,
      "AWAY_OVER|Jamaica / over 3.5 goals": 0.0162,
-     "HOME_UNDER|USA / under 3.5 goals": 0.4019,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.0881,
+     "HOME_UNDER|USA / under 3.5 goals": 0.401,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0882,
      "AWAY_UNDER|Jamaica / under 3.5 goals": 0.0484
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|USA / over 4.5 goals": 0.2566,
+     "HOME_OVER|USA / over 4.5 goals": 0.2569,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0081,
      "AWAY_OVER|Jamaica / over 4.5 goals": 0.0113,
-     "HOME_UNDER|USA / under 4.5 goals": 0.5516,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.1205,
-     "AWAY_UNDER|Jamaica / under 4.5 goals": 0.052
+     "HOME_UNDER|USA / under 4.5 goals": 0.5509,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.1207,
+     "AWAY_UNDER|Jamaica / under 4.5 goals": 0.0521
     },
     "Both teams to score and over/under 2.5": {
      "YES_OVER|Yes / Over": 0.4294,
@@ -20969,24 +20968,24 @@
    "away": "Atlético Bucaramanga",
    "kickoff_utc": "2026-12-13T23:30:00Z",
    "x12": [
-    2.0432,
-    3.3804,
-    4.6564
+    2.039,
+    3.3973,
+    4.6467
    ],
    "ou": [
     2.5,
     [
-     2.4033,
-     1.7126
+     2.4072,
+     1.7106
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0096,
-   "ou_spread": 0.0274,
+   "ou_spread": 0.0241,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4863,
-     "NO|No": 0.5137
+     "YES|Yes": 0.487,
+     "NO|No": 0.513
     },
     "Half-time result": {
      "HOME|Santa Fe": 0.3496,
@@ -21006,9 +21005,9 @@
    "away": "FAR Rabat",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    5.4523,
-    3.6077,
-    1.8539
+    5.548,
+    3.6001,
+    1.8451
    ],
    "ou": [
     2.5,
@@ -21017,13 +21016,13 @@
      1.7084
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0176,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0147,
    "ou_spread": 0.0277,
    "markets": {
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7903,
-     "OVER|Over 3.5 goals": 0.2097
+     "UNDER|Under 3.5 goals": 0.791,
+     "OVER|Over 3.5 goals": 0.209
     }
    }
   },
@@ -21045,17 +21044,21 @@
      1.4963
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0175,
    "ou_spread": 0.0372,
    "markets": {
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.4001,
+     "OVER|Over 1.5 goals": 0.5999
+    },
     "Over/under 3.5": {
      "UNDER|Under 3.5 goals": 0.8495,
      "OVER|Over 3.5 goals": 0.1505
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.4004,
-     "OVER|Over 0.5 goals": 0.5996
+     "UNDER|Under 0.5 goals": 0.4018,
+     "OVER|Over 0.5 goals": 0.5982
     }
    }
   },
@@ -21070,16 +21073,9 @@
     3.7898,
     7.9897
    ],
-   "ou": [
-    2.5,
-    [
-     3.0574,
-     1.486
-    ]
-   ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0188,
-   "ou_spread": 0.0318
+   "ou": null,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0188
   },
   {
    "source": "Smarkets (borsa)",
@@ -21118,13 +21114,13 @@
    "away": "Antofagasta",
    "kickoff_utc": "2026-12-13T23:30:00Z",
    "x12": [
-    2.5111,
-    3.3872,
-    3.2623
+    2.518,
+    3.3835,
+    3.254
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0268
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0338
   },
   {
    "source": "Smarkets (borsa)",
@@ -21133,13 +21129,13 @@
    "away": "Arsenal de Sarandi",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    2.8941,
-    2.7162,
-    3.4927
+    2.8142,
+    2.7972,
+    3.4824
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.019,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0275,
    "markets": {
     "Half-time result": {
      "HOME|Club Social y Deportivo Camioneros": 0.259,
@@ -21155,13 +21151,31 @@
    "away": "Xelajú MC",
    "kickoff_utc": "2026-12-14T00:00:00Z",
    "x12": [
-    1.5644,
-    4.7239,
-    6.7082
+    1.5353,
+    4.6789,
+    7.4121
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:28:49+00:00",
-   "x12_spread": 0.0373
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0254,
+   "markets": {
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9306,
+     "OVER|Over 5.5 goals": 0.0694
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2659,
+     "OVER|Over 0.5 goals": 0.7341
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.6223,
+     "OVER|Over 1.5 goals": 0.3777
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8593,
+     "OVER|Over 2.5 goals": 0.1407
+    }
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -21170,12 +21184,12 @@
    "away": "Motagua",
    "kickoff_utc": "2026-12-13T21:00:00Z",
    "x12": [
-    1.8938,
-    3.8182,
-    4.7605
+    1.9032,
+    3.7742,
+    4.771
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0222,
    "markets": {
     "Over/under 0.5": {
@@ -21195,28 +21209,32 @@
    "away": "Universidad de Chile",
    "kickoff_utc": "2026-12-13T21:00:00Z",
    "x12": [
-    2.6789,
-    3.3484,
-    3.0482
+    2.6764,
+    3.3689,
+    3.0346
    ],
    "ou": [
     2.5,
     [
-     2.11,
-     1.9009
+     2.1102,
+     1.9008
     ]
    ],
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0107,
-   "ou_spread": 0.0315,
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0131,
+   "ou_spread": 0.0224,
    "markets": {
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0879,
+     "OVER|Over 0.5 goals": 0.9121
+    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7431,
-     "OVER|Over 3.5 goals": 0.2569
+     "UNDER|Under 3.5 goals": 0.7362,
+     "OVER|Over 3.5 goals": 0.2638
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8852,
-     "OVER|Over 4.5 goals": 0.1148
+     "UNDER|Under 4.5 goals": 0.8785,
+     "OVER|Over 4.5 goals": 0.1215
     }
    }
   },
@@ -21227,13 +21245,13 @@
    "away": "Portmore United FC",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    5.349,
-    3.9242,
-    1.7914
+    5.2674,
+    3.9382,
+    1.7978
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.0317
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0329
   },
   {
    "source": "Smarkets (borsa)",
@@ -21242,13 +21260,13 @@
    "away": "Estrella del Sur",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    2.0804,
-    3.0807,
-    5.1356
+    2.0926,
+    3.0511,
+    5.1449
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
-   "x12_spread": 0.037
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
+   "x12_spread": 0.0342
   },
   {
    "source": "Smarkets (borsa)",
@@ -21257,12 +21275,12 @@
    "away": "Mount Pleasant FA",
    "kickoff_utc": "2026-12-13T20:00:00Z",
    "x12": [
-    15.3084,
-    6.8485,
-    1.268
+    16.6212,
+    6.7382,
+    1.2635
    ],
    "ou": null,
-   "fetched_utc": "2026-12-13T15:50:25+00:00",
+   "fetched_utc": "2026-12-13T16:20:25+00:00",
    "x12_spread": 0.0385
   },
   {
