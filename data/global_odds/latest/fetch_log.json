@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-13T19:05:50+00:00",
+ "started_utc": "2026-12-13T19:35:50+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 25,
-  "smarkets_markets": 2330,
+  "smarkets_markets": 2342,
   "smarkets_contracts": 2694,
-  "smarkets_markets_illiquid": 613,
-  "smarkets_references": 20,
-  "matchbook_events": 136,
-  "matchbook_references": 21,
-  "references_total": 529,
-  "usable_refreshed": 41
+  "smarkets_markets_illiquid": 592,
+  "smarkets_references": 22,
+  "matchbook_events": 131,
+  "matchbook_references": 20,
+  "references_total": 530,
+  "usable_refreshed": 42
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45472887",
    "inplay_enabled": true,
-   "modified": "2026-12-13T19:05:23.578928Z",
+   "modified": "2026-12-13T19:35:48.017220Z",
    "name": "Napoli vs AC Milan",
    "parent_id": "30371165",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -120,8 +120,8 @@
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 22,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 22,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 21,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 20,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 7,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 21,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 8,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 6,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 6,
    "BTTS_AND_OVER | Both teams to score and over/under 4.5": 6,
@@ -134,11 +134,11 @@
    "CORNERS_OVER_UNDER | Over/under 9.5 corners": 6,
    "CORNERS_OVER_UNDER | Over/under 10.5 corners": 6,
    "CORNER_RANGE | Total corners in range": 6,
-   "FIRST_HALF_CORNERS_OVER_UNDER | First half over/under 3.5 corners": 6,
    "FIRST_HALF_CORNERS_OVER_UNDER | First half over/under 4.5 corners": 6,
    "FIRST_HALF_CORNERS_OVER_UNDER | First half over/under 5.5 corners": 6,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 6,
-   "TO_QUALIFY | To qualify": 6
+   "TO_QUALIFY | To qualify": 6,
+   "FIRST_GOALSCORER | First goalscorer": 5
   },
   "smarkets_contract": {
    "competitor_id": 201755,
@@ -161,12 +161,8 @@
    "501913793": {
     "bids": [
      {
-      "price": 8772,
-      "quantity": 57741924
-     },
-     {
       "price": 8696,
-      "quantity": 2330729
+      "quantity": 69214365
      },
      {
       "price": 8621,
@@ -179,16 +175,20 @@
     ],
     "offers": [
      {
+      "price": 8772,
+      "quantity": 2464220
+     },
+     {
       "price": 8850,
-      "quantity": 10600897
+      "quantity": 970670454
      },
      {
       "price": 8929,
-      "quantity": 741559228
+      "quantity": 64487200
      },
      {
       "price": 9009,
-      "quantity": 7153169
+      "quantity": 7427132
      }
     ]
    }
@@ -1027,15 +1027,15 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 324,
-   "total | Total": 173,
-   "total | 1st Half Total": 68,
-   "one_x_two | Match Odds": 22,
-   "both_to_score | Both Teams To Score": 22,
-   "correct_score | Correct Score": 22,
-   "other | Draw No Bet": 22,
-   "other | Double Chance": 22,
-   "other | Half-time Result": 22,
+   "handicap | Handicap": 315,
+   "total | Total": 168,
+   "total | 1st Half Total": 65,
+   "one_x_two | Match Odds": 21,
+   "both_to_score | Both Teams To Score": 21,
+   "correct_score | Correct Score": 21,
+   "other | Draw No Bet": 21,
+   "other | Half-time Result": 21,
+   "other | Double Chance": 21,
    "other | Match Result and Total Goals": 16,
    "total | Home Team Total Goals": 15,
    "total | Away Team Total Goals": 15,
@@ -1048,6 +1048,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-13T19:05:56+00:00",
+ "finished_utc": "2026-12-13T19:35:57+00:00",
  "refresh_status": "published"
 }
