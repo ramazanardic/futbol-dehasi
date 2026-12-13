@@ -23,11 +23,22 @@ from scipy.stats import nbinom, poisson
 
 MODEL_DIR = Path(__file__).resolve().parents[3] / "data" / "calibration" / "korner_kart"
 TEAM_ALPHA = 0.08
+VENUE_ALPHA = 0.10
 LEAGUE_ALPHA = 0.005
 LEAGUE_CARD_ALPHA = 0.02  # kart eğilimi sezonlar arasında hızlı değişiyor (hakem talimatları)
+LEAGUE_FOUL_ALPHA = 0.02
+MIN_VENUE_MATCHES = 3
+MIN_LEAGUE_FOUL_MATCHES = 30
 TARGETS = ("hc", "ac", "hk", "ak")
-FEATURES = ["p_h", "p_d", "p_a", "p_o", "sup", "h_cf_e", "h_ca_e", "a_cf_e", "a_ca_e", "h_yf_e", "h_ya_e",
-            "a_yf_e", "a_ya_e", "h_n", "a_n", "lg_c", "lg_y"]
+OPTIONAL_STAT_COLS = ("HomeShots", "AwayShots", "HomeTarget", "AwayTarget", "HomeFouls", "AwayFouls")
+FEATURES = [
+    "p_h", "p_d", "p_a", "p_o", "sup", "abs_sup", "closeness",
+    "h_cf_e", "h_ca_e", "a_cf_e", "a_ca_e",
+    "h_yf_e", "h_ya_e", "a_yf_e", "a_ya_e",
+    "h_venue_cf", "a_venue_cf", "h_venue_yf", "a_venue_yf",
+    "h_sf_e", "h_st_e", "h_fl_e", "a_sf_e", "a_st_e", "a_fl_e",
+    "h_n", "a_n", "lg_c", "lg_y", "lg_fl",
+]
 LGB_PARAMS = dict(objective="poisson", learning_rate=0.03, num_leaves=31, min_child_samples=200, subsample=0.8,
                   subsample_freq=1, colsample_bytree=0.8, verbose=-1, random_state=7)
 STAT_COLS = ["HomeCorners", "AwayCorners", "HomeYellow", "AwayYellow", "HomeRed", "AwayRed"]
@@ -50,7 +61,15 @@ def market_features(df: pd.DataFrame) -> pd.DataFrame:
     po = _devig_power(ou.to_numpy(float))
     out = pd.DataFrame({"p_h": p[:, 0], "p_d": p[:, 1], "p_a": p[:, 2], "p_o": po[:, 0]}, index=df.index)
     out["sup"] = np.log(out.p_h / out.p_a)
+    out["abs_sup"] = np.abs(out["sup"])
+    out["closeness"] = 1.0 - np.maximum(out["p_h"], out["p_a"])
     return out
+
+
+def _opt_col(df: pd.DataFrame, col: str) -> pd.Series:
+    if col in df:
+        return pd.to_numeric(df[col], errors="coerce")
+    return pd.Series(np.nan, index=df.index, dtype=float)
 
 
 def history_features(df: pd.DataFrame) -> pd.DataFrame:
@@ -59,24 +78,39 @@ def history_features(df: pd.DataFrame) -> pd.DataFrame:
     idx = np.arange(len(d))
     hk = d.HomeYellow + d.HomeRed.fillna(0)
     ak = d.AwayYellow + d.AwayRed.fillna(0)
+    hs, as_ = _opt_col(d, "HomeShots"), _opt_col(d, "AwayShots")
+    hst, ast = _opt_col(d, "HomeTarget"), _opt_col(d, "AwayTarget")
+    hfl, afl = _opt_col(d, "HomeFouls"), _opt_col(d, "AwayFouls")
     long = pd.concat([
         pd.DataFrame({"i": idx, "team": d.HomeTeam, "cf": d.HomeCorners, "ca": d.AwayCorners, "yf": hk, "ya": ak,
-                      "home": 1}),
+                      "sf": hs, "st": hst, "fl": hfl, "home": 1}),
         pd.DataFrame({"i": idx, "team": d.AwayTeam, "cf": d.AwayCorners, "ca": d.HomeCorners, "yf": ak, "ya": hk,
-                      "home": 0}),
+                      "sf": as_, "st": ast, "fl": afl, "home": 0}),
     ]).sort_values(["i", "home"], ascending=[True, False], kind="stable")
     g = long.groupby("team", sort=False)
-    for c in ("cf", "ca", "yf", "ya"):
-        long[c + "_e"] = g[c].transform(lambda s: s.shift().ewm(alpha=TEAM_ALPHA, min_periods=1).mean())
+    for c in ("cf", "ca", "yf", "ya", "sf", "st", "fl"):
+        long[c + "_e"] = g[c].transform(lambda s: s.shift().ewm(alpha=TEAM_ALPHA, min_periods=1, ignore_na=True).mean())
     long["n"] = g.cumcount()
     out = pd.DataFrame(index=d.index)
     for side, flag in (("h", 1), ("a", 0)):
         part = long[long.home == flag].set_index("i")
-        for c in ("cf_e", "ca_e", "yf_e", "ya_e", "n"):
+        for c in ("cf_e", "ca_e", "yf_e", "ya_e", "sf_e", "st_e", "fl_e", "n"):
             out[f"{side}_{c}"] = part[c].reindex(idx).to_numpy()
-    for name, src, alpha in (("lg_c", d.HomeCorners + d.AwayCorners, LEAGUE_ALPHA), ("lg_y", hk + ak, LEAGUE_CARD_ALPHA)):
+    out["h_venue_cf"] = d.HomeCorners.groupby(d.HomeTeam, sort=False).transform(
+        lambda s: s.shift().ewm(alpha=VENUE_ALPHA, min_periods=MIN_VENUE_MATCHES, ignore_na=True).mean()).to_numpy()
+    out["h_venue_yf"] = hk.groupby(d.HomeTeam, sort=False).transform(
+        lambda s: s.shift().ewm(alpha=VENUE_ALPHA, min_periods=MIN_VENUE_MATCHES, ignore_na=True).mean()).to_numpy()
+    out["a_venue_cf"] = d.AwayCorners.groupby(d.AwayTeam, sort=False).transform(
+        lambda s: s.shift().ewm(alpha=VENUE_ALPHA, min_periods=MIN_VENUE_MATCHES, ignore_na=True).mean()).to_numpy()
+    out["a_venue_yf"] = ak.groupby(d.AwayTeam, sort=False).transform(
+        lambda s: s.shift().ewm(alpha=VENUE_ALPHA, min_periods=MIN_VENUE_MATCHES, ignore_na=True).mean()).to_numpy()
+    for name, src, alpha, mp in (
+        ("lg_c", d.HomeCorners + d.AwayCorners, LEAGUE_ALPHA, 50),
+        ("lg_y", hk + ak, LEAGUE_CARD_ALPHA, 50),
+        ("lg_fl", hfl + afl, LEAGUE_FOUL_ALPHA, MIN_LEAGUE_FOUL_MATCHES),
+    ):
         out[name] = src.groupby(d.Division).transform(
-            lambda s, a=alpha: s.shift().ewm(alpha=a, min_periods=50).mean()).to_numpy()
+            lambda s, a=alpha, m=mp: s.shift().ewm(alpha=a, min_periods=m, ignore_na=True).mean()).to_numpy()
     return out
 
 
@@ -111,9 +145,10 @@ class KornerKartModel:
     total_corner_ratio: float = 1.2
     trained_until: str = ""
     extra: dict[str, Any] = field(default_factory=dict)
+    features: list[str] = field(default_factory=lambda: list(FEATURES))
 
     def expected(self, X: pd.DataFrame) -> dict[str, np.ndarray]:
-        return {t: np.asarray(self.boosters[t].predict(X[FEATURES])) for t in TARGETS}
+        return {t: np.asarray(self.boosters[t].predict(X[self.features])) for t in TARGETS}
 
     def line_probs(self, X: pd.DataFrame) -> pd.DataFrame:
         mu = self.expected(X)
@@ -153,7 +188,10 @@ def load(directory: Path = MODEL_DIR) -> KornerKartModel:
     meta = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
     boosters = {t: lgb.Booster(model_str=(directory / f"{t}.txt").read_text(encoding="utf-8").replace("\r", ""))
                 for t in TARGETS}
-    return KornerKartModel(boosters, meta["corner_ratio"], meta["total_corner_ratio"], meta["trained_until"])
+    return KornerKartModel(
+        boosters, meta["corner_ratio"], meta["total_corner_ratio"], meta["trained_until"],
+        features=list(meta.get("features") or FEATURES),
+    )
 
 
 def _dispersion(y: np.ndarray, mu: np.ndarray) -> float:
@@ -184,25 +222,73 @@ def train(d: pd.DataFrame, until: str, valid_from: str | None = None) -> KornerK
     return KornerKartModel(boosters, round(corner_ratio, 3), round(total_ratio, 3), until, {"trees": trees})
 
 
+def _ewm_push(acc: dict[str, list[float]], key: str, val: Any, alpha: float) -> None:
+    try:
+        v = float(val)
+    except (TypeError, ValueError):
+        return
+    if not np.isfinite(v):
+        return
+    num, den = acc.get(key, [0.0, 0.0])
+    num = (1.0 - alpha) * num + v
+    den = (1.0 - alpha) * den + 1.0
+    acc[key] = [num, den]
+
+
 def team_state(d: pd.DataFrame) -> dict[str, Any]:
     """Canlı tahmin için her takımın ve ligin son üstel ortalamaları (``prepare`` çıktısından)."""
+    acc: dict[str, dict[str, list[float]]] = {}
+    counts: dict[str, dict[str, int]] = {}
+    has_hs, has_as = "HomeShots" in d, "AwayShots" in d
+    has_ht, has_at = "HomeTarget" in d, "AwayTarget" in d
+    has_hf, has_af = "HomeFouls" in d, "AwayFouls" in d
+    for idx, row in enumerate(d.itertuples(index=False)):
+        hs = d.HomeShots.iat[idx] if has_hs else np.nan
+        as_ = d.AwayShots.iat[idx] if has_as else np.nan
+        hst = d.HomeTarget.iat[idx] if has_ht else np.nan
+        ast = d.AwayTarget.iat[idx] if has_at else np.nan
+        hfl = d.HomeFouls.iat[idx] if has_hf else np.nan
+        afl = d.AwayFouls.iat[idx] if has_af else np.nan
+        for is_home, team, cf, ca, yf, ya, sf, st, fl in (
+            (True, row.HomeTeam, row.hc, row.ac, row.hk, row.ak, hs, hst, hfl),
+            (False, row.AwayTeam, row.ac, row.hc, row.ak, row.hk, as_, ast, afl),
+        ):
+            t_acc = acc.setdefault(team, {})
+            t_cnt = counts.setdefault(team, {"n": 0, "hn": 0, "an": 0})
+            for k, v in (("cf_e", cf), ("ca_e", ca), ("yf_e", yf), ("ya_e", ya), ("sf_e", sf), ("st_e", st), ("fl_e", fl)):
+                _ewm_push(t_acc, k, v, TEAM_ALPHA)
+            t_cnt["n"] += 1
+            if is_home:
+                _ewm_push(t_acc, "home_cf", cf, VENUE_ALPHA)
+                _ewm_push(t_acc, "home_yf", yf, VENUE_ALPHA)
+                t_cnt["hn"] += 1
+            else:
+                _ewm_push(t_acc, "away_cf", cf, VENUE_ALPHA)
+                _ewm_push(t_acc, "away_yf", yf, VENUE_ALPHA)
+                t_cnt["an"] += 1
     teams: dict[str, dict[str, float]] = {}
-    for row in d.itertuples(index=False):
-        for team, cf, ca, yf, ya in ((row.HomeTeam, row.hc, row.ac, row.hk, row.ak),
-                                     (row.AwayTeam, row.ac, row.hc, row.ak, row.hk)):
-            s = teams.get(team)
-            if s is None:
-                teams[team] = {"cf_e": float(cf), "ca_e": float(ca), "yf_e": float(yf), "ya_e": float(ya), "n": 1}
-                continue
-            for k, v in (("cf_e", cf), ("ca_e", ca), ("yf_e", yf), ("ya_e", ya)):
-                s[k] = (1 - TEAM_ALPHA) * s[k] + TEAM_ALPHA * float(v)
-            s["n"] += 1
+    for team, t_acc in acc.items():
+        t_cnt = counts[team]
+        st_dict: dict[str, float] = {k: (t_acc[k][0] / t_acc[k][1] if k in t_acc else np.nan)
+                                     for k in ("cf_e", "ca_e", "yf_e", "ya_e", "sf_e", "st_e", "fl_e")}
+        st_dict["n"] = t_cnt["n"]
+        st_dict["home_cf"] = (t_acc["home_cf"][0] / t_acc["home_cf"][1]) if t_cnt["hn"] >= MIN_VENUE_MATCHES and "home_cf" in t_acc else np.nan
+        st_dict["home_yf"] = (t_acc["home_yf"][0] / t_acc["home_yf"][1]) if t_cnt["hn"] >= MIN_VENUE_MATCHES and "home_yf" in t_acc else np.nan
+        st_dict["away_cf"] = (t_acc["away_cf"][0] / t_acc["away_cf"][1]) if t_cnt["an"] >= MIN_VENUE_MATCHES and "away_cf" in t_acc else np.nan
+        st_dict["away_yf"] = (t_acc["away_yf"][0] / t_acc["away_yf"][1]) if t_cnt["an"] >= MIN_VENUE_MATCHES and "away_yf" in t_acc else np.nan
+        teams[team] = st_dict
     leagues = {}
     for div, g in d.groupby("Division"):
         tc, ty = (g.hc + g.ac).to_numpy(float), (g.hk + g.ak).to_numpy(float)
         w = (1 - LEAGUE_ALPHA) ** np.arange(len(g))[::-1]
         wy = (1 - LEAGUE_CARD_ALPHA) ** np.arange(len(g))[::-1]
-        leagues[div] = {"lg_c": float((w * tc).sum() / w.sum()), "lg_y": float((wy * ty).sum() / wy.sum())}
+        lg_fl = np.nan
+        if "HomeFouls" in g and "AwayFouls" in g:
+            fl_vals = (pd.to_numeric(g["HomeFouls"], errors="coerce") + pd.to_numeric(g["AwayFouls"], errors="coerce")).dropna().to_numpy(float)
+            if len(fl_vals) >= MIN_LEAGUE_FOUL_MATCHES:
+                wf = (1 - LEAGUE_FOUL_ALPHA) ** np.arange(len(fl_vals))[::-1]
+                lg_fl = float((wf * fl_vals).sum() / wf.sum())
+        leagues[div] = {"lg_c": float((w * tc).sum() / w.sum()), "lg_y": float((wy * ty).sum() / wy.sum()), "lg_fl": lg_fl}
     return {"teams": teams, "leagues": leagues}
 
 
@@ -211,11 +297,23 @@ def live_row(state: Mapping[str, Any], home: str, away: str, division: str, x12:
     """Tek maç girdisi. ``x12`` keskin MS oranı, ``ou25`` [Üst, Alt]. Bilinmeyen takım LightGBM'de boş kalır."""
     p = _devig_power(np.array([x12], dtype=float))[0]
     po = _devig_power(np.array([ou25], dtype=float))[0][0] if ou25 else np.nan
-    row: dict[str, float] = {"p_h": p[0], "p_d": p[1], "p_a": p[2], "p_o": po, "sup": float(np.log(p[0] / p[2]))}
+    sup = float(np.log(p[0] / p[2]))
+    row: dict[str, float] = {
+        "p_h": p[0], "p_d": p[1], "p_a": p[2], "p_o": po,
+        "sup": sup, "abs_sup": abs(sup), "closeness": float(1.0 - max(p[0], p[2])),
+    }
     for side, team in (("h", home), ("a", away)):
         s = state["teams"].get(team) or {}
-        for k in ("cf_e", "ca_e", "yf_e", "ya_e", "n"):
+        for k in ("cf_e", "ca_e", "yf_e", "ya_e", "sf_e", "st_e", "fl_e", "n"):
             row[f"{side}_{k}"] = s.get(k, np.nan if k != "n" else 0)
+        if side == "h":
+            row["h_venue_cf"] = s.get("home_cf", np.nan)
+            row["h_venue_yf"] = s.get("home_yf", np.nan)
+        else:
+            row["a_venue_cf"] = s.get("away_cf", np.nan)
+            row["a_venue_yf"] = s.get("away_yf", np.nan)
     lg = state["leagues"].get(division) or {}
-    row["lg_c"], row["lg_y"] = lg.get("lg_c", np.nan), lg.get("lg_y", np.nan)
+    row["lg_c"] = lg.get("lg_c", np.nan)
+    row["lg_y"] = lg.get("lg_y", np.nan)
+    row["lg_fl"] = lg.get("lg_fl", np.nan)
     return pd.DataFrame([row])[FEATURES]

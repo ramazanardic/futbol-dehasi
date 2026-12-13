@@ -64,3 +64,26 @@ def test_live_row_unknown_team_is_missing_not_zero():
     state = kk.team_state(d)
     row = kk.live_row(state, "T1", "Yok FC", "E0", [2.0, 3.4, 3.8], [1.9, 1.9])
     assert np.isfinite(row.h_cf_e.iloc[0]) and np.isnan(row.a_cf_e.iloc[0]) and row.a_n.iloc[0] == 0
+
+
+def test_shot_foul_and_venue_features_match_team_state():
+    raw = _synthetic(400, seed=11)
+    rng = np.random.default_rng(12)
+    raw["HomeShots"] = rng.integers(5, 22, len(raw)).astype(float)
+    raw["AwayShots"] = rng.integers(4, 18, len(raw)).astype(float)
+    raw["HomeTarget"] = rng.integers(1, 9, len(raw)).astype(float)
+    raw["AwayTarget"] = rng.integers(1, 8, len(raw)).astype(float)
+    raw["HomeFouls"] = rng.integers(7, 17, len(raw)).astype(float)
+    raw["AwayFouls"] = rng.integers(7, 17, len(raw)).astype(float)
+    raw.loc[raw.index[:5], ["HomeShots", "HomeFouls"]] = np.nan
+    d = kk.prepare(raw)
+    assert np.isnan(d["h_sf_e"].iloc[0])
+    # Sentetik son satırdan bir sonraki hayali maç için team_state == prepare'in aynı mantığıyla örtüşür
+    last = raw.iloc[-1:]
+    d_sub = kk.prepare(raw.iloc[:-1])
+    state_before_last = kk.team_state(d_sub)
+    row = kk.live_row(state_before_last, last.HomeTeam.iloc[0], last.AwayTeam.iloc[0], "E0", [2.0, 3.5, 3.7], [1.9, 1.9])
+    expected_last = d.iloc[-1]
+    for col in ("h_cf_e", "a_cf_e", "h_sf_e", "a_sf_e", "h_fl_e", "a_fl_e", "h_venue_cf", "a_venue_cf", "lg_fl"):
+        if np.isfinite(expected_last[col]):
+            assert np.isclose(row[col].iloc[0], expected_last[col], atol=1e-9), col

@@ -49,6 +49,20 @@ DEFAULT_ODDS_API_SPORTS: tuple[str, ...] = (
     "soccer_uefa_europa_conference_league",
 )
 
+_PRIORITY_SPORTS = frozenset({
+    "soccer_turkey_super_league",
+    "soccer_epl",
+    "soccer_spain_la_liga",
+    "soccer_italy_serie_a",
+    "soccer_germany_bundesliga",
+    "soccer_france_ligue_one",
+    "soccer_uefa_champs_league",
+    "soccer_uefa_europa_league",
+    "soccer_uefa_europa_conference_league",
+    "soccer_netherlands_eredivisie",
+    "soccer_portugal_primeira_liga",
+})
+
 
 def _book_meta(book_key: str) -> tuple[str, int] | None:
     low = str(book_key or "").lower()
@@ -302,7 +316,7 @@ def fetch_the_odds_api_references(
     ts = now.isoformat(timespec="seconds")
     cost = max(1, len([m for m in markets.split(",") if m.strip()]))
     all_refs: list[dict[str, Any]] = []
-    due: list[tuple[dt.datetime, str]] = []
+    due: list[tuple[tuple[int, int, int, dt.datetime, str], str]] = []
     remaining: int | None = None
     for sport in sports:
         cached = Path(cache_dir) / f"the_odds_api_{sport}.json" if cache_dir is not None else None
@@ -332,7 +346,10 @@ def fetch_the_odds_api_references(
             if now <= ko <= now + dt.timedelta(hours=horizon_h):
                 kickoffs.append(ko)
         if kickoffs:
-            due.append((min(kickoffs), sport))
+            min_ko = min(kickoffs)
+            bucket = int(max(0.0, (min_ko - now).total_seconds()) // 7200)
+            soon_count = sum(1 for k in kickoffs if k <= min_ko + dt.timedelta(hours=6))
+            due.append(((bucket, -int(sport in _PRIORITY_SPORTS), -soon_count, min_ko, sport), sport))
 
     budget = max_credits if max_credits is not None else odds_api_run_budget(remaining or 0, now)
     spent = 0

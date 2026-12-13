@@ -9,23 +9,24 @@ model dosyaları: `data/calibration/korner_kart/`, sayılar: `korner_kart.json`.
 
 Fikir: korner ve kart sayısı yalnız takımların geçmişine değil, maçın oranlarına da bağlı. Favori takım daha çok
 korner kazanır; gol beklentisi yüksek maçta korner artar. Model, maç oranlarından çıkan olasılıkları (Pinnacle,
-yoksa Bet365) takımların önceki maçlardaki üstel korner/kart ortalamaları ve ligin ortalamasıyla birleştirir.
-Takım başına LightGBM Poisson regresyonu; korner negatif binom (aşırı yayılım ~1,40, toplam korner ~1,15),
-kart Poisson. Test 2023-07+ (24.145 maç), her sezon başında o güne kadarki veriyle yeniden eğitildi.
+yoksa Bet365) ve maç dengesini (`abs_sup`, `closeness`) takımların önceki maçlardaki üstel korner, kart, şut,
+isabetli şut ve faul ortalamalarıyla, iç/dış saha ayrık üstel korner/kart ortalamalarıyla ve lig ortalamalarıyla
+birleştirir (30 özellik). Takım başına LightGBM Poisson regresyonu; korner negatif binom (aşırı yayılım ~1,40,
+toplam korner ~1,14), kart Poisson. Test 2023-07+ (24.562 maç), her sezon başında o güne kadarki veriyle yeniden eğitildi.
 
-Log-loss (düşük iyi). "Mevcut" = repodaki takım rating'i (`evaluate_corner_card_models.py`, α=0,03, aynı test).
+Log-loss (düşük iyi). "Mevcut" = repodaki eski takım rating'i (`evaluate_corner_card_models.py`, α=0,03).
 
-| Çizgi | Lig oranı | Mevcut | Yeni |
+| Çizgi | Lig oranı | Önceki (v1) | Güncel (v2) |
 | --- | --- | --- | --- |
-| Korner 8,5 Üst | 0,6586 | 0,6553 | 0,6520 |
-| Korner 9,5 Üst | 0,6914 | 0,6893 | 0,6852 |
-| Korner 10,5 Üst | 0,6697 | 0,6670 | 0,6637 |
-| Ev Korner 4,5 Üst | 0,6820 | 0,6587 | 0,6498 |
-| Dep Korner 4,5 Üst | 0,6847 | 0,6598 | 0,6520 |
-| Korner 1 (ev daha çok) | 0,6905 | 0,6538 | 0,6429 |
-| Kart 3,5 Üst | 0,6668 | 0,6490 | 0,6427 |
-| Kart 4,5 Üst | 0,6811 | 0,6609 | 0,6552 |
-| Ev Kart 1,5 Üst | 0,6726 | 0,6567 | 0,6531 |
+| Korner 8,5 Üst | 0,6581 | 0,6520 | 0,6515 |
+| Korner 9,5 Üst | 0,6913 | 0,6852 | 0,6851 |
+| Korner 10,5 Üst | 0,6706 | 0,6637 | 0,6645 |
+| Ev Korner 4,5 Üst | 0,6819 | 0,6498 | 0,6493 |
+| Dep Korner 4,5 Üst | 0,6849 | 0,6520 | 0,6517 |
+| Korner 1 (ev daha çok) | 0,6905 | 0,6429 | 0,6420 |
+| Kart 3,5 Üst | 0,6667 | 0,6427 | 0,6425 |
+| Kart 4,5 Üst | 0,6815 | 0,6552 | 0,6550 |
+| Ev Kart 1,5 Üst | 0,6723 | 0,6531 | 0,6523 |
 
 Yeni model her çizgide hem lig ortalamasından hem mevcut rating'den iyi. Kalibrasyon: kornerde beşte birlik
 dilimlerde tahmin ile gerçekleşen 1–2 puan içinde. Kartta model 1–2 puan düşük tahmin ediyor (kart sayısı son

@@ -103,7 +103,9 @@ def corner_card_forecaster(archive, before: dt.date):
         raise ValueError("Korner/kart modelinin eğitim kesimi tahmin tarihinden sonra")
     cols = ["MatchDate", "MatchTime", "Division", "HomeTeam", "AwayTeam",
             "HomeCorners", "AwayCorners", "HomeYellow", "AwayYellow", "HomeRed", "AwayRed"]
-    df = pd.read_csv(archive, usecols=cols, parse_dates=["MatchDate"], low_memory=False)
+    header = set(pd.read_csv(archive, nrows=0).columns)
+    usecols = cols + [c for c in kk.OPTIONAL_STAT_COLS if c in header]
+    df = pd.read_csv(archive, usecols=usecols, parse_dates=["MatchDate"], low_memory=False)
     df = df[(df.MatchDate >= "2018-07-01") & (df.MatchDate < pd.Timestamp(before))].dropna(subset=cols[5:9])
     df = df.sort_values(["MatchDate", "MatchTime"], kind="stable")
     df = df.assign(hc=df.HomeCorners, ac=df.AwayCorners, hk=df.HomeYellow + df.HomeRed.fillna(0),

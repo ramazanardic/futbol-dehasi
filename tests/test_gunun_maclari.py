@@ -315,3 +315,47 @@ def test_verified_fixture_aliases_group_without_nesine_and_keep_england_separate
     ):
         assert G.same_match(a, b)
     assert not G.same_match(_ref("Sheff Utd", "Burnley", ko), _ref("Peterborough United", "Barnsley", ko))
+
+
+def test_st_deger_picks_yari_value_and_labels_extended_model_candidates(tmp_path):
+    ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00",
+                               fetched_utc="2026-12-11T13:30:00+00:00",
+                               source="Pinnacle (TheOddsAPI)", x12=(2.10, 3.40, 3.60), ou=(2.5, [1.85, 2.00]))])
+    G.st_mac_listesi(ctx)
+    G.st_kapanis(ctx)
+    G.st_yari(ctx)
+    m = ctx.matches[0]
+    p_iy1 = m.yari["İY 1"]
+    p_kg = m.kapanis["KG Var"]
+    bulten = {"sg": {"EA": [{"TYPE": 1, "C": 777, "HN": "Elche", "AN": "Sevilla", "LN": "İspanya",
+                             "ESD": "2026-12-11T23:00:00+03:00",
+                             "MA": [
+                                 {"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.05}, {"N": 2, "O": 3.30}, {"N": 3, "O": 3.40}]},
+                                 {"MTID": 5, "MS": 1, "OCA": [
+                                     {"N": 1, "O": 3.20}, {"N": 2, "O": 14.0}, {"N": 3, "O": 28.0},
+                                     {"N": 4, "O": 5.00}, {"N": 5, "O": 4.80}, {"N": 6, "O": 7.00},
+                                     {"N": 7, "O": 26.0}, {"N": 8, "O": 14.0}, {"N": 9, "O": 5.20},
+                                 ]},
+                                 {"MTID": 7, "MS": 1, "OCA": [{"N": 1, "O": round(1.12 / p_iy1, 2)}, {"N": 2, "O": 2.00}, {"N": 3, "O": 3.40}]},
+                                 {"MTID": 38, "MS": 1, "OCA": [{"N": 1, "O": round(1.14 / p_kg, 2)}, {"N": 2, "O": 1.70}]},
+                             ]}]}}
+    path = tmp_path / "bulten.json"
+    path.write_text(json.dumps(bulten), encoding="utf-8")
+    ctx.args.bulten = path
+    note = G.st_deger(ctx)
+    assert "yarı değer" in note and "ek model adayı" in note
+    assert any(p["market"] == "İY 1" for p in m.tercih["degerli"])
+    assert any(p["market"] == "KG Var" for p in m.model_adaylari)
+    txt = G.render(ctx, [])
+    assert "Ek pazar adayları (Model tahmini, çoklu büro doğrulaması yok)" in txt
+
+
+def test_st_eleme_drops_pick_on_gk1_veto_and_keeps_warning_note(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    ctx.extra["kadro_research"] = {
+        m.key: {"tm_absences": {"home": {"source": "fpl", "gk1_out": True}}, "teams": {}},
+    }
+    note = G.st_eleme(ctx)
+    assert "kadro vetosu 1" in note
+    assert m.tercih["degerli"] == [] and ctx.value_rows == []
+    assert any("1. kaleci eksik" in e["neden"] for e in m.elenen)

@@ -112,3 +112,23 @@ def test_fetch_reports_http_error(monkeypatch):
         assert "403" in str(exc)
     else:  # pragma: no cover
         raise AssertionError("hata bekleniyordu")
+
+
+def test_parse_prebulten_extracts_extended_markets_and_excludes_double_chance():
+    pay = _payload()
+    pay["sg"]["EA"][0]["MA"].extend([
+        {"MTID": 3, "MS": 1, "OCA": [{"N": 1, "O": 1.35}, {"N": 2, "O": 1.25}, {"N": 3, "O": 1.50}]},  # Çifte Şans
+        {"MTID": 9, "MS": 1, "OCA": [{"N": 1, "O": 2.45}, {"N": 2, "O": 2.55}, {"N": 3, "O": 3.10}]},  # 2. Yarı Sonucu
+        {"MTID": 38, "MS": 1, "OCA": [{"N": 1, "O": 1.72}, {"N": 2, "O": 1.98}]},  # KG Var/Yok
+        {"MTID": 13, "MS": 1, "OCA": [{"N": 1, "O": 1.32}, {"N": 2, "O": 2.85}]},  # 3,5 Alt/Üst
+        {"MTID": 20, "MS": 1, "SOV": "1.5", "OCA": [{"N": 1, "O": 1.65}, {"N": 2, "O": 2.05}]},  # Ev 1,5
+        {"MTID": 343, "MS": 1, "OCA": [{"N": 1, "O": 4.40}, {"N": 4, "O": 3.30}]},  # MS & 2,5
+        {"MTID": 446, "MS": 1, "OCA": [{"N": 2, "O": 2.25}, {"N": 3, "O": 2.40}]},  # 2,5 & KG
+    ])
+    row = nd.parse_prebulten(pay)[0]
+    assert row["odds"] == {"MS 1": 2.30, "MS X": 3.40, "MS 2": 2.90, "2,5 Alt": 1.80, "2,5 Üst": 1.95}
+    ek = row["ek_odds"]
+    assert ek["KG Var"] == 1.72 and ek["KG Yok"] == 1.98
+    assert ek["2Y 1"] == 2.45 and ek["3.5 Üst"] == 2.85 and ek["Ev 1.5 Üst"] == 2.05
+    assert ek["MS 1 + 2.5 Üst"] == 3.30 and ek["2.5 Üst + KG Var"] == 2.25
+    assert not any("1-X" in k or "Çifte" in k for k in ek)

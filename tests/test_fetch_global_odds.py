@@ -276,6 +276,26 @@ def test_odds_api_prices_only_leagues_with_soon_kickoffs_within_budget(monkeypat
     assert usage["credits_spent"] == 4 and usage["leagues_due"] == 3 and usage["remaining"] == 496
 
 
+def test_odds_api_prioritizes_major_and_busy_leagues_within_window(monkeypatch):
+    import datetime as dt
+
+    now = dt.datetime(2026, 12, 10, 14, tzinfo=dt.timezone.utc)
+    kickoffs = {
+        "minor_league": now + dt.timedelta(hours=2, minutes=10),  # aynı 2 saatlik dilimde erken ama düşük öncelik
+        "soccer_turkey_super_league": now + dt.timedelta(hours=2, minutes=50),
+    }
+    ss, calls, _ = _odds_api_stub(monkeypatch, remaining=500, kickoffs=kickoffs)
+    refs = ss.fetch_the_odds_api_references(
+        api_key="k",
+        sports=["minor_league", "soccer_turkey_super_league"],
+        now=now,
+        max_credits=2,
+    )
+    priced = [s for s, kind in calls if kind == "odds"]
+    assert priced == ["soccer_turkey_super_league"]
+    assert {r["home"] for r in refs} == {"soccer_turkey_super_league H"}
+
+
 def test_odds_api_default_budget_spreads_quota_over_the_month(monkeypatch):
     import datetime as dt
 

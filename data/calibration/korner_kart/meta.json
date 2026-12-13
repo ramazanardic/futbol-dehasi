@@ -1,13 +1,15 @@
 {
- "corner_ratio": 1.404,
- "total_corner_ratio": 1.147,
- "trained_until": "2026-12-12",
+ "corner_ratio": 1.407,
+ "total_corner_ratio": 1.149,
+ "trained_until": "2026-12-14",
  "features": [
   "p_h",
   "p_d",
   "p_a",
   "p_o",
   "sup",
+  "abs_sup",
+  "closeness",
   "h_cf_e",
   "h_ca_e",
   "a_cf_e",
@@ -16,15 +18,26 @@
   "h_ya_e",
   "a_yf_e",
   "a_ya_e",
+  "h_venue_cf",
+  "a_venue_cf",
+  "h_venue_yf",
+  "a_venue_yf",
+  "h_sf_e",
+  "h_st_e",
+  "h_fl_e",
+  "a_sf_e",
+  "a_st_e",
+  "a_fl_e",
   "h_n",
   "a_n",
   "lg_c",
-  "lg_y"
+  "lg_y",
+  "lg_fl"
  ],
  "trees": {
-  "hc": 258,
-  "ac": 245,
-  "hk": 191,
-  "ak": 243
+  "hc": 291,
+  "ac": 215,
+  "hk": 247,
+  "ak": 197
  }
 }

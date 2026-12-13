@@ -158,12 +158,87 @@ def parse_prebulten(payload: Mapping[str, Any], include_closed: bool = False) ->
         if not (odds or (include_closed and (yari or durum))):
             continue
         kickoff = _parse_time(e.get("ESD")) or _parse_time(f"{e.get('D', '')}T{e.get('T', '')}")
+        ek = extended_markets(e.get("MA") or [])
         row = {"code": e.get("C"), "home": e.get("HN"), "away": e.get("AN"),
                "league": e.get("LN") or ligler.get(str(e.get("LC"))),
                "kickoff_utc": kickoff.isoformat() if kickoff else None, "odds": odds, "durum": durum}
         if yari:  # "odds" yalnız MS ve 2,5 kalır: onu okuyan eski kod değişmez
             row.update(yari_odds=yari, yari_mtid=ids)
+        if ek:
+            row["ek_odds"] = ek
         out.append(row)
+    return out
+
+
+def _sov_float(val: Any) -> float | None:
+    if val in (None, ""):
+        return None
+    try:
+        v = float(str(val).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
+    """Nesine bülteninden AGENTS.md varsayılan ek pazarları (KG, 2Y, 1.5/3.5/4.5, takım golü, kombine).
+
+    Çifte Şans (``MTID=3, 8, 10``) kurallar gereği hiçbir zaman dahil edilmez.
+    """
+    out: dict[str, float] = {}
+    for m in markets:
+        if "MS" in m and str(m.get("MS")) not in ("1",):
+            continue
+        mtid = m.get("MTID")
+        if mtid in (3, 8, 10):
+            continue
+        oc = {o.get("N"): _odd(o.get("O")) for o in m.get("OCA") or []}
+        sov = _sov_float(m.get("SOV"))
+        if mtid == 9 and all(oc.get(n) for n in (1, 2, 3)):
+            out.update({"2Y 1": oc[1], "2Y X": oc[2], "2Y 2": oc[3]})  # type: ignore[dict-item]
+        elif mtid == 11 and oc.get(1) and oc.get(2):
+            out.update({"1.5 Alt": oc[1], "1.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 13 and oc.get(1) and oc.get(2):
+            out.update({"3.5 Alt": oc[1], "3.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif (mtid == 581 or (mtid == 155 and sov == 4.5)) and oc.get(1) and oc.get(2):
+            out.update({"4.5 Alt": oc[1], "4.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 155 and sov in (1.5, 3.5) and oc.get(1) and oc.get(2):
+            out.update({f"{sov:g} Alt": oc[1], f"{sov:g} Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid in (14, 70) and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+            out.update({"İY 1.5 Alt": oc[1], "İY 1.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 281 and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+            out.update({"2Y 1.5 Alt": oc[1], "2Y 1.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 20 and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+            out.update({"Ev 1.5 Alt": oc[1], "Ev 1.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 29 and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+            out.update({"Dep 1.5 Alt": oc[1], "Dep 1.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid in (38, 287, 359, 368) and oc.get(1) and oc.get(2):
+            out.update({"KG Var": oc[1], "KG Yok": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 342:
+            for n, side in ((4, "1"), (5, "X"), (6, "2")):
+                if oc.get(n):
+                    out[f"MS {side} + 1.5 Üst"] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid == 343:
+            for n, label in ((1, "MS 1 + 2.5 Alt"), (2, "MS X + 2.5 Alt"), (3, "MS 2 + 2.5 Alt"),
+                             (4, "MS 1 + 2.5 Üst"), (5, "MS X + 2.5 Üst"), (6, "MS 2 + 2.5 Üst")):
+                if oc.get(n):
+                    out[label] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid == 272 and sov in (3.5, 4.5):
+            line = f"{sov:g}"
+            for n, label in ((1, f"MS 1 + {line} Alt"), (2, f"MS X + {line} Alt"), (3, f"MS 2 + {line} Alt"),
+                             (4, f"MS 1 + {line} Üst"), (5, f"MS X + {line} Üst"), (6, f"MS 2 + {line} Üst")):
+                if oc.get(n):
+                    out[label] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid == 446:
+            for n, label in ((1, "2.5 Alt + KG Var"), (2, "2.5 Üst + KG Var"),
+                             (3, "2.5 Alt + KG Yok"), (4, "2.5 Üst + KG Yok")):
+                if oc.get(n):
+                    out[label] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid == 410 and sov == 3.5:
+            for n, label in ((1, "3.5 Alt + KG Var"), (2, "3.5 Üst + KG Var"),
+                             (3, "3.5 Alt + KG Yok"), (4, "3.5 Üst + KG Yok")):
+                if oc.get(n):
+                    out[label] = float(oc[n])  # type: ignore[arg-type]
     return out
 
 
@@ -274,10 +349,13 @@ def sharp_fair(ref: Mapping[str, Any]) -> dict[str, float]:
         if p:
             out.update({"MS 1": p[0], "MS X": p[1], "MS 2": p[2]})
     ou = ref.get("ou")
-    if ou and len(ou) == 2 and float(ou[0]) == 2.5 and ou[1] and all(_odd(o) for o in ou[1]) and makul_marj(ou[1]):
+    if ou and len(ou) == 2 and ou[1] and all(_odd(o) for o in ou[1]) and makul_marj(ou[1]):
+        line = float(ou[0])
         p = devig_power(ou[1])  # [Üst, Alt]
-        if p:
+        if p and line == 2.5:
             out.update({"2,5 Üst": p[0], "2,5 Alt": p[1]})
+        elif p and line in (1.5, 3.5, 4.5):
+            out.update({f"{line:g} Üst": p[0], f"{line:g} Alt": p[1]})
     return out
 
 
