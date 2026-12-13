@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futbol Dehası · Performans paneli</title>
+<style>
+:root{font:16px/1.55 "Source Sans 3",system-ui,sans-serif;color:#152e27;background:#f3f5ee}body{margin:auto;max-width:980px;padding:25px}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.055em;margin:0}h2{margin:1.8em 0 .5em}header{border-bottom:2px solid #357d60;padding-bottom:1rem}label{display:inline-block;margin:0 1em .7em 0}select,input,button{font:inherit;padding:.3em .6em}button{cursor:pointer}section{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}th,td{padding:.6em;text-align:left;border-bottom:1px solid #dae1d7}th{background:#e0e9db}small{color:#415b52}
+</style>
+<header><small>Futbol Dehası</small><h1>Performans paneli</h1><p id="status" role="status">Kayıtlar yükleniyor…</p><button id="refresh">Yenile</button></header>
+<h2>Motorların 1X2 kör testi</h2><p>Aynı maçlarda ölçülür. Brier ve log-loss değerleri düştükçe tahmin iyileşir.</p>
+<section><table><thead><tr><th>Motor</th><th>Maç</th><th>İsabet</th><th>Brier</th><th>Log-loss</th></tr></thead><tbody id="scores"></tbody></table></section>
+<h2>Nesine oran hareketleri</h2><label>Başlama günü (TSİ) <select id="day"></select></label><label>Takım veya pazar <input type="search" id="query"></label>
+<p id="count"></p><section><table><thead><tr><th>Maç</th><th>Pazar</th><th>İlk</th><th>Son</th><th>Değişim</th><th>Son kayıt (TSİ)</th></tr></thead><tbody id="changes"></tbody></table></section>
+<script>
+const el=id=>document.getElementById(id);
+const num=(x,n)=>x.toLocaleString("tr-TR",{minimumFractionDigits:n,maximumFractionDigits:n});
+const time=x=>new Date(x).toLocaleString("tr-TR",{timeZone:"Europe/Istanbul"});
+function row(body,values){const tr=body.insertRow();for(const v of values)tr.insertCell().textContent=v}
+let data,loading=false;
+function filter(){if(!data)return;const q=el("query").value.toLocaleLowerCase("tr-TR");
+ const matches=data.hareketler.filter(x=>x.gun===el("day").value && (x.mac+" "+x.pazar).toLocaleLowerCase("tr-TR").includes(q));
+ el("count").textContent=matches.length+" değişim";el("changes").replaceChildren();
+ for(const x of matches)row(el("changes"),[x.mac,x.pazar,num(x.ilk,2),num(x.son,2),num(x.yuzde,2)+"%",time(x.son_utc)])}
+async function refresh(){if(loading)return;loading=true;
+ try{const src=location.protocol==="file:"?"https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.json":"panel.json";
+ const response=await fetch(src,{cache:"no-store"});if(!response.ok)throw Error();data=await response.json();
+ const prev=el("day").value;el("day").replaceChildren();for(const d of [...new Set(data.hareketler.map(x=>x.gun))].sort().reverse())el("day").add(new Option(d,d));
+ if([...el("day").options].some(o=>o.value===prev))el("day").value=prev;
+ el("status").textContent=data.kayit+" kayıtlı maç · "+data.sonuc+" doğrulanmış sonuç · Son kayıt turu "+(data.son_calisma?time(data.son_calisma)+" TSİ":"bilinmiyor");
+ el("scores").replaceChildren();for(const [name,v] of Object.entries(data.motorlar))row(el("scores"),[name,v.n,v.n?num(100*v.isabet,1)+"%":"—",v.n?num(v.brier,4):"—",v.n?num(v.logloss,4):"—"]);filter()
+ }catch{el("status").textContent=data?"Yenileme başarısız. Son yüklenen kayıtlar gösteriliyor.":"Panel verisine erişilemedi. Yeniden deneyin."}finally{loading=false}}
+el("day").onchange=filter;el("query").oninput=filter;el("refresh").onclick=refresh;refresh();setInterval(refresh,60000);
+</script></html>

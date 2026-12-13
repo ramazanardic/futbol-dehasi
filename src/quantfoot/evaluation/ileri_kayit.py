@@ -685,9 +685,12 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     t, s, f, p, c, kd, u, nes = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
                                                 "kadro", "uyari", "nesine")
     p = p + [r for r in u if r.get("id")]  # anlık uyarılar da seçim olarak ölçülür
-    weeks: dict[str, list[dict]] = defaultdict(list)
-    for row in t:
-        weeks[week_key(row["kickoff_utc"])].append(row)
+    periods = defaultdict(list)
+    for row in prematch(t).values():
+        local = utc(row["kickoff_utc"]).astimezone(TSI)
+        for folder, key in (("gunluk", local.date().isoformat()), ("haftalik", week_key(row["kickoff_utc"])),
+                            ("aylik", local.strftime("%Y-%m"))):
+            periods[folder, key].append(row)
     written = []
 
     def _write(path: Path, text: str) -> None:
@@ -696,10 +699,10 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
             path.write_text(text, encoding="utf-8")
             written.append(path)
 
-    for wk, rows in sorted(weeks.items()):
+    for (folder, period), rows in sorted(periods.items()):
         ids = {r["id"] for r in rows}
-        _write(out_dir / "haftalik" / f"{wk}.md",
-               render(f"İleriye dönük kayıt: {wk} haftası", rows, [x for x in s if x["id"] in ids],
+        _write(out_dir / folder / f"{period}.md",
+               render(f"İleriye dönük kayıt: {period}", rows, [x for x in s if x["id"] in ids],
                       [x for x in f if x["id"] in ids], [x for x in p if x["id"] in ids],
                       kadro=[x for x in kd if x["id"] in ids]))
     head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
@@ -759,6 +762,35 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
         head += (f"**Pro ek lig deneyi:** {len(shadow)} zaman damgalı kayıt ({names}). "
                  "Yalnız önceki skorlar; ana performansa ve seçimlere dahil değildir. "
                  "Ham kayıt: `pro_golge.jsonl`.\n\n")
+    from quantfoot.evaluation.performans_paneli import comparison, movements
+
+    forecasts = prematch(t)
+    joined = join(t, s, [])
+    latest = max((utc(r["kayit_utc"]) for r in c if r.get("kayit_utc")), default=None)
+    panel = {"son_calisma": iso(latest) if latest else None, "kayit": len(forecasts), "sonuc": len(joined),
+             "motorlar": comparison(joined, pro), "hareketler": movements(nes, forecasts)}
+    _write(out_dir / "panel.json", json.dumps(panel, ensure_ascii=False, separators=(",", ":")) + "\n")
+    head += ("[Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · "
+             "[Motor ve oran paneli](PANEL.md)\n\n")
+    lines = ["# Motor ve oran paneli", "", "[Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.", "", f"Son kayıt turu (UTC) {panel['son_calisma'] or 'bilinmiyor'}.",
+             f"Maç öncesi tahmin {len(forecasts)}, doğrulanmış sonuç {len(joined)}.", "",
+             "## Aynı maçlarda 1X2 kör testi", "",
+             "Karışım iki motora eşit ağırlıkla başlar. Bir maç için yalnız tahmin anından önce deftere giren "
+             "sonuçlara göre ağırlık öğrenir. Brier ve log-loss düştükçe olasılık tahmini iyileşir.", "",
+             "| Motor | Maç | İsabet | Brier | Log-loss |", "|---|---:|---:|---:|---:|"]
+    for name, v in panel["motorlar"].items():
+        if v["n"]:
+            lines.append(f"| {name} | {v['n']} | %{100*v['isabet']:.1f} | {v['brier']:.4f} | {v['logloss']:.4f} |")
+    changes = panel["hareketler"]
+    lines += ["", "## Nesine oran hareketleri", "",
+              "Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt arasında en çok değişen "
+              "10 oran. Tüm değişimler ve iki gözlem saati [panel verisinde](panel.json).", "",
+              "| Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |", "|---|---|---|---:|---:|---:|"]
+    if changes:
+        day = max(x["gun"] for x in changes)
+        for x in [r for r in changes if r["gun"] == day][:10]:
+            lines.append(f"| {day} | {x['mac']} | {x['pazar']} | {x['ilk']:.2f} | {x['son']:.2f} | {x['yuzde']:+.2f}% |")
+    _write(out_dir / "PANEL.md", "\n".join(lines) + "\n")
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     _write(out_dir / "PIYASA.md", render_piyasa(nes, s))
