@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T21:35:52+00:00",
+ "generated_utc": "2026-12-13T22:05:52+00:00",
  "full_utc": "2026-12-13T19:47:09+00:00",
  "references": [
   {
@@ -11941,20 +11941,20 @@
    "away": "Deportivo Madryn",
    "kickoff_utc": "2026-12-13T23:00:00.000Z",
    "x12": [
-    1.6044,
-    3.8207,
-    8.6968
+    1.6231,
+    3.8052,
+    8.258
    ],
    "ou": [
     2.5,
     [
-     3.1623,
-     1.4625
+     3.1396,
+     1.4674
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:51+00:00",
+   "fetched_utc": "2026-12-13T22:05:51+00:00",
    "x12_spread": -0.0139,
-   "ou_spread": -0.042
+   "ou_spread": -0.037
   },
   {
    "source": "Matchbook (borsa)",
@@ -11962,19 +11962,19 @@
    "away": "Antofagasta",
    "kickoff_utc": "2026-12-13T23:30:00.000Z",
    "x12": [
-    2.5172,
-    3.4204,
-    3.222
+    2.5225,
+    3.3769,
+    3.2527
    ],
    "ou": [
     2.5,
     [
-     2.2589,
-     1.7943
+     2.2531,
+     1.798
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:51+00:00",
-   "x12_spread": -0.0048,
+   "fetched_utc": "2026-12-13T22:05:51+00:00",
+   "x12_spread": -0.0063,
    "ou_spread": -0.0155
   },
   {
@@ -11983,9 +11983,9 @@
    "away": "Atlético Bucaramanga",
    "kickoff_utc": "2026-12-13T23:30:00.000Z",
    "x12": [
-    2.0251,
-    3.3897,
-    4.735
+    2.0295,
+    3.3969,
+    4.6977
    ],
    "ou": [
     2.5,
@@ -11994,8 +11994,8 @@
      1.7273
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:51+00:00",
-   "x12_spread": -0.0133,
+   "fetched_utc": "2026-12-13T22:05:51+00:00",
+   "x12_spread": -0.0091,
    "ou_spread": -0.0267
   },
   {
@@ -12004,20 +12004,20 @@
    "away": "Xelajú MC",
    "kickoff_utc": "2026-12-14T00:00:00.000Z",
    "x12": [
-    1.5364,
-    4.8035,
-    7.0955
+    1.5202,
+    4.7231,
+    7.666
    ],
    "ou": [
     2.5,
     [
-     1.8517,
-     2.1741
+     1.8496,
+     2.177
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:51+00:00",
-   "x12_spread": -0.0087,
-   "ou_spread": -0.0495
+   "fetched_utc": "2026-12-13T22:05:51+00:00",
+   "x12_spread": -0.0101,
+   "ou_spread": -0.0468
   },
   {
    "source": "Matchbook (borsa)",
@@ -12025,20 +12025,20 @@
    "away": "Cruz Azul",
    "kickoff_utc": "2026-12-14T02:07:00.000Z",
    "x12": [
-    2.3049,
-    3.5326,
-    3.5326
+    2.1507,
+    3.7006,
+    3.7762
    ],
    "ou": [
     2.5,
     [
-     2.0994,
-     1.9096
+     2.0805,
+     1.9255
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:51+00:00",
-   "x12_spread": -0.004,
-   "ou_spread": -0.0055
+   "fetched_utc": "2026-12-13T22:05:51+00:00",
+   "x12_spread": -0.0035,
+   "ou_spread": -0.0081
   },
   {
    "source": "Matchbook (borsa)",
@@ -15424,62 +15424,76 @@
    "away": "Cruz Azul",
    "kickoff_utc": "2026-12-14T02:07:00Z",
    "x12": [
-    2.3053,
-    3.5576,
-    3.5072
+    2.1437,
+    3.7237,
+    3.7739
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-13T21:35:49+00:00",
-   "x12_spread": 0.0082,
+   "ou": [
+    2.5,
+    [
+     2.0884,
+     1.9188
+    ]
+   ],
+   "fetched_utc": "2026-12-13T22:05:49+00:00",
+   "x12_spread": 0.0132,
+   "ou_spread": 0.0229,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5465,
-     "NO|No": 0.4535
+     "YES|Yes": 0.5434,
+     "NO|No": 0.4566
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Guadalajara / Guadalajara": 0.2591,
+     "HOME_AWAY|CD Guadalajara / Cruz Azul": 0.0192,
+     "HOME_DRAW|Guadalajara / Draw": 0.0563,
+     "AWAY_HOME|Cruz Azul / CD Guadalajara": 0.027,
+     "AWAY_AWAY|Cruz Azul / Cruz Azul": 0.1455,
+     "AWAY_DRAW|Cruz Azul / Draw": 0.0547,
+     "DRAW_HOME|Draw / Guadalajara": 0.162,
+     "DRAW_AWAY|Draw / Cruz Azul": 0.1062,
+     "DRAW_DRAW|Draw / Draw": 0.1701
     },
     "Half-time result": {
-     "HOME|Guadalajara": 0.3354,
-     "DRAW|Draw": 0.4213,
-     "AWAY|Cruz Azul": 0.2433
+     "HOME|Guadalajara": 0.3409,
+     "DRAW|Draw": 0.4217,
+     "AWAY|Cruz Azul": 0.2374
     },
     "Winner and both teams to score": {
-     "HOME_YES|Guadalajara / Yes": 0.2132,
-     "DRAW_YES|Draw / Yes": 0.2063,
-     "AWAY_YES|Cruz Azul / Yes": 0.144,
-     "HOME_NO|Guadalajara / No": 0.228,
-     "DRAW_NO|Draw / No": 0.0685,
-     "AWAY_NO|Cruz Azul / No": 0.1399
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.4931,
-     "EVEN|Even": 0.5069
+     "HOME_YES|Guadalajara / Yes": 0.215,
+     "DRAW_YES|Draw / Yes": 0.1961,
+     "AWAY_YES|Cruz Azul / Yes": 0.1302,
+     "HOME_NO|Guadalajara / No": 0.25,
+     "DRAW_NO|Draw / No": 0.0718,
+     "AWAY_NO|Cruz Azul / No": 0.1368
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Guadalajara / over 2.5 goals": 0.2561,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0689,
-     "AWAY_OVER|Cruz Azul / over 2.5 goals": 0.1601,
-     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.1774,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2128,
-     "AWAY_UNDER|Cruz Azul / under 2.5 goals": 0.1248
+     "HOME_OVER|Guadalajara / over 2.5 goals": 0.2743,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0632,
+     "AWAY_OVER|Cruz Azul / over 2.5 goals": 0.1479,
+     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.1969,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2022,
+     "AWAY_UNDER|Cruz Azul / under 2.5 goals": 0.1155
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0741,
+     "OVER|Over 0.5 goals": 0.9259
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2582,
-     "OVER|Over 1.5 goals": 0.7418
+     "UNDER|Under 1.5 goals": 0.2625,
+     "OVER|Over 1.5 goals": 0.7375
     },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8742,
-     "OVER|Over 4.5 goals": 0.1258
-    },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9825,
-     "OVER|Over 6.5 goals": 0.0175
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.735,
+     "OVER|Over 3.5 goals": 0.265
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3027,
-     "OVER|Over 0.5 goals": 0.6973
+     "UNDER|Under 0.5 goals": 0.3098,
+     "OVER|Over 0.5 goals": 0.6902
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6705,
-     "OVER|Over 1.5 goals": 0.3295
+     "UNDER|Under 1.5 goals": 0.6758,
+     "OVER|Over 1.5 goals": 0.3242
     }
    }
   },
@@ -16399,9 +16413,9 @@
    "away": "Atlético Bucaramanga",
    "kickoff_utc": "2026-12-13T23:30:00Z",
    "x12": [
-    2.0199,
-    3.3992,
-    4.7452
+    2.0344,
+    3.3897,
+    4.6852
    ],
    "ou": [
     2.5,
@@ -16410,56 +16424,67 @@
      1.7025
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:49+00:00",
-   "x12_spread": 0.0133,
+   "fetched_utc": "2026-12-13T22:05:49+00:00",
+   "x12_spread": 0.0096,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4844,
-     "NO|No": 0.5156
+     "YES|Yes": 0.4825,
+     "NO|No": 0.5175
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Santa Fe / Santa Fe": 0.2849,
+     "HOME_AWAY|Santa Fe / Atlético Bucaramanga": 0.0171,
+     "HOME_DRAW|Santa Fe / Draw": 0.0506,
+     "AWAY_HOME|Atlético Bucaramanga / Santa Fe": 0.0236,
+     "AWAY_AWAY|Atlético Bucaramanga / Atlético Bucaramanga": 0.1075,
+     "AWAY_DRAW|Atlético Bucaramanga / Draw": 0.0499,
+     "DRAW_HOME|Draw / Santa Fe": 0.1812,
+     "DRAW_AWAY|Draw / Atlético Bucaramanga": 0.0892,
+     "DRAW_DRAW|Draw / Draw": 0.1959
     },
     "Winner and both teams to score": {
-     "HOME_YES|Santa Fe / Yes": 0.1988,
-     "DRAW_YES|Draw / Yes": 0.1971,
-     "AWAY_YES|Atlético Bucaramanga / Yes": 0.0937,
-     "HOME_NO|Santa Fe / No": 0.2905,
-     "DRAW_NO|Draw / No": 0.0974,
-     "AWAY_NO|Atlético Bucaramanga / No": 0.1225
+     "HOME_YES|Santa Fe / Yes": 0.1967,
+     "DRAW_YES|Draw / Yes": 0.1984,
+     "AWAY_YES|Atlético Bucaramanga / Yes": 0.0935,
+     "HOME_NO|Santa Fe / No": 0.2882,
+     "DRAW_NO|Draw / No": 0.0973,
+     "AWAY_NO|Atlético Bucaramanga / No": 0.1259
     },
     "Odd or even score": {
      "ODD|Odd": 0.4871,
      "EVEN|Even": 0.5129
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Santa Fe / over 1.5 goals": 0.3498,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1962,
-     "AWAY_OVER|Atlético Bucaramanga / over 1.5 goals": 0.1414,
-     "HOME_UNDER|Santa Fe / under 1.5 goals": 0.1369,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.097,
-     "AWAY_UNDER|Atlético Bucaramanga / under 1.5 goals": 0.0787
+     "HOME_OVER|Santa Fe / over 1.5 goals": 0.3492,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1975,
+     "AWAY_OVER|Atlético Bucaramanga / over 1.5 goals": 0.1411,
+     "HOME_UNDER|Santa Fe / under 1.5 goals": 0.1366,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0968,
+     "AWAY_UNDER|Atlético Bucaramanga / under 1.5 goals": 0.0786
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Santa Fe / over 2.5 goals": 0.259,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0567,
-     "AWAY_OVER|Atlético Bucaramanga / over 2.5 goals": 0.107,
-     "HOME_UNDER|Santa Fe / under 2.5 goals": 0.2327,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2342,
-     "AWAY_UNDER|Atlético Bucaramanga / under 2.5 goals": 0.1104
+     "HOME_OVER|Santa Fe / over 2.5 goals": 0.2602,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.057,
+     "AWAY_OVER|Atlético Bucaramanga / over 2.5 goals": 0.1109,
+     "HOME_UNDER|Santa Fe / under 2.5 goals": 0.2255,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2354,
+     "AWAY_UNDER|Atlético Bucaramanga / under 2.5 goals": 0.1109
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Santa Fe / over 3.5 goals": 0.1249,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0569,
-     "AWAY_OVER|Atlético Bucaramanga / over 3.5 goals": 0.0392,
-     "HOME_UNDER|Santa Fe / under 3.5 goals": 0.3709,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2351,
-     "AWAY_UNDER|Atlético Bucaramanga / under 3.5 goals": 0.1731
+     "HOME_OVER|Santa Fe / over 3.5 goals": 0.1218,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0572,
+     "AWAY_OVER|Atlético Bucaramanga / over 3.5 goals": 0.04,
+     "HOME_UNDER|Santa Fe / under 3.5 goals": 0.3656,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2361,
+     "AWAY_UNDER|Atlético Bucaramanga / under 3.5 goals": 0.1793
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Santa Fe / over 4.5 goals": 0.0611,
+     "HOME_OVER|Santa Fe / over 4.5 goals": 0.0612,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0085,
-     "AWAY_OVER|Atlético Bucaramanga / over 4.5 goals": 0.0223,
-     "HOME_UNDER|Santa Fe / under 4.5 goals": 0.4301,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2867,
-     "AWAY_UNDER|Atlético Bucaramanga / under 4.5 goals": 0.1914
+     "AWAY_OVER|Atlético Bucaramanga / over 4.5 goals": 0.0224,
+     "HOME_UNDER|Santa Fe / under 4.5 goals": 0.4231,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2871,
+     "AWAY_UNDER|Atlético Bucaramanga / under 4.5 goals": 0.1977
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1021,
@@ -16474,8 +16499,16 @@
      "OVER|Over 3.5 goals": 0.2095
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.911,
-     "OVER|Over 4.5 goals": 0.089
+     "UNDER|Under 4.5 goals": 0.9088,
+     "OVER|Over 4.5 goals": 0.0912
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.728,
+     "OVER|Over 1.5 goals": 0.272
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.9143,
+     "OVER|Over 2.5 goals": 0.0857
     }
    },
    "ou_spread": 0.0208
@@ -16544,9 +16577,9 @@
    "away": "Deportivo Madryn",
    "kickoff_utc": "2026-12-13T23:00:00Z",
    "x12": [
-    1.6066,
-    3.8013,
-    8.733
+    1.6203,
+    3.7987,
+    8.3611
    ],
    "ou": [
     2.5,
@@ -16555,45 +16588,40 @@
      1.4777
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:49+00:00",
-   "x12_spread": 0.0133,
+   "fetched_utc": "2026-12-13T22:05:49+00:00",
+   "x12_spread": 0.0171,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.3235,
-     "NO|No": 0.6765
-    },
-    "Half-time result": {
-     "HOME|Colon de Santa Fe": 0.4208,
-     "DRAW|Draw": 0.4793,
-     "AWAY|Deportivo Madryn": 0.0999
+     "YES|Yes": 0.3288,
+     "NO|No": 0.6712
     },
     "Both teams to score in First Half": {
      "YES|Yes": 0.1088,
      "NO|No": 0.8912
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Colon de Santa Fe / over 2.5 goals": 0.2606,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0239,
-     "AWAY_OVER|Deportivo Madryn / over 2.5 goals": 0.0373,
-     "HOME_UNDER|Colon de Santa Fe / under 2.5 goals": 0.3625,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2359,
-     "AWAY_UNDER|Deportivo Madryn / under 2.5 goals": 0.0798
+     "HOME_OVER|Colon de Santa Fe / over 2.5 goals": 0.2586,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0252,
+     "AWAY_OVER|Deportivo Madryn / over 2.5 goals": 0.0383,
+     "HOME_UNDER|Colon de Santa Fe / under 2.5 goals": 0.3589,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2358,
+     "AWAY_UNDER|Deportivo Madryn / under 2.5 goals": 0.0832
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1332,
-     "OVER|Over 0.5 goals": 0.8668
+     "UNDER|Under 0.5 goals": 0.1345,
+     "OVER|Over 0.5 goals": 0.8655
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4083,
-     "OVER|Over 1.5 goals": 0.5917
+     "UNDER|Under 1.5 goals": 0.409,
+     "OVER|Over 1.5 goals": 0.591
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.8642,
-     "OVER|Over 3.5 goals": 0.1358
+     "UNDER|Under 3.5 goals": 0.8574,
+     "OVER|Over 3.5 goals": 0.1426
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9521,
-     "OVER|Over 4.5 goals": 0.0479
+     "UNDER|Under 4.5 goals": 0.9464,
+     "OVER|Over 4.5 goals": 0.0536
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.9396,
@@ -16749,42 +16777,51 @@
    "away": "Antofagasta",
    "kickoff_utc": "2026-12-13T23:30:00Z",
    "x12": [
-    2.5351,
-    3.4196,
-    3.1939
+    2.518,
+    3.4194,
+    3.2215
    ],
-   "ou": [
-    2.5,
-    [
-     2.2591,
-     1.7942
-    ]
-   ],
-   "fetched_utc": "2026-12-13T21:35:49+00:00",
-   "x12_spread": 0.0189,
+   "ou": null,
+   "fetched_utc": "2026-12-13T22:05:49+00:00",
+   "x12_spread": 0.026,
    "markets": {
     "Winner and both teams to score": {
-     "HOME_YES|Club Deportivo San Luis / Yes": 0.175,
-     "DRAW_YES|Draw / Yes": 0.2085,
-     "AWAY_YES|Antofagasta / Yes": 0.1397,
-     "HOME_NO|Club Deportivo San Luis / No": 0.2177,
-     "DRAW_NO|Draw / No": 0.0894,
-     "AWAY_NO|Antofagasta / No": 0.1696
+     "HOME_YES|Club Deportivo San Luis / Yes": 0.1747,
+     "DRAW_YES|Draw / Yes": 0.2073,
+     "AWAY_YES|Antofagasta / Yes": 0.1405,
+     "HOME_NO|Club Deportivo San Luis / No": 0.2184,
+     "DRAW_NO|Draw / No": 0.0905,
+     "AWAY_NO|Antofagasta / No": 0.1686
     },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2911,
-     "OVER|Over 1.5 goals": 0.7089
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Club Deportivo San Luis / over 2.5 goals": 0.212,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0676,
+     "AWAY_OVER|Antofagasta / over 2.5 goals": 0.1633,
+     "HOME_UNDER|Club Deportivo San Luis / under 2.5 goals": 0.1794,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2312,
+     "AWAY_UNDER|Antofagasta / under 2.5 goals": 0.1466
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0897,
+     "OVER|Over 0.5 goals": 0.9103
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7633,
-     "OVER|Over 3.5 goals": 0.2367
+     "UNDER|Under 3.5 goals": 0.7652,
+     "OVER|Over 3.5 goals": 0.2348
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8961,
-     "OVER|Over 4.5 goals": 0.1039
+     "UNDER|Under 4.5 goals": 0.8984,
+     "OVER|Over 4.5 goals": 0.1016
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.968,
+     "OVER|Over 5.5 goals": 0.032
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.9056,
+     "OVER|Over 2.5 goals": 0.0944
     }
-   },
-   "ou_spread": 0.0279
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -16793,36 +16830,45 @@
    "away": "Xelajú MC",
    "kickoff_utc": "2026-12-14T00:00:00Z",
    "x12": [
-    1.5379,
-    4.7563,
-    7.1677
+    1.5282,
+    4.7797,
+    7.3302
    ],
    "ou": [
     2.5,
     [
-     1.8218,
-     2.2168
+     1.8089,
+     2.2362
     ]
    ],
-   "fetched_utc": "2026-12-13T21:35:49+00:00",
-   "x12_spread": 0.0298,
-   "ou_spread": 0.0369,
+   "fetched_utc": "2026-12-13T22:05:49+00:00",
+   "x12_spread": 0.0222,
+   "ou_spread": 0.0342,
    "markets": {
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0591,
-     "OVER|Over 0.5 goals": 0.9409
+    "Half-time result": {
+     "HOME|Antigua GFC": 0.4746,
+     "DRAW|Draw": 0.3759,
+     "AWAY|Xelajú MC": 0.1495
     },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6737,
-     "OVER|Over 3.5 goals": 0.3263
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0585,
+     "OVER|Over 0.5 goals": 0.9415
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2205,
+     "OVER|Over 1.5 goals": 0.7795
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9306,
      "OVER|Over 5.5 goals": 0.0694
     },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2708,
+     "OVER|Over 0.5 goals": 0.7292
+    },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6307,
-     "OVER|Over 1.5 goals": 0.3693
+     "UNDER|Under 1.5 goals": 0.6306,
+     "OVER|Over 1.5 goals": 0.3694
     }
    }
   },
