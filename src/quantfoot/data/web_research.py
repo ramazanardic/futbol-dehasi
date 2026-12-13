@@ -18,6 +18,7 @@ Sofascore, FBref, Understat bot korumalı/kapalı olduğundan atlanır (docs/WEB
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import datetime as dt
 import hashlib
 import json
@@ -569,6 +570,8 @@ def lineup_from_espn(name: str, espn_rec: dict | None) -> dict | None:
 
 def research_match(m: dict, ctx: Ctx) -> dict:
     """Tek maç için web-araştırma kaydı (``research["web"]``). Ağ hataları yakalanır; eksik alanlar ``bilinmiyor``."""
+    if excluded(m):
+        return {}
     t0 = time.time()
     n0 = len(ctx.http.log)
     res = m.get("research") or {}
@@ -681,6 +684,7 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
            max_matches: int = 80, ctx: Ctx | None = None, verbose: bool = False, all_upcoming: bool = False) -> dict:
     """Research all unstarted matches or the bounded coupon candidate pool."""
     shield = FA.enabled() if shield is None else shield
+    out = [m for m in out if not excluded(m)]
     if all_upcoming:
         now = dt.datetime.now(dt.timezone.utc)
         cands = [m for m in out if m.get("price_tier") != "ozel_bahis"

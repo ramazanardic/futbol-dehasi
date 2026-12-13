@@ -7,6 +7,7 @@ schema consumed by the QuantFoot Pro forecasting engine.
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import csv
 import datetime as dt
 import json
@@ -122,6 +123,8 @@ def parse_the_odds_api_events(
     refs: list[dict[str, Any]] = []
 
     for ev in events:
+        if not isinstance(ev, dict) or excluded(ev):
+            continue
         home = str(ev.get("home_team") or "").strip()
         away = str(ev.get("away_team") or "").strip()
         ko_raw = ev.get("commence_time")
@@ -515,6 +518,8 @@ def filter_fresh_references(
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     out: list[dict[str, Any]] = []
     for r in refs:
+        if excluded(r):
+            continue
         age = reference_age_hours(r, now_utc=now)
         if age is not None and 0.0 <= age <= max_age_hours:
             out.append(r)

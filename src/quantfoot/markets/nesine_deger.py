@@ -12,6 +12,7 @@ vadede ölçülecek tek şey kapanış oranına göre kazançtır.
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import datetime as dt
 import json
 import math
@@ -130,7 +131,7 @@ def parse_prebulten(payload: Mapping[str, Any], include_closed: bool = False) ->
     out = []
     ligler = league_names(payload)
     for e in ((payload or {}).get("sg") or {}).get("EA") or []:
-        if e.get("TYPE") not in (1, None):
+        if e.get("TYPE") not in (1, None) or excluded(e) or excluded({"league": ligler.get(str(e.get("LC")))}):
             continue
         odds: dict[str, float] = {}
         every: list[tuple[Any, dict]] = []   # açık ya da kapalı, pazar tanıma ve durum için
@@ -304,8 +305,9 @@ def half_markets(markets: Iterable[tuple[Any, Mapping[Any, float | None]]],
 def market_catalog(payload: Mapping[str, Any]) -> dict[str, int]:
     """Bültendeki açık pazar kimlikleri ve kaç maçta göründükleri ("MTID/seçenek sayısı" → maç). Tanı için."""
     seen: dict[str, int] = {}
+    ligler = league_names(payload)
     for e in ((payload or {}).get("sg") or {}).get("EA") or []:
-        if e.get("TYPE") not in (1, None):
+        if e.get("TYPE") not in (1, None) or excluded(e) or excluded({"league": ligler.get(str(e.get("LC")))}):
             continue
         for m in e.get("MA") or []:
             if "MS" in m and str(m.get("MS")) not in ("1",):
@@ -337,7 +339,8 @@ def load_references(path: Path | str = REFERENCES_PATH) -> list[dict[str, Any]]:
     if not p.exists():
         return []
     data = json.loads(p.read_text(encoding="utf-8"))
-    return list(data.get("references") or []) if isinstance(data, dict) else list(data)
+    rows = data.get("references") or [] if isinstance(data, dict) else data
+    return [r for r in rows if not excluded(r)]
 
 
 def sharp_fair(ref: Mapping[str, Any]) -> dict[str, float]:
@@ -381,9 +384,13 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
     """Ad benzerliği + başlama saati ile en iyi keskin referans (Pinnacle önce)."""
     from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
 
+    if excluded(match):
+        return None
     ko = _parse_time(match.get("kickoff_utc"))
     best, best_key = None, None
     for r in refs:
+        if excluded(r):
+            continue
         sh = name_similarity(str(match.get("home") or ""), str(r.get("home") or ""))
         sa = name_similarity(str(match.get("away") or ""), str(r.get("away") or ""))
         if min(sh, sa) < min_score:

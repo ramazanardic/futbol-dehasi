@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.models.kapanis_motoru import MIN_ODDS, select_picks  # noqa: E402
 
@@ -83,6 +84,8 @@ def bulten(args: argparse.Namespace) -> int:
     shown = 0
     rows = []
     for ref in data.get("references", []):
+        if excluded(ref):
+            continue
         try:
             ko = dt.datetime.fromisoformat(str(ref.get("kickoff_utc")).replace("Z", "+00:00"))
         except ValueError:
@@ -125,6 +128,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-oran", type=float, default=MIN_ODDS)
     ap.add_argument("--min-avantaj", type=float, default=ym.YARI_MIN_EDGE, help="değerli tercih için olasılık×oran−1 eşiği")
     args = ap.parse_args(argv)
+    if any(excluded({"league": name}) for name in args.lig or []):
+        ap.error("Lig kapsam dışında.")
     if args.bulten:
         return bulten(args)
     if not args.pinnacle:

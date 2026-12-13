@@ -54,6 +54,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 from quantfoot.evaluation import nesine_kayit as NK  # noqa: E402
 
@@ -75,6 +76,8 @@ def nesine_rows(matches: list[dict], records: list[dict], now: dt.datetime, ufuk
     stamp = IK.iso(now)
     out = []
     for m in matches:
+        if excluded(m):
+            continue
         ko = m.get("kickoff_utc")
         try:
             hours = (IK.utc(ko) - now).total_seconds() / 3600
@@ -112,6 +115,8 @@ def diger_maclar(payload: dict, bilinen: set) -> list[dict]:
     ligler = nd.league_names(payload)
     out = []
     for e in ((payload or {}).get("sg") or {}).get("EA") or []:
+        if excluded(e) or excluded({"league": ligler.get(str(e.get("LC")))}):
+            continue
         if e.get("TYPE") not in (1, None) or e.get("C") is None or e.get("C") in bilinen:
             continue
         ko = nd._parse_time(e.get("ESD")) or nd._parse_time(f"{e.get('D', '')}T{e.get('T', '')}")

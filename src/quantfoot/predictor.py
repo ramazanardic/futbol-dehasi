@@ -11,6 +11,7 @@ Combines up to 6 independent probabilistic signals:
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import is_women_match
 from dataclasses import dataclass, field
 import datetime as dt
 import math
@@ -253,6 +254,8 @@ def predict_match(
     model_weights: Mapping[str, float] | None = None,
 ) -> dict[str, Any]:
     """Run the complete end-to-end bookmaker-agnostic match prediction pipeline."""
+    if is_women_match(inp.league, inp.home, inp.away):
+        raise ValueError("Karşılaşma tahmin kapsamı dışında.")
     # 1. Base expected goals from fitted Hybrid xG Dixon-Coles or explicit inputs
     if inp.home_xg is not None and inp.away_xg is not None:
         base_h, base_a = float(inp.home_xg), float(inp.away_xg)

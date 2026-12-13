@@ -48,6 +48,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 
 import gunun_maclari as G  # noqa: E402  (maç gruplama ve ad eşleme aynı kalsın)
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 
 DEFAULT_ROOT = ROOT / "data" / "ileri_kayit"
@@ -121,7 +122,7 @@ def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = G.MAX_GAP_
     ko = IK.utc(rec["kickoff_utc"])
     candidates: dict[str, tuple[tuple[float, float], dict]] = {}
     for b in bulten:
-        if b.get("code") is None:
+        if excluded(b) or b.get("code") is None:
             continue
         try:
             gap = abs((IK.utc(b.get("kickoff_utc")) - ko).total_seconds())
@@ -227,7 +228,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     by_id = {row["id"]: row for row in existing}
     owners, duplicates = ledger.nesine_identities()
     horizon = now + dt.timedelta(hours=ufuk_h)
-    live = [t for t in existing if t["id"] not in duplicates
+    live = [t for t in existing if not excluded(t) and t["id"] not in duplicates
             and IK.utc(t["kickoff_utc"]) > now - dt.timedelta(hours=G.SAME_MATCH_GAP_H)]
     last_price: dict[str, dict] = {}
     for p in ledger.read("fiyatlar"):
@@ -404,6 +405,8 @@ def son_oranlar(rows: list[dict], now: dt.datetime, ufuk_h: float = SON_UFUK_H) 
     """Başlamamış ve ``ufuk_h`` saat içinde başlayacak maçların güncel Nesine oranları (JSON, maç başına bir satır)."""
     keep = []
     for b in rows:
+        if excluded(b):
+            continue
         try:
             ko = IK.utc(b["kickoff_utc"])
         except (KeyError, TypeError, ValueError):

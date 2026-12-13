@@ -8,6 +8,7 @@ global price was fetched, the price may not include that news yet and the match 
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import datetime as dt
 from functools import lru_cache
 import re
@@ -37,6 +38,8 @@ def espn_events(date_str: str) -> list[dict]:
         try:
             ko = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
         except (KeyError, ValueError):
+            continue
+        if excluded(e) or excluded(e.get("season") or {}) or excluded(teams):
             continue
         if teams.get("home") and teams.get("away"):
             out.append({"id": e["id"], "home": teams["home"], "away": teams["away"], "kickoff": ko,
@@ -435,6 +438,8 @@ def research(event_id: str, *, summary: dict | None = None) -> dict | None:
     header = (s.get("header") or {}).get("competitions", [{}])[0]
     kickoff = _aware_datetime(header.get("date"))
     teams = {c.get("homeAway"): c.get("team", {}) for c in header.get("competitors", [])}
+    if excluded(s.get("header") or {}) or any(excluded(team or {}) for team in teams.values()):
+        return None
     out: dict = {"espn_event": event_id, "league_slug": ((s.get("header") or {}).get("league") or {}).get("slug"), "teams": {}}
 
     table = {}

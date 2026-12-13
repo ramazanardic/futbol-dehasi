@@ -9,6 +9,7 @@ Kurallar (AGENTS.md):
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded, is_women_match
 import datetime as dt
 import gzip
 import json
@@ -264,7 +265,7 @@ def _espn_day_index(payload: dict[str, Any] | None) -> list[dict[str, Any]]:
         h, a = cs.get("home") or {}, cs.get("away") or {}
         hn = (h.get("team") or {}).get("displayName")
         an = (a.get("team") or {}).get("displayName")
-        if not hn or not an:
+        if not hn or not an or excluded(ev) or excluded(ev.get("season") or {}) or excluded({"home": hn, "away": an}):
             continue
         venue = comp.get("venue") or {}
         officials = [o.get("displayName") for o in comp.get("officials") or [] if o.get("displayName")]
@@ -302,6 +303,7 @@ def build_auto_research(
     Dönen ilk sözlük ``{match.key: {"arastirma": {...}, "kaynaklar": [...]}}``,
     ikincisi ``{match.key: kadro_research_dict}`` biçimindedir.
     """
+    matches = [m for m in matches if not is_women_match(m.league, m.home, m.away)]
     if not matches:
         return {}, {}
     root = Path(data_root)

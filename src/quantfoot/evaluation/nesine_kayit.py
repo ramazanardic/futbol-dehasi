@@ -37,6 +37,7 @@ dosyasında ilk kez geçince tamamı, sonra yalnız değişen ya da yeni eklenen
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import datetime as dt
 import gzip
 import json
@@ -312,7 +313,9 @@ def oku(root: Path | str = DEFAULT_ROOT, en_eski_gun: str | None = None) -> list
             key = _anahtar(r)
             m = meta.setdefault(key, {})
             m.update({k: r[k] for k in META if r.get(k) is not None})
-            out.append({**m, **r})
+            entry = {**m, **r}
+            if not excluded(entry):
+                out.append(entry)
     out.sort(key=lambda r: str(r.get("t") or ""))
     return out
 
@@ -360,7 +363,7 @@ class Ayna:
         yeni_ad: dict[str, str] = {}
         self.adsiz = set()
         for row in rows:
-            if row.get("kaynak", "Nesine") != "Nesine":
+            if excluded(row) or row.get("kaynak", "Nesine") != "Nesine":
                 continue
             r = satir(row)
             key, sig = _anahtar(r), _imza(r)

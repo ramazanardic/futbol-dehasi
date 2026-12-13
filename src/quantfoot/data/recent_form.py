@@ -13,6 +13,7 @@ Takım formu, ayırt edici takım ve kadro kategorisi sözcüklerini koruyarak e
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import csv
 import datetime as dt
 import json
@@ -54,11 +55,13 @@ def parse_espn_day(payload: dict) -> list[dict]:
         if espn_completed_phase(status) != "FT":
             continue
         slug = (e.get("season") or {}).get("slug", "")
-        if "ncaa" in slug or "women" in slug or "womens" in slug:
+        if "ncaa" in slug or excluded(e) or excluded({"slug": slug}):
             continue
         cs = {c.get("homeAway"): c for c in comp.get("competitors") or []}
         try:
             h, a = cs["home"], cs["away"]
+            if any(excluded(c.get("team") or {}) for c in (h, a)):
+                continue
             scores = [c["score"] for c in (h, a)]
             if not all(type(v) is int and v >= 0 or isinstance(v, str) and re.fullmatch(r"[0-9]+", v)
                        for v in scores):

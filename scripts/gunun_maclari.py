@@ -61,6 +61,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
 
 TSI = dt.timezone(dt.timedelta(hours=3))
@@ -194,7 +195,7 @@ def _sharp_x12(ref: dict) -> bool:
     """Geçerli ve marjı makul (bozuk değil) keskin 1X2 fiyatı var mı (``nesine_deger.makul_marj``)."""
     from quantfoot.markets.nesine_deger import makul_marj
 
-    return _valid(ref.get("x12"), 3) and makul_marj(ref["x12"])
+    return not excluded(ref) and _valid(ref.get("x12"), 3) and makul_marj(ref["x12"])
 
 
 def _ou25(ref: dict) -> list[float] | None:
@@ -300,7 +301,7 @@ def same_match(a: dict, b: dict) -> bool:
 def group_references(refs: list[dict]) -> list[list[dict]]:
     """Aynı maçın farklı kaynaklardaki fiyatlarını bir araya toplar (ad benzerliği + başlama saati)."""
     groups: list[list[dict]] = []
-    for ref in sorted(refs, key=_rank):
+    for ref in sorted((r for r in refs if not excluded(r)), key=_rank):
         for g in groups:
             if all(same_match(other, ref) for other in g):
                 g.append(ref)
@@ -670,6 +671,7 @@ def find_research(m: Match, entries: list[dict]) -> dict | None:
     """Maçın araştırma kaydı: önce kimlik (saat + takımlar), yoksa iki takım adı benzerliği (yazım farkı için)."""
     from quantfoot.data.match_dossier import name_similarity
 
+    entries = [entry for entry in entries if not excluded(entry)]
     for e in entries:
         if e.get("id") == m.key:
             return e
@@ -739,7 +741,7 @@ def st_arastirma(ctx: Ctx) -> str:
     if not path.exists():
         raise Skip(f"{path.name} yok; şablon rapordan sonra yazılır, web araştırmasıyla doldurulmalı (AGENTS.md)")
     data = json.loads(path.read_text(encoding="utf-8"))
-    entries = [e for e in data.get("maclar") or [] if isinstance(e, dict)]
+    entries = [e for e in data.get("maclar") or [] if isinstance(e, dict) and not excluded(e)]
     full = partial = empty = 0
     for m in ctx.matches:
         e = find_research(m, entries)
@@ -764,7 +766,7 @@ def st_arastirma(ctx: Ctx) -> str:
 
 def research_template(ctx: Ctx, old: dict | None = None) -> dict:
     """arastirma.json şablonu. Var olan kayıtlar (doldurulmuş araştırma) korunur; yalnız yeni maçlar eklenir."""
-    old_entries = [e for e in (old or {}).get("maclar") or [] if isinstance(e, dict)]
+    old_entries = [e for e in (old or {}).get("maclar") or [] if isinstance(e, dict) and not excluded(e)]
     entries = list(old_entries)
     for m in ctx.matches:
         if find_research(m, old_entries):

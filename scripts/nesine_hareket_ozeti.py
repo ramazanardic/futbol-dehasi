@@ -8,6 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.evaluation import ileri_kayit as ik, nesine_kayit as nk
 
 
@@ -15,6 +16,8 @@ def summarize(rows, day):
     paths = defaultdict(dict)
     matches = {}
     for r in rows:
+        if excluded(r):
+            continue
         try:
             stamp, ko = ik.utc(r["t"]), ik.utc(r["ko"])
         except (TypeError, ValueError, KeyError):

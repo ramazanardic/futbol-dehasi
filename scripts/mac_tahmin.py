@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.config import DEFAULT_CONFIG  # noqa: E402
 from quantfoot.data.shot_xg_lineup import PlayerImpact  # noqa: E402
 from quantfoot.predictor import MatchForecastInput, format_forecast_markdown, predict_match  # noqa: E402
@@ -71,6 +72,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--away-rest", type=float, default=None, help="Deplasman dinlenme günü")
     ap.add_argument("--json", action="store_true", help="JSON çıktısı bas")
     args = ap.parse_args(argv)
+    if excluded(vars(args)):
+        ap.error("Karşılaşma kapsam dışında.")
 
     inp = MatchForecastInput(
         home=args.home,

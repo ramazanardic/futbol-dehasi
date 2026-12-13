@@ -14,6 +14,14 @@ Ayrıntılı belgeler: [docs/REHBER.md](docs/REHBER.md) · [docs/MIMARI_VE_MODEL
 Bu dosya araçtan bağımsızdır: Claude, Codex, Gemini, Cursor, Copilot ya da elle çalışan bir kişi aynı adımları izler
 (`CLAUDE.md` ve `GEMINI.md` yalnızca buraya yönlendirir). Bir adım aracında yoksa atla ve raporda "eksik" yaz.
 
+## Kesin kapsam kuralı
+
+Kadın futbolunu hiçbir araştırmaya, tahmine, günlük taramaya, oran analizine, kupona, uyarıya,
+kör teste veya başarı raporuna dahil etme. “Tüm maçlar” isteklerinde de bu kural geçerlidir.
+Lig, takım, maç adı ve sağlayıcının kategori bilgisini araştırmadan önce kontrol et.
+Kadın maçı olabileceğine dair belirsizlik varsa kaynağından doğrula, doğrulanamıyorsa dışarıda bırak.
+Eski arşivleri veya dışarıdan verilen dosyaları kullanırken de aynı filtreyi uygula.
+
 ## "Bugün oynanacak tüm maçları araştır" (ve benzeri istekler)
 
 "Günün tüm maçlarını araştır", "bugün oynanacak maçları en detaylı şekilde araştır", "yarının maçlarını tara" gibi

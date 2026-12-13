@@ -17,6 +17,7 @@ validates ``schema`` and ``subcategory`` explicitly so market misidentification 
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import is_women_match
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import difflib
@@ -312,12 +313,6 @@ def _team_sim(a: str, b: str) -> float:
     return max(ratio, jacc, pref, sub)
 
 
-def is_women_match(league: str, home: str, away: str) -> bool:
-    """Return True when league or team names indicate a women's football fixture."""
-    txt = f"{league} {home} {away}".lower()
-    return bool(re.search(r"kad[ıi]n|\(k\)|\(w\)|\bwomen\b|\bfemin|\bdamen|\bfrauen|\bladies\b|vrouwen", txt))
-
-
 def is_youth_or_reserve_match(league: str, home: str, away: str) -> bool:
     """Return True for explicit U17–U23 youth competitions/teams so youth never cross-matches senior sides."""
     txt = f"{league} {home} {away}".lower()
@@ -340,6 +335,8 @@ def parse_oddsmath_day_payload(payload: dict[str, Any], *, feed_tz: dt.tzinfo = 
         lg_name = str(lg_data.get("name", ""))
         for ev_id, ev in (lg_data.get("events") or {}).items():
             if not isinstance(ev, dict):
+                continue
+            if is_women_match(lg_name, ev.get("hometeam_name"), ev.get("awayteam_name")):
                 continue
             t_str = str(ev.get("time", "")).strip()
             try:

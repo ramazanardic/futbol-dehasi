@@ -19,6 +19,7 @@ kayıttır + risk bayrakları. Olasılığa etki eden her özellik önce ileri-y
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import csv
 import datetime as dt
 import difflib
@@ -142,7 +143,7 @@ def select_named_fixture(matches: list[dict], home: str, away: str, min_score: f
     claimed = {}
     conflicts = set()
     for m in matches:
-        if not isinstance(m, dict) or not m.get("id"):
+        if not isinstance(m, dict) or not m.get("id") or excluded(m):
             continue
         when = aware_timestamp(m.get("utc") or m.get("kickoff"))
         gap = abs((when - expected).total_seconds()) if expected and when else None
@@ -295,6 +296,8 @@ def find_fixture(fixtures: list, home: str, away: str, min_sim: float = 0.72, *,
     rows = []
     for f in fixtures:
         try:
+            if excluded(f) or any(excluded(f["teams"][k]) for k in ("home", "away")):
+                continue
             when = aware_timestamp(f["fixture"]["date"])
             if when is not None:
                 rows.append({"id": f["fixture"]["id"], "utc": when,
@@ -564,6 +567,8 @@ def build_dossier(day: dt.date, home: str, away: str, *, http: CachedHttp | None
                   fetch_history: bool = True, today: dt.date | None = None, use_fotmob: bool | None = None,
                   use_understat: bool = True, xg_csv: Path | None = None,
                   now: dt.datetime | None = None) -> dict[str, Any]:
+    if excluded({"home": home, "away": away}):
+        raise ValueError("Karşılaşma araştırma kapsamı dışında.")
     if now is None:
         now = dt.datetime.now(UTC)
     elif now.tzinfo is None or now.utcoffset() is None:

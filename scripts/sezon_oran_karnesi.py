@@ -8,6 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.markets.devig import devig  # noqa: E402
 from quantfoot.models.season_market_form import SeasonMarketForm  # noqa: E402
 
@@ -36,6 +37,8 @@ def evaluate(folder, as_of):
             updates = []
             results = []
             for row in batch.to_dict("records"):
+                if excluded(row) or excluded({"league": path.stem}):
+                    continue
                 home, away = row["HomeTeam"], row["AwayTeam"]
                 result = row.get("FTR")
                 if result in ("H", "D", "A") and pd.notna(row.get("FTHG")) and pd.notna(row.get("FTAG")):

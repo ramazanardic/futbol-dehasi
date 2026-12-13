@@ -14,6 +14,7 @@ Provides:
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded, is_women_match
 import csv
 from dataclasses import dataclass
 import datetime as dt
@@ -220,6 +221,7 @@ def parse_results_csv(
     from quantfoot.data.xg_arsiv import real_xg_lookup
 
     reader = list(csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff"))))
+    reader = [row for row in reader if not excluded(row)]
     # Understat xG'si olan maçta gerçek xG, yoksa şut tahmini (bkz. reports/research/xg_etki.md).
     real_xg = real_xg_lookup(league_code, reader) if league_code else {}
     observations: list[MatchObservation] = []
@@ -401,7 +403,7 @@ def parse_fixtures_csv(csv_text: str) -> list[OpenMatchdayFixture]:
         date_str = str(row.get("date") or "").strip()
         home = str(row.get("home") or "").strip()
         away = str(row.get("away") or "").strip()
-        if not date_str or not home or not away:
+        if not date_str or not home or not away or excluded(row):
             continue
         time_str = str(row.get("time") or "").strip()
         kickoff_utc = f"{date_str}T{time_str}:00Z" if re.match(r"^\d{2}:\d{2}$", time_str) else None
@@ -427,7 +429,7 @@ def parse_odds_fixtures_csv(csv_text: str) -> dict[tuple[str, str, str], dict[st
         date_str = str(row.get("date") or "").strip()
         home = str(row.get("home") or "").strip()
         away = str(row.get("away") or "").strip()
-        if not date_str or not home or not away:
+        if not date_str or not home or not away or excluded(row):
             continue
         ho = _opt_float(row.get("home_odds"))
         do = _opt_float(row.get("draw_odds"))
@@ -547,7 +549,7 @@ def fetch_open_matchday_catalog(timeout: float = 15.0) -> dict[str, Any]:
     for item in data.get("leagues") or []:
         folder = str(item.get("folder") or "")
         code = folder.split("/")[-1] if "/" in folder else folder
-        if not _LEAGUE_CODE_RE.match(code):
+        if excluded(item) or excluded({"league_code": code}) or not _LEAGUE_CODE_RE.match(code):
             continue
         leagues.append(
             {
@@ -592,6 +594,8 @@ def fetch_league_bundle(
 ) -> dict[str, Any]:
     """Fetch played results, upcoming fixtures, consensus odds, and steam for a competition."""
     code = validate_league_code(league_code)
+    if excluded({"league_code": code}):
+        raise ValueError("Lig kapsam dışında.")
     if season is None:
         try:
             catalog = fetch_open_matchday_catalog(timeout=timeout)
@@ -683,6 +687,10 @@ def forecast_from_league_data(
     A fixture with both a 1X2 and an over 2.5 price is priced by the Kapanış Motoru (``forecast.engine``);
     the fitted models (first engine) still run for every fixture and price the ones without those prices.
     """
+    if excluded({"league": league_name, "league_code": league_code}):
+        raise ValueError("Lig kapsam dışında.")
+    fixtures = [fx for fx in fixtures if not is_women_match("", fx.home, fx.away)]
+    observations = [m for m in observations if not is_women_match("", m.home, m.away)]
     if len(observations) < 10:
         raise ValueError(f"Need at least 10 played matches to train league models (got {len(observations)})")
 

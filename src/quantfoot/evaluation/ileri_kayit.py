@@ -20,6 +20,7 @@ kalibrasyon, kapanış oranına göre CLV ve sabit 1 birimlik bahisle sanal kâr
 
 from __future__ import annotations
 
+from quantfoot.data.fixture_scope import excluded
 import datetime as dt
 import gzip
 import json
@@ -171,7 +172,9 @@ class Ledger:
     def read_canonical(self, *kinds: str) -> list[list[dict[str, Any]]]:
         """Raporlar aynı karşılaşmayı iki kere ölçmez; ham satırlar denetim için kalır."""
         _, duplicates = self.nesine_identities()
-        return [[r for r in self.read(kind) if r.get("id") not in duplicates] for kind in kinds]
+        blocked = {r["id"] for r in self.read("tahminler") if excluded(r)}
+        blocked.update(duplicates)
+        return [[r for r in self.read(kind) if r.get("id") not in blocked and not excluded(r)] for kind in kinds]
 
 
 # ------------------------------------------------------------------------------------------------ yardımcılar
@@ -374,6 +377,8 @@ def prematch(rows):
     """Keep the earliest verifiable pre-kickoff forecast for each fixture."""
     first = {}
     for row in rows:
+        if excluded(row):
+            continue
         try:
             stamp = utc(row["kayit_utc"])
             if stamp >= utc(row["kickoff_utc"]) or (row.get("fetched_utc") and utc(row["fetched_utc"]) > stamp):
