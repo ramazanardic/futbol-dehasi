@@ -62,3 +62,7 @@ make test
 ## Veri ve Açık Kaynak Ekosistemi
 - `data/arsiv/maclar.csv.gz` (655 bin+ kulüp maçı arşivi), `data/international_results.csv`, `data/global_odds/latest/` (keskin piyasa anlıkları).
 - İsteğe bağlı açık veri kütüphaneleri: `pip install -e ".[opendata]"` (`soccerdata`, `statsbombpy`, `understatapi`).
+
+## Motor performansı ve oran hareketleri
+
+[Performans paneli](reports/ileri_kayit/PANEL.md) · [2026/27 dönem dışı test](reports/research/sezon_2627_oran_karnesi.md) · [Motorların hata dağılımı](reports/ileri_kayit/HATALAR.md) · [Nesine gün içi hareketleri](reports/ileri_kayit/nesine_hareket/)

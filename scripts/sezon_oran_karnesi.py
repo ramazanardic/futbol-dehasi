@@ -77,6 +77,37 @@ def weekly_interval(rows, values):
     return f"[{low:+.5f}, {high:+.5f}]"
 
 
+def frozen_blend(frame, split):
+    """Fit convex weights on pre-split matches only, then score the frozen model."""
+    names = ["market", "form", "pi"]
+    ordered = frame.sort_values(["day", "league", "home", "away", "side"])
+    train = ordered[ordered.day < split]
+    test = ordered[ordered.day >= split]
+    if train.empty or test.empty:
+        return []
+    # Each match contributes one log probability, the probability of its observed outcome.
+    true_probs = train.loc[train.win == 1, names].to_numpy()
+    candidates = [(m / 20, f / 20, (20 - m - f) / 20)
+                  for m in range(20, -1, -1) for f in range(20 - m, -1, -1)]
+    weights = min(candidates, key=lambda w: -np.log(np.maximum(true_probs @ w, 1e-12)).mean())
+    predictions = test[names].to_numpy() @ weights
+    lines = ["## Sabit ağırlıklı modelin dönem dışı testi", "",
+             f"Eğitim {len(train)//3} maç, test {len(test)//3} maç. Eğitimde log-loss en düşük olacak şekilde "
+             f"%5 adımlarla seçilen ağırlıklar: piyasa %{100*weights[0]:.0f}, form %{100*weights[1]:.0f}, "
+             f"Pi %{100*weights[2]:.0f}. Test döneminde bu ağırlıklar sabit kalır. "
+             "Takım formu ve Pi reytingleri yalnız önceki günlerin sonuçlarıyla güncellenir.", "",
+             "| Model | Maç | MS isabeti | Brier (1X2) | Log-loss |",
+             "|---|---:|---:|---:|---:|"]
+    actual = test.win.to_numpy().reshape(-1, 3)
+    for label, v in (("Açılış piyasası", test.market.to_numpy()), ("Öğrenilmiş karışım", predictions)):
+        probs = v.reshape(-1, 3)
+        hit = (probs.argmax(axis=1) == actual.argmax(axis=1)).mean()
+        brier = np.square(probs - actual).sum(axis=1).mean()
+        loss = -np.log(np.maximum(probs[actual == 1], 1e-12)).mean()
+        lines.append(f"| {label} | {len(probs)} | {hit:.1%} | {brier:.5f} | {loss:.5f} |")
+    return lines + [""]
+
+
 def report(frame, split):
     if frame.empty:
         raise ValueError("No eligible completed fixtures")
@@ -142,6 +173,7 @@ def report(frame, split):
                 metrics = f"{picks.win.mean():.1%} | {(picks.price * picks.win - 1).mean():+.1%} | {closing}"
             lines.append(f"| {label} | {title} | {loss.mean():.6f} | {interval} | {len(picks)} | {metrics} |")
     lines.append("")
+    lines.extend(frozen_blend(frame, split))
     lines.append("Brier düşük oldukça olasılıklar daha isabetlidir. Bant isabeti o banttaki tüm sonuçların "
                  "gerçekleşme sıklığıdır. Kısa dönem haftalık aralıklar keşif amaçlıdır. Arşiv açılış "
                  "fiyatlarının eşzamanlı alınabildiği ve işlemin gerçekleştiği doğrulanmamıştır.")

@@ -47,6 +47,8 @@ jobs:
       - name: Hata analizi (tutmayan seçimlerin nedenleri)
         # reports/ileri_kayit/HATALAR.md + hata_analizi.json; yalnız defteri okur, kural değiştirmez.
         run: python scripts/hata_analizi.py || echo "::warning::hata analizi üretilemedi"
+      - name: Nesine gün içi oran hareketleri
+        run: python scripts/nesine_hareket_ozeti.py
       - name: Yalnız ekleme denetimi
         run: |
           git add -N data/ileri_kayit

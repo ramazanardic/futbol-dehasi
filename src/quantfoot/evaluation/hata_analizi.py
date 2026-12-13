@@ -224,8 +224,40 @@ def _gun(kickoff: str) -> str:
     return IK.utc(kickoff).astimezone(IK.TSI).date().isoformat()
 
 
+def motor_hatalari(tah, son, pro):
+    """Count each verified forecast once, including matches with no value pick."""
+    pro = IK.prematch(pro)
+    stats = {}
+    for j in IK.join(tah, son, []):
+        t = j.tahmin
+        prow = pro.get(t["id"], {})
+        if prow and IK.utc(prow["kickoff_utc"]) != IK.utc(t["kickoff_utc"]):
+            prow = {}
+        for label, probs, prefix in (("Kapanış · MS", t.get("kapanis"), "MS"),
+                                     ("Pro · MS", prow.get("pro"), "MS"),
+                                     ("Yarı · İY", t.get("yari"), "İY"),
+                                     ("Yarı · 2Y", t.get("yari"), "2Y")):
+            keys = [f"{prefix} {side}" for side in ("1", "X", "2")]
+            v = IK._vector(probs or {}, keys)
+            observed = IK._index(keys, j.ft, j.ht)
+            if v is None or observed is None:
+                continue
+            row = stats.setdefault(label, {"mac": 0, "yanlis": 0, "gercek_x": 0, "kacan_x": 0,
+                                           "beklenen_x": 0.0, "karisim_matrisi": [[0]*3 for _ in range(3)]})
+            predicted = max(range(3), key=v.__getitem__)
+            row["karisim_matrisi"][predicted][observed] += 1
+            row["mac"] += 1
+            row["yanlis"] += int(predicted != observed)
+            row["gercek_x"] += int(observed == 1)
+            row["kacan_x"] += int(observed == 1 and predicted != 1)
+            row["beklenen_x"] += v[1]
+    for row in stats.values():
+        row["beklenen_x"] = round(row["beklenen_x"], 2)
+    return stats
+
+
 def analiz(ledger: IK.Ledger, min_n: int = MIN_N) -> dict[str, Any]:
-    sec, tah, son, fiy, nes = (ledger.read(k) for k in ("secimler", "tahminler", "sonuclar", "fiyatlar", "nesine"))
+    sec, tah, son, fiy, nes, pro = ledger.read_canonical("secimler", "tahminler", "sonuclar", "fiyatlar", "nesine", "pro")
     settled = IK.settle_picks(sec, tah, son, fiy)
     tum = zenginlestir(settled, sec, tah, fiy, nes)
     rows = [r for r in tum if r.get("tur") not in PAS_TURLERI]
@@ -237,6 +269,7 @@ def analiz(ledger: IK.Ledger, min_n: int = MIN_N) -> dict[str, Any]:
     son_gun = gunler[-1] if gunler else None
     k = kaliplar(rows, min_n)
     return {
+        "motorlar": motor_hatalari(tah, son, pro),
         "toplam": grup_ozet(rows),
         "kayip_sayisi": len(kayip),
         "neden_dagilimi": dict(neden_say.most_common()),
@@ -260,6 +293,16 @@ def render(a: Mapping[str, Any]) -> str:
          "Her saat ileri-kayit işinde yeniden üretilir (saat yazılmaz; içerik değişmezse commit olmaz). "
          "Kaynak: `data/ileri_kayit` (yalnız okunur). "
          "Hesap: `src/quantfoot/evaluation/hata_analizi.py`. Kalıp bulunsa da hiçbir kural otomatik değişmez.", ""]
+    if a.get("motorlar"):
+        L += ["## Motorların sonuç hataları", "",
+              "Kapsam her motorun kendi zaman damgalı maçlarıdır. Beklenen X, beraberlik olasılıklarının toplamıdır. "
+              "Kaçan X, en yüksek olasılığın 1 veya 2 olduğu ve beraberlikle biten maçları sayar.", "",
+              "| Motor ve pazar | Maç | Yanlış ilk tercih | Gerçek X | Beklenen X | Kaçan X |",
+              "|---|---:|---:|---:|---:|---:|"]
+        for label, row in a["motorlar"].items():
+            L.append(f"| {label} | {row['mac']} | {row['yanlis']} | {row['gercek_x']} | "
+                     f"{row['beklenen_x']:.2f} | {row['kacan_x']} |")
+        L.append("")
     pas = a.get("pas") or {}
     pas_satir = []
     if pas.get("secim"):

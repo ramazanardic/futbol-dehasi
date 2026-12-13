@@ -51,4 +51,13 @@ Pi reytingi her ligde sezon başında sıfırdan başlar ve sadece önceki günl
 | Son | Pi | 0.208387 | [+0.00284, +0.00663] | 606 | 25.1% | -11.6% | -10.0% (606) |
 | Son | Karma | 0.203839 | [-0.00015, +0.00027] | 6 | 0.0% | -100.0% | -7.6% (6) |
 
+## Sabit ağırlıklı modelin dönem dışı testi
+
+Eğitim 2158 maç, test 937 maç. Eğitimde log-loss en düşük olacak şekilde %5 adımlarla seçilen ağırlıklar: piyasa %80, form %20, Pi %0. Test döneminde bu ağırlıklar sabit kalır. Takım formu ve Pi reytingleri yalnız önceki günlerin sonuçlarıyla güncellenir.
+
+| Model | Maç | MS isabeti | Brier (1X2) | Log-loss |
+|---|---:|---:|---:|---:|
+| Açılış piyasası | 937 | 53.3% | 0.58232 | 0.97951 |
+| Öğrenilmiş karışım | 937 | 53.3% | 0.58260 | 0.97996 |
+
 Brier düşük oldukça olasılıklar daha isabetlidir. Bant isabeti o banttaki tüm sonuçların gerçekleşme sıklığıdır. Kısa dönem haftalık aralıklar keşif amaçlıdır. Arşiv açılış fiyatlarının eşzamanlı alınabildiği ve işlemin gerçekleştiği doğrulanmamıştır.
