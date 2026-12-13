@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-13T23:35:52+00:00",
+ "generated_utc": "2026-12-13T23:51:10+00:00",
  "full_utc": "2026-12-13T19:47:09+00:00",
  "references": [
   {
@@ -12004,20 +12004,20 @@
    "away": "Xelajú MC",
    "kickoff_utc": "2026-12-14T00:00:00.000Z",
    "x12": [
-    1.5993,
-    4.2894,
-    7.0627
+    1.623,
+    4.2794,
+    6.6582
    ],
    "ou": [
     2.5,
     [
-     2.2374,
-     1.8082
+     2.255,
+     1.7968
     ]
    ],
-   "fetched_utc": "2026-12-13T23:35:51+00:00",
-   "x12_spread": -0.0156,
-   "ou_spread": -0.0319
+   "fetched_utc": "2026-12-13T23:51:09+00:00",
+   "x12_spread": -0.0075,
+   "ou_spread": -0.0392
   },
   {
    "source": "Matchbook (borsa)",
@@ -12025,9 +12025,9 @@
    "away": "Cruz Azul",
    "kickoff_utc": "2026-12-14T02:07:00.000Z",
    "x12": [
-    2.1559,
-    3.7425,
-    3.7181
+    2.1772,
+    3.7372,
+    3.6615
    ],
    "ou": [
     2.5,
@@ -12036,7 +12036,7 @@
      1.9512
     ]
    ],
-   "fetched_utc": "2026-12-13T23:35:51+00:00",
+   "fetched_utc": "2026-12-13T23:51:09+00:00",
    "x12_spread": -0.0036,
    "ou_spread": -0.0048
   },
@@ -15424,9 +15424,9 @@
    "away": "Cruz Azul",
    "kickoff_utc": "2026-12-14T02:07:00Z",
    "x12": [
-    2.1681,
-    3.7373,
-    3.6872
+    2.1719,
+    3.7196,
+    3.6937
    ],
    "ou": [
     2.5,
@@ -15435,7 +15435,7 @@
      1.9442
     ]
    ],
-   "fetched_utc": "2026-12-13T23:35:49+00:00",
+   "fetched_utc": "2026-12-13T23:51:08+00:00",
    "x12_spread": 0.0111,
    "markets": {
     "Both teams to score": {
@@ -15443,15 +15443,15 @@
      "NO|No": 0.4571
     },
     "Half-time/full-time": {
-     "HOME_HOME|Guadalajara / Guadalajara": 0.2614,
-     "HOME_AWAY|CD Guadalajara / Cruz Azul": 0.0186,
-     "HOME_DRAW|Guadalajara / Draw": 0.0561,
+     "HOME_HOME|Guadalajara / Guadalajara": 0.2617,
+     "HOME_AWAY|CD Guadalajara / Cruz Azul": 0.0187,
+     "HOME_DRAW|Guadalajara / Draw": 0.0571,
      "AWAY_HOME|Cruz Azul / CD Guadalajara": 0.0275,
-     "AWAY_AWAY|Cruz Azul / Cruz Azul": 0.145,
-     "AWAY_DRAW|Cruz Azul / Draw": 0.0545,
-     "DRAW_HOME|Draw / Guadalajara": 0.1615,
-     "DRAW_AWAY|Draw / Cruz Azul": 0.1058,
-     "DRAW_DRAW|Draw / Draw": 0.1695
+     "AWAY_AWAY|Cruz Azul / Cruz Azul": 0.1452,
+     "AWAY_DRAW|Cruz Azul / Draw": 0.0546,
+     "DRAW_HOME|Draw / Guadalajara": 0.1617,
+     "DRAW_AWAY|Draw / Cruz Azul": 0.1036,
+     "DRAW_DRAW|Draw / Draw": 0.1698
     },
     "Half-time result": {
      "HOME|Guadalajara": 0.3409,
@@ -15459,32 +15459,36 @@
      "AWAY|Cruz Azul": 0.2374
     },
     "Winner and both teams to score": {
-     "HOME_YES|Guadalajara / Yes": 0.2164,
-     "DRAW_YES|Draw / Yes": 0.197,
-     "AWAY_YES|Cruz Azul / Yes": 0.1311,
-     "HOME_NO|Guadalajara / No": 0.2473,
-     "DRAW_NO|Draw / No": 0.0714,
-     "AWAY_NO|Cruz Azul / No": 0.1368
+     "HOME_YES|Guadalajara / Yes": 0.2171,
+     "DRAW_YES|Draw / Yes": 0.1976,
+     "AWAY_YES|Cruz Azul / Yes": 0.1315,
+     "HOME_NO|Guadalajara / No": 0.2449,
+     "DRAW_NO|Draw / No": 0.0716,
+     "AWAY_NO|Cruz Azul / No": 0.1372
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1996,
+     "NO|No": 0.8004
     },
     "Odd or even score": {
      "ODD|Odd": 0.4993,
      "EVEN|Even": 0.5007
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Guadalajara / over 2.5 goals": 0.2727,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0659,
-     "AWAY_OVER|Cruz Azul / over 2.5 goals": 0.1489,
-     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.1931,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.201,
-     "AWAY_UNDER|Cruz Azul / under 2.5 goals": 0.1184
+     "HOME_OVER|Guadalajara / over 2.5 goals": 0.2731,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.066,
+     "AWAY_OVER|Cruz Azul / over 2.5 goals": 0.1492,
+     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.1918,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2013,
+     "AWAY_UNDER|Cruz Azul / under 2.5 goals": 0.1186
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Guadalajara / over 3.5 goals": 0.1397,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.066,
-     "AWAY_OVER|Cruz Azul / over 3.5 goals": 0.066,
-     "HOME_UNDER|Guadalajara / under 3.5 goals": 0.3289,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2012,
-     "AWAY_UNDER|Cruz Azul / under 3.5 goals": 0.1983
+     "HOME_OVER|Guadalajara / over 3.5 goals": 0.1394,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0659,
+     "AWAY_OVER|Cruz Azul / over 3.5 goals": 0.0659,
+     "HOME_UNDER|Guadalajara / under 3.5 goals": 0.3283,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2009,
+     "AWAY_UNDER|Cruz Azul / under 3.5 goals": 0.1996
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0734,
@@ -15495,32 +15499,32 @@
      "OVER|Over 1.5 goals": 0.7382
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7351,
-     "OVER|Over 3.5 goals": 0.2649
+     "UNDER|Under 3.5 goals": 0.7324,
+     "OVER|Over 3.5 goals": 0.2676
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8772,
-     "OVER|Over 4.5 goals": 0.1228
+     "UNDER|Under 4.5 goals": 0.8769,
+     "OVER|Over 4.5 goals": 0.1231
     },
     "Over/under 6.5": {
      "UNDER|Under 6.5 goals": 0.9779,
      "OVER|Over 6.5 goals": 0.0221
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3048,
-     "OVER|Over 0.5 goals": 0.6952
+     "UNDER|Under 0.5 goals": 0.3065,
+     "OVER|Over 0.5 goals": 0.6935
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.675,
-     "OVER|Over 1.5 goals": 0.325
+     "UNDER|Under 1.5 goals": 0.6743,
+     "OVER|Over 1.5 goals": 0.3257
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8901,
-     "OVER|Over 2.5 goals": 0.1099
+     "UNDER|Under 2.5 goals": 0.8911,
+     "OVER|Over 2.5 goals": 0.1089
     },
     "Second half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8314,
-     "OVER|Over 2.5 goals": 0.1686
+     "UNDER|Under 2.5 goals": 0.8295,
+     "OVER|Over 2.5 goals": 0.1705
     }
    },
    "ou_spread": 0.0238
@@ -16844,38 +16848,43 @@
    "away": "Xelajú MC",
    "kickoff_utc": "2026-12-14T00:00:00Z",
    "x12": [
-    1.5993,
-    4.2759,
-    7.0995
+    1.5998,
+    4.2948,
+    7.0387
    ],
    "ou": [
     2.5,
     [
-     2.2265,
-     1.8153
+     2.2229,
+     1.8177
     ]
    ],
-   "fetched_utc": "2026-12-13T23:35:49+00:00",
-   "x12_spread": 0.028,
+   "fetched_utc": "2026-12-13T23:51:08+00:00",
+   "x12_spread": 0.0391,
    "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.4307,
-     "NO|No": 0.5693
+    "Half-time result": {
+     "HOME|Antigua GFC": 0.4478,
+     "DRAW|Draw": 0.4127,
+     "AWAY|Xelajú MC": 0.1395
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0893,
      "OVER|Over 0.5 goals": 0.9107
     },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.3019,
+     "OVER|Over 1.5 goals": 0.6981
+    },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3106,
-     "OVER|Over 0.5 goals": 0.6894
+     "UNDER|Under 0.5 goals": 0.316,
+     "OVER|Over 0.5 goals": 0.684
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.683,
-     "OVER|Over 1.5 goals": 0.317
+     "UNDER|Under 1.5 goals": 0.6882,
+     "OVER|Over 1.5 goals": 0.3118
     }
    },
-   "ou_spread": 0.0306
+   "ou_spread": 0.0274
   },
   {
    "source": "Smarkets (borsa)",

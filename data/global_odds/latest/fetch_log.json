@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-13T23:35:49+00:00",
+ "started_utc": "2026-12-13T23:51:08+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
-  "smarkets_markets": 225,
+  "smarkets_markets": 224,
   "smarkets_contracts": 276,
-  "smarkets_markets_illiquid": 63,
+  "smarkets_markets_illiquid": 60,
   "smarkets_references": 2,
   "matchbook_events": 115,
   "matchbook_references": 2,
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45497249",
    "inplay_enabled": true,
-   "modified": "2026-12-13T23:35:26.454909Z",
+   "modified": "2026-12-13T23:37:25.753703Z",
    "name": "Antigua GFC vs Xelajú MC",
    "parent_id": "45424697",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -90,7 +90,6 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
    "DOUBLE_CHANCE | Double chance": 3,
    "WINNER_DNB | Draw No Bet": 3,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
    "WINNER_AND_OVER | Winner and over/under 1.5": 2,
    "WINNER_AND_OVER | Winner and over/under 3.5": 2,
    "WINNER_AND_OVER | Winner and over/under 4.5": 2,
@@ -101,6 +100,7 @@
    "ODD_EVEN | Odd or even score": 2,
    "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
@@ -158,15 +158,19 @@
     "bids": [
      {
       "price": 4587,
-      "quantity": 12278759
+      "quantity": 2324941
      },
      {
       "price": 4545,
-      "quantity": 14777420
+      "quantity": 23693317
+     },
+     {
+      "price": 4505,
+      "quantity": 2219756
      },
      {
       "price": 4464,
-      "quantity": 7760200
+      "quantity": 8263200
      },
      {
       "price": 4274,
@@ -184,7 +188,7 @@
      },
      {
       "price": 4762,
-      "quantity": 9545628
+      "quantity": 16588128
      }
     ]
    }
@@ -1037,6 +1041,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-13T23:35:52+00:00",
+ "finished_utc": "2026-12-13T23:51:10+00:00",
  "refresh_status": "published"
 }
