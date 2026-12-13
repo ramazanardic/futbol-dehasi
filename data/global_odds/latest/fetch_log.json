@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-13T13:04:53+00:00",
+ "started_utc": "2026-12-13T13:20:25+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 131,
   "smarkets_markets": 13755,
   "smarkets_contracts": 14890,
-  "smarkets_markets_illiquid": 3427,
-  "smarkets_references": 110,
-  "matchbook_events": 243,
+  "smarkets_markets_illiquid": 3357,
+  "smarkets_references": 112,
+  "matchbook_events": 241,
   "matchbook_references": 125,
-  "references_total": 695,
-  "usable_refreshed": 235
+  "references_total": 696,
+  "usable_refreshed": 237
  },
  "samples": {
   "smarkets_event": {
@@ -162,26 +162,26 @@
    "484600800": {
     "bids": [
      {
-      "price": 1613,
-      "quantity": 3906243
-     },
-     {
       "price": 1562,
-      "quantity": 2900762
+      "quantity": 7726486
      },
      {
       "price": 1515,
-      "quantity": 11450731
+      "quantity": 294371
+     },
+     {
+      "price": 1471,
+      "quantity": 6798097
+     },
+     {
+      "price": 1429,
+      "quantity": 7093100
      }
     ],
     "offers": [
      {
       "price": 1695,
-      "quantity": 27461232
-     },
-     {
-      "price": 1724,
-      "quantity": 1208313
+      "quantity": 51557601
      },
      {
       "price": 1754,
@@ -1063,7 +1063,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 1860,
+   "handicap | Handicap": 1863,
    "total | Total": 1000,
    "total | 1st Half Total": 389,
    "one_x_two | Match Odds": 128,
@@ -1096,6 +1096,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-13T13:07:05+00:00",
+ "finished_utc": "2026-12-13T13:22:39+00:00",
  "refresh_status": "published"
 }
