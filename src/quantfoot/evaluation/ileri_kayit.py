@@ -196,6 +196,10 @@ class Ledger:
             leagues = {predictions[mid]["lig"] for mid in ids if predictions[mid].get("lig")}
             if len(codes) > 1 or len(event_ids) > 1 or len(leagues) > 1:
                 continue
+            spellings = {(predictions[mid]["home"], predictions[mid]["away"]) for mid in ids}
+            if len(spellings) != len(ids):
+                # Two raw IDs for identical input without a common provider code remain ambiguous.
+                continue
             first = min(members)[1]
             duplicates.update({mid: first for mid in ids if mid != first})
         canonical = {code: duplicates.get(mid, mid) for code, mid in canonical.items()}

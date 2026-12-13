@@ -51,6 +51,10 @@ Fark çok küçük olduğu için bu düzeltme sadece deneyde kaldı. İkinci yar
 hatası devre skoru bilindiğinde 1,048505'ten 1,045199'a indi. Ek bilgi
 kullanıldığı için bu sonuç maç öncesi iyileşme olarak yorumlanamaz.
 
+2026/27 sezonunda 3.000 karşılaşmada beraberlik kaybı 0,548774’ten
+0,548932’ye yükseldi. Devre bilgisiyle 2Y kaybı 1,048919’dan 1,046348’e
+indi. Bu sonuçlar 13 Aralık 2026 anlık görüntüsüne aittir.
+
 2026/27 çalışması güncellenen season_2627 arşivinden BFE fiyat
 görüntülerini kullanır. Kaynak değiştiğinden ayrı ölçülür. Arşivdeki
 kapanış sütunları kullanılmaz. Bu kıyaslar kârlılık ölçmez.
