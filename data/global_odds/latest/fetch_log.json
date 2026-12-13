@@ -1,50 +1,45 @@
 {
- "started_utc": "2026-12-13T23:05:50+00:00",
+ "started_utc": "2026-12-13T23:35:49+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 5,
-  "smarkets_markets": 415,
-  "smarkets_contracts": 498,
-  "smarkets_markets_illiquid": 111,
-  "smarkets_references": 3,
+  "smarkets_events": 3,
+  "smarkets_markets": 225,
+  "smarkets_contracts": 276,
+  "smarkets_markets_illiquid": 63,
+  "smarkets_references": 2,
   "matchbook_events": 115,
-  "matchbook_references": 4,
+  "matchbook_references": 2,
   "references_total": 449,
-  "usable_refreshed": 7
+  "usable_refreshed": 4
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-10T03:22:06.021672Z",
+   "created": "2026-12-11T19:26:20.066817Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/colombia-categoria-primera-a/2026/12/13/23-30/santa-fe-vs-atletico-bucaramanga",
+   "full_slug": "/sport/football/guatemala-liga-nacional/2026/12/14/00-00/antigua-gfc-vs-xelaju-mc",
    "hidden": false,
-   "id": "45493727",
+   "id": "45497249",
    "inplay_enabled": true,
-   "modified": "2026-12-13T22:57:24.601195Z",
-   "name": "Santa Fe vs Atlético Bucaramanga",
-   "parent_id": "28935182",
+   "modified": "2026-12-13T23:35:26.454909Z",
+   "name": "Antigua GFC vs Xelajú MC",
+   "parent_id": "45424697",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "SAN vs. ATL",
-   "slug": "santa-fe-vs-atletico-bucaramanga",
+   "short_name": "ANT vs. XEL",
+   "slug": "antigua-gfc-vs-xelaju-mc",
    "special_rules": "",
-   "start_date": "2026-12-13",
-   "start_datetime": "2026-12-13T23:30:00Z",
+   "start_date": "2026-12-14",
+   "start_datetime": "2026-12-14T00:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 48600,
-    "city": "Colombia",
-    "country_code": "COL",
-    "country_name": "Colombia",
-    "latitude": 4.6458552,
-    "longitude": -74.0795658,
-    "name": "Estadio El Campín",
+    "country_code": "GTM",
+    "country_name": "Guatemala",
     "neutral": false
    }
   },
@@ -80,50 +75,48 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 5,
-   "CORRECT_SCORE | Correct score": 5,
-   "BTTS | Both teams to score": 5,
-   "OVER_UNDER | Over/under 0.5": 5,
-   "OVER_UNDER | Over/under 1.5": 5,
-   "OVER_UNDER | Over/under 2.5": 5,
-   "OVER_UNDER | Over/under 3.5": 5,
-   "OVER_UNDER | Over/under 4.5": 5,
-   "OVER_UNDER | Over/under 5.5": 5,
-   "OVER_UNDER | Over/under 6.5": 5,
-   "WINNER_AND_BTTS | Winner and both teams to score": 5,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
-   "DOUBLE_CHANCE | Double chance": 5,
-   "WINNER_DNB | Draw No Bet": 5,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 4,
-   "HALF_FULL | Half-time/full-time": 4,
-   "SCORE_RANGE | Goal range": 4,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 4,
-   "EXACT_GOALS | Exact goals": 4,
-   "ODD_EVEN | Odd or even score": 4,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 4,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 4,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 4,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 4,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 4,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 4,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 4,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 4,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 4,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 4,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 4,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 4,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 4,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 4,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 4,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 4,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 4,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 4,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 4,
-   "TO_QUALIFY | To qualify": 3,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
+   "WINNER_3_WAY | Full-time result": 3,
+   "CORRECT_SCORE | Correct score": 3,
+   "BTTS | Both teams to score": 3,
+   "OVER_UNDER | Over/under 0.5": 3,
+   "OVER_UNDER | Over/under 1.5": 3,
+   "OVER_UNDER | Over/under 2.5": 3,
+   "OVER_UNDER | Over/under 3.5": 3,
+   "OVER_UNDER | Over/under 4.5": 3,
+   "OVER_UNDER | Over/under 5.5": 3,
+   "OVER_UNDER | Over/under 6.5": 3,
+   "WINNER_AND_BTTS | Winner and both teams to score": 3,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
+   "DOUBLE_CHANCE | Double chance": 3,
+   "WINNER_DNB | Draw No Bet": 3,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 2,
+   "HALF_FULL | Half-time/full-time": 2,
+   "SCORE_RANGE | Goal range": 2,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
+   "EXACT_GOALS | Exact goals": 2,
+   "ODD_EVEN | Odd or even score": 2,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 1,
    "FIRST_GOALSCORER | First goalscorer": 1,
    "LAST_GOALSCORER | Last goalscorer": 1,
@@ -139,7 +132,9 @@
    "HANDICAP_3_WAY | Handicap CD Guadalajara -2.0 / Cruz Azul +2.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap CD Guadalajara -1.0 / Cruz Azul +1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap CD Guadalajara +1.0 / Cruz Azul -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap CD Guadalajara +2.0 / Cruz Azul -2.0 (3-way)": 1
+   "HANDICAP_3_WAY | Handicap CD Guadalajara +2.0 / Cruz Azul -2.0 (3-way)": 1,
+   "WIN_MARGIN | Winning margin": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap CD Guadalajara -1.0 / Cruz Azul +1.0": 1
   },
   "smarkets_contract": {
    "competitor_id": 198277,
@@ -163,15 +158,11 @@
     "bids": [
      {
       "price": 4587,
-      "quantity": 2962988
+      "quantity": 12278759
      },
      {
       "price": 4545,
-      "quantity": 2025079
-     },
-     {
-      "price": 4505,
-      "quantity": 2219756
+      "quantity": 14777420
      },
      {
       "price": 4464,
@@ -189,15 +180,11 @@
      },
      {
       "price": 4717,
-      "quantity": 4580617
+      "quantity": 15413364
      },
      {
       "price": 4762,
-      "quantity": 13636600
-     },
-     {
-      "price": 4902,
-      "quantity": 6806200
+      "quantity": 9545628
      }
     ]
    }
@@ -1036,20 +1023,20 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 64,
-   "total | Total": 32,
-   "total | 1st Half Total": 12,
-   "one_x_two | Match Odds": 4,
-   "both_to_score | Both Teams To Score": 4,
-   "correct_score | Correct Score": 4,
-   "other | Draw No Bet": 4,
-   "other | Half-time Result": 4,
-   "other | Double Chance": 4,
-   "to_qualify | To Qualify": 2,
-   "half_time_full_time | Half Time/Full Time": 2
+   "handicap | Handicap": 32,
+   "total | Total": 16,
+   "total | 1st Half Total": 6,
+   "one_x_two | Match Odds": 2,
+   "both_to_score | Both Teams To Score": 2,
+   "correct_score | Correct Score": 2,
+   "half_time_full_time | Half Time/Full Time": 2,
+   "other | Double Chance": 2,
+   "other | Draw No Bet": 2,
+   "other | Half-time Result": 2,
+   "to_qualify | To Qualify": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-13T23:05:52+00:00",
+ "finished_utc": "2026-12-13T23:35:52+00:00",
  "refresh_status": "published"
 }
