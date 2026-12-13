@@ -1,48 +1,45 @@
 {
- "started_utc": "2026-12-12T23:33:47+00:00",
+ "started_utc": "2026-12-13T00:03:47+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 27,
-  "smarkets_markets": 2610,
+  "smarkets_markets": 2628,
   "smarkets_contracts": 3036,
-  "smarkets_markets_illiquid": 798,
+  "smarkets_markets_illiquid": 795,
   "smarkets_references": 19,
-  "matchbook_events": 222,
-  "matchbook_references": 23,
+  "matchbook_events": 230,
+  "matchbook_references": 22,
   "references_total": 548,
-  "usable_refreshed": 42
+  "usable_refreshed": 41
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-11T00:00:20.375768Z",
+   "created": "2026-12-11T07:57:18.071979Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/guatemala-liga-nacional/2026/12/13/00-00/municipal-vs-deportivo-mixco",
+   "full_slug": "/sport/football/aruba-division-di-honor/2026/12/13/00-30/sv-deportivo-nacional-vs-sv-estrella",
    "hidden": false,
-   "id": "45495501",
-   "inplay_enabled": true,
-   "modified": "2026-12-12T23:25:16.574666Z",
-   "name": "Municipal vs Deportivo Mixco",
-   "parent_id": "45424697",
+   "id": "45495702",
+   "inplay_enabled": false,
+   "modified": "2026-12-12T15:35:41.498367Z",
+   "name": "SV Deportivo Nacional vs SV Estrella",
+   "parent_id": "45423153",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "MUN vs. DEP",
-   "slug": "municipal-vs-deportivo-mixco",
+   "short_name": "SVD vs. SVE",
+   "slug": "sv-deportivo-nacional-vs-sv-estrella",
    "special_rules": "",
    "start_date": "2026-12-13",
-   "start_datetime": "2026-12-13T00:00:00Z",
+   "start_datetime": "2026-12-13T00:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 30000,
-    "city": "Guatemala",
-    "country_code": "GTM",
-    "country_name": "Guatemala",
-    "name": "Estadio Mateo Flores",
+    "country_code": "ABW",
+    "country_name": "Aruba",
     "neutral": false
    }
   },
@@ -57,13 +54,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-06T04:47:21.840Z",
+   "created": "2026-11-22T18:06:08.113Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45486188",
+   "event_id": "45458824",
    "hidden": false,
-   "id": "183789429",
+   "id": "180597274",
    "info": {
     "reason": ""
    },
@@ -71,7 +68,7 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-06T04:47:45.396Z",
+   "modified": "2026-12-03T06:01:01.052Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -120,6 +117,7 @@
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 26,
    "WINNER_AND_OVER | Winner and over/under 1.5": 24,
    "WINNER_AND_OVER | Winner and over/under 4.5": 24,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 9,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 8,
    "FIRST_GOALSCORER | First goalscorer": 8,
    "LAST_GOALSCORER | Last goalscorer": 8,
@@ -133,57 +131,68 @@
    "CORNERS_OVER_UNDER | Over/under 8.5 corners": 8,
    "CORNERS_OVER_UNDER | Over/under 9.5 corners": 8,
    "CORNERS_OVER_UNDER | Over/under 10.5 corners": 8,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 8,
    "LAST_CORNER | Team to have the last corner": 8,
    "CORNER_RANGE | Total corners in range": 8,
    "NEXT_CORNER | Team to have first corner": 8,
    "FIRST_HALF_CORNERS_OVER_UNDER | First half over/under 3.5 corners": 8
   },
   "smarkets_contract": {
-   "competitor_id": 200395,
+   "competitor_id": 202945,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-06T04:47:21.883Z",
+   "created": "2026-11-22T18:06:08.313Z",
    "display_order": 0,
    "hidden": false,
-   "id": "506037028",
+   "id": "497517492",
    "info": {},
-   "market_id": "183789429",
-   "modified": "2026-12-06T04:47:21.883Z",
-   "name": "Montedio Yamagata",
+   "market_id": "180597274",
+   "modified": "2026-11-22T18:06:08.313Z",
+   "name": "Western Sydney Wanderers",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "506037028": {
+   "497517492": {
     "bids": [
      {
-      "price": 3968,
-      "quantity": 100838
+      "price": 5181,
+      "quantity": 1635265
      },
      {
-      "price": 3788,
-      "quantity": 8339194
+      "price": 5155,
+      "quantity": 7179437
+     },
+     {
+      "price": 5128,
+      "quantity": 162636
+     },
+     {
+      "price": 5102,
+      "quantity": 621807
+     },
+     {
+      "price": 5076,
+      "quantity": 23640
      }
     ],
     "offers": [
      {
-      "price": 4032,
-      "quantity": 439957
+      "price": 5263,
+      "quantity": 457236
      },
      {
-      "price": 4065,
-      "quantity": 55982
+      "price": 5291,
+      "quantity": 14372374
      },
      {
-      "price": 4098,
-      "quantity": 4411471
+      "price": 5319,
+      "quantity": 7442400
      },
      {
-      "price": 4202,
-      "quantity": 1724733
+      "price": 5348,
+      "quantity": 2149613
      }
     ]
    }
@@ -1061,21 +1070,26 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 309,
-   "total | Total": 169,
-   "total | 1st Half Total": 70,
-   "one_x_two | Match Odds": 23,
-   "both_to_score | Both Teams To Score": 23,
-   "correct_score | Correct Score": 23,
-   "other | Draw No Bet": 23,
-   "other | Double Chance": 23,
-   "other | Half-time Result": 22,
+   "handicap | Handicap": 292,
+   "total | Total": 161,
+   "total | 1st Half Total": 67,
+   "one_x_two | Match Odds": 22,
+   "both_to_score | Both Teams To Score": 22,
+   "correct_score | Correct Score": 22,
+   "other | Draw No Bet": 22,
+   "other | Double Chance": 22,
+   "other | Half-time Result": 21,
    "half_time_full_time | Half Time/Full Time": 14,
-   "to_qualify | To Qualify": 4,
-   "other | Half Time Result": 1
+   "to_qualify | To Qualify": 3,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3,
+   "other | Match Result and Total Goals": 2,
+   "other | Half Time Result": 1,
+   "other | Match Result and Both Teams To Score": 1,
+   "other | Odd or Even Total": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-12T23:33:56+00:00",
+ "finished_utc": "2026-12-13T00:03:57+00:00",
  "refresh_status": "published"
 }
