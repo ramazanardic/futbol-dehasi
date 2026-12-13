@@ -7,11 +7,11 @@
    "clv_ci": null,
    "clv_n": 1,
    "dislandi": false,
-   "kar": 0,
+   "kar": -1.0,
    "lig": "bilinmiyor",
-   "roi": null,
+   "roi": -1.0,
    "secim": 3,
-   "sonuclanan": 0,
+   "sonuclanan": 1,
    "tutan": 0
   }
  ]

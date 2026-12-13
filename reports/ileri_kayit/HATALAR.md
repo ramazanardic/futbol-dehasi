@@ -8,16 +8,41 @@ Kapsam her motorun kendi zaman damgalı maçlarıdır. Beklenen X, beraberlik ol
 
 | Motor ve pazar | Maç | Yanlış ilk tercih | Gerçek X | Beklenen X | Kaçan X |
 |---|---:|---:|---:|---:|---:|
-| Kapanış · MS | 226 | 102 | 57 | 53.70 | 57 |
-| Yarı · İY | 226 | 129 | 80 | 86.85 | 37 |
-| Pro · MS | 127 | 62 | 31 | 32.32 | 31 |
-| Yarı · 2Y | 113 | 52 | 42 | 36.53 | 33 |
+| Kapanış · MS | 380 | 172 | 97 | 90.93 | 97 |
+| Yarı · İY | 380 | 213 | 151 | 147.22 | 63 |
+| Pro · MS | 139 | 65 | 34 | 35.15 | 34 |
+| Yarı · 2Y | 219 | 108 | 68 | 72.02 | 52 |
 
-Henüz sonuçlanmış değerli seçim yok.
+Sonuçlanan 2 değerli seçimden 0 tuttu; beklenen 0.77 (z = -1.12). Kâr/zarar -2.00 birim, getiri %-100,0, kapanışa göre CLV %-29,5.
+
+## Kayıpların nedenleri
+
+Bir kayıp birden çok nedene girebilir. Yalnız `varyans` etiketli kayıp, fiyatın doğru ve değerli olduğu, yani hata sayılmayan kayıptır.
+
+| Neden | Kayıp | Açıklama |
+|---|---|---|
+| eski_fiyat | 2 | seçim anındaki keskin fiyat 2 saatten eskiydi |
+| borsa_fiyati | 2 | keskin fiyat Pinnacle değil, borsa |
+| uzun_oran | 2 | beklenen olasılık %40'ın altında, kayıp zaten daha olasıydı |
+
+## Son gün: 2026-12-11
+
+2 sonuçlanan seçim, 0 tuttu (beklenen 0.77). Kâr/zarar -2.00 birim.
+
+| Maç | Tür | Seçim | Oran | Beklenen | EV | CLV | Nedenler |
+|---|---|---|---|---|---|---|---|
+| 202612111700-mosta-fc-gzira-united-fc | deger | MS 1 | 2.75 | %38,7 | %+6,5 | – | eski_fiyat, borsa_fiyati, uzun_oran |
+| 202612111700-mosta-fc-gzira-united-fc | motor_deger | MS 1 | 2.75 | %38,7 | %+6,5 | – | eski_fiyat, borsa_fiyati, uzun_oran |
+
+## Tekrarlayan hata kalıpları
+
+En az 30 sonuçlanmış seçimde, tutan sayısı beklenenden anlamlı az (z ≤ −1,96) ya da kapanış CLV'si %95 güvenle eksi olan gruplar.
+
+Şimdilik yok.
 
 ## Pas tercihleri (oynanmaz)
 
 Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta 1,30 ve üstü en olası seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.
 
-Kayıtlı 512, sonuçlanan 224, tutan 125 (beklenen 118.38). Oynansaydı kâr/zarar -27.92 birim, kapanışa göre CLV %-18,3 (437 seçim).
+Kayıtlı 514, sonuçlanan 368, tutan 199 (beklenen 191.94). Oynansaydı kâr/zarar -58.64 birim, kapanışa göre CLV %-18,3 (438 seçim).
 
