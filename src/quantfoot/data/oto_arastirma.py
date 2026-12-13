@@ -20,6 +20,7 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from quantfoot.data.fixture_identity import fixture_similarity
 from quantfoot.data.match_dossier import name_similarity
 from quantfoot.paths import REPO_ROOT
 
@@ -144,7 +145,7 @@ def match_archive_team(name: str, pool: Sequence[str] | set[str], min_sim: float
         return name
     best, score = None, 0.0
     for cand in pool:
-        s = name_similarity(name, cand)
+        s = fixture_similarity(name, cand)
         if s > score:
             best, score = cand, s
     return best if score >= min_sim else None

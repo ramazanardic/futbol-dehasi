@@ -369,15 +369,13 @@ def _absence_line(x: dict) -> str:
 
 
 def best_team(name: str, names: dict[str, Any], min_sim: float = SAME_MATCH_SIM) -> str | None:
-    """En benzer kulüp adı. ``match_dossier.name_similarity`` kullanılır: "Al-Salt SC" ile "Real Salt Lake" gibi tek
-    ortak kelimeli farklı kulüpleri reddeder; kadın/altyapı takımlarını ana takımla eşleştirmez."""
-    from quantfoot.data.match_dossier import name_similarity
-
+    """En benzer kulüp adı. ``fixture_similarity`` kullanılır: sağlayıcı eşadlarını birleştirir;
+    tek ortak genel kelimeyi ve kadın/altyapı/kıtasal adaş çarpışmalarını reddeder."""
     if name in names:
         return name
     best, score = None, 0.0
     for n in names:
-        s = name_similarity(name, n)
+        s = fixture_similarity(name, n)
         if s > score:
             best, score = n, s
     return best if score >= min_sim else None
@@ -395,8 +393,16 @@ def st_sakatlar(ctx: Ctx) -> str:
         return f"FPL okunamadı ({type(exc).__name__})"
     found = 0
     for m in ctx.matches:
-        for side, team in (("ev", m.home), ("dep", m.away)):
-            key = best_team(team, fpl) if fpl else None
+        if not fpl:
+            continue
+        # FPL yalnızca İngiltere kulüplerini kapsar; lig kodu yoksa yanlış adaş sızıntısını önlemek için her iki
+        # takımın da FPL kulübü olması gerekir (ör. Arjantin Arsenal de Sarandi İngiltere Arsenal'e bağlanmaz).
+        if m.league and m.league not in ("E0", "E1", "E2", "E3"):
+            continue
+        keys = {side: best_team(team, fpl) for side, team in (("ev", m.home), ("dep", m.away))}
+        if not m.league and not (keys["ev"] and keys["dep"]):
+            continue
+        for side, key in keys.items():
             if not key:
                 continue
             rec = fa.merge_records(fpl[key]) or fpl[key]

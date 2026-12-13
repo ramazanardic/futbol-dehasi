@@ -44,3 +44,31 @@ def test_score_matrix_pricing_rejects_invalid_mass(matrix):
 def test_score_matrix_pricing_handles_large_finite_weights():
     weights = np.full((2, 2), 1e308)
     assert price_all_markets(weights)["1x2"] == pytest.approx({"H": .25, "D": .5, "A": .25})
+
+
+def test_milan_clubs_and_cross_region_homonyms_never_cross():
+    assert name_similarity("Inter Milan", "Internazionale") == 1.0
+    assert name_similarity("Inter Milan", "AC Milan") == 0.0
+    assert name_similarity("Inter Milan", "Milan") == 0.0
+    assert name_similarity("Internazionale", "SC Internacional") == 0.0
+    assert name_similarity("Inter", "Inter Miami") == 0.0
+
+    for a, b in (
+        ("Arsenal", "Arsenal de Sarandi"),
+        ("FC Barcelona", "Barcelona SC"),
+        ("1. FC Köln", "Fortuna Köln"),
+        ("Hertha BSC", "FC Hertha Wels"),
+        ("Aris", "Aris Limassol"),
+        ("Olympiacos", "Olympiakos Nicosia"),
+        ("Independiente", "Independiente del Valle"),
+        ("Hibernian", "Hibernians"),
+        ("Manchester United", "Colchester United"),
+        ("Manchester United", "United FC"),
+    ):
+        assert name_similarity(a, b) < 0.80, f"Yanlış eşleşme: {a} vs {b}"
+
+
+def test_short_dutch_portuguese_and_club_nxt_aliases():
+    assert name_similarity("PSV", "PSV Eindhoven") == 1.0
+    assert name_similarity("NEC", "NEC Nijmegen") == 1.0
+    assert name_similarity("AVS", "AVS Futebol SAD") == 1.0

@@ -312,9 +312,36 @@ def test_verified_fixture_aliases_group_without_nesine_and_keep_england_separate
     for a, b in (
         (_ref("Al-Ettifaq", "Al-Hazem Saudi Club", ko), _ref("Al-Ettifaq", "Al Hazm", ko)),
         (_ref("Stade Lavallois", "USL Dunkerque", ko), _ref("Laval", "Dunkerque", ko)),
+        (_ref("KAA Gent", "Sint-Truidense VV", ko), _ref("Gent", "St Truiden", ko)),
+        (_ref("FC Porto", "Club Football Estrela", ko), _ref("FC Porto", "Estrela Amadora", ko)),
+        (_ref("Olympique Lyonnais", "Olympique Marseille", ko), _ref("Lyon", "Marseille", ko)),
+        (_ref("AZ Alkmaar", "NEC Nijmegen", ko), _ref("AZ Alkmaar", "NEC", ko)),
+        (_ref("FC Red Bull Salzburg", "RZ Pellets WAC", ko), _ref("Salzburg", "Wolfsberger AC", ko)),
+        (_ref("SC Lokeren-Temse", "Club NXT", ko), _ref("SC Lokeren-Temse", "Club Brugge B", ko)),
     ):
-        assert G.same_match(a, b)
+        assert G.same_match(a, b), f"Birleşmedi: {a} vs {b}"
+    assert not G.same_match(_ref("SC Lokeren-Temse", "Club NXT", ko), _ref("SC Lokeren-Temse", "Club Brugge", ko))
     assert not G.same_match(_ref("Sheff Utd", "Burnley", ko), _ref("Peterborough United", "Barnsley", ko))
+
+
+def test_st_sakatlar_ignores_foreign_homonym_matches(tmp_path, monkeypatch):
+    ctx = _ctx(tmp_path, [
+        _ref("Club Social y Deportivo Camioneros", "Arsenal de Sarandi", "2026-12-11T20:00:00+00:00"),
+        _ref("Arsenal", "Chelsea", "2026-12-11T20:00:00+00:00"),
+    ])
+    G.st_mac_listesi(ctx)
+    fake_fpl = {
+        "Arsenal": {"name": "Arsenal", "injuries": [{"name": "Saka", "importance": "TOP_SCORER", "reason": "Thigh"}],
+                    "suspensions": [], "gk1_out": False, "top_scorer_out": True},
+        "Chelsea": {"name": "Chelsea", "injuries": [], "suspensions": [], "gk1_out": False, "top_scorer_out": False},
+    }
+    monkeypatch.setattr("quantfoot.data.free_absences.fetch_fpl", lambda *a, **k: fake_fpl)
+    monkeypatch.setattr("quantfoot.data.free_absences.merge_records", lambda r: r)
+    note = G.st_sakatlar(ctx)
+    assert "2 takım" in note
+    by_pair = {(m.home, m.away): m for m in ctx.matches}
+    assert by_pair[("Club Social y Deportivo Camioneros", "Arsenal de Sarandi")].eksikler == {}
+    assert "ev" in by_pair[("Arsenal", "Chelsea")].eksikler
 
 
 def test_st_deger_picks_yari_value_and_labels_extended_model_candidates(tmp_path):

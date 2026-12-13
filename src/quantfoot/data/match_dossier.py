@@ -58,18 +58,33 @@ class QuotaExceeded(RuntimeError):
     pass
 
 
+_SHORT_EXPANSIONS = {
+    "az": "az alkmaar",
+    "alkmaar": "az alkmaar",
+    "psv": "psv eindhoven",
+    "nec": "nec nijmegen",
+    "avs": "avs futebol",
+}
+_GENERIC_CLUB_TOKENS = frozenset({
+    "united", "city", "town", "rovers", "wanderers", "county", "athletic",
+    "atletico", "sporting", "real", "inter", "racing", "nacional",
+    "independiente", "union", "olympique", "borussia", "eintracht",
+    "dynamo", "dinamo", "lokomotiv", "spartak", "rapid",
+})
+
+
 def _norm(name: str) -> str:
     s = unicodedata.normalize("NFKD", str(name or "").replace("ı", "i")).encode("ascii", "ignore").decode().lower()
     s = re.sub(r"\b([sfa])\s*\.\s*([kcf])\s*\.", r"\1\2", s)
     s = re.sub(r"\((?:w|k)\)|\b(?:women'?s?|woman|ladies|frauen|damen|vrouwen|kadinlar?)\b", " women ", s)
     s = re.sub(r"\bu[\s-]*(\d{2})\b", r"u\1", s)
     s = re.sub(r"\b(?:jong|primavera|reserves?)\b|\s+(?:ii|b)\s*$", " reserve ", s)
-    s = re.sub(r"\b(fc|cf|sc|ac|afc|sk|fk|cd|ud|sv|bk|if|club|de|calcio)\b", " ", s)
+    s = re.sub(r"\b(fc|cf|sc|ac|afc|sk|fk|cd|ud|sv|bk|if|sad|eh|club|de|calcio)\b", " ", s)
     tokens = [_ALIASES.get(t, t) for t in re.sub(r"[^a-z0-9]+", " ", s).split()]
     # Squad tags go last, once: "Jong PSV Eindhoven" and "PSV Eindhoven II" are the same name.
     tags = list(dict.fromkeys(t for t in tokens if t in ("reserve", "women", "youth") or re.fullmatch(r"u\d{2}", t)))
     base = " ".join(t for t in tokens if t not in tags)
-    base = "az alkmaar" if base in ("az", "alkmaar") else base
+    base = _SHORT_EXPANSIONS.get(base, base)
     return " ".join([base, *tags]).strip()
 
 
@@ -104,8 +119,17 @@ def name_similarity(a: str, b: str) -> float:
     if min(len(na), len(nb)) < 4:
         return 0.0
     if ta < tb or tb < ta:
+        smaller = ta if len(ta) < len(tb) else tb
+        if not (smaller - _GENERIC_CLUB_TOKENS):
+            return 0.0
         return .88  # a whole-token short name is evidence, not an exact identity
-    return difflib.SequenceMatcher(None, na, nb).ratio()
+    full_ratio = difflib.SequenceMatcher(None, na, nb).ratio()
+    common_gen = (ta & tb) & _GENERIC_CLUB_TOKENS
+    if common_gen and (ta - common_gen) and (tb - common_gen):
+        da = " ".join(t for t in na.split() if t not in common_gen)
+        db = " ".join(t for t in nb.split() if t not in common_gen)
+        return min(full_ratio, difflib.SequenceMatcher(None, da, db).ratio())
+    return full_ratio
 
 
 def select_named_fixture(matches: list[dict], home: str, away: str, min_score: float = .72,

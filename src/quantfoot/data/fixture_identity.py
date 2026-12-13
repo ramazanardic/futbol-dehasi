@@ -9,6 +9,23 @@ _FIXTURE_NAME_ALIASES = {
     "peterboro": "peterborough", "sheff united": "sheffield united",
     "mk dons": "milton keynes dons", "west brom": "west bromwich albion",
     "stade lavallois": "laval", "usl dunkerque": "dunkerque",
+    "buyuksehyr": "istanbul basaksehir", "basaksehir": "istanbul basaksehir",
+    "sp gijon": "sporting gijon", "real sporting gijon": "sporting gijon",
+    "rz pellets wac": "wolfsberger",
+    "fcv dender": "dender",
+    "k lierse": "lierse kempenzonen", "lierse": "lierse kempenzonen",
+    "ksk lierse kempenzonen": "lierse kempenzonen",
+    "hamarkameratene": "hamkam",
+    "stade rennais": "rennes",
+    "st gilloise": "union saint gilloise", "union st gilloise": "union saint gilloise",
+    "st truiden": "sint truidense", "sint truidense vv": "sint truidense", "sint truidense": "sint truidense",
+    "kaa gent": "gent",
+    "nxt": "club brugge reserve", "club nxt": "club brugge reserve",
+    "olympique lyonnais": "lyon", "olympique marseille": "marseille",
+    "football estrela": "estrela amadora", "estrela": "estrela amadora",
+    "emami east bengal": "east bengal", "quess east bengal": "east bengal",
+    "kispest honved": "budapest honved",
+    "sp braga": "braga", "sporting braga": "braga",
 }
 
 
