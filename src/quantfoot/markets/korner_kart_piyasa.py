@@ -141,7 +141,7 @@ class KornerKartModel:
         directory.mkdir(parents=True, exist_ok=True)
         for t, b in self.boosters.items():
             booster = getattr(b, "booster_", b)
-            (directory / f"{t}.txt").write_text(booster.model_to_string(), encoding="utf-8")
+            (directory / f"{t}.txt").write_text(booster.model_to_string(), encoding="utf-8", newline="\n")
         meta = {"corner_ratio": self.corner_ratio, "total_corner_ratio": self.total_corner_ratio,
                 "trained_until": self.trained_until, "features": FEATURES, **self.extra}
         (directory / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -151,7 +151,8 @@ def load(directory: Path = MODEL_DIR) -> KornerKartModel:
     import lightgbm as lgb
 
     meta = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
-    boosters = {t: lgb.Booster(model_file=str(directory / f"{t}.txt")) for t in TARGETS}
+    boosters = {t: lgb.Booster(model_str=(directory / f"{t}.txt").read_text(encoding="utf-8").replace("\r", ""))
+                for t in TARGETS}
     return KornerKartModel(boosters, meta["corner_ratio"], meta["total_corner_ratio"], meta["trained_until"])
 
 

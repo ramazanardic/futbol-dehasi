@@ -118,7 +118,7 @@ def _swap_day_month(dates: pd.Series) -> pd.Series:
     d = pd.to_datetime(dates, format="%Y-%m-%d", errors="coerce")
     ok = d.notna() & (d.dt.day <= 12)
     out = dates.astype(str).copy()
-    out[ok] = d[ok].dt.year.astype(str) + "-" + d[ok].dt.day.map("{:02d}".format) + "-" + d[ok].dt.month.map("{:02d}".format)
+    out[ok] = d[ok].dt.strftime("%Y-%d-%m")
     return out
 
 

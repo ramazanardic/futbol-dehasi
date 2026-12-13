@@ -51,8 +51,11 @@ def test_model_learns_supremacy_and_probs_are_consistent(tmp_path):
     assert (probs["Korner 1"] + probs["Korner 2"] <= 1 + 1e-9).all()
     fav = te.sup > 0.5
     assert probs.loc[fav, "Korner 1"].mean() > probs.loc[te.sup < -0.5, "Korner 1"].mean()
-    model.save(tmp_path)
-    loaded = kk.load(tmp_path)
+    sub = tmp_path / "şampiyon_ğüşıöç"
+    model.save(sub)
+    hc_path = sub / "hc.txt"
+    hc_path.write_bytes(hc_path.read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
+    loaded = kk.load(sub)
     assert np.allclose(loaded.line_probs(te.head(5))["Korner 9.5 Üst"], probs.head(5)["Korner 9.5 Üst"])
 
 

@@ -133,7 +133,7 @@ class DriftModel:
         directory.mkdir(parents=True, exist_ok=True)
         tag = "ms" if self.market == "MS" else "ou25"
         for j, b in enumerate(self.boosters):
-            (directory / f"{tag}_{j}.txt").write_text(b.booster_.model_to_string(), encoding="utf-8")
+            (directory / f"{tag}_{j}.txt").write_text(b.booster_.model_to_string(), encoding="utf-8", newline="\n")
         meta = {"market": self.market, "cut_low": self.cut_low, "cut_high": self.cut_high,
                 "trained_until": self.trained_until, "n_outcomes": len(self.boosters)}
         (directory / f"{tag}_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -152,7 +152,7 @@ def load(market: str = "MS", directory: Path = MODEL_DIR) -> DriftModel:
 
     tag = "ms" if market == "MS" else "ou25"
     meta = json.loads((directory / f"{tag}_meta.json").read_text(encoding="utf-8"))
-    boosters = [_LoadedBooster(lgb.Booster(model_file=str(directory / f"{tag}_{j}.txt")))
+    boosters = [_LoadedBooster(lgb.Booster(model_str=(directory / f"{tag}_{j}.txt").read_text(encoding="utf-8").replace("\r", "")))
                 for j in range(meta["n_outcomes"])]
     return DriftModel(market, boosters, meta["cut_low"], meta["cut_high"], meta["trained_until"])
 

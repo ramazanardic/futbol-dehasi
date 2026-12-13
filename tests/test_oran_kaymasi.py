@@ -43,8 +43,11 @@ def test_training_uses_only_past_and_learns_direction(tmp_path):
     pred = model.predict(ok.frame_features(te, "MS"))
     y = ok.frame_target(te, "MS")
     assert np.corrcoef(pred[:, 0], y[:, 0])[0, 1] > 0.3
-    model.save(tmp_path)
-    loaded = ok.load("MS", tmp_path)
+    sub = tmp_path / "oran_ğüşıöç"
+    model.save(sub)
+    ms0_path = sub / "ms_0.txt"
+    ms0_path.write_bytes(ms0_path.read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8"))
+    loaded = ok.load("MS", sub)
     assert np.allclose(loaded.predict(ok.frame_features(te.head(5), "MS")), pred[:5])
     sig = loaded.signals(ok.frame_features(te.head(3), "MS"))
     assert set(sig[0]) == {"MS 1", "MS X", "MS 2"}

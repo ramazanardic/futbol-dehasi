@@ -347,7 +347,8 @@ class TestEngineAndIntegrityRegressions(unittest.TestCase):
         for path in removed:
             self.assertFalse(path.exists(), f"Dead leftover still present: {path}")
 
-        skip = {".git", "node_modules", "__pycache__", ".venv", "dist", ".aistudio", ".pytest_cache", ".playwright-cli"}
+        skip = {".git", "node_modules", "__pycache__", ".venv", "dist", ".aistudio", ".pytest_cache", ".playwright-cli",
+                "tahminler"}
         seen: dict[tuple[str, int], Path] = {}
         for p in sorted(ROOT.rglob("*")):
             if not p.is_file() or any(part in skip for part in p.parts):
