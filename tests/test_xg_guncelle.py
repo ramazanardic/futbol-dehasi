@@ -25,3 +25,17 @@ def test_main_exit_code_follows_success(monkeypatch, capsys):
     assert "::error" in capsys.readouterr().out
     monkeypatch.setattr(XG, "update", lambda *a, **k: {"durum": {"EPL/2025": "tamam, 10 maç"}})
     assert XG.main(["--sezon", "2025", "--lig", "EPL"]) == 0
+
+
+def test_maintenance_warning_exits_zero_only_when_requested_and_archive_exists(monkeypatch, capsys, tmp_path):
+    bakim = {"EPL/2025": "sayfa HTTP 200; getLeagueData HTTP 200 ama JSON değil: '/css/errors.css'",
+             "La_liga/2025": "sayfa HTTP 503; getLeagueData HTTP 503"}
+    monkeypatch.setattr(XG, "update", lambda *a, **k: {"durum": bakim})
+    arsiv = tmp_path / "understat_maclar.csv.gz"
+    arsiv.write_bytes(b"abc")
+    monkeypatch.setattr(XG, "XG_FILE", arsiv)
+    assert XG.main(["--bakimda-uyar", "--sezon", "2025"]) == 0
+    assert "::warning" in capsys.readouterr().out
+    assert XG.main(["--sezon", "2025"]) == 1
+    arsiv.unlink()
+    assert XG.main(["--bakimda-uyar", "--sezon", "2025"]) == 1

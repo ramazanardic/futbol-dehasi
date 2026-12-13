@@ -494,3 +494,17 @@ def test_result_append_stores_only_observed_regulation_performance(tmp_path, sta
         assert "gecmis_performans" not in row
     assert S.sonuc(led, at, day_events=_events, fetch_event=fetch, clock=lambda: at)["sonuc"] == 0
     assert led.read("sonuclar") == [row]
+
+
+def test_ledger_compresses_only_past_day_partitions_and_reads_both(tmp_path):
+    led = IK.Ledger(tmp_path)
+    led.append("kor_pazar", [{"id": "d1", "kickoff_utc": "2026-12-11T17:00:00+00:00"}], month_of=lambda r: "2026-12-11")
+    led.append("kor_pazar", [{"id": "d3", "kickoff_utc": "2026-12-13T17:00:00+00:00"}], month_of=lambda r: "2026-12-13")
+    led.append("kor_pazar", [{"id": "m1", "kickoff_utc": "2026-12-01T17:00:00+00:00"}], month_of=lambda r: "2026-12")
+    changed = led.compress_old_days("kor_pazar", "2026-12-13")
+    assert changed == [tmp_path / "2026-12-11" / "kor_pazar.jsonl", tmp_path / "2026-12-11" / "kor_pazar.jsonl.gz"]
+    assert not (tmp_path / "2026-12-11" / "kor_pazar.jsonl").exists()
+    assert (tmp_path / "2026-12-11" / "kor_pazar.jsonl.gz").exists()
+    assert (tmp_path / "2026-12-13" / "kor_pazar.jsonl").exists()
+    assert (tmp_path / "2026-12" / "kor_pazar.jsonl").exists()
+    assert {r["id"] for r in led.read("kor_pazar")} == {"d1", "d3", "m1"}

@@ -30,7 +30,7 @@ name: oran-tazele
 on:
   workflow_dispatch:
   schedule:
-    - cron: "11 */3 * * *"   # zincir koparsa yeniden başlatır; döngü çalışıyorsa sıraya girer
+    - cron: "11 */6 * * *"   # zincir koparsa yeniden başlatır; döngü çalışıyorsa sıraya girer
 
 permissions:
   contents: write
@@ -137,4 +137,10 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run oran-tazele.yml --ref main --repo "$GITHUB_REPOSITORY"
+        run: |
+          q=$(gh run list --workflow oran-tazele.yml --repo "$GITHUB_REPOSITORY" --status queued --json databaseId --jq 'length' 2>/dev/null || echo 0)
+          if [ "${q:-0}" -gt 0 ]; then
+            echo "Sırada bekleyen oran-tazele çalıştırması var ($q); çift kuyruk açılmadı."
+          else
+            gh workflow run oran-tazele.yml --ref main --repo "$GITHUB_REPOSITORY"
+          fi

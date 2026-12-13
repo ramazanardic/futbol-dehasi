@@ -21,8 +21,10 @@ kalibrasyon, kapanış oranına göre CLV ve sabit 1 birimlik bahisle sanal kâr
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import json
 import math
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -99,16 +101,46 @@ class Ledger:
         out: list[dict[str, Any]] = []
         if not self.root.exists():
             return out
-        for p in sorted(self.root.glob(f"*/{kind}.jsonl")):
-            for line in p.read_text(encoding="utf-8").splitlines():
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    out.append(json.loads(line))
-                except ValueError:
-                    continue  # yarım kalmış satır (yazma kesildi): ölçüme girmez, dosya yine değiştirilmez
+        files = sorted(
+            [*self.root.glob(f"*/{kind}.jsonl.gz"), *self.root.glob(f"*/{kind}.jsonl")],
+            key=lambda p: (p.parent.name, p.suffix != ".gz"),
+        )
+        for p in files:
+            opener = gzip.open if p.suffix == ".gz" else open
+            try:
+                with opener(p, "rt", encoding="utf-8") as fh:
+                    for line in fh:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            out.append(json.loads(line))
+                        except ValueError:
+                            continue  # yarım kalmış satır (yazma kesildi): ölçüme girmez, dosya yine değiştirilmez
+            except (OSError, EOFError):
+                continue
         return out
+
+    def compress_old_days(self, kind: str, before_day: str) -> list[Path]:
+        """``before_day`` (YYYY-MM-DD) öncesi günlük klasörlerdeki düz ``.jsonl`` dosyalarını ``.jsonl.gz`` yapar."""
+        if not self.root.exists():
+            return []
+        changed: list[Path] = []
+        for p in sorted(self.root.glob(f"*/{kind}.jsonl")):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.parent.name) or p.parent.name >= before_day:
+                continue
+            raw_bytes = p.read_bytes()
+            data = raw_bytes
+            gz = p.with_name(p.name + ".gz")
+            if gz.exists():
+                with gzip.open(gz, "rb") as fh:
+                    data = fh.read() + data
+            with gz.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as fh:
+                fh.write(data)
+            assert gzip.decompress(gz.read_bytes()).endswith(raw_bytes)
+            p.unlink()
+            changed.extend([p, gz])
+        return changed
 
     def nesine_identities(self) -> tuple[dict[str, str], dict[str, str]]:
         """Kod -> tekil tahmin ve mükerrer ID -> asıl ID. Ham defter değişmez."""

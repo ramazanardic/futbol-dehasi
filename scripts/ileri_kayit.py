@@ -56,7 +56,8 @@ UFUK_H = 12.0              # başlamasına bundan az kalan maç kaydedilir
 SONUC_BEKLE_DK = 90       # sorgu için alt sınır; sonuç için bitiş durumu ve skor kanıtı şart
 SONUC_PENCERE_G = 10       # bundan eski maç için sonuç aranmaz
 SON_UFUK_H = 24.0          # son_oranlar.json: başlamasına bundan az kalan maçlar
-STEPS = ("kaydet", "sonuc", "ozet")
+STEPS = ("kaydet", "sonuc", "ozet", "sikistir")
+DEFAULT_STEPS = ("kaydet", "sonuc", "ozet")
 
 
 def _version() -> str | None:
@@ -538,7 +539,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--adim", nargs="*", choices=STEPS, default=list(STEPS), help="çalışacak adımlar")
+    ap.add_argument("--adim", nargs="*", choices=STEPS, default=list(DEFAULT_STEPS), help="çalışacak adımlar")
     ap.add_argument("--referans", default=str(G.REFS))
     ap.add_argument("--bulten", type=Path, help="kayıtlı Nesine bülten JSON'u (verilmezse indirilir)")
     ap.add_argument("--nesine-yok", action="store_true", help="Nesine'yi hiç deneme")
@@ -622,6 +623,10 @@ def main(argv: list[str] | None = None) -> int:
 
         written = IK.write_reports(ledger, args.rapor) + LK.yaz(ledger, args.rapor)
         run["rapor"] = [str(p.relative_to(args.rapor)) if p.is_relative_to(args.rapor) else str(p) for p in written]
+    if "sikistir" in args.adim:
+        today_tsi = now.astimezone(IK.TSI).date().isoformat()
+        changed = ledger.compress_old_days("kor_pazar", today_tsi)
+        run["sikistirilan"] = [str(p.relative_to(args.kok)) if p.is_relative_to(args.kok) else str(p) for p in changed]
     print(json.dumps(run, ensure_ascii=False, indent=1))
     if str(run.get("nesine", "")).startswith("hata"):
         print(f"::warning::Nesine bülteni okunamadı, bu çalışmada seçim kaydı yok: {run['nesine']}")

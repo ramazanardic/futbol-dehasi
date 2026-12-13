@@ -22,7 +22,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.data.xg_arsiv import FIRST_SEASON, LEAGUES, current_season, update  # noqa: E402
+from quantfoot.data.xg_arsiv import FIRST_SEASON, LEAGUES, XG_FILE, current_season, update  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lig", nargs="*", choices=sorted(LEAGUES), help="Understat lig kodları")
     ap.add_argument("--arsiv", action="store_true", help="worldfootballR arşivini de indir (geçmiş, pyreadr)")
     ap.add_argument("--bekle", type=float, default=3.0, help="istekler arası saniye")
+    ap.add_argument("--bakimda-uyar", action="store_true",
+                    help="Understat genel bakımdaysa ve mevcut arşiv sağlamsa uyarı verip 0 ile çık")
     args = ap.parse_args(argv)
     now = current_season()
     seasons = args.sezon if args.sezon is not None else (list(range(FIRST_SEASON, now + 1)) if args.hepsi else [now - 1, now])
@@ -40,10 +42,22 @@ def main(argv: list[str] | None = None) -> int:
     ok = sum(1 for v in res["durum"].values() if v.startswith("tamam"))
     print(f"Başarılı lig-sezon: {ok}/{len(res['durum'])}")
     if not basarili(res["durum"]):
+        if args.bakimda_uyar and bakimda_mi(res["durum"]) and XG_FILE.exists() and XG_FILE.stat().st_size > 0:
+            print("::warning title=xg-guncelle::Understat bakımda; mevcut xG arşivi korundu")
+            return 0
         print("::error title=xg-guncelle::Understat'tan hiçbir lig-sezon okunamadı; xG verisi güncellenmedi "
               "(eski satırlar korundu)")
         return 1
     return 0
+
+
+def bakimda_mi(durum: dict[str, str]) -> bool:
+    """Understat'ın tüm lig-sezonları bakım/kesinti sayfası döndürdüyse True."""
+    understat = [v for k, v in durum.items() if not k.endswith("/arsiv")]
+    if not understat or any(v.startswith("tamam") for v in understat):
+        return False
+    imzalar = ("/css/errors.css", "HTTP 502", "HTTP 503", "HTTP 504")
+    return all(any(imza in v for imza in imzalar) for v in understat)
 
 
 def basarili(durum: dict[str, str]) -> bool:

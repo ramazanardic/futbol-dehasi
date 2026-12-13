@@ -43,6 +43,7 @@ import datetime as dt
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -239,12 +240,47 @@ def git_gonder(now: dt.datetime, deneme: int = 3) -> str:
         return f"gönderilemedi: {type(exc).__name__}"
 
 
+_CCALL_DENENDI = False
+
+
+def _ccall_eksik_adlari_tamamla(git_kok: Path, eksikler: set[str]) -> dict[str, str]:
+    """İsimsiz pazar kimlikleri kalırsa Nesine CCAll.min.js'ten başlıkları bir kez öğrenip ``pazar_adlari.json``'a yazar."""
+    global _CCALL_DENENDI
+    if _CCALL_DENENDI or not eksikler:
+        return {}
+    _CCALL_DENENDI = True
+    try:
+        import requests
+
+        hdr = {"User-Agent": "Mozilla/5.0"}
+        hp = requests.get("https://www.nesine.com/iddaa", headers=hdr, timeout=15).text
+        urls = re.findall(r"((?:https?:)?//[^\s'\"]+CCAll[^\s'\"]*\.js[^\s'\"]*)", hp)
+        if not urls:
+            return {}
+        url = f"https:{urls[0]}" if urls[0].startswith("//") else urls[0]
+        js = requests.get(url, headers=hdr, timeout=20).text
+        bulunan = {k: v for k, v in re.findall(r'(?:^|[,{])(\d+):\{Title:"([^"]+)"', js) if k in eksikler}
+        if not bulunan:
+            return {}
+        mevcut = NK.ogrenilen_adlar(git_kok)
+        hepsi = {**mevcut, **bulunan}
+        git_kok.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(dict(sorted(hepsi.items(), key=lambda kv: (len(kv[0]), kv[0]))),
+                          ensure_ascii=False, indent=1)
+        with (git_kok / NK.PAZAR_ADLARI).open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text + "\n")
+        return bulunan
+    except Exception:  # noqa: BLE001 - ağ/ayrıştırma hatası oran kaydını durdurmaz
+        return {}
+
+
 # ------------------------------------------------------------------------------------------------ tur
 def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict | None = None,
              ayna: NK.Ayna | None = None) -> dict[str, Any]:
     from quantfoot.markets import nesine_deger as nd
 
     now = now or dt.datetime.now(dt.timezone.utc)
+    canli_bulten = payload is None
     push = bool(getattr(args, "git_push", False))
     if args.git_pull or push:
         if (hata := git_pull(push)):
@@ -275,6 +311,10 @@ def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict 
             ayna_rows = [{**r, "p": pz.get(r.get("nesine_kod")), "ad": ads.get(r.get("nesine_kod"))}
                          for r in ayna_rows]
         out["git_satir"] = ayna.ekle(ayna_rows)
+        if canli_bulten and ayna.adsiz:
+            eklenen = _ccall_eksik_adlari_tamamla(ayna.root, set(ayna.adsiz))
+            if eklenen:
+                ayna.adsiz -= set(eklenen)
         ayna.durum_yaz(now, nes, len(nes))
         if ayna.adsiz:
             out["adsiz"] = sorted(ayna.adsiz, key=lambda x: (len(x), x))

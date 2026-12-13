@@ -46,7 +46,7 @@ jobs:
         run: |
           ek=""
           if [ "$ARSIV" = "true" ] || [ "$(date -u +%u)" = "1" ]; then ek="--arsiv"; fi
-          if [ "$HEPSI" = "true" ]; then python scripts/xg_guncelle.py --hepsi $ek; else python scripts/xg_guncelle.py $ek; fi
+          if [ "$HEPSI" = "true" ]; then python scripts/xg_guncelle.py --bakimda-uyar --hepsi $ek; else python scripts/xg_guncelle.py --bakimda-uyar $ek; fi
       - name: Commit data
         # Understat okunamazsa önceki adım kırmızı biter (betik 1 döner); arşivden gelen satırlar yine kaydedilir.
         if: ${{ !cancelled() }}
