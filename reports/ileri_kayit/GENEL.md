@@ -4,14 +4,14 @@ Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaş
 
 **Maç önü veri kanıtı:** ESPN ilk 11 107 maç (mevki bilgisi kullanılabilir 80 maç); Premier League FPL durum bilgisi 4 maç. Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.
 
-Pro Motoru maç öncesi 1X2 kaydı: 106. Sonuçlanan ortak maç: 88. Ortak maçlarda log-loss (Pro / Kapanış): 1.0204 / 0.9711.
+Pro Motoru maç öncesi 1X2 kaydı: 110. Sonuçlanan ortak maç: 88. Ortak maçlarda log-loss (Pro / Kapanış): 1.0204 / 0.9711.
 
 **Pro ek lig deneyi:** 3 zaman damgalı kayıt (ARG: 1, USA: 2). Yalnız önceki skorlar; ana performansa ve seçimlere dahil değildir. Ham kayıt: `pro_golge.jsonl`.
 
-Kayıtlı maç: 426, sonucu doğrulanan: 146, sonuç bekleyen ya da ESPN'de bulunamayan: 280. Seçim: 372.
+Kayıtlı maç: 436, sonucu doğrulanan: 146, sonuç bekleyen ya da ESPN'de bulunamayan: 290. Seçim: 374.
 İlk yarı skoru doğrulanan: 146/146 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 39; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-12T23:34:32+00:00): 246 arandı, 3 eklendi; 243 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Çalışma: 40; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-13T00:34:27+00:00): 243 arandı, 0 eklendi; 243 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 
 > **Örneklem küçük (146 maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; yorum için en az ~300 sonuçlanmış maç bekle. İsabetin yanındaki ± 95% aralıktır.
 
@@ -80,7 +80,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 366 | 156 | 84 | 1.67 | -25.87 | −%16.6 ±12.5 | −%18.39 ±0.53 (n 294) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 368 | 156 | 84 | 1.67 | -25.87 | −%16.6 ±12.5 | −%18.42 ±0.53 (n 294) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 0 | 0 | - | +0.00 | - | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler
