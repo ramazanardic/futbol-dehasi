@@ -1,19 +1,19 @@
 {
- "started_utc": "2026-12-13T15:22:16+00:00",
+ "started_utc": "2026-12-13T15:28:44+00:00",
  "errors": [],
  "counts": {
   "fixtures.csv": 184,
   "new_league_fixtures.csv": 50,
-  "matchbook_events": 209,
+  "matchbook_events": 202,
   "matchbook_references": 142,
   "the_odds_api_references": 15,
   "smarkets_events": 389,
-  "smarkets_markets": 36128,
+  "smarkets_markets": 36059,
   "smarkets_contracts": 15095,
-  "smarkets_markets_illiquid": 3755,
-  "smarkets_references": 142,
-  "references_total": 525,
-  "usable_refreshed": 299,
+  "smarkets_markets_illiquid": 3758,
+  "smarkets_references": 146,
+  "references_total": 529,
+  "usable_refreshed": 287,
   "season_2627_files": 22,
   "season_2627_rows": 3097,
   "new_league_files": 16,
@@ -1139,7 +1139,7 @@
    "hidden": false,
    "id": "45487394",
    "inplay_enabled": true,
-   "modified": "2026-12-13T14:58:46.083560Z",
+   "modified": "2026-12-13T15:24:17.893692Z",
    "name": "Moreirense vs Famalicao",
    "parent_id": "29398187",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -1232,24 +1232,24 @@
    "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 328,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 326,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 318,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 287,
-   "EXACT_GOALS | Exact goals": 250,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 232,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 288,
+   "EXACT_GOALS | Exact goals": 240,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 231,
    "LAST_TEAM_TO_SCORE | Last team to score": 204,
-   "NEXT_TEAM_TO_SCORE | Team to score first goal": 204,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 203,
    "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 200,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 200,
    "WIN_MARGIN | Winning margin": 193,
    "WHICH_TEAM_TO_SCORE | Which team to score": 188,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 159,
    "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 156,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 155,
-   "LAST_GOALSCORER | Last goalscorer": 151,
-   "FIRST_GOALSCORER | First goalscorer": 150,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 150,
    "WINNER_AND_OVER | Winner and over/under 4.5": 149,
-   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 131,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 127,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 124,
+   "LAST_GOALSCORER | Last goalscorer": 137,
+   "FIRST_GOALSCORER | First goalscorer": 135,
+   "FIRST_TEN_MINUTE_BRACKET_OVER_UNDER | Over under 0.5 goals in 1 minute to 10 minute time bracket": 130,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 117,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 114,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Header": 95,
    "ANYTIME_GOALSCORER_BY_TYPE | Anytime goalscorer - Outside the Box": 95,
    "PLAYER_SHOTS | Player to have over 0.5 shots": 68,
@@ -1277,21 +1277,25 @@
     "bids": [
      {
       "price": 1429,
-      "quantity": 10871576
+      "quantity": 1164938
      },
      {
       "price": 1389,
-      "quantity": 15536124
+      "quantity": 8336700
+     },
+     {
+      "price": 1316,
+      "quantity": 9910318
      }
     ],
     "offers": [
      {
-      "price": 1515,
-      "quantity": 2486478
+      "price": 1562,
+      "quantity": 11221134
      },
      {
-      "price": 1562,
-      "quantity": 9354797
+      "price": 1613,
+      "quantity": 1192321
      },
      {
       "price": 1754,
@@ -1304,10 +1308,10 @@
  "the_odds_api": {
   "credits_spent": 4,
   "budget": 5,
-  "remaining": 416,
+  "remaining": 412,
   "leagues_due": 9,
   "leagues_priced": 2
  },
- "finished_utc": "2026-12-13T15:24:53+00:00",
+ "finished_utc": "2026-12-13T15:31:14+00:00",
  "refresh_status": "published"
 }
