@@ -257,7 +257,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         prices = _prices(head, group, now)
         league = next((G._fd_league(r.get("league")) for r in group if G._fd_league(r.get("league"))), None)
         if rec is None:
-            if ko > horizon:
+            if ko > horizon or not fresh:
                 continue
             try:
                 kap, yari, _ = _probs(prices["x12"], prices["ou25"], league)
@@ -317,13 +317,16 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                 "lig_adi": b.get("league")}
         # Lig karnesinin dışladığı ligde de değer seçimi kaydedilir (``lig_disi``): ölçüm sürer, lig düzelirse döner.
         disi = {"lig_disi": True} if dislanan and str(b.get("league") or "") in dislanan else {}
+        base["referans_utc"] = prices["fetched_utc"]
+        base["gol_referans_utc"] = prices["ou25_fetched_utc"]
         for v in nd.value_bets([b], group, now=now, max_age_h=G.TAZE_FIYAT_SA):
             sel = IK.norm_market(v["selection"])
             if (rec["id"], "deger", sel) in have_pick:
                 continue
             have_pick.add((rec["id"], "deger", sel))
             new_s.append({**base, "tur": "deger", "secim": sel, "oran": float(v["nesine_odds"]),
-                          "adil_p": v["fair_prob"], "ev": v["ev"], "keskin": v["sharp_source"], **disi})
+                          "adil_p": v["fair_prob"], "ev": v["ev"], "keskin": v["sharp_source"],
+                          "referans_utc": v["sharp_fetched_utc"], **disi})
         offered = {G.NESINE_TO_MOTOR[k]: v for k, v in (b.get("odds") or {}).items() if k in G.NESINE_TO_MOTOR}
         yari_offered = {k: float(v) for k, v in (b.get("yari_odds") or {}).items()}
         if not offered and not yari_offered:
@@ -345,12 +348,12 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                      "model_ou25_kullanildi": prices["ou25"] is not None,
                      "model_ou25_utc": prices["ou25_fetched_utc"]}
         yeni_kanit = kiyas and verified_at({**base, **kiyas}) and not verified_at(onceki_nes)
-        if onceki_nes.get("oranlar") != oranlar or yeni_kanit:
+        if onceki_nes.get("oranlar") != oranlar or yeni_kanit or (fresh and onceki_nes.get("fiyat_eski")):
             row = nesine_row({**base, **kiyas}, oranlar, full, yari, b.get("yari_mtid"))
             new_n.append(row)
             last_nes[rec["id"]] = row
         if not fresh:
-            continue  # raporun kuralı: fiyatı TAZE_FIYAT_SA'dan eski maçta tercih yok (Nesine oranları yine kaydedildi)
+            continue
         picks = select_picks(full, offered, min_odds=G.MIN_ODDS)
         chosen = ([("en_guvenli", picks["en_guvenli"])] if picks["en_guvenli"] else [])
         chosen += [("motor_deger", p) for p in picks["degerli"]]
@@ -363,7 +366,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                 continue
             have_pick.add((rec["id"], tur, sel))
             new_s.append({**base, "tur": tur, "secim": sel, "oran": float(p.odds), "adil_p": p.probability,
-                          "ev": p.edge, "keskin": prices["kaynak"]})
+                          "ev": p.edge, "keskin": prices["kaynak"], "pas": tur == "en_guvenli"})
     if clock is not None:
         finished = clock()
         for batch in (new_t, new_p, new_s, new_n, new_broad):
@@ -372,9 +375,24 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                                           IK.utc(row.get("model_kickoff_utc", row["kickoff_utc"])))]
             for row in batch:
                 row["kayit_utc"] = IK.iso(finished)
+        expired = {r["id"] for r in new_t if any(
+            finished - IK.utc(r[k]) > dt.timedelta(hours=G.TAZE_FIYAT_SA)
+            for k in ("fetched_utc", "ou25_fetched_utc") if r.get(k))}
+        for batch in (new_t, new_s, new_n, new_p, new_broad):
+            batch[:] = [r for r in batch if r["id"] not in expired]
+        for batch in (new_t, new_s):
+            batch[:] = [r for r in batch if all(
+                dt.timedelta(0) <= finished - IK.utc(r[key]) <= dt.timedelta(hours=G.TAZE_FIYAT_SA)
+                for key in ("fetched_utc", "ou25_fetched_utc", "referans_utc", "gol_referans_utc") if r.get(key))]
         new_broad[:] = [row for row in new_broad
                         if all(dt.timedelta(0) <= finished - IK.utc(row[key]) <= dt.timedelta(hours=2)
                                for key in ("fetched_utc", "ou25_fetched_utc") if row.get(key))]
+    # Keep actual bulletin changes even when model inputs have expired.
+    for row in new_n:
+        observed = IK.utc(row["kayit_utc"])
+        if any(not dt.timedelta(0) <= observed - IK.utc(row[k]) <= dt.timedelta(hours=G.TAZE_FIYAT_SA)
+               for k in ("referans_utc", "gol_referans_utc") if row.get(k)):
+            row.update(motor_p={}, adil_oran={}, ev={}, fiyat_eski=True)
     ledger.append("tahminler", new_t)
     ledger.append("fiyatlar", new_p)
     ledger.append("secimler", new_s)
@@ -452,13 +470,19 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
     from quantfoot.data import espn_eslestir as SI
 
     clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
+    use_secondary = day_events is None and fetch_event is None
     if day_events is None:
         day_events = SI.espn_day_events
     if fetch_event is None:
         from quantfoot.evaluation.settlement import fetch_espn_result
 
         fetch_event = fetch_espn_result
-    done = {s["id"] for s in ledger.read("sonuclar")}
+    from quantfoot.data.verified_results import fetch_day, index_day
+    from quantfoot.data.fixture_identity import fixture_key
+    (results,) = ledger.read_canonical("sonuclar")
+    done = {s["id"] for s in results}
+    used = {r.get("livescore_event") for r in results}
+    secondary = {}
     seen: set[str] = set()
     todo = []
     (predictions,) = ledger.read_canonical("tahminler")
@@ -493,6 +517,21 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         ev = SI.match_event({"home": t["home"], "away": t["away"], "kickoff_utc": t["kickoff_utc"]}, events)
         if ev is None:
             stats["sonuc_eslesmedi"] += 1
+            if use_secondary:
+                kickoff = IK.utc(t["kickoff_utc"])
+                date = kickoff.astimezone(IK.TSI).date()
+                if date not in secondary:
+                    payload = fetch_day(date)
+                    if not isinstance(payload, dict):
+                        stats.setdefault("ikincil_hata", []).append(date.isoformat())
+                        payload = {}
+                    secondary[date] = index_day(payload, date)
+                proof = secondary[date].get((kickoff, fixture_key(t)))
+                if proof and proof["livescore_event"] not in used:
+                    used.add(proof["livescore_event"])
+                    rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"],
+                                 "kayit_utc": IK.iso(clock()), **proof})
+                    stats["ikincil_sonuc"] = stats.get("ikincil_sonuc", 0) + 1
             continue
         eid = ev["id"]
         if eid not in fetched:

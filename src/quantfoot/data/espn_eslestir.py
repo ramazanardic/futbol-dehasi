@@ -6,6 +6,7 @@ from collections.abc import Mapping, Sequence
 import datetime as dt
 from typing import Any
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
 
 ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
@@ -22,10 +23,14 @@ def parse_day_events(payload: Mapping[str, Any]) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for e in payload.get("events") or []:
         try:
+            if excluded(e) or excluded(e.get("season") or {}):
+                continue
             comp = (e.get("competitions") or [{}])[0]
             if espn_completed_phase((comp.get("status") or {}).get("type") or {}) is None:
                 continue
             sides = {c.get("homeAway"): c for c in comp.get("competitors") or []}
+            if any(excluded(sides[s]["team"]) for s in ("home", "away")):
+                continue
             names = {}
             for side in ("home", "away"):
                 team = sides[side]["team"]
@@ -56,7 +61,7 @@ def espn_day_events(day: str) -> list[dict[str, Any]] | None:
 
 def match_event(fixture: Mapping[str, Any], events: Sequence[Mapping[str, Any]]) -> Mapping[str, Any] | None:
     """Ev/deplasman adları ve başlama saati tutan tek ESPN maçını seç; belirsizse hiçbirini seçme."""
-    from quantfoot.data.match_dossier import name_similarity
+    from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
 
     ko = recorded_kickoff(fixture)
     home, away = fixture.get("home"), fixture.get("away")

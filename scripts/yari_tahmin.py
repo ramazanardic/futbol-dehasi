@@ -118,6 +118,7 @@ def bulten(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--devre", nargs=2, type=int, metavar=("EV", "DEP"), help="Doğrulanmış devre skoru")
     ap.add_argument("--pinnacle", nargs=3, type=float, metavar=("EV", "BER", "DEP"))
     ap.add_argument("--pinnacle-ou25", nargs=2, type=float, metavar=("UST", "ALT"))
     ap.add_argument("--lig", action="append", default=[], help="football-data lig kodu (E0, T1 …)")
@@ -130,6 +131,17 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if any(excluded({"league": name}) for name in args.lig or []):
         ap.error("Lig kapsam dışında.")
+    if args.devre is not None:
+        if args.bulten or args.oran or not args.pinnacle or not args.pinnacle_ou25:
+            ap.error("--devre yalnız maç önü 1X2 ve 2.5 gol fiyatlarıyla ayrı çalışır.")
+        try:
+            forecast = ym.second_half_at_break(args.pinnacle, args.pinnacle_ou25,
+                                               tuple(args.devre), division=args.lig[0] if args.lig else None)
+        except ValueError as exc:
+            ap.error(str(exc))
+        print("Devre arası • yalnız ikinci yarı • maç önü tahmini değildir")
+        print(" / ".join(f"{name} %{100*p:.1f}" for name, p in forecast.items()))
+        return 0
     if args.bulten:
         return bulten(args)
     if not args.pinnacle:

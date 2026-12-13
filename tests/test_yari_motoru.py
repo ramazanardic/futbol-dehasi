@@ -97,3 +97,19 @@ def test_shipped_params_load():
     assert 0.0 < p["İY/MS 2/1"] < 0.06
     s = ym.summary(p)
     assert set(s) == set(ym.GROUPS)
+
+
+def test_halftime_forecast_uses_only_remaining_goals():
+    from beraberlik_devre_testi import second_half
+    odds, total = [1.8, 3.8, 4.2], [1.9, 2.0]
+    params = ym.default_params()
+    ht = np.array([[2, 0], [0, 1], [0, 0]])
+    grid = ym.score_grid(odds, total, params)
+    prior, post, valid = second_half(np.repeat(grid[None], len(ht), 0), params.table(), ht)
+    assert valid.all() and np.allclose(prior.sum(axis=1), 1)
+    for score, expected in zip(ht, post):
+        actual = ym.second_half_at_break(odds, total, tuple(score.tolist()), params=params)
+        assert list(actual.values()) == pytest.approx(expected)
+        assert sum(actual.values()) == pytest.approx(1)
+    with pytest.raises(ValueError):
+        ym.second_half_at_break(odds, total, (-1, 0))

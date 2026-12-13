@@ -361,3 +361,25 @@ def summary(probs: Mapping[str, float], top: int = 3) -> dict[str, list[tuple[st
                         key=lambda x: x[1], reverse=True)[:top]
         out[group] = [(n, round(p, 4), round(1.0 / p, 2) if p > 0 else math.inf) for n, p in ranked]
     return out
+
+
+def second_half_at_break(sharp_1x2_odds: Sequence[float], sharp_ou25_odds: Sequence[float],
+                         halftime: tuple[int, int], *, division: str | None = None,
+                         params: YariParams | None = None) -> dict[str, float]:
+    """Devre arasında gözlenen skora koşullu 2Y olasılıkları. Maç önü kayıtlarına yazılmaz."""
+    if len(halftime) != 2 or any(type(g) is not int or not 0 <= g < N for g in halftime):
+        raise ValueError("Devre skoru model sınırları dışında.")
+    if sharp_ou25_odds is None or len(sharp_ou25_odds) != 2 or not all(
+            np.isfinite(v) and v > 1 for v in sharp_ou25_odds):
+        raise ValueError("Geçerli maç önü 2.5 gol fiyatı gerekli.")
+    prm = params if params is not None else load_params()
+    x, y = halftime
+    grid = score_grid(sharp_1x2_odds, sharp_ou25_odds, prm)
+    weighted = grid * prm.table(division)[:, :, x, y]
+    mass = weighted.sum()
+    if not np.isfinite(mass) or mass <= 0:
+        raise ValueError("Bu devre skoru için destek yok.")
+    h, a = np.indices(grid.shape)
+    diff = (h - x) - (a - y)
+    return {label: float(weighted[mask].sum() / mass)
+            for label, mask in zip(("2Y 1", "2Y X", "2Y 2"), (diff > 0, diff == 0, diff < 0))}

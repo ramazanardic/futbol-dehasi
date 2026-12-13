@@ -11,7 +11,7 @@ Dosyalar ``data/ileri_kayit/<YYYY-AA>/`` altında, başlama ayına göre (TSİ) 
 * ``nesine.jsonl``     eşleşen maçın Nesine oranları (MS, 2,5, İY, İY/MS; yalnız değişince) ve motorun aynı andaki
                        olasılığı, adil oranı ve EV'si
 * ``uyari.jsonl``     anlık Nesine gecikme uyarıları (``scripts/nesine_uyari.py``; taze borsa fiyatına göre)
-* ``sonuclar.jsonl``   ESPN'den doğrulanmış tam maç (ve varsa ilk yarı) skoru
+* ``sonuclar.jsonl``   ESPN veya LiveScore ile doğrulanmış tam maç (ve varsa ilk yarı) skoru
 * ``calisma.jsonl``    her çalışmanın özeti (kaç kayıt, hangi kaynak erişilemedi)
 
 Bir satır bir kez yazılır; düzeltme gerekirse yeni satır eklenir, eskisi silinmez. Ölçüm: isabet, Brier, log-loss,
@@ -167,14 +167,66 @@ class Ledger:
                 continue
             canonical[code] = mid
             duplicates.update({other: mid for other in ids - {mid}})
-        return canonical, duplicates
+        # Identical fixture, different feed spellings. Never infer identity from a score alone.
+        from quantfoot.data.fixture_identity import fixture_key
+
+        events = defaultdict(set)
+        for row in self.read("sonuclar"):
+            if row.get("espn_event"):
+                events[row["id"]].add(str(row["espn_event"]))
+        groups = defaultdict(list)
+        for mid, row in predictions.items():
+            if excluded(row):
+                continue
+            pair = fixture_key(row)
+            if not pair or not row.get("kayit_utc") or not row.get("kickoff_utc"):
+                continue
+            try:
+                groups[utc(row["kickoff_utc"]), pair].append((utc(row["kayit_utc"]), mid))
+            except (TypeError, ValueError):
+                continue
+        for members in groups.values():
+            if len(members) < 2:
+                continue
+            ids = {mid for _, mid in members}
+            if any(mid in duplicates for mid in ids):
+                continue
+            codes = set().union(*(by_id[mid] for mid in ids))
+            event_ids = set().union(*(events[mid] for mid in ids))
+            leagues = {predictions[mid]["lig"] for mid in ids if predictions[mid].get("lig")}
+            if len(codes) > 1 or len(event_ids) > 1 or len(leagues) > 1:
+                continue
+            first = min(members)[1]
+            duplicates.update({mid: first for mid in ids if mid != first})
+        canonical = {code: duplicates.get(mid, mid) for code, mid in canonical.items()}
+        return canonical, {mid: duplicates.get(base, base) for mid, base in duplicates.items()}
 
     def read_canonical(self, *kinds: str) -> list[list[dict[str, Any]]]:
         """Raporlar aynı karşılaşmayı iki kere ölçmez; ham satırlar denetim için kalır."""
         _, duplicates = self.nesine_identities()
-        blocked = {r["id"] for r in self.read("tahminler") if excluded(r)}
-        blocked.update(duplicates)
-        return [[r for r in self.read(kind) if r.get("id") not in blocked and not excluded(r)] for kind in kinds]
+        predictions = {r["id"]: r for r in self.read("tahminler")}
+        blocked = {mid for mid, row in predictions.items() if excluded(row)}
+
+        def canonical_rows(kind):
+            seen = set()
+            for row in self.read(kind):
+                mid = row.get("id")
+                target = duplicates.get(mid, mid)
+                if mid in blocked or target in blocked or excluded(row):
+                    continue
+                if mid != target:
+                    if kind == "tahminler":
+                        continue
+                    # Never transplant prices or results to a different kickoff.
+                    if utc(predictions[mid]["kickoff_utc"]) != utc(predictions[target]["kickoff_utc"]):
+                        continue
+                    row = {**row, "id": target}
+                if kind == "sonuclar":
+                    if target in seen or row.get("result_conflict") or row.get("ft") is None:
+                        continue
+                    seen.add(target)
+                yield row
+        return [list(canonical_rows(kind)) for kind in kinds]
 
 
 # ------------------------------------------------------------------------------------------------ yardımcılar
@@ -552,8 +604,11 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     picks = settle_picks(secimler, tahminler, sonuclar, fiyatlar)
     n = len(rows)
     lines = [f"# {title}", ""]
-    lines.append(f"Kayıtlı maç: {len(ids)}, sonucu doğrulanan: {n}, sonuç bekleyen ya da ESPN'de bulunamayan: "
+    lines.append(f"Kayıtlı maç: {len(ids)}, sonucu doğrulanan: {n}, sonuç bekleyen ya da doğrulanamayan: "
                  f"{len(ids) - n}. Seçim: {len(picks)}.")
+    secondary = sum(j.sonuc.get("kaynak") == "LiveScore" for j in rows)
+    if secondary:
+        lines.append(f"LiveScore üzerinden doğrulanan sonuç: {secondary}.")
     if n:
         with_ht = sum(1 for j in rows if j.ht is not None)
         lines.append(f"İlk yarı skoru doğrulanan: {with_ht}/{n} (İY, İY/MS ve yarı seçimleri yalnız bunlarda "

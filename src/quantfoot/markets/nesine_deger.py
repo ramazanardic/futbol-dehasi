@@ -408,7 +408,7 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
 
 def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], *, min_ev: float = MIN_EV,
                min_odds: float = MIN_ODDS, max_ev: float = MAX_EV, now: dt.datetime | None = None,
-               max_age_h: float = MAX_SHARP_AGE_H, dislanan: Iterable[str] | None = None) -> list[dict[str, Any]]:
+               max_age_h: float = MAX_SHARP_AGE_H, clock_skew_minutes: float = 0, dislanan: Iterable[str] | None = None) -> list[dict[str, Any]]:
     """Nesine oranı × keskin adil olasılık − 1 ≥ ``min_ev`` olan seçimler, EV'ye göre azalan.
 
     Her satırda ``miktar_pay``: kasanın önerilen oranı (``strategy/bahis_miktari.py``; 0 = Pas).
@@ -421,7 +421,7 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     # taze borsa fiyatını gölgeler ve maç tümden atlanırdı.
     # Zaman damgası olmayan fiyat da eski sayılır (günün raporu da öyle sayıyor; önceden burada geçiyordu).
     refs = [r for r in refs if (f := _parse_time(r.get("fetched_utc"))) is not None
-            and (now - f).total_seconds() / 3600 <= max_age_h]
+            and -clock_skew_minutes / 60 <= (now - f).total_seconds() / 3600 <= max_age_h]
     rows = []
     for m in matches:
         if skip and str(m.get("league") or "") in skip:
@@ -443,7 +443,7 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
                 rows.append({"home": m.get("home"), "away": m.get("away"), "league": m.get("league"),
                              "kickoff_utc": m.get("kickoff_utc"), "selection": sel, "nesine_odds": o,
                              "fair_prob": round(p, 4), "fair_odds": round(1 / p, 3), "ev": round(ev, 4),
-                             "sharp_source": ref.get("source"),
+                             "sharp_source": ref.get("source"), "sharp_fetched_utc": ref.get("fetched_utc"),
                              "sharp_age_h": round(age_h, 1) if age_h is not None else None})
     rows.sort(key=lambda r: -r["ev"])
     from quantfoot.strategy.bahis_miktari import miktar_ekle

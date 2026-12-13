@@ -59,7 +59,9 @@ def test_records_once_within_horizon_and_merges_sources(tmp_path):
     out = S.kaydet(led, refs, T0 + dt.timedelta(hours=1), None)
     assert out == {"yeni_tahmin": 0, "fiyat": 0, "secim": 0, "nesine_oran": 0, "nesine_yari": 0, "kor_pazar": 0}
     # Ertesi gün 08:00'de, başlamasına 11 saat kalan maç kaydedilir.
-    out = S.kaydet(led, refs, T0 + dt.timedelta(hours=24), None)
+    assert S.kaydet(led, refs, T0 + dt.timedelta(hours=24), None)["yeni_tahmin"] == 0
+    refreshed = _refs({**far, "fetched_utc": (T0 + dt.timedelta(hours=24)).isoformat()})
+    out = S.kaydet(led, refreshed, T0 + dt.timedelta(hours=24), None)
     assert out["yeni_tahmin"] == 1 and len(led.read("tahminler")) == 2
 
 
@@ -508,3 +510,53 @@ def test_ledger_compresses_only_past_day_partitions_and_reads_both(tmp_path):
     assert (tmp_path / "2026-12-13" / "kor_pazar.jsonl").exists()
     assert (tmp_path / "2026-12" / "kor_pazar.jsonl").exists()
     assert {r["id"] for r in led.read("kor_pazar")} == {"d1", "d3", "m1"}
+
+
+def test_alias_preserves_result_and_distinct_picks(tmp_path):
+    led = IK.Ledger(tmp_path)
+    first = {**_ref("Inter Milan", "Torino"), "id": "a", "kayit_utc": T0.isoformat()}
+    second = {**first, "id": "b", "home": "Internazionale", "kayit_utc": (T0 + dt.timedelta(minutes=5)).isoformat()}
+    led.append("tahminler", [first, second])
+    led.append("sonuclar", [{"id": "b", "kickoff_utc": KO, "ft": [3, 3]}])
+    led.append("secimler", [{"id": "b", "kickoff_utc": KO, "secim": "MS 1"}])
+    pred, result, picks = led.read_canonical("tahminler", "sonuclar", "secimler")
+    assert pred == [first] and result[0]["id"] == picks[0]["id"] == "a"
+    assert led.read("sonuclar")[0]["id"] == "b"
+    led.append("nesine", [{"id": i, "kickoff_utc": KO, "nesine_kod": i} for i in ("a", "b")])
+    assert len(led.read_canonical("tahminler")[0]) == 2
+
+
+def test_prices_expiring_during_run_cannot_seed_prediction(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten(), clock=lambda: T0 + dt.timedelta(hours=2))
+    assert all(not led.read(k) for k in ["tahminler", "secimler", "nesine", "kor_pazar", "fiyatlar"])
+
+
+def test_secondary_only_unambiguous_regulation_and_correct_squad():
+    from quantfoot.data.verified_results import index_day
+    event = dict(Eid="77", Eps="FT", Esd=20261212200000, T1=[{"Nm": "Galatasaray"}],
+                 T2=[{"Nm": "Fenerbahçe"}], Tr1="2", Tr2="1", Trh1="0", Trh2="0")
+
+    def index(*evs, league="Süper Lig"):
+        return index_day({"Stages": [{"Snm": league, "Events": list(evs)}]}, T0.date())
+
+    assert list(index(event).values())[0]["ft"] == [2, 1]
+    assert not index(event, dict(event, Eid="78"))
+    assert not index(event, league="Kadın Süper Ligi")
+    for invalid in [dict(Eps="AET"), dict(Eps="HT"), dict(Tr1OR="1"), dict(Trh2="3"), dict(Tr1="-1")]:
+        assert not index(dict(event, **invalid))
+
+
+def test_secondary_result_is_attached_once_for_unmatched_fixture(tmp_path, monkeypatch):
+    from quantfoot.data import espn_eslestir, verified_results
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    event = dict(Eid="77", Eps="FT", Esd=20261212200000, T1=[{"Nm": "Galatasaray"}],
+                 T2=[{"Nm": "Fenerbahçe"}], Tr1="2", Tr2="1", Trh1="0", Trh2="0")
+    monkeypatch.setattr(espn_eslestir, "espn_day_events", lambda day: [])
+    monkeypatch.setattr(verified_results, "fetch_day", lambda day: {"Stages": [{"Events": [event]}]})
+    now = T0 + dt.timedelta(hours=12)
+    assert S.sonuc(led, now, clock=lambda: now)["ikincil_sonuc"] == 1
+    assert S.sonuc(led, now, clock=lambda: now)["sonuc"] == 0
+    [row] = led.read("sonuclar")
+    assert row["kaynak"] == "LiveScore" and "espn_event" not in row and row["ft"] == [2, 1]

@@ -386,3 +386,11 @@ def test_st_eleme_drops_pick_on_gk1_veto_and_keeps_warning_note(tmp_path):
     assert "kadro vetosu 1" in note
     assert m.tercih["degerli"] == [] and ctx.value_rows == []
     assert any("1. kaleci eksik" in e["neden"] for e in m.elenen)
+
+
+def test_report_excludes_pas_comparisons(tmp_path):
+    ctx, match = _priced_match(tmp_path)
+    assert G.report_match(match, ctx.now)["karar"] == "DEĞER"
+    match.tercih["degerli"] = []
+    row = G.report_match(match, ctx.now)
+    assert row["tercih"]["en_guvenli"] and row["karar"] == "PAS" and not row["onayli_secimler"]

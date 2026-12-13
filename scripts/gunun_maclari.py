@@ -936,6 +936,23 @@ def _market_row(probs: dict[str, float], names: tuple[str, ...]) -> str:
     return " · ".join(f"{k} {_pct(probs[k])}" for k in names if k in probs)
 
 
+def report_match(match, now):
+    """Only the filtered value list is actionable. Keep the legacy comparison field for readers."""
+    from quantfoot.models.kapanis_motoru import MIN_EDGE, MAX_EDGE
+    from quantfoot.models.yari_motoru import YARI_MIN_EDGE
+
+    row = asdict(match)
+    age = match.price_age_h(now)
+    fresh = age is not None and 0 <= age <= TAZE_FIYAT_SA
+    approved = [p for p in row["tercih"].get("degerli", []) if fresh and p["odds"] >= MIN_ODDS
+                and (YARI_MIN_EDGE if p["market"].startswith(("İY", "2Y")) else MIN_EDGE)
+                <= p["edge"] < MAX_EDGE]
+    row["onayli_secimler"] = approved
+    row["karar"] = "DEĞER" if approved else "PAS"
+    row["fiyat_taze"] = fresh
+    return row
+
+
 def render(ctx: Ctx, stages: list[Stage]) -> str:
     from quantfoot.strategy.bahis_miktari import metin
 
@@ -1090,7 +1107,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
                "deger_listesi": ctx.value_rows,
-               "maclar": [asdict(m) for m in ctx.matches],
+               "maclar": [report_match(m, ctx.now) for m in ctx.matches],
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}
     (out / "rapor.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return out / "rapor.md"

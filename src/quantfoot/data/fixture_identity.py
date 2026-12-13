@@ -3,6 +3,13 @@
 MAX_GAP_MINUTES = 30
 
 _FIXTURE_NAME_ALIASES = {
+    "inter milan": "internazionale", "sd eibar": "eibar",
+    "kv mechelen": "mechelen", "saint louis city": "st louis city",
+    "st louis": "st louis city", "red bull salzburg": "salzburg",
+    "caykur rizespor": "rizespor", "aek athens": "aek", "nfc volos": "volos nfc",
+    "nacional da madeira": "nacional", "hertha berlin": "hertha bsc",
+    "darmstadt 98": "darmstadt", "ayr": "ayr united",
+    "m gladbach": "borussia monchengladbach", "ein frankfurt": "eintracht frankfurt",
     "al hazem saudi": "al hazem", "al hazm": "al hazem",
     "queens park rangers": "qpr", "erzurum bb": "erzurumspor", "erzurum": "erzurumspor",
     "nac": "nac breda", "flyeralarm admira": "admira wacker",
@@ -39,3 +46,10 @@ def fixture_similarity(a: str, b: str) -> float:
     from quantfoot.data.match_dossier import name_similarity
 
     return name_similarity(_fixture_name(a), _fixture_name(b))
+
+def fixture_key(row):
+    """Exact normalized pair. Matching also requires the same kickoff and compatible IDs."""
+    from quantfoot.data.match_dossier import _norm
+
+    names = tuple(_norm(_fixture_name(row.get(k) or "")) for k in ("home", "away"))
+    return names if all(names) and names[0] != names[1] else None

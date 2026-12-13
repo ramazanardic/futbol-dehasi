@@ -103,7 +103,7 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
     fresh = taze(refs, now, taze_dk)
     if not near or not fresh:
         return []
-    rows = nd.value_bets(near, fresh, min_ev=esik, now=now, max_age_h=taze_dk / 60.0, dislanan=dislanan)
+    rows = nd.value_bets(near, fresh, min_ev=esik, now=now, max_age_h=taze_dk / 60.0, clock_skew_minutes=SAAT_KAYMA_DK, dislanan=dislanan)
     by_key = {(b.get("home"), b.get("away"), b.get("kickoff_utc")): b for b in near}
     out = []
     for r in rows:
