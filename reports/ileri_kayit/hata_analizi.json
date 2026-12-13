@@ -1,14 +1,14 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 193,
-   "yanlis": 91,
-   "gercek_x": 53,
-   "kacan_x": 53,
-   "beklenen_x": 46.62,
+   "mac": 198,
+   "yanlis": 92,
+   "gercek_x": 54,
+   "kacan_x": 54,
+   "beklenen_x": 47.66,
    "karisim_matrisi": [
     [
-     75,
+     77,
      33,
      25
     ],
@@ -19,45 +19,45 @@
     ],
     [
      13,
-     20,
-     27
+     21,
+     29
     ]
    ]
   },
   "Yarı · İY": {
-   "mac": 193,
-   "yanlis": 112,
-   "gercek_x": 67,
-   "kacan_x": 30,
-   "beklenen_x": 74.69,
+   "mac": 198,
+   "yanlis": 114,
+   "gercek_x": 70,
+   "kacan_x": 32,
+   "beklenen_x": 76.53,
    "karisim_matrisi": [
     [
-     37,
+     39,
      24,
      13
     ],
     [
      36,
-     37,
+     38,
      32
     ],
     [
      1,
-     6,
+     8,
      7
     ]
    ]
   },
   "Pro · MS": {
-   "mac": 109,
-   "yanlis": 56,
-   "gercek_x": 29,
-   "kacan_x": 29,
-   "beklenen_x": 27.89,
+   "mac": 113,
+   "yanlis": 57,
+   "gercek_x": 30,
+   "kacan_x": 30,
+   "beklenen_x": 28.78,
    "karisim_matrisi": [
     [
-     42,
-     20,
+     44,
+     21,
      17
     ],
     [
@@ -68,31 +68,31 @@
     [
      10,
      9,
-     11
+     12
     ]
    ]
   },
   "Yarı · 2Y": {
-   "mac": 80,
-   "yanlis": 41,
-   "gercek_x": 34,
+   "mac": 85,
+   "yanlis": 42,
+   "gercek_x": 35,
    "kacan_x": 27,
-   "beklenen_x": 26.29,
+   "beklenen_x": 27.83,
    "karisim_matrisi": [
     [
-     24,
+     25,
      18,
-     5
+     6
     ],
     [
      4,
-     7,
+     8,
      4
     ],
     [
      1,
      9,
-     8
+     10
     ]
    ]
   }
@@ -244,16 +244,16 @@
  "oneriler": [],
  "min_n": 30,
  "pas": {
-  "secim": 510,
-  "sonuclanan": 191,
-  "tutan": 103,
-  "kar": -32.17,
-  "roi": -0.16842931937172775,
-  "beklenen_tutan": 101.2,
-  "z": 0.27,
-  "clv": -0.18205271688942554,
-  "clv_n": 434,
-  "clv_ust": -0.17753941557897257,
-  "kayip": 88
+  "secim": 511,
+  "sonuclanan": 199,
+  "tutan": 109,
+  "kar": -31.55,
+  "roi": -0.1585427135678392,
+  "beklenen_tutan": 105.36,
+  "z": 0.53,
+  "clv": -0.18234922026260217,
+  "clv_n": 435,
+  "clv_ust": -0.1778257071201536,
+  "kayip": 90
  }
 }
