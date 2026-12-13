@@ -1,6 +1,6 @@
 # Kapanış Motoru: piyasaya karşı ölçüm
 
-Üretildi: 2026-12-11T11:41:50+00:00 · Test: 2023+ sezonları · Her sezon yalnız önceki sezonlarla fit edildi, takım durumları gün sonunda güncellendi (sızıntı yok). Düşük log-loss/RPS daha iyidir.
+Üretildi: 2026-12-13T07:55:39+00:00 · Test: 2023+ sezonları · Her sezon yalnız önceki sezonlarla fit edildi, takım durumları gün sonunda güncellendi (sızıntı yok). Düşük log-loss/RPS daha iyidir.
 
 Fiyatlar: Pinnacle (bahis anı) = football-data'nın topladığı Pinnacle fiyatı (PS*); Pinnacle kapanış = PSC*; Bet365, Nesine gibi bir yumuşak büronun yerine kullanıldı.
 
@@ -34,20 +34,11 @@ Model düzeltmesi 10 sinyal kullanır: geçmiş kapanış fiyatlarından piyasa 
 | 1.5 Üst | 0.753 | 0.754 | 0.754 | -0.00000 [-0.00000, +0.00000] |
 | 2.5 Üst | 0.511 | 0.507 | 0.507 | +0.00000 [-0.00000, +0.00000] |
 | 3.5 Üst | 0.290 | 0.292 | 0.292 | -0.00000 [-0.00000, +0.00000] |
-| 4.5 Üst | 0.139 | 0.145 | 0.145 | -0.00000 [-0.00000, +0.00000] |
+| 4.5 Üst | 0.139 | 0.145 | 0.145 | +0.00000 [-0.00000, +0.00000] |
 | Ev 1.5 Üst | 0.434 | 0.435 | 0.434 | +0.00001 [-0.00005, +0.00008] |
 | Dep 1.5 Üst | 0.341 | 0.334 | 0.333 | +0.00001 [-0.00003, +0.00006] |
 
 2,5 gol üstü log-loss: bahis anı Pinnacle 0.67614, Pinnacle kapanış 0.67366.
-
-### Mevcut motorla kıyas (4,000 maçlık örneklem, aynı Pinnacle girdisi)
-
-| Pazar | Gerçek | Mevcut motor | Kapanış Motoru | Δ log-loss [%95] |
-|---|---:|---:|---:|---:|
-| KG Var | 0.524 | 0.520 | 0.524 | -0.00038 [-0.00086, +0.00013] |
-| 1.5 Üst | 0.745 | 0.748 | 0.755 | +0.00023 [-0.00029, +0.00075] |
-| 3.5 Üst | 0.276 | 0.297 | 0.293 | -0.00038 [-0.00071, -0.00002] |
-| 4.5 Üst | 0.133 | 0.148 | 0.145 | -0.00041 [-0.00075, -0.00004] |
 
 ## 3. Tercihler
 
