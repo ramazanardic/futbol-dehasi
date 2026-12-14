@@ -207,3 +207,21 @@ def test_wyscout_normalized_candidates_preserve_ambiguity():
     strict[("2017-08-13", "koln", "away")] = {2: ((1, 0), (0, 0))}
     index = _wyscout_candidate_index(strict)
     assert _wyscout_candidate_verdict(index, key, (2, 1), (1, 0)) == "ambiguous"
+
+
+def test_football_charts_scope_date_and_score_consistency(tmp_path):
+    from deep_data_audit import _football_charts_index, _wyscout_verdict
+
+    path = tmp_path / "charts.csv"
+    path.write_text(
+        "league,country,season,kickoff_utc,home_team,away_team,home_goals,away_goals,ft_result,ht_result\n"
+        "premier,England,2023-2024,2023-08-12T23:30:00Z,Home,Away,2,1,2:1,1:0\n"
+        "wengland1,England,2023-2024,2023-08-12T23:30:00Z,Home,Away,9,0,9:0,9:0\n"
+        "premier,England,2023-2024,2023-08-15T15:00:00Z,Home,Away,2,1,1:1,1:0\n"
+        "premier,England,2023-2024,2023-08-16T15:00:00Z,Home,Away,2,1,2:1,3:0\n",
+        encoding="utf-8",
+    )
+    index = _football_charts_index(path, "PL")
+    assert _wyscout_verdict(index, ("2023-08-13", "home", "away"), (2, 1), (1, 0)) == "both_scores_agree"
+    assert _wyscout_verdict(index, ("2023-08-15", "home", "away"), (2, 1), (1, 0)) == "unavailable"
+    assert _wyscout_verdict(index, ("2023-08-16", "home", "away"), (2, 1), (1, 0)) == "half_time_unavailable"
