@@ -1,0 +1,88 @@
+name: timesfm-wyscout-player-research
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/timesfm-wyscout-player-research.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  prior-family-results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49253485071
+          name: family-research-summary
+          path: /tmp/family-results
+      - name: Report existing paired descriptive results
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path("/tmp/family-results/family-summary.json").read_text())
+          rows=[]
+          for key,g in data["families"].items():
+              markets=g["markets"]
+              deltas=[]
+              for name,v in markets.items():
+                  b=v["metrics"]["baseline"]["logloss"]
+                  t=v["metrics"]["timesfm"]["logloss"]
+                  c=v["metrics"]["recent5"]["logloss"]
+                  deltas.append({"market":name,"n":v["n"],"base_loss":b,"timesfm_loss":t,
+                                 "control_loss":c,"relative_improvement_pct":100*(b-t)/b if b else None})
+              rows.append({"id":key,"name":g["family"],"markets":len(markets),
+                           "better_than_both":sum(x["timesfm_loss"]<min(x["base_loss"],x["control_loss"]) for x in deltas),
+                           "details":deltas})
+          report={"status":"descriptive_only","families":rows,"note":"Correlated markets, not significance or production approval."}
+          Path("/tmp/family-performance.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
+          print(json.dumps({"families":[{k:v for k,v in r.items() if k!="details"} for r in rows]},indent=2,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timesfm-family-performance
+          path: /tmp/family-performance.json
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        country: [England,Spain,Italy,Germany,France]
+    env:
+      COUNTRY: ${{ matrix.country }}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pinned research dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_timesfm_wyscout_players.py tests/test_timesfm_family_research.py
+      - name: Download official CC BY 4.0 archives
+        run: |
+          mkdir -p /tmp/wyscout
+          curl --fail --location --retry 3 --max-time 240 https://ndownloader.figshare.com/files/14464622 -o /tmp/wyscout/matches.zip
+          curl --fail --location --retry 3 --max-time 300 https://ndownloader.figshare.com/files/14464685 -o /tmp/wyscout/events.zip
+      - name: Verify event reconciliation and compare player count forecasts
+        run: |
+          python scripts/timesfm_wyscout_players.py --matches /tmp/wyscout/matches.zip --events /tmp/wyscout/events.zip --country "$COUNTRY" --output "/tmp/player-research/$COUNTRY.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-wyscout-${{ matrix.country }}
+          path: /tmp/player-research/*.json
+          if-no-files-found: warn
