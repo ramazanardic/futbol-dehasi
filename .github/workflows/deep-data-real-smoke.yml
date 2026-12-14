@@ -70,11 +70,17 @@ jobs:
           curl --fail --location --retry 2 --max-time 180 --proto '=https' --proto-redir '=https' -o teams.json https://raw.githubusercontent.com/koenvo/wyscout-soccer-match-event-dataset/ebc4c54c1093c420a81ce442c69e4186fab33bb4/raw_data/teams.json
           test "$(git hash-object --no-filters matches.zip)" = 6ce074e25fe04d8ae52e376729a1c3b7d2addc87
           test "$(git hash-object --no-filters teams.json)" = 7fe67fd8d81972363bb992e735a9adea1caed8f3
-      - name: Read-only audit (aggregate only; credit 11footy, Fjelstul, Wyscout and Pappalardo et al.)
+      - name: Download pinned Football Charts CC BY 4.0 snapshot
         shell: bash
         run: |
           set -euo pipefail
-          args=(--wyscout-dir "$RUNNER_TEMP/wyscout")
+          curl --fail --location --retry 2 --max-time 180 --proto '=https' --proto-redir '=https' -o "$RUNNER_TEMP/football-charts.csv" https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/resolve/58fb2c95c88635843e68639cad13d20d6f4b315d/football_charts_matches.csv
+          sha256sum "$RUNNER_TEMP/football-charts.csv"
+      - name: Read-only audit (aggregate only; credit 11footy, Fjelstul, Wyscout, Pappalardo et al. and Football Charts)
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--wyscout-dir "$RUNNER_TEMP/wyscout" --charts-csv "$RUNNER_TEMP/football-charts.csv")
           if [[ "$COMPETITION_CODE" == PL ]]; then
             args+=(--reference-csv "$RUNNER_TEMP/fjelstul-matches.csv")
           fi
@@ -84,4 +90,4 @@ jobs:
         if: always()
         run: |
           rm -f "$RUNNER_TEMP/$DATASET_ASSET.db.xz" "$RUNNER_TEMP/$DATASET_ASSET.db" "$RUNNER_TEMP/deep-data-summary.json" "$RUNNER_TEMP/fjelstul-matches.csv"
-          rm -f "$RUNNER_TEMP/wyscout/matches.zip" "$RUNNER_TEMP/wyscout/teams.json"
+          rm -f "$RUNNER_TEMP/wyscout/matches.zip" "$RUNNER_TEMP/wyscout/teams.json" "$RUNNER_TEMP/football-charts.csv"
