@@ -225,3 +225,19 @@ def test_football_charts_scope_date_and_score_consistency(tmp_path):
     assert _wyscout_verdict(index, ("2023-08-13", "home", "away"), (2, 1), (1, 0)) == "both_scores_agree"
     assert _wyscout_verdict(index, ("2023-08-15", "home", "away"), (2, 1), (1, 0)) == "unavailable"
     assert _wyscout_verdict(index, ("2023-08-16", "home", "away"), (2, 1), (1, 0)) == "half_time_unavailable"
+
+
+def test_shadow_frequency_uses_only_prior_seasons():
+    from deep_data_audit import _half_events, _shadow_measure
+
+    zero = _half_events((0, 0), (0, 0))
+    one = _half_events((2, 2), (1, 1))
+    baseline = [(2018, zero)] * 100 + [(2020, one)] * 30
+    result = _shadow_measure(baseline, [(2019, one)] * 20 + [(2020, one)] * 50 + [(2021, one)])
+    assert result["test_matches"] == 30
+    assert result["seasons"]["2020"]["train_baseline"] == 100
+    assert result["seasons"]["2020"]["train_added"] == 20
+    assert result["augmented_minus_baseline"]["first_half_btts"]["log_loss"] < 0
+    assert result["augmented_minus_baseline"]["both_halves_btts"]["brier"] < 0
+    future = _shadow_measure(baseline, [(2020, one)] * 100)
+    assert future["augmented_minus_baseline"]["first_half_btts"]["log_loss"] == 0
