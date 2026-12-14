@@ -418,3 +418,85 @@ CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), sabit kaynak commit
 Türetilen dosyada takım adları normalize edilmiş ve adaylar filtrelenmiştir.
 Bu dosya bağımsız skor doğrulaması veya üretim verisi değildir; kaynak ve yerel arşiv
 FT uyumu, HT boşluğu koşullarıyla oluşturulmuştur. Ana arşivdeki satırlar değiştirilmedi.
+
+
+### Küresel eşleşmeyen incelemesi ve StatsBomb 2020+ referans indeksi
+
+[Envanter #49274832392](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49274832392)
+içindeki `football-charts-unmatched-review` çıktısında önceki 8.728 `no_identity_candidate` satırı
+tüm yerel arşiv yarışma kodları üzerinde skorsuz kimlik anahtarıyla ayrıştırıldı:
+6.377 `pair_not_found_by_normalizer`, 1.230 `pair_seen_other_dates`, 894 `global_pair_within_one_day`
+(ağırlıkla `portugal2` 425, `turkey2` 304, `swiss2` 152), 224 `undated_pair_candidate`
+ve 3 `global_pair_within_seven_days`. Bu sinyaller yalnızca tanısal kimlik/kod adayıdır;
+doğrulanmış eşleşme veya yeni maç kanıtı değildir.
+
+`reports/research/statsbomb_2020_match_index.json` yalnızca araştırma amaçlı referans indeksidir
+([Hudl / StatsBomb Open Data](https://github.com/hudl/open-data), ticari olmayan kullanım koşulları);
+12 yarışma-sezonda toplam 518 erkek maç kimliği ve 300 adet 360 metadata referansı içerir
+(2023/24 1. Bundesliga 34, AFCON 2023 52, Copa America 2024 32, FIFA Dünya Kupası 2022 64,
+ISL 2021/22 115, La Liga 2019/20 20 ve 2020/21 35, Ligue 1 2021/22 26 ve 2022/23 32,
+MLS 2023 6, UEFA Euro 2020 51 ve 2024 51). Ham olay verisi repoya eklenmemiştir.
+
+
+### CC0 İngiltere National League 2020–2023 karşılaştırması
+
+`reports/research/openfootball_nationalleague_2020_2023.csv` (1.644 benzersiz sabit CC0-1.0
+fikstür, 1.524 geçerli İY skoru) yerel arşivle karşılaştırıldı
+([Envanter #49274832392](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49274832392)):
+kesin dize eşleşmesinde 641 FT uyumlu, 598 İY+MS uyumlu, 0 eksik arşiv İY adayı,
+708 normalize adayı ve 295 kimliksiz kaldı; normalize aynı gün eşlemesinde ise
+1.253 iki skor uyumlu, 96 kaynak İY eksik, 295 aynı gün eşleşmesiz, 0 eksik arşiv İY
+ve 0 çelişki bulundu.
+
+
+### Türkiye 2. Lig ve 3. Lig karşılaştırması (`trligelo` sabit `fca3613b`)
+
+[Türkiye alt ligleri #49274832347](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49274832347)
+karşılaştırmasında 10.995 sabit `trligelo` (2L+3L) erkek fikstürü tüm arşiv yarışma kodlarıyla
+karşılaştırıldı: salt normalizer ile 10.922 `pair_not_found_by_normalizer`,
+58 `pair_seen_other_dates`, 15 `undated_pair_candidate`; çakışma vetolu tarihsel TFF
+kulüp eşad sözlüğüyle 10.902 `id_pair_not_found_by_aliases`, 72 `id_pair_seen_other_dates`,
+21 `undated_id_pair_candidate` (3 belirsiz eşad anahtarı, 180 belirsiz arşiv satırı).
+Bu sonuçlar yerel arşivlerde TFF 2L/3L kapsamının fiilen bulunmadığını doğrular; TFF ve
+`trligelo` ticari olmayan araştırma kısıtı nedeniyle ham veri aktarılmamıştır.
+
+
+### Hollanda 2. Lig eşad doğrulaması ve kalan 86 eksik İY adayının ayrışımı
+
+`reports/research/dutch_second_tier_half_corroboration.json`, 102 `holland2` eksik İY
+adayının 41'ini CC0 `openfootball/europe` ile iki skor düzeyinde doğruladı (`both_scores_agree` 41,
+`source_half_missing` 3, `no_identity` 58). Salt okunur onarım önerisi kontrolü
+(`Prepare verified Dutch halftime repair proposals`), 41 adayın tamamının (`ambiguous_or_missing_archive_identity`: 41)
+yerel arşivde `AZ Alkmaar J` / `SBV Excelsior` eşadlı ve İY dolu ikinci satıra sahip olduğunu ortaya koydu.
+`scripts/nesine_2020_coverage.py` içine yalnızca bu doğrulanmış Hollanda eşadları
+(`az alkmaar j -> jong az`, `sbv excelsior -> excelsior`) kıdemli-rezerv ayrımı korunarak eklendiğinde,
+aday listesi 127'den 86'ya indi.
+
+Yerel salt okunur `review_remaining_half_gaps` denetimi kalan 86 adayı şu şekilde ayırdı:
+- `same_day_mapped_ft_conflict`: 3 (`national` — 2025-11-05 York City 2-1/4-0,
+  2025-11-08 Eastleigh 2-2/2-4 ve 2025-11-15 York City 3-0/4-2; `openfootball` ile `espn`/Football Charts
+  aynı gün farklı MS skoru bildirdiği için karantinada kalmalıdır).
+- `single_blank_archive_row_zero_zero`: 12 (`holland2` 4, `austria2` 3, `italy3a` 3,
+  `germany-north` 1, `poland2` 1; `FT=0-0` olup arşivde İY alanı boş bırakılmış).
+- `single_blank_archive_row_nonzero_ft`: 71 (`holland2` 57, `national` 12, `eng1` 2;
+  çoğunlukla OpenFootball 2025-26 `nl2` ve 2026 National League verisi olmadığından tek dış kaynaklıdır,
+  bağımsız ikinci doğrulama olmadan arşive yazılmamıştır).
+
+
+### CC0 İtalya Serie C 2024/25 karşılaştırması ve 2020+ `0-0` boş İY envanteri
+
+`reports/research/openfootball_serie_c_2024_25.csv` (925 sabit CC0-1.0 satır; `Serie C A` 329,
+`Serie C B` 330, `Serie C C` 266) üzerinde `review_staged_serie_c` çalıştırıldığında
+tüm satırlar yerel `data/arsiv/maclar.csv.gz` ile eşleşti: 830 `both_scores_agree`
+(`Serie C A` 300, `Serie C B` 294, `Serie C C` 236), 95 `zero_zero_both_blank_ht`
+(`Serie C A` 29, `Serie C B` 36, `Serie C C` 30; `FT=0-0` maçlarda kaynak ve arşivde İY boş)
+ve 0 çelişki / eksik / belirsiz satır.
+
+`zero_zero_blank_half_inventory` (`2020-01-01` ve sonrası, kadın futbolu ve `durum != FT` dışlı):
+tamamlanmış `FT=0-0` erkek arşiv satırlarının 4.567'sinde geçerli `0-0` İY skoru kayıtlı,
+18.245'inde ise İY alanları boştur (`openfootball` 7.183 boş / 315 dolu, `espn` 5.975 boş,
+`wikipedia` 2.984 boş, `matches.csv` 1.968 boş / 4.252 dolu, `openligadb` 73 boş,
+`footballcsv` 49 boş, `martj42` 13 boş; kaynaklar arası tekilleştirme yapılmamıştır).
+Bu PR salt okunur araştırma kapsamında kalır; üretim arşivine otomatik `0-0` doldurma veya
+tek kaynaklı onarım uygulanmamıştır. Olası onarım ve silme işlemleri ayrı bir üretim PR'ında
+geçit koşullarıyla değerlendirilecektir.
