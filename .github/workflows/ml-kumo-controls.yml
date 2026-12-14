@@ -1,0 +1,40 @@
+name: ML Kumo stronger matched controls
+on:
+  push:
+    branches: ['research/advanced-ml']
+    paths:
+      - 'scripts/ml_kumo_controls.py'
+      - 'tests/test_ml_kumo_controls.py'
+      - '.github/workflows/ml-kumo-controls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/research/advanced-ml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest ruff structured-data-models catboost
+      - run: pip check
+      - run: pip freeze > /tmp/kumo-controls-environment.txt
+      - run: ruff check scripts/ml_kumo_controls.py tests/test_ml_kumo_controls.py
+      - run: pytest -q tests/test_ml_kumo_controls.py
+      - run: python scripts/ml_kumo_controls.py --output /tmp/ml-kumo-controls.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-kumo-controls
+          path: |
+            /tmp/ml-kumo-controls.json
+            /tmp/kumo-controls-environment.txt
+      - run: git diff --exit-code HEAD

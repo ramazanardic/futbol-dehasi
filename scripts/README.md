@@ -43,6 +43,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `ml_footbayes_fit.R`: footBayes MCMC deneyinin izole R çalıştırıcısı.
 - `ml_count_ensemble_shadow.py`: korner/kart dağılımlarının geçmiş yıl ağırlıklarıyla ortak kıyası.
 - `ml_goal_ensemble_shadow.py`: geçmiş sezon tahminlerinden ortak dağılım ağırlığı öğrenen araştırma deneyi.
+- `ml_kumo_controls.py`: aynı örneklemde daha güçlü Kumo kontrol modelleri.
 - `ml_kumo_shadow.py`: NVIDIA Kumo ilişkisel pilotu; her maç için ayrık geçmiş kayıtları.
 - `ml_chronos2_shadow.py`: Chronos-2 maç sıralı geçmiş pilotu, basit hareketli ortalama ve EWMA kontrolleri.
 - `ml_tabpfn_shadow.py`: TabPFN v2 küçük CPU pilotu, eşit bağlamlı kontroller ve lisans sınırı.
