@@ -376,3 +376,28 @@ kataloglar gösteriyor, fakat yeniden kullanım izni doğrulanmadığından veri
 
 Alt lig karşılaştırması #17, requests paketi eksikliği nedeniyle başarısız; commit
 4582298 kilitli bağımlılık kurulumunu ekledi. Yeni sonuç doğrulanana kadar yeni maç sayısı bilinmiyor.
+
+
+### Gerçek alt lig arşiv karşılaştırması — Actions #19 ve #24
+
+[Envanter #19](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49262268255) ve
+[genişletilmiş 11footy #24](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49262268215)
+başarılı. 13 Football Charts alt lig kodu, 14213 kaynak içi tutarlı kimlik:
+3329 kesin kimlik ve aynı FT, 3201 aynı FT+HT, 127 eksik arşiv İY adayı, 4 FT çelişkisi,
+2128 tekil normalize kimlik adayı, 24 belirsiz, 8728 mevcut eşleme kapsamında kimlik adayı yok.
+Son sayı yeni maç sayısı değildir. Türkiye2 eşlemesinin tüm 1070 satırı eşleşmedi; katalog
+anahtarı ve takım kimliği kapsamı eksik olabilir. Eksik İY adaylarının 102'si Hollanda 2. lig.
+Yeni değişiklik yalnız kesin kimlik/FT ve eksik HT adaylarını atıflı satır düzeyinde inceleme
+çıktısına ekler; üretim dosyalarına yazmaz. Bu değişikliğin testi henüz doğrulanmadı.
+
+11footy 9 ek parça: Championship 737, Serie B 500, Ligue 2 414, BL2 405, Segunda 608,
+CL 973+CLQ 596, EL 1129+ELQ 503, ECL 783+ECLQ 1602, USC 7.
+Toplam 8257 gözlenen 2020+ maç, 8234 İY alanı mevcut. İkinci liglerin kapsamı özellikle kısmi;
+CC BY-NC 4.0 araştırma sınırı devam eder, ana arşive aktarım yok.
+
+2020–2022 kaynak adayları: J.League resmi veri sitesi; k-addtimes/jleague_open_data yalnız
+güncel programı belgeler, geçmiş kapsamı yok; taisuke-16/sports_analysis 2020–2022 CSV'leri
+J.League kökenli, yeniden dağıtım izni henüz doğrulanmadı. FootyStats J2/J3 ve İngiltere
+National North/South geçmiş katalogları mevcut; izinli ücretsiz tam dosya kapsamı teyitsiz.
+Bet-Done geniş 2015–2025 sonuç/oran kataloğu gösterir, yeniden kullanım izni doğrulanmadı.
+Yeni otomatik erişim veya veri aktarımı yapılmadı.
