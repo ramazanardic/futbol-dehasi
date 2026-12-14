@@ -274,3 +274,16 @@ Kupa maçlarında rapor katmanı olmayan korner/faul değerleri bu konservatif �
 görünebilir. Yeni kapsam testleri henüz doğrulanmadı. Türkiye ligi bu kaynakta bulunmuyor.
 Sakatlık/ceza geçmişi, zaman damgalı kadro ve oran geçmişi, gerçek fikstür evreni ile
 ana arşiv karşılaştırması ayrı çalışma gerektirir. CC BY-NC 4.0 araştırma kısıtı devam ediyor.
+
+
+## Nesine merkezli 2020+ kapsam envanteri
+
+Mevcut Nesine kayıtları 12–14 Aralık 2026 tarihli üç JSONL/GZ dosyasıdır; geçmiş 2020–2026
+bültenlerinin tam kataloğu değildir. `scripts/nesine_2020_coverage.py` gözlenen lig etiketlerini
+ve mevcut NESINE_TO_CODES etiketlerini birleştirir; kadın futbolu işaretli kayıtları atar,
+maç öncesi tekrarlı gözlemleri kod ve başlama zamanı ile tekilleştirir. Lig eşleştirmeleri
+açık aday tablosudur; eşleşmeyenler bilinmeyen olarak bırakılır. 2020-01-01 sonrasında ana
+matches.csv ve geniş arşivdeki geçerli şekilli skor, İY, şut, korner, kart, 1X2 ve Pinnacle
+kayıtlarını takvim yılı bazında ayrı sayar. Kaynaklar toplanıp tekil maç sayısı yapılmaz.
+Fikstür evreni, tarihsel Nesine oran kapsamı, oyuncu ve xG eksikleri için ek çalışma gerekir.
+Yeni iş akışı `nesine-2020-coverage` yerel mevcut verilerle salt okunur çalışır; henüz sonucu doğrulanmadı.
