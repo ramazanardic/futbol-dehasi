@@ -16,7 +16,7 @@ from timesfm_forward import (MIN_LEAD, MIN_START, fixtures, utc, key, digest, fe
                              verified_scores)
 from timesfm_shadow import LEAGUES, nonnegative_int
 
-PROTOCOL="timesfm-families-forward-v1"
+PROTOCOL="timesfm-families-forward-v2"
 
 
 def record(data, output, *, clock=lambda:datetime.now(timezone.utc)):
@@ -133,7 +133,9 @@ def main():
         return
     reports,problems=fetch_prior_artifacts(os.environ["GITHUB_REPOSITORY"],os.environ["GH_TOKEN"],
                                          os.environ["GITHUB_RUN_ID"])
-    result=settle(reports,result_values(Ledger(a.data/"ileri_kayit")))
+    compatible=[r for r in reports if r[0].get("protocol")==PROTOCOL]
+    result=settle(compatible,result_values(Ledger(a.data/"ileri_kayit")))
+    result["other_protocol_artifacts"]=len(reports)-len(compatible)
     result.update(artifacts_read=len(reports),artifact_problems=problems,complete_artifact_scan=not problems)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
