@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from datetime import date
+from dataclasses import replace
+from datetime import date, timedelta
 from importlib.metadata import version
 from itertools import groupby
 import json
+import hashlib
 import math
 from pathlib import Path
 from statistics import fmean
@@ -16,6 +18,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.open_matchday import estimate_shot_proxy_xg
+from quantfoot.data.xg_arsiv import read_xg
 from quantfoot.evaluation.walk_forward import _online_update
 from quantfoot.models.bivariate_poisson import BivariatePoissonModel
 from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
@@ -29,6 +33,7 @@ LEAGUES = ("E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3", "D1", "D2",
            "SP1", "SP2", "I1", "I2", "F1", "F2", "N1", "B1", "P1", "T1", "G1")
 LINES = (1.5, 2.5, 3.5, 4.5, 5.5)
 WEIGHT = 0.15  # predeclared, not selected on the evaluation period
+TARGETS = ("goals", "xg", "shot_proxy", "first_half", "second_half")
 
 
 def events(markets):
@@ -61,11 +66,38 @@ def losses(p, h, a):
     return out
 
 
-def load(path, league, start, end):
+def verified_xg(rows):
+    """Unique matched team/date/score; ambiguous or invalid xG is never used."""
+    index = defaultdict(set)
+    for r in rows:
+        if not all(r.get(k) for k in ("div", "ev_fd", "dep_fd")):
+            continue
+        values = (float(r["ev_xg"]), float(r["dep_xg"]))
+        if any(not math.isfinite(x) or x < 0 for x in values):
+            continue
+        d = date.fromisoformat(r["tarih"])
+        for shift in (-1, 0, 1):
+            key = (r["div"], d + timedelta(days=shift), r["ev_fd"], r["dep_fd"], r["hg"], r["ag"])
+            index[key].add(values)
+    return {k: next(iter(v)) for k, v in index.items() if len(v) == 1}
+
+
+def nonnegative_int(x):
+    try:
+        value = float(x)
+    except (TypeError, ValueError):
+        return None
+    return int(value) if math.isfinite(value) and value >= 0 and value.is_integer() else None
+
+
+def load(path, league, start, end, *, target="goals", audit=None):
     frame = pd.read_csv(path, low_memory=False)
     frame = frame.loc[frame.Division == league].dropna(subset=["HomeTeam", "AwayTeam", "FTHome", "FTAway", "MatchDate"])
     obs = []
     keys = set()
+    missing_half = []
+    source_dates = []
+    xg = verified_xg(read_xg()) if target == "xg" else {}
     for r in frame.to_dict("records"):
         d = date.fromisoformat(str(r["MatchDate"])[:10])
         if not start <= d < end or excluded(r):
@@ -77,41 +109,71 @@ def load(path, league, start, end):
         if key in keys:
             raise ValueError(f"Duplicate fixture: {key}")
         keys.add(key)
-        obs.append(MatchObservation(key[1], key[2], h, a, d))
+        source_dates.append(d)
+        hx = ax = None
+        if target == "xg":
+            hx, ax = xg.get((league, d, key[1], key[2], h, a), (None, None))
+        elif target == "shot_proxy":
+            hs, ht = nonnegative_int(r.get("HomeShots")), nonnegative_int(r.get("HomeTarget"))
+            aws, at = nonnegative_int(r.get("AwayShots")), nonnegative_int(r.get("AwayTarget"))
+            if hs is not None and ht is not None and ht <= hs:
+                hx = estimate_shot_proxy_xg(hs, ht)
+            if aws is not None and at is not None and at <= aws:
+                ax = estimate_shot_proxy_xg(aws, at)
+        elif target in {"first_half", "second_half"}:
+            hh, ha = nonnegative_int(r.get("HTHome")), nonnegative_int(r.get("HTAway"))
+            if hh is None or ha is None or hh > h or ha > a:
+                missing_half.append(d)
+                continue
+            h, a = (hh, ha) if target == "first_half" else (h-hh, a-ha)
+        obs.append(MatchObservation(key[1], key[2], h, a, d, home_xg=hx, away_xg=ax))
+    if audit is not None:
+        audit.update({"source_dates": source_dates, "missing_half_dates": missing_half})
     return sorted(obs, key=lambda m: m.date)
 
 
-def benchmark(obs, league, start, backend, *, context=64, minimum=24):
+def benchmark(obs, league, start, backend, *, context=64, minimum=24, target="goals"):
     history = []
+    baseline_history = []
     rows = defaultdict(lambda: defaultdict(list))
     evaluated = eligible = 0
     positives = defaultdict(int)
     paired_by_week = defaultdict(lambda: defaultdict(list))
     models = None
     month = None
-    for day, group in groupby(obs, key=lambda m: m.date):
+    for day, group in groupby(sorted(obs, key=lambda m: m.date), key=lambda m: m.date):
         today = list(group)
         if day >= start:
             eligible += len(today)
-            ready = [(m, histories(history, m.home, m.away, day, context=context, minimum=minimum))
+            ready = [(m, histories(history, m.home, m.away, day, context=context, minimum=minimum,
+                                     target="xg" if target in {"xg", "shot_proxy"} else "goals"))
                      for m in today]
             ready = [(m, s) for m, s in ready if s is not None]
             if ready and (models is None or month != (day.year, day.month)):
-                asof = history[-1].date
-                models = (HybridXGDixonColes().fit(history, as_of=asof),
-                          BivariatePoissonModel().fit(history, as_of=asof, iterations=22),
-                          DynamicGASPoissonModel().fit(history, as_of=asof),
-                          PiRatingsModel().fit(history, as_of=asof))
+                asof = baseline_history[-1].date
+                models = (HybridXGDixonColes().fit(baseline_history, as_of=asof),
+                          BivariatePoissonModel().fit(baseline_history, as_of=asof, iterations=22),
+                          DynamicGASPoissonModel().fit(baseline_history, as_of=asof),
+                          PiRatingsModel().fit(baseline_history, as_of=asof))
                 month = (day.year, day.month)
             for m, series in ready:
                 dc, bp, gas, pi = models
-                base = events(predict_match(MatchForecastInput(m.home, m.away, league, match_date=day),
-                                            dc_model=dc, bp_model=bp, gas_model=gas, pi_model=pi)["markets"])
-                signal = forecast_signal(series, backend)
+                base_result = predict_match(MatchForecastInput(m.home, m.away, league, match_date=day),
+                                            dc_model=dc, bp_model=bp, gas_model=gas, pi_model=pi)
+                base = events(base_result["markets"])
+                signal = forecast_signal(series, backend, target=target)
                 fm = candidate(signal.home_rate, signal.away_rate)
                 # Equal series weights, matching TimesFM's attack/defence combination.
-                mean = candidate(fmean([fmean(series[0]), fmean(series[1])]),
-                                 fmean([fmean(series[2]), fmean(series[3])]))
+                mh = fmean([fmean(series[0]), fmean(series[1])])
+                ma = fmean([fmean(series[2]), fmean(series[3])])
+                mean = candidate(mh, ma)
+                # Preserve opponent-aware baseline strength; add bounded time-series form ratios.
+                # A recent-five average is the matched cheap control for the same ratio method.
+                bh, ba = (base_result["final_xg"][k] for k in ("home", "away"))
+                adjusted = candidate(bh * form_ratio(signal.home_rate, mh), ba * form_ratio(signal.away_rate, ma))
+                recent_h = fmean([fmean(series[0][-5:]), fmean(series[1][-5:])])
+                recent_a = fmean([fmean(series[2][-5:]), fmean(series[3][-5:])])
+                adjusted_mean = candidate(bh * form_ratio(recent_h, mh), ba * form_ratio(recent_a, ma))
                 outcomes = {"btts": int(m.home_goals > 0 and m.away_goals > 0),
                             **{f"over_{line}": int(m.home_goals + m.away_goals > line) for line in LINES}}
                 for k, v in outcomes.items():
@@ -120,16 +182,20 @@ def benchmark(obs, league, start, backend, *, context=64, minimum=24):
                 week = day.isocalendar()[:2]
                 for name, pred in (("baseline", base), ("timesfm", fm), ("rolling_mean", mean),
                                    ("baseline_plus_timesfm", blend(base, fm)),
-                                   ("baseline_plus_mean", blend(base, mean))):
+                                   ("baseline_plus_mean", blend(base, mean)),
+                                   ("baseline_plus_adjusted_timesfm", blend(base, adjusted)),
+                                   ("baseline_plus_adjusted_recent5", blend(base, adjusted_mean))):
                     for metric, value in losses(pred, m.home_goals, m.away_goals).items():
                         rows[name][metric].append(value)
-                        if name in {"baseline_plus_timesfm", "baseline_plus_mean"}:
+                        if name.startswith("baseline_plus_"):
                             paired_by_week[name][week, metric].append(value - base_loss[metric])
                 evaluated += 1
         # No result from the current day can enter another forecast of the same day.
+        clean = [replace(m, home_xg=None, away_xg=None) for m in today]
         if models is not None:
-            for m in today:
+            for m in clean:
                 _online_update(models[2], models[3], m)
+        baseline_history.extend(clean)
         history.extend(today)
     summary = {name: {metric: fmean(vals) for metric, vals in metrics.items()} for name, metrics in rows.items()}
     intervals = {name: block_intervals(values) for name, values in paired_by_week.items()}
@@ -137,6 +203,11 @@ def benchmark(obs, league, start, backend, *, context=64, minimum=24):
             "coverage": evaluated/eligible if eligible else None, "metrics": summary,
             "event_counts": {k: positives[k] for k in ("btts", *(f"over_{line}" for line in LINES))},
             "paired_week_bootstrap": intervals}
+
+
+def form_ratio(pred, average):
+    """Predeclared bounded adjustment, no optimization on evaluation results."""
+    return max(0.7, min(1.3, (pred + 0.25) / (average + 0.25)))
 
 
 def block_intervals(values, *, seed=42):
@@ -169,27 +240,36 @@ def main():
     parser.add_argument("--revision", required=True, help="Hugging Face checkpoint commit SHA")
     parser.add_argument("--context", type=int, default=64)
     parser.add_argument("--minimum", type=int, default=24)
+    parser.add_argument("--target", choices=TARGETS, default="goals")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not args.history_start < args.eval_start < args.eval_end or not 1 <= args.minimum <= args.context <= 128:
         parser.error("Invalid dates or context")
     if len(args.revision) != 40 or any(c not in "0123456789abcdef" for c in args.revision):
         parser.error("Use a full lowercase model commit SHA")
-    obs = load(args.csv, args.league, args.history_start, args.eval_end)
+    audit = {}
+    obs = load(args.csv, args.league, args.history_start, args.eval_end, target=args.target, audit=audit)
     result = benchmark(obs, args.league, args.eval_start,
                        TimesFMBackend(context=args.context, revision=args.revision),
-                       context=args.context, minimum=args.minimum)
+                       context=args.context, minimum=args.minimum, target=args.target)
+    source_days = [d for d in audit["source_dates"] if d >= args.eval_start]
+    result["archive_eval_matches"] = len(source_days)
+    result["archive_last_match"] = str(max(source_days)) if source_days else None
+    result["missing_half_results"] = sum(d >= args.eval_start for d in audit["missing_half_dates"])
+    result["archive_sha256"] = hashlib.sha256(Path(args.csv).read_bytes()).hexdigest()
     result.update({"status": "research_only", "checkpoint": CHECKPOINT, "revision": args.revision,
                    "timesfm_version": version("timesfm"), "league": args.league,
                    "history_start": str(args.history_start), "eval_start": str(args.eval_start),
                    "eval_end_exclusive": str(args.eval_end), "context": args.context,
-                   "minimum": args.minimum, "weight": WEIGHT, "target": "goals",
-                   "baseline": "four fundamental models, monthly refit, daily GAS/Pi updates, no market/Elo/lineup"})
+                   "minimum": args.minimum, "weight": WEIGHT, "target": args.target,
+                   "baseline": "four fundamental models, monthly refit, daily GAS/Pi updates, no market/Elo/lineup; half variants fitted to half scores"})
     if not result["evaluated"]:
-        raise RuntimeError("No matched forecasts; extend history")
+        result["status"] = "no_evaluable_matches"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2, allow_nan=False))
+    if not result["evaluated"]:
+        raise RuntimeError("No matched forecasts; extend history or verify archive coverage")
 
 
 if __name__ == "__main__":
