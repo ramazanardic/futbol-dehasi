@@ -1,0 +1,54 @@
+name: timesfm-shadow-smoke
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timesfm-shadow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install isolated research dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pip freeze > /tmp/timesfm-env.txt
+      - name: Real checkpoint smoke test
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import json
+          from quantfoot.models.timesfm_signal import TimesFMBackend, forecast_signal, CHECKPOINT, REVISION
+          series = [[float((i+j)%4) for i in range(32)] for j in range(4)]
+          signal = forecast_signal(series, TimesFMBackend())
+          print(json.dumps({"checkpoint": CHECKPOINT, "revision": REVISION, **signal.__dict__}, allow_nan=False))
+          PY
+      - name: Real archive comparison
+        run: |
+          python scripts/timesfm_shadow.py --league E0 --history-start 2019-07-01 --eval-start 2026-08-01 --eval-end 2026-09-01 --revision 1d952420fba87f3c6dee4f240de0f1a0fbc790e3 --output /tmp/timesfm_e0_smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-research-smoke
+          path: |
+            /tmp/timesfm-env.txt
+            /tmp/timesfm_e0_smoke.json
+          if-no-files-found: warn
