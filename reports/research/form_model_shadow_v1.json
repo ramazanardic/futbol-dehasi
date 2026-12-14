@@ -1,0 +1,166 @@
+{
+  "scope": "price-free archive form rates; not complete first engine; no current Elo, odds or HT requirement",
+  "raw_source_rows": 81502,
+  "clean_rows": 52485,
+  "common_validation_matches": 15044,
+  "common_holdout_matches": 2966,
+  "holdout_leagues": {
+    "EC": 247,
+    "E1": 226,
+    "E3": 206,
+    "E2": 193,
+    "SP2": 183,
+    "I2": 153,
+    "SP1": 141,
+    "I1": 140,
+    "N1": 134,
+    "E0": 133,
+    "F2": 122,
+    "D2": 119,
+    "T1": 115,
+    "F1": 113,
+    "P1": 112,
+    "B1": 109,
+    "D1": 104,
+    "SC0": 101,
+    "G1": 81,
+    "SC1": 79,
+    "SC3": 79,
+    "SC2": 76
+  },
+  "validation_objective_logloss": {
+    "baseline": 0.8098363208730648,
+    "short_90": 0.8160612992698663,
+    "long_360": 0.8073618520644367,
+    "recent_12": 0.8152692095677715,
+    "history_40": 0.8074558177075243,
+    "shrink_3": 0.8140005634143961,
+    "shrink_12": 0.8059060812426284,
+    "short_strong_shrink": 0.810636432843176
+  },
+  "selected_config": "shrink_12",
+  "config": [
+    25,
+    180,
+    12
+  ],
+  "holdout_objective_baseline": 0.8001201883452635,
+  "holdout_objective_candidate": 0.7954203409707956,
+  "holdout": {
+    "MS": {
+      "baseline_logloss": 1.0232964766782646,
+      "candidate_logloss": 1.020057264626707,
+      "delta_logloss": -0.003239212051557496,
+      "baseline_brier": 0.61199909498484,
+      "candidate_brier": 0.6107181189872944,
+      "weekly_95_ci_logloss_delta": [
+        -0.005936743852507509,
+        -0.0007136726100514188
+      ]
+    },
+    "O0.5": {
+      "baseline_logloss": 0.2154797656560962,
+      "candidate_logloss": 0.2137126040524347,
+      "delta_logloss": -0.0017671616036615734,
+      "baseline_brier": 0.0531360401578227,
+      "candidate_brier": 0.05254403927773878,
+      "weekly_95_ci_logloss_delta": [
+        -0.0026538047336218647,
+        -0.0009008054990104936
+      ]
+    },
+    "O1.5": {
+      "baseline_logloss": 0.52416403978722,
+      "candidate_logloss": 0.5189567795674082,
+      "delta_logloss": -0.005207260219811898,
+      "baseline_brier": 0.17007020646730664,
+      "candidate_brier": 0.1681789736199593,
+      "weekly_95_ci_logloss_delta": [
+        -0.0067096136131167775,
+        -0.003814094069029595
+      ]
+    },
+    "O2.5": {
+      "baseline_logloss": 0.687004876854117,
+      "candidate_logloss": 0.6810105178678784,
+      "delta_logloss": -0.00599435898623853,
+      "baseline_brier": 0.24599037499259377,
+      "candidate_brier": 0.24371461278684756,
+      "weekly_95_ci_logloss_delta": [
+        -0.007599617337990833,
+        -0.004418838564717046
+      ]
+    },
+    "O3.5": {
+      "baseline_logloss": 0.6402288428369874,
+      "candidate_logloss": 0.6338308058978768,
+      "delta_logloss": -0.006398036939110579,
+      "baseline_brier": 0.22281825744688868,
+      "candidate_brier": 0.2205838256570728,
+      "weekly_95_ci_logloss_delta": [
+        -0.008318582211179574,
+        -0.004350647624318561
+      ]
+    },
+    "O4.5": {
+      "baseline_logloss": 0.46004488527726956,
+      "candidate_logloss": 0.45479621575292195,
+      "delta_logloss": -0.00524866952434766,
+      "baseline_brier": 0.1422639302346522,
+      "candidate_brier": 0.14072019714688555,
+      "weekly_95_ci_logloss_delta": [
+        -0.0069405727573199376,
+        -0.0037121530053293465
+      ]
+    },
+    "O5.5": {
+      "baseline_logloss": 0.2697399581558583,
+      "candidate_logloss": 0.266618193701413,
+      "delta_logloss": -0.0031217644544452496,
+      "baseline_brier": 0.07163621660547505,
+      "candidate_brier": 0.07076522967218539,
+      "weekly_95_ci_logloss_delta": [
+        -0.004196914754247207,
+        -0.002100185628810452
+      ]
+    },
+    "BTTS": {
+      "baseline_logloss": 0.6900592115034089,
+      "candidate_logloss": 0.6851932404178018,
+      "delta_logloss": -0.004865971085606862,
+      "baseline_brier": 0.24761363754326288,
+      "candidate_brier": 0.24573096720137277,
+      "weekly_95_ci_logloss_delta": [
+        -0.00645175957838281,
+        -0.0033672507873166073
+      ]
+    },
+    "HomeO1.5": {
+      "baseline_logloss": 0.6757056315403617,
+      "candidate_logloss": 0.6701350818375628,
+      "delta_logloss": -0.005570549702798909,
+      "baseline_brier": 0.24004865644378343,
+      "candidate_brier": 0.23831492300071527,
+      "weekly_95_ci_logloss_delta": [
+        -0.007171997478487989,
+        -0.004037843158436263
+      ]
+    },
+    "AwayO1.5": {
+      "baseline_logloss": 0.6420243911568595,
+      "candidate_logloss": 0.6374691117251683,
+      "delta_logloss": -0.004555279431691263,
+      "baseline_brier": 0.22427319950858224,
+      "candidate_brier": 0.22277552224700772,
+      "weekly_95_ci_logloss_delta": [
+        -0.00699934949306517,
+        -0.0023655883236628743
+      ]
+    }
+  },
+  "limitations": "Retrospective chronological holdout, not prospective blind forecasts. Exact provider names only; not all leagues. Weekly intervals exploratory, no multiple-comparison correction. No automatic promotion.",
+  "source_run": 49298992311,
+  "source_commit": "53e960abaeb859312af19e68fd7c5cd5c46ebd0b",
+  "relative_objective_improvement": 0.005873926746165143,
+  "decision": "Candidate only. No promotion. Freeze parameters before a genuinely new prospective sample; do not tune against the reported 2026/27 holdout."
+}
