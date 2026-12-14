@@ -278,6 +278,89 @@ jobs:
           path: ${{ runner.temp }}/dutch-half-proposals/
           retention-days: 14
           if-no-files-found: error
+      - name: Diagnose remaining halftime gaps across all archive competitions
+        run: |
+          python - "$RUNNER_TEMP" <<'PY'
+          import csv, datetime as dt, gzip, json, pathlib, sys
+          from collections import defaultdict, Counter
+          sys.path.insert(0, "scripts")
+          from quantfoot.data.arsiv import team_key
+          from quantfoot.data.fixture_scope import excluded
+          from deep_data_audit import _name, _score, _valid_half
+          from nesine_2020_coverage import CHARTS_ARCHIVE
+          root = pathlib.Path(sys.argv[1])
+          report = json.loads((root / "nesine-2020-coverage.json").read_text(encoding="utf-8"))
+          candidates = report["football_charts_lower"]["exact_missing_half_review_rows"]
+          wanted = defaultdict(set)
+          for r in candidates:
+              pair = (team_key(r["home_normalized"]), team_key(r["away_normalized"]))
+              assert all(pair) and pair[0] != pair[1]
+              wanted[pair].add(dt.date.fromisoformat(r["source_date"]))
+          hits = defaultdict(list)
+          for primary, path in ((True, "data/matches.csv"), (False, "data/arsiv/maclar.csv.gz")):
+              opener = open if primary else gzip.open
+              cols = ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway", "Division") if primary else ("tarih", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "yarisma")
+              with opener(path, "rt", encoding="utf-8-sig", newline="") as f:
+                  for row in csv.DictReader(f):
+                      if excluded(row):
+                          continue
+                      day, h, a, gh, ga, hh, ha, comp = (row.get(c) or "" for c in cols)
+                      pair = (team_key(h), team_key(a))
+                      if pair not in wanted:
+                          continue
+                      try:
+                          date = dt.date.fromisoformat(day)
+                      except ValueError:
+                          continue
+                      ft, ht = _score(gh, ga), _score(hh, ha)
+                      if not primary and row.get("durum") != "FT":
+                          ft = None
+                      if ft is None or not _valid_half(ht, ft):
+                          ht = None
+                      for target in wanted[pair]:
+                          if abs((date-target).days) <= 1:
+                              hits[(target, pair)].append({"file": path, "date": day, "home": h, "away": a, "competition": comp, "ft": ft, "ht": ht, "raw_half": [hh, ha]})
+          counts = defaultdict(Counter)
+          details = []
+          for r in candidates:
+              code = r["source_competition"]
+              day = dt.date.fromisoformat(r["source_date"])
+              pair = (team_key(r["home_normalized"]), team_key(r["away_normalized"]))
+              old = hits[(day, pair)]
+              division, extended = CHARTS_ARCHIVE[code]
+              ft = (r["ft_home"], r["ft_away"])
+              ht = (r["ht_home"], r["ht_away"])
+              same = [x for x in old if x["date"] == day.isoformat() and (x["competition"] in extended or (division and x["competition"] == division))]
+              if any(x["ft"] != ft for x in same):
+                  status = "same_day_mapped_ft_conflict"
+              elif any(x["ht"] is not None and x["ht"] != ht for x in same):
+                  status = "same_day_mapped_ht_conflict"
+              elif any(x["ht"] == ht for x in same):
+                  status = "same_day_mapped_alias_has_half"
+              elif len(old) == 1 and len(same) == 1 and not any(v.strip() for v in same[0]["raw_half"]):
+                  status = "single_blank_archive_row_candidate"
+              elif same:
+                  status = "multiple_or_partial_archive_rows"
+              else:
+                  status = "identity_requires_review"
+              counts[code][status] += 1
+              details.append({**r, "review_status": status, "archive_hits": old})
+          assert sum(sum(v.values()) for v in counts.values()) == len(candidates)
+          out = root / "remaining-half-review"
+          out.mkdir()
+          result = {"counts": {k: dict(v) for k,v in counts.items()}, "candidates": details,
+                    "source": "Damir Devetak / Football Charts, CC BY 4.0; see candidate source URLs.",
+                    "limits": "Diagnostic normalization only, not a verified identity or a repair. No archive writes."}
+          (out / "review.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("REMAINING_HALF_REVIEW " + json.dumps({"total": len(candidates), "counts": result["counts"]}, ensure_ascii=False))
+          PY
+      - name: Retain remaining halftime gap review
+        uses: actions/upload-artifact@v4
+        with:
+          name: remaining-half-review
+          path: ${{ runner.temp }}/remaining-half-review/
+          retention-days: 14
+          if-no-files-found: error
       - name: Remove temporary report
         if: always()
         run: rm -f "$RUNNER_TEMP/nesine-2020-coverage.json" "$RUNNER_TEMP/football-charts.csv"
