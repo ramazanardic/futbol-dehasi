@@ -58,3 +58,13 @@ Resmî API: https://github.com/google-research/timesfm/blob/master/timesfm-forec
 - Deney ağırlığı %15 sabit. Henüz lig/pazar ağırlığı öğrenilmiyor; geliştirme döneminden öğrenilip ayrı değerlendirmede sınanmalı. Hiçbir üretim motoru, oran veya seçim kuralı değiştirilmez.
 
 İş akışı: `timesfm-shadow-wide`; sonuçlar Actions artifact'larında. Sonuç olmadan başarı iddiası yok.
+
+
+## Football-Data xG kısa geçmiş tanısı (14 Aralık 2026)
+
+Resmî sütun açıklaması: https://www.football-data.co.uk/notes.txt (HxG/AxG).
+Kullanım koşulu: https://www.football-data.co.uk/data.php — kişisel araştırma; ticari veya otomatik veri eğitimi ürünü için izin varsayılmaz. Yeni indirme, model eğitimi veya kaynak satırlarını yeniden yayınlama yok; sadece mevcut anlık dosya ve özet ölçümler. xG hesaplayıcısının kökeni doğrulanmadı. Understat ile karıştırılmaz.
+
+Sabit 8–12 ardışık maçlık tüm-saha (ev/deplasman birleşik) geçmiş; eksik ölçüm diziyi keser. Eski 24 saha-spesifik gözlem kuralının kapsadığı maçlar ayrıca sayılır. %15 karışım ve aynı xG dizisinin basit ortalaması, önceki gol-TimesFM ve temel motor aynı maçta karşılaştırılır. Güncel maçın xG'si giriş değildir. Maç kimliği/tarih/skor çakışmaları dışarıda kalır. Değerlendirme zaten görülmüş 2026 sonbahar dönemidir; kör test veya üretim onayı değildir. Tarih bilgisi yayın saatini garanti etmez.
+
+Kapanış kıyası: Betfair ve Pinnacle ayrı kaynaklar. Betfair'de sabit %15 gol deneyinde maç sonucu ve çoğu gol çizgisinde iyileşme görülmedi; üretim ağırlığı 0. Yeni xG deneyi de bu kararı kendiliğinden değiştirmez.
