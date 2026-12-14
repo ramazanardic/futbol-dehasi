@@ -65,6 +65,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 ## 6. Arşiv güncelleme ve onarım
 
 - `arsiv_2020_tamamla.py`: 2020+ kadın turnuvası ve 3 yanlış satır temizliği, `0-0` ve tekil İY onarımı, CC BY 4.0 Football Charts, ODC-BY 1.0 `schochastics`, CC0 `martj42` ve ESPN scoreboard eklemeleri (`--dry-run` destekli).
+- `arsiv_derin_tamamla.py`: MIT `xgabora` Elo doldurma (medyan fark kapılı), ODC-BY `schochastics` `goals_time`/`goals_time2` gol dakikası arşivi ve İY türetimi (≥%99 uyum kapılı), CC0 `openfootball` 2025/26–2026/27 taze sezon tamamlaması.
 - `arsiv_guncelle.py`: `data/matches.csv`'yi football-data.co.uk ile günceller.
 - `arsiv_kur.py`: geniş maç arşivini (`data/arsiv/`) kurar.
 - `arsiv_ek_kaynak.py`: arşive ek kaynakları tekrarsız ekler.

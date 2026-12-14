@@ -11,6 +11,7 @@ Bu klasör onlara **ek** bir arşivdir: aynı maç (±1 gün, normalize takım a
 | `takimlar.csv.gz` | takım kataloğu (normalize anahtar, yarışma sayısı, ilk/son tarih, maç) |
 | `oyuncular.csv.gz` | oyuncu×yarışma×sezon özeti: gol, penaltı golü, kendi kalesine, sarı/kırmızı, maç, ilk 11 |
 | `oyuncu_kunye.csv.gz` | oyuncu künyesi (doğum, boy, mevki; openfootball/players) |
+| `gol_dakikalari.csv.gz` | 2020+ kulüp gol/asist/dakika olayları (`schochastics`, ODC-BY 1.0) |
 | `espn_ligler.csv` | ESPN lig kimliği → ad/slug (ESPN core API) |
 | `ozet.json` | sayımlar (maç, yarışma, takım, yıl, kaynak/tür dağılımı) |
 
@@ -45,7 +46,8 @@ Kurallar
 | jfjelstul/worldcup | Dünya Kupası maçları ve oyuncu (gol/kart/maç) toplamları | **CC BY-SA 4.0** — atıf: Joshua C. Fjelstul, Ph.D., “The Fjelstul World Cup Database”, © 2023; türev veri de aynı lisansla paylaşılır |
 | Wikipedia sezon sayfaları (`/wiki/` HTML, robots izinli, ~3 istek/sn) | ~63 ligin sonuç matrisi ve gol krallığı (1995–2025) | **CC BY-SA 4.0** — atıf: Wikipedia katkıcıları; `kaynak=wikipedia` satırları aynı lisansla |
 | Football Charts (`Damir81/football-charts-results-goal-timing`, sabit commit `58fb2c95`, `fc/*`) | 88 erkek ligi (2023–2026) tarihli 90 dk ve İY skorları (`kaynak=football_charts`) | **CC BY 4.0** — atıf: Damir Devetak / Football Charts (football-charts.com), DOI `10.5281/zenodo.22295583` |
-| schochastics/football-data (`games.parquet`, sabit commit `6ba5e7e8`, `odc/*`) | 2020–2025 arası küresel üst lig ve turnuva 90 dk skorları (`kaynak=schochastics`) | **ODC-BY 1.0** — atıf: David Schoch, `schochastics/football-data` (Open Data Commons Attribution License) |
+| schochastics/football-data (`games.parquet`, `goals_time/`, `goals_time2/`, sabit commit `6ba5e7e8`, `odc/*`) | 2020–2025 arası küresel üst lig/turnuva 90 dk skorları ve 2020+ kulüp golcü/asist/dakika olayları (`kaynak=schochastics`) | **ODC-BY 1.0** — atıf: David Schoch, `schochastics/football-data` (Open Data Commons Attribution License) |
+| xgabora/Club-Football-Match-Data (`EloRatings.csv`, sabit commit `25882a58`) | 2020–2026 maç öncesi Club Elo tamamlaması (`matches.csv` `HomeElo`/`AwayElo`) | **MIT** — `xgabora/Club-Football-Match-Data-2000-2025` |
 
 Not: CC BY-SA kaynaklar (jfjelstul, Wikipedia) yalnız `kaynak` sütunuyla işaretli satırlardadır; bu satırları yeniden dağıtırken atıf ve aynı lisans gerekir.
 
