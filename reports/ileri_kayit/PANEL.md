@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-14T17:38:29+00:00.
-Maç öncesi tahmin 659, doğrulanmış sonuç 589.
+Son kayıt turu (UTC) 2026-12-14T18:38:14+00:00.
+Maç öncesi tahmin 659, doğrulanmış sonuç 590.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -21,13 +21,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-14 | Blackburn Rovers U21 – Norwich City U21 | MS 2 | 1.94 | 2.68 | +38.14% |
 | 2026-12-14 | FC Nordsjælland – Lyngby BK | MS 2 + KG Yok | 15.50 | 20.40 | +31.61% |
 | 2026-12-14 | Piast Gliwice – Zaglebie Lubin | Skor 1-4 | 63.00 | 81.00 | +28.57% |
 | 2026-12-14 | Piast Gliwice – Zaglebie Lubin | Skor 2-4 | 78.00 | 99.00 | +26.92% |
 | 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 3.5 Üst | 4.35 | 5.51 | +26.67% |
+| 2026-12-14 | Felgueiras 1932 – SC União Torreense | MS 2 + KG Yok | 3.99 | 5.05 | +26.57% |
+| 2026-12-14 | Felgueiras 1932 – SC União Torreense | MS 2 | 2.23 | 2.80 | +25.56% |
+| 2026-12-14 | Felgueiras 1932 – SC União Torreense | MS X + KG Yok | 4.59 | 5.74 | +25.05% |
+| 2026-12-14 | Blackburn Rovers U21 – Norwich City U21 | MS 1 | 2.20 | 1.65 | -25.00% |
 | 2026-12-14 | Piast Gliwice – Zaglebie Lubin | Skor 0-4 | 105.00 | 130.00 | +23.81% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | 6+ Gol | 4.37 | 5.33 | +21.97% |
-| 2026-12-14 | Piast Gliwice – Zaglebie Lubin | MS 2 + 4.5 Üst | 14.20 | 17.30 | +21.83% |
-| 2026-12-14 | FC Nordsjælland – Lyngby BK | MS 2 | 6.34 | 7.72 | +21.77% |
-| 2026-12-14 | FC Nordsjælland – Lyngby BK | MS 1 + KG Yok | 23.15 | 28.00 | +20.95% |
-| 2026-12-14 | FK Teplice – AC Sparta Praha | MS X + KG Var | 7.64 | 9.22 | +20.68% |
