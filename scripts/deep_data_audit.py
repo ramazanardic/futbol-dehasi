@@ -145,19 +145,28 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
     counts = dict.fromkeys(("source_played", "source_invalid", "unmatched_strict_key",
                             "conflicting_full_time", "matching_full_time",
                             "matching_full_time_missing_archive_half_time",
-                            "conflicting_half_time"), 0)
+                            "conflicting_half_time", "regular_score_from_final"), 0)
     with sqlite3.connect(path.resolve(strict=True).as_uri() + "?mode=ro", uri=True) as db:
         db.execute("PRAGMA query_only = ON")
         rows = db.execute("""
             SELECT m.local_date, h.name, a.name, m.home_goals_regular_time,
-                   m.away_goals_regular_time, m.home_goals_half_time, m.away_goals_half_time
+                   m.away_goals_regular_time, m.home_goals_half_time, m.away_goals_half_time,
+                   m.home_goals, m.away_goals, m.extra_time_played,
+                   m.shootout_home_goals, m.shootout_away_goals
             FROM matches m LEFT JOIN teams h ON h.team_id=m.home_team_id
             LEFT JOIN teams a ON a.team_id=m.away_team_id
             WHERE m.competition_code=? AND m.status='played'
         """, (code,))
-        for date, home, away, hg, ag, hh, ha in rows:
+        for date, home, away, hg, ag, hh, ha, final_h, final_a, extra, pen_h, pen_a in rows:
             counts["source_played"] += 1
             ft, ht = _score(hg, ag), _score(hh, ha)
+            # VDF 1 stores regular_time only when extra time was played.
+            # These five domestic league scopes have no extra-time fixtures.
+            # Never substitute a final score if extra time or shootout is indicated.
+            if hg is None and ag is None and extra in (None, 0) and pen_h is None and pen_a is None:
+                ft = _score(final_h, final_a)
+                if ft is not None:
+                    counts["regular_score_from_final"] += 1
             if not date or not _name(home) or not _name(away) or ft is None:
                 counts["source_invalid"] += 1
                 continue
