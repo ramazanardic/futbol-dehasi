@@ -248,3 +248,21 @@ def test_forward_fixture_scope_and_time():
     assert not fixtures([dict(r,kickoff_utc="2026-12-16T11:00:00Z")],now)
     assert not fixtures([dict(r,fetched_utc="2026-12-16T11:00:00Z")],now)
     assert not fixtures([r,dict(r,kickoff_utc="2026-12-16T21:00:00Z")],now)
+
+
+def test_backend_large_and_partial_batches_preserve_order():
+    import numpy as np
+    from quantfoot.models.timesfm_signal import TimesFMBackend
+
+    class Fake:
+        def forecast(self, *, horizon, inputs):
+            assert horizon == 1 and len(inputs) == 4
+            q = np.asarray([np.full((1,10), row[-1]) for row in inputs])
+            return q[:,:,0],q
+
+    backend=TimesFMBackend(context=64)
+    backend.model=Fake()
+    seq=[[float(i)]*8 for i in range(11)]
+    means,low,high=backend.forecast(seq)
+    assert list(means)==list(range(11))
+    assert list(low)==list(high)==list(means)
