@@ -250,6 +250,16 @@ def _pick(market: str, p: float, odds: float) -> Pick:
     return Pick(market, round(p, 4), odds, round(edge, 4), round(ham_pay(p, odds), 4))
 
 
+_EXCLUDED_MARKETS = {"1X", "12", "X2", "1-X", "1-2", "X-2", "Tek", "Çift", "İY Tek", "İY Çift", "2Y Tek", "2Y Çift"}
+
+
+def _disallowed_market(market: str) -> bool:
+    m = market.strip()
+    if m in _EXCLUDED_MARKETS or "Çifte" in m or "ÇŞ" in m or m.upper().startswith(("CS", "ÇŞ", "ÇS")):
+        return True
+    return False
+
+
 def select_picks(
     probabilities: Mapping[str, float],
     offered_odds: Mapping[str, float],
@@ -261,11 +271,11 @@ def select_picks(
     """The safest pick and the value picks among markets with a real offered price of at least ``min_odds``.
 
     ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
-    model's fair price is never used in its place. Double chance is never picked.
+    model's fair price is never used in its place. Double chance and odd/even are never picked.
     """
     candidates: list[tuple[str, float, float]] = []
     for market, odds in offered_odds.items():
-        if market not in probabilities or "Çifte" in market or market.upper().startswith("CS"):
+        if market not in probabilities or _disallowed_market(market):
             continue
         try:
             o, p = float(odds), float(probabilities[market])

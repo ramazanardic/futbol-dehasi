@@ -39,3 +39,31 @@ def test_legacy_separate_and_existing_report_job(tmp_path):
     assert out / "PIYASA.md" in write_reports(ledger, out)
     assert "PIYASA.md" in (out / "GENEL.md").read_text()
     assert not write_reports(ledger, out)
+
+
+def test_extended_markets_and_outcome_settlement():
+    from quantfoot.evaluation import ileri_kayit as ik
+
+    assert ik.outcome("KG Var", [2, 1], [1, 0]) is True
+    assert ik.outcome("Ev 2.5 Üst", [3, 0], [1, 0]) is True
+    assert ik.outcome("2-3 Gol", [2, 1], [1, 0]) is True
+    assert ik.outcome("En Çok Gol 2Y", [2, 1], [1, 0]) is True
+    assert ik.outcome("MS 1 + KG Var", [2, 1], [1, 0]) is True
+    assert ik.outcome("2.5 Üst + KG Yok", [2, 1], [1, 0]) is False
+    base = {
+        "id": "b",
+        "kickoff_utc": "2026-12-12T12:00Z",
+        "model_fiyat_utc": "2026-12-12T10:00Z",
+        "model_ou25_kullanildi": True,
+        "model_ou25_utc": "2026-12-12T10:00Z",
+        "bulten_gozlem_utc": "2026-12-12T10:10Z",
+        "kayit_utc": "2026-12-12T10:12Z",
+        "kiyas_utc": "2026-12-12T10:12Z",
+        "motor_p": {"KG Var": 0.6, "KG Yok": 0.4, "0-1 Gol": 0.25, "2-3 Gol": 0.45, "4-5 Gol": 0.25, "6+ Gol": 0.05},
+        "oranlar": {"KG Var": 1.60, "KG Yok": 2.20, "0-1 Gol": 3.5, "2-3 Gol": 2.0, "4-5 Gol": 3.5, "6+ Gol": 15.0},
+    }
+    res = summarize([base], [{"id": "b", "kickoff_utc": base["kickoff_utc"], "ft": [2, 1], "ht": [1, 0]}])
+    assert res["KG"]["dogrulanmis"]["motor"]["n"] == 1
+    assert res["KG"]["dogrulanmis"]["motor"]["isabet"] == 1
+    assert res["Gol Aralığı"]["dogrulanmis"]["motor"]["n"] == 1
+    assert res["Gol Aralığı"]["dogrulanmis"]["motor"]["isabet"] == 1

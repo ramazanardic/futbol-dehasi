@@ -13,7 +13,9 @@ Families 1-14 and the goal part of 20 come from the coherent joint goal tensor
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Mapping
+
+import numpy as np
 
 from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution, league_baseline
 from quantfoot.markets.goal_markets import price_asian_markets, price_goal_markets
@@ -22,32 +24,54 @@ from quantfoot.markets.omni_markets import OmniMarketBundle, compute_omni_market
 from quantfoot.markets.player_markets import PlayerProfile, price_player_markets
 
 
-def build_market_book(
-    mu_home: float,
-    mu_away: float,
-    league: str | None = None,
+def _assemble_book(
+    joint: np.ndarray,
+    *,
     division: str | None = None,
     corners: tuple[float, float] | None = None,
     yellows: tuple[float, float] | None = None,
     reds: tuple[float, float] | None = None,
     players: list[PlayerProfile] | None = None,
-    bundle: OmniMarketBundle | None = None,
+    calibrated_corner_card: Mapping[str, float] | None = None,
 ) -> dict[str, Any]:
-    """Price every market family. `league` selects goal regimes, `division` corner/card baselines."""
-    bundle = bundle or compute_omni_markets(mu_home, mu_away, league=league)
-    joint = bundle.joint
     goals = price_goal_markets(joint)
     asian = price_asian_markets(joint)
     timing = GoalTimingModel.from_joint(joint)
     t_mk = timing.markets()
 
     base = league_baseline(division)
-    c_h, c_a = corners if corners is not None else (base[0], base[1])
+    if corners is not None:
+        c_h, c_a = corners
+    elif calibrated_corner_card and calibrated_corner_card.get("Beklenen korner") is not None:
+        tot_c = float(calibrated_corner_card["Beklenen korner"])
+        share_h = base[0] / max(1e-6, base[0] + base[1])
+        c_h, c_a = tot_c * share_h, tot_c * (1.0 - share_h)
+    else:
+        c_h, c_a = base[0], base[1]
     corner_dist = CornerDistribution.from_expectations(c_h, c_a, division)
-    y_h, y_a = yellows if yellows is not None else (base[4], base[5])
+
+    if yellows is not None:
+        y_h, y_a = yellows
+    elif calibrated_corner_card and calibrated_corner_card.get("Beklenen kart") is not None:
+        tot_y = float(calibrated_corner_card["Beklenen kart"])
+        share_y = base[4] / max(1e-6, base[4] + base[5])
+        y_h, y_a = tot_y * share_y, tot_y * (1.0 - share_y)
+    else:
+        y_h, y_a = base[4], base[5]
     r_h, r_a = reds if reds is not None else (base[7] * y_h / base[4], base[8] * y_a / base[5])
     card_dist = CardDistribution.from_expectations(y_h, y_a, r_h, r_a, base[6])
     card_factor = (y_h + y_a) / (base[4] + base[5])
+
+    corner_mkts = {k: v for fam in corner_dist.markets().values() for k, v in fam.items()}
+    card_mkts = {k: v for fam in card_dist.markets().values() for k, v in fam.items()}
+    if calibrated_corner_card:
+        for k, v in calibrated_corner_card.items():
+            if not isinstance(v, (int, float)) or k.startswith("Beklenen"):
+                continue
+            if k.startswith(("Korner", "Ev Korner", "Dep Korner")):
+                corner_mkts[k] = float(v)
+            elif k.startswith(("Kart", "Ev Kart", "Dep Kart")):
+                card_mkts[k] = float(v)
 
     first_half = {k: v for k, v in goals["İlk Yarı"].items()}
     book: dict[str, Any] = {
@@ -68,8 +92,8 @@ def build_market_book(
         "14. Takım Golleri": goals["Takım Golleri"],
         "15. Gol Zamanı": {**t_mk["İlk Golü Atan Takım"], **t_mk["Son Golü Atan Takım"], **t_mk["İlk Gol Dakikası"],
                            **t_mk["Son Gol Dakikası"], **t_mk["Gol Dakikası Aralığı"], **goals["En Çok Gol Olan Yarı"]},
-        "18. Korner": {k: v for fam in corner_dist.markets().values() for k, v in fam.items()},
-        "19. Kart": {k: v for fam in card_dist.markets().values() for k, v in fam.items()},
+        "18. Korner": corner_mkts,
+        "19. Kart": card_mkts,
         "20. Kombine": goals["Kombine"],
     }
     if players:
@@ -81,3 +105,123 @@ def build_market_book(
             book["19. Kart"].update({f"{n}: Kart Görür": row["Kart Görür"] for n, row in pm.items() if "Kart Görür" in row})
     book["_modeller"] = {"joint": joint, "timing": timing, "corners": corner_dist, "cards": card_dist}
     return book
+
+
+def build_market_book(
+    mu_home: float,
+    mu_away: float,
+    league: str | None = None,
+    division: str | None = None,
+    corners: tuple[float, float] | None = None,
+    yellows: tuple[float, float] | None = None,
+    reds: tuple[float, float] | None = None,
+    players: list[PlayerProfile] | None = None,
+    bundle: OmniMarketBundle | None = None,
+    calibrated_corner_card: Mapping[str, float] | None = None,
+) -> dict[str, Any]:
+    """Price every market family. `league` selects goal regimes, `division` corner/card baselines."""
+    bundle = bundle or compute_omni_markets(mu_home, mu_away, league=league)
+    return _assemble_book(
+        bundle.joint,
+        division=division,
+        corners=corners,
+        yellows=yellows,
+        reds=reds,
+        players=players,
+        calibrated_corner_card=calibrated_corner_card,
+    )
+
+
+def build_market_book_from_joint(
+    joint_h1_a1_h2_a2: np.ndarray,
+    *,
+    division: str | None = None,
+    corners: tuple[float, float] | None = None,
+    yellows: tuple[float, float] | None = None,
+    reds: tuple[float, float] | None = None,
+    players: list[PlayerProfile] | None = None,
+    calibrated_corner_card: Mapping[str, float] | None = None,
+) -> dict[str, Any]:
+    """Price all 20 families directly from a pre-computed 4-D joint distribution J[h1, a1, h2, a2]."""
+    j = np.asarray(joint_h1_a1_h2_a2, dtype=float)
+    if j.ndim != 4 or j.sum() <= 0:
+        raise ValueError("joint_h1_a1_h2_a2 must be a 4-D positive array.")
+    j = j / j.sum()
+    return _assemble_book(
+        j,
+        division=division,
+        corners=corners,
+        yellows=yellows,
+        reds=reds,
+        players=players,
+        calibrated_corner_card=calibrated_corner_card,
+    )
+
+
+def _to_nesine_label(label: str) -> str:
+    if label == "MS 0":
+        return "MS X"
+    if label == "İY 0":
+        return "İY X"
+    if label == "2Y 0":
+        return "2Y X"
+    if label.startswith("Hnd(") and label.endswith(") 0"):
+        return label[:-1] + "X"
+    if " & " in label:
+        parts = [_to_nesine_label(p.strip()) for p in label.split(" & ")]
+        return " + ".join(parts)
+    return label
+
+
+def flatten_nesine_goals(book: Mapping[str, Any]) -> dict[str, float]:
+    """Extract Nesine-labelled goal/half/combo probabilities from MarketBook (excludes Çifte Şans & Tek/Çift)."""
+    out: dict[str, float] = {}
+    families = (
+        "1. Maç Sonucu",
+        "4. Alt/Üst",
+        "5. Toplam Gol Aralığı",
+        "7. Karşılıklı Gol",
+        "8. Avrupa Handikabı",
+        "10. Doğru Skor",
+        "11. İlk Yarı",
+        "12. İkinci Yarı",
+        "13. İY/MS",
+        "14. Takım Golleri",
+        "15. Gol Zamanı",
+        "20. Kombine",
+    )
+    for fam in families:
+        block = book.get(fam) or {}
+        for k, v in block.items():
+            if not isinstance(v, (int, float)) or "ÇŞ" in k or "Çifte" in k:
+                continue
+            out[_to_nesine_label(k)] = float(v)
+    return out
+
+
+def summarize_market_book(book: Mapping[str, Any], *, nesine_odds: Mapping[str, float] | None = None) -> dict[str, Any]:
+    """Summarize calculated families, option counts and Nesine overlap without breaking AGENTS.md rules."""
+    families = {}
+    total_options = 0
+    for k, v in book.items():
+        if k.startswith("_") or not isinstance(v, Mapping):
+            continue
+        families[k] = len(v)
+        total_options += len(v)
+    nesine_flat = flatten_nesine_goals(book)
+    if "18. Korner" in book:
+        for ck, cv in book["18. Korner"].items():
+            if isinstance(cv, (int, float)):
+                nesine_flat[ck] = float(cv)
+    matched = [k for k in (nesine_odds or {}) if k in nesine_flat]
+    return {
+        "aile_sayisi": len(families),
+        "toplam_secenek": total_options,
+        "aileler": families,
+        "nesine_eslesen_sayisi": len(matched),
+        "haric_tutulan_politikalar": {
+            "2. Çifte Şans": "AGENTS.md yasağı (tercih dışı)",
+            "16. Golcü": "Oyuncu kadro/keskin piyasa verisi yok" if "16. Golcü" not in book else "kadro girdisiyle hesaplandı",
+            "17. Oyuncu Özel": "Oyuncu kadro/keskin piyasa verisi yok" if "17. Oyuncu Özel" not in book else "kadro girdisiyle hesaplandı",
+        },
+    }

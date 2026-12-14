@@ -332,6 +332,19 @@ def score_grid(sharp_1x2_odds: Sequence[float], sharp_ou25_odds: Sequence[float]
     return apply_score_factors(grid, prm.score_factors)
 
 
+def predict_from_grid(grid: np.ndarray, *, division: str | None = None, params: YariParams | None = None,
+                      apply_factors: bool = False) -> dict[str, float]:
+    """Herhangi bir (N, N) maç sonu skor tablosundan (Kapanış veya İlk Motor) tüm yarı pazarlarının olasılıkları."""
+    g = np.asarray(grid, dtype=float)
+    if g.shape != (N, N) or not np.isfinite(g).all() or g.sum() <= 0:
+        raise ValueError("Score grid must be a positive finite (N, N) matrix.")
+    g = g / g.sum()
+    prm = params if params is not None else load_params()
+    if apply_factors:
+        g = apply_score_factors(g, prm.score_factors)
+    return half_markets(joint(g, prm.table(division)))
+
+
 def predict_from_odds(sharp_1x2_odds: Sequence[float], sharp_ou25_odds: Sequence[float] | None = None, *,
                       division: str | None = None, params: YariParams | None = None) -> dict[str, float]:
     """Tek maç: keskin (Pinnacle) 1X2 ve varsa 2.5 Alt/Üst fiyatından tüm yarı pazarlarının adil olasılıkları.

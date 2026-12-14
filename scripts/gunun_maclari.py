@@ -128,9 +128,11 @@ class Match:
     books_x12: dict[str, list[float]] = field(default_factory=dict)
     fetched_utc: str | None = None
     sources: list[str] = field(default_factory=list)
+    ou25_source: str | None = None
     kapanis: dict[str, float] = field(default_factory=dict)
     yari: dict[str, float] = field(default_factory=dict)
     korner_kart: dict[str, float] = field(default_factory=dict)
+    pazar_kitabi: dict[str, Any] = field(default_factory=dict)
     oran_kaymasi: dict[str, Any] = field(default_factory=dict)
     eksikler: dict[str, Any] = field(default_factory=dict)
     nesine: dict[str, float] = field(default_factory=dict)
@@ -329,13 +331,15 @@ def st_mac_listesi(ctx: Ctx) -> str:
         day_refs.append(ref)
     for g in group_references(day_refs):
         head = head_of(g, ctx.now)
-        ou = _ou25(goal_ref(g, ctx.now))
+        gref = goal_ref(g, ctx.now)
+        ou = _ou25(gref)
         league = next((_fd_league(r.get("league")) for r in g if _fd_league(r.get("league"))), None)
         books = next((r.get("books_x12") for r in g if r.get("books_x12")), {}) or {}
         ctx.matches.append(Match(
             home=str(head["home"]), away=str(head["away"]), kickoff_utc=str(head["kickoff_utc"]), league=league,
             source=str(head.get("source") or "?"), x12=[float(x) for x in head["x12"]], ou25=ou, books_x12=books,
-            fetched_utc=head.get("fetched_utc"), sources=sorted({str(r.get("source")) for r in g})))
+            fetched_utc=head.get("fetched_utc"), sources=sorted({str(r.get("source")) for r in g}),
+            ou25_source=str(gref.get("source") or "?") if ou else None))
     ctx.matches.sort(key=lambda m: (m.ko, m.home))
     if ctx.args.en_fazla:
         ctx.matches = ctx.matches[: ctx.args.en_fazla]
@@ -446,21 +450,47 @@ def st_kapanis(ctx: Ctx) -> str:
     return f"{n} maç (2.5 fiyatı olmayan {no_ou}: yalnız MS; gol pazarları gösterilmez)"
 
 
+def _half_joint_to_h1_h2(j):
+    """Yarı Motoru [fh, fa, h1, a1] tensörünü MarketBook/GoalGrid [h1, a1, h2, a2] eksenine çevirir."""
+    import numpy as np
+
+    fh, fa, h1, a1 = np.nonzero(j)
+    valid = (fh >= h1) & (fa >= a1)
+    fh, fa, h1, a1 = (x[valid] for x in (fh, fa, h1, a1))
+    out = np.zeros_like(j)
+    out[h1, a1, fh - h1, fa - a1] = j[fh, fa, h1, a1]
+    return out
+
+
 def st_yari(ctx: Ctx) -> str:
     _need_matches(ctx)
+    from quantfoot.markets.market_book import build_market_book_from_joint, flatten_nesine_goals, summarize_market_book
     from quantfoot.models import yari_motoru as ym
 
     params = ym.load_params()
+    joint_map = ctx.extra.setdefault("joint_by_key", {})
     n = low = 0
     for m in ctx.matches:
         try:
             grid = ym.score_grid(m.x12, m.ou25, params)
-            half = ym.half_markets(ym.joint(grid, params.table(m.league)))
+            joint_fh = ym.joint(grid, params.table(m.league))
+            half = ym.half_markets(joint_fh)
         except ValueError as exc:
             m.notlar.append(f"Yarı Motoru: {exc}")
             continue
         m.yari = _result_only(half, m.ou25)
         m.skorlar = score_predictions(grid, half, has_goal_price=m.ou25 is not None)
+        if m.ou25 is not None:
+            j_h1 = _half_joint_to_h1_h2(joint_fh)
+            joint_map[m.key] = j_h1
+            book = build_market_book_from_joint(j_h1, division=m.league)
+            extra = flatten_nesine_goals(book)
+            for k, v in extra.items():
+                if k.startswith(("İY", "2Y", "İki Yarıda", "En Çok Gol")):
+                    m.yari.setdefault(k, v)
+                else:
+                    m.kapanis.setdefault(k, v)
+            m.pazar_kitabi = summarize_market_book(book)
         n += 1
         low += m.ou25 is None
     note = f"{n} maç; skor tahmini {n} maç"
@@ -534,6 +564,13 @@ def st_deger(ctx: Ctx) -> str:
         m.nesine = {NESINE_TO_MOTOR[k]: v for k, v in (best.get("odds") or {}).items() if k in NESINE_TO_MOTOR}
         m.nesine_yari = {k: float(v) for k, v in (best.get("yari_odds") or {}).items()}
         m.nesine_ek = {k: float(v) for k, v in (best.get("ek_odds") or {}).items()}
+        if m.pazar_kitabi and m.key in (ctx.extra.get("joint_by_key") or {}):
+            from quantfoot.markets.market_book import build_market_book_from_joint, summarize_market_book
+
+            nes_all = {**m.nesine, **m.nesine_yari, **m.nesine_ek}
+            if nes_all:
+                book = build_market_book_from_joint(ctx.extra["joint_by_key"][m.key], division=m.league)
+                m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all)
         if m.kapanis and m.nesine:
             picks = select_picks(m.kapanis, m.nesine, min_odds=MIN_ODDS)
             m.tercih = {"en_guvenli": asdict(picks["en_guvenli"]) if picks["en_guvenli"] else None,
@@ -563,7 +600,7 @@ def st_deger(ctx: Ctx) -> str:
 def st_ilk_motor(ctx: Ctx) -> str:
     """Her uygun Nesine maçını diğer motorların fiyatından bağımsız tara."""
     from ileri_kayit import _pair_bulten
-    from quantfoot.data.engine_archive import compare, estimate, history, resolve
+    from quantfoot.data.engine_archive import compare, compare_halves, estimate_with_halves, history, resolve
     from quantfoot.data.oto_arastirma import load_elo_map
 
     bulten = ctx.extra.get("ilk_bulten", ctx.extra.get("bulten")) or []
@@ -605,7 +642,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
             continue
         div, h, a = pair
         group = groups[div]
-        probs = estimate(group, h, a, ctx.day, elo)
+        probs, first_halves = estimate_with_halves(group, h, a, ctx.day, elo, division=div)
         odds = {NESINE_TO_MOTOR.get(k, k): v for k, v in
                 {**b.get("odds", {}), **b.get("ek_odds", {}), **b.get("yari_odds", {})}.items()}
         matches = linked.get(str(b["code"]), [])
@@ -619,10 +656,15 @@ def st_ilk_motor(ctx: Ctx) -> str:
         old = (ctx.day - latest).days > 90
         rows.append(dict(base, arsiv=[div, h, a], son_veri=str(latest), eski_arsiv=old,
                          olasiliklar={k: round(v, 5) for k, v in probs.items()},
-                         nesine={k: v for k, v in odds.items() if k in probs},
+                         ilk_yari_olasiliklar={k: round(v, 5) for k, v in first_halves.items() if k in odds},
+                         nesine={k: v for k, v in odds.items() if k in probs or k in first_halves},
                          karsilastirma={} if old else compare(probs, closing, odds),
+                         yari_karsilastirma={} if old else compare_halves(first_halves, halves, odds),
                          yari_ayri={k: round(v, 5) for k, v in halves.items() if k in odds},
-                         eslesme="çoklu" if len(matches)>1 else "güncel" if fresh else "fiyat yok/eski"))
+                         veri_kaynagi={"motor": "İlk Motor", "girdi": "yerel_mac_arsivi", "lig_kodu": div,
+                                       "son_veri": str(latest), "elo_kullanildi": bool(elo),
+                                       "bagimsiz_oy_grubu": "istatistik"},
+                         eslesme="çoklu" if len(matches) > 1 else "güncel" if fresh else "fiyat yok/eski"))
     ctx.extra["ilk_motor_maclar"] = rows
     ctx.extra["ilk_motor_atlanan"] = skipped
     return f"{len(rows)}/{len(candidates)} Nesine maçı hesaplandı, {len(skipped)} eksik eşleşme"
@@ -647,12 +689,16 @@ def st_korner_kart(ctx: Ctx) -> str:
     import pandas as pd
 
     from quantfoot.markets import korner_kart_piyasa as kk
+    from quantfoot.markets.market_book import build_market_book_from_joint, summarize_market_book
+    from quantfoot.models.kapanis_motoru import select_picks
+    from quantfoot.models.yari_motoru import YARI_MIN_EDGE
 
     df = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, parse_dates=["MatchDate"])
     d = kk.prepare(df[df.MatchDate >= "2018-07-01"].dropna(subset=["FTHome"]))
     state = kk.team_state(d)
     last_div = dict(zip(d.HomeTeam, d.Division)) | dict(zip(d.AwayTeam, d.Division))
     model = kk.load()
+    joint_map = ctx.extra.get("joint_by_key") or {}
     n, unknown = 0, 0
     for m in ctx.matches:
         h = best_team(m.home, state["teams"])
@@ -664,6 +710,16 @@ def st_korner_kart(ctx: Ctx) -> str:
         row = kk.live_row(state, h, a, div, m.x12, m.ou25)
         probs = model.line_probs(row).iloc[0].to_dict()
         m.korner_kart = {k: float(v) for k, v in probs.items()}
+        if m.key in joint_map:
+            book = build_market_book_from_joint(joint_map[m.key], division=m.league,
+                                                calibrated_corner_card=m.korner_kart)
+            nes_all = {**m.nesine, **m.nesine_yari, **m.nesine_ek}
+            m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all or None)
+        if m.nesine_ek:
+            kpicks = select_picks(m.korner_kart, m.nesine_ek, min_odds=MIN_ODDS, min_edge=YARI_MIN_EDGE)
+            if kpicks["degerli"]:
+                seen = {c["market"] for c in m.model_adaylari}
+                m.model_adaylari = (m.model_adaylari + [asdict(p) for p in kpicks["degerli"] if p.market not in seen])[:6]
         n += 1
     return f"{n} maç (arşivde takımı bulunmayan {unknown})"
 
@@ -952,18 +1008,28 @@ def _market_row(probs: dict[str, float], names: tuple[str, ...]) -> str:
 
 def report_match(match, now):
     """Only the filtered value list is actionable. Keep the legacy comparison field for readers."""
-    from quantfoot.models.kapanis_motoru import MIN_EDGE, MAX_EDGE
+    from quantfoot.models.kapanis_motoru import MIN_EDGE, MAX_EDGE, _disallowed_market
     from quantfoot.models.yari_motoru import YARI_MIN_EDGE
 
     row = asdict(match)
     age = match.price_age_h(now)
     fresh = age is not None and 0 <= age <= TAZE_FIYAT_SA
     approved = [p for p in row["tercih"].get("degerli", []) if fresh and p["odds"] >= MIN_ODDS
+                and not _disallowed_market(p["market"])
                 and (YARI_MIN_EDGE if p["market"].startswith(("İY", "2Y")) else MIN_EDGE)
                 <= p["edge"] < MAX_EDGE]
     row["onayli_secimler"] = approved
     row["karar"] = "DEĞER" if approved else "PAS"
     row["fiyat_taze"] = fresh
+    row["veri_kaynaklari"] = {
+        "kapanis": {"motor": "Kapanış Motoru", "girdi": "keskin_piyasa", "kaynak": match.source,
+                    "ou25_kaynak": match.ou25_source, "fetched_utc": match.fetched_utc,
+                    "bagimsiz_oy_grubu": "piyasa"},
+        "yari": {"motor": "Yarı Motoru", "girdi": "kapanis_skor_tablosu", "ust_motor": "Kapanış Motoru",
+                 "bagimsiz_oy_grubu": "piyasa", "bagimsiz_uc_motor_onayi_sayilir_mi": False},
+        "korner_kart": {"motor": "Korner/Kart LightGBM v2", "girdi": "takim_formu_ve_keskin_oran",
+                        "etiket": "Model tahmini", "resmi_kasa_onayi": False},
+    }
     return row
 
 
@@ -1112,6 +1178,13 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
 def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
     out = out_dir(ctx)
     out.mkdir(parents=True, exist_ok=True)
+    if "ilk_bulten" in ctx.extra:
+        from dataclasses import replace
+        from ileri_kayit import _pair_bulten
+        bulletin = [b for b in ctx.extra["ilk_bulten"] if not excluded(b) and
+                    any(b.get(k) for k in ("odds", "ek_odds", "yari_odds"))]
+        ctx = replace(ctx, matches=[m for m in ctx.matches if _pair_bulten(
+            {"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulletin)])
     if ctx.matches:
         rpath = research_path(ctx)
         old = None
@@ -1125,13 +1198,6 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
             if old is None or len(tpl["maclar"]) != len(old.get("maclar") or []):
                 rpath.parent.mkdir(parents=True, exist_ok=True)
                 rpath.write_text(json.dumps(tpl, ensure_ascii=False, indent=1), encoding="utf-8")
-    if "ilk_bulten" in ctx.extra:
-        from dataclasses import replace
-        from ileri_kayit import _pair_bulten
-        bulletin = [b for b in ctx.extra["ilk_bulten"] if not excluded(b) and
-                    any(b.get(k) for k in ("odds", "ek_odds", "yari_odds"))]
-        ctx = replace(ctx, matches=[m for m in ctx.matches if _pair_bulten(
-            {"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulletin)])
     (out / "rapor.md").write_text(render(ctx, stages), encoding="utf-8")
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],

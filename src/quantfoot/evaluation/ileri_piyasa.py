@@ -10,10 +10,29 @@ from quantfoot.evaluation import ileri_kayit as IK
 
 MARKETS = {
     "MS": ("MS 1", "MS X", "MS 2"),
+    "1.5": ("1.5 Üst", "1.5 Alt"),
     "2.5": ("2.5 Üst", "2.5 Alt"),
+    "3.5": ("3.5 Üst", "3.5 Alt"),
+    "4.5": ("4.5 Üst", "4.5 Alt"),
+    "KG": ("KG Var", "KG Yok"),
     "İY": ("İY 1", "İY X", "İY 2"),
     "2Y": ("2Y 1", "2Y X", "2Y 2"),
     "İY/MS": tuple(f"İY/MS {k}" for k in IK.HTFT),
+    "İY 1.5": ("İY 1.5 Üst", "İY 1.5 Alt"),
+    "2Y 1.5": ("2Y 1.5 Üst", "2Y 1.5 Alt"),
+    "Ev 1.5": ("Ev 1.5 Üst", "Ev 1.5 Alt"),
+    "Dep 1.5": ("Dep 1.5 Üst", "Dep 1.5 Alt"),
+    "İY KG": ("İY KG Var", "İY KG Yok"),
+    "2Y KG": ("2Y KG Var", "2Y KG Yok"),
+    "Gol Aralığı": ("0-1 Gol", "2-3 Gol", "4-5 Gol", "6+ Gol"),
+    "En Çok Gol Yarı": ("En Çok Gol 1Y", "En Çok Gol Eşit", "En Çok Gol 2Y"),
+    "MS & 2.5": ("MS 1 + 2.5 Alt", "MS X + 2.5 Alt", "MS 2 + 2.5 Alt",
+                 "MS 1 + 2.5 Üst", "MS X + 2.5 Üst", "MS 2 + 2.5 Üst"),
+    "MS & KG": ("MS 1 + KG Var", "MS X + KG Var", "MS 2 + KG Var",
+                "MS 1 + KG Yok", "MS X + KG Yok", "MS 2 + KG Yok"),
+    "2.5 & KG": ("2.5 Alt + KG Var", "2.5 Üst + KG Var", "2.5 Alt + KG Yok", "2.5 Üst + KG Yok"),
+    "Hnd(-1)": ("Hnd(-1) 1", "Hnd(-1) X", "Hnd(-1) 2"),
+    "Hnd(+1)": ("Hnd(+1) 1", "Hnd(+1) X", "Hnd(+1) 2"),
 }
 
 

@@ -14,7 +14,11 @@ Maç kümeleri kesişir. İlk Motor'un olumlu sonuçları MS 1 ve MS 2'de, kart 
 
 ## Yöntem
 
-Haftalık güncelleme komutu `python scripts/motor_kor_test.py --kanit`. [Güncel karşılaştırmalar](../reports/research/motor_kor_test/kanit.csv) ve [Nesine sonuçları](../reports/research/motor_kor_test/nesine_130.csv) her çalışmada yeniden hesaplanır. Bu sayfadaki sayılar ilk ölçüme aittir.
+Haftalık güncelleme komutu `python scripts/motor_kor_test.py --kanit`. [Güncel karşılaştırmalar](../reports/research/motor_kor_test/kanit.csv), [Nesine sonuçları](../reports/research/motor_kor_test/nesine_130.csv), [10 ölçütlü detaylı motor metrikleri](../reports/research/motor_kor_test/detay_metrikler.csv), [A–F oran bantları](../reports/research/motor_kor_test/oran_gruplari_af.csv), [hata korelasyonları](../reports/research/motor_kor_test/hata_korelasyonu.csv) ve [veri hata günlüğü](../reports/research/motor_kor_test/nesine_hatalar.json) her çalışmada yeniden hesaplanır. Bu sayfadaki sayılar ilk ölçüme aittir.
+
+* Her motor için `detay_metrikler.csv` içinde 10 ölçüt (İsabet oranı, seçili/pasif ROI, Brier Score, Log Loss, RPS, ECE kalibrasyon hatası, canlı ileri CLV, Maksimum düşüş, örneklem büyüklüğü ve %95 Brier güven aralığı) 2025/26 ve 2026/27 sezonları için ayrı ayrı raporlanır; ayrıca Yarı Motoru'nun piyasa tablosundan bağımsız İlk Motor istatistiksel tablosuyla üretilen çıktısı (`Yarı Motoru (İstatistik)`) ile `Yarı Motoru (Piyasa)` ayrı ölçülür ve motorlar arası `(p - y)` hata korelasyonu `hata_korelasyonu.csv` dosyasına yazılır.
+* `oran_gruplari_af.csv` 1,30+ teklifleri altı oran grubunda (`A: 1.30–1.49`, `B: 1.50–1.69`, `C: 1.70–1.99`, `D: 2.00–2.49`, `E: 2.50–2.99`, `F: 3.00+`) sezonlara göre ayrı değerlendirir.
+* `nesine_hatalar.json` ise `nesine_kod` (`int`/`str` standartlaştırılmış) tekilleştirme sonrasında bozuk tarih veya JSON satırı nedeniyle atlanan kayıtların dökümünü tutar.
 
 * Tam maç karşılaştırmasında her sonuç ayrı bir ikili hedeftir. Aynı maçlarda Betfair Exchange'in maç öncesi 1,30 ve üzeri fiyatları kullanılır. Basit piyasa referansı ters oranların toplamlarına bölünmesidir. Kapanış Motoru aynı fiyatlara kendi marj düzeltmesini uygular. İlk Motor'un tarihsel hesabında bugünkü Elo kullanılmaz. [Önceki testin kapsamı](MOTOR_KARSILASTIRMA.md).
 * Devre sonuçlarında üç sınıf birlikte değerlendirilir. İkinci yarıda sadece devre sonrasındaki goller sayılır. Basit binom modeli aynı maç önü gol tablosunu sabit payla ikiye böler. Yarı modelinin parametreleri sezon öncesine kadar eğitilir.

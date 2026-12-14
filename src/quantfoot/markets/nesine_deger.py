@@ -131,6 +131,9 @@ def parse_prebulten(payload: Mapping[str, Any], include_closed: bool = False) ->
     out = []
     ligler = league_names(payload)
     for e in ((payload or {}).get("sg") or {}).get("EA") or []:
+        league_name = e.get("LN") or ligler.get(str(e.get("LC")))
+        if isinstance(league_name, str) and ("Haftalık Bahisler" in league_name or "Özel Bahisler" in league_name):
+            continue
         if e.get("TYPE") not in (1, None) or excluded(e) or excluded({"league": ligler.get(str(e.get("LC")))}):
             continue
         odds: dict[str, float] = {}
@@ -181,40 +184,72 @@ def _sov_float(val: Any) -> float | None:
     return v if math.isfinite(v) else None
 
 
-def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
-    """Nesine bülteninden AGENTS.md varsayılan ek pazarları (KG, 2Y, 1.5/3.5/4.5, takım golü, kombine).
+def _valid_pair(oc: Mapping[Any, float | None], min_margin: float = 0.99, max_margin: float = 1.35) -> bool:
+    o1, o2 = oc.get(1), oc.get(2)
+    if not (o1 and o2):
+        return False
+    total = (1.0 / float(o1)) + (1.0 / float(o2))
+    return min_margin <= total <= max_margin
 
-    Çifte Şans (``MTID=3, 8, 10``) kurallar gereği hiçbir zaman dahil edilmez.
+
+def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
+    """Nesine bülteninden AGENTS.md varsayılan ek pazarları (KG, 2Y, 0.5–4.5, takım golü, gol aralığı, kombine).
+
+    Çifte Şans (``MTID=3, 8, 10``) ve Tek/Çift (``MTID=49, 450``) tercih kapsamına hiçbir zaman dahil edilmez.
     """
     out: dict[str, float] = {}
     for m in markets:
         if "MS" in m and str(m.get("MS")) not in ("1",):
             continue
         mtid = m.get("MTID")
-        if mtid in (3, 8, 10):
+        if mtid in (3, 8, 10, 49, 450):
             continue
         oc = {o.get("N"): _odd(o.get("O")) for o in m.get("OCA") or []}
         sov = _sov_float(m.get("SOV"))
         if mtid == 9 and all(oc.get(n) for n in (1, 2, 3)):
             out.update({"2Y 1": oc[1], "2Y X": oc[2], "2Y 2": oc[3]})  # type: ignore[dict-item]
-        elif mtid == 11 and oc.get(1) and oc.get(2):
+        elif mtid == 207 and sov in (None, 0.5) and _valid_pair(oc):
+            out.update({"0.5 Alt": oc[1], "0.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 11 and _valid_pair(oc):
             out.update({"1.5 Alt": oc[1], "1.5 Üst": oc[2]})  # type: ignore[dict-item]
-        elif mtid == 13 and oc.get(1) and oc.get(2):
+        elif mtid == 13 and _valid_pair(oc):
             out.update({"3.5 Alt": oc[1], "3.5 Üst": oc[2]})  # type: ignore[dict-item]
-        elif (mtid == 581 or (mtid == 155 and sov == 4.5)) and oc.get(1) and oc.get(2):
+        elif (mtid == 581 or (mtid == 155 and sov == 4.5)) and _valid_pair(oc):
             out.update({"4.5 Alt": oc[1], "4.5 Üst": oc[2]})  # type: ignore[dict-item]
-        elif mtid == 155 and sov in (1.5, 3.5) and oc.get(1) and oc.get(2):
+        elif mtid == 155 and sov in (0.5, 1.5, 3.5) and _valid_pair(oc):
             out.update({f"{sov:g} Alt": oc[1], f"{sov:g} Üst": oc[2]})  # type: ignore[dict-item]
-        elif mtid in (14, 70) and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+        elif mtid in (69, 209) and sov in (None, 0.5) and _valid_pair(oc):
+            out.update({"İY 0.5 Alt": oc[1], "İY 0.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid in (14, 70) and sov in (None, 1.5) and _valid_pair(oc):
             out.update({"İY 1.5 Alt": oc[1], "İY 1.5 Üst": oc[2]})  # type: ignore[dict-item]
-        elif mtid == 281 and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+        elif mtid in (15, 71) and sov in (None, 2.5) and _valid_pair(oc):
+            out.update({"İY 2.5 Alt": oc[1], "İY 2.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 281 and sov in (None, 1.5) and _valid_pair(oc):
             out.update({"2Y 1.5 Alt": oc[1], "2Y 1.5 Üst": oc[2]})  # type: ignore[dict-item]
-        elif mtid == 20 and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+        elif mtid == 212 and sov in (None, 0.5) and _valid_pair(oc):
+            out.update({"Ev 0.5 Alt": oc[1], "Ev 0.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 256 and sov in (None, 0.5) and _valid_pair(oc):
+            out.update({"Dep 0.5 Alt": oc[1], "Dep 0.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 20 and sov in (None, 1.5) and _valid_pair(oc):
             out.update({"Ev 1.5 Alt": oc[1], "Ev 1.5 Üst": oc[2]})  # type: ignore[dict-item]
-        elif mtid == 29 and sov in (None, 1.5) and oc.get(1) and oc.get(2):
+        elif mtid in (29, 86) and sov in (None, 1.5) and _valid_pair(oc):
             out.update({"Dep 1.5 Alt": oc[1], "Dep 1.5 Üst": oc[2]})  # type: ignore[dict-item]
-        elif mtid in (38, 287, 359, 368) and oc.get(1) and oc.get(2):
+        elif mtid == 326 and sov in (None, 2.5) and _valid_pair(oc):
+            out.update({"Ev 2.5 Alt": oc[1], "Ev 2.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 328 and sov in (None, 2.5) and _valid_pair(oc):
+            out.update({"Dep 2.5 Alt": oc[1], "Dep 2.5 Üst": oc[2]})  # type: ignore[dict-item]
+        elif mtid in (38, 287, 359, 368) and _valid_pair(oc):
             out.update({"KG Var": oc[1], "KG Yok": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 452 and _valid_pair(oc):
+            out.update({"İY KG Var": oc[1], "İY KG Yok": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 599 and _valid_pair(oc):
+            out.update({"2Y KG Var": oc[1], "2Y KG Yok": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 43 and all(oc.get(n) for n in (1, 2, 3, 4)):
+            for n, label in ((1, "0-1 Gol"), (2, "2-3 Gol"), (3, "4-5 Gol"), (4, "6+ Gol")):
+                out[label] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid == 48 and all(oc.get(n) for n in (1, 2, 3)):
+            for n, label in ((1, "En Çok Gol 1Y"), (2, "En Çok Gol Eşit"), (3, "En Çok Gol 2Y")):
+                out[label] = float(oc[n])  # type: ignore[arg-type]
         elif mtid == 342:
             for n, side in ((4, "1"), (5, "X"), (6, "2")):
                 if oc.get(n):
@@ -230,6 +265,11 @@ def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
                              (4, f"MS 1 + {line} Üst"), (5, f"MS X + {line} Üst"), (6, f"MS 2 + {line} Üst")):
                 if oc.get(n):
                     out[label] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid == 414:
+            for n, label in ((1, "MS 1 + KG Var"), (2, "MS X + KG Var"), (3, "MS 2 + KG Var"),
+                             (4, "MS 1 + KG Yok"), (5, "MS X + KG Yok"), (6, "MS 2 + KG Yok")):
+                if oc.get(n):
+                    out[label] = float(oc[n])  # type: ignore[arg-type]
         elif mtid == 446:
             for n, label in ((1, "2.5 Alt + KG Var"), (2, "2.5 Üst + KG Var"),
                              (3, "2.5 Alt + KG Yok"), (4, "2.5 Üst + KG Yok")):
@@ -240,6 +280,22 @@ def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
                              (3, "3.5 Alt + KG Yok"), (4, "3.5 Üst + KG Yok")):
                 if oc.get(n):
                     out[label] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid in (6, 268) and sov in (-3.0, -2.0, -1.0, 1.0, 2.0, 3.0) and all(oc.get(n) for n in (1, 2, 3)):
+            h = int(sov)
+            out.update({f"Hnd({h:+d}) 1": oc[1], f"Hnd({h:+d}) X": oc[2], f"Hnd({h:+d}) 2": oc[3]})  # type: ignore[dict-item]
+        elif mtid in (777, 779):
+            bound = 6 if mtid == 777 else 3
+            prefix = "Skor " if mtid == 777 else "İY Skor "
+            for o in m.get("OCA") or []:
+                odd = _odd(o.get("O"))
+                on = str(o.get("ON") or "").strip().replace(":", "-")
+                parts = on.split("-")
+                if odd and len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+                    x, y = int(parts[0]), int(parts[1])
+                    if 0 <= x <= bound and 0 <= y <= bound:
+                        out[f"{prefix}{x}-{y}"] = float(odd)
+        elif mtid == 216 and sov in (8.5, 9.5, 10.5) and _valid_pair(oc):
+            out.update({f"Korner {sov:g} Alt": oc[1], f"Korner {sov:g} Üst": oc[2]})  # type: ignore[dict-item]
     return out
 
 
@@ -307,6 +363,9 @@ def market_catalog(payload: Mapping[str, Any]) -> dict[str, int]:
     seen: dict[str, int] = {}
     ligler = league_names(payload)
     for e in ((payload or {}).get("sg") or {}).get("EA") or []:
+        league_name = e.get("LN") or ligler.get(str(e.get("LC")))
+        if isinstance(league_name, str) and ("Haftalık Bahisler" in league_name or "Özel Bahisler" in league_name):
+            continue
         if e.get("TYPE") not in (1, None) or excluded(e) or excluded({"league": ligler.get(str(e.get("LC")))}):
             continue
         for m in e.get("MA") or []:

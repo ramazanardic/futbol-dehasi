@@ -272,15 +272,37 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
     m = norm_market(market)
     if ft is None:
         return None
+    if " + " in m or " & " in m:
+        sep = " + " if " + " in m else " & "
+        parts_and = [outcome(part.strip(), ft, ht) for part in m.split(sep)]
+        if any(p is None for p in parts_and):
+            return None
+        return all(parts_and)
     h, a = int(ft[0]), int(ft[1])
     if m in ("MS 1", "MS X", "MS 2"):
         return _res(h, a) == {"1": "1", "X": "0", "2": "2"}[m[-1]]
+    if m.startswith("Hnd(") and ") " in m:
+        body, side = m[4:].split(") ", 1)
+        if side in ("1", "X", "2"):
+            try:
+                hnd = int(body)
+            except ValueError:
+                return None
+            return _res(h + hnd, a) == {"1": "1", "X": "0", "2": "2"}[side]
+    if m.startswith("Skor "):
+        cell = m[5:]
+        if cell == "Diğer":
+            return not (h <= 6 and a <= 6)
+        try:
+            cx, cy = (int(v) for v in cell.split("-"))
+        except ValueError:
+            return None
+        return (h, a) == (cx, cy)
     if m in ("KG Var", "KG Yok"):
         return (h > 0 and a > 0) == (m == "KG Var")
-    if m == "Ev 1.5 Üst":
-        return h >= 2
-    if m == "Dep 1.5 Üst":
-        return a >= 2
+    if m in ("0-1 Gol", "2-3 Gol", "4-5 Gol", "6+ Gol"):
+        tot = h + a
+        return (tot <= 1 if m == "0-1 Gol" else 2 <= tot <= 3 if m == "2-3 Gol" else 4 <= tot <= 5 if m == "4-5 Gol" else tot >= 6)
     parts = m.split()
     if len(parts) == 2 and parts[1] in ("Üst", "Alt"):
         try:
@@ -288,6 +310,13 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
         except ValueError:
             return None
         return (h + a > line) == (parts[1] == "Üst")
+    if len(parts) == 3 and parts[0] in ("Ev", "Dep") and parts[2] in ("Üst", "Alt"):
+        try:
+            line = float(parts[1])
+        except ValueError:
+            return None
+        goals = h if parts[0] == "Ev" else a
+        return (goals > line) == (parts[2] == "Üst")
     if ht is None:
         return None
     h1, a1 = int(ht[0]), int(ht[1])
@@ -300,13 +329,23 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
         return _res(h2, a2) == {"1": "1", "X": "0", "2": "2"}[m[-1]]
     if m.startswith("İY/MS "):
         return m[6:] == f"{_res(h1, a1)}/{_res(h, a)}"
-    if m == "İY 1.5 Üst":
-        return h1 + a1 >= 2
-    if m == "2Y 1.5 Üst":
-        return h2 + a2 >= 2
+    if len(parts) == 3 and parts[0] in ("İY", "2Y") and parts[2] in ("Üst", "Alt"):
+        try:
+            line = float(parts[1])
+        except ValueError:
+            return None
+        goals = (h1 + a1) if parts[0] == "İY" else (h2 + a2)
+        return (goals > line) == (parts[2] == "Üst")
+    if m in ("İY KG Var", "İY KG Yok"):
+        return (h1 > 0 and a1 > 0) == m.endswith("Var")
+    if m in ("2Y KG Var", "2Y KG Yok"):
+        return (h2 > 0 and a2 > 0) == m.endswith("Var")
     if m in ("İki Yarıda KG Var", "İki Yarıda KG Yok"):
         both = h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
         return both == m.endswith("Var")
+    if m in ("En Çok Gol 1Y", "En Çok Gol Eşit", "En Çok Gol 2Y"):
+        g1, g2 = h1 + a1, h2 + a2
+        return (g1 > g2 if m.endswith("1Y") else g1 == g2 if m.endswith("Eşit") else g2 > g1)
     if m.startswith(("İY Skor ", "2Y Skor ")):
         x, y = (h1, a1) if m.startswith("İY") else (h2, a2)
         cell = m[8:]

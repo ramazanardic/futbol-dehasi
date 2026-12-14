@@ -12,23 +12,77 @@ LEAGUES = {
     "Türkiye 1. Lig": "wiki/turkiye2",
     "İngiltere Premier Lig": "E0",
     "İngiltere Championship": "E1",
+    "İngiltere 1. Lig": "E2",
+    "İngiltere 2. Lig": "E3",
+    "İngiltere Ulusal Lig": "EC",
     "İtalya Serie A": "I1",
     "İtalya Serie B": "I2",
     "İspanya La Liga": "SP1",
     "İspanya 2. Lig": "SP2",
+    "İspanya Primera RFEF": "wiki/ispanya3",
+    "İspanya 3. Federasyon": "wiki/ispanya3",
+    "İspanya Segunda RFEF": "wiki/ispanya4",
     "Fransa Ligue 1": "F1",
     "Fransa Ligue 2": "F2",
     "Almanya Bundesliga": "D1",
+    "Almanya Bundesliga 2": "D2",
     "Almanya 2. Bundesliga": "D2",
+    "Almanya 3. Lig": "openligadb/bl3",
     "Hollanda Eredivisie": "N1",
     "Hollanda 1. Lig": "espn/ned.2",
     "Portekiz Premier Lig": "P1",
     "Portekiz 2. Lig": "wiki/portekiz2",
+    "Portekiz 3. Lig A Grubu": "wiki/portekiz3",
+    "Portekiz 3. Lig B Grubu": "wiki/portekiz3",
+    "Belçika Pro Lig": "B1",
+    "Avusturya Bundesliga": "AUT",
+    "Avusturya 2. Lig": "wiki/avusturya2",
+    "İsviçre Süper Lig": "SUI",
+    "İsviçre Challenge Ligi": "wiki/isvicre2",
+    "İskoçya Premiership": "SC0",
+    "İskoçya Championship": "SC1",
+    "İskoçya 1. Lig": "SC2",
+    "İskoçya 2. Lig": "SC3",
+    "İskoçya Lig Kupası": "SC0",
     "Yunanistan Süper Lig": "G1",
     "Polonya Ekstraklasa": "POL",
     "Romanya 1. Lig": "ROM",
+    "Slovakya Superliga": "wiki/slovakya",
+    "Sırbistan Süper Ligi": "wiki/sirbistan",
+    "Norveç Eliteserien": "NOR",
+    "İsveç Allsvenskan": "SWE",
+    "Finlandiya Veikkausliiga": "FIN",
+    "İrlanda Premier Ligi": "IRL",
     "Endonezya 1. Lig": "IDN",
     "Hindistan Süper Ligi": "espn/ind.1",
+    "Japonya J Ligi": "JAP",
+    "Çin Süper Ligi": "CHN",
+    "Rusya Premier Ligi": "RUS",
+    "Avustralya A-Ligi": "espn/aus.1",
+    "Suudi Arabistan Pro Lig": "espn/ksa.1",
+    "Güney Afrika Premier Ligi": "espn/rsa.1",
+    "Brezilya Serie A": "BRA",
+    "Brezilya Serie B": "espn/bra.2",
+    "Arjantin Primera Lpf, Clausura Playoff": "ARG",
+    "Arjantin Primera Division": "ARG",
+    "Arjantin Prmr Nacional, Yük. PO": "espn/arg.2",
+    "Arjantin Primera B, Yükselme Playofflar": "espn/arg.3",
+    "ABD Major Lig Playoff": "USA",
+    "ABD MLS": "USA",
+    "Meksika P. Ligi, Açılış Playoff": "MEX",
+    "Meksika Liga MX": "MEX",
+    "Kolombiya Primera A": "espn/col.1",
+    "Ekvador Pro Lig": "espn/ecu.1",
+    "Ekvador Pro Lig, Düşme Turu": "espn/ecu.1",
+    "Peru Prmr Ligi, Finaller": "espn/per.1",
+    "Bolivya Profesyonel Ligi": "espn/bol.1",
+    "Venezuela Prmr Ligi": "espn/ven.1",
+    "Şili Primera Division": "espn/chi.1",
+    "Şili Kupası": "espn/chi.1",
+    "Guatemala Ulusal Lig, Açılış Playoff": "espn/gua.1",
+    "Honduras Ulusal Lig, Açılış Playoff": "espn/hon.1",
+    "El Salvador Prmr Division, Açılış": "espn/slv.1",
+    "K. Rika Prmr Division, Apertura": "espn/crc.1",
     "Ukrayna Premier Ligi": "wiki/ukrayna",
     "Çekya 1. Lig": "wiki/cekya",
     "Cezayir 1. Lig": "wiki/cezayir",
@@ -37,6 +91,11 @@ LEAGUES = {
     "Uganda Premier Ligi": "world/africa/uganda/ug1",
     "İran Pro Ligi": "wiki/iran",
     "Danimarka Kupası": "DEN",
+    "UEFA Şampiyonlar Ligi": "espn/uefa.champions",
+    "UEFA Avrupa Ligi": "espn/uefa.europa",
+    "UEFA Avrupa Konferans Ligi": "espn/uefa.europa.conf",
+    "UEFA Konferans Ligi": "espn/uefa.europa.conf",
+    "Afrika (CAF) Konfederasyon Kupası": "espn/caf.confed",
 }
 ALIASES = {
     "DEN": {"Nordsjælland": "Nordsjaelland"},
@@ -118,6 +177,8 @@ def identify(name, pool, div):
 
 def resolve(b, groups):
     lg = b.get("league")
+    if isinstance(lg, str) and ("Haftalık Bahisler" in lg or "Özel Bahisler" in lg):
+        return None, "ozel_bahis"
     div = LEAGUES.get(lg, lg)
     if div not in groups:
         return None, "lig_yok"
@@ -162,9 +223,9 @@ def rates(home_games, away_games, league_games, day, elo_diff=0.0):
     )
 
 
-def estimate(group, home, away, day, elo):
+def _estimate_grid(group, home, away, day, elo):
     import numpy as np
-    from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO, market_probabilities
+    from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO
 
     def games(team):
         return [
@@ -180,15 +241,37 @@ def estimate(group, home, away, day, elo):
     diff = eh - ea if eh is not None and ea is not None else 0
     means = rates(games(home), games(away), lg, day, diff)
     if means is None:
+        return None
+    return _grid(np.array([means[0]]), np.array([means[1]]), DEFAULT_RHO)[0]
+
+
+def estimate(group, home, away, day, elo):
+    from quantfoot.models.kapanis_motoru import market_probabilities
+
+    grid = _estimate_grid(group, home, away, day, elo)
+    if grid is None:
         return {}
-    p = market_probabilities(_grid(np.array([means[0]]), np.array([means[1]]), DEFAULT_RHO))
+    p = market_probabilities(grid[None])
     return {k: float(v[0]) for k, v in p.items()}
 
 
-def compare(first, closing, odds):
-    """Compare identical contracts. Agreement is never an approval."""
+def estimate_with_halves(group, home, away, day, elo, division=None):
+    """İlk Motor skor tablosundan hem tam maç hem bağımsız istatistiksel yarı olasılıkları üretir."""
+    from quantfoot.models.kapanis_motoru import market_probabilities
+    from quantfoot.models import yari_motoru as ym
+
+    grid = _estimate_grid(group, home, away, day, elo)
+    if grid is None:
+        return {}, {}
+    p = market_probabilities(grid[None])
+    full = {k: float(v[0]) for k, v in p.items()}
+    half = ym.predict_from_grid(grid, division=division, apply_factors=False)
+    return full, half
+
+
+def _compare_groups(first, closing, odds, groups_keys):
     out = {}
-    for keys in (("MS 1", "MS X", "MS 2"), ("2.5 Alt", "2.5 Üst"), ("KG Var", "KG Yok")):
+    for keys in groups_keys:
         if not all(k in first and k in closing and k in odds for k in keys):
             continue
         picks = [max(keys, key=p.get) for p in (first, closing)]
@@ -207,3 +290,13 @@ def compare(first, closing, odds):
             },
         }
     return out
+
+
+def compare(first, closing, odds):
+    """Compare identical contracts. Agreement is never an approval."""
+    return _compare_groups(first, closing, odds, (("MS 1", "MS X", "MS 2"), ("2.5 Alt", "2.5 Üst"), ("KG Var", "KG Yok")))
+
+
+def compare_halves(first_yari, market_yari, odds):
+    """İstatistiksel İlk Motor yarı olasılıklarıyla piyasa tabanlı Yarı Motoru kıyası."""
+    return _compare_groups(first_yari, market_yari, odds, (("İY 1", "İY X", "İY 2"), ("2Y 1", "2Y X", "2Y 2")))

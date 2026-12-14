@@ -98,11 +98,22 @@ def _latest_prices(group: list[dict], now: dt.datetime) -> dict[str, Any]:
 
 def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
     """(saklanacak Kapanış, tam Yarı, seçim için tam Kapanış) olasılıkları."""
+    from quantfoot.markets.market_book import build_market_book_from_joint, flatten_nesine_goals
     from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import predict_from_odds
 
     full = G._result_only(predict_from_odds(x12, ou25), ou25)
-    yari = G._result_only(ym.predict_from_odds(x12, ou25, division=league), ou25)
+    params = ym.load_params()
+    grid = ym.score_grid(x12, ou25, params)
+    joint_fh = ym.joint(grid, params.table(league))
+    yari = G._result_only(ym.half_markets(joint_fh), ou25)
+    if ou25 is not None:
+        book = build_market_book_from_joint(G._half_joint_to_h1_h2(joint_fh), division=league)
+        for k, v in flatten_nesine_goals(book).items():
+            if k.startswith(("İY", "2Y", "İki Yarıda", "En Çok Gol")):
+                yari.setdefault(k, v)
+            else:
+                full.setdefault(k, v)
     return IK.slim(full, IK.KAPANIS_KEYS), yari, full
 
 
@@ -335,7 +346,10 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             _k, yari, full = _probs(prices["x12"], prices["ou25"], league)
         except ValueError:
             continue
-        oranlar = {**{IK.norm_market(k): float(v) for k, v in (b.get("odds") or {}).items()}, **yari_offered}
+        ek_offered = {IK.norm_market(k): float(v) for k, v in (b.get("ek_odds") or {}).items()
+                      if not k.startswith("Korner") and (k in full or k in yari)}
+        oranlar = {**ek_offered, **{IK.norm_market(k): float(v) for k, v in (b.get("odds") or {}).items()},
+                   **yari_offered}
         onceki_nes = last_nes.get(rec["id"]) or {}
         kiyas = {}
         if bulten_gozlem is not None:
@@ -409,7 +423,7 @@ def nesine_row(base: dict, oranlar: dict[str, float], full: dict, yari: dict, mt
     ``ev`` = Nesine oranı × motor olasılığı − 1; pozitif olan seçim motora göre değerli."""
     motor_p, adil, ev = {}, {}, {}
     for k, o in oranlar.items():
-        p = (yari if k.startswith(("İY", "2Y ", "İki Yarıda ")) else full).get(k)
+        p = (yari if k.startswith(("İY", "2Y ", "İki Yarıda ", "En Çok Gol")) else full).get(k)
         if p is None or not p > 0:
             continue
         motor_p[k] = float(p)

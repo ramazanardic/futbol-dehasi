@@ -110,3 +110,30 @@ def test_report_hides_unlisted(tmp_path):
     G.st_rapor(ctx, [])
     assert json.loads((tmp_path / "rapor.json").read_text())["maclar"] == []
     assert len(ctx.matches) == 1
+
+
+def test_independent_halves_and_provenance():
+    g = fixtures()
+    full, half = ea.estimate_with_halves(g, "Gaziantep", "Besiktas", DAY, {}, division="T1")
+    assert abs(full["MS 1"] + full["MS X"] + full["MS 2"] - 1.0) < 1e-6
+    assert abs(half["İY 1"] + half["İY X"] + half["İY 2"] - 1.0) < 1e-6
+    assert abs(half["2Y 1"] + half["2Y X"] + half["2Y 2"] - 1.0) < 1e-6
+    assert ea.resolve({"home": "A", "away": "B", "league": "İngiltere Premier Lig Haftalık Bahisler"}, {}) == (
+        None,
+        "ozel_bahis",
+    )
+    cmp_h = ea.compare_halves(half, {"İY 1": 0.4, "İY X": 0.35, "İY 2": 0.25}, {"İY 1": 2.2, "İY X": 2.8, "İY 2": 3.5})
+    assert "İY" in cmp_h and cmp_h["İY"]["durum"] in ("aynı", "farklı")
+    m = G.Match(
+        home="Gaziantep",
+        away="Besiktas",
+        kickoff_utc="2026-12-14T17:00:00Z",
+        league="T1",
+        source="Pinnacle",
+        x12=[2.1, 3.3, 3.4],
+        ou25=[1.9, 1.9],
+        fetched_utc="2026-12-14T08:00:00Z",
+    )
+    rep = G.report_match(m, dt.datetime(2026, 12, 14, 9, tzinfo=dt.timezone.utc))
+    assert rep["veri_kaynaklari"]["yari"]["bagimsiz_uc_motor_onayi_sayilir_mi"] is False
+    assert rep["veri_kaynaklari"]["korner_kart"]["resmi_kasa_onayi"] is False

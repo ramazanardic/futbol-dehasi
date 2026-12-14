@@ -126,4 +126,4 @@ Açıkça sorulan başka bir pazar ayrıca analiz edilebilir (ör. İY/MS 1/2 ve
 
 ## Nesine ve motor kıyası
 
-Kullanıcıya yalnız doğrulanmış açık Nesine karşılaşmalarını göster. [Motor denetimi](docs/MOTOR_KARSILASTIRMA.md) kapsamında İlk Motor bütün uygun maçları tarar. Yarı ve Kapanış aynı piyasa girdisini paylaşır. Farklı pazarları ortak oy sayma. 1,30 altını tercih listesine alma.
+Kullanıcıya yalnız doğrulanmış açık Nesine karşılaşmalarını göster. [Motor denetimi](docs/MOTOR_KARSILASTIRMA.md) kapsamında İlk Motor bütün uygun maçları tarar. Yarı ve Kapanış aynı piyasa girdisini paylaşır. Farklı pazarları ortak oy sayma. 1,30 altını tercih listesine alma. Kapsam ve kanıt tabloları için [20 aile pazar kapsamı](docs/PAZAR_KAPSAMI_20_AILE.md), [motor sınaması](docs/MOTOR_KANIT.md) ve [sistem denetimi](docs/SISTEM_DENETIMI_2026_12_14.md) belgelerine bak.

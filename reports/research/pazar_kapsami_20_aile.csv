@@ -1,0 +1,21 @@
+aile_no,bahis_ailesi,nesine_mac_sayisi,nesine_mtid_sayisi,nesine_toplam_secenek,otomatik_eslesen_secenek,market_book_model_secenek,model_destegi,veri_durumu,politika
+1,Maç Sonucu,1040,2,3055,2922,3,Pinnacle/Borsa + Kapanış + İlk Motor,Yüksek (Tam veri),"Resmî kasa onayı (≥1.30, %4–%50 EV)"
+2,Çifte Şans,995,4,3912,0,3,MarketBook (sadece iç tutarlılık),Var,YASAKLI (AGENTS.md: Çifte Şans önerilmez)
+3,Beraberlikte İade,0,0,0,0,2,MarketBook / Asian Outcome,Nesine standart bültende sınırlı,Bilgi / model desteği
+4,Alt/Üst,1003,7,4059,3472,12,Kapanış + Yarı + MarketBook + İlk Motor,Yüksek (Tam veri),Resmî kasa onayı (2.5) / Model tahmini
+5,Toplam Gol Aralığı,420,1,1680,1680,6,"MarketBook (0-1, 2-3, 4-5, 6+)",Tam skor verisi,Günlük MarketBook + İleri ölçüm aktif
+6,Tek/Çift,994,3,3258,0,4,MarketBook (sadece iç tutarlılık),Var,Tercih dışı (yazı-tura / değer üretmez)
+7,Karşılıklı Gol,998,7,5671,3554,7,Kapanış + Yarı + MarketBook + İlk Motor,Tam skor verisi,Günlük + İleri piyasa ölçümü aktif
+8,Avrupa Handikabı,988,2,4205,3912,18,MarketBook (Hnd(-3..+3)),"Nesine MTID 268 açık, keskin oran yok",Model tahmini (kasa onayı yok)
+9,Asya Handikabı / Asya Alt-Üst,0,0,0,0,76,MarketBook (Asya Handikabı & Alt/Üst),Nesine standart bültende yok,"Model desteği var, Nesine'de kapalı"
+10,Doğru Skor,231,2,17325,6468,50,Kapanış + Yarı + MarketBook (0-0..6-6),Tam skor verisi,Günlük rapor Top-3/Top-2 + İleri izleme
+11,İlk Yarı,641,8,6300,4572,26,Yarı Motoru + MarketBook + İlk Motor,İY skorlu arşiv,Resmî kasa onayı (≥%5 EV) / Model tahmini
+12,İkinci Yarı,637,2,1910,1905,9,Yarı Motoru + MarketBook + İlk Motor,İY/MS arşiv,Günlük + İleri piyasa (MTID 9) aktif
+13,İY/MS,239,1,2151,2043,9,Yarı Motoru + MarketBook,İY/MS arşiv,Resmî kasa onayı (≥%5 EV)
+14,Takım Golleri,993,21,10484,4918,28,Kapanış + Yarı + MarketBook,Tam skor verisi,Günlük MarketBook + İleri piyasa aktif
+15,Gol Zamanı,416,6,4429,1221,29,MarketBook (Gol Zamanı + En Çok Gol Yarı),Dakika verisi sonuclar.jsonl'da yok,Yalnız En Çok Gol Yarı ileri ölçümde
+16,Golcü,135,12,13554,0,0,PlayerMarkets (yalnız PlayerProfile ile),Ücretsiz ilk11+şut/dakika/keskin oran yok,VERİ EKSİK — otomatik uydurma yapılmaz
+17,Oyuncu Özel,73,10,35328,0,0,PlayerMarkets (yalnız PlayerProfile ile),Ücretsiz oyuncu istatistik/oran yok,VERİ EKSİK — otomatik uydurma yapılmaz
+18,Korner,162,12,6927,918,74,Korner/Kart LightGBM v2 + MarketBook,"Korner arşivi var, keskin oran yok",Yalnız Model tahmini (resmî kasa onayı yok)
+19,Kart,77,4,897,0,51,Korner/Kart LightGBM v2 + CardDistribution,Arşiv kart adedi; Nesine kart puanı,Yalnız Model tahmini (birim farkı uyarısı)
+20,Kombine Bahisler,421,23,23337,10246,62,MarketBook + Kapanış/Yarı ortak dağılımı,Ortak skor/yarı verisi,Günlük Model tahmini + İleri piyasa aktif
