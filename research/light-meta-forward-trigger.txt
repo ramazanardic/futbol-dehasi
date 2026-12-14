@@ -1,0 +1,3 @@
+light-meta-forward-v1
+Registered start: 2026-12-15T00:00:00Z.
+For a prospective capture, update this file with a unique UTC marker and use a commit message beginning exactly with light-meta-record: . Ordinary pushes remain preview-only. The frozen record script enforces the start date and two-hour lead. Do not alter model or policy.
