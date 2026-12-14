@@ -17,3 +17,14 @@ Within each family, average option log loss and summed binary Brier per fixture,
 ## Still blocked
 
 This file does not implement the pre-match producer, live reference parity check, trusted receipt/capture storage, independent settlement readback, scoring executable or a workflow. None has been activated here. No scheduled capture has been started and no production rule was changed.
+
+## Daily LightGBM reference: overlap before any live comparison
+
+The archived Current Ratings comparison is not the daily LightGBM reference. The daily path calls `korner_kart_piyasa.live_row` using team history and the available sharp 1X2/2.5 price snapshot, then `line_probs`. Before capture, run a read-only comparison on the identical fixture/time cutoff. Do not replace absent probabilities with another model, count complements as separate evidence or silently swap the 61/51-option study endpoint.
+
+Direct probability outputs shared with the historical candidate catalog (expected-count scalars are not events):
+
+- Corners (14): `Korner 7.5 Üst`, `Korner 8.5 Üst`, `Korner 9.5 Üst`, `Korner 10.5 Üst`, `Korner 11.5 Üst`, `Korner 12.5 Üst`, `Ev Korner 3.5 Üst`, `Ev Korner 4.5 Üst`, `Ev Korner 5.5 Üst`, `Dep Korner 3.5 Üst`, `Dep Korner 4.5 Üst`, `Dep Korner 5.5 Üst`, `Korner 1`, `Korner 2`.
+- Raw cards (11): `Kart 2.5 Üst`, `Kart 3.5 Üst`, `Kart 4.5 Üst`, `Kart 5.5 Üst`, `Kart 6.5 Üst`, `Ev Kart 0.5 Üst`, `Ev Kart 1.5 Üst`, `Ev Kart 2.5 Üst`, `Dep Kart 0.5 Üst`, `Dep Kart 1.5 Üst`, `Dep Kart 2.5 Üst`.
+
+Raw cards here mean yellow plus red per team, not the internal 10/25 points, provider card points or a red-card-only event. Check provider-specific result rules separately. If there is a future study limited to the directly shared options, publish its exact catalog, eligibility and endpoints separately before collecting outcomes; these 25 events do not discharge the original broader gate. This is a code-level inventory, not proof of live parity or a capture start.
