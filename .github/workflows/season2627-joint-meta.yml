@@ -1,0 +1,38 @@
+name: season2627-joint-meta
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/season2627-joint-meta.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -c requirements-lock.txt -e . pytest
+          pytest -q tests/test_season2627_meta_replay.py tests/test_season2627_joint_meta.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: season2627-goals-*
+          merge-multiple: true
+          path: /tmp/replay
+          github-token: ${{ github.token }}
+          run-id: 49272589537
+      - run: python scripts/season2627_joint_meta.py --input /tmp/replay --output /tmp/joint-meta/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: season2627-joint-meta
+          path: /tmp/joint-meta/report.json
+          if-no-files-found: warn
