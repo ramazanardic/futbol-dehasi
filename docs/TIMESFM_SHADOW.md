@@ -79,3 +79,15 @@ Kapanış kıyası: Betfair ve Pinnacle ayrı kaynaklar. Betfair'de sabit %15 go
 - Sonuçlar mevcut ileri kayıt defterinden, tam lig/takım/saat eşleşmesi ve doğrulanmış 90 dakika sonucu ile alınır. Uyuşmayan/belirsiz maçlar açık kalır. Aynı maç iki kez sayılmaz. Eksik artifact taraması üretim kararı için kullanılamaz.
 - Önceden belirlenmiş ana ölçüt: xG kolunda 5.5 gol üstü log-loss. En az 500 sonuçlanmış maç, 50 pozitif olay, 10 hafta; hem temel motora hem basit xG kontrolüne karşı eşleştirilmiş haftalık %95 aralığının üst sınırı sıfırdan küçük olmalı. Bu yalnız ileri inceleme eşiğidir, otomatik üretim onayı değildir.
 - İlk koşu branch push ile başlar. Araştırma dalına özel workflow için GitHub cron veya varsayılan dalda elle tetikleme yeteneği varsayılmaz. Sonraki koşular için `.github/workflows/timesfm-forward.yml` veya `research/timesfm-forward-trigger.txt` değişikliğiyle push gerekir; sürekli otomatik tetikleme henüz kurulmamıştır. Artifact saklama süresi 90 gün; süre dolmadan kayıtların korunması gerekir.
+
+
+## 20 aile araştırması — 14 Aralık 2026
+
+`timesfm-family-research` 22 erkek liginde 2026-09-01–2026-12-14 dönemi (bitiş hariç) temsilci pazarları ölçer. Ayrı `timesfm-family-forward` protokolü aynı dağılımları gelecek fikstürler için maç öncesi kaydeder. Önceki gol/xG protokolü değişmez.
+
+- 18 aile: 16 skor/yarı temelli aile (Çifte Şans ve Tek/Çift yalnız araştırma, tercih yasağı değişmez), korner ve ham kart adedi. Golcü ve oyuncu özel aileleri doğrulanmış oyuncu geçmişi/kadro/sonuçlandırma olmadığından açıkça engelli.
+- Gol ve yarı pazarları iki bağımsız yarı Poisson dağılımından ortak skor tablosuna türetilir; kombine olaylar ortak dağılımdan hesaplanır. Bu varsayım araştırma amaçlıdır; mevcut üretim motoru değildir.
+- Saha bazlı hücum/savunma dizileri, son 24–64 ardışık geçerli gözlem; eksik veri diziyi keser. %15 TimesFM, %15 son beş maç ortalaması ve uzun dönem Poisson referansı aynı maçta kıyaslanır. Asya çizgilerinde kayıp/yarım kayıp/iade/yarım kazanç/kazanç ayrı sınıflardır; oran veya getiri hesabı yoktur.
+- Gol Zamanı yalnız en çok gol olan yarı; dakika pazarları kapsam dışıdır. Kart verisi sarı+kırmızı ham adet, bahis sağlayıcısının kart puanı değildir. Korner/kart doğrulanmış 90 dakika sayılarıyla ölçülür.
+- Her temsilci pazar için örneklem, sınıf sayıları, log-loss, Brier, isabet, haftalık blok güven aralıkları. Geriye dönük çoklu kıyaslar keşif amaçlıdır, istatistiksel üstünlük ya da üretim onayı değildir. 20 ailenin bütün MTID/seçenekleri kapsanmış sayılmaz.
+- İleri kayıtlar ayrı artifact'larda; iki saatlik güvenlik aralığı, gerçek GitHub upload zamanı ve digest kontrolü, ilk kayıt, doğrulanmış skor/istatistik. Sürekli zamanlama henüz kurulmadı; artifact saklama süresi 90 gün.
