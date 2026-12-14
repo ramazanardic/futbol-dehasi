@@ -252,6 +252,8 @@ def predict_match(
     pi_model: PiRatingsModel | None = None,
     mr_model: Any | None = None,
     model_weights: Mapping[str, float] | None = None,
+    include_score_matrix: bool = False,
+    skip_legacy_htft: bool = False,
 ) -> dict[str, Any]:
     """Run the complete end-to-end bookmaker-agnostic match prediction pipeline."""
     if is_women_match(inp.league, inp.home, inp.away):
@@ -491,7 +493,7 @@ def predict_match(
     final_markets = derive_markets_from_matrix(final_mat, *_grid_means(final_mat), rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
     half_1x2 = [final_markets["first_half"]["1x2"][k] for k in ("home", "draw", "away")]
-    ht_ft = _ht_ft_from_matrix(final_mat, final_1x2, half_1x2, inp.league)
+    ht_ft = None if skip_legacy_htft else _ht_ft_from_matrix(final_mat, final_1x2, half_1x2, inp.league)
     if ht_ft is not None:
         final_markets["ht_ft"] = ht_ft
 
@@ -619,7 +621,7 @@ def predict_match(
         },
         "ensemble_agreement": ensemble_agreement,
         "market_edge_1x2": market_edge_1x2,
-        "markets": {k: v for k, v in final_markets.items() if k != "matrix"},
+        "markets": {k: v for k, v in final_markets.items() if k != "matrix" or include_score_matrix},
         "uncertainty": uncertainty,
         "top_probabilities": [{"outcome": k, "prob": round(v, 4)} for k, v in headline[:5]],
     }
