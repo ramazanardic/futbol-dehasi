@@ -1,0 +1,93 @@
+name: season2627-all-motor-replay
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/season2627-all-motor-replay.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  goals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        league: [E0,E1,E2,E3,EC,SC0,SC1,SC2,SC3,D1,D2,SP1,SP2,I1,I2,F1,F2,N1,B1,P1,T1,G1]
+    env:
+      LEAGUE: ${{ matrix.league }}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_season2627_motor_replay.py tests/test_timesfm_family_research.py tests/test_timesfm_shadow.py
+      - name: Chronological common-match goal and half replay
+        run: python scripts/season2627_all_motor_replay.py --league "$LEAGUE" --output "/tmp/replay/$LEAGUE-goals.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: season2627-goals-${{ matrix.league }}
+          path: /tmp/replay/*.json
+          if-no-files-found: warn
+  counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_season2627_motor_replay.py
+      - name: Common-match corner and card replay
+        run: python scripts/season2627_count_replay.py --output /tmp/replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: season2627-counts
+          path: /tmp/replay/*.json
+          if-no-files-found: warn
+  summary:
+    if: always()
+    needs: [goals, counts]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements-lock.txt -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: season2627-*
+          merge-multiple: true
+          path: /tmp/replay
+      - run: python scripts/season2627_replay_summary.py --input /tmp/replay --output /tmp/summary/season2627-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: season2627-summary
+          path: /tmp/summary/*.json
+          if-no-files-found: warn
