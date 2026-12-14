@@ -88,3 +88,50 @@ jobs:
           name: light-meta-pilot-settlement-${{ github.run_id }}
           path: /tmp/light-score/settlement.json
           if-no-files-found: error
+
+  preserve:
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONPATH: scripts
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: research/light-meta-archive
+          path: durable-archive
+          fetch-depth: 1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements-lock.txt -e . pytest
+      - run: pytest -q tests/test_light_meta_archive.py
+      - name: Verify and preserve seed policy and eligible record artifacts
+        env:
+          RECORD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'record' }}
+        run: |
+          if [ "$RECORD_MODE" = "true" ]; then
+            python scripts/light_meta_archive.py --archive durable-archive --record
+          else
+            python scripts/light_meta_archive.py --archive durable-archive
+          fi
+      - name: Append verified bytes to dedicated archive branch
+        working-directory: durable-archive
+        run: |
+          test "$(git branch --show-current)" = "research/light-meta-archive"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- light-meta-study-v1
+          if git diff --cached --quiet; then
+            echo "Archive already current"
+          else
+            git commit -m "Archive light-meta evidence for run ${GITHUB_RUN_ID}"
+            git push origin HEAD:refs/heads/research/light-meta-archive
+          fi
