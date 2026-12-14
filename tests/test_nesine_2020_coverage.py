@@ -130,3 +130,25 @@ def test_lower_archive_review_does_not_treat_alias_or_absence_as_new_match(tmp_p
     assert result["exact_full_time_conflict"] == 1
     assert result["normalized_identity_candidate"] == 1
     assert result["no_identity_candidate"] == 1
+
+
+def test_global_unmatched_review_uses_identity_not_score(tmp_path):
+    from nesine_2020_coverage import review_unmatched_globally
+
+    (tmp_path / "arsiv").mkdir()
+    (tmp_path / "matches.csv").write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam\n"
+        "other,2024-01-02,Alpha,Beta\n"
+        "other,2024-01-06,Gamma,Delta\n"
+        "other,2024-04-01,Theta,Lambda\n", encoding="utf-8")
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write("yarisma,tarih,ev,dep\nunknown,,Epsilon,Zeta\n")
+    pairs = [("alpha", "beta"), ("gamma", "delta"), ("epsilon", "zeta"),
+             ("theta", "lambda"), ("unseen", "opponent")]
+    rows = [{"source_competition": "eng1", "source_date": "2024-01-01",
+             "home_normalized": h, "away_normalized": a} for h, a in pairs]
+    result = review_unmatched_globally(rows, tmp_path)
+    assert [x["review_status"] for x in result["rows"]] == [
+        "global_pair_within_one_day", "global_pair_within_seven_days",
+        "undated_pair_candidate", "pair_seen_other_dates", "pair_not_found_by_normalizer"]
+    assert sum(result["counts"]["eng1"].values()) == len(rows)
