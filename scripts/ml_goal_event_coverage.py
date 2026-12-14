@@ -69,6 +69,55 @@ def validate_events(rows, score, halves, home, away):
     return "verified_event_sequence", sorted(out)
 
 
+def reconcile_events(rows, score, halves, home, away):
+    """Recover timing only when a complete identity agrees with every other identity.
+
+    A partial source may corroborate but cannot fill an unverified sequence.
+    Multiplicity is preserved: two genuine same-minute goals must not collapse.
+    """
+    if not rows:
+        return validate_events(rows, score, halves, home, away)
+    identities = defaultdict(list)
+    for row in rows:
+        identities[(row["yarisma"], row["ev"], row["dep"])].append(row)
+    if len(identities) == 1:
+        return validate_events(rows, score, halves, home, away)
+    complete = []
+    fragments = []
+    for part in identities.values():
+        status, seq = validate_events(part, score, halves, home, away)
+        if status == "verified_event_sequence":
+            complete.append(seq)
+        else:
+            # An incomplete identity can only corroborate a complete source.
+            if len(part) >= sum(score):
+                return "conflicting_event_identity", None
+            fragment = []
+            for row in part:
+                t = minute(row["dakika"])
+                side = team_key(row["gol_takim"])
+                h, a = team_key(home), team_key(away)
+                try:
+                    source_score = (int(row["hg"]), int(row["ag"]))
+                except (ValueError, TypeError):
+                    return "conflicting_event_identity", None
+                if (t is None or side not in (h, a) or h == a or source_score != score
+                        or str(row["ilk_yari"]) != str(int(t[0] <= 45))):
+                    return "conflicting_event_identity", None
+                fragment.append((t, int(side == a)))
+            fragments.append(Counter(fragment))
+    if not complete:
+        return "no_complete_event_identity", None
+    timing = Counter((x[0], x[1]) for x in complete[0])
+    if any(Counter((x[0], x[1]) for x in seq) != timing for seq in complete[1:]):
+        return "conflicting_event_identity", None
+    if any(fragment - timing for fragment in fragments):
+        return "conflicting_event_identity", None
+    # Multi-source timing agreement does not certify scorer/assist identity.
+    sequence = [(t, side, "", "") for t, side, _, _ in complete[0]]
+    return "reconciled_timing_only", sequence
+
+
 def audit(matches, events):
     fixtures = defaultdict(list)
     identity_index = defaultdict(set)
@@ -115,14 +164,10 @@ def audit(matches, events):
         m = candidates[0]
         score, halves = (int(m.FTHome), int(m.FTAway)), (int(m.HTHome), int(m.HTAway))
         rows = groups.get(key, [])
-        # More than one raw fixture identity may indicate a conflicting provider match.
-        if len({(x["ev"], x["dep"]) for x in rows}) > 1:
-            stat["ambiguous_event_identity"] += 1
-            continue
         if sum(score) and not rows:
             stat["missing_event_rows"] += 1
             continue
-        status, sequence = validate_events(rows, score, halves, m.HomeTeam, m.AwayTeam)
+        status, sequence = reconcile_events(rows, score, halves, m.HomeTeam, m.AwayTeam)
         stat[status] += 1
         if sequence is None:
             continue
@@ -159,6 +204,8 @@ def main():
                   inputs={str(x): hashlib.sha256(x.read_bytes()).hexdigest() for x in (a.matches, a.events)},
                   limitations=["Only explicit competition aliases; no fuzzy matches.",
                                "Verified 0-0 fixtures do not require event rows.",
+                               "Multi-source reconciliation is timing only; no inferred player names.",
+                               "Selection bias: missing scoring fixtures are excluded while 0-0 fixtures are known; coverage is not a representative forecast sample.",
                                "Named scorer does not establish own-goal rules, starting XI or eligibility.",
                                "No player prop negatives inferred from missing data."])
     a.output.parent.mkdir(parents=True, exist_ok=True)
