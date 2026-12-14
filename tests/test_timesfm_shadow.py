@@ -215,3 +215,36 @@ def test_fd_snapshot_excludes_conflicts_and_invalid_rows(tmp_path):
     assert conflicts["E0"]==1
     assert idx["E0"]=={("2026-09-02","C","D"):(1,1,None)}
     assert len(provenance[0]["sha256"])==64
+
+
+def test_forward_artifact_time_and_first_record():
+    from timesfm_forward import approved_rows, settle, utc, PROTOCOL, REVISION, key
+    ko="2026-12-16T20:00:00+00:00"
+    p=candidate(1.5,1.)
+    row=dict(league="E0",home="A",away="B",kickoff_utc=ko,
+             recorded_utc="2026-12-16T10:00:00+00:00",history_before="2026-12-16",
+             probabilities={"baseline":p,"goal_timesfm":p,"goal_mean":p,
+                            "xg_timesfm":p,"xg_mean":p})
+    report=dict(protocol=PROTOCOL,revision=REVISION,weight=.15,predictions=[row])
+    assert not list(approved_rows(report,utc("2026-12-16T19:00:00+00:00"),1))
+    assert not list(approved_rows(report,utc("2026-12-16T09:00:00+00:00"),1))
+    valid=list(approved_rows(report,utc("2026-12-16T11:00:00+00:00"),1))
+    assert len(valid)==1
+    later=dict(report,predictions=[dict(row,probabilities={"baseline":candidate(7.,7.)})])
+    result=settle([(later,utc("2026-12-16T12:00:00+00:00"),2),
+                   (report,utc("2026-12-16T11:00:00+00:00"),1)],{key(row):(2,1)})
+    assert result["unique_pre_match"]==result["settled"]==1
+    assert result["summary"]["xg"]["n"]==1
+    assert result["primary_gate"]=="insufficient"
+
+
+def test_forward_fixture_scope_and_time():
+    from timesfm_forward import fixtures, utc
+    now=utc("2026-12-16T10:00:00Z")
+    r=dict(league="E0",home="A",away="B",kickoff_utc="2026-12-16T20:00:00Z",
+           fetched_utc="2026-12-16T09:00:00Z")
+    assert len(fixtures([r,r],now))==1
+    assert not fixtures([dict(r,home="A Women")],now)
+    assert not fixtures([dict(r,kickoff_utc="2026-12-16T11:00:00Z")],now)
+    assert not fixtures([dict(r,fetched_utc="2026-12-16T11:00:00Z")],now)
+    assert not fixtures([r,dict(r,kickoff_utc="2026-12-16T21:00:00Z")],now)
