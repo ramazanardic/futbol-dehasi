@@ -60,11 +60,21 @@ jobs:
             -o "$RUNNER_TEMP/fjelstul-matches.csv" \
             https://raw.githubusercontent.com/jfjelstul/englishfootball/ff3c37698065476e1852243685da6b756a580b9f/data-csv/matches.csv
           test "$(git hash-object --no-filters "$RUNNER_TEMP/fjelstul-matches.csv")" = 1cfdb1688c19c83716aaf9efe035af3f57efc16d
-      - name: Read-only audit (aggregate coverage only; credit 11footy and Fjelstul)
+      - name: Download pinned Wyscout CC BY 4.0 match reference
         shell: bash
         run: |
           set -euo pipefail
-          args=()
+          mkdir -p "$RUNNER_TEMP/wyscout"
+          cd "$RUNNER_TEMP/wyscout"
+          curl --fail --location --retry 2 --max-time 180 --proto '=https' --proto-redir '=https' -o matches.zip https://raw.githubusercontent.com/koenvo/wyscout-soccer-match-event-dataset/ebc4c54c1093c420a81ce442c69e4186fab33bb4/raw_data/matches.zip
+          curl --fail --location --retry 2 --max-time 180 --proto '=https' --proto-redir '=https' -o teams.json https://raw.githubusercontent.com/koenvo/wyscout-soccer-match-event-dataset/ebc4c54c1093c420a81ce442c69e4186fab33bb4/raw_data/teams.json
+          test "$(git hash-object --no-filters matches.zip)" = 6ce074e25fe04d8ae52e376729a1c3b7d2addc87
+          test "$(git hash-object --no-filters teams.json)" = 7fe67fd8d81972363bb992e735a9adea1caed8f3
+      - name: Read-only audit (aggregate only; credit 11footy, Fjelstul, Wyscout and Pappalardo et al.)
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--wyscout-dir "$RUNNER_TEMP/wyscout")
           if [[ "$COMPETITION_CODE" == PL ]]; then
             args+=(--reference-csv "$RUNNER_TEMP/fjelstul-matches.csv")
           fi
@@ -72,4 +82,6 @@ jobs:
           python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert len(r["competitions"])==1 and r["competitions"][0]["competition_code"]==sys.argv[2] and r["competitions"][0]["played_matches"]>0, "No scoped played matches"; print(json.dumps(r,indent=2))' "$RUNNER_TEMP/deep-data-summary.json" "$COMPETITION_CODE"
       - name: Remove local research data
         if: always()
-        run: rm -f "$RUNNER_TEMP/$DATASET_ASSET.db.xz" "$RUNNER_TEMP/$DATASET_ASSET.db" "$RUNNER_TEMP/deep-data-summary.json" "$RUNNER_TEMP/fjelstul-matches.csv"
+        run: |
+          rm -f "$RUNNER_TEMP/$DATASET_ASSET.db.xz" "$RUNNER_TEMP/$DATASET_ASSET.db" "$RUNNER_TEMP/deep-data-summary.json" "$RUNNER_TEMP/fjelstul-matches.csv"
+          rm -f "$RUNNER_TEMP/wyscout/matches.zip" "$RUNNER_TEMP/wyscout/teams.json"
