@@ -28,9 +28,9 @@ Paket sürümü ile checkpoint sürümü farklıdır: paket 3.0.2, ağırlık 2.
 
 ## Kıyas
 
-Aynı maçlar ve aynı sonuçlar üzerinde beş aday: fiyat/Elo/kadro içermeyen dört temel motorun (DC/BP/GAS/Pi) aylık yeniden fit edilmiş İlk Motor bileşimi, TimesFM tek başına, aynı dizilerden basit ortalama, temel motor + %15 TimesFM, temel motor + %15 basit ortalama. GAS/Pi aylık fit arasında dondurulur: bu ilk deney mevcut canlı motorun birebir kopyası değildir. %15 sadece önceden belirlenen deney ağırlığıdır, üretim ağırlığı değildir.
+Aynı maçlar ve aynı sonuçlar üzerinde beş aday: fiyat/Elo/kadro içermeyen dört temel motorun (DC/BP/GAS/Pi) aylık yeniden fit edilmiş İlk Motor bileşimi, TimesFM tek başına, aynı dizilerden basit ortalama, temel motor + %15 TimesFM, temel motor + %15 basit ortalama. GAS/Pi her günün sonuçları ancak o günün tahminleri tamamlandıktan sonra güncellenir; DC/BP aylık yeniden fit edilir. Bu ilk deney yine de mevcut canlı motorun birebir kopyası değildir. %15 sadece önceden belirlenen deney ağırlığıdır, üretim ağırlığı değildir.
 
-Ölçüm: 1X2 log-loss/Brier/RPS; KG ve 1.5–5.5 üst olayları için log-loss/Brier. Kapsam ayrıca raporlanır. İlk yarı ve ikinci yarı, korner, kart, oyuncu, gerçek xG ve kadro verileri bu deneyde ölçülmez; puanları uydurulmaz.
+Ölçüm: 1X2 log-loss/Brier/RPS; KG ve 1.5–5.5 üst olayları için log-loss/Brier. Kapsam ve gerçek olay sayıları ayrıca raporlanır. Haftalık blok bootstrap ile eşleştirilmiş kayıp farklarının %95 aralığı verilir; 10 haftadan azsa aralık yayınlanmaz. İlk yarı ve ikinci yarı, korner, kart, oyuncu, gerçek xG ve kadro verileri bu deneyde ölçülmez; puanları uydurulmaz.
 
 ## Üretime geçiş şartı
 
@@ -42,3 +42,7 @@ Aynı maçlar ve aynı sonuçlar üzerinde beş aday: fiyat/Elo/kadro içermeyen
 6. Kazanç yoksa ağırlık sıfır kalır. Bu PR hiçbir üretim tahminine TimesFM ağırlığı vermez.
 
 Resmî API: https://github.com/google-research/timesfm/blob/master/timesfm-forecasting/references/api_reference.md
+
+## GitHub Actions
+
+`timesfm-shadow-smoke` yalnız araştırma dalına push ile tetiklenir (ayrıca elle başlatılabilir). CPU ortamında gerçek checkpoint ile dört seri üzerinde ilk tahmin, ardından E0 Ağustos 2026 arşiv deneyi çalıştırılır. Paket listesi ve JSON sonuçları Actions artifact olarak saklanır. Bu kısa test üretime geçiş kanıtı değildir; iş akışı yeşil olmadan gerçek model çalışmış sayılmaz.
