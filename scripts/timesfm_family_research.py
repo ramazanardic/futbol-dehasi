@@ -60,25 +60,44 @@ def goal_events(h1,a1,h2,a2):
          (15,"highest_scoring_half"):(3,side(h1+a1,h2+a2))}
     for label,mask in (("1X",s!=2),("X2",s!=0),("12",s!=1)):
         out[2,label]=(2,mask.astype(int))
-    for line in (.5,1.5,2.5,3.5,4.5,5.5):
+    for line in (.5,1.5,2.5,3.5,4.5,5.5,6.5):
         over=(total>line).astype(int)
         out[4,f"over_{line}"]=(2,over)
         if line in (1.5,2.5,3.5,4.5):
             out[20,f"1x2_total_{line}"]=(6,s*2+over)
             out[20,f"btts_total_{line}"]=(4,kg*2+over)
-    for line in (-2,-1,1,2):
+    for line in (-3,-2,-1,1,2,3):
         out[8,f"home_{line}"]=(3,side(h+line,a))
-    for line in (-1.,-.75,-.5,-.25,0.,.25,.5,.75,1.):
+    for q in range(-8,9):
+        line=q/4
         out[9,f"home_ah_{line}"]=(5,asian(h-a,line))
-    for line in (1.75,2.,2.25,2.5,2.75,3.,3.25):
+        out[9,f"away_ah_{line}"]=(5,asian(a-h,line))
+    for q in range(6,17):
+        line=q/4
         out[9,f"asian_over_{line}"]=(5,asian(total,-line))
+        out[9,f"asian_under_{line}"]=(5,asian(-total,line))
+    out[5,"range_2_4"]=(2,((total>=2)&(total<=4)).astype(int))
+    out[5,"range_3_5"]=(2,((total>=3)&(total<=5)).astype(int))
+    out[6,"first_half_odd_even"]=(2,(h1+a1)%2)
+    out[7,"first_half_btts"]=(2,((h1>0)&(a1>0)).astype(int))
+    out[7,"second_half_btts"]=(2,((h2>0)&(a2>0)).astype(int))
+    out[7,"both_halves_btts"]=(2,((h1>0)&(a1>0)&(h2>0)&(a2>0)).astype(int))
+    out[20,"1x2_btts"]=(6,s*2+kg)
     for family,x,y in ((11,h1,a1),(12,h2,a2)):
         out[family,"btts"]=(2,((x>0)&(y>0)).astype(int))
+        out[family,"score_0_3_other"]=(17,np.where((x<=3)&(y<=3),x*4+y,16))
         for line in (.5,1.5,2.5):
             out[family,f"over_{line}"]=(2,(x+y>line).astype(int))
-    for label,x in (("home",h),("away",a)):
+    for label,x,y,x1,y1,x2,y2 in (("home",h,a,h1,a1,h2,a2),("away",a,h,a1,h1,a2,h2)):
         for line in (.5,1.5,2.5,3.5):
             out[14,f"{label}_over_{line}"]=(2,(x>line).astype(int))
+        for half,goals in (("first",x1),("second",x2)):
+            for line in (.5,1.5):
+                out[14,f"{label}_{half}_over_{line}"]=(2,(goals>line).astype(int))
+        out[14,f"{label}_clean_sheet"]=(2,(y==0).astype(int))
+        out[14,f"{label}_win_to_nil"]=(2,((x>0)&(y==0)).astype(int))
+        out[14,f"{label}_score_both_halves"]=(2,((x1>0)&(x2>0)).astype(int))
+        out[14,f"{label}_win_both_halves"]=(2,((x1>y1)&(x2>y2)).astype(int))
     return out
 
 
