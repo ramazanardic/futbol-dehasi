@@ -15,7 +15,7 @@ jobs:
   audit-11footy:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/deep-data-audit')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -41,6 +41,15 @@ jobs:
       DATASET_SHA256: ${{ matrix.sha256 }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements-lock.txt
+      - name: Install locked engine dependencies
+        run: python -m pip install -c requirements-lock.txt -e .
       - name: Download pinned public non-commercial research sample
         shell: bash
         run: |
@@ -75,12 +84,12 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --location --retry 2 --max-time 180 --proto '=https' --proto-redir '=https' -o "$RUNNER_TEMP/football-charts.csv" https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/resolve/58fb2c95c88635843e68639cad13d20d6f4b315d/football_charts_matches.csv
-          sha256sum "$RUNNER_TEMP/football-charts.csv"
+          printf '%s  %s\n' 08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10 "$RUNNER_TEMP/football-charts.csv" | sha256sum --check --strict
       - name: Read-only audit (aggregate only; credit 11footy, Fjelstul, Wyscout, Pappalardo et al. and Football Charts)
         shell: bash
         run: |
           set -euo pipefail
-          args=(--wyscout-dir "$RUNNER_TEMP/wyscout" --charts-csv "$RUNNER_TEMP/football-charts.csv")
+          args=(--wyscout-dir "$RUNNER_TEMP/wyscout" --charts-csv "$RUNNER_TEMP/football-charts.csv" --motor-shadow)
           if [[ "$COMPETITION_CODE" == PL ]]; then
             args+=(--reference-csv "$RUNNER_TEMP/fjelstul-matches.csv")
           fi
