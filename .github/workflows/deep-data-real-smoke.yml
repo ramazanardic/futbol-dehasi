@@ -28,7 +28,7 @@ jobs:
             sha256: 37337e1195a178c6732775551eefa9ef9f875ceb7fd8fa91ac31174655501d49
           - asset: germany.bundesliga
             code: BL
-            sha256: 0ad4307cf2e143ac47347fd3544f6b1384d7db78f4ad725828b6e4c7f037f0
+            sha256: 0ad4307cf2e143ac47347fd3544f6b1384d7db78f4ad725828b6e4e4c7f037f0
           - asset: italy.serie-a
             code: SA
             sha256: bf9179e4ecb44afeea7c434c938730cf5aa714d17286996bafb4ddbe2fcfb09a
