@@ -1,0 +1,49 @@
+name: timesfm-market-reference
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/timesfm-market-reference.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements-lock.txt -e . pytest
+      - run: pytest -q tests/test_timesfm_shadow.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49240562833
+          pattern: timesfm-wide-*
+          path: /tmp/timesfm-predictions
+          merge-multiple: true
+      - name: Validate complete input
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          files = list(Path("/tmp/timesfm-predictions").glob("*.jsonl"))
+          assert len(files)==84, f"Expected 84 prediction files; got {len(files)}"
+          PY
+      - name: Paired closing and historical half-engine comparison
+        run: python scripts/timesfm_market_research.py --input /tmp/timesfm-predictions --output /tmp/timesfm-market.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-market-reference
+          path: /tmp/timesfm-market.json
+          if-no-files-found: warn
