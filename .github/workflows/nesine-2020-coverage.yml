@@ -104,6 +104,67 @@ jobs:
                            source_blob_sha=original["source_blob_sha"], home_original=original["home"], away_original=original["away"])
               with (out / (name + ".json")).open("w", encoding="utf-8") as f:
                   json.dump(rows, f, ensure_ascii=False, indent=2)
+          # Second pass: exact calendar date + unique normalized ordered pair.
+          # Compare every archive row in the known competition, without score-based identity.
+          import gzip
+          from quantfoot.data.arsiv import team_key
+          from quantfoot.data.fixture_scope import excluded
+          index = defaultdict(list)
+          for primary, archive in ((True, pathlib.Path("data/matches.csv")), (False, pathlib.Path("data/arsiv/maclar.csv.gz"))):
+              opener = open if primary else gzip.open
+              with opener(archive, "rt", encoding="utf-8-sig", newline="") as stream:
+                  for r in csv.DictReader(stream):
+                      if excluded(r):
+                          continue
+                      if primary:
+                          if r.get("Division") != "EC":
+                              continue
+                          cols = ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway")
+                      else:
+                          if r.get("yarisma") not in ("england/5-nationalleague", "espn/eng.5"):
+                              continue
+                          cols = ("tarih", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep")
+                      date, home, away, hg, ag, hh, ha = (r.get(c) or "" for c in cols)
+                      if not ("2020-01-01" <= date <= "2023-12-31") or not home or not away:
+                          continue
+                      key = (date, team_key(home), team_key(away))
+                      if not key[1] or not key[2] or key[1] == key[2]:
+                          continue
+                      ft, ht = _score(hg, ag), _score(hh, ha)
+                      if not primary and r.get("durum") != "FT":
+                          ft = None
+                      if ft is None or not _valid_half(ht, ft):
+                          ht = None
+                      index[key].append((str(archive), home, away, ft, ht))
+          source_aliases = defaultdict(list)
+          for original in provenance.values():
+              source_aliases[(original["date"], team_key(original["home"]), team_key(original["away"]))].append(original)
+          normalized_counts = defaultdict(int)
+          normalized_review = []
+          for key, originals in source_aliases.items():
+              old = index.get(key, [])
+              if len(originals) != 1 or not old:
+                  normalized_counts["source_ambiguous_or_no_same_day_pair"] += len(originals)
+                  continue
+              row = originals[0]
+              ft = _score(row["ft_home"], row["ft_away"])
+              ht = _score(row["ht_home"], row["ht_away"])
+              names = {(_name(x[1]), _name(x[2])) for x in old}
+              if len(names) != 1:
+                  status = "multiple_archive_name_pairs"
+              elif {x[3] for x in old} != {ft}:
+                  status = "ft_conflict_or_unplayed"
+              elif ht is None:
+                  status = "source_half_missing"
+              else:
+                  halves = {x[4] for x in old if x[4] is not None}
+                  status = "both_scores_agree" if halves == {ht} else "half_conflict" if halves else "missing_half_candidate"
+              normalized_counts[status] += 1
+              if status in ("missing_half_candidate", "half_conflict", "ft_conflict_or_unplayed"):
+                  normalized_review.append({**row, "status": status, "archive_rows": old})
+          assert sum(normalized_counts.values()) == 1644
+          (out / "normalized_review.json").write_text(json.dumps(normalized_review, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("NATIONALLEAGUE_NORMALIZED " + json.dumps({"counts": dict(normalized_counts), "examples": normalized_review[:5]}, ensure_ascii=False))
           summary = {"counts": counts, "global_unmatched": review["counts"],
                      "missing_half_examples": candidates[:10]}
           print("NATIONALLEAGUE_REVIEW " + json.dumps(summary, ensure_ascii=False))
