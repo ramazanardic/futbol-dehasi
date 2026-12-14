@@ -5,6 +5,7 @@ import argparse
 import csv
 import datetime as dt
 import gzip
+import math
 import re
 import unicodedata
 import zipfile
@@ -299,6 +300,62 @@ def _football_charts_index(path: Path, code: str):
     return index
 
 
+
+def _half_events(ft, ht):
+    h2, a2 = ft[0] - ht[0], ft[1] - ht[1]
+    h1, a1 = ht
+    return (int(h1 + a1 >= 1), int(h1 + a1 >= 2),
+            int(h2 + a2 >= 1), int(h2 + a2 >= 2),
+            int(h1 > 0 and a1 > 0), int(h2 > 0 and a2 > 0),
+            int(h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0))
+
+
+SHADOW_MARKETS = ("first_half_over_0_5", "first_half_over_1_5",
+                  "second_half_over_0_5", "second_half_over_1_5",
+                  "first_half_btts", "second_half_btts", "both_halves_btts")
+
+
+def _shadow_measure(baseline, additions, first_test=2020):
+    """League-frequency pilot only: both arms train strictly before each test season.
+
+    Test labels are existing consistent archive labels, not the added labels.
+    No market odds, match-specific forecasts or production parameters.
+    """
+    by_season = {}
+    for season in sorted({s for s, _ in baseline if s >= first_test}):
+        train = [y for s, y in baseline if s < season]
+        extra = [y for s, y in additions if s < season]
+        test = [y for s, y in baseline if s == season]
+        if len(train) < 100 or len(test) < 30:
+            continue
+        losses = {}
+        for label, data in (("baseline", train), ("augmented", train + extra)):
+            metrics = {}
+            for i, name in enumerate(SHADOW_MARKETS):
+                p = (sum(y[i] for y in data) + 0.5) / (len(data) + 1)
+                ll = -sum(y[i] * math.log(p) + (1 - y[i]) * math.log1p(-p) for y in test) / len(test)
+                brier = sum((p - y[i]) ** 2 for y in test) / len(test)
+                metrics[name] = {"log_loss": ll, "brier": brier}
+            losses[label] = metrics
+        by_season[str(season)] = {"train_baseline": len(train), "train_added": len(extra),
+                                  "test": len(test), **losses}
+    n = sum(row["test"] for row in by_season.values())
+    overall = {}
+    if n:
+        for name in SHADOW_MARKETS:
+            overall[name] = {
+                metric: sum(row["test"] * (row["augmented"][name][metric] -
+                                          row["baseline"][name][metric])
+                            for row in by_season.values()) / n
+                for metric in ("log_loss", "brier")
+            }
+    return {"test_matches": n, "candidate_labels": len(additions),
+            "seasons": by_season, "augmented_minus_baseline": overall,
+            "limitations": ["Frequency-only pilot; not a Yari Motoru backtest.",
+                            "Retrospective snapshot; historical availability unknown.",
+                            "No production writes, no betting returns."]}
+
+
 def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Path | None = None,
                     wyscout_dir: Path | None = None, charts_csv: Path | None = None) -> dict:
     """Conservative fixture comparison; unmatched is NOT a new match."""
@@ -320,6 +377,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
     wyscout_candidate_counts = dict.fromkeys(verdict_names, 0)
     wyscout_candidate_missing_half_counts = dict.fromkeys(verdict_names, 0)
     missing_half_by_season = defaultdict(int)
+    shadow_baseline = []
+    shadow_additions = []
+    shadow_seen = set()
     index = defaultdict(set)
     candidate_index = defaultdict(set)
     provenance = defaultdict(lambda: defaultdict(set))
@@ -402,6 +462,24 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                 charts_verdict = _wyscout_verdict(charts, key, ft, ht)
                 charts_counts[charts_verdict] += 1
             records = index.get(key)
+            # Keep the pilot on strict unique identities and agreeing full-time scores.
+            # Baseline labels use archive values; add only externally corroborated missing halves.
+            if records and {r[0] for r in records} == {ft} and key not in shadow_seen:
+                shadow_seen.add(key)
+                try:
+                    day = dt.date.fromisoformat(date)
+                    pilot_season = day.year - (day.month < 7)
+                except (TypeError, ValueError):
+                    pilot_season = None
+                halves = {r[1] for r in records if r[1] is not None}
+                if pilot_season is not None:
+                    if len(halves) == 1 and _valid_half(next(iter(halves)), ft):
+                        shadow_baseline.append((pilot_season, _half_events(ft, next(iter(halves)))))
+                    elif not halves and _valid_half(ht, ft):
+                        corroborated = ((wyscout is not None and _wyscout_verdict(wyscout, key, ft, ht) == "both_scores_agree")
+                                        or (charts is not None and charts_verdict == "both_scores_agree"))
+                        if corroborated:
+                            shadow_additions.append((pilot_season, _half_events(ft, ht)))
             if not records:
                 counts["unmatched_strict_key"] += 1
                 candidates = set()
@@ -464,6 +542,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     counts["conflicting_half_time"] += 1
     return {"competition_code": code, **counts,
             "missing_valid_archive_half_by_season": dict(sorted(missing_half_by_season.items())),
+            "half_frequency_shadow": _shadow_measure(shadow_baseline, shadow_additions),
             **({"football_charts_2023_26_review": charts_counts,
                 "football_charts_missing_half_review": charts_missing_half_counts} if charts is not None else {}),
             **({"fjelstul_conflict_review": reference_counts} if reference is not None else {}),
