@@ -141,3 +141,22 @@ Yayınlanmış 1826 maçlık 2017/18 kapsamının 676 maçı bu kesin ad/tarih e
 9.523 İY eksik adayının 68'i Wyscout ile uyumlu, kalan 9455 aday için bu karşılaştırma doğrulama sağlamadı.
 Yeni tanı aşaması yalnız 2017/18 içindeki kesin eşleşmeyenlerde normalize ad adayları üretir; skoru kimlik için kullanmaz.
 Ayrıca eksik İY adaylarını başlangıç sezonuna göre sayar. Sonuçlar bekleniyor. Arşiv yazımı veya motor değişikliği yok.
+
+
+## Sezon açıkları ve dördüncü kaynak — Actions #25
+
+[Gerçek veri testi](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49247621784) başarılı.
+9.523 eksik İY adayı: 2001/02–2009/10 5215, 2010/11–2019/20 3046, 2020/21–2026/27 1262.
+2012/13 ve öncesi toplam 6617 (%69,5). En büyük sezon açıkları 2006/07 830, 2003/04 772,
+2004/05 691, 2005/06 642, 2008/09 620, 2009/10 600.
+Wyscout ek tanı: 154 normalize isimli iki skor uyumlu aday (SA 38, L1 116), bunların 25'i
+eksik İY adaylarına ait (SA 13, L1 12). Kesin eşleşme veya bağımsız doğrulama sayılmaz.
+
+[Football Charts açık sonuç arşivi](https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing):
+CC BY 4.0, 76991 maç, 92 lig, 2023–2026. Damir Devetak / Football Charts, DOI 10.5281/zenodo.22295583.
+Sabit HF commit 58fb2c95c88635843e68639cad13d20d6f4b315d. İş akışı indirilen dosyanın SHA-256 değerini
+raporlar; bağımsız beklenen özet henüz elde edilmedi. Sadece erkek üst lig kodları premier, spain1,
+germany1, italy1, france1 ve ülke/sezon filtresi uygulanır. UTC başlangıç zamanı yerel tarihe çevrilir,
+İY skoru doğrudan ht_result alanından okunur (gol dakikalarından tahmin edilmez). Ücretli API kullanılmaz.
+Eski dönem açığını kapatmaz, gerçek test henüz sonuçlanmadı. engsoccerdata ve diğer eski arşivlerde
+Football-Data dahil ortak kaynaklar mevcut; hak ve bağımsızlık belirsizliğinde yeni bağlantı eklenmedi.
