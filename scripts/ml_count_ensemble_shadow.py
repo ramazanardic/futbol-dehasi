@@ -15,6 +15,7 @@ from advanced_ml_shadow import KEY, SCORES, FEATURES, clean, features, losses, p
 from advanced_ml_count_markets import CORNER, CARD, prepare, group, options, event
 from ml_count_history_ablation import count_history
 from ml_count_component_reference import replay
+from ml_count_forward_preflight import candidate_weights
 
 NAMES = ("current_ratings", "logistic_counts", "catboost_counts")
 
@@ -37,6 +38,58 @@ def blend_weights(q):
     return w/w.sum()
 
 
+
+def fit_count_projection(states, kind):
+    """Conditional event probabilities by group, fitted only on caller-supplied training rows."""
+    states = np.asarray(states)
+    width = {"corners": 2, "cards": 4}.get(kind)
+    if width is None or states.ndim != 2 or states.shape[1] != width:
+        raise ValueError("Unexpected count state dimensions")
+    if not len(states) or not np.issubdtype(states.dtype, np.integer) or (states < 0).any():
+        raise ValueError("Training states must be nonnegative integers")
+    support, freq = np.unique(states, axis=0, return_counts=True)
+    classes = np.unique(group(states, kind))
+    groups = group(support, kind)
+    templates = np.stack([np.where(groups == key, freq, 0) for key in classes]).astype(float)
+    templates /= templates.sum(1, keepdims=True)
+    return classes, templates @ np.column_stack([event(name, support, kind) for name in options(kind)])
+
+
+def frozen_single_count_probabilities(policy, kind, projection, grouped, ratings):
+    """Price one offline fixture from fitted model outputs; no capture or production hooks.
+
+    Each grouped vector must include its estimator's class order. The caller
+    must supply a pre-kickoff feature snapshot and past-only fitted models and
+    projection. The historical ratings component is not interchangeable with
+    the daily LightGBM control.
+    """
+    weights = candidate_weights(policy, kind)
+    catalog = options(kind)
+    if set(ratings) != set(catalog):
+        raise ValueError("Ratings options must match the frozen catalog")
+    base = np.asarray([ratings[key] for key in catalog], float)
+    classes, masks = map(np.asarray, projection)
+    if (classes.ndim != 1 or not len(classes) or len(np.unique(classes)) != len(classes)
+            or masks.shape != (len(classes), len(catalog))
+            or not np.isfinite(masks).all() or (masks < -1e-12).any() or (masks > 1 + 1e-12).any()
+            or not np.isfinite(base).all() or (base < 0).any() or (base > 1).any()):
+        raise ValueError("Invalid count projection or ratings probabilities")
+    expected = set(NAMES) - {"current_ratings"}
+    if set(grouped) != expected:
+        raise ValueError("Grouped member names must match the frozen policy")
+    out = weights["current_ratings"] * base
+    for name in NAMES[1:]:
+        member_classes, probabilities = grouped[name]
+        if not np.array_equal(member_classes, classes):
+            raise ValueError(f"Class order mismatch: {name}")
+        mass = np.asarray(probabilities, float)
+        if (mass.shape != (len(classes),) or not np.isfinite(mass).all()
+                or (mass < 0).any() or (mass > 1).any() or not np.isclose(mass.sum(), 1, atol=1e-12, rtol=0)):
+            raise ValueError(f"Invalid probability mass: {name}")
+        out += weights[name] * (mass @ masks)
+    return dict(zip(catalog, np.clip(out, 0, 1).tolist()))
+
+
 def evaluate(d, rows, kind, cols, extra):
     from catboost import CatBoostClassifier
     opts = options(kind)
@@ -53,12 +106,8 @@ def evaluate(d, rows, kind, cols, extra):
         ts,ys = tr[cols].to_numpy(int),te[cols].to_numpy(int)
         if not np.array_equal(ys,np.asarray([ref[k][3] for k in keys],int)):
             raise ValueError("Outcome mismatch")
-        support,freq = np.unique(ts,axis=0,return_counts=True)
-        tg,sg = group(ts,kind),group(support,kind)
-        classes = np.unique(tg)
-        t = np.stack([np.where(sg==k,freq,0) for k in classes]).astype(float)
-        t /= t.sum(1,keepdims=True)
-        masks = t @ np.column_stack([event(o,support,kind) for o in opts])
+        tg = group(ts,kind)
+        classes,masks = fit_count_projection(ts,kind)
         y = np.column_stack([event(o,ys,kind) for o in opts]).astype(int)
         pred = {"current_ratings":np.stack([ref[k][2] for k in keys])}
         models = {
