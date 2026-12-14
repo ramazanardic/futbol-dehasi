@@ -198,3 +198,26 @@ Küresel canlı motor parametrelerine birebir denk değildir (lig bazlı yeniden
 Geçmişteki veri erişilebilirliği bilinmiyor; ticari kullanım ve ROI sonucu yok, üretim yazımı yok.
 Yeni gerçek motor testi henüz doğrulanmadı. Football Charts için önceki beş runner'ın gözlediği
 SHA-256 sonraki indirmelerde sabitlendi; bu bağımsız yayıncı özet doğrulaması sayılmaz.
+
+
+## Gerçek motor araştırma sonucu — Actions #36
+
+[Gerçek motor testi](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49249495349)
+ve [CI #675](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49249495414) başarılı.
+
+| Lig | Test maçı | Aday | Kabul |
+|---|---:|---:|---:|
+| PL | 2164 | 6 | 0 |
+| LL | 2138 | 94 | 0 |
+| SA | 2194 | 47 | 0 |
+| BL | 1624 | 39 | 0 |
+| L1 | 1895 | 6 | 0 |
+| Toplam | 10015 | 192 | 0 |
+
+192 adayın tamamı olası birincil arşiv çakışması veto kuralına takıldı. İki kolun 13 pazarında
+fark sıfırdır; yeni veri etkisi ölçülmüş değildir. Yeni tanı birincil arşivde repo takım eşleştirme
+anahtarını kullanarak tekil kimlik + İY/MS uyumunu, İY eksikliği/çelişkisini, MS çelişkisini,
+çoklu kimlik adayını ve yalnız skor adayını ayrı sayar. Bu tanı veto kuralını gevşetmez.
+Genişletilmiş arşivdeki çelişkiler kaynak, yarışma ve sezon bazında raporlanır; bir maç
+birden çok kaynak grubunda sayılabilir. Sonuçlar bekleniyor; arşiv veya canlı parametre yazımı yok.
+Temmuz başlangıçlı tarih kohortları kullanılır; pandemi sezonları resmî sezon sınırlarıyla farklılık gösterebilir.
