@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-14T14:23:02+00:00.
+Son kayıt turu (UTC) 2026-12-14T15:23:05+00:00.
 Maç öncesi tahmin 668, doğrulanmış sonuç 409.
 
 ## Aynı maçlarda 1X2 kör testi
@@ -21,13 +21,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 3.5 Üst | 4.35 | 5.50 | +26.44% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | 6+ Gol | 4.37 | 5.32 | +21.74% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 2 + 2.5 Alt | 8.34 | 6.81 | -18.35% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + KG Yok | 26.00 | 21.25 | -18.27% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 2.5 Üst | 2.86 | 3.38 | +18.18% |
 | 2026-12-14 | Antigua GFC – Xelajú MC | 2.5 Üst | 1.43 | 1.69 | +18.18% |
 | 2026-12-14 | Marathón – Motagua | MS 2 | 3.58 | 4.23 | +18.16% |
-| 2026-12-14 | Smouha SC – Zamalek | MS 2 + 3.5 Üst | 9.90 | 11.60 | +17.17% |
-| 2026-12-14 | Otelul Galati – Petrolul Ploiesti | 6+ Gol | 13.40 | 15.70 | +17.16% |
-| 2026-12-14 | Police Tero F.C. – Chiangmai United | 2.5 Alt | 1.67 | 1.94 | +16.17% |
-| 2026-12-14 | Antigua GFC – Xelajú MC | 2.5 Alt | 1.82 | 1.53 | -15.93% |
-| 2026-12-14 | Smouha SC – Zamalek | MS 1 + 3.5 Üst | 18.05 | 20.55 | +13.85% |
-| 2026-12-14 | Smouha SC – Zamalek | MS X + 2.5 Üst | 17.55 | 19.95 | +13.68% |
-| 2026-12-14 | Smouha SC – Zamalek | MS X + 3.5 Üst | 17.35 | 19.70 | +13.54% |
-| 2026-12-14 | Smouha SC – Zamalek | 4-5 Gol | 5.40 | 6.13 | +13.52% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + KG Var | 3.29 | 3.88 | +17.93% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 2 + KG Yok | 5.36 | 4.42 | -17.54% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | 2.5 Alt | 2.87 | 2.37 | -17.42% |
