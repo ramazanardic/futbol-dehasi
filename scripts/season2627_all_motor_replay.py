@@ -41,9 +41,9 @@ def identity(r):
     return str(r["MatchDate"])[:10],str(r["HomeTeam"]),str(r["AwayTeam"])
 
 
-def load(path, exchange, league):
+def load(path, exchange, league, *, end=END):
     f=pd.read_csv(path,low_memory=False)
-    f=f[(f.Division==league)&(f.MatchDate>=HISTORY)&(f.MatchDate<END)]
+    f=f[(f.Division==league)&(f.MatchDate>=HISTORY)&(f.MatchDate<end)]
     rows={}
     audit=Counter()
     for r in f.to_dict("records"):
@@ -65,7 +65,7 @@ def load(path, exchange, league):
             names=dict(FTHG="FTHome",FTAG="FTAway",HTHG="HTHome",HTAG="HTAway",
                        HC="HomeCorners",AC="AwayCorners",HY="HomeYellow",AY="AwayYellow",HR="HomeRed",AR="AwayRed")
             for x in d.to_dict("records"):
-                if pd.isna(x["MatchDate"]) or not START<=x["MatchDate"]<END or excluded(x):
+                if pd.isna(x["MatchDate"]) or not START<=x["MatchDate"]<end or excluded(x):
                     continue
                 if pd.isna(x.get("HomeTeam")) or pd.isna(x.get("AwayTeam")):
                     continue
