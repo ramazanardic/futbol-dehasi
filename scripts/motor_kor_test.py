@@ -130,10 +130,16 @@ def halves(df):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--kanit", action="store_true", help="2026/27 eşleştirilmiş referans denetimi")
     parser.add_argument("--cikti", type=Path, default=Path("reports/research/motor_kor_test"))
-    path = parser.parse_args().cikti
+    args = parser.parse_args()
+    path = args.cikti
     path.mkdir(parents=True, exist_ok=True)
     data, df = replay()
+    if args.kanit:
+        from motor_kanit import audit
+
+        audit(data, df, path)
     data.to_csv(path / "denemeler.csv.gz", index=False)
     score(data, ["season", "Division", "pazar", "bant"]).to_csv(path / "hata.csv", index=False)
     score(data, ["season", "pazar"]).to_csv(path / "pazar.csv", index=False)

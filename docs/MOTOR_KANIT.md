@@ -1,0 +1,36 @@
+# Futbol Dehası • 2026/27 motor sınaması
+
+14 Aralık 2026 tarihli ilk ölçümde hiçbir motor için sürekli bahis getirisi veya piyasaya üstünlük doğrulanmadı. Önceki sezonun lig sıklığına göre en tutarlı farklar maç sonucu ve kornerde görüldü.
+
+| Model | Test | Önceki lig sıklığını geçti | Daha güçlü referans |
+|---|---|---:|---|
+| İlk Motor, arşiv formu | 2.786 ortak maç, beş sonuç | 2/5 | Basit piyasa beşinde de daha iyi |
+| Kapanış | Aynı karşılaşmalar | 5/5 | Basit piyasaya fark beşinde de belirsiz |
+| Yarı | 3.000 maç, iki devre ayrı | 2/2 | Binom dağılımına fark ikisinde de belirsiz |
+| Korner | 2.746 maç | 6/6 | Doğrulanmış korner fiyatları eksik |
+| Kart | Aynı 2.746 maç | 1/3 | Doğrulanmış kart fiyatları eksik |
+
+Maç kümeleri kesişir. İlk Motor'un olumlu sonuçları MS 1 ve MS 2'de, kart modelininki ev sahibi 1,5 kart üstünde. Kart tanımı arşivde takımın sarı ve kırmızı kart toplamıdır. Bahis sağlayıcısının kart puanı hesabıyla eşdeğer kabul edilmez.
+
+## Yöntem
+
+Haftalık güncelleme komutu `python scripts/motor_kor_test.py --kanit`. [Güncel karşılaştırmalar](../reports/research/motor_kor_test/kanit.csv) ve [Nesine sonuçları](../reports/research/motor_kor_test/nesine_130.csv) her çalışmada yeniden hesaplanır. Bu sayfadaki sayılar ilk ölçüme aittir.
+
+* Tam maç karşılaştırmasında her sonuç ayrı bir ikili hedeftir. Aynı maçlarda Betfair Exchange'in maç öncesi 1,30 ve üzeri fiyatları kullanılır. Basit piyasa referansı ters oranların toplamlarına bölünmesidir. Kapanış Motoru aynı fiyatlara kendi marj düzeltmesini uygular. İlk Motor'un tarihsel hesabında bugünkü Elo kullanılmaz. [Önceki testin kapsamı](MOTOR_KARSILASTIRMA.md).
+* Devre sonuçlarında üç sınıf birlikte değerlendirilir. İkinci yarıda sadece devre sonrasındaki goller sayılır. Basit binom modeli aynı maç önü gol tablosunu sabit payla ikiye böler. Yarı modelinin parametreleri sezon öncesine kadar eğitilir.
+* Korner ve kartta LightGBM 1 Temmuz 2026 öncesindeki verilerle yeniden eğitilir. Önceki sezon erken durdurma için kullanılır. Aynı gün içinde lig ortalamaları gün başındaki değerlerde tutulur. Aynı takıma aynı gün birden çok maç yazılan satırlar elenir. Doğrulanmış yarı ve korner/kart fiyatları tarihsel örneklemde bulunmadığından bu alanlarda 1,30 filtresi yoktur.
+* Tüm gruplarda referanslardan biri 2025/26 lig sıklığıdır. Brier hatası küçüldükçe olasılık tahmini iyileşir. Fark model eksi referanstır. İkili hedef ile üç sınıflı hedefin büyüklükleri karşılaştırılmaz.
+* Aynı karşılaşmaların eşleştirilmiş farkları pazartesi–pazar haftalarına ayrılır. 20 hafta, 30.000 tekrarlı blok bootstrap, sabit tohum ve 33 kıyas için Bonferroni düzeltmeli yaklaşık %95 aile güven düzeyi kullanıldı. Üst sınır sıfırın altındaysa daha iyi, alt sınır sıfırın üstündeyse daha kötü kabul edilir. Aksi halde sonuç belirsizdir. 12 haftadan az veriyle karar verilmez. Az sayıda hafta, haftalar arası bağımlılık ve sezon boyunca tekrarlanan incelemeler yorumu sınırlar. Bu geriye dönük ölçüm bağımsız bir dış denetim değildir.
+
+## Nesine'de 1,30 ve üzeri
+
+Yalnız maç öncesi kaydedilmiş, girdi saatleri doğrulanmış tam pazarların ilk satırı kullanılır. Model referansı en fazla iki saat, bülten en fazla beş dakika eski olabilir. MS dışındaki karşılaştırmalarda gol fiyatı da gerekir. Her maç ve pazarda 1,30 ve üzerindeki en yüksek model olasılığı, aynı tekliflerden en düşük oranı seçme kuralıyla karşılaştırılır. Birer birimlik varsayımsal net getiri ölçülür. Gerçek bahis veya başlangıçta onaylanmış kupon kaydı değildir. Bir maç birkaç pazarda yer alabilir.
+
+| Pazar | Motor isabeti | En düşük oran isabeti | Modelin net getirisi |
+|---|---:|---:|---:|
+| MS | 112/253 | 113/253 | −%15,8 |
+| 2,5 gol | 114/228 | 117/228 | −%20,3 |
+| İlk yarı | 60/151 | 59/151 | −%23,7 |
+| İlk yarı/maç sonucu | 48/152 | 48/152 | −%24,1 |
+
+Sadece 2–3 UTC gününden veri var. İkinci yarı için uygun eksiksiz kayıt bulunmadı. Örneklem kalıcı kazanç veya kayıp oranı çıkarmak için çok kısa. Bu ölçüm otomatik seçim veya model ağırlığı değişikliği yapmaz.
