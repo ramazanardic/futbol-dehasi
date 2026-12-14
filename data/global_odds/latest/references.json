@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T22:53:02+00:00",
+ "generated_utc": "2026-12-14T23:23:02+00:00",
  "full_utc": "2026-12-14T22:01:47+00:00",
  "references": [
   {
@@ -11717,13 +11717,13 @@
    "ou": [
     2.5,
     [
-     1.3319,
-     4.0131
+     1.3283,
+     4.046
     ]
    ],
-   "fetched_utc": "2026-12-14T22:53:00+00:00",
+   "fetched_utc": "2026-12-14T23:23:00+00:00",
    "x12_spread": -0.0195,
-   "ou_spread": -0.0393
+   "ou_spread": -0.0339
   },
   {
    "source": "Matchbook (borsa)",
@@ -15052,23 +15052,46 @@
    "away": "Pumas UNAM Women",
    "kickoff_utc": "2026-12-15T01:00:00Z",
    "x12": [
-    1.3798,
-    6.5097,
-    8.2194
+    1.3632,
+    6.5497,
+    8.7898
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-14T22:22:58+00:00",
-   "x12_spread": 0.032,
+   "ou": [
+    2.5,
+    [
+     1.3226,
+     4.1
+    ]
+   ],
+   "fetched_utc": "2026-12-14T23:22:59+00:00",
+   "x12_spread": 0.0277,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.6143,
+     "NO|No": 0.3857
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.4454,
+     "OVER|Over 3.5 goals": 0.5546
+    },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6387,
-     "OVER|Over 4.5 goals": 0.3613
+     "UNDER|Under 4.5 goals": 0.6465,
+     "OVER|Over 4.5 goals": 0.3535
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.7937,
-     "OVER|Over 5.5 goals": 0.2063
+     "UNDER|Under 5.5 goals": 0.7997,
+     "OVER|Over 5.5 goals": 0.2003
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.1655,
+     "OVER|Over 0.5 goals": 0.8345
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.7409,
+     "OVER|Over 2.5 goals": 0.2591
     }
-   }
+   },
+   "ou_spread": 0.0345
   },
   {
    "source": "Smarkets (borsa)",
