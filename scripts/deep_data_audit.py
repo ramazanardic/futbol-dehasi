@@ -257,8 +257,50 @@ def _wyscout_verdict(index, key, ft, ht):
     return "both_scores_agree" if ref_ht == ht else "half_time_disagrees"
 
 
+
+FOOTBALL_CHARTS_CODES = {
+    "PL": ("premier", "England"), "LL": ("spain1", "Spain"),
+    "SA": ("italy1", "Italy"), "BL": ("germany1", "Germany"),
+    "L1": ("france1", "France"),
+}
+
+
+def _football_charts_index(path: Path, code: str):
+    """CC BY 4.0 snapshot; explicitly scope men's first divisions before score parsing."""
+    league, country = FOOTBALL_CHARTS_CODES[code]
+    timezone = ZoneInfo(WYSCOUT_SCOPE[code][1])
+    index = defaultdict(dict)
+    with path.open("rt", encoding="utf-8-sig", newline="") as stream:
+        for row_id, row in enumerate(csv.DictReader(stream)):
+            if row["league"] != league or row["country"] != country:
+                continue
+            if row["season"] not in {"2023-2024", "2024-2025", "2025-2026"}:
+                continue
+            try:
+                instant = dt.datetime.fromisoformat(row["kickoff_utc"].replace("Z", "+00:00"))
+                if instant.tzinfo is None:
+                    continue
+                date = instant.astimezone(timezone).date().isoformat()
+            except (ValueError, AttributeError):
+                continue
+            ft = _score(row["home_goals"], row["away_goals"])
+            parts = row["ft_result"].split(":")
+            if ft is None or len(parts) != 2 or _score(*parts) != ft:
+                continue
+            parts = row["ht_result"].split(":")
+            ht = _score(*parts) if len(parts) == 2 else None
+            if not _valid_half(ht, ft):
+                ht = None
+            home, away = _name(row["home_team"]), _name(row["away_team"])
+            if home and away and home != away:
+                index[(date, home, away)][row_id] = (ft, ht)
+    if not index:
+        raise ValueError(f"No scoped Football Charts reference for {code}")
+    return index
+
+
 def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Path | None = None,
-                    wyscout_dir: Path | None = None) -> dict:
+                    wyscout_dir: Path | None = None, charts_csv: Path | None = None) -> dict:
     """Conservative fixture comparison; unmatched is NOT a new match."""
     division, leagues = ARCHIVE_LEAGUES[code]
     if reference_csv is not None and code != "PL":
@@ -269,6 +311,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
     wyscout = _wyscout_index(wyscout_dir, code) if wyscout_dir is not None else None
     verdict_names = ("ambiguous", "unavailable", "full_time_disagrees", "half_time_unavailable",
                      "both_scores_agree", "half_time_disagrees")
+    charts = _football_charts_index(charts_csv, code) if charts_csv is not None else None
+    charts_counts = dict.fromkeys(verdict_names, 0)
+    charts_missing_half_counts = dict.fromkeys(verdict_names, 0)
     wyscout_counts = dict.fromkeys(verdict_names, 0)
     wyscout_missing_half_counts = dict.fromkeys(verdict_names, 0)
     wyscout_candidates = _wyscout_candidate_index(wyscout) if wyscout is not None else None
@@ -353,6 +398,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                 if verdict == "unavailable" and date >= "2017-07-01" and date < "2018-07-01":
                     candidate_verdict = _wyscout_candidate_verdict(wyscout_candidates, key, ft, ht)
                     wyscout_candidate_counts[candidate_verdict] += 1
+            if charts is not None:
+                charts_verdict = _wyscout_verdict(charts, key, ft, ht)
+                charts_counts[charts_verdict] += 1
             records = index.get(key)
             if not records:
                 counts["unmatched_strict_key"] += 1
@@ -397,6 +445,8 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     except (TypeError, ValueError):
                         season = "unknown"
                     missing_half_by_season[season] += 1
+                    if charts is not None:
+                        charts_missing_half_counts[charts_verdict] += 1
                     if wyscout is not None:
                         wyscout_missing_half_counts[verdict] += 1
                         if candidate_verdict is not None:
@@ -414,6 +464,8 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     counts["conflicting_half_time"] += 1
     return {"competition_code": code, **counts,
             "missing_valid_archive_half_by_season": dict(sorted(missing_half_by_season.items())),
+            **({"football_charts_2023_26_review": charts_counts,
+                "football_charts_missing_half_review": charts_missing_half_counts} if charts is not None else {}),
             **({"fjelstul_conflict_review": reference_counts} if reference is not None else {}),
             **({"wyscout_2017_18_review": wyscout_counts,
                 "wyscout_missing_archive_half_review": wyscout_missing_half_counts,
@@ -436,14 +488,17 @@ def main() -> None:
     parser.add_argument("--archive-root", type=Path, help="Optional read-only comparison with existing data directory")
     parser.add_argument("--reference-csv", type=Path, help="Optional Fjelstul PL final-score research reference")
     parser.add_argument("--wyscout-dir", type=Path, help="Optional pinned Wyscout 2017/18 match reference")
+    parser.add_argument("--charts-csv", type=Path, help="Optional CC BY Football Charts results snapshot")
     args = parser.parse_args()
+    if args.charts_csv is not None and args.archive_root is None:
+        parser.error("--charts-csv requires --archive-root")
     if args.wyscout_dir is not None and args.archive_root is None:
         parser.error("--wyscout-dir requires --archive-root")
     if args.reference_csv is not None and (args.archive_root is None or set(args.verified_men_code) != {"PL"}):
         parser.error("--reference-csv requires --archive-root and PL only")
     result = audit(args.database, set(args.verified_men_code))
     if args.archive_root is not None:
-        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv, args.wyscout_dir)
+        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv, args.wyscout_dir, args.charts_csv)
                                      for code in sorted(set(args.verified_men_code))]
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
