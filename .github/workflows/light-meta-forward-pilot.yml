@@ -3,7 +3,7 @@ name: light-meta-forward-pilot
 on:
   push:
     branches: [research/timesfm-shadow]
-    paths: ['.github/workflows/light-meta-forward-pilot.yml']
+    paths: ['.github/workflows/light-meta-forward-pilot.yml', 'research/light-meta-forward-trigger.txt']
   workflow_dispatch:
     inputs:
       mode:
@@ -67,19 +67,19 @@ jobs:
           cp seed-archive/light-meta-study-v1/policy.json /tmp/seed/policy.json
           echo "6fa2199e46a67ccbdaace47fd618edc92d8a310df4d72f7e5f4a68946e70ea5c  /tmp/seed/policy.json" | sha256sum -c -
       - name: Preview only
-        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'preview'
+        if: ${{ !((github.event_name == 'workflow_dispatch' && inputs.mode == 'record') || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'light-meta-record:'))) }}
         run: python scripts/light_meta_forward.py --preview --data live-data/data --policy /tmp/seed/policy.json --output /tmp/light-preview/preview.json
       - uses: actions/upload-artifact@v4
-        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'preview'
+        if: ${{ !((github.event_name == 'workflow_dispatch' && inputs.mode == 'record') || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'light-meta-record:'))) }}
         with:
           name: light-meta-preview-${{ github.run_id }}
           path: /tmp/light-preview/preview.json
           if-no-files-found: error
       - name: Prospective pilot record
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'record'
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'record') || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'light-meta-record:'))
         run: python scripts/light_meta_forward.py --data live-data/data --policy /tmp/seed/policy.json --output /tmp/light-record/forward.json
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'record'
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'record') || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'light-meta-record:'))
         with:
           name: timesfm-forward-record-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/light-record/forward.json
@@ -121,7 +121,7 @@ jobs:
       - run: pytest -q tests/test_light_meta_archive.py
       - name: Verify and preserve seed policy and eligible record artifacts
         env:
-          RECORD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'record' }}
+          RECORD_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'record') || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'light-meta-record:')) }}
         run: |
           if [ "$RECORD_MODE" = "true" ]; then
             python scripts/light_meta_archive.py --archive durable-archive --record
