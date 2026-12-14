@@ -113,6 +113,89 @@ ARCHIVE_LEAGUES = {
 }
 
 
+
+def recent_coverage(path: Path, approved_codes: set[str], since: str = "2020-01-01") -> dict:
+    """Calendar-year observed coverage; no assertion that the fixture universe is complete."""
+    if dt.date.fromisoformat(since).isoformat() != since or not approved_codes:
+        raise ValueError("Valid ISO date and verified men's codes required")
+    codes = sorted(approved_codes)
+    with sqlite3.connect(path.resolve(strict=True).as_uri() + "?mode=ro", uri=True) as db:
+        db.execute("PRAGMA query_only = ON")
+        columns = {name: {r[1] for r in db.execute(f"PRAGMA table_info({name})")}
+                   for name in ("match_team_statistics", "match_players", "match_team_sheets",
+                                "player_match_statistics", "match_events", "shots", "matches")}
+        fields = {}
+        unavailable = []
+        def both(label, table, needed, predicate):
+            if {"match_id", "team_id", *needed} <= columns[table]:
+                fields[label] = " AND ".join(
+                    f"EXISTS (SELECT 1 FROM {table} t WHERE t.match_id=m.match_id "
+                    f"AND t.team_id=m.{side}_team_id AND ({predicate}))"
+                    for side in ("home", "away"))
+            else:
+                unavailable.append(label)
+
+        fields["half_scores_present"] = "m.home_goals_half_time IS NOT NULL AND m.away_goals_half_time IS NOT NULL"
+        for field in ("shots", "shots_on_target", "corners", "fouls", "offsides", "yellow_cards", "red_cards"):
+            # Report rows only for corners/fouls, because feed stubs can be zero.
+            predicate = f"typeof(t.{field})='integer' AND t.{field}>=0"
+            needed = {field}
+            if field in {"corners", "fouls"}:
+                predicate += " AND t.layer='report'"
+                needed.add("layer")
+            both("both_teams_observed_" + field, "match_team_statistics", needed, predicate)
+        both("both_teams_formation_present", "match_team_sheets", {"formation"},
+             "length(trim(t.formation))>0")
+        both("both_teams_any_player_statistics", "player_match_statistics", {"player_id"}, "t.player_id IS NOT NULL")
+        both("both_teams_observed_shot_xg", "shots", {"xg"}, "typeof(t.xg) IN ('integer','real') AND t.xg BETWEEN 0 AND 1")
+        if {"match_id", "team_id", "player_id", "started", "minutes_played"} <= columns["match_players"]:
+            fields["both_teams_11_starters_with_minutes"] = " AND ".join(
+                f"(SELECT COUNT(DISTINCT p.player_id) FROM match_players p WHERE p.match_id=m.match_id "
+                f"AND p.team_id=m.{side}_team_id AND p.started=1 AND p.minutes_played>=0)=11 "
+                f"AND (SELECT COUNT(DISTINCT p.player_id) FROM match_players p WHERE p.match_id=m.match_id "
+                f"AND p.team_id=m.{side}_team_id AND p.started=1)=11"
+                for side in ("home", "away"))
+            for field in ("assists", "shots", "shots_on_target", "key_passes", "fouls_committed", "yellow_cards"):
+                label = "all_22_starters_observed_" + field
+                if {"match_id", "team_id", "player_id", field} <= columns["player_match_statistics"]:
+                    fields[label] = fields["both_teams_11_starters_with_minutes"] + " AND NOT EXISTS (" + (
+                        "SELECT 1 FROM match_players p WHERE p.match_id=m.match_id AND p.started=1 "
+                        "AND p.team_id IN (m.home_team_id,m.away_team_id) AND NOT EXISTS ("
+                        "SELECT 1 FROM player_match_statistics t WHERE t.match_id=p.match_id "
+                        "AND t.team_id=p.team_id AND t.player_id=p.player_id "
+                        f"AND typeof(t.{field})='integer' AND t.{field}>=0))")
+                else:
+                    unavailable.append(label)
+        else:
+            unavailable.extend(["both_teams_11_starters_with_minutes", "all_22_starters_statistics"])
+        if {"match_id", "event_id"} <= columns["match_events"]:
+            fields["any_event_record"] = "EXISTS (SELECT 1 FROM match_events t WHERE t.match_id=m.match_id)"
+        else:
+            unavailable.append("any_event_record")
+        projections = ", ".join(f"SUM(CASE WHEN {expr} THEN 1 ELSE 0 END)" for expr in fields.values())
+        placeholders = ",".join("?" for _ in codes)
+        query = f"""SELECT m.competition_code, substr(m.local_date,1,4), COUNT(*), {projections}
+                    FROM matches m WHERE m.status='played' AND m.local_date>=?
+                    AND m.competition_code IN ({placeholders})
+                    GROUP BY m.competition_code, substr(m.local_date,1,4)
+                    ORDER BY m.competition_code, substr(m.local_date,1,4)"""
+        rows = []
+        for row in db.execute(query, [since, *codes]):
+            n = row[2]
+            rows.append({"competition_code": row[0], "year": row[1], "observed_played": n,
+                         "observed": dict(zip(fields, row[3:], strict=True)),
+                         "not_observed": {key: n - val for key, val in zip(fields, row[3:], strict=True)}})
+    return {"since": since, "calendar_years": rows, "schema_unavailable": unavailable,
+            "not_measured": ["external_fixture_universe", "injury_history", "odds_history",
+                             "xGOT", "point_in_time_lineups", "event_completeness"],
+            "limitations": ["Denominator is source-observed played matches, not official fixtures.",
+                            "Presence does not prove accuracy or complete events.",
+                            "Player coverage measures starters; substitutes not counted.",
+                            "Some shot xG present does not establish complete shot capture.",
+                            "Corners and fouls count report rows only to avoid zero feed stubs.",
+                            "Non-commercial research; no production ingestion."]}
+
+
 def _name(value: str) -> str:
     # Conservative normalization: retain words and accents; no inferred aliases.
     return " ".join(unicodedata.normalize("NFC", value or "").casefold().split())
@@ -812,6 +895,7 @@ def main() -> None:
     if args.reference_csv is not None and (args.archive_root is None or set(args.verified_men_code) != {"PL"}):
         parser.error("--reference-csv requires --archive-root and PL only")
     result = audit(args.database, set(args.verified_men_code))
+    result["coverage_since_2020"] = recent_coverage(args.database, set(args.verified_men_code))
     if args.archive_root is not None:
         result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv, args.wyscout_dir, args.charts_csv, args.motor_shadow)
                                      for code in sorted(set(args.verified_men_code))]
