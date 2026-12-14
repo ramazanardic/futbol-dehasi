@@ -401,3 +401,20 @@ J.League kökenli, yeniden dağıtım izni henüz doğrulanmadı. FootyStats J2/
 National North/South geçmiş katalogları mevcut; izinli ücretsiz tam dosya kapsamı teyitsiz.
 Bet-Done geniş 2015–2025 sonuç/oran kataloğu gösterir, yeniden kullanım izni doğrulanmadı.
 Yeni otomatik erişim veya veri aktarımı yapılmadı.
+
+
+### İlk yarı skorları — somut inceleme dosyası
+
+[Envanter #22](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49262722353)
+inventory işi başarılı. `football_charts_missing_half_review.csv` araştırma çıktısı:
+127 benzersiz (kaynak lig/tarih/ev/deplasman) kimliği; İY skoru FT skorunu aşan aday yok.
+Avusturya2 3, İngiltere League One 2, Almanya Regionalliga Nord 1, Hollanda2 102,
+İtalya Serie C A 3, National League 15, Polonya2 1.
+Kaynak: Damir Devetak / Football Charts (football-charts.com),
+[football-charts-results-goal-timing](https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing),
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), sabit kaynak commit
+58fb2c95c88635843e68639cad13d20d6f4b315d; SHA-256
+08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10.
+Türetilen dosyada takım adları normalize edilmiş ve adaylar filtrelenmiştir.
+Bu dosya bağımsız skor doğrulaması veya üretim verisi değildir; kaynak ve yerel arşiv
+FT uyumu, HT boşluğu koşullarıyla oluşturulmuştur. Ana arşivdeki satırlar değiştirilmedi.
