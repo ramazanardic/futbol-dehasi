@@ -7,6 +7,7 @@ import argparse
 import datetime as dt
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -171,7 +172,17 @@ def test_parse_rows_include_half_markets(tmp_path):
 
 
 def _git(cwd, *a):
-    return subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True).stdout.strip()
+    env = os.environ.copy()
+    env["GIT_CONFIG_COUNT"] = "1"
+    env["GIT_CONFIG_KEY_0"] = "safe.bareRepository"
+    env["GIT_CONFIG_VALUE_0"] = "all"
+    return subprocess.run(
+        ["git", "-C", str(cwd), *a],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=env,
+    ).stdout.strip()
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git yok")

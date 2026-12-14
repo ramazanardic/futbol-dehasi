@@ -55,11 +55,8 @@ benzetimidir; canlı hattın bütün bileşenleri değildir. Tarih aralığı da
 - Sonuç karnesi, aynı resmi tamamlanmış maçları iki modele de verir. Eksik
   veya tutarsız sonuçlar notlanmaz. Birden çok `--tarih` seçilebilir:
 
-```bash
-python scripts/ortak_skor_deneyi.py --out /tmp/ortak_skor.json
-QUANTFOOT_AI=chatgbttahmin python scripts/skor_golge_karne.py --tarih YYYY-MM-DD
-QUANTFOOT_AI=chatgbttahmin python scripts/clv_defteri.py --sonuclandir --ozet --tarih YYYY-MM-DD
-```
+Bu eski pilotun ayrı kayıt/karne betikleri kaldırılmıştır; güncel doğrulama akışı
+`scripts/ileri_kayit.py` ve motor denetim scriptleri üzerinden yürütülür.
 
 Geleceğe dönük veri yokken yeni modeli seçmek için gerekçe yoktur. Yeni bir
 adayın canlıya alınması için en azından önceden belirlenen örnek sayısında

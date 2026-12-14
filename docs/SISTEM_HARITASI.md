@@ -11,7 +11,7 @@ rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 | `scripts/fetch_global_odds.py` | Keskin piyasa fiyatları (borsa, Pinnacle benzeri bürolar) | `data/global_odds/latest/` | `global-odds` iş akışı |
 | `scripts/elo_yerel_guncelle.py` | Yerel kulüp Elo'su, ESPN sonuçlarıyla her gün ilerletilir (Club Elo GitHub sunucularından gelen bağlantıyı kabul etmediği için Club Elo okuması kaldırıldı) | `data/clubelo_fallback.json` | `global-odds` iş akışı |
 | football-data.co.uk (`scripts/arsiv_guncelle.py`) | Sonuçlar, açılış/kapanış oranları (Pinnacle dahil) | `data/matches.csv` | Elle |
-| Geniş arşiv (`scripts/arsiv_*.py`) | 655 bin+ maç | `data/arsiv/` | Elle |
+| Geniş arşiv (`scripts/arsiv_*.py`) | 826 bin+ ayrık maç | `data/arsiv/` | Elle |
 | Open-Matchday CSV'leri | 100+ lig fikstür, sonuç ve 20 büro oranı | Bellek (anlık indirilir) | `open_matchday_tahmin.py` |
 | ESPN | Canlı fikstürler ve sonuçlar | `data/ileri_kayit/` (sonuç) | `ileri-kayit`, `ilk11-guncelle`, canlı modüller |
 

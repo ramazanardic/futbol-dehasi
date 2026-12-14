@@ -46,7 +46,7 @@ Motorun elle seçilmiş eksik-oyuncu katsayıları (`shot_xg_lineup.py`) savunma
 ## Sonuç
 
 1. Kapanış fiyatını yenmenin yolu ilk 11 değil. Piyasa ilk 11'i fiyatlıyor.
-2. İlk 11'in değeri **zamanlamada**: açılış ya da erken fiyatla yapılan tahmin, ilk 11 açıklanınca yenilenmeli. Hafif oran yenilemesi (`global-odds.yml`, `--light`) ve `scripts/post_lineup_recheck.py` bunu yapar.
+2. İlk 11'in değeri **zamanlamada**: açılış ya da erken fiyatla yapılan tahmin, ilk 11 açıklanınca yenilenmeli. Hafif oran yenilemesi `global-odds.yml` iş akışının `--light` moduyla yapılır.
 3. Sürpriz bir kaleci ya da defans değişikliği, piyasa fiyatı güncellenmeden önce rakibin gol beklentisi için gerçek bir işarettir.
 
 Kaynak: ESPN herkese açık maç özeti. Yalnızca ilk 11 oyuncu kimliği ve mevkisi saklanır (`data/cache/espn_ilk11/`, git'e girmez).

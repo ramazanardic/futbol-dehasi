@@ -15,10 +15,7 @@ Aynı maç, aynı karar saati ve aynı doğrulanmış 90 dakika sonucu kullanıl
   model kaydı sonra, hepsi maçtan önce olmalıdır. Aynı pazarı veya saati doğrulanamayan
   maç üçlü karşılaştırmaya dahil edilmez.
 
-```sh
-python scripts/mac_onu_uc_karsilastirma.py kaydet --analiz CANLI_ANALIZ.json --arsiv data/arsiv/maclar.csv.gz --revizyon TAM_GIT_SHA --kayit YENI_PILOT.json
-python scripts/mac_onu_uc_karsilastirma.py olc --kayit YENI_PILOT.json --nesine
-```
+Bu pilotun eski kayıt/ölçüm betikleri artık depoda bulunmadığı için komut verilmiyor.
 
 Karne örneklem ve kapsama sayılarını, isabet, log loss, Brier ve güven dilimlerini
 her üçüne **aynı sonuç kümesinde** yazar. Mevcut model ve piyasanın fiilen aynı
