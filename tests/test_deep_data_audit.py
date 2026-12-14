@@ -315,3 +315,29 @@ def test_primary_candidate_review_distinguishes_identity_from_score(tmp_path):
     assert counts == {"same_identity_both_scores_agree": 1, "same_identity_missing_half": 1,
                       "same_identity_half_disagrees": 1, "same_identity_full_disagrees": 1,
                       "ambiguous_identity": 0, "score_only_candidate": 1, "no_candidate": 1}
+
+
+def test_quarantine_simulation_retains_only_supported_alternatives():
+    from deep_data_audit import _quarantine_review
+
+    origin = ("espn", "espn/eng.1", "2013/14")
+    other = ("openfootball", "england/1-premierleague", "2013/14")
+    a = ("2013-08-17", "home", "away")
+    b = ("2013-08-18", "home", "away")
+    c = ("2013-08-19", "home", "away")
+    d = ("2013-08-20", "home", "away")
+    wrong = ((0, 1), None)
+    right = ((2, 1), (1, 0))
+    extended = {a: {origin: {wrong}, other: {right}}, b: {origin: {wrong}},
+                c: {origin: {right}}, d: {origin: {wrong}}}
+    provenance = {key: {} for key in extended}
+    scores = {a: [(2, 1)], b: [(2, 1)], c: [(2, 1)]}
+    reference = {("2013", "home", "away"): [(2, 1)]}
+    result = _quarantine_review(provenance, extended, origin, scores, reference)
+    assert result["cohort_fixtures"] == 4
+    assert result["cohort_conflicts_with_source"] == 2
+    assert result["conflict_supported_by_reference"] == 2
+    assert result["other_exact_record_matches_source"] == 1
+    assert result["no_other_exact_record"] == 1
+    assert result["cohort_matches_source"] == 1
+    assert result["source_unavailable_or_ambiguous"] == 1
