@@ -10,6 +10,7 @@ from typing import Sequence
 from quantfoot.models.xg_dixon_coles import MatchObservation
 
 CHECKPOINT = "google/timesfm-2.5-200m-pytorch"
+REVISION = "1d952420fba87f3c6dee4f240de0f1a0fbc790e3"
 
 
 @dataclass(frozen=True)
@@ -55,27 +56,37 @@ def histories(matches: Sequence[MatchObservation], home: str, away: str, cutoff:
 
 
 class TimesFMBackend:
-    def __init__(self, *, context: int = 64, revision: str | None = None):
+    def __init__(self, *, context: int = 64, revision: str = REVISION):
         if not 1 <= context <= 128:
             raise ValueError("Invalid context")
+        if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+            raise ValueError("Use a full checkpoint commit SHA")
         self.context = context
         self.revision = revision
         self.model = None
 
     def forecast(self, series):
         import numpy as np
+        series = [np.asarray(x, dtype=float) for x in series]
+        if not series or any(x.ndim != 1 or not 1 <= len(x) <= self.context
+                             or not np.isfinite(x).all() or (x < 0).any() for x in series):
+            raise ValueError("Invalid forecasting series")
         if self.model is None:
             import timesfm
-            self.model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(
-                CHECKPOINT, revision=self.revision, force_download=False)
-            self.model.compile(timesfm.ForecastConfig(
-                max_context=128, max_horizon=128, normalize_inputs=True,
-                per_core_batch_size=16, use_continuous_quantile_head=True,
+            model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(
+                CHECKPOINT, revision=self.revision, force_download=False, torch_compile=False)
+            model.compile(timesfm.ForecastConfig(
+                max_context=self.context, max_horizon=128, normalize_inputs=True,
+                per_core_batch_size=4, use_continuous_quantile_head=True,
+                force_flip_invariance=True,
                 infer_is_positive=True, fix_quantile_crossing=True))
-        _, q = self.model.forecast(horizon=1, inputs=[np.asarray(x, dtype=float) for x in series])
+            self.model = model
+        _, q = self.model.forecast(horizon=1, inputs=series)
         q = np.asarray(q)
         if q.shape != (len(series), 1, 10) or not np.isfinite(q).all():
             raise ValueError("Unexpected TimesFM quantile output")
+        if (q < 0).any() or (np.diff(q[:, :, 1:], axis=-1) < -1e-6).any():
+            raise ValueError("Invalid nonnegative quantiles")
         return q[:, 0, 0], q[:, 0, 1], q[:, 0, 9]
 
 
