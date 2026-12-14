@@ -31,7 +31,7 @@ from quantfoot.predictor import MatchForecastInput, predict_match
 # Confirmed men's competition codes used by the repository's market benchmark.
 LEAGUES = ("E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3", "D1", "D2",
            "SP1", "SP2", "I1", "I2", "F1", "F2", "N1", "B1", "P1", "T1", "G1")
-LINES = (1.5, 2.5, 3.5, 4.5, 5.5)
+LINES = (0.5, 1.5, 2.5, 3.5, 4.5, 5.5)
 WEIGHT = 0.15  # predeclared, not selected on the evaluation period
 TARGETS = ("goals", "xg", "shot_proxy", "first_half", "second_half")
 
@@ -139,6 +139,7 @@ def benchmark(obs, league, start, backend, *, context=64, minimum=24, target="go
     evaluated = eligible = 0
     positives = defaultdict(int)
     paired_by_week = defaultdict(lambda: defaultdict(list))
+    predictions = []
     models = None
     month = None
     for day, group in groupby(sorted(obs, key=lambda m: m.date), key=lambda m: m.date):
@@ -180,15 +181,23 @@ def benchmark(obs, league, start, backend, *, context=64, minimum=24, target="go
                     positives[k] += v
                 base_loss = losses(base, m.home_goals, m.away_goals)
                 week = day.isocalendar()[:2]
-                for name, pred in (("baseline", base), ("timesfm", fm), ("rolling_mean", mean),
+                candidates = dict((("baseline", base), ("timesfm", fm), ("rolling_mean", mean),
                                    ("baseline_plus_timesfm", blend(base, fm)),
                                    ("baseline_plus_mean", blend(base, mean)),
                                    ("baseline_plus_adjusted_timesfm", blend(base, adjusted)),
-                                   ("baseline_plus_adjusted_recent5", blend(base, adjusted_mean))):
+                                   ("baseline_plus_adjusted_recent5", blend(base, adjusted_mean))))
+                predictions.append({"date": str(day), "home": m.home, "away": m.away,
+                                    "goals": [m.home_goals, m.away_goals], "probabilities": candidates})
+                for name, pred in candidates.items():
                     for metric, value in losses(pred, m.home_goals, m.away_goals).items():
                         rows[name][metric].append(value)
                         if name.startswith("baseline_plus_"):
                             paired_by_week[name][week, metric].append(value - base_loss[metric])
+                for a, b in (("baseline_plus_timesfm", "baseline_plus_mean"),
+                             ("baseline_plus_adjusted_timesfm", "baseline_plus_adjusted_recent5")):
+                    la, lb = losses(candidates[a], m.home_goals, m.away_goals), losses(candidates[b], m.home_goals, m.away_goals)
+                    for metric in la:
+                        paired_by_week[a+"_vs_"+b][week, metric].append(la[metric]-lb[metric])
                 evaluated += 1
         # No result from the current day can enter another forecast of the same day.
         clean = [replace(m, home_xg=None, away_xg=None) for m in today]
@@ -202,7 +211,7 @@ def benchmark(obs, league, start, backend, *, context=64, minimum=24, target="go
     return {"eligible": eligible, "evaluated": evaluated, "missing_history": eligible-evaluated,
             "coverage": evaluated/eligible if eligible else None, "metrics": summary,
             "event_counts": {k: positives[k] for k in ("btts", *(f"over_{line}" for line in LINES))},
-            "paired_week_bootstrap": intervals}
+            "paired_week_bootstrap": intervals, "predictions": predictions}
 
 
 def form_ratio(pred, average):
@@ -266,6 +275,9 @@ def main():
     if not result["evaluated"]:
         result["status"] = "no_evaluable_matches"
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    predictions = result.pop("predictions")
+    prediction_file = args.output.with_suffix(".jsonl")
+    prediction_file.write_text("".join(json.dumps(x, allow_nan=False)+"\n" for x in predictions), encoding="utf-8")
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     print(json.dumps(result, indent=2, allow_nan=False))
     if not result["evaluated"]:
