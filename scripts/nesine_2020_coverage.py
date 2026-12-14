@@ -144,6 +144,7 @@ ISTANBUL = ZoneInfo("Europe/Istanbul")
 def read_snapshots(directory):
     leagues = defaultdict(lambda: {"labels": set(), "fixtures": set(), "snapshot_days": set()})
     files = []
+    metadata = {}
     diagnostics = dict.fromkeys(("invalid_json", "non_object", "excluded_scope", "weekly_market",
                                  "missing_identity", "missing_kickoff", "missing_snapshot_time",
                                  "invalid_kickoff", "invalid_snapshot_time", "naive_timestamp",
@@ -163,6 +164,15 @@ def read_snapshots(directory):
                 if not isinstance(row, dict):
                     diagnostics["non_object"] += 1
                     continue
+                # The recorder emits metadata only on the first occurrence per day.
+                # Carry it forward only for the exact provider code and kickoff.
+                # Do not borrow metadata from another fixture or a future row.
+                if row.get("kod") is not None and isinstance(row.get("ko"), str):
+                    fixture = (str(row["kod"]), row["ko"])
+                    saved = metadata.setdefault(fixture, {})
+                    saved.update({k: row[k] for k in ("home", "away", "lig", "gender", "sex", "women", "isWomen")
+                                  if row.get(k) is not None})
+                    row = {**saved, **row}
                 if excluded(row):
                     diagnostics["excluded_scope"] += 1
                     continue
