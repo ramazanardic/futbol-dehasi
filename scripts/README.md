@@ -95,3 +95,4 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `timesfm_weight_research.py` — geliştirme döneminde lig/pazar bazında ağırlık seçer; ayrı dönem ve basit kontrol ile araştırma kıyası yapar.
 - `timesfm_market_research.py` — aynı maçlarda Pinnacle kapanış ve geçmişten fit edilen Yarı Motoru ile gölge model kıyası.
 - `timesfm_fd_xg_audit.py` — mevcut Football-Data xG anlık arşivini denetler; kısa geçmişli sıfır-atış tanısal karşılaştırma, veri indirme veya eğitim yok.
+- `timesfm_forward.py` — üretim dışı maç öncesi zaman damgalı gölge tahmin ve bağımsız doğrulanmış skor ölçümü.
