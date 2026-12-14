@@ -1,0 +1,41 @@
+{
+  "status": "research_candidate_frozen_no_production",
+  "freeze_date": "2026-12-14",
+  "source_run": 49315459389,
+  "source_artifact": 16766498205,
+  "models": [
+    "current_ratings",
+    "logistic_counts",
+    "catboost_counts"
+  ],
+  "weights": {
+    "corners": [
+      0.4801998862240066,
+      0.39746981631483186,
+      0.12233029746116147
+    ],
+    "cards": [
+      0.5803518931266315,
+      0.18480816592776292,
+      0.23483994094560556
+    ]
+  },
+  "scope": {
+    "corners": 61,
+    "cards": 51,
+    "full_time_only": true,
+    "male_only": true
+  },
+  "gate": {
+    "first_eligible_date": "2026-12-15",
+    "minimum_matched_fixtures_per_family": 1000,
+    "minimum_calendar_weeks": 12,
+    "paired_weekly_logloss_ci_upper_strictly_below": 0,
+    "maximum_brier_delta": 0,
+    "require_live_reference_parity": true,
+    "require_provider_settlement_review": true,
+    "require_operational_review": true
+  },
+  "capture_status": "not_implemented",
+  "production_enabled": false
+}
