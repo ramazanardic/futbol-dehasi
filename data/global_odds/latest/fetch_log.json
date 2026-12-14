@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-14T22:22:58+00:00",
+ "started_utc": "2026-12-14T22:52:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
-  "smarkets_markets": 193,
+  "smarkets_markets": 192,
   "smarkets_contracts": 246,
-  "smarkets_markets_illiquid": 72,
-  "smarkets_references": 1,
+  "smarkets_markets_illiquid": 70,
+  "smarkets_references": 0,
   "matchbook_events": 130,
   "matchbook_references": 2,
   "references_total": 447,
-  "usable_refreshed": 3
+  "usable_refreshed": 2
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45497272",
    "inplay_enabled": true,
-   "modified": "2026-12-14T22:22:06.279649Z",
+   "modified": "2026-12-14T22:45:36.910711Z",
    "name": "Universidad Católica vs Everton de Viña del Mar",
    "parent_id": "28934939",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -162,8 +162,16 @@
    "509212177": {
     "bids": [
      {
+      "price": 5102,
+      "quantity": 977109
+     },
+     {
       "price": 4762,
-      "quantity": 24100100
+      "quantity": 13716200
+     },
+     {
+      "price": 4630,
+      "quantity": 2997036
      },
      {
       "price": 4464,
@@ -172,24 +180,16 @@
      {
       "price": 4348,
       "quantity": 2069917
-     },
-     {
-      "price": 4132,
-      "quantity": 1633592
-     },
-     {
-      "price": 3817,
-      "quantity": 2619859
      }
     ],
     "offers": [
      {
-      "price": 5291,
-      "quantity": 15246563
+      "price": 5435,
+      "quantity": 15567842
      },
      {
-      "price": 5618,
-      "quantity": 2282063
+      "price": 5747,
+      "quantity": 2351281
      }
     ]
    }
@@ -1043,6 +1043,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T22:23:01+00:00",
+ "finished_utc": "2026-12-14T22:53:02+00:00",
  "refresh_status": "published"
 }
