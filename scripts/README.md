@@ -76,6 +76,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 7. Arşiv denetimi ve özet
 
+- `deep_data_audit.py`: yerel 11footy SQLite dosyasında doğrulanmış erkek liglerinin xG, şut, kadro ve devre skoru kapsamını salt okunur denetler (araştırma; üretim entegrasyonu yok).
 - `arsiv_kapsam_denetimi.py`: arşiv kapsam raporu (kaynağı değiştirmez).
 - `arsiv_ozet.py`: ek arşiv özetini üretir veya doğrular.
 
