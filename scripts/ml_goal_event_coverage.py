@@ -66,16 +66,31 @@ def validate_events(rows, score, halves, home, away):
 
 def audit(matches, events):
     fixtures = defaultdict(list)
+    identity_index = defaultdict(set)
     for row in clean(matches).itertuples(index=False):
         key = fixture_key(row.MatchDate, row.Division, row.HomeTeam, row.AwayTeam)
+        identity_index[(key[0], key[2], key[3], int(row.FTHome), int(row.FTAway))].add(row.Division)
         if row.Division in COMP.values():
             fixtures[key].append(row)
     groups = defaultdict(list)
     ignored = Counter()
+    inventory = Counter()
+    candidate_matches = defaultdict(set)
     for row in events.to_dict("records"):
         league = COMP.get(row["yarisma"])
-        if not league or is_women_match(row["yarisma"], row["ev"], row["dep"]):
+        if is_women_match(row["yarisma"], row["ev"], row["dep"]):
             ignored["outside_verified_scope"] += 1
+            continue
+        inventory[(row["yarisma"], row["tarih"][:4])] += 1
+        if not league:
+            ignored["outside_verified_scope"] += 1
+            try:
+                ident = (row["tarih"][:10], team_key(row["ev"]), team_key(row["dep"]), int(row["hg"]), int(row["ag"]))
+            except (ValueError, TypeError):
+                continue
+            leagues = identity_index.get(ident, set())
+            if len(leagues) == 1:
+                candidate_matches[(row["yarisma"], next(iter(leagues)))].add(ident)
             continue
         key = fixture_key(row["tarih"], league, row["ev"], row["dep"])
         if key not in fixtures:
@@ -121,7 +136,9 @@ def audit(matches, events):
         if all(str(x[3]).strip() for x in sequence):
             stat["all_assist_fields_present_not_settlement_verified"] += 1
     return {"groups": [{"year": y, "league": lg, **s} for (y, lg), s in sorted(coverage.items())],
-            "ignored_event_rows": dict(ignored)}
+            "ignored_event_rows": dict(ignored),
+            "source_inventory": [{"competition": k, "year": y, "event_rows": n} for (k,y),n in sorted(inventory.items())],
+            "unmapped_alias_candidates": [{"source_competition": k, "candidate_division": lg, "distinct_score_matching_fixtures": len(ids)} for (k,lg),ids in sorted(candidate_matches.items())]}
 
 
 def main():
@@ -145,6 +162,10 @@ def main():
     for row in report["groups"]:
         totals.update({k:v for k,v in row.items() if k not in ("year","league")})
     print(json.dumps(dict(totals), ensure_ascii=False))
+    print("Alias candidates (not automatically approved):")
+    for row in report["unmapped_alias_candidates"]:
+        if row["distinct_score_matching_fixtures"] >= 10:
+            print(json.dumps(row, ensure_ascii=False))
 
 
 if __name__ == "__main__":
