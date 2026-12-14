@@ -116,7 +116,13 @@ def test_lower_archive_review_does_not_treat_alias_or_absence_as_new_match(tmp_p
         ("2024-01-04", "third", "fourth"): {((2, 0), (1, 0))},
         ("2024-01-05", "new", "opponent"): {((1, 0), (1, 0))},
     }}
-    result = lower_archive_review(records, tmp_path)["eng1"]
+    candidates = []
+    result = lower_archive_review(records, tmp_path, candidates)["eng1"]
+    assert len(candidates) == 1
+    assert candidates[0]["source_date"] == "2024-01-01"
+    assert candidates[0]["ht_home"] == 1
+    assert candidates[0]["ht_away"] == 0
+    assert "CC BY 4.0" in candidates[0]["source"]
     assert result["source_consistent"] == 5
     assert result["exact_full_time_agrees"] == 2
     assert result["exact_both_scores_agree"] == 1
