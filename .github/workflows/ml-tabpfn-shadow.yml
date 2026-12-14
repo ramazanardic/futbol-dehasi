@@ -25,8 +25,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -e . pytest ruff tabpfn==10.0.0 tabicl catboost
+      - run: pip install -e . pytest ruff tabpfn==10.0.0 tabicl catboost 'scikit-learn>=1.8,<1.9'
       - run: pip check
+      - run: python -c 'from tabpfn import TabPFNClassifier; from tabicl import TabICLClassifier; print("Imports OK")'
       - run: pip freeze > /tmp/tabpfn-environment.txt
       - run: ruff check scripts/ml_tabpfn_shadow.py tests/test_ml_tabpfn_shadow.py
       - run: pytest -q tests/test_ml_tabpfn_shadow.py
