@@ -1,0 +1,95 @@
+"""Experimental TimesFM 2.5 signal. No production imports or automatic downloads."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+import math
+from statistics import fmean
+from typing import Sequence
+
+from quantfoot.models.xg_dixon_coles import MatchObservation
+
+CHECKPOINT = "google/timesfm-2.5-200m-pytorch"
+
+
+@dataclass(frozen=True)
+class Signal:
+    home_rate: float
+    away_rate: float
+    series_means: tuple[float, ...]
+    series_q10: tuple[float, ...]
+    series_q90: tuple[float, ...]
+    target: str
+
+
+def histories(matches: Sequence[MatchObservation], home: str, away: str, cutoff: date,
+              *, context: int = 64, minimum: int = 24, target: str = "goals"):
+    """Four venue-specific series: home attack, away defence, away attack, home defence.
+
+    One step is one match at the relevant venue, not one calendar day.
+    Missing xG is never replaced with goals or zeros.
+    """
+    if not 1 <= minimum <= context <= 128 or target not in {"goals", "xg"} or home == away:
+        raise ValueError("Invalid history settings")
+    result = [[], [], [], []]
+    seen = set()
+    for m in sorted(matches, key=lambda x: x.date):
+        if m.date >= cutoff or m.neutral:
+            continue
+        key = (m.date, m.home, m.away)
+        if key in seen:
+            raise ValueError("Duplicate historical fixture")
+        seen.add(key)
+        h, a = (m.home_goals, m.away_goals) if target == "goals" else (m.home_xg, m.away_xg)
+        if m.home == home:
+            result[0].append(h)
+            result[3].append(a)
+        if m.away == away:
+            result[1].append(h)
+            result[2].append(a)
+    result = [r[-context:] for r in result]
+    if any(len(r) < minimum or any(x is None or not math.isfinite(x) or x < 0 for x in r)
+           for r in result):
+        return None
+    return result
+
+
+class TimesFMBackend:
+    def __init__(self, *, context: int = 64, revision: str | None = None):
+        if not 1 <= context <= 128:
+            raise ValueError("Invalid context")
+        self.context = context
+        self.revision = revision
+        self.model = None
+
+    def forecast(self, series):
+        import numpy as np
+        if self.model is None:
+            import timesfm
+            self.model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(
+                CHECKPOINT, revision=self.revision, force_download=False)
+            self.model.compile(timesfm.ForecastConfig(
+                max_context=128, max_horizon=128, normalize_inputs=True,
+                per_core_batch_size=16, use_continuous_quantile_head=True,
+                infer_is_positive=True, fix_quantile_crossing=True))
+        _, q = self.model.forecast(horizon=1, inputs=[np.asarray(x, dtype=float) for x in series])
+        q = np.asarray(q)
+        if q.shape != (len(series), 1, 10) or not np.isfinite(q).all():
+            raise ValueError("Unexpected TimesFM quantile output")
+        return q[:, 0, 0], q[:, 0, 1], q[:, 0, 9]
+
+
+def forecast_signal(series, backend, *, target="goals") -> Signal:
+    if len(series) != 4:
+        raise ValueError("Expected four series")
+    means, lows, highs = (tuple(map(float, x)) for x in backend.forecast(series))
+    if any(len(x) != 4 for x in (means, lows, highs)):
+        raise ValueError("Invalid forecast length")
+    if any(not math.isfinite(x) for x in (*means, *lows, *highs)):
+        raise ValueError("Nonfinite forecast")
+    if any(a > b for a, b in zip(lows, highs)):
+        raise ValueError("Crossing interval")
+    # Simple hypothesis, not a fitted matchup model. Test against the identical rolling-mean rule.
+    h = max(0.05, min(8.0, fmean(means[:2])))
+    a = max(0.05, min(8.0, fmean(means[2:])))
+    return Signal(h, a, means, lows, highs, target)
