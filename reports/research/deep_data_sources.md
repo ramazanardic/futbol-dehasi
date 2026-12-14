@@ -160,3 +160,19 @@ germany1, italy1, france1 ve ülke/sezon filtresi uygulanır. UTC başlangıç z
 İY skoru doğrudan ht_result alanından okunur (gol dakikalarından tahmin edilmez). Ücretli API kullanılmaz.
 Eski dönem açığını kapatmaz, gerçek test henüz sonuçlanmadı. engsoccerdata ve diğer eski arşivlerde
 Football-Data dahil ortak kaynaklar mevcut; hak ve bağımsızlık belirsizliğinde yeni bağlantı eklenmedi.
+
+
+## Football Charts ve yarı frekansı pilotu — Actions #29
+
+[Gerçek veri testi](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49248069602) başarılı.
+2279 maçta iki skor uyumu, bir maçta İY eksik, 0 skor çelişkisi. Eksik İY adaylarıyla uyum:
+LL 92, BL 32, toplam 124. Wyscout'un ayrı sezonundaki 68 ile toplam 192 aday; 9331 henüz iki kaynakla desteklenmiyor.
+Beş runner aynı SHA-256 değerini raporladı: 08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10.
+Bu gözlenen özettir; yayıncının bağımsız beklenen özetine karşı doğrulama değildir.
+
+İlk gölge ölçüm: kesin anahtar ve MS uyumu, mevcut tekil geçerli İY etiketleri ile başlangıç kolu,
+sadece iki kaynakla desteklenen eksik İY adaylarıyla genişletilmiş kol. Her test sezonunda her iki kol
+yalnız önceki sezonları öğrenir, aynı mevcut test etiketleri üzerinde Brier ve log-loss hesaplar.
+İY/2Y 0.5 ve 1.5 üst, İY/2Y KG, iki yarıda KG. Basit lig frekansı pilotudur, Yarı Motoru veya
+maç bazlı fiyatlı tahmin ölçümü değildir. Geriye dönük kaynak erişim zamanı bilinmiyor; sonuç üretime alınmaz.
+Gerçek pilot sonucu bekleniyor. 11footy ticari olmayan araştırma sınırı devam ediyor.
