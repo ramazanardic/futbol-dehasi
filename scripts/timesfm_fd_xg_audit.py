@@ -30,7 +30,7 @@ def finite_pair(h, a):
     return (x, y) if all(math.isfinite(v) and 0 <= v <= 15 for v in (x, y)) else None
 
 
-def load_snapshot(root):
+def load_snapshot(root, *, cutoff=CUTOFF):
     index = defaultdict(dict)
     conflicts = defaultdict(set)
     provenance = []
@@ -44,7 +44,7 @@ def load_snapshot(root):
         provenance.append({"file":str(path),"sha256":hashlib.sha256(path.read_bytes()).hexdigest()})
         f["_day"] = pd.to_datetime(f.Date, dayfirst=True, errors="coerce").dt.strftime("%Y-%m-%d")
         for r in f.to_dict("records"):
-            if pd.isna(r["_day"]) or r["_day"] >= CUTOFF or excluded(r):
+            if pd.isna(r["_day"]) or r["_day"] >= cutoff or excluded(r):
                 continue
             if pd.isna(r["HomeTeam"]) or pd.isna(r["AwayTeam"]):
                 continue
