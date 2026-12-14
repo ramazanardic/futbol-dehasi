@@ -1,15 +1,15 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 611,
-   "yanlis": 273,
-   "gercek_x": 156,
-   "kacan_x": 155,
-   "beklenen_x": 146.43,
+   "mac": 614,
+   "yanlis": 275,
+   "gercek_x": 157,
+   "kacan_x": 156,
+   "beklenen_x": 147.18,
    "karisim_matrisi": [
     [
-     238,
-     91,
+     239,
+     92,
      79
     ],
     [
@@ -18,26 +18,26 @@
      0
     ],
     [
-     39,
+     40,
      64,
      99
     ]
    ]
   },
   "Yarı · İY": {
-   "mac": 611,
-   "yanlis": 327,
+   "mac": 614,
+   "yanlis": 329,
    "gercek_x": 235,
    "kacan_x": 90,
-   "beklenen_x": 237.77,
+   "beklenen_x": 238.97,
    "karisim_matrisi": [
     [
-     109,
+     110,
      65,
      30
     ],
     [
-     101,
+     103,
      145,
      97
     ],
@@ -49,15 +49,15 @@
    ]
   },
   "Pro · MS": {
-   "mac": 158,
-   "yanlis": 74,
-   "gercek_x": 39,
-   "kacan_x": 39,
-   "beklenen_x": 39.5,
+   "mac": 161,
+   "yanlis": 75,
+   "gercek_x": 40,
+   "kacan_x": 40,
+   "beklenen_x": 40.39,
    "karisim_matrisi": [
     [
-     62,
-     26,
+     64,
+     27,
      22
     ],
     [
@@ -73,25 +73,25 @@
    ]
   },
   "Yarı · 2Y": {
-   "mac": 400,
-   "yanlis": 201,
-   "gercek_x": 136,
-   "kacan_x": 100,
-   "beklenen_x": 132.28,
+   "mac": 403,
+   "yanlis": 204,
+   "gercek_x": 138,
+   "kacan_x": 102,
+   "beklenen_x": 133.3,
    "karisim_matrisi": [
     [
      111,
-     63,
+     64,
      29
     ],
     [
      26,
      36,
-     26
+     27
     ],
     [
      20,
-     37,
+     38,
      52
     ]
    ]
@@ -354,16 +354,16 @@
  "oneriler": [],
  "min_n": 30,
  "pas": {
-  "secim": 577,
-  "sonuclanan": 536,
-  "tutan": 273,
-  "kar": -109.43,
-  "roi": -0.20416044776119405,
-  "beklenen_tutan": 277.36,
-  "z": -0.39,
+  "secim": 578,
+  "sonuclanan": 541,
+  "tutan": 276,
+  "kar": -110.01,
+  "roi": -0.2033456561922366,
+  "beklenen_tutan": 279.97,
+  "z": -0.35,
   "clv": -0.18190731608440172,
   "clv_n": 500,
   "clv_ust": -0.17690063954116508,
-  "kayip": 263
+  "kayip": 265
  }
 }
