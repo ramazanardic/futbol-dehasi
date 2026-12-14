@@ -341,3 +341,37 @@ def test_quarantine_simulation_retains_only_supported_alternatives():
     assert result["no_other_exact_record"] == 1
     assert result["cohort_matches_source"] == 1
     assert result["source_unavailable_or_ambiguous"] == 1
+
+
+def test_recent_coverage_calendar_cutoff_and_unknown_fields(tmp_path):
+    import sqlite3
+
+    from deep_data_audit import recent_coverage
+
+    path = tmp_path / "recent.db"
+    with sqlite3.connect(path) as db:
+        db.executescript("""
+            CREATE TABLE matches (match_id INTEGER, competition_code TEXT, status TEXT,
+                local_date TEXT, home_team_id INTEGER, away_team_id INTEGER,
+                home_goals_half_time INTEGER, away_goals_half_time INTEGER);
+            INSERT INTO matches VALUES (1,'PL','played','2019-12-31',10,20,0,0),
+                (2,'PL','played','2020-01-01',10,20,0,0),
+                (3,'PL','played','2020-01-02',10,20,NULL,0),
+                (4,'PL','scheduled','2020-01-03',10,20,NULL,NULL),
+                (5,'other','played','2020-01-01',10,20,0,0);
+            CREATE TABLE match_team_statistics(match_id INTEGER,team_id INTEGER,
+                layer TEXT,shots INTEGER,corners INTEGER,fouls INTEGER);
+            INSERT INTO match_team_statistics VALUES
+                (2,10,'report',5,0,1),(2,20,'report',2,0,2),
+                (3,10,'feed',0,0,0),(3,20,'feed',0,0,0);
+        """)
+    result = recent_coverage(path, {"PL"})
+    row, = result["calendar_years"]
+    assert row["year"] == "2020"
+    assert row["observed_played"] == 2
+    assert row["observed"]["half_scores_present"] == 1
+    assert row["observed"]["both_teams_observed_shots"] == 2
+    assert row["observed"]["both_teams_observed_corners"] == 1
+    assert row["not_observed"]["both_teams_observed_fouls"] == 1
+    assert "both_teams_any_player_statistics" in result["schema_unavailable"]
+    assert "odds_history" in result["not_measured"]
