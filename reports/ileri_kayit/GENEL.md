@@ -13,8 +13,8 @@ Pro Motoru maç öncesi 1X2 kaydı: 158. Sonuçlanan ortak maç: 146. Ortak maç
 Kayıtlı maç: 644, sonucu doğrulanan: 402, sonuç bekleyen ya da doğrulanamayan: 242. Seçim: 548.
 LiveScore üzerinden doğrulanan sonuç: 163.
 İlk yarı skoru doğrulanan: 402/402 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 81; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-14T10:07:37+00:00): 197 arandı, 0 eklendi; 197 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Çalışma: 82; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-14T10:22:45+00:00): 197 arandı, 0 eklendi; 197 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -83,7 +83,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 1 | 0 | 2.75 | -1.00 | −%100.0 ±0.0 | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 542 | 384 | 207 | 1.73 | -60.41 | −%15.7 ±8.3 | −%18.27 ±0.44 (n 467) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 542 | 384 | 207 | 1.73 | -60.41 | −%15.7 ±8.3 | −%18.27 ±0.44 (n 468) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 1 | 0 | 2.75 | -1.00 | −%100.0 ±0.0 | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler

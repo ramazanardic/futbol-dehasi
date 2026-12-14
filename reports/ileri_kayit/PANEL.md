@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-14T10:07:37+00:00.
+Son kayıt turu (UTC) 2026-12-14T10:22:45+00:00.
 Maç öncesi tahmin 644, doğrulanmış sonuç 402.
 
 ## Aynı maçlarda 1X2 kör testi
@@ -21,13 +21,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | MS 2 | 6.59 | 5.22 | -20.79% |
 | 2026-12-14 | Antigua GFC – Xelajú MC | 2.5 Üst | 1.43 | 1.69 | +18.18% |
 | 2026-12-14 | Marathón – Motagua | MS 2 | 3.58 | 4.23 | +18.16% |
+| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | 2Y 2 | 5.72 | 4.72 | -17.48% |
+| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | Hnd(-1) 2 | 2.56 | 2.15 | -16.02% |
 | 2026-12-14 | Antigua GFC – Xelajú MC | 2.5 Alt | 1.82 | 1.53 | -15.93% |
 | 2026-12-14 | Smouha SC – Zamalek | MS 1 + 3.5 Üst | 18.05 | 20.60 | +14.13% |
-| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | MS 2 | 6.59 | 5.70 | -13.51% |
+| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | Hnd(-1) 1 | 1.68 | 1.91 | +13.69% |
 | 2026-12-14 | Al-Saqer FC – Al Zulfi | MS 1 | 2.98 | 3.37 | +13.09% |
-| 2026-12-14 | Persik Kediri – Persijap Jepara | MS 2 | 6.36 | 7.09 | +11.48% |
-| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | 2Y 2 | 5.72 | 5.08 | -11.19% |
-| 2026-12-14 | Al-Saqer FC – Al Zulfi | Hnd(+1) 2 | 3.45 | 3.07 | -11.01% |
-| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | Hnd(-1) 2 | 2.56 | 2.31 | -9.77% |
+| 2026-12-14 | PFK Turan Tovuz – Araz-Naxçivan PFK | MS X | 4.25 | 3.73 | -12.24% |
