@@ -39,12 +39,18 @@ jobs:
         run: python scripts/haftalik_karne.py
       - name: 2026/27 sezon kör testini yenile
         run: python scripts/sezon_oran_karnesi.py > reports/research/sezon_2627_oran_karnesi.md
+      - name: Motorların sezon dışı hata analizini yenile
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: python scripts/motor_kor_test.py
       - name: Commit
         timeout-minutes: 3
         run: |
           git config user.name "haftalik-karne-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports/ileri_kayit/HAFTALIK.md reports/research/sezon_2627_oran_karnesi.md
+          git add reports/research/motor_kor_test/{hata,pazar,yari}.csv
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "data(haftalik-karne): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do

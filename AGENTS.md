@@ -123,3 +123,7 @@ Açıkça sorulan başka bir pazar ayrıca analiz edilebilir (ör. İY/MS 1/2 ve
 - Günlük JSON'da yalnız `onayli_secimler` alanını değer onayı olarak oku. `en_guvenli` yalnız izleme kaydıdır. Kullanıcı filtresini gevşetse bile izleme sonuçlarını onaylı seçimlerden ayrı göster.
 - Aynı maçın farklı zamanlarda kaydedilen pazarlarını tek maç sayısıyla karıştırma. Motor karşılaştırmasında aynı maç ve aynı pazar şartını kontrol et. Yarı motorunun ikinci yarı seçimi, maç sonu seçimiyle aynı olay değildir.
 - Devre arası tahminini yalnız doğrulanmış ilk yarı skoru ile ayrı üret. Maç öncesi kaydını değiştirme. Deneyler ve yöntem için `docs/DEVRE_DENETIMI.md` dosyasına bak.
+
+## Nesine ve motor kıyası
+
+Kullanıcıya yalnız doğrulanmış açık Nesine karşılaşmalarını göster. [Motor denetimi](docs/MOTOR_KARSILASTIRMA.md) kapsamında İlk Motor bütün uygun maçları tarar. Yarı ve Kapanış aynı piyasa girdisini paylaşır. Farklı pazarları ortak oy sayma. 1,30 altını tercih listesine alma.

@@ -85,3 +85,4 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 11 Ara üçüncü denetimde emekli kupon sistemine ve biten deneylere ait `ai_history_audit.py`,
 `historical_coupon_summary.py`, `post_lineup_recheck.py`, `ortak_skor_deneyi.py`, `yuksek_oran_yeni_pazar.py`,
 `form_etki_olcum.py` silindi (git geçmişinde duruyor).
+- `motor_kor_test.py` — Aynı maçlarda geçmişe dönük ağırlık, hata ve yarı denetimi.

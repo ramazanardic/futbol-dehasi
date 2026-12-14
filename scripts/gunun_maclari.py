@@ -18,6 +18,7 @@ neden eksik kaldığını yazar. Rapor yine yazılır ama komut 1 koduyla çıka
   4. kapanis        Kapanış Motoru: tam maç pazarları
   5. yari           Yarı Motoru: İY, İY/MS, iki yarıda KG
   6. deger          Nesine bülteni: keskin adil orana göre değerli seçimler ve maç başına tercih
+     ilk_motor      açık Nesine maçlarının tümü için bağımsız arşiv tahmini ve aynı pazar kıyası
   7. oran_kaymasi   oran kayması sinyali (yalnız Bet365 fiyatı olan maçlar)
   8. korner_kart    piyasa bilgili korner/kart modeli (Model tahmini)
   9. arastirma      arastirma.json'daki web araştırmasını maçlara bağlar; boş başlıkları sayar
@@ -503,7 +504,6 @@ def score_line(s: dict[str, Any]) -> str:
 
 
 def st_deger(ctx: Ctx) -> str:
-    _need_matches(ctx)
     from ileri_kayit import _pair_bulten
     from quantfoot.markets import nesine_deger as nd
     from quantfoot.models import yari_motoru as ym
@@ -517,6 +517,8 @@ def st_deger(ctx: Ctx) -> str:
         origin = "Nesine canlı bülten"
     bulten = nd.parse_prebulten(payload)
     ctx.extra["bulten"] = bulten
+    ctx.extra["ilk_bulten"] = nd.parse_prebulten(payload, include_closed=True)
+    _need_matches(ctx)
     refs = nd.load_references(ctx.args.referans)
     from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
@@ -559,59 +561,71 @@ def st_deger(ctx: Ctx) -> str:
 
 
 def st_ilk_motor(ctx: Ctx) -> str:
-    """Keskin fiyatı olmayan günün Nesine bülten maçlarını İlk Motor (arşiv + Elo) ile modeller."""
+    """Her uygun Nesine maçını diğer motorların fiyatından bağımsız tara."""
     from ileri_kayit import _pair_bulten
-    from quantfoot.data.oto_arastirma import load_archive_history, load_elo_map, unpriced_first_engine_probs
+    from quantfoot.data.engine_archive import compare, estimate, history, resolve
+    from quantfoot.data.oto_arastirma import load_elo_map
 
-    bulten = ctx.extra.get("bulten")
-    if not bulten:
-        raise Skip("bülten okunmadığı için keskin fiyatsız maç taraması atlandı")
-    covered = set()
-    for m in ctx.matches:
-        hit = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
-        if hit is not None and hit.get("code") is not None:
-            covered.add(str(hit["code"]))
-    unpriced = []
+    bulten = ctx.extra.get("ilk_bulten", ctx.extra.get("bulten")) or []
+    fixtures = {}
     for b in bulten:
-        if b.get("code") is not None and str(b["code"]) in covered:
+        if excluded(b) or b.get("code") is None or not any(b.get(k) for k in ("odds", "ek_odds", "yari_odds")):
             continue
         try:
             ko = _utc(b["kickoff_utc"])
         except (KeyError, ValueError, TypeError):
             continue
-        if ko <= ctx.now or ko.astimezone(TSI).date() != ctx.day:
+        if ko > ctx.now and ko.astimezone(TSI).date() == ctx.day:
+            fixtures[str(b["code"])] = (ko, b)
+    if not fixtures:
+        raise Skip("uygun açık Nesine maçı yok")
+    candidates = sorted(fixtures.values(), key=lambda item: (item[0], str(item[1]["code"])))
+    if ctx.args.en_fazla:
+        candidates = candidates[:ctx.args.en_fazla]
+    linked = {}
+    for m in ctx.matches:
+        hit = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
+        if hit:
+            linked.setdefault(str(hit["code"]), []).append(m)
+    groups = history(ROOT / "data", ctx.day)
+    elo = {}
+    try:
+        stamp = json.loads((ROOT / "data/clubelo_fallback.json").read_text(encoding="utf-8"))["through_date"]
+        if dt.date.fromisoformat(stamp) < ctx.day:
+            elo = load_elo_map(ROOT / "data")
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    rows, skipped = [], []
+    for ko, b in candidates:
+        base = dict(kod=b["code"], baslama_tsi=f"{ko.astimezone(TSI):%H:%M}", home=b["home"],
+                    away=b["away"], league=b.get("league"))
+        pair, reason = resolve(b, groups)
+        if not pair:
+            skipped.append(dict(base, neden=reason))
             continue
-        if b.get("odds"):
-            unpriced.append((ko, b))
-    unpriced.sort(key=lambda pair: (pair[0], str(pair[1].get("home") or "")))
-    limit = ctx.args.en_fazla or 25
-    unpriced = unpriced[:limit]
-    if not unpriced:
-        raise Skip("bültendeki günün tüm maçlarında keskin fiyat var")
-
-    df = load_archive_history(ROOT / "data", before_day=ctx.day, min_year=2023)
-    if df.empty:
-        raise Skip("arşiv maç geçmişi yok")
-    elo_map = load_elo_map(ROOT / "data")
-    rows = []
-    for ko, b in unpriced:
-        probs = unpriced_first_engine_probs(
-            str(b.get("home") or ""), str(b.get("away") or ""), b.get("league"), ctx.day, df, elo_map,
-        )
-        if not probs:
-            continue
-        rows.append({
-            "baslama_tsi": f"{ko.astimezone(TSI):%H:%M}",
-            "home": b.get("home"),
-            "away": b.get("away"),
-            "league": b.get("league"),
-            "olasiliklar": {k: round(v, 4) for k, v in probs.items()},
-            "nesine": {k: v for k, v in (b.get("odds") or {}).items() if k in NESINE_TO_MOTOR},
-        })
-    if not rows:
-        raise Skip(f"keskin fiyatsız {len(unpriced)} bülten maçı arşivde eşleşmedi")
+        div, h, a = pair
+        group = groups[div]
+        probs = estimate(group, h, a, ctx.day, elo)
+        odds = {NESINE_TO_MOTOR.get(k, k): v for k, v in
+                {**b.get("odds", {}), **b.get("ek_odds", {}), **b.get("yari_odds", {})}.items()}
+        matches = linked.get(str(b["code"]), [])
+        ref = matches[0] if len(matches) == 1 else None
+        age = ref.price_age_h(ctx.now) if ref else None
+        fresh = age is not None and age <= TAZE_FIYAT_SA and _utc(ref.fetched_utc) <= ctx.now
+        closing = ref.kapanis if fresh else {}
+        halves = ref.yari if fresh and ref.ou25 else {}
+        latest = min(group.loc[(group.HomeTeam == team) | (group.AwayTeam == team), "MatchDate"].max().date()
+                     for team in (h, a))
+        old = (ctx.day - latest).days > 90
+        rows.append(dict(base, arsiv=[div, h, a], son_veri=str(latest), eski_arsiv=old,
+                         olasiliklar={k: round(v, 5) for k, v in probs.items()},
+                         nesine={k: v for k, v in odds.items() if k in probs},
+                         karsilastirma={} if old else compare(probs, closing, odds),
+                         yari_ayri={k: round(v, 5) for k, v in halves.items() if k in odds},
+                         eslesme="çoklu" if len(matches)>1 else "güncel" if fresh else "fiyat yok/eski"))
     ctx.extra["ilk_motor_maclar"] = rows
-    return f"keskin fiyatsız {len(rows)}/{len(unpriced)} maç İlk Motor (Model tahmini) ile hesaplandı"
+    ctx.extra["ilk_motor_atlanan"] = skipped
+    return f"{len(rows)}/{len(candidates)} Nesine maçı hesaplandı, {len(skipped)} eksik eşleşme"
 
 
 def st_oran_kaymasi(ctx: Ctx) -> str:
@@ -1076,13 +1090,21 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         lines.append("")
     ilk_motor = ctx.extra.get("ilk_motor_maclar") or []
     if ilk_motor:
-        lines += ["## Keskin Fiyatı Olmayan Bülten Maçları (İlk Motor — Model tahmini, resmî kasa onayı yok)", ""]
+        lines += ["## İlk Motor • Nesine (karşılaştırma, bahis onayı değildir)", ""]
         for row in ilk_motor:
             lig = f" · {row['league']}" if row.get("league") else ""
+            if row.get("eski_arsiv"):
+                lig += f" • eski arşiv ({row['son_veri']}), uzlaşma dışı"
             probs = _market_row(row.get("olasiliklar") or {}, ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var"))
             nes = " · ".join(f"{k} {v:.2f}" for k, v in (row.get("nesine") or {}).items())
             lines.append(f"- {row['baslama_tsi']} {row['home']} - {row['away']}{lig}: {probs} | Nesine: {nes}")
+            for market, pair in row.get("karsilastirma", {}).items():
+                lines.append(f"  - {market} • İlk {pair['ilk']} / Kapanış {pair['kapanis']} ({pair['durum']})")
+            if row.get("yari_ayri"):
+                lines.append("  - Yarı • ayrı hedef, bağımsız oy sayılmaz")
         lines.append("")
+    for row in ctx.extra.get("ilk_motor_atlanan", []):
+        lines.append(f"- Atlandı • {row['home']} – {row['away']} • {row['neden']}")
     lines.append("Olasılıklar garanti değildir; bahis tavsiyesi değildir. Fiyatları maçtan önce yeniden kontrol et.")
     return "\n".join(lines) + "\n"
 
@@ -1103,11 +1125,19 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
             if old is None or len(tpl["maclar"]) != len(old.get("maclar") or []):
                 rpath.parent.mkdir(parents=True, exist_ok=True)
                 rpath.write_text(json.dumps(tpl, ensure_ascii=False, indent=1), encoding="utf-8")
+    if "ilk_bulten" in ctx.extra:
+        from dataclasses import replace
+        from ileri_kayit import _pair_bulten
+        bulletin = [b for b in ctx.extra["ilk_bulten"] if not excluded(b) and
+                    any(b.get(k) for k in ("odds", "ek_odds", "yari_odds"))]
+        ctx = replace(ctx, matches=[m for m in ctx.matches if _pair_bulten(
+            {"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulletin)])
     (out / "rapor.md").write_text(render(ctx, stages), encoding="utf-8")
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
                "deger_listesi": ctx.value_rows,
                "maclar": [report_match(m, ctx.now) for m in ctx.matches],
+               "ilk_motor_atlanan": ctx.extra.get("ilk_motor_atlanan", []),
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}
     (out / "rapor.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return out / "rapor.md"
