@@ -36,6 +36,8 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 4. Model ölçümü ve araştırma (rapor üretir)
 
+- `form_elo_shadow.py`: lig içi kronolojik Elo reytingi ve form ağırlıklarını karşılaştırır; canlı ClubElo verisini veya oranları kullanmaz (`--output`).
+
 - `form_dc_shadow.py`: Dixon-Coles düşük skor bağımlılık katsayısının sabit form adayına etkisini ölçer; üretimi değiştirmez (`--output`).
 
 - `form_calibration_shadow.py`: sabit form adayının ortak skor dağılımını önceki sezonlarda kalibre eder; Log Loss, Brier ve ECE karşılaştırması (`--output`), üretimi değiştirmez.
