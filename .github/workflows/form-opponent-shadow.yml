@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install -c requirements-lock.txt -e .
+      - run: python -m pip install -c requirements-lock.txt -e . pytest
       - run: python -m pytest -q tests/test_form_opponent_shadow.py
       - run: python scripts/form_opponent_shadow.py --output "$RUNNER_TEMP/form-opponent.json"
       - uses: actions/upload-artifact@v4
