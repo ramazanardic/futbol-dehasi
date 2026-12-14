@@ -48,7 +48,7 @@ def test_forward_filters_and_deduplicates():
         kiyas_utc="2026-12-12T16:02:00Z",
         kayit_utc="2026-12-12T16:01:00Z",
         motor_p={"MS 1": 0.5, "MS X": 0.2, "MS 2": 0.3},
-        oranlar={"MS 1": 1.29, "MS X": 1.30, "MS 2": 3.0},
+        oranlar={"MS 1": 1.24, "MS X": 1.25, "MS 2": 3.0},
     )
     newer = dict(sample, kiyas_utc="2026-12-12T16:04:00Z", motor_p={"MS 1": 0.2, "MS X": 0.6, "MS 2": 0.2})
     df = mk.forward([newer, sample, sample], [result]).set_index("yontem")
@@ -129,11 +129,11 @@ def test_detailed_metrics_and_af_bands():
             season=[2026, 2026],
             MatchDate=pd.to_datetime(["2026-09-01", "2026-09-02"]),
             pazar=["MS 1", "MS X"],
-            oran=[1.40, 3.20],
+            oran=[1.25, 3.20],
             ilk=[0.70, 0.30],
             piyasa=[0.72, 0.28],
             sonuc=[1, 0],
         )
     )
     bands = mk.evaluate_odds_bands(df_odds)
-    assert set(bands["oran_grubu"]) == {"A (1.30-1.49)", "F (3.00+)"}
+    assert set(bands["oran_grubu"]) == {"A (1.25-1.49)", "F (3.00+)"}

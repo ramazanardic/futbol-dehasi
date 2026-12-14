@@ -430,3 +430,33 @@ def test_open_bulletin_without_sharp_price_still_researchable_but_women_excluded
     assert [row["mac"] for row in rows] == ["Alpha - Beta"]
     assert rows[0]["motor"] == ""
     assert json.loads((out.parent / "rapor.json").read_text())["maclar"] == []
+
+
+def test_approval_rechecks_prices_and_exposes_missing_research(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    row = G.report_match(m, ctx.now)
+    assert row["veri_kalitesi"]["eksik_basliklar"]
+    assert row["veri_kalitesi"]["incelenen_aile"] == 0
+    assert row["veri_kalitesi"]["bagimsiz_piyasa_oyu"] == 1
+    for field, bad in (("x12", [1.51, 3.64, 3.22]), ("source", "Nesine"),
+                       ("fetched_utc", "bozuk"), ("fetched_utc", "2026-12-11T14:01:00Z"), ("kickoff_utc", ctx.now.isoformat())):
+        original = getattr(m, field)
+        setattr(m, field, bad)
+        row = G.report_match(m, ctx.now)
+        assert row["karar"] == "PAS" and row["veri_kalitesi"]["fiyat_sorunlari"]
+        assert "Tercih (değerli)" not in G.render(ctx, [])
+        setattr(m, field, original)
+
+
+def test_goal_reference_must_be_valid_and_fresh_separately(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    m.tercih["degerli"].append({"market": "2.5 Alt", "odds": 1.7, "edge": .08})
+    assert len(G.report_match(m, ctx.now)["onayli_secimler"]) == 2
+    for field, bad in (("ou25", [1.12, 2.77]), ("ou25", None), ("ou25_source", "Nesine"),
+                       ("ou25_fetched_utc", None), ("ou25_fetched_utc", "2026-12-11T11:59:00Z")):
+        original = getattr(m, field)
+        setattr(m, field, bad)
+        row = G.report_match(m, ctx.now)
+        assert [p["market"] for p in row["onayli_secimler"]] == ["MS 1"]
+        assert "2.5" in row["veri_kalitesi"]["fiyat_sorunlari"]
+        setattr(m, field, original)

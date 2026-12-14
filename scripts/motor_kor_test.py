@@ -10,7 +10,7 @@ import yari_motoru_backtest as bt
 from beraberlik_devre_testi import exchange_2627
 from quantfoot.data.engine_archive import rates
 from quantfoot.data.fixture_scope import is_women_match
-from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO
+from quantfoot.models.kapanis_motoru import _grid, DEFAULT_RHO, MIN_ODDS
 
 
 def weight(previous):
@@ -61,9 +61,9 @@ def replay():
         one["sonuc"] = y.astype(int)
         result.append(one)
     all_rows = pd.concat(result, ignore_index=True)
-    all_rows = all_rows[all_rows.oran >= 1.30].copy()
+    all_rows = all_rows[all_rows.oran >= MIN_ODDS].copy()
     all_rows["bant"] = pd.cut(
-        all_rows.oran, [1.3, 1.5, 2, 3, np.inf], right=False, labels=["1.30-1.49", "1.50-1.99", "2-2.99", "3+"]
+        all_rows.oran, [MIN_ODDS, 1.5, 2, 3, np.inf], right=False, labels=[f"{MIN_ODDS:.2f}-1.49", "1.50-1.99", "2-2.99", "3+"]
     )
     outputs = []
     for season in [2025, 2026]:

@@ -4,7 +4,7 @@
 Geçmiş Nesine oranı yok; aynı mantık football-data.co.uk arşivinde ölçülür:
   * adil olasılık: Pinnacle ön kapanış fiyatı (PS*), power devig
   * yumuşak oran: Bet365 (Nesine'ye en yakın tek büro, ~%6 marj) ve piyasa en yüksek oranı (üst sınır)
-  * seçim: oran × adil P − 1 ≥ eşik, oran ≥ 1,30; sonuç: düz getiri, isabet ve Pinnacle kapanışına göre CLV.
+  * seçim: oran × adil P − 1 ≥ eşik, oran ≥ MIN_ODDS; sonuç: düz getiri, isabet ve Pinnacle kapanışına göre CLV.
 Dönemler sabit: 2019-07..2022 (eşik seçimi) ve 2023+ (test). Rapor: reports/research/nesine_deger.{md,json}.
 """
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.models.kapanis_motoru import devig_power_batch  # noqa: E402
+from quantfoot.models.kapanis_motoru import MIN_ODDS, devig_power_batch  # noqa: E402
 
 THRESHOLDS = (0.0, 0.02, 0.04, 0.06)
 MARKETS = {
@@ -45,7 +45,7 @@ def evaluate(d: pd.DataFrame, market: str, soft_cols: list[str], ps_cols: list[s
     psc = devig_power_batch(d[psc_cols].to_numpy(float))
     o = d[soft_cols].to_numpy(float)
     ev = o * ps - 1
-    idx = np.argwhere((ev >= thr) & (ev < 0.5) & (o >= 1.30))
+    idx = np.argwhere((ev >= thr) & (ev < 0.5) & (o >= MIN_ODDS))
     n = len(idx)
     if n == 0:
         return {"n": 0}
