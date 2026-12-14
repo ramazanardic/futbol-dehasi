@@ -28,15 +28,16 @@ Haftalık güncelleme komutu `python scripts/motor_kor_test.py --kanit`. [Günce
 
 ## Nesine'de 1,25 ve üzeri
 
-Günlük seçimler ve yeni kör testler aynı `kapanis_motoru.MIN_ODDS` eşiğini kullanır. Aşağıdaki ilk ölçüm [eski 1,30 raporuna](../reports/research/motor_kor_test/nesine_130.csv) aittir. Yeni sonuçlar için [1,25 raporunu](../reports/research/motor_kor_test/nesine_125.csv) kullanın.
+Günlük seçimler ve yeni kör testler aynı `kapanis_motoru.MIN_ODDS` eşiğini kullanır. Aşağıdaki tablo 14 Aralık 2026 tarihli [1,25 ölçümünü](../reports/research/motor_kor_test/nesine_125.csv) özetler. [Eski 1,30 ölçümü](../reports/research/motor_kor_test/nesine_130.csv) karşılaştırma için saklanır.
 
-Yalnız maç öncesi kaydedilmiş, girdi saatleri doğrulanmış tam pazarların ilk satırı kullanılır. Model referansı en fazla iki saat, bülten en fazla beş dakika eski olabilir. MS dışındaki karşılaştırmalarda gol fiyatı da gerekir. Her maç ve pazarda 1,30 ve üzerindeki en yüksek model olasılığı, aynı tekliflerden en düşük oranı seçme kuralıyla karşılaştırılır. Birer birimlik varsayımsal net getiri ölçülür. Gerçek bahis veya başlangıçta onaylanmış kupon kaydı değildir. Bir maç birkaç pazarda yer alabilir.
+Yalnız maç öncesi kaydedilmiş, girdi saatleri doğrulanmış tam pazarların ilk satırı kullanılır. Model referansı en fazla iki saat, bülten en fazla beş dakika eski olabilir. MS dışındaki karşılaştırmalarda gol fiyatı da gerekir. Her maç ve pazarda 1,25 ve üzerindeki en yüksek model olasılığı, aynı tekliflerden en düşük oranı seçme kuralıyla karşılaştırılır. Birer birimlik varsayımsal net getiri ölçülür. Gerçek bahis veya başlangıçta onaylanmış kupon kaydı değildir. Bir maç birkaç pazarda yer alabilir.
 
 | Pazar | Motor isabeti | En düşük oran isabeti | Modelin net getirisi |
 |---|---:|---:|---:|
-| MS | 112/253 | 113/253 | −%15,8 |
-| 2,5 gol | 114/228 | 117/228 | −%20,3 |
-| İlk yarı | 60/151 | 59/151 | −%23,7 |
-| İlk yarı/maç sonucu | 48/152 | 48/152 | −%24,1 |
+| MS | 118/257 | 119/257 | −%17,1 |
+| 2,5 gol | 115/232 | 118/232 | −%25,0 |
+| İlk yarı | 61/153 | 60/153 | −%23,5 |
+| İkinci yarı | 1/3 | 1/3 | −%31,3 |
+| İlk yarı/maç sonucu | 48/153 | 48/153 | −%24,6 |
 
-Sadece 2–3 UTC gününden veri var. İkinci yarı için uygun eksiksiz kayıt bulunmadı. Örneklem kalıcı kazanç veya kayıp oranı çıkarmak için çok kısa. Bu ölçüm otomatik seçim veya model ağırlığı değişikliği yapmaz.
+Pazara göre yalnızca 1–3 UTC günü gözlendi. Bu örneklem kalıcı bir getiri tahmini için yetersizdir. Ölçüm otomatik seçim veya model ağırlığı değişikliği yapmaz.

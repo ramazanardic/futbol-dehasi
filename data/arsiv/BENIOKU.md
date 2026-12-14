@@ -84,7 +84,7 @@ KURALLAR.md zaten bu ligleri zayıf referans ("zayıf ref, banko değil") sayar.
 | J2 (Japonya 2.) | ESPN `espn_ligler.csv` (220 lig) yalnız `jpn.1` (J1, zaten `JAP`) | J2 listede yok; football-data new-leagues yalnız J1 (`JPN`→`JAP`) |
 | K League (KOR) | Wikipedia `wiki/guney_kore` arşivde 629 maç | **Tarihsiz** matris (walk-forward / tarih eşlemesi yapılamaz). ESPN'de `kor.1` yok |
 | Hong Kong (HK) | ESPN `hon.1` Honduras'tır, HK değildir. FootyStats giriş ister. MatchDaySync "11 Ekim yedeği, güncel bağlı değil" | Temiz ücretsiz otomatik kaynak yok |
-| Endonezya (IDN) | ESPN `ind.1` **Hindistan**'dır. **`idn.1` = Indonesian Super League** (tarihli skor, 2025/26 takvimi var; 2026/27 29 Kas 2026'da ESPN'de yok). FootyStats giriş ister | `scripts/arsiv_eksik_ligler.py` yalnız son 2 sezonu `data/arsiv/eksik_ligler_son_2_sezon.csv.gz` yazar. **matches.csv'ye eklenmedi** (walk-forward yok) |
+| Endonezya (IDN) | ESPN kodu `idn.1`. `ind.1` Hindistan ligidir. | [Ek arşiv](eksik_ligler_son_2_sezon.csv.gz) 8 Ağustos 2025 ile 23 Mayıs 2026 arasındaki 306 lig maçını içerir. İlk Motor bu dosyayı okur. Eski indirme betiği kaldırıldı. Bu dosya 2026/27 verisi sağlamaz. |
 | Tayvan (TPE) | ESPN 220 ligde yok; FootyStats giriş ister | Temiz ücretsiz otomatik kaynak yok |
 
 TheSportsDB ve benzeri kısmi CSV'ler doğrulanmamış / eksik kalite; FBref / Sofascore / Transfermarkt zaten yasak.
