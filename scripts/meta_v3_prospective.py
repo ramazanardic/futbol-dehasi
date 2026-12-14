@@ -85,6 +85,7 @@ def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifa
         raise ValueError("Policy publication after study end")
     now=utc(as_of)
     first={}
+    identities=defaultdict(set)
     rejects=Counter()
     for report,created,aid in reports:
         if report.get("protocol")!=PROTOCOL:
@@ -100,14 +101,21 @@ def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifa
             except (ValueError,KeyError,TypeError,OverflowError):
                 rejects["invalid_record"]+=1
                 continue
+            identities[r["ledger_id"],r["route"]].add(ident)
             if ident not in first or (created,aid)<first[ident][:2]:
                 first[ident]=(created,aid,r)
+    conflicts={ident for ids in identities.values() if len(ids)>1 for ident in ids}
+    for ident in conflicts:
+        first.pop(ident,None)
+    rejects["conflicting_canonical_id"]=len(conflicts)
     metrics=defaultdict(lambda:defaultdict(lambda:np.zeros(2)))
     matched=Counter();rare=Counter();primary=defaultdict(lambda:defaultdict(lambda:np.zeros(2)))
     total=Counter()
     for (k,route),(_,_,r) in first.items():
         total[route]+=1
         # Only fully verified FT/HT labels accepted by the regulation-score ledger.
+        if utc(r["kickoff_utc"])>=now:
+            continue
         facts=(outcomes.get(k) or {}).get("goals",{})
         if any(type(facts.get(m)) is not int or not 0<=facts[m]<n for m,n in MARKETS.items()):
             continue
@@ -129,7 +137,7 @@ def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifa
                      for ref in ("baseline","control")}
         enough=(matched[route]>=N_MIN and rare[route]>=RARE_MIN and
                 all(v is not None and v["weeks"]>=WEEKS_MIN for v in comparisons.values()))
-        passed=(complete_artifact_scan and now>=FIXED_END and enough and
+        passed=(complete_artifact_scan and not any(rejects.values()) and now>=FIXED_END and enough and
                 all(v["ci_familywise95"] is not None and v["ci_familywise95"][1]<0
                     for v in comparisons.values()))
         summary[route]=dict(recorded=total[route],matched=matched[route],rare_positive=rare[route],
