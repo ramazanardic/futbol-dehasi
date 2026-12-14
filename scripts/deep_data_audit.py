@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import gzip
+import re
 import unicodedata
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
@@ -113,6 +115,22 @@ def _name(value: str) -> str:
     return " ".join(unicodedata.normalize("NFC", value or "").casefold().split())
 
 
+def _candidate_name(value: str) -> str:
+    # Diagnostic only: never merge records using this lossy key.
+    text = unicodedata.normalize("NFKD", _name(value))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    words = re.findall(r"[^\W_]+", text)
+    return "".join(word for word in words if word not in {"fc", "cf", "afc", "ac", "sc", "club"})
+
+
+def _nearby_dates(value: str) -> list[str]:
+    try:
+        day = dt.date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return []
+    return [(day + dt.timedelta(days=offset)).isoformat() for offset in (-1, 0, 1)]
+
+
 def _score(home, away):
     try:
         h, a = Decimal(str(home)), Decimal(str(away))
@@ -127,6 +145,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
     """Conservative fixture comparison; unmatched is NOT a new match."""
     division, leagues = ARCHIVE_LEAGUES[code]
     index = defaultdict(set)
+    candidate_index = defaultdict(set)
     for filename, compressed, league_col, allowed, cols in (
         ("matches.csv", False, "Division", {division},
          ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway")),
@@ -141,11 +160,16 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
                 date, home, away, hg, ag, hh, ha = (row[c] for c in cols)
                 ft = _score(hg, ag)
                 if ft is not None and date and _name(home) and _name(away):
-                    index[(date, _name(home), _name(away))].add((ft, _score(hh, ha)))
+                    key = (date, _name(home), _name(away))
+                    index[key].add((ft, _score(hh, ha)))
+                    candidate_index[(date, _candidate_name(home), _candidate_name(away), ft)].add(key)
     counts = dict.fromkeys(("source_played", "source_invalid", "unmatched_strict_key",
                             "conflicting_full_time", "matching_full_time",
                             "matching_full_time_missing_archive_half_time",
-                            "conflicting_half_time", "regular_score_from_final"), 0)
+                            "conflicting_half_time", "regular_score_from_final",
+                            "unmatched_unique_normalized_candidate",
+                            "unmatched_ambiguous_normalized_candidates",
+                            "unmatched_no_normalized_candidate"), 0)
     with sqlite3.connect(path.resolve(strict=True).as_uri() + "?mode=ro", uri=True) as db:
         db.execute("PRAGMA query_only = ON")
         rows = db.execute("""
@@ -173,6 +197,17 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
             records = index.get((date, _name(home), _name(away)))
             if not records:
                 counts["unmatched_strict_key"] += 1
+                candidates = set()
+                if _candidate_name(home) and _candidate_name(away):
+                    for near in _nearby_dates(date):
+                        candidates.update(candidate_index.get(
+                            (near, _candidate_name(home), _candidate_name(away), ft), ()))
+                if len(candidates) == 1:
+                    counts["unmatched_unique_normalized_candidate"] += 1
+                elif candidates:
+                    counts["unmatched_ambiguous_normalized_candidates"] += 1
+                else:
+                    counts["unmatched_no_normalized_candidate"] += 1
             elif {r[0] for r in records} != {ft}:
                 counts["conflicting_full_time"] += 1
             else:
@@ -185,6 +220,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
     return {"competition_code": code, **counts,
             "limitations": ["Exact date and conservative team-name normalization only.",
                             "Unmatched records require manual alias/date review; not new matches.",
+                            "Normalized same-score candidates within one day are diagnostics only.",
                             "No archive write or claim of independent accuracy."]}
 
 
