@@ -10,11 +10,11 @@ Pro Motoru maç öncesi 1X2 kaydı: 156. Sonuçlanan ortak maç: 146. Ortak maç
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 599, sonucu doğrulanan: 398, sonuç bekleyen ya da doğrulanamayan: 201. Seçim: 523.
+Kayıtlı maç: 610, sonucu doğrulanan: 400, sonuç bekleyen ya da doğrulanamayan: 210. Seçim: 528.
 LiveScore üzerinden doğrulanan sonuç: 163.
-İlk yarı skoru doğrulanan: 398/398 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 70; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-14T00:51:44+00:00): 195 arandı, 1 eklendi; 194 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+İlk yarı skoru doğrulanan: 400/400 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
+Çalışma: 71; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-14T01:51:40+00:00): 198 arandı, 2 eklendi; 196 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -22,16 +22,16 @@ Son sonuç turu (2026-12-14T00:51:44+00:00): 195 arandı, 1 eklendi; 194 bitmiş
 
 | Motor | Pazar | Maç | İsabet | Brier | Log-loss | Ortak maç | Ortak log-loss (motor / piyasa) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kapanış | MS (1X2) | 398 | %54.8 ±4.9 | 0.561 | 0.945 | 398 | 0.945 / 0.941 |
+| Kapanış | MS (1X2) | 400 | %54.5 ±4.9 | 0.563 | 0.947 | 400 | 0.947 / 0.944 |
 | Kapanış | 1.5 Alt/Üst | 300 | %79.0 ±4.6 | 0.321 | 0.498 | - | - |
 | Kapanış | 2.5 Alt/Üst | 300 | %57.7 ±5.6 | 0.478 | 0.671 | 233 | 0.673 / 0.679 |
 | Kapanış | 3.5 Alt/Üst | 300 | %66.7 ±5.3 | 0.440 | 0.632 | - | - |
 | Kapanış | KG | 300 | %56.3 ±5.6 | 0.483 | 0.676 | - | - |
 | Kapanış | Ev 1.5 Üst | 300 | %63.7 ±5.4 | 0.435 | 0.624 | - | - |
 | Kapanış | Dep 1.5 Üst | 300 | %65.3 ±5.4 | 0.430 | 0.619 | - | - |
-| Yarı | İY (1X2) | 398 | %44.5 ±4.9 | 0.625 | 1.028 | - | - |
-| Yarı | 2Y (1X2) | 237 | %50.6 ±6.4 | 0.587 | 0.980 | - | - |
-| Yarı | İY/MS | 398 | %33.4 ±4.6 | 0.785 | 1.803 | - | - |
+| Yarı | İY (1X2) | 400 | %44.5 ±4.9 | 0.624 | 1.027 | - | - |
+| Yarı | 2Y (1X2) | 239 | %50.2 ±6.3 | 0.591 | 0.986 | - | - |
+| Yarı | İY/MS | 400 | %33.2 ±4.6 | 0.787 | 1.808 | - | - |
 | Yarı | İY 1.5 Üst | 300 | %64.7 ±5.4 | 0.453 | 0.645 | - | - |
 | Yarı | 2Y 1.5 Üst | 300 | %55.3 ±5.6 | 0.491 | 0.684 | - | - |
 | Yarı | İki Yarıda KG | 300 | %92.7 ±2.9 | 0.135 | 0.261 | - | - |
@@ -40,17 +40,17 @@ Son sonuç turu (2026-12-14T00:51:44+00:00): 195 arandı, 1 eklendi; 194 bitmiş
 | Yarı | İY skoru | 235 | %28.1 ±5.7 | 0.810 | 1.939 | - | - |
 | Yarı | 2Y skoru | 235 | %21.7 ±5.3 | 0.866 | 2.243 | - | - |
 
-### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %1.8)
+### Kalibrasyon: MS (her seçim ayrı) (ortalama sapma %1.7)
 
 | Band | n | Tahmin | Gerçekleşen |
 | --- | ---: | ---: | ---: |
 | %0-10 | 44 | %6.8 | %0.0 |
-| %10-20 | 173 | %16.3 | %15.0 |
-| %20-30 | 446 | %25.1 | %24.2 |
+| %10-20 | 174 | %16.2 | %14.9 |
+| %20-30 | 449 | %25.1 | %24.5 |
 | %30-40 | 199 | %34.5 | %35.7 |
-| %40-50 | 127 | %45.1 | %44.9 |
+| %40-50 | 128 | %45.2 | %44.5 |
 | %50-60 | 101 | %54.8 | %58.4 |
-| %60-70 | 57 | %64.2 | %70.2 |
+| %60-70 | 58 | %64.1 | %69.0 |
 | %70-80 | 30 | %74.5 | %70.0 |
 | %80-90 | 15 | %84.7 | %93.3 |
 | %90-100 | 2 | %91.5 | %100.0 |
@@ -83,7 +83,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 1 | 0 | 2.75 | -1.00 | −%100.0 ±0.0 | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 517 | 379 | 204 | 1.73 | -59.70 | −%15.8 ±8.4 | −%18.27 ±0.46 (n 441) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 522 | 379 | 204 | 1.73 | -59.70 | −%15.8 ±8.4 | −%18.28 ±0.46 (n 443) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 1 | 0 | 2.75 | -1.00 | −%100.0 ±0.0 | −%29.50 (n 1) |
 
 ### 1,80 dahil, 5,00 hariç seçimler
