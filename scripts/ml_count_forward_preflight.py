@@ -1,5 +1,7 @@
 """Offline checks for frozen full-time count-model mixtures; no live capture."""
 from collections import defaultdict
+from hashlib import sha256
+import json
 from math import fsum, isclose, isfinite
 from numbers import Real
 
@@ -53,3 +55,57 @@ def blend(components, weights):
     result = {state: fsum(parts) for state, parts in sorted(mass.items())}
     _validate_mass(result.values())
     return result
+
+
+def verify_option_pair(candidate, replay, independent, *, expected_identity, catalog):
+    """Check offline option-surface parity, not live input or provider authenticity.
+
+    The caller pins the exact named event catalog and a hash of its settlement
+    definitions. Do not infer card points or red events from total-card states.
+    The independent reference must be obtained separately by the caller.
+    """
+    fields = {"fixture", "family", "input_sha", "settlement_sha"}
+    if (set(expected_identity) != fields or expected_identity["family"] not in COUNTS
+            or not isinstance(expected_identity["fixture"], str) or not expected_identity["fixture"].strip()):
+        raise ValueError("Invalid expected identity")
+    for key in ("input_sha", "settlement_sha"):
+        digest = expected_identity[key]
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("Invalid expected identity digest")
+    catalog = tuple(catalog)
+    if (not catalog or any(not isinstance(key, str) or not key.strip() for key in catalog)
+            or len(set(catalog)) != len(catalog)):
+        raise ValueError("Invalid expected catalog")
+
+    def extract(record):
+        if record.get("identity") != expected_identity:
+            raise ValueError("Surface identity mismatch")
+        probs = record.get("probabilities")
+        if not isinstance(probs, dict) or set(probs) != set(catalog):
+            raise ValueError("Surface catalog mismatch")
+        for value in probs.values():
+            if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value) or not 0 <= value <= 1:
+                raise ValueError("Invalid option probability")
+        return {name: float(probs[name]) for name in catalog}
+
+    candidate_probs, replay_probs, independent_probs = map(extract, (candidate, replay, independent))
+    if any(not isclose(replay_probs[key], independent_probs[key], abs_tol=1e-12, rel_tol=0) for key in catalog):
+        raise ValueError("Reference probability mismatch")
+    return {"identity": dict(expected_identity), "catalog": list(catalog),
+            "candidate": candidate_probs, "reference": independent_probs}
+
+
+def pack_pair(pair):
+    """Canonical offline bytes and checksum; checksum alone is not authentication."""
+    wire = json.dumps(pair, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    return wire, sha256(wire).hexdigest()
+
+
+def read_pair(wire, expected_digest):
+    """Read bytes back only if they match an externally pinned digest and encoding."""
+    if sha256(wire).hexdigest() != expected_digest:
+        raise ValueError("Pair digest mismatch")
+    decoded = json.loads(wire)
+    if not isinstance(decoded, dict) or pack_pair(decoded)[0] != wire:
+        raise ValueError("Pair is not canonical")
+    return decoded
