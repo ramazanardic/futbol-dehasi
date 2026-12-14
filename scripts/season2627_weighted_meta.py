@@ -163,6 +163,7 @@ def run_route(rows,route):
     for r in test: by[week(r["day"])].append(r)
     score=defaultdict(lambda:defaultdict(lambda:np.zeros(7)))
     corr=defaultdict(list)
+    composite=defaultdict(lambda:defaultdict(lambda:np.zeros(3)))
     weights=[]
     history=list(dev)
     names=names_for(route,"TimesFM")
@@ -181,6 +182,7 @@ def run_route(rows,route):
             lg=r["league"]
             wf=choose(frozen,lg);wr=choose(live,lg)
             wc=choose(control,lg);wfc=choose(frozen_control,lg)
+            objective_losses=defaultdict(float)
             for m,y in r["actual"].items():
                 p=np.stack([distribution(r,n,m,route) for n in names])
                 q=p.copy();q[-1]=distribution(r,"LongMean",m,route)
@@ -189,6 +191,9 @@ def run_route(rows,route):
                        "fixed_timesfm15":.85*p[0]+.15*p[-1],
                        "fixed_mean15":.85*p[0]+.15*q[-1]}
                 losses={n:loss(v,y) for n,v in preds.items()}
+                if m in OBJECTIVE:
+                    for model,ls in losses.items():
+                        objective_losses[model]+=float(ls[0])/(len(OBJECTIVE)*np.log(OBJECTIVE[m]))
                 for cand,ref in (("frozen","baseline"),("rolling","baseline"),
                                  ("rolling_control","baseline"),("frozen_control","baseline"),
                                  ("fixed_timesfm15","baseline"),("fixed_mean15","baseline"),
@@ -196,10 +201,31 @@ def run_route(rows,route):
                     score[m,cand,ref][w]+=np.r_[1,losses[cand],losses[ref]]
                 if m in OBJECTIVE or m=="4:over_5.5":
                     corr[m].append(1-p[:,y])
+            for cand,ref in (("frozen","baseline"),("rolling","baseline"),
+                             ("frozen_control","baseline"),("rolling_control","baseline"),
+                             ("frozen","frozen_control"),("rolling","rolling_control"),
+                             ("fixed_timesfm15","fixed_mean15")):
+                composite[cand,ref][w]+=np.array([1,objective_losses[cand],objective_losses[ref]])
         # Release outcomes only after all predictions in this week.
         history.extend(rs)
     metrics=[dict(market=m,candidate=c,reference=b,**report_metric(v))
              for (m,c,b),v in sorted(score.items())]
+    objectives=[]
+    for (cand,ref),ws in sorted(composite.items()):
+        a=np.array([ws[k] for k in sorted(ws)])
+        n=int(a[:,0].sum())
+        x,y=a[:,1:].sum(axis=0)/n
+        ci=None
+        if len(a)>=10:
+            rng=np.random.default_rng(2627)
+            z=a[rng.integers(len(a),size=(20000,len(a)))].sum(axis=1)
+            # Four primary comparisons are predeclared in prospective contract.
+            # Historical diagnostic only; adjusted for both variants and routes (8 comparisons).
+            ci=np.quantile((z[:,1]-z[:,2])/z[:,0],[.05/16,1-.05/16]).tolist()
+        objectives.append(dict(candidate=cand,reference=ref,n=n,weeks=len(a),
+                               candidate_loss=float(x),reference_loss=float(y),
+                               relative_gain_pct=float(100*(y-x)/y) if y>0 else None,
+                               adjusted_ci95=ci))
     correlations={}
     for m,ls in corr.items():
         z=np.asarray(ls)
@@ -213,7 +239,7 @@ def run_route(rows,route):
         correlations[m]=dict(n=len(z),names=list(names),matrix=c)
     return dict(route=route,development=len(dev),evaluation=len(test),candidate_names=list(names),
                 absent_market_ratings=sum("Market Ratings" not in r["candidates"] for r in test),
-                frozen_global=frozen[0].tolist(),weights=weights,metrics=metrics,
+                frozen_global=frozen[0].tolist(),weights=weights,metrics=metrics,composite_objective=objectives,
                 observed_class_error_correlations=correlations)
 
 
