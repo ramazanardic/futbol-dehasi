@@ -5,6 +5,7 @@ import argparse
 from collections import defaultdict
 from datetime import date
 from itertools import groupby
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
@@ -50,7 +51,7 @@ def goal_events(h1,a1,h2,a2):
     total=h+a
     s=side(h,a)
     kg=((h>0)&(a>0)).astype(int)
-    out={(1,"1x2"):(3,s),(3,"home_dnb"):(3,s),
+    out={(1,"1x2"):(3,s),(3,"home_dnb"):(3,s),(3,"away_dnb"):(3,side(a,h)),
          (5,"total_range"):(4,np.digitize(total,[2,4,6])),
          (6,"odd_even"):(2,total%2),(7,"btts"):(2,kg),
          (10,"score_0_6_other"):(50,np.where((h<=6)&(a<=6),h*7+a,49)),
@@ -95,23 +96,27 @@ def count_events(family,h,a):
 
 def pmf(rate, cap):
     # Last cell represents >=cap; tail is checked before use, not silently discarded.
+    if poisson.sf(cap-1,rate)>.005:
+        raise ValueError("Excessive truncated probability tail")
     p=poisson.pmf(np.arange(cap+1),rate)
     p[-1]+=poisson.sf(cap,rate)
     return p/p.sum()
 
 
-def probability_vectors(rates, kind):
+@lru_cache(maxsize=3)
+def event_masks(kind):
     if kind=="goals":
-        cap=12
-        axes=np.indices((cap+1,)*4)
-        specs=goal_events(*axes)
-        v=[pmf(x,cap) for x in rates]
+        return goal_events(*np.indices((13,)*4))
+    return count_events(18 if kind=="corners" else 19,*np.indices((41,)*2))
+
+
+def probability_vectors(rates, kind):
+    specs=event_masks(kind)
+    if kind=="goals":
+        v=[pmf(x,12) for x in rates]
         weights=np.einsum("i,j,k,l->ijkl",*v)
     else:
-        cap=40
-        h,a=np.indices((cap+1,)*2)
-        specs=count_events(18 if kind=="corners" else 19,h,a)
-        weights=np.outer(pmf(rates[0],cap),pmf(rates[1],cap))
+        weights=np.outer(pmf(rates[0],40),pmf(rates[1],40))
     out={}
     for (family,market),(n,labels) in specs.items():
         p=np.bincount(np.asarray(labels).ravel(),weights=weights.ravel(),minlength=n)
