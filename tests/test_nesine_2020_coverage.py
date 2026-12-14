@@ -97,3 +97,30 @@ def test_charts_lower_scope_deduplicates_and_rejects_conflicts(tmp_path):
         "consistent_score_fixtures": 2, "valid_half_fixtures": 1, "conflicting_score_or_half_fixtures": 1}
     assert result["north"]["rejected_rows"] == 1
     assert "unknown" not in result
+
+
+def test_lower_archive_review_does_not_treat_alias_or_absence_as_new_match(tmp_path):
+    from nesine_2020_coverage import lower_archive_review
+    (tmp_path / "arsiv").mkdir()
+    (tmp_path / "matches.csv").write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n"
+        "E2,2024-01-01,Home,Away,2,1,,\n"
+        "E2,2024-01-02,Other,Visitor,2,1,1,0\n"
+        "E2,2024-01-03,Third,Fourth,1,0,0,0\n", encoding="utf-8")
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write("yarisma,tarih,durum,ev,dep,hg,ag,iy_ev,iy_dep\n")
+    records = {"eng1": {
+        ("2024-01-01", "home", "away"): {((2, 1), (1, 0))},
+        ("2024-01-02", "other", "visitor"): {((2, 1), (1, 0))},
+        ("2024-01-03", "third", "fourth"): {((2, 0), (1, 0))},
+        ("2024-01-04", "third", "fourth"): {((2, 0), (1, 0))},
+        ("2024-01-05", "new", "opponent"): {((1, 0), (1, 0))},
+    }}
+    result = lower_archive_review(records, tmp_path)["eng1"]
+    assert result["source_consistent"] == 5
+    assert result["exact_full_time_agrees"] == 2
+    assert result["exact_both_scores_agree"] == 1
+    assert result["exact_missing_archive_half"] == 1
+    assert result["exact_full_time_conflict"] == 1
+    assert result["normalized_identity_candidate"] == 1
+    assert result["no_identity_candidate"] == 1
