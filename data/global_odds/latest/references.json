@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T10:52:08+00:00",
+ "generated_utc": "2026-12-14T10:54:16+00:00",
  "full_utc": "2026-12-14T04:56:20+00:00",
  "references": [
   {
@@ -11752,9 +11752,9 @@
    "away": "FC Ararat Yerevan",
    "kickoff_utc": "2026-12-14T11:00:00.000Z",
    "x12": [
-    1.259,
-    6.4676,
-    19.5774
+    1.2572,
+    6.4586,
+    20.098
    ],
    "ou": [
     2.5,
@@ -11763,8 +11763,8 @@
      2.0407
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
-   "x12_spread": -0.0047,
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
+   "x12_spread": -0.0037,
    "ou_spread": -0.0156
   },
   {
@@ -11784,7 +11784,7 @@
      1.6003
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0144,
    "ou_spread": -0.0422
   },
@@ -11805,7 +11805,7 @@
      3.394
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0069,
    "ou_spread": -0.0087
   },
@@ -11815,9 +11815,9 @@
    "away": "Persijap Jepara",
    "kickoff_utc": "2026-12-14T12:00:00.000Z",
    "x12": [
-    1.37,
-    5.7986,
-    10.2444
+    1.3783,
+    5.6915,
+    10.1258
    ],
    "ou": [
     2.5,
@@ -11826,8 +11826,8 @@
      2.4849
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
-   "x12_spread": -0.0048,
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
+   "x12_spread": -0.0062,
    "ou_spread": -0.013
   },
   {
@@ -11836,9 +11836,9 @@
    "away": "Al Zulfi",
    "kickoff_utc": "2026-12-14T12:15:00.000Z",
    "x12": [
-    4.353,
-    3.53,
-    2.0534
+    4.3542,
+    3.5569,
+    2.0442
    ],
    "ou": [
     2.5,
@@ -11847,8 +11847,8 @@
      1.8259
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
-   "x12_spread": -0.0121,
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
+   "x12_spread": -0.0079,
    "ou_spread": -0.0205
   },
   {
@@ -11868,7 +11868,7 @@
      2.2428
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0108,
    "ou_spread": -0.0183
   },
@@ -11889,7 +11889,7 @@
      1.4339
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0452,
    "ou_spread": -0.0501
   },
@@ -11899,9 +11899,9 @@
    "away": "Entebbe UPPC",
    "kickoff_utc": "2026-12-14T13:00:00.000Z",
    "x12": [
-    1.8223,
-    3.3341,
-    6.6087
+    1.8244,
+    3.3295,
+    6.5996
    ],
    "ou": [
     2.5,
@@ -11910,7 +11910,7 @@
      1.53
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0268,
    "ou_spread": -0.0256
   },
@@ -11931,7 +11931,7 @@
      2.3544
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0159,
    "ou_spread": -0.0397
   },
@@ -11952,7 +11952,7 @@
      1.5122
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0437,
    "ou_spread": -0.0525
   },
@@ -11962,20 +11962,20 @@
    "away": "Araz-Naxçivan PFK",
    "kickoff_utc": "2026-12-14T13:00:00.000Z",
    "x12": [
-    1.6143,
-    4.1843,
-    7.0648
+    1.6164,
+    4.1756,
+    7.0502
    ],
    "ou": [
     2.5,
     [
-     1.9633,
-     2.0381
+     1.973,
+     2.0278
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0113,
-   "ou_spread": -0.0181
+   "ou_spread": -0.0128
   },
   {
    "source": "Matchbook (borsa)",
@@ -11994,7 +11994,7 @@
      1.57
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0311,
    "ou_spread": -0.0444
   },
@@ -12011,11 +12011,11 @@
    "ou": [
     2.5,
     [
-     3.223,
-     1.4498
+     3.2065,
+     1.4532
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0083,
    "ou_spread": -0.0095
   },
@@ -12036,7 +12036,7 @@
      2.0305
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0098,
    "ou_spread": -0.0146
   },
@@ -12057,7 +12057,7 @@
      3.5988
     ]
    ],
-   "fetched_utc": "2026-12-14T10:52:06+00:00",
+   "fetched_utc": "2026-12-14T10:54:14+00:00",
    "x12_spread": -0.0079,
    "ou_spread": -0.0052
   },
@@ -16413,42 +16413,55 @@
    "away": "FC Epicentr Kamianets-Podilskyi",
    "kickoff_utc": "2026-12-14T11:00:00Z",
    "x12": [
-    3.2457,
-    3.2258,
-    2.6185
+    3.1501,
+    3.2541,
+    2.6649
    ],
    "ou": [
     2.5,
     [
-     2.6288,
-     1.614
+     2.634,
+     1.612
     ]
    ],
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
-   "x12_spread": 0.0292,
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
+   "x12_spread": 0.0256,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.466,
-     "NO|No": 0.534
+     "YES|Yes": 0.4693,
+     "NO|No": 0.5307
+    },
+    "Half-time result": {
+     "HOME|FC Obolon Kyiv": 0.243,
+     "DRAW|Draw": 0.4648,
+     "AWAY|FC Epicentr Kamianets-Podilskyi": 0.2922
     },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.3454,
      "OVER|Over 1.5 goals": 0.6546
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.8147,
-     "OVER|Over 3.5 goals": 0.1853
+     "UNDER|Under 3.5 goals": 0.8153,
+     "OVER|Over 3.5 goals": 0.1847
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9172,
+     "OVER|Over 4.5 goals": 0.0828
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.366,
-     "OVER|Over 0.5 goals": 0.634
+     "UNDER|Under 0.5 goals": 0.3684,
+     "OVER|Over 0.5 goals": 0.6316
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.7439,
-     "OVER|Over 1.5 goals": 0.2561
+     "UNDER|Under 1.5 goals": 0.7436,
+     "OVER|Over 1.5 goals": 0.2564
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.9309,
+     "OVER|Over 2.5 goals": 0.0691
     }
    },
-   "ou_spread": 0.0268
+   "ou_spread": 0.0308
   },
   {
    "source": "Smarkets (borsa)",
@@ -16533,16 +16546,12 @@
      3.3739
     ]
    ],
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
    "x12_spread": 0.0197,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.495,
-     "NO|No": 0.505
-    },
-    "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0238,
-     "OVER|Over 0.5 goals": 0.9762
+     "YES|Yes": 0.4938,
+     "NO|No": 0.5062
     },
     "Half-time/full-time": {
      "HOME_HOME|Persib Bandung / Persib Bandung": 0.5757,
@@ -16630,6 +16639,10 @@
      "NO_OVER|No / Over": 0.251,
      "NO_UNDER|No / Under": 0.2431
     },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0238,
+     "OVER|Over 0.5 goals": 0.9762
+    },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.1226,
      "OVER|Over 1.5 goals": 0.8774
@@ -16639,8 +16652,8 @@
      "OVER|Over 3.5 goals": 0.4875
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7037,
-     "OVER|Over 4.5 goals": 0.2963
+     "UNDER|Under 4.5 goals": 0.7051,
+     "OVER|Over 4.5 goals": 0.2949
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.8438,
@@ -16672,25 +16685,25 @@
    "away": "Araz-Naxçivan PFK",
    "kickoff_utc": "2026-12-14T13:00:00Z",
    "x12": [
-    1.6296,
-    4.0848,
-    7.0652
+    1.6164,
+    4.1754,
+    7.0503
    ],
    "ou": null,
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
-   "x12_spread": 0.0187,
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
+   "x12_spread": 0.012,
    "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.492,
-     "NO|No": 0.508
-    },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0672,
      "OVER|Over 0.5 goals": 0.9328
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2506,
-     "OVER|Over 1.5 goals": 0.7494
+     "UNDER|Under 1.5 goals": 0.2513,
+     "OVER|Over 1.5 goals": 0.7487
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8658,
+     "OVER|Over 4.5 goals": 0.1342
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9416,
@@ -16756,18 +16769,10 @@
      2.0229
     ]
    ],
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
    "x12_spread": 0.019,
    "ou_spread": 0.0306,
    "markets": {
-    "Winner and over/under 2.5": {
-     "HOME_OVER|Kerala Blasters / over 2.5 goals": 0.2394,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0764,
-     "AWAY_OVER|Minerva Punjab / over 2.5 goals": 0.196,
-     "HOME_UNDER|Kerala Blasters / under 2.5 goals": 0.1532,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1983,
-     "AWAY_UNDER|Minerva Punjab / under 2.5 goals": 0.1367
-    },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0711,
      "OVER|Over 0.5 goals": 0.9289
@@ -16783,6 +16788,14 @@
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9435,
      "OVER|Over 5.5 goals": 0.0565
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Kerala Blasters / over 2.5 goals": 0.2394,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0764,
+     "AWAY_OVER|Minerva Punjab / over 2.5 goals": 0.196,
+     "HOME_UNDER|Kerala Blasters / under 2.5 goals": 0.1532,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1983,
+     "AWAY_UNDER|Minerva Punjab / under 2.5 goals": 0.1367
     }
    }
   },
@@ -16858,9 +16871,9 @@
    "away": "Persijap Jepara",
    "kickoff_utc": "2026-12-14T12:00:00Z",
    "x12": [
-    1.3713,
-    5.7837,
-    10.2193
+    1.3769,
+    5.7649,
+    9.9714
    ],
    "ou": [
     2.5,
@@ -16869,13 +16882,12 @@
      2.4787
     ]
    ],
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
-   "x12_spread": 0.0159,
-   "ou_spread": 0.0287,
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
+   "x12_spread": 0.009,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4874,
-     "NO|No": 0.5126
+     "YES|Yes": 0.486,
+     "NO|No": 0.514
     },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.1866,
@@ -16893,7 +16905,8 @@
      "UNDER|Under 5.5 goals": 0.9107,
      "OVER|Over 5.5 goals": 0.0893
     }
-   }
+   },
+   "ou_spread": 0.0287
   },
   {
    "source": "Smarkets (borsa)",
@@ -17281,13 +17294,17 @@
      1.4556
     ]
    ],
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
    "x12_spread": 0.0221,
    "ou_spread": 0.0335,
    "markets": {
     "Both teams to score": {
      "YES|Yes": 0.3849,
      "NO|No": 0.6151
+    },
+    "Both teams to score in First Half": {
+     "YES|Yes": 0.1267,
+     "NO|No": 0.8733
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1453,
@@ -17308,10 +17325,6 @@
     "First half over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.7847,
      "OVER|Over 1.5 goals": 0.2153
-    },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.1267,
-     "NO|No": 0.8733
     }
    }
   },
@@ -18707,7 +18720,7 @@
      1.5036
     ]
    ],
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
    "x12_spread": 0.0287,
    "ou_spread": 0.0346,
    "markets": {
@@ -18741,7 +18754,7 @@
     2.8783
    ],
    "ou": null,
-   "fetched_utc": "2026-12-14T10:51:58+00:00",
+   "fetched_utc": "2026-12-14T10:54:13+00:00",
    "x12_spread": 0.0343,
    "markets": {
     "Over/under 0.5": {
