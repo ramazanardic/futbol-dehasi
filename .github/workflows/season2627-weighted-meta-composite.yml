@@ -1,0 +1,41 @@
+name: season2627-weighted-meta-composite
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/season2627-weighted-meta-composite.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements-lock.txt -e . pytest
+      - run: pytest -q tests/test_season2627_weighted_meta.py tests/test_meta_v3_prospective.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: season2627-weighted-input-*
+          merge-multiple: true
+          path: /tmp/input
+          github-token: ${{ github.token }}
+          run-id: 49288233250
+      - run: python scripts/season2627_weighted_meta.py --input /tmp/input --output /tmp/composite/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: season2627-weighted-meta-composite
+          path: /tmp/composite/report.json
+          if-no-files-found: warn
