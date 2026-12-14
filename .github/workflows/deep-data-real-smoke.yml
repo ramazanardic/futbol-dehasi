@@ -55,7 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python scripts/deep_data_audit.py "$RUNNER_TEMP/$DATASET_ASSET.db" --verified-men-code "$COMPETITION_CODE" > "$RUNNER_TEMP/deep-data-summary.json"
+          python scripts/deep_data_audit.py "$RUNNER_TEMP/$DATASET_ASSET.db" --verified-men-code "$COMPETITION_CODE" --archive-root data > "$RUNNER_TEMP/deep-data-summary.json"
           python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert len(r["competitions"])==1 and r["competitions"][0]["competition_code"]==sys.argv[2] and r["competitions"][0]["played_matches"]>0, "No scoped played matches"; print(json.dumps(r,indent=2))' "$RUNNER_TEMP/deep-data-summary.json" "$COMPETITION_CODE"
       - name: Remove local research data
         if: always()
