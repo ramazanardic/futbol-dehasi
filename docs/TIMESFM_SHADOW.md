@@ -46,3 +46,15 @@ Resmî API: https://github.com/google-research/timesfm/blob/master/timesfm-forec
 ## GitHub Actions
 
 `timesfm-shadow-smoke` yalnız araştırma dalına push ile tetiklenir (ayrıca elle başlatılabilir). CPU ortamında gerçek checkpoint ile dört seri üzerinde ilk tahmin, ardından E0 Ağustos 2026 arşiv deneyi çalıştırılır. Paket listesi ve JSON sonuçları Actions artifact olarak saklanır. Bu kısa test üretime geçiş kanıtı değildir; iş akışı yeşil olmadan gerçek model çalışmış sayılmaz.
+
+
+## Genişletilmiş deney (üretim dışı)
+
+- 22 erkek liginde gol dizileri; E0, D1, SP1, I1, F1 için ayrıca Understat gerçek xG, şut proxy xG, ilk ve ikinci yarı gol dizileri. xG eşleşmesinde lig, takım, skor ve ±1 gün şartı; çelişkili eşleşmeler yok sayılır. Eksik veri doldurulmaz.
+- Devre verisi tam maç skoru ile tutarlı olmalı. Eksik veya hatalı devre ayrı sayılır. İkinci yarı skoru FT−HT; maç öncesi tahmindir, canlı devre arası tahmini değildir. Yarı deneyinin referansı yarı skorlarına fit edilmiş dört temel modeldir, canlı Yarı Motoru değildir.
+- Rakip gücü deneyinde dört temel modelin rakibe özel gol beklentisi, TimesFM/uzun dönem ortalaması oranıyla sınırlı (0,7–1,3) çarpılır. Aynı yöntem son beş maç ortalamasıyla da denenir. Bu, gerçek bir rakip-kovaryatlı TimesFM modeli değil, dışarıdan rakip bilgisi ekleyen kontrol deneyidir.
+- Geliştirme: 2025-10-01–2026-08-01 (bitiş hariç). Ayrı değerlendirme: 2026-09-01–2026-12-14 (bitiş hariç). Ağustos pilotu hariç. Tarihler checkpoint eğitim kapsamının bilindiğini göstermez; geçmiş veri ön eğitim sızıntısı riski nedeniyle ileri kayıt şartı devam eder.
+- Her lig/dönem/target için aynı örneklemde tüm adaylar, olay sayıları, haftalık paired bootstrap, arşiv kapsamı ve son tarih, arşiv SHA256, tahmin başına JSONL kayıtları. Eksik veya başarısız ligler gizlenmez. Farklı target'ların kapsamı farklı olabilir; doğrudan kıyas için ortak maçlar gerekir.
+- Deney ağırlığı %15 sabit. Henüz lig/pazar ağırlığı öğrenilmiyor; geliştirme döneminden öğrenilip ayrı değerlendirmede sınanmalı. Hiçbir üretim motoru, oran veya seçim kuralı değiştirilmez.
+
+İş akışı: `timesfm-shadow-wide`; sonuçlar Actions artifact'larında. Sonuç olmadan başarı iddiası yok.
