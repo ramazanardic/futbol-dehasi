@@ -100,3 +100,4 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `timesfm_family_forward.py` — aile bazlı maç öncesi kayıt ve doğrulanmış sonuçlarla ileri ölçüm.
 - `timesfm_player_coverage.py` — ESPN oyuncu sonuç kayıtlarının alan, kimlik ve geçmiş uzunluğu denetimi; tahmin üretmez.
 - `timesfm_wyscout_players.py` — CC BY 4.0 tarihsel oyuncu olaylarıyla ilk 11 koşullu araştırma; canlı tahmin değil.
+- `timesfm_corner_research.py` — yeniden eğitilen mevcut LightGBM korner mimarisiyle eşleştirilmiş gölge araştırma; üretim ağırlığı değiştirmez.
