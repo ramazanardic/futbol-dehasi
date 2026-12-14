@@ -49,3 +49,44 @@ def test_unknown_schema_rejected(tmp_path):
         db.execute("CREATE TABLE matches(id)")
     with pytest.raises(ValueError, match="missing columns"):
         audit(path, {"MEN"})
+
+
+def test_archive_overlap_keeps_conflicts_and_unmatched_separate(tmp_path):
+    import gzip
+
+    from deep_data_audit import archive_overlap
+
+    (tmp_path / "arsiv").mkdir()
+    (tmp_path / "matches.csv").write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n"
+        "E0,2026-01-01,Home,Away,2.0,1.0,,\n"
+        "E0,2026-01-02,Home,Away,0,0,0,0\n"
+        "E1,2026-01-03,Home,Away,1,0,0,0\n",
+        encoding="utf-8",
+    )
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write("yarisma,durum,tarih,ev,dep,hg,ag,iy_ev,iy_dep\n"
+                     "espn/eng.1,FT,2026-01-01,Home,Away,2,1,,\n"
+                     "espn/eng.1,FT,2026-01-02,Home,Away,1,0,0,0\n")
+    path = tmp_path / "sample.db"
+    with sqlite3.connect(path) as db:
+        db.executescript("""
+        CREATE TABLE teams(team_id, name);
+        INSERT INTO teams VALUES (1,'HOME'), (2,'Away');
+        CREATE TABLE matches(local_date,home_team_id,away_team_id,
+            home_goals_regular_time,away_goals_regular_time,
+            home_goals_half_time,away_goals_half_time,competition_code,status);
+        INSERT INTO matches VALUES
+            ('2026-01-01',1,2,2,1,1,0,'PL','played'),
+            ('2026-01-02',1,2,0,0,0,0,'PL','played'),
+            ('2026-01-03',1,2,1,0,0,0,'PL','played'),
+            ('2026-01-04',1,2,NULL,0,0,0,'PL','played'),
+            ('2026-01-05',1,2,1,0,0,0,'OTHER','played');
+        """)
+    result = archive_overlap(path, "PL", tmp_path)
+    assert result["source_played"] == 4
+    assert result["matching_full_time"] == 1
+    assert result["matching_full_time_missing_archive_half_time"] == 1
+    assert result["conflicting_full_time"] == 1
+    assert result["unmatched_strict_key"] == 1
+    assert result["source_invalid"] == 1
