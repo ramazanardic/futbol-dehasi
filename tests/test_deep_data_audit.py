@@ -241,3 +241,56 @@ def test_shadow_frequency_uses_only_prior_seasons():
     assert result["augmented_minus_baseline"]["both_halves_btts"]["brier"] < 0
     future = _shadow_measure(baseline, [(2020, one)] * 100)
     assert future["augmented_minus_baseline"]["first_half_btts"]["log_loss"] == 0
+
+
+def test_motor_candidate_veto_uses_primary_even_without_halftime(tmp_path):
+    from deep_data_audit import _motor_candidates
+
+    path = tmp_path / "matches.csv"
+    path.write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n"
+        "E0,2017-08-10,Other Home,Other Away,2,1,,\n"
+        "E0,2017-09-10,Koln FC,Away,3,1,,\n"
+        "I1,2017-10-10,Home,Away,2,1,,\n",
+        encoding="utf-8",
+    )
+    rows = [
+        (("2017-08-11", "home", "away"), (2, 1), (1, 0)),
+        (("2017-09-10", "köln", "away"), (2, 1), (1, 0)),
+        (("2017-10-10", "home", "away"), (2, 1), (1, 0)),
+        (("2017-11-10", "home", "away"), (2, 1), (1, 0)),
+        (("2017-12-10", "köln", "away"), (2, 1), (1, 0)),
+        (("2017-12-11", "koln fc", "away"), (2, 1), (1, 0)),
+    ]
+    counts = {key: 1 for key, _, _ in rows}
+    counts[rows[3][0]] = 2
+    accepted, rejected = _motor_candidates(path, "E0", rows, counts)
+    assert accepted == [rows[2]]
+    assert rejected == {"source_identity_not_unique": 1, "candidate_identity_collision": 2,
+                        "possible_primary_duplicate": 2}
+
+
+def test_motor_measure_uses_same_test_and_only_prior_additions(tmp_path):
+    import csv
+    import datetime as dt
+
+    from deep_data_audit import _motor_measure
+
+    path = tmp_path / "matches.csv"
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["Division", "MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway",
+                         "HTHome", "HTAway", "PSHome", "PSDraw", "PSAway", "PSOver25", "PSUnder25"])
+        for start, n in ((dt.date(2018, 8, 1), 100), (dt.date(2020, 8, 1), 30)):
+            for i in range(n):
+                date = start + dt.timedelta(days=i)
+                writer.writerow(["E0", date.isoformat(), "Home", "Away", 2, 1, 1, 0,
+                                 2.0, 3.5, 4.0, 1.95, 1.95])
+    rows = [(("2019-08-01", "home 2", "away 2"), (1, 1), (1, 1)),
+            (("2020-12-01", "home 3", "away 3"), (1, 1), (0, 0))]
+    result = _motor_measure(path, "E0", rows, {key: 1 for key, _, _ in rows})
+    assert result["eligible_additions"] == 2
+    assert result["test_matches"] == 30
+    assert result["seasons"]["2020"]["train_baseline"] == 100
+    assert result["seasons"]["2020"]["train_added"] == 1
+    assert set(result["augmented_minus_baseline"]) >= {"iyms", "first_half_btts", "6.5_ust"}
