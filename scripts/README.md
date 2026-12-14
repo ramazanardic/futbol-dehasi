@@ -41,6 +41,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `ml_count_history_ablation.py`: korner/kart geçmişinin ek katkısını aynı maçlarda ölçer (üretim dışı).
 - `ml_footbayes_shadow.py`: sabit tarihli Bayesian ve GLM skor kıyası; üretim dışı.
 - `ml_footbayes_fit.R`: footBayes MCMC deneyinin izole R çalıştırıcısı.
+- `ml_count_ensemble_shadow.py`: korner/kart dağılımlarının geçmiş yıl ağırlıklarıyla ortak kıyası.
 - `ml_goal_ensemble_shadow.py`: geçmiş sezon tahminlerinden ortak dağılım ağırlığı öğrenen araştırma deneyi.
 - `ml_kumo_shadow.py`: NVIDIA Kumo ilişkisel pilotu; her maç için ayrık geçmiş kayıtları.
 - `ml_chronos2_shadow.py`: Chronos-2 maç sıralı geçmiş pilotu, basit hareketli ortalama ve EWMA kontrolleri.
