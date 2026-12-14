@@ -222,6 +222,29 @@ def _wyscout_index(directory: Path, code: str):
     return index
 
 
+def _wyscout_candidate_index(index):
+    """Lossy name normalization is diagnostic only; preserve every fixture ID."""
+    candidates = defaultdict(dict)
+    for (date, home, away), records in index.items():
+        h, a = _candidate_name(home), _candidate_name(away)
+        if h and a:
+            candidates[(date, h, a)].update(records)
+    return candidates
+
+
+def _wyscout_candidate_verdict(index, key, ft, ht):
+    date, home, away = key
+    candidates = index.get((date, _candidate_name(home), _candidate_name(away)), {})
+    if len(candidates) != 1:
+        return "ambiguous" if candidates else "unavailable"
+    ref_ft, ref_ht = next(iter(candidates.values()))
+    if ref_ft != ft:
+        return "full_time_disagrees"
+    if ht is None or ref_ht is None:
+        return "half_time_unavailable"
+    return "both_scores_agree" if ref_ht == ht else "half_time_disagrees"
+
+
 def _wyscout_verdict(index, key, ft, ht):
     candidates = index.get(key, {})
     if len(candidates) != 1:
@@ -248,6 +271,10 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                      "both_scores_agree", "half_time_disagrees")
     wyscout_counts = dict.fromkeys(verdict_names, 0)
     wyscout_missing_half_counts = dict.fromkeys(verdict_names, 0)
+    wyscout_candidates = _wyscout_candidate_index(wyscout) if wyscout is not None else None
+    wyscout_candidate_counts = dict.fromkeys(verdict_names, 0)
+    wyscout_candidate_missing_half_counts = dict.fromkeys(verdict_names, 0)
+    missing_half_by_season = defaultdict(int)
     index = defaultdict(set)
     candidate_index = defaultdict(set)
     provenance = defaultdict(lambda: defaultdict(set))
@@ -322,6 +349,10 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
             if wyscout is not None:
                 verdict = _wyscout_verdict(wyscout, key, ft, ht)
                 wyscout_counts[verdict] += 1
+                candidate_verdict = None
+                if verdict == "unavailable" and date >= "2017-07-01" and date < "2018-07-01":
+                    candidate_verdict = _wyscout_candidate_verdict(wyscout_candidates, key, ft, ht)
+                    wyscout_candidate_counts[candidate_verdict] += 1
             records = index.get(key)
             if not records:
                 counts["unmatched_strict_key"] += 1
@@ -360,8 +391,16 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     counts["matching_full_time_invalid_archive_half_time"] += 1
                 if _valid_half(ht, ft) and not valid_ht:
                     counts["matching_full_time_missing_valid_archive_half_time"] += 1
+                    try:
+                        day = dt.date.fromisoformat(date)
+                        season = str(day.year - (day.month < 7))
+                    except (TypeError, ValueError):
+                        season = "unknown"
+                    missing_half_by_season[season] += 1
                     if wyscout is not None:
                         wyscout_missing_half_counts[verdict] += 1
+                        if candidate_verdict is not None:
+                            wyscout_candidate_missing_half_counts[candidate_verdict] += 1
                     files = provenance[key]
                     if len(files) == 2:
                         counts["missing_valid_half_matches_both_archive_files"] += 1
@@ -374,13 +413,17 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                 elif ht is not None and known_ht != {ht}:
                     counts["conflicting_half_time"] += 1
     return {"competition_code": code, **counts,
+            "missing_valid_archive_half_by_season": dict(sorted(missing_half_by_season.items())),
             **({"fjelstul_conflict_review": reference_counts} if reference is not None else {}),
             **({"wyscout_2017_18_review": wyscout_counts,
-                "wyscout_missing_archive_half_review": wyscout_missing_half_counts} if wyscout is not None else {}),
+                "wyscout_missing_archive_half_review": wyscout_missing_half_counts,
+                "wyscout_unmatched_2017_18_name_candidates": wyscout_candidate_counts,
+                "wyscout_missing_half_name_candidates": wyscout_candidate_missing_half_counts} if wyscout is not None else {}),
             "limitations": ["Exact date and conservative team-name normalization only.",
                             "Unmatched records require manual alias/date review; not new matches.",
                             "Normalized same-score candidates within one day are diagnostics only.",
                             "Archive-file agreement does not establish independent provenance.",
+                            "Wyscout normalized-name candidates are not confirmed identities.",
                             "Valid half-time scores must not exceed the regulation score.",
                             "No archive write or claim of independent accuracy."]}
 
