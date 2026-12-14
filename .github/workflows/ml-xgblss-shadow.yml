@@ -26,7 +26,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -c requirements-lock.txt -e . pytest ruff xgboostlss==0.6.1
+      # XGBoostLSS requires NumPy <2.4; use a research-only resolver environment.
+      # Never relax the production requirements-lock.txt or install into production.
+      - run: pip install -e . pytest ruff 'numpy>=2,<2.4' xgboostlss==0.6.1
+      - run: pip freeze > /tmp/xgblss-environment.txt
       - run: pip check
       - run: ruff check scripts/ml_xgblss_shadow.py tests/test_ml_xgblss_shadow.py
       - run: pytest -q tests/test_ml_xgblss_shadow.py
@@ -34,5 +37,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ml-xgblss-shadow
-          path: /tmp/ml-xgblss-shadow.json
+          path: |
+            /tmp/ml-xgblss-shadow.json
+            /tmp/xgblss-environment.txt
       - run: git diff --exit-code HEAD
