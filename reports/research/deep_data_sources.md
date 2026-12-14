@@ -221,3 +221,18 @@ anahtarını kullanarak tekil kimlik + İY/MS uyumunu, İY eksikliği/çelişkis
 Genişletilmiş arşivdeki çelişkiler kaynak, yarışma ve sezon bazında raporlanır; bir maç
 birden çok kaynak grubunda sayılabilir. Sonuçlar bekleniyor; arşiv veya canlı parametre yazımı yok.
 Temmuz başlangıçlı tarih kohortları kullanılır; pandemi sezonları resmî sezon sınırlarıyla farklılık gösterebilir.
+
+
+## Köken tanısı — Actions #38
+
+[Beş lig sonucu](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49250173399):
+357 MS uyuşmazlığının tamamı ESPN kökenli (PL 2013/14:337, 2002/03:2; LL:12, L1:5, SA:1).
+141 İY uyuşmazlığı OpenFootball kökenli (PL 2003/04:62, 2004/05:61, 2005/06:15; BL 2025/26:3).
+192 adayın 79'u birincil arşivde repo takım anahtarı ve her iki skorla uyumlu; 113'ü sadece tarih ±1
+ve MS skoru adayı. Bu 113 kayıt yeni maç sayılmaz; kimlik belirsiz. Veto korunuyor.
+
+`src/quantfoot/data/arsiv.py:dedupe` skor dahil anahtarla çalıştığı için aynı kimlikte farklı
+skorları otomatik tekilleştirmiyor. Mevcut davranışın değiştirilmesi ayrı geniş kapsam testi gerektirir.
+ESPN 2013/14 için salt okunur karantina simülasyonu eklendi: kohort kapsamı, kaynak uyumu,
+Fjelstul desteği, kalan diğer kesin anahtarlı kayıtların skor uyumu veya boşluğu raporlanır.
+Kohort silinmedi; kesin kaynaktan doğrulanmış düzeltme yazılmadı. Yeni simülasyon sonucu bekleniyor.
