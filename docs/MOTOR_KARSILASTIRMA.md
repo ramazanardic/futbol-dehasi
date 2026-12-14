@@ -18,12 +18,12 @@ Günlük tarama için `python scripts/gunun_maclari.py --git-yok --tarih 2026-12
 
 `python scripts/motor_kor_test.py` ile yeniden üretilir. Günlük kodun eski hali fiyatlı maçlarda İlk Motor'u çağırmıyordu. Bu nedenle fiyatlı ortak örnekte eski karar referansı Kapanış olasılığıdır. Yeni aday bu olasılıkla takım formunu birleştirir. Bu deney, ek arşivde fiyatı bulunmayan maçların başarısını ölçmez.
 
-2023/24 sezonundan itibaren yalnız önceki günlerin skorları kullanılır. Güncel Elo geçmişe taşınmaz. Her takımın son 25 maçı ve ligin son 400 sonucu kullanılır. 1,30 ve üzeri fiyatlarda her pazar için önceki sezonlardaki Brier hatasını en aza indiren İlk Motor ağırlığı hesaplanır. Ağırlık 0 ile 0,50 arasında kalır ve 100 gözlemden az veri varsa sıfırdır. Deneyde Nesine yerine 2025/26 için Pinnacle, 2026/27 için Betfair Exchange maç öncesi sütunları kullanıldı.
+2023/24 sezonundan itibaren yalnız önceki günlerin skorları kullanılır. Güncel Elo geçmişe taşınmaz. Her takımın son 25 maçı ve ligin son 400 sonucu kullanılır. 1,25 ve üzeri fiyatlarda her pazar için önceki sezonlardaki Brier hatasını en aza indiren İlk Motor ağırlığı hesaplanır. Ağırlık 0 ile 0,50 arasında kalır ve 100 gözlemden az veri varsa sıfırdır. Deneyde Nesine yerine 2025/26 için Pinnacle, 2026/27 için Betfair Exchange maç öncesi sütunları kullanıldı.
 
 | Sezon | Ortak maç | Sonuç seçeneği | İlk Motor | Kapanış | Karma |
 |---|---:|---:|---:|---:|---:|
-| 2025/26 | 2.703 | 13.399 | 0,229120 | 0,219327 | 0,219331 |
-| 2026/27, kısmi | 2.786 | 13.554 | 0,220795 | 0,213792 | 0,213792 |
+| 2025/26 | 2.703 | 13.436 | 0,228941 | 0,219063 | 0,219068 |
+| 2026/27, kısmi | 2.787 | 13.679 | 0,220673 | 0,213599 | 0,213599 |
 
 Brier puanında düşük değer iyidir. Bir maçtan birden çok bağımlı seçenek gelebilir. Ağırlıklandırma iyileşme sağlamadı ve canlı kararları değiştirmiyor. Kârlılık sonucu çıkarılamaz.
 

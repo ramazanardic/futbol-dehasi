@@ -1,7 +1,7 @@
 # Deneysel / geri alınmış kod — 22 Kasım 2026 denetimi
 
 Bu not, üretim fiyatlamasına **girmeyen** ya da arşivde sınanıp **geri alınan** parçaları kayıt altına alır.
-Test komutu: `python scripts/pazar_kalibrasyonu.py analiz` → `reports/research/pazar_kalibrasyonu.md`
+Kaldırılan betiğin tarihsel komutu: `python scripts/pazar_kalibrasyonu.py analiz` → `reports/research/pazar_kalibrasyonu.md`
 (walk-forward, 2016+ sezonları, 77 519 test maçı; karar kuralı: log-loss farkının %95 bootstrap güven aralığının
 tamamı 0'ın altında değilse değişiklik tutulmaz).
 

@@ -1,5 +1,7 @@
 # Maç önü üçlü karşılaştırma: araştırma pilotu
 
+> Arşiv notu. Aşağıdaki pilot betiği kaldırıldı. Güncel karşılaştırma için [motor kılavuzunu](../MOTOR_KARSILASTIRMA.md) kullanın.
+
 Aynı maç, aynı karar saati ve aynı doğrulanmış 90 dakika sonucu kullanılır.
 İlk pazar **1/X/2**. Bu pilot üretim tahmini, yayın kanıtı, kupon veya bahis değildir.
 

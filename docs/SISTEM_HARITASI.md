@@ -41,8 +41,7 @@ adımlara aşağı yuvarlama). Bunları günün maçları komutu ve ayrı script
 
 ## 4. Site / panel
 
-Web paneli (`server.js`, `terminal/`, `scripts/api_bridge.py`) ve eski statik sayfa (`docs/index.html`)
-11 Aralık'ta kaldırıldı. Gerekirse git geçmişinden geri alınabilir.
+Eski web paneli ve statik sayfa 11 Aralık'ta kaldırıldı. [Güncel panel](../reports/ileri_kayit/PANEL.md) ileri kayıt verilerini gösterir.
 
 ## 5. Günün tüm maçları (tek komut + web araştırması)
 

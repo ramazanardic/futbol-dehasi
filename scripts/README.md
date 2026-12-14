@@ -1,8 +1,12 @@
 # scripts/ kataloğu
 
-Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalışır. Dosyalar yerinde duruyor: testler, iş akışları ve
+Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notlarını okuyun. Bazı dosyalar diğer betiklerin içe aktardığı yardımcı modüllerdir. Dosyalar yerinde duruyor: testler, iş akışları ve
 `src/` içindeki mesajlar bu yollara bağlı. Yeni bir script eklerken aşağıdaki gruplardan birine bir satır ekle;
 `tests/test_scripts_katalog.py` listede olmayan script'i yakalar.
+
+## Depo bakımı
+
+- `repo_denetimi.py` yerel bağlantıları, betik yollarını ve boş değerlendirmeleri denetler. Kullanım izi bulunmayan dosyaları inceleme için listeler. Hiçbir dosyayı silmez.
 
 ## 1. Günlük kullanım: tahmin ve rapor
 
