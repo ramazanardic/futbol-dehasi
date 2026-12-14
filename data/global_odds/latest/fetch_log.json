@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-14T03:21:08+00:00",
+ "started_utc": "2026-12-14T03:51:08+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 6,
   "smarkets_markets": 362,
   "smarkets_contracts": 495,
-  "smarkets_markets_illiquid": 129,
+  "smarkets_markets_illiquid": 128,
   "smarkets_references": 3,
   "matchbook_events": 123,
   "matchbook_references": 5,
@@ -158,7 +158,7 @@
     "bids": [
      {
       "price": 2439,
-      "quantity": 1919513
+      "quantity": 2063303
      },
      {
       "price": 2222,
@@ -176,7 +176,7 @@
      },
      {
       "price": 2667,
-      "quantity": 3085264
+      "quantity": 3385277
      },
      {
       "price": 2703,
@@ -1036,6 +1036,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T03:21:10+00:00",
+ "finished_utc": "2026-12-14T03:51:10+00:00",
  "refresh_status": "published"
 }
