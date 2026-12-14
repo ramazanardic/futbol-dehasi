@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T22:01:47+00:00",
+ "generated_utc": "2026-12-14T22:23:01+00:00",
  "full_utc": "2026-12-14T22:01:47+00:00",
  "references": [
   {
@@ -11689,20 +11689,20 @@
    "away": "Everton de Viña del Mar",
    "kickoff_utc": "2026-12-14T23:00:00.000Z",
    "x12": [
-    2.0088,
-    3.9695,
-    3.9959
+    1.9923,
+    3.9662,
+    4.0662
    ],
    "ou": [
     2.5,
     [
-     1.8163,
-     2.225
+     1.8224,
+     2.216
     ]
    ],
-   "fetched_utc": "2026-12-14T22:01:13+00:00",
-   "x12_spread": -0.0125,
-   "ou_spread": -0.0282
+   "fetched_utc": "2026-12-14T22:23:00+00:00",
+   "x12_spread": -0.0126,
+   "ou_spread": -0.0325
   },
   {
    "source": "Matchbook (borsa)",
@@ -11710,20 +11710,20 @@
    "away": "Pumas UNAM Women",
    "kickoff_utc": "2026-12-15T01:00:00.000Z",
    "x12": [
-    1.3811,
-    6.5751,
-    8.0759
+    1.3824,
+    6.5582,
+    8.0552
    ],
    "ou": [
     2.5,
     [
-     1.3135,
-     4.1899
+     1.3283,
+     4.046
     ]
    ],
-   "fetched_utc": "2026-12-14T22:01:13+00:00",
-   "x12_spread": -0.0159,
-   "ou_spread": -0.0405
+   "fetched_utc": "2026-12-14T22:23:00+00:00",
+   "x12_spread": -0.021,
+   "ou_spread": -0.0339
   },
   {
    "source": "Matchbook (borsa)",
@@ -15052,13 +15052,23 @@
    "away": "Pumas UNAM Women",
    "kickoff_utc": "2026-12-15T01:00:00Z",
    "x12": [
-    1.3741,
-    6.5903,
-    8.2983
+    1.3798,
+    6.5097,
+    8.2194
    ],
    "ou": null,
-   "fetched_utc": "2026-12-14T22:01:16+00:00",
-   "x12_spread": 0.0278
+   "fetched_utc": "2026-12-14T22:22:58+00:00",
+   "x12_spread": 0.032,
+   "markets": {
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.6387,
+     "OVER|Over 4.5 goals": 0.3613
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.7937,
+     "OVER|Over 5.5 goals": 0.2063
+    }
+   }
   },
   {
    "source": "Smarkets (borsa)",
