@@ -1,13 +1,13 @@
 {
- "started_utc": "2026-12-14T05:06:37+00:00",
+ "started_utc": "2026-12-14T05:36:36+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 11,
   "smarkets_markets": 740,
   "smarkets_contracts": 999,
-  "smarkets_markets_illiquid": 250,
+  "smarkets_markets_illiquid": 249,
   "smarkets_references": 6,
-  "matchbook_events": 133,
+  "matchbook_events": 135,
   "matchbook_references": 15,
   "references_total": 468,
   "usable_refreshed": 21
@@ -123,8 +123,8 @@
    "ASIAN_HANDICAP | Asian Handicap PAE Anagennisi Karditsas 1904 -1.0 / Nestos Chrysoupoli FC +1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap PAE Anagennisi Karditsas 1904 -0.5 / Nestos Chrysoupoli FC +0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap PAE Anagennisi Karditsas 1904 +0.5 / Nestos Chrysoupoli FC -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap PAE Anagennisi Karditsas 1904 +1.0 / Nestos Chrysoupoli FC -1.0": 1,
    "HANDICAP_3_WAY | Handicap PAE Anagennisi Karditsas 1904 -1.0 / Nestos Chrysoupoli FC +1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PAE Anagennisi Karditsas 1904 -1.5 / Nestos Chrysoupoli FC +1.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PAE Anagennisi Karditsas 1904 -1.0 / Nestos Chrysoupoli FC +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PAE Anagennisi Karditsas 1904 -0.5 / Nestos Chrysoupoli FC +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PAE Anagennisi Karditsas 1904 +0.5 / Nestos Chrysoupoli FC -0.5": 1,
@@ -158,19 +158,15 @@
     "bids": [
      {
       "price": 4717,
-      "quantity": 2119991
-     },
-     {
-      "price": 4673,
-      "quantity": 3580600
+      "quantity": 129742
      },
      {
       "price": 4587,
-      "quantity": 43601
+      "quantity": 3251500
      },
      {
-      "price": 4425,
-      "quantity": 2259887
+      "price": 4386,
+      "quantity": 2279982
      },
      {
       "price": 4348,
@@ -179,16 +175,16 @@
     ],
     "offers": [
      {
-      "price": 5263,
-      "quantity": 171203
+      "price": 5208,
+      "quantity": 3325600
      },
      {
-      "price": 5319,
-      "quantity": 6058100
+      "price": 5236,
+      "quantity": 118394
      },
      {
-      "price": 5376,
-      "quantity": 2162630
+      "price": 5618,
+      "quantity": 2282063
      }
     ]
    }
@@ -1041,6 +1037,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T05:06:40+00:00",
+ "finished_utc": "2026-12-14T05:36:41+00:00",
  "refresh_status": "published"
 }
