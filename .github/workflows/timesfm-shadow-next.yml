@@ -1,0 +1,115 @@
+name: timesfm-shadow-next
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/timesfm-shadow-next.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  weights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements-lock.txt -e . pytest
+      - run: pytest -q tests/test_timesfm_shadow.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49240562833
+          pattern: timesfm-wide-*
+          path: /tmp/timesfm-predictions
+          merge-multiple: true
+      - name: Verify prior experiment prediction files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path("/tmp/timesfm-predictions")
+          files = list(root.glob("*-development.jsonl")) + list(root.glob("*-evaluation.jsonl"))
+          assert len(files) == 84, f"Expected 84 prediction files, got {len(files)}"
+          PY
+      - name: Fit on development, freeze and evaluate
+        run: python scripts/timesfm_weight_research.py --input /tmp/timesfm-predictions --output /tmp/timesfm-weights.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-weight-research
+          path: /tmp/timesfm-weights.json
+          if-no-files-found: warn
+  xg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {league: E0, source: EPL}
+          - {league: D1, source: Bundesliga}
+          - {league: SP1, source: La_liga}
+          - {league: I1, source: Serie_A}
+          - {league: F1, source: Ligue_1}
+    env:
+      LEAGUE: ${{ matrix.league }}
+      SOURCE: ${{ matrix.source }}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install research dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_timesfm_shadow.py
+      - name: Historical xG experiment (exploratory only)
+        run: |
+          mkdir -p /tmp/xg-research
+          python scripts/timesfm_shadow.py --league "$LEAGUE" --target xg --history-start 2019-07-01 --eval-start 2023-07-01 --eval-end 2025-09-15 --revision 1d952420fba87f3c6dee4f240de0f1a0fbc790e3 --output "/tmp/xg-research/$LEAGUE-historical.json"
+      - name: Try official current xG source in temporary archive
+        if: always()
+        run: |
+          mkdir -p /tmp/xg-research
+          cp data/xg/understat_maclar.csv.gz /tmp/xg-research/input.csv.gz
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from quantfoot.data.xg_arsiv import update
+          result = update([2025, 2026], [os.environ["SOURCE"]], path=Path("/tmp/xg-research/input.csv.gz"), fd_path=Path("data/matches.csv"))
+          Path("/tmp/xg-research/source-status.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
+          print(json.dumps(result, ensure_ascii=False, indent=2))
+          PY
+      - name: Retry current xG periods with no fabricated values
+        if: always()
+        run: |
+          test -f /tmp/xg-research/input.csv.gz
+          status=0
+          for period in development evaluation; do
+            case "$period" in
+              development) start=2025-10-01; end=2026-08-01 ;;
+              evaluation) start=2026-09-01; end=2026-12-14 ;;
+            esac
+            python scripts/timesfm_shadow.py --league "$LEAGUE" --target xg --history-start 2019-07-01 --eval-start "$start" --eval-end "$end" --xg-path /tmp/xg-research/input.csv.gz --revision 1d952420fba87f3c6dee4f240de0f1a0fbc790e3 --output "/tmp/xg-research/$LEAGUE-$period.json" || status=1
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-xg-${{ matrix.league }}
+          path: |
+            /tmp/xg-research/*.json
+            /tmp/xg-research/*.jsonl
+          if-no-files-found: warn
