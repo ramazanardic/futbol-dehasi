@@ -121,3 +121,23 @@ tekil ve çoklu adayları sayar, kesin eşleşme grubuna eklemez. Bu aşamanın 
 [Football-Data kullanım koşulları](https://www.football-data.co.uk/data.php) (14 Aralık 2026):
 ücretsiz veri özel bireysel kullanım için, otomatik bot/scraper/AI kullanan ticari veya veri eğitim ürünleri için değil.
 Yeni otomatik indirme eklenmedi. Mevcut kaynak kullanımları ayrı lisans denetimi gerektirir.
+
+
+## Wyscout karşılaştırması — Actions #22
+
+[Gerçek veri testi](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49247297748) başarılı.
+
+| Lig | Tekil kimlik eşleşmesi | MS uyumu | İY+MS uyumu | İY uyuşmazlığı | Eksik İY adayı iki skor uyumu |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PL | 380 | 380 | 379 | 1 | 6 |
+| LL | 182 | 182 | 182 | 0 | 2 |
+| SA | 342 | 342 | 342 | 0 | 47 |
+| BL | 90 | 90 | 90 | 0 | 7 |
+| L1 | 156 | 156 | 155 | 1 | 6 |
+| Toplam | 1150 | 1150 | 1148 | 2 | 68 |
+
+Yayınlanmış 1826 maçlık 2017/18 kapsamının 676 maçı bu kesin ad/tarih eşleşmesinde bulunamadı.
+İY uyumu 1148/1150 (%99,83); bu oran seçilen ve eşleşen örneklemdir, bütün 45.548 maça genellenemez.
+9.523 İY eksik adayının 68'i Wyscout ile uyumlu, kalan 9455 aday için bu karşılaştırma doğrulama sağlamadı.
+Yeni tanı aşaması yalnız 2017/18 içindeki kesin eşleşmeyenlerde normalize ad adayları üretir; skoru kimlik için kullanmaz.
+Ayrıca eksik İY adaylarını başlangıç sezonuna göre sayar. Sonuçlar bekleniyor. Arşiv yazımı veya motor değişikliği yok.
