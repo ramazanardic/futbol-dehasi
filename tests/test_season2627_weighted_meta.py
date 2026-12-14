@@ -48,6 +48,8 @@ def test_rolling_fits_only_prior_weeks(monkeypatch):
     assert r["weights"][0]["latest_history"]=="2026-09-28"
     assert r["weights"][1]["latest_history"]=="2026-10-05"
     assert all(x["n"]==2 for x in r["metrics"])
+    assert len(r["composite_objective"])==7
+    assert all(x["n"]==2 and abs(x["relative_gain_pct"])<1e-8 for x in r["composite_objective"])
 
 
 def test_mismatched_joint_market_rejected():
