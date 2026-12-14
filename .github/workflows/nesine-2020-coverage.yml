@@ -177,6 +177,107 @@ jobs:
           path: ${{ runner.temp }}/nationalleague-review/
           retention-days: 14
           if-no-files-found: error
+      - name: Prepare verified Dutch halftime repair proposals (read-only)
+        run: |
+          python - "$RUNNER_TEMP" <<'PY'
+          import csv, datetime as dt, gzip, hashlib, json, pathlib, sys
+          from collections import Counter, defaultdict
+          sys.path.insert(0, "scripts")
+          from deep_data_audit import _name, _score, _valid_half
+          from quantfoot.data.arsiv import team_key
+          from quantfoot.data.fixture_scope import excluded
+
+          data = pathlib.Path("data")
+          path = pathlib.Path("reports/research/dutch_second_tier_half_corroboration.json")
+          source = json.loads(path.read_text(encoding="utf-8"))
+          candidates = source["verified"]
+          assert len(candidates) == 41
+          alias = {"az alkmaar j": "jong az", "fc utrecht j": "jong utrecht",
+                   "sbv excelsior": "excelsior", "almere city fc": "almere city",
+                   "sc telstar": "telstar", "vitesse arnhem": "vitesse", "willem ii tilburg": "willem ii"}
+          def normalized(name):
+              return team_key(alias.get(_name(name), name))
+          def identity(row):
+              return (row["date"], normalized(row["home"]), normalized(row["away"]))
+
+          pairs = defaultdict(set)
+          for r in candidates:
+              assert "2020-01-01" <= r["date"] <= "2026-12-14"
+              assert r["ft"] == r["openfootball"]["ft"] and r["ht"] == r["openfootball"]["ht"]
+              assert _valid_half(tuple(r["ht"]), tuple(r["ft"]))
+              date, home, away = identity(r)
+              assert home and away and home != away
+              assert date not in pairs[(home, away)]
+              pairs[(home, away)].add(date)
+          archive_paths = [(True, data / "matches.csv"), (False, data / "arsiv/maclar.csv.gz")]
+          before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for _, p in archive_paths}
+          found = defaultdict(list)
+          for primary, archive in archive_paths:
+              opener = open if primary else gzip.open
+              cols = ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway", "Division") if primary else ("tarih", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "yarisma")
+              with opener(archive, "rt", encoding="utf-8-sig", newline="") as stream:
+                  for row in csv.DictReader(stream):
+                      if excluded(row):
+                          continue
+                      day, home, away, hg, ag, hh, ha, comp = (row.get(c) or "" for c in cols)
+                      pair = (normalized(home), normalized(away))
+                      if pair not in pairs:
+                          continue
+                      try:
+                          date = dt.date.fromisoformat(day)
+                      except ValueError:
+                          continue
+                      ft = _score(hg, ag)
+                      ht = _score(hh, ha)
+                      for candidate_day in pairs[pair]:
+                          if abs((date - dt.date.fromisoformat(candidate_day)).days) <= 1:
+                              found[(candidate_day, *pair)].append(
+                                  {"file": str(archive), "date": day, "home": home, "away": away,
+                                   "competition": comp, "ft": ft, "ht": ht,
+                                   "raw_half": [hh, ha], "played": primary or row.get("durum") == "FT",
+                                   "source": row.get("Source" if primary else "kaynak", "")})
+          statuses = Counter()
+          proposals, review = [], []
+          for row in candidates:
+              key = identity(row)
+              hits = found[key]
+              exact = [r for r in hits if r["date"] == row["date"]
+                       and r["competition"] in ("europe/netherlands/nl2", "espn/ned.2")
+                       and (_name(r["home"]), _name(r["away"])) == (_name(row["home"]), _name(row["away"]))]
+              if len(hits) != 1 or len(exact) != 1:
+                  status = "ambiguous_or_missing_archive_identity"
+              else:
+                  target = exact[0]
+                  if not target["played"] or target["ft"] != tuple(row["ft"]):
+                      status = "archive_ft_conflict"
+                  elif target["ht"] == tuple(row["ht"]):
+                      status = "already_has_matching_half"
+                  elif any(v.strip() for v in target["raw_half"]):
+                      status = "existing_half_or_partial_requires_review"
+                  else:
+                      status = "eligible_missing_half_proposal"
+                      proposals.append({"target": target, "new_ht": row["ht"], "new_second_half": [row["ft"][i] - row["ht"][i] for i in (0, 1)],
+                                        "openfootball": row["openfootball"], "football_charts_source": row["football_charts_source"]})
+              statuses[status] += 1
+              review.append({"date": row["date"], "home": row["home"], "away": row["away"], "status": status, "archive_hits": hits})
+          assert sum(statuses.values()) == 41
+          assert len(proposals) == statuses["eligible_missing_half_proposal"]
+          assert before == {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for _, p in archive_paths}
+          out = pathlib.Path(sys.argv[1]) / "dutch-half-proposals"
+          out.mkdir()
+          result = {"status": "research_only_not_applied", "archive_sha256": before,
+                    "counts": dict(statuses), "proposals": proposals, "review": review,
+                    "attribution": source["attribution"], "limitations": "Source agreement does not prove independent provenance. Strict identity and duplicate veto; no archive modifications."}
+          (out / "proposals.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+          print("DUTCH_HALF_PROPOSALS " + json.dumps({"counts": dict(statuses), "proposals": proposals}, ensure_ascii=False))
+          PY
+      - name: Retain Dutch halftime proposals
+        uses: actions/upload-artifact@v4
+        with:
+          name: dutch-half-proposals
+          path: ${{ runner.temp }}/dutch-half-proposals/
+          retention-days: 14
+          if-no-files-found: error
       - name: Remove temporary report
         if: always()
         run: rm -f "$RUNNER_TEMP/nesine-2020-coverage.json" "$RUNNER_TEMP/football-charts.csv"
