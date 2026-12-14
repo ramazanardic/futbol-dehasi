@@ -36,6 +36,8 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 4. Model ölçümü ve araştırma (rapor üretir)
 
+- `form_half_shadow.py`: sabit form adayının 20 devre ve birleşik gol sonuç grubuna etkisini, önceki sezonlardan öğrenilen yarı dağılımıyla ölçer (`--output`); üretimi değiştirmez.
+
 - `form_opponent_shadow.py`: saha ve rakip gücüne göre fiyat bağımsız form düzeltmesini karşılaştırır; canlı motoru değiştirmez (`--output`).
 
 - `form_model_shadow.py`: fiyat kullanmadan takım formu parametrelerini kronolojik olarak karşılaştırır; 2026/27 ayrılmış test dönemi, canlı motoru değiştirmez (`--output`).
