@@ -58,3 +58,35 @@ def test_forward_family_rejects_late_upload_and_keeps_first():
     assert result["unique_pre_match"]==result["matched_results"]==1
     assert result["families"][0]["sample_min"]==1
     assert result["families"][17]["status"]=="no_evaluable_data"
+
+
+def test_extended_submarkets_match_outcomes():
+    p=probability_vectors([.8,.5,.9,.6],"goals")
+    y=observed("goals",(2,0,1,1))
+    assert len([k for k in p if k.startswith("9:")])==76
+    assert p.keys()==y.keys()
+    assert y["14:home_score_both_halves"]==1
+    assert y["14:home_win_both_halves"]==0
+    assert y["7:both_halves_btts"]==0
+    assert y["11:score_0_3_other"]==8
+    assert y["20:1x2_btts"]==1
+    assert y["9:asian_under_4.25"]==3
+    assert y["9:away_ah_2.0"]==2
+
+
+def test_player_coverage_only_counts_verified_explicit_facts():
+    from timesfm_player_coverage import audit
+    k="2026-12-16T20:00:00Z"
+    t=dict(id="a",lig="E0",home="A",away="B",kickoff_utc=k)
+    r=dict(id="a",kickoff_utc=k,kayit_utc="2026-12-17T00:00:00Z",espn_event="1",
+           gecmis_performans=dict(kaynak="ESPN",espn_event="1",gozlem_utc="2026-12-16T23:00:00Z",
+                                  players=[dict(id="123",team_id="12",side="home",stats=dict(goals=0,shots=3))]))
+    class L:
+        def read_canonical(self,*kinds):
+            return [[t],[r]]
+    d=audit(L())
+    assert d["fields"]["goals"]["observations"]==1
+    assert d["fields"]["assists"]["observations"]==0
+    assert d["fields"]["shots"]["players_with_8_distinct_match_days"]==0
+    r["gecmis_performans"]["espn_event"]="2"
+    assert audit(L())["fields"]["goals"]["observations"]==0
