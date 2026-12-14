@@ -90,3 +90,41 @@ def test_player_coverage_only_counts_verified_explicit_facts():
     assert d["fields"]["shots"]["players_with_8_distinct_match_days"]==0
     r["gecmis_performans"]["espn_event"]="2"
     assert audit(L())["fields"]["goals"]["observations"]==0
+
+
+def test_forward_v3_uses_fresh_ledger_not_stale_reference_prices():
+    from timesfm_family_forward import plan_fixtures, archive_names
+    now=utc("2026-12-14T10:00:00Z")
+    ko="2026-12-14T17:30:00Z"
+    refs=[dict(league="I1",home="Atalanta",away="Genoa",kickoff_utc=ko,
+               fetched_utc="2026-12-11T12:00:00Z"),
+          dict(home="Atalanta BC",away="Genoa",kickoff_utc=ko,fetched_utc="2026-12-14T09:00:00Z")]
+    row=dict(id="one",lig="I1",home="Atalanta BC",away="Genoa",kickoff_utc=ko,
+             fetched_utc="2026-12-14T08:00:00Z",kayit_utc="2026-12-14T09:00:00Z")
+    class L:
+        def read_canonical(self,*args):
+            return [[row,dict(row,id="stale",fetched_utc="2026-12-11T08:00:00Z"),
+                     dict(row,id="unknown",lig=None),dict(row,id="women",women=True)]]
+    fixtures,audit=plan_fixtures(refs,L(),now)
+    assert len(fixtures)==1
+    assert fixtures[0]["ledger_id"]=="one"
+    assert archive_names(fixtures[0],{"Atalanta","Genoa"})==("Atalanta","Genoa")
+    assert audit["reference_not_fresh"]==1
+    assert audit["ledger_not_fresh"]==1
+    assert archive_names(dict(home="Unknown club",away="Genoa"),{"Atalanta","Genoa"}) is None
+
+
+def test_forward_v3_result_requires_evidence():
+    from timesfm_family_forward import result_values
+    ko="2026-12-14T17:30:00Z"
+    t=dict(id="one",lig="I1",home="Atalanta",away="Genoa",kickoff_utc=ko)
+    r=dict(id="one",kickoff_utc=ko,kayit_utc="2026-12-14T20:00:00Z",ft=[1,0],ht=[0,0],
+           stats=dict(stats_regulation=True,status="FT",corners=[4,3],yellows=[1,1],reds=[0,0]))
+    class L:
+        def read_canonical(self,*args): return [[t],[r]]
+    assert not result_values(L())
+    r["espn_event"]="123"
+    outcomes=result_values(L())
+    assert outcomes[("I1","Atalanta","Genoa",utc(ko).isoformat())]["goals"]["1:1x2"]==0
+    r["stats"]["status"]="AET"
+    assert "corners" not in next(iter(result_values(L()).values()))
