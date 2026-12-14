@@ -182,3 +182,36 @@ def test_exchange_source_is_separate_and_checks_scores(tmp_path):
     idx["E0"][("2026-09-01","A","B")]["FTHome"]=2
     row["goals"]=[2,1]
     assert not attach([row],idx,"E0","goals",default_params(),source="betfair_exchange",exchange=exchange)
+
+
+def test_fd_short_history_excludes_future_and_missing_matches():
+    from timesfm_fd_xg_audit import series_before, finite_pair
+    rows = {("2026-09-01","A","C"):(2,1,(1.2,.8)),
+            ("2026-09-02","D","B"):(0,1,(.3,1.1)),
+            ("2026-09-03","C","A"):(0,1,(.7,1.5)),
+            ("2026-09-04","B","D"):(1,1,(1.6,.9)),
+            ("2026-09-05","A","B"):(9,9,(9.,9.))}
+    expected=[[1.2,1.5],[.3,.9],[1.1,1.6],[.8,.7]]
+    assert series_before(rows,"A","B","2026-09-05",minimum=2)==expected
+    assert series_before(rows,"A","B","2026-09-05",venue=True,minimum=2) is None
+    rows["2026-09-03","C","A"]=(0,1,None)
+    assert series_before(rows,"A","B","2026-09-05",minimum=2) is None
+    assert finite_pair(0,1)==(0.,1.)
+    assert finite_pair(float("nan"),1) is None
+    assert finite_pair(-.1,1) is None
+
+
+def test_fd_snapshot_excludes_conflicts_and_invalid_rows(tmp_path):
+    from timesfm_fd_xg_audit import load_snapshot
+    p=tmp_path/"season_2627"
+    p.mkdir()
+    (p/"E0.csv").write_text("Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,HxG,AxG\n"
+                           "E0,01/09/2026,A,B,2,1,1.2,.8\n"
+                           "E0,01/09/2026,A,B,2,1,1.3,.8\n"
+                           "E0,02/09/2026,C,D,1,1,,.5\n"
+                           "E0,03/09/2026,A Women,B Women,1,1,.5,.5\n"
+                           "E0,14/12/2026,A,B,1,1,.5,.5\n")
+    idx,conflicts,provenance=load_snapshot(tmp_path)
+    assert conflicts["E0"]==1
+    assert idx["E0"]=={("2026-09-02","C","D"):(1,1,None)}
+    assert len(provenance[0]["sha256"])==64
