@@ -17,6 +17,11 @@ COMP = {
     "eng-premier-league": "E0", "bundesliga": "D1", "ita-serie-a": "I1",
     "esp-primera-division": "SP1", "fra-ligue-1": "F1", "ned-eredivisie": "N1",
     "por-primeira-liga": "P1", "bel-pro-league": "B1", "tur-sueperlig": "T1",
+    # Verified competition labels: exact date, normalized teams and FT-score match audit.
+    "belgien_jupiler-league": "B1", "deutschland_bundesliga": "D1",
+    "england_premier-league": "E0", "frankreich_ligue-1": "F1",
+    "italien_serie-a": "I1", "niederlande_eredivisie": "N1",
+    "portugal_liga-portugal": "P1", "spanien_la-liga": "SP1",
 }
 EVENT_COLS = ["tarih", "yarisma", "ev", "dep", "hg", "ag", "dakika", "ilk_yari",
               "gol_takim", "oyuncu", "asist", "kaynak"]
