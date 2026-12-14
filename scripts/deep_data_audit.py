@@ -394,6 +394,50 @@ def _motor_candidates(primary: Path, division: str, candidates, source_key_count
     return accepted, rejected
 
 
+
+def _primary_candidate_review(primary: Path, division: str, candidates):
+    """Diagnose the duplicate veto, without promoting fuzzy identities."""
+    from quantfoot.data.arsiv import team_key
+
+    identities = defaultdict(list)
+    scores = defaultdict(list)
+    with primary.open("rt", encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["Division"] != division:
+                continue
+            date = row["MatchDate"]
+            ft = _score(row["FTHome"], row["FTAway"])
+            ht = _score(row["HTHome"], row["HTAway"])
+            key = (date, team_key(row["HomeTeam"]), team_key(row["AwayTeam"]))
+            identities[key].append((ft, ht))
+            if ft is not None:
+                scores[(date, ft)].append(ht)
+    counts = dict.fromkeys(("same_identity_both_scores_agree", "same_identity_missing_half",
+                            "same_identity_half_disagrees", "same_identity_full_disagrees",
+                            "ambiguous_identity", "score_only_candidate", "no_candidate"), 0)
+    for key, ft, ht in candidates:
+        date, home, away = key
+        h, a = team_key(home), team_key(away)
+        matches = [v for d in _nearby_dates(date) for v in identities.get((d, h, a), ())]
+        if not h or not a or len(matches) > 1:
+            counts["ambiguous_identity"] += 1
+        elif matches:
+            old_ft, old_ht = matches[0]
+            if old_ft != ft:
+                counts["same_identity_full_disagrees"] += 1
+            elif old_ht is None:
+                counts["same_identity_missing_half"] += 1
+            elif old_ht == ht:
+                counts["same_identity_both_scores_agree"] += 1
+            else:
+                counts["same_identity_half_disagrees"] += 1
+        elif any(scores.get((d, ft)) for d in _nearby_dates(date)):
+            counts["score_only_candidate"] += 1
+        else:
+            counts["no_candidate"] += 1
+    return counts
+
+
 def _motor_measure(primary: Path, division: str, candidates, source_key_counts):
     """Research-only actual Yari Motoru fit, restricted to one league per runner."""
     import numpy as np
@@ -402,7 +446,8 @@ def _motor_measure(primary: Path, division: str, candidates, source_key_counts):
 
     extras, rejected = _motor_candidates(primary, division, candidates, source_key_counts)
     result = {"input_candidates": len(candidates), "eligible_additions": len(extras),
-              "rejected": rejected, "test_matches": 0, "seasons": {}, "augmented_minus_baseline": {},
+              "rejected": rejected, "primary_candidate_review": _primary_candidate_review(primary, division, candidates),
+              "test_matches": 0, "seasons": {}, "augmented_minus_baseline": {},
               "limitations": ["Same-league refit of actual engine, not global live parameters.",
                               "Shared original odds; no added match odds or changed test labels.",
                               "Retrospective source availability unknown; non-commercial research only.",
@@ -508,6 +553,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
     index = defaultdict(set)
     candidate_index = defaultdict(set)
     provenance = defaultdict(lambda: defaultdict(set))
+    extended_provenance = defaultdict(lambda: defaultdict(set))
+    full_conflicts_by_origin = defaultdict(int)
+    half_conflicts_by_origin = defaultdict(int)
     for filename, compressed, league_col, allowed, cols in (
         ("matches.csv", False, "Division", {division},
          ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway")),
@@ -527,6 +575,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     record = (ft, half)
                     index[key].add(record)
                     provenance[key][filename].add(record)
+                    if compressed:
+                        origin = (row.get("kaynak", "") or "unknown", row[league_col], row.get("sezon", "") or "unknown")
+                        extended_provenance[key][origin].add(record)
                     candidate_index[(date, _candidate_name(home), _candidate_name(away), ft)].add(key)
     counts = dict.fromkeys(("source_played", "source_invalid", "unmatched_strict_key",
                             "conflicting_full_time", "matching_full_time",
@@ -623,6 +674,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
             elif {r[0] for r in records} != {ft}:
                 counts["conflicting_full_time"] += 1
                 archive_scores = {r[0] for r in records}
+                for origin, entries in extended_provenance[key].items():
+                    if any(r[0] != ft for r in entries):
+                        full_conflicts_by_origin[origin] += 1
                 if reference is not None:
                     verdict = _reference_verdict(reference, date, home, away, ft, archive_scores)
                     reference_counts[verdict] += 1
@@ -667,8 +721,15 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     counts["matching_full_time_missing_archive_half_time"] += 1
                 elif ht is not None and known_ht != {ht}:
                     counts["conflicting_half_time"] += 1
+                    for origin, entries in extended_provenance[key].items():
+                        if any(r[1] is not None and r[1] != ht for r in entries):
+                            half_conflicts_by_origin[origin] += 1
     return {"competition_code": code, **counts,
             "missing_valid_archive_half_by_season": dict(sorted(missing_half_by_season.items())),
+            "extended_full_conflicts_by_origin": [dict(source=k[0], competition=k[1], season=k[2], matches=n)
+                                                   for k, n in sorted(full_conflicts_by_origin.items())],
+            "extended_half_conflicts_by_origin": [dict(source=k[0], competition=k[1], season=k[2], matches=n)
+                                                   for k, n in sorted(half_conflicts_by_origin.items())],
             "half_frequency_shadow": _shadow_measure(shadow_baseline, shadow_additions),
             **({"yari_motoru_research_shadow": _motor_measure(archive_root / "matches.csv", division,
                                                             motor_candidates, source_key_counts)} if motor_shadow else {}),
