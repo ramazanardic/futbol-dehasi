@@ -356,8 +356,131 @@ def _shadow_measure(baseline, additions, first_test=2020):
                             "No production writes, no betting returns."]}
 
 
+
+def _motor_candidates(primary: Path, division: str, candidates, source_key_counts):
+    """Conservative exclusion: even unrelated same-score fixtures nearby veto addition."""
+    primary_scores, primary_names = set(), set()
+    with primary.open("rt", encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["Division"] != division:
+                continue
+            date = row["MatchDate"]
+            ft = _score(row["FTHome"], row["FTAway"])
+            if ft is not None:
+                primary_scores.add((date, ft))
+            primary_names.add((date, _candidate_name(row["HomeTeam"]), _candidate_name(row["AwayTeam"])))
+    names = defaultdict(set)
+    for key, ft, ht in candidates:
+        date, home, away = key
+        names[(date, _candidate_name(home), _candidate_name(away))].add(key)
+    accepted = []
+    rejected = dict.fromkeys(("source_identity_not_unique", "candidate_identity_collision",
+                              "possible_primary_duplicate"), 0)
+    for key, ft, ht in candidates:
+        date, home, away = key
+        nearby = _nearby_dates(date)
+        h, a = _candidate_name(home), _candidate_name(away)
+        if source_key_counts[key] != 1 or not nearby or not h or not a:
+            rejected["source_identity_not_unique"] += 1
+            continue
+        possible = set().union(*(names.get((d, h, a), set()) for d in nearby))
+        if possible != {key}:
+            rejected["candidate_identity_collision"] += 1
+            continue
+        if any((d, ft) in primary_scores or (d, h, a) in primary_names for d in nearby):
+            rejected["possible_primary_duplicate"] += 1
+            continue
+        accepted.append((key, ft, ht))
+    return accepted, rejected
+
+
+def _motor_measure(primary: Path, division: str, candidates, source_key_counts):
+    """Research-only actual Yari Motoru fit, restricted to one league per runner."""
+    import numpy as np
+    import pandas as pd
+    import yari_motoru_backtest as bt
+
+    extras, rejected = _motor_candidates(primary, division, candidates, source_key_counts)
+    result = {"input_candidates": len(candidates), "eligible_additions": len(extras),
+              "rejected": rejected, "test_matches": 0, "seasons": {}, "augmented_minus_baseline": {},
+              "limitations": ["Same-league refit of actual engine, not global live parameters.",
+                              "Shared original odds; no added match odds or changed test labels.",
+                              "Retrospective source availability unknown; non-commercial research only.",
+                              "Conservative duplicate veto can exclude legitimate fixtures. No ROI."]}
+    df = bt.load(primary)
+    df = df[df.Division == division].copy()
+    df = df[(df[["FTHome", "FTAway", "HTHome", "HTAway"]] >= 0).all(axis=1)]
+    df["_fixture"] = list(zip(df.MatchDate.dt.strftime("%Y-%m-%d"),
+                             df.HomeTeam.map(_name), df.AwayTeam.map(_name)))
+    df = df[~df["_fixture"].duplicated(keep=False)].drop(columns="_fixture")
+    if df.empty or not (df.PSHome.notna() & df.PSOver25.notna()).any():
+        return result
+    priced, grids = bt.priced_grids(df)
+    additions = pd.DataFrame([
+        {"Division": division, "MatchDate": pd.Timestamp(key[0]), "HomeTeam": key[1],
+         "AwayTeam": key[2], "FTHome": ft[0], "FTAway": ft[1], "HTHome": ht[0], "HTAway": ht[1],
+         "season": int(key[0][:4]) - (int(key[0][5:7]) < 7)}
+        for key, ft, ht in extras
+    ])
+    expanded = pd.concat([df, additions], ignore_index=True) if extras else df
+    h, a = bt._H1, bt._A1
+    h2, a2 = bt._H2, bt._A2
+    masks = [(h + a >= 1), (h + a >= 2), (h2 + a2 >= 1), (h2 + a2 >= 2),
+             (h > 0) & (a > 0), (h2 > 0) & (a2 > 0),
+             (bt._FH + bt._FA >= 5), (bt._FH + bt._FA >= 7)]
+    names = ("first_half_over_0_5", "first_half_over_1_5", "second_half_over_0_5",
+             "second_half_over_1_5", "first_half_btts", "second_half_btts", "4.5_ust", "6.5_ust")
+    events = np.concatenate([bt.EVENTS, np.stack(masks) & bt.ym._VALID])
+    slices = {**bt.SLICES, **{name: len(bt.EVENTS) + i for i, name in enumerate(names)}}
+    for season in sorted(int(s) for s in priced.season.unique() if s >= 2020):
+        mask = (priced.season == season).to_numpy()
+        test = priced[mask]
+        base_n = int((df.season < season).sum())
+        added_n = int((expanded.season < season).sum()) - base_n
+        if base_n < 100 or len(test) < 30:
+            continue
+        y = bt.outcomes(test)
+        observed = [_half_events((fh, fa), (hh, ha)) for fh, fa, hh, ha in
+                    zip(test.FTHome, test.FTAway, test.HTHome, test.HTAway)]
+        y.update({name: np.asarray(observed)[:, i] for i, name in enumerate(names[:6])})
+        y["4.5_ust"] = (test.FTHome + test.FTAway >= 5).to_numpy(int)
+        y["6.5_ust"] = (test.FTHome + test.FTAway >= 7).to_numpy(int)
+        arms = {}
+        for label, train in (("baseline", df), ("augmented", expanded)):
+            prm = bt.fit_upto(train, priced, grids, season)
+            grid = bt.ym.apply_score_factors(grids[mask], prm.score_factors)
+            cell = np.einsum("ehaxy,haxy->eha", events, prm.table(division))
+            probs = np.einsum("nha,eha->ne", grid, cell)
+            if not np.isfinite(probs).all():
+                raise ValueError("Nonfinite motor probabilities")
+            metrics = {}
+            for name, sl in slices.items():
+                p = np.clip(probs[:, sl], 0, 1)
+                target = y[name]
+                if p.ndim == 2:
+                    p = p / p.sum(axis=1, keepdims=True)
+                    error = ((p - np.eye(p.shape[1])[target]) ** 2).sum(axis=1)
+                else:
+                    error = (p - target) ** 2
+                metrics[name] = {"log_loss": float(bt.losses(p, target).mean()),
+                                 "brier": float(error.mean())}
+            arms[label] = metrics
+        result["seasons"][str(season)] = {"train_baseline": base_n, "train_added": added_n,
+                                         "test": len(test), **arms}
+    n = sum(row["test"] for row in result["seasons"].values())
+    result["test_matches"] = n
+    if n:
+        result["augmented_minus_baseline"] = {
+            name: {metric: sum(row["test"] * (row["augmented"][name][metric] -
+                         row["baseline"][name][metric]) for row in result["seasons"].values()) / n
+                   for metric in ("log_loss", "brier")} for name in slices
+        }
+    return result
+
+
 def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Path | None = None,
-                    wyscout_dir: Path | None = None, charts_csv: Path | None = None) -> dict:
+                    wyscout_dir: Path | None = None, charts_csv: Path | None = None,
+                    motor_shadow: bool = False) -> dict:
     """Conservative fixture comparison; unmatched is NOT a new match."""
     division, leagues = ARCHIVE_LEAGUES[code]
     if reference_csv is not None and code != "PL":
@@ -380,6 +503,8 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
     shadow_baseline = []
     shadow_additions = []
     shadow_seen = set()
+    motor_candidates = []
+    source_key_counts = defaultdict(int)
     index = defaultdict(set)
     candidate_index = defaultdict(set)
     provenance = defaultdict(lambda: defaultdict(set))
@@ -447,6 +572,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                 counts["source_invalid"] += 1
                 continue
             key = (date, _name(home), _name(away))
+            source_key_counts[key] += 1
             if ht is None:
                 counts["source_half_missing"] += 1
             elif not _valid_half(ht, ft):
@@ -480,6 +606,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                                         or (charts is not None and charts_verdict == "both_scores_agree"))
                         if corroborated:
                             shadow_additions.append((pilot_season, _half_events(ft, ht)))
+                            motor_candidates.append((key, ft, ht))
             if not records:
                 counts["unmatched_strict_key"] += 1
                 candidates = set()
@@ -543,6 +670,8 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
     return {"competition_code": code, **counts,
             "missing_valid_archive_half_by_season": dict(sorted(missing_half_by_season.items())),
             "half_frequency_shadow": _shadow_measure(shadow_baseline, shadow_additions),
+            **({"yari_motoru_research_shadow": _motor_measure(archive_root / "matches.csv", division,
+                                                            motor_candidates, source_key_counts)} if motor_shadow else {}),
             **({"football_charts_2023_26_review": charts_counts,
                 "football_charts_missing_half_review": charts_missing_half_counts} if charts is not None else {}),
             **({"fjelstul_conflict_review": reference_counts} if reference is not None else {}),
@@ -568,7 +697,10 @@ def main() -> None:
     parser.add_argument("--reference-csv", type=Path, help="Optional Fjelstul PL final-score research reference")
     parser.add_argument("--wyscout-dir", type=Path, help="Optional pinned Wyscout 2017/18 match reference")
     parser.add_argument("--charts-csv", type=Path, help="Optional CC BY Football Charts results snapshot")
+    parser.add_argument("--motor-shadow", action="store_true", help="Run actual same-league motor research refit")
     args = parser.parse_args()
+    if args.motor_shadow and args.archive_root is None:
+        parser.error("--motor-shadow requires --archive-root")
     if args.charts_csv is not None and args.archive_root is None:
         parser.error("--charts-csv requires --archive-root")
     if args.wyscout_dir is not None and args.archive_root is None:
@@ -577,7 +709,7 @@ def main() -> None:
         parser.error("--reference-csv requires --archive-root and PL only")
     result = audit(args.database, set(args.verified_men_code))
     if args.archive_root is not None:
-        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv, args.wyscout_dir, args.charts_csv)
+        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv, args.wyscout_dir, args.charts_csv, args.motor_shadow)
                                      for code in sorted(set(args.verified_men_code))]
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
