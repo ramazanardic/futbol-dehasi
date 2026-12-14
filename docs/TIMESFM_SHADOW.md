@@ -1,0 +1,44 @@
+# TimesFM 2.5 — deneysel gölge motor
+
+Durum: **araştırma**, canlı motorun parçası değil. Ana dal, fiyat motoru, yarı motoru ve onay kuralları değişmez.
+
+- Google checkpoint: `google/timesfm-2.5-200m-pytorch`, Apache 2.0. 3.0 ağırlıkları kullanılmaz.
+- Her takım için yalnız maç tarihinden kesinlikle önceki, aynı ligdeki iç/deplasman atılan/yenen gol dizileri.
+- Varsayılan son 64 saha-spesifik gözlem; dört dizinin her birinde en az 24. Eksik xG sıfır veya gol ile doldurulmaz.
+- Modelin ortalama çıktısı iki hücum/savunma dizisi arasında eşit ağırlıkla birleştirilir; Poisson skor tablosu sadece deneysel hipotezdir.
+- Yüzde 10–90 quantile'ları takım serisine aittir; maç sonucu güven aralığı değildir.
+- İlk deney sadece gerçek gol verisidir. Adaptörde xG yolu var; gerçek/proxy xG ayrımı ve tarihsel kaynak doğrulaması yapılmadan xG benchmark'a alınmaz.
+- Kadın futbolu mevcut kapsam filtresi ve doğrulanmış erkek lig kodlarıyla dışarıda tutulur.
+
+## Tekrarlanabilir test
+
+Ayrı Python 3.12 sanal ortamında:
+
+```bash
+pip install -c requirements-lock.txt -e . pytest ruff
+pytest -q tests/test_timesfm_shadow.py
+pip install 'timesfm[torch]==3.0.2'
+python scripts/timesfm_shadow.py --league E0 \
+  --history-start 2019-07-01 --eval-start 2026-08-01 --eval-end 2026-09-01 \
+  --revision 1d952420fba87f3c6dee4f240de0f1a0fbc790e3 \
+  --output reports/research/timesfm_e0_smoke.json
+```
+
+Paket sürümü ile checkpoint sürümü farklıdır: paket 3.0.2, ağırlık 2.5. Gerekirse bağımlılıkları ayrı çöz; ana kilit dosyasını değiştirme. Sonuçta paket sürümü, checkpoint SHA, dönem, örneklem ve kapsam kaydedilir. Sonuç verisi yoksa hata verir.
+
+## Kıyas
+
+Aynı maçlar ve aynı sonuçlar üzerinde beş aday: fiyat/Elo/kadro içermeyen dört temel motorun (DC/BP/GAS/Pi) aylık yeniden fit edilmiş İlk Motor bileşimi, TimesFM tek başına, aynı dizilerden basit ortalama, temel motor + %15 TimesFM, temel motor + %15 basit ortalama. GAS/Pi aylık fit arasında dondurulur: bu ilk deney mevcut canlı motorun birebir kopyası değildir. %15 sadece önceden belirlenen deney ağırlığıdır, üretim ağırlığı değildir.
+
+Ölçüm: 1X2 log-loss/Brier/RPS; KG ve 1.5–5.5 üst olayları için log-loss/Brier. Kapsam ayrıca raporlanır. İlk yarı ve ikinci yarı, korner, kart, oyuncu, gerçek xG ve kadro verileri bu deneyde ölçülmez; puanları uydurulmaz.
+
+## Üretime geçiş şartı
+
+1. Küçük gerçek model testi başarılı olmalı.
+2. Checkpoint yayımlandıktan sonraki geniş, birden fazla ligli dönemlerde, ayrı geliştirme ve dokunulmamış test seti kullan.
+3. Aynı maçlarda güncel İlk Motorun gerçek OOS ağırlıkları ve çevrimiçi GAS/Pi, piyasa-türevli reyting ve gerektiğinde kapanış motoruna karşı kıyasla; basit ortalamayı da geçmesi gerekiyor.
+4. Gün/hafta bloklu eşleştirilmiş bootstrap, kalibrasyon, nadir olay örneklem sayısı ve kapsamı raporla. Lig/pazar bazında öğrenilen ağırlıklar sadece geçmiş veriden gelmeli.
+5. Ön eğitim veri kapsamı tamamen bilinmediğinden eski dönemlerde ön eğitim sızıntısı riski var. Checkpoint sonrası ileri kayıt en güçlü doğrulama.
+6. Kazanç yoksa ağırlık sıfır kalır. Bu PR hiçbir üretim tahminine TimesFM ağırlığı vermez.
+
+Resmî API: https://github.com/google-research/timesfm/blob/master/timesfm-forecasting/references/api_reference.md
