@@ -157,6 +157,7 @@ class Match:
     nesine_lig: str | None = None
     elenen: list[dict[str, str]] = field(default_factory=list)  # tercihten çıkarılan seçimler ve nedeni
     notlar: list[str] = field(default_factory=list)
+    ou25_fetched_utc: str | None = None
 
     @property
     def ko(self) -> dt.datetime:
@@ -171,7 +172,7 @@ class Match:
         if not self.fetched_utc:
             return None
         try:
-            return max(0.0, (now - _utc(self.fetched_utc)).total_seconds() / 3600)
+            return (now - _utc(self.fetched_utc)).total_seconds() / 3600
         except (TypeError, ValueError):
             return None
 
@@ -210,7 +211,8 @@ def _sharp_x12(ref: dict) -> bool:
     """Geçerli ve marjı makul (bozuk değil) keskin 1X2 fiyatı var mı (``nesine_deger.makul_marj``)."""
     from quantfoot.markets.nesine_deger import makul_marj
 
-    return not excluded(ref) and _valid(ref.get("x12"), 3) and makul_marj(ref["x12"])
+    return (not excluded(ref) and _trusted_source(ref.get("source"))
+            and _valid(ref.get("x12"), 3) and makul_marj(ref["x12"]))
 
 
 def _ou25(ref: dict) -> list[float] | None:
@@ -351,6 +353,7 @@ def st_mac_listesi(ctx: Ctx) -> str:
             home=str(head["home"]), away=str(head["away"]), kickoff_utc=str(head["kickoff_utc"]), league=league,
             source=str(head.get("source") or "?"), x12=[float(x) for x in head["x12"]], ou25=ou, books_x12=books,
             fetched_utc=head.get("fetched_utc"), sources=sorted({str(r.get("source")) for r in g}),
+            ou25_fetched_utc=gref.get("fetched_utc") if ou else None,
             ou25_source=str(gref.get("source") or "?") if ou else None))
     ctx.matches.sort(key=lambda m: (m.ko, m.home))
     if ctx.args.en_fazla:
@@ -374,7 +377,7 @@ def stale_matches(ctx: Ctx) -> list[Match]:
     out = []
     for m in ctx.matches:
         age = m.price_age_h(ctx.now)
-        if age is None or age > TAZE_FIYAT_SA:
+        if age is None or not 0 <= age <= TAZE_FIYAT_SA:
             out.append(m)
     return out
 
@@ -561,7 +564,8 @@ def st_deger(ctx: Ctx) -> str:
     ctx.extra["bulten"] = bulten
     ctx.extra["ilk_bulten"] = nd.parse_prebulten(payload, include_closed=True)
     _need_matches(ctx)
-    refs = nd.load_references(ctx.args.referans)
+    refs = [r for r in nd.load_references(ctx.args.referans)
+            if _sharp_x12(r)]
     from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
     # Değer listesi yalnız taze keskin fiyatla: eski fiyat maça kadar kaçabilir (11 Ara: MS 1 1,95 -> 2,91).
@@ -1099,6 +1103,26 @@ def _market_row(probs: dict[str, float], names: tuple[str, ...]) -> str:
     return " · ".join(f"{k} {_pct(probs[k])}" for k in names if k in probs)
 
 
+def _trusted_source(source):
+    from quantfoot.markets.nesine_deger import source_rank
+
+    return source_rank(source) < 3 or str(source).lower() in {"smarkets", "matchbook"}
+
+
+def _price_issue(odds, size, source, age):
+    from quantfoot.markets.nesine_deger import makul_marj
+
+    if not _valid(odds, size):
+        return "eksik veya geçersiz fiyat"
+    if not makul_marj(odds):
+        return "marj sınır dışında"
+    if not _trusted_source(source):
+        return "doğrulanmamış kaynak"
+    if age is None or not 0 <= age <= TAZE_FIYAT_SA:
+        return "eski veya geçersiz zaman"
+    return None
+
+
 def report_match(match, now):
     """Only the filtered value list is actionable. Keep the legacy comparison field for readers."""
     from quantfoot.models.kapanis_motoru import MIN_EDGE, MAX_EDGE, _disallowed_market
@@ -1107,7 +1131,23 @@ def report_match(match, now):
     row = asdict(match)
     age = match.price_age_h(now)
     fresh = age is not None and 0 <= age <= TAZE_FIYAT_SA
-    approved = [p for p in row["tercih"].get("degerli", []) if fresh and p["odds"] >= MIN_ODDS
+    main_issue = _price_issue(match.x12, 3, match.source, age)
+    goal_age = _age_h({"fetched_utc": match.ou25_fetched_utc}, now)
+    goal_issue = _price_issue(match.ou25, 2, match.ou25_source, goal_age)
+    issues = {k: v for k, v in (("MS", main_issue), ("2.5", goal_issue)) if v}
+    if match.ko <= now:
+        issues["maç"] = "başladı"
+    research = match.arastirma or {}
+    row["veri_kalitesi"] = {
+        "fiyat_sorunlari": issues,
+        "eksik_basliklar": [k for k in ARASTIRMA_BASLIKLARI if k not in (research.get("basliklar") or {})],
+        "incelenen_aile": len(research.get("pazar_incelemesi") or {}),
+        "toplam_aile": len(ARASTIRMA_PAZAR_AILELERI),
+        "bagimsiz_piyasa_oyu": int(not main_issue and match.ko > now),
+    }
+    approved = [p for p in row["tercih"].get("degerli", [])
+                if not main_issue and match.ko > now and p["odds"] >= MIN_ODDS
+                and (not goal_issue or p["market"] in {"MS 1", "MS X", "MS 2"})
                 and not _disallowed_market(p["market"])
                 and (YARI_MIN_EDGE if p["market"].startswith(("İY", "2Y")) else MIN_EDGE)
                 <= p["edge"] < MAX_EDGE]
@@ -1116,7 +1156,7 @@ def report_match(match, now):
     row["fiyat_taze"] = fresh
     row["veri_kaynaklari"] = {
         "kapanis": {"motor": "Kapanış Motoru", "girdi": "keskin_piyasa", "kaynak": match.source,
-                    "ou25_kaynak": match.ou25_source, "fetched_utc": match.fetched_utc,
+                    "ou25_kaynak": match.ou25_source, "ou25_fetched_utc": match.ou25_fetched_utc, "fetched_utc": match.fetched_utc,
                     "bagimsiz_oy_grubu": "piyasa"},
         "yari": {"motor": "Yarı Motoru", "girdi": "kapanis_skor_tablosu", "ust_motor": "Kapanış Motoru",
                  "bagimsiz_oy_grubu": "piyasa", "bagimsiz_uc_motor_onayi_sayilir_mi": False},
@@ -1176,7 +1216,11 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         lig = f" · {m.league}" if m.league else ""
         lines.append(f"### {m.title}{lig}")
         ou = f" · 2.5 Üst/Alt {m.ou25[0]:.2f} / {m.ou25[1]:.2f}" if m.ou25 else " · 2.5 fiyatı yok"
-        fetched = f", {_utc(m.fetched_utc).astimezone(TSI):%H:%M} TSİ" if m.fetched_utc else ", zaman damgası yok"
+        fetched = f", {_utc(m.fetched_utc).astimezone(TSI):%H:%M} TSİ" if m.price_age_h(ctx.now) is not None else ", zaman damgası yok"
+        report = report_match(m, ctx.now)
+        issues = report["veri_kalitesi"]["fiyat_sorunlari"]
+        if issues:
+            lines.append("- Fiyat kontrolü · " + " · ".join(f"{k} {v}" for k, v in issues.items()))
         age = m.price_age_h(ctx.now)
         if age is not None and age > TAZE_FIYAT_SA:
             fetched += f", {age:.1f} sa önce: ESKİ"
@@ -1227,7 +1271,9 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             if m.nesine_yari:
                 iy_offers = " · ".join(f"{k} {v:.2f}" for k, v in list(m.nesine_yari.items())[:6])
                 lines.append(f"- Nesine İY/MS: {iy_offers}")
-            safest, value = m.tercih.get("en_guvenli"), m.tercih.get("degerli") or []
+            safest, value = m.tercih.get("en_guvenli"), report["onayli_secimler"]
+            if issues:
+                safest = None
             if m.elenen:
                 lines.append("- Tercihten çıkarılan: " + "; ".join(f"{e['secim']} ({e['neden']})" for e in m.elenen))
             if m.elenen and not m.tercih:
@@ -1236,6 +1282,8 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                 lines.append("- Tercih (değerli): " + "; ".join(
                     f"{p['market']} @ {p['odds']:.2f} (olasılık {_pct(p['probability'])}, avantaj "
                     f"%{100 * p['edge']:.1f})" for p in value))
+            elif issues:
+                lines.append("- Tercih: Pas (fiyat kontrolü).")
             elif safest:
                 lines.append(f"- Tercih: değerli seçim yok, Pas. En olası ≥{MIN_ODDS:.2f}: {safest['market']} @ "
                              f"{safest['odds']:.2f} ({_pct(safest['probability'])}, beklenen getiri "

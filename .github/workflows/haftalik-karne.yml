@@ -50,7 +50,7 @@ jobs:
           git config user.name "haftalik-karne-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports/ileri_kayit/HAFTALIK.md reports/research/sezon_2627_oran_karnesi.md
-          git add reports/research/motor_kor_test/{hata,pazar,yari,kanit,nesine_130,detay_metrikler,oran_gruplari_af,hata_korelasyonu}.csv reports/research/motor_kor_test/nesine_hatalar.json
+          git add reports/research/motor_kor_test/{hata,pazar,yari,kanit,nesine_[0-9]*,detay_metrikler,oran_gruplari_af,hata_korelasyonu}.csv reports/research/motor_kor_test/nesine_hatalar.json
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "data(haftalik-karne): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do
