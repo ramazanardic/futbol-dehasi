@@ -1,0 +1,115 @@
+name: turkey-lower-research
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/turkey-lower-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/deep-data-audit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -c requirements-lock.txt -e .
+      - name: Compare pinned Turkish men's lower-league sources (noncommercial research only)
+        run: |
+          python - <<'PY'
+          import csv, datetime as dt, gzip, hashlib, io, json, sys, urllib.request
+          from collections import Counter, defaultdict
+          sys.path.insert(0, "scripts")
+          from quantfoot.data.arsiv import team_key
+          from quantfoot.data.fixture_scope import excluded
+          from deep_data_audit import _score
+          # Source: TFF via mregodd/trligelo. Data NOT MIT; noncommercial use and attribution required.
+          # No source rows are committed, uploaded, or added to training. Only aggregate diagnostics.
+          commit = "fca3613bd78a831b8cb29547816d6a5057dc87da"
+          manifest = {
+              "2019-20": ("1c885425f99dd164814cbe244a3cd4a3302cc072", 196, 294),
+              "2020-21": ("fb25d0e69d1e79ae38bc3100d2e1732b67c8412f", 735, 1081),
+              "2021-22": ("c7a0f4343f32842cbbe9c480e75c981c866ad096", 699, 969),
+              "2022-23": ("7c3c2662378b48a121db962ec6389d1c72b5f6b2", 706, 862),
+              "2023-24": ("0c047dc2f8c98440236404ea83ef0d47987afb41", 697, 866),
+              "2024-25": ("5d546c13bc0a9d87d4475139bf85c0378e932c5e", 610, 979),
+              "2025-26": ("2074acebf13d35f4cfd661feb79807d74726882d", 628, 983),
+              "2026-27": ("311163b946aadbe85eeca1bb79100d8683f115a6", 272, 418),
+          }
+          records = []
+          ids = set()
+          for season, (sha, n2, n3) in manifest.items():
+              url = f"https://raw.githubusercontent.com/mregodd/trligelo/{commit}/data/matches/{season}.csv"
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  raw = response.read(2_000_001)
+              assert len(raw) <= 2_000_000
+              assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == sha
+              counts = Counter()
+              for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+                  comp = r["competition"]
+                  if comp not in ("2L", "3L") or not ("2020-01-01" <= r["date"] <= "2026-12-14"):
+                      continue
+                  if r["status"] != "played" or not r["match_id"].isdigit():
+                      continue
+                  ft = _score(r["home_goals"], r["away_goals"])
+                  if ft is None:
+                      continue
+                  assert r["season"] == season and r["match_id"] not in ids
+                  assert r["home_id"] != r["away_id"] and r["home_id"] and r["away_id"]
+                  ids.add(r["match_id"])
+                  counts[comp] += 1
+                  pair = (team_key(r["home_name"]), team_key(r["away_name"]))
+                  records.append((season, comp, dt.date.fromisoformat(r["date"]), pair, ft))
+              assert counts == {"2L": n2, "3L": n3}, (season, counts)
+          assert len(ids) == len(records) == 10995
+          pairs = {pair for _, _, _, pair, _ in records if all(pair) and pair[0] != pair[1]}
+          dated = defaultdict(lambda: defaultdict(set))
+          undated = set()
+          for primary, path in ((True, "data/matches.csv"), (False, "data/arsiv/maclar.csv.gz")):
+              opener = open if primary else gzip.open
+              cols = ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway") if primary else ("tarih", "ev", "dep", "hg", "ag")
+              with opener(path, "rt", encoding="utf-8-sig", newline="") as stream:
+                  for r in csv.DictReader(stream):
+                      if excluded(r):
+                          continue
+                      date, home, away, h, a = (r.get(c) or "" for c in cols)
+                      pair = (team_key(home), team_key(away))
+                      if pair not in pairs:
+                          continue
+                      try:
+                          day = dt.date.fromisoformat(date)
+                      except ValueError:
+                          undated.add(pair)
+                          continue
+                      ft = _score(h, a)
+                      if not primary and r.get("durum") != "FT":
+                          ft = None
+                      dated[pair][day].add(ft)
+          results = defaultdict(Counter)
+          for season, comp, day, pair, ft in records:
+              dates = dated.get(pair, {})
+              if pair not in pairs:
+                  status = "invalid_normalized_pair"
+              elif day in dates:
+                  status = "same_day_pair_score_agrees" if dates[day] == {ft} else "same_day_pair_score_uncertain"
+              elif any(abs((d-day).days) <= 7 for d in dates):
+                  status = "nearby_date_pair_candidate"
+              elif pair in undated:
+                  status = "undated_pair_candidate"
+              elif dates:
+                  status = "pair_seen_other_dates"
+              else:
+                  status = "pair_not_found_by_normalizer"
+              results[season + "/" + comp][status] += 1
+          assert sum(sum(x.values()) for x in results.values()) == 10995
+          totals = Counter()
+          for counts in results.values():
+              totals.update(counts)
+          print("TURKEY_LOWER_REVIEW " + json.dumps({"source": "TFF via mregodd/trligelo; noncommercial attribution required", "source_commit": commit, "totals": totals, "season_competition": results, "limits": "All archive competition codes inspected. Team normalization and date comparisons only; no official identity match or proof of new fixtures. No HT data in source. No raw data retained or production changes."}, ensure_ascii=False))
+          PY
