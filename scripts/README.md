@@ -36,6 +36,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 4. Model ölçümü ve araştırma (rapor üretir)
 
+- `ml_count_forward_preflight.py` — Dondurulmuş korner/kart ağırlıklarını ve tam sayım dağılımlarını çevrimdışı doğrular; canlı kayıt başlatmaz.
 - `ml_goal_event_coverage.py`: mevcut gol olaylarının skor, dakika ve kimlik eşleşmesini salt okunur denetler.
 - `ml_count_component_reference.py`: mevcut korner/kart bileşenlerini eşleşen tarihsel örnekte ölçer; kör test değildir.
 - `ml_count_history_ablation.py`: korner/kart geçmişinin ek katkısını aynı maçlarda ölçer (üretim dışı).
