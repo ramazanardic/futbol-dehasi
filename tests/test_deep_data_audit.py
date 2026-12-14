@@ -75,18 +75,22 @@ def test_archive_overlap_keeps_conflicts_and_unmatched_separate(tmp_path):
         INSERT INTO teams VALUES (1,'HOME'), (2,'Away');
         CREATE TABLE matches(local_date,home_team_id,away_team_id,
             home_goals_regular_time,away_goals_regular_time,
-            home_goals_half_time,away_goals_half_time,competition_code,status);
+            home_goals_half_time,away_goals_half_time,competition_code,status,
+            home_goals,away_goals,extra_time_played,shootout_home_goals,shootout_away_goals);
         INSERT INTO matches VALUES
-            ('2026-01-01',1,2,2,1,1,0,'PL','played'),
-            ('2026-01-02',1,2,0,0,0,0,'PL','played'),
-            ('2026-01-03',1,2,1,0,0,0,'PL','played'),
-            ('2026-01-04',1,2,NULL,0,0,0,'PL','played'),
-            ('2026-01-05',1,2,1,0,0,0,'OTHER','played');
+            ('2026-01-01',1,2,NULL,NULL,1,0,'PL','played',2,1,0,NULL,NULL),
+            ('2026-01-02',1,2,0,0,0,0,'PL','played',0,0,0,NULL,NULL),
+            ('2026-01-03',1,2,NULL,NULL,0,0,'PL','played',1,0,NULL,NULL,NULL),
+            ('2026-01-04',1,2,NULL,0,0,0,'PL','played',1,0,0,NULL,NULL),
+            ('2026-01-06',1,2,NULL,NULL,0,0,'PL','played',2,1,1,NULL,NULL),
+            ('2026-01-07',1,2,NULL,NULL,0,0,'PL','played',1,1,0,5,4),
+            ('2026-01-05',1,2,1,0,0,0,'OTHER','played',1,0,0,NULL,NULL);
         """)
     result = archive_overlap(path, "PL", tmp_path)
-    assert result["source_played"] == 4
+    assert result["source_played"] == 6
     assert result["matching_full_time"] == 1
     assert result["matching_full_time_missing_archive_half_time"] == 1
     assert result["conflicting_full_time"] == 1
     assert result["unmatched_strict_key"] == 1
-    assert result["source_invalid"] == 1
+    assert result["source_invalid"] == 3
+    assert result["regular_score_from_final"] == 2
