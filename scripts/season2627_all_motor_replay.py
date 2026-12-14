@@ -189,7 +189,7 @@ def fit_half(rows,price_grids,league):
     return ym.fit_params(*goals,days,np.array([league]*len(past)),**extra)
 
 
-def replay(rows,league,backend):
+def replay(rows,league,backend,*,prediction_sink=None):
     keys=sorted(rows)
     quotes=[k for k in keys if rows[k]["_price"] is not None]
     price_grids={}
@@ -271,6 +271,10 @@ def replay(rows,league,backend):
             counts["goal_predictions"]+=1
             if g is not None: counts["paired_price_and_timesfm"]+=1
             y=actuals(v)["goals"]
+            if prediction_sink is not None:
+                # Full outcome vectors, not precomputed losses: a mixture must be scored after mixing.
+                from season2627_weighted_meta import export_row
+                prediction_sink(export_row(league,day,h,a,y,refs,pure_vec))
             for m,cls in y.items():
                 base=np.array(base_vec[m]);pure=np.array(pure_vec[m])
                 p=(1-WEIGHT)*base+WEIGHT*pure
@@ -298,9 +302,16 @@ def main():
     p.add_argument("--csv",type=Path,default=Path("data/matches.csv"))
     p.add_argument("--exchange",type=Path,default=Path("data/global_odds/latest/season_2627"))
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--predictions",type=Path,default=None)
     a=p.parse_args()
     rows,audit=load(a.csv,a.exchange,a.league)
-    counts,detail=replay(rows,a.league,TimesFMBackend(context=64))
+    if a.predictions is None:
+        counts,detail=replay(rows,a.league,TimesFMBackend(context=64))
+    else:
+        a.predictions.parent.mkdir(parents=True,exist_ok=True)
+        with a.predictions.open("w",encoding="utf-8") as fh:
+            counts,detail=replay(rows,a.league,TimesFMBackend(context=64),
+                                 prediction_sink=lambda row:fh.write(json.dumps(row,allow_nan=False)+"\n"))
     report={"league":a.league,"status":"historical_replay_only","start":START,"end_exclusive":END,
             "checkpoint":CHECKPOINT,"revision":REVISION,"archive_sha256":hashlib.sha256(a.csv.read_bytes()).hexdigest(),
             "audit":audit,"counts":counts,"detail":detail,
