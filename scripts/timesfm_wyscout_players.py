@@ -118,6 +118,8 @@ def score(matches, backend):
     blocks=defaultdict(lambda:defaultdict(list))
     event_counts=Counter()
     eligible=evaluated=0
+    cache={}
+    model_series=0
     for day,group in groupby(sorted(matches,key=lambda m:m["date"]),key=lambda m:m["date"]):
         today=list(group)
         pending=[]
@@ -130,7 +132,16 @@ def score(matches, backend):
                         pending.append((field,actual,seq))
         for i in range(0,len(pending),64):
             batch=pending[i:i+64]
-            means=backend.forecast([v[2] for v in batch])[0]
+            # Equal histories have identical model inputs; cache exact sequences only.
+            # No outcome or future observation enters the key or the prediction.
+            missing=list(dict.fromkeys(tuple(v[2]) for v in batch if tuple(v[2]) not in cache))
+            if missing:
+                forecasts=backend.forecast(missing)[0]
+                if len(forecasts)!=len(missing):
+                    raise ValueError("Forecast count mismatch")
+                cache.update(zip(missing,map(float,forecasts)))
+                model_series+=len(missing)
+            means=[cache[tuple(v[2])] for v in batch]
             for (field,actual,seq),fm in zip(batch,means):
                 long=fmean(seq)
                 recent=fmean(seq[-5:])
@@ -157,7 +168,7 @@ def score(matches, backend):
             for pid,values in m["starters"].items():
                 for f,v in values.items():
                     history[pid,f].append(v)
-    return {"eligible_starter_rows":eligible,"evaluated_player_field_rows":evaluated,
+    return {"eligible_starter_rows":eligible,"evaluated_player_field_rows":evaluated,"unique_model_series":model_series,
             "markets":{k:{"n":len(v["baseline","logloss"]),
                           "positives":event_counts[k,1],
                           "metrics":{m:{s:fmean(x) for (a,s),x in v.items() if a==m}
