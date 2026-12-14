@@ -36,6 +36,10 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 4. Model ölçümü ve araştırma (rapor üretir)
 
+- `advanced_ml_shadow.py`: izole kronolojik ML tanı testi (araştırma dalı, isteğe bağlı CatBoost).
+- `advanced_ml_all_markets.py`: gol temelli MarketBook seçeneklerinin ortak dağılımla karşılaştırması; üretim dışı.
+- `advanced_ml_count_markets.py`: tam maç korner/kart seçeneklerinin izole karşılaştırması; üretim dışı.
+
 - `model_piyasa_karsilastirma.py`: modeller vs Pinnacle kapanışı, walk-forward (`reports/research/model_vs_piyasa.md`).
 - `motor_denetimi.py`: tam motor arşivde Pinnacle fiyatıyla (`reports/research/motor_denetimi.md`).
 - `kapanis_motoru_backtest.py`: Kapanış Motoru ileri-yürüyen ölçümü (`reports/research/kapanis_motoru.md`).
