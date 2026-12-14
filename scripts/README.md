@@ -36,6 +36,8 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 4. Model ölçümü ve araştırma (rapor üretir)
 
+- `form_opponent_shadow.py`: saha ve rakip gücüne göre fiyat bağımsız form düzeltmesini karşılaştırır; canlı motoru değiştirmez (`--output`).
+
 - `form_model_shadow.py`: fiyat kullanmadan takım formu parametrelerini kronolojik olarak karşılaştırır; 2026/27 ayrılmış test dönemi, canlı motoru değiştirmez (`--output`).
 
 - `model_piyasa_karsilastirma.py`: modeller vs Pinnacle kapanışı, walk-forward (`reports/research/model_vs_piyasa.md`).
