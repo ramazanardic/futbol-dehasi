@@ -22,10 +22,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Verify pinned public Football Charts CC BY 4.0 snapshot
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 180 --proto '=https' --proto-redir '=https' -o "$RUNNER_TEMP/football-charts.csv" https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/resolve/58fb2c95c88635843e68639cad13d20d6f4b315d/football_charts_matches.csv
+          printf '%s  %s\n' 08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10 "$RUNNER_TEMP/football-charts.csv" | sha256sum --check --strict
       - name: Read existing Nesine snapshots and local archives
         run: |
-          python scripts/nesine_2020_coverage.py > "$RUNNER_TEMP/nesine-2020-coverage.json"
+          python scripts/nesine_2020_coverage.py --charts-csv "$RUNNER_TEMP/football-charts.csv" > "$RUNNER_TEMP/nesine-2020-coverage.json"
           python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["observed_league_labels"] > 0; print(json.dumps(r,ensure_ascii=False,indent=2))' "$RUNNER_TEMP/nesine-2020-coverage.json"
       - name: Remove temporary report
         if: always()
-        run: rm -f "$RUNNER_TEMP/nesine-2020-coverage.json"
+        run: rm -f "$RUNNER_TEMP/nesine-2020-coverage.json" "$RUNNER_TEMP/football-charts.csv"
