@@ -96,3 +96,5 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `timesfm_market_research.py` — aynı maçlarda Pinnacle kapanış ve geçmişten fit edilen Yarı Motoru ile gölge model kıyası.
 - `timesfm_fd_xg_audit.py` — mevcut Football-Data xG anlık arşivini denetler; kısa geçmişli sıfır-atış tanısal karşılaştırma, veri indirme veya eğitim yok.
 - `timesfm_forward.py` — üretim dışı maç öncesi zaman damgalı gölge tahmin ve bağımsız doğrulanmış skor ölçümü.
+- `timesfm_family_research.py` — 20 aile kataloğunda temsilci pazarların tarihsel gölge ölçümü; veri engelleri ayrı.
+- `timesfm_family_forward.py` — aile bazlı maç öncesi kayıt ve doğrulanmış sonuçlarla ileri ölçüm.
