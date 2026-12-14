@@ -33,3 +33,11 @@ def test_inventory_counts_observed_labels_and_separates_archive_sources(tmp_path
     assert item["primary_year_counts"]["2020"]["half_rows"] == 1
     assert item["extended_year_counts_by_key"]["espn/tur.1"]["2020"]["score_rows"] == 1
     assert item["extended_year_counts_by_key"]["espn/tur.1"]["2020"]["half_rows"] == 0
+
+
+def test_league_groups_and_stages_remain_separate():
+    from nesine_2020_coverage import KEYS, league_key
+    assert league_key("Türkiye Nesine  2. Lig, Beyaz Grup") != league_key("Türkiye Nesine 2. Lig, Kırmızı Grup")
+    assert league_key("İngiltere Ulusal Lig") != league_key("İngiltere Ulusal Lig, Kuzey")
+    assert KEYS[league_key("Almanya Böl. Lig, Batı")] != KEYS[league_key("Almanya Böl. Lig, Kuzey")]
+    assert league_key("Tayland 1.Lig") == league_key("Tayland 1. Lig")
