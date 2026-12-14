@@ -1,0 +1,5 @@
+# NVIDIA Kumo relational pilot, 2026-12-14
+
+Official model card https://huggingface.co/nvidia/Kumo-Relational describes pretrained relational classification/regression weights, OpenMDW 1.1 license with upstream BSD notice. Code API https://nvidia.github.io/structured-data-models/api/generated/sdm.models.KumoRelational and https://nvidia.github.io/structured-data-models/icl document per-task disjoint neighborhoods and typed IDs. The model card shows CUDA; CPU compatibility is an experiment, not a verified supported deployment. Do not provision paid hardware or external API credentials. Use local public weights only; retain notices if future deployment approved.
+
+For each example, create a task row and a separate related table containing the two teams' last ten matches (scored/conceded first and second half, side, lag); unique task ID prevents graph links between different prediction dates. Entire-day frozen history inherited from the Chronos pilot. Only male league allowlist via clean(). No player/odds joins yet. Compare against logistic on same raw histories, same 512/128 split and same nine-group template mapping. No promotion.
