@@ -36,24 +36,29 @@ komuta `--tarih YYYY-MM-DD` ekle (TSİ günü).
    Motoru (İY, İY/MS), Nesine değer listesi ve tercih, oran kayması, korner/kart (Model tahmini) ve Premier Lig maçlarında
    FPL'nin sakat listesi. Bir adım düşerse diğerleri sürer. Çıktılar `tahminler/gunluk/<tarih>/` altında:
    `rapor.md` (+ `rapor.json`) ve araştırma şablonu `arastirma.json` (her maç ve her başlık boş).
-2. `arastirma.json`'daki her maç için şu başlıkların hepsini web'de araştır ve kısa, somut yaz (sayı, skor, tarih,
-   isim). Başlıkların açıklaması dosyanın `basliklar` alanında da var:
-   - `form`: son 5-6 maç (tüm turnuvalar), seri, attığı/yediği gol
-   - `ic_dis`: ev sahibinin iç saha, konuğun deplasman performansı bu sezon
-   - `lig_durumu`: sıra, puan, averaj, oynanan maç; hedef (şampiyonluk, Avrupa, küme hattı)
-   - `lig_istatistik`: maç başı atılan/yenen gol, 2.5 üst ve KG oranı, gol yemeden biten maç, korner ve kart ortalaması
-   - `oyuncu_istatistik`: gol/asist liderleri, kilit oyuncuların formu, kaleci
-   - `sakat_cezali`: sakat, cezalı, şüpheli ve dönen oyuncular; ilk 11 oyuncusu mu (repoda otomatik sakat verisi yok;
-     yalnız Premier Lig'de raporda FPL satırı var)
-   - `muhtemel_11`: muhtemel ilk 11 ve diziliş, rotasyon ihtimali
-   - `aralarindaki`: son karşılaşmalar (tarih, skor), bu sezonki maç
-   - `gol_beklentisi`: xG/xGA, şut ve pozisyon üretimi
-   - `hakem`: hakem, maç başı kart ve penaltı ortalaması
-   - `motivasyon`: derbi, küme/şampiyonluk yarışı, kupa veya Avrupa önceliği
-   - `fikstur`: son maçtan bu yana gün, araya giren maç, uzun yolculuk
-   - `teknik_direktor`: hoca değişikliği, taktik, basın toplantısı notları
-   - `hava_saha`: hava, zemin, seyirci yasağı
-   - `haberler`: iç karışıklık, maaş sorunu, transfer, özel durumlar
+2. `arastirma.json` dosyasındaki her maç için araştırmayı aşağıdaki sırayla yap. Bulguları kısa, somut ve
+   kaynaklı yaz (sayı, skor, tarih, isim). Önce birinci öncelikteki 10 başlığı, sonra ikinci plandaki kontrolleri
+   araştır. Başlıkların ayrıntıları `basliklar` alanında da yer alır.
+
+   **Birinci öncelik:**
+   - `form`: iki takımın son 5–6 maçı, sonuçlar, seri, atılan ve yenilen goller
+   - `aralarindaki`: iki takımın geçmiş karşılaşmaları, tarihleri ve skorları
+   - `lig_durumu`: güncel lig tablosu, sıra, puan, maç sayısı ve averaj
+   - `ic_dis`: ev sahibinin iç saha ve konuğun deplasman performansı
+   - `lig_istatistik`: gol ortalamaları, 2,5 üst, KG, gol yemeden bitirme, korner ve kart verileri
+   - `oyuncu_istatistik`: gol/asist liderleri, kilit oyuncuların katkısı ve kaleci performansı
+   - `gol_beklentisi`: xG/xGA, şut ve pozisyon üretimi; ölçülen xG ile şut göstergesini ayır
+   - `haberler`: takımı veya maçı etkileyebilecek güncel haberler (transfer, kulüp içi durum, özel gelişmeler)
+   - `muhtemel_11`: beklenen ilk 11, diziliş ve rotasyon; tahmini kadroyu açıklanan ilk 11 gibi sunma
+   - `motivasyon`: derbi, şampiyonluk/kümede kalma yarışı, kupa veya Avrupa önceliği
+
+   **İkinci planda:** `sakat_cezali` (sakatlık, ceza, şüpheliler, dönüşler), `hava_saha` (hava, zemin,
+   seyirci), `hakem` (hakem, kart ve penaltı ortalaması), `fikstur` (dinlenme, maç yoğunluğu ve yolculuk)
+   ve `teknik_direktor` (teknik direktör değişikliği, taktik ve basın toplantısı). Doğrulanmış ve maçın
+   dengesini değiştirebilecek bulguları yine öne çıkar. Yalnızca ikinci plandaki bir başlık eksik diye maçı
+   otomatik eleme; birinci öncelikte eksik veri varsa analizi eksiksiz diye sunma. Kullanıcı eksik verili
+   maç istemiyorsa birinci öncelikteki 10 başlığı doğrulanmayan maçları sonuç listesine alma. Mevcut motor
+   ve onay kuralları değişmez.
 
    Kurallar: ücretsiz, herkese açık kaynakları kullan (ligin ve kulüplerin resmî siteleri, güvenilir spor haber
    siteleri, istatistik siteleri). Bulamadığın başlığa `"bulunamadı"` yaz; asla tahminle doldurma, uydurma. Bir site
@@ -88,8 +93,7 @@ bölümü fiyatı 2 saatten eski maçları sayarsa `gh workflow run oran-tazele.
 
 ## Tek maç incelemesi istendiğinde
 
-Kullanıcı tek maç incelemesi/tahmini istediğinde de yukarıdaki 2. adımdaki başlıkların hepsini o maç için kendi web
-araştırmanla çıkar (özellikle güncel sakat ve cezalılar). Motor kısmı için `python scripts/gunun_maclari.py` raporundaki
+Kullanıcı tek maç incelemesi/tahmini istediğinde de 2. adımdaki öncelik sırasını ve doğrulama kurallarını uygula. Motor kısmı için `python scripts/gunun_maclari.py` raporundaki
 o maçı kullan ya da `scripts/tam_analiz.py` çalıştır. Her sakat/cezalıyı önemi, kaynağı ve zamanıyla yaz; bulunamayanı
 "bilinmiyor" bırak, asla uydurma.
 
