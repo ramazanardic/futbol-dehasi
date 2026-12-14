@@ -371,3 +371,16 @@ def test_light_replay_respects_fixture_set_of_a_newer_full_run(isolated):
     assert json.loads((isolated / "references.json").read_text()) == {
         "generated_utc": at(-1), "full_utc": at(-3), "references": [current, later],
     }
+
+
+def test_only_season_cli_fetches_requested_season(isolated, monkeypatch):
+    calls: list[str | None] = []
+    monkeypatch.setattr(fgo, "fetch_season_history", lambda season=None: calls.append(season) or 22)
+    monkeypatch.setattr(fgo, "fetch_new_league_history", lambda: pytest.fail("new leagues not expected"))
+    monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py", "--only-season", "2526"])
+    assert fgo.main() == 0
+    assert calls == ["2526"]
+
+    monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py", "--only-season", "bad"])
+    with pytest.raises(SystemExit):
+        fgo.main()

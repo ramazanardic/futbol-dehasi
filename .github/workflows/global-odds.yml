@@ -33,6 +33,10 @@ on:
         description: "Light refresh window in hours (empty = full fetch)"
         required: false
         default: ""
+      season:
+        description: "Optional 4-digit season code only (e.g. 2526) to fetch football-data season CSVs"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -49,6 +53,7 @@ jobs:
     timeout-minutes: 25
     env:
       LIGHT_WINDOW: ${{ github.event.inputs.light || (startsWith(github.event.schedule || '', '23 ') && '4' || '') }}
+      SEASON_CODE: ${{ github.event.inputs.season || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -63,6 +68,14 @@ jobs:
           # Optional: enables the keyed The Odds API provider (Pinnacle/Betfair/Matchbook/Smarkets books).
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
         run: |
+          if [[ -n "$SEASON_CODE" ]]; then
+            if [[ ! "$SEASON_CODE" =~ ^[0-9]{4}$ ]]; then
+              echo "Invalid season code (expected 4 digits)." >&2
+              exit 2
+            fi
+            python scripts/fetch_global_odds.py --only-season "$SEASON_CODE"
+            exit 0
+          fi
           if [[ -n "$LIGHT_WINDOW" && ! "$LIGHT_WINDOW" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
             echo "Invalid light refresh window (expected a number)." >&2
             exit 2
@@ -81,7 +94,11 @@ jobs:
           backup=$(mktemp -d)
           cp -a data/global_odds/latest/. "$backup/"
           for i in 1 2 3 4; do
-            git add data/global_odds
+            if [ -n "$SEASON_CODE" ]; then
+              git add "data/global_odds/latest/season_${SEASON_CODE}"
+            else
+              git add data/global_odds
+            fi
             if git diff --cached --quiet; then echo "no changes"; exit 0; fi
             git commit -q -m "data(global-odds): $(date -u +%Y-%m-%dT%H:%MZ)"
             git push -q && exit 0
@@ -89,11 +106,15 @@ jobs:
             # Keep a concurrent price update; don't re-fetch or restore the older JSON wholesale.
             git fetch -q origin main
             git reset -q --hard origin/main
-            python scripts/fetch_global_odds.py --reconcile-refresh "$backup"
-            if [ -z "$LIGHT_WINDOW" ]; then
-              for path in "$backup/"*.csv "$backup/"season_* "$backup/new_leagues"; do
-                [ ! -e "$path" ] || cp -a "$path" data/global_odds/latest/
-              done
+            if [ -n "$SEASON_CODE" ]; then
+              cp -a "$backup/season_${SEASON_CODE}" data/global_odds/latest/
+            else
+              python scripts/fetch_global_odds.py --reconcile-refresh "$backup"
+              if [ -z "$LIGHT_WINDOW" ]; then
+                for path in "$backup/"*.csv "$backup/"season_* "$backup/new_leagues"; do
+                  [ ! -e "$path" ] || cp -a "$path" data/global_odds/latest/
+                done
+              fi
             fi
             sleep 3
           done
@@ -101,7 +122,7 @@ jobs:
       - name: Local Elo (ESPN results)
         # api.clubelo.com refuses GitHub's servers, so the forecasts use the local Elo in data/clubelo_fallback.json;
         # carry it forward with yesterday's results (one ESPN scoreboard request per missing day).
-        if: env.LIGHT_WINDOW == ''
+        if: env.LIGHT_WINDOW == '' && env.SEASON_CODE == ''
         timeout-minutes: 6
         continue-on-error: true
         run: |

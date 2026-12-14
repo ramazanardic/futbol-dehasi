@@ -851,7 +851,7 @@ def _preserve_degraded_prices(refs: list[dict], degraded: set[str], now: dt.date
     return [r for r in refs if _key(r) not in carry_keys] + carry
 
 
-USAGE = "kullanım: fetch_global_odds.py [--light SAAT | --season-history [SEZON] | --reconcile-refresh KLASÖR]"
+USAGE = "kullanım: fetch_global_odds.py [--light SAAT | --season-history [SEZON] | --only-season SEZON | --reconcile-refresh KLASÖR]"
 
 
 def main() -> int:
@@ -859,8 +859,8 @@ def main() -> int:
     if args:
         flag, *values = args
         if ((flag == "--season-history" and len(values) > 1)
-                or (flag in ("--light", "--reconcile-refresh") and len(values) != 1)
-                or flag not in ("--light", "--season-history", "--reconcile-refresh")):
+                or (flag in ("--light", "--only-season", "--reconcile-refresh") and len(values) != 1)
+                or flag not in ("--light", "--season-history", "--only-season", "--reconcile-refresh")):
             sys.exit(USAGE)  # bilinmeyen seçenek tam çekime dönüşüp latest/ dosyasının üstüne yazmasın
     OUT.mkdir(parents=True, exist_ok=True)
     if args and args[0] == "--light":
@@ -868,6 +868,11 @@ def main() -> int:
     if args and args[0] == "--reconcile-refresh":
         reconcile_refresh(Path(args[1]))
         return 0
+    if args and args[0] == "--only-season":
+        season = str(args[1]).strip()
+        if not (len(season) == 4 and season.isdigit()):
+            sys.exit(USAGE)
+        return 0 if fetch_season_history(season=season) > 0 else 1
     if args and args[0] == "--season-history":
         fetch_season_history(season=args[1] if len(args) == 2 else None)
         fetch_new_league_history()
