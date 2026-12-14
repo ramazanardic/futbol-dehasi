@@ -334,7 +334,7 @@ CHARTS_ARCHIVE = {
 }
 
 
-def lower_archive_review(records, data):
+def lower_archive_review(records, data, candidate_rows=None):
     """Fixture-level exact and diagnostic normalized identity comparison.
 
     Missing mapping is unknown. No candidate is not proof of a missing fixture.
@@ -394,6 +394,14 @@ def lower_archive_review(records, data):
                 halves = {v[1] for v in old if v[1] is not None}
                 if ht is not None and not halves:
                     counts["exact_missing_archive_half"] += 1
+                    if candidate_rows is not None:
+                        candidate_rows.append({"source_competition": code, "source_date": date,
+                                               "home_normalized": _name(home), "away_normalized": _name(away),
+                                               "ft_home": ft[0], "ft_away": ft[1],
+                                               "ht_home": ht[0], "ht_away": ht[1],
+                                               "status": "exact_identity_and_ft_missing_ht_review",
+                                               "source": "Football Charts CC BY 4.0 snapshot 58fb2c95",
+                                               "source_url": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing"})
                 elif ht is not None and halves == {ht}:
                     counts["exact_both_scores_agree"] += 1
                 elif ht is not None:
@@ -451,8 +459,10 @@ def charts_lower_coverage(path, data=None):
             counts["valid_half_fixtures"] += int(ht is not None)
         result[code] = {"country": CHARTS_LOWER[code], "years": dict(years),
                         "rejected_rows": rejected[code]}
+    candidates = []
+    review = lower_archive_review(records, data, candidates) if data is not None else None
     return {"competitions": result,
-            **({"archive_review": lower_archive_review(records, data)} if data is not None else {}),
+            **({"archive_review": review, "exact_missing_half_review_rows": candidates} if review is not None else {}),
             "limitations": [
         "Public snapshot only; absence is not proof of no historical data.",
         "Explicit men's lower-tier codes; no cross-source identity or completeness claim.",
