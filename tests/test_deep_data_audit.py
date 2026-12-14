@@ -94,6 +94,12 @@ def test_archive_overlap_keeps_conflicts_and_unmatched_separate(tmp_path):
     assert result["unmatched_strict_key"] == 1
     assert result["source_invalid"] == 3
     assert result["regular_score_from_final"] == 2
+    assert result["conflicting_full_time_archive_internal"] == 1
+    assert result["conflicting_full_time_source_disagrees"] == 0
+    assert result["conflicting_full_time_extended_archive_disagrees"] == 1
+    assert result["conflicting_full_time_matches_csv_disagrees"] == 0
+    assert result["matching_full_time_missing_valid_archive_half_time"] == 1
+    assert result["missing_valid_half_matches_both_archive_files"] == 1
 
 
 def test_normalized_candidates_are_diagnostic_only(tmp_path):
@@ -131,3 +137,13 @@ def test_normalized_candidates_are_diagnostic_only(tmp_path):
     assert result["unmatched_unique_normalized_candidate"] == 1
     assert result["unmatched_ambiguous_normalized_candidates"] == 1
     assert result["unmatched_no_normalized_candidate"] == 1
+
+
+def test_halftime_bounds():
+    from deep_data_audit import _valid_half
+
+    assert _valid_half((0, 0), (0, 0))
+    assert _valid_half((1, 0), (2, 1))
+    assert not _valid_half(None, (2, 1))
+    assert not _valid_half((3, 0), (2, 1))
+    assert not _valid_half((0, 2), (2, 1))
