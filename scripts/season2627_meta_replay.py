@@ -47,7 +47,7 @@ def options(rows,market,route):
         raise ValueError("Unknown route")
     if base not in by_ref:
         return None
-    required=names+[n+" + TimesFM15" for n in names]
+    required=list(names)+[n+" + TimesFM15" for n in names]
     if not all(n in by_ref for n in required):
         raise ValueError("Missing required reference or hybrid")
     base_weeks=by_ref[base]["weeks"]
