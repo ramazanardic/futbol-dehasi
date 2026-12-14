@@ -274,7 +274,7 @@ def replay(rows,league,backend,*,prediction_sink=None):
             if prediction_sink is not None:
                 # Full outcome vectors, not precomputed losses: a mixture must be scored after mixing.
                 from season2627_weighted_meta import export_row
-                prediction_sink(export_row(league,day,h,a,y,refs,pure_vec))
+                prediction_sink(export_row(league,day,h,a,y,refs,pure_vec,base_vec))
             for m,cls in y.items():
                 base=np.array(base_vec[m]);pure=np.array(pure_vec[m])
                 p=(1-WEIGHT)*base+WEIGHT*pure
@@ -315,6 +315,7 @@ def main():
     report={"league":a.league,"status":"historical_replay_only","start":START,"end_exclusive":END,
             "checkpoint":CHECKPOINT,"revision":REVISION,"archive_sha256":hashlib.sha256(a.csv.read_bytes()).hexdigest(),
             "audit":audit,"counts":counts,"detail":detail,
+            "exchange_sha256":hashlib.sha256((a.exchange/f"{a.league}.csv").read_bytes()).hexdigest() if (a.exchange/f"{a.league}.csv").exists() else None,
             "limitations":["No independent historical timestamp; no ROI or production approval.",
                            "Price models use Betfair preclose; history models do not use current match prices.",
                            "Initial engine uses causal local Elo, monthly fit and default fusion; not live ClubElo or archived weights.",
