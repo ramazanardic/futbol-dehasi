@@ -76,7 +76,10 @@ def interval(ws):
     return dict(n=n,weeks=len(a),mean_loss_difference=delta,ci_familywise95=ci)
 
 
-def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifact_scan,as_of):
+def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifact_scan,as_of,
+           protocol=PROTOCOL, routes=tuple(BASE)):
+    if not routes or not set(routes)<=set(BASE):
+        raise ValueError("Unknown study routes")
     if not valid_digest(policy_digest):
         raise ValueError("Pin policy digest before first forecast")
     published=utc(policy_published_utc)
@@ -88,7 +91,7 @@ def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifa
     identities=defaultdict(set)
     rejects=Counter()
     for report,created,aid in reports:
-        if report.get("protocol")!=PROTOCOL:
+        if report.get("protocol")!=protocol:
             continue
         if report.get("policy_sha256")!=policy_digest:
             rejects["different_policy"]+=1
@@ -98,6 +101,8 @@ def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifa
                 if created>now:
                     raise ValueError("Future artifact")
                 ident=validate_row(r,created,start)
+                if r["route"] not in routes:
+                    raise ValueError("Unregistered route")
             except (ValueError,KeyError,TypeError,OverflowError):
                 rejects["invalid_record"]+=1
                 continue
@@ -132,7 +137,7 @@ def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifa
             for m in MARKETS:
                 metrics[route,m,ref][w]+=np.array([1,losses["candidate"][m]-losses[ref][m]])
     summary={}
-    for route in BASE:
+    for route in routes:
         comparisons={ref:interval(primary[route,ref]) if primary[route,ref] else None
                      for ref in ("baseline","control")}
         enough=(matched[route]>=N_MIN and rare[route]>=RARE_MIN and
@@ -143,7 +148,7 @@ def settle(reports,outcomes,*,policy_digest,policy_published_utc,complete_artifa
         summary[route]=dict(recorded=total[route],matched=matched[route],rare_positive=rare[route],
                             sample_ready=enough,comparisons=comparisons,
                             eligible_for_independent_review=bool(passed))
-    return dict(protocol=PROTOCOL,policy_sha256=policy_digest,policy_published_utc=published.isoformat(),
+    return dict(protocol=protocol,policy_sha256=policy_digest,policy_published_utc=published.isoformat(),
                 start=start.isoformat(),end=FIXED_END.isoformat(),as_of=now.isoformat(),
                 complete_artifact_scan=bool(complete_artifact_scan),rejections=dict(rejects),
                 routes=summary,diagnostics=[dict(route=r,market=m,reference=b,**interval(ws))
