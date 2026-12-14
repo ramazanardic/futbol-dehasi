@@ -343,7 +343,15 @@ def lower_archive_review(records, data, candidate_rows=None, unmatched_rows=None
     from deep_data_audit import _name, _nearby_dates
     from quantfoot.data.arsiv import team_key
 
+    # Narrow, explicitly corroborated provider-name variants in men's Eerste Divisie.
+    # Source review: Actions run 49271862646. Do not equate senior and reserve teams.
+    dutch_aliases = {"az alkmaar j": "jong az", "sbv excelsior": "excelsior"}
+
+    def known_key(date, home, away):
+        return (date, dutch_aliases.get(home, home), dutch_aliases.get(away, away))
+
     exact = defaultdict(lambda: defaultdict(set))
+    known_dutch = defaultdict(set)
     aliases = defaultdict(lambda: defaultdict(set))
     for primary, path in ((True, data / "matches.csv"), (False, data / "arsiv/maclar.csv.gz")):
         lookup = defaultdict(set)
@@ -368,6 +376,8 @@ def lower_archive_review(records, data, candidate_rows=None, unmatched_rows=None
                 h, a = team_key(home), team_key(away)
                 for code in codes:
                     exact[code][key].add((ft, ht))
+                    if code == "holland2":
+                        known_dutch[known_key(*key)].add((ft, ht))
                     if h and a and h != a:
                         aliases[code][(date, h, a)].add(key)
     out = {}
@@ -378,7 +388,7 @@ def lower_archive_review(records, data, candidate_rows=None, unmatched_rows=None
                                 "exact_both_scores_agree", "exact_missing_archive_half",
                                 "exact_full_time_conflict", "exact_half_time_conflict",
                                 "normalized_identity_candidate", "ambiguous_identity",
-                                "no_identity_candidate"), 0)
+                                "no_identity_candidate", "known_alias_half_already_present"), 0)
         for (date, home, away), scores in fixtures.items():
             if len(scores) != 1:
                 continue
@@ -386,6 +396,9 @@ def lower_archive_review(records, data, candidate_rows=None, unmatched_rows=None
             ft, ht = next(iter(scores))
             old = exact[code].get((date, _name(home), _name(away)))
             if old:
+                original_halves = {v[1] for v in old if v[1] is not None}
+                if code == "holland2":
+                    old = old | known_dutch.get(known_key(date, _name(home), _name(away)), set())
                 finals = {v[0] for v in old}
                 if finals != {ft}:
                     counts["exact_full_time_conflict"] += 1
@@ -404,6 +417,8 @@ def lower_archive_review(records, data, candidate_rows=None, unmatched_rows=None
                                                "source_url": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing"})
                 elif ht is not None and halves == {ht}:
                     counts["exact_both_scores_agree"] += 1
+                    if not original_halves:
+                        counts["known_alias_half_already_present"] += 1
                 elif ht is not None:
                     counts["exact_half_time_conflict"] += 1
             else:
