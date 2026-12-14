@@ -1,0 +1,155 @@
+{
+  "scope": "Price-free fixed shrink_12 form component; not closing engine calibration.",
+  "validation_matches": 15044,
+  "test_matches": 2966,
+  "default_rho": -0.06,
+  "selected_rho": -0.09,
+  "validation_objective": {
+    "-0.18": 0.8062965639771343,
+    "-0.12": 0.8059061590383828,
+    "-0.09": 0.8058562845981389,
+    "-0.06": 0.8059060812426284,
+    "-0.03": 0.80605795917804,
+    "0.0": 0.806314612236484,
+    "0.03": 0.8066790444978817,
+    "0.05": 0.8069835135479625
+  },
+  "baseline_objective": 0.7954203409707956,
+  "candidate_objective": 0.7955897935214488,
+  "families": {
+    "MS": {
+      "baseline_logloss": 1.020057264626707,
+      "candidate_logloss": 1.0207012179395207,
+      "delta_logloss": 0.0006439533128138615,
+      "baseline_brier": 0.6107181189872944,
+      "candidate_brier": 0.6111130120500818,
+      "baseline_ece": 0.017485159724538193,
+      "candidate_ece": 0.022035674137826103,
+      "weekly_ci95_delta": [
+        0.00007183661016179644,
+        0.0011636624811615659
+      ]
+    },
+    "O0.5": {
+      "baseline_logloss": 0.2137126040524347,
+      "candidate_logloss": 0.2145260482067103,
+      "delta_logloss": 0.0008134441542756649,
+      "baseline_brier": 0.10508807855547755,
+      "candidate_brier": 0.10535708892814269,
+      "baseline_ece": 0.01709544373109113,
+      "candidate_ece": 0.020360931260178995,
+      "weekly_ci95_delta": [
+        0.0004801792963197239,
+        0.0011530287892655788
+      ]
+    },
+    "O1.5": {
+      "baseline_logloss": 0.5189567795674082,
+      "candidate_logloss": 0.518763278761003,
+      "delta_logloss": -0.00019350080640517976,
+      "baseline_brier": 0.3363579472399186,
+      "candidate_brier": 0.3360891844069773,
+      "baseline_ece": 0.031580831228960576,
+      "candidate_ece": 0.033139909508818725,
+      "weekly_ci95_delta": [
+        -0.0004955912923083049,
+        0.00009977354684251343
+      ]
+    },
+    "O2.5": {
+      "baseline_logloss": 0.6810105178678784,
+      "candidate_logloss": 0.6810105178678784,
+      "delta_logloss": 3.7431659629978305e-20,
+      "baseline_brier": 0.4874292255736951,
+      "candidate_brier": 0.4874292255736951,
+      "baseline_ece": 0.04183982399965111,
+      "candidate_ece": 0.04183982399965111,
+      "weekly_ci95_delta": [
+        -4.055685776479899e-18,
+        4.7654013915103965e-18
+      ]
+    },
+    "O3.5": {
+      "baseline_logloss": 0.6338308058978768,
+      "candidate_logloss": 0.6338308058978768,
+      "delta_logloss": 2.063420237102554e-18,
+      "baseline_brier": 0.4411676513141456,
+      "candidate_brier": 0.4411676513141456,
+      "baseline_ece": 0.03677654394421953,
+      "candidate_ece": 0.036776543944219524,
+      "weekly_ci95_delta": [
+        -5.787268125047664e-19,
+        4.945066916576833e-18
+      ]
+    },
+    "O4.5": {
+      "baseline_logloss": 0.45479621575292195,
+      "candidate_logloss": 0.45479621575292195,
+      "delta_logloss": -2.1605086042678102e-18,
+      "baseline_brier": 0.2814403942937711,
+      "candidate_brier": 0.2814403942937711,
+      "baseline_ece": 0.02910188799698293,
+      "candidate_ece": 0.029101887996982934,
+      "weekly_ci95_delta": [
+        -3.8583306652109016e-18,
+        -4.736094163640522e-19
+      ]
+    },
+    "O5.5": {
+      "baseline_logloss": 0.266618193701413,
+      "candidate_logloss": 0.266618193701413,
+      "delta_logloss": 4.035600803857036e-19,
+      "baseline_brier": 0.14153045934437078,
+      "candidate_brier": 0.14153045934437078,
+      "baseline_ece": 0.016160867239333004,
+      "candidate_ece": 0.016160867239333004,
+      "weekly_ci95_delta": [
+        -8.9997171635308e-19,
+        1.8900724249741884e-18
+      ]
+    },
+    "BTTS": {
+      "baseline_logloss": 0.6851932404178018,
+      "candidate_logloss": 0.6850576447569473,
+      "delta_logloss": -0.00013559566085460855,
+      "baseline_brier": 0.49146193440274555,
+      "candidate_brier": 0.49132925543558725,
+      "baseline_ece": 0.028291854132629544,
+      "candidate_ece": 0.02697525377830456,
+      "weekly_ci95_delta": [
+        -0.0003345757323770914,
+        0.00007794623151301521
+      ]
+    },
+    "HomeO1.5": {
+      "baseline_logloss": 0.6701350818375628,
+      "candidate_logloss": 0.6701350818375628,
+      "delta_logloss": 1.1510235336218328e-18,
+      "baseline_brier": 0.47662984600143055,
+      "candidate_brier": 0.47662984600143055,
+      "baseline_ece": 0.027537801366317227,
+      "candidate_ece": 0.02753780136631723,
+      "weekly_ci95_delta": [
+        -3.3439056274003047e-18,
+        6.1002988918352456e-18
+      ]
+    },
+    "AwayO1.5": {
+      "baseline_logloss": 0.6374691117251682,
+      "candidate_logloss": 0.6374691117251682,
+      "delta_logloss": 9.872600227406778e-19,
+      "baseline_brier": 0.44555104449401545,
+      "candidate_brier": 0.44555104449401545,
+      "baseline_ece": 0.029669566061868238,
+      "candidate_ece": 0.02966956606186824,
+      "weekly_ci95_delta": [
+        -2.6423264407007425e-18,
+        4.308150425126794e-18
+      ]
+    }
+  },
+  "limitations": "Fixed predeclared rho grid; retrospective previously inspected diagnostic; no production promotion. Temperature interaction not tested here.",
+  "source_run": 49311545734,
+  "source_commit": "a03d9f1c2e2cec83e65f95f424f4aa964035bbb8",
+  "decision": "Retain default rho -0.06. Selected challenger -0.09 regressed on 2026/27 diagnostic; no production change."
+}
