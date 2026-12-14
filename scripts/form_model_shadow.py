@@ -7,7 +7,7 @@ on 2024/25 and 2025/26, then report fixed 2026/27 holdout through Dec 13.
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict, deque
+from collections import defaultdict, deque
 from pathlib import Path
 import json
 import sys
