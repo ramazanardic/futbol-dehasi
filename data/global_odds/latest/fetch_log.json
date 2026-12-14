@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-14T02:51:07+00:00",
+ "started_utc": "2026-12-14T03:21:08+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 5,
-  "smarkets_markets": 275,
-  "smarkets_contracts": 384,
-  "smarkets_markets_illiquid": 83,
-  "smarkets_references": 2,
-  "matchbook_events": 122,
-  "matchbook_references": 3,
+  "smarkets_events": 6,
+  "smarkets_markets": 362,
+  "smarkets_contracts": 495,
+  "smarkets_markets_illiquid": 129,
+  "smarkets_references": 3,
+  "matchbook_events": 123,
+  "matchbook_references": 5,
   "references_total": 456,
-  "usable_refreshed": 5
+  "usable_refreshed": 8
  },
  "samples": {
   "smarkets_event": {
@@ -54,13 +54,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-09T08:49:56.812Z",
+   "created": "2026-12-09T01:20:05.254Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45492016",
+   "event_id": "45491742",
    "hidden": false,
-   "id": "184495010",
+   "id": "184444712",
    "info": {
     "reason": ""
    },
@@ -68,123 +68,123 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-09T08:50:02.995Z",
+   "modified": "2026-12-09T10:31:12.025Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 5,
-   "CORRECT_SCORE | Correct score": 5,
-   "BTTS | Both teams to score": 5,
-   "OVER_UNDER | Over/under 0.5": 5,
-   "OVER_UNDER | Over/under 1.5": 5,
-   "OVER_UNDER | Over/under 2.5": 5,
-   "OVER_UNDER | Over/under 3.5": 5,
-   "OVER_UNDER | Over/under 4.5": 5,
-   "OVER_UNDER | Over/under 5.5": 5,
-   "OVER_UNDER | Over/under 6.5": 5,
-   "WINNER_AND_BTTS | Winner and both teams to score": 5,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
-   "DOUBLE_CHANCE | Double chance": 5,
-   "WINNER_DNB | Draw No Bet": 5,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 4,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 4,
-   "SCORE_RANGE | Goal range": 4,
-   "EXACT_GOALS | Exact goals": 4,
-   "ODD_EVEN | Odd or even score": 4,
-   "HALF_FULL | Half-time/full-time": 2,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
-   "ASIAN_HANDICAP | Asian Handicap PSIM Yogyakarta -2.0 / Arema +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSIM Yogyakarta -1.5 / Arema +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSIM Yogyakarta -1.0 / Arema +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSIM Yogyakarta -0.5 / Arema +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSIM Yogyakarta +0.5 / Arema -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSIM Yogyakarta +1.0 / Arema -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSIM Yogyakarta +1.5 / Arema -1.5": 1,
-   "HANDICAP_3_WAY | Handicap PSIM Yogyakarta -1.0 / Arema +1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSIM Yogyakarta -1.0 / Arema +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSIM Yogyakarta -0.5 / Arema +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSIM Yogyakarta +0.5 / Arema -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSIM Yogyakarta -2.0 / Arema +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSIM Yogyakarta -1.0 / Arema +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSIM Yogyakarta +1.0 / Arema -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSIM Yogyakarta +2.0 / Arema -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | PSIM Yogyakarta over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | PSIM Yogyakarta over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | PSIM Yogyakarta over/under 2.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 6,
+   "CORRECT_SCORE | Correct score": 6,
+   "BTTS | Both teams to score": 6,
+   "OVER_UNDER | Over/under 0.5": 6,
+   "OVER_UNDER | Over/under 1.5": 6,
+   "OVER_UNDER | Over/under 2.5": 6,
+   "OVER_UNDER | Over/under 3.5": 6,
+   "OVER_UNDER | Over/under 4.5": 6,
+   "OVER_UNDER | Over/under 5.5": 6,
+   "OVER_UNDER | Over/under 6.5": 6,
+   "WINNER_AND_BTTS | Winner and both teams to score": 6,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 6,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 6,
+   "DOUBLE_CHANCE | Double chance": 6,
+   "WINNER_DNB | Draw No Bet": 6,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 5,
+   "SCORE_RANGE | Goal range": 5,
+   "EXACT_GOALS | Exact goals": 5,
+   "ODD_EVEN | Odd or even score": 5,
+   "HALF_FULL | Half-time/full-time": 3,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 3,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 3,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 3,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 3,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 3,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 3,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 3,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 3,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 3,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 3,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 3,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
+   "ASIAN_HANDICAP | Asian Handicap FC Obolon Kyiv -1.5 / FC Epicentr Kamianets-Podilskyi +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Obolon Kyiv -1.0 / FC Epicentr Kamianets-Podilskyi +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Obolon Kyiv -0.5 / FC Epicentr Kamianets-Podilskyi +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Obolon Kyiv +0.5 / FC Epicentr Kamianets-Podilskyi -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Obolon Kyiv +1.0 / FC Epicentr Kamianets-Podilskyi -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Obolon Kyiv +1.5 / FC Epicentr Kamianets-Podilskyi -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap FC Obolon Kyiv +2.0 / FC Epicentr Kamianets-Podilskyi -2.0": 1,
+   "HANDICAP_3_WAY | Handicap FC Obolon Kyiv +1.0 / FC Epicentr Kamianets-Podilskyi -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Obolon Kyiv -0.5 / FC Epicentr Kamianets-Podilskyi +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Obolon Kyiv +0.5 / FC Epicentr Kamianets-Podilskyi -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap FC Obolon Kyiv +1.0 / FC Epicentr Kamianets-Podilskyi -1.0": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Obolon Kyiv -2.0 / FC Epicentr Kamianets-Podilskyi +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Obolon Kyiv -1.0 / FC Epicentr Kamianets-Podilskyi +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Obolon Kyiv +1.0 / FC Epicentr Kamianets-Podilskyi -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap FC Obolon Kyiv +2.0 / FC Epicentr Kamianets-Podilskyi -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | FC Obolon Kyiv over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | FC Obolon Kyiv over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | FC Obolon Kyiv over/under 2.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 21878970,
+   "competitor_id": 17707390,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-09T08:49:56.850Z",
+   "created": "2026-12-09T01:20:05.299Z",
    "display_order": 0,
    "hidden": false,
-   "id": "507797051",
+   "id": "507683935",
    "info": {},
-   "market_id": "184495010",
-   "modified": "2026-12-09T08:49:56.850Z",
-   "name": "PSIM Yogyakarta",
+   "market_id": "184444712",
+   "modified": "2026-12-09T01:20:05.299Z",
+   "name": "FC Obolon Kyiv",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "507797051": {
+   "507683935": {
     "bids": [
      {
-      "price": 4673,
-      "quantity": 1365442
+      "price": 2439,
+      "quantity": 1919513
      },
      {
-      "price": 4545,
-      "quantity": 6285700
+      "price": 2222,
+      "quantity": 7362500
      },
      {
-      "price": 4505,
-      "quantity": 2219756
+      "price": 2174,
+      "quantity": 4599816
      }
     ],
     "offers": [
      {
-      "price": 4854,
-      "quantity": 473967
+      "price": 2632,
+      "quantity": 883133
      },
      {
-      "price": 4902,
-      "quantity": 3923107
+      "price": 2667,
+      "quantity": 3085264
      },
      {
-      "price": 4950,
-      "quantity": 2453407
+      "price": 2703,
+      "quantity": 3915300
      },
      {
-      "price": 5000,
-      "quantity": 5714300
+      "price": 2985,
+      "quantity": 1425517
      }
     ]
    }
@@ -1023,19 +1023,19 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 45,
-   "total | Total": 24,
-   "total | 1st Half Total": 9,
-   "one_x_two | Match Odds": 3,
-   "both_to_score | Both Teams To Score": 3,
-   "correct_score | Correct Score": 3,
-   "other | Draw No Bet": 3,
-   "other | Double Chance": 3,
-   "other | Half-time Result": 3,
-   "half_time_full_time | Half Time/Full Time": 2
+   "handicap | Handicap": 68,
+   "total | Total": 37,
+   "total | 1st Half Total": 14,
+   "one_x_two | Match Odds": 5,
+   "both_to_score | Both Teams To Score": 5,
+   "correct_score | Correct Score": 5,
+   "other | Draw No Bet": 5,
+   "other | Double Chance": 5,
+   "other | Half-time Result": 5,
+   "half_time_full_time | Half Time/Full Time": 3
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T02:51:09+00:00",
+ "finished_utc": "2026-12-14T03:21:10+00:00",
  "refresh_status": "published"
 }
