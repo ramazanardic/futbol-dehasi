@@ -5,7 +5,7 @@ import pytest
 
 from quantfoot.models.timesfm_signal import forecast_signal, histories
 from quantfoot.models.xg_dixon_coles import MatchObservation
-from timesfm_shadow import blend, candidate, losses
+from timesfm_shadow import blend, candidate, losses, form_ratio, load, verified_xg, block_intervals
 
 
 def sample():
@@ -54,3 +54,36 @@ def test_invalid_backend():
             return [float("nan")] * 4, [0.] * 4, [1.] * 4
     with pytest.raises(ValueError, match="Nonfinite"):
         forecast_signal([[1.]] * 4, Invalid())
+
+
+def test_verified_xg_requires_same_score_and_unambiguous_values():
+    row = dict(div="E0", ev_fd="A", dep_fd="B", tarih="2026-01-02", hg=2, ag=1, ev_xg=1.5, dep_xg=0.7)
+    idx = verified_xg([row])
+    assert idx[("E0", date(2026, 1, 1), "A", "B", 2, 1)] == (1.5, 0.7)
+    assert ("E0", date(2026, 1, 1), "A", "B", 0, 1) not in idx
+    assert not verified_xg([row, dict(row, ev_xg=3.0)])
+
+
+def test_half_data_and_scope(tmp_path):
+    csv = tmp_path / "matches.csv"
+    csv.write_text("Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n"
+                   "E0,2026-01-01,A,B,3,2,1,2\n"
+                   "E0,2026-01-02,A,B,1,0,2,0\n"
+                   "E0,2026-01-03,A Women,B Women,1,0,0,0\n")
+    start, end = date(2026, 1, 1), date(2026, 2, 1)
+    audit = {}
+    a = load(csv, "E0", start, end, target="first_half", audit=audit)
+    b = load(csv, "E0", start, end, target="second_half")
+    assert len(a) == len(b) == 1
+    assert (a[0].home_goals, a[0].away_goals) == (1, 2)
+    assert (b[0].home_goals, b[0].away_goals) == (2, 0)
+    assert audit["missing_half_dates"] == [date(2026, 1, 2)]
+
+
+def test_form_control_and_bootstrap():
+    assert form_ratio(2, 2) == 1
+    assert form_ratio(10, 1) == 1.3
+    assert form_ratio(0, 3) == 0.7
+    blocks = {((2026, i), "metric"): [-0.1, -0.1] for i in range(1, 11)}
+    assert block_intervals(blocks)["metric"]["ci95"] == pytest.approx([-0.1, -0.1])
+    assert block_intervals({((2026, 1), "metric"): [-1]})["metric"]["ci95"] is None
