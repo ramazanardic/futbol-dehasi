@@ -36,6 +36,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 4. Model ölçümü ve araştırma (rapor üretir)
 
+- `form_shadow_preflight.py` — Form modeli maç önü kayıtlarının GitHub kaynağını, dosya özetini ve zaman sırasını salt okunur denetler.
 - `form_elo_shadow.py`: lig içi kronolojik Elo reytingi ve form ağırlıklarını karşılaştırır; canlı ClubElo verisini veya oranları kullanmaz (`--output`).
 
 - `form_dc_shadow.py`: Dixon-Coles düşük skor bağımlılık katsayısının sabit form adayına etkisini ölçer; üretimi değiştirmez (`--output`).
