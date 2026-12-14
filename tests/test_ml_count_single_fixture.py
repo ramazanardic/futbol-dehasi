@@ -42,3 +42,30 @@ def test_single_row_rejects_incorrect_classes_or_mass_and_card_shape():
         frozen_single_count_probabilities(policy, "corners", project, member, ratings)
     with pytest.raises(ValueError, match="state dimensions"):
         fit_count_projection(states, "cards")
+
+def test_single_fixture_features_match_batch_and_ignore_same_or_future_days():
+    import pandas as pd
+    from advanced_ml_shadow import KEY, FEATURES, clean, features
+    from advanced_ml_count_markets import CORNER, prepare
+    from ml_count_history_ablation import count_history
+    from ml_count_ensemble_shadow import single_fixture_features
+
+    rows = [dict(Division="E0", MatchDate=f"2026-12-{d:02d}", HomeTeam="Alpha", AwayTeam="Beta",
+                 FTHome=2, FTAway=1, HTHome=1, HTAway=1, HomeCorners=5, AwayCorners=3)
+            for d in range(1, 8)]
+    raw = pd.DataFrame(rows)
+    prior = raw.iloc[:5]
+    baseline = single_fixture_features(prior, "corners", "E0", "2026-12-06T20:00:00Z", "Alpha", "Beta")
+    batch = clean(raw)
+    goals = features(batch)
+    counts, names = count_history(prepare(raw, batch, CORNER), CORNER)
+    expected = goals.merge(counts, on=KEY).loc[lambda x: x.MatchDate == pd.Timestamp("2026-12-06")]
+    pd.testing.assert_frame_equal(baseline, expected[FEATURES + names].reset_index(drop=True))
+    noisy = raw.copy()
+    noisy.loc[5:, ["FTHome", "HomeCorners"]] = 999
+    noisy = pd.concat([noisy, noisy.loc[[5]].assign(AwayTeam="Another Club")], ignore_index=True)
+    same = single_fixture_features(noisy, "corners", "E0", "2026-12-06T00:01:00Z", "Alpha", "Beta")
+    pd.testing.assert_frame_equal(baseline, same)
+    assert "FTHome" not in baseline.columns and "result" not in baseline.columns
+    with pytest.raises(ValueError, match="Invalid research fixture"):
+        single_fixture_features(raw, "corners", "E0", "2026-12-06", "Alpha Women", "Beta")
