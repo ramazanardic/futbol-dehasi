@@ -44,7 +44,7 @@ def event(name, states, kind):
     if name.endswith((" Tek", " Çift")):
         return (h+a)%2 == int(name.endswith(" Tek"))
     if re.fullmatch(r"(Korner|Kart) [102]", name):
-        return np.sign(h-a) == 1-int(name[-1]) if name[-1] != "0" else h == a
+        return np.sign(h-a) == {"1": 1, "0": 0, "2": -1}[name[-1]]
     prefix, line, direction = name.rsplit(" ", 2)
     if prefix == "Kart Puanı":
         # Internal 10/25 convention only; NOT Nesine scoring.
