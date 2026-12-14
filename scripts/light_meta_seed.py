@@ -148,7 +148,9 @@ class State:
                 raise ValueError("Invalid component distribution")
             q=w@vectors
             candidate[m]=(q/q.sum()).tolist()
-        return dict(baseline=baseline,candidate=candidate,weights=w.tolist(),
+        control={m:(.85*np.asarray(p,float)+.15*np.asarray(refs["LongMean"][m],float)).tolist()
+                 for m,p in baseline.items()}
+        return dict(baseline=baseline,candidate=candidate,control=control,weights=w.tolist(),
                     market_ratings_available=mr is not None)
 
 
