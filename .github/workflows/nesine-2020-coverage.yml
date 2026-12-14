@@ -1,0 +1,31 @@
+name: nesine-2020-coverage
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/nesine_2020_coverage.py'
+      - 'tests/test_nesine_2020_coverage.py'
+      - '.github/workflows/nesine-2020-coverage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/deep-data-audit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Read existing Nesine snapshots and local archives
+        run: |
+          python scripts/nesine_2020_coverage.py > "$RUNNER_TEMP/nesine-2020-coverage.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["observed_league_labels"] > 0; print(json.dumps(r,ensure_ascii=False,indent=2))' "$RUNNER_TEMP/nesine-2020-coverage.json"
+      - name: Remove temporary report
+        if: always()
+        run: rm -f "$RUNNER_TEMP/nesine-2020-coverage.json"
