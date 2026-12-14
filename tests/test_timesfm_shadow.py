@@ -124,3 +124,34 @@ def test_real_xg_audit_uses_archive_without_imputation(tmp_path):
     assert obs[1].home_xg is None
     assert audit["xg_source_last"] == "2026-01-01"
     assert audit["xg_matched_dates"] == [date(2026, 1, 1)]
+
+
+def test_market_reference_validates_price_and_half_score():
+    from timesfm_market_research import valid_odds, half_valid
+    assert valid_odds([2.0, 3.5, 4.0])
+    assert valid_odds([1.9, 1.9])
+    assert not valid_odds([2.5, 2.5])
+    assert not valid_odds([1.0, 4.0, 5.0])
+    assert not valid_odds([float("nan"), 2.0])
+    assert half_valid(dict(FTHome=2, FTAway=1, HTHome=1, HTAway=0))
+    assert not half_valid(dict(FTHome=2, FTAway=1, HTHome=3, HTAway=0))
+    assert not half_valid(dict(FTHome=2, FTAway=1, HTHome=0.5, HTAway=0))
+
+
+def test_market_reference_keeps_adjusted_candidate_relative_to_original_baseline():
+    from timesfm_market_research import attach
+    from collections import defaultdict
+    from quantfoot.models.yari_motoru import default_params
+    p = {"1x2": [.5,.3,.2], "btts": .4}
+    q = {"1x2": [.53,.285,.185], "btts": .43}
+    row = dict(date="2026-01-01",home="A",away="B",goals=[1,1],
+               probabilities={"baseline":p,"baseline_plus_adjusted_timesfm":q,
+                              "baseline_plus_adjusted_recent5":q})
+    idx = defaultdict(dict)
+    idx["E0"][("2026-01-01","A","B")] = dict(FTHome=1,FTAway=1,PSCHome=2.,
+                                            PSCDraw=3.5,PSCAway=4.,PSCOver25=1.9,PSCUnder25=1.9)
+    out = attach([row],idx,"E0","goals",default_params())[0]["probabilities"]
+    assert out["baseline_plus_adjusted_timesfm"]["1x2"] == pytest.approx([.7,.2,.1])
+    assert out["baseline_plus_adjusted_timesfm"]["btts"] == pytest.approx(.6)
+    assert out["fundamental_reference"] == p
+    assert sum(out["baseline"]["1x2"]) == pytest.approx(1.)
