@@ -523,6 +523,44 @@ def _motor_measure(primary: Path, division: str, candidates, source_key_counts):
     return result
 
 
+
+def _quarantine_review(provenance, extended_provenance, origin, source_scores, reference):
+    """Simulate excluding a suspect cohort; never write or choose replacement scores."""
+    counts = dict.fromkeys(("cohort_fixtures", "cohort_distinct_score_records",
+                            "source_unavailable_or_ambiguous", "cohort_matches_source",
+                            "cohort_conflicts_with_source", "conflict_supported_by_reference",
+                            "other_exact_record_matches_source", "other_exact_record_conflicts",
+                            "no_other_exact_record"), 0)
+    for key, origins in extended_provenance.items():
+        if origin not in origins:
+            continue
+        suspect = origins[origin]
+        counts["cohort_fixtures"] += 1
+        counts["cohort_distinct_score_records"] += len(suspect)
+        remaining = set(provenance[key].get("matches.csv", ()))
+        for other, records in origins.items():
+            if other != origin:
+                remaining.update(records)
+        observed = source_scores.get(key, [])
+        if len(observed) != 1:
+            counts["source_unavailable_or_ambiguous"] += 1
+            continue
+        ft = observed[0]
+        if {r[0] for r in suspect} == {ft}:
+            counts["cohort_matches_source"] += 1
+            continue
+        counts["cohort_conflicts_with_source"] += 1
+        if reference is not None and _reference_verdict(reference, *key, ft, {r[0] for r in suspect}) == "supports_11footy":
+            counts["conflict_supported_by_reference"] += 1
+        if not remaining:
+            counts["no_other_exact_record"] += 1
+        elif {r[0] for r in remaining} == {ft}:
+            counts["other_exact_record_matches_source"] += 1
+        else:
+            counts["other_exact_record_conflicts"] += 1
+    return counts
+
+
 def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Path | None = None,
                     wyscout_dir: Path | None = None, charts_csv: Path | None = None,
                     motor_shadow: bool = False) -> dict:
@@ -550,6 +588,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
     shadow_seen = set()
     motor_candidates = []
     source_key_counts = defaultdict(int)
+    source_scores = defaultdict(list)
     index = defaultdict(set)
     candidate_index = defaultdict(set)
     provenance = defaultdict(lambda: defaultdict(set))
@@ -624,6 +663,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                 continue
             key = (date, _name(home), _name(away))
             source_key_counts[key] += 1
+            source_scores[key].append(ft)
             if ht is None:
                 counts["source_half_missing"] += 1
             elif not _valid_half(ht, ft):
@@ -726,6 +766,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                             half_conflicts_by_origin[origin] += 1
     return {"competition_code": code, **counts,
             "missing_valid_archive_half_by_season": dict(sorted(missing_half_by_season.items())),
+            **({"espn_2013_14_quarantine_simulation": _quarantine_review(
+                provenance, extended_provenance, ("espn", "espn/eng.1", "2013/14"),
+                source_scores, reference)} if code == "PL" else {}),
             "extended_full_conflicts_by_origin": [dict(source=k[0], competition=k[1], season=k[2], matches=n)
                                                    for k, n in sorted(full_conflicts_by_origin.items())],
             "extended_half_conflicts_by_origin": [dict(source=k[0], competition=k[1], season=k[2], matches=n)
