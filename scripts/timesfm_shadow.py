@@ -19,7 +19,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.open_matchday import estimate_shot_proxy_xg
-from quantfoot.data.xg_arsiv import read_xg
+from quantfoot.data.xg_arsiv import LEAGUES as XG_LEAGUES, XG_FILE, read_xg
 from quantfoot.evaluation.walk_forward import _online_update
 from quantfoot.models.bivariate_poisson import BivariatePoissonModel
 from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
@@ -90,14 +90,16 @@ def nonnegative_int(x):
     return int(value) if math.isfinite(value) and value >= 0 and value.is_integer() else None
 
 
-def load(path, league, start, end, *, target="goals", audit=None):
+def load(path, league, start, end, *, target="goals", audit=None, xg_path=None):
     frame = pd.read_csv(path, low_memory=False)
     frame = frame.loc[frame.Division == league].dropna(subset=["HomeTeam", "AwayTeam", "FTHome", "FTAway", "MatchDate"])
     obs = []
     keys = set()
     missing_half = []
     source_dates = []
-    xg = verified_xg(read_xg()) if target == "xg" else {}
+    raw_xg = [r for r in read_xg(xg_path) if XG_LEAGUES.get(r["lig"]) == league] if target == "xg" else []
+    xg = verified_xg(raw_xg)
+    matched_dates = []
     for r in frame.to_dict("records"):
         d = date.fromisoformat(str(r["MatchDate"])[:10])
         if not start <= d < end or excluded(r):
@@ -113,6 +115,8 @@ def load(path, league, start, end, *, target="goals", audit=None):
         hx = ax = None
         if target == "xg":
             hx, ax = xg.get((league, d, key[1], key[2], h, a), (None, None))
+            if hx is not None and ax is not None:
+                matched_dates.append(d)
         elif target == "shot_proxy":
             hs, ht = nonnegative_int(r.get("HomeShots")), nonnegative_int(r.get("HomeTarget"))
             aws, at = nonnegative_int(r.get("AwayShots")), nonnegative_int(r.get("AwayTarget"))
@@ -128,7 +132,9 @@ def load(path, league, start, end, *, target="goals", audit=None):
             h, a = (hh, ha) if target == "first_half" else (h-hh, a-ha)
         obs.append(MatchObservation(key[1], key[2], h, a, d, home_xg=hx, away_xg=ax))
     if audit is not None:
-        audit.update({"source_dates": source_dates, "missing_half_dates": missing_half})
+        audit.update({"source_dates": source_dates, "missing_half_dates": missing_half,
+                      "xg_source_rows": len(raw_xg), "xg_source_last": max((r["tarih"] for r in raw_xg), default=None),
+                      "xg_matched_dates": matched_dates, "xg_mapped_rows": sum(bool(r.get("div") and r.get("ev_fd") and r.get("dep_fd")) for r in raw_xg)})
     return sorted(obs, key=lambda m: m.date)
 
 
@@ -250,6 +256,7 @@ def main():
     parser.add_argument("--context", type=int, default=64)
     parser.add_argument("--minimum", type=int, default=24)
     parser.add_argument("--target", choices=TARGETS, default="goals")
+    parser.add_argument("--xg-path", type=Path, default=XG_FILE)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not args.history_start < args.eval_start < args.eval_end or not 1 <= args.minimum <= args.context <= 128:
@@ -257,7 +264,7 @@ def main():
     if len(args.revision) != 40 or any(c not in "0123456789abcdef" for c in args.revision):
         parser.error("Use a full lowercase model commit SHA")
     audit = {}
-    obs = load(args.csv, args.league, args.history_start, args.eval_end, target=args.target, audit=audit)
+    obs = load(args.csv, args.league, args.history_start, args.eval_end, target=args.target, audit=audit, xg_path=args.xg_path)
     result = benchmark(obs, args.league, args.eval_start,
                        TimesFMBackend(context=args.context, revision=args.revision),
                        context=args.context, minimum=args.minimum, target=args.target)
@@ -265,6 +272,13 @@ def main():
     result["archive_eval_matches"] = len(source_days)
     result["archive_last_match"] = str(max(source_days)) if source_days else None
     result["missing_half_results"] = sum(d >= args.eval_start for d in audit["missing_half_dates"])
+    if args.target == "xg":
+        matched = audit["xg_matched_dates"]
+        result["xg_audit"] = {"source_rows": audit["xg_source_rows"], "mapped_rows": audit["xg_mapped_rows"],
+                              "source_last": audit["xg_source_last"], "matched_history": sum(d < args.eval_start for d in matched),
+                              "matched_eval": sum(d >= args.eval_start for d in matched),
+                              "matched_last": str(max(matched)) if matched else None,
+                              "sha256": hashlib.sha256(args.xg_path.read_bytes()).hexdigest() if args.xg_path.exists() else None}
     result["archive_sha256"] = hashlib.sha256(Path(args.csv).read_bytes()).hexdigest()
     result.update({"status": "research_only", "checkpoint": CHECKPOINT, "revision": args.revision,
                    "timesfm_version": version("timesfm"), "league": args.league,
