@@ -1,0 +1,35 @@
+name: ML 2026-27 matched goal references
+on:
+  push:
+    branches: ['research/advanced-ml']
+    paths:
+      - 'scripts/ml_season_goal_reference.py'
+      - 'tests/test_ml_season_goal_reference.py'
+      - '.github/workflows/ml-season-goal-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/research/advanced-ml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -c requirements-lock.txt -e . pytest ruff
+      - run: ruff check scripts/ml_season_goal_reference.py tests/test_ml_season_goal_reference.py
+      - run: pytest -q tests/test_ml_season_goal_reference.py
+      - run: python scripts/ml_season_goal_reference.py --output /tmp/ml-season-goal-reference.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-season-goal-reference
+          path: /tmp/ml-season-goal-reference.json
+      - run: git diff --exit-code HEAD

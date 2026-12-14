@@ -39,6 +39,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `ml_goal_event_coverage.py`: mevcut gol olaylarının skor, dakika ve kimlik eşleşmesini salt okunur denetler.
 - `ml_count_component_reference.py`: mevcut korner/kart bileşenlerini eşleşen tarihsel örnekte ölçer; kör test değildir.
 - `ml_count_history_ablation.py`: korner/kart geçmişinin ek katkısını aynı maçlarda ölçer (üretim dışı).
+- `ml_season_goal_reference.py`: 2026/27 ortak maçlarda fiyatlı yarı ve fiyat içermeyen adayları karşılaştırır; geçmişe dönük.
 - `ml_xgblss_shadow.py`: XGBoostLSS Poisson, standart XGBoost ve GLM karşılaştırması; isteğe bağlı bağımlılıklar.
 - `ml_distribution_shadow.py`: NGBoost ve Poisson regresyonun ortak skor dağılımı üzerinden araştırma denetimi.
 - `advanced_ml_shadow.py`: izole kronolojik ML tanı testi (araştırma dalı, isteğe bağlı CatBoost).
