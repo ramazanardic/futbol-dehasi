@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T19:37:34+00:00",
+ "generated_utc": "2026-12-14T20:07:33+00:00",
  "full_utc": "2026-12-14T16:50:45+00:00",
  "references": [
   {
@@ -12487,20 +12487,20 @@
    "away": "Sporting de Braga",
    "kickoff_utc": "2026-12-14T20:15:00.000Z",
    "x12": [
-    1.3898,
-    5.7697,
-    9.3314
+    1.3808,
+    5.7322,
+    9.8691
    ],
    "ou": [
     2.5,
     [
-     1.5594,
-     2.7876
+     1.5459,
+     2.8317
     ]
    ],
-   "fetched_utc": "2026-12-14T19:37:33+00:00",
-   "x12_spread": -0.0023,
-   "ou_spread": -0.0104
+   "fetched_utc": "2026-12-14T20:07:32+00:00",
+   "x12_spread": -0.002,
+   "ou_spread": -0.0025
   },
   {
    "source": "Matchbook (borsa)",
@@ -12508,20 +12508,20 @@
    "away": "FC Porto B",
    "kickoff_utc": "2026-12-14T20:45:00.000Z",
    "x12": [
-    1.8655,
-    4.0103,
-    4.6601
+    1.8167,
+    4.0757,
+    4.8973
    ],
    "ou": [
     2.5,
     [
-     1.8988,
-     2.1126
+     1.8899,
+     2.1237
     ]
    ],
-   "fetched_utc": "2026-12-14T19:37:33+00:00",
-   "x12_spread": -0.0125,
-   "ou_spread": -0.0357
+   "fetched_utc": "2026-12-14T20:07:32+00:00",
+   "x12_spread": -0.0151,
+   "ou_spread": -0.0307
   },
   {
    "source": "Matchbook (borsa)",
@@ -12529,9 +12529,9 @@
    "away": "Everton de Viña del Mar",
    "kickoff_utc": "2026-12-14T23:00:00.000Z",
    "x12": [
-    1.9889,
-    3.986,
-    4.0594
+    2.0284,
+    3.8953,
+    3.9953
    ],
    "ou": [
     2.5,
@@ -12540,7 +12540,7 @@
      2.225
     ]
    ],
-   "fetched_utc": "2026-12-14T19:37:33+00:00",
+   "fetched_utc": "2026-12-14T20:07:32+00:00",
    "x12_spread": -0.0125,
    "ou_spread": -0.0282
   },
@@ -12550,20 +12550,20 @@
    "away": "Pumas UNAM Women",
    "kickoff_utc": "2026-12-15T01:00:00.000Z",
    "x12": [
-    1.3101,
-    7.3248,
-    9.9833
+    1.3044,
+    7.5343,
+    9.9396
    ],
    "ou": [
     2.5,
     [
-     1.2926,
-     4.4175
+     1.3011,
+     4.3213
     ]
    ],
-   "fetched_utc": "2026-12-14T19:37:33+00:00",
+   "fetched_utc": "2026-12-14T20:07:32+00:00",
    "x12_spread": -0.0174,
-   "ou_spread": -0.0356
+   "ou_spread": -0.0765
   },
   {
    "source": "Matchbook (borsa)",
@@ -16476,164 +16476,177 @@
    "away": "Braga",
    "kickoff_utc": "2026-12-14T20:15:00Z",
    "x12": [
-    1.3898,
-    5.7703,
-    9.3301
+    1.3809,
+    5.7542,
+    9.8007
    ],
    "ou": [
     2.5,
     [
-     1.5521,
-     2.8112
+     1.5445,
+     2.8366
     ]
    ],
-   "fetched_utc": "2026-12-14T19:37:30+00:00",
-   "x12_spread": 0.0052,
-   "ou_spread": 0.0129,
+   "fetched_utc": "2026-12-14T20:07:31+00:00",
+   "x12_spread": 0.0105,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5458,
-     "NO|No": 0.4542
+     "YES|Yes": 0.54,
+     "NO|No": 0.46
     },
     "Half-time/full-time": {
-     "HOME_HOME|Benfica / Benfica": 0.4908,
+     "HOME_HOME|Benfica / Benfica": 0.4964,
      "HOME_AWAY|Benfica / Sporting de Braga": 0.0104,
-     "HOME_DRAW|Benfica / Draw": 0.0356,
-     "AWAY_HOME|Sporting de Braga / Benfica": 0.0375,
-     "AWAY_AWAY|Sporting de Braga / Sporting de Braga": 0.0578,
-     "AWAY_DRAW|Sporting de Braga / Draw": 0.0406,
-     "DRAW_HOME|Draw / Benfica": 0.1808,
-     "DRAW_AWAY|Draw / Sporting de Braga": 0.0455,
-     "DRAW_DRAW|Draw / Draw": 0.1011
+     "HOME_DRAW|Benfica / Draw": 0.0358,
+     "AWAY_HOME|Sporting de Braga / Benfica": 0.0378,
+     "AWAY_AWAY|Sporting de Braga / Sporting de Braga": 0.0531,
+     "AWAY_DRAW|Sporting de Braga / Draw": 0.0401,
+     "DRAW_HOME|Draw / Benfica": 0.185,
+     "DRAW_AWAY|Draw / Sporting de Braga": 0.0409,
+     "DRAW_DRAW|Draw / Draw": 0.1005
+    },
+    "Second half result": {
+     "HOME|Benfica": 0.5778,
+     "DRAW|Draw": 0.2837,
+     "AWAY|Sporting de Braga": 0.1385
     },
     "Half-time result": {
-     "HOME|Benfica": 0.5289,
-     "DRAW|Draw": 0.3383,
-     "AWAY|Sporting de Braga": 0.1328
+     "HOME|Benfica": 0.5394,
+     "DRAW|Draw": 0.3316,
+     "AWAY|Sporting de Braga": 0.1289
     },
     "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.5656,
+     "NO_NO|No / No": 0.567,
      "NO_YES|No / Yes": 0.2205,
-     "YES_NO|Yes / No": 0.1519,
+     "YES_NO|Yes / No": 0.1505,
      "YES_YES|Yes / Yes": 0.0621
     },
     "Winner and both teams to score": {
-     "HOME_YES|Benfica / Yes": 0.3392,
-     "DRAW_YES|Draw / Yes": 0.1402,
-     "AWAY_YES|Sporting de Braga / Yes": 0.0623,
-     "HOME_NO|Benfica / No": 0.3779,
-     "DRAW_NO|Draw / No": 0.0349,
-     "AWAY_NO|Sporting de Braga / No": 0.0455
+     "HOME_YES|Benfica / Yes": 0.3408,
+     "DRAW_YES|Draw / Yes": 0.1375,
+     "AWAY_YES|Sporting de Braga / Yes": 0.0592,
+     "HOME_NO|Benfica / No": 0.3824,
+     "DRAW_NO|Draw / No": 0.0342,
+     "AWAY_NO|Sporting de Braga / No": 0.0459
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Benfica / Yes": 0.0828,
-     "DRAW_YES|Draw / Yes": 0.1113,
-     "AWAY_YES|Sporting de Braga / Yes": 0.0228,
-     "HOME_NO|Benfica / No": 0.4519,
-     "DRAW_NO|Draw / No": 0.2241,
-     "AWAY_NO|Sporting de Braga / No": 0.1071
+     "HOME_YES|Benfica / Yes": 0.0788,
+     "DRAW_YES|Draw / Yes": 0.1114,
+     "AWAY_YES|Sporting de Braga / Yes": 0.0224,
+     "HOME_NO|Benfica / No": 0.4543,
+     "DRAW_NO|Draw / No": 0.2271,
+     "AWAY_NO|Sporting de Braga / No": 0.1062
     },
     "Both teams to score in First Half": {
-     "YES|Yes": 0.214,
-     "NO|No": 0.786
+     "YES|Yes": 0.211,
+     "NO|No": 0.789
     },
     "Odd or even score": {
      "ODD|Odd": 0.5068,
      "EVEN|Even": 0.4932
     },
+    "First half odd or even score": {
+     "ODD|Odd": 0.4763,
+     "EVEN|Even": 0.5237
+    },
     "Goal range": {
-     "RANGE|0 - 1": 0.1593,
-     "RANGE|2 - 3": 0.4364,
-     "RANGE|4 - 6": 0.3627,
-     "RANGE|7 or more goals": 0.0415
+     "RANGE|0 - 1": 0.1575,
+     "RANGE|2 - 3": 0.4313,
+     "RANGE|4 - 6": 0.3659,
+     "RANGE|7 or more goals": 0.0454
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Benfica / over 1.5 goals": 0.6186,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1405,
-     "AWAY_OVER|Sporting de Braga / over 1.5 goals": 0.0829,
-     "HOME_UNDER|Benfica / under 1.5 goals": 0.0952,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0338,
-     "AWAY_UNDER|Sporting de Braga / under 1.5 goals": 0.029
+     "HOME_OVER|Benfica / over 1.5 goals": 0.6189,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.138,
+     "AWAY_OVER|Sporting de Braga / over 1.5 goals": 0.0822,
+     "HOME_UNDER|Benfica / under 1.5 goals": 0.0925,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0407,
+     "AWAY_UNDER|Sporting de Braga / under 1.5 goals": 0.0277
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Benfica / over 2.5 goals": 0.5129,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0607,
-     "AWAY_OVER|Sporting de Braga / over 2.5 goals": 0.0688,
-     "HOME_UNDER|Benfica / under 2.5 goals": 0.2006,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1171,
-     "AWAY_UNDER|Sporting de Braga / under 2.5 goals": 0.0399
+     "HOME_OVER|Benfica / over 2.5 goals": 0.5187,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.058,
+     "AWAY_OVER|Sporting de Braga / over 2.5 goals": 0.0645,
+     "HOME_UNDER|Benfica / under 2.5 goals": 0.2036,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.116,
+     "AWAY_UNDER|Sporting de Braga / under 2.5 goals": 0.0392
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Benfica / over 3.5 goals": 0.3194,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0592,
-     "AWAY_OVER|Sporting de Braga / over 3.5 goals": 0.0285,
-     "HOME_UNDER|Benfica / under 3.5 goals": 0.3961,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1178,
-     "AWAY_UNDER|Sporting de Braga / under 3.5 goals": 0.079
+     "HOME_OVER|Benfica / over 3.5 goals": 0.3261,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0575,
+     "AWAY_OVER|Sporting de Braga / over 3.5 goals": 0.0291,
+     "HOME_UNDER|Benfica / under 3.5 goals": 0.3965,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1164,
+     "AWAY_UNDER|Sporting de Braga / under 3.5 goals": 0.0744
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Benfica / over 4.5 goals": 0.1914,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0132,
-     "AWAY_OVER|Sporting de Braga / over 4.5 goals": 0.0204,
-     "HOME_UNDER|Benfica / under 4.5 goals": 0.5192,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.1648,
-     "AWAY_UNDER|Sporting de Braga / under 4.5 goals": 0.0911
+     "HOME_OVER|Benfica / over 4.5 goals": 0.2002,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0124,
+     "AWAY_OVER|Sporting de Braga / over 4.5 goals": 0.0177,
+     "HOME_UNDER|Benfica / under 4.5 goals": 0.5224,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.1615,
+     "AWAY_UNDER|Sporting de Braga / under 4.5 goals": 0.0858
     },
     "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.45,
-     "YES_UNDER|Yes / Under": 0.0839,
-     "NO_OVER|No / Over": 0.1835,
-     "NO_UNDER|No / Under": 0.2825
+     "YES_OVER|Yes / Over": 0.4515,
+     "YES_UNDER|Yes / Under": 0.0818,
+     "NO_OVER|No / Over": 0.1871,
+     "NO_UNDER|No / Under": 0.2795
     },
     "Both teams to score and over/under 3.5": {
-     "YES_OVER|Yes / Over": 0.3134,
-     "YES_UNDER|Yes / Under": 0.2194,
-     "NO_OVER|No / Over": 0.0907,
-     "NO_UNDER|No / Under": 0.3766
+     "YES_OVER|Yes / Over": 0.315,
+     "YES_UNDER|Yes / Under": 0.2157,
+     "NO_OVER|No / Over": 0.0937,
+     "NO_UNDER|No / Under": 0.3756
     },
     "Both teams to score and over/under 4.5": {
-     "YES_OVER|Yes / Over": 0.1865,
-     "YES_UNDER|Yes / Under": 0.3419,
-     "NO_OVER|No / Over": 0.0476,
-     "NO_UNDER|No / Under": 0.4241
+     "YES_OVER|Yes / Over": 0.1888,
+     "YES_UNDER|Yes / Under": 0.341,
+     "NO_OVER|No / Over": 0.0475,
+     "NO_UNDER|No / Under": 0.4227
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.032,
-     "OVER|Over 0.5 goals": 0.968
+     "UNDER|Under 0.5 goals": 0.033,
+     "OVER|Over 0.5 goals": 0.967
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1592,
-     "OVER|Over 1.5 goals": 0.8408
+     "UNDER|Under 1.5 goals": 0.1573,
+     "OVER|Over 1.5 goals": 0.8427
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5894,
-     "OVER|Over 3.5 goals": 0.4106
+     "UNDER|Under 3.5 goals": 0.5876,
+     "OVER|Over 3.5 goals": 0.4124
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7744,
-     "OVER|Over 4.5 goals": 0.2256
+     "UNDER|Under 4.5 goals": 0.7709,
+     "OVER|Over 4.5 goals": 0.2291
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8903,
-     "OVER|Over 5.5 goals": 0.1097
+     "UNDER|Under 5.5 goals": 0.8913,
+     "OVER|Over 5.5 goals": 0.1087
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9549,
-     "OVER|Over 6.5 goals": 0.0451
+     "UNDER|Under 6.5 goals": 0.9535,
+     "OVER|Over 6.5 goals": 0.0465
     },
     "First half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.225,
      "OVER|Over 0.5 goals": 0.775
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.5678,
-     "OVER|Over 1.5 goals": 0.4322
+     "UNDER|Under 1.5 goals": 0.5637,
+     "OVER|Over 1.5 goals": 0.4363
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8223,
-     "OVER|Over 2.5 goals": 0.1777
+     "UNDER|Under 2.5 goals": 0.8201,
+     "OVER|Over 2.5 goals": 0.1799
+    },
+    "Second half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.7345,
+     "OVER|Over 2.5 goals": 0.2655
     }
-   }
+   },
+   "ou_spread": 0.0151
   },
   {
    "source": "Smarkets (borsa)",
@@ -17347,58 +17360,54 @@
    "away": "FC Porto B",
    "kickoff_utc": "2026-12-14T20:45:00Z",
    "x12": [
-    1.8624,
-    3.9877,
-    4.7108
+    1.8449,
+    3.9934,
+    4.8182
    ],
    "ou": [
     2.5,
     [
-     1.8893,
-     2.1245
+     1.9011,
+     2.1098
     ]
    ],
-   "fetched_utc": "2026-12-14T19:37:30+00:00",
-   "x12_spread": 0.0181,
-   "ou_spread": 0.0267,
+   "fetched_utc": "2026-12-14T20:07:31+00:00",
+   "x12_spread": 0.0174,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5449,
-     "NO|No": 0.4551
+     "YES|Yes": 0.5454,
+     "NO|No": 0.4546
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Chaves / over 3.5 goals": 0.1756,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.071,
-     "AWAY_OVER|FC Porto B / over 3.5 goals": 0.0539,
-     "HOME_UNDER|Chaves / under 3.5 goals": 0.3584,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1828,
-     "AWAY_UNDER|FC Porto B / under 3.5 goals": 0.1583
+     "HOME_OVER|Chaves / over 3.5 goals": 0.1865,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0706,
+     "AWAY_OVER|FC Porto B / over 3.5 goals": 0.0536,
+     "HOME_UNDER|Chaves / under 3.5 goals": 0.3562,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1817,
+     "AWAY_UNDER|FC Porto B / under 3.5 goals": 0.1514
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0664,
      "OVER|Over 0.5 goals": 0.9336
     },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2362,
-     "OVER|Over 1.5 goals": 0.7638
-    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7005,
-     "OVER|Over 3.5 goals": 0.2995
+     "UNDER|Under 3.5 goals": 0.6973,
+     "OVER|Over 3.5 goals": 0.3027
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8528,
-     "OVER|Over 4.5 goals": 0.1472
+     "UNDER|Under 4.5 goals": 0.8523,
+     "OVER|Over 4.5 goals": 0.1477
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9403,
-     "OVER|Over 5.5 goals": 0.0597
+     "UNDER|Under 5.5 goals": 0.9393,
+     "OVER|Over 5.5 goals": 0.0607
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.288,
-     "OVER|Over 0.5 goals": 0.712
+     "UNDER|Under 0.5 goals": 0.2883,
+     "OVER|Over 0.5 goals": 0.7117
     }
-   }
+   },
+   "ou_spread": 0.0315
   },
   {
    "source": "Smarkets (borsa)",
