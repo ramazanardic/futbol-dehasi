@@ -49,7 +49,7 @@ jobs:
           path: /tmp/family-performance.json
   players:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -72,6 +72,17 @@ jobs:
           pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
           pip check
           pytest -q tests/test_timesfm_wyscout_players.py tests/test_timesfm_family_research.py
+      - name: Verify real checkpoint on mixed-length, zero and partial batches
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from quantfoot.models.timesfm_signal import TimesFMBackend
+          backend=TimesFMBackend(context=64)
+          series=[[0.]*8,[1.]*9]+[[float((i+j)%4) for j in range(8+i)] for i in range(9)]
+          values=backend.forecast(series)
+          assert all(np.asarray(x).shape==(11,) and np.isfinite(x).all() for x in values)
+          print("Real checkpoint: 11 mixed series verified")
+          PY
       - name: Download official CC BY 4.0 archives
         run: |
           mkdir -p /tmp/wyscout
