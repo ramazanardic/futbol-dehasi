@@ -1,0 +1,35 @@
+name: ML distribution shadow
+on:
+  push:
+    branches: ['research/advanced-ml']
+    paths:
+      - 'scripts/ml_distribution_shadow.py'
+      - 'tests/test_ml_distribution_shadow.py'
+      - '.github/workflows/ml-distribution-shadow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/research/advanced-ml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -c requirements-lock.txt -e . pytest ruff ngboost
+      - run: ruff check scripts/ml_distribution_shadow.py tests/test_ml_distribution_shadow.py
+      - run: pytest -q tests/test_ml_distribution_shadow.py
+      - run: python scripts/ml_distribution_shadow.py --output /tmp/ml-distribution-shadow.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-distribution-shadow
+          path: /tmp/ml-distribution-shadow.json
+      - run: git diff --exit-code HEAD
