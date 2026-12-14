@@ -53,7 +53,7 @@ jobs:
           name: timesfm-player-coverage-${{ github.run_id }}
           path: /tmp/family-forward/player-coverage.json
           if-no-files-found: error
-      - name: Record representative market distributions before kickoff (v2)
+      - name: Record representative market distributions before kickoff (v3: canonical fixture ledger)
         run: python scripts/timesfm_family_forward.py --data live-data/data --output /tmp/family-forward/forward.json
       - uses: actions/upload-artifact@v4
         with:
