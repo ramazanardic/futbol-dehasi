@@ -287,3 +287,16 @@ matches.csv ve geniş arşivdeki geçerli şekilli skor, İY, şut, korner, kart
 kayıtlarını takvim yılı bazında ayrı sayar. Kaynaklar toplanıp tekil maç sayısı yapılmaz.
 Fikstür evreni, tarihsel Nesine oran kapsamı, oyuncu ve xG eksikleri için ek çalışma gerekir.
 Yeni iş akışı `nesine-2020-coverage` yerel mevcut verilerle salt okunur çalışır; henüz sonucu doğrulanmadı.
+
+
+### İlk Nesine envanteri — Actions #2
+
+[Envanter sonucu](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49259277535) başarılı.
+İlk normalizasyonla 160 gözlenen, 99 yapılandırılmış, birleşimde 207 lig etiketi; 27 gözlenen
+etiket için yerel aday satırları, 133 için henüz eşleme yok. 8525 satır ayrıştırma hatası sayıldı;
+nedenleri ayrıca incelenmeli, bunlar tekil maç sayısı değildir.
+İlk normalizasyon virgülden sonraki grup bilgisini atıyordu. Yeni sürüm grup/aşamayı korur,
+haftalık bahis etiketlerini maç envanterinden çıkarır, yerel yarışma kataloğuna dayalı 54 yeni
+açık eşleme adayı ekler. Adaylar resmi kimlik veya tam sezon kapsamı doğrulaması değildir;
+özellikle playoff adayları ana lig verisine işaret eder, ayrı playoff kapsamı kanıtlamaz.
+Yeni sayımlar henüz doğrulanmadı. Üretim veya veri arşivi değişmedi.
