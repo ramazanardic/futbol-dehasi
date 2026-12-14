@@ -68,3 +68,14 @@ Kullanım koşulu: https://www.football-data.co.uk/data.php — kişisel araşt�
 Sabit 8–12 ardışık maçlık tüm-saha (ev/deplasman birleşik) geçmiş; eksik ölçüm diziyi keser. Eski 24 saha-spesifik gözlem kuralının kapsadığı maçlar ayrıca sayılır. %15 karışım ve aynı xG dizisinin basit ortalaması, önceki gol-TimesFM ve temel motor aynı maçta karşılaştırılır. Güncel maçın xG'si giriş değildir. Maç kimliği/tarih/skor çakışmaları dışarıda kalır. Değerlendirme zaten görülmüş 2026 sonbahar dönemidir; kör test veya üretim onayı değildir. Tarih bilgisi yayın saatini garanti etmez.
 
 Kapanış kıyası: Betfair ve Pinnacle ayrı kaynaklar. Betfair'de sabit %15 gol deneyinde maç sonucu ve çoğu gol çizgisinde iyileşme görülmedi; üretim ağırlığı 0. Yeni xG deneyi de bu kararı kendiliğinden değiştirmez.
+
+
+## İleri kayıt protokolü v1 — 14 Aralık 2026
+
+- Araştırma dalındaki `timesfm-forward` işi, çalıştırıldığı anda ana dalın yalnız gerekli veri dosyalarını ayrı bir checkout ile okur. Ana dala veya üretim defterine yazmaz.
+- 22 doğrulanmış erkek lig kodu; yalnız gelecekteki 2–36 saat aralığındaki tekil fikstürler. Fikstür kaydı en fazla 24 saat eski olabilir. Geçmiş gol/xG girdileri kayıt gününden kesinlikle önceki günlerle sınırlıdır. Gol referansı dört temel modelin yeniden fit edilmesidir; tam üretim motoru değildir.
+- Önceden sabit %15 karışım: gol TimesFM ve eşlenik basit ortalama; varsa ayrı Football-Data xG TimesFM ve aynı xG dizisinin basit ortalaması. Kaynak xG yayın saati bilinmiyor; snapshot'taki verilerle sınırlı, eğitim/indirme yok.
+- Tahminler maç sonucu içermez. Checkpoint, kod ve veri commit SHA, girdi hash'leri, kayıt saati, maç başlama saati ve olasılıklar Actions artifact'ında saklanır. Daha önceki artifact'lar üzerine yazılmaz. Sonraki koşuda yalnız GitHub sunucu oluşturma zamanı maçtan en az iki saat önce olan, digest'i ve run kimliği doğrulanan kayıtlar kabul edilir. İlk geçerli kayıt esas alınır. Artifact silinebilir/süresi dolabilir; mutlak değişmezlik iddiası yoktur.
+- Sonuçlar mevcut ileri kayıt defterinden, tam lig/takım/saat eşleşmesi ve doğrulanmış 90 dakika sonucu ile alınır. Uyuşmayan/belirsiz maçlar açık kalır. Aynı maç iki kez sayılmaz. Eksik artifact taraması üretim kararı için kullanılamaz.
+- Önceden belirlenmiş ana ölçüt: xG kolunda 5.5 gol üstü log-loss. En az 500 sonuçlanmış maç, 50 pozitif olay, 10 hafta; hem temel motora hem basit xG kontrolüne karşı eşleştirilmiş haftalık %95 aralığının üst sınırı sıfırdan küçük olmalı. Bu yalnız ileri inceleme eşiğidir, otomatik üretim onayı değildir.
+- İlk koşu branch push ile başlar. Araştırma dalına özel workflow için GitHub cron veya varsayılan dalda elle tetikleme yeteneği varsayılmaz. Sonraki koşular için `.github/workflows/timesfm-forward.yml` veya `research/timesfm-forward-trigger.txt` değişikliğiyle push gerekir; sürekli otomatik tetikleme henüz kurulmamıştır. Artifact saklama süresi 90 gün; süre dolmadan kayıtların korunması gerekir.
