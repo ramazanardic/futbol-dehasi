@@ -1,0 +1,35 @@
+name: ML goal ensemble past-season validation
+on:
+  push:
+    branches: ['research/advanced-ml']
+    paths:
+      - 'scripts/ml_goal_ensemble_shadow.py'
+      - 'tests/test_ml_goal_ensemble_shadow.py'
+      - '.github/workflows/ml-goal-ensemble.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/research/advanced-ml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -c requirements-lock.txt -e . pytest ruff catboost
+      - run: ruff check scripts/ml_goal_ensemble_shadow.py tests/test_ml_goal_ensemble_shadow.py
+      - run: pytest -q tests/test_ml_goal_ensemble_shadow.py
+      - run: python scripts/ml_goal_ensemble_shadow.py --output /tmp/ml-goal-ensemble.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-goal-ensemble
+          path: /tmp/ml-goal-ensemble.json
+      - run: git diff --exit-code HEAD
