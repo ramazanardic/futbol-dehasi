@@ -152,3 +152,30 @@ def test_global_unmatched_review_uses_identity_not_score(tmp_path):
         "global_pair_within_one_day", "global_pair_within_seven_days",
         "undated_pair_candidate", "pair_seen_other_dates", "pair_not_found_by_normalizer"]
     assert sum(result["counts"]["eng1"].values()) == len(rows)
+
+
+def test_dutch_known_alias_does_not_count_existing_half_as_gap(tmp_path):
+    from nesine_2020_coverage import lower_archive_review
+
+    (tmp_path / "arsiv").mkdir()
+    (tmp_path / "matches.csv").write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n", encoding="utf-8")
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write("yarisma,tarih,durum,ev,dep,hg,ag,iy_ev,iy_dep\n"
+                     "espn/ned.2,2024-01-01,FT,Jong AZ,Telstar,2,1,,\n"
+                     "europe/netherlands/nl2,2024-01-01,FT,AZ Alkmaar J,Telstar,2,1,1,0\n"
+                     "espn/ned.2,2024-01-02,FT,Excelsior,Telstar,2,1,,\n"
+                     "europe/netherlands/nl2,2024-01-02,FT,SBV Excelsior,Telstar,2,2,1,0\n"
+                     "espn/ned.2,2024-01-03,FT,Jong AZ,Telstar,2,1,,\n"
+                     "europe/netherlands/nl2,2024-01-03,FT,AZ Alkmaar,Telstar,2,1,1,0\n")
+    records = {"holland2": {
+        ("2024-01-01", "jong az", "telstar"): {((2, 1), (1, 0))},
+        ("2024-01-02", "excelsior", "telstar"): {((2, 1), (1, 0))},
+        ("2024-01-03", "jong az", "telstar"): {((2, 1), (1, 0))},
+    }}
+    candidates = []
+    result = lower_archive_review(records, tmp_path, candidates)["holland2"]
+    assert result["known_alias_half_already_present"] == 1
+    assert result["exact_full_time_conflict"] == 1
+    assert result["exact_missing_archive_half"] == 1
+    assert len(candidates) == 1 and candidates[0]["source_date"] == "2024-01-03"
