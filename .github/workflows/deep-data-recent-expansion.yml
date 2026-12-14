@@ -82,8 +82,13 @@ jobs:
               codes = {code for code, name in comps if isinstance(code, str) and code.strip()
                        and isinstance(name, str) and name.strip()}
               print("Split competition metadata:", comps)
-              if len(codes) != 1 or any(not code or not name for code, name in comps):
-                  raise ValueError("Expected one competition code in allowlisted men's split; review metadata")
+              cup_codes = {"european-cups/champions-league": {"CL", "CLQ"},
+                           "european-cups/europa-league": {"EL", "ELQ"},
+                           "european-cups/conference-league": {"ECL", "ECLQ"}}
+              expected_codes = cup_codes.get(sys.argv[2])
+              if (any(not code or not name for code, name in comps)
+                      or (codes != expected_codes if expected_codes is not None else len(codes) != 1)):
+                  raise ValueError("Unexpected competition codes in allowlisted men's split")
               if any(any(token in name.casefold() for token in ("women", "ladies", "female", "frauen", "feminine", "féminine"))
                      for _, name in comps):
                   raise ValueError("Unexpected competition name")
