@@ -32,7 +32,38 @@ jobs:
       - name: Read existing Nesine snapshots and local archives
         run: |
           python scripts/nesine_2020_coverage.py --charts-csv "$RUNNER_TEMP/football-charts.csv" > "$RUNNER_TEMP/nesine-2020-coverage.json"
-          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["observed_league_labels"] > 0; print(json.dumps(r,ensure_ascii=False,indent=2))' "$RUNNER_TEMP/nesine-2020-coverage.json"
+          python - "$RUNNER_TEMP" <<'PY'
+          import csv, json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          r = json.loads((root / "nesine-2020-coverage.json").read_text())
+          assert r["observed_league_labels"] > 0
+          review = r["football_charts_lower"]["global_unmatched_review"]
+          rows = review.pop("rows")
+          expected = sum(v["no_identity_candidate"] for v in r["football_charts_lower"]["archive_review"].values())
+          assert len(rows) == expected == sum(sum(v.values()) for v in review["counts"].values())
+          assert len({(x["source_competition"],x["source_date"],x["home_normalized"],x["away_normalized"]) for x in rows}) == len(rows)
+          out = root / "unmatched-review"
+          out.mkdir()
+          with (out / "football_charts_unmatched_review.csv").open("w",encoding="utf-8",newline="") as f:
+              if rows:
+                  writer = csv.DictWriter(f,fieldnames=list(rows[0]))
+                  writer.writeheader()
+                  writer.writerows(rows)
+          (out / "README.txt").write_text(
+              "Research candidates only; not verified new matches. Source: Damir Devetak / Football Charts (football-charts.com).\n"
+              "CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\n"
+              "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing\n"
+              "Snapshot 58fb2c95c88635843e68639cad13d20d6f4b315d. Filtered and normalized; diagnostic archive labels added.\n",
+              encoding="utf-8")
+          print(json.dumps(r,ensure_ascii=False,indent=2))
+          PY
+      - name: Retain attributed unmatched candidate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-charts-unmatched-review
+          path: ${{ runner.temp }}/unmatched-review/
+          retention-days: 14
+          if-no-files-found: error
       - name: Remove temporary report
         if: always()
         run: rm -f "$RUNNER_TEMP/nesine-2020-coverage.json" "$RUNNER_TEMP/football-charts.csv"
