@@ -6,7 +6,7 @@ No new network access, no prediction or production writes.
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 import datetime as dt
 import gzip
@@ -18,9 +18,9 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.fixture_scope import excluded, is_women_match
 from quantfoot.markets.league_halves import NESINE_TO_CODES
-from deep_data_audit import _score, _valid_half
+from deep_data_audit import _name, _score, _valid_half
 
 # Explicit provider-key candidates; confirm the competition identity before ingestion.
 # No fuzzy league-name matching, no tier guessing.
@@ -546,6 +546,254 @@ def charts_lower_coverage(path, data=None):
         "Public snapshot only; absence is not proof of no historical data.",
         "Explicit men's lower-tier codes; no cross-source identity or completeness claim.",
         "No data ingestion or prediction."]}
+
+
+def _iter_archive_rows(data, include_primary=True):
+    """Yield normalized metadata dicts from primary and extended archives without women rows."""
+    specs = []
+    if include_primary:
+        specs.append((True, data / "matches.csv",
+                      ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway", "Division")))
+    specs.append((False, data / "arsiv/maclar.csv.gz",
+                  ("tarih", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "yarisma")))
+    for primary, path, cols in specs:
+        opener = open if primary else gzip.open
+        with opener(path, "rt", encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                date, home, away, hg, ag, hh, ha, comp = (row.get(c) or "" for c in cols)
+                if excluded(row) or is_women_match(comp, home, away):
+                    continue
+                played = True if primary else row.get("durum") == "FT"
+                yield {
+                    "primary": primary,
+                    "file": str(path),
+                    "date": date,
+                    "home": home,
+                    "away": away,
+                    "competition": comp,
+                    "hg": hg,
+                    "ag": ag,
+                    "hh": hh,
+                    "ha": ha,
+                    "played": played,
+                    "source": "matches.csv" if primary else (row.get("kaynak") or "unknown"),
+                }
+
+
+def review_remaining_half_gaps(candidates, data):
+    """Classify unmatched missing-half candidates across primary and extended archives."""
+    from quantfoot.data.arsiv import team_key
+
+    wanted = defaultdict(set)
+    for row in candidates:
+        pair = (team_key(row["home_normalized"]), team_key(row["away_normalized"]))
+        if all(pair) and pair[0] != pair[1]:
+            wanted[pair].add(dt.date.fromisoformat(row["source_date"]))
+    hits = defaultdict(list)
+    for row in _iter_archive_rows(data, include_primary=True):
+        pair = (team_key(row["home"]), team_key(row["away"]))
+        if pair not in wanted:
+            continue
+        try:
+            day = dt.date.fromisoformat(row["date"])
+        except ValueError:
+            continue
+        ft = _score(row["hg"], row["ag"]) if row["played"] else None
+        ht = _score(row["hh"], row["ha"])
+        if ft is None or not _valid_half(ht, ft):
+            ht = None
+        for target in wanted[pair]:
+            if abs((day - target).days) <= 1:
+                hits[(target, pair)].append({
+                    "file": row["file"],
+                    "date": row["date"],
+                    "home": row["home"],
+                    "away": row["away"],
+                    "competition": row["competition"],
+                    "ft": ft,
+                    "ht": ht,
+                    "raw_half": [row["hh"], row["ha"]],
+                })
+    counts = defaultdict(Counter)
+    details, ft_conflicts = [], []
+    for row in candidates:
+        code = row["source_competition"]
+        day = dt.date.fromisoformat(row["source_date"])
+        pair = (team_key(row["home_normalized"]), team_key(row["away_normalized"]))
+        old = hits[(day, pair)] if all(pair) and pair[0] != pair[1] else []
+        division, extended = CHARTS_ARCHIVE[code]
+        ft = (row["ft_home"], row["ft_away"])
+        ht = (row["ht_home"], row["ht_away"])
+        same = [x for x in old if x["date"] == day.isoformat() and
+                (x["competition"] in extended or (division and x["competition"] == division))]
+        if any(x["ft"] != ft for x in same):
+            status = "same_day_mapped_ft_conflict"
+        elif any(x["ht"] is not None and x["ht"] != ht for x in same):
+            status = "same_day_mapped_ht_conflict"
+        elif any(x["ht"] == ht for x in same):
+            status = "same_day_mapped_alias_has_half"
+        elif len(old) == 1 and len(same) == 1 and not any(v.strip() for v in same[0]["raw_half"]):
+            status = ("single_blank_archive_row_zero_zero"
+                      if ft == (0, 0) and ht == (0, 0) else "single_blank_archive_row_nonzero_ft")
+        elif same:
+            status = "multiple_or_partial_archive_rows"
+        else:
+            status = "identity_requires_review"
+        counts[code][status] += 1
+        entry = {**row, "review_status": status, "archive_hits": old}
+        details.append(entry)
+        if status == "same_day_mapped_ft_conflict":
+            ft_conflicts.append({
+                "source_competition": code,
+                "source_date": row["source_date"],
+                "home_normalized": row["home_normalized"],
+                "away_normalized": row["away_normalized"],
+                "source_ft": list(ft),
+                "source_ht": list(ht),
+                "archive_hits": same,
+            })
+    return {
+        "total": len(candidates),
+        "counts": {k: dict(v) for k, v in sorted(counts.items())},
+        "ft_conflicts": ft_conflicts,
+        "candidates": details,
+        "source": "Damir Devetak / Football Charts, CC BY 4.0; see candidate source URLs.",
+        "limits": "Diagnostic normalization only, not a verified identity or a repair. No archive writes.",
+    }
+
+
+def zero_zero_blank_half_inventory(data, since=dt.date(2020, 1, 1)):
+    """Count completed FT=0-0 men's archive rows by source and halftime completeness."""
+    by_source = defaultdict(lambda: {"has_valid_zero_half": 0, "blank_half": 0, "partial_or_invalid_half": 0})
+    totals = {"has_valid_zero_half": 0, "blank_half": 0, "partial_or_invalid_half": 0}
+    for row in _iter_archive_rows(data, include_primary=True):
+        if not row["played"]:
+            continue
+        try:
+            day = dt.date.fromisoformat(row["date"])
+        except ValueError:
+            continue
+        if day < since:
+            continue
+        if _score(row["hg"], row["ag"]) != (0, 0):
+            continue
+        if _score(row["hh"], row["ha"]) == (0, 0):
+            bucket = "has_valid_zero_half"
+        elif not row["hh"].strip() and not row["ha"].strip():
+            bucket = "blank_half"
+        else:
+            bucket = "partial_or_invalid_half"
+        by_source[row["source"]][bucket] += 1
+        totals[bucket] += 1
+    return {
+        "since": since.isoformat(),
+        "by_source": dict(sorted(by_source.items())),
+        "totals": totals,
+        "limitations": [
+            "Read-only diagnostic count of completed FT=0-0 men's rows; no archive writes.",
+            "Separate archive sources are not deduplicated across files.",
+        ],
+    }
+
+
+def review_staged_serie_c(csv_path, data):
+    """Compare staged CC0 Serie C 2024/25 rows against extended archive without score-based IDs."""
+    from quantfoot.data.arsiv import team_key
+
+    comp_map = {
+        "Serie C A": "italy/3-seriec_a",
+        "Serie C B": "italy/3-seriec_b",
+        "Serie C C": "italy/3-seriec_c",
+    }
+    staged = []
+    seen = set()
+    with csv_path.open("rt", encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            assert row["license"] == "CC0-1.0"
+            comp = row["competition"]
+            assert comp in comp_map
+            dt.date.fromisoformat(row["date"])
+            ft = _score(row["ft_home"], row["ft_away"])
+            ht = _score(row["ht_home"], row["ht_away"])
+            assert ft is not None and (ht is None or _valid_half(ht, ft))
+            key = (comp, row["date"], _name(row["home"]), _name(row["away"]))
+            assert key not in seen
+            seen.add(key)
+            staged.append((row, ft, ht))
+    target_comps = set(comp_map.values())
+    index = defaultdict(list)
+    for row in _iter_archive_rows(data, include_primary=False):
+        if not row["played"] or row["competition"] not in target_comps:
+            continue
+        pair = (team_key(row["home"]), team_key(row["away"]))
+        if not all(pair) or pair[0] == pair[1]:
+            continue
+        ft = _score(row["hg"], row["ag"])
+        ht = _score(row["hh"], row["ha"])
+        if ft is None or not _valid_half(ht, ft):
+            ht = None
+        index[(row["competition"], row["date"], pair[0], pair[1])].append({
+            "date": row["date"],
+            "home": row["home"],
+            "away": row["away"],
+            "ft": ft,
+            "ht": ht,
+            "raw_half": [row["hh"], row["ha"]],
+            "source": row["source"],
+        })
+    fields = ("source_rows", "both_scores_agree", "zero_zero_both_blank_ht",
+              "source_half_missing_nonzero_ft", "archive_missing_half_candidate",
+              "ft_conflict", "ht_conflict", "no_same_day_pair", "ambiguous_archive_rows")
+    by_group = {comp: dict.fromkeys(fields, 0) for comp in sorted(comp_map)}
+    totals = dict.fromkeys(fields, 0)
+    issues = []
+    for row, ft, ht in staged:
+        comp = row["competition"]
+        pair = (team_key(row["home"]), team_key(row["away"]))
+        arch_rows = index.get((comp_map[comp], row["date"], pair[0], pair[1]), []) if all(pair) else []
+        if not arch_rows:
+            status = "no_same_day_pair"
+        elif len(arch_rows) > 1 or any(x["ft"] is None for x in arch_rows):
+            status = "ambiguous_archive_rows"
+        else:
+            arch = arch_rows[0]
+            if arch["ft"] != ft:
+                status = "ft_conflict"
+            elif ht is None:
+                status = ("zero_zero_both_blank_ht"
+                          if ft == (0, 0) and arch["ht"] is None and not any(v.strip() for v in arch["raw_half"])
+                          else "source_half_missing_nonzero_ft")
+            elif arch["ht"] == ht:
+                status = "both_scores_agree"
+            elif arch["ht"] is None and not any(v.strip() for v in arch["raw_half"]):
+                status = "archive_missing_half_candidate"
+            else:
+                status = "ht_conflict"
+        by_group[comp]["source_rows"] += 1
+        totals["source_rows"] += 1
+        by_group[comp][status] += 1
+        totals[status] += 1
+        if status in ("archive_missing_half_candidate", "ft_conflict", "ht_conflict", "ambiguous_archive_rows"):
+            issues.append({
+                "competition": comp,
+                "date": row["date"],
+                "home": row["home"],
+                "away": row["away"],
+                "source_ft": list(ft),
+                "source_ht": list(ht) if ht is not None else None,
+                "status": status,
+                "archive_rows": arch_rows,
+            })
+    return {
+        "source": "openfootball/italy CC0-1.0",
+        "by_competition": by_group,
+        "totals": totals,
+        "issues": issues,
+        "limitations": [
+            "Read-only comparison against extended archive only; no archive writes.",
+            "Team normalization is diagnostic and not an official club ID.",
+        ],
+    }
 
 
 def main():

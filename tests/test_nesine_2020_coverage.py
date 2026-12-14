@@ -179,3 +179,125 @@ def test_dutch_known_alias_does_not_count_existing_half_as_gap(tmp_path):
     assert result["exact_full_time_conflict"] == 1
     assert result["exact_missing_archive_half"] == 1
     assert len(candidates) == 1 and candidates[0]["source_date"] == "2024-01-03"
+
+
+def test_review_remaining_half_gaps_separates_zero_zero_nonzero_and_ft_conflicts(tmp_path):
+    from nesine_2020_coverage import review_remaining_half_gaps
+
+    (tmp_path / "arsiv").mkdir()
+    (tmp_path / "matches.csv").write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n",
+        encoding="utf-8",
+    )
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write(
+            "yarisma,tarih,durum,ev,dep,hg,ag,iy_ev,iy_dep\n"
+            "austria/2-liga2,2024-05-20,FT,Alpha,Beta,0,0,,\n"
+            "espn/ned.2,2025-05-09,FT,Gamma,Delta,3,0,,\n"
+            "england/5-nationalleague,2025-11-05,FT,York City,Gateshead FC,2,1,1,0\n"
+            "espn/eng.5,2025-11-05,FT,York City,Gateshead,4,0,,\n"
+            "espn/eng.3,2026-05-09,FT,Epsilon,Zeta,0,1,,\n"
+            "england/3-league1,2026-05-09,FT,Epsilon FC,Zeta FC,0,1,0,0\n"
+            "england/5-nationalleague,2025-12-01,FT,Women Alpha,Women Beta,0,0,,\n"
+            "austria/2-liga2-women,2025-12-02,FT,Eta,Theta,0,0,,\n"
+        )
+    candidates = [
+        {"source_competition": "austria2", "source_date": "2024-05-20",
+         "home_normalized": "alpha", "away_normalized": "beta",
+         "ft_home": 0, "ft_away": 0, "ht_home": 0, "ht_away": 0},
+        {"source_competition": "holland2", "source_date": "2025-05-09",
+         "home_normalized": "gamma", "away_normalized": "delta",
+         "ft_home": 3, "ft_away": 0, "ht_home": 2, "ht_away": 0},
+        {"source_competition": "national", "source_date": "2025-11-05",
+         "home_normalized": "york city", "away_normalized": "gateshead",
+         "ft_home": 4, "ft_away": 0, "ht_home": 3, "ht_away": 0},
+        {"source_competition": "eng1", "source_date": "2026-05-09",
+         "home_normalized": "epsilon", "away_normalized": "zeta",
+         "ft_home": 0, "ft_away": 1, "ht_home": 0, "ht_away": 0},
+        {"source_competition": "austria2", "source_date": "2025-12-02",
+         "home_normalized": "eta", "away_normalized": "theta",
+         "ft_home": 0, "ft_away": 0, "ht_home": 0, "ht_away": 0},
+    ]
+    result = review_remaining_half_gaps(candidates, tmp_path)
+    assert result["total"] == 5
+    assert result["counts"] == {
+        "austria2": {"identity_requires_review": 1, "single_blank_archive_row_zero_zero": 1},
+        "eng1": {"same_day_mapped_alias_has_half": 1},
+        "holland2": {"single_blank_archive_row_nonzero_ft": 1},
+        "national": {"same_day_mapped_ft_conflict": 1},
+    }
+    assert len(result["ft_conflicts"]) == 1
+    assert result["ft_conflicts"][0]["source_date"] == "2025-11-05"
+
+
+def test_zero_zero_blank_half_inventory_excludes_women_and_non_ft(tmp_path):
+    from nesine_2020_coverage import zero_zero_blank_half_inventory
+
+    (tmp_path / "arsiv").mkdir()
+    (tmp_path / "matches.csv").write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n"
+        "T1,2019-12-31,Old,Team,0,0,,\n"
+        "T1,2024-01-01,Alpha,Beta,0,0,,\n"
+        "T1,2024-01-02,Gamma,Delta,0,0,0,0\n"
+        "T1,2024-01-03,Epsilon,Zeta,0,0,1,0\n"
+        "T1,2024-01-04,Eta,Theta,1,0,0,0\n",
+        encoding="utf-8",
+    )
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write(
+            "yarisma,tarih,durum,ev,dep,hg,ag,iy_ev,iy_dep,kaynak\n"
+            "england/1-premierleague,2024-02-01,FT,A,B,0,0,,,openfootball\n"
+            "england/1-premierleague,2024-02-02,FT,C,D,0,0,0,0,openfootball\n"
+            "england/1-premierleague,2024-02-03,AET,E,F,0,0,,,openfootball\n"
+            "england/women-superleague,2024-02-04,FT,W1,W2,0,0,,,openfootball\n"
+            "espn/eng.1,2024-02-05,FT,G,H,0,0,0,,espn\n"
+        )
+    result = zero_zero_blank_half_inventory(tmp_path, dt.date(2020, 1, 1))
+    assert result["by_source"] == {
+        "espn": {"has_valid_zero_half": 0, "blank_half": 0, "partial_or_invalid_half": 1},
+        "matches.csv": {"has_valid_zero_half": 1, "blank_half": 1, "partial_or_invalid_half": 1},
+        "openfootball": {"has_valid_zero_half": 1, "blank_half": 1, "partial_or_invalid_half": 0},
+    }
+    assert result["totals"] == {
+        "has_valid_zero_half": 2,
+        "blank_half": 2,
+        "partial_or_invalid_half": 2,
+    }
+
+
+def test_review_staged_serie_c_counts_agreement_zero_zero_and_conflicts(tmp_path):
+    from nesine_2020_coverage import review_staged_serie_c
+
+    (tmp_path / "arsiv").mkdir()
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write(
+            "yarisma,tarih,durum,ev,dep,hg,ag,iy_ev,iy_dep,kaynak\n"
+            "italy/3-seriec_a,2024-08-23,FT,Feralpisalò,Novara Calcio,0,0,,,openfootball\n"
+            "italy/3-seriec_b,2024-08-23,FT,SPAL 2013 Ferrara,Ascoli Calcio,2,2,0,1,openfootball\n"
+            "italy/3-seriec_b,2024-08-24,FT,Ternana Calcio,Pescara,1,2,,,openfootball\n"
+            "italy/3-seriec_c,2024-08-25,FT,Catania,Benevento,1,0,0,0,openfootball\n"
+        )
+    csv_path = tmp_path / "serie_c.csv"
+    csv_path.write_text(
+        "date,season,competition,home,away,ft_home,ft_away,ht_home,ht_away,source_url,source_blob_sha,license\n"
+        "2024-08-23,2024-25,Serie C A,Feralpisalò,Novara Calcio,0,0,,,u,s,CC0-1.0\n"
+        "2024-08-23,2024-25,Serie C B,SPAL 2013 Ferrara,Ascoli Calcio,2,2,0,1,u,s,CC0-1.0\n"
+        "2024-08-24,2024-25,Serie C B,Ternana Calcio,Pescara,1,2,0,1,u,s,CC0-1.0\n"
+        "2024-08-25,2024-25,Serie C C,Catania,Benevento,2,0,1,0,u,s,CC0-1.0\n"
+        "2024-08-26,2024-25,Serie C C,Latina,Casertana,1,1,0,0,u,s,CC0-1.0\n",
+        encoding="utf-8",
+    )
+    result = review_staged_serie_c(csv_path, tmp_path)
+    assert result["totals"] == {
+        "source_rows": 5,
+        "both_scores_agree": 1,
+        "zero_zero_both_blank_ht": 1,
+        "source_half_missing_nonzero_ft": 0,
+        "archive_missing_half_candidate": 1,
+        "ft_conflict": 1,
+        "ht_conflict": 0,
+        "no_same_day_pair": 1,
+        "ambiguous_archive_rows": 0,
+    }
+    assert len(result["issues"]) == 2
+    assert {x["status"] for x in result["issues"]} == {"archive_missing_half_candidate", "ft_conflict"}
