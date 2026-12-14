@@ -22,7 +22,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 from quantfoot.data.fixture_scope import excluded  # noqa: E402
 from quantfoot.evaluation import nesine_kayit as NK  # noqa: E402
 from quantfoot.markets.market_book import build_market_book, flatten_nesine_goals  # noqa: E402
-from quantfoot.markets.nesine_deger import extended_markets, half_markets, parse_prebulten  # noqa: E402
+from quantfoot.markets.nesine_deger import extended_markets, half_markets  # noqa: E402
 
 
 FAMILIES = (
