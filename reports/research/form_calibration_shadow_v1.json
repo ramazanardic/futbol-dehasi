@@ -1,0 +1,180 @@
+{
+  "scope": "Frozen shrink_12 score-grid calibration; 22 allowed male leagues; no odds.",
+  "train_matches": 7516,
+  "validation_matches": 7528,
+  "test_matches": 2966,
+  "validation": {
+    "raw": {
+      "theta": [],
+      "objective": 0.8069369862583464
+    },
+    "temperature": {
+      "theta": [
+        0.08694272459164437
+      ],
+      "objective": 0.8060125938538164
+    },
+    "goal_scale": {
+      "theta": [
+        0.011694799364922863
+      ],
+      "objective": 0.8066561431381709
+    },
+    "separate_goal_scale": {
+      "theta": [
+        0.024618289503875797,
+        -0.0035028239268036047
+      ],
+      "objective": 0.8066010331096635
+    },
+    "scale_temperature": {
+      "theta": [
+        -0.04539397168003932,
+        0.17520814494563008
+      ],
+      "objective": 0.806019627558965
+    }
+  },
+  "selected": "temperature",
+  "refit_theta": [
+    0.1047253255684563
+  ],
+  "baseline_objective": 0.7954203409707956,
+  "candidate_objective": 0.7940522505448903,
+  "families": {
+    "MS": {
+      "baseline_logloss": 1.020057264626707,
+      "candidate_logloss": 1.0196767129294684,
+      "delta_logloss": -0.0003805516972384867,
+      "baseline_brier": 0.6107181189872944,
+      "candidate_brier": 0.6105559444262512,
+      "baseline_ece": 0.017485159724538193,
+      "candidate_ece": 0.01707087152974882,
+      "weekly_ci95_delta": [
+        -0.001372696440399275,
+        0.0006441260533936267
+      ]
+    },
+    "O0.5": {
+      "baseline_logloss": 0.2137126040524347,
+      "candidate_logloss": 0.21274504679336545,
+      "delta_logloss": -0.0009675572590692211,
+      "baseline_brier": 0.10508807855547755,
+      "candidate_brier": 0.10465423155140055,
+      "baseline_ece": 0.01709544373109113,
+      "candidate_ece": 0.014645495580046129,
+      "weekly_ci95_delta": [
+        -0.0013661865127217554,
+        -0.0005357738016777831
+      ]
+    },
+    "O1.5": {
+      "baseline_logloss": 0.5189567795674082,
+      "candidate_logloss": 0.5170520562007432,
+      "delta_logloss": -0.0019047233666649045,
+      "baseline_brier": 0.3363579472399186,
+      "candidate_brier": 0.3346550157035085,
+      "baseline_ece": 0.031580831228960576,
+      "candidate_ece": 0.02660872020083535,
+      "weekly_ci95_delta": [
+        -0.0027473228649369445,
+        -0.0010498984519867057
+      ]
+    },
+    "O2.5": {
+      "baseline_logloss": 0.6810105178678784,
+      "candidate_logloss": 0.6784053938387653,
+      "delta_logloss": -0.002605124029113155,
+      "baseline_brier": 0.4874292255736951,
+      "candidate_brier": 0.48499139699491534,
+      "baseline_ece": 0.04183982399965111,
+      "candidate_ece": 0.036929844653648417,
+      "weekly_ci95_delta": [
+        -0.004273427656560138,
+        -0.000845588942562555
+      ]
+    },
+    "O3.5": {
+      "baseline_logloss": 0.6338308058978768,
+      "candidate_logloss": 0.6323434321481188,
+      "delta_logloss": -0.001487373749758037,
+      "baseline_brier": 0.4411676513141456,
+      "candidate_brier": 0.4408226343283043,
+      "baseline_ece": 0.03677654394421953,
+      "candidate_ece": 0.040747881769084345,
+      "weekly_ci95_delta": [
+        -0.0038211223914106983,
+        0.0009284137812999244
+      ]
+    },
+    "O4.5": {
+      "baseline_logloss": 0.45479621575292195,
+      "candidate_logloss": 0.4551722528768363,
+      "delta_logloss": 0.00037603712391443396,
+      "baseline_brier": 0.2814403942937711,
+      "candidate_brier": 0.28290723748581925,
+      "baseline_ece": 0.029101887996982934,
+      "candidate_ece": 0.032677194173466304,
+      "weekly_ci95_delta": [
+        -0.0022532836177897963,
+        0.0027911448233640655
+      ]
+    },
+    "O5.5": {
+      "baseline_logloss": 0.266618193701413,
+      "candidate_logloss": 0.26822248292987433,
+      "delta_logloss": 0.0016042892284613794,
+      "baseline_brier": 0.14153045934437075,
+      "candidate_brier": 0.14268892091095708,
+      "baseline_ece": 0.016160867239333004,
+      "candidate_ece": 0.020271903727993822,
+      "weekly_ci95_delta": [
+        -0.001160736542943405,
+        0.004088330369752059
+      ]
+    },
+    "BTTS": {
+      "baseline_logloss": 0.6851932404178018,
+      "candidate_logloss": 0.6840746448664369,
+      "delta_logloss": -0.0011185955513650584,
+      "baseline_brier": 0.49146193440274555,
+      "candidate_brier": 0.49051168998261424,
+      "baseline_ece": 0.02829185413262954,
+      "candidate_ece": 0.02366368257432085,
+      "weekly_ci95_delta": [
+        -0.0016430050007589948,
+        -0.0005952942053565351
+      ]
+    },
+    "HomeO1.5": {
+      "baseline_logloss": 0.6701350818375628,
+      "candidate_logloss": 0.6684137549731728,
+      "delta_logloss": -0.0017213268643900572,
+      "baseline_brier": 0.47662984600143055,
+      "candidate_brier": 0.47533489232697657,
+      "baseline_ece": 0.02753780136631723,
+      "candidate_ece": 0.01488173054634742,
+      "weekly_ci95_delta": [
+        -0.0033380223662716362,
+        -0.0004094987639109258
+      ]
+    },
+    "AwayO1.5": {
+      "baseline_logloss": 0.6374691117251682,
+      "candidate_logloss": 0.6373985758288145,
+      "delta_logloss": -0.00007053589635370212,
+      "baseline_brier": 0.44555104449401545,
+      "candidate_brier": 0.4458221133848594,
+      "baseline_ece": 0.02966956606186824,
+      "candidate_ece": 0.024713182650825206,
+      "weekly_ci95_delta": [
+        -0.0015689158158487533,
+        0.0012319702698558562
+      ]
+    }
+  },
+  "limits": "Retrospective diagnostics on previously examined seasons. Fixed 10-bin macro ECE, exploratory weekly intervals. Brier uses sum across outcome classes. No automatic promotion.",
+  "source_run": 49308985229,
+  "source_commit": "faf6bba27666f21b3aef6e9934c3fc2fec9e7d80",
+  "decision": "Research candidate only: aggregate improvement but high-goal regression. No production promotion."
+}
