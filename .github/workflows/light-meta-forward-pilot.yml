@@ -29,7 +29,7 @@ jobs:
       MKL_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
       PYTHONPATH: scripts
-      FROZEN_CODE: 9856fd7405256b4d88a81a234db5abff7aca27
+      FROZEN_CODE: 9856fd7405256b4d88a81a234db5abffab7aca27
     steps:
       - uses: actions/checkout@v7
         with:
