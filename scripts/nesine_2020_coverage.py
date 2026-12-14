@@ -296,12 +296,84 @@ def inventory(data, since=dt.date(2020, 1, 1)):
                             "No injury/player/xG/event completeness or historical Nesine odds claim."]}
 
 
+
+# Source codes published in Football Charts' lower-league catalogue.
+# A group-specific source is not evidence of the whole parent league.
+CHARTS_LOWER = {
+    "austria2": "Austria", "belgium2": "Belgium", "czech2": "Czech Republic",
+    "eng1": "England", "eng2": "England", "national": "England",
+    "north": "England", "south": "England", "france3": "France",
+    "germany-north": "Germany", "greece2": "Greece", "hungary2": "Hungary",
+    "italy3a": "Italy", "italy3b": "Italy", "japan2": "Japan",
+    "holland2": "Netherlands", "holland3": "Netherlands", "poland2": "Poland",
+    "portugal2": "Portugal", "saudi2": "Saudi Arabia", "scot1": "Scotland",
+    "scot2": "Scotland", "slovakia2": "Slovakia", "korea2": "South Korea",
+    "primera1": "Spain", "primera2": "Spain", "segunda1": "Spain",
+    "segunda2": "Spain", "segunda3": "Spain", "segunda4": "Spain",
+    "segunda5": "Spain", "swiss2": "Switzerland", "turkey2": "Turkey",
+}
+
+
+def charts_lower_coverage(path):
+    """Read-only scope of the pinned public CSV, not the paid API's full history."""
+    records = defaultdict(lambda: defaultdict(set))
+    rejected = defaultdict(int)
+    with path.open("rt", encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            code = row["league"]
+            if code not in CHARTS_LOWER:
+                continue
+            if row["country"] != CHARTS_LOWER[code]:
+                rejected[code] += 1
+                continue
+            try:
+                day = dt.date.fromisoformat(row["match_date"])
+            except (ValueError, TypeError):
+                rejected[code] += 1
+                continue
+            if day < dt.date(2020, 1, 1):
+                continue
+            ft = _score(row["home_goals"], row["away_goals"])
+            parts = row["ft_result"].split(":")
+            home, away = row["home_team"].strip().casefold(), row["away_team"].strip().casefold()
+            if ft is None or len(parts) != 2 or _score(*parts) != ft or not home or not away or home == away:
+                rejected[code] += 1
+                continue
+            parts = row["ht_result"].split(":")
+            ht = _score(*parts) if len(parts) == 2 else None
+            if not _valid_half(ht, ft):
+                ht = None
+            records[code][(day.isoformat(), home, away)].add((ft, ht))
+    result = {}
+    for code in sorted(CHARTS_LOWER):
+        years = defaultdict(lambda: {"consistent_score_fixtures": 0, "valid_half_fixtures": 0,
+                                     "conflicting_score_or_half_fixtures": 0})
+        for (day, _, _), scores in records[code].items():
+            counts = years[day[:4]]
+            if len(scores) != 1:
+                counts["conflicting_score_or_half_fixtures"] += 1
+                continue
+            _, ht = next(iter(scores))
+            counts["consistent_score_fixtures"] += 1
+            counts["valid_half_fixtures"] += int(ht is not None)
+        result[code] = {"country": CHARTS_LOWER[code], "years": dict(years),
+                        "rejected_rows": rejected[code]}
+    return {"competitions": result, "limitations": [
+        "Public snapshot only; absence is not proof of no historical data.",
+        "Explicit men's lower-tier codes; no cross-source identity or completeness claim.",
+        "No data ingestion or prediction."]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
     parser.add_argument("--since", type=dt.date.fromisoformat, default=dt.date(2020, 1, 1))
+    parser.add_argument("--charts-csv", type=Path, help="Pinned public Football Charts snapshot")
     args = parser.parse_args()
-    print(json.dumps(inventory(args.data, args.since), ensure_ascii=False, indent=2))
+    result = inventory(args.data, args.since)
+    if args.charts_csv is not None:
+        result["football_charts_lower"] = charts_lower_coverage(args.charts_csv)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
