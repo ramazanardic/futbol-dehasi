@@ -170,10 +170,13 @@ class Ledger:
         # Identical fixture, different feed spellings. Never infer identity from a score alone.
         from quantfoot.data.fixture_identity import fixture_key
 
+        from quantfoot.data.livescore_pairs import PAIRS
+
         events = defaultdict(set)
         for row in self.read("sonuclar"):
-            if row.get("espn_event"):
-                events[row["id"]].add(str(row["espn_event"]))
+            for field in ("espn_event", "livescore_event"):
+                if row.get(field):
+                    events[row["id"]].add((field, str(row[field])))
         groups = defaultdict(list)
         for mid, row in predictions.items():
             if excluded(row):
@@ -182,7 +185,7 @@ class Ledger:
             if not pair or not row.get("kayit_utc") or not row.get("kickoff_utc"):
                 continue
             try:
-                groups[utc(row["kickoff_utc"]), pair].append((utc(row["kayit_utc"]), mid))
+                groups[utc(row["kickoff_utc"]), PAIRS.get(pair, pair)].append((utc(row["kayit_utc"]), mid))
             except (TypeError, ValueError):
                 continue
         for members in groups.values():
@@ -212,7 +215,6 @@ class Ledger:
         blocked = {mid for mid, row in predictions.items() if excluded(row)}
 
         def canonical_rows(kind):
-            seen = set()
             for row in self.read(kind):
                 mid = row.get("id")
                 target = duplicates.get(mid, mid)
@@ -225,12 +227,10 @@ class Ledger:
                     if utc(predictions[mid]["kickoff_utc"]) != utc(predictions[target]["kickoff_utc"]):
                         continue
                     row = {**row, "id": target}
-                if kind == "sonuclar":
-                    if target in seen or row.get("result_conflict") or row.get("ft") is None:
-                        continue
-                    seen.add(target)
                 yield row
-        return [list(canonical_rows(kind)) for kind in kinds]
+
+        return [list(verified_results(canonical_rows(kind), predictions).values())
+                if kind == "sonuclar" else list(canonical_rows(kind)) for kind in kinds]
 
 
 # ------------------------------------------------------------------------------------------------ yardımcılar
@@ -486,13 +486,54 @@ def prematch(rows):
     return first
 
 
+def verified_results(rows, predictions=None):
+    """Exclude conflicting evidence regardless of input order. Keep the raw ledger intact."""
+    valid, blocked = {}, set()
+    events = defaultdict(set)
+
+    def score(v):
+        return isinstance(v, (tuple, list)) and len(v) == 2 and all(type(g) is int and 0 <= g <= 30 for g in v)
+
+    for row in rows:
+        mid = row.get("id")
+        if not isinstance(mid, str) or not mid or excluded(row):
+            continue
+        if row.get("result_conflict"):
+            blocked.add(mid)
+            continue
+        if row.get("durum", "FT") not in ("FT", "AET", "PEN"):
+            continue
+        ft, ht = row.get("ft"), row.get("ht")
+        if not score(ft) or (ht is not None and (not score(ht) or any(a > b for a, b in zip(ht, ft)))):
+            continue
+        try:
+            ko = utc(row["kickoff_utc"])
+            predicted = (predictions or {}).get(mid)
+            if predicted is not None and ko != utc(predicted["kickoff_utc"]):
+                continue
+        except (ValueError, KeyError, TypeError):
+            continue
+        for provider in ("espn_event", "livescore_event"):
+            if row.get(provider):
+                events[provider, str(row[provider])].add(mid)
+        prev = valid.get(mid)
+        if prev is not None:
+            if (ko != utc(prev["kickoff_utc"]) or tuple(ft) != tuple(prev["ft"])
+                    or (ht is not None and prev.get("ht") is not None and tuple(ht) != tuple(prev["ht"]))):
+                blocked.add(mid)
+            if prev.get("ht") is not None or ht is None:
+                continue
+        valid[mid] = row
+    for ids in events.values():
+        if len(ids) > 1:
+            blocked.update(ids)
+    return {mid: row for mid, row in valid.items() if mid not in blocked}
+
+
 def join(tahminler: list[dict], sonuclar: list[dict], fiyatlar: list[dict]) -> list[Joined]:
-    """Tahmin + ilk geçerli sonuç + kapanış fiyatı. Aynı maç için birden çok tahmin satırı varsa ilki geçerlidir."""
+    """Tahmin + çelişkisiz ve saati eşleşen sonuç + kapanış fiyatı. Aynı maç için birden çok tahmin satırı varsa ilki geçerlidir."""
     first = prematch(tahminler)
-    res: dict[str, dict] = {}
-    for s in sonuclar:
-        if s.get("ft") is not None:
-            res.setdefault(s["id"], s)
+    res = verified_results(sonuclar, first)
     closing = closing_prices(fiyatlar, {k: v["kickoff_utc"] for k, v in first.items()})
     return [Joined(t, res[mid], closing.get(mid)) for mid, t in first.items() if mid in res]
 
@@ -560,10 +601,7 @@ def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dic
                  fiyatlar: list[dict]) -> list[dict[str, Any]]:
     """Her seçim (aynı maç-tür-seçim için ilk kayıt) + sonuç + kapanışa göre CLV + 1 birim kâr/zarar."""
     first_t = prematch(tahminler)
-    res: dict[str, dict] = {}
-    for s in sonuclar:
-        if s.get("ft") is not None:
-            res.setdefault(s["id"], s)
+    res = verified_results(sonuclar, first_t)
     closing = closing_prices(fiyatlar, {k: v["kickoff_utc"] for k, v in first_t.items()})
     seen: set[tuple] = set()
     out = []
@@ -652,6 +690,9 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
     secondary = sum(j.sonuc.get("kaynak") == "LiveScore" for j in rows)
     if secondary:
         lines.append(f"LiveScore üzerinden doğrulanan sonuç: {secondary}.")
+    manual = sum(j.sonuc.get("kaynak") == "Çift kaynak" for j in rows)
+    if manual:
+        lines.append(f"İki kaynak bağlantısıyla elle doğrulanan sonuç: {manual}.")
     if n:
         with_ht = sum(1 for j in rows if j.ht is not None)
         lines.append(f"İlk yarı skoru doğrulanan: {with_ht}/{n} (İY, İY/MS ve yarı seçimleri yalnız bunlarda "
@@ -687,10 +728,6 @@ KADRO_GROUPS = (("MS (1X2)", "kapanis", ("MS 1", "MS X", "MS 2")), ("2.5 Alt/Üs
 
 def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
     """İlk 11 güncellemesi: düzeltme uygulanan maçlarda log-loss farkı (sonra − önce; negatif = iyileşme)."""
-    res: dict[str, dict] = {}
-    for x in sonuclar:
-        if x.get("ft") is not None:
-            res.setdefault(x["id"], x)
     first: dict[str, dict] = {}
     excluded = set()
     for k in kadro:
@@ -706,6 +743,7 @@ def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
             continue
         if k["id"] not in first or recorded < utc(first[k["id"]]["kayit_utc"]):
             first[k["id"]] = k
+    res = verified_results(sonuclar, first)
     applied = [k for k in first.values() if k.get("uygulandi")]
     out: dict[str, Any] = {"kayit": len(first), "haric": len(excluded.difference(first)), "uygulanan": len(applied), "gruplar": []}
     for name, field, keys in KADRO_GROUPS:

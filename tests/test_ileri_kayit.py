@@ -560,3 +560,57 @@ def test_secondary_result_is_attached_once_for_unmatched_fixture(tmp_path, monke
     assert S.sonuc(led, now, clock=lambda: now)["sonuc"] == 0
     [row] = led.read("sonuclar")
     assert row["kaynak"] == "LiveScore" and "espn_event" not in row and row["ft"] == [2, 1]
+
+
+def test_result_conflicts_are_order_independent_and_raw_rows_survive(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    [pred] = led.read("tahminler")
+    a = dict(id=pred["id"], kickoff_utc=KO, ft=[2, 1], ht=[1, 1])
+    for b in (dict(a, ft=[3, 1]), dict(a, ht=[0, 0]), dict(a, result_conflict=True)):
+        for rows in ([a, b], [b, a]):
+            assert IK.join([pred], rows, []) == []
+    assert not IK.join([pred], [dict(a, kickoff_utc=IK.iso(T0))], [])
+    assert not IK.join([pred], [dict(a, ht=[4, 1])], [])
+    assert not IK.join([pred], [dict(a, durum="LIVE")], [])
+    assert len(IK.join([pred], [a, a], [])) == 1
+    led.append("sonuclar", [a, dict(a, ft=[3, 1])])
+    assert led.read_canonical("sonuclar") == [[]]
+    assert len(led.read("sonuclar")) == 2
+
+
+def test_regulation_requires_explicit_extra_time_and_penalty_evidence():
+    from quantfoot.data.verified_results import index_day
+    base = dict(Eid="777", Eps="AET", Esd=20261212200000, T1=[{"Nm": "Atlas"}],
+                T2=[{"Nm": "Boreal"}], Tr1="2", Tr2="1", Trh1="0", Trh2="1",
+                Tr1OR="1", Tr2OR="1", Tr1ET="1", Tr2ET="0")
+
+    def index(*events):
+        return list(index_day({"Stages": [{"Events": events and list(events)}]}, T0.date()).values())
+
+    assert index(base)[0]["ft"] == [1, 1]
+    assert not index(dict(base, Tr1ET="0"))
+    assert not index(base, dict(base, Esd=20261212210000))
+    pens = dict(base, Eps="AP", Tr1="1", Tr1ET="0", Trp1="4", Trp2="3")
+    assert index(pens)[0]["ft"] == [1, 1]
+    assert not index(dict(pens, Trp2="4"))
+    assert not index(dict(pens, Tr1OR=None))
+
+
+def test_reviewed_pair_must_be_unique_in_same_slot():
+    from quantfoot.data.verified_results import secondary_targets
+    a = dict(id="a", home="Antalyaspor", away="Manisa Futbol Kulubu", kickoff_utc=KO, kayit_utc=IK.iso(T0))
+    assert secondary_targets([a])["a"][1] == ("antalyaspor", "manisa")
+    assert not secondary_targets([a, dict(a, id="b", away="Manisa")])
+    assert not IK.verified_results([dict(a, ft=[1, 1], espn_event="22"),
+                                    dict(a, id="b", ft=[1, 1], espn_event="22")])
+
+
+def test_league_from_explicit_bulletin_mapping_only(tmp_path):
+    for name, expected in [("Türkiye Süper Ligi", "T1"), ("Bilinmeyen Lig", None)]:
+        led = IK.Ledger(tmp_path / name)
+        board = _bulten()
+        board[0]["league"] = name
+        S.kaydet(led, _refs(_ref()), T0, board)
+        [pred] = led.read("tahminler")
+        assert pred["lig"] == expected and pred["lig_adi"] == name

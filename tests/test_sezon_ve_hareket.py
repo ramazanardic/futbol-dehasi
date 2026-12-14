@@ -32,7 +32,7 @@ def test_price_round_trip_is_counted_and_kickoff_quote_is_excluded():
 def test_pro_and_half_errors_require_matching_fixture_and_half_score():
     t = dict(id="m", kickoff_utc="2026-12-13T18:00Z", kayit_utc="2026-12-13T12:00Z",
              kapanis={"MS 1": .5, "MS X": .3, "MS 2": .2}, yari={"İY 1": .3, "İY X": .4, "İY 2": .3})
-    s = dict(id="m", ft=[1, 1], ht=None)
+    s = dict(id="m", kickoff_utc=t["kickoff_utc"], ft=[1, 1], ht=None)
     result = motor_hatalari([t], [s], [{**t, "kickoff_utc": "2026-12-13T20:00Z", "pro": t["kapanis"]}])
     assert list(result) == ["Kapanış · MS"]
     assert result["Kapanış · MS"]["kacan_x"] == 1
