@@ -41,3 +41,20 @@ def test_league_groups_and_stages_remain_separate():
     assert league_key("İngiltere Ulusal Lig") != league_key("İngiltere Ulusal Lig, Kuzey")
     assert KEYS[league_key("Almanya Böl. Lig, Batı")] != KEYS[league_key("Almanya Böl. Lig, Kuzey")]
     assert league_key("Tayland 1.Lig") == league_key("Tayland 1. Lig")
+
+
+def test_snapshot_rejections_are_separately_counted(tmp_path):
+    from nesine_2020_coverage import read_snapshots
+
+    row = {"lig": "Türkiye Süper Lig", "home": "Home", "away": "Away", "kod": 1,
+           "ko": "2026-12-14T18:00:00Z", "t": "2026-12-14T10:00:00Z"}
+    rows = [row, dict(row, ko=None), dict(row, t=None), dict(row, ko="bad"),
+            dict(row, t="bad"), dict(row, t="2026-12-14T10:00:00"),
+            dict(row, t=row["ko"]), dict(row, lig="Türkiye Süper Lig Haftalık Bahisler")]
+    (tmp_path / "day.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\nnot-json\n", encoding="utf-8")
+    _, _, diagnostics = read_snapshots(tmp_path)
+    for name in ("accepted_observations", "missing_kickoff", "missing_snapshot_time",
+                 "invalid_kickoff", "invalid_snapshot_time", "naive_timestamp",
+                 "at_or_after_kickoff", "weekly_market", "invalid_json"):
+        assert diagnostics[name] == 1
+    assert sum(diagnostics.values()) == 9
