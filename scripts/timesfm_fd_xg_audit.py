@@ -152,10 +152,10 @@ def main():
     source={"played_rows":len(rows),"xg_rows":len(valid),"first_xg":min(valid,default=None),
             "last_xg":max(valid,default=None),"conflicts":conflicts.get(args.league,0)}
     predictions=read_rows(args.input/f"{args.league}-goals-evaluation.jsonl",False)
-    result=diagnostic(rows,predictions,TimesFMBackend(context=CONTEXT))
+    result=diagnostic(rows,predictions,TimesFMBackend(context=64))
     report={"league":args.league,"source":"football-data.co.uk HxG/AxG (provider/model not specified)",
             "source_coverage":source,"input_files":[f for f in provenance if Path(f["file"]).stem==args.league],
-            "checkpoint":CHECKPOINT,"revision":REVISION,"context":CONTEXT,"minimum":MINIMUM,"weight":.15,
+            "checkpoint":CHECKPOINT,"revision":REVISION,"context":CONTEXT,"backend_context":64,"minimum":MINIMUM,"weight":.15,
             "status":"exploratory_only","caveats":["Existing local snapshot only; no download or data training.",
             "All-venue sequence; fixed weights; same already-viewed evaluation period, not a blind test.",
             "Date-only cutoff, source publication time not certified. No mixing with Understat.",
