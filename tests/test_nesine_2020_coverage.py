@@ -75,3 +75,25 @@ def test_delta_snapshot_restores_metadata_only_for_same_fixture(tmp_path):
     assert diagnostics["missing_identity"] == 2
     assert diagnostics["excluded_scope"] == 2
     assert sum(len(v["fixtures"]) for v in leagues.values()) == 2
+
+
+def test_charts_lower_scope_deduplicates_and_rejects_conflicts(tmp_path):
+    from nesine_2020_coverage import charts_lower_coverage
+    path = tmp_path / "charts.csv"
+    path.write_text(
+        "league,country,match_date,home_team,away_team,home_goals,away_goals,ft_result,ht_result\n"
+        "north,England,2024-01-01,A,B,2,1,2:1,1:0\n"
+        "north,England,2024-01-01,A,B,2,1,2:1,1:0\n"
+        "north,England,2024-01-02,C,D,2,1,2:1,1:0\n"
+        "north,England,2024-01-02,C,D,1,1,1:1,0:0\n"
+        "north,England,2024-01-03,E,F,1,0,1:0,2:0\n"
+        "north,Other,2024-01-04,E,F,1,0,1:0,0:0\n"
+        "north,England,2019-01-01,E,F,1,0,1:0,0:0\n"
+        "unknown,England,2024-01-01,A,B,1,0,1:0,0:0\n",
+        encoding="utf-8",
+    )
+    result = charts_lower_coverage(path)["competitions"]
+    assert result["north"]["years"]["2024"] == {
+        "consistent_score_fixtures": 2, "valid_half_fixtures": 1, "conflicting_score_or_half_fixtures": 1}
+    assert result["north"]["rejected_rows"] == 1
+    assert "unknown" not in result
