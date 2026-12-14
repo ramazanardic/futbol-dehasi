@@ -68,11 +68,11 @@ def goal_events(h1,a1,h2,a2):
             out[20,f"btts_total_{line}"]=(4,kg*2+over)
     for line in (-3,-2,-1,1,2,3):
         out[8,f"home_{line}"]=(3,side(h+line,a))
-    for q in range(-8,9):
+    for q in range(-12,13):
         line=q/4
         out[9,f"home_ah_{line}"]=(5,asian(h-a,line))
         out[9,f"away_ah_{line}"]=(5,asian(a-h,line))
-    for q in range(6,17):
+    for q in range(6,19):
         line=q/4
         out[9,f"asian_over_{line}"]=(5,asian(total,-line))
         out[9,f"asian_under_{line}"]=(5,asian(-total,line))
