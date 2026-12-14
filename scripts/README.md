@@ -41,6 +41,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `ml_count_history_ablation.py`: korner/kart geçmişinin ek katkısını aynı maçlarda ölçer (üretim dışı).
 - `ml_footbayes_shadow.py`: sabit tarihli Bayesian ve GLM skor kıyası; üretim dışı.
 - `ml_footbayes_fit.R`: footBayes MCMC deneyinin izole R çalıştırıcısı.
+- `ml_chronos2_shadow.py`: Chronos-2 maç sıralı geçmiş pilotu, basit hareketli ortalama ve EWMA kontrolleri.
 - `ml_tabpfn_shadow.py`: TabPFN v2 küçük CPU pilotu, eşit bağlamlı kontroller ve lisans sınırı.
 - `ml_tabicl_shadow.py`: TabICLv2 CPU pilotu, eşit bağlamlı lojistik ve CatBoost kontrolü.
 - `ml_season_goal_reference.py`: 2026/27 ortak maçlarda fiyatlı yarı ve fiyat içermeyen adayları karşılaştırır; geçmişe dönük.
