@@ -1,0 +1,50 @@
+name: Advanced ML all-market shadow pilot
+on:
+  push:
+    branches: ['research/advanced-ml']
+    paths:
+      - 'scripts/advanced_ml*.py'
+      - 'tests/test_advanced_ml*.py'
+      - '.github/workflows/advanced-ml-shadow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/research/advanced-ml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pinned base dependencies and research candidate
+        run: |
+          pip install -c requirements-lock.txt -e . pytest ruff catboost
+      - name: Focused tests
+        run: |
+          ruff check scripts/advanced_ml*.py tests/test_advanced_ml*.py
+          pytest -q tests/test_advanced_ml_shadow.py tests/test_advanced_ml_all_markets.py
+      - name: All score-derived option benchmark
+        env:
+          PYTHONPATH: src
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+        run: python scripts/advanced_ml_all_markets.py --output /tmp/advanced-ml/all-goals.json
+      - name: Full-time corner and card option benchmark
+        env:
+          PYTHONPATH: src
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+        run: python scripts/advanced_ml_count_markets.py --output /tmp/advanced-ml/counts.json
+      - name: Upload research reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: advanced-ml-all-market-reports
+          path: /tmp/advanced-ml/
+          if-no-files-found: warn
+      - name: Ensure repository data and production files unchanged
+        if: always()
+        run: git diff --exit-code HEAD
