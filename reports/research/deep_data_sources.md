@@ -236,3 +236,18 @@ skorları otomatik tekilleştirmiyor. Mevcut davranışın değiştirilmesi ayr�
 ESPN 2013/14 için salt okunur karantina simülasyonu eklendi: kohort kapsamı, kaynak uyumu,
 Fjelstul desteği, kalan diğer kesin anahtarlı kayıtların skor uyumu veya boşluğu raporlanır.
 Kohort silinmedi; kesin kaynaktan doğrulanmış düzeltme yazılmadı. Yeni simülasyon sonucu bekleniyor.
+
+
+## Yeni öncelik: 1 Ocak 2020 ve sonrası
+
+Kullanıcının belirlediği öncelik: 2020-01-01 dahil günümüze kadar erkek futbolunda veri kapsamını
+lig, yıl ve alan bazında ölçmek; 2020 öncesi arşiv araştırması ikincil. Eski eğitim verisi silinmez.
+Beş üst lig ilk örnek; Türkiye, diğer erkek ligleri ve uluslararası yarışmalar hedef kapsamıdır,
+henüz denetlendikleri anlamına gelmez.
+
+`coverage_since_2020` takvim yılı bazında kaynakta gözlenen maç sayısını, takım şut/isabetli
+şut/korner/faul/ofsayt/kart, diziliş, dakika ve 22 ilk 11 oyuncusuna ait istatistik kapsamını
+raporlar. Alan veya tablo yokluğu ve gözlenmeyen değerler ayrı gösterilir. Korner/faul için report
+katmanı kullanılır; feed sıfır stub'ları veri sayılmaz. xG gözlenen şut verisi tam şut kapsamı değildir.
+Resmi fikstür evreni, tüm oyuncular/değişiklikler, sakatlık, ceza, oran, npxG/xGOT ve zaman damgalı
+maç önü veri kapsamı ayrı inceleme gerektirir. 2020+ sonuçları henüz doğrulanmadı.
