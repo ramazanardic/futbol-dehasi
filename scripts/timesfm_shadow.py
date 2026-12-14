@@ -16,6 +16,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.evaluation.walk_forward import _online_update
 from quantfoot.models.bivariate_poisson import BivariatePoissonModel
 from quantfoot.models.dynamic_gas_poisson import DynamicGASPoissonModel
 from quantfoot.models.pi_ratings import PiRatingsModel
@@ -84,6 +85,8 @@ def benchmark(obs, league, start, backend, *, context=64, minimum=24):
     history = []
     rows = defaultdict(lambda: defaultdict(list))
     evaluated = eligible = 0
+    positives = defaultdict(int)
+    paired_by_week = defaultdict(lambda: defaultdict(list))
     models = None
     month = None
     for day, group in groupby(obs, key=lambda m: m.date):
@@ -109,17 +112,51 @@ def benchmark(obs, league, start, backend, *, context=64, minimum=24):
                 # Equal series weights, matching TimesFM's attack/defence combination.
                 mean = candidate(fmean([fmean(series[0]), fmean(series[1])]),
                                  fmean([fmean(series[2]), fmean(series[3])]))
+                outcomes = {"btts": int(m.home_goals > 0 and m.away_goals > 0),
+                            **{f"over_{line}": int(m.home_goals + m.away_goals > line) for line in LINES}}
+                for k, v in outcomes.items():
+                    positives[k] += v
+                base_loss = losses(base, m.home_goals, m.away_goals)
+                week = day.isocalendar()[:2]
                 for name, pred in (("baseline", base), ("timesfm", fm), ("rolling_mean", mean),
                                    ("baseline_plus_timesfm", blend(base, fm)),
                                    ("baseline_plus_mean", blend(base, mean))):
                     for metric, value in losses(pred, m.home_goals, m.away_goals).items():
                         rows[name][metric].append(value)
+                        if name in {"baseline_plus_timesfm", "baseline_plus_mean"}:
+                            paired_by_week[name][week, metric].append(value - base_loss[metric])
                 evaluated += 1
         # No result from the current day can enter another forecast of the same day.
+        if models is not None:
+            for m in today:
+                _online_update(models[2], models[3], m)
         history.extend(today)
     summary = {name: {metric: fmean(vals) for metric, vals in metrics.items()} for name, metrics in rows.items()}
+    intervals = {name: block_intervals(values) for name, values in paired_by_week.items()}
     return {"eligible": eligible, "evaluated": evaluated, "missing_history": eligible-evaluated,
-            "coverage": evaluated/eligible if eligible else None, "metrics": summary}
+            "coverage": evaluated/eligible if eligible else None, "metrics": summary,
+            "event_counts": {k: positives[k] for k in ("btts", *(f"over_{line}" for line in LINES))},
+            "paired_week_bootstrap": intervals}
+
+
+def block_intervals(values, *, seed=42):
+    """Paired weekly blocks preserve same-week dependence. No CI below 10 weeks."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    out = {}
+    for metric in sorted({k[1] for k in values}):
+        blocks = [v for (week, name), v in sorted(values.items()) if name == metric]
+        n = len(blocks)
+        if n < 10:
+            out[metric] = {"weeks": n, "ci95": None}
+            continue
+        totals = np.asarray([sum(b) for b in blocks])
+        counts = np.asarray([len(b) for b in blocks])
+        idx = rng.integers(0, n, size=(2000, n))
+        boot = totals[idx].sum(axis=1) / counts[idx].sum(axis=1)
+        out[metric] = {"weeks": n, "mean_delta": float(totals.sum()/counts.sum()),
+                       "ci95": np.quantile(boot, [0.025, 0.975]).tolist()}
+    return out
 
 
 def main():
@@ -147,7 +184,7 @@ def main():
                    "history_start": str(args.history_start), "eval_start": str(args.eval_start),
                    "eval_end_exclusive": str(args.eval_end), "context": args.context,
                    "minimum": args.minimum, "weight": WEIGHT, "target": "goals",
-                   "baseline": "four fundamental models, monthly refit, no market/Elo/lineup"})
+                   "baseline": "four fundamental models, monthly refit, daily GAS/Pi updates, no market/Elo/lineup"})
     if not result["evaluated"]:
         raise RuntimeError("No matched forecasts; extend history")
     args.output.parent.mkdir(parents=True, exist_ok=True)
