@@ -1,0 +1,47 @@
+name: ML footBayes Bayesian pilot
+on:
+  push:
+    branches: ['research/advanced-ml']
+    paths:
+      - 'scripts/ml_footbayes_shadow.py'
+      - 'scripts/ml_footbayes_fit.R'
+      - 'tests/test_ml_footbayes_shadow.py'
+      - '.github/workflows/ml-footbayes-shadow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/research/advanced-ml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -c requirements-lock.txt -e . pytest ruff
+      - run: ruff check scripts/ml_footbayes_shadow.py tests/test_ml_footbayes_shadow.py
+      - run: pytest -q tests/test_ml_footbayes_shadow.py
+      - run: python scripts/ml_footbayes_shadow.py prepare --work /tmp/footbayes
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("cmdstanr","footBayes","jsonlite"),repos=c("https://stan-dev.r-universe.dev","https://cloud.r-project.org"),Ncpus=2)'
+      - run: Rscript -e 'cmdstanr::check_cmdstan_toolchain(); cmdstanr::install_cmdstan(cores=2)'
+      - run: Rscript scripts/ml_footbayes_fit.R /tmp/footbayes
+      - run: python scripts/ml_footbayes_shadow.py evaluate --work /tmp/footbayes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ml-footbayes-shadow
+          path: |
+            /tmp/footbayes/report.json
+            /tmp/footbayes/diagnostics.json
+            /tmp/footbayes/r-environment.txt
+      - run: git diff --exit-code HEAD
