@@ -116,3 +116,13 @@ Yalnız ekleme (eski satırlar bayt bayt aynı); matches.csv'de olan maçlar `ar
 `python scripts/arsiv_kapsam_denetimi.py --baslangic 2020-01-01` ham satır, tarihsiz kayıt,
 çelişkili 90 dakika skoru ve doğrulanabilir ilk yarı kapsamını ayrı raporlar. Dosyaları değiştirmez.
 Eksik ilk yarı skoru 0-0 sayılmaz; 90 dakika modeliyle ilk yarı modelinin örneklem büyüklüğü farklıdır.
+
+## 2020+ ve 2025/26–2026/27 tamamlama ekleri (`arsiv_2020_tamamla.py`, `arsiv_derin_tamamla.py`, `arsiv_2526_2627_tamamla.py`)
+
+| Dosya | İçerik | Kaynak & Lisans / Atıf |
+|---|---|---|
+| `data/xg/fd_xg_maclar.csv.gz` | 2026/27 18 Avrupa ligi gerçek `HxG/AxG` değerleri (Understat yedek katmanı) | football-data.co.uk (`www.football-data.co.uk`) |
+| `data/arsiv/keskin_borsa_2527.csv.gz` | 2025/26–2026/27 Betfair Exchange açılış/kapanış keskin borsa oranları (`BFE*`, `BFEC*`) ve hakem | football-data.co.uk (`www.football-data.co.uk`) |
+| `data/arsiv/gol_dakikalari.csv.gz` | 2020–2026 kulüp gol dakikaları, golcü, asist ve yarı bayrağı | ODC-BY 1.0 `schochastics/football-data`; ODbL OpenLigaDB (`Daten: OpenLigaDB`); ESPN `/summary` (olgusal olaylar) |
+| `data/arsiv/oyuncu_mac_2527.csv.gz` | 2025/26–2026/27 oyuncu maç istatistikleri (gol, asist, şut, faul, kart, kurtarış) | ESPN `/summary` herkese açık uç nokta (olgusal istatistik) |
+| `data/matches.csv` & `data/arsiv/maclar.csv.gz` | 2020+ temizlik/İY/Form/Elo/istatistik ekleri (kadın futbolu kesin dışlanır) | CC BY 4.0 Football Charts, ODC-BY `schochastics`, CC0 `martj42` & `openfootball`, MIT `xgabora` (`EloRatings.csv`), OpenLigaDB, ESPN |

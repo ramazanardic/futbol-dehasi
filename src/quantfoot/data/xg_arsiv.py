@@ -31,6 +31,7 @@ from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[3]
 XG_FILE = ROOT / "data" / "xg" / "understat_maclar.csv.gz"
+FD_XG_FILE = ROOT / "data" / "xg" / "fd_xg_maclar.csv.gz"
 BASE = "https://understat.com"
 UA = "QuantFoot/3.0 (kisisel futbol arastirmasi; github.com/ramazanardic/futbol-dehasi)"
 # Understat lig kodu -> data/matches.csv Division
@@ -38,6 +39,7 @@ LEAGUES: dict[str, str] = {"EPL": "E0", "La_liga": "SP1", "Bundesliga": "D1", "S
                            "Ligue_1": "F1", "RFPL": "RUS"}
 FIRST_SEASON = 2014
 FIELDS = ["tarih", "lig", "sezon", "us_id", "ev", "dep", "hg", "ag", "ev_xg", "dep_xg", "div", "ev_fd", "dep_fd"]
+FD_XG_FIELDS = ["tarih", "div", "sezon", "ev", "dep", "hg", "ag", "ev_xg", "dep_xg", "kaynak"]
 _BLOB = re.compile(r"var\s+(\w+)\s*=\s*JSON\.parse\('((?:[^'\\]|\\.)*)'\)")
 
 
@@ -304,6 +306,32 @@ def read_xg(path: Path | None = None) -> list[dict]:
         return out
 
 
+def read_fd_xg(path: Path | None = None) -> list[dict]:
+    """football-data.co.uk ``HxG/AxG`` arşivini (``data/xg/fd_xg_maclar.csv.gz``) okur."""
+    path = path or FD_XG_FILE
+    if not path.exists():
+        return []
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as fh:
+        out = []
+        for r in csv.DictReader(fh):
+            try:
+                out.append({
+                    "tarih": str(r["tarih"]).strip(),
+                    "div": str(r["div"]).strip(),
+                    "sezon": str(r["sezon"]).strip(),
+                    "ev": str(r["ev"]).strip(),
+                    "dep": str(r["dep"]).strip(),
+                    "hg": int(r["hg"]),
+                    "ag": int(r["ag"]),
+                    "ev_xg": float(r["ev_xg"]),
+                    "dep_xg": float(r["dep_xg"]),
+                    "kaynak": str(r.get("kaynak") or "football-data").strip(),
+                })
+            except (KeyError, TypeError, ValueError):
+                continue
+        return out
+
+
 def write_xg(rows: list[dict], path: Path | None = None) -> None:
     path = path or XG_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -382,6 +410,7 @@ def team_lookup(rows: list[dict]) -> dict[tuple[str, str, str, str], tuple[float
 OPEN_MATCHDAY_DIV = {"ENG_1_premier-league": "E0", "ESP_1_la-liga": "SP1", "ITA_1_serie-a": "I1",
                      "GER_1_bundesliga": "D1", "FRA_1_ligue-1": "F1"}
 _XG_CACHE: dict[str, tuple[float, list[dict]]] = {}
+_FD_XG_CACHE: dict[str, tuple[float, list[dict]]] = {}
 
 
 def _cached_xg(path: Path | None = None) -> list[dict]:
@@ -397,21 +426,65 @@ def _cached_xg(path: Path | None = None) -> list[dict]:
     return hit[1]
 
 
-def real_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | None = None) -> dict[tuple[str, str, str], tuple[float, float]]:
-    """İlk motorun oynanmış maç satırları (date, home, away, ft_home, ft_away) için Understat xG'si.
+def _cached_fd_xg(path: Path | None = None) -> list[dict]:
+    path = path or FD_XG_FILE
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        return []
+    hit = _FD_XG_CACHE.get(str(path))
+    if hit is None or hit[0] != mtime:
+        hit = (mtime, read_fd_xg(path))
+        _FD_XG_CACHE[str(path)] = hit
+    return hit[1]
 
-    Dönen: (tarih, ev, dep) -> (ev_xg, dep_xg), adlar ilk motorun adlarıyla. Eşleşmeyen maç yok sayılır; çağıran
-    şut tahminine döner. ``QUANTFOOT_GERCEK_XG=0`` ile kapatılır. Geçmiş testte gerçek xG, şut tahminine göre 1X2 RPS'i
-    −0,0013 ve gol log-olabilirliğini +0,009 iyileştirdi (reports/research/xg_etki.md)."""
+
+def _fd_xg_fallback_lookup(div: str, fd: list[dict], *, fd_xg_path: Path | None = None) -> dict[tuple[str, str, str], tuple[float, float]]:
+    """Understat'ta olmayan maçlar için football-data HxG/AxG yedek eşleştirmesi."""
+    rows = [r for r in _cached_fd_xg(fd_xg_path) if r["div"] == div]
+    if not rows:
+        return {}
+    first = min(f["date"] for f in fd)
+    first = (dt.date.fromisoformat(first) - dt.timedelta(days=2)).isoformat()
+    rows = [r for r in rows if r["tarih"] >= first]
+    if not rows:
+        return {}
+    fd_proxy = [{"lig": div, "ev": r["ev"], "dep": r["dep"], "tarih": r["tarih"],
+                 "hg": r["hg"], "ag": r["ag"]} for r in rows]
+    # build_team_map LEAGUES sözlüğünden lig->div okur; geçici div->div eşlemesini destekle
+    prev = LEAGUES.get(div)
+    LEAGUES[div] = div
+    try:
+        tmap = build_team_map(fd_proxy, fd)
+    finally:
+        if prev is None:
+            LEAGUES.pop(div, None)
+        else:
+            LEAGUES[div] = prev
+    idx: dict[tuple[str, str, str], tuple[float, float]] = {}
+    for r in rows:
+        h = tmap.get((div, r["ev"]), r["ev"])
+        a = tmap.get((div, r["dep"]), r["dep"])
+        if not h or not a or h == a:
+            continue
+        d = dt.date.fromisoformat(r["tarih"])
+        for shift in (0, -1, 1):
+            idx.setdefault(((d + dt.timedelta(days=shift)).isoformat(), h, a), (float(r["ev_xg"]), float(r["dep_xg"])))
+    return {(f["date"], f["home"], f["away"]): idx[(f["date"], f["home"], f["away"])]
+            for f in fd if (f["date"], f["home"], f["away"]) in idx}
+
+
+def real_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | None = None,
+                   fd_xg_path: Path | None = None) -> dict[tuple[str, str, str], tuple[float, float]]:
+    """İlk motorun oynanmış maç satırları (date, home, away, ft_home, ft_away) için gerçek xG.
+
+    Önce Understat (``understat_maclar.csv.gz``) aranır; 2025/26–2026/27 gibi Understat'ta olmayan maçlar için
+    ``fd_xg_maclar.csv.gz`` (football-data ``HxG/AxG``) yedeğine düşer. ``QUANTFOOT_GERCEK_XG=0`` ile kapatılır.
+    """
     if os.environ.get("QUANTFOOT_GERCEK_XG", "1") == "0":
         return {}
-    div = OPEN_MATCHDAY_DIV.get(league_code)
+    div = OPEN_MATCHDAY_DIV.get(league_code, league_code)
     lig = next((k for k, v in LEAGUES.items() if v == div), None)
-    if lig is None:
-        return {}
-    xg_rows = [r for r in _cached_xg(path) if r["lig"] == lig]
-    if not xg_rows:
-        return {}
     fd = []
     for r in results:
         try:
@@ -425,17 +498,27 @@ def real_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | No
             fd.append({"div": div, "date": day, "home": home, "away": away, "hg": hg, "ag": ag})
     if not fd:
         return {}
-    first = min(f["date"] for f in fd)
-    first = (dt.date.fromisoformat(first) - dt.timedelta(days=2)).isoformat()
-    xg_rows = [r for r in xg_rows if r["tarih"] >= first]
-    tmap = build_team_map(xg_rows, fd)
-    idx: dict[tuple[str, str, str], tuple[float, float]] = {}
-    for r in xg_rows:
-        h, a = tmap.get((lig, r["ev"])), tmap.get((lig, r["dep"]))
-        if not h or not a:
-            continue
-        d = dt.date.fromisoformat(r["tarih"])
-        for shift in (0, -1, 1):
-            idx.setdefault(((d + dt.timedelta(days=shift)).isoformat(), h, a), (float(r["ev_xg"]), float(r["dep_xg"])))
-    return {(f["date"], f["home"], f["away"]): idx[(f["date"], f["home"], f["away"])]
-            for f in fd if (f["date"], f["home"], f["away"]) in idx}
+    out: dict[tuple[str, str, str], tuple[float, float]] = {}
+    if lig is not None:
+        xg_rows = [r for r in _cached_xg(path) if r["lig"] == lig]
+        if xg_rows:
+            first = (dt.date.fromisoformat(min(f["date"] for f in fd)) - dt.timedelta(days=2)).isoformat()
+            xg_rows = [r for r in xg_rows if r["tarih"] >= first]
+            tmap = build_team_map(xg_rows, fd)
+            idx: dict[tuple[str, str, str], tuple[float, float]] = {}
+            for r in xg_rows:
+                h, a = tmap.get((lig, r["ev"])), tmap.get((lig, r["dep"]))
+                if not h or not a:
+                    continue
+                d = dt.date.fromisoformat(r["tarih"])
+                for shift in (0, -1, 1):
+                    idx.setdefault(((d + dt.timedelta(days=shift)).isoformat(), h, a), (float(r["ev_xg"]), float(r["dep_xg"])))
+            out = {(f["date"], f["home"], f["away"]): idx[(f["date"], f["home"], f["away"])]
+                   for f in fd if (f["date"], f["home"], f["away"]) in idx}
+    use_fd = fd_xg_path is not None or path is None
+    if use_fd:
+        missing_fd = [f for f in fd if (f["date"], f["home"], f["away"]) not in out]
+        if missing_fd:
+            fallback = _fd_xg_fallback_lookup(div, missing_fd, fd_xg_path=fd_xg_path)
+            out.update(fallback)
+    return out
