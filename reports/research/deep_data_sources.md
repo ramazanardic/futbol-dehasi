@@ -78,3 +78,27 @@ Diğer lig sonuçları henüz bilinmiyor. Mevcut arşivle örtüşme ve performa
 Bundesliga SHA-256 değeri iş akışında eksik iki karakter nedeniyle biçim denetiminden geçmedi;
 resmi yayın API'sinden tam 64 karakterlik değer tekrar alındı. Sonuç henüz yok. Bütünlük denetimi atlanmadı.
 Bu toplamlar arşivde yeni maç veya doğrulanmış istatistik doğruluğu anlamına gelmez.
+
+
+## Beş lig arşiv karşılaştırması — Actions #10
+
+[Gerçek veri testi](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49245343238) başarılı.
+VDF normal süre skoru yalnız uzatma oynanmışsa ayrı alanlarda tutulabildiğinden yerel ligler için
+belgelenmiş final skoruna kontrollü dönüş eklendi; eksik tek skor, uzatma veya seri penaltı göstergesinde bu dönüş yapılmaz.
+
+| Lig | Oynanmış | Kesin anahtar + MS uyumlu | İY eksik aday | Eşleşmeyen | MS çelişki | İY çelişki |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PL | 9600 | 3653 | 138 | 5608 | 339 | 138 |
+| LL | 9619 | 4828 | 2537 | 4779 | 12 | 0 |
+| SA | 9389 | 7125 | 1312 | 2263 | 1 | 0 |
+| L1 | 9202 | 6330 | 2112 | 2867 | 5 | 0 |
+| BL | 7738 | 5030 | 3424 | 2708 | 0 | 3 |
+| Toplam | 45548 | 26966 | 9523 | 18225 | 357 | 141 |
+
+İY eksik ve İY çelişki, MS uyumlu grubun alt kümeleridir. Geçersiz kaynak satırı: 0.
+Bundesliga kapsamı: 7738 İY, 7518 kadro, 7432 şut, 1017 gözlenen xG; beş lig toplamı
+45546 İY, 42285 kadro, 41109 şut, 5636 gözlenen xG.
+9.523 İY kaydı yalnız adaydır; tarih/kimlik ve bağımsız skor doğrulaması, lisans ve eğitim kesim tarihi kontrolü gerekir.
+Premier League'deki 339 MS ve 138 İY çelişkisi özellikle araştırılmalı; hangi kaynağın yanlış olduğu henüz belirlenmedi.
+Eşleşmeyen 18.225 satır yeni maç değildir. İkinci tanı aşaması, ad yazımı ve ±1 gün farkıyla aynı skoru taşıyan
+tekil ve çoklu adayları sayar, kesin eşleşme grubuna eklemez. Bu aşamanın gerçek veri sonucu bekleniyor.
