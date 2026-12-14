@@ -325,3 +325,20 @@ Alt lig kaynak araştırması (14 Aralık 2026):
   2023 sonuna kadar; 1.237.935 tüm tarihli kayıt. Kaynak zinciri, erkek kapsamı ve kimlik doğrulaması
   gerekli; bu aşamada indirme/aktarım yok.
 - UEFA eleme kodlarının düzeltmesi ve yeni testler henüz tekrar doğrulanmadı.
+
+
+### Gerçek alt lig verisi ve Nesine delta düzeltmesi — Actions #14
+
+[Envanter #14](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49261181856) başarılı.
+10.264 gözlemden 9.768 kabul, 456 kapsam dışı, 4 haftalık bahis, 36 eksik kimlik; JSON/zaman
+hatası yok. Önceki 1.630 kabul sayısına göre 8.138 ek gözlem kullanılabilir. Lig etiketi sayısı
+166, birleşim 215, yerel aday satırı bulunmayan 89. Bu rakamlar tüm tarihsel Nesine kapsamı değildir.
+
+Football Charts sabit açık CSV: 33 koddan 31'i veri içeriyor; toplam 31.694 kaynak içi tutarlı
+maç kimliği, 31.674 geçerli İY, bir çelişkili kimlik. Belçika2 ve Slovakya2 kodlarında veri yok.
+2023–2026, Japonya2/Kore2 yalnız 2023–2025. Türkiye2 ikinci kademe, Nesine 2. Lig ile
+karıştırılmamalı. Sayılar farklı sağlayıcılara göre yeni benzersiz maç değildir.
+13 alt lig kodunda doğrulanmış katalog anahtarlarıyla ana ve geniş arşiv karşılaştırması eklendi:
+kesin kimlik+skor, İY boşluğu/çelişki, normalize kimlik adayı, aday yok ayrı sayılır.
+Skor kimlik eşleştirme kriteri değildir. Aday yokluğu yeni maç kanıtı değildir. Veri aktarımı
+ve canlı motor değişikliği yok. Yeni karşılaştırma testi henüz doğrulanmadı.
