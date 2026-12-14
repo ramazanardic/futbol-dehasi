@@ -42,7 +42,17 @@ jobs:
               "2025-26": ("2074acebf13d35f4cfd661feb79807d74726882d", 628, 983),
               "2026-27": ("311163b946aadbe85eeca1bb79100d8683f115a6", 272, 418),
           }
+          # Resolve historical names to a unique TFF club ID, never by score.
+          with urllib.request.urlopen(f"https://raw.githubusercontent.com/mregodd/trligelo/{commit}/data/team_names.csv", timeout=30) as response:
+              alias_raw = response.read(2_000_001)
+          assert len(alias_raw) <= 2_000_000
+          assert hashlib.sha1(b"blob " + str(len(alias_raw)).encode() + b"\0" + alias_raw).hexdigest() == "fa17633630a38c900ed7351635eb22be7c639314"
+          aliases = defaultdict(set)
+          for row in csv.DictReader(io.StringIO(alias_raw.decode("utf-8-sig"))):
+              if key := team_key(row["name"]):
+                  aliases[key].add(row["team_id"])
           records = []
+          id_records = []
           ids = set()
           for season, (sha, n2, n3) in manifest.items():
               url = f"https://raw.githubusercontent.com/mregodd/trligelo/{commit}/data/matches/{season}.csv"
@@ -66,11 +76,20 @@ jobs:
                   counts[comp] += 1
                   pair = (team_key(r["home_name"]), team_key(r["away_name"]))
                   records.append((season, comp, dt.date.fromisoformat(r["date"]), pair, ft))
+                  id_records.append((season, comp, dt.date.fromisoformat(r["date"]), (r["home_id"], r["away_id"]), ft))
+                  for key, club_id in zip(pair, (r["home_id"], r["away_id"])):
+                      if key:
+                          aliases[key].add(club_id)
               assert counts == {"2L": n2, "3L": n3}, (season, counts)
           assert len(ids) == len(records) == 10995
           pairs = {pair for _, _, _, pair, _ in records if all(pair) and pair[0] != pair[1]}
           dated = defaultdict(lambda: defaultdict(set))
           undated = set()
+          id_dated = defaultdict(lambda: defaultdict(set))
+          id_undated = set()
+          id_pairs = {pair for _, _, _, pair, _ in id_records}
+          ambiguous_aliases = sum(len(v) > 1 for v in aliases.values())
+          archive_alias_ambiguity = 0
           for primary, path in ((True, "data/matches.csv"), (False, "data/arsiv/maclar.csv.gz")):
               opener = open if primary else gzip.open
               cols = ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway") if primary else ("tarih", "ev", "dep", "hg", "ag")
@@ -80,17 +99,27 @@ jobs:
                           continue
                       date, home, away, h, a = (r.get(c) or "" for c in cols)
                       pair = (team_key(home), team_key(away))
-                      if pair not in pairs:
+                      home_ids, away_ids = (aliases.get(k, set()) for k in pair)
+                      if len(home_ids) > 1 or len(away_ids) > 1:
+                          archive_alias_ambiguity += 1
+                      id_pair = (next(iter(home_ids)), next(iter(away_ids))) if len(home_ids) == len(away_ids) == 1 else None
+                      if pair not in pairs and id_pair not in id_pairs:
                           continue
                       try:
                           day = dt.date.fromisoformat(date)
                       except ValueError:
-                          undated.add(pair)
+                          if pair in pairs:
+                              undated.add(pair)
+                          if id_pair in id_pairs:
+                              id_undated.add(id_pair)
                           continue
                       ft = _score(h, a)
                       if not primary and r.get("durum") != "FT":
                           ft = None
-                      dated[pair][day].add(ft)
+                      if pair in pairs:
+                          dated[pair][day].add(ft)
+                      if id_pair in id_pairs:
+                          id_dated[id_pair][day].add(ft)
           results = defaultdict(Counter)
           for season, comp, day, pair, ft in records:
               dates = dated.get(pair, {})
@@ -112,4 +141,21 @@ jobs:
           for counts in results.values():
               totals.update(counts)
           print("TURKEY_LOWER_REVIEW " + json.dumps({"source": "TFF via mregodd/trligelo; noncommercial attribution required", "source_commit": commit, "totals": totals, "season_competition": results, "limits": "All archive competition codes inspected. Team normalization and date comparisons only; no official identity match or proof of new fixtures. No HT data in source. No raw data retained or production changes."}, ensure_ascii=False))
+          # Independent alias-assisted diagnostic; ambiguity never resolves automatically.
+          alias_totals = Counter()
+          for season, comp, day, pair, ft in id_records:
+              dates = id_dated.get(pair, {})
+              if day in dates:
+                  status = "same_day_id_candidate_score_agrees" if dates[day] == {ft} else "same_day_id_candidate_score_uncertain"
+              elif any(abs((d-day).days) <= 7 for d in dates):
+                  status = "nearby_id_pair_candidate"
+              elif pair in id_undated:
+                  status = "undated_id_pair_candidate"
+              elif dates:
+                  status = "id_pair_seen_other_dates"
+              else:
+                  status = "id_pair_not_found_by_aliases"
+              alias_totals[status] += 1
+          assert sum(alias_totals.values()) == 10995
+          print("TURKEY_LOWER_ALIAS_REVIEW " + json.dumps({"counts": alias_totals, "ambiguous_source_alias_keys": ambiguous_aliases, "archive_rows_with_ambiguous_alias": archive_alias_ambiguity, "source": "TFF via mregodd/trligelo, noncommercial research only", "limits": "Retrospective alias dictionary; archive has no native TFF IDs. Unique name-to-ID lookup is diagnostic, not verified identity. No raw data retained."}, ensure_ascii=False))
           PY
