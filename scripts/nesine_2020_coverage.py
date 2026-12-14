@@ -143,7 +143,11 @@ ISTANBUL = ZoneInfo("Europe/Istanbul")
 
 def read_snapshots(directory):
     leagues = defaultdict(lambda: {"labels": set(), "fixtures": set(), "snapshot_days": set()})
-    files, malformed = [], 0
+    files = []
+    diagnostics = dict.fromkeys(("invalid_json", "non_object", "excluded_scope", "weekly_market",
+                                 "missing_identity", "missing_kickoff", "missing_snapshot_time",
+                                 "invalid_kickoff", "invalid_snapshot_time", "naive_timestamp",
+                                 "at_or_after_kickoff", "accepted_observations"), 0)
     for path in sorted(directory.rglob("*")):
         if not path.is_file() or not path.name.endswith((".jsonl", ".jsonl.gz")):
             continue
@@ -153,25 +157,47 @@ def read_snapshots(directory):
             for line in stream:
                 try:
                     row = json.loads(line)
-                    if not isinstance(row, dict) or excluded(row):
-                        continue
-                    label = str(row["lig"]).strip()
-                    if "haftalık bahisler" in league_key(label):
-                        continue
-                    if not label or not row.get("home") or not row.get("away") or row.get("kod") is None:
-                        continue
-                    ko = dt.datetime.fromisoformat(row["ko"].replace("Z", "+00:00"))
-                    stamp = dt.datetime.fromisoformat(row["t"].replace("Z", "+00:00"))
-                    if ko.tzinfo is None or stamp.tzinfo is None or stamp >= ko:
-                        continue
-                except (ValueError, TypeError, KeyError, AttributeError):
-                    malformed += 1
+                except ValueError:
+                    diagnostics["invalid_json"] += 1
+                    continue
+                if not isinstance(row, dict):
+                    diagnostics["non_object"] += 1
+                    continue
+                if excluded(row):
+                    diagnostics["excluded_scope"] += 1
+                    continue
+                label = str(row.get("lig") or "").strip()
+                if "haftalık bahisler" in league_key(label):
+                    diagnostics["weekly_market"] += 1
+                    continue
+                if not label or not row.get("home") or not row.get("away") or row.get("kod") is None:
+                    diagnostics["missing_identity"] += 1
+                    continue
+                parsed = {}
+                for field, name in (("ko", "kickoff"), ("t", "snapshot_time")):
+                    if not row.get(field):
+                        diagnostics["missing_" + name] += 1
+                        break
+                    try:
+                        parsed[field] = dt.datetime.fromisoformat(row[field].replace("Z", "+00:00"))
+                    except (ValueError, TypeError, AttributeError):
+                        diagnostics["invalid_" + name] += 1
+                        break
+                if len(parsed) != 2:
+                    continue
+                ko, stamp = parsed["ko"], parsed["t"]
+                if ko.tzinfo is None or stamp.tzinfo is None:
+                    diagnostics["naive_timestamp"] += 1
+                    continue
+                if stamp >= ko:
+                    diagnostics["at_or_after_kickoff"] += 1
                     continue
                 item = leagues[league_key(label)]
                 item["labels"].add(label)
                 item["fixtures"].add((str(row["kod"]), ko.astimezone(dt.timezone.utc).isoformat()))
                 item["snapshot_days"].add(stamp.astimezone(ISTANBUL).date().isoformat())
-    return leagues, files, malformed
+                diagnostics["accepted_observations"] += 1
+    return leagues, files, diagnostics
 
 
 def source_counts(path, primary, since):
@@ -222,7 +248,7 @@ def source_counts(path, primary, since):
 
 
 def inventory(data, since=dt.date(2020, 1, 1)):
-    observed, files, malformed = read_snapshots(data / "nesine_kayit")
+    observed, files, diagnostics = read_snapshots(data / "nesine_kayit")
     known = defaultdict(set)
     for name in NESINE_TO_CODES:
         if not excluded({"lig": name}):
@@ -246,7 +272,7 @@ def inventory(data, since=dt.date(2020, 1, 1)):
             "mapping_status": "explicit_candidate" if mapping else "unmapped",
             "has_local_score_rows": bool(primary.get(pcode) or any(extended.get(c) for c in ecodes)),
         })
-    return {"start": since.isoformat(), "snapshot_files": files, "malformed_lines": malformed,
+    return {"start": since.isoformat(), "snapshot_files": files, "snapshot_diagnostics": diagnostics, "snapshot_rows": sum(diagnostics.values()),
             "observed_league_labels": len(observed), "configured_league_labels": len(known),
             "union_league_labels": len(entries),
             "observed_unmapped": sum(e["observed_fixture_count"] > 0 and e["mapping_status"] == "unmapped" for e in entries),
