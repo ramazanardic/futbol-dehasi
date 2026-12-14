@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-14T06:06:36+00:00",
+ "started_utc": "2026-12-14T06:36:36+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 13,
   "smarkets_markets": 914,
   "smarkets_contracts": 1221,
-  "smarkets_markets_illiquid": 320,
-  "smarkets_references": 8,
-  "matchbook_events": 137,
-  "matchbook_references": 17,
-  "references_total": 468,
-  "usable_refreshed": 25
+  "smarkets_markets_illiquid": 313,
+  "smarkets_references": 10,
+  "matchbook_events": 139,
+  "matchbook_references": 18,
+  "references_total": 470,
+  "usable_refreshed": 28
  },
  "samples": {
   "smarkets_event": {
@@ -157,26 +157,34 @@
    "506902008": {
     "bids": [
      {
-      "price": 4717,
-      "quantity": 116811
+      "price": 4950,
+      "quantity": 435958
      },
      {
-      "price": 4348,
-      "quantity": 45997
+      "price": 4854,
+      "quantity": 3659448
      },
      {
-      "price": 1,
-      "quantity": 2147483646
+      "price": 4673,
+      "quantity": 2139953
      }
     ],
     "offers": [
      {
-      "price": 5319,
-      "quantity": 173046
+      "price": 5291,
+      "quantity": 593800
      },
      {
-      "price": 9999,
-      "quantity": 2147483646
+      "price": 5348,
+      "quantity": 1329888
+     },
+     {
+      "price": 5435,
+      "quantity": 3059200
+     },
+     {
+      "price": 5464,
+      "quantity": 2204586
      }
     ]
    }
@@ -1015,20 +1023,20 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 255,
-   "total | Total": 133,
-   "total | 1st Half Total": 48,
-   "one_x_two | Match Odds": 17,
-   "both_to_score | Both Teams To Score": 17,
-   "correct_score | Correct Score": 17,
-   "other | Draw No Bet": 17,
-   "other | Double Chance": 17,
-   "other | Half-time Result": 13,
+   "handicap | Handicap": 271,
+   "total | Total": 141,
+   "total | 1st Half Total": 51,
+   "one_x_two | Match Odds": 18,
+   "both_to_score | Both Teams To Score": 18,
+   "correct_score | Correct Score": 18,
+   "other | Draw No Bet": 18,
+   "other | Double Chance": 18,
+   "other | Half-time Result": 14,
    "half_time_full_time | Half Time/Full Time": 5,
    "other | Half Time Result": 3
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T06:06:40+00:00",
+ "finished_utc": "2026-12-14T06:36:39+00:00",
  "refresh_status": "published"
 }
