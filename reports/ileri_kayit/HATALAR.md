@@ -8,10 +8,10 @@ Kapsam her motorun kendi zaman damgalı maçlarıdır. Beklenen X, beraberlik ol
 
 | Motor ve pazar | Maç | Yanlış ilk tercih | Gerçek X | Beklenen X | Kaçan X |
 |---|---:|---:|---:|---:|---:|
-| Kapanış · MS | 597 | 266 | 153 | 143.35 | 152 |
-| Yarı · İY | 597 | 323 | 230 | 232.66 | 89 |
+| Kapanış · MS | 602 | 267 | 153 | 144.54 | 152 |
+| Yarı · İY | 602 | 324 | 232 | 234.62 | 89 |
 | Pro · MS | 157 | 73 | 39 | 39.27 | 39 |
-| Yarı · 2Y | 386 | 194 | 133 | 127.95 | 97 |
+| Yarı · 2Y | 391 | 196 | 134 | 129.63 | 98 |
 
 Sonuçlanan 6 değerli seçimden 2 tuttu; beklenen 2.48 (z = -0.4). Kâr/zarar -1.90 birim, getiri %-31,7, kapanışa göre CLV %-29,5.
 
@@ -46,5 +46,5 @@ En az 30 sonuçlanmış seçimde, tutan sayısı beklenenden anlamlı az (z ≤ 
 
 Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta 1,25 ve üstü en olası seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.
 
-Kayıtlı 577, sonuçlanan 523, tutan 267 (beklenen 271.01). Oynansaydı kâr/zarar -105.80 birim, kapanışa göre CLV %-18,2 (500 seçim).
+Kayıtlı 577, sonuçlanan 526, tutan 269 (beklenen 272.53). Oynansaydı kâr/zarar -105.65 birim, kapanışa göre CLV %-18,2 (500 seçim).
 
