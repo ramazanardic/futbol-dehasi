@@ -1,0 +1,30 @@
+name: form-model-shadow
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/form_model_shadow.py'
+      - '.github/workflows/form-model-shadow.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/form-model-shadow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -c requirements-lock.txt -e .
+      - name: Chronological price-free form shadow
+        run: python scripts/form_model_shadow.py --output "$RUNNER_TEMP/form-shadow.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: form-model-shadow
+          path: ${{ runner.temp }}/form-shadow.json
+          if-no-files-found: error
+          retention-days: 14
