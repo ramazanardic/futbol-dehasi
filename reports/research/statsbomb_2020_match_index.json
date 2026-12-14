@@ -1,0 +1,2216 @@
+{
+  "source": "StatsBomb",
+  "repository": "https://github.com/hudl/open-data",
+  "attribution_logo": "https://statsbomb.com/media-pack/",
+  "terms": "https://github.com/hudl/open-data/blob/master/README.md#terms--conditions",
+  "purpose": "Research-only reference index, not raw data or a production import. Events individually verified for three samples only. No claim of full league or Nesine coverage.",
+  "date_range": [
+    "2020-01-01",
+    "2026-12-14"
+  ],
+  "competition_catalog_blob_sha": "bd6defcc115c97094e12d07fea152da42e999151",
+  "total_match_ids": 518,
+  "metadata_360": 300,
+  "sources": [
+    {
+      "competition": "1. Bundesliga",
+      "season": "2023/2024",
+      "path": "data/matches/9/281.json",
+      "git_blob_sha": "7f89072f44a97b537df4d31d181319901f482ed0",
+      "match_count": 34,
+      "entries": [
+        {
+          "match_id": 3895052,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895060,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895067,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895074,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895086,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895095,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895107,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895113,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895121,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895134,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895139,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895153,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895158,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895167,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895180,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895182,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895194,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895202,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895210,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895220,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895232,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895244,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895250,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895258,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895266,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895275,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895286,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895292,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895302,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895309,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895320,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895333,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895340,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3895348,
+          "has_360_metadata": true
+        }
+      ]
+    },
+    {
+      "competition": "African Cup of Nations",
+      "season": "2023",
+      "path": "data/matches/1267/107.json",
+      "git_blob_sha": "7328d346e89004772da4f3b82d0d3f112af37a2c",
+      "match_count": 52,
+      "entries": [
+        {
+          "match_id": 3920384,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920385,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920386,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920387,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920388,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920389,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920390,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920391,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920392,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920393,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920394,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920395,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920396,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920397,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920398,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920399,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920400,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920401,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920402,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920403,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920404,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920405,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920406,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920407,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920408,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920409,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920410,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920411,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920412,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920413,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920414,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920415,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920416,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920417,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920418,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3920419,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922237,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922238,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922239,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922240,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922241,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922242,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922243,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922244,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922321,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922356,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922658,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922659,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922837,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3922838,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3923880,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3923881,
+          "has_360_metadata": false
+        }
+      ]
+    },
+    {
+      "competition": "Copa America",
+      "season": "2024",
+      "path": "data/matches/223/282.json",
+      "git_blob_sha": "5bc17c1dc70c35f9a3b27cb4069d0be9cce3e149",
+      "match_count": 32,
+      "entries": [
+        {
+          "match_id": 3939969,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939970,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939971,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939972,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939973,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939974,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939975,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939976,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939977,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939978,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939979,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939980,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939981,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939982,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939983,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939984,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939985,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939986,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939987,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939988,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939989,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939990,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939991,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3939992,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3942228,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3942229,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3942415,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3942416,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3942785,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3942852,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3943076,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3943077,
+          "has_360_metadata": false
+        }
+      ]
+    },
+    {
+      "competition": "FIFA World Cup",
+      "season": "2022",
+      "path": "data/matches/43/106.json",
+      "git_blob_sha": "7e259140298f3de247ab94f1f4e026619c0f612b",
+      "match_count": 64,
+      "entries": [
+        {
+          "match_id": 3857254,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857255,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857256,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857257,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857258,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857259,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857260,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857261,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857262,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857263,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857264,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857265,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857266,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857267,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857268,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857269,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857270,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857271,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857272,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857273,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857274,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857275,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857276,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857277,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857278,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857279,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857280,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857281,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857282,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857283,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857284,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857285,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857286,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857287,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857288,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857289,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857290,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857291,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857292,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857293,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857294,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857295,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857296,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857297,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857298,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857299,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857300,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3857301,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869117,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869118,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869151,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869152,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869219,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869220,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869253,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869254,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869321,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869354,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869420,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869486,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869519,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869552,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869684,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3869685,
+          "has_360_metadata": true
+        }
+      ]
+    },
+    {
+      "competition": "Indian Super league",
+      "season": "2021/2022",
+      "path": "data/matches/1238/108.json",
+      "git_blob_sha": "45dc3c3d6fdcbb06c0ff51a086c95e3316c0c4af",
+      "match_count": 115,
+      "entries": [
+        {
+          "match_id": 3813264,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813265,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813266,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813267,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813268,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813269,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813270,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813271,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813272,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813273,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813274,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813275,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813276,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813277,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813278,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813279,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813280,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813281,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813282,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813283,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813284,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813285,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813286,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813287,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813288,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813289,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813290,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813291,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813292,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813293,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813294,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813295,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813296,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813297,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813298,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813299,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813300,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813301,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813302,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813303,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813304,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813305,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813306,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813307,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813308,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813309,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813310,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813311,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813312,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813313,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813314,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813315,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813316,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813317,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3813318,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817848,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817849,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817850,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817851,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817852,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817853,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817854,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817855,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817856,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817857,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817858,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817859,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817860,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817861,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817862,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817863,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817864,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817865,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817866,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817867,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817868,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817869,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817870,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817871,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817872,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817873,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817874,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817875,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817876,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817877,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817878,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817879,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817880,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817881,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817882,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817883,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817884,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817885,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817886,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817887,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817888,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817889,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817890,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817891,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817892,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817893,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817894,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817895,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817896,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817897,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817898,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817899,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817900,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817901,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3817902,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3827335,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3827336,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3827337,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3827338,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 3827767,
+          "has_360_metadata": false
+        }
+      ]
+    },
+    {
+      "competition": "La Liga",
+      "season": "2020/2021",
+      "path": "data/matches/11/90.json",
+      "git_blob_sha": "acd82200376857b13d993308d0bce7655fa4dafe",
+      "match_count": 35,
+      "entries": [
+        {
+          "match_id": 3764440,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3764661,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773369,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773372,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773377,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773386,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773387,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773403,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773415,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773428,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773457,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773466,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773474,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773477,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773497,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773523,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773526,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773547,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773552,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773565,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773571,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773585,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773586,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773587,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773593,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773597,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773625,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773631,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773656,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773660,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773661,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773665,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773672,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773689,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3773695,
+          "has_360_metadata": true
+        }
+      ]
+    },
+    {
+      "competition": "La Liga",
+      "season": "2019/2020",
+      "path": "data/matches/11/42.json",
+      "git_blob_sha": "0d3176361f68a634681ae0953e8249a6b9e28846",
+      "match_count": 20,
+      "entries": [
+        {
+          "match_id": 303377,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303400,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303421,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303470,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303479,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303493,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303516,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303532,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303548,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303610,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303615,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303634,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303652,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303674,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303680,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303682,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303696,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303707,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303725,
+          "has_360_metadata": false
+        },
+        {
+          "match_id": 303731,
+          "has_360_metadata": false
+        }
+      ]
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2022/2023",
+      "path": "data/matches/7/235.json",
+      "git_blob_sha": "cd73476c5cea19fe89eb66afea1de54078baee44",
+      "match_count": 32,
+      "entries": [
+        {
+          "match_id": 3837650,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837659,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837662,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837680,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837683,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837695,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837706,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837717,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837727,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837747,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837752,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837771,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837785,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837818,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837827,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837839,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837844,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837859,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837876,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837885,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837896,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837902,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837918,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837928,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837938,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837947,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837954,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837963,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837987,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3837998,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3838004,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3838017,
+          "has_360_metadata": true
+        }
+      ]
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2021/2022",
+      "path": "data/matches/7/108.json",
+      "git_blob_sha": "37869c9127fd052cf2c8042fb20c7fd7f7b78da5",
+      "match_count": 26,
+      "entries": [
+        {
+          "match_id": 3802643,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802665,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802676,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802683,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802685,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802690,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802696,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802699,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802709,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802752,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802793,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802795,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802802,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802805,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802809,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802818,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802837,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802839,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802902,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802904,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802907,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802930,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802948,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802983,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3802984,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3803000,
+          "has_360_metadata": true
+        }
+      ]
+    },
+    {
+      "competition": "Major League Soccer",
+      "season": "2023",
+      "path": "data/matches/44/107.json",
+      "git_blob_sha": "97acb6706892ec55e6ff6a2b4a96bfa2bfbb1704",
+      "match_count": 6,
+      "entries": [
+        {
+          "match_id": 3877060,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3877072,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3877090,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3877115,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3877170,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3877194,
+          "has_360_metadata": true
+        }
+      ]
+    },
+    {
+      "competition": "UEFA Euro",
+      "season": "2024",
+      "path": "data/matches/55/282.json",
+      "git_blob_sha": "795fe0d361c414b3ec2be6fa6623986c320f7f68",
+      "match_count": 51,
+      "entries": [
+        {
+          "match_id": 3930158,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930159,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930160,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930161,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930162,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930163,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930164,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930165,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930166,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930167,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930168,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930169,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930170,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930171,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930172,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930173,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930174,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930175,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930176,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930177,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930178,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930179,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930180,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930181,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930182,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930183,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3930184,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938637,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938638,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938639,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938640,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938641,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938642,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938643,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938644,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3938645,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3940878,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3940983,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3941017,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3941018,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3941019,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3941020,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3941021,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3941022,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3942226,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3942227,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3942349,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3942382,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3942752,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3942819,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3943043,
+          "has_360_metadata": true
+        }
+      ]
+    },
+    {
+      "competition": "UEFA Euro",
+      "season": "2020",
+      "path": "data/matches/55/43.json",
+      "git_blob_sha": "4f838945d905b2654ac983d52ffd2861d2cb800d",
+      "match_count": 51,
+      "entries": [
+        {
+          "match_id": 3788741,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788742,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788743,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788744,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788745,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788746,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788747,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788748,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788749,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788750,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788751,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788752,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788753,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788754,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788755,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788756,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788757,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788758,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788759,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788760,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788761,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788762,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788763,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788764,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788765,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788766,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788767,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788768,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788769,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788770,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788771,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788772,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788773,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788774,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788775,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3788776,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794685,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794686,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794687,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794688,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794689,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794690,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794691,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3794692,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3795107,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3795108,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3795109,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3795187,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3795220,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3795221,
+          "has_360_metadata": true
+        },
+        {
+          "match_id": 3795506,
+          "has_360_metadata": true
+        }
+      ]
+    }
+  ],
+  "sample_event_files": [
+    {
+      "match_id": 3827336,
+      "git_blob_sha": "2b96ea0e8b70e04921cf0741533ad46266e3734e",
+      "event_count": 2781,
+      "shots_with_xg": 40
+    },
+    {
+      "match_id": 3857276,
+      "git_blob_sha": "5601c73f3906765dbdaf57b812f8c2a471eabd3a",
+      "event_count": 3388,
+      "shots_with_xg": 12
+    },
+    {
+      "match_id": 3930166,
+      "git_blob_sha": "0c75251db375d202f327d24398c3eb160d8c0b57",
+      "event_count": 3610,
+      "shots_with_xg": 24
+    }
+  ]
+}

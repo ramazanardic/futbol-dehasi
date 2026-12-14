@@ -1,0 +1,1172 @@
+{
+  "scope": "2020+ men's Eerste Divisie; compare 102 existing Football Charts HT-gap candidates to two CC0 openfootball seasons. Exact calendar date and ordered names with explicit aliases. Research candidates only; independent upstream provenance not established. No production writes.",
+  "attribution": "Damir Devetak / Football Charts (football-charts.com), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; openfootball/europe CC0",
+  "source_candidates_blob": "2b0ca35da084378de600e4e4856e4560c1140eb0",
+  "counts": {
+    "both_scores_agree": 41,
+    "source_half_missing": 3,
+    "no_identity": 58
+  },
+  "source_fixture_counts": [
+    {
+      "season": "2023-24",
+      "parsed": 380,
+      "unscored": 0
+    },
+    {
+      "season": "2024-25",
+      "parsed": 370,
+      "unscored": 10
+    }
+  ],
+  "verified": [
+    {
+      "date": "2023-08-18",
+      "home": "nac breda",
+      "away": "jong az",
+      "ft": [
+        2,
+        1
+      ],
+      "ht": [
+        2,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "NAC Breda",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2023-08-28",
+      "home": "jong az",
+      "away": "telstar",
+      "ft": [
+        3,
+        1
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Telstar",
+        "ft": [
+          3,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2023-09-18",
+      "home": "jong az",
+      "away": "jong ajax",
+      "ft": [
+        5,
+        2
+      ],
+      "ht": [
+        2,
+        2
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Jong Ajax",
+        "ft": [
+          5,
+          2
+        ],
+        "ht": [
+          2,
+          2
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2023-09-29",
+      "home": "jong az",
+      "away": "willem ii",
+      "ft": [
+        0,
+        2
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Willem II",
+        "ft": [
+          0,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2023-10-23",
+      "home": "jong az",
+      "away": "de graafschap",
+      "ft": [
+        3,
+        0
+      ],
+      "ht": [
+        0,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "De Graafschap",
+        "ft": [
+          3,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2023-10-27",
+      "home": "fc emmen",
+      "away": "jong az",
+      "ft": [
+        2,
+        1
+      ],
+      "ht": [
+        1,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "FC Emmen",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2023-11-24",
+      "home": "jong psv",
+      "away": "jong az",
+      "ft": [
+        1,
+        2
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Jong PSV",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          1,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-01-12",
+      "home": "telstar",
+      "away": "jong az",
+      "ft": [
+        1,
+        1
+      ],
+      "ht": [
+        1,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Telstar",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-02-26",
+      "home": "jong az",
+      "away": "nac breda",
+      "ft": [
+        2,
+        3
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "NAC Breda",
+        "ft": [
+          2,
+          3
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-03-08",
+      "home": "jong az",
+      "away": "jong psv",
+      "ft": [
+        4,
+        1
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Jong PSV",
+        "ft": [
+          4,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-03-29",
+      "home": "de graafschap",
+      "away": "jong az",
+      "ft": [
+        2,
+        1
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "De Graafschap",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-04-08",
+      "home": "jong az",
+      "away": "fc emmen",
+      "ft": [
+        3,
+        2
+      ],
+      "ht": [
+        1,
+        2
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "FC Emmen",
+        "ft": [
+          3,
+          2
+        ],
+        "ht": [
+          1,
+          2
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-04-12",
+      "home": "willem ii",
+      "away": "jong az",
+      "ft": [
+        4,
+        1
+      ],
+      "ht": [
+        2,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Willem II",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          4,
+          1
+        ],
+        "ht": [
+          2,
+          1
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-05-10",
+      "home": "jong ajax",
+      "away": "jong az",
+      "ft": [
+        1,
+        4
+      ],
+      "ht": [
+        0,
+        2
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Jong Ajax",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          1,
+          4
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "source_blob_sha": "627d40bb24c8b6df1df765436f3508386c3806e2",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2023-24_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-08-16",
+      "home": "excelsior",
+      "away": "de graafschap",
+      "ft": [
+        3,
+        1
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "SBV Excelsior",
+        "away": "De Graafschap",
+        "ft": [
+          3,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-08-25",
+      "home": "vitesse",
+      "away": "excelsior",
+      "ft": [
+        1,
+        1
+      ],
+      "ht": [
+        0,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Vitesse",
+        "away": "SBV Excelsior",
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-09-13",
+      "home": "jong az",
+      "away": "vitesse",
+      "ft": [
+        0,
+        1
+      ],
+      "ht": [
+        0,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Vitesse",
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-09-13",
+      "home": "excelsior",
+      "away": "telstar",
+      "ft": [
+        3,
+        2
+      ],
+      "ht": [
+        2,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "SBV Excelsior",
+        "away": "Telstar",
+        "ft": [
+          3,
+          2
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-09-17",
+      "home": "jong ajax",
+      "away": "jong az",
+      "ft": [
+        1,
+        2
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Jong Ajax",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          1,
+          2
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-09-23",
+      "home": "jong az",
+      "away": "de graafschap",
+      "ft": [
+        2,
+        2
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "De Graafschap",
+        "ft": [
+          2,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-09-27",
+      "home": "excelsior",
+      "away": "jong az",
+      "ft": [
+        4,
+        2
+      ],
+      "ht": [
+        1,
+        2
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "SBV Excelsior",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          4,
+          2
+        ],
+        "ht": [
+          1,
+          2
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-10-21",
+      "home": "jong psv",
+      "away": "excelsior",
+      "ft": [
+        1,
+        3
+      ],
+      "ht": [
+        0,
+        3
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Jong PSV",
+        "away": "SBV Excelsior",
+        "ft": [
+          1,
+          3
+        ],
+        "ht": [
+          0,
+          3
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-11-25",
+      "home": "jong psv",
+      "away": "jong az",
+      "ft": [
+        2,
+        1
+      ],
+      "ht": [
+        1,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Jong PSV",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-11-29",
+      "home": "excelsior",
+      "away": "jong ajax",
+      "ft": [
+        2,
+        0
+      ],
+      "ht": [
+        2,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "SBV Excelsior",
+        "away": "Jong Ajax",
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-12-06",
+      "home": "fc volendam",
+      "away": "jong az",
+      "ft": [
+        2,
+        0
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "FC Volendam",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-12-08",
+      "home": "fc emmen",
+      "away": "excelsior",
+      "ft": [
+        1,
+        1
+      ],
+      "ht": [
+        1,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "FC Emmen",
+        "away": "SBV Excelsior",
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2024-12-13",
+      "home": "jong az",
+      "away": "fc emmen",
+      "ft": [
+        1,
+        1
+      ],
+      "ht": [
+        1,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "FC Emmen",
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-01-13",
+      "home": "jong az",
+      "away": "jong ajax",
+      "ft": [
+        2,
+        1
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Jong Ajax",
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-02-01",
+      "home": "excelsior",
+      "away": "vitesse",
+      "ft": [
+        1,
+        3
+      ],
+      "ht": [
+        0,
+        2
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "SBV Excelsior",
+        "away": "Vitesse",
+        "ft": [
+          1,
+          3
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-02-10",
+      "home": "jong ajax",
+      "away": "excelsior",
+      "ft": [
+        3,
+        2
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Jong Ajax",
+        "away": "SBV Excelsior",
+        "ft": [
+          3,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-02-21",
+      "home": "telstar",
+      "away": "excelsior",
+      "ft": [
+        1,
+        3
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Telstar",
+        "away": "SBV Excelsior",
+        "ft": [
+          1,
+          3
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-02-21",
+      "home": "de graafschap",
+      "away": "jong az",
+      "ft": [
+        5,
+        1
+      ],
+      "ht": [
+        3,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "De Graafschap",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          5,
+          1
+        ],
+        "ht": [
+          3,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-03-03",
+      "home": "jong az",
+      "away": "telstar",
+      "ft": [
+        1,
+        2
+      ],
+      "ht": [
+        0,
+        2
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Telstar",
+        "ft": [
+          1,
+          2
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-03-07",
+      "home": "de graafschap",
+      "away": "excelsior",
+      "ft": [
+        2,
+        1
+      ],
+      "ht": [
+        1,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "De Graafschap",
+        "away": "SBV Excelsior",
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-04-04",
+      "home": "vitesse",
+      "away": "jong az",
+      "ft": [
+        2,
+        2
+      ],
+      "ht": [
+        2,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "Vitesse",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          2,
+          2
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-04-07",
+      "home": "jong az",
+      "away": "jong psv",
+      "ft": [
+        2,
+        2
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "Jong PSV",
+        "ft": [
+          2,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-04-14",
+      "home": "jong az",
+      "away": "fc volendam",
+      "ft": [
+        0,
+        1
+      ],
+      "ht": [
+        0,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "AZ Alkmaar J",
+        "away": "FC Volendam",
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-04-18",
+      "home": "fc emmen",
+      "away": "jong az",
+      "ft": [
+        1,
+        4
+      ],
+      "ht": [
+        0,
+        1
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "FC Emmen",
+        "away": "AZ Alkmaar J",
+        "ft": [
+          1,
+          4
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-04-20",
+      "home": "fc volendam",
+      "away": "excelsior",
+      "ft": [
+        1,
+        4
+      ],
+      "ht": [
+        0,
+        2
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "FC Volendam",
+        "away": "SBV Excelsior",
+        "ft": [
+          1,
+          4
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-04-27",
+      "home": "excelsior",
+      "away": "fc emmen",
+      "ft": [
+        2,
+        0
+      ],
+      "ht": [
+        2,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "SBV Excelsior",
+        "away": "FC Emmen",
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    },
+    {
+      "date": "2025-05-02",
+      "home": "excelsior",
+      "away": "jong psv",
+      "ft": [
+        5,
+        0
+      ],
+      "ht": [
+        2,
+        0
+      ],
+      "football_charts_source": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+      "openfootball": {
+        "home": "SBV Excelsior",
+        "away": "Jong PSV",
+        "ft": [
+          5,
+          0
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "source_blob_sha": "3b9690643609bc3c66ed4ff17e6116eb232cb912",
+        "source_url": "https://github.com/openfootball/europe/blob/master/netherlands/2024-25_nl2.txt"
+      }
+    }
+  ]
+}

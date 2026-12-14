@@ -79,6 +79,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 7. Arşiv denetimi ve özet
 
+- `deep_data_audit.py`: yerel 11footy SQLite dosyasında doğrulanmış erkek liglerinin xG, şut, kadro ve devre skoru kapsamını salt okunur denetler (araştırma; üretim entegrasyonu yok).
 - `arsiv_kapsam_denetimi.py`: arşiv kapsam raporu (kaynağı değiştirmez).
 - `arsiv_ozet.py`: ek arşiv özetini üretir veya doğrular.
 
@@ -91,3 +92,5 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 `form_etki_olcum.py` silindi (git geçmişinde duruyor).
 - `motor_kor_test.py` — Aynı maçlarda geçmişe dönük ağırlık, hata ve yarı denetimi.
 - `motor_kanit.py` — 2026/27 referans ve güven aralığı ölçümü. `python scripts/motor_kor_test.py --kanit` ile çalışır.
+
+- `nesine_2020_coverage.py`: salt okunur Nesine lig etiketi envanteri ve 2020+ yerel kaynak satırı kapsamı (eşleşme adayları, eksiksizlik iddiası yok).
