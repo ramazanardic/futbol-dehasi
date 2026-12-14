@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-14T10:06:36+00:00",
+ "started_utc": "2026-12-14T10:21:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 30,
   "smarkets_markets": 2723,
   "smarkets_contracts": 3298,
-  "smarkets_markets_illiquid": 748,
+  "smarkets_markets_illiquid": 727,
   "smarkets_references": 29,
   "matchbook_events": 152,
   "matchbook_references": 39,
@@ -1049,6 +1049,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T10:06:43+00:00",
+ "finished_utc": "2026-12-14T10:22:08+00:00",
  "refresh_status": "published"
 }
