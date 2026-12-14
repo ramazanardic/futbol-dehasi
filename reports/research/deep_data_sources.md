@@ -251,3 +251,26 @@ raporlar. Alan veya tablo yokluğu ve gözlenmeyen değerler ayrı gösterilir. 
 katmanı kullanılır; feed sıfır stub'ları veri sayılmaz. xG gözlenen şut verisi tam şut kapsamı değildir.
 Resmi fikstür evreni, tüm oyuncular/değişiklikler, sakatlık, ceza, oran, npxG/xGOT ve zaman damgalı
 maç önü veri kapsamı ayrı inceleme gerektirir. 2020+ sonuçları henüz doğrulanmadı.
+
+
+## 2020+ ilk beş lig sonucu — Actions #45
+
+[Gerçek veri denetimi #45](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49251115079)
+ve [CI #695](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49251115077) başarılı.
+Kaynakta gözlenen 12071 oynanmış maç (PL 2561, LL 2599, SA 2602, BL 2069, L1 2240).
+Takvim yılı 2020:1570, 2021:1988, 2022:1690, 2023:1920, 2024:1717, 2025:1736, 2026:1450.
+2026 yalnız 8 Kasım'a kadardır; tüm maçların varlığı veya doğruluğu kanıtlanmadı.
+İY skor, şut, isabetli şut ve kart alanı 12071; korner/faul 12070, diziliş 12065,
+22 ilk 11 oyuncusunun dakikası 12049, oyuncu asist/şut/isabetli şut/faul/sarı kart 12040,
+iki takımda gözlenen xG 11991, 22 oyuncu kilit pas 11805, ofsayt 11675.
+Bunlar araştırma kaynağı kapsamı, Futbol Dehası ana veri tabanı kapsamı değildir.
+
+Yeni çalışma: pas, isabetli pas, orta, uzun top, müdahale, top kesme, uzaklaştırma,
+kurtarış ve topa sahip olma alanlarının gözlenme denetimi; ayrıca 9 ayrı erkek ligi/kupası
+(Championship, Ligue 2, 2. Bundesliga, Serie B, Segunda, UCL, UEL, UECL, UEFA Super Cup).
+`deep-data-recent-expansion` yalnız sabit yayın parçası ve yayıncı SHA-256 doğrulaması ile
+2020 sonrası kapsama bakar; tekil yarışma kodu ve metadata kontrolü başarısızsa durur.
+Kupa maçlarında rapor katmanı olmayan korner/faul değerleri bu konservatif ölçümde eksik
+görünebilir. Yeni kapsam testleri henüz doğrulanmadı. Türkiye ligi bu kaynakta bulunmuyor.
+Sakatlık/ceza geçmişi, zaman damgalı kadro ve oran geçmişi, gerçek fikstür evreni ile
+ana arşiv karşılaştırması ayrı çalışma gerektirir. CC BY-NC 4.0 araştırma kısıtı devam ediyor.
