@@ -1,4 +1,5 @@
 name: season2627-meta-replay
+# Retry after fixing candidate sequence types; frozen input unchanged.
 
 on:
   push:
