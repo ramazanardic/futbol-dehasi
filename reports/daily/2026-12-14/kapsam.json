@@ -1,0 +1,22 @@
+{
+  "tarih": "2026-12-14",
+  "bulten_tsi": "2026-12-14T10:46:44+03:00",
+  "mac_sayisi": 76,
+  "oyuncu_verisi_iki_tarafli_mac": 75,
+  "kaynakli_kanit_sayisi": 650,
+  "ikinci_oncelik_kanit_sayisi": 108,
+  "acik_oncelik_basliklari": {
+    "form": 2,
+    "ic_dis": 2,
+    "lig_durumu": 13,
+    "lig_istatistik": 8,
+    "oyuncu_istatistik": 1,
+    "aralarindaki": 23,
+    "gol_beklentisi": 31,
+    "motivasyon": 30,
+    "haberler": 55
+  },
+  "celiskili_nesine_kodlari": [
+    3377966
+  ]
+}

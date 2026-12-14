@@ -1,0 +1,140 @@
+{
+  "model": "google/timesfm-2.5-200m-pytorch",
+  "model_revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
+  "cutoff_minutes": 60,
+  "grid_minutes": 10,
+  "context_points": 18,
+  "source_dates": [
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "seconds": 8.233655144000068,
+  "test_type": "historical zero-shot, not prospective validation",
+  "strict": {
+    "n": 104,
+    "mae_pp": {
+      "last": 1.702717881711193,
+      "mean_last_3_grid_ticks": 1.8470186370015338,
+      "timesfm25": 1.9014848496634884
+    },
+    "rmse_pp": {
+      "last": 2.641265782819639,
+      "mean_last_3_grid_ticks": 2.787218953901031,
+      "timesfm25": 2.7934753008361217
+    },
+    "versus_last": {
+      "mean_last_3_grid_ticks": {
+        "wins": 22,
+        "ties": 43,
+        "losses": 39
+      },
+      "timesfm25": {
+        "wins": 27,
+        "ties": 17,
+        "losses": 60
+      }
+    }
+  },
+  "all_archive_targets": {
+    "n": 685,
+    "mae_pp": {
+      "last": 1.1542646424516918,
+      "mean_last_3_grid_ticks": 1.2016932790779882,
+      "timesfm25": 1.2377454508845238
+    },
+    "rmse_pp": {
+      "last": 2.1561343420884973,
+      "mean_last_3_grid_ticks": 2.200384923554833,
+      "timesfm25": 2.228805815421047
+    },
+    "versus_last": {
+      "mean_last_3_grid_ticks": {
+        "wins": 27,
+        "ties": 585,
+        "losses": 73
+      },
+      "timesfm25": {
+        "wins": 89,
+        "ties": 330,
+        "losses": 266
+      }
+    }
+  },
+  "strict_by_day": {
+    "2026-12-12": {
+      "n": 55,
+      "mae_pp": {
+        "last": 1.4798662160228184,
+        "mean_last_3_grid_ticks": 1.5660646922042993,
+        "timesfm25": 1.560100250596459
+      },
+      "rmse_pp": {
+        "last": 2.2841216290474087,
+        "mean_last_3_grid_ticks": 2.4273864578876125,
+        "timesfm25": 2.3724744324900247
+      },
+      "versus_last": {
+        "mean_last_3_grid_ticks": {
+          "wins": 11,
+          "ties": 27,
+          "losses": 17
+        },
+        "timesfm25": {
+          "wins": 13,
+          "ties": 10,
+          "losses": 32
+        }
+      }
+    },
+    "2026-12-13": {
+      "n": 49,
+      "mae_pp": {
+        "last": 1.95285750646345,
+        "mean_last_3_grid_ticks": 2.16237510565149,
+        "timesfm25": 2.2846716445346438
+      },
+      "rmse_pp": {
+        "last": 2.9917812399422163,
+        "mean_last_3_grid_ticks": 3.142409162260788,
+        "timesfm25": 3.2007318084088037
+      },
+      "versus_last": {
+        "mean_last_3_grid_ticks": {
+          "wins": 11,
+          "ties": 16,
+          "losses": 22
+        },
+        "timesfm25": {
+          "wins": 14,
+          "ties": 7,
+          "losses": 28
+        }
+      }
+    }
+  },
+  "moving_in_strict": {
+    "n": 96,
+    "mae_pp": {
+      "last": 1.8446110385204588,
+      "mean_last_3_grid_ticks": 1.9780332117058863,
+      "timesfm25": 2.0194854424433903
+    },
+    "rmse_pp": {
+      "last": 2.7491165878244708,
+      "mean_last_3_grid_ticks": 2.895376467313679,
+      "timesfm25": 2.8889847045274824
+    },
+    "versus_last": {
+      "mean_last_3_grid_ticks": {
+        "wins": 22,
+        "ties": 37,
+        "losses": 37
+      },
+      "timesfm25": {
+        "wins": 27,
+        "ties": 14,
+        "losses": 55
+      }
+    }
+  }
+}

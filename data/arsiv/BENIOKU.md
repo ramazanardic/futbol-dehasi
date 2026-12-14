@@ -22,6 +22,10 @@ Kurallar
 * Kadın ligleri/turnuvaları alınmadı (ESPN `women/.w./nwsl/ncaa` süzgeci). Sezon adı yıl taşımayan ESPN yarışmalarında `sezon` = maç yılı.
 * Kaynak önceliği (tekrarda kazanan): football-data > openfootball > footballcsv > jfjelstul/worldcup > martj42 > Wikipedia > ESPN.
 
+## Maç önü araştırma kayıtları
+
+- [14 Aralık 2026 kaynaklı araştırma ve kapsam denetimi](../../reports/daily/2026-12-14/README.md). Kısa, bağlantılı araştırma notları ayrı tutulur; üçüncü taraf veri setleri bu arşiv tablolarına aktarılmaz.
+
 ## Özetin güncelliği
 
 - Özetin diskteki tablolarla aynı olduğunu, hiçbir dosyaya yazmadan `python scripts/arsiv_ozet.py --kontrol` ile kontrol et. Uyuşmazlık varsa alanları gösterir ve hata koduyla çıkar. CI'da da denetlenir.
