@@ -300,3 +300,28 @@ haftalık bahis etiketlerini maç envanterinden çıkarır, yerel yarışma kata
 açık eşleme adayı ekler. Adaylar resmi kimlik veya tam sezon kapsamı doğrulaması değildir;
 özellikle playoff adayları ana lig verisine işaret eder, ayrı playoff kapsamı kanıtlamaz.
 Yeni sayımlar henüz doğrulanmadı. Üretim veya veri arşivi değişmedi.
+
+
+### Nesine kısa kayıtları ve alt lig kaynakları
+
+Envanter #8: 10.264 gözlem, 8.541 eksik kimlik, 1.630 kabul, 91 kapsam dışı, 2 haftalık bahis;
+JSON veya zaman biçimi hatası yok. `nesine_kayit.py` kayıt formatı açıklamasına göre bunlar çoğunlukla
+oran değişikliği satırlarıdır. Yeni okuyucu yalnız önceki aynı kod + aynı başlama değeri metadatasını
+taşır; yeni başlama zamanı veya gelecekteki satırdan kimlik ödünç almaz. Sonuç yeniden ölçülmeli.
+
+Alt lig kaynak araştırması (14 Aralık 2026):
+- [Football Charts alt lig kataloğu](https://www.football-charts.com/lower-leagues): 47 alt lig,
+  25 ülke; ücretsiz API anahtarı mevcut ve önceki sezonla sınırlı, eski sezon ve ayrıntılı
+  istatistikler ücretli. [CC BY 4.0 açık CSV](https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing)
+  için yayımlanmış 33 erkek alt lig kodu ve ülke eşleştirmesiyle ayrı yıl/90 dakika/İY denetimi eklendi.
+  Sabit snapshot 2023–2026; 2020–2022 veya tüm alt liglerin tam kapsamı iddia edilmez.
+- [TFF 2. Lig arşivi](https://www.tff.org/default.aspx?pageID=371),
+  [3. Lig 2020/21 örneği](https://www.tff.org/Default.aspx?grupID=1890&hafta=33&pageID=1532):
+  resmi referans, [kullanım şartları](https://www.tff.org/Default.aspx?pageID=179) nedeniyle toplu
+  aktarım yok.
+- [J.League resmi 2020 J2 kayıt örneği](https://data.j-league.or.jp/SFMS01/search?competition_frame_ids=2&competition_ids=478&competition_years=2020):
+  resmi referans; toplu yeniden dağıtım izni doğrulanmadı.
+- [schochastics/football-data](https://github.com/schochastics/football-data): ODC-BY, 207 üst lig,
+  2023 sonuna kadar; 1.237.935 tüm tarihli kayıt. Kaynak zinciri, erkek kapsamı ve kimlik doğrulaması
+  gerekli; bu aşamada indirme/aktarım yok.
+- UEFA eleme kodlarının düzeltmesi ve yeni testler henüz tekrar doğrulanmadı.
