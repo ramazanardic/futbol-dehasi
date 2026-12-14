@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from advanced_ml_shadow import KEY, SCORES, FEATURES, clean, features, losses, paired_ci
+from advanced_ml_shadow import KEY, SCORES, FEATURES, LEAGUES, is_women_match, clean, features, losses, paired_ci
 from advanced_ml_count_markets import CORNER, CARD, prepare, group, options, event
 from ml_count_history_ablation import count_history
 from ml_count_component_reference import replay
@@ -88,6 +88,44 @@ def frozen_single_count_probabilities(policy, kind, projection, grouped, ratings
             raise ValueError(f"Invalid probability mass: {name}")
         out += weights[name] * (mass @ masks)
     return dict(zip(catalog, np.clip(out, 0, 1).tolist()))
+
+
+def single_fixture_features(raw, kind, division, kickoff, home, away):
+    """Return research model features, not outcomes, from strictly prior UTC days.
+
+    The internal target row is a query marker. The batch builders read feature
+    state before processing all results on that day; only features are returned.
+    This does not authenticate when the caller obtained the archive.
+    """
+    cols = {"corners": CORNER, "cards": CARD}.get(kind)
+    timestamp = pd.to_datetime(kickoff, utc=True, errors="coerce")
+    if not isinstance(timestamp, pd.Timestamp):
+        raise ValueError("Invalid kickoff")
+    day = timestamp.tz_convert(None).normalize()
+    if (cols is None or division not in LEAGUES or pd.isna(day)
+            or any(not isinstance(t, str) or not t or t != t.strip() for t in (home, away))
+            or home == away or is_women_match(division, home, away)):
+        raise ValueError("Invalid research fixture")
+    if not set(KEY + SCORES + cols).issubset(raw.columns):
+        raise ValueError("Archive is missing required feature inputs")
+    days = pd.to_datetime(raw.MatchDate, utc=True, errors="coerce").dt.tz_convert(None).dt.normalize()
+    prior = raw.loc[(days < day) & (raw.Division == division)]
+    scored = clean(prior, end_day=day)
+    counted = prepare(prior, scored, cols)
+    marker = dict(zip(KEY, (division, day, home, away), strict=True))
+    # No current/future fixture from the source survives the cutoff, and this
+    # query marker is sorted onto the last day, so its dummy values are unused.
+    query = {**marker, **dict.fromkeys(SCORES + cols, 0)}
+    goal = features(pd.concat([scored, pd.DataFrame([query])], ignore_index=True))
+    if goal.empty:
+        raise ValueError("Insufficient prior goal history")
+    count, names = count_history(pd.concat([counted, pd.DataFrame([query])], ignore_index=True), cols)
+    for key, value in marker.items():
+        goal = goal.loc[goal[key] == value]
+        count = count.loc[count[key] == value]
+    if len(goal) != 1 or len(count) != 1:
+        raise ValueError("Insufficient or ambiguous prior fixture history")
+    return pd.concat([goal[FEATURES].reset_index(drop=True), count[names].reset_index(drop=True)], axis=1)
 
 
 def evaluate(d, rows, kind, cols, extra):
