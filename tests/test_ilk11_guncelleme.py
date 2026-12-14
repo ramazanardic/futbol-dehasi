@@ -167,7 +167,7 @@ def test_script_writes_one_ledger_row_per_match(tmp_path, monkeypatch):
     assert len(led.read("kadro")) == 1
     assert mod.run_once(args, espn=FakeEspn(), now=now, load_refs=lambda: None) == []  # ikinci kez yazılmaz
     assert "Yedek" not in (tmp_path / "cikti" / "2026-12-11.md").read_text(encoding="utf-8")
-    report = IK.render("t", led.read("tahminler"), [{"id": rows[0]["id"], "ft": [0, 2], "ht": [0, 1]}], [], [],
+    report = IK.render("t", led.read("tahminler"), [{"id": rows[0]["id"], "kickoff_utc": rows[0]["kickoff_utc"], "ft": [0, 2], "ht": [0, 1]}], [], [],
                        kadro=led.read("kadro"))
     assert "İlk 11 güncellemesi" in report and "MS (1X2) | 1 |" in report
 

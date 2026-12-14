@@ -267,6 +267,9 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             rec = owner
         prices = _prices(head, group, now)
         league = next((G._fd_league(r.get("league")) for r in group if G._fd_league(r.get("league"))), None)
+        if not league and b and b.get("league") and b.get("kickoff_utc") and IK.utc(b["kickoff_utc"]) == ko:
+            from quantfoot.data.engine_archive import primary_division
+            league = G._fd_league(primary_division(b["league"]))
         if rec is None:
             if ko > horizon or not fresh:
                 continue
@@ -279,7 +282,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                 mid += "-2"
             ids.add(mid)
             rec = {"id": mid, "kayit_utc": stamp, "kickoff_utc": IK.iso(ko), "home": str(head["home"]),
-                   "away": str(head["away"]), "lig": league, "kaynaklar": sorted({str(r.get("source")) for r in group}),
+                   "away": str(head["away"]), "lig": league, "lig_adi": (b or {}).get("league"), "kaynaklar": sorted({str(r.get("source")) for r in group}),
                    **prices, "kapanis": kap, "yari": IK.slim(yari, IK.YARI_KEYS), "surum": version,
                    "not": None if prices["ou25"] else "2.5 fiyatı yok: yalnız sonuç pazarları"}
             new_t.append(rec)
@@ -491,15 +494,17 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         from quantfoot.evaluation.settlement import fetch_espn_result
 
         fetch_event = fetch_espn_result
-    from quantfoot.data.verified_results import fetch_day, index_day
-    from quantfoot.data.fixture_identity import fixture_key
+    from quantfoot.data.verified_results import fetch_day, index_day, secondary_targets
     (results,) = ledger.read_canonical("sonuclar")
     done = {s["id"] for s in results}
-    used = {r.get("livescore_event") for r in results}
+    raw_results = ledger.read("sonuclar")
+    used = {str(r["livescore_event"]) for r in raw_results if r.get("livescore_event")}
+    used_espn = {str(r["espn_event"]) for r in raw_results if r.get("espn_event")}
     secondary = {}
     seen: set[str] = set()
     todo = []
     (predictions,) = ledger.read_canonical("tahminler")
+    targets = secondary_targets(predictions) if use_secondary else {}
     for t in predictions:
         if t["id"] in done or t["id"] in seen:
             continue
@@ -531,7 +536,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         ev = SI.match_event({"home": t["home"], "away": t["away"], "kickoff_utc": t["kickoff_utc"]}, events)
         if ev is None:
             stats["sonuc_eslesmedi"] += 1
-            if use_secondary:
+            if t["id"] in targets:
                 kickoff = IK.utc(t["kickoff_utc"])
                 date = kickoff.astimezone(IK.TSI).date()
                 if date not in secondary:
@@ -540,7 +545,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
                         stats.setdefault("ikincil_hata", []).append(date.isoformat())
                         payload = {}
                     secondary[date] = index_day(payload, date)
-                proof = secondary[date].get((kickoff, fixture_key(t)))
+                proof = secondary[date].get(targets[t["id"]])
                 if proof and proof["livescore_event"] not in used:
                     used.add(proof["livescore_event"])
                     rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"],
@@ -548,6 +553,9 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
                     stats["ikincil_sonuc"] = stats.get("ikincil_sonuc", 0) + 1
             continue
         eid = ev["id"]
+        if str(eid) in used_espn:
+            stats["sonuc_teyitsiz"] += 1
+            continue
         if eid not in fetched:
             try:
                 fetched[eid] = fetch_event(eid)
@@ -586,6 +594,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
                                                            "espn_event": str(eid), "gozlem_utc": IK.iso(observed_at)}
                 except (KeyError, TypeError, ValueError):
                     pass
+        used_espn.add(str(eid))
         rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"], "kayit_utc": IK.iso(now), "ft": ft, "ht": ht,
                      "durum": status, "espn_event": ev["id"], "espn_ev": ev["home_names"][0],
                      "espn_dep": ev["away_names"][0], **details})

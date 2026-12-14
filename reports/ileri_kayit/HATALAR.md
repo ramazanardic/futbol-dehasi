@@ -8,12 +8,12 @@ Kapsam her motorun kendi zaman damgalı maçlarıdır. Beklenen X, beraberlik ol
 
 | Motor ve pazar | Maç | Yanlış ilk tercih | Gerçek X | Beklenen X | Kaçan X |
 |---|---:|---:|---:|---:|---:|
-| Kapanış · MS | 409 | 185 | 104 | 97.53 | 104 |
-| Yarı · İY | 409 | 226 | 162 | 158.46 | 66 |
-| Pro · MS | 146 | 67 | 35 | 36.71 | 35 |
-| Yarı · 2Y | 248 | 124 | 79 | 81.52 | 60 |
+| Kapanış · MS | 588 | 263 | 150 | 141.06 | 149 |
+| Yarı · İY | 588 | 319 | 226 | 229.05 | 88 |
+| Pro · MS | 155 | 73 | 39 | 38.83 | 39 |
+| Yarı · 2Y | 377 | 192 | 131 | 124.88 | 97 |
 
-Sonuçlanan 2 değerli seçimden 0 tuttu; beklenen 0.77 (z = -1.12). Kâr/zarar -2.00 birim, getiri %-100,0, kapanışa göre CLV %-29,5.
+Sonuçlanan 6 değerli seçimden 2 tuttu; beklenen 2.48 (z = -0.4). Kâr/zarar -1.90 birim, getiri %-31,7, kapanışa göre CLV %-29,5.
 
 ## Kayıpların nedenleri
 
@@ -21,18 +21,20 @@ Bir kayıp birden çok nedene girebilir. Yalnız `varyans` etiketli kayıp, fiya
 
 | Neden | Kayıp | Açıklama |
 |---|---|---|
+| borsa_fiyati | 4 | keskin fiyat Pinnacle değil, borsa |
 | eski_fiyat | 2 | seçim anındaki keskin fiyat 2 saatten eskiydi |
-| borsa_fiyati | 2 | keskin fiyat Pinnacle değil, borsa |
 | uzun_oran | 2 | beklenen olasılık %40'ın altında, kayıp zaten daha olasıydı |
 
 ## Son gün: 2026-12-11
 
-2 sonuçlanan seçim, 0 tuttu (beklenen 0.77). Kâr/zarar -2.00 birim.
+6 sonuçlanan seçim, 2 tuttu (beklenen 2.48). Kâr/zarar -1.90 birim.
 
 | Maç | Tür | Seçim | Oran | Beklenen | EV | CLV | Nedenler |
 |---|---|---|---|---|---|---|---|
 | 202612111700-mosta-fc-gzira-united-fc | deger | MS 1 | 2.75 | %38,7 | %+6,5 | – | eski_fiyat, borsa_fiyati, uzun_oran |
 | 202612111700-mosta-fc-gzira-united-fc | motor_deger | MS 1 | 2.75 | %38,7 | %+6,5 | – | eski_fiyat, borsa_fiyati, uzun_oran |
+| 202612111900-derby-county-u21-brentford-u21 | deger | MS 2 | 2.23 | %50,7 | %+13,1 | – | borsa_fiyati |
+| 202612111900-derby-county-u21-brentford-u21 | motor_deger | MS 2 | 2.23 | %50,7 | %+13,1 | – | borsa_fiyati |
 
 ## Tekrarlayan hata kalıpları
 
@@ -44,5 +46,5 @@ En az 30 sonuçlanmış seçimde, tutan sayısı beklenenden anlamlı az (z ≤ 
 
 Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta 1,25 ve üstü en olası seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.
 
-Kayıtlı 575, sonuçlanan 388, tutan 209 (beklenen 201.49). Oynansaydı kâr/zarar -61.25 birim, kapanışa göre CLV %-18,1 (499 seçim).
+Kayıtlı 575, sonuçlanan 513, tutan 261 (beklenen 265.71). Oynansaydı kâr/zarar -104.56 birim, kapanışa göre CLV %-18,1 (499 seçim).
 

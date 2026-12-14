@@ -3,7 +3,7 @@
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
 Son kayıt turu (UTC) 2026-12-14T15:38:26+00:00.
-Maç öncesi tahmin 668, doğrulanmış sonuç 409.
+Maç öncesi tahmin 659, doğrulanmış sonuç 588.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -11,9 +11,9 @@ Karışım iki motora eşit ağırlıkla başlar. Bir maç için yalnız tahmin 
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 146 | %54.1 | 0.5805 | 0.9740 |
-| Kapanış | 146 | %55.5 | 0.5589 | 0.9443 |
-| Öğrenen karışım | 146 | %53.4 | 0.5675 | 0.9561 |
+| Pro | 155 | %52.9 | 0.5878 | 0.9835 |
+| Kapanış | 155 | %54.8 | 0.5623 | 0.9490 |
+| Öğrenen karışım | 155 | %52.9 | 0.5726 | 0.9630 |
 
 ## Nesine oran hareketleri
 
