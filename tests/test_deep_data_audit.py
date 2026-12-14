@@ -94,3 +94,40 @@ def test_archive_overlap_keeps_conflicts_and_unmatched_separate(tmp_path):
     assert result["unmatched_strict_key"] == 1
     assert result["source_invalid"] == 3
     assert result["regular_score_from_final"] == 2
+
+
+def test_normalized_candidates_are_diagnostic_only(tmp_path):
+    import gzip
+
+    from deep_data_audit import archive_overlap
+
+    (tmp_path / "arsiv").mkdir()
+    (tmp_path / "matches.csv").write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n"
+        "E0,2026-01-01,Koln FC,Away,2,1,1,0\n"
+        "E0,2026-02-01,Koln FC,Away,2,1,1,0\n"
+        "E0,2026-02-02,Koln,Away,2,1,1,0\n",
+        encoding="utf-8",
+    )
+    with gzip.open(tmp_path / "arsiv/maclar.csv.gz", "wt", encoding="utf-8") as stream:
+        stream.write("yarisma,durum,tarih,ev,dep,hg,ag,iy_ev,iy_dep\n")
+    path = tmp_path / "sample.db"
+    with sqlite3.connect(path) as db:
+        db.executescript("""
+        CREATE TABLE teams(team_id, name);
+        INSERT INTO teams VALUES (1,'Köln'), (2,'Away');
+        CREATE TABLE matches(local_date,home_team_id,away_team_id,
+            home_goals_regular_time,away_goals_regular_time,
+            home_goals_half_time,away_goals_half_time,competition_code,status,
+            home_goals,away_goals,extra_time_played,shootout_home_goals,shootout_away_goals);
+        INSERT INTO matches VALUES
+            ('2026-01-02',1,2,NULL,NULL,1,0,'PL','played',2,1,0,NULL,NULL),
+            ('2026-02-01',1,2,NULL,NULL,1,0,'PL','played',2,1,0,NULL,NULL),
+            ('2026-03-01',1,2,NULL,NULL,1,0,'PL','played',2,1,0,NULL,NULL);
+        """)
+    result = archive_overlap(path, "PL", tmp_path)
+    assert result["matching_full_time"] == 0
+    assert result["unmatched_strict_key"] == 3
+    assert result["unmatched_unique_normalized_candidate"] == 1
+    assert result["unmatched_ambiguous_normalized_candidates"] == 1
+    assert result["unmatched_no_normalized_candidate"] == 1
