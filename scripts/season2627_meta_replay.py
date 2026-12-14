@@ -47,7 +47,6 @@ def options(rows,market,route):
         raise ValueError("Unknown route")
     if base not in by_ref:
         return None
-    names=[n for n in names if n in by_ref]
     required=names+[n+" + TimesFM15" for n in names]
     if not all(n in by_ref for n in required):
         raise ValueError("Missing required reference or hybrid")
@@ -173,8 +172,8 @@ def main():
     print(json.dumps({"skipped_groups":len(r["skipped"]),"pooled_groups":len(r["pooled"]),
                       "switched_groups":sum(x["switched_matches"]>0 for x in r["pooled"]),
                       "core":[x for x in r["pooled"] if x["market"] in ("1:1x2","4:over_2.5","4:over_5.5","7:btts","11:1x2","12:1x2","13:htft","18:total_over_9.5","19:total_over_4.5")]},ensure_ascii=False))
-    if set(r["goal_leagues"])!=set(LEAGUES) or not r["pooled"]:
-        raise RuntimeError("Missing goal leagues or empty replay")
+    if set(r["goal_leagues"])!=set(LEAGUES) or set(r["count_leagues"])!=set(LEAGUES) or not r["pooled"] or r["skipped"]:
+        raise RuntimeError("Missing leagues, empty replay or rejected common samples")
 
 
 if __name__=="__main__":
