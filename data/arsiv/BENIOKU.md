@@ -44,6 +44,7 @@ Kurallar
 | ESPN herkese açık scoreboard (site.api.espn.com) | 2003-01 → bugün, ~220 lig/kupa/kıta/milli turnuva; yalnız sonuç satırı (tarih, takımlar, skor, durum) | herkese açık API, kimlik doğrulamasız; ham JSON saklanmadı, yalnız olgusal sonuç |
 | jfjelstul/worldcup | Dünya Kupası maçları ve oyuncu (gol/kart/maç) toplamları | **CC BY-SA 4.0** — atıf: Joshua C. Fjelstul, Ph.D., “The Fjelstul World Cup Database”, © 2023; türev veri de aynı lisansla paylaşılır |
 | Wikipedia sezon sayfaları (`/wiki/` HTML, robots izinli, ~3 istek/sn) | ~63 ligin sonuç matrisi ve gol krallığı (1995–2025) | **CC BY-SA 4.0** — atıf: Wikipedia katkıcıları; `kaynak=wikipedia` satırları aynı lisansla |
+| Football Charts (`Damir81/football-charts-results-goal-timing`, sabit commit `58fb2c95`, `fc/*`) | 88 erkek ligi (2023–2026) tarihli 90 dk ve İY skorları (`kaynak=football_charts`) | **CC BY 4.0** — atıf: Damir Devetak / Football Charts (football-charts.com), DOI `10.5281/zenodo.22295583` |
 
 Not: CC BY-SA kaynaklar (jfjelstul, Wikipedia) yalnız `kaynak` sütunuyla işaretli satırlardadır; bu satırları yeniden dağıtırken atıf ve aynı lisans gerekir.
 

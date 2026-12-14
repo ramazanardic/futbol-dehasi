@@ -9,57 +9,74 @@ from quantfoot.data.oto_arastirma import load_archive_history
 LEAGUES = {
     "Türkiye Süper Ligi": "T1",
     "Türkiye Süper Lig": "T1",
-    "Türkiye 1. Lig": "wiki/turkiye2",
+    "Türkiye 1. Lig": ("fc/turkey2", "europe/turkey/tr2", "wiki/turkiye2"),
     "İngiltere Premier Lig": "E0",
     "İngiltere Championship": "E1",
     "İngiltere 1. Lig": "E2",
     "İngiltere 2. Lig": "E3",
     "İngiltere Ulusal Lig": "EC",
+    "İngiltere Ulusal Lig, Kuzey": "fc/north",
+    "İngiltere Ulusal Lig, Güney": "fc/south",
     "İtalya Serie A": "I1",
     "İtalya Serie B": "I2",
+    "İtalya Serie C": ("italy/3-seriec_a", "italy/3-seriec_b", "italy/3-seriec_c", "fc/italy3a", "fc/italy3b"),
+    "İtalya Campionato Primavera 1": "fc/italy19",
     "İspanya La Liga": "SP1",
     "İspanya 2. Lig": "SP2",
-    "İspanya Primera RFEF": "wiki/ispanya3",
+    "İspanya Primera RFEF": ("fc/primera1", "fc/primera2"),
     "İspanya 3. Federasyon": "wiki/ispanya3",
-    "İspanya Segunda RFEF": "wiki/ispanya4",
+    "İspanya Segunda RFEF": ("fc/segunda1", "fc/segunda2", "fc/segunda3", "fc/segunda4", "fc/segunda5"),
     "Fransa Ligue 1": "F1",
     "Fransa Ligue 2": "F2",
+    "Fransa Ulusal Lig": "fc/france3",
     "Almanya Bundesliga": "D1",
     "Almanya Bundesliga 2": "D2",
     "Almanya 2. Bundesliga": "D2",
-    "Almanya 3. Lig": "openligadb/bl3",
+    "Almanya 3. Lig": ("fc/germany3", "openligadb/bl3"),
     "Hollanda Eredivisie": "N1",
-    "Hollanda 1. Lig": "espn/ned.2",
+    "Hollanda 1. Lig": ("espn/ned.2", "fc/holland2"),
+    "Hollanda 2. Lig": "fc/holland3",
     "Portekiz Premier Lig": "P1",
-    "Portekiz 2. Lig": "wiki/portekiz2",
+    "Portekiz 2. Lig": ("fc/portugal2", "europe/portugal/pt2"),
     "Portekiz 3. Lig A Grubu": "wiki/portekiz3",
     "Portekiz 3. Lig B Grubu": "wiki/portekiz3",
     "Belçika Pro Lig": "B1",
     "Avusturya Bundesliga": "AUT",
-    "Avusturya 2. Lig": "wiki/avusturya2",
+    "Avusturya 2. Lig": ("fc/austria2", "austria/2-liga2"),
     "İsviçre Süper Lig": "SUI",
-    "İsviçre Challenge Ligi": "wiki/isvicre2",
+    "İsviçre Challenge Ligi": ("fc/swiss2", "europe/switzerland/ch2"),
     "İskoçya Premiership": "SC0",
     "İskoçya Championship": "SC1",
     "İskoçya 1. Lig": "SC2",
     "İskoçya 2. Lig": "SC3",
     "İskoçya Lig Kupası": "SC0",
     "Yunanistan Süper Lig": "G1",
+    "Yunanistan 2. Lig": "fc/greece2",
     "Polonya Ekstraklasa": "POL",
     "Romanya 1. Lig": "ROM",
     "Slovakya Superliga": "wiki/slovakya",
-    "Sırbistan Süper Ligi": "wiki/sirbistan",
+    "Sırbistan Süper Ligi": ("fc/serbia1", "wiki/sirbistan"),
+    "Slovenya 1. Lig": "fc/slovenia1",
     "Norveç Eliteserien": "NOR",
     "İsveç Allsvenskan": "SWE",
+    "İsveç 2. Lig": "fc/sweden2",
+    "Danimarka 2. Lig": "fc/denmark2",
+    "Çekya 2. Lig": "fc/czech2",
     "Finlandiya Veikkausliiga": "FIN",
     "İrlanda Premier Ligi": "IRL",
     "Endonezya 1. Lig": "IDN",
     "Hindistan Süper Ligi": "espn/ind.1",
     "Japonya J Ligi": "JAP",
+    "Japonya J2 Ligi": "fc/japan2",
+    "Güney Kore K-Lig 1": "fc/korea1",
+    "Güney Kore K-Lig 2": "fc/korea2",
+    "Tayland 1. Lig": "fc/thai1",
     "Çin Süper Ligi": "CHN",
     "Rusya Premier Ligi": "RUS",
     "Avustralya A-Ligi": "espn/aus.1",
     "Suudi Arabistan Pro Lig": "espn/ksa.1",
+    "Suudi Arabistan 1. Lig": "fc/saudi2",
+    "Kuveyt Premier Ligi": "fc/kuwait",
     "Güney Afrika Premier Ligi": "espn/rsa.1",
     "Brezilya Serie A": "BRA",
     "Brezilya Serie B": "espn/bra.2",
@@ -85,7 +102,7 @@ LEAGUES = {
     "K. Rika Prmr Division, Apertura": "espn/crc.1",
     "Ukrayna Premier Ligi": "wiki/ukrayna",
     "Çekya 1. Lig": "wiki/cekya",
-    "Cezayir 1. Lig": "wiki/cezayir",
+    "Cezayir 1. Lig": ("fc/algir1", "wiki/cezayir"),
     "Nijerya Premier Ligi": "world/africa/nigeria/ng1",
     "Ruanda Ulusal Lig": "world/africa/rwanda/rw1",
     "Uganda Premier Ligi": "world/africa/uganda/ug1",
@@ -99,11 +116,12 @@ LEAGUES = {
     "Tunus 1. Lig": "wiki/tunus",
     "İsrail Premier Ligi": "wiki/israil",
     "Hırvatistan 1. HNL": "europe/croatia/hr1",
-    "Macaristan 1. Ligi": "europe/hungary/hu1",
-    "Azerbaycan Premier Lig": "europe/azerbaijan/az1",
-    "Polonya 1. Lig": "europe/poland/pl2",
-    "Mısır Premier Lig": "world/africa/egypt/eg1",
-    "Fas Premier Ligi": "world/africa/morocco/ma1",
+    "Macaristan 1. Ligi": ("fc/hungary1", "europe/hungary/hu1"),
+    "Macaristan 2. Lig": "fc/hungary2",
+    "Azerbaycan Premier Lig": ("fc/azer", "europe/azerbaijan/az1"),
+    "Polonya 1. Lig": ("fc/poland2", "europe/poland/pl2"),
+    "Mısır Premier Lig": ("fc/egypt", "world/africa/egypt/eg1"),
+    "Fas Premier Ligi": ("fc/morocco", "world/africa/morocco/ma1"),
     "Bulgaristan 1. Lig": "europe/bulgaria/bg1",
     "Kıbrıs 1. Lig": "europe/cyprus/cy1",
 }
@@ -143,8 +161,27 @@ ALIASES = {
 FIELDS = ["MatchDate", "Division", "HomeTeam", "AwayTeam", "FTHome", "FTAway"]
 
 
+def _wanted_codes():
+    codes = set()
+    for val in LEAGUES.values():
+        if isinstance(val, (tuple, list)):
+            codes.update(val)
+        else:
+            codes.add(val)
+    return codes
+
+
+def _alias_map(div):
+    codes = div if isinstance(div, (tuple, list)) else (div,)
+    merged = {}
+    for code in codes:
+        merged.update(ALIASES.get(code, {}))
+    return merged
+
+
 def history(root, day):
     root = Path(root)
+    wanted = _wanted_codes()
     frames = [load_archive_history(root, before_day=day, min_year=2023)[FIELDS]]
     for name in ("maclar", "eksik_ligler_son_2_sezon"):
         path = root / "arsiv" / (name + ".csv.gz")
@@ -152,7 +189,7 @@ def history(root, day):
             continue
         for part in pd.read_csv(path, usecols=["tarih", "yarisma", "ev", "dep", "hg", "ag", "durum"], chunksize=100000):
             q = part.loc[
-                (part.durum == "FT") & part.yarisma.isin(LEAGUES.values()) & (part.tarih >= "2023-01-01"),
+                (part.durum == "FT") & part.yarisma.isin(wanted) & (part.tarih >= "2023-01-01"),
                 ["tarih", "yarisma", "ev", "dep", "hg", "ag"],
             ].copy()
             if len(q):
@@ -188,7 +225,7 @@ def blocked(team):
 def identify(name, pool, div):
     if name in pool:
         return name
-    query = ALIASES.get(div, {}).get(name, name)
+    query = _alias_map(div).get(name, name)
     if query in pool:
         return query
     scores = sorted(((fixture_similarity(query, t), t) for t in pool), reverse=True)
@@ -201,12 +238,27 @@ def resolve(b, groups):
     lg = b.get("league")
     if isinstance(lg, str) and ("Haftalık Bahisler" in lg or "Özel Bahisler" in lg):
         return None, "ozel_bahis"
-    div = LEAGUES.get(lg, lg)
-    if div not in groups:
-        return None, "lig_yok"
-    g = groups[div]
+    div_spec = LEAGUES.get(lg, lg)
+    if isinstance(div_spec, (tuple, list)):
+        parts = [groups[c] for c in div_spec if c in groups]
+        if not parts:
+            return None, "lig_yok"
+        div = div_spec[0] if len(parts) == 1 else "|".join(div_spec)
+        g = (
+            parts[0]
+            if len(parts) == 1
+            else pd.concat(parts, ignore_index=True).drop_duplicates(FIELDS).sort_values("MatchDate", kind="stable")
+        )
+        groups[div] = g
+        alias_key = div_spec
+    else:
+        div = div_spec
+        if div not in groups:
+            return None, "lig_yok"
+        g = groups[div]
+        alias_key = div
     pool = set(g.HomeTeam) | set(g.AwayTeam)
-    h, a = [identify(b[k], pool, div) for k in ("home", "away")]
+    h, a = [identify(b[k], pool, alias_key) for k in ("home", "away")]
     if not h or not a or h == a:
         return None, "takim_belirsiz"
     for team in (h, a):

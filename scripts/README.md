@@ -64,6 +64,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 6. Arşiv güncelleme ve onarım
 
+- `arsiv_2020_tamamla.py`: 2020+ kadın turnuvası temizliği, 3 yanlış National League satırı temizliği, `0-0` İY onarımı, CC BY 4.0 Football Charts (88 erkek ligi) ve ESPN scoreboard eklemeleri (`--dry-run` destekli).
 - `arsiv_guncelle.py`: `data/matches.csv`'yi football-data.co.uk ile günceller.
 - `arsiv_kur.py`: geniş maç arşivini (`data/arsiv/`) kurar.
 - `arsiv_ek_kaynak.py`: arşive ek kaynakları tekrarsız ekler.

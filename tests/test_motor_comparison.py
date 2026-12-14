@@ -182,3 +182,31 @@ def test_new_archive_aliases_and_cross_country_corner_guard(monkeypatch, tmp_pat
                            nesine_lig="Endonezya 1. Lig")]
     assert "0 maç (arşivde takımı bulunmayan 1)" == G.st_korner_kart(ctx)
     assert ctx.matches[0].korner_kart == {}
+
+
+def test_multi_code_fc_leagues_merge_and_estimate():
+    fc_j2 = pd.DataFrame(
+        [(pd.Timestamp(2026, 11, d), "fc/japan2", "Albirex Niigata", "Blaublitz Akita", 2, 1)
+         for d in range(1, 6)],
+        columns=ea.FIELDS,
+    )
+    bl3 = pd.DataFrame(
+        [(pd.Timestamp(2026, 11, d), "openligadb/bl3", "Dynamo Dresden", "Hansa Rostock", 1, 0)
+         for d in range(1, 4)],
+        columns=ea.FIELDS,
+    )
+    fc_g3 = pd.DataFrame(
+        [(pd.Timestamp(2026, 11, d), "fc/germany3", "Dynamo Dresden", "Hansa Rostock", 1, 0)
+         for d in range(4, 7)],
+        columns=ea.FIELDS,
+    )
+    groups = {"fc/japan2": fc_j2, "openligadb/bl3": bl3, "fc/germany3": fc_g3}
+    assert ea.resolve({"home": "Albirex Niigata", "away": "Blaublitz Akita", "league": "Japonya J2 Ligi"}, groups)[0] == (
+        "fc/japan2", "Albirex Niigata", "Blaublitz Akita"
+    )
+    pair, reason = ea.resolve({"home": "Dynamo Dresden", "away": "Hansa Rostock", "league": "Almanya 3. Lig"}, groups)
+    assert reason is None and pair == ("fc/germany3|openligadb/bl3", "Dynamo Dresden", "Hansa Rostock")
+    merged = groups[pair[0]]
+    assert len(merged) == 6
+    probs = ea.estimate(merged, "Dynamo Dresden", "Hansa Rostock", DAY, {})
+    assert abs(probs["MS 1"] + probs["MS X"] + probs["MS 2"] - 1.0) < 1e-6

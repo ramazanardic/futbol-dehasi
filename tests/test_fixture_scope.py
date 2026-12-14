@@ -11,6 +11,9 @@ def test_fixture_scope_labels():
         assert excluded({"away": "Chelsea " + suffix})
     assert excluded({"gender": "female"})
     assert excluded({"isWomen": True})
+    for comp in ("espn/esp.copa_de_la_reina", "espn/fifa.shebelieves", "milli/2019 FIFA Women's World Cup",
+                 "espn/conmebol.america.femenina", "espn/global.arnold.clark_cup", "espn/global.pinatar_cup"):
+        assert excluded({"yarisma": comp}), comp
     for name in ("Wolverhampton", "Sheffield Wednesday", "Chelsea", "FC Frauenfeld"):
         assert not excluded({"league": "K League", "home": name})
 
