@@ -91,3 +91,12 @@ Kapanış kıyası: Betfair ve Pinnacle ayrı kaynaklar. Betfair'de sabit %15 go
 - Gol Zamanı yalnız en çok gol olan yarı; dakika pazarları kapsam dışıdır. Kart verisi sarı+kırmızı ham adet, bahis sağlayıcısının kart puanı değildir. Korner/kart doğrulanmış 90 dakika sayılarıyla ölçülür.
 - Her temsilci pazar için örneklem, sınıf sayıları, log-loss, Brier, isabet, haftalık blok güven aralıkları. Geriye dönük çoklu kıyaslar keşif amaçlıdır, istatistiksel üstünlük ya da üretim onayı değildir. 20 ailenin bütün MTID/seçenekleri kapsanmış sayılmaz.
 - İleri kayıtlar ayrı artifact'larda; iki saatlik güvenlik aralığı, gerçek GitHub upload zamanı ve digest kontrolü, ilk kayıt, doğrulanmış skor/istatistik. Sürekli zamanlama henüz kurulmadı; artifact saklama süresi 90 gün.
+
+## 2026-12-14 araştırma kararı (üretim dışı)
+
+- 22 lig, 2.558 uygun maç, 1.944 tahminli maç; 18 ailede 174 temsilî pazar grubu. Sabit %15 TimesFM, iki basit referansı yalnız 17/174 grupta betimsel olarak geçti. Pazarlar bağımsız örnekler değildir.
+- Wyscout CC BY 4.0 2017/18: beş erkek ligi, 1.822 skoru doğrulanmış maç; 71.628 oyuncu-alan değerlendirmesi. 60 lig-pazar kıyasının 15'inde TimesFM iki kontrolü geçti. İlk 11 tarihsel olarak biliniyor; bağımsız kör test veya güncel oyuncu performansı kanıtı değildir.
+- Korner: mevcut LightGBM mimarisi yeniden eğitildi; 5.916 geliştirme ve 1.602 değerlendirme maçı, 14 pazar. Dört pazarın doğrudan TimesFM karması iki referansı betimsel olarak geçti; hiçbirinde iki kontrolü birden istatistiksel olarak geçtiği kanıtlanmadı. Ağırlık önerisi **0**, canlı model değişmez. Korner fiyatı ile kâr ölçülmedi.
+- Çalıştırmalar: https://github.com/ramazanardic/futbol-dehasi/actions/runs/49253485071 ; https://github.com/ramazanardic/futbol-dehasi/actions/runs/49258893859 ; https://github.com/ramazanardic/futbol-dehasi/actions/runs/49259612640 .
+- Kör kayıt v2: uygun 0, tahmin 0. V3, 24 saat tazelik ve 2 saat önceden sunucu kayıt şartını gevşetmeden mevcut kanonik ileri maç defterinden erkek lig kodu taşıyan maçları seçer. Eski fiyat satırı sadece aynı lig, kesin başlama zamanı ve iki takımın doğrulanabilir yazımını teyit etmek için kullanılır; fiyat model girdisi değildir. Arşiv takım adı eşlemesi belirsizse tahmin yapılmaz. Önceki protokollerle birleştirilmez.
+- Açık engeller: güncel oyuncu geçmişi/kadro, gol olay dakikası, doğrulanmış korner ve kart fiyatı, sağlayıcıya özel kart puanı, yeterli ileri test örneklemi. Üretim onayı yok.
