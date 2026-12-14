@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     safest = picks["en_guvenli"]
     print()
     if safest is None:
-        print(f"En güvenli tercih: Pas (en az {args.min_oran:.2f} oranla verilen pazar yok)")
+        print(f"En güvenli tercih: Pas (en az {max(MIN_ODDS, args.min_oran):.2f} oranla verilen pazar yok)")
     else:
         print(f"En güvenli tercih: {safest.market} @ {safest.odds:.2f} — olasılık %{100 * safest.probability:.1f}, "
               f"beklenen getiri {safest.edge:+.1%}")

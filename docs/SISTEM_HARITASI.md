@@ -50,12 +50,13 @@ Web paneli (`server.js`, `terminal/`, `scripts/api_bridge.py`) ve eski statik sa
 İş bölümü: script sayısal kısmı yapar, komutu çalıştıran yapay zekâ her maçı kendi web araştırmasıyla inceler.
 Script sırayla: `git pull` → `references.json`'dan günün başlamamış maçları (aynı maçın farklı kaynakları birleştirilir)
 → Premier Lig için FPL sakat/cezalı listesi → Kapanış Motoru → Yarı Motoru → Nesine değer listesi ve maç başına
-tercih (≥ 1,30, çifte şans yok) → oran kayması (Bet365 fiyatı olan maçlar) → korner/kart (Model tahmini) →
+tercih (≥ 1,25, çifte şans ve tek/çift yok) → oran kayması (Bet365 fiyatı olan maçlar) → korner/kart (Model tahmini) →
 `arastirma.json`'daki araştırma → isteğe bağlı tam maç dosyası. Her adım bağımsızdır; düşen adım raporun
 "Eksik kalanlar" bölümüne yazılır. Çıktı `tahminler/gunluk/<tarih>/` altında `rapor.md`, `rapor.json` ve
-`arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` her maç için 15 boş başlıkla (form, ligdeki durum,
+`arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` uygun maçlar için araştırma başlıklarıyla (form, ligdeki durum,
 lig ve oyuncu istatistikleri, sakat/cezalı, muhtemel kadro, aralarındaki maçlar, xG, hakem, motivasyon, fikstür...)
-yazılır; yapay zekâ doldurup komutu tekrar çalıştırınca rapor ikisini birleştirir. Bu akış Firecrawl kullanmaz.
+ve 20 pazar ailesiyle yazılır; keskin fiyatı olmayan açık bülten maçları da yalnız araştırma için yer alır.
+Yapay zekâ doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Bu akış Firecrawl kullanmaz.
 
 ## 6. GitHub Actions
 

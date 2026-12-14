@@ -77,7 +77,10 @@ def test_min_odds_and_implausible_edges_are_dropped():
     m = [{"home": "Galatasaray", "away": "Fenerbahçe", "kickoff_utc": "2026-12-12T17:00:00+00:00",
           "odds": {"MS 1": 1.25, "MS 2": 9.0}}]
     low = nd.value_bets(m, [_ref(x12=[1.20, 6.0, 15.0])], now=NOW, min_ev=-1.0)
-    assert all(r["selection"] != "MS 1" for r in low)  # 1,25 < 1,30
+    assert any(r["selection"] == "MS 1" for r in low)  # sınır dahil
+    m[0]["odds"]["MS 1"] = 1.24
+    below = nd.value_bets(m, [_ref(x12=[1.20, 6.0, 15.0])], now=NOW, min_ev=-1.0, min_odds=1.0)
+    assert all(r["selection"] != "MS 1" for r in below)
     big = nd.value_bets(m, [_ref(x12=[1.5, 4.0, 5.0])], now=NOW, min_ev=0.0)
     assert all(r["ev"] < nd.MAX_EV for r in big)
 
