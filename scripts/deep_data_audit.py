@@ -7,6 +7,8 @@ import datetime as dt
 import gzip
 import re
 import unicodedata
+import zipfile
+from zoneinfo import ZoneInfo
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 import json
@@ -178,7 +180,62 @@ def _reference_verdict(reference, date, home, away, ft, archive_scores):
     return "supports_neither"
 
 
-def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Path | None = None) -> dict:
+
+WYSCOUT_SCOPE = {
+    "PL": ("England", "Europe/London"), "LL": ("Spain", "Europe/Madrid"),
+    "SA": ("Italy", "Europe/Rome"), "BL": ("Germany", "Europe/Berlin"),
+    "L1": ("France", "Europe/Paris"),
+}
+
+
+def _wyscout_index(directory: Path, code: str):
+    """2017/18 men's top-flight sample; use identities, not scores, for matching."""
+    country, timezone = WYSCOUT_SCOPE[code]
+    teams = {t["wyId"]: t for t in json.loads((directory / "teams.json").read_text(encoding="utf-8"))
+             if t["type"] == "club"}
+    index = defaultdict(dict)
+    with zipfile.ZipFile(directory / "matches.zip") as archive:
+        members = [p for p in archive.namelist()
+                   if Path(p).name.casefold() == f"matches_{country}.json".casefold()]
+        if len(members) != 1:
+            raise ValueError(f"Missing or ambiguous Wyscout file for {country}")
+        rows = json.loads(archive.read(members[0]))
+    for row in rows:
+        if row["status"] != "Played" or row["duration"] != "Regular":
+            continue
+        sides = {t["side"]: t for t in row["teamsData"].values()}
+        if set(sides) != {"home", "away"}:
+            continue
+        h, a = sides["home"], sides["away"]
+        ft, ht = _score(h.get("score"), a.get("score")), _score(h.get("scoreHT"), a.get("scoreHT"))
+        if ft is None:
+            continue
+        if not _valid_half(ht, ft):
+            ht = None
+        date = dt.datetime.fromisoformat(row["dateutc"]).replace(tzinfo=dt.timezone.utc)
+        date = date.astimezone(ZoneInfo(timezone)).date().isoformat()
+        names = [{_name(teams[t["teamId"]][field]) for field in ("name", "officialName")}
+                 for t in (h, a)]
+        for home in names[0] - {""}:
+            for away in names[1] - {""}:
+                index[(date, home, away)][row["wyId"]] = (ft, ht)
+    return index
+
+
+def _wyscout_verdict(index, key, ft, ht):
+    candidates = index.get(key, {})
+    if len(candidates) != 1:
+        return "ambiguous" if candidates else "unavailable"
+    ref_ft, ref_ht = next(iter(candidates.values()))
+    if ref_ft != ft:
+        return "full_time_disagrees"
+    if ht is None or ref_ht is None:
+        return "half_time_unavailable"
+    return "both_scores_agree" if ref_ht == ht else "half_time_disagrees"
+
+
+def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Path | None = None,
+                    wyscout_dir: Path | None = None) -> dict:
     """Conservative fixture comparison; unmatched is NOT a new match."""
     division, leagues = ARCHIVE_LEAGUES[code]
     if reference_csv is not None and code != "PL":
@@ -186,6 +243,11 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
     reference = _reference_index(reference_csv) if reference_csv is not None else None
     reference_counts = dict.fromkeys(("supports_11footy", "supports_archive_alternative",
                                       "supports_neither", "ambiguous", "unavailable"), 0)
+    wyscout = _wyscout_index(wyscout_dir, code) if wyscout_dir is not None else None
+    verdict_names = ("ambiguous", "unavailable", "full_time_disagrees", "half_time_unavailable",
+                     "both_scores_agree", "half_time_disagrees")
+    wyscout_counts = dict.fromkeys(verdict_names, 0)
+    wyscout_missing_half_counts = dict.fromkeys(verdict_names, 0)
     index = defaultdict(set)
     candidate_index = defaultdict(set)
     provenance = defaultdict(lambda: defaultdict(set))
@@ -257,6 +319,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                 counts["source_half_missing"] += 1
             elif not _valid_half(ht, ft):
                 counts["source_half_exceeds_final"] += 1
+            if wyscout is not None:
+                verdict = _wyscout_verdict(wyscout, key, ft, ht)
+                wyscout_counts[verdict] += 1
             records = index.get(key)
             if not records:
                 counts["unmatched_strict_key"] += 1
@@ -295,6 +360,8 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     counts["matching_full_time_invalid_archive_half_time"] += 1
                 if _valid_half(ht, ft) and not valid_ht:
                     counts["matching_full_time_missing_valid_archive_half_time"] += 1
+                    if wyscout is not None:
+                        wyscout_missing_half_counts[verdict] += 1
                     files = provenance[key]
                     if len(files) == 2:
                         counts["missing_valid_half_matches_both_archive_files"] += 1
@@ -308,6 +375,8 @@ def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Pa
                     counts["conflicting_half_time"] += 1
     return {"competition_code": code, **counts,
             **({"fjelstul_conflict_review": reference_counts} if reference is not None else {}),
+            **({"wyscout_2017_18_review": wyscout_counts,
+                "wyscout_missing_archive_half_review": wyscout_missing_half_counts} if wyscout is not None else {}),
             "limitations": ["Exact date and conservative team-name normalization only.",
                             "Unmatched records require manual alias/date review; not new matches.",
                             "Normalized same-score candidates within one day are diagnostics only.",
@@ -323,12 +392,15 @@ def main() -> None:
                         help="Competition code independently verified as men's football; repeat as needed")
     parser.add_argument("--archive-root", type=Path, help="Optional read-only comparison with existing data directory")
     parser.add_argument("--reference-csv", type=Path, help="Optional Fjelstul PL final-score research reference")
+    parser.add_argument("--wyscout-dir", type=Path, help="Optional pinned Wyscout 2017/18 match reference")
     args = parser.parse_args()
+    if args.wyscout_dir is not None and args.archive_root is None:
+        parser.error("--wyscout-dir requires --archive-root")
     if args.reference_csv is not None and (args.archive_root is None or set(args.verified_men_code) != {"PL"}):
         parser.error("--reference-csv requires --archive-root and PL only")
     result = audit(args.database, set(args.verified_men_code))
     if args.archive_root is not None:
-        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv)
+        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv, args.wyscout_dir)
                                      for code in sorted(set(args.verified_men_code))]
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
