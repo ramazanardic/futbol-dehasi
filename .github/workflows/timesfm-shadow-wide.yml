@@ -1,0 +1,118 @@
+name: timesfm-shadow-wide
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths:
+      - '.github/workflows/timesfm-shadow-wide.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timesfm-wide-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        league: [E0, E1, E2, E3, EC, SC0, SC1, SC2, SC3, D1, D2, SP1, SP2, I1, I2, F1, F2, N1, B1, P1, T1, G1]
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      LEAGUE: ${{ matrix.league }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install isolated research dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_timesfm_shadow.py
+      - name: Run fixed development and evaluation periods
+        run: |
+          mkdir -p /tmp/timesfm-wide
+          pip freeze > /tmp/timesfm-wide/"$LEAGUE"-env.txt
+          targets="goals"
+          case "$LEAGUE" in
+            E0|D1|SP1|I1|F1) targets="goals xg shot_proxy first_half second_half" ;;
+          esac
+          status=0
+          for target in $targets; do
+            for period in development evaluation; do
+              case "$period" in
+                development) start=2025-10-01; end=2026-08-01 ;;
+                evaluation) start=2026-09-01; end=2026-12-14 ;;
+              esac
+              python scripts/timesfm_shadow.py --league "$LEAGUE" --target "$target" --history-start 2019-07-01 --eval-start "$start" --eval-end "$end" --revision 1d952420fba87f3c6dee4f240de0f1a0fbc790e3 --output "/tmp/timesfm-wide/$LEAGUE-$target-$period.json" || status=1
+            done
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-wide-${{ matrix.league }}
+          path: /tmp/timesfm-wide/
+          if-no-files-found: warn
+  summary:
+    if: always()
+    needs: benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: timesfm-wide-*
+          path: /tmp/results
+          merge-multiple: true
+      - name: Report coverage and comparable loss deltas
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from collections import defaultdict
+          expected_leagues = "E0 E1 E2 E3 EC SC0 SC1 SC2 SC3 D1 D2 SP1 SP2 I1 I2 F1 F2 N1 B1 P1 T1 G1".split()
+          major = {"E0", "D1", "SP1", "I1", "F1"}
+          expected = {(l,t,p) for l in expected_leagues for t in (["goals","xg","shot_proxy","first_half","second_half"] if l in major else ["goals"]) for p in ["development","evaluation"]}
+          records = {}
+          for f in Path("/tmp/results").glob("*.json"):
+              d = json.loads(f.read_text())
+              period = "development" if d["eval_start"] == "2025-10-01" else "evaluation"
+              records[(d["league"], d["target"], period)] = d
+          groups = defaultdict(list)
+          for (league,target,period), d in records.items():
+              groups[target,period].append(d)
+          report = {"expected_runs": len(expected), "received_runs": len(records), "missing_runs": sorted(expected-records.keys()), "groups": {}}
+          for (target,period), rows in sorted(groups.items()):
+              good = [d for d in rows if d["evaluated"]]
+              n = sum(d["evaluated"] for d in good)
+              result = {"archive_matches": sum(d["archive_eval_matches"] for d in rows), "evaluated": n,
+                        "no_evaluable_leagues": [d["league"] for d in rows if not d["evaluated"]],
+                        "league_dates": {d["league"]: d["archive_last_match"] for d in rows}, "metrics": {}}
+              if n:
+                  for candidate, metrics in good[0]["metrics"].items():
+                      result["metrics"][candidate] = {k:sum(d["evaluated"]*d["metrics"][candidate][k] for d in good)/n for k in metrics}
+              report["groups"][target+"/"+period] = result
+          Path("/tmp/timesfm-wide-summary.json").write_text(json.dumps(report,indent=2,allow_nan=False))
+          print(json.dumps(report,indent=2,allow_nan=False))
+          if expected-records.keys():
+              raise SystemExit("Incomplete experiment: missing reports")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-wide-summary
+          path: /tmp/timesfm-wide-summary.json
+          if-no-files-found: warn
