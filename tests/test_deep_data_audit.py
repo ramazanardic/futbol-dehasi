@@ -100,6 +100,7 @@ def test_archive_overlap_keeps_conflicts_and_unmatched_separate(tmp_path):
     assert result["conflicting_full_time_matches_csv_disagrees"] == 0
     assert result["matching_full_time_missing_valid_archive_half_time"] == 1
     assert result["missing_valid_half_matches_both_archive_files"] == 1
+    assert result["missing_valid_archive_half_by_season"] == {"2025": 1}
 
 
 def test_normalized_candidates_are_diagnostic_only(tmp_path):
@@ -193,3 +194,16 @@ def test_wyscout_reference_uses_local_date_and_unique_identity(tmp_path):
     assert _wyscout_verdict(index, ("2017-08-12", "home", "away"), (2, 1), (1, 0)) == "unavailable"
     index[key][4] = ((2, 1), (1, 0))
     assert _wyscout_verdict(index, key, (2, 1), (1, 0)) == "ambiguous"
+
+
+def test_wyscout_normalized_candidates_preserve_ambiguity():
+    from deep_data_audit import _wyscout_candidate_index, _wyscout_candidate_verdict
+
+    key = ("2017-08-13", "köln", "away")
+    strict = {("2017-08-13", "koln fc", "away"): {1: ((2, 1), (1, 0))}}
+    index = _wyscout_candidate_index(strict)
+    assert _wyscout_candidate_verdict(index, key, (2, 1), (1, 0)) == "both_scores_agree"
+    assert _wyscout_candidate_verdict(index, key, (1, 0), (1, 0)) == "full_time_disagrees"
+    strict[("2017-08-13", "koln", "away")] = {2: ((1, 0), (0, 0))}
+    index = _wyscout_candidate_index(strict)
+    assert _wyscout_candidate_verdict(index, key, (2, 1), (1, 0)) == "ambiguous"
