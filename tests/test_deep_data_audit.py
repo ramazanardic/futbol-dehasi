@@ -294,3 +294,24 @@ def test_motor_measure_uses_same_test_and_only_prior_additions(tmp_path):
     assert result["seasons"]["2020"]["train_baseline"] == 100
     assert result["seasons"]["2020"]["train_added"] == 1
     assert set(result["augmented_minus_baseline"]) >= {"iyms", "first_half_btts", "6.5_ust"}
+
+
+def test_primary_candidate_review_distinguishes_identity_from_score(tmp_path):
+    from deep_data_audit import _primary_candidate_review
+
+    path = tmp_path / "matches.csv"
+    path.write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway\n"
+        "E0,2017-08-10,Home FC,Away,2,1,1,0\n"
+        "E0,2017-09-10,Home FC,Away,2,1,,\n"
+        "E0,2017-10-10,Home FC,Away,2,1,0,1\n"
+        "E0,2017-11-10,Other Home,Other Away,2,1,1,0\n"
+        "E0,2017-12-10,Home FC,Away,3,1,1,0\n",
+        encoding="utf-8",
+    )
+    rows = [((date, "home", "away"), (2, 1), (1, 0)) for date in
+            ("2017-08-10", "2017-09-10", "2017-10-10", "2017-11-10", "2017-12-10", "2018-01-10")]
+    counts = _primary_candidate_review(path, "E0", rows)
+    assert counts == {"same_identity_both_scores_agree": 1, "same_identity_missing_half": 1,
+                      "same_identity_half_disagrees": 1, "same_identity_full_disagrees": 1,
+                      "ambiguous_identity": 0, "score_only_candidate": 1, "no_candidate": 1}
