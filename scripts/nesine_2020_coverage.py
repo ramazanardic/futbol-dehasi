@@ -334,7 +334,7 @@ CHARTS_ARCHIVE = {
 }
 
 
-def lower_archive_review(records, data, candidate_rows=None):
+def lower_archive_review(records, data, candidate_rows=None, unmatched_rows=None):
     """Fixture-level exact and diagnostic normalized identity comparison.
 
     Missing mapping is unknown. No candidate is not proof of a missing fixture.
@@ -411,8 +411,70 @@ def lower_archive_review(records, data, candidate_rows=None):
                 hits = set().union(*(aliases[code].get((d, h, a), set()) for d in _nearby_dates(date))) if h and a else set()
                 counts["normalized_identity_candidate" if len(hits) == 1 else
                        "ambiguous_identity" if hits else "no_identity_candidate"] += 1
+                if not hits and unmatched_rows is not None:
+                    unmatched_rows.append({"source_competition": code, "source_date": date,
+                                           "home_normalized": _name(home), "away_normalized": _name(away),
+                                           "ft_home": ft[0], "ft_away": ft[1],
+                                           "ht_home": ht[0] if ht is not None else None,
+                                           "ht_away": ht[1] if ht is not None else None})
         out[code] = counts
     return out
+
+
+
+def review_unmatched_globally(rows, data):
+    """Diagnostic duplicate veto across all competitions, without using scores.
+
+    Date tolerance and undated rows are review signals, never confirmed matches.
+    Retain only archive team pairs occurring in the source candidates.
+    """
+    from quantfoot.data.arsiv import team_key
+
+    pairs = {(team_key(r["home_normalized"]), team_key(r["away_normalized"])) for r in rows}
+    dated = defaultdict(set)
+    undated = defaultdict(set)
+    for primary, path in ((True, data / "matches.csv"), (False, data / "arsiv/maclar.csv.gz")):
+        opener = open if primary else gzip.open
+        with opener(path, "rt", encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                cols = ("HomeTeam", "AwayTeam", "MatchDate", "Division") if primary else ("ev", "dep", "tarih", "yarisma")
+                home, away, date, comp = (row.get(col) or "" for col in cols)
+                if not home or not away or excluded(row):
+                    continue
+                pair = (team_key(home), team_key(away))
+                if pair not in pairs or not all(pair) or pair[0] == pair[1]:
+                    continue
+                try:
+                    day = dt.date.fromisoformat(date)
+                except ValueError:
+                    undated[pair].add(comp)
+                    continue
+                if day >= dt.date(2019, 12, 25):
+                    dated[pair].add((day, comp))
+    totals = defaultdict(lambda: defaultdict(int))
+    output = []
+    for row in rows:
+        pair = (team_key(row["home_normalized"]), team_key(row["away_normalized"]))
+        day = dt.date.fromisoformat(row["source_date"])
+        close = {comp for date, comp in dated[pair] if abs((date - day).days) <= 1}
+        nearby = {comp for date, comp in dated[pair] if abs((date - day).days) <= 7}
+        if close:
+            status, codes = "global_pair_within_one_day", close
+        elif nearby:
+            status, codes = "global_pair_within_seven_days", nearby
+        elif undated[pair]:
+            status, codes = "undated_pair_candidate", undated[pair]
+        elif dated[pair]:
+            status, codes = "pair_seen_other_dates", {comp for _, comp in dated[pair]}
+        else:
+            status, codes = "pair_not_found_by_normalizer", set()
+        totals[row["source_competition"]][status] += 1
+        output.append({**row, "review_status": status, "archive_competition_candidates": "|".join(sorted(codes)),
+                       "source": "Football Charts CC BY 4.0 snapshot 58fb2c95"})
+    return {"counts": {code: dict(counts) for code, counts in totals.items()}, "rows": output,
+            "limitations": ["All competitions inspected without assuming correct competition codes.",
+                            "Pair matching uses lossy team normalization, not official IDs.",
+                            "No date or identity candidate is not proof of a new match."]}
 
 
 def charts_lower_coverage(path, data=None):
@@ -459,10 +521,12 @@ def charts_lower_coverage(path, data=None):
             counts["valid_half_fixtures"] += int(ht is not None)
         result[code] = {"country": CHARTS_LOWER[code], "years": dict(years),
                         "rejected_rows": rejected[code]}
-    candidates = []
-    review = lower_archive_review(records, data, candidates) if data is not None else None
+    candidates, unmatched = [], []
+    review = lower_archive_review(records, data, candidates, unmatched) if data is not None else None
+    global_review = review_unmatched_globally(unmatched, data) if data is not None else None
     return {"competitions": result,
-            **({"archive_review": review, "exact_missing_half_review_rows": candidates} if review is not None else {}),
+            **({"archive_review": review, "exact_missing_half_review_rows": candidates,
+                "global_unmatched_review": global_review} if review is not None else {}),
             "limitations": [
         "Public snapshot only; absence is not proof of no historical data.",
         "Explicit men's lower-tier codes; no cross-source identity or completeness claim.",
