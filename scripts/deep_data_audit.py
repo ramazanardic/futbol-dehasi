@@ -144,6 +144,11 @@ def recent_coverage(path: Path, approved_codes: set[str], since: str = "2020-01-
                 predicate += " AND t.layer='report'"
                 needed.add("layer")
             both("both_teams_observed_" + field, "match_team_statistics", needed, predicate)
+        for field in ("passes", "accurate_passes", "crosses", "long_balls", "tackles", "interceptions", "clearances", "saves"):
+            both("both_teams_observed_" + field, "match_team_statistics", {field},
+                 f"typeof(t.{field})='integer' AND t.{field}>=0")
+        both("both_teams_possession_present", "match_team_statistics", {"possession_percent"},
+             "typeof(t.possession_percent) IN ('integer','real') AND t.possession_percent BETWEEN 0 AND 100")
         both("both_teams_formation_present", "match_team_sheets", {"formation"},
              "length(trim(t.formation))>0")
         both("both_teams_any_player_statistics", "player_match_statistics", {"player_id"}, "t.player_id IS NOT NULL")
@@ -884,6 +889,7 @@ def main() -> None:
     parser.add_argument("--reference-csv", type=Path, help="Optional Fjelstul PL final-score research reference")
     parser.add_argument("--wyscout-dir", type=Path, help="Optional pinned Wyscout 2017/18 match reference")
     parser.add_argument("--charts-csv", type=Path, help="Optional CC BY Football Charts results snapshot")
+    parser.add_argument("--recent-only", action="store_true", help="Run only 2020+ coverage, not historical comparisons")
     parser.add_argument("--motor-shadow", action="store_true", help="Run actual same-league motor research refit")
     args = parser.parse_args()
     if args.motor_shadow and args.archive_root is None:
@@ -894,6 +900,11 @@ def main() -> None:
         parser.error("--wyscout-dir requires --archive-root")
     if args.reference_csv is not None and (args.archive_root is None or set(args.verified_men_code) != {"PL"}):
         parser.error("--reference-csv requires --archive-root and PL only")
+    if args.recent_only:
+        if args.archive_root is not None:
+            parser.error("--recent-only is incompatible with --archive-root")
+        print(json.dumps(recent_coverage(args.database, set(args.verified_men_code)), ensure_ascii=False, indent=2))
+        return
     result = audit(args.database, set(args.verified_men_code))
     result["coverage_since_2020"] = recent_coverage(args.database, set(args.verified_men_code))
     if args.archive_root is not None:
