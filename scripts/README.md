@@ -93,3 +93,4 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 - `timesfm_shadow.py` — TimesFM 2.5 ile temel motor ve basit ortalama karşılaştırması; yalnız araştırma. [Yöntem](../docs/TIMESFM_SHADOW.md).
 - `timesfm_weight_research.py` — geliştirme döneminde lig/pazar bazında ağırlık seçer; ayrı dönem ve basit kontrol ile araştırma kıyası yapar.
+- `timesfm_market_research.py` — aynı maçlarda Pinnacle kapanış ve geçmişten fit edilen Yarı Motoru ile gölge model kıyası.
