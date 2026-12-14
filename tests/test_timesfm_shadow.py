@@ -155,3 +155,30 @@ def test_market_reference_keeps_adjusted_candidate_relative_to_original_baseline
     assert out["baseline_plus_adjusted_timesfm"]["btts"] == pytest.approx(.6)
     assert out["fundamental_reference"] == p
     assert sum(out["baseline"]["1x2"]) == pytest.approx(1.)
+
+
+def test_exchange_source_is_separate_and_checks_scores(tmp_path):
+    from collections import defaultdict
+    from timesfm_market_research import attach, exchange_index
+    from quantfoot.models.yari_motoru import default_params
+    season = tmp_path / "season_2627"
+    season.mkdir()
+    (season / "E0.csv").write_text(
+        "Div,Date,HomeTeam,AwayTeam,FTHG,FTAG,HxG,AxG,BFECH,BFECD,BFECA,BFEC>2.5,BFEC<2.5\n"
+        "E0,01/09/2026,A,B,1,1,1.2,0.8,2,3.5,4,1.9,1.9\n")
+    exchange, audit = exchange_index(tmp_path)
+    assert audit[0]["finite_xg_rows"] == 1
+    assert audit[0]["last_xg"] == "2026-09-01"
+    idx = defaultdict(dict)
+    idx["E0"][("2026-09-01","A","B")] = dict(FTHome=1,FTAway=1)
+    p = {"1x2": [.5,.3,.2], "btts": .4}
+    row = dict(date="2026-09-01",home="A",away="B",goals=[1,1],
+               probabilities={"baseline":p,"baseline_plus_adjusted_timesfm":p,
+                              "baseline_plus_adjusted_recent5":p})
+    assert not attach([row],idx,"E0","goals",default_params())
+    result=attach([row],idx,"E0","goals",default_params(),source="betfair_exchange",exchange=exchange)
+    assert len(result)==1
+    assert sum(result[0]["probabilities"]["baseline"]["1x2"]) == pytest.approx(1.)
+    idx["E0"][("2026-09-01","A","B")]["FTHome"]=2
+    row["goals"]=[2,1]
+    assert not attach([row],idx,"E0","goals",default_params(),source="betfair_exchange",exchange=exchange)
