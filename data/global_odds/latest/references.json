@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T03:51:10+00:00",
+ "generated_utc": "2026-12-14T04:21:10+00:00",
  "full_utc": "2026-12-14T01:32:37+00:00",
  "references": [
   {
@@ -11710,9 +11710,9 @@
    "away": "Bhayangkara FC",
    "kickoff_utc": "2026-12-14T08:30:00.000Z",
    "x12": [
-    2.3407,
-    3.6757,
-    3.3253
+    2.3197,
+    3.6992,
+    3.3491
    ],
    "ou": [
     2.5,
@@ -11721,8 +11721,8 @@
      2.21
     ]
    ],
-   "fetched_utc": "2026-12-14T03:51:09+00:00",
-   "x12_spread": -0.0111,
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0073,
    "ou_spread": -0.0451
   },
   {
@@ -11731,9 +11731,9 @@
    "away": "Arema",
    "kickoff_utc": "2026-12-14T08:30:00.000Z",
    "x12": [
-    2.0884,
-    4.0205,
-    3.6707
+    2.0947,
+    3.9839,
+    3.6819
    ],
    "ou": [
     2.5,
@@ -11742,8 +11742,8 @@
      2.2946
     ]
    ],
-   "fetched_utc": "2026-12-14T03:51:09+00:00",
-   "x12_spread": -0.0046,
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0032,
    "ou_spread": -0.0349
   },
   {
@@ -11752,9 +11752,9 @@
    "away": "Alashkert",
    "kickoff_utc": "2026-12-14T10:30:00.000Z",
    "x12": [
-    12.0381,
-    6.2024,
-    1.3233
+    11.3318,
+    5.8429,
+    1.3502
    ],
    "ou": [
     2.5,
@@ -11763,8 +11763,8 @@
      2.4382
     ]
    ],
-   "fetched_utc": "2026-12-14T03:51:09+00:00",
-   "x12_spread": -0.0117,
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0108,
    "ou_spread": -0.0485
   },
   {
@@ -11773,9 +11773,9 @@
    "away": "FC Ararat Yerevan",
    "kickoff_utc": "2026-12-14T11:00:00.000Z",
    "x12": [
-    1.2857,
-    6.2596,
-    16.0122
+    1.2883,
+    6.2473,
+    15.6933
    ],
    "ou": [
     2.5,
@@ -11784,8 +11784,8 @@
      2.3502
     ]
    ],
-   "fetched_utc": "2026-12-14T03:51:09+00:00",
-   "x12_spread": -0.0078,
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0101,
    "ou_spread": -0.0494
   },
   {
@@ -11794,20 +11794,20 @@
    "away": "FC Epicentr Kamianets-Podilskyi",
    "kickoff_utc": "2026-12-14T11:00:00.000Z",
    "x12": [
-    4.01,
-    3.3413,
-    2.2156
+    3.8837,
+    3.3844,
+    2.2369
    ],
    "ou": [
     2.5,
     [
-     2.4032,
-     1.7127
+     2.3984,
+     1.7151
     ]
    ],
-   "fetched_utc": "2026-12-14T03:51:09+00:00",
-   "x12_spread": -0.0341,
-   "ou_spread": -0.0443
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0121,
+   "ou_spread": -0.0348
   },
   {
    "source": "Matchbook (borsa)",
@@ -11815,9 +11815,9 @@
    "away": "PSS Sleman",
    "kickoff_utc": "2026-12-14T12:00:00.000Z",
    "x12": [
-    1.2625,
-    7.4836,
-    13.4563
+    1.2622,
+    7.4801,
+    13.5058
    ],
    "ou": [
     2.5,
@@ -11826,8 +11826,8 @@
      3.3314
     ]
    ],
-   "fetched_utc": "2026-12-14T01:32:06+00:00",
-   "x12_spread": -0.011,
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0055,
    "ou_spread": -0.0392
   },
   {
@@ -11836,20 +11836,20 @@
    "away": "Persijap Jepara",
    "kickoff_utc": "2026-12-14T12:00:00.000Z",
    "x12": [
-    1.4139,
-    5.3807,
-    9.3571
+    1.4024,
+    5.483,
+    9.5664
    ],
    "ou": [
     2.5,
     [
-     1.7146,
-     2.3994
+     1.7004,
+     2.4277
     ]
    ],
-   "fetched_utc": "2026-12-14T01:32:06+00:00",
-   "x12_spread": -0.0136,
-   "ou_spread": -0.0449
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0087,
+   "ou_spread": -0.0346
   },
   {
    "source": "Matchbook (borsa)",
@@ -11857,20 +11857,20 @@
    "away": "Al Zulfi",
    "kickoff_utc": "2026-12-14T12:15:00.000Z",
    "x12": [
-    3.8332,
-    3.3802,
-    2.2559
+    3.824,
+    3.3996,
+    2.2505
    ],
    "ou": [
     2.5,
     [
-     2.2327,
-     1.8112
+     2.2512,
+     1.7992
     ]
    ],
-   "fetched_utc": "2026-12-14T01:32:06+00:00",
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
    "x12_spread": -0.024,
-   "ou_spread": -0.0456
+   "ou_spread": -0.0392
   },
   {
    "source": "Matchbook (borsa)",
@@ -11878,20 +11878,20 @@
    "away": "Al Najma Club",
    "kickoff_utc": "2026-12-14T12:20:00.000Z",
    "x12": [
-    6.0284,
-    4.2897,
-    1.6639
+    5.8726,
+    4.2266,
+    1.686
    ],
    "ou": [
     2.5,
     [
-     1.8236,
-     2.2142
+     1.8327,
+     2.2009
     ]
    ],
-   "fetched_utc": "2026-12-14T01:32:06+00:00",
-   "x12_spread": -0.0192,
-   "ou_spread": -0.0512
+   "fetched_utc": "2026-12-14T04:21:09+00:00",
+   "x12_spread": -0.0173,
+   "ou_spread": -0.0479
   },
   {
    "source": "Matchbook (borsa)",
@@ -16200,37 +16200,56 @@
    "away": "FC Epicentr Kamianets-Podilskyi",
    "kickoff_utc": "2026-12-14T11:00:00Z",
    "x12": [
-    3.9351,
-    3.266,
-    2.2743
+    3.9566,
+    3.3098,
+    2.2466
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-14T03:51:08+00:00",
+   "ou": [
+    2.5,
+    [
+     2.4375,
+     1.6956
+    ]
+   ],
+   "fetched_utc": "2026-12-14T04:21:07+00:00",
    "x12_spread": 0.0193,
+   "ou_spread": 0.0281,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4802,
-     "NO|No": 0.5198
+     "YES|Yes": 0.4863,
+     "NO|No": 0.5137
     },
     "Winner and both teams to score": {
-     "HOME_YES|FC Obolon Kyiv / Yes": 0.1054,
-     "DRAW_YES|Draw / Yes": 0.199,
-     "AWAY_YES|FC Epicentr Kamianets-Podilskyi / Yes": 0.1801,
-     "HOME_NO|FC Obolon Kyiv / No": 0.1443,
-     "DRAW_NO|Draw / No": 0.1019,
-     "AWAY_NO|FC Epicentr Kamianets-Podilskyi / No": 0.2692
+     "HOME_YES|FC Obolon Kyiv / Yes": 0.1068,
+     "DRAW_YES|Draw / Yes": 0.1988,
+     "AWAY_YES|FC Epicentr Kamianets-Podilskyi / Yes": 0.1839,
+     "HOME_NO|FC Obolon Kyiv / No": 0.1429,
+     "DRAW_NO|Draw / No": 0.101,
+     "AWAY_NO|FC Epicentr Kamianets-Podilskyi / No": 0.2666
+    },
+    "Winner and over/under 1.5": {
+     "HOME_OVER|FC Obolon Kyiv / over 1.5 goals": 0.1575,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1992,
+     "AWAY_OVER|FC Epicentr Kamianets-Podilskyi / over 1.5 goals": 0.3183,
+     "HOME_UNDER|FC Obolon Kyiv / under 1.5 goals": 0.0891,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.1012,
+     "AWAY_UNDER|FC Epicentr Kamianets-Podilskyi / under 1.5 goals": 0.1347
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.1027,
      "OVER|Over 0.5 goals": 0.8973
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7897,
-     "OVER|Over 3.5 goals": 0.2103
+     "UNDER|Under 3.5 goals": 0.786,
+     "OVER|Over 3.5 goals": 0.214
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9121,
-     "OVER|Over 4.5 goals": 0.0879
+     "UNDER|Under 4.5 goals": 0.9107,
+     "OVER|Over 4.5 goals": 0.0893
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.7283,
+     "OVER|Over 1.5 goals": 0.2717
     }
    }
   },
@@ -16241,46 +16260,38 @@
    "away": "Arema",
    "kickoff_utc": "2026-12-14T08:30:00Z",
    "x12": [
-    2.0906,
-    4.0182,
-    3.6658
+    2.0796,
+    4.0227,
+    3.6963
    ],
    "ou": [
     2.5,
     [
-     1.7681,
-     2.3019
+     1.7768,
+     2.2873
     ]
    ],
-   "fetched_utc": "2026-12-14T03:51:08+00:00",
-   "x12_spread": 0.015,
+   "fetched_utc": "2026-12-14T04:21:07+00:00",
+   "x12_spread": 0.0146,
    "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.5881,
-     "NO|No": 0.4119
-    },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0565,
      "OVER|Over 0.5 goals": 0.9435
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2057,
-     "OVER|Over 1.5 goals": 0.7943
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6659,
-     "OVER|Over 3.5 goals": 0.3341
+     "UNDER|Under 1.5 goals": 0.2051,
+     "OVER|Over 1.5 goals": 0.7949
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8309,
-     "OVER|Over 4.5 goals": 0.1691
+     "UNDER|Under 4.5 goals": 0.8295,
+     "OVER|Over 4.5 goals": 0.1705
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9244,
-     "OVER|Over 5.5 goals": 0.0756
+     "UNDER|Under 5.5 goals": 0.9223,
+     "OVER|Over 5.5 goals": 0.0777
     }
    },
-   "ou_spread": 0.0303
+   "ou_spread": 0.0308
   },
   {
    "source": "Smarkets (borsa)",
@@ -16289,29 +16300,36 @@
    "away": "PSS Sleman",
    "kickoff_utc": "2026-12-14T12:00:00Z",
    "x12": [
-    1.2633,
-    7.4537,
-    13.4617
+    1.2611,
+    7.5032,
+    13.5543
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-14T01:32:10+00:00",
-   "x12_spread": 0.0253,
+   "ou": [
+    2.5,
+    [
+     1.4316,
+     3.3171
+    ]
+   ],
+   "fetched_utc": "2026-12-14T04:21:07+00:00",
+   "x12_spread": 0.0191,
+   "ou_spread": 0.0397,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5087,
-     "NO|No": 0.4913
+     "YES|Yes": 0.5112,
+     "NO|No": 0.4888
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1267,
-     "OVER|Over 1.5 goals": 0.8733
+     "UNDER|Under 1.5 goals": 0.1291,
+     "OVER|Over 1.5 goals": 0.8709
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.8489,
      "OVER|Over 5.5 goals": 0.1511
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9297,
-     "OVER|Over 6.5 goals": 0.0703
+     "UNDER|Under 6.5 goals": 0.9289,
+     "OVER|Over 6.5 goals": 0.0711
     }
    }
   },
@@ -16366,17 +16384,28 @@
    "away": "Persijap Jepara",
    "kickoff_utc": "2026-12-14T12:00:00Z",
    "x12": [
-    1.4069,
-    5.438,
-    9.4927
+    1.4007,
+    5.4768,
+    9.6613
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-14T01:32:10+00:00",
-   "x12_spread": 0.0355,
+   "ou": [
+    2.5,
+    [
+     1.6946,
+     2.4396
+    ]
+   ],
+   "fetched_utc": "2026-12-14T04:21:07+00:00",
+   "x12_spread": 0.0152,
+   "ou_spread": 0.0314,
    "markets": {
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6418,
+     "OVER|Over 3.5 goals": 0.3582
+    },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9146,
-     "OVER|Over 5.5 goals": 0.0854
+     "UNDER|Under 5.5 goals": 0.9121,
+     "OVER|Over 5.5 goals": 0.0879
     }
    }
   },
@@ -16387,29 +16416,29 @@
    "away": "Bhayangkara FC",
    "kickoff_utc": "2026-12-14T08:30:00Z",
    "x12": [
-    2.3348,
-    3.6825,
-    3.3318
+    2.3237,
+    3.6957,
+    3.3438
    ],
    "ou": null,
-   "fetched_utc": "2026-12-14T03:51:08+00:00",
-   "x12_spread": 0.0184,
+   "fetched_utc": "2026-12-14T04:21:07+00:00",
+   "x12_spread": 0.0136,
    "markets": {
     "Both teams to score": {
      "YES|Yes": 0.5915,
      "NO|No": 0.4085
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0597,
-     "OVER|Over 0.5 goals": 0.9403
+     "UNDER|Under 0.5 goals": 0.0604,
+     "OVER|Over 0.5 goals": 0.9396
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8368,
-     "OVER|Over 4.5 goals": 0.1632
+     "UNDER|Under 4.5 goals": 0.838,
+     "OVER|Over 4.5 goals": 0.162
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9265,
-     "OVER|Over 5.5 goals": 0.0735
+     "UNDER|Under 5.5 goals": 0.9256,
+     "OVER|Over 5.5 goals": 0.0744
     }
    }
   },
