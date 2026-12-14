@@ -109,3 +109,41 @@ def read_pair(wire, expected_digest):
     if not isinstance(decoded, dict) or pack_pair(decoded)[0] != wire:
         raise ValueError("Pair is not canonical")
     return decoded
+
+
+# Direct output labels only; expected-count scalars are not probability options.
+DAILY_COUNT_OPTIONS = {
+    "corners": (
+        *(f"Korner {line}.5 Üst" for line in range(7, 13)),
+        *(f"{side} Korner {line}.5 Üst" for side in ("Ev", "Dep") for line in range(3, 6)),
+        "Korner 1", "Korner 2",
+    ),
+    "cards": (
+        *(f"Kart {line}.5 Üst" for line in range(2, 7)),
+        *(f"{side} Kart {line}.5 Üst" for side in ("Ev", "Dep") for line in range(3)),
+    ),
+}
+
+
+def daily_reference_surface(row, *, expected_identity):
+    """Project an already-produced daily LightGBM prediction onto the research overlap.
+
+    Does not load data, infer missing options or start capture. The caller must
+    independently verify identity, input cutoff and settlement definitions before
+    passing the pinned identity to the offline pair verifier. Card options here
+    describe yellow-plus-red counts, not booking points or red-only markets.
+    """
+    family = expected_identity.get("family")
+    if family not in DAILY_COUNT_OPTIONS:
+        raise ValueError("Unsupported daily reference family")
+    catalog = DAILY_COUNT_OPTIONS[family]
+    missing = [key for key in catalog if key not in row]
+    if missing:
+        raise ValueError(f"Daily reference missing options: {', '.join(missing)}")
+    result = {}
+    for key in catalog:
+        value = row[key]
+        if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value) or not 0 <= value <= 1:
+            raise ValueError(f"Invalid daily probability: {key}")
+        result[key] = float(value)
+    return {"identity": dict(expected_identity), "probabilities": result}
