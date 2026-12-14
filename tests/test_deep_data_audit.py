@@ -147,3 +147,23 @@ def test_halftime_bounds():
     assert not _valid_half(None, (2, 1))
     assert not _valid_half((3, 0), (2, 1))
     assert not _valid_half((0, 2), (2, 1))
+
+
+def test_fjelstul_reference_is_unique_and_not_score_matched(tmp_path):
+    from deep_data_audit import _reference_index, _reference_verdict
+
+    path = tmp_path / "reference.csv"
+    path.write_text(
+        "division,tier,season,home_team_name,away_team_name,home_team_score,away_team_score\n"
+        "Premier League,1,2023,Home,Away,2,1\n"
+        "Championship,2,2023,Home,Away,9,0\n"
+        "Premier League,1,2022,Home,Away,0,0\n"
+        "Premier League,1,2022,Home,Away,2,1\n",
+        encoding="utf-8",
+    )
+    reference = _reference_index(path)
+    assert _reference_verdict(reference, "2024-01-01", "Home", "Away", (2, 1), {(0, 0)}) == "supports_11footy"
+    assert _reference_verdict(reference, "2024-01-01", "Home", "Away", (1, 0), {(2, 1)}) == "supports_archive_alternative"
+    assert _reference_verdict(reference, "2024-01-01", "Home", "Away", (1, 0), {(0, 0)}) == "supports_neither"
+    assert _reference_verdict(reference, "2023-01-01", "Home", "Away", (2, 1), {(0, 0)}) == "ambiguous"
+    assert _reference_verdict(reference, "2024-01-01", "Away", "Home", (2, 1), {(0, 0)}) == "unavailable"
