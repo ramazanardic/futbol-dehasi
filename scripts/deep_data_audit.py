@@ -2,6 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
+import unicodedata
+from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 import json
 import sqlite3
 from pathlib import Path
@@ -91,13 +96,101 @@ def audit(path: Path, approved_codes: set[str]) -> dict:
     }
 
 
+
+# Explicit men's top-flight competition keys from data/arsiv/yarismalar.csv.
+ARCHIVE_LEAGUES = {
+    "PL": ("E0", {"england/1-premierleague", "england/1-premierleague-full", "england/eng.1", "espn/eng.1", "fd/E0"}),
+    "LL": ("SP1", {"espana/1-liga", "espana/1-liga-full", "espana/es.1", "espn/esp.1", "fd/SP1"}),
+    "SA": ("I1", {"italy/1-seriea", "italy/1-seriea-full", "espn/ita.1", "fd/I1"}),
+    "BL": ("D1", {"deutschland/1-bundesliga", "deutschland/1-bundesliga-full", "deutschland/de.1",
+                   "deutschland/openliga/de.1", "espn/ger.1", "fd/D1", "openligadb/bl1"}),
+    "L1": ("F1", {"europe/france/fr1", "europe/france/fr1-full", "espn/fra.1", "fd/F1"}),
+}
+
+
+def _name(value: str) -> str:
+    # Conservative normalization: retain words and accents; no inferred aliases.
+    return " ".join(unicodedata.normalize("NFC", value or "").casefold().split())
+
+
+def _score(home, away):
+    try:
+        h, a = Decimal(str(home)), Decimal(str(away))
+        if all(v.is_finite() and v >= 0 and v == v.to_integral_value() for v in (h, a)):
+            return int(h), int(a)
+    except InvalidOperation:
+        pass
+    return None
+
+
+def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
+    """Conservative fixture comparison; unmatched is NOT a new match."""
+    division, leagues = ARCHIVE_LEAGUES[code]
+    index = defaultdict(set)
+    for filename, compressed, league_col, allowed, cols in (
+        ("matches.csv", False, "Division", {division},
+         ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway")),
+        ("arsiv/maclar.csv.gz", True, "yarisma", leagues,
+         ("tarih", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep")),
+    ):
+        opener = gzip.open if compressed else open
+        with opener(archive_root / filename, "rt", encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                if row[league_col] not in allowed or (compressed and row["durum"] != "FT"):
+                    continue
+                date, home, away, hg, ag, hh, ha = (row[c] for c in cols)
+                ft = _score(hg, ag)
+                if ft is not None and date and _name(home) and _name(away):
+                    index[(date, _name(home), _name(away))].add((ft, _score(hh, ha)))
+    counts = dict.fromkeys(("source_played", "source_invalid", "unmatched_strict_key",
+                            "conflicting_full_time", "matching_full_time",
+                            "matching_full_time_missing_archive_half_time",
+                            "conflicting_half_time"), 0)
+    with sqlite3.connect(path.resolve(strict=True).as_uri() + "?mode=ro", uri=True) as db:
+        db.execute("PRAGMA query_only = ON")
+        rows = db.execute("""
+            SELECT m.local_date, h.name, a.name, m.home_goals_regular_time,
+                   m.away_goals_regular_time, m.home_goals_half_time, m.away_goals_half_time
+            FROM matches m LEFT JOIN teams h ON h.team_id=m.home_team_id
+            LEFT JOIN teams a ON a.team_id=m.away_team_id
+            WHERE m.competition_code=? AND m.status='played'
+        """, (code,))
+        for date, home, away, hg, ag, hh, ha in rows:
+            counts["source_played"] += 1
+            ft, ht = _score(hg, ag), _score(hh, ha)
+            if not date or not _name(home) or not _name(away) or ft is None:
+                counts["source_invalid"] += 1
+                continue
+            records = index.get((date, _name(home), _name(away)))
+            if not records:
+                counts["unmatched_strict_key"] += 1
+            elif {r[0] for r in records} != {ft}:
+                counts["conflicting_full_time"] += 1
+            else:
+                counts["matching_full_time"] += 1
+                known_ht = {r[1] for r in records if r[1] is not None}
+                if ht is not None and not known_ht:
+                    counts["matching_full_time_missing_archive_half_time"] += 1
+                elif ht is not None and known_ht != {ht}:
+                    counts["conflicting_half_time"] += 1
+    return {"competition_code": code, **counts,
+            "limitations": ["Exact date and conservative team-name normalization only.",
+                            "Unmatched records require manual alias/date review; not new matches.",
+                            "No archive write or claim of independent accuracy."]}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path)
     parser.add_argument("--verified-men-code", action="append", required=True,
                         help="Competition code independently verified as men's football; repeat as needed")
+    parser.add_argument("--archive-root", type=Path, help="Optional read-only comparison with existing data directory")
     args = parser.parse_args()
-    print(json.dumps(audit(args.database, set(args.verified_men_code)), ensure_ascii=False, indent=2))
+    result = audit(args.database, set(args.verified_men_code))
+    if args.archive_root is not None:
+        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root)
+                                     for code in sorted(set(args.verified_men_code))]
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
