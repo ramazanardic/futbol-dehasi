@@ -1,0 +1,39 @@
+name: timesfm-corner-research
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/timesfm-corner-research.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pinned research dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_timesfm_corner_research.py tests/test_timesfm_shadow.py
+      - name: Refit historical production reference and compare corner signals
+        run: python scripts/timesfm_corner_research.py --output /tmp/corner-research/results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-corner-reference
+          path: /tmp/corner-research/results.json
+          if-no-files-found: warn
