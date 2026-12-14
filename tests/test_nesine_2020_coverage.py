@@ -58,3 +58,20 @@ def test_snapshot_rejections_are_separately_counted(tmp_path):
                  "at_or_after_kickoff", "weekly_market", "invalid_json"):
         assert diagnostics[name] == 1
     assert sum(diagnostics.values()) == 9
+
+
+def test_delta_snapshot_restores_metadata_only_for_same_fixture(tmp_path):
+    from nesine_2020_coverage import read_snapshots
+
+    row = {"lig": "Türkiye Süper Lig", "home": "Home", "away": "Away", "kod": 1,
+           "ko": "2026-12-14T18:00:00Z", "t": "2026-12-14T10:00:00Z"}
+    delta = {"kod": 1, "ko": row["ko"], "t": "2026-12-14T11:00:00Z", "x12": [2, 3, 4]}
+    rows = [row, delta, dict(delta, ko="2026-12-15T18:00:00Z"),
+            dict(row, kod=2, lig="Türkiye Kadınlar Ligi"), dict(delta, kod=2),
+            dict(delta, kod=3), dict(row, kod=3)]
+    (tmp_path / "day.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    leagues, _, diagnostics = read_snapshots(tmp_path)
+    assert diagnostics["accepted_observations"] == 3
+    assert diagnostics["missing_identity"] == 2
+    assert diagnostics["excluded_scope"] == 2
+    assert sum(len(v["fixtures"]) for v in leagues.values()) == 2
