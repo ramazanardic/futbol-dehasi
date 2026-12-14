@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-14T15:21:59+00:00",
+ "started_utc": "2026-12-14T15:37:30+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 45,
-  "smarkets_markets": 3896,
+  "smarkets_markets": 3898,
   "smarkets_contracts": 4521,
-  "smarkets_markets_illiquid": 906,
+  "smarkets_markets_illiquid": 897,
   "smarkets_references": 36,
   "matchbook_events": 145,
   "matchbook_references": 44,
@@ -24,8 +24,8 @@
    "full_slug": "/sport/football/ukraine-premier-league/2026/12/14/16-00/karpaty-lviv-vs-kryvbas-kryvyi-rih",
    "hidden": false,
    "id": "45494955",
-   "inplay_enabled": false,
-   "modified": "2026-12-14T15:05:07.856224Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-14T15:30:34.854360Z",
    "name": "Karpaty Lviv vs Kryvbas Kryvyi Rih",
    "parent_id": "30092863",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -163,7 +163,7 @@
     "bids": [
      {
       "price": 4425,
-      "quantity": 3554076
+      "quantity": 1805380
      },
      {
       "price": 4386,
@@ -185,7 +185,7 @@
     "offers": [
      {
       "price": 4464,
-      "quantity": 3205214
+      "quantity": 779747
      },
      {
       "price": 4505,
@@ -197,7 +197,7 @@
      },
      {
       "price": 4630,
-      "quantity": 5320200
+      "quantity": 5278500
      }
     ]
    }
@@ -1062,6 +1062,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T15:22:10+00:00",
+ "finished_utc": "2026-12-14T15:37:39+00:00",
  "refresh_status": "published"
 }
