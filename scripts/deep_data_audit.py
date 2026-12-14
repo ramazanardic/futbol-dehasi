@@ -141,11 +141,16 @@ def _score(home, away):
     return None
 
 
+def _valid_half(ht, ft):
+    return ht is not None and all(h <= f for h, f in zip(ht, ft, strict=True))
+
+
 def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
     """Conservative fixture comparison; unmatched is NOT a new match."""
     division, leagues = ARCHIVE_LEAGUES[code]
     index = defaultdict(set)
     candidate_index = defaultdict(set)
+    provenance = defaultdict(lambda: defaultdict(set))
     for filename, compressed, league_col, allowed, cols in (
         ("matches.csv", False, "Division", {division},
          ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway")),
@@ -161,7 +166,10 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
                 ft = _score(hg, ag)
                 if ft is not None and date and _name(home) and _name(away):
                     key = (date, _name(home), _name(away))
-                    index[key].add((ft, _score(hh, ha)))
+                    half = _score(hh, ha)
+                    record = (ft, half)
+                    index[key].add(record)
+                    provenance[key][filename].add(record)
                     candidate_index[(date, _candidate_name(home), _candidate_name(away), ft)].add(key)
     counts = dict.fromkeys(("source_played", "source_invalid", "unmatched_strict_key",
                             "conflicting_full_time", "matching_full_time",
@@ -170,6 +178,18 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
                             "unmatched_unique_normalized_candidate",
                             "unmatched_ambiguous_normalized_candidates",
                             "unmatched_no_normalized_candidate"), 0)
+    counts.update(dict.fromkeys((
+        "source_half_missing", "source_half_exceeds_final",
+        "conflicting_full_time_archive_internal",
+        "conflicting_full_time_source_disagrees",
+        "conflicting_full_time_matches_csv_disagrees",
+        "conflicting_full_time_extended_archive_disagrees",
+        "matching_full_time_missing_valid_archive_half_time",
+        "matching_full_time_invalid_archive_half_time",
+        "missing_valid_half_matches_both_archive_files",
+        "missing_valid_half_matches_main_only",
+        "missing_valid_half_matches_extended_only",
+    ), 0))
     with sqlite3.connect(path.resolve(strict=True).as_uri() + "?mode=ro", uri=True) as db:
         db.execute("PRAGMA query_only = ON")
         rows = db.execute("""
@@ -194,7 +214,12 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
             if not date or not _name(home) or not _name(away) or ft is None:
                 counts["source_invalid"] += 1
                 continue
-            records = index.get((date, _name(home), _name(away)))
+            key = (date, _name(home), _name(away))
+            if ht is None:
+                counts["source_half_missing"] += 1
+            elif not _valid_half(ht, ft):
+                counts["source_half_exceeds_final"] += 1
+            records = index.get(key)
             if not records:
                 counts["unmatched_strict_key"] += 1
                 candidates = set()
@@ -210,9 +235,32 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
                     counts["unmatched_no_normalized_candidate"] += 1
             elif {r[0] for r in records} != {ft}:
                 counts["conflicting_full_time"] += 1
+                archive_scores = {r[0] for r in records}
+                if len(archive_scores) > 1:
+                    counts["conflicting_full_time_archive_internal"] += 1
+                if ft not in archive_scores:
+                    counts["conflicting_full_time_source_disagrees"] += 1
+                for filename, label in (
+                    ("matches.csv", "matches_csv"), ("arsiv/maclar.csv.gz", "extended_archive")
+                ):
+                    file_records = provenance[key].get(filename, set())
+                    if any(r[0] != ft for r in file_records):
+                        counts[f"conflicting_full_time_{label}_disagrees"] += 1
             else:
                 counts["matching_full_time"] += 1
                 known_ht = {r[1] for r in records if r[1] is not None}
+                valid_ht = {half for half in known_ht if _valid_half(half, ft)}
+                if known_ht - valid_ht:
+                    counts["matching_full_time_invalid_archive_half_time"] += 1
+                if _valid_half(ht, ft) and not valid_ht:
+                    counts["matching_full_time_missing_valid_archive_half_time"] += 1
+                    files = provenance[key]
+                    if len(files) == 2:
+                        counts["missing_valid_half_matches_both_archive_files"] += 1
+                    elif "matches.csv" in files:
+                        counts["missing_valid_half_matches_main_only"] += 1
+                    else:
+                        counts["missing_valid_half_matches_extended_only"] += 1
                 if ht is not None and not known_ht:
                     counts["matching_full_time_missing_archive_half_time"] += 1
                 elif ht is not None and known_ht != {ht}:
@@ -221,6 +269,8 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
             "limitations": ["Exact date and conservative team-name normalization only.",
                             "Unmatched records require manual alias/date review; not new matches.",
                             "Normalized same-score candidates within one day are diagnostics only.",
+                            "Archive-file agreement does not establish independent provenance.",
+                            "Valid half-time scores must not exceed the regulation score.",
                             "No archive write or claim of independent accuracy."]}
 
 
