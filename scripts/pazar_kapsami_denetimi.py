@@ -99,7 +99,7 @@ def classify_market(mtid: str, title: str) -> tuple[int, str]:
 
 
 FAMILY_POLICY = {
-    1: ("Pinnacle/Borsa + Kapanış + İlk Motor", "Yüksek (Tam veri)", "Resmî kasa onayı (≥1.30, %4–%50 EV)"),
+    1: ("Pinnacle/Borsa + Kapanış + İlk Motor", "Yüksek (Tam veri)", "Resmî kasa onayı (≥1.25, %4–%50 EV)"),
     2: ("MarketBook (sadece iç tutarlılık)", "Var", "YASAKLI (AGENTS.md: Çifte Şans önerilmez)"),
     3: ("MarketBook / Asian Outcome", "Nesine standart bültende sınırlı", "Bilgi / model desteği"),
     4: ("Kapanış + Yarı + MarketBook + İlk Motor", "Yüksek (Tam veri)", "Resmî kasa onayı (2.5) / Model tahmini"),

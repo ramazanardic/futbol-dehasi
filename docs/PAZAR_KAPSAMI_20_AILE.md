@@ -7,7 +7,7 @@
 
 | No | Bahis Ailesi | Nesine Maç | MTID | Nesine Seçenek | Hesaplanan Seçenek | MarketBook Kapasitesi | Politika |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | Maç Sonucu | 1040 | 2 | 3,055 | 2,922 | 3 | Resmî kasa onayı (≥1.30, %4–%50 EV) |
+| 1 | Maç Sonucu | 1040 | 2 | 3,055 | 2,922 | 3 | Resmî kasa onayı (≥1.25, %4–%50 EV) |
 | 2 | Çifte Şans | 995 | 4 | 3,912 | 0 | 3 | YASAKLI (AGENTS.md: Çifte Şans önerilmez) |
 | 3 | Beraberlikte İade | 0 | 0 | 0 | 0 | 2 | Bilgi / model desteği |
 | 4 | Alt/Üst | 1003 | 7 | 4,059 | 3,472 | 12 | Resmî kasa onayı (2.5) / Model tahmini |

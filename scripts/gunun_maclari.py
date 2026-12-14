@@ -64,11 +64,11 @@ if str(ROOT / "src") not in sys.path:
 
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
+from quantfoot.models.kapanis_motoru import MIN_ODDS
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 REFS = ROOT / "data" / "global_odds" / "latest" / "references.json"
 OUT_ROOT = ROOT / "tahminler" / "gunluk"
-MIN_ODDS = 1.30
 SAME_MATCH_SIM = 0.80
 SAME_MATCH_GAP_H = MAX_GAP_MINUTES / 60
 STALE_PRICE_H = 6.0  # fiyat dosyasının tamamı bundan eskiyse Actions bozuk olabilir
@@ -97,8 +97,19 @@ ARASTIRMA_BASLIKLARI: dict[str, tuple[str, str]] = {
     "fikstur": ("Fikstür yoğunluğu", "son maçtan bu yana gün, araya giren maç, uzun yolculuk"),
     "teknik_direktor": ("Teknik direktör", "hoca değişikliği, taktik yaklaşım, basın toplantısı notları"),
     "hava_saha": ("Hava / saha", "hava durumu, zemin, seyirci yasağı gibi durumlar"),
-    "haberler": ("Diğer haberler", "iç karışıklık, maaş sorunu, transfer, özel durumlar"),
+    "haberler": ("Güncel haberler", "yerel haberler, kulüp/lig açıklamaları, transfer ve özel durumlar"),
+    "takim_gucu": ("Takım gücü", "genel güç, sezon ve lig seviyesi; güncel formdan ayrı değerlendir"),
+    "devre_performansi": ("İlk ve ikinci yarı performansı", "her devrede skor dağılımı, üretim ve yenen goller"),
+    "taktik_eslesme": ("Oyun tarzı ve taktik eşleşme", "pres, geçiş, topa sahip olma ve duran toplar; kaynakla"),
+    "korner_kart_faul": ("Korner, kart, faul", "takım ve lig ortalamaları, hakem etkisi; kart adedi/puan ayrımı"),
+    "oran_hareketi": ("Oranlar ve değişimi", "açılış ve güncel bülteni aynı pazar/çizgide, kaynak ve saatle kıyasla"),
 }
+ARASTIRMA_PAZAR_AILELERI = (
+    "Maç sonucu", "Çifte şans", "Beraberlikte iade", "Alt/Üst", "Toplam gol aralığı",
+    "Tek/Çift", "Karşılıklı gol", "Avrupa handikabı", "Asya handikabı ve Asya Alt/Üst", "Doğru skor",
+    "İlk yarı", "İkinci yarı", "İY/MS", "Takım golleri", "Gol zamanı", "Golcü", "Oyuncu özel",
+    "Korner", "Kart", "Kombine",
+)
 BULUNAMADI = "bulunamadı"
 
 NESINE_TO_MOTOR = {"MS 1": "MS 1", "MS X": "MS X", "MS 2": "MS 2", "2,5 Üst": "2.5 Üst", "2,5 Alt": "2.5 Alt"}
@@ -768,11 +779,47 @@ def _filled(value: Any) -> bool:
     return bool(str(value or "").strip())
 
 
+def _research_excluded(row: dict) -> bool:
+    home, _, away = str(row.get("mac") or "").partition(" - ")
+    return excluded(row) or excluded({"home": home, "away": away})
+
+
+def _research_fixtures(ctx: Ctx) -> list[Match]:
+    """Açık bültendeki fiyatsız maçlar araştırma içindir, tercih akışına girmez."""
+    from ileri_kayit import _pair_bulten
+
+    matches = [m for m in ctx.matches if not excluded(asdict(m))]
+    bulletin = {str(b["code"]): b for b in ctx.extra.get("bulten", [])
+                if isinstance(b, dict) and b.get("code") is not None and not excluded(b)
+                and any(b.get(k) for k in ("odds", "ek_odds", "yari_odds"))}
+    linked = set()
+    for match in matches:
+        hit = _pair_bulten({"home": match.home, "away": match.away, "kickoff_utc": match.kickoff_utc},
+                           list(bulletin.values()))
+        if hit:
+            linked.add(str(hit["code"]))
+    extra = {}
+    for code, b in bulletin.items():
+        if code in linked or not b.get("home") or not b.get("away"):
+            continue
+        try:
+            kickoff = _utc(b["kickoff_utc"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if kickoff <= ctx.now or kickoff.astimezone(TSI).date() != ctx.day:
+            continue
+        match = Match(str(b["home"]), str(b["away"]), kickoff.isoformat(), None, "Nesine", [], None,
+                      nesine_lig=b.get("league"))
+        extra[match.key] = match
+    matches.extend(sorted(extra.values(), key=lambda m: (m.ko, m.key)))
+    return matches[:ctx.args.en_fazla] if ctx.args.en_fazla else matches
+
+
 def find_research(m: Match, entries: list[dict]) -> dict | None:
     """Maçın araştırma kaydı: önce kimlik (saat + takımlar), yoksa iki takım adı benzerliği (yazım farkı için)."""
     from quantfoot.data.match_dossier import name_similarity
 
-    entries = [entry for entry in entries if not excluded(entry)]
+    entries = [entry for entry in entries if not _research_excluded(entry)]
     for e in entries:
         if e.get("id") == m.key:
             return e
@@ -788,7 +835,9 @@ def st_oto_arastirma(ctx: Ctx) -> str:
 
     Mevcut (kullanıcı/yapay zekâ tarafından doldurulmuş) başlıkların veya bozuk JSON'un üzerine asla yazmaz.
     """
-    _need_matches(ctx)
+    matches = _research_fixtures(ctx)
+    if not matches:
+        raise Skip("araştırılacak uygun maç yok")
     from quantfoot.data.oto_arastirma import build_auto_research
 
     path = research_path(ctx)
@@ -799,9 +848,9 @@ def st_oto_arastirma(ctx: Ctx) -> str:
         except ValueError:
             raise Skip(f"{path.name} geçersiz JSON; üzerine yazılmadı")
 
-    auto_out, kadro_out = build_auto_research(ctx.matches, ctx.day, ctx.now, allow_network=True)
+    auto_out, kadro_out = build_auto_research(matches, ctx.day, ctx.now, allow_network=True)
     fpl_raw = ctx.extra.get("fpl_raw") or {}
-    for m in ctx.matches:
+    for m in matches:
         if m.key in fpl_raw:
             kadro_out.setdefault(m.key, {"tm_absences": {}, "teams": {}})["tm_absences"].update(fpl_raw[m.key])
     ctx.extra["kadro_research"] = kadro_out
@@ -809,7 +858,7 @@ def st_oto_arastirma(ctx: Ctx) -> str:
     tpl = research_template(ctx, old)
     entries = tpl["maclar"]
     filled_matches = added_fields = 0
-    for m in ctx.matches:
+    for m in matches:
         entry = find_research(m, entries)
         auto = auto_out.get(m.key)
         if entry is None or not auto:
@@ -833,7 +882,7 @@ def st_oto_arastirma(ctx: Ctx) -> str:
         raise Skip("arşiv/açık kaynak eşleşmesi yok veya başlıklar zaten dolu")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(tpl, ensure_ascii=False, indent=1), encoding="utf-8")
-    return f"{filled_matches}/{len(ctx.matches)} maçta {added_fields} başlık otomatik dolduruldu"
+    return f"{filled_matches}/{len(matches)} maçta {added_fields} başlık otomatik dolduruldu"
 
 
 def st_arastirma(ctx: Ctx) -> str:
@@ -842,13 +891,16 @@ def st_arastirma(ctx: Ctx) -> str:
     if not path.exists():
         raise Skip(f"{path.name} yok; şablon rapordan sonra yazılır, web araştırmasıyla doldurulmalı (AGENTS.md)")
     data = json.loads(path.read_text(encoding="utf-8"))
-    entries = [e for e in data.get("maclar") or [] if isinstance(e, dict) and not excluded(e)]
+    entries = [e for e in data.get("maclar") or [] if isinstance(e, dict) and not _research_excluded(e)]
     full = partial = empty = 0
     for m in ctx.matches:
         e = find_research(m, entries)
         found = (e or {}).get("arastirma") or {}
         filled = {k: str(found[k]).strip() for k in ARASTIRMA_BASLIKLARI if _filled(found.get(k))}
-        m.arastirma = {"basliklar": filled,
+        markets = (e or {}).get("pazar_incelemesi") or {}
+        checked = {str(i): str(markets[str(i)]).strip() for i in range(1, len(ARASTIRMA_PAZAR_AILELERI) + 1)
+                   if _filled(markets.get(str(i)))}
+        m.arastirma = {"basliklar": filled, "pazar_incelemesi": checked,
                        "eksik": [k for k in ARASTIRMA_BASLIKLARI if k not in filled],
                        "yorum": str((e or {}).get("yorum") or "").strip(),
                        "kaynaklar": [str(x) for x in (e or {}).get("kaynaklar") or [] if _filled(x)],
@@ -866,17 +918,23 @@ def st_arastirma(ctx: Ctx) -> str:
 
 
 def research_template(ctx: Ctx, old: dict | None = None) -> dict:
-    """arastirma.json şablonu. Var olan kayıtlar (doldurulmuş araştırma) korunur; yalnız yeni maçlar eklenir."""
-    old_entries = [e for e in (old or {}).get("maclar") or [] if isinstance(e, dict) and not excluded(e)]
+    """Yeni maç ve başlıkları ekler; mevcut erkek maçlarına ait araştırmayı korur."""
+    fields = dict.fromkeys(ARASTIRMA_BASLIKLARI, "")
+    families = {str(i): "" for i, _ in enumerate(ARASTIRMA_PAZAR_AILELERI, 1)}
+    old_entries = [
+        {**e, "arastirma": {**fields, **(e.get("arastirma") or {})},
+         "pazar_incelemesi": {**families, **(e.get("pazar_incelemesi") or {})}}
+        for e in (old or {}).get("maclar") or [] if isinstance(e, dict) and not _research_excluded(e)
+    ]
     entries = list(old_entries)
-    for m in ctx.matches:
+    for m in _research_fixtures(ctx):
         if find_research(m, old_entries):
             continue
         motor = _market_row(m.kapanis, ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var")) if m.kapanis else ""
         entries.append({
             "id": m.key, "mac": f"{m.home} - {m.away}", "baslama_tsi": f"{m.ko.astimezone(TSI):%d.%m %H:%M}",
-            "lig": m.league or "", "motor": motor,
-            "arastirma": {k: "" for k in ARASTIRMA_BASLIKLARI},
+            "lig": m.nesine_lig or m.league or "", "motor": motor,
+            "arastirma": dict(fields), "pazar_incelemesi": dict(families),
             "yorum": "", "celisen_secimler": [], "kaynaklar": [],
         })
     return {
@@ -886,8 +944,12 @@ def research_template(ctx: Ctx, old: dict | None = None) -> dict:
                   "olarak ekle. 'yorum': araştırma motorun olasılıklarını destekliyor mu, hangi yöne çekiyor. "
                   "'celisen_secimler': araştırmanın açıkça ters düştüğü seçimler (ör. [\"MS 1\"], [\"2.5 Üst\"]; "
                   "maçın tamamıysa [\"hepsi\"]); bunlar tercihten çıkarılır. Destekliyor ya da belirsizse boş bırak. "
+                  "Kadın maçını araştırma; kategori doğrulanamıyorsa dışarıda bırak. "
+                  "Her aileyi ayrı yaz: açık/kapalı, hesaplandı, veri-model eksik veya tercih dışı. "
+                  "Hesapta kullanılan motoru ve kaynağını göster. Çifte Şans ve Tek/Çift tercih dışı. "
                   "Sonra komutu tekrar çalıştır; rapor araştırmayla birleşir."),
         "basliklar": {k: f"{label}: {hint}" for k, (label, hint) in ARASTIRMA_BASLIKLARI.items()},
+        "pazar_aileleri": {str(i): label for i, label in enumerate(ARASTIRMA_PAZAR_AILELERI, 1)},
         "maclar": entries,
     }
 
@@ -1150,6 +1212,10 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                 lines.append("  - Araştırılmadı: " + ", ".join(ARASTIRMA_BASLIKLARI[k][0] for k in r["eksik"]))
         else:
             lines.append("- Araştırma: yapılmadı")
+        if r.get("pazar_incelemesi"):
+            lines.append(f"- Pazar incelemesi ({len(r['pazar_incelemesi'])}/{len(ARASTIRMA_PAZAR_AILELERI)}):")
+            for key, value in r["pazar_incelemesi"].items():
+                lines.append(f"  - {ARASTIRMA_PAZAR_AILELERI[int(key) - 1]}: {value}")
         if r.get("yorum"):
             lines.append(f"- Araştırma yorumu: {r['yorum']}")
         if r.get("kaynaklar"):
@@ -1216,7 +1282,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
                     any(b.get(k) for k in ("odds", "ek_odds", "yari_odds"))]
         ctx = replace(ctx, matches=[m for m in ctx.matches if _pair_bulten(
             {"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulletin)])
-    if ctx.matches:
+    if ctx.matches or ctx.extra.get("bulten"):
         rpath = research_path(ctx)
         old = None
         if rpath.exists():
@@ -1226,7 +1292,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
                 old = False
         if old is not False:
             tpl = research_template(ctx, old)
-            if old is None or len(tpl["maclar"]) != len(old.get("maclar") or []):
+            if tpl != old and (old is not None or tpl["maclar"]):
                 rpath.parent.mkdir(parents=True, exist_ok=True)
                 rpath.write_text(json.dumps(tpl, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "rapor.md").write_text(render(ctx, stages), encoding="utf-8")

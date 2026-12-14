@@ -394,3 +394,39 @@ def test_report_excludes_pas_comparisons(tmp_path):
     match.tercih["degerli"] = []
     row = G.report_match(match, ctx.now)
     assert row["tercih"]["en_guvenli"] and row["karar"] == "PAS" and not row["onayli_secimler"]
+
+
+def test_daily_minimum_odds_is_125_without_reopening_excluded_markets(tmp_path):
+    from quantfoot.models.kapanis_motoru import select_picks
+
+    assert select_picks({"MS 1": .95}, {"MS 1": 1.24}, min_odds=1.0)["degerli"] == []
+    ctx, match = _priced_match(tmp_path)
+    match.tercih = {"degerli": [
+        {"market": key, "odds": odds, "edge": .06}
+        for key, odds in (("MS 1", 1.25), ("MS X", 1.24), ("1X", 1.25), ("İY Tek", 1.25))
+    ]}
+    assert [p["market"] for p in G.report_match(match, ctx.now)["onayli_secimler"]] == ["MS 1"]
+
+
+def test_research_template_adds_new_topics_and_all_market_families_to_existing_match(tmp_path):
+    ctx, match = _priced_match(tmp_path)
+    old = {"maclar": [{"id": match.key, "mac": match.title, "arastirma": {"form": "korunmalı"}}]}
+    row = G.research_template(ctx, old)["maclar"][0]
+    assert row["arastirma"]["form"] == "korunmalı"
+    assert {"devre_performansi", "taktik_eslesme", "korner_kart_faul", "oran_hareketi"} <= row["arastirma"].keys()
+    assert set(row["pazar_incelemesi"]) == {str(n) for n in range(1, 21)}
+    assert "pazar_incelemesi" not in old["maclar"][0]
+
+
+def test_open_bulletin_without_sharp_price_still_researchable_but_women_excluded(tmp_path):
+    ctx = _ctx(tmp_path, [])
+    common = {"away": "Beta", "kickoff_utc": "2026-12-11T18:00:00+00:00", "odds": {"MS 1": 1.25}}
+    ctx.extra["bulten"] = [
+        {**common, "code": 10, "home": "Alpha", "league": "Erkek Süper Lig"},
+        {**common, "code": 11, "home": "Gamma", "league": "Women's Super League"},
+    ]
+    out = G.st_rapor(ctx, [])
+    rows = json.loads((out.parent / "arastirma.json").read_text())["maclar"]
+    assert [row["mac"] for row in rows] == ["Alpha - Beta"]
+    assert rows[0]["motor"] == ""
+    assert json.loads((out.parent / "rapor.json").read_text())["maclar"] == []

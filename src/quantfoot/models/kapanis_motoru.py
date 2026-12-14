@@ -11,7 +11,7 @@ Why this design (reports/research/kapanis_motoru.md):
   every season since 2019 (the first with Pinnacle goal prices); a two-parameter logistic correction learned
   on past seasons removes most of it, and the grid is raked to the corrected value so combinations stay consistent.
 * Picks: the "safest" pick is the highest calibrated probability among markets offered at the minimum odds
-  or more (default 1.30, double chance never offered). A "value" pick needs the offered price to beat the
+  or more (default 1.25, double chance never offered). A "value" pick needs the offered price to beat the
   sharp fair price by a margin. Neither is a guarantee.
 """
 
@@ -35,7 +35,7 @@ BTTS_CALIBRATION = (0.889, 0.045)
 # Fitted on 2019-2022 and tested on 2023+ (18 thousand matches) it lowers the exact-score log-loss from 2.898
 # (a fixed 2.65 goals) to 2.876; the real 2.5 price reaches 2.869 (reports/research/skor_tahmini.md).
 IMPLIED_OVER25 = (-1.754, -2.0102, -0.4758)
-MIN_ODDS = 1.30
+MIN_ODDS = 1.25
 # Değer eşiği tek yerde: günün raporundaki maç tercihi, değer listesi (nesine_deger) ve ileri kayıt aynı eşiği kullanır.
 # Önceden maç tercihi %3, değer listesi %2 istiyordu ve tercihte üst sınır yoktu: aynı seçim listede değerli,
 # maçın altında "Pas" görünebiliyordu; %50+ avantaj (yanlış eşleşme / eski fiyat) yalnız tercihte kalıyordu.
@@ -273,6 +273,7 @@ def select_picks(
     ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
     model's fair price is never used in its place. Double chance and odd/even are never picked.
     """
+    min_odds = max(MIN_ODDS, min_odds)
     candidates: list[tuple[str, float, float]] = []
     for market, odds in offered_odds.items():
         if market not in probabilities or _disallowed_market(market):

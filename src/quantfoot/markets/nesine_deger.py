@@ -33,7 +33,7 @@ REFERENCES_PATH = Path(__file__).resolve().parents[3] / "data" / "global_odds" /
 
 from quantfoot.models.kapanis_motoru import MAX_EDGE as MAX_EV  # noqa: E402  bunun üstü çoğunlukla yanlış eşleşme
 from quantfoot.models.kapanis_motoru import MIN_EDGE as MIN_EV  # noqa: E402  %4: CLV'nin gürültüden ayrıştığı eşik
-from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  sahibin kuralı: her seçim en az 1,30
+from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  sahibin kuralı: her seçim en az 1,25
 # Keskin fiyatın makul marj aralığı (Σ 1/oran). Borsa orta fiyatı 1,00, Pinnacle ~1,03–1,05, football-data'nın Betfair
 # geri fiyatı 1,00–1,09. 11 Ara dosyasında 232 football-data satırının 7'si 1,13–2,97 (ör. FCSB–Sepsi 1,37/5,30/1,39;
 # Otelul–Petrolul 1,01/1,01/1,01): ince piyasanın bozuk fiyatı. Aralık dışı fiyat keskin referans sayılmaz.
@@ -475,6 +475,7 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     listeye ve miktar tavanlarına girmez.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
+    min_odds = max(MIN_ODDS, min_odds)
     skip = {str(x) for x in dislanan or ()}
     # Eski referanslar eşleşmeden önce elenir: yoksa ad/kaynak sırasıyla seçilen eski bir Pinnacle satırı, aynı maçın
     # taze borsa fiyatını gölgeler ve maç tümden atlanırdı.

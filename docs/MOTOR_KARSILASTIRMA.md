@@ -8,7 +8,7 @@ Günlük tarama için `python scripts/gunun_maclari.py --git-yok --tarih 2026-12
 * Lig adı, yerel lig koduna çevrilir. Kimlik araması o ligde kalır. İkinci adayla benzerlik farkı 0,05'ten az olan yaklaşık eşleşmeler elenir. Danimarka Kupası için iki takım da DEN arşivinde bulunursa lig performansı kullanılır.
 * Bağlanan yerel kaynaklar `matches.csv`, güncel sezon dosyaları, ek lig dosyaları, `arsiv/maclar.csv.gz` ve `arsiv/eksik_ligler_son_2_sezon.csv.gz` dosyalarıdır. Sonuncu iki kaynakta sadece tanımlı liglerin FT kayıtları alınır. Her iki takım için maç gününden önce en az dört sonuç gerekir.
 * `rapor.json` içinde `ilk_motor_atlanan` her eksik kaydın nedenini gösterir. `ilk_motor_maclar` alanında arşiv kimliği, iki takımın son maç tarihlerinden daha eskisi ve karşılaştırma yer alır. 90 günü aşan geçmişle üretilen tahminler tanısal amaçlıdır. Karşılaştırmaya katılmazlar. Bu süre veri kalitesi için seçilmiş bir sınırdır.
-* Karşılaştırmada aynı pazarın tüm açık sonuçları aranır. Oran eşiği 1,30 her sonuç için ayrıca işaretlenir. İki saatten eski, gelecekte tarihli veya birden çok eşleşmesi olan referanslar uzlaşma üretmez. Yarı sonuçları ayrı hedeflerdir ve piyasa girdisini paylaşırlar. Aynı tercih tek başına bahis onayı vermez.
+* Karşılaştırmada aynı pazarın tüm açık sonuçları aranır. Güncel oran eşiği 1,25 her sonuç için ayrıca işaretlenir. İki saatten eski, gelecekte tarihli veya birden çok eşleşmesi olan referanslar uzlaşma üretmez. Yarı sonuçları ayrı hedeflerdir ve piyasa girdisini paylaşırlar. Aynı tercih tek başına bahis onayı vermez.
 
 ## 14 Aralık 2026 kontrolü
 
