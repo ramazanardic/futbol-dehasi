@@ -22,7 +22,7 @@ for side in ("h", "a"):
         FEATURES += [f"{side}_{window}_{x}" for x in ("gf", "ga", "hgf", "hga", "sgf", "sga", "six", "hbtts", "sbtts")]
 
 
-def clean(raw):
+def clean(raw, *, end_day="2026-12-14"):
     d = raw[KEY + SCORES].copy()
     d["MatchDate"] = pd.to_datetime(d.MatchDate, errors="coerce", utc=True).dt.tz_convert(None).dt.normalize()
     for c in SCORES:
@@ -30,7 +30,7 @@ def clean(raw):
     d = d.dropna(subset=KEY + SCORES)
     for c in ("HomeTeam", "AwayTeam"):
         d[c] = d[c].astype(str).str.strip()
-    d = d[d.Division.isin(LEAGUES) & (d.MatchDate >= "2020-01-01") & (d.MatchDate < "2026-12-14")]
+    d = d[d.Division.isin(LEAGUES) & (d.MatchDate >= "2020-01-01") & (d.MatchDate < end_day)]
     d = d[(d.HomeTeam != "") & (d.AwayTeam != "") & (d.HomeTeam != d.AwayTeam)]
     d = d[(d[SCORES] >= 0).all(axis=1) & (d[SCORES] % 1 == 0).all(axis=1)]
     d = d[(d.HTHome <= d.FTHome) & (d.HTAway <= d.FTAway)]
