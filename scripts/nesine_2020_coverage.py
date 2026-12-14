@@ -314,7 +314,100 @@ CHARTS_LOWER = {
 }
 
 
-def charts_lower_coverage(path):
+
+# Verified existing catalogue keys for selected lower divisions. Sources not
+# mapped here remain unknown rather than being treated as absent.
+CHARTS_ARCHIVE = {
+    "austria2": ("", ("austria/2-liga2", "austria/at.2")),
+    "czech2": ("", ("europe/czech-republic/cz2",)),
+    "eng1": ("E2", ("england/3-league1", "england/eng.3", "espn/eng.3")),
+    "eng2": ("E3", ("england/4-league2", "england/eng.4", "espn/eng.4")),
+    "national": ("EC", ("england/5-nationalleague", "espn/eng.5")),
+    "germany-north": ("", ("deutschland/4-regionalliga-nord",)),
+    "holland2": ("", ("europe/netherlands/nl2", "espn/ned.2")),
+    "italy3a": ("", ("italy/3-seriec_a",)),
+    "italy3b": ("", ("italy/3-seriec_b",)),
+    "poland2": ("", ("europe/poland/pl2",)),
+    "portugal2": ("", ("europe/portugal/pt2",)),
+    "swiss2": ("", ("europe/switzerland/ch2",)),
+    "turkey2": ("", ("europe/turkey/tr2", "espn/tur.2")),
+}
+
+
+def lower_archive_review(records, data):
+    """Fixture-level exact and diagnostic normalized identity comparison.
+
+    Missing mapping is unknown. No candidate is not proof of a missing fixture.
+    Scores are never used for identity; candidates never become training rows.
+    """
+    from deep_data_audit import _name, _nearby_dates
+    from quantfoot.data.arsiv import team_key
+
+    exact = defaultdict(lambda: defaultdict(set))
+    aliases = defaultdict(lambda: defaultdict(set))
+    for primary, path in ((True, data / "matches.csv"), (False, data / "arsiv/maclar.csv.gz")):
+        lookup = defaultdict(set)
+        for code, (division, competitions) in CHARTS_ARCHIVE.items():
+            for key in ([division] if primary and division else competitions if not primary else []):
+                lookup[key].add(code)
+        opener = open if primary else gzip.open
+        with opener(path, "rt", encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                codes = lookup.get(row.get("Division" if primary else "yarisma"), ())
+                if not codes or excluded(row) or (not primary and row.get("durum") != "FT"):
+                    continue
+                date, home, away, hg, ag, hh, ha = (row.get(c) for c in (
+                    ("MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway")
+                    if primary else ("tarih", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep")))
+                ft, ht = _score(hg, ag), _score(hh, ha)
+                if not date or date < "2020-01-01" or ft is None or not home or not away:
+                    continue
+                if not _valid_half(ht, ft):
+                    ht = None
+                key = (date, _name(home), _name(away))
+                h, a = team_key(home), team_key(away)
+                for code in codes:
+                    exact[code][key].add((ft, ht))
+                    if h and a and h != a:
+                        aliases[code][(date, h, a)].add(key)
+    out = {}
+    for code, fixtures in records.items():
+        if code not in CHARTS_ARCHIVE:
+            continue
+        counts = dict.fromkeys(("source_consistent", "exact_full_time_agrees",
+                                "exact_both_scores_agree", "exact_missing_archive_half",
+                                "exact_full_time_conflict", "exact_half_time_conflict",
+                                "normalized_identity_candidate", "ambiguous_identity",
+                                "no_identity_candidate"), 0)
+        for (date, home, away), scores in fixtures.items():
+            if len(scores) != 1:
+                continue
+            counts["source_consistent"] += 1
+            ft, ht = next(iter(scores))
+            old = exact[code].get((date, _name(home), _name(away)))
+            if old:
+                finals = {v[0] for v in old}
+                if finals != {ft}:
+                    counts["exact_full_time_conflict"] += 1
+                    continue
+                counts["exact_full_time_agrees"] += 1
+                halves = {v[1] for v in old if v[1] is not None}
+                if ht is not None and not halves:
+                    counts["exact_missing_archive_half"] += 1
+                elif ht is not None and halves == {ht}:
+                    counts["exact_both_scores_agree"] += 1
+                elif ht is not None:
+                    counts["exact_half_time_conflict"] += 1
+            else:
+                h, a = team_key(home), team_key(away)
+                hits = set().union(*(aliases[code].get((d, h, a), set()) for d in _nearby_dates(date))) if h and a else set()
+                counts["normalized_identity_candidate" if len(hits) == 1 else
+                       "ambiguous_identity" if hits else "no_identity_candidate"] += 1
+        out[code] = counts
+    return out
+
+
+def charts_lower_coverage(path, data=None):
     """Read-only scope of the pinned public CSV, not the paid API's full history."""
     records = defaultdict(lambda: defaultdict(set))
     rejected = defaultdict(int)
@@ -358,7 +451,9 @@ def charts_lower_coverage(path):
             counts["valid_half_fixtures"] += int(ht is not None)
         result[code] = {"country": CHARTS_LOWER[code], "years": dict(years),
                         "rejected_rows": rejected[code]}
-    return {"competitions": result, "limitations": [
+    return {"competitions": result,
+            **({"archive_review": lower_archive_review(records, data)} if data is not None else {}),
+            "limitations": [
         "Public snapshot only; absence is not proof of no historical data.",
         "Explicit men's lower-tier codes; no cross-source identity or completeness claim.",
         "No data ingestion or prediction."]}
@@ -372,7 +467,7 @@ def main():
     args = parser.parse_args()
     result = inventory(args.data, args.since)
     if args.charts_csv is not None:
-        result["football_charts_lower"] = charts_lower_coverage(args.charts_csv)
+        result["football_charts_lower"] = charts_lower_coverage(args.charts_csv, args.data)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
