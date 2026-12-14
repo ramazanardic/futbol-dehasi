@@ -1,0 +1,94 @@
+name: timesfm-family-research
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/timesfm-family-research.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        league: [E0,E1,E2,E3,EC,SC0,SC1,SC2,SC3,D1,D2,SP1,SP2,I1,I2,F1,F2,N1,B1,P1,T1,G1]
+    env:
+      LEAGUE: ${{ matrix.league }}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pinned research dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_timesfm_family_research.py tests/test_timesfm_shadow.py
+      - name: Historical family comparison
+        run: |
+          python scripts/timesfm_family_research.py --league "$LEAGUE" --output "/tmp/families/$LEAGUE.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-family-${{ matrix.league }}
+          path: /tmp/families/*.json
+          if-no-files-found: warn
+  summary:
+    if: always()
+    needs: historical
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: timesfm-family-*
+          merge-multiple: true
+          path: /tmp/families
+      - name: Aggregate paired market metrics and list missing families
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from collections import defaultdict
+          expected=set("E0 E1 E2 E3 EC SC0 SC1 SC2 SC3 D1 D2 SP1 SP2 I1 I2 F1 F2 N1 B1 P1 T1 G1".split())
+          rows=[json.loads(p.read_text()) for p in Path("/tmp/families").glob("*.json")]
+          seen={r["league"] for r in rows}
+          if len(rows)!=len(seen): raise RuntimeError("Duplicate league")
+          families={}
+          for r in rows:
+              for f in r["families"]:
+                  g=families.setdefault(f["id"],{"family":f["family"],"limitation":f["limitation"],"leagues":0,"markets":defaultdict(list)})
+                  if f["market_count"]: g["leagues"]+=1
+                  for key,v in f["markets"].items(): g["markets"][key].append(v)
+          for g in families.values():
+              g["markets"]={key:{"n":sum(v["n"] for v in vs),
+                 "metrics":{model:{metric:sum(v["n"]*v["metrics"][model][metric] for v in vs)/sum(v["n"] for v in vs)
+                             for metric in ("logloss","brier","accuracy")}
+                            for model in ("baseline","timesfm","recent5")}}
+                            for key,vs in g["markets"].items()}
+              g["market_count"]=len(g["markets"])
+          report={"status":"exploratory_only","missing_leagues":sorted(expected-seen),
+                  "families":families,"eligible":sum(r["eligible"] for r in rows),
+                  "with_predictions":sum(r["with_predictions"] for r in rows),
+                  "note":"Market-level weighted losses; no pooled significance or production approval."}
+          Path("/tmp/family-summary.json").write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False))
+          print(json.dumps({**report,"families":{k:{x:y for x,y in v.items() if x!="markets"} for k,v in families.items()}},indent=2,ensure_ascii=False))
+          if expected-seen or not report["with_predictions"]: raise SystemExit("Incomplete or empty")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: family-research-summary
+          path: /tmp/family-summary.json
+          if-no-files-found: warn
