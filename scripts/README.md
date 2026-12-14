@@ -54,6 +54,19 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 - `pazar_kapsami_denetimi.py`: 20 bahis ailesi için `data/nesine_kayit` ve `MarketBook` sistem geneli pazar kapsamı denetimi (`docs/PAZAR_KAPSAMI_20_AILE.md`).
 
+### Deneysel zaman serisi
+
+- `timesfm_shadow.py` — TimesFM 2.5 ile temel motor ve basit ortalama karşılaştırması; yalnız araştırma. [Yöntem](../docs/TIMESFM_SHADOW.md).
+- `timesfm_weight_research.py` — geliştirme döneminde lig/pazar bazında ağırlık seçer; ayrı dönem ve basit kontrol ile araştırma kıyası yapar.
+- `timesfm_market_research.py` — aynı maçlarda Pinnacle kapanış ve geçmişten fit edilen Yarı Motoru ile gölge model kıyası.
+- `timesfm_fd_xg_audit.py` — mevcut Football-Data xG anlık arşivini denetler; kısa geçmişli sıfır-atış tanısal karşılaştırma, veri indirme veya eğitim yok.
+- `timesfm_forward.py` — üretim dışı maç öncesi zaman damgalı gölge tahmin ve bağımsız doğrulanmış skor ölçümü.
+- `timesfm_family_research.py` — 20 aile kataloğunda temsilci pazarların tarihsel gölge ölçümü; veri engelleri ayrı.
+- `timesfm_family_forward.py` — aile bazlı maç öncesi kayıt ve doğrulanmış sonuçlarla ileri ölçüm.
+- `timesfm_player_coverage.py` — ESPN oyuncu sonuç kayıtlarının alan, kimlik ve geçmiş uzunluğu denetimi; tahmin üretmez.
+- `timesfm_wyscout_players.py` — CC BY 4.0 tarihsel oyuncu olaylarıyla ilk 11 koşullu araştırma; canlı tahmin değil.
+- `timesfm_corner_research.py` — yeniden eğitilen mevcut LightGBM korner mimarisiyle eşleştirilmiş gölge araştırma; üretim ağırlığı değiştirmez.
+
 ## 5. Kalibrasyon ve türetilmiş tablo üretenler (`data/` altına yazar)
 
 - `fit_advanced_models.py`: 5 ileri algoritmanın kalibrasyon dosyaları.
@@ -88,16 +101,3 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 `form_etki_olcum.py` silindi (git geçmişinde duruyor).
 - `motor_kor_test.py` — Aynı maçlarda geçmişe dönük ağırlık, hata ve yarı denetimi.
 - `motor_kanit.py` — 2026/27 referans ve güven aralığı ölçümü. `python scripts/motor_kor_test.py --kanit` ile çalışır.
-
-### Deneysel zaman serisi
-
-- `timesfm_shadow.py` — TimesFM 2.5 ile temel motor ve basit ortalama karşılaştırması; yalnız araştırma. [Yöntem](../docs/TIMESFM_SHADOW.md).
-- `timesfm_weight_research.py` — geliştirme döneminde lig/pazar bazında ağırlık seçer; ayrı dönem ve basit kontrol ile araştırma kıyası yapar.
-- `timesfm_market_research.py` — aynı maçlarda Pinnacle kapanış ve geçmişten fit edilen Yarı Motoru ile gölge model kıyası.
-- `timesfm_fd_xg_audit.py` — mevcut Football-Data xG anlık arşivini denetler; kısa geçmişli sıfır-atış tanısal karşılaştırma, veri indirme veya eğitim yok.
-- `timesfm_forward.py` — üretim dışı maç öncesi zaman damgalı gölge tahmin ve bağımsız doğrulanmış skor ölçümü.
-- `timesfm_family_research.py` — 20 aile kataloğunda temsilci pazarların tarihsel gölge ölçümü; veri engelleri ayrı.
-- `timesfm_family_forward.py` — aile bazlı maç öncesi kayıt ve doğrulanmış sonuçlarla ileri ölçüm.
-- `timesfm_player_coverage.py` — ESPN oyuncu sonuç kayıtlarının alan, kimlik ve geçmiş uzunluğu denetimi; tahmin üretmez.
-- `timesfm_wyscout_players.py` — CC BY 4.0 tarihsel oyuncu olaylarıyla ilk 11 koşullu araştırma; canlı tahmin değil.
-- `timesfm_corner_research.py` — yeniden eğitilen mevcut LightGBM korner mimarisiyle eşleştirilmiş gölge araştırma; üretim ağırlığı değiştirmez.
