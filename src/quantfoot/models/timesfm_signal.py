@@ -81,12 +81,24 @@ class TimesFMBackend:
                 force_flip_invariance=True,
                 infer_is_positive=True, fix_quantile_crossing=True))
             self.model = model
-        _, q = self.model.forecast(horizon=1, inputs=series)
-        q = np.asarray(q)
-        if q.shape != (len(series), 1, 10) or not np.isfinite(q).all():
-            raise ValueError("Unexpected TimesFM quantile output")
-        if (q < 0).any() or (np.diff(q[:, :, 1:], axis=-1) < -1e-6).any():
-            raise ValueError("Invalid nonnegative quantiles")
+        # The pinned model is compiled with per_core_batch_size=4. Keep each
+        # request at that size, including the final partial batch, and discard
+        # only explicitly duplicated padding rows.
+        batches = []
+        for start in range(0, len(series), 4):
+            batch = series[start:start+4]
+            n = len(batch)
+            padded = batch + [batch[-1]] * (4-n)
+            _, q = self.model.forecast(horizon=1, inputs=padded)
+            q = np.asarray(q)
+            if q.shape != (4, 1, 10):
+                raise ValueError(f"Unexpected TimesFM quantile shape {q.shape}; expected (4, 1, 10)")
+            if not np.isfinite(q).all():
+                raise ValueError(f"Nonfinite TimesFM quantile output in batch {start//4}")
+            if (q < 0).any() or (np.diff(q[:, :, 1:], axis=-1) < -1e-6).any():
+                raise ValueError(f"Invalid nonnegative quantiles in batch {start//4}")
+            batches.append(q[:n])
+        q = np.concatenate(batches, axis=0)
         return q[:, 0, 0], q[:, 0, 1], q[:, 0, 9]
 
 
