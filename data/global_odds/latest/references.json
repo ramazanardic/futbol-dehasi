@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T00:51:10+00:00",
+ "generated_utc": "2026-12-14T01:08:52+00:00",
  "full_utc": "2026-12-13T19:47:09+00:00",
  "references": [
   {
@@ -12025,20 +12025,20 @@
    "away": "Cruz Azul",
    "kickoff_utc": "2026-12-14T02:07:00.000Z",
    "x12": [
-    2.1599,
-    3.7495,
-    3.6995
+    2.1546,
+    3.7574,
+    3.7073
    ],
    "ou": [
     2.5,
     [
-     2.0434,
-     1.9584
+     2.0513,
+     1.9512
     ]
    ],
-   "fetched_utc": "2026-12-14T00:51:09+00:00",
-   "x12_spread": -0.0071,
-   "ou_spread": -0.0078
+   "fetched_utc": "2026-12-14T01:08:50+00:00",
+   "x12_spread": -0.0043,
+   "ou_spread": -0.0048
   },
   {
    "source": "Matchbook (borsa)",
@@ -15424,18 +15424,18 @@
    "away": "Cruz Azul",
    "kickoff_utc": "2026-12-14T02:07:00Z",
    "x12": [
-    2.1626,
-    3.7455,
-    3.6953
+    2.1585,
+    3.7385,
+    3.7143
    ],
    "ou": [
     2.5,
     [
-     2.0511,
-     1.9514
+     2.0669,
+     1.9373
     ]
    ],
-   "fetched_utc": "2026-12-14T00:51:08+00:00",
+   "fetched_utc": "2026-12-14T01:08:49+00:00",
    "x12_spread": 0.013,
    "markets": {
     "Both teams to score": {
@@ -15443,15 +15443,15 @@
      "NO|No": 0.4578
     },
     "Half-time/full-time": {
-     "HOME_HOME|Guadalajara / Guadalajara": 0.2654,
-     "HOME_AWAY|CD Guadalajara / Cruz Azul": 0.0176,
-     "HOME_DRAW|Guadalajara / Draw": 0.057,
-     "AWAY_HOME|Cruz Azul / CD Guadalajara": 0.0273,
-     "AWAY_AWAY|Cruz Azul / Cruz Azul": 0.1447,
-     "AWAY_DRAW|Cruz Azul / Draw": 0.0547,
-     "DRAW_HOME|Draw / Guadalajara": 0.1624,
-     "DRAW_AWAY|Draw / Cruz Azul": 0.1037,
-     "DRAW_DRAW|Draw / Draw": 0.1673
+     "HOME_HOME|Guadalajara / Guadalajara": 0.2641,
+     "HOME_AWAY|CD Guadalajara / Cruz Azul": 0.0175,
+     "HOME_DRAW|Guadalajara / Draw": 0.0567,
+     "AWAY_HOME|Cruz Azul / CD Guadalajara": 0.0272,
+     "AWAY_AWAY|Cruz Azul / Cruz Azul": 0.1465,
+     "AWAY_DRAW|Cruz Azul / Draw": 0.0553,
+     "DRAW_HOME|Draw / Guadalajara": 0.1616,
+     "DRAW_AWAY|Draw / Cruz Azul": 0.1032,
+     "DRAW_DRAW|Draw / Draw": 0.168
     },
     "Second half result": {
      "HOME|Guadalajara": 0.3783,
@@ -15459,23 +15459,17 @@
      "AWAY|Cruz Azul": 0.2472
     },
     "Half-time result": {
-     "HOME|Guadalajara": 0.3407,
-     "DRAW|Draw": 0.4212,
-     "AWAY|Cruz Azul": 0.2381
-    },
-    "Both teams to score in first half / second half": {
-     "NO_NO|No / No": 0.5896,
-     "NO_YES|No / Yes": 0.2134,
-     "YES_NO|Yes / No": 0.1468,
-     "YES_YES|Yes / Yes": 0.0503
+     "HOME|Guadalajara": 0.3415,
+     "DRAW|Draw": 0.4206,
+     "AWAY|Cruz Azul": 0.2378
     },
     "Winner and both teams to score": {
-     "HOME_YES|Guadalajara / Yes": 0.2155,
-     "DRAW_YES|Draw / Yes": 0.1962,
-     "AWAY_YES|Cruz Azul / Yes": 0.1303,
-     "HOME_NO|Guadalajara / No": 0.2471,
-     "DRAW_NO|Draw / No": 0.0733,
-     "AWAY_NO|Cruz Azul / No": 0.1375
+     "HOME_YES|Guadalajara / Yes": 0.2143,
+     "DRAW_YES|Draw / Yes": 0.199,
+     "AWAY_YES|Cruz Azul / Yes": 0.1296,
+     "HOME_NO|Guadalajara / No": 0.249,
+     "DRAW_NO|Draw / No": 0.0713,
+     "AWAY_NO|Cruz Azul / No": 0.1368
     },
     "First half winner and both teams to score": {
      "HOME_YES|Guadalajara / Yes": 0.045,
@@ -15490,89 +15484,89 @@
      "NO|No": 0.8004
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4968,
-     "EVEN|Even": 0.5032
+     "ODD|Odd": 0.4987,
+     "EVEN|Even": 0.5013
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.2609,
+     "RANGE|2 - 3": 0.4737,
+     "RANGE|4 - 6": 0.2504,
+     "RANGE|7 or more goals": 0.015
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Guadalajara / over 1.5 goals": 0.3495,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1947,
-     "AWAY_OVER|Cruz Azul / over 1.5 goals": 0.189,
-     "HOME_UNDER|Guadalajara / under 1.5 goals": 0.1133,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0744,
-     "AWAY_UNDER|Cruz Azul / under 1.5 goals": 0.0791
+     "HOME_OVER|Guadalajara / over 1.5 goals": 0.3505,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1968,
+     "AWAY_OVER|Cruz Azul / over 1.5 goals": 0.1872,
+     "HOME_UNDER|Guadalajara / under 1.5 goals": 0.1132,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0732,
+     "AWAY_UNDER|Cruz Azul / under 1.5 goals": 0.079
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Guadalajara / over 2.5 goals": 0.2697,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0656,
-     "AWAY_OVER|Cruz Azul / over 2.5 goals": 0.1497,
-     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.1903,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2058,
-     "AWAY_UNDER|Cruz Azul / under 2.5 goals": 0.1189
+     "HOME_OVER|Guadalajara / over 2.5 goals": 0.2691,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0679,
+     "AWAY_OVER|Cruz Azul / over 2.5 goals": 0.1492,
+     "HOME_UNDER|Guadalajara / under 2.5 goals": 0.1918,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2033,
+     "AWAY_UNDER|Cruz Azul / under 2.5 goals": 0.1186
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Guadalajara / over 3.5 goals": 0.1335,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0671,
-     "AWAY_OVER|Cruz Azul / over 3.5 goals": 0.0671,
-     "HOME_UNDER|Guadalajara / under 3.5 goals": 0.3265,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.208,
-     "AWAY_UNDER|Cruz Azul / under 3.5 goals": 0.1978
+     "HOME_OVER|Guadalajara / over 3.5 goals": 0.1332,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.067,
+     "AWAY_OVER|Cruz Azul / over 3.5 goals": 0.067,
+     "HOME_UNDER|Guadalajara / under 3.5 goals": 0.3281,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2033,
+     "AWAY_UNDER|Cruz Azul / under 3.5 goals": 0.2014
     },
     "Winner and over/under 4.5": {
      "HOME_OVER|Guadalajara / over 4.5 goals": 0.0754,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0112,
      "AWAY_OVER|Cruz Azul / over 4.5 goals": 0.0373,
-     "HOME_UNDER|Guadalajara / under 4.5 goals": 0.3861,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2627,
-     "AWAY_UNDER|Cruz Azul / under 4.5 goals": 0.2273
-    },
-    "Both teams to score and over/under 2.5": {
-     "YES_OVER|Yes / Over": 0.4112,
-     "YES_UNDER|Yes / Under": 0.128,
-     "NO_OVER|No / Over": 0.0765,
-     "NO_UNDER|No / Under": 0.3843
+     "HOME_UNDER|Guadalajara / under 4.5 goals": 0.3896,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2591,
+     "AWAY_UNDER|Cruz Azul / under 4.5 goals": 0.2274
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0734,
-     "OVER|Over 0.5 goals": 0.9266
+     "UNDER|Under 0.5 goals": 0.0707,
+     "OVER|Over 0.5 goals": 0.9293
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.263,
-     "OVER|Over 1.5 goals": 0.737
+     "UNDER|Under 1.5 goals": 0.2611,
+     "OVER|Over 1.5 goals": 0.7389
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7338,
-     "OVER|Over 3.5 goals": 0.2662
+     "UNDER|Under 3.5 goals": 0.7351,
+     "OVER|Over 3.5 goals": 0.2649
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8762,
-     "OVER|Over 4.5 goals": 0.1238
+     "UNDER|Under 4.5 goals": 0.8757,
+     "OVER|Over 4.5 goals": 0.1243
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9513,
      "OVER|Over 5.5 goals": 0.0487
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9844,
-     "OVER|Over 6.5 goals": 0.0156
+     "UNDER|Under 6.5 goals": 0.9836,
+     "OVER|Over 6.5 goals": 0.0164
     },
     "First half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.3065,
      "OVER|Over 0.5 goals": 0.6935
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6749,
-     "OVER|Over 1.5 goals": 0.3251
+     "UNDER|Under 1.5 goals": 0.675,
+     "OVER|Over 1.5 goals": 0.325
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8911,
-     "OVER|Over 2.5 goals": 0.1089
+     "UNDER|Under 2.5 goals": 0.8901,
+     "OVER|Over 2.5 goals": 0.1099
     },
     "Second half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8295,
      "OVER|Over 2.5 goals": 0.1705
     }
    },
-   "ou_spread": 0.0238
+   "ou_spread": 0.0233
   },
   {
    "source": "Smarkets (borsa)",
