@@ -46,7 +46,14 @@ jobs:
           pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
           pip check
           pytest -q tests/test_timesfm_family_research.py tests/test_timesfm_shadow.py
-      - name: Record representative market distributions before kickoff
+      - name: Audit verified player coverage
+        run: python scripts/timesfm_player_coverage.py --ledger live-data/data/ileri_kayit --output /tmp/family-forward/player-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: timesfm-player-coverage-${{ github.run_id }}
+          path: /tmp/family-forward/player-coverage.json
+          if-no-files-found: error
+      - name: Record representative market distributions before kickoff (v2)
         run: python scripts/timesfm_family_forward.py --data live-data/data --output /tmp/family-forward/forward.json
       - uses: actions/upload-artifact@v4
         with:
