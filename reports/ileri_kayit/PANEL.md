@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-14T15:23:05+00:00.
+Son kayıt turu (UTC) 2026-12-14T15:38:26+00:00.
 Maç öncesi tahmin 668, doğrulanmış sonuç 409.
 
 ## Aynı maçlarda 1X2 kör testi
@@ -21,10 +21,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 3.5 Üst | 4.35 | 5.50 | +26.44% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | 6+ Gol | 4.37 | 5.32 | +21.74% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 2 + 2.5 Alt | 8.34 | 6.81 | -18.35% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + KG Yok | 26.00 | 21.25 | -18.27% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 3.5 Üst | 4.35 | 5.51 | +26.67% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | 6+ Gol | 4.37 | 5.33 | +21.97% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 2 + 2.5 Alt | 8.34 | 6.80 | -18.47% |
+| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + KG Yok | 26.00 | 21.20 | -18.46% |
 | 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 2.5 Üst | 2.86 | 3.38 | +18.18% |
 | 2026-12-14 | Antigua GFC – Xelajú MC | 2.5 Üst | 1.43 | 1.69 | +18.18% |
 | 2026-12-14 | Marathón – Motagua | MS 2 | 3.58 | 4.23 | +18.16% |
