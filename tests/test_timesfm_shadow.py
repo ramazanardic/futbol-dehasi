@@ -87,3 +87,40 @@ def test_form_control_and_bootstrap():
     blocks = {((2026, i), "metric"): [-0.1, -0.1] for i in range(1, 11)}
     assert block_intervals(blocks)["metric"]["ci95"] == pytest.approx([-0.1, -0.1])
     assert block_intervals({((2026, 1), "metric"): [-1]})["metric"]["ci95"] is None
+
+
+def test_weight_learning_uses_only_development():
+    from timesfm_weight_research import evaluate, fit_weight
+    dev = [{"date": "2026-01-01", "home": str(i), "away": "B",
+            "goals": [1, 1] if i % 2 else [1, 0],
+            "probabilities": {"baseline": {"btts": .5},
+                              "timesfm": {"btts": .9 if i % 2 else .1},
+                              "rolling_mean": {"btts": .5}}}
+           for i in range(120)]
+    test = [dict(r, date="2026-09-01", goals=[1, 0] if i % 2 else [1, 1])
+            for i,r in enumerate(dev)]
+    assert fit_weight(dev, "timesfm", "btts") == .35
+    assert fit_weight(dev[:20], "timesfm", "btts") == 0
+    result = evaluate(dev, test, "btts", ("timesfm", "rolling_mean", 1.))
+    assert result["weight"] == .35
+    assert result["delta_vs_baseline"] > 0
+    assert result["ci_vs_baseline"] is None
+
+
+def test_real_xg_audit_uses_archive_without_imputation(tmp_path):
+    from quantfoot.data.xg_arsiv import write_xg
+    csv = tmp_path / "matches.csv"
+    csv.write_text("Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway\n"
+                   "E0,2026-01-01,A,B,2,1\n"
+                   "E0,2026-01-02,B,A,0,0\n")
+    archive = tmp_path / "xg.csv.gz"
+    write_xg([dict(lig="EPL", sezon=2025, us_id="1", ev="A", dep="B",
+                   tarih="2026-01-01", hg=2, ag=1, ev_xg=1.4, dep_xg=.8,
+                   div="E0", ev_fd="A", dep_fd="B")], archive)
+    audit = {}
+    obs = load(csv, "E0", date(2025, 1, 1), date(2027, 1, 1),
+               target="xg", audit=audit, xg_path=archive)
+    assert obs[0].home_xg == 1.4
+    assert obs[1].home_xg is None
+    assert audit["xg_source_last"] == "2026-01-01"
+    assert audit["xg_matched_dates"] == [date(2026, 1, 1)]
