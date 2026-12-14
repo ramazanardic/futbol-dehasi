@@ -143,6 +143,7 @@ class Match:
     skorlar: dict[str, Any] = field(default_factory=dict)
     arastirma: dict[str, Any] = field(default_factory=dict)
     nesine_ad: list[str] = field(default_factory=list)  # bültendeki ev, dep adı (değer listesiyle eşleşme için)
+    nesine_lig: str | None = None
     elenen: list[dict[str, str]] = field(default_factory=list)  # tercihten çıkarılan seçimler ve nedeni
     notlar: list[str] = field(default_factory=list)
 
@@ -561,6 +562,7 @@ def st_deger(ctx: Ctx) -> str:
             continue
         paired += 1
         m.nesine_ad = [str(best.get("home") or ""), str(best.get("away") or "")]
+        m.nesine_lig = str(best.get("league") or "") or None
         m.nesine = {NESINE_TO_MOTOR[k]: v for k, v in (best.get("odds") or {}).items() if k in NESINE_TO_MOTOR}
         m.nesine_yari = {k: float(v) for k, v in (best.get("yari_odds") or {}).items()}
         m.nesine_ek = {k: float(v) for k, v in (best.get("ek_odds") or {}).items()}
@@ -688,6 +690,8 @@ def st_korner_kart(ctx: Ctx) -> str:
     _need_matches(ctx)
     import pandas as pd
 
+    from quantfoot.data.engine_archive import LEAGUES
+    from quantfoot.data.oto_arastirma import div_country
     from quantfoot.markets import korner_kart_piyasa as kk
     from quantfoot.markets.market_book import build_market_book_from_joint, summarize_market_book
     from quantfoot.models.kapanis_motoru import select_picks
@@ -697,13 +701,40 @@ def st_korner_kart(ctx: Ctx) -> str:
     d = kk.prepare(df[df.MatchDate >= "2018-07-01"].dropna(subset=["FTHome"]))
     state = kk.team_state(d)
     last_div = dict(zip(d.HomeTeam, d.Division)) | dict(zip(d.AwayTeam, d.Division))
+    teams_by_div: dict[str, dict[str, Any]] = {}
+    teams_by_country: dict[str, dict[str, Any]] = {}
+    for team, val in state["teams"].items():
+        tdiv = last_div.get(team)
+        if tdiv:
+            teams_by_div.setdefault(tdiv, {})[team] = val
+            tc = div_country(tdiv)
+            if tc:
+                teams_by_country.setdefault(tc, {})[team] = val
     model = kk.load()
     joint_map = ctx.extra.get("joint_by_key") or {}
     n, unknown = 0, 0
     for m in ctx.matches:
-        h = best_team(m.home, state["teams"])
-        a = best_team(m.away, state["teams"])
-        if not h or not a:
+        exp_div = m.league or (LEAGUES.get(m.nesine_lig) if m.nesine_lig else None)
+        exp_country = div_country(exp_div)
+        if exp_div:
+            if not exp_country or exp_country not in teams_by_country:
+                unknown += 1
+                continue
+            pool = teams_by_div.get(exp_div)
+            h = best_team(m.home, pool) if pool else None
+            a = best_team(m.away, pool) if pool else None
+            if not h or not a:
+                c_pool = teams_by_country[exp_country]
+                h = h or best_team(m.home, c_pool, min_sim=0.88)
+                a = a or best_team(m.away, c_pool, min_sim=0.88)
+        else:
+            h = best_team(m.home, state["teams"], min_sim=0.88)
+            a = best_team(m.away, state["teams"], min_sim=0.88)
+            if h and a:
+                ch, ca = div_country(last_div.get(h)), div_country(last_div.get(a))
+                if not ch or ch != ca:
+                    h = a = None
+        if not h or not a or h == a:
             unknown += 1
             continue
         div = m.league or last_div.get(h)

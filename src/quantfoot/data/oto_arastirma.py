@@ -152,21 +152,66 @@ def match_archive_team(name: str, pool: Sequence[str] | set[str], min_sim: float
     return best if score >= min_sim else None
 
 
-def _resolve_teams(df: pd.DataFrame, home: str, away: str, league: str | None) -> tuple[str | None, str | None, str | None]:
+_DIV_COUNTRY = {
+    "E0": "ENG", "E1": "ENG", "E2": "ENG", "E3": "ENG", "EC": "ENG",
+    "SC0": "SCO", "SC1": "SCO", "SC2": "SCO", "SC3": "SCO",
+    "D1": "GER", "D2": "GER",
+    "I1": "ITA", "I2": "ITA",
+    "SP1": "ESP", "SP2": "ESP",
+    "F1": "FRA", "F2": "FRA",
+}
+
+
+def div_country(div: str | None) -> str | None:
+    if not div:
+        return None
+    d = str(div).strip()
+    if not d:
+        return None
+    return _DIV_COUNTRY.get(d, d)
+
+
+def _resolve_teams(
+    df: pd.DataFrame,
+    home: str,
+    away: str,
+    league: str | None,
+    *,
+    nesine_league: str | None = None,
+) -> tuple[str | None, str | None, str | None]:
     if df.empty:
         return None, None, league
-    if league:
-        sub = df[df["Division"] == league]
+    eff_league = league
+    if not eff_league and nesine_league:
+        from quantfoot.data.engine_archive import LEAGUES
+
+        eff_league = LEAGUES.get(nesine_league)
+    last_div = dict(zip(df["HomeTeam"], df["Division"])) | dict(zip(df["AwayTeam"], df["Division"]))
+    if eff_league:
+        sub = df[df["Division"] == eff_league]
         if not sub.empty:
             pool = set(sub["HomeTeam"]) | set(sub["AwayTeam"])
             h = match_archive_team(home, pool, min_sim=0.80)
             a = match_archive_team(away, pool, min_sim=0.80)
             if h and a and h != a:
-                return h, a, league
+                return h, a, eff_league
+        c_grp = div_country(eff_league)
+        if c_grp:
+            c_sub = df[df["Division"].map(div_country) == c_grp]
+            if not c_sub.empty:
+                c_pool = set(c_sub["HomeTeam"]) | set(c_sub["AwayTeam"])
+                h = match_archive_team(home, c_pool, min_sim=0.86)
+                a = match_archive_team(away, c_pool, min_sim=0.86)
+                if h and a and h != a:
+                    return h, a, eff_league
+        return None, None, eff_league
     recent_pool = set(df.tail(25000)["HomeTeam"]) | set(df.tail(25000)["AwayTeam"])
-    h = match_archive_team(home, recent_pool, min_sim=0.85)
-    a = match_archive_team(away, recent_pool, min_sim=0.85)
+    h = match_archive_team(home, recent_pool, min_sim=0.88)
+    a = match_archive_team(away, recent_pool, min_sim=0.88)
     if not h or not a or h == a:
+        return None, None, league
+    ch, ca = div_country(last_div.get(h)), div_country(last_div.get(a))
+    if not ch or ch != ca:
         return None, None, league
     if not league:
         mask = (df["HomeTeam"] == h) | (df["AwayTeam"] == a)
@@ -325,7 +370,7 @@ def build_auto_research(
     for m in matches:
         heads: dict[str, str] = {}
         sources: list[str] = []
-        h_arc, a_arc, div = _resolve_teams(df, m.home, m.away, m.league)
+        h_arc, a_arc, div = _resolve_teams(df, m.home, m.away, m.league, nesine_league=getattr(m, "nesine_lig", None))
         hg = _team_games(df, h_arc) if h_arc else pd.DataFrame()
         ag = _team_games(df, a_arc) if a_arc else pd.DataFrame()
 

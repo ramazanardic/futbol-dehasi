@@ -137,3 +137,48 @@ def test_independent_halves_and_provenance():
     rep = G.report_match(m, dt.datetime(2026, 12, 14, 9, tzinfo=dt.timezone.utc))
     assert rep["veri_kaynaklari"]["yari"]["bagimsiz_uc_motor_onayi_sayilir_mi"] is False
     assert rep["veri_kaynaklari"]["korner_kart"]["resmi_kasa_onayi"] is False
+
+
+def test_new_archive_aliases_and_cross_country_corner_guard(monkeypatch, tmp_path):
+    ukr = pd.DataFrame(
+        [(pd.Timestamp(2026, 11, d), "wiki/ukrayna", "Obolon Kyiv", "Epitsentr Kamianets-Podilskyi", 1, 1)
+         for d in range(1, 6)],
+        columns=ea.FIELDS,
+    )
+    uga = pd.DataFrame(
+        [(pd.Timestamp(2026, 11, d), "world/africa/uganda/ug1", "Police FC", "BUL FC", 2, 0)
+         for d in range(1, 6)]
+        + [(pd.Timestamp(2026, 11, d), "world/africa/uganda/ug1", "KCCA FC", "Gaddafi Modern FC", 1, 0)
+           for d in range(6, 11)],
+        columns=ea.FIELDS,
+    )
+    groups = {"wiki/ukrayna": ukr, "world/africa/uganda/ug1": uga}
+    assert ea.resolve({"home": "Obolon Kiev", "away": "Epicentr Dunaivtsi", "league": "Ukrayna Premier Ligi"}, groups)[0] == (
+        "wiki/ukrayna", "Obolon Kyiv", "Epitsentr Kamianets-Podilskyi"
+    )
+    assert ea.resolve({"home": "Uganda Police", "away": "Bul", "league": "Uganda Premier Ligi"}, groups)[0] == (
+        "world/africa/uganda/ug1", "Police FC", "BUL FC"
+    )
+    assert ea.resolve({"home": "Kampala C.", "away": "Gaddafi", "league": "Uganda Premier Ligi"}, groups)[0] == (
+        "world/africa/uganda/ug1", "KCCA FC", "Gaddafi Modern FC"
+    )
+
+    from quantfoot.markets import korner_kart_piyasa as kk
+
+    d = tmp_path / "data"
+    d.mkdir()
+    pd.DataFrame([
+        dict(MatchDate="2026-10-01", Division="I1", HomeTeam="Parma", AwayTeam="Verona", FTHome=1, FTAway=1),
+        dict(MatchDate="2026-10-02", Division="I1", HomeTeam="Milan", AwayTeam="Parma", FTHome=2, FTAway=0),
+    ]).to_csv(d / "matches.csv", index=False)
+    monkeypatch.setattr(G, "ROOT", tmp_path)
+    monkeypatch.setattr(kk, "prepare", lambda frame: frame)
+    monkeypatch.setattr(kk, "team_state", lambda frame: {"teams": {"Parma": {}, "Verona": {}, "Milan": {}}})
+    monkeypatch.setattr(kk, "load", lambda: object())
+    args = G.build_parser().parse_args([])
+    ctx = G.Ctx(args=args, day=DAY, now=dt.datetime(2026, 12, 14, 9, tzinfo=dt.timezone.utc))
+    ctx.matches = [G.Match(home="Parma", away="Verona", league=None, source="test",
+                           kickoff_utc="2026-12-14T15:00:00Z", x12=[2.0, 3.3, 3.5], ou25=None,
+                           nesine_lig="Endonezya 1. Lig")]
+    assert "0 maç (arşivde takımı bulunmayan 1)" == G.st_korner_kart(ctx)
+    assert ctx.matches[0].korner_kart == {}

@@ -111,3 +111,20 @@ def test_st_oto_arastirma_preserves_existing_values(tmp_path, monkeypatch):
     saved = json.loads((out_dir / "arastirma.json").read_text(encoding="utf-8"))
     assert saved["maclar"][0]["arastirma"]["form"] == "Kullanıcı özel formu"
     assert saved["maclar"][0]["arastirma"]["fikstur"] == "3 gün önce maç"
+
+
+def test_resolve_teams_blocks_cross_country_false_matches():
+    rows = [
+        {"MatchDate": pd.Timestamp("2026-10-01"), "Division": "I1", "HomeTeam": "Parma", "AwayTeam": "Verona"},
+        {"MatchDate": pd.Timestamp("2026-10-02"), "Division": "E0", "HomeTeam": "Tottenham", "AwayTeam": "Arsenal"},
+        {"MatchDate": pd.Timestamp("2026-10-03"), "Division": "E1", "HomeTeam": "Hull", "AwayTeam": "Leeds"},
+        {"MatchDate": pd.Timestamp("2026-10-04"), "Division": "G1", "HomeTeam": "Kifisia", "AwayTeam": "OFI Crete"},
+    ]
+    df = pd.DataFrame(rows)
+    # Endonezya'dan Arema -> İtalya'dan Parma'ya bağlanmamalı (ne lig=None iken ne nesine_league ile)
+    assert OA._resolve_teams(df, "PSIM Yogyakarta", "Arema", None) == (None, None, None)
+    assert OA._resolve_teams(df, "Parma", "Arsenal", None) == (None, None, None)
+    assert OA._resolve_teams(df, "Parma", "Verona", None, nesine_league="Endonezya 1. Lig") == (None, None, "IDN")
+    # Aynı ülke havuzu (E0 + E1 İngiltere kupa maçı) ve aynı lig eşleşmeleri çalışmalı
+    assert OA._resolve_teams(df, "Hull City", "Tottenham", "E0") == ("Hull", "Tottenham", "E0")
+    assert OA._resolve_teams(df, "Kifisia FC", "OFI Crete", None) == ("Kifisia", "OFI Crete", "G1")
