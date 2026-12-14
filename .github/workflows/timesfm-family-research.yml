@@ -36,7 +36,7 @@ jobs:
           pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
           pip check
           pytest -q tests/test_timesfm_family_research.py tests/test_timesfm_shadow.py
-      - name: Historical family comparison
+      - name: Historical family comparison (expanded v2 market catalog)
         run: |
           python scripts/timesfm_family_research.py --league "$LEAGUE" --output "/tmp/families/$LEAGUE.json"
       - uses: actions/upload-artifact@v4
