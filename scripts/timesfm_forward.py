@@ -9,11 +9,15 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from dataclasses import replace
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 from statistics import fmean
 import subprocess
+import zipfile
+
+import requests
 
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.evaluation.ileri_kayit import Ledger
@@ -233,17 +237,91 @@ def settle(reports, scores):
         summary[target]={"n":len(rows),"events":dict(positives),
                          "metrics":{m:{k:fmean(v) for k,v in d.items()} for m,d in vals.items()},
                          "paired_ci":{m:block_intervals(d) for m,d in blocks.items()}}
-    return {"protocol":PROTOCOL,"unique_pre_match":len(earliest),"settled":sum(k in scores for k in earliest),
+    primary=summary.get("xg",{})
+    ci=primary.get("paired_ci",{})
+    b=ci.get("baseline",{}).get("over_5.5_logloss",{}).get("ci95")
+    m=ci.get("mean",{}).get("over_5.5_logloss",{}).get("ci95")
+    enough=primary.get("n",0)>=500 and primary.get("events",{}).get("over_5.5",0)>=50 and b is not None and m is not None
+    gate="insufficient" if not enough else ("candidate_for_further_review" if b[1]<0 and m[1]<0 else "not_demonstrated")
+    return {"protocol":PROTOCOL,"primary_market":"xg over_5.5 log-loss","primary_gate":gate,
+            "minimum_settled":500,"minimum_positive_events":50,"minimum_weeks":10,
+            "unique_pre_match":len(earliest),"settled":sum(k in scores for k in earliest),
             "unsettled":sum(k not in scores for k in earliest),"summary":summary,
             "approval":"research_only; no production approval"}
+
+
+def fetch_prior_artifacts(repo, token, current_run):
+    """Trust only GitHub API metadata for server upload time. No local timestamp substitution."""
+    root=f"https://api.github.com/repos/{repo}"
+    session=requests.Session()
+    session.headers.update({"Authorization":f"Bearer {token}","Accept":"application/vnd.github+json",
+                            "X-GitHub-Api-Version":"2022-11-28"})
+    def get(path, **params):
+        response=session.get(root+path,params=params,timeout=60)
+        response.raise_for_status()
+        return response.json()
+    current=get(f"/actions/runs/{current_run}")
+    workflow=current["workflow_id"]
+    reports=[]
+    problems=[]
+    for page in range(1,11):
+        data=get(f"/actions/workflows/{workflow}/runs",branch="research/timesfm-shadow",per_page=100,page=page)
+        runs=data["workflow_runs"]
+        for run in runs:
+            rid=run["id"]
+            if str(rid)==str(current_run) or run["status"]!="completed" or run.get("head_branch")!="research/timesfm-shadow":
+                continue
+            for artifact in get(f"/actions/runs/{rid}/artifacts",per_page=100)["artifacts"]:
+                name=artifact["name"]
+                if not name.startswith(f"timesfm-forward-record-{rid}-"):
+                    continue
+                aid=artifact["id"]
+                if artifact.get("expired"):
+                    problems.append({"artifact":aid,"reason":"expired"})
+                    continue
+                try:
+                    if artifact.get("size_in_bytes",0)>20_000_000:
+                        raise ValueError("Artifact too large")
+                    response=session.get(root+f"/actions/artifacts/{aid}/zip",timeout=90)
+                    response.raise_for_status()
+                    raw=response.content
+                    expected=artifact.get("digest","")
+                    if not expected.startswith("sha256:") or hashlib.sha256(raw).hexdigest()!=expected[7:]:
+                        raise ValueError("Artifact digest missing or mismatched")
+                    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                        info=z.getinfo("forward.json")
+                        if info.file_size>40_000_000:
+                            raise ValueError("Forecast file too large")
+                        report=json.loads(z.read(info))
+                    if str(report.get("run_id"))!=str(rid) or name!=f"timesfm-forward-record-{rid}-{report.get('run_attempt')}":
+                        raise ValueError("Run identity mismatch")
+                    if report.get("code_sha")!=run["head_sha"]:
+                        raise ValueError("Code identity mismatch")
+                    reports.append((report,utc(artifact["created_at"]),aid))
+                except (ValueError,KeyError,requests.RequestException,zipfile.BadZipFile) as exc:
+                    problems.append({"artifact":aid,"reason":type(exc).__name__+": "+str(exc)[:160]})
+        if len(runs)<100:
+            break
+    else:
+        problems.append({"reason":"run pagination limit"})
+    return reports,problems
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--settle",action="store_true")
     a=p.parse_args()
-    record(a.data,a.output)
+    if not a.settle:
+        record(a.data,a.output)
+    else:
+        reports,problems=fetch_prior_artifacts(os.environ["GITHUB_REPOSITORY"],os.environ["GH_TOKEN"],os.environ["GITHUB_RUN_ID"])
+        result=settle(reports,verified_scores(Ledger(a.data/"ileri_kayit")))
+        result.update(artifacts_read=len(reports),artifact_problems=problems,complete_artifact_scan=not problems)
+        a.output.parent.mkdir(parents=True,exist_ok=True)
+        a.output.write_text(json.dumps(result,allow_nan=False,indent=2)+"\n")
+        print(json.dumps(result,allow_nan=False,indent=2))
 
 
 if __name__=="__main__":
