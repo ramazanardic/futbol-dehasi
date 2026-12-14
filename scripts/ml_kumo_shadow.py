@@ -45,8 +45,11 @@ def local_predict(xtr,xte,y,device="cpu"):
         def tensor(df):
             return sdm.TableTensor.from_pandas(df=df,stypes={
                 c:"id" if c=="task_id" else "numerical" for c in df.columns},device=device)
-        related=sdm.RelatedTables(tables={"history":tensor(past)},relationships=[],
-            task_links=[{"task_columns":"task_id","table":"history","table_columns":"task_id"}])
+        # A task must link to exactly one entity; histories are its many child rows.
+        related=sdm.RelatedTables(tables={"fixture":tensor(task),"history":tensor(past)},
+            relationships=[{"left_table":"history","left_columns":"task_id",
+                            "right_table":"fixture","right_columns":"task_id"}],
+            task_links=[{"task_columns":"task_id","table":"fixture","table_columns":"task_id"}])
         return tensor(task),related
     xc,rc=inputs(xtr,np.arange(len(xtr)))
     xq,rq=inputs(xte,np.arange(len(xtr),len(xtr)+len(xte)))
@@ -56,7 +59,7 @@ def local_predict(xtr,xte,y,device="cpu"):
     model.eval()
     with torch.inference_mode():
         out=model(x_context=xc,y_context=yc,x_query=xq,
-                  related_context_tables=rc,related_query_tables=rq,num_estimators=1)
+                  related_context_tables=rc,related_query_tables=rq,num_hops=1,num_estimators=1)
     p=out.to_pandas()
     cols=[f"c{v}" for v in np.unique(y)]
     if not set(cols).issubset(p.columns):
