@@ -690,7 +690,7 @@ def st_korner_kart(ctx: Ctx) -> str:
     _need_matches(ctx)
     import pandas as pd
 
-    from quantfoot.data.engine_archive import LEAGUES
+    from quantfoot.data.engine_archive import primary_division
     from quantfoot.data.oto_arastirma import div_country
     from quantfoot.markets import korner_kart_piyasa as kk
     from quantfoot.markets.market_book import build_market_book_from_joint, summarize_market_book
@@ -714,7 +714,7 @@ def st_korner_kart(ctx: Ctx) -> str:
     joint_map = ctx.extra.get("joint_by_key") or {}
     n, unknown = 0, 0
     for m in ctx.matches:
-        exp_div = m.league or (LEAGUES.get(m.nesine_lig) if m.nesine_lig else None)
+        exp_div = m.league or primary_division(m.nesine_lig)
         exp_country = div_country(exp_div)
         if exp_div:
             if not exp_country or exp_country not in teams_by_country:

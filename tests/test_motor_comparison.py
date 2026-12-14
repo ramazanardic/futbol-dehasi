@@ -210,3 +210,31 @@ def test_multi_code_fc_leagues_merge_and_estimate():
     assert len(merged) == 6
     probs = ea.estimate(merged, "Dynamo Dresden", "Hansa Rostock", DAY, {})
     assert abs(probs["MS 1"] + probs["MS X"] + probs["MS 2"] - 1.0) < 1e-6
+
+
+def test_odc_and_spelling_alias_leagues_resolve():
+    odc_uae = pd.DataFrame(
+        [(pd.Timestamp(2025, 4, d), "odc/united-arab-emirates", "Al Ain", "Shabab Al Ahli", 2, 1)
+         for d in range(1, 6)],
+        columns=ea.FIELDS,
+    )
+    rsa = pd.DataFrame(
+        [(pd.Timestamp(2026, 11, d), "espn/rsa.1", "Mamelodi Sundowns", "Orlando Pirates", 1, 0)
+         for d in range(1, 6)],
+        columns=ea.FIELDS,
+    )
+    tha = pd.DataFrame(
+        [(pd.Timestamp(2026, 11, d), "fc/thai1", "Buriram United", "Bangkok United", 2, 0)
+         for d in range(1, 6)],
+        columns=ea.FIELDS,
+    )
+    groups = {"odc/united-arab-emirates": odc_uae, "espn/rsa.1": rsa, "fc/thai1": tha}
+    assert ea.resolve({"home": "Al Ain", "away": "Shabab Al Ahli", "league": "BAE - Arap Körfez Ligi"}, groups)[0] == (
+        "odc/united-arab-emirates", "Al Ain", "Shabab Al Ahli"
+    )
+    assert ea.resolve({"home": "Mamelodi Sundowns", "away": "Orlando Pirates", "league": "Güney Afrika Premier Lig"}, groups)[0] == (
+        "espn/rsa.1", "Mamelodi Sundowns", "Orlando Pirates"
+    )
+    assert ea.resolve({"home": "Buriram United", "away": "Bangkok United", "league": "Tayland 1.Lig"}, groups)[0] == (
+        "fc/thai1", "Buriram United", "Bangkok United"
+    )

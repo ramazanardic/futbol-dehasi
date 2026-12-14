@@ -25,11 +25,14 @@ import gzip
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 
+import pandas as pd
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +65,17 @@ BAD_OF_NATIONAL_ROWS = frozenset({
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
 ESPN_UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)"}
 
+SCHOCHASTICS_URL = (
+    "https://raw.githubusercontent.com/schochastics/football-data/"
+    "6ba5e7e8f8657b6ccdeb0e89778765423f8d5aaf/data/results/games.parquet"
+)
+SCHOCHASTICS_SHA256 = "a3f4ec5d922179bd15a7fba889471e71cffa4800cb5109982e956610e658db8d"
+
+MARTJ42_URL = (
+    "https://raw.githubusercontent.com/martj42/international_results/"
+    "ca84241bb3eed854a1956a2fab442fe4daad40dd/results.csv"
+)
+
 
 def _to_int(value: object) -> int | None:
     if value is None:
@@ -73,7 +87,7 @@ def _to_int(value: object) -> int | None:
         parsed = float(text)
     except ValueError:
         return None
-    if parsed < 0 or parsed != int(parsed):
+    if not math.isfinite(parsed) or parsed < 0 or parsed != int(parsed):
         return None
     return int(parsed)
 
@@ -106,6 +120,38 @@ def _atomic_write_bytes(path: Path, payload: bytes) -> None:
         raise
 
 
+def _write_csv_crlf(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=fieldnames, lineterminator="\r\n", extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(rows)
+    _atomic_write_bytes(path, buf.getvalue().encode("utf-8"))
+
+
+def _download_verified_bytes(
+    url: str,
+    expected_sha256: str,
+    label: str,
+    *,
+    cache_path: Path | None = None,
+    session: requests.Session | None = None,
+) -> bytes:
+    if cache_path is not None and cache_path.is_file():
+        candidate = cache_path.read_bytes()
+        if hashlib.sha256(candidate).hexdigest() == expected_sha256:
+            return candidate
+    client = session or requests.Session()
+    resp = client.get(url, timeout=120)
+    resp.raise_for_status()
+    raw = resp.content
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != expected_sha256:
+        raise ValueError(f"{label} SHA-256 uyuşmazlığı: {digest} != {expected_sha256}")
+    if cache_path is not None:
+        _atomic_write_bytes(cache_path, raw)
+    return raw
+
+
 def clean_and_fill_matches_csv(
     matches_path: Path,
     *,
@@ -135,12 +181,84 @@ def clean_and_fill_matches_csv(
                 row["HTResult"] = "D"
             filled += 1
     if not dry_run and filled > 0:
-        buf = io.StringIO()
-        writer = csv.DictWriter(buf, fieldnames=fieldnames, lineterminator="\r\n", extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-        _atomic_write_bytes(matches_path, buf.getvalue().encode("utf-8"))
+        _write_csv_crlf(matches_path, fieldnames, rows)
     return {"rows_read": len(rows), "zero_zero_filled": filled}
+
+
+def fill_matches_csv_halftime_from_sources(
+    matches_path: Path,
+    maclar_path: Path,
+    fc_rows: list[dict] | None = None,
+    *,
+    since: str = "2020-01-01",
+    dry_run: bool = False,
+) -> dict[str, int]:
+    """2020+ matches.csv boş İY alanlarını maclar.csv.gz + FC üzerinden tekil/çelişkisiz doldurur."""
+    if not matches_path.is_file():
+        return {"rows_read": 0, "filled": 0, "conflicts": 0}
+    ht_lookup: dict[tuple[str, str, str, tuple[int, int]], set[tuple[int, int]]] = {}
+    if maclar_path.is_file():
+        with gzip.open(maclar_path, "rt", encoding="utf-8-sig", newline="") as stream:
+            for row in csv.DictReader(stream):
+                day = (row.get("tarih") or "").strip()
+                if day < since or row.get("durum") != "FT":
+                    continue
+                if excluded(row) or is_women_match(row.get("yarisma", ""), row.get("ev", ""), row.get("dep", "")):
+                    continue
+                ft = _parse_score(row.get("hg"), row.get("ag"))
+                ht = _parse_score(row.get("iy_ev"), row.get("iy_dep"))
+                if ft is None or not _valid_half(ht, ft):
+                    continue
+                hk, ak = team_key(row.get("ev", "")), team_key(row.get("dep", ""))
+                if hk and ak and hk != ak:
+                    ht_lookup.setdefault((day, hk, ak, ft), set()).add(ht)  # type: ignore[arg-type]
+    if fc_rows:
+        for item in fc_rows:
+            if item["date"] < since or item["ht"] is None:
+                continue
+            hk, ak = team_key(item["home"]), team_key(item["away"])
+            if hk and ak and hk != ak:
+                ht_lookup.setdefault((item["date"], hk, ak, item["ft"]), set()).add(item["ht"])
+
+    with matches_path.open("rt", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+
+    filled = 0
+    conflicts = 0
+    for row in rows:
+        day = (row.get("MatchDate") or "").strip()
+        if not day or day < since:
+            continue
+        if excluded(row) or is_women_match(row.get("Division", ""), row.get("HomeTeam", ""), row.get("AwayTeam", "")):
+            continue
+        if (row.get("HTHome") or "").strip() != "" or (row.get("HTAway") or "").strip() != "":
+            continue
+        ft = _parse_score(row.get("FTHome"), row.get("FTAway"))
+        if ft is None:
+            continue
+        hk, ak = team_key(row.get("HomeTeam", "")), team_key(row.get("AwayTeam", ""))
+        if not hk or not ak or hk == ak:
+            continue
+        vals = ht_lookup.get((day, hk, ak, ft))
+        if not vals:
+            continue
+        if len(vals) > 1:
+            conflicts += 1
+            continue
+        ht = next(iter(vals))
+        if not _valid_half(ht, ft):
+            continue
+        row["HTHome"] = str(ht[0])
+        row["HTAway"] = str(ht[1])
+        if "HTResult" in row and (row.get("HTResult") or "").strip() == "":
+            row["HTResult"] = "H" if ht[0] > ht[1] else "A" if ht[0] < ht[1] else "D"
+        filled += 1
+
+    if not dry_run and filled > 0:
+        _write_csv_crlf(matches_path, fieldnames, rows)
+    return {"rows_read": len(rows), "filled": filled, "conflicts": conflicts}
 
 
 def download_and_parse_fc(
@@ -149,21 +267,9 @@ def download_and_parse_fc(
     session: requests.Session | None = None,
 ) -> dict:
     """CC BY 4.0 Football Charts CSV dosyasını SHA-256 doğrulamasıyla okur."""
-    raw: bytes | None = None
-    if cache_path is not None and cache_path.is_file():
-        candidate = cache_path.read_bytes()
-        if hashlib.sha256(candidate).hexdigest() == FC_SHA256:
-            raw = candidate
-    if raw is None:
-        client = session or requests.Session()
-        resp = client.get(FC_URL, timeout=120)
-        resp.raise_for_status()
-        raw = resp.content
-        digest = hashlib.sha256(raw).hexdigest()
-        if digest != FC_SHA256:
-            raise ValueError(f"Football Charts SHA-256 uyuşmazlığı: {digest} != {FC_SHA256}")
-        if cache_path is not None:
-            _atomic_write_bytes(cache_path, raw)
+    raw = _download_verified_bytes(
+        FC_URL, FC_SHA256, "Football Charts", cache_path=cache_path, session=session,
+    )
 
     by_key: dict[tuple[str, str, str, str], set[tuple[tuple[int, int], tuple[int, int] | None, str, str]]] = {}
     rejected = 0
@@ -299,16 +405,147 @@ def _load_matches_dedupe_keys(matches_path: Path) -> set[tuple]:
     return seen
 
 
+def _load_intl_dedupe_keys(intl_path: Path) -> set[tuple]:
+    seen: set[tuple] = set()
+    if not intl_path.is_file():
+        return seen
+    with intl_path.open("rt", encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            day = (row.get("date") or "").strip()
+            ft = _parse_score(row.get("home_score"), row.get("away_score"))
+            if not day or ft is None:
+                continue
+            hk, ak = team_key(row.get("home_team", "")), team_key(row.get("away_team", ""))
+            if not hk or not ak or hk == ak:
+                continue
+            try:
+                seen.update(_match_keys(day, hk, ak, ft))
+            except ValueError:
+                continue
+    return seen
+
+
+def download_and_parse_schochastics(
+    *,
+    cache_path: Path | None = None,
+    session: requests.Session | None = None,
+    since: str = "2020-01-01",
+) -> dict:
+    """ODC-BY 1.0 schochastics/football-data parquet arşivini SHA-256 doğrulamasıyla okur."""
+    raw = _download_verified_bytes(
+        SCHOCHASTICS_URL, SCHOCHASTICS_SHA256, "schochastics", cache_path=cache_path, session=session,
+    )
+    frame = pd.read_parquet(io.BytesIO(raw), columns=["home", "away", "date", "gh", "ga", "full_time", "competition", "level"])
+    frame = frame[(frame["full_time"] == "F") & (frame["date"].astype(str) >= since)]
+    rows: list[dict] = []
+    leagues: set[str] = set()
+    women_skipped = 0
+    rejected = 0
+    for rec in frame.itertuples(index=False):
+        day = str(rec.date)[:10]
+        try:
+            dt.date.fromisoformat(day)
+        except ValueError:
+            rejected += 1
+            continue
+        comp = str(rec.competition or "").strip()
+        home = str(rec.home or "").strip()
+        away = str(rec.away or "").strip()
+        ft = _parse_score(rec.gh, rec.ga)
+        if not comp or not home or not away or home.casefold() == away.casefold() or ft is None:
+            rejected += 1
+            continue
+        meta = {"competition": comp, "home": home, "away": away}
+        if excluded(meta) or is_women_match(comp, home, away):
+            women_skipped += 1
+            continue
+        slug = re.sub(r"[^a-z0-9-]+", "-", comp.lower()).strip("-")
+        if not slug:
+            rejected += 1
+            continue
+        yarisma = f"odc/{slug}"
+        tur = "kita_kulup" if str(rec.level or "").strip().lower() == "international" else "lig"
+        rows.append({
+            "date": day,
+            "yarisma": yarisma,
+            "tur": tur,
+            "home": home,
+            "away": away,
+            "ft": ft,
+        })
+        leagues.add(yarisma)
+    return {
+        "rows": rows,
+        "leagues": sorted(leagues),
+        "women_skipped": women_skipped,
+        "rejected": rejected,
+    }
+
+
+def sync_international_results(
+    intl_path: Path,
+    *,
+    session: requests.Session | None = None,
+    dry_run: bool = False,
+) -> dict[str, object]:
+    """CC0 martj42/international_results güncel erkek milli maçlarını ekler."""
+    if not intl_path.is_file():
+        return {"before": 0, "after": 0, "added": 0, "max_date": ""}
+    with intl_path.open("rt", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        fieldnames = list(reader.fieldnames or [])
+        local_rows = list(reader)
+
+    seen = {
+        ((r.get("date") or "").strip(), (r.get("home_team") or "").strip(),
+         (r.get("away_team") or "").strip(), (r.get("tournament") or "").strip())
+        for r in local_rows
+    }
+    client = session or requests.Session()
+    resp = client.get(MARTJ42_URL, timeout=60)
+    resp.raise_for_status()
+    added = 0
+    for row in csv.DictReader(io.StringIO(resp.content.decode("utf-8-sig"))):
+        tourn = (row.get("tournament") or "").strip()
+        home = (row.get("home_team") or "").strip()
+        away = (row.get("away_team") or "").strip()
+        day = (row.get("date") or "").strip()
+        if not day or not home or not away:
+            continue
+        if excluded(row) or is_women_match(tourn, home, away):
+            continue
+        if _parse_score(row.get("home_score"), row.get("away_score")) is None:
+            continue
+        key = (day, home, away, tourn)
+        if key in seen:
+            continue
+        seen.add(key)
+        local_rows.append(row)
+        added += 1
+
+    if not dry_run and added > 0:
+        _write_csv_crlf(intl_path, fieldnames, local_rows)
+    dates = [r.get("date", "") for r in local_rows if r.get("date")]
+    return {
+        "before": len(local_rows) - added,
+        "after": len(local_rows),
+        "added": added,
+        "max_date": max(dates) if dates else "",
+    }
+
+
 def repair_and_extend_maclar(
     maclar_path: Path,
     matches_path: Path,
     *,
     fc_rows: list[dict] | None = None,
     espn_ft_rows: list[dict] | None = None,
+    odc_rows: list[dict] | None = None,
+    intl_path: Path | None = None,
     since: str = "2020-01-01",
     dry_run: bool = False,
 ) -> dict:
-    """maclar.csv.gz üzerinde kadın temizliği, 3 yanlış satır, 0-0 İY ve FC/ESPN eklemelerini uygular."""
+    """maclar.csv.gz üzerinde kadın temizliği, 3 yanlış satır, 0-0 İY ve FC/ESPN/ODC-BY eklemelerini uygular."""
     with gzip.open(maclar_path, "rt", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         fieldnames = list(reader.fieldnames or ARCHIVE_COLS)
@@ -362,7 +599,8 @@ def repair_and_extend_maclar(
                     pass
         kept_rows.append(row)
 
-    known_keys = archive_keys | _load_matches_dedupe_keys(matches_path)
+    resolved_intl = intl_path if intl_path is not None else matches_path.with_name("international_results.csv")
+    known_keys = archive_keys | _load_matches_dedupe_keys(matches_path) | _load_intl_dedupe_keys(resolved_intl)
 
     fc_ht_filled = 0
     fc_added = 0
@@ -450,6 +688,39 @@ def repair_and_extend_maclar(
             })
             espn_added += 1
 
+    odc_added = 0
+    odc_added_leagues: set[str] = set()
+    if odc_rows:
+        for item in odc_rows:
+            day = item["date"]
+            ft = item["ft"]
+            yarisma = item["yarisma"]
+            hk, ak = team_key(item["home"]), team_key(item["away"])
+            if not hk or not ak or hk == ak:
+                continue
+            keys = _match_keys(day, hk, ak, ft)
+            if any(k in known_keys for k in keys):
+                continue
+            known_keys.update(keys)
+            tur = comp_types.setdefault(yarisma, item["tur"])
+            kept_rows.append({
+                "tarih": day,
+                "sezon": _season_of(day),
+                "yarisma": yarisma,
+                "tur": tur,
+                "ev": item["home"],
+                "dep": item["away"],
+                "hg": str(ft[0]),
+                "ag": str(ft[1]),
+                "iy_ev": "",
+                "iy_dep": "",
+                "durum": "FT",
+                "ham_skor": "",
+                "kaynak": "schochastics",
+            })
+            odc_added += 1
+            odc_added_leagues.add(yarisma)
+
     if not dry_run:
         buf = io.StringIO()
         writer = csv.DictWriter(buf, fieldnames=fieldnames, lineterminator="\r\n", extrasaction="ignore")
@@ -470,6 +741,8 @@ def repair_and_extend_maclar(
         "fc_added": fc_added,
         "fc_added_leagues": sorted(fc_added_leagues),
         "espn_added": espn_added,
+        "odc_added": odc_added,
+        "odc_added_leagues": sorted(odc_added_leagues),
     }
 
 
@@ -481,36 +754,65 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--espn-bit", default="2026-12-13")
     parser.add_argument("--skip-fc", action="store_true")
     parser.add_argument("--skip-espn", action="store_true")
+    parser.add_argument("--skip-odc", action="store_true")
+    parser.add_argument("--skip-intl", action="store_true")
+    parser.add_argument("--skip-matches-ht", action="store_true")
     parser.add_argument("--fc-cache", type=Path, default=None)
+    parser.add_argument("--odc-cache", type=Path, default=None)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
     matches_path = args.data / "matches.csv"
+    intl_path = args.data / "international_results.csv"
     maclar_path = args.data / "arsiv" / "maclar.csv.gz"
     leagues_csv = args.data / "arsiv" / "espn_ligler.csv"
 
     fc_data = None if args.skip_fc else download_and_parse_fc(cache_path=args.fc_cache)
+    odc_data = (
+        None
+        if args.skip_odc
+        else download_and_parse_schochastics(cache_path=args.odc_cache, since=args.since)
+    )
     espn_data = (
         None
         if args.skip_espn
         else fetch_espn_ft_rows(args.espn_bas, args.espn_bit, leagues_csv)
     )
+    intl_res = None if args.skip_intl else sync_international_results(intl_path, dry_run=args.dry_run)
     matches_res = clean_and_fill_matches_csv(matches_path, since=args.since, dry_run=args.dry_run)
     maclar_res = repair_and_extend_maclar(
         maclar_path,
         matches_path,
         fc_rows=None if fc_data is None else fc_data["rows"],
         espn_ft_rows=None if espn_data is None else espn_data["ft_rows"],
+        odc_rows=None if odc_data is None else odc_data["rows"],
+        intl_path=intl_path,
         since=args.since,
         dry_run=args.dry_run,
+    )
+    matches_ht_res = (
+        None
+        if args.skip_matches_ht
+        else fill_matches_csv_halftime_from_sources(
+            matches_path,
+            maclar_path,
+            fc_rows=None if fc_data is None else fc_data["rows"],
+            since=args.since,
+            dry_run=args.dry_run,
+        )
     )
     summary = {
         "dry_run": args.dry_run,
         "matches_csv": matches_res,
+        **({"matches_csv_ht_fill": matches_ht_res} if matches_ht_res is not None else {}),
+        **({"international_results_csv": intl_res} if intl_res is not None else {}),
         "maclar_csv_gz": maclar_res,
         **({"fc_summary": {"leagues": len(fc_data["leagues"]), "rows": len(fc_data["rows"]),
                            "rejected": fc_data["rejected"], "conflicts": fc_data["conflicts"]}}
            if fc_data is not None else {}),
+        **({"odc_summary": {"leagues": len(odc_data["leagues"]), "rows": len(odc_data["rows"]),
+                            "women_skipped": odc_data["women_skipped"], "rejected": odc_data["rejected"]}}
+           if odc_data is not None else {}),
         **({"espn_summary": {"days": espn_data["days_fetched"], "ft_rows": len(espn_data["ft_rows"]),
                              "women_skipped": espn_data["women_skipped"], "non_ft_skipped": espn_data["non_ft_skipped"]}}
            if espn_data is not None else {}),

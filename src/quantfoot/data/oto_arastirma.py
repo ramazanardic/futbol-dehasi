@@ -183,9 +183,9 @@ def _resolve_teams(
         return None, None, league
     eff_league = league
     if not eff_league and nesine_league:
-        from quantfoot.data.engine_archive import LEAGUES
+        from quantfoot.data.engine_archive import primary_division
 
-        eff_league = LEAGUES.get(nesine_league)
+        eff_league = primary_division(nesine_league)
     last_div = dict(zip(df["HomeTeam"], df["Division"])) | dict(zip(df["AwayTeam"], df["Division"]))
     if eff_league:
         sub = df[df["Division"] == eff_league]

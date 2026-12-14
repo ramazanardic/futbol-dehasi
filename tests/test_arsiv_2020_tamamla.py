@@ -27,6 +27,8 @@ def _read_gz(path: Path) -> list[dict[str, str]]:
 
 
 def test_clean_and_fill_matches_csv_only_fills_2020_plus_zero_zero(tmp_path):
+    assert mod._to_int(float("nan")) is None
+    assert mod._to_int(0) == 0
     matches = tmp_path / "matches.csv"
     matches.write_text(
         "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway,HTResult\n"
@@ -154,3 +156,109 @@ def test_download_and_parse_fc_filters_women_and_checks_sha(tmp_path):
 class _FailingSession:
     def get(self, *args, **kwargs):
         raise AssertionError("Network must not be used when SHA mismatch test avoids live download")
+
+
+class _StaticResponse:
+    def __init__(self, content: bytes):
+        self.content = content
+
+    def raise_for_status(self) -> None:
+        return None
+
+
+class _StaticSession:
+    def __init__(self, payload: bytes):
+        self.payload = payload
+
+    def get(self, *args, **kwargs):
+        return _StaticResponse(self.payload)
+
+
+def test_fill_matches_csv_halftime_from_sources_fills_unambiguous_and_skips_conflicts(tmp_path):
+    arsiv_dir = tmp_path / "arsiv"
+    arsiv_dir.mkdir()
+    matches = tmp_path / "matches.csv"
+    matches.write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway,HTResult\n"
+        "JAP,2024-03-01,Vissel Kobe,Kashima Antlers,2,1,,,\n"
+        "POL,2024-03-02,Legia Warsaw,Lech Poznan,1,0,,,\n"
+        "ROM,2024-03-03,FCSB,Rapid Bucuresti,2,2,,,\n"
+        "JAP,2024-03-04,Urawa,Tokyo,1,1,0,1,A\n",
+        encoding="utf-8",
+    )
+    maclar = arsiv_dir / "maclar.csv.gz"
+    _write_gz(
+        maclar,
+        ["tarih", "sezon", "yarisma", "tur", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "durum", "ham_skor", "kaynak"],
+        [
+            ["2024-03-01", "2024", "espn/jpn.1", "lig", "Vissel Kobe", "Kashima Antlers", "2", "1", "1", "0", "FT", "", "openfootball"],
+            # Conflicts with fc_rows on HT (1-1 vs 0-1)
+            ["2024-03-03", "2023/24", "europe/romania/ro1", "lig", "FCSB", "Rapid Bucuresti", "2", "2", "1", "1", "FT", "", "openfootball"],
+        ],
+    )
+    fc_rows = [
+        {"league": "poland1", "date": "2024-03-02", "home": "Legia Warsaw", "away": "Lech Poznan", "ft": (1, 0), "ht": (0, 0)},
+        {"league": "romania1", "date": "2024-03-03", "home": "FCSB", "away": "Rapid Bucuresti", "ft": (2, 2), "ht": (0, 1)},
+    ]
+    res = mod.fill_matches_csv_halftime_from_sources(matches, maclar, fc_rows=fc_rows, dry_run=False)
+    assert res == {"rows_read": 4, "filled": 2, "conflicts": 1}
+    with matches.open("rt", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert (rows[0]["HTHome"], rows[0]["HTAway"], rows[0]["HTResult"]) == ("1", "0", "H")
+    assert (rows[1]["HTHome"], rows[1]["HTAway"], rows[1]["HTResult"]) == ("0", "0", "D")
+    assert (rows[2]["HTHome"], rows[2]["HTAway"]) == ("", "")  # conflict untouched
+    assert (rows[3]["HTHome"], rows[3]["HTAway"]) == ("0", "1")  # already filled untouched
+
+
+def test_repair_maclar_appends_odc_rows_without_duplicates_or_women(tmp_path):
+    arsiv_dir = tmp_path / "arsiv"
+    arsiv_dir.mkdir()
+    matches = tmp_path / "matches.csv"
+    matches.write_text("Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway\n", encoding="utf-8")
+    intl = tmp_path / "international_results.csv"
+    intl.write_text(
+        "date,home_team,away_team,home_score,away_score,tournament,city,country,neutral\n"
+        "2024-06-14,Germany,Scotland,5,1,UEFA Euro,Munich,Germany,FALSE\n",
+        encoding="utf-8",
+    )
+    maclar = arsiv_dir / "maclar.csv.gz"
+    _write_gz(
+        maclar,
+        ["tarih", "sezon", "yarisma", "tur", "ev", "dep", "hg", "ag", "iy_ev", "iy_dep", "durum", "ham_skor", "kaynak"],
+        [["2024-05-01", "2023/24", "odc/bahrain", "lig", "Al-Muharraq", "Riffa", "1", "1", "0", "0", "FT", "", "espn"]],
+    )
+    odc_rows = [
+        # Duplicate of Bahrain row already in maclar.csv.gz (±1 day)
+        {"date": "2024-05-02", "yarisma": "odc/bahrain", "tur": "lig", "home": "Al-Muharraq", "away": "Riffa", "ft": (1, 1)},
+        # Duplicate of Germany vs Scotland in international_results.csv
+        {"date": "2024-06-14", "yarisma": "odc/uefa-euro", "tur": "kita_kulup", "home": "Germany", "away": "Scotland", "ft": (5, 1)},
+        # Genuine missing UAE league match
+        {"date": "2024-05-03", "yarisma": "odc/united-arab-emirates", "tur": "lig", "home": "Al Ain", "away": "Shabab Al Ahli", "ft": (2, 1)},
+    ]
+    res = mod.repair_and_extend_maclar(
+        maclar, matches, odc_rows=odc_rows, intl_path=intl, dry_run=False,
+    )
+    assert res["odc_added"] == 1
+    assert res["odc_added_leagues"] == ["odc/united-arab-emirates"]
+    rows = _read_gz(maclar)
+    assert any(r["yarisma"] == "odc/united-arab-emirates" and r["kaynak"] == "schochastics" for r in rows)
+
+
+def test_sync_international_results_appends_only_new_men_matches(tmp_path):
+    intl = tmp_path / "international_results.csv"
+    intl.write_text(
+        "date,home_team,away_team,home_score,away_score,tournament,city,country,neutral\n"
+        "2026-10-06,Turkey,Bulgaria,2,0,UEFA Nations League,Istanbul,Turkey,FALSE\n",
+        encoding="utf-8",
+    )
+    upstream = (
+        "date,home_team,away_team,home_score,away_score,tournament,city,country,neutral\n"
+        "2026-10-06,Turkey,Bulgaria,2,0,UEFA Nations League,Istanbul,Turkey,FALSE\n"
+        "2026-11-17,Iraq,Iran,1,1,Basra International Tournament,Basra,Iraq,FALSE\n"
+        "2026-11-18,France W,Germany W,1,0,Women's Friendly,Paris,France,FALSE\n"
+    ).encode("utf-8")
+    res = mod.sync_international_results(intl, session=_StaticSession(upstream), dry_run=False)
+    assert res == {"before": 1, "after": 2, "added": 1, "max_date": "2026-11-17"}
+    with intl.open("rt", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert [r["home_team"] for r in rows] == ["Turkey", "Iraq"]
