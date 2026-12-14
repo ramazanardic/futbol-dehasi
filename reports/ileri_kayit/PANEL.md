@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-14T16:38:34+00:00.
+Son kayıt turu (UTC) 2026-12-14T17:38:29+00:00.
 Maç öncesi tahmin 659, doğrulanmış sonuç 589.
 
 ## Aynı maçlarda 1X2 kör testi
@@ -21,13 +21,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-14 | FC Nordsjælland – Lyngby BK | MS 2 + KG Yok | 15.50 | 20.40 | +31.61% |
+| 2026-12-14 | Piast Gliwice – Zaglebie Lubin | Skor 1-4 | 63.00 | 81.00 | +28.57% |
+| 2026-12-14 | Piast Gliwice – Zaglebie Lubin | Skor 2-4 | 78.00 | 99.00 | +26.92% |
 | 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 3.5 Üst | 4.35 | 5.51 | +26.67% |
+| 2026-12-14 | Piast Gliwice – Zaglebie Lubin | Skor 0-4 | 105.00 | 130.00 | +23.81% |
 | 2026-12-14 | Al Sadd – Al-Rayyan | 6+ Gol | 4.37 | 5.33 | +21.97% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 2 + 2.5 Alt | 8.34 | 6.80 | -18.47% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + KG Yok | 26.00 | 21.20 | -18.46% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + 2.5 Üst | 2.86 | 3.38 | +18.18% |
-| 2026-12-14 | Antigua GFC – Xelajú MC | 2.5 Üst | 1.43 | 1.69 | +18.18% |
-| 2026-12-14 | Marathón – Motagua | MS 2 | 3.58 | 4.23 | +18.16% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 1 + KG Var | 3.29 | 3.88 | +17.93% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | MS 2 + KG Yok | 5.36 | 4.42 | -17.54% |
-| 2026-12-14 | Al Sadd – Al-Rayyan | 2.5 Alt | 2.87 | 2.37 | -17.42% |
+| 2026-12-14 | Piast Gliwice – Zaglebie Lubin | MS 2 + 4.5 Üst | 14.20 | 17.30 | +21.83% |
+| 2026-12-14 | FC Nordsjælland – Lyngby BK | MS 2 | 6.34 | 7.72 | +21.77% |
+| 2026-12-14 | FC Nordsjælland – Lyngby BK | MS 1 + KG Yok | 23.15 | 28.00 | +20.95% |
+| 2026-12-14 | FK Teplice – AC Sparta Praha | MS X + KG Var | 7.64 | 9.22 | +20.68% |
