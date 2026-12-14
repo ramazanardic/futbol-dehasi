@@ -1,0 +1,95 @@
+name: timesfm-fd-xg-diagnostic
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/timesfm-fd-xg-diagnostic.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        league: [B1,D1,D2,E0,E1,E2,E3,EC,F1,F2,G1,I1,I2,N1,P1,SC0,SC1,SC2,SC3,SP1,SP2,T1]
+    env:
+      LEAGUE: ${{ matrix.league }}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pinned research dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_timesfm_shadow.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49240562833
+          name: timesfm-wide-${{ matrix.league }}
+          path: /tmp/predictions
+      - name: Audit existing snapshot and run short-history diagnostic
+        run: |
+          python scripts/timesfm_fd_xg_audit.py --league "$LEAGUE" --input /tmp/predictions --output "/tmp/fd-xg/$LEAGUE.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-fd-xg-${{ matrix.league }}
+          path: /tmp/fd-xg/*.json
+          if-no-files-found: warn
+  summary:
+    if: always()
+    needs: diagnostic
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: timesfm-fd-xg-*
+          merge-multiple: true
+          path: /tmp/reports
+      - name: Aggregate only comparable samples; preserve missing leagues
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          expected=set("B1 D1 D2 E0 E1 E2 E3 EC F1 F2 G1 I1 I2 N1 P1 SC0 SC1 SC2 SC3 SP1 SP2 T1".split())
+          rows=[json.loads(p.read_text()) for p in Path("/tmp/reports").glob("*.json")]
+          seen={r["league"] for r in rows}
+          if len(seen)!=len(rows):
+              raise RuntimeError("Duplicate league report")
+          n=sum(r["counts"].get("evaluated",0) for r in rows)
+          good=[r for r in rows if r["counts"].get("evaluated",0)]
+          metrics={}
+          if n:
+              for m,vals in good[0]["metrics"].items():
+                  metrics[m]={k:sum(r["counts"]["evaluated"]*r["metrics"][m][k] for r in good)/n for k in vals}
+          result={"status":"exploratory_only","missing_leagues":sorted(expected-seen),
+                  "source_xg_rows":sum(r["source_coverage"]["xg_rows"] for r in rows),
+                  "evaluated":n,"original_24_venue_ready":sum(r["counts"].get("original_24_venue_ready",0) for r in rows),
+                  "league_coverage":[{"league":r["league"],"source":r["source_coverage"],"counts":r["counts"]} for r in rows],
+                  "metrics":metrics}
+          Path("/tmp/fd-xg-summary.json").write_text(json.dumps(result,indent=2,allow_nan=False))
+          print(json.dumps(result,indent=2,allow_nan=False))
+          if expected-seen or not n:
+              raise SystemExit("Incomplete or empty experiment")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timesfm-fd-xg-summary
+          path: /tmp/fd-xg-summary.json
+          if-no-files-found: warn
