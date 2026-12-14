@@ -1,0 +1,39 @@
+name: deep-data-real-smoke
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/deep-data-real-smoke.yml'
+      - 'scripts/deep_data_audit.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-11footy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/deep-data-audit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download pinned public non-commercial research sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 180 --proto '=https' --proto-redir '=https' \
+            -o england.premier-league.db.xz \
+            https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/england.premier-league.db.xz
+          echo 'a74e735c01a0f6da9b871ade0031573e212ba7f8be0698b29d240921aea0485f  england.premier-league.db.xz' | sha256sum --check --strict
+          xz -d --memlimit-decompress=512MiB england.premier-league.db.xz
+      - name: Read-only audit (aggregate coverage only; credit 11footy)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/deep_data_audit.py "$RUNNER_TEMP/england.premier-league.db" --verified-men-code PL > "$RUNNER_TEMP/deep-data-summary.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert len(r["competitions"])==1 and r["competitions"][0]["competition_code"]=="PL" and r["competitions"][0]["played_matches"]>0, "No scoped played matches"; print(json.dumps(r,indent=2))' "$RUNNER_TEMP/deep-data-summary.json"
+      - name: Remove local research data
+        if: always()
+        run: rm -f "$RUNNER_TEMP/england.premier-league.db.xz" "$RUNNER_TEMP/england.premier-league.db" "$RUNNER_TEMP/deep-data-summary.json"
