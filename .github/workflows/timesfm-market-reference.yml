@@ -14,10 +14,15 @@ jobs:
   market:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [pinnacle, betfair_exchange]
     env:
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
       MKL_NUM_THREADS: "2"
+      PRICE_SOURCE: ${{ matrix.source }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -40,10 +45,10 @@ jobs:
           assert len(files)==84, f"Expected 84 prediction files; got {len(files)}"
           PY
       - name: Paired closing and historical half-engine comparison
-        run: python scripts/timesfm_market_research.py --input /tmp/timesfm-predictions --output /tmp/timesfm-market.json
+        run: python scripts/timesfm_market_research.py --source "$PRICE_SOURCE" --input /tmp/timesfm-predictions --output "/tmp/timesfm-market-$PRICE_SOURCE.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: timesfm-market-reference
-          path: /tmp/timesfm-market.json
+          name: timesfm-market-${{ matrix.source }}
+          path: /tmp/timesfm-market-*.json
           if-no-files-found: warn
