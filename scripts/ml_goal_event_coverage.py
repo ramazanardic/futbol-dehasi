@@ -118,6 +118,22 @@ def reconcile_events(rows, score, halves, home, away):
     return "reconciled_timing_only", sequence
 
 
+def cohort_gate(stat, min_positive=100, min_coverage=.95):
+    """Data adequacy screen, not a statistical guarantee or model promotion criterion."""
+    positive = stat.get("scoring_fixtures", 0)
+    verified = stat.get("verified_scoring_fixtures", 0)
+    first_last = stat.get("verified_scoring_first_last", 0)
+    rate = verified / positive if positive else None
+    team_rate = first_last / positive if positive else None
+    ambiguous = stat.get("ambiguous_fixture", 0)
+    return {
+        "scoring_fixture_coverage": rate,
+        "scoring_first_last_coverage": team_rate,
+        "timing_cohort_eligible": not ambiguous and positive >= min_positive and rate >= min_coverage,
+        "first_last_cohort_eligible": not ambiguous and positive >= min_positive and team_rate >= min_coverage,
+    }
+
+
 def audit(matches, events):
     fixtures = defaultdict(list)
     identity_index = defaultdict(set)
@@ -163,6 +179,7 @@ def audit(matches, events):
             continue
         m = candidates[0]
         score, halves = (int(m.FTHome), int(m.FTAway)), (int(m.HTHome), int(m.HTAway))
+        stat['scoring_fixtures'] += int(sum(score) > 0)
         rows = groups.get(key, [])
         if sum(score) and not rows:
             stat["missing_event_rows"] += 1
@@ -175,17 +192,19 @@ def audit(matches, events):
         if not sequence:
             stat["first_last_team_eligible"] += 1
             continue
+        stat["verified_scoring_fixtures"] += 1
         first = [x for x in sequence if x[0] == sequence[0][0]]
         last = [x for x in sequence if x[0] == sequence[-1][0]]
         if len({x[1] for x in first}) == len({x[1] for x in last}) == 1:
             stat["first_last_team_eligible"] += 1
+            stat["verified_scoring_first_last"] += 1
         else:
             stat["same_minute_order_ambiguous"] += 1
         if all(str(x[2]).strip() for x in sequence):
             stat["scorer_names_present_not_settlement_verified"] += 1
         if all(str(x[3]).strip() for x in sequence):
             stat["all_assist_fields_present_not_settlement_verified"] += 1
-    return {"groups": [{"year": y, "league": lg, **s} for (y, lg), s in sorted(coverage.items())],
+    return {"groups": [{"year": y, "league": lg, **s, **cohort_gate(s)} for (y, lg), s in sorted(coverage.items())],
             "ignored_event_rows": dict(ignored),
             "source_inventory": [{"competition": k, "year": y, "event_rows": n} for (k,y),n in sorted(inventory.items())],
             "unmapped_alias_candidates": [{"source_competition": k, "candidate_division": lg, "distinct_score_matching_fixtures": len(ids)} for (k,lg),ids in sorted(candidate_matches.items())]}
@@ -212,8 +231,9 @@ def main():
     a.output.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     totals = Counter()
     for row in report["groups"]:
-        totals.update({k:v for k,v in row.items() if k not in ("year","league")})
+        totals.update({k:v for k,v in row.items() if k not in ("year","league") and type(v) is int})
     print(json.dumps(dict(totals), ensure_ascii=False))
+    print("Coverage gates:", json.dumps({"cohorts": len(report["groups"]), "timing_pass": sum(x["timing_cohort_eligible"] for x in report["groups"]), "first_last_pass": sum(x["first_last_cohort_eligible"] for x in report["groups"]), "min_positive": 100, "min_coverage": .95}))
     print("Alias candidates (not automatically approved):")
     for row in report["unmapped_alias_candidates"]:
         if row["distinct_score_matching_fixtures"] >= 10:

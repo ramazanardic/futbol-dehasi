@@ -52,3 +52,18 @@ def test_partial_corroboration_and_same_minute_multiplicity():
     status, seq = reconcile_events([a, b, partial], (2, 0), (2, 0), "A", "B")
     assert status == "reconciled_timing_only"
     assert len(seq) == 2
+
+
+from ml_goal_event_coverage import cohort_gate  # noqa: E402
+
+
+def test_cohort_gate_not_inflated_by_scoreless_matches():
+    stats = {"scoring_fixtures": 100, "verified_scoring_fixtures": 90,
+             "verified_scoring_first_last": 90, "verified_no_goal": 900}
+    assert not cohort_gate(stats)["timing_cohort_eligible"]
+    stats["verified_scoring_fixtures"] = 96
+    assert cohort_gate(stats)["timing_cohort_eligible"]
+    assert not cohort_gate(stats)["first_last_cohort_eligible"]
+    assert not cohort_gate({})["timing_cohort_eligible"]
+    stats["ambiguous_fixture"] = 1
+    assert not cohort_gate(stats)["timing_cohort_eligible"]
