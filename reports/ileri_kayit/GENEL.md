@@ -13,8 +13,8 @@ Pro Motoru maç öncesi 1X2 kaydı: 156. Sonuçlanan ortak maç: 146. Ortak maç
 Kayıtlı maç: 611, sonucu doğrulanan: 401, sonuç bekleyen ya da doğrulanamayan: 210. Seçim: 529.
 LiveScore üzerinden doğrulanan sonuç: 163.
 İlk yarı skoru doğrulanan: 401/401 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 72; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-14T02:51:44+00:00): 196 arandı, 1 eklendi; 195 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Çalışma: 73; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-14T03:51:38+00:00): 196 arandı, 0 eklendi; 196 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 
 ## Pazar bazında isabet ve kalibrasyon
 
