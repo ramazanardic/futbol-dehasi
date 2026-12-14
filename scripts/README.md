@@ -36,6 +36,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 
 ## 4. Model ölçümü ve araştırma (rapor üretir)
 
+- `ml_goal_event_coverage.py`: mevcut gol olaylarının skor, dakika ve kimlik eşleşmesini salt okunur denetler.
 - `advanced_ml_shadow.py`: izole kronolojik ML tanı testi (araştırma dalı, isteğe bağlı CatBoost).
 - `advanced_ml_all_markets.py`: gol temelli MarketBook seçeneklerinin ortak dağılımla karşılaştırması; üretim dışı.
 - `advanced_ml_count_markets.py`: tam maç korner/kart seçeneklerinin izole karşılaştırması; üretim dışı.

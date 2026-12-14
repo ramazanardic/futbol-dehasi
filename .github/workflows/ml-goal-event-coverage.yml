@@ -1,0 +1,30 @@
+name: ML goal-event coverage audit
+on:
+  push:
+    branches: ['research/advanced-ml']
+    paths:
+      - 'scripts/ml_goal_event_coverage.py'
+      - 'tests/test_ml_goal_event_coverage.py'
+      - '.github/workflows/ml-goal-event-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/advanced-ml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -c requirements-lock.txt -e . pytest ruff
+      - run: ruff check scripts/ml_goal_event_coverage.py tests/test_ml_goal_event_coverage.py
+      - run: pytest -q tests/test_ml_goal_event_coverage.py
+      - run: PYTHONPATH=src python scripts/ml_goal_event_coverage.py --output /tmp/goal-event-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-goal-event-coverage
+          path: /tmp/goal-event-coverage.json
+      - run: git diff --exit-code HEAD
