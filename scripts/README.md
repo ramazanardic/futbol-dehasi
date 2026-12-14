@@ -88,3 +88,7 @@ Buradaki her dosya `PYTHONPATH=src python3 scripts/<ad>.py --help` ile çalış�
 `form_etki_olcum.py` silindi (git geçmişinde duruyor).
 - `motor_kor_test.py` — Aynı maçlarda geçmişe dönük ağırlık, hata ve yarı denetimi.
 - `motor_kanit.py` — 2026/27 referans ve güven aralığı ölçümü. `python scripts/motor_kor_test.py --kanit` ile çalışır.
+
+### Deneysel zaman serisi
+
+- `timesfm_shadow.py` — TimesFM 2.5 ile temel motor ve basit ortalama karşılaştırması; yalnız araştırma. [Yöntem](../docs/TIMESFM_SHADOW.md).
