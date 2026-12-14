@@ -62,3 +62,19 @@ Arşiv tarihi güncel maçları kapsamıyor. xG sağlayıcısının kendi modeli
 Ham veri runner geçici dizininde silindi; depoya alınmadı. Kaynak imzası ayrıca doğrulanmadı; yayın API'sindeki sabit SHA-256 ile dosya bütünlüğü sınandı.
 Sonraki test aynı sürümü, ayrı SHA-256 özetleri ve açık erkek lig kodlarıyla PL, LL, BL, SA, L1 için paralel çalıştırır.
 Diğer lig sonuçları henüz bilinmiyor. Mevcut arşivle örtüşme ve performans katkısı ölçülmedi.
+
+## Dört lig kapsamı — Actions #3
+
+[Gerçek veri testi](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49244567521).
+
+| Lig | Oynanmış | İY iki skor | İki takım ilk 11 | İki takım şut | Gözlenen şut xG |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PL | 9600 | 9600 | 9370 | 9600 | 1123 |
+| LL | 9619 | 9619 | 8421 | 8248 | 1176 |
+| SA | 9389 | 9388 | 8227 | 8075 | 1202 |
+| L1 | 9202 | 9201 | 8749 | 7754 | 1118 |
+| Toplam | 37810 | 37808 | 34767 | 33677 | 4619 |
+
+Bundesliga SHA-256 değeri iş akışında eksik iki karakter nedeniyle biçim denetiminden geçmedi;
+resmi yayın API'sinden tam 64 karakterlik değer tekrar alındı. Sonuç henüz yok. Bütünlük denetimi atlanmadı.
+Bu toplamlar arşivde yeni maç veya doğrulanmış istatistik doğruluğu anlamına gelmez.
