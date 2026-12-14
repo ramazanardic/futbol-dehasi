@@ -43,3 +43,22 @@ maç önü bilgisi gibi kullanma. Yayın zamanı kanıtı olmayan özellikleri d
 5. Ölçülen katkı ve lisans uygunluğu kanıtlanırsa ayrı PR ile entegrasyon.
 
 Bu PR veri indirme, canlı veri tamamlama, tahmin, oran veya motor değişikliği yapmaz.
+
+## Gerçek veri denetimi — Premier League
+
+[Actions gerçek veri testi #1](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49244312795) başarılı.
+Kaynak: 11footy, 2026-11-10 sürümü, sıkıştırılmış dosyanın SHA-256 özeti doğrulandı.
+Veri aralığı: 2001-08-18–2026-11-08; 9.600 oynanmış PL karşılaşması.
+
+| Alan | Maç sayısı | Kapsam |
+| --- | ---: | ---: |
+| İki devre skoru alanı mevcut (ilk yarı, ev/deplasman) | 9600 | %100 |
+| İki takım için şut istatistiği raporlanmış | 9600 | %100 |
+| İki takım için 11 başlangıç oyuncusu raporlanmış | 9370 | %97,6 |
+| İki takımın gözlenen şutlarında geçerli xG | 1123 | %11,7 |
+
+Bunlar alan varlığı ölçüleridir; olayların eksiksizliği veya bağımsız kaynakla doğruluk değildir.
+Arşiv tarihi güncel maçları kapsamıyor. xG sağlayıcısının kendi modelidir; diğer sağlayıcıların xG'siyle özdeş sayılmaz.
+Ham veri runner geçici dizininde silindi; depoya alınmadı. Kaynak imzası ayrıca doğrulanmadı; yayın API'sindeki sabit SHA-256 ile dosya bütünlüğü sınandı.
+Sonraki test aynı sürümü, ayrı SHA-256 özetleri ve açık erkek lig kodlarıyla PL, LL, BL, SA, L1 için paralel çalıştırır.
+Diğer lig sonuçları henüz bilinmiyor. Mevcut arşivle örtüşme ve performans katkısı ölçülmedi.
