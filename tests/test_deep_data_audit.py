@@ -167,3 +167,29 @@ def test_fjelstul_reference_is_unique_and_not_score_matched(tmp_path):
     assert _reference_verdict(reference, "2024-01-01", "Home", "Away", (1, 0), {(0, 0)}) == "supports_neither"
     assert _reference_verdict(reference, "2023-01-01", "Home", "Away", (2, 1), {(0, 0)}) == "ambiguous"
     assert _reference_verdict(reference, "2024-01-01", "Away", "Home", (2, 1), {(0, 0)}) == "unavailable"
+
+
+def test_wyscout_reference_uses_local_date_and_unique_identity(tmp_path):
+    import json
+    import zipfile
+
+    from deep_data_audit import _wyscout_index, _wyscout_verdict
+
+    teams = [
+        {"wyId": 1, "type": "club", "name": "Home", "officialName": "Home FC"},
+        {"wyId": 2, "type": "club", "name": "Away", "officialName": "Away FC"},
+    ]
+    (tmp_path / "teams.json").write_text(json.dumps(teams), encoding="utf-8")
+    row = {"wyId": 3, "status": "Played", "duration": "Regular", "dateutc": "2017-08-12 23:30:00",
+           "teamsData": {"1": {"side": "home", "teamId": 1, "score": 2, "scoreHT": 1},
+                         "2": {"side": "away", "teamId": 2, "score": 1, "scoreHT": 0}}}
+    with zipfile.ZipFile(tmp_path / "matches.zip", "w") as archive:
+        archive.writestr("matches_England.json", json.dumps([row]))
+    index = _wyscout_index(tmp_path, "PL")
+    key = ("2017-08-13", "home fc", "away")
+    assert _wyscout_verdict(index, key, (2, 1), (1, 0)) == "both_scores_agree"
+    assert _wyscout_verdict(index, key, (2, 1), (0, 0)) == "half_time_disagrees"
+    assert _wyscout_verdict(index, key, (0, 0), (0, 0)) == "full_time_disagrees"
+    assert _wyscout_verdict(index, ("2017-08-12", "home", "away"), (2, 1), (1, 0)) == "unavailable"
+    index[key][4] = ((2, 1), (1, 0))
+    assert _wyscout_verdict(index, key, (2, 1), (1, 0)) == "ambiguous"
