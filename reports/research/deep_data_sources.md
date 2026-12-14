@@ -176,3 +176,25 @@ yalnız önceki sezonları öğrenir, aynı mevcut test etiketleri üzerinde Bri
 İY/2Y 0.5 ve 1.5 üst, İY/2Y KG, iki yarıda KG. Basit lig frekansı pilotudur, Yarı Motoru veya
 maç bazlı fiyatlı tahmin ölçümü değildir. Geriye dönük kaynak erişim zamanı bilinmiyor; sonuç üretime alınmaz.
 Gerçek pilot sonucu bekleniyor. 11footy ticari olmayan araştırma sınırı devam ediyor.
+
+
+## Lig frekansı pilot sonucu ve gerçek motor A/B tasarımı
+
+[Actions #32](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49248549293):
+4608 test maçı, 192 kaynak destekli aday. Log-loss düşen pazarlar: LL 7/7, L1 6/7, SA 4/7,
+PL 3/7, BL 1/7 (21/35). Değişiklikler küçük ve çoklu karşılaştırma/güven aralığı değerlendirmesi yok;
+bu basit lig frekansında gözlenen bulgu üretime geçişi desteklemez.
+
+Yeni araştırma testi `--motor-shadow`: asıl `quantfoot.models.yari_motoru.fit_params` ve
+`scripts/yari_motoru_backtest.py` fiyat ızgaralarını kullanır. Her runner kendi erkek üst liginde
+ana matches.csv geçmişini baz alır; iki kolda test maçları, mevcut maç önü fiyat ızgaraları ve
+skor çarpanı eğitimi aynıdır. Yalnız iki kaynakla desteklenen eksik İY adayları, geçmiş sezonlarda
+etiket olarak eklenebilir. Birincil arşivde ±1 gün aynı MS skoru (takım adı farklı olsa bile) veya
+normalize takım çifti varsa aday veto edilir; kaynak kimliği tekil olmalı, adaylar çakışmamalı.
+Bu kasıtlı tutucu kural gerçek yeni maçları da dışlayabilir. Testte yalnız mevcut etiketler kullanılır.
+İY/MS, iki yarı skor dağılımı, iki yarıda KG, her yarı KG ve 0.5/1.5 Üst, 4.5/5.5/6.5 MS Üst:
+Brier ve log-loss. Çok sınıflı Brier kare hatalarının sınıflar boyunca toplamıdır.
+Küresel canlı motor parametrelerine birebir denk değildir (lig bazlı yeniden eğitim).
+Geçmişteki veri erişilebilirliği bilinmiyor; ticari kullanım ve ROI sonucu yok, üretim yazımı yok.
+Yeni gerçek motor testi henüz doğrulanmadı. Football Charts için önceki beş runner'ın gözlediği
+SHA-256 sonraki indirmelerde sabitlendi; bu bağımsız yayıncı özet doğrulaması sayılmaz.
