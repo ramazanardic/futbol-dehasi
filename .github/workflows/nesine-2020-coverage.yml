@@ -64,6 +64,58 @@ jobs:
           path: ${{ runner.temp }}/unmatched-review/
           retention-days: 14
           if-no-files-found: error
+      - name: Compare staged CC0 National League 2020-2023 fixtures
+        run: |
+          python - "$RUNNER_TEMP" <<'PY'
+          import csv, json, pathlib, sys
+          from collections import defaultdict
+          sys.path.insert(0, "scripts")
+          from nesine_2020_coverage import lower_archive_review, review_unmatched_globally
+          from deep_data_audit import _name, _score, _valid_half
+          path = pathlib.Path("reports/research/openfootball_nationalleague_2020_2023.csv")
+          records = defaultdict(lambda: defaultdict(set))
+          provenance = {}
+          with path.open(encoding="utf-8", newline="") as f:
+              for row in csv.DictReader(f):
+                  assert row["competition"] == "English National League" and row["license"] == "CC0-1.0"
+                  assert "2020-01-01" <= row["date"] <= "2023-12-31"
+                  ft = _score(row["ft_home"], row["ft_away"])
+                  ht = _score(row["ht_home"], row["ht_away"])
+                  assert ft is not None and (ht is None or _valid_half(ht, ft))
+                  key = (row["date"], _name(row["home"]), _name(row["away"]))
+                  assert key not in provenance
+                  provenance[key] = row
+                  records["national"][key].add((ft, ht))
+          assert len(provenance) == 1644
+          assert sum(ht is not None for values in records["national"].values() for _, ht in values) == 1524
+          candidates, unmatched = [], []
+          counts = lower_archive_review(records, pathlib.Path("data"), candidates, unmatched)["national"]
+          review = review_unmatched_globally(unmatched, pathlib.Path("data"))
+          assert counts["source_consistent"] == 1644
+          assert len(candidates) == counts["exact_missing_archive_half"]
+          assert len(unmatched) == counts["no_identity_candidate"]
+          out = pathlib.Path(sys.argv[1]) / "nationalleague-review"
+          out.mkdir()
+          for name, rows in (("missing_half", candidates), ("unmatched", review["rows"])):
+              for r in rows:
+                  key = (r["source_date"], r["home_normalized"], r["away_normalized"])
+                  original = provenance[key]
+                  r.update(source="openfootball/england CC0-1.0", source_url=original["source_url"],
+                           source_blob_sha=original["source_blob_sha"], home_original=original["home"], away_original=original["away"])
+              with (out / (name + ".json")).open("w", encoding="utf-8") as f:
+                  json.dump(rows, f, ensure_ascii=False, indent=2)
+          summary = {"counts": counts, "global_unmatched": review["counts"],
+                     "missing_half_examples": candidates[:10]}
+          print("NATIONALLEAGUE_REVIEW " + json.dumps(summary, ensure_ascii=False))
+          (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+      - name: Retain National League comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: nationalleague-2020-2023-review
+          path: ${{ runner.temp }}/nationalleague-review/
+          retention-days: 14
+          if-no-files-found: error
       - name: Remove temporary report
         if: always()
         run: rm -f "$RUNNER_TEMP/nesine-2020-coverage.json" "$RUNNER_TEMP/football-charts.csv"
