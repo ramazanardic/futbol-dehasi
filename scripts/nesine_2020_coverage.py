@@ -11,6 +11,7 @@ import csv
 import datetime as dt
 import gzip
 import json
+import math
 from pathlib import Path
 import sys
 from zoneinfo import ZoneInfo
@@ -18,7 +19,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data.fixture_scope import excluded
-from quantfoot.markets.league_halves import NESINE_TO_CODES, _norm_league_key
+from quantfoot.markets.league_halves import NESINE_TO_CODES
 from deep_data_audit import _score, _valid_half
 
 # Explicit provider-key candidates; confirm the competition identity before ingestion.
@@ -73,7 +74,70 @@ MAP = {
     "UEFA Avrupa Ligi": ("", "champions-league/el", "champions-league/elq", "espn/uefa.europa"),
     "UEFA Konferans Ligi": ("", "champions-league/conf", "champions-league/confq", "espn/uefa.europa.conf"),
 }
-KEYS = {_norm_league_key(k): v for k, v in MAP.items()}
+MAP.update({
+    "Almanya Böl. Lig, Batı": ("", "deutschland/4-regionalliga-west"),
+    "Almanya Böl. Lig, Kuzey": ("", "deutschland/4-regionalliga-nord"),
+    "Almanya Böl. Lig, Kuzey Doğu": ("", "deutschland/4-regionalliga-nordost"),
+    "Afrika (CAF) Konfederasyon Kupası": ("", "espn/caf.confed"),
+    "Andorra Primera Division": ("", "europe/andorra/ad1"),
+    "Arnavutluk Süper Ligi": ("", "europe/albania/al1", "wiki/arnavutluk"),
+    "Avustralya A-Ligi": ("", "espn/aus.1"),
+    "Azerbaycan Premier Lig": ("", "wiki/azerbaycan"),
+    "BAE - Arap Körfez Ligi": ("", "wiki/bae"),
+    "Bolivya Profesyonel Ligi": ("", "espn/bol.1", "wiki/bolivya"),
+    "Bosna Hersek Premier Lig": ("", "wiki/bosna"),
+    "Cezayir 1. Lig": ("", "wiki/cezayir"),
+    "Ekvador Pro Lig": ("", "espn/ecu.1", "wiki/ekvador"),
+    "FIFA Kıtalararası Kupa": ("", "espn/fifa.intercontinental_cup"),
+    "Gana Premier Lig": ("", "wiki/gana"),
+    "Güney Afrika Premier Lig": ("", "espn/rsa.1", "wiki/guney_afrika"),
+    "Gürcistan Erovnuli Ligi": ("", "wiki/gurcistan"),
+    "Hindistan Süper Ligi": ("", "espn/ind.1", "wiki/hindistan"),
+    "Hollanda 1. Lig": ("", "espn/ned.2"),
+    "Hırvatistan 1. HNL": ("", "wiki/hirvatistan"),
+    "İngiltere Lig Kupası": ("", "espn/eng.league_cup", "england/eflcup"),
+    "İngiltere FA Trophy Kupası": ("", "espn/eng.trophy"),
+    "İran Pro Ligi": ("", "wiki/iran"),
+    "İskoçya Lig Kupası": ("", "espn/sco.cis", "espn/sco.tennents"),
+    "İspanya Kral Kupası": ("", "espn/esp.copa_del_rey", "espana/cup"),
+    "İsviçre Süper Lig": ("SWZ", "wiki/isvicre"),
+    "İtalya Kupası": ("", "espn/ita.coppa_italia"),
+    "Karadağ 1. CFL": ("", "wiki/karadag"),
+    "Kolombiya Kupası": ("", "espn/col.copa"),
+    "Kolombiya Primera A": ("", "espn/col.1", "wiki/kolombiya"),
+    "Kuzey İrlanda Premiership": ("", "wiki/kuzey_irlanda"),
+    "Kuzey Makedonya 1. MFL": ("", "wiki/makedonya"),
+    "Macaristan 1. Ligi": ("", "wiki/macaristan"),
+    "Mısır Premier Lig": ("", "wiki/misir"),
+    "Nijerya Premier Ligi": ("", "wiki/nijerya"),
+    "Norveç Eliteserien": ("NOR", "espn/nor.1", "wiki/norvec"),
+    "Romanya 1. Lig": ("ROM", "wiki/romanya"),
+    "Suudi Arabistan Pro Lig": ("", "espn/ksa.1", "wiki/suudi"),
+    "Tayland 1. Lig": ("", "wiki/tayland"),
+    "Tunus 1. Lig": ("", "wiki/tunus"),
+    "Ukrayna Premier Ligi": ("", "wiki/ukrayna"),
+    "Venezuela Prmr Ligi": ("", "espn/ven.1", "wiki/venezuela"),
+    "Çekya 1. Lig": ("CZE", "wiki/cekya"),
+    "Şili Kupası": ("", "espn/chi.copa_chi"),
+    "Arjantin Primera Lpf, Clausura Playoff": ("", "espn/arg.1"),
+    "Arjantin Prmr Nacional, Yük. PO": ("", "espn/arg.2"),
+    "Arjantin Primera B, Yükselme Playofflar": ("", "espn/arg.3"),
+    "Meksika P. Ligi, Açılış Playoff": ("MEX", "espn/mex.1"),
+    "ABD Major Lig Playoff": ("USA", "espn/usa.1"),
+    "K. Rika Prmr Division, Apertura": ("", "espn/crc.1", "wiki/kosta_rika"),
+    "El Salvador Prmr Division, Açılış": ("", "espn/slv.1"),
+    "Guatemala Ulusal Lig, Açılış Playoff": ("", "espn/gua.1"),
+    "Honduras Ulusal Lig, Açılış Playoff": ("", "espn/hon.1"),
+    "Peru Prmr Ligi, Finaller": ("", "espn/per.1", "wiki/peru"),
+})
+
+
+def league_key(name):
+    """Preserve groups and stages; punctuation/spacing only."""
+    return " ".join(name.replace("İ", "i").replace("I", "ı").lower().replace(".", " ").replace(",", " , ").split())
+
+
+KEYS = {league_key(k): v for k, v in MAP.items()}
 ISTANBUL = ZoneInfo("Europe/Istanbul")
 
 
@@ -92,6 +156,8 @@ def read_snapshots(directory):
                     if not isinstance(row, dict) or excluded(row):
                         continue
                     label = str(row["lig"]).strip()
+                    if "haftalık bahisler" in league_key(label):
+                        continue
                     if not label or not row.get("home") or not row.get("away") or row.get("kod") is None:
                         continue
                     ko = dt.datetime.fromisoformat(row["ko"].replace("Z", "+00:00"))
@@ -101,7 +167,7 @@ def read_snapshots(directory):
                 except (ValueError, TypeError, KeyError, AttributeError):
                     malformed += 1
                     continue
-                item = leagues[_norm_league_key(label)]
+                item = leagues[league_key(label)]
                 item["labels"].add(label)
                 item["fixtures"].add((str(row["kod"]), ko.astimezone(dt.timezone.utc).isoformat()))
                 item["snapshot_days"].add(stamp.astimezone(ISTANBUL).date().isoformat())
@@ -148,7 +214,6 @@ def source_counts(path, primary, since):
                 }.items():
                     try:
                         prices = [float(row.get(c) or "") for c in cols]
-                        import math
                         valid = all(math.isfinite(x) and x > 1 for x in prices)
                     except ValueError:
                         valid = False
@@ -161,7 +226,7 @@ def inventory(data, since=dt.date(2020, 1, 1)):
     known = defaultdict(set)
     for name in NESINE_TO_CODES:
         if not excluded({"lig": name}):
-            known[_norm_league_key(name)].add(name)
+            known[league_key(name)].add(name)
     primary = source_counts(data / "matches.csv", True, since)
     extended = source_counts(data / "arsiv/maclar.csv.gz", False, since)
     entries = []
