@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-14T00:21:07+00:00",
+ "started_utc": "2026-12-14T00:51:08+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 1,
-  "smarkets_markets": 122,
-  "smarkets_contracts": 127,
-  "smarkets_markets_illiquid": 21,
-  "smarkets_references": 1,
+  "smarkets_events": 3,
+  "smarkets_markets": 301,
+  "smarkets_contracts": 349,
+  "smarkets_markets_illiquid": 73,
+  "smarkets_references": 3,
   "matchbook_events": 118,
-  "matchbook_references": 1,
-  "references_total": 449,
-  "usable_refreshed": 2
+  "matchbook_references": 3,
+  "references_total": 452,
+  "usable_refreshed": 6
  },
  "samples": {
   "smarkets_event": {
@@ -24,8 +24,8 @@
    "full_slug": "/sport/football/mexico-liga-mx/2026/12/14/02-07/cd-guadalajara-vs-cruz-azul",
    "hidden": false,
    "id": "45488279",
-   "inplay_enabled": false,
-   "modified": "2026-12-13T23:53:53.347497Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-14T00:45:28.474018Z",
    "name": "CD Guadalajara vs Cruz Azul",
    "parent_id": "28959175",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -69,38 +69,65 @@
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-11T12:16:16.898Z",
+   "modified": "2026-12-14T00:44:58.814Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 1,
-   "CORRECT_SCORE | Correct score": 1,
-   "BTTS | Both teams to score": 1,
-   "OVER_UNDER | Over/under 0.5": 1,
-   "OVER_UNDER | Over/under 1.5": 1,
-   "OVER_UNDER | Over/under 2.5": 1,
-   "OVER_UNDER | Over/under 3.5": 1,
-   "OVER_UNDER | Over/under 4.5": 1,
-   "OVER_UNDER | Over/under 5.5": 1,
-   "OVER_UNDER | Over/under 6.5": 1,
+   "WINNER_3_WAY | Full-time result": 3,
+   "CORRECT_SCORE | Correct score": 3,
+   "BTTS | Both teams to score": 3,
+   "OVER_UNDER | Over/under 0.5": 3,
+   "OVER_UNDER | Over/under 1.5": 3,
+   "OVER_UNDER | Over/under 2.5": 3,
+   "OVER_UNDER | Over/under 3.5": 3,
+   "OVER_UNDER | Over/under 4.5": 3,
+   "OVER_UNDER | Over/under 5.5": 3,
+   "OVER_UNDER | Over/under 6.5": 3,
+   "WINNER_AND_BTTS | Winner and both teams to score": 3,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 3,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 3,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
+   "DOUBLE_CHANCE | Double chance": 3,
+   "HALF_FULL | Half-time/full-time": 3,
+   "SCORE_RANGE | Goal range": 3,
+   "WINNER_DNB | Draw No Bet": 3,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 3,
+   "EXACT_GOALS | Exact goals": 3,
+   "ODD_EVEN | Odd or even score": 3,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 3,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 3,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 3,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 3,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 3,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 3,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 3,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 3,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 3,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 3,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
+   "TO_QUALIFY | To qualify": 1,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 1,
    "FIRST_GOALSCORER | First goalscorer": 1,
    "LAST_GOALSCORER | Last goalscorer": 1,
    "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 1,
    "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 1,
-   "WINNER_AND_BTTS | Winner and both teams to score": 1,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -2.0 / Cruz Azul +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -1.5 / Cruz Azul +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap CD Guadalajara -1.0 / Cruz Azul +1.0": 1,
@@ -108,38 +135,11 @@
    "ASIAN_HANDICAP | Asian Handicap CD Guadalajara +0.5 / Cruz Azul -0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap CD Guadalajara +1.0 / Cruz Azul -1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap CD Guadalajara +1.5 / Cruz Azul -1.5": 1,
-   "DOUBLE_CHANCE | Double chance": 1,
-   "HALF_FULL | Half-time/full-time": 1,
    "HANDICAP_3_WAY | Handicap CD Guadalajara -2.0 / Cruz Azul +2.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap CD Guadalajara -1.0 / Cruz Azul +1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap CD Guadalajara +1.0 / Cruz Azul -1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap CD Guadalajara +2.0 / Cruz Azul -2.0 (3-way)": 1,
-   "SCORE_RANGE | Goal range": 1,
-   "WINNER_DNB | Draw No Bet": 1,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
-   "EXACT_GOALS | Exact goals": 1,
-   "ODD_EVEN | Odd or even score": 1,
-   "WIN_MARGIN | Winning margin": 1,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap CD Guadalajara -1.0 / Cruz Azul +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap CD Guadalajara -0.5 / Cruz Azul +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap CD Guadalajara +0.5 / Cruz Azul -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara -2.0 / Cruz Azul +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara -1.0 / Cruz Azul +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara +1.0 / Cruz Azul -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap CD Guadalajara +2.0 / Cruz Azul -2.0 (3-way)": 1,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 1,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1
+   "WIN_MARGIN | Winning margin": 1
   },
   "smarkets_contract": {
    "competitor_id": 198277,
@@ -162,8 +162,12 @@
    "506759377": {
     "bids": [
      {
+      "price": 4587,
+      "quantity": 2767763
+     },
+     {
       "price": 4545,
-      "quantity": 26793954
+      "quantity": 2200220
      },
      {
       "price": 4464,
@@ -176,16 +180,12 @@
     ],
     "offers": [
      {
-      "price": 4673,
-      "quantity": 462578
-     },
-     {
       "price": 4717,
-      "quantity": 39132505
+      "quantity": 2359378
      },
      {
       "price": 4762,
-      "quantity": 1909126
+      "quantity": 36818628
      }
     ]
    }
@@ -1024,20 +1024,20 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 17,
-   "total | Total": 8,
-   "total | 1st Half Total": 3,
-   "one_x_two | Match Odds": 1,
-   "both_to_score | Both Teams To Score": 1,
-   "correct_score | Correct Score": 1,
-   "half_time_full_time | Half Time/Full Time": 1,
-   "to_qualify | To Qualify": 1,
-   "other | Draw No Bet": 1,
-   "other | Double Chance": 1,
-   "other | Half-time Result": 1
+   "handicap | Handicap": 32,
+   "total | Total": 19,
+   "total | 1st Half Total": 7,
+   "one_x_two | Match Odds": 3,
+   "both_to_score | Both Teams To Score": 3,
+   "correct_score | Correct Score": 3,
+   "half_time_full_time | Half Time/Full Time": 3,
+   "other | Draw No Bet": 3,
+   "other | Double Chance": 3,
+   "other | Half-time Result": 3,
+   "to_qualify | To Qualify": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-14T00:21:09+00:00",
+ "finished_utc": "2026-12-14T00:51:10+00:00",
  "refresh_status": "published"
 }
