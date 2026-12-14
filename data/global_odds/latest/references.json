@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T20:07:33+00:00",
+ "generated_utc": "2026-12-14T20:37:33+00:00",
  "full_utc": "2026-12-14T16:50:45+00:00",
  "references": [
   {
@@ -12508,20 +12508,20 @@
    "away": "FC Porto B",
    "kickoff_utc": "2026-12-14T20:45:00.000Z",
    "x12": [
-    1.8167,
-    4.0757,
-    4.8973
+    1.8258,
+    4.051,
+    4.8676
    ],
    "ou": [
     2.5,
     [
-     1.8899,
-     2.1237
+     1.8874,
+     2.1269
     ]
    ],
-   "fetched_utc": "2026-12-14T20:07:32+00:00",
-   "x12_spread": -0.0151,
-   "ou_spread": -0.0307
+   "fetched_utc": "2026-12-14T20:37:32+00:00",
+   "x12_spread": -0.0089,
+   "ou_spread": -0.0309
   },
   {
    "source": "Matchbook (borsa)",
@@ -12529,9 +12529,9 @@
    "away": "Everton de Viña del Mar",
    "kickoff_utc": "2026-12-14T23:00:00.000Z",
    "x12": [
-    2.0284,
-    3.8953,
-    3.9953
+    2.0188,
+    3.95,
+    3.9763
    ],
    "ou": [
     2.5,
@@ -12540,7 +12540,7 @@
      2.225
     ]
    ],
-   "fetched_utc": "2026-12-14T20:07:32+00:00",
+   "fetched_utc": "2026-12-14T20:37:32+00:00",
    "x12_spread": -0.0125,
    "ou_spread": -0.0282
   },
@@ -12550,20 +12550,20 @@
    "away": "Pumas UNAM Women",
    "kickoff_utc": "2026-12-15T01:00:00.000Z",
    "x12": [
-    1.3044,
-    7.5343,
-    9.9396
+    1.3122,
+    7.5795,
+    9.4364
    ],
    "ou": [
     2.5,
     [
-     1.3011,
-     4.3213
+     1.303,
+     4.3
     ]
    ],
-   "fetched_utc": "2026-12-14T20:07:32+00:00",
+   "fetched_utc": "2026-12-14T20:37:32+00:00",
    "x12_spread": -0.0174,
-   "ou_spread": -0.0765
+   "ou_spread": -0.0411
   },
   {
    "source": "Matchbook (borsa)",
@@ -17360,39 +17360,64 @@
    "away": "FC Porto B",
    "kickoff_utc": "2026-12-14T20:45:00Z",
    "x12": [
-    1.8449,
-    3.9934,
-    4.8182
+    1.833,
+    4.0078,
+    4.8795
    ],
    "ou": [
     2.5,
     [
-     1.9011,
-     2.1098
+     1.9335,
+     2.0712
     ]
    ],
-   "fetched_utc": "2026-12-14T20:07:31+00:00",
-   "x12_spread": 0.0174,
+   "fetched_utc": "2026-12-14T20:37:31+00:00",
+   "x12_spread": 0.0093,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5454,
-     "NO|No": 0.4546
+     "YES|Yes": 0.5401,
+     "NO|No": 0.4599
+    },
+    "Half-time result": {
+     "HOME|Chaves": 0.4021,
+     "DRAW|Draw": 0.4069,
+     "AWAY|FC Porto B": 0.191
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Chaves / Yes": 0.2506,
+     "DRAW_YES|Draw / Yes": 0.1849,
+     "AWAY_YES|FC Porto B / Yes": 0.1063,
+     "HOME_NO|Chaves / No": 0.2907,
+     "DRAW_NO|Draw / No": 0.066,
+     "AWAY_NO|FC Porto B / No": 0.1015
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Chaves / over 2.5 goals": 0.3386,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0707,
+     "AWAY_OVER|FC Porto B / over 2.5 goals": 0.117,
+     "HOME_UNDER|Chaves / under 2.5 goals": 0.201,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1848,
+     "AWAY_UNDER|FC Porto B / under 2.5 goals": 0.0878
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Chaves / over 3.5 goals": 0.1865,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0706,
-     "AWAY_OVER|FC Porto B / over 3.5 goals": 0.0536,
-     "HOME_UNDER|Chaves / under 3.5 goals": 0.3562,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1817,
-     "AWAY_UNDER|FC Porto B / under 3.5 goals": 0.1514
+     "HOME_OVER|Chaves / over 3.5 goals": 0.1861,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0704,
+     "AWAY_OVER|FC Porto B / over 3.5 goals": 0.0535,
+     "HOME_UNDER|Chaves / under 3.5 goals": 0.3577,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1813,
+     "AWAY_UNDER|FC Porto B / under 3.5 goals": 0.1511
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0664,
      "OVER|Over 0.5 goals": 0.9336
     },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2388,
+     "OVER|Over 1.5 goals": 0.7612
+    },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6973,
-     "OVER|Over 3.5 goals": 0.3027
+     "UNDER|Under 3.5 goals": 0.7029,
+     "OVER|Over 3.5 goals": 0.2971
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8523,
@@ -17403,11 +17428,15 @@
      "OVER|Over 5.5 goals": 0.0607
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2883,
-     "OVER|Over 0.5 goals": 0.7117
+     "UNDER|Under 0.5 goals": 0.2928,
+     "OVER|Over 0.5 goals": 0.7072
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8767,
+     "OVER|Over 2.5 goals": 0.1233
     }
    },
-   "ou_spread": 0.0315
+   "ou_spread": 0.0229
   },
   {
    "source": "Smarkets (borsa)",
