@@ -342,3 +342,37 @@ karıştırılmamalı. Sayılar farklı sağlayıcılara göre yeni benzersiz ma
 kesin kimlik+skor, İY boşluğu/çelişki, normalize kimlik adayı, aday yok ayrı sayılır.
 Skor kimlik eşleştirme kriteri değildir. Aday yokluğu yeni maç kanıtı değildir. Veri aktarımı
 ve canlı motor değişikliği yok. Yeni karşılaştırma testi henüz doğrulanmadı.
+
+
+### Türkiye alt ligleri — 2020+ trligelo kaynak incelemesi
+
+Kaynak: [mregodd/trligelo](https://github.com/mregodd/trligelo/tree/fca3613bd78a831b8cb29547816d6a5057dc87da/data/matches),
+sabit commit `fca3613bd78a831b8cb29547816d6a5057dc87da`. Kaynak belgeleri:
+[veri koşulları](https://trligelo.com/en/sources/), [şema ve lisans](https://github.com/mregodd/trligelo/blob/fca3613bd78a831b8cb29547816d6a5057dc87da/data/README.md).
+TFF kökenli yurt içi maç verileri kaynak gösterilerek ticari olmayan amaçla kullanılır;
+kodun MIT lisansı veriye uygulanmaz. Ham veri bu repoya aktarılmadı.
+
+Sekiz CSV doğrudan okunup 2020-01-01–2026-12-14 tarih aralığı, status=played,
+sayısal negatif olmayan 90 dakika skorları ve dolu maç/kulüp kimlikleriyle filtrelendi.
+Kaynak içi maç kimliği tekrarı 0; durum/skor/kimlik nedeniyle 248 satır dışarıda.
+2026/27 henüz bitmedi. Bağımsız fikstür bütünlüğü ya da yerel arşive göre yenilik kanıtı değildir.
+
+| Kod | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Toplam |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| SL | 303 | 460 | 333 | 340 | 363 | 342 | 287 | 2428 |
+| 1L | 299 | 341 | 346 | 301 | 328 | 405 | 373 | 2393 |
+| 2L | 516 | 758 | 717 | 687 | 661 | 626 | 578 | 4543 |
+| 3L | 789 | 1063 | 934 | 840 | 926 | 979 | 921 | 6452 |
+| TK | 158 | 131 | 149 | 148 | 163 | 186 | 154 | 1089 |
+| SK | 0 | 1 | 2 | 0 | 1 | 0 | 3 | 7 |
+
+Toplam 16.912, 2L+3L 10.995. 2L Beyaz (büyük/küçük harf birleşik) 2208,
+Kırmızı 2253, playoff 82; 3L grup 01:1784, 02:1788, 03:1778, 04:959, playoff:143.
+Kaynak maç kimliği, yerel tarih, grup, 90 dakika ve normal/uzatma/penaltı ayrımı içerir;
+İY/oyuncu istatistikleri yok. TFF kullanım şartları ve yerel kimlik karşılaştırması olmadan
+üretime aktarılmaz. Ek kaynak olarak ODC-BY schochastics 207 üst lig 2023 sonuna kadar;
+köken ve erkek kapsamı teyidi gerekli. FootyStats Türkiye alt ligleri ve J3 için geçmiş
+kataloglar gösteriyor, fakat yeniden kullanım izni doğrulanmadığından veri çekilmedi.
+
+Alt lig karşılaştırması #17, requests paketi eksikliği nedeniyle başarısız; commit
+4582298 kilitli bağımlılık kurulumunu ekledi. Yeni sonuç doğrulanana kadar yeni maç sayısı bilinmiyor.
