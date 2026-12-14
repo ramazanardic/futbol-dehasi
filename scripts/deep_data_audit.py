@@ -145,9 +145,47 @@ def _valid_half(ht, ft):
     return ht is not None and all(h <= f for h, f in zip(ht, ft, strict=True))
 
 
-def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
+
+def _reference_index(path: Path):
+    """Fjelstul (Wikipedia-derived): men's PL, season + ordered teams only."""
+    index = defaultdict(list)
+    with path.open("rt", encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["division"] != "Premier League" or row["tier"] != "1":
+                continue
+            score = _score(row["home_team_score"], row["away_team_score"])
+            if score is not None:
+                key = (row["season"], _name(row["home_team_name"]), _name(row["away_team_name"]))
+                index[key].append(score)
+    return index
+
+
+def _reference_verdict(reference, date, home, away, ft, archive_scores):
+    """Do not use result itself for identity matching or resolve ambiguous fixtures."""
+    try:
+        day = dt.date.fromisoformat(date)
+    except (ValueError, TypeError):
+        return "unavailable"
+    season = str(day.year - (day.month < 7))
+    candidates = reference.get((season, _name(home), _name(away)), ())
+    if len(candidates) != 1:
+        return "ambiguous" if candidates else "unavailable"
+    score = candidates[0]
+    if score == ft:
+        return "supports_11footy"
+    if score in archive_scores:
+        return "supports_archive_alternative"
+    return "supports_neither"
+
+
+def archive_overlap(path: Path, code: str, archive_root: Path, reference_csv: Path | None = None) -> dict:
     """Conservative fixture comparison; unmatched is NOT a new match."""
     division, leagues = ARCHIVE_LEAGUES[code]
+    if reference_csv is not None and code != "PL":
+        raise ValueError("Fjelstul reference is only supported for PL")
+    reference = _reference_index(reference_csv) if reference_csv is not None else None
+    reference_counts = dict.fromkeys(("supports_11footy", "supports_archive_alternative",
+                                      "supports_neither", "ambiguous", "unavailable"), 0)
     index = defaultdict(set)
     candidate_index = defaultdict(set)
     provenance = defaultdict(lambda: defaultdict(set))
@@ -236,6 +274,9 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
             elif {r[0] for r in records} != {ft}:
                 counts["conflicting_full_time"] += 1
                 archive_scores = {r[0] for r in records}
+                if reference is not None:
+                    verdict = _reference_verdict(reference, date, home, away, ft, archive_scores)
+                    reference_counts[verdict] += 1
                 if len(archive_scores) > 1:
                     counts["conflicting_full_time_archive_internal"] += 1
                 if ft not in archive_scores:
@@ -266,6 +307,7 @@ def archive_overlap(path: Path, code: str, archive_root: Path) -> dict:
                 elif ht is not None and known_ht != {ht}:
                     counts["conflicting_half_time"] += 1
     return {"competition_code": code, **counts,
+            **({"fjelstul_conflict_review": reference_counts} if reference is not None else {}),
             "limitations": ["Exact date and conservative team-name normalization only.",
                             "Unmatched records require manual alias/date review; not new matches.",
                             "Normalized same-score candidates within one day are diagnostics only.",
@@ -280,10 +322,13 @@ def main() -> None:
     parser.add_argument("--verified-men-code", action="append", required=True,
                         help="Competition code independently verified as men's football; repeat as needed")
     parser.add_argument("--archive-root", type=Path, help="Optional read-only comparison with existing data directory")
+    parser.add_argument("--reference-csv", type=Path, help="Optional Fjelstul PL final-score research reference")
     args = parser.parse_args()
+    if args.reference_csv is not None and (args.archive_root is None or set(args.verified_men_code) != {"PL"}):
+        parser.error("--reference-csv requires --archive-root and PL only")
     result = audit(args.database, set(args.verified_men_code))
     if args.archive_root is not None:
-        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root)
+        result["archive_overlap"] = [archive_overlap(args.database, code, args.archive_root, args.reference_csv)
                                      for code in sorted(set(args.verified_men_code))]
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
