@@ -1,0 +1,108 @@
+name: season2627-weighted-meta
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/season2627-weighted-meta.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  predictions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        league: [E0,E1,E2,E3,EC,SC0,SC1,SC2,SC3,D1,D2,SP1,SP2,I1,I2,F1,F2,N1,B1,P1,T1,G1]
+    env:
+      LEAGUE: ${{ matrix.league }}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies and test
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -c requirements-lock.txt -e . 'timesfm[torch]==3.0.2' pytest
+          pip check
+          pytest -q tests/test_season2627_weighted_meta.py tests/test_season2627_motor_replay.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: season2627-goals-${{ matrix.league }}
+          path: /tmp/original
+          github-token: ${{ github.token }}
+          run-id: 49272589537
+      - name: Regenerate joint per-match distributions
+        run: |
+          python scripts/season2627_all_motor_replay.py --league "$LEAGUE" --output "/tmp/new/$LEAGUE-goals.json" --predictions "/tmp/new/$LEAGUE-predictions.jsonl"
+      - name: Verify frozen data and paired replay provenance
+        run: |
+          python - <<'PY'
+          import os,json,math
+          from pathlib import Path
+          lg=os.environ["LEAGUE"]
+          old=json.loads((Path("/tmp/original")/f"{lg}-goals.json").read_text())
+          new=json.loads((Path("/tmp/new")/f"{lg}-goals.json").read_text())
+          for k in ("league","start","end_exclusive","checkpoint","revision","archive_sha256","audit","counts"):
+              if old[k]!=new[k]:
+                  raise ValueError(f"Source replay mismatch: {lg} {k}")
+          def index(report):
+              return {(r["market"],r["reference"]):r["weeks"] for r in report["detail"]}
+          a,b=index(old),index(new)
+          if a.keys()!=b.keys(): raise ValueError("Market coverage changed")
+          for key,weeks in a.items():
+              if weeks.keys()!=b[key].keys(): raise ValueError("Week coverage changed")
+              for week,row in weeks.items():
+                  other=b[key][week]
+                  if row[0]!=other[0] or any(not math.isclose(x,y,rel_tol=1e-5,abs_tol=1e-6) for x,y in zip(row,other,strict=True)):
+                      raise ValueError(f"Paired losses changed {lg} {key} {week}")
+          rows=[json.loads(x) for x in (Path("/tmp/new")/f"{lg}-predictions.jsonl").read_text().splitlines()]
+          keys={(x["day"],x["home"],x["away"]) for x in rows}
+          if len(rows)!=new["counts"].get("goal_predictions",0) or len(rows)!=len(keys):
+              raise ValueError("Prediction export coverage mismatch")
+          print("Verified",lg,len(rows),"matched probability rows")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: season2627-weighted-input-${{ matrix.league }}
+          path: /tmp/new/*
+          if-no-files-found: error
+  fit:
+    if: always()
+    needs: predictions
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements-lock.txt -e . pytest
+      - run: pytest -q tests/test_season2627_weighted_meta.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: season2627-weighted-input-*
+          merge-multiple: true
+          path: /tmp/input
+      - name: Fit frozen and prior-week coherent weights
+        run: python scripts/season2627_weighted_meta.py --input /tmp/input --output /tmp/weighted/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: season2627-weighted-meta-report
+          path: /tmp/weighted/report.json
+          if-no-files-found: warn
