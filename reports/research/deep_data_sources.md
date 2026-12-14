@@ -102,3 +102,22 @@ Bundesliga kapsamı: 7738 İY, 7518 kadro, 7432 şut, 1017 gözlenen xG; beş li
 Premier League'deki 339 MS ve 138 İY çelişkisi özellikle araştırılmalı; hangi kaynağın yanlış olduğu henüz belirlenmedi.
 Eşleşmeyen 18.225 satır yeni maç değildir. İkinci tanı aşaması, ad yazımı ve ±1 gün farkıyla aynı skoru taşıyan
 tekil ve çoklu adayları sayar, kesin eşleşme grubuna eklemez. Bu aşamanın gerçek veri sonucu bekleniyor.
+
+
+## Kaynaklar arası skor karşılaştırması
+
+[Actions #13](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49245746745): 5933 tekil normalizasyon adayı, 12292 eşleşmesiz.
+[Actions #15](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49246446547): 357 MS çelişkisinin tamamı geniş arşivde,
+178 iç arşiv çelişkisi, 179 kaynak skoru hiçbir arşiv alternatifiyle uyuşmuyor. 9523 geçerli İY eksik adayı.
+[Actions #18](https://github.com/ramazanardic/futbol-dehasi/actions/runs/49246752394): Fjelstul İngiltere referansı,
+339 PL çelişkisinin tamamında 11footy skorunu destekledi. Ortak kaynak kökeni ihtimali nedeniyle kesin bağımsız doğrulama değildir.
+
+İY doğrulaması için [Pappalardo et al. 2019, Wyscout, CC BY 4.0](https://doi.org/10.1038/s41597-019-0247-7),
+2017/18 sezonu beş erkek üst ligi (1826 maçlık yayımlanmış kapsam) kullanılıyor. Kaynak dosyaları
+[koenvo aynası](https://github.com/koenvo/wyscout-soccer-match-event-dataset/tree/ebc4c54c1093c420a81ce442c69e4186fab33bb4/raw_data)
+üzerinden sabit commit ve blob özetleriyle sınanır. Takım adı ve yerel tarih tekil eşleşmelidir, skor kimlik anahtarı değildir.
+İY ve MS uyumu ayrı sayılır. Gerçek test sonucu henüz yok; 2017/18 dışı adayları doğrulamaz.
+
+[Football-Data kullanım koşulları](https://www.football-data.co.uk/data.php) (14 Aralık 2026):
+ücretsiz veri özel bireysel kullanım için, otomatik bot/scraper/AI kullanan ticari veya veri eğitim ürünleri için değil.
+Yeni otomatik indirme eklenmedi. Mevcut kaynak kullanımları ayrı lisans denetimi gerektirir.
