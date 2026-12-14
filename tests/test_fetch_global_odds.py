@@ -44,6 +44,14 @@ def test_new_league_mapping_matches_archive_codes():
     assert fgo.NEW_LEAGUES == ag.NEW_LEAGUES
 
 
+@pytest.mark.parametrize("flag", ["-h", "--help"])
+def test_help_exits_successfully(isolated, monkeypatch, capsys, flag):
+    monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py", flag])
+
+    assert fgo.main() == 0
+    assert "kullanım:" in capsys.readouterr().out
+
+
 def test_snapshot_schema_keeps_references(isolated):
     assert fgo._write([quote()])
     snap = json.loads((isolated / "references.json").read_text(encoding="utf-8"))

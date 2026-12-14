@@ -856,6 +856,9 @@ USAGE = "kullanım: fetch_global_odds.py [--light SAAT | --season-history [SEZON
 
 def main() -> int:
     args = sys.argv[1:]
+    if args in (["-h"], ["--help"]):
+        print(USAGE)
+        return 0
     if args:
         flag, *values = args
         if ((flag == "--season-history" and len(values) > 1)

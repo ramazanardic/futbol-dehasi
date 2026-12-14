@@ -1,7 +1,7 @@
 name: dal-temizligi
 
-# Manual clean-up of old branches. A branch is deleted only if its pull request was merged, or if it holds no
-# commit that main lacks. Branches with an open pull request, or with unmerged work, are listed and kept.
+# Manual clean-up of old branches. A branch is deleted only if its current tip has no commit that main lacks.
+# Branches with an open pull request, or with unmerged work, are listed and kept.
 # Run from the Actions tab: first with "sil" unticked to see the list, then ticked to delete.
 # A deleted branch whose pull request was merged can be restored from that pull request's page.
 
@@ -45,14 +45,10 @@ jobs:
               echo "KEEP   $b (open pull request)"; kept=$((kept+1)); continue
             fi
             reason=""
-            if awk -F'\t' -v b="$b" '$1==b && $3=="true"{f=1} END{exit !f}' prs.tsv; then
-              reason="pull request merged"
-            else
-              ahead=$(gh api "repos/$REPO/compare/$default...$b" --jq .ahead_by || echo "?")
-              [ "$ahead" = "0" ] && reason="nothing that $default lacks"
-            fi
+            ahead=$(gh api "repos/$REPO/compare/$default...$b" --jq .ahead_by || echo "?")
+            [ "$ahead" = "0" ] && reason="nothing that $default lacks"
             if [ -z "$reason" ]; then
-              echo "KEEP   $b (unmerged work)"; kept=$((kept+1)); continue
+              echo "KEEP   $b (current tip has commits that $default lacks)"; kept=$((kept+1)); continue
             fi
             if [ "$SIL" = "true" ]; then
               if gh api -X DELETE "repos/$REPO/git/refs/heads/$b" >/dev/null; then

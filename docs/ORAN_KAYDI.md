@@ -37,13 +37,13 @@ Nesine'ye ulaşamazsa son 20 dakikadaki kaydı kullanır. Bilgisayardaki başka 
 - Biçim: gün başına bir dosya, `data/nesine_kayit/<YYYY-AA>/<YYYY-AA-GG>.jsonl` (gün TSİ). Satır kısa:
   `t` (kayıt anı), `kod` (Nesine kodu), `id`, `ko` (başlama), `x12`, `ou25`, `iy`, `iyms`; maç adı ve lig günde bir
   kez yazılır. Yalnız oranı değişen maç yazılır.
-- **Tüm pazarlar:** bültende maçın açık olan bütün pazarları (maç skoru, İY skoru, KG var/yok ve yarı KG'leri,
+- **Ham kayıt kapsamı — tüm pazarlar:** `data/nesine_kayit/` bültende maçın açık olan bütün pazarlarını (maç skoru, İY skoru, KG var/yok ve yarı KG'leri,
   toplam gol aralığı, 1,5 / 3,5 / 4,5 Alt/Üst, yarı Alt/Üst, korner, kart, handikap, çifte şans...) satırın `p`
   alanına ham yazılır: anahtar Nesine pazar kimliği (çizgili pazarda `kimlik|çizgi`, ör. `216|9.5` = 9,5 korner),
   değer sonuç sırasıyla oranlar. Yalnız değişen pazarlar yazılır, kapanan pazar `null` olur. Adlar
   `src/quantfoot/data/nesine_pazarlar.json`'dan (Nesine sitesinin kendi pazar tanım tablosu) okunur:
   `nesine_kayit.adlandir(p)` → `{"Toplam Gol Aralığı: 0-1 Gol": 3.1, "Maç Skoru: 2-1": 9.5, ...}`. Hangi pazarların
-  geldiği Nesine bültenine bağlıdır; bültende olmayan pazar kaydedilemez. Yalnız ana pazarlar için `--ana-pazar`.
+  geldiği Nesine bültenine bağlıdır; bültende olmayan pazar kaydedilemez. Yalnız ana pazarların ham kaydı için `--ana-pazar`.
 - **Tabloda olmayan pazarlar:** oyuncu pazarları (gol atacak oyuncu gibi, sonuç adları maça göre değişir) ve
   tabloya sonradan giren pazarlar `CCAll.min.js`'te yok. Bunların adını bültenin kendisi taşır (pazar adı `MN`,
   sonuç adı `ON`); kayıt bunları satırın `ad` alanına yazar (maç bir gün dosyasında ilk geçtiğinde tamamı, sonra
@@ -109,10 +109,10 @@ python scripts/oran_kaydi.py --dongu 10 --git-pull --git-push --keskin
 python scripts/ilk11_guncelle.py --dongu 10 --git-pull
 ```
 
-macOS / Linux için `crontab -e` satırı (10 dakikada bir, tek tur):
+macOS / Linux için `crontab -e` satırı (10 dakikada bir, tek tur; günlük klasörünü önce oluşturur):
 
 ```
-*/10 * * * * cd ~/futbol-dehasi && python3 scripts/oran_kaydi.py --git-pull --git-push --keskin >> tahminler/oran_kaydi.log 2>&1
+*/10 * * * * cd ~/futbol-dehasi && mkdir -p tahminler && python3 scripts/oran_kaydi.py --git-pull --git-push --keskin >> tahminler/oran_kaydi.log 2>&1
 ```
 
 ### Kapanış oranı
@@ -123,7 +123,7 @@ okur; ek turlarla birlikte saatte en çok 6–10 istek olur.
 
 ## Sınırlar
 
-- MS, 2,5 Alt/Üst, İY ve İY/MS okunur (`markets/nesine_deger.parse_prebulten`). İY ve İY/MS, Nesine pazar
+- **Model/değer analizi kapsamı** ham kayıt kapsamından ayrıdır: MS, 2,5 Alt/Üst, İY ve İY/MS okunur (`markets/nesine_deger.parse_prebulten`). İY ve İY/MS, Nesine pazar
   kimliği yerine oranların MS ile tutarlılığından tanınır; diğer pazarların kimliği depoda doğrulanmadığı için
   eklenmedi (yanlış kimlik sessizce yanlış oran yazar).
 - Başlamasına 7 günden (168 saat) fazla kalan maç yazılmaz (`--ufuk`); bülten zaten genelde bir haftalıktır.

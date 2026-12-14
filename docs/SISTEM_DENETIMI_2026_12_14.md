@@ -3,6 +3,8 @@
 **Tarih:** 14 Aralık 2026  
 **İncelenen Taban Sürüm:** `dcc530d` / `90c00c73` (`origin/main`)
 
+Bu rapor yalnızca belirtilen taban sürümün tarihsel denetimidir; sonraki `main` değişikliklerini veya güncel CI durumunu kapsamaz.
+
 ---
 
 ## 1. Onarılan Doğrulanmış Kod Hataları
