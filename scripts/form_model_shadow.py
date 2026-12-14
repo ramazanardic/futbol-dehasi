@@ -82,19 +82,19 @@ def clean(raw):
     return d.sort_values(KEYS).reset_index(drop=True)
 
 
-def load():
-    history = pd.read_csv(ROOT/"data/matches.csv", usecols=COLS, low_memory=False)
+def load(data_root=ROOT, end="2026-12-14"):
+    history = pd.read_csv(data_root/"data/matches.csv", usecols=COLS, low_memory=False)
     history["MatchDate"] = pd.to_datetime(history.MatchDate, errors="coerce")
     history = history[(history.MatchDate >= "2020-01-01") & (history.MatchDate < "2026-07-01")]
     parts = [history]
     rename = dict(Div="Division", Date="MatchDate", FTHG="FTHome", FTAG="FTAway")
-    for path in sorted((ROOT/"data/global_odds/latest/season_2627").glob("*.csv")):
+    for path in sorted((data_root/"data/global_odds/latest/season_2627").glob("*.csv")):
         d = pd.read_csv(path, encoding_errors="replace", low_memory=False).rename(columns=rename)
         if not set(COLS).issubset(d):
             continue
         d = d[COLS].copy()
         d["MatchDate"] = pd.to_datetime(d.MatchDate, dayfirst=True, format="mixed", errors="coerce")
-        parts.append(d[(d.MatchDate >= "2026-07-01") & (d.MatchDate < "2026-12-14")])
+        parts.append(d[(d.MatchDate >= "2026-07-01") & (d.MatchDate < end)])
     raw = pd.concat(parts, ignore_index=True)
     d = clean(raw)
     d["season"] = d.MatchDate.dt.year - (d.MatchDate.dt.month < 7)
@@ -196,10 +196,94 @@ def run():
             "limitations":"Retrospective chronological holdout, not prospective blind forecasts. Exact provider names only; not all leagues. Weekly intervals exploratory, no multiple-comparison correction. No automatic promotion."}
 
 
+def prospective(data_root, data_sha):
+    """Pre-match snapshot from already collected fixtures, never a historical replay."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+
+    now = dt.datetime.now(dt.timezone.utc)
+    london = ZoneInfo("Europe/London")
+    cutoff = now.astimezone(london).date()
+    assert cutoff >= dt.date(2026, 12, 14)
+    df, _ = load(data_root, end=cutoff.isoformat())
+    assert (df.MatchDate.dt.date < cutoff).all()
+    fixtures = pd.read_csv(data_root/"data/global_odds/latest/fixtures.csv",
+                           usecols=["Div","Date","Time","HomeTeam","AwayTeam"], dtype=str).dropna()
+    fixtures = fixtures.drop_duplicates()
+    fixtures = fixtures[fixtures.Div.isin(CODES)]
+    rows = []
+    rejected = defaultdict(int)
+    for f in fixtures.itertuples(index=False):
+        if is_women_match(f.Div, f.HomeTeam, f.AwayTeam) or f.HomeTeam == f.AwayTeam:
+            rejected["scope"] += 1
+            continue
+        try:
+            naive = dt.datetime.strptime(f"{f.Date} {f.Time}", "%d/%m/%Y %H:%M")
+        except ValueError:
+            try:
+                naive = dt.datetime.strptime(f"{f.Date} {f.Time}", "%d/%m/%y %H:%M")
+            except ValueError:
+                rejected["bad_time"] += 1
+                continue
+        local = naive.replace(tzinfo=london)
+        if local.utcoffset() != local.replace(fold=1).utcoffset():
+            rejected["ambiguous_time"] += 1
+            continue
+        kickoff = local.astimezone(dt.timezone.utc)
+        if not now+dt.timedelta(minutes=15) < kickoff <= now+dt.timedelta(days=7):
+            rejected["outside_future_window"] += 1
+            continue
+        rows.append((f.Div,f.HomeTeam,f.AwayTeam,kickoff))
+    counts = defaultdict(int)
+    for div,h,a,kickoff in rows:
+        for team in (h,a):
+            counts[(div,team,kickoff.astimezone(london).date())] += 1
+    predictions = []
+    for div,h,a,kickoff in rows:
+        day = kickoff.astimezone(london).date()
+        if any(counts[(div,t,day)] != 1 for t in (h,a)):
+            rejected["ambiguous_fixture"] += 1
+            continue
+        league = df[df.Division == div].sort_values("MatchDate")
+        lg = [(x.MatchDate.date(), x.FTHome,x.FTAway) for x in league.itertuples()]
+        def history(team):
+            return [(x.MatchDate.date(),x.FTHome,x.FTAway) if x.HomeTeam == team
+                    else (x.MatchDate.date(),x.FTAway,x.FTHome)
+                    for x in league[(league.HomeTeam == team)|(league.AwayTeam == team)].itertuples()]
+        hg, ag = history(h), history(a)
+        if min(len(hg),len(ag)) < 4 or any((cutoff-t[-1][0]).days > 90 for t in (hg,ag)):
+            rejected["missing_or_stale_team_history"] += 1
+            continue
+        # Candidate frozen before this batch; no validation or outcome-based selection here.
+        params = {"baseline": CONFIGS["baseline"], "candidate": (25,180,12)}
+        grids = {}
+        for name,cfg in params.items():
+            mu = form_rates(hg,ag,lg,day,cfg)
+            assert mu is not None
+            grid = _grid(np.array([mu[0]]),np.array([mu[1]]),DEFAULT_RHO)[0]
+            assert np.isfinite(grid).all() and (grid >= 0).all() and np.isclose(grid.sum(),1)
+            grids[name] = {"means":list(map(float,mu)), "score_grid":grid.tolist()}
+        predictions.append({"division":div,"home":h,"away":a,"kickoff_utc":kickoff.isoformat(),
+                            "fixture_date":day.isoformat(),"models":grids})
+    published = dt.datetime.now(dt.timezone.utc)
+    assert all(dt.datetime.fromisoformat(r["kickoff_utc"]) > published for r in predictions)
+    return {"kind":"prospective_shadow_v1","captured_utc":now.isoformat(),"generated_utc":published.isoformat(),
+            "data_commit":data_sha,"history_end_exclusive":cutoff.isoformat(),"candidate_config":[25,180,12],
+            "baseline_config":[25,180,6],"predictions":predictions,"rejected":dict(rejected),
+            "limitations":"Existing fixture snapshot only, exact names, no odds inputs. No outcomes or performance claim. Future fixture postponements and identity conflicts must be excluded during settlement."}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--prospective-root", type=Path)
+    parser.add_argument("--data-sha")
     args = parser.parse_args()
-    result = run()
+    if args.prospective_root and not args.data_sha:
+        parser.error("--data-sha required for prospective snapshot")
+    result = prospective(args.prospective_root, args.data_sha) if args.prospective_root else run()
     args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("FORM_SHADOW_RESULT "+json.dumps(result,ensure_ascii=False))
+    if args.prospective_root:
+        print("FORM_PROSPECTIVE_SUMMARY "+json.dumps({k:v for k,v in result.items() if k!="predictions"} | {"predictions":len(result["predictions"])},ensure_ascii=False))
+    else:
+        print("FORM_SHADOW_RESULT "+json.dumps(result,ensure_ascii=False))
