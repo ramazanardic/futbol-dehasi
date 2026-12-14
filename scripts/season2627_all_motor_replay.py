@@ -24,7 +24,7 @@ from quantfoot.models.market_ratings import MarketRatingsModel, market_coverage
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
 from quantfoot.models.timesfm_signal import TimesFMBackend, CHECKPOINT, REVISION
 from quantfoot.predictor import MatchForecastInput, predict_match
-from timesfm_family_research import History, values, actuals, forecast, goal_events, FAMILIES, LIMITS
+from timesfm_family_research import History, values, actuals, rates, probability_vectors, goal_events, FAMILIES, LIMITS
 from timesfm_shadow import LEAGUES, block_intervals
 from timesfm_market_research import valid_odds, half_valid
 
@@ -242,7 +242,9 @@ def replay(rows,league,backend):
                         MarketRatingsModel().fit(previous,as_of=asof) if market_coverage(previous)>=.30 else None)
                 month=day[:7]
             dc,bp,gas,pi,mr=models
-            fm=forecast(history,h,a,backend)["goals"]
+            first_rates=rates(history.series(h,a,"h1"),backend,4.)
+            second_rates=rates(history.series(h,a,"h2"),backend,4.)
+            base_vec,pure_vec,recent_vec=[probability_vectors(x+y,"goals") for x,y in zip(first_rates,second_rates)]
             # Keep native full-match score matrices. For extended half markets use a shared pre-season Yari table.
             parts={"Dixon-Coles":dc.predict(h,a),"Bivariate Poisson":bp.predict_match(h,a),
                    "GAS-Poisson":gas.predict_match(h,a,match_date=obs.date),"Pi Ratings":pi.predict_match(h,a)}
@@ -252,6 +254,10 @@ def replay(rows,league,backend):
                                 include_score_matrix=True,skip_legacy_htft=True)["markets"]
             stat=grid(first["matrix"])
             refs={"Ilk Motor (replay)":project(stat,table)}
+            native=first["first_half"]
+            refs["Ilk Motor (native first half)"]={"11:1x2":[native["1x2"][x] for x in ("home","draw","away")],
+                       "11:over_0.5":[1-native["over_0_5"],native["over_0_5"]],
+                       "11:over_1.5":[1-native["over_1_5"],native["over_1_5"]]}
             refs.update({n:project(p["matrix"],table) for n,p in parts.items()})
             refs["Yari Motoru (stat)"]=project(ym.apply_score_factors(stat,prm.score_factors),table)
             ep=elo_to_1x2(rating[h],rating[a])
@@ -266,18 +272,16 @@ def replay(rows,league,backend):
             if g is not None: counts["paired_price_and_timesfm"]+=1
             y=actuals(v)["goals"]
             for m,cls in y.items():
-                p=np.array(fm[m]["timesfm"])
-                # Pure TimesFM probabilities recovered exactly from fixed 15% distribution mixture.
-                base=np.array(fm[m]["baseline"])
-                pure=np.maximum(0.,(p-(1-WEIGHT)*base)/WEIGHT)
-                pure=pure/pure.sum()
+                base=np.array(base_vec[m]);pure=np.array(pure_vec[m])
+                p=(1-WEIGHT)*base+WEIGHT*pure
                 scores.add(day,m,"Uzun ortalama",p,base,cls)
-                scores.add(day,m,"Son 5 karma",p,fm[m]["recent5"],cls)
+                scores.add(day,m,"Son 5 karma",p,(1-WEIGHT)*base+WEIGHT*np.array(recent_vec[m]),cls)
                 for name,q in refs.items():
                     if m not in q: continue
                     ref=np.array(q[m])
                     # Primary comparison = same existing 15% history hybrid against each motor.
                     scores.add(day,m,name,p,ref,cls)
+                    scores.add(day,m,name+" vs pure TimesFM",pure,ref,cls)
                     # Separately ask whether adding TimesFM to each actual motor helps it.
                     scores.add(day,m,name+" + TimesFM15",(1-WEIGHT)*ref+WEIGHT*pure,ref,cls)
         # Release all observations only after the day's forecasts. No current-match price in MR history.
