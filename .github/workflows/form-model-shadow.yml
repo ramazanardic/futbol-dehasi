@@ -28,3 +28,11 @@ jobs:
           path: ${{ runner.temp }}/form-shadow.json
           if-no-files-found: error
           retention-days: 14
+      - name: Capture prospective fixture grids from pinned data snapshot
+        run: python scripts/form_model_shadow.py --prospective-root . --data-sha "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/form-prospective.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: form-prospective
+          path: ${{ runner.temp }}/form-prospective.json
+          if-no-files-found: error
+          retention-days: 90
