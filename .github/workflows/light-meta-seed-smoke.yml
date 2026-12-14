@@ -1,0 +1,70 @@
+name: light-meta-seed-smoke
+
+on:
+  push:
+    branches: [research/timesfm-shadow]
+    paths: ['.github/workflows/light-meta-seed-smoke.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  seed-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install without TimesFM or Torch
+        run: |
+          pip install -c requirements-lock.txt -e . pytest
+          pip check
+          pytest -q tests/test_light_meta_seed.py tests/test_season2627_weighted_meta.py tests/test_meta_v3_prospective.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: season2627-weighted-input-*
+          merge-multiple: true
+          path: /tmp/input
+          github-token: ${{ github.token }}
+          run-id: 49288233250
+      - name: Fit and hash initial lightweight policy
+        run: python scripts/light_meta_seed.py --input /tmp/input --output /tmp/light/policy.json
+      - name: Real archive outcome-free forecast smoke
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json, time, sys
+          import numpy as np
+          from light_meta_seed import State, load
+          policy=json.loads(Path("/tmp/light/policy.json").read_text())
+          r=json.loads(Path("/tmp/input/E0-predictions.jsonl").read_text().splitlines()[-1])
+          day=r["day"]
+          # Policy uses the entire historical archive, so this is a smoke check
+          # only; the observed result is never used to construct the forecast.
+          rows,audit=load(Path("data/matches.csv"),Path("data/global_odds/latest/season_2627"),"E0",end=day)
+          t=time.monotonic()
+          s=State(rows,"E0",day)
+          p=s.predict(r["home"],r["away"],day,policy)
+          assert s.last_history<day
+          assert set(p["baseline"])==set(p["candidate"])
+          for model in ("baseline","candidate"):
+              assert all(np.isclose(sum(v),1) and min(v)>=0 for v in p[model].values())
+          assert "torch" not in sys.modules and "timesfm" not in sys.modules
+          print(json.dumps(dict(status="historical_smoke_not_blind",market_count=len(p["candidate"]),
+                  prior_matches=s.training_n,last_history=s.last_history,forecast_day=day,
+                  elapsed_seconds=time.monotonic()-t,torch_loaded=False)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: light-meta-seed-policy
+          path: /tmp/light/policy.json
+          if-no-files-found: error
