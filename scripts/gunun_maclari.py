@@ -1169,6 +1169,37 @@ def report_match(match, now):
                 and (not goal_issue or p["market"] in {"MS 1", "MS X", "MS 2"})
                 and not _disallowed_market(p["market"])
                 and market_min_edge(p["market"]) <= p["edge"] < MAX_EDGE]
+    # A single time-stamped quote can provide a diagnostic, not a new approval.
+    from quantfoot.models.consensus_engine import (
+        SourceQuote, dynamic_rho, liquidity_weighted_consensus, quarter_kelly_stake,
+    )
+
+    for idx, p in enumerate(approved):
+        fair = p.get("probability")
+        if fair is None:
+            fair = (1.0 + p["edge"]) / p["odds"]
+        p["ceyrek_kelly"] = round(quarter_kelly_stake(
+            p["market"], fair, p["odds"], correlated_bets_same_slate=idx,
+        ), 4)
+    gate = {"kullanilabilir": False, "neden": "fiyat_yok", "dinamik_rho": None, "yalniz_tani": True}
+    if _valid(match.x12, 3):
+        if age is None or not math.isfinite(age) or age < 0:
+            gate["neden"] = "zaman_damgasi_gecersiz"
+        else:
+            try:
+                cr = liquidity_weighted_consensus([
+                    SourceQuote(match.source or "", tuple(float(o) for o in match.x12), age_hours=age),
+                ])
+            except ValueError:
+                gate["neden"] = "fiyat_kalite_filtresi"
+            else:
+                gate.update(kullanilabilir=cr.usable_for_betting, neden=cr.reason,
+                            etkin_marj=round(cr.effective_margin, 4))
+    over = (match.kapanis or {}).get("2.5 Üst")
+    if not main_issue and not goal_issue and isinstance(over, (float, int)) and 0 < over < 1:
+        # Scenario heuristic, not a calibrated estimate used by the closing engine.
+        gate["dinamik_rho"] = round(dynamic_rho(1.6 + 2.2 * over, match.league or match.nesine_lig), 4)
+    row["konsensus_kapisi"] = gate
     row["onayli_secimler"] = approved
     row["karar"] = "DEĞER" if approved else "PAS"
     row["fiyat_taze"] = fresh
