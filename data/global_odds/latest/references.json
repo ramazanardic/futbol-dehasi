@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T02:38:26+00:00",
+ "generated_utc": "2026-12-15T03:08:27+00:00",
  "full_utc": "2026-12-14T22:01:47+00:00",
  "references": [
   {
@@ -11742,7 +11742,7 @@
      2.5941
     ]
    ],
-   "fetched_utc": "2026-12-15T02:38:25+00:00",
+   "fetched_utc": "2026-12-15T03:08:25+00:00",
    "x12_spread": -0.0141,
    "ou_spread": -0.0226
   },
@@ -14079,29 +14079,29 @@
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-15T08:30:00Z",
    "x12": [
-    2.3928,
-    3.9288,
-    3.0531
+    2.3733,
+    3.9605,
+    3.0661
    ],
    "ou": [
     2.5,
     [
-     1.6209,
-     2.6106
+     1.6251,
+     2.5997
     ]
    ],
-   "fetched_utc": "2026-12-15T02:38:23+00:00",
-   "x12_spread": 0.0107,
+   "fetched_utc": "2026-12-15T03:08:23+00:00",
+   "x12_spread": 0.0158,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6382,
-     "NO|No": 0.3618
+     "YES|Yes": 0.6373,
+     "NO|No": 0.3627
     },
     "Half-time/full-time": {
-     "HOME_HOME|Adelaide United / Adelaide United": 0.2437,
+     "HOME_HOME|Adelaide United / Adelaide United": 0.2409,
      "HOME_AWAY|Adelaide United / Brisbane Roar": 0.0314,
      "HOME_DRAW|Adelaide United / Draw": 0.064,
-     "AWAY_HOME|Brisbane Roar / Adelaide United": 0.0309,
+     "AWAY_HOME|Brisbane Roar / Adelaide United": 0.0339,
      "AWAY_AWAY|Brisbane Roar / Brisbane Roar": 0.1842,
      "AWAY_DRAW|Brisbane Roar / Draw": 0.0612,
      "DRAW_HOME|Draw / Adelaide United": 0.1382,
@@ -14109,30 +14109,30 @@
      "DRAW_DRAW|Draw / Draw": 0.1328
     },
     "Winner and both teams to score": {
-     "HOME_YES|Adelaide United / Yes": 0.2383,
-     "DRAW_YES|Draw / Yes": 0.2054,
-     "AWAY_YES|Brisbane Roar / Yes": 0.1914,
-     "HOME_NO|Adelaide United / No": 0.1819,
+     "HOME_YES|Adelaide United / Yes": 0.2366,
+     "DRAW_YES|Draw / Yes": 0.2053,
+     "AWAY_YES|Brisbane Roar / Yes": 0.1933,
+     "HOME_NO|Adelaide United / No": 0.1818,
      "DRAW_NO|Draw / No": 0.0451,
-     "AWAY_NO|Brisbane Roar / No": 0.138
+     "AWAY_NO|Brisbane Roar / No": 0.1379
     },
     "Odd or even score": {
-     "ODD|Odd": 0.4902,
-     "EVEN|Even": 0.5098
+     "ODD|Odd": 0.4926,
+     "EVEN|Even": 0.5074
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.1746,
-     "RANGE|2 - 3": 0.4308,
-     "RANGE|4 - 6": 0.3544,
-     "RANGE|7 or more goals": 0.0402
+     "RANGE|0 - 1": 0.1735,
+     "RANGE|2 - 3": 0.4325,
+     "RANGE|4 - 6": 0.3546,
+     "RANGE|7 or more goals": 0.0394
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Adelaide United / over 1.5 goals": 0.3523,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2047,
-     "AWAY_OVER|Brisbane Roar / over 1.5 goals": 0.2669,
-     "HOME_UNDER|Adelaide United / under 1.5 goals": 0.0693,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.045,
-     "AWAY_UNDER|Brisbane Roar / under 1.5 goals": 0.0619
+     "HOME_OVER|Adelaide United / over 1.5 goals": 0.348,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2042,
+     "AWAY_OVER|Brisbane Roar / over 1.5 goals": 0.2722,
+     "HOME_UNDER|Adelaide United / under 1.5 goals": 0.0691,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0448,
+     "AWAY_UNDER|Brisbane Roar / under 1.5 goals": 0.0617
     },
     "Winner and over/under 2.5": {
      "HOME_OVER|Adelaide United / over 2.5 goals": 0.2923,
@@ -14143,47 +14143,47 @@
      "AWAY_UNDER|Brisbane Roar / under 2.5 goals": 0.1042
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Adelaide United / over 3.5 goals": 0.1707,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0976,
-     "AWAY_OVER|Brisbane Roar / over 3.5 goals": 0.129,
-     "HOME_UNDER|Adelaide United / under 3.5 goals": 0.2453,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1548,
-     "AWAY_UNDER|Brisbane Roar / under 3.5 goals": 0.2026
+     "HOME_OVER|Adelaide United / over 3.5 goals": 0.168,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0979,
+     "AWAY_OVER|Brisbane Roar / over 3.5 goals": 0.1294,
+     "HOME_UNDER|Adelaide United / under 3.5 goals": 0.2461,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1553,
+     "AWAY_UNDER|Brisbane Roar / under 3.5 goals": 0.2033
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1096,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0235,
-     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.0823,
-     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3119,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2264,
-     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.2463
+     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1093,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0234,
+     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.0821,
+     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3111,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2258,
+     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.2483
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0392,
-     "OVER|Over 0.5 goals": 0.9608
+     "UNDER|Under 0.5 goals": 0.0431,
+     "OVER|Over 0.5 goals": 0.9569
     },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.1728,
      "OVER|Over 1.5 goals": 0.8272
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6104,
-     "OVER|Over 3.5 goals": 0.3896
+     "UNDER|Under 3.5 goals": 0.613,
+     "OVER|Over 3.5 goals": 0.387
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.787,
-     "OVER|Over 4.5 goals": 0.213
+     "UNDER|Under 4.5 goals": 0.7886,
+     "OVER|Over 4.5 goals": 0.2114
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.899,
      "OVER|Over 5.5 goals": 0.101
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.836,
-     "OVER|Over 2.5 goals": 0.164
+     "UNDER|Under 2.5 goals": 0.8322,
+     "OVER|Over 2.5 goals": 0.1678
     }
    },
-   "ou_spread": 0.0228
+   "ou_spread": 0.0189
   },
   {
    "source": "Smarkets (borsa)",
