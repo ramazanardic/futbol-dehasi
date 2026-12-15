@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T06:51:08+00:00",
+ "started_utc": "2026-12-15T07:08:24+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 3,
-  "smarkets_markets": 206,
-  "smarkets_contracts": 260,
-  "smarkets_markets_illiquid": 49,
-  "smarkets_references": 1,
-  "matchbook_events": 145,
-  "matchbook_references": 2,
+  "smarkets_events": 14,
+  "smarkets_markets": 1104,
+  "smarkets_contracts": 1396,
+  "smarkets_markets_illiquid": 357,
+  "smarkets_references": 6,
+  "matchbook_events": 146,
+  "matchbook_references": 16,
   "references_total": 475,
-  "usable_refreshed": 3
+  "usable_refreshed": 22
  },
  "samples": {
   "smarkets_event": {
@@ -75,48 +75,51 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 3,
-   "CORRECT_SCORE | Correct score": 3,
-   "BTTS | Both teams to score": 3,
-   "OVER_UNDER | Over/under 0.5": 3,
-   "OVER_UNDER | Over/under 1.5": 3,
-   "OVER_UNDER | Over/under 2.5": 3,
-   "OVER_UNDER | Over/under 3.5": 3,
-   "OVER_UNDER | Over/under 4.5": 3,
-   "OVER_UNDER | Over/under 5.5": 3,
-   "OVER_UNDER | Over/under 6.5": 3,
-   "WINNER_AND_BTTS | Winner and both teams to score": 3,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
-   "DOUBLE_CHANCE | Double chance": 3,
-   "WINNER_DNB | Draw No Bet": 3,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 2,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 2,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 2,
-   "HALF_FULL | Half-time/full-time": 2,
-   "SCORE_RANGE | Goal range": 2,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
-   "EXACT_GOALS | Exact goals": 2,
-   "ODD_EVEN | Odd or even score": 2,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
+   "WINNER_3_WAY | Full-time result": 14,
+   "CORRECT_SCORE | Correct score": 14,
+   "BTTS | Both teams to score": 14,
+   "OVER_UNDER | Over/under 0.5": 14,
+   "OVER_UNDER | Over/under 1.5": 14,
+   "OVER_UNDER | Over/under 2.5": 14,
+   "OVER_UNDER | Over/under 3.5": 14,
+   "OVER_UNDER | Over/under 4.5": 14,
+   "OVER_UNDER | Over/under 5.5": 14,
+   "OVER_UNDER | Over/under 6.5": 14,
+   "WINNER_AND_BTTS | Winner and both teams to score": 14,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 14,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 14,
+   "DOUBLE_CHANCE | Double chance": 14,
+   "WINNER_DNB | Draw No Bet": 14,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 12,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 12,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 12,
+   "HALF_FULL | Half-time/full-time": 12,
+   "SCORE_RANGE | Goal range": 12,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 12,
+   "EXACT_GOALS | Exact goals": 12,
+   "ODD_EVEN | Odd or even score": 12,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 12,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 12,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 12,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 12,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 12,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 12,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 12,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 12,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 12,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 12,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 12,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 12,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 12,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 12,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 12,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 12,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 12,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 11,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 7,
+   "TO_QUALIFY | To qualify": 3,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 2,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -2.5 / Brisbane Roar +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.5 / Brisbane Roar +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.0 / Brisbane Roar +1.0": 1,
@@ -131,10 +134,7 @@
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -1.0 / Brisbane Roar +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -0.5 / Brisbane Roar +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United +0.5 / Brisbane Roar -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -2.0 / Brisbane Roar +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -1.0 / Brisbane Roar +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +1.0 / Brisbane Roar -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +2.0 / Brisbane Roar -2.0 (3-way)": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -2.0 / Brisbane Roar +2.0 (3-way)": 1
   },
   "smarkets_contract": {
    "competitor_id": 200431,
@@ -157,16 +157,16 @@
    "502263942": {
     "bids": [
      {
-      "price": 4065,
-      "quantity": 1639499
-     },
-     {
       "price": 4032,
-      "quantity": 14450059
+      "quantity": 1168727
      },
      {
       "price": 3968,
-      "quantity": 8769500
+      "quantity": 2520161
+     },
+     {
+      "price": 3937,
+      "quantity": 18142900
      }
     ],
     "offers": [
@@ -176,11 +176,11 @@
      },
      {
       "price": 4167,
-      "quantity": 4509682
+      "quantity": 8199125
      },
      {
       "price": 4202,
-      "quantity": 2147112
+      "quantity": 422379
      },
      {
       "price": 4348,
@@ -1023,24 +1023,25 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 32,
-   "total | Total": 16,
-   "total | 1st Half Total": 6,
+   "handicap | Handicap": 242,
+   "total | Total": 128,
+   "total | 1st Half Total": 48,
+   "one_x_two | Match Odds": 16,
+   "both_to_score | Both Teams To Score": 16,
+   "correct_score | Correct Score": 16,
+   "other | Double Chance": 16,
+   "other | Draw No Bet": 16,
+   "other | Half-time Result": 14,
+   "half_time_full_time | Half Time/Full Time": 8,
    "total | Away Team Total Goals": 3,
    "total | Home Team Total Goals": 3,
-   "one_x_two | Match Odds": 2,
-   "both_to_score | Both Teams To Score": 2,
-   "correct_score | Correct Score": 2,
-   "other | Double Chance": 2,
-   "other | Draw No Bet": 2,
    "other | Match Result and Total Goals": 2,
-   "other | Half-time Result": 2,
-   "half_time_full_time | Half Time/Full Time": 1,
+   "other | Half Time Result": 2,
    "other | Odd or Even Total": 1,
    "other | Match Result and Both Teams To Score": 1
   }
  },
- "mode": "light (4 h)",
- "finished_utc": "2026-12-15T06:51:10+00:00",
+ "mode": "light (8 h)",
+ "finished_utc": "2026-12-15T07:08:28+00:00",
  "refresh_status": "published"
 }
