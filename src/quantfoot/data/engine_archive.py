@@ -41,6 +41,7 @@ LEAGUES = {
     "Hollanda 1. Lig": ("espn/ned.2", "fc/holland2"),
     "Hollanda 2. Lig": "fc/holland3",
     "Portekiz Premier Lig": "P1",
+    "Suudi Arabistan 2.Lig, 2. Grup": "verified/sa.d2.g2",
     "Portekiz U23 Next Gen Ligi": "verified/pt.u23",
     "Portekiz 2. Lig": ("fc/portugal2", "europe/portugal/pt2"),
     "Portekiz 3. Lig A Grubu": "wiki/portekiz3",
@@ -199,6 +200,13 @@ ALIASES = {
         "Sheffield Utd U21": "Sheffield United U21", "Fleetwood U21": "Fleetwood Town U21",
         "Fleetwood T. U21": "Fleetwood Town U21",
     },
+    "verified/sa.d2.g2": {
+        "AL Hada": "Al Hada", "Jerash Club": "Jerash", "AL Jabil": "Al Jubail",
+        "AL Washm": "Al Washm", "AL Nojoom": "Al Nojoom", "AL Sharq (Sar)": "Al Sharq",
+        "AL Kawkab": "Al Kawkab", "AL Shoulla": "Al Shoulla", "AL Arabi (Sar)": "Al Arabi",
+        "AL Lewaa Club": "Al Lewaa", "Jubbah Club": "Jubbah", "AL Rawdhah": "Al Rawdah",
+        "Najran SC": "Najran", "Qilwah Club": "Qilwah",
+    },
     "verified/pt.u23": {
         "Felgueiras 1932 U23": "Felgueiras U23", "CS Maritimo U23": "Marítimo U23",
         "Estoril Praia U23": "Estoril U23", "Academico V. U23": "Académico Viseu U23",
@@ -260,7 +268,15 @@ def _alias_map(div):
     return merged
 
 
+_SA_D2_G2_TEAMS = frozenset({
+    "Al Arabi", "Al Entesar", "Al Hada", "Al Jubail", "Al Kawkab", "Al Lewaa", "Al Nojoom",
+    "Al Qous", "Al Rawdah", "Al Sharq", "Al Shoulla", "Al Washm", "Jerash", "Jubbah", "Najran", "Qilwah",
+})
+
+
 _VERIFIED_ARCHIVES = (
+    ("sa_d2_g2_verified_sample.csv", "verified/sa.d2.g2", _SA_D2_G2_TEAMS,
+     {"saffplus.sa", "footyferret.com"}),
     ("pt_u23_verified_sample.csv", "verified/pt.u23", " U23",
      {"433portugal.com", "bet.kodataltd.org", "www.slbenfica.pt", "www.estorilpraia.pt"}),
     ("pdl_u21_verified_sample.csv", "verified/eng.pdl.u21", " U21",
@@ -270,7 +286,7 @@ _VERIFIED_ARCHIVES = (
 
 def _verified_sample(root, day, observed_at, spec):
     """Read the reconciled factual sample, not raw provider pages or future evidence."""
-    name, division, suffix, providers = spec
+    name, division, scope, providers = spec
     path = root / "arsiv" / name
     if not path.is_file():
         return pd.DataFrame(columns=FIELDS)
@@ -286,7 +302,11 @@ def _verified_sample(root, day, observed_at, spec):
                 if observed.tzinfo is None or not played < day or observed > cutoff or played > observed.date():
                     continue
                 home, away = row["home"], row["away"]
-                if home == away or not all(t.endswith(suffix) and not blocked(t) for t in (home, away)):
+                if home == away or any(blocked(t) for t in (home, away)):
+                    continue
+                if isinstance(scope, str) and not all(t.endswith(scope) for t in (home, away)):
+                    continue
+                if not isinstance(scope, str) and not {home, away} <= scope:
                     continue
                 sources = [urlsplit(row[k]) for k in ("source_a", "source_b")]
                 hosts = {u.hostname for u in sources if u.scheme == "https" and u.path != "/"}
