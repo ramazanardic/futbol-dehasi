@@ -43,6 +43,7 @@ LEAGUES = {
     "Portekiz Premier Lig": "P1",
     "Suudi Arabistan 2.Lig, 2. Grup": "verified/sa.d2.g2",
     "Tunus 2. Lig": "verified/tn.l2.b",
+    "İngiltere Güney Ligi, Merkez": "verified/eng.slpc",
     "Portekiz U23 Next Gen Ligi": "verified/pt.u23",
     "Portekiz 2. Lig": ("fc/portugal2", "europe/portugal/pt2"),
     "Portekiz 3. Lig A Grubu": "wiki/portekiz3",
@@ -213,6 +214,10 @@ ALIASES = {
         "Stade Gabesien": "Stade Gabèsien", "EGS Gafsa": "Gafsa", "SC Moknine": "Moknine",
         "CS Korba": "Korba", "JS Kairouanaise": "JS. Kairouan", "CR Redeyef": "Redeyef",
     },
+    "verified/eng.slpc": {
+        "Halesowen": "Halesowen Town", "Peterborough S.": "Peterborough Sports",
+        "Kettering": "Kettering Town", "Stourbridge FC": "Stourbridge",
+    },
     "verified/pt.u23": {
         "Felgueiras 1932 U23": "Felgueiras U23", "CS Maritimo U23": "Marítimo U23",
         "Estoril Praia U23": "Estoril U23", "Academico V. U23": "Académico Viseu U23",
@@ -287,7 +292,17 @@ _TN_L2_B_TEAMS = frozenset({
 })
 
 
+_ENG_SLPC_TEAMS = frozenset({
+    "Alvechurch", "Anstey Nomads", "Banbury United", "Bishop's Stortford", "Bromsgrove Sporting",
+    "Bury Town", "Halesowen Town", "Hitchin Town", "Kettering Town", "Leamington", "Leighton Town",
+    "Leiston", "Needham Market", "Peterborough Sports", "Racing Club Warwick", "Real Bedford",
+    "Redditch United", "Rushall Olympic", "Stamford", "Stourbridge", "Stratford Town", "Worcester City",
+})
+
+
 _VERIFIED_ARCHIVES = (
+    ("eng_slpc_verified_sample.csv", "verified/eng.slpc", _ENG_SLPC_TEAMS,
+     {"slc-www.southern-football-league.co.uk", "www.thelinnets.co.uk", "footyferret.com"}),
     ("tn_l2_b_verified_sample.csv", "verified/tn.l2.b", _TN_L2_B_TEAMS,
      {"footballtunisien.com", "kuratqadam.com"}),
     ("sa_d2_g2_verified_sample.csv", "verified/sa.d2.g2", _SA_D2_G2_TEAMS,
