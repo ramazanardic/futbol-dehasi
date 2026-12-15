@@ -135,3 +135,7 @@ Açıkça sorulan başka bir pazar ayrıca analiz edilebilir (ör. İY/MS 1/2 ve
 ## Nesine ve motor kıyası
 
 Kullanıcıya yalnız doğrulanmış açık Nesine karşılaşmalarını göster. [Motor denetimi](docs/MOTOR_KARSILASTIRMA.md) kapsamında İlk Motor bütün uygun maçları tarar. Yarı ve Kapanış aynı piyasa girdisini paylaşır. Farklı pazarları ortak oy sayma. 1,25 altını tercih listesine alma. Kapsam ve kanıt tabloları için [20 aile pazar kapsamı](docs/PAZAR_KAPSAMI_20_AILE.md), [motor sınaması](docs/MOTOR_KANIT.md) ve [sistem denetimi](docs/SISTEM_DENETIMI_2026_12_14.md) belgelerine bak.
+
+### Günün en yüksek olasılıklı tahminleri
+
+“En garanti” isteğini garanti olarak yorumlama. `rapor.json` içindeki `olasilik_siralama.onayli_secimler` listesini kullan: doğrulanmış gerçek açık Nesine oranı en az 1,25 olan ve mevcut onay kurallarını geçen uygun pazarları model olasılığına göre sırala. Maç sonucu (1X2) veya başka bir aileye öncelik verme. Liste boşsa Pas de. `olasilik_siralama.model_tahminleri` ayrı, **Model tahmini (onay değil)** başlığında gösterilebilir; onaylı listeyi doldurmak için kullanılmaz. Erişilemeyen/verisi eksik aileleri uydurma. Eski veya doğrulanamayan bülteni güncel diye sunma.
