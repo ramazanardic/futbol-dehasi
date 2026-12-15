@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T15:39:11+00:00",
+ "started_utc": "2026-12-15T16:09:11+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 33,
-  "smarkets_markets": 3239,
+  "smarkets_markets": 3237,
   "smarkets_contracts": 3692,
-  "smarkets_markets_illiquid": 829,
+  "smarkets_markets_illiquid": 751,
   "smarkets_references": 28,
-  "matchbook_events": 140,
-  "matchbook_references": 27,
+  "matchbook_events": 142,
+  "matchbook_references": 25,
   "references_total": 498,
-  "usable_refreshed": 55
+  "usable_refreshed": 53
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45489238",
    "inplay_enabled": false,
-   "modified": "2026-12-15T15:35:29.509068Z",
+   "modified": "2026-12-15T16:05:02.284863Z",
    "name": "Omonia Aradippou vs Omonia Nicosia",
    "parent_id": "42225619",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -162,29 +162,33 @@
     "bids": [
      {
       "price": 8403,
-      "quantity": 41896761
+      "quantity": 67848532
      },
      {
-      "price": 8264,
-      "quantity": 715679
+      "price": 8333,
+      "quantity": 17143200
+     },
+     {
+      "price": 8130,
+      "quantity": 735874
      }
     ],
     "offers": [
      {
       "price": 8475,
-      "quantity": 6189653
+      "quantity": 6189165
      },
      {
       "price": 8547,
-      "quantity": 130607361
+      "quantity": 245707044
      },
      {
       "price": 8621,
-      "quantity": 13916947
+      "quantity": 30236347
      },
      {
-      "price": 8696,
-      "quantity": 4545720
+      "price": 8772,
+      "quantity": 4876961
      },
      {
       "price": 8929,
@@ -1005,26 +1009,26 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 404,
-   "total | Total": 216,
-   "total | 1st Half Total": 81,
-   "one_x_two | Match Odds": 27,
-   "both_to_score | Both Teams To Score": 27,
-   "correct_score | Correct Score": 27,
-   "other | Draw No Bet": 27,
-   "other | Double Chance": 27,
+   "handicap | Handicap": 375,
+   "total | Total": 200,
+   "total | 1st Half Total": 75,
+   "one_x_two | Match Odds": 25,
+   "both_to_score | Both Teams To Score": 25,
+   "correct_score | Correct Score": 25,
+   "other | Double Chance": 25,
+   "other | Draw No Bet": 25,
    "other | Match Result and Total Goals": 22,
-   "other | Half-time Result": 21,
+   "other | Half-time Result": 20,
    "total | Away Team Total Goals": 15,
    "total | Home Team Total Goals": 14,
-   "half_time_full_time | Half Time/Full Time": 13,
+   "half_time_full_time | Half Time/Full Time": 12,
    "other | Odd or Even Total": 11,
    "other | Match Result and Both Teams To Score": 11,
-   "to_qualify | To Qualify": 8,
-   "other | Half Time Result": 6
+   "to_qualify | To Qualify": 7,
+   "other | Half Time Result": 5
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T15:39:19+00:00",
+ "finished_utc": "2026-12-15T16:09:22+00:00",
  "refresh_status": "published"
 }
