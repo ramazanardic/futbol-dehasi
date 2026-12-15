@@ -14,6 +14,62 @@ _MARKER = re.compile(
 _TEAM_SUFFIX = re.compile(r"\s+w(?:\s+u-?\d{2})?$", re.I)
 
 
+# Exact IDs of excluded historical fixtures removed from raw ledger files.
+# Keep their price and other ID-only dependencies out of the canonical ledger.
+_LEGACY_EXCLUDED_IDS = frozenset({
+    "202612040400-yeni-zelanda-k-filipinler-k",
+    "202612040700-arnavutluk-k-tayland-k",
+    "202612041030-myanmar-k-hong-kong-k",
+    "202612041135-cin-k-malavi-k",
+    "202612041200-tanzanya-k-kenya-k",
+    "202612041600-cezayir-k-nijerya-k",
+    "202612041600-fildisi-sahili-k-senegal-k",
+    "202612041600-tanzanya-k-kenya-k",
+    "202612042200-argentina-w-uruguay-women",
+    "202612050600-japan-w-brazil-w",
+    "202612051100-azerbaijan-women-saudi-arabia-women",
+    "202612051400-izlanda-k-portekiz-k",
+    "202612051500-isvec-k-iskocya-k",
+    "202612051510-avusturya-k-isvicre-k",
+    "202612051700-guney-afrika-k-ozbekistan-k",
+    "202612051700-irlanda-k-polonya-k",
+    "202612052015-italy-w-finland-w",
+    "202612081100-athletic-bilbao-women-deportivo-alaves-women",
+    "202612081200-levante-las-planas-fc-k-valencia-k",
+    "202612081500-atletico-madrid-k-granadilla-k",
+    "202612090300-inac-kobe-leonessa-k-albirex-niigata-k",
+    "202612091700-deportivo-la-coruna-k-real-sociedad-k",
+    "202612091800-sd-eibar-k-cdef-logrono-k",
+    "202612091900-sevilla-fc-k-granada-cf-k",
+    "202612092000-racing-club-k-san-luis-fc-k",
+    "202612092000-san-lorenzo-almagro-k-ca-river-plate-k",
+    "202612100207-guadalajara-k-cf-monterrey-k",
+    "202612111900-everton-w-arsenal-w",
+    "202612111900-tottenham-hotspur-w-charlton-athletic-women",
+    "202612111945-motherwell-lfc-women-glasgow-city-women",
+    "202612112000-paris-fc-women-olympique-de-marseille-women",
+    "202612120100-pumas-unam-women-america-women",
+    "202612120600-canberra-united-women-wellington-phoenix-women",
+    "202612120900-perth-glory-women-melbourne-city-fc-women",
+    "202612121215-nottingham-forest-women-sunderland-afc-women",
+    "202612121245-chelsea-women-london-city-lionesses-women",
+    "202612121700-fleury-91-women-le-havre-ac-women",
+    "202612121700-montpellier-hsc-women-strasbourg-women",
+    "202612121930-deportivo-alaves-women-real-madrid-w",
+    "202612130100-monterrey-women-guadalajara-women",
+    "202612130600-central-coast-mariners-women-brisbane-roar-fc-women",
+    "202612131200-crystal-palace-w-manchester-city-w",
+    "202612131200-manchester-united-women-brighton-hove-albion-women",
+    "202612131300-derby-county-women-leeds-united-women",
+    "202612131300-durham-women-stoke-city-women",
+    "202612131300-sheffield-united-women-burnley-women",
+    "202612131330-ipswich-town-women-southampton-women",
+    "202612131400-birmingham-city-ladies-liverpool-w",
+    "202612131400-stockport-county-women-loughborough-lightning-women",
+    "202612131400-west-ham-united-w-aston-villa-w",
+})
+
+
 @lru_cache(maxsize=8192)
 def _marked(value: str, team: bool) -> bool:
     text = unicodedata.normalize("NFKD", value.casefold().replace("ı", "i").replace("_", " "))
@@ -30,6 +86,8 @@ def excluded(row: Mapping) -> bool:
     """Check provider metadata before names are shortened or detached from a fixture."""
     if not isinstance(row, Mapping):
         return _marked(str(row or ""), False)
+    if isinstance(row.get("id"), str) and row["id"] in _LEGACY_EXCLUDED_IDS:
+        return True
     if row.get("isWomen") is True or row.get("women") is True:
         return True
     if str(row.get("gender") or row.get("sex") or "").casefold() in {"f", "w", "female", "women"}:

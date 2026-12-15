@@ -36,3 +36,32 @@ def test_canonical_scope_filters_dependencies_without_deleting_archive(tmp_path)
     for group in ledger.read_canonical("tahminler", "fiyatlar"):
         assert [r["id"] for r in group] == ["m"]
     assert len(ledger.read("fiyatlar")) == 2
+
+
+def test_new_provider_aliases_match_cleanly():
+    from quantfoot.data.fixture_identity import fixture_similarity
+
+    assert fixture_similarity("Airdrie Utd", "Airdrieonians") >= 0.80
+    assert fixture_similarity("Queen of Sth", "Queen of the South") >= 0.80
+    assert fixture_similarity("WSG Swarovski Wattens", "WSG Tirol") >= 0.80
+    assert fixture_similarity("Cashpoint SCR Altach", "SCR Altach") >= 0.80
+    assert fixture_similarity("Paris SG", "Paris Saint-Germain") >= 0.80
+
+
+def test_reserve_alias_cannot_match_first_team():
+    from quantfoot.data.fixture_identity import fixture_similarity
+
+    assert fixture_similarity("Celta B", "Celta Fortuna") == 1.0
+    assert fixture_similarity("Celta Vigo B", "Celta Vigo") == 0.0
+
+
+def test_legacy_id_only_prices_remain_excluded_after_archive_cleanup(tmp_path):
+    from quantfoot.data.fixture_scope import _LEGACY_EXCLUDED_IDS
+
+    legacy_id = min(_LEGACY_EXCLUDED_IDS)
+    ledger = Ledger(tmp_path)
+    rows = [{"id": i, "kickoff_utc": "2026-12-13T11:00:00Z"} for i in (legacy_id, "senior-match")]
+    ledger.append("fiyatlar", rows)
+    [prices] = ledger.read_canonical("fiyatlar")
+    assert [row["id"] for row in prices] == ["senior-match"]
+    assert len(ledger.read("fiyatlar")) == 2

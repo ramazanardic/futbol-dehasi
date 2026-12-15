@@ -33,6 +33,18 @@ _FIXTURE_NAME_ALIASES = {
     "emami east bengal": "east bengal", "quess east bengal": "east bengal",
     "kispest honved": "budapest honved",
     "sp braga": "braga", "sporting braga": "braga",
+    "airdrie united": "airdrieonians", "airdrie": "airdrieonians",
+    "queen of sth": "queen of the south", "queen of south": "queen of the south",
+    "wsg swarovski wattens": "wsg tirol", "wsg wattens": "wsg tirol",
+    "cashpoint scr altach": "scr altach",
+    "grasshoppers": "grasshopper club zurich",
+    "celta reserve": "celta vigo reserve", "celta fortuna": "celta vigo reserve",
+    "erzurumspor fk": "erzurumspor",
+    "a klagenfurt": "austria klagenfurt",
+    "a lustenau": "austria lustenau",
+    "admira": "admira wacker",
+    "accrington": "accrington stanley",
+    "paris sg": "paris saint germain",
 }
 
 
