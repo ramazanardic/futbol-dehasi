@@ -10,6 +10,7 @@ SOURCES = {
     "PT_U23": {
         "433portugal.com": "433", "this.is.football": "433", "diadejogo.pt": "dia",
         "ligaportugal.pt": "organizer", "www.ligaportugal.pt": "organizer",
+        "bet.kodataltd.org": "kodata", "www.slbenfica.pt": "club_benfica", "www.estorilpraia.pt": "club_estoril",
     },
     "ENG_PDL_U21": {
         "www.scoretable.live": "scoretable", "scoretable.live": "scoretable",
