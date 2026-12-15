@@ -534,3 +534,51 @@ def test_shared_model_shortlist_separates_approval_and_caps_unique_fixtures():
     assert [r["home"] for r in G.strongest_shared_matches(rows)] == ["Onaylı"]
     assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60) for i in range(9)], approved=False)) == 6
     assert G.strongest_shared_matches(rows[:1], approved=False) == []
+
+
+def test_report_match_recognizes_two_exchange_consensus_from_grouped_quotes(tmp_path):
+    refs = [
+        _ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00", source="Smarkets (borsa)", x12=(2.10, 3.40, 3.60)),
+        _ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00", source="Matchbook (borsa)", x12=(2.12, 3.38, 3.58)),
+    ]
+    for ref in refs:
+        ref["x12_spread"] = .02
+    ctx = _ctx(tmp_path, refs)
+    G.st_mac_listesi(ctx)
+    rep = G.report_match(ctx.matches[0], NOW)
+    assert rep["konsensus_kapisi"]["kullanilabilir"] is True
+    assert rep["konsensus_kapisi"]["neden"] == "coklu_borsa_konsensus"
+    assert rep["konsensus_kapisi"]["kaynak_sayisi"] == 2
+
+    (tmp_path / "single").mkdir()
+    ctx_single = _ctx(tmp_path / "single", [refs[0]])
+    G.st_mac_listesi(ctx_single)
+    rep_s = G.report_match(ctx_single.matches[0], NOW)
+    assert rep_s["konsensus_kapisi"]["kullanilabilir"] is False
+    assert rep_s["konsensus_kapisi"]["neden"] == "tek_borsa_fiyati"
+
+    del refs[1]["x12_spread"]
+    (tmp_path / "unknown").mkdir()
+    missing = _ctx(tmp_path / "unknown", refs)
+    G.st_mac_listesi(missing)
+    report_missing = G.report_match(missing.matches[0], NOW)
+    assert not report_missing["konsensus_kapisi"]["kullanilabilir"]
+    assert report_missing["konsensus_kapisi"]["yalniz_tani"] is True
+
+
+def test_report_markdown_shows_quarter_kelly_and_single_exchange_warning(tmp_path):
+    bulten = {"sg": {"EA": [{"TYPE": 1, "C": 1, "HN": "Elche CF", "AN": "Sevilla", "LN": "İspanya",
+                             "ESD": "2026-12-11T23:00:00+03:00",
+                             "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.40}, {"N": 2, "O": 3.40},
+                                                                  {"N": 3, "O": 3.00}]}]}]}}
+    bpath = tmp_path / "b.json"
+    bpath.write_text(json.dumps(bulten), encoding="utf-8")
+    ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00",
+                               source="Smarkets (borsa)", x12=(2.10, 3.60, 3.70))], bulten=bpath)
+    done = G.run_stages(ctx, [("mac_listesi", G.st_mac_listesi), ("kapanis", G.st_kapanis), ("deger", G.st_deger)],
+                        log=lambda *_: None)
+    assert ctx.value_rows and ctx.value_rows[0]["kaynak_kalite"] == "tek_borsa_fiyati"
+    md = G.st_rapor(ctx, done).read_text(encoding="utf-8")
+    assert "çeyrek Kelly %" in md
+    assert "Kaynak kapısı: tek borsa kaynağı" in md
+    assert "⚠ tek borsa" in md

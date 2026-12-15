@@ -159,6 +159,7 @@ class Match:
     elenen: list[dict[str, str]] = field(default_factory=list)  # tercihten çıkarılan seçimler ve nedeni
     notlar: list[str] = field(default_factory=list)
     ou25_fetched_utc: str | None = None
+    x12_quotes: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def ko(self) -> dt.datetime:
@@ -350,12 +351,18 @@ def st_mac_listesi(ctx: Ctx) -> str:
         ou = _ou25(gref)
         league = next((_fd_league(r.get("league")) for r in g if _fd_league(r.get("league"))), None)
         books = next((r.get("books_x12") for r in g if r.get("books_x12")), {}) or {}
+        x12_quotes = [
+            {"source": str(r.get("source") or ""), "x12": [float(x) for x in r["x12"]],
+             "fetched_utc": r.get("fetched_utc"), "spread": r.get("x12_spread")}
+            for r in g if _valid(r.get("x12"), 3)
+        ]
         ctx.matches.append(Match(
             home=str(head["home"]), away=str(head["away"]), kickoff_utc=str(head["kickoff_utc"]), league=league,
             source=str(head.get("source") or "?"), x12=[float(x) for x in head["x12"]], ou25=ou, books_x12=books,
             fetched_utc=head.get("fetched_utc"), sources=sorted({str(r.get("source")) for r in g}),
             ou25_fetched_utc=gref.get("fetched_utc") if ou else None,
-            ou25_source=str(gref.get("source") or "?") if ou else None))
+            ou25_source=str(gref.get("source") or "?") if ou else None,
+            x12_quotes=x12_quotes))
     ctx.matches.sort(key=lambda m: (m.ko, m.home))
     if ctx.args.en_fazla:
         ctx.matches = ctx.matches[: ctx.args.en_fazla]
@@ -571,6 +578,16 @@ def st_deger(ctx: Ctx) -> str:
 
     # Değer listesi yalnız taze keskin fiyatla: eski fiyat maça kadar kaçabilir (11 Ara: MS 1 1,95 -> 2,91).
     ctx.value_rows = nd.value_bets(bulten, refs, now=ctx.now, dislanan=dislanan_ligler(), max_age_h=TAZE_FIYAT_SA)
+    if ctx.value_rows:
+        from quantfoot.markets import nesine_uyari as _nu
+
+        fresh_refs = _nu.taze(refs, ctx.now, taze_dk=TAZE_FIYAT_SA * 60.0)
+        for _vr in ctx.value_rows:
+            _fairs = _nu._all_fair(_vr, _vr["selection"], fresh_refs)
+            _vr["kaynak_kalite"] = (
+                _nu._kaynak_kalitesi(_vr["selection"], _fairs, ctx.now, TAZE_FIYAT_SA * 60.0)
+                if _fairs else "dogrulanmis_kaynak_yok"
+            )
     paired = yari_pick_count = model_cand_count = 0
     for m in ctx.matches:
         best = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
@@ -1185,19 +1202,35 @@ def report_match(match, now):
             p["market"], fair, p["odds"], correlated_bets_same_slate=idx,
         ), 4)
     gate = {"kullanilabilir": False, "neden": "fiyat_yok", "dinamik_rho": None, "yalniz_tani": True}
-    if _valid(match.x12, 3):
-        if age is None or not math.isfinite(age) or age < 0:
+    raw_quotes = match.x12_quotes or (
+        [{"source": match.source or "", "x12": match.x12, "fetched_utc": match.fetched_utc, "spread": None}]
+        if _valid(match.x12, 3) else []
+    )
+    if raw_quotes:
+        quotes = []
+        for q in raw_quotes:
+            q_age = _age_h({"fetched_utc": q.get("fetched_utc")}, now)
+            if q_age is None or not math.isfinite(q_age) or q_age < 0 or not _valid(q.get("x12"), 3):
+                continue
+            sp = q.get("spread")
+            try:
+                spread = float(sp) if sp is not None else None
+            except (TypeError, ValueError):
+                continue
+            quotes.append(SourceQuote(
+                str(q.get("source") or ""), tuple(float(o) for o in q["x12"]), age_hours=q_age,
+                spread=spread,
+            ))
+        if not quotes:
             gate["neden"] = "zaman_damgasi_gecersiz"
         else:
             try:
-                cr = liquidity_weighted_consensus([
-                    SourceQuote(match.source or "", tuple(float(o) for o in match.x12), age_hours=age),
-                ])
+                cr = liquidity_weighted_consensus(quotes, max_age_hours=TAZE_FIYAT_SA, max_exchange_spread=0.04)
             except ValueError:
                 gate["neden"] = "fiyat_kalite_filtresi"
             else:
                 gate.update(kullanilabilir=cr.usable_for_betting, neden=cr.reason,
-                            etkin_marj=round(cr.effective_margin, 4))
+                            etkin_marj=round(cr.effective_margin, 4), kaynak_sayisi=len(cr.sources_used))
     over = (match.kapanis or {}).get("2.5 Üst")
     if not main_issue and not goal_issue and isinstance(over, (float, int)) and 0 < over < 1:
         # Scenario heuristic, not a calibrated estimate used by the closing engine.
@@ -1336,8 +1369,10 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
     if any(s.name == "deger" and s.status == "tamam" for s in stages):
         if ctx.value_rows:
             for r in ctx.value_rows[:15]:
+                k_not = {"tek_borsa_fiyati": " · ⚠ tek borsa",
+                         "dogrulanmis_kaynak_yok": " · ⚠ kaynak konsensüsü doğrulanamadı"}.get(r.get("kaynak_kalite"), "")
                 lines.append(f"- {r['home']} - {r['away']}: {r['selection']} @ {r['nesine_odds']:.2f} (adil "
-                             f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']}; "
+                             f"{r['fair_odds']:.2f}, avantaj %{100 * r['ev']:.1f}, {r['sharp_source']}{k_not}; "
                              f"{metin(r)})")
         else:
             lines.append("- Eşiği geçen seçim yok: Pas.")
@@ -1455,9 +1490,16 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             if m.elenen and not m.tercih:
                 lines.append("- Tercih: Pas (fiyat eski).")
             elif value:
+                def _kelly_txt(p):
+                    ck = float(p.get("ceyrek_kelly") or 0.0)
+                    return f", çeyrek Kelly %{100 * ck:.2f}" if ck > 0 else ""
+
                 lines.append("- Tercih (değerli): " + "; ".join(
                     f"{p['market']} @ {p['odds']:.2f} (olasılık {_pct(p['probability'])}, avantaj "
-                    f"%{100 * p['edge']:.1f})" for p in value))
+                    f"%{100 * p['edge']:.1f}{_kelly_txt(p)})" for p in value))
+                if report["konsensus_kapisi"].get("neden") == "tek_borsa_fiyati":
+                    lines.append("- Kaynak kapısı: tek borsa kaynağı veya doğrulanmamış iki-borsa uyumu "
+                                 "(1X2 tanısı; onay durumunu değiştirmez).")
             elif issues:
                 lines.append("- Tercih: Pas (fiyat kontrolü).")
             elif safest:
