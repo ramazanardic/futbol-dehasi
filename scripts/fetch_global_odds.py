@@ -668,6 +668,31 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
     return out
 
 
+def polymarket(window_hours: float = 7 * 24.0, *, include_history: bool = False, include_oi: bool = False) -> list[dict]:
+    """Polymarket exchange (Gamma + CLOB + Data API, no account): liquid 90m 1X2, O/U 2.5 and direct markets."""
+    src = str(ROOT / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from quantfoot.data.polymarket import append_shadow_snapshot, fetch_polymarket_references
+
+    budget = max(10.0, min(45.0, _time_left() - 20.0))
+    refs, meta = fetch_polymarket_references(
+        window_hours=window_hours,
+        max_spread=MAX_SPREAD,
+        include_history=include_history,
+        include_oi=include_oi,
+        time_budget_s=budget,
+        session=_HTTP_SESSION,
+    )
+    LOG["counts"]["polymarket_events"] = meta.get("events_raw", 0)
+    LOG["counts"]["polymarket_references"] = len(refs)
+    for err in meta.get("errors", [])[:10]:
+        LOG["errors"].append(f"polymarket {err}")
+    if refs:
+        append_shadow_snapshot(refs, ledger_root=ROOT / "data" / "ileri_kayit")
+    return refs
+
+
 def the_odds_api() -> list[dict]:
     """Optional keyed provider; returns [] without any request when THE_ODDS_API_KEY is unset."""
     import os
@@ -822,6 +847,11 @@ def light(window_hours: float) -> bool:
     except Exception as exc:
         LOG["errors"].append(f"light matchbook: {type(exc).__name__}: {exc}")
         logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
+    try:
+        fresh += polymarket(window_hours=window_hours, include_history=True)
+    except Exception as exc:
+        LOG["errors"].append(f"light polymarket: {type(exc).__name__}: {exc}")
+        logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
     merged = _merge_prices(old, fresh, dt.datetime.now(dt.timezone.utc))
     return _write(merged, full_utc=full_utc, fresh=fresh)
 
@@ -884,7 +914,8 @@ def main() -> int:
     # Pinnacle (football-data) first: small, fast, most reliable. Saved before the exchange fetch.
     degraded: set[str] = set()
     providers = ((football_data, {"Pinnacle (football-data)", "Betfair Borsası (football-data)"}),
-                 (matchbook, {"Matchbook (borsa)"}), (the_odds_api, set()), (smarkets, {"Smarkets (borsa)"}))
+                 (matchbook, {"Matchbook (borsa)"}), (polymarket, {"Polymarket (borsa)"}),
+                 (the_odds_api, set()), (smarkets, {"Smarkets (borsa)"}))
     global _SMARKETS_RESERVE_S
     for fn, sources in providers:  # Smarkets last: it is the one trimmed by the time budget
         errors_before = len(LOG["errors"])

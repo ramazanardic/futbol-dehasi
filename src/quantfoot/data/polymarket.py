@@ -1,0 +1,700 @@
+"""Polymarket futbol piyasaları çekici (Gamma API + CLOB emir defteri + Data API).
+
+Ücretsiz, anahtarsız ve kotasız herkese açık uç noktalar:
+  * Gamma API (gamma-api.polymarket.com): aktif futbol ligleri (/sports) ve sayfalı maç etkinlikleri (/events)
+  * CLOB API  (clob.polymarket.com): toplu alış/satış emir defteri (/books), 1s/6s fiyat geçmişi (/prices-history)
+  * Data API  (data-api.polymarket.com): açık pozisyon / open interest (/oi)
+
+Çıktı, ``fetch_global_odds.py`` (``references.json``) ve ``nesine_uyari.py`` (``direct_fair``) ile birebir
+uyumlu referans satırları üretir. Kupa "turu geçer (To Advance / Qualify)" ve kadın futbolu piyasaları
+kesin olarak elenir; yalnızca likit (hacim ve spread kapısını geçen) 90 dakikalık pazarlar alınır.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+import re
+import time
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+import requests
+from requests.adapters import HTTPAdapter
+
+from quantfoot.data.fixture_scope import excluded
+
+GAMMA_API = "https://gamma-api.polymarket.com"
+CLOB_API = "https://clob.polymarket.com"
+DATA_API = "https://data-api.polymarket.com"
+SOURCE_LABEL = "Polymarket (borsa)"
+UA = {"User-Agent": "Mozilla/5.0 (QuantFoot research; contact via repository)"}
+
+MAX_SPREAD = 0.04            # alış-satış aralığı en çok %4 (Smarkets/Matchbook ile aynı kapı)
+MIN_VOLUME_USD = 5_000.0     # sığ/yanıltıcı piyasaları elemek için taban toplam hacim (USD)
+MIN_LIQUIDITY_USD = 1_500.0  # emir defteri taban likiditesi (USD)
+MAX_PAGES_PER_TAG = 5        # yoğun haftalarda soccer etiketi 100 etkinliği geçerse sayfalama sınırı
+DEFAULT_FALLBACK_TAGS: tuple[str, ...] = (
+    "soccer", "epl", "ucl", "laliga", "serie-a", "bundesliga", "ligue-1",
+    "mls", "europa-league", "conference-league", "fa-cup", "copa-del-rey",
+)
+
+_NON_90M_RE = re.compile(
+    r"\b(?:to advance|advance to|qualify|lift the trophy|win the (?:cup|title|league|tournament|championship)|"
+    r"(?:league|cup|tournament|championship)\s+winner|champion|relegat\w*|top\s*4|golden boot|penalty shootout|extra time|aggregate|next manager|transfer)\b",
+    re.I,
+)
+_VS_RE = re.compile(r"\s+(?:vs\.?|v\.?)\s+", re.I)
+_DRAW_RE = re.compile(r"\b(?:draw|tie|end in a draw)\b", re.I)
+_BTTS_RE = re.compile(r"\b(?:both teams to score|btts)\b", re.I)
+_FIRST_HALF_RE = re.compile(r"\b(?:1st half|first half|1h|half[- ]?time)\b", re.I)
+_SECOND_HALF_RE = re.compile(r"\b(?:2nd half|second half|2h)\b", re.I)
+_OU_RE = re.compile(r"\b(?:o/u|over/under|total goals?)\s*(\d+(?:\.\d+)?)\b", re.I)
+_CORNER_CARD_RE = re.compile(r"\b(?:corner|card|booking|yellow|red|shot|assist|scorer|goalscorer)\b", re.I)
+_SOCCER_SPORT_HINTS = (
+    "soccer", "football", "epl", "premier", "ucl", "champions", "europa", "conference",
+    "laliga", "la-liga", "serie", "bundesliga", "ligue", "mls", "eredivisie", "liga",
+    "copa", "cup", "efl", "championship", "brasileir", "libertadores", "sudamericana",
+)
+
+
+def _build_session(pool_size: int = 12) -> requests.Session:
+    sess = requests.Session()
+    sess.headers.update(UA)
+    adapter = HTTPAdapter(pool_connections=pool_size, pool_maxsize=pool_size)
+    sess.mount("https://", adapter)
+    sess.mount("http://", adapter)
+    return sess
+
+
+def _request_json(
+    session: requests.Session,
+    method: str,
+    url: str,
+    *,
+    params: Mapping[str, Any] | None = None,
+    json_body: Any = None,
+    timeout: tuple[float, float] | float = (6.0, 12.0),
+    retries: int = 2,
+    deadline: float | None = None,
+) -> Any:
+    """429/5xx için sınırlı yeniden denemeli güvenli JSON istemcisi."""
+    for attempt in range(retries + 1):
+        if deadline is not None and time.monotonic() >= deadline:
+            return None
+        try:
+            if method == "POST":
+                r = session.post(url, params=params, json=json_body, timeout=timeout)
+            else:
+                r = session.get(url, params=params, timeout=timeout)
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code in {429, 500, 502, 503, 504} and attempt < retries:
+                wait = min(2.0 * (attempt + 1), 5.0)
+                if deadline is None or time.monotonic() + wait < deadline:
+                    time.sleep(wait)
+                    continue
+            return None
+        except (requests.RequestException, ValueError):
+            if attempt < retries and (deadline is None or time.monotonic() + 1.5 < deadline):
+                time.sleep(1.0)
+                continue
+            return None
+    return None
+
+
+def _as_float(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        x = float(val)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def _as_list(val: Any) -> list[Any]:
+    if isinstance(val, list):
+        return val
+    if isinstance(val, str):
+        s = val.strip()
+        if s.startswith("["):
+            try:
+                parsed = json.loads(s)
+                if isinstance(parsed, list):
+                    return parsed
+            except ValueError:
+                return []
+    return []
+
+
+def _parse_iso(val: Any) -> dt.datetime | None:
+    if not val:
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(str(val).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo is not None else stamp.replace(tzinfo=dt.timezone.utc)
+
+
+def is_non_90m_market(text: str) -> bool:
+    """Kupa tur geçer, şampiyonluk, uzatma veya sezonluk uzun vadeli pazar mı?"""
+    return bool(_NON_90M_RE.search(text or ""))
+
+
+def parse_match_teams(title: str) -> tuple[str, str] | None:
+    """Etkinlik başlığından (ev, deplasman) takım adlarını çıkarır."""
+    clean = re.sub(r"\s*[-:|]\s*(?:more markets|exact score|props|player props).*$", "", (title or "").strip(), flags=re.I)
+    clean = re.sub(r"^(?:[A-Z0-9]{2,6}\s*:\s*)", "", clean).strip()
+    parts = _VS_RE.split(clean, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    home = re.sub(r"\s*\([^)]*\)\s*$", "", parts[0]).strip(" -:|?")
+    away = re.sub(r"\s*\([^)]*\)\s*$", "", parts[1]).strip(" -:|?")
+    if not home or not away or len(home) > 60 or len(away) > 60:
+        return None
+    return home, away
+
+
+def _norm_tok(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").casefold()).strip()
+
+
+def _team_matches(label: str, team: str) -> bool:
+    a, b = _norm_tok(label), _norm_tok(team)
+    if not a or not b:
+        return False
+    if b in a or a in b:
+        return True
+    stop = {"fc", "sc", "cf", "ac", "afc", "club", "will", "win", "the"}
+    ta = {t for t in a.split() if len(t) >= 3 and t not in stop}
+    tb = {t for t in b.split() if len(t) >= 3 and t not in stop}
+    return bool(ta and tb and len(ta & tb) >= max(1, min(len(ta), len(tb)) - 1))
+
+
+def _book_quote(
+    market: Mapping[str, Any],
+    books_by_token: Mapping[str, Mapping[str, Any]],
+    outcome_index: int = 0,
+) -> tuple[float, float, float, float, str | None] | None:
+    """Bir sonucun (orta olasılık, spread, alış derinliği USD, satış derinliği USD, token_id) bilgisini döner."""
+    token_ids = [str(t) for t in _as_list(market.get("clobTokenIds"))]
+    tok = token_ids[outcome_index] if outcome_index < len(token_ids) else None
+    bid: float | None = None
+    ask: float | None = None
+    bid_depth = 0.0
+    ask_depth = 0.0
+
+    if tok and tok in books_by_token:
+        book = books_by_token[tok]
+        bids = book.get("bids") or []
+        asks = book.get("asks") or []
+        valid_bids = [
+            (p, s or 0.0)
+            for b in bids if isinstance(b, Mapping)
+            for p, s in [(_as_float(b.get("price")), _as_float(b.get("size")))]
+            if p is not None and 0.0 < p < 1.0
+        ]
+        valid_asks = [
+            (p, s or 0.0)
+            for a in asks if isinstance(a, Mapping)
+            for p, s in [(_as_float(a.get("price")), _as_float(a.get("size")))]
+            if p is not None and 0.0 < p < 1.0
+        ]
+        if valid_bids:
+            bid = max(p for p, _ in valid_bids)
+            bid_depth = sum(p * s for p, s in valid_bids if p >= bid - 0.03)
+        if valid_asks:
+            ask = min(p for p, _ in valid_asks)
+            ask_depth = sum(p * s for p, s in valid_asks if p <= ask + 0.03)
+
+    if (bid is None or ask is None) and outcome_index == 0:
+        gb = _as_float(market.get("bestBid"))
+        ga = _as_float(market.get("bestAsk"))
+        if gb is not None and ga is not None and 0.0 < gb <= ga < 1.0:
+            bid, ask = gb, ga
+
+    if bid is None or ask is None or not (0.0 < bid <= ask < 1.0):
+        return None
+    spread = ask - bid
+    mid = 0.5 * (bid + ask)
+    if not (0.01 < mid < 0.99):
+        return None
+    return mid, spread, round(bid_depth, 2), round(ask_depth, 2), tok
+
+
+def _parse_binary_yes_no(
+    market: Mapping[str, Any],
+    books_by_token: Mapping[str, Mapping[str, Any]],
+    max_spread: float,
+) -> tuple[float, float, float, float, float, str | None] | None:
+    """İkili Evet/Hayır piyasasından (p_yes, p_no, max_spread, bid_depth, ask_depth, yes_tok) döner."""
+    outcomes = [str(o).strip() for o in _as_list(market.get("outcomes"))]
+    if len(outcomes) != 2:
+        return None
+    q0 = _book_quote(market, books_by_token, 0)
+    if q0 is None or q0[1] > max_spread:
+        return None
+    mid0, sp0, bd0, ad0, tok0 = q0
+    q1 = _book_quote(market, books_by_token, 1)
+    if q1 is not None and q1[1] <= max_spread:
+        tot = mid0 + q1[0]
+        if not (0.95 <= tot <= 1.05):
+            return None
+        return mid0 / tot, q1[0] / tot, max(sp0, q1[1]), bd0, ad0, tok0
+    return mid0, 1.0 - mid0, sp0, bd0, ad0, tok0
+
+
+def fetch_sports_tags(session: requests.Session, *, deadline: float | None = None) -> list[str]:
+    """Gamma /sports uç noktasından aktif tüm futbol lig etiketlerini dinamik olarak keşfeder."""
+    tags: list[str] = []
+    payload = _request_json(session, "GET", f"{GAMMA_API}/sports", timeout=(6.0, 12.0), retries=1, deadline=deadline)
+    rows = payload if isinstance(payload, list) else payload.get("data", []) if isinstance(payload, dict) else []
+    for row in rows:
+        if not isinstance(row, Mapping):
+            continue
+        sport = str(row.get("sport") or row.get("slug") or row.get("name") or "").casefold()
+        if any(h in sport for h in _SOCCER_SPORT_HINTS) and "american" not in sport and "nfl" not in sport:
+            raw_tags = row.get("tags")
+            if isinstance(raw_tags, str):
+                tags.extend(t.strip() for t in raw_tags.split(",") if t.strip())
+            elif isinstance(raw_tags, list):
+                tags.extend(str(t).strip() for t in raw_tags if str(t).strip())
+            if row.get("slug"):
+                tags.append(str(row["slug"]).strip())
+    seen: set[str] = set()
+    out: list[str] = []
+    for t in (*tags, *DEFAULT_FALLBACK_TAGS):
+        low = t.casefold()
+        if low and low not in seen:
+            seen.add(low)
+            out.append(t)
+    return out
+
+
+def _fetch_clob_books(
+    session: requests.Session,
+    token_ids: Sequence[str],
+    *,
+    deadline: float | None = None,
+) -> dict[str, dict[str, Any]]:
+    """CLOB /books uç noktasından toplu emir defteri (bid/ask derinliği) çeker."""
+    books: dict[str, dict[str, Any]] = {}
+    uniq = [t for t in dict.fromkeys(token_ids) if t]
+    for start in range(0, len(uniq), 50):
+        if deadline is not None and time.monotonic() >= deadline:
+            break
+        chunk = uniq[start : start + 50]
+        data = _request_json(
+            session, "POST", f"{CLOB_API}/books",
+            json_body=[{"token_id": t} for t in chunk],
+            timeout=(6.0, 12.0), retries=1, deadline=deadline,
+        )
+        if isinstance(data, list):
+            for item in data:
+                if isinstance(item, Mapping) and item.get("asset_id"):
+                    books[str(item["asset_id"])] = dict(item)
+    return books
+
+
+def fetch_open_interest(
+    session: requests.Session,
+    condition_ids: Sequence[str],
+    *,
+    deadline: float | None = None,
+) -> float | None:
+    """Data API /oi üzerinden bir maçın kilitli toplam açık pozisyonunu (USD) döner."""
+    total = 0.0
+    found = False
+    for cid in dict.fromkeys(c for c in condition_ids if c):
+        if deadline is not None and time.monotonic() >= deadline:
+            break
+        data = _request_json(session, "GET", f"{DATA_API}/oi", params={"market": cid}, timeout=(5.0, 8.0), retries=0, deadline=deadline)
+        items = data if isinstance(data, list) else [data] if isinstance(data, Mapping) else []
+        for it in items:
+            if isinstance(it, Mapping):
+                val = _as_float(it.get("value") or it.get("open_interest") or it.get("oi"))
+                if val is not None and val >= 0:
+                    total += val
+                    found = True
+    return round(total, 2) if found else None
+
+
+def fetch_price_history_deltas(
+    session: requests.Session,
+    token_id: str,
+    *,
+    now: dt.datetime | None = None,
+    deadline: float | None = None,
+) -> dict[str, float]:
+    """CLOB /prices-history üzerinden son 1 saat ve 6 saat olasılık kaymasını (steam) hesaplar."""
+    ref_now = now or dt.datetime.now(dt.timezone.utc)
+    data = _request_json(
+        session, "GET", f"{CLOB_API}/prices-history",
+        params={"market": token_id, "interval": "6h", "fidelity": 15},
+        timeout=(5.0, 8.0), retries=0, deadline=deadline,
+    )
+    hist = (data or {}).get("history") if isinstance(data, Mapping) else None
+    if not isinstance(hist, list):
+        return {}
+    pts: list[tuple[float, float]] = []
+    for pt in hist:
+        if isinstance(pt, Mapping):
+            ts, pr = _as_float(pt.get("t")), _as_float(pt.get("p"))
+            if ts is not None and pr is not None and 0.0 < pr < 1.0:
+                pts.append((ts, pr))
+    if len(pts) < 2:
+        return {}
+    pts.sort(key=lambda x: x[0])
+    latest_t, latest_p = pts[-1]
+    out: dict[str, float] = {}
+    for label, secs in (("delta_1h", 3600.0), ("delta_6h", 6 * 3600.0)):
+        target = latest_t - secs
+        anchor = min(pts, key=lambda x: abs(x[0] - target))
+        if abs(anchor[0] - target) <= secs * 0.6 and anchor[0] < latest_t:
+            out[label] = round(latest_p - anchor[1], 4)
+    if ref_now.timestamp() - latest_t > 3600.0:
+        out["stale_history"] = 1.0
+    return out
+
+
+def parse_event_to_reference(
+    event: Mapping[str, Any],
+    books_by_token: Mapping[str, Mapping[str, Any]],
+    *,
+    now: dt.datetime,
+    window_hours: float = 7 * 24.0,
+    max_spread: float = MAX_SPREAD,
+    min_volume_usd: float = MIN_VOLUME_USD,
+    min_liquidity_usd: float = MIN_LIQUIDITY_USD,
+) -> dict[str, Any] | None:
+    """Tek bir Polymarket futbol etkinliğini QuantFoot referans kaydına dönüştürür."""
+    title = str(event.get("title") or "").strip()
+    if not title or is_non_90m_market(title):
+        return None
+    teams = parse_match_teams(title)
+    if teams is None:
+        return None
+    home, away = teams
+    league = str(event.get("seriesSlug") or event.get("league") or event.get("ticker") or "").strip()
+    if excluded({"home": home, "away": away, "league": league}):
+        return None
+
+    ko = _parse_iso(event.get("startTime") or event.get("gameStartTime") or event.get("eventDate") or event.get("endDate"))
+    if ko is None or not (now < ko <= now + dt.timedelta(hours=window_hours)):
+        return None
+
+    vol = _as_float(event.get("volume")) or 0.0
+    liq = _as_float(event.get("liquidity")) or 0.0
+    if vol < min_volume_usd and liq < min_liquidity_usd:
+        return None
+
+    raw_markets = [m for m in (event.get("markets") or []) if isinstance(m, Mapping) and not m.get("closed")]
+    if not raw_markets:
+        return None
+
+    x12_probs: dict[str, float] = {}
+    x12_spreads: list[float] = []
+    x12_tokens: dict[str, str] = {}
+    x12_cids: list[str] = []
+    x12_depth_bid = 0.0
+    x12_depth_ask = 0.0
+    ou25: list[Any] | None = None
+    ou25_spread: float | None = None
+    direct_markets: dict[str, dict[str, float]] = {}
+    ht_probs: dict[str, float] = {}
+
+    for m in raw_markets:
+        qtext = str(m.get("question") or m.get("groupItemTitle") or "").strip()
+        gtitle = str(m.get("groupItemTitle") or "").strip()
+        if not qtext or is_non_90m_market(qtext) or _CORNER_CARD_RE.search(qtext):
+            continue
+        m_vol = _as_float(m.get("volumeNum") or m.get("volume")) or 0.0
+        m_liq = _as_float(m.get("liquidityNum") or m.get("liquidity")) or 0.0
+        if m_vol < min_volume_usd * 0.25 and m_liq < min_liquidity_usd * 0.25 and vol < min_volume_usd:
+            continue
+
+        is_1h = bool(_FIRST_HALF_RE.search(qtext))
+        is_2h = bool(_SECOND_HALF_RE.search(qtext))
+        ou_match = _OU_RE.search(qtext)
+
+        if ou_match and not is_2h:
+            line_str = f"{float(ou_match.group(1)):g}"
+            parsed = _parse_binary_yes_no(m, books_by_token, max_spread)
+            if parsed is not None:
+                outcomes = [str(o).strip().casefold() for o in _as_list(m.get("outcomes"))]
+                p0, p1, sp = parsed[0], parsed[1], parsed[2]
+                p_over, p_under = (p1, p0) if (outcomes and "under" in outcomes[0]) else (p0, p1)
+                if not is_1h and line_str == "2.5":
+                    ou25 = [2.5, [round(1.0 / p_over, 4), round(1.0 / p_under, 4)]]
+                    ou25_spread = round(sp, 4)
+                elif not is_1h and line_str in {"1.5", "3.5", "4.5"}:
+                    direct_markets[f"Over/Under {line_str}"] = {"OVER|Over": round(p_over, 4), "UNDER|Under": round(p_under, 4)}
+                elif is_1h and line_str in {"0.5", "1.5", "2.5"}:
+                    direct_markets[f"First Half Over/Under {line_str}"] = {"OVER|Over": round(p_over, 4), "UNDER|Under": round(p_under, 4)}
+            continue
+
+        if _BTTS_RE.search(qtext):
+            parsed = _parse_binary_yes_no(m, books_by_token, max_spread)
+            if parsed is not None:
+                p_yes, p_no = parsed[0], parsed[1]
+                if is_1h:
+                    direct_markets["Both Teams to Score in First Half"] = {"YES|Yes": round(p_yes, 4), "NO|No": round(p_no, 4)}
+                elif is_2h:
+                    direct_markets["Both Teams to Score in Second Half"] = {"YES|Yes": round(p_yes, 4), "NO|No": round(p_no, 4)}
+                else:
+                    direct_markets["Both Teams to Score"] = {"YES|Yes": round(p_yes, 4), "NO|No": round(p_no, 4)}
+            continue
+
+        label_src = gtitle or qtext
+        if is_2h:
+            continue
+        parsed = _parse_binary_yes_no(m, books_by_token, max_spread)
+        if parsed is None:
+            continue
+        p_yes, _, sp, bd, ad, tok = parsed
+        target = ht_probs if is_1h else x12_probs
+        if _DRAW_RE.search(label_src):
+            slot = "DRAW"
+        elif _team_matches(label_src, home) and not _team_matches(label_src, away):
+            slot = "HOME"
+        elif _team_matches(label_src, away) and not _team_matches(label_src, home):
+            slot = "AWAY"
+        else:
+            continue
+        target[slot] = p_yes
+        if not is_1h:
+            x12_spreads.append(sp)
+            x12_depth_bid += bd
+            x12_depth_ask += ad
+            if tok:
+                x12_tokens[slot] = tok
+            if m.get("conditionId"):
+                x12_cids.append(str(m["conditionId"]))
+
+    if {"HOME", "DRAW", "AWAY"} != set(x12_probs):
+        return None
+    s_x12 = x12_probs["HOME"] + x12_probs["DRAW"] + x12_probs["AWAY"]
+    if not (0.95 <= s_x12 <= 1.05):
+        return None
+
+    if {"HOME", "DRAW", "AWAY"} == set(ht_probs):
+        s_ht = ht_probs["HOME"] + ht_probs["DRAW"] + ht_probs["AWAY"]
+        if 0.95 <= s_ht <= 1.05:
+            direct_markets["Half-Time Result"] = {
+                f"HOME|{home}": round(ht_probs["HOME"] / s_ht, 4),
+                "DRAW|Draw": round(ht_probs["DRAW"] / s_ht, 4),
+                f"AWAY|{away}": round(ht_probs["AWAY"] / s_ht, 4),
+            }
+
+    slug = str(event.get("slug") or "").strip()
+    rec: dict[str, Any] = {
+        "source": SOURCE_LABEL,
+        "league": league or None,
+        "home": home,
+        "away": away,
+        "kickoff_utc": ko.isoformat(timespec="seconds"),
+        "x12": [round(s_x12 / x12_probs[k], 4) for k in ("HOME", "DRAW", "AWAY")],
+        "x12_spread": round(max(x12_spreads), 4) if x12_spreads else None,
+        "ou": ou25,
+        "fetched_utc": now.isoformat(timespec="seconds"),
+        "polymarket_meta": {
+            "event_slug": slug or None,
+            "url": f"https://polymarket.com/event/{slug}" if slug else None,
+            "volume_usd": round(vol, 2),
+            "volume_24h_usd": round(_as_float(event.get("volume24hr")) or 0.0, 2),
+            "liquidity_usd": round(liq, 2),
+            "bid_depth_usd": round(x12_depth_bid, 2),
+            "ask_depth_usd": round(x12_depth_ask, 2),
+            "tokens": x12_tokens,
+            "condition_ids": x12_cids,
+        },
+    }
+    if ou25_spread is not None:
+        rec["ou_spread"] = ou25_spread
+    if direct_markets:
+        rec["markets"] = direct_markets
+    return rec
+
+
+def fetch_polymarket_references(
+    *,
+    window_hours: float = 7 * 24.0,
+    max_spread: float = MAX_SPREAD,
+    min_volume_usd: float = MIN_VOLUME_USD,
+    min_liquidity_usd: float = MIN_LIQUIDITY_USD,
+    include_history: bool = False,
+    include_oi: bool = False,
+    max_history_events: int = 25,
+    time_budget_s: float = 45.0,
+    session: requests.Session | None = None,
+    now: dt.datetime | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Aktif tüm futbol liglerinden sayfalı olarak likit 90 dk Polymarket referanslarını çeker."""
+    sess = session or _build_session()
+    ref_now = now or dt.datetime.now(dt.timezone.utc)
+    deadline = time.monotonic() + max(5.0, float(time_budget_s))
+    meta_log: dict[str, Any] = {"tags_checked": 0, "pages_fetched": 0, "events_raw": 0, "references": 0, "errors": []}
+
+    tags = fetch_sports_tags(sess, deadline=deadline - 12.0)
+    events_by_id: dict[str, dict[str, Any]] = {}
+    for tag in tags:
+        if time.monotonic() >= deadline - 10.0:
+            break
+        meta_log["tags_checked"] += 1
+        max_pages = MAX_PAGES_PER_TAG if tag.casefold() == "soccer" else 2
+        for page in range(max_pages):
+            if time.monotonic() >= deadline - 10.0:
+                break
+            batch = _request_json(
+                sess, "GET", f"{GAMMA_API}/events",
+                params={"active": "true", "closed": "false", "tag_slug": tag, "limit": 100, "offset": page * 100},
+                timeout=(6.0, 12.0), retries=1, deadline=deadline - 10.0,
+            )
+            meta_log["pages_fetched"] += 1
+            if not isinstance(batch, list) or not batch:
+                break
+            for ev in batch:
+                if isinstance(ev, Mapping) and ev.get("id") is not None:
+                    events_by_id[str(ev["id"])] = dict(ev)
+            if len(batch) < 100:
+                break
+
+    events = list(events_by_id.values())
+    meta_log["events_raw"] = len(events)
+
+    by_base_slug: dict[str, dict[str, Any]] = {}
+    extras: list[tuple[str, dict[str, Any]]] = []
+    for ev in events:
+        slug = str(ev.get("slug") or "")
+        if slug.endswith("-more-markets"):
+            extras.append((slug[: -len("-more-markets")], ev))
+        elif slug:
+            by_base_slug[slug] = ev
+    for base_slug, extra_ev in extras:
+        parent = by_base_slug.get(base_slug)
+        if parent is not None:
+            parent_mkts = list(parent.get("markets") or [])
+            parent_mkts.extend(extra_ev.get("markets") or [])
+            parent["markets"] = parent_mkts
+
+    candidate_events: list[dict[str, Any]] = []
+    token_ids: list[str] = []
+    horizon = ref_now + dt.timedelta(hours=window_hours)
+    for ev in by_base_slug.values():
+        title = str(ev.get("title") or "")
+        if is_non_90m_market(title) or parse_match_teams(title) is None:
+            continue
+        ko = _parse_iso(ev.get("startTime") or ev.get("gameStartTime") or ev.get("eventDate") or ev.get("endDate"))
+        if ko is None or not (ref_now < ko <= horizon):
+            continue
+        candidate_events.append(ev)
+        for m in ev.get("markets") or []:
+            if isinstance(m, Mapping) and not m.get("closed"):
+                token_ids.extend(str(t) for t in _as_list(m.get("clobTokenIds")))
+
+    books = _fetch_clob_books(sess, token_ids, deadline=deadline - 5.0)
+    refs: list[dict[str, Any]] = []
+    for ev in candidate_events:
+        rec = parse_event_to_reference(
+            ev, books, now=ref_now, window_hours=window_hours,
+            max_spread=max_spread, min_volume_usd=min_volume_usd, min_liquidity_usd=min_liquidity_usd,
+        )
+        if rec is not None:
+            refs.append(rec)
+
+    if (include_history or include_oi) and refs:
+        refs.sort(key=lambda r: float((r.get("polymarket_meta") or {}).get("volume_usd") or 0.0), reverse=True)
+        for rec in refs[:max_history_events]:
+            if time.monotonic() >= deadline:
+                break
+            pm = rec["polymarket_meta"]
+            if include_history:
+                steam: dict[str, dict[str, float]] = {}
+                for side, tok in (pm.get("tokens") or {}).items():
+                    if time.monotonic() >= deadline:
+                        break
+                    deltas = fetch_price_history_deltas(sess, str(tok), now=ref_now, deadline=deadline)
+                    if deltas:
+                        steam[side] = deltas
+                if steam:
+                    pm["steam"] = steam
+            if include_oi and pm.get("condition_ids"):
+                oi = fetch_open_interest(sess, pm["condition_ids"], deadline=deadline)
+                if oi is not None:
+                    pm["open_interest_usd"] = oi
+
+    meta_log["references"] = len(refs)
+    return refs, meta_log
+
+
+def _bucket_15m(ts: dt.datetime) -> str:
+    minute = (ts.minute // 15) * 15
+    return ts.replace(minute=minute, second=0, microsecond=0).isoformat(timespec="minutes")
+
+
+def append_shadow_snapshot(
+    refs: Sequence[Mapping[str, Any]],
+    *,
+    ledger_root: Path,
+    now: dt.datetime | None = None,
+) -> Path | None:
+    """Polymarket gölge kalibrasyon kaydını 15 dk tekilleştirmeli olarak polymarket_golge.jsonl'a ekler."""
+    if not refs:
+        return None
+    ref_now = now or dt.datetime.now(dt.timezone.utc)
+    month_dir = Path(ledger_root) / ref_now.strftime("%Y-%m")
+    month_dir.mkdir(parents=True, exist_ok=True)
+    out_path = month_dir / "polymarket_golge.jsonl"
+    bucket = _bucket_15m(ref_now)
+
+    existing_keys: set[tuple[str, str, str, str]] = set()
+    if out_path.exists():
+        try:
+            for line in out_path.read_text(encoding="utf-8").splitlines()[-500:]:
+                if not line.strip():
+                    continue
+                prev = json.loads(line)
+                existing_keys.add((
+                    str(prev.get("bucket_15m") or ""),
+                    str(prev.get("kickoff_utc") or ""),
+                    str(prev.get("home") or ""),
+                    str(prev.get("away") or ""),
+                ))
+        except (OSError, ValueError):
+            pass
+
+    new_lines: list[str] = []
+    for r in refs:
+        key = (bucket, str(r.get("kickoff_utc") or ""), str(r.get("home") or ""), str(r.get("away") or ""))
+        if key in existing_keys:
+            continue
+        existing_keys.add(key)
+        x12 = r.get("x12") or []
+        probs = [round(1.0 / float(o), 4) for o in x12] if len(x12) == 3 else None
+        meta = r.get("polymarket_meta") or {}
+        row = {
+            "kayit_utc": ref_now.isoformat(timespec="seconds"),
+            "bucket_15m": bucket,
+            "kickoff_utc": r.get("kickoff_utc"),
+            "league": r.get("league"),
+            "home": r.get("home"),
+            "away": r.get("away"),
+            "x12": x12,
+            "x12_p": probs,
+            "x12_spread": r.get("x12_spread"),
+            "ou": r.get("ou"),
+            "markets": sorted((r.get("markets") or {}).keys()),
+            "volume_usd": meta.get("volume_usd"),
+            "liquidity_usd": meta.get("liquidity_usd"),
+            "open_interest_usd": meta.get("open_interest_usd"),
+            "steam": meta.get("steam"),
+            "url": meta.get("url"),
+        }
+        new_lines.append(json.dumps(row, ensure_ascii=False))
+    if new_lines:
+        with out_path.open("a", encoding="utf-8") as fd:
+            fd.write("\n".join(new_lines) + "\n")
+    return out_path

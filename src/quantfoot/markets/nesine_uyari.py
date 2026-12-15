@@ -385,6 +385,17 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
         if steam:
             item["steam_delta"] = steam["steam_delta"]
             item["steam_lag_signal"] = steam["steam_lag_signal"]
+        pm_ref = next((ref for _p, src, ref in fairs if _provider(src) == "polymarket"), None)
+        if isinstance(pm_ref, Mapping):
+            pm_meta = pm_ref.get("polymarket_meta") or {}
+            if pm_meta.get("volume_usd"):
+                item["polymarket_volume_usd"] = float(pm_meta["volume_usd"])
+            side_map = {"MS 1": "HOME", "MS X": "DRAW", "MS 2": "AWAY"}
+            side = side_map.get(str(sel).strip().upper())
+            if side:
+                d1h = ((pm_meta.get("steam") or {}).get(side) or {}).get("delta_1h")
+                if isinstance(d1h, (int, float)) and not isinstance(d1h, bool) and -1.0 <= d1h <= 1.0:
+                    item["polymarket_steam_1h"] = round(float(d1h), 4)
         out.append(item)
     out.sort(key=lambda r: -r["ev"])
     out = bm.miktar_ekle(out)
@@ -429,6 +440,14 @@ def mesaj(row: Mapping[str, Any], now: dt.datetime, bahset: str | None = None, *
     if row.get("steam_lag_signal"):
         delta_pct = f"+%{100 * float(row.get('steam_delta') or 0.0):.1f}".replace(".", ",")
         lines.append(f"- Piyasa hareketi (steam): {delta_pct} keskin olasılıkta artış (önceki gözleme göre)")
+    if row.get("polymarket_volume_usd") or "polymarket_steam_1h" in row:
+        pm_parts = []
+        if row.get("polymarket_volume_usd"):
+            pm_parts.append(f"hacim ${float(row['polymarket_volume_usd']):,.0f}")
+        if "polymarket_steam_1h" in row:
+            s1h = float(row["polymarket_steam_1h"])
+            pm_parts.append(f"1s steam {'+' if s1h >= 0 else '-'}%{abs(100 * s1h):.1f}".replace(".", ","))
+        lines.append(f"- Polymarket: {' · '.join(pm_parts)}")
     if row.get("kaynak_kalite") == "tek_borsa_fiyati":
         lines.append("- Kaynak notu: Tek borsa kaynağı (Pinnacle veya ikinci borsa onayı yok; dikkatli değerlendir).")
     if float(row["ev"]) >= SUPHE_EV:

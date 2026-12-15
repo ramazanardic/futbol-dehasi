@@ -85,6 +85,7 @@ jobs:
                 gonderildi=0
                 for i in 1 2 3 4; do
                   git add data/global_odds/latest/{references,fetch_log}.json
+                  git add data/ileri_kayit/*/polymarket_golge.jsonl 2>/dev/null || true
                   if git diff --cached --quiet; then
                     echo "yeni fiyat yok"
                     gonderildi=1

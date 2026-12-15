@@ -106,13 +106,14 @@ def telegram(text: str, token: str, chat_id: str, session=None) -> None:
 
 # ------------------------------------------------------------------------------------------------ veri
 def taze_fiyatlar(pencere_h: float, *, direct_hours: float = 0.0) -> tuple[list[dict], list[str]]:
-    """Smarkets + Matchbook'tan pencere içindeki maçların MS ve 2,5 fiyatı (``direct_hours > 0`` ise ek pazarlar)."""
+    """Smarkets + Matchbook + Polymarket'ten pencere içindeki maçların taze fiyatları."""
     import fetch_global_odds as fga
 
     fga.DEADLINE = time.monotonic() + 5 * 60
     refs, errors = [], []
     for name, fn in (("smarkets", lambda: fga.smarkets(window_hours=pencere_h, direct_hours=direct_hours)),
-                     ("matchbook", lambda: fga.matchbook(window_hours=pencere_h))):
+                     ("matchbook", lambda: fga.matchbook(window_hours=pencere_h)),
+                     ("polymarket", lambda: fga.polymarket(window_hours=pencere_h, include_history=True))):
         try:
             refs += fn()
         except Exception as exc:  # noqa: BLE001 - bir borsa düşerse öbürüyle sürer

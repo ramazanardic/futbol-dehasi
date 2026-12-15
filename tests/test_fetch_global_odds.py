@@ -35,6 +35,7 @@ def quote(**kwargs):
 def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(fgo, "OUT", tmp_path)
     monkeypatch.setattr(fgo, "LOG", {"counts": {}, "errors": [], "samples": {}})
+    monkeypatch.setattr(fgo, "polymarket", lambda **_: [])
     monkeypatch.delenv("THE_ODDS_API_KEY", raising=False)
     monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py"])
     return tmp_path

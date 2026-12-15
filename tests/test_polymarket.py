@@ -1,0 +1,138 @@
+"""Polymarket futbol çekicisi, 90 dk filtresi, ek pazarlar, steam ve consensus testleri."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+from quantfoot.data.polymarket import (
+    append_shadow_snapshot,
+    is_non_90m_market,
+    parse_event_to_reference,
+    parse_match_teams,
+)
+from quantfoot.markets.nesine_uyari import direct_fair, mesaj
+from quantfoot.models.consensus_engine import SourceQuote, _provider, liquidity_weighted_consensus
+
+
+def _sample_event(*, title: str = "Arsenal vs Chelsea", league: str = "epl", volume: float = 120_000.0) -> tuple[dict, dict]:
+    ko = (dt.datetime(2026, 12, 16, 19, 0, tzinfo=dt.timezone.utc)).isoformat()
+    ev = {
+        "id": "ev-1",
+        "slug": "epl-arsenal-vs-chelsea-2026-12-16",
+        "title": title,
+        "seriesSlug": league,
+        "startTime": ko,
+        "volume": volume,
+        "volume24hr": 45_000.0,
+        "liquidity": 25_000.0,
+        "markets": [
+            {"question": "Will Arsenal win?", "groupItemTitle": "Arsenal", "conditionId": "cid-h",
+             "outcomes": '["Yes","No"]', "clobTokenIds": '["tok-h-y","tok-h-n"]', "volume": 50_000},
+            {"question": "Will Arsenal vs Chelsea end in a draw?", "groupItemTitle": "Draw", "conditionId": "cid-d",
+             "outcomes": '["Yes","No"]', "clobTokenIds": '["tok-d-y","tok-d-n"]', "volume": 30_000},
+            {"question": "Will Chelsea win?", "groupItemTitle": "Chelsea", "conditionId": "cid-a",
+             "outcomes": '["Yes","No"]', "clobTokenIds": '["tok-a-y","tok-a-n"]', "volume": 40_000},
+            {"question": "Arsenal vs Chelsea: O/U 2.5", "outcomes": '["Over","Under"]',
+             "clobTokenIds": '["tok-ou25-o","tok-ou25-u"]', "volume": 20_000},
+            {"question": "Arsenal vs Chelsea: Both Teams to Score", "outcomes": '["Yes","No"]',
+             "clobTokenIds": '["tok-btts-y","tok-btts-n"]', "volume": 15_000},
+            {"question": "Arsenal vs Chelsea: Over/Under 3.5", "outcomes": '["Over","Under"]',
+             "clobTokenIds": '["tok-ou35-o","tok-ou35-u"]', "volume": 10_000},
+            {"question": "Will Arsenal advance to semi-finals?", "outcomes": '["Yes","No"]',
+             "clobTokenIds": '["tok-adv-y","tok-adv-n"]', "volume": 80_000},
+        ],
+    }
+    books = {
+        "tok-h-y": {"bids": [{"price": "0.51", "size": "5000"}], "asks": [{"price": "0.53", "size": "5000"}]},
+        "tok-d-y": {"bids": [{"price": "0.24", "size": "4000"}], "asks": [{"price": "0.26", "size": "4000"}]},
+        "tok-a-y": {"bids": [{"price": "0.22", "size": "4000"}], "asks": [{"price": "0.24", "size": "4000"}]},
+        "tok-ou25-o": {"bids": [{"price": "0.57", "size": "3000"}], "asks": [{"price": "0.59", "size": "3000"}]},
+        "tok-ou25-u": {"bids": [{"price": "0.41", "size": "3000"}], "asks": [{"price": "0.43", "size": "3000"}]},
+        "tok-btts-y": {"bids": [{"price": "0.54", "size": "2000"}], "asks": [{"price": "0.56", "size": "2000"}]},
+        "tok-btts-n": {"bids": [{"price": "0.44", "size": "2000"}], "asks": [{"price": "0.46", "size": "2000"}]},
+        "tok-ou35-o": {"bids": [{"price": "0.33", "size": "1500"}], "asks": [{"price": "0.35", "size": "1500"}]},
+        "tok-ou35-u": {"bids": [{"price": "0.65", "size": "1500"}], "asks": [{"price": "0.67", "size": "1500"}]},
+    }
+    return ev, books
+
+
+def test_parse_match_teams_and_non_90m_guard():
+    assert parse_match_teams("EPL: Arsenal vs. Chelsea") == ("Arsenal", "Chelsea")
+    assert parse_match_teams("Real Madrid vs Barcelona - More Markets") == ("Real Madrid", "Barcelona")
+    assert is_non_90m_market("Will Real Madrid advance to the Final?")
+    assert is_non_90m_market("Premier League Winner 2026-27")
+    assert not is_non_90m_market("Arsenal vs Chelsea")
+
+
+def test_parse_event_extracts_1x2_ou25_and_direct_fair_markets():
+    now = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event()
+    ref = parse_event_to_reference(ev, books, now=now)
+    assert ref is not None
+    assert ref["source"] == "Polymarket (borsa)"
+    assert len(ref["x12"]) == 3
+    assert abs(sum(1.0 / o for o in ref["x12"]) - 1.0) < 0.005
+    assert ref["x12_spread"] == 0.02
+    assert ref["ou"] is not None and ref["ou"][0] == 2.5
+    assert ref["polymarket_meta"]["volume_usd"] == 120_000.0
+    assert ref["polymarket_meta"]["condition_ids"] == ["cid-h", "cid-d", "cid-a"]
+
+    df = direct_fair(ref)
+    assert "KG Var" in df and "KG Yok" in df
+    assert "3.5 Üst" in df and "3.5 Alt" in df
+    assert abs(df["KG Var"] - 0.55) < 0.01
+
+
+def test_rejects_womens_illiquid_and_wide_spread():
+    now = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
+    ev_w, books = _sample_event(title="Arsenal Women vs Chelsea Women")
+    assert parse_event_to_reference(ev_w, books, now=now) is None
+
+    ev_low, _ = _sample_event(volume=500.0)
+    ev_low["liquidity"] = 100.0
+    assert parse_event_to_reference(ev_low, books, now=now) is None
+
+    ev_wide, books_wide = _sample_event()
+    books_wide["tok-h-y"] = {"bids": [{"price": "0.45", "size": "500"}], "asks": [{"price": "0.55", "size": "500"}]}
+    assert parse_event_to_reference(ev_wide, books_wide, now=now) is None
+
+
+def test_consensus_engine_recognizes_polymarket_as_secondary_exchange():
+    assert _provider("Polymarket (borsa)") == "polymarket"
+    res = liquidity_weighted_consensus([
+        SourceQuote(source="Matchbook (borsa)", odds=(1.92, 3.85, 4.35), age_hours=0.2, spread=0.02),
+        SourceQuote(source="Polymarket (borsa)", odds=(1.94, 3.80, 4.30), age_hours=0.1, spread=0.02),
+    ])
+    assert res.usable_for_betting is True
+    assert res.reason == "coklu_borsa_konsensus"
+    assert set(res.sources_used) == {"Matchbook (borsa)", "Polymarket (borsa)"}
+
+
+def test_append_shadow_snapshot_deduplicates_within_15m_bucket(tmp_path: Path):
+    now = dt.datetime(2026, 12, 16, 12, 5, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event()
+    ref = parse_event_to_reference(ev, books, now=now)
+    assert ref is not None
+    out1 = append_shadow_snapshot([ref], ledger_root=tmp_path, now=now)
+    out2 = append_shadow_snapshot([ref], ledger_root=tmp_path, now=now + dt.timedelta(minutes=5))
+    assert out1 is not None and out1 == out2
+    lines = out1.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1
+    row = json.loads(lines[0])
+    assert row["home"] == "Arsenal" and row["volume_usd"] == 120_000.0
+
+
+def test_nesine_uyari_mesaj_includes_polymarket_telemetry():
+    now = dt.datetime(2026, 12, 16, 15, 0, tzinfo=dt.timezone.utc)
+    txt = mesaj({
+        "home": "Arsenal", "away": "Chelsea", "league": "EPL", "code": "123",
+        "kickoff_utc": "2026-12-16T19:00:00+00:00", "selection": "MS 1",
+        "nesine_odds": 2.05, "fair_odds": 1.92, "ev": 0.068,
+        "sharp_source": "Matchbook (borsa) + Polymarket (borsa)",
+        "kaynak_kalite": "coklu_borsa_konsensus", "miktar_pay": 0.01,
+        "polymarket_volume_usd": 120_000.0, "polymarket_steam_1h": 0.038,
+    }, now)
+    assert "Polymarket: hacim $120,000" in txt
+    assert "1s steam +%3,8" in txt
