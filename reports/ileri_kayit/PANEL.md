@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T12:24:42+00:00.
-Maç öncesi tahmin 707, doğrulanmış sonuç 615.
+Son kayıt turu (UTC) 2026-12-15T12:39:59+00:00.
+Maç öncesi tahmin 708, doğrulanmış sonuç 615.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-15 | Colchester United U21 – Coventry City U21 | MS 1 | 3.04 | 4.47 | +47.04% |
+| 2026-12-15 | Colchester United U21 – Coventry City U21 | MS 1 | 3.04 | 5.44 | +78.95% |
+| 2026-12-15 | Colchester United U21 – Coventry City U21 | 2Y 1 | 2.98 | 4.50 | +51.01% |
 | 2026-12-15 | Colchester United U21 – Coventry City U21 | Hnd(+1) 1 | 1.72 | 2.26 | +31.40% |
-| 2026-12-15 | Colchester United U21 – Coventry City U21 | 2Y 1 | 2.98 | 3.91 | +31.21% |
+| 2026-12-15 | Colchester United U21 – Coventry City U21 | Dep 2.5 Alt | 1.53 | 2.01 | +31.37% |
+| 2026-12-15 | Colchester United U21 – Coventry City U21 | MS X | 4.06 | 5.20 | +28.08% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 5-1 | 86.00 | 110.00 | +27.91% |
+| 2026-12-15 | Colchester United U21 – Coventry City U21 | Ev 1.5 Üst | 1.52 | 1.92 | +26.32% |
+| 2026-12-15 | Fleetwood Town U21 – Sheffield United U21 | Hnd(+1) 2 | 2.74 | 3.43 | +25.18% |
 | 2026-12-15 | Colchester United U21 – Coventry City U21 | Hnd(+1) 2 | 2.16 | 1.65 | -23.61% |
-| 2026-12-15 | Al-Hazem Saudi Club – Al-Qadisiyah | MS 1 + 3.5 Üst | 16.80 | 13.30 | -20.83% |
-| 2026-12-15 | Colchester United U21 – Coventry City U21 | Dep 2.5 Alt | 1.53 | 1.84 | +20.26% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-0 | 44.50 | 53.00 | +19.10% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-2 | 40.50 | 48.00 | +18.52% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-1 | 30.00 | 35.50 | +18.33% |
+| 2026-12-15 | Colchester United U21 – Coventry City U21 | MS 2 | 1.49 | 1.15 | -22.82% |
