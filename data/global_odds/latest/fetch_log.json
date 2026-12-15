@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T14:09:11+00:00",
+ "started_utc": "2026-12-15T14:39:12+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 36,
-  "smarkets_markets": 3437,
-  "smarkets_contracts": 3950,
-  "smarkets_markets_illiquid": 848,
-  "smarkets_references": 29,
-  "matchbook_events": 149,
+  "smarkets_markets": 3438,
+  "smarkets_contracts": 3952,
+  "smarkets_markets_illiquid": 812,
+  "smarkets_references": 30,
+  "matchbook_events": 147,
   "matchbook_references": 29,
-  "references_total": 496,
-  "usable_refreshed": 58
+  "references_total": 497,
+  "usable_refreshed": 59
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45497071",
    "inplay_enabled": true,
-   "modified": "2026-12-15T14:04:55.477770Z",
+   "modified": "2026-12-15T14:37:57.330002Z",
    "name": "Al Hazm vs Al-Qadisiyah",
    "parent_id": "25349331",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -120,6 +120,7 @@
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 12,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 11,
    "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 11,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 11,
    "WIN_MARGIN | Winning margin": 11,
    "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 11,
    "WHICH_TEAM_TO_SCORE | Which team to score": 11,
@@ -127,12 +128,11 @@
    "NEXT_TEAM_TO_SCORE | Team to score first goal": 11,
    "CORNER_RANGE | Total corners in range": 11,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 11,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 10,
    "TO_QUALIFY | To qualify": 9,
-   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 8,
    "FIRST_GOALSCORER | First goalscorer": 7,
    "LAST_GOALSCORER | Last goalscorer": 7,
    "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 7,
+   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 7,
    "METHOD_OF_QUALIFICATION | Method of qualification": 7,
    "PLAYER_ANYTIME_ASSISTS | Anytime assists": 6
   },
@@ -157,26 +157,38 @@
    "481606885": {
     "bids": [
      {
-      "price": 8621,
-      "quantity": 42994413
+      "price": 8547,
+      "quantity": 26074386
      },
      {
       "price": 8403,
-      "quantity": 9118263
+      "quantity": 16857700
+     },
+     {
+      "price": 8333,
+      "quantity": 700857
      }
     ],
     "offers": [
      {
+      "price": 8621,
+      "quantity": 12968107
+     },
+     {
       "price": 8696,
-      "quantity": 5488812
+      "quantity": 332325324
      },
      {
       "price": 8772,
-      "quantity": 356740152
+      "quantity": 34406700
+     },
+     {
+      "price": 8850,
+      "quantity": 5052774
      },
      {
       "price": 8929,
-      "quantity": 6288528
+      "quantity": 892933
      }
     ]
    }
@@ -993,7 +1005,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 433,
+   "handicap | Handicap": 434,
    "total | Total": 232,
    "total | 1st Half Total": 87,
    "one_x_two | Match Odds": 29,
@@ -1013,6 +1025,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T14:09:19+00:00",
+ "finished_utc": "2026-12-15T14:39:20+00:00",
  "refresh_status": "published"
 }
