@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-15T01:22:58+00:00",
+ "started_utc": "2026-12-15T01:52:59+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 2,
   "smarkets_markets": 193,
   "smarkets_contracts": 222,
-  "smarkets_markets_illiquid": 52,
+  "smarkets_markets_illiquid": 51,
   "smarkets_references": 1,
   "matchbook_events": 142,
   "matchbook_references": 1,
@@ -157,34 +157,38 @@
    "502263942": {
     "bids": [
      {
-      "price": 4167,
-      "quantity": 1333554
+      "price": 4132,
+      "quantity": 93156
      },
      {
-      "price": 4132,
-      "quantity": 322133
+      "price": 4098,
+      "quantity": 127746
+     },
+     {
+      "price": 4065,
+      "quantity": 12278862
      },
      {
       "price": 4032,
       "quantity": 10039500
      },
      {
-      "price": 3968,
-      "quantity": 2520161
+      "price": 4000,
+      "quantity": 2500000
      }
     ],
     "offers": [
      {
       "price": 4310,
-      "quantity": 399685
+      "quantity": 3942389
      },
      {
       "price": 4348,
-      "quantity": 10653570
+      "quantity": 7115000
      },
      {
-      "price": 4425,
-      "quantity": 1793722
+      "price": 4386,
+      "quantity": 1781261
      }
     ]
    }
@@ -1041,6 +1045,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T01:23:01+00:00",
+ "finished_utc": "2026-12-15T01:53:02+00:00",
  "refresh_status": "published"
 }

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T01:23:01+00:00",
+ "generated_utc": "2026-12-15T01:53:02+00:00",
  "full_utc": "2026-12-14T22:01:47+00:00",
  "references": [
   {
@@ -11731,9 +11731,9 @@
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-15T08:30:00.000Z",
    "x12": [
-    2.3494,
-    3.8928,
-    3.1499
+    2.3761,
+    3.9685,
+    3.0566
    ],
    "ou": [
     2.5,
@@ -11742,8 +11742,8 @@
      2.5989
     ]
    ],
-   "fetched_utc": "2026-12-15T01:22:59+00:00",
-   "x12_spread": -0.005,
+   "fetched_utc": "2026-12-15T01:53:00+00:00",
+   "x12_spread": -0.0159,
    "ou_spread": -0.0189
   },
   {
@@ -14079,23 +14079,34 @@
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-15T08:30:00Z",
    "x12": [
-    2.3554,
-    3.9649,
-    3.0937
+    2.3728,
+    3.9776,
+    3.0568
    ],
    "ou": [
     2.5,
     [
-     1.6277,
-     2.5932
+     1.624,
+     2.6026
     ]
    ],
-   "fetched_utc": "2026-12-15T01:22:58+00:00",
-   "x12_spread": 0.0158,
+   "fetched_utc": "2026-12-15T01:52:59+00:00",
+   "x12_spread": 0.0203,
    "markets": {
     "Both teams to score": {
      "YES|Yes": 0.6374,
      "NO|No": 0.3626
+    },
+    "Half-time/full-time": {
+     "HOME_HOME|Adelaide United / Adelaide United": 0.2423,
+     "HOME_AWAY|Adelaide United / Brisbane Roar": 0.031,
+     "HOME_DRAW|Adelaide United / Draw": 0.0632,
+     "AWAY_HOME|Brisbane Roar / Adelaide United": 0.0294,
+     "AWAY_AWAY|Brisbane Roar / Brisbane Roar": 0.1859,
+     "AWAY_DRAW|Brisbane Roar / Draw": 0.0604,
+     "DRAW_HOME|Draw / Adelaide United": 0.1389,
+     "DRAW_AWAY|Draw / Brisbane Roar": 0.1156,
+     "DRAW_DRAW|Draw / Draw": 0.1335
     },
     "Winner and both teams to score": {
      "HOME_YES|Adelaide United / Yes": 0.238,
@@ -14148,12 +14159,12 @@
      "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.247
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1728,
-     "OVER|Over 1.5 goals": 0.8272
+     "UNDER|Under 1.5 goals": 0.1741,
+     "OVER|Over 1.5 goals": 0.8259
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6076,
-     "OVER|Over 3.5 goals": 0.3924
+     "UNDER|Under 3.5 goals": 0.6086,
+     "OVER|Over 3.5 goals": 0.3914
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.786,
@@ -14164,7 +14175,7 @@
      "OVER|Over 5.5 goals": 0.0991
     }
    },
-   "ou_spread": 0.0341
+   "ou_spread": 0.0269
   },
   {
    "source": "Smarkets (borsa)",
