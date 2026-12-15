@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T06:38:27+00:00",
+ "generated_utc": "2026-12-15T06:51:10+00:00",
  "full_utc": "2026-12-15T04:10:16+00:00",
  "references": [
   {
@@ -11700,7 +11700,7 @@
      2.617
     ]
    ],
-   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "fetched_utc": "2026-12-15T06:51:09+00:00",
    "x12_spread": -0.0068,
    "ou_spread": -0.0175
   },
@@ -11710,20 +11710,20 @@
    "away": "Bangladesh Police Football Club",
    "kickoff_utc": "2026-12-15T08:30:00.000Z",
    "x12": [
-    17.1989,
-    14.1855,
-    1.1476
+    19.0593,
+    11.3448,
+    1.1636
    ],
    "ou": [
     2.5,
     [
-     1.2534,
-     4.9464
+     1.2538,
+     4.9402
     ]
    ],
-   "fetched_utc": "2026-12-15T06:38:26+00:00",
-   "x12_spread": -0.0162,
-   "ou_spread": -0.0487
+   "fetched_utc": "2026-12-15T06:51:09+00:00",
+   "x12_spread": -0.02,
+   "ou_spread": -0.0572
   },
   {
    "source": "Matchbook (borsa)",
@@ -14262,32 +14262,32 @@
    "ou": [
     2.5,
     [
-     1.6145,
-     2.6272
+     1.6209,
+     2.6106
     ]
    ],
-   "fetched_utc": "2026-12-15T06:38:23+00:00",
+   "fetched_utc": "2026-12-15T06:51:08+00:00",
    "x12_spread": 0.0067,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6389,
-     "NO|No": 0.3611
+     "YES|Yes": 0.638,
+     "NO|No": 0.362
     },
     "Half-time/full-time": {
-     "HOME_HOME|Adelaide United / Adelaide United": 0.2401,
-     "HOME_AWAY|Adelaide United / Brisbane Roar": 0.0294,
-     "HOME_DRAW|Adelaide United / Draw": 0.0613,
-     "AWAY_HOME|Brisbane Roar / Adelaide United": 0.0327,
-     "AWAY_AWAY|Brisbane Roar / Brisbane Roar": 0.1954,
-     "AWAY_DRAW|Brisbane Roar / Draw": 0.0571,
-     "DRAW_HOME|Draw / Adelaide United": 0.1387,
-     "DRAW_AWAY|Draw / Brisbane Roar": 0.116,
-     "DRAW_DRAW|Draw / Draw": 0.1294
+     "HOME_HOME|Adelaide United / Adelaide United": 0.2394,
+     "HOME_AWAY|Adelaide United / Brisbane Roar": 0.0293,
+     "HOME_DRAW|Adelaide United / Draw": 0.0612,
+     "AWAY_HOME|Brisbane Roar / Adelaide United": 0.0326,
+     "AWAY_AWAY|Brisbane Roar / Brisbane Roar": 0.1949,
+     "AWAY_DRAW|Brisbane Roar / Draw": 0.0578,
+     "DRAW_HOME|Draw / Adelaide United": 0.1383,
+     "DRAW_AWAY|Draw / Brisbane Roar": 0.1156,
+     "DRAW_DRAW|Draw / Draw": 0.1309
     },
     "Half-time result": {
-     "HOME|Adelaide United": 0.3308,
-     "DRAW|Draw": 0.3844,
-     "AWAY|Brisbane Roar": 0.2848
+     "HOME|Adelaide United": 0.3331,
+     "DRAW|Draw": 0.3824,
+     "AWAY|Brisbane Roar": 0.2845
     },
     "Winner and both teams to score": {
      "HOME_YES|Adelaide United / Yes": 0.236,
@@ -14302,10 +14302,10 @@
      "EVEN|Even": 0.5043
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.1729,
-     "RANGE|2 - 3": 0.4348,
-     "RANGE|4 - 6": 0.3528,
-     "RANGE|7 or more goals": 0.0395
+     "RANGE|0 - 1": 0.1723,
+     "RANGE|2 - 3": 0.4333,
+     "RANGE|4 - 6": 0.355,
+     "RANGE|7 or more goals": 0.0393
     },
     "Winner and over/under 1.5": {
      "HOME_OVER|Adelaide United / over 1.5 goals": 0.343,
@@ -14332,51 +14332,51 @@
      "AWAY_UNDER|Brisbane Roar / under 3.5 goals": 0.2098
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1063,
+     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1064,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0228,
-     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.0856,
-     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3068,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2302,
-     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.2484
+     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.0858,
+     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3073,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2306,
+     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.2471
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0441,
-     "OVER|Over 0.5 goals": 0.9559
+     "UNDER|Under 0.5 goals": 0.0423,
+     "OVER|Over 0.5 goals": 0.9577
     },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.1692,
      "OVER|Over 1.5 goals": 0.8308
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6101,
-     "OVER|Over 3.5 goals": 0.3899
+     "UNDER|Under 3.5 goals": 0.6084,
+     "OVER|Over 3.5 goals": 0.3916
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7899,
-     "OVER|Over 4.5 goals": 0.2101
+     "UNDER|Under 4.5 goals": 0.7834,
+     "OVER|Over 4.5 goals": 0.2166
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9,
-     "OVER|Over 5.5 goals": 0.1
+     "UNDER|Under 5.5 goals": 0.899,
+     "OVER|Over 5.5 goals": 0.101
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9607,
-     "OVER|Over 6.5 goals": 0.0393
+     "UNDER|Under 6.5 goals": 0.9591,
+     "OVER|Over 6.5 goals": 0.0409
     },
     "First half over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.2434,
      "OVER|Over 0.5 goals": 0.7566
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.596,
-     "OVER|Over 1.5 goals": 0.404
+     "UNDER|Under 1.5 goals": 0.5908,
+     "OVER|Over 1.5 goals": 0.4092
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.832,
-     "OVER|Over 2.5 goals": 0.168
+     "UNDER|Under 2.5 goals": 0.8338,
+     "OVER|Over 2.5 goals": 0.1662
     }
    },
-   "ou_spread": 0.0231
+   "ou_spread": 0.0228
   },
   {
    "source": "Smarkets (borsa)",
