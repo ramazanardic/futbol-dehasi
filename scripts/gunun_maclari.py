@@ -946,7 +946,90 @@ def research_template(ctx: Ctx, old: dict | None = None) -> dict:
     families = {str(i): "" for i, _ in enumerate(ARASTIRMA_PAZAR_AILELERI, 1)}
     old_entries = [
         {**e, "arastirma": {**fields, **(e.get("arastirma") or {})},
-         "pazar_incelemesi": {**families, **(e.get("…1372 tokens truncated…mkeys(gone)]
+         "pazar_incelemesi": {**families, **(e.get("pazar_incelemesi") or {})}}
+        for e in (old or {}).get("maclar") or [] if isinstance(e, dict) and not _research_excluded(e)
+    ]
+    entries = list(old_entries)
+    for m in _research_fixtures(ctx):
+        if find_research(m, old_entries):
+            continue
+        motor = _market_row(m.kapanis, ("MS 1", "MS X", "MS 2", "2.5 Üst", "KG Var")) if m.kapanis else ""
+        entries.append({
+            "id": m.key, "mac": f"{m.home} - {m.away}", "baslama_tsi": f"{m.ko.astimezone(TSI):%d.%m %H:%M}",
+            "lig": m.nesine_lig or m.league or "", "motor": motor,
+            "arastirma": dict(fields), "pazar_incelemesi": dict(families),
+            "yorum": "", "celisen_secimler": [], "kaynaklar": [],
+        })
+    return {
+        "tarih": ctx.day.isoformat(),
+        "nasil": ("Her maçın her başlığını kendi web arama/okuma aracınla araştır ve kısa, somut yaz (sayı, tarih, "
+                  "isim). Bulamadığına \"bulunamadı\" yaz; asla uydurma. Kaynakları 'site - sayfa adresi - tarih' "
+                  "olarak ekle. 'yorum': araştırma motorun olasılıklarını destekliyor mu, hangi yöne çekiyor. "
+                  "'celisen_secimler': araştırmanın açıkça ters düştüğü seçimler (ör. [\"MS 1\"], [\"2.5 Üst\"]; "
+                  "maçın tamamıysa [\"hepsi\"]); bunlar tercihten çıkarılır. Destekliyor ya da belirsizse boş bırak. "
+                  "Kadın maçını araştırma; kategori doğrulanamıyorsa dışarıda bırak. "
+                  "Her aileyi ayrı yaz: açık/kapalı, hesaplandı, veri-model eksik veya tercih dışı. "
+                  "Hesapta kullanılan motoru ve kaynağını göster. Çifte Şans ve Tek/Çift tercih dışı. "
+                  "Sonra komutu tekrar çalıştır; rapor araştırmayla birleşir."),
+        "basliklar": {k: f"{label}: {hint}" for k, (label, hint) in ARASTIRMA_BASLIKLARI.items()},
+        "pazar_aileleri": {str(i): label for i, label in enumerate(ARASTIRMA_PAZAR_AILELERI, 1)},
+        "maclar": entries,
+    }
+
+
+HEPSI = {"hepsi", "tümü", "tumu", "tum", "tüm", "all"}
+
+
+def _secim_anahtari(name: Any) -> str:
+    """Seçim adını karşılaştırmak için sadeleştirir: "2,5 Üst" -> "2.5 üst", " ms  1 " -> "ms 1"."""
+    return " ".join(str(name or "").replace(",", ".").lower().split())
+
+
+def celisen_secimler(entry: dict | None) -> list[str]:
+    """Araştırma kaydının ``celisen_secimler`` alanı (liste ya da virgüllü metin); boş/eksikse []."""
+    raw = (entry or {}).get("celisen_secimler")
+    items = raw.split(";") if isinstance(raw, str) else raw if isinstance(raw, list) else []
+    return [_secim_anahtari(x) for x in items if _filled(x) and str(x).strip().lower() not in ("yok", "-")]
+
+
+def _celisiyor(market: Any, celisen: list[str]) -> bool:
+    return bool(celisen) and (any(c in HEPSI for c in celisen) or _secim_anahtari(market) in celisen)
+
+
+def st_eleme(ctx: Ctx) -> str:
+    """Fiyatı eski maçın tercihini, araştırmanın ve kadro/fikstür kapısının veto ettiği seçimleri çıkarır."""
+    _need_matches(ctx)
+    from quantfoot.data.kadro_kontrol import kadro_karar
+
+    stale = {id(m) for m in stale_matches(ctx)}
+    kadro_map = ctx.extra.get("kadro_research") or {}
+    fpl_raw = ctx.extra.get("fpl_raw") or {}
+    n_stale = n_celiski = n_kadro = 0
+    for m in ctx.matches:
+        celisen = (m.arastirma or {}).get("celisen") or []
+        kadro_res = kadro_map.get(m.key)
+        if kadro_res is None and m.key in fpl_raw:
+            kadro_res = {"tm_absences": fpl_raw[m.key], "teams": {}}
+        if id(m) in stale:
+            age = m.price_age_h(ctx.now)
+            neden = (f"fiyat {age:.1f} sa eski" if age is not None else "fiyatın zaman damgası yok") + \
+                f" (sınır {TAZE_FIYAT_SA:g} sa); taze fiyatla yeniden çalıştır"
+            if m.tercih:
+                m.elenen.append({"secim": "tüm tercihler", "neden": neden})
+                m.tercih = {}
+                n_stale += 1
+            if m.model_adaylari:
+                m.model_adaylari = []
+        else:
+            if celisen and m.tercih:
+                safest, value = m.tercih.get("en_guvenli"), m.tercih.get("degerli") or []
+                keep = [p for p in value if not _celisiyor(p["market"], celisen)]
+                gone = [p["market"] for p in value if _celisiyor(p["market"], celisen)]
+                if safest and _celisiyor(safest["market"], celisen):
+                    gone.append(safest["market"])
+                    safest = None
+                if gone:
+                    m.elenen += [{"secim": g, "neden": "araştırma motorla çelişiyor"} for g in dict.fromkeys(gone)]
                     n_celiski += 1
                 m.tercih = {"en_guvenli": safest, "degerli": keep}
             if kadro_res and m.tercih:
