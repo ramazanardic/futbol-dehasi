@@ -1,5 +1,5 @@
 {
- "started_utc": "2026-12-15T21:54:44+00:00",
+ "started_utc": "2026-12-15T22:24:44+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
@@ -9,7 +9,7 @@
   "smarkets_references": 1,
   "matchbook_events": 145,
   "matchbook_references": 1,
-  "polymarket_events": 998,
+  "polymarket_events": 1000,
   "polymarket_references": 0,
   "references_total": 279,
   "usable_refreshed": 2
@@ -165,33 +165,33 @@
     "bids": [
      {
       "price": 4630,
-      "quantity": 2461097
+      "quantity": 240819
      },
      {
       "price": 4587,
-      "quantity": 7382618
+      "quantity": 13478718
+     },
+     {
+      "price": 4545,
+      "quantity": 6451500
      },
      {
       "price": 4505,
       "quantity": 1809076
-     },
-     {
-      "price": 4167,
-      "quantity": 6800000
      }
     ],
     "offers": [
      {
-      "price": 4808,
-      "quantity": 2326740
-     },
-     {
       "price": 4854,
-      "quantity": 247531
+      "quantity": 2395529
      },
      {
       "price": 4902,
-      "quantity": 5604400
+      "quantity": 864700
+     },
+     {
+      "price": 5051,
+      "quantity": 5923800
      }
     ]
    }
@@ -1020,6 +1020,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T21:54:48+00:00",
+ "finished_utc": "2026-12-15T22:24:48+00:00",
  "refresh_status": "published"
 }
