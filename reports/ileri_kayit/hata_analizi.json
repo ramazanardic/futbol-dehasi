@@ -1,15 +1,15 @@
 {
  "motorlar": {
   "Kapanış · MS": {
-   "mac": 638,
-   "yanlis": 290,
-   "gercek_x": 165,
-   "kacan_x": 164,
-   "beklenen_x": 152.71,
+   "mac": 641,
+   "yanlis": 293,
+   "gercek_x": 168,
+   "kacan_x": 167,
+   "beklenen_x": 153.34,
    "karisim_matrisi": [
     [
      243,
-     97,
+     98,
      83
     ],
     [
@@ -19,20 +19,20 @@
     ],
     [
      43,
-     67,
+     69,
      104
     ]
    ]
   },
   "Yarı · İY": {
-   "mac": 638,
+   "mac": 641,
    "yanlis": 339,
    "gercek_x": 244,
    "kacan_x": 92,
-   "beklenen_x": 248.32,
+   "beklenen_x": 249.42,
    "karisim_matrisi": [
     [
-     113,
+     114,
      67,
      32
     ],
@@ -44,7 +44,7 @@
     [
      9,
      25,
-     34
+     36
     ]
    ]
   },
@@ -73,16 +73,16 @@
    ]
   },
   "Yarı · 2Y": {
-   "mac": 427,
-   "yanlis": 216,
+   "mac": 430,
+   "yanlis": 219,
    "gercek_x": 145,
    "kacan_x": 106,
-   "beklenen_x": 141.21,
+   "beklenen_x": 142.13,
    "karisim_matrisi": [
     [
      116,
      66,
-     30
+     31
     ],
     [
      26,
@@ -90,7 +90,7 @@
      31
     ],
     [
-     23,
+     25,
      40,
      56
     ]
@@ -354,16 +354,16 @@
  "oneriler": [],
  "min_n": 30,
  "pas": {
-  "secim": 629,
-  "sonuclanan": 566,
-  "tutan": 287,
-  "kar": -119.57,
-  "roi": -0.21125441696113073,
-  "beklenen_tutan": 293.59,
-  "z": -0.57,
-  "clv": -0.18271402708972248,
+  "secim": 631,
+  "sonuclanan": 570,
+  "tutan": 288,
+  "kar": -119.23,
+  "roi": -0.20917543859649124,
+  "beklenen_tutan": 295.66,
+  "z": -0.66,
+  "clv": -0.1827198554767394,
   "clv_n": 547,
-  "clv_ust": -0.177505980304261,
-  "kayip": 279
+  "clv_ust": -0.17751171284497932,
+  "kayip": 282
  }
 }

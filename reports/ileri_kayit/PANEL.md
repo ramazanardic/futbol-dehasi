@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T21:55:36+00:00.
-Maç öncesi tahmin 712, doğrulanmış sonuç 638.
+Son kayıt turu (UTC) 2026-12-15T22:55:30+00:00.
+Maç öncesi tahmin 714, doğrulanmış sonuç 641.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-16 | América de Cali – Once Caldas | MS X | 2.62 | 2.67 | +1.91% |
-| 2026-12-16 | América de Cali – Once Caldas | MS 1 | 1.78 | 1.76 | -1.12% |
-| 2026-12-16 | América de Cali – Once Caldas | Hnd(-1) X | 3.15 | 3.12 | -0.95% |
-| 2026-12-16 | América de Cali – Once Caldas | 2Y 1 | 2.16 | 2.14 | -0.93% |
-| 2026-12-16 | América de Cali – Once Caldas | Hnd(-1) 1 | 3.36 | 3.33 | -0.89% |
-| 2026-12-16 | América de Cali – Once Caldas | Hnd(-1) 2 | 1.45 | 1.46 | +0.69% |
-| 2026-12-16 | América de Cali – Once Caldas | KG Yok | 1.49 | 1.48 | -0.67% |
-| 2026-12-16 | América de Cali – Once Caldas | 2Y 2 | 3.43 | 3.45 | +0.58% |
-| 2026-12-16 | América de Cali – Once Caldas | KG Var | 1.73 | 1.74 | +0.58% |
-| 2026-12-16 | América de Cali – Once Caldas | Dep 0.5 Alt | 1.98 | 1.97 | -0.51% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 7.82 | -5.21% |
+| 2026-12-16 | América de Cali – Once Caldas | 2.5 Üst | 1.98 | 2.06 | +4.04% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 6.51 | -3.98% |
+| 2026-12-16 | América de Cali – Once Caldas | KG Var | 1.73 | 1.79 | +3.47% |
+| 2026-12-16 | América de Cali – Once Caldas | Dep 0.5 Alt | 1.98 | 1.92 | -3.03% |
+| 2026-12-16 | América de Cali – Once Caldas | 2.5 Alt | 1.35 | 1.31 | -2.96% |
+| 2026-12-16 | América de Cali – Once Caldas | İY 0.5 Alt | 2.13 | 2.07 | -2.82% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 1 | 2.49 | 2.56 | +2.81% |
+| 2026-12-16 | América de Cali – Once Caldas | KG Yok | 1.49 | 1.45 | -2.68% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 2 | 1.65 | 1.61 | -2.42% |
