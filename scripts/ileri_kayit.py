@@ -359,7 +359,8 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             cutoff = min(ko, IK.utc(rec["kickoff_utc"]), IK.utc(b["kickoff_utc"]))
             if measured >= cutoff:
                 continue
-            kiyas = {"bulten_gozlem_utc": IK.iso(bulten_gozlem), "model_fiyat_utc": prices["fetched_utc"],
+            kiyas = {"bulten_kickoff_utc": b["kickoff_utc"], "model_kickoff_utc": IK.iso(ko),
+                     "bulten_gozlem_utc": IK.iso(bulten_gozlem), "model_fiyat_utc": prices["fetched_utc"],
                      "kiyas_utc": IK.iso(measured), "model_fiyat_kaynak": prices["kaynak"],
                      "model_ou25_kullanildi": prices["ou25"] is not None,
                      "model_ou25_utc": prices["ou25_fetched_utc"]}
@@ -672,6 +673,14 @@ def main(argv: list[str] | None = None) -> int:
             failed = True
             run["kaydet_hata"] = f"{type(exc).__name__}: {exc}"[:300]
             traceback.print_exc()
+    if "kaydet" in args.adim and not failed and bulten_gozlem is not None:
+        try:
+            from quantfoot.evaluation.meta_shadow import record as record_meta
+
+            run["meta_golge"] = record_meta(ledger, lambda: dt.datetime.now(dt.timezone.utc), _version())
+        except Exception as exc:  # noqa: BLE001 - research cannot block settlement
+            run["meta_golge_hata"] = str(exc)[:300]
+            print(f"::warning::Meta kayıt atlandı: {exc}")
     if "sonuc" in args.adim:
         try:
             run.update(sonuc(ledger, now))
@@ -685,6 +694,15 @@ def main(argv: list[str] | None = None) -> int:
         from quantfoot.evaluation import lig_karnesi as LK
 
         written = IK.write_reports(ledger, args.rapor) + LK.yaz(ledger, args.rapor)
+        try:
+            from quantfoot.evaluation.meta_shadow import report as meta_report
+
+            path = args.rapor / "META_GOLGE.md"
+            path.write_text(meta_report(ledger), encoding="utf-8")
+            written.append(path)
+        except Exception as exc:  # noqa: BLE001
+            run["meta_rapor_hata"] = str(exc)[:300]
+            print(f"::warning::Meta rapor atlandı: {exc}")
         run["rapor"] = [str(p.relative_to(args.rapor)) if p.is_relative_to(args.rapor) else str(p) for p in written]
     if "sikistir" in args.adim:
         today_tsi = now.astimezone(IK.TSI).date().isoformat()
