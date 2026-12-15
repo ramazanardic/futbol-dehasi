@@ -675,7 +675,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
                      for team in (h, a))
         old = (ctx.day - latest).days > 90
         rows.append(dict(base, arsiv=[div, h, a], son_veri=str(latest), eski_arsiv=old,
-                         olasiliklar={k: round(v, 5) for k, v in probs.items()},
+                         olasiliklar={k: float(v) for k, v in probs.items()},
                          ilk_yari_olasiliklar={k: round(v, 5) for k, v in first_halves.items() if k in odds},
                          nesine={k: v for k, v in odds.items() if k in probs or k in first_halves},
                          karsilastirma={} if old else compare(probs, closing, odds),
@@ -1216,7 +1216,7 @@ def comparable_two_motors(ctx):
         issues = report["veri_kalitesi"]["fiyat_sorunlari"]
         if "MS" in issues or "maç" in issues:
             continue
-        official = {p["market"] for p in report["onayli_secimler"]}
+        official = {p["market"]: p for p in report["onayli_secimler"]}
         offered = {**match.nesine, **match.nesine_ek}
         for market in match.kapanis_yerel_pazarlar:
             if _disallowed_market(market) or ("2.5" in issues and market not in {"MS 1", "MS X", "MS 2"}):
@@ -1229,8 +1229,20 @@ def comparable_two_motors(ctx):
                 continue
             out.append({"home": match.home, "away": match.away, "kickoff_utc": match.kickoff_utc,
                         "market": market, "odds": odds, "olasiliklar": probs, "onayli": market in official,
-                        "dusuk_olasilik": min(probs.values())})
+                        "dusuk_olasilik": min(probs.values()),
+                        "edge": official.get(market, {}).get("edge")})
     return sorted(out, key=lambda p: (-p["dusuk_olasilik"], p["kickoff_utc"], p["home"], p["market"]))
+
+
+def strongest_shared_matches(rows, *, minimum=0.60, limit=6):
+    """Approved exact matches, with one selection per fixture and no filler."""
+    eligible = [r for r in rows if r["onayli"] and min(r["olasiliklar"].values()) >= minimum]
+    eligible.sort(key=lambda r: (-min(r["olasiliklar"].values()), -max(r["olasiliklar"].values()),
+                                 -r["edge"], r["kickoff_utc"], r["home"], r["away"], r["market"]))
+    chosen = {}
+    for row in eligible:
+        chosen.setdefault((row["kickoff_utc"], row["home"], row["away"]), row)
+    return list(chosen.values())[:limit]
 
 
 def render(ctx: Ctx, stages: list[Stage]) -> str:
@@ -1295,9 +1307,16 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
     lines += ["", "## İlk ve Kapanış ortak karşılaştırma", "",
               "Aynı maç ve hedef; iki olasılıktan düşük olanına göre sıralı. Yarı Motoru kullanılmaz."]
     comparable = comparable_two_motors(ctx)
-    if not any(row["onayli"] for row in comparable):
-        lines.append("- Ortak onaylı seçim yok: Pas.")
-    for row in comparable[:15]:
+    strongest = strongest_shared_matches(comparable)
+    lines += ["", "### En güçlü 6 ortak onaylı maç (iki motor da ≥%60)", ""]
+    for row in strongest:
+        ps = row["olasiliklar"]
+        lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
+                     f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}")
+    if not strongest:
+        lines.append("- Eşikleri geçen ortak onaylı seçim yok: Pas.")
+    lines += ["", "### Diğer karşılaştırma kayıtları (listeyi doldurmaz)", ""]
+    for row in [r for r in comparable if r not in strongest][:15]:
         ps = row["olasiliklar"]
         status = "Onaylı" if row["onayli"] else "Karşılaştırma, onay değil"
         lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
@@ -1442,6 +1461,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
                "deger_listesi": ctx.value_rows,
                "olasilik_siralama": confidence_rankings(ctx.matches, ctx.now),
                "ilk_kapanis_ortak_karsilastirma": comparable_two_motors(ctx),
+               "en_guclu_ortak_maclar": strongest_shared_matches(comparable_two_motors(ctx)),
                "maclar": [report_match(m, ctx.now) for m in ctx.matches],
                "ilk_motor_atlanan": ctx.extra.get("ilk_motor_atlanan", []),
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}
