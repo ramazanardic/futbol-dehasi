@@ -1,18 +1,18 @@
 {
- "started_utc": "2026-12-15T21:24:45+00:00",
+ "started_utc": "2026-12-15T21:54:44+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
-  "smarkets_markets": 88,
+  "smarkets_markets": 87,
   "smarkets_contracts": 111,
-  "smarkets_markets_illiquid": 32,
-  "smarkets_references": 0,
-  "matchbook_events": 153,
+  "smarkets_markets_illiquid": 19,
+  "smarkets_references": 1,
+  "matchbook_events": 145,
   "matchbook_references": 1,
   "polymarket_events": 998,
   "polymarket_references": 0,
   "references_total": 279,
-  "usable_refreshed": 1
+  "usable_refreshed": 2
  },
  "samples": {
   "smarkets_event": {
@@ -27,7 +27,7 @@
    "hidden": false,
    "id": "45497096",
    "inplay_enabled": false,
-   "modified": "2026-12-15T21:14:23.374698Z",
+   "modified": "2026-12-15T21:53:58.296553Z",
    "name": "América de Cali vs Once Caldas",
    "parent_id": "41593859",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -98,7 +98,6 @@
    "WINNER_AND_OVER | Winner and over/under 3.5": 1,
    "WINNER_AND_OVER | Winner and over/under 4.5": 1,
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América de Cali -2.5 / Once Caldas +2.5": 1,
    "ASIAN_HANDICAP | Asian Handicap América de Cali -2.0 / Once Caldas +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap América de Cali -1.5 / Once Caldas +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap América de Cali -1.0 / Once Caldas +1.0": 1,
@@ -141,7 +140,8 @@
    "HOME_TEAM_OVER_UNDER | América de Cali over/under 2.5 goals": 1,
    "HOME_TEAM_OVER_UNDER | América de Cali over/under 3.5 goals": 1,
    "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 1.5 goals": 1
+   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 1.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 2.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 198004,
@@ -165,37 +165,33 @@
     "bids": [
      {
       "price": 4630,
-      "quantity": 660257
+      "quantity": 2461097
      },
      {
       "price": 4587,
-      "quantity": 545018
+      "quantity": 7382618
      },
      {
       "price": 4505,
       "quantity": 1809076
      },
      {
-      "price": 4237,
-      "quantity": 6742900
+      "price": 4167,
+      "quantity": 6800000
      }
     ],
     "offers": [
      {
+      "price": 4808,
+      "quantity": 2326740
+     },
+     {
       "price": 4854,
-      "quantity": 1943257
+      "quantity": 247531
      },
      {
       "price": 4902,
-      "quantity": 6122300
-     },
-     {
-      "price": 5650,
-      "quantity": 1922868
-     },
-     {
-      "price": 5848,
-      "quantity": 548062
+      "quantity": 5604400
      }
     ]
    }
@@ -1024,6 +1020,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T21:24:48+00:00",
+ "finished_utc": "2026-12-15T21:54:48+00:00",
  "refresh_status": "published"
 }

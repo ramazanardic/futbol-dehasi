@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T21:24:48+00:00",
+ "generated_utc": "2026-12-15T21:54:48+00:00",
  "full_utc": "2026-12-15T21:11:58+00:00",
  "references": [
   {
@@ -585,20 +585,20 @@
    "away": "Once Caldas",
    "kickoff_utc": "2026-12-16T00:30:00.000Z",
    "x12": [
-    2.1307,
-    3.3265,
-    4.347
+    2.1063,
+    3.3934,
+    4.3374
    ],
    "ou": [
     2.5,
     [
-     2.4451,
-     1.692
+     2.4849,
+     1.6735
     ]
    ],
-   "fetched_utc": "2026-12-15T21:24:46+00:00",
+   "fetched_utc": "2026-12-15T21:54:45+00:00",
    "x12_spread": -0.0045,
-   "ou_spread": -0.0167
+   "ou_spread": -0.013
   },
   {
    "source": "Matchbook (borsa)",
@@ -4650,23 +4650,83 @@
    "away": "Once Caldas",
    "kickoff_utc": "2026-12-16T00:30:00Z",
    "x12": [
-    1.8748,
-    3.5537,
-    5.3989
+    2.1335,
+    3.3426,
+    4.3081
    ],
-   "ou": null,
-   "fetched_utc": "2026-12-15T21:10:35+00:00",
-   "x12_spread": 0.0238,
+   "ou": [
+    2.5,
+    [
+     2.495,
+     1.6689
+    ]
+   ],
+   "fetched_utc": "2026-12-15T21:54:44+00:00",
+   "x12_spread": 0.0326,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.4764,
+     "NO|No": 0.5236
+    },
+    "Half-time result": {
+     "HOME|América de Cali": 0.35,
+     "DRAW|Draw": 0.4517,
+     "AWAY|Once Caldas": 0.1983
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|América de Cali / Yes": 0.1777,
+     "DRAW_YES|Draw / Yes": 0.1908,
+     "AWAY_YES|Once Caldas / Yes": 0.0979,
+     "HOME_NO|América de Cali / No": 0.2874,
+     "DRAW_NO|Draw / No": 0.1095,
+     "AWAY_NO|Once Caldas / No": 0.1368
+    },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|América de Cali / over 2.5 goals": 0.2351,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0546,
+     "AWAY_OVER|Once Caldas / over 2.5 goals": 0.1093,
+     "HOME_UNDER|América de Cali / under 2.5 goals": 0.2297,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2452,
+     "AWAY_UNDER|Once Caldas / under 2.5 goals": 0.1261
+    },
+    "Winner and over/under 3.5": {
+     "HOME_OVER|América de Cali / over 3.5 goals": 0.103,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0547,
+     "AWAY_OVER|Once Caldas / over 3.5 goals": 0.0414,
+     "HOME_UNDER|América de Cali / under 3.5 goals": 0.3623,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2456,
+     "AWAY_UNDER|Once Caldas / under 3.5 goals": 0.193
+    },
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.1047,
+     "OVER|Over 0.5 goals": 0.8953
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.3286,
+     "OVER|Over 1.5 goals": 0.6714
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7973,
+     "OVER|Over 3.5 goals": 0.2027
+    },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8975,
-     "OVER|Over 4.5 goals": 0.1025
+     "UNDER|Under 4.5 goals": 0.9168,
+     "OVER|Over 4.5 goals": 0.0832
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.3563,
+     "OVER|Over 0.5 goals": 0.6437
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.7352,
+     "OVER|Over 1.5 goals": 0.2648
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.9065,
-     "OVER|Over 2.5 goals": 0.0935
+     "UNDER|Under 2.5 goals": 0.9168,
+     "OVER|Over 2.5 goals": 0.0832
     }
-   }
+   },
+   "ou_spread": 0.0253
   },
   {
    "source": "Smarkets (borsa)",
