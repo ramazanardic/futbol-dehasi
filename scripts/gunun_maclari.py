@@ -1228,7 +1228,8 @@ def comparable_two_motors(ctx):
             if any(p is None or not math.isfinite(p) or not 0 <= p <= 1 for p in probs.values()):
                 continue
             out.append({"home": match.home, "away": match.away, "kickoff_utc": match.kickoff_utc,
-                        "market": market, "odds": odds, "olasiliklar": probs, "onayli": market in official,
+                        "market": market, "odds": odds, "olasiliklar": probs,
+                        "onayli": official.get(market, {}).get("odds") == odds,
                         "dusuk_olasilik": min(probs.values()),
                         "edge": official.get(market, {}).get("edge")})
     return sorted(out, key=lambda p: (-p["dusuk_olasilik"], p["kickoff_utc"], p["home"], p["market"]))
