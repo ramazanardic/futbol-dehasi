@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T03:09:12+00:00.
-Maç öncesi tahmin 660, doğrulanmış sonuç 614.
+Son kayıt turu (UTC) 2026-12-15T04:09:12+00:00.
+Maç öncesi tahmin 662, doğrulanmış sonuç 614.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -21,13 +21,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 5-1 | 86.00 | 90.00 | +4.65% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-1 | 30.00 | 31.00 | +3.33% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 3-3 | 33.50 | 32.50 | -2.99% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | MS X + 3.5 Alt | 5.16 | 5.03 | -2.52% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-2 | 40.50 | 41.50 | +2.47% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | MS X | 3.37 | 3.29 | -2.37% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | 2.5 Alt + KG Var | 7.21 | 7.04 | -2.36% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | MS X + 2.5 Alt | 5.15 | 5.03 | -2.33% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | İY/MS 2/0 | 12.90 | 12.60 | -2.33% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + KG Yok | 17.35 | 16.95 | -2.31% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-0 | 44.50 | 49.50 | +11.24% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 0-3 | 31.50 | 28.50 | -9.52% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 0-4 | 84.00 | 76.00 | -9.52% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 5-1 | 86.00 | 94.00 | +9.30% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-1 | 30.00 | 32.50 | +8.33% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 3-0 | 19.40 | 20.90 | +7.73% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 1-4 | 49.00 | 45.50 | -7.14% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 2-4 | 57.00 | 53.00 | -7.02% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Hnd(-1) 1 | 3.41 | 3.64 | +6.74% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + 3.5 Üst | 4.46 | 4.74 | +6.28% |
