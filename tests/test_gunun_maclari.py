@@ -478,17 +478,21 @@ def test_confidence_rankings_compare_markets_without_promoting_model_only(tmp_pa
     assert not G.confidence_rankings(ctx.matches, ctx.now)["model_tahminleri"]
 
 
-def test_three_motor_comparison_requires_identical_full_match_line(tmp_path):
+def test_two_motor_comparison_excludes_half_and_derived_fallback(tmp_path):
     ctx, m = _priced_match(tmp_path)
     ctx.extra["ilk_motor_maclar"] = [{"keskin_mac_anahtari": m.key, "eslesme": "güncel",
-                                    "olasiliklar": {"3.5 Alt": .75, "MS X": .25}}]
+                                    "olasiliklar": {"3.5 Alt": .75, "İY X": .95}}]
     m.nesine_ek["3.5 Alt"] = 1.25
-    m.kapanis = {"3.5 Alt": .73, "MS X": .26}
-    m.yari = {"İY X": .35}
-    assert G.comparable_three_motors(ctx) == []
-    m.yari["3.5 Alt"] = .72
-    [row] = G.comparable_three_motors(ctx)
-    assert row["olasiliklar"] == {"ilk": .75, "kapanis": .73, "yari": .72}
-    assert not row["kapanis_yari_bagimsiz"] and row["onay_degildir"]
+    m.nesine_yari["İY X"] = 1.30
+    m.kapanis = {"3.5 Alt": .73, "İY X": .98}
+    m.yari = {"İY X": .98, "3.5 Alt": .73}
+    m.kapanis_yerel_pazarlar = []
+    assert G.comparable_two_motors(ctx) == []
+    m.kapanis_yerel_pazarlar = ["3.5 Alt"]
+    [row] = G.comparable_two_motors(ctx)
+    assert row["olasiliklar"] == {"ilk": .75, "kapanis": .73}
+    assert not row["onayli"]
+    m.tercih["degerli"].append({"market": "İY X", "odds": 1.3, "edge": .1, "probability": .98})
+    assert [row["market"] for row in G.comparable_two_motors(ctx)] == ["3.5 Alt"]
     ctx.extra["ilk_motor_maclar"][0]["eslesme"] = "çoklu"
-    assert G.comparable_three_motors(ctx) == []
+    assert G.comparable_two_motors(ctx) == []
