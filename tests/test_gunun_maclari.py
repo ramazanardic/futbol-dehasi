@@ -507,3 +507,16 @@ def test_strongest_shared_matches_requires_both_60_and_never_fills():
     assert [(r["home"], r["market"]) for r in G.strongest_shared_matches(picks)] == [("A", "2.5 Alt"), ("B", "MS 1")]
     assert G.strongest_shared_matches(picks[3:]) == []
     assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60, .65) for i in range(8)])) == 6
+
+
+def test_shared_model_shortlist_separates_approval_and_caps_unique_fixtures():
+    def row(home, market, p, approved=False):
+        return dict(home=home, away="X", kickoff_utc="2026-12-11T20:00:00Z", market=market,
+                    onayli=approved, edge=.1 if approved else None, olasiliklar={"ilk": p, "kapanis": .95})
+    rows = [row("Onaylı", "MS 1", .95, True), row("A", "MS 1", .60),
+            row("A", "2.5 Alt", .61), row("B", "MS X", .599999)]
+    shortlist = G.strongest_shared_matches(rows, approved=False)
+    assert [(r["home"], r["market"]) for r in shortlist] == [("A", "2.5 Alt")]
+    assert [r["home"] for r in G.strongest_shared_matches(rows)] == ["Onaylı"]
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60) for i in range(9)], approved=False)) == 6
+    assert G.strongest_shared_matches(rows[:1], approved=False) == []
