@@ -614,3 +614,32 @@ def test_league_from_explicit_bulletin_mapping_only(tmp_path):
         S.kaydet(led, _refs(_ref()), T0, board)
         [pred] = led.read("tahminler")
         assert pred["lig"] == expected and pred["lig_adi"] == name
+
+
+def test_same_nesine_odds_record_a_fresh_evidence_window(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from quantfoot.evaluation.meta_shadow import record
+
+    class FixedClock(dt.datetime):
+        current = T0
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.current.astimezone(tz) if tz else cls.current.replace(tzinfo=None)
+
+    monkeypatch.setattr(S, "dt", SimpleNamespace(**{**vars(dt), "datetime": FixedClock}))
+    led = IK.Ledger(tmp_path)
+    refs = _refs(_ref())
+    board = _bulten()
+    S.kaydet(led, refs, T0, board, bulten_gozlem=T0)
+    old, = led.read("nesine")
+    later = T0 + dt.timedelta(hours=1)
+    FixedClock.current = later
+    assert S.kaydet(led, refs, later, board, bulten_gozlem=later)["nesine_oran"] == 1
+    before, new = led.read("nesine")
+    assert old == before and old["oranlar"] == new["oranlar"]
+    assert new["bulten_gozlem_utc"] == IK.iso(later)
+    assert record(led, lambda: later, "test")["kayit"] == 1
+    assert not record(led, lambda: later, "test")["kayit"]
+    assert not S.kaydet(led, refs, later, board, bulten_gozlem=later)["nesine_oran"]

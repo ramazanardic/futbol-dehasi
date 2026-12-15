@@ -1,16 +1,19 @@
-"""Prospective, research-only calibration. No pick or policy imports."""
+"""Prospective, research-only calibration. Does not create or approve picks."""
 import datetime as dt
+import json
 import math
 from collections import defaultdict
+from functools import lru_cache
 from statistics import fmean
 
 from quantfoot.evaluation import ileri_kayit as ik
 from quantfoot.evaluation.ileri_piyasa import MARKETS, _values, verified_at
+from quantfoot.markets.selection_policy import MIN_ODDS
 
 VERSION = "meta-v1"
 MIN_TRAIN = 50
 MIN_REVIEW = 1000
-BANDS = (1, 1.3, 1.5, 1.8, 2.2, 3, 5, 10, math.inf)
+BANDS = (1, MIN_ODDS, 1.3, 1.5, 1.8, 2.2, 3, 5, 10, math.inf)
 
 
 def _normalize(xs):
@@ -129,7 +132,41 @@ def blend(data, pro, history, league):
             "durum": "deneysel" if len(history) >= MIN_TRAIN else "yetersiz_ornek"}
 
 
-def record(ledger, clock, revision):
+def initial_forecaster(root):
+    """Use the daily İlk Motor's own archive model, never a bookmaker price."""
+    from quantfoot.data.engine_archive import estimate_with_halves, history, resolve
+    from quantfoot.data.oto_arastirma import load_elo_map
+
+    @lru_cache(maxsize=2)
+    def inputs(day):
+        elo = {}
+        try:
+            through = json.loads((root / "clubelo_fallback.json").read_text(encoding="utf-8"))["through_date"]
+            if dt.date.fromisoformat(through) < day:
+                elo = load_elo_map(root)
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
+        return history(root, day), elo
+
+    def predict(fixture, as_of):
+        day = as_of.astimezone(ik.TSI).date()
+        groups, elo = inputs(day)
+        pair, _ = resolve({**fixture, "league": fixture.get("lig_adi") or fixture.get("lig")}, groups)
+        if not pair:
+            return {}
+        div, home, away = pair
+        group = groups[div]
+        for team in (home, away):
+            latest = group.loc[(group.HomeTeam == team) | (group.AwayTeam == team), "MatchDate"].max()
+            if not hasattr(latest, "date") or not 0 < (day - latest.date()).days <= 90:
+                return {}
+        full, half = estimate_with_halves(group, home, away, day, elo, division=div)
+        return {**full, **half}
+
+    return predict
+
+
+def record(ledger, clock, revision, *, initial=None, observed=None):
     fixtures, rows, pro, settled = ledger.read_canonical("tahminler", "nesine", "pro", "sonuclar")
     fixtures, pro = ik.prematch(fixtures), ik.prematch(pro)
     known = {r["id"]: r for r in settled}
@@ -145,10 +182,10 @@ def record(ledger, clock, revision):
         mid = row["id"]
         if mid in fixtures and mid not in known:
             try:
-                observed = ik.utc(row["kayit_utc"])
+                recorded_at = ik.utc(row["kayit_utc"])
             except (ValueError, TypeError, KeyError):
                 continue
-            if mid not in latest or observed >= ik.utc(latest[mid]["kayit_utc"]):
+            if mid not in latest or recorded_at >= ik.utc(latest[mid]["kayit_utc"]):
                 latest[mid] = row
     omitted = defaultdict(list)
     batch = []
@@ -161,15 +198,27 @@ def record(ledger, clock, revision):
             omit = "zaman_kaniti_yok"
             omitted[omit].append(mid)
             continue
+        if observed is not None and row.get("bulten_gozlem_utc") != ik.iso(observed):
+            omitted["bu_turun_bulteni_yok"].append(mid)
+            continue
+        available = {n: d for n, d in snapshot(row, fixture, now).items() if n not in saved[mid]}
+        first = {}
+        if initial and available:
+            try:
+                first = initial({**fixture, "lig_adi": row.get("lig_adi") or fixture.get("lig_adi")}, now)
+            except (OSError, ValueError, TypeError, KeyError):
+                omitted["ilk_motor_girdi_hatasi"].append(mid)
+            if not first:
+                omitted["ilk_motor_verisi_yok"].append(mid)
         markets = {}
-        for name, data in snapshot(row, fixture, now).items():
-            if name in saved[mid]:
-                continue
+        for name, data in available.items():
             extra = _pro(pro.get(mid, {}), ko, now) if name == "MS" else None
             cohort = history[name, bool(extra)]
             if extra and len(cohort) < MIN_TRAIN:
                 cohort, extra = history[name, False], None
             markets[name] = blend(data, extra, cohort, fixture.get("lig"))
+            if p := _prob({"ilk": first}, "ilk", MARKETS[name]):
+                markets[name]["ilk"] = p
         if not markets:
             omit = "onceden_kayitli" if saved[mid] else "tam_taze_pazar_yok"
             omitted[omit].append(mid)
@@ -248,6 +297,55 @@ def evaluate(ledger):
     return len(seen), samples, bands
 
 
+def _top_price_index(data, field):
+    p = data[field]
+    selected = max(range(len(p)), key=p.__getitem__)
+    return selected if data["oranlar"][selected] >= MIN_ODDS else None
+
+
+def odds_accuracy(sample, field):
+    n = right = 0
+    for _, data, result in sample:
+        selected = _top_price_index(data, field)
+        if selected is not None:
+            n += 1
+            right += selected == result
+    return n, right, n - right
+
+
+def _priced_pair(sample, field, reference):
+    return [row for row in sample if all(_top_price_index(row[1], key) is not None
+                                          for key in (field, reference))]
+
+
+def _accuracy_improved(sample, reference):
+    paired = _priced_pair(sample, "meta", reference)
+    if len(paired) < MIN_REVIEW or len({row[0] for row in paired}) < 30:
+        return False
+    _, correct, _ = odds_accuracy(paired, "meta")
+    _, reference_correct, _ = odds_accuracy(paired, reference)
+    return correct > reference_correct and odds_accuracy(sample, "meta")[0] >= odds_accuracy(sample, reference)[0]
+
+
+def _accuracy_rows(samples):
+    by_market = defaultdict(list)
+    for (market, _, _), sample in samples.items():
+        by_market[market].extend(sample)
+    for market, sample in sorted(by_market.items()):
+        rows = [(title, sample, field, len(sample)) for title, field in
+                (("Meta", "meta"), ("Temel motor", "motor"), ("Nesine", "nesine"))]
+        for title, label, field in (("İlk Motor", "Temel motor (aynı maçlar)", "ilk"),
+                                    ("Pro", "Temel motor (Pro ile aynı maçlar)", "pro")):
+            paired = [item for item in sample if item[1].get(field)]
+            if paired:
+                priced = _priced_pair(paired, field, "motor")
+                rows.extend([(title, priced, field, len(paired)), (label, priced, "motor", len(paired))])
+        for title, cohort, field, denominator in rows:
+            n, right, wrong = odds_accuracy(cohort, field)
+            hit = f"{right / n:.1%}" if n else "—"
+            yield f"| {market} | {title} | {n} | {right} | {wrong} | {hit} | {n / denominator:.1%} |"
+
+
 def report(ledger):
     n, samples, bands = evaluate(ledger)
     lines = ["# Meta model · ileriye dönük denetim", "",
@@ -268,6 +366,17 @@ def report(ledger):
             delta = "—" if ci is None else f"[{ci[0]:+.4f}, {ci[1]:+.4f}]"
             lines.append(f"| {market} | {state} | {'Evet' if pro else 'Hayır'} | {len(sample)} | {field} | "
                          f"{m['logloss']:.4f} | {m['brier']:.4f} | {m['ece']:.4f} | {delta} |")
+    lines.extend(["", "## İlk Motor ve piyasa motoru (yalnız ortak maçlar)", "",
+                  "| Pazar | Maç | İlk log-loss | Temel log-loss | İlk Brier | Temel Brier |",
+                  "|---|---:|---:|---:|---:|---:|"])
+    matched = defaultdict(list)
+    for (market, _, _), sample in samples.items():
+        matched[market].extend(item for item in sample if item[1].get("ilk"))
+    for market, sample in sorted(matched.items()):
+        if sample:
+            first, base = metrics(sample, "ilk"), metrics(sample, "motor")
+            lines.append(f"| {market} | {len(sample)} | {first['logloss']:.4f} | {base['logloss']:.4f} | "
+                         f"{first['brier']:.4f} | {base['brier']:.4f} |")
     lines.extend(["", "## Meta modelin en olası sonucuna göre oran bantları", "",
                   "Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.", "",
                   "| Pazar | Durum | Pro dahil | Oran | Maç | İsabet | ECE |",
@@ -277,7 +386,15 @@ def report(ledger):
         label = f"{low:g}+" if math.isinf(high) else f"{low:g}–{high:g}"
         lines.append(f"| {market} | {state} | {'Evet' if pro else 'Hayır'} | {label} | "
                      f"{len(sample)} | {m['isabet']:.1%} | {m['ece']:.4f} |")
-    lines.extend(["", "## Üretim değerlendirmesi", ""])
+    lines.extend(["", f"## Gerçek Nesine oranı ≥ {MIN_ODDS:g}: doğru, yanlış ve kapsama", "",
+                  "Her motorun en olası sonucu alınır; bu sonuç eşik altındaysa alternatif seçilmez. "
+                  "İlk ve Pro karşılaştırmaları, her iki tahmin de mevcut ve her iki tercihin fiyatı eşik üstündeyken "
+                  "aynı maçlarda yapılır. Kapsama, ilgili sonuçlanmış gruptaki paydır. Bu tablo onay veya getiri değildir.", "",
+                  "| Pazar | Motor | Maç | Doğru | Yanlış | İsabet | Kapsama |",
+                  "|---|---|---:|---:|---:|---:|---:|"])
+    lines.extend(_accuracy_rows(samples))
+    lines.extend(["", "## Üretim değerlendirmesi", "",
+                  "Kalibrasyon ve olasılık kalitesine ek olarak, 1,25+ ortak örnekte isabet artmalı ve kapsama düşmemeli.", ""])
     eligible = []
     for (market, state, pro), sample in sorted(samples.items()):
         if state != "deneysel" or len(sample) < MIN_REVIEW:
@@ -286,7 +403,8 @@ def report(ledger):
         for field in ["motor", "nesine"] + (["pro"] if pro else []):
             ci = comparison(sample, field)
             ref = metrics(sample, field)
-            if ci is None or ci[1] >= 0 or meta["brier"] >= ref["brier"] or meta["ece"] > ref["ece"]:
+            if (ci is None or ci[1] >= 0 or meta["brier"] >= ref["brier"] or meta["ece"] > ref["ece"]
+                    or not _accuracy_improved(sample, field)):
                 break
         else:
             eligible.append(market + (" (Pro dahil)" if pro else " (Pro hariç)"))

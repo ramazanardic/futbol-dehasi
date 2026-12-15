@@ -17,8 +17,14 @@ Korner, kart ve oyuncu istatistikleri bu deneye girmez. Bağımsız yarı olası
 
 Yeni kayıt için fikstür, fiyat kaynağı ve Nesine başlama saatleri eşit olmalıdır.
 Bülten en fazla 5 dakika, motor girdileri en fazla 2 saat eski olabilir. Kontrol kaydın sonunda tekrarlanır.
-Yeni ama eksik bir fiyat satırı varsa eski bültene dönülmez. Her maç ve pazarın ilk geçerli tahmini
+Yeni ama eksik bir fiyat satırı varsa eski bültene dönülmez. Aynı fiyat yeniden doğrulandığında bu turun yeni zaman damgası saklanır. Her maç ve pazarın ilk geçerli tahmini
 aylık meta_golge.jsonl dosyasında saklanır. Atlanan maç kimlikleri calisma.jsonl içinde nedenlerine göre gruplanır.
+
+İlk Motor, oran kullanmadan günlük arşiv motoruyla ve aynı gözlem anında hesaplanır.
+Belirsiz takım eşleşmesi veya 90 günü aşan takım geçmişinde İlk Motor boş bırakılır.
+İlk Motor ölçüme girer; meta ağırlıklarını ya da canlı seçimleri değiştirmez.
+1,25 ve üstünde doğru, yanlış ve kapsama ayrı görünür. İlk ve Pro kıyasında, her iki motorun
+en olası tercihi 1,25 ve üstündeyse aynı maçlar kullanılır; alttaki tercih başka seçenekle ikame edilmez.
 
 ## Öğrenme ve bağımsız ölçüm
 
@@ -36,7 +42,9 @@ Bu ayarlar ilk deneyin varsayımlarıdır. Yöntem değişirse model sürümü d
 
 Aynı pazar ve aynı Pro grubunda en az 1.000 sonuç ve en az 30 ayrı maç günü aranır.
 Günleri bütün olarak yeniden örnekleyen 2.000 tekrarlı %95 aralığın üst ucu her referansa karşı sıfırdan küçük olmalı.
-Ayrıca Brier düşmeli ve kalibrasyon hatası artmamalı. Geçenler yalnız elle inceleme adayıdır.
+Ayrıca Brier düşmeli ve kalibrasyon hatası artmamalı. 1,25+ olan en az 1.000 ortak,
+30 farklı maç gününe yayılan örnekte isabet artmalı ve oran eşiğindeki kapsama referansın
+altına düşmemeli. Geçenler yalnız elle inceleme adayıdır.
 Pazarlar arasında çoklu deneme, lig yoğunlaşması, sezon değişimi ve yeni bağımsız zaman dilimi ayrıca incelenmeli.
 Bantlardaki isabet ve fiyat avantajı ayrı ölçümlerdir. Hiçbiri garanti oluşturmaz.
 

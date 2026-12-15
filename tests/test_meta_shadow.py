@@ -86,3 +86,45 @@ def test_newer_invalid_board_blocks_previous_quote(tmp_path):
     outcome = m.record(ledger, lambda: NOW + dt.timedelta(seconds=10), "v")
     assert outcome["kayit"] == 0
     assert outcome["atlanan"]["tam_taze_pazar_yok"] == ["a"]
+
+
+def test_initial_is_frozen_on_same_fixture_and_reports_paired_125(tmp_path):
+    ledger = book(tmp_path)
+    calls = []
+    ledger.append("nesine", [dict(ROW, lig_adi="Nesine league")])
+
+    def initial(fixture, as_of):
+        calls.append((fixture["id"], fixture["lig_adi"], as_of))
+        return {"MS 1": .2, "MS X": .7, "MS 2": .1}
+
+    m.record(ledger, lambda: NOW, "v", initial=initial, observed=NOW)
+    row, = ledger.read("meta_golge")
+    assert calls == [("a", "Nesine league", NOW)]
+    assert row["pazarlar"]["MS"]["ilk"] == pytest.approx([.2, .7, .1])
+    assert not m.record(ledger, lambda: NOW, "v", initial=initial, observed=NOW)["kayit"]
+    assert len(calls) == 1
+    ledger.append("sonuclar", [FT])
+    summary = m.report(ledger)
+    assert "## İlk Motor ve piyasa motoru (yalnız ortak maçlar)" in summary
+    assert "| MS | İlk Motor | 1 | 0 | 1 | 0.0% | 100.0% |" in summary
+    assert "| MS | Temel motor (aynı maçlar) | 1 | 1 | 0 | 100.0% | 100.0% |" in summary
+
+
+def test_current_board_and_odds_floor_are_enforced(tmp_path):
+    ledger = book(tmp_path)
+    later = NOW + dt.timedelta(minutes=1)
+    assert m.record(ledger, lambda: later, "v", observed=later)["kayit"] == 0
+    sample = [(NOW.date(), {"ilk": [.7, .1, .2], "oranlar": [o, 3., 4.]}, 0)
+              for o in (1.24, 1.25, 1.26)]
+    assert m.odds_accuracy(sample, "ilk") == (2, 2, 0)
+
+
+def test_promotion_requires_accuracy_lift_at_equal_or_better_coverage(monkeypatch):
+    monkeypatch.setattr(m, "MIN_REVIEW", 30)
+    data = {"meta": [.7, .3], "motor": [.4, .6], "oranlar": [1.25, 2.]}
+    sample = [(day, data, 0) for day in range(30)]
+    assert m._accuracy_improved(sample, "motor")
+    assert not m._accuracy_improved([(day, data, 1) for day in range(30)], "motor")
+    excluded_for_meta = dict(data, oranlar=[1.24, 2.])
+    assert not m._accuracy_improved(sample + [(30, excluded_for_meta, 0)], "motor")
+    assert not m._accuracy_improved(sample[:-1], "motor")
