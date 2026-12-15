@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T05:38:23+00:00",
+ "started_utc": "2026-12-15T06:08:24+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 12,
-  "smarkets_markets": 922,
-  "smarkets_contracts": 1178,
-  "smarkets_markets_illiquid": 322,
-  "smarkets_references": 3,
+  "smarkets_markets": 919,
+  "smarkets_contracts": 1174,
+  "smarkets_markets_illiquid": 317,
+  "smarkets_references": 2,
   "matchbook_events": 145,
   "matchbook_references": 12,
   "references_total": 471,
-  "usable_refreshed": 15
+  "usable_refreshed": 14
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45501974",
    "inplay_enabled": false,
-   "modified": "2026-12-14T23:52:30.689142Z",
+   "modified": "2026-12-15T06:05:56.645425Z",
    "name": "Udon Banjan United FC vs Phitsanulok FC",
    "parent_id": "45501973",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -101,7 +101,6 @@
    "HALF_TIME_WINNER_3_WAY | Half-time result": 10,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 10,
    "HALF_TIME_CORRECT_SCORE | Half-time correct score": 10,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 10,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 10,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 10,
    "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 10,
@@ -116,7 +115,8 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 10,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 10,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 10,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 6,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 9,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 5,
    "TO_QUALIFY | To qualify": 3,
    "METHOD_OF_QUALIFICATION | Method of qualification": 2,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -2.5 / Brisbane Roar +2.5": 1,
@@ -157,34 +157,38 @@
    "502263942": {
     "bids": [
      {
+      "price": 4132,
+      "quantity": 169409
+     },
+     {
+      "price": 4098,
+      "quantity": 1948660
+     },
+     {
       "price": 4065,
-      "quantity": 570479
+      "quantity": 2460025
      },
      {
       "price": 4032,
-      "quantity": 1217900
+      "quantity": 124007
      },
      {
-      "price": 4000,
-      "quantity": 2500000
-     },
-     {
-      "price": 3906,
-      "quantity": 7314300
+      "price": 3968,
+      "quantity": 7347300
      }
     ],
     "offers": [
      {
-      "price": 4098,
-      "quantity": 424699
-     },
-     {
-      "price": 4167,
-      "quantity": 10985585
-     },
-     {
       "price": 4202,
-      "quantity": 7693679
+      "quantity": 7978519
+     },
+     {
+      "price": 4237,
+      "quantity": 1735207
+     },
+     {
+      "price": 4274,
+      "quantity": 5059400
      }
     ]
    }
@@ -1042,6 +1046,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T05:38:28+00:00",
+ "finished_utc": "2026-12-15T06:08:27+00:00",
  "refresh_status": "published"
 }
