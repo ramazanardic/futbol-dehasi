@@ -496,3 +496,14 @@ def test_two_motor_comparison_excludes_half_and_derived_fallback(tmp_path):
     assert [row["market"] for row in G.comparable_two_motors(ctx)] == ["3.5 Alt"]
     ctx.extra["ilk_motor_maclar"][0]["eslesme"] = "çoklu"
     assert G.comparable_two_motors(ctx) == []
+
+
+def test_strongest_shared_matches_requires_both_60_and_never_fills():
+    def row(home, market, first, closing, approved=True):
+        return dict(home=home, away="X", kickoff_utc="2026-12-11T20:00:00Z", market=market,
+                    onayli=approved, edge=.1, olasiliklar={"ilk": first, "kapanis": closing})
+    picks = [row("A", "MS 1", .91, .60), row("A", "2.5 Alt", .89, .71), row("B", "MS 1", .70, .70),
+             row("C", "MS 1", .599999, .90), row("D", "MS 1", .95, .90, False)]
+    assert [(r["home"], r["market"]) for r in G.strongest_shared_matches(picks)] == [("A", "2.5 Alt"), ("B", "MS 1")]
+    assert G.strongest_shared_matches(picks[3:]) == []
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60, .65) for i in range(8)])) == 6
