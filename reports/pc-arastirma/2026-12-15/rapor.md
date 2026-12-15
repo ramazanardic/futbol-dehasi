@@ -2,7 +2,7 @@
 
 91 maç · 55 kaynak eşleşmesi · 8 devre arşivi · 67 oran karşılaştırması.
 
-Kontrol: 2026-12-15T08:57+03:00 · [Eksiksiz yapılandırılmış çıktı](arastirma-genis.json)
+Kontrol: 2026-12-15T09:00+03:00 · [Eksiksiz yapılandırılmış çıktı](arastirma-genis.json)
 
 Kadın maçları kapsam dışıdır. “Açık pazar” bir tercih onayı değildir. Doğrulanmayan veri doldurulmaz.
 
@@ -48,10 +48,10 @@ Doğrulanamayan başlıklar: lig istatistik, sakat cezali, muhtemel 11, gol bekl
 - Kombine: Açık (29 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/adelaide-united-brisbane-roar-2026-12-15-47726 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/summary?event=401892157 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/adelaide-united-brisbane-roar-2026-12-15-47726 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/summary?event=401892157 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -90,8 +90,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/genoa-u20-cagliari-u20-2026-12-15-73386 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/genoa-u20-cagliari-u20-2026-12-15-73386 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -132,9 +132,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/farense-u23-felgueiras-u23-2026-12-15-98254 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/farense-u23-felgueiras-u23-2026-12-15-98254 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -173,8 +173,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -212,8 +212,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -252,8 +252,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -291,7 +291,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -330,8 +330,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -369,7 +369,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -408,8 +408,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/shabab-al-sahel-al-akhaa-al-ahli-2026-12-15-114813 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/shabab-al-sahel-al-akhaa-al-ahli-2026-12-15-114813 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -447,8 +447,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -488,8 +488,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/al-bukayriyah-jeddah-club-2026-12-15-43699 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/al-bukayriyah-jeddah-club-2026-12-15-43699 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -528,8 +528,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -568,8 +568,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/damac-al-raed-2026-12-15-43700 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/damac-al-raed-2026-12-15-43700 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -607,8 +607,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -647,8 +647,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/kitara-nec-2026-12-15-58950 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/kitara-nec-2026-12-15-58950 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -688,8 +688,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -731,9 +731,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/colchester-united-u21-coventry-city-u21-2026-12-15-62253 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/colchester-united-u21-coventry-city-u21-2026-12-15-62253 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -774,9 +774,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/peterborough-united-u21-barnsley-u21-2026-12-15-62248 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/peterborough-united-u21-barnsley-u21-2026-12-15-62248 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -815,8 +815,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -856,9 +856,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/fleetwood-town-u21-sheffield-united-u21-2026-12-15-62252 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/fleetwood-town-u21-sheffield-united-u21-2026-12-15-62252 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -897,8 +897,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -937,8 +937,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/updf-kigezi-homeboyz-2026-12-15-58949 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/updf-kigezi-homeboyz-2026-12-15-58949 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -977,8 +977,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Bültende görünmedi
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/ariana-bouchamma-2026-12-15-125783 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/ariana-bouchamma-2026-12-15-125783 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1017,8 +1017,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Bültende görünmedi
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/moknine-korba-2026-12-15-125786 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/moknine-korba-2026-12-15-125786 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1057,8 +1057,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Bültende görünmedi
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/egs-gafsa-kalaa-sport-2026-12-15-125784 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/egs-gafsa-kalaa-sport-2026-12-15-125784 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1097,8 +1097,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Bültende görünmedi
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/olympique-du-kef-jendouba-sport-2026-12-15-125787 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/olympique-du-kef-jendouba-sport-2026-12-15-125787 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1137,8 +1137,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Bültende görünmedi
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/co-medenine-stade-gabesien-2026-12-15-125781 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/co-medenine-stade-gabesien-2026-12-15-125781 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1178,8 +1178,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1218,8 +1218,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1259,9 +1259,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/venda-fc-hope-fc-2026-12-15-50136 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/venda-fc-hope-fc-2026-12-15-50136 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1301,9 +1301,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/magesi-casric-stars-2026-12-15-50137 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/magesi-casric-stars-2026-12-15-50137 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1344,9 +1344,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/benfica-u23-portimonense-u23-2026-12-15-98250 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/benfica-u23-portimonense-u23-2026-12-15-98250 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1391,9 +1391,9 @@ Doğrulanamayan başlıklar: lig istatistik, sakat cezali, muhtemel 11, gol bekl
 - Kombine: Açık (20 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/al-hazm-al-qadisiyah-fc-2026-12-15-47510 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/summary?event=401900851 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/al-hazm-al-qadisiyah-fc-2026-12-15-47510 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/summary?event=401900851 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1432,8 +1432,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (19 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/el-gouna-fc-abu-qair-semad-2026-12-15-89411 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/el-gouna-fc-abu-qair-semad-2026-12-15-89411 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1473,9 +1473,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/maritimo-u23-estoril-u23-2026-12-15-98252 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/maritimo-u23-estoril-u23-2026-12-15-98252 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1515,9 +1515,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/leixoes-u23-santa-clara-u23-2026-12-15-98251 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/leixoes-u23-santa-clara-u23-2026-12-15-98251 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1557,9 +1557,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/academico-viseu-u23-rio-ave-u23-2026-12-15-98257 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/academico-viseu-u23-rio-ave-u23-2026-12-15-98257 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1599,9 +1599,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/vizela-u23-moreirense-u23-2026-12-15-98255 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/vizela-u23-moreirense-u23-2026-12-15-98255 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1641,9 +1641,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/estrela-u23-gil-vicente-u23-2026-12-15-98256 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/estrela-u23-gil-vicente-u23-2026-12-15-98256 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1681,7 +1681,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1719,7 +1719,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1758,8 +1758,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/express-ura-2026-12-15-58952 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/express-ura-2026-12-15-58952 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1797,7 +1797,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1835,7 +1835,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1873,7 +1873,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1910,7 +1910,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1951,9 +1951,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/penafiel-u23-torreense-u23-2026-12-15-98259 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/penafiel-u23-torreense-u23-2026-12-15-98259 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -1991,7 +1991,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (20 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2030,8 +2030,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/concordia-csa-steaua-bucuresti-2026-12-15-36492 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/concordia-csa-steaua-bucuresti-2026-12-15-36492 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2077,9 +2077,9 @@ Doğrulanamayan başlıklar: lig istatistik, sakat cezali, muhtemel 11, gol bekl
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/stellenbosch-milford-fc-2026-12-15-47944 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901989 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/stellenbosch-milford-fc-2026-12-15-47944 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901989 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2125,10 +2125,10 @@ Doğrulanamayan başlıklar: lig istatistik, sakat cezali, muhtemel 11, gol bekl
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/kaizer-chiefs-ts-galaxy-2026-12-15-47941 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901987 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/kaizer-chiefs-ts-galaxy-2026-12-15-47941 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901987 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2173,10 +2173,10 @@ Doğrulanamayan başlıklar: lig istatistik, sakat cezali, muhtemel 11, aralarin
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/kruger-united-siwelele-2026-12-15-47946 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901991 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/kruger-united-siwelele-2026-12-15-47946 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901991 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2222,10 +2222,10 @@ Doğrulanamayan başlıklar: lig istatistik, sakat cezali, muhtemel 11, gol bekl
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/chippa-united-amazulu-2026-12-15-47942 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901992 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/chippa-united-amazulu-2026-12-15-47942 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901992 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2264,8 +2264,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/durban-city-marumo-gallants-2026-12-15-47945 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/durban-city-marumo-gallants-2026-12-15-47945 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2303,7 +2303,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (19 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2341,7 +2341,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (19 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2351,7 +2351,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - **İlk Motor kullanılan girdi:** durum: hesaplanmadi · neden: takim_belirsiz
 - **Kapanış kullanılan girdi:** durum: hesaplandi · MS keskin kaynak: Smarkets (borsa) · MS fiyat utc: 2026-12-15T04:09:03+00:00 · gol keskin kaynak: Smarkets (borsa) · gol fiyat utc: 2026-12-15T04:09:03+00:00
 - **Araştırma / model ayrımı:** Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez.
-- **hava saha:** Saha: Camp Municipal de Futbol Nou Sardenya, Barcelona (ESPN). Open-Meteo şehir tahmini: Barcelona, 21:00 TSİ: 12.1 °C / 0 % yağış olasılığı / 1.9 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
+- **hava saha:** Saha: Camp Municipal de Futbol Nou Sardenya, Barcelona (ESPN). Open-Meteo şehir tahmini: Barcelona, 21:00 TSİ: 11.4 °C / 0 % yağış olasılığı / 2.1 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
 - **form:** ESPN son maçlar: CE Europa: 01.12 4-4 (İç), 27.10 3-0 (Dış), 22.08 0-3 (Dış), 19.08 0-1 (Dış), 12.08 0-0 (Dış); Málaga: 12.12 0-6 (İç), 07.12 1-6 (Dış), 03.12 2-0 (Dış), 28.11 3-4 (İç), 22.11 0-1 (Dış)
 - **ic dis:** ESPN son beş örneklemi: CE Europa İç: 1 maç, 4-4 gol; CE Europa Dış: 4 maç, 3-4 gol; Málaga İç: 2 maç, 3-10 gol; Málaga Dış: 3 maç, 3-7 gol
 - **fikstur:** CE Europa: son doğrulanan maç 14 gün önce; Málaga: son doğrulanan maç 3 gün önce
@@ -2384,9 +2384,9 @@ Doğrulanamayan başlıklar: lig durumu, lig istatistik, sakat cezali, muhtemel 
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938086 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938086 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2397,7 +2397,7 @@ Doğrulanamayan başlıklar: lig durumu, lig istatistik, sakat cezali, muhtemel 
 - **İlk Motor kullanılan girdi:** durum: hesaplanmadi · neden: dort_mac_yok
 - **Kapanış kullanılan girdi:** durum: hesaplandi · MS keskin kaynak: Smarkets (borsa) · MS fiyat utc: 2026-12-15T04:09:03+00:00 · gol keskin kaynak: Smarkets (borsa) · gol fiyat utc: 2026-12-15T04:09:03+00:00
 - **Araştırma / model ayrımı:** Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez.
-- **hava saha:** Saha: Estadio Ruta de la Plata, Zamora (ESPN). Open-Meteo şehir tahmini: Zamora, 21:00 TSİ: 0.7 °C / 0 % yağış olasılığı / 5.3 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
+- **hava saha:** Saha: Estadio Ruta de la Plata, Zamora (ESPN). Open-Meteo şehir tahmini: Zamora, 21:00 TSİ: 0.7 °C / 0 % yağış olasılığı / 5.0 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
 - **form:** ESPN son maçlar: Zamora CF: 02.12 1-0 (İç), 29.10 2-0 (Dış), 20.08 1-0 (Dış), 04.12 0-0 (İç), 30.10 2-1 (Dış); Real Betis: 12.12 1-1 (İç), 09.12 0-0 (İç), 06.12 6-5 (Dış), 01.12 3-1 (Dış), 28.11 0-1 (İç)
 - **ic dis:** ESPN son beş örneklemi: Zamora CF İç: 2 maç, 1-0 gol; Zamora CF Dış: 3 maç, 5-1 gol; Real Betis İç: 3 maç, 1-2 gol; Real Betis Dış: 2 maç, 9-6 gol
 - **fikstur:** Zamora CF: son doğrulanan maç 13 gün önce; Real Betis: son doğrulanan maç 3 gün önce
@@ -2430,9 +2430,9 @@ Doğrulanamayan başlıklar: lig durumu, lig istatistik, sakat cezali, muhtemel 
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938071 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938071 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2471,8 +2471,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/usm-alger-aso-chlef-2026-12-15-40077 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/usm-alger-aso-chlef-2026-12-15-40077 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2511,8 +2511,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/exeter-u21-bristol-city-u21-2026-12-15-59578 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/exeter-u21-bristol-city-u21-2026-12-15-59578 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2551,9 +2551,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/alvechurch-leighton-town-2026-12-15-40408 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/alvechurch-leighton-town-2026-12-15-40408 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2592,8 +2592,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/weston-super-mare-billericay-town-2026-12-15-38477 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/weston-super-mare-billericay-town-2026-12-15-38477 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2633,8 +2633,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/salisbury-dorking-wanderers-2026-12-15-38517 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/salisbury-dorking-wanderers-2026-12-15-38517 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2684,12 +2684,12 @@ Doğrulanamayan başlıklar: sakat cezali, muhtemel 11, hakem, motivasyon, tekni
 - Kombine: Açık (24 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - QuantFoot maç arşivi - data/matches.csv - 2026-12-15
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://statsfera.com.tr/en/match/peterborough-notts-county-2026-12-15-56345 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880818 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://statsfera.com.tr/en/match/peterborough-notts-county-2026-12-15-56345 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880818 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2739,10 +2739,10 @@ Doğrulanamayan başlıklar: sakat cezali, muhtemel 11, hakem, motivasyon, tekni
 - Kombine: Açık (24 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - QuantFoot maç arşivi - data/matches.csv - 2026-12-15
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880825 · 2026-12-15T08:57+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880825 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2783,9 +2783,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (24 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://statsfera.com.tr/en/match/doncaster-oxford-united-2026-12-15-56330 · 2026-12-15T08:57+03:00
+- https://statsfera.com.tr/en/match/doncaster-oxford-united-2026-12-15-56330 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2835,10 +2835,10 @@ Doğrulanamayan başlıklar: sakat cezali, hakem, motivasyon, teknik direktor, h
 - Kombine: Açık (24 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - QuantFoot maç arşivi - data/matches.csv - 2026-12-15
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889241 · 2026-12-15T08:57+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889241 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2885,11 +2885,11 @@ Doğrulanamayan başlıklar: lig istatistik, sakat cezali, muhtemel 11, gol bekl
 - Kombine: Açık (24 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://statsfera.com.tr/en/match/colchester-port-vale-2026-12-15-49582 · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/summary?event=401881345 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://statsfera.com.tr/en/match/colchester-port-vale-2026-12-15-49582 · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/summary?event=401881345 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2928,9 +2928,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/cray-wanderers-leatherhead-2026-12-15-41227 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/58?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/cray-wanderers-leatherhead-2026-12-15-41227 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/58?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -2969,8 +2969,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (13 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/torquay-dover-2026-12-15-38509 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/torquay-dover-2026-12-15-38509 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3018,10 +3018,10 @@ Doğrulanamayan başlıklar: oyuncu istatistik, sakat cezali, muhtemel 11, hakem
 - Kombine: Açık (19 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - QuantFoot maç arşivi - data/matches.csv - 2026-12-15
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://statsfera.com.tr/en/match/cove-rangers-east-kilbride-2026-12-15-43774 · 2026-12-15T08:57+03:00
+- https://statsfera.com.tr/en/match/cove-rangers-east-kilbride-2026-12-15-43774 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3060,9 +3060,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/ashton-united-bury-2026-12-15-83664 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/ashton-united-bury-2026-12-15-83664 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3100,8 +3100,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3140,9 +3140,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/guiseley-afc-bamber-bridge-2026-12-15-83657 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/guiseley-afc-bamber-bridge-2026-12-15-83657 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3181,9 +3181,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/stourbridge-anstey-nomads-2026-12-15-40375 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/stourbridge-anstey-nomads-2026-12-15-40375 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3222,9 +3222,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/st-albans-city-brentwood-town-2026-12-15-41158 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/58?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/st-albans-city-brentwood-town-2026-12-15-41158 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/58?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3271,10 +3271,10 @@ Doğrulanamayan başlıklar: oyuncu istatistik, sakat cezali, muhtemel 11, hakem
 - Kombine: Açık (24 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - QuantFoot maç arşivi - data/matches.csv - 2026-12-15
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://statsfera.com.tr/en/match/dunfermline-morton-2026-12-15-82790 · 2026-12-15T08:57+03:00
+- https://statsfera.com.tr/en/match/dunfermline-morton-2026-12-15-82790 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3315,9 +3315,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (19 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 - https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv
-- https://statsfera.com.tr/en/match/spartans-dumbarton-2026-12-15-82941 · 2026-12-15T08:57+03:00
+- https://statsfera.com.tr/en/match/spartans-dumbarton-2026-12-15-82941 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3355,7 +3355,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (20 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3393,7 +3393,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (20 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3431,8 +3431,8 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3471,9 +3471,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/real-bedford-kettering-town-2026-12-15-40438 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/real-bedford-kettering-town-2026-12-15-40438 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3512,9 +3512,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/hanwell-town-uxbridge-2026-12-15-40722 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/60?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/hanwell-town-uxbridge-2026-12-15-40722 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/60?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3553,9 +3553,9 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/chichester-city-gloucester-city-2026-12-15-40743 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/60?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/chichester-city-gloucester-city-2026-12-15-40743 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/60?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3593,7 +3593,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (29 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3637,9 +3637,9 @@ Doğrulanamayan başlıklar: lig durumu, lig istatistik, sakat cezali, muhtemel 
 - Kombine: Açık (28 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/summary?event=401932185 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/summary?event=401932185 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3676,7 +3676,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3687,7 +3687,7 @@ Doğrulanamayan başlıklar: form, ic dis, lig durumu, lig istatistik, oyuncu is
 - **İlk Motor kullanılan girdi:** durum: hesaplandi · arsiv: ['espn/esp.copa_del_rey&#124;espana/cup', 'FC Cartagena', 'Sevilla'] · son gecmis veri: 2025-10-29 · elo: True · arsiv eski: True
 - **Kapanış kullanılan girdi:** durum: hesaplandi · MS keskin kaynak: Matchbook (borsa) · MS fiyat utc: 2026-12-15T04:09:01+00:00 · gol keskin kaynak: Matchbook (borsa) · gol fiyat utc: 2026-12-15T04:09:01+00:00
 - **Araştırma / model ayrımı:** Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez.
-- **hava saha:** Saha: Estadio Cartagonova, Cartagena (ESPN). Open-Meteo şehir tahmini: Cartagena, 23:00 TSİ: 13.4 °C / 0 % yağış olasılığı / 3.3 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
+- **hava saha:** Saha: Estadio Cartagonova, Cartagena (ESPN). Open-Meteo şehir tahmini: Cartagena, 23:00 TSİ: 12.7 °C / 0 % yağış olasılığı / 3.4 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
 - **form:** ESPN son maçlar: FC Cartagena: 01.12 4-3 (İç), 18.11 2-1 (Dış), 23.08 1-1 (İç), 19.08 0-2 (Dış), 12.08 3-0 (İç); Sevilla: 11.12 0-0 (Dış), 07.12 6-1 (İç), 03.12 8-1 (Dış), 29.11 4-2 (Dış), 21.11 1-1 (İç)
 - **ic dis:** ESPN son beş örneklemi: FC Cartagena İç: 3 maç, 8-4 gol; FC Cartagena Dış: 2 maç, 2-3 gol; Sevilla İç: 2 maç, 7-2 gol; Sevilla Dış: 3 maç, 12-3 gol
 - **fikstur:** FC Cartagena: son doğrulanan maç 14 gün önce; Sevilla: son doğrulanan maç 4 gün önce
@@ -3721,9 +3721,9 @@ Doğrulanamayan başlıklar: lig durumu, lig istatistik, sakat cezali, muhtemel 
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938072 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938072 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3734,7 +3734,7 @@ Doğrulanamayan başlıklar: lig durumu, lig istatistik, sakat cezali, muhtemel 
 - **İlk Motor kullanılan girdi:** durum: hesaplandi · arsiv: ['espn/esp.copa_del_rey&#124;espana/cup', 'Antequera CF', 'Villarreal'] · son gecmis veri: 2026-12-01 · elo: True · arsiv eski: False
 - **Kapanış kullanılan girdi:** durum: hesaplandi · MS keskin kaynak: Smarkets (borsa) · MS fiyat utc: 2026-12-15T04:09:03+00:00 · gol keskin kaynak: Smarkets (borsa) · gol fiyat utc: 2026-12-15T04:09:03+00:00
 - **Araştırma / model ayrımı:** Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez.
-- **hava saha:** Saha: Estadio El Maulí, Antequera (ESPN). Open-Meteo şehir tahmini: Antequera, 23:00 TSİ: 11.7 °C / 0 % yağış olasılığı / 9.4 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
+- **hava saha:** Saha: Estadio El Maulí, Antequera (ESPN). Open-Meteo şehir tahmini: Antequera, 23:00 TSİ: 11.7 °C / 0 % yağış olasılığı / 9.7 km/sa rüzgâr. Gerçek saha/zemin ölçümü değil.
 - **form:** ESPN son maçlar: Antequera CF: 01.12 2-0 (İç), 29.10 2-0 (İç), 08.08 0-3 (İç), 30.10 1-1 (Dış), 06.12 0-2 (İç); Villarreal: 12.12 2-0 (İç), 08.12 4-2 (İç), 05.12 3-1 (İç), 02.12 2-1 (Dış), 29.11 2-1 (Dış)
 - **ic dis:** ESPN son beş örneklemi: Antequera CF İç: 4 maç, 4-5 gol; Antequera CF Dış: 1 maç, 1-1 gol; Villarreal İç: 3 maç, 9-3 gol; Villarreal Dış: 2 maç, 4-2 gol
 - **fikstur:** Antequera CF: son doğrulanan maç 14 gün önce; Villarreal: son doğrulanan maç 3 gün önce
@@ -3767,9 +3767,9 @@ Doğrulanamayan başlıklar: lig durumu, lig istatistik, sakat cezali, muhtemel 
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938087 · 2026-12-15T08:57+03:00
-- https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938087 · 2026-12-15T09:00+03:00
+- https://api.open-meteo.com/v1/forecast · 2026-12-15T09:00+03:00
 
 </details>
 
@@ -3810,8 +3810,8 @@ Doğrulanamayan başlıklar: form, lig durumu, lig istatistik, oyuncu istatistik
 - Kombine: Açık (2 satır)
 
 **Kaynaklar**
-- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00
-- https://statsfera.com.tr/en/match/sporting-cp-u23-famalicao-u23-2026-12-15-98253 · 2026-12-15T08:57+03:00
-- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00
+- https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T09:00+03:00
+- https://statsfera.com.tr/en/match/sporting-cp-u23-famalicao-u23-2026-12-15-98253 · 2026-12-15T09:00+03:00
+- https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T09:00+03:00
 
 </details>
