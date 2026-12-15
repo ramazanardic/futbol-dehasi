@@ -322,18 +322,74 @@ def fetch_open_interest(
     return round(total, 2) if found else None
 
 
+def fetch_whale_trades(
+    session: requests.Session,
+    condition_ids: Sequence[str],
+    *,
+    min_cash_usd: float = 2_500.0,
+    lookback_minutes: float = 60.0,
+    now: dt.datetime | None = None,
+    deadline: float | None = None,
+) -> dict[str, Any]:
+    """Data API /trades üzerinden son N dakikadaki balina işlemlerini (nakit USD) özetler."""
+    ref_now = now or dt.datetime.now(dt.timezone.utc)
+    cutoff_ts = ref_now.timestamp() - max(1.0, float(lookback_minutes)) * 60.0
+    net_buy = 0.0
+    total_cash = 0.0
+    max_trade = 0.0
+    count = 0
+    for cid in dict.fromkeys(c for c in condition_ids if c):
+        if deadline is not None and time.monotonic() >= deadline:
+            break
+        data = _request_json(
+            session, "GET", f"{DATA_API}/trades",
+            params={"market": cid, "filterType": "CASH", "filterAmount": int(min_cash_usd), "limit": 25},
+            timeout=(5.0, 8.0), retries=0, deadline=deadline,
+        )
+        if not isinstance(data, list):
+            continue
+        for tr in data:
+            if not isinstance(tr, Mapping):
+                continue
+            ts = _as_float(tr.get("timestamp"))
+            if ts is not None and ts > 1e12:
+                ts /= 1000.0
+            if ts is None or ts < cutoff_ts:
+                continue
+            price = _as_float(tr.get("price"))
+            size = _as_float(tr.get("size"))
+            cash = _as_float(tr.get("usdcSize")) or (price * size if price is not None and size is not None else None)
+            if cash is None or cash < min_cash_usd:
+                continue
+            side = str(tr.get("side") or "").upper()
+            total_cash += cash
+            net_buy += cash if side != "SELL" else -cash
+            max_trade = max(max_trade, cash)
+            count += 1
+    return {
+        "count": count,
+        "total_usd": round(total_cash, 2),
+        "net_buy_usd": round(net_buy, 2),
+        "max_trade_usd": round(max_trade, 2),
+    }
+
+
 def fetch_price_history_deltas(
     session: requests.Session,
     token_id: str,
     *,
     now: dt.datetime | None = None,
     deadline: float | None = None,
+    live: bool = False,
 ) -> dict[str, float]:
-    """CLOB /prices-history üzerinden son 1 saat ve 6 saat olasılık kaymasını (steam) hesaplar."""
+    """CLOB /prices-history üzerinden olasılık kaymasını (canlıda 5/15/60 dk, maç önünde 1/6 saat) hesaplar."""
     ref_now = now or dt.datetime.now(dt.timezone.utc)
+    end_ts = int(ref_now.timestamp())
+    start_ts = end_ts - (3600 if live else 6 * 3600)
+    fidelity = 1 if live else 5
     data = _request_json(
         session, "GET", f"{CLOB_API}/prices-history",
-        params={"market": token_id, "interval": "6h", "fidelity": 15},
+        params={"market": token_id, "startTs": start_ts, "endTs": end_ts, "fidelity": fidelity},
         timeout=(5.0, 8.0), retries=0, deadline=deadline,
     )
     hist = (data or {}).get("history") if isinstance(data, Mapping) else None
@@ -350,14 +406,22 @@ def fetch_price_history_deltas(
     pts.sort(key=lambda x: x[0])
     latest_t, latest_p = pts[-1]
     out: dict[str, float] = {}
-    for label, secs in (("delta_1h", 3600.0), ("delta_6h", 6 * 3600.0)):
+    windows = (("delta_5m", 300.0), ("delta_15m", 900.0), ("delta_1h", 3600.0)) if live else (("delta_1h", 3600.0), ("delta_6h", 6 * 3600.0))
+    for label, secs in windows:
         target = latest_t - secs
         anchor = min(pts, key=lambda x: abs(x[0] - target))
         if abs(anchor[0] - target) <= secs * 0.6 and anchor[0] < latest_t:
             out[label] = round(latest_p - anchor[1], 4)
-    if ref_now.timestamp() - latest_t > 3600.0:
+    if ref_now.timestamp() - latest_t > (600.0 if live else 3600.0):
         out["stale_history"] = 1.0
     return out
+
+
+def _live_event_open(event: Mapping[str, Any]) -> bool:
+    status = str(event.get("status") or "").strip().casefold().replace("_", " ")
+    return (event.get("live") is True and not event.get("ended") and not event.get("closed")
+            and status not in {"ft", "final", "finished", "full time", "ended",
+                               "postponed", "cancelled", "canceled", "abandoned", "suspended"})
 
 
 def parse_event_to_reference(
@@ -369,6 +433,8 @@ def parse_event_to_reference(
     max_spread: float = MAX_SPREAD,
     min_volume_usd: float = MIN_VOLUME_USD,
     min_liquidity_usd: float = MIN_LIQUIDITY_USD,
+    include_live: bool = False,
+    live_max_minutes: float = 125.0,
 ) -> dict[str, Any] | None:
     """Tek bir Polymarket futbol etkinliğini QuantFoot referans kaydına dönüştürür."""
     title = str(event.get("title") or "").strip()
@@ -382,9 +448,18 @@ def parse_event_to_reference(
     if excluded({"home": home, "away": away, "league": league}):
         return None
 
-    ko = _parse_iso(event.get("startTime") or event.get("gameStartTime") or event.get("eventDate") or event.get("endDate"))
-    if ko is None or not (now < ko <= now + dt.timedelta(hours=window_hours)):
+    ko = _parse_iso((event.get("gameStartTime") if include_live else None) or event.get("startTime") or event.get("gameStartTime") or event.get("eventDate") or event.get("endDate"))
+    if ko is None:
         return None
+    elapsed_min = (now - ko).total_seconds() / 60.0
+    is_live = False
+    if elapsed_min >= 0.0:
+        if not include_live or elapsed_min > live_max_minutes or not _live_event_open(event):
+            return None
+        is_live = True
+    elif ko > now + dt.timedelta(hours=window_hours):
+        return None
+    eff_spread = max(max_spread, 0.05) if is_live else max_spread
 
     vol = _as_float(event.get("volume")) or 0.0
     liq = _as_float(event.get("liquidity")) or 0.0
@@ -399,6 +474,7 @@ def parse_event_to_reference(
     x12_spreads: list[float] = []
     x12_tokens: dict[str, str] = {}
     x12_cids: list[str] = []
+    x12_side_imbalance: dict[str, dict[str, float]] = {}
     x12_depth_bid = 0.0
     x12_depth_ask = 0.0
     ou25: list[Any] | None = None
@@ -409,6 +485,11 @@ def parse_event_to_reference(
     for m in raw_markets:
         qtext = str(m.get("question") or m.get("groupItemTitle") or "").strip()
         gtitle = str(m.get("groupItemTitle") or "").strip()
+        if is_live:
+            uma_st = str(m.get("umaResolutionStatus") or "").casefold()
+            if uma_st in {"proposed", "resolved"} or m.get("acceptingOrders") is False:
+                continue
+            m = {k: v for k, v in m.items() if k not in {"bestBid", "bestAsk"}}
         if not qtext or is_non_90m_market(qtext) or _CORNER_CARD_RE.search(qtext):
             continue
         m_vol = _as_float(m.get("volumeNum") or m.get("volume")) or 0.0
@@ -422,7 +503,7 @@ def parse_event_to_reference(
 
         if ou_match and not is_2h:
             line_str = f"{float(ou_match.group(1)):g}"
-            parsed = _parse_binary_yes_no(m, books_by_token, max_spread)
+            parsed = _parse_binary_yes_no(m, books_by_token, eff_spread)
             if parsed is not None:
                 outcomes = [str(o).strip().casefold() for o in _as_list(m.get("outcomes"))]
                 p0, p1, sp = parsed[0], parsed[1], parsed[2]
@@ -437,7 +518,7 @@ def parse_event_to_reference(
             continue
 
         if _BTTS_RE.search(qtext):
-            parsed = _parse_binary_yes_no(m, books_by_token, max_spread)
+            parsed = _parse_binary_yes_no(m, books_by_token, eff_spread)
             if parsed is not None:
                 p_yes, p_no = parsed[0], parsed[1]
                 if is_1h:
@@ -451,7 +532,7 @@ def parse_event_to_reference(
         label_src = gtitle or qtext
         if is_2h:
             continue
-        parsed = _parse_binary_yes_no(m, books_by_token, max_spread)
+        parsed = _parse_binary_yes_no(m, books_by_token, eff_spread)
         if parsed is None:
             continue
         p_yes, _, sp, bd, ad, tok = parsed
@@ -469,6 +550,9 @@ def parse_event_to_reference(
             x12_spreads.append(sp)
             x12_depth_bid += bd
             x12_depth_ask += ad
+            tot_d = bd + ad
+            imb = round((bd - ad) / tot_d, 3) if tot_d > 0 else 0.0
+            x12_side_imbalance[slot] = {"bid_usd": bd, "ask_usd": ad, "imbalance": imb}
             if tok:
                 x12_tokens[slot] = tok
             if m.get("conditionId"):
@@ -479,6 +563,10 @@ def parse_event_to_reference(
     s_x12 = x12_probs["HOME"] + x12_probs["DRAW"] + x12_probs["AWAY"]
     if not (0.95 <= s_x12 <= 1.05):
         return None
+    if is_live:
+        # Gamma API bitmiş maçı geç kapattığı için kesinleşmiş (>= %97) tahtaları ele
+        if sum(1 for p in x12_probs.values() if 0.03 < p < 0.97) < 2:
+            return None
 
     if {"HOME", "DRAW", "AWAY"} == set(ht_probs):
         s_ht = ht_probs["HOME"] + ht_probs["DRAW"] + ht_probs["AWAY"]
@@ -508,6 +596,11 @@ def parse_event_to_reference(
             "liquidity_usd": round(liq, 2),
             "bid_depth_usd": round(x12_depth_bid, 2),
             "ask_depth_usd": round(x12_depth_ask, 2),
+            "side_depth": x12_side_imbalance,
+            "is_live": is_live,
+            "elapsed_min": round(elapsed_min, 1) if is_live else None,
+            "score": event.get("score"),
+            "period": event.get("period"),
             "tokens": x12_tokens,
             "condition_ids": x12_cids,
         },
@@ -527,6 +620,8 @@ def fetch_polymarket_references(
     min_liquidity_usd: float = MIN_LIQUIDITY_USD,
     include_history: bool = False,
     include_oi: bool = False,
+    include_live: bool = False,
+    include_whales: bool = False,
     max_history_events: int = 25,
     time_budget_s: float = 45.0,
     session: requests.Session | None = None,
@@ -587,8 +682,12 @@ def fetch_polymarket_references(
         title = str(ev.get("title") or "")
         if is_non_90m_market(title) or parse_match_teams(title) is None:
             continue
-        ko = _parse_iso(ev.get("startTime") or ev.get("gameStartTime") or ev.get("eventDate") or ev.get("endDate"))
-        if ko is None or not (ref_now < ko <= horizon):
+        ko = _parse_iso((ev.get("gameStartTime") if include_live else None) or ev.get("startTime") or ev.get("gameStartTime") or ev.get("eventDate") or ev.get("endDate"))
+        if ko is None:
+            continue
+        elapsed_min = (ref_now - ko).total_seconds() / 60.0
+        in_live = include_live and (0.0 <= elapsed_min <= 125.0) and _live_event_open(ev)
+        if not in_live and not (ref_now < ko <= horizon):
             continue
         candidate_events.append(ev)
         for m in ev.get("markets") or []:
@@ -601,22 +700,27 @@ def fetch_polymarket_references(
         rec = parse_event_to_reference(
             ev, books, now=ref_now, window_hours=window_hours,
             max_spread=max_spread, min_volume_usd=min_volume_usd, min_liquidity_usd=min_liquidity_usd,
+            include_live=include_live,
         )
         if rec is not None:
             refs.append(rec)
 
-    if (include_history or include_oi) and refs:
-        refs.sort(key=lambda r: float((r.get("polymarket_meta") or {}).get("volume_usd") or 0.0), reverse=True)
+    if (include_history or include_oi or include_whales) and refs:
+        refs.sort(
+            key=lambda r: (bool((r.get("polymarket_meta") or {}).get("is_live")), float((r.get("polymarket_meta") or {}).get("volume_usd") or 0.0)),
+            reverse=True,
+        )
         for rec in refs[:max_history_events]:
             if time.monotonic() >= deadline:
                 break
             pm = rec["polymarket_meta"]
+            rec_live = bool(pm.get("is_live"))
             if include_history:
                 steam: dict[str, dict[str, float]] = {}
                 for side, tok in (pm.get("tokens") or {}).items():
                     if time.monotonic() >= deadline:
                         break
-                    deltas = fetch_price_history_deltas(sess, str(tok), now=ref_now, deadline=deadline)
+                    deltas = fetch_price_history_deltas(sess, str(tok), now=ref_now, deadline=deadline, live=rec_live)
                     if deltas:
                         steam[side] = deltas
                 if steam:
@@ -625,6 +729,10 @@ def fetch_polymarket_references(
                 oi = fetch_open_interest(sess, pm["condition_ids"], deadline=deadline)
                 if oi is not None:
                     pm["open_interest_usd"] = oi
+            if include_whales and pm.get("condition_ids"):
+                wh = fetch_whale_trades(sess, pm["condition_ids"], lookback_minutes=20.0 if rec_live else 60.0, now=ref_now, deadline=deadline)
+                if wh.get("count", 0) > 0:
+                    pm["whales"] = wh
 
     meta_log["references"] = len(refs)
     return refs, meta_log
