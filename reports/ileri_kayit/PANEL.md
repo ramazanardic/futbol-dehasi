@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T09:24:36+00:00.
-Maç öncesi tahmin 706, doğrulanmış sonuç 614.
+Son kayıt turu (UTC) 2026-12-15T10:24:35+00:00.
+Maç öncesi tahmin 706, doğrulanmış sonuç 615.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -25,10 +25,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 5-1 | 86.00 | 110.00 | +27.91% |
 | 2026-12-15 | Colchester United U21 – Coventry City U21 | MS 1 | 3.04 | 3.63 | +19.41% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-0 | 44.50 | 53.00 | +19.10% |
+| 2026-12-15 | Al-Hazem Saudi Club – Al-Qadisiyah | MS 1 + 3.5 Üst | 16.80 | 13.60 | -19.05% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-2 | 40.50 | 48.00 | +18.52% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-1 | 30.00 | 35.50 | +18.33% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + 4.5 Üst | 6.95 | 8.13 | +16.98% |
+| 2026-12-15 | Al-Hazem Saudi Club – Al-Qadisiyah | MS 1 + 2.5 Üst | 8.46 | 7.13 | -15.72% |
+| 2026-12-15 | Al-Hazem Saudi Club – Al-Qadisiyah | MS 1 + KG Var | 9.26 | 7.85 | -15.23% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + 3.5 Üst | 4.46 | 5.13 | +15.02% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 0-4 | 84.00 | 73.00 | -13.10% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Ev 2.5 Üst | 3.26 | 3.68 | +12.88% |
-| 2026-12-15 | Al-Hazem Saudi Club – Al-Qadisiyah | MS 1 + 3.5 Üst | 16.80 | 14.65 | -12.80% |
