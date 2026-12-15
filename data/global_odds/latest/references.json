@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T22:54:48+00:00",
+ "generated_utc": "2026-12-15T23:10:29+00:00",
  "full_utc": "2026-12-15T21:11:58+00:00",
  "references": [
   {
@@ -585,20 +585,20 @@
    "away": "Once Caldas",
    "kickoff_utc": "2026-12-16T00:30:00.000Z",
    "x12": [
-    2.0747,
-    3.4164,
-    4.4385
+    2.0802,
+    3.4255,
+    4.3986
    ],
    "ou": [
     2.5,
     [
-     2.4703,
-     1.6801
+     2.485,
+     1.6734
     ]
    ],
-   "fetched_utc": "2026-12-15T22:54:45+00:00",
+   "fetched_utc": "2026-12-15T23:10:16+00:00",
    "x12_spread": -0.0043,
-   "ou_spread": -0.0033
+   "ou_spread": -0.0065
   },
   {
    "source": "Matchbook (borsa)",
@@ -4650,9 +4650,9 @@
    "away": "Once Caldas",
    "kickoff_utc": "2026-12-16T00:30:00Z",
    "x12": [
-    2.1049,
-    3.384,
-    4.3589
+    2.1054,
+    3.3679,
+    4.3838
    ],
    "ou": [
     2.5,
@@ -4661,100 +4661,100 @@
      1.6686
     ]
    ],
-   "fetched_utc": "2026-12-15T22:54:44+00:00",
-   "x12_spread": 0.0272,
+   "fetched_utc": "2026-12-15T23:10:15+00:00",
+   "x12_spread": 0.0224,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4731,
-     "NO|No": 0.5269
+     "YES|Yes": 0.4741,
+     "NO|No": 0.5259
     },
     "Half-time/full-time": {
-     "HOME_HOME|América de Cali / América de Cali": 0.272,
-     "HOME_AWAY|América de Cali / Once Caldas": 0.0146,
-     "HOME_DRAW|América de Cali / Draw": 0.0555,
-     "AWAY_HOME|Once Caldas / América de Cali": 0.0271,
-     "AWAY_AWAY|Once Caldas / Once Caldas": 0.1153,
-     "AWAY_DRAW|Once Caldas / Draw": 0.0493,
-     "DRAW_HOME|Draw / América de Cali": 0.178,
-     "DRAW_AWAY|Draw / Once Caldas": 0.0949,
-     "DRAW_DRAW|Draw / Draw": 0.1933
+     "HOME_HOME|América de Cali / América de Cali": 0.2709,
+     "HOME_AWAY|América de Cali / Once Caldas": 0.014,
+     "HOME_DRAW|América de Cali / Draw": 0.0566,
+     "AWAY_HOME|Once Caldas / América de Cali": 0.0274,
+     "AWAY_AWAY|Once Caldas / Once Caldas": 0.1149,
+     "AWAY_DRAW|Once Caldas / Draw": 0.0491,
+     "DRAW_HOME|Draw / América de Cali": 0.1772,
+     "DRAW_AWAY|Draw / Once Caldas": 0.0974,
+     "DRAW_DRAW|Draw / Draw": 0.1925
     },
     "Half-time result": {
-     "HOME|América de Cali": 0.3533,
-     "DRAW|Draw": 0.4563,
-     "AWAY|Once Caldas": 0.1904
+     "HOME|América de Cali": 0.3547,
+     "DRAW|Draw": 0.4565,
+     "AWAY|Once Caldas": 0.1888
     },
     "Winner and both teams to score": {
-     "HOME_YES|América de Cali / Yes": 0.1839,
-     "DRAW_YES|Draw / Yes": 0.1914,
-     "AWAY_YES|Once Caldas / Yes": 0.0919,
-     "HOME_NO|América de Cali / No": 0.2975,
-     "DRAW_NO|Draw / No": 0.1039,
-     "AWAY_NO|Once Caldas / No": 0.1313
+     "HOME_YES|América de Cali / Yes": 0.1836,
+     "DRAW_YES|Draw / Yes": 0.1932,
+     "AWAY_YES|Once Caldas / Yes": 0.0928,
+     "HOME_NO|América de Cali / No": 0.2944,
+     "DRAW_NO|Draw / No": 0.1035,
+     "AWAY_NO|Once Caldas / No": 0.1325
     },
     "First half winner and both teams to score": {
-     "HOME_YES|América de Cali / Yes": 0.0351,
-     "DRAW_YES|Draw / Yes": 0.1029,
+     "HOME_YES|América de Cali / Yes": 0.035,
+     "DRAW_YES|Draw / Yes": 0.1028,
      "AWAY_YES|Once Caldas / Yes": 0.0217,
-     "HOME_NO|América de Cali / No": 0.3103,
-     "DRAW_NO|Draw / No": 0.3639,
-     "AWAY_NO|Once Caldas / No": 0.1661
+     "HOME_NO|América de Cali / No": 0.3099,
+     "DRAW_NO|Draw / No": 0.3648,
+     "AWAY_NO|Once Caldas / No": 0.1659
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|América de Cali / over 1.5 goals": 0.3361,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1944,
-     "AWAY_OVER|Once Caldas / over 1.5 goals": 0.1371,
-     "HOME_UNDER|América de Cali / under 1.5 goals": 0.1417,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.1044,
-     "AWAY_UNDER|Once Caldas / under 1.5 goals": 0.0863
+     "HOME_OVER|América de Cali / over 1.5 goals": 0.3327,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.1924,
+     "AWAY_OVER|Once Caldas / over 1.5 goals": 0.1428,
+     "HOME_UNDER|América de Cali / under 1.5 goals": 0.1418,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.102,
+     "AWAY_UNDER|Once Caldas / under 1.5 goals": 0.0882
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|América de Cali / over 2.5 goals": 0.2431,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0553,
-     "AWAY_OVER|Once Caldas / over 2.5 goals": 0.1041,
-     "HOME_UNDER|América de Cali / under 2.5 goals": 0.2342,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2447,
-     "AWAY_UNDER|Once Caldas / under 2.5 goals": 0.1185
+     "HOME_OVER|América de Cali / over 2.5 goals": 0.2415,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0556,
+     "AWAY_OVER|Once Caldas / over 2.5 goals": 0.1067,
+     "HOME_UNDER|América de Cali / under 2.5 goals": 0.2304,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2457,
+     "AWAY_UNDER|Once Caldas / under 2.5 goals": 0.1201
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|América de Cali / over 3.5 goals": 0.1101,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0548,
-     "AWAY_OVER|Once Caldas / over 3.5 goals": 0.0404,
-     "HOME_UNDER|América de Cali / under 3.5 goals": 0.3667,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2425,
-     "AWAY_UNDER|Once Caldas / under 3.5 goals": 0.1855
+     "HOME_OVER|América de Cali / over 3.5 goals": 0.1093,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.055,
+     "AWAY_OVER|Once Caldas / over 3.5 goals": 0.0405,
+     "HOME_UNDER|América de Cali / under 3.5 goals": 0.3663,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2431,
+     "AWAY_UNDER|Once Caldas / under 3.5 goals": 0.1859
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|América de Cali / over 4.5 goals": 0.0551,
+     "HOME_OVER|América de Cali / over 4.5 goals": 0.0552,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0078,
-     "AWAY_OVER|Once Caldas / over 4.5 goals": 0.0216,
-     "HOME_UNDER|América de Cali / under 4.5 goals": 0.4246,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2893,
-     "AWAY_UNDER|Once Caldas / under 4.5 goals": 0.2015
+     "AWAY_OVER|Once Caldas / over 4.5 goals": 0.0217,
+     "HOME_UNDER|América de Cali / under 4.5 goals": 0.422,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2898,
+     "AWAY_UNDER|Once Caldas / under 4.5 goals": 0.2036
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1025,
-     "OVER|Over 0.5 goals": 0.8975
+     "UNDER|Under 0.5 goals": 0.1014,
+     "OVER|Over 0.5 goals": 0.8986
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.3273,
-     "OVER|Over 1.5 goals": 0.6727
+     "UNDER|Under 1.5 goals": 0.3295,
+     "OVER|Over 1.5 goals": 0.6705
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.799,
-     "OVER|Over 3.5 goals": 0.201
+     "UNDER|Under 3.5 goals": 0.8006,
+     "OVER|Over 3.5 goals": 0.1994
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9193,
-     "OVER|Over 4.5 goals": 0.0807
+     "UNDER|Under 4.5 goals": 0.9162,
+     "OVER|Over 4.5 goals": 0.0838
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3604,
-     "OVER|Over 0.5 goals": 0.6396
+     "UNDER|Under 0.5 goals": 0.3611,
+     "OVER|Over 0.5 goals": 0.6389
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.7325,
-     "OVER|Over 1.5 goals": 0.2675
+     "UNDER|Under 1.5 goals": 0.7369,
+     "OVER|Over 1.5 goals": 0.2631
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.9206,
