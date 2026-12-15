@@ -476,3 +476,19 @@ def test_confidence_rankings_compare_markets_without_promoting_model_only(tmp_pa
     assert "Pas: onaylı seçim yok." in G.render(ctx, [])
     m.nesine_ek.clear()
     assert not G.confidence_rankings(ctx.matches, ctx.now)["model_tahminleri"]
+
+
+def test_three_motor_comparison_requires_identical_full_match_line(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    ctx.extra["ilk_motor_maclar"] = [{"keskin_mac_anahtari": m.key, "eslesme": "güncel",
+                                    "olasiliklar": {"3.5 Alt": .75, "MS X": .25}}]
+    m.nesine_ek["3.5 Alt"] = 1.25
+    m.kapanis = {"3.5 Alt": .73, "MS X": .26}
+    m.yari = {"İY X": .35}
+    assert G.comparable_three_motors(ctx) == []
+    m.yari["3.5 Alt"] = .72
+    [row] = G.comparable_three_motors(ctx)
+    assert row["olasiliklar"] == {"ilk": .75, "kapanis": .73, "yari": .72}
+    assert not row["kapanis_yari_bagimsiz"] and row["onay_degildir"]
+    ctx.extra["ilk_motor_maclar"][0]["eslesme"] = "çoklu"
+    assert G.comparable_three_motors(ctx) == []
