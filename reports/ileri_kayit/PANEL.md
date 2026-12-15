@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T08:24:39+00:00.
-Maç öncesi tahmin 705, doğrulanmış sonuç 614.
+Son kayıt turu (UTC) 2026-12-15T09:24:36+00:00.
+Maç öncesi tahmin 706, doğrulanmış sonuç 614.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -14,6 +14,7 @@ Karışım iki motora eşit ağırlıkla başlar. Bir maç için yalnız tahmin 
 | Pro | 161 | %53.4 | 0.5849 | 0.9797 |
 | Kapanış | 161 | %54.7 | 0.5642 | 0.9532 |
 | Öğrenen karışım | 161 | %52.8 | 0.5741 | 0.9666 |
+| Log-Pool karışım | 161 | %54.7 | 0.5642 | 0.9532 |
 
 ## Nesine oran hareketleri
 
@@ -30,4 +31,4 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + 3.5 Üst | 4.46 | 5.13 | +15.02% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 0-4 | 84.00 | 73.00 | -13.10% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Ev 2.5 Üst | 3.26 | 3.68 | +12.88% |
-| 2026-12-15 | Colchester United U21 – Coventry City U21 | Hnd(+1) 1 | 1.72 | 1.94 | +12.79% |
+| 2026-12-15 | Al-Hazem Saudi Club – Al-Qadisiyah | MS 1 + 3.5 Üst | 16.80 | 14.65 | -12.80% |
