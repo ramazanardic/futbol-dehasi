@@ -342,6 +342,7 @@ def build_auto_research(
     *,
     data_root: Path | str = REPO_ROOT / "data",
     allow_network: bool = True,
+    engine_groups: dict | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """Maç listesi için otomatik ön araştırma (``arastirma_girdileri``) ve ``kadro_kontrol`` payload'ları üretir.
 
@@ -351,6 +352,8 @@ def build_auto_research(
     matches = [m for m in matches if not is_women_match(m.league, m.home, m.away)]
     if not matches:
         return {}, {}
+    from quantfoot.data import engine_archive
+
     root = Path(data_root)
     df = load_archive_history(root, before_day=day)
     xg_df = load_understat_xg(root, before_day=day)
@@ -371,24 +374,37 @@ def build_auto_research(
         heads: dict[str, str] = {}
         sources: list[str] = []
         h_arc, a_arc, div = _resolve_teams(df, m.home, m.away, m.league, nesine_league=getattr(m, "nesine_lig", None))
-        hg = _team_games(df, h_arc) if h_arc else pd.DataFrame()
-        ag = _team_games(df, a_arc) if a_arc else pd.DataFrame()
+        supplemental = False
+        history_df = df
+        if not (h_arc and a_arc):
+            if engine_groups is None:
+                engine_groups = engine_archive.history(root, day, now)
+            linked, _ = engine_archive.resolve(
+                {"home": m.home, "away": m.away, "league": getattr(m, "nesine_lig", None) or m.league},
+                engine_groups,
+            )
+            if linked:
+                div, h_arc, a_arc = linked
+                history_df = engine_groups[div].reindex(columns=_EMPTY_COLS)
+                supplemental = True
+        hg = _team_games(history_df, h_arc) if h_arc else pd.DataFrame()
+        ag = _team_games(history_df, a_arc) if a_arc else pd.DataFrame()
 
         if not hg.empty or not ag.empty:
             f_parts = [p for p in (_format_form(m.home, hg), _format_form(m.away, ag)) if p]
             if f_parts:
-                heads["form"] = "; ".join(f_parts)
+                heads["form"] = ("Arşivdeki sonuç örneği: " if supplemental else "") + "; ".join(f_parts)
             v_parts = [p for p in (
                 _format_venue_split(m.home, hg, season_dt, is_home=True),
                 _format_venue_split(m.away, ag, season_dt, is_home=False),
             ) if p]
             if v_parts:
-                heads["ic_dis"] = "; ".join(v_parts)
+                heads["ic_dis"] = ("Arşivdeki sonuç örneği: " if supplemental else "") + "; ".join(v_parts)
 
             # Aralarındaki
             if h_arc and a_arc:
-                h2h = df[((df["HomeTeam"] == h_arc) & (df["AwayTeam"] == a_arc))
-                         | ((df["HomeTeam"] == a_arc) & (df["AwayTeam"] == h_arc))].sort_values("MatchDate")
+                h2h = history_df[((history_df["HomeTeam"] == h_arc) & (history_df["AwayTeam"] == a_arc))
+                         | ((history_df["HomeTeam"] == a_arc) & (history_df["AwayTeam"] == h_arc))].sort_values("MatchDate")
                 if not h2h.empty:
                     h2h_txt = "; ".join(
                         f"{r.MatchDate:%d.%m.%Y} {r.HomeTeam} {int(r.FTHome)}-{int(r.FTAway)} {r.AwayTeam}"
@@ -414,7 +430,7 @@ def build_auto_research(
             team_meta = {}
 
         # Lig durumu ve istatistikleri
-        if div and not df.empty:
+        if div and not supplemental and not df.empty:
             if div not in season_df_cache:
                 season_df_cache[div] = df[(df["Division"] == div) & (df["MatchDate"].dt.date >= season_dt)]
             sdf = season_df_cache[div]
@@ -475,7 +491,14 @@ def build_auto_research(
             heads["gol_beklentisi"] = "; ".join(xg_parts)
 
         if heads:
-            sources.append(f"QuantFoot maç arşivi - data/matches.csv - {today_iso}")
+            if supplemental:
+                sources.append(f"İlk Motor ortak maç arşivi - {div} - {today_iso}")
+            else:
+                sources.append(f"QuantFoot maç arşivi - data/matches.csv - {today_iso}")
+        if supplemental:
+            # Kısmi arşivde diğer turnuvaların yokluğu, dinlenme/veto kanıtı değildir.
+            heads.pop("fikstur", None)
+            team_meta = {}
 
         # FPL sakat/cezalılar (önceden st_sakatlar tarafından m.eksikler içine yüklenmişse)
         sak_parts = []

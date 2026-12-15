@@ -98,3 +98,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `motor_kanit.py` — 2026/27 referans ve güven aralığı ölçümü. `python scripts/motor_kor_test.py --kanit` ile çalışır.
 
 - `nesine_2020_coverage.py`: salt okunur Nesine lig etiketi envanteri ve 2020+ yerel kaynak satırı kapsamı (eşleşme adayları, eksiksizlik iddiası yok).
+
+## Araştırma kapsamı
+
+- `arastirma_kapsam.py` — GitHub’daki taze Nesine arşivinden maç başına araştırma ve motor girdi kapsamını denetler.

@@ -225,7 +225,6 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     from quantfoot.evaluation.ileri_piyasa import verified_at
     from quantfoot.evaluation.kor_pazar import forecasts as broad_forecasts
     from quantfoot.markets import nesine_deger as nd
-    from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import select_picks
 
     refs = []
@@ -360,11 +359,15 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             cutoff = min(ko, IK.utc(rec["kickoff_utc"]), IK.utc(b["kickoff_utc"]))
             if measured >= cutoff:
                 continue
-            kiyas = {"bulten_gozlem_utc": IK.iso(bulten_gozlem), "model_fiyat_utc": prices["fetched_utc"],
+            kiyas = {"bulten_kickoff_utc": b["kickoff_utc"], "model_kickoff_utc": IK.iso(ko),
+                     "bulten_gozlem_utc": IK.iso(bulten_gozlem), "model_fiyat_utc": prices["fetched_utc"],
                      "kiyas_utc": IK.iso(measured), "model_fiyat_kaynak": prices["kaynak"],
                      "model_ou25_kullanildi": prices["ou25"] is not None,
                      "model_ou25_utc": prices["ou25_fetched_utc"]}
-        yeni_kanit = kiyas and verified_at({**base, **kiyas}) and not verified_at(onceki_nes)
+        yeni_kanit = (kiyas and verified_at({**base, **kiyas})
+                      and (not verified_at(onceki_nes)
+                           or IK.utc(kiyas["bulten_gozlem_utc"]) > IK.utc(onceki_nes["bulten_gozlem_utc"])
+                           or not onceki_nes.get("model_kickoff_utc") or not onceki_nes.get("bulten_kickoff_utc")))
         if onceki_nes.get("oranlar") != oranlar or yeni_kanit or (fresh and onceki_nes.get("fiyat_eski")):
             row = nesine_row({**base, **kiyas}, oranlar, full, yari, b.get("yari_mtid"))
             new_n.append(row)
@@ -375,8 +378,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         chosen = ([("en_guvenli", picks["en_guvenli"])] if picks["en_guvenli"] else [])
         chosen += [("motor_deger", p) for p in picks["degerli"]]
         if yari_offered:
-            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS,
-                                                                min_edge=ym.YARI_MIN_EDGE)["degerli"]]
+            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS)["degerli"]]
         for tur, p in chosen:
             sel = IK.norm_market(p.market)
             if (rec["id"], tur, sel) in have_pick:
@@ -674,6 +676,17 @@ def main(argv: list[str] | None = None) -> int:
             failed = True
             run["kaydet_hata"] = f"{type(exc).__name__}: {exc}"[:300]
             traceback.print_exc()
+    if "kaydet" in args.adim and not failed and bulten_gozlem is not None:
+        try:
+            from quantfoot.evaluation.meta_shadow import initial_forecaster, record as record_meta
+
+            run["meta_golge"] = record_meta(
+                ledger, lambda: dt.datetime.now(dt.timezone.utc), _version(),
+                initial=initial_forecaster(ROOT / "data"), observed=bulten_gozlem,
+            )
+        except Exception as exc:  # noqa: BLE001 - research cannot block settlement
+            run["meta_golge_hata"] = str(exc)[:300]
+            print(f"::warning::Meta kayıt atlandı: {exc}")
     if "sonuc" in args.adim:
         try:
             run.update(sonuc(ledger, now))
@@ -687,6 +700,15 @@ def main(argv: list[str] | None = None) -> int:
         from quantfoot.evaluation import lig_karnesi as LK
 
         written = IK.write_reports(ledger, args.rapor) + LK.yaz(ledger, args.rapor)
+        try:
+            from quantfoot.evaluation.meta_shadow import report as meta_report
+
+            path = args.rapor / "META_GOLGE.md"
+            path.write_text(meta_report(ledger), encoding="utf-8")
+            written.append(path)
+        except Exception as exc:  # noqa: BLE001
+            run["meta_rapor_hata"] = str(exc)[:300]
+            print(f"::warning::Meta rapor atlandı: {exc}")
         run["rapor"] = [str(p.relative_to(args.rapor)) if p.is_relative_to(args.rapor) else str(p) for p in written]
     if "sikistir" in args.adim:
         today_tsi = now.astimezone(IK.TSI).date().isoformat()

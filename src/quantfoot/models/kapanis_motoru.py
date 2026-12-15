@@ -23,6 +23,8 @@ from typing import Mapping, Sequence
 
 import numpy as np
 
+from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, MIN_ODDS, value_threshold
+
 GRID_GOALS = 11
 DEFAULT_RHO = -0.06
 # logit(KG_cal) = slope * logit(KG_grid) + intercept, fitted on Pinnacle bet-time 1X2 + 2.5 goals prices for
@@ -35,14 +37,7 @@ BTTS_CALIBRATION = (0.889, 0.045)
 # Fitted on 2019-2022 and tested on 2023+ (18 thousand matches) it lowers the exact-score log-loss from 2.898
 # (a fixed 2.65 goals) to 2.876; the real 2.5 price reaches 2.869 (reports/research/skor_tahmini.md).
 IMPLIED_OVER25 = (-1.754, -2.0102, -0.4758)
-MIN_ODDS = 1.25
-# Değer eşiği tek yerde: günün raporundaki maç tercihi, değer listesi (nesine_deger) ve ileri kayıt aynı eşiği kullanır.
-# Önceden maç tercihi %3, değer listesi %2 istiyordu ve tercihte üst sınır yoktu: aynı seçim listede değerli,
-# maçın altında "Pas" görünebiliyordu; %50+ avantaj (yanlış eşleşme / eski fiyat) yalnız tercihte kalıyordu.
-# 11 Ara: %2'den %4'e (Ramazan'ın kararı). reports/research/nesine_deger.md (2023+): Nesine'ye en yakın kitabın adil
-# oranını %2 geçince kapanışa göre CLV +%0,6 (±%2,3, sıfırdan ayrışmıyor), %4 geçince +%2,5; nesine-uyari da %4 kullanır.
-MIN_EDGE = 0.04
-MAX_EDGE = 0.50
+
 
 _H = np.arange(GRID_GOALS)[:, None]
 _A = np.arange(GRID_GOALS)[None, :]
@@ -274,6 +269,7 @@ def select_picks(
     model's fair price is never used in its place. Double chance and odd/even are never picked.
     """
     min_odds = max(MIN_ODDS, min_odds)
+    max_edge = min(MAX_EDGE, max_edge)
     candidates: list[tuple[str, float, float]] = []
     for market, odds in offered_odds.items():
         if market not in probabilities or _disallowed_market(market):
@@ -289,7 +285,7 @@ def select_picks(
     best = max(candidates, key=lambda c: c[1], default=None)
     safest = _pick(*best) if best is not None else None
     # Compare p * odds to the gross-return threshold, avoiding cancellation at the exact edge boundary.
-    raw_value = (c for c in candidates if 1.0 + min_edge <= c[1] * c[2] < 1.0 + max_edge)
+    raw_value = (c for c in candidates if 1.0 + value_threshold(c[0], minimum=min_edge) <= c[1] * c[2] < 1.0 + max_edge)
     value = [_pick(*c) for c in sorted(raw_value, key=lambda c: c[1] * c[2], reverse=True)]
     return {
         "en_guvenli": safest,

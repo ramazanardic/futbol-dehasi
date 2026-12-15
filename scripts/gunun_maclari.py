@@ -553,7 +553,6 @@ def score_line(s: dict[str, Any]) -> str:
 def st_deger(ctx: Ctx) -> str:
     from ileri_kayit import _pair_bulten
     from quantfoot.markets import nesine_deger as nd
-    from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import select_picks
 
     if ctx.args.bulten:
@@ -595,23 +594,22 @@ def st_deger(ctx: Ctx) -> str:
             m.tercih = {"en_guvenli": asdict(picks["en_guvenli"]) if picks["en_guvenli"] else None,
                         "degerli": [asdict(p) for p in picks["degerli"]]}
         if m.yari and m.nesine_yari:
-            ypicks = select_picks(m.yari, m.nesine_yari, min_odds=MIN_ODDS, min_edge=ym.YARI_MIN_EDGE)
+            ypicks = select_picks(m.yari, m.nesine_yari, min_odds=MIN_ODDS)
             if ypicks["degerli"]:
                 degerli = list(m.tercih.get("degerli") or []) + [asdict(p) for p in ypicks["degerli"]]
                 degerli.sort(key=lambda r: -r["edge"])
                 m.tercih.setdefault("en_guvenli", None)
                 m.tercih["degerli"] = degerli
                 yari_pick_count += len(ypicks["degerli"])
-            if ypicks["en_guvenli"] and (not m.tercih.get("en_guvenli") or
-                    ypicks["en_guvenli"].probability > m.tercih["en_guvenli"]["probability"]):
+            if not m.tercih.get("en_guvenli") and ypicks["en_guvenli"]:
                 m.tercih.setdefault("degerli", [])
                 m.tercih["en_guvenli"] = asdict(ypicks["en_guvenli"])
         if m.nesine_ek and (m.kapanis or m.yari):
             # Türetilmiş/kombine pazarlarda çoklu keskin büro doğrulaması olmadığından "Model tahmini" adayıdır.
             birlesik = {**(m.yari or {}), **(m.kapanis or {})}
-            epicks = select_picks(birlesik, m.nesine_ek, min_odds=MIN_ODDS, min_edge=ym.YARI_MIN_EDGE)
+            epicks = select_picks(birlesik, m.nesine_ek, min_odds=MIN_ODDS)
             if epicks["degerli"]:
-                m.model_adaylari = [asdict(p) for p in epicks["degerli"]]
+                m.model_adaylari = [asdict(p) for p in epicks["degerli"][:4]]
                 model_cand_count += len(m.model_adaylari)
     return (f"{origin}: {len(bulten)} maç, eşleşen {paired}, değerli {len(ctx.value_rows)}, "
             f"yarı değer {yari_pick_count}, ek model adayı {model_cand_count}")
@@ -644,7 +642,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
         hit = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
         if hit:
             linked.setdefault(str(hit["code"]), []).append(m)
-    groups = history(ROOT / "data", ctx.day)
+    groups = history(ROOT / "data", ctx.day, ctx.now)
     elo = {}
     try:
         stamp = json.loads((ROOT / "data/clubelo_fallback.json").read_text(encoding="utf-8"))["through_date"]
@@ -714,7 +712,6 @@ def st_korner_kart(ctx: Ctx) -> str:
     from quantfoot.markets import korner_kart_piyasa as kk
     from quantfoot.markets.market_book import build_market_book_from_joint, summarize_market_book
     from quantfoot.models.kapanis_motoru import select_picks
-    from quantfoot.models.yari_motoru import YARI_MIN_EDGE
 
     df = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, parse_dates=["MatchDate"])
     d = kk.prepare(df[df.MatchDate >= "2018-07-01"].dropna(subset=["FTHome"]))
@@ -766,10 +763,10 @@ def st_korner_kart(ctx: Ctx) -> str:
             nes_all = {**m.nesine, **m.nesine_yari, **m.nesine_ek}
             m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all or None)
         if m.nesine_ek:
-            kpicks = select_picks(m.korner_kart, m.nesine_ek, min_odds=MIN_ODDS, min_edge=YARI_MIN_EDGE)
+            kpicks = select_picks(m.korner_kart, m.nesine_ek, min_odds=MIN_ODDS)
             if kpicks["degerli"]:
                 seen = {c["market"] for c in m.model_adaylari}
-                m.model_adaylari = m.model_adaylari + [asdict(p) for p in kpicks["degerli"] if p.market not in seen]
+                m.model_adaylari = (m.model_adaylari + [asdict(p) for p in kpicks["degerli"] if p.market not in seen])[:6]
         n += 1
     return f"{n} maç (arşivde takımı bulunmayan {unknown})"
 
@@ -823,19 +820,35 @@ def _research_fixtures(ctx: Ctx) -> list[Match]:
     return matches[:ctx.args.en_fazla] if ctx.args.en_fazla else matches
 
 
-def find_research(m: Match, entries: list[dict]) -> dict | None:
-    """Maçın araştırma kaydı: önce kimlik (saat + takımlar), yoksa iki takım adı benzerliği (yazım farkı için)."""
-    from quantfoot.data.match_dossier import name_similarity
+def _research_found(value: Any) -> bool:
+    text = str(value or "").strip().casefold().rstrip(".! ").replace("ı", "i")
+    return bool(text) and text not in {
+        "bulunamadi", "doğrulanamadi", "veri yok", "bilinmiyor", "n/a", "-", "—",
+    }
 
-    entries = [entry for entry in entries if not _research_excluded(entry)]
+
+def find_research(m: Match, entries: list[dict]) -> dict | None:
+    """Aynı saat ve güvenli takım kimliği; birden çok aday varsa eşleşme yok."""
+    time_label = m.ko.astimezone(TSI).strftime("%d.%m %H:%M")
+    entries = [e for e in entries if not _research_excluded(e)]
+    exact = [e for e in entries if e.get("id") == m.key
+             and e.get("baslama_tsi") in (None, "", time_label)]
+    if exact:
+        return exact[0] if len(exact) == 1 else None
+    hits = []
     for e in entries:
-        if e.get("id") == m.key:
-            return e
-    for e in entries:
-        home, _, away = str(e.get("mac") or "").partition(" - ")
-        if home and away and min(name_similarity(home, m.home), name_similarity(away, m.away)) >= SAME_MATCH_SIM:
-            return e
-    return None
+        if e.get("baslama_tsi") != time_label:
+            continue
+        home, sep, away = str(e.get("mac") or "").partition(" - ")
+        if sep and min(fixture_similarity(home, m.home), fixture_similarity(away, m.away)) >= SAME_MATCH_SIM:
+            hits.append(e)
+    return hits[0] if len(hits) == 1 else None
+
+
+def research_field_status(entry: dict | None) -> dict[str, str]:
+    found = (entry or {}).get("arastirma") or {}
+    return {k: ("bulundu" if _research_found(found.get(k)) else
+                "doğrulanamadı" if _filled(found.get(k)) else "bekliyor") for k in ARASTIRMA_BASLIKLARI}
 
 
 def st_oto_arastirma(ctx: Ctx) -> str:
@@ -874,7 +887,7 @@ def st_oto_arastirma(ctx: Ctx) -> str:
         ar = entry.setdefault("arastirma", {k: "" for k in ARASTIRMA_BASLIKLARI})
         changed = False
         for k, val in auto.get("arastirma", {}).items():
-            if val and not _filled(ar.get(k)):
+            if _research_found(val) and not _research_found(ar.get(k)):
                 ar[k] = val
                 added_fields += 1
                 changed = True
@@ -894,14 +907,16 @@ def st_oto_arastirma(ctx: Ctx) -> str:
 
 
 def st_arastirma(ctx: Ctx) -> str:
-    _need_matches(ctx)
+    matches = _research_fixtures(ctx)
+    if not matches:
+        raise Skip("araştırılacak uygun maç yok")
     path = research_path(ctx)
     if not path.exists():
         raise Skip(f"{path.name} yok; şablon rapordan sonra yazılır, web araştırmasıyla doldurulmalı (AGENTS.md)")
     data = json.loads(path.read_text(encoding="utf-8"))
     entries = [e for e in data.get("maclar") or [] if isinstance(e, dict) and not _research_excluded(e)]
     full = partial = empty = 0
-    for m in ctx.matches:
+    for m in matches:
         e = find_research(m, entries)
         found = (e or {}).get("arastirma") or {}
         filled = {k: str(found[k]).strip() for k in ARASTIRMA_BASLIKLARI if _filled(found.get(k))}
@@ -913,7 +928,10 @@ def st_arastirma(ctx: Ctx) -> str:
                        "yorum": str((e or {}).get("yorum") or "").strip(),
                        "kaynaklar": [str(x) for x in (e or {}).get("kaynaklar") or [] if _filled(x)],
                        "celisen": celisen_secimler(e)}
-        if not filled:
+        status = research_field_status(e)
+        m.arastirma["durum"] = status
+        m.arastirma["eksik"] = [k for k, state in status.items() if state != "bulundu"]
+        if all(state == "bekliyor" for state in status.values()):
             empty += 1
         elif m.arastirma["eksik"]:
             partial += 1
@@ -1129,8 +1147,8 @@ def _price_issue(odds, size, source, age):
 
 def report_match(match, now):
     """Only the filtered value list is actionable. Keep the legacy comparison field for readers."""
-    from quantfoot.models.kapanis_motoru import MIN_EDGE, MAX_EDGE, _disallowed_market
-    from quantfoot.models.yari_motoru import YARI_MIN_EDGE
+    from quantfoot.markets.selection_policy import MAX_EDGE, market_min_edge
+    from quantfoot.models.kapanis_motoru import _disallowed_market
 
     row = asdict(match)
     age = match.price_age_h(now)
@@ -1153,8 +1171,38 @@ def report_match(match, now):
                 if not main_issue and match.ko > now and p["odds"] >= MIN_ODDS
                 and (not goal_issue or p["market"] in {"MS 1", "MS X", "MS 2"})
                 and not _disallowed_market(p["market"])
-                and (YARI_MIN_EDGE if p["market"].startswith(("İY", "2Y")) else MIN_EDGE)
-                <= p["edge"] < MAX_EDGE]
+                and market_min_edge(p["market"]) <= p["edge"] < MAX_EDGE]
+    # A single time-stamped quote can provide a diagnostic, not a new approval.
+    from quantfoot.models.consensus_engine import (
+        SourceQuote, dynamic_rho, liquidity_weighted_consensus, quarter_kelly_stake,
+    )
+
+    for idx, p in enumerate(approved):
+        fair = p.get("probability")
+        if fair is None:
+            fair = (1.0 + p["edge"]) / p["odds"]
+        p["ceyrek_kelly"] = round(quarter_kelly_stake(
+            p["market"], fair, p["odds"], correlated_bets_same_slate=idx,
+        ), 4)
+    gate = {"kullanilabilir": False, "neden": "fiyat_yok", "dinamik_rho": None, "yalniz_tani": True}
+    if _valid(match.x12, 3):
+        if age is None or not math.isfinite(age) or age < 0:
+            gate["neden"] = "zaman_damgasi_gecersiz"
+        else:
+            try:
+                cr = liquidity_weighted_consensus([
+                    SourceQuote(match.source or "", tuple(float(o) for o in match.x12), age_hours=age),
+                ])
+            except ValueError:
+                gate["neden"] = "fiyat_kalite_filtresi"
+            else:
+                gate.update(kullanilabilir=cr.usable_for_betting, neden=cr.reason,
+                            etkin_marj=round(cr.effective_margin, 4))
+    over = (match.kapanis or {}).get("2.5 Üst")
+    if not main_issue and not goal_issue and isinstance(over, (float, int)) and 0 < over < 1:
+        # Scenario heuristic, not a calibrated estimate used by the closing engine.
+        gate["dinamik_rho"] = round(dynamic_rho(1.6 + 2.2 * over, match.league or match.nesine_lig), 4)
+    row["konsensus_kapisi"] = gate
     row["onayli_secimler"] = approved
     row["karar"] = "DEĞER" if approved else "PAS"
     row["fiyat_taze"] = fresh
@@ -1205,7 +1253,11 @@ def comparable_two_motors(ctx):
     """Same fixture and exact native full-match target; Yarı never participates."""
     from quantfoot.models.kapanis_motoru import _disallowed_market
 
-    by_key = {m.key: m for m in ctx.matches}
+    from quantfoot.markets.selection_policy import MIN_EDGE, market_min_edge
+
+    by_key = {}
+    for m in ctx.matches:
+        by_key[m.key] = m if m.key not in by_key else None
     out = []
     for first in ctx.extra.get("ilk_motor_maclar", []):
         match = by_key.get(first.get("keskin_mac_anahtari"))
@@ -1219,7 +1271,8 @@ def comparable_two_motors(ctx):
         official = {p["market"]: p for p in report["onayli_secimler"]}
         offered = {**match.nesine, **match.nesine_ek}
         for market in match.kapanis_yerel_pazarlar:
-            if _disallowed_market(market) or ("2.5" in issues and market not in {"MS 1", "MS X", "MS 2"}):
+            if (market_min_edge(market) > MIN_EDGE or _disallowed_market(market)
+                    or ("2.5" in issues and market not in {"MS 1", "MS X", "MS 2"})):
                 continue
             odds = offered.get(market)
             if odds is None or not math.isfinite(odds) or odds < MIN_ODDS:
@@ -1355,8 +1408,11 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         if m.skorlar:
             lines.append(f"- Skor tahmini: {score_line(m.skorlar)}")
         if m.korner_kart:
-            lines.append(f"- Korner/kart (Model tahmini): beklenen korner {m.korner_kart['Beklenen korner']:.1f}, "
-                         f"kart {m.korner_kart['Beklenen kart']:.1f} · {_market_row(m.korner_kart, KORNER_SHOW)}")
+            expected = ", ".join(f"{name.lower()} {m.korner_kart[name]:.1f}"
+                                 for name in ("Beklenen korner", "Beklenen kart") if name in m.korner_kart)
+            markets = _market_row(m.korner_kart, KORNER_SHOW)
+            details = " · ".join(x for x in (expected, markets) if x)
+            lines.append(f"- Korner/kart (Model tahmini): {details or 'ayrıntı yok'}")
         if m.oran_kaymasi:
             sig = ", ".join(f"{k}: {v['sinyal']}" for k, v in m.oran_kaymasi.items() if v["sinyal"] != "nötr")
             lines.append(f"- Oran kayması: {sig or 'belirgin sinyal yok'}")
@@ -1464,13 +1520,14 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
                 rpath.parent.mkdir(parents=True, exist_ok=True)
                 rpath.write_text(json.dumps(tpl, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "rapor.md").write_text(render(ctx, stages), encoding="utf-8")
+    comparable = comparable_two_motors(ctx)
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
                "deger_listesi": ctx.value_rows,
                "olasilik_siralama": confidence_rankings(ctx.matches, ctx.now),
-               "ilk_kapanis_ortak_karsilastirma": comparable_two_motors(ctx),
-               "en_guclu_ortak_maclar": strongest_shared_matches(comparable_two_motors(ctx)),
-               "en_guclu_ortak_model_tahminleri": strongest_shared_matches(comparable_two_motors(ctx), approved=False),
+               "ilk_kapanis_ortak_karsilastirma": comparable,
+               "en_guclu_ortak_maclar": strongest_shared_matches(comparable),
+               "en_guclu_ortak_model_tahminleri": strongest_shared_matches(comparable, approved=False),
                "maclar": [report_match(m, ctx.now) for m in ctx.matches],
                "ilk_motor_atlanan": ctx.extra.get("ilk_motor_atlanan", []),
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}

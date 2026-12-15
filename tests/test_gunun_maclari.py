@@ -152,11 +152,11 @@ def test_research_template_then_merge_into_report(tmp_path):
     ctx2 = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00"),
                            _ref("Legia Warszawa", "Pogoń Szczecin", "2026-12-11T19:30:00+00:00")])
     done2 = G.run_stages(ctx2, stages, log=lambda *_: None)
-    assert done2[-1].status == "tamam" and done2[-1].note.startswith("tam 1, eksik başlıklı 1")
+    assert done2[-1].status == "tamam" and done2[-1].note.startswith("tam 0, eksik başlıklı 2")
     text = G.st_rapor(ctx2, done2).read_text(encoding="utf-8")
     assert f"- Araştırma ({len(G.ARASTIRMA_BASLIKLARI)} başlığın 1 tanesinde bilgi bulundu):" in text
     assert "  - Güncel form: Son 5: G G B M G" in text and "Araştırma yorumu: Araştırma ev sahibini" in text
-    assert "Web araştırması eksik maçlar (1/2): Elche CF - Sevilla" in text
+    assert "Web araştırması eksik maçlar (2/2)" in text
     # doldurulmuş araştırma korunur, yeni maç eklenmediği için dosyaya dokunulmaz
     kept = json.loads(tpl_path.read_text(encoding="utf-8"))
     assert kept["maclar"][0]["arastirma"]["form"] == "Son 5: G G B M G" and len(kept["maclar"]) == 2
@@ -462,6 +462,20 @@ def test_goal_reference_must_be_valid_and_fresh_separately(tmp_path):
         setattr(m, field, original)
 
 
+def test_research_missing_marker_can_be_retried():
+    assert not G._research_found("Bulunamadı.")
+    assert not G._research_found("Doğrulanamadı")
+    assert G._research_found("Kulüp: sakat oyuncu yok.")
+
+
+def test_research_alias_requires_same_kickoff_and_unique_identity():
+    m = G.Match("Elche CF", "Sevilla", "2026-12-11T20:00:00Z", None, "Nesine", [], None)
+    row = {"mac": "Elche - Sevilla FC", "baslama_tsi": "11.12 23:00"}
+    assert G.find_research(m, [row]) is row
+    assert G.find_research(m, [{**row, "baslama_tsi": "12.12 23:00"}]) is None
+    assert G.find_research(m, [row, row.copy()]) is None
+
+
 def test_confidence_rankings_compare_markets_without_promoting_model_only(tmp_path):
     ctx, m = _priced_match(tmp_path)
     m.nesine_yari["İY X"] = 1.45
@@ -488,7 +502,7 @@ def test_two_motor_comparison_excludes_half_and_derived_fallback(tmp_path):
     m.yari = {"İY X": .98, "3.5 Alt": .73}
     m.kapanis_yerel_pazarlar = []
     assert G.comparable_two_motors(ctx) == []
-    m.kapanis_yerel_pazarlar = ["3.5 Alt"]
+    m.kapanis_yerel_pazarlar = ["3.5 Alt", "İY X"]
     [row] = G.comparable_two_motors(ctx)
     assert row["olasiliklar"] == {"ilk": .75, "kapanis": .73}
     assert not row["onayli"]

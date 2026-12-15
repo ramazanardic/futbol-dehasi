@@ -66,3 +66,5 @@ make test
 ## Motor performansı ve oran hareketleri
 
 [Performans paneli](reports/ileri_kayit/PANEL.md) · [2026/27 dönem dışı test](reports/research/sezon_2627_oran_karnesi.md) · [Motorların hata dağılımı](reports/ileri_kayit/HATALAR.md) · [Nesine gün içi hareketleri](reports/ileri_kayit/nesine_hareket/)
+
+[Karar kuralları ve meta model](docs/META_GOLGE.md) · [İleriye dönük meta raporu](reports/ileri_kayit/META_GOLGE.md)

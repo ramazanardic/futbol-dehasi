@@ -1,6 +1,9 @@
 """League-scoped history for independent daily estimates."""
 
+import csv
+import datetime as dt
 from pathlib import Path
+from urllib.parse import urlsplit
 import pandas as pd
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_identity import fixture_similarity
@@ -14,6 +17,7 @@ LEAGUES = {
     "İngiltere Championship": "E1",
     "İngiltere 1. Lig": "E2",
     "İngiltere 2. Lig": "E3",
+    "İngiltere Profesyonel Gelişim Ligi": "verified/eng.pdl.u21",
     "İngiltere Ulusal Lig": "EC",
     "İngiltere Ulusal Lig, Kuzey": "fc/north",
     "İngiltere Ulusal Lig, Güney": "fc/south",
@@ -37,6 +41,10 @@ LEAGUES = {
     "Hollanda 1. Lig": ("espn/ned.2", "fc/holland2"),
     "Hollanda 2. Lig": "fc/holland3",
     "Portekiz Premier Lig": "P1",
+    "Suudi Arabistan 2.Lig, 2. Grup": "verified/sa.d2.g2",
+    "Tunus 2. Lig": "verified/tn.l2.b",
+    "İngiltere Güney Ligi, Merkez": "verified/eng.slpc",
+    "Portekiz U23 Next Gen Ligi": "verified/pt.u23",
     "Portekiz 2. Lig": ("fc/portugal2", "europe/portugal/pt2"),
     "Portekiz 3. Lig A Grubu": "wiki/portekiz3",
     "Portekiz 3. Lig B Grubu": "wiki/portekiz3",
@@ -174,12 +182,48 @@ LEAGUES = {
 ALIASES = {
     "DEN": {"Nordsjælland": "Nordsjaelland"},
     "E0": {"Hull City": "Hull"},
+    # SPFL first-team fixture names; do not relax matching for other leagues.
+    "SC1": {"G. Morton": "Morton"},
+    "SC3": {"Spartans Edinburgh": "Spartans"},
+    # The PSL / club publish the senior side as Durban City.
+    "espn/rsa.1": {"Durban City 2024": "Durban City"},
     "SP1": {"Espanyol": "Espanol", "Celta Vigo": "Celta"},
     "SP2": {"C. Dep. Eldense": "Eldense"},
     "P1": {"Braga": "Sp Braga"},
     "POL": {"Zaglebie Lubin": "Zaglebie"},
     "ROM": {"Otelul Galati": "Otelul", "Petrolul Ploiesti": "Petrolul"},
     "G1": {"AE Kifisia": "Kifisia", "Ofi Crete": "OFI Crete"},
+    "verified/eng.pdl.u21": {
+        "Huddersfield T. U21": "Huddersfield Town U21", "Colchester Utd U21": "Colchester United U21",
+        "Peterborough Utd U21": "Peterborough United U21", "Queens Park R. U21": "Queens Park Rangers U21",
+        "QPR U21": "Queens Park Rangers U21", "Sheffield Wed. U21": "Sheffield Wednesday U21",
+        "Wigan Ath U21": "Wigan Athletic U21", "S. Wednesday U21": "Sheffield Wednesday U21",
+        "Swansea U21": "Swansea City U21", "Charlton Ath U21": "Charlton Athletic U21",
+        "Sheffield Utd U21": "Sheffield United U21", "Fleetwood U21": "Fleetwood Town U21",
+        "Fleetwood T. U21": "Fleetwood Town U21",
+    },
+    "verified/sa.d2.g2": {
+        "AL Hada": "Al Hada", "Jerash Club": "Jerash", "AL Jabil": "Al Jubail",
+        "AL Washm": "Al Washm", "AL Nojoom": "Al Nojoom", "AL Sharq (Sar)": "Al Sharq",
+        "AL Kawkab": "Al Kawkab", "AL Shoulla": "Al Shoulla", "AL Arabi (Sar)": "Al Arabi",
+        "AL Lewaa Club": "Al Lewaa", "Jubbah Club": "Jubbah", "AL Rawdhah": "Al Rawdah",
+        "Najran SC": "Najran", "Qilwah Club": "Qilwah",
+    },
+    "verified/tn.l2.b": {
+        "AS Ariana": "Ariana", "ES Bouchamma": "Bouchamma", "CO Medenine": "CO Médenine",
+        "Stade Gabesien": "Stade Gabèsien", "EGS Gafsa": "Gafsa", "SC Moknine": "Moknine",
+        "CS Korba": "Korba", "JS Kairouanaise": "JS. Kairouan", "CR Redeyef": "Redeyef",
+    },
+    "verified/eng.slpc": {
+        "Halesowen": "Halesowen Town", "Peterborough S.": "Peterborough Sports",
+        "Kettering": "Kettering Town", "Stourbridge FC": "Stourbridge",
+    },
+    "verified/pt.u23": {
+        "Felgueiras 1932 U23": "Felgueiras U23", "CS Maritimo U23": "Marítimo U23",
+        "Estoril Praia U23": "Estoril U23", "Academico V. U23": "Académico Viseu U23",
+        "Estrela A. U23": "Estrela U23", "Leixoes U23": "Leixões U23",
+        "Famalicao U23": "Famalicão U23",
+    },
     "wiki/portekiz2": {"Felgueiras 1932": "Felgueiras"},
     "wiki/cekya": {"Sparta Prag": "Sparta Prague"},
     "wiki/ukrayna": {
@@ -235,10 +279,83 @@ def _alias_map(div):
     return merged
 
 
-def history(root, day):
+_SA_D2_G2_TEAMS = frozenset({
+    "Al Arabi", "Al Entesar", "Al Hada", "Al Jubail", "Al Kawkab", "Al Lewaa", "Al Nojoom",
+    "Al Qous", "Al Rawdah", "Al Sharq", "Al Shoulla", "Al Washm", "Jerash", "Jubbah", "Najran", "Qilwah",
+})
+
+
+_TN_L2_B_TEAMS = frozenset({
+    "Ariana", "Bouchamma", "CO Médenine", "Gafsa", "JS. Kairouan", "Jendouba Sport",
+    "Kalaa Sport", "Kasserine", "Korba", "Ksour Essef", "Moknine", "Olympique du Kef",
+    "Redeyef", "Stade Gabèsien",
+})
+
+
+_ENG_SLPC_TEAMS = frozenset({
+    "Alvechurch", "Anstey Nomads", "Banbury United", "Bishop's Stortford", "Bromsgrove Sporting",
+    "Bury Town", "Halesowen Town", "Hitchin Town", "Kettering Town", "Leamington", "Leighton Town",
+    "Leiston", "Needham Market", "Peterborough Sports", "Racing Club Warwick", "Real Bedford",
+    "Redditch United", "Rushall Olympic", "Stamford", "Stourbridge", "Stratford Town", "Worcester City",
+})
+
+
+_VERIFIED_ARCHIVES = (
+    ("eng_slpc_verified_sample.csv", "verified/eng.slpc", _ENG_SLPC_TEAMS,
+     {"slc-www.southern-football-league.co.uk", "www.thelinnets.co.uk", "footyferret.com"}),
+    ("tn_l2_b_verified_sample.csv", "verified/tn.l2.b", _TN_L2_B_TEAMS,
+     {"footballtunisien.com", "kuratqadam.com"}),
+    ("sa_d2_g2_verified_sample.csv", "verified/sa.d2.g2", _SA_D2_G2_TEAMS,
+     {"saffplus.sa", "footyferret.com"}),
+    ("pt_u23_verified_sample.csv", "verified/pt.u23", " U23",
+     {"433portugal.com", "bet.kodataltd.org", "www.slbenfica.pt", "www.estorilpraia.pt"}),
+    ("pdl_u21_verified_sample.csv", "verified/eng.pdl.u21", " U21",
+     {"xgoalspro.com", "stadiro.com", "www.scoretable.live", "www.besoccer.com", "youthhawk.co.uk"}),
+)
+
+
+def _verified_sample(root, day, observed_at, spec):
+    """Read the reconciled factual sample, not raw provider pages or future evidence."""
+    name, division, scope, providers = spec
+    path = root / "arsiv" / name
+    if not path.is_file():
+        return pd.DataFrame(columns=FIELDS)
+    cutoff = observed_at or dt.datetime.combine(day, dt.time(), tzinfo=dt.timezone(dt.timedelta(hours=3)))
+    if not isinstance(cutoff, dt.datetime) or cutoff.tzinfo is None:
+        raise ValueError("Archive observation requires a timezone")
+    output = []
+    with path.open(encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            try:
+                played = dt.date.fromisoformat(row["day"])
+                observed = dt.datetime.fromisoformat(row["observed_utc"])
+                if observed.tzinfo is None or not played < day or observed > cutoff or played > observed.date():
+                    continue
+                home, away = row["home"], row["away"]
+                if home == away or any(blocked(t) for t in (home, away)):
+                    continue
+                if isinstance(scope, str) and not all(t.endswith(scope) for t in (home, away)):
+                    continue
+                if not isinstance(scope, str) and not {home, away} <= scope:
+                    continue
+                sources = [urlsplit(row[k]) for k in ("source_a", "source_b")]
+                hosts = {u.hostname for u in sources if u.scheme == "https" and u.path != "/"}
+                if len(hosts) != 2 or not hosts <= providers:
+                    continue
+                hg, ag = int(row["home_goals"]), int(row["away_goals"])
+                if not (0 <= hg <= 99 and 0 <= ag <= 99):
+                    continue
+                output.append((played.isoformat(), division, home, away, hg, ag))
+            except (KeyError, TypeError, ValueError, AttributeError):
+                continue
+    return pd.DataFrame(output, columns=FIELDS)
+
+
+def history(root, day, observed_at=None):
     root = Path(root)
     wanted = _wanted_codes()
-    frames = [load_archive_history(root, before_day=day, min_year=2023)[FIELDS]]
+    frames = [load_archive_history(root, before_day=day, min_year=2023)[FIELDS],
+              *(_verified_sample(root, day, observed_at, spec) for spec in _VERIFIED_ARCHIVES)]
     for name in ("maclar", "eksik_ligler_son_2_sezon"):
         path = root / "arsiv" / (name + ".csv.gz")
         if not path.exists():
