@@ -1,50 +1,45 @@
 {
- "started_utc": "2026-12-15T18:24:45+00:00",
+ "started_utc": "2026-12-15T18:54:45+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 24,
-  "smarkets_markets": 2232,
-  "smarkets_contracts": 2487,
-  "smarkets_markets_illiquid": 448,
-  "smarkets_references": 16,
-  "matchbook_events": 146,
+  "smarkets_events": 23,
+  "smarkets_markets": 2215,
+  "smarkets_contracts": 2455,
+  "smarkets_markets_illiquid": 435,
+  "smarkets_references": 17,
+  "matchbook_events": 143,
   "matchbook_references": 14,
-  "references_total": 265,
-  "usable_refreshed": 30
+  "references_total": 266,
+  "usable_refreshed": 31
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-14T15:22:30.113484Z",
+   "created": "2026-12-13T19:00:16.185042Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/iceland-reykjavik-cup/2026/12/15/18-30/fram-reykjavik-vs-fjolnir",
+   "full_slug": "/sport/football/premier-league-international-cup/2026/12/15/19-00/aston-villa-u21-vs-borussia-dortmund-21",
    "hidden": false,
-   "id": "45502147",
+   "id": "45500642",
    "inplay_enabled": true,
-   "modified": "2026-12-15T18:24:26.124438Z",
-   "name": "Fram Reykjavik vs Fjölnir",
-   "parent_id": "43676362",
+   "modified": "2026-12-15T18:50:18.286729Z",
+   "name": "Aston Villa U21 vs Borussia Dortmund 21",
+   "parent_id": "43417975",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "FRA vs. FJL",
-   "slug": "fram-reykjavik-vs-fjolnir",
+   "short_name": "AST vs. BOR",
+   "slug": "aston-villa-u21-vs-borussia-dortmund-21",
    "special_rules": "",
    "start_date": "2026-12-15",
-   "start_datetime": "2026-12-15T18:30:00Z",
+   "start_datetime": "2026-12-15T19:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 15000,
-    "city": "Iceland",
-    "country_code": "ISL",
-    "country_name": "Iceland",
-    "latitude": 64.1434289,
-    "longitude": -21.8812205,
-    "name": "Laugardalsvöllur",
+    "country_code": "WORLD",
+    "country_name": "World",
     "neutral": false
    }
   },
@@ -80,24 +75,24 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 22,
-   "CORRECT_SCORE | Correct score": 22,
-   "BTTS | Both teams to score": 22,
-   "OVER_UNDER | Over/under 0.5": 22,
-   "OVER_UNDER | Over/under 1.5": 22,
-   "OVER_UNDER | Over/under 2.5": 22,
-   "OVER_UNDER | Over/under 3.5": 22,
-   "OVER_UNDER | Over/under 4.5": 22,
-   "OVER_UNDER | Over/under 5.5": 22,
-   "OVER_UNDER | Over/under 6.5": 22,
-   "WINNER_AND_BTTS | Winner and both teams to score": 22,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 22,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 22,
-   "DOUBLE_CHANCE | Double chance": 22,
-   "WINNER_DNB | Draw No Bet": 22,
+   "WINNER_3_WAY | Full-time result": 21,
+   "CORRECT_SCORE | Correct score": 21,
+   "BTTS | Both teams to score": 21,
+   "OVER_UNDER | Over/under 0.5": 21,
+   "OVER_UNDER | Over/under 1.5": 21,
+   "OVER_UNDER | Over/under 2.5": 21,
+   "OVER_UNDER | Over/under 3.5": 21,
+   "OVER_UNDER | Over/under 4.5": 21,
+   "OVER_UNDER | Over/under 5.5": 21,
+   "OVER_UNDER | Over/under 6.5": 21,
+   "WINNER_AND_BTTS | Winner and both teams to score": 21,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 21,
    "WINNER_AND_OVER | Winner and over/under 3.5": 21,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 21,
+   "DOUBLE_CHANCE | Double chance": 21,
    "HALF_FULL | Half-time/full-time": 21,
    "SCORE_RANGE | Goal range": 21,
+   "WINNER_DNB | Draw No Bet": 21,
    "HIGHEST_SCORING_HALF | Highest scoring half": 21,
    "EXACT_GOALS | Exact goals": 21,
    "ODD_EVEN | Odd or even score": 21,
@@ -112,6 +107,7 @@
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 21,
    "FIRST_HALF_EXACT_GOALS | First half exact goals": 21,
    "SECOND_HALF_WINNER_3_WAY | Second half result": 21,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 21,
    "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 21,
    "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 21,
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 21,
@@ -121,10 +117,10 @@
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 21,
    "WINNER_AND_OVER | Winner and over/under 1.5": 20,
    "WINNER_AND_OVER | Winner and over/under 4.5": 20,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 20,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 10,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 9,
    "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 9,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 9,
    "WIN_MARGIN | Winning margin": 9,
    "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 9,
    "WHICH_TEAM_TO_SCORE | Which team to score": 9,
@@ -132,7 +128,6 @@
    "NEXT_TEAM_TO_SCORE | Team to score first goal": 9,
    "CORNER_RANGE | Total corners in range": 9,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 9,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 8,
    "TO_QUALIFY | To qualify": 7,
    "FIRST_GOALSCORER | First goalscorer": 7,
    "LAST_GOALSCORER | Last goalscorer": 7,
@@ -162,30 +157,34 @@
    "481606885": {
     "bids": [
      {
+      "price": 8621,
+      "quantity": 11563575
+     },
+     {
+      "price": 8547,
+      "quantity": 289094
+     },
+     {
+      "price": 8403,
+      "quantity": 234486
+     },
+     {
       "price": 8333,
-      "quantity": 76800485
-     },
-     {
-      "price": 8130,
-      "quantity": 5473400
-     },
-     {
-      "price": 8000,
-      "quantity": 774882
+      "quantity": 632645
      }
     ],
     "offers": [
      {
-      "price": 8475,
-      "quantity": 334181115
-     },
-     {
-      "price": 8547,
-      "quantity": 936936
+      "price": 8696,
+      "quantity": 8002600
      },
      {
       "price": 8772,
-      "quantity": 5038231
+      "quantity": 333380382
+     },
+     {
+      "price": 8850,
+      "quantity": 36925870
      },
      {
       "price": 8929,
@@ -1006,7 +1005,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 216,
+   "handicap | Handicap": 217,
    "total | Total": 112,
    "total | 1st Half Total": 42,
    "other | Match Result and Total Goals": 18,
@@ -1026,6 +1025,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T18:24:51+00:00",
+ "finished_utc": "2026-12-15T18:54:50+00:00",
  "refresh_status": "published"
 }
