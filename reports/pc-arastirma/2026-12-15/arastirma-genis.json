@@ -1,13 +1,14 @@
 {
  "tarih": "2026-12-15",
- "kontrol_tsi": "2026-12-15T08:44+03:00",
+ "kontrol_tsi": "2026-12-15T08:57+03:00",
  "ozet": {
   "maclar": 91,
   "motor_cikis": 0,
   "web_eslesmesi": 55,
   "devre": 8,
-  "oran_hareketi": 65,
-  "espn_kapsam": 15
+  "oran_hareketi": 67,
+  "espn_kapsam": 15,
+  "lig_fikstur_kapsam": 23
  },
  "basliklar": {
   "form": "Güncel form: son 5-6 maç (tüm turnuvalar): sonuç, skor, seri; attığı/yediği gol",
@@ -93,11 +94,33 @@
     "19": "Açık (3 satır)",
     "20": "Açık (29 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/aus.1",
+      "Adelaide United FC",
+      "Brisbane Roar FC"
+     ],
+     "son_gecmis_veri": "2026-12-11",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/adelaide-united-brisbane-roar-2026-12-15-47726 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/summary?event=401892157 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/adelaide-united-brisbane-roar-2026-12-15-47726 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/summary?event=401892157 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -126,6 +149,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -162,9 +186,27 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "fc/italy19",
+      "Genoa U20",
+      "Cagliari U20"
+     ],
+     "son_gecmis_veri": "2026-05-15",
+     "elo": true,
+     "arsiv_eski": true
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/genoa-u20-cagliari-u20-2026-12-15-73386 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/genoa-u20-cagliari-u20-2026-12-15-73386 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -193,6 +235,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -201,10 +244,11 @@
    "mac": "Farense U23 – Felgueiras 1932 U23",
    "lig": "Portekiz U23 Next Gen Ligi",
    "baslama": "14:00",
-   "saat_notu": "",
+   "saat_notu": "Nesine 14:00 / ikincil lig takvimi 18:00 TSİ. Resmî teyit gerekli.",
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.80 / 2.00 atılan/yenen; Dep deplasman son 5: 1.80 / 1.20 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Farense U23 – Felgueiras U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.68/3.16/1.79 · 08:16 ilk bulunan kayıt: 2.68/3.16/1.79 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -229,9 +273,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/farense-u23-felgueiras-u23-2026-12-15-98254 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/farense-u23-felgueiras-u23-2026-12-15-98254 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -248,7 +304,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -260,6 +316,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "saat_celiskisi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -271,6 +328,7 @@
    "saat_notu": "",
    "motor": "",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Al Hada – Jerash, 14:50 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.23/2.80/2.26 · 08:16 ilk bulunan kayıt: 2.23/2.80/2.26 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -295,8 +353,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -313,7 +383,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -325,6 +395,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -360,8 +431,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -390,6 +473,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -401,6 +485,7 @@
    "saat_notu": "",
    "motor": "",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Al Jubail – Al-Washm, 14:55 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.38/2.79/2.14 · 08:16 ilk bulunan kayıt: 2.38/2.79/2.14 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -425,8 +510,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -443,7 +540,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -455,6 +552,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -488,8 +586,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_kimligi_teyitsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_kimligi_teyitsiz"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -518,6 +627,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -529,6 +639,7 @@
    "saat_notu": "",
    "motor": "",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Al-Kawkab – Al Shoalah, 15:10 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.17/2.83/2.31 · 08:16 ilk bulunan kayıt: 2.17/2.83/2.31 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -553,8 +664,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -571,7 +694,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -583,6 +706,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -618,8 +742,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -648,6 +783,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -684,9 +820,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/shabab-al-sahel-al-akhaa-al-ahli-2026-12-15-114813 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/shabab-al-sahel-al-akhaa-al-ahli-2026-12-15-114813 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -715,6 +862,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -750,8 +898,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -780,6 +940,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -816,9 +977,24 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/al-bukayriyah-jeddah-club-2026-12-15-43699 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/al-bukayriyah-jeddah-club-2026-12-15-43699 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -847,6 +1023,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -858,6 +1035,7 @@
    "saat_notu": "",
    "motor": "",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Jubbah – Al Rawdhah, 15:25 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.49/2.63/2.14 · 08:16 ilk bulunan kayıt: 2.49/2.63/2.14 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -882,8 +1060,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -900,7 +1090,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -912,6 +1102,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -948,9 +1139,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/damac-al-raed-2026-12-15-43700 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/damac-al-raed-2026-12-15-43700 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -979,6 +1181,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1014,8 +1217,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/309?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1044,6 +1259,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1080,9 +1296,24 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/kitara-nec-2026-12-15-58950 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/kitara-nec-2026-12-15-58950 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1111,6 +1342,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1122,6 +1354,7 @@
    "saat_notu": "",
    "motor": "MS 1 %52 · MS X %20 · MS 2 %28 · 2.5 Üst %79 · KG Var %75",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Huddersfield Town U21 – Bolton Wanderers Res., 16:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 1.54/3.88/2.93"
    },
    "pazarlar": {
@@ -1146,8 +1379,24 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1164,7 +1413,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -1176,6 +1425,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1184,11 +1434,12 @@
    "mac": "Colchester Utd U21 – Coventry City U21",
    "lig": "İngiltere Profesyonel Gelişim Ligi",
    "baslama": "16:00",
-   "saat_notu": "",
+   "saat_notu": "Nesine 16:00 / ikincil lig takvimi 17:00 TSİ. Resmî teyit gerekli.",
    "motor": "MS 1 %25 · MS X %19 · MS 2 %57 · 2.5 Üst %81 · KG Var %75",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 2.20 / 2.40 atılan/yenen; Dep deplasman son 5: 2.40 / 2.00 atılan/yenen",
-    "oran_hareketi": "Nesine (MS 1/X/2): 3.04/4.06/1.49"
+    "haberler": "Lig fikstürü (ikincil): Colchester United U21 – Coventry City U21, 17:00 TSİ.",
+    "oran_hareketi": "Nesine (MS 1/X/2): 3.16/4.09/1.46 · 08:47 ilk bulunan kayıt: 3.16/4.09/1.46 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
     "1": "Açık (1 satır)",
@@ -1212,9 +1463,25 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/colchester-united-u21-coventry-city-u21-2026-12-15-62253 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/colchester-united-u21-coventry-city-u21-2026-12-15-62253 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1231,7 +1498,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -1243,6 +1510,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "saat_celiskisi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1255,6 +1523,7 @@
    "motor": "MS 1 %44 · MS X %21 · MS 2 %35 · 2.5 Üst %76 · KG Var %73",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.60 / 1.60 atılan/yenen; Dep deplasman son 5: 2.20 / 3.00 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Peterborough United U21 – Barnsley U21, 16:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 1.84/3.67/2.32 · 08:16 ilk bulunan kayıt: 1.84/3.67/2.32 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -1279,9 +1548,25 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/peterborough-united-u21-barnsley-u21-2026-12-15-62248 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/peterborough-united-u21-barnsley-u21-2026-12-15-62248 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1298,7 +1583,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -1310,6 +1595,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1321,7 +1607,8 @@
    "saat_notu": "",
    "motor": "",
    "arastirma": {
-    "oran_hareketi": "Nesine (MS 1/X/2): 1.76/3.72/2.44"
+    "haberler": "Lig fikstürü (ikincil): Wigan Athletic U21 – Sheffield Wednesday U21, 16:00 TSİ.",
+    "oran_hareketi": "Nesine (MS 1/X/2): 1.76/3.72/2.44 · 08:47 ilk bulunan kayıt: 1.76/3.72/2.44 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
     "1": "Açık (1 satır)",
@@ -1345,8 +1632,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1363,7 +1662,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -1375,6 +1674,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1387,6 +1687,7 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 2.00 / 1.60 atılan/yenen; Dep deplasman son 5: 2.00 / 1.20 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Fleetwood Town U21 – Sheffield United U21, 16:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.77/3.43/1.68"
    },
    "pazarlar": {
@@ -1411,9 +1712,25 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/fleetwood-town-u21-sheffield-united-u21-2026-12-15-62252 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/fleetwood-town-u21-sheffield-united-u21-2026-12-15-62252 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1430,7 +1747,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -1442,6 +1759,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1453,6 +1771,7 @@
    "saat_notu": "",
    "motor": "",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Millwall U21 – Charlton Athletic U21, 16:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.08/3.70/2.02"
    },
    "pazarlar": {
@@ -1477,8 +1796,24 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T05:38:27+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1495,7 +1830,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -1507,6 +1842,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1543,9 +1879,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/updf-kigezi-homeboyz-2026-12-15-58949 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/updf-kigezi-homeboyz-2026-12-15-58949 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1574,6 +1921,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1610,9 +1958,20 @@
     "19": "Bültende görünmedi",
     "20": "Bültende görünmedi"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/ariana-bouchamma-2026-12-15-125783 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/ariana-bouchamma-2026-12-15-125783 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1641,6 +2000,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1677,9 +2037,20 @@
     "19": "Bültende görünmedi",
     "20": "Bültende görünmedi"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/moknine-korba-2026-12-15-125786 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/moknine-korba-2026-12-15-125786 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1708,6 +2079,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1744,9 +2116,20 @@
     "19": "Bültende görünmedi",
     "20": "Bültende görünmedi"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/egs-gafsa-kalaa-sport-2026-12-15-125784 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/egs-gafsa-kalaa-sport-2026-12-15-125784 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1775,6 +2158,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1811,9 +2195,20 @@
     "19": "Bültende görünmedi",
     "20": "Bültende görünmedi"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/olympique-du-kef-jendouba-sport-2026-12-15-125787 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/olympique-du-kef-jendouba-sport-2026-12-15-125787 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1842,6 +2237,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1878,9 +2274,20 @@
     "19": "Bültende görünmedi",
     "20": "Bültende görünmedi"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/co-medenine-stade-gabesien-2026-12-15-125781 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/co-medenine-stade-gabesien-2026-12-15-125781 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1909,6 +2316,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1917,9 +2325,10 @@
    "mac": "QPR U21 – Swansea U21",
    "lig": "İngiltere Profesyonel Gelişim Ligi",
    "baslama": "16:15",
-   "saat_notu": "",
+   "saat_notu": "Nesine 16:15 / ikincil lig takvimi 22:00 TSİ. Resmî teyit gerekli.",
    "motor": "",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Queens Park Rangers U21 – Swansea City U21, 22:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.52/3.64/1.73"
    },
    "pazarlar": {
@@ -1944,8 +2353,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/703?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -1962,7 +2383,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -1974,6 +2395,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "saat_celiskisi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -1985,6 +2407,7 @@
    "saat_notu": "",
    "motor": "",
    "arastirma": {
+    "haberler": "Lig fikstürü (ikincil): Upington City – Leicesterfield, 16:30 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 1.42/3.16/4.37 · 08:16 ilk bulunan kayıt: 1.42/3.16/4.37 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -2009,8 +2432,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2027,7 +2462,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2039,6 +2474,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2051,6 +2487,7 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.80 / 0.40 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Venda FC – Hope FC, 16:30 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.37/2.56/2.30 · 08:16 ilk bulunan kayıt: 2.37/2.56/2.30 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -2075,9 +2512,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/venda-fc-hope-fc-2026-12-15-50136 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/venda-fc-hope-fc-2026-12-15-50136 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2094,7 +2543,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2106,6 +2555,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2118,6 +2568,7 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.40 / 1.60 atılan/yenen; Dep deplasman son 5: 1.20 / 0.20 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Magesi – Casric Stars, 16:30 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.34/2.52/2.36"
    },
    "pazarlar": {
@@ -2142,9 +2593,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/magesi-casric-stars-2026-12-15-50137 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/magesi-casric-stars-2026-12-15-50137 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/289?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2161,7 +2624,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2173,6 +2636,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2181,10 +2645,11 @@
    "mac": "Benfica U23 – Portimonense U23",
    "lig": "Portekiz U23 Next Gen Ligi",
    "baslama": "17:00",
-   "saat_notu": "",
+   "saat_notu": "Nesine 17:00 / ikincil lig takvimi 18:00 TSİ. Resmî teyit gerekli.",
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.80 / 0.80 atılan/yenen; Dep deplasman son 5: 0.40 / 2.20 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Benfica U23 – Portimonense U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 1.17/4.46/5.87 · 08:16 ilk bulunan kayıt: 1.17/4.46/5.87 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -2209,9 +2674,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/benfica-u23-portimonense-u23-2026-12-15-98250 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/benfica-u23-portimonense-u23-2026-12-15-98250 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2228,7 +2705,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2240,6 +2717,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "saat_celiskisi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2282,10 +2760,32 @@
     "19": "Bültende görünmedi",
     "20": "Açık (20 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/ksa.1",
+      "Al Hazem",
+      "Al Qadsiah"
+     ],
+     "son_gecmis_veri": "2026-12-11",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/al-hazm-al-qadisiyah-fc-2026-12-15-47510 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/summary?event=401900851 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/al-hazm-al-qadisiyah-fc-2026-12-15-47510 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/summary?event=401900851 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -2314,6 +2814,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2350,9 +2851,24 @@
     "19": "Bültende görünmedi",
     "20": "Açık (19 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/el-gouna-fc-abu-qair-semad-2026-12-15-89411 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/el-gouna-fc-abu-qair-semad-2026-12-15-89411 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2381,6 +2897,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2393,6 +2910,7 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 0.80 / 1.60 atılan/yenen; Dep deplasman son 5: 1.40 / 1.60 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Marítimo U23 – Estoril U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.74/3.07/1.79 · 08:16 ilk bulunan kayıt: 2.77/3.16/1.76 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -2417,9 +2935,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/maritimo-u23-estoril-u23-2026-12-15-98252 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/maritimo-u23-estoril-u23-2026-12-15-98252 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2436,7 +2966,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2448,6 +2978,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2460,6 +2991,7 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.60 / 2.40 atılan/yenen; Dep deplasman son 5: 1.00 / 2.80 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Leixões U23 – Santa Clara U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 1.86/3.24/2.48 · 01:43 ilk bulunan kayıt: 1.83/3.25/2.56 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -2484,9 +3016,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/leixoes-u23-santa-clara-u23-2026-12-15-98251 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/leixoes-u23-santa-clara-u23-2026-12-15-98251 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2503,7 +3047,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2515,6 +3059,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2527,7 +3072,8 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 0.60 / 1.60 atılan/yenen; Dep deplasman son 5: 2.00 / 0.80 atılan/yenen",
-    "oran_hareketi": "Nesine (MS 1/X/2): 2.44/2.98/1.99 · 01:53 ilk bulunan kayıt: 2.46/3.08/1.94 (açılış olduğu doğrulanmadı)"
+    "haberler": "Lig fikstürü (ikincil): Academico Viseu U23 – Rio Ave U23, 18:00 TSİ.",
+    "oran_hareketi": "Nesine (MS 1/X/2): 2.51/2.93/1.96 · 01:53 ilk bulunan kayıt: 2.46/3.08/1.94 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
     "1": "Açık (1 satır)",
@@ -2551,9 +3097,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/academico-viseu-u23-rio-ave-u23-2026-12-15-98257 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/academico-viseu-u23-rio-ave-u23-2026-12-15-98257 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2570,7 +3128,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2582,6 +3140,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2594,6 +3153,7 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.00 / 1.00 atılan/yenen; Dep deplasman son 5: 1.20 / 1.40 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Vizela U23 – Moreirense U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.44/2.87/2.04 · 08:16 ilk bulunan kayıt: 2.47/2.96/1.98 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -2618,9 +3178,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/vizela-u23-moreirense-u23-2026-12-15-98255 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/vizela-u23-moreirense-u23-2026-12-15-98255 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2637,7 +3209,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2649,6 +3221,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2661,6 +3234,7 @@
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 2.20 / 1.00 atılan/yenen; Dep deplasman son 5: 0.60 / 2.00 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Estrela U23 – Gil Vicente U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 1.92/3.15/2.44 · 08:16 ilk bulunan kayıt: 1.88/3.16/2.50 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -2685,9 +3259,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/estrela-u23-gil-vicente-u23-2026-12-15-98256 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/estrela-u23-gil-vicente-u23-2026-12-15-98256 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2704,7 +3290,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -2716,6 +3302,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "kesin_takim_eslesmesi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2751,8 +3338,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2781,6 +3379,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2816,8 +3415,23 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2846,6 +3460,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2882,9 +3497,27 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "world/africa/uganda/ug1",
+      "Express FC",
+      "URA FC"
+     ],
+     "son_gecmis_veri": "2026-05-22",
+     "elo": true,
+     "arsiv_eski": true
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/express-ura-2026-12-15-58952 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/express-ura-2026-12-15-58952 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2913,6 +3546,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -2948,8 +3582,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -2978,6 +3623,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3013,8 +3659,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3043,6 +3700,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3078,8 +3736,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3108,6 +3777,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3141,8 +3811,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3171,6 +3852,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3179,10 +3861,11 @@
    "mac": "Penafiel U23 – Torreense U23",
    "lig": "Portekiz U23 Next Gen Ligi",
    "baslama": "20:00",
-   "saat_notu": "",
+   "saat_notu": "Nesine 20:00 / ikincil lig takvimi 18:00 TSİ. Resmî teyit gerekli.",
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 1.60 / 1.20 atılan/yenen; Dep deplasman son 5: 1.60 / 1.60 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Penafiel U23 – Torreense U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 2.22/3.13/2.09 · 08:16 ilk bulunan kayıt: 2.31/3.13/2.02 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -3207,9 +3890,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/penafiel-u23-torreense-u23-2026-12-15-98259 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/penafiel-u23-torreense-u23-2026-12-15-98259 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3226,7 +3921,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -3238,6 +3933,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "saat_celiskisi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3273,8 +3969,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (20 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3303,6 +4010,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3339,9 +4047,26 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": null,
+     "gol_fiyat_utc": null,
+     "fiyat_sorunlari": {
+      "2.5": "eksik veya geçersiz fiyat"
+     }
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/concordia-csa-steaua-bucuresti-2026-12-15-36492 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/concordia-csa-steaua-bucuresti-2026-12-15-36492 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3370,6 +4095,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3412,10 +4138,32 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/rsa.1|world/africa/south-africa/za1",
+      "Stellenbosch",
+      "Milford FC"
+     ],
+     "son_gecmis_veri": "2026-11-27",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/stellenbosch-milford-fc-2026-12-15-47944 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901989 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/stellenbosch-milford-fc-2026-12-15-47944 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901989 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -3444,6 +4192,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3486,11 +4235,33 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/rsa.1|world/africa/south-africa/za1",
+      "Kaizer Chiefs",
+      "TS Galaxy"
+     ],
+     "son_gecmis_veri": "2025-05-04",
+     "elo": true,
+     "arsiv_eski": true
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/kaizer-chiefs-ts-galaxy-2026-12-15-47941 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901987 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/kaizer-chiefs-ts-galaxy-2026-12-15-47941 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901987 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -3519,6 +4290,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3560,11 +4332,33 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/rsa.1|world/africa/south-africa/za1",
+      "Kruger United",
+      "Siwelele"
+     ],
+     "son_gecmis_veri": "2026-12-05",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/kruger-united-siwelele-2026-12-15-47946 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901991 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/kruger-united-siwelele-2026-12-15-47946 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901991 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -3593,6 +4387,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3635,11 +4430,33 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/rsa.1|world/africa/south-africa/za1",
+      "Chippa United",
+      "AmaZulu"
+     ],
+     "son_gecmis_veri": "2026-12-04",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/chippa-united-amazulu-2026-12-15-47942 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901992 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/chippa-united-amazulu-2026-12-15-47942 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/summary?event=401901992 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -3668,6 +4485,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3704,9 +4522,24 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/durban-city-marumo-gallants-2026-12-15-47945 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/durban-city-marumo-gallants-2026-12-15-47945 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3735,6 +4568,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3770,8 +4604,23 @@
     "19": "Bültende görünmedi",
     "20": "Açık (19 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3800,6 +4649,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3835,8 +4685,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (19 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -3865,6 +4726,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3905,10 +4767,25 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938086 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938086 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -3937,6 +4814,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -3977,10 +4855,25 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "dort_mac_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938071 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938071 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -4009,6 +4902,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4045,9 +4939,27 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "fc/algir1|wiki/cezayir",
+      "USM Alger",
+      "ASO Chlef"
+     ],
+     "son_gecmis_veri": "2026-06-05",
+     "elo": true,
+     "arsiv_eski": true
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/usm-alger-aso-chlef-2026-12-15-40077 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/usm-alger-aso-chlef-2026-12-15-40077 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4076,6 +4988,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4112,9 +5025,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/exeter-u21-bristol-city-u21-2026-12-15-59578 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/exeter-u21-bristol-city-u21-2026-12-15-59578 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4143,6 +5067,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4179,9 +5104,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/alvechurch-leighton-town-2026-12-15-40408 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/alvechurch-leighton-town-2026-12-15-40408 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4210,6 +5147,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4246,9 +5184,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/weston-super-mare-billericay-town-2026-12-15-38477 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/weston-super-mare-billericay-town-2026-12-15-38477 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4277,6 +5226,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4313,9 +5263,26 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": null,
+     "gol_fiyat_utc": null,
+     "fiyat_sorunlari": {
+      "2.5": "eksik veya geçersiz fiyat"
+     }
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/salisbury-dorking-wanderers-2026-12-15-38517 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/salisbury-dorking-wanderers-2026-12-15-38517 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4344,6 +5311,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4390,13 +5358,35 @@
     "19": "Bültende görünmedi",
     "20": "Açık (24 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "E2",
+      "Peterboro",
+      "Notts County"
+     ],
+     "son_gecmis_veri": "2026-12-12",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "QuantFoot maç arşivi - data/matches.csv - 2026-12-15",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://statsfera.com.tr/en/match/peterborough-notts-county-2026-12-15-56345 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880818 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://statsfera.com.tr/en/match/peterborough-notts-county-2026-12-15-56345 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880818 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -4425,6 +5415,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4471,11 +5462,33 @@
     "19": "Bültende görünmedi",
     "20": "Açık (24 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "E2",
+      "Barnsley",
+      "Milton Keynes Dons"
+     ],
+     "son_gecmis_veri": "2026-12-12",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "QuantFoot maç arşivi - data/matches.csv - 2026-12-15",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880825 · 2026-12-15T08:44+03:00"
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.3/summary?event=401880825 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -4504,6 +5517,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4542,10 +5556,32 @@
     "19": "Bültende görünmedi",
     "20": "Açık (24 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "E2",
+      "Doncaster",
+      "Oxford"
+     ],
+     "son_gecmis_veri": "2026-12-12",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://statsfera.com.tr/en/match/doncaster-oxford-united-2026-12-15-56330 · 2026-12-15T08:44+03:00"
+    "https://statsfera.com.tr/en/match/doncaster-oxford-united-2026-12-15-56330 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4574,6 +5610,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4621,11 +5658,29 @@
     "19": "Bültende görünmedi",
     "20": "Açık (24 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "EC",
+      "Barrow",
+      "Forest Green"
+     ],
+     "son_gecmis_veri": "2026-12-08",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "QuantFoot maç arşivi - data/matches.csv - 2026-12-15",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889241 · 2026-12-15T08:44+03:00"
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.5/summary?event=401889241 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -4654,6 +5709,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4698,12 +5754,34 @@
     "19": "Bültende görünmedi",
     "20": "Açık (24 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "E3",
+      "Colchester",
+      "Port Vale"
+     ],
+     "son_gecmis_veri": "2026-12-12",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://statsfera.com.tr/en/match/colchester-port-vale-2026-12-15-49582 · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/summary?event=401881345 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://statsfera.com.tr/en/match/colchester-port-vale-2026-12-15-49582 · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.4/summary?event=401881345 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -4732,6 +5810,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4768,9 +5847,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/cray-wanderers-leatherhead-2026-12-15-41227 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/cray-wanderers-leatherhead-2026-12-15-41227 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/58?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4799,6 +5890,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4835,9 +5927,27 @@
     "19": "Bültende görünmedi",
     "20": "Açık (13 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "fc/south",
+      "Torquay",
+      "Dover"
+     ],
+     "son_gecmis_veri": "2026-04-25",
+     "elo": true,
+     "arsiv_eski": true
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/torquay-dover-2026-12-15-38509 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/torquay-dover-2026-12-15-38509 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -4866,6 +5976,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4910,11 +6021,33 @@
     "19": "Bültende görünmedi",
     "20": "Açık (19 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "SC2",
+      "Cove Rangers",
+      "East Kilbride"
+     ],
+     "son_gecmis_veri": "2026-12-12",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "QuantFoot maç arşivi - data/matches.csv - 2026-12-15",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://statsfera.com.tr/en/match/cove-rangers-east-kilbride-2026-12-15-43774 · 2026-12-15T08:44+03:00"
+    "https://statsfera.com.tr/en/match/cove-rangers-east-kilbride-2026-12-15-43774 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -4943,6 +6076,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -4979,9 +6113,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/ashton-united-bury-2026-12-15-83664 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/ashton-united-bury-2026-12-15-83664 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5010,6 +6156,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5045,8 +6192,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5075,6 +6234,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5111,9 +6271,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/guiseley-afc-bamber-bridge-2026-12-15-83657 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/guiseley-afc-bamber-bridge-2026-12-15-83657 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5142,6 +6314,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5178,9 +6351,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/stourbridge-anstey-nomads-2026-12-15-40375 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/stourbridge-anstey-nomads-2026-12-15-40375 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5209,6 +6394,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5245,9 +6431,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/st-albans-city-brentwood-town-2026-12-15-41158 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/st-albans-city-brentwood-town-2026-12-15-41158 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/58?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5276,6 +6474,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5296,7 +6495,7 @@
     "fikstur": "Dunfermline: son maç 3 gün önce (12.12), son 14 günde 3 maç (kısa dinlenme); G. Morton: son maç 3 gün önce (12.12), son 14 günde 2 maç (kısa dinlenme)",
     "devre_performansi": "Dunfermline (8 maç): İY 1.00/0.25; 2Y 1.00/0.12; devre başı atılan/yenen; G. Morton (7 maç): İY 0.86/1.00; 2Y 1.00/0.71; devre başı atılan/yenen",
     "korner_kart_faul": "Dunfermline: korner 5.38 (8 maç), faul 11.12 (8 maç), sarı kart 1.25 (8 maç), kırmızı kart 0.00 (8 maç); G. Morton: korner 3.62 (8 maç), faul 9.71 (7 maç), sarı kart 2.00 (8 maç), kırmızı kart 0.12 (8 maç). Kart adedi, Nesine kart puanı değildir.",
-    "oran_hareketi": "Nesine (MS 1/X/2): 1.09/4.70/8.51 · 00:02 ilk bulunan kayıt: 1.12/4.49/7.59 (açılış olduğu doğrulanmadı)"
+    "oran_hareketi": "Nesine (MS 1/X/2): 1.08/4.85/8.66 · 00:02 ilk bulunan kayıt: 1.12/4.49/7.59 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
     "1": "Açık (1 satır)",
@@ -5320,11 +6519,22 @@
     "19": "Bültende görünmedi",
     "20": "Açık (24 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "QuantFoot maç arşivi - data/matches.csv - 2026-12-15",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://statsfera.com.tr/en/match/dunfermline-morton-2026-12-15-82790 · 2026-12-15T08:44+03:00"
+    "https://statsfera.com.tr/en/match/dunfermline-morton-2026-12-15-82790 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -5353,6 +6563,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5391,10 +6602,25 @@
     "19": "Bültende görünmedi",
     "20": "Açık (19 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
     "https://github.com/ramazanardic/futbol-dehasi/blob/main/data/matches.csv",
-    "https://statsfera.com.tr/en/match/spartans-dumbarton-2026-12-15-82941 · 2026-12-15T08:44+03:00"
+    "https://statsfera.com.tr/en/match/spartans-dumbarton-2026-12-15-82941 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5423,6 +6649,7 @@
     "repo_arsivi": "bulgu_var",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5458,8 +6685,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (20 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5488,6 +6726,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5523,8 +6762,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (20 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5553,6 +6803,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5588,8 +6839,20 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/59?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5618,6 +6881,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5654,9 +6918,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/real-bedford-kettering-town-2026-12-15-40438 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/real-bedford-kettering-town-2026-12-15-40438 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/931?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5685,6 +6961,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5721,9 +6998,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/hanwell-town-uxbridge-2026-12-15-40722 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/hanwell-town-uxbridge-2026-12-15-40722 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/60?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5752,6 +7041,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5788,9 +7078,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/chichester-city-gloucester-city-2026-12-15-40743 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/chichester-city-gloucester-city-2026-12-15-40743 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/60?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5819,6 +7121,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "ayni_takim_cifti_bulunamadi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5854,8 +7157,23 @@
     "19": "Açık (3 satır)",
     "20": "Açık (29 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -5884,6 +7202,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5924,10 +7243,25 @@
     "19": "Açık (3 satır)",
     "20": "Açık (28 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/summary?event=401932185 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/summary?event=401932185 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -5956,6 +7290,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -5989,8 +7324,19 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "takim_belirsiz"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -6019,6 +7365,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -6060,10 +7407,32 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/esp.copa_del_rey|espana/cup",
+      "FC Cartagena",
+      "Sevilla"
+     ],
+     "son_gecmis_veri": "2025-10-29",
+     "elo": true,
+     "arsiv_eski": true
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Matchbook (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "gol_keskin_kaynak": "Matchbook (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:01+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938072 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938072 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -6092,6 +7461,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -6132,10 +7502,32 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplandi",
+     "arsiv": [
+      "espn/esp.copa_del_rey|espana/cup",
+      "Antequera CF",
+      "Villarreal"
+     ],
+     "son_gecmis_veri": "2026-12-01",
+     "elo": true,
+     "arsiv_eski": false
+    },
+    "kapanis": {
+     "durum": "hesaplandi",
+     "MS_keskin_kaynak": "Smarkets (borsa)",
+     "MS_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "gol_keskin_kaynak": "Smarkets (borsa)",
+     "gol_fiyat_utc": "2026-12-15T04:09:03+00:00",
+     "fiyat_sorunlari": {}
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938087 · 2026-12-15T08:44+03:00",
-    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938087 · 2026-12-15T08:57+03:00",
+    "https://api.open-meteo.com/v1/forecast · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "bulgu_var",
@@ -6164,6 +7556,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "dogrulanamadi",
     "ESPN_ikinci_tarama": "eslesti",
+    "ikincil_lig_takvimi": "tanimli_kaynak_yok",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   },
@@ -6172,10 +7565,11 @@
    "mac": "Sporting U23 – Famalicao U23",
    "lig": "Portekiz U23 Next Gen Ligi",
    "baslama": "23:15",
-   "saat_notu": "",
+   "saat_notu": "Nesine 23:15 / ikincil lig takvimi 18:00 TSİ. Resmî teyit gerekli.",
    "motor": "",
    "arastirma": {
     "ic_dis": "Ev iç saha son 5: 2.20 / 1.00 atılan/yenen; Dep deplasman son 5: 1.60 / 2.00 atılan/yenen",
+    "haberler": "Lig fikstürü (ikincil): Sporting CP U23 – Famalicão U23, 18:00 TSİ.",
     "oran_hareketi": "Nesine (MS 1/X/2): 1.84/3.08/2.65 · 08:16 ilk bulunan kayıt: 1.84/3.08/2.65 (açılış olduğu doğrulanmadı)"
    },
    "pazarlar": {
@@ -6200,9 +7594,21 @@
     "19": "Bültende görünmedi",
     "20": "Açık (2 satır)"
    },
+   "motor_girdileri": {
+    "ilk": {
+     "durum": "hesaplanmadi",
+     "neden": "lig_yok"
+    },
+    "kapanis": {
+     "durum": "hesaplanmadi",
+     "neden": "dogrulanmis_keskin_eslesme_yok"
+    },
+    "not": "Kadro, hava, hakem ve haberler araştırma notlarıdır; bu iki motorun sayısal girdisi olarak kabul edilmez."
+   },
    "kaynaklar": [
-    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:44+03:00",
-    "https://statsfera.com.tr/en/match/sporting-cp-u23-famalicao-u23-2026-12-15-98253 · 2026-12-15T08:44+03:00"
+    "https://bulten.nesine.com/api/bulten/getprebultenfull · 2026-12-15T08:57+03:00",
+    "https://statsfera.com.tr/en/match/sporting-cp-u23-famalicao-u23-2026-12-15-98253 · 2026-12-15T08:57+03:00",
+    "https://this.is.football/en/league/701?sezon=2026 · 2026-12-15T08:57+03:00"
    ],
    "veri_durumu": {
     "form": "taranan_kaynaklarda_dogrulanamadi",
@@ -6219,7 +7625,7 @@
     "fikstur": "taranan_kaynaklarda_dogrulanamadi",
     "teknik_direktor": "taranan_kaynaklarda_dogrulanamadi",
     "hava_saha": "taranan_kaynaklarda_dogrulanamadi",
-    "haberler": "taranan_kaynaklarda_dogrulanamadi",
+    "haberler": "bulgu_var",
     "takim_gucu": "taranan_kaynaklarda_dogrulanamadi",
     "devre_performansi": "taranan_kaynaklarda_dogrulanamadi",
     "taktik_eslesme": "taranan_kaynaklarda_dogrulanamadi",
@@ -6231,6 +7637,7 @@
     "repo_arsivi": "ek_bulgu_yok",
     "Statsfera": "eslesti",
     "ESPN_ikinci_tarama": "dogrulanamadi",
+    "ikincil_lig_takvimi": "saat_celiskisi",
     "resmi_site": "ayri_kaynak_teyidi_gerekir"
    }
   }
