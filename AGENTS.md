@@ -139,3 +139,5 @@ Kullanıcıya yalnız doğrulanmış açık Nesine karşılaşmalarını göster
 ### Günün en yüksek olasılıklı tahminleri
 
 “En garanti” isteğini garanti olarak yorumlama. `rapor.json` içindeki `olasilik_siralama.onayli_secimler` listesini kullan: doğrulanmış gerçek açık Nesine oranı en az 1,25 olan ve mevcut onay kurallarını geçen uygun pazarları model olasılığına göre sırala. Maç sonucu (1X2) veya başka bir aileye öncelik verme. Liste boşsa Pas de. `olasilik_siralama.model_tahminleri` ayrı, **Model tahmini (onay değil)** başlığında gösterilebilir; onaylı listeyi doldurmak için kullanılmaz. Erişilemeyen/verisi eksik aileleri uydurma. Eski veya doğrulanamayan bülteni güncel diye sunma.
+
+Üç motorun yüzdelerini yalnız `uc_motor_ortak_karsilastirma` bölümündeki aynı maç, aynı pazar, aynı çizgi ve aynı yön için yan yana ver. Kapanış ve Yarı bağımsız oy değildir. Üçüncü sonuç yoksa İY/2Y ya da farklı pazar kullanma; ortak sonuç yok de. Bu bölüm tercih onayı değildir.
