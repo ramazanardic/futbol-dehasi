@@ -128,3 +128,24 @@ def test_resolve_teams_blocks_cross_country_false_matches():
     # Aynı ülke havuzu (E0 + E1 İngiltere kupa maçı) ve aynı lig eşleşmeleri çalışmalı
     assert OA._resolve_teams(df, "Hull City", "Tottenham", "E0") == ("Hull", "Tottenham", "E0")
     assert OA._resolve_teams(df, "Kifisia FC", "OFI Crete", None) == ("Kifisia", "OFI Crete", "G1")
+
+
+def test_common_score_archive_is_shared_without_treating_sample_as_full_season(tmp_path, monkeypatch):
+    from quantfoot.data import engine_archive
+
+    root = _make_archive(tmp_path)
+    dates = pd.date_range("2026-11-20", periods=6)
+    youth = pd.DataFrame({
+        "MatchDate": dates, "Division": "verified/pt.u23",
+        "HomeTeam": "Benfica U23", "AwayTeam": "Estoril U23", "FTHome": 2, "FTAway": 1,
+    })
+    monkeypatch.setattr(engine_archive, "history", lambda *_: {"verified/pt.u23": youth})
+    fixture = G.Match("Benfica U23", "Estoril U23", "2026-12-15T15:00:00Z", None, "Nesine", [], None,
+                      nesine_lig="Portekiz U23 Next Gen Ligi")
+    now = dt.datetime(2026, 12, 15, 10, tzinfo=dt.timezone.utc)
+    archive, kadro = OA.build_auto_research([fixture], now.date(), now, data_root=root, allow_network=False)
+    note = archive[fixture.key]
+    assert note["arastirma"]["form"].startswith("Arşivdeki sonuç örneği")
+    assert "lig_durumu" not in note["arastirma"] and "fikstur" not in note["arastirma"]
+    assert "doğrulanmadı" not in note["arastirma"]["form"] and "veri" not in note["arastirma"]["form"]
+    assert not kadro[fixture.key]["teams"]

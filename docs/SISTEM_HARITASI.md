@@ -133,3 +133,13 @@ okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına
 `data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne ve Nesine uyarısı kullanır). Kurulum: `docs/ORAN_KAYDI.md`.
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
+
+### Maç başına giriş denetimi (GitHub Actions)
+
+`arastirma-kapsam` son taze Nesine arşiv turundaki bugünkü, başlamamış ve 12 saat içindeki maçları
+üç saatte bir tarar; GitHub Actions çalıştırmasının `arastirma-kapsam` çıktısı maç başına eksikliği gösterir.
+Bilgisayarda araştırma başlatmaz, tahmin/tercih üretmez ve dosya commit etmez.
+İlk Motor için lig, takım, en az dört maç ve arşiv güncelliği; Kapanış için piyasa eşleşmesi
+ve ayrı sonuç/gol referansı durumları denetlenir. “Girdi hazır”, isabet veya onay değildir.
+Araştırma notları ayrı tutulur; yayımlanmamış veya doğrulanamayan alanlar doldurulmuş sayılmaz.
+Ortak skor arşiviyle bulunan kısmi örneklerden resmî lig tablosu ya da kadro vetosu çıkarılmaz.
