@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T04:09:12+00:00.
-Maç öncesi tahmin 662, doğrulanmış sonuç 614.
+Son kayıt turu (UTC) 2026-12-15T05:09:16+00:00.
+Maç öncesi tahmin 677, doğrulanmış sonuç 614.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -21,13 +21,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 5-1 | 86.00 | 99.00 | +15.12% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-1 | 30.00 | 33.50 | +11.67% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-0 | 44.50 | 49.50 | +11.24% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-2 | 40.50 | 44.50 | +9.88% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + 4.5 Üst | 6.95 | 7.63 | +9.78% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 0-3 | 31.50 | 28.50 | -9.52% |
 | 2026-12-15 | Adelaide United – Brisbane Roar | Skor 0-4 | 84.00 | 76.00 | -9.52% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 5-1 | 86.00 | 94.00 | +9.30% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 4-1 | 30.00 | 32.50 | +8.33% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 3-0 | 19.40 | 20.90 | +7.73% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 1-4 | 49.00 | 45.50 | -7.14% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 2-4 | 57.00 | 53.00 | -7.02% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | Hnd(-1) 1 | 3.41 | 3.64 | +6.74% |
-| 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + 3.5 Üst | 4.46 | 4.74 | +6.28% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | MS 1 + 3.5 Üst | 4.46 | 4.85 | +8.74% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Skor 0-2 | 15.50 | 14.35 | -7.42% |
+| 2026-12-15 | Adelaide United – Brisbane Roar | Ev 2.5 Üst | 3.26 | 3.50 | +7.36% |
