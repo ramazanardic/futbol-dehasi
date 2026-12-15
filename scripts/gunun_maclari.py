@@ -640,7 +640,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
         hit = _pair_bulten({"home": m.home, "away": m.away, "kickoff_utc": m.kickoff_utc}, bulten)
         if hit:
             linked.setdefault(str(hit["code"]), []).append(m)
-    groups = history(ROOT / "data", ctx.day)
+    groups = history(ROOT / "data", ctx.day, ctx.now)
     elo = {}
     try:
         stamp = json.loads((ROOT / "data/clubelo_fallback.json").read_text(encoding="utf-8"))["through_date"]

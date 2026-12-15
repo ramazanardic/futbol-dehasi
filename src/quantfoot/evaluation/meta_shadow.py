@@ -138,7 +138,7 @@ def initial_forecaster(root):
     from quantfoot.data.oto_arastirma import load_elo_map
 
     @lru_cache(maxsize=2)
-    def inputs(day):
+    def inputs(day, as_of):
         elo = {}
         try:
             through = json.loads((root / "clubelo_fallback.json").read_text(encoding="utf-8"))["through_date"]
@@ -146,11 +146,11 @@ def initial_forecaster(root):
                 elo = load_elo_map(root)
         except (OSError, ValueError, TypeError, KeyError):
             pass
-        return history(root, day), elo
+        return history(root, day, as_of), elo
 
     def predict(fixture, as_of):
         day = as_of.astimezone(ik.TSI).date()
-        groups, elo = inputs(day)
+        groups, elo = inputs(day, as_of)
         pair, _ = resolve({**fixture, "league": fixture.get("lig_adi") or fixture.get("lig")}, groups)
         if not pair:
             return {}
