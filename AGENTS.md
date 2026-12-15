@@ -135,3 +135,9 @@ Açıkça sorulan başka bir pazar ayrıca analiz edilebilir (ör. İY/MS 1/2 ve
 ## Nesine ve motor kıyası
 
 Kullanıcıya yalnız doğrulanmış açık Nesine karşılaşmalarını göster. [Motor denetimi](docs/MOTOR_KARSILASTIRMA.md) kapsamında İlk Motor bütün uygun maçları tarar. Yarı ve Kapanış aynı piyasa girdisini paylaşır. Farklı pazarları ortak oy sayma. 1,25 altını tercih listesine alma. Kapsam ve kanıt tabloları için [20 aile pazar kapsamı](docs/PAZAR_KAPSAMI_20_AILE.md), [motor sınaması](docs/MOTOR_KANIT.md) ve [sistem denetimi](docs/SISTEM_DENETIMI_2026_12_14.md) belgelerine bak.
+
+### Günlük olasılık sıralaması ve iki motorun ortak listesi
+
+- Tüm uygun pazarları olasılığa göre sırala, 1X2’ye ayrıcalık tanıma. Günlük JSON’da `olasilik_siralama.onayli_secimler` ile `olasilik_siralama.model_tahminleri` ayrı listelerdir. Model tahmini onay değildir; onay yoksa Pas.
+- Ortak listede yalnız aynı maç, pazar, çizgi ve yön için İlk ve Kapanış’ın **tam maç** tahminleri geçerlidir. Yarı Motoru ve devre pazarları ortak oya dahil değildir.
+- `en_guclu_ortak_maclar`: açık Nesine oranı en az 1,25, iki olasılık ayrı ayrı en az %60; önce düşük olasılık, sonra yüksek olasılık ve avantaj. Maç başına bir tercih, en fazla altı. Onaylanmamış olasılıklar yalnız ayrı `en_guclu_ortak_model_tahminleri` alanına girer. Listeyi doldurmak için veri, oran veya tercih uydurma.

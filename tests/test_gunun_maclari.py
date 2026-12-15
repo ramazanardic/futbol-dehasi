@@ -474,3 +474,63 @@ def test_research_alias_requires_same_kickoff_and_unique_identity():
     assert G.find_research(m, [row]) is row
     assert G.find_research(m, [{**row, "baslama_tsi": "12.12 23:00"}]) is None
     assert G.find_research(m, [row, row.copy()]) is None
+
+
+def test_confidence_rankings_compare_markets_without_promoting_model_only(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    m.nesine_yari["İY X"] = 1.45
+    m.tercih["degerli"].append({"market": "İY X", "odds": 1.45, "edge": .08, "probability": .75})
+    m.nesine_ek["Korner 8.5 Üst"] = 1.25
+    m.model_adaylari = [{"market": "Korner 8.5 Üst", "odds": 1.25, "edge": .12, "probability": .90}]
+    m.korner_kart["Korner 8.5 Üst"] = .90
+    ranked = G.confidence_rankings(ctx.matches, ctx.now)
+    assert [p["market"] for p in ranked["onayli_secimler"]] == ["İY X", "MS 1"]
+    assert [p["market"] for p in ranked["model_tahminleri"]] == ["Korner 8.5 Üst"]
+    m.tercih["degerli"] = []
+    assert "Pas: onaylı seçim yok." in G.render(ctx, [])
+    m.nesine_ek.clear()
+    assert not G.confidence_rankings(ctx.matches, ctx.now)["model_tahminleri"]
+
+
+def test_two_motor_comparison_excludes_half_and_derived_fallback(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    ctx.extra["ilk_motor_maclar"] = [{"keskin_mac_anahtari": m.key, "eslesme": "güncel",
+                                    "olasiliklar": {"3.5 Alt": .75, "İY X": .95}}]
+    m.nesine_ek["3.5 Alt"] = 1.25
+    m.nesine_yari["İY X"] = 1.30
+    m.kapanis = {"3.5 Alt": .73, "İY X": .98}
+    m.yari = {"İY X": .98, "3.5 Alt": .73}
+    m.kapanis_yerel_pazarlar = []
+    assert G.comparable_two_motors(ctx) == []
+    m.kapanis_yerel_pazarlar = ["3.5 Alt", "İY X"]
+    [row] = G.comparable_two_motors(ctx)
+    assert row["olasiliklar"] == {"ilk": .75, "kapanis": .73}
+    assert not row["onayli"]
+    m.tercih["degerli"].append({"market": "İY X", "odds": 1.3, "edge": .1, "probability": .98})
+    assert [row["market"] for row in G.comparable_two_motors(ctx)] == ["3.5 Alt"]
+    ctx.extra["ilk_motor_maclar"][0]["eslesme"] = "çoklu"
+    assert G.comparable_two_motors(ctx) == []
+
+
+def test_strongest_shared_matches_requires_both_60_and_never_fills():
+    def row(home, market, first, closing, approved=True):
+        return dict(home=home, away="X", kickoff_utc="2026-12-11T20:00:00Z", market=market,
+                    onayli=approved, edge=.1, olasiliklar={"ilk": first, "kapanis": closing})
+    picks = [row("A", "MS 1", .91, .60), row("A", "2.5 Alt", .89, .71), row("B", "MS 1", .70, .70),
+             row("C", "MS 1", .599999, .90), row("D", "MS 1", .95, .90, False)]
+    assert [(r["home"], r["market"]) for r in G.strongest_shared_matches(picks)] == [("A", "2.5 Alt"), ("B", "MS 1")]
+    assert G.strongest_shared_matches(picks[3:]) == []
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60, .65) for i in range(8)])) == 6
+
+
+def test_shared_model_shortlist_separates_approval_and_caps_unique_fixtures():
+    def row(home, market, p, approved=False):
+        return dict(home=home, away="X", kickoff_utc="2026-12-11T20:00:00Z", market=market,
+                    onayli=approved, edge=.1 if approved else None, olasiliklar={"ilk": p, "kapanis": .95})
+    rows = [row("Onaylı", "MS 1", .95, True), row("A", "MS 1", .60),
+            row("A", "2.5 Alt", .61), row("B", "MS X", .599999)]
+    shortlist = G.strongest_shared_matches(rows, approved=False)
+    assert [(r["home"], r["market"]) for r in shortlist] == [("A", "2.5 Alt")]
+    assert [r["home"] for r in G.strongest_shared_matches(rows)] == ["Onaylı"]
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60) for i in range(9)], approved=False)) == 6
+    assert G.strongest_shared_matches(rows[:1], approved=False) == []
