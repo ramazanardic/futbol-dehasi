@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T10:23:46+00:00",
+ "started_utc": "2026-12-15T10:53:46+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 24,
-  "smarkets_markets": 2027,
+  "smarkets_markets": 2026,
   "smarkets_contracts": 2526,
-  "smarkets_markets_illiquid": 609,
-  "smarkets_references": 19,
-  "matchbook_events": 149,
-  "matchbook_references": 28,
+  "smarkets_markets_illiquid": 645,
+  "smarkets_references": 18,
+  "matchbook_events": 148,
+  "matchbook_references": 27,
   "references_total": 489,
-  "usable_refreshed": 47
+  "usable_refreshed": 45
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45501978",
    "inplay_enabled": false,
-   "modified": "2026-12-15T02:08:42.857252Z",
+   "modified": "2026-12-15T10:53:16.555143Z",
    "name": "Sisaket United vs Samui United",
    "parent_id": "45501973",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -157,34 +157,30 @@
    "506909168": {
     "bids": [
      {
-      "price": 417,
-      "quantity": 2898514
+      "price": 571,
+      "quantity": 4195600
      },
      {
-      "price": 400,
-      "quantity": 3670200
+      "price": 513,
+      "quantity": 2933288
      },
      {
-      "price": 370,
-      "quantity": 7440500
+      "price": 500,
+      "quantity": 7518800
      },
      {
-      "price": 345,
-      "quantity": 24857321
+      "price": 455,
+      "quantity": 21978022
      }
     ],
     "offers": [
      {
-      "price": 513,
-      "quantity": 910749
+      "price": 714,
+      "quantity": 3071563
      },
      {
-      "price": 556,
-      "quantity": 2665929
-     },
-     {
-      "price": 588,
-      "quantity": 3030300
+      "price": 800,
+      "quantity": 1086957
      }
     ]
    }
@@ -1019,6 +1015,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T10:23:54+00:00",
+ "finished_utc": "2026-12-15T10:53:52+00:00",
  "refresh_status": "published"
 }
