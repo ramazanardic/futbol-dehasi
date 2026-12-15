@@ -3,6 +3,7 @@ import math
 from heapq import heappop, heappush
 
 from quantfoot.evaluation import ileri_kayit as ik
+from quantfoot.models.consensus_engine import WalkForwardLogPool
 
 KEYS = ("MS 1", "MS X", "MS 2")
 
@@ -25,17 +26,21 @@ def comparison(joined, pro):
             continue
         if a and b and k is not None and decision < ik.utc(t["kickoff_utc"]) <= known:
             events.append((decision, t["id"], known, a, b, k))
-    scores = {key: ik.Score() for key in ("Pro", "Kapanış", "Öğrenen karışım")}
+    scores = {key: ik.Score() for key in ("Pro", "Kapanış", "Öğrenen karışım", "Log-Pool karışım")}
+    wf_lp = WalkForwardLogPool(min_samples=20, kappa=150.0, max_pro_weight=0.35)
     pending = []
     delta = 0.0
     for decision, mid, known, a, b, k in sorted(events):
         while pending and pending[0][0] < decision:
-            delta += heappop(pending)[2]
+            _, _, d_val, previous_closing, previous_pro, previous_outcome = heappop(pending)
+            delta += d_val
+            wf_lp.update(previous_closing, previous_pro, previous_outcome)
         weight = 1 / (1 + math.exp(max(-40, min(40, delta))))
         mix = [weight*x + (1-weight)*y for x, y in zip(a, b)]
-        for score, vector in zip(scores.values(), (a, b, mix)):
+        lp_mix = list(wf_lp.predict(b, a))
+        for score, vector in zip(scores.values(), (a, b, mix, lp_mix)):
             score.add(vector, k)
-        heappush(pending, (known, mid, math.log(max(b[k], ik.EPS) / max(a[k], ik.EPS))))
+        heappush(pending, (known, mid, math.log(max(b[k], ik.EPS) / max(a[k], ik.EPS)), b, a, k))
     return {key: value.row() for key, value in scores.items()}
 
 
