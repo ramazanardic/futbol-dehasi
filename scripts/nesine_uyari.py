@@ -4,6 +4,7 @@
     python scripts/nesine_uyari.py                 # canlı: Nesine + Smarkets + Matchbook, bildirim gönderir
     python scripts/nesine_uyari.py --kuru          # bildirim ve kayıt yok, adayları yazar
     python scripts/nesine_uyari.py --bulten b.json --referans r.json --kuru   # kayıtlı dosyalarla
+    python scripts/nesine_uyari.py --coklu-kaynak --ek-pazarlar               # çoklu kaynak kapısı + İY/KG/3.5
 
 ``nesine-uyari`` iş akışı bunu 10 dakikada bir çalıştırır. Kural ve eşik: ``src/quantfoot/markets/nesine_uyari.py``.
 
@@ -104,13 +105,13 @@ def telegram(text: str, token: str, chat_id: str, session=None) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ veri
-def taze_fiyatlar(pencere_h: float) -> tuple[list[dict], list[str]]:
-    """Smarkets + Matchbook'tan pencere içindeki maçların MS ve 2,5 fiyatı (türev pazarlar yok: hızlı)."""
+def taze_fiyatlar(pencere_h: float, *, direct_hours: float = 0.0) -> tuple[list[dict], list[str]]:
+    """Smarkets + Matchbook'tan pencere içindeki maçların MS ve 2,5 fiyatı (``direct_hours > 0`` ise ek pazarlar)."""
     import fetch_global_odds as fga
 
     fga.DEADLINE = time.monotonic() + 5 * 60
     refs, errors = [], []
-    for name, fn in (("smarkets", lambda: fga.smarkets(window_hours=pencere_h, direct_hours=0.0)),
+    for name, fn in (("smarkets", lambda: fga.smarkets(window_hours=pencere_h, direct_hours=direct_hours)),
                      ("matchbook", lambda: fga.matchbook(window_hours=pencere_h))):
         try:
             refs += fn()
@@ -144,11 +145,19 @@ def _gun_kullanilan(rows: list[dict]) -> dict[str, float]:
 
 def kayit_satiri(row: dict, now: dt.datetime, mid: str | None, bildirim: list[str]) -> dict[str, Any]:
     ko = NU._utc(row.get("kickoff_utc"))
-    return {"id": mid, "kickoff_utc": IK.iso(ko) if ko else row.get("kickoff_utc"), "kayit_utc": IK.iso(now),
-            "tur": "uyari", "secim": IK.norm_market(row["selection"]), "oran": float(row["nesine_odds"]),
-            "adil_p": row["fair_prob"], "ev": row["ev"], "keskin": row["sharp_source"], "lig_adi": row.get("league"),
-            "nesine_kod": row.get("code"), "home": row.get("home"), "away": row.get("away"),
-            "miktar_pay": row.get("miktar_pay"), "anahtar": NU.anahtar(row), "bildirim": bildirim}
+    satir: dict[str, Any] = {
+        "id": mid, "kickoff_utc": IK.iso(ko) if ko else row.get("kickoff_utc"), "kayit_utc": IK.iso(now),
+        "tur": "uyari", "secim": IK.norm_market(row["selection"]), "oran": float(row["nesine_odds"]),
+        "adil_p": row["fair_prob"], "ev": row["ev"], "keskin": row["sharp_source"], "lig_adi": row.get("league"),
+        "nesine_kod": row.get("code"), "home": row.get("home"), "away": row.get("away"),
+        "miktar_pay": row.get("miktar_pay"), "anahtar": NU.anahtar(row), "bildirim": bildirim,
+    }
+    if row.get("kaynak_kalite"):
+        satir["kaynak_kalite"] = row["kaynak_kalite"]
+    if "steam_delta" in row:
+        satir["steam_delta"] = row["steam_delta"]
+        satir["steam_lag_signal"] = bool(row.get("steam_lag_signal"))
+    return satir
 
 
 # ------------------------------------------------------------------------------------------------ tur
@@ -170,22 +179,34 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
                 raise
             bulten = yedek
             run.update(nesine_kaynak="yerel kayıt", nesine_hata=str(exc)[:200])
+    ek_pazarlar = bool(getattr(args, "ek_pazarlar", False))
+    coklu_kaynak = bool(getattr(args, "coklu_kaynak", False))
     if args.referans:
         refs = nd.load_references(args.referans)
         run["keskin_hata"] = []
     else:
-        refs, run["keskin_hata"] = taze_fiyatlar(args.pencere)
+        if ek_pazarlar:
+            refs, run["keskin_hata"] = taze_fiyatlar(args.pencere, direct_hours=min(float(args.pencere), 3.0))
+        else:
+            refs, run["keskin_hata"] = taze_fiyatlar(args.pencere)
         if not args.simdi:
             # Borsa fiyatları çekildikleri anın saatini taşır; tur saati çekimden önce alınırsa hepsi "gelecekte"
             # görünür ve taze sayılmaz (hiç uyarı çıkmaz). Saat çekimden sonra yenilenir.
             now = dt.datetime.now(dt.timezone.utc)
             run["kayit_utc"] = IK.iso(now)
+    onceki_ref_path = getattr(args, "onceki_referans", None)
+    onceki_refs = nd.load_references(onceki_ref_path) if onceki_ref_path else (
+        nd.load_references(nd.REFERENCES_PATH) if not args.referans and nd.REFERENCES_PATH.exists() else None
+    )
     ledger = IK.Ledger(args.kok)
     onceki = ledger.read("uyari")
     sent = {str(u.get("anahtar")) for u in onceki if u.get("anahtar")}
     dislanan = dislanan_ligler(args.rapor / "lig_karnesi.json")
-    rows = NU.adaylar(bulten, refs, now, esik=args.esik, pencere_h=args.pencere, dislanan=dislanan,
-                      gun_kullanilan=_gun_kullanilan(onceki), haric=sent)
+    rows = NU.adaylar(
+        bulten, refs, now, esik=args.esik, pencere_h=args.pencere, dislanan=dislanan,
+        gun_kullanilan=_gun_kullanilan(onceki), haric=sent,
+        coklu_kaynak_zorunlu=coklu_kaynak, onceki_refs=onceki_refs, ek_pazarlar=ek_pazarlar,
+    )
     run.update(nesine_mac=len(bulten), keskin=len(refs), aday=len(rows), dislanan_lig=sorted(dislanan))
 
     gh = None
@@ -244,6 +265,11 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--pencere", type=float, default=NU.PENCERE_H, help="başlamasına bu kadar saat kalan maçlar")
     ap.add_argument("--bulten", type=Path, help="kayıtlı Nesine bülten JSON'u (verilmezse indirilir)")
     ap.add_argument("--referans", type=Path, help="kayıtlı keskin fiyat dosyası (verilmezse borsalardan çekilir)")
+    ap.add_argument("--onceki-referans", type=Path, help="önceki keskin fiyat dosyası (steam gecikme ölçümü için)")
+    ap.add_argument("--coklu-kaynak", action="store_true",
+                    help="tek borsa fiyatını reddet (Pinnacle ya da 2+ uyumlu borsa zorunlu)")
+    ap.add_argument("--ek-pazarlar", action="store_true",
+                    help="İY, 2Y, KG, 3.5 ve MS+KG türev pazarlarını da tara (yarı pazarlarda %5 eşik)")
     ap.add_argument("--kok", type=Path, default=ROOT / "data" / "ileri_kayit", help="defter klasörü")
     ap.add_argument("--kayit-kok", type=Path, default=NK.DEFAULT_ROOT,
                     help="bülten okunamazsa kullanılacak sık Nesine kaydı (scripts/oran_kaydi.py --git-push)")

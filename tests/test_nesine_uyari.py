@@ -30,7 +30,7 @@ def _payload(ms=(2.40, 3.40, 3.00), ou=(1.80, 1.95), ko="2026-12-12T20:00:00", l
 def _ref(source="Smarkets (borsa)", x12=(2.10, 3.60, 3.70), ou=(1.85, 2.02), fetched="2026-12-12T13:55:00+00:00",
          home="Galatasaray", away="Fenerbahce"):
     return {"source": source, "home": home, "away": away, "kickoff_utc": KO, "fetched_utc": fetched,
-            "x12": list(x12), "ou": [2.5, list(ou)]}
+            "x12": list(x12), "ou": [2.5, list(ou)], "x12_spread": .02, "ou_spread": .02}
 
 
 def _bulten(**kw):
@@ -215,3 +215,122 @@ def test_main_returns_error_when_nesine_unreachable(monkeypatch, capsys):
     assert "::error" in capsys.readouterr().out
     monkeypatch.setattr(S, "tur", lambda args, now: {"keskin": 4, "keskin_hata": [], "aday": 0})
     assert S.main(["--simdi", "2026-12-11T14:00:00+00:00"]) == 0
+
+
+def test_source_quality_gate_and_single_exchange_warning():
+    single = NU.adaylar(_bulten(), [_ref()], NOW)
+    assert len(single) == 1 and single[0]["kaynak_kalite"] == "tek_borsa_fiyati"
+    assert "Tek borsa kaynağı" in NU.mesaj(single[0], NOW)
+    # Çoklu kaynak kapısı tek borsayı reddeder, Pinnacle ya da 2 uyumlu borsayı geçirir.
+    assert NU.adaylar(_bulten(), [_ref()], NOW, coklu_kaynak_zorunlu=True) == []
+    pinnacle = _ref(source="Pinnacle (canlı)")
+    [p_row] = NU.adaylar(_bulten(), [pinnacle], NOW, coklu_kaynak_zorunlu=True)
+    assert p_row["kaynak_kalite"] == "keskin_taze"
+    assert "Tek borsa kaynağı" not in NU.mesaj(p_row, NOW)
+    both = [_ref(), _ref(source="Matchbook (borsa)", x12=(2.12, 3.60, 3.65))]
+    [c_row] = NU.adaylar(_bulten(), both, NOW, coklu_kaynak_zorunlu=True)
+    assert c_row["kaynak_kalite"] == "coklu_borsa_konsensus"
+
+
+def test_steam_lag_detection_in_adaylar_and_mesaj():
+    # Keskin piyasada MS 1 adil olasılığı ~0.41'den ~0.46'ya (+%5) fırlamış, Nesine 2.40'ta gecikmiş.
+    prev = _ref(x12=(2.40, 3.40, 3.15), fetched="2026-12-12T12:00:00+00:00")
+    curr = _ref(x12=(2.10, 3.60, 3.70), fetched="2026-12-12T13:55:00+00:00")
+    [row] = NU.adaylar(_bulten(), [curr], NOW, onceki_refs=[prev])
+    assert row["steam_lag_signal"] is True
+    assert row["steam_delta"] >= 0.03
+    assert "Piyasa hareketi (steam)" in NU.mesaj(row, NOW)
+
+
+def test_secondary_and_half_markets_enforce_five_percent_threshold():
+    # Nesine bülteni + ek pazarlar (KG Var, 3.5 Üst) ve İY 1
+    b = _bulten(ms=(2.00, 3.40, 3.60), ou=(1.85, 1.85))
+    b[0]["ek_odds"] = {"KG Var": 2.00, "KG Yok": 1.75, "3.5 Üst": 3.10, "3.5 Alt": 1.30, "1X": 1.80, "Tek/Çift": 2.20}
+    b[0]["yari_odds"] = {"İY 1": 2.61, "İY X": 2.10, "İY 2": 4.20}
+    ref = {
+        **_ref(x12=(2.05, 3.45, 3.65), ou=(1.88, 1.92)),
+        "markets": {
+            "Both teams to score": {"YES|Yes": 0.53, "NO|No": 0.47},       # KG Var: 2.00*0.53-1 = +%6.0 (>= %4)
+            "Over/under 3.5": {"OVER|Over 3.5": 0.35, "UNDER|Under 3.5": 0.65},  # 3.5 Üst: 3.10*0.35-1 = +%8.5
+            "Half-time result": {"HOME|GS": 0.40, "DRAW|Draw": 0.38, "AWAY|FB": 0.22},  # İY 1: 2.61*0.40-1 = +%4.4 (< %5!)
+            "Odd or even score": {"ODD|Odd": 0.52, "EVEN|Even": 0.48},
+        },
+    }
+    rows = NU.adaylar(b, [ref], NOW, ek_pazarlar=True)
+    sels = {r["selection"] for r in rows}
+    assert "KG Var" in sels and "3.5 Üst" in sels
+    assert "İY 1" not in sels  # %4.4 yarı pazar eşiği (%5) altında
+    assert "1X" not in sels and "Tek/Çift" not in sels
+    # İY 1 oranı 2.70'e çıkınca (+%8.0 >= %5) geçer
+    b[0]["yari_odds"]["İY 1"] = 2.70
+    rows2 = NU.adaylar(b, [ref], NOW, ek_pazarlar=True)
+    assert "İY 1" in {r["selection"] for r in rows2}
+
+
+def test_cli_flags_coklu_kaynak_and_onceki_referans(tmp_path, monkeypatch):
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    b = tmp_path / "b.json"
+    b.write_text(json.dumps(_payload()), encoding="utf-8")
+    r_prev = tmp_path / "prev.json"
+    r_prev.write_text(json.dumps({"references": [_ref(x12=(2.40, 3.40, 3.15), fetched="2026-12-12T12:00:00+00:00")]}),
+                      encoding="utf-8")
+    r_curr = tmp_path / "curr.json"
+    r_curr.write_text(json.dumps({"references": [_ref(), _ref(source="Matchbook (borsa)", x12=(2.12, 3.60, 3.65))]}),
+                      encoding="utf-8")
+    monkeypatch.setenv("GH_TOKEN", "x")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    gh = FakeGH()
+    monkeypatch.setattr(S, "GitHub", lambda repo, token: gh)
+    args = S.build_parser().parse_args([
+        "--bulten", str(b), "--referans", str(r_curr), "--onceki-referans", str(r_prev),
+        "--coklu-kaynak", "--kok", str(tmp_path / "led"), "--rapor", str(tmp_path / "rap"),
+        "--bahset", "ramazanardic",
+    ])
+    out = S.tur(args, NOW)
+    assert out["yeni_uyari"] == 1
+    [row] = IK.Ledger(tmp_path / "led").read("uyari")
+    assert row["kaynak_kalite"] == "coklu_borsa_konsensus"
+    assert row["steam_lag_signal"] is True and row["steam_delta"] >= 0.03
+
+
+def test_multisource_gate_does_not_invent_spreads_or_count_duplicate_exchange():
+    one = _ref()
+    second = _ref(source="Matchbook (borsa)")
+    del second["x12_spread"]
+    assert NU.adaylar(_bulten(), [one, second], NOW, coklu_kaynak_zorunlu=True) == []
+    duplicate = _ref(source="Smarkets (alternate transport)")
+    assert NU.adaylar(_bulten(), [one, duplicate], NOW, coklu_kaynak_zorunlu=True) == []
+
+
+def test_steam_requires_strictly_earlier_observation_from_the_same_provider():
+    current = _ref()
+    future = _ref(x12=(2.4, 3.4, 3.15), fetched="2026-12-12T13:58:00+00:00")
+    other = _ref(source="Matchbook (borsa)", x12=(2.4, 3.4, 3.15),
+                 fetched="2026-12-12T12:00:00+00:00")
+    [row] = NU.adaylar(_bulten(), [current], NOW, onceki_refs=[future, other])
+    assert "steam_delta" not in row
+
+
+def test_extra_markets_do_not_admit_women_bad_prices_or_unverified_combos():
+    [row] = _bulten(ms=(2.0, 3.4, 3.6), ou=(1.85, 1.85))
+    row["ek_odds"] = {"KG Var": "bad", "3.5 Üst": float("inf"), "MS 1 + KG Var": 4.0}
+    ref = {**_ref(), "markets": {
+        "Both teams to score": {"YES|Yes": .53, "NO|No": .47},
+        "Over/under 3.5": {"OVER|Over": .35, "UNDER|Under": .65},
+        "Winner and both teams to score": {
+            "HOME_YES|A": .30, "DRAW_YES|B": .1, "AWAY_YES|C": .1,
+            "HOME_NO|D": .2, "DRAW_NO|E": .1, "AWAY_NO|F": .2,
+        },
+    }}
+    assert NU.adaylar([row], [ref], NOW, ek_pazarlar=True) == []
+    row["ek_odds"] = {"KG Var": 2.0}
+    assert NU.adaylar([{**row, "league": "Kadın Süper Lig"}], [ref], NOW, ek_pazarlar=True) == []
+    assert NU.adaylar([row], [{**ref, "isWomen": True}], NOW, ek_pazarlar=True) == []
+
+
+def test_direct_market_rejects_duplicate_or_extra_outcomes():
+    ref = {"markets": {"Both teams to score": {"YES|A": .27, "YES|B": .53, "NO|No": .47}}}
+    assert not NU.direct_fair(ref)
+    ref = {"markets": {"Both teams to score": {"YES|Yes": .50, "NO|No": .48, "OTHER|Other": .02}}}
+    assert not NU.direct_fair(ref)

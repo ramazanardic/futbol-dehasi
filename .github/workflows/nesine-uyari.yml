@@ -66,7 +66,7 @@ jobs:
             t0=$(date +%s)
             # En yeni defter ve lig karnesiyle başla (ileri-kayit ve oran-tazele araya commit atmış olabilir).
             git fetch -q --depth=1 origin main && git reset -q --hard origin/main
-            if ! python scripts/nesine_uyari.py --pencere "$PENCERE_SAAT"; then
+            if ! python scripts/nesine_uyari.py --pencere "$PENCERE_SAAT" --ek-pazarlar; then
               hatali=$((hatali + 1))
               echo "uyarı turu başarısız ($hatali/$tur)"
             fi
