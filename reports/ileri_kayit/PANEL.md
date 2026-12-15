@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T20:55:35+00:00.
-Maç öncesi tahmin 711, doğrulanmış sonuç 627.
+Son kayıt turu (UTC) 2026-12-15T21:55:36+00:00.
+Maç öncesi tahmin 712, doğrulanmış sonuç 638.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -11,10 +11,10 @@ Karışım iki motora eşit ağırlıkla başlar. Bir maç için yalnız tahmin 
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 161 | %53.4 | 0.5849 | 0.9797 |
-| Kapanış | 161 | %54.7 | 0.5642 | 0.9532 |
-| Öğrenen karışım | 161 | %52.8 | 0.5741 | 0.9666 |
-| Log-Pool karışım | 161 | %54.7 | 0.5642 | 0.9532 |
+| Pro | 168 | %53.6 | 0.5847 | 0.9793 |
+| Kapanış | 168 | %54.2 | 0.5638 | 0.9527 |
+| Öğrenen karışım | 168 | %52.4 | 0.5733 | 0.9655 |
+| Log-Pool karışım | 168 | %54.2 | 0.5638 | 0.9527 |
 
 ## Nesine oran hareketleri
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-16 | América de Cali – Once Caldas | 2.5 Üst | 1.98 | 1.91 | -3.54% |
-| 2026-12-16 | América de Cali – Once Caldas | Dep 0.5 Alt | 1.98 | 2.04 | +3.03% |
-| 2026-12-16 | América de Cali – Once Caldas | KG Var | 1.73 | 1.68 | -2.89% |
-| 2026-12-16 | América de Cali – Once Caldas | KG Yok | 1.49 | 1.53 | +2.68% |
-| 2026-12-16 | América de Cali – Once Caldas | Ev 1.5 Üst | 2.00 | 1.95 | -2.50% |
-| 2026-12-16 | América de Cali – Once Caldas | İY 0.5 Alt | 2.13 | 2.18 | +2.35% |
-| 2026-12-16 | América de Cali – Once Caldas | 2.5 Alt | 1.35 | 1.38 | +2.22% |
-| 2026-12-16 | América de Cali – Once Caldas | Dep 0.5 Üst | 1.35 | 1.32 | -2.22% |
-| 2026-12-16 | América de Cali – Once Caldas | İY 0.5 Üst | 1.29 | 1.27 | -1.55% |
-| 2026-12-16 | América de Cali – Once Caldas | 2Y X | 2.02 | 2.05 | +1.49% |
+| 2026-12-16 | América de Cali – Once Caldas | MS X | 2.62 | 2.67 | +1.91% |
+| 2026-12-16 | América de Cali – Once Caldas | MS 1 | 1.78 | 1.76 | -1.12% |
+| 2026-12-16 | América de Cali – Once Caldas | Hnd(-1) X | 3.15 | 3.12 | -0.95% |
+| 2026-12-16 | América de Cali – Once Caldas | 2Y 1 | 2.16 | 2.14 | -0.93% |
+| 2026-12-16 | América de Cali – Once Caldas | Hnd(-1) 1 | 3.36 | 3.33 | -0.89% |
+| 2026-12-16 | América de Cali – Once Caldas | Hnd(-1) 2 | 1.45 | 1.46 | +0.69% |
+| 2026-12-16 | América de Cali – Once Caldas | KG Yok | 1.49 | 1.48 | -0.67% |
+| 2026-12-16 | América de Cali – Once Caldas | 2Y 2 | 3.43 | 3.45 | +0.58% |
+| 2026-12-16 | América de Cali – Once Caldas | KG Var | 1.73 | 1.74 | +0.58% |
+| 2026-12-16 | América de Cali – Once Caldas | Dep 0.5 Alt | 1.98 | 1.97 | -0.51% |
