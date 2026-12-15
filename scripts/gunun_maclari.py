@@ -1235,11 +1235,11 @@ def comparable_two_motors(ctx):
     return sorted(out, key=lambda p: (-p["dusuk_olasilik"], p["kickoff_utc"], p["home"], p["market"]))
 
 
-def strongest_shared_matches(rows, *, minimum=0.60, limit=6):
-    """Approved exact matches, with one selection per fixture and no filler."""
-    eligible = [r for r in rows if r["onayli"] and min(r["olasiliklar"].values()) >= minimum]
+def strongest_shared_matches(rows, *, minimum=0.60, limit=6, approved=True):
+    """Select one exact target per fixture, never mixing approval statuses."""
+    eligible = [r for r in rows if r["onayli"] is approved and min(r["olasiliklar"].values()) >= minimum]
     eligible.sort(key=lambda r: (-min(r["olasiliklar"].values()), -max(r["olasiliklar"].values()),
-                                 -r["edge"], r["kickoff_utc"], r["home"], r["away"], r["market"]))
+                                 -(r.get("edge") or 0.0), r["kickoff_utc"], r["home"], r["away"], r["market"]))
     chosen = {}
     for row in eligible:
         chosen.setdefault((row["kickoff_utc"], row["home"], row["away"]), row)
@@ -1316,8 +1316,15 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                      f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}")
     if not strongest:
         lines.append("- Eşikleri geçen ortak onaylı seçim yok: Pas.")
+    model_shortlist = strongest_shared_matches(comparable, approved=False)
+    if model_shortlist:
+        lines += ["", "### En güçlü ortak model tahminleri (onay değil)", ""]
+        for row in model_shortlist:
+            ps = row["olasiliklar"]
+            lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
+                         f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}")
     lines += ["", "### Diğer karşılaştırma kayıtları (listeyi doldurmaz)", ""]
-    for row in [r for r in comparable if r not in strongest][:15]:
+    for row in [r for r in comparable if r not in strongest and r not in model_shortlist][:15]:
         ps = row["olasiliklar"]
         status = "Onaylı" if row["onayli"] else "Karşılaştırma, onay değil"
         lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
@@ -1463,6 +1470,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
                "olasilik_siralama": confidence_rankings(ctx.matches, ctx.now),
                "ilk_kapanis_ortak_karsilastirma": comparable_two_motors(ctx),
                "en_guclu_ortak_maclar": strongest_shared_matches(comparable_two_motors(ctx)),
+               "en_guclu_ortak_model_tahminleri": strongest_shared_matches(comparable_two_motors(ctx), approved=False),
                "maclar": [report_match(m, ctx.now) for m in ctx.matches],
                "ilk_motor_atlanan": ctx.extra.get("ilk_motor_atlanan", []),
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}
