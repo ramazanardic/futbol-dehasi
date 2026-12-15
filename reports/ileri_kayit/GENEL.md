@@ -10,12 +10,12 @@ Pro Motoru maç öncesi 1X2 kaydı: 169. Sonuçlanan ortak maç: 161. Ortak maç
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 710, sonucu doğrulanan: 615, sonuç bekleyen ya da doğrulanamayan: 95. Seçim: 632.
+Kayıtlı maç: 711, sonucu doğrulanan: 615, sonuç bekleyen ya da doğrulanamayan: 96. Seçim: 633.
 LiveScore üzerinden doğrulanan sonuç: 351.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 12.
 İlk yarı skoru doğrulanan: 615/615 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 115; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-15T14:40:11+00:00): 59 arandı, 0 eklendi; 59 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Çalışma: 116; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-15T15:40:21+00:00): 60 arandı, 0 eklendi; 60 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -85,7 +85,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 625 | 542 | 276 | 1.73 | -111.01 | −%20.5 ±7.1 | −%18.26 ±0.52 (n 543) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 626 | 542 | 276 | 1.73 | -111.01 | −%20.5 ±7.1 | −%18.24 ±0.52 (n 544) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 0 | 0 | - | +0.00 | - | - (n 0) |
 
@@ -96,7 +96,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | %33.3 | −%31.7 | 1 | −%29.50 |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 78 | %24.4 | −%39.4 | 92 | −%20.41 |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 78 | %24.4 | −%39.4 | 92 | −%20.45 |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | %33.3 | −%31.7 | 1 | −%29.50 |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 0 | - | - | 0 | - |
 
