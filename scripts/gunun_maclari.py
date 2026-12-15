@@ -817,19 +817,35 @@ def _research_fixtures(ctx: Ctx) -> list[Match]:
     return matches[:ctx.args.en_fazla] if ctx.args.en_fazla else matches
 
 
-def find_research(m: Match, entries: list[dict]) -> dict | None:
-    """Maçın araştırma kaydı: önce kimlik (saat + takımlar), yoksa iki takım adı benzerliği (yazım farkı için)."""
-    from quantfoot.data.match_dossier import name_similarity
+def _research_found(value: Any) -> bool:
+    text = str(value or "").strip().casefold().rstrip(".! ").replace("ı", "i")
+    return bool(text) and text not in {
+        "bulunamadi", "doğrulanamadi", "veri yok", "bilinmiyor", "n/a", "-", "—",
+    }
 
-    entries = [entry for entry in entries if not _research_excluded(entry)]
+
+def find_research(m: Match, entries: list[dict]) -> dict | None:
+    """Aynı saat ve güvenli takım kimliği; birden çok aday varsa eşleşme yok."""
+    time_label = m.ko.astimezone(TSI).strftime("%d.%m %H:%M")
+    entries = [e for e in entries if not _research_excluded(e)]
+    exact = [e for e in entries if e.get("id") == m.key
+             and e.get("baslama_tsi") in (None, "", time_label)]
+    if exact:
+        return exact[0] if len(exact) == 1 else None
+    hits = []
     for e in entries:
-        if e.get("id") == m.key:
-            return e
-    for e in entries:
-        home, _, away = str(e.get("mac") or "").partition(" - ")
-        if home and away and min(name_similarity(home, m.home), name_similarity(away, m.away)) >= SAME_MATCH_SIM:
-            return e
-    return None
+        if e.get("baslama_tsi") != time_label:
+            continue
+        home, sep, away = str(e.get("mac") or "").partition(" - ")
+        if sep and min(fixture_similarity(home, m.home), fixture_similarity(away, m.away)) >= SAME_MATCH_SIM:
+            hits.append(e)
+    return hits[0] if len(hits) == 1 else None
+
+
+def research_field_status(entry: dict | None) -> dict[str, str]:
+    found = (entry or {}).get("arastirma") or {}
+    return {k: ("bulundu" if _research_found(found.get(k)) else
+                "doğrulanamadı" if _filled(found.get(k)) else "bekliyor") for k in ARASTIRMA_BASLIKLARI}
 
 
 def st_oto_arastirma(ctx: Ctx) -> str:
@@ -868,7 +884,7 @@ def st_oto_arastirma(ctx: Ctx) -> str:
         ar = entry.setdefault("arastirma", {k: "" for k in ARASTIRMA_BASLIKLARI})
         changed = False
         for k, val in auto.get("arastirma", {}).items():
-            if val and not _filled(ar.get(k)):
+            if _research_found(val) and not _research_found(ar.get(k)):
                 ar[k] = val
                 added_fields += 1
                 changed = True
@@ -888,14 +904,16 @@ def st_oto_arastirma(ctx: Ctx) -> str:
 
 
 def st_arastirma(ctx: Ctx) -> str:
-    _need_matches(ctx)
+    matches = _research_fixtures(ctx)
+    if not matches:
+        raise Skip("araştırılacak uygun maç yok")
     path = research_path(ctx)
     if not path.exists():
         raise Skip(f"{path.name} yok; şablon rapordan sonra yazılır, web araştırmasıyla doldurulmalı (AGENTS.md)")
     data = json.loads(path.read_text(encoding="utf-8"))
     entries = [e for e in data.get("maclar") or [] if isinstance(e, dict) and not _research_excluded(e)]
     full = partial = empty = 0
-    for m in ctx.matches:
+    for m in matches:
         e = find_research(m, entries)
         found = (e or {}).get("arastirma") or {}
         filled = {k: str(found[k]).strip() for k in ARASTIRMA_BASLIKLARI if _filled(found.get(k))}
@@ -907,7 +925,10 @@ def st_arastirma(ctx: Ctx) -> str:
                        "yorum": str((e or {}).get("yorum") or "").strip(),
                        "kaynaklar": [str(x) for x in (e or {}).get("kaynaklar") or [] if _filled(x)],
                        "celisen": celisen_secimler(e)}
-        if not filled:
+        status = research_field_status(e)
+        m.arastirma["durum"] = status
+        m.arastirma["eksik"] = [k for k, state in status.items() if state != "bulundu"]
+        if all(state == "bekliyor" for state in status.values()):
             empty += 1
         elif m.arastirma["eksik"]:
             partial += 1
