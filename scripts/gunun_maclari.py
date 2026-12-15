@@ -600,7 +600,8 @@ def st_deger(ctx: Ctx) -> str:
                 m.tercih.setdefault("en_guvenli", None)
                 m.tercih["degerli"] = degerli
                 yari_pick_count += len(ypicks["degerli"])
-            if not m.tercih.get("en_guvenli") and ypicks["en_guvenli"]:
+            if ypicks["en_guvenli"] and (not m.tercih.get("en_guvenli") or
+                    ypicks["en_guvenli"].probability > m.tercih["en_guvenli"]["probability"]):
                 m.tercih.setdefault("degerli", [])
                 m.tercih["en_guvenli"] = asdict(ypicks["en_guvenli"])
         if m.nesine_ek and (m.kapanis or m.yari):
@@ -608,7 +609,7 @@ def st_deger(ctx: Ctx) -> str:
             birlesik = {**(m.yari or {}), **(m.kapanis or {})}
             epicks = select_picks(birlesik, m.nesine_ek, min_odds=MIN_ODDS, min_edge=ym.YARI_MIN_EDGE)
             if epicks["degerli"]:
-                m.model_adaylari = [asdict(p) for p in epicks["degerli"][:4]]
+                m.model_adaylari = [asdict(p) for p in epicks["degerli"]]
                 model_cand_count += len(m.model_adaylari)
     return (f"{origin}: {len(bulten)} maç, eşleşen {paired}, değerli {len(ctx.value_rows)}, "
             f"yarı değer {yari_pick_count}, ek model adayı {model_cand_count}")
@@ -765,7 +766,7 @@ def st_korner_kart(ctx: Ctx) -> str:
             kpicks = select_picks(m.korner_kart, m.nesine_ek, min_odds=MIN_ODDS, min_edge=YARI_MIN_EDGE)
             if kpicks["degerli"]:
                 seen = {c["market"] for c in m.model_adaylari}
-                m.model_adaylari = (m.model_adaylari + [asdict(p) for p in kpicks["degerli"] if p.market not in seen])[:6]
+                m.model_adaylari = m.model_adaylari + [asdict(p) for p in kpicks["degerli"] if p.market not in seen]
         n += 1
     return f"{n} maç (arşivde takımı bulunmayan {unknown})"
 
@@ -1166,6 +1167,37 @@ def report_match(match, now):
     return row
 
 
+def confidence_rankings(matches, now):
+    """Rank already eligible offers by probability, keeping policy approval separate."""
+    from quantfoot.models.kapanis_motoru import _disallowed_market
+
+    approved, model_only = [], []
+    for match in matches:
+        if excluded(asdict(match)):
+            continue
+        row = report_match(match, now)
+        issues = row["veri_kalitesi"]["fiyat_sorunlari"]
+        if "MS" in issues or "maç" in issues:
+            continue
+        official = {p["market"] for p in row["onayli_secimler"]}
+        for bucket, picks in ((approved, row["onayli_secimler"]), (model_only, match.model_adaylari)):
+            for pick in picks:
+                market, odds, prob = pick["market"], pick["odds"], pick.get("probability")
+                if (prob is None or not math.isfinite(prob) or not 0 <= prob <= 1
+                        or not math.isfinite(odds) or odds < MIN_ODDS or _disallowed_market(market)
+                        or not any(offers.get(market) == odds for offers in
+                                   (match.nesine, match.nesine_yari, match.nesine_ek))):
+                    continue
+                if bucket is model_only and (market in official
+                        or ("2.5" in issues and market not in match.korner_kart)):
+                    continue
+                bucket.append({**pick, "home": match.home, "away": match.away,
+                               "kickoff_utc": match.kickoff_utc})
+    for bucket in (approved, model_only):
+        bucket.sort(key=lambda p: (-p["probability"], p["kickoff_utc"], p["home"], p["away"], p["market"]))
+    return {"onayli_secimler": approved, "model_tahminleri": model_only}
+
+
 def render(ctx: Ctx, stages: list[Stage]) -> str:
     from quantfoot.strategy.bahis_miktari import metin
 
@@ -1211,6 +1243,20 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
     else:
         lines.append("- Bülten oranı okunamadı; değer listesi ve tercih yok.")
 
+    ranked = confidence_rankings(ctx.matches, ctx.now)
+    lines += ["", "## En yüksek olasılıklı onaylı seçimler (tüm uygun pazarlar)", ""]
+    lines.extend(
+        f"- {p['home']} - {p['away']}: {p['market']} @ {p['odds']:.2f} (olasılık %{100 * p['probability']:.2f})"
+        for p in ranked["onayli_secimler"][:15]
+    )
+    if not ranked["onayli_secimler"]:
+        lines.append("- Pas: onaylı seçim yok.")
+    if ranked["model_tahminleri"]:
+        lines += ["", "## Yüksek olasılıklı model tahminleri (onay değil)", ""]
+        lines.extend(
+            f"- {p['home']} - {p['away']}: {p['market']} @ {p['odds']:.2f} (olasılık %{100 * p['probability']:.2f})"
+            for p in ranked["model_tahminleri"][:15]
+        )
     lines += ["", "## Maçlar", ""]
     for m in ctx.matches:
         lig = f" · {m.league}" if m.league else ""
@@ -1347,6 +1393,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
     payload = {"tarih": ctx.day.isoformat(), "hazirlanma_utc": ctx.now.isoformat(timespec="seconds"),
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
                "deger_listesi": ctx.value_rows,
+               "olasilik_siralama": confidence_rankings(ctx.matches, ctx.now),
                "maclar": [report_match(m, ctx.now) for m in ctx.matches],
                "ilk_motor_atlanan": ctx.extra.get("ilk_motor_atlanan", []),
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}
