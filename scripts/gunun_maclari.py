@@ -141,6 +141,7 @@ class Match:
     sources: list[str] = field(default_factory=list)
     ou25_source: str | None = None
     kapanis: dict[str, float] = field(default_factory=dict)
+    kapanis_yerel_pazarlar: list[str] = field(default_factory=list)
     yari: dict[str, float] = field(default_factory=dict)
     korner_kart: dict[str, float] = field(default_factory=dict)
     pazar_kitabi: dict[str, Any] = field(default_factory=dict)
@@ -458,6 +459,7 @@ def st_kapanis(ctx: Ctx) -> str:
     for m in ctx.matches:
         try:
             m.kapanis = _result_only(predict_from_odds(m.x12, m.ou25), m.ou25)
+            m.kapanis_yerel_pazarlar = sorted(m.kapanis)
             n += 1
             no_ou += m.ou25 is None
         except ValueError as exc:
@@ -1199,31 +1201,36 @@ def confidence_rankings(matches, now):
     return {"onayli_secimler": approved, "model_tahminleri": model_only}
 
 
-def comparable_three_motors(ctx):
-    """Exact shared full-match goal targets; no fallback from half markets."""
-    shared_targets = ("3.5 Alt", "3.5 Üst", "4.5 Alt", "4.5 Üst")
+def comparable_two_motors(ctx):
+    """Same fixture and exact native full-match target; Yarı never participates."""
+    from quantfoot.models.kapanis_motoru import _disallowed_market
+
     by_key = {m.key: m for m in ctx.matches}
     out = []
     for first in ctx.extra.get("ilk_motor_maclar", []):
         match = by_key.get(first.get("keskin_mac_anahtari"))
         if (match is None or first.get("eski_arsiv") or first.get("eslesme") != "güncel"
-                or excluded(asdict(match)) or report_match(match, ctx.now)["veri_kalitesi"]["fiyat_sorunlari"]):
+                or excluded(asdict(match))):
             continue
-        for market in shared_targets:
-            offered = match.nesine_ek.get(market)
-            if offered is None or not math.isfinite(offered) or offered < MIN_ODDS:
+        report = report_match(match, ctx.now)
+        issues = report["veri_kalitesi"]["fiyat_sorunlari"]
+        if "MS" in issues or "maç" in issues:
+            continue
+        official = {p["market"] for p in report["onayli_secimler"]}
+        offered = {**match.nesine, **match.nesine_ek}
+        for market in match.kapanis_yerel_pazarlar:
+            if _disallowed_market(market) or ("2.5" in issues and market not in {"MS 1", "MS X", "MS 2"}):
                 continue
-            probabilities = {
-                "ilk": first["olasiliklar"].get(market),
-                "kapanis": match.kapanis.get(market),
-                "yari": match.yari.get(market),
-            }
-            if any(p is None or not math.isfinite(p) or not 0 <= p <= 1 for p in probabilities.values()):
+            odds = offered.get(market)
+            if odds is None or not math.isfinite(odds) or odds < MIN_ODDS:
+                continue
+            probs = {"ilk": first["olasiliklar"].get(market), "kapanis": match.kapanis.get(market)}
+            if any(p is None or not math.isfinite(p) or not 0 <= p <= 1 for p in probs.values()):
                 continue
             out.append({"home": match.home, "away": match.away, "kickoff_utc": match.kickoff_utc,
-                        "market": market, "odds": offered, "olasiliklar": probabilities,
-                        "kapanis_yari_bagimsiz": False, "onay_degildir": True})
-    return out
+                        "market": market, "odds": odds, "olasiliklar": probs, "onayli": market in official,
+                        "dusuk_olasilik": min(probs.values())})
+    return sorted(out, key=lambda p: (-p["dusuk_olasilik"], p["kickoff_utc"], p["home"], p["market"]))
 
 
 def render(ctx: Ctx, stages: list[Stage]) -> str:
@@ -1285,16 +1292,18 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             f"- {p['home']} - {p['away']}: {p['market']} @ {p['odds']:.2f} (olasılık %{100 * p['probability']:.2f})"
             for p in ranked["model_tahminleri"][:15]
         )
-    lines += ["", "## Üç motor ortak karşılaştırma (onay değil)", "",
-              "Kapanış ve Yarı ortak piyasa girdisi kullanır; bağımsız iki oy değildir."]
-    comparable = comparable_three_motors(ctx)
+    lines += ["", "## İlk ve Kapanış ortak karşılaştırma", "",
+              "Aynı maç ve hedef; iki olasılıktan düşük olanına göre sıralı. Yarı Motoru kullanılmaz."]
+    comparable = comparable_two_motors(ctx)
+    if not any(row["onayli"] for row in comparable):
+        lines.append("- Ortak onaylı seçim yok: Pas.")
     for row in comparable[:15]:
         ps = row["olasiliklar"]
+        status = "Onaylı" if row["onayli"] else "Karşılaştırma, onay değil"
         lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
-                     f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f} / "
-                     f"Yarı %{100 * ps['yari']:.2f}")
+                     f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}; {status}")
     if not comparable:
-        lines.append("- Aynı maç, pazar ve çizgide üç doğrulanabilir olasılık yok.")
+        lines.append("- Aynı maç, pazar ve çizgide iki doğrulanabilir olasılık yok.")
     lines += ["", "## Maçlar", ""]
     for m in ctx.matches:
         lig = f" · {m.league}" if m.league else ""
@@ -1432,7 +1441,7 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
                "fiyat_dosyasi": ctx.refs_meta, "adimlar": [asdict(s) for s in stages],
                "deger_listesi": ctx.value_rows,
                "olasilik_siralama": confidence_rankings(ctx.matches, ctx.now),
-               "uc_motor_ortak_karsilastirma": comparable_three_motors(ctx),
+               "ilk_kapanis_ortak_karsilastirma": comparable_two_motors(ctx),
                "maclar": [report_match(m, ctx.now) for m in ctx.matches],
                "ilk_motor_atlanan": ctx.extra.get("ilk_motor_atlanan", []),
                "ilk_motor_maclar": ctx.extra.get("ilk_motor_maclar") or []}
