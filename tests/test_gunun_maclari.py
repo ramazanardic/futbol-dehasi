@@ -460,3 +460,19 @@ def test_goal_reference_must_be_valid_and_fresh_separately(tmp_path):
         assert [p["market"] for p in row["onayli_secimler"]] == ["MS 1"]
         assert "2.5" in row["veri_kalitesi"]["fiyat_sorunlari"]
         setattr(m, field, original)
+
+
+def test_confidence_rankings_compare_markets_without_promoting_model_only(tmp_path):
+    ctx, m = _priced_match(tmp_path)
+    m.nesine_yari["İY X"] = 1.45
+    m.tercih["degerli"].append({"market": "İY X", "odds": 1.45, "edge": .08, "probability": .75})
+    m.nesine_ek["Korner 8.5 Üst"] = 1.25
+    m.model_adaylari = [{"market": "Korner 8.5 Üst", "odds": 1.25, "edge": .12, "probability": .90}]
+    m.korner_kart["Korner 8.5 Üst"] = .90
+    ranked = G.confidence_rankings(ctx.matches, ctx.now)
+    assert [p["market"] for p in ranked["onayli_secimler"]] == ["İY X", "MS 1"]
+    assert [p["market"] for p in ranked["model_tahminleri"]] == ["Korner 8.5 Üst"]
+    m.tercih["degerli"] = []
+    assert "Pas: onaylı seçim yok." in G.render(ctx, [])
+    m.nesine_ek.clear()
+    assert not G.confidence_rankings(ctx.matches, ctx.now)["model_tahminleri"]
