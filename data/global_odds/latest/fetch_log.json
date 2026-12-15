@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T03:08:23+00:00",
+ "started_utc": "2026-12-15T03:38:23+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 4,
-  "smarkets_markets": 288,
-  "smarkets_contracts": 369,
-  "smarkets_markets_illiquid": 86,
-  "smarkets_references": 1,
+  "smarkets_events": 5,
+  "smarkets_markets": 303,
+  "smarkets_contracts": 407,
+  "smarkets_markets_illiquid": 102,
+  "smarkets_references": 2,
   "matchbook_events": 141,
-  "matchbook_references": 1,
-  "references_total": 447,
-  "usable_refreshed": 2
+  "matchbook_references": 2,
+  "references_total": 449,
+  "usable_refreshed": 4
  },
  "samples": {
   "smarkets_event": {
@@ -75,21 +75,21 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 4,
-   "CORRECT_SCORE | Correct score": 4,
-   "BTTS | Both teams to score": 4,
-   "OVER_UNDER | Over/under 0.5": 4,
-   "OVER_UNDER | Over/under 1.5": 4,
-   "OVER_UNDER | Over/under 2.5": 4,
-   "OVER_UNDER | Over/under 3.5": 4,
-   "OVER_UNDER | Over/under 4.5": 4,
-   "OVER_UNDER | Over/under 5.5": 4,
-   "OVER_UNDER | Over/under 6.5": 4,
-   "WINNER_AND_BTTS | Winner and both teams to score": 4,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 4,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 4,
-   "DOUBLE_CHANCE | Double chance": 4,
-   "WINNER_DNB | Draw No Bet": 4,
+   "WINNER_3_WAY | Full-time result": 5,
+   "CORRECT_SCORE | Correct score": 5,
+   "BTTS | Both teams to score": 5,
+   "OVER_UNDER | Over/under 0.5": 5,
+   "OVER_UNDER | Over/under 1.5": 5,
+   "OVER_UNDER | Over/under 2.5": 5,
+   "OVER_UNDER | Over/under 3.5": 5,
+   "OVER_UNDER | Over/under 4.5": 5,
+   "OVER_UNDER | Over/under 5.5": 5,
+   "OVER_UNDER | Over/under 6.5": 5,
+   "WINNER_AND_BTTS | Winner and both teams to score": 5,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
+   "DOUBLE_CHANCE | Double chance": 5,
+   "WINNER_DNB | Draw No Bet": 5,
    "WINNER_AND_OVER | Winner and over/under 1.5": 3,
    "WINNER_AND_OVER | Winner and over/under 3.5": 3,
    "WINNER_AND_OVER | Winner and over/under 4.5": 3,
@@ -116,11 +116,10 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
+   "TO_QUALIFY | To qualify": 3,
    "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
-   "TO_QUALIFY | To qualify": 2,
    "METHOD_OF_QUALIFICATION | Method of qualification": 2,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -2.5 / Brisbane Roar +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Adelaide United -2.0 / Brisbane Roar +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.5 / Brisbane Roar +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.0 / Brisbane Roar +1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Adelaide United -0.5 / Brisbane Roar +0.5": 1,
@@ -134,7 +133,8 @@
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -1.0 / Brisbane Roar +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -0.5 / Brisbane Roar +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United +0.5 / Brisbane Roar -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -2.0 / Brisbane Roar +2.0 (3-way)": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -2.0 / Brisbane Roar +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -1.0 / Brisbane Roar +1.0 (3-way)": 1
   },
   "smarkets_contract": {
    "competitor_id": 200431,
@@ -158,7 +158,7 @@
     "bids": [
      {
       "price": 4167,
-      "quantity": 410606
+      "quantity": 125989
      },
      {
       "price": 4098,
@@ -169,8 +169,8 @@
       "quantity": 2460025
      },
      {
-      "price": 4032,
-      "quantity": 10034100
+      "price": 4000,
+      "quantity": 10058300
      }
     ],
     "offers": [
@@ -179,12 +179,16 @@
       "quantity": 427481
      },
      {
+      "price": 4274,
+      "quantity": 7025800
+     },
+     {
       "price": 4310,
-      "quantity": 5699858
+      "quantity": 3942389
      },
      {
       "price": 4348,
-      "quantity": 7111100
+      "quantity": 1769285
      }
     ]
    }
@@ -1041,6 +1045,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T03:08:27+00:00",
+ "finished_utc": "2026-12-15T03:38:26+00:00",
  "refresh_status": "published"
 }
