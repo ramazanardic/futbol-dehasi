@@ -1,15 +1,15 @@
 {
- "started_utc": "2026-12-15T23:10:15+00:00",
+ "started_utc": "2026-12-15T23:40:15+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
   "smarkets_markets": 87,
   "smarkets_contracts": 111,
-  "smarkets_markets_illiquid": 15,
+  "smarkets_markets_illiquid": 19,
   "smarkets_references": 1,
-  "matchbook_events": 145,
+  "matchbook_events": 146,
   "matchbook_references": 1,
-  "polymarket_events": 998,
+  "polymarket_events": 990,
   "polymarket_references": 0,
   "references_total": 279,
   "usable_refreshed": 2
@@ -27,7 +27,7 @@
    "hidden": false,
    "id": "45497096",
    "inplay_enabled": false,
-   "modified": "2026-12-15T22:57:05.596254Z",
+   "modified": "2026-12-15T23:19:49.796083Z",
    "name": "América de Cali vs Once Caldas",
    "parent_id": "41593859",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -164,38 +164,34 @@
    "509100400": {
     "bids": [
      {
-      "price": 4630,
-      "quantity": 104534
+      "price": 4717,
+      "quantity": 271782
+     },
+     {
+      "price": 4673,
+      "quantity": 13523200
      },
      {
       "price": 4587,
-      "quantity": 2321754
+      "quantity": 2322290
      },
      {
       "price": 4545,
       "quantity": 22000
-     },
-     {
-      "price": 4464,
-      "quantity": 6501100
      }
     ],
     "offers": [
      {
-      "price": 4854,
-      "quantity": 1943257
-     },
-     {
-      "price": 4902,
-      "quantity": 804045
-     },
-     {
       "price": 4950,
-      "quantity": 836838
+      "quantity": 3751482
      },
      {
-      "price": 5155,
-      "quantity": 5864700
+      "price": 5000,
+      "quantity": 5714300
+     },
+     {
+      "price": 5025,
+      "quantity": 1804222
      }
     ]
    }
@@ -1024,6 +1020,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T23:10:29+00:00",
+ "finished_utc": "2026-12-15T23:40:31+00:00",
  "refresh_status": "published"
 }
