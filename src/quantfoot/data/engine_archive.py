@@ -264,7 +264,7 @@ _VERIFIED_ARCHIVES = (
     ("pt_u23_verified_sample.csv", "verified/pt.u23", " U23",
      {"433portugal.com", "bet.kodataltd.org", "www.slbenfica.pt", "www.estorilpraia.pt"}),
     ("pdl_u21_verified_sample.csv", "verified/eng.pdl.u21", " U21",
-     {"xgoalspro.com", "stadiro.com", "www.scoretable.live"}),
+     {"xgoalspro.com", "stadiro.com", "www.scoretable.live", "www.besoccer.com", "youthhawk.co.uk"}),
 )
 
 

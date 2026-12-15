@@ -6,8 +6,9 @@ standings, lineups, quotes, odds, or a full-season export.
 
 - Portugal U23: 51 results reconciled between 433Portugal, Kodata and, for two
   additional records, official Benfica and Estoril reports.
-- England PDL U21: 50 results with exact date, home/away and final score
-  agreement across at least two of xGoalsPro, Stadiro and ScoreTable.
+- England PDL U21: 54 results with exact date, home/away and final score
+  agreement. Fifty rows use xGoalsPro, Stadiro or ScoreTable; four additional
+  Bolton U21 matches were matched between BeSoccer and YouthHawk.
   A listing containing only a reserve label is not assumed to be the U21 team.
 
 Publishing agreement does not prove upstream feed independence. Each row links
