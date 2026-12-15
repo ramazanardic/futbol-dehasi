@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T00:23:02+00:00",
+ "generated_utc": "2026-12-15T00:53:01+00:00",
  "full_utc": "2026-12-14T22:01:47+00:00",
  "references": [
   {
@@ -11710,20 +11710,20 @@
    "away": "Pumas UNAM Women",
    "kickoff_utc": "2026-12-15T01:00:00.000Z",
    "x12": [
-    1.3788,
-    6.4171,
-    8.4123
+    1.3566,
+    6.6587,
+    8.8746
    ],
    "ou": [
     2.5,
     [
-     1.376,
-     3.6595
+     1.3902,
+     3.5629
     ]
    ],
-   "fetched_utc": "2026-12-15T00:23:01+00:00",
-   "x12_spread": -0.0171,
-   "ou_spread": -0.037
+   "fetched_utc": "2026-12-15T00:53:00+00:00",
+   "x12_spread": -0.0184,
+   "ou_spread": -0.0311
   },
   {
    "source": "Matchbook (borsa)",
@@ -11731,20 +11731,20 @@
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-15T08:30:00.000Z",
    "x12": [
-    2.2979,
-    4.0915,
-    3.121
+    2.3421,
+    3.9278,
+    3.1402
    ],
    "ou": [
     2.5,
     [
-     1.634,
-     2.5772
+     1.6254,
+     2.5989
     ]
    ],
-   "fetched_utc": "2026-12-14T22:01:13+00:00",
-   "x12_spread": -0.0239,
-   "ou_spread": -0.0241
+   "fetched_utc": "2026-12-15T00:53:00+00:00",
+   "x12_spread": -0.005,
+   "ou_spread": -0.0189
   },
   {
    "source": "Matchbook (borsa)",
@@ -14079,84 +14079,92 @@
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-15T08:30:00Z",
    "x12": [
-    2.302,
-    4.0699,
-    3.1261
+    2.3671,
+    3.9845,
+    3.0621
    ],
    "ou": [
     2.5,
     [
-     1.6348,
-     2.5753
+     1.6232,
+     2.6046
     ]
    ],
-   "fetched_utc": "2026-12-14T22:01:16+00:00",
-   "x12_spread": 0.0359,
-   "ou_spread": 0.0377,
+   "fetched_utc": "2026-12-15T00:52:58+00:00",
+   "x12_spread": 0.0203,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6284,
-     "NO|No": 0.3716
+     "YES|Yes": 0.6334,
+     "NO|No": 0.3666
     },
     "Winner and both teams to score": {
-     "HOME_YES|Adelaide United / Yes": 0.2406,
-     "DRAW_YES|Draw / Yes": 0.1987,
-     "AWAY_YES|Brisbane Roar / Yes": 0.1855,
-     "HOME_NO|Adelaide United / No": 0.1927,
-     "DRAW_NO|Draw / No": 0.0449,
-     "AWAY_NO|Brisbane Roar / No": 0.1375
+     "HOME_YES|Adelaide United / Yes": 0.238,
+     "DRAW_YES|Draw / Yes": 0.2051,
+     "AWAY_YES|Brisbane Roar / Yes": 0.188,
+     "HOME_NO|Adelaide United / No": 0.186,
+     "DRAW_NO|Draw / No": 0.0451,
+     "AWAY_NO|Brisbane Roar / No": 0.1378
+    },
+    "Odd or even score": {
+     "ODD|Odd": 0.4925,
+     "EVEN|Even": 0.5075
+    },
+    "Goal range": {
+     "RANGE|0 - 1": 0.1748,
+     "RANGE|2 - 3": 0.4313,
+     "RANGE|4 - 6": 0.3537,
+     "RANGE|7 or more goals": 0.0402
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Adelaide United / over 1.5 goals": 0.363,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.199,
-     "AWAY_OVER|Brisbane Roar / over 1.5 goals": 0.2589,
-     "HOME_UNDER|Adelaide United / under 1.5 goals": 0.0722,
+     "HOME_OVER|Adelaide United / over 1.5 goals": 0.3552,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2048,
+     "AWAY_OVER|Brisbane Roar / over 1.5 goals": 0.2638,
+     "HOME_UNDER|Adelaide United / under 1.5 goals": 0.0693,
      "DRAW_UNDER|Draw / under 1.5 goals": 0.045,
      "AWAY_UNDER|Brisbane Roar / under 1.5 goals": 0.0619
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Adelaide United / over 2.5 goals": 0.3014,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0916,
-     "AWAY_OVER|Brisbane Roar / over 2.5 goals": 0.2161,
-     "HOME_UNDER|Adelaide United / under 2.5 goals": 0.1339,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1527,
-     "AWAY_UNDER|Brisbane Roar / under 2.5 goals": 0.1043
+     "HOME_OVER|Adelaide United / over 2.5 goals": 0.2934,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.094,
+     "AWAY_OVER|Brisbane Roar / over 2.5 goals": 0.2237,
+     "HOME_UNDER|Adelaide United / under 2.5 goals": 0.1292,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1551,
+     "AWAY_UNDER|Brisbane Roar / under 2.5 goals": 0.1046
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Adelaide United / over 3.5 goals": 0.1739,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.092,
-     "AWAY_OVER|Brisbane Roar / over 3.5 goals": 0.123,
-     "HOME_UNDER|Adelaide United / under 3.5 goals": 0.258,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1534,
-     "AWAY_UNDER|Brisbane Roar / under 3.5 goals": 0.1997
+     "HOME_OVER|Adelaide United / over 3.5 goals": 0.1725,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0947,
+     "AWAY_OVER|Brisbane Roar / over 3.5 goals": 0.1239,
+     "HOME_UNDER|Adelaide United / under 3.5 goals": 0.2478,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1564,
+     "AWAY_UNDER|Brisbane Roar / under 3.5 goals": 0.2047
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1118,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0225,
-     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.079,
-     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3209,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2228,
-     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.243
+     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1096,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0235,
+     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.0796,
+     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3146,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2264,
+     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.2463
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1728,
+     "OVER|Over 1.5 goals": 0.8272
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6107,
-     "OVER|Over 3.5 goals": 0.3893
+     "UNDER|Under 3.5 goals": 0.6076,
+     "OVER|Over 3.5 goals": 0.3924
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7897,
-     "OVER|Over 4.5 goals": 0.2103
+     "UNDER|Under 4.5 goals": 0.786,
+     "OVER|Over 4.5 goals": 0.214
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9019,
-     "OVER|Over 5.5 goals": 0.0981
-    },
-    "Goal range": {
-     "RANGE|0 - 1": 0.1755,
-     "RANGE|2 - 3": 0.433,
-     "RANGE|4 - 6": 0.3528,
-     "RANGE|7 or more goals": 0.0388
+     "UNDER|Under 5.5 goals": 0.9009,
+     "OVER|Over 5.5 goals": 0.0991
     }
-   }
+   },
+   "ou_spread": 0.0341
   },
   {
    "source": "Smarkets (borsa)",
@@ -15052,54 +15060,52 @@
    "away": "Pumas UNAM Women",
    "kickoff_utc": "2026-12-15T01:00:00Z",
    "x12": [
-    1.3699,
-    6.5104,
-    8.5914
+    1.3558,
+    6.6295,
+    8.9631
    ],
-   "ou": [
-    2.5,
-    [
-     1.3682,
-     3.7157
-    ]
-   ],
-   "fetched_utc": "2026-12-15T00:22:59+00:00",
-   "x12_spread": 0.0306,
+   "ou": null,
+   "fetched_utc": "2026-12-15T00:52:58+00:00",
+   "x12_spread": 0.0277,
    "markets": {
-    "Winner and over/under 1.5": {
-     "HOME_OVER|América Women / over 1.5 goals": 0.6569,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1323,
-     "AWAY_OVER|Pumas UNAM Women / over 1.5 goals": 0.0992,
-     "HOME_UNDER|América Women / under 1.5 goals": 0.0661,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0228,
-     "AWAY_UNDER|Pumas UNAM Women / under 1.5 goals": 0.0228
+    "Both teams to score": {
+     "YES|Yes": 0.5908,
+     "NO|No": 0.4092
+    },
+    "Half-time result": {
+     "HOME|América Women": 0.5795,
+     "DRAW|Draw": 0.2909,
+     "AWAY|Pumas UNAM Women": 0.1295
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1096,
-     "OVER|Over 1.5 goals": 0.8904
+     "UNDER|Under 1.5 goals": 0.1118,
+     "OVER|Over 1.5 goals": 0.8882
     },
-    "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8274,
-     "OVER|Over 5.5 goals": 0.1726
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.4826,
+     "OVER|Over 3.5 goals": 0.5174
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.6813,
+     "OVER|Over 4.5 goals": 0.3187
     },
     "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9193,
-     "OVER|Over 6.5 goals": 0.0807
+     "UNDER|Under 6.5 goals": 0.9206,
+     "OVER|Over 6.5 goals": 0.0794
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1661,
-     "OVER|Over 0.5 goals": 0.8339
+     "UNDER|Under 0.5 goals": 0.1762,
+     "OVER|Over 0.5 goals": 0.8238
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4654,
-     "OVER|Over 1.5 goals": 0.5346
+     "UNDER|Under 1.5 goals": 0.4771,
+     "OVER|Over 1.5 goals": 0.5229
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.7439,
-     "OVER|Over 2.5 goals": 0.2561
+     "UNDER|Under 2.5 goals": 0.7566,
+     "OVER|Over 2.5 goals": 0.2434
     }
-   },
-   "ou_spread": 0.0399
+   }
   },
   {
    "source": "Smarkets (borsa)",

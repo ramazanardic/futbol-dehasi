@@ -1,45 +1,45 @@
 {
- "started_utc": "2026-12-15T00:22:59+00:00",
+ "started_utc": "2026-12-15T00:52:58+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
-  "smarkets_markets": 187,
-  "smarkets_contracts": 246,
-  "smarkets_markets_illiquid": 67,
-  "smarkets_references": 1,
-  "matchbook_events": 131,
-  "matchbook_references": 1,
+  "smarkets_markets": 273,
+  "smarkets_contracts": 319,
+  "smarkets_markets_illiquid": 73,
+  "smarkets_references": 2,
+  "matchbook_events": 134,
+  "matchbook_references": 2,
   "references_total": 447,
-  "usable_refreshed": 2
+  "usable_refreshed": 4
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-13T17:48:00.776637Z",
+   "created": "2026-12-13T16:04:12.319671Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/aruba-division-di-honor/2026/12/15/00-30/sv-racing-club-aruba-vs-sv-bubali",
+   "full_slug": "/sport/football/mexico-liga-mx-women/2026/12/15/01-00/america-women-vs-pumas-unam-women",
    "hidden": false,
-   "id": "45500609",
+   "id": "45500569",
    "inplay_enabled": true,
-   "modified": "2026-12-15T00:17:46.144971Z",
-   "name": "SV Racing Club Aruba vs SV Bubali",
-   "parent_id": "45423153",
+   "modified": "2026-12-15T00:33:28.972465Z",
+   "name": "América Women vs Pumas UNAM Women",
+   "parent_id": "42646906",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "SVR vs. SVB",
-   "slug": "sv-racing-club-aruba-vs-sv-bubali",
+   "short_name": "AMR vs. PUM",
+   "slug": "america-women-vs-pumas-unam-women",
    "special_rules": "",
    "start_date": "2026-12-15",
-   "start_datetime": "2026-12-15T00:30:00Z",
+   "start_datetime": "2026-12-15T01:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "ABW",
-    "country_name": "Aruba",
+    "country_code": "MEX",
+    "country_name": "Mexico",
     "neutral": false
    }
   },
@@ -54,21 +54,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-13T16:04:12.522Z",
+   "created": "2026-11-29T20:10:14.718Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45500569",
+   "event_id": "45473299",
    "hidden": false,
-   "id": "185492034",
+   "id": "182355851",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-15T00:17:40.175Z",
+   "modified": "2026-12-05T08:32:58.187Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -86,105 +86,113 @@
    "OVER_UNDER | Over/under 5.5": 3,
    "OVER_UNDER | Over/under 6.5": 3,
    "WINNER_AND_BTTS | Winner and both teams to score": 3,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 3,
    "WINNER_AND_OVER | Winner and over/under 2.5": 3,
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
    "DOUBLE_CHANCE | Double chance": 3,
+   "HALF_FULL | Half-time/full-time": 3,
+   "SCORE_RANGE | Goal range": 3,
    "WINNER_DNB | Draw No Bet": 3,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 2,
-   "HALF_FULL | Half-time/full-time": 2,
-   "SCORE_RANGE | Goal range": 2,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
-   "EXACT_GOALS | Exact goals": 2,
-   "ODD_EVEN | Odd or even score": 2,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
-   "ASIAN_HANDICAP | Asian Handicap América Women -3.5 / Pumas UNAM Women +3.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América Women -2.5 / Pumas UNAM Women +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América Women -2.0 / Pumas UNAM Women +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap América Women -1.5 / Pumas UNAM Women +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América Women -1.0 / Pumas UNAM Women +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap América Women -0.5 / Pumas UNAM Women +0.5": 1,
-   "HANDICAP_3_WAY | Handicap América Women -2.0 / Pumas UNAM Women +2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap América Women -1.5 / Pumas UNAM Women +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap América Women -1.0 / Pumas UNAM Women +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap América Women -0.5 / Pumas UNAM Women +0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap América Women -1.0 / Pumas UNAM Women +1.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | América Women over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | América Women over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | América Women over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | América Women over/under 3.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Pumas UNAM Women over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Pumas UNAM Women over/under 1.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Pumas UNAM Women over/under 2.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Pumas UNAM Women over/under 3.5 goals": 1,
-   "WIN_BOTH_HALVES | América Women to win both halves": 1,
-   "TEAM_WIN_EITHER_HALF | América Women win either half": 1
+   "HIGHEST_SCORING_HALF | Highest scoring half": 3,
+   "EXACT_GOALS | Exact goals": 3,
+   "ODD_EVEN | Odd or even score": 3,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 3,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 3,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 3,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 3,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 3,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 3,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 3,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 3,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 3,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 3,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 3,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 3,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 2,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 2,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -2.5 / Brisbane Roar +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -2.0 / Brisbane Roar +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.5 / Brisbane Roar +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -1.0 / Brisbane Roar +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United -0.5 / Brisbane Roar +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United +0.5 / Brisbane Roar -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United +1.0 / Brisbane Roar -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Adelaide United +1.5 / Brisbane Roar -1.5": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United -2.0 / Brisbane Roar +2.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United -1.0 / Brisbane Roar +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United +1.0 / Brisbane Roar -1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Adelaide United +2.0 / Brisbane Roar -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -1.0 / Brisbane Roar +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United -0.5 / Brisbane Roar +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Adelaide United +0.5 / Brisbane Roar -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -2.0 / Brisbane Roar +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United -1.0 / Brisbane Roar +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Adelaide United +1.0 / Brisbane Roar -1.0 (3-way)": 1
   },
   "smarkets_contract": {
-   "competitor_id": 10266407,
+   "competitor_id": 200431,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-13T16:04:12.563Z",
+   "created": "2026-11-29T20:10:14.761Z",
    "display_order": 0,
    "hidden": false,
-   "id": "510547175",
+   "id": "502263942",
    "info": {},
-   "market_id": "185492034",
-   "modified": "2026-12-13T16:04:12.563Z",
-   "name": "América Women",
+   "market_id": "182355851",
+   "modified": "2026-11-29T20:10:14.761Z",
+   "name": "Adelaide United",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "510547175": {
+   "502263942": {
     "bids": [
      {
-      "price": 7194,
-      "quantity": 701709
+      "price": 4167,
+      "quantity": 1730607
      },
      {
-      "price": 7143,
-      "quantity": 200796
+      "price": 4098,
+      "quantity": 8594900
      },
      {
-      "price": 7042,
-      "quantity": 4057100
+      "price": 4000,
+      "quantity": 2500000
      },
      {
-      "price": 6944,
-      "quantity": 1259680
+      "price": 3731,
+      "quantity": 104207
+     },
+     {
+      "price": 3704,
+      "quantity": 157450
      }
     ],
     "offers": [
      {
-      "price": 7463,
-      "quantity": 13013400
+      "price": 4310,
+      "quantity": 399685
      },
      {
-      "price": 7519,
-      "quantity": 8061265
+      "price": 4425,
+      "quantity": 6319100
      },
      {
-      "price": 7576,
-      "quantity": 3608588
+      "price": 4464,
+      "quantity": 1806358
+     },
+     {
+      "price": 4587,
+      "quantity": 3694808
      }
     ]
    }
@@ -217,7 +225,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:09:32.425Z",
      "event-id": 35067934936600002,
      "id": 35068022032900002,
      "market-id": 35068022032700002,
@@ -281,7 +288,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:09:46.908Z",
      "event-id": 35067934936600002,
      "id": 35068022033801002,
      "market-id": 35068022032700002,
@@ -303,7 +309,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:09:54.651Z",
      "event-id": 35067934936600002,
      "id": 35068022034100002,
      "market-id": 35068022032700002,
@@ -325,7 +330,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:05.430Z",
      "event-id": 35067934936600002,
      "id": 35068022034301002,
      "market-id": 35068022032700002,
@@ -337,7 +341,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:07:26.577Z",
      "event-id": 35067934936600002,
      "id": 35068022034600002,
      "market-id": 35068022032700002,
@@ -359,7 +362,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:26.557Z",
      "event-id": 35067934936600002,
      "id": 35068022034800002,
      "market-id": 35068022032700002,
@@ -371,7 +373,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:07:08.008Z",
      "event-id": 35067934936600002,
      "id": 35068022035000002,
      "market-id": 35068022032700002,
@@ -393,7 +394,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:44.741Z",
      "event-id": 35067934936600002,
      "id": 35068022035201002,
      "market-id": 35068022032700002,
@@ -415,7 +415,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:53.319Z",
      "event-id": 35067934936600002,
      "id": 35068022035401002,
      "market-id": 35068022032700002,
@@ -437,7 +436,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:11:05.166Z",
      "event-id": 35067934936600002,
      "id": 35068022035601002,
      "market-id": 35068022032700002,
@@ -459,7 +457,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:11:18.611Z",
      "event-id": 35067934936600002,
      "id": 35068022035801002,
      "market-id": 35068022032700002,
@@ -481,7 +478,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:11:51.725Z",
      "event-id": 35067934936600002,
      "id": 35068022036001002,
      "market-id": 35068022032700002,
@@ -503,7 +499,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:00.474Z",
      "event-id": 35067934936600002,
      "id": 35068022036300002,
      "market-id": 35068022032700002,
@@ -525,7 +520,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:11.781Z",
      "event-id": 35067934936600002,
      "id": 35068022036500002,
      "market-id": 35068022032700002,
@@ -547,7 +541,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:18.778Z",
      "event-id": 35067934936600002,
      "id": 35068022036700002,
      "market-id": 35068022032700002,
@@ -569,7 +562,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:38.325Z",
      "event-id": 35067934936600002,
      "id": 35068022036900002,
      "market-id": 35068022032700002,
@@ -591,7 +583,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:53.347Z",
      "event-id": 35067934936600002,
      "id": 35068022037101002,
      "market-id": 35068022032700002,
@@ -603,7 +594,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:04:13.828Z",
      "event-id": 35067934936600002,
      "id": 35068022037301002,
      "market-id": 35068022032700002,
@@ -625,7 +615,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:13:16.255Z",
      "event-id": 35067934936600002,
      "id": 35068022037501002,
      "market-id": 35068022032700002,
@@ -647,7 +636,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:13:33.047Z",
      "event-id": 35067934936600002,
      "id": 35068022037701002,
      "market-id": 35068022032700002,
@@ -669,7 +657,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:13:46.979Z",
      "event-id": 35067934936600002,
      "id": 35068022037901002,
      "market-id": 35068022032700002,
@@ -681,7 +668,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:04:13.545Z",
      "event-id": 35067934936600002,
      "id": 35068022038101002,
      "market-id": 35068022032700002,
@@ -1023,19 +1009,25 @@
    ]
   },
   "matchbook_market_names": {
-   "total | Total": 8,
-   "handicap | Handicap": 8,
-   "total | 1st Half Total": 4,
-   "one_x_two | Match Odds": 1,
-   "both_to_score | Both Teams To Score": 1,
-   "correct_score | Correct Score": 1,
-   "half_time_full_time | Half Time/Full Time": 1,
-   "other | Draw No Bet": 1,
-   "other | Double Chance": 1,
-   "other | Half Time Result": 1
+   "handicap | Handicap": 38,
+   "total | Total": 24,
+   "total | 1st Half Total": 10,
+   "one_x_two | Match Odds": 3,
+   "both_to_score | Both Teams To Score": 3,
+   "correct_score | Correct Score": 3,
+   "other | Draw No Bet": 3,
+   "other | Double Chance": 3,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3,
+   "half_time_full_time | Half Time/Full Time": 2,
+   "other | Match Result and Total Goals": 2,
+   "other | Half-time Result": 2,
+   "other | Half Time Result": 1,
+   "other | Odd or Even Total": 1,
+   "other | Match Result and Both Teams To Score": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T00:23:02+00:00",
+ "finished_utc": "2026-12-15T00:53:01+00:00",
  "refresh_status": "published"
 }
