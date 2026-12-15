@@ -28,6 +28,7 @@ from typing import Any, Mapping, Sequence
 
 import numpy as np
 
+from quantfoot.markets.selection_policy import HALF_MIN_EDGE
 from quantfoot.models.kapanis_motoru import devig_power_batch, score_grid_from_market
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -37,9 +38,7 @@ N = 11  # maç skoru tablosu 0..10 (Kapanış Motoru ile aynı)
 TABLE_GOALS = 8  # koşullu tablo veriden H, A < 8 için; üstü binom
 CELL_MAX = 4  # skor hücresi çarpanı: ev, dep <= 4 tek tek, kalanı tek grup
 DEFAULT_SHARE = 0.445
-# İY ve İY/MS değer eşiği: bu pazarlarda Nesine marjı yüksek ve olasılık modelden (keskin fiyat yok); yari_tahmin ve
-# ileri kayıt aynı eşiği kullanır (önceden ileri kayıtta %3, yari_tahmin.py'de %5 idi).
-YARI_MIN_EDGE = 0.05
+YARI_MIN_EDGE = HALF_MIN_EDGE  # Backward-compatible alias; selection policy is shared.
 
 HTFT_LABELS = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")  # Nesine gösterimi: 0 = beraberlik
 HALF_SCORE_MAX = 3  # İY ve 2Y skoru çıktısı 0..3, kalanı "Diğer"

@@ -26,6 +26,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.markets.selection_policy import MIN_EDGE, value_threshold
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.models.kapanis_motoru import MIN_ODDS, select_picks  # noqa: E402
 
@@ -52,7 +53,7 @@ def print_match(probs: dict[str, float], *, min_edge: float, title: str | None =
     print("  Yüksek oranlı seçimler (olasılık, adil oran, en az oran):")
     for name in FOCUS:
         p = probs[name]
-        print(f"    {name:<20} {_fmt(p)}   en az {(1 + min_edge) / p:6.2f}")
+        print(f"    {name:<20} {_fmt(p)}   en az {(1 + value_threshold(name, minimum=min_edge)) / p:6.2f}")
 
 
 def single(args: argparse.Namespace) -> int:
@@ -127,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--referans", default=str(ROOT / "data" / "global_odds" / "latest" / "references.json"))
     ap.add_argument("--en-fazla", type=int, default=40)
     ap.add_argument("--min-oran", type=float, default=MIN_ODDS)
-    ap.add_argument("--min-avantaj", type=float, default=ym.YARI_MIN_EDGE, help="değerli tercih için olasılık×oran−1 eşiği")
+    ap.add_argument("--min-avantaj", type=float, default=MIN_EDGE, help="değerli tercih için olasılık×oran−1 eşiği")
     args = ap.parse_args(argv)
     if any(excluded({"league": name}) for name in args.lig or []):
         ap.error("Lig kapsam dışında.")

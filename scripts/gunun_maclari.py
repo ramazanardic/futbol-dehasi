@@ -551,7 +551,6 @@ def score_line(s: dict[str, Any]) -> str:
 def st_deger(ctx: Ctx) -> str:
     from ileri_kayit import _pair_bulten
     from quantfoot.markets import nesine_deger as nd
-    from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import select_picks
 
     if ctx.args.bulten:
@@ -593,7 +592,7 @@ def st_deger(ctx: Ctx) -> str:
             m.tercih = {"en_guvenli": asdict(picks["en_guvenli"]) if picks["en_guvenli"] else None,
                         "degerli": [asdict(p) for p in picks["degerli"]]}
         if m.yari and m.nesine_yari:
-            ypicks = select_picks(m.yari, m.nesine_yari, min_odds=MIN_ODDS, min_edge=ym.YARI_MIN_EDGE)
+            ypicks = select_picks(m.yari, m.nesine_yari, min_odds=MIN_ODDS)
             if ypicks["degerli"]:
                 degerli = list(m.tercih.get("degerli") or []) + [asdict(p) for p in ypicks["degerli"]]
                 degerli.sort(key=lambda r: -r["edge"])
@@ -606,7 +605,7 @@ def st_deger(ctx: Ctx) -> str:
         if m.nesine_ek and (m.kapanis or m.yari):
             # Türetilmiş/kombine pazarlarda çoklu keskin büro doğrulaması olmadığından "Model tahmini" adayıdır.
             birlesik = {**(m.yari or {}), **(m.kapanis or {})}
-            epicks = select_picks(birlesik, m.nesine_ek, min_odds=MIN_ODDS, min_edge=ym.YARI_MIN_EDGE)
+            epicks = select_picks(birlesik, m.nesine_ek, min_odds=MIN_ODDS)
             if epicks["degerli"]:
                 m.model_adaylari = [asdict(p) for p in epicks["degerli"][:4]]
                 model_cand_count += len(m.model_adaylari)
@@ -710,7 +709,6 @@ def st_korner_kart(ctx: Ctx) -> str:
     from quantfoot.markets import korner_kart_piyasa as kk
     from quantfoot.markets.market_book import build_market_book_from_joint, summarize_market_book
     from quantfoot.models.kapanis_motoru import select_picks
-    from quantfoot.models.yari_motoru import YARI_MIN_EDGE
 
     df = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, parse_dates=["MatchDate"])
     d = kk.prepare(df[df.MatchDate >= "2018-07-01"].dropna(subset=["FTHome"]))
@@ -762,7 +760,7 @@ def st_korner_kart(ctx: Ctx) -> str:
             nes_all = {**m.nesine, **m.nesine_yari, **m.nesine_ek}
             m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all or None)
         if m.nesine_ek:
-            kpicks = select_picks(m.korner_kart, m.nesine_ek, min_odds=MIN_ODDS, min_edge=YARI_MIN_EDGE)
+            kpicks = select_picks(m.korner_kart, m.nesine_ek, min_odds=MIN_ODDS)
             if kpicks["degerli"]:
                 seen = {c["market"] for c in m.model_adaylari}
                 m.model_adaylari = (m.model_adaylari + [asdict(p) for p in kpicks["degerli"] if p.market not in seen])[:6]
@@ -1125,8 +1123,8 @@ def _price_issue(odds, size, source, age):
 
 def report_match(match, now):
     """Only the filtered value list is actionable. Keep the legacy comparison field for readers."""
-    from quantfoot.models.kapanis_motoru import MIN_EDGE, MAX_EDGE, _disallowed_market
-    from quantfoot.models.yari_motoru import YARI_MIN_EDGE
+    from quantfoot.markets.selection_policy import MAX_EDGE, market_min_edge
+    from quantfoot.models.kapanis_motoru import _disallowed_market
 
     row = asdict(match)
     age = match.price_age_h(now)
@@ -1149,8 +1147,7 @@ def report_match(match, now):
                 if not main_issue and match.ko > now and p["odds"] >= MIN_ODDS
                 and (not goal_issue or p["market"] in {"MS 1", "MS X", "MS 2"})
                 and not _disallowed_market(p["market"])
-                and (YARI_MIN_EDGE if p["market"].startswith(("İY", "2Y")) else MIN_EDGE)
-                <= p["edge"] < MAX_EDGE]
+                and market_min_edge(p["market"]) <= p["edge"] < MAX_EDGE]
     row["onayli_secimler"] = approved
     row["karar"] = "DEĞER" if approved else "PAS"
     row["fiyat_taze"] = fresh
