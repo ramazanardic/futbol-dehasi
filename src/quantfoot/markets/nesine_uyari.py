@@ -4,7 +4,7 @@ Nesine oranlarını keskin piyasadan geç günceller. ``nesine-uyari`` iş akı�
 kalmış maçlar için Nesine bültenini ve Smarkets + Matchbook borsa fiyatlarını aynı anda okur; Nesine oranı × adil
 olasılık − 1 eşiği geçen seçimi bildirir (``scripts/nesine_uyari.py``).
 
-Eşik tam maç pazarlarında %4 (``ESIK``), yarı bağımlı pazarlarda %5 (``selection_policy.value_threshold``). Gerekçe
+Tek borsa kaynağında uyarı eşiği en az %6. Diğer uygun kaynaklarda eşik tam maç pazarlarında %4 (``ESIK``), yarı bağımlı pazarlarda %5 (``selection_policy.value_threshold``). Gerekçe
 (``reports/research/nesine_deger.md``, football-data 2023+ dokunulmamış test): yumuşak oranın Pinnacle adil oranını %2
 geçtiği seçimlerde kapanışa göre kazanç (CLV) Bet365'te +%0,6 (±2,3, sıfırdan ayrılmıyor), piyasanın en yüksek oranında
 +%2,4; %4'te Bet365 +%2,5, en yüksek oranda +%3,6 (±0,7). Bildirim telefona gittiği için seyrek ve daha sağlam olanı
@@ -32,6 +32,7 @@ from quantfoot.markets.selection_policy import MAX_EDGE, MIN_ODDS, value_thresho
 from quantfoot.models.consensus_engine import SourceQuote, _provider, detect_steam_lag, liquidity_weighted_consensus
 
 ESIK = 0.04          # bildirim eşiği (yukarıdaki gerekçe)
+ESIK_TEK_BORSA = 0.06  # tek borsa kaynağında gürültüye karşı daha sıkı eşik
 SUPHE_EV = 0.25      # üstünde "eşleşmeyi kontrol et" notu (yanlış eşleşme / askıya alınmamış eski oran olabilir)
 PENCERE_H = 8.0      # başlamasına bundan az kalan maçlar
 EN_YAKIN_DK = 5.0    # başlamasına bundan az kalan maç uyarılmaz (oynamaya vakit yok, oran kapanıyor)
@@ -360,8 +361,10 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
         if ev < min_edge or ev >= MAX_EDGE:
             continue  # bir borsa farkı doğrulamıyor ya da politika eşiği altında
         kalite = _kaynak_kalitesi(sel, fairs, now, taze_dk)
-        if (coklu_kaynak_zorunlu or " + " in sel) and kalite not in {"keskin_taze", "coklu_borsa_konsensus"}:
-            continue
+        if kalite not in {"keskin_taze", "coklu_borsa_konsensus"}:
+            if (kalite != "tek_borsa_fiyati" or coklu_kaynak_zorunlu or " + " in sel
+                    or ev + 1e-12 < max(min_edge, ESIK_TEK_BORSA)):
+                continue
         row = {**r, "code": b.get("code")}
         key = anahtar(row)
         if (haric and key in haric) or key in seen_keys:

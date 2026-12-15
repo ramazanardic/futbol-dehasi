@@ -334,3 +334,26 @@ def test_direct_market_rejects_duplicate_or_extra_outcomes():
     assert not NU.direct_fair(ref)
     ref = {"markets": {"Both teams to score": {"YES|Yes": .50, "NO|No": .48, "OTHER|Other": .02}}}
     assert not NU.direct_fair(ref)
+
+
+def test_single_exchange_requires_six_percent_edge_while_consensus_keeps_four():
+    # MS 1 adil olasılık ~0.46; oran = round(1.05 / fair, 2) -> %5 EV
+    fair = nd.devig_power([2.10, 3.60, 3.70])[0]
+    odds_5pct = round(1.05 / fair, 2)
+    b = _bulten(ms=(odds_5pct, 3.40, 3.00))
+    # Tek borsa %5 EV'de elenir (%6 altı)
+    assert NU.adaylar(b, [_ref()], NOW) == []
+    # İki uyumlu borsa veya Pinnacle %5 EV'de geçer (%4 üstü)
+    both = [_ref(), _ref(source="Matchbook (borsa)", x12=(2.10, 3.60, 3.70))]
+    [row] = NU.adaylar(b, both, NOW)
+    assert row["kaynak_kalite"] == "coklu_borsa_konsensus"
+
+
+def test_single_exchange_above_six_percent_keeps_strict_source_and_custom_floors():
+    fair = nd.devig_power([2.10, 3.60, 3.70])[0]
+    b = _bulten(ms=(round(1.067 / fair, 2), 3.40, 3.00))
+    [accepted] = NU.adaylar(b, [_ref()], NOW)
+    assert accepted["ev"] >= 0.06
+    assert not NU.adaylar(b, [_ref()], NOW, esik=0.08)
+    assert not NU.adaylar(b, [_ref()], NOW, coklu_kaynak_zorunlu=True)
+    assert not NU.adaylar(b, [{**_ref(), "x12_spread": 0.10}], NOW)
