@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-15T06:08:27+00:00",
+ "generated_utc": "2026-12-15T06:38:27+00:00",
  "full_utc": "2026-12-15T04:10:16+00:00",
  "references": [
   {
@@ -11689,20 +11689,20 @@
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-15T08:30:00.000Z",
    "x12": [
-    2.4435,
-    3.904,
-    2.9886
+    2.43,
+    3.9716,
+    2.9701
    ],
    "ou": [
     2.5,
     [
-     1.6384,
-     2.5664
+     1.6184,
+     2.617
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
-   "x12_spread": -0.0132,
-   "ou_spread": -0.0212
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.0068,
+   "ou_spread": -0.0175
   },
   {
    "source": "Matchbook (borsa)",
@@ -11710,20 +11710,20 @@
    "away": "Bangladesh Police Football Club",
    "kickoff_utc": "2026-12-15T08:30:00.000Z",
    "x12": [
-    17.2575,
-    13.6172,
-    1.1513
+    17.1989,
+    14.1855,
+    1.1476
    ],
    "ou": [
     2.5,
     [
-     1.2582,
-     4.8728
+     1.2534,
+     4.9464
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
-   "x12_spread": -0.0325,
-   "ou_spread": -0.0631
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.0162,
+   "ou_spread": -0.0487
   },
   {
    "source": "Matchbook (borsa)",
@@ -11731,20 +11731,20 @@
    "away": "Jeddah Club",
    "kickoff_utc": "2026-12-15T12:20:00.000Z",
    "x12": [
-    2.3157,
-    3.2694,
-    3.8125
+    2.3097,
+    3.2743,
+    3.8222
    ],
    "ou": [
     2.5,
     [
-     2.4787,
-     1.6763
+     2.4797,
+     1.6758
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
    "x12_spread": -0.014,
-   "ou_spread": -0.0391
+   "ou_spread": -0.025
   },
   {
    "source": "Matchbook (borsa)",
@@ -11752,20 +11752,20 @@
    "away": "Al-Raed Buraidah",
    "kickoff_utc": "2026-12-15T12:30:00.000Z",
    "x12": [
-    2.1696,
-    3.5449,
-    3.8911
+    2.1198,
+    3.6317,
+    3.9542
    ],
    "ou": [
     2.5,
     [
-     2.101,
-     1.9083
+     2.0588,
+     1.9445
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
-   "x12_spread": -0.0212,
-   "ou_spread": -0.0464
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.015,
+   "ou_spread": -0.0238
   },
   {
    "source": "Matchbook (borsa)",
@@ -11773,9 +11773,9 @@
    "away": "Coventry City U21",
    "kickoff_utc": "2026-12-15T13:00:00.000Z",
    "x12": [
-    4.2238,
-    5.4926,
-    1.7206
+    4.2936,
+    5.4895,
+    1.7096
    ],
    "ou": [
     2.5,
@@ -11784,7 +11784,7 @@
      5.3386
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
    "x12_spread": -0.0266,
    "ou_spread": -0.0397
   },
@@ -11805,7 +11805,7 @@
      2.8546
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
    "x12_spread": -0.026,
    "ou_spread": -0.0422
   },
@@ -11815,9 +11815,9 @@
    "away": "Bolton Wanderers FC U21",
    "kickoff_utc": "2026-12-15T13:00:00.000Z",
    "x12": [
-    1.9191,
-    5.0374,
-    3.5663
+    1.9192,
+    4.9921,
+    3.589
    ],
    "ou": [
     2.5,
@@ -11826,8 +11826,8 @@
      4.8182
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
-   "x12_spread": -0.0197,
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.016,
    "ou_spread": -0.0378
   },
   {
@@ -11836,9 +11836,9 @@
    "away": "NEC FC",
    "kickoff_utc": "2026-12-15T13:00:00.000Z",
    "x12": [
-    2.8889,
-    2.9884,
-    3.1326
+    2.911,
+    2.9653,
+    3.1324
    ],
    "ou": [
     2.5,
@@ -11847,8 +11847,8 @@
      1.4809
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
-   "x12_spread": -0.0298,
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.0246,
    "ou_spread": -0.063
   },
   {
@@ -11857,9 +11857,9 @@
    "away": "Charlton Athletic U21",
    "kickoff_utc": "2026-12-15T13:00:00.000Z",
    "x12": [
-    2.6026,
-    4.6565,
-    2.4937
+    2.5959,
+    4.6639,
+    2.4977
    ],
    "ou": [
     2.5,
@@ -11868,7 +11868,7 @@
      4.0896
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
    "x12_spread": -0.0273,
    "ou_spread": -0.0399
   },
@@ -11878,9 +11878,9 @@
    "away": "Barnsley U21",
    "kickoff_utc": "2026-12-15T13:00:00.000Z",
    "x12": [
-    2.2887,
-    4.7636,
-    2.8316
+    2.2718,
+    4.7105,
+    2.8774
    ],
    "ou": [
     2.5,
@@ -11889,8 +11889,8 @@
      4.1899
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
-   "x12_spread": -0.0261,
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.0231,
    "ou_spread": -0.0405
   },
   {
@@ -11910,7 +11910,7 @@
      5.255
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
    "x12_spread": -0.0231,
    "ou_spread": -0.0328
   },
@@ -11920,9 +11920,9 @@
    "away": "Swansea City U21",
    "kickoff_utc": "2026-12-15T13:15:00.000Z",
    "x12": [
-    3.3007,
-    4.8482,
-    2.0376
+    3.2965,
+    4.842,
+    2.0403
    ],
    "ou": [
     2.5,
@@ -11931,7 +11931,7 @@
      3.9272
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:26+00:00",
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
    "x12_spread": -0.0213,
    "ou_spread": -0.0446
   },
@@ -14255,128 +14255,128 @@
    "away": "Brisbane Roar",
    "kickoff_utc": "2026-12-15T08:30:00Z",
    "x12": [
-    2.4116,
-    3.9185,
-    3.0291
+    2.4363,
+    3.8694,
+    3.0203
    ],
    "ou": [
     2.5,
     [
-     1.6384,
-     2.5664
+     1.6145,
+     2.6272
     ]
    ],
-   "fetched_utc": "2026-12-15T06:08:24+00:00",
-   "x12_spread": 0.0077,
+   "fetched_utc": "2026-12-15T06:38:23+00:00",
+   "x12_spread": 0.0067,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6349,
-     "NO|No": 0.3651
+     "YES|Yes": 0.6389,
+     "NO|No": 0.3611
     },
     "Half-time/full-time": {
-     "HOME_HOME|Adelaide United / Adelaide United": 0.2403,
-     "HOME_AWAY|Adelaide United / Brisbane Roar": 0.0292,
-     "HOME_DRAW|Adelaide United / Draw": 0.06,
-     "AWAY_HOME|Brisbane Roar / Adelaide United": 0.0325,
-     "AWAY_AWAY|Brisbane Roar / Brisbane Roar": 0.1943,
-     "AWAY_DRAW|Brisbane Roar / Draw": 0.0567,
-     "DRAW_HOME|Draw / Adelaide United": 0.1378,
-     "DRAW_AWAY|Draw / Brisbane Roar": 0.1168,
-     "DRAW_DRAW|Draw / Draw": 0.1325
+     "HOME_HOME|Adelaide United / Adelaide United": 0.2401,
+     "HOME_AWAY|Adelaide United / Brisbane Roar": 0.0294,
+     "HOME_DRAW|Adelaide United / Draw": 0.0613,
+     "AWAY_HOME|Brisbane Roar / Adelaide United": 0.0327,
+     "AWAY_AWAY|Brisbane Roar / Brisbane Roar": 0.1954,
+     "AWAY_DRAW|Brisbane Roar / Draw": 0.0571,
+     "DRAW_HOME|Draw / Adelaide United": 0.1387,
+     "DRAW_AWAY|Draw / Brisbane Roar": 0.116,
+     "DRAW_DRAW|Draw / Draw": 0.1294
     },
     "Half-time result": {
-     "HOME|Adelaide United": 0.3272,
-     "DRAW|Draw": 0.3908,
-     "AWAY|Brisbane Roar": 0.2819
+     "HOME|Adelaide United": 0.3308,
+     "DRAW|Draw": 0.3844,
+     "AWAY|Brisbane Roar": 0.2848
     },
     "Winner and both teams to score": {
-     "HOME_YES|Adelaide United / Yes": 0.235,
-     "DRAW_YES|Draw / Yes": 0.2039,
-     "AWAY_YES|Brisbane Roar / Yes": 0.1964,
-     "HOME_NO|Adelaide United / No": 0.1742,
-     "DRAW_NO|Draw / No": 0.0456,
-     "AWAY_NO|Brisbane Roar / No": 0.145
+     "HOME_YES|Adelaide United / Yes": 0.236,
+     "DRAW_YES|Draw / Yes": 0.2048,
+     "AWAY_YES|Brisbane Roar / Yes": 0.1972,
+     "HOME_NO|Adelaide United / No": 0.1749,
+     "DRAW_NO|Draw / No": 0.045,
+     "AWAY_NO|Brisbane Roar / No": 0.1421
     },
     "Odd or even score": {
-     "ODD|Odd": 0.495,
-     "EVEN|Even": 0.505
+     "ODD|Odd": 0.4957,
+     "EVEN|Even": 0.5043
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.178,
-     "RANGE|2 - 3": 0.4343,
-     "RANGE|4 - 6": 0.3497,
-     "RANGE|7 or more goals": 0.0379
+     "RANGE|0 - 1": 0.1729,
+     "RANGE|2 - 3": 0.4348,
+     "RANGE|4 - 6": 0.3528,
+     "RANGE|7 or more goals": 0.0395
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Adelaide United / over 1.5 goals": 0.341,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2048,
-     "AWAY_OVER|Brisbane Roar / over 1.5 goals": 0.2764,
-     "HOME_UNDER|Adelaide United / under 1.5 goals": 0.0693,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0458,
-     "AWAY_UNDER|Brisbane Roar / under 1.5 goals": 0.0627
+     "HOME_OVER|Adelaide United / over 1.5 goals": 0.343,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2052,
+     "AWAY_OVER|Brisbane Roar / over 1.5 goals": 0.2753,
+     "HOME_UNDER|Adelaide United / under 1.5 goals": 0.0694,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0451,
+     "AWAY_UNDER|Brisbane Roar / under 1.5 goals": 0.062
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Adelaide United / over 2.5 goals": 0.283,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0969,
-     "AWAY_OVER|Brisbane Roar / over 2.5 goals": 0.2299,
-     "HOME_UNDER|Adelaide United / under 2.5 goals": 0.1281,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.1538,
-     "AWAY_UNDER|Brisbane Roar / under 2.5 goals": 0.1084
+     "HOME_OVER|Adelaide United / over 2.5 goals": 0.2893,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0932,
+     "AWAY_OVER|Brisbane Roar / over 2.5 goals": 0.2301,
+     "HOME_UNDER|Adelaide United / under 2.5 goals": 0.1282,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.154,
+     "AWAY_UNDER|Brisbane Roar / under 2.5 goals": 0.1052
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Adelaide United / over 3.5 goals": 0.1672,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0983,
-     "AWAY_OVER|Brisbane Roar / over 3.5 goals": 0.1214,
-     "HOME_UNDER|Adelaide United / under 3.5 goals": 0.2455,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.1561,
-     "AWAY_UNDER|Brisbane Roar / under 3.5 goals": 0.2115
+     "HOME_OVER|Adelaide United / over 3.5 goals": 0.1674,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0938,
+     "AWAY_OVER|Brisbane Roar / over 3.5 goals": 0.129,
+     "HOME_UNDER|Adelaide United / under 3.5 goals": 0.2453,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1548,
+     "AWAY_UNDER|Brisbane Roar / under 3.5 goals": 0.2098
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1013,
+     "HOME_OVER|Adelaide United / over 4.5 goals": 0.1063,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0228,
-     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.0855,
-     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3065,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.23,
-     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.2538
+     "AWAY_OVER|Brisbane Roar / over 4.5 goals": 0.0856,
+     "HOME_UNDER|Adelaide United / under 4.5 goals": 0.3068,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2302,
+     "AWAY_UNDER|Brisbane Roar / under 4.5 goals": 0.2484
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.045,
-     "OVER|Over 0.5 goals": 0.955
+     "UNDER|Under 0.5 goals": 0.0441,
+     "OVER|Over 0.5 goals": 0.9559
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1766,
-     "OVER|Over 1.5 goals": 0.8234
+     "UNDER|Under 1.5 goals": 0.1692,
+     "OVER|Over 1.5 goals": 0.8308
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.617,
-     "OVER|Over 3.5 goals": 0.383
+     "UNDER|Under 3.5 goals": 0.6101,
+     "OVER|Over 3.5 goals": 0.3899
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.7949,
-     "OVER|Over 4.5 goals": 0.2051
+     "UNDER|Under 4.5 goals": 0.7899,
+     "OVER|Over 4.5 goals": 0.2101
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9019,
-     "OVER|Over 5.5 goals": 0.0981
+     "UNDER|Under 5.5 goals": 0.9,
+     "OVER|Over 5.5 goals": 0.1
     },
     "Over/under 6.5": {
      "UNDER|Under 6.5 goals": 0.9607,
      "OVER|Over 6.5 goals": 0.0393
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2455,
-     "OVER|Over 0.5 goals": 0.7545
+     "UNDER|Under 0.5 goals": 0.2434,
+     "OVER|Over 0.5 goals": 0.7566
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6025,
-     "OVER|Over 1.5 goals": 0.3975
+     "UNDER|Under 1.5 goals": 0.596,
+     "OVER|Over 1.5 goals": 0.404
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.8347,
-     "OVER|Over 2.5 goals": 0.1653
+     "UNDER|Under 2.5 goals": 0.832,
+     "OVER|Over 2.5 goals": 0.168
     }
    },
-   "ou_spread": 0.0223
+   "ou_spread": 0.0231
   },
   {
    "source": "Smarkets (borsa)",
@@ -15705,12 +15705,12 @@
    "away": "Bangkapi Leon Spirit Sport",
    "kickoff_utc": "2026-12-15T11:30:00Z",
    "x12": [
-    1.0388,
-    33.4757,
-    133.2333
+    1.04,
+    31.6066,
+    147.1103
    ],
    "ou": null,
-   "fetched_utc": "2026-12-15T06:08:24+00:00",
+   "fetched_utc": "2026-12-15T06:38:23+00:00",
    "x12_spread": 0.037
   },
   {
@@ -17263,13 +17263,13 @@
    "away": "Bolton Wanderers FC U21",
    "kickoff_utc": "2026-12-15T13:00:00Z",
    "x12": [
-    1.9339,
-    5.0538,
-    3.5085
+    1.926,
+    4.9817,
+    3.5706
    ],
    "ou": null,
-   "fetched_utc": "2026-12-15T05:38:23+00:00",
-   "x12_spread": 0.0351,
+   "fetched_utc": "2026-12-15T06:38:23+00:00",
+   "x12_spread": 0.0318,
    "markets": {
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.0773,
@@ -17280,6 +17280,84 @@
      "OVER|Over 6.5 goals": 0.1252
     }
    }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "29231962",
+   "home": "Millwall U21",
+   "away": "Charlton Athletic U21",
+   "kickoff_utc": "2026-12-15T13:00:00Z",
+   "x12": [
+    2.585,
+    4.6782,
+    2.5038
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-15T06:38:23+00:00",
+   "x12_spread": 0.0391,
+   "markets": {
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8004,
+     "OVER|Over 5.5 goals": 0.1996
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "29231962",
+   "home": "Peterborough United U21",
+   "away": "Barnsley U21",
+   "kickoff_utc": "2026-12-15T13:00:00Z",
+   "x12": [
+    2.2755,
+    4.6415,
+    2.8978
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-15T06:38:23+00:00",
+   "x12_spread": 0.0371
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Mohammedan Dhaka",
+   "away": "City Club",
+   "kickoff_utc": "2026-12-15T12:30:00.000Z",
+   "x12": [
+    1.6443,
+    4.5377,
+    5.8326
+   ],
+   "ou": [
+    2.5,
+    [
+     1.696,
+     2.4367
+    ]
+   ],
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.0452,
+   "ou_spread": -0.0725
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "UPDF FC",
+   "away": "Kigezi Homeboys FC",
+   "kickoff_utc": "2026-12-15T13:00:00.000Z",
+   "x12": [
+    2.0649,
+    3.3816,
+    4.5456
+   ],
+   "ou": [
+    2.5,
+    [
+     2.4882,
+     1.6719
+    ]
+   ],
+   "fetched_utc": "2026-12-15T06:38:26+00:00",
+   "x12_spread": -0.0435,
+   "ou_spread": -0.0486
   }
  ]
 }
