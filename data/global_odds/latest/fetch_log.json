@@ -1,11 +1,11 @@
 {
- "started_utc": "2026-12-15T02:08:24+00:00",
+ "started_utc": "2026-12-15T02:38:23+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
   "smarkets_markets": 208,
   "smarkets_contracts": 260,
-  "smarkets_markets_illiquid": 54,
+  "smarkets_markets_illiquid": 53,
   "smarkets_references": 1,
   "matchbook_events": 142,
   "matchbook_references": 1,
@@ -158,29 +158,29 @@
     "bids": [
      {
       "price": 4132,
-      "quantity": 370617
+      "quantity": 419892
      },
      {
       "price": 4098,
-      "quantity": 2567961
-     },
-     {
-      "price": 4065,
-      "quantity": 255990
+      "quantity": 127746
      },
      {
       "price": 4032,
-      "quantity": 10039500
+      "quantity": 14464259
      }
     ],
     "offers": [
      {
+      "price": 4237,
+      "quantity": 427481
+     },
+     {
       "price": 4310,
-      "quantity": 3942389
+      "quantity": 5699858
      },
      {
       "price": 4348,
-      "quantity": 8884285
+      "quantity": 8493100
      }
     ]
    }
@@ -213,6 +213,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:09:32.425Z",
      "event-id": 35067934936600002,
      "id": 35068022032900002,
      "market-id": 35068022032700002,
@@ -276,6 +277,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:09:46.908Z",
      "event-id": 35067934936600002,
      "id": 35068022033801002,
      "market-id": 35068022032700002,
@@ -297,6 +299,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:09:54.651Z",
      "event-id": 35067934936600002,
      "id": 35068022034100002,
      "market-id": 35068022032700002,
@@ -318,6 +321,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:05.430Z",
      "event-id": 35067934936600002,
      "id": 35068022034301002,
      "market-id": 35068022032700002,
@@ -329,6 +333,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:07:26.577Z",
      "event-id": 35067934936600002,
      "id": 35068022034600002,
      "market-id": 35068022032700002,
@@ -350,6 +355,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:26.557Z",
      "event-id": 35067934936600002,
      "id": 35068022034800002,
      "market-id": 35068022032700002,
@@ -361,6 +367,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:07:08.008Z",
      "event-id": 35067934936600002,
      "id": 35068022035000002,
      "market-id": 35068022032700002,
@@ -382,6 +389,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:44.741Z",
      "event-id": 35067934936600002,
      "id": 35068022035201002,
      "market-id": 35068022032700002,
@@ -403,6 +411,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:53.319Z",
      "event-id": 35067934936600002,
      "id": 35068022035401002,
      "market-id": 35068022032700002,
@@ -424,6 +433,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:11:05.166Z",
      "event-id": 35067934936600002,
      "id": 35068022035601002,
      "market-id": 35068022032700002,
@@ -445,6 +455,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:11:18.611Z",
      "event-id": 35067934936600002,
      "id": 35068022035801002,
      "market-id": 35068022032700002,
@@ -466,6 +477,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:11:51.725Z",
      "event-id": 35067934936600002,
      "id": 35068022036001002,
      "market-id": 35068022032700002,
@@ -487,6 +499,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:00.474Z",
      "event-id": 35067934936600002,
      "id": 35068022036300002,
      "market-id": 35068022032700002,
@@ -508,6 +521,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:11.781Z",
      "event-id": 35067934936600002,
      "id": 35068022036500002,
      "market-id": 35068022032700002,
@@ -529,6 +543,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:18.778Z",
      "event-id": 35067934936600002,
      "id": 35068022036700002,
      "market-id": 35068022032700002,
@@ -550,6 +565,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:38.325Z",
      "event-id": 35067934936600002,
      "id": 35068022036900002,
      "market-id": 35068022032700002,
@@ -571,6 +587,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:53.347Z",
      "event-id": 35067934936600002,
      "id": 35068022037101002,
      "market-id": 35068022032700002,
@@ -582,6 +599,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:04:13.828Z",
      "event-id": 35067934936600002,
      "id": 35068022037301002,
      "market-id": 35068022032700002,
@@ -603,6 +621,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:13:16.255Z",
      "event-id": 35067934936600002,
      "id": 35068022037501002,
      "market-id": 35068022032700002,
@@ -624,6 +643,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:13:33.047Z",
      "event-id": 35067934936600002,
      "id": 35068022037701002,
      "market-id": 35068022032700002,
@@ -645,6 +665,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:13:46.979Z",
      "event-id": 35067934936600002,
      "id": 35068022037901002,
      "market-id": 35068022032700002,
@@ -656,6 +677,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:04:13.545Z",
      "event-id": 35067934936600002,
      "id": 35068022038101002,
      "market-id": 35068022032700002,
@@ -1015,6 +1037,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T02:08:27+00:00",
+ "finished_utc": "2026-12-15T02:38:26+00:00",
  "refresh_status": "published"
 }
