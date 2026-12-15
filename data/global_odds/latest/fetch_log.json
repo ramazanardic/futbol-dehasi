@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T08:53:45+00:00",
+ "started_utc": "2026-12-15T09:23:46+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 13,
-  "smarkets_markets": 927,
-  "smarkets_contracts": 1212,
-  "smarkets_markets_illiquid": 308,
-  "smarkets_references": 7,
+  "smarkets_events": 16,
+  "smarkets_markets": 1199,
+  "smarkets_contracts": 1545,
+  "smarkets_markets_illiquid": 382,
+  "smarkets_references": 9,
   "matchbook_events": 148,
-  "matchbook_references": 16,
-  "references_total": 486,
-  "usable_refreshed": 23
+  "matchbook_references": 18,
+  "references_total": 488,
+  "usable_refreshed": 27
  },
  "samples": {
   "smarkets_event": {
@@ -54,13 +54,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-10T18:13:27.223Z",
+   "created": "2026-12-07T13:09:20.487Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45495296",
+   "event_id": "45489238",
    "hidden": false,
-   "id": "184796904",
+   "id": "184120613",
    "info": {
     "reason": ""
    },
@@ -68,135 +68,123 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-10T18:14:05.800Z",
+   "modified": "2026-12-07T13:10:37.156Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 13,
-   "CORRECT_SCORE | Correct score": 13,
-   "BTTS | Both teams to score": 13,
-   "OVER_UNDER | Over/under 0.5": 13,
-   "OVER_UNDER | Over/under 1.5": 13,
-   "OVER_UNDER | Over/under 2.5": 13,
-   "OVER_UNDER | Over/under 3.5": 13,
-   "OVER_UNDER | Over/under 4.5": 13,
-   "OVER_UNDER | Over/under 5.5": 13,
-   "OVER_UNDER | Over/under 6.5": 13,
-   "WINNER_AND_BTTS | Winner and both teams to score": 13,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 13,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 13,
-   "DOUBLE_CHANCE | Double chance": 13,
-   "WINNER_DNB | Draw No Bet": 13,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 11,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 10,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 10,
-   "HALF_FULL | Half-time/full-time": 10,
-   "SCORE_RANGE | Goal range": 10,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 10,
-   "EXACT_GOALS | Exact goals": 10,
-   "ODD_EVEN | Odd or even score": 10,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 10,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 10,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 10,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 10,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 10,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 10,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 10,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 10,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 10,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 10,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 10,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 10,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 10,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 10,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 10,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 10,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 9,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 5,
+   "WINNER_3_WAY | Full-time result": 16,
+   "CORRECT_SCORE | Correct score": 16,
+   "BTTS | Both teams to score": 16,
+   "OVER_UNDER | Over/under 0.5": 16,
+   "OVER_UNDER | Over/under 1.5": 16,
+   "OVER_UNDER | Over/under 2.5": 16,
+   "OVER_UNDER | Over/under 3.5": 16,
+   "OVER_UNDER | Over/under 4.5": 16,
+   "OVER_UNDER | Over/under 5.5": 16,
+   "OVER_UNDER | Over/under 6.5": 16,
+   "WINNER_AND_BTTS | Winner and both teams to score": 16,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 16,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 16,
+   "DOUBLE_CHANCE | Double chance": 16,
+   "WINNER_DNB | Draw No Bet": 16,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 14,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 13,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 13,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 13,
+   "HALF_FULL | Half-time/full-time": 13,
+   "SCORE_RANGE | Goal range": 13,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 13,
+   "EXACT_GOALS | Exact goals": 13,
+   "ODD_EVEN | Odd or even score": 13,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 13,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 13,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 13,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 13,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 13,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 13,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 13,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 13,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 13,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 13,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 13,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 13,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 13,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 13,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 13,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 13,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 12,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 8,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
    "TO_QUALIFY | To qualify": 2,
-   "ASIAN_HANDICAP | Asian Handicap El Gounah -1.5 / Abu Qair Semad +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap El Gounah -1.0 / Abu Qair Semad +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap El Gounah -0.5 / Abu Qair Semad +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap El Gounah +0.5 / Abu Qair Semad -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap El Gounah +1.0 / Abu Qair Semad -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap El Gounah +1.5 / Abu Qair Semad -1.5": 1,
-   "HANDICAP_3_WAY | Handicap El Gounah -1.0 / Abu Qair Semad +1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap El Gounah -1.0 / Abu Qair Semad +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap El Gounah -0.5 / Abu Qair Semad +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap El Gounah +0.5 / Abu Qair Semad -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap El Gounah -2.0 / Abu Qair Semad +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap El Gounah -1.0 / Abu Qair Semad +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap El Gounah +1.0 / Abu Qair Semad -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap El Gounah +2.0 / Abu Qair Semad -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | El Gounah over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | El Gounah over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | El Gounah over/under 2.5 goals": 1
+   "ASIAN_HANDICAP | Asian Handicap Omonia Aradippou +0.5 / AC Omonia Nicosia -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Omonia Aradippou +1.0 / AC Omonia Nicosia -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Omonia Aradippou +1.5 / AC Omonia Nicosia -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Omonia Aradippou +2.0 / AC Omonia Nicosia -2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Omonia Aradippou +2.5 / AC Omonia Nicosia -2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Omonia Aradippou +3.5 / AC Omonia Nicosia -3.5": 1,
+   "HANDICAP_3_WAY | Handicap Omonia Aradippou +2.0 / AC Omonia Nicosia -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Omonia Aradippou +0.5 / AC Omonia Nicosia -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Omonia Aradippou +1.0 / AC Omonia Nicosia -1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Omonia Aradippou +1.5 / AC Omonia Nicosia -1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Omonia Aradippou +2.0 / AC Omonia Nicosia -2.0": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Omonia Aradippou -1.0 / AC Omonia Nicosia +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Omonia Aradippou +1.0 / AC Omonia Nicosia -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Omonia Aradippou +2.0 / AC Omonia Nicosia -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Omonia Aradippou over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Omonia Aradippou over/under 1.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 242083,
+   "competitor_id": 21534704,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-10T18:13:27.420Z",
+   "created": "2026-12-07T13:09:20.521Z",
    "display_order": 0,
    "hidden": false,
-   "id": "508540644",
+   "id": "506909168",
    "info": {},
-   "market_id": "184796904",
-   "modified": "2026-12-10T18:13:27.420Z",
-   "name": "El Gounah",
+   "market_id": "184120613",
+   "modified": "2026-12-07T13:09:20.521Z",
+   "name": "Omonia Aradippou",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "508540644": {
+   "506909168": {
     "bids": [
      {
-      "price": 3521,
-      "quantity": 1387709
+      "price": 417,
+      "quantity": 3438074
      },
      {
-      "price": 3472,
-      "quantity": 207372
+      "price": 400,
+      "quantity": 3670200
      },
      {
-      "price": 3448,
-      "quantity": 2075300
+      "price": 370,
+      "quantity": 7440500
      },
      {
-      "price": 3425,
-      "quantity": 403863
-     },
-     {
-      "price": 3333,
-      "quantity": 3000300
+      "price": 357,
+      "quantity": 24240436
      }
     ],
     "offers": [
      {
-      "price": 3650,
-      "quantity": 709773
+      "price": 556,
+      "quantity": 4736041
      },
      {
-      "price": 3704,
-      "quantity": 610026
+      "price": 571,
+      "quantity": 2762968
      },
      {
-      "price": 3788,
-      "quantity": 2005000
-     },
-     {
-      "price": 3846,
-      "quantity": 1325552
-     },
-     {
-      "price": 3968,
-      "quantity": 8653000
+      "price": 588,
+      "quantity": 3030300
      }
     ]
    }
@@ -229,7 +217,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:09:32.425Z",
      "event-id": 35067934936600002,
      "id": 35068022032900002,
      "market-id": 35068022032700002,
@@ -293,7 +280,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:09:46.908Z",
      "event-id": 35067934936600002,
      "id": 35068022033801002,
      "market-id": 35068022032700002,
@@ -315,7 +301,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:09:54.651Z",
      "event-id": 35067934936600002,
      "id": 35068022034100002,
      "market-id": 35068022032700002,
@@ -337,7 +322,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:05.430Z",
      "event-id": 35067934936600002,
      "id": 35068022034301002,
      "market-id": 35068022032700002,
@@ -349,7 +333,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:07:26.577Z",
      "event-id": 35067934936600002,
      "id": 35068022034600002,
      "market-id": 35068022032700002,
@@ -371,7 +354,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:26.557Z",
      "event-id": 35067934936600002,
      "id": 35068022034800002,
      "market-id": 35068022032700002,
@@ -383,7 +365,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:07:08.008Z",
      "event-id": 35067934936600002,
      "id": 35068022035000002,
      "market-id": 35068022032700002,
@@ -405,7 +386,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:44.741Z",
      "event-id": 35067934936600002,
      "id": 35068022035201002,
      "market-id": 35068022032700002,
@@ -427,7 +407,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:10:53.319Z",
      "event-id": 35067934936600002,
      "id": 35068022035401002,
      "market-id": 35068022032700002,
@@ -449,7 +428,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:11:05.166Z",
      "event-id": 35067934936600002,
      "id": 35068022035601002,
      "market-id": 35068022032700002,
@@ -471,7 +449,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:11:18.611Z",
      "event-id": 35067934936600002,
      "id": 35068022035801002,
      "market-id": 35068022032700002,
@@ -493,7 +470,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:11:51.725Z",
      "event-id": 35067934936600002,
      "id": 35068022036001002,
      "market-id": 35068022032700002,
@@ -515,7 +491,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:00.474Z",
      "event-id": 35067934936600002,
      "id": 35068022036300002,
      "market-id": 35068022032700002,
@@ -537,7 +512,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:11.781Z",
      "event-id": 35067934936600002,
      "id": 35068022036500002,
      "market-id": 35068022032700002,
@@ -559,7 +533,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:18.778Z",
      "event-id": 35067934936600002,
      "id": 35068022036700002,
      "market-id": 35068022032700002,
@@ -581,7 +554,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:38.325Z",
      "event-id": 35067934936600002,
      "id": 35068022036900002,
      "market-id": 35068022032700002,
@@ -603,7 +575,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:12:53.347Z",
      "event-id": 35067934936600002,
      "id": 35068022037101002,
      "market-id": 35068022032700002,
@@ -615,7 +586,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:04:13.828Z",
      "event-id": 35067934936600002,
      "id": 35068022037301002,
      "market-id": 35068022032700002,
@@ -637,7 +607,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:13:16.255Z",
      "event-id": 35067934936600002,
      "id": 35068022037501002,
      "market-id": 35068022032700002,
@@ -659,7 +628,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:13:33.047Z",
      "event-id": 35067934936600002,
      "id": 35068022037701002,
      "market-id": 35068022032700002,
@@ -681,7 +649,6 @@
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-12T20:13:46.979Z",
      "event-id": 35067934936600002,
      "id": 35068022037901002,
      "market-id": 35068022032700002,
@@ -693,7 +660,6 @@
     {
      "withdrawn": false,
      "prices": [],
-     "last-price-update-time": "2026-12-13T14:04:13.545Z",
      "event-id": 35067934936600002,
      "id": 35068022038101002,
      "market-id": 35068022032700002,
@@ -1035,20 +1001,20 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 234,
-   "total | Total": 125,
-   "total | 1st Half Total": 47,
-   "one_x_two | Match Odds": 16,
-   "both_to_score | Both Teams To Score": 16,
-   "correct_score | Correct Score": 16,
-   "other | Draw No Bet": 16,
-   "other | Double Chance": 16,
-   "other | Half-time Result": 13,
+   "handicap | Handicap": 282,
+   "total | Total": 149,
+   "total | 1st Half Total": 56,
+   "one_x_two | Match Odds": 19,
+   "both_to_score | Both Teams To Score": 19,
+   "correct_score | Correct Score": 19,
+   "other | Draw No Bet": 19,
+   "other | Double Chance": 19,
+   "other | Half-time Result": 15,
    "half_time_full_time | Half Time/Full Time": 8,
-   "other | Half Time Result": 3
+   "other | Half Time Result": 4
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T08:53:50+00:00",
+ "finished_utc": "2026-12-15T09:23:51+00:00",
  "refresh_status": "published"
 }
