@@ -1,16 +1,16 @@
 {
- "started_utc": "2026-12-15T07:23:46+00:00",
+ "started_utc": "2026-12-15T07:53:46+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 14,
-  "smarkets_markets": 1104,
+  "smarkets_markets": 1103,
   "smarkets_contracts": 1396,
-  "smarkets_markets_illiquid": 353,
+  "smarkets_markets_illiquid": 348,
   "smarkets_references": 6,
   "matchbook_events": 146,
-  "matchbook_references": 15,
+  "matchbook_references": 14,
   "references_total": 483,
-  "usable_refreshed": 21
+  "usable_refreshed": 20
  },
  "samples": {
   "smarkets_event": {
@@ -25,7 +25,7 @@
    "hidden": false,
    "id": "45501974",
    "inplay_enabled": false,
-   "modified": "2026-12-15T06:05:56.645425Z",
+   "modified": "2026-12-15T07:51:20.080779Z",
    "name": "Udon Banjan United FC vs Phitsanulok FC",
    "parent_id": "45501973",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -64,11 +64,11 @@
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-05T08:32:58.187Z",
+   "modified": "2026-12-15T07:36:34.590Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -157,30 +157,26 @@
    "502263942": {
     "bids": [
      {
-      "price": 4167,
-      "quantity": 430182
-     },
-     {
-      "price": 4132,
-      "quantity": 2420136
-     },
-     {
-      "price": 4065,
-      "quantity": 17571400
+      "price": 4098,
+      "quantity": 1436310
      },
      {
       "price": 4032,
-      "quantity": 15159128
+      "quantity": 2480159
+     },
+     {
+      "price": 3937,
+      "quantity": 18142900
      }
     ],
     "offers": [
      {
-      "price": 4237,
-      "quantity": 190802
+      "price": 4167,
+      "quantity": 10273700
      },
      {
-      "price": 4310,
-      "quantity": 6275725
+      "price": 4202,
+      "quantity": 28887326
      },
      {
       "price": 4425,
@@ -217,6 +213,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:09:32.425Z",
      "event-id": 35067934936600002,
      "id": 35068022032900002,
      "market-id": 35068022032700002,
@@ -280,6 +277,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:09:46.908Z",
      "event-id": 35067934936600002,
      "id": 35068022033801002,
      "market-id": 35068022032700002,
@@ -301,6 +299,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:09:54.651Z",
      "event-id": 35067934936600002,
      "id": 35068022034100002,
      "market-id": 35068022032700002,
@@ -322,6 +321,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:05.430Z",
      "event-id": 35067934936600002,
      "id": 35068022034301002,
      "market-id": 35068022032700002,
@@ -333,6 +333,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:07:26.577Z",
      "event-id": 35067934936600002,
      "id": 35068022034600002,
      "market-id": 35068022032700002,
@@ -354,6 +355,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:26.557Z",
      "event-id": 35067934936600002,
      "id": 35068022034800002,
      "market-id": 35068022032700002,
@@ -365,6 +367,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:07:08.008Z",
      "event-id": 35067934936600002,
      "id": 35068022035000002,
      "market-id": 35068022032700002,
@@ -386,6 +389,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:44.741Z",
      "event-id": 35067934936600002,
      "id": 35068022035201002,
      "market-id": 35068022032700002,
@@ -407,6 +411,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:10:53.319Z",
      "event-id": 35067934936600002,
      "id": 35068022035401002,
      "market-id": 35068022032700002,
@@ -428,6 +433,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:11:05.166Z",
      "event-id": 35067934936600002,
      "id": 35068022035601002,
      "market-id": 35068022032700002,
@@ -449,6 +455,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:11:18.611Z",
      "event-id": 35067934936600002,
      "id": 35068022035801002,
      "market-id": 35068022032700002,
@@ -470,6 +477,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:11:51.725Z",
      "event-id": 35067934936600002,
      "id": 35068022036001002,
      "market-id": 35068022032700002,
@@ -491,6 +499,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:00.474Z",
      "event-id": 35067934936600002,
      "id": 35068022036300002,
      "market-id": 35068022032700002,
@@ -512,6 +521,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:11.781Z",
      "event-id": 35067934936600002,
      "id": 35068022036500002,
      "market-id": 35068022032700002,
@@ -533,6 +543,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:18.778Z",
      "event-id": 35067934936600002,
      "id": 35068022036700002,
      "market-id": 35068022032700002,
@@ -554,6 +565,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:38.325Z",
      "event-id": 35067934936600002,
      "id": 35068022036900002,
      "market-id": 35068022032700002,
@@ -575,6 +587,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:12:53.347Z",
      "event-id": 35067934936600002,
      "id": 35068022037101002,
      "market-id": 35068022032700002,
@@ -586,6 +599,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:04:13.828Z",
      "event-id": 35067934936600002,
      "id": 35068022037301002,
      "market-id": 35068022032700002,
@@ -607,6 +621,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:13:16.255Z",
      "event-id": 35067934936600002,
      "id": 35068022037501002,
      "market-id": 35068022032700002,
@@ -628,6 +643,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:13:33.047Z",
      "event-id": 35067934936600002,
      "id": 35068022037701002,
      "market-id": 35068022032700002,
@@ -649,6 +665,7 @@
        "exchange-type": "back-lay"
       }
      ],
+     "last-price-update-time": "2026-12-12T20:13:46.979Z",
      "event-id": 35067934936600002,
      "id": 35068022037901002,
      "market-id": 35068022032700002,
@@ -660,6 +677,7 @@
     {
      "withdrawn": false,
      "prices": [],
+     "last-price-update-time": "2026-12-13T14:04:13.545Z",
      "event-id": 35067934936600002,
      "id": 35068022038101002,
      "market-id": 35068022032700002,
@@ -1020,6 +1038,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T07:23:51+00:00",
+ "finished_utc": "2026-12-15T07:53:52+00:00",
  "refresh_status": "published"
 }
