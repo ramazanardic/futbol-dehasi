@@ -173,3 +173,26 @@ def test_pick_ranks_and_filters_before_display_rounding():
     p = {"MS 1": 0.74999}
     picks = select_picks(p, {"MS 1": 2.0})
     assert [x.market for x in picks["degerli"]] == ["MS 1"]
+
+def test_selection_threshold_depends_on_market_not_engine():
+    from quantfoot.models.kapanis_motoru import select_picks
+
+    probs = {"2.5 Üst": 0.8, "Korner 9.5 Üst": 0.8, "İY 0.5 Üst": 0.8,
+             "2Y 1": 0.8, "Ev İY 1.5 Alt": 0.8, "İki Yarıda KG Var": 0.8,
+             "İY/MS 1/1": 0.8, "1X": 0.8}
+    near = {market: 1.30 for market in probs}  # %4 avantaj
+    value = select_picks(probs, near)["degerli"]
+    assert {pick.market for pick in value} == {"2.5 Üst", "Korner 9.5 Üst"}
+
+    above = {market: 1.32 for market in probs}  # %5,6 avantaj
+    value = select_picks(probs, above)["degerli"]
+    assert {pick.market for pick in value} == set(probs) - {"1X"}
+
+
+def test_shared_selector_keeps_common_limits():
+    from quantfoot.models.kapanis_motoru import select_picks
+
+    assert not select_picks({"MS 1": .90}, {"MS 1": 1.24})["degerli"]
+    assert not select_picks({"MS 1": .75}, {"MS 1": 2.0}, max_edge=.9)["degerli"]
+    assert not select_picks({"İY 1": .8}, {"İY 1": 1.3}, min_edge=0)["degerli"]
+    assert not select_picks({"Kart 4.5 Üst": .8}, {})["degerli"]

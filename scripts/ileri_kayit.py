@@ -225,7 +225,6 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
     from quantfoot.evaluation.ileri_piyasa import verified_at
     from quantfoot.evaluation.kor_pazar import forecasts as broad_forecasts
     from quantfoot.markets import nesine_deger as nd
-    from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import select_picks
 
     refs = []
@@ -375,8 +374,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         chosen = ([("en_guvenli", picks["en_guvenli"])] if picks["en_guvenli"] else [])
         chosen += [("motor_deger", p) for p in picks["degerli"]]
         if yari_offered:
-            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS,
-                                                                min_edge=ym.YARI_MIN_EDGE)["degerli"]]
+            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS)["degerli"]]
         for tur, p in chosen:
             sel = IK.norm_market(p.market)
             if (rec["id"], tur, sel) in have_pick:
