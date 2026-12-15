@@ -174,6 +174,11 @@ LEAGUES = {
 ALIASES = {
     "DEN": {"Nordsjælland": "Nordsjaelland"},
     "E0": {"Hull City": "Hull"},
+    # SPFL first-team fixture names; do not relax matching for other leagues.
+    "SC1": {"G. Morton": "Morton"},
+    "SC3": {"Spartans Edinburgh": "Spartans"},
+    # The PSL / club publish the senior side as Durban City.
+    "espn/rsa.1": {"Durban City 2024": "Durban City"},
     "SP1": {"Espanyol": "Espanol", "Celta Vigo": "Celta"},
     "SP2": {"C. Dep. Eldense": "Eldense"},
     "P1": {"Braga": "Sp Braga"},
