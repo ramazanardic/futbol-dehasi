@@ -1,9 +1,9 @@
 import csv
 import gzip
 
-from scripts import arsiv_2526_2627_tamamla as archive
-from scripts import arsiv_ek_kaynak as extra
-from scripts import arsiv_espn_tara as espn
+import arsiv_2526_2627_tamamla as archive
+import arsiv_ek_kaynak as extra
+import arsiv_espn_tara as espn
 from quantfoot.data.elo_context import advance_local_elo
 
 
