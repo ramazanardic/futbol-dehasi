@@ -216,6 +216,42 @@
         }
       ]
     },
-    "limits": "The two schedules are from the archive provider, not a second source. The three missing scores separately agree with official league results. The cause and precise first appearance of the archive gap are unknown. No training rows or forecasts were changed."
+    "limits": "The two schedules are from the archive provider, not a second source. The three missing scores separately agree with official league results. The cause and precise first appearance of the archive gap are unknown. No training rows or forecasts were changed.",
+    "read_only_day_diagnostic": {
+      "verified_utc": "2026-12-16T16:06:26+00:00",
+      "official_kickoff_source": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf#page=6",
+      "official_fixture_numbers": [
+        113,
+        116,
+        117
+      ],
+      "result": {
+        "day_status": "verified_archive_gap",
+        "counts": {
+          "missing_archive_result": 3
+        },
+        "fixtures": [
+          {
+            "home": "Al Hazem",
+            "away": "Al Nassr",
+            "kickoff_utc": "2026-11-28T12:15:00+00:00",
+            "status": "missing_archive_result"
+          },
+          {
+            "home": "Al Ettifaq",
+            "away": "Al Hilal",
+            "kickoff_utc": "2026-11-28T14:20:00+00:00",
+            "status": "missing_archive_result"
+          },
+          {
+            "home": "Al Ahli",
+            "away": "Al Taawoun",
+            "kickoff_utc": "2026-11-28T17:30:00+00:00",
+            "status": "missing_archive_result"
+          }
+        ]
+      },
+      "action": "Report only; no score or forecast added to production."
+    }
   }
 }
