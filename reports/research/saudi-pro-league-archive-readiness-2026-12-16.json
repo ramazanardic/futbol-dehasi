@@ -124,5 +124,98 @@
     "production_ledger_written": false,
     "accuracy_claim": false
   },
-  "limits": "Only one verified fixture was evaluated. This establishes workable input coverage, not accuracy, settlement, or eligibility for live use."
+  "limits": "Only one verified fixture was evaluated. This establishes workable input coverage, not accuracy, settlement, or eligibility for live use.",
+  "two_team_season_reconciliation": {
+    "documented_utc": "2026-12-16T16:02:45+00:00",
+    "scope": "2026/27 Saudi Pro League; completed matches strictly before the 16 December target day",
+    "teams": {
+      "Al Fayha": {
+        "espn_team_id": "21827",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21827/schedule?season=2026",
+        "espn_prior_ft": 15,
+        "archive_exact_date_ordered_teams_ft_agreement": 15,
+        "verified_event_ids_in_archive": [
+          "401900856",
+          "401900868",
+          "401900870",
+          "401900884",
+          "401900891",
+          "401900897",
+          "401900902",
+          "401900911",
+          "401900918",
+          "401900360",
+          "401900374",
+          "401900383",
+          "401900389",
+          "401900401",
+          "401900407"
+        ],
+        "espn_event_ids_missing_from_archive": []
+      },
+      "Al Nassr": {
+        "espn_team_id": "817",
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/817/schedule?season=2026",
+        "espn_prior_ft": 15,
+        "archive_exact_date_ordered_teams_ft_agreement": 14,
+        "verified_event_ids_in_archive": [
+          "401900858",
+          "401900441",
+          "401900905",
+          "401900881",
+          "401900444",
+          "401900446",
+          "401900907",
+          "401900921",
+          "401900357",
+          "401900366",
+          "401900381",
+          "401900388",
+          "401900400",
+          "401900402"
+        ],
+        "espn_event_ids_missing_from_archive": [
+          "401900442"
+        ]
+      }
+    },
+    "missing_archive_day": {
+      "date": "2026-11-28",
+      "espn_scoreboard": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261128&limit=200",
+      "official_matchweek_results": "https://www.spl.com.sa/en/awards/2026-27-rsl-man-of-the-match-winners",
+      "matches": [
+        {
+          "espn_event_id": "401900442",
+          "kickoff_utc": "2026-11-28T12:15Z",
+          "home": "Al Hazem",
+          "away": "Al Nassr",
+          "ft": [
+            0,
+            1
+          ]
+        },
+        {
+          "espn_event_id": "401900875",
+          "kickoff_utc": "2026-11-28T14:20Z",
+          "home": "Al Ettifaq",
+          "away": "Al Hilal",
+          "ft": [
+            1,
+            3
+          ]
+        },
+        {
+          "espn_event_id": "401900876",
+          "kickoff_utc": "2026-11-28T17:30Z",
+          "home": "Al Ahli",
+          "away": "Al Taawoun",
+          "ft": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    "limits": "The two schedules are from the archive provider, not a second source. The three missing scores separately agree with official league results. The cause and precise first appearance of the archive gap are unknown. No training rows or forecasts were changed."
+  }
 }
