@@ -67,3 +67,21 @@ def test_late_conflicting_score_cannot_block_earlier_cutoff():
                 dict(common, id=two, ft=[0, 1], kayit_utc="2026-12-16T18:11:00Z")]
     result = audit(rows, proof, results=evidence, as_of="2026-12-16T18:10:00Z")
     assert result["reviewed_results"][one] == {"status": "one_record_only", "score": None}
+
+
+@pytest.mark.parametrize("overrides", [
+    {"espn_ev": "Al Nassr", "espn_dep": "Al Fayha"},
+    {"espn_event": "67890"},
+    {"espn_kickoff_utc": "2026-12-16T16:01:00Z"},
+    {"kickoff_utc": "2026-12-16T16:01:00Z"},
+])
+def test_equal_scores_do_not_resolve_provider_identity_mismatch(overrides):
+    proof, rows = fixture()
+    one, two = proof["confirmed_duplicate_id_examples"][0]["fixture_rows"]
+    common = {"kickoff_utc": "2026-12-16T16:00:00Z", "espn_kickoff_utc": "2026-12-16T16:00:00Z",
+              "kayit_utc": "2026-12-16T18:00:00Z", "espn_event": "12345", "durum": "FT", "ft": [1, 0],
+              "espn_ev": "Al Fayha", "espn_dep": "Al Nassr"}
+    a, b = dict(common, id=one), dict(common, id=two)
+    b.update(overrides)
+    out = audit(rows, proof, results=[a, b], as_of="2026-12-16T18:10:00Z")
+    assert out["reviewed_results"][one] == {"status": "provider_identity_conflict", "score": None}

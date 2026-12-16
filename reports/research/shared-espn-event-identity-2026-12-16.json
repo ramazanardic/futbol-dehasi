@@ -1,0 +1,158 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "ledger_snapshot": "bc70c35d19adf457b2421cde27a34017c9d4ca39",
+  "batch_observed_by_utc": "2026-12-16T15:17:48+00:00",
+  "counts": {
+    "shared_espn_events": 12,
+    "same_returned_event_kickoff_and_ordered_teams": 12,
+    "mismatches": 0,
+    "canonical_verified_results": 647
+  },
+  "limitation": "Current provider evidence confirms identity only; it does not establish what the provider returned at original recording. No scores or prior results were rewritten.",
+  "events": [
+    {
+      "espn_event_id": "401876671",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401876671",
+      "kickoff_utc": "2026-12-11T19:00:00+00:00",
+      "home": "Stade Laval",
+      "away": "Dunkerque",
+      "ledger_ids": [
+        "202612111900-laval-dunkerque",
+        "202612111900-stade-lavallois-usl-dunkerque"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401885029",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401885029",
+      "kickoff_utc": "2026-12-12T12:00:00+00:00",
+      "home": "Hertha Berlin",
+      "away": "SV Darmstadt 98",
+      "ledger_ids": [
+        "202612121200-hertha-berlin-darmstadt",
+        "202612121200-hertha-bsc-sv-darmstadt-98"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401880093",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401880093",
+      "kickoff_utc": "2026-12-12T12:30:00+00:00",
+      "home": "Queens Park Rangers",
+      "away": "Watford",
+      "ledger_ids": [
+        "202612121230-qpr-watford",
+        "202612121230-queens-park-rangers-watford"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401878510",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401878510",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "home": "Ayr United",
+      "away": "Livingston",
+      "ledger_ids": [
+        "202612121500-ayr-livingston",
+        "202612121500-ayr-united-livingston"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401884705",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401884705",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "ledger_ids": [
+        "202612121730-borussia-monchengladbach-eintracht-frankfurt",
+        "202612121730-m-gladbach-ein-frankfurt"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401938810",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401938810",
+      "kickoff_utc": "2026-12-13T02:00:00+00:00",
+      "home": "Vancouver Whitecaps",
+      "away": "St. Louis CITY SC",
+      "ledger_ids": [
+        "202612130200-vancouver-whitecaps-saint-louis-city-sc",
+        "202612130200-vancouver-whitecaps-st-louis"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401875514",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401875514",
+      "kickoff_utc": "2026-12-13T11:15:00+00:00",
+      "home": "PSV Eindhoven",
+      "away": "Telstar",
+      "ledger_ids": [
+        "202612131115-psv-eindhoven-sc-telstar",
+        "202612131115-psv-sc-telstar"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401883091",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401883091",
+      "kickoff_utc": "2026-12-13T13:00:00+00:00",
+      "home": "Eibar",
+      "away": "Sporting Gijón",
+      "ledger_ids": [
+        "202612131300-eibar-sp-gijon",
+        "202612131300-sd-eibar-real-sporting-de-gijon"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401874766",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401874766",
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "home": "Internazionale",
+      "away": "Torino",
+      "ledger_ids": [
+        "202612131400-inter-milan-torino",
+        "202612131400-internazionale-torino"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401875519",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401875519",
+      "kickoff_utc": "2026-12-13T15:45:00+00:00",
+      "home": "AZ Alkmaar",
+      "away": "NEC Nijmegen",
+      "ledger_ids": [
+        "202612131545-az-alkmaar-nec",
+        "202612131545-az-alkmaar-nec-nijmegen"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401876369",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401876369",
+      "kickoff_utc": "2026-12-13T16:15:00+00:00",
+      "home": "Stade Rennais",
+      "away": "AS Monaco",
+      "ledger_ids": [
+        "202612131615-rennes-as-monaco",
+        "202612131615-stade-rennais-as-monaco"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    },
+    {
+      "espn_event_id": "401878916",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=401878916",
+      "kickoff_utc": "2026-12-13T17:30:00+00:00",
+      "home": "KV Mechelen",
+      "away": "Union St.-Gilloise",
+      "ledger_ids": [
+        "202612131730-kv-mechelen-union-saint-gilloise",
+        "202612131730-mechelen-st-gilloise"
+      ],
+      "provider_kickoff_missing_in_snapshot": true
+    }
+  ]
+}

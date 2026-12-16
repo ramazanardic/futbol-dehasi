@@ -4,12 +4,41 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from quantfoot.data.fixture_identity import fixture_key
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.fixture_time import fixture_time
 from quantfoot.evaluation import ileri_kayit as ik
 from quantfoot.evaluation.psl_archive_research import _utc
 
 
+def _provider_identity_conflict(ids, results, predictions):
+    event_ids = defaultdict(set)
+    source_pairs = defaultdict(set)
+    for mid in ids:
+        kickoff = _utc(predictions[mid]["kickoff_utc"])
+        for row in results.get(mid, ()):
+            if row.get("ft") is None:
+                continue
+            if _utc(row["kickoff_utc"]) != kickoff:
+                return True
+            for provider in ("espn_event", "livescore_event"):
+                if not row.get(provider):
+                    continue
+                event_ids[provider].add(str(row[provider]))
+                if provider == "espn_event":
+                    if "espn_kickoff_utc" in row and fixture_time(row["espn_kickoff_utc"]) != kickoff:
+                        return True
+                    names = {"home": row.get("espn_ev"), "away": row.get("espn_dep")}
+                else:
+                    names = row.get("kaynak_takimlar") or {}
+                if isinstance(names, dict) and (pair := fixture_key(names)):
+                    source_pairs[provider].add(pair)
+    return any(len(values) > 1 for values in (*event_ids.values(), *source_pairs.values()))
+
+
 def _reviewed_result_status(ids, results, predictions):
+    if _provider_identity_conflict(ids, results, predictions):
+        return {"status": "provider_identity_conflict", "score": None}
     # Validate each row on its original ID. The normal ledger intentionally
     # drops a shared event across IDs; that must not hide disagreement here.
     scores = {}
@@ -52,8 +81,8 @@ def audit(predictions, proof, *, as_of, results=()):
         if mid not in selected or excluded(row):
             continue
         try:
-            if (_utc(row["kayit_utc"]) <= cutoff
-                    and _utc(selected[mid]["kickoff_utc"]) == _utc(row["kickoff_utc"])):
+            if _utc(row["kayit_utc"]) <= cutoff:
+                _utc(row["kickoff_utc"])
                 known = ik.result_known_at(row)
                 if known is not None and known <= cutoff:
                     observed_results[mid].append(row)
