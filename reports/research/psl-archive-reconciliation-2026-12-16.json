@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "purpose": "research_only_not_an_engine_input",
+  "observed_utc": "2026-12-16T14:04:30Z",
+  "competition": "Betway Premiership",
+  "season": "2026/27",
+  "frozen_archive_commit": "57d9d16d0d06a6368aaca6edd812e14c1ee7343f",
+  "frozen_archive_blob": "b32f59ffb9c96d7f20b23f611554e47946ff2e7a",
+  "official_results": "https://psl.co.za/matchcentre?type=results",
+  "counts": {
+    "official_unique": 93,
+    "existing_matching": 86,
+    "missing_in_frozen_archive": 7,
+    "score_conflicts": 0
+  },
+  "missing": [
+    {
+      "date": "2026-11-28",
+      "home": "Kruger United",
+      "away": "Mamelodi Sundowns",
+      "ft": [
+        1,
+        5
+      ],
+      "event_id": "2674063",
+      "source": "https://psl.co.za/matchcentre/detail/2674063-kruger-united-vs-mamelodi-sundowns"
+    },
+    {
+      "date": "2026-11-28",
+      "home": "Chippa United",
+      "away": "Kaizer Chiefs",
+      "ft": [
+        1,
+        0
+      ],
+      "event_id": "2674061",
+      "source": "https://psl.co.za/matchcentre/detail/2674061-chippa-united-vs-kaizer-chiefs"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Chippa United",
+      "away": "AmaZulu FC",
+      "ft": [
+        0,
+        1
+      ],
+      "event_id": "2674074",
+      "source": "https://psl.co.za/matchcentre/detail/2674074-chippa-united-vs-amazulu-fc"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Durban City",
+      "away": "Marumo Gallants",
+      "ft": [
+        0,
+        2
+      ],
+      "event_id": "2674079",
+      "source": "https://psl.co.za/matchcentre/detail/2674079-durban-city-vs-marumo-gallants"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Kaizer Chiefs",
+      "away": "TS Galaxy",
+      "ft": [
+        1,
+        1
+      ],
+      "event_id": "2674080",
+      "source": "https://psl.co.za/matchcentre/detail/2674080-kaizer-chiefs-vs-ts-galaxy"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Kruger United",
+      "away": "Siwelele",
+      "ft": [
+        1,
+        1
+      ],
+      "event_id": "2674075",
+      "source": "https://psl.co.za/matchcentre/detail/2674075-kruger-united-vs-siwelele"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Stellenbosch FC",
+      "away": "Milford FC",
+      "ft": [
+        0,
+        0
+      ],
+      "event_id": "2674078",
+      "source": "https://psl.co.za/matchcentre/detail/2674078-stellenbosch-fc-vs-milford-fc"
+    }
+  ]
+}
