@@ -56,3 +56,26 @@ def test_valid_direct_totals_can_be_compared_without_three_way_poly_quote():
     [row] = trial.freeze([fixture], [ref], [poly], NOW)
     assert set(row["markets"]) == {"2.5"}
     assert row["markets"]["2.5"]["base"] != row["markets"]["2.5"]["price"]
+
+
+def test_liquidity_arm_scales_poly_weight_and_shallow_market_has_none():
+    fixture, ref, poly = inputs()
+    # Sığ piyasa (hacim taban kapının altında): likidite kolu yok, sabit kollar sürer.
+    [shallow] = trial.freeze([fixture], [ref], [poly], NOW)
+    assert "liquidity" not in shallow["markets"]["1X2"]
+    assert shallow["akilli_para"]["likidite_agirligi"] == 0.0
+    deep_sides = {side: {"bid_usd": 40_000, "ask_usd": 40_000} for side in ("HOME", "DRAW", "AWAY")}
+    deep = {**poly, "x12_spread": .01,
+            "polymarket_meta": {**poly["polymarket_meta"], "volume_usd": 400_000, "side_depth": deep_sides,
+                                "steam": {"DRAW": {"delta_24h": .03, "delta_6h": .02, "delta_1h": .01}}}}
+    [row] = trial.freeze([fixture], [ref], [deep], NOW)
+    arms = row["markets"]["1X2"]
+    assert row["version"] == "poly-price-flow-v2"
+    assert trial.POLY_WEIGHT < arms["liquidity_weight"] <= trial.POLY_WEIGHT_MAX
+    base, price, liq = arms["base"], arms["price"], arms["liquidity"]
+    assert abs(liq[0] - base[0]) > abs(price[0] - base[0])  # derin piyasada Polymarket'e daha çok ağırlık
+    assert row["akilli_para"]["momentum"]["DRAW"]["tutarli"] is True
+    assert row["akilli_para"]["sapma"]["poly_keskin"]["HOME"] < 0
+    grade = trial.summary({"a": row}, [fixture], [{"id": "a", "kickoff_utc": KO, "ft": [2, 0],
+                                                   "kayit_utc": "2026-12-16T22:00Z"}])
+    assert grade["1X2 + likidite"]["liquidity"]["n"] == 1

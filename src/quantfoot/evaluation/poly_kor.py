@@ -8,6 +8,7 @@ from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_time import fixture_time
 from quantfoot.data.sharp_sources import checked_reference
 from quantfoot.evaluation import ileri_kayit as ik
+from quantfoot.markets.akilli_para import capraz_sapma, likidite_agirligi, momentum
 from quantfoot.markets.nesine_deger import devig_power, source_rank
 from quantfoot.markets.selection_policy import valid_market_odds
 from quantfoot.models.kapanis_motoru import predict_from_odds
@@ -15,6 +16,9 @@ from quantfoot.models.kapanis_motoru import predict_from_odds
 OUTCOMES = ("MS 1", "MS X", "MS 2")
 SIDES = ("HOME", "DRAW", "AWAY")
 POLY_WEIGHT = .2
+# Deney kolu (poly-price-flow-v2): Polymarket ağırlığı likidite ağırlığıyla ölçeklenir (akilli_para.likidite_agirligi).
+# Likidite ağırlığı 0,5 olan piyasada sabit kolla aynıdır (0,2); en derin piyasada en çok 0,4, sığ piyasada 0.
+POLY_WEIGHT_MAX = 2 * POLY_WEIGHT
 MAX_AGE = dt.timedelta(minutes=45)
 MIN_LEAD = dt.timedelta(minutes=30)
 
@@ -37,8 +41,8 @@ def _totals(row):
     return ou[1] if isinstance(ou, (list, tuple)) and len(ou) == 2 and ou[0] == 2.5 and valid_market_odds(ou[1], 2) else None
 
 
-def _mix(a, b):
-    return [(1-POLY_WEIGHT)*x + POLY_WEIGHT*y for x, y in zip(a, b)]
+def _mix(a, b, w=POLY_WEIGHT):
+    return [(1-w)*x + w*y for x, y in zip(a, b, strict=True)]
 
 
 def _flow(price, meta):
@@ -101,13 +105,21 @@ def freeze(predictions, baseline_refs, poly_refs, now):
                and (r["x12"], r.get("ou")) != (ref["x12"], ref.get("ou")) for ts,r in ranked[1:]):
             continue
         a = predict_from_odds(ref["x12"], _totals(ref))
-        arms = {}
+        arms, signal = {}, None
         if (valid_market_odds(pm.get("x12"), 3) and _n(pm.get("x12_spread"), 0, .035)
                 and all(_depth(depths.get(side)) for side in SIDES)):
             b = predict_from_odds(pm["x12"])
             pa, pb = ([a[o] for o in OUTCOMES], [b[o] for o in OUTCOMES])
             blended = _mix(pa, pb)
             arms["1X2"] = {"base": pa, "price": blended}
+            depth = sum(float((depths.get(side) or {}).get(k) or 0) for side in SIDES for k in ("bid_usd", "ask_usd"))
+            weight = likidite_agirligi(pm.get("x12_spread"), depth, meta.get("volume_usd"))
+            if weight > 0:
+                arms["1X2"]["liquidity"] = _mix(pa, pb, POLY_WEIGHT_MAX * weight)
+                arms["1X2"]["liquidity_weight"] = round(POLY_WEIGHT_MAX * weight, 4)
+            # Çapraz sapma (Polymarket - keskin, puan) ve 24/6/1 saat momentumu: ölçüm için kayda yazılır.
+            signal = {"likidite_agirligi": weight, "sapma": capraz_sapma(pb, pa, None, spread=pm.get("x12_spread")),
+                      "momentum": {side: momentum((meta.get("steam") or {}).get(side)) for side in SIDES}}
             if (flow := _flow(blended, meta)) is not None:
                 arms["1X2"]["flow"] = flow
         if (_totals(ref) and (poly_totals := _totals(pm)) and _n(pm.get("ou_spread"), 0, .035)
@@ -121,7 +133,8 @@ def freeze(predictions, baseline_refs, poly_refs, now):
                     "base_observed_utc": ik.iso(base_time), "poly_observed_utc": ik.iso(pm_time),
                     "base_source": ref["source"], "poly_url": meta.get("url"),
                     "poly_spread": pm.get("x12_spread"), "poly_ou_spread": pm.get("ou_spread"), "poly_liquidity_usd": meta["liquidity_usd"],
-                    "version": "poly-price-flow-v1", "markets": arms})
+                    "version": "poly-price-flow-v2", "markets": arms,
+                    **({"akilli_para": signal} if signal else {})})
     return out
 
 
@@ -130,6 +143,7 @@ def summary(rows, predictions, results):
     scores = {m: {a: ik.Score() for a in arms} for m,arms in (
         ("1X2", ("base", "price")), ("MS X", ("base", "price")),
         ("1X2 + akış", ("base", "price", "flow")), ("MS X + akış", ("base", "price", "flow")),
+        ("1X2 + likidite", ("base", "price", "liquidity")),
         ("2.5", ("base", "price")),
     )}
     fixtures = ik.prematch(predictions)
@@ -150,10 +164,12 @@ def summary(rows, predictions, results):
             ("MS X", "1X2", int(r["ft"][0] != r["ft"][1]), True),
             ("1X2 + akış", "1X2", ik._index(OUTCOMES,r["ft"],None), False),
             ("MS X + akış", "1X2", int(r["ft"][0] != r["ft"][1]), True),
+            ("1X2 + likidite", "1X2", ik._index(OUTCOMES,r["ft"],None), False),
             ("2.5", "2.5", int(sum(r["ft"]) <= 2), False),
         ):
             arms = market.get(family) or {}
-            expected = ("base","price","flow") if label.endswith("akış") else ("base","price")
+            expected = (("base","price","flow") if label.endswith("akış")
+                        else ("base","price","liquidity") if label.endswith("likidite") else ("base","price"))
             size = 3 if family=="1X2" else 2
             if idx is None or not all(isinstance(arms.get(a),list) and len(arms[a])==size
                                      and all(_n(p,0,1) for p in arms[a])

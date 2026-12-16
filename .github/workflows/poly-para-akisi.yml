@@ -68,6 +68,9 @@ jobs:
       - name: Maç önü Polymarket karşılaştırması
         continue-on-error: true
         run: python scripts/poly_kor.py
+      - name: Sezon motivasyonu (Polymarket uzun vade, 6 saatte bir)
+        continue-on-error: true
+        run: python scripts/poly_motivasyon.py
       - name: Durum Kaydı
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         run: |

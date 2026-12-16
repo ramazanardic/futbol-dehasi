@@ -40,12 +40,14 @@ def main():
              "Akış grubunda üç kol aynı maçlarda kıyaslanır. İşaret yalnız aynı 1X2 tarafındaki "
              "büyük YES işlemleri ve aynı yönlü taze fiyat hareketinden gelir; tüm para akışı değildir.",
              "2,5 golde yönlü işlem kanıtı kullanılmadığı için sadece fiyat kıyaslanır. "
+             "Likidite kolu (v2): Polymarket ağırlığı spread, derinlik ve hacimden gelen likidite ağırlığıyla "
+             "ölçeklenir (en çok %40, sığ piyasada 0); yalnız v2 kayıtlarında vardır.",
              "Düşük log-loss daha iyi; küçük örneklemle üstünlük veya kâr çıkarılmaz.", "",
-             "| Pazar | Maç | Mevcut | + Poly fiyatı | + Akış |",
-             "|---|---:|---:|---:|---:|"]
+             "| Pazar | Maç | Mevcut | + Poly fiyatı | + Akış | + Likidite |",
+             "|---|---:|---:|---:|---:|---:|"]
     for market, item in scored.items():
         cells = [f"{item[col]['logloss']:.5f}" if item.get(col, {}).get("n") else "-"
-                 for col in ("base", "price", "flow")]
+                 for col in ("base", "price", "flow", "liquidity")]
         lines.append(f"| {market} | {item['base']['n']} | {' | '.join(cells)} |")
     (OUT / "kor_rapor.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
     print(f"Polymarket karşılaştırması: {len(refs)} referans, {len(fresh)} yeni eşleşme.")
