@@ -646,6 +646,35 @@ def _seen_after(row: Mapping[str, Any], pick_utc: Any, selection: str) -> bool:
         return False
 
 
+def pick_matches_fixture(pick: Mapping[str, Any], kickoff: Any) -> bool:
+    """Respect explicit source clocks; do not invent missing proof for historical rows."""
+    from quantfoot.data.fixture_time import fixture_time
+
+    ko = fixture_time(kickoff)
+    stamp = fixture_time(pick.get("kayit_utc"))
+    if ko is None or stamp is None or stamp >= ko:
+        return False
+    for key in ("kickoff_utc", "bulten_kickoff_utc", "model_kickoff_utc", "gol_kickoff_utc"):
+        if key in pick and fixture_time(pick[key]) != ko:
+            return False
+    for key in ("referans_utc", "gol_referans_utc", "bulten_gozlem_utc"):
+        if pick.get(key) is not None:
+            observed = fixture_time(pick[key])
+            if observed is None or observed > stamp:
+                return False
+    if "keskin_kanit" in pick:
+        refs = pick["keskin_kanit"]
+        if not isinstance(refs, list) or not refs:
+            return False
+        for ref in refs:
+            if not isinstance(ref, Mapping) or fixture_time(ref.get("ko")) != ko:
+                return False
+            observed = fixture_time(ref.get("t"))
+            if observed is None or observed > stamp:
+                return False
+    return True
+
+
 def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dict],
                  fiyatlar: list[dict]) -> list[dict[str, Any]]:
     """Her seçim (aynı maç-tür-seçim için ilk kayıt) + sonuç + kapanışa göre CLV + 1 birim kâr/zarar."""
@@ -657,9 +686,8 @@ def settle_picks(secimler: list[dict], tahminler: list[dict], sonuclar: list[dic
     eligible = []
     for p in secimler:
         try:
-            stamp = utc(p["kayit_utc"])
-            if stamp < utc(first_t[p["id"]]["kickoff_utc"]):
-                eligible.append((stamp, p))
+            if pick_matches_fixture(p, first_t[p["id"]]["kickoff_utc"]):
+                eligible.append((utc(p["kayit_utc"]), p))
         except (KeyError, TypeError, ValueError):
             continue
     for _, p in sorted(eligible, key=lambda item: item[0]):

@@ -753,3 +753,25 @@ def test_result_ignores_score_when_summary_conflicts_with_scoreboard_kickoff(tmp
     now = T0 + dt.timedelta(hours=12)
     assert S.sonuc(ledger, now, day_events=_events, clock=lambda: now,
                    fetch_event=lambda _: _espn(kickoff_iso="2026-12-12T17:15:00Z"))["sonuc"] == 0
+
+
+def test_settlement_rejects_wrong_fixture_or_future_input_before_dedup():
+    t = {"id": "m", "kickoff_utc": KO, "kayit_utc": IK.iso(T0)}
+    pick = {**t, "tur": "deger", "secim": "MS 1", "oran": 2.0}
+    for wrong in ({"kickoff_utc": "2026-12-12T16:45Z"}, {"bulten_kickoff_utc": "2026-12-12T17:15Z"},
+                  {"model_kickoff_utc": "2026-12-12T16:45Z"}, {"referans_utc": "2026-12-12T08:01Z"},
+                  {"gol_referans_utc": "2026-12-12T08:01Z"}, {"bulten_gozlem_utc": "2026-12-12T08:01Z"},
+                  {"keskin_kanit": [{"t": IK.iso(T0), "ko": "2026-12-12T16:45Z"}]}):
+        [settled] = IK.settle_picks([{**pick, **wrong}, {**pick, "oran": 2.1}], [t], [], [])
+        assert settled["oran"] == 2.1, wrong
+
+
+def test_daily_pick_persists_billboard_and_model_kickoff(tmp_path):
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, _bulten(), bulten_gozlem=T0)
+    picks = led.read("secimler")
+    assert picks
+    for pick in picks:
+        assert IK.utc(pick["bulten_kickoff_utc"]) == IK.utc(KO)
+        assert IK.utc(pick["model_kickoff_utc"]) == IK.utc(KO)
+        assert IK.utc(pick["bulten_gozlem_utc"]) == T0

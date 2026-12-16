@@ -143,3 +143,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - İleri defter sonucu için ESPN adayları tahmindeki tam başlama saatiyle süzülür. Genel takım eşleştiricisinin 20 dakikalık toleransı burada kullanılmaz. ESPN özetinde farklı bir maç saati veya olay kimliği varsa sonuç reddedilir. Yeni ESPN satırı sağlayıcı saatini ayrıca kaydeder; okuyucu bu açık kanıt tahmin saatine ters düşüyorsa sonucu ölçmez.
 - ESPN sonucu çekim turunun başlangıç saatine değil, yanıtın alındığı saate yazılır. Böylece o arada üretilen bir tahmin, sonucu önceden bilmiş sayılarak eğitilemez. Tekrar kullanılan yanıtın gözlem saati ileri alınmaz.
 - Sabit `9663b6a` arşivinde 273 kanonik ESPN sonucu önceki şemadaydı (ayrı sağlayıcı saati yok); geriye dönük olarak teyit edilmiş sayılmadı ve ham kayıtlar değiştirilmedi. Aynı defterde 645 mevcut tahmin–sonuç eşleşmesi değişmedi. Yeni kural dört regresyonla, kırmızıdan yeşile, doğrulandı.
+
+### Tur 21 — Nesine seçim ve uyarılarının ileri ölçüm kanıtı
+
+- Günlük seçim satırı Nesine bülteni, kullanılan model/referans ve varsa gol referansının gerçek maç saatini taşır. Bülten gözlem saati kanıt varsa eklenir. Alanlardan biri defterin başlama saatiyle çelişirse veya girdi seçim saatinden sonraysa seçim yazılmaz. Geçmişte kanıtı olmayan satırlara geriye dönük zaman eklenmedi.
+- Uyarının başarı defterine bağlanması için tekil tahmin ve tam maç saati gerekir. Uyarı satırında kullanılan referansların gözlem ve başlama saatleri saklanır; kanıt çelişirse uyarı kaydı kalır, başarı hesabına bağlanmaz. Bildirim tetikleri, eşikler ve gönderim yolları değişmedi.
+- Ölçüm reddedilen satırı tekilleştirmeden önce atar; böylece ilk çelişkili kayıt daha sonra geçerli kaydı engellemez. `d2ea7f4` sabit arşivinde 680 ölçüme uygun günlük seçim (581 sonuçlanmış) ve 1 henüz sonuçlanmamış bağlı uyarı değişmedi. Dört negatif regresyonda eski davranış üretildi ve düzeltildi.

@@ -125,13 +125,17 @@ def _ledger_id(row: dict, tahminler: list[dict]) -> str | None:
     import gunun_maclari as G
 
     m = {"home": row.get("home"), "away": row.get("away"), "kickoff_utc": row.get("kickoff_utc")}
-    for t in reversed(tahminler):
+    ko = NU._utc(row.get("kickoff_utc"))
+    if ko is None:
+        return None
+    matched = set()
+    for t in tahminler:
         try:
-            if G.same_match(m, t):
-                return t["id"]
+            if NU._utc(t.get("kickoff_utc")) == ko and G.same_match(m, t):
+                matched.add(t["id"])
         except (KeyError, TypeError, ValueError):
             continue
-    return None
+    return next(iter(matched)) if len(matched) == 1 else None
 
 
 def _gun_kullanilan(rows: list[dict]) -> dict[str, float]:
@@ -147,12 +151,20 @@ def _gun_kullanilan(rows: list[dict]) -> dict[str, float]:
 def kayit_satiri(row: dict, now: dt.datetime, mid: str | None, bildirim: list[str]) -> dict[str, Any]:
     ko = NU._utc(row.get("kickoff_utc"))
     satir: dict[str, Any] = {
-        "id": mid, "kickoff_utc": IK.iso(ko) if ko else row.get("kickoff_utc"), "kayit_utc": IK.iso(now),
+        "id": mid, "kickoff_utc": IK.iso(ko) if ko else row.get("kickoff_utc"), "kayit_utc": now.isoformat(),
         "tur": "uyari", "secim": IK.norm_market(row["selection"]), "oran": float(row["nesine_odds"]),
         "adil_p": row["fair_prob"], "ev": row["ev"], "keskin": row["sharp_source"], "lig_adi": row.get("league"),
         "nesine_kod": row.get("code"), "home": row.get("home"), "away": row.get("away"),
         "miktar_pay": row.get("miktar_pay"), "anahtar": NU.anahtar(row), "bildirim": bildirim,
     }
+    if row.get("sharp_fetched_utc") is not None:
+        satir["referans_utc"] = row["sharp_fetched_utc"]
+    if "sharp_evidence" in row:
+        satir["keskin_kanit"] = row["sharp_evidence"]
+    if row.get("bulten_gozlem_utc") is not None:
+        satir["bulten_gozlem_utc"] = row["bulten_gozlem_utc"]
+    if mid is not None and not IK.pick_matches_fixture(satir, satir["kickoff_utc"]):
+        satir["id"] = None  # Keep the alert audit row; never score unsupported evidence.
     if row.get("kaynak_kalite"):
         satir["kaynak_kalite"] = row["kaynak_kalite"]
     if "steam_delta" in row:
@@ -162,10 +174,11 @@ def kayit_satiri(row: dict, now: dt.datetime, mid: str | None, bildirim: list[st
 
 
 # ------------------------------------------------------------------------------------------------ tur
-def tur(args, now: dt.datetime) -> dict[str, Any]:
+def tur(args, now: dt.datetime, *, clock=None) -> dict[str, Any]:
     from quantfoot.evaluation.lig_karnesi import dislanan_ligler
 
     run: dict[str, Any] = {"kayit_utc": IK.iso(now)}
+    bulten_gozlem = None
     if args.bulten:
         bulten = nd.parse_prebulten(json.loads(Path(args.bulten).read_text(encoding="utf-8")))
         run["nesine_kaynak"] = "dosya"
@@ -173,6 +186,7 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
         try:
             bulten = nd.parse_prebulten(nd.fetch_prebulten())
             run["nesine_kaynak"] = "canlı"
+            bulten_gozlem = clock().isoformat() if clock is not None else None
         except RuntimeError as exc:
             # Bülten okunamadı: Ramazan'ın bilgisayarındaki sık kayıt (data/nesine_kayit) tazeyse onu kullan.
             yedek = NK.bulten(args.kayit_kok, now)
@@ -208,6 +222,7 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
         gun_kullanilan=_gun_kullanilan(onceki), haric=sent,
         coklu_kaynak_zorunlu=coklu_kaynak, onceki_refs=onceki_refs, ek_pazarlar=ek_pazarlar,
     )
+    decision = clock() if clock is not None else now
     run.update(nesine_mac=len(bulten), keskin=len(refs), aday=len(rows), dislanan_lig=sorted(dislanan))
 
     gh = None
@@ -252,8 +267,10 @@ def tur(args, now: dt.datetime) -> dict[str, Any]:
             except Exception as exc:  # noqa: BLE001
                 run.setdefault("hata", []).append(f"telegram: {type(exc).__name__}")
         if tahminler is None:
-            tahminler = ledger.read("tahminler")
-        yeni_satir.append(kayit_satiri(r, now, _ledger_id(r, tahminler), bildirim))
+            (tahminler,) = ledger.read_canonical("tahminler")
+        evidence = r.get("bulten_gozlem_utc") or bulten_gozlem
+        recorded = {**r, "bulten_gozlem_utc": evidence} if evidence is not None else r
+        yeni_satir.append(kayit_satiri(recorded, decision, _ledger_id(r, tahminler), bildirim))
     if yeni_satir:
         ledger.append("uyari", yeni_satir)
     run.update(yeni_uyari=len(new), kayit=len(yeni_satir))
@@ -294,7 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     now = IK.utc(args.simdi) if args.simdi else dt.datetime.now(dt.timezone.utc)
     try:
-        run = tur(args, now)
+        run = tur(args, now) if args.simdi else tur(args, now, clock=lambda: dt.datetime.now(dt.timezone.utc))
     except RuntimeError as exc:  # Nesine erişilemedi: bu tur atlanır, sonraki turda yeniden denenir
         print(json.dumps({"kayit_utc": IK.iso(now), "hata": str(exc)[:300]}, ensure_ascii=False))
         print(f"::error title=nesine-uyari::Nesine bülteni okunamadı: {str(exc)[:200]}")

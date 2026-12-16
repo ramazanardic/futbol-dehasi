@@ -523,7 +523,7 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
                              "kickoff_utc": m.get("kickoff_utc"), "selection": sel, "nesine_odds": o,
                              "fair_prob": round(p, 4), "fair_odds": round(1 / p, 3), "ev": round(ev, 4),
                              "sharp_source": ref.get("source"), "sharp_fetched_utc": ref.get("fetched_utc"),
-                             "sharp_age_h": round(age_h, 1) if age_h is not None else None})
+                             "sharp_kickoff_utc": ref.get("kickoff_utc"), "sharp_age_h": round(age_h, 1) if age_h is not None else None})
     rows.sort(key=lambda r: -r["ev"])
     from quantfoot.strategy.bahis_miktari import miktar_ekle
 

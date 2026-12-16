@@ -366,6 +366,8 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
                     or ev + 1e-12 < max(min_edge, ESIK_TEK_BORSA)):
                 continue
         row = {**r, "code": b.get("code")}
+        if b.get("gozlem_utc") is not None:
+            row["bulten_gozlem_utc"] = b["gozlem_utc"]
         key = anahtar(row)
         if (haric and key in haric) or key in seen_keys:
             continue
@@ -378,6 +380,7 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
             "sharp_source": " + ".join(sorted({s for _p, s, _ref in fairs})),
             "sharp_n": len({_provider(s) for _, s, _ in fairs}),
             "sharp_fetched_utc": worst_ref.get("fetched_utc"),
+            "sharp_evidence": [{"ko": ref.get("kickoff_utc"), "t": ref.get("fetched_utc")} for _, _, ref in fairs],
             "sharp_age_h": (now - _utc(worst_ref["fetched_utc"])).total_seconds() / 3600,
             "kaynak_kalite": kalite,
         }

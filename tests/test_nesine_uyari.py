@@ -357,3 +357,19 @@ def test_single_exchange_above_six_percent_keeps_strict_source_and_custom_floors
     assert not NU.adaylar(b, [_ref()], NOW, esik=0.08)
     assert not NU.adaylar(b, [_ref()], NOW, coklu_kaynak_zorunlu=True)
     assert not NU.adaylar(b, [{**_ref(), "x12_spread": 0.10}], NOW)
+
+
+def test_alert_ledger_link_needs_exact_unambiguous_kickoff():
+    b = {"home": "Galatasaray", "away": "Fenerbahce", "kickoff_utc": KO}
+    assert S._ledger_id(b, [{**b, "id": "old", "kickoff_utc": "2026-12-12T16:45:00Z"}]) is None
+    assert S._ledger_id(b, [{**b, "id": "current"}]) == "current"
+    assert S._ledger_id(b, [{**b, "id": "a"}, {**b, "id": "b"}]) is None
+
+
+def test_alert_ledger_keeps_reference_evidence():
+    b = {"home": "Galatasaray", "away": "Fenerbahce", "kickoff_utc": KO, "selection": "MS 1",
+         "nesine_odds": 2.3, "fair_prob": .48, "ev": .104, "sharp_source": "Pinnacle",
+         "sharp_fetched_utc": IK.iso(NOW), "sharp_evidence": [{"t": IK.iso(NOW), "ko": KO}]}
+    r = S.kayit_satiri(b, NOW, "m", [])
+    assert r["referans_utc"] == IK.iso(NOW)
+    assert r["keskin_kanit"] == b["sharp_evidence"]

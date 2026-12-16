@@ -332,6 +332,14 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         base = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, "nesine_kod": b.get("code"),
                 "lig_adi": b.get("league")}
         board_state = b.get("durum") or {}
+        pick_proof = {"bulten_kickoff_utc": b["kickoff_utc"], "model_kickoff_utc": IK.iso(ko)}
+        if b.get("gozlem_utc") is not None:
+            pick_proof["bulten_gozlem_utc"] = b["gozlem_utc"]
+        elif bulten_gozlem is not None:
+            pick_proof["bulten_gozlem_utc"] = bulten_gozlem.isoformat()
+        goal_ref = G.goal_ref(group, now) if prices["ou25"] is not None else None
+        if goal_ref is not None:
+            pick_proof["gol_kickoff_utc"] = goal_ref.get("kickoff_utc")
         # Lig karnesinin dışladığı ligde de değer seçimi kaydedilir (``lig_disi``): ölçüm sürer, lig düzelirse döner.
         disi = {"lig_disi": True} if dislanan and str(b.get("league") or "") in dislanan else {}
         base["referans_utc"] = prices["fetched_utc"]
@@ -341,7 +349,9 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             if (rec["id"], "deger", sel) in have_pick:
                 continue
             have_pick.add((rec["id"], "deger", sel))
-            new_s.append({**base, "tur": "deger", "secim": sel, "oran": float(v["nesine_odds"]),
+            new_s.append({**base, **{k: v for k, v in pick_proof.items() if k != "gol_kickoff_utc"},
+                          "model_kickoff_utc": v["sharp_kickoff_utc"], "gol_referans_utc": None,
+                          "tur": "deger", "secim": sel, "oran": float(v["nesine_odds"]),
                           "adil_p": v["fair_prob"], "ev": v["ev"], "keskin": v["sharp_source"],
                           "referans_utc": v["sharp_fetched_utc"], **disi})
         offered = {G.NESINE_TO_MOTOR[k]: v for k, v in (b.get("odds") or {}).items() if k in G.NESINE_TO_MOTOR}
@@ -388,7 +398,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             if (rec["id"], tur, sel) in have_pick:
                 continue
             have_pick.add((rec["id"], tur, sel))
-            new_s.append({**base, "tur": tur, "secim": sel, "oran": float(p.odds), "adil_p": p.probability,
+            new_s.append({**base, **pick_proof, "tur": tur, "secim": sel, "oran": float(p.odds), "adil_p": p.probability,
                           "ev": p.edge, "keskin": prices["kaynak"], "pas": tur == "en_guvenli"})
     if clock is not None:
         finished = clock()
@@ -418,6 +428,9 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             row.update(motor_p={}, adil_oran={}, ev={}, fiyat_eski=True)
     ledger.append("tahminler", new_t)
     ledger.append("fiyatlar", new_p)
+    captured = (finished if clock is not None else now).isoformat()
+    new_s = [{**row, "kayit_utc": captured} for row in new_s]
+    new_s = [row for row in new_s if IK.pick_matches_fixture(row, row["kickoff_utc"])]
     ledger.append("secimler", new_s)
     ledger.append("nesine", new_n)
     ledger.append("kor_pazar", new_broad, month_of=lambda r: IK.utc(r["kickoff_utc"]).astimezone(IK.TSI).date().isoformat())
