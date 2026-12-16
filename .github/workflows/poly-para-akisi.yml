@@ -42,7 +42,7 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - name: Install
-        run: pip install -c requirements-lock.txt requests numpy scipy
+        run: pip install -c requirements-lock.txt requests numpy scipy filelock
       - name: Para Akışı Tarama
         env:
           RADAR_OZET: ${{ inputs.ozet }}
