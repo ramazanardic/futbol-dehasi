@@ -21,10 +21,11 @@ def comparison(joined, pro):
         k = ik._index(KEYS, j.ft, j.ht)
         try:
             decision = max(ik.utc(t["kayit_utc"]), ik.utc(p["kayit_utc"]))
-            known = ik.utc(j.sonuc["kayit_utc"])
+            kickoff = ik.utc(t["kickoff_utc"])
+            known = ik.result_known_at(j.sonuc, kickoff=kickoff)
         except (KeyError, ValueError, TypeError):
             continue
-        if a and b and k is not None and decision < ik.utc(t["kickoff_utc"]) <= known:
+        if a and b and k is not None and known is not None and decision < kickoff:
             events.append((decision, t["id"], known, a, b, k))
     scores = {key: ik.Score() for key in ("Pro", "Kapanış", "Öğrenen karışım", "Log-Pool karışım")}
     wf_lp = WalkForwardLogPool(min_samples=20, kappa=150.0, max_pro_weight=0.35)

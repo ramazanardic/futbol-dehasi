@@ -147,3 +147,16 @@ def test_three_way_report_rejects_stale_inputs_and_uses_identical_cohort(tmp_pat
     valid = row["pazarlar"]["MS"]
     for bad in ({**valid, "ilk": []}, {**valid, "nesine": [1.1, -.1, 0]}, {**valid, "oranlar": [float("inf"), 2, 3]}):
         assert not m._three_way_valid("MS", bad)
+
+
+def test_late_halftime_is_not_available_for_earlier_meta_fit():
+    mixed = dict(ROW, motor_p={**ROW["motor_p"], "İY 1": .2, "İY X": .6, "İY 2": .2},
+                 oranlar={**ROW["oranlar"], "İY 1": 4, "İY X": 1.8, "İY 2": 4})
+    recovered = dict(FT, ht=[0, 0], ht_verified_utc="2026-12-17T10:00:00Z")
+    def fit(cutoff):
+        return m.train({"a": FIX}, [mixed], {"a": PRO}, {"a": recovered}, m.ik.utc(cutoff))
+    before = fit("2026-12-17T10:00:00Z")
+    assert set(before) == {("MS", True), ("MS", False)}
+    after = fit("2026-12-17T10:00:01Z")
+    assert len(after["İY", False]) == 1
+    assert all(after[key] == samples for key, samples in before.items())

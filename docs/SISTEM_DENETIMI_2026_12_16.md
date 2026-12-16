@@ -114,3 +114,8 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Kör testte iki motoru karşılaştıran tam skor tablosu artık iki tarafta da aynı maçta, aynı devrede, geçerli ilk üç skoru arar. İki ayrı maç kümesinin aynı sayıda kayda sahip olması ortak örneklem sayılmaz.
 - 49 devre teyidi sonrası aynı dondurulmuş tahminlerde 536 maçın 494'ü yerine 536'sının devresi ölçülebildi; bu kör test kümesinde 42 ek doğrulanmış devre var. Sabit referansla eşleşen İY X örneklemi 234 → 252, gerçekleşen 70 → 88. MS X ortak örneklemi 252, gerçekleşen 66; ikisi de değişmedi.
 - Tek başına Yarı Motoru İY tam skor ilk tercihi 110/448 → 143/490. Bu değişiklik yeni doğrulanmış sonuçların kapsama girmesidir, model iyileşmesi veya bahis getirisi değildir. İki modelin girdi olarak kullandığı fiyatlardan türetilen sabit referans, gerçek devre kotasyonu değildir.
+
+### Tur 16 — Meta eğitiminde devre kanıtının zamanı
+
+- Devreye bağlı pazarlar için öğrenme örneği ancak devre kanıtı karar anından önce biliniyorsa kullanılır. Sonradan doğrulanan devre, maç sonu skorunun eski kayıt saatine geri taşınmaz. Eksik/geçersiz devre kanıt saati eğitim için yeterli değildir.
+- Maç sonu kaydının ilk doğrulanmış saati çelişkisiz kopyalardan korunur. Pro/Kapanış 1X2 harmanı ve Meta'nın tam maç pazarları devre doğrulamasının saatini beklemez. Geçmiş kör skor tablosu ise bugün doğrulanabilen sonuçlarla eski, sabit tahminleri puanlamaya devam eder.

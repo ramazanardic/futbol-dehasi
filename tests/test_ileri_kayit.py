@@ -705,3 +705,18 @@ def test_seen_after_rejects_markets_without_an_observed_closing_price():
     assert IK._seen_after(row, pick, "MS 1")
     assert not IK._seen_after(row, pick, "2.5 Üst")
     assert not IK._seen_after(row, pick, "İY/MS 1/1")
+
+
+def test_late_halftime_evidence_does_not_delay_known_full_time():
+    early = dict(id="a", kickoff_utc=KO, kayit_utc="2026-12-12T22:00:00+00:00",
+                 ft=[1, 1], ht=None)
+    proof = dict(early, kayit_utc="2026-12-15T09:00:00+00:00", ht=[0, 0],
+                 ht_verified_utc="2026-12-15T10:00:00+00:00")
+    for rows in ([early, proof], [proof, early]):
+        result = IK.verified_results(rows)["a"]
+        assert result["ht"] == [0, 0]
+        assert IK.result_known_at(result) == IK.utc(early["kayit_utc"])
+        assert IK.result_known_at(result, needs_half=True) == IK.utc(proof["ht_verified_utc"])
+    assert IK.result_known_at(early, needs_half=True) is None
+    assert IK.result_known_at(dict(proof, ht_verified_utc="broken"), needs_half=True) is None
+    assert IK.result_known_at(dict(proof, ht_verified_utc="2026-01-01T00:00:00Z"), needs_half=True) is None

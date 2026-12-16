@@ -487,12 +487,30 @@ def prematch(rows):
     return first
 
 
+def result_known_at(row, *, needs_half=False, kickoff=None):
+    """Earliest proven availability for the score segment used by a causal learner."""
+    try:
+        ko = utc(row["kickoff_utc"]) if kickoff is None else kickoff
+        ft_seen = utc(row.get("ft_seen_utc", row.get("kayit_utc")))
+        if ft_seen <= ko:
+            return None
+        if not needs_half:
+            return ft_seen
+        if row.get("ht") is None:
+            return None
+        ht_seen = utc(row.get("ht_verified_utc", row.get("kayit_utc")))
+        return ht_seen if ht_seen >= ft_seen else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def verified_results(rows, predictions=None):
     """Exclude conflicting evidence regardless of input order. Keep the raw ledger intact."""
     from quantfoot.data.arsiv import espn_score_status
     from quantfoot.evaluation.espn_score_cache import safe_cached_espn_score
 
     valid, blocked = {}, set()
+    ft_seen = {}
     events = defaultdict(set)
 
     def score(v):
@@ -527,6 +545,9 @@ def verified_results(rows, predictions=None):
         for provider in ("espn_event", "livescore_event"):
             if row.get(provider):
                 events[provider, str(row[provider])].add(mid)
+        observed = result_known_at(row, kickoff=ko)
+        if observed is not None and (mid not in ft_seen or observed < ft_seen[mid]):
+            ft_seen[mid] = observed
         prev = valid.get(mid)
         if prev is not None:
             if (ko != utc(prev["kickoff_utc"]) or tuple(ft) != tuple(prev["ft"])
@@ -538,7 +559,15 @@ def verified_results(rows, predictions=None):
     for ids in events.values():
         if len(ids) > 1:
             blocked.update(ids)
-    return {mid: row for mid, row in valid.items() if mid not in blocked}
+    clean = {}
+    for mid, row in valid.items():
+        if mid in blocked:
+            continue
+        first_ft = ft_seen.get(mid)
+        if first_ft is not None and first_ft != result_known_at(row):
+            row = {**row, "ft_seen_utc": first_ft.isoformat()}
+        clean[mid] = row
+    return clean
 
 
 def join(tahminler: list[dict], sonuclar: list[dict], fiyatlar: list[dict]) -> list[Joined]:

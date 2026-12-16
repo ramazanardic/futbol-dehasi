@@ -8,6 +8,7 @@ from statistics import fmean
 
 from quantfoot.evaluation import ileri_kayit as ik
 from quantfoot.evaluation.ileri_piyasa import MARKETS, _values, verified_at
+from quantfoot.evaluation.settlement import needs_halftime_score
 from quantfoot.markets.selection_policy import MIN_ODDS
 
 VERSION = "meta-v1"
@@ -70,10 +71,13 @@ def snapshot(row, fixture, at):
     return out
 
 
-def _result(row, fixture, before):
+def _result(row, fixture, before, *, needs_half=False):
     try:
         ko = ik.utc(fixture["kickoff_utc"])
-        return (ik.utc(row["kickoff_utc"]) == ko and ko < ik.utc(row["kayit_utc"]) < before)
+        if ik.utc(row["kickoff_utc"]) != ko:
+            return False
+        known = ik.result_known_at(row, needs_half=needs_half, kickoff=ko)
+        return known is not None and known < before
     except (KeyError, TypeError, ValueError):
         return False
 
@@ -98,7 +102,10 @@ def train(fixtures, boards, pros, results, cutoff):
             continue
         ko = ik.utc(fixture["kickoff_utc"])
         for market, data in snapshot(row, fixture, at).items():
-            k = ik._index(MARKETS[market], result["ft"], result.get("ht"))
+            keys = MARKETS[market]
+            if any(needs_halftime_score(key) for key in keys) and not _result(result, fixture, cutoff, needs_half=True):
+                continue
+            k = ik._index(keys, result["ft"], result.get("ht"))
             if k is None:
                 continue
             pro = _pro(pros.get(mid, {}), ko, at) if market == "MS" else None
