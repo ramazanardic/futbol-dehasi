@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from quantfoot.data.fixture_scope import excluded, is_women_match
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import datetime as dt
 from datetime import datetime, timezone
 import io
@@ -112,6 +112,10 @@ class TeamMatchdayProfile:
     over25_rate: float
     btts_rate: float
     recent_form: str
+    xg_by_source: dict[str, dict[str, int | float]] = field(default_factory=dict)
+    corners_matches: int = 0
+    cards_matches: int = 0
+    total_cards_pg: float | None = None
 
 
 def validate_league_code(league_code: str) -> str:
@@ -236,14 +240,14 @@ def parse_results_csv(
                 "away_matches": 0,
                 "gf": 0,
                 "ga": 0,
-                "xg_f": [],
-                "xg_a": [],
+                "xg_by_source": {},
                 "shots_f": [],
                 "sot_f": [],
                 "corners_f": [],
                 "corners_a": [],
                 "yellow": [],
                 "red": [],
+                "total_cards": [],
                 "over25": 0,
                 "btts": 0,
                 "results": [],  # (date, 'W'|'D'|'L')
@@ -302,8 +306,10 @@ def parse_results_csv(
 
         if h_cor is not None and a_cor is not None:
             all_corners.append(float(h_cor + a_cor))
-        if h_yel is not None and a_yel is not None:
-            all_cards.append(float(h_yel + a_yel + (h_red or 0) + (a_red or 0)))
+        h_cards = h_yel + h_red if h_yel is not None and h_red is not None else None
+        a_cards = a_yel + a_red if a_yel is not None and a_red is not None else None
+        if h_cards is not None and a_cards is not None:
+            all_cards.append(float(h_cards + a_cards))
 
         hs = _slot(home)
         as_ = _slot(away)
@@ -333,11 +339,9 @@ def parse_results_csv(
             hs["results"].append((date_str, "D"))
             as_["results"].append((date_str, "D"))
 
-        if h_xg is not None and a_xg is not None:
-            hs["xg_f"].append(h_xg)
-            hs["xg_a"].append(a_xg)
-            as_["xg_f"].append(a_xg)
-            as_["xg_a"].append(h_xg)
+        if xg_source is not None and h_xg is not None and a_xg is not None:
+            hs["xg_by_source"].setdefault(xg_source, []).append((h_xg, a_xg, ft_h))
+            as_["xg_by_source"].setdefault(xg_source, []).append((a_xg, h_xg, ft_a))
         if h_shots is not None:
             hs["shots_f"].append(float(h_shots))
         if a_shots is not None:
@@ -359,6 +363,10 @@ def parse_results_csv(
             hs["red"].append(float(h_red))
         if a_red is not None:
             as_["red"].append(float(a_red))
+        if h_cards is not None:
+            hs["total_cards"].append(float(h_cards))
+        if a_cards is not None:
+            as_["total_cards"].append(float(a_cards))
 
     observations.sort(key=lambda m: (m.date, m.home, m.away))
 
@@ -370,6 +378,17 @@ def parse_results_csv(
         n = max(1, d["matches"])
         sorted_res = sorted(d["results"], key=lambda x: x[0])
         form = "".join(r for _, r in sorted_res[-5:])
+        xg_by_source = {
+            source: {
+                "matches": len(sample),
+                "xg_for_pg": round(sum(x for x, _, _ in sample) / len(sample), 3),
+                "xg_against_pg": round(sum(y for _, y, _ in sample) / len(sample), 3),
+                "goals_for_pg": round(sum(g for _, _, g in sample) / len(sample), 3),
+                "finishing_delta": round(sum(g - x for x, _, g in sample) / len(sample), 2),
+            }
+            for source, sample in sorted(d["xg_by_source"].items())
+        }
+        proxy = xg_by_source.get("shot_proxy", {})
         profiles[team] = TeamMatchdayProfile(
             team=team,
             matches=d["matches"],
@@ -377,8 +396,12 @@ def parse_results_csv(
             away_matches=d["away_matches"],
             goals_for_pg=round(d["gf"] / n, 3),
             goals_against_pg=round(d["ga"] / n, 3),
-            proxy_xg_for_pg=_avg(d["xg_f"]),
-            proxy_xg_against_pg=_avg(d["xg_a"]),
+            proxy_xg_for_pg=proxy.get("xg_for_pg"),
+            proxy_xg_against_pg=proxy.get("xg_against_pg"),
+            xg_by_source=xg_by_source,
+            corners_matches=len(d["corners_f"]),
+            cards_matches=len(d["total_cards"]),
+            total_cards_pg=_avg(d["total_cards"]),
             shots_for_pg=_avg(d["shots_f"]),
             sot_for_pg=_avg(d["sot_f"]),
             corners_for_pg=_avg(d["corners_f"]),
@@ -482,6 +505,27 @@ def parse_odds_1x2_steam_csv(csv_text: str) -> dict[str, list[float]]:
     return steam
 
 
+def _team_stats(profile: TeamMatchdayProfile | None) -> dict[str, Any] | None:
+    if profile is None:
+        return None
+    return {
+        "matches": profile.matches,
+        "gf_pg": profile.goals_for_pg,
+        "ga_pg": profile.goals_against_pg,
+        "proxy_xg_pg": profile.proxy_xg_for_pg,
+        "finishing_delta": profile.xg_by_source.get("shot_proxy", {}).get("finishing_delta"),
+        "xg_by_source": profile.xg_by_source,
+        "shots_pg": profile.shots_for_pg,
+        "corners_pg": profile.corners_for_pg,
+        "corners_matches": profile.corners_matches,
+        "cards_pg": profile.yellow_cards_pg,
+        "total_cards_pg": profile.total_cards_pg,
+        "cards_matches": profile.cards_matches,
+        "over25_rate": profile.over25_rate,
+        "btts_rate": profile.btts_rate,
+    }
+
+
 def estimate_corners_and_cards(
     home_profile: TeamMatchdayProfile | None,
     away_profile: TeamMatchdayProfile | None,
@@ -497,8 +541,8 @@ def estimate_corners_and_cards(
             return prior
         return (val * n + prior * prior_n) / (n + prior_n)
 
-    hn = home_profile.matches if home_profile else 0
-    an = away_profile.matches if away_profile else 0
+    hn = home_profile.corners_matches if home_profile else 0
+    an = away_profile.corners_matches if away_profile else 0
 
     h_cor_f = _shrink(home_profile.corners_for_pg if home_profile else None, hn, lg_cor_side)
     h_cor_a = _shrink(home_profile.corners_against_pg if home_profile else None, hn, lg_cor_side)
@@ -510,18 +554,12 @@ def estimate_corners_and_cards(
     exp_cor_a = max(1.2, min(10.0, 0.5 * (a_cor_f + h_cor_a) * 0.93))
     exp_cor_tot = exp_cor_h + exp_cor_a
 
-    h_cards_obs = (
-        (home_profile.yellow_cards_pg or 0.0) + (home_profile.red_cards_pg or 0.0)
-        if (home_profile and home_profile.yellow_cards_pg is not None)
-        else None
-    )
-    a_cards_obs = (
-        (away_profile.yellow_cards_pg or 0.0) + (away_profile.red_cards_pg or 0.0)
-        if (away_profile and away_profile.yellow_cards_pg is not None)
-        else None
-    )
-    exp_card_h = max(0.5, min(5.5, _shrink(h_cards_obs, hn, lg_card_side * 0.95)))
-    exp_card_a = max(0.5, min(5.5, _shrink(a_cards_obs, an, lg_card_side * 1.05)))
+    h_cards = _shrink(home_profile.total_cards_pg if home_profile else None,
+                      home_profile.cards_matches if home_profile else 0, lg_card_side * 0.95)
+    a_cards = _shrink(away_profile.total_cards_pg if away_profile else None,
+                      away_profile.cards_matches if away_profile else 0, lg_card_side * 1.05)
+    exp_card_h = max(0.5, min(5.5, h_cards))
+    exp_card_a = max(0.5, min(5.5, a_cards))
     exp_card_tot = exp_card_h + exp_card_a
 
     return {
@@ -882,42 +920,8 @@ def forecast_from_league_data(
                 "steam_1x2": steam,
                 "home_form": hp.recent_form if hp else "",
                 "away_form": ap.recent_form if ap else "",
-                "home_stats": {
-                    "matches": hp.matches,
-                    "gf_pg": hp.goals_for_pg,
-                    "ga_pg": hp.goals_against_pg,
-                    "proxy_xg_pg": hp.proxy_xg_for_pg,
-                    "finishing_delta": (
-                        round(hp.goals_for_pg - hp.proxy_xg_for_pg, 2)
-                        if hp.proxy_xg_for_pg is not None
-                        else None
-                    ),
-                    "shots_pg": hp.shots_for_pg,
-                    "corners_pg": hp.corners_for_pg,
-                    "cards_pg": hp.yellow_cards_pg,
-                    "over25_rate": hp.over25_rate,
-                    "btts_rate": hp.btts_rate,
-                }
-                if hp
-                else None,
-                "away_stats": {
-                    "matches": ap.matches,
-                    "gf_pg": ap.goals_for_pg,
-                    "ga_pg": ap.goals_against_pg,
-                    "proxy_xg_pg": ap.proxy_xg_for_pg,
-                    "finishing_delta": (
-                        round(ap.goals_for_pg - ap.proxy_xg_for_pg, 2)
-                        if ap.proxy_xg_for_pg is not None
-                        else None
-                    ),
-                    "shots_pg": ap.shots_for_pg,
-                    "corners_pg": ap.corners_for_pg,
-                    "cards_pg": ap.yellow_cards_pg,
-                    "over25_rate": ap.over25_rate,
-                    "btts_rate": ap.btts_rate,
-                }
-                if ap
-                else None,
+                "home_stats": _team_stats(hp),
+                "away_stats": _team_stats(ap),
                 "forecast": {
                     **shown,
                     "engine_sources": {

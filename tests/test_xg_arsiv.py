@@ -268,3 +268,43 @@ def test_football_data_xg_requires_exact_identity_and_finite_values(tmp_path, mo
     assert out == {(d, "Golf", "Hotel"): (1.2, 0.8, "football-data")}
     rows.append(dict(rows[3], dep_xg=0.9))
     assert not X.sourced_xg_lookup("T1", results, path=tmp_path / "empty", fd_xg_path=tmp_path / "fd")
+
+
+def test_team_summary_separates_xg_sources_and_compares_same_matches(monkeypatch):
+    from quantfoot.data import open_matchday as OM
+
+    monkeypatch.setattr(X, "sourced_xg_lookup", lambda *_: {
+        ("2026-08-01", "Alpha", "Bravo"): X.SourcedXG(1.2, 0.5, "understat"),
+        ("2026-08-08", "Alpha", "Bravo"): X.SourcedXG(0.8, 0.7, "football-data"),
+    })
+    _, profiles, _ = OM.parse_results_csv(
+        "date,home,away,ft_home,ft_away,home_shots,away_shots\n"
+        "2026-08-01,Alpha,Bravo,2,0,,\n"
+        "2026-08-08,Alpha,Bravo,1,0,,\n"
+        "2026-08-15,Alpha,Bravo,1,0,10,3\n"
+        "2026-08-22,Alpha,Bravo,8,0,,\n", league_code="E0",
+    )
+    stats = OM._team_stats(profiles["Alpha"])
+    assert stats["gf_pg"] == 3.0
+    assert stats["proxy_xg_pg"] == 1.15
+    assert stats["finishing_delta"] == -0.15
+    assert {k: v["matches"] for k, v in stats["xg_by_source"].items()} == {
+        "understat": 1, "football-data": 1, "shot_proxy": 1,
+    }
+    assert stats["xg_by_source"]["understat"]["goals_for_pg"] == 2.0
+
+
+def test_cards_and_corners_use_only_actual_observation_counts():
+    from quantfoot.data import open_matchday as OM
+
+    head = "date,home,away,ft_home,ft_away,home_corners,away_corners,home_yellow,away_yellow,home_red,away_red\n"
+    known = "2026-08-01,Alpha,Bravo,1,0,2,3,2,1,0,0\n"
+    sparse = "".join(f"2026-08-{i:02},Alpha,Bravo,1,0,,,20,20,,\n" for i in range(2, 12))
+    _, baseline, avgs0 = OM.parse_results_csv(head + known)
+    _, profiles, avgs = OM.parse_results_csv(head + known + sparse)
+    assert avgs["cards_per_match"] == avgs0["cards_per_match"] == 3.0
+    assert profiles["Alpha"].cards_matches == profiles["Alpha"].corners_matches == 1
+    assert profiles["Alpha"].total_cards_pg == 2.0  # An explicitly observed zero red is valid.
+    assert OM.estimate_corners_and_cards(profiles["Alpha"], profiles["Bravo"], avgs) == (
+        OM.estimate_corners_and_cards(baseline["Alpha"], baseline["Bravo"], avgs0)
+    )

@@ -85,3 +85,8 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - İlk Motor'da Understat arşivi, football-data HxG/AxG ve şuttan hesaplanan tahmin ayrı etiketlenir. Şut tahmini ölçülmüş xG olarak gösterilmez.
 - Ölçülmüş değer yalnız aynı lig, gün, ev/deplasman sırası ve maç sonu skoru doğrulandığında bağlanır. Çelişkili skor veya xG değeri ilk yazan kazanır mantığıyla seçilmez; aynı değerlerin tekrarı tek kanıttır. ±1 gün otomatik kabulü İlk Motor yolundan kaldırıldı.
 - `data/matches.csv` içinde 2024-07-01 ve sonrası sabit altı lig bölümündeki 4.800 kayıt üzerinde eski arşiv bağı 2.795, yeni doğrulama 2.789: 2.132 Understat ve 657 football-data. Bu arşiv kapsamı ölçümüdür, tahmin başarısı veya bugün yeni xG bulunduğu anlamına gelmez.
+
+### Tur 11 — Takım özetlerinde xG ve eksik istatistik
+
+- Takım özetindeki `xg_by_source` her kaynak için ayrı ortalama ve gözlenen maç sayısını verir. Gol−xG farkı, sezonun tüm golleriyle değil aynı xG örneklemindeki gollerle hesaplanır. `proxy_xg_pg` yalnızca şuttan hesaplanan vekildir; gözlem yoksa boş kalır.
+- Korner ve kart tahminlerinin lig varsayımından takım verisine geçiş ağırlığı artık tüm maç sayısını değil, ilgili istatistiğe sahip maç sayısını kullanır. Toplam kart için aynı maçta sarı ve kırmızı gözlenmelidir. Boş kırmızı sıfır sayılmaz; kaynağın açıkça bildirdiği sıfır geçerlidir. Veri yoksa önceki lig varsayımı korunur.
