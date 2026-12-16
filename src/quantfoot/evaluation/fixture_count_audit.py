@@ -1,6 +1,7 @@
 """Count explicitly reviewed duplicate fixtures without changing the ledger."""
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from quantfoot.data.fixture_scope import excluded
@@ -8,7 +9,28 @@ from quantfoot.evaluation import ileri_kayit as ik
 from quantfoot.evaluation.psl_archive_research import _utc
 
 
-def audit(predictions, proof, *, as_of):
+def _reviewed_result_status(ids, results, predictions):
+    # Validate each row on its original ID. The normal ledger intentionally
+    # drops a shared event across IDs; that must not hide disagreement here.
+    scores = {}
+    for mid in ids:
+        rows = results.get(mid, ())
+        if any(row.get("result_conflict") for row in rows):
+            return {"status": "score_conflict", "score": None}
+        votes = {tuple(valid[mid]["ft"]) for row in rows if (valid := ik.verified_results([row], predictions))}
+        if len(votes) > 1:
+            return {"status": "score_conflict", "score": None}
+        if votes:
+            scores[mid] = votes.pop()
+    if len(scores) < 2:
+        return {"status": "one_record_only" if scores else "pending_result", "score": None}
+    unique = set(scores.values())
+    return {"status": "agree", "score": list(unique.pop())} if len(unique) == 1 else {
+        "status": "score_conflict", "score": None
+    }
+
+
+def audit(predictions, proof, *, as_of, results=()):
     """Collapse only reviewed ID pairs with exact kickoff and side-specific names.
 
     Other duplicate candidates remain separate; the resulting count is not proof
@@ -23,6 +45,20 @@ def audit(predictions, proof, *, as_of):
     pinned = {row["id"]: row for row in proof["matches"]}
     retained = set(selected)
     suppressed = {}
+    reviewed_results = {}
+    observed_results = defaultdict(list)
+    for row in results:
+        mid = row.get("id")
+        if mid not in selected or excluded(row):
+            continue
+        try:
+            if (_utc(row["kayit_utc"]) <= cutoff
+                    and _utc(selected[mid]["kickoff_utc"]) == _utc(row["kickoff_utc"])):
+                known = ik.result_known_at(row)
+                if known is not None and known <= cutoff:
+                    observed_results[mid].append(row)
+        except (KeyError, ValueError, TypeError):
+            continue
     blocked, withheld = 0, 0
     claimed = set()
     for group in proof["confirmed_duplicate_id_examples"]:
@@ -47,10 +83,11 @@ def audit(predictions, proof, *, as_of):
             keep, other = sorted(ids, key=lambda mid: (_utc(selected[mid]["kayit_utc"]), mid))
             suppressed[other] = keep
             retained.remove(other)
+            reviewed_results[keep] = _reviewed_result_status(ids, observed_results, selected)
 
     return {"raw_fixture_ids": len(selected), "count_after_verified_dedup": len(retained),
             "verified_duplicates": len(suppressed), "blocked_groups": blocked, "withheld_groups": withheld,
-            "retained_ids": sorted(retained), "suppressed_ids": suppressed}
+            "retained_ids": sorted(retained), "suppressed_ids": suppressed, "reviewed_results": reviewed_results}
 
 
 def main():
@@ -61,7 +98,8 @@ def main():
     args = parser.parse_args()
     ledger = ik.Ledger(args.ledger)
     (predictions,) = ledger.read_canonical("tahminler")
-    result = audit(predictions, json.loads(args.proof.read_text(encoding="utf8")), as_of=args.as_of)
+    result = audit(predictions, json.loads(args.proof.read_text(encoding="utf8")),
+                   as_of=args.as_of, results=ledger.read("sonuclar"))
     # These are existing verified outcomes only; never move a result across IDs.
     (verified,) = ledger.read_canonical("sonuclar")
     settled = {row["id"] for row in verified if ik.result_known_at(row) is not None

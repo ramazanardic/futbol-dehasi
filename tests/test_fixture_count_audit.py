@@ -43,3 +43,27 @@ def test_declines_conflicting_identity(change):
     out = audit(rows, proof, as_of="2026-12-16T15:00:00Z")
     assert out["count_after_verified_dedup"] == 4
     assert out["blocked_groups"] == 1
+
+
+@pytest.mark.parametrize(("second", "expected"), [([0, 1], "score_conflict"), ([1, 0], "agree")])
+def test_same_espn_event_is_compared_before_it_can_disappear(second, expected):
+    proof, rows = fixture()
+    one, two = proof["confirmed_duplicate_id_examples"][0]["fixture_rows"]
+    common = {"kickoff_utc": "2026-12-16T16:00:00Z", "espn_kickoff_utc": "2026-12-16T16:00:00Z",
+              "kayit_utc": "2026-12-16T18:00:00Z", "espn_event": "12345", "durum": "FT"}
+    evidence = [dict(common, id=one, ft=[1, 0]), dict(common, id=two, ft=second)]
+    result = audit(rows, proof, results=evidence, as_of="2026-12-16T18:10:00Z")
+    assert result["reviewed_results"][one]["status"] == expected
+    assert result["reviewed_results"][one]["score"] == (None if expected == "score_conflict" else [1, 0])
+    assert result == audit(rows, proof, results=evidence[::-1], as_of="2026-12-16T18:10:00Z")
+
+
+def test_late_conflicting_score_cannot_block_earlier_cutoff():
+    proof, rows = fixture()
+    one, two = proof["confirmed_duplicate_id_examples"][0]["fixture_rows"]
+    common = {"kickoff_utc": "2026-12-16T16:00:00Z", "espn_kickoff_utc": "2026-12-16T16:00:00Z",
+              "espn_event": "12345", "durum": "FT"}
+    evidence = [dict(common, id=one, ft=[1, 0], kayit_utc="2026-12-16T18:00:00Z"),
+                dict(common, id=two, ft=[0, 1], kayit_utc="2026-12-16T18:11:00Z")]
+    result = audit(rows, proof, results=evidence, as_of="2026-12-16T18:10:00Z")
+    assert result["reviewed_results"][one] == {"status": "one_record_only", "score": None}
