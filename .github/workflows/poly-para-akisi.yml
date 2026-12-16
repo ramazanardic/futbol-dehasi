@@ -47,8 +47,6 @@ jobs:
           RADAR_OZET: ${{ inputs.ozet }}
           RADAR_KARNE: ${{ inputs.karne }}
           RADAR_EVENT: ${{ github.event_name }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           HOUR_MIN=$(date -u +%H%M)
           DOW=$(date -u +%u)
@@ -65,7 +63,7 @@ jobs:
           elif [ "$DOW" = "7" ] && [ "$HOUR_MIN" -ge 1600 ] && [ "$HOUR_MIN" -lt 1630 ]; then
             EXTRA="$EXTRA --karne"
           fi
-          python scripts/poly_para_akisi.py --telegram $EXTRA
+          python scripts/poly_para_akisi.py $EXTRA
       - name: Durum Kaydı
         if: github.ref == 'refs/heads/main'
         run: |

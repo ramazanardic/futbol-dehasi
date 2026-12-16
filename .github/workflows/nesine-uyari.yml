@@ -3,8 +3,8 @@ name: nesine-uyari
 # Anlık Nesine gecikme uyarısı (scripts/nesine_uyari.py): ARALIK_DK'da bir, başlamasına PENCERE_SAAT'ten az kalan maçlar
 # için Nesine bülteni ve Smarkets + Matchbook borsa fiyatı aynı anda okunur. Nesine oranı taze adil oranı %4 ya da daha
 # fazla geçince repodaki "Nesine gecikme uyarıları" konusuna (issue) yorum yazılır ve repo sahibi etiketlenir: GitHub
-# mobil uygulaması telefona bildirim gönderir. TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID sırları tanımlıysa Telegram'a da
-# gider (isteğe bağlı, docs/NESINE_UYARI.md). Aynı maç ve seçim bir kez bildirilir.
+# GitHub mobil uygulaması telefona bildirim gönderir. Telegram gönderimi kapalıdır.
+# Aynı maç ve seçim bir kez bildirilir.
 #
 # oran-tazele gibi cron'a güvenmez: tek çalıştırma SURE_DK boyunca döner, sonunda kendini workflow_dispatch ile yeniden
 # başlatır; zincir koparsa 3 saatte bir cron yeniden başlatır. Durdurmak için: Actions > nesine-uyari > Disable
@@ -53,8 +53,6 @@ jobs:
         timeout-minutes: 335
         env:
           GH_TOKEN: ${{ github.token }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           git config user.name "nesine-uyari-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

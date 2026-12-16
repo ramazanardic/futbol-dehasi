@@ -35,10 +35,7 @@ jobs:
       - name: ClubElo Günlük Güncelleme
         run: python scripts/gunluk_elo_xg.py --understat-atla || echo "::warning::clubelo adımı kısmi hata verdi"
       - name: Avrupa Sakat/Cezalı + Hakem Kart
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/avrupa_eksik_hakem.py --telegram || echo "::warning::avrupa eksik/hakem kısmi hata verdi"
+        run: python scripts/avrupa_eksik_hakem.py || echo "::warning::avrupa eksik/hakem kısmi hata verdi"
       - name: Kalshi Açık API Veri Kaydı
         run: python scripts/kalshi_tarama.py || echo "::warning::kalshi adımı kısmi hata verdi"
       - name: Commit
