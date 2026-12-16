@@ -1,0 +1,43 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "coverage_report": "reports/research/psl-espn-season-to-date-2026-12-16.json",
+  "frozen_archive": {
+    "commit": "57d9d16d0d06a6368aaca6edd812e14c1ee7343f",
+    "blob": "b32f59ffb9c96d7f20b23f611554e47946ff2e7a",
+    "published_utc": "2026-12-15T22:24:48Z"
+  },
+  "snapshot_coverage": {
+    "expected_match_days": 37,
+    "complete_days": 35,
+    "partial_days": 0,
+    "absent_days": 2,
+    "matched_scores": 86,
+    "missing_scores": 7
+  },
+  "missing_days": [
+    {
+      "date": "2026-11-28",
+      "expected_ft_scores": 2,
+      "archived_scores": 0,
+      "relative_to_archive_publication_utc_date": "earlier_date",
+      "historical_fetch_status": "unknown",
+      "historical_first_miss_utc": null,
+      "current_espn_observed_utc": "2026-12-16T14:21:56+00:00"
+    },
+    {
+      "date": "2026-12-15",
+      "expected_ft_scores": 5,
+      "archived_scores": 0,
+      "relative_to_archive_publication_utc_date": "same_date",
+      "historical_fetch_status": "unknown",
+      "historical_first_miss_utc": null,
+      "current_espn_observed_utc": "2026-12-16T14:22:02+00:00"
+    }
+  ],
+  "limits": [
+    "A missing date in this snapshot does not prove a failed or skipped request.",
+    "The same UTC publication date is a recency classification, not proof of a scheduled ingestion delay.",
+    "The isolated earlier gap is not a trailing-date cutoff; later completed dates are present.",
+    "Today’s source evidence does not establish original fetch availability or when the gap first appeared."
+  ]
+}
