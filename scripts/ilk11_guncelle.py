@@ -173,7 +173,7 @@ def _valid_price(value, n: int) -> bool:
     )
 
 
-def _observed_prices(rec: dict, rows: list[dict], now: dt.datetime) -> list[dict]:
+def _observed_prices(rec: dict, rows: list[dict], now: dt.datetime, *, require_proof=False) -> list[dict]:
     """Yalnız o anda defterde bulunduğu doğrulanabilen, zaman damgalı fiyatlar."""
     ko = fixture_time(rec["kickoff_utc"])
     eligible = []
@@ -191,7 +191,8 @@ def _observed_prices(rec: dict, rows: list[dict], now: dt.datetime) -> list[dict
             obs = fixture_time(row.get(stamp_key))
             provider_key = field + "_kickoff_utc"
             if (obs is None or obs > recorded or not _valid_price(row.get(field), size)
-                    or (provider_key in row and fixture_time(row[provider_key]) != ko)):
+                    or ((require_proof or provider_key in row) and fixture_time(row.get(provider_key)) != ko)
+                    or (require_proof and not str(row.get(source_key) or "").strip())):
                 continue
             point.update({field: row[field], date_key: obs.isoformat(), source_key: row.get(source_key)})
         if point.get("x12") or point.get("ou25"):
@@ -234,6 +235,27 @@ def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: 
     goal = _last_undisputed(goals, "ou25", "ou25_fetched_utc")
     return {**best, "fetched_utc": best["fiyat_utc"], "ou25": goal.get("ou25"),
             "ou25_source": goal.get("ou25_source"), "ou25_fetched_utc": goal.get("ou25_fetched_utc")}
+
+
+def early_lineup_price(rec: dict, prices: list[dict], seen: dt.datetime) -> dict:
+    """An exact, timestamped archive quote from before the conservative lineup cutoff."""
+    cutoff = fixture_time(M.lineup_time(seen, rec["kickoff_utc"]))
+    if cutoff is None:
+        return {}
+    oldest = seen - dt.timedelta(hours=IK.MAX_SHARP_AGE_H)
+    rows = _observed_prices(rec, prices, seen, require_proof=True)
+    best = _last_undisputed([r for r in rows if r.get("x12") and oldest <= IK.utc(r["fiyat_utc"]) < cutoff],
+                            "x12", "fiyat_utc")
+    if not best:
+        return {}
+    goal = _last_undisputed(
+        [r for r in rows if r.get("ou25") and oldest <= IK.utc(r["ou25_fetched_utc"]) < cutoff],
+        "ou25", "ou25_fetched_utc",
+    )
+    return {"x12": best["x12"], "fiyat_utc": best["fiyat_utc"], "kaynak": best["kaynak"],
+            "fiyat_defter_utc": best["deftere_giris_utc"], "ou25": goal.get("ou25"),
+            "ou25_fiyat_utc": goal.get("ou25_fetched_utc"), "ou25_kaynak": goal.get("ou25_source"),
+            "ou25_defter_utc": goal.get("deftere_giris_utc")}
 
 
 def _context_row(rec: dict, kind: str, now: dt.datetime, **data) -> dict:
@@ -290,7 +312,7 @@ def _observe(rec: dict, espn: Espn, events: list[dict], clock):
 
 
 # ------------------------------------------------------------------------------------------------ tek maç
-def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.datetime, *, observed=None) -> dict | None:
+def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.datetime, *, observed=None, early=None) -> dict | None:
     """İlk 11'den tahmin denemesi; ham gözlem bu hesaplamadan ayrı saklanır."""
     item = observed or _observe(rec, espn, events, lambda: now)
     if item is None or not price.get("x12"):
@@ -313,6 +335,20 @@ def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.date
     last_input = max(input_times) if all(t is not None and t <= first_seen for t in input_times) else None
     u = M.update_forecast(price["x12"], price.get("ou25"), miss["home"], miss["away"],
                           price_fetched=last_input, lineup_seen=seen, league=rec.get("lig"))
+    def vectors(full, half):
+        return {"kapanis": IK.slim(full, IK.KAPANIS_KEYS), "yari": IK.slim(half, IK.YARI_KEYS)}
+
+    research = {}
+    if early and seen and M.price_before_lineup(last_input, seen) is False and not u.applied:
+        earliest_inputs = [IK.utc(early["fiyat_utc"])]
+        if early["ou25"]:
+            earliest_inputs.append(IK.utc(early["ou25_fiyat_utc"]))
+        trial = M.update_forecast(early["x12"], early["ou25"], miss["home"], miss["away"],
+                                  price_fetched=max(earliest_inputs), lineup_seen=seen, league=rec.get("lig"))
+        base, adjusted = vectors(trial.before, trial.yari_before), vectors(trial.after, trial.yari_after)
+        if trial.applied and base != adjusted:
+            research["erken_fiyat_deneyi"] = {**early, "once": base, "sonra": adjusted}
+
     return {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": IK.iso(now), "home": rec["home"],
             "away": rec["away"], "espn_id": ev["id"], "espn_lig": league,
             "espn_kickoff_utc": ev["kickoff"], "ilk11_kabul_utc": seen,
@@ -324,8 +360,7 @@ def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.date
             "gecmis": {"ev": miss["home"].history, "dep": miss["away"].history},
             "eksik": {"ev": miss["home"].players, "dep": miss["away"].players},
             "eksik_grup": {"ev": M.round_probs(miss["home"].by_group), "dep": M.round_probs(miss["away"].by_group)},
-            "once": {"kapanis": IK.slim(u.before, IK.KAPANIS_KEYS), "yari": IK.slim(u.yari_before, IK.YARI_KEYS)},
-            "sonra": {"kapanis": IK.slim(u.after, IK.KAPANIS_KEYS), "yari": IK.slim(u.yari_after, IK.YARI_KEYS)}}
+            "once": vectors(u.before, u.yari_before), "sonra": vectors(u.after, u.yari_after), **research}
 
 
 def describe(row: dict) -> list[str]:
@@ -419,7 +454,9 @@ def run_once(args, espn: Espn | None = None, now: dt.datetime | None = None,
     for rec, item in observations:
         try:
             _, _, seen = item
-            row = process(rec, latest_price(rec, fiyatlar, refs, seen), espn, events, seen, observed=item)
+            price = latest_price(rec, fiyatlar, refs, seen)
+            row = process(rec, price, espn, events, seen, observed=item,
+                          early=early_lineup_price(rec, fiyatlar, seen) if args.defter else None)
         except (KeyError, TypeError, ValueError) as exc:
             print(f"{rec['home']} - {rec['away']}: atlandı ({exc})", file=sys.stderr)
             continue
@@ -430,6 +467,8 @@ def run_once(args, espn: Espn | None = None, now: dt.datetime | None = None,
                 row["uygulandi"] = False
                 row["neden"] = "maç başlamadan hesap tamamlanmadı: yalnız denetim"
                 row["sonra"] = row["once"]
+            if row.get("erken_fiyat_deneyi") and not IK.kadro_trial_valid(row):
+                row.pop("erken_fiyat_deneyi")
             rows.append(row)
     if archived:
         print(f"Maç önü veri arşivi: {archived} zaman damgalı gözlem.")

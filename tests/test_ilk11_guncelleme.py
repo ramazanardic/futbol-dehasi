@@ -440,3 +440,39 @@ def test_unverifiable_legacy_cache_is_refetched(tmp_path, monkeypatch):
     monkeypatch.setattr(espn, "starters", lambda eid: calls.append(eid) or modern)
     assert espn.past_starters("77")["event_id"] == "77"
     assert espn.past_starters("77")["event_id"] == "77" and calls == ["77"]
+
+
+def test_early_price_trial_is_frozen_separately_and_graded(tmp_path, monkeypatch):
+    mod = _script()
+    mod._ISLENEN.clear()
+    monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
+    led = _ledger(tmp_path, fetched="2026-12-11T18:55:00+00:00")
+    rec, = led.read("tahminler")
+    early = {**rec, "x12_kickoff_utc": rec["kickoff_utc"],
+             "ou25_kickoff_utc": rec["kickoff_utc"], "ou25_fetched_utc": "2026-12-11T18:44Z",
+             "fetched_utc": "2026-12-11T18:30Z", "kayit_utc": "2026-12-11T18:44:30Z"}
+    led.append("fiyatlar", [early])
+    args = argparse.Namespace(kok=led.root, cikti=tmp_path / "c", ufuk=100, defter=True)
+    now = IK.utc("2026-12-11T19:00Z")
+    [row] = mod.run_once(args, espn=FakeEspn(), now=now, load_refs=lambda: None)
+    assert row["uygulandi"] is False and row["once"] == row["sonra"]
+    staged = row["erken_fiyat_deneyi"]
+    assert staged["fiyat_utc"] == IK.iso(IK.utc(early["fetched_utc"]))
+    assert staged["once"] != staged["sonra"] and led.read("kadro") == [row]
+    result = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": "2026-12-11T22:00Z",
+              "ft": [0, 2]}
+    assert IK.kadro_trial_scores([row], [result])["sonuclanan"] == 1
+    assert IK.kadro_trial_scores([row], [result])["gruplar"][0]["fark"] < 0
+
+
+def test_early_price_trial_requires_fixture_proof_and_will_not_borrow_late_totals(tmp_path):
+    mod = _script()
+    rec, = _ledger(tmp_path).read("tahminler")
+    now = IK.utc("2026-12-11T19:00Z")
+    early = {**rec, "x12_kickoff_utc": rec["kickoff_utc"],
+             "ou25_kickoff_utc": rec["kickoff_utc"], "ou25_fetched_utc": "2026-12-11T18:55Z",
+             "fetched_utc": "2026-12-11T18:30Z", "kayit_utc": "2026-12-11T18:56Z"}
+    assert mod.early_lineup_price(rec, [early], now)["ou25"] is None
+    for invalid in ({"x12_kickoff_utc": None}, {"fetched_utc": "2026-12-11T16:59Z"},
+                    {"kayit_utc": "2026-12-11T19:01Z"}, {"fetched_utc": "2026-12-11T18:45Z"}):
+        assert mod.early_lineup_price(rec, [{**early, **invalid}], now) == {}

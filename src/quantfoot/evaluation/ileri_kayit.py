@@ -914,7 +914,15 @@ def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
             first[k["id"]] = k
     res = verified_results(sonuclar, first)
     applied = [k for k in first.values() if k.get("uygulandi")]
-    out: dict[str, Any] = {"kayit": len(first), "haric": len(excluded.difference(first)), "uygulanan": len(applied), "gruplar": []}
+    reasons: dict[str, int] = defaultdict(int)
+    for k in first.values():
+        if not k.get("uygulandi"):
+            why = str(k.get("neden") or "")
+            if why.startswith("fiyat ilk 11'den sonra"):
+                why = "kadro öncesi olduğu doğrulanmayan fiyat"
+            reasons[why or "neden kaydı yok"] += 1
+    out: dict[str, Any] = {"kayit": len(first), "haric": len(excluded.difference(first)), "uygulanan": len(applied),
+                           "nedenler": dict(reasons), "gruplar": []}
     for name, field, keys in KADRO_GROUPS:
         diffs = []
         for k in applied:
@@ -935,6 +943,41 @@ def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
     return out
 
 
+def kadro_trial_valid(row: dict) -> bool:
+    from quantfoot.data.fixture_time import fixture_time
+    from quantfoot.markets.ilk11_guncelleme import lineup_time
+
+    shadow = row.get("erken_fiyat_deneyi")
+    ko = fixture_time(row.get("kickoff_utc"))
+    recorded = fixture_time(row.get("kayit_utc"))
+    seen = fixture_time(row.get("ilk11_gozlem_utc"))
+    cutoff = fixture_time(row.get("ilk11_kabul_utc"))
+    if (not isinstance(shadow, dict) or not all((ko, recorded, seen, cutoff))
+            or not row.get("ilk11_mac_onu") or row.get("uygulandi")
+            or fixture_time(row.get("espn_kickoff_utc")) != ko
+            or cutoff != fixture_time(lineup_time(seen, ko))
+            or not cutoff <= seen <= recorded < ko):
+        return False
+    markets = [("fiyat_utc", "fiyat_defter_utc", "kaynak")]
+    if shadow.get("ou25"):
+        markets.append(("ou25_fiyat_utc", "ou25_defter_utc", "ou25_kaynak"))
+    for price_key, ledger_key, source in markets:
+        quoted, filed = fixture_time(shadow.get(price_key)), fixture_time(shadow.get(ledger_key))
+        if (not quoted or not filed or not shadow.get(source) or str(shadow[source]).casefold() == "nesine"
+                or not recorded - dt.timedelta(hours=MAX_SHARP_AGE_H) <= quoted < cutoff
+                or not quoted <= filed <= seen):
+            return False
+    return shadow.get("once") != shadow.get("sonra")
+
+
+def kadro_trial_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
+    trials = [{**row, **row["erken_fiyat_deneyi"], "uygulandi": True} for row in kadro if kadro_trial_valid(row)]
+    known = [row for row in sonuclar if result_known_at(row) is not None]
+    stats = kadro_scores(trials, known)
+    stats["sonuclanan"] = next((g["n"] for g in stats["gruplar"] if g["pazar"] == "MS (1X2)"), 0)
+    return stats
+
+
 def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
     ks = kadro_scores(kadro, sonuclar)
     lines = ["## İlk 11 güncellemesi", "",
@@ -942,10 +985,23 @@ def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
              f"Maç öncesi ilk 11 kaydı olan maç: {ks['kayit']}; eksik etkisi uygulanan (fiyat ilk 11'den önce alınmış ve düzenli "
              f"oyuncu eksiği var): {ks['uygulanan']}. Fark: güncel tahminin log-loss'u − ilk tahminin (negatif = "
              "güncelleme iyileştirdi). Üreten: `scripts/ilk11_guncelle.py`.", ""]
-    if not ks["gruplar"]:
-        return lines + ["Güncellenen ve sonuçlanan maç henüz yok.", ""]
-    lines += ["| Pazar | Maç | Log-loss farkı |", "| --- | ---: | ---: |"]
-    lines += [f"| {g['pazar']} | {g['n']} | {g['fark']:+.4f} ±{g['ci']:.4f} |" for g in ks["gruplar"]]
+    for name, count in sorted(ks["nedenler"].items(), key=lambda pair: (-pair[1], pair[0])):
+        lines.append(f"- {count}: {name}.")
+    if ks["nedenler"]:
+        lines += ["", "75 dakikalık muhafazakâr sınırı geçmek, fiyatın kadroyu kesin içerdiğini kanıtlamaz.", ""]
+    if ks["gruplar"]:
+        lines += ["| Pazar | Maç | Log-loss farkı |", "| --- | ---: | ---: |"]
+        lines += [f"| {g['pazar']} | {g['n']} | {g['fark']:+.4f} ±{g['ci']:.4f} |" for g in ks["gruplar"]]
+    else:
+        lines.append("Güncellenen ve sonuçlanan maç henüz yok.")
+    trial = kadro_trial_scores(kadro, sonuclar)
+    lines += ["", "### Erken fiyatla kadro deneyi", "",
+              f"{trial['kayit']} maç önü eşleştirme; {trial['sonuclanan']} doğrulanmış sonuç. "
+              "Aynı erken fiyatla kadrolu/kadrosuz tahmin; en güncel tahminle kıyas değildir. "
+              "Yalnız yeni zaman damgalı kayıtlar. Ana tahmin ve seçimler değiştirilmez.", ""]
+    if trial["gruplar"]:
+        lines += ["| Pazar | Maç | Log-loss farkı |", "| --- | ---: | ---: |"]
+        lines += [f"| {g['pazar']} | {g['n']} | {g['fark']:+.4f} ±{g['ci']:.4f} |" for g in trial["gruplar"]]
     return lines + [""]
 
 
