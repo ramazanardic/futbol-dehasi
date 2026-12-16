@@ -186,3 +186,8 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Sabit `58a7436` defteri: 170 ortak maçtan 67'si aynı karar penceresinde; 102'sinde kayıtlar 5 dakikadan uzak, biri maçtan önceki 60 dakikalık son bölümde. Sonuçlanmış 168 ortak maçta dağılım 66 / 101 / 1. Kontrol anında yayımlanmış son normal ileri defter turu 12:42 UTC, gol alanı olan yeni Pro satırı yoktu.
 - Standart Pro'nun yeni bir maç kaydı oluşturduğu turda aynı maçın güncel, sağlayıcı başlangıç saati doğrulanmış keskin oranı deftere girdiyse, yalnız ölçüm için bir Kapanış tahmini hesaplanıp aynı Pro satırına eklenir. Eski ilk tahmin, seçimler ve ham fiyatlar değiştirilmez. Geç, eski veya başka saatin fiyatı kullanılmaz. 2,5 kaynağı doğrulanamazsa eşzamanlı kopya yalnız 1X2 taşır.
 - Panel, ilk Kapanış kaydıyla eşleşenleri, eşzamanlı araştırma eşleşmelerini, pencere dışını ve Pro kaydı olmayanları ayrı sayar. Doğrulama ağsız; GitHub iş akışı elle çalıştırılmadı.
+
+### Tur 28 — Değişmeyen oran ile eski gözlemin ayrılması
+
+- Fiyat defteri oran vektörü aynı kalsa bile kaynağın yeni gözlem zamanını kaydeder. Aynı gözlemin sonraki turda tekrar okunması yeni satır üretmez. Bu ayrım sentetik bir tekrar testiyle sabitlendi; seçim kurallarında değişiklik yok.
+- Sabit `f9229db` defterinde aynı maç ve kaynak serisinde ardışık 1X2 vektörü değişmeden gözlem zamanının ilerlediği 1.280 kayıt var. Bu, yeni gözlemin fiyat değişmediği için kaybolmadığını gösterir; yeni Pro/Kapanış eşleşmesi veya isabet kanıtı değildir.

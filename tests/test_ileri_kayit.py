@@ -797,6 +797,24 @@ def test_closing_conflict_at_latest_same_observation_is_not_order_dependent():
         assert "x12" not in closing and closing["ou25"] == [2.0, 1.9]
 
 
+def test_closing_writer_only_repeats_unchanged_odds_with_new_observation(tmp_path):
+    ledger = IK.Ledger(tmp_path)
+    original = _ref()
+    assert S.kaydet(ledger, _refs(original), T0, None)["fiyat"] == 1
+    later = T0 + dt.timedelta(minutes=15)
+
+    assert S.kaydet(ledger, _refs(original), later, None)["fiyat"] == 0
+    fresh = {**original, "fetched_utc": IK.iso(later - dt.timedelta(minutes=1))}
+    assert S.kaydet(ledger, _refs(fresh), later, None)["fiyat"] == 1
+
+    first, second = ledger.read("fiyatlar")
+    assert second["x12"] == first["x12"]
+    assert second["ou25"] == first["ou25"]
+    assert second["fetched_utc"] == fresh["fetched_utc"]
+    assert second["kayit_utc"] == IK.iso(later)
+    assert S.kaydet(ledger, _refs(fresh), later + dt.timedelta(minutes=1), None)["fiyat"] == 0
+
+
 def test_closing_writer_keeps_exact_provider_kickoffs_independent(tmp_path):
     ledger = IK.Ledger(tmp_path)
     S.kaydet(ledger, _refs(_ref()), T0, None)
