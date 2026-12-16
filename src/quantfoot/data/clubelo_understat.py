@@ -5,13 +5,14 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import io
-import json
-import re
+import math
 from typing import Any, Mapping
 
 import requests
 
-from quantfoot.data.match_dossier import _norm
+from quantfoot.data.elo_context import _canonical_club_key
+from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.understat import extract_json_blobs
 
 CLUBELO_API = "http://api.clubelo.com/{date}"
 UNDERSTAT_LEAGUE_URL = "https://understat.com/league/{league}/{season}"
@@ -29,14 +30,14 @@ def parse_clubelo_csv(csv_text: str) -> dict[str, float]:
     for row in reader:
         club = (row.get("Club") or "").strip()
         elo_raw = (row.get("Elo") or "").strip()
-        if not club or not elo_raw:
+        if not club or not elo_raw or excluded({"home": club}):
             continue
         try:
             elo = round(float(elo_raw), 1)
         except ValueError:
             continue
-        key = _norm(club)
-        if key:
+        key = _canonical_club_key(club)
+        if key and math.isfinite(elo):
             out[key] = elo
     return out
 
@@ -63,8 +64,15 @@ def merge_clubelo_fallback(
     merged = dict(existing_payload.get("ratings") or {})
     updated = 0
     for club, elo in fresh_ratings.items():
-        merged[club] = round(float(elo), 1)
-        updated += 1
+        if excluded({"home": club}):
+            continue
+        try:
+            value = round(float(elo), 1)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if (key := _canonical_club_key(club)) and math.isfinite(value):
+            merged[key] = value
+            updated += 1
     sorted_ratings = dict(sorted(merged.items(), key=lambda kv: -float(kv[1])))
     result = dict(existing_payload)
     result["source"] = (
@@ -79,16 +87,14 @@ def merge_clubelo_fallback(
 
 def parse_understat_teams_html(html: str, league: str) -> list[dict[str, Any]]:
     """Understat lig sayfasındaki ``teamsData = JSON.parse('...')`` bloğunu ayrıştırır."""
-    m = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", html)
-    if not m:
+    raw = extract_json_blobs(html).get("teamsData")
+    if not isinstance(raw, dict):
         return []
-    decoded = m.group(1).encode("utf-8").decode("unicode_escape")
-    raw = json.loads(decoded)
     rows: list[dict[str, Any]] = []
     for team_obj in raw.values():
         title = str(team_obj.get("title") or "").strip()
         history = team_obj.get("history") or []
-        if not title or not history:
+        if not title or not history or excluded({"league": league, "home": title}):
             continue
         matches = len(history)
         goals = sum(int(h.get("scored") or 0) for h in history)
@@ -109,7 +115,7 @@ def parse_understat_teams_html(html: str, league: str) -> list[dict[str, Any]]:
             {
                 "league": league,
                 "team": title,
-                "team_key": _norm(title),
+                "team_key": _canonical_club_key(title),
                 "matches": matches,
                 "goals": goals,
                 "conceded": conceded,

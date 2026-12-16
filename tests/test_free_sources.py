@@ -86,9 +86,11 @@ def test_fpl_records_flag_gk_and_treat_doubt_as_not_out():
 def test_lineup_record_flags_missing_regular_starters():
     prev = [{"players": [{"id": "1", "name": "GK", "pos": "G", "starter": True},
                          {"id": "2", "name": "CB", "pos": "CD-L", "starter": True}]} for _ in range(4)]
+    for match, roster in enumerate(prev):
+        roster["players"] += [{"id": str(100 * (match + 1) + i), "name": str(i), "starter": True} for i in range(9)]
     reg = FA.regulars(prev)
     assert set(reg) == {"1", "2"}
-    rec = FA.lineup_record("X", [{"id": "2", "starter": True}], reg)
+    rec = FA.lineup_record("X", [{"id": str(i), "starter": True} for i in range(2, 13)], reg)
     assert rec["gk1_out"] is True and rec["def_core_out"] == 0 and rec["lineup_confirmed"] is True
     assert FA.regulars(prev[:2]) == {}  # < 3 önceki maç: düzenli oyuncu tahmini yapılmaz
 
@@ -112,3 +114,12 @@ def test_free_absences_enabled_by_default(monkeypatch):
     assert FA.enabled() is True
     monkeypatch.setenv("QF_FREE_ABSENCES", "0")
     assert FA.enabled() is False
+
+
+def test_incomplete_lineup_does_not_trigger_goalkeeper_veto():
+    reg = {"1": {"name": "Keeper", "pos": "GK", "share": .9}}
+    on = [{"id": str(i), "starter": True} for i in range(2, 13)]
+    assert FA.lineup_record("X", on, reg)["gk1_out"]
+    partial = FA.lineup_record("X", on[:10], reg)
+    assert not partial["lineup_confirmed"] and not partial["critical_absences"]
+    assert not FA.lineup_record("X", on[:10] + [on[0]], reg)["lineup_confirmed"]

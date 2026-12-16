@@ -75,7 +75,7 @@ def test_live_surge_alert_and_cooldown_with_resurge():
     ref = parse_event_to_reference(ev, books, now=now, include_live=True)
     assert ref is not None
     ref["polymarket_meta"]["steam"] = {"HOME": {"delta_5m": 0.075, "delta_15m": 0.090}}
-    ref["polymarket_meta"]["whales"] = {"count": 2, "total_usd": 9_000.0, "net_buy_usd": 9_000.0, "max_trade_usd": 6_000.0}
+    ref["polymarket_meta"]["side_whales"] = {"HOME": {"count": 2, "total_usd": 9_000.0, "net_buy_usd": 9_000.0, "max_trade_usd": 6_000.0}}
     ref["polymarket_meta"]["open_interest_usd"] = 180_000.0
 
     state: dict[str, dict] = {}
@@ -106,7 +106,7 @@ def test_prematch_wall_and_steam_alert():
     assert ref is not None
     assert ref["polymarket_meta"]["is_live"] is False
     ref["polymarket_meta"]["steam"] = {"HOME": {"delta_1h": 0.042, "delta_6h": 0.068}}
-    ref["polymarket_meta"]["whales"] = {"count": 1, "total_usd": 7_500.0, "net_buy_usd": 7_500.0, "max_trade_usd": 7_500.0}
+    ref["polymarket_meta"]["side_whales"] = {"HOME": {"count": 1, "total_usd": 7_500.0, "net_buy_usd": 7_500.0, "max_trade_usd": 7_500.0}}
 
     alerts = scan_polymarket_alerts([ref], now=now)
     assert len(alerts) == 1
@@ -132,3 +132,16 @@ def test_prematch_alarm_does_not_fire_inside_last_fifteen_minutes():
     ref["polymarket_meta"]["steam"] = {"HOME": {"delta_1h": 0.045}}
     assert scan_polymarket_alerts([ref], now=now) == []
     assert len(scan_polymarket_alerts([ref], now=now - dt.timedelta(minutes=10))) == 1
+
+
+def test_whale_flow_requires_the_same_outcome_instead_of_match_aggregate():
+    now = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc)
+    ev, books = _live_event(minutes_ago=40)
+    ref = parse_event_to_reference(ev, books, now=now, include_live=True)
+    pm = ref["polymarket_meta"]
+    pm["steam"] = {"DRAW": {"delta_5m": .03}}
+    pm["whales"] = {"net_buy_usd": 9_000.0, "max_trade_usd": 9_000.0}
+    pm["side_whales"] = {"HOME": pm["whales"]}
+    assert scan_polymarket_alerts([ref], now=now) == []
+    pm["side_whales"]["DRAW"] = {"net_buy_usd": 4500.0}
+    assert scan_polymarket_alerts([ref], now=now)[0]["reasons"] == ["CANLI_BALINA"]

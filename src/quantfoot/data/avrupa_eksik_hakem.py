@@ -12,6 +12,9 @@ from typing import Any, Iterable, Mapping
 
 import requests
 
+from quantfoot.data.arsiv import NON_PLAYED, espn_completed_phase, espn_head_referee
+from quantfoot.data.fixture_scope import espn_fixture_excluded
+
 ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard"
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary"
 EUROPE_LEAGUES = (
@@ -35,13 +38,7 @@ HTTP_HEADERS = {
 def extract_official_and_injuries(summary: Mapping[str, Any]) -> dict[str, Any]:
     """ESPN maç özetinden hakem adı, takım sakat/cezalıları ve bitmiş maç kart sayısını çıkarır."""
     game_info = summary.get("gameInfo") or {}
-    officials = game_info.get("officials") or []
-    referee = None
-    for off in officials:
-        name = str(off.get("fullName") or off.get("displayName") or "").strip()
-        if name:
-            referee = name
-            break
+    referee = espn_head_referee(game_info.get("officials"))
 
     injuries_by_team: dict[str, list[dict[str, str]]] = {}
     for block in summary.get("injuries") or []:
@@ -148,8 +145,9 @@ def scan_europe_leagues(
     finished: list[dict[str, Any]] = []
     seen_upcoming: set[str] = set()
 
+    days = tuple(dates)
     for lg in leagues:
-        for day in dates:
+        for day in days:
             try:
                 sb = sess.get(
                     ESPN_SCOREBOARD.format(league=lg),
@@ -166,7 +164,20 @@ def scan_europe_leagues(
                 if not ev_id:
                     continue
                 comp = (ev.get("competitions") or [{}])[0]
-                state = str(((comp.get("status") or {}).get("type") or {}).get("state") or "").lower()
+                participants = comp.get("competitors") or []
+                names = {p.get("homeAway"): (p.get("team") or {}).get("displayName") for p in participants}
+                if espn_fixture_excluded(ev, names.get("home"), names.get("away"), lg):
+                    continue
+                status = (comp.get("status") or ev.get("status") or {}).get("type") or {}
+                state = str(status.get("state") or "").lower()
+                if (ev.get("wasSuspended") or comp.get("wasSuspended")
+                        or NON_PLAYED.search(str(status.get("name") or "").replace("_", " "))):
+                    continue
+                if state == "post":
+                    if espn_completed_phase(status) != "FT":
+                        continue
+                elif state != "pre" or status.get("completed") is True:
+                    continue
                 try:
                     sm = sess.get(
                         ESPN_SUMMARY.format(league=lg),
@@ -175,10 +186,13 @@ def scan_europe_leagues(
                         timeout=timeout,
                     )
                     sm.raise_for_status()
-                    info = extract_official_and_injuries(sm.json())
+                    summary = sm.json()
+                    info = extract_official_and_injuries(summary)
                 except Exception:
                     continue
                 if state == "post":
+                    if not isinstance(summary.get("keyEvents"), list):
+                        continue
                     finished.append({"event_id": ev_id, "league": lg, **info})
                 elif ev_id not in seen_upcoming:
                     seen_upcoming.add(ev_id)

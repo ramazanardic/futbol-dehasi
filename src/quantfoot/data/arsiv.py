@@ -62,6 +62,22 @@ def espn_completed_phase(status: dict) -> str | None:
     return phases.pop() if len(phases) == 1 else None
 
 
+def espn_head_referee(officials) -> str | None:
+    """Only accept one explicitly identified on-field head referee."""
+    names = set()
+    for entry in officials or ():
+        if not isinstance(entry, dict):
+            continue
+        role = entry.get("position") or entry.get("role")
+        if isinstance(role, dict):
+            role = role.get("name") or role.get("displayName")
+        role = " ".join(str(role or "").strip().casefold().split())
+        name = str(entry.get("fullName") or entry.get("displayName") or "").strip()
+        if name and role in {"referee", "head referee", "main referee", "match referee"}:
+            names.add(name)
+    return next(iter(names)) if len(names) == 1 else None
+
+
 # Some openfootball lines place phase annotations after the away team, not the score.
 _PHASE_AFTER_TEAM = re.compile(r"\s+(\([^()]*\b(?:aet|a\.e\.t|pen(?:alties)?|extra time)[^()]*\))\s*$", re.I)
 

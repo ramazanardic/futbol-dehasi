@@ -59,12 +59,13 @@ def _pick_best_side(rec: Mapping[str, Any], th: AlarmThresholds) -> dict[str, An
 
     steam_map = pm.get("steam") or {}
     depth_map = pm.get("side_depth") or {}
-    whales = pm.get("whales") or {}
-    whale_net = float(whales.get("net_buy_usd") or 0.0)
-    whale_max = float(whales.get("max_trade_usd") or 0.0)
+    side_whales = pm.get("side_whales") or {}
 
     best: dict[str, Any] | None = None
     for side in ("HOME", "DRAW", "AWAY"):
+        whales = side_whales.get(side) or {}
+        whale_net = float(whales.get("net_buy_usd") or 0.0)
+        whale_max = float(whales.get("max_trade_usd") or 0.0)
         sd = steam_map.get(side) or {}
         if sd.get("stale_history"):
             continue

@@ -27,7 +27,7 @@ def extract_json_blobs(html: str) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for name, raw in _BLOB.findall(html or ""):
         try:
-            text = codecs.decode(raw, "unicode_escape")
+            text = codecs.decode(raw.encode("ascii", "backslashreplace"), "unicode_escape")
             out[name] = json.loads(text)
         except (ValueError, UnicodeDecodeError):
             continue

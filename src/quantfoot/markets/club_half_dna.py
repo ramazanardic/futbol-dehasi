@@ -16,13 +16,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-import difflib
 from functools import lru_cache
 import json
 from pathlib import Path
 import re
 import unicodedata
 
+from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.match_dossier import name_similarity
 from quantfoot.paths import REPO_ROOT
 
 CALIBRATION_PATH = REPO_ROOT / "data" / "calibration" / "club_half_dna.json"
@@ -70,7 +71,6 @@ def normalize_club_name(name: str | None) -> str:
     if not name:
         return ""
     s = unicodedata.normalize("NFKD", str(name).translate(_TR_MAP)).encode("ascii", "ignore").decode("ascii").lower()
-    s = re.sub(r"\(k\)|\(kol\)|\(w\)|\(u\d+\)", " ", s)
     raw = " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
     if raw in _TEAM_ALIASES:
         raw = _TEAM_ALIASES[raw]
@@ -107,7 +107,7 @@ def load_club_half_dna(path: Path | None = None) -> dict[str, ClubHalfDNA]:
         if not isinstance(v, dict):
             continue
         key = normalize_club_name(k)
-        if not key:
+        if not key or excluded({"home": str(v.get("club") or k), "away": k}):
             continue
         out[key] = ClubHalfDNA(
             club=str(v.get("club") or k),
@@ -121,51 +121,30 @@ def load_club_half_dna(path: Path | None = None) -> dict[str, ClubHalfDNA]:
     return out
 
 
-@lru_cache(maxsize=4096)
-def _lookup_cached(norm_q: str) -> ClubHalfDNA | None:
-    table = load_club_half_dna()
-    if not norm_q or not table:
+def _choose_club(team_name: str, table: Mapping[str, ClubHalfDNA]) -> ClubHalfDNA | None:
+    if excluded({"home": team_name}):
         return None
-    if norm_q in table:
-        return table[norm_q]
-    q_tokens = set(norm_q.split())
-    best_k = None
-    best_score = 0.0
-    for k in table:
-        ratio = difflib.SequenceMatcher(None, norm_q, k).ratio()
-        kt = set(k.split())
-        jacc = len(q_tokens & kt) / max(1, len(q_tokens | kt))
-        sub = 0.86 if (min(len(norm_q), len(k)) >= 5 and (norm_q in k or k in norm_q)) else 0.0
-        sc = max(ratio, jacc, sub)
-        if sc > best_score:
-            best_score = sc
-            best_k = k
-    return table[best_k] if (best_k is not None and best_score >= 0.84) else None
+    ranked = [(name_similarity(team_name, profile.club or key), key, profile) for key, profile in table.items()
+              if not excluded({"home": profile.club, "away": key})]
+    ranked.sort(key=lambda row: (-row[0], row[1]))
+    if not ranked or ranked[0][0] < .84 or (len(ranked) > 1 and ranked[0][0] - ranked[1][0] < .05):
+        return None
+    return ranked[0][2]
+
+
+@lru_cache(maxsize=4096)
+def _lookup_cached(team_name: str) -> ClubHalfDNA | None:
+    return _choose_club(team_name, load_club_half_dna())
 
 
 def lookup_club_dna(
     team_name: str | None,
     table: Mapping[str, ClubHalfDNA] | None = None,
 ) -> ClubHalfDNA | None:
-    """Kulüp adından ClubHalfDNA kaydını bul (normalize + fuzzy eşleme)."""
-    nq = normalize_club_name(team_name)
-    if not nq:
+    """Apply only a uniquely matched club and squad profile."""
+    if not team_name:
         return None
-    if table is None:
-        return _lookup_cached(nq)
-    if nq in table:
-        return table[nq]
-    best_v: ClubHalfDNA | None = None
-    best_sc = 0.0
-    for k, v in table.items():
-        nk = normalize_club_name(k)
-        sc = difflib.SequenceMatcher(None, nq, nk).ratio()
-        if min(len(nq), len(nk)) >= 5 and (nq in nk or nk in nq):
-            sc = max(sc, 0.86)
-        if sc > best_sc:
-            best_sc = sc
-            best_v = v
-    return best_v if best_sc >= 0.84 else None
+    return _lookup_cached(team_name) if table is None else _choose_club(team_name, table)
 
 
 def _clip(x: float, lo: float, hi: float) -> float:

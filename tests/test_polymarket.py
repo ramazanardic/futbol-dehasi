@@ -194,3 +194,17 @@ def test_excludes_women_markers_before_team_labels_are_shortened():
     ev, books = _sample_event()
     ev["isWomen"] = True
     assert parse_event_to_reference(ev, books, now=now) is None
+
+
+def test_whale_trade_parser_requires_matching_asset_direction_and_time(monkeypatch):
+    from quantfoot.data import polymarket as pm
+
+    now = dt.datetime(2026, 12, 16, 20, tzinfo=dt.timezone.utc)
+    row = {"asset": "home-yes", "conditionId": "cid-home", "outcome": "Yes", "side": "BUY",
+           "timestamp": now.timestamp() - 60, "price": ".6", "size": "10000"}
+    data = [row, {**row, "side": "SELL", "size": "4000"}, {**row, "asset": "home-no", "outcome": "No"},
+            {**row, "asset": "draw-yes"}, {**row, "conditionId": "cid-draw"}, {**row, "side": ""},
+            {**row, "timestamp": now.timestamp() + 30}, {**row, "outcome": "No"}]
+    monkeypatch.setattr(pm, "_request_json", lambda *args, **kwargs: data)
+    assert pm.fetch_whale_trades(None, "cid-home", "home-yes", now=now, min_cash_usd=2000) == {
+        "count": 2, "total_usd": 8400., "net_buy_usd": 3600., "max_trade_usd": 6000.}

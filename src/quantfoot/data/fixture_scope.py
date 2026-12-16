@@ -101,3 +101,20 @@ def excluded(row: Mapping) -> bool:
         if row.get(key) and _marked(str(row[key]), True):
             return True
     return False
+
+
+_ESPN_AGE = re.compile(r"(?:^|\W)(?:under[ -]?|u[ -]?|sub[ -]?)(?:1[5-9]|2[0-3])(?:$|\W)", re.I)
+
+
+def espn_fixture_excluded(event: Mapping, home: str | None, away: str | None,
+                          league: str | None = None, *, senior_only: bool = False) -> bool:
+    """Scope ESPN on original league/team labels, before aliases can shorten them."""
+    if excluded(event):
+        return True
+    season = event.get("season") or {}
+    season_slug = season.get("slug") if isinstance(season, Mapping) else str(season)
+    labels = (league, season_slug, event.get("name"), home, away)
+    if excluded({"league": league, "competition": season_slug, "name": event.get("name"),
+                 "home": home, "away": away}):
+        return True
+    return senior_only and any(_ESPN_AGE.search(str(v or "")) for v in labels)

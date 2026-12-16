@@ -341,7 +341,8 @@ def fetch_open_interest(
 
 def fetch_whale_trades(
     session: requests.Session,
-    condition_ids: Sequence[str],
+    condition_id: str,
+    yes_token: str,
     *,
     min_cash_usd: float = 2_500.0,
     lookback_minutes: float = 60.0,
@@ -355,34 +356,40 @@ def fetch_whale_trades(
     total_cash = 0.0
     max_trade = 0.0
     count = 0
-    for cid in dict.fromkeys(c for c in condition_ids if c):
-        if deadline is not None and time.monotonic() >= deadline:
-            break
-        data = _request_json(
-            session, "GET", f"{DATA_API}/trades",
-            params={"market": cid, "filterType": "CASH", "filterAmount": int(min_cash_usd), "limit": 25},
-            timeout=(5.0, 8.0), retries=0, deadline=deadline,
-        )
-        if not isinstance(data, list):
+    if not condition_id or not yes_token or (deadline is not None and time.monotonic() >= deadline):
+        return {}
+    data = _request_json(
+        session, "GET", f"{DATA_API}/trades",
+        params={"market": condition_id, "filterType": "CASH", "filterAmount": int(min_cash_usd), "limit": 25},
+        timeout=(5.0, 8.0), retries=0, deadline=deadline,
+    )
+    if not isinstance(data, list):
+        return {}
+    for tr in data:
+        if not isinstance(tr, Mapping) or str(tr.get("asset") or "") != yes_token:
             continue
-        for tr in data:
-            if not isinstance(tr, Mapping):
-                continue
-            ts = _as_float(tr.get("timestamp"))
-            if ts is not None and ts > 1e12:
-                ts /= 1000.0
-            if ts is None or ts < cutoff_ts:
-                continue
-            price = _as_float(tr.get("price"))
-            size = _as_float(tr.get("size"))
-            cash = _as_float(tr.get("usdcSize")) or (price * size if price is not None and size is not None else None)
-            if cash is None or cash < min_cash_usd:
-                continue
-            side = str(tr.get("side") or "").upper()
-            total_cash += cash
-            net_buy += cash if side != "SELL" else -cash
-            max_trade = max(max_trade, cash)
-            count += 1
+        if tr.get("conditionId") and str(tr["conditionId"]) != condition_id:
+            continue
+        outcome = str(tr.get("outcome") or "").strip().casefold()
+        if outcome and outcome != "yes":
+            continue
+        ts = _as_float(tr.get("timestamp"))
+        if ts is not None and ts > 1e12:
+            ts /= 1000.0
+        if ts is None or not cutoff_ts <= ts <= ref_now.timestamp():
+            continue
+        price = _as_float(tr.get("price"))
+        size = _as_float(tr.get("size"))
+        cash = _as_float(tr.get("usdcSize")) or (price * size if price is not None and size is not None else None)
+        if cash is None or cash < min_cash_usd:
+            continue
+        side = str(tr.get("side") or "").upper()
+        if side not in {"BUY", "SELL"}:
+            continue
+        total_cash += cash
+        net_buy += cash if side == "BUY" else -cash
+        max_trade = max(max_trade, cash)
+        count += 1
     return {
         "count": count,
         "total_usd": round(total_cash, 2),
@@ -486,6 +493,7 @@ def parse_event_to_reference(
     x12_spreads: list[float] = []
     x12_tokens: dict[str, str] = {}
     x12_cids: list[str] = []
+    x12_contracts: dict[str, dict[str, str]] = {}
     x12_side_imbalance: dict[str, dict[str, float]] = {}
     x12_depth_bid = 0.0
     x12_depth_ask = 0.0
@@ -579,7 +587,10 @@ def parse_event_to_reference(
             if tok:
                 x12_tokens[slot] = tok
             if m.get("conditionId"):
-                x12_cids.append(str(m["conditionId"]))
+                cid = str(m["conditionId"])
+                x12_cids.append(cid)
+                if tok:
+                    x12_contracts[slot] = {"condition_id": cid, "yes_token": tok}
 
     if {"HOME", "DRAW", "AWAY"} != set(x12_probs):
         return None
@@ -626,6 +637,7 @@ def parse_event_to_reference(
             "period": event.get("period"),
             "tokens": x12_tokens,
             "condition_ids": x12_cids,
+            "yes_contracts": x12_contracts,
         },
     }
     if ou25_spread is not None:
@@ -751,10 +763,18 @@ def fetch_polymarket_references(
                 oi = fetch_open_interest(sess, pm["condition_ids"], deadline=deadline)
                 if oi is not None:
                     pm["open_interest_usd"] = oi
-            if include_whales and pm.get("condition_ids"):
-                wh = fetch_whale_trades(sess, pm["condition_ids"], lookback_minutes=20.0 if rec_live else 60.0, now=ref_now, deadline=deadline)
-                if wh.get("count", 0) > 0:
-                    pm["whales"] = wh
+            if include_whales:
+                sides = {}
+                for side, contract in (pm.get("yes_contracts") or {}).items():
+                    if time.monotonic() >= deadline:
+                        break
+                    wh = fetch_whale_trades(sess, contract["condition_id"], contract["yes_token"],
+                                            lookback_minutes=20.0 if rec_live else 60.0,
+                                            now=ref_now, deadline=deadline)
+                    if wh.get("count", 0) > 0:
+                        sides[side] = wh
+                if sides:
+                    pm["side_whales"] = sides
 
     meta_log["references"] = len(refs)
     return refs, meta_log

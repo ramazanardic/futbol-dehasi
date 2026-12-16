@@ -5,13 +5,14 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import datetime as dt
-import difflib
 from pathlib import Path
 import unicodedata
 
 import pandas as pd
 import requests
 
+from quantfoot.data.fixture_scope import espn_fixture_excluded
+from quantfoot.data.match_dossier import name_similarity
 from quantfoot.data.loader import default_data_dir, ensure_file
 
 INTL_RESULTS_URL = "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
@@ -187,19 +188,15 @@ def normalize_club_team(name: str, known_teams: set[str] | None = None) -> str:
         return name
     key = _ascii_key(name)
     alias = _CLUB_ALIASES.get(key)
-    if alias and (known_teams is None or alias in known_teams):
+    if known_teams is None:
+        return alias or name
+    if alias in known_teams and name_similarity(name, alias) > 0:
         return alias
-    if known_teams:
-        ascii_map = {_ascii_key(t): t for t in known_teams}
-        if key in ascii_map:
-            return ascii_map[key]
-        stripped = " ".join(w for w in key.split() if w not in {"fc", "ac", "as", "sc", "rc", "cf", "fk", "sk"})
-        if stripped in ascii_map:
-            return ascii_map[stripped]
-        close = difflib.get_close_matches(name, sorted(known_teams), n=1, cutoff=0.72)
-        if close:
-            return close[0]
-    return alias or name
+    ranked = sorted(((name_similarity(name, team), team) for team in known_teams),
+                    key=lambda row: (-row[0], row[1]))
+    if ranked and ranked[0][0] >= .88 and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= .05):
+        return ranked[0][1]
+    return name
 
 
 def american_to_decimal(odds_str: str | float | int | None) -> float | None:
@@ -248,6 +245,7 @@ def _parse_espn_events(
     events: list[dict],
     canonical_fn,
     division: str | None = None,
+    league: str | None = None,
 ) -> list[LiveFixture]:
     fixtures: list[LiveFixture] = []
     for ev in events:
@@ -257,6 +255,8 @@ def _parse_espn_events(
         away_c = next(t for t in competitors if t["homeAway"] == "away")
         home_name = home_c["team"]["displayName"]
         away_name = away_c["team"]["displayName"]
+        if espn_fixture_excluded(ev, home_name, away_name, league):
+            continue
         score = f"{home_c.get('score', '0')}-{away_c.get('score', '0')}"
         status = ev["status"]["type"]["name"]
         slug = (ev.get("season") or {}).get("slug", "")
@@ -338,7 +338,7 @@ def fetch_league_slate(slug: str, date_str: str) -> tuple[str, list[LiveFixture]
     payload = resp.json()
     leagues = payload.get("leagues") or [{}]
     name = str(leagues[0].get("name") or slug)
-    return name, _parse_espn_events(payload.get("events", []), lambda n: n)
+    return name, _parse_espn_events(payload.get("events", []), lambda n: n, league=slug)
 
 
 def fetch_espn_slate(date_str: str) -> list[LiveFixture]:
@@ -359,7 +359,7 @@ def fetch_club_slate(
             resp = requests.get(f"{ESPN_LEAGUE_BASE}/{slug}/scoreboard", timeout=10)
             resp.raise_for_status()
             evs = resp.json().get("events", [])
-            return _parse_espn_events(evs, lambda n: normalize_club_team(n, known_teams), division=div_code)
+            return _parse_espn_events(evs, lambda n: normalize_club_team(n, known_teams), division=div_code, league=slug)
         except requests.RequestException:
             return []
 
@@ -473,6 +473,11 @@ def load_international_history(
     df = pd.read_csv(base_csv)
     df["date"] = pd.to_datetime(df["date"])
     df = df.dropna(subset=["date", "home_team", "away_team", "home_score", "away_score"]).copy()
+    keep = [not espn_fixture_excluded({}, r.home_team, r.away_team, getattr(r, "tournament", None),
+                                     senior_only=True) for r in df.itertuples(index=False)]
+    df = df.loc[keep].copy()
+    if df.empty:
+        return df.reset_index(drop=True)
     known_teams = set(df["home_team"]).union(set(df["away_team"]))
 
     last_date = df["date"].max().date()
@@ -501,8 +506,11 @@ def load_international_history(
                         teams = comp["competitors"]
                         hc = next(t for t in teams if t["homeAway"] == "home")
                         ac = next(t for t in teams if t["homeAway"] == "away")
-                        ht = normalize_international_team(hc["team"]["displayName"])
-                        at = normalize_international_team(ac["team"]["displayName"])
+                        raw_home, raw_away = hc["team"]["displayName"], ac["team"]["displayName"]
+                        if espn_fixture_excluded(ev, raw_home, raw_away, senior_only=True):
+                            continue
+                        ht = normalize_international_team(raw_home)
+                        at = normalize_international_team(raw_away)
                         if ht not in known_teams or at not in known_teams:
                             continue
                         try:

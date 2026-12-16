@@ -69,3 +69,15 @@ def test_score_dutching_rejects_nonfinite_input_without_poisoning_valid_scores()
     plans = optimize_score_dutching(p, odds, sizes=(2,))
     assert plans and plans[0].scores == ("0-0", "1-0")
     assert len(plans) == 1
+
+
+def test_club_dna_never_borrows_senior_profile_for_other_squads_or_tied_candidates():
+    from quantfoot.markets.club_half_dna import ClubHalfDNA, lookup_club_dna
+
+    existing = {"Barcelona": ClubHalfDNA("Barcelona", n_eff=20),
+                "Real Madrid": ClubHalfDNA("Real Madrid", n_eff=20)}
+    for name in ("Barcelona B", "Barcelona (W)", "Barcelona Women", "Barcelona (U19)", "Real Madrid Castilla"):
+        assert lookup_club_dna(name, existing) is None
+    assert lookup_club_dna("FC Barcelona", existing) is existing["Barcelona"]
+    assert lookup_club_dna("United", {"East United": existing["Barcelona"],
+                                      "West United": existing["Real Madrid"]}) is None

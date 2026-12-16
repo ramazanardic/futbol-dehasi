@@ -75,7 +75,7 @@ def test_understat_teams_parse_and_luck_signal():
 
 def test_avrupa_eksik_hakem_extract_and_ledger():
     summary = {
-        "gameInfo": {"officials": [{"fullName": "Michael Oliver"}]},
+        "gameInfo": {"officials": [{"fullName": "Michael Oliver", "position": {"name": "Referee"}}]},
         "injuries": [
             {
                 "team": {"displayName": "Real Madrid"},
@@ -141,3 +141,35 @@ def test_kalshi_cross_checks_clock_proposition_and_affirmative_side():
     assert not cross_confirm_polymarket([k], [p | {"outcome": "No"}])
     assert not cross_confirm_polymarket([k], [p | {"title": "Arsenal vs Chelsea - Arsenal to score"}])
     assert not cross_confirm_polymarket([k, k | {"ticker": "other"}], [p])
+
+
+def test_role_and_regulation_status_gate_referee_ledger():
+    from types import SimpleNamespace
+    from quantfoot.data.avrupa_eksik_hakem import scan_europe_leagues
+
+    officials = [{"fullName": "Line Judge", "position": {"name": "Assistant Referee"}},
+                 {"fullName": "Main Judge", "position": {"name": "Referee"}}]
+    assert extract_official_and_injuries({"gameInfo": {"officials": officials}})["referee"] == "Main Judge"
+    assert extract_official_and_injuries({"gameInfo": {"officials": officials[:1]}})["referee"] is None
+    ids = {"1": ("STATUS_FULL_TIME", False), "2": ("STATUS_FULL_TIME_ET", False),
+           "3": ("STATUS_CANCELED", False), "4": ("STATUS_FULL_TIME", True)}
+
+    def reply(url, **kwargs):
+        if url.endswith("/scoreboard"):
+            data = {"events": [{"id": ident, "competitions": [{"wasSuspended": suspended, "status": {
+                "type": {"name": name, "state": "post", "completed": True}}}]} for ident, (name, suspended) in ids.items()]}
+        else:
+            data = {"gameInfo": {"officials": officials}, "keyEvents": [{"type": {"text": "Yellow Card"}}]}
+        return SimpleNamespace(json=lambda: data, raise_for_status=lambda: None)
+
+    upcoming, ledger = scan_europe_leagues(["2026-12-16"], leagues=("eng.1",), session=SimpleNamespace(get=reply))
+    assert not upcoming and ledger["seen_event_ids"] == ["1"]
+    assert ledger["referees"]["Main Judge"]["yellow"] == 1
+
+
+def test_clubelo_canonical_key_and_understat_escaped_apostrophe():
+    fresh = parse_clubelo_csv("Club,Elo\nRams Basaksehir,1700\nArsenal de Sarandi,1600\n")
+    merged = merge_clubelo_fallback({"ratings": {"bueyueksehir": 1666.0, "arsenal": 1900.0}}, fresh, "2026-12-16")
+    assert merged["ratings"] == {"arsenal": 1900, "bueyueksehir": 1700, "arsenal sarandi": 1600}
+    from_html = parse_understat_teams_html(r"""var teamsData = JSON.parse('{"one":{"title":"Équipe d\'Ouest","history":[{"scored":1,"missed":0,"xG":1.1,"xGA":0.4}]}}');""", "EPL")
+    assert from_html[0]["team"] == "Équipe d'Ouest"

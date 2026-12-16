@@ -364,8 +364,8 @@ def fetch_candidate_lineups(candidates: list[dict], af: dict | None = None, *, b
 
 
 def _pos_group(pos: str | None) -> str:
-    p = (pos or "").upper()
-    if p == "G":
+    p = (pos or "").strip().upper()
+    if p in ("G", "GK") or p.startswith("GOAL"):
         return "GK"
     if p in ("F", "LF", "RF", "CF", "CF-L", "CF-R", "RCF", "LCF", "ST", "SS") or p.startswith(("CF", "LW", "RW")):
         return "ATT"
@@ -382,23 +382,34 @@ def parse_roster_summary(summary: dict) -> dict[str, dict]:
     for x in summary.get("rosters") or []:
         out[x["homeAway"]] = {"team": x["team"]["displayName"], "formation": x.get("formation"),
                               "players": [{"id": p["athlete"]["id"], "name": p["athlete"]["displayName"],
-                                           "starter": bool(p.get("starter")),
+                                           "starter": p.get("starter") is True,
                                            "pos": (p.get("position") or {}).get("abbreviation")}
                                           for p in x.get("roster") or []]}
     return out
 
 
+def _confirmed_starters(players: list[dict]) -> set[str]:
+    starters = [str(p.get("id") or "").strip() for p in players
+                if isinstance(p, dict) and p.get("starter") is True]
+    return set(starters) if len(starters) == len(set(starters)) == 11 and all(starters) else set()
+
+
 def regulars(prev_rosters: list[dict]) -> dict[str, dict]:
     """Takımın önceki maç kadrolarından düzenli ilk 11 oyuncuları: {id: {name, pos, share}} (pay >= REGULAR_SHARE)."""
+    prev_rosters = [r for r in prev_rosters if _confirmed_starters(r.get("players") or [])]
     if len(prev_rosters) < MIN_PREV_MATCHES:
         return {}
     starts: dict[str, int] = defaultdict(int)
     info: dict[str, dict] = {}
     for r in prev_rosters:
-        for p in r.get("players", []):
-            info[p["id"]] = p
-            if p.get("starter"):
-                starts[p["id"]] += 1
+        starters = _confirmed_starters(r["players"])
+        for p in r["players"]:
+            if not isinstance(p, dict) or p.get("starter") is not True:
+                continue
+            pid = str(p.get("id") or "").strip()
+            if pid in starters:
+                info[pid] = p
+                starts[pid] += 1
     n = len(prev_rosters)
     return {i: {"name": info[i]["name"], "pos": info[i].get("pos"), "share": c / n} for i, c in starts.items() if c / n >= REGULAR_SHARE}
 
@@ -406,9 +417,12 @@ def regulars(prev_rosters: list[dict]) -> dict[str, dict]:
 def lineup_record(name: str, xi: list[dict], reg: dict[str, dict]) -> dict[str, Any]:
     """İlk 11 (açıklanmış kadro) ile düzenli oyuncular karşılaştırılır: eksik düzenliler -> kalkan bayrakları."""
     rec = _empty_rec(name, "espn-kadro")
-    on = {p["id"] for p in xi if p.get("starter")}
+    on = _confirmed_starters(xi)
+    rec["lineup_confirmed"] = bool(on)
+    if not on:
+        return rec
     for pid, r in reg.items():
-        if pid in on:
+        if str(pid).strip() in on:
             continue
         g = _pos_group(r.get("pos"))
         row = {"name": r["name"], "importance": ("GK1" if g == "GK" else "CORE"), "reason": "ilk 11'de yok (düzenli oyuncu)",
@@ -423,7 +437,6 @@ def lineup_record(name: str, xi: list[dict], reg: dict[str, dict]) -> dict[str, 
             rec["att_core_out"] += 1
         else:
             rec["mid_core_out"] += 1
-    rec["lineup_confirmed"] = bool(on)
     return rec
 
 

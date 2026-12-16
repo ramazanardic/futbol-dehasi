@@ -8,6 +8,7 @@ global price was fetched, the price may not include that news yet and the match 
 
 from __future__ import annotations
 
+from quantfoot.data.arsiv import espn_head_referee
 from quantfoot.data.fixture_scope import excluded
 import datetime as dt
 from functools import lru_cache
@@ -535,14 +536,8 @@ def research(event_id: str, *, summary: dict | None = None) -> dict | None:
     venue_city = (venue.get("address") or {}).get("city")
     if venue_city:
         out["venue_city"] = venue_city
-    officials = game_info.get("officials") or []
-    if officials:
-        ref = next(
-            (o.get("displayName") for o in officials if "referee" in str((o.get("position") or {}).get("name", "")).lower()),
-            None,
-        ) or officials[0].get("displayName")
-        if ref:
-            out["referee"] = ref
+    if ref := espn_head_referee(game_info.get("officials")):
+        out["referee"] = ref
 
     series = (s.get("seasonseries") or [{}])[0] if s.get("seasonseries") else {}
     out["h2h"] = series.get("summary")
