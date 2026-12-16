@@ -2,19 +2,37 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T12:42:44+00:00.
-Maç öncesi tahmin 762, doğrulanmış sonuç 645.
+Son kayıt turu (UTC) 2026-12-16T13:42:35+00:00.
+Maç öncesi tahmin 766, doğrulanmış sonuç 647.
 
-## Aynı maçlarda 1X2 kör testi
+## Aynı karar penceresinde 1X2 kör testi
 
-Karışım iki motora eşit ağırlıkla başlar. Bir maç için yalnız tahmin anından önce deftere giren sonuçlara göre ağırlık öğrenir. Brier ve log-loss düştükçe olasılık tahmini iyileşir.
+Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kaydedilmiş olmalı.
+Öğrenen karışım eşit ağırlıkla, Log-Pool Kapanış ile başlar. İkisi de ağırlığı yalnız karar anından önce bilinen sonuçlardan öğrenir. Brier ve log-loss düştükçe olasılık tahmini iyileşir.
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 168 | %53.6 | 0.5847 | 0.9793 |
-| Kapanış | 168 | %54.2 | 0.5638 | 0.9527 |
-| Öğrenen karışım | 168 | %52.4 | 0.5733 | 0.9655 |
-| Log-Pool karışım | 168 | %54.2 | 0.5638 | 0.9527 |
+| Pro | 66 | %60.6 | 0.5368 | 0.9119 |
+| Kapanış | 66 | %53.0 | 0.5419 | 0.9233 |
+| Öğrenen karışım | 66 | %56.1 | 0.5369 | 0.9138 |
+| Log-Pool karışım | 66 | %53.0 | 0.5410 | 0.9217 |
+
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 596; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
+
+## Aynı karar penceresinde ortak gol pazarları
+
+Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan geri üretilmez. İkili bir pazarda Alt/Yok, Üst/Var olasılığının tümleyenidir; aynı maç iki kez sayılmaz. Yarı Motoru ayrı ölçülür. Bu tablo bahis getirisi ölçmez.
+
+| Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |
+|---|---:|---:|---:|---:|
+| 1.5 Üst | 0 | — | — | — |
+| 2.5 Üst | 0 | — | — | — |
+| 3.5 Üst | 0 | — | — | — |
+| 4.5 Üst | 0 | — | — | — |
+| KG Var | 0 | — | — | — |
+| Ev 1.5 Üst | 0 | — | — | — |
+| Dep 1.5 Üst | 0 | — | — | — |
 
 ## Nesine oran hareketleri
 
@@ -23,12 +41,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-0 | 67.00 | 115.00 | +71.64% |
-| 2026-12-16 | SC Vianense – CD Mafra | MS 1 | 2.26 | 3.80 | +68.14% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS 1 + 3.5 Üst | 5.39 | 8.88 | +64.75% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS X + 3.5 Üst | 19.55 | 31.50 | +61.13% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS X + 2.5 Üst | 19.75 | 31.50 | +59.49% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-1 | 54.00 | 86.00 | +59.26% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | 4-5 Gol | 4.48 | 6.97 | +55.58% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 3-0 | 22.30 | 33.00 | +47.98% |
-| 2026-12-16 | SC Vianense – CD Mafra | 2Y 1 | 2.55 | 3.77 | +47.84% |
+| 2026-12-16 | SC Vianense – CD Mafra | MS 1 | 2.26 | 3.33 | +47.35% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 4.5 Üst | 14.00 | 20.40 | +45.71% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-2 | 90.00 | 130.00 | +44.44% |
-| 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 3.5 Üst | 7.77 | 11.20 | +44.14% |
-| 2026-12-16 | SC Vianense – CD Mafra | Hnd(+1) 2 | 4.30 | 2.58 | -40.00% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | 6+ Gol | 24.85 | 34.50 | +38.83% |
