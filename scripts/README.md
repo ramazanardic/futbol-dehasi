@@ -84,6 +84,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `arsiv_espn_ligler.py`: ESPN lig kimliği tablosu.
 - `espn_lig_tara.py`: ESPN lig scoreboard'undan biten maçlar.
 - `espn_detay_tara.py`: ESPN maç özetinden İY skoru ve istatistikler.
+- `espn_devre_teyit.py`: Eski ESPN devre skorlarını tekrar doğrular. Varsayılan deneme hiçbir dosyaya yazmaz. `--yaz` yalnız doğrulanan devre kanıtını deftere ekler; ham maç sonu satırını değiştirmez.
 - `arsiv_wiki_tara.py`: Wikipedia sezon sayfalarından sonuçlar.
 - `takim_karantina.py`: eşleşmeyen takım adlarını kuyruğa yazar.
 

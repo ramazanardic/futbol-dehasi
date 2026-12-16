@@ -468,10 +468,11 @@ def parse_espn_score_evidence(data: dict, event_id: str | None = None) -> dict:
     if not isinstance(competitions, list) or len(competitions) != 1 or not isinstance(competitions[0], dict):
         return rec
     comp = competitions[0]
-    if event_id is not None and any(
-        obj.get("id") is not None and str(obj["id"]) != str(event_id) for obj in (header, comp)
-    ):
+    ids = {str(obj["id"]) for obj in (header, comp) if obj.get("id") is not None}
+    if event_id is not None and ids - {str(event_id)}:
         return rec
+    if len(ids) == 1 and (observed_id := next(iter(ids))).isdigit():
+        rec["espn_event_id"] = observed_id
     status = comp.get("status")
     st = status.get("type") if isinstance(status, dict) else None
     if not isinstance(st, dict):

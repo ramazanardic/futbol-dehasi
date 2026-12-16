@@ -103,3 +103,8 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - Kör pazar ölçümü de ortak sonuç doğrulamasını kullanır. Çelişkili skor, iptal veya tamamlanmamış sonuç, yanlış başlama saati ya da farklı maç kimliklerine bağlanan aynı ESPN/LiveScore olayı ilk satıra göre puanlanmaz. Ham defter değiştirilmedi.
 
 Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olmayan ESPN 0–0 devresi maskelendi. Bu 49 maçın tamamının 90 dakika skoru korunuyor. Bu bir yanlış-skor iddiası değil, eksik kanıt tespitidir.
+
+### Tur 14 — Önceki ESPN devrelerinin tekrar doğrulanması
+
+- `espn_devre_teyit.py` varsayılan olarak yalnız denetim yapar. Kaynağın açık olay kimliği, kesin başlama saati, sıralı takım adları, maçın tamamlandığı aşama ve 90 dakika skoru aynı olmalıdır. Devre ancak bütün golleri uzlaştıran kanıtla kabul edilir.
+- Yazma açıkça seçilirse ham satır korunur, devre doğrulaması ayrı gözlem saatiyle eklenir. Mevcut doğrulanmış devre ve çelişkili kayıt üzerine yazılmaz; ikinci çalışma aynı kaydı yeniden eklemez.
