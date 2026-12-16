@@ -1008,7 +1008,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                  f"Premier League FPL durum bilgisi {len(counts['fpl_durum'])} maç. "
                  "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
     from quantfoot.evaluation.performans_paneli import (
-        PAIR_MAX_GAP_MINUTES, PAIR_MIN_LEAD_MINUTES, comparison, goal_comparison, movements,
+        PAIR_MAX_GAP_MINUTES, PAIR_MIN_LEAD_MINUTES, comparison, goal_comparison, movements, pair_coverage,
     )
 
     forecasts = prematch(t)
@@ -1035,6 +1035,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     latest = max((utc(r["kayit_utc"]) for r in c if r.get("kayit_utc")), default=None)
     panel = {"son_calisma": iso(latest) if latest else None, "kayit": len(forecasts), "sonuc": len(joined),
              "motorlar": same_window, "ortak_gol_pazarlari": shared_goals, "hareketler": movements(nes, forecasts),
+             "eslesme_kapsami": pair_coverage(forecasts, pro),
              "motor_karsilastirma": {"pazar": "1X2", "en_az_mac_onu_dk": PAIR_MIN_LEAD_MINUTES,
                                     "en_cok_kayit_farki_dk": PAIR_MAX_GAP_MINUTES}}
     _write(out_dir / "panel.json", json.dumps(panel, ensure_ascii=False, separators=(",", ":")) + "\n")
@@ -1051,7 +1052,12 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     for name, v in panel["motorlar"].items():
         if v["n"]:
             lines.append(f"| {name} | {v['n']} | %{100*v['isabet']:.1f} | {v['brier']:.4f} | {v['logloss']:.4f} |")
-    lines += ["", "## Aynı karar penceresinde ortak gol pazarları", "",
+    coverage = panel["eslesme_kapsami"]
+    lines += ["", "Eşleşme kapsamı (sonuç bekleyenler dahil): "
+              + "; ".join(f"{name} {count}" for name, count in coverage.items()) + ".",
+              "Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan "
+              "ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.", "",
+              "## Aynı karar penceresinde ortak gol pazarları", "",
               "Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan geri üretilmez. "
               "İkili bir pazarda Alt/Yok, Üst/Var olasılığının tümleyenidir; aynı maç iki kez sayılmaz. "
               "Yarı Motoru ayrı ölçülür. Bu tablo bahis getirisi ölçmez.", "",

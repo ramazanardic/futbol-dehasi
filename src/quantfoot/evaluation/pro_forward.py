@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from numbers import Real
 
 from quantfoot.data.fixture_identity import fixture_similarity
+from quantfoot.data.fixture_time import fixture_time
 from quantfoot.data.open_matchday import OpenMatchdayFixture, forecast_from_league_data
 from quantfoot.evaluation import ileri_kayit as ik
 from quantfoot.models.xg_dixon_coles import MatchObservation
@@ -50,12 +51,55 @@ def goal_probabilities(forecast):
     return out
 
 
+def _closing_snapshot(rows, kickoff, observed):
+    """Compute a research-only Closing forecast from this run's proven source quotes."""
+    from quantfoot.models.kapanis_motoru import predict_from_odds
+
+    stamped = []
+    for row in rows:
+        received = fixture_time(row.get("kayit_utc"))
+        if received is None or received > observed or str(row.get("kaynak") or "").casefold() == "nesine":
+            continue
+        clean = dict(row)
+        for key, time_key in (("x12", "fetched_utc"), ("ou25", "ou25_fetched_utc")):
+            provider_ko = fixture_time(row.get(key + "_kickoff_utc"))
+            quote_time = fixture_time(row.get(time_key))
+            if (provider_ko != fixture_time(kickoff) or quote_time is None
+                    or not dt.timedelta(0) <= observed - quote_time <= dt.timedelta(hours=ik.MAX_SHARP_AGE_H)):
+                clean.pop(key, None)
+        stamped.append(clean)
+    if not stamped:
+        return None
+    mid = stamped[0]["id"]
+    quote = ik.closing_prices(stamped, {mid: kickoff}).get(mid) or {}
+    if not quote.get("x12"):
+        return None
+    ou = quote.get("ou25")
+    market_prob = predict_from_odds(quote["x12"], ou)
+    keys = ik.KAPANIS_KEYS if ou else ("MS 1", "MS X", "MS 2")
+    return {"id": mid, "kickoff_utc": kickoff, "fetched_utc": quote["fetched_utc"],
+            "x12_kickoff_utc": quote["x12_kickoff_utc"], "kaynak": quote.get("kaynak"),
+            "ou25_fetched_utc": quote.get("ou25_fetched_utc"), "ou25_kickoff_utc": quote.get("ou25_kickoff_utc"),
+            "ou25_source": quote.get("ou25_source"), "kapanis": ik.slim(market_prob, keys)}
+
+
 def record(ledger, root, now, clock, version):
+    from quantfoot.evaluation.performans_paneli import PAIR_MIN_LEAD_MINUTES
+
     existing = {r["id"] for r in ledger.read("pro")}
     by_league = defaultdict(list)
     for row in ik.prematch(ledger.read_canonical("tahminler")[0]).values():
         if row["id"] not in existing and ik.utc(row["kickoff_utc"]) > now and row.get("lig"):
             by_league[row["lig"]].append(row)
+    if not by_league:
+        return 0
+    active_ids = {row["id"] for rows in by_league.values() for row in rows}
+    current_quotes = defaultdict(list)
+    run_start = ik.utc(ik.iso(now))
+    for row in ledger.read_canonical("fiyatlar")[0]:
+        stamped = fixture_time(row.get("kayit_utc"))
+        if row.get("id") in active_ids and stamped is not None and stamped >= run_start:
+            current_quotes[row["id"]].append(row)
     total = 0
     for league, rows in by_league.items():
         day = now.date()
@@ -82,15 +126,24 @@ def record(ledger, root, now, clock, version):
             stamp = clock()
             saved = []
             for f in output["fixtures"]:
-                if stamp >= ik.utc(f["kickoff_utc"]):
+                observed = clock() if current_quotes.get(f["id"]) else stamp
+                if observed >= ik.utc(f["kickoff_utc"]):
                     continue
+                closing = _closing_snapshot(current_quotes.get(f["id"], []), f["kickoff_utc"], observed)
+                completed = clock() if closing else observed
+                if completed >= ik.utc(f["kickoff_utc"]):
+                    continue
+                if closing and completed > ik.utc(f["kickoff_utc"]) - dt.timedelta(minutes=PAIR_MIN_LEAD_MINUTES):
+                    closing = None
                 forecast = f["forecast"]
                 probs = forecast["1x2"]
-                row = {"id": f["id"], "kickoff_utc": f["kickoff_utc"], "kayit_utc": ik.iso(stamp),
+                row = {"id": f["id"], "kickoff_utc": f["kickoff_utc"], "kayit_utc": ik.iso(completed),
                        "lig": league, "surum": version, "son_egitim_tarihi": output["latest_result_date"],
                        "pro": dict(zip(("MS 1", "MS X", "MS 2"), (probs[k] for k in ("home", "draw", "away"))))}
                 if goals := goal_probabilities(forecast):
                     row["pro_gol"] = goals
+                if closing:
+                    row["kap_eszamanli"] = {**closing, "kayit_utc": row["kayit_utc"]}
                 saved.append(row)
             total += ledger.append("pro", saved)
     return total

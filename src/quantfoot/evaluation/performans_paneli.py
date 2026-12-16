@@ -43,16 +43,56 @@ def _valid_vector(row, field):
     return ik._vector(values, KEYS)
 
 
+def _closing_for_pair(first, pro):
+    from quantfoot.data.fixture_time import fixture_time
+
+    contemporaneous = pro.get("kap_eszamanli")
+    if isinstance(contemporaneous, dict) and contemporaneous.get("id") == first.get("id"):
+        try:
+            same_record = (ik.utc(contemporaneous["kayit_utc"]) == ik.utc(pro["kayit_utc"])
+                           and ik.utc(contemporaneous["kickoff_utc"]) == ik.utc(first["kickoff_utc"]))
+        except (TypeError, ValueError, KeyError):
+            same_record = False
+        decision = _pair_decision(contemporaneous, pro) if same_record else None
+        if decision is not None:
+            provider = fixture_time(contemporaneous.get("x12_kickoff_utc"))
+            if provider == fixture_time(first.get("kickoff_utc")):
+                if (fixture_time(contemporaneous.get("ou25_kickoff_utc")) != provider
+                        or not contemporaneous.get("ou25_fetched_utc")):
+                    contemporaneous = {**contemporaneous, "kapanis": {
+                        key: value for key, value in (contemporaneous.get("kapanis") or {}).items() if key in KEYS
+                    }}
+                return contemporaneous, decision, "eşzamanlı araştırma kaydı"
+    return first, _pair_decision(first, pro), "ilk kapanış kaydı"
+
+
+def pair_coverage(forecasts, pro):
+    """Separate absent records, rejected timelines and eligible snapshot origins."""
+    summary = {"Pro kaydı yok": 0, "eşit pencere dışında": 0,
+               "ilk kapanış kaydı": 0, "eşzamanlı araştırma kaydı": 0}
+    for mid, first in forecasts.items():
+        peer = pro.get(mid)
+        if not peer:
+            summary["Pro kaydı yok"] += 1
+            continue
+        _, decision, source = _closing_for_pair(first, peer)
+        summary[source if decision is not None else "eşit pencere dışında"] += 1
+    return summary
+
+
 def comparison(joined, pro):
     """Compare archived 1X2 forecasts under a shared decision window; train on available results."""
     events = []
     for j in joined:
         t = j.tahmin
         p = pro.get(t["id"])
-        if not p or (decision := _pair_decision(t, p)) is None:
+        if not p:
+            continue
+        closing, decision, _ = _closing_for_pair(t, p)
+        if decision is None:
             continue
         a = _valid_vector(p, "pro")
-        b = _valid_vector(t, "kapanis")
+        b = _valid_vector(closing, "kapanis")
         k = ik._index(KEYS, j.ft, j.ht)
         known = ik.result_known_at(j.sonuc, kickoff=ik.utc(t["kickoff_utc"]))
         if a and b and k is not None and known is not None:
@@ -81,11 +121,12 @@ def goal_comparison(joined, pro):
     for j in joined:
         t = j.tahmin
         p = pro.get(t["id"])
-        if not p or not p.get("pro_gol") or _pair_decision(t, p) is None:
+        if not p or not p.get("pro_gol"):
             continue
-        if ik.result_known_at(j.sonuc, kickoff=ik.utc(t["kickoff_utc"])) is None:
+        closing, decision, _ = _closing_for_pair(t, p)
+        if decision is None or ik.result_known_at(j.sonuc, kickoff=ik.utc(t["kickoff_utc"])) is None:
             continue
-        pa, pb = p["pro_gol"], t.get("kapanis") or {}
+        pa, pb = p["pro_gol"], closing.get("kapanis") or {}
         if not isinstance(pa, dict) or not isinstance(pb, dict):
             continue
         for key, group in scores.items():

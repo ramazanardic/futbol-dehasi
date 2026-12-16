@@ -72,3 +72,16 @@ def test_goal_market_pairing_uses_only_same_market_and_valid_window():
     assert result['Ev 1.5 Üst']['Pro']['n'] == result['Dep 1.5 Üst']['Kapanış']['n'] == 0
     later = {**p, 'kayit_utc': '2026-12-11T17:15:00Z'}
     assert goal_comparison([j], {'fixture': later})['KG Var']['Pro']['n'] == 0
+
+
+def test_pair_uses_separately_frozen_closing_when_first_snapshot_is_much_older():
+    j, p = _paired_forecasts()
+    p["kayit_utc"] = "2026-12-11T17:35:00Z"
+    p["kap_eszamanli"] = {"id": "fixture", "kickoff_utc": j.tahmin["kickoff_utc"],
+                          "x12_kickoff_utc": j.tahmin["kickoff_utc"],
+                          "kayit_utc": p["kayit_utc"], "fetched_utc": "2026-12-11T17:32:00Z",
+                          "kapanis": dict(zip(KEYS, [.2, .3, .5]))}
+    scores = comparison([j], {'fixture': p})
+    assert scores['Kapanış']['n'] == 1 and scores['Kapanış']['isabet'] == 0
+    p["kap_eszamanli"]["fetched_utc"] = "2026-12-11T17:36:00Z"
+    assert comparison([j], {'fixture': p})['Kapanış']['n'] == 0

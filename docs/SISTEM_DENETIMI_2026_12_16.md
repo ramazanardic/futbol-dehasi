@@ -180,3 +180,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Yeni standart Pro tahminlerinin maç önü satırına kendi skor modelindeki 1,5 / 2,5 / 3,5 / 4,5 gol, karşılıklı gol ve ev/deplasman 1,5 takım golü olasılıkları eklenir. Kapanış'ın mevcut tahmininde bulunan 4,5 de ileri deftere alınır. Gerçek oran uydurulmaz; eski defterdeki maçlar bugünden yeniden tahmin edilmez.
 - Panel, her pazar için ortak doğrulanmış sonucu ve iki maç önü tahmini aynı karar penceresinde ölçer (başlamaya en az 60 dk, kayıt farkı en çok 5 dk). Alt/Yok, Üst/Var'ın tümleyenidir; aynı maç iki kez sayılmaz. 1X2 ve Yarı ayrı kalır; canlı seçim kuralları değişmez.
 - Ağsız gerçek motor denemesinde tek yeni maç satırına yedi pazar da yazıldı. Sabit `70fcbec` arşivinde 171 eski Pro satırı var, hiçbiri yeni gol olasılıklarını taşımıyor; yedi pazarın da geçmiş ileri kıyas örneklemi 0. Sonraki normal koşularda oluşan kayıtlar sonuçlandıkça sayı artabilir; canlı kazanç iddiası değildir.
+
+### Tur 27 — Aynı turda araştırma amaçlı ortak kayıt
+
+- Sabit `58a7436` defteri: 170 ortak maçtan 67'si aynı karar penceresinde; 102'sinde kayıtlar 5 dakikadan uzak, biri maçtan önceki 60 dakikalık son bölümde. Sonuçlanmış 168 ortak maçta dağılım 66 / 101 / 1. Kontrol anında yayımlanmış son normal ileri defter turu 12:42 UTC, gol alanı olan yeni Pro satırı yoktu.
+- Standart Pro'nun yeni bir maç kaydı oluşturduğu turda aynı maçın güncel, sağlayıcı başlangıç saati doğrulanmış keskin oranı deftere girdiyse, yalnız ölçüm için bir Kapanış tahmini hesaplanıp aynı Pro satırına eklenir. Eski ilk tahmin, seçimler ve ham fiyatlar değiştirilmez. Geç, eski veya başka saatin fiyatı kullanılmaz. 2,5 kaynağı doğrulanamazsa eşzamanlı kopya yalnız 1X2 taşır.
+- Panel, ilk Kapanış kaydıyla eşleşenleri, eşzamanlı araştırma eşleşmelerini, pencere dışını ve Pro kaydı olmayanları ayrı sayar. Doğrulama ağsız; GitHub iş akışı elle çalıştırılmadı.

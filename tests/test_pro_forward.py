@@ -75,3 +75,23 @@ def test_pro_records_native_goal_probabilities_but_does_not_backfill(tmp_path, m
     assert pro.record(ledger, root, NOW, lambda: NOW + dt.timedelta(minutes=5), "v2") == 0
     assert pro.record(ledger, root, KO, lambda: KO, "v3") == 0
     assert ledger.read("pro") == [row]
+
+
+def test_new_pro_record_freezes_current_verified_closing_without_rewriting_first(tmp_path, monkeypatch):
+    ledger, root = prepare(tmp_path)
+    monkeypatch.setattr(pro, "forecast_from_league_data", predict_only_prior)
+    first, = ledger.read("tahminler")
+    later = NOW + dt.timedelta(minutes=25)
+    quote = {"id": first["id"], "kickoff_utc": ik.iso(KO), "kayit_utc": ik.iso(later),
+             "fetched_utc": ik.iso(later - dt.timedelta(minutes=1)), "x12_kickoff_utc": ik.iso(KO),
+             "x12": [2.1, 3.5, 3.9], "kaynak": "Pinnacle", "ou25": [1.9, 1.9],
+             "ou25_fetched_utc": ik.iso(later), "ou25_kickoff_utc": ik.iso(KO), "ou25_source": "Pinnacle"}
+    ledger.append("fiyatlar", [quote])
+    seen = later + dt.timedelta(seconds=4)
+    original = ledger.read("tahminler")
+    assert pro.record(ledger, root, later, lambda: seen, "v") == 1
+    row, = ledger.read("pro")
+    pair = row["kap_eszamanli"]
+    assert pair["kayit_utc"] == row["kayit_utc"] == ik.iso(seen)
+    assert pair["fetched_utc"] == quote["fetched_utc"]
+    assert "2.5 Üst" in pair["kapanis"] and ledger.read("tahminler") == original
