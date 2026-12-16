@@ -19,6 +19,8 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from quantfoot.evaluation.zaman_kapisi import egitim_kesimi_dogrula
+
 MODEL_DIR = Path(__file__).resolve().parents[3] / "data" / "calibration" / "oran_kaymasi"
 
 MARKETS: dict[str, dict[str, Any]] = {
@@ -164,6 +166,7 @@ def train(df: pd.DataFrame, market: str, until: str, seed: int = 7) -> DriftMode
     import lightgbm as lgb
 
     d = usable(df[df.MatchDate < until], market)
+    egitim_kesimi_dogrula(d["MatchDate"], until, etiket=f"oran kayması {market} eğitimi")
     X = frame_features(d, market)
     y = frame_target(d, market)
     rng = np.random.default_rng(seed)

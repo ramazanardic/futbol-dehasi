@@ -222,10 +222,9 @@ def _source(df: pd.DataFrame) -> pd.Series:
 
 
 def _norm_team(name: str) -> str:
-    import re
-    import unicodedata
-    s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode("ascii").lower()
-    return re.sub(r"[^a-z0-9]+", "", s)
+    from quantfoot.data.ad_anahtari import sikisik_anahtar
+
+    return sikisik_anahtar(name)
 
 
 _TEAM_AFFIX = (

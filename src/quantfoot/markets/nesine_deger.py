@@ -24,6 +24,7 @@ import numpy as np
 
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
+from quantfoot.models.probability_fusion import devig_power as _canonical_devig_power
 
 NESINE_PREBULTEN_URL = "https://bulten.nesine.com/api/bulten/getprebultenfull"
 NESINE_HEADERS = {
@@ -77,28 +78,17 @@ def makul_marj(odds: Iterable[Any]) -> bool:
 
 
 def devig_power(odds: Iterable[float]) -> list[float] | None:
-    """Power devig: Σ (1/o)^k = 1. Uzun oranı sıfıra itmez (Goto'nun aksine)."""
+    """Power devig: Σ (1/o)^k = 1. Uzun oranı sıfıra itmez (Goto'nun aksine).
+
+    Hesap tek kanonik uygulamadadır (``probability_fusion.devig_power``); burada yalnız geçersiz girdi ``None`` döner.
+    """
     try:
         items = list(odds)
         if any(isinstance(o, (bool, np.bool_)) for o in items):
             return None
-        prices = [float(o) for o in items]
+        return _canonical_devig_power([float(o) for o in items])
     except (TypeError, ValueError, OverflowError):
         return None
-    if len(prices) < 2 or any(not math.isfinite(o) or o <= 1.0 for o in prices):
-        return None
-    inv = 1.0 / np.asarray(prices, dtype=float)
-    if abs(inv.sum() - 1.0) < 1e-9:
-        return [float(v) for v in inv / inv.sum()]
-    lo, hi = 0.5, 3.0
-    for _ in range(80):
-        k = 0.5 * (lo + hi)
-        if (inv ** k).sum() > 1.0:
-            lo = k
-        else:
-            hi = k
-    p = inv ** (0.5 * (lo + hi))
-    return [float(v) for v in p / p.sum()]
 
 
 def _parse_time(value: Any) -> dt.datetime | None:

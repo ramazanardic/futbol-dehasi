@@ -145,10 +145,11 @@ def scan_polymarket_alerts(
     refs: Sequence[Mapping[str, Any]],
     *,
     now: dt.datetime,
-    thresholds: AlarmThresholds = AlarmThresholds(),
+    thresholds: AlarmThresholds | None = None,
     state: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Referans listesinden eşiği geçen ve soğuma süresinde olmayan alarmları döner."""
+    thresholds = thresholds or AlarmThresholds()
     prev_state = state or {}
     out: list[dict[str, Any]] = []
     for rec in refs:

@@ -27,19 +27,29 @@ def _normalize(probs: Sequence[float]) -> list[float]:
 
 
 def devig_power(odds: Sequence[float]) -> list[float]:
-    """Remove bookmaker overround using exact Power method (FLB-aware, pure Python)."""
+    """Remove bookmaker overround using the exact Power method (FLB-aware, pure Python).
+
+    Solves ``sum((1/o)**k) == 1`` for ``k``. This is the single canonical scalar implementation; the other
+    scalar helpers (``nesine_deger``, ``kadro_haber``, ``ileri_kayit``) delegate here. Underround prices
+    (``sum(1/o) < 1``) use the same equation with ``k < 1`` so every caller gets one answer.
+    """
     clean = [float(o) for o in odds]
     if len(clean) < 2 or any(not math.isfinite(o) or o <= 1.0 for o in clean):
         raise ValueError("All decimal odds must be finite and greater than 1.0.")
     inv = [1.0 / o for o in clean]
     overround = sum(inv)
-    if overround <= 1.0 + 1e-12:
+    if abs(overround - 1.0) <= 1e-12:
         return _normalize(inv)
 
-    lo, hi = 1.0, 2.0
-    while sum(p ** hi for p in inv) > 1.0 and hi < 64.0:
-        hi *= 2.0
-    for _ in range(80):
+    if overround > 1.0:
+        lo, hi = 1.0, 2.0
+        while sum(p ** hi for p in inv) > 1.0 and hi < 64.0:
+            hi *= 2.0
+    else:
+        lo, hi = 0.5, 1.0
+        while sum(p ** lo for p in inv) < 1.0 and lo > 1e-6:
+            lo *= 0.5
+    for _ in range(100):
         mid = 0.5 * (lo + hi)
         if sum(p ** mid for p in inv) > 1.0:
             lo = mid

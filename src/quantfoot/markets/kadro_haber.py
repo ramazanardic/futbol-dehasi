@@ -18,6 +18,8 @@ from typing import Any, Iterable
 
 import numpy as np
 
+from quantfoot.models.probability_fusion import devig_power as _canonical_devig_power
+
 ROOT = Path(__file__).resolve().parents[3]
 EFFECTS_PATH = ROOT / "reports" / "research" / "ilk11_piyasa.json"
 GROUPS = ("GK", "DEF", "MID", "FWD")
@@ -87,16 +89,8 @@ def load_effects(path: Path | None = None, kind: str = "opening") -> dict[str, f
 
 # --------------------------------------------------------------------------- fiyat
 def devig_power(odds: Iterable[float]) -> np.ndarray:
-    inv = 1.0 / np.asarray(list(odds), dtype=float)
-    lo, hi = 0.5, 3.0
-    for _ in range(60):
-        k = 0.5 * (lo + hi)
-        if (inv ** k).sum() > 1.0:
-            lo = k
-        else:
-            hi = k
-    p = inv ** (0.5 * (lo + hi))
-    return p / p.sum()
+    """Power devig (tek kanonik uygulama: ``probability_fusion.devig_power``), dizi olarak."""
+    return np.asarray(_canonical_devig_power(list(odds)), dtype=float)
 
 
 def _pois(lam: float) -> np.ndarray:
@@ -126,11 +120,17 @@ def price_probs(ref: dict) -> dict[str, float] | None:
     x12 = ref.get("x12")
     if not x12 or len(x12) != 3 or min(x12) <= 1:
         return None
-    p = devig_power(x12)
+    try:
+        p = devig_power(x12)
+    except (TypeError, ValueError):
+        return None  # NaN/sonsuz fiyat: sessizce NaN olasılık üretme
     out = {"1": float(p[0]), "X": float(p[1]), "2": float(p[2])}
     ou = ref.get("ou")
     if ou and len(ou) == 2 and abs(float(ou[0]) - 2.5) < 1e-9 and len(ou[1]) == 2 and min(ou[1]) > 1:
-        po = devig_power(ou[1])
+        try:
+            po = devig_power(ou[1])
+        except (TypeError, ValueError):
+            return out
         out["U2.5"], out["A2.5"] = float(po[0]), float(po[1])
     return out
 

@@ -32,6 +32,7 @@ from quantfoot.models.probability_fusion import (
 )
 from quantfoot.config import DEFAULT_CONFIG
 from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
+from quantfoot.evaluation.zaman_kapisi import egitim_kesimi_dogrula
 
 _CAL_CFG = DEFAULT_CONFIG.calibration
 _PI_CFG = DEFAULT_CONFIG.pi_ratings
@@ -85,6 +86,7 @@ def _collect_oos_predictions(
     init_slice = [x for x in ordered[:min_train] if x.date < first_day]
     if not init_slice:
         raise ValueError("Need at least one match before the first forecast day to fit the initial models.")
+    egitim_kesimi_dogrula((x.date for x in init_slice), first_day, etiket="walk-forward ilk eğitim")
     models = active_models(init_slice)
     preds: dict[str, list[list[float]]] = {k: [] for k in models}
     outcomes: list[int] = []
@@ -108,6 +110,7 @@ def _collect_oos_predictions(
             pending = []
         if idx > min_train and (idx - min_train) % max(1, refit_every) == 0:
             train_slice = [x for x in ordered[:idx] if x.date < m.date]
+            egitim_kesimi_dogrula((x.date for x in train_slice), m.date, etiket="walk-forward yeniden eğitim")
         else:
             train_slice = []
         if train_slice:
