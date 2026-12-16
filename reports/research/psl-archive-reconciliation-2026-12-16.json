@@ -23,7 +23,8 @@
         5
       ],
       "event_id": "2674063",
-      "source": "https://psl.co.za/matchcentre/detail/2674063-kruger-united-vs-mamelodi-sundowns"
+      "source": "https://psl.co.za/matchcentre/detail/2674063-kruger-united-vs-mamelodi-sundowns",
+      "status": "FT"
     },
     {
       "date": "2026-11-28",
@@ -34,7 +35,8 @@
         0
       ],
       "event_id": "2674061",
-      "source": "https://psl.co.za/matchcentre/detail/2674061-chippa-united-vs-kaizer-chiefs"
+      "source": "https://psl.co.za/matchcentre/detail/2674061-chippa-united-vs-kaizer-chiefs",
+      "status": "FT"
     },
     {
       "date": "2026-12-15",
@@ -45,7 +47,8 @@
         1
       ],
       "event_id": "2674074",
-      "source": "https://psl.co.za/matchcentre/detail/2674074-chippa-united-vs-amazulu-fc"
+      "source": "https://psl.co.za/matchcentre/detail/2674074-chippa-united-vs-amazulu-fc",
+      "status": "FT"
     },
     {
       "date": "2026-12-15",
@@ -56,7 +59,8 @@
         2
       ],
       "event_id": "2674079",
-      "source": "https://psl.co.za/matchcentre/detail/2674079-durban-city-vs-marumo-gallants"
+      "source": "https://psl.co.za/matchcentre/detail/2674079-durban-city-vs-marumo-gallants",
+      "status": "FT"
     },
     {
       "date": "2026-12-15",
@@ -67,7 +71,8 @@
         1
       ],
       "event_id": "2674080",
-      "source": "https://psl.co.za/matchcentre/detail/2674080-kaizer-chiefs-vs-ts-galaxy"
+      "source": "https://psl.co.za/matchcentre/detail/2674080-kaizer-chiefs-vs-ts-galaxy",
+      "status": "FT"
     },
     {
       "date": "2026-12-15",
@@ -78,7 +83,8 @@
         1
       ],
       "event_id": "2674075",
-      "source": "https://psl.co.za/matchcentre/detail/2674075-kruger-united-vs-siwelele"
+      "source": "https://psl.co.za/matchcentre/detail/2674075-kruger-united-vs-siwelele",
+      "status": "FT"
     },
     {
       "date": "2026-12-15",
@@ -89,7 +95,9 @@
         0
       ],
       "event_id": "2674078",
-      "source": "https://psl.co.za/matchcentre/detail/2674078-stellenbosch-fc-vs-milford-fc"
+      "source": "https://psl.co.za/matchcentre/detail/2674078-stellenbosch-fc-vs-milford-fc",
+      "status": "FT"
     }
-  ]
+  ],
+  "frozen_archive_published_utc": "2026-12-15T22:24:48Z"
 }
