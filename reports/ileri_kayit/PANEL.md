@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T05:26:42+00:00.
-Maç öncesi tahmin 740, doğrulanmış sonuç 642.
+Son kayıt turu (UTC) 2026-12-16T06:26:57+00:00.
+Maç öncesi tahmin 747, doğrulanmış sonuç 642.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 3-3 | 41.00 | 51.00 | +24.39% |
 | 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 4-2 | 86.00 | 105.00 | +22.09% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | 6+ Gol | 8.88 | 10.80 | +21.62% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 3-3 | 41.00 | 49.50 | +20.73% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 1 + 4.5 Üst | 14.80 | 17.95 | +21.28% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | 6+ Gol | 8.88 | 10.75 | +21.06% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 4-1 | 79.00 | 94.00 | +18.99% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 6.78 | -17.82% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 2-4 | 42.00 | 49.00 | +16.67% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 1 + 4.5 Üst | 14.80 | 17.25 | +16.55% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 1 + 3.5 Üst | 9.35 | 11.00 | +17.65% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 5.76 | -15.04% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 2 + 4.5 Üst | 6.73 | 7.67 | +13.97% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 4-1 | 79.00 | 90.00 | +13.92% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 1-5 | 73.00 | 83.00 | +13.70% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 3-2 | 27.50 | 31.50 | +14.55% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 2-4 | 42.00 | 48.00 | +14.29% |
