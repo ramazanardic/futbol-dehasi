@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from datetime import timedelta
 
 from quantfoot.evaluation import ileri_kayit as IK
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 
 MARKETS = {
     "MS": ("MS 1", "MS X", "MS 2"),
@@ -54,10 +55,10 @@ def verified_at(row):
         stamp = IK.utc(row["kiyas_utc"])
         ref = IK.utc(row["model_fiyat_utc"])
         board = IK.utc(row["bulten_gozlem_utc"])
-        same_window = (stamp < ko and timedelta(0) <= stamp - ref <= timedelta(hours=2)
+        same_window = (stamp < ko and timedelta(0) <= stamp - ref <= timedelta(hours=MAX_SHARP_AGE_H)
                        and timedelta(0) <= stamp - board <= timedelta(minutes=5))
         if same_window and (not row.get("model_ou25_kullanildi")
-                            or timedelta(0) <= stamp - IK.utc(row["model_ou25_utc"]) <= timedelta(hours=2)):
+                            or timedelta(0) <= stamp - IK.utc(row["model_ou25_utc"]) <= timedelta(hours=MAX_SHARP_AGE_H)):
             return stamp
     except (KeyError, TypeError, ValueError):
         pass

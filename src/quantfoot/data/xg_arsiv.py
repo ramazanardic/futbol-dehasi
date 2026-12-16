@@ -107,8 +107,8 @@ def fetch_league_season(session, league: str, season: int, *, timeout: float = 3
     except requests.RequestException as exc:
         page_status = f"sayfa hata: {type(exc).__name__}"
     dates = dates_from_html(html) if html else None
-    if dates is not None:
-        return parse_dates(dates, league, season), "tamam (sayfa)"
+    if dates is not None and (rows := parse_dates(dates, league, season)):
+        return rows, "tamam (sayfa)"
     headers = {**base_headers, "X-Requested-With": "XMLHttpRequest", "Referer": page,
                "Accept": "application/json, text/javascript, */*; q=0.01"}
     try:
@@ -116,7 +116,8 @@ def fetch_league_season(session, league: str, season: int, *, timeout: float = 3
         if r.status_code == 200:
             data = _loads(r.text)
             if isinstance(data, dict) and isinstance(data.get("dates"), list):
-                return parse_dates(data["dates"], league, season), "tamam"
+                rows = parse_dates(data["dates"], league, season)
+                return rows, "tamam" if rows else "getLeagueData: doğrulanmış biten maç yok"
             snippet = re.sub(r"\s+", " ", r.text[:160])
             return [], (f"{page_status}; getLeagueData HTTP 200 ama JSON değil "
                         f"({r.headers.get('Content-Type', '?')}, {len(r.text)} bayt): {snippet!r}")

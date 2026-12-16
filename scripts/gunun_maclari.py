@@ -65,6 +65,7 @@ if str(ROOT / "src") not in sys.path:
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
 from quantfoot.models.kapanis_motoru import MIN_ODDS
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 REFS = ROOT / "data" / "global_odds" / "latest" / "references.json"
@@ -72,7 +73,7 @@ OUT_ROOT = ROOT / "tahminler" / "gunluk"
 SAME_MATCH_SIM = 0.80
 SAME_MATCH_GAP_H = MAX_GAP_MINUTES / 60
 STALE_PRICE_H = 6.0  # fiyat dosyasının tamamı bundan eskiyse Actions bozuk olabilir
-TAZE_FIYAT_SA = 2.0  # maçın fiyatı bundan eskiyse raporda "eski fiyat" uyarısı
+TAZE_FIYAT_SA = MAX_SHARP_AGE_H  # maçın fiyatı bundan eskiyse raporda "eski fiyat" uyarısı
 SKOR_MS_N, SKOR_YARI_N = 3, 2
 FD_CODE = re.compile(r"^(?:[A-Z]{1,3}\d{0,2}|[A-Z]{3})$")  # football-data lig kodu: E0, SP1, T1, ARG ...
 

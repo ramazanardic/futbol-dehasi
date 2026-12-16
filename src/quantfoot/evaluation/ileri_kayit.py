@@ -21,6 +21,7 @@ kalibrasyon, kapanış oranına göre CLV ve sabit 1 birimlik bahisle sanal kâr
 from __future__ import annotations
 
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 import datetime as dt
 import gzip
 import json
@@ -361,7 +362,7 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
 
 # ------------------------------------------------------------------------------------------------ kapanış fiyatı
 def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, str]) -> dict[str, dict[str, Any]]:
-    """Maç başına başlamadan önce alınmış son fiyat satırı (alındığı saate göre)."""
+    """Her pazar için maça kadar kaydedilmiş son taze fiyat; pazar zamanları bağımsızdır."""
     best = {}
     timestamps = {}
     for p in prices:
@@ -376,7 +377,7 @@ def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, s
                 recorded = utc(p["kayit_utc"])
                 if not seen <= recorded < utc(kickoffs[mid]):
                     continue
-                if field == "ou25" and recorded - seen > dt.timedelta(hours=2):
+                if recorded - seen > dt.timedelta(hours=MAX_SHARP_AGE_H):
                     continue
             except (KeyError, TypeError, ValueError):
                 continue

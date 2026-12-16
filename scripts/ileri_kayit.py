@@ -357,7 +357,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         onceki_nes = last_nes.get(rec["id"]) or {}
         kiyas = {}
         if bulten_gozlem is not None:
-            measured = dt.datetime.now(dt.timezone.utc)
+            measured = clock() if clock is not None else now
             cutoff = min(ko, IK.utc(rec["kickoff_utc"]), IK.utc(b["kickoff_utc"]))
             if measured >= cutoff:
                 continue

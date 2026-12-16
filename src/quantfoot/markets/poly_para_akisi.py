@@ -456,8 +456,10 @@ def detect_money_flow(
     cooldown_hours: float = 3.0,
     re_alert_extra_delta: float = 0.02,
     now: dt.datetime | None = None,
+    *,
+    max_comparison_minutes: float = 90.0,
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
-    """Önceki durumla kıyaslayıp 3 saatlik tekrar kilidi (cooldown) ile anlık kaymaları yakalar."""
+    """Yalnız yakın, zaman damgalı gözlemden hareket ölçer; aynı yön için tekrar kilidi uygular."""
     ref = now or dt.datetime.now(dt.timezone.utc)
     now_iso = ref.isoformat()
     alerts: list[dict[str, Any]] = []
@@ -485,10 +487,18 @@ def detect_money_flow(
         if not prev or prev.get("prob") is None:
             continue
 
-        prev_prob = float(prev.get("prob") or 0.0)
-        prev_vol = float(prev.get("volume_total") or 0.0)
+        previous_at = _parse_iso_utc(prev.get("seen_at"))
+        if previous_at is None:
+            continue
+        elapsed_minutes = (ref - previous_at).total_seconds() / 60.0
+        if not 0 < elapsed_minutes <= max_comparison_minutes:
+            continue
+        prev_prob = _to_float(prev.get("prob"), -1.0)
+        prev_vol = _to_float(prev.get("volume_total"), -1.0)
+        if not 0.0 < prev_prob < 1.0:
+            continue
         delta_p = prob - prev_prob
-        delta_v = max(0.0, vol_tot - prev_vol)
+        delta_v = max(0.0, vol_tot - prev_vol) if math.isfinite(prev_vol) and prev_vol >= 0 else 0.0
         direction = 1 if delta_p >= 0.0 else -1
 
         is_steam = abs(delta_p) >= min_delta_prob and vol24 >= min_volume_24h
@@ -521,6 +531,7 @@ def detect_money_flow(
                 "prev_prob": round(prev_prob, 4),
                 "prob": round(prob, 4),
                 "delta_prob": round(delta_p, 4),
+                "comparison_minutes": round(elapsed_minutes, 1),
                 "delta_vol_usd": round(delta_v, 2),
                 "volume_24h": vol24,
                 "is_fresh_money": bool(m.get("is_fresh_money")),
@@ -724,9 +735,11 @@ def format_telegram_message(
                 after = _tr_number(row["prob"] * 100)
                 change = f"{row['delta_prob'] * 100:+.1f}".replace(".", ",")
                 volume = f"{row['volume_24h']:,.0f}".replace(",", ".")
+                elapsed = row.get("comparison_minutes")
+                timing = f" · {elapsed:g} dk" if elapsed is not None else ""
                 lines.append(
                     f"• {_row_label(row, short=False)}: %{before} → %{after} ({change} puan)"
-                    f" · Hacim: ${volume} · Güven: %{row['confidence']}{_badges(row)}"
+                    f"{timing} · Hacim: ${volume} · Güven: %{row['confidence']}{_badges(row)}"
                 )
             blocks.append("\n".join(lines))
         sections.append("\n\n".join(blocks))

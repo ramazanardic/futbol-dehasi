@@ -5,6 +5,7 @@ MIN_ODDS = 1.25
 MIN_EDGE = 0.04
 HALF_MIN_EDGE = 0.05
 MAX_EDGE = 0.50
+MAX_SHARP_AGE_H = 2.0
 
 _HALF = re.compile(
     r"(?<!\w)(?:İY|IY|1Y|2Y)(?!\w)|"

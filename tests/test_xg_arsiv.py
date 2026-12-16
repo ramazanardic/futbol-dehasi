@@ -202,3 +202,10 @@ def test_first_engine_uses_real_xg_when_matched(tmp_path, monkeypatch):
     proxy = OM.estimate_shot_proxy_xg(10, 4)
     obs, _, _ = OM.parse_results_csv(head + body, league_code="TUR_1_super-lig")
     assert obs[0].home_xg == proxy
+
+
+def test_empty_understat_payload_is_not_a_success():
+    session = _Session(_Resp(200, {"dates": [], "teams": {}}))
+    rows, status = X.fetch_league_season(session, "EPL", 2026)
+    assert rows == []
+    assert not status.startswith("tamam")

@@ -657,3 +657,32 @@ def test_verified_fixture_pair_is_scoped_to_exact_code_league_names_and_kickoff(
     assert S._pair_bulten({**ref, "home": ref["away"], "away": ref["home"]}, [row]) is None
     other = {**row, "code": 444, "home": ref["home"]}
     assert S._pair_bulten(ref, [row, other]) is None  # Never bypass a tied competitor.
+
+
+def test_bulletin_replay_uses_injected_clock_not_wall_clock(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    class FutureWallClock(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return IK.utc(KO) + dt.timedelta(days=1)
+
+    monkeypatch.setattr(S, "dt", SimpleNamespace(**{**vars(dt), "datetime": FutureWallClock}))
+    stamp = T0 + dt.timedelta(seconds=20)
+    for test_dir, clock, expected in (("replay", None, T0), ("clocked", lambda: stamp, stamp)):
+        ledger = IK.Ledger(tmp_path / test_dir)
+        assert S.kaydet(ledger, _refs(_ref()), T0, _bulten(), bulten_gozlem=T0, clock=clock)["nesine_oran"] == 1
+        row, = ledger.read("nesine")
+        assert row["kiyas_utc"] == IK.iso(expected)
+
+
+def test_closing_rejects_stale_ms_and_keeps_fresh_market_separately():
+    fresh = {"id": "a", "kayit_utc": "2026-12-12T16:30:00+00:00",
+             "fetched_utc": "2026-12-12T14:30:00+00:00", "x12": [2.0, 3.5, 4.0]}
+    stale = {"id": "a", "kayit_utc": "2026-12-12T16:59:00+00:00",
+             "fetched_utc": "2026-12-12T14:58:59+00:00", "x12": [2.1, 3.5, 3.8],
+             "ou25_fetched_utc": "2026-12-12T16:58:00+00:00", "ou25": [1.85, 2.05]}
+    closed = IK.closing_prices([fresh, stale], {"a": KO})["a"]
+    assert closed["x12"] == fresh["x12"]
+    assert closed["ou25"] == stale["ou25"]
+    assert "x12" not in IK.closing_prices([stale], {"a": KO})["a"]

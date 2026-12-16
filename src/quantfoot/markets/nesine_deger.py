@@ -22,6 +22,7 @@ from typing import Any, Iterable, Mapping
 import numpy as np
 
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 
 NESINE_PREBULTEN_URL = "https://bulten.nesine.com/api/bulten/getprebultenfull"
 NESINE_HEADERS = {
@@ -41,7 +42,6 @@ MARJ_ALT, MARJ_UST = 0.97, 1.12
 MIN_NAME_SCORE = 0.80
 
 MAX_KICKOFF_GAP_H = MAX_GAP_MINUTES / 60
-MAX_SHARP_AGE_H = 12.0
 
 PRE_MS, PRE_OU25 = 1, 12  # Nesine bülten pazar kimlikleri (MS, 2,5 Alt/Üst)
 
@@ -476,6 +476,9 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     min_odds = max(MIN_ODDS, min_odds)
+    if not math.isfinite(max_age_h) or max_age_h < 0:
+        return []
+    max_age_h = min(max_age_h, MAX_SHARP_AGE_H)
     skip = {str(x) for x in dislanan or ()}
     # Eski referanslar eşleşmeden önce elenir: yoksa ad/kaynak sırasıyla seçilen eski bir Pinnacle satırı, aynı maçın
     # taze borsa fiyatını gölgeler ve maç tümden atlanırdı.
@@ -484,7 +487,8 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
             and -clock_skew_minutes / 60 <= (now - f).total_seconds() / 3600 <= max_age_h]
     rows = []
     for m in matches:
-        if skip and str(m.get("league") or "") in skip:
+        kickoff = _parse_time(m.get("kickoff_utc"))
+        if kickoff is None or kickoff <= now or (skip and str(m.get("league") or "") in skip):
             continue
         ref = match_reference(m, refs)
         if ref is None:

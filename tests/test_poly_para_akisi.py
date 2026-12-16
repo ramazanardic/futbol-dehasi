@@ -107,8 +107,11 @@ def test_kalshi_dual_confirmation_unlimited_output_and_chunks():
     assert current[0]["kalshi_confirmed"] is True
     assert current[0]["confidence"] == 85
 
-    prev = {f"m{i}": {"prob": 0.61, "volume_24h": 30000.0, "volume_total": 120000.0} for i in range(1, 9)}
-    alerts, _ = detect_money_flow(current, prev, min_delta_prob=0.03, min_volume_24h=1000.0)
+    now = dt.datetime(2026, 12, 16, 10, tzinfo=dt.timezone.utc)
+    seen = (now - dt.timedelta(minutes=30)).isoformat()
+    prev = {f"m{i}": {"prob": 0.61, "volume_24h": 30000.0, "volume_total": 120000.0, "seen_at": seen}
+            for i in range(1, 9)}
+    alerts, _ = detect_money_flow(current, prev, min_delta_prob=0.03, min_volume_24h=1000.0, now=now)
     assert len(alerts) == 8
     assert alerts[0]["id"] == "m1" and alerts[0]["kalshi_confirmed"] is True
     score, label = compute_confidence(45000.0, 25000.0, 0.07, 135000.0, kalshi_confirmed=True)
@@ -309,7 +312,8 @@ def test_grouped_output_kalshi_and_cooldown():
     assert enrich_with_kalshi(current, kalshi) == 1
     assert current[0]["kalshi_confirmed"] is True
 
-    prev = {"m1": {"prob": 0.61, "volume_24h": 30000.0, "volume_total": 45000.0}}
+    prev = {"m1": {"prob": 0.61, "volume_24h": 30000.0, "volume_total": 45000.0,
+                   "seen_at": (t0 - dt.timedelta(minutes=30)).isoformat()}}
     alerts, state = detect_money_flow(current, prev, min_delta_prob=0.03, min_volume_24h=5000.0, now=t0)
     assert len(alerts) == 1
     assert alerts[0]["market_family"] == "MS"
@@ -353,11 +357,12 @@ def test_v2_needs_verified_future_kickoff_and_per_market_24h_volume():
     assert [r["id"] for r in rows] == ["good"]
     assert rows[0]["kickoff_utc"] == "2026-12-17T18:00:00+00:00"
     assert rows[0]["observed_utc"] == now.isoformat()
-    alerts, _ = detect_money_flow(rows, {"good": {"prob": 0.5}}, now=now)
+    prev = {"good": {"prob": 0.5, "seen_at": (now - dt.timedelta(minutes=30)).isoformat()}}
+    alerts, _ = detect_money_flow(rows, prev, now=now)
     assert alerts[0]["kickoff_utc"] == rows[0]["kickoff_utc"]
     assert alerts[0]["observed_utc"] == now.isoformat()
     alerts, _ = detect_money_flow(
-        [{**rows[0], "volume_24h": 200, "volume_total": 300_000}], {"good": {"prob": 0.5}}, now=now,
+        [{**rows[0], "volume_24h": 200, "volume_total": 300_000}], prev, now=now,
     )
     assert alerts == []
 
@@ -366,7 +371,7 @@ def test_telegram_shows_each_market_on_its_own_line_under_match():
     common = {
         "event_title": "Arsenal – Chelsea", "outcome": "Yes", "confidence": 70,
         "confidence_label": "Orta", "volume_24h": 5500, "prev_prob": 0.55,
-        "prob": 0.62, "delta_prob": 0.07,
+        "prob": 0.62, "delta_prob": 0.07, "comparison_minutes": 30.0,
     }
     markets = [
         dict(common, question="Arsenal kazanır", market_family="MS"),
@@ -387,3 +392,20 @@ def test_telegram_shows_each_market_on_its_own_line_under_match():
     assert alert_lines[arsenal_index + 1].startswith("• [MS] Arsenal kazanır")
     assert alert_lines[arsenal_index + 2].startswith("• [GOL] 2,5 üst")
     assert "%55,0 → %62,0" in alerts
+    assert "30 dk" in alerts
+
+
+def test_radar_only_calls_fresh_earlier_quotes_instant_movement():
+    now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    current = [{"id": "a", "prob": .7, "volume_24h": 8000, "volume_total": 12000}]
+    old = {"prob": .5, "volume_total": 5000}
+    for stamp in (None, "bad", now.isoformat(), (now + dt.timedelta(minutes=2)).isoformat(),
+                  (now - dt.timedelta(minutes=91)).isoformat()):
+        alerts, state = detect_money_flow(current, {"a": {**old, "seen_at": stamp}}, now=now)
+        assert alerts == []
+        assert state["a"]["prob"] == .7 and state["a"]["seen_at"] == now.isoformat()
+    for minutes in (1, 30, 90):
+        state = {"a": {**old, "seen_at": (now - dt.timedelta(minutes=minutes)).isoformat()}}
+        alerts, _ = detect_money_flow(current, state, now=now)
+        assert len(alerts) == 1
+        assert alerts[0]["comparison_minutes"] == minutes

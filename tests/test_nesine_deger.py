@@ -135,3 +135,19 @@ def test_parse_prebulten_extracts_extended_markets_and_excludes_double_chance():
     assert ek["2Y 1"] == 2.45 and ek["3.5 Üst"] == 2.85 and ek["Ev 1.5 Üst"] == 2.05
     assert ek["MS 1 + 2.5 Üst"] == 3.30 and ek["2.5 Üst + KG Var"] == 2.25
     assert not any("1-X" in k or "Çifte" in k for k in ek)
+
+
+def test_live_value_floor_never_accepts_reference_older_than_two_hours():
+    matches = nd.parse_prebulten(_payload())
+    just_old = _ref(fetched_utc=(NOW - dt.timedelta(hours=2, seconds=1)).isoformat())
+    assert nd.value_bets(matches, [_ref()], now=NOW)
+    assert nd.value_bets(matches, [just_old], now=NOW) == []
+    assert nd.value_bets(matches, [just_old], now=NOW, max_age_h=12.0) == []
+
+
+def test_value_list_does_not_return_started_matches():
+    matches = nd.parse_prebulten(_payload())
+    start = dt.datetime.fromisoformat(matches[0]["kickoff_utc"])
+    fresh = _ref(fetched_utc=(start - dt.timedelta(minutes=2)).isoformat())
+    assert nd.value_bets(matches, [fresh], now=start - dt.timedelta(seconds=1))
+    assert nd.value_bets(matches, [fresh], now=start) == []

@@ -1,0 +1,30 @@
+# Futbol Dehası · uçtan uca denetim, tur 1
+
+Denetim tabanı: `7e707007a1be5299b52d80f0e1fee143914d24d7`. Neon, daha eski bir salt okunur kopyadaki dosyaları ve Actions durumlarını inceleyip aday bulgular çıkardı. Uygulanan değişiklikler bu güncel tabanda ayrı negatif testlerle doğrulandı. Bu rapor her modülün satır satır incelendiği veya bir motorun piyasayı geçtiği iddiası değildir.
+
+## Doğrulanan ve düzeltilenler
+
+| Katman | Hata | Düzeltme |
+|---|---|---|
+| Nesine / seçim | Doğrudan CLI, ortak 2 saat kuralına rağmen 12 saate kadar piyasa fiyatını kabul edebiliyordu. | Ortak tavan 2 saat; çağıran yalnızca daha sıkı bir tavan seçebilir. Maç başlama anında ve sonrasında yeni değer satırı üretilmez. |
+| İleri kayıt | Bülten kıyas damgası sabit zamanlı tekrarda bile sistem saatini okuyordu. | Üretimde enjekte edilen saat, tekrarda değerlendirme saati kullanılır. Aynı bültenin geçmişte ne gösterdiği ileriye kaymaz. |
+| Kapanış / CLV | 2,5 gol için uygulanan iki saatlik fiyat yaş sınırı MS fiyatı için uygulanmıyordu. | Aynı tazelik kontrolü iki pazara uygulanır; her pazar kendi gözlem damgasını korur. |
+| Radarda hareket | Çok eski, damgasız veya sonraki bir gözlem dahi anlık karşılaştırma olabiliyordu. | Gerçekten önceki ve en fazla 90 dakika eski fiyatla kıyaslanır; mesajda geçen süre görünür. Eski kıyas yoksa yeni gözlem yine saklanır. |
+| Understat | HTTP 200 ile dönen boş/geçersiz bitmiş maç dizisi başarı sayılabiliyordu. | Biten doğrulanmış maç yoksa kaynak başarılı sayılmaz. İlgili sayfa boşsa normal veri uç noktası denenir. Arşiv, güncel veri diye sunulmaz. |
+
+Tekrar ölçüm: 7.391 uygun zaman sıralı MS fiyat satırının 514'ü kayıt anında iki saatten eskiydi. Önceki mantık 760 maç için MS kapanış referansı veriyordu; yeni kuralla 746 kaldı. Bu **14 daha az kapanış referansı** demektir, 14 tahminin silinmesi veya daha iyi isabet anlamına gelmez.
+
+## Kapsam ve sonraki doğrulamalar
+
+| Alan | Bu turda bakılan | Açık kalan |
+|---|---|---|
+| Veri ve kaynak tazeliği | Keskin fiyat, bülten, xG başarı koşulu ve arşiv ayrımı | Daha fazla lig için güvenilir bağımsız kaynak; kesintide tazelik ölçümü |
+| Fikstür kimliği ve sonuç | Sıralı takım, Nesine kodu, başlama saati; canonical kayıtlar ve çelişen sonuç filtreleri | Aday eşleşme ile ölçüme kabulün farklı toleranslarını ayrı raporlamak; eşikleri gevşetmemek |
+| Geçmiş veri ve özellikler | Gün öncesi arşiv ve sağlayıcı kaynak izleri | Geniş maç/lig örneğinde her özelliğin yayın anını yeniden oynatan veri testi |
+| Olasılıklar ve kalibrasyon | Kapanış/Yarı motoru ve Power marj arındırma karşılaştırması | Kalibrasyon katsayılarının eğitim bitişini dondurarak dönem dışı doğrulama |
+| Model kararı | Ortak 1,25 tabanı ve tazelik tavanı korundu | İlk/Kapanış/Nesine üçlüsünde daha geniş eşlenik ileri örnek; isabet tek başına yeterli değil |
+| Polymarket, Kalshi ve Telegram | Kesin pazar tarafı/zamanı ve yalnız maç önü CLV korumaları; anlık hareket penceresi | Kaynak hatası ile uygun pazar yok durumunu ayrı göstermek, kısmi Telegram teslimlerini görünür kılmak |
+| İleri kayıt ve değerlendirme | Tekrar saati, 1X2/2,5 tazeliği; üçlü kıyas akışı | Üçlü piyasa kıyasında kapsama ve gün bazlı belirsizlik; eski raporları otomatik yeniden üretmek |
+| Actions, CI ve test | 16 iş akışının envanteri; önceki CI'da proje kapsamı %73,4; Kapanış %98,7, Yarı %94,7, Radar %79,2 | İş akışı kotası ve hata görünürlüğü; birim testi olmayan kaynak/teslim dallarını sırayla tamamlamak |
+
+Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üçlüsünde iki Power uygulaması `1e-8` toleransta eşitti. Uç sentetik bir vektörde fark bulundu; gerçek örnekte etkisi gösterilmediği için bu turda çözücüler değiştirilmedi. Kadın maç kapsamı, onay politikası, Telegram zamanlaması ve PC'deki işler değiştirilmedi.
