@@ -36,7 +36,7 @@ def test_odds_must_match_exact_time_be_fresh_and_have_depth():
     fixture, ref, poly = inputs()
     for bad in ({**poly, "kickoff_utc": ik.iso(ik.utc(KO)+dt.timedelta(minutes=1))},
                 {**poly, "away": "Chelsea U21"}, {**poly, "fetched_utc": ik.iso(NOW-dt.timedelta(minutes=46))},
-                {**poly, "polymarket_meta": {"liquidity_usd": 8000}}, {**poly, "x12_spread": .09}):
+                {**poly, "polymarket_meta": {"liquidity_usd": 8000}}, {**poly, "x12_spread": .09, "ou_spread": .09}):
         assert trial.freeze([fixture], [ref], [bad], NOW) == []
     assert trial.freeze([fixture], [ref], [poly,{**poly,"x12":[3, 3, 3]}], NOW) == []
     assert trial.freeze([fixture], [ref], [poly], ik.utc(KO)) == []
@@ -47,3 +47,12 @@ def test_flow_is_not_inferred_from_volume_or_stale_history():
     poly["polymarket_meta"]["steam"]["DRAW"]["stale_history"] = 1
     [row] = trial.freeze([fixture], [ref], [poly], NOW)
     assert "flow" not in row["markets"]["1X2"]
+
+
+def test_valid_direct_totals_can_be_compared_without_three_way_poly_quote():
+    fixture, ref, poly = inputs()
+    poly["x12"] = None
+    poly["x12_spread"] = None
+    [row] = trial.freeze([fixture], [ref], [poly], NOW)
+    assert set(row["markets"]) == {"2.5"}
+    assert row["markets"]["2.5"]["base"] != row["markets"]["2.5"]["price"]

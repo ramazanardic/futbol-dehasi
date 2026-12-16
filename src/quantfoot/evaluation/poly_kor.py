@@ -8,7 +8,7 @@ from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_time import fixture_time
 from quantfoot.data.sharp_sources import checked_reference
 from quantfoot.evaluation import ileri_kayit as ik
-from quantfoot.markets.nesine_deger import source_rank
+from quantfoot.markets.nesine_deger import devig_power, source_rank
 from quantfoot.markets.selection_policy import valid_market_odds
 from quantfoot.models.kapanis_motoru import predict_from_odds
 
@@ -69,7 +69,9 @@ def freeze(predictions, baseline_refs, poly_refs, now):
             if (key := _slot(row)) not in games:
                 continue
             seen = fixture_time(row.get("fetched_utc"))
-            if seen is None or not dt.timedelta(0) <= now-seen <= MAX_AGE or not valid_market_odds(row.get("x12"), 3):
+            if seen is None or not dt.timedelta(0) <= now-seen <= MAX_AGE:
+                continue
+            if not valid_market_odds(row.get("x12"), 3) and not (is_poly and _totals(row)):
                 continue
             source = str(row.get("source") or "").casefold()
             if is_poly:
@@ -88,8 +90,7 @@ def freeze(predictions, baseline_refs, poly_refs, now):
         pm_time, pm = polys[key][0]
         meta = pm.get("polymarket_meta") or {}
         depths = meta.get("side_depth") or {}
-        if not (_n(meta.get("liquidity_usd"), 1500) and _n(pm.get("x12_spread"), 0, .035)
-                and all(_depth(depths.get(side)) for side in SIDES)):
+        if not _n(meta.get("liquidity_usd"), 1500):
             continue
         candidates = [pair for pair in boards[key] if abs(pair[0]-pm_time) <= dt.timedelta(minutes=30)]
         if not candidates:
@@ -99,19 +100,27 @@ def freeze(predictions, baseline_refs, poly_refs, now):
         if any(ts == base_time and source_rank(r.get("source")) == source_rank(ref.get("source"))
                and (r["x12"], r.get("ou")) != (ref["x12"], ref.get("ou")) for ts,r in ranked[1:]):
             continue
-        a, b = predict_from_odds(ref["x12"], _totals(ref)), predict_from_odds(pm["x12"], _totals(pm))
-        pa, pb = ([a[o] for o in OUTCOMES], [b[o] for o in OUTCOMES])
-        blended = _mix(pa, pb)
-        arms = {"1X2": {"base": pa, "price": blended}}
-        if (flow := _flow(blended, meta)) is not None:
-            arms["1X2"]["flow"] = flow
-        if (_totals(ref) and _totals(pm) and _n(pm.get("ou_spread"), 0, .035) and _depth(meta.get("ou25_depth"))):
-            g, h = a["2.5 Üst"], b["2.5 Üst"]
+        a = predict_from_odds(ref["x12"], _totals(ref))
+        arms = {}
+        if (valid_market_odds(pm.get("x12"), 3) and _n(pm.get("x12_spread"), 0, .035)
+                and all(_depth(depths.get(side)) for side in SIDES)):
+            b = predict_from_odds(pm["x12"])
+            pa, pb = ([a[o] for o in OUTCOMES], [b[o] for o in OUTCOMES])
+            blended = _mix(pa, pb)
+            arms["1X2"] = {"base": pa, "price": blended}
+            if (flow := _flow(blended, meta)) is not None:
+                arms["1X2"]["flow"] = flow
+        if (_totals(ref) and (poly_totals := _totals(pm)) and _n(pm.get("ou_spread"), 0, .035)
+                and _depth(meta.get("ou25_depth"))):
+            g = a["2.5 Üst"]
+            h = devig_power(poly_totals)[0]
             arms["2.5"] = {"base": [g,1-g], "price": _mix([g,1-g], [h,1-h])}
+        if not arms:
+            continue
         out.append({"id": matches[0]["id"], "kickoff_utc": ik.iso(key[0]), "kayit_utc": ik.iso(now),
                     "base_observed_utc": ik.iso(base_time), "poly_observed_utc": ik.iso(pm_time),
                     "base_source": ref["source"], "poly_url": meta.get("url"),
-                    "poly_spread": pm["x12_spread"], "poly_liquidity_usd": meta["liquidity_usd"],
+                    "poly_spread": pm.get("x12_spread"), "poly_ou_spread": pm.get("ou_spread"), "poly_liquidity_usd": meta["liquidity_usd"],
                     "version": "poly-price-flow-v1", "markets": arms})
     return out
 

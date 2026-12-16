@@ -228,3 +228,13 @@ def test_v2_trade_tape_reads_taker_token_condition_and_signed_cash(monkeypatch):
     assert seen["url"].endswith("/v2/trades") and seen["condition"] == "condition"
     assert seen["taker_only"] == "true" and "market" not in seen
     assert out["count"] == 2 and out["net_buy_usd"] == 3000
+
+
+def test_totals_only_polymarket_quotes_require_explicit_research_opt_in():
+    now = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
+    event, books = _sample_event()
+    event["markets"] = [event["markets"][3]]
+    assert parse_event_to_reference(event, books, now=now) is None
+    quote = parse_event_to_reference(event, books, now=now, allow_totals_only=True)
+    assert quote["x12"] is None and quote["ou"][0] == 2.5
+    assert quote["polymarket_meta"]["ou25_depth"]["bid_usd"] > 100

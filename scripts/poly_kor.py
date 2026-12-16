@@ -15,7 +15,7 @@ def main():
     ledger = ik.Ledger(ROOT / "data/ileri_kayit")
     predictions, results = ledger.read_canonical("tahminler", "sonuclar")
     baseline = json.loads(REFS.read_text(encoding="utf-8"))["references"]
-    refs, meta = fetch_polymarket_references(window_hours=12, include_history=True, include_whales=True,
+    refs, meta = fetch_polymarket_references(window_hours=24, include_history=True, include_whales=True, allow_totals_only=True,
                                             max_history_events=16, time_budget_s=85)
     stamp = dt.datetime.now(dt.timezone.utc)
     OUT.mkdir(parents=True, exist_ok=True)

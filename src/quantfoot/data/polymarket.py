@@ -465,6 +465,7 @@ def parse_event_to_reference(
     min_liquidity_usd: float = MIN_LIQUIDITY_USD,
     include_live: bool = False,
     live_max_minutes: float = 125.0,
+    allow_totals_only: bool = False,
 ) -> dict[str, Any] | None:
     """Tek bir Polymarket futbol etkinliğini QuantFoot referans kaydına dönüştürür."""
     teams = _eligible_teams(event)
@@ -600,10 +601,9 @@ def parse_event_to_reference(
                 if tok:
                     x12_contracts[slot] = {"condition_id": cid, "yes_token": tok}
 
-    if {"HOME", "DRAW", "AWAY"} != set(x12_probs):
-        return None
-    s_x12 = x12_probs["HOME"] + x12_probs["DRAW"] + x12_probs["AWAY"]
-    if not (0.95 <= s_x12 <= 1.05):
+    s_x12 = sum(x12_probs.values())
+    complete_x12 = set(x12_probs) == {"HOME", "DRAW", "AWAY"} and 0.95 <= s_x12 <= 1.05
+    if not complete_x12 and (is_live or not allow_totals_only or not ou25):
         return None
     if is_live:
         # Gamma API bitmiş maçı geç kapattığı için kesinleşmiş (>= %97) tahtaları ele
@@ -626,7 +626,7 @@ def parse_event_to_reference(
         "home": home,
         "away": away,
         "kickoff_utc": ko.isoformat(timespec="seconds"),
-        "x12": [round(s_x12 / x12_probs[k], 4) for k in ("HOME", "DRAW", "AWAY")],
+        "x12": [round(s_x12 / x12_probs[k], 4) for k in ("HOME", "DRAW", "AWAY")] if complete_x12 else None,
         "x12_spread": round(max(x12_spreads), 4) if x12_spreads else None,
         "ou": ou25,
         "fetched_utc": now.isoformat(timespec="seconds"),
@@ -668,6 +668,7 @@ def fetch_polymarket_references(
     include_oi: bool = False,
     include_live: bool = False,
     include_whales: bool = False,
+    allow_totals_only: bool = False,
     max_history_events: int = 25,
     time_budget_s: float = 45.0,
     session: requests.Session | None = None,
@@ -745,7 +746,7 @@ def fetch_polymarket_references(
         rec = parse_event_to_reference(
             ev, books, now=ref_now, window_hours=window_hours,
             max_spread=max_spread, min_volume_usd=min_volume_usd, min_liquidity_usd=min_liquidity_usd,
-            include_live=include_live,
+            include_live=include_live, allow_totals_only=allow_totals_only,
         )
         if rec is not None:
             refs.append(rec)
@@ -755,7 +756,7 @@ def fetch_polymarket_references(
             key=lambda r: (bool((r.get("polymarket_meta") or {}).get("is_live")), float((r.get("polymarket_meta") or {}).get("volume_usd") or 0.0)),
             reverse=True,
         )
-        for rec in refs[:max_history_events]:
+        for rec in [r for r in refs if r.get("x12")][:max_history_events]:
             if time.monotonic() >= deadline:
                 break
             pm = rec["polymarket_meta"]
