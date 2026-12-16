@@ -1,15 +1,15 @@
 {
- "started_utc": "2026-12-15T23:40:15+00:00",
+ "started_utc": "2026-12-16T00:10:15+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
-  "smarkets_markets": 87,
+  "smarkets_markets": 88,
   "smarkets_contracts": 111,
-  "smarkets_markets_illiquid": 19,
+  "smarkets_markets_illiquid": 13,
   "smarkets_references": 1,
-  "matchbook_events": 146,
+  "matchbook_events": 147,
   "matchbook_references": 1,
-  "polymarket_events": 990,
+  "polymarket_events": 991,
   "polymarket_references": 0,
   "references_total": 279,
   "usable_refreshed": 2
@@ -26,8 +26,8 @@
    "full_slug": "/sport/football/colombia-cup/2026/12/16/00-30/america-de-cali-vs-once-caldas",
    "hidden": false,
    "id": "45497096",
-   "inplay_enabled": false,
-   "modified": "2026-12-15T23:19:49.796083Z",
+   "inplay_enabled": true,
+   "modified": "2026-12-15T23:50:41.779453Z",
    "name": "América de Cali vs Once Caldas",
    "parent_id": "41593859",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -71,11 +71,11 @@
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-12T00:31:42.049Z",
+   "modified": "2026-12-15T23:50:36.340Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -92,6 +92,7 @@
    "OVER_UNDER | Over/under 4.5": 1,
    "OVER_UNDER | Over/under 5.5": 1,
    "OVER_UNDER | Over/under 6.5": 1,
+   "TO_QUALIFY | To qualify": 1,
    "WINNER_AND_BTTS | Winner and both teams to score": 1,
    "WINNER_AND_OVER | Winner and over/under 1.5": 1,
    "WINNER_AND_OVER | Winner and over/under 2.5": 1,
@@ -140,8 +141,7 @@
    "HOME_TEAM_OVER_UNDER | América de Cali over/under 2.5 goals": 1,
    "HOME_TEAM_OVER_UNDER | América de Cali over/under 3.5 goals": 1,
    "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 1.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 2.5 goals": 1
+   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 1.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 198004,
@@ -164,16 +164,16 @@
    "509100400": {
     "bids": [
      {
-      "price": 4717,
-      "quantity": 271782
+      "price": 4673,
+      "quantity": 9541958
      },
      {
-      "price": 4673,
-      "quantity": 13523200
+      "price": 4630,
+      "quantity": 1760766
      },
      {
       "price": 4587,
-      "quantity": 2322290
+      "quantity": 545018
      },
      {
       "price": 4545,
@@ -183,15 +183,19 @@
     "offers": [
      {
       "price": 4950,
-      "quantity": 3751482
+      "quantity": 3223450
      },
      {
       "price": 5000,
-      "quantity": 5714300
+      "quantity": 4093859
      },
      {
       "price": 5025,
-      "quantity": 1804222
+      "quantity": 20904
+     },
+     {
+      "price": 5051,
+      "quantity": 8675400
      }
     ]
    }
@@ -1020,6 +1024,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-15T23:40:31+00:00",
+ "finished_utc": "2026-12-16T00:10:30+00:00",
  "refresh_status": "published"
 }
