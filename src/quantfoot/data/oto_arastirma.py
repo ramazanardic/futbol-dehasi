@@ -21,8 +21,9 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
-from quantfoot.data.fixture_identity import fixture_similarity
-from quantfoot.data.match_dossier import name_similarity
+from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
+from quantfoot.data.fixture_time import fixture_time
+from quantfoot.data.match_dossier import select_named_fixture
 from quantfoot.paths import REPO_ROOT
 
 TSI = dt.timezone(dt.timedelta(hours=3))
@@ -144,12 +145,12 @@ def match_archive_team(name: str, pool: Sequence[str] | set[str], min_sim: float
         return None
     if name in pool:
         return name
-    best, score = None, 0.0
-    for cand in pool:
-        s = fixture_similarity(name, cand)
-        if s > score:
-            best, score = cand, s
-    return best if score >= min_sim else None
+    scores = sorted(((fixture_similarity(name, cand), cand) for cand in set(pool)), reverse=True)
+    if scores[0][0] < min_sim:
+        return None
+    if len(scores) > 1 and scores[0][0] - scores[1][0] < .04:
+        return None
+    return scores[0][1]
 
 
 _DIV_COUNTRY = {
@@ -317,7 +318,8 @@ def _espn_day_index(payload: dict[str, Any] | None) -> list[dict[str, Any]]:
         out.append({
             "home": hn,
             "away": an,
-            "date": ev.get("date"),
+            "id": ev.get("id") or comp.get("id"),
+            "utc": comp.get("date") or ev.get("date"),
             "officials": officials,
             "venue": venue.get("fullName"),
             "city": (venue.get("address") or {}).get("city"),
@@ -326,13 +328,15 @@ def _espn_day_index(payload: dict[str, Any] | None) -> list[dict[str, Any]]:
     return out
 
 
-def _match_espn(home: str, away: str, espn_events: list[dict[str, Any]]) -> dict[str, Any] | None:
-    best, score = None, 0.0
-    for ev in espn_events:
-        s = min(name_similarity(home, ev["home"]), name_similarity(away, ev["away"]))
-        if s >= 0.80 and s > score:
-            best, score = ev, s
-    return best
+def _match_espn(home: str, away: str, espn_events: list[dict[str, Any]], *, kickoff) -> dict[str, Any] | None:
+    expected = fixture_time(kickoff)
+    if expected is None:
+        return None
+    # The same team names can recur on the same scoreboard day. Require explicit fixture time and ID.
+    candidates = [ev for ev in espn_events
+                  if (ko := fixture_time(ev.get("utc"))) is not None
+                  and abs(ko - expected) <= dt.timedelta(minutes=MAX_GAP_MINUTES)]
+    return select_named_fixture(candidates, home, away, min_score=.80, kickoff=expected)
 
 
 def build_auto_research(
@@ -343,6 +347,7 @@ def build_auto_research(
     data_root: Path | str = REPO_ROOT / "data",
     allow_network: bool = True,
     engine_groups: dict | None = None,
+    verified_bulletin: dict | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """Maç listesi için otomatik ön araştırma (``arastirma_girdileri``) ve ``kadro_kontrol`` payload'ları üretir.
 
@@ -352,9 +357,10 @@ def build_auto_research(
     matches = [m for m in matches if not is_women_match(m.league, m.home, m.away)]
     if not matches:
         return {}, {}
-    from quantfoot.data import engine_archive
+    from quantfoot.data import engine_archive, rfef_fixture_evidence, rfef_referees
 
     root = Path(data_root)
+    rfef_index = rfef_fixture_evidence.load(root, day, now) if verified_bulletin else {}
     df = load_archive_history(root, before_day=day)
     xg_df = load_understat_xg(root, before_day=day)
     season_dt = season_start(day)
@@ -373,16 +379,23 @@ def build_auto_research(
     for m in matches:
         heads: dict[str, str] = {}
         sources: list[str] = []
-        h_arc, a_arc, div = _resolve_teams(df, m.home, m.away, m.league, nesine_league=getattr(m, "nesine_lig", None))
+        bulletin_row = (verified_bulletin or {}).get(id(m))
+        is_dhj = (bulletin_row or {}).get("league") == rfef_fixture_evidence.LEAGUE or (
+            getattr(m, "nesine_lig", None) or m.league) == rfef_fixture_evidence.LEAGUE
+        h_arc, a_arc, div = ((None, None, None) if is_dhj else
+                             _resolve_teams(df, m.home, m.away, m.league, nesine_league=getattr(m, "nesine_lig", None)))
         supplemental = False
         history_df = df
         if not (h_arc and a_arc):
             if engine_groups is None:
                 engine_groups = engine_archive.history(root, day, now)
-            linked, _ = engine_archive.resolve(
-                {"home": m.home, "away": m.away, "league": getattr(m, "nesine_lig", None) or m.league},
-                engine_groups,
-            )
+            if is_dhj:
+                linked, _ = engine_archive.resolve(bulletin_row, engine_groups, rfef_index=rfef_index) if bulletin_row else (None, None)
+            else:
+                linked, _ = engine_archive.resolve(
+                    {"home": m.home, "away": m.away, "league": getattr(m, "nesine_lig", None) or m.league},
+                    engine_groups,
+                )
             if linked:
                 div, h_arc, a_arc = linked
                 history_df = engine_groups[div].reindex(columns=_EMPTY_COLS)
@@ -461,7 +474,7 @@ def build_auto_research(
 
         # Gol beklentisi (Understat xG yoksa şut/isabet vekili + piyasa beklentisi)
         xg_parts = []
-        if not xg_df.empty:
+        if not is_dhj and not xg_df.empty:
             xg_pool = set(xg_df["home"]) | set(xg_df["away"])
             hx = match_archive_team(m.home, xg_pool, min_sim=0.84)
             ax = match_archive_team(m.away, xg_pool, min_sim=0.84)
@@ -491,6 +504,11 @@ def build_auto_research(
             heads["gol_beklentisi"] = "; ".join(xg_parts)
 
         if heads:
+            if supplemental and div == rfef_fixture_evidence.GROUP1:
+                sources.extend([
+                    "RFEF Grup 1: https://rfef.es/es/resultados?competition=33836116&group=33836117&journey=13",
+                    "Futbolme Grup 1: " + rfef_fixture_evidence.GROUP1_FUTBOLME,
+                ])
             if supplemental:
                 sources.append(f"İlk Motor ortak maç arşivi - {div} - {today_iso}")
             else:
@@ -514,14 +532,20 @@ def build_auto_research(
             sources.append(f"Premier League FPL API - fantasy.premierleague.com - {today_iso}")
 
         # ESPN günün fikstüründen hakem ve stat/şehir (ağ açıksa tek scoreboard çağrısından)
-        espn_hit = _match_espn(m.home, m.away, espn_events) if espn_events else None
+        espn_hit = (_match_espn(m.home, m.away, espn_events, kickoff=getattr(m, "kickoff_utc", None))
+                    if espn_events else None)
         if espn_hit:
             if espn_hit.get("officials"):
                 heads["hakem"] = f"{', '.join(espn_hit['officials'])} (ESPN fikstür)"
             if espn_hit.get("venue"):
                 city = f", {espn_hit['city']}" if espn_hit.get("city") else ""
                 heads["hava_saha"] = f"Stat: {espn_hit['venue']}{city} (ESPN)"
-            sources.append(f"ESPN Scoreboard API - site.api.espn.com - {today_iso}")
+            if espn_hit.get("officials") or espn_hit.get("venue"):
+                sources.append(f"ESPN fikstür - https://www.espn.com/soccer/match/_/gameId/{espn_hit['id']} - {today_iso}")
+
+        if referee := rfef_referees.for_fixture(bulletin_row, day, now):
+            heads["hakem"] = f"{referee} (RFEF resmî atama)"
+            sources.append(rfef_referees.SOURCE)
 
         auto_out[m.key] = {"arastirma": heads, "kaynaklar": list(dict.fromkeys(sources))}
         kadro_out[m.key] = {"tm_absences": tm_absences, "teams": team_meta}

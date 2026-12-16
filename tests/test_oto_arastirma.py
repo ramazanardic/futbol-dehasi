@@ -149,3 +149,62 @@ def test_common_score_archive_is_shared_without_treating_sample_as_full_season(t
     assert "lig_durumu" not in note["arastirma"] and "fikstur" not in note["arastirma"]
     assert "doğrulanmadı" not in note["arastirma"]["form"] and "veri" not in note["arastirma"]["form"]
     assert not kadro[fixture.key]["teams"]
+
+
+def test_research_archive_team_ambiguity_is_not_resolved_by_list_order():
+    assert OA.match_archive_team("Racing Cordoba", ["Racing Cordoba", "Racing Cordoba FC"]) == "Racing Cordoba"
+    similar = ["Cordoba Racing", "Cordoba Athletic"]
+    assert OA.match_archive_team("Cordoba", similar) is None
+    assert OA.match_archive_team("Cordoba", list(reversed(similar))) is None
+    assert OA.match_archive_team("Cordoba U20", ["Cordoba", "Cordoba U21"]) is None
+
+
+def test_espn_research_requires_same_ordered_teams_and_near_clock():
+    good = {"id": "A", "home": "Alpha Town", "away": "Beta United", "utc": "2026-12-16T19:05:00Z"}
+    wrong = {**good, "id": "B", "utc": "2026-12-16T18:00:00Z", "venue": "Different stadium"}
+    no_stamp = {**good, "id": "C", "utc": None}
+    def match(rows):
+        return OA._match_espn("Alpha Town", "Beta United", rows, kickoff="2026-12-16T19:00:00Z")
+    assert match([wrong, no_stamp, good]) == good
+    assert match([wrong, no_stamp]) is None
+    assert match([good, {**good, "id": "D", "utc": "2026-12-16T19:08:00Z"}]) is None
+    assert match([{**good, "home": good["away"], "away": good["home"]}]) is None
+
+
+def test_daily_research_uses_verified_youth_archive_only_for_exact_bulletin_identity(tmp_path, monkeypatch):
+    from quantfoot.data import rfef_fixture_evidence as rfef
+
+    monkeypatch.setattr(OA, "_fetch_espn_scoreboard", lambda *_: [])
+    now = dt.datetime(2026, 12, 16, 3, tzinfo=dt.timezone.utc)
+    args = G.build_parser().parse_args(["--git-yok", "--cikti", str(tmp_path)])
+    ctx = G.Ctx(args=args, now=now, day=now.date())
+    row = {"code": 3382042, "home": "RC Celta de Vigo U19", "away": "Real Oviedo U19",
+           "league": rfef.LEAGUE, "kickoff_utc": "2026-12-16T11:00:00Z", "odds": {"MS 1": 1.5}}
+    ctx.extra["bulten"] = [row]
+    assert "1/1 maçta" in G.st_oto_arastirma(ctx)
+    saved = json.loads((tmp_path / "arastirma.json").read_text(encoding="utf-8"))["maclar"][0]
+    assert saved["arastirma"]["form"].startswith("Arşivdeki sonuç örneği")
+    assert "Futbolme" in " ".join(saved["kaynaklar"])
+    assert not saved["arastirma"]["muhtemel_11"] and not saved["arastirma"]["gol_beklentisi"]
+    assert not list(ctx.extra["kadro_research"].values())[0]["teams"]
+
+    match = G._research_fixtures(ctx)[0]
+    assert not rfef.exact_bulletin_rows([match, match], [row])
+    assert not rfef.exact_bulletin_rows([match], [row, {**row, "code": 444}])
+    assert not rfef.exact_bulletin_rows([match], [{**row, "kickoff_utc": "2026-12-16T11:01:00Z"}])
+
+
+def test_daily_research_adds_official_copa_referee_without_lineup_or_veto(tmp_path, monkeypatch):
+    from quantfoot.data import rfef_referees
+
+    monkeypatch.setattr(OA, "_fetch_espn_scoreboard", lambda *_: [])
+    now = dt.datetime(2026, 12, 16, 4, 20, tzinfo=dt.timezone.utc)
+    args = G.build_parser().parse_args(["--git-yok", "--cikti", str(tmp_path)])
+    ctx = G.Ctx(args=args, now=now, day=now.date())
+    ctx.extra["bulten"] = [{"code": 3425437, "home": "Girona", "away": "Alaves", "league": rfef_referees.LEAGUE,
+                           "kickoff_utc": "2026-12-16T18:00:00Z", "odds": {"MS 1": 1.5}}]
+    assert "1/1 maçta" in G.st_oto_arastirma(ctx)
+    saved = json.loads((tmp_path / "arastirma.json").read_text(encoding="utf-8"))["maclar"][0]
+    assert saved["arastirma"]["hakem"] == "Javier Alberola (RFEF resmî atama)"
+    assert rfef_referees.SOURCE in saved["kaynaklar"]
+    assert not saved["arastirma"]["muhtemel_11"] and not saved["arastirma"]["sakat_cezali"]

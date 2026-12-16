@@ -635,6 +635,7 @@ def st_deger(ctx: Ctx) -> str:
 def st_ilk_motor(ctx: Ctx) -> str:
     """Her uygun Nesine maçını diğer motorların fiyatından bağımsız tara."""
     from ileri_kayit import _pair_bulten
+    from quantfoot.data import rfef_fixture_evidence as rfef
     from quantfoot.data.engine_archive import compare, compare_halves, estimate_with_halves, history, resolve
     from quantfoot.data.oto_arastirma import load_elo_map
 
@@ -660,6 +661,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
         if hit:
             linked.setdefault(str(hit["code"]), []).append(m)
     groups = history(ROOT / "data", ctx.day, ctx.now)
+    rfef_index = rfef.load(ROOT / "data", ctx.day, ctx.now)
     elo = {}
     try:
         stamp = json.loads((ROOT / "data/clubelo_fallback.json").read_text(encoding="utf-8"))["through_date"]
@@ -671,13 +673,15 @@ def st_ilk_motor(ctx: Ctx) -> str:
     for ko, b in candidates:
         base = dict(kod=b["code"], baslama_tsi=f"{ko.astimezone(TSI):%H:%M}", home=b["home"],
                     away=b["away"], league=b.get("league"))
-        pair, reason = resolve(b, groups)
+        pair, reason = resolve(b, groups, rfef_index=rfef_index)
         if not pair:
             skipped.append(dict(base, neden=reason))
             continue
         div, h, a = pair
         group = groups[div]
-        probs, first_halves = estimate_with_halves(group, h, a, ctx.day, elo, division=div)
+        # No senior Elo on this explicitly scoped men's U19 archive.
+        fixture_elo = {} if div == rfef.GROUP1 else elo
+        probs, first_halves = estimate_with_halves(group, h, a, ctx.day, fixture_elo, division=div)
         odds = {NESINE_TO_MOTOR.get(k, k): v for k, v in
                 {**b.get("odds", {}), **b.get("ek_odds", {}), **b.get("yari_odds", {})}.items()}
         matches = linked.get(str(b["code"]), [])
@@ -697,7 +701,7 @@ def st_ilk_motor(ctx: Ctx) -> str:
                          yari_karsilastirma={} if old else compare_halves(first_halves, halves, odds),
                          yari_ayri={k: round(v, 5) for k, v in halves.items() if k in odds},
                          veri_kaynagi={"motor": "İlk Motor", "girdi": "yerel_mac_arsivi", "lig_kodu": div,
-                                       "son_veri": str(latest), "elo_kullanildi": bool(elo),
+                                       "son_veri": str(latest), "elo_kullanildi": bool(fixture_elo),
                                        "bagimsiz_oy_grubu": "istatistik"},
                          keskin_mac_anahtari=ref.key if ref else None,
                          eslesme="çoklu" if len(matches) > 1 else "güncel" if fresh else "fiyat yok/eski"))
@@ -877,6 +881,7 @@ def st_oto_arastirma(ctx: Ctx) -> str:
     if not matches:
         raise Skip("araştırılacak uygun maç yok")
     from quantfoot.data.oto_arastirma import build_auto_research
+    from quantfoot.data.rfef_fixture_evidence import exact_bulletin_rows
 
     path = research_path(ctx)
     old: dict | None = None
@@ -886,7 +891,8 @@ def st_oto_arastirma(ctx: Ctx) -> str:
         except ValueError:
             raise Skip(f"{path.name} geçersiz JSON; üzerine yazılmadı")
 
-    auto_out, kadro_out = build_auto_research(matches, ctx.day, ctx.now, allow_network=True)
+    official_rows = exact_bulletin_rows(matches, ctx.extra.get("bulten") or [])
+    auto_out, kadro_out = build_auto_research(matches, ctx.day, ctx.now, allow_network=True, verified_bulletin=official_rows)
     fpl_raw = ctx.extra.get("fpl_raw") or {}
     for m in matches:
         if m.key in fpl_raw:

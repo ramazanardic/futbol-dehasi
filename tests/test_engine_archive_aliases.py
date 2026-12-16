@@ -7,6 +7,10 @@ from quantfoot.data import engine_archive as archive
 
 
 @pytest.mark.parametrize(("league", "code", "home", "away", "official_home", "official_away"), [
+    ("Japonya J Ligi", "JAP", "Kashima", "Machida Zelvia", "Kashima Antlers", "Machida"),
+    ("Japonya J Ligi", "JAP", "Gamba Osaka", "Kashiwa", "Gamba Osaka", "Kashiwa Reysol"),
+    ("Endonezya 1. Lig", "IDN", "Persija Jakarta", "Madura Utd", "Persija", "Madura United FC"),
+    ("Vietnam V-Ligi", "odc/vietnam", "Song Lam", "SHB Da Nang", "Song Lam Nghe An", "Đà Nẵng"),
     ("İskoçya Championship", "SC1", "Dunfermline", "G. Morton", "Dunfermline", "Morton"),
     ("İskoçya 2. Lig", "SC3", "Spartans Edinburgh", "Dumbarton", "Spartans", "Dumbarton"),
     ("Güney Afrika Premier Lig", "espn/rsa.1", "Durban City 2024", "Marumo Gallants", "Durban City", "Marumo Gallants"),

@@ -128,3 +128,22 @@ def test_promotion_requires_accuracy_lift_at_equal_or_better_coverage(monkeypatc
     excluded_for_meta = dict(data, oranlar=[1.24, 2.])
     assert not m._accuracy_improved(sample + [(30, excluded_for_meta, 0)], "motor")
     assert not m._accuracy_improved(sample[:-1], "motor")
+
+
+def test_three_way_report_rejects_stale_inputs_and_uses_identical_cohort(tmp_path):
+    ledger = book(tmp_path)
+    initial = lambda *_: {"MS 1": .2, "MS X": .7, "MS 2": .1}  # noqa: E731
+    m.record(ledger, lambda: NOW, "v", initial=initial)
+    row, = ledger.read("meta_golge")
+    ledger.append("sonuclar", [FT])
+    assert m._fresh_frozen_row(row)
+    assert not m._fresh_frozen_row(dict(row, bulten_gozlem_utc="2026-12-15T11:54:59Z"))
+    assert not m._fresh_frozen_row(dict(row, kiyas_utc="2026-12-15T12:00:01Z"))
+    assert not m._fresh_frozen_row(dict(row, model_ou25_utc="2026-12-15T09:59:59Z"))
+    text = m.report(ledger)
+    assert "İlk Motor, Kapanış ve Nesine" in text
+    assert "| MS | 1/1 | 0/1 | 1/1 | 1/1 |" in text
+    assert "| MS | 1 | 0/1 | 1/1 | 1/1 |" in text
+    valid = row["pazarlar"]["MS"]
+    for bad in ({**valid, "ilk": []}, {**valid, "nesine": [1.1, -.1, 0]}, {**valid, "oranlar": [float("inf"), 2, 3]}):
+        assert not m._three_way_valid("MS", bad)

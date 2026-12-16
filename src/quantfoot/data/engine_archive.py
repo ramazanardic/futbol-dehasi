@@ -5,6 +5,7 @@ import datetime as dt
 from pathlib import Path
 from urllib.parse import urlsplit
 import pandas as pd
+from quantfoot.data import rfef_fixture_evidence as rfef
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_identity import fixture_similarity
 from quantfoot.data.oto_arastirma import load_archive_history
@@ -241,7 +242,15 @@ ALIASES = {
         "Kampala C.": "KCCA FC",
         "Gaddafi": "Gaddafi Modern FC",
     },
+    # 2026-12-16: J.League club registry and the VPF team pages verify these
+    # name variants. League scope and the existing history/freshness gates still apply.
+    "JAP": {
+        "Kashima": "Kashima Antlers", "Kashiwa": "Kashiwa Reysol", "Machida Zelvia": "Machida",
+    },
+    "odc/vietnam": {"Song Lam": "Song Lam Nghe An", "SHB Da Nang": "Đà Nẵng"},
     "IDN": {
+        # ILeague team profiles: Persija Jakarta and Madura United FC are distinct from Persijap.
+        "Persija Jakarta": "Persija", "Madura Utd": "Madura United FC",
         "Bhayangkara": "Bhayangkara Presisi",
         "Persita Tangerang": "Persita",
         "Arema": "Arema Indonesia",
@@ -301,6 +310,7 @@ _ENG_SLPC_TEAMS = frozenset({
 
 
 _VERIFIED_ARCHIVES = (
+    ("es_dhj_g1_verified_sample.csv", rfef.GROUP1, rfef.GROUP1_TEAMS, {"rfef.es", "nuevo.futbolme.com"}),
     ("eng_slpc_verified_sample.csv", "verified/eng.slpc", _ENG_SLPC_TEAMS,
      {"slc-www.southern-football-league.co.uk", "www.thelinnets.co.uk", "footyferret.com"}),
     ("tn_l2_b_verified_sample.csv", "verified/tn.l2.b", _TN_L2_B_TEAMS,
@@ -341,6 +351,8 @@ def _verified_sample(root, day, observed_at, spec):
                 sources = [urlsplit(row[k]) for k in ("source_a", "source_b")]
                 hosts = {u.hostname for u in sources if u.scheme == "https" and u.path != "/"}
                 if len(hosts) != 2 or not hosts <= providers:
+                    continue
+                if division == rfef.GROUP1 and not rfef.group1_score_sources(row["source_a"], row["source_b"]):
                     continue
                 hg, ag = int(row["home_goals"]), int(row["away_goals"])
                 if not (0 <= hg <= 99 and 0 <= ag <= 99):
@@ -407,10 +419,18 @@ def identify(name, pool, div):
     return None
 
 
-def resolve(b, groups):
+def resolve(b, groups, *, rfef_index=None):
     lg = b.get("league")
     if isinstance(lg, str) and ("Haftalık Bahisler" in lg or "Özel Bahisler" in lg):
         return None, "ozel_bahis"
+    if lg == rfef.LEAGUE:
+        scoped = rfef.group1_pair(b, rfef_index or {})
+        if not scoped or rfef.GROUP1 not in groups:
+            return None, "lig_yok"
+        group = groups[rfef.GROUP1]
+        if any(((group.HomeTeam == team) | (group.AwayTeam == team)).sum() < 4 for team in scoped):
+            return None, "dort_mac_yok"
+        return (rfef.GROUP1, *scoped), None
     div_spec = LEAGUES.get(lg, lg)
     if isinstance(div_spec, (tuple, list)):
         parts = [groups[c] for c in div_spec if c in groups]

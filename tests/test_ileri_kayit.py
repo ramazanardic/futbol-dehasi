@@ -643,3 +643,17 @@ def test_same_nesine_odds_record_a_fresh_evidence_window(tmp_path, monkeypatch):
     assert record(led, lambda: later, "test")["kayit"] == 1
     assert not record(led, lambda: later, "test")["kayit"]
     assert not S.kaydet(led, refs, later, board, bulten_gozlem=later)["nesine_oran"]
+
+
+def test_verified_fixture_pair_is_scoped_to_exact_code_league_names_and_kickoff():
+    ref = {"home": "Al-Shabab Riyadh", "away": "Neom SC", "kickoff_utc": "2026-12-16T14:45:00Z"}
+    row = {"code": 3392102, "home": "AL Shabab (Sar)", "away": "Neom SC",
+           "league": "Suudi Arabistan Pro Lig", "kickoff_utc": "2026-12-16T14:45:00+00:00"}
+    assert S._pair_bulten(ref, [row]) == row
+    for wrong in ({"code": 3392103}, {"league": "Hazırlık"}, {"away": "Other Club"},
+                  {"home": "AL Shabab (Sar) U19"}, {"kickoff_utc": "2026-12-16T14:46:00Z"}):
+        assert S._pair_bulten(ref, [{**row, **wrong}]) is None
+    assert S._pair_bulten({**ref, "kickoff_utc": "2026-12-16T14:44:00Z"}, [row]) is None
+    assert S._pair_bulten({**ref, "home": ref["away"], "away": ref["home"]}, [row]) is None
+    other = {**row, "code": 444, "home": ref["home"]}
+    assert S._pair_bulten(ref, [row, other]) is None  # Never bypass a tied competitor.

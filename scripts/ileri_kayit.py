@@ -128,6 +128,7 @@ def _find_record(group: list[dict], candidates: list[dict]) -> dict | None:
 
 def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = G.MAX_GAP_MINUTES) -> dict | None:
     from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
+    from quantfoot.data.verified_fixture_pairs import evidence_for
     from quantfoot.markets import nesine_deger as nd
 
     ko = IK.utc(rec["kickoff_utc"])
@@ -147,7 +148,8 @@ def _pair_bulten(rec: dict, bulten: list[dict], *, max_minutes: int = G.MAX_GAP_
         if (str(b["code"]) == "3373240" and home.casefold() == "clyde bank"
                 and away.casefold() == "elgin city" and ko == IK.utc("2026-12-12T15:00:00Z")):
             home = "Clyde"
-        score = min(name_similarity(rec["home"], home), name_similarity(rec["away"], away))
+        score = (1.0 if evidence_for(rec, b) else
+                 min(name_similarity(rec["home"], home), name_similarity(rec["away"], away)))
         if score < nd.MIN_NAME_SCORE:
             continue
         key = str(b["code"])

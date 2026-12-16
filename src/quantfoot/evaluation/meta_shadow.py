@@ -263,6 +263,33 @@ def metrics(sample, field):
     return {**score.row(), "ece": sum(abs(sum(v)) for v in bins.values()) / len(sample)}
 
 
+def _fresh_frozen_row(row):
+    """Verify source age when the three forecasts were frozen, not only when fetched."""
+    if not row.get("nesine_kod"):
+        return False
+    checks = {**row, "model_ou25_kullanildi": bool(row.get("model_ou25_utc"))}
+    compared = verified_at(checks)
+    saved = row.get("kayit_utc")
+    frozen = verified_at({**checks, "kiyas_utc": saved})
+    return bool(compared and frozen and compared <= frozen)
+
+
+def _three_way_valid(market, data):
+    n = len(MARKETS[market])
+    for field in ("ilk", "motor", "nesine", "oranlar"):
+        vector = data.get(field)
+        if not isinstance(vector, (list, tuple)) or len(vector) != n:
+            return False
+        if not all(isinstance(x, (float, int)) and not isinstance(x, bool) and math.isfinite(x) for x in vector):
+            return False
+        if field == "oranlar":
+            if not all(x > 1 for x in vector):
+                return False
+        elif not all(0 <= x <= 1 for x in vector) or abs(sum(vector) - 1) > 0.005:
+            return False
+    return True
+
+
 def evaluate(ledger):
     raw, settled, fixtures = ledger.read_canonical("meta_golge", "sonuclar", "tahminler")
     fixtures = ik.prematch(fixtures)
@@ -277,6 +304,7 @@ def evaluate(ledger):
         if not (ik.utc(row["egitim_siniri"]) <= ik.utc(row["kayit_utc"]) < ko == ik.utc(row["kickoff_utc"])):
             continue
         day = ko.astimezone(ik.TSI).date()
+        verified = _fresh_frozen_row(row)
         for name, data in row["pazarlar"].items():
             if name not in MARKETS or (mid, name) in seen:
                 continue
@@ -288,7 +316,7 @@ def evaluate(ledger):
             if k is None:
                 continue
             key = (name, data["durum"], bool(data["pro"]))
-            item = (day, data, k)
+            item = (day, {**data, "_taze_uc": verified}, k)
             samples[key].append(item)
             i = max(range(len(data["meta"])), key=data["meta"].__getitem__)
             odds = data["oranlar"][i]
@@ -346,6 +374,48 @@ def _accuracy_rows(samples):
             yield f"| {market} | {title} | {n} | {right} | {wrong} | {hit} | {n / denominator:.1%} |"
 
 
+def _three_way_report(samples):
+    all_counts = defaultdict(int)
+    common = defaultdict(list)
+    fields = ("ilk", "motor", "nesine")
+    for (market, _, _), sample in samples.items():
+        for item in sample:
+            data = item[1]
+            if data.get("_taze_uc"):
+                all_counts[market] += 1
+                if _three_way_valid(market, data):
+                    common[market].append(item)
+    lines = ["", "## İlk Motor, Kapanış ve Nesine (aynı üçlü örnek)", "",
+             "Yalnız sonuçlanmış ve tahmin dondurulurken kaynak zamanı doğrulanmış maçlar. "
+             "Kapanış, o anda kayıtlı piyasa-temelli motordur; daha sonra oluşan kapanış fiyatı değildir. "
+             "Nesine, aynı satırdaki marjı çıkarılmış olasılıktır. "
+             "Sıra: İlk / Kapanış / Nesine. Daha düşük kayıp ve Brier daha iyi. "
+             "Bu tablo kârlılık veya kaynak bağımsızlığı kanıtı değildir.", "",
+             "| Pazar | Ortak/taze | İlk doğru | Kapanış doğru | Nesine doğru | Log-loss (İ/K/N) | Brier (İ/K/N) |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    priced = ["", f"### Üçünün de en olası seçimi ≥ {MIN_ODDS:g} olan ortak maçlar", "",
+              "| Pazar | Ortak maç | İlk doğru | Kapanış doğru | Nesine doğru |",
+              "|---|---:|---:|---:|---:|"]
+    if not all_counts:
+        lines.append("| — | 0/0 | — | — | — | — | — |")
+    for market, total in sorted(all_counts.items()):
+        sample = common[market]
+        n = len(sample)
+        if not n:
+            lines.append(f"| {market} | 0/{total} | — | — | — | — | — |")
+            continue
+        values = [metrics(sample, field) for field in fields]
+        correct = " | ".join(f"{round(v['isabet'] * n)}/{n}" for v in values)
+        logloss = " / ".join(f"{v['logloss']:.4f}" for v in values)
+        brier = " / ".join(f"{v['brier']:.4f}" for v in values)
+        lines.append(f"| {market} | {n}/{total} | {correct} | {logloss} | {brier} |")
+        cohort = [item for item in sample if all(_top_price_index(item[1], key) is not None for key in fields)]
+        count = len(cohort)
+        hits = " | ".join(f"{odds_accuracy(cohort, key)[1]}/{count}" if count else "—" for key in fields)
+        priced.append(f"| {market} | {count} | {hits} |")
+    return lines + priced
+
+
 def report(ledger):
     n, samples, bands = evaluate(ledger)
     lines = ["# Meta model · ileriye dönük denetim", "",
@@ -377,6 +447,7 @@ def report(ledger):
             first, base = metrics(sample, "ilk"), metrics(sample, "motor")
             lines.append(f"| {market} | {len(sample)} | {first['logloss']:.4f} | {base['logloss']:.4f} | "
                          f"{first['brier']:.4f} | {base['brier']:.4f} |")
+    lines.extend(_three_way_report(samples))
     lines.extend(["", "## Meta modelin en olası sonucuna göre oran bantları", "",
                   "Alt sınır dahil. Bu tablo seçim veya getiri raporu değildir.", "",
                   "| Pazar | Durum | Pro dahil | Oran | Maç | İsabet | ECE |",
