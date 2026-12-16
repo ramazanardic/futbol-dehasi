@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T13:42:35+00:00.
-Maç öncesi tahmin 766, doğrulanmış sonuç 647.
+Son kayıt turu (UTC) 2026-12-16T14:42:45+00:00.
+Maç öncesi tahmin 768, doğrulanmış sonuç 647.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -17,7 +17,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 | Öğrenen karışım | 66 | %56.1 | 0.5369 | 0.9138 |
 | Log-Pool karışım | 66 | %53.0 | 0.5410 | 0.9217 |
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 596; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 598; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -40,13 +40,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS 1 + 3.5 Üst | 5.39 | 9.95 | +84.60% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS X + 2.5 Üst | 19.75 | 34.50 | +74.68% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS X + 3.5 Üst | 19.55 | 34.00 | +73.91% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-0 | 67.00 | 115.00 | +71.64% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS 1 + 3.5 Üst | 5.39 | 8.88 | +64.75% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS X + 3.5 Üst | 19.55 | 31.50 | +61.13% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS X + 2.5 Üst | 19.75 | 31.50 | +59.49% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | 4-5 Gol | 4.48 | 7.62 | +70.09% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-1 | 54.00 | 86.00 | +59.26% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | 4-5 Gol | 4.48 | 6.97 | +55.58% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS 1 + KG Var | 4.00 | 6.12 | +53.00% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | 2.5 Üst + KG Var | 2.68 | 4.00 | +49.25% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 3-0 | 22.30 | 33.00 | +47.98% |
 | 2026-12-16 | SC Vianense – CD Mafra | MS 1 | 2.26 | 3.33 | +47.35% |
-| 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 4.5 Üst | 14.00 | 20.40 | +45.71% |
-| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-2 | 90.00 | 130.00 | +44.44% |
