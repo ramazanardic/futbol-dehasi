@@ -97,38 +97,57 @@ class Espn:
         except (requests.RequestException, ValueError):
             return None
 
+    @staticmethod
+    def _past_teams(record, event_id):
+        if (not isinstance(record, dict) or str(record.get("event_id")) != str(event_id)
+                or fixture_time(record.get("kickoff")) is None or record.get("phase") not in {"FT", "AET", "PEN"}
+                or record.get("state") in {"pre", "in"}):
+            return None
+        try:
+            sides = [record[side] for side in ("home", "away")]
+            ids = tuple(str(side["team_id"] or "") for side in sides)
+            if not all(ids) or ids[0] == ids[1] or not all(M.lineup_positions_usable(side["xi"]) for side in sides):
+                return None
+            if {str(p[0]) for p in sides[0]["xi"]} & {str(p[0]) for p in sides[1]["xi"]}:
+                return None
+        except (KeyError, TypeError, ValueError, IndexError):
+            return None
+        return ids
+
     def past_starters(self, event_id: str) -> dict | None:
-        """Bitmiş maçın ilk 11'i (önbellekli)."""
+        """Verify old cache entries against provider identity; refresh unverifiable ones."""
+        if not str(event_id).isdigit():
+            return None
         path = self.cache / f"{event_id}.json"
-        if path.exists():
-            try:
-                return json.loads(path.read_text(encoding="utf-8"))
-            except ValueError:
-                pass
+        try:
+            stored = json.loads(path.read_text(encoding="utf-8"))
+            if self._past_teams(stored, event_id) is not None:
+                return stored
+        except (OSError, ValueError):
+            pass
         st = self.starters(event_id)
-        if st is not None:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            slim = {side: {"team_id": st[side]["team_id"], "xi": [list(p) for p in st[side]["xi"]]}
-                    for side in ("home", "away")}
-            path.write_text(json.dumps(slim, ensure_ascii=False), encoding="utf-8")
-            return slim
-        return None
+        if self._past_teams(st, event_id) is None:
+            return None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+        return st
 
     def team_history(self, league: str, team_id: str, before: dt.datetime) -> list[list[tuple]] | None:
-        """Takımın ``before`` öncesi son 10 lig maçındaki ilk 11'leri, en eskiden en yeniye.
-
-        Fikstür okunamazsa (ağ hatası) None: "geçmiş yetersiz" diye kalıcı kayda geçmesin, sonraki turda denensin."""
+        """Verified unique previous league lineups, oldest first; an outage is not empty history."""
         schedule = self.get(f"{ESPN}/{league}/teams/{team_id}/schedule")
-        if schedule is None:
+        if not isinstance(schedule, dict):
             return None
         out = []
-        for eid in reversed(M.completed_league_events(schedule, before)):
-            st = self.past_starters(eid)
-            if st is None:
+        for eid, kickoff, scheduled_teams in reversed(M.completed_league_fixtures(schedule, before)):
+            if not scheduled_teams or str(team_id) not in scheduled_teams:
                 continue
-            side = next((s for s in ("home", "away") if str(st[s]["team_id"]) == str(team_id)), None)
-            if side is not None:
-                out.append([tuple(p) for p in st[side]["xi"]])
+            st = self.past_starters(eid)
+            teams = self._past_teams(st, eid)
+            if (teams is None or teams != scheduled_teams or fixture_time(st.get("kickoff")) != kickoff
+                    or st.get("league") not in (league, None)):
+                continue
+            side = "home" if teams[0] == str(team_id) else "away"
+            out.append([tuple(p) for p in st[side]["xi"]])
         return out
 
 
@@ -281,7 +300,7 @@ def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.date
     league = st.get("league")
     miss = {}
     for side in ("home", "away"):
-        hist = espn.team_history(league, st[side]["team_id"], ko) if league and st[side]["team_id"] else []
+        hist = espn.team_history(league, st[side]["team_id"], min(first_seen, ko)) if league and st[side]["team_id"] else []
         if hist is None:  # ESPN geçici olarak okunamadı: satır yazılmaz, maç sonraki turda yeniden denenir
             print(f"{rec['home']} - {rec['away']}: takım geçmişi okunamadı, sonraki turda denenecek", file=sys.stderr)
             return None

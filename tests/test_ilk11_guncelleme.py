@@ -57,7 +57,7 @@ def test_parse_scoreboard_skips_finished():
 def test_completed_league_events_newest_first_and_before():
     before = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)
     sched = {"events": [{"id": str(i), "date": f"2026-11-{i:02d}T15:00Z",
-                         "competitions": [{"status": {"type": {"completed": i != 5}}}]} for i in range(1, 15)]}
+                         "competitions": [{"status": {"type": {"completed": i != 5, "name": "STATUS_FULL_TIME"}}}]} for i in range(1, 15)]}
     sched["events"].append({"id": "99", "date": "2026-12-12T15:00Z",
                             "competitions": [{"status": {"type": {"completed": True}}}]})
     ids = M.completed_league_events(sched, before, limit=3)
@@ -387,3 +387,56 @@ def test_scoreboard_pre_does_not_override_started_summary(tmp_path, monkeypatch)
     espn = Started()
     row = mod.process(rec, {**rec, "ou25": None}, espn, espn.scoreboard(now.date()), now)
     assert row is not None and not row["ilk11_mac_onu"] and not row["uygulandi"]
+
+
+def _past_event(mid, kickoff, *, phase="STATUS_FULL_TIME", completed=True):
+    return {"id": mid, "date": kickoff, "competitions": [{"id": mid, "date": kickoff, "status": {
+        "type": {"state": "post", "name": phase, "completed": completed}},
+        "competitors": [{"homeAway": "home", "team": {"id": "1"}},
+                        {"homeAway": "away", "team": {"id": "2"}}]}]}
+
+
+def test_repeated_schedule_row_cannot_manufacture_five_prior_matches():
+    match = _past_event("77", "2026-12-08T20:00Z")
+    cutoff = IK.utc("2026-12-11T19:00Z")
+    assert M.completed_league_events({"events": [match] * 5}, cutoff) == ["77"]
+
+
+def test_history_excludes_void_too_recent_or_conflicting_kickoffs():
+    cutoff = IK.utc("2026-12-11T19:00Z")
+    good = _past_event("1", "2026-12-08T20:00Z")
+    conflict = [_past_event("2", "2026-12-08T20:00Z"), _past_event("2", "2026-12-08T21:00Z")]
+    void = _past_event("3", "2026-12-08T20:00Z", phase="STATUS_CANCELED")
+    too_recent = _past_event("4", "2026-12-11T18:40Z")
+    explicit_not_finished = _past_event("5", "2026-12-08T20:00Z", completed=False)
+    assert M.completed_league_events({"events": [good, *conflict, void, too_recent, explicit_not_finished]}, cutoff) == ["1"]
+
+
+def test_team_history_does_not_accept_shifted_or_unfinished_summary(tmp_path):
+    mod = _script()
+    espn = mod.Espn(cache=tmp_path, session=object(), pause=0)
+    match = _past_event("77", "2026-12-08T20:00Z")
+    valid = {**M.summary_starters(_summary(_xi("H"), _xi("A"))), "event_id": "77", "state": "post",
+             "phase": "FT", "kickoff": match["date"]}
+    espn.get = lambda *a, **k: {"events": [match]}
+    cutoff = IK.utc("2026-12-11T19:00Z")
+    for invalid in ({"kickoff": "2026-12-08T20:30Z"}, {"state": "in"}, {"event_id": "88"},
+                    {"home": {**valid["home"], "team_id": "3"}}, {"away": {**valid["away"], "team_id": "1"}}):
+        espn.past_starters = lambda _eid: {**valid, **invalid}
+        assert espn.team_history("eng.1", "1", cutoff) == []
+    espn.past_starters = lambda _eid: valid
+    assert espn.team_history("eng.1", "1", cutoff) == [_xi("H")]
+
+
+def test_unverifiable_legacy_cache_is_refetched(tmp_path, monkeypatch):
+    import json
+
+    mod = _script()
+    espn = mod.Espn(cache=tmp_path, session=object(), pause=0)
+    preview = M.summary_starters(_summary(_xi("H"), _xi("A")))
+    (tmp_path / "77.json").write_text(json.dumps({k: preview[k] for k in ("home", "away")}), encoding="utf-8")
+    modern = {**preview, "event_id": "77", "state": "post", "phase": "FT"}
+    calls = []
+    monkeypatch.setattr(espn, "starters", lambda eid: calls.append(eid) or modern)
+    assert espn.past_starters("77")["event_id"] == "77"
+    assert espn.past_starters("77")["event_id"] == "77" and calls == ["77"]

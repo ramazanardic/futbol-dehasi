@@ -24,6 +24,8 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
 
+from quantfoot.data.arsiv import espn_completed_phase
+from quantfoot.data.fixture_time import fixture_time
 from quantfoot.markets import kadro_haber as kh
 
 GROUPS = kh.GROUPS                 # GK, DEF, MID, FWD
@@ -97,7 +99,9 @@ def summary_starters(summary: Mapping[str, Any] | None) -> dict[str, Any] | None
         return None
     out["event_id"] = next(iter(ids), None)
     out["kickoff"] = comp.get("date")
-    out["state"] = ((comp.get("status") or {}).get("type") or {}).get("state")
+    status = (comp.get("status") or {}).get("type") or {}
+    out["state"] = status.get("state")
+    out["phase"] = espn_completed_phase(status) if not comp.get("wasSuspended") else None
     return out
 
 
@@ -124,24 +128,45 @@ def parse_scoreboard(payload: Mapping[str, Any] | None) -> list[dict[str, Any]]:
     return out
 
 
-def completed_league_events(schedule: Mapping[str, Any] | None, before: dt.datetime,
-                            limit: int = WINDOW) -> list[str]:
-    """Takım fikstüründen ``before`` öncesi bitmiş maçların kimlikleri, en yeniden eskiye, en çok ``limit``."""
-    rows = []
+def completed_league_fixtures(schedule: Mapping[str, Any] | None, before: dt.datetime,
+                              limit: int = WINDOW) -> list[tuple[str, dt.datetime, tuple[str, ...]]]:
+    """One settled event per ESPN ID, with conflicting versions excluded."""
+    observations: dict[str, set[tuple]] = defaultdict(set)
     for ev in (schedule or {}).get("events") or []:
         try:
-            comp = (ev.get("competitions") or [{}])[0]
+            eid = str(ev["id"])
+            comps = ev.get("competitions") or []
+            if not eid.isdigit() or len(comps) != 1:
+                continue
+            comp = comps[0]
+            when = fixture_time(ev.get("date"))
+            match_clock_ok = when is not None and ("date" not in comp or fixture_time(comp["date"]) == when)
             status = (comp.get("status") or {}).get("type") or {}
-            if not (status.get("completed") or status.get("state") == "post"):
-                continue
-            when = _utc(ev.get("date"))
-            if when is None or when >= before:
-                continue
-            rows.append((when, str(ev["id"])))
+            phase = espn_completed_phase(status) if not comp.get("wasSuspended") else None
+            if "id" in comp and str(comp["id"]) != eid:
+                phase = None
+            competitors = comp.get("competitors") or []
+            sides = {c["homeAway"]: str((c.get("team") or {}).get("id") or "") for c in competitors}
+            teams = ((sides.get("home", ""), sides.get("away", "")) if competitors else ())
+            if competitors and (len(competitors) != 2 or not all(teams) or len(set(teams)) != 2):
+                phase = None
+            observations[eid].add((when, teams, phase if match_clock_ok else None))
         except (KeyError, TypeError, AttributeError, IndexError):
             continue
-    rows.sort(reverse=True)
-    return [eid for _, eid in rows[:limit]]
+    unique = []
+    for eid, versions in observations.items():
+        if len(versions) != 1:
+            continue
+        when, teams, phase = next(iter(versions))
+        # Play cannot already be complete inside this conservative overlap window.
+        if phase is not None and when is not None and when + dt.timedelta(minutes=90) <= before:
+            unique.append((eid, when, teams))
+    return sorted(unique, key=lambda row: (row[1], row[0]), reverse=True)[:limit]
+
+
+def completed_league_events(schedule: Mapping[str, Any] | None, before: dt.datetime,
+                            limit: int = WINDOW) -> list[str]:
+    return [eid for eid, _, _ in completed_league_fixtures(schedule, before, limit)]
 
 
 def _utc(text: Any) -> dt.datetime | None:

@@ -162,3 +162,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - ESPN pano ve maç özeti, tahmindeki tam başlama saatine uymalı. Özet başka bir olay kimliği döndürürse gözlem alınmaz. Özet maçın başladığını söylüyorsa eski pano “maç önü” diye üstün tutulmaz. Ham ilan edilmiş kadro ve etkisi hesaplanan tahmin ayrı kalır.
 - İlk 11 güncellemesi, MS ile 2,5 fiyatını doğru sağlayıcı saatiyle ayrı seçer. Kadro için kabul edilen zaman sınırından sonra görülen herhangi bir girdiyle (MS erken, 2,5 geç olsa bile) ikinci kez kadro etkisi uygulanmaz. Aynı anda çelişen vektörler seçilmez; Nesine fiyatı keskin referans olarak alınmaz.
 - Başarı raporunda gözlemin kayıt saatinden sonra olması, ESPN maç saati çelişkisi ve geç 2,5 girdisi elenir. Eski arşive yeni kanıt yazılmadı: sabit `ec89258` üzerinde 235 ham satır, 205 ölçüme uygun kayıt ve 6 uygulanmış güncelleme aynı kaldı. Bu sayıların eşitliği model geliştirmesi kanıtı değildir.
+
+### Tur 24 — İlk 11 geçmişinde tekil ve doğrulanmış maçlar
+
+- Aynı ESPN olay kimliği 10 maçlık pencereye bir kez girer. Saat, takım sırası veya bitiş durumu çelişen kopyalar dışarıda kalır. İptal, devam, yalnız genel `completed` etiketi veya gözlemden 90 dakika bile önce başlamamış maç, geçmiş kadro örneği değildir. Son koşul olası çakışmayı eler, kesin bitiş saati üretmez.
+- Maç özeti doğru olay kimliğini, fikstür saatini, tamamlanmış durumu ve beklenen sıralı takım kimliklerini doğrulamalı. Geçmiş önbellekte bunlar yoksa yeniden kaynak okunur; eski dosya tek başına kanıt sayılmaz. Girdi kesiti güncel ilk 11'in gözlem anından geriye bakar.
+- Tek ESPN maçının beş tekrarından eski kod 5, yeni kod 1 örnek çıkarıyor; böylece en az 5 farklı geçmiş maç koşulu sağlanmıyor. Bu ağsız karşı örnektir; canlı veri kapsamı veya başarı artışı iddiası değildir.
