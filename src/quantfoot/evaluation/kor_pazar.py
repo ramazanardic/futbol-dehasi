@@ -178,17 +178,18 @@ def _accumulate(agg, p, won):
 
 def _verified_pairs(records, results):
     """Join the first verifiable prematch row to the verified regulation result."""
-    results_by_id = {}
-    for row in sorted(results, key=lambda x: str(x.get("kayit_utc") or "")):
+    first = ik.prematch(r for r in records if r.get("markets"))
+    reported = []
+    for result in results:
+        if result.get("result_conflict"):
+            reported.append(result)
+            continue
         try:
-            ready = (ik.utc(row["kayit_utc"]) > ik.utc(row["kickoff_utc"])
-                     and not row.get("result_conflict") and _pair(row.get("ft")) is not None)
+            if ik.utc(result["kayit_utc"]) > ik.utc(result["kickoff_utc"]):
+                reported.append(result)
         except (ValueError, TypeError, KeyError):
             continue
-        if ready:
-            results_by_id.setdefault(row["id"], row)
-    first = ik.prematch(r for r in records if r.get("markets"))
-    seen_sources = set()
+    results_by_id = ik.verified_results(reported, first)
     for row in sorted(first.values(), key=lambda r: (ik.utc(r["kayit_utc"]), r["id"])):
         result = results_by_id.get(row["id"])
         try:
@@ -201,11 +202,6 @@ def _verified_pairs(records, results):
                 continue
         except (ValueError, TypeError, KeyError):
             continue
-        event = str(result.get("espn_event") or "").strip()
-        if event.isdigit():
-            if event in seen_sources:
-                continue
-            seen_sources.add(event)
         yield row, result
 
 

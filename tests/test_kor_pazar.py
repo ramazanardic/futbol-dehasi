@@ -89,13 +89,13 @@ def test_exact_score_ranks_first_and_top_three_not_other_bucket():
     assert "Kesin skor: ilk tahmin ve ilk üç" in kp.render(forecasts, results)
 
 
-def test_same_espn_event_cannot_be_scored_twice_under_team_aliases():
+def test_same_espn_event_for_distinct_ids_is_quarantined():
     forecasts = [row("later", observed=-20, markets={"Yarı": {"MS X": .8}}),
                  row("earlier", observed=-25, markets={"Yarı": {"MS X": .2}})]
     outcomes = [result(mid, ft=(1, 1), ht=(0, 0)) | {"espn_event": "777"}
                 for mid in ("earlier", "later")]
     n, metrics = kp.score(forecasts, outcomes)
-    assert n == 1 and metrics[0]["p"] == .2
+    assert (n, metrics) == (0, [])
 
 
 def test_equal_market_input_benchmark_is_saved_but_not_a_new_motor():
@@ -121,3 +121,21 @@ def test_paired_draw_check_uses_only_common_timely_data_and_keeps_halves_unverif
     assert paired["İY X"]["n"] == 1 and paired["İY X"]["oldu"] == 1
     assert paired["İY X"]["fark"] < 0
     assert "Aynı maçlarda beraberlik" in kp.render(predictions, outcomes)
+
+
+def test_conflicting_or_unfinished_rows_cannot_settle_blind_markets():
+    forecast = row(markets={"Yarı": {"MS X": .3, "İY X": .45}})
+    a = result(ft=(1, 1), ht=(0, 0))
+    for supplied in ([a, dict(a, ft=(1, 0))], [dict(a, result_conflict=True), a], [dict(a, durum="LIVE")]):
+        assert kp.score([forecast], supplied) == (0, [])
+        assert kp.score([forecast], supplied[::-1]) == (0, [])
+
+
+def test_blind_score_preserves_ft_when_legacy_espn_half_zero_is_unverified():
+    forecast = row(markets={"Yarı": {"MS X": .3, "İY X": .45}})
+    legacy = dict(result(ft=(1, 1), ht=(0, 0)), espn_event="777", durum="STATUS_FULL_TIME")
+    _, metrics = kp.score([forecast], [legacy])
+    assert [m["secim"] for m in metrics] == ["MS X"]
+    for confirmed in (dict(legacy, ht_evidence="timeline"), dict(legacy, ft=(0, 0))):
+        _, metrics = kp.score([forecast], [confirmed])
+        assert {m["secim"] for m in metrics} == {"MS X", "İY X"}

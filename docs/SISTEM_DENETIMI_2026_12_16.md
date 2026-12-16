@@ -96,3 +96,10 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - İY eğitim ve test kümesine yalnız eksiksiz, sonlu, negatif olmayan tam sayı skorlar girer; İY, MS takım gollerini aşamaz. Gerçek 0–0 korunur; skor ölçümündeki geçici `fillna(0)` kaldırıldı ve devre örneklem büyüklüğü raporlanır.
 - Tek tarafı eksik 2,5 MS kotasyonu çift taraflı fiyat değildir. Yarı backtest'i uygun kotasyon kalmadığında boş tablo verir; olmayan devre örneklemi için başarı oranı yazılmaz.
 - Tarihsel Yarı ölçümünün fiyat girdileri MS 1X2 ve MS 2,5 pazarlarıdır; bu fiyatlar ayrı İY/MS kotasyonu ya da bahis getirisi kanıtı değildir. Bu tur canlı seçim kurallarını değiştirmez.
+
+### Tur 13 — ESPN devre kanıtı ve kör pazar sonuçları
+
+- Yeni ESPN sonuçları devre kanıt etiketini deftere taşır. Gollü maçta eski veya belirsiz ESPN 0–0 devresi, bütün 90 dakika gollerini doğrulayan akış kanıtı yoksa bilinmiyor sayılır; teyitli maç sonu skoru ayrı kalır. Bildirilmiş 0–0 devre ve doğrulanmış 90 dakika 0–0 uyumludur; boş devre otomatik doldurulmaz.
+- Kör pazar ölçümü de ortak sonuç doğrulamasını kullanır. Çelişkili skor, iptal veya tamamlanmamış sonuç, yanlış başlama saati ya da farklı maç kimliklerine bağlanan aynı ESPN/LiveScore olayı ilk satıra göre puanlanmaz. Ham defter değiştirilmedi.
+
+Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olmayan ESPN 0–0 devresi maskelendi. Bu 49 maçın tamamının 90 dakika skoru korunuyor. Bu bir yanlış-skor iddiası değil, eksik kanıt tespitidir.

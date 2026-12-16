@@ -107,3 +107,12 @@ def test_archive_path_uses_espn_score_guard():
     assert archive.detail(sample, "123") == {"ht_evidence": "ft_goalless", "ht_h": 0, "ht_a": 0}
 
 
+
+
+def test_cached_zero_requires_complete_timeline_if_full_time_has_goals():
+    from quantfoot.evaluation.espn_score_cache import safe_cached_espn_score
+
+    row = {"completed": True, "status": "FT", "ft90": [2, 0], "ht": [0, 0]}
+    for weak in ("period_scores", "ft_goalless", "", None):
+        assert safe_cached_espn_score(dict(row, ht_evidence=weak))["ht"] is None
+    assert safe_cached_espn_score(dict(row, ht_evidence="timeline"))["ht"] == [0, 0]

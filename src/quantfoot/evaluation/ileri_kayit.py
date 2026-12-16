@@ -489,6 +489,9 @@ def prematch(rows):
 
 def verified_results(rows, predictions=None):
     """Exclude conflicting evidence regardless of input order. Keep the raw ledger intact."""
+    from quantfoot.data.arsiv import espn_score_status
+    from quantfoot.evaluation.espn_score_cache import safe_cached_espn_score
+
     valid, blocked = {}, set()
     events = defaultdict(set)
 
@@ -502,9 +505,16 @@ def verified_results(rows, predictions=None):
         if row.get("result_conflict"):
             blocked.add(mid)
             continue
-        if row.get("durum", "FT") not in ("FT", "AET", "PEN"):
+        phase = espn_score_status(row.get("durum", "FT"))
+        if phase is None:
             continue
         ft, ht = row.get("ft"), row.get("ht")
+        if row.get("espn_event"):
+            proof = safe_cached_espn_score({"completed": True, "status": phase, "ft90": ft, "ht": ht,
+                                            "ht_evidence": row.get("ht_evidence")})
+            if proof.get("ht") is None and ht is not None:
+                ht = None
+                row = {**row, "ht": None, "ht_evidence": proof.get("ht_evidence")}
         if not score(ft) or (ht is not None and (not score(ht) or any(a > b for a, b in zip(ht, ft)))):
             continue
         try:

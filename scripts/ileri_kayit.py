@@ -576,6 +576,8 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         ft, ht, status = got
 
         details = {}
+        if observed.get("ht_evidence"):
+            details["ht_evidence"] = observed["ht_evidence"]
         if espn_score_status(status) == "FT":
             counts = {k: v for k, v in stats_from(observed).items() if v is not None and max(v) <= 40}
             if counts:

@@ -22,7 +22,7 @@ def _pending_half(record: dict | None) -> bool:
         return False
     evidence = record.get("ht_evidence")
     return (evidence in (PENDING, CONFLICT, "unverified_zero", "ht_conflict")
-            or (ft != (0, 0) and _pair(record.get("ht")) == (0, 0) and evidence is None))
+            or (ft != (0, 0) and _pair(record.get("ht")) == (0, 0) and evidence != "timeline"))
 
 
 def safe_cached_espn_score(record: dict | None) -> dict:
@@ -32,7 +32,7 @@ def safe_cached_espn_score(record: dict | None) -> dict:
     if not _pending_half(record):
         return record
     evidence = record.get("ht_evidence")
-    return {**record, "ht": None, "ht_evidence": PENDING if evidence is None else evidence}
+    return {**record, "ht": None, "ht_evidence": evidence if evidence in (CONFLICT, "ht_conflict", "unverified_zero") else PENDING}
 
 
 def espn_cache_needs_refresh(record: dict | None) -> bool:

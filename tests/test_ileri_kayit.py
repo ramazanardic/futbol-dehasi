@@ -139,6 +139,7 @@ def test_results_matched_by_name_and_time_once(tmp_path):
     assert got["sonuc"] == 1
     [r] = led.read("sonuclar")
     assert r["ft"] == [2, 1] and r["ht"] == [1, 0] and r["espn_event"] == "777"
+    assert r["ht_evidence"] == "timeline"
     assert S.sonuc(led, later, day_events=_events, fetch_event=lambda e: _espn())["aranan"] == 0
 
 
