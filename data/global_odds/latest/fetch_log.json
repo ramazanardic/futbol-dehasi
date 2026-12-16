@@ -1,18 +1,18 @@
 {
- "started_utc": "2026-12-16T12:11:17+00:00",
+ "started_utc": "2026-12-16T12:41:17+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 56,
-  "smarkets_markets": 4553,
-  "smarkets_contracts": 5292,
-  "smarkets_markets_illiquid": 1144,
-  "smarkets_references": 46,
-  "matchbook_events": 172,
-  "matchbook_references": 46,
+  "smarkets_markets": 4554,
+  "smarkets_contracts": 5294,
+  "smarkets_markets_illiquid": 1147,
+  "smarkets_references": 44,
+  "matchbook_events": 175,
+  "matchbook_references": 43,
   "polymarket_events": 1008,
   "polymarket_references": 0,
   "references_total": 324,
-  "usable_refreshed": 92
+  "usable_refreshed": 87
  },
  "samples": {
   "smarkets_event": {
@@ -118,7 +118,7 @@
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 38,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 38,
    "WINNER_AND_OVER | Winner and over/under 4.5": 37,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 32,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 33,
    "TO_QUALIFY | To qualify": 28,
    "METHOD_OF_QUALIFICATION | Method of qualification": 13,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 12,
@@ -159,34 +159,38 @@
    "481609156": {
     "bids": [
      {
+      "price": 4854,
+      "quantity": 10416720
+     },
+     {
       "price": 4808,
-      "quantity": 9850149
+      "quantity": 11822705
      },
      {
       "price": 4762,
-      "quantity": 5062891
-     },
-     {
-      "price": 4717,
-      "quantity": 1658256
+      "quantity": 12366728
      },
      {
       "price": 4587,
-      "quantity": 13640800
+      "quantity": 3904100
      }
     ],
     "offers": [
      {
-      "price": 4854,
-      "quantity": 2834953
+      "price": 4902,
+      "quantity": 14018172
      },
      {
-      "price": 4902,
-      "quantity": 37686359
+      "price": 4950,
+      "quantity": 23134558
      },
      {
       "price": 5000,
-      "quantity": 11553500
+      "quantity": 14447100
+     },
+     {
+      "price": 5051,
+      "quantity": 9074700
      },
      {
       "price": 5405,
@@ -1007,26 +1011,26 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 697,
-   "total | Total": 367,
-   "total | 1st Half Total": 139,
-   "one_x_two | Match Odds": 47,
-   "both_to_score | Both Teams To Score": 47,
-   "correct_score | Correct Score": 47,
-   "other | Double Chance": 47,
-   "other | Draw No Bet": 47,
-   "other | Half-time Result": 37,
+   "handicap | Handicap": 646,
+   "total | Total": 343,
+   "total | 1st Half Total": 130,
+   "one_x_two | Match Odds": 44,
+   "both_to_score | Both Teams To Score": 44,
+   "correct_score | Correct Score": 44,
+   "other | Draw No Bet": 44,
+   "other | Double Chance": 44,
+   "other | Half-time Result": 35,
    "other | Match Result and Total Goals": 22,
    "half_time_full_time | Half Time/Full Time": 17,
    "to_qualify | To Qualify": 16,
    "other | Odd or Even Total": 11,
    "other | Match Result and Both Teams To Score": 11,
-   "other | Half Time Result": 10,
+   "other | Half Time Result": 9,
    "total | Away Team Total Goals": 9,
    "total | Home Team Total Goals": 9
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T12:11:46+00:00",
+ "finished_utc": "2026-12-16T12:41:47+00:00",
  "refresh_status": "published"
 }
