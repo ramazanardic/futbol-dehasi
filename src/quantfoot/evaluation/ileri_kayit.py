@@ -818,19 +818,27 @@ KADRO_GROUPS = (("MS (1X2)", "kapanis", ("MS 1", "MS X", "MS 2")), ("2.5 Alt/Üs
 
 def kadro_scores(kadro: list[dict], sonuclar: list[dict]) -> dict[str, Any]:
     """İlk 11 güncellemesi: düzeltme uygulanan maçlarda log-loss farkı (sonra − önce; negatif = iyileşme)."""
+    from quantfoot.data.fixture_time import fixture_time
+
     first: dict[str, dict] = {}
     excluded = set()
     for k in kadro:
-        try:
-            recorded = utc(k.get("kayit_utc"))
-            kickoff = utc(k.get("kickoff_utc"))
-            price = utc(k["fiyat_utc"]) if k.get("fiyat_utc") else recorded
-        except (TypeError, ValueError):
+        recorded = fixture_time(k.get("kayit_utc"))
+        kickoff = fixture_time(k.get("kickoff_utc"))
+        price = fixture_time(k["fiyat_utc"]) if k.get("fiyat_utc") else recorded
+        observed = fixture_time(k["ilk11_gozlem_utc"]) if "ilk11_gozlem_utc" in k else recorded
+        if (recorded is None or kickoff is None or price is None or observed is None
+                or not price <= observed <= recorded < kickoff or k.get("ilk11_mac_onu") is False
+                or ("espn_kickoff_utc" in k and fixture_time(k.get("espn_kickoff_utc")) != kickoff)):
             excluded.add(k["id"])
             continue
-        if recorded >= kickoff or price > recorded or k.get("ilk11_mac_onu") is False:
-            excluded.add(k["id"])
-            continue
+        if k.get("uygulandi") and "ilk11_kabul_utc" in k:
+            cutoff = fixture_time(k["ilk11_kabul_utc"])
+            goal = fixture_time(k.get("ou25_fiyat_utc"))
+            if (cutoff is None or not price < cutoff <= observed
+                    or (k.get("ou25") and "ou25_fiyat_utc" in k and (goal is None or goal >= cutoff))):
+                excluded.add(k["id"])
+                continue
         if k["id"] not in first or recorded < utc(first[k["id"]]["kayit_utc"]):
             first[k["id"]] = k
     res = verified_results(sonuclar, first)

@@ -91,7 +91,13 @@ def summary_starters(summary: Mapping[str, Any] | None) -> dict[str, Any] | None
     league = header.get("league") or {}
     comps = header.get("competitions") or [{}]
     out["league"] = league.get("slug") or None
-    out["kickoff"] = (comps[0] or {}).get("date") if comps else None
+    comp = comps[0] if len(comps) == 1 and isinstance(comps[0], Mapping) else {}
+    ids = {str(i) for i in (header.get("id"), comp.get("id")) if i is not None}
+    if len(ids) > 1:
+        return None
+    out["event_id"] = next(iter(ids), None)
+    out["kickoff"] = comp.get("date")
+    out["state"] = ((comp.get("status") or {}).get("type") or {}).get("state")
     return out
 
 
@@ -101,7 +107,7 @@ def parse_scoreboard(payload: Mapping[str, Any] | None) -> list[dict[str, Any]]:
     for e in (payload or {}).get("events") or []:
         try:
             comp = (e.get("competitions") or [{}])[0]
-            state = (((comp.get("status") or {}).get("type") or {}).get("state")) or "pre"
+            state = ((comp.get("status") or {}).get("type") or {}).get("state")
             if state == "post":
                 continue
             sides = {c.get("homeAway"): c for c in comp.get("competitors") or []}

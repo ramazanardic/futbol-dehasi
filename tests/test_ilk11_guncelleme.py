@@ -326,3 +326,64 @@ def test_pregame_report_counts_evidence_without_counting_late_rows(tmp_path):
     assert "ESPN ilk 11 2 maç" in report and "FPL durum bilgisi 1 maç" in report
     assert "mevki bilgisi kullanılabilir 1 maç" in report
     assert "tahmin başarısı sayımına dahil değil" in report
+
+
+def test_lineup_rejects_provider_kickoff_mismatch(tmp_path):
+    mod = _script()
+    rec, = _ledger(tmp_path).read("tahminler")
+    now = IK.utc("2026-12-11T19:00Z")
+
+    class ShiftedSummary(FakeEspn):
+        def starters(self, eid):
+            return {**super().starters(eid), "kickoff": "2026-12-11T20:15Z"}
+
+    assert mod._observe(rec, ShiftedSummary(), FakeEspn().scoreboard(now.date()), lambda: now) is None
+    shifted = [{**FakeEspn().scoreboard(now.date())[0], "kickoff": "2026-12-11T20:15Z"}]
+    assert mod._observe(rec, FakeEspn(), shifted, lambda: now) is None
+
+
+def test_lineup_uses_matching_provider_price_per_market(tmp_path):
+    mod = _script()
+    rec, = _ledger(tmp_path).read("tahminler")
+    now = IK.utc("2026-12-11T19:00Z")
+    newer = {**rec, "x12": [1.6, 4.5, 6.1], "fetched_utc": "2026-12-11T18:50Z",
+             "kayit_utc": "2026-12-11T18:52Z", "x12_kickoff_utc": "2026-12-11T20:15Z",
+             "ou25_kickoff_utc": rec["kickoff_utc"], "ou25_fetched_utc": "2026-12-11T18:49Z"}
+    latest = mod.latest_price(rec, [newer], None, now)
+    assert latest["x12"] == rec["x12"] and latest["ou25"] == newer["ou25"]
+
+
+def test_lineup_correction_not_applied_to_late_goal_price(tmp_path, monkeypatch):
+    mod = _script()
+    monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
+    rec, = _ledger(tmp_path).read("tahminler")
+    now = IK.utc("2026-12-11T19:00Z")
+    espn = FakeEspn()
+    price = {**rec, "ou25_fetched_utc": "2026-12-11T18:50Z"}
+    row = mod.process(rec, price, espn, espn.scoreboard(now.date()), now)
+    assert row is not None and not row["uygulandi"] and row["once"] == row["sonra"]
+
+
+def test_kadro_scoring_rejects_shifted_or_backdated_observation():
+    row = {"id": "a", "kickoff_utc": "2026-12-11T20:00Z", "kayit_utc": "2026-12-11T19:02Z",
+           "ilk11_gozlem_utc": "2026-12-11T19:01Z", "ilk11_mac_onu": True, "uygulandi": True,
+           "ilk11_kabul_utc": "2026-12-11T18:45Z", "fiyat_utc": "2026-12-11T18:30Z"}
+    for invalid in ({"espn_kickoff_utc": "2026-12-11T20:15Z"}, {"ilk11_gozlem_utc": "2026-12-11T19:03Z"},
+                    {"ou25": [2, 2], "ou25_fiyat_utc": "2026-12-11T18:50Z"}):
+        result = IK.kadro_scores([{**row, **invalid}], [])
+        assert result["haric"] == 1 and result["uygulanan"] == 0
+
+
+def test_scoreboard_pre_does_not_override_started_summary(tmp_path, monkeypatch):
+    mod = _script()
+    monkeypatch.setattr(M.kh, "load_effects", lambda: EFFECTS)
+    rec, = _ledger(tmp_path).read("tahminler")
+    now = IK.utc("2026-12-11T19:00Z")
+
+    class Started(FakeEspn):
+        def starters(self, eid):
+            return {**super().starters(eid), "state": "in"}
+
+    espn = Started()
+    row = mod.process(rec, {**rec, "ou25": None}, espn, espn.scoreboard(now.date()), now)
+    assert row is not None and not row["ilk11_mac_onu"] and not row["uygulandi"]

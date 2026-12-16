@@ -39,6 +39,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
+from quantfoot.data.fixture_time import fixture_time
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 from quantfoot.markets import ilk11_guncelleme as M  # noqa: E402
 
@@ -147,13 +148,6 @@ def candidates(ledger: IK.Ledger, now: dt.datetime, ufuk_dk: int = UFUK_DK) -> l
     return sorted(out, key=lambda t: t["kickoff_utc"])
 
 
-def _timestamp(x):
-    try:
-        return IK.utc(x)
-    except (TypeError, ValueError):
-        return None
-
-
 def _valid_price(value, n: int) -> bool:
     return isinstance(value, (list, tuple)) and len(value) == n and all(
         type(x) in (int, float) and math.isfinite(x) and x > 1.0 for x in value
@@ -162,18 +156,40 @@ def _valid_price(value, n: int) -> bool:
 
 def _observed_prices(rec: dict, rows: list[dict], now: dt.datetime) -> list[dict]:
     """Yalnız o anda defterde bulunduğu doğrulanabilen, zaman damgalı fiyatlar."""
-    ko = IK.utc(rec["kickoff_utc"])
+    ko = fixture_time(rec["kickoff_utc"])
     eligible = []
     for row in [rec, *(r for r in rows if r.get("id") == rec["id"])]:
-        quote = _timestamp(row.get("fetched_utc"))
-        recorded = _timestamp(row.get("kayit_utc"))
-        if not quote or not recorded or not _valid_price(row.get("x12"), 3) or not quote <= recorded <= now or quote >= ko:
+        recorded = fixture_time(row.get("kayit_utc"))
+        if (ko is None or recorded is None or not recorded <= now or recorded >= ko
+                or fixture_time(row.get("kickoff_utc")) != ko
+                or str(row.get("kaynak") or "").casefold() == "nesine"):
             continue
-        eligible.append({"fiyat_utc": IK.iso(quote), "deftere_giris_utc": IK.iso(recorded),
-                         "kaynak": row.get("kaynak"), "x12": row["x12"],
-                         "ou25_fetched_utc": row.get("ou25_fetched_utc"), "ou25_source": row.get("ou25_source"),
-                         "ou25": row["ou25"] if _valid_price(row.get("ou25"), 2) else None})
-    return sorted(eligible, key=lambda r: (r["fiyat_utc"], r["deftere_giris_utc"]))
+        point = {"deftere_giris_utc": recorded.isoformat()}
+        for field, stamp_key, source_key, date_key, size in (
+            ("x12", "fetched_utc", "kaynak", "fiyat_utc", 3),
+            ("ou25", "ou25_fetched_utc", "ou25_source", "ou25_fetched_utc", 2),
+        ):
+            obs = fixture_time(row.get(stamp_key))
+            provider_key = field + "_kickoff_utc"
+            if (obs is None or obs > recorded or not _valid_price(row.get(field), size)
+                    or (provider_key in row and fixture_time(row[provider_key]) != ko)):
+                continue
+            point.update({field: row[field], date_key: obs.isoformat(), source_key: row.get(source_key)})
+        if point.get("x12") or point.get("ou25"):
+            eligible.append(point)
+    return eligible
+
+
+def _last_undisputed(rows, field, time_key):
+    candidates = [r for r in rows if r.get(field)]
+    if not candidates:
+        return {}
+    most_recent = max(IK.utc(r[time_key]) for r in candidates)
+    tied = [r for r in candidates if IK.utc(r[time_key]) == most_recent]
+    if len({tuple(r[field]) for r in tied}) != 1:
+        return {}
+    return min(tied, key=lambda r: (r.get("deftere_giris_utc") or "", str(r.get("kaynak") or ""),
+                                   str(r.get("ou25_source") or "")))
 
 
 def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: dt.datetime) -> dict:
@@ -186,22 +202,17 @@ def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: 
         for group in G.group_references(refs):
             if IKS._find_record(group, [rec]) is not None:
                 latest = IKS._latest_prices(group, now, rec["kickoff_utc"])
-                q = _timestamp(latest.get("fetched_utc"))
-                if q is not None and q <= now and q < IK.utc(rec["kickoff_utc"]) and _valid_price(latest.get("x12"), 3):
-                    rows.append({**latest, "fiyat_utc": IK.iso(q)})
-                break
-
-    if not rows:
+                if latest:
+                    rows.append({**latest, "fiyat_utc": latest.get("fetched_utc"),
+                                 "deftere_giris_utc": now.isoformat()})
+                if latest:
+                    break
+    best = _last_undisputed(rows, "x12", "fiyat_utc")
+    if not best:
         return {}
-    rows.sort(key=lambda r: r["fiyat_utc"])
-    best = rows[-1]
-    goals = []
-    for row in rows:
-        stamp = _timestamp(row.get("ou25_fetched_utc"))
-        recorded = _timestamp(row.get("deftere_giris_utc")) or now
-        if row.get("ou25") and stamp and now - dt.timedelta(hours=2) <= stamp <= recorded and stamp < IK.utc(rec["kickoff_utc"]):
-            goals.append((stamp, row))
-    goal = max(goals, key=lambda item: item[0])[1] if goals else {}
+    goals = [row for row in rows if row.get("ou25") and
+             now - dt.timedelta(hours=IK.MAX_SHARP_AGE_H) <= IK.utc(row["ou25_fetched_utc"])]
+    goal = _last_undisputed(goals, "ou25", "ou25_fetched_utc")
     return {**best, "fetched_utc": best["fiyat_utc"], "ou25": goal.get("ou25"),
             "ou25_source": goal.get("ou25_source"), "ou25_fetched_utc": goal.get("ou25_fetched_utc")}
 
@@ -240,14 +251,22 @@ def _fpl_players(payload: dict, fixture: dict) -> dict | None:
 def _observe(rec: dict, espn: Espn, events: list[dict], clock):
     from quantfoot.data.espn_eslestir import match_event
 
-    ev = match_event({"home": rec["home"], "away": rec["away"], "kickoff_utc": rec["kickoff_utc"]}, events)
+    ko = fixture_time(rec.get("kickoff_utc"))
+    if ko is None:
+        return None
+    exact = {str(e["id"]): e for e in events if fixture_time(e.get("kickoff")) == ko}
+    ev = match_event(rec, list(exact.values()))
     st = espn.starters(ev["id"]) if ev else None
     at = clock()  # Response completion, not run start or guessed publication time.
-    if st is None:
+    if st is None or fixture_time(st.get("kickoff")) != ko:
+        return None
+    if st.get("event_id") is not None and str(st["event_id"]) != str(ev["id"]):
         return None
     if any(ev.get(side + "_id") and str(st[side].get("team_id")) != str(ev[side + "_id"])
            for side in ("home", "away")):
         return None
+    if st.get("state") is not None and st["state"] != "pre":
+        ev = {**ev, "state": st["state"]}
     return ev, st, at
 
 
@@ -269,12 +288,18 @@ def process(rec: dict, price: dict, espn: Espn, events: list[dict], now: dt.date
         miss[side] = M.missing_regulars(hist, st[side]["xi"])
     is_prematch = first_seen < ko and ev.get("state") == "pre"
     seen = M.lineup_time(IK.iso(first_seen), rec["kickoff_utc"]) if is_prematch else None
+    input_times = [fixture_time(price.get("fetched_utc"))]
+    if price.get("ou25"):
+        input_times.append(fixture_time(price.get("ou25_fetched_utc")))
+    last_input = max(input_times) if all(t is not None and t <= first_seen for t in input_times) else None
     u = M.update_forecast(price["x12"], price.get("ou25"), miss["home"], miss["away"],
-                          price_fetched=price.get("fetched_utc"), lineup_seen=seen, league=rec.get("lig"))
+                          price_fetched=last_input, lineup_seen=seen, league=rec.get("lig"))
     return {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": IK.iso(now), "home": rec["home"],
-            "away": rec["away"], "espn_id": ev["id"], "espn_lig": league, "ilk11_kabul_utc": seen,
+            "away": rec["away"], "espn_id": ev["id"], "espn_lig": league,
+            "espn_kickoff_utc": ev["kickoff"], "ilk11_kabul_utc": seen,
             "ilk11_gozlem_utc": IK.iso(first_seen), "ilk11_mac_onu": is_prematch,
-            "fiyat_utc": price.get("fetched_utc"), "kaynak": price.get("kaynak"), "x12": price["x12"],
+            "fiyat_utc": price.get("fetched_utc"), "ou25_fiyat_utc": price.get("ou25_fetched_utc"),
+            "kaynak": price.get("kaynak"), "x12": price["x12"],
             "ou25": price.get("ou25"), "uygulandi": u.applied,
             "neden": u.reason if is_prematch else "ilk 11 maç öncesinde gözlenmedi: yalnız denetim",
             "gecmis": {"ev": miss["home"].history, "dep": miss["away"].history},
@@ -344,9 +369,10 @@ def run_once(args, espn: Espn | None = None, now: dt.datetime | None = None,
             ev, st, seen = item
             if (args.defter and ev.get("state") == "pre" and seen < IK.utc(rec["kickoff_utc"])
                     and (rec["id"], "ilk11") not in done):
-                known = _observed_prices(rec, fiyatlar, seen)
+                known = sorted((r for r in _observed_prices(rec, fiyatlar, seen) if r.get("x12")),
+                               key=lambda r: (IK.utc(r["fiyat_utc"]), IK.utc(r["deftere_giris_utc"])))
                 ledger.append("mac_onu", [_context_row(
-                    rec, "ilk11", seen, kaynak="ESPN", espn_id=ev["id"],
+                    rec, "ilk11", seen, kaynak="ESPN", espn_id=ev["id"], espn_kickoff_utc=ev["kickoff"],
                     ilk11={"ev": st["home"]["xi"], "dep": st["away"]["xi"]},
                     fiyat_ilk=known[0] if known else None, fiyat_son=known[-1] if known else None)])
                 done.add((rec["id"], "ilk11"))

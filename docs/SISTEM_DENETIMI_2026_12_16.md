@@ -156,3 +156,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Nesine hareket paneli, mevcutsa bültenin gerçek gözlem saatini kullanır, daha sonra yazılan saati yeni fiyat gözlemi saymaz. Maç saati çelişen, açık olmadığı belirtilen ve aynı uç gözlemde çelişen fiyatları hareket hesabına almaz. Zaman kanıtı olmayan eski kayıtların saati yeniden yazılmaz.
 - Sabit `6b13343` arşivi: 7.459 keskin fiyat satırı, MS 747 ve 2,5 630 kapanış kapsamı; 8.395 Nesine hareketi. Kapsam sayıları değişmedi. Dört sentetik regresyonda yanlış saat, eşzamanlı çelişki ve kayıt/gözlem saati farkı sınandı.
 - Aynı yardımcıyı kullanan isteğe bağlı keskin oran kaydı ve ilk 11 raporu da beklenen fikstür saatini geçirir. Kullanıcının bilgisayarındaki görevler veya zamanlama değiştirilmedi.
+
+### Tur 23 — İlk 11 ile fiyatın aynı maça ve ana ait olması
+
+- ESPN pano ve maç özeti, tahmindeki tam başlama saatine uymalı. Özet başka bir olay kimliği döndürürse gözlem alınmaz. Özet maçın başladığını söylüyorsa eski pano “maç önü” diye üstün tutulmaz. Ham ilan edilmiş kadro ve etkisi hesaplanan tahmin ayrı kalır.
+- İlk 11 güncellemesi, MS ile 2,5 fiyatını doğru sağlayıcı saatiyle ayrı seçer. Kadro için kabul edilen zaman sınırından sonra görülen herhangi bir girdiyle (MS erken, 2,5 geç olsa bile) ikinci kez kadro etkisi uygulanmaz. Aynı anda çelişen vektörler seçilmez; Nesine fiyatı keskin referans olarak alınmaz.
+- Başarı raporunda gözlemin kayıt saatinden sonra olması, ESPN maç saati çelişkisi ve geç 2,5 girdisi elenir. Eski arşive yeni kanıt yazılmadı: sabit `ec89258` üzerinde 235 ham satır, 205 ölçüme uygun kayıt ve 6 uygulanmış güncelleme aynı kaldı. Bu sayıların eşitliği model geliştirmesi kanıtı değildir.
