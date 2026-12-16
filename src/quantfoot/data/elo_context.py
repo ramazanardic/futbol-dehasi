@@ -644,6 +644,23 @@ def _elo_step(elo: dict[str, float], comp: str, hk: str, ak: str, hg: int, ag: i
     elo[ak] = ra - delta
 
 
+def _completed_elo_result(row: dict) -> tuple[str, int, int] | None:
+    """Require an explicit calendar date and two nonnegative regulation scores."""
+    if row.get("durum") != "FT":
+        return None
+    raw_day = str(row.get("tarih") or "").strip()
+    try:
+        day = dt.date.fromisoformat(raw_day).isoformat()
+    except ValueError:
+        return None
+    if raw_day != day:
+        return None
+    hg, ag = (str(row.get(key)).strip() for key in ("hg", "ag"))
+    if not all(score.isascii() and score.isdecimal() for score in (hg, ag)):
+        return None
+    return day, int(hg), int(ag)
+
+
 def advance_local_elo(payload: dict, results: list[dict]) -> int:
     """Carry the local Elo snapshot forward with finished results newer than its ``through_date``.
 
@@ -657,9 +674,10 @@ def advance_local_elo(payload: dict, results: list[dict]) -> int:
     through = str(payload.get("through_date") or "")
     rows = []
     for r in results:
-        d = str(r.get("tarih") or "")
-        if d <= through or r.get("durum") != "FT" or r.get("hg") is None or r.get("ag") is None:
+        result = _completed_elo_result(r)
+        if result is None or result[0] <= through:
             continue
+        d, hg, ag = result
         if espn_fixture_excluded(r, r.get("ev"), r.get("dep"), r.get("yarisma"), senior_only=True):
             continue
         nh, na = normalize_team_key(str(r.get("ev") or "")), normalize_team_key(str(r.get("dep") or ""))
@@ -667,7 +685,7 @@ def advance_local_elo(payload: dict, results: list[dict]) -> int:
             continue
         hk, ak = _canonical_club_key(str(r.get("ev") or "")), _canonical_club_key(str(r.get("dep") or ""))
         if hk and ak and hk != ak and hk in elo and ak in elo:
-            rows.append((d, str(r.get("yarisma") or ""), hk, ak, int(r["hg"]), int(r["ag"])))
+            rows.append((d, str(r.get("yarisma") or ""), hk, ak, hg, ag))
     rows.sort(key=lambda x: x[0])
     for _, comp, hk, ak, hg, ag in rows:
         _elo_step(elo, comp, hk, ak, hg, ag)
@@ -716,13 +734,10 @@ def build_local_elo_from_archive(
     rows: list[tuple[str, str, str, str, int, int]] = []
     with gzip.open(arch, "rt", encoding="utf-8", errors="replace") as fh:
         for row in csv.DictReader(fh):
-            d = str(row.get("tarih") or "").strip()
-            if d < since_date or row.get("durum") != "FT":
+            result = _completed_elo_result(row)
+            if result is None or result[0] < since_date:
                 continue
-            hg_s = str(row.get("hg") or "").strip()
-            ag_s = str(row.get("ag") or "").strip()
-            if not (hg_s.isdigit() and ag_s.isdigit()):
-                continue
+            d, hg, ag = result
             raw_h = str(row.get("ev") or "")
             raw_a = str(row.get("dep") or "")
             if espn_fixture_excluded(row, raw_h, raw_a, row.get("yarisma"), senior_only=True):
@@ -735,7 +750,7 @@ def build_local_elo_from_archive(
             ak = _canonical_club_key(raw_a)
             if not hk or not ak or hk == ak:
                 continue
-            rows.append((d, str(row.get("yarisma") or ""), hk, ak, int(hg_s), int(ag_s)))
+            rows.append((d, str(row.get("yarisma") or ""), hk, ak, hg, ag))
 
     rows = _drop_cross_source_duplicates(rows)
     elo: dict[str, float] = {}

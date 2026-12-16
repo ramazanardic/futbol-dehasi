@@ -83,3 +83,42 @@ def test_pas_tercihleri_ayri_sayilir(tmp_path):
     assert a["pas"]["sonuclanan"] == 40 and a["pas"]["kayip"] == 30
     md = (tmp_path / "H.md").read_text(encoding="utf-8")
     assert "## Pas tercihleri (oynanmaz)" in md and "Kayıtlı 40, sonuçlanan 40, tutan 10" in md
+
+
+def test_same_selection_counted_once_but_type_breakdowns_remain(tmp_path):
+    led = _ledger(tmp_path / "d", 2, 2, ev=-0.2)
+    originals = led.read("secimler")
+    led.append("secimler", [
+        {**p, "tur": "deger", "oran": 2.20} for p in originals
+    ] + [
+        {**p, "tur": "uyari", "oran": 3.50} for p in originals
+    ])
+    # A different market on the same fixture is not a duplicate.
+    led.append("secimler", [{**originals[0], "tur": "uyari", "secim": "MS 1", "oran": 1.8}])
+
+    a = HA.analiz(led, min_n=3)
+    assert a["toplam"]["sonuclanan"] == 3
+    assert a["toplam"]["tutan"] == 2
+    assert round(a["toplam"]["kar"], 2) == 1.0
+    assert a["neden_dagilimi"]["negatif_ev"] == 1
+    assert a["son_gun_ozet"]["sonuclanan"] == 1
+    by_market = {(x["boyut"], x["deger"]): x for x in a["kaliplar"]}
+    assert by_market["pazar", "2.5 Üst"]["sonuclanan"] == 2
+    assert by_market["pazar", "2.5 Üst"]["durum"] == "izleniyor"
+    assert by_market["tur", "deger"]["sonuclanan"] == 2
+    assert by_market["tur", "motor_deger"]["sonuclanan"] == 2
+    assert by_market["tur", "uyari"]["sonuclanan"] == 3
+
+
+def test_report_keeps_raw_records_and_excludes_legacy_women_but_not_mens_youth(tmp_path):
+    led = _ledger(tmp_path / "d", 2, 2, ev=-0.2)
+    tah = led.read("tahminler")
+    led.append("tahminler", [
+        {**tah[0], "home": "Arsenal Women", "away": "Chelsea Women"},
+        {**tah[1], "home": "Arsenal U21", "away": "Chelsea U21"},
+    ])
+    assert len(led.read("secimler")) == 2
+    report = HA.analiz(led)
+    assert report["toplam"]["sonuclanan"] == 1
+    assert report["toplam"]["tutan"] == 0
+    assert report["son_gun_kayiplar"][0]["id"] == "m1"

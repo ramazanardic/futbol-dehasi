@@ -24,3 +24,23 @@ def _no_network(monkeypatch, request):
                            "fake the HTTP call instead")
 
     monkeypatch.setattr(socket.socket, "connect", guarded_connect)
+
+
+@pytest.fixture
+def freeze_module_clock(monkeypatch):
+    """Freeze an individual module's datetime alias without changing other tests' clocks."""
+    import datetime as dt
+    from types import SimpleNamespace
+
+    def freeze(module, at):
+        clock = at if callable(at) else lambda: at
+
+        class FrozenDateTime(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                stamp = clock()
+                return stamp.astimezone(tz) if tz is not None else stamp.astimezone().replace(tzinfo=None)
+
+        monkeypatch.setattr(module, "dt", SimpleNamespace(**{**vars(dt), "datetime": FrozenDateTime}))
+
+    return freeze

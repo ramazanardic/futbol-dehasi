@@ -222,11 +222,12 @@ def test_attach_limits_to_candidates_and_respects_budget(tmp_path):
     assert s2["islenen"] == 0 and s2["atlanan_sure"] == 1
 
 
-def test_full_web_research_covers_unpriced_fixtures_without_candidate_cap(tmp_path):
+def test_full_web_research_covers_unpriced_fixtures_without_candidate_cap(tmp_path, freeze_module_clock):
     import datetime as dt
 
     ctx = _ctx(tmp_path)
-    today = dt.datetime.now(dt.timezone.utc)
+    today = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    freeze_module_clock(W, today)
     future = (today + dt.timedelta(hours=1)).isoformat()
     past = (today - dt.timedelta(hours=1)).isoformat()
     unpriced = {"home": "Alpha FC", "away": "Beta FC", "status": "fiyat yok", "kickoff_iso": future}

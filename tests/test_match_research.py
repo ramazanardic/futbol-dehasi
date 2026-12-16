@@ -39,7 +39,7 @@ def _fake_summaries(today_xi):
     return {"999": today, **past}
 
 
-def test_absent_goalkeeper_and_top_scorer_are_flagged(monkeypatch):
+def test_absent_goalkeeper_and_top_scorer_are_flagged(monkeypatch, freeze_module_clock):
     xi = [("1b", "G")] + [(str(i), "M") for i in range(2, 11)] + [("12", "F")]  # keeper 1 and scorer 11 out
     data = _fake_summaries(xi)
     monkeypatch.setattr(mr, "_summary", lambda eid: data.get(eid))
@@ -48,10 +48,12 @@ def test_absent_goalkeeper_and_top_scorer_are_flagged(monkeypatch):
     assert home["form"] == "WWWWW" and home["rest_days"] == 5.0
     assert home["lineup_announced"] and home["goalkeeper_changed"] and home["top_scorer_missing"]
     assert {p["id"] for p in home["missing_regulars"]} == {"1", "11"}
-    old_price = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)
+    now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    freeze_module_clock(mr, now)
+    old_price = now - dt.timedelta(hours=3)
     flags = mr.staleness_flags(res, old_price)
     assert any("kaleci" in f for f in flags) and flags[-1].startswith("global fiyat")
-    assert not mr.staleness_flags(res, dt.datetime.now(dt.timezone.utc))[-1].startswith("global fiyat")
+    assert not mr.staleness_flags(res, now)[-1].startswith("global fiyat")
 
 
 def test_full_regular_lineup_raises_nothing(monkeypatch):

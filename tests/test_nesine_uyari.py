@@ -156,21 +156,30 @@ def test_failed_post_is_retried_next_round(tmp_path, monkeypatch):
     assert _run(tmp_path, monkeypatch, gh)["yeni_uyari"] == 1 and len(gh.posted) == 1
 
 
-def test_live_round_reads_clock_after_fetching_prices(tmp_path, monkeypatch):
+def test_live_round_reads_clock_after_fetching_prices(tmp_path, monkeypatch, freeze_module_clock):
     # Canlı turda borsa fiyatları çekildiği anın saatini taşır; tur saati çekimden önce alınırsa fiyatlar "gelecekte"
     # kalır ve hiç uyarı çıkmazdı.
-    real = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    real = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
     ko = real + dt.timedelta(hours=3)
     esd = ko.astimezone(NU.TSI).strftime("%Y-%m-%dT%H:%M:%S")
     fetched = real + dt.timedelta(seconds=30)  # fiyat, tur başladıktan sonra çekildi
     live = {**_ref(fetched=fetched.isoformat()), "kickoff_utc": ko.isoformat()}
-    monkeypatch.setattr(S, "taze_fiyatlar", lambda pencere: ([live], []))
+    current = real
+
+    def fetch(pencere):
+        nonlocal current
+        current = fetched
+        return [live], []
+
+    freeze_module_clock(S, lambda: current)
+    monkeypatch.setattr(S, "taze_fiyatlar", fetch)
     b = tmp_path / "b.json"
     b.write_text(json.dumps(_payload(ko=esd)), encoding="utf-8")
     args = S.build_parser().parse_args(["--bulten", str(b), "--kok", str(tmp_path / "led"),
                                         "--rapor", str(tmp_path / "rap"), "--kuru"])
     out = S.tur(args, real)
     assert out["aday"] == 1 and out["yeni_uyari"] == 1
+    assert IK.utc(out["kayit_utc"]) == fetched
 
 
 def test_small_clock_skew_is_tolerated_but_future_prices_are_not():

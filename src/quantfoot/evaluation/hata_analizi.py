@@ -179,11 +179,27 @@ def grup_ozet(ps: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return row
 
 
-def kaliplar(rows: Sequence[Mapping[str, Any]], min_n: int = MIN_N) -> list[dict[str, Any]]:
+_TUR_ONCELIGI = {"deger": 0, "uyari": 1, "motor_deger": 2}
+
+
+def _tekil_secimler(rows: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """Keep one view per canonical match and normalized selection, not one per label."""
+    unique: dict[tuple, Mapping[str, Any]] = {}
+    for row in rows:
+        key = (row["id"], row["secim"])
+        old = unique.get(key)
+        rank = _TUR_ONCELIGI.get(row.get("tur"), len(_TUR_ONCELIGI))
+        if old is None or rank < _TUR_ONCELIGI.get(old.get("tur"), len(_TUR_ONCELIGI)):
+            unique[key] = row
+    return list(unique.values())
+
+
+def kaliplar(rows: Sequence[Mapping[str, Any]], min_n: int = MIN_N, *, tur_rows: Sequence[Mapping[str, Any]] | None = None) -> list[dict[str, Any]]:
     out = []
     for boyut in BOYUTLAR:
         groups: dict[str, list] = defaultdict(list)
-        for r in rows:
+        kaynak = tur_rows if boyut == "tur" and tur_rows is not None else rows
+        for r in kaynak:
             groups[str(r.get(boyut))].append(r)
         for deger, ps in groups.items():
             o = grup_ozet(ps)
@@ -260,14 +276,15 @@ def analiz(ledger: IK.Ledger, min_n: int = MIN_N) -> dict[str, Any]:
     sec, tah, son, fiy, nes, pro = ledger.read_canonical("secimler", "tahminler", "sonuclar", "fiyatlar", "nesine", "pro")
     settled = IK.settle_picks(sec, tah, son, fiy)
     tum = zenginlestir(settled, sec, tah, fiy, nes)
-    rows = [r for r in tum if r.get("tur") not in PAS_TURLERI]
+    tur_rows = [r for r in tum if r.get("tur") not in PAS_TURLERI]
+    rows = _tekil_secimler(tur_rows)
     pas = [r for r in tum if r.get("tur") in PAS_TURLERI]
     kayip = [r for r in rows if r.get("tuttu") is False]
     neden_say = Counter(n for r in kayip for n in r["nedenler"])
     tek_neden = Counter(r["nedenler"][0] for r in kayip if len(r["nedenler"]) == 1)
     gunler = sorted({_gun(r["kickoff_utc"]) for r in rows if r.get("tuttu") is not None})
     son_gun = gunler[-1] if gunler else None
-    k = kaliplar(rows, min_n)
+    k = kaliplar(rows, min_n, tur_rows=tur_rows)
     return {
         "motorlar": motor_hatalari(tah, son, pro),
         "toplam": grup_ozet(rows),
@@ -337,6 +354,7 @@ def render(a: Mapping[str, Any]) -> str:
         L.append("")
     kal = [k for k in a["kaliplar"] if k["durum"] == "kalip"]
     L += ["## Tekrarlayan hata kalıpları", "",
+          "Aynı maç ve seçim genel hesapta bir kez sayılır. Tür kırılımları çakışabilir; toplanmaz.", "",
           f"En az {a['min_n']} sonuçlanmış seçimde, tutan sayısı beklenenden anlamlı az (z ≤ −1,96) ya da kapanış "
           "CLV'si %95 güvenle eksi olan gruplar.", ""]
     if kal:

@@ -21,7 +21,7 @@ import fetch_global_odds as fgo
 import arsiv_guncelle as ag
 from quantfoot.data import loader
 
-NOW = dt.datetime.now(dt.timezone.utc)
+NOW = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
 RECENT = (NOW - dt.timedelta(minutes=5)).isoformat()
 KO = (NOW + dt.timedelta(hours=2)).isoformat()
 
@@ -29,6 +29,11 @@ KO = (NOW + dt.timedelta(hours=2)).isoformat()
 def quote(**kwargs):
     return {"home": "Example City", "away": "Example Town", "kickoff_utc": KO, "x12": [1.32, 5.1, 8],
             "fetched_utc": RECENT, "source": "Smarkets (borsa)"} | kwargs
+
+
+@pytest.fixture(autouse=True)
+def _fixed_odds_clock(freeze_module_clock):
+    freeze_module_clock(fgo, NOW)
 
 
 @pytest.fixture
