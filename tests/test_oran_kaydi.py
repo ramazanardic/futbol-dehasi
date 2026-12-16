@@ -65,6 +65,8 @@ def test_sharp_prices_recorded_when_asked(tmp_path, monkeypatch):
     ref = {"source": "Pinnacle (TheOddsAPI)", "home": "Galatasaray", "away": "Fenerbahce",
            "kickoff_utc": "2026-12-12T17:00:00+00:00", "fetched_utc": "2026-12-12T08:00:00+00:00",
            "x12": [2.10, 3.60, 3.70], "ou": [2.5, [1.85, 2.02]]}
+    member = {"source": ref["source"], "at": ref["fetched_utc"]}
+    ref.update(quote_members=[member], ou_quote_members=[member])
     monkeypatch.setattr(nd, "load_references", lambda *_a, **_k: [ref])
     out = mod.run_once(args, mod.Recorder(args.kok), now=NOW, payload=_payload())
     assert out["keskin"] == 1

@@ -25,6 +25,10 @@ def _ref(**kw):
          "kickoff_utc": "2026-12-12T17:00:00+00:00", "fetched_utc": "2026-12-12T08:00:00+00:00",
          "x12": [2.10, 3.60, 3.70], "ou": [2.5, [1.85, 2.02]]}
     r.update(kw)
+    if "TheOddsAPI" in r["source"]:
+        member = {"source": r["source"], "at": r["fetched_utc"]}
+        r.setdefault("quote_members", [member])
+        r.setdefault("ou_quote_members", [member] if r.get("ou") else [])
     return r
 
 
@@ -156,3 +160,21 @@ def test_value_list_does_not_return_started_matches():
 def test_scalar_power_devig_rejects_non_decimal_prices():
     for invalid in (None, True, 0, 0.99, 1, float("inf"), float("nan"), "bad"):
         assert nd.devig_power([2.1, invalid, 3.1]) is None
+
+
+def test_conflicting_open_extra_market_cannot_silently_replace_existing_quote():
+    payload = _payload()
+    markets = payload["sg"]["EA"][0]["MA"]
+    first = {"MTID": 38, "MS": 1, "OCA": [{"N": 1, "O": 1.9}, {"N": 2, "O": 1.9}]}
+    conflicting = {"MTID": 38, "MS": 1, "OCA": [{"N": 1, "O": 1.8}, {"N": 2, "O": 2.0}]}
+    unchanged = {"MTID": 11, "MS": 1, "OCA": [{"N": 1, "O": 1.9}, {"N": 2, "O": 1.9}]}
+    markets.extend([first, conflicting, first, unchanged])
+    [row] = nd.parse_prebulten(payload)
+    assert "KG Var" not in row["ek_odds"] and "KG Yok" not in row["ek_odds"]
+    assert row["ek_odds"]["1.5 Alt"] == 1.9
+
+
+def test_equivalent_extra_market_quotes_collapse_but_suspended_copy_is_ignored():
+    pair = {"MTID": 38, "MS": 1, "OCA": [{"N": 1, "O": 1.9}, {"N": 2, "O": 1.9}]}
+    stale = {"MTID": 38, "MS": 0, "OCA": [{"N": 1, "O": 1.5}, {"N": 2, "O": 2.5}]}
+    assert nd.extended_markets([stale, pair, pair]) == {"KG Var": 1.9, "KG Yok": 1.9}

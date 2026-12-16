@@ -14,8 +14,13 @@ NOW = dt.datetime(2026, 12, 11, 14, 0, tzinfo=dt.timezone.utc)
 
 
 def _ref(home, away, ko, source="Matchbook (borsa)", x12=(2.1, 3.4, 3.6), ou=(2.5, [1.9, 1.95]), **kw):
-    return {"home": home, "away": away, "kickoff_utc": ko, "source": source, "x12": list(x12),
-            "ou": [ou[0], list(ou[1])] if ou else None, "fetched_utc": "2026-12-11T12:00:00+00:00", **kw}
+    row = {"home": home, "away": away, "kickoff_utc": ko, "source": source, "x12": list(x12),
+           "ou": [ou[0], list(ou[1])] if ou else None, "fetched_utc": "2026-12-11T12:00:00+00:00", **kw}
+    if "TheOddsAPI" in source:
+        member = {"source": source, "at": row["fetched_utc"]}
+        row.setdefault("quote_members", [member])
+        row.setdefault("ou_quote_members", [member] if ou else [])
+    return row
 
 
 def _ctx(tmp_path, refs, **over):
@@ -426,7 +431,7 @@ def test_open_bulletin_without_sharp_price_still_researchable_but_women_excluded
         {**common, "code": 11, "home": "Gamma", "league": "Women's Super League"},
     ]
     out = G.st_rapor(ctx, [])
-    rows = json.loads((out.parent / "arastirma.json").read_text())["maclar"]
+    rows = json.loads((out.parent / "arastirma.json").read_text(encoding="utf-8"))["maclar"]
     assert [row["mac"] for row in rows] == ["Alpha - Beta"]
     assert rows[0]["motor"] == ""
     assert json.loads((out.parent / "rapor.json").read_text())["maclar"] == []

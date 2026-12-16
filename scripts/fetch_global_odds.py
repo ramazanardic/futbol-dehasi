@@ -153,19 +153,10 @@ def current_season_code(today: dt.date | None = None) -> str:
 
 
 def _fd_kickoff(date_s: str, time_s: str) -> str | None:
-    """football-data dates are dd/mm/yyyy (or yy) in UK local time; times may be empty."""
-    for fmt in ("%d/%m/%Y %H:%M", "%d/%m/%y %H:%M"):
-        try:
-            naive = dt.datetime.strptime(f"{date_s.strip()} {(time_s or '15:00').strip()}", fmt)
-            # UK time: GMT in winter, BST (UTC+1) from last Sunday of March to last Sunday of October.
-            year = naive.year
-            bst_start = max(dt.datetime(year, 3, d) for d in range(25, 32) if dt.datetime(year, 3, d).weekday() == 6)
-            bst_end = max(dt.datetime(year, 10, d) for d in range(25, 32) if dt.datetime(year, 10, d).weekday() == 6)
-            offset = 1 if bst_start <= naive < bst_end else 0
-            return (naive - dt.timedelta(hours=offset)).replace(tzinfo=dt.timezone.utc).isoformat()
-        except ValueError:
-            continue
-    return None
+    from quantfoot.data.fixture_time import football_data_kickoff
+
+    kickoff = football_data_kickoff(date_s, time_s)
+    return kickoff.isoformat() if kickoff is not None else None
 
 
 def _log_pool_consensus_x12(books: dict[str, list[float]]) -> tuple[list[float], float]:
@@ -736,9 +727,13 @@ def _timestamp(value) -> dt.datetime | None:
 
 def _usable_fresh(refs: list[dict], now: dt.datetime) -> int:
     """Count timestamped main odds on upcoming fixtures, not just returned rows."""
+    from quantfoot.data.sharp_sources import checked_reference
+
     count = 0
     for ref in refs:
         try:
+            if checked_reference(ref, now) is None:
+                continue
             stamp = _timestamp(ref.get("fetched_utc"))
             kickoff = _timestamp(ref.get("kickoff_utc"))
             odds = list(map(float, ref["x12"]))

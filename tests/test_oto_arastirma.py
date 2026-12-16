@@ -87,6 +87,8 @@ def test_st_oto_arastirma_preserves_existing_values(tmp_path, monkeypatch):
             "source": "Pinnacle (TheOddsAPI)", "league": "E0",
             "x12": [1.80, 3.80, 4.40], "ou": [2.5, [1.85, 2.00]],
             "fetched_utc": "2026-12-12T09:30:00+00:00",
+            "quote_members": [{"at": "2026-12-12T09:30:00+00:00"}],
+            "ou_quote_members": [{"at": "2026-12-12T09:30:00+00:00"}],
         }],
     }), encoding="utf-8")
     out_dir = tmp_path / "out"

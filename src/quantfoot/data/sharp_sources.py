@@ -8,17 +8,18 @@ schema consumed by the QuantFoot Pro forecasting engine.
 from __future__ import annotations
 
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.fixture_time import football_data_kickoff
 import csv
 import datetime as dt
 import json
 import os
 from pathlib import Path
 import time
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 import requests
 
-from quantfoot.settings import MAX_PRICE_AGE_H
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 
 THE_ODDS_API_BASE = "https://api.the-odds-api.com/v4"
 
@@ -73,6 +74,9 @@ def _book_meta(book_key: str) -> tuple[str, int] | None:
     return None
 
 
+_ODDS_API_SOURCE_LABELS = frozenset(label.casefold() for _, label, _ in _ODDS_API_SHARP_ORDER)
+
+
 def _clean_2way_odds(o1: float | None, o2: float | None, max_vig: float = 0.14) -> list[float] | None:
     if o1 is None or o2 is None:
         return None
@@ -102,7 +106,7 @@ def _book_quote_time(receipt: str, book_update: Any, market_update: Any = None) 
     # Both timestamps must be legitimate at the instant this response was observed.
     if received is None or update is None or update > received:
         return None
-    if received - update > dt.timedelta(hours=MAX_PRICE_AGE_H):
+    if received - update > dt.timedelta(hours=MAX_SHARP_AGE_H):
         return None
     return update.isoformat()
 
@@ -149,8 +153,10 @@ def parse_the_odds_api_events(
             for mkt in bk.get("markets") or []:
                 mkey = str(mkt.get("key") or "").lower()
                 outcomes = mkt.get("outcomes") or []
-                raw_updated = mkt.get("last_update") or last_upd
+                raw_updated = mkt["last_update"] if "last_update" in mkt else last_upd
                 at = _book_quote_time(ts, raw_updated)
+                if at is None:
+                    continue
                 member = {"source": src_lbl, "at": at}
                 if mkey == "h2h":
                     mp = {str(o.get("name")): o.get("price") for o in outcomes}
@@ -315,8 +321,8 @@ def fetch_the_odds_api_references(
     if not key:
         return []
 
+    real_clock = now is None
     now = now or dt.datetime.now(dt.timezone.utc)
-    ts = now.isoformat(timespec="seconds")
     cost = max(1, len([m for m in markets.split(",") if m.strip()]))
     all_refs: list[dict[str, Any]] = []
     due: list[tuple[tuple[int, int, int, dt.datetime, str], str]] = []
@@ -326,10 +332,18 @@ def fetch_the_odds_api_references(
         if cached is not None and cached.exists() and time.time() - cached.stat().st_mtime < cache_ttl_h * 3600:
             try:
                 loaded = json.loads(cached.read_text(encoding="utf-8"))
+                cache_now = dt.datetime.now(dt.timezone.utc) if real_clock else now
+                valid = []
                 for r in loaded:
-                    r["kickoff"] = dt.datetime.fromisoformat(str(r["kickoff_utc"]).replace("Z", "+00:00"))
-                all_refs.extend(loaded)
-                continue
+                    if not isinstance(r, dict):
+                        continue
+                    clean = checked_reference(r, cache_now)
+                    kickoff = quote_time(r.get("kickoff_utc"))
+                    if clean is not None and kickoff is not None and kickoff > cache_now:
+                        valid.append({**clean, "kickoff": kickoff})
+                if valid or not loaded:
+                    all_refs.extend(valid)
+                    continue
             except (OSError, ValueError, KeyError, TypeError):
                 pass
         try:
@@ -378,8 +392,10 @@ def fetch_the_odds_api_references(
         except (requests.RequestException, ValueError):
             continue
         # the odds endpoint also returns matches in play: their prices are not pre-match prices
-        parsed = [r for r in parse_the_odds_api_events(payload if isinstance(payload, list) else [], fetched_utc=ts)
-                  if r["kickoff"] > now]
+        received = dt.datetime.now(dt.timezone.utc) if real_clock else now
+        parsed = [r for r in parse_the_odds_api_events(payload if isinstance(payload, list) else [],
+                                                      fetched_utc=received.isoformat())
+                  if r["kickoff"] > received]
         cached = Path(cache_dir) / f"the_odds_api_{sport}.json" if cache_dir is not None else None
         if cached is not None:
             try:
@@ -414,22 +430,6 @@ def _parse_signed_float(raw: Any) -> float | None:
         return None
 
 
-def _parse_fd_kickoff(date_s: str, time_s: str) -> dt.datetime | None:
-    from quantfoot.data.fixture_time import LONDON, wall_clock_utc
-
-    ds, ts = (date_s or "").strip(), (time_s or "").strip()
-    if not ds or not ts:
-        return None
-    # Football-Data's archived English and Spanish fixtures both use UK wall time.
-    for fmt in ("%d/%m/%Y %H:%M", "%d/%m/%y %H:%M", "%Y-%m-%d %H:%M"):
-        try:
-            naive = dt.datetime.strptime(f"{ds} {ts}", fmt)
-        except ValueError:
-            continue
-        return wall_clock_utc(naive, LONDON)
-    return None
-
-
 def load_football_data_fixtures(
     csv_path: Path | str,
     *,
@@ -450,7 +450,7 @@ def load_football_data_fixtures(
         for row in reader:
             home = (row.get("HomeTeam") or "").strip()
             away = (row.get("AwayTeam") or "").strip()
-            ko = _parse_fd_kickoff(row.get("Date") or "", row.get("Time") or "")
+            ko = football_data_kickoff(row.get("Date") or "", row.get("Time") or "")
             if not (home and away and ko):
                 continue
             league = (row.get("Div") or "").strip()
@@ -490,6 +490,42 @@ def load_football_data_fixtures(
     return refs
 
 
+def checked_reference(
+    ref: Mapping[str, Any], now: dt.datetime, *, max_age_hours: float = MAX_SHARP_AGE_H,
+) -> Mapping[str, Any] | None:
+    """Check The Odds API revisions separately from when the response was received."""
+    if not isinstance(ref, Mapping):
+        return None
+    if str(ref.get("source") or "").strip().casefold() not in _ODDS_API_SOURCE_LABELS:
+        return ref
+    observed = quote_time(ref.get("fetched_utc"))
+    if observed is None or observed > now:
+        return None
+    cap = dt.timedelta(hours=min(max_age_hours, MAX_SHARP_AGE_H))
+
+    def valid(members: Any) -> bool:
+        return (isinstance(members, list) and bool(members)
+                and all(isinstance(m, Mapping)
+                        and (stamp := quote_time(m.get("at"))) is not None
+                        and stamp <= observed and now - stamp <= cap
+                        for m in members))
+
+    if not valid(ref.get("quote_members")):
+        return None
+    clean = dict(ref)
+    for key in ("ou", "ah"):
+        if clean.get(key) is not None and not valid(ref.get(key + "_quote_members")):
+            clean[key] = None
+            clean[key + "_quote_members"] = []
+    markets = ref.get("markets")
+    members = ref.get("market_quote_members")
+    if isinstance(markets, Mapping):
+        members = members if isinstance(members, Mapping) else {}
+        clean["markets"] = {key: row for key, row in markets.items() if valid(members.get(key))}
+        clean["market_quote_members"] = {key: members[key] for key in clean["markets"]}
+    return clean
+
+
 def reference_age_hours(ref: dict[str, Any], now_utc: dt.datetime | None = None) -> float | None:
     """Return age of a reference snapshot in hours, or None if timestamp is missing/invalid/future."""
     raw = ref.get("fetched_utc") or ref.get("book_updated_utc")
@@ -520,7 +556,10 @@ def filter_fresh_references(
     for r in refs:
         if excluded(r):
             continue
-        age = reference_age_hours(r, now_utc=now)
+        clean = checked_reference(r, now, max_age_hours=max_age_hours)
+        if clean is None:
+            continue
+        age = reference_age_hours(clean, now_utc=now)
         if age is not None and 0.0 <= age <= max_age_hours:
-            out.append(r)
+            out.append(dict(clean))
     return out

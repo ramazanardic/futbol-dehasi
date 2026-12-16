@@ -256,7 +256,7 @@ def _odds_api_stub(monkeypatch, *, remaining, kickoffs):
         events = [] if ko is None else [started, {
             "id": sport, "sport_key": sport, "sport_title": sport, "commence_time": ko.isoformat().replace("+00:00", "Z"),
             "home_team": f"{sport} H", "away_team": f"{sport} A",
-            "bookmakers": [{"key": "pinnacle", "last_update": ko.isoformat(), "markets": [
+            "bookmakers": [{"key": "pinnacle", "last_update": "2026-12-10T13:59:00Z", "markets": [
                 {"key": "h2h", "outcomes": [{"name": f"{sport} H", "price": 2.0}, {"name": f"{sport} A", "price": 3.6},
                                             {"name": "Draw", "price": 3.4}]}]}],
         }]
@@ -393,3 +393,75 @@ def test_only_season_cli_fetches_requested_season(isolated, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["fetch_global_odds.py", "--only-season", "bad"])
     with pytest.raises(SystemExit):
         fgo.main()
+
+
+@pytest.mark.parametrize("updated", ["2026-12-16T09:30:00Z", "2026-12-16T08:00:00Z", None, "invalid",
+                                     "2026-12-16T12:01:00Z"])
+def test_odds_api_does_not_publish_invalid_or_old_book_quotes(updated):
+    from quantfoot.data.sharp_sources import parse_the_odds_api_events
+
+    now = "2026-12-16T12:00:00Z"
+    assert parse_the_odds_api_events([odds_api_event(updated)], fetched_utc=now) == []
+
+
+def odds_api_event(updated):
+    return {"home_team": "Crewe Alexandra", "away_team": "Salford City",
+            "commence_time": "2026-12-16T17:00:00Z", "sport_title": "EFL League Two",
+            "bookmakers": [{"key": "pinnacle", "last_update": updated, "markets": [
+                {"key": "h2h", "outcomes": [{"name": "Crewe Alexandra", "price": 2.4},
+                                           {"name": "Draw", "price": 3.4},
+                                           {"name": "Salford City", "price": 2.8}]}]}]}
+
+
+def test_odds_api_recheck_uses_revision_not_download_age(tmp_path):
+    from argparse import Namespace
+
+    import gunun_maclari as daily
+    from quantfoot.data.sharp_sources import parse_the_odds_api_events
+    from quantfoot.markets.nesine_deger import value_bets
+
+    received = "2026-12-16T12:00:00Z"
+    row = parse_the_odds_api_events([odds_api_event("2026-12-16T10:01:00Z")], fetched_utc=received)[0]
+    assert row["fetched_utc"] == received  # receipt stays auditable and does not become the earlier revision
+    now = dt.datetime.fromisoformat("2026-12-16T12:02:00+00:00")
+    b = {"home": row["home"], "away": row["away"], "league": row["league"],
+         "kickoff_utc": row["kickoff_utc"], "odds": {"MS X": 3.85}}
+    assert value_bets([b], [row], now=now) == []
+    path = tmp_path / "refs.json"
+    path.write_text(json.dumps({"references": [{k: v for k, v in row.items() if k != "kickoff"}]}), encoding="utf8")
+    ctx = daily.Ctx(Namespace(referans=str(path), en_fazla=None), now, now.date())
+    with pytest.raises(RuntimeError):
+        daily.st_mac_listesi(ctx)
+    assert not ctx.matches
+
+
+def test_odds_api_old_goal_quote_does_not_inherit_fresh_1x2():
+    from quantfoot.data.sharp_sources import parse_the_odds_api_events
+
+    e = odds_api_event("2026-12-16T11:50:00Z")
+    e["bookmakers"][0]["markets"].append({"key": "totals", "last_update": "2026-12-16T08:00:00Z",
+        "outcomes": [{"name": "Over", "point": 2.5, "price": 1.9}, {"name": "Under", "point": 2.5, "price": 1.9}]})
+    [row] = parse_the_odds_api_events([e], fetched_utc="2026-12-16T12:00:00Z")
+    assert row["ou"] is None and row["markets"] == {}
+
+
+@pytest.mark.parametrize(("day", "clock", "expected"), [
+    ("16/12/2026", "", None), ("29/03/2026", "00:30", "2026-03-29T00:30:00+00:00"),
+    ("29/03/2026", "01:30", None), ("25/10/2026", "01:30", None),
+])
+def test_football_data_kickoff_requires_unambiguous_source_time(day, clock, expected):
+    assert fgo._fd_kickoff(day, clock) == expected
+
+
+def test_odds_api_does_not_reuse_freshly_written_cache_with_stale_quotes(tmp_path, monkeypatch):
+    from quantfoot.data import sharp_sources as ss
+
+    row = ss.parse_the_odds_api_events(
+        [odds_api_event("2026-12-16T10:01:00Z")], fetched_utc="2026-12-16T12:00:00Z",
+    )[0]
+    row.pop("kickoff")
+    (tmp_path / "the_odds_api_a.json").write_text(json.dumps([row]), encoding="utf-8")
+    monkeypatch.setattr(ss.requests, "get", lambda *_a, **_k: SimpleNamespace(status_code=200, headers={},
+                                                                              json=lambda: []))
+    assert ss.fetch_the_odds_api_references(api_key="mock", sports=["a"], cache_dir=tmp_path, max_credits=0,
+                                           now=dt.datetime.fromisoformat("2026-12-16T12:02:00+00:00")) == []

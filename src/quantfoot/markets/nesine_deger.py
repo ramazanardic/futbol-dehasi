@@ -212,8 +212,10 @@ def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
 
     Çifte Şans (``MTID=3, 8, 10``) ve Tek/Çift (``MTID=49, 450``) tercih kapsamına hiçbir zaman dahil edilmez.
     """
-    out: dict[str, float] = {}
+    merged: dict[str, float] = {}
+    conflicted: set[str] = set()
     for m in markets:
+        out: dict[str, float] = {}
         if "MS" in m and str(m.get("MS")) not in ("1",):
             continue
         mtid = m.get("MTID")
@@ -311,7 +313,15 @@ def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
                         out[f"{prefix}{x}-{y}"] = float(odd)
         elif mtid == 216 and sov in (8.5, 9.5, 10.5) and _valid_pair(oc):
             out.update({f"Korner {sov:g} Alt": oc[1], f"Korner {sov:g} Üst": oc[2]})  # type: ignore[dict-item]
-    return out
+        # Rows for the same logical market can arrive more than once (even with different MTIDs).
+        # One conflicting outcome invalidates that quote's whole vector, independent of order.
+        if conflicted.intersection(out) or any(key in merged and merged[key] != value for key, value in out.items()):
+            conflicted.update(out)
+            for key in out:
+                merged.pop(key, None)
+        else:
+            merged.update(out)
+    return merged
 
 
 def _full(oc: Mapping[Any, float | None], n: int) -> list[float] | None:
@@ -498,7 +508,10 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     # Eski referanslar eşleşmeden önce elenir: yoksa ad/kaynak sırasıyla seçilen eski bir Pinnacle satırı, aynı maçın
     # taze borsa fiyatını gölgeler ve maç tümden atlanırdı.
     # Zaman damgası olmayan fiyat da eski sayılır (günün raporu da öyle sayıyor; önceden burada geçiyordu).
-    refs = [r for r in refs if (f := _parse_time(r.get("fetched_utc"))) is not None
+    from quantfoot.data.sharp_sources import checked_reference
+
+    refs = [r for raw in refs if (r := checked_reference(raw, now, max_age_hours=max_age_h)) is not None
+            and (f := _parse_time(r.get("fetched_utc"))) is not None
             and -clock_skew_minutes / 60 <= (now - f).total_seconds() / 3600 <= max_age_h]
     rows = []
     for m in matches:

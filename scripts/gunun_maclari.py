@@ -332,10 +332,15 @@ def group_references(refs: list[dict]) -> list[list[dict]]:
 
 
 def st_mac_listesi(ctx: Ctx) -> str:
+    from quantfoot.data.sharp_sources import checked_reference
+
     data = json.loads(Path(ctx.args.referans).read_text(encoding="utf-8"))
     ctx.refs_meta = {"generated_utc": data.get("generated_utc"), "full_utc": data.get("full_utc")}
     day_refs = []
-    for ref in data.get("references") or []:
+    for raw in data.get("references") or []:
+        ref = checked_reference(raw, ctx.now)
+        if ref is None:
+            continue
         try:
             ko = _utc(ref["kickoff_utc"])
         except (KeyError, ValueError, TypeError):
@@ -487,9 +492,27 @@ def _half_joint_to_h1_h2(j):
     return out
 
 
+def priced_goal_extensions(x12, ou25, division, params, joint_fh):
+    """Keep Closing full-time selections on their own grid; retain Yari's calibrated half model."""
+    from dataclasses import replace
+
+    from quantfoot.markets.market_book import build_market_book_from_joint, flatten_nesine_goals
+    from quantfoot.models import yari_motoru as ym
+
+    half_joint = _half_joint_to_h1_h2(joint_fh)
+    half_book = build_market_book_from_joint(half_joint, division=division)
+    is_half = ("İY", "2Y", "İki Yarıda", "En Çok Gol")
+    half = {k: v for k, v in flatten_nesine_goals(half_book).items() if k.startswith(is_half)}
+    base_grid = ym.score_grid(x12, ou25, replace(params, score_factors=None))
+    full_joint = ym.joint(base_grid, params.table(division))
+    closing_book = build_market_book_from_joint(_half_joint_to_h1_h2(full_joint), division=division)
+    full = {k: v for k, v in flatten_nesine_goals(closing_book).items() if not k.startswith(is_half)}
+    return full, half, half_joint, half_book, base_grid
+
+
 def st_yari(ctx: Ctx) -> str:
     _need_matches(ctx)
-    from quantfoot.markets.market_book import build_market_book_from_joint, flatten_nesine_goals, summarize_market_book
+    from quantfoot.markets.market_book import summarize_market_book
     from quantfoot.models import yari_motoru as ym
 
     params = ym.load_params()
@@ -506,15 +529,15 @@ def st_yari(ctx: Ctx) -> str:
         m.yari = _result_only(half, m.ou25)
         m.skorlar = score_predictions(grid, half, has_goal_price=m.ou25 is not None)
         if m.ou25 is not None:
-            j_h1 = _half_joint_to_h1_h2(joint_fh)
+            extra_full, extra_half, j_h1, book, base_grid = priced_goal_extensions(
+                m.x12, m.ou25, m.league, params, joint_fh,
+            )
             joint_map[m.key] = j_h1
-            book = build_market_book_from_joint(j_h1, division=m.league)
-            extra = flatten_nesine_goals(book)
-            for k, v in extra.items():
-                if k.startswith(("İY", "2Y", "İki Yarıda", "En Çok Gol")):
-                    m.yari.setdefault(k, v)
-                else:
-                    m.kapanis.setdefault(k, v)
+            for k, v in extra_half.items():
+                m.yari.setdefault(k, v)
+            for k, v in extra_full.items():
+                m.kapanis.setdefault(k, v)
+            m.skorlar = score_predictions(base_grid, half, has_goal_price=True)
             m.pazar_kitabi = summarize_market_book(book)
         n += 1
         low += m.ou25 is None

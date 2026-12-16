@@ -106,8 +106,13 @@ def nd_norm(sel: Any) -> str:
 
 def taze(refs: Iterable[Mapping[str, Any]], now: dt.datetime, taze_dk: float = TAZE_DK) -> list[Mapping[str, Any]]:
     """Yalnız ``taze_dk`` dakikadan yeni fiyatlar (``SAAT_KAYMA_DK``'dan fazla ileri tarihli olanlar da atılır)."""
+    from quantfoot.data.sharp_sources import checked_reference
+
     out = []
-    for r in refs:
+    for raw in refs:
+        r = checked_reference(raw, now, max_age_hours=taze_dk / 60)
+        if r is None:
+            continue
         f = _utc(r.get("fetched_utc"))
         if excluded(r) or f is None or not -dt.timedelta(minutes=SAAT_KAYMA_DK) <= now - f <= dt.timedelta(minutes=taze_dk):
             continue

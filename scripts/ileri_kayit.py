@@ -108,8 +108,11 @@ def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str) -> dict[st
                 field + "_kickoff_utc": ko.isoformat()}
 
     observations = []
-    for row in group:
-        if fixture_time(row.get("kickoff_utc")) != ko:
+    from quantfoot.data.sharp_sources import checked_reference
+
+    for raw in group:
+        row = checked_reference(raw, now)
+        if row is None or fixture_time(row.get("kickoff_utc")) != ko:
             continue
         x12 = ([round(float(o), 4) for o in row["x12"]] if G._sharp_x12(row) else None)
         bands = {"id": "fixture", "kickoff_utc": kickoff, "kayit_utc": now.isoformat()}
@@ -128,7 +131,6 @@ def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str) -> dict[st
 
 def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
     """(saklanacak Kapanış, tam Yarı, seçim için tam Kapanış) olasılıkları."""
-    from quantfoot.markets.market_book import build_market_book_from_joint, flatten_nesine_goals
     from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import predict_from_odds
 
@@ -138,12 +140,11 @@ def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tu
     joint_fh = ym.joint(grid, params.table(league))
     yari = G._result_only(ym.half_markets(joint_fh), ou25)
     if ou25 is not None:
-        book = build_market_book_from_joint(G._half_joint_to_h1_h2(joint_fh), division=league)
-        for k, v in flatten_nesine_goals(book).items():
-            if k.startswith(("İY", "2Y", "İki Yarıda", "En Çok Gol")):
-                yari.setdefault(k, v)
-            else:
-                full.setdefault(k, v)
+        extra_full, extra_half, _, _, _ = G.priced_goal_extensions(x12, ou25, league, params, joint_fh)
+        for k, v in extra_half.items():
+            yari.setdefault(k, v)
+        for k, v in extra_full.items():
+            full.setdefault(k, v)
     return IK.slim(full, IK.KAPANIS_KEYS), yari, full
 
 

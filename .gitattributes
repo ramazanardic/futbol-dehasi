@@ -5,3 +5,6 @@ data/nesine_kayit/**/*.gz binary
 data/ileri_kayit/**/*.jsonl text eol=lf
 data/ileri_kayit/**/*.gz binary
 scripts/*.ps1 text eol=crlf
+
+# The settlement verifier pins the exact bytes of this frozen forecast.
+reports/research/psl-pro-paired-2026-12-16.json text eol=lf

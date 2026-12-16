@@ -109,6 +109,7 @@ def test_pick_kelly_is_capped_like_the_stake_rule():
 def test_value_bets_drop_price_without_timestamp():
     m = {"home": "Galatasaray", "away": "Fenerbahce", "kickoff_utc": KO, "odds": {"MS 1": 2.3}}
     ref = _ref("Pinnacle (TheOddsAPI)", 10, x12=(2.0, 3.6, 4.2))
+    ref["quote_members"] = [{"source": ref["source"], "at": ref["fetched_utc"]}]
     assert nd.value_bets([m], [ref], now=NOW)
     ref.pop("fetched_utc")
     assert nd.value_bets([m], [ref], now=NOW) == []

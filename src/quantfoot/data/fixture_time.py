@@ -37,6 +37,21 @@ def wall_clock_utc(stamp: dt.datetime, zone: dt.tzinfo) -> dt.datetime | None:
     return next(iter(valid)) if len(valid) == 1 else None
 
 
+def football_data_kickoff(date_s: str, time_s: str) -> dt.datetime | None:
+    """Parse documented UK wall time without guessing a missing or ambiguous clock."""
+    ds, ts = (date_s or "").strip(), (time_s or "").strip()
+    if not ds or not ts:
+        return None
+    # Football-Data's archived English and Spanish fixtures both use UK wall time.
+    for fmt in ("%d/%m/%Y %H:%M", "%d/%m/%y %H:%M", "%Y-%m-%d %H:%M"):
+        try:
+            naive = dt.datetime.strptime(f"{ds} {ts}", fmt)
+        except ValueError:
+            continue
+        return wall_clock_utc(naive, LONDON)
+    return None
+
+
 def fixture_time(value, *, legacy_istanbul: bool = False) -> dt.datetime | None:
     if value is None or (not isinstance(value, dt.datetime) and len(str(value).strip()) <= 10):
         return None

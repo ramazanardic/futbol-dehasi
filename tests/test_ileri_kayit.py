@@ -22,8 +22,12 @@ KO = "2026-12-12T17:00:00+00:00"
 
 def _ref(home="Galatasaray", away="Fenerbahce", ko=KO, source="Pinnacle (TheOddsAPI)", x12=(2.10, 3.60, 3.70),
          ou=(1.85, 2.02), fetched="2026-12-12T07:30:00+00:00"):
-    return {"source": source, "home": home, "away": away, "kickoff_utc": ko, "fetched_utc": fetched,
-            "x12": list(x12), "ou": [2.5, list(ou)] if ou else None}
+    row = {"source": source, "home": home, "away": away, "kickoff_utc": ko, "fetched_utc": fetched,
+           "x12": list(x12), "ou": [2.5, list(ou)] if ou else None}
+    if "TheOddsAPI" in source:
+        member = {"source": source, "at": fetched}
+        row.update(quote_members=[member], ou_quote_members=[member] if ou else [])
+    return row
 
 
 def _refs(*refs):
@@ -886,3 +890,9 @@ def test_mismatched_prediction_kickoff_is_reported_as_distinct_warning():
     warnings = []
     assert IK.verified_results([dict(good, id="wrong"), good], preds, identity_warnings=warnings) == {"good": good}
     assert [x["reason"] for x in warnings] == ["prediction_kickoff_mismatch"]
+
+
+def test_full_time_equivalent_goal_markets_share_a_single_probability_grid():
+    _, _, full = S._probs([2.10, 3.4, 3.6], [1.9, 1.95], "E0")
+    assert full["0-1 Gol"] == pytest.approx(full["1.5 Alt"], abs=1e-10)
+    assert full["4-5 Gol"] + full["6+ Gol"] == pytest.approx(full["3.5 Üst"], abs=1e-10)
