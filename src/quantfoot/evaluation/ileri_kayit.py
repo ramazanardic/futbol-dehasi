@@ -38,7 +38,8 @@ KINDS = ("meta_golge", "pro", "pro_golge", "tahminler", "fiyatlar", "secimler", 
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
-KAPANIS_KEYS = ("MS 1", "MS X", "MS 2", "1.5 Üst", "2.5 Üst", "3.5 Üst", "KG Var", "Ev 1.5 Üst", "Dep 1.5 Üst")
+SHARED_GOAL_KEYS = ("1.5 Üst", "2.5 Üst", "3.5 Üst", "4.5 Üst", "KG Var", "Ev 1.5 Üst", "Dep 1.5 Üst")
+KAPANIS_KEYS = ("MS 1", "MS X", "MS 2", *SHARED_GOAL_KEYS)
 # İY ve 2Y skoru: 0..3 her taraf + "Diğer" (Yarı Motoru'nun yazdığı 17 hücre; tümü olmadan ölçülmez).
 HALF_SCORE_CELLS = tuple(f"{x}-{y}" for x in range(4) for y in range(4)) + ("Diğer",)
 YARI_KEYS = ("2Y 1", "2Y X", "2Y 2", "İY 1", "İY X", "İY 2", *(f"İY/MS {x}" for x in HTFT), "İY 1.5 Üst", "2Y 1.5 Üst",
@@ -1006,12 +1007,15 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                  f"(mevki bilgisi kullanılabilir {len(counts['ilk11_mevki'])} maç); "
                  f"Premier League FPL durum bilgisi {len(counts['fpl_durum'])} maç. "
                  "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
-    from quantfoot.evaluation.performans_paneli import PAIR_MAX_GAP_MINUTES, PAIR_MIN_LEAD_MINUTES, comparison, movements
+    from quantfoot.evaluation.performans_paneli import (
+        PAIR_MAX_GAP_MINUTES, PAIR_MIN_LEAD_MINUTES, comparison, goal_comparison, movements,
+    )
 
     forecasts = prematch(t)
     joined = join(t, s, [])
     pro = prematch(ledger.read_canonical("pro")[0])
     same_window = comparison(joined, pro)
+    shared_goals = goal_comparison(joined, pro)
     pair_pro, pair_closing = same_window["Pro"], same_window["Kapanış"]
     head += (f"Pro Motoru maç öncesi 1X2 kaydı: {len(pro)}. "
              f"Aynı karar penceresinde sonuçlanan ortak maç: {pair_pro['n']}. ")
@@ -1030,7 +1034,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                  "Ham kayıt: `pro_golge.jsonl`.\n\n")
     latest = max((utc(r["kayit_utc"]) for r in c if r.get("kayit_utc")), default=None)
     panel = {"son_calisma": iso(latest) if latest else None, "kayit": len(forecasts), "sonuc": len(joined),
-             "motorlar": same_window, "hareketler": movements(nes, forecasts),
+             "motorlar": same_window, "ortak_gol_pazarlari": shared_goals, "hareketler": movements(nes, forecasts),
              "motor_karsilastirma": {"pazar": "1X2", "en_az_mac_onu_dk": PAIR_MIN_LEAD_MINUTES,
                                     "en_cok_kayit_farki_dk": PAIR_MAX_GAP_MINUTES}}
     _write(out_dir / "panel.json", json.dumps(panel, ensure_ascii=False, separators=(",", ":")) + "\n")
@@ -1040,13 +1044,27 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
              f"Maç öncesi tahmin {len(forecasts)}, doğrulanmış sonuç {len(joined)}.", "",
              "## Aynı karar penceresinde 1X2 kör testi", "",
              f"Her iki tahmin de maçtan en az {PAIR_MIN_LEAD_MINUTES} dakika önce ve en fazla "
-             f"{PAIR_MAX_GAP_MINUTES} dakika arayla kaydedilmiş olmalı. Arşivlenmiş Pro tahmini yalnız 1X2 sunar.",
+             f"{PAIR_MAX_GAP_MINUTES} dakika arayla kaydedilmiş olmalı.",
              "Öğrenen karışım eşit ağırlıkla, Log-Pool Kapanış ile başlar. İkisi de ağırlığı yalnız karar anından "
              "önce bilinen sonuçlardan öğrenir. Brier ve log-loss düştükçe olasılık tahmini iyileşir.", "",
              "| Motor | Maç | İsabet | Brier | Log-loss |", "|---|---:|---:|---:|---:|"]
     for name, v in panel["motorlar"].items():
         if v["n"]:
             lines.append(f"| {name} | {v['n']} | %{100*v['isabet']:.1f} | {v['brier']:.4f} | {v['logloss']:.4f} |")
+    lines += ["", "## Aynı karar penceresinde ortak gol pazarları", "",
+              "Yalnız yeni maç önü Pro ve Kapanış kayıtları; eski tahminler sonuçtan geri üretilmez. "
+              "İkili bir pazarda Alt/Yok, Üst/Var olasılığının tümleyenidir; aynı maç iki kez sayılmaz. "
+              "Yarı Motoru ayrı ölçülür. Bu tablo bahis getirisi ölçmez.", "",
+              "| Pazar | Maç | Pro doğru/yanlış | Kapanış doğru/yanlış | Log-loss Pro / Kapanış |",
+              "|---|---:|---:|---:|---:|"]
+    for market, group in shared_goals.items():
+        a, b = group["Pro"], group["Kapanış"]
+        n = a["n"]
+        if not n:
+            lines.append(f"| {market} | 0 | — | — | — |")
+            continue
+        ah, bh = round(a["isabet"] * n), round(b["isabet"] * n)
+        lines.append(f"| {market} | {n} | {ah}/{n-ah} | {bh}/{n-bh} | {a['logloss']:.4f} / {b['logloss']:.4f} |")
     changes = panel["hareketler"]
     lines += ["", "## Nesine oran hareketleri", "",
               "Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt arasında en çok değişen "

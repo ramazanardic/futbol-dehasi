@@ -56,3 +56,19 @@ def test_paired_motor_comparison_respects_fixed_lead_and_input_times():
     assert not comparison([later], {'fixture': p2})['Kapanış']['n']
     future = ik.Joined({**j.tahmin, 'ou25_fetched_utc': '2026-12-11T17:01:00Z'}, j.sonuc, None)
     assert not comparison([future], {'fixture': p})['Kapanış']['n']
+
+
+def test_goal_market_pairing_uses_only_same_market_and_valid_window():
+    from quantfoot.evaluation.performans_paneli import goal_comparison
+
+    j, p = _paired_forecasts()
+    j.tahmin['kapanis'].update({'2.5 Üst': .4, 'KG Var': .7, 'Ev 1.5 Üst': .55})
+    p['pro_gol'] = {'2.5 Üst': .65, 'KG Var': .4, 'Dep 1.5 Üst': .3}
+    j.sonuc['ft'] = [2, 1]
+    result = goal_comparison([j], {'fixture': p})
+    assert result['2.5 Üst']['Pro']['n'] == result['2.5 Üst']['Kapanış']['n'] == 1
+    assert result['2.5 Üst']['Pro']['isabet'] == 1 and result['2.5 Üst']['Kapanış']['isabet'] == 0
+    assert result['KG Var']['Pro']['isabet'] == 0 and result['KG Var']['Kapanış']['isabet'] == 1
+    assert result['Ev 1.5 Üst']['Pro']['n'] == result['Dep 1.5 Üst']['Kapanış']['n'] == 0
+    later = {**p, 'kayit_utc': '2026-12-11T17:15:00Z'}
+    assert goal_comparison([j], {'fixture': later})['KG Var']['Pro']['n'] == 0

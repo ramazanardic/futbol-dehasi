@@ -51,3 +51,27 @@ def test_pro_does_not_write_a_prediction_completed_at_kickoff(tmp_path, monkeypa
     monkeypatch.setattr(pro, "forecast_from_league_data", predict_only_prior)
     assert pro.record(ledger, root, NOW, lambda: KO, "revision") == 0
     assert ledger.read("pro") == []
+
+
+def test_pro_records_native_goal_probabilities_but_does_not_backfill(tmp_path, monkeypatch):
+    ledger, root = prepare(tmp_path)
+
+    def predict(*args, **options):
+        result = predict_only_prior(*args, **options)
+        result["fixtures"][0]["forecast"].update(
+            over_under={line: {"over": p, "under": 1 - p}
+                        for line, p in (("1.5", .7), ("2.5", .53), ("3.5", .31), ("4.5", .18))},
+            btts={"yes": .55, "no": .45},
+            team_totals={"home": {"1.5": {"over": .52, "under": .48}},
+                         "away": {"1.5": {"over": .29, "under": .71}}},
+        )
+        return result
+
+    monkeypatch.setattr(pro, "forecast_from_league_data", predict)
+    assert pro.record(ledger, root, NOW, lambda: NOW, "v") == 1
+    row, = ledger.read("pro")
+    assert row["pro_gol"] == {"1.5 Üst": .7, "2.5 Üst": .53, "3.5 Üst": .31, "4.5 Üst": .18, "KG Var": .55,
+                              "Ev 1.5 Üst": .52, "Dep 1.5 Üst": .29}
+    assert pro.record(ledger, root, NOW, lambda: NOW + dt.timedelta(minutes=5), "v2") == 0
+    assert pro.record(ledger, root, KO, lambda: KO, "v3") == 0
+    assert ledger.read("pro") == [row]

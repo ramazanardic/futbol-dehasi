@@ -1,7 +1,10 @@
-"""Record prospective 1X2 forecasts using league results available before the run."""
+"""Freeze native Pro market probabilities using only earlier league results."""
 import csv
 import datetime as dt
+import math
 from collections import defaultdict
+from collections.abc import Mapping
+from numbers import Real
 
 from quantfoot.data.fixture_identity import fixture_similarity
 from quantfoot.data.open_matchday import OpenMatchdayFixture, forecast_from_league_data
@@ -30,6 +33,21 @@ def team_name(name, teams):
     if ranked and ranked[0][0] >= .80 and (len(ranked) == 1 or ranked[0][0] > ranked[1][0]):
         return ranked[0][1]
     return None
+
+
+def goal_probabilities(forecast):
+    """Read only probabilities already emitted from the native score grid."""
+    fields = {f"{line} Üst": ("over_under", line, "over") for line in ("1.5", "2.5", "3.5", "4.5")}
+    fields.update({"KG Var": ("btts", "yes"), "Ev 1.5 Üst": ("team_totals", "home", "1.5", "over"),
+                   "Dep 1.5 Üst": ("team_totals", "away", "1.5", "over")})
+    out = {}
+    for label, path in fields.items():
+        value = forecast
+        for key in path:
+            value = value.get(key) if isinstance(value, Mapping) else None
+        if isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value) and 0 <= value <= 1:
+            out[label] = round(float(value), 6)
+    return out
 
 
 def record(ledger, root, now, clock, version):
@@ -66,9 +84,13 @@ def record(ledger, root, now, clock, version):
             for f in output["fixtures"]:
                 if stamp >= ik.utc(f["kickoff_utc"]):
                     continue
-                probs = f["forecast"]["1x2"]
-                saved.append({"id": f["id"], "kickoff_utc": f["kickoff_utc"], "kayit_utc": ik.iso(stamp),
-                              "lig": league, "surum": version, "son_egitim_tarihi": output["latest_result_date"],
-                              "pro": dict(zip(("MS 1", "MS X", "MS 2"), (probs[k] for k in ("home", "draw", "away"))))})
+                forecast = f["forecast"]
+                probs = forecast["1x2"]
+                row = {"id": f["id"], "kickoff_utc": f["kickoff_utc"], "kayit_utc": ik.iso(stamp),
+                       "lig": league, "surum": version, "son_egitim_tarihi": output["latest_result_date"],
+                       "pro": dict(zip(("MS 1", "MS X", "MS 2"), (probs[k] for k in ("home", "draw", "away"))))}
+                if goals := goal_probabilities(forecast):
+                    row["pro_gol"] = goals
+                saved.append(row)
             total += ledger.append("pro", saved)
     return total

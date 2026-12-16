@@ -75,6 +75,32 @@ def comparison(joined, pro):
     return {key: value.row() for key, value in scores.items()}
 
 
+def goal_comparison(joined, pro):
+    """Grade regulation goal families on identical recorded match/market pairs, not prices."""
+    scores = {key: {"Pro": ik.Score(), "Kapanış": ik.Score()} for key in ik.SHARED_GOAL_KEYS}
+    for j in joined:
+        t = j.tahmin
+        p = pro.get(t["id"])
+        if not p or not p.get("pro_gol") or _pair_decision(t, p) is None:
+            continue
+        if ik.result_known_at(j.sonuc, kickoff=ik.utc(t["kickoff_utc"])) is None:
+            continue
+        pa, pb = p["pro_gol"], t.get("kapanis") or {}
+        if not isinstance(pa, dict) or not isinstance(pb, dict):
+            continue
+        for key, group in scores.items():
+            a, b = pa.get(key), pb.get(key)
+            if any(type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= 1 for v in (a, b)):
+                continue
+            won = ik.outcome(key, j.ft, None)
+            if won is None:
+                continue
+            index = 0 if won else 1
+            group["Pro"].add([a, 1.0 - a], index)
+            group["Kapanış"].add([b, 1.0 - b], index)
+    return {market: {name: score.row() for name, score in group.items()} for market, group in scores.items()}
+
+
 def movements(rows, forecasts):
     from quantfoot.data.fixture_time import fixture_time
     from quantfoot.evaluation.ileri_piyasa import MARKETS, _STATUS_LABELS
