@@ -1,0 +1,128 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "as_of_utc": "2026-12-16T15:41:38+00:00",
+  "fixture": {
+    "home": "Al Fayha",
+    "away": "Al Nassr",
+    "kickoff_utc": "2026-12-16T16:00:00+00:00",
+    "competition": "ROSHN Saudi League",
+    "official_match_number": 141,
+    "official_revised_schedule": "https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf#page=1",
+    "official_schedule_announcement": "https://www.spl.com.sa/en/news/spl-announces-changes-20-rsl-fixtures",
+    "espn_event_id": "401900852",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261216&limit=200",
+    "observed_utc": "2026-12-16T15:41:18+00:00"
+  },
+  "frozen_archive": {
+    "commit": "57d9d16d0d06a6368aaca6edd812e14c1ee7343f",
+    "published_utc": "2026-12-15T22:24:48Z",
+    "blob": "b32f59ffb9c96d7f20b23f611554e47946ff2e7a",
+    "scope": "espn/ksa.1 full-time score rows only, 2026/27, before target day",
+    "ft_scores": 130,
+    "team_match_counts": {
+      "Al Fayha": 15,
+      "Al Nassr": 14
+    },
+    "team_latest_date": {
+      "Al Fayha": "2026-12-10",
+      "Al Nassr": "2026-12-12"
+    }
+  },
+  "spot_check_against_current_espn": [
+    {
+      "date": "2026-12-04",
+      "home": "Al Nassr",
+      "away": "Al Qadsiah",
+      "ft": [
+        1,
+        0
+      ],
+      "espn_event_id": "401900441",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261204&limit=200",
+      "observed_utc": "2026-12-16T15:41:13+00:00"
+    },
+    {
+      "date": "2026-12-05",
+      "home": "Al Fayha",
+      "away": "Al Fateh",
+      "ft": [
+        3,
+        1
+      ],
+      "espn_event_id": "401900868",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261205&limit=200",
+      "observed_utc": "2026-12-16T15:41:14+00:00"
+    },
+    {
+      "date": "2026-12-10",
+      "home": "Al Diriyah",
+      "away": "Al Fayha",
+      "ft": [
+        1,
+        1
+      ],
+      "espn_event_id": "401900856",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261210&limit=200",
+      "observed_utc": "2026-12-16T15:41:15+00:00"
+    },
+    {
+      "date": "2026-12-12",
+      "home": "Al Nassr",
+      "away": "Al Shabab",
+      "ft": [
+        2,
+        1
+      ],
+      "espn_event_id": "401900858",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261212&limit=200",
+      "observed_utc": "2026-12-16T15:41:16+00:00"
+    }
+  ],
+  "separate_official_score_evidence": {
+    "url": "https://en.fantasy.spl.com.sa/entry/58931/event/15",
+    "agrees_for_espn_events": [
+      "401900856",
+      "401900858"
+    ],
+    "other_two_samples_are_archive_vs_current_original_source_only": true
+  },
+  "missing_on_dec_15_in_frozen_archive": {
+    "current_espn_source": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261215&limit=200",
+      "observed_utc": "2026-12-16T15:41:17+00:00"
+    },
+    "matches": [
+      {
+        "home": "Al Hazem",
+        "away": "Al Qadsiah",
+        "ft": [
+          1,
+          6
+        ],
+        "espn_event_id": "401900851",
+        "official_score_source": "https://www.spl.com.sa/en/match/bf8a3232d62a44b994c30145c251d779/al-hazem-vs-al-qadsiah/commentary"
+      },
+      {
+        "home": "Al Ahli",
+        "away": "Al Ettifaq",
+        "ft": [
+          3,
+          1
+        ],
+        "espn_event_id": "401900854",
+        "official_score_source": "https://www.spl.com.sa/en/match/deb0198f6fb1459b92295f0eea4e3508/ahl-vs-ett/commentary"
+      }
+    ],
+    "use": "recorded as research observations, excluded from isolated model input",
+    "official_observed_utc": "2026-12-16T15:42:00+00:00"
+  },
+  "offline_smoke": {
+    "valid_1x2": true,
+    "native_goal_market_count": 7,
+    "training_rows": 130,
+    "probability_values_published": false,
+    "production_ledger_written": false,
+    "accuracy_claim": false
+  },
+  "limits": "Only one verified fixture was evaluated. This establishes workable input coverage, not accuracy, settlement, or eligibility for live use."
+}
