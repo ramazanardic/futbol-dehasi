@@ -84,3 +84,21 @@ def test_asian_handicap_agrees_with_pricing_for_both_teams():
             grid[0, 0, h, a] = 0.0
 
 
+
+
+def test_football_data_stats_look_up_london_date_after_istanbul_midnight(tmp_path):
+    csv = tmp_path / "E0.csv"
+    csv.write_text("Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,HTHG,HTAG,HC,AC,HY,AY\n"
+                   "16/12/2026,21:30,Home,Away,1,0,0,0,4,3,1,2\n", encoding="utf-8")
+    fixtures = [{"code": "m", "date": "2026-12-17", "home": "Home", "away": "Away",
+                 "kickoff_utc": "2026-12-16T21:30:00Z"}]
+    results = {"m": {"completed": True, "status": "FT", "ft90": [1, 0], "ht": [0, 0]}}
+
+    def lookup(home, away, day):
+        return s.football_data_stats(home, away, day, data_dir=tmp_path)
+
+    assert s.enrich_results_stats(results, fixtures, fd_lookup=lookup) == 1
+    assert results["m"]["corners"] == [4, 3]
+    fixtures[0]["kickoff_utc"] = "2026-12-16T22:30:00Z"
+    results["m"].pop("corners")
+    assert s.enrich_results_stats(results, fixtures, fd_lookup=lookup) == 0

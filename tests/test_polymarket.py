@@ -23,7 +23,7 @@ def _sample_event(*, title: str = "Arsenal vs Chelsea", league: str = "epl", vol
         "slug": "epl-arsenal-vs-chelsea-2026-12-16",
         "title": title,
         "seriesSlug": league,
-        "startTime": ko,
+        "gameStartTime": ko,
         "volume": volume,
         "volume24hr": 45_000.0,
         "liquidity": 25_000.0,
@@ -136,3 +136,61 @@ def test_nesine_uyari_mesaj_includes_polymarket_telemetry():
     }, now)
     assert "Polymarket: hacim $120,000" in txt
     assert "1s steam +%3,8" in txt
+
+
+def test_game_kickoff_overrides_listing_time_and_accepts_market_evidence():
+    now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event()
+    kickoff = ev["gameStartTime"]
+    ev.update(startTime="2026-12-15T19:00:00Z", gameStartTime=kickoff)
+    assert parse_event_to_reference(ev, books, now=now)["kickoff_utc"] == kickoff
+    ev.pop("gameStartTime")
+    ev["markets"][0]["gameStartTime"] = kickoff
+    assert parse_event_to_reference(ev, books, now=now)["kickoff_utc"] == kickoff
+    ev["markets"][1]["gameStartTime"] = "2026-12-16T19:30:00Z"
+    assert parse_event_to_reference(ev, books, now=now) is None
+
+
+def test_date_without_clock_or_end_date_does_not_make_kickoff():
+    now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event()
+    ev.update(gameStartTime=None, startTime="2026-12-17T12:15:00Z",
+              eventDate="2026-12-17", endDate="2026-12-17T22:00:00Z")
+    assert parse_event_to_reference(ev, books, now=now) is None
+    ev.update(eventDate=None, gameStartTime="2026-12-16T19:00:00")
+    assert parse_event_to_reference(ev, books, now=now) is None
+
+
+def test_binary_books_follow_labels_and_preserve_yes_token():
+    now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event()
+    expected = parse_event_to_reference(ev, books, now=now)
+    for idx in (0, 3, 4):
+        m = ev["markets"][idx]
+        for key in ("outcomes", "clobTokenIds"):
+            m[key] = json.dumps(json.loads(m[key])[::-1])
+    ref = parse_event_to_reference(ev, books, now=now)
+    assert ref == expected
+    ev["markets"][4]["outcomes"] = '["Unclear","Yes"]'
+    assert "KG Var" not in direct_fair(parse_event_to_reference(ev, books, now=now))
+
+
+def test_conflicting_same_slot_rejected_exact_duplicate_allowed():
+    now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event()
+    expected = parse_event_to_reference(ev, books, now=now)
+    ev["markets"].append(dict(ev["markets"][0]))
+    assert parse_event_to_reference(ev, books, now=now) == expected
+    ev["markets"][-1].update(conditionId="rid-h2", clobTokenIds='["tok-h2-y","tok-h2-n"]')
+    books["tok-h2-y"] = {"bids": [{"price": "0.49", "size": "100"}],
+                         "asks": [{"price": "0.51", "size": "100"}]}
+    assert parse_event_to_reference(ev, books, now=now) is None
+
+
+def test_excludes_women_markers_before_team_labels_are_shortened():
+    now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event(title="Arsenal (Women) vs Chelsea (W)")
+    assert parse_event_to_reference(ev, books, now=now) is None
+    ev, books = _sample_event()
+    ev["isWomen"] = True
+    assert parse_event_to_reference(ev, books, now=now) is None

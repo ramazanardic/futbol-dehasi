@@ -21,7 +21,7 @@ def _live_event(*, minutes_ago: float = 35.0, ended: bool = False, uma_status: s
         "slug": "ucl-real-madrid-vs-bayern-2026-12-16",
         "title": "Real Madrid vs Bayern Munich",
         "seriesSlug": "ucl",
-        "startTime": ko,
+        "gameStartTime": ko,
         "ended": ended,
         "live": minutes_ago >= 0 and not ended,
         "score": "1-0",
@@ -101,7 +101,7 @@ def test_live_surge_alert_and_cooldown_with_resurge():
 def test_prematch_wall_and_steam_alert():
     now = dt.datetime(2026, 12, 16, 15, 0, tzinfo=dt.timezone.utc)
     ev, books = _live_event(minutes_ago=-180.0)  # 3 saat sonra
-    ev["startTime"] = (now + dt.timedelta(hours=3)).isoformat()
+    ev["gameStartTime"] = (now + dt.timedelta(hours=3)).isoformat()
     ref = parse_event_to_reference(ev, books, now=now, include_live=True)
     assert ref is not None
     assert ref["polymarket_meta"]["is_live"] is False

@@ -25,7 +25,7 @@ import requests
 from quantfoot.data.arsiv import espn_completed_phase, espn_score_status
 from quantfoot.data.disabled_sources import is_fotmob
 from quantfoot.data.espn_goal_timeline import check_half_score
-from quantfoot.data.fixture_time import fixture_time, result_matches_fixture
+from quantfoot.data.fixture_time import LONDON, fixture_time, football_data_kickoff, recorded_kickoff, result_matches_fixture
 from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution
 from quantfoot.markets.goal_markets import goal_probability
 
@@ -608,8 +608,10 @@ def football_data_stats(
     if out:
         ft = _pair([row.get("FTHG"), row.get("FTAG")])
         ht = _pair([row.get("HTHG"), row.get("HTAG")])
+        kickoff = football_data_kickoff(row.get("Date") or "", row.get("Time") or "")
         return {**out, "stats_source": "football-data", "status": "FT", "completed": ft is not None,
-                "ft90": ft, "ht": ht, "home": home, "away": away, "fixture_dates": [day.isoformat()]}
+                "ft90": ft, "ht": ht, "home": home, "away": away, "fixture_dates": [day.isoformat()],
+                **({"kickoff_utc": kickoff.isoformat()} if kickoff else {})}
     return None
 
 
@@ -660,7 +662,9 @@ def enrich_results_stats(
                 pass
         if any(_pair(rec.get(k)) is None for k in stats_fields) and all(info.get(k) for k in ("home", "away", "date")):
             try:
-                source = fd_lookup(info["home"], info["away"], info["date"])
+                kickoff = recorded_kickoff(info)
+                lookup_day = kickoff.astimezone(LONDON).date().isoformat() if kickoff else info["date"]
+                source = fd_lookup(info["home"], info["away"], lookup_day)
                 if compatible(info, rec, source):
                     merge_stats(rec, source)
             except (OSError, ValueError, TypeError, RuntimeError):

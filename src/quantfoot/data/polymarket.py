@@ -24,6 +24,7 @@ import requests
 from requests.adapters import HTTPAdapter
 
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.fixture_time import fixture_time
 
 GAMMA_API = "https://gamma-api.polymarket.com"
 CLOB_API = "https://clob.polymarket.com"
@@ -129,14 +130,17 @@ def _as_list(val: Any) -> list[Any]:
     return []
 
 
-def _parse_iso(val: Any) -> dt.datetime | None:
-    if not val:
-        return None
-    try:
-        stamp = dt.datetime.fromisoformat(str(val).strip().replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    return stamp if stamp.tzinfo is not None else stamp.replace(tzinfo=dt.timezone.utc)
+def _event_kickoff(event: Mapping[str, Any]) -> dt.datetime | None:
+    # Use sports kickoff evidence, not the generic event/listing clock.
+    # Never promote eventDate or settlement endDate to a kickoff.
+    values = [event.get("gameStartTime")]
+    values.extend(m.get("gameStartTime") for m in (event.get("markets") or [])
+                  if isinstance(m, Mapping) and not m.get("closed"))
+    supplied = [fixture_time(v) for v in values if v not in (None, "")]
+    if supplied:
+        known = set(supplied)
+        return supplied[0] if len(known) == 1 else None
+    return None
 
 
 def is_non_90m_market(text: str) -> bool:
@@ -156,6 +160,17 @@ def parse_match_teams(title: str) -> tuple[str, str] | None:
     if not home or not away or len(home) > 60 or len(away) > 60:
         return None
     return home, away
+
+
+def _eligible_teams(event: Mapping[str, Any]) -> tuple[str, str] | None:
+    title = str(event.get("title") or "").strip()
+    raw_teams = _VS_RE.split(title, maxsplit=1)
+    league = str(event.get("seriesSlug") or event.get("league") or event.get("ticker") or "")
+    if len(raw_teams) != 2 or is_non_90m_market(title):
+        return None
+    if excluded({**event, "league": league, "home": raw_teams[0], "away": raw_teams[1]}):
+        return None
+    return parse_match_teams(title)
 
 
 def _norm_tok(text: str) -> str:
@@ -225,20 +240,22 @@ def _book_quote(
     return mid, spread, round(bid_depth, 2), round(ask_depth, 2), tok
 
 
-def _parse_binary_yes_no(
+def _parse_binary_quote(
     market: Mapping[str, Any],
     books_by_token: Mapping[str, Mapping[str, Any]],
     max_spread: float,
+    labels: tuple[str, str] = ("yes", "no"),
 ) -> tuple[float, float, float, float, float, str | None] | None:
-    """İkili Evet/Hayır piyasasından (p_yes, p_no, max_spread, bid_depth, ask_depth, yes_tok) döner."""
-    outcomes = [str(o).strip() for o in _as_list(market.get("outcomes"))]
-    if len(outcomes) != 2:
+    """Return a binary quote with probability, depth and token ordered by the requested labels."""
+    outcomes = [str(o).strip().casefold() for o in _as_list(market.get("outcomes"))]
+    if len(outcomes) != 2 or set(outcomes) != set(labels):
         return None
-    q0 = _book_quote(market, books_by_token, 0)
+    first, second = (outcomes.index(label) for label in labels)
+    q0 = _book_quote(market, books_by_token, first)
     if q0 is None or q0[1] > max_spread:
         return None
     mid0, sp0, bd0, ad0, tok0 = q0
-    q1 = _book_quote(market, books_by_token, 1)
+    q1 = _book_quote(market, books_by_token, second)
     if q1 is not None and q1[1] <= max_spread:
         tot = mid0 + q1[0]
         if not (0.95 <= tot <= 1.05):
@@ -437,18 +454,13 @@ def parse_event_to_reference(
     live_max_minutes: float = 125.0,
 ) -> dict[str, Any] | None:
     """Tek bir Polymarket futbol etkinliğini QuantFoot referans kaydına dönüştürür."""
-    title = str(event.get("title") or "").strip()
-    if not title or is_non_90m_market(title):
-        return None
-    teams = parse_match_teams(title)
+    teams = _eligible_teams(event)
     if teams is None:
         return None
     home, away = teams
     league = str(event.get("seriesSlug") or event.get("league") or event.get("ticker") or "").strip()
-    if excluded({"home": home, "away": away, "league": league}):
-        return None
 
-    ko = _parse_iso((event.get("gameStartTime") if include_live else None) or event.get("startTime") or event.get("gameStartTime") or event.get("eventDate") or event.get("endDate"))
+    ko = _event_kickoff(event)
     if ko is None:
         return None
     elapsed_min = (now - ko).total_seconds() / 60.0
@@ -481,6 +493,8 @@ def parse_event_to_reference(
     ou25_spread: float | None = None
     direct_markets: dict[str, dict[str, float]] = {}
     ht_probs: dict[str, float] = {}
+    seen_slots: dict[tuple[bool, str], tuple[Any, ...]] = {}
+    ht_conflict = False
 
     for m in raw_markets:
         qtext = str(m.get("question") or m.get("groupItemTitle") or "").strip()
@@ -503,11 +517,9 @@ def parse_event_to_reference(
 
         if ou_match and not is_2h:
             line_str = f"{float(ou_match.group(1)):g}"
-            parsed = _parse_binary_yes_no(m, books_by_token, eff_spread)
+            parsed = _parse_binary_quote(m, books_by_token, eff_spread, ("over", "under"))
             if parsed is not None:
-                outcomes = [str(o).strip().casefold() for o in _as_list(m.get("outcomes"))]
-                p0, p1, sp = parsed[0], parsed[1], parsed[2]
-                p_over, p_under = (p1, p0) if (outcomes and "under" in outcomes[0]) else (p0, p1)
+                p_over, p_under, sp = parsed[:3]
                 if not is_1h and line_str == "2.5":
                     ou25 = [2.5, [round(1.0 / p_over, 4), round(1.0 / p_under, 4)]]
                     ou25_spread = round(sp, 4)
@@ -518,7 +530,7 @@ def parse_event_to_reference(
             continue
 
         if _BTTS_RE.search(qtext):
-            parsed = _parse_binary_yes_no(m, books_by_token, eff_spread)
+            parsed = _parse_binary_quote(m, books_by_token, eff_spread)
             if parsed is not None:
                 p_yes, p_no = parsed[0], parsed[1]
                 if is_1h:
@@ -532,7 +544,7 @@ def parse_event_to_reference(
         label_src = gtitle or qtext
         if is_2h:
             continue
-        parsed = _parse_binary_yes_no(m, books_by_token, eff_spread)
+        parsed = _parse_binary_quote(m, books_by_token, eff_spread)
         if parsed is None:
             continue
         p_yes, _, sp, bd, ad, tok = parsed
@@ -545,6 +557,17 @@ def parse_event_to_reference(
             slot = "AWAY"
         else:
             continue
+        slot_key = (is_1h, slot)
+        condition = str(m.get("conditionId") or "")
+        signature = (condition, *parsed)
+        if slot_key in seen_slots:
+            if (condition or tok) and seen_slots[slot_key] == signature:
+                continue  # Same market repeated in the base and extra lists.
+            if not is_1h:
+                return None
+            ht_conflict = True
+            continue
+        seen_slots[slot_key] = signature
         target[slot] = p_yes
         if not is_1h:
             x12_spreads.append(sp)
@@ -568,7 +591,7 @@ def parse_event_to_reference(
         if sum(1 for p in x12_probs.values() if 0.03 < p < 0.97) < 2:
             return None
 
-    if {"HOME", "DRAW", "AWAY"} == set(ht_probs):
+    if not ht_conflict and {"HOME", "DRAW", "AWAY"} == set(ht_probs):
         s_ht = ht_probs["HOME"] + ht_probs["DRAW"] + ht_probs["AWAY"]
         if 0.95 <= s_ht <= 1.05:
             direct_markets["Half-Time Result"] = {
@@ -679,10 +702,9 @@ def fetch_polymarket_references(
     token_ids: list[str] = []
     horizon = ref_now + dt.timedelta(hours=window_hours)
     for ev in by_base_slug.values():
-        title = str(ev.get("title") or "")
-        if is_non_90m_market(title) or parse_match_teams(title) is None:
+        if _eligible_teams(ev) is None:
             continue
-        ko = _parse_iso((ev.get("gameStartTime") if include_live else None) or ev.get("startTime") or ev.get("gameStartTime") or ev.get("eventDate") or ev.get("endDate"))
+        ko = _event_kickoff(ev)
         if ko is None:
             continue
         elapsed_min = (ref_now - ko).total_seconds() / 60.0

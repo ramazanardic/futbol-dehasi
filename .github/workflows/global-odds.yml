@@ -80,7 +80,8 @@ jobs:
             echo "Invalid light refresh window (expected a number)." >&2
             exit 2
           fi
-          git pull -q --ff-only || true   # a light run merges into the newest snapshot, not the one at trigger time
+          # Don't fetch or publish on the trigger's stale snapshot if sync failed.
+          git pull -q --ff-only || { echo "::error::Global odds checkout could not be synchronized."; exit 1; }
           if [ -n "$LIGHT_WINDOW" ]; then
             python scripts/fetch_global_odds.py --light "$LIGHT_WINDOW"
           else
@@ -132,5 +133,14 @@ jobs:
           git add data/clubelo_fallback.json
           if git diff --cached --quiet; then echo "no local elo changes"; exit 0; fi
           git commit -q -m "data(local-elo): $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 3; done
-          echo "local elo push failed (odds commit already pushed)"
+          for i in 1 2 3; do
+            if ! git pull -q --rebase origin main; then
+              git rebase --abort >/dev/null 2>&1 || true
+              echo "::warning::Local Elo could not synchronize; odds commit is unaffected."
+              exit 1
+            fi
+            git push -q && exit 0
+            [ "$i" -eq 3 ] || sleep 3
+          done
+          echo "::warning::Local Elo could not publish after three attempts; odds commit is unaffected."
+          exit 1
