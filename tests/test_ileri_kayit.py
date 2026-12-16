@@ -686,3 +686,13 @@ def test_closing_rejects_stale_ms_and_keeps_fresh_market_separately():
     assert closed["x12"] == fresh["x12"]
     assert closed["ou25"] == stale["ou25"]
     assert "x12" not in IK.closing_prices([stale], {"a": KO})["a"]
+
+
+def test_closing_keeps_separate_recording_times_for_ms_and_total():
+    earlier = {"id": "a", "kayit_utc": "2026-12-12T16:00Z", "fetched_utc": "2026-12-12T15:50Z",
+               "x12": [2.0, 3.5, 4.0]}
+    later = {"id": "a", "kayit_utc": "2026-12-12T16:50Z", "ou25_fetched_utc": "2026-12-12T16:49Z",
+             "ou25": [1.8, 2.2]}
+    record = IK.closing_prices([earlier, later], {"a": KO})["a"]
+    assert record["kayit_utc"] == earlier["kayit_utc"]
+    assert record["ou25_kayit_utc"] == later["kayit_utc"]

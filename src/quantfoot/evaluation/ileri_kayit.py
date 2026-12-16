@@ -390,7 +390,7 @@ def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, s
             if field == "x12":
                 row.update(kayit_utc=p["kayit_utc"], kaynak=p.get("kaynak"))
             else:
-                row["ou25_source"] = p.get("ou25_source")
+                row.update(ou25_source=p.get("ou25_source"), ou25_kayit_utc=p["kayit_utc"])
     return best
 
 

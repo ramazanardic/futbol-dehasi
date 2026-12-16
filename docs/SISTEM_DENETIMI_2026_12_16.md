@@ -28,3 +28,10 @@ Tekrar ölçüm: 7.391 uygun zaman sıralı MS fiyat satırının 514'ü kayıt 
 | Actions, CI ve test | 16 iş akışının envanteri; önceki CI'da proje kapsamı %73,4; Kapanış %98,7, Yarı %94,7, Radar %79,2 | İş akışı kotası ve hata görünürlüğü; birim testi olmayan kaynak/teslim dallarını sırayla tamamlamak |
 
 Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üçlüsünde iki Power uygulaması `1e-8` toleransta eşitti. Uç sentetik bir vektörde fark bulundu; gerçek örnekte etkisi gösterilmediği için bu turda çözücüler değiştirilmedi. Kadın maç kapsamı, onay politikası, Telegram zamanlaması ve PC'deki işler değiştirilmedi.
+
+## Tur 2 · ortak saat ve dönem dışı ölçüm
+
+- İleri piyasa kıyası artık saklanan model ve bülten başlama saatleri birbirini tutmadığında satırı doğrulanmış saymaz. Kıyas anı, satırın yazılma anından sonra da olamaz. 13:27 TSİ depo kesitinde ayrı kaynak saati çelişen ve daha önce taze sayılmış satır bulunmadı; fakat kronoloji kontrolü ortak sonuç kümelerini MS'de 389'dan 349'a, 2,5 golde 348'den 322'ye indirdi. Bu isabet artışı/azalışı değil, daha sıkı örneklem tanımıdır. Kimlik bağlama toleransları değiştirilmedi.
+- Kapanış MS ve 2,5 gol fiyatlarını kendi kayıt saatleriyle saklar. Tek bir kapanış nesnesinde durmaları aynı gözlem oldukları anlamına gelmez.
+- Yarı Motoru ve skor geçmiş testleri, gol tablolarını varsayılan olarak 2019–2025 verisinden öğrenilmiş canlı KG katsayısıyla kuruyordu. Artık bu katsayı iki geçmiş testte kapalı; sezon başına geçmişten öğrenilen Yarı parametreleri ve 2019–2022'den öğrenilen türetilmiş gol fiyatı korunuyor. Yarı Motoru'nun canlı parametre üretimi ile canlı tahmin değişmedi. Bu değişiklikten önceki yayımlanmış araştırma skorları tekrar hesaplanana kadar temiz dönem dışı kıyas diye kullanılmamalı.
+- Geçerli oranlara uygulanan yöntem değişmedi. Tekil Power marj düzeltmesindeki sayısal olmayan, sonlu olmayan veya 1 ve altı ondalık oranlar reddediliyor.

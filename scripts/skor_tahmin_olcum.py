@@ -62,6 +62,7 @@ def fit_implied(p: np.ndarray, over: np.ndarray, iters: int = 50) -> np.ndarray:
 
 
 def grids(p: np.ndarray, over: np.ndarray | None, **kw) -> np.ndarray:
+    kw.setdefault("btts_calibration", None)  # Geçmiş testte tüm sezonlardan öğrenilmiş katsayı yok.
     return np.concatenate([km.score_grid_from_market(p[i:i + 4000], None if over is None else over[i:i + 4000], **kw)
                            for i in range(0, len(p), 4000)])
 
@@ -117,7 +118,8 @@ def run() -> dict:
     hh, ha = df.HTHome.fillna(0).to_numpy(int), df.HTAway.fillna(0).to_numpy(int)
 
     out: dict = {"egitim": "2019-2022 sezonları", "test": f"{TEST_SEASON}+ sezonları", "test_mac": int(test.sum()),
-                 "turetilen_katsayi": [round(float(c), 4) for c in coef], "tablolar": {}}
+                 "turetilen_katsayi": [round(float(c), 4) for c in coef],
+                 "gol_tablosu_kalibrasyonu": "canli_kg_katsayisi_kullanilmadi", "tablolar": {}}
     for name, g in tables.items():
         r = ft_metrics(g[test], h[test], a[test])
         r.update(ht_metrics(g[ht_test], prm, df.Division.to_numpy()[ht_test], hh[ht_test], ha[ht_test]))

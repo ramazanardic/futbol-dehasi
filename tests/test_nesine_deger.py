@@ -151,3 +151,8 @@ def test_value_list_does_not_return_started_matches():
     fresh = _ref(fetched_utc=(start - dt.timedelta(minutes=2)).isoformat())
     assert nd.value_bets(matches, [fresh], now=start - dt.timedelta(seconds=1))
     assert nd.value_bets(matches, [fresh], now=start) == []
+
+
+def test_scalar_power_devig_rejects_non_decimal_prices():
+    for invalid in (None, True, 0, 0.99, 1, float("inf"), float("nan"), "bad"):
+        assert nd.devig_power([2.1, invalid, 3.1]) is None

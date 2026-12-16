@@ -52,6 +52,8 @@ def verified_at(row):
     """Geçerli maç önü gözlem saati ya da None; kapanış veya açılış varsayılmaz."""
     try:
         ko = IK.utc(row["kickoff_utc"])
+        if any(IK.utc(row[key]) != ko for key in ("bulten_kickoff_utc", "model_kickoff_utc") if key in row):
+            return None
         stamp = IK.utc(row["kiyas_utc"])
         ref = IK.utc(row["model_fiyat_utc"])
         board = IK.utc(row["bulten_gozlem_utc"])
@@ -90,8 +92,9 @@ def summarize(snapshots, outcomes):
                 continue
             cohort = "eski"
             if any(k in row for k in ("kiyas_utc", "model_fiyat_utc", "bulten_gozlem_utc")):
-                if not (stamp := verified_at(row)):
+                if not (observed := verified_at(row)) or observed > stamp:
                     continue
+                stamp = observed
                 cohort = "dogrulanmis"
         except (KeyError, TypeError, ValueError):
             continue

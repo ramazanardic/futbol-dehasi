@@ -30,7 +30,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.models import yari_motoru as ym  # noqa: E402
-from quantfoot.models.kapanis_motoru import devig_power_batch, score_grid_from_market  # noqa: E402
+from quantfoot.models.kapanis_motoru import BTTS_CALIBRATION, devig_power_batch, score_grid_from_market  # noqa: E402
 
 N = ym.N
 _FH, _FA, _H1, _A1 = np.indices((N, N, N, N))
@@ -67,13 +67,16 @@ def load(path: Path | None = None) -> pd.DataFrame:
     return df.sort_values("MatchDate").reset_index(drop=True)
 
 
-def priced_grids(df: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray]:
+def priced_grids(df: pd.DataFrame, *, use_live_calibration: bool = False) -> tuple[pd.DataFrame, np.ndarray]:
+    """Geçmiş testte tüm sezonlarda öğrenilmiş KG kalibrasyonu kullanılmaz."""
+    calibration = BTTS_CALIBRATION if use_live_calibration else None
     t = df[df.PSHome.notna() & df.PSOver25.notna()]
     p = devig_power_batch(t[["PSHome", "PSDraw", "PSAway"]].to_numpy(float))
     o = devig_power_batch(t[["PSOver25", "PSUnder25"]].to_numpy(float))[:, 0]
     ok = np.isfinite(p).all(axis=1) & np.isfinite(o)
     t, p, o = t[ok], p[ok], o[ok]
-    grids = np.concatenate([score_grid_from_market(p[i:i + 4000], o[i:i + 4000]) for i in range(0, len(t), 4000)])
+    grids = np.concatenate([score_grid_from_market(p[i:i + 4000], o[i:i + 4000], btts_calibration=calibration)
+                            for i in range(0, len(t), 4000)])
     return t.reset_index(drop=True), grids
 
 
@@ -179,7 +182,8 @@ def run(first_test: int = 2020, eski: bool = False) -> dict:
     te = pd.concat(tests)
     y = outcomes(te)
     P = {k: np.concatenate(v) for k, v in preds.items()}
-    report: dict = {"maç": int(len(te)), "sezonlar": sorted(int(s) for s in te.season.unique()), "pazarlar": {}}
+    report: dict = {"maç": int(len(te)), "sezonlar": sorted(int(s) for s in te.season.unique()),
+                    "gol_tablosu_kalibrasyonu": "canli_kg_katsayisi_kullanilmadi", "pazarlar": {}}
     for key, sl in SLICES.items():
         L = {k: losses(p[:, sl], y[key]) for k, p in P.items()}
         row = {"ad": MARKET_NAMES[key], "log_loss": {k: round(float(v.mean()), 5) for k, v in L.items()}}
@@ -227,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.fit:
         df = load()
-        priced, grids = priced_grids(df)
+        priced, grids = priced_grids(df, use_live_calibration=True)
         prm = fit_upto(df, priced, grids, int(df.season.max()) + 1)
         out = {"aciklama": "Yarı Motoru parametreleri; scripts/yari_motoru_backtest.py --fit ile tüm veriden.",
                "veri_son_tarih": str(df.MatchDate.max().date()), "mac": int(len(df)),

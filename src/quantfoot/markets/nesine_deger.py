@@ -77,11 +77,18 @@ def makul_marj(odds: Iterable[Any]) -> bool:
 
 def devig_power(odds: Iterable[float]) -> list[float] | None:
     """Power devig: Σ (1/o)^k = 1. Uzun oranı sıfıra itmez (Goto'nun aksine)."""
-    inv = np.array([1.0 / o for o in odds], dtype=float)
-    if len(inv) < 2 or not np.all(np.isfinite(inv)) or np.any(inv <= 0):
+    try:
+        items = list(odds)
+        if any(isinstance(o, (bool, np.bool_)) for o in items):
+            return None
+        prices = [float(o) for o in items]
+    except (TypeError, ValueError, OverflowError):
         return None
+    if len(prices) < 2 or any(not math.isfinite(o) or o <= 1.0 for o in prices):
+        return None
+    inv = 1.0 / np.asarray(prices, dtype=float)
     if abs(inv.sum() - 1.0) < 1e-9:
-        return [float(v) for v in inv]
+        return [float(v) for v in inv / inv.sum()]
     lo, hi = 0.5, 3.0
     for _ in range(80):
         k = 0.5 * (lo + hi)

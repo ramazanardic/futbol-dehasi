@@ -67,3 +67,22 @@ def test_extended_markets_and_outcome_settlement():
     assert res["KG"]["dogrulanmis"]["motor"]["isabet"] == 1
     assert res["Gol Aralığı"]["dogrulanmis"]["motor"]["n"] == 1
     assert res["Gol Aralığı"]["dogrulanmis"]["motor"]["isabet"] == 1
+
+
+def test_verified_quote_rejects_either_provider_kickoff_mismatch():
+    base = {"id": "a", "kickoff_utc": "2026-12-12T12:00Z",
+            "model_fiyat_utc": "2026-12-12T10:00Z", "bulten_gozlem_utc": "2026-12-12T10:10Z",
+            "kayit_utc": "2026-12-12T10:12Z", "kiyas_utc": "2026-12-12T10:12Z",
+            "model_kickoff_utc": "2026-12-12T12:00:00+00:00",
+            "bulten_kickoff_utc": "2026-12-12T15:00:00+03:00",
+            "motor_p": {"MS 1": .6, "MS X": .2, "MS 2": .2},
+            "oranlar": {"MS 1": 1.8, "MS X": 3.3, "MS 2": 4.0}}
+    outcome = [{"id": "a", "kickoff_utc": base["kickoff_utc"], "ft": [2, 1]}]
+    assert summarize([base], outcome)["MS"]["dogrulanmis"]["motor"]["n"] == 1
+    extra = summarize([{**base, "kiyas_utc": "2026-12-12T10:13Z"}], outcome)
+    assert extra["MS"]["dogrulanmis"]["motor"]["n"] == 0
+    for key in ("bulten_kickoff_utc", "model_kickoff_utc"):
+        for bad in (None, "2026-12-12T12:10Z"):
+            audit = summarize([{**base, key: bad}], outcome)
+            assert audit["MS"]["dogrulanmis"]["motor"]["n"] == 0
+            assert audit["MS"]["eski"]["motor"]["n"] == 0
