@@ -412,11 +412,11 @@ def fetch_price_history_deltas(
     deadline: float | None = None,
     live: bool = False,
 ) -> dict[str, float]:
-    """CLOB /prices-history üzerinden olasılık kaymasını (canlıda 5/15/60 dk, maç önünde 1/6 saat) hesaplar."""
+    """CLOB /prices-history üzerinden olasılık kaymasını (canlıda 5/15/60 dk, maç önünde 1/6/24 saat) hesaplar."""
     ref_now = now or dt.datetime.now(dt.timezone.utc)
     end_ts = int(ref_now.timestamp())
-    start_ts = end_ts - (3600 if live else 6 * 3600)
-    fidelity = 1 if live else 5
+    start_ts = end_ts - (3600 if live else 24 * 3600)
+    fidelity = 1 if live else 10
     data = _request_json(
         session, "GET", f"{CLOB_API}/prices-history",
         params={"market": token_id, "startTs": start_ts, "endTs": end_ts, "fidelity": fidelity},
@@ -436,7 +436,8 @@ def fetch_price_history_deltas(
     pts.sort(key=lambda x: x[0])
     latest_t, latest_p = pts[-1]
     out: dict[str, float] = {}
-    windows = (("delta_5m", 300.0), ("delta_15m", 900.0), ("delta_1h", 3600.0)) if live else (("delta_1h", 3600.0), ("delta_6h", 6 * 3600.0))
+    windows = (("delta_5m", 300.0), ("delta_15m", 900.0), ("delta_1h", 3600.0)) if live else (
+        ("delta_1h", 3600.0), ("delta_6h", 6 * 3600.0), ("delta_24h", 24 * 3600.0))
     for label, secs in windows:
         target = latest_t - secs
         anchor = min(pts, key=lambda x: abs(x[0] - target))
@@ -792,6 +793,15 @@ def fetch_polymarket_references(
     return refs, meta_log
 
 
+def _akilli_para(ref: Mapping[str, Any]) -> dict[str, Any] | None:
+    from quantfoot.markets.akilli_para import sinyal
+
+    try:
+        return sinyal(ref)
+    except (TypeError, ValueError):
+        return None
+
+
 def _bucket_15m(ts: dt.datetime) -> str:
     minute = (ts.minute // 15) * 15
     return ts.replace(minute=minute, second=0, microsecond=0).isoformat(timespec="minutes")
@@ -854,6 +864,9 @@ def append_shadow_snapshot(
             "open_interest_usd": meta.get("open_interest_usd"),
             "steam": meta.get("steam"),
             "url": meta.get("url"),
+            # Akıllı para özellikleri (likidite ağırlığı, derinlik, momentum). Keskin fiyat ve iç modelle sapma
+            # değerlendirmede (evaluation.akilli_para_olcum) aynı maçın kayıtlarıyla birleştirilerek hesaplanır.
+            "akilli_para": _akilli_para(r),
         }
         new_lines.append(json.dumps(row, ensure_ascii=False))
     if new_lines:
