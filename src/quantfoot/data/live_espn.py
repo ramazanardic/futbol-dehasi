@@ -11,6 +11,7 @@ import unicodedata
 import pandas as pd
 import requests
 
+from quantfoot.data.ad_anahtari import bosluklu_anahtar
 from quantfoot.data.fixture_scope import espn_fixture_excluded
 from quantfoot.data.match_dossier import name_similarity
 from quantfoot.data.loader import default_data_dir, ensure_file
@@ -168,13 +169,10 @@ class LiveFixture:
     event_id: str | None = None
 
 
-_TR_MAP = str.maketrans("İIıŞşĞğÜüÖöÇç", "iiissgguuoocc")
 
 
 def _ascii_key(name: str) -> str:
-    norm = unicodedata.normalize("NFKD", str(name).translate(_TR_MAP)).encode("ascii", "ignore").decode("ascii")
-    cleaned = "".join(ch if ch.isalnum() else " " for ch in norm.lower())
-    return " ".join(cleaned.split())
+    return bosluklu_anahtar(name)
 
 
 def normalize_international_team(name: str) -> str:

@@ -11,6 +11,8 @@ import re
 import unicodedata
 from typing import Any
 
+from quantfoot.data.ad_anahtari import bosluklu_anahtar
+
 # ---- Ağırlıklı eksik endeksi (5 Ara, Ramazan onayı) -------------------------------------------------------------
 # Eksikler sayılmaz, tartılır: oyuncu ağırlığı = sezon dakika payı (CORE ≥ %50, ROT %20–50; ``min_pct``) × piyasa değeri
 # çarpanı (Transfermarkt ``mv_eur`` varsa 0,75 + 0,5·mv/(mv + 5 M€), yoksa 1). Endeks ≈ "kaybedilen ilk-11 eşdeğeri".
@@ -131,8 +133,7 @@ def note_absence_index(team: dict | None) -> float:
 
 
 def _norm(name: Any) -> str:
-    s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode("ascii").casefold()
-    return " ".join(re.sub(r"[^a-z0-9 ]", " ", s).split())
+    return bosluklu_anahtar(name)
 
 
 def _surname(name: Any) -> str:

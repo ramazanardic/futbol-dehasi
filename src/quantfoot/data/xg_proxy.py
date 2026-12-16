@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import PoissonRegressor
 
+from quantfoot.evaluation.zaman_kapisi import egitim_kesimi_dogrula
+
 
 class BoxScoreXGModel:
     """Estimates team match expected goals (xG-proxy) from shot, corner, and card box scores."""
@@ -57,6 +59,7 @@ class BoxScoreXGModel:
         sub = df
         if max_date is not None:
             sub = sub[sub["MatchDate"] < pd.Timestamp(max_date)]
+            egitim_kesimi_dogrula(sub["MatchDate"], max_date, etiket="xG vekili eğitimi")
         sub = sub.dropna(subset=[*self._REQ_COLS, "FTHome", "FTAway"])
         if len(sub) < 50:
             raise ValueError(f"Insufficient box-score matches ({len(sub)}) to fit xG proxy.")

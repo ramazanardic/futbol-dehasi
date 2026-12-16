@@ -32,6 +32,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
+from quantfoot.data.ad_anahtari import bosluklu_anahtar
 from quantfoot.data.fixture_identity import fixture_similarity
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.live_espn import normalize_club_team
@@ -359,9 +360,8 @@ def configure_soccerdata(
 
 
 def _ascii_key(name: str) -> str:
-    norm = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode("ascii")
-    cleaned = "".join(ch if ch.isalnum() else " " for ch in norm.lower())
-    return " ".join(cleaned.split())
+    # Ortak katlama: "Kasımpaşa" ile "Kasimpasa" aynı anahtar olur, tekilleştirme kopya satır bırakmaz.
+    return bosluklu_anahtar(name)
 
 
 def _match_team_in_list(query: str, candidates: Iterable[str]) -> str | None:

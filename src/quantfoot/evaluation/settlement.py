@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
+from quantfoot.data.ad_anahtari import sikisik_anahtar
 from quantfoot.data.arsiv import espn_completed_phase, espn_score_status
 from quantfoot.data.disabled_sources import is_fotmob
 from quantfoot.data.espn_goal_timeline import check_half_score
@@ -555,7 +556,8 @@ def fetch_espn_result(event_id: str, slug: str | None = None, timeout: float = 1
 
 
 def _norm_team(name: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    # Aksanlı/aksansız yazım aynı anahtarı vermeli ("Beşiktaş" == "Besiktas"); eski hâli ş/ç/ı'yı siliyordu.
+    return sikisik_anahtar(name)
 
 
 def _fd_date(value: str) -> dt.date | None:
