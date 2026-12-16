@@ -251,8 +251,24 @@ _EXACT = re.compile(r"(?:(İY|2Y) )?Skor ([0-9]+)-([0-9]+)")
 _EXACT_SCOPES = ("MS", "İY", "2Y")
 
 
-def exact_score_summary(records, results) -> list[dict]:
-    """Evaluate exact numeric scores; a residual 'other score' can never count as an exact hit."""
+def _exact_rankings(probs):
+    buckets = defaultdict(dict)
+    for label, p in probs.items():
+        match = _EXACT.fullmatch(label)
+        if (match is not None and isinstance(p, (int, float)) and not isinstance(p, bool)
+                and math.isfinite(p) and 0 <= p <= 1):
+            scope, h, a = match.groups()
+            spot = (int(h), int(a))
+            current = buckets[scope or "MS"].get(spot, 0.0)
+            buckets[scope or "MS"][spot] = max(current, float(p))
+    rankings = {scope: sorted(book.items(), key=lambda pair: (-pair[1], pair[0]))
+                for scope, book in buckets.items()}
+    return {scope: ranking[:3] for scope, ranking in rankings.items()
+            if len(ranking) >= 3 and ranking[0][1] > 0}
+
+
+def exact_score_summary(records, results, *, paired_motors: tuple[str, str] | None = None) -> list[dict]:
+    """Evaluate numeric score rankings, optionally on the same fixture and scope for both motors."""
     totals = defaultdict(lambda: [0, 0, 0, 0.0, 0.0])
     for row, result in _verified_pairs(records, results):
         ft, ht = _pair(result.get("ft")), _pair(result.get("ht"))
@@ -261,21 +277,15 @@ def exact_score_summary(records, results) -> list[dict]:
         actual = {"MS": ft}
         if ht is not None:
             actual.update({"İY": ht, "2Y": tuple(f - h for f, h in zip(ft, ht))})
-        for motor, probs in row["markets"].items():
-            buckets = defaultdict(dict)
-            for label, p in probs.items():
-                match = _EXACT.fullmatch(label)
-                if (match is not None and isinstance(p, (int, float)) and not isinstance(p, bool)
-                        and math.isfinite(p) and 0 <= p <= 1):
-                    scope, h, a = match.groups()
-                    spot = (int(h), int(a))
-                    current = buckets[scope or "MS"].get(spot, 0.0)
-                    buckets[scope or "MS"][spot] = max(current, float(p))
-            for scope, target in actual.items():
-                ranking = sorted(buckets[scope].items(), key=lambda pair: (-pair[1], pair[0]))
-                if len(ranking) < 3 or ranking[0][1] <= 0:
-                    continue  # no complete 3-score ranking
-                top = ranking[:3]
+        motors = paired_motors or tuple(row["markets"])
+        rankings = {motor: _exact_rankings(row["markets"].get(motor, {})) for motor in motors}
+        for scope, target in actual.items():
+            if paired_motors and any(scope not in rankings[motor] for motor in motors):
+                continue
+            for motor in motors:
+                top = rankings[motor].get(scope)
+                if top is None:
+                    continue
                 a = totals[motor, scope]
                 a[0] += 1
                 a[1] += int(target == top[0][0])
@@ -339,17 +349,19 @@ def _render_paired(records, results) -> list[str]:
              "Yalnız aynı maç önü kaydında iki tahmini de olan maçlar. "
              "Beklenen adet = olasılıkların toplamı. Brier ve log-loss farkında düşük daha iyi.", ""]
     draws = paired_draw_summary(records, results)
-    if not draws:
-        return lines + ["Henüz iki tahmini de maç öncesinde kaydedilmiş, sonucu doğrulanmış ortak maç yok.", ""]
-    lines += ["| Pazar | Maç | Gerçekleşen | Beklenen Yarı / referans | Brier Yarı / referans | Log-loss farkı |",
-              "|---|---:|---:|---:|---:|---:|"]
+    if draws:
+        lines += ["| Pazar | Maç | Gerçekleşen | Beklenen Yarı / referans | Brier Yarı / referans | Log-loss farkı |",
+                  "|---|---:|---:|---:|---:|---:|"]
+    else:
+        lines += ["Henüz doğrulanmış ortak beraberlik tahmini yok.", ""]
     for r in draws:
         label = "İY/MS X/X" if r["pazar"] == "İY/MS 0/0" else r["pazar"]
         lines.append(f"| {label} | {r['n']} | {r['oldu']} | {r['y_beklenen']:.1f} / {r['r_beklenen']:.1f} | "
                      f"{r['y_brier']:.4f} / {r['r_brier']:.4f} | {r['fark']:+.4f} |")
-    matched = [(r, s) for r, s in _verified_pairs(records, results) if REFERENCE in r["markets"]]
     exact = {(r["motor"], r["devre"]): r for r in exact_score_summary(
-        [r for r, _ in matched], [s for _, s in matched])}
+        records, results, paired_motors=("Yarı", REFERENCE))}
+    if not exact:
+        return lines + ["Henüz doğrulanmış ortak tam skor tahmini yok.", ""]
     lines += ["", "| Tam skor | Ortak maç | İlk skor Yarı / referans | İlk üç Yarı / referans |",
               "|---|---:|---:|---:|"]
     for scope in _EXACT_SCOPES:

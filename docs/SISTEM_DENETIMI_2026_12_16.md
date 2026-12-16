@@ -108,3 +108,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 
 - `espn_devre_teyit.py` varsayılan olarak yalnız denetim yapar. Kaynağın açık olay kimliği, kesin başlama saati, sıralı takım adları, maçın tamamlandığı aşama ve 90 dakika skoru aynı olmalıdır. Devre ancak bütün golleri uzlaştıran kanıtla kabul edilir.
 - Yazma açıkça seçilirse ham satır korunur, devre doğrulaması ayrı gözlem saatiyle eklenir. Mevcut doğrulanmış devre ve çelişkili kayıt üzerine yazılmaz; ikinci çalışma aynı kaydı yeniden eklemez.
+
+### Tur 15 — Aynı maçlarda devre ölçümü
+
+- Kör testte iki motoru karşılaştıran tam skor tablosu artık iki tarafta da aynı maçta, aynı devrede, geçerli ilk üç skoru arar. İki ayrı maç kümesinin aynı sayıda kayda sahip olması ortak örneklem sayılmaz.
+- 49 devre teyidi sonrası aynı dondurulmuş tahminlerde 536 maçın 494'ü yerine 536'sının devresi ölçülebildi; bu kör test kümesinde 42 ek doğrulanmış devre var. Sabit referansla eşleşen İY X örneklemi 234 → 252, gerçekleşen 70 → 88. MS X ortak örneklemi 252, gerçekleşen 66; ikisi de değişmedi.
+- Tek başına Yarı Motoru İY tam skor ilk tercihi 110/448 → 143/490. Bu değişiklik yeni doğrulanmış sonuçların kapsama girmesidir, model iyileşmesi veya bahis getirisi değildir. İki modelin girdi olarak kullandığı fiyatlardan türetilen sabit referans, gerçek devre kotasyonu değildir.

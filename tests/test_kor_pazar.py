@@ -139,3 +139,18 @@ def test_blind_score_preserves_ft_when_legacy_espn_half_zero_is_unverified():
     for confirmed in (dict(legacy, ht_evidence="timeline"), dict(legacy, ft=(0, 0))):
         _, metrics = kp.score([forecast], [confirmed])
         assert {m["secim"] for m in metrics} == {"MS X", "İY X"}
+
+
+def test_paired_exact_score_comparison_does_not_pair_different_fixtures():
+    exact = {"İY Skor 0-0": .44, "İY Skor 1-0": .16, "İY Skor 0-1": .10}
+    half = "Yarı"
+    ref = kp.REFERENCE
+    forecasts = [
+        row("only-model", markets={half: exact, ref: {"İY X": .4}}),
+        row("only-reference", markets={half: {"İY X": .44}, ref: exact}),
+        row("both", markets={half: exact, ref: exact}),
+    ]
+    outcomes = [result(r["id"], ft=(0, 0), ht=(0, 0)) for r in forecasts]
+    report = kp._render_paired(forecasts, outcomes)
+    assert "| İY | 1 | 1 / 1 | 1 / 1 |" in report
+    assert "| İY | 2 | 2 / 2 | 2 / 2 |" not in report
