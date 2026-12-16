@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T00:11:22+00:00.
-Maç öncesi tahmin 714, doğrulanmış sonuç 641.
+Son kayıt turu (UTC) 2026-12-16T01:11:15+00:00.
+Maç öncesi tahmin 721, doğrulanmış sonuç 641.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 7.82 | -5.21% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 6.51 | -3.98% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 7.74 | -6.18% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 6.46 | -4.72% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 2 | 1.65 | 1.60 | -3.03% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 1 | 2.49 | 2.56 | +2.81% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 2 | 1.65 | 1.61 | -2.42% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Alt | 1.58 | 1.62 | +2.53% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | MS X | 4.84 | 4.72 | -2.48% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y KG Var | 3.32 | 3.24 | -2.41% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | KG Var | 1.78 | 1.74 | -2.25% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y KG Var | 3.32 | 3.25 | -2.11% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | MS X | 4.84 | 4.74 | -2.07% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Alt | 1.58 | 1.61 | +1.90% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | KG Yok | 1.46 | 1.49 | +2.05% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Üst | 1.62 | 1.59 | -1.85% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 1 | 1.36 | 1.38 | +1.47% |
