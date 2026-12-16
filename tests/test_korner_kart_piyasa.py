@@ -87,3 +87,15 @@ def test_shot_foul_and_venue_features_match_team_state():
     for col in ("h_cf_e", "a_cf_e", "h_sf_e", "a_sf_e", "h_fl_e", "a_fl_e", "h_venue_cf", "a_venue_cf", "lg_fl"):
         if np.isfinite(expected_last[col]):
             assert np.isclose(row[col].iloc[0], expected_last[col], atol=1e-9), col
+
+
+def test_league_history_gate_matches_training_features_on_boundary():
+    d = pd.DataFrame({"Division": ["E0"] * 51, "HomeTeam": ["A"] * 51, "AwayTeam": ["B"] * 51,
+                      "HomeCorners": [5] * 51, "AwayCorners": [4] * 51,
+                      "HomeYellow": [2] * 51, "AwayYellow": [1] * 51, "HomeRed": [0] * 51, "AwayRed": [0] * 51})
+    d = d.assign(hc=d.HomeCorners, ac=d.AwayCorners, hk=d.HomeYellow, ak=d.AwayYellow)
+    train = kk.history_features(d)
+    for seen in (49, 50):
+        live = kk.team_state(d.iloc[:seen])["leagues"]["E0"]
+        for feature in ("lg_c", "lg_y"):
+            np.testing.assert_allclose(live[feature], train[feature].iat[seen])

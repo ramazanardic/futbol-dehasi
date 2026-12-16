@@ -363,3 +363,39 @@ if __name__ == "__main__":
     unittest.main()
 
 
+
+
+def test_oos_model_choice_does_not_see_coverage_on_forecast_day_or_later(monkeypatch):
+    import datetime as dt
+    from types import SimpleNamespace
+    import pytest
+    from quantfoot.evaluation import walk_forward as wf
+
+    day = dt.date(2026, 12, 16)
+    first = SimpleNamespace(date=day - dt.timedelta(days=1), has_market=False)
+    others = [SimpleNamespace(date=day, has_market=True), SimpleNamespace(date=day, has_market=True),
+              SimpleNamespace(date=day + dt.timedelta(days=1), has_market=True)]
+    seen = []
+
+    def capture(rows):
+        seen.extend(rows)
+        return ("dixon_coles",)
+
+    class EndOfCheck(Exception):
+        pass
+
+    def stop():
+        raise EndOfCheck
+
+    monkeypatch.setattr(wf, "active_models", capture)
+    monkeypatch.setattr(wf, "HybridXGDixonColes", stop)
+    with pytest.raises(EndOfCheck):
+        wf._collect_oos_predictions([first, *others], min_train=2, refit_every=1)
+    assert seen == [first]
+
+
+def test_turku_shorthand_cannot_match_inter_milan():
+    from quantfoot.data.fixture_identity import fixture_similarity
+    assert fixture_similarity("FC Inter", "Inter Milan") == 0
+    assert fixture_similarity("FC Inter Turku", "Inter Turku") == 1
+    assert fixture_similarity("Inter", "Inter Milan") == 1

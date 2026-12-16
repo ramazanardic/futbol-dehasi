@@ -103,7 +103,7 @@ def _pos_group(pos: str) -> str:
         return "U"
     if p.startswith("G"):
         return "G"
-    if p.startswith(("D", "CB", "LB", "RB", "WB", "SW", "FB")):
+    if p.startswith(("D", "CB", "LB", "RB", "WB", "SW", "FB")) and not p.startswith("DM"):
         return "D"
     if p.startswith(("M", "CM", "DM", "AM", "LM", "RM")):
         return "M"

@@ -76,19 +76,18 @@ def _collect_oos_predictions(
 ) -> tuple[dict[str, list[list[float]]], list[int]]:
     """Run strictly chronological expanding-window predictions for every active model.
 
-    Market-implied ratings join when at least ``min_coverage`` of the matches carry implied rates; a
+    Market-implied ratings join only if the initial fit has at least ``min_coverage``; a
     match's own rates are only ever used after it has been predicted.
     """
-    models = active_models(ordered)
-    preds: dict[str, list[list[float]]] = {k: [] for k in models}
-    outcomes: list[int] = []
-
     # The first forecast day must not see its own results: matches of the warm-up window played on that same
     # day are held back from the initial fit and released with the day's other results.
     first_day = ordered[min_train].date
     init_slice = [x for x in ordered[:min_train] if x.date < first_day]
     if not init_slice:
         raise ValueError("Need at least one match before the first forecast day to fit the initial models.")
+    models = active_models(init_slice)
+    preds: dict[str, list[list[float]]] = {k: [] for k in models}
+    outcomes: list[int] = []
     as_of_init = init_slice[-1].date
     dc = HybridXGDixonColes().fit(init_slice, as_of=as_of_init)
     mr = MarketRatingsModel().fit(init_slice, as_of=as_of_init) if MARKET_MODEL in models else None

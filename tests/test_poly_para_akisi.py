@@ -478,7 +478,7 @@ def test_kalshi_radar_keeps_explicit_match_time_across_pages():
         calls.append(params.get("cursor"))
         row = dict(ticker="EPL-2", title="Premier League: Arsenal vs Chelsea",
                    yes_bid_dollars="0.50", yes_ask_dollars="0.54",
-                   close_time="2026-12-17T20:00:00Z", game_start_time=kickoff)
+                   close_time="2026-12-17T20:00:00Z", game_start_time=kickoff, volume_24h_fp="100.00")
         page = {"markets": [row], "cursor": ""} if params.get("cursor") else {"markets": [], "cursor": "next"}
         return SimpleNamespace(raise_for_status=lambda: None, json=lambda: page)
 

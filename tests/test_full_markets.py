@@ -195,3 +195,9 @@ def test_goal_or_assist_is_redundant_when_same_player_already_qualifies(bundle, 
     assert expected > 0
     for legs in ([strong, broad], [broad, strong]):
         assert price_bet_builder(legs, bundle.joint, players=players).probability == pytest.approx(expected)
+
+
+def test_player_shares_cannot_cancel_a_negative_rate():
+    for goal, assist in ((-.10, .40), (.40, -.10)):
+        with pytest.raises(ValueError, match="share"):
+            PlayerProfile("A", "Ev", goal_share=goal, assist_share=assist)

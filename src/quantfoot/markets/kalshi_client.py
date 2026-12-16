@@ -9,11 +9,15 @@ from __future__ import annotations
 
 import datetime as dt
 import math
+import re
+import unicodedata
+from collections import Counter
 from typing import Any, Iterable, Mapping
 
 import requests
 
-from quantfoot.data.fixture_identity import fixture_similarity
+from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.fixture_time import fixture_time
 
 KALSHI_BASE_URLS = (
     "https://external-api.kalshi.com/trade-api/v2",
@@ -25,7 +29,6 @@ KALSHI_HEADERS = {
 }
 SOCCER_KEYWORDS = (
     "soccer",
-    "football",
     "premier league",
     "la liga",
     "serie a",
@@ -38,78 +41,78 @@ SOCCER_KEYWORDS = (
     "ucl",
 )
 
+_SOCCER_TEXT = re.compile(r"\b(?:" + "|".join(map(re.escape, SOCCER_KEYWORDS)) + r")\b", re.I)
+_SOCCER_SERIES = re.compile(r"^(?:KX)?(?:EPL|UCL|UEL|MLS|LALIGA|BUNDESLIGA|LIGUE1|SERIEA)"
+                            r"(?:GAME|SPREAD|TOTAL|TEAMTOTAL|BTTS)?(?:-|$)", re.I)
+_OTHER_SPORT = re.compile(r"\b(?:nfl|nba|wnba|ncaa|nhl|mlb|ncaaf|ncaab|american football|"
+                          r"college football|pro football|ucla|basketball|baseball|hockey|"
+                          r"rugby|cricket|tennis|esports)\b", re.I)
+_MAX_SPREAD = 0.15
+
+
+def _number(value: Any) -> float | None:
+    try:
+        out = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return out if math.isfinite(out) else None
+
 
 def _parse_prob(market: Mapping[str, Any], dollar_key: str, cent_key: str) -> float | None:
     """Kalshi fiyat alanını [0, 1] olasılığa çevirir (önce string dolar, yoksa cent)."""
-    raw_d = market.get(dollar_key)
-    if raw_d not in (None, ""):
-        try:
-            v = float(raw_d)
-            if math.isfinite(v) and 0.0 <= v <= 1.0:
-                return v
-        except (TypeError, ValueError):
-            pass
-    raw_c = market.get(cent_key)
-    if raw_c not in (None, ""):
-        try:
-            v = float(raw_c)
-            if math.isfinite(v):
-                p = v / 100.0 if v > 1.0 else v
-                if 0.0 <= p <= 1.0:
-                    return p
-        except (TypeError, ValueError):
-            pass
-    return None
+    dollars = market.get(dollar_key)
+    if dollars not in (None, ""):
+        price = _number(dollars)
+    else:
+        cents = _number(market.get(cent_key))
+        price = None if cents is None else cents / 100
+    return price if price is not None and 0 <= price <= 1 else None
 
 
 def parse_kalshi_market(market: Mapping[str, Any]) -> dict[str, Any] | None:
-    """Tek bir Kalshi pazar nesnesini standart olasılık kaydına çevirir."""
+    """Only accept a liquid two-sided quote, never a last trade in place of a quote."""
     ticker = str(market.get("ticker") or "").strip()
     title = str(market.get("title") or market.get("subtitle") or "").strip()
-    if not ticker or not title:
+    if not ticker or not title or not is_soccer_market(market):
         return None
     bid = _parse_prob(market, "yes_bid_dollars", "yes_bid")
     ask = _parse_prob(market, "yes_ask_dollars", "yes_ask")
-    last = _parse_prob(market, "last_price_dollars", "last_price")
-    if bid is not None and ask is not None and ask >= bid and (bid > 0.0 or ask > 0.0):
-        mid = 0.5 * (bid + ask)
-        spread = ask - bid
-    elif last is not None and 0.0 < last < 1.0:
-        mid = last
-        spread = None
-    else:
+    if bid is None or ask is None or not 0 < bid <= ask < 1 or ask - bid > _MAX_SPREAD + 1e-9:
         return None
-    if not (0.01 <= mid <= 0.99):
+    vol_raw = next((market.get(key) for key in ("volume_24h_fp", "volume_24h", "volume_fp", "volume")
+                    if market.get(key) not in (None, "")), None)
+    volume = _number(vol_raw)
+    if volume is None or volume <= 0:
         return None
-    vol_raw = market.get("volume_24h") if market.get("volume_24h") is not None else market.get("volume")
-    try:
-        volume = float(vol_raw) if vol_raw is not None else 0.0
-    except (TypeError, ValueError):
-        volume = 0.0
+    mid = (bid + ask) / 2
+    if not .01 <= mid <= .99:
+        return None
+    kickoff = market.get("game_start_time")
     return {
         "source": "kalshi",
         "ticker": ticker,
         "event_ticker": str(market.get("event_ticker") or ""),
         "title": title,
-        "yes_bid": round(bid, 4) if bid is not None else None,
-        "yes_ask": round(ask, 4) if ask is not None else None,
+        "yes_bid": round(bid, 4),
+        "yes_ask": round(ask, 4),
         "prob": round(mid, 4),
-        "spread": round(spread, 4) if spread is not None else None,
+        "spread": round(ask - bid, 4),
         "volume": round(volume, 2),
         "close_time": market.get("close_time") or market.get("expiration_time"),
-        "kickoff_utc": market.get("game_start_time"),
+        "kickoff_utc": kickoff if fixture_time(kickoff) is not None else None,
     }
 
 
 def is_soccer_market(market: Mapping[str, Any]) -> bool:
-    """Pazarın futbol (soccer) kategorisine ait olup olmadığını kontrol eder."""
-    blob = " ".join(
-        str(market.get(k) or "")
-        for k in ("ticker", "event_ticker", "series_ticker", "title", "subtitle", "category")
-    ).lower()
-    if any(w in blob for w in ("women", "wsl", "nwsl", "femen", "kadin")):
+    ids = tuple(str(market.get(k) or "") for k in ("ticker", "event_ticker", "series_ticker"))
+    if (any(v.upper().startswith("KXMVE") for v in ids)
+            or market.get("mve_collection_ticker") or market.get("mve_selected_legs")):
         return False
-    return any(kw in blob for kw in SOCCER_KEYWORDS)
+    raw = " ".join(str(market.get(k) or "") for k in ("title", "subtitle", "category"))
+    blob = " ".join((*ids, raw)).replace("_", " ")
+    if excluded({**market, "name": blob}) or _OTHER_SPORT.search(blob):
+        return False
+    return bool(_SOCCER_TEXT.search(blob) or any(_SOCCER_SERIES.match(v) for v in ids))
 
 
 class KalshiSourceError(RuntimeError):
@@ -150,7 +153,7 @@ def fetch_kalshi_soccer_markets(
                     ok = False
                 break
             for raw in page:
-                if not isinstance(raw, dict) or not is_soccer_market(raw):
+                if not isinstance(raw, dict):
                     continue
                 parsed = parse_kalshi_market(raw)
                 if parsed is not None:
@@ -171,41 +174,58 @@ def cross_confirm_polymarket(
     max_prob_diff: float = 0.04,
     min_kalshi_volume: float = 100.0,
 ) -> list[dict[str, Any]]:
-    """Polymarket ve Kalshi sinyallerini eşleştirip çift-borsa onaylı listeyi döndürür."""
-    k_list = [k for k in kalshi_markets if float(k.get("volume") or 0.0) >= min_kalshi_volume]
+    """Only compare a unique, identical affirmative proposition at the same verified kickoff."""
+    def key(row, title):
+        text = " ".join(unicodedata.normalize("NFKC", title).casefold().split()).rstrip("?")
+        kickoff = fixture_time(row.get("kickoff_utc"))
+        proposition = re.search(r"\b(?:win|wins|draw|tie|over|under|score|scores|qualify|advance)\b", text)
+        return (text, kickoff) if proposition and kickoff is not None else None
+
+    by_key: dict[tuple, list[Mapping[str, Any]]] = {}
+    tickers: Counter[str] = Counter()
+    for k in kalshi_markets:
+        ticker = str(k.get("ticker") or "")
+        if ticker:
+            tickers[ticker] += 1
+        identity = key(k, str(k.get("title") or ""))
+        if ticker and identity is not None:
+            by_key.setdefault(identity, []).append(k)
+    pm_entries = [(pm, str(pm.get("question") or pm.get("title") or pm.get("match") or "").strip())
+                  for pm in polymarket_rows]
+    def affirmative(pm):
+        side = str(pm.get("outcome") or "").strip().casefold()
+        return side == "yes" or (not side and pm.get("yes_prob") is not None)
+
+    pm_entries = [(pm, title) for pm, title in pm_entries if affirmative(pm)]
+    pm_counts = Counter(key(pm, title) for pm, title in pm_entries)
     confirmed: list[dict[str, Any]] = []
-    for pm in polymarket_rows:
-        pm_title = str(pm.get("title") or pm.get("question") or pm.get("match") or "").strip()
-        try:
-            pm_prob = float(pm.get("prob") if pm.get("prob") is not None else pm.get("yes_prob"))
-        except (TypeError, ValueError):
+    for pm, title in pm_entries:
+        identity = key(pm, title)
+        if identity is None or pm_counts[identity] != 1:
             continue
-        if not pm_title or not (0.01 <= pm_prob <= 0.99):
+        candidates = by_key.get(identity, [])
+        if len(candidates) != 1 or min_name_score > 1.0:
             continue
-        best_k: Mapping[str, Any] | None = None
-        best_score = 0.0
-        for k in k_list:
-            score = fixture_similarity(pm_title, str(k.get("title") or ""))
-            if score > best_score:
-                best_score = score
-                best_k = k
-        if best_k is None or best_score < min_name_score:
+        k = candidates[0]
+        volume, spread = _number(k.get("volume")), _number(k.get("spread"))
+        pm_prob = _number(pm.get("yes_prob") if pm.get("yes_prob") is not None else pm.get("prob"))
+        k_prob = _number(k.get("prob"))
+        if (tickers[str(k["ticker"])] != 1 or not is_soccer_market(k)
+                or volume is None or volume < min_kalshi_volume or spread is None or not 0 <= spread <= _MAX_SPREAD
+                or pm_prob is None or k_prob is None or not (.01 <= pm_prob <= .99 and .01 <= k_prob <= .99)):
             continue
-        k_prob = float(best_k["prob"])
         diff = abs(pm_prob - k_prob)
         if diff <= max_prob_diff:
-            confirmed.append(
-                {
-                    "title": pm_title,
-                    "kalshi_ticker": best_k["ticker"],
-                    "polymarket_prob": round(pm_prob, 4),
-                    "kalshi_prob": round(k_prob, 4),
-                    "consensus_prob": round(0.5 * (pm_prob + k_prob), 4),
-                    "prob_diff": round(diff, 4),
-                    "name_score": round(best_score, 3),
-                    "kalshi_volume": best_k.get("volume", 0.0),
-                    "confirmed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-                }
-            )
-    confirmed.sort(key=lambda r: (r["prob_diff"], -float(r.get("kalshi_volume") or 0.0)))
-    return confirmed
+            confirmed.append({
+                "title": title,
+                "kickoff_utc": identity[1].isoformat(),
+                "kalshi_ticker": k["ticker"],
+                "polymarket_prob": round(pm_prob, 4),
+                "kalshi_prob": round(k_prob, 4),
+                "consensus_prob": round((pm_prob + k_prob) / 2, 4),
+                "prob_diff": round(diff, 4),
+                "name_score": 1.0,
+                "kalshi_volume": volume,
+                "confirmed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+            })
+    return sorted(confirmed, key=lambda r: (r["prob_diff"], -r["kalshi_volume"]))

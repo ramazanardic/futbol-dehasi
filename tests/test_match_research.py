@@ -151,3 +151,8 @@ def test_partial_historical_xi_is_not_regular_starter_evidence(monkeypatch):
     assert home["lineup_evidence"]["valid_historical_xis"] == 3
     assert not home["goalkeeper_changed"]
     assert home["regulars"] == []
+
+
+def test_defensive_midfield_counts_as_midfield():
+    from quantfoot.data.match_research import _pos_group
+    assert [_pos_group(x) for x in ("DM", "DMF", "D", "CB")] == ["M", "M", "D", "D"]

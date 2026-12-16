@@ -1,5 +1,7 @@
 # Oran kayması: erken giriş sinyali
 
+> 16 Aralık 2026: 2,5 gol oranı kayması modelinde ev sahibi Elo beklentisi artık 2,5 Üst olasılığıyla karşılaştırılmıyor. Aynı 2019-07–2022 eğitim aralığıyla, 2023+ dönemde 22.425 maçta birleşik logit kayması MSE'si 0,0145816 → 0,0145920 oldu (yaklaşık %0,072 daha yüksek). Bu bir doğruluk artışı değil, girdi anlamı düzeltmesidir. Aşağıdaki 2,5 sonuçları eski sürümün ölçümüdür. Yalnız 2,5 model dosyaları önceki 2026-12-12 eğitim kesimiyle yeniden üretildi; günlük MS modeli değişmedi.
+
 Soru: Pinnacle'ın erken fiyatından kapanışa olasılık nereye kayacak? Kayacağı yöne erken girmek kapanışa karşı
 kazanç (CLV) getirir. Kod: `src/quantfoot/markets/oran_kaymasi.py`, ölçüm ve canlı komut: `scripts/oran_kaymasi.py`,
 sayılar: `oran_kaymasi.json`. Model dosyaları: `data/calibration/oran_kaymasi/` (tüm geçmişle eğitildi).

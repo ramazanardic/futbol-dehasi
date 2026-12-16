@@ -28,6 +28,7 @@ LEAGUE_ALPHA = 0.005
 LEAGUE_CARD_ALPHA = 0.02  # kart eğilimi sezonlar arasında hızlı değişiyor (hakem talimatları)
 LEAGUE_FOUL_ALPHA = 0.02
 MIN_VENUE_MATCHES = 3
+MIN_LEAGUE_MATCHES = 50
 MIN_LEAGUE_FOUL_MATCHES = 30
 TARGETS = ("hc", "ac", "hk", "ak")
 OPTIONAL_STAT_COLS = ("HomeShots", "AwayShots", "HomeTarget", "AwayTarget", "HomeFouls", "AwayFouls")
@@ -105,8 +106,8 @@ def history_features(df: pd.DataFrame) -> pd.DataFrame:
     out["a_venue_yf"] = ak.groupby(d.AwayTeam, sort=False).transform(
         lambda s: s.shift().ewm(alpha=VENUE_ALPHA, min_periods=MIN_VENUE_MATCHES, ignore_na=True).mean()).to_numpy()
     for name, src, alpha, mp in (
-        ("lg_c", d.HomeCorners + d.AwayCorners, LEAGUE_ALPHA, 50),
-        ("lg_y", hk + ak, LEAGUE_CARD_ALPHA, 50),
+        ("lg_c", d.HomeCorners + d.AwayCorners, LEAGUE_ALPHA, MIN_LEAGUE_MATCHES),
+        ("lg_y", hk + ak, LEAGUE_CARD_ALPHA, MIN_LEAGUE_MATCHES),
         ("lg_fl", hfl + afl, LEAGUE_FOUL_ALPHA, MIN_LEAGUE_FOUL_MATCHES),
     ):
         out[name] = src.groupby(d.Division).transform(
@@ -178,7 +179,7 @@ class KornerKartModel:
             booster = getattr(b, "booster_", b)
             (directory / f"{t}.txt").write_text(booster.model_to_string(), encoding="utf-8", newline="\n")
         meta = {"corner_ratio": self.corner_ratio, "total_corner_ratio": self.total_corner_ratio,
-                "trained_until": self.trained_until, "features": FEATURES, **self.extra}
+                **self.extra, "trained_until": self.trained_until, "features": self.features}
         (directory / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -279,16 +280,17 @@ def team_state(d: pd.DataFrame) -> dict[str, Any]:
         teams[team] = st_dict
     leagues = {}
     for div, g in d.groupby("Division"):
-        tc, ty = (g.hc + g.ac).to_numpy(float), (g.hk + g.ak).to_numpy(float)
-        w = (1 - LEAGUE_ALPHA) ** np.arange(len(g))[::-1]
-        wy = (1 - LEAGUE_CARD_ALPHA) ** np.arange(len(g))[::-1]
+        def latest(values, alpha):
+            series = pd.to_numeric(values, errors="coerce")
+            return float(series.ewm(alpha=alpha, min_periods=MIN_LEAGUE_MATCHES, ignore_na=True).mean().iloc[-1])
         lg_fl = np.nan
         if "HomeFouls" in g and "AwayFouls" in g:
             fl_vals = (pd.to_numeric(g["HomeFouls"], errors="coerce") + pd.to_numeric(g["AwayFouls"], errors="coerce")).dropna().to_numpy(float)
             if len(fl_vals) >= MIN_LEAGUE_FOUL_MATCHES:
                 wf = (1 - LEAGUE_FOUL_ALPHA) ** np.arange(len(fl_vals))[::-1]
                 lg_fl = float((wf * fl_vals).sum() / wf.sum())
-        leagues[div] = {"lg_c": float((w * tc).sum() / w.sum()), "lg_y": float((wy * ty).sum() / wy.sum()), "lg_fl": lg_fl}
+        leagues[div] = {"lg_c": latest(g.hc + g.ac, LEAGUE_ALPHA),
+                        "lg_y": latest(g.hk + g.ak, LEAGUE_CARD_ALPHA), "lg_fl": lg_fl}
     return {"teams": teams, "leagues": leagues}
 
 

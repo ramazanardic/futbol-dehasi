@@ -70,3 +70,10 @@ def test_trained_model_predicts_without_market_maximum():
     model = ok.train(df, "MS", str(df.MatchDate.iloc[2000].date()))
     X = ok.live_features([2.1, 3.4, 3.6], {"B365": [2.0, 3.3, 3.5]})
     assert np.isfinite(model.predict(X)).all()
+
+
+def test_two_way_prices_do_not_compare_over_probability_to_home_elo():
+    two_way = ok.build_features(np.array([[2., 2.]]), np.array([[1.9, 1.9]]), None, np.array([200.]))
+    assert np.isnan(two_way.elo_gap.iloc[0]) and two_way.elo.iloc[0] == 200
+    three_way = ok.build_features(np.array([[2., 3., 4.]]), np.array([[2., 3., 4.]]), None, np.array([200.]))
+    assert np.isfinite(three_way.elo_gap.iloc[0])

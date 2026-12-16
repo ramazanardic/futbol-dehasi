@@ -81,8 +81,10 @@ def build_features(early: np.ndarray, soft: np.ndarray, best: np.ndarray | None,
     f["ovr_soft"] = (1.0 / soft).sum(1) - 1
     elo = np.full(n, np.nan) if elo_diff is None else np.asarray(elo_diff, dtype=float)
     f["elo"] = elo
-    home_strength = pe[:, 0] + (0.5 * pe[:, 1] if k == 3 else 0.0)
-    f["elo_gap"] = 1.0 / (1.0 + 10 ** (-(elo + 60.0) / 400.0)) - home_strength
+    f["elo_gap"] = np.full(n, np.nan)
+    if k == 3:
+        home_strength = pe[:, 0] + 0.5 * pe[:, 1]
+        f["elo_gap"] = 1.0 / (1.0 + 10 ** (-(elo + 60.0) / 400.0)) - home_strength
     f["form"] = np.full(n, np.nan) if form_diff is None else np.asarray(form_diff, dtype=float)
     f["month"] = np.full(n, np.nan) if month is None else np.asarray(month, dtype=float)
     return pd.DataFrame(f)

@@ -49,7 +49,7 @@ class PlayerProfile:
     def __post_init__(self) -> None:
         if self.team not in ("Ev", "Dep"):
             raise ValueError("team must be 'Ev' or 'Dep'.")
-        if not 0.0 <= self.goal_share + self.assist_share <= 1.0:
+        if not (self.goal_share >= 0 and self.assist_share >= 0 and self.goal_share + self.assist_share <= 1.0):
             raise ValueError("goal_share + assist_share must lie in [0, 1].")
         if not 0.0 < self.minutes <= 90.0:
             raise ValueError("minutes must lie in (0, 90].")

@@ -59,6 +59,12 @@ def milan_team_identity(name: str) -> tuple[str, str] | None:
     else:
         squad = "first"
         base = " ".join(tokens)
+    # The Finnish club also officially uses "FC Inter"; the prefix alone
+    # cannot identify a country. Require a city or unambiguous longer name.
+    if normalized.strip() == "fc inter":
+        return "inter ambiguous", squad
+    if base in {"inter turku", "international turku"}:
+        return "inter turku", squad
     if base in {"inter", "inter milan", "internazionale", "internazionale milano"}:
         return "inter milan", squad
     if base in {"milan"}:
