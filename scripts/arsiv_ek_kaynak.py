@@ -28,7 +28,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from quantfoot.data.arsiv import team_key
+from quantfoot.data.arsiv import espn_score_status, team_key
 from arsiv_ozet import refresh_summary
 
 ARSIV = ROOT / "data" / "arsiv" / "maclar.csv.gz"
@@ -48,9 +48,12 @@ def espn_rows(d: Path) -> list[dict]:
         with gzip.open(f, "rt", encoding="utf-8") as g:
             for ln in g:
                 r = json.loads(ln)
-                st = "PEN" if "Pen" in r.get("st", "") else "AET" if "AET" in r.get("st", "") else "FT"
+                st = espn_score_status(r.get("st"))
+                if st is None:
+                    continue
+                hg, ag = (r["hg"], r["ag"]) if st == "FT" else (None, None)
                 out.append({"tarih": r["d"], "sezon": season_of(r["d"]), "yarisma": f"espn/{r['l']}", "tur": "lig",
-                            "ev": r["h"], "dep": r["a"], "hg": r["hg"], "ag": r["ag"], "iy_ev": None, "iy_dep": None,
+                            "ev": r["h"], "dep": r["a"], "hg": hg, "ag": ag, "iy_ev": None, "iy_dep": None,
                             "durum": st, "ham_skor": None, "kaynak": "espn"})
     return out
 
@@ -111,7 +114,8 @@ def merge(arsiv: Path, ham: Path, dis_anahtar: set | None = None) -> dict:
     add = new[~k.isin(seen) & ~k.duplicated()]
     if dis_anahtar:
         dated = add.tarih != ""
-        dup = [bool(d) and _ext_key(r) in dis_anahtar for d, r in zip(dated, add.itertuples(index=False))]
+        dup = [bool(d) and r.hg != "" and r.ag != "" and _ext_key(r) in dis_anahtar
+               for d, r in zip(dated, add.itertuples(index=False))]
         add = add[[not x for x in dup]]
     if add.empty:
         refresh_summary(arsiv)

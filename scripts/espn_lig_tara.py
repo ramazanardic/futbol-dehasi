@@ -13,10 +13,15 @@ import argparse
 import datetime as dt
 import gzip
 import json
+import sys
 import time
 from pathlib import Path
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from quantfoot.data.arsiv import espn_completed_phase  # noqa: E402
+from quantfoot.data.fixture_time import fixture_time  # noqa: E402
 
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
 UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)"}
@@ -24,18 +29,24 @@ UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okum
 
 def compact(payload: dict, slug: str) -> list[dict]:
     out = []
-    for e in payload.get("events") or []:
-        comp = (e.get("competitions") or [{}])[0]
-        st = (comp.get("status") or {}).get("type", {})
-        if not st.get("completed"):
-            continue
-        cs = {c.get("homeAway"): c for c in comp.get("competitors") or []}
+    for event in payload["events"]:
         try:
-            h, a = cs["home"], cs["away"]
-            out.append({"d": e["date"][:10], "t": e["date"][11:16], "l": slug, "h": h["team"]["displayName"],
-                        "a": a["team"]["displayName"], "hg": int(h["score"]), "ag": int(a["score"]),
-                        "st": st.get("shortDetail", "FT")[:8], "id": e.get("id")})
-        except (KeyError, ValueError, TypeError):
+            comp, = event["competitions"]
+            phase = espn_completed_phase(comp["status"]["type"])
+            kickoff = fixture_time(event["date"])
+            raw_id = event.get("id")
+            if phase is None or kickoff is None or not isinstance(raw_id, (str, int)) or not str(raw_id).isdigit():
+                continue
+            home, = [c for c in comp["competitors"] if c.get("homeAway") == "home"]
+            away, = [c for c in comp["competitors"] if c.get("homeAway") == "away"]
+            h, a = (c["team"]["displayName"].strip() for c in (home, away))
+            scores = [str(c.get("score")) for c in (home, away)]
+            if not h or not a or h == a or not all(v.isascii() and v.isdigit() for v in scores):
+                continue
+            hg, ag = map(int, scores)
+            out.append({"d": kickoff.date().isoformat(), "t": kickoff.strftime("%H:%M"), "l": slug, "h": h,
+                        "a": a, "hg": hg, "ag": ag, "st": phase, "id": str(raw_id)})
+        except (KeyError, ValueError, TypeError, AttributeError):
             continue
     return out
 
@@ -45,9 +56,12 @@ def fetch(slug: str, day: dt.date, s: requests.Session) -> list[dict] | None:
         try:
             r = s.get(URL.format(slug=slug), params={"dates": day.strftime("%Y%m%d"), "limit": 200}, timeout=30)
             if r.status_code == 200:
-                return compact(r.json(), slug)
+                payload = r.json()
+                if isinstance(payload, dict) and isinstance(payload.get("events"), list):
+                    return compact(payload, slug)
+                return None
             if r.status_code in (400, 404):
-                return []
+                return None
         except (requests.RequestException, ValueError):
             pass
         time.sleep(2 * (t + 1))
@@ -60,22 +74,28 @@ def run(slugs: list[str], start: dt.date, end: dt.date, out: Path, gap: float = 
     s.headers.update(UA)
     res = {}
     for slug in slugs:
-        rows, seen, fail = [], set(), 0
+        rows, conflict, fail = {}, set(), 0
         day = start
         while day <= end:
             got = fetch(slug, day, s)
             if got is None:
                 fail += 1
             for r in got or []:
-                if r["id"] not in seen:
-                    seen.add(r["id"])
-                    rows.append(r)
+                key = r["id"]
+                if key in rows and rows[key] != r:
+                    conflict.add(key)
+                rows.setdefault(key, r)
             day += dt.timedelta(days=1)
             time.sleep(gap)
-        with gzip.open(out / f"{slug}.jsonl.gz", "wt", encoding="utf-8") as g:
-            for r in sorted(rows, key=lambda x: (x["d"], x["t"])):
-                g.write(json.dumps(r, ensure_ascii=False) + "\n")
-        res[slug] = {"mac": len(rows), "basarisiz_gun": fail}
+        written = not fail and not conflict
+        if written:
+            path = out / f"{slug}.jsonl.gz"
+            temp = path.with_suffix(".gz.tmp")
+            with gzip.open(temp, "wt", encoding="utf-8") as g:
+                for r in sorted(rows.values(), key=lambda x: (x["d"], x["t"], x["id"])):
+                    g.write(json.dumps(r, ensure_ascii=False) + "\n")
+            temp.replace(path)
+        res[slug] = {"mac": len(rows), "basarisiz_gun": fail, "kimlik_celiskisi": len(conflict), "yazildi": written}
         print(slug, res[slug], flush=True)
     return res
 
@@ -87,7 +107,10 @@ def main() -> None:
     ap.add_argument("--bit", type=dt.date.fromisoformat, default=dt.date.today())
     ap.add_argument("--cikti", type=Path, default=Path("/workspace/arsiv_ham/espn_lig"))
     a = ap.parse_args()
-    run(a.lig, a.bas, a.bit, a.cikti)
+    if a.bas > a.bit:
+        ap.error("--bas, --bit tarihinden sonra olamaz")
+    if not all(r["yazildi"] for r in run(a.lig, a.bas, a.bit, a.cikti).values()):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

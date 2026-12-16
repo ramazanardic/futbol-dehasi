@@ -24,7 +24,12 @@
       ],
       "event_id": "2674063",
       "source": "https://psl.co.za/matchcentre/detail/2674063-kruger-united-vs-mamelodi-sundowns",
-      "status": "FT"
+      "status": "FT",
+      "secondary_evidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261128&limit=200",
+        "event_id": "401902003",
+        "observed_utc": "2026-12-16T14:17:48+00:00"
+      }
     },
     {
       "date": "2026-11-28",
@@ -36,7 +41,12 @@
       ],
       "event_id": "2674061",
       "source": "https://psl.co.za/matchcentre/detail/2674061-chippa-united-vs-kaizer-chiefs",
-      "status": "FT"
+      "status": "FT",
+      "secondary_evidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261128&limit=200",
+        "event_id": "401902005",
+        "observed_utc": "2026-12-16T14:17:48+00:00"
+      }
     },
     {
       "date": "2026-12-15",
@@ -48,7 +58,12 @@
       ],
       "event_id": "2674074",
       "source": "https://psl.co.za/matchcentre/detail/2674074-chippa-united-vs-amazulu-fc",
-      "status": "FT"
+      "status": "FT",
+      "secondary_evidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261215&limit=200",
+        "event_id": "401901992",
+        "observed_utc": "2026-12-16T14:17:51+00:00"
+      }
     },
     {
       "date": "2026-12-15",
@@ -60,7 +75,12 @@
       ],
       "event_id": "2674079",
       "source": "https://psl.co.za/matchcentre/detail/2674079-durban-city-vs-marumo-gallants",
-      "status": "FT"
+      "status": "FT",
+      "secondary_evidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261215&limit=200",
+        "event_id": "401901988",
+        "observed_utc": "2026-12-16T14:17:51+00:00"
+      }
     },
     {
       "date": "2026-12-15",
@@ -72,7 +92,12 @@
       ],
       "event_id": "2674080",
       "source": "https://psl.co.za/matchcentre/detail/2674080-kaizer-chiefs-vs-ts-galaxy",
-      "status": "FT"
+      "status": "FT",
+      "secondary_evidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261215&limit=200",
+        "event_id": "401901987",
+        "observed_utc": "2026-12-16T14:17:51+00:00"
+      }
     },
     {
       "date": "2026-12-15",
@@ -84,7 +109,12 @@
       ],
       "event_id": "2674075",
       "source": "https://psl.co.za/matchcentre/detail/2674075-kruger-united-vs-siwelele",
-      "status": "FT"
+      "status": "FT",
+      "secondary_evidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261215&limit=200",
+        "event_id": "401901991",
+        "observed_utc": "2026-12-16T14:17:51+00:00"
+      }
     },
     {
       "date": "2026-12-15",
@@ -96,7 +126,12 @@
       ],
       "event_id": "2674078",
       "source": "https://psl.co.za/matchcentre/detail/2674078-stellenbosch-fc-vs-milford-fc",
-      "status": "FT"
+      "status": "FT",
+      "secondary_evidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261215&limit=200",
+        "event_id": "401901989",
+        "observed_utc": "2026-12-16T14:17:51+00:00"
+      }
     }
   ],
   "frozen_archive_published_utc": "2026-12-15T22:24:48Z"
