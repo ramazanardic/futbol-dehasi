@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T17:58:23+00:00.
-Maç öncesi tahmin 768, doğrulanmış sonuç 656.
+Son kayıt turu (UTC) 2026-12-16T18:57:59+00:00.
+Maç öncesi tahmin 770, doğrulanmış sonuç 657.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -12,12 +12,12 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 
 | Motor | Maç | İsabet | Brier | Log-loss |
 |---|---:|---:|---:|---:|
-| Pro | 66 | %60.6 | 0.5368 | 0.9119 |
-| Kapanış | 66 | %53.0 | 0.5419 | 0.9233 |
-| Öğrenen karışım | 66 | %56.1 | 0.5369 | 0.9138 |
-| Log-Pool karışım | 66 | %53.0 | 0.5410 | 0.9217 |
+| Pro | 67 | %61.2 | 0.5331 | 0.9068 |
+| Kapanış | 67 | %53.7 | 0.5364 | 0.9157 |
+| Öğrenen karışım | 67 | %56.7 | 0.5326 | 0.9079 |
+| Log-Pool karışım | 67 | %53.7 | 0.5358 | 0.9143 |
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 598; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 600; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
