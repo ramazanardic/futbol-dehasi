@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T20:28:00+00:00",
+ "generated_utc": "2026-12-16T20:58:11+00:00",
  "full_utc": "2026-12-16T19:47:31+00:00",
  "references": [
   {
@@ -5966,16 +5966,16 @@
    "ou": [
     2.5,
     [
-     1.9928,
-     2.0073
+     2.0123,
+     1.9879
     ]
    ],
-   "fetched_utc": "2026-12-16T20:27:40+00:00",
+   "fetched_utc": "2026-12-16T20:57:40+00:00",
    "x12_spread": 0.0121,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5592,
-     "NO|No": 0.4408
+     "YES|Yes": 0.5547,
+     "NO|No": 0.4453
     },
     "Half-time/full-time": {
      "HOME_HOME|Atlético Bucaramanga / Atlético Bucaramanga": 0.2516,
@@ -5988,20 +5988,25 @@
      "DRAW_AWAY|Draw / Santa Fe": 0.1054,
      "DRAW_DRAW|Draw / Draw": 0.1719
     },
+    "Half-time result": {
+     "HOME|Atlético Bucaramanga": 0.3264,
+     "DRAW|Draw": 0.4341,
+     "AWAY|Santa Fe": 0.2394
+    },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.2552,
      "OVER|Over 1.5 goals": 0.7448
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.722,
-     "OVER|Over 3.5 goals": 0.278
+     "UNDER|Under 3.5 goals": 0.7235,
+     "OVER|Over 3.5 goals": 0.2765
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8726,
      "OVER|Over 4.5 goals": 0.1274
     }
    },
-   "ou_spread": 0.0294
+   "ou_spread": 0.0222
   },
   {
    "source": "Smarkets (borsa)",
@@ -6043,30 +6048,23 @@
    "away": "Academia de Balompie Boliviano",
    "kickoff_utc": "2026-12-16T23:00:00Z",
    "x12": [
-    2.6977,
-    4.0207,
-    2.6274
+    2.7185,
+    4.0144,
+    2.6107
    ],
-   "ou": [
-    2.5,
-    [
-     1.745,
-     2.3424
-    ]
-   ],
-   "fetched_utc": "2026-12-16T20:27:40+00:00",
-   "x12_spread": 0.0145,
+   "ou": null,
+   "fetched_utc": "2026-12-16T20:57:40+00:00",
+   "x12_spread": 0.0246,
    "markets": {
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0554,
      "OVER|Over 0.5 goals": 0.9446
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.9189,
-     "OVER|Over 5.5 goals": 0.0811
+     "UNDER|Under 5.5 goals": 0.9209,
+     "OVER|Over 5.5 goals": 0.0791
     }
-   },
-   "ou_spread": 0.0365
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -6075,12 +6073,12 @@
    "away": "Olimpia",
    "kickoff_utc": "2026-12-17T02:00:00Z",
    "x12": [
-    2.5065,
-    3.1953,
-    3.4712
+    2.4885,
+    3.2233,
+    3.4733
    ],
    "ou": null,
-   "fetched_utc": "2026-12-16T20:27:40+00:00",
+   "fetched_utc": "2026-12-16T20:57:40+00:00",
    "x12_spread": 0.0168
   },
   {
