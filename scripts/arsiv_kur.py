@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data import arsiv as A
+from quantfoot.data.veri_kesimi import satir_tutulur
 from arsiv_ozet import refresh_summary
 
 RANK = {"football-data": 0, "openfootball": 1, "footballcsv": 2, "jfjelstul/worldcup": 3, "martj42": 4, "wikipedia": 5, "espn": 6}
@@ -174,6 +175,9 @@ def main() -> None:
         if r["iy_ev"] is not None and r["hg"] is not None and (r["iy_ev"] > r["hg"] or r["iy_dep"] > r["ag"]):
             r["iy_ev"] = r["iy_dep"] = None  # İY skoru final skoru aşamaz: kaynak hatası, İY atılır
     stats["tekrar_ayiklanan"] = dd
+    # Veri başlangıcı (2020-01-01) öncesi ve takımı belli olmayan maç arşive yazılmaz.
+    uniq = [r for r in uniq if satir_tutulur(r.get("tarih"), r.get("sezon"))
+            and all(str(r.get(k) or "").strip().casefold() not in {"", "nan", "none", "null", "<na>"} for k in ("ev", "dep"))]
     write_gz(out / "maclar.csv.gz", A.COLS, uniq)
 
     # yarışma kataloğu
@@ -208,6 +212,7 @@ def main() -> None:
     write_gz(out / "takimlar.csv.gz", ["takim", "anahtar", "yarisma_sayisi", "ilk", "son", "mac"], team_rows)
 
     # oyuncular
+    players = [r for r in players if satir_tutulur(None, r.get("sezon"))]
     players.sort(key=lambda r: (r["yarisma"], r["sezon"], -(r["gol"] or 0), r["oyuncu"]))
     write_gz(out / "oyuncular.csv.gz", A.PLAYER_COLS, players)
     bios = []

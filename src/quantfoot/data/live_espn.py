@@ -15,6 +15,7 @@ from quantfoot.data.ad_anahtari import bosluklu_anahtar
 from quantfoot.data.fixture_scope import espn_fixture_excluded
 from quantfoot.data.match_dossier import name_similarity
 from quantfoot.data.loader import default_data_dir, ensure_file
+from quantfoot.data.veri_kesimi import VERI_BASLANGIC, min_tarih
 
 INTL_RESULTS_URL = "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
@@ -461,7 +462,7 @@ def sync_club_recent_results(
 def load_international_history(
     data_dir: Path | None = None,
     sync_through_date: str | None = None,
-    min_date: str = "2016-01-01",
+    min_date: str = VERI_BASLANGIC,
     refresh: bool = False,
 ) -> pd.DataFrame:
     """Load martj42 international results and sync recent completed ESPN matches up to today."""
@@ -471,6 +472,7 @@ def load_international_history(
     df = pd.read_csv(base_csv)
     df["date"] = pd.to_datetime(df["date"])
     df = df.dropna(subset=["date", "home_team", "away_team", "home_score", "away_score"]).copy()
+    df = df[df["date"] >= pd.Timestamp(min_tarih(min_date))]
     keep = [not espn_fixture_excluded({}, r.home_team, r.away_team, getattr(r, "tournament", None),
                                      senior_only=True) for r in df.itertuples(index=False)]
     df = df.loc[keep].copy()
@@ -533,7 +535,7 @@ def load_international_history(
                 df = pd.concat([df, pd.DataFrame(extra_rows)], ignore_index=True)
                 df = df.drop_duplicates(subset=["date", "home_team", "away_team"], keep="last")
 
-    df = df[df["date"] >= pd.Timestamp(min_date)].sort_values("date").reset_index(drop=True)
+    df = df[df["date"] >= pd.Timestamp(min_tarih(min_date))].sort_values("date").reset_index(drop=True)
     return df
 
 

@@ -1,6 +1,11 @@
 # data/arsiv — genişletilmiş maç arşivi (açık/izinli kaynaklar)
 
-`data/matches.csv` (Elo/form özellikli, 2000–bugün) ve `data/international_results.csv` (milli maçlar, 1872–bugün) **olduğu gibi kalır**.
+`data/matches.csv` (Elo/form özellikli) ve `data/international_results.csv` (milli maçlar) **olduğu gibi kalır**.
+
+**Veri başlangıcı 2020-01-01'dir** (sistem şartnamesi Faz 2): bu klasör dahil izlenen maç dosyalarında 2020 öncesi tarihli
+satır, başlangıç yılı 2020'den önce olan tarihsiz sezon satırı ve takımı belli olmayan maç tutulmaz. Kural
+`quantfoot.data.veri_kesimi`'ndedir; `scripts/veri_kesimi.py --kontrol` ve `tests/test_veri_kesimi.py` denetler. Silinen
+satırlar git geçmişindedir: kaynak commit ve sayımlar `data/veri_kesimi.json`'da.
 Bu klasör onlara **ek** bir arşivdir: aynı maç (±1 gün, normalize takım adı, aynı skor) o iki dosyada varsa buraya **alınmaz**
 (`ozet.json → tekrar_ayiklanan.dis_tekrar`). Model eğitimi bu dosyaları henüz kullanmaz; yalnız veri/araştırma amaçlıdır.
 

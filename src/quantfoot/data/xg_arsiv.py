@@ -29,6 +29,8 @@ import re
 import time
 from typing import Any, Iterable, NamedTuple
 
+from quantfoot.data.veri_kesimi import VERI_BASLANGIC, min_tarih, satir_tutulur
+
 ROOT = Path(__file__).resolve().parents[3]
 XG_FILE = ROOT / "data" / "xg" / "understat_maclar.csv.gz"
 FD_XG_FILE = ROOT / "data" / "xg" / "fd_xg_maclar.csv.gz"
@@ -37,7 +39,7 @@ UA = "QuantFoot/3.0 (kisisel futbol arastirmasi; github.com/ramazanardic/futbol-
 # Understat lig kodu -> data/matches.csv Division
 LEAGUES: dict[str, str] = {"EPL": "E0", "La_liga": "SP1", "Bundesliga": "D1", "Serie_A": "I1",
                            "Ligue_1": "F1", "RFPL": "RUS"}
-FIRST_SEASON = 2014
+FIRST_SEASON = int(VERI_BASLANGIC[:4])  # veri başlangıcı (2020); öncesi arşive yazılmaz
 FIELDS = ["tarih", "lig", "sezon", "us_id", "ev", "dep", "hg", "ag", "ev_xg", "dep_xg", "div", "ev_fd", "dep_fd"]
 FD_XG_FIELDS = ["tarih", "div", "sezon", "ev", "dep", "hg", "ag", "ev_xg", "dep_xg", "kaynak"]
 _BLOB = re.compile(r"var\s+(\w+)\s*=\s*JSON\.parse\('((?:[^'\\]|\\.)*)'\)")
@@ -265,9 +267,10 @@ def build_team_map(rows: list[dict], fd_rows: list[dict], *, league_divs: dict[s
 
 
 def load_fd_rows(path: Path | None = None, divisions: Iterable[str] = tuple(LEAGUES.values()),
-                 since: str = "2014-07-01") -> list[dict]:
+                 since: str = VERI_BASLANGIC) -> list[dict]:
     path = path or ROOT / "data" / "matches.csv"
     keep = set(divisions)
+    since = min_tarih(since)
     out = []
     with path.open(encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh):
@@ -341,7 +344,9 @@ def read_fd_xg(path: Path | None = None) -> list[dict]:
 def write_xg(rows: list[dict], path: Path | None = None) -> None:
     path = path or XG_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
-    rows = sorted(rows, key=lambda r: (r["tarih"], r["lig"], r["ev"]))
+    # Veri başlangıcı öncesi sezon/maç arşive yazılmaz (--hepsi eski sezonları çekse bile).
+    rows = sorted((r for r in rows if satir_tutulur(r.get("tarih"), r.get("sezon"))),
+                  key=lambda r: (r["tarih"], r["lig"], r["ev"]))
     # mtime=0: aynı içerik aynı bayt -> gereksiz commit yok
     with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
         import io
