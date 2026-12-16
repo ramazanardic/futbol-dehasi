@@ -5,7 +5,7 @@
 :root{font:16px/1.55 "Source Sans 3",system-ui,sans-serif;color:#152e27;background:#f3f5ee}body{margin:auto;max-width:980px;padding:25px}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.055em;margin:0}h2{margin:1.8em 0 .5em}header{border-bottom:2px solid #357d60;padding-bottom:1rem}label{display:inline-block;margin:0 1em .7em 0}select,input,button{font:inherit;padding:.3em .6em}button{cursor:pointer}section{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}th,td{padding:.6em;text-align:left;border-bottom:1px solid #dae1d7}th{background:#e0e9db}small{color:#415b52}
 </style>
 <header><small>Futbol Dehası</small><h1>Performans paneli</h1><p id="status" role="status">Kayıtlar yükleniyor…</p><button id="refresh">Yenile</button></header>
-<h2>Motorların 1X2 kör testi</h2><p>Aynı maçlarda ölçülür. Brier ve log-loss değerleri düştükçe tahmin iyileşir.</p>
+<h2>Motorların 1X2 kör testi</h2><p>Aynı maç ve karar penceresinde ölçülür. Brier ve log-loss değerleri düştükçe tahmin iyileşir.</p>
 <section><table><thead><tr><th>Motor</th><th>Maç</th><th>İsabet</th><th>Brier</th><th>Log-loss</th></tr></thead><tbody id="scores"></tbody></table></section>
 <h2>Nesine oran hareketleri</h2><label>Başlama günü (TSİ) <select id="day"></select></label><label>Takım veya pazar <input type="search" id="query"></label>
 <p id="count"></p><section><table><thead><tr><th>Maç</th><th>Pazar</th><th>İlk</th><th>Son</th><th>Değişim</th><th>Son kayıt (TSİ)</th></tr></thead><tbody id="changes"></tbody></table></section>

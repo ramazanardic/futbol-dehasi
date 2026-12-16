@@ -1006,23 +1006,18 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
                  f"(mevki bilgisi kullanılabilir {len(counts['ilk11_mevki'])} maç); "
                  f"Premier League FPL durum bilgisi {len(counts['fpl_durum'])} maç. "
                  "Ham gözlemler `mac_onu.jsonl` dosyalarında; tahmin başarısı sayımına dahil değil.\n\n")
+    from quantfoot.evaluation.performans_paneli import PAIR_MAX_GAP_MINUTES, PAIR_MIN_LEAD_MINUTES, comparison, movements
+
+    forecasts = prematch(t)
+    joined = join(t, s, [])
     pro = prematch(ledger.read_canonical("pro")[0])
-    keys = ("MS 1", "MS X", "MS 2")
-    pro_score, closing_score = Score(), Score()
-    for joined in join(t, s, []):
-        mid = joined.tahmin["id"]
-        if mid not in pro:
-            continue
-        pv = _vector(pro[mid].get("pro") or {}, keys)
-        cv = _vector(joined.tahmin.get("kapanis") or {}, keys)
-        k = _index(keys, joined.ft, joined.ht)
-        if pv and cv and k is not None:
-            pro_score.add(pv, k)
-            closing_score.add(cv, k)
-    head += f"Pro Motoru maç öncesi 1X2 kaydı: {len(pro)}. Sonuçlanan ortak maç: {pro_score.n}. "
-    if pro_score.n:
-        head += (f"Ortak maçlarda log-loss (Pro / Kapanış): {pro_score.row()['logloss']:.4f} / "
-                 f"{closing_score.row()['logloss']:.4f}.")
+    same_window = comparison(joined, pro)
+    pair_pro, pair_closing = same_window["Pro"], same_window["Kapanış"]
+    head += (f"Pro Motoru maç öncesi 1X2 kaydı: {len(pro)}. "
+             f"Aynı karar penceresinde sonuçlanan ortak maç: {pair_pro['n']}. ")
+    if pair_pro["n"]:
+        head += (f"Ortak maçlarda log-loss (Pro / Kapanış): {pair_pro['logloss']:.4f} / "
+                 f"{pair_closing['logloss']:.4f}.")
     head += "\n\n"
     shadow = prematch(ledger.read_canonical("pro_golge")[0])
     if shadow:
@@ -1033,21 +1028,21 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
         head += (f"**Pro ek lig deneyi:** {len(shadow)} zaman damgalı kayıt ({names}). "
                  "Yalnız önceki skorlar; ana performansa ve seçimlere dahil değildir. "
                  "Ham kayıt: `pro_golge.jsonl`.\n\n")
-    from quantfoot.evaluation.performans_paneli import comparison, movements
-
-    forecasts = prematch(t)
-    joined = join(t, s, [])
     latest = max((utc(r["kayit_utc"]) for r in c if r.get("kayit_utc")), default=None)
     panel = {"son_calisma": iso(latest) if latest else None, "kayit": len(forecasts), "sonuc": len(joined),
-             "motorlar": comparison(joined, pro), "hareketler": movements(nes, forecasts)}
+             "motorlar": same_window, "hareketler": movements(nes, forecasts),
+             "motor_karsilastirma": {"pazar": "1X2", "en_az_mac_onu_dk": PAIR_MIN_LEAD_MINUTES,
+                                    "en_cok_kayit_farki_dk": PAIR_MAX_GAP_MINUTES}}
     _write(out_dir / "panel.json", json.dumps(panel, ensure_ascii=False, separators=(",", ":")) + "\n")
     head += ("[Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · "
              "[Motor ve oran paneli](PANEL.md)\n\n")
     lines = ["# Motor ve oran paneli", "", "[Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.", "", f"Son kayıt turu (UTC) {panel['son_calisma'] or 'bilinmiyor'}.",
              f"Maç öncesi tahmin {len(forecasts)}, doğrulanmış sonuç {len(joined)}.", "",
-             "## Aynı maçlarda 1X2 kör testi", "",
-             "Karışım iki motora eşit ağırlıkla başlar. Bir maç için yalnız tahmin anından önce deftere giren "
-             "sonuçlara göre ağırlık öğrenir. Brier ve log-loss düştükçe olasılık tahmini iyileşir.", "",
+             "## Aynı karar penceresinde 1X2 kör testi", "",
+             f"Her iki tahmin de maçtan en az {PAIR_MIN_LEAD_MINUTES} dakika önce ve en fazla "
+             f"{PAIR_MAX_GAP_MINUTES} dakika arayla kaydedilmiş olmalı. Arşivlenmiş Pro tahmini yalnız 1X2 sunar.",
+             "Öğrenen karışım eşit ağırlıkla, Log-Pool Kapanış ile başlar. İkisi de ağırlığı yalnız karar anından "
+             "önce bilinen sonuçlardan öğrenir. Brier ve log-loss düştükçe olasılık tahmini iyileşir.", "",
              "| Motor | Maç | İsabet | Brier | Log-loss |", "|---|---:|---:|---:|---:|"]
     for name, v in panel["motorlar"].items():
         if v["n"]:

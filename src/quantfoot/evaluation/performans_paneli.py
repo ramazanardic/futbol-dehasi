@@ -1,4 +1,5 @@
 """Shared-fixture forward comparison and first-to-last observed Nesine movements."""
+import datetime as dt
 import math
 from heapq import heappop, heappush
 
@@ -8,24 +9,53 @@ from quantfoot.models.consensus_engine import WalkForwardLogPool
 KEYS = ("MS 1", "MS X", "MS 2")
 
 
+PAIR_MIN_LEAD_MINUTES = 60
+PAIR_MAX_GAP_MINUTES = 5
+
+
+def _pair_decision(a, b):
+    from quantfoot.data.fixture_time import fixture_time
+
+    ko = fixture_time(a.get("kickoff_utc"))
+    first, other = fixture_time(a.get("kayit_utc")), fixture_time(b.get("kayit_utc"))
+    if ko is None or first is None or other is None or ko != fixture_time(b.get("kickoff_utc")):
+        return None
+    decision = max(first, other)
+    if not (abs(first - other) <= dt.timedelta(minutes=PAIR_MAX_GAP_MINUTES)
+            and decision <= ko - dt.timedelta(minutes=PAIR_MIN_LEAD_MINUTES)):
+        return None
+    for row, recorded in ((a, first), (b, other)):
+        for key in ("fetched_utc", "ou25_fetched_utc"):
+            if row.get(key) is not None:
+                observed = fixture_time(row[key])
+                if observed is None or observed > recorded:
+                    return None
+    return decision
+
+
+def _valid_vector(row, field):
+    values = row.get(field) or {}
+    if not isinstance(values, dict) or not all(
+        type(values.get(key)) in (int, float) and math.isfinite(values[key]) and 0 <= values[key] <= 1
+        for key in KEYS
+    ):
+        return None
+    return ik._vector(values, KEYS)
+
+
 def comparison(joined, pro):
-    """Learn the Pro/closing mix by log loss, updating only after a result was recorded."""
+    """Compare archived 1X2 forecasts under a shared decision window; train on available results."""
     events = []
     for j in joined:
         t = j.tahmin
         p = pro.get(t["id"])
-        if not p or ik.utc(p["kickoff_utc"]) != ik.utc(t["kickoff_utc"]):
+        if not p or (decision := _pair_decision(t, p)) is None:
             continue
-        a = ik._vector(p.get("pro") or {}, KEYS)
-        b = ik._vector(t.get("kapanis") or {}, KEYS)
+        a = _valid_vector(p, "pro")
+        b = _valid_vector(t, "kapanis")
         k = ik._index(KEYS, j.ft, j.ht)
-        try:
-            decision = max(ik.utc(t["kayit_utc"]), ik.utc(p["kayit_utc"]))
-            kickoff = ik.utc(t["kickoff_utc"])
-            known = ik.result_known_at(j.sonuc, kickoff=kickoff)
-        except (KeyError, ValueError, TypeError):
-            continue
-        if a and b and k is not None and known is not None and decision < kickoff:
+        known = ik.result_known_at(j.sonuc, kickoff=ik.utc(t["kickoff_utc"]))
+        if a and b and k is not None and known is not None:
             events.append((decision, t["id"], known, a, b, k))
     scores = {key: ik.Score() for key in ("Pro", "Kapanış", "Öğrenen karışım", "Log-Pool karışım")}
     wf_lp = WalkForwardLogPool(min_samples=20, kappa=150.0, max_pro_weight=0.35)

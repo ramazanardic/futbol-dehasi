@@ -4,9 +4,9 @@ from quantfoot.evaluation.performans_paneli import KEYS, comparison, movements
 
 def test_training_uses_only_results_known_before_prediction():
     joined, pro = [], {}
-    for mid, hour in [('a', '10'), ('b', '14')]:
-        ko = f'2026-12-11T{hour}:30:00Z'
-        t = {'id': mid, 'kayit_utc': ko.replace(':30', ':00'), 'kickoff_utc': ko,
+    for mid, hour in [('a', 10), ('b', 14)]:
+        ko = f'2026-12-11T{hour + 2:02}:30:00Z'
+        t = {'id': mid, 'kayit_utc': f'2026-12-11T{hour:02}:00:00Z', 'kickoff_utc': ko,
              'kapanis': dict(zip(KEYS, [.6, .2, .2]))}
         pro[mid] = {**t, 'pro': dict(zip(KEYS, [.2, .4, .4]))}
         joined.append(ik.Joined(t, {'ft': [1, 0], 'kayit_utc': '2026-12-11T18:00:00Z'}, None))
@@ -32,3 +32,27 @@ def test_movements_uses_board_observation_and_same_fixture():
            'bulten_kickoff_utc': '2026-12-11T19:15:00Z', 'oranlar': {'MS X': 4.0}}
     [change] = movements([first, last, bad], {'a': t})
     assert change['son'] == 3.0 and change['son_utc'] == '2026-12-11T18:00:00+00:00'
+
+
+def _paired_forecasts():
+    t = {'id': 'fixture', 'kickoff_utc': '2026-12-11T19:00:00Z', 'kayit_utc': '2026-12-11T17:00:00Z',
+         'fetched_utc': '2026-12-11T16:58:00Z', 'kapanis': dict(zip(KEYS, [.6, .2, .2]))}
+    p = {**t, 'kayit_utc': '2026-12-11T17:04:00Z', 'pro': dict(zip(KEYS, [.2, .4, .4]))}
+    j = ik.Joined(t, {'ft': [1, 0], 'kayit_utc': '2026-12-11T22:00:00Z'}, None)
+    return j, p
+
+
+def test_paired_motor_comparison_does_not_accept_different_decision_windows():
+    j, p = _paired_forecasts()
+    assert comparison([j], {'fixture': p})['Pro']['n'] == 1
+    delayed = {**p, 'kayit_utc': '2026-12-11T17:55:00Z'}
+    assert all(v['n'] == 0 for v in comparison([j], {'fixture': delayed}).values())
+
+
+def test_paired_motor_comparison_respects_fixed_lead_and_input_times():
+    j, p = _paired_forecasts()
+    later = ik.Joined({**j.tahmin, 'kayit_utc': '2026-12-11T18:36:00Z'}, j.sonuc, None)
+    p2 = {**p, 'kayit_utc': '2026-12-11T18:37:00Z'}
+    assert not comparison([later], {'fixture': p2})['Kapanış']['n']
+    future = ik.Joined({**j.tahmin, 'ou25_fetched_utc': '2026-12-11T17:01:00Z'}, j.sonuc, None)
+    assert not comparison([future], {'fixture': p})['Kapanış']['n']

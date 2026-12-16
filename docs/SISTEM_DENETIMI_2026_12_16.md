@@ -168,3 +168,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Aynı ESPN olay kimliği 10 maçlık pencereye bir kez girer. Saat, takım sırası veya bitiş durumu çelişen kopyalar dışarıda kalır. İptal, devam, yalnız genel `completed` etiketi veya gözlemden 90 dakika bile önce başlamamış maç, geçmiş kadro örneği değildir. Son koşul olası çakışmayı eler, kesin bitiş saati üretmez.
 - Maç özeti doğru olay kimliğini, fikstür saatini, tamamlanmış durumu ve beklenen sıralı takım kimliklerini doğrulamalı. Geçmiş önbellekte bunlar yoksa yeniden kaynak okunur; eski dosya tek başına kanıt sayılmaz. Girdi kesiti güncel ilk 11'in gözlem anından geriye bakar.
 - Tek ESPN maçının beş tekrarından eski kod 5, yeni kod 1 örnek çıkarıyor; böylece en az 5 farklı geçmiş maç koşulu sağlanmıyor. Bu ağsız karşı örnektir; canlı veri kapsamı veya başarı artışı iddiası değildir.
+
+### Tur 25 — Pro ve Kapanış için aynı karar penceresi
+
+- Ortak 1X2 raporu aynı maç saatini, iki kaydın da başlama saatinden en az 60 dakika önce yazılmasını ve kayıtlar arasında en fazla 5 dakika olmasını şart koşar. Bir tahmin girdisi kendi kayıt saatinden sonraysa çift elenir. Öğrenen karışımlar yalnız o çiftin karar anından önce öğrenilmiş sonuçları kullanır. Genel rapor ve panel aynı hesaplamayı paylaşır; bu kısıtlar canlı motorları veya seçim eşiklerini değiştirmez.
+- Sabit `089db2c` arşivinde önce 168 ortak maçta Pro 90, Kapanış 91 doğru (log-loss 0,9793 / 0,9527). Eşit pencereye giren 66 maçta Pro 40, Kapanış 35 doğru (0,9119 / 0,9233); aynı 66 maçta öğrenen lineer 37, Log-Pool 35 doğru. Bu farklı bir örneklem, model iyileştirmesi veya genel üstünlük kanıtı değildir.
+- Arşivdeki standart Pro tahmini yalnız 1X2 içerir. Başka pazarlar için aynı kararı iki motordan dondurulmuş olarak kaydetmeden bu tablonun sonuçları genellenmez.
