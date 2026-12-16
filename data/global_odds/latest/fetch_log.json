@@ -1,51 +1,45 @@
 {
- "started_utc": "2026-12-16T11:11:17+00:00",
+ "started_utc": "2026-12-16T11:41:17+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 37,
-  "smarkets_markets": 2769,
-  "smarkets_contracts": 3334,
-  "smarkets_markets_illiquid": 758,
-  "smarkets_references": 28,
+  "smarkets_markets": 2789,
+  "smarkets_contracts": 3285,
+  "smarkets_markets_illiquid": 738,
+  "smarkets_references": 27,
   "matchbook_events": 171,
   "matchbook_references": 30,
   "polymarket_events": 1008,
   "polymarket_references": 0,
   "references_total": 319,
-  "usable_refreshed": 58
+  "usable_refreshed": 57
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-12T14:14:17.228253Z",
-   "description": null,
+   "created": "2026-12-14T12:00:00.611866Z",
+   "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/india-super-league/2026/12/16/11-30/chennaiyin-fc-vs-inter-kashi",
+   "full_slug": "/sport/football/asean-club-championship/2026/12/16/12-00/borneo-fc-samarinda-vs-ratchaburi",
    "hidden": false,
-   "id": "45498790",
+   "id": "45501792",
    "inplay_enabled": true,
-   "modified": "2026-12-16T10:39:41.040433Z",
-   "name": "Chennaiyin FC vs Inter Kashi",
-   "parent_id": "35233207",
+   "modified": "2026-12-16T11:13:13.817183Z",
+   "name": "Borneo FC Samarinda vs Ratchaburi",
+   "parent_id": "45448564",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "CHE vs. INT",
-   "slug": "chennaiyin-fc-vs-inter-kashi",
-   "special_rules": null,
+   "short_name": "BOR vs. RAT",
+   "slug": "borneo-fc-samarinda-vs-ratchaburi",
+   "special_rules": "",
    "start_date": "2026-12-16",
-   "start_datetime": "2026-12-16T11:30:00Z",
+   "start_datetime": "2026-12-16T12:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "city": "India",
-    "country_code": "IND",
-    "country_name": "India",
-    "latitude": 13.0855,
-    "longitude": 80.2717,
-    "name": "J. N Stadium",
     "neutral": false
    }
   },
@@ -60,21 +54,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-07T11:08:33.361Z",
+   "created": "2026-10-29T07:56:24.239Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45488963",
+   "event_id": "45409246",
    "hidden": false,
-   "id": "184088950",
+   "id": "174559017",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-07T11:08:49.435Z",
+   "modified": "2026-12-09T23:03:50.160Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -96,109 +90,113 @@
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 37,
    "DOUBLE_CHANCE | Double chance": 37,
    "WINNER_DNB | Draw No Bet": 37,
-   "SCORE_RANGE | Goal range": 35,
-   "EXACT_GOALS | Exact goals": 35,
-   "ODD_EVEN | Odd or even score": 35,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 31,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 26,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 25,
-   "HALF_FULL | Half-time/full-time": 24,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 24,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 24,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 24,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 24,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 24,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 24,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 24,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 24,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 24,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 24,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 24,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 24,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 24,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 24,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 24,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 24,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 24,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 23,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 23,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 21,
-   "TO_QUALIFY | To qualify": 18,
+   "SCORE_RANGE | Goal range": 34,
+   "EXACT_GOALS | Exact goals": 34,
+   "ODD_EVEN | Odd or even score": 34,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 32,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 24,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 23,
+   "HALF_FULL | Half-time/full-time": 23,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 23,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 23,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 23,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 23,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 23,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 23,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 23,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 23,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 23,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 23,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 23,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 23,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 23,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 23,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 23,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 22,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 22,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 20,
+   "TO_QUALIFY | To qualify": 19,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 7,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 6,
+   "FIRST_GOALSCORER | First goalscorer": 6,
+   "LAST_GOALSCORER | Last goalscorer": 6,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 6,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 6,
+   "WIN_MARGIN | Winning margin": 6,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 6,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 6,
+   "LAST_TEAM_TO_SCORE | Last team to score": 6,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 6,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 6,
    "METHOD_OF_QUALIFICATION | Method of qualification": 6,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 6,
-   "ANYTIME_GOALSCORER | Anytime goalscorer": 5,
-   "FIRST_GOALSCORER | First goalscorer": 5,
-   "LAST_GOALSCORER | Last goalscorer": 5,
-   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 5,
-   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 5,
-   "WIN_MARGIN | Winning margin": 5,
-   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 5,
-   "WHICH_TEAM_TO_SCORE | Which team to score": 5,
-   "LAST_TEAM_TO_SCORE | Last team to score": 5,
-   "NEXT_TEAM_TO_SCORE | Team to score first goal": 5,
-   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 5,
-   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 4,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 4,
-   "GAME_TO_GO_OVERTIME | Will there be Extra Time": 4,
-   "GAME_TO_GO_PENALTIES | Will there be a Penalty Shootout": 4
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 5,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 5,
+   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 5,
+   "CARDS_WINNER_THREE_WAY | Most cards": 5
   },
   "smarkets_contract": {
-   "competitor_id": 198185,
+   "competitor_id": 186536,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-07T11:08:33.392Z",
+   "created": "2026-10-29T07:56:24.269Z",
    "display_order": 0,
    "hidden": false,
-   "id": "506815862",
+   "id": "481611563",
    "info": {},
-   "market_id": "184088950",
-   "modified": "2026-12-07T11:08:33.392Z",
-   "name": "Atromitos Athens",
+   "market_id": "174559017",
+   "modified": "2026-10-29T07:56:24.269Z",
+   "name": "Crystal Palace",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "506815862": {
+   "481611563": {
     "bids": [
      {
-      "price": 1163,
-      "quantity": 695792
+      "price": 4762,
+      "quantity": 4972082
      },
      {
-      "price": 1136,
-      "quantity": 17364273
+      "price": 4717,
+      "quantity": 31837321
      },
      {
-      "price": 1111,
-      "quantity": 5259700
+      "price": 4673,
+      "quantity": 2139953
      },
      {
-      "price": 1064,
-      "quantity": 9398496
+      "price": 4587,
+      "quantity": 13302300
+     },
+     {
+      "price": 4545,
+      "quantity": 10020600
      }
     ],
     "offers": [
      {
-      "price": 1250,
-      "quantity": 5513868
+      "price": 4808,
+      "quantity": 13757400
      },
      {
-      "price": 1282,
-      "quantity": 285011
+      "price": 4854,
+      "quantity": 21587104
      },
      {
-      "price": 1316,
-      "quantity": 2303086
+      "price": 4902,
+      "quantity": 13819800
      },
      {
-      "price": 1351,
-      "quantity": 1156203
+      "price": 5000,
+      "quantity": 200000
      },
      {
-      "price": 1389,
-      "quantity": 3303600
+      "price": 5128,
+      "quantity": 351014
      }
     ]
    }
@@ -1015,7 +1013,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 458,
+   "handicap | Handicap": 455,
    "total | Total": 236,
    "total | 1st Half Total": 90,
    "one_x_two | Match Odds": 30,
@@ -1024,15 +1022,17 @@
    "other | Draw No Bet": 30,
    "other | Double Chance": 30,
    "other | Half-time Result": 24,
-   "to_qualify | To Qualify": 8,
-   "other | Match Result and Total Goals": 8,
-   "half_time_full_time | Half Time/Full Time": 7,
+   "other | Match Result and Total Goals": 10,
+   "to_qualify | To Qualify": 9,
+   "half_time_full_time | Half Time/Full Time": 8,
    "other | Half Time Result": 6,
-   "other | Odd or Even Total": 4,
-   "other | Match Result and Both Teams To Score": 4
+   "other | Odd or Even Total": 5,
+   "other | Match Result and Both Teams To Score": 5,
+   "total | Away Team Total Goals": 3,
+   "total | Home Team Total Goals": 3
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T11:11:42+00:00",
+ "finished_utc": "2026-12-16T11:41:41+00:00",
  "refresh_status": "published"
 }
