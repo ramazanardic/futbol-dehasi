@@ -28,6 +28,10 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `fetch_global_odds.py`: keskin global fiyatlar → `data/global_odds/latest/` (`global-odds` işi).
 - `polymarket_takip.py`: maç önü Polymarket fiyatlarını listeler; `--steam` ve `--oi` ile fiyat hareketi ve açık pozisyonu sorgular. `--kaydet` isteğe bağlı gölge kayıt oluşturur; emir vermez.
 - `polymarket_alarm.py`: bağımsız Polymarket para akışı alarmı. `--tek --dry-run` ile Telegram göndermeden tek tur denenebilir.
+- `poly_para_akisi.py`: Polymarket fiyat/hacim izleme ve koşullu Kalshi karşılaştırması. Çift borsa etiketi yalnız aynı tekil pazar ve doğrulanabilir ortak başlama saatiyle verilir. CLV yalnız maç öncesi son 15 dakikada gözlenen fiyatı kullanır; eksik fiyat sonuç sayılmaz. `--kuru` dosya yazmaz, Telegram göndermez; işlem emri yoktur.
+- `kalshi_tarama.py`: Kalshi futbol fiyatı kaydı; günlük iş akışında Telegram tetiklemez.
+- `gunluk_elo_xg.py`: ClubElo güncellemesi ve isteğe bağlı Understat; `--understat-atla` ayrı xG işini tekrarlamaz.
+- `avrupa_eksik_hakem.py`: ESPN üzerinden Avrupa kadro eksiği ve hakem kart kayıtlarını toplar.
 - `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir (bir gün, ABD'deki son maçları bitince, ertesi gün 09:00 UTC'den sonra okunur); Tahminler bu yerel Elo'yu kullanır.
 - `ilk11_guncelle.py`: kesin ilk 11 açıklanınca eksik düzenli oyuncular ve güncel tahmin → `data/ileri_kayit/*/kadro.jsonl` (`ilk11-guncelle` işi; bakılacak maç varken `oran-tazele` döngüsü 15 dakikada bir başlatır, `--bekleyen`; yerelde `--dongu 10 --git-pull`).
 - `cron_yedek.py`: GitHub cron'u başlatmayan seyrek işlerin yedeği; `global-odds` 6 saattir tam çekim yapmadıysa (`references.json` `full_utc`; hafif çalıştırmalar sayılmaz), `xg-guncelle` 26 saattir çalışmadıysa, `haftalik-karne` pazartesi 02:30 UTC'den beri çalışmadıysa başlatır (`oran-tazele` döngüsünden saatte bir).
