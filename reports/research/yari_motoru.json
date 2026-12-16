@@ -8,128 +8,117 @@
   2024,
   2025
  ],
+ "gol_tablosu_kalibrasyonu": "canli_kg_katsayisi_kullanilmadi",
  "pazarlar": {
   "iyms": {
    "ad": "İY/MS (9)",
    "log_loss": {
-    "bagimsiz": 1.88394,
-    "yari_motoru": 1.88244,
-    "eski_motor": 1.88251
+    "bagimsiz": 1.88438,
+    "yari_motoru": 1.88256
    },
    "yari_motoru_eksi_bagimsiz": [
-    -0.0015,
-    -0.00199,
-    -0.001
-   ],
-   "yari_motoru_eksi_eski": [
-    -7e-05,
-    -0.00054,
-    0.00038
+    -0.00182,
+    -0.00229,
+    -0.00132
    ],
    "hucreler": {
     "İY/MS 1/1": {
-     "tahmin": 0.2568,
+     "tahmin": 0.2581,
      "gercek": 0.2558,
-     "bagimsiz": 0.263
+     "bagimsiz": 0.2647
     },
     "İY/MS 1/0": {
-     "tahmin": 0.0528,
+     "tahmin": 0.0521,
      "gercek": 0.0541,
-     "bagimsiz": 0.0485
+     "bagimsiz": 0.0479
     },
     "İY/MS 1/2": {
-     "tahmin": 0.0226,
+     "tahmin": 0.0219,
      "gercek": 0.0232,
-     "bagimsiz": 0.0181
+     "bagimsiz": 0.0178
     },
     "İY/MS 0/1": {
-     "tahmin": 0.1493,
+     "tahmin": 0.1485,
      "gercek": 0.1454,
-     "bagimsiz": 0.1464
+     "bagimsiz": 0.1452
     },
     "İY/MS 0/0": {
-     "tahmin": 0.1546,
+     "tahmin": 0.1557,
      "gercek": 0.1555,
-     "bagimsiz": 0.1605
+     "bagimsiz": 0.1617
     },
     "İY/MS 0/2": {
-     "tahmin": 0.1106,
+     "tahmin": 0.1103,
      "gercek": 0.1099,
-     "bagimsiz": 0.1111
+     "bagimsiz": 0.1105
     },
     "İY/MS 2/1": {
-     "tahmin": 0.0263,
+     "tahmin": 0.0257,
      "gercek": 0.0266,
-     "bagimsiz": 0.0229
+     "bagimsiz": 0.0224
     },
     "İY/MS 2/0": {
-     "tahmin": 0.0501,
+     "tahmin": 0.0497,
      "gercek": 0.0521,
-     "bagimsiz": 0.0485
+     "bagimsiz": 0.0479
     },
     "İY/MS 2/2": {
-     "tahmin": 0.177,
+     "tahmin": 0.1779,
      "gercek": 0.1773,
-     "bagimsiz": 0.181
+     "bagimsiz": 0.1819
     }
    }
   },
   "iy_skor": {
    "ad": "İY skoru (0-0..2-2 + diğer)",
    "log_loss": {
-    "bagimsiz": 1.89725,
-    "yari_motoru": 1.897,
-    "eski_motor": 1.89732
+    "bagimsiz": 1.89748,
+    "yari_motoru": 1.89703
    },
    "yari_motoru_eksi_bagimsiz": [
-    -0.00025,
-    -0.00069,
-    0.00017
-   ],
-   "yari_motoru_eksi_eski": [
-    -0.00033,
-    -0.0009,
-    0.00015
+    -0.00045,
+    -0.00089,
+    1e-05
    ],
    "hucreler": {
     "0-0": {
-     "tahmin": 0.3012,
+     "tahmin": 0.3031,
      "gercek": 0.2991
     },
     "0-1": {
-     "tahmin": 0.165,
+     "tahmin": 0.1647,
      "gercek": 0.1628
     },
     "0-2": {
-     "tahmin": 0.0444,
+     "tahmin": 0.0448,
      "gercek": 0.046
     },
     "1-0": {
-     "tahmin": 0.204,
+     "tahmin": 0.2034,
      "gercek": 0.2033
     },
     "1-1": {
-     "tahmin": 0.1046,
+     "tahmin": 0.1029,
      "gercek": 0.1029
     },
     "1-2": {
-     "tahmin": 0.0269,
+     "tahmin": 0.0266,
      "gercek": 0.0288
     },
     "2-0": {
-     "tahmin": 0.0665,
+     "tahmin": 0.0674,
      "gercek": 0.0664
     },
     "2-1": {
-     "tahmin": 0.0327,
+     "tahmin": 0.0322,
      "gercek": 0.0337
     },
     "2-2": {
-     "tahmin": 0.0083,
+     "tahmin": 0.0082,
      "gercek": 0.0086
     },
     "Diğer": {
-     "tahmin": 0.0464,
+     "tahmin": 0.0467,
      "gercek": 0.0485
     }
    }
@@ -137,59 +126,53 @@
   "2y_skor": {
    "ad": "2. yarı skoru",
    "log_loss": {
-    "bagimsiz": 2.0486,
-    "yari_motoru": 2.04745,
-    "eski_motor": 2.04855
+    "bagimsiz": 2.04878,
+    "yari_motoru": 2.0476
    },
    "yari_motoru_eksi_bagimsiz": [
-    -0.00115,
+    -0.00118,
     -0.00157,
-    -0.00073
-   ],
-   "yari_motoru_eksi_eski": [
-    -0.0011,
-    -0.00155,
-    -0.00064
+    -0.00075
    ],
    "hucreler": {
     "0-0": {
-     "tahmin": 0.221,
+     "tahmin": 0.2231,
      "gercek": 0.2193
     },
     "0-1": {
-     "tahmin": 0.1517,
+     "tahmin": 0.1512,
      "gercek": 0.1534
     },
     "0-2": {
-     "tahmin": 0.0568,
+     "tahmin": 0.0572,
      "gercek": 0.0581
     },
     "1-0": {
-     "tahmin": 0.1865,
+     "tahmin": 0.1862,
      "gercek": 0.1861
     },
     "1-1": {
-     "tahmin": 0.1177,
+     "tahmin": 0.116,
      "gercek": 0.1192
     },
     "1-2": {
-     "tahmin": 0.0388,
+     "tahmin": 0.0384,
      "gercek": 0.0389
     },
     "2-0": {
-     "tahmin": 0.0808,
+     "tahmin": 0.0817,
      "gercek": 0.0816
     },
     "2-1": {
-     "tahmin": 0.0476,
+     "tahmin": 0.0469,
      "gercek": 0.0472
     },
     "2-2": {
-     "tahmin": 0.0145,
+     "tahmin": 0.0143,
      "gercek": 0.0142
     },
     "Diğer": {
-     "tahmin": 0.0847,
+     "tahmin": 0.0851,
      "gercek": 0.0821
     }
    }
@@ -197,48 +180,42 @@
   "iki_yari_kg": {
    "ad": "İki yarıda KG Var",
    "log_loss": {
-    "bagimsiz": 0.19867,
-    "yari_motoru": 0.19864,
-    "eski_motor": 0.19864
+    "bagimsiz": 0.1987,
+    "yari_motoru": 0.1987
    },
    "yari_motoru_eksi_bagimsiz": [
-    -3e-05,
-    -7e-05,
-    1e-05
-   ],
-   "yari_motoru_eksi_eski": [
-    -0.0,
-    -5e-05,
+    0.0,
+    -4e-05,
     5e-05
    ],
    "ortalama": {
-    "tahmin": 0.0493,
+    "tahmin": 0.0485,
     "gercek": 0.0507
    },
    "kalibrasyon_5_dilim": [
     {
-     "tahmin": 0.0294,
+     "tahmin": 0.0289,
      "gercek": 0.0337,
      "n": 8399
     },
     {
-     "tahmin": 0.0393,
-     "gercek": 0.0425,
+     "tahmin": 0.0388,
+     "gercek": 0.0435,
      "n": 8399
     },
     {
-     "tahmin": 0.047,
-     "gercek": 0.0488,
+     "tahmin": 0.0463,
+     "gercek": 0.048,
      "n": 8399
     },
     {
-     "tahmin": 0.0561,
+     "tahmin": 0.0552,
      "gercek": 0.0543,
      "n": 8399
     },
     {
-     "tahmin": 0.0745,
-     "gercek": 0.0744,
+     "tahmin": 0.0732,
+     "gercek": 0.0743,
      "n": 8399
     }
    ]
@@ -246,48 +223,42 @@
   "5.5_ust": {
    "ad": "5.5 Üst",
    "log_loss": {
-    "bagimsiz": 0.20495,
-    "yari_motoru": 0.20471,
-    "eski_motor": 0.2053
+    "bagimsiz": 0.20496,
+    "yari_motoru": 0.20475
    },
    "yari_motoru_eksi_bagimsiz": [
-    -0.00024,
-    -0.00047,
-    -3e-05
-   ],
-   "yari_motoru_eksi_eski": [
-    -0.00059,
-    -0.00092,
-    -0.00029
+    -0.00021,
+    -0.0005,
+    8e-05
    ],
    "ortalama": {
-    "tahmin": 0.0553,
+    "tahmin": 0.0536,
     "gercek": 0.0553
    },
    "kalibrasyon_5_dilim": [
     {
-     "tahmin": 0.0242,
-     "gercek": 0.021,
+     "tahmin": 0.0235,
+     "gercek": 0.0212,
      "n": 8399
     },
     {
-     "tahmin": 0.0366,
-     "gercek": 0.036,
+     "tahmin": 0.0355,
+     "gercek": 0.0356,
      "n": 8399
     },
     {
-     "tahmin": 0.0484,
-     "gercek": 0.0493,
+     "tahmin": 0.0468,
+     "gercek": 0.0494,
      "n": 8399
     },
     {
-     "tahmin": 0.0639,
-     "gercek": 0.0618,
+     "tahmin": 0.0618,
+     "gercek": 0.062,
      "n": 8399
     },
     {
-     "tahmin": 0.1036,
-     "gercek": 0.1083,
+     "tahmin": 0.1003,
+     "gercek": 0.1081,
      "n": 8399
     }
    ]
@@ -298,48 +269,48 @@
    "secim": "2/1 (ev favori)",
    "favori_farki": "0.0-0.2",
    "n": 11835,
-   "yari_motoru": 0.0259,
-   "bagimsiz": 0.0228,
+   "yari_motoru": 0.0254,
+   "bagimsiz": 0.0224,
    "gercek": 0.0253
   },
   {
    "secim": "2/1 (ev favori)",
    "favori_farki": "0.2-0.4",
    "n": 9426,
-   "yari_motoru": 0.0306,
-   "bagimsiz": 0.0266,
+   "yari_motoru": 0.0299,
+   "bagimsiz": 0.026,
    "gercek": 0.0295
   },
   {
    "secim": "2/1 (ev favori)",
    "favori_farki": "0.4-1.0",
    "n": 7299,
-   "yari_motoru": 0.0353,
-   "bagimsiz": 0.0303,
+   "yari_motoru": 0.0342,
+   "bagimsiz": 0.0293,
    "gercek": 0.0359
   },
   {
    "secim": "1/2 (dep favori)",
    "favori_farki": "0.0-0.2",
    "n": 7689,
-   "yari_motoru": 0.0287,
-   "bagimsiz": 0.0231,
+   "yari_motoru": 0.0279,
+   "bagimsiz": 0.0228,
    "gercek": 0.031
   },
   {
    "secim": "1/2 (dep favori)",
    "favori_farki": "0.2-0.4",
    "n": 3504,
-   "yari_motoru": 0.0347,
-   "bagimsiz": 0.0279,
+   "yari_motoru": 0.0337,
+   "bagimsiz": 0.0274,
    "gercek": 0.0351
   },
   {
    "secim": "1/2 (dep favori)",
    "favori_farki": "0.4-1.0",
    "n": 2307,
-   "yari_motoru": 0.0395,
-   "bagimsiz": 0.0317,
+   "yari_motoru": 0.0381,
+   "bagimsiz": 0.0308,
    "gercek": 0.0377
   }
  ]

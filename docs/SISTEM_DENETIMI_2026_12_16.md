@@ -33,5 +33,10 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 
 - İleri piyasa kıyası artık saklanan model ve bülten başlama saatleri birbirini tutmadığında satırı doğrulanmış saymaz. Kıyas anı, satırın yazılma anından sonra da olamaz. 13:27 TSİ depo kesitinde ayrı kaynak saati çelişen ve daha önce taze sayılmış satır bulunmadı; fakat kronoloji kontrolü ortak sonuç kümelerini MS'de 389'dan 349'a, 2,5 golde 348'den 322'ye indirdi. Bu isabet artışı/azalışı değil, daha sıkı örneklem tanımıdır. Kimlik bağlama toleransları değiştirilmedi.
 - Kapanış MS ve 2,5 gol fiyatlarını kendi kayıt saatleriyle saklar. Tek bir kapanış nesnesinde durmaları aynı gözlem oldukları anlamına gelmez.
-- Yarı Motoru ve skor geçmiş testleri, gol tablolarını varsayılan olarak 2019–2025 verisinden öğrenilmiş canlı KG katsayısıyla kuruyordu. Artık bu katsayı iki geçmiş testte kapalı; sezon başına geçmişten öğrenilen Yarı parametreleri ve 2019–2022'den öğrenilen türetilmiş gol fiyatı korunuyor. Yarı Motoru'nun canlı parametre üretimi ile canlı tahmin değişmedi. Bu değişiklikten önceki yayımlanmış araştırma skorları tekrar hesaplanana kadar temiz dönem dışı kıyas diye kullanılmamalı.
+- Yarı Motoru ve skor geçmiş testleri, gol tablolarını varsayılan olarak 2019–2025 verisinden öğrenilmiş canlı KG katsayısıyla kuruyordu. Artık bu katsayı iki geçmiş testte kapalı; sezon başına geçmişten öğrenilen Yarı parametreleri ve 2019–2022'den öğrenilen türetilmiş gol fiyatı korunuyor. Yarı Motoru'nun canlı parametre üretimi ile canlı tahmin değişmedi. Araştırma raporları yeni ayarla tekrar üretildi.
 - Geçerli oranlara uygulanan yöntem değişmedi. Tekil Power marj düzeltmesindeki sayısal olmayan, sonlu olmayan veya 1 ve altı ondalık oranlar reddediliyor.
+
+### Geçmiş raporların tekrarı
+
+- Örneklem değişmedi: skor ölçümü 18.381, Yarı Motoru 41.995 maç. İki JSON raporu da canlı KG katsayısının kullanılmadığını açıkça kaydediyor.
+- Fiyatlı skor tablosunun log-loss değeri 2,8687 → 2,8688. Yarı Motoru, İY/MS ölçümünde bağımsız referansa karşı 1,88256 ve 1,88438 log-loss verdi (düşük daha iyi). Bu fark geçmiş örnekleme aittir; canlı performans veya kârlılık kanıtı değildir.
