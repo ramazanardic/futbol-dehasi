@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T01:11:15+00:00.
-Maç öncesi tahmin 721, doğrulanmış sonuç 641.
+Son kayıt turu (UTC) 2026-12-16T02:11:11+00:00.
+Maç öncesi tahmin 723, doğrulanmış sonuç 641.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 7.74 | -6.18% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 6.46 | -4.72% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 2 | 1.65 | 1.60 | -3.03% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 1 | 2.49 | 2.56 | +2.81% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Alt | 1.58 | 1.62 | +2.53% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | MS X | 4.84 | 4.72 | -2.48% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y KG Var | 3.32 | 3.24 | -2.41% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | KG Var | 1.78 | 1.74 | -2.25% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | KG Yok | 1.46 | 1.49 | +2.05% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Üst | 1.62 | 1.59 | -1.85% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 7.42 | -10.06% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 6.24 | -7.96% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 1 | 2.49 | 2.62 | +5.22% |
+| 2026-12-16 | Chennaiyin FC – Inter Kashi | MS 2 + 1.5 Üst | 21.15 | 20.05 | -5.20% |
+| 2026-12-16 | Chennaiyin FC – Inter Kashi | MS X + KG Yok | 29.00 | 27.50 | -5.17% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Alt | 1.58 | 1.65 | +4.43% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Üst | 1.62 | 1.55 | -4.32% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 2 | 1.65 | 1.58 | -4.24% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | MS X | 4.84 | 4.64 | -4.13% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y KG Var | 3.32 | 3.19 | -3.92% |
