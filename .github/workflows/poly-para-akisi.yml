@@ -42,7 +42,7 @@ jobs:
           python-version: "3.12"
           cache: "pip"
       - name: Install
-        run: pip install -c requirements-lock.txt requests
+        run: pip install -c requirements-lock.txt requests numpy scipy
       - name: Para Akışı Tarama
         env:
           RADAR_OZET: ${{ inputs.ozet }}
@@ -65,8 +65,11 @@ jobs:
             EXTRA="$EXTRA --karne"
           fi
           python scripts/poly_para_akisi.py $EXTRA
+      - name: Maç önü Polymarket karşılaştırması
+        continue-on-error: true
+        run: python scripts/poly_kor.py
       - name: Durum Kaydı
-        if: github.ref == 'refs/heads/main'
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         run: |
           git config user.name "poly-radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

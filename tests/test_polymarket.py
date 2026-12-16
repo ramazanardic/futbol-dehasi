@@ -208,3 +208,23 @@ def test_whale_trade_parser_requires_matching_asset_direction_and_time(monkeypat
     monkeypatch.setattr(pm, "_request_json", lambda *args, **kwargs: data)
     assert pm.fetch_whale_trades(None, "cid-home", "home-yes", now=now, min_cash_usd=2000) == {
         "count": 2, "total_usd": 8400., "net_buy_usd": 3600., "max_trade_usd": 6000.}
+
+
+def test_v2_trade_tape_reads_taker_token_condition_and_signed_cash(monkeypatch):
+    from quantfoot.data import polymarket as pm
+    now = dt.datetime(2026, 12, 16, 20, tzinfo=dt.timezone.utc)
+    seen = {}
+
+    def fetch(session, method, url, **kwargs):
+        seen.update(url=url, **kwargs["params"])
+        base = {"condition_id": "condition", "token_id": "yes-asset", "outcome": "Yes",
+                "timestamp": int(now.timestamp()) - 60, "price": .5}
+        return {"data": [{**base, "side": "BUY", "size": 12000},
+                         {**base, "side": "SELL", "size": 6000},
+                         {**base, "side": "BUY", "token_id": "no-asset", "size": 50000}]}
+
+    monkeypatch.setattr(pm, "_request_json", fetch)
+    out = pm.fetch_whale_trades(None, "condition", "yes-asset", now=now)
+    assert seen["url"].endswith("/v2/trades") and seen["condition"] == "condition"
+    assert seen["taker_only"] == "true" and "market" not in seen
+    assert out["count"] == 2 and out["net_buy_usd"] == 3000

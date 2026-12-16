@@ -45,6 +45,7 @@ HAFTALIK: dict[str, tuple[int, int, int]] = {
     "haftalik-karne.yml": (0, 2, 30),   # pazartesi 05:30 TSİ; dosya 08:00 TSİ'den önce hazır olmalı
 }
 HAFTALIK_DENEME = 3
+RADAR = "poly-para-akisi.yml"
 
 # iş akışı -> (çıktı dosyası, alan): son TAM çalıştırmanın saati. global-odds'un hafif cron'ları (yalnız yakın maçlar,
 # günde ~12 kez) da global-odds çalıştırması olarak görünür; çalıştırma yaşına bakılırsa tam çekim hiç kaçırılmamış
@@ -144,6 +145,7 @@ def main(argv: list[str] | None = None, now: dt.datetime | None = None,
          son_tam: Callable[[str], dt.datetime | None] = son_tam_oku) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
+    ap.add_argument("--radar-only", action="store_true", help="yalnız Polymarket radarını kontrol et")
     ap.add_argument("--kuru", action="store_true", help="başlatma, yalnız ne yapılacağını yaz")
     args = ap.parse_args(argv)
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -157,6 +159,13 @@ def main(argv: list[str] | None = None, now: dt.datetime | None = None,
               for wf, saat in YEDEK.items() if wf in TAM_ISARET]
     isler += [(wf, lambda runs, z=z: haftalik_gerekli(runs, now, *z), "bu haftanın çalıştırması var",
                "bu hafta çalışmamış") for wf, z in HAFTALIK.items()]
+    if args.radar_only:
+        def radar_needed(runs):
+            return (not any(r.get("status") in {"queued", "in_progress", "waiting", "pending", "requested"}
+                            for r in runs)
+                    and gerekli(runs, now, 0.5))
+
+        isler = [(RADAR, radar_needed, "son 30 dakikada denenmiş ya da sırada", "30 dakikadır taranmamış")]
     for wf, kontrol, tamam, neden in isler:
         try:
             runs = son_calistirmalar(args.repo, wf, gh)

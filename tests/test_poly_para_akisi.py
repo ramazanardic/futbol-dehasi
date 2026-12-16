@@ -430,6 +430,7 @@ def test_cli_distinguishes_polymarket_outage_from_empty_feed(monkeypatch, capsys
 
     monkeypatch.setattr(sys, "argv", ["poly_para_akisi.py", "--kalshi-kapali"])
     monkeypatch.setattr(cli, "STATE_PATH", tmp_path / "state.json")
+    monkeypatch.setattr(cli, "STATUS_PATH", tmp_path / "status.json")
     cli.STATE_PATH.write_text("{}", encoding="utf-8")
     responses = iter([requests.ConnectionError("network unavailable"), []])
 
@@ -513,3 +514,21 @@ def test_soccer_event_token_boundaries_and_shared_scope():
     assert not is_soccer_event({"title": "FC Bayern Frauen vs Wolfsburg", "category": "Soccer"})
     assert not is_soccer_event({"title": "Football", "tags": [{"label": "Fixtures", "slug": "american-football"}]})
     assert is_soccer_event({"title": "Arsenal U21 vs Chelsea U21", "slug": "uel-ars-che"})
+
+
+def test_radar_empty_cycle_keeps_prior_snapshot_but_updates_health(monkeypatch, tmp_path):
+    import json
+    import sys
+
+    cli = _radar_cli()
+    monkeypatch.setattr(sys, "argv", ["poly_para_akisi.py"])
+    latest = tmp_path / "latest.json"
+    latest.write_text('{"fetched_at":"2026-12-16T08:30:00Z"}', encoding="utf-8")
+    monkeypatch.setattr(cli, "LATEST_PATH", latest)
+    monkeypatch.setattr(cli, "STATUS_PATH", tmp_path / "health.json", raising=False)
+    monkeypatch.setattr(cli, "fetch_polymarket_soccer", lambda **kw: [])
+    assert cli.main() == 0
+    status = json.loads(cli.STATUS_PATH.read_text(encoding="utf-8"))
+    assert status["status"] == "no_eligible_markets"
+    assert status["last_nonempty_utc"] == "2026-12-16T08:30:00Z"
+    assert json.loads(latest.read_text(encoding="utf-8"))["fetched_at"] == status["last_nonempty_utc"]

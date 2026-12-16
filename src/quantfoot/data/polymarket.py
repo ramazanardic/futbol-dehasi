@@ -359,16 +359,20 @@ def fetch_whale_trades(
     if not condition_id or not yes_token or (deadline is not None and time.monotonic() >= deadline):
         return {}
     data = _request_json(
-        session, "GET", f"{DATA_API}/trades",
-        params={"market": condition_id, "filterType": "CASH", "filterAmount": int(min_cash_usd), "limit": 25},
+        session, "GET", f"{DATA_API}/v2/trades",
+        params={"condition": condition_id, "filter_type": "CASH", "filter_amount": int(min_cash_usd),
+                "taker_only": "true", "limit": 25},
         timeout=(5.0, 8.0), retries=0, deadline=deadline,
     )
-    if not isinstance(data, list):
+    v2 = isinstance(data, Mapping)
+    rows = data.get("data") if v2 else data
+    if not isinstance(rows, list):
         return {}
-    for tr in data:
-        if not isinstance(tr, Mapping) or str(tr.get("asset") or "") != yes_token:
+    for tr in rows:
+        if not isinstance(tr, Mapping) or str(tr.get("token_id") or tr.get("asset") or "") != yes_token:
             continue
-        if tr.get("conditionId") and str(tr["conditionId"]) != condition_id:
+        market = tr.get("condition_id") or tr.get("conditionId")
+        if (v2 or market) and str(market or "") != condition_id:
             continue
         outcome = str(tr.get("outcome") or "").strip().casefold()
         if outcome and outcome != "yes":
@@ -380,7 +384,9 @@ def fetch_whale_trades(
             continue
         price = _as_float(tr.get("price"))
         size = _as_float(tr.get("size"))
-        cash = _as_float(tr.get("usdcSize")) or (price * size if price is not None and size is not None else None)
+        cash = _as_float(tr.get("usdc_size") or tr.get("usdcSize"))
+        if cash is None and price is not None and size is not None:
+            cash = price * size
         if cash is None or cash < min_cash_usd:
             continue
         side = str(tr.get("side") or "").upper()
@@ -423,7 +429,7 @@ def fetch_price_history_deltas(
     for pt in hist:
         if isinstance(pt, Mapping):
             ts, pr = _as_float(pt.get("t")), _as_float(pt.get("p"))
-            if ts is not None and pr is not None and 0.0 < pr < 1.0:
+            if ts is not None and start_ts <= ts <= end_ts and pr is not None and 0.0 < pr < 1.0:
                 pts.append((ts, pr))
     if len(pts) < 2:
         return {}
@@ -499,6 +505,7 @@ def parse_event_to_reference(
     x12_depth_ask = 0.0
     ou25: list[Any] | None = None
     ou25_spread: float | None = None
+    ou25_books: set[tuple] = set()
     direct_markets: dict[str, dict[str, float]] = {}
     ht_probs: dict[str, float] = {}
     seen_slots: dict[tuple[bool, str], tuple[Any, ...]] = {}
@@ -531,6 +538,7 @@ def parse_event_to_reference(
                 if not is_1h and line_str == "2.5":
                     ou25 = [2.5, [round(1.0 / p_over, 4), round(1.0 / p_under, 4)]]
                     ou25_spread = round(sp, 4)
+                    ou25_books.add((str(m.get("conditionId") or ""), *parsed))
                 elif not is_1h and line_str in {"1.5", "3.5", "4.5"}:
                     direct_markets[f"Over/Under {line_str}"] = {"OVER|Over": round(p_over, 4), "UNDER|Under": round(p_under, 4)}
                 elif is_1h and line_str in {"0.5", "1.5", "2.5"}:
@@ -642,6 +650,9 @@ def parse_event_to_reference(
     }
     if ou25_spread is not None:
         rec["ou_spread"] = ou25_spread
+        if len(ou25_books) == 1:
+            (_, _, _, _, bid_depth, ask_depth, _), = ou25_books
+            rec["polymarket_meta"]["ou25_depth"] = {"bid_usd": bid_depth, "ask_usd": ask_depth}
     if direct_markets:
         rec["markets"] = direct_markets
     return rec

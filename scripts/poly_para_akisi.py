@@ -25,6 +25,7 @@ from quantfoot.markets.poly_para_akisi import (
 ROOT = Path(__file__).resolve().parents[1]
 STATE_PATH = ROOT / "data" / "poly_radar" / "state.json"
 LATEST_PATH = ROOT / "data" / "poly_radar" / "latest.json"
+STATUS_PATH = LATEST_PATH.with_name("status.json")
 CLV_PATH = ROOT / "data" / "poly_radar" / "clv_ledger.json"
 
 
@@ -51,6 +52,21 @@ def _send_telegram(text: str) -> tuple[int, int]:
     return accepted, len(chunks)
 
 
+def _health(status: str, count: int, *, dry: bool):
+    if dry:
+        return
+    try:
+        previous = json.loads(LATEST_PATH.read_text(encoding="utf-8"))
+        last_nonempty = previous.get("fetched_at") if isinstance(previous, dict) else None
+    except (OSError, ValueError):
+        last_nonempty = None
+    STATUS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATUS_PATH.write_text(json.dumps({
+        "checked_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "status": status, "eligible_markets": count, "last_nonempty_utc": last_nonempty,
+    }, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Nesine'den bağımsız Polymarket + Kalshi maç pazarları para akışı radarı")
     ap.add_argument("--min-delta", type=float, default=0.03, help="Anlık alarm için en az olasılık kayması (0.03 = %3)")
@@ -71,9 +87,11 @@ def main() -> int:
         )
     except RadarSourceError as exc:
         print(f"{exc} Onceki kayit korunuyor.")
+        _health("source_error", 0, dry=args.kuru)
         return 1
     if not markets:
         print("Polymarket: Esikleri karsilayan dogrulanmis mac pazari bulunamadi; onceki kayit korunuyor.")
+        _health("no_eligible_markets", 0, dry=args.kuru)
         return 0
     kalshi_matched = 0
     kalshi_status = "kapali"
@@ -131,6 +149,7 @@ def main() -> int:
         ),
         encoding="utf-8",
     )
+    _health("ok", len(markets), dry=args.kuru)
     if args.telegram and msg:
         accepted, total = _send_telegram(msg)
         print(f"Telegram API kabul etti: {accepted}/{total} parca.")
