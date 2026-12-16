@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T21:28:45+00:00.
-Maç öncesi tahmin 771, doğrulanmış sonuç 666.
+Son kayıt turu (UTC) 2026-12-16T22:28:49+00:00.
+Maç öncesi tahmin 771, doğrulanmış sonuç 691.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -40,13 +40,6 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-16 | Napoli – Fiorentina | Skor 5-0 | 57.00 | 105.00 | +84.21% |
-| 2026-12-16 | Napoli – Fiorentina | Skor 5-1 | 51.00 | 90.00 | +76.47% |
-| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-0 | 67.00 | 115.00 | +71.64% |
-| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-1 | 54.00 | 86.00 | +59.26% |
-| 2026-12-16 | Napoli – Fiorentina | MS 1 + 4.5 Üst | 5.34 | 8.15 | +52.62% |
-| 2026-12-16 | Napoli – Fiorentina | Skor 4-0 | 23.60 | 35.50 | +50.42% |
-| 2026-12-16 | Napoli – Fiorentina | Skor 4-1 | 20.35 | 30.50 | +49.88% |
-| 2026-12-16 | Napoli – Fiorentina | Skor 4-2 | 35.00 | 52.00 | +48.57% |
-| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 3-0 | 22.30 | 33.00 | +47.98% |
-| 2026-12-16 | SC Vianense – CD Mafra | MS 1 | 2.26 | 3.33 | +47.35% |
+| 2026-12-17 | Marathón – Olimpia | MS 2 | 2.64 | 2.74 | +3.79% |
+| 2026-12-17 | Marathón – Olimpia | MS 1 | 2.02 | 1.97 | -2.48% |
+| 2026-12-17 | Marathón – Olimpia | MS X | 2.68 | 2.67 | -0.37% |
