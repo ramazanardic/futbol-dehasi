@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 
 from quantfoot.markets.poly_para_akisi import (
+    classify_market_family,
     classify_market_horizon,
     compute_confidence,
     detect_money_flow,
@@ -23,6 +24,7 @@ def test_horizon_split_excludes_women_and_nfl():
         {
             "title": "Premier League: Arsenal vs Chelsea",
             "slug": "epl-ars-che",
+            "gameStartTime": "2026-12-17T20:00:00Z",
             "endDate": "2026-12-17T20:00:00Z",
             "markets": [
                 {
@@ -70,9 +72,9 @@ def test_horizon_split_excludes_women_and_nfl():
         },
     ]
     parsed = parse_gamma_events(events, now=now)
-    assert len(parsed) == 2
+    assert len(parsed) == 1
     assert parsed[0]["id"] == "m1" and parsed[0]["horizon"] == "MAC"
-    assert parsed[1]["id"] == "m_fut" and parsed[1]["horizon"] == "UZUN_VADELI"
+    assert {r["id"] for r in parse_gamma_events(events, now=now, only_matches=False)} == {"m1", "m_fut"}
     assert classify_market_horizon("UCL", "Arsenal vs Inter", "2026-12-18T19:00:00Z", now=now) == "MAC"
 
 
@@ -83,7 +85,7 @@ def test_kalshi_dual_confirmation_unlimited_output_and_chunks():
             "event_title": f"Premier League: Team{i} vs Rival{i}",
             "question": f"Will Team{i} win vs Rival{i}?",
             "outcome": "Yes",
-            "horizon": "MAC" if i <= 5 else "UZUN_VADELI",
+            "horizon": "MAC",
             "prob": 0.68,
             "volume_24h": 45000.0,
             "volume_total": 135000.0,
@@ -115,8 +117,7 @@ def test_kalshi_dual_confirmation_unlimited_output_and_chunks():
     msg = format_telegram_message(alerts, current, include_digest=True)
     assert msg is not None
     assert "CIFT BORSA ONAYI" in msg
-    assert "Yaklasan Tek Maclar" in msg
-    assert "Uzun Vadeli / Sezon Pazarlari" in msg
+    assert "(8 mac | 8 pazar)" in msg
     chunks = split_telegram_chunks(msg, max_len=350)
     assert len(chunks) > 1
     assert all(len(c) <= 350 for c in chunks)
@@ -175,3 +176,187 @@ def test_clv_missing_market_and_late_price_are_not_closing_evidence():
     assert ledger[0]["clv"] is None
     assert summarize_clv_report(ledger, now=now + dt.timedelta(hours=2)) is None
     assert update_clv_ledger([], [{**alert, "kickoff_utc": None}], [], now=now) == []
+
+
+def test_only_matches_real_money_and_all_market_families():
+    now = dt.datetime(2026, 12, 16, 10, 0, tzinfo=dt.timezone.utc)
+    events = [
+        {
+            "title": "Premier League: Arsenal vs Chelsea",
+            "slug": "epl-ars-che",
+            "gameStartTime": "2026-12-17T20:00:00Z",
+            "endDate": "2026-12-17T20:00:00Z",
+            "markets": [
+                {
+                    "id": "m_ms",
+                    "question": "Will Arsenal win vs Chelsea?",
+                    "groupItemTitle": "Arsenal",
+                    "outcomes": '["Yes", "No"]',
+                    "outcomePrices": '["0.62", "0.38"]',
+                    "volume24hr": 45000,
+                    "volumeNum": 60000,
+                    "liquidityNum": 30000,
+                },
+                {
+                    "id": "m_skor",
+                    "question": "Exact Score: Arsenal 2-1 Chelsea?",
+                    "groupItemTitle": "2-1",
+                    "outcomes": '["Yes", "No"]',
+                    "outcomePrices": '["0.12", "0.88"]',
+                    "volume24hr": 8000,
+                    "volumeNum": 10000,
+                    "liquidityNum": 5000,
+                },
+                {
+                    "id": "m_dead",
+                    "question": "Will Chelsea win?",
+                    "outcomes": '["Yes", "No"]',
+                    "outcomePrices": '["0.20", "0.80"]',
+                    "volume24hr": 200,
+                    "volumeNum": 500,
+                },
+                {
+                    "id": "m_dc",
+                    "question": "Arsenal or Draw (Double Chance)?",
+                    "outcomes": '["Yes", "No"]',
+                    "outcomePrices": '["0.80", "0.20"]',
+                    "volume24hr": 20000,
+                    "volumeNum": 30000,
+                },
+            ],
+        },
+        {
+            "title": "Premier League Champion 2026-27",
+            "slug": "epl-winner-2627",
+            "endDate": "2027-05-25T20:00:00Z",
+            "markets": [
+                {
+                    "id": "m_fut",
+                    "question": "Will Arsenal win Premier League?",
+                    "outcomes": '["Yes", "No"]',
+                    "outcomePrices": '["0.41", "0.59"]',
+                    "volume24hr": 180000,
+                    "volumeNum": 900000,
+                }
+            ],
+        },
+    ]
+    parsed = parse_gamma_events(events, now=now, min_volume_24h=5000.0, only_matches=True)
+    ids = {r["id"] for r in parsed}
+    assert ids == {"m_ms", "m_skor"}  # Sezonluk, ölü ($200) ve Double Chance elendi
+    by_id = {r["id"]: r for r in parsed}
+    assert by_id["m_ms"]["market_family"] == "MS"
+    assert by_id["m_ms"]["is_fresh_money"] is True
+    assert by_id["m_skor"]["market_family"] == "SKOR"
+    assert classify_market_family("Both Teams to Score?") == "KG"
+    assert classify_market_family("Over 2.5 Total Goals?") == "GOL"
+    assert classify_market_family("First Half Winner?") == "IY"
+    assert classify_market_family("Over 4.5 Yellow Cards?") == "KART"
+    assert classify_market_family("Over 9.5 Corners?") == "KORNER"
+
+
+def test_grouped_output_kalshi_and_cooldown():
+    t0 = dt.datetime(2026, 12, 16, 10, 0, tzinfo=dt.timezone.utc)
+    t1 = dt.datetime(2026, 12, 16, 11, 0, tzinfo=dt.timezone.utc)
+    current = [
+        {
+            "id": "m1",
+            "event_title": "Premier League: Arsenal vs Chelsea",
+            "question": "Will Arsenal win vs Chelsea?",
+            "short_label": "Arsenal",
+            "outcome": "Yes",
+            "market_family": "MS",
+            "horizon": "MAC",
+            "prob": 0.68,
+            "volume_24h": 45000.0,
+            "volume_total": 60000.0,
+            "liquidity": 25000.0,
+            "is_fresh_money": True,
+            "confidence": 75,
+            "confidence_label": "Yuksek",
+            "kalshi_confirmed": False,
+            "kalshi_prob": None,
+            "kalshi_ticker": None,
+            "kickoff_utc": "2026-12-17T20:00:00Z",
+            "end_date": "2026-12-17T20:00:00Z",
+            "url": "",
+        },
+        {
+            "id": "m2",
+            "event_title": "Premier League: Arsenal vs Chelsea",
+            "question": "Over 2.5 Total Goals?",
+            "short_label": "O2.5",
+            "outcome": "Yes",
+            "market_family": "GOL",
+            "horizon": "MAC",
+            "prob": 0.54,
+            "volume_24h": 15000.0,
+            "volume_total": 20000.0,
+            "liquidity": 12000.0,
+            "is_fresh_money": True,
+            "confidence": 68,
+            "confidence_label": "Orta",
+            "kalshi_confirmed": False,
+            "kalshi_prob": None,
+            "kalshi_ticker": None,
+            "kickoff_utc": "2026-12-17T20:00:00Z",
+            "end_date": "2026-12-17T20:00:00Z",
+            "url": "",
+        },
+    ]
+    kalshi = [{"ticker": "KXEPL-ARS", "title": current[0]["question"], "prob": 0.66, "volume": 5000.0,
+               "kickoff_utc": current[0]["kickoff_utc"]}]
+    assert enrich_with_kalshi(current, kalshi) == 1
+    assert current[0]["kalshi_confirmed"] is True
+
+    prev = {"m1": {"prob": 0.61, "volume_24h": 30000.0, "volume_total": 45000.0}}
+    alerts, state = detect_money_flow(current, prev, min_delta_prob=0.03, min_volume_24h=5000.0, now=t0)
+    assert len(alerts) == 1
+    assert alerts[0]["market_family"] == "MS"
+
+    # 1 saat sonra aynı yönde +1 puan hareket -> 3 saat cooldown engellemeli
+    current_small = [dict(current[0], prob=0.69), current[1]]
+    alerts_cd, _ = detect_money_flow(current_small, state, min_delta_prob=0.005, min_volume_24h=5000.0, now=t1)
+    assert alerts_cd == []
+
+    # 1 saat sonra aynı yönde +3 puan daha kayarsa -> cooldown aşılır, yeniden uyarır
+    current_big = [dict(current[0], prob=0.72), current[1]]
+    alerts_re, _ = detect_money_flow(current_big, state, min_delta_prob=0.03, min_volume_24h=5000.0, now=t1)
+    assert len(alerts_re) == 1
+
+    msg = format_telegram_message(alerts, current, include_digest=True)
+    assert msg is not None
+    assert "(1 mac | 2 pazar)" in msg
+    assert "TAZE PARA" in msg
+    assert "CIFT BORSA ONAYI" in msg
+    assert "[MS]" in msg and "[GOL]" in msg
+    assert compute_confidence(45000.0, 25000.0, 0.07, 60000.0, kalshi_confirmed=True)[0] >= 85
+    assert len(split_telegram_chunks(msg, max_len=200)) >= 2
+
+
+def test_v2_needs_verified_future_kickoff_and_per_market_24h_volume():
+    now = dt.datetime(2026, 12, 16, 10, tzinfo=dt.timezone.utc)
+    event = {
+        "title": "Premier League: Arsenal vs Chelsea", "volume24hr": 100_000,
+        "endDate": "2026-12-17T20:00:00Z", "gameStartTime": "2026-12-17T18:00:00Z",
+    }
+    market = {
+        "id": "good", "question": "Will Arsenal win vs Chelsea?", "volume24hr": 5000,
+        "outcomes": ["Yes", "No"], "outcomePrices": [0.62, 0.38],
+    }
+    rows = parse_gamma_events([
+        {**event, "markets": [market, {**market, "id": "no_market_volume", "volume24hr": None}]},
+        {**event, "gameStartTime": None, "markets": [{**market, "id": "no_kickoff"}]},
+        {**event, "gameStartTime": "2026-12-16T09:59:00Z", "markets": [{**market, "id": "live"}]},
+        {**event, "gameStartTime": "2026-12-19T10:01:00Z", "markets": [{**market, "id": "late"}]},
+    ], now=now)
+    assert [r["id"] for r in rows] == ["good"]
+    assert rows[0]["kickoff_utc"] == "2026-12-17T18:00:00+00:00"
+    assert rows[0]["observed_utc"] == now.isoformat()
+    alerts, _ = detect_money_flow(rows, {"good": {"prob": 0.5}}, now=now)
+    assert alerts[0]["kickoff_utc"] == rows[0]["kickoff_utc"]
+    assert alerts[0]["observed_utc"] == now.isoformat()
+    alerts, _ = detect_money_flow(
+        [{**rows[0], "volume_24h": 200, "volume_total": 300_000}], {"good": {"prob": 0.5}}, now=now,
+    )
+    assert alerts == []

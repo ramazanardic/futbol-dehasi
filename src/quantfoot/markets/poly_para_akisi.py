@@ -1,10 +1,12 @@
-"""Nesine'den tamamen bağımsız Polymarket Futbol Para Akışı (Smart Money) Radarı.
+"""Nesine'den tamamen bağımsız Polymarket + Kalshi Maç Pazarları Para Akışı Radarı (v2).
 
 Özellikler (0 TL / anahtarsız):
-- Maç sayısı kısıtlaması olmadan tüm aktif erkek futbol pazarlarını tarar.
-- Yaklaşan tek maçlar (72 saat) ile uzun vadeli sezon pazarlarını otomatik ayırır.
-- Kalshi açık API ile eşleşen maçlara ÇİFT BORSA ONAYI rozeti ve güven bonusu ekler.
-- Her sinyal için kapanış olasılığına göre otomatik CLV (Closing Line Value) karnesi tutar.
+- Yalnız önümüzdeki 72 saatteki erkek futbol maçlarını tarar (şampiyonluk/sezonluk pazarlar hariç).
+- Polymarket'teki tüm maç pazar ailelerini ([MS], [GOL], [KG], [SKOR], [IY], [2Y], [HANDIKAP],
+  [KART], [KORNER], [OYUNCU], [DIGER]) kapsar; Çifte Şans ve Tek/Çift elenir.
+- Gerçek para filtresi (varsayılan 24s hacim >= 5.000 USD) ile ölü pazarları ayıklar.
+- Aynı maçın alt pazarlarını tek blokta gruplar, TAZE PARA etiketi ve 3 saatlik cooldown uygular.
+- Kalshi açık API eşleşmelerinde ÇİFT BORSA ONAYI (+10 güven) ve haftalık CLV karnesi tutar.
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import re
 import unicodedata
 from collections import Counter
 from typing import Any, Iterable, Mapping
@@ -61,12 +64,16 @@ EXCLUDED_KEYWORDS = (
     "ncaa",
     "super bowl",
     "american football",
+    "double chance",
+    "odd/even",
+    "odd or even",
 )
 FUTURES_KEYWORDS = (
     "champion",
     "relegat",
     "top 4",
     "top four",
+    "top 6",
     "golden boot",
     "ballon d'or",
     "mvp",
@@ -78,8 +85,16 @@ FUTURES_KEYWORDS = (
     "win bundesliga",
     "win ligue 1",
     "win world cup",
+    "win europa league",
     "season",
+    "manager",
+    "transfer",
+    "next club",
+    "sacked",
+    "promoted",
+    "qualify for",
 )
+_SCORE_RE = re.compile(r"\b\d+\s*-\s*\d+\b")
 
 
 def _parse_json_list(val: Any) -> list[Any]:
@@ -167,6 +182,32 @@ def classify_market_horizon(
     return "UZUN_VADELI"
 
 
+def classify_market_family(question: str, outcome: str = "") -> str:
+    """Polymarket maç alt pazarını pazar ailesine etiketler (hiçbir maç pazarını dışlamaz)."""
+    text = f"{question} {outcome}".lower()
+    if any(k in text for k in ("correct score", "exact score")) or _SCORE_RE.search(text):
+        return "SKOR"
+    if any(k in text for k in ("both teams to score", "both teams score", "btts")):
+        return "KG"
+    if any(k in text for k in ("first half", "1st half", "halftime", "half time", "ht/ft", "1h ")):
+        return "IY"
+    if any(k in text for k in ("second half", "2nd half", "2h ")):
+        return "2Y"
+    if any(k in text for k in ("yellow card", "red card", "booking", "cards")):
+        return "KART"
+    if "corner" in text:
+        return "KORNER"
+    if any(k in text for k in ("handicap", "spread", "-0.5", "+0.5", "-1.5", "+1.5", "-2.5", "+2.5")):
+        return "HANDIKAP"
+    if any(k in text for k in ("over ", "under ", "o/u", "total goals", "goals", "clean sheet", "score at least")):
+        return "GOL"
+    if any(k in text for k in ("goalscorer", "anytime scorer", "first scorer", "to score", "assist", "shots on target")):
+        return "OYUNCU"
+    if any(k in text for k in ("win", "draw", "tie", "moneyline", "advance")):
+        return "MS"
+    return "DIGER"
+
+
 def is_soccer_event(event: Mapping[str, Any]) -> bool:
     """Etkinliğin erkek futbolu olup olmadığını kontrol eder (NFL ve kadın maçları hariç)."""
     tags = " ".join(str((t or {}).get("label") or (t or {}).get("slug") or "") for t in (event.get("tags") or []))
@@ -187,8 +228,10 @@ def parse_gamma_events(
     events: Iterable[Mapping[str, Any]],
     now: dt.datetime | None = None,
     match_window_hours: float = 72.0,
+    min_volume_24h: float = 5000.0,
+    only_matches: bool = True,
 ) -> list[dict[str, Any]]:
-    """Gamma API etkinlik listesini standart futbol pazar kayıtlarına çevirir."""
+    """Gamma API etkinliklerini yalnız gerçek para akan maç pazarlarına çevirir."""
     ref = now or dt.datetime.now(dt.timezone.utc)
     out: list[dict[str, Any]] = []
     for ev in events:
@@ -203,6 +246,24 @@ def parse_gamma_events(
             question = str(m.get("question") or m.get("groupItemTitle") or ev_title).strip()
             if not mid or not question:
                 continue
+            q_low = question.lower()
+            if any(bad in q_low for bad in EXCLUDED_KEYWORDS):
+                continue
+            end_date = m.get("endDate") or ev.get("endDate")
+            horizon = classify_market_horizon(ev_title, question, end_date, now=ref, match_window_hours=match_window_hours)
+            kickoff_stamps = [
+                _parse_iso_utc(raw) for raw in (m.get("gameStartTime"), ev.get("gameStartTime")) if raw
+            ]
+            kickoff = kickoff_stamps[0] if kickoff_stamps else None
+            if any(stamp != kickoff for stamp in kickoff_stamps):
+                kickoff = None
+            if only_matches:
+                event_text = f" {ev_title.casefold()} "
+                if (any(kw in q_low for kw in FUTURES_KEYWORDS)
+                        or not any(mark in event_text for mark in (" vs ", " vs. ", " v "))
+                        or kickoff is None or not ref < kickoff <= ref + dt.timedelta(hours=match_window_hours)):
+                    continue
+                horizon = "MAC"
             outcomes = _parse_json_list(m.get("outcomes"))
             prices = _parse_json_list(m.get("outcomePrices"))
             if not prices:
@@ -210,24 +271,30 @@ def parse_gamma_events(
             yes_prob = _to_float(prices[0], -1.0)
             if not (0.02 <= yes_prob <= 0.98):
                 continue
-            yes_label = str(outcomes[0]) if outcomes else "Yes"
-            vol24 = _to_float(m.get("volume24hr") if m.get("volume24hr") is not None else ev.get("volume24hr"), 0.0)
+            yes_label = str(outcomes[0]) if outcomes else ""
+            vol24 = _to_float(m.get("volume24hr"), 0.0)
             vol_total = _to_float(m.get("volumeNum") if m.get("volumeNum") is not None else m.get("volume"), 0.0)
             liq = _to_float(m.get("liquidityNum") if m.get("liquidityNum") is not None else m.get("liquidity"), 0.0)
-            end_date = m.get("endDate") or ev.get("endDate")
-            kickoff = _parse_iso_utc(m.get("gameStartTime") or ev.get("gameStartTime"))
-            horizon = classify_market_horizon(ev_title, question, end_date, now=ref, match_window_hours=match_window_hours)
+            if not math.isfinite(vol24) or vol24 < min_volume_24h:
+                continue
+            fresh_ratio = round(min(1.0, vol24 / vol_total), 2) if vol_total > 0 else 0.0
+            is_fresh = vol24 >= min_volume_24h and fresh_ratio >= 0.50
+            family = classify_market_family(question, yes_label)
             conf_score, conf_label = compute_confidence(vol24, liq, 0.0, vol_total)
             out.append(
                 {
                     "id": mid,
                     "event_title": ev_title or question,
                     "question": question,
+                    "short_label": str(m.get("groupItemTitle") or "").strip() or question,
                     "outcome": yes_label,
+                    "market_family": family,
                     "prob": round(yes_prob, 4),
                     "volume_24h": round(vol24, 2),
                     "volume_total": round(vol_total, 2),
                     "liquidity": round(liq, 2),
+                    "fresh_ratio": fresh_ratio,
+                    "is_fresh_money": is_fresh,
                     "confidence": conf_score,
                     "confidence_label": conf_label,
                     "horizon": horizon,
@@ -240,24 +307,19 @@ def parse_gamma_events(
                     "url": f"https://polymarket.com/event/{ev_slug}" if ev_slug else "",
                 }
             )
-    out.sort(
-        key=lambda r: (
-            0 if r["horizon"] == "MAC" else 1,
-            -int(r["confidence"]),
-            -float(r["volume_24h"]),
-            -float(r["volume_total"]),
-        )
-    )
+    out.sort(key=lambda r: (r["horizon"] != "MAC", -int(r["confidence"]), -float(r["volume_24h"]), -float(r["volume_total"])))
     return out
 
 
 def fetch_polymarket_soccer(
     limit: int = 100,
     max_pages: int = 4,
+    min_volume_24h: float = 5000.0,
+    match_window_hours: float = 72.0,
     timeout: float = 15.0,
     session: requests.Session | None = None,
 ) -> list[dict[str, Any]]:
-    """Polymarket Gamma API'den aktif futbol pazarlarını çeker."""
+    """Polymarket Gamma API'den aktif ve gerçek para akan futbol maç pazarlarını çeker."""
     sess = session or requests.Session()
     raw_events: list[dict[str, Any]] = []
     for page in range(max_pages):
@@ -280,7 +342,12 @@ def fetch_polymarket_soccer(
         raw_events.extend(batch)
         if len(batch) < limit:
             break
-    return parse_gamma_events(raw_events)
+    return parse_gamma_events(
+        raw_events,
+        match_window_hours=match_window_hours,
+        min_volume_24h=min_volume_24h,
+        only_matches=True,
+    )
 
 
 def _proposition(text: Any) -> str:
@@ -384,11 +451,15 @@ def detect_money_flow(
     current_markets: Iterable[Mapping[str, Any]],
     prev_state: Mapping[str, Mapping[str, Any]],
     min_delta_prob: float = 0.03,
-    min_volume_24h: float = 1000.0,
+    min_volume_24h: float = 5000.0,
     volume_spike_usd: float = 5000.0,
+    cooldown_hours: float = 3.0,
+    re_alert_extra_delta: float = 0.02,
+    now: dt.datetime | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
-    """Önceki durumla kıyaslayıp tüm olasılık kaymalarını ve hacim patlamalarını güven skoruyla bulur."""
-    now_iso = dt.datetime.now(dt.timezone.utc).isoformat()
+    """Önceki durumla kıyaslayıp 3 saatlik tekrar kilidi (cooldown) ile anlık kaymaları yakalar."""
+    ref = now or dt.datetime.now(dt.timezone.utc)
+    now_iso = ref.isoformat()
     alerts: list[dict[str, Any]] = []
     new_state: dict[str, dict[str, Any]] = {}
 
@@ -399,52 +470,75 @@ def detect_money_flow(
         vol_tot = float(m.get("volume_total") or 0.0)
         liq = float(m.get("liquidity") or 0.0)
         k_conf = bool(m.get("kalshi_confirmed"))
-        new_state[mid] = {
+        prev = prev_state.get(mid) or {}
+
+        state_row: dict[str, Any] = {
             "prob": prob,
             "volume_24h": vol24,
             "volume_total": vol_tot,
             "seen_at": now_iso,
+            "last_alert_at": prev.get("last_alert_at"),
+            "last_alert_prob": prev.get("last_alert_prob"),
+            "last_alert_dir": prev.get("last_alert_dir"),
         }
-        prev = prev_state.get(mid)
-        if not prev:
+        new_state[mid] = state_row
+        if not prev or prev.get("prob") is None:
             continue
+
         prev_prob = float(prev.get("prob") or 0.0)
         prev_vol = float(prev.get("volume_total") or 0.0)
         delta_p = prob - prev_prob
         delta_v = max(0.0, vol_tot - prev_vol)
+        direction = 1 if delta_p >= 0.0 else -1
 
-        is_steam = abs(delta_p) >= min_delta_prob and max(vol24, vol_tot) >= min_volume_24h
-        is_spike = delta_v >= volume_spike_usd and abs(delta_p) >= 0.015
-        if is_steam or is_spike:
-            conf_score, conf_label = compute_confidence(vol24, liq, delta_p, vol_tot, kalshi_confirmed=k_conf)
-            alerts.append(
-                {
-                    "id": mid,
-                    "event_title": m.get("event_title"),
-                    "question": m.get("question"),
-                    "outcome": m.get("outcome"),
-                    "horizon": m.get("horizon") or "MAC",
-                    "prev_prob": round(prev_prob, 4),
-                    "prob": round(prob, 4),
-                    "delta_prob": round(delta_p, 4),
-                    "delta_vol_usd": round(delta_v, 2),
-                    "volume_24h": vol24,
-                    "confidence": conf_score,
-                    "confidence_label": conf_label,
-                    "kalshi_confirmed": k_conf,
-                    "kalshi_prob": m.get("kalshi_prob"),
-                    "kalshi_ticker": m.get("kalshi_ticker"),
-                    "end_date": m.get("end_date"),
-                    "kickoff_utc": m.get("kickoff_utc"),
-                    "observed_utc": m.get("observed_utc"),
-                    "reason": "SERT_KAYMA" if is_steam else "HACIM_PATLAMASI",
-                    "url": m.get("url") or "",
-                }
-            )
+        is_steam = abs(delta_p) >= min_delta_prob and vol24 >= min_volume_24h
+        is_spike = delta_v >= volume_spike_usd and abs(delta_p) >= 0.015 and vol24 >= min_volume_24h
+        if not (is_steam or is_spike):
+            continue
+
+        last_dt = _parse_iso_utc(prev.get("last_alert_at"))
+        last_dir = prev.get("last_alert_dir")
+        last_prob = prev.get("last_alert_prob")
+        if last_dt is not None and last_dir == direction and last_prob is not None:
+            elapsed_h = (ref - last_dt).total_seconds() / 3600.0
+            further_move = (prob - float(last_prob)) * direction
+            if elapsed_h < cooldown_hours and further_move < re_alert_extra_delta:
+                continue
+
+        state_row["last_alert_at"] = now_iso
+        state_row["last_alert_prob"] = round(prob, 4)
+        state_row["last_alert_dir"] = direction
+        conf_score, conf_label = compute_confidence(vol24, liq, delta_p, vol_tot, kalshi_confirmed=k_conf)
+        alerts.append(
+            {
+                "id": mid,
+                "event_title": m.get("event_title"),
+                "question": m.get("question"),
+                "short_label": m.get("short_label") or m.get("question"),
+                "outcome": m.get("outcome"),
+                "market_family": m.get("market_family") or "DIGER",
+                "horizon": "MAC",
+                "prev_prob": round(prev_prob, 4),
+                "prob": round(prob, 4),
+                "delta_prob": round(delta_p, 4),
+                "delta_vol_usd": round(delta_v, 2),
+                "volume_24h": vol24,
+                "is_fresh_money": bool(m.get("is_fresh_money")),
+                "confidence": conf_score,
+                "confidence_label": conf_label,
+                "kalshi_confirmed": k_conf,
+                "kalshi_prob": m.get("kalshi_prob"),
+                "kalshi_ticker": m.get("kalshi_ticker"),
+                "end_date": m.get("end_date"),
+                "kickoff_utc": m.get("kickoff_utc"),
+                "observed_utc": m.get("observed_utc"),
+                "reason": "SERT_KAYMA" if is_steam else "HACIM_PATLAMASI",
+                "url": m.get("url") or "",
+            }
+        )
 
     alerts.sort(
         key=lambda a: (
-            0 if a["horizon"] == "MAC" else 1,
             0 if a.get("kalshi_confirmed") else 1,
             -int(a["confidence"]),
             -abs(float(a["delta_prob"])),
@@ -580,13 +674,14 @@ def split_telegram_chunks(text: str, max_len: int = 3900) -> list[str]:
     return chunks
 
 
-def _kalshi_badge(row: Mapping[str, Any]) -> str:
-    if not row.get("kalshi_confirmed"):
-        return ""
-    kp = row.get("kalshi_prob")
-    if kp is not None:
-        return f" | CIFT BORSA ONAYI (Kalshi %{float(kp)*100:.1f})"
-    return " | CIFT BORSA ONAYI"
+def _badges(row: Mapping[str, Any]) -> str:
+    parts: list[str] = []
+    if row.get("is_fresh_money"):
+        parts.append("TAZE PARA")
+    if row.get("kalshi_confirmed"):
+        kp = row.get("kalshi_prob")
+        parts.append(f"CIFT BORSA ONAYI (Kalshi %{float(kp)*100:.1f})" if kp is not None else "CIFT BORSA ONAYI")
+    return (" | " + " | ".join(parts)) if parts else ""
 
 
 def format_telegram_message(
@@ -595,42 +690,57 @@ def format_telegram_message(
     include_digest: bool = False,
     clv_report: str | None = None,
 ) -> str | None:
-    """Maç/Uzun Vadeli ayrımı, Çift Borsa Onayı ve Güven skoruyla sınırsız Telegram mesajı üretir."""
+    """Tüm maç pazar ailelerini maç bazında gruplayarak temiz Telegram mesajı üretir."""
     lines: list[str] = []
     if alerts:
         lines.append(f"Polymarket Para Akisi - Anlik Hareketler ({len(alerts)} pazar):")
         for a in alerts:
             yon = "+" if a["delta_prob"] >= 0 else ""
-            tag = "MAC" if a.get("horizon") == "MAC" else "UZUN VADELI"
+            fam = a.get("market_family") or "DIGER"
             lines.append(
-                f"- [{tag}] {a['question']} ({a['outcome']}): "
+                f"- [{fam}] {a['question']} ({a['outcome']}): "
                 f"%{a['prev_prob']*100:.1f} -> %{a['prob']*100:.1f} ({yon}{a['delta_prob']*100:.1f} puan) | "
-                f"Guven: %{a['confidence']} ({a['confidence_label']}){_kalshi_badge(a)} | "
-                f"24s Hacim: ${a['volume_24h']:,.0f}"
+                f"Guven: %{a['confidence']} ({a['confidence_label']}){_badges(a)} | "
+                f"24s: ${a['volume_24h']:,.0f}"
             )
+
+    if include_digest and not all_markets:
+        lines.append("Polymarket: Esikleri karsilayan dogrulanmis mac pazari bulunamadi.")
+
     if include_digest and all_markets:
-        matches = [m for m in all_markets if m.get("horizon") == "MAC"]
-        futures = [m for m in all_markets if m.get("horizon") != "MAC"]
-        if matches:
-            if lines:
-                lines.append("")
-            lines.append(f"Yaklasan Tek Maclar - Para Nereye Akiyor? ({len(matches)} mac):")
-            for m in matches:
-                lines.append(
-                    f"- {m['question']} ({m['outcome']} %{m['prob']*100:.1f}) | "
-                    f"Guven: %{m['confidence']} ({m['confidence_label']}){_kalshi_badge(m)} | "
-                    f"24s Hacim: ${m['volume_24h']:,.0f}"
-                )
-        if futures:
-            if lines:
-                lines.append("")
-            lines.append(f"Uzun Vadeli / Sezon Pazarlari ({len(futures)} pazar):")
-            for m in futures:
-                lines.append(
-                    f"- {m['question']} ({m['outcome']} %{m['prob']*100:.1f}) | "
-                    f"Guven: %{m['confidence']} ({m['confidence_label']}){_kalshi_badge(m)} | "
-                    f"24s Hacim: ${m['volume_24h']:,.0f}"
-                )
+        grouped: dict[str, list[dict[str, Any]]] = {}
+        for m in all_markets:
+            key = str(m.get("event_title") or m.get("question") or "Mac")
+            grouped.setdefault(key, []).append(m)
+        ordered = sorted(
+            grouped.items(),
+            key=lambda kv: (
+                -max(int(x["confidence"]) for x in kv[1]),
+                -sum(float(x["volume_24h"]) for x in kv[1]),
+            ),
+        )
+        if lines:
+            lines.append("")
+        lines.append(f"Polymarket Mac Pazarlari Ozeti ({len(ordered)} mac | {len(all_markets)} pazar):")
+        for ev_title, rows in ordered:
+            top_conf = max(int(r["confidence"]) for r in rows)
+            top_lbl = _confidence_label(top_conf)
+            tot_vol24 = sum(float(r["volume_24h"]) for r in rows)
+            any_fresh = any(r.get("is_fresh_money") for r in rows)
+            any_kalshi = any(r.get("kalshi_confirmed") for r in rows)
+            hdr_flags: list[str] = []
+            if any_fresh:
+                hdr_flags.append("TAZE PARA")
+            if any_kalshi:
+                hdr_flags.append("CIFT BORSA ONAYI")
+            flag_str = (" | " + " | ".join(hdr_flags)) if hdr_flags else ""
+            lines.append(f"* {ev_title} | Guven: %{top_conf} ({top_lbl}) | 24s: ${tot_vol24:,.0f}{flag_str}")
+            parts = [
+                f"[{r.get('market_family', 'DIGER')}] {r.get('short_label') or r['question']} ({r['outcome']} %{r['prob']*100:.1f})"
+                for r in rows
+            ]
+            lines.append("  " + " | ".join(parts))
+
     if clv_report:
         if lines:
             lines.append("")

@@ -1,4 +1,4 @@
-"""Nesine'den bağımsız Polymarket + Kalshi Para Akışı Radarı ve CLV Karnesi CLI aracı."""
+"""Nesine'den bağımsız Polymarket + Kalshi Maç Pazarları Para Akışı Radarı CLI aracı (v2)."""
 
 from __future__ import annotations
 
@@ -47,19 +47,24 @@ def _send_telegram(text: str) -> bool:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Nesine'den bağımsız Polymarket + Kalshi para akışı radarı")
+    ap = argparse.ArgumentParser(description="Nesine'den bağımsız Polymarket + Kalshi maç pazarları para akışı radarı")
     ap.add_argument("--min-delta", type=float, default=0.03, help="Anlık alarm için en az olasılık kayması (0.03 = %3)")
-    ap.add_argument("--min-vol", type=float, default=1000.0, help="Anlık alarm için en az 24s hacim (USD)")
-    ap.add_argument("--ozet", action="store_true", help="Tüm aktif futbol pazarlarını Maç/Uzun Vadeli ayrımlı dök")
+    ap.add_argument("--min-vol", type=float, default=5000.0, help="Gerçek para filtresi: en az 24s hacim (USD)")
+    ap.add_argument("--pencere-saat", type=float, default=72.0, help="Yaklaşan tek maç penceresi (saat)")
+    ap.add_argument("--cooldown-saat", type=float, default=3.0, help="Aynı yönde tekrar alarm kilidi (saat)")
+    ap.add_argument("--ozet", action="store_true", help="Gerçek para akan tüm maç pazarlarını maç bazında gruplu dök")
     ap.add_argument("--karne", action="store_true", help="Son 7 günlük CLV performans karnesini mesaja ekle")
     ap.add_argument("--kalshi-kapali", action="store_true", help="Kalshi çift borsa doğrulamasını atla")
     ap.add_argument("--telegram", action="store_true", help="Telegram bildirimi gönder")
     ap.add_argument("--kuru", action="store_true", help="Dosya yazma ve Telegram gönderme, yalnız ekrana bas")
     args = ap.parse_args()
 
-    markets = fetch_polymarket_soccer()
+    markets = fetch_polymarket_soccer(
+        min_volume_24h=args.min_vol,
+        match_window_hours=args.pencere_saat,
+    )
     if not markets:
-        print("Polymarket'ten doğrulanabilir futbol pazarı alınamadı; önceki kayıt korunuyor.")
+        print("Polymarket: Esikleri karsilayan dogrulanmis mac pazari bulunamadi; onceki kayit korunuyor.")
         return 0
     kalshi_matched = 0
     if not args.kalshi_kapali:
@@ -72,6 +77,7 @@ def main() -> int:
         prev_state,
         min_delta_prob=args.min_delta,
         min_volume_24h=args.min_vol,
+        cooldown_hours=args.cooldown_saat,
     )
 
     prev_ledger = json.loads(CLV_PATH.read_text(encoding="utf-8")) if CLV_PATH.exists() else []
@@ -80,7 +86,7 @@ def main() -> int:
 
     msg = format_telegram_message(alerts, markets, include_digest=args.ozet, clv_report=clv_report)
     print(
-        f"Polymarket futbol: {len(markets)} pazar | Kalshi onayli: {kalshi_matched} | "
+        f"Polymarket mac pazarlari: {len(markets)} pazar | Kalshi onayli: {kalshi_matched} | "
         f"Hareket: {len(alerts)} | CLV kayit: {len(new_ledger)}"
     )
     if msg:
@@ -96,6 +102,7 @@ def main() -> int:
         json.dumps(
             {
                 "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "min_volume_24h": args.min_vol,
                 "markets_count": len(markets),
                 "kalshi_confirmed_count": kalshi_matched,
                 "alerts_count": len(alerts),
