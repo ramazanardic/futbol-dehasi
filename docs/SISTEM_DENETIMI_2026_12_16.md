@@ -73,3 +73,9 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 
 - Bir kaynağın “ilk 11 açıklandı” bayrağı, şüpheli kaleci veya kilit oyuncu için tek başına izin değildir. Birleştirmede tam ve tutarlı oyuncu listesi korunur. Mevcut şüphe yalnız oyuncunun tam adı kabul edilen listede bulunuyorsa kapanır; eksik, çelişkili veya yalnız bayrak içeren kadro, mevcut vetoyu kaldırmaz.
 - Bu değişiklik yeni bir sakatlık uydurmaz, kesin eksik bayraklarını temizlemez ve piyasa fiyatı/eşiği değiştirmez. Açıklanan kadroda yer almayan kaleci, gerçekten yer alan kaleci, çelişkili listeler ve yalnız onay bayrağıyla çevrimdışı regresyon testi yapıldı.
+
+## Tur 9 · sakatlık kaydının yarışma ve maç kimliği
+
+- FPL yalnız açıkça İngiltere Premier Lig olarak kayıtlı fikstürlere bağlanır. Başka yarışmadaki aynı adlı bir takıma FPL sakatlığı veya kaleci vetosu aktarılmaz.
+- API-Football sakatlığı, ad benzerliğiyle takımın gün içindeki tüm kayıtlarından alınmaz. Bağımsız fikstür listesinden sıralı ev/deplasman ve tam başlama saati eşleşir; sakatlık satırında ayrıca aynı sağlayıcı maç ve takım kimlikleri aranır. Belirsiz fikstür, eksik kimlik, farklı takım veya farklı maç sonucu “bilinmiyor” bırakılır.
+- Aynı adla farklı lig, farklı sağlayıcı maç/takım kimliği ve birden fazla fikstür adayı çevrimdışı test edildi. Yeni sakatlık bilgisi üretilmedi ve veri kaynağının canlı kapsamı ölçülmüş sayılmaz.

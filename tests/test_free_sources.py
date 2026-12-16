@@ -95,7 +95,7 @@ def test_lineup_record_flags_missing_regular_starters():
 
 def test_merge_and_fetch_free_absences_alerts():
     fpl = FA.fpl_club_records(_fpl())
-    got = FA.fetch_free_absences([{"code": 7, "home": "Arsenal", "away": "Zzz United"}], fpl=fpl)
+    got = FA.fetch_free_absences([{"code": 7, "home": "Arsenal", "away": "Zzz United", "league": "E0"}], fpl=fpl)
     assert got[7]["home"]["gk1_out"] and "Ev: 1. kaleci eksik" in got[7]["alerts"] and got[7]["away"] is None
     assert FA.fetch_free_absences([{"code": 8, "home": "Q", "away": "R"}], fpl=fpl) == {}
 

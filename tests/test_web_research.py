@@ -138,7 +138,7 @@ def test_fpl_short_names_match_and_alerts(tmp_path):
     fpl = {"Man Utd": {**FA._empty_rec("Man Utd", "fpl"), "gk1_out": True}}
     assert W.match_any("Manchester United", fpl) == "Man Utd"
     ctx = _ctx(tmp_path, fpl=fpl)
-    w = W.research_match({"home": "Manchester United", "away": "Alpha FC"}, ctx)
+    w = W.research_match({"home": "Manchester United", "away": "Alpha FC", "league": "İngiltere Premier Lig"}, ctx)
     assert "Ev: 1. kaleci eksik" in w["alerts"]
 
 
@@ -166,7 +166,7 @@ def test_normalize_does_not_create_teams_or_overwrite_espn(tmp_path):
 def test_shield_only_with_flag_and_never_overrides_transfermarkt(tmp_path):
     fpl = {"Alpha FC": {**FA._empty_rec("Alpha FC", "fpl"), "gk1_out": True}}
     ctx = _ctx(tmp_path, fpl=fpl)
-    rec = {"home": "Alpha FC", "away": "Beta FC", "research": {"teams": {}, "flags": []}}
+    rec = {"home": "Alpha FC", "away": "Beta FC", "league": "E0", "research": {"teams": {}, "flags": []}}
     w = W.research_match(rec, ctx)
     W.normalize_into(rec, w, shield=False)
     assert "tm_absences" not in rec["research"]
@@ -264,3 +264,28 @@ def test_scoped_history_does_not_mix_clubs_sharing_a_name():
     bol = scoped_history("Aurora", "Independiente", idx)
     assert {x["league"] for x in bol} == {"BOL"} and len(bol) == 2  # Guatemalan club dropped, duplicate kept once
     assert scoped_history("Aurora", "Unknown Club", idx) == []  # cannot tell the two clubs apart -> unknown
+
+
+def test_fpl_injury_cannot_cross_league_scope(tmp_path):
+    fpl = {"Man Utd": {**FA._empty_rec("Man Utd", "fpl"), "gk1_out": True}}
+    fixture = dict(home="Manchester United", away="Alpha FC", league="Another league", lig="E0")
+    assert W.research_match(fixture, _ctx(tmp_path, fpl=fpl))["takimlar"]["home"]["sakat_cezali"] == W.UNKNOWN
+    assert W.research_match({**fixture, "league": "İngiltere Premier Lig"}, _ctx(tmp_path, fpl=fpl))["alerts"]
+
+
+def test_api_football_absence_requires_independent_fixture_and_team_ids(tmp_path):
+    stamp = "2026-11-22T17:00:00Z"
+    m = dict(home="Alpha FC", away="Beta FC", kickoff_iso=stamp, code=10)
+    provider = dict(id=20, home="Alpha FC", away="Beta FC", kickoff=stamp, home_id=300, away_id=400)
+    payload = {"response": [
+        {"team": {"name": "Alpha FC", "id": team_id}, "player": {"name": name}, "fixture": {"id": match_id}}
+        for team_id, match_id, name in ((300, 20, "Correct"), (300, 21, "Wrong fixture"), (301, 20, "Wrong team"))
+    ]}
+    af = FA.af_injury_records(payload)
+    ctx = W.Ctx("2026-11-22", _http(tmp_path, _Resp(404)), pool=POOL, af=af, wiki=lambda *a: None)
+    assert W.research_match(m, ctx)["takimlar"]["home"]["sakat_cezali"] == W.UNKNOWN
+    ctx.af_fixtures = [provider]
+    rec = W.research_match(m, ctx)["takimlar"]["home"]["sakat_cezali"]
+    assert [row["name"] for row in rec["injuries"]] == ["Correct"]
+    ctx.af_fixtures = [provider, dict(provider, id=21)]
+    assert W.research_match(m, ctx)["takimlar"]["home"]["sakat_cezali"] == W.UNKNOWN

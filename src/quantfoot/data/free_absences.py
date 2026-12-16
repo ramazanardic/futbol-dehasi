@@ -154,7 +154,7 @@ def af_injury_records(payload: dict) -> dict[str, dict[str, Any]]:
         rec = out.setdefault(name, _empty_rec(name, "api-football"))
         state = "doubt" if r["player"].get("type") == "Questionable" else "out"
         row = {"name": r["player"].get("name"), "reason": r["player"].get("reason"), "importance": "UNKNOWN", "state": state,
-               "fixture": (r.get("fixture") or {}).get("id")}
+               "fixture": (r.get("fixture") or {}).get("id"), "team_id": r["team"].get("id")}
         rec["injuries"].append(row)
     return out
 
@@ -471,8 +471,47 @@ def merge_records(*sources: dict[str, dict]) -> dict[str, Any] | None:
     return out
 
 
+def fpl_fixture(fixture: dict) -> bool:
+    labels = [str(fixture.get(key) or "").strip().casefold() for key in ("nesine_lig", "league", "lig")]
+    label = next((item for item in labels if item), "")
+    return label in {"e0", "eng.1", "i̇ngiltere premier lig", "ingiltere premier lig", "english premier league"}
+
+
+def match_af_fixture(match: dict, provider_fixtures: list[dict]) -> dict | None:
+    from quantfoot.data.fixture_time import fixture_time, recorded_kickoff
+
+    kickoff = recorded_kickoff(match)
+    ordered = tuple(_norm_team(str(match.get(s) or "")) for s in ("home", "away"))
+    if kickoff is None or not all(ordered) or ordered[0] == ordered[1]:
+        return None
+    candidates = [
+        f for f in provider_fixtures
+        if f.get("id") and fixture_time(f.get("kickoff")) == kickoff
+        and tuple(_norm_team(str(f.get(s) or "")) for s in ("home", "away")) == ordered
+    ]
+    fingerprints = {
+        tuple(str(f.get(k) or "") for k in ("id", "home_id", "away_id", "league_id")) for f in candidates
+    }
+    return candidates[0] if len(fingerprints) == 1 else None
+
+
+def fixture_injuries(af: dict, provider: dict | None, side: str) -> dict | None:
+    if not provider or not (team := provider.get(side + "_id")) or not (fid := provider.get("id")):
+        return None
+    rows = [
+        row for rec in af.values() for row in rec.get("injuries") or []
+        if str(row.get("fixture")) == str(fid) and str(row.get("team_id")) == str(team)
+    ]
+    if not rows:
+        return None
+    result = _empty_rec(provider[side], "api-football")
+    result["injuries"] = rows
+    return result
+
+
 def fetch_free_absences(matches: list[dict], *, fpl: dict | None = None, af: dict | None = None,
-                        lineups: dict[Any, dict] | None = None) -> dict[Any, dict[str, Any]]:
+                        lineups: dict[Any, dict] | None = None,
+                        af_fixtures: list[dict] | None = None) -> dict[Any, dict[str, Any]]:
     """``fetch_matchday_absences`` ile aynı çıktı: {kod: {'home': kayıt|None, 'away': kayıt|None, 'alerts': []}}.
 
     ``fpl`` / ``af`` / ``lineups`` verilmezse ağdan okunmaz (saf birleştirme; ağ katmanı çağıranın işi). ``lineups``:
@@ -482,13 +521,14 @@ def fetch_free_absences(matches: list[dict], *, fpl: dict | None = None, af: dic
     for i, m in enumerate(matches):
         key = m.get("code", i)
         pair: dict[str, Any] = {"home": None, "away": None, "alerts": []}
+        provider = match_af_fixture(m, af_fixtures or []) if af else None
         for side, label in (("home", "Ev"), ("away", "Dep")):
             team = m.get(side) or ""
             parts = []
-            for src in (fpl, af):
-                k = _match_key(team, src) if src else None
-                if k:
-                    parts.append(src[k])
+            if fpl and fpl_fixture(m) and (k := _match_key(team, fpl)):
+                parts.append(fpl[k])
+            if injuries := fixture_injuries(af, provider, side):
+                parts.append(injuries)
             if lineups.get(key, {}).get(side):
                 parts.append(lineups[key][side])
             rec = merge_records(*parts)

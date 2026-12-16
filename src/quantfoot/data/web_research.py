@@ -533,6 +533,7 @@ class Ctx:
         self.idx = RF.build_index(self.pool)
         self.om_tables = {lg: table_from_pool(self.pool, lg, asof) for lg in {r.get("league") for r in self.pool if r.get("league")}}
         self.fpl, self.af, self.lineups = fpl, af, lineups or {}
+        self.af_fixtures: list[dict] = []
         self.iki_ayak: dict = {}  # kupa rövanş bağlamı (quantfoot.data.iki_ayak), kod -> bağlam
         self._wiki, self._wiki_cache = wiki, {}
         self._lock = threading.Lock()
@@ -577,6 +578,7 @@ def research_match(m: dict, ctx: Ctx) -> dict:
     res = m.get("research") or {}
     web: dict[str, Any] = {"surum": 1, "tarih": ctx.asof, "takimlar": {}, "haber": [], "bilinmiyor": []}
     parts: dict[str, dict] = {}
+    af_fixture = FA.match_af_fixture(m, ctx.af_fixtures) if ctx.af else None
     for side in ("home", "away"):
         espn_rec = (res.get("teams") or {}).get(side)
         try:
@@ -590,10 +592,10 @@ def research_match(m: dict, ctx: Ctx) -> dict:
             web["haber"] += [{**n, "takim": side} for n in news]
         parts[side] = {}
         recs = []
-        for src in (ctx.fpl, ctx.af):
-            k = match_any(m[side], src)
-            if k:
-                recs.append(src[k])
+        if ctx.fpl and FA.fpl_fixture(m) and (k := match_any(m[side], ctx.fpl)):
+            recs.append(ctx.fpl[k])
+        if injuries := FA.fixture_injuries(ctx.af or {}, af_fixture, side):
+            recs.append(injuries)
         lu = lineup_from_espn(m[side], espn_rec)
         if lu:
             recs.append(lu)
@@ -700,7 +702,7 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
     if ctx is None:
         fpl = {}
         try:
-            fpl = FA.fetch_fpl() if any(m.get("league") == "İngiltere Premier Lig" for m in cands) else {}
+            fpl = FA.fetch_fpl() if any(FA.fpl_fixture(m) for m in cands) else {}
         except Exception:  # noqa: BLE001
             fpl = {}
         af = {}
@@ -721,6 +723,7 @@ def attach(out: list[dict], day: dt.date, *, shield: bool | None = None, http: H
                 fixtures = []
                 for d in sorted({ko.date().isoformat() for m in cands if (ko := recorded_kickoff(m)) is not None}):
                     fixtures.extend(FA.fetch_af_fixtures(d))
+                ctx.af_fixtures = fixtures
                 ctx.iki_ayak = IA.attach_second_legs(cands, fixtures)
             except Exception:  # noqa: BLE001
                 ctx.iki_ayak = {}
