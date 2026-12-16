@@ -362,35 +362,48 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
 
 # ------------------------------------------------------------------------------------------------ kapanış fiyatı
 def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, str]) -> dict[str, dict[str, Any]]:
-    """Her pazar için maça kadar kaydedilmiş son taze fiyat; pazar zamanları bağımsızdır."""
-    best = {}
-    timestamps = {}
-    for p in prices:
-        mid = p.get("id")
-        if mid not in kickoffs:
+    """Keep each market's last unambiguous pre-match quote for this exact fixture."""
+    from quantfoot.data.fixture_time import fixture_time
+
+    markets = (("x12", "fetched_utc", "kaynak", "kayit_utc", 3),
+               ("ou25", "ou25_fetched_utc", "ou25_source", "ou25_kayit_utc", 2))
+    latest = {}
+    for row in prices:
+        mid = row.get("id")
+        ko = fixture_time(kickoffs.get(mid))
+        recorded = fixture_time(row.get("kayit_utc"))
+        if ko is None or recorded is None or recorded >= ko:
             continue
-        for field, stamp_key in (("x12", "fetched_utc"), ("ou25", "ou25_fetched_utc")):
-            if not p.get(field):
+        if "kickoff_utc" in row and fixture_time(row["kickoff_utc"]) != ko:
+            continue
+        for field, stamp_key, source_key, record_key, size in markets:
+            vec = row.get(field)
+            if (not isinstance(vec, (list, tuple)) or len(vec) != size
+                    or not all(type(x) in (int, float) and math.isfinite(x) and x > 1.0 for x in vec)):
                 continue
-            try:
-                seen = utc(p[stamp_key])
-                recorded = utc(p["kayit_utc"])
-                if not seen <= recorded < utc(kickoffs[mid]):
-                    continue
-                if recorded - seen > dt.timedelta(hours=MAX_SHARP_AGE_H):
-                    continue
-            except (KeyError, TypeError, ValueError):
+            source_ko = field + "_kickoff_utc"
+            if source_ko in row and fixture_time(row[source_ko]) != ko:
+                continue
+            seen = fixture_time(row.get(stamp_key))
+            if seen is None or not dt.timedelta(0) <= recorded - seen <= dt.timedelta(hours=MAX_SHARP_AGE_H):
                 continue
             key = (mid, field)
-            if key in timestamps and seen < timestamps[key]:
-                continue
-            timestamps[key] = seen
-            row = best.setdefault(mid, {"id": mid})
-            row.update({field: p[field], stamp_key: p[stamp_key]})
-            if field == "x12":
-                row.update(kayit_utc=p["kayit_utc"], kaynak=p.get("kaynak"))
-            else:
-                row.update(ou25_source=p.get("ou25_source"), ou25_kayit_utc=p["kayit_utc"])
+            sample = {field: list(vec), stamp_key: row[stamp_key], record_key: row["kayit_utc"],
+                      source_key: row.get(source_key)}
+            if source_ko in row:
+                sample[source_ko] = ko.isoformat()
+            priority = (recorded, source_ko not in row, str(row.get(source_key) or ""),
+                        str(row["kayit_utc"]), str(row[stamp_key]))
+            prev = latest.get(key)
+            if prev is None or seen > prev[0]:
+                latest[key] = seen, {tuple(vec)}, priority, sample
+            elif seen == prev[0]:
+                variants = prev[1] | {tuple(vec)}
+                latest[key] = (seen, variants, priority, sample) if priority < prev[2] else (seen, variants, *prev[2:])
+    best = {}
+    for (mid, _), (_, variants, _, sample) in latest.items():
+        if len(variants) == 1:
+            best.setdefault(mid, {"id": mid}).update(sample)
     return best
 
 

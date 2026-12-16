@@ -70,6 +70,11 @@ def test_sharp_prices_recorded_when_asked(tmp_path, monkeypatch):
     assert out["keskin"] == 1
     rows = IK.Ledger(args.kok).read("fiyatlar")
     assert {r["kaynak"] for r in rows} == {"Nesine", "Pinnacle (TheOddsAPI)"}
+    sharp, = [r for r in rows if r["kaynak"] != "Nesine"]
+    assert sharp["x12_kickoff_utc"] == sharp["ou25_kickoff_utc"] == ref["kickoff_utc"]
+    wrong = {**ref, "kickoff_utc": "2026-12-12T17:15:00Z"}
+    n = mod.nesine_rows(nd.parse_prebulten(_payload()), IK.Ledger(args.kok).read("tahminler"), NOW)
+    assert mod.sharp_rows(n, [wrong]) == []
 
 
 def test_unmatched_match_gets_own_id(tmp_path):

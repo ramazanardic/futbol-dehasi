@@ -46,27 +46,40 @@ def comparison(joined, pro):
 
 
 def movements(rows, forecasts):
-    endpoints = {}
+    from quantfoot.data.fixture_time import fixture_time
+    from quantfoot.evaluation.ileri_piyasa import MARKETS, _STATUS_LABELS
+
+    family = {label: market for market, keys in MARKETS.items() for label in keys}
+    observations = {}
     for row in rows:
         t = forecasts.get(row.get("id"))
         if not t:
             continue
-        try:
-            seen = ik.utc(row["kayit_utc"])
-            if seen >= min(ik.utc(row["kickoff_utc"]), ik.utc(t["kickoff_utc"])):
-                continue
-        except (TypeError, ValueError, KeyError):
+        ko = fixture_time(t.get("kickoff_utc"))
+        recorded = fixture_time(row.get("kayit_utc"))
+        seen = fixture_time(row.get("bulten_gozlem_utc", row.get("kayit_utc")))
+        if ko is None or recorded is None or seen is None or not seen <= recorded < ko:
             continue
+        if fixture_time(row.get("kickoff_utc")) != ko or (
+            "bulten_kickoff_utc" in row and fixture_time(row["bulten_kickoff_utc"]) != ko
+        ):
+            continue
+        statuses = row.get("pazar_durum") or {}
         for market, odds in (row.get("oranlar") or {}).items():
-            if not isinstance(odds, (int, float)) or not math.isfinite(odds) or odds <= 1:
+            label = family.get(market)
+            status_key = _STATUS_LABELS.get(label, label)
+            if isinstance(statuses, dict) and status_key in statuses and statuses[status_key] != "açık":
                 continue
-            key = (t["id"], market)
-            point = (seen, odds)
-            first, last = endpoints.get(key, (point, point))
-            endpoints[key] = (point if seen < first[0] else first, point if seen >= last[0] else last)
+            if type(odds) not in (int, float) or not math.isfinite(odds) or odds <= 1:
+                continue
+            observations.setdefault((t["id"], market), {}).setdefault(seen, set()).add(odds)
     changes = []
-    for (mid, market), ((start, first), (end, last)) in endpoints.items():
-        if start == end or first == last:
+    for (mid, market), points in observations.items():
+        start, end = min(points), max(points)
+        if start == end or len(points[start]) != 1 or len(points[end]) != 1:
+            continue
+        first, last = next(iter(points[start])), next(iter(points[end]))
+        if first == last:
             continue
         t = forecasts[mid]
         changes.append({"mac": f"{t.get('home', mid)} – {t.get('away', '')}", "pazar": market,

@@ -775,3 +775,37 @@ def test_daily_pick_persists_billboard_and_model_kickoff(tmp_path):
         assert IK.utc(pick["bulten_kickoff_utc"]) == IK.utc(KO)
         assert IK.utc(pick["model_kickoff_utc"]) == IK.utc(KO)
         assert IK.utc(pick["bulten_gozlem_utc"]) == T0
+
+
+def test_closing_selects_source_kickoff_for_each_market_independently():
+    base = {"id": "a", "kickoff_utc": KO, "kayit_utc": "2026-12-12T16:59Z",
+            "fetched_utc": "2026-12-12T16:58Z", "ou25_fetched_utc": "2026-12-12T16:57Z",
+            "x12": [1.8, 3.7, 4.7], "ou25": [2.0, 1.9]}
+    bad = {**base, "x12_kickoff_utc": "2026-12-12T17:15Z", "ou25_kickoff_utc": KO}
+    assert IK.closing_prices([bad], {"a": KO})["a"].get("x12") is None
+    assert IK.closing_prices([bad], {"a": KO})["a"]["ou25"] == base["ou25"]
+    assert not IK.closing_prices([{**base, "kickoff_utc": "2026-12-12T17:15Z"}], {"a": KO})
+
+
+def test_closing_conflict_at_latest_same_observation_is_not_order_dependent():
+    base = {"id": "a", "kickoff_utc": KO, "kayit_utc": "2026-12-12T16:59Z",
+            "fetched_utc": "2026-12-12T16:58Z", "ou25_fetched_utc": "2026-12-12T16:57Z",
+            "x12": [1.8, 3.7, 4.7], "ou25": [2.0, 1.9]}
+    other = {**base, "x12": [1.9, 3.7, 4.7]}
+    for rows in ([base, other], [other, base]):
+        closing = IK.closing_prices(rows, {"a": KO})["a"]
+        assert "x12" not in closing and closing["ou25"] == [2.0, 1.9]
+
+
+def test_closing_writer_keeps_exact_provider_kickoffs_independent(tmp_path):
+    ledger = IK.Ledger(tmp_path)
+    S.kaydet(ledger, _refs(_ref()), T0, None)
+    now = T0 + dt.timedelta(minutes=15)
+    current = {**_ref(), "ou": None, "fetched_utc": IK.iso(now - dt.timedelta(minutes=1))}
+    shifted = {**_ref(), "kickoff_utc": "2026-12-12T17:15:00Z",
+               "fetched_utc": IK.iso(now), "x12": [1.5, 4.5, 6.0]}
+    S.kaydet(ledger, _refs(current, shifted), now, None)
+    row = [r for r in ledger.read("fiyatlar") if r["kickoff_utc"] == KO][-1]
+    assert row["fetched_utc"] == current["fetched_utc"]
+    assert row["x12"] == current["x12"] and row["x12_kickoff_utc"] == KO
+    assert row.get("ou25") is None

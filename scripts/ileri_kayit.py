@@ -93,8 +93,36 @@ def _fetched(ref: dict) -> dt.datetime:
         return dt.datetime.min.replace(tzinfo=dt.timezone.utc)
 
 
-def _latest_prices(group: list[dict], now: dt.datetime) -> dict[str, Any]:
-    return _prices(max(group, key=_fetched), group, now)
+def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str) -> dict[str, Any]:
+    """Stamp each market with its actual provider fixture, not the merged group head."""
+    ko = fixture_time(kickoff)
+    if ko is None:
+        return {}
+
+    def quote(field, prices, stamp, source, row):
+        observed = fixture_time(row.get("fetched_utc"))
+        if observed is None or not dt.timedelta(0) <= now - observed <= dt.timedelta(hours=IK.MAX_SHARP_AGE_H):
+            return None
+        return {field: prices, stamp: observed.isoformat(), source: row.get("source"),
+                field + "_kickoff_utc": ko.isoformat()}
+
+    observations = []
+    for row in group:
+        if fixture_time(row.get("kickoff_utc")) != ko:
+            continue
+        x12 = ([round(float(o), 4) for o in row["x12"]] if G._sharp_x12(row) else None)
+        bands = {"id": "fixture", "kickoff_utc": kickoff, "kayit_utc": now.isoformat()}
+        if x12:
+            bands.update(quote("x12", x12, "fetched_utc", "kaynak", row) or {})
+        if (ou25 := G._ou25(row)):
+            bands.update(quote("ou25", ou25, "ou25_fetched_utc", "ou25_source", row) or {})
+        observations.append(bands)
+    merged = IK.closing_prices(observations, {"fixture": kickoff}).get("fixture", {})
+    if not merged:
+        return {}
+    return {key: merged.get(key) for key in
+            ("x12", "fetched_utc", "kaynak", "x12_kickoff_utc", "ou25", "ou25_fetched_utc",
+             "ou25_source", "ou25_kickoff_utc")}
 
 
 def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
@@ -318,9 +346,12 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                         "markets": broad,
                     })
                     broad_ids.add(rec["id"])
-        obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **_latest_prices(group, now)}
-        prev = last_price.get(rec["id"])
-        if prev is None or any(prev.get(k) != obs[k] for k in ("kaynak", "fetched_utc", "x12", "ou25", "ou25_source", "ou25_fetched_utc")):
+        snapshots = _latest_prices(group, now, rec["kickoff_utc"])
+        obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **snapshots}
+        prev = last_price.get(rec["id"]) or {}
+        if snapshots and any(prev.get(k) != snapshots.get(k) for k in
+                             ("kaynak", "fetched_utc", "x12", "x12_kickoff_utc",
+                              "ou25", "ou25_source", "ou25_fetched_utc", "ou25_kickoff_utc")):
             new_p.append(obs)
             last_price[rec["id"]] = obs
 

@@ -185,7 +185,7 @@ def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: 
 
         for group in G.group_references(refs):
             if IKS._find_record(group, [rec]) is not None:
-                latest = IKS._latest_prices(group, now)
+                latest = IKS._latest_prices(group, now, rec["kickoff_utc"])
                 q = _timestamp(latest.get("fetched_utc"))
                 if q is not None and q <= now and q < IK.utc(rec["kickoff_utc"]) and _valid_price(latest.get("x12"), 3):
                     rows.append({**latest, "fiyat_utc": IK.iso(q)})

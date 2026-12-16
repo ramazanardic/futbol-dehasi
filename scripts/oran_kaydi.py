@@ -142,10 +142,9 @@ def sharp_rows(nes: list[dict], refs: list[dict]) -> list[dict]:
         if rec is None:
             continue
         n = by_id[rec["id"]]
-        p = IKS._latest_prices(group, IK.utc(n["kayit_utc"]))
-        out.append({"id": rec["id"], "kayit_utc": n["kayit_utc"], "fetched_utc": p["fetched_utc"],
-                    "kaynak": p["kaynak"], "kickoff_utc": n["kickoff_utc"], "x12": p["x12"], "ou25": p["ou25"],
-                    "ou25_fetched_utc": p["ou25_fetched_utc"], "ou25_source": p["ou25_source"]})
+        p = IKS._latest_prices(group, IK.utc(n["kayit_utc"]), n["kickoff_utc"])
+        if p.get("x12"):
+            out.append({"id": rec["id"], "kayit_utc": n["kayit_utc"], "kickoff_utc": n["kickoff_utc"], **p})
     return out
 
 
@@ -158,9 +157,11 @@ def _key(row: dict) -> tuple:
 
 
 def _sig(row: dict) -> str:
-    return json.dumps([row.get("x12"), row.get("ou25"), row.get("oranlar"),
-                       None if row["kaynak"] == "Nesine" else row.get("fetched_utc"), row.get("kickoff_utc")],
-                      sort_keys=True)
+    signature = [row.get("x12"), row.get("ou25"), row.get("oranlar"),
+                 None if row["kaynak"] == "Nesine" else row.get("fetched_utc"), row.get("kickoff_utc")]
+    if row["kaynak"] != "Nesine":
+        signature.extend(row.get(key) for key in ("x12_kickoff_utc", "ou25_kickoff_utc", "ou25_fetched_utc"))
+    return json.dumps(signature, sort_keys=True)
 
 
 class Recorder:

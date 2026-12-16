@@ -21,3 +21,14 @@ def test_movements_ignore_postkickoff_and_sort_observations():
             for h, o in [(18, 3), (19, 4), (12, 2)]]
     [change] = movements(rows, {'a': t})
     assert (change['ilk'], change['son'], change['yuzde']) == (2, 3, 50)
+
+
+def test_movements_uses_board_observation_and_same_fixture():
+    t = {'id': 'a', 'home': 'A', 'away': 'B', 'kickoff_utc': '2026-12-11T19:00:00Z'}
+    first = {**t, 'kayit_utc': '2026-12-11T14:00:00Z', 'oranlar': {'MS X': 2.0}}
+    last = {**t, 'kayit_utc': '2026-12-11T18:01:00Z', 'bulten_gozlem_utc': '2026-12-11T18:00:00Z',
+            'bulten_kickoff_utc': t['kickoff_utc'], 'oranlar': {'MS X': 3.0}}
+    bad = {**last, 'kayit_utc': '2026-12-11T18:50:00Z', 'bulten_gozlem_utc': '2026-12-11T18:49:00Z',
+           'bulten_kickoff_utc': '2026-12-11T19:15:00Z', 'oranlar': {'MS X': 4.0}}
+    [change] = movements([first, last, bad], {'a': t})
+    assert change['son'] == 3.0 and change['son_utc'] == '2026-12-11T18:00:00+00:00'

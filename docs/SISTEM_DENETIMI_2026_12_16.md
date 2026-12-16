@@ -149,3 +149,10 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Günlük seçim satırı Nesine bülteni, kullanılan model/referans ve varsa gol referansının gerçek maç saatini taşır. Bülten gözlem saati kanıt varsa eklenir. Alanlardan biri defterin başlama saatiyle çelişirse veya girdi seçim saatinden sonraysa seçim yazılmaz. Geçmişte kanıtı olmayan satırlara geriye dönük zaman eklenmedi.
 - Uyarının başarı defterine bağlanması için tekil tahmin ve tam maç saati gerekir. Uyarı satırında kullanılan referansların gözlem ve başlama saatleri saklanır; kanıt çelişirse uyarı kaydı kalır, başarı hesabına bağlanmaz. Bildirim tetikleri, eşikler ve gönderim yolları değişmedi.
 - Ölçüm reddedilen satırı tekilleştirmeden önce atar; böylece ilk çelişkili kayıt daha sonra geçerli kaydı engellemez. `d2ea7f4` sabit arşivinde 680 ölçüme uygun günlük seçim (581 sonuçlanmış) ve 1 henüz sonuçlanmamış bağlı uyarı değişmedi. Dört negatif regresyonda eski davranış üretildi ve düzeltildi.
+
+### Tur 22 — Global kapanış kaydı ve Nesine fiyat hareketi
+
+- Global kapanış arşivi, MS ve 2,5 oranlarının gerçek sağlayıcı maç saatini ayrı saklar. Saat uyuşmayan kaynak, diğer pazarın geçerli fiyatını düşürmez. Aynı pazarda aynı gözlem anında iki farklı vektör varsa son yazılan seçilmez. Ham arşiv ve canlı tahmin kuralları değişmez.
+- Nesine hareket paneli, mevcutsa bültenin gerçek gözlem saatini kullanır, daha sonra yazılan saati yeni fiyat gözlemi saymaz. Maç saati çelişen, açık olmadığı belirtilen ve aynı uç gözlemde çelişen fiyatları hareket hesabına almaz. Zaman kanıtı olmayan eski kayıtların saati yeniden yazılmaz.
+- Sabit `6b13343` arşivi: 7.459 keskin fiyat satırı, MS 747 ve 2,5 630 kapanış kapsamı; 8.395 Nesine hareketi. Kapsam sayıları değişmedi. Dört sentetik regresyonda yanlış saat, eşzamanlı çelişki ve kayıt/gözlem saati farkı sınandı.
+- Aynı yardımcıyı kullanan isteğe bağlı keskin oran kaydı ve ilk 11 raporu da beklenen fikstür saatini geçirir. Kullanıcının bilgisayarındaki görevler veya zamanlama değiştirilmedi.
