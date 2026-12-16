@@ -1,0 +1,65 @@
+{
+  "purpose": "research_only_no_production_ledger",
+  "target": "Polokwane City–Golden Arrows",
+  "kickoff_utc": "2026-12-16T16:00:00+00:00",
+  "control_utc": "2026-12-16T13:42:35+00:00",
+  "latest_two_source_observation_utc": "2026-12-16T14:17:51+00:00",
+  "source_report": "reports/research/psl-archive-reconciliation-2026-12-16.json",
+  "result_known": false,
+  "arms": {
+    "base": {
+      "training_rows": 86,
+      "latest_training_date": "2026-12-09",
+      "forecast": {
+        "home": 0.2422,
+        "draw": 0.4328,
+        "away": 0.325,
+        "1.5 Üst": 0.40566,
+        "2.5 Üst": 0.168583,
+        "3.5 Üst": 0.053533,
+        "4.5 Üst": 0.014773,
+        "KG Var": 0.273798,
+        "Ev 1.5 Üst": 0.127508,
+        "Dep 1.5 Üst": 0.1726
+      }
+    },
+    "control_before_observation": {
+      "training_rows": 86,
+      "latest_training_date": "2026-12-09",
+      "forecast": {
+        "home": 0.2422,
+        "draw": 0.4328,
+        "away": 0.325,
+        "1.5 Üst": 0.40566,
+        "2.5 Üst": 0.168583,
+        "3.5 Üst": 0.053533,
+        "4.5 Üst": 0.014773,
+        "KG Var": 0.273798,
+        "Ev 1.5 Üst": 0.127508,
+        "Dep 1.5 Üst": 0.1726
+      }
+    },
+    "augmented": {
+      "training_rows": 93,
+      "latest_training_date": "2026-12-15",
+      "forecast": {
+        "home": 0.2408,
+        "draw": 0.4217,
+        "away": 0.3375,
+        "1.5 Üst": 0.405784,
+        "2.5 Üst": 0.167117,
+        "3.5 Üst": 0.051806,
+        "4.5 Üst": 0.013883,
+        "KG Var": 0.267276,
+        "Ev 1.5 Üst": 0.123902,
+        "Dep 1.5 Üst": 0.177137
+      }
+    }
+  },
+  "paired_input_cutoff_utc": "2026-12-16T14:30:00+00:00",
+  "generated_utc": "2026-12-16T14:35:21+00:00",
+  "source_suite_commit": "639d1594b9e63d7e433aa5dd4ab49da884cdfb55",
+  "frozen_input_blob": "b32f59ffb9c96d7f20b23f611554e47946ff2e7a",
+  "scope": "One native, goals-only Pro fixture. No price, lineups, calibration adjustment or retrospective settlement. Not a production forecast.",
+  "repeated_identical": true
+}
