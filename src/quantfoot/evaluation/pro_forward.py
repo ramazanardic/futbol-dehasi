@@ -2,7 +2,7 @@
 import csv
 import datetime as dt
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Mapping
 from numbers import Real
 
@@ -83,13 +83,26 @@ def _closing_snapshot(rows, kickoff, observed):
             "ou25_source": quote.get("ou25_source"), "kapanis": ik.slim(market_prob, keys)}
 
 
-def record(ledger, root, now, clock, version):
+def record(ledger, root, now, clock, version, *, diagnostics=None):
     from quantfoot.evaluation.performans_paneli import PAIR_MIN_LEAD_MINUTES
 
     existing = {r["id"] for r in ledger.read("pro")}
+    counts = diagnostics if diagnostics is not None else {}
+    counts.update(dict.fromkeys((
+        "gelecek_tekil", "onceden_kayitli", "lig_kodu_yok", "lig_arsivi_yok",
+        "lig_gecmisi_yetersiz", "takim_eslesmedi", "motor_tahmin_uretmedi",
+        "baslamadan_yetismedi", "yeni_tahmin", "ince_takim_gecmisi", "eszamanli_kapanis",
+    ), 0))
     by_league = defaultdict(list)
     for row in ik.prematch(ledger.read_canonical("tahminler")[0]).values():
-        if row["id"] not in existing and ik.utc(row["kickoff_utc"]) > now and row.get("lig"):
+        if ik.utc(row["kickoff_utc"]) <= now:
+            continue
+        counts["gelecek_tekil"] += 1
+        if row["id"] in existing:
+            counts["onceden_kayitli"] += 1
+        elif not isinstance(row.get("lig"), str) or not row["lig"].isalnum():
+            counts["lig_kodu_yok"] += 1
+        else:
             by_league[row["lig"]].append(row)
     if not by_league:
         return 0
@@ -100,38 +113,48 @@ def record(ledger, root, now, clock, version):
         stamped = fixture_time(row.get("kayit_utc"))
         if row.get("id") in active_ids and stamped is not None and stamped >= run_start:
             current_quotes[row["id"]].append(row)
-    total = 0
     for league, rows in by_league.items():
         day = now.date()
         start = day.year if day.month >= 7 else day.year - 1
         season = f"{start % 100:02}{(start + 1) % 100:02}"
         path = root / f"season_{season}" / f"{league}.csv"
-        if not league.isalnum() or not path.is_file():
+        if not path.is_file():
+            counts["lig_arsivi_yok"] += len(rows)
             continue
         matches = history(path, day)
         if len(matches) < 10:
+            counts["lig_gecmisi_yetersiz"] += len(rows)
             continue
-        teams = {team for m in matches for team in (m.home, m.away)}
+        team_games = Counter(team for m in matches for team in (m.home, m.away))
         fixtures = []
+        thin_team = set()
         for row in rows:
-            home, away = (team_name(row[k], teams) for k in ("home", "away"))
+            home, away = (team_name(row[k], team_games) for k in ("home", "away"))
             if home and away and home != away:
+                if min(team_games[home], team_games[away]) < 2:
+                    thin_team.add(row["id"])
                 ko = ik.utc(row["kickoff_utc"])
                 fixtures.append(OpenMatchdayFixture(None, ko.date().isoformat(), ko.strftime("%H:%M"),
                                                      home, away, row["kickoff_utc"], row["id"]))
+            else:
+                counts["takim_eslesmedi"] += 1
         for offset in range(0, len(fixtures), 40):
             batch = fixtures[offset:offset + 40]
             output = forecast_from_league_data(league, league, season, matches, {}, {}, batch, limit=len(batch),
                                                use_kapanis=False, auto_calibrate=False, market_weight=0.0)
+            emitted = {f["id"] for f in output["fixtures"]}
+            counts["motor_tahmin_uretmedi"] += sum(f.match_id not in emitted for f in batch)
             stamp = clock()
             saved = []
             for f in output["fixtures"]:
                 observed = clock() if current_quotes.get(f["id"]) else stamp
                 if observed >= ik.utc(f["kickoff_utc"]):
+                    counts["baslamadan_yetismedi"] += 1
                     continue
                 closing = _closing_snapshot(current_quotes.get(f["id"], []), f["kickoff_utc"], observed)
                 completed = clock() if closing else observed
                 if completed >= ik.utc(f["kickoff_utc"]):
+                    counts["baslamadan_yetismedi"] += 1
                     continue
                 if closing and completed > ik.utc(f["kickoff_utc"]) - dt.timedelta(minutes=PAIR_MIN_LEAD_MINUTES):
                     closing = None
@@ -145,5 +168,7 @@ def record(ledger, root, now, clock, version):
                 if closing:
                     row["kap_eszamanli"] = {**closing, "kayit_utc": row["kayit_utc"]}
                 saved.append(row)
-            total += ledger.append("pro", saved)
-    return total
+            counts["yeni_tahmin"] += ledger.append("pro", saved)
+            counts["ince_takim_gecmisi"] += sum(row["id"] in thin_team for row in saved)
+            counts["eszamanli_kapanis"] += sum("kap_eszamanli" in row for row in saved)
+    return counts["yeni_tahmin"]

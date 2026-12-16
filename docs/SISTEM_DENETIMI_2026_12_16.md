@@ -191,3 +191,8 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 
 - Fiyat defteri oran vektörü aynı kalsa bile kaynağın yeni gözlem zamanını kaydeder. Aynı gözlemin sonraki turda tekrar okunması yeni satır üretmez. Bu ayrım sentetik bir tekrar testiyle sabitlendi; seçim kurallarında değişiklik yok.
 - Sabit `f9229db` defterinde aynı maç ve kaynak serisinde ardışık 1X2 vektörü değişmeden gözlem zamanının ilerlediği 1.280 kayıt var. Bu, yeni gözlemin fiyat değişmediği için kaybolmadığını gösterir; yeni Pro/Kapanış eşleşmesi veya isabet kanıtı değildir.
+
+### Tur 29 — Pro tahmini çıkmadığında nedeni sayma
+
+- Normal ileri koşu `calisma.jsonl` satırına araştırma amaçlı `pro_kapsam` ekler. Gelecek tekil maçları daha önce Pro kaydı var, lig kodu yok, sezon dosyası yok, lig geçmişi yetersiz, takım eşleşmedi, motor tahmin döndürmedi, maç başlamadan kayıt tamamlanmadı ve yeni kayıt olarak ayırır. Tek geçmiş takım maçı ve eşzamanlı Kapanış, yalnız yeni kayıtların alt sayılarıdır. Önceki `pro` sayısı ve tahmin politikası korunur.
+- Sabit `d600352` defterinin 13:25 UTC salt okunur denetiminde 36 gelecek maçtan 35'inde standart Pro lig kodu yoktu; birinde Pro zaten kayıtlıydı. 35 maçın 24'ünde bülten lig adı defterde vardı, 11'inde o da yoktu. Lig adı olması, o lig için eğitim verisi veya doğru eşleşme kanıtı değildir. Bu, tüm Nesine bülteni veya yeni normal koşu sayısı değildir.

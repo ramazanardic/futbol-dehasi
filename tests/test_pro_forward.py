@@ -49,7 +49,9 @@ def test_pro_records_once_with_an_observed_prematch_timestamp(tmp_path, monkeypa
 def test_pro_does_not_write_a_prediction_completed_at_kickoff(tmp_path, monkeypatch):
     ledger, root = prepare(tmp_path)
     monkeypatch.setattr(pro, "forecast_from_league_data", predict_only_prior)
-    assert pro.record(ledger, root, NOW, lambda: KO, "revision") == 0
+    diagnostics = {}
+    assert pro.record(ledger, root, NOW, lambda: KO, "revision", diagnostics=diagnostics) == 0
+    assert diagnostics["baslamadan_yetismedi"] == 1
     assert ledger.read("pro") == []
 
 
@@ -89,9 +91,47 @@ def test_new_pro_record_freezes_current_verified_closing_without_rewriting_first
     ledger.append("fiyatlar", [quote])
     seen = later + dt.timedelta(seconds=4)
     original = ledger.read("tahminler")
-    assert pro.record(ledger, root, later, lambda: seen, "v") == 1
+    diagnostics = {}
+    assert pro.record(ledger, root, later, lambda: seen, "v", diagnostics=diagnostics) == 1
+    assert diagnostics["eszamanli_kapanis"] == 1
     row, = ledger.read("pro")
     pair = row["kap_eszamanli"]
     assert pair["kayit_utc"] == row["kayit_utc"] == ik.iso(seen)
     assert pair["fetched_utc"] == quote["fetched_utc"]
     assert "2.5 Üst" in pair["kapanis"] and ledger.read("tahminler") == original
+
+
+def test_pro_run_diagnostics_count_each_upcoming_fixture_once(tmp_path, monkeypatch):
+    ledger, root = prepare(tmp_path)
+    src = root / "season_2627" / "E0.csv"
+    with src.open("a", encoding="utf-8") as file:
+        file.write("\n10/12/2026,One Game,South Town,1,0,,\n")
+    (src.parent / "E2.csv").write_text("Date,HomeTeam,AwayTeam,FTHG,FTAG\n01/12/2026,A,B,1,1\n",
+                                       encoding="utf-8")
+    base, = ledger.read("tahminler")
+    ledger.append("tahminler", [
+        {**base, "id": "unknown", "home": "No Archive Club"},
+        {**base, "id": "thin_team", "home": "One Game"},
+        {**base, "id": "no_league", "lig": None},
+        {**base, "id": "no_csv", "lig": "E1"},
+        {**base, "id": "too_short", "lig": "E2"},
+        {**base, "id": "already"},
+        {**base, "id": "finished", "kickoff_utc": ik.iso(NOW)},
+    ])
+    ledger.append("pro", [{**base, "id": "already"}])
+
+    def predict(*args, **options):
+        return {"latest_result_date": "2026-12-10", "fixtures": [
+            {"id": fx.match_id, "kickoff_utc": fx.kickoff_utc,
+             "forecast": {"1x2": {"home": .5, "draw": .25, "away": .25}}}
+            for fx in args[6]
+        ]}
+
+    monkeypatch.setattr(pro, "forecast_from_league_data", predict)
+    diagnostics = {}
+    assert pro.record(ledger, root, NOW, lambda: NOW, "v", diagnostics=diagnostics) == 2
+    assert diagnostics == {"gelecek_tekil": 7, "onceden_kayitli": 1, "lig_kodu_yok": 1,
+                           "lig_arsivi_yok": 1, "lig_gecmisi_yetersiz": 1, "takim_eslesmedi": 1,
+                           "motor_tahmin_uretmedi": 0, "baslamadan_yetismedi": 0,
+                           "yeni_tahmin": 2, "ince_takim_gecmisi": 1, "eszamanli_kapanis": 0}
+    assert {r["id"] for r in ledger.read("pro")} == {"already", "fixture", "thin_team"}

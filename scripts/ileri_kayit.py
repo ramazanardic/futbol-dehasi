@@ -720,8 +720,11 @@ def main(argv: list[str] | None = None) -> int:
             if not args.simdi:
                 from quantfoot.evaluation.pro_forward import record
 
+                pro_diagnostics = {}
                 run["pro"] = record(ledger, ROOT / "data/global_odds/latest", now,
-                                    lambda: dt.datetime.now(dt.timezone.utc), _version())
+                                    lambda: dt.datetime.now(dt.timezone.utc), _version(),
+                                    diagnostics=pro_diagnostics)
+                run["pro_kapsam"] = pro_diagnostics
                 from quantfoot.evaluation.pro_expanded import record as record_expanded
 
                 try:
