@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T23:27:59+00:00",
+ "generated_utc": "2026-12-16T23:57:59+00:00",
  "full_utc": "2026-12-16T22:10:18+00:00",
  "references": [
   {
@@ -5657,70 +5657,90 @@
    "away": "Santa Fe",
    "kickoff_utc": "2026-12-17T00:30:00Z",
    "x12": [
-    2.3128,
-    3.6937,
-    3.3683
+    2.3185,
+    3.6867,
+    3.3619
    ],
    "ou": [
     2.5,
     [
-     1.8297,
-     2.2053
+     1.8474,
+     2.18
     ]
    ],
-   "fetched_utc": "2026-12-16T23:27:39+00:00",
+   "fetched_utc": "2026-12-16T23:57:40+00:00",
    "x12_spread": 0.0111,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5788,
-     "NO|No": 0.4212
+     "YES|Yes": 0.5773,
+     "NO|No": 0.4227
     },
     "Half-time/full-time": {
-     "HOME_HOME|Atlético Bucaramanga / Atlético Bucaramanga": 0.2512,
-     "HOME_AWAY|Atlético Bucaramanga / Santa Fe": 0.0216,
+     "HOME_HOME|Atlético Bucaramanga / Atlético Bucaramanga": 0.2544,
+     "HOME_AWAY|Atlético Bucaramanga / Santa Fe": 0.0199,
      "HOME_DRAW|Atlético Bucaramanga / Draw": 0.0591,
-     "AWAY_HOME|Santa Fe / Atlético Bucaramanga": 0.03,
-     "AWAY_AWAY|Santa Fe / Santa Fe": 0.1558,
-     "AWAY_DRAW|Santa Fe / Draw": 0.055,
-     "DRAW_HOME|Draw / Atlético Bucaramanga": 0.1586,
-     "DRAW_AWAY|Draw / Santa Fe": 0.1092,
-     "DRAW_DRAW|Draw / Draw": 0.1594
+     "AWAY_HOME|Santa Fe / Atlético Bucaramanga": 0.0307,
+     "AWAY_AWAY|Santa Fe / Santa Fe": 0.1573,
+     "AWAY_DRAW|Santa Fe / Draw": 0.0549,
+     "DRAW_HOME|Draw / Atlético Bucaramanga": 0.159,
+     "DRAW_AWAY|Draw / Santa Fe": 0.1088,
+     "DRAW_DRAW|Draw / Draw": 0.1559
     },
     "Half-time result": {
-     "HOME|Atlético Bucaramanga": 0.3351,
-     "DRAW|Draw": 0.4177,
-     "AWAY|Santa Fe": 0.2471
+     "HOME|Atlético Bucaramanga": 0.3304,
+     "DRAW|Draw": 0.4231,
+     "AWAY|Santa Fe": 0.2465
     },
     "Odd or even score": {
      "ODD|Odd": 0.4988,
      "EVEN|Even": 0.5012
     },
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Atlético Bucaramanga / over 2.5 goals": 0.2749,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0832,
+     "AWAY_OVER|Santa Fe / over 2.5 goals": 0.188,
+     "HOME_UNDER|Atlético Bucaramanga / under 2.5 goals": 0.1526,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1895,
+     "AWAY_UNDER|Santa Fe / under 2.5 goals": 0.1118
+    },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.064,
-     "OVER|Over 0.5 goals": 0.936
+     "UNDER|Under 0.5 goals": 0.0638,
+     "OVER|Over 0.5 goals": 0.9362
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2299,
-     "OVER|Over 1.5 goals": 0.7701
+     "UNDER|Under 1.5 goals": 0.2309,
+     "OVER|Over 1.5 goals": 0.7691
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6896,
-     "OVER|Over 3.5 goals": 0.3104
+     "UNDER|Under 3.5 goals": 0.6912,
+     "OVER|Over 3.5 goals": 0.3088
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8517,
-     "OVER|Over 4.5 goals": 0.1483
+     "UNDER|Under 4.5 goals": 0.8496,
+     "OVER|Over 4.5 goals": 0.1504
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9371,
+     "OVER|Over 5.5 goals": 0.0629
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9762,
+     "OVER|Over 6.5 goals": 0.0238
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.2997,
-     "OVER|Over 0.5 goals": 0.7003
+     "UNDER|Under 0.5 goals": 0.3005,
+     "OVER|Over 0.5 goals": 0.6995
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.653,
-     "OVER|Over 1.5 goals": 0.347
+     "UNDER|Under 1.5 goals": 0.6569,
+     "OVER|Over 1.5 goals": 0.3431
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8767,
+     "OVER|Over 2.5 goals": 0.1233
     }
    },
-   "ou_spread": 0.0325
+   "ou_spread": 0.0292
   },
   {
    "source": "Smarkets (borsa)",
@@ -5904,12 +5924,16 @@
     3.4983
    ],
    "ou": null,
-   "fetched_utc": "2026-12-16T23:27:39+00:00",
+   "fetched_utc": "2026-12-16T23:57:40+00:00",
    "x12_spread": 0.0226,
    "markets": {
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.2826,
      "OVER|Over 1.5 goals": 0.7174
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7548,
+     "OVER|Over 3.5 goals": 0.2452
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8931,
