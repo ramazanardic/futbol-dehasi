@@ -80,7 +80,9 @@ jobs:
               son_fiyat=$t0
               git fetch -q --depth=1 origin main
               git reset -q --hard origin/main
+              PYTHONPATH=src python scripts/reconcile_ledger.py restore polymarket_golge "$backup"
               if python scripts/fetch_global_odds.py --light "$PENCERE_SAAT"; then
+                PYTHONPATH=src python scripts/reconcile_ledger.py snapshot polymarket_golge "$backup"
                 cp data/global_odds/latest/{references,fetch_log}.json "$backup/"
                 gonderildi=0
                 for i in 1 2 3 4; do
@@ -98,9 +100,11 @@ jobs:
                   git fetch -q --depth=1 origin main
                   git reset -q --hard origin/main
                   python scripts/fetch_global_odds.py --reconcile-refresh "$backup"
+                  PYTHONPATH=src python scripts/reconcile_ledger.py restore polymarket_golge "$backup"
                   sleep 5
                 done
                 if [ "$gonderildi" -eq 1 ]; then
+                  PYTHONPATH=src python scripts/reconcile_ledger.py clear polymarket_golge "$backup"
                   saglikli_tur=$((saglikli_tur + 1))
                 else
                   echo "::warning::Oranlar çekildi ama GitHub'a gönderilemedi."

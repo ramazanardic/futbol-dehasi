@@ -59,26 +59,36 @@ jobs:
           start=$(date +%s)
           tur=0
           hatali=0
+          bekleyen=$(mktemp -d)
+          trap 'rm -rf "$bekleyen"' EXIT
           while :; do
             tur=$((tur + 1))
             t0=$(date +%s)
             # En yeni defter ve lig karnesiyle başla (ileri-kayit ve oran-tazele araya commit atmış olabilir).
             git fetch -q --depth=1 origin main && git reset -q --hard origin/main
+            PYTHONPATH=src python scripts/reconcile_ledger.py restore uyari "$bekleyen"
             if ! python scripts/nesine_uyari.py --pencere "$PENCERE_SAAT" --ek-pazarlar; then
               hatali=$((hatali + 1))
               echo "uyarı turu başarısız ($hatali/$tur)"
             fi
-            git add data/ileri_kayit/*/uyari.jsonl 2>/dev/null || true
-            if ! git diff --cached --quiet; then
+            PYTHONPATH=src python scripts/reconcile_ledger.py snapshot uyari "$bekleyen"
+            gonderildi=0
+            for i in 1 2 3 4; do
+              git add data/ileri_kayit/*/uyari.jsonl 2>/dev/null || true
+              if git diff --cached --quiet; then gonderildi=1; break; fi
               git commit -q -m "data(nesine-uyari): $(date -u +%Y-%m-%dT%H:%MZ)"
-              c=$(git rev-parse HEAD)
-              for i in 1 2 3 4; do
-                git push -q && break
-                # Araya başka iş commit attı: yalnız bizim satırları (cherry-pick) en yeni main'in üstüne koy.
-                # Yorum zaten gönderildi; turu yeniden çalıştırmak çift bildirim olurdu.
-                echo "push çakıştı, yeniden"; sleep 5
-                git fetch -q --depth=1 origin main && git reset -q --hard origin/main && git cherry-pick "$c" >/dev/null
-              done
+              if git push -q; then gonderildi=1; break; fi
+              [ "$i" -lt 4 ] || break
+              # Bildirimi yeniden göndermeden sadece bekleyen defter satırlarını kurtar.
+              git fetch -q --depth=1 origin main && git reset -q --hard origin/main
+              PYTHONPATH=src python scripts/reconcile_ledger.py restore uyari "$bekleyen"
+              sleep 5
+            done
+            if [ "$gonderildi" -eq 1 ]; then
+              PYTHONPATH=src python scripts/reconcile_ledger.py clear uyari "$bekleyen"
+            else
+              hatali=$((hatali + 1))
+              echo "::warning::Uyarı defteri gönderilemedi; bekleyen satırlar bir sonraki turda korunuyor."
             fi
             now=$(date +%s)
             if [ $(( now - start + ARALIK_DK * 60 )) -ge $(( SURE_DK * 60 )) ]; then break; fi

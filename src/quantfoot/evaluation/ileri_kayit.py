@@ -27,6 +27,7 @@ import gzip
 import json
 import math
 import re
+import tempfile
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -36,6 +37,48 @@ TSI = dt.timezone(dt.timedelta(hours=3))
 KINDS = ("meta_golge", "pro", "pro_golge", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
          "nesine", "uyari", "mac_onu", "kor_pazar")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
+
+_RETRY_LEDGER_KEYS = {
+    "polymarket_golge": ("bucket_15m", "kickoff_utc", "home", "away"),
+    "uyari": ("anahtar",),
+}
+
+
+def append_distinct_lines(path: Path, incoming: bytes, kind: str) -> int:
+    """Append only unseen event identities, preserving already-published bytes."""
+    fields = _RETRY_LEDGER_KEYS[kind]
+
+    def key(line: bytes) -> tuple[str, ...]:
+        row = json.loads(line)
+        identity = tuple(str(row.get(f) or "") for f in fields)
+        if not all(identity):
+            # Preserve legacy incomplete rows without merging unrelated events.
+            return (json.dumps(row, sort_keys=True),)
+        return identity
+
+    old = path.read_bytes() if path.exists() else b""
+    known = {key(line) for line in old.splitlines() if line.strip()}
+    added = []
+    for line in incoming.splitlines():
+        if line.strip() and (identity := key(line)) not in known:
+            added.append(line)
+            known.add(identity)
+    if added:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("ab") as out:
+            separator = b"\n" if old and not old.endswith(b"\n") else b""
+            out.write(separator + b"\n".join(added) + b"\n")
+    return len(added)
+
+
+def restore_pending_appends(backup: Path, ledger: Path, kind: str) -> int:
+    """Replay unpublished appends on the latest main after a rejected Git push."""
+    if kind not in _RETRY_LEDGER_KEYS:
+        raise ValueError("Unknown retry ledger")
+    return sum(append_distinct_lines(ledger / p.parent.name / p.name, p.read_bytes(), kind)
+               for p in sorted(backup.glob(f"*/{kind}.jsonl"))
+               if re.fullmatch(r"\d{4}-\d{2}", p.parent.name))
+
 
 # Saklanan pazarlar. "Alt", "Yok" tümleyenidir; dosyayı küçük tutmak için yazılmaz.
 SHARED_GOAL_KEYS = ("1.5 Üst", "2.5 Üst", "3.5 Üst", "4.5 Üst", "KG Var", "Ev 1.5 Üst", "Dep 1.5 Üst")
@@ -133,14 +176,26 @@ class Ledger:
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.parent.name) or p.parent.name >= before_day:
                 continue
             raw_bytes = p.read_bytes()
-            data = raw_bytes
             gz = p.with_name(p.name + ".gz")
-            if gz.exists():
-                with gzip.open(gz, "rb") as fh:
-                    data = fh.read() + data
-            with gz.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as fh:
-                fh.write(data)
-            assert gzip.decompress(gz.read_bytes()).endswith(raw_bytes)
+            previous = gzip.decompress(gz.read_bytes()) if gz.exists() else b""
+            # A retry after publication but before removal must not append the same partition twice.
+            if not gz.exists() or not previous.endswith(raw_bytes):
+                content = previous + raw_bytes
+                with tempfile.NamedTemporaryFile(dir=gz.parent, prefix=gz.name, suffix=".tmp", delete=False) as raw:
+                    stage = Path(raw.name)
+                    try:
+                        with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as fh:
+                            fh.write(content)
+                    except BaseException:
+                        raw.close()
+                        stage.unlink(missing_ok=True)
+                        raise
+                try:
+                    if gzip.decompress(stage.read_bytes()) != content:
+                        raise OSError("Compressed ledger bytes differ from the original archive and appended partition")
+                    stage.replace(gz)
+                finally:
+                    stage.unlink(missing_ok=True)
             p.unlink()
             changed.extend([p, gz])
         return changed

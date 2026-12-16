@@ -896,3 +896,27 @@ def test_full_time_equivalent_goal_markets_share_a_single_probability_grid():
     _, _, full = S._probs([2.10, 3.4, 3.6], [1.9, 1.95], "E0")
     assert full["0-1 Gol"] == pytest.approx(full["1.5 Alt"], abs=1e-10)
     assert full["4-5 Gol"] + full["6+ Gol"] == pytest.approx(full["3.5 Üst"], abs=1e-10)
+
+
+def test_ledger_failed_compression_keeps_both_original_files(tmp_path, monkeypatch):
+    import gzip
+
+    led = IK.Ledger(tmp_path)
+    day = "2026-12-11"
+    raw = tmp_path / day / "kor_pazar.jsonl"
+    old = raw.with_suffix(".jsonl.gz")
+    raw.parent.mkdir()
+    raw.write_bytes(b'{"id":"new"}\n')
+    old.write_bytes(gzip.compress(b'{"id":"old"}\n', mtime=0))
+    before = old.read_bytes()
+    write = gzip.GzipFile.write
+
+    def failing_write(self, data):
+        write(self, data[:5])
+        raise OSError("interrupted compression")
+
+    monkeypatch.setattr(gzip.GzipFile, "write", failing_write)
+    with pytest.raises(OSError, match="interrupted compression"):
+        led.compress_old_days("kor_pazar", "2026-12-13")
+    assert old.read_bytes() == before
+    assert raw.read_bytes() == b'{"id":"new"}\n'
