@@ -117,7 +117,7 @@ def test_kalshi_dual_confirmation_unlimited_output_and_chunks():
     msg = format_telegram_message(alerts, current, include_digest=True)
     assert msg is not None
     assert "CIFT BORSA ONAYI" in msg
-    assert "(8 mac | 8 pazar)" in msg
+    assert "(8 maç, 8 pazar)" in msg
     chunks = split_telegram_chunks(msg, max_len=350)
     assert len(chunks) > 1
     assert all(len(c) <= 350 for c in chunks)
@@ -326,7 +326,7 @@ def test_grouped_output_kalshi_and_cooldown():
 
     msg = format_telegram_message(alerts, current, include_digest=True)
     assert msg is not None
-    assert "(1 mac | 2 pazar)" in msg
+    assert "(1 maç, 2 pazar)" in msg
     assert "TAZE PARA" in msg
     assert "CIFT BORSA ONAYI" in msg
     assert "[MS]" in msg and "[GOL]" in msg
@@ -360,3 +360,30 @@ def test_v2_needs_verified_future_kickoff_and_per_market_24h_volume():
         [{**rows[0], "volume_24h": 200, "volume_total": 300_000}], {"good": {"prob": 0.5}}, now=now,
     )
     assert alerts == []
+
+
+def test_telegram_shows_each_market_on_its_own_line_under_match():
+    common = {
+        "event_title": "Arsenal – Chelsea", "outcome": "Yes", "confidence": 70,
+        "confidence_label": "Orta", "volume_24h": 5500, "prev_prob": 0.55,
+        "prob": 0.62, "delta_prob": 0.07,
+    }
+    markets = [
+        dict(common, question="Arsenal kazanır", market_family="MS"),
+        dict(common, question="2,5 üst", market_family="GOL"),
+        dict(common, event_title="Inter – Milan", question="Karşılıklı gol", market_family="KG"),
+    ]
+    digest = format_telegram_message([], markets, include_digest=True)
+    digest_lines = digest.splitlines()
+    assert digest_lines.count("Arsenal – Chelsea") == 1
+    arsenal_index = digest_lines.index("Arsenal – Chelsea")
+    assert digest_lines[arsenal_index + 1].startswith("• [MS] Arsenal kazanır")
+    assert digest_lines[arsenal_index + 2].startswith("• [GOL] 2,5 üst")
+    assert "\n\nInter – Milan\n• [KG] Karşılıklı gol" in digest
+
+    alerts = format_telegram_message(markets[:2], [])
+    alert_lines = alerts.splitlines()
+    arsenal_index = alert_lines.index("Arsenal – Chelsea")
+    assert alert_lines[arsenal_index + 1].startswith("• [MS] Arsenal kazanır")
+    assert alert_lines[arsenal_index + 2].startswith("• [GOL] 2,5 üst")
+    assert "%55,0 → %62,0" in alerts

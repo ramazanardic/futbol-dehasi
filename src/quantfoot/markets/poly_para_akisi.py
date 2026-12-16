@@ -684,34 +684,58 @@ def _badges(row: Mapping[str, Any]) -> str:
     return (" | " + " | ".join(parts)) if parts else ""
 
 
+def _row_label(row: Mapping[str, Any], *, short: bool) -> str:
+    raw = (row.get("short_label") if short else None) or row["question"]
+    label = " ".join(str(raw).split())
+    outcome = " ".join(str(row.get("outcome") or "").split())
+    if outcome and outcome.casefold() != "yes" and outcome.casefold() != label.casefold():
+        translated = "Hayır" if outcome.casefold() == "no" else outcome
+        label += f" ({translated})"
+    return f"[{row.get('market_family') or 'DIGER'}] {label}"
+
+
+def _match_groups(rows: Iterable[dict[str, Any]]) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for row in rows:
+        title = " ".join(str(row.get("event_title") or row.get("question") or "Maç").split())
+        kickoff = str(row.get("kickoff_utc") or "")
+        grouped.setdefault((title, kickoff), []).append(row)
+    return grouped
+
+
+def _tr_number(value: float) -> str:
+    return f"{value:.1f}".replace(".", ",")
+
+
 def format_telegram_message(
     alerts: list[dict[str, Any]],
     all_markets: list[dict[str, Any]],
     include_digest: bool = False,
     clv_report: str | None = None,
 ) -> str | None:
-    """Tüm maç pazar ailelerini maç bazında gruplayarak temiz Telegram mesajı üretir."""
-    lines: list[str] = []
+    """Telegram'da her maçı başlık, her pazarı ayrı satır olarak gösterir."""
+    sections: list[str] = []
     if alerts:
-        lines.append(f"Polymarket Para Akisi - Anlik Hareketler ({len(alerts)} pazar):")
-        for a in alerts:
-            yon = "+" if a["delta_prob"] >= 0 else ""
-            fam = a.get("market_family") or "DIGER"
-            lines.append(
-                f"- [{fam}] {a['question']} ({a['outcome']}): "
-                f"%{a['prev_prob']*100:.1f} -> %{a['prob']*100:.1f} ({yon}{a['delta_prob']*100:.1f} puan) | "
-                f"Guven: %{a['confidence']} ({a['confidence_label']}){_badges(a)} | "
-                f"24s: ${a['volume_24h']:,.0f}"
-            )
+        blocks = [f"Polymarket • Anlık hareketler ({len(alerts)} pazar)"]
+        for (title, _), rows in _match_groups(alerts).items():
+            lines = [title]
+            for row in rows:
+                before = _tr_number(row["prev_prob"] * 100)
+                after = _tr_number(row["prob"] * 100)
+                change = f"{row['delta_prob'] * 100:+.1f}".replace(".", ",")
+                volume = f"{row['volume_24h']:,.0f}".replace(",", ".")
+                lines.append(
+                    f"• {_row_label(row, short=False)}: %{before} → %{after} ({change} puan)"
+                    f" · Hacim: ${volume} · Güven: %{row['confidence']}{_badges(row)}"
+                )
+            blocks.append("\n".join(lines))
+        sections.append("\n\n".join(blocks))
 
     if include_digest and not all_markets:
-        lines.append("Polymarket: Esikleri karsilayan dogrulanmis mac pazari bulunamadi.")
+        sections.append("Polymarket: Eşikleri karşılayan doğrulanmış maç pazarı bulunamadı.")
 
     if include_digest and all_markets:
-        grouped: dict[str, list[dict[str, Any]]] = {}
-        for m in all_markets:
-            key = str(m.get("event_title") or m.get("question") or "Mac")
-            grouped.setdefault(key, []).append(m)
+        grouped = _match_groups(all_markets)
         ordered = sorted(
             grouped.items(),
             key=lambda kv: (
@@ -719,30 +743,15 @@ def format_telegram_message(
                 -sum(float(x["volume_24h"]) for x in kv[1]),
             ),
         )
-        if lines:
-            lines.append("")
-        lines.append(f"Polymarket Mac Pazarlari Ozeti ({len(ordered)} mac | {len(all_markets)} pazar):")
-        for ev_title, rows in ordered:
-            top_conf = max(int(r["confidence"]) for r in rows)
-            top_lbl = _confidence_label(top_conf)
-            tot_vol24 = sum(float(r["volume_24h"]) for r in rows)
-            any_fresh = any(r.get("is_fresh_money") for r in rows)
-            any_kalshi = any(r.get("kalshi_confirmed") for r in rows)
-            hdr_flags: list[str] = []
-            if any_fresh:
-                hdr_flags.append("TAZE PARA")
-            if any_kalshi:
-                hdr_flags.append("CIFT BORSA ONAYI")
-            flag_str = (" | " + " | ".join(hdr_flags)) if hdr_flags else ""
-            lines.append(f"* {ev_title} | Guven: %{top_conf} ({top_lbl}) | 24s: ${tot_vol24:,.0f}{flag_str}")
-            parts = [
-                f"[{r.get('market_family', 'DIGER')}] {r.get('short_label') or r['question']} ({r['outcome']} %{r['prob']*100:.1f})"
-                for r in rows
-            ]
-            lines.append("  " + " | ".join(parts))
+        blocks = [f"Polymarket • Maç özeti ({len(ordered)} maç, {len(all_markets)} pazar)"]
+        for (title, _), rows in ordered:
+            lines = [title]
+            for row in rows:
+                prob = _tr_number(row["prob"] * 100)
+                lines.append(f"• {_row_label(row, short=True)}: %{prob}{_badges(row)}")
+            blocks.append("\n".join(lines))
+        sections.append("\n\n".join(blocks))
 
     if clv_report:
-        if lines:
-            lines.append("")
-        lines.append(clv_report)
-    return "\n".join(lines) if lines else None
+        sections.append(clv_report)
+    return "\n\n".join(sections) if sections else None
