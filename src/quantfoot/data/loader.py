@@ -151,6 +151,17 @@ def load_matches(
         if not extra.empty:
             df = merge_match_history(df, extra)
 
+    # Şema kapısı (quantfoot.data.sema), sezon CSV'leri birleştikten sonra: bozuk/çelişkili satır modele girmez;
+    # mükerrer maçtan ilki kalır.
+    from quantfoot.data.sema import gecersiz_mac_maskesi
+
+    bozuk = gecersiz_mac_maskesi(df)
+    mukerrer = df.duplicated(["Division", "MatchDate", "HomeTeam", "AwayTeam"])
+    if (bozuk | mukerrer).any():
+        logging.getLogger(__name__).warning("load_matches: %d bozuk, %d mükerrer satır atıldı",
+                                            int(bozuk.sum()), int((mukerrer & ~bozuk).sum()))
+        df = df[~(bozuk | mukerrer)].copy()
+
     if require_odds:
         df = df.dropna(subset=["OddHome", "OddDraw", "OddAway"])
         valid_b365 = (df["OddHome"] > 1.01) & (df["OddDraw"] > 1.01) & (df["OddAway"] > 1.01)

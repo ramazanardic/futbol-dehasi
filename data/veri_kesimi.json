@@ -1,24 +1,30 @@
 {
  "veri_baslangic": "2020-01-01",
  "kaynak_commit": "65ed7784c9b147109d532a9c6e33514433d92ba0",
- "kural": "Tarihli satır tarihine göre; tarihsiz satır sezon başlangıç yılına göre tutulur.",
+ "kural": "Tarihli satır tarihine, tarihsiz satır sezon başlangıç yılına göre tutulur; takımsız, şemadan (quantfoot.data.sema) geçmeyen ve çelişkili mükerrer maç silinir, uyuşan mükerrerden en eksiksizi kalır.",
  "dosyalar": [
   {
    "dosya": "data/matches.csv",
    "once": 252673,
-   "sonra": 84020,
-   "silinen": 168653,
+   "sonra": 83992,
+   "silinen": 168681,
    "takim_adi_gecersiz": 0,
-   "sha256": "6864db9390e072b9087df27bb25ee351c3942b58a55285fff36887064589fd2a",
+   "sema_bozuk": 28,
+   "mukerrer_kopya": 0,
+   "mukerrer_celiskili": 0,
+   "sha256": "0296288a0391bbf7f97a6b3a4b198a4308c6006acc27ef80ba31c708f71faf74",
    "oncesi_2020": 168653
   },
   {
    "dosya": "data/arsiv/maclar.csv.gz",
    "once": 826648,
-   "sonra": 391060,
-   "silinen": 435588,
+   "sonra": 386122,
+   "silinen": 440526,
    "takim_adi_gecersiz": 2710,
-   "sha256": "5c7ec1fa70fb901fa3e7ced9d8ef2afa440b21a70dcd21371b66500508f88430",
+   "sema_bozuk": 3619,
+   "mukerrer_kopya": 1081,
+   "mukerrer_celiskili": 238,
+   "sha256": "2fb294b281ba700c1e58ef684ee36b385a96e0e1b10523b5310d82d8768e8031",
    "oncesi_2020": 432878
   },
   {
@@ -27,8 +33,11 @@
    "sonra": 6720,
    "silinen": 43440,
    "takim_adi_gecersiz": 0,
-   "sha256": "7d579140748353fbb590a45333b71ecf5dbb8ac9f0089fb36d167d9803a8501d",
-   "oncesi_2020": 43440
+   "sema_bozuk": 0,
+   "mukerrer_kopya": 0,
+   "mukerrer_celiskili": 0,
+   "oncesi_2020": 43440,
+   "sha256": "7d579140748353fbb590a45333b71ecf5dbb8ac9f0089fb36d167d9803a8501d"
   },
   {
    "dosya": "data/xg/understat_maclar.csv.gz",
@@ -36,8 +45,11 @@
    "sonra": 11331,
    "silinen": 11367,
    "takim_adi_gecersiz": 0,
-   "sha256": "3b2c60cafaca4124ba2f79a16e346f73be31a60f4839989346cbd96ab5c2284c",
-   "oncesi_2020": 11367
+   "sema_bozuk": 0,
+   "mukerrer_kopya": 0,
+   "mukerrer_celiskili": 0,
+   "oncesi_2020": 11367,
+   "sha256": "3b2c60cafaca4124ba2f79a16e346f73be31a60f4839989346cbd96ab5c2284c"
   },
   {
    "dosya": "data/arsiv/oyuncular.csv.gz",
@@ -45,8 +57,11 @@
    "sonra": 7919,
    "silinen": 37843,
    "takim_adi_gecersiz": 0,
-   "sha256": "ed320b05493db7db05e30f07954eb3b3438a3c6ac3acc9fab49b836247e028e5",
-   "oncesi_2020": 37843
+   "sema_bozuk": 0,
+   "mukerrer_kopya": 0,
+   "mukerrer_celiskili": 0,
+   "oncesi_2020": 37843,
+   "sha256": "ed320b05493db7db05e30f07954eb3b3438a3c6ac3acc9fab49b836247e028e5"
   }
  ]
 }
