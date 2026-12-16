@@ -97,6 +97,7 @@ def parse_kalshi_market(market: Mapping[str, Any]) -> dict[str, Any] | None:
         "spread": round(spread, 4) if spread is not None else None,
         "volume": round(volume, 2),
         "close_time": market.get("close_time") or market.get("expiration_time"),
+        "kickoff_utc": market.get("game_start_time"),
     }
 
 
@@ -111,16 +112,22 @@ def is_soccer_market(market: Mapping[str, Any]) -> bool:
     return any(kw in blob for kw in SOCCER_KEYWORDS)
 
 
+class KalshiSourceError(RuntimeError):
+    """No Kalshi endpoint provided a usable scan."""
+
+
 def fetch_kalshi_soccer_markets(
     limit: int = 200,
     max_pages: int = 5,
     timeout: float = 15.0,
     session: requests.Session | None = None,
+    *,
+    strict: bool = False,
 ) -> list[dict[str, Any]]:
-    """Kalshi açık REST API üzerinden aktif futbol pazarlarını toplar (0 TL / anahtarsız)."""
+    """Scan a bounded number of pages, optionally refusing partial responses."""
     sess = session or requests.Session()
-    out: list[dict[str, Any]] = []
     for base in KALSHI_BASE_URLS:
+        out: list[dict[str, Any]] = []
         cursor: str | None = None
         ok = False
         for _ in range(max_pages):
@@ -131,21 +138,30 @@ def fetch_kalshi_soccer_markets(
                 resp = sess.get(f"{base}/markets", params=params, headers=KALSHI_HEADERS, timeout=timeout)
                 resp.raise_for_status()
                 data = resp.json()
+                if not isinstance(data, dict) or not isinstance(data.get("markets"), list):
+                    raise ValueError("Invalid Kalshi page")
+                page = data["markets"]
+                cursor = data.get("cursor")
+                if cursor and not isinstance(cursor, str):
+                    raise ValueError("Invalid Kalshi cursor")
                 ok = True
-            except Exception:
+            except (requests.RequestException, ValueError):
+                if strict:
+                    ok = False
                 break
-            for raw in data.get("markets") or []:
-                if not is_soccer_market(raw):
+            for raw in page:
+                if not isinstance(raw, dict) or not is_soccer_market(raw):
                     continue
                 parsed = parse_kalshi_market(raw)
                 if parsed is not None:
                     out.append(parsed)
-            cursor = data.get("cursor")
             if not cursor:
                 break
         if ok:
-            break
-    return out
+            return out
+    if strict:
+        raise KalshiSourceError("Kalshi: kaynak hatasi, tarama eksik.")
+    return []
 
 
 def cross_confirm_polymarket(

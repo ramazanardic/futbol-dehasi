@@ -696,3 +696,11 @@ def test_closing_keeps_separate_recording_times_for_ms_and_total():
     record = IK.closing_prices([earlier, later], {"a": KO})["a"]
     assert record["kayit_utc"] == earlier["kayit_utc"]
     assert record["ou25_kayit_utc"] == later["kayit_utc"]
+
+
+def test_seen_after_rejects_markets_without_an_observed_closing_price():
+    row = {"fetched_utc": "2026-12-16T16:50:00Z", "ou25_fetched_utc": "2026-12-16T16:40:00Z"}
+    pick = "2026-12-16T16:45:00Z"
+    assert IK._seen_after(row, pick, "MS 1")
+    assert not IK._seen_after(row, pick, "2.5 Üst")
+    assert not IK._seen_after(row, pick, "İY/MS 1/1")

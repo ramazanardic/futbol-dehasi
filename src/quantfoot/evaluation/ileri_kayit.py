@@ -592,8 +592,14 @@ def ece(cal: Sequence[Mapping[str, Any]]) -> float | None:
 
 def _seen_after(row: Mapping[str, Any], pick_utc: Any, selection: str) -> bool:
     """Seçilen pazarın fiyatı seçim kaydından sonra mı alınmış?"""
+    if selection in {"2.5 Üst", "2.5 Alt"}:
+        field = "ou25_fetched_utc"
+    elif selection in {"MS 1", "MS X", "MS 2"}:
+        field = "fetched_utc"
+    else:
+        return False
     try:
-        return utc(row.get("ou25_fetched_utc" if selection.startswith("2.5") else "fetched_utc")) > utc(pick_utc)
+        return utc(row.get(field)) > utc(pick_utc)
     except (KeyError, ValueError, TypeError):
         return False
 

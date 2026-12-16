@@ -26,10 +26,6 @@ GAMMA_HEADERS = {
     "User-Agent": "QuantFoot/0.2 (+https://github.com/ramazanardic/futbol-dehasi)",
     "Accept": "application/json",
 }
-KALSHI_BASE_URLS = (
-    "https://external-api.kalshi.com/trade-api/v2",
-    "https://api.elections.kalshi.com/trade-api/v2",
-)
 SOCCER_KEYWORDS = (
     "soccer",
     "football",
@@ -362,48 +358,17 @@ def _proposition(text: Any) -> str:
 
 
 def fetch_kalshi_for_radar(timeout: float = 12.0, session: requests.Session | None = None) -> list[dict[str, Any]]:
-    """Kalshi açık futbol pazarlarını çeker (kalshi_client varsa onu, yoksa doğrudan açık API'yi kullanır)."""
-    try:
-        from quantfoot.markets.kalshi_client import fetch_kalshi_soccer_markets
+    """Use the paginated feed; never infer sports kickoff from trading deadlines."""
+    from quantfoot.markets.kalshi_client import KalshiSourceError, fetch_kalshi_soccer_markets
 
-        rows = fetch_kalshi_soccer_markets(limit=200, max_pages=3, timeout=timeout, session=session)
-        if any(row.get("kickoff_utc") for row in rows):
-            return rows
-    except Exception:
-        pass
-    sess = session or requests.Session()
-    out: list[dict[str, Any]] = []
-    for base in KALSHI_BASE_URLS:
-        try:
-            resp = sess.get(f"{base}/markets", params={"status": "open", "limit": 200}, headers=GAMMA_HEADERS, timeout=timeout)
-            resp.raise_for_status()
-            data = resp.json()
-        except Exception:
-            continue
-        for raw in data.get("markets") or []:
-            blob = " ".join(str(raw.get(k) or "") for k in ("ticker", "title", "subtitle", "category")).lower()
-            if any(bad in blob for bad in EXCLUDED_KEYWORDS):
-                continue
-            if not any(kw in blob for kw in SOCCER_KEYWORDS):
-                continue
-            bid = _to_float(raw.get("yes_bid_dollars"), -1.0)
-            ask = _to_float(raw.get("yes_ask_dollars"), -1.0)
-            last = _to_float(raw.get("last_price_dollars"), -1.0)
-            prob = 0.5 * (bid + ask) if (0.0 <= bid <= ask <= 1.0 and ask > 0.0) else last
-            if not (0.02 <= prob <= 0.98):
-                continue
-            out.append(
-                {
-                    "ticker": str(raw.get("ticker") or ""),
-                    "title": str(raw.get("title") or raw.get("subtitle") or ""),
-                    # Trading open/close and expiry are not sports kickoff times.
-                    "kickoff_utc": raw.get("game_start_time"),
-                    "prob": round(prob, 4),
-                    "volume": _to_float(raw.get("volume_24h") or raw.get("volume"), 0.0),
-                }
-            )
-        break
-    return out
+    try:
+        rows = fetch_kalshi_soccer_markets(limit=200, max_pages=3, timeout=timeout, session=session, strict=True)
+    except KalshiSourceError as exc:
+        raise RadarSourceError(str(exc)) from None
+    return [
+        row for row in rows
+        if not any(word in f"{row['ticker']} {row['title']}".lower() for word in EXCLUDED_KEYWORDS)
+    ]
 
 
 def enrich_with_kalshi(

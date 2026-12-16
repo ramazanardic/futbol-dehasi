@@ -76,9 +76,16 @@ def main() -> int:
         print("Polymarket: Esikleri karsilayan dogrulanmis mac pazari bulunamadi; onceki kayit korunuyor.")
         return 0
     kalshi_matched = 0
+    kalshi_status = "kapali"
     if not args.kalshi_kapali:
-        kalshi_markets = fetch_kalshi_for_radar()
-        kalshi_matched = enrich_with_kalshi(markets, kalshi_markets)
+        try:
+            kalshi_markets = fetch_kalshi_for_radar()
+        except RadarSourceError as exc:
+            kalshi_status = "kaynak_hatasi"
+            print(f"::warning::{exc} Polymarket bagimsiz devam ediyor.")
+        else:
+            kalshi_status = "tarandi"
+            kalshi_matched = enrich_with_kalshi(markets, kalshi_markets)
 
     prev_state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {}
     alerts, new_state = detect_money_flow(
@@ -96,7 +103,7 @@ def main() -> int:
     msg = format_telegram_message(alerts, markets, include_digest=args.ozet, clv_report=clv_report)
     print(
         f"Polymarket mac pazarlari: {len(markets)} pazar | Kalshi onayli: {kalshi_matched} | "
-        f"Hareket: {len(alerts)} | CLV kayit: {len(new_ledger)}"
+        f"Kalshi durum: {kalshi_status} | Hareket: {len(alerts)} | CLV kayit: {len(new_ledger)}"
     )
     if msg:
         print(msg)
@@ -114,6 +121,7 @@ def main() -> int:
                 "min_volume_24h": args.min_vol,
                 "markets_count": len(markets),
                 "kalshi_confirmed_count": kalshi_matched,
+                "kalshi_status": kalshi_status,
                 "alerts_count": len(alerts),
                 "alerts": alerts,
                 "markets": markets,

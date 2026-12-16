@@ -417,33 +417,14 @@ def _forward_clv_rows():
         return []
     led = ik.Ledger(root)
     tahminler, sonuclar, fiyatlar, secimler = led.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler")
-    res_map = {r["id"]: r for r in sonuclar if r.get("ft") is not None}
-    kickoffs = {t["id"]: t["kickoff_utc"] for t in tahminler if t.get("kickoff_utc")}
-    closing = ik.closing_prices(fiyatlar, kickoffs)
-    fair_close = {mid: ik.fair_from_prices(row) for mid, row in closing.items()}
+    allowed = {"deger", "motor_deger", "yari_deger"}
     rows = []
-    seen = set()
-    for s in sorted(secimler, key=lambda r: str(r.get("kayit_utc") or "")):
-        if s.get("tur") not in ("deger", "motor_deger", "yari_deger"):
+    for row in ik.settle_picks([s for s in secimler if s.get("tur") in allowed], tahminler, sonuclar, fiyatlar):
+        if row["kar"] is None or row.get("adil_p") is None:
             continue
-        mid = s.get("id")
-        sel = ik.norm_market(s.get("secim", ""))
-        key = (mid, s.get("tur"), sel)
-        if key in seen or mid not in res_map:
-            continue
-        seen.add(key)
-        res = res_map[mid]
-        won = ik.outcome(sel, res.get("ft"), res.get("ht"))
-        if won is None:
-            continue
-        p = s.get("adil_p")
-        odds = s.get("oran")
-        if p is None or odds is None:
-            continue
-        c_p = (fair_close.get(mid) or {}).get(sel)
-        clv = (float(odds) * float(c_p) - 1.0) if c_p else np.nan
-        rows.append(dict(motor="İleri Kayıt (" + str(s["tur"]) + ")", sezon="2026/27", pazar="Tümü",
-                         y=float(won), p=float(p), oran=float(odds), clv=clv))
+        rows.append(dict(motor="İleri Kayıt (" + row["tur"] + ")", sezon="2026/27", pazar="Tümü",
+                         y=float(row["tuttu"]), p=float(row["adil_p"]), oran=float(row["oran"]),
+                         clv=np.nan if row["clv"] is None else float(row["clv"])))
     return rows
 
 

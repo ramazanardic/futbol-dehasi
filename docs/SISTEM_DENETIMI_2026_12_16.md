@@ -46,3 +46,8 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - Polymarket kaynak istek hatası, geçersiz cevap ve başarıyla gelen boş veri artık aynı sonuç değil. Bir sayfa okunamadığında tarama eksik veriyi tam saymaz, önceki kaydı korur ve Actions hata gösterir. Başarılı taramada uygun pazar çıkmazsa önceki kayıt yine korunur, koşu hata sayılmaz.
 - Telegram'da HTTP başarısı tek başına kabul sayılmaz. Radar, API'nin kabul ettiği parça sayısını toplamla birlikte yazar ve eksik kabulü Actions uyarısına dönüştürür. Bu, telefona teslim veya okunma garantisi değildir. Tekrar gönderim, alarm eşikleri, karar mantığı ve zamanlama değişmedi.
 - Kalshi kaynak durumunun ayrıca izlenmesi açık; bu tur Polymarket kaynağını kapsıyor.
+
+## Tur 4 · ileri fiyat kıyası ve Kalshi taraması
+
+- Ayrıntılı motor raporu artık bağımsız bir sonuç/kapanış döngüsü yerine ortak ileri kayıt kurallarını kullanır. Maçtan sonra yazılmış veya maç başlama saati sonuçla çelişen seçim ölçüme girmez. 2,5 gol yalnız kendi fiyat damgasıyla kıyaslanır. Gerçek İY/MS kapanış fiyatı toplanmadığı için bu pazarda CLV hesaplanmaz. 13:49 TSİ depo kesitinde sonuçlanan altı seçim değişmedi; ölçülebilir CLV sayısı dörtten ikiye indi.
+- Kalshi taraması önceki tek sayfalık ek çağrı yerine aynı sayfalı akışı kullanır; yalnız kaynaktan gelen açık maç başlama alanı taşınır, işlem kapanışından saat üretilmez. Gerekli sayfaları hatasız okuyamayan uç nokta varsa diğeri baştan denenir. İkisi de başarısızsa Kalshi “kaynak hatası” olarak kaydedilir; Polymarket bağımsız devam eder. Tarama sayfa sınırı veya kesin kontrat eşleştirme şartı değişmedi. Bunlar çevrimdışı testle doğrulandı; yeni canlı kapsama iddiası değildir.

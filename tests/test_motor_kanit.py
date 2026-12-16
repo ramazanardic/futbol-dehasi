@@ -137,3 +137,37 @@ def test_detailed_metrics_and_af_bands():
     )
     bands = mk.evaluate_odds_bands(df_odds)
     assert set(bands["oran_grubu"]) == {"A (1.25-1.49)", "F (3.00+)"}
+
+
+def test_live_evidence_uses_verified_results_and_market_specific_closing_time(tmp_path, monkeypatch):
+    from quantfoot.evaluation import ileri_kayit as ik
+
+    ko = "2026-12-16T17:00:00Z"
+    early = "2026-12-16T16:30:00Z"
+    before_pick = "2026-12-16T16:40:00Z"
+    pick_time = "2026-12-16T16:45:00Z"
+    after_pick = "2026-12-16T16:50:00Z"
+    ids = ["valid", "late", "conflict"]
+    forecasts = [dict(id=mid, kickoff_utc=ko, kayit_utc=early) for mid in ids]
+    scores = [dict(id=mid, kickoff_utc=ko, ft=[3, 1], ht=[2, 0]) for mid in ids]
+    scores[-1]["kickoff_utc"] = "2026-12-16T18:00:00Z"
+    prices = [
+        dict(id="valid", kayit_utc=after_pick, fetched_utc=after_pick, ou25_fetched_utc=before_pick,
+             x12=[2, 3, 4], ou25=[1.9, 1.9]),
+    ]
+    picks = [
+        dict(id=mid, tur="deger", secim=market, oran=odds, adil_p=0.6, kayit_utc=stamp)
+        for mid, market, odds, stamp in [
+            ("valid", "MS 1", 2.0, pick_time), ("valid", "2.5 Üst", 2.1, pick_time),
+            ("valid", "İY/MS 1/1", 2.2, pick_time), ("late", "MS 1", 2.3, ko),
+            ("conflict", "MS 1", 2.4, pick_time),
+        ]
+    ]
+    monkeypatch.setattr(mk.bt, "ROOT", tmp_path)
+    (tmp_path / "data" / "ileri_kayit").mkdir(parents=True)
+    monkeypatch.setattr(ik.Ledger, "read_canonical", lambda self, *kinds: (forecasts, scores, prices, picks))
+    rows = {row["oran"]: row for row in mk._forward_clv_rows()}
+    assert set(rows) == {2.0, 2.1, 2.2}
+    assert np.isfinite(rows[2.0]["clv"])
+    assert np.isnan(rows[2.1]["clv"])
+    assert np.isnan(rows[2.2]["clv"])

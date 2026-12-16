@@ -464,3 +464,42 @@ def test_telegram_counts_acknowledged_chunks_not_http_status(monkeypatch):
 
     monkeypatch.setattr(cli.requests, "post", post)
     assert cli._send_telegram("test") == (1, 3)
+
+
+def test_kalshi_radar_keeps_explicit_match_time_across_pages():
+    from types import SimpleNamespace
+
+    from quantfoot.markets.poly_para_akisi import fetch_kalshi_for_radar
+
+    calls = []
+    kickoff = "2026-12-17T18:00:00Z"
+
+    def get(_url, *, params, **kwargs):
+        calls.append(params.get("cursor"))
+        row = dict(ticker="EPL-2", title="Premier League: Arsenal vs Chelsea",
+                   yes_bid_dollars="0.50", yes_ask_dollars="0.54",
+                   close_time="2026-12-17T20:00:00Z", game_start_time=kickoff)
+        page = {"markets": [row], "cursor": ""} if params.get("cursor") else {"markets": [], "cursor": "next"}
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: page)
+
+    rows = fetch_kalshi_for_radar(session=SimpleNamespace(get=get))
+    assert calls == [None, "next"]
+    assert len(rows) == 1 and rows[0]["kickoff_utc"] == kickoff
+
+
+def test_kalshi_radar_does_not_confuse_an_incomplete_feed_with_no_match():
+    from types import SimpleNamespace
+
+    import pytest
+    import requests
+
+    from quantfoot.markets.poly_para_akisi import RadarSourceError, fetch_kalshi_for_radar
+
+    def get(_url, *, params, **kwargs):
+        if params.get("cursor"):
+            raise requests.ConnectionError("offline")
+        page = {"markets": [], "cursor": "next"}
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: page)
+
+    with pytest.raises(RadarSourceError, match="Kalshi"):
+        fetch_kalshi_for_radar(session=SimpleNamespace(get=get))
