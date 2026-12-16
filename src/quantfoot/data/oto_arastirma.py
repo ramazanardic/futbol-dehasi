@@ -27,6 +27,7 @@ from quantfoot.data.match_dossier import select_named_fixture
 from quantfoot.paths import REPO_ROOT
 
 TSI = dt.timezone(dt.timedelta(hours=3))
+UNDERSTAT_LOOKBACK_DAYS = 120
 _EMPTY_COLS = (
     "MatchDate", "Division", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "FTResult",
     "HomeShots", "AwayShots", "HomeTarget", "AwayTarget",
@@ -122,13 +123,26 @@ def load_understat_xg(data_root: Path | str = REPO_ROOT / "data", before_day: dt
             df = pd.read_csv(f, low_memory=False)
     except Exception:  # noqa: BLE001
         return pd.DataFrame()
+    native = {"tarih", "div", "ev_fd", "dep_fd", "ev_xg", "dep_xg"}
+    if native <= set(df.columns):
+        df = df.rename(columns={"tarih": "date", "ev_fd": "home", "dep_fd": "away",
+                                "ev_xg": "home_xg", "dep_xg": "away_xg"})
     date_col = "date" if "date" in df else "MatchDate" if "MatchDate" in df else None
-    if not date_col or not {"home", "away", "home_xg", "away_xg"} <= set(df.columns):
+    keys = ["_dt", "div", "home", "away"]
+    values = ["home_xg", "away_xg"]
+    if not date_col or not set(keys[1:] + values) <= set(df.columns):
         return pd.DataFrame()
-    df["_dt"] = pd.to_datetime(df[date_col], errors="coerce")
-    df = df.dropna(subset=["_dt", "home", "away", "home_xg", "away_xg"])
+    df["_dt"] = pd.to_datetime(df[date_col], errors="coerce", utc=True).dt.normalize()
+    for col in values:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    df = df.dropna(subset=keys + values)
+    df = df[(df[values] >= 0).all(axis=1) & np.isfinite(df[values]).all(axis=1)]
+    for col in ("div", "home", "away"):
+        df = df[df[col].map(lambda value: isinstance(value, str) and bool(value.strip()))]
     if before_day is not None:
-        df = df[df["_dt"].dt.date < before_day]
+        start = before_day - dt.timedelta(days=UNDERSTAT_LOOKBACK_DAYS)
+        df = df[(df["_dt"].dt.date >= start) & (df["_dt"].dt.date < before_day)]
+    df = df.drop_duplicates(keys + values).drop_duplicates(keys, keep=False)
     return df.sort_values("_dt", kind="stable").reset_index(drop=True)
 
 
@@ -488,20 +502,16 @@ def build_auto_research(
 
         # Gol beklentisi (Understat xG yoksa şut/isabet vekili + piyasa beklentisi)
         xg_parts = []
-        if not is_dhj and not xg_df.empty:
-            xg_pool = set(xg_df["home"]) | set(xg_df["away"])
-            hx = match_archive_team(m.home, xg_pool, min_sim=0.84)
-            ax = match_archive_team(m.away, xg_pool, min_sim=0.84)
-            for lbl, tm_x in ((m.home, hx), (m.away, ax)):
-                if not tm_x:
-                    continue
-                subx = xg_df[(xg_df["home"] == tm_x) | (xg_df["away"] == tm_x)].tail(8)
+        if not is_dhj and div and h_arc and a_arc and not xg_df.empty:
+            linked_xg = xg_df[xg_df["div"] == div]
+            for lbl, tm_x in ((m.home, h_arc), (m.away, a_arc)):
+                subx = linked_xg[(linked_xg["home"] == tm_x) | (linked_xg["away"] == tm_x)].tail(8)
                 if len(subx) >= 3:
                     xgf = np.where(subx["home"] == tm_x, subx["home_xg"], subx["away_xg"]).mean()
                     xga = np.where(subx["home"] == tm_x, subx["away_xg"], subx["home_xg"]).mean()
                     xg_parts.append(f"{lbl} son {len(subx)} Understat xG {xgf:.2f} / xGA {xga:.2f}")
             if xg_parts:
-                sources.append(f"Understat xG arşivi - data/xg/understat_maclar.csv.gz - {today_iso}")
+                sources.append(f"Understat xG arşivi - data/xg/understat_maclar.csv.gz - son {UNDERSTAT_LOOKBACK_DAYS} gün")
         if not xg_parts:
             sh_parts = []
             for lbl, g_side in ((m.home, hg), (m.away, ag)):

@@ -227,3 +227,24 @@ def test_archive_does_not_override_conflicting_scores_or_merge_leagues(tmp_path)
     assert list(zip(got.Division, got.MatchDate.dt.day, got.FTHome, got.FTAway)) == [
         ("Cup", 10, 0, 0), ("E0", 11, 1, 0),
     ]
+
+
+def test_understat_native_columns_only_feed_recent_linked_league_rows(tmp_path):
+    data = _make_archive(tmp_path)
+    (data / "xg").mkdir()
+    native = [
+        dict(tarih=f"2026-11-{d:02d}", div=div, us_id=f"{div}-{d}", ev="Arsenal", dep="Chelsea",
+             ev_fd="Arsenal", dep_fd="Chelsea", ev_xg=hx, dep_xg=0.5)
+        for d in (3, 8, 13) for div, hx in (("E0", 1.75), ("SP1", 8.0))
+    ]
+    native += [dict(native[0], tarih="2025-09-01", us_id="old", ev_xg=6.0),
+               dict(native[0], tarih="2026-12-12", us_id="future", ev_xg=9.0),
+               dict(native[0], tarih="2026-11-18", us_id="bad", ev_xg="inf")]
+    pd.DataFrame(native).to_csv(data / "xg" / "understat_maclar.csv.gz", index=False)
+    fixture = SimpleNamespace(key="xg", home="Arsenal", away="Chelsea", league="E0", korner_kart={}, eksikler={})
+    day = dt.date(2026, 12, 12)
+    now = dt.datetime(2026, 12, 12, 10, tzinfo=dt.timezone.utc)
+    report, _ = OA.build_auto_research([fixture], day, now, data_root=data, allow_network=False)
+    metric = report["xg"]["arastirma"]["gol_beklentisi"]
+    assert "Arsenal son 3 Understat xG 1.75" in metric
+    assert "Şut vekili" not in metric

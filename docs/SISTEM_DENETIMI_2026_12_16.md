@@ -63,3 +63,8 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - Yalnız takvim günü olan arşiv satırları artık rapor günü ile karar anının UTC gününden erken olanı esas alır. Örneğin 15 Aralık 22:00 UTC'de TSİ 16 Aralık olsa bile 15 Aralık tarihli, yayımlanma saati bilinmeyen skor otomatik geçmiş sayılmaz. Kaynak gözlem zamanı kanıtlı arşiv satırları kendi `observed_utc` denetimini korur. Otomatik araştırmadaki gün bazlı xG arşivi de aynı sınırı kullanır. Bu ek kontrol, damgasız sonuçların tam açıklanma anını ispatlamaz.
 - Kör test, aynı lig/tarih/sıralı takım için aynı skor ve oran satırını bir kez kullanır. Çelişki varsa ilk satır sessizce kazanmaz, maç test girdisinden ayrılır. Gün içindeki tahminler yine o günün skorları form geçmişine girmeden hesaplanır.
 - İki hata sentetik olumsuz testte yeniden üretildi. Depo kesitinde ölçüm girdisi sayısı değişmedi: seçili zaman tekrarı 140.176 arşiv satırı, kör test 37.834 maç. Yeni doğruluk iddiası yoktur.
+
+## Tur 7 · ölçülmüş xG ile şut vekilini ayırma
+
+- Otomatik araştırma, depodaki Understat CSV'sinin gerçek sütunlarını daha önce tanımıyordu. Şimdi lig kodu ve arşivle doğrulanmış ev/deplasman kimliği olan satırlar kullanılıyor; başka lig, sona ermemiş karar günü, eski veriler, sayısal olmayan ve sonsuz değerler eleniyor. Son 120 gün içinde en az üç bağlı maç yoksa güncel xG varmış gibi raporlanmıyor; şut vekili kullanılırsa açıkça ayrı adlandırılıyor.
+- Depo kesiti: biçimi okunabilen, bağlı ve geçerli 22.698 benzersiz tarih/takım satırı, son tarih 15 Eylül 2025. 16 Aralık 2026 karar gününden önceki 120 günde kabul edilen satır yok. Bu onarım veriyi güncellemez; canlı Understat erişimi ve güncel kapsam ayrı sorundur.
