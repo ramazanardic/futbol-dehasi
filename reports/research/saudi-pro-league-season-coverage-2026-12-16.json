@@ -1,0 +1,166 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "observed_utc": "2026-12-16T16:12:09+00:00",
+  "scope": {
+    "league": "ROSHN Saudi League",
+    "season": "2026/27",
+    "through_date": "2026-12-15",
+    "timezone": "UTC",
+    "official_weeks_reviewed": [
+      1,
+      15
+    ],
+    "partial_week_16": true
+  },
+  "archive": {
+    "path": "data/arsiv/maclar.csv.gz",
+    "commit": "57d9d16d0d06a6368aaca6edd812e14c1ee7343f",
+    "published_utc": "2026-12-15T22:24:48Z",
+    "blob": "b32f59ffb9c96d7f20b23f611554e47946ff2e7a",
+    "scope": "espn/ksa.1 full-time score rows only, 2026/27, before target day",
+    "ft_scores": 130,
+    "team_match_counts": {
+      "Al Fayha": 15,
+      "Al Nassr": 14
+    },
+    "team_latest_date": {
+      "Al Fayha": "2026-12-10",
+      "Al Nassr": "2026-12-12"
+    }
+  },
+  "sources": {
+    "official_matchweek_score_rows": "https://www.spl.com.sa/en/awards/2026-27-rsl-man-of-the-match-winners",
+    "official_revised_schedule": "https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf#page=1",
+    "official_calendar_revision_prior_to_cutoff": "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+    "espn_missing_day_results": [
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261128&limit=200",
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/scoreboard?dates=20261215&limit=200"
+    ],
+    "official_weeks_9_and_13_revision": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf#page=6"
+  },
+  "accounting": {
+    "official_award_table_fixture_rows_weeks_1_to_15": 135,
+    "strictly_parseable_score_rows": 130,
+    "award_rows_without_parseable_score": 5,
+    "from_separate_official_result_pages": 3,
+    "postponed_beyond_cutoff_in_two_nonscored_rows": 2,
+    "official_completed_from_reviewed_scope": 135,
+    "archive_present": 130,
+    "archive_absent": 5,
+    "score_disputes_in_matched_rows": 0
+  },
+  "three_in_archive_resolved_by_official_detail": [
+    {
+      "home": "Al Diriyah",
+      "away": "Al Kholood",
+      "date": "2026-08-26",
+      "ft": [
+        1,
+        1
+      ],
+      "week": 3,
+      "motm_exception": "score_not_printed",
+      "official_source": "https://www.spl.com.sa/ar/videos/youtube/darwin-nunez-debuts-for-diriyah-as-points-are-shared-with-al-kholood-powered-by-toyota"
+    },
+    {
+      "home": "Al Faisaly",
+      "away": "Al Ittihad",
+      "date": "2026-09-11",
+      "ft": [
+        1,
+        3
+      ],
+      "week": 7,
+      "motm_exception": "malformed_score_spacing",
+      "official_source": "https://www.spl.com.sa/en/match/76fff03ddde14a9bb50aecd9ba63cb4f/fsl-vs-itt/commentary"
+    },
+    {
+      "home": "Al Ittihad",
+      "away": "Al Nassr",
+      "date": "2026-09-05",
+      "ft": [
+        2,
+        1
+      ],
+      "week": 5,
+      "motm_exception": "score_not_printed",
+      "official_source": "https://www.spl.com.sa/ar/videos/youtube/ilenikhena-brace-gets-al-ittihad-the-win-and-ends-al-nassr-s-perfect-start-powered-by-toyota"
+    }
+  ],
+  "postponed_not_gaps": [
+    {
+      "home": "Al Riyadh",
+      "away": "Al Hilal",
+      "week": 9,
+      "after_cutoff": true
+    },
+    {
+      "home": "Al Ittihad",
+      "away": "Al Shabab",
+      "week": 9,
+      "after_cutoff": true
+    }
+  ],
+  "confirmed_missing_2026_11_28": [
+    {
+      "date": "2026-11-28",
+      "home": "Al Hazem",
+      "away": "Al Nassr",
+      "ft": [
+        0,
+        1
+      ],
+      "espn_event_id": "401900442"
+    },
+    {
+      "date": "2026-11-28",
+      "home": "Al Ettifaq",
+      "away": "Al Hilal",
+      "ft": [
+        1,
+        3
+      ],
+      "espn_event_id": "401900875"
+    },
+    {
+      "date": "2026-11-28",
+      "home": "Al Ahli",
+      "away": "Al Taawoun",
+      "ft": [
+        3,
+        1
+      ],
+      "espn_event_id": "401900876"
+    }
+  ],
+  "confirmed_missing_2026_12_15": [
+    {
+      "date": "2026-12-15",
+      "home": "Al Hazem",
+      "away": "Al Qadsiah",
+      "ft": [
+        1,
+        6
+      ],
+      "espn_event_id": "401900851",
+      "official_score_source": "https://www.spl.com.sa/en/match/bf8a3232d62a44b994c30145c251d779/al-hazem-vs-al-qadsiah/commentary"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Al Ahli",
+      "away": "Al Ettifaq",
+      "ft": [
+        3,
+        1
+      ],
+      "espn_event_id": "401900854",
+      "official_score_source": "https://www.spl.com.sa/en/match/deb0198f6fb1459b92295f0eea4e3508/ahl-vs-ett/commentary"
+    }
+  ],
+  "limits": [
+    "Denominator counts matches identified as completed in the reviewed official tables and linked evidence, not all scheduled matches.",
+    "130 archived results match ordered teams and full-time score. This season-level check does not independently verify kickoff for every archived row.",
+    "There is no evidence about the original fetch attempts or the first time the archive missed a score. Current observations are not backdated.",
+    "No archive rows, engine parameters or forecasts were added or changed."
+  ]
+}
