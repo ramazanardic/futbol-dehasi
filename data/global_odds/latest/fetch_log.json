@@ -1,52 +1,47 @@
 {
- "started_utc": "2026-12-16T00:10:15+00:00",
+ "started_utc": "2026-12-16T00:40:15+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 1,
-  "smarkets_markets": 88,
+  "smarkets_markets": 84,
   "smarkets_contracts": 111,
-  "smarkets_markets_illiquid": 13,
-  "smarkets_references": 1,
-  "matchbook_events": 147,
+  "smarkets_markets_illiquid": 30,
+  "smarkets_references": 0,
+  "matchbook_events": 150,
   "matchbook_references": 1,
   "polymarket_events": 991,
   "polymarket_references": 0,
   "references_total": 279,
-  "usable_refreshed": 2
+  "usable_refreshed": 1
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-11T16:12:25.968534Z",
-   "description": "",
+   "created": "2026-12-12T11:13:32.439840Z",
+   "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/colombia-cup/2026/12/16/00-30/america-de-cali-vs-once-caldas",
+   "full_slug": "/sport/football/indonesia-super-league/2026/12/16/08-30/persija-jakarta-vs-madura-united-fc",
    "hidden": false,
-   "id": "45497096",
-   "inplay_enabled": true,
-   "modified": "2026-12-15T23:50:41.779453Z",
-   "name": "América de Cali vs Once Caldas",
-   "parent_id": "41593859",
+   "id": "45498305",
+   "inplay_enabled": false,
+   "modified": "2026-12-15T20:31:22.279530Z",
+   "name": "Persija Jakarta vs Madura United FC",
+   "parent_id": "44550616",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "AMR vs. ONC",
-   "slug": "america-de-cali-vs-once-caldas",
-   "special_rules": "",
+   "short_name": "PER vs. MAD",
+   "slug": "persija-jakarta-vs-madura-united-fc",
+   "special_rules": null,
    "start_date": "2026-12-16",
-   "start_datetime": "2026-12-16T00:30:00Z",
+   "start_datetime": "2026-12-16T08:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 45625,
-    "city": "Colombia",
-    "country_code": "COL",
-    "country_name": "Colombia",
-    "latitude": 3.4299548,
-    "longitude": -76.5434253,
-    "name": "Estadio Olímpico Pascual Guerrero",
+    "country_code": "IDN",
+    "country_name": "Indonesia",
     "neutral": false
    }
   },
@@ -61,21 +56,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-11T16:12:26.112Z",
+   "created": "2026-12-12T11:13:32.575Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45497096",
+   "event_id": "45498305",
    "hidden": false,
-   "id": "184994441",
+   "id": "185143085",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-15T23:50:36.340Z",
+   "modified": "2026-12-12T11:13:48.460Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -92,22 +87,21 @@
    "OVER_UNDER | Over/under 4.5": 1,
    "OVER_UNDER | Over/under 5.5": 1,
    "OVER_UNDER | Over/under 6.5": 1,
-   "TO_QUALIFY | To qualify": 1,
    "WINNER_AND_BTTS | Winner and both teams to score": 1,
    "WINNER_AND_OVER | Winner and over/under 1.5": 1,
    "WINNER_AND_OVER | Winner and over/under 2.5": 1,
    "WINNER_AND_OVER | Winner and over/under 3.5": 1,
    "WINNER_AND_OVER | Winner and over/under 4.5": 1,
    "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América de Cali -2.0 / Once Caldas +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap América de Cali -1.5 / Once Caldas +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América de Cali -1.0 / Once Caldas +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap América de Cali -0.5 / Once Caldas +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América de Cali +0.5 / Once Caldas -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap América de Cali +1.0 / Once Caldas -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -3.5 / Madura United FC +3.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -2.5 / Madura United FC +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -2.0 / Madura United FC +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -1.5 / Madura United FC +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -1.0 / Madura United FC +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -0.5 / Madura United FC +0.5": 1,
    "DOUBLE_CHANCE | Double chance": 1,
    "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap América de Cali -1.0 / Once Caldas +1.0 (3-way)": 1,
+   "HANDICAP_3_WAY | Handicap Persija Jakarta -2.0 / Madura United FC +2.0 (3-way)": 1,
    "SCORE_RANGE | Goal range": 1,
    "WINNER_DNB | Draw No Bet": 1,
    "HIGHEST_SCORING_HALF | Highest scoring half": 1,
@@ -119,13 +113,12 @@
    "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
    "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap América de Cali -1.0 / Once Caldas +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap América de Cali -0.5 / Once Caldas +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap América de Cali +0.5 / Once Caldas -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap América de Cali -2.0 / Once Caldas +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap América de Cali -1.0 / Once Caldas +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap América de Cali +1.0 / Once Caldas -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap América de Cali +2.0 / Once Caldas -2.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persija Jakarta -1.5 / Madura United FC +1.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persija Jakarta -1.0 / Madura United FC +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persija Jakarta -0.5 / Madura United FC +0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persija Jakarta -2.0 / Madura United FC +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persija Jakarta -1.0 / Madura United FC +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persija Jakarta +1.0 / Madura United FC -1.0 (3-way)": 1,
    "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
    "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
    "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
@@ -136,66 +129,72 @@
    "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
    "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
    "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
-   "HOME_TEAM_OVER_UNDER | América de Cali over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | América de Cali over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | América de Cali over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | América de Cali over/under 3.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Once Caldas over/under 1.5 goals": 1
+   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 2.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 3.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Madura United FC over/under 0.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Madura United FC over/under 1.5 goals": 1,
+   "AWAY_TEAM_OVER_UNDER | Madura United FC over/under 2.5 goals": 1,
+   "WIN_BOTH_HALVES | Persija Jakarta to win both halves": 1
   },
   "smarkets_contract": {
-   "competitor_id": 198004,
+   "competitor_id": 205711,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-11T16:12:26.173Z",
+   "created": "2026-12-12T11:13:32.781Z",
    "display_order": 0,
    "hidden": false,
-   "id": "509100400",
+   "id": "509491298",
    "info": {},
-   "market_id": "184994441",
-   "modified": "2026-12-11T16:12:26.173Z",
-   "name": "América de Cali",
+   "market_id": "185143085",
+   "modified": "2026-12-12T11:13:32.781Z",
+   "name": "Persija Jakarta",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "509100400": {
+   "509491298": {
     "bids": [
      {
-      "price": 4673,
-      "quantity": 9541958
+      "price": 7299,
+      "quantity": 3885700
      },
      {
-      "price": 4630,
-      "quantity": 1760766
+      "price": 6757,
+      "quantity": 1331952
      },
      {
-      "price": 4587,
-      "quantity": 545018
+      "price": 6711,
+      "quantity": 1341081
      },
      {
-      "price": 4545,
-      "quantity": 22000
+      "price": 6329,
+      "quantity": 1422025
+     },
+     {
+      "price": 6211,
+      "quantity": 1610047
      }
     ],
     "offers": [
      {
-      "price": 4950,
-      "quantity": 3223450
+      "price": 7752,
+      "quantity": 1857103
      },
      {
-      "price": 5000,
-      "quantity": 4093859
+      "price": 8197,
+      "quantity": 4991680
      },
      {
-      "price": 5025,
-      "quantity": 20904
+      "price": 8403,
+      "quantity": 5635566
      },
      {
-      "price": 5051,
-      "quantity": 8675400
+      "price": 8547,
+      "quantity": 6882312
      }
     ]
    }
@@ -1012,18 +1011,19 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 15,
-   "total | Total": 8,
-   "total | 1st Half Total": 3,
+   "handicap | Handicap": 7,
+   "total | Total": 5,
+   "total | 1st Half Total": 2,
    "one_x_two | Match Odds": 1,
    "both_to_score | Both Teams To Score": 1,
    "correct_score | Correct Score": 1,
+   "half_time_full_time | Half Time/Full Time": 1,
+   "other | Draw No Bet": 1,
    "other | Half-time Result": 1,
-   "other | Double Chance": 1,
-   "other | Draw No Bet": 1
+   "other | Double Chance": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T00:10:30+00:00",
+ "finished_utc": "2026-12-16T00:40:30+00:00",
  "refresh_status": "published"
 }
