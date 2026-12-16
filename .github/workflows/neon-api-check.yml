@@ -1,9 +1,6 @@
 name: Neon API connection check
 
 on:
-  push:
-    branches: [main]
-    paths: [".github/workflows/neon-api-check.yml"]
   workflow_dispatch:
 
 permissions: {}
