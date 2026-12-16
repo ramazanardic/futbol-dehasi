@@ -1,0 +1,650 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "ledger_commit": "f139ae82ccdd0ec7635b497dc5e362fd5c3cfa90",
+  "recorded_at_utc": "2026-12-16T14:42:45+00:00",
+  "reference_snapshot_utc": "2026-12-16T14:41:46+00:00",
+  "public_fixture_evidence_read_utc": "2026-12-16T14:51:39+00:00",
+  "counts": {
+    "upcoming_canonical_ledger_ids": 35,
+    "existing_pro": 1,
+    "missing_pro_league": 34,
+    "exact_ordered_reference_at_same_kickoff": 34,
+    "stored_league_label_missing": 14,
+    "exact_reference_without_supported_code": 22,
+    "explicit_nonleague_label": 12,
+    "confirmed_duplicate_id_pairs": 3
+  },
+  "confirmed_duplicate_id_examples": [
+    {
+      "fixture_rows": [
+        "202612161600-al-fayha-fc-al-nassr-riyadh",
+        "202612161600-al-feiha-al-nassr-riyadh"
+      ],
+      "kickoff_utc": "2026-12-16T16:00:00+00:00",
+      "competition": "ROSHN Saudi League",
+      "sources": [
+        "https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf#page=1"
+      ]
+    },
+    {
+      "fixture_rows": [
+        "202612161900-beerschot-va-club-nxt",
+        "202612161900-kfco-beerschot-wilrijk-club-brugge-b"
+      ],
+      "kickoff_utc": "2026-12-16T19:00:00+00:00",
+      "competition": "Challenger Pro League",
+      "sources": [
+        "https://www.proleague.be/nieuws/nieuwe-datum-voor-k-beerschot-va-club-nxt",
+        "https://www.clubbrugge.be/en/about-club-nxt"
+      ]
+    },
+    {
+      "fixture_rows": [
+        "202612162045-sporting-atletico-clube-de-portugal",
+        "202612162045-sporting-cp-atletico-clube-de-portugal"
+      ],
+      "kickoff_utc": "2026-12-16T20:45:00+00:00",
+      "competition": "Taça de Portugal",
+      "sources": [
+        "https://sporting.pt/noticias/bilhetes-para-a-recepcao-ao-atletico-cp",
+        "https://centroderesultados-as-prd.azurewebsites.net/Competition/Details?competitionId=29523&seasonId=106"
+      ]
+    }
+  ],
+  "limits": [
+    "Counts are canonical ledger IDs, not proof of 34 distinct real fixtures.",
+    "Cup classification uses the stored label or an exact-source competition text. Unlabelled numeric codes are not interpreted as competition proof.",
+    "Presence of an exact odds reference does not mean a standard Pro training code or valid live price; no reassignment or de-duplication was applied.",
+    "Public evidence was read after the logged record time and is not replay input."
+  ],
+  "matches": [
+    {
+      "id": "202612161445-al-shabab-riyadh-neom-sc",
+      "home": "Al-Shabab Riyadh",
+      "away": "Neom SC",
+      "kickoff_utc": "2026-12-16T14:45:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T14:45:00.000Z",
+        "2026-12-16T14:45:00Z"
+      ],
+      "exact_reference_leagues": [
+        "25349331",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161500-al-mokawloon-al-arab-modern-sport-fc",
+      "home": "Al-Mokawloon al-Arab",
+      "away": "Modern Sport FC",
+      "kickoff_utc": "2026-12-16T15:00:00+00:00",
+      "stored_league_label": "Mısır Premier Lig",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T15:00:00.000Z",
+        "2026-12-16T15:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "37704623",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161515-al-wehda-mecca-al-ula-fc",
+      "home": "Al-Wehda Mecca",
+      "away": "Al-Ula FC",
+      "kickoff_utc": "2026-12-16T15:15:00+00:00",
+      "stored_league_label": "Suudi Arabistan 1. Lig",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T15:15:00.000Z"
+      ],
+      "exact_reference_leagues": [
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161600-al-fayha-fc-al-nassr-riyadh",
+      "home": "Al-Fayha FC",
+      "away": "Al-Nassr Riyadh",
+      "kickoff_utc": "2026-12-16T16:00:00+00:00",
+      "stored_league_label": "Suudi Arabistan Pro Lig",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T16:00:00.000Z"
+      ],
+      "exact_reference_leagues": [
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161600-al-feiha-al-nassr-riyadh",
+      "home": "Al Feiha",
+      "away": "Al-Nassr Riyadh",
+      "kickoff_utc": "2026-12-16T16:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T16:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "25349331"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161600-polokwane-city-golden-arrows",
+      "home": "Polokwane City",
+      "away": "Golden Arrows",
+      "kickoff_utc": "2026-12-16T16:00:00+00:00",
+      "stored_league_label": "Güney Afrika Premier Lig",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T16:00:00.000Z",
+        "2026-12-16T16:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "35233288",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161600-psg-mamelodi-sundowns",
+      "home": "PSG",
+      "away": "Mamelodi Sundowns",
+      "kickoff_utc": "2026-12-16T16:00:00+00:00",
+      "stored_league_label": "FIFA Kıtalararası Kupa",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T16:00:00.000Z",
+        "2026-12-16T16:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "44201565",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612161700-vipers-sc-sc-villa",
+      "home": "Vipers SC",
+      "away": "SC Villa",
+      "kickoff_utc": "2026-12-16T17:00:00+00:00",
+      "stored_league_label": "Uganda Premier Ligi",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T17:00:00.000Z"
+      ],
+      "exact_reference_leagues": [
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161745-gvvv-feyenoord",
+      "home": "GVVV",
+      "away": "Feyenoord",
+      "kickoff_utc": "2026-12-16T17:45:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T17:45:00.000Z",
+        "2026-12-16T17:45:00Z"
+      ],
+      "exact_reference_leagues": [
+        "34020754",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161800-cd-castellon-albacete-balompie",
+      "home": "CD Castellon",
+      "away": "Albacete Balompié",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "stored_league_label": "İspanya Kral Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T18:00:00.000Z",
+        "2026-12-16T18:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "26628159",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612161800-el-masry-ghazl-al-mehalla",
+      "home": "El-Masry",
+      "away": "Ghazl Al-Mehalla",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "stored_league_label": "Mısır Premier Lig",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T18:00:00.000Z",
+        "2026-12-16T18:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "37704623",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161800-enppi-el-geish",
+      "home": "ENPPI",
+      "away": "El Geish",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T18:00:00.000Z",
+        "2026-12-16T18:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "37704623",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161800-girona-alaves",
+      "home": "Girona",
+      "away": "Alaves",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "stored_league_label": "İspanya Kral Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T18:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "26628159"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612161800-maritimo-lusitania-de-lourosa",
+      "home": "Marítimo",
+      "away": "Lusitânia de Lourosa",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "stored_league_label": "Portekiz Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T18:00:00.000Z",
+        "2026-12-16T18:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "28961607",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612161800-reus-fc-reddis-real-sociedad",
+      "home": "Reus FC Reddis",
+      "away": "Real Sociedad",
+      "kickoff_utc": "2026-12-16T18:00:00+00:00",
+      "stored_league_label": "İspanya Kral Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T18:00:00.000Z",
+        "2026-12-16T18:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "26628159",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612161900-beerschot-va-club-nxt",
+      "home": "Beerschot VA",
+      "away": "Club NXT",
+      "kickoff_utc": "2026-12-16T19:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T19:00:00.000Z"
+      ],
+      "exact_reference_leagues": [
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161900-hsv-hoek-az-alkmaar",
+      "home": "HSV Hoek",
+      "away": "AZ Alkmaar",
+      "kickoff_utc": "2026-12-16T19:00:00+00:00",
+      "stored_league_label": "Hollanda Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T19:00:00.000Z",
+        "2026-12-16T19:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "34020754",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612161900-jagiellonia-bialystok-pogon-szczecin",
+      "home": "Jagiellonia Bialystok",
+      "away": "Pogon Szczecin",
+      "kickoff_utc": "2026-12-16T19:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T19:00:00.000Z"
+      ],
+      "exact_reference_leagues": [
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161900-kfco-beerschot-wilrijk-club-brugge-b",
+      "home": "KFCO Beerschot Wilrijk",
+      "away": "Club Brugge B",
+      "kickoff_utc": "2026-12-16T19:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T19:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "39372133"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161900-tottenham-hotspur-u21-ac-milan-u21",
+      "home": "Tottenham Hotspur U21",
+      "away": "AC Milan U21",
+      "kickoff_utc": "2026-12-16T19:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T19:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "43417975"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612161930-crystal-palace-sunderland",
+      "home": "Crystal Palace",
+      "away": "Sunderland",
+      "kickoff_utc": "2026-12-16T19:30:00+00:00",
+      "stored_league_label": "İngiltere Lig Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T19:30:00.000Z",
+        "2026-12-16T19:30:00Z"
+      ],
+      "exact_reference_leagues": [
+        "33055504",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612162000-arosa-sociedad-cultural-atletico-madrid",
+      "home": "Arosa Sociedad Cultural",
+      "away": "Atlético Madrid",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "26628159",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612162000-chapelton-maroons-fc-mount-pleasant-fa",
+      "home": "Chapelton Maroons FC",
+      "away": "Mount Pleasant FA",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": "Jamaika Premier Lig",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "42638193",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612162000-liverpool-bournemouth",
+      "home": "Liverpool",
+      "away": "Bournemouth",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": "İngiltere Lig Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "33055504",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612162000-mirandes-deportivo-la-coruna",
+      "home": "Mirandés",
+      "away": "Deportivo La Coruña",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": "İspanya Kral Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "26628159",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612162000-napoli-fiorentina",
+      "home": "Napoli",
+      "away": "Fiorentina",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": "İtalya Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "31174521",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612162000-portmore-united-fc-dunbeholden-fc",
+      "home": "Portmore United FC",
+      "away": "Dunbeholden FC",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": "Jamaika Premier Lig",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z"
+      ],
+      "exact_reference_leagues": [
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612162000-psv-vitesse",
+      "home": "PSV",
+      "away": "Vitesse",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": "Hollanda Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "34020754",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612162000-rayo-majadahonda-osasuna",
+      "home": "Rayo Majadahonda",
+      "away": "Osasuna",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": "İspanya Kral Kupası",
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "26628159",
+        "None"
+      ],
+      "reason": "explicit_nonleague_label"
+    },
+    {
+      "id": "202612162000-unio-esportiva-sant-andreu-valencia",
+      "home": "Unió Esportiva Sant Andreu",
+      "away": "Valencia",
+      "kickoff_utc": "2026-12-16T20:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:00:00.000Z",
+        "2026-12-16T20:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "26628159",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612162045-sporting-atletico-clube-de-portugal",
+      "home": "Sporting",
+      "away": "Atlético Clube de Portugal",
+      "kickoff_utc": "2026-12-16T20:45:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:45:00Z"
+      ],
+      "exact_reference_leagues": [
+        "28961607"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612162045-sporting-cp-atletico-clube-de-portugal",
+      "home": "Sporting CP",
+      "away": "Atlético Clube de Portugal",
+      "kickoff_utc": "2026-12-16T20:45:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T20:45:00.000Z"
+      ],
+      "exact_reference_leagues": [
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612162300-mineros-potosi-academia-de-balompie-boliviano",
+      "home": "Mineros Potosi",
+      "away": "Academia de Balompie Boliviano",
+      "kickoff_utc": "2026-12-16T23:00:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-16T23:00:00.000Z",
+        "2026-12-16T23:00:00Z"
+      ],
+      "exact_reference_leagues": [
+        "45502219",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    },
+    {
+      "id": "202612170030-atletico-bucaramanga-santa-fe",
+      "home": "Atlético Bucaramanga",
+      "away": "Santa Fe",
+      "kickoff_utc": "2026-12-17T00:30:00+00:00",
+      "stored_league_label": null,
+      "stored_label_maps_to_supported_code": null,
+      "exact_reference_codes": [],
+      "same_pair_reference_kickoffs": [
+        "2026-12-17T00:30:00.000Z",
+        "2026-12-17T00:30:00Z"
+      ],
+      "exact_reference_leagues": [
+        "28935182",
+        "None"
+      ],
+      "reason": "exact_reference_without_supported_code"
+    }
+  ]
+}
