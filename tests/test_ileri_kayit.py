@@ -827,3 +827,34 @@ def test_closing_writer_keeps_exact_provider_kickoffs_independent(tmp_path):
     assert row["fetched_utc"] == current["fetched_utc"]
     assert row["x12"] == current["x12"] and row["x12_kickoff_utc"] == KO
     assert row.get("ou25") is None
+
+
+def test_research_pro_league_does_not_treat_cup_archive_as_competition(tmp_path):
+    ledger = IK.Ledger(tmp_path)
+    board = _bulten()
+    board[0]["league"] = "İskoçya Lig Kupası"
+    S.kaydet(ledger, _refs(_ref()), T0, board)
+    (record,) = ledger.read("tahminler")
+    assert record["lig"] == "SC0"  # existing model / research context is unchanged
+    assert record["pro_lig"] is None
+
+
+def test_research_pro_league_ignores_close_but_different_kickoff(tmp_path):
+    shifted = dict(_ref(source="Smarkets (borsa)", ko="2026-12-12T17:10:00+00:00"), league="T1")
+    ledger = IK.Ledger(tmp_path)
+    S.kaydet(ledger, _refs(_ref(), shifted), T0, None)
+    (record,) = ledger.read("tahminler")
+    assert record["lig"] == "T1"
+    assert record["pro_lig"] is None
+
+
+def test_research_pro_league_keeps_exact_and_rejects_conflicting_codes(tmp_path):
+    board = _bulten()
+    board[0]["league"] = "Türkiye Süper Ligi"
+    official = dict(_ref(), league="T1")
+    conflict = dict(_ref(source="Smarkets (borsa)"), league="E0")
+    for i, (refs, expected) in enumerate([([official], "T1"), ([official, conflict], None)]):
+        ledger = IK.Ledger(tmp_path / str(i))
+        S.kaydet(ledger, _refs(*refs), T0, board)
+        (record,) = ledger.read("tahminler")
+        assert record["pro_lig"] == expected

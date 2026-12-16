@@ -135,3 +135,17 @@ def test_pro_run_diagnostics_count_each_upcoming_fixture_once(tmp_path, monkeypa
                            "motor_tahmin_uretmedi": 0, "baslamadan_yetismedi": 0,
                            "yeni_tahmin": 2, "ince_takim_gecmisi": 1, "eszamanli_kapanis": 0}
     assert {r["id"] for r in ledger.read("pro")} == {"already", "fixture", "thin_team"}
+
+
+def test_pro_does_not_train_on_context_only_or_legacy_cup_codes(tmp_path, monkeypatch):
+    ledger, root = prepare(tmp_path)
+    base, = ledger.read("tahminler")
+    ledger.append("tahminler", [
+        {**base, "id": "cup", "lig_adi": "İskoçya Lig Kupası"},
+        {**base, "id": "context-only", "pro_lig": None},
+    ])
+    monkeypatch.setattr(pro, "forecast_from_league_data", predict_only_prior)
+    diagnostics = {}
+    assert pro.record(ledger, root, NOW, lambda: NOW, "revision", diagnostics=diagnostics) == 1
+    assert diagnostics["lig_kodu_yok"] == 2
+    assert [r["id"] for r in ledger.read("pro")] == ["fixture"]

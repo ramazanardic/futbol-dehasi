@@ -2,6 +2,8 @@
 import csv
 import datetime as dt
 import math
+import re
+import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from numbers import Real
@@ -83,6 +85,15 @@ def _closing_snapshot(rows, kickoff, observed):
             "ou25_source": quote.get("ou25_source"), "kapanis": ik.slim(market_prob, keys)}
 
 
+def nonleague_competition(label):
+    """An archive of league games is not proof of a cup or playoff competition."""
+    label = str(label or "").casefold().replace("ı", "i")
+    label = unicodedata.normalize("NFKD", label).encode("ascii", "ignore").decode()
+    return bool(re.search(
+        r"\b(?:kupa\w*|cup|play[- ]?offs?|po|dus\w*|yuk\w*|finaller|friendly|hazirlik)\b", label
+    ))
+
+
 def record(ledger, root, now, clock, version, *, diagnostics=None):
     from quantfoot.evaluation.performans_paneli import PAIR_MIN_LEAD_MINUTES
 
@@ -98,12 +109,14 @@ def record(ledger, root, now, clock, version, *, diagnostics=None):
         if ik.utc(row["kickoff_utc"]) <= now:
             continue
         counts["gelecek_tekil"] += 1
+        league = row.get("pro_lig", row.get("lig"))
         if row["id"] in existing:
             counts["onceden_kayitli"] += 1
-        elif not isinstance(row.get("lig"), str) or not row["lig"].isalnum():
+        elif (not isinstance(league, str) or not league.isalnum()
+              or ("pro_lig" not in row and nonleague_competition(row.get("lig_adi")))):
             counts["lig_kodu_yok"] += 1
         else:
-            by_league[row["lig"]].append(row)
+            by_league[league].append(row)
     if not by_league:
         return 0
     active_ids = {row["id"] for rows in by_league.values() for row in rows}

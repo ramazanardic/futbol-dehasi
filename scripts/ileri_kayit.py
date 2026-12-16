@@ -48,6 +48,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 
 import gunun_maclari as G  # noqa: E402  (maç gruplama ve ad eşleme aynı kalsın)
 
+from quantfoot.data.fixture_identity import fixture_key
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_time import fixture_time
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
@@ -220,6 +221,37 @@ def _nesine_groups(refs: list[dict], bulten: list[dict] | None, now: dt.datetime
     return list(anchored.values()) + unanchored
 
 
+def _pro_league(group, head, bulten, now):
+    """Resolve only same-fixture evidence for the standard research ledger."""
+    from quantfoot.data.engine_archive import primary_division
+    from quantfoot.evaluation.pro_forward import nonleague_competition
+
+    kickoff = fixture_time(head.get("kickoff_utc"))
+    teams = fixture_key(head)
+    if kickoff is None or teams is None:
+        return None
+
+    def exact(row):
+        return fixture_time(row.get("kickoff_utc")) == kickoff and fixture_key(row) == teams
+
+    # A matched bulletin at the same time may veto a regular-league assignment;
+    # granting a code additionally requires the exact ordered identity.
+    label = bulten.get("league") if bulten and fixture_time(bulten.get("kickoff_utc")) == kickoff else None
+    if nonleague_competition(label):
+        return None
+    codes = set()
+    for row in group:
+        observed = fixture_time(row.get("fetched_utc"))
+        if exact(row) and observed is not None and observed <= now:
+            if nonleague_competition(row.get("league")):
+                return None
+            if code := G._fd_league(row.get("league")):
+                codes.add(code)
+    if label and exact(bulten) and (code := G._fd_league(primary_division(label))):
+        codes.add(code)
+    return next(iter(codes)) if len(codes) == 1 else None
+
+
 def load_bulten(args, catalog: dict | None = None, every: list | None = None,
                 *, now: dt.datetime | None = None) -> tuple[list[dict] | None, str]:
     """(bülten maçları ya da None, durum). Hata kaydı durur, iş durmaz.
@@ -312,7 +344,8 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                 mid += "-2"
             ids.add(mid)
             rec = {"id": mid, "kayit_utc": stamp, "kickoff_utc": IK.iso(ko), "home": str(head["home"]),
-                   "away": str(head["away"]), "lig": league, "lig_adi": (b or {}).get("league"), "kaynaklar": sorted({str(r.get("source")) for r in group}),
+                   "away": str(head["away"]), "lig": league, "lig_adi": (b or {}).get("league"),
+                   "pro_lig": _pro_league(group, head, b, now), "kaynaklar": sorted({str(r.get("source")) for r in group}),
                    **prices, "kapanis": kap, "yari": IK.slim(yari, IK.YARI_KEYS), "surum": version,
                    "not": None if prices["ou25"] else "2.5 fiyatı yok: yalnız sonuç pazarları"}
             new_t.append(rec)
