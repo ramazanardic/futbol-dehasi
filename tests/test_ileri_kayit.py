@@ -674,7 +674,7 @@ def test_bulletin_replay_uses_injected_clock_not_wall_clock(tmp_path, monkeypatc
         ledger = IK.Ledger(tmp_path / test_dir)
         assert S.kaydet(ledger, _refs(_ref()), T0, _bulten(), bulten_gozlem=T0, clock=clock)["nesine_oran"] == 1
         row, = ledger.read("nesine")
-        assert row["kiyas_utc"] == IK.iso(expected)
+        assert row["kiyas_utc"] == row["kayit_utc"] == IK.iso(expected)
 
 
 def test_closing_rejects_stale_ms_and_keeps_fresh_market_separately():

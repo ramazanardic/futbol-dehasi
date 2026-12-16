@@ -7,7 +7,7 @@ from functools import lru_cache
 from statistics import fmean
 
 from quantfoot.evaluation import ileri_kayit as ik
-from quantfoot.evaluation.ileri_piyasa import MARKETS, _values, verified_at
+from quantfoot.evaluation.ileri_piyasa import MARKETS, _values, offered_odds, verified_at
 from quantfoot.evaluation.settlement import needs_halftime_score
 from quantfoot.markets.selection_policy import MIN_ODDS
 
@@ -58,14 +58,14 @@ def snapshot(row, fixture, at):
                 or any(ik.utc(row[key]) != ko for key in ("bulten_kickoff_utc", "model_kickoff_utc") if key in row)
                 or not stamp <= at < ko
                 or not ik.utc(row["kayit_utc"]) <= at or not ik.utc(fixture["kayit_utc"]) <= at
-                or not verified_at({**row, "kiyas_utc": ik.iso(at)})):
+                or not verified_at({**row, "kiyas_utc": ik.iso(at), "kayit_utc": ik.iso(at)})):
             return {}
     except (KeyError, TypeError, ValueError):
         return {}
     out = {}
     for market, keys in MARKETS.items():
         p = _prob(row, "motor_p", keys)
-        odds = _values(row, "oranlar", keys, min_value=1.00001, max_value=math.inf)
+        odds = offered_odds(row, market, keys)
         if p and odds and (q := ik.devig_power(odds)):
             out[market] = {"motor": p, "nesine": q, "oranlar": odds}
     return out

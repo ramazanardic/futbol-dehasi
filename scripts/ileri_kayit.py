@@ -330,6 +330,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         owners[code] = rec["id"]
         base = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, "nesine_kod": b.get("code"),
                 "lig_adi": b.get("league")}
+        board_state = b.get("durum") or {}
         # Lig karnesinin dışladığı ligde de değer seçimi kaydedilir (``lig_disi``): ölçüm sürer, lig düzelirse döner.
         disi = {"lig_disi": True} if dislanan and str(b.get("league") or "") in dislanan else {}
         base["referans_utc"] = prices["fetched_utc"]
@@ -366,12 +367,12 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                      "kiyas_utc": IK.iso(measured), "model_fiyat_kaynak": prices["kaynak"],
                      "model_ou25_kullanildi": prices["ou25"] is not None,
                      "model_ou25_utc": prices["ou25_fetched_utc"]}
-        yeni_kanit = (kiyas and verified_at({**base, **kiyas})
+        yeni_kanit = (kiyas and verified_at({**base, **kiyas, "kayit_utc": kiyas["kiyas_utc"]})
                       and (not verified_at(onceki_nes)
                            or IK.utc(kiyas["bulten_gozlem_utc"]) > IK.utc(onceki_nes["bulten_gozlem_utc"])
                            or not onceki_nes.get("model_kickoff_utc") or not onceki_nes.get("bulten_kickoff_utc")))
         if onceki_nes.get("oranlar") != oranlar or yeni_kanit or (fresh and onceki_nes.get("fiyat_eski")):
-            row = nesine_row({**base, **kiyas}, oranlar, full, yari, b.get("yari_mtid"))
+            row = nesine_row({**base, **kiyas, "pazar_durum": board_state}, oranlar, full, yari, b.get("yari_mtid"))
             new_n.append(row)
             last_nes[rec["id"]] = row
         if not fresh:

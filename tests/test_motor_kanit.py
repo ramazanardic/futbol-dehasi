@@ -46,16 +46,18 @@ def test_forward_filters_and_deduplicates():
         model_fiyat_utc="2026-12-12T15:00:00Z",
         bulten_gozlem_utc="2026-12-12T16:01:00Z",
         kiyas_utc="2026-12-12T16:02:00Z",
-        kayit_utc="2026-12-12T16:01:00Z",
+        kayit_utc="2026-12-12T16:02:00Z",
         motor_p={"MS 1": 0.5, "MS X": 0.2, "MS 2": 0.3},
         oranlar={"MS 1": 1.24, "MS X": 1.25, "MS 2": 3.0},
     )
-    newer = dict(sample, kiyas_utc="2026-12-12T16:04:00Z", motor_p={"MS 1": 0.2, "MS X": 0.6, "MS 2": 0.2})
+    newer = dict(sample, kiyas_utc="2026-12-12T16:04:00Z", kayit_utc="2026-12-12T16:04:00Z", motor_p={"MS 1": 0.2, "MS X": 0.6, "MS 2": 0.2})
     df = mk.forward([newer, sample, sample], [result]).set_index("yontem")
     assert df.loc["motor", "getiri"] == 2 and df.loc["düşük oran", "getiri"] == -1
     assert df.n.sum() == 2
     for fields in [
         dict(fiyat_eski=True),
+        dict(pazar_durum={"MS": "kapalı"}),
+        dict(kayit_utc="2026-12-12T16:01:00Z"),
         dict(women=True),
         dict(kayit_utc=result["kickoff_utc"]),
         dict(model_fiyat_utc="2026-12-12T09:00:00Z"),
@@ -73,14 +75,14 @@ def test_forward_standardizes_int_and_str_nesine_kod():
         model_fiyat_utc="2026-12-12T15:00:00Z",
         bulten_gozlem_utc="2026-12-12T16:01:00Z",
         kiyas_utc="2026-12-12T16:02:00Z",
-        kayit_utc="2026-12-12T16:01:00Z",
+        kayit_utc="2026-12-12T16:02:00Z",
         motor_p={"MS 1": 0.6, "MS X": 0.25, "MS 2": 0.15},
         oranlar={"MS 1": 1.80, "MS X": 3.40, "MS 2": 4.20},
     )
     rows = [
         dict(base, nesine_kod=12),
-        dict(base, nesine_kod="12", kiyas_utc="2026-12-12T16:03:00Z"),
-        dict(base, nesine_kod=" 12 ", kiyas_utc="2026-12-12T16:04:00Z"),
+        dict(base, nesine_kod="12", kiyas_utc="2026-12-12T16:03:00Z", kayit_utc="2026-12-12T16:03:00Z"),
+        dict(base, nesine_kod=" 12 ", kiyas_utc="2026-12-12T16:04:00Z", kayit_utc="2026-12-12T16:04:00Z"),
     ]
     df = mk.forward(rows, [result]).set_index("yontem")
     assert df.loc["motor", "n"] == 1
@@ -96,7 +98,7 @@ def test_forward_handles_corrupt_dates_and_logs_errors():
         model_fiyat_utc="2026-12-12T15:00:00Z",
         bulten_gozlem_utc="2026-12-12T16:01:00Z",
         kiyas_utc="2026-12-12T16:02:00Z",
-        kayit_utc="2026-12-12T16:01:00Z",
+        kayit_utc="2026-12-12T16:02:00Z",
         motor_p={"MS 1": 0.6, "MS X": 0.25, "MS 2": 0.15},
         oranlar={"MS 1": 1.80, "MS X": 3.40, "MS 2": 4.20},
     )

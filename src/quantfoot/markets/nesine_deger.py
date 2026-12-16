@@ -13,6 +13,7 @@ vadede ölçülecek tek şey kapanış oranına göre kazançtır.
 from __future__ import annotations
 
 from quantfoot.data.fixture_scope import excluded
+from collections import defaultdict
 import datetime as dt
 import json
 import math
@@ -144,21 +145,28 @@ def parse_prebulten(payload: Mapping[str, Any], include_closed: bool = False) ->
         if e.get("TYPE") not in (1, None) or excluded(e) or excluded({"league": ligler.get(str(e.get("LC")))}):
             continue
         odds: dict[str, float] = {}
-        every: list[tuple[Any, dict]] = []   # açık ya da kapalı, pazar tanıma ve durum için
+        by_id: dict[Any, list[tuple[bool, dict]]] = defaultdict(list)
         is_open: dict[Any, bool] = {}
-        any_ms: dict[str, float] = {}
         for m in e.get("MA") or []:
             oc = {o.get("N"): _odd(o.get("O")) for o in m.get("OCA") or []}
             mtid, opened = m.get("MTID"), not ("MS" in m and str(m.get("MS")) not in ("1",))
-            every.append((mtid, oc))
+            by_id[mtid].append((opened, oc))
             is_open[mtid] = is_open.get(mtid, False) or opened
+        every = []
+        any_ms = {}
+        for mtid, rows in by_id.items():
+            # Do not use an open sibling's status to publish the suspended sibling's prices.
+            active = is_open[mtid]
+            vectors = [oc for opened, oc in rows if opened == active]
+            oc = vectors[0]
+            if any(candidate != oc for candidate in vectors[1:]):
+                continue  # conflicting copies of this recognized market, no first/last wins
+            every.append((mtid, oc))
             if mtid == PRE_MS and all(oc.get(n) for n in (1, 2, 3)):
                 any_ms = {"MS 1": oc[1], "MS X": oc[2], "MS 2": oc[3]}
-            if not opened:
-                continue  # kapalı / askıda pazar: oranı alınmaz
-            if mtid == PRE_MS and all(oc.get(n) for n in (1, 2, 3)):
-                odds.update({"MS 1": oc[1], "MS X": oc[2], "MS 2": oc[3]})
-            elif mtid == PRE_OU25 and oc.get(1) and oc.get(2):
+                if active:
+                    odds.update(any_ms)
+            elif active and mtid == PRE_OU25 and oc.get(1) and oc.get(2):
                 odds.update({"2,5 Alt": oc[1], "2,5 Üst": oc[2]})
         yari, ids = half_markets(every, any_ms)
         durum = {name: ("açık" if is_open[mtid] else "kapalı")
@@ -350,7 +358,7 @@ def half_markets(markets: Iterable[tuple[Any, Mapping[Any, float | None]]],
     ids: dict[str, Any] = {"iyms": mtid9}
     best3 = None
     for mtid, oc in markets:
-        if mtid in (PRE_MS, mtid9):
+        if mtid in (PRE_MS, mtid9, 3, 8, 9, 10, 48):
             continue
         o3 = _full(oc, 3)
         if not o3:

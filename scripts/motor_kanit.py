@@ -571,7 +571,7 @@ def _norm_nesine_kod(value):
 def forward(snapshots, results, errors=None):
     """Earliest verified full board per match & market, before applying the odds floor."""
     from quantfoot.evaluation import ileri_kayit as ik
-    from quantfoot.evaluation.ileri_piyasa import MARKETS, verified_at
+    from quantfoot.evaluation.ileri_piyasa import MARKETS, offered_odds, verified_at
     from quantfoot.data.fixture_scope import excluded
 
     final = {}
@@ -628,8 +628,11 @@ def forward(snapshots, results, errors=None):
             y = ik._index(keys, ft, ht)
             if y is None:
                 continue
+            odds_vector = offered_odds(row, market, keys)
+            if not odds_vector:
+                continue
+            prices = np.asarray(odds_vector)
             try:
-                prices = np.array([float(row["oranlar"][k]) for k in keys])
                 p = np.array([float(row["motor_p"][k]) for k in keys])
             except (TypeError, KeyError, ValueError):
                 continue

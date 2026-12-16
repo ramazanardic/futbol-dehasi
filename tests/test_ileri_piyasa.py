@@ -86,3 +86,15 @@ def test_verified_quote_rejects_either_provider_kickoff_mismatch():
             audit = summarize([{**base, key: bad}], outcome)
             assert audit["MS"]["dogrulanmis"]["motor"]["n"] == 0
             assert audit["MS"]["eski"]["motor"]["n"] == 0
+
+
+def test_market_report_rejects_closed_and_stale_inputs_even_with_complete_vector():
+    base = {"id": "a", "kickoff_utc": "2026-12-12T12:00Z", "kayit_utc": "2026-12-12T10:12Z",
+            "kiyas_utc": "2026-12-12T10:12Z", "model_fiyat_utc": "2026-12-12T10:00Z",
+            "bulten_gozlem_utc": "2026-12-12T10:10Z",
+            "oranlar": {"MS 1": 2, "MS X": 3, "MS 2": 4},
+            "motor_p": {"MS 1": .5, "MS X": .3, "MS 2": .2}}
+    outcome = [{"id": "a", "kickoff_utc": base["kickoff_utc"], "ft": [1, 0]}]
+    for bad in ({"pazar_durum": {"MS": "kapalı"}}, {"fiyat_eski": True}):
+        assert summarize([{**base, **bad}], outcome)["MS"]["dogrulanmis"]["motor"]["n"] == 0
+    assert summarize([base], outcome)["MS"]["dogrulanmis"]["motor"]["n"] == 1

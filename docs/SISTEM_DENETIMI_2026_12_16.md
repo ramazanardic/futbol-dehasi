@@ -119,3 +119,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 
 - Devreye bağlı pazarlar için öğrenme örneği ancak devre kanıtı karar anından önce biliniyorsa kullanılır. Sonradan doğrulanan devre, maç sonu skorunun eski kayıt saatine geri taşınmaz. Eksik/geçersiz devre kanıt saati eğitim için yeterli değildir.
 - Maç sonu kaydının ilk doğrulanmış saati çelişkisiz kopyalardan korunur. Pro/Kapanış 1X2 harmanı ve Meta'nın tam maç pazarları devre doğrulamasının saatini beklemez. Geçmiş kör skor tablosu ise bugün doğrulanabilen sonuçlarla eski, sabit tahminleri puanlamaya devam eder.
+
+### Tur 17 — Nesine pazar ve kayıt saati kanıtı
+
+- Aynı pazar kimliğinin askıdaki satırı, başka bir açık satır yüzünden oynanabilir fiyat olarak çıkamaz. Açık kopyalar çelişiyorsa pazar atlanır. Bilinen ikinci yarı/çifte şans kimlikleri ilk yarı olarak tahmin edilmez.
+- Yeni karşılaştırma satırları pazar durumunu taşır. Piyasa raporu, Meta ve ileri motor kıyası kapalı/eski veya eksik vektörleri kullanmaz; motorun türetilmiş adil oranı Nesine oranı yerine konmaz.
+- Kıyas saati kayıt saatinden sonra olamaz. Sabit defterde zaman damgası bulunan 2.420 kaydın 311'i bu sırayı ihlal ediyordu. Ham kayıtlar düzeltilmiş ya da yeniden tarihlenmiş gibi gösterilmez. Canlı avantaj/eşik kuralları değişmedi.

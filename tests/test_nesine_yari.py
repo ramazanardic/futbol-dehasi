@@ -197,3 +197,25 @@ def test_latest_odds_snapshot_has_open_odds_and_closed_status(tmp_path):
     before = (tmp_path / "r" / "son_oranlar.json").read_text(encoding="utf-8")
     assert S.main([*args[:2], "--nesine-yok", *args[4:]]) == 0
     assert (tmp_path / "r" / "son_oranlar.json").read_text(encoding="utf-8") == before
+
+
+def test_suspended_duplicate_cannot_supply_prices_for_open_half_market():
+    o9, o3 = _half_odds()
+    for pos, mtid, original in [(2, 5, o9), (3, 7, o3)]:
+        payload = _payload()
+        markets = payload["sg"]["EA"][0]["MA"]
+        # The suspended copy matches the other markets better; only the open copy is actionable.
+        markets[pos]["MS"] = 0
+        changed = [round(v * 1.02, 2) for v in original]
+        markets.append({"MTID": mtid, "MS": 1, "OCA": _oca(changed)})
+        [m] = nd.parse_prebulten(payload)
+        label = ("İY/MS 1/1" if mtid == 5 else "İY 1")
+        assert m["yari_odds"][label] == changed[0]
+
+
+def test_conflicting_open_half_market_copies_do_not_supply_prices():
+    _, odds = _half_odds()
+    payload = _payload(extra=({"MTID": 7, "MS": 1, "OCA": _oca([v * 1.01 for v in odds])},))
+    [m] = nd.parse_prebulten(payload)
+    assert "İY X" not in m["yari_odds"]
+    assert "İY/MS 0/0" in m["yari_odds"]

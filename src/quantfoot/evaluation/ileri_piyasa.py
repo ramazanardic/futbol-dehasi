@@ -48,6 +48,21 @@ def _values(row, field, keys, *, min_value, max_value):
     return values if all(math.isfinite(v) and min_value <= v <= max_value for v in values) else None
 
 
+_STATUS_LABELS = {"2.5": "2,5 Alt/Üst"}
+
+
+def offered_odds(row, market, keys):
+    """Take the same offered market's complete vector; never use model fair odds."""
+    statuses = row.get("pazar_durum")
+    if row.get("fiyat_eski"):
+        return None
+    if isinstance(statuses, Mapping):
+        label = _STATUS_LABELS.get(market, market)
+        if label in statuses and statuses[label] != "açık":
+            return None
+    return _values(row, "oranlar", keys, min_value=1.00001, max_value=math.inf)
+
+
 def verified_at(row):
     """Geçerli maç önü gözlem saati ya da None; kapanış veya açılış varsayılmaz."""
     try:
@@ -55,6 +70,8 @@ def verified_at(row):
         if any(IK.utc(row[key]) != ko for key in ("bulten_kickoff_utc", "model_kickoff_utc") if key in row):
             return None
         stamp = IK.utc(row["kiyas_utc"])
+        if "kayit_utc" in row and stamp > IK.utc(row["kayit_utc"]):
+            return None
         ref = IK.utc(row["model_fiyat_utc"])
         board = IK.utc(row["bulten_gozlem_utc"])
         same_window = (stamp < ko and timedelta(0) <= stamp - ref <= timedelta(hours=MAX_SHARP_AGE_H)
@@ -107,7 +124,7 @@ def summarize(snapshots, outcomes):
             if k is None:
                 continue
             p = _values(row, "motor_p", keys, min_value=0, max_value=1)
-            odds = _values(row, "oranlar", keys, min_value=1.00001, max_value=math.inf)
+            odds = offered_odds(row, market, keys)
             if not p or abs(sum(p) - 1) > 0.005 or not odds or not (q := IK.devig_power(odds)):
                 continue
             key = (mid, market, cohort)

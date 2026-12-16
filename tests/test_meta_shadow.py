@@ -160,3 +160,12 @@ def test_late_halftime_is_not_available_for_earlier_meta_fit():
     after = fit("2026-12-17T10:00:01Z")
     assert len(after["İY", False]) == 1
     assert all(after[key] == samples for key, samples in before.items())
+
+
+def test_board_comparison_cannot_be_after_its_own_record():
+    after = NOW + dt.timedelta(seconds=20)
+    assert not m.snapshot(dict(ROW, kiyas_utc=m.ik.iso(after)), FIX, after)
+
+
+def test_closed_market_cannot_enter_meta_snapshot_with_orphaned_prices():
+    assert not m.snapshot(dict(ROW, pazar_durum={"MS": "kapalı"}), FIX, NOW)
