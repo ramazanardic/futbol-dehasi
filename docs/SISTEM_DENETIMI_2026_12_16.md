@@ -68,3 +68,8 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 
 - Otomatik araştırma, depodaki Understat CSV'sinin gerçek sütunlarını daha önce tanımıyordu. Şimdi lig kodu ve arşivle doğrulanmış ev/deplasman kimliği olan satırlar kullanılıyor; başka lig, sona ermemiş karar günü, eski veriler, sayısal olmayan ve sonsuz değerler eleniyor. Son 120 gün içinde en az üç bağlı maç yoksa güncel xG varmış gibi raporlanmıyor; şut vekili kullanılırsa açıkça ayrı adlandırılıyor.
 - Depo kesiti: biçimi okunabilen, bağlı ve geçerli 22.698 benzersiz tarih/takım satırı, son tarih 15 Eylül 2025. 16 Aralık 2026 karar gününden önceki 120 günde kabul edilen satır yok. Bu onarım veriyi güncellemez; canlı Understat erişimi ve güncel kapsam ayrı sorundur.
+
+## Tur 8 · onaylı kadro ve oyuncu kanıtı
+
+- Bir kaynağın “ilk 11 açıklandı” bayrağı, şüpheli kaleci veya kilit oyuncu için tek başına izin değildir. Birleştirmede tam ve tutarlı oyuncu listesi korunur. Mevcut şüphe yalnız oyuncunun tam adı kabul edilen listede bulunuyorsa kapanır; eksik, çelişkili veya yalnız bayrak içeren kadro, mevcut vetoyu kaldırmaz.
+- Bu değişiklik yeni bir sakatlık uydurmaz, kesin eksik bayraklarını temizlemez ve piyasa fiyatı/eşiği değiştirmez. Açıklanan kadroda yer almayan kaleci, gerçekten yer alan kaleci, çelişkili listeler ve yalnız onay bayrağıyla çevrimdışı regresyon testi yapıldı.

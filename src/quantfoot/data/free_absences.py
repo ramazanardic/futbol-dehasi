@@ -446,7 +446,14 @@ def merge_records(*sources: dict[str, dict]) -> dict[str, Any] | None:
         return None
     out = _empty_rec(recs[0]["name"], "+".join(sorted({r["source"] for r in recs})))
     seen = set()
+    confirmed_lists: dict[frozenset[str], list[str]] = {}
+    conflict = any(r.get("lineup_conflict") for r in recs)
     for r in recs:
+        names = r.get("start_xi")
+        if r.get("lineup_confirmed") and isinstance(names, list) and len(names) == 11:
+            key = frozenset(n.strip().casefold() for n in names if isinstance(n, str) and n.strip())
+            if len(key) == 11:
+                confirmed_lists[key] = names
         out["gk1_out"] |= bool(r.get("gk1_out"))
         out["top_scorer_out"] |= bool(r.get("top_scorer_out"))
         for k in ("def_core_out", "att_core_out", "mid_core_out"):
@@ -457,6 +464,10 @@ def merge_records(*sources: dict[str, dict]) -> dict[str, Any] | None:
                     seen.add((k, x.get("name")))
                     out[k].append(x)
         out["lineup_confirmed"] = out.get("lineup_confirmed", False) or bool(r.get("lineup_confirmed"))
+    if conflict or len(confirmed_lists) > 1:
+        out["lineup_conflict"] = True
+    elif confirmed_lists:
+        out["start_xi"] = next(iter(confirmed_lists.values()))
     return out
 
 

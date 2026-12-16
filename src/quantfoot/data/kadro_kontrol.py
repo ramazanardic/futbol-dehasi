@@ -162,7 +162,7 @@ def sabah_kadro_riski(research: dict | None, selection: str = "", note: dict | N
 
     Veto: bağlı tarafta şüpheli kaleci / önemli oyuncu, son ``ROTATION_WINDOW_DAYS`` günde Avrupa/kupa maçı,
     birbiriyle çelişen tahmini ilk 11 kaynakları ya da ağırlıklı eksik endeksi ≥ ``ABSENCE_INDEX_VETO``.
-    Resmî ilk 11'i açıklanmış tarafta şüphe/tahmin kontrolleri atlanır (gerçek kadro kalkanı devrededir)."""
+    Resmî ilk 11 açıklanınca tahmini kadro kıyası atlanır; oyuncu şüphesi yalnız listede adı varsa kapanır."""
     res = research or {}
     sides = _absences(res)
     gk_sides = _sides_for(selection)
@@ -177,28 +177,38 @@ def sabah_kadro_riski(research: dict | None, selection: str = "", note: dict | N
         rec = sides.get(side) or {}
         team = takimlar.get(nkey) if isinstance(takimlar.get(nkey), dict) else {}
         confirmed = bool(rec.get("lineup_confirmed")) or ((team.get("muhtemel_11") or {}).get("durum") == "aciklandi")
-        # 1) şüpheli kaleci / önemli oyuncu
-        if not confirmed:
-            doubts = []
-            for row in list(rec.get("injuries") or []) + list(rec.get("suspensions") or []):
-                if isinstance(row, dict) and row.get("state") == "doubt":
-                    imp = str(row.get("importance") or "")
-                    pos = _norm(row.get("pos"))
-                    is_gk = "GK1" in imp or bool(row.get("is_gk")) or "kaleci" in pos or "goalkeeper" in pos
-                    key = is_gk or any(t in imp for t in ("TOP_SCORER", "TOP_ASSIST", "CORE"))
-                    doubts.append((row.get("name"), is_gk, key))
-            for row in team.get("supheli") or []:
-                if isinstance(row, dict) and row.get("oyuncu"):
-                    rol = _norm(row.get("rol"))
-                    is_gk = rol in ("gk", "gk1", "kaleci") or "kaleci" in rol or "goalkeeper" in rol
-                    doubts.append((row.get("oyuncu"), is_gk, is_gk or row.get("onem") in (2, 3)))
-            for name, is_gk, key in doubts:
-                if is_gk and side in gk_sides:
-                    veto.append(f"{lab}: kaleci şüpheli ({name})")
-                elif key and not is_gk and side in any_sides:
-                    veto.append(f"{lab}: önemli oyuncu şüpheli ({name})")
-                elif key:
-                    warn.append(f"{lab}: şüpheli {name}")
+        # 1) A confirmation flag is not evidence that a particular player starts.
+        manual = team.get("muhtemel_11") or {}
+        evidence = []
+        for names in (rec.get("start_xi") if rec.get("lineup_confirmed") else None,
+                      manual.get("oyuncular") if manual.get("durum") == "aciklandi" else None):
+            if isinstance(names, list) and len(names) == 11:
+                normalized = {_norm(name) for name in names if isinstance(name, str)} - {""}
+                if len(normalized) == 11:
+                    evidence.append(normalized)
+        starters = set.intersection(*evidence) if evidence and not rec.get("lineup_conflict") else set()
+        doubts = []
+        for row in list(rec.get("injuries") or []) + list(rec.get("suspensions") or []):
+            if isinstance(row, dict) and row.get("state") == "doubt":
+                imp = str(row.get("importance") or "")
+                pos = _norm(row.get("pos"))
+                is_gk = "GK1" in imp or bool(row.get("is_gk")) or "kaleci" in pos or "goalkeeper" in pos
+                key = is_gk or any(t in imp for t in ("TOP_SCORER", "TOP_ASSIST", "CORE"))
+                doubts.append((row.get("name"), is_gk, key))
+        for row in team.get("supheli") or []:
+            if isinstance(row, dict) and row.get("oyuncu"):
+                rol = _norm(row.get("rol"))
+                is_gk = rol in ("gk", "gk1", "kaleci") or "kaleci" in rol or "goalkeeper" in rol
+                doubts.append((row.get("oyuncu"), is_gk, is_gk or row.get("onem") in (2, 3)))
+        for name, is_gk, key in doubts:
+            if _norm(name) in starters:
+                continue
+            if is_gk and side in gk_sides:
+                veto.append(f"{lab}: kaleci şüpheli ({name})")
+            elif key and not is_gk and side in any_sides:
+                veto.append(f"{lab}: önemli oyuncu şüpheli ({name})")
+            elif key:
+                warn.append(f"{lab}: şüpheli {name}")
         # 2) rotasyon: son ~4 günde Avrupa/kupa maçı
         rot = team.get("rotasyon") or {}
         rest = rot.get("dinlenme_gun")

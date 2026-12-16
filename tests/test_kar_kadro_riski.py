@@ -91,7 +91,7 @@ def test_conflicting_predicted_lineups_veto_and_official_xi_skips_morning_checks
     assert kadro_karar(research_fm, "MS 1", note=note_single)["karar"] == "veri_yok"
     flagged = {"takimlar": {"ev": {"muhtemel_11": {"durum": "tahmini", "celiski": "iki kaynak farklı kaleci"}}, "dep": {}}}
     assert kadro_karar(None, "MS 1", note=flagged)["karar"] == "veto"
-    confirmed = {"tm_absences": {"home": _rec(lineup_confirmed=True,
+    confirmed = {"tm_absences": {"home": _rec(lineup_confirmed=True, start_xi=["K", *xi[:10]],
                                               injuries=[{"name": "K", "importance": "GK1", "state": "doubt"}])}}
     assert kadro_karar(confirmed, "MS 1")["karar"] == "onay"
 
@@ -170,3 +170,21 @@ def test_attach_second_legs_flags_missing_data_and_uses_cache_without_network(tm
     (tmp_path / "af_h2h_10_20_3_2026.json").write_text(json.dumps(_h2h(0, 3)), encoding="utf-8")
     ctx = IA.attach_second_legs([cup], [row], cache_dir=tmp_path)[5]
     assert ctx["durum"] == "rovans" and ctx["fark"] == 3
+
+
+def test_confirmed_lineup_only_clears_doubt_for_players_actually_named():
+    doubtful = _rec(injuries=[{"name": "Alisson Becker", "importance": "GK1+CORE", "state": "doubt"}])
+    teammates = [f"Oyuncu {i}" for i in range(10)]
+
+    def lineup(keeper):
+        payload = {"response": [{"team": {"name": "T"},
+                                 "startXI": [{"player": {"name": name}} for name in [keeper, *teammates]]}]}
+        return FA.af_lineup_records(payload)["T"]
+
+    missing = FA.merge_records(doubtful, lineup("Caoimhín Kelleher"))
+    present = FA.merge_records(doubtful, lineup("Alisson Becker"))
+    conflicted = FA.merge_records(doubtful, lineup("Alisson Becker"), lineup("Caoimhín Kelleher"))
+    for record in (missing, conflicted, _rec(lineup_confirmed=True, injuries=doubtful["injuries"])):
+        assert kadro_karar({"tm_absences": {"home": record}}, "MS 1")["karar"] == "veto"
+    assert present["start_xi"] == ["Alisson Becker", *teammates]
+    assert kadro_karar({"tm_absences": {"home": present}}, "MS 1")["karar"] == "onay"
