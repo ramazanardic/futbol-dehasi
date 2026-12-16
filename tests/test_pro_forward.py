@@ -183,3 +183,37 @@ def test_history_drops_only_conflicting_or_invalid_xg_not_verified_score(tmp_pat
     matches = pro.history(path, NOW.date())
     assert [(m.home_goals, m.away_goals) for m in matches] == [(0, 0), (1, 0)]
     assert all(m.home_xg is None and m.away_xg is None for m in matches)
+
+
+def test_xg_shadow_publishes_same_fixture_without_changing_pro(tmp_path):
+    from quantfoot.evaluation import pro_xg_shadow
+
+    ledger, root = prepare(tmp_path)
+    base_jobs = []
+    assert pro.record(ledger, root, NOW, lambda: NOW, "v", xg_jobs=base_jobs) == 1
+    [official] = ledger.read("pro")
+    assert pro_xg_shadow.record(ledger, base_jobs, lambda: NOW, "v") == 1
+    [control] = ledger.read("pro_xg")
+    assert ledger.read("pro") == [official]
+    assert pro_xg_shadow.record(ledger, base_jobs, lambda: NOW, "v") == 0
+    assert control["id"] == official["id"] and control["pro_kayit_utc"] == official["kayit_utc"]
+    assert control["kontrol"] != official["pro"]
+    result = {"id": official["id"], "kickoff_utc": ik.iso(KO),
+              "kayit_utc": ik.iso(KO + dt.timedelta(hours=2)), "ft": [1, 1]}
+    (fixture,) = ledger.read("tahminler")
+    ledger.append("sonuclar", [result])
+    report = pro_xg_shadow.report(ledger)
+    assert "1 tamamlanan ortak maç" in report
+    assert "| 1X2 | 1 |" in report and "| MS X | 1 |" in report and "| KG Var | 1 |" in report
+    assert len(pro_xg_shadow.scored([ik.Joined(fixture, result, None)], {"fixture": official},
+                                  {"fixture": {**control, "kayit_utc": ik.iso(KO)}})["MS X"]) == 0
+
+
+def test_xg_shadow_cannot_extend_forecast_window(tmp_path):
+    from quantfoot.evaluation import pro_xg_shadow
+
+    ledger, root = prepare(tmp_path)
+    jobs = []
+    assert pro.record(ledger, root, NOW, lambda: NOW, "v", xg_jobs=jobs) == 1
+    assert pro_xg_shadow.record(ledger, jobs, lambda: NOW + dt.timedelta(minutes=6), "v") == 0
+    assert ledger.read("pro_xg") == []

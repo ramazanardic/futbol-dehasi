@@ -730,6 +730,7 @@ def main(argv: list[str] | None = None) -> int:
     ledger = IK.Ledger(args.kok)
     run: dict[str, Any] = {"kayit_utc": IK.iso(now), "adim": args.adim}
     failed = False
+    xg_jobs = []
     if "kaydet" in args.adim:
         try:
             refs = json.loads(Path(args.referans).read_text(encoding="utf-8"))
@@ -770,7 +771,7 @@ def main(argv: list[str] | None = None) -> int:
                 pro_diagnostics = {}
                 run["pro"] = record(ledger, ROOT / "data/global_odds/latest", now,
                                     lambda: dt.datetime.now(dt.timezone.utc), _version(),
-                                    diagnostics=pro_diagnostics, research=research)
+                                    diagnostics=pro_diagnostics, research=research, xg_jobs=xg_jobs)
                 run["pro_kapsam"] = pro_diagnostics
                 from quantfoot.evaluation.pro_expanded import record as record_expanded
 
@@ -804,6 +805,15 @@ def main(argv: list[str] | None = None) -> int:
             failed = True
             run["sonuc_hata"] = f"{type(exc).__name__}: {exc}"[:300]
             traceback.print_exc()
+    if xg_jobs and not failed:
+        try:
+            from quantfoot.evaluation import pro_xg_shadow
+
+            run["pro_xg"] = pro_xg_shadow.record(
+                ledger, xg_jobs, lambda: dt.datetime.now(dt.timezone.utc), _version()
+            )
+        except Exception as exc:  # noqa: BLE001 - optional research cannot block settlement
+            run["pro_xg_hata"] = f"{type(exc).__name__}: {exc}"[:300]
     if "kaydet" in args.adim or "sonuc" in args.adim:
         ledger.append("calisma", [run], month_of=lambda r: IK.month_key(r["kayit_utc"]))
     if "ozet" in args.adim:
@@ -819,6 +829,14 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as exc:  # noqa: BLE001
             run["meta_rapor_hata"] = str(exc)[:300]
             print(f"::warning::Meta rapor atlandı: {exc}")
+        try:
+            from quantfoot.evaluation import pro_xg_shadow
+
+            path = args.rapor / "PRO_XG.md"
+            path.write_text(pro_xg_shadow.report(ledger), encoding="utf-8")
+            written.append(path)
+        except Exception as exc:  # noqa: BLE001 - optional research cannot block reports
+            print(f"::warning::Pro xG report skipped: {exc}")
         run["rapor"] = [str(p.relative_to(args.rapor)) if p.is_relative_to(args.rapor) else str(p) for p in written]
     if "sikistir" in args.adim:
         today_tsi = now.astimezone(IK.TSI).date().isoformat()

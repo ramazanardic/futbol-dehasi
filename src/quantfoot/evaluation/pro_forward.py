@@ -117,7 +117,7 @@ def nonleague_competition(label):
     ))
 
 
-def record(ledger, root, now, clock, version, *, diagnostics=None, research=None):
+def record(ledger, root, now, clock, version, *, diagnostics=None, research=None, xg_jobs=None):
     from quantfoot.evaluation.performans_paneli import PAIR_MIN_LEAD_MINUTES
 
     existing = {r["id"] for r in ledger.read("pro")}
@@ -216,6 +216,8 @@ def record(ledger, root, now, clock, version, *, diagnostics=None, research=None
                     row["kap_eszamanli"] = {**closing, "kayit_utc": row["kayit_utc"]}
                 saved.append(row)
             counts["yeni_tahmin"] += ledger.append("pro", saved)
+            if xg_jobs is not None and saved:
+                xg_jobs.append((league, season, matches, batch, {row["id"]: row for row in saved}))
             counts["ince_takim_gecmisi"] += sum(row["id"] in thin_team for row in saved)
             counts["eszamanli_kapanis"] += sum("kap_eszamanli" in row for row in saved)
     return counts["yeni_tahmin"]
