@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-16T21:41:01.498601+00:00",
+  "fetched_at": "2026-12-16T21:43:10.565949+00:00",
   "min_volume_24h": 5000.0,
-  "markets_count": 28,
+  "markets_count": 29,
   "kalshi_confirmed_count": 0,
   "kalshi_status": "tarandi",
   "alerts_count": 0,
@@ -28,8 +28,32 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T20:00:00Z",
       "kickoff_utc": "2026-12-19T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/lal-bar-rso-2026-12-19"
+    },
+    {
+      "id": "7795225",
+      "event_title": "CA Bucaramanga vs. Independiente Santa Fe - More Markets",
+      "question": "CA Bucaramanga vs. Independiente Santa Fe: O/U 2.5",
+      "short_label": "O/U 2.5",
+      "outcome": "Over",
+      "market_family": "GOL",
+      "prob": 0.505,
+      "volume_24h": 27214.55,
+      "volume_total": 27214.55,
+      "liquidity": 14792.87,
+      "fresh_ratio": 1.0,
+      "is_fresh_money": true,
+      "confidence": 49,
+      "confidence_label": "Dusuk",
+      "horizon": "MAC",
+      "kalshi_confirmed": false,
+      "kalshi_prob": null,
+      "kalshi_ticker": null,
+      "end_date": "2026-12-17T00:30:00Z",
+      "kickoff_utc": "2026-12-17T00:30:00+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
+      "url": "https://polymarket.com/event/col1-cab-isf-2026-12-16-more-markets"
     },
     {
       "id": "7784856",
@@ -41,32 +65,8 @@
       "prob": 0.425,
       "volume_24h": 17149.57,
       "volume_total": 18172.61,
-      "liquidity": 33180.64,
+      "liquidity": 32681.56,
       "fresh_ratio": 0.94,
-      "is_fresh_money": true,
-      "confidence": 50,
-      "confidence_label": "Orta",
-      "horizon": "MAC",
-      "kalshi_confirmed": false,
-      "kalshi_prob": null,
-      "kalshi_ticker": null,
-      "end_date": "2026-12-17T00:30:00Z",
-      "kickoff_utc": "2026-12-17T00:30:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
-      "url": "https://polymarket.com/event/col1-cab-isf-2026-12-16"
-    },
-    {
-      "id": "7795225",
-      "event_title": "CA Bucaramanga vs. Independiente Santa Fe - More Markets",
-      "question": "CA Bucaramanga vs. Independiente Santa Fe: O/U 2.5",
-      "short_label": "O/U 2.5",
-      "outcome": "Over",
-      "market_family": "GOL",
-      "prob": 0.505,
-      "volume_24h": 27004.55,
-      "volume_total": 27004.55,
-      "liquidity": 15057.25,
-      "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 49,
       "confidence_label": "Dusuk",
@@ -76,8 +76,8 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T00:30:00Z",
       "kickoff_utc": "2026-12-17T00:30:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
-      "url": "https://polymarket.com/event/col1-cab-isf-2026-12-16-more-markets"
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
+      "url": "https://polymarket.com/event/col1-cab-isf-2026-12-16"
     },
     {
       "id": "7664829",
@@ -89,10 +89,10 @@
       "prob": 0.45,
       "volume_24h": 29615.09,
       "volume_total": 29617.09,
-      "liquidity": 6454.17,
+      "liquidity": 7281.58,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
-      "confidence": 46,
+      "confidence": 47,
       "confidence_label": "Dusuk",
       "horizon": "MAC",
       "kalshi_confirmed": false,
@@ -100,7 +100,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T20:00:00Z",
       "kickoff_utc": "2026-12-17T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/col-asm-lin-2026-12-17-more-markets"
     },
     {
@@ -124,7 +124,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T15:00:00Z",
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/epl-mac-hul-2026-12-19-more-markets"
     },
     {
@@ -137,7 +137,7 @@
       "prob": 0.585,
       "volume_24h": 11275.84,
       "volume_total": 11295.17,
-      "liquidity": 20699.09,
+      "liquidity": 20753.31,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 44,
@@ -148,7 +148,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T17:30:00Z",
       "kickoff_utc": "2026-12-19T17:30:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/epl-liv-tot-2026-12-19-more-markets"
     },
     {
@@ -161,7 +161,7 @@
       "prob": 0.0215,
       "volume_24h": 10901.03,
       "volume_total": 10901.03,
-      "liquidity": 22173.64,
+      "liquidity": 22199.2,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 44,
@@ -172,7 +172,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T20:00:00Z",
       "kickoff_utc": "2026-12-17T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/cdr-rea-rma-2026-12-17"
     },
     {
@@ -185,7 +185,7 @@
       "prob": 0.9325,
       "volume_24h": 12186.3,
       "volume_total": 12250.2,
-      "liquidity": 14160.33,
+      "liquidity": 15224.66,
       "fresh_ratio": 0.99,
       "is_fresh_money": true,
       "confidence": 43,
@@ -196,7 +196,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T20:00:00Z",
       "kickoff_utc": "2026-12-17T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/cdr-rea-rma-2026-12-17"
     },
     {
@@ -209,7 +209,7 @@
       "prob": 0.505,
       "volume_24h": 13083.19,
       "volume_total": 13083.19,
-      "liquidity": 10483.18,
+      "liquidity": 10465.27,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 42,
@@ -220,7 +220,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T02:00:00Z",
       "kickoff_utc": "2026-12-17T02:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/fpd-ala-car-2026-12-16-more-markets"
     },
     {
@@ -244,7 +244,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T20:00:00Z",
       "kickoff_utc": "2026-12-17T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/cdr-rea-rma-2026-12-17-more-markets"
     },
     {
@@ -268,7 +268,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T02:00:00Z",
       "kickoff_utc": "2026-12-17T02:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/fpd-ala-car-2026-12-16-more-markets"
     },
     {
@@ -281,10 +281,10 @@
       "prob": 0.635,
       "volume_24h": 9734.42,
       "volume_total": 9739.42,
-      "liquidity": 5418.62,
+      "liquidity": 6609.9,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
-      "confidence": 37,
+      "confidence": 38,
       "confidence_label": "Dusuk",
       "horizon": "MAC",
       "kalshi_confirmed": false,
@@ -292,7 +292,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-17T20:00:00Z",
       "kickoff_utc": "2026-12-17T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/col-asm-lin-2026-12-17-more-markets"
     },
     {
@@ -305,10 +305,10 @@
       "prob": 0.105,
       "volume_24h": 11930.0,
       "volume_total": 11930.0,
-      "liquidity": 1143.06,
+      "liquidity": 1346.71,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
-      "confidence": 32,
+      "confidence": 33,
       "confidence_label": "Dusuk",
       "horizon": "MAC",
       "kalshi_confirmed": false,
@@ -316,7 +316,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T17:00:00Z",
       "kickoff_utc": "2026-12-18T17:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/tur-ame-goz-2026-12-18-exact-score"
     },
     {
@@ -329,10 +329,10 @@
       "prob": 0.16,
       "volume_24h": 11900.0,
       "volume_total": 11900.0,
-      "liquidity": 1072.93,
+      "liquidity": 1275.28,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
-      "confidence": 32,
+      "confidence": 33,
       "confidence_label": "Dusuk",
       "horizon": "MAC",
       "kalshi_confirmed": false,
@@ -340,7 +340,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T17:00:00Z",
       "kickoff_utc": "2026-12-18T17:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/tur-ame-goz-2026-12-18-exact-score"
     },
     {
@@ -353,7 +353,7 @@
       "prob": 0.0915,
       "volume_24h": 10324.0,
       "volume_total": 10324.0,
-      "liquidity": 1082.28,
+      "liquidity": 1079.96,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 31,
@@ -364,7 +364,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T14:45:00Z",
       "kickoff_utc": "2026-12-18T14:45:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/spl-taa-fai-2026-12-18-exact-score"
     },
     {
@@ -374,10 +374,10 @@
       "short_label": "West Bromwich Albion FC 4 - 3 Sheffield United FC",
       "outcome": "Yes",
       "market_family": "SKOR",
-      "prob": 0.2055,
+      "prob": 0.205,
       "volume_24h": 9520.0,
       "volume_total": 9520.0,
-      "liquidity": 1556.63,
+      "liquidity": 1556.83,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 31,
@@ -388,7 +388,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T20:00:00Z",
       "kickoff_utc": "2026-12-18T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/elc-wba-she-2026-12-18-exact-score"
     },
     {
@@ -412,7 +412,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T20:00:00Z",
       "kickoff_utc": "2026-12-18T20:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/elc-wba-she-2026-12-18-exact-score"
     },
     {
@@ -436,7 +436,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T17:30:00Z",
       "kickoff_utc": "2026-12-18T17:30:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/bl2-fce-ksv-2026-12-18-exact-score"
     },
     {
@@ -449,7 +449,7 @@
       "prob": 0.2,
       "volume_24h": 11930.0,
       "volume_total": 11930.0,
-      "liquidity": 242.84,
+      "liquidity": 241.04,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 28,
@@ -460,7 +460,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T14:45:00Z",
       "kickoff_utc": "2026-12-18T14:45:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/spl-taa-fai-2026-12-18-exact-score"
     },
     {
@@ -484,7 +484,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T19:00:00Z",
       "kickoff_utc": "2026-12-18T19:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/ere-tel-wii-2026-12-18-exact-score"
     },
     {
@@ -508,7 +508,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T19:00:00Z",
       "kickoff_utc": "2026-12-18T19:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/ere-tel-wii-2026-12-18-exact-score"
     },
     {
@@ -521,7 +521,7 @@
       "prob": 0.115,
       "volume_24h": 10412.0,
       "volume_total": 10412.0,
-      "liquidity": 224.62,
+      "liquidity": 238.47,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 27,
@@ -532,7 +532,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T14:45:00Z",
       "kickoff_utc": "2026-12-18T14:45:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/spl-taa-fai-2026-12-18-exact-score"
     },
     {
@@ -545,7 +545,7 @@
       "prob": 0.08,
       "volume_24h": 10238.0,
       "volume_total": 10238.0,
-      "liquidity": 137.24,
+      "liquidity": 122.07,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 26,
@@ -556,7 +556,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T13:00:00Z",
       "kickoff_utc": "2026-12-18T13:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/spl-kha-dir-2026-12-18-exact-score"
     },
     {
@@ -569,7 +569,7 @@
       "prob": 0.13,
       "volume_24h": 10154.0,
       "volume_total": 10154.0,
-      "liquidity": 109.57,
+      "liquidity": 94.77,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 26,
@@ -580,7 +580,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T13:00:00Z",
       "kickoff_utc": "2026-12-18T13:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/spl-kha-dir-2026-12-18-exact-score"
     },
     {
@@ -604,8 +604,32 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T13:00:00Z",
       "kickoff_utc": "2026-12-18T13:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/spl-kha-dir-2026-12-18-exact-score"
+    },
+    {
+      "id": "7835348",
+      "event_title": "Watford FC vs. Bolton Wanderers FC - Exact Score",
+      "question": "Exact Score: Watford FC 5 - 1 Bolton Wanderers FC?",
+      "short_label": "Watford FC 5 - 1 Bolton Wanderers FC",
+      "outcome": "Yes",
+      "market_family": "SKOR",
+      "prob": 0.235,
+      "volume_24h": 7140.0,
+      "volume_total": 7140.0,
+      "liquidity": 171.75,
+      "fresh_ratio": 1.0,
+      "is_fresh_money": true,
+      "confidence": 24,
+      "confidence_label": "Dusuk",
+      "horizon": "MAC",
+      "kalshi_confirmed": false,
+      "kalshi_prob": null,
+      "kalshi_ticker": null,
+      "end_date": "2026-12-19T12:30:00Z",
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
+      "url": "https://polymarket.com/event/elc-wat-bol-2026-12-19-exact-score"
     },
     {
       "id": "7835382",
@@ -628,7 +652,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T12:30:00Z",
       "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/elc-mil-cha-2026-12-19-exact-score"
     },
     {
@@ -641,7 +665,7 @@
       "prob": 0.12,
       "volume_24h": 6866.0,
       "volume_total": 6866.0,
-      "liquidity": 72.67,
+      "liquidity": 51.5,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 23,
@@ -652,7 +676,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T13:00:00Z",
       "kickoff_utc": "2026-12-18T13:00:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/spl-kha-dir-2026-12-18-exact-score"
     },
     {
@@ -676,7 +700,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T12:30:00Z",
       "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "observed_utc": "2026-12-16T21:41:00.896464+00:00",
+      "observed_utc": "2026-12-16T21:43:09.862026+00:00",
       "url": "https://polymarket.com/event/elc-mil-cha-2026-12-19-exact-score"
     }
   ]
