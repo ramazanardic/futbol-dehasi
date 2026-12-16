@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from quantfoot.data.arsiv import espn_score_status, team_key
+from quantfoot.data.fixture_scope import excluded
 from arsiv_ozet import refresh_summary
 
 ARSIV = ROOT / "data" / "arsiv" / "maclar.csv.gz"
@@ -49,7 +50,8 @@ def espn_rows(d: Path) -> list[dict]:
             for ln in g:
                 r = json.loads(ln)
                 st = espn_score_status(r.get("st"))
-                if st is None:
+                if st is None or excluded({**r, "league": r.get("s") or r.get("l"),
+                                           "home": r.get("h"), "away": r.get("a")}):
                     continue
                 hg, ag = (r["hg"], r["ag"]) if st == "FT" else (None, None)
                 out.append({"tarih": r["d"], "sezon": season_of(r["d"]), "yarisma": f"espn/{r['l']}", "tur": "lig",
@@ -63,7 +65,7 @@ def openligadb_rows(d: Path) -> list[dict]:
     for f in sorted(d.glob("*_*.json")):
         lig = f.stem.split("_")[0]
         for m in json.loads(f.read_text(encoding="utf-8")):
-            if not m.get("matchIsFinished"):
+            if not m.get("matchIsFinished") or excluded(m):
                 continue
             res = {r.get("resultTypeID"): r for r in m.get("matchResults") or []}
             ft = res.get(2)
@@ -101,8 +103,8 @@ def _ext_key(r) -> tuple:
 
 def merge(arsiv: Path, ham: Path, dis_anahtar: set | None = None) -> dict:
     base = pd.read_csv(arsiv, low_memory=False, dtype=str, keep_default_na=False)
-    new = pd.DataFrame(espn_rows(ham / "espn_lig") + openligadb_rows(ham / "openligadb") + wiki_rows(ham / "wiki_ek"),
-                       columns=COLS)
+    candidates = espn_rows(ham / "espn_lig") + openligadb_rows(ham / "openligadb") + wiki_rows(ham / "wiki_ek")
+    new = pd.DataFrame([r for r in candidates if not excluded(r)], columns=COLS)
     if new.empty:
         refresh_summary(arsiv)
         return {"eklenen": 0}

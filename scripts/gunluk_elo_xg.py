@@ -53,19 +53,23 @@ def main() -> int:
     args = ap.parse_args()
 
     today = args.date or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    elo_ok = False
     try:
         fresh_elo = fetch_clubelo_ratings(date=today)
         existing = json.loads(ELO_PATH.read_text(encoding="utf-8")) if ELO_PATH.exists() else {"ratings": {}}
+        if not fresh_elo:
+            raise ValueError("ClubElo geçerli bir takım puanı döndürmedi.")
         if fresh_elo:
             merged = merge_clubelo_fallback(existing, fresh_elo, as_of_date=today)
             ELO_PATH.write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
+            elo_ok = True
             print(f"ClubElo güncellendi: {len(fresh_elo)} kulüp tazelendi, toplam {merged['clubs']}.")
     except Exception as exc:
         print(f"ClubElo uyarısı (mevcut fallback korundu): {exc}")
 
     if args.understat_atla:
         print("Understat adımı atlandı (--understat-atla).")
-        return 0
+        return 0 if elo_ok else 1
 
     xg_payload = fetch_understat_top5(season=args.season)
     if xg_payload.get("teams_count", 0) > 0:
@@ -76,7 +80,7 @@ def main() -> int:
         print(f"Understat xG/xGA: {xg_payload['teams_count']} takım kaydedildi.")
     else:
         print("Understat boş döndü; mevcut xG dosyası korundu.")
-    return 0
+    return 0 if elo_ok else 1
 
 
 if __name__ == "__main__":

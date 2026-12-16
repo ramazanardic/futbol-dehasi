@@ -360,3 +360,38 @@ def test_extended_soccerdata_client_wrappers(tmp_path, monkeypatch):
     ]
     assert all(r.ok and r.rows == 1 for r in checks)
     assert set(readers) == {"Understat", "FBref", "Sofascore", "SoFIFA", "WhoScored"}
+
+
+def test_historical_understat_enrichment_excludes_same_day_and_later_rows(tmp_path, monkeypatch):
+    client = sdb.SoccerDataClient(data_dir=tmp_path)
+    raw = pd.DataFrame([
+        {"date": date, "home_team": "Arsenal", "away_team": "Chelsea", "home_xg": xg, "away_xg": .7,
+         "home_goals": 1, "away_goals": 0}
+        for date, xg in [("2026-08-20", 1.25), ("2026-08-21T10:00:00Z", 4.), ("2026-08-22", 6.)]
+    ])
+
+    class Reader:
+        def read_team_match_stats(self, force_cache=False):
+            return raw
+
+    def reject_players(*args, **kwargs):
+        pytest.fail("Unbounded player stats must never be fetched for dated context")
+
+    monkeypatch.setattr(client, "get_reader", lambda *a, **k: Reader())
+    monkeypatch.setattr(client, "understat_player_stats", reject_players)
+    ctx = client.enrich_match("Arsenal", "Chelsea", "E0", season="2627", date="2026-08-21", sources=("understat",))
+    assert ctx.understat_teams["home"]["matches"] == 1
+    assert ctx.understat_teams["home"]["xg_for"] == pytest.approx(1.25)
+    assert not ctx.understat_players
+    assert sdb.summarize_understat_teams(raw.drop(columns="date"), asof="2026-08-21").empty
+
+
+def test_bridge_team_identity_rejects_rival_squad_scope_and_ambiguity():
+    match = sdb._match_team_in_list
+    assert match("Manchester United", ["Manchester City"]) is None
+    assert match("Barcelona", ["Barcelona B"]) is None
+    assert match("Arsenal", ["Arsenal Women"]) is None
+    assert match("Arsenal Women", ["Arsenal Women", "Arsenal"]) is None
+    assert match("Liverpool", ["Liverpool City", "Liverpool Town"]) is None
+    assert match("Arsenal U21", ["Arsenal U21", "Arsenal"]) == "Arsenal U21"
+    assert match("Brighton & Hove Albion", ["Brighton", "Arsenal"]) == "Brighton"

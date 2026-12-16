@@ -138,12 +138,15 @@ def scan_europe_leagues(
     ledger: Mapping[str, Any] | None = None,
     timeout: float = 15.0,
     session: requests.Session | None = None,
+    *,
+    strict: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Avrupa liglerinde yaklaşan maç eksik/hakem listesini ve güncel hakem defterini döndürür."""
     sess = session or requests.Session()
     upcoming: list[dict[str, Any]] = []
     finished: list[dict[str, Any]] = []
     seen_upcoming: set[str] = set()
+    boards_ok = summary_attempts = summaries_ok = 0
 
     days = tuple(dates)
     for lg in leagues:
@@ -156,7 +159,10 @@ def scan_europe_leagues(
                     timeout=timeout,
                 )
                 sb.raise_for_status()
-                events = sb.json().get("events") or []
+                events = sb.json().get("events")
+                if not isinstance(events, list):
+                    continue
+                boards_ok += 1
             except Exception:
                 continue
             for ev in events:
@@ -178,6 +184,7 @@ def scan_europe_leagues(
                         continue
                 elif state != "pre" or status.get("completed") is True:
                     continue
+                summary_attempts += 1
                 try:
                     sm = sess.get(
                         ESPN_SUMMARY.format(league=lg),
@@ -188,6 +195,7 @@ def scan_europe_leagues(
                     sm.raise_for_status()
                     summary = sm.json()
                     info = extract_official_and_injuries(summary)
+                    summaries_ok += 1
                 except Exception:
                     continue
                 if state == "post":
@@ -207,6 +215,8 @@ def scan_europe_leagues(
                         }
                     )
 
+    if strict and (boards_ok == 0 or (summary_attempts > 0 and summaries_ok == 0)):
+        raise RuntimeError("ESPN: bülten veya maç özetleri doğrulanamadı; eski dosyalar korundu.")
     new_ledger = update_referee_ledger(ledger or {}, finished)
     ref_map = new_ledger.get("referees") or {}
     for row in upcoming:

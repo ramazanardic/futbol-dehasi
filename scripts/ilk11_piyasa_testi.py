@@ -24,7 +24,6 @@ import argparse
 from collections import Counter, defaultdict, deque
 import concurrent.futures as cf
 import datetime as dt
-import difflib
 import json
 from pathlib import Path
 import sys
@@ -153,8 +152,21 @@ def rotation_features(records: list[dict]) -> list[dict]:
     return out
 
 
+def _half_score(row) -> tuple[int | None, int | None]:
+    try:
+        raw = (row.get("HTHome"), row.get("HTAway"))
+        result = tuple(int(x) for x in raw)
+        if all(x == n and 0 <= n <= ft for x, n, ft in zip(raw, result, (row.FTHome, row.FTAway))):
+            return result
+    except (TypeError, ValueError, OverflowError):
+        pass
+    return None, None
+
+
 def join_prices(feats: list[dict], matches: pd.DataFrame, division: str) -> list[dict]:
     """Match ESPN rows to football-data rows by date (±1 day), score and team-name similarity."""
+    from quantfoot.data.fixture_identity import fixture_similarity
+
     md = matches[matches.Division == division]
     dates = pd.to_datetime(md.MatchDate)
     rows = []
@@ -167,15 +179,19 @@ def join_prices(feats: list[dict], matches: pd.DataFrame, division: str) -> list
         cand = md[(abs(dates - day) <= pd.Timedelta(days=1)) & (md.FTHome == hg) & (md.FTAway == ag)]
         if cand.empty:
             continue
-        sim = [difflib.SequenceMatcher(None, rec["home"].lower(), h.lower()).ratio()
-               + difflib.SequenceMatcher(None, rec["away"].lower(), a.lower()).ratio()
-               for h, a in zip(cand.HomeTeam, cand.AwayTeam)]
-        best = int(np.argmax(sim))
-        if sim[best] < 0.9:
+        ranked = sorted(
+            ((min(fixture_similarity(rec["home"], h), fixture_similarity(rec["away"], a)), i)
+             for i, (h, a) in enumerate(zip(cand.HomeTeam, cand.AwayTeam))
+             if isinstance(h, str) and isinstance(a, str)),
+            reverse=True,
+        )
+        if not ranked or ranked[0][0] < .84 or (len(ranked) > 1 and ranked[0][0] - ranked[1][0] < .04):
             continue
-        row = cand.iloc[best]
+        row = cand.iloc[ranked[0][1]]
+        hth, hta = _half_score(row)
         rows.append({**{k: v for k, v in rec.items() if k.startswith(("home_", "away_")) and not k.endswith("_xi")},
                      "date": row.MatchDate, "div": division, "res": row.FTResult, "hg": row.FTHome, "ag": row.FTAway,
+                     "hth": hth, "hta": hta,
                      **{c: row[c] for c in OPEN_1X2 + CLOSE_1X2 + OPEN_OU + CLOSE_OU}})
     return rows
 

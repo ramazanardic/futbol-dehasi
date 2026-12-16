@@ -196,16 +196,7 @@ def main(argv: list[str] | None = None) -> int:
         if not path.exists():
             continue
         feats = features([json.loads(line) for line in path.open()])
-        joined = R.join_prices(feats, matches, division)
-        md = matches[matches.Division == division].set_index(["MatchDate", "FTHome", "FTAway"])
-        for j in joined:  # İY skoru (join_prices yalnız tam skoru taşır)
-            try:
-                hit = md.loc[(j["date"], j["hg"], j["ag"])]
-                hit = hit.iloc[0] if isinstance(hit, pd.DataFrame) else hit
-                j["hth"], j["hta"] = hit.HTHome, hit.HTAway
-            except (KeyError, TypeError, ValueError):
-                j["hth"] = j["hta"] = None
-        rows += joined
+        rows.extend(R.join_prices(feats, matches, division))
     df = pd.DataFrame(rows)
     if df.empty:
         print("Önbellekte ilk 11 yok; --no-fetch olmadan çalıştır.", file=sys.stderr)

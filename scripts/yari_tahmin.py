@@ -26,7 +26,9 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.data.fixture_scope import excluded
-from quantfoot.markets.selection_policy import MIN_EDGE, value_threshold
+from quantfoot.data.fixture_time import fixture_time
+from quantfoot.data.sharp_sources import filter_fresh_references
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H, MIN_EDGE, value_threshold
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.models.kapanis_motoru import MIN_ODDS, select_picks  # noqa: E402
 
@@ -77,6 +79,24 @@ def single(args: argparse.Namespace) -> int:
     return 0
 
 
+def bulletin_references(references: list[dict], now: dt.datetime, leagues=None):
+    """Same source ranking/fixture identity as the daily pipeline, with fresh prices only."""
+    from gunun_maclari import _ou25, _sharp_x12, goal_ref, group_references, head_of
+
+    fresh = filter_fresh_references(
+        (r for r in references if isinstance(r, dict) and fixture_time(r.get("fetched_utc")) is not None),
+        max_age_hours=MAX_SHARP_AGE_H, now_utc=now,
+    )
+    eligible = [r for r in fresh if (ko := fixture_time(r.get("kickoff_utc"))) is not None and ko > now
+                and (not leagues or r.get("league") in leagues) and r.get("home") and r.get("away")
+                and _sharp_x12(r)]
+    rows = []
+    for group in group_references(eligible):
+        best = head_of(group, now)
+        rows.append((fixture_time(best["kickoff_utc"]), best, _ou25(goal_ref(group, now))))
+    return sorted(rows, key=lambda row: row[0])
+
+
 def bulten(args: argparse.Namespace) -> int:
     path = Path(args.referans)
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -84,26 +104,12 @@ def bulten(args: argparse.Namespace) -> int:
     prm = ym.load_params()
     shown = 0
     rows = []
-    for ref in data.get("references", []):
-        if excluded(ref):
-            continue
+    for ko, ref, ou25 in bulletin_references(data.get("references") or [], now, args.lig):
         try:
-            ko = dt.datetime.fromisoformat(str(ref.get("kickoff_utc")).replace("Z", "+00:00"))
-        except ValueError:
-            continue
-        if ko <= now or (args.lig and ref.get("league") not in args.lig):
-            continue
-        x12 = ref.get("x12")
-        ou = ref.get("ou") or [None, None]
-        if not x12 or len(x12) != 3:
-            continue
-        ou25 = ou[1] if ou[0] == 2.5 and ou[1] and len(ou[1]) == 2 else None
-        try:
-            probs = ym.predict_from_odds(x12, ou25, division=ref.get("league"), params=prm)
+            probs = ym.predict_from_odds(ref["x12"], ou25, division=ref.get("league"), params=prm)
         except ValueError:
             continue
         rows.append((ko, ref, probs, ou25 is not None))
-    rows.sort(key=lambda r: r[0])
     for ko, ref, probs, has_ou in rows[: args.en_fazla]:
         local = ko.astimezone(dt.timezone(dt.timedelta(hours=3)))
         title = (f"{local:%d.%m %H:%M} TSİ  {ref.get('league') or ''}  {ref.get('home')} - {ref.get('away')}"
@@ -111,7 +117,7 @@ def bulten(args: argparse.Namespace) -> int:
         print_match(probs, min_edge=args.min_avantaj, title=title)
         shown += 1
     if not shown:
-        print("Başlamamış ve keskin fiyatı olan maç bulunamadı.")
+        print("Başlamamış ve taze keskin fiyatı olan maç bulunamadı.")
     print(f"\nKaynak: {path} (üretim {data.get('generated_utc')}). Fiyatları maçtan önce tazele. "
           "Olasılıklar garanti değildir; bahis tavsiyesi değildir.")
     return 0

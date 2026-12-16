@@ -33,3 +33,16 @@ def test_position_groups_and_price_shift():
     up = t.shift_1x2(base, np.array([[1.0]]), np.array([0.2]))
     assert np.isclose(up.sum(), 1.0) and up[0, 0] > 0.5 and up[0, 2] < 0.2
     assert np.allclose(t.shift_1x2(base, np.array([[0.0]]), np.array([0.2])), base)
+
+
+def test_join_keeps_halftime_from_the_same_ordered_fixture():
+    import pandas as pd
+
+    prices = {k: 2.0 for k in t.OPEN_1X2 + t.CLOSE_1X2 + t.OPEN_OU + t.CLOSE_OU}
+    rows = [dict(prices, MatchDate="2026-12-16", Division="E0", HomeTeam=h, AwayTeam=a,
+                 FTHome=1, FTAway=1, FTResult="D", HTHome=ht[0], HTAway=ht[1])
+            for h, a, ht in [("Arsenal", "Chelsea", (1, 0)), ("Everton", "Fulham", (0, 1))]]
+    fixture = {"date": "2026-12-16T19:00:00Z", "hg": 1, "ag": 1, "home": "Everton", "away": "Fulham"}
+    joined = t.join_prices([fixture], pd.DataFrame(rows), "E0")
+    assert [(r["hth"], r["hta"]) for r in joined] == [(0, 1)]
+    assert t.join_prices([fixture], pd.DataFrame(rows + [dict(rows[1], HTHome=1, HTAway=0)]), "E0") == []

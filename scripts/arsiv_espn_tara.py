@@ -22,6 +22,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data.arsiv import espn_completed_phase
+from quantfoot.data.fixture_scope import espn_fixture_excluded
 
 URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
 UA = {"User-Agent": "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma)"}
@@ -41,6 +42,8 @@ def compact(payload: dict) -> list[dict]:
         cs = {c.get("homeAway"): c for c in comp.get("competitors") or []}
         try:
             h, a = cs["home"], cs["away"]
+            if espn_fixture_excluded(e, h["team"]["displayName"], a["team"]["displayName"], slug):
+                continue
             lid = e["uid"].split("~")[1].replace("l:", "")
             out.append({"d": e["date"][:10], "l": lid, "s": slug, "h": h["team"]["displayName"], "a": a["team"]["displayName"],
                         "hg": int(h["score"]), "ag": int(a["score"]), "st": phase, "id": e.get("id")})

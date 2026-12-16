@@ -55,3 +55,10 @@ def test_build_rows_window_and_unmatched_id():
     r = rows[0]
     assert r["nesine_kod"] == 2 and r["eslesme"] == "yok" and r["ou25"] is None
     assert r["id"] == "202612051400-mardin-1969-spor-sariyer"
+
+
+def test_backfill_checks_scope_before_price_research(monkeypatch):
+    start, end = N.window("2026-12-05", "2026-12-05")
+    ev = _ev(3, "Home", "Away", "2026-12-05T12:30:00+00:00", [2.9, 3.3, 1.8]) | {"league": "Liga Femenina"}
+    monkeypatch.setattr(N, "pair_ref", lambda *a: (_ for _ in ()).throw(AssertionError("scope checked too late")))
+    assert N.build_rows([{"updated": "2026-12-05T07:00:00+00:00", "events": [ev]}], [], start, end) == []

@@ -23,6 +23,7 @@ from urllib.error import URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from quantfoot.data.fixture_scope import espn_fixture_excluded
 from quantfoot.data.shot_xg_lineup import parse_clubelo_csv
 
 CLUBELO_HOST = "api.clubelo.com"
@@ -659,6 +660,8 @@ def advance_local_elo(payload: dict, results: list[dict]) -> int:
         d = str(r.get("tarih") or "")
         if d <= through or r.get("durum") != "FT" or r.get("hg") is None or r.get("ag") is None:
             continue
+        if espn_fixture_excluded(r, r.get("ev"), r.get("dep"), r.get("yarisma"), senior_only=True):
+            continue
         nh, na = normalize_team_key(str(r.get("ev") or "")), normalize_team_key(str(r.get("dep") or ""))
         if _RESERVE_RE.search(nh) or _RESERVE_RE.search(na):
             continue
@@ -722,6 +725,8 @@ def build_local_elo_from_archive(
                 continue
             raw_h = str(row.get("ev") or "")
             raw_a = str(row.get("dep") or "")
+            if espn_fixture_excluded(row, raw_h, raw_a, row.get("yarisma"), senior_only=True):
+                continue
             nh = normalize_team_key(raw_h)
             na = normalize_team_key(raw_a)
             if _RESERVE_RE.search(nh) or _RESERVE_RE.search(na):

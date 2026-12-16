@@ -250,3 +250,21 @@ def test_understat_native_columns_only_feed_recent_linked_league_rows(tmp_path):
     metric = report["xg"]["arastirma"]["gol_beklentisi"]
     assert "Arsenal son 3 Understat xG 1.75" in metric
     assert "Şut vekili" not in metric
+
+
+def test_espn_scoreboard_uses_http_get(monkeypatch, tmp_path):
+    from quantfoot.data import web_research as web
+
+    expected = {"events": [{"id": "123"}]}
+
+    def fake_get(self, name, url, params, ttl, kind="json"):
+        assert self.timeout == 8
+        assert name == "ESPN scoreboard" and url == web.ESPN_SB
+        assert params == {"dates": "20261216"} and ttl == 5400 and kind == "json"
+        return expected
+
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    monkeypatch.setenv("QF_WEB_RESEARCH", "1")
+    monkeypatch.setattr(web, "CACHE", tmp_path)
+    monkeypatch.setattr(web.Http, "get", fake_get)
+    assert OA._fetch_espn_scoreboard(dt.date(2026, 12, 16)) == expected

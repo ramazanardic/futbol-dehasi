@@ -27,8 +27,8 @@ Bu belge, **Futbol Dehası (QuantFoot Pro)** tahmin motorunun tüm istatistiksel
 - Standart Elo’dan farklı olarak her takım için **ayrı Ev ($R_{i,H}$) ve Deplasman ($R_{i,A}$)** gücü tutar.
 - Beklenen gol farkı $\psi(r) = \text{sign}(r)\cdot(10^{|r|/c}-1)$ ($c = 3$) ile hesaplanır; fark sürprizi logaritmik olarak törpülenir ($\log_{10}(1 + |e|)$) ve çapraz saha yayılımı ($\gamma = 0.70$) ile her iki reyting güncellenir.
 
-### 1.5 Canlı ClubElo Köprüsü ve Şut xG (`src/quantfoot/data/shot_xg_lineup.py`, `src/quantfoot/data/elo_context.py`)
-- **Canlı ClubElo (`fetch_clubelo_ratings` & `resolve_clubelo_rating`):** Yalnızca `https://api.clubelo.com/<YYYY-MM-DD>` ucundan günlük ligler-arası reytingleri çeker; Türkçe/Avrupa takma ad çözümleyiciyle Şampiyonlar/Avrupa Ligi gibi çapraz lig eşleşmelerinde güçlü öncül sağlar.
+### 1.5 Kulüp Elo ve Şut xG (`src/quantfoot/data/shot_xg_lineup.py`, `src/quantfoot/data/elo_context.py`)
+- **Kulüp Elo (`fetch_clubelo_ratings` & `resolve_clubelo_rating`):** GitHub koşularında tahminler yerel Elo arşivini kullanır. `global-odds` bunu doğrulanmış ESPN sonuçlarıyla günceller; ayrı v5 işi, sağlayıcıya erişebildiğinde ClubElo puanlarını ekler. ClubElo erişilemediğinde mevcut yerel puanlar korunur.
 - **Şut xG modeli (`compute_shot_xg`):** StatsBomb (`120×80`), Understat (`0–1`) ve normalize (`0–100`) koordinatlarından kale uzaklığı ve görünür kale açısıyla şut bazlı xG üretir.
 
 ---

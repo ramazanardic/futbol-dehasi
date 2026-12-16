@@ -1,5 +1,7 @@
 # İlk 11 güncellemesi geçmişte tahmini iyileştirir miydi?
 
+> **Denetim notu:** Bu arşiv raporu eski maç eşleştirmesiyle üretildi. İlk yarı sayıları, düzeltilen eşleştirmeyle yeniden ölçülene dek doğrulanmış performans olarak kullanılmamalı.
+
 Üretim: `python scripts/ilk11_guncelleme_dogrulama.py` → sayılar `ilk11_guncelleme.json`. Canlı işin
 (`scripts/ilk11_guncelle.py`) kullandığı kodun kendisi (düzenli oyuncu tanımı, eksik hesabı, gol oranı kaydırma,
 Kapanış ve Yarı Motoru) geçmişe uygulandı.

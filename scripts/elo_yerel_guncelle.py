@@ -29,6 +29,7 @@ from arsiv_espn_tara import UA, fetch_day  # noqa: E402
 
 from quantfoot.data.arsiv import espn_rows  # noqa: E402
 from quantfoot.data.elo_context import advance_local_elo  # noqa: E402
+from quantfoot.data.fixture_scope import espn_fixture_excluded  # noqa: E402
 
 FALLBACK = ROOT / "data" / "clubelo_fallback.json"
 LEAGUES = ROOT / "data" / "arsiv" / "espn_ligler.csv"
@@ -76,7 +77,11 @@ def run(path: Path = FALLBACK, today: dt.date | dt.datetime | None = None, max_d
         if compact is None:  # okunamadı: through_date bu günün öncesinde kalır, yarın yeniden denenir
             stopped = day.isoformat()
             break
-        rows = espn_rows(compact, leagues)  # ESPN günü ABD saatiyle: geç maçlar ertesi UTC tarihini taşıyabilir
+        senior = [r for r in compact if not espn_fixture_excluded(
+            r, r.get("h"), r.get("a"), f'{r.get("s", "")} {leagues.get(str(r.get("l")), ("", ""))[0]}',
+            senior_only=True,
+        )]
+        rows = espn_rows(senior, leagues)  # ESPN günü ABD saatiyle: geç maçlar ertesi UTC tarihini taşıyabilir
         applied += advance_local_elo(payload, rows)
         payload["through_date"] = day.isoformat()
         read.append(day.isoformat())

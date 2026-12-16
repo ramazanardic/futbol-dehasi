@@ -43,6 +43,15 @@ def _load() -> pd.DataFrame:
     return kk.prepare(df[df.MatchDate >= "2018-07-01"].dropna(subset=["FTHome"]))
 
 
+def league_baseline(train: pd.DataFrame, test: pd.DataFrame, outcome) -> np.ndarray:
+    """Use frozen training outcomes for both league and unseen-league rates."""
+    if train.empty:
+        raise ValueError("Lig tabanı için geçmiş eğitim verisi yok.")
+    y = outcome(train)
+    rates = y.groupby(train.Division).mean()
+    return test.Division.map(rates).fillna(float(y.mean())).to_numpy()
+
+
 def measure(d: pd.DataFrame) -> dict:
     # her sezon başında o güne kadarki veriyle yeniden eğit (canlı kullanım gibi)
     starts = ["2023-07-01", "2024-07-01", "2025-07-01", "2099-01-01"]
@@ -55,21 +64,18 @@ def measure(d: pd.DataFrame) -> dict:
             ratios.append([model.corner_ratio, model.total_corner_ratio])
     te = d[d.MatchDate >= TEST_FROM]
     probs = pd.concat(parts).loc[te.index]
-    lg = te.groupby("Division")  # lig ortalaması tabanı: aynı lig, test öncesi oran
-    base_rates = {name: d[d.MatchDate < TEST_FROM].assign(y=f(d[d.MatchDate < TEST_FROM])).groupby("Division").y.mean()
-                  for name, f in LINES.items()}
+    train = d[d.MatchDate < TEST_FROM]
     out = {"n_test": int(len(te)), "yayilim_sezonlar": ratios,
            "log_loss": {}, "kalibrasyon": {}}
     for name, f in LINES.items():
         y = f(te).to_numpy()
         p = probs[name].to_numpy()
-        base = te.Division.map(base_rates[name]).fillna(y.mean()).to_numpy()
+        base = league_baseline(train, te, f)
         out["log_loss"][name] = {"model": round(_ll(p, y), 5), "lig_orani": round(_ll(base, y), 5)}
         bins = pd.qcut(p, 5, duplicates="drop")
         cal = pd.DataFrame({"p": p, "y": y}).groupby(bins, observed=True).agg(tahmin=("p", "mean"), gercek=("y", "mean"),
                                                                               n=("y", "size"))
         out["kalibrasyon"][name] = [[round(r.tahmin, 3), round(r.gercek, 3), int(r.n)] for r in cal.itertuples()]
-    del lg
     return out
 
 

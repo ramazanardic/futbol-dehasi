@@ -503,3 +503,13 @@ def test_kalshi_radar_does_not_confuse_an_incomplete_feed_with_no_match():
 
     with pytest.raises(RadarSourceError, match="Kalshi"):
         fetch_kalshi_for_radar(session=SimpleNamespace(get=get))
+
+
+def test_soccer_event_token_boundaries_and_shared_scope():
+    from quantfoot.markets.poly_para_akisi import is_soccer_event
+
+    assert not is_soccer_event({"title": "Fuel price duel"})
+    assert not is_soccer_event({"title": "Football", "gender": "female"})
+    assert not is_soccer_event({"title": "FC Bayern Frauen vs Wolfsburg", "category": "Soccer"})
+    assert not is_soccer_event({"title": "Football", "tags": [{"label": "Fixtures", "slug": "american-football"}]})
+    assert is_soccer_event({"title": "Arsenal U21 vs Chelsea U21", "slug": "uel-ars-che"})

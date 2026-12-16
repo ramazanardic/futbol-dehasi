@@ -36,6 +36,8 @@ for p in (ROOT / "src", ROOT / "scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
+from quantfoot.data.fixture_scope import excluded
+
 TSI = dt.timezone(dt.timedelta(hours=3))
 KAYNAK = "iddaa-scanner/wodd"   # alibingul-dev/iddaa-scanner data.json geçmişi, iddaa sportsbookv2 wodd
 REF_PATH = "data/global_odds/latest/references.json"
@@ -83,6 +85,8 @@ def _similarity(a: str, b: str) -> float:
 def pair_ref(home: str, away: str, kickoff: dt.datetime, refs: list[dict]) -> dict | None:
     best, score = None, 0.0
     for r in refs:
+        if excluded(r):
+            continue
         if abs((utc(r["kickoff_utc"]) - kickoff).total_seconds()) > MAX_GAP_H * 3600:
             continue
         s = min(_similarity(home, str(r["home"])), _similarity(away, str(r["away"])))
@@ -102,6 +106,8 @@ def build_rows(snapshots: Iterable[dict], refs: list[dict], start: dt.datetime, 
     for snap in sorted(snapshots, key=lambda s: utc(s["updated"])):
         t = utc(snap["updated"])
         for ev in snap.get("events") or []:
+            if not isinstance(ev, dict) or excluded(ev):
+                continue
             try:
                 ko = utc(ev["kickoff"])
                 kod = int(ev["id"])

@@ -12,25 +12,23 @@ korner kazanır; gol beklentisi yüksek maçta korner artar. Model, maç oranlar
 yoksa Bet365) ve maç dengesini (`abs_sup`, `closeness`) takımların önceki maçlardaki üstel korner, kart, şut,
 isabetli şut ve faul ortalamalarıyla, iç/dış saha ayrık üstel korner/kart ortalamalarıyla ve lig ortalamalarıyla
 birleştirir (30 özellik). Takım başına LightGBM Poisson regresyonu; korner negatif binom (aşırı yayılım ~1,40,
-toplam korner ~1,14), kart Poisson. Test 2023-07+ (24.562 maç), her sezon başında o güne kadarki veriyle yeniden eğitildi.
+toplam korner ~1,14), kart Poisson. Test 2023-07+ (24.805 maç), her sezon başında o güne kadarki veriyle yeniden eğitildi.
 
-Log-loss (düşük iyi). "Mevcut" = repodaki eski takım rating'i (`evaluate_corner_card_models.py`, α=0,03).
+Log-loss (düşük iyi). Lig oranları ve yeni liglerin taban oranı yalnız eğitim verisinden hesaplandı.
 
-| Çizgi | Lig oranı | Önceki (v1) | Güncel (v2) |
-| --- | --- | --- | --- |
-| Korner 8,5 Üst | 0,6581 | 0,6520 | 0,6515 |
-| Korner 9,5 Üst | 0,6913 | 0,6852 | 0,6851 |
-| Korner 10,5 Üst | 0,6706 | 0,6637 | 0,6645 |
-| Ev Korner 4,5 Üst | 0,6819 | 0,6498 | 0,6493 |
-| Dep Korner 4,5 Üst | 0,6849 | 0,6520 | 0,6517 |
-| Korner 1 (ev daha çok) | 0,6905 | 0,6429 | 0,6420 |
-| Kart 3,5 Üst | 0,6667 | 0,6427 | 0,6425 |
-| Kart 4,5 Üst | 0,6815 | 0,6552 | 0,6550 |
-| Ev Kart 1,5 Üst | 0,6723 | 0,6531 | 0,6523 |
+| Çizgi | Lig oranı | Model |
+| --- | --- | --- |
+| Korner 8.5 Üst | 0,65869 | 0,65201 |
+| Korner 9.5 Üst | 0,69144 | 0,68511 |
+| Korner 10.5 Üst | 0,67014 | 0,66383 |
+| Ev Korner 4.5 Üst | 0,68205 | 0,64989 |
+| Dep Korner 4.5 Üst | 0,68483 | 0,65206 |
+| Korner 1 | 0,69059 | 0,64262 |
+| Kart 3.5 Üst | 0,66661 | 0,64265 |
+| Kart 4.5 Üst | 0,68131 | 0,65521 |
+| Ev Kart 1.5 Üst | 0,67216 | 0,65236 |
 
-Yeni model her çizgide hem lig ortalamasından hem mevcut rating'den iyi. Kalibrasyon: kornerde beşte birlik
-dilimlerde tahmin ile gerçekleşen 1–2 puan içinde. Kartta model 1–2 puan düşük tahmin ediyor (kart sayısı son
-sezonlarda artıyor); lig kart ortalaması bu yüzden daha hızlı güncelleniyor, fark tamamen kapanmadı.
+Model bu geçmiş testte dokuz çizginin tamamında lig ortalamasını geçti. Bu, canlı doğruluğun arttığı anlamına gelmez.
 
 Sınır: arşivde korner ve kart oranı yok. Bu yüzden piyasaya karşı kâr ölçülemedi; çıktılar kurallara göre
 "Model tahmini" olarak gösterilmeli. Bahis için bültendeki oranın adil orandan belirgin yüksek olması gerekir.

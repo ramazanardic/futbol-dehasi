@@ -57,7 +57,7 @@ def main() -> int:
     ap.add_argument("--telegram", action="store_true", help="Çift-borsa onaylı sinyalleri Telegram'a gönder")
     args = ap.parse_args()
 
-    markets = fetch_kalshi_soccer_markets()
+    markets = fetch_kalshi_soccer_markets(strict=True)
     pm_rows = _load_polymarket(args.polymarket_json)
     confirmed = cross_confirm_polymarket(
         markets,

@@ -8,8 +8,8 @@ name: haftalik-karne
 # oran-tazele döngüsündeki scripts/cron_yedek.py (saatte bir) pazartesi 02:30 UTC'den sonra bu haftanın çalıştırması
 # yoksa workflow_dispatch ile başlatır (başarısızsa en fazla 3 deneme). Elle: gh workflow run haftalik-karne.yml
 #
-# Yalnız data/ileri_kayit'i okur ve yalnız reports/ileri_kayit/HAFTALIK.md yazar; ileri-kayit işiyle aynı dosyaya
-# dokunmaz. Ağa çıkmaz. Repo herkese açık olduğu için standart çalıştırıcı dakikaları ücretsiz.
+# İleri kayıt/sonuç arşivini okuyup haftalık karne, sezon oran karnesi ve motor hata analizini yazar.
+# Çıktılar reports/ileri_kayit/HAFTALIK.md ve reports/research altında; ham ileri kayıt dosyalarına dokunmaz.
 
 on:
   schedule:

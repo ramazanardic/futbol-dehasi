@@ -21,6 +21,8 @@ from typing import Any, Iterable, Mapping
 
 import requests
 
+from quantfoot.data.fixture_scope import excluded
+
 GAMMA_EVENTS_URL = "https://gamma-api.polymarket.com/events"
 GAMMA_HEADERS = {
     "User-Agent": "QuantFoot/0.2 (+https://github.com/ramazanardic/futbol-dehasi)",
@@ -206,18 +208,23 @@ def classify_market_family(question: str, outcome: str = "") -> str:
 
 def is_soccer_event(event: Mapping[str, Any]) -> bool:
     """Etkinliğin erkek futbolu olup olmadığını kontrol eder (NFL ve kadın maçları hariç)."""
-    tags = " ".join(str((t or {}).get("label") or (t or {}).get("slug") or "") for t in (event.get("tags") or []))
-    blob = " ".join(
-        [
-            str(event.get("title") or ""),
-            str(event.get("slug") or ""),
-            str(event.get("category") or ""),
-            tags,
-        ]
-    ).lower()
-    if any(bad in blob for bad in EXCLUDED_KEYWORDS):
+    tags = [
+        str(tag.get(key) or "")
+        for tag in event.get("tags") or []
+        if isinstance(tag, Mapping)
+        for key in ("label", "slug")
+    ]
+    fields = [str(event.get(key) or "") for key in ("title", "slug", "category", "sport")]
+    if excluded(event) or excluded({"competition": " ".join(fields + tags)}):
         return False
-    return any(kw in blob for kw in SOCCER_KEYWORDS)
+
+    def tokens(value: str) -> str:
+        return " " + " ".join(re.findall(r"[^\W_]+", value.casefold())) + " "
+
+    searchable = [tokens(value) for value in fields + tags]
+    if any(tokens(kw) in value for value in searchable for kw in EXCLUDED_KEYWORDS):
+        return False
+    return any(tokens(kw) in value for value in searchable for kw in SOCCER_KEYWORDS)
 
 
 def parse_gamma_events(

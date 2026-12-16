@@ -659,52 +659,49 @@ def parse_openligadb_matches(
         if ft is None:
             continue
         ht_r = res_map.get(1)
-        ht = _parse_score(ht_r.get("pointsTeam1"), ht_r.get("pointsTeam2")) if ht_r else None
-        if not _valid_half(ht, ft):
-            ht = None
-
-        sezon = _season_of(day)
-        matches_out.append({
-            "tarih": day, "sezon": sezon, "yarisma": comp, "ev": home, "dep": away,
-            "hg": ft[0], "ag": ft[1], "ht": ht,
-        })
-
-        t1_id = t1.get("teamId")
-        t2_id = t2.get("teamId")
-        prev_s1, prev_s2 = 0, 0
-        for g in sorted((m.get("goals") or []), key=lambda x: (x.get("matchMinute") or 999, x.get("goalID") or 0)):
-            if not isinstance(g, dict):
+        reported_ht = _parse_score(ht_r.get("pointsTeam1"), ht_r.get("pointsTeam2")) if ht_r else None
+        raw_goals = [g for g in (m.get("goals") or []) if isinstance(g, dict)]
+        timeline = []
+        for g in raw_goals:
+            raw_minute = g.get("matchMinute")
+            minute_str = _norm_minute(raw_minute)
+            if not minute_str:
                 continue
-            minute_raw = g.get("matchMinute")
-            if minute_raw is None:
+            minute, _, stoppage = minute_str.partition("+")
+            if not minute.isdecimal() or (stoppage and not stoppage.isdecimal()):
                 continue
-            minute_str = _norm_minute(minute_raw)
-            if g.get("isOvertime") and str(minute_raw).isdigit():
-                m_int = int(minute_raw)
-                if m_int == 45 or (ht is not None and int(g.get("scoreTeam1") or 0) <= ht[0] and int(g.get("scoreTeam2") or 0) <= ht[1] and 45 <= m_int <= 55):
+            m_int = int(minute)
+            if g.get("isOvertime") and "+" not in minute_str:
+                if m_int == 45:
                     minute_str = "45+"
                 elif m_int >= 90:
                     minute_str = "90+"
-            s1 = g.get("scoreTeam1")
-            s2 = g.get("scoreTeam2")
-            sid = g.get("scoringTeamId")
-            scorer_team = ""
-            if isinstance(s1, int) and isinstance(s2, int):
-                if s1 > prev_s1 and s2 == prev_s2:
-                    scorer_team = home
-                elif s2 > prev_s2 and s1 == prev_s1:
-                    scorer_team = away
-                prev_s1, prev_s2 = s1, s2
-            if not scorer_team:
-                if sid == t1_id:
-                    scorer_team = away if g.get("isOwnGoal") else home
-                elif sid == t2_id:
-                    scorer_team = home if g.get("isOwnGoal") else away
+                else:
+                    # No reliable half boundary for an unqualified overtime minute.
+                    continue
+            timeline.append((m_int, int("+" in minute_str), int(stoppage or 0),
+                             str(g.get("goalID") or "").zfill(16), minute_str, g))
+        timeline.sort(key=lambda entry: entry[:4])
+
+        sezon = _season_of(day)
+        previous = half_score = (0, 0)
+        verified_goals = []
+        for *_, minute_str, g in timeline:
+            score = _parse_score(g.get("scoreTeam1"), g.get("scoreTeam2"))
+            if score is None or not _valid_half(score, ft):
+                break
+            before_home, before_away = previous
+            if score == (before_home + 1, before_away):
+                scorer_team = home
+            elif score == (before_home, before_away + 1):
+                scorer_team = away
+            else:
+                break
+            previous = score
             first_half = _is_first_half_minute(minute_str)
-            if ht is not None and isinstance(s1, int) and isinstance(s2, int):
-                if s1 > ht[0] or s2 > ht[1]:
-                    first_half = False
-            goals_out.append({
+            if first_half:
+                half_score = score
+            verified_goals.append({
                 "tarih": day, "sezon": sezon, "yarisma": comp,
                 "ev": home, "dep": away, "hg": str(ft[0]), "ag": str(ft[1]),
                 "dakika": minute_str, "ilk_yari": "1" if first_half else "0",
@@ -712,6 +709,19 @@ def parse_openligadb_matches(
                 "oyuncu": str(g.get("goalGetterName") or "").strip(),
                 "asist": "", "kaynak": "openligadb",
             })
+
+        complete = previous == ft and len(verified_goals) == len(m.get("goals") or [])
+        # A complete timeline overrides placeholders; a partial timeline only
+        # corroborates a non-zero reported HT when all provided events reconcile.
+        ht = half_score if complete else None
+        if len(verified_goals) == len(m.get("goals") or []) and reported_ht not in (None, (0, 0)):
+            if reported_ht == half_score:
+                ht = reported_ht
+        matches_out.append({
+            "tarih": day, "sezon": sezon, "yarisma": comp, "ev": home, "dep": away,
+            "hg": ft[0], "ag": ft[1], "ht": ht,
+        })
+        goals_out.extend(verified_goals)
 
     return matches_out, goals_out
 
@@ -868,11 +878,10 @@ def _extract_espn_goal_events(
         period = (ke.get("period") or {}).get("number")
         first_half = (int(period) == 1) if isinstance(period, int) else _is_first_half_minute(minute_str)
         team_name = str((ke.get("team") or {}).get("displayName") or "").strip()
-        if "own goal" in tl and team_name:
-            if team_key(team_name) == team_key(home):
-                team_name = away
-            elif team_key(team_name) == team_key(away):
-                team_name = home
+        if "own goal" in tl or ke.get("ownGoal") is True:
+            # ESPN's event team can describe either side of an own goal.
+            # This extractor has no verified oriented score progression.
+            continue
         parts = ke.get("participants") or []
         scorer = str(((parts[0] if parts else {}).get("athlete") or {}).get("displayName") or "").strip()
         goals.append({

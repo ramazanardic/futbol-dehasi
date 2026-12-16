@@ -324,7 +324,7 @@ def _fetch_espn_scoreboard(day: dt.date) -> dict[str, Any] | None:
         from quantfoot.data.web_research import CACHE, ESPN_SB, Http
 
         http = Http(cache_dir=CACHE, timeout=8)
-        data = http.json(ESPN_SB, params={"dates": day.strftime("%Y%m%d")}, ttl_h=1.5)
+        data = http.get("ESPN scoreboard", ESPN_SB, params={"dates": day.strftime("%Y%m%d")}, ttl=5400)
         return data if isinstance(data, dict) else None
     except Exception:  # noqa: BLE001
         return None

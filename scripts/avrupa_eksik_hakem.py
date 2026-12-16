@@ -67,7 +67,7 @@ def main() -> int:
         for d in range(-args.days_back, args.days_ahead + 1)
     ]
     ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8")) if LEDGER_PATH.exists() else {}
-    upcoming, new_ledger = scan_europe_leagues(dates=dates, leagues=EUROPE_LEAGUES, ledger=ledger)
+    upcoming, new_ledger = scan_europe_leagues(dates=dates, leagues=EUROPE_LEAGUES, ledger=ledger, strict=True)
 
     LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
     LEDGER_PATH.write_text(json.dumps(new_ledger, ensure_ascii=False, indent=2), encoding="utf-8")

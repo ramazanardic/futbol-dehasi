@@ -22,7 +22,6 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 import datetime as dt
-import difflib
 import json
 import os
 from pathlib import Path
@@ -33,6 +32,8 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
+from quantfoot.data.fixture_identity import fixture_similarity
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.live_espn import normalize_club_team
 from quantfoot.data.loader import default_data_dir, normalize_quarter_handicap
 from quantfoot.markets.player_markets import PlayerProfile
@@ -364,33 +365,20 @@ def _ascii_key(name: str) -> str:
 
 
 def _match_team_in_list(query: str, candidates: Iterable[str]) -> str | None:
-    """Fuzzy-match a team name across QuantFoot, ESPN, ClubElo, and Understat conventions."""
-    cand_list = [str(c) for c in candidates if pd.notna(c)]
-    if not cand_list:
+    """Match known aliases or a unique strong identity, without crossing squad scope."""
+    if not query or excluded({"home": query}):
         return None
-    if query in cand_list:
+    valid = {str(c) for c in candidates if pd.notna(c) and not excluded({"home": str(c)})}
+    if query in valid:
         return query
-    canonical = normalize_club_team(query, set(cand_list))
-    if canonical in cand_list:
-        return canonical
-
-    q_key = _ascii_key(query)
-    key_map = {_ascii_key(c): c for c in cand_list}
-    if q_key in key_map:
-        return key_map[q_key]
-
-    stop = {"fc", "cf", "ac", "as", "sc", "rc", "fk", "sk", "afc", "sv", "vfb", "tsg", "rb", "cd", "ud"}
-    q_strip = " ".join(w for w in q_key.split() if w not in stop)
-    strip_map = {" ".join(w for w in _ascii_key(c).split() if w not in stop): c for c in cand_list}
-    if q_strip and q_strip in strip_map:
-        return strip_map[q_strip]
-
-    for k, orig in strip_map.items():
-        if q_strip and (q_strip in k or k in q_strip) and min(len(q_strip), len(k)) >= 4:
-            return orig
-
-    close = difflib.get_close_matches(q_strip or q_key, list(strip_map.keys()), n=1, cutoff=0.72)
-    return strip_map[close[0]] if close else None
+    alias = normalize_club_team(query)
+    ranked = sorted(
+        ((max(fixture_similarity(query, team), fixture_similarity(alias, team)), team) for team in valid),
+        reverse=True,
+    )
+    if not ranked or ranked[0][0] < 0.88 or (len(ranked) > 1 and ranked[0][0] - ranked[1][0] < 0.05):
+        return None
+    return ranked[0][1]
 
 
 def _pick_first_col(df: pd.DataFrame, candidates: Iterable[str]) -> pd.Series:
@@ -570,10 +558,12 @@ def summarize_understat_teams(team_match_df: pd.DataFrame, *, asof: str | dt.dat
         )
 
     df = team_match_df.reset_index().copy()
-    if asof is not None and "date" in df.columns:
-        cutoff = pd.Timestamp(asof)
-        m_dates = pd.to_datetime(df["date"], errors="coerce")
-        df = df[m_dates.notna() & (m_dates.dt.normalize() < cutoff.normalize())]
+    if asof is not None:
+        if "date" not in df.columns:
+            return pd.DataFrame()
+        cutoff = pd.to_datetime(asof, errors="coerce", utc=True)
+        m_dates = pd.to_datetime(df["date"], errors="coerce", utc=True, format="mixed")
+        df = df[m_dates.notna() & (m_dates.dt.normalize() < cutoff.normalize())] if pd.notna(cutoff) else df.iloc[:0]
         if df.empty:
             return pd.DataFrame()
     rows: list[dict[str, Any]] = []
@@ -1055,20 +1045,23 @@ class SoccerDataClient:
         *,
         summarize: bool = True,
         force_cache: bool = False,
+        asof: str | dt.date | None = None,
     ) -> SoccerDataResult:
         """Fetch Understat team match xG/NPxG/PPDA/deep data (or aggregated season summary)."""
+        if asof is not None and not summarize:
+            raise ValueError("Understat asof requires summarize=True")
         resolved_leagues = resolve_leagues(leagues)
         resolved_seasons = resolve_seasons(seasons)
 
         def _run() -> pd.DataFrame:
             reader = self.get_reader("Understat", leagues=resolved_leagues, seasons=resolved_seasons)
             raw = reader.read_team_match_stats(force_cache=force_cache)
-            return summarize_understat_teams(raw) if summarize else raw
+            return summarize_understat_teams(raw, asof=asof) if summarize else raw
 
         return self._safe_call(
             "Understat",
             _run,
-            meta={"leagues": resolved_leagues, "seasons": resolved_seasons, "summarize": summarize},
+            meta={"leagues": resolved_leagues, "seasons": resolved_seasons, "summarize": summarize, "asof": str(asof) if asof is not None else None},
             cleanup_html_cache=True,
         )
 
@@ -1649,7 +1642,7 @@ class SoccerDataClient:
             if not understat_supported:
                 ctx.source_status["Understat"] = f"unsupported league ({sd_league})"
             else:
-                u_team = self.understat_team_xg(sd_league, season_code, summarize=True, force_cache=force_cache)
+                u_team = self.understat_team_xg(sd_league, season_code, summarize=True, force_cache=force_cache, asof=date)
                 if u_team.ok and not u_team.data.empty:
                     teams_avail = u_team.data["team"].tolist()
                     for side_key, q_name in (("home", home), ("away", away)):
@@ -1664,22 +1657,24 @@ class SoccerDataClient:
                 else:
                     ctx.source_status["Understat"] = u_team.error or "empty"
 
-                u_players = self.understat_player_stats(sd_league, season_code, force_cache=force_cache)
-                if u_players.ok and not u_players.data.empty:
-                    for side_key, q_name, p_side in (("home", home, "Ev"), ("away", away, "Dep")):
-                        profiles = understat_to_player_profiles(u_players.data, q_name, side=p_side, top_n=5)
-                        if profiles:
-                            ctx.understat_players[side_key] = [
-                                {
-                                    "name": p.name,
-                                    "goal_share": p.goal_share,
-                                    "assist_share": p.assist_share,
-                                    "minutes": p.minutes,
-                                    "shots_p90": p.shots_p90,
-                                    "yellow_p90": p.yellow_p90,
-                                }
-                                for p in profiles
-                            ]
+                # Season-level player statistics do not carry an as-of timestamp.
+                if date is None:
+                    u_players = self.understat_player_stats(sd_league, season_code, force_cache=force_cache)
+                    if u_players.ok and not u_players.data.empty:
+                        for side_key, q_name, p_side in (("home", home, "Ev"), ("away", away, "Dep")):
+                            profiles = understat_to_player_profiles(u_players.data, q_name, side=p_side, top_n=5)
+                            if profiles:
+                                ctx.understat_players[side_key] = [
+                                    {
+                                        "name": p.name,
+                                        "goal_share": p.goal_share,
+                                        "assist_share": p.assist_share,
+                                        "minutes": p.minutes,
+                                        "shots_p90": p.shots_p90,
+                                        "yellow_p90": p.yellow_p90,
+                                    }
+                                    for p in profiles
+                                ]
 
         if "espn" in requested:
             e_sched = self.espn_schedule(sd_league, season_code, force_cache=force_cache)

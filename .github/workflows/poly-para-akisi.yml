@@ -3,6 +3,7 @@ name: poly-para-akisi
 # Nesine'den bağımsız 7/24 Polymarket + Kalshi Maç Pazarları Radarı (v2 — 0 TL, PC gerekmez).
 # - Yalnız 72 saatteki tek maç pazarları (tüm pazar aileleri: MS, GOL, KG, SKOR, IY, 2Y, HANDIKAP, KART, KORNER, OYUNCU).
 # - Gerçek para filtresi (24s hacim >= 5.000 USD), TAZE PARA etiketi ve 3 saatlik tekrar alarm kilidi (cooldown).
+# - Telegram bildirimi kapalı; tarama sonuçları iş akışı günlüğüne ve radar kayıtlarına gider.
 # - Her 30 dk anlık hareket; her gün 13:00 ve 19:00 TSİ maç bazında gruplu özet; her Pazar 19:00 TSİ haftalık CLV karnesi.
 
 on:
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       ozet:
-        description: "Yaklaşan maç pazarlarını maç bazında gruplu gönder"
+        description: "Yaklaşan maç pazarlarını maç bazında gruplu özetle"
         required: false
         type: boolean
         default: true
