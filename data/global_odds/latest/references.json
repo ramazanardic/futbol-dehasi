@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T03:40:33+00:00",
+ "generated_utc": "2026-12-16T04:10:32+00:00",
  "full_utc": "2026-12-16T00:59:24+00:00",
  "references": [
   {
@@ -592,13 +592,13 @@
    "ou": [
     2.5,
     [
-     1.6349,
-     2.5751
+     1.6303,
+     2.5864
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:18+00:00",
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
    "x12_spread": -0.0168,
-   "ou_spread": -0.0412
+   "ou_spread": -0.0377
   },
   {
    "source": "Matchbook (borsa)",
@@ -606,20 +606,20 @@
    "away": "Kashiwa Reysol",
    "kickoff_utc": "2026-12-16T10:00:00.000Z",
    "x12": [
-    3.9404,
-    4.1135,
-    1.9876
+    3.9245,
+    4.0986,
+    1.9952
    ],
    "ou": [
     2.5,
     [
-     1.7019,
-     2.4246
+     1.7047,
+     2.4191
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:18+00:00",
-   "x12_spread": -0.0152,
-   "ou_spread": -0.0237
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
+   "x12_spread": -0.0097,
+   "ou_spread": -0.0205
   },
   {
    "source": "Matchbook (borsa)",
@@ -627,20 +627,20 @@
    "away": "Machida Zelvia",
    "kickoff_utc": "2026-12-16T10:00:00.000Z",
    "x12": [
-    2.6125,
-    3.5531,
-    2.9781
+    2.6243,
+    3.517,
+    2.9886
    ],
    "ou": [
     2.5,
     [
-     2.135,
-     1.881
+     2.13,
+     1.885
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:18+00:00",
-   "x12_spread": -0.0159,
-   "ou_spread": -0.0253
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
+   "x12_spread": -0.0121,
+   "ou_spread": -0.0221
   },
   {
    "source": "Matchbook (borsa)",
@@ -648,20 +648,20 @@
    "away": "Bac Ninh FC",
    "kickoff_utc": "2026-12-16T11:00:00.000Z",
    "x12": [
-    1.4599,
-    5.0456,
-    8.5582
+    1.4547,
+    5.097,
+    8.5935
    ],
    "ou": [
     2.5,
     [
-     1.6503,
-     2.5378
+     1.6364,
+     2.5712
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:18+00:00",
-   "x12_spread": -0.0094,
-   "ou_spread": -0.0463
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
+   "x12_spread": -0.0047,
+   "ou_spread": -0.0361
   },
   {
    "source": "Matchbook (borsa)",
@@ -669,20 +669,20 @@
    "away": "SHB Da Nang",
    "kickoff_utc": "2026-12-16T11:00:00.000Z",
    "x12": [
-    2.4891,
-    3.2717,
-    3.4176
+    2.4786,
+    3.2236,
+    3.4923
    ],
    "ou": [
     2.5,
     [
-     2.5318,
-     1.6528
+     2.5058,
+     1.6641
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:18+00:00",
-   "x12_spread": -0.0226,
-   "ou_spread": -0.0498
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
+   "x12_spread": -0.0241,
+   "ou_spread": -0.0414
   },
   {
    "source": "Matchbook (borsa)",
@@ -690,20 +690,20 @@
    "away": "Inter Kashi",
    "kickoff_utc": "2026-12-16T11:30:00.000Z",
    "x12": [
-    1.1903,
-    8.6744,
-    22.4081
+    1.1918,
+    8.6847,
+    21.852
    ],
    "ou": [
     2.5,
     [
-     1.5431,
-     2.8411
+     1.5373,
+     2.8611
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:18+00:00",
-   "x12_spread": -0.006,
-   "ou_spread": -0.037
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
+   "x12_spread": -0.0083,
+   "ou_spread": -0.0316
   },
   {
    "source": "Matchbook (borsa)",
@@ -711,20 +711,20 @@
    "away": "Al Jabalain",
    "kickoff_utc": "2026-12-16T12:10:00.000Z",
    "x12": [
-    4.1559,
-    3.605,
-    2.0748
+    4.0945,
+    3.6283,
+    2.0826
    ],
    "ou": [
     2.5,
     [
-     2.1068,
-     1.9035
+     2.1042,
+     1.9057
     ]
    ],
-   "fetched_utc": "2026-12-16T00:57:26+00:00",
-   "x12_spread": -0.0259,
-   "ou_spread": -0.0469
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
+   "x12_spread": -0.0229,
+   "ou_spread": -0.0495
   },
   {
    "source": "Matchbook (borsa)",
@@ -5141,57 +5141,57 @@
    "away": "Kashiwa Reysol",
    "kickoff_utc": "2026-12-16T10:00:00Z",
    "x12": [
-    3.9207,
-    4.0955,
-    1.9969
+    3.911,
+    4.0853,
+    2.0019
    ],
    "ou": [
     2.5,
     [
-     1.7054,
-     2.4176
+     1.717,
+     2.3948
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:15+00:00",
+   "fetched_utc": "2026-12-16T04:10:14+00:00",
    "x12_spread": 0.0151,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.602,
-     "NO|No": 0.398
+     "YES|Yes": 0.601,
+     "NO|No": 0.399
     },
     "Half-time/full-time": {
-     "HOME_HOME|Gamba Osaka / Gamba Osaka": 0.1409,
-     "HOME_AWAY|Gamba Osaka / Kashiwa Reysol": 0.0312,
-     "HOME_DRAW|Gamba Osaka / Draw": 0.0533,
-     "AWAY_HOME|Kashiwa Reysol / Gamba Osaka": 0.0202,
-     "AWAY_AWAY|Kashiwa Reysol / Kashiwa Reysol": 0.3015,
-     "AWAY_DRAW|Kashiwa Reysol / Draw": 0.056,
-     "DRAW_HOME|Draw / Gamba Osaka": 0.0934,
-     "DRAW_AWAY|Draw / Kashiwa Reysol": 0.1625,
-     "DRAW_DRAW|Draw / Draw": 0.1409
+     "HOME_HOME|Gamba Osaka / Gamba Osaka": 0.1392,
+     "HOME_AWAY|Gamba Osaka / Kashiwa Reysol": 0.0371,
+     "HOME_DRAW|Gamba Osaka / Draw": 0.0536,
+     "AWAY_HOME|Kashiwa Reysol / Gamba Osaka": 0.0203,
+     "AWAY_AWAY|Kashiwa Reysol / Kashiwa Reysol": 0.3031,
+     "AWAY_DRAW|Kashiwa Reysol / Draw": 0.0557,
+     "DRAW_HOME|Draw / Gamba Osaka": 0.0939,
+     "DRAW_AWAY|Draw / Kashiwa Reysol": 0.1603,
+     "DRAW_DRAW|Draw / Draw": 0.1368
     },
     "Half-time result": {
-     "HOME|Gamba Osaka": 0.2305,
-     "DRAW|Draw": 0.3914,
+     "HOME|Gamba Osaka": 0.2257,
+     "DRAW|Draw": 0.3962,
      "AWAY|Kashiwa Reysol": 0.3781
     },
     "Winner and both teams to score": {
-     "HOME_YES|Gamba Osaka / Yes": 0.1459,
-     "DRAW_YES|Draw / Yes": 0.1932,
-     "AWAY_YES|Kashiwa Reysol / Yes": 0.2624,
-     "HOME_NO|Gamba Osaka / No": 0.1133,
-     "DRAW_NO|Draw / No": 0.0489,
-     "AWAY_NO|Kashiwa Reysol / No": 0.2364
+     "HOME_YES|Gamba Osaka / Yes": 0.1448,
+     "DRAW_YES|Draw / Yes": 0.1936,
+     "AWAY_YES|Kashiwa Reysol / Yes": 0.2621,
+     "HOME_NO|Gamba Osaka / No": 0.1136,
+     "DRAW_NO|Draw / No": 0.0485,
+     "AWAY_NO|Kashiwa Reysol / No": 0.2373
     },
     "Odd or even score": {
      "ODD|Odd": 0.4987,
      "EVEN|Even": 0.5013
     },
     "Goal range": {
-     "RANGE|0 - 1": 0.1961,
-     "RANGE|2 - 3": 0.4443,
-     "RANGE|4 - 6": 0.3279,
-     "RANGE|7 or more goals": 0.0318
+     "RANGE|0 - 1": 0.1964,
+     "RANGE|2 - 3": 0.445,
+     "RANGE|4 - 6": 0.3284,
+     "RANGE|7 or more goals": 0.0303
     },
     "Winner and over/under 1.5": {
      "HOME_OVER|Gamba Osaka / over 1.5 goals": 0.195,
@@ -5210,51 +5210,51 @@
      "AWAY_UNDER|Kashiwa Reysol / under 2.5 goals": 0.1601
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Gamba Osaka / over 3.5 goals": 0.0853,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0868,
-     "AWAY_OVER|Kashiwa Reysol / over 3.5 goals": 0.1912,
-     "HOME_UNDER|Gamba Osaka / under 3.5 goals": 0.1692,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.162,
-     "AWAY_UNDER|Kashiwa Reysol / under 3.5 goals": 0.3056
+     "HOME_OVER|Gamba Osaka / over 3.5 goals": 0.0828,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.087,
+     "AWAY_OVER|Kashiwa Reysol / over 3.5 goals": 0.1917,
+     "HOME_UNDER|Gamba Osaka / under 3.5 goals": 0.1696,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.1624,
+     "AWAY_UNDER|Kashiwa Reysol / under 3.5 goals": 0.3064
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Gamba Osaka / over 4.5 goals": 0.0513,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0176,
-     "AWAY_OVER|Kashiwa Reysol / over 4.5 goals": 0.1175,
-     "HOME_UNDER|Gamba Osaka / under 4.5 goals": 0.2015,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2302,
-     "AWAY_UNDER|Kashiwa Reysol / under 4.5 goals": 0.3819
+     "HOME_OVER|Gamba Osaka / over 4.5 goals": 0.051,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0175,
+     "AWAY_OVER|Kashiwa Reysol / over 4.5 goals": 0.1166,
+     "HOME_UNDER|Gamba Osaka / under 4.5 goals": 0.2,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2285,
+     "AWAY_UNDER|Kashiwa Reysol / under 4.5 goals": 0.3865
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0487,
      "OVER|Over 0.5 goals": 0.9513
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1971,
-     "OVER|Over 1.5 goals": 0.8029
+     "UNDER|Under 1.5 goals": 0.1985,
+     "OVER|Over 1.5 goals": 0.8015
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6405,
-     "OVER|Over 3.5 goals": 0.3595
+     "UNDER|Under 3.5 goals": 0.6452,
+     "OVER|Over 3.5 goals": 0.3548
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8131,
-     "OVER|Over 4.5 goals": 0.1869
+     "UNDER|Under 4.5 goals": 0.8162,
+     "OVER|Over 4.5 goals": 0.1838
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9143,
      "OVER|Over 5.5 goals": 0.0857
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6102,
-     "OVER|Over 1.5 goals": 0.3898
+     "UNDER|Under 1.5 goals": 0.6151,
+     "OVER|Over 1.5 goals": 0.3849
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8501,
      "OVER|Over 2.5 goals": 0.1499
     }
    },
-   "ou_spread": 0.0347
+   "ou_spread": 0.0209
   },
   {
    "source": "Smarkets (borsa)",
@@ -5263,66 +5263,99 @@
    "away": "Machida Zelvia",
    "kickoff_utc": "2026-12-16T10:00:00Z",
    "x12": [
-    2.627,
-    3.4951,
-    3.0011
+    2.6208,
+    3.5002,
+    3.0054
    ],
    "ou": [
     2.5,
     [
-     2.1181,
-     1.8943
+     2.1324,
+     1.8831
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:15+00:00",
+   "fetched_utc": "2026-12-16T04:10:14+00:00",
    "x12_spread": 0.0099,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5323,
-     "NO|No": 0.4677
+     "YES|Yes": 0.5336,
+     "NO|No": 0.4664
     },
-    "Winner and both teams to score": {
-     "HOME_YES|Kashima Antlers / Yes": 0.1756,
-     "DRAW_YES|Draw / Yes": 0.2024,
-     "AWAY_YES|Machida Zelvia / Yes": 0.1554,
-     "HOME_NO|Kashima Antlers / No": 0.2067,
-     "DRAW_NO|Draw / No": 0.0811,
-     "AWAY_NO|Machida Zelvia / No": 0.1788
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.082,
+     "OVER|Over 0.5 goals": 0.918
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2797,
+     "OVER|Over 1.5 goals": 0.7203
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7494,
-     "OVER|Over 3.5 goals": 0.2506
+     "UNDER|Under 3.5 goals": 0.7514,
+     "OVER|Over 3.5 goals": 0.2486
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.8863,
+     "OVER|Over 4.5 goals": 0.1137
+    },
+    "Half-time result": {
+     "HOME|Kashima Antlers": 0.2864,
+     "DRAW|Draw": 0.4494,
+     "AWAY|Machida Zelvia": 0.2642
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|Kashima Antlers / Yes": 0.1762,
+     "DRAW_YES|Draw / Yes": 0.2013,
+     "AWAY_YES|Machida Zelvia / Yes": 0.1581,
+     "HOME_NO|Kashima Antlers / No": 0.2036,
+     "DRAW_NO|Draw / No": 0.0814,
+     "AWAY_NO|Machida Zelvia / No": 0.1794
     },
     "Odd or even score": {
      "ODD|Odd": 0.4993,
      "EVEN|Even": 0.5007
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Kashima Antlers / over 1.5 goals": 0.2806,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.2047,
-     "AWAY_OVER|Machida Zelvia / over 1.5 goals": 0.2375,
-     "HOME_UNDER|Kashima Antlers / under 1.5 goals": 0.1043,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0791,
-     "AWAY_UNDER|Machida Zelvia / under 1.5 goals": 0.0937
+     "HOME_OVER|Kashima Antlers / over 1.5 goals": 0.2786,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.2045,
+     "AWAY_OVER|Machida Zelvia / over 1.5 goals": 0.2373,
+     "HOME_UNDER|Kashima Antlers / under 1.5 goals": 0.1042,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.0818,
+     "AWAY_UNDER|Machida Zelvia / under 1.5 goals": 0.0936
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Kashima Antlers / over 2.5 goals": 0.2137,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0693,
-     "AWAY_OVER|Machida Zelvia / over 2.5 goals": 0.1857,
-     "HOME_UNDER|Kashima Antlers / under 2.5 goals": 0.1674,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2157,
-     "AWAY_UNDER|Machida Zelvia / under 2.5 goals": 0.1482
+     "HOME_OVER|Kashima Antlers / over 2.5 goals": 0.2148,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.069,
+     "AWAY_OVER|Machida Zelvia / over 2.5 goals": 0.185,
+     "HOME_UNDER|Kashima Antlers / under 2.5 goals": 0.1667,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2169,
+     "AWAY_UNDER|Machida Zelvia / under 2.5 goals": 0.1476
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Kashima Antlers / over 3.5 goals": 0.1007,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0692,
-     "AWAY_OVER|Machida Zelvia / over 3.5 goals": 0.086,
-     "HOME_UNDER|Kashima Antlers / under 3.5 goals": 0.2829,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2135,
-     "AWAY_UNDER|Machida Zelvia / under 3.5 goals": 0.2477
+     "HOME_OVER|Kashima Antlers / over 3.5 goals": 0.0988,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0694,
+     "AWAY_OVER|Machida Zelvia / over 3.5 goals": 0.0862,
+     "HOME_UNDER|Kashima Antlers / under 3.5 goals": 0.2835,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2139,
+     "AWAY_UNDER|Machida Zelvia / under 3.5 goals": 0.2482
+    },
+    "Winner and over/under 4.5": {
+     "HOME_OVER|Kashima Antlers / over 4.5 goals": 0.0552,
+     "DRAW_OVER|Draw / over 4.5 goals": 0.0115,
+     "AWAY_OVER|Machida Zelvia / over 4.5 goals": 0.0464,
+     "HOME_UNDER|Kashima Antlers / under 4.5 goals": 0.3237,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.2745,
+     "AWAY_UNDER|Machida Zelvia / under 4.5 goals": 0.2887
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.3262,
+     "OVER|Over 0.5 goals": 0.6738
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.698,
+     "OVER|Over 1.5 goals": 0.302
     }
    },
-   "ou_spread": 0.0357
+   "ou_spread": 0.0309
   },
   {
    "source": "Smarkets (borsa)",
@@ -5338,97 +5371,123 @@
    "ou": [
     2.5,
     [
-     1.5452,
-     2.8341
+     1.5497,
+     2.8191
     ]
    ],
-   "fetched_utc": "2026-12-16T03:40:15+00:00",
+   "fetched_utc": "2026-12-16T04:10:14+00:00",
    "x12_spread": 0.0214,
-   "ou_spread": 0.0398,
+   "ou_spread": 0.0167,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4076,
-     "NO|No": 0.5924
+     "YES|Yes": 0.4083,
+     "NO|No": 0.5917
     },
     "Half-time/full-time": {
-     "HOME_HOME|Chennaiyin / Chennaiyin": 0.6059,
-     "HOME_AWAY|Chennaiyin FC / Inter Kashi": 0.0049,
-     "HOME_DRAW|Chennaiyin / Draw": 0.0228,
-     "AWAY_HOME|Inter Kashi / Chennaiyin FC": 0.0254,
-     "AWAY_AWAY|Inter Kashi / Inter Kashi": 0.0228,
-     "AWAY_DRAW|Inter Kashi / Draw": 0.0207,
-     "DRAW_HOME|Draw / Chennaiyin": 0.2058,
-     "DRAW_AWAY|Draw / Inter Kashi": 0.0207,
-     "DRAW_DRAW|Draw / Draw": 0.0708
+     "HOME_HOME|Chennaiyin / Chennaiyin": 0.6068,
+     "HOME_AWAY|Chennaiyin FC / Inter Kashi": 0.0052,
+     "HOME_DRAW|Chennaiyin / Draw": 0.023,
+     "AWAY_HOME|Inter Kashi / Chennaiyin FC": 0.0266,
+     "AWAY_AWAY|Inter Kashi / Inter Kashi": 0.023,
+     "AWAY_DRAW|Inter Kashi / Draw": 0.0208,
+     "DRAW_HOME|Draw / Chennaiyin": 0.2044,
+     "DRAW_AWAY|Draw / Inter Kashi": 0.0202,
+     "DRAW_DRAW|Draw / Draw": 0.07
     },
     "Half-time result": {
-     "HOME|Chennaiyin": 0.6271,
-     "DRAW|Draw": 0.3029,
-     "AWAY|Inter Kashi": 0.07
+     "HOME|Chennaiyin": 0.6325,
+     "DRAW|Draw": 0.2992,
+     "AWAY|Inter Kashi": 0.0684
     },
     "Winner and both teams to score": {
-     "HOME_YES|Chennaiyin / Yes": 0.3028,
-     "DRAW_YES|Draw / Yes": 0.0795,
-     "AWAY_YES|Inter Kashi / Yes": 0.0226,
-     "HOME_NO|Chennaiyin / No": 0.5357,
-     "DRAW_NO|Draw / No": 0.035,
-     "AWAY_NO|Inter Kashi / No": 0.0244
+     "HOME_YES|Chennaiyin / Yes": 0.3013,
+     "DRAW_YES|Draw / Yes": 0.0798,
+     "AWAY_YES|Inter Kashi / Yes": 0.0227,
+     "HOME_NO|Chennaiyin / No": 0.5361,
+     "DRAW_NO|Draw / No": 0.0351,
+     "AWAY_NO|Inter Kashi / No": 0.0249
     },
     "First half winner and both teams to score": {
-     "HOME_YES|Chennaiyin / Yes": 0.0683,
-     "DRAW_YES|Draw / Yes": 0.0757,
-     "AWAY_YES|Inter Kashi / Yes": 0.0107,
-     "HOME_NO|Chennaiyin / No": 0.5653,
-     "DRAW_NO|Draw / No": 0.2204,
-     "AWAY_NO|Inter Kashi / No": 0.0596
+     "HOME_YES|Chennaiyin / Yes": 0.0686,
+     "DRAW_YES|Draw / Yes": 0.0771,
+     "AWAY_YES|Inter Kashi / Yes": 0.0113,
+     "HOME_NO|Chennaiyin / No": 0.5659,
+     "DRAW_NO|Draw / No": 0.2171,
+     "AWAY_NO|Inter Kashi / No": 0.0599
     },
     "Winner and over/under 1.5": {
-     "HOME_OVER|Chennaiyin / over 1.5 goals": 0.7327,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.0797,
-     "AWAY_OVER|Inter Kashi / over 1.5 goals": 0.0293,
-     "HOME_UNDER|Chennaiyin / under 1.5 goals": 0.1043,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.0367,
-     "AWAY_UNDER|Inter Kashi / under 1.5 goals": 0.0173
+     "HOME_OVER|Chennaiyin / over 1.5 goals": 0.7322,
+     "DRAW_OVER|Draw / over 1.5 goals": 0.0803,
+     "AWAY_OVER|Inter Kashi / over 1.5 goals": 0.0296,
+     "HOME_UNDER|Chennaiyin / under 1.5 goals": 0.1037,
+     "DRAW_UNDER|Draw / under 1.5 goals": 0.037,
+     "AWAY_UNDER|Inter Kashi / under 1.5 goals": 0.0174
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Chennaiyin / over 2.5 goals": 0.5948,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0276,
-     "AWAY_OVER|Inter Kashi / over 2.5 goals": 0.0244,
-     "HOME_UNDER|Chennaiyin / under 2.5 goals": 0.2388,
+     "HOME_OVER|Chennaiyin / over 2.5 goals": 0.5911,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0282,
+     "AWAY_OVER|Inter Kashi / over 2.5 goals": 0.0249,
+     "HOME_UNDER|Chennaiyin / under 2.5 goals": 0.2414,
      "DRAW_UNDER|Draw / under 2.5 goals": 0.0904,
      "AWAY_UNDER|Inter Kashi / under 2.5 goals": 0.024
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Chennaiyin / over 3.5 goals": 0.3763,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0276,
-     "AWAY_OVER|Inter Kashi / over 3.5 goals": 0.0086,
-     "HOME_UNDER|Chennaiyin / under 3.5 goals": 0.4587,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.0903,
-     "AWAY_UNDER|Inter Kashi / under 3.5 goals": 0.0385
+     "HOME_OVER|Chennaiyin / over 3.5 goals": 0.3768,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0281,
+     "AWAY_OVER|Inter Kashi / over 3.5 goals": 0.0085,
+     "HOME_UNDER|Chennaiyin / under 3.5 goals": 0.4584,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.0899,
+     "AWAY_UNDER|Inter Kashi / under 3.5 goals": 0.0383
     },
     "Winner and over/under 4.5": {
-     "HOME_OVER|Chennaiyin / over 4.5 goals": 0.2262,
+     "HOME_OVER|Chennaiyin / over 4.5 goals": 0.223,
      "DRAW_OVER|Draw / over 4.5 goals": 0.0056,
-     "AWAY_OVER|Inter Kashi / over 4.5 goals": 0.0068,
-     "HOME_UNDER|Chennaiyin / under 4.5 goals": 0.6087,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.1121,
-     "AWAY_UNDER|Inter Kashi / under 4.5 goals": 0.0406
+     "AWAY_OVER|Inter Kashi / over 4.5 goals": 0.0071,
+     "HOME_UNDER|Chennaiyin / under 4.5 goals": 0.6109,
+     "DRAW_UNDER|Draw / under 4.5 goals": 0.1122,
+     "AWAY_UNDER|Inter Kashi / under 4.5 goals": 0.0413
+    },
+    "Both teams to score and over/under 2.5": {
+     "YES_OVER|Yes / Over": 0.3527,
+     "YES_UNDER|Yes / Under": 0.0549,
+     "NO_OVER|No / Over": 0.2909,
+     "NO_UNDER|No / Under": 0.3015
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0351,
-     "OVER|Over 0.5 goals": 0.9649
+     "UNDER|Under 0.5 goals": 0.0355,
+     "OVER|Over 0.5 goals": 0.9645
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1567,
-     "OVER|Over 1.5 goals": 0.8433
+     "UNDER|Under 1.5 goals": 0.151,
+     "OVER|Over 1.5 goals": 0.849
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.5814,
-     "OVER|Over 3.5 goals": 0.4186
+     "UNDER|Under 3.5 goals": 0.5803,
+     "OVER|Over 3.5 goals": 0.4197
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.7612,
+     "OVER|Over 4.5 goals": 0.2388
     },
     "Over/under 5.5": {
-     "UNDER|Under 5.5 goals": 0.8881,
-     "OVER|Over 5.5 goals": 0.1119
+     "UNDER|Under 5.5 goals": 0.8839,
+     "OVER|Over 5.5 goals": 0.1161
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9556,
+     "OVER|Over 6.5 goals": 0.0444
+    },
+    "First half over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.2197,
+     "OVER|Over 0.5 goals": 0.7803
+    },
+    "First half over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.5658,
+     "OVER|Over 1.5 goals": 0.4342
+    },
+    "First half over/under 2.5": {
+     "UNDER|Under 2.5 goals": 0.8219,
+     "OVER|Over 2.5 goals": 0.1781
     }
    }
   },
@@ -7544,13 +7603,23 @@
    "away": "Bac Ninh FC",
    "kickoff_utc": "2026-12-16T11:00:00Z",
    "x12": [
-    1.4598,
-    5.0106,
-    8.6658
+    1.4537,
+    5.145,
+    8.4926
    ],
    "ou": null,
-   "fetched_utc": "2026-12-16T03:40:15+00:00",
-   "x12_spread": 0.0208
+   "fetched_utc": "2026-12-16T04:10:14+00:00",
+   "x12_spread": 0.0048,
+   "markets": {
+    "Winner and over/under 2.5": {
+     "HOME_OVER|Nam Dinh / over 2.5 goals": 0.4893,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0524,
+     "AWAY_OVER|Bac Ninh FC / over 2.5 goals": 0.066,
+     "HOME_UNDER|Nam Dinh / under 2.5 goals": 0.2111,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.1339,
+     "AWAY_UNDER|Bac Ninh FC / under 2.5 goals": 0.0473
+    }
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -7559,13 +7628,42 @@
    "away": "SHB Da Nang",
    "kickoff_utc": "2026-12-16T11:00:00Z",
    "x12": [
-    2.4541,
-    3.2691,
-    3.4889
+    2.4855,
+    3.2154,
+    3.4884
    ],
    "ou": null,
-   "fetched_utc": "2026-12-16T03:40:15+00:00",
-   "x12_spread": 0.0265
+   "fetched_utc": "2026-12-16T04:10:14+00:00",
+   "x12_spread": 0.0245
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45448564",
+   "home": "Ho Chi Minh City FC",
+   "away": "Kuching City",
+   "kickoff_utc": "2026-12-16T11:00:00Z",
+   "x12": [
+    1.6962,
+    4.2706,
+    5.6724
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-16T04:10:14+00:00",
+   "x12_spread": 0.0326
+  },
+  {
+   "source": "Matchbook (borsa)",
+   "home": "Sahdag",
+   "away": "Simal FK",
+   "kickoff_utc": "2026-12-16T10:00:00.000Z",
+   "x12": [
+    1.4693,
+    5.286,
+    7.6798
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-16T04:10:18+00:00",
+   "x12_spread": -0.0613
   }
  ]
 }
