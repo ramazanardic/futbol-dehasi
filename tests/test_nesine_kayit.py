@@ -428,3 +428,41 @@ def test_unnamed_markets_are_listed_in_status(tmp_path):
     a.ekle([{**_row(NOW), "p": p, "ad": ad}])
     a.durum_yaz(NOW, [], 0)
     assert NK.durum_oku(tmp_path)["adsiz_pazarlar"] == ["701"]
+
+
+def test_fallback_does_not_revive_closed_half_or_total_groups(tmp_path):
+    archive = NK.Ayna(tmp_path, NOW)
+    initial = _row(NOW)
+    tick = NOW + dt.timedelta(minutes=10)
+    next_row = {**_row(tick, iyms=False), "iy": None, "ou25": None}
+    archive.ekle([initial])
+    archive.durum_yaz(NOW, [initial], 1)
+    archive.ekle([next_row])
+    archive.durum_yaz(tick, [next_row], 1)
+    [match] = NK.bulten(tmp_path, tick + dt.timedelta(minutes=1))
+    assert set(match["odds"]) == {"MS 1", "MS X", "MS 2"}
+    assert "yari_odds" not in match
+
+
+def test_fallback_demands_last_turn_evidence_before_reusing_unchanged_prices(tmp_path):
+    archive = NK.Ayna(tmp_path, NOW)
+    initial = _row(NOW)
+    archive.ekle([initial])
+    tick = NOW + dt.timedelta(hours=1)
+    current = _row(tick)
+    assert archive.ekle([current]) == 0
+    archive.durum_yaz(tick, [current], 1)
+    assert NK.bulten(tmp_path, tick)[0]["gozlem_utc"] == IK.iso(tick)
+    moved = {**current, "kickoff_utc": "2026-12-12T18:30:00+00:00"}
+    # State arrives but its matching price row does not.
+    archive.durum_yaz(tick, [moved], 1)
+    assert not NK.bulten(tmp_path, tick)
+
+
+def test_fallback_legacy_state_does_not_refresh_an_unseen_or_future_record(tmp_path):
+    archive = NK.Ayna(tmp_path, NOW)
+    archive.ekle([_row(NOW)])
+    tick = NOW + dt.timedelta(hours=1)
+    (tmp_path / NK.DURUM).write_text(json.dumps({"son_tur_utc": IK.iso(tick), "yakin": [101]}), encoding="utf-8")
+    assert not NK.bulten(tmp_path, tick)
+    assert NK.bulten(tmp_path, tick - dt.timedelta(minutes=1)) is None

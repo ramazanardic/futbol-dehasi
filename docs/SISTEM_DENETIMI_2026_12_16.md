@@ -125,3 +125,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Aynı pazar kimliğinin askıdaki satırı, başka bir açık satır yüzünden oynanabilir fiyat olarak çıkamaz. Açık kopyalar çelişiyorsa pazar atlanır. Bilinen ikinci yarı/çifte şans kimlikleri ilk yarı olarak tahmin edilmez.
 - Yeni karşılaştırma satırları pazar durumunu taşır. Piyasa raporu, Meta ve ileri motor kıyası kapalı/eski veya eksik vektörleri kullanmaz; motorun türetilmiş adil oranı Nesine oranı yerine konmaz.
 - Kıyas saati kayıt saatinden sonra olamaz. Sabit defterde zaman damgası bulunan 2.420 kaydın 311'i bu sırayı ihlal ediyordu. Ham kayıtlar düzeltilmiş ya da yeniden tarihlenmiş gibi gösterilmez. Canlı avantaj/eşik kuralları değişmedi.
+
+### Tur 18 — Yerel Nesine yedeği eski kapalı pazarı canlandırmaz
+
+- Canlı bülten okunamazsa yedek, geçmiş kapanış nesnesinden eski grupları birleştirmez; aynı maç için en son tek tam satırı okur. Son turdan yeni, gelecek tarihli veya aynı anda çelişkili satır kullanılmaz.
+- Yeni durum dosyası, son başarılı turdaki değişmemiş oranları yeniden yazmadan maç kimliği, başlama ve grup vektörünü eşleştiren kanıt özeti taşır. Eski durum dosyası bu kanıtı vermiyorsa yalnız kendi gözlem saati güncel satır kabul edilir.
+- Depodaki 12:07 UTC sabit durum dosyasıyla eski yedek 81, yeni korumalı yedek 18 maç döndürdü. Kalan maçlarda önceki satırdan taşınan dört 2,5 seçim oranı artık yer almıyor. Bu yalnız erişim hatası anındaki arşiv davranışıdır; canlı bülten kapsamı veya başarı ölçümü değildir.

@@ -40,7 +40,9 @@ from __future__ import annotations
 from quantfoot.data.fixture_scope import excluded
 import datetime as dt
 import gzip
+from hashlib import sha256
 import json
+import math
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -262,6 +264,12 @@ def _imza(r: Mapping[str, Any]) -> str:
     return json.dumps([r.get(g) for g in GROUPS] + [r.get("ko")], sort_keys=True)
 
 
+def _bulten_imza(row: Mapping[str, Any]) -> str:
+    """Evidence of the exact fixture and price groups observed in a successful poll."""
+    data = [IK.iso(IK.utc(row["ko"])), *(row.get(k) for k in ("home", "away", "lig", *GROUPS))]
+    return sha256(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def _anahtar(r: Mapping[str, Any]) -> Any:
     return r.get("kod") if r.get("kod") is not None else r.get("id")
 
@@ -414,12 +422,29 @@ class Ayna:
         return n
 
     def durum_yaz(self, now: dt.datetime, rows: Iterable[Mapping[str, Any]], mac: int) -> None:
-        yakin = sorted({r.get("nesine_kod") for r in rows if r.get("nesine_kod") is not None
-                        and 0 < (IK.utc(r["kickoff_utc"]) - now).total_seconds() / 3600 <= YAKIN_H})
+        signatures: dict[str, set[str]] = {}
+        codes = {}
+        for row in rows:
+            code = row.get("nesine_kod")
+            if code is None or excluded(row) or row.get("kaynak", "Nesine") != "Nesine":
+                continue
+            try:
+                if IK.iso(IK.utc(row["kayit_utc"])) != IK.iso(now):
+                    continue
+                if not dt.timedelta(0) < IK.utc(row["kickoff_utc"]) - now <= dt.timedelta(hours=YAKIN_H):
+                    continue
+                signature = _bulten_imza({**satir(row), **{k: row.get(k) for k in META}})
+            except (KeyError, TypeError, ValueError):
+                continue
+            key = str(code)
+            signatures.setdefault(key, set()).add(signature)
+            codes[key] = code
+        proof = {k: next(iter(v)) for k, v in sorted(signatures.items()) if len(v) == 1}
+        yakin = [codes[k] for k in sorted(proof, key=lambda k: (not k.isdigit(), int(k) if k.isdigit() else k))]
         self.root.mkdir(parents=True, exist_ok=True)
         bugun = _gun_yolu(self.root, gun(now))
         kb = round(bugun.stat().st_size / 1024) if bugun.exists() else 0
-        d: dict[str, Any] = {"son_tur_utc": IK.iso(now), "mac": mac, "yakin": yakin, "bugun_kb": kb}
+        d: dict[str, Any] = {"son_tur_utc": IK.iso(now), "mac": mac, "yakin": yakin, "yakin_kanit": proof, "bugun_kb": kb}
         if self.adsiz:
             d["adsiz_pazarlar"] = sorted(self.adsiz, key=lambda x: (len(x), x))
         text = json.dumps(d, ensure_ascii=False)
@@ -453,7 +478,9 @@ def piyasa(r: Mapping[str, Any]) -> dict[str, float]:
              "iyms": tuple(f"İY/MS {k}" for k in HTFT_ORDER)}
     for g, keys in names.items():
         vals = r.get(g)
-        if vals and len(vals) == len(keys) and all(vals):
+        if not isinstance(vals, (list, tuple)) or len(vals) != len(keys):
+            continue
+        if all(type(v) in (float, int) and math.isfinite(v) and v > 1 for v in vals):
             out.update({k: float(v) for k, v in zip(keys, vals)})
     return out
 
@@ -520,26 +547,55 @@ def bulten(root: Path | str, now: dt.datetime, max_yas_dk: float = UYARI_YAS_DK)
     Yalnız son turda başlamasına ``YAKIN_H`` saatten az kalan ve henüz başlamamış maçlar döner."""
     d = durum_oku(root)
     try:
-        age = (now - IK.utc(d["son_tur_utc"])).total_seconds() / 60
+        last_poll = IK.utc(d["son_tur_utc"])
     except (KeyError, TypeError, ValueError):
         return None
-    if not -5 <= age <= max_yas_dk:
+    window = dt.timedelta(minutes=max_yas_dk)
+    if not dt.timedelta(0) <= now - last_poll <= window:
         return None
-    yakin = set(d.get("yakin") or [])
-    son, _ = kapanis(r for r in oku(root, gun(now - dt.timedelta(days=9))) if r.get("kod") in yakin)
+    proof = d.get("yakin_kanit")
+    if "yakin_kanit" in d and not isinstance(proof, dict):
+        return None
+    yakin = {str(code) for code in d.get("yakin") or []}
+    latest: dict[str, tuple[dt.datetime, set[str], dict[str, Any]]] = {}
+    for row in oku(root, gun(now - dt.timedelta(days=9))):
+        key = str(row.get("kod"))
+        if key not in yakin:
+            continue
+        try:
+            seen = IK.utc(row["t"])
+            signature = _bulten_imza(row)
+        except (KeyError, TypeError, ValueError):
+            continue
+        prev = latest.get(key)
+        if prev is None or seen > prev[0]:
+            latest[key] = seen, {signature}, row
+        elif seen == prev[0]:
+            prev[1].add(signature)
     out = []
-    for kod, r in son.items():
+    for key, (seen, signatures, r) in latest.items():
+        if len(signatures) != 1 or seen > last_poll:
+            continue  # ambiguous or newer than the completed state write
         try:
             if IK.utc(r["ko"]) <= now:
                 continue
         except (KeyError, TypeError, ValueError):
             continue
+        if proof is not None:
+            if proof.get(key) not in signatures:
+                continue
+            observed = last_poll
+        else:
+            # Older collectors cannot prove an unchanged row was seen again.
+            if now - seen > window:
+                continue
+            observed = seen
         m = piyasa(r)
         odds = {k.replace("2.5", "2,5"): v for k, v in m.items() if k.startswith(("MS ", "2.5 "))}
         if not odds:
             continue
-        row = {"code": kod, "home": r.get("home"), "away": r.get("away"), "league": r.get("lig"),
-               "kickoff_utc": r["ko"], "odds": odds}
+        row = {"code": r["kod"], "home": r.get("home"), "away": r.get("away"), "league": r.get("lig"),
+               "kickoff_utc": r["ko"], "odds": odds, "gozlem_utc": IK.iso(observed)}
         yari = {k: v for k, v in m.items() if k.startswith("İY")}
         if yari:
             row["yari_odds"] = yari
