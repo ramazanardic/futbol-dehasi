@@ -1,0 +1,126 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "snapshot": "fdad0d0c103a5b8772f5df5f857c917797b107d5",
+  "observed_utc": "2026-12-16T17:11:15+00:00",
+  "native_goal_writer_introduced_by": "58a74368ba2f32fcd8f9ddba5552035e15be6866",
+  "native_goal_writer_committed_utc": "2026-12-16T13:12:19+00:00",
+  "pro_file_counts": {
+    "pro": 171,
+    "pro_gol": 0,
+    "kap_eszamanli": 0
+  },
+  "last_real_pro_snapshot_utc": "2026-12-16T05:26:58+00:00",
+  "new_pro_records_after_writer": 0,
+  "stage": "missing_original_pro_goal_forecast",
+  "market_stage_counts": {
+    "1.5 Üst": {
+      "no_pro_goal": 171,
+      "later_stages_reached": 0
+    },
+    "2.5 Üst": {
+      "no_pro_goal": 171,
+      "later_stages_reached": 0
+    },
+    "3.5 Üst": {
+      "no_pro_goal": 171,
+      "later_stages_reached": 0
+    },
+    "4.5 Üst": {
+      "no_pro_goal": 171,
+      "later_stages_reached": 0
+    },
+    "KG Var": {
+      "no_pro_goal": 171,
+      "later_stages_reached": 0
+    },
+    "Ev 1.5 Üst": {
+      "no_pro_goal": 171,
+      "later_stages_reached": 0
+    },
+    "Dep 1.5 Üst": {
+      "no_pro_goal": 171,
+      "later_stages_reached": 0
+    }
+  },
+  "completed_runs_with_pro_diagnostics_since_writer": [
+    {
+      "decision_utc": "2026-12-16T13:42:35+00:00",
+      "baslamadan_yetismedi": 0,
+      "eszamanli_kapanis": 0,
+      "gelecek_tekil": 39,
+      "ince_takim_gecmisi": 0,
+      "lig_arsivi_yok": 0,
+      "lig_gecmisi_yetersiz": 0,
+      "lig_kodu_yok": 38,
+      "motor_tahmin_uretmedi": 0,
+      "onceden_kayitli": 1,
+      "takim_eslesmedi": 0,
+      "yeni_tahmin": 0
+    },
+    {
+      "decision_utc": "2026-12-16T14:42:45+00:00",
+      "baslamadan_yetismedi": 0,
+      "eszamanli_kapanis": 0,
+      "gelecek_tekil": 35,
+      "ince_takim_gecmisi": 0,
+      "lig_arsivi_yok": 0,
+      "lig_gecmisi_yetersiz": 0,
+      "lig_kodu_yok": 34,
+      "motor_tahmin_uretmedi": 0,
+      "onceden_kayitli": 1,
+      "takim_eslesmedi": 0,
+      "yeni_tahmin": 0
+    },
+    {
+      "decision_utc": "2026-12-16T14:57:57+00:00",
+      "baslamadan_yetismedi": 0,
+      "eszamanli_kapanis": 0,
+      "gelecek_tekil": 34,
+      "ince_takim_gecmisi": 0,
+      "lig_arsivi_yok": 0,
+      "lig_gecmisi_yetersiz": 0,
+      "lig_kodu_yok": 33,
+      "motor_tahmin_uretmedi": 0,
+      "onceden_kayitli": 1,
+      "takim_eslesmedi": 0,
+      "yeni_tahmin": 0
+    },
+    {
+      "decision_utc": "2026-12-16T15:58:24+00:00",
+      "baslamadan_yetismedi": 0,
+      "eszamanli_kapanis": 0,
+      "gelecek_tekil": 32,
+      "ince_takim_gecmisi": 0,
+      "lig_arsivi_yok": 0,
+      "lig_gecmisi_yetersiz": 0,
+      "lig_kodu_yok": 31,
+      "motor_tahmin_uretmedi": 0,
+      "onceden_kayitli": 1,
+      "takim_eslesmedi": 0,
+      "yeni_tahmin": 0
+    },
+    {
+      "decision_utc": "2026-12-16T16:58:10+00:00",
+      "baslamadan_yetismedi": 0,
+      "eszamanli_kapanis": 0,
+      "gelecek_tekil": 28,
+      "ince_takim_gecmisi": 0,
+      "lig_arsivi_yok": 0,
+      "lig_gecmisi_yetersiz": 0,
+      "lig_kodu_yok": 27,
+      "motor_tahmin_uretmedi": 0,
+      "onceden_kayitli": 1,
+      "takim_eslesmedi": 0,
+      "yeni_tahmin": 0
+    }
+  ],
+  "synthetic_test_scope": [
+    "native goal probabilities persisted on new eligible fixture without rewriting prior snapshot",
+    "exact goal market pairing requires identical fixture decision window and verified result"
+  ],
+  "limits": [
+    "Repeated runs may cover the same fixtures; don't add their counts as unique matches.",
+    "Zero happens before market matching and settlement, not evidence of a zero hit rate.",
+    "No archive backfill, new real forecast, mapping relaxation, thresholds or production changes."
+  ]
+}
