@@ -38,3 +38,30 @@ def test_score_replay_grid_does_not_default_to_live_btts_fit(monkeypatch):
     monkeypatch.setattr(score.km, "score_grid_from_market", fake_grid)
     score.grids(np.array([[.5, .25, .25]]), None, implied_total=False)
     assert calls == [{"implied_total": False, "btts_calibration": None}]
+
+
+def test_half_archive_preserves_reported_zero_not_partial_or_impossible_scores(tmp_path):
+    path = tmp_path / "matches.csv"
+    path.write_text(
+        "Division,MatchDate,HomeTeam,AwayTeam,FTHome,FTAway,HTHome,HTAway,PSHome,PSDraw,PSAway,PSOver25,PSUnder25\n"
+        "E0,2025-08-01,A,B,1,0,0,0,2,3,4,1.9,1.9\n"
+        "E0,2025-08-02,A,B,1,0,0,,2,3,4,1.9,1.9\n"
+        "E0,2025-08-03,A,B,1,0,-1,0,2,3,4,1.9,1.9\n"
+        "E0,2025-08-04,A,B,1,0,0.5,0,2,3,4,1.9,1.9\n"
+        "E0,2025-08-05,A,B,1,0,2,0,2,3,4,1.9,1.9\n",
+        encoding="utf-8",
+    )
+    assert half.load(path).HTHome.tolist() == [0]
+
+
+def test_half_backtest_returns_empty_grids_for_incomplete_two_way_quote():
+    df = pd.DataFrame([{"PSHome": 2.0, "PSDraw": 3.5, "PSAway": 4.0,
+                        "PSOver25": 1.9, "PSUnder25": np.nan}])
+    priced, grids = half.priced_grids(df)
+    assert priced.empty
+    assert grids.shape == (0, half.N, half.N)
+
+
+def test_score_replay_does_not_score_empty_half_cohort():
+    assert score.ht_metrics(np.zeros((0, score.N, score.N)), None,
+                            np.array([]), np.array([]), np.array([])) == {}

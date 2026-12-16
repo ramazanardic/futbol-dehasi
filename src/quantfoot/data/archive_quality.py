@@ -21,6 +21,12 @@ def _valid_scores(scores: pd.DataFrame) -> pd.Series:
     return (np.isfinite(scores) & scores.ge(0) & scores.eq(np.floor(scores))).all(axis=1)
 
 
+def valid_half_score_rows(full: pd.DataFrame, half: pd.DataFrame) -> pd.Series:
+    """Both halves of the score pair must be observed integers consistent with full time."""
+    valid = _valid_scores(full) & _valid_scores(half)
+    return valid & (half.iloc[:, 0] <= full.iloc[:, 0]) & (half.iloc[:, 1] <= full.iloc[:, 1])
+
+
 def regulation_rows(rows: pd.DataFrame, *, half_required: bool = False) -> pd.DataFrame:
     """Keep verified-shape 90-minute results; mask questionable half-times rather than inventing them."""
     x = rows.copy()
@@ -36,7 +42,7 @@ def regulation_rows(rows: pd.DataFrame, *, half_required: bool = False) -> pd.Da
     for c in _FT + _HT:
         x[c] = pd.to_numeric(x[c], errors="coerce")
     x = x.loc[_valid_scores(x[_FT])].copy()
-    ht_ok = (_valid_scores(x[_HT]) & x.iy_ev.le(x.hg) & x.iy_dep.le(x.ag))
+    ht_ok = valid_half_score_rows(x[_FT], x[_HT])
     # Audited OpenFootball cohorts contain copied FT scores. Keep 0–0 and the
     # trustworthy FT result, but do not learn from identical nonzero HT fields.
     copied_group = (x["kaynak"].eq("openfootball") & x["yarisma"].fillna("").str.startswith("england/")

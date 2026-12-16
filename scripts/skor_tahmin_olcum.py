@@ -28,6 +28,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
 from quantfoot.models import kapanis_motoru as km  # noqa: E402
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 
@@ -79,6 +80,8 @@ def ft_metrics(g: np.ndarray, h: np.ndarray, a: np.ndarray) -> dict[str, float]:
 
 
 def ht_metrics(g: np.ndarray, prm: ym.YariParams, div: np.ndarray, hh: np.ndarray, ha: np.ndarray) -> dict[str, float]:
+    if not len(g):
+        return {}
     top1 = top2 = 0
     draw_pred = 0.0
     for i in range(len(g)):
@@ -109,20 +112,24 @@ def run() -> dict:
     tables = {"fiyatli": priced, "sabit_265": grids(p, None, implied_total=False), "turetilen": grids(p, q)}
     tables = {k: ym.apply_score_factors(v, factors) for k, v in tables.items()}
 
-    ht = df[df.HTHome.notna() & (df.HTHome <= df.FTHome) & (df.HTAway <= df.FTAway)]
-    htr = ht[ht.season < TEST_SEASON]
-    prm = ym.fit_params(htr.FTHome.to_numpy(int), htr.FTAway.to_numpy(int), htr.HTHome.to_numpy(int),
-                        htr.HTAway.to_numpy(int), htr.season.to_numpy(), htr.Division.to_numpy(),
-                        grids=priced[train], grid_ft_home=h[train], grid_ft_away=a[train])
-    ht_test = test & df.HTHome.notna().to_numpy() & (df.HTHome <= df.FTHome).to_numpy() & (df.HTAway <= df.FTAway).to_numpy()
-    hh, ha = df.HTHome.fillna(0).to_numpy(int), df.HTAway.fillna(0).to_numpy(int)
+    ht_valid = valid_half_score_rows(df[["FTHome", "FTAway"]], df[["HTHome", "HTAway"]]).to_numpy()
+    htr = df.loc[ht_valid & train]
+    prm = None
+    if not htr.empty:
+        prm = ym.fit_params(htr.FTHome.to_numpy(int), htr.FTAway.to_numpy(int), htr.HTHome.to_numpy(int),
+                            htr.HTAway.to_numpy(int), htr.season.to_numpy(), htr.Division.to_numpy(),
+                            grids=priced[train], grid_ft_home=h[train], grid_ft_away=a[train])
+    ht_test = test & ht_valid
+    halves = df.loc[ht_test, ["HTHome", "HTAway"]].to_numpy(int)
 
     out: dict = {"egitim": "2019-2022 sezonları", "test": f"{TEST_SEASON}+ sezonları", "test_mac": int(test.sum()),
+                 "iy_egitim_mac": len(htr), "iy_test_mac": len(halves) if prm is not None else 0,
                  "turetilen_katsayi": [round(float(c), 4) for c in coef],
                  "gol_tablosu_kalibrasyonu": "canli_kg_katsayisi_kullanilmadi", "tablolar": {}}
     for name, g in tables.items():
         r = ft_metrics(g[test], h[test], a[test])
-        r.update(ht_metrics(g[ht_test], prm, df.Division.to_numpy()[ht_test], hh[ht_test], ha[ht_test]))
+        if prm is not None:
+            r.update(ht_metrics(g[ht_test], prm, df.Division.to_numpy()[ht_test], halves[:, 0], halves[:, 1]))
         out["tablolar"][name] = {k: round(v, 4) for k, v in r.items()}
     clip = lambda x: np.clip(x, 1e-6, 1 - 1e-6)  # noqa: E731
     ll = lambda x: float(-(over[test] * np.log(clip(x[test])) + (1 - over[test]) * np.log(1 - clip(x[test]))).mean())  # noqa: E731

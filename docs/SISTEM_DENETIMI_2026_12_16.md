@@ -90,3 +90,9 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 
 - Takım özetindeki `xg_by_source` her kaynak için ayrı ortalama ve gözlenen maç sayısını verir. Gol−xG farkı, sezonun tüm golleriyle değil aynı xG örneklemindeki gollerle hesaplanır. `proxy_xg_pg` yalnızca şuttan hesaplanan vekildir; gözlem yoksa boş kalır.
 - Korner ve kart tahminlerinin lig varsayımından takım verisine geçiş ağırlığı artık tüm maç sayısını değil, ilgili istatistiğe sahip maç sayısını kullanır. Toplam kart için aynı maçta sarı ve kırmızı gözlenmelidir. Boş kırmızı sıfır sayılmaz; kaynağın açıkça bildirdiği sıfır geçerlidir. Veri yoksa önceki lig varsayımı korunur.
+
+### Tur 12 — Yarı Motoru geçmiş ölçümünde devre verisi
+
+- İY eğitim ve test kümesine yalnız eksiksiz, sonlu, negatif olmayan tam sayı skorlar girer; İY, MS takım gollerini aşamaz. Gerçek 0–0 korunur; skor ölçümündeki geçici `fillna(0)` kaldırıldı ve devre örneklem büyüklüğü raporlanır.
+- Tek tarafı eksik 2,5 MS kotasyonu çift taraflı fiyat değildir. Yarı backtest'i uygun kotasyon kalmadığında boş tablo verir; olmayan devre örneklemi için başarı oranı yazılmaz.
+- Tarihsel Yarı ölçümünün fiyat girdileri MS 1X2 ve MS 2,5 pazarlarıdır; bu fiyatlar ayrı İY/MS kotasyonu ya da bahis getirisi kanıtı değildir. Bu tur canlı seçim kurallarını değiştirmez.

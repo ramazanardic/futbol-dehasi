@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.models.kapanis_motoru import BTTS_CALIBRATION, devig_power_batch, score_grid_from_market  # noqa: E402
 
@@ -59,9 +60,11 @@ def load(path: Path | None = None) -> pd.DataFrame:
             "PSHome", "PSDraw", "PSAway", "PSOver25", "PSUnder25"]
     df = pd.read_csv(path or ROOT / "data" / "matches.csv", usecols=cols, low_memory=False)
     df["MatchDate"] = pd.to_datetime(df["MatchDate"], errors="coerce")
-    df = df.dropna(subset=["MatchDate", "FTHome", "FTAway", "HTHome", "HTAway"])
-    df = df[(df.HTHome <= df.FTHome) & (df.HTAway <= df.FTAway)].copy()
-    for c in ("FTHome", "FTAway", "HTHome", "HTAway"):
+    ft, ht = ["FTHome", "FTAway"], ["HTHome", "HTAway"]
+    df[ft + ht] = df[ft + ht].apply(pd.to_numeric, errors="coerce")
+    valid = df.MatchDate.notna() & valid_half_score_rows(df[ft], df[ht])
+    df = df.loc[valid].copy()
+    for c in ft + ht:
         df[c] = df[c].astype(int)
     df["season"] = df.MatchDate.dt.year - (df.MatchDate.dt.month < 7)
     return df.sort_values("MatchDate").reset_index(drop=True)
@@ -75,6 +78,8 @@ def priced_grids(df: pd.DataFrame, *, use_live_calibration: bool = False) -> tup
     o = devig_power_batch(t[["PSOver25", "PSUnder25"]].to_numpy(float))[:, 0]
     ok = np.isfinite(p).all(axis=1) & np.isfinite(o)
     t, p, o = t[ok], p[ok], o[ok]
+    if t.empty:
+        return t.reset_index(drop=True), np.empty((0, N, N))
     grids = np.concatenate([score_grid_from_market(p[i:i + 4000], o[i:i + 4000], btts_calibration=calibration)
                             for i in range(0, len(t), 4000)])
     return t.reset_index(drop=True), grids
@@ -179,6 +184,8 @@ def run(first_test: int = 2020, eski: bool = False) -> dict:
             preds["eski_motor"].append(old_engine_events(g0, div))
         tests.append(te)
         print(f"{season}/{season + 1 - 2000:02d}: {len(te)} maç", flush=True)
+    if not tests:
+        return {"maç": 0, "sezonlar": [], "pazarlar": {}, "durum": "uygun_test_verisi_yok"}
     te = pd.concat(tests)
     y = outcomes(te)
     P = {k: np.concatenate(v) for k, v in preds.items()}
