@@ -119,7 +119,8 @@ def price_bet_builder(
         elif not prior or name:
             timing_conds[phase] = (team, name)
 
-    assist_q: dict[str, list[float]] = {"Ev": [], "Dep": []}
+    assist_conds: dict[str, dict[str, float]] = {"Ev": {}, "Dep": {}}
+    goal_or_assist: dict[str, dict[str, float]] = {"Ev": {}, "Dep": {}}
     player_book: dict[str, dict[str, float]] | None = None
 
     for raw in selections:
@@ -144,10 +145,10 @@ def price_bet_builder(
             elif prop == "Son Golü Atar":
                 add_timing("Son", pl.team, name)
             elif prop == "Asist Yapar":
-                assist_q[pl.team].append(pl.assist_share * on_pitch_fraction(pl, timing))
+                assist_conds[pl.team][name] = pl.assist_share * on_pitch_fraction(pl, timing)
             elif prop == "Gol veya Asist":  # depends on the team's goal count, like the single market
-                assist_q[pl.team].append(min(1.0, (pl.goal_share + pl.assist_share) * on_pitch_fraction(pl, timing)))
-            else:  # shots / passes / player cards / goal-or-assist: independent of the score
+                goal_or_assist[pl.team][name] = min(1.0, q + pl.assist_share * on_pitch_fraction(pl, timing))
+            else:  # shots / passes / player cards: independent of the score
                 indep_factor *= player_book[name][prop]
             continue
         m = re.fullmatch(r"(İlk|Son) Gol (Ev|Dep)", sel)
@@ -186,14 +187,20 @@ def price_bet_builder(
     if incompatible:
         weight.fill(0.0)
 
+    # A scorer (including a named first/last scorer) or an assister
+    # has already satisfied the broader goal-or-assist condition.
+    timed_scorers = {p for _, p in timing_conds.values() if p is not None}
     # Scorer / assist conditions depend on the team's goal count in each joint state.
     for team, goals in (("Ev", g.fh), ("Dep", g.fa)):
-        if scorer_conds[team] or assist_q[team]:
+        covered = scorer_conds[team].keys() | assist_conds[team].keys() | timed_scorers
+        assist_q = list(assist_conds[team].values())
+        assist_q.extend(q for name, q in goal_or_assist[team].items() if name not in covered)
+        if scorer_conds[team] or assist_q:
             kmax = int(goals.max())
             table = np.ones(kmax + 1)
             for k in range(kmax + 1):
                 table[k] = _multinomial_condition(k, list(scorer_conds[team].values()))
-                for qa in assist_q[team]:
+                for qa in assist_q:
                     table[k] *= 1.0 - (1.0 - qa) ** k
             weight = weight * table[goals]
 

@@ -154,3 +154,28 @@ def test_paired_exact_score_comparison_does_not_pair_different_fixtures():
     report = kp._render_paired(forecasts, outcomes)
     assert "| İY | 1 | 1 / 1 | 1 / 1 |" in report
     assert "| İY | 2 | 2 / 2 | 2 / 2 |" not in report
+
+
+def test_corner_card_forecaster_respects_exclusive_training_day(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import pytest
+    from quantfoot.markets import korner_kart_piyasa as kk
+
+    before = dt.date(2026, 12, 12)
+    model = SimpleNamespace(trained_until=before.isoformat())
+    monkeypatch.setattr(kk, "load", lambda: model)
+    archive = tmp_path / "stats.csv"
+    archive.write_text("MatchDate,MatchTime,Division,HomeTeam,AwayTeam,HomeCorners,AwayCorners,"
+                       "HomeYellow,AwayYellow,HomeRed,AwayRed\n"
+                       "2026-12-11,12:00,E0,A,B,5,4,1,2,0,0\n"
+                       "2026-12-12,12:00,E0,C,D,5,4,1,2,0,0\n", encoding="utf-8")
+
+    def earlier_only(frame):
+        assert frame.HomeTeam.tolist() == ["A"]
+        return {}
+
+    monkeypatch.setattr(kk, "team_state", earlier_only)
+    assert callable(kp.corner_card_forecaster(archive, before))
+    model.trained_until = "2026-12-13"
+    with pytest.raises(ValueError, match="eğitim kesimi"):
+        kp.corner_card_forecaster(archive, before)

@@ -16,6 +16,7 @@ import io
 import re
 from collections.abc import Iterable
 
+from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.oddsmath import _norm_team
 
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -261,7 +262,10 @@ def espn_rows(compact_rows: Iterable[dict], leagues: dict[str, tuple[str, str]] 
         slug, name = leagues.get(str(r["l"]), ("", ""))
         if r["hg"] is None or r["ag"] is None or r["hg"] < 0 or r["ag"] < 0:
             continue  # ESPN'de nadir bozuk skor (negatif): atılır
-        if WOMEN.search(f"{slug} {name} {r['s']}"):
+        # Keep ESPN's legacy exclusions (such as NCAA), and apply the shared policy to raw labels.
+        if WOMEN.search(f"{slug} {name} {r['s']}") or excluded({
+            **r, "slug": slug, "league": name, "competition": r["s"], "home": r["h"], "away": r["a"],
+        }):
             continue
         m = re.match(r"^(\d{4})-?(?:(?:\d{2})?(\d{2}))?-(.*)$", r["s"])  # '2014-2015-…', '20142015-…', '2014-15-…', '2014-…'
         yr, yy, sname = (m[1], m[2], m[3]) if m else ("", None, r["s"])

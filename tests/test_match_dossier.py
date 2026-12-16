@@ -61,8 +61,8 @@ def test_summarize_odds_sharp_vs_soft():
 
 
 def test_odds_movement_flag():
-    a = {"update": "t0", "1X2": {"fair": [0.50, 0.27, 0.23]}}
-    b = {"update": "t1", "1X2": {"fair": [0.45, 0.28, 0.27]}}
+    a = {"update": "2026-11-21T09:00:00+00:00", "1X2": {"sharp_book": "Pinnacle", "fair": [0.50, 0.27, 0.23]}}
+    b = {"update": "2026-11-21T10:00:00+00:00", "1X2": {"sharp_book": "Pinnacle", "fair": [0.45, 0.28, 0.27]}}
     mv = md.odds_movement([a, b])
     assert mv["delta_fair"][0] == -0.05 and "1" in mv["flag"]
     assert md.odds_movement([a]) is None
@@ -244,3 +244,38 @@ def test_historical_dossier_does_not_import_postkickoff_data(tmp_path, monkeypat
     out = md.build_dossier(day, "Man City", "Fulham", http=http, api=api, xg_csv=xg, use_fotmob=True,
                            now=dt.datetime(2026, 11, 22, 9, tzinfo=UTC))
     assert "odds" not in out and api.used_today() == 0
+
+
+def test_referee_profile_does_not_merge_different_people_with_same_surname():
+    row = {"AY": "1", "HR": "0", "AR": "0", "HF": "1", "AF": "1", "FTHG": "1", "FTAG": "1"}
+    rows = [{**row, "Referee": "A. Taylor", "HY": "2"},
+            {**row, "Referee": "R. Taylor", "HY": "9"}]
+    assert md.referee_profile(rows, "Anthony Taylor")["yellow"] == 3.0
+    assert md.referee_profile(rows, "Taylor") is None
+    rows += [{**row, "Referee": "Adam Taylor", "HY": "8"}, {**row, "Referee": "Anthony Taylor", "HY": "4"}]
+    assert md.referee_profile(rows, "A. Taylor") is None
+    assert md.referee_profile(rows, "Anthony Taylor")["yellow"] == 5.0
+
+
+def test_dossier_rejects_impossible_book_and_uses_next_valid_sharp():
+    rows = _odds_resp()
+    pinn, soft = rows[0]["bookmakers"]
+    for entry in pinn["bets"][0]["values"]:
+        entry["odd"] = "7.0"
+    rows[0]["bookmakers"].append({**soft, "name": "Betfair"})
+    assert md.summarize_odds(rows)["1X2"]["sharp_book"] == "Betfair"
+    rows[0]["bookmakers"].pop()
+    assert "fair" not in md.summarize_odds(rows)["1X2"]
+
+
+def test_odds_movement_orders_updates_and_ignores_book_switches():
+    def snap(hour, book, fair):
+        return {"update": f"2026-11-21T{hour}:00:00+00:00", "1X2": {"sharp_book": book, "fair": fair}}
+    a = snap("09", "Pinnacle", [.50, .28, .22])
+    b = snap("10", "Pinnacle", [.45, .31, .24])
+    c = snap("11", "Betfair", [.65, .20, .15])
+    assert md.odds_movement([a, c]) is None
+    mv = md.odds_movement([b, a])
+    assert mv["delta_fair"][0] == -0.05
+    assert mv["from"] == a["update"] and mv["to"] == b["update"]
+    assert md.odds_movement([a, {**b, "update": a["update"]}]) is None

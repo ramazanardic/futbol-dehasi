@@ -125,7 +125,7 @@ def optimize_score_dutching(
     for sc, p in calibrated_probs.items():
         norm = str(sc).replace(":", "-").strip()
         od = market_score_odds.get(norm)
-        if od is None or od <= 1.05 or p <= 0.005:
+        if od is None or not (math.isfinite(od) and math.isfinite(p) and od > 1.05 and 0.005 < p <= 1.0):
             continue
         cands.append((norm, float(p), float(od)))
     if len(cands) < 2:

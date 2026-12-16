@@ -40,6 +40,7 @@ import requests
 from quantfoot.data.api_budget import ApiBudget, cap
 from quantfoot.data.weather import evaluate_hourly_weather
 from quantfoot.evaluation.forecast_timing import aware_timestamp
+from quantfoot.markets.selection_policy import valid_market_odds
 from quantfoot.paths import REPO_ROOT, atomic_write_json
 from quantfoot.data.disabled_sources import is_fotmob
 
@@ -337,7 +338,7 @@ def rest_and_congestion(schedule: list[tuple[dt.datetime, str, int]], kickoff: d
 
 
 def _devig(odds: list[float]) -> list[float] | None:
-    if not odds or any(o is None or not math.isfinite(o) or o <= 1.0 for o in odds):
+    if not valid_market_odds(odds):
         return None
     inv = [1.0 / o for o in odds]
     s = sum(inv)
@@ -368,8 +369,9 @@ def summarize_odds(response: list) -> dict[str, Any]:
     out: dict[str, Any] = {"update": response[0].get("update"), "books": len(books)}
     labels = {"1X2": ("1", "X", "2"), "2.5": ("Üst", "Alt")}
     for mkt, by_book in rows.items():
-        sharp_name = next((s for s in SHARP_BOOKS if s in by_book), None)
-        fair = _devig(by_book[sharp_name]) if sharp_name else None
+        sharp_name, fair = next(((book, probs) for book in SHARP_BOOKS
+                                 if book in by_book and (probs := _devig(by_book[book])) is not None),
+                                (None, None))
         soft = {k: v for k, v in by_book.items() if k not in SHARP_BOOKS}
         best = [max((v[i] for v in soft.values()), default=None) for i in range(len(labels[mkt]))]
         margins = {k: round(sum(1 / o for o in v) - 1, 4) for k, v in by_book.items()}
@@ -383,16 +385,38 @@ def summarize_odds(response: list) -> dict[str, Any]:
 
 def odds_movement(snapshots: list[dict[str, Any]]) -> dict[str, Any] | None:
     """Kaydedilmiş keskin 1X2 anlık görüntülerinden açılış→son hareket (olasılık puanı)."""
-    snaps = [s for s in snapshots if (s.get("1X2") or {}).get("fair")]
-    if len(snaps) < 2:
+    quotes: dict[dt.datetime, dict[str, set[tuple[float, ...]]]] = {}
+    for snap in snapshots:
+        if not isinstance(snap, dict) or (when := aware_timestamp(snap.get("update"))) is None:
+            continue
+        market = snap.get("1X2") or {}
+        if not isinstance(market, dict):
+            continue
+        book, fair = market.get("sharp_book"), market.get("fair")
+        if (book not in SHARP_BOOKS or not isinstance(fair, (list, tuple)) or len(fair) != 3
+                or not all(type(p) in (int, float) and math.isfinite(p) and 0 < p < 1 for p in fair)
+                or abs(sum(fair) - 1.0) > .001):
+            continue
+        quotes.setdefault(when, {}).setdefault(book, set()).add(tuple(fair))
+    if not quotes:
         return None
-    a, b = snaps[0]["1X2"]["fair"], snaps[-1]["1X2"]["fair"]
+    series = quotes[max(quotes)]
+    if len(series) != 1:
+        return None
+    book, latest = next(iter(series.items()))
+    if len(latest) != 1:
+        return None
+    comparable = [(when, next(iter(by_book[book]))) for when, by_book in sorted(quotes.items())
+                  if book in by_book and len(by_book[book]) == 1]
+    if len(comparable) < 2:
+        return None
+    (first_at, a), (last_at, b) = comparable[0], comparable[-1]
     delta = [round(y - x, 4) for x, y in zip(a, b)]
     big = max(range(3), key=lambda i: abs(delta[i]))
     flag = None
     if abs(delta[big]) >= 0.03:
         flag = f"Keskin oran hareketi: {'1X2'[big]} {delta[big]:+.1%} (bilgili para / kadro haberi olabilir)"
-    return {"from": snaps[0].get("update"), "to": snaps[-1].get("update"), "delta_fair": delta, "flag": flag}
+    return {"from": first_at.isoformat(), "to": last_at.isoformat(), "sharp_book": book, "delta_fair": delta, "flag": flag}
 
 
 def summarize_injuries(response: list, home_id: int, away_id: int) -> dict[str, list[dict]]:
@@ -487,10 +511,25 @@ def referee_profile(rows: list[dict[str, str]], referee: str, *, before_day: dt.
         return {"n": n, "yellow": sum(v[0] for v in vals) / n, "red": sum(v[1] for v in vals) / n,
                 "fouls": sum(v[2] for v in vals) / n, "goals": sum(v[3] for v in vals) / n}
 
-    if not referee:
+    def name_tokens(value: str) -> tuple[str, ...]:
+        value = unicodedata.normalize("NFKD", str(value or "").casefold())
+        return tuple(re.findall(r"[a-z]+", value.encode("ascii", "ignore").decode()))
+
+    target = name_tokens(referee)
+    if len(target) < 2:
         return None
-    surname = _norm(referee).split()[-1] if _norm(referee) else ""
-    mine = [r for r in rows if surname and surname in _norm(r.get("Referee", "")).split()]
+    candidates = [(name_tokens(r.get("Referee", "")), r) for r in rows]
+    short = (target[0][0], *target[1:])
+    group = [(name, r) for name, r in candidates
+             if len(name) >= 2 and (name[0][0], *name[1:]) == short]
+    full_names = {name for name, _ in group if len(name[0]) > 1}
+    if target == short and len(full_names) > 1:
+        return None
+    if target == short or full_names <= {target}:
+        mine = [r for _, r in group]
+    else:
+        # Do not attach ambiguous initials or another person's full name.
+        mine = [r for name, r in group if name == target]
     s, lg = stats(mine), stats(rows)
     if not s or not lg:
         return None

@@ -99,6 +99,7 @@ def corner_card_forecaster(archive, before: dt.date):
     from quantfoot.markets import korner_kart_piyasa as kk
 
     model = kk.load()
+    # train() persists its exclusive upper bound (MatchDate < until). The same bound is safe.
     if dt.date.fromisoformat(model.trained_until) > before:
         raise ValueError("Korner/kart modelinin eğitim kesimi tahmin tarihinden sonra")
     cols = ["MatchDate", "MatchTime", "Division", "HomeTeam", "AwayTeam",

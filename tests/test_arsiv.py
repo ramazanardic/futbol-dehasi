@@ -135,3 +135,9 @@ def test_inline_dates_and_espn_season_slugs():
 def test_espn_rows_drops_negative_scores():
     base = {"d": "2008-05-01", "l": "7", "s": "2008-x", "h": "A", "a": "B", "st": "FT"}
     assert A.espn_rows([{**base, "hg": 5, "ag": -1}, {**base, "hg": 1, "ag": 0}]) and len(A.espn_rows([{**base, "hg": 5, "ag": -1}])) == 0
+
+
+def test_espn_archive_applies_shared_scope_to_competition_and_raw_teams():
+    row = {"l": "base", "s": "2026-test", "d": "2026-12-16", "h": "Home", "a": "Away", "hg": 1, "ag": 0}
+    rows = [row, {**row, "h": "Home (W)"}, {**row, "l": "other"}, {**row, "s": "2026-liga-femenina"}]
+    assert A.espn_rows(rows, {"other": ("ger.frauenbundesliga", "Frauen-Bundesliga")}) == A.espn_rows([row])

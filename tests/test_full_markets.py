@@ -184,3 +184,14 @@ def test_new_nesine_families_are_consistent():
     kg = [p(f"İY KG {a} & 2Y KG {b}") for a in ("Var", "Yok") for b in ("Var", "Yok")]
     assert abs(sum(kg) - 1.0) < 1e-9 and abs(kg[0] - p("İki Yarıda KG Var")) < 1e-9
     assert p("Ev En Az Bir Yarıyı Kazanır") >= p("Ev Her İki Yarıyı Kazanır")
+
+
+@pytest.mark.parametrize("prop", ("Gol Atar", "2+ Gol", "Hat-trick", "Asist Yapar", "İlk Golü Atar", "Son Golü Atar"))
+def test_goal_or_assist_is_redundant_when_same_player_already_qualifies(bundle, prop):
+    players = {"A": PlayerProfile("A", "Ev", goal_share=0.35, assist_share=0.22, minutes=80)}
+    strong = f"A: {prop}"
+    broad = "A: Gol veya Asist"
+    expected = price_bet_builder([strong], bundle.joint, players=players).probability
+    assert expected > 0
+    for legs in ([strong, broad], [broad, strong]):
+        assert price_bet_builder(legs, bundle.joint, players=players).probability == pytest.approx(expected)

@@ -61,3 +61,11 @@ def test_score_calibrator_and_dutching_optimizer():
     assert abs(sum(top.stake_tl) - 100.0) < 0.1
     exp_eff = 1.0 / sum(1.0 / o for o in top.odds)
     assert abs(top.effective_odds - round(exp_eff, 2)) <= 0.02
+
+
+def test_score_dutching_rejects_nonfinite_input_without_poisoning_valid_scores():
+    p = {"0-0": .22, "1-0": .21, "0-1": float("nan"), "1-1": .25}
+    odds = {"0-0": 6.0, "1-0": 7.0, "0-1": 8.0, "1-1": float("inf")}
+    plans = optimize_score_dutching(p, odds, sizes=(2,))
+    assert plans and plans[0].scores == ("0-0", "1-0")
+    assert len(plans) == 1
