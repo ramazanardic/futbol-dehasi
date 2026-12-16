@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T04:26:41+00:00.
-Maç öncesi tahmin 727, doğrulanmış sonuç 642.
+Son kayıt turu (UTC) 2026-12-16T05:26:42+00:00.
+Maç öncesi tahmin 740, doğrulanmış sonuç 642.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-16 | Chennaiyin FC – Inter Kashi | MS 2 + 1.5 Üst | 21.15 | 18.50 | -12.53% |
-| 2026-12-16 | Chennaiyin FC – Inter Kashi | MS X + KG Yok | 29.00 | 25.50 | -12.07% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 7.63 | -7.52% |
-| 2026-12-16 | Chennaiyin FC – Inter Kashi | 2Y 2 | 9.52 | 8.83 | -7.25% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 6.31 | -6.93% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y KG Var | 3.32 | 3.10 | -6.63% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Alt | 1.58 | 1.67 | +5.70% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | KG Var | 1.78 | 1.68 | -5.62% |
-| 2026-12-16 | Chennaiyin FC – Inter Kashi | MS 2 + KG Var | 9.09 | 8.58 | -5.61% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Üst | 1.62 | 1.53 | -5.56% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 4-2 | 86.00 | 105.00 | +22.09% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | 6+ Gol | 8.88 | 10.80 | +21.62% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 3-3 | 41.00 | 49.50 | +20.73% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 6.78 | -17.82% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 2-4 | 42.00 | 49.00 | +16.67% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 1 + 4.5 Üst | 14.80 | 17.25 | +16.55% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 5.76 | -15.04% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 2 + 4.5 Üst | 6.73 | 7.67 | +13.97% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 4-1 | 79.00 | 90.00 | +13.92% |
+| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 1-5 | 73.00 | 83.00 | +13.70% |
