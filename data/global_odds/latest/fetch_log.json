@@ -1,15 +1,15 @@
 {
- "started_utc": "2026-12-16T07:25:43+00:00",
+ "started_utc": "2026-12-16T07:55:44+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 18,
-  "smarkets_markets": 1582,
+  "smarkets_markets": 1583,
   "smarkets_contracts": 1957,
-  "smarkets_markets_illiquid": 461,
+  "smarkets_markets_illiquid": 452,
   "smarkets_references": 13,
   "matchbook_events": 166,
   "matchbook_references": 20,
-  "polymarket_events": 1007,
+  "polymarket_events": 1008,
   "polymarket_references": 0,
   "references_total": 307,
   "usable_refreshed": 33
@@ -27,7 +27,7 @@
    "hidden": false,
    "id": "45498305",
    "inplay_enabled": false,
-   "modified": "2026-12-16T07:18:20.441668Z",
+   "modified": "2026-12-16T07:44:30.924914Z",
    "name": "Persija Jakarta vs Madura United FC",
    "parent_id": "44550616",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -159,20 +159,20 @@
    "508022489": {
     "bids": [
      {
-      "price": 3676,
-      "quantity": 272034
+      "price": 3704,
+      "quantity": 3228743
      },
      {
       "price": 3650,
-      "quantity": 3667409
+      "quantity": 493150
      },
      {
       "price": 3623,
-      "quantity": 15172004
+      "quantity": 9194504
      },
      {
       "price": 3597,
-      "quantity": 503602
+      "quantity": 111203
      },
      {
       "price": 3571,
@@ -1015,7 +1015,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 333,
+   "handicap | Handicap": 334,
    "total | Total": 168,
    "total | 1st Half Total": 63,
    "one_x_two | Match Odds": 21,
@@ -1030,6 +1030,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T07:26:02+00:00",
+ "finished_utc": "2026-12-16T07:56:03+00:00",
  "refresh_status": "published"
 }
