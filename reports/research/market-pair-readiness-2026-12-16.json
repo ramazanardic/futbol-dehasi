@@ -1,0 +1,477 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "pinned_main_commit": "2fd6e51856f999063d29e88760e5bf49548d524c",
+  "generated_utc": "2026-12-16T17:04:49+00:00",
+  "forecast_fixtures": 768,
+  "verified_finished_forecast_fixtures": 652,
+  "same_record_fresh_nesine": {
+    "MS": {
+      "motor": {
+        "n": 357,
+        "isabet": 0.5042016806722689,
+        "isabet_ci": 0.051865268786045325,
+        "brier": 0.6008960681836131,
+        "logloss": 1.0024129774951565
+      },
+      "nesine": {
+        "n": 357,
+        "isabet": 0.5014005602240896,
+        "isabet_ci": 0.05186689667226176,
+        "brier": 0.6058718713002287,
+        "logloss": 1.009042903900584
+      }
+    },
+    "1.5": {
+      "motor": {
+        "n": 25,
+        "isabet": 0.64,
+        "isabet_ci": 0.18816,
+        "brier": 0.47464702248968804,
+        "logloss": 0.6728526837654022
+      },
+      "nesine": {
+        "n": 25,
+        "isabet": 0.64,
+        "isabet_ci": 0.18816,
+        "brier": 0.5171742262465802,
+        "logloss": 0.7441022525844904
+      }
+    },
+    "2.5": {
+      "motor": {
+        "n": 331,
+        "isabet": 0.5800604229607251,
+        "isabet_ci": 0.053170665385344894,
+        "brier": 0.4680074735373729,
+        "logloss": 0.6595130153194355
+      },
+      "nesine": {
+        "n": 331,
+        "isabet": 0.5800604229607251,
+        "isabet_ci": 0.053170665385344894,
+        "brier": 0.46743872856466895,
+        "logloss": 0.6581666692306258
+      }
+    },
+    "3.5": {
+      "motor": {
+        "n": 43,
+        "isabet": 0.6976744186046512,
+        "isabet_ci": 0.13727317907033926,
+        "brier": 0.40481807901231653,
+        "logloss": 0.5927804138732891
+      },
+      "nesine": {
+        "n": 43,
+        "isabet": 0.6744186046511628,
+        "isabet_ci": 0.1400607361933902,
+        "brier": 0.4006583286907705,
+        "logloss": 0.584009663339584
+      }
+    },
+    "4.5": {
+      "motor": {
+        "n": 12,
+        "isabet": 0.5,
+        "isabet_ci": 0.2829016319029166,
+        "brier": 0.615635691310493,
+        "logloss": 0.8247758568850312
+      },
+      "nesine": {
+        "n": 12,
+        "isabet": 0.5,
+        "isabet_ci": 0.2829016319029166,
+        "brier": 0.7186725540237702,
+        "logloss": 0.9925395350710895
+      }
+    },
+    "KG": {
+      "motor": {
+        "n": 56,
+        "isabet": 0.5892857142857143,
+        "isabet_ci": 0.1288531140485165,
+        "brier": 0.49303009092749595,
+        "logloss": 0.6874696283658851
+      },
+      "nesine": {
+        "n": 56,
+        "isabet": 0.5892857142857143,
+        "isabet_ci": 0.1288531140485165,
+        "brier": 0.4998499903868746,
+        "logloss": 0.6996306844546035
+      }
+    },
+    "İY": {
+      "motor": {
+        "n": 176,
+        "isabet": 0.42045454545454547,
+        "isabet_ci": 0.07292946293928863,
+        "brier": 0.6463871623647072,
+        "logloss": 1.0666119233757032
+      },
+      "nesine": {
+        "n": 176,
+        "isabet": 0.4090909090909091,
+        "isabet_ci": 0.0726390218692523,
+        "brier": 0.6511577296241912,
+        "logloss": 1.0749082780425405
+      }
+    },
+    "2Y": {
+      "motor": {
+        "n": 52,
+        "isabet": 0.4230769230769231,
+        "isabet_ci": 0.13428361483279552,
+        "brier": 0.6676308702759057,
+        "logloss": 1.1016089294713616
+      },
+      "nesine": {
+        "n": 52,
+        "isabet": 0.40384615384615385,
+        "isabet_ci": 0.1333649020055004,
+        "brier": 0.672191396766175,
+        "logloss": 1.1105500628211251
+      }
+    },
+    "İY/MS": {
+      "motor": {
+        "n": 176,
+        "isabet": 0.3125,
+        "isabet_ci": 0.06847958181093106,
+        "brier": 0.8031744154614315,
+        "logloss": 1.8754183731964877
+      },
+      "nesine": {
+        "n": 176,
+        "isabet": 0.3068181818181818,
+        "isabet_ci": 0.06813399665916653,
+        "brier": 0.8050138375269031,
+        "logloss": 1.8784067401582882
+      }
+    },
+    "İY 1.5": {
+      "motor": {
+        "n": 44,
+        "isabet": 0.7045454545454546,
+        "isabet_ci": 0.1348123191048178,
+        "brier": 0.41992573554673923,
+        "logloss": 0.6113531227964623
+      },
+      "nesine": {
+        "n": 44,
+        "isabet": 0.7045454545454546,
+        "isabet_ci": 0.1348123191048178,
+        "brier": 0.41714179500048165,
+        "logloss": 0.6087774768583344
+      }
+    },
+    "2Y 1.5": {
+      "motor": {
+        "n": 0
+      },
+      "nesine": {
+        "n": 0
+      }
+    },
+    "Ev 1.5": {
+      "motor": {
+        "n": 46,
+        "isabet": 0.717391304347826,
+        "isabet_ci": 0.130121173082601,
+        "brier": 0.41141182848894214,
+        "logloss": 0.6016095025038588
+      },
+      "nesine": {
+        "n": 46,
+        "isabet": 0.717391304347826,
+        "isabet_ci": 0.130121173082601,
+        "brier": 0.39974145578887027,
+        "logloss": 0.588082149411376
+      }
+    },
+    "Dep 1.5": {
+      "motor": {
+        "n": 28,
+        "isabet": 0.6071428571428571,
+        "isabet_ci": 0.18090052515125543,
+        "brier": 0.48071278235816584,
+        "logloss": 0.6733028097750926
+      },
+      "nesine": {
+        "n": 28,
+        "isabet": 0.6071428571428571,
+        "isabet_ci": 0.18090052515125543,
+        "brier": 0.48971010722799946,
+        "logloss": 0.6846424429134136
+      }
+    },
+    "İY KG": {
+      "motor": {
+        "n": 24,
+        "isabet": 0.875,
+        "isabet_ci": 0.1323151225924938,
+        "brier": 0.2370282555113198,
+        "logloss": 0.40639411824037674
+      },
+      "nesine": {
+        "n": 24,
+        "isabet": 0.875,
+        "isabet_ci": 0.1323151225924938,
+        "brier": 0.21366998177834584,
+        "logloss": 0.3624795111944123
+      }
+    },
+    "2Y KG": {
+      "motor": {
+        "n": 43,
+        "isabet": 0.7674418604651163,
+        "isabet_ci": 0.12627295910442818,
+        "brier": 0.36265764354485014,
+        "logloss": 0.5485258060987495
+      },
+      "nesine": {
+        "n": 43,
+        "isabet": 0.7674418604651163,
+        "isabet_ci": 0.12627295910442818,
+        "brier": 0.36331832468125375,
+        "logloss": 0.5526329899989932
+      }
+    },
+    "Gol Aralığı": {
+      "motor": {
+        "n": 40,
+        "isabet": 0.425,
+        "isabet_ci": 0.15319848236846212,
+        "brier": 0.6553553714654956,
+        "logloss": 1.1526173702100606
+      },
+      "nesine": {
+        "n": 40,
+        "isabet": 0.425,
+        "isabet_ci": 0.15319848236846212,
+        "brier": 0.6575694512404724,
+        "logloss": 1.1531258204766839
+      }
+    },
+    "En Çok Gol Yarı": {
+      "motor": {
+        "n": 40,
+        "isabet": 0.525,
+        "isabet_ci": 0.1547577946340668,
+        "brier": 0.6036607252143326,
+        "logloss": 1.0055765001634553
+      },
+      "nesine": {
+        "n": 40,
+        "isabet": 0.525,
+        "isabet_ci": 0.1547577946340668,
+        "brier": 0.599464040520995,
+        "logloss": 0.9978360656650356
+      }
+    },
+    "MS & 2.5": {
+      "motor": {
+        "n": 30,
+        "isabet": 0.43333333333333335,
+        "isabet_ci": 0.17732514600982965,
+        "brier": 0.7349205022810295,
+        "logloss": 1.6169876247342527
+      },
+      "nesine": {
+        "n": 30,
+        "isabet": 0.43333333333333335,
+        "isabet_ci": 0.17732514600982965,
+        "brier": 0.729153160114399,
+        "logloss": 1.6203567458551875
+      }
+    },
+    "MS & KG": {
+      "motor": {
+        "n": 40,
+        "isabet": 0.35,
+        "isabet_ci": 0.14781441066418388,
+        "brier": 0.809485600286056,
+        "logloss": 1.7037643434877192
+      },
+      "nesine": {
+        "n": 40,
+        "isabet": 0.275,
+        "isabet_ci": 0.1383762082151408,
+        "brier": 0.8684571639431509,
+        "logloss": 1.9913816798931425
+      }
+    },
+    "2.5 & KG": {
+      "motor": {
+        "n": 40,
+        "isabet": 0.525,
+        "isabet_ci": 0.1547577946340668,
+        "brier": 0.6225172150434014,
+        "logloss": 1.1238541501396662
+      },
+      "nesine": {
+        "n": 40,
+        "isabet": 0.525,
+        "isabet_ci": 0.1547577946340668,
+        "brier": 0.6223951143914501,
+        "logloss": 1.1295298044250408
+      }
+    },
+    "Hnd(-1)": {
+      "motor": {
+        "n": 42,
+        "isabet": 0.5,
+        "isabet_ci": 0.15121728296285006,
+        "brier": 0.6243587161307117,
+        "logloss": 1.040101743661965
+      },
+      "nesine": {
+        "n": 42,
+        "isabet": 0.5,
+        "isabet_ci": 0.15121728296285006,
+        "brier": 0.6479342052764158,
+        "logloss": 1.091778740136762
+      }
+    },
+    "Hnd(+1)": {
+      "motor": {
+        "n": 30,
+        "isabet": 0.6333333333333333,
+        "isabet_ci": 0.17244369988384506,
+        "brier": 0.5190318716230489,
+        "logloss": 0.8829285809703843
+      },
+      "nesine": {
+        "n": 30,
+        "isabet": 0.6666666666666666,
+        "isabet_ci": 0.1686899413014786,
+        "brier": 0.5214681751788601,
+        "logloss": 0.8886621063631277
+      }
+    }
+  },
+  "ms_x_binary_same_record": {
+    "n": 357,
+    "actual_draws": 99,
+    "motor": {
+      "expected_draws": 87.4871,
+      "brier": 0.1992798,
+      "logloss": 0.5877535
+    },
+    "nesine_devig": {
+      "expected_draws": 78.7267,
+      "brier": 0.2014133,
+      "logloss": 0.5957596
+    }
+  },
+  "pro_closing_pair_coverage": {
+    "Pro kaydı yok": 598,
+    "eşit pencere dışında": 103,
+    "ilk kapanış kaydı": 67,
+    "eşzamanlı araştırma kaydı": 0
+  },
+  "pro_closing_1x2": {
+    "Pro": {
+      "n": 66,
+      "isabet": 0.6060606060606061,
+      "isabet_ci": 0.11788453580118684,
+      "brier": 0.5368359453555417,
+      "logloss": 0.911943558790449
+    },
+    "Kapanış": {
+      "n": 66,
+      "isabet": 0.5303030303030303,
+      "isabet_ci": 0.12040791527158641,
+      "brier": 0.5418729654164897,
+      "logloss": 0.9232661278182027
+    },
+    "Öğrenen karışım": {
+      "n": 66,
+      "isabet": 0.5606060606060606,
+      "isabet_ci": 0.1197402137364581,
+      "brier": 0.5369099084893654,
+      "logloss": 0.9138356779623111
+    },
+    "Log-Pool karışım": {
+      "n": 66,
+      "isabet": 0.5303030303030303,
+      "isabet_ci": 0.12040791527158641,
+      "brier": 0.5410490494466637,
+      "logloss": 0.9216517981381034
+    }
+  },
+  "pro_closing_goal_families": {
+    "1.5 Üst": {
+      "Pro": {
+        "n": 0
+      },
+      "Kapanış": {
+        "n": 0
+      }
+    },
+    "2.5 Üst": {
+      "Pro": {
+        "n": 0
+      },
+      "Kapanış": {
+        "n": 0
+      }
+    },
+    "3.5 Üst": {
+      "Pro": {
+        "n": 0
+      },
+      "Kapanış": {
+        "n": 0
+      }
+    },
+    "4.5 Üst": {
+      "Pro": {
+        "n": 0
+      },
+      "Kapanış": {
+        "n": 0
+      }
+    },
+    "KG Var": {
+      "Pro": {
+        "n": 0
+      },
+      "Kapanış": {
+        "n": 0
+      }
+    },
+    "Ev 1.5 Üst": {
+      "Pro": {
+        "n": 0
+      },
+      "Kapanış": {
+        "n": 0
+      }
+    },
+    "Dep 1.5 Üst": {
+      "Pro": {
+        "n": 0
+      },
+      "Kapanış": {
+        "n": 0
+      }
+    }
+  },
+  "repository_decision_rows_by_type": {
+    "en_guvenli": 682,
+    "deger": 3,
+    "motor_deger": 3
+  },
+  "legacy_gemini_chat_filter": {
+    "status": "not_reproducibly_recorded",
+    "note": "Repository selection types are not a historical allow/reject log of the free-form Gemini filter. Missing row cannot be counted as rejection."
+  },
+  "limits": [
+    "Descriptive frozen-data diagnostics, not an independent-test claim or a rule promotion.",
+    "Nesine comparator is same-snapshot margin-adjusted, not later closing market. Engines may use related market inputs.",
+    "Kapanış/Pro coverage requires existing five-minute decision parity and 60-minute lead. No probability was regenerated.",
+    "1X2 and binary MS X scores answer different questions. No performance score for a selector without a probability forecast.",
+    "Future filter A/B must log chosen, rejected, unavailable then compare same ranked coverage without tuning on the test window."
+  ]
+}
