@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T16:58:10+00:00.
-Maç öncesi tahmin 768, doğrulanmış sonuç 652.
+Son kayıt turu (UTC) 2026-12-16T17:58:23+00:00.
+Maç öncesi tahmin 768, doğrulanmış sonuç 656.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -42,11 +42,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-0 | 67.00 | 115.00 | +71.64% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-1 | 54.00 | 86.00 | +59.26% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS 1 + 3.5 Üst | 5.39 | 8.47 | +57.14% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 3-0 | 22.30 | 33.00 | +47.98% |
 | 2026-12-16 | SC Vianense – CD Mafra | MS 1 | 2.26 | 3.33 | +47.35% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | 4-5 Gol | 4.48 | 6.54 | +45.98% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 4.5 Üst | 14.00 | 20.40 | +45.71% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-2 | 90.00 | 130.00 | +44.44% |
-| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS X + 2.5 Üst | 19.75 | 28.50 | +44.30% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 3.5 Üst | 7.77 | 11.20 | +44.14% |
+| 2026-12-16 | PSG – Mamelodi Sundowns | Skor 0-1 | 51.00 | 73.00 | +43.14% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | MS 1 + 3.5 Üst | 5.39 | 7.65 | +41.93% |
+| 2026-12-16 | PSG – Mamelodi Sundowns | MS 2 + 4.5 Alt | 24.45 | 34.00 | +39.06% |
