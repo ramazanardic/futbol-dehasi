@@ -40,10 +40,13 @@ def index_day(payload, day):
                 if stamp.date() != day or excluded(teams) or excluded(event) or any(excluded(event[k][0]) for k in ("T1", "T2")):
                     continue
                 key = fixture_key(teams)
-                if not key or any(not str(event[k]).isdigit() for k in ("Tr1", "Tr2", "Trh1", "Trh2")):
+                if not key or any(not str(event[k]).isdigit() for k in ("Tr1", "Tr2")):
                     continue
                 ft = [int(event["Tr1"]), int(event["Tr2"])]
-                ht = [int(event["Trh1"]), int(event["Trh2"])]
+                half = [event.get(k) for k in ("Trh1", "Trh2")]
+                if any(v not in (None, "") and not str(v).isdigit() for v in half):
+                    continue
+                ht = list(map(int, half)) if all(str(v).isdigit() for v in half) else None
                 status = event["Eps"]
                 if status == "FT":
                     if any(str(event.get(f"Tr{i}OR", g)) != str(g) for i, g in enumerate(ft, 1)):
@@ -62,7 +65,7 @@ def index_day(payload, day):
                         if ft[0] != ft[1] or not all(str(g).isdigit() for g in pens) or int(pens[0]) == int(pens[1]):
                             continue
                     ft = regulation
-                if any(h > f or f > 30 for h, f in zip(ht, ft)):
+                if max(ft) > 30 or (ht is not None and any(h > f for h, f in zip(ht, ft))):
                     continue
                 matches[stamp, key].append({"ft": ft, "ht": ht, "durum": "PEN" if status == "AP" else status, "kaynak": "LiveScore",
                                            "livescore_event": str(event["Eid"]), "kaynak_takimlar": teams,

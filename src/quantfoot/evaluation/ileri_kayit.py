@@ -34,6 +34,8 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 TSI = dt.timezone(dt.timedelta(hours=3))
+RESULT_WAIT_MINUTES = 90
+RESULT_LOOKBACK_DAYS = 10
 KINDS = ("meta_golge", "pro", "pro_golge", "pro_xg", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
          "nesine", "uyari", "mac_onu", "kor_pazar")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
@@ -868,6 +870,16 @@ def render(title: str, tahminler: list[dict], sonuclar: list[dict], fiyatlar: li
             lines.append(f"Son sonuç turu ({last['kayit_utc']}): {last['aranan']} arandı, {last['sonuc']} eklendi; "
                          f"{last['sonuc_eslesmedi']} bitmiş ESPN maçına eşleşmedi, "
                          f"{last['sonuc_teyitsiz']} skor teyidi yok, {last['sonuc_istek_hata']} özet erişim hatası.")
+            if last.get("ikincil_hata"):
+                lines.append(f"LiveScore erişim hatası olan günler: {', '.join(last['ikincil_hata'])}.")
+            from quantfoot.data.fixture_time import fixture_time
+
+            if (as_of := fixture_time(last.get("kayit_utc"))) is not None:
+                pending = pending_result_counts(tahminler, sonuclar, as_of)
+                lines.append(f"Son tur saatine göre açık kayıtlar: {pending['baslamadi']} başlamamış, "
+                             f"{pending['erken']} ilk {RESULT_WAIT_MINUTES} dakikada, "
+                             f"{pending['dogrulanmadi']} arama penceresinde ama doğrulanmamış, "
+                             f"{pending['pencere_disi']} arama penceresinden eski.")
     lines.append("")
     if n < SMALL_SAMPLE:
         lines += [f"> **Örneklem küçük ({n} maç).** Aşağıdaki farklar şanstan ayırt edilemeyebilir; "
@@ -1003,6 +1015,29 @@ def _kadro_section(kadro: list[dict], sonuclar: list[dict]) -> list[str]:
         lines += ["| Pazar | Maç | Log-loss farkı |", "| --- | ---: | ---: |"]
         lines += [f"| {g['pazar']} | {g['n']} | {g['fark']:+.4f} ±{g['ci']:.4f} |" for g in trial["gruplar"]]
     return lines + [""]
+
+
+def pending_result_counts(tahminler, sonuclar, as_of):
+    """Search-age buckets, not guesses about whether an unverified match finished."""
+    from quantfoot.data.fixture_time import fixture_time
+
+    missing = dict.fromkeys(("baslamadi", "erken", "dogrulanmadi", "pencere_disi"), 0)
+    predictions = prematch(tahminler)
+    verified = verified_results(sonuclar, predictions)
+    for mid, rec in predictions.items():
+        if mid in verified:
+            continue
+        ko = fixture_time(rec.get("kickoff_utc"))
+        if ko > as_of:
+            key = "baslamadi"
+        elif ko > as_of - dt.timedelta(minutes=RESULT_WAIT_MINUTES):
+            key = "erken"
+        elif ko <= as_of - dt.timedelta(days=RESULT_LOOKBACK_DAYS):
+            key = "pencere_disi"
+        else:
+            key = "dogrulanmadi"
+        missing[key] += 1
+    return missing
 
 
 def _market_section(rows: Sequence[Joined]) -> list[str]:

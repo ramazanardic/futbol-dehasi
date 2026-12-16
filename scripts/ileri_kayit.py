@@ -56,8 +56,8 @@ from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 DEFAULT_ROOT = ROOT / "data" / "ileri_kayit"
 DEFAULT_REPORTS = ROOT / "reports" / "ileri_kayit"
 UFUK_H = 12.0              # başlamasına bundan az kalan maç kaydedilir
-SONUC_BEKLE_DK = 90       # sorgu için alt sınır; sonuç için bitiş durumu ve skor kanıtı şart
-SONUC_PENCERE_G = 10       # bundan eski maç için sonuç aranmaz
+SONUC_BEKLE_DK = IK.RESULT_WAIT_MINUTES       # sorgu için alt sınır; sonuç için bitiş durumu ve skor kanıtı şart
+SONUC_PENCERE_G = IK.RESULT_LOOKBACK_DAYS       # bundan eski maç için sonuç aranmaz
 SON_UFUK_H = 24.0          # son_oranlar.json: başlamasına bundan az kalan maçlar
 STEPS = ("kaydet", "sonuc", "ozet", "sikistir")
 DEFAULT_STEPS = ("kaydet", "sonuc", "ozet")
@@ -630,26 +630,34 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
 
     rows = []
     fetched: dict[str, tuple[dict | None, dt.datetime]] = {}
+
+    def recover_secondary(fixture, kickoff):
+        mid = fixture["id"]
+        if mid not in targets:
+            return
+        date = kickoff.astimezone(IK.TSI).date()
+        if date not in secondary:
+            payload = fetch_day(date)
+            if not isinstance(payload, dict):
+                stats.setdefault("ikincil_hata", []).append(date.isoformat())
+                payload = {}
+            secondary[date] = index_day(payload, date)
+        proof = secondary[date].get(targets[mid])
+        if proof and proof["livescore_event"] not in used:
+            received = clock()
+            if received < now or received <= kickoff:
+                return
+            used.add(proof["livescore_event"])
+            rows.append({"id": mid, "kickoff_utc": fixture["kickoff_utc"],
+                         "kayit_utc": IK.iso(received), **proof})
+            stats["ikincil_sonuc"] = stats.get("ikincil_sonuc", 0) + 1
+
     for t in todo:
         kickoff = IK.utc(t["kickoff_utc"])
         ev = SI.match_event(t, events_by_kickoff.get(kickoff, []))
         if ev is None:
             stats["sonuc_eslesmedi"] += 1
-            if t["id"] in targets:
-                kickoff = IK.utc(t["kickoff_utc"])
-                date = kickoff.astimezone(IK.TSI).date()
-                if date not in secondary:
-                    payload = fetch_day(date)
-                    if not isinstance(payload, dict):
-                        stats.setdefault("ikincil_hata", []).append(date.isoformat())
-                        payload = {}
-                    secondary[date] = index_day(payload, date)
-                proof = secondary[date].get(targets[t["id"]])
-                if proof and proof["livescore_event"] not in used:
-                    used.add(proof["livescore_event"])
-                    rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"],
-                                 "kayit_utc": IK.iso(clock()), **proof})
-                    stats["ikincil_sonuc"] = stats.get("ikincil_sonuc", 0) + 1
+            recover_secondary(t, kickoff)
             continue
         eid = ev["id"]
         if str(eid) in used_espn:
@@ -664,6 +672,7 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
         observed, seen_at = fetched[eid]
         if not isinstance(observed, dict) or str(observed.get("status") or "").startswith("hata:"):
             stats["sonuc_istek_hata"] += 1
+            recover_secondary(t, kickoff)
             continue
         if (seen_at < now or seen_at <= kickoff
                 or ("kickoff_iso" in observed and fixture_time(observed["kickoff_iso"]) != kickoff)

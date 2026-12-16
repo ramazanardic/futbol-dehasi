@@ -956,3 +956,44 @@ def test_research_pairs_upcoming_fixture_when_league_evidence_arrives_later(tmp_
     comparison = performans_paneli.goal_comparison([joined], {first["id"]: saved})
     assert all(pair["Pro"]["n"] == pair["Kapan\u0131\u015f"]["n"] == 1 for pair in comparison.values())
     assert ledger.read("tahminler") == [first]
+
+
+def test_espn_summary_failure_uses_verified_secondary_result(tmp_path, monkeypatch):
+    from quantfoot.data import espn_eslestir, verified_results
+    from quantfoot.evaluation import settlement
+
+    led = IK.Ledger(tmp_path)
+    S.kaydet(led, _refs(_ref()), T0, None)
+    event = dict(Eid="77", Eps="FT", Esd=20261212200000, T1=[{"Nm": "Galatasaray"}],
+                 T2=[{"Nm": "Fenerbahce"}], Tr1="2", Tr2="1", Trh1="0", Trh2="0")
+    espn = {"id": "88", "kickoff": KO, "home_names": ["Galatasaray"], "away_names": ["Fenerbahce"]}
+    monkeypatch.setattr(espn_eslestir, "espn_day_events", lambda day: [espn])
+    monkeypatch.setattr(verified_results, "fetch_day", lambda day: {"Stages": [{"Events": [event]}]})
+    monkeypatch.setattr(settlement, "fetch_espn_result", lambda eid: None)
+    now = T0 + dt.timedelta(hours=12)
+    stats = S.sonuc(led, now, clock=lambda: now)
+    assert stats["sonuc"] == stats["sonuc_istek_hata"] == stats["ikincil_sonuc"] == 1
+    assert led.read("sonuclar")[0]["livescore_event"] == "77"
+
+
+def test_missing_result_breakdown_distinguishes_search_window(tmp_path):
+    now = T0 + dt.timedelta(days=11)
+    offsets = [dt.timedelta(minutes=-1), dt.timedelta(minutes=20), dt.timedelta(minutes=90), dt.timedelta(days=10)]
+    rows = [{"id": str(i), "kickoff_utc": IK.iso(now-offset), "kayit_utc": IK.iso(T0)}
+            for i, offset in enumerate(offsets)]
+    assert IK.pending_result_counts(rows + rows, [], now) == {
+        "baslamadi": 1, "erken": 1, "dogrulanmadi": 1, "pencere_disi": 1
+    }
+
+
+def test_secondary_full_time_does_not_require_unavailable_half_time():
+    from quantfoot.data.verified_results import index_day
+
+    event = dict(Eid="77", Eps="FT", Esd=20261212200000, T1=[{"Nm": "Galatasaray"}],
+                 T2=[{"Nm": "Fenerbahce"}], Tr1="2", Tr2="1")
+    def parse(e):
+        return index_day({"Stages": [{"Events": [e]}]}, T0.date())
+    [result] = parse(event).values()
+    assert result["ft"] == [2, 1] and result["ht"] is None
+    assert not parse({**event, "Trh1": "3", "Trh2": "1"})
+    assert not parse({**event, "Trh1": "garbage", "Trh2": "1"})
