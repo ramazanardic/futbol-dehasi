@@ -44,6 +44,15 @@ def _season_code(day: dt.date) -> str:
     return f"{s.year % 100:02}{(s.year + 1) % 100:02}"
 
 
+def legacy_archive_day(day: dt.date, observed_at: dt.datetime | None) -> dt.date:
+    """Bound date-only data by both the report day and the UTC decision day."""
+    if observed_at is None:
+        return day
+    if observed_at.tzinfo is None or observed_at.utcoffset() is None:
+        raise ValueError("Archive observation requires a timezone")
+    return min(day, observed_at.astimezone(dt.timezone.utc).date())
+
+
 def load_archive_history(data_root: Path | str = REPO_ROOT / "data", before_day: dt.date | None = None,
                          min_year: int = 2021) -> pd.DataFrame:
     """``matches.csv`` + varsa güncel ``season_XXXX/*.csv`` arşivini tek temiz tabloda birleştirir."""
@@ -365,8 +374,9 @@ def build_auto_research(
 
     root = Path(data_root)
     rfef_index = rfef_fixture_evidence.load(root, day, now) if verified_bulletin else {}
-    df = load_archive_history(root, before_day=day)
-    xg_df = load_understat_xg(root, before_day=day)
+    archive_day = legacy_archive_day(day, now)
+    df = load_archive_history(root, before_day=archive_day)
+    xg_df = load_understat_xg(root, before_day=archive_day)
     season_dt = season_start(day)
     today_iso = day.isoformat()
 

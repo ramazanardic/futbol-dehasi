@@ -20,10 +20,16 @@ def weight(previous):
     return float(np.clip(((previous.sonuc - previous.piyasa) * delta).sum() / max(1e-10, (delta**2).sum()), 0, 0.5))
 
 
+def _replay_matches(df):
+    """Keep a single copy only when the source rows agree on scores and prices."""
+    identity = ["Division", "MatchDate", "HomeTeam", "AwayTeam"]
+    return df.drop_duplicates().drop_duplicates(identity, keep=False)
+
+
 def replay():
     df = bt.load()
     df = pd.concat([df[(df.season >= 2023) & (df.season < 2026)], exchange_2627()[df.columns]], ignore_index=True)
-    df = df[(df.HTHome >= 0) & (df.HTAway >= 0)].drop_duplicates(["Division", "MatchDate", "HomeTeam", "AwayTeam"])
+    df = _replay_matches(df[(df.HTHome >= 0) & (df.HTAway >= 0)])
     df = df[~np.array([is_women_match(d, h, a) for d, h, a in zip(df.Division, df.HomeTeam, df.AwayTeam)])]
     rows = []
     for div, part in df.groupby("Division"):

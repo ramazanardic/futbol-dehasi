@@ -57,3 +57,9 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - Birden çok kaynak koduyla tanımlı liglerde aynı gün ve aynı sıradaki ev/deplasman takımları bir kez sayılır. Aynı kimlikte skorlar çelişiyorsa iki sürüm de form hesabından ayrılır; ham dosyalar korunur.
 - Otomatik araştırma arşivi tekilleştirirken ligi de anahtara alır. Skorlar aynıysa önceki kaynak sırası korunur; farklıysa son dosya sessizce kazanmaz. Farklı lig kayıtları birbirinin üzerine yazılmaz.
 - 16 Aralık depo kesitinde Endonezya 1. Lig'in 19 mükerrer satırı (1.135 → 1.116) ile Zambiya'da tek maç için iki çelişkili skor saptandı (Nkana–Green Buffaloes, 30 Ağustos 2025). Zambiya A ve B aynı kaynak eşlemesini kullandığından bu iki ayrı maç değildir. Otomatik araştırma ana arşivinde satır sayısı bu kesitte değişmedi (74.548). Farklı takım yazımlarını tahminle birleştirmedik ve damgasız eski skorların açıklanma saati varsayılmadı.
+
+## Tur 6 · tarih damgası olmayan arşiv ve kör test
+
+- Yalnız takvim günü olan arşiv satırları artık rapor günü ile karar anının UTC gününden erken olanı esas alır. Örneğin 15 Aralık 22:00 UTC'de TSİ 16 Aralık olsa bile 15 Aralık tarihli, yayımlanma saati bilinmeyen skor otomatik geçmiş sayılmaz. Kaynak gözlem zamanı kanıtlı arşiv satırları kendi `observed_utc` denetimini korur. Otomatik araştırmadaki gün bazlı xG arşivi de aynı sınırı kullanır. Bu ek kontrol, damgasız sonuçların tam açıklanma anını ispatlamaz.
+- Kör test, aynı lig/tarih/sıralı takım için aynı skor ve oran satırını bir kez kullanır. Çelişki varsa ilk satır sessizce kazanmaz, maç test girdisinden ayrılır. Gün içindeki tahminler yine o günün skorları form geçmişine girmeden hesaplanır.
+- İki hata sentetik olumsuz testte yeniden üretildi. Depo kesitinde ölçüm girdisi sayısı değişmedi: seçili zaman tekrarı 140.176 arşiv satırı, kör test 37.834 maç. Yeni doğruluk iddiası yoktur.

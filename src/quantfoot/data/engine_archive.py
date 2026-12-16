@@ -8,7 +8,7 @@ import pandas as pd
 from quantfoot.data import rfef_fixture_evidence as rfef
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_identity import fixture_similarity
-from quantfoot.data.oto_arastirma import load_archive_history
+from quantfoot.data.oto_arastirma import legacy_archive_day, load_archive_history
 
 LEAGUES = {
     "Türkiye Süper Ligi": "T1",
@@ -366,8 +366,8 @@ def _verified_sample(root, day, observed_at, spec):
 def history(root, day, observed_at=None):
     root = Path(root)
     wanted = _wanted_codes()
-    frames = [load_archive_history(root, before_day=day, min_year=2023)[FIELDS],
-              *(_verified_sample(root, day, observed_at, spec) for spec in _VERIFIED_ARCHIVES)]
+    legacy_day = legacy_archive_day(day, observed_at)
+    frames = [load_archive_history(root, before_day=legacy_day, min_year=2023)[FIELDS]]
     for name in ("maclar", "eksik_ligler_son_2_sezon"):
         path = root / "arsiv" / (name + ".csv.gz")
         if not path.exists():
@@ -389,6 +389,8 @@ def history(root, day, observed_at=None):
         q = q.assign(div=div)[["Date", "div", "Home", "Away", "HG", "AG"]]
         q.columns = FIELDS
         frames.append(q)
+    frames = [f.assign(_timed=False) for f in frames]
+    frames += [_verified_sample(root, day, observed_at, spec).assign(_timed=True) for spec in _VERIFIED_ARCHIVES]
     df = pd.concat([f for f in frames if not f.empty] or frames[:1], ignore_index=True)
     df["MatchDate"] = pd.to_datetime(df.MatchDate, errors="coerce").dt.normalize()
     for k in FIELDS[-2:]:
@@ -396,6 +398,7 @@ def history(root, day, observed_at=None):
         df = df[(df[k] >= 0) & (df[k] % 1 == 0)]
     df = df.dropna(subset=FIELDS)
     df = df[(df.MatchDate < pd.Timestamp(day)) & (df.MatchDate >= "2023-01-01")]
+    df = df[df._timed | (df.MatchDate < pd.Timestamp(legacy_day))].drop(columns=["_timed"])
     if df.empty:
         return {}
     df = df[~df.HomeTeam.map(blocked) & ~df.AwayTeam.map(blocked) & ~df.Division.map(lambda d: excluded({"league": d}))]

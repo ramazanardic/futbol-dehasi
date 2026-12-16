@@ -40,3 +40,20 @@ def test_multi_source_scores_count_a_fixture_once_and_quarantine_conflicts():
     assert combined.MatchDate.dt.day.tolist() == [1, 8, 15]
     # The source records remain available for a later source-specific review.
     assert len(groups[one]) == len(groups[two]) == 4
+
+
+def test_archive_keeps_timed_evidence_but_not_legacy_same_utc_day(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+
+    now = datetime(2026, 12, 15, 22, tzinfo=timezone.utc)
+    report_day = date(2026, 12, 16)
+    data = pd.DataFrame([
+        ("2026-12-14", "E0", "Alpha", "Beta", 1, 0),
+        ("2026-12-15", "E0", "Alpha", "Beta", 2, 0),
+    ], columns=archive.FIELDS)
+    data.to_csv(tmp_path / "matches.csv", index=False)
+    checked = pd.DataFrame([("2026-12-15", "E0", "Gamma", "Delta", 1, 0)], columns=archive.FIELDS)
+    monkeypatch.setattr(archive, "_VERIFIED_ARCHIVES", [object()])
+    monkeypatch.setattr(archive, "_verified_sample", lambda *args: checked)
+    assert list(archive.history(tmp_path, report_day, now)["E0"].FTHome) == [1, 1]
+    assert list(archive.history(tmp_path, report_day, now)["E0"].HomeTeam) == ["Alpha", "Gamma"]
