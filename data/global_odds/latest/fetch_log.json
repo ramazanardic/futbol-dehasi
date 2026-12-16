@@ -1,13 +1,13 @@
 {
- "started_utc": "2026-12-16T22:57:41+00:00",
+ "started_utc": "2026-12-16T23:27:39+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 3,
-  "smarkets_markets": 201,
-  "smarkets_contracts": 260,
-  "smarkets_markets_illiquid": 55,
+  "smarkets_events": 2,
+  "smarkets_markets": 111,
+  "smarkets_contracts": 149,
+  "smarkets_markets_illiquid": 30,
   "smarkets_references": 2,
-  "matchbook_events": 184,
+  "matchbook_events": 186,
   "matchbook_references": 0,
   "polymarket_events": 981,
   "polymarket_references": 0,
@@ -19,29 +19,32 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-14T17:00:43.941069Z",
-   "description": null,
+   "created": "2026-12-14T01:35:03.732913Z",
+   "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/bolivia-primera-division-promotion-relegation/2026/12/16/23-00/mineros-potosi-vs-academia-de-balompie-boliviano",
+   "full_slug": "/sport/football/colombia-categoria-primera-a/2026/12/17/00-30/atletico-bucaramanga-vs-santa-fe",
    "hidden": false,
-   "id": "45502220",
-   "inplay_enabled": true,
-   "modified": "2026-12-16T22:54:06.974850Z",
-   "name": "Mineros Potosi vs Academia de Balompie Boliviano",
-   "parent_id": "45502219",
+   "id": "45500750",
+   "inplay_enabled": false,
+   "modified": "2026-12-16T22:13:00.057172Z",
+   "name": "Atlético Bucaramanga vs Santa Fe",
+   "parent_id": "28935182",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "MIN vs. ACA",
-   "slug": "mineros-potosi-vs-academia-de-balompie-boliviano",
-   "special_rules": null,
-   "start_date": "2026-12-16",
-   "start_datetime": "2026-12-16T23:00:00Z",
+   "short_name": "ATL vs. SAN",
+   "slug": "atletico-bucaramanga-vs-santa-fe",
+   "special_rules": "",
+   "start_date": "2026-12-17",
+   "start_datetime": "2026-12-17T00:30:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "country_code": "BOL",
-    "country_name": "Bolivia (Plurinational State of)",
+    "capacity": 28000,
+    "city": "Colombia",
+    "country_code": "COL",
+    "country_name": "Colombia",
+    "name": "Estadio Alfonso López",
     "neutral": false
    }
   },
@@ -77,48 +80,24 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 3,
-   "CORRECT_SCORE | Correct score": 3,
-   "BTTS | Both teams to score": 3,
-   "OVER_UNDER | Over/under 0.5": 3,
-   "OVER_UNDER | Over/under 1.5": 3,
-   "OVER_UNDER | Over/under 2.5": 3,
-   "OVER_UNDER | Over/under 3.5": 3,
-   "OVER_UNDER | Over/under 4.5": 3,
-   "OVER_UNDER | Over/under 5.5": 3,
-   "OVER_UNDER | Over/under 6.5": 3,
-   "WINNER_AND_BTTS | Winner and both teams to score": 3,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 3,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 3,
-   "DOUBLE_CHANCE | Double chance": 3,
-   "WINNER_DNB | Draw No Bet": 3,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 2,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 2,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 2,
-   "HALF_FULL | Half-time/full-time": 2,
-   "SCORE_RANGE | Goal range": 2,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 2,
-   "EXACT_GOALS | Exact goals": 2,
-   "ODD_EVEN | Odd or even score": 2,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 2,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 2,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 2,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 2,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 2,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 2,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 2,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 2,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 2,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 2,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 2,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 2,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 2,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 2,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 2,
+   "WINNER_3_WAY | Full-time result": 2,
+   "CORRECT_SCORE | Correct score": 2,
+   "BTTS | Both teams to score": 2,
+   "OVER_UNDER | Over/under 0.5": 2,
+   "OVER_UNDER | Over/under 1.5": 2,
+   "OVER_UNDER | Over/under 2.5": 2,
+   "OVER_UNDER | Over/under 3.5": 2,
+   "OVER_UNDER | Over/under 4.5": 2,
+   "OVER_UNDER | Over/under 5.5": 2,
+   "OVER_UNDER | Over/under 6.5": 2,
+   "WINNER_AND_BTTS | Winner and both teams to score": 2,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 2,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 2,
+   "DOUBLE_CHANCE | Double chance": 2,
+   "WINNER_DNB | Draw No Bet": 2,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga -2.0 / Santa Fe +2.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga -1.5 / Santa Fe +1.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0": 1,
@@ -126,17 +105,41 @@
    "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga +0.5 / Santa Fe -0.5": 1,
    "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga +1.0 / Santa Fe -1.0": 1,
    "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga +1.5 / Santa Fe -1.5": 1,
+   "HALF_FULL | Half-time/full-time": 1,
    "HANDICAP_3_WAY | Handicap Atlético Bucaramanga -2.0 / Santa Fe +2.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Atlético Bucaramanga +1.0 / Santa Fe -1.0 (3-way)": 1,
    "HANDICAP_3_WAY | Handicap Atlético Bucaramanga +2.0 / Santa Fe -2.0 (3-way)": 1,
+   "SCORE_RANGE | Goal range": 1,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
+   "EXACT_GOALS | Exact goals": 1,
+   "ODD_EVEN | Odd or even score": 1,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Atlético Bucaramanga -0.5 / Santa Fe +0.5": 1,
    "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Atlético Bucaramanga +0.5 / Santa Fe -0.5": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga -2.0 / Santa Fe +2.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0 (3-way)": 1,
    "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga +1.0 / Santa Fe -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga +2.0 / Santa Fe -2.0 (3-way)": 1
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga +2.0 / Santa Fe -2.0 (3-way)": 1,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
+   "HOME_TEAM_OVER_UNDER | Atlético Bucaramanga over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Atlético Bucaramanga over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Atlético Bucaramanga over/under 2.5 goals": 1
   },
   "smarkets_contract": {
    "competitor_id": 288275,
@@ -159,8 +162,16 @@
    "510807644": {
     "bids": [
      {
+      "price": 4310,
+      "quantity": 440875
+     },
+     {
+      "price": 4237,
+      "quantity": 14755960
+     },
+     {
       "price": 4202,
-      "quantity": 3788195
+      "quantity": 499760
      },
      {
       "price": 4167,
@@ -168,29 +179,21 @@
      },
      {
       "price": 4132,
-      "quantity": 2420136
-     },
-     {
-      "price": 4065,
-      "quantity": 13957100
+      "quantity": 13600700
      }
     ],
     "offers": [
      {
-      "price": 4274,
-      "quantity": 122668
-     },
-     {
-      "price": 4348,
-      "quantity": 14842351
-     },
-     {
       "price": 4386,
-      "quantity": 1138832
+      "quantity": 14609280
      },
      {
       "price": 4425,
-      "quantity": 10169400
+      "quantity": 1793722
+     },
+     {
+      "price": 4505,
+      "quantity": 10315200
      }
     ]
    }
@@ -1007,19 +1010,19 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 30,
-   "total | Total": 16,
-   "total | 1st Half Total": 6,
-   "one_x_two | Match Odds": 2,
-   "both_to_score | Both Teams To Score": 2,
-   "correct_score | Correct Score": 2,
-   "other | Draw No Bet": 2,
-   "other | Double Chance": 2,
-   "other | Half-time Result": 2,
-   "to_qualify | To Qualify": 1
+   "handicap | Handicap": 15,
+   "total | Total": 8,
+   "total | 1st Half Total": 3,
+   "one_x_two | Match Odds": 1,
+   "both_to_score | Both Teams To Score": 1,
+   "correct_score | Correct Score": 1,
+   "to_qualify | To Qualify": 1,
+   "other | Draw No Bet": 1,
+   "other | Double Chance": 1,
+   "other | Half-time Result": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T22:58:00+00:00",
+ "finished_utc": "2026-12-16T23:27:59+00:00",
  "refresh_status": "published"
 }
