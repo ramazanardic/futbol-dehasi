@@ -858,3 +858,31 @@ def test_research_pro_league_keeps_exact_and_rejects_conflicting_codes(tmp_path)
         S.kaydet(ledger, _refs(*refs), T0, board)
         (record,) = ledger.read("tahminler")
         assert record["pro_lig"] == expected
+
+
+def test_rejected_provider_claim_reports_warning_without_blocking_verified_result():
+    good_ko, bad_ko = "2026-12-16T16:00:00Z", "2026-12-16T17:00:00Z"
+    preds = {"good": {"kickoff_utc": good_ko}, "wrong": {"kickoff_utc": bad_ko}}
+    good = {"id": "good", "kickoff_utc": good_ko, "espn_kickoff_utc": good_ko,
+            "espn_event": "123", "ft": [2, 0], "kayit_utc": "2026-12-16T19:30:00Z"}
+    bad = dict(good, id="wrong", kickoff_utc=bad_ko, ft=[0, 2])
+    expected = [{"provider": "espn_event", "event_id": "123", "rejected_id": "wrong",
+                 "reason": "provider_kickoff_mismatch", "verified_ids": ["good"]}]
+    for rows in ([good, bad], [bad, good], [bad, good, bad]):
+        warnings = []
+        assert IK.verified_results(rows, preds, identity_warnings=warnings) == {"good": good}
+        assert warnings == expected
+    warnings = []
+    assert IK.verified_results([good, dict(bad, espn_kickoff_utc=bad_ko)], preds,
+                               identity_warnings=warnings) == {}
+    assert warnings == []
+
+
+def test_mismatched_prediction_kickoff_is_reported_as_distinct_warning():
+    ko = "2026-12-16T16:00:00Z"
+    good = {"id": "good", "kickoff_utc": ko, "espn_kickoff_utc": ko,
+            "espn_event": "123", "ft": [2, 0], "kayit_utc": "2026-12-16T19:30:00Z"}
+    preds = {"good": {"kickoff_utc": ko}, "wrong": {"kickoff_utc": "2026-12-16T17:00:00Z"}}
+    warnings = []
+    assert IK.verified_results([dict(good, id="wrong"), good], preds, identity_warnings=warnings) == {"good": good}
+    assert [x["reason"] for x in warnings] == ["prediction_kickoff_mismatch"]

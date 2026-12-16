@@ -127,8 +127,17 @@ def main():
     args = parser.parse_args()
     ledger = ik.Ledger(args.ledger)
     (predictions,) = ledger.read_canonical("tahminler")
+    raw_results = ledger.read("sonuclar")
     result = audit(predictions, json.loads(args.proof.read_text(encoding="utf8")),
-                   as_of=args.as_of, results=ledger.read("sonuclar"))
+                   as_of=args.as_of, results=raw_results)
+    cutoff = _utc(args.as_of)
+    raw_forecasts = ik.prematch(row for row in ledger.read("tahminler")
+                               if (stamp := fixture_time(row.get("kayit_utc"))) is not None and stamp <= cutoff)
+    warnings = []
+    ik.verified_results((row for row in raw_results
+                         if (stamp := fixture_time(row.get("kayit_utc"))) is not None and stamp <= cutoff),
+                        raw_forecasts, identity_warnings=warnings)
+    result["rejected_identity_claims_with_verified_alternative"] = warnings
     # These are existing verified outcomes only; never move a result across IDs.
     (verified,) = ledger.read_canonical("sonuclar")
     settled = {row["id"] for row in verified if ik.result_known_at(row) is not None

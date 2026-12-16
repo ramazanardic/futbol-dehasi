@@ -518,7 +518,7 @@ def result_known_at(row, *, needs_half=False, kickoff=None):
         return None
 
 
-def verified_results(rows, predictions=None):
+def verified_results(rows, predictions=None, *, identity_warnings=None):
     """Exclude conflicting evidence regardless of input order. Keep the raw ledger intact."""
     from quantfoot.data.arsiv import espn_score_status
     from quantfoot.data.fixture_time import fixture_time
@@ -527,6 +527,13 @@ def verified_results(rows, predictions=None):
     valid, blocked = {}, set()
     ft_seen = {}
     events = defaultdict(set)
+    rejected = set()
+
+    def note_rejection(row, reason):
+        if identity_warnings is not None:
+            for provider in ("espn_event", "livescore_event"):
+                if row.get(provider):
+                    rejected.add((provider, str(row[provider]), row["id"], reason))
 
     def score(v):
         return isinstance(v, (tuple, list)) and len(v) == 2 and all(type(g) is int and 0 <= g <= 30 for g in v)
@@ -553,9 +560,11 @@ def verified_results(rows, predictions=None):
         try:
             ko = utc(row["kickoff_utc"])
             if "espn_kickoff_utc" in row and fixture_time(row["espn_kickoff_utc"]) != ko:
+                note_rejection(row, "provider_kickoff_mismatch")
                 continue
             predicted = (predictions or {}).get(mid)
             if predicted is not None and ko != utc(predicted["kickoff_utc"]):
+                note_rejection(row, "prediction_kickoff_mismatch")
                 continue
         except (ValueError, KeyError, TypeError):
             continue
@@ -584,6 +593,12 @@ def verified_results(rows, predictions=None):
         if first_ft is not None and first_ft != result_known_at(row):
             row = {**row, "ft_seen_utc": first_ft.isoformat()}
         clean[mid] = row
+    if identity_warnings is not None:
+        for provider, event_id, rejected_id, reason in sorted(rejected):
+            kept_ids = sorted((events[provider, event_id] & clean.keys()) - {rejected_id})
+            if kept_ids:
+                identity_warnings.append({"provider": provider, "event_id": event_id, "rejected_id": rejected_id,
+                                          "reason": reason, "verified_ids": kept_ids})
     return clean
 
 
