@@ -1,50 +1,50 @@
 {
- "started_utc": "2026-12-16T14:11:16+00:00",
+ "started_utc": "2026-12-16T14:41:16+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 54,
-  "smarkets_markets": 4423,
-  "smarkets_contracts": 5106,
-  "smarkets_markets_illiquid": 1013,
-  "smarkets_references": 44,
-  "matchbook_events": 177,
-  "matchbook_references": 41,
+  "smarkets_events": 52,
+  "smarkets_markets": 4157,
+  "smarkets_contracts": 4811,
+  "smarkets_markets_illiquid": 961,
+  "smarkets_references": 43,
+  "matchbook_events": 179,
+  "matchbook_references": 38,
   "polymarket_events": 1008,
   "polymarket_references": 0,
-  "references_total": 329,
-  "usable_refreshed": 85
+  "references_total": 330,
+  "usable_refreshed": 81
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-11T15:17:51.008454Z",
+   "created": "2026-12-12T14:45:08.036238Z",
    "description": null,
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/saudi-arabia-pro-league/2026/12/16/14-30/al-fateh-al-hasa-vs-al-kholood-club",
+   "full_slug": "/sport/football/saudi-arabia-pro-league/2026/12/16/14-45/al-shabab-riyadh-vs-neom-sc",
    "hidden": false,
-   "id": "45497086",
+   "id": "45498795",
    "inplay_enabled": true,
-   "modified": "2026-12-16T13:48:11.013065Z",
-   "name": "Al-Fateh Al-Hasa vs Al-Kholood Club",
+   "modified": "2026-12-16T14:40:56.549522Z",
+   "name": "Al-Shabab Riyadh vs Neom SC",
    "parent_id": "25349331",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ALF vs. ALK",
-   "slug": "al-fateh-al-hasa-vs-al-kholood-club",
+   "short_name": "ALS vs. NEO",
+   "slug": "al-shabab-riyadh-vs-neom-sc",
    "special_rules": null,
    "start_date": "2026-12-16",
-   "start_datetime": "2026-12-16T14:30:00Z",
+   "start_datetime": "2026-12-16T14:45:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 23000,
+    "capacity": 75000,
     "city": "Saudi Arabia",
     "country_code": "SAU",
     "country_name": "Saudi Arabia",
-    "name": "Prince Abdullah al-Faisal Stadium",
+    "name": "King Fahd International Stadium",
     "neutral": false
    }
   },
@@ -80,49 +80,49 @@
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 53,
-   "CORRECT_SCORE | Correct score": 53,
-   "BTTS | Both teams to score": 53,
-   "OVER_UNDER | Over/under 0.5": 53,
-   "OVER_UNDER | Over/under 1.5": 53,
-   "OVER_UNDER | Over/under 2.5": 53,
-   "OVER_UNDER | Over/under 3.5": 53,
-   "OVER_UNDER | Over/under 4.5": 53,
-   "OVER_UNDER | Over/under 5.5": 53,
-   "OVER_UNDER | Over/under 6.5": 53,
-   "WINNER_AND_BTTS | Winner and both teams to score": 53,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 53,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 53,
-   "DOUBLE_CHANCE | Double chance": 53,
-   "WINNER_DNB | Draw No Bet": 53,
-   "SCORE_RANGE | Goal range": 52,
-   "EXACT_GOALS | Exact goals": 52,
-   "ODD_EVEN | Odd or even score": 52,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 45,
-   "HALF_FULL | Half-time/full-time": 41,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 41,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 41,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 41,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 41,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 41,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 41,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 41,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 41,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 41,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 41,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 41,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 41,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 40,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 36,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 36,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 36,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 36,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 36,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 36,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 36,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 35,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 30,
+   "WINNER_3_WAY | Full-time result": 51,
+   "CORRECT_SCORE | Correct score": 51,
+   "BTTS | Both teams to score": 51,
+   "OVER_UNDER | Over/under 0.5": 51,
+   "OVER_UNDER | Over/under 1.5": 51,
+   "OVER_UNDER | Over/under 2.5": 51,
+   "OVER_UNDER | Over/under 3.5": 51,
+   "OVER_UNDER | Over/under 4.5": 51,
+   "OVER_UNDER | Over/under 5.5": 51,
+   "OVER_UNDER | Over/under 6.5": 51,
+   "WINNER_AND_BTTS | Winner and both teams to score": 51,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 51,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 51,
+   "DOUBLE_CHANCE | Double chance": 51,
+   "WINNER_DNB | Draw No Bet": 51,
+   "SCORE_RANGE | Goal range": 49,
+   "EXACT_GOALS | Exact goals": 49,
+   "ODD_EVEN | Odd or even score": 49,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 42,
+   "HALF_FULL | Half-time/full-time": 38,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 38,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 38,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 38,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 38,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 38,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 38,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 38,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 38,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 38,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 38,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 38,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 38,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 36,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 33,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 33,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 33,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 33,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 33,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 33,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 33,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 32,
    "TO_QUALIFY | To qualify": 28,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 28,
    "METHOD_OF_QUALIFICATION | Method of qualification": 14,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 13,
    "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 13,
@@ -138,8 +138,8 @@
    "FIRST_GOALSCORER | First goalscorer": 10,
    "LAST_GOALSCORER | Last goalscorer": 10,
    "CORNERS_OVER_UNDER | Over/under 9.5 corners": 9,
-   "CORNERS_WINNER_THREE_WAY | Most corners": 9,
-   "CORNER_RANGE | Total corners in range": 9
+   "CORNER_RANGE | Total corners in range": 9,
+   "GAME_TO_GO_OVERTIME | Will there be Extra Time": 8
   },
   "smarkets_contract": {
    "competitor_id": 203162,
@@ -162,8 +162,12 @@
    "481609156": {
     "bids": [
      {
+      "price": 4902,
+      "quantity": 10199918
+     },
+     {
       "price": 4854,
-      "quantity": 13879701
+      "quantity": 21637929
      },
      {
       "price": 4808,
@@ -171,17 +175,13 @@
      },
      {
       "price": 4717,
-      "quantity": 9373800
+      "quantity": 14622000
      }
     ],
     "offers": [
      {
-      "price": 4902,
-      "quantity": 222154
-     },
-     {
       "price": 4950,
-      "quantity": 491151
+      "quantity": 698713
      },
      {
       "price": 5000,
@@ -194,6 +194,10 @@
      {
       "price": 5076,
       "quantity": 1970055
+     },
+     {
+      "price": 5102,
+      "quantity": 12095500
      }
     ]
    }
@@ -1010,26 +1014,27 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 617,
-   "total | Total": 327,
-   "total | 1st Half Total": 123,
-   "one_x_two | Match Odds": 41,
-   "both_to_score | Both Teams To Score": 41,
-   "correct_score | Correct Score": 41,
-   "other | Double Chance": 41,
-   "other | Draw No Bet": 41,
-   "other | Half-time Result": 33,
+   "handicap | Handicap": 574,
+   "total | Total": 304,
+   "total | 1st Half Total": 114,
+   "one_x_two | Match Odds": 38,
+   "both_to_score | Both Teams To Score": 38,
+   "correct_score | Correct Score": 38,
+   "other | Double Chance": 38,
+   "other | Draw No Bet": 38,
+   "other | Half-time Result": 30,
    "other | Match Result and Total Goals": 22,
    "half_time_full_time | Half Time/Full Time": 17,
-   "to_qualify | To Qualify": 16,
+   "to_qualify | To Qualify": 15,
    "other | Odd or Even Total": 11,
    "other | Match Result and Both Teams To Score": 11,
    "total | Away Team Total Goals": 9,
    "total | Home Team Total Goals": 9,
-   "other | Half Time Result": 8
+   "other | Half Time Result": 8,
+   "to_qualify | To Lift The Cup": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T14:11:45+00:00",
+ "finished_utc": "2026-12-16T14:41:46+00:00",
  "refresh_status": "published"
 }
