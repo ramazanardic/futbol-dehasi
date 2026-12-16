@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-15T23:53:50+00:00.
+Son kayıt turu (UTC) 2026-12-16T00:11:22+00:00.
 Maç öncesi tahmin 714, doğrulanmış sonuç 641.
 
 ## Aynı maçlarda 1X2 kör testi
@@ -26,9 +26,9 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 6.51 | -3.98% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 1 | 2.49 | 2.56 | +2.81% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | Hnd(-2) 2 | 1.65 | 1.61 | -2.42% |
-| 2026-12-16 | América de Cali – Once Caldas | KG Var | 1.73 | 1.77 | +2.31% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | KG Var | 1.78 | 1.74 | -2.25% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | 2Y KG Var | 3.32 | 3.25 | -2.11% |
 | 2026-12-16 | Persija Jakarta – Madura United FC | MS X | 4.84 | 4.74 | -2.07% |
-| 2026-12-16 | América de Cali – Once Caldas | 2.5 Üst | 1.98 | 2.02 | +2.02% |
-| 2026-12-16 | América de Cali – Once Caldas | Dep 0.5 Alt | 1.98 | 1.94 | -2.02% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Alt | 1.58 | 1.61 | +1.90% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Üst | 1.62 | 1.59 | -1.85% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 1 | 1.36 | 1.38 | +1.47% |
