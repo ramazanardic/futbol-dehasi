@@ -12,7 +12,8 @@
     "recorded_at": "2026-12-16T09:56:32.857084+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7700388",
@@ -27,7 +28,8 @@
     "recorded_at": "2026-12-16T09:56:32.857084+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7700390",
@@ -42,7 +44,8 @@
     "recorded_at": "2026-12-16T09:56:32.857084+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7704761",
@@ -57,7 +60,8 @@
     "recorded_at": "2026-12-16T09:56:32.857084+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7818007",
