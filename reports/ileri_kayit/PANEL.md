@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T11:57:45+00:00.
-Maç öncesi tahmin 761, doğrulanmış sonuç 645.
+Son kayıt turu (UTC) 2026-12-16T12:42:44+00:00.
+Maç öncesi tahmin 762, doğrulanmış sonuç 645.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -23,12 +23,12 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-0 | 67.00 | 115.00 | +71.64% |
-| 2026-12-16 | SC Vianense – CD Mafra | MS 1 | 2.26 | 3.64 | +61.06% |
+| 2026-12-16 | SC Vianense – CD Mafra | MS 1 | 2.26 | 3.80 | +68.14% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-1 | 54.00 | 86.00 | +59.26% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 3-0 | 22.30 | 33.00 | +47.98% |
+| 2026-12-16 | SC Vianense – CD Mafra | 2Y 1 | 2.55 | 3.77 | +47.84% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 4.5 Üst | 14.00 | 20.40 | +45.71% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-2 | 90.00 | 130.00 | +44.44% |
 | 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 3.5 Üst | 7.77 | 11.20 | +44.14% |
-| 2026-12-16 | SC Vianense – CD Mafra | 2Y 1 | 2.55 | 3.65 | +43.14% |
-| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 0-4 | 94.00 | 59.00 | -37.23% |
-| 2026-12-16 | SC Vianense – CD Mafra | Hnd(+1) 2 | 4.30 | 2.71 | -36.98% |
+| 2026-12-16 | SC Vianense – CD Mafra | Hnd(+1) 2 | 4.30 | 2.58 | -40.00% |
+| 2026-12-16 | El-Masry – Ghazl Al-Mehalla | 6+ Gol | 24.85 | 34.50 | +38.83% |
