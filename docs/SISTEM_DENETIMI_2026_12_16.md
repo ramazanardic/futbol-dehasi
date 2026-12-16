@@ -208,3 +208,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - İleri kayıt yeni maçlarda standart Pro'ya ayrı `pro_lig` kanıtı verir. Aynı tam başlama saati ve sıralı iki takım kimliğine uymayan kaynak, grup içinde kalsa bile kod veremez. İki kabul edilebilir kod çelişirse sonuç boş kalır. Kupa, play-off ve benzeri ayrı yarışma etiketi, lig arşivine işaret etse de standart Pro eğitim kodu sayılmaz.
 - Eski `lig` alanı, İlk Motor'un arşiv kuralları, Kapanış/Yarı girişleri ve seçimler değişmez. Yeni Pro kaydı eski defterdeki açık kupa etiketini normal lig olarak kullanmaz; eski satırlar yeniden yazılmaz.
 - İskoçya Lig Kupası bağlamından SC0 gelmesi, on dakika farklı başlama saatinden T1 gelmesi ve aynı maç için E0/T1 çatışması ağsız testlerle sınandı. Sınırlı eski arşiv kontrolünde 762 tekil maç önü satırında aynı anda lig kodu ve işaretlenen ayrı yarışma etiketi bulunmadı; canlı bir yanlış tahmin belgelenmiş değildir.
+
+### Tur 32 — Standart Pro eğitiminde tek maç, tek skor
+
+- Sezon dosyası içinde tarih ve tam sıralı takım çiftine göre tekrarlar tekilleştirilir. Aynı maçın geçmiş skorları çelişirse maç eğitimden çıkarılır; eksi skor ve karar günü/gelecek tarih kabul edilmez. Eşleşme için takım adı benzerliği kullanılmaz. Ham arşiv ve önceki tahminler değiştirilmez.
+- Skor uzlaşıyorsa, yalnız birlikte gözlenen, sonlu ve negatif olmayan bir xG çifti taşınır. Farklı geçerli değerler çelişiyorsa xG kaldırılır, skor korunur. İki ayrı eksik kayıttan yeni xG çifti kurulmaz.
+- Sabit `ab7d4cc` örneğinde 22 sezon dosyasının 3.280 geçmiş eğitim maçı bu denetim öncesi ve sonrasında birebir aynı. Bu dosyalarda skor çelişkisi veya tekrar bulunmadı; etkiler sentetik olumsuz testlerde doğrulandı. İlk normal ileri kayıt 13:42:35 UTC: 39 gelecek maç, 38 standart lig kodu eksik, 1 önceki Pro kaydı, sıfır yeni Pro/eşzamanlı Kapanış ve 39 fiyat satırı.

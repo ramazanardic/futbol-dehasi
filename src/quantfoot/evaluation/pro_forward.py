@@ -15,19 +15,42 @@ from quantfoot.evaluation import ileri_kayit as ik
 from quantfoot.models.xg_dixon_coles import MatchObservation
 
 
+def _expected_goals(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) and number >= 0 else None
+
+
 def history(path, before):
-    matches = []
+    """One previous score per exact date and ordered team pair in this league CSV."""
+    by_match = defaultdict(set)
     with path.open(encoding="utf-8-sig", errors="replace", newline="") as file:
         for row in csv.DictReader(file):
             try:
                 day = dt.datetime.strptime(row["Date"], "%d/%m/%Y").date()
-                if day >= before:
+                home, away = row["HomeTeam"].strip(), row["AwayTeam"].strip()
+                hg, ag = int(row["FTHG"]), int(row["FTAG"])
+                if day >= before or not home or not away or home == away or min(hg, ag) < 0:
                     continue
-                matches.append(MatchObservation(row["HomeTeam"], row["AwayTeam"], int(row["FTHG"]),
-                                                int(row["FTAG"]), day, float(row["HxG"]) if row.get("HxG") else None,
-                                                float(row["AxG"]) if row.get("AxG") else None))
-            except (KeyError, ValueError, TypeError):
+            except (AttributeError, KeyError, ValueError, TypeError):
                 continue
+            by_match[day, home, away].add((hg, ag, _expected_goals(row.get("HxG")), _expected_goals(row.get("AxG"))))
+
+    matches = []
+    for (day, home, away), rows in by_match.items():
+        scores = {(hg, ag) for hg, ag, _, _ in rows}
+        if len(scores) != 1:
+            continue
+        (hg, ag), = scores
+        pairs = {(hx, ax) for _, _, hx, ax in rows if hx is not None and ax is not None}
+        hx, ax = None, None
+        if len(pairs) == 1:
+            (x, y), = pairs
+            if all((h is None or h == x) and (a is None or a == y) for _, _, h, a in rows):
+                hx, ax = x, y  # never assemble a pair from separate partial rows
+        matches.append(MatchObservation(home, away, hg, ag, day, hx, ax))
     return matches
 
 

@@ -149,3 +149,37 @@ def test_pro_does_not_train_on_context_only_or_legacy_cup_codes(tmp_path, monkey
     assert pro.record(ledger, root, NOW, lambda: NOW, "revision", diagnostics=diagnostics) == 1
     assert diagnostics["lig_kodu_yok"] == 2
     assert [r["id"] for r in ledger.read("pro")] == ["fixture"]
+
+
+def test_history_collapses_identical_matches_and_excludes_score_conflicts(tmp_path):
+    path = tmp_path / "season.csv"
+    path.write_text(
+        "Date,HomeTeam,AwayTeam,FTHG,FTAG,HxG,AxG\n"
+        "02/12/2026,Atlas,Valley,0,0,,\n"
+        "02/12/2026,Atlas,Valley,1,0,,\n"
+        "01/12/2026,North City,South Town,2,1,,\n"
+        "01/12/2026,North City,South Town,2,1,1.2,0.6\n"
+        "01/12/2026,North City,South Town,2,1,1.2,0.6\n"
+        "03/12/2026,South Town,North City,1,2,,\n"
+        "04/12/2026,South Town,North City,-1,2,,\n"
+        "12/12/2026,North City,South Town,9,0,7,0\n",
+        encoding="utf-8",
+    )
+    matches = pro.history(path, NOW.date())
+    assert [(m.home, m.away, m.home_goals, m.away_goals) for m in matches] == [
+        ("North City", "South Town", 2, 1), ("South Town", "North City", 1, 2)]
+    assert (matches[0].home_xg, matches[0].away_xg) == (1.2, .6)
+
+
+def test_history_drops_only_conflicting_or_invalid_xg_not_verified_score(tmp_path):
+    path = tmp_path / "season.csv"
+    path.write_text(
+        "Date,HomeTeam,AwayTeam,FTHG,FTAG,HxG,AxG\n"
+        "01/12/2026,Atlas,Valley,0,0,1.2,0.8\n"
+        "01/12/2026,Atlas,Valley,0,0,1.4,0.8\n"
+        "02/12/2026,Valley,Atlas,1,0,inf,0.8\n",
+        encoding="utf-8",
+    )
+    matches = pro.history(path, NOW.date())
+    assert [(m.home_goals, m.away_goals) for m in matches] == [(0, 0), (1, 0)]
+    assert all(m.home_xg is None and m.away_xg is None for m in matches)
