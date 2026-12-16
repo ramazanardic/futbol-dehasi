@@ -26,3 +26,7 @@ WEB_RESEARCH_AF = True
 # Ücretsiz kaynaklardan (FPL / API-Football / ESPN ilk 11) sakat-kadro verisinin rapora notu. P/oran/eşik değişmez.
 # QF_FREE_ABSENCES=0 ile kapanır. 18–28 Kas ölçümü olasılığa katınca kazanç göstermedi; bu yüzden yalnız not.
 FREE_ABSENCES_ENABLED = True
+
+# Veri başlangıcı (sistem şartnamesi Faz 2): bu tarihten önceki maç satırları ve başlangıç yılı bundan önce olan sezon
+# satırları depoda tutulmaz ve yükleyiciler tarafından da kullanılmaz (bkz. quantfoot.data.veri_kesimi).
+VERI_BASLANGIC = "2020-01-01"

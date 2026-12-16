@@ -11,6 +11,8 @@ import numpy as np
 import pandas as pd
 import requests
 
+from quantfoot.data.veri_kesimi import min_tarih
+
 MATCHES_URL = "https://huggingface.co/datasets/xgabora/club-football-match-data/resolve/main/Matches.csv"
 TIPSAUDIT_URL = "https://huggingface.co/datasets/tipsaudit/football-predictions-closing-odds-margins/resolve/main/tipsaudit-predictions.csv"
 
@@ -100,8 +102,7 @@ def load_season_history_overrides(
         merged = merge_match_history(merged, nxt)
     if league_set is not None:
         merged = merged[merged["Division"].isin(league_set)]
-    if min_date is not None:
-        merged = merged[merged["MatchDate"] >= pd.Timestamp(min_date)]
+    merged = merged[merged["MatchDate"] >= pd.Timestamp(min_tarih(min_date))]
     return merged.reset_index(drop=True)
 
 
@@ -130,8 +131,8 @@ def load_matches(
         league_set = set(leagues)
         df = df[df["Division"].isin(league_set)]
 
-    if min_date is not None:
-        df = df[df["MatchDate"] >= pd.Timestamp(min_date)]
+    # Veri başlangıcı (2020-01-01) öncesi hiçbir zaman kullanılmaz; yeniden indirilen tam arşiv de kesilir.
+    df = df[df["MatchDate"] >= pd.Timestamp(min_tarih(min_date))]
 
     df["y"] = df["FTResult"].map(_RESULT_MAP)
     df = df.dropna(subset=["y"]).copy()

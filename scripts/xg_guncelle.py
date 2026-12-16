@@ -1,7 +1,7 @@
 """Understat'tan ücretsiz maç xG'sini çek -> data/xg/understat_maclar.csv.gz (bkz. quantfoot.data.xg_arsiv).
 
     python scripts/xg_guncelle.py                    # bu sezon + geçen sezon (günlük güncelleme)
-    python scripts/xg_guncelle.py --hepsi            # 2014/15'ten bugüne tüm sezonlar (ilk kurulum, ~80 istek)
+    python scripts/xg_guncelle.py --hepsi            # 2020/21'den bugüne tüm sezonlar (veri başlangıcı)
     python scripts/xg_guncelle.py --sezon 2023 2024 --lig EPL RFPL
     python scripts/xg_guncelle.py --arsiv --sezon        # yalnız worldfootballR arşivi (Understat kapalıyken)
 

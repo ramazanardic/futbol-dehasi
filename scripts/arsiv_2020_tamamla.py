@@ -425,6 +425,14 @@ def _load_intl_dedupe_keys(intl_path: Path) -> set[tuple]:
     return seen
 
 
+def _metin(value: object) -> str:
+    """Boş/NaN/None hücre -> ""; diğerleri kırpılmış metin."""
+    if value is None or (isinstance(value, float) and value != value):
+        return ""
+    text = str(value).strip()
+    return "" if text.casefold() in {"nan", "none", "null", "<na>"} else text
+
+
 def download_and_parse_schochastics(
     *,
     cache_path: Path | None = None,
@@ -448,9 +456,8 @@ def download_and_parse_schochastics(
         except ValueError:
             rejected += 1
             continue
-        comp = str(rec.competition or "").strip()
-        home = str(rec.home or "").strip()
-        away = str(rec.away or "").strip()
+        # NaN "or" ile boşa düşmez (NaN doğru-değerlidir): str(NaN) "nan" takım adı üretiyordu (2.710 satır).
+        comp, home, away = (_metin(v) for v in (rec.competition, rec.home, rec.away))
         ft = _parse_score(rec.gh, rec.ga)
         if not comp or not home or not away or home.casefold() == away.casefold() or ft is None:
             rejected += 1
