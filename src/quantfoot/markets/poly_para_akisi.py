@@ -311,6 +311,10 @@ def parse_gamma_events(
     return out
 
 
+class RadarSourceError(RuntimeError):
+    """The upstream radar snapshot could not be collected safely."""
+
+
 def fetch_polymarket_soccer(
     limit: int = 100,
     max_pages: int = 4,
@@ -335,9 +339,11 @@ def fetch_polymarket_soccer(
             resp = sess.get(GAMMA_EVENTS_URL, params=params, headers=GAMMA_HEADERS, timeout=timeout)
             resp.raise_for_status()
             batch = resp.json()
-        except Exception:
-            break
-        if not isinstance(batch, list) or not batch:
+        except (requests.RequestException, ValueError):
+            raise RadarSourceError(f"Polymarket: kaynak hatasi (sayfa {page + 1}).") from None
+        if not isinstance(batch, list):
+            raise RadarSourceError(f"Polymarket: kaynak hatasi (sayfa {page + 1}, gecersiz yanit).")
+        if not batch:
             break
         raw_events.extend(batch)
         if len(batch) < limit:

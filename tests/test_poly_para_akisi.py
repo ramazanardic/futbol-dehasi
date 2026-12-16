@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import importlib.util
+from pathlib import Path
 
 from quantfoot.markets.poly_para_akisi import (
     classify_market_family,
@@ -409,3 +411,56 @@ def test_radar_only_calls_fresh_earlier_quotes_instant_movement():
         alerts, _ = detect_money_flow(current, state, now=now)
         assert len(alerts) == 1
         assert alerts[0]["comparison_minutes"] == minutes
+
+
+def _radar_cli():
+    spec = importlib.util.spec_from_file_location("poly_radar_cli_test", Path(__file__).resolve().parents[1] / "scripts" / "poly_para_akisi.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_cli_distinguishes_polymarket_outage_from_empty_feed(monkeypatch, capsys, tmp_path):
+    import sys
+    from types import SimpleNamespace
+
+    import requests
+
+    cli = _radar_cli()
+
+    monkeypatch.setattr(sys, "argv", ["poly_para_akisi.py", "--kalshi-kapali"])
+    monkeypatch.setattr(cli, "STATE_PATH", tmp_path / "state.json")
+    cli.STATE_PATH.write_text("{}", encoding="utf-8")
+    responses = iter([requests.ConnectionError("network unavailable"), []])
+
+    def get(*args, **kwargs):
+        payload = next(responses)
+        if isinstance(payload, Exception):
+            raise payload
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: payload)
+
+    monkeypatch.setattr(requests, "Session", lambda: SimpleNamespace(get=get))
+    rc = cli.main()
+    assert rc != 0
+    assert "kaynak hatasi" in capsys.readouterr().out.lower()
+    assert cli.main() == 0
+    assert "pazari bulunamadi" in capsys.readouterr().out
+    assert cli.STATE_PATH.read_text(encoding="utf-8") == "{}"
+
+
+def test_telegram_counts_acknowledged_chunks_not_http_status(monkeypatch):
+    from types import SimpleNamespace
+
+    cli = _radar_cli()
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "offline-test")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "offline-test")
+    monkeypatch.setattr(cli, "split_telegram_chunks", lambda text: ["a", "b", "c"])
+    results = iter([(True, True), (True, False), (False, True)])
+
+    def post(*args, **kwargs):
+        http_ok, api_ok = next(results)
+        return SimpleNamespace(ok=http_ok, json=lambda: {"ok": api_ok})
+
+    monkeypatch.setattr(cli.requests, "post", post)
+    assert cli._send_telegram("test") == (1, 3)

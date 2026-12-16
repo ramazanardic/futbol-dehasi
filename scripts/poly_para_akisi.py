@@ -11,6 +11,7 @@ from pathlib import Path
 import requests
 
 from quantfoot.markets.poly_para_akisi import (
+    RadarSourceError,
     detect_money_flow,
     enrich_with_kalshi,
     fetch_kalshi_for_radar,
@@ -27,23 +28,27 @@ LATEST_PATH = ROOT / "data" / "poly_radar" / "latest.json"
 CLV_PATH = ROOT / "data" / "poly_radar" / "clv_ledger.json"
 
 
-def _send_telegram(text: str) -> bool:
+def _send_telegram(text: str) -> tuple[int, int]:
+    chunks = split_telegram_chunks(text)
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
-        return False
-    ok_all = True
-    for chunk in split_telegram_chunks(text):
+        return 0, len(chunks)
+    accepted = 0
+    for chunk in chunks:
         try:
             r = requests.post(
                 f"https://api.telegram.org/bot{token}/sendMessage",
                 json={"chat_id": chat_id, "text": chunk, "disable_web_page_preview": True},
                 timeout=15,
             )
-            ok_all = ok_all and r.ok
-        except Exception:
-            ok_all = False
-    return ok_all
+            if r.ok:
+                payload = r.json()
+                if isinstance(payload, dict) and payload.get("ok") is True:
+                    accepted += 1
+        except (requests.RequestException, ValueError):
+            continue
+    return accepted, len(chunks)
 
 
 def main() -> int:
@@ -59,10 +64,14 @@ def main() -> int:
     ap.add_argument("--kuru", action="store_true", help="Dosya yazma ve Telegram gönderme, yalnız ekrana bas")
     args = ap.parse_args()
 
-    markets = fetch_polymarket_soccer(
-        min_volume_24h=args.min_vol,
-        match_window_hours=args.pencere_saat,
-    )
+    try:
+        markets = fetch_polymarket_soccer(
+            min_volume_24h=args.min_vol,
+            match_window_hours=args.pencere_saat,
+        )
+    except RadarSourceError as exc:
+        print(f"{exc} Onceki kayit korunuyor.")
+        return 1
     if not markets:
         print("Polymarket: Esikleri karsilayan dogrulanmis mac pazari bulunamadi; onceki kayit korunuyor.")
         return 0
@@ -115,8 +124,10 @@ def main() -> int:
         encoding="utf-8",
     )
     if args.telegram and msg:
-        sent = _send_telegram(msg)
-        print(f"Telegram gonderildi: {sent}")
+        accepted, total = _send_telegram(msg)
+        print(f"Telegram API kabul etti: {accepted}/{total} parca.")
+        if accepted < total:
+            print("::warning::Telegram bildirimi eksik veya kabul edilmedi.")
     return 0
 
 

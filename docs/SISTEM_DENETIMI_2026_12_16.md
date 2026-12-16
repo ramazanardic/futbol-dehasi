@@ -40,3 +40,9 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 
 - Örneklem değişmedi: skor ölçümü 18.381, Yarı Motoru 41.995 maç. İki JSON raporu da canlı KG katsayısının kullanılmadığını açıkça kaydediyor.
 - Fiyatlı skor tablosunun log-loss değeri 2,8687 → 2,8688. Yarı Motoru, İY/MS ölçümünde bağımsız referansa karşı 1,88256 ve 1,88438 log-loss verdi (düşük daha iyi). Bu fark geçmiş örnekleme aittir; canlı performans veya kârlılık kanıtı değildir.
+
+## Tur 3 · radar ve bildirim görünürlüğü
+
+- Polymarket kaynak istek hatası, geçersiz cevap ve başarıyla gelen boş veri artık aynı sonuç değil. Bir sayfa okunamadığında tarama eksik veriyi tam saymaz, önceki kaydı korur ve Actions hata gösterir. Başarılı taramada uygun pazar çıkmazsa önceki kayıt yine korunur, koşu hata sayılmaz.
+- Telegram'da HTTP başarısı tek başına kabul sayılmaz. Radar, API'nin kabul ettiği parça sayısını toplamla birlikte yazar ve eksik kabulü Actions uyarısına dönüştürür. Bu, telefona teslim veya okunma garantisi değildir. Tekrar gönderim, alarm eşikleri, karar mantığı ve zamanlama değişmedi.
+- Kalshi kaynak durumunun ayrıca izlenmesi açık; bu tur Polymarket kaynağını kapsıyor.
