@@ -14,8 +14,8 @@ Kayıtlı maç: 770, sonucu doğrulanan: 657, sonuç bekleyen ya da doğrulanama
 LiveScore üzerinden doğrulanan sonuç: 362.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 12.
 İlk yarı skoru doğrulanan: 657/657 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 149; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-16T18:57:59+00:00): 86 arandı, 1 eklendi; 85 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Çalışma: 150; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-16T19:28:51+00:00): 86 arandı, 0 eklendi; 86 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -85,7 +85,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 683 | 589 | 297 | 1.73 | -123.72 | −%21.0 ±6.9 | −%18.39 ±0.51 (n 597) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 683 | 589 | 297 | 1.73 | -123.72 | −%21.0 ±6.9 | −%18.41 ±0.50 (n 599) |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 0 | 0 | - | +0.00 | - | - (n 0) |
 
@@ -96,7 +96,7 @@ Aynı seçim farklı türlerde yer alabilir. Satırlar toplanmaz. İsabet ve ROI
 | Tür | Sonuçlanan | İsabet | ROI | CLV sayısı | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | %33.3 | −%31.7 | 1 | −%29.50 |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 89 | %23.6 | −%38.6 | 102 | −%21.00 |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 89 | %23.6 | −%38.6 | 103 | −%20.93 |
 | Motor değerli seçimi (≥ %3 avantaj) | 3 | %33.3 | −%31.7 | 1 | −%29.50 |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 0 | - | - | 0 | - |
 
