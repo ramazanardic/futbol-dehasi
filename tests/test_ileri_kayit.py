@@ -930,3 +930,29 @@ def test_forward_clv_ignores_invalid_margin_and_keeps_last_valid_quote():
     row = IK.closing_prices([good, bad], {"m": KO})["m"]
     assert row["x12"] == good["x12"] and "ou25" not in row
     assert IK.fair_from_prices(bad) == {}
+
+
+def test_research_pairs_upcoming_fixture_when_league_evidence_arrives_later(tmp_path):
+    from quantfoot.evaluation import performans_paneli, pro_forward
+
+    ledger = IK.Ledger(tmp_path / "ledger")
+    ref = _ref()
+    S.kaydet(ledger, _refs(ref), T0, None)
+    first, = ledger.read("tahminler")
+    assert first["pro_lig"] is None
+    history = tmp_path / "odds" / "season_2627" / "T1.csv"
+    history.parent.mkdir(parents=True)
+    history.write_text("Date,HomeTeam,AwayTeam,FTHG,FTAG\n" + "".join(
+        f"{day:02}/12/2026,Galatasaray,Fenerbahce,{day % 3},{day % 2}\n" for day in range(1, 11)
+    ), encoding="utf-8")
+    now = T0 + dt.timedelta(minutes=10)
+    research = {}
+    stats = S.kaydet(ledger, _refs({**ref, "league": "T1"}), now, None, research=research)
+    assert stats["fiyat"] == 0  # the same source observation is not appended twice
+    assert pro_forward.record(ledger, tmp_path / "odds", now, lambda: now, "v", research=research) == 1
+    result = {"id": first["id"], "kickoff_utc": KO, "kayit_utc": "2026-12-12T19:00:00+00:00", "ft": [2, 1]}
+    [saved] = ledger.read("pro")
+    joined = IK.Joined(first, result, None)
+    comparison = performans_paneli.goal_comparison([joined], {first["id"]: saved})
+    assert all(pair["Pro"]["n"] == pair["Kapan\u0131\u015f"]["n"] == 1 for pair in comparison.values())
+    assert ledger.read("tahminler") == [first]

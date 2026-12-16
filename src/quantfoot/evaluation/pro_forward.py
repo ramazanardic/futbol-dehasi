@@ -117,7 +117,7 @@ def nonleague_competition(label):
     ))
 
 
-def record(ledger, root, now, clock, version, *, diagnostics=None):
+def record(ledger, root, now, clock, version, *, diagnostics=None, research=None):
     from quantfoot.evaluation.performans_paneli import PAIR_MIN_LEAD_MINUTES
 
     existing = {r["id"] for r in ledger.read("pro")}
@@ -127,12 +127,20 @@ def record(ledger, root, now, clock, version, *, diagnostics=None):
         "lig_gecmisi_yetersiz", "takim_eslesmedi", "motor_tahmin_uretmedi",
         "baslamadan_yetismedi", "yeni_tahmin", "ince_takim_gecmisi", "eszamanli_kapanis",
     ), 0))
+    current_research = research
+    research = research or {}
     by_league = defaultdict(list)
     for row in ik.prematch(ledger.read_canonical("tahminler")[0]).values():
         if ik.utc(row["kickoff_utc"]) <= now:
             continue
         counts["gelecek_tekil"] += 1
         league = row.get("pro_lig", row.get("lig"))
+        evidence = {code for code, _ in research.get(row["id"], ())}
+        if len(evidence) > 1:
+            league = None
+        elif evidence and None not in evidence:
+            (verified,) = evidence
+            league = verified if league in (None, verified) else None
         if row["id"] in existing:
             counts["onceden_kayitli"] += 1
         elif (not isinstance(league, str) or not league.isalnum()
@@ -144,11 +152,14 @@ def record(ledger, root, now, clock, version, *, diagnostics=None):
         return 0
     active_ids = {row["id"] for rows in by_league.values() for row in rows}
     current_quotes = defaultdict(list)
+    for mid in active_ids:
+        current_quotes[mid].extend(quote for _, quote in research.get(mid, ()))
     run_start = ik.utc(ik.iso(now))
-    for row in ledger.read_canonical("fiyatlar")[0]:
-        stamped = fixture_time(row.get("kayit_utc"))
-        if row.get("id") in active_ids and stamped is not None and stamped >= run_start:
-            current_quotes[row["id"]].append(row)
+    if current_research is None:
+        for row in ledger.read_canonical("fiyatlar")[0]:
+            stamped = fixture_time(row.get("kayit_utc"))
+            if row.get("id") in active_ids and stamped is not None and stamped >= run_start:
+                current_quotes[row["id"]].append(row)
     for league, rows in by_league.items():
         day = now.date()
         start = day.year if day.month >= 7 else day.year - 1

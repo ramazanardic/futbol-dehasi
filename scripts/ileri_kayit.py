@@ -285,7 +285,8 @@ def load_bulten(args, catalog: dict | None = None, every: list | None = None,
 
 def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[dict] | None,
            ufuk_h: float = UFUK_H, version: str | None = None, dislanan: set[str] | None = None,
-           *, clock=None, bulten_gozlem: dt.datetime | None = None, stat_forecast=None) -> dict[str, int]:
+           *, clock=None, bulten_gozlem: dt.datetime | None = None, stat_forecast=None,
+           research: dict[str, list[tuple[str | None, dict]]] | None = None) -> dict[str, int]:
     from quantfoot.evaluation.ileri_piyasa import verified_at
     from quantfoot.evaluation.kor_pazar import forecasts as broad_forecasts
     from quantfoot.markets import nesine_deger as nd
@@ -382,6 +383,16 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                     broad_ids.add(rec["id"])
         snapshots = _latest_prices(group, now, rec["kickoff_utc"])
         obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **snapshots}
+        if (research is not None and fixture_time(rec["kickoff_utc"]) == ko
+                and fixture_key(rec) is not None and fixture_key(rec) == fixture_key(head)):
+            # A later verified league and a still-fresh quote are research inputs,
+            # even when the original forecast and the quote ledger stay unchanged.
+            verified_quotes = _latest_prices(
+                [source for source in group if fixture_key(source) == fixture_key(rec)], now, rec["kickoff_utc"]
+            )
+            research.setdefault(rec["id"], []).append(
+                (_pro_league(group, head, b, now), {**obs, **verified_quotes} if verified_quotes else {})
+            )
         prev = last_price.get(rec["id"]) or {}
         if snapshots and any(prev.get(k) != snapshots.get(k) for k in
                              ("kaynak", "fetched_utc", "x12", "x12_kickoff_utc",
@@ -748,7 +759,9 @@ def main(argv: list[str] | None = None) -> int:
                 except (OSError, ValueError, ImportError) as exc:
                     run["korner_kart_durum"] = f"{type(exc).__name__}: {exc}"
                     print(f"::warning::Korner/kart kör kaydı bu turda atlandı: {exc}")
+            research = {}
             run.update(kaydet(ledger, refs, now, bulten, args.ufuk, _version(), stat_forecast=stat_forecast,
+                              research=research if not args.simdi else None,
                               dislanan=dislanan_ligler(args.rapor / "lig_karnesi.json"), bulten_gozlem=bulten_gozlem,
                               clock=None if args.simdi else lambda: dt.datetime.now(dt.timezone.utc)))
             if not args.simdi:
@@ -757,7 +770,7 @@ def main(argv: list[str] | None = None) -> int:
                 pro_diagnostics = {}
                 run["pro"] = record(ledger, ROOT / "data/global_odds/latest", now,
                                     lambda: dt.datetime.now(dt.timezone.utc), _version(),
-                                    diagnostics=pro_diagnostics)
+                                    diagnostics=pro_diagnostics, research=research)
                 run["pro_kapsam"] = pro_diagnostics
                 from quantfoot.evaluation.pro_expanded import record as record_expanded
 
