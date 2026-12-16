@@ -62,3 +62,33 @@ def test_same_official_id_cannot_represent_two_fixtures():
     v["missing"].append({**v["missing"][0], "home": "Another"})
     with pytest.raises(ValueError, match="duplicate_official_event"):
         audit(v, BASE, "2026-12-16T15:00:00Z")
+
+
+def _score(day, home, away, score, event_id=None, *, status="FT"):
+    return {"date": day, "home": home, "away": away, "ft": score, "event_id": event_id, "status": status}
+
+
+def test_two_source_report_separates_missing_conflicting_and_unavailable():
+    from quantfoot.evaluation.psl_archive_research import compare_days
+
+    d, e = "2026-12-05", "2026-12-06"
+    psl = {d: [_score(d, "A FC", "B", [1, 0]), _score(d, "C", "D", [2, 1]),
+               _score(d, "E", "F", [0, 0])], e: [_score(e, "X", "Y", [2, 0])]}
+    espn = {d: [_score(d, "A", "B", [1, 0], "1"), _score(d, "C", "D", [0, 0], "2"),
+                _score(d, "G", "H", [1, 2], "3"), _score(d, "Q", "R", [2, 2], "4", status="AET")], e: None}
+    report = compare_days(psl, espn)
+    assert report["counts"] == {"agree": 1, "psl_only": 1, "espn_only": 1, "score_conflict": 1,
+                                "invalid_rows": 1, "source_conflict": 0, "unavailable_days": 1}
+    assert report["days"][e]["unavailable_sources"] == ["espn"]
+    assert len(report["days"][d]["differences"]) == 3
+
+
+def test_reused_provider_id_is_never_counted_as_agreement():
+    from quantfoot.evaluation.psl_archive_research import compare_days
+
+    d, e = "2026-12-05", "2026-12-06"
+    psl = {d: [_score(d, "A", "B", [1, 0])], e: [_score(e, "X", "Y", [2, 0])]}
+    espn = {d: [_score(d, "A", "B", [1, 0], "1")], e: [_score(e, "X", "Y", [2, 0], "1")]}
+    report = compare_days(psl, espn)
+    assert report["counts"]["agree"] == report["counts"]["psl_only"] == 0
+    assert report["counts"]["source_conflict"] == 2

@@ -1,0 +1,156 @@
+{
+  "purpose": "research_only_not_an_engine_input",
+  "competition": "Betway Premiership",
+  "season": "2026/27",
+  "scope": "Seven explicitly selected result dates; not whole-season ESPN coverage.",
+  "psl_evidence": {
+    "source": "https://psl.co.za/matchcentre?type=results",
+    "observed_utc": "2026-12-16T14:04:30Z"
+  },
+  "espn_evidence": {
+    "2026-11-28": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261128&limit=200",
+      "observed_utc": "2026-12-16T14:21:56+00:00",
+      "provider_events": 2,
+      "status": 200
+    },
+    "2026-12-04": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261204&limit=200",
+      "observed_utc": "2026-12-16T14:21:57+00:00",
+      "provider_events": 1,
+      "status": 200
+    },
+    "2026-12-05": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261205&limit=200",
+      "observed_utc": "2026-12-16T14:21:58+00:00",
+      "provider_events": 4,
+      "status": 200
+    },
+    "2026-12-06": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261206&limit=200",
+      "observed_utc": "2026-12-16T14:21:59+00:00",
+      "provider_events": 1,
+      "status": 200
+    },
+    "2026-12-08": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261208&limit=200",
+      "observed_utc": "2026-12-16T14:22:00+00:00",
+      "provider_events": 2,
+      "status": 200
+    },
+    "2026-12-09": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261209&limit=200",
+      "observed_utc": "2026-12-16T14:22:01+00:00",
+      "provider_events": 1,
+      "status": 200
+    },
+    "2026-12-15": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard?dates=20261215&limit=200",
+      "observed_utc": "2026-12-16T14:22:02+00:00",
+      "provider_events": 6,
+      "status": 200
+    }
+  },
+  "counts": {
+    "agree": 15,
+    "psl_only": 0,
+    "espn_only": 0,
+    "score_conflict": 0,
+    "source_conflict": 0,
+    "invalid_rows": 0,
+    "unavailable_days": 0
+  },
+  "days": {
+    "2026-11-28": {
+      "counts": {
+        "agree": 2,
+        "psl_only": 0,
+        "espn_only": 0,
+        "score_conflict": 0,
+        "source_conflict": 0,
+        "invalid_rows": 0,
+        "unavailable_days": 0
+      },
+      "differences": [],
+      "unavailable_sources": []
+    },
+    "2026-12-04": {
+      "counts": {
+        "agree": 1,
+        "psl_only": 0,
+        "espn_only": 0,
+        "score_conflict": 0,
+        "source_conflict": 0,
+        "invalid_rows": 0,
+        "unavailable_days": 0
+      },
+      "differences": [],
+      "unavailable_sources": []
+    },
+    "2026-12-05": {
+      "counts": {
+        "agree": 4,
+        "psl_only": 0,
+        "espn_only": 0,
+        "score_conflict": 0,
+        "source_conflict": 0,
+        "invalid_rows": 0,
+        "unavailable_days": 0
+      },
+      "differences": [],
+      "unavailable_sources": []
+    },
+    "2026-12-06": {
+      "counts": {
+        "agree": 1,
+        "psl_only": 0,
+        "espn_only": 0,
+        "score_conflict": 0,
+        "source_conflict": 0,
+        "invalid_rows": 0,
+        "unavailable_days": 0
+      },
+      "differences": [],
+      "unavailable_sources": []
+    },
+    "2026-12-08": {
+      "counts": {
+        "agree": 1,
+        "psl_only": 0,
+        "espn_only": 0,
+        "score_conflict": 0,
+        "source_conflict": 0,
+        "invalid_rows": 0,
+        "unavailable_days": 0
+      },
+      "differences": [],
+      "unavailable_sources": []
+    },
+    "2026-12-09": {
+      "counts": {
+        "agree": 1,
+        "psl_only": 0,
+        "espn_only": 0,
+        "score_conflict": 0,
+        "source_conflict": 0,
+        "invalid_rows": 0,
+        "unavailable_days": 0
+      },
+      "differences": [],
+      "unavailable_sources": []
+    },
+    "2026-12-15": {
+      "counts": {
+        "agree": 5,
+        "psl_only": 0,
+        "espn_only": 0,
+        "score_conflict": 0,
+        "source_conflict": 0,
+        "invalid_rows": 0,
+        "unavailable_days": 0
+      },
+      "differences": [],
+      "unavailable_sources": []
+    }
+  }
+}

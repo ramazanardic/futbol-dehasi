@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -105,6 +106,62 @@ def audit(report, archive_blob, cutoff_utc):
     accepted = len(additions) if observed < cutoff else 0
     return {**actual, "eligible_scores": len(scores) + accepted, "eligible_new": accepted,
             "withheld_after_cutoff": len(additions) - accepted}
+
+
+def _index_days(days, *, needs_id):
+    scores, by_event, bad, invalid = {}, {}, set(), Counter()
+    for day, rows in days.items():
+        for row in rows if rows is not None else ():
+            try:
+                key = _identity(row["date"], row["home"], row["away"])
+                score = tuple(row["ft"])
+                event = row.get("event_id")
+                if (key[0].isoformat() != day or not SEASON_START <= key[0] < SEASON_END or row.get("status") != "FT"
+                        or len(score) != 2 or any(type(v) is not int or v < 0 for v in score)
+                        or (needs_id and (not isinstance(event, str) or not re.fullmatch(r"[0-9]+", event)))):
+                    raise ValueError
+            except (KeyError, TypeError, ValueError, AttributeError):
+                invalid[day] += 1
+                continue
+            if key in scores and scores[key] != score:
+                bad.add(key)
+            scores.setdefault(key, score)
+            if event:
+                other = by_event.setdefault(event, key)
+                if other != key:
+                    bad.update((other, key))
+    return scores, bad, invalid
+
+
+def compare_days(psl, espn):
+    """Compare only explicitly supplied PSL days; None means unavailable, [] means no results."""
+    p, p_bad, p_invalid = _index_days(psl, needs_id=False)
+    e, e_bad, e_invalid = _index_days(espn, needs_id=True)
+    labels = ("agree", "psl_only", "espn_only", "score_conflict", "source_conflict", "invalid_rows", "unavailable_days")
+    totals = dict.fromkeys(labels, 0)
+    by_day = {}
+    for day in sorted(psl.keys() | espn.keys()):
+        unknown = [source for source, ds in (("psl", psl), ("espn", espn)) if ds.get(day) is None]
+        count = dict.fromkeys(labels, 0)
+        count["invalid_rows"] = p_invalid[day] + e_invalid[day]
+        diffs = []
+        if unknown:
+            count["unavailable_days"] = 1
+        else:
+            parsed_day = dt.date.fromisoformat(day)
+            for key in sorted(k for k in p.keys() | e.keys() if k[0] == parsed_day):
+                pl, el = p.get(key), e.get(key)
+                reason = ("source_conflict" if key in p_bad | e_bad else
+                          "espn_only" if pl is None else "psl_only" if el is None else
+                          "agree" if pl == el else "score_conflict")
+                count[reason] += 1
+                if reason != "agree":
+                    diffs.append({"home_key": key[1], "away_key": key[2], "reason": reason,
+                                  "psl_ft": pl if key not in p_bad else None, "espn_ft": el if key not in e_bad else None})
+        by_day[day] = {"counts": count, "differences": diffs, "unavailable_sources": unknown}
+        for name, value in count.items():
+            totals[name] += value
+    return {"counts": totals, "days": by_day}
 
 
 def main():
