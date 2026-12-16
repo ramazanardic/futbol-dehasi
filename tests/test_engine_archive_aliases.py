@@ -25,3 +25,18 @@ def test_official_alias_resolves_inside_its_own_competition(league, code, home, 
     assert archive.estimate(data, official_home, official_away, today, {})
     assert archive.resolve(fixture, {code: data.iloc[:3]}) == (None, "dort_mac_yok")
     assert archive.resolve(fixture, {"unrelated": data}) == (None, "lig_yok")
+
+
+def test_multi_source_scores_count_a_fixture_once_and_quarantine_conflicts():
+    league = "Türkiye 1. Lig"
+    one, two, _ = archive.LEAGUES[league]
+    left = pd.DataFrame([(pd.Timestamp(2026, 10, d), one, "Alpha", "Beta", 2, 1) for d in (1, 8, 15, 22)],
+                        columns=archive.FIELDS)
+    right = left.copy().assign(Division=two)
+    right.loc[3, "FTHome"] = 3
+    groups = {one: left, two: right}
+    assert archive.resolve({"league": league, "home": "Alpha", "away": "Beta"}, groups) == (None, "dort_mac_yok")
+    combined = groups["|".join(archive.LEAGUES[league])]
+    assert combined.MatchDate.dt.day.tolist() == [1, 8, 15]
+    # The source records remain available for a later source-specific review.
+    assert len(groups[one]) == len(groups[two]) == 4

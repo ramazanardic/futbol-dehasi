@@ -51,3 +51,9 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 
 - Ayrıntılı motor raporu artık bağımsız bir sonuç/kapanış döngüsü yerine ortak ileri kayıt kurallarını kullanır. Maçtan sonra yazılmış veya maç başlama saati sonuçla çelişen seçim ölçüme girmez. 2,5 gol yalnız kendi fiyat damgasıyla kıyaslanır. Gerçek İY/MS kapanış fiyatı toplanmadığı için bu pazarda CLV hesaplanmaz. 13:49 TSİ depo kesitinde sonuçlanan altı seçim değişmedi; ölçülebilir CLV sayısı dörtten ikiye indi.
 - Kalshi taraması önceki tek sayfalık ek çağrı yerine aynı sayfalı akışı kullanır; yalnız kaynaktan gelen açık maç başlama alanı taşınır, işlem kapanışından saat üretilmez. Gerekli sayfaları hatasız okuyamayan uç nokta varsa diğeri baştan denenir. İkisi de başarısızsa Kalshi “kaynak hatası” olarak kaydedilir; Polymarket bağımsız devam eder. Tarama sayfa sınırı veya kesin kontrat eşleştirme şartı değişmedi. Bunlar çevrimdışı testle doğrulandı; yeni canlı kapsama iddiası değildir.
+
+## Tur 5 · form arşivinde çift sayım ve skor çelişkisi
+
+- Birden çok kaynak koduyla tanımlı liglerde aynı gün ve aynı sıradaki ev/deplasman takımları bir kez sayılır. Aynı kimlikte skorlar çelişiyorsa iki sürüm de form hesabından ayrılır; ham dosyalar korunur.
+- Otomatik araştırma arşivi tekilleştirirken ligi de anahtara alır. Skorlar aynıysa önceki kaynak sırası korunur; farklıysa son dosya sessizce kazanmaz. Farklı lig kayıtları birbirinin üzerine yazılmaz.
+- 16 Aralık depo kesitinde Endonezya 1. Lig'in 19 mükerrer satırı (1.135 → 1.116) ile Zambiya'da tek maç için iki çelişkili skor saptandı (Nkana–Green Buffaloes, 30 Ağustos 2025). Zambiya A ve B aynı kaynak eşlemesini kullandığından bu iki ayrı maç değildir. Otomatik araştırma ana arşivinde satır sayısı bu kesitte değişmedi (74.548). Farklı takım yazımlarını tahminle birleştirmedik ve damgasız eski skorların açıklanma saati varsayılmadı.

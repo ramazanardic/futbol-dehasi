@@ -96,7 +96,11 @@ def load_archive_history(data_root: Path | str = REPO_ROOT / "data", before_day:
         out = out[out["MatchDate"].dt.date < before_day]
     out["_day"] = out["MatchDate"].dt.strftime("%Y-%m-%d")
     out = out.sort_values(["MatchDate", "Division", "HomeTeam"], kind="stable")
-    out = out.drop_duplicates(subset=["_day", "HomeTeam", "AwayTeam"], keep="last").drop(columns=["_day"])
+    # Preserve the competition and quarantine conflicting final scores before
+    # preferring the later source for duplicate copies of an identical score.
+    identity = ["_day", "Division", "HomeTeam", "AwayTeam"]
+    out = out.drop_duplicates(identity + ["FTHome", "FTAway"], keep="last")
+    out = out.drop_duplicates(identity, keep=False).drop(columns=["_day"])
     return out.reset_index(drop=True)
 
 

@@ -437,11 +437,16 @@ def resolve(b, groups, *, rfef_index=None):
         if not parts:
             return None, "lig_yok"
         div = div_spec[0] if len(parts) == 1 else "|".join(div_spec)
-        g = (
-            parts[0]
-            if len(parts) == 1
-            else pd.concat(parts, ignore_index=True).drop_duplicates(FIELDS).sort_values("MatchDate", kind="stable")
-        )
+        if len(parts) == 1:
+            g = parts[0]
+        else:
+            # The configured competition is already fixed; Division is the
+            # source's archive code here, not part of a fixture identity.
+            identity = ["MatchDate", "HomeTeam", "AwayTeam"]
+            combined = pd.concat(parts, ignore_index=True)
+            g = (combined.drop_duplicates(identity + ["FTHome", "FTAway"])
+                 .drop_duplicates(identity, keep=False)
+                 .sort_values("MatchDate", kind="stable"))
         groups[div] = g
         alias_key = div_spec
     else:

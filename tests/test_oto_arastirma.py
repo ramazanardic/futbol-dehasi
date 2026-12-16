@@ -208,3 +208,22 @@ def test_daily_research_adds_official_copa_referee_without_lineup_or_veto(tmp_pa
     assert saved["arastirma"]["hakem"] == "Javier Alberola (RFEF resmî atama)"
     assert rfef_referees.SOURCE in saved["kaynaklar"]
     assert not saved["arastirma"]["muhtemel_11"] and not saved["arastirma"]["sakat_cezali"]
+
+
+def test_archive_does_not_override_conflicting_scores_or_merge_leagues(tmp_path):
+    data = tmp_path / "data"
+    season = data / "global_odds" / "latest" / "season_2627"
+    season.mkdir(parents=True)
+    pd.DataFrame([
+        dict(MatchDate="2026-09-10", Division="E0", HomeTeam="Arsenal", AwayTeam="Chelsea", FTHome=2, FTAway=1),
+        dict(MatchDate="2026-09-10", Division="Cup", HomeTeam="Arsenal", AwayTeam="Chelsea", FTHome=0, FTAway=0),
+        dict(MatchDate="2026-09-11", Division="E0", HomeTeam="Arsenal", AwayTeam="Chelsea", FTHome=1, FTAway=0),
+    ]).to_csv(data / "matches.csv", index=False)
+    pd.DataFrame([
+        dict(Date="10/09/2026", Div="E0", HomeTeam="Arsenal", AwayTeam="Chelsea", FTHG=1, FTAG=1),
+        dict(Date="11/09/2026", Div="E0", HomeTeam="Arsenal", AwayTeam="Chelsea", FTHG=1, FTAG=0),
+    ]).to_csv(season / "E0.csv", index=False)
+    got = OA.load_archive_history(data, before_day=dt.date(2026, 12, 16))
+    assert list(zip(got.Division, got.MatchDate.dt.day, got.FTHome, got.FTAway)) == [
+        ("Cup", 10, 0, 0), ("E0", 11, 1, 0),
+    ]
