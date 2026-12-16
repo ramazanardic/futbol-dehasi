@@ -27,7 +27,7 @@ import os
 from pathlib import Path
 import re
 import time
-from typing import Any, Iterable
+from typing import Any, Iterable, NamedTuple
 
 ROOT = Path(__file__).resolve().parents[3]
 XG_FILE = ROOT / "data" / "xg" / "understat_maclar.csv.gz"
@@ -217,22 +217,24 @@ def _sim(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, na, nb).ratio()
 
 
-def build_team_map(rows: list[dict], fd_rows: list[dict]) -> dict[tuple[str, str], str]:
+def build_team_map(rows: list[dict], fd_rows: list[dict], *, league_divs: dict[str, str] | None = None,
+                   exact_dates: bool = False) -> dict[tuple[str, str], str]:
     """(lig, Understat adı) -> matches.csv adı.
 
     Aynı gün (±1) ve aynı skorlu maç çiftlerinden oy toplanır; bir ad en çok oyu alan adla eşlenir. Oy yoksa ya da
     belirsizse ad benzerliği >= 0.8 ile, o da yoksa eşleme yapılmaz (satır boş kalır; uydurma yok).
     """
+    league_divs = LEAGUES if league_divs is None else league_divs
     by_key: dict[tuple[str, str, int, int], list[dict]] = defaultdict(list)
     names_by_div: dict[str, set[str]] = defaultdict(set)
     for f in fd_rows:
         names_by_div[f["div"]].update((f["home"], f["away"]))
-        for shift in (-1, 0, 1):
+        for shift in ((0,) if exact_dates else (-1, 0, 1)):
             day = (dt.date.fromisoformat(f["date"]) + dt.timedelta(days=shift)).isoformat()
             by_key[(f["div"], day, f["hg"], f["ag"])].append(f)
     votes: dict[tuple[str, str], Counter] = defaultdict(Counter)
     for r in rows:
-        div = LEAGUES.get(r["lig"])
+        div = league_divs.get(r["lig"])
         cands = by_key.get((div, r["tarih"], int(r["hg"]), int(r["ag"])), [])
         if not cands:
             continue
@@ -246,13 +248,16 @@ def build_team_map(rows: list[dict], fd_rows: list[dict]) -> dict[tuple[str, str
     out: dict[tuple[str, str], str] = {}
     all_names = {(r["lig"], r["ev"]) for r in rows} | {(r["lig"], r["dep"]) for r in rows}
     for key in all_names:
+        names = names_by_div.get(league_divs.get(key[0], ""), set())
+        if exact_dates and key[1] in names:
+            out[key] = key[1]
+            continue
         c = votes.get(key)
         if c:
             (top, n), *rest = c.most_common(2) + [(None, 0)]
             if n >= 3 and n >= 2 * rest[0][1]:
                 out[key] = top
                 continue
-        names = names_by_div.get(LEAGUES.get(key[0], ""), set())
         scored = sorted(((_sim(key[1], n), n) for n in names), reverse=True)
         if scored and scored[0][0] >= 0.8 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.05):
             out[key] = scored[0][1]
@@ -440,47 +445,44 @@ def _cached_fd_xg(path: Path | None = None) -> list[dict]:
     return hit[1]
 
 
-def _fd_xg_fallback_lookup(div: str, fd: list[dict], *, fd_xg_path: Path | None = None) -> dict[tuple[str, str, str], tuple[float, float]]:
-    """Understat'ta olmayan maçlar için football-data HxG/AxG yedek eşleştirmesi."""
-    rows = [r for r in _cached_fd_xg(fd_xg_path) if r["div"] == div]
-    if not rows:
-        return {}
-    first = min(f["date"] for f in fd)
-    first = (dt.date.fromisoformat(first) - dt.timedelta(days=2)).isoformat()
-    rows = [r for r in rows if r["tarih"] >= first]
-    if not rows:
-        return {}
-    fd_proxy = [{"lig": div, "ev": r["ev"], "dep": r["dep"], "tarih": r["tarih"],
-                 "hg": r["hg"], "ag": r["ag"]} for r in rows]
-    # build_team_map LEAGUES sözlüğünden lig->div okur; geçici div->div eşlemesini destekle
-    prev = LEAGUES.get(div)
-    LEAGUES[div] = div
-    try:
-        tmap = build_team_map(fd_proxy, fd)
-    finally:
-        if prev is None:
-            LEAGUES.pop(div, None)
-        else:
-            LEAGUES[div] = prev
-    idx: dict[tuple[str, str, str], tuple[float, float]] = {}
+class SourcedXG(NamedTuple):
+    home: float
+    away: float
+    source: str
+
+
+FixtureKey = tuple[str, str, str]
+
+
+def _verified_xg(rows: list[dict], results: list[dict], league: str, aliases: dict[tuple[str, str], str],
+                 source: str) -> dict[FixtureKey, SourcedXG]:
+    # Compare the full fixture identity and reject ambiguity, independent of provider row order.
+    records: dict[FixtureKey, set[tuple[int, int, float, float]]] = defaultdict(set)
     for r in rows:
-        h = tmap.get((div, r["ev"]), r["ev"])
-        a = tmap.get((div, r["dep"]), r["dep"])
-        if not h or not a or h == a:
+        h, a = aliases.get((league, r["ev"])), aliases.get((league, r["dep"]))
+        hx, ax = _finite(r["ev_xg"]), _finite(r["dep_xg"])
+        if not h or not a or h == a or hx is None or ax is None or min(hx, ax) < 0:
             continue
-        d = dt.date.fromisoformat(r["tarih"])
-        for shift in (0, -1, 1):
-            idx.setdefault(((d + dt.timedelta(days=shift)).isoformat(), h, a), (float(r["ev_xg"]), float(r["dep_xg"])))
-    return {(f["date"], f["home"], f["away"]): idx[(f["date"], f["home"], f["away"])]
-            for f in fd if (f["date"], f["home"], f["away"]) in idx}
+        records[(r["tarih"], h, a)].add((r["hg"], r["ag"], hx, ax))
+
+    scores: dict[FixtureKey, set[tuple[int, int]]] = defaultdict(set)
+    for r in results:
+        scores[(r["date"], r["home"], r["away"])].add((r["hg"], r["ag"]))
+    out = {}
+    for key in scores.keys() & records.keys():
+        if len(scores[key]) != 1 or len(records[key]) != 1:
+            continue
+        hg, ag, hx, ax = next(iter(records[key]))
+        if (hg, ag) in scores[key]:
+            out[key] = SourcedXG(hx, ax, source)
+    return out
 
 
-def real_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | None = None,
-                   fd_xg_path: Path | None = None) -> dict[tuple[str, str, str], tuple[float, float]]:
-    """İlk motorun oynanmış maç satırları (date, home, away, ft_home, ft_away) için gerçek xG.
+def sourced_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | None = None,
+                      fd_xg_path: Path | None = None) -> dict[FixtureKey, SourcedXG]:
+    """Oynanmış maç için kaynaklı xG: aynı lig, gün, sıralı takımlar ve tam zaman skoru.
 
-    Önce Understat (``understat_maclar.csv.gz``) aranır; 2025/26–2026/27 gibi Understat'ta olmayan maçlar için
-    ``fd_xg_maclar.csv.gz`` (football-data ``HxG/AxG``) yedeğine düşer. ``QUANTFOOT_GERCEK_XG=0`` ile kapatılır.
+    Önce Understat arşivi, sonra football-data HxG/AxG. Yakın tarih veya çelişki eşleşme sayılmaz.
     """
     if os.environ.get("QUANTFOOT_GERCEK_XG", "1") == "0":
         return {}
@@ -488,38 +490,36 @@ def real_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | No
     lig = next((k for k, v in LEAGUES.items() if v == div), None)
     fd = []
     for r in results:
+        day = str(r.get("date") or "").strip()[:10]
         try:
-            day = str(r.get("date") or "").strip()[:10]
             dt.date.fromisoformat(day)
-            hg, ag = int(float(r["ft_home"])), int(float(r["ft_away"]))
-        except (KeyError, TypeError, ValueError):
+        except ValueError:
             continue
+        hg, ag = _finite(r.get("ft_home")), _finite(r.get("ft_away"))
         home, away = str(r.get("home") or "").strip(), str(r.get("away") or "").strip()
-        if home and away:
-            fd.append({"div": div, "date": day, "home": home, "away": away, "hg": hg, "ag": ag})
+        if hg is None or ag is None or min(hg, ag) < 0 or not hg.is_integer() or not ag.is_integer():
+            continue
+        if home and away and home != away:
+            fd.append({"div": div, "date": day, "home": home, "away": away, "hg": int(hg), "ag": int(ag)})
     if not fd:
         return {}
-    out: dict[tuple[str, str, str], tuple[float, float]] = {}
+    days = {f["date"] for f in fd}
+    out: dict[FixtureKey, SourcedXG] = {}
     if lig is not None:
-        xg_rows = [r for r in _cached_xg(path) if r["lig"] == lig]
-        if xg_rows:
-            first = (dt.date.fromisoformat(min(f["date"] for f in fd)) - dt.timedelta(days=2)).isoformat()
-            xg_rows = [r for r in xg_rows if r["tarih"] >= first]
-            tmap = build_team_map(xg_rows, fd)
-            idx: dict[tuple[str, str, str], tuple[float, float]] = {}
-            for r in xg_rows:
-                h, a = tmap.get((lig, r["ev"])), tmap.get((lig, r["dep"]))
-                if not h or not a:
-                    continue
-                d = dt.date.fromisoformat(r["tarih"])
-                for shift in (0, -1, 1):
-                    idx.setdefault(((d + dt.timedelta(days=shift)).isoformat(), h, a), (float(r["ev_xg"]), float(r["dep_xg"])))
-            out = {(f["date"], f["home"], f["away"]): idx[(f["date"], f["home"], f["away"])]
-                   for f in fd if (f["date"], f["home"], f["away"]) in idx}
-    use_fd = fd_xg_path is not None or path is None
-    if use_fd:
-        missing_fd = [f for f in fd if (f["date"], f["home"], f["away"]) not in out]
-        if missing_fd:
-            fallback = _fd_xg_fallback_lookup(div, missing_fd, fd_xg_path=fd_xg_path)
-            out.update(fallback)
+        rows = [r for r in _cached_xg(path) if r["lig"] == lig and r["tarih"] in days]
+        aliases = build_team_map(rows, fd, exact_dates=True)
+        out = _verified_xg(rows, fd, lig, aliases, "understat")
+    if fd_xg_path is not None or path is None:
+        rows = [dict(r, lig=div) for r in _cached_fd_xg(fd_xg_path) if r["div"] == div and r["tarih"] in days]
+        aliases = build_team_map(rows, fd, league_divs={div: div}, exact_dates=True)
+        fallback = _verified_xg(rows, fd, div, aliases, "football-data")
+        for key, value in fallback.items():
+            out.setdefault(key, value)
     return out
+
+
+def real_xg_lookup(league_code: str, results: Iterable[dict], *, path: Path | None = None,
+                   fd_xg_path: Path | None = None) -> dict[FixtureKey, tuple[float, float]]:
+    """Compatibility wrapper for callers that only need the pair of xG values."""
+    return {key: (xg.home, xg.away) for key, xg in
+            sourced_xg_lookup(league_code, results, path=path, fd_xg_path=fd_xg_path).items()}

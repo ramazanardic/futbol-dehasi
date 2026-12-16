@@ -218,12 +218,12 @@ def parse_results_csv(
     league_code: str = "",
 ) -> tuple[list[MatchObservation], dict[str, TeamMatchdayProfile], dict[str, float]]:
     """Parse `results_<season>.csv` into MatchObservations, per-team profiles, and league averages."""
-    from quantfoot.data.xg_arsiv import real_xg_lookup
+    from quantfoot.data.xg_arsiv import sourced_xg_lookup
 
     reader = list(csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff"))))
     reader = [row for row in reader if not excluded(row)]
-    # Understat xG'si olan maçta gerçek xG, yoksa şut tahmini (bkz. reports/research/xg_etki.md).
-    real_xg = real_xg_lookup(league_code, reader) if league_code else {}
+    # Ölçülmüş xG varsa kaynağıyla kullan; yoksa şut tahminini ayrı işaretle.
+    real_xg = sourced_xg_lookup(league_code, reader) if league_code else {}
     observations: list[MatchObservation] = []
 
     team_acc: dict[str, dict[str, Any]] = {}
@@ -269,8 +269,10 @@ def parse_results_csv(
         a_sot = _opt_int(row.get("away_target"))
         h_xg = estimate_shot_proxy_xg(h_shots, h_sot)
         a_xg = estimate_shot_proxy_xg(a_shots, a_sot)
-        if (date_str[:10], home, away) in real_xg:
-            h_xg, a_xg = real_xg[(date_str[:10], home, away)]
+        xg_source = "shot_proxy" if h_xg is not None or a_xg is not None else None
+        measured = real_xg.get((date_str[:10], home, away))
+        if measured is not None:
+            h_xg, a_xg, xg_source = measured
 
         try:
             match_date = dt.date.fromisoformat(date_str)
@@ -286,6 +288,7 @@ def parse_results_csv(
                 date=match_date,
                 home_xg=h_xg,
                 away_xg=a_xg,
+                xg_source=xg_source,
             )
         )
 

@@ -79,3 +79,9 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - FPL yalnız açıkça İngiltere Premier Lig olarak kayıtlı fikstürlere bağlanır. Başka yarışmadaki aynı adlı bir takıma FPL sakatlığı veya kaleci vetosu aktarılmaz.
 - API-Football sakatlığı, ad benzerliğiyle takımın gün içindeki tüm kayıtlarından alınmaz. Bağımsız fikstür listesinden sıralı ev/deplasman ve tam başlama saati eşleşir; sakatlık satırında ayrıca aynı sağlayıcı maç ve takım kimlikleri aranır. Belirsiz fikstür, eksik kimlik, farklı takım veya farklı maç sonucu “bilinmiyor” bırakılır.
 - Aynı adla farklı lig, farklı sağlayıcı maç/takım kimliği ve birden fazla fikstür adayı çevrimdışı test edildi. Yeni sakatlık bilgisi üretilmedi ve veri kaynağının canlı kapsamı ölçülmüş sayılmaz.
+
+### Tur 10 — İlk Motor: ölçülmüş xG eşleştirmesi ve kaynak etiketi
+
+- İlk Motor'da Understat arşivi, football-data HxG/AxG ve şuttan hesaplanan tahmin ayrı etiketlenir. Şut tahmini ölçülmüş xG olarak gösterilmez.
+- Ölçülmüş değer yalnız aynı lig, gün, ev/deplasman sırası ve maç sonu skoru doğrulandığında bağlanır. Çelişkili skor veya xG değeri ilk yazan kazanır mantığıyla seçilmez; aynı değerlerin tekrarı tek kanıttır. ±1 gün otomatik kabulü İlk Motor yolundan kaldırıldı.
+- `data/matches.csv` içinde 2024-07-01 ve sonrası sabit altı lig bölümündeki 4.800 kayıt üzerinde eski arşiv bağı 2.795, yeni doğrulama 2.789: 2.132 Understat ve 657 football-data. Bu arşiv kapsamı ölçümüdür, tahmin başarısı veya bugün yeni xG bulunduğu anlamına gelmez.

@@ -34,6 +34,7 @@ class MatchObservation:
     # Goal rates implied by the match's own margin-free closing prices (quantfoot.models.market_ratings).
     market_home_rate: float | None = None
     market_away_rate: float | None = None
+    xg_source: str | None = None
 
 
 def _tau(h: int, a: int, lam_h: float, lam_a: float, rho: float) -> float:

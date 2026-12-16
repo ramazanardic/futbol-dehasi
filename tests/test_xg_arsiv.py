@@ -1,4 +1,6 @@
+import csv
 import datetime as dt
+import gzip
 import json
 import types
 
@@ -209,3 +211,60 @@ def test_empty_understat_payload_is_not_a_success():
     rows, status = X.fetch_league_season(session, "EPL", 2026)
     assert rows == []
     assert not status.startswith("tamam")
+
+
+def test_real_xg_rejects_shifted_wrong_score_and_conflicting_rows(tmp_path):
+    path, results = _xg_file(tmp_path)
+    rows = X.read_xg(path)
+    for r, obs in zip(rows, results):
+        obs.update(home=r["ev"], away=r["dep"])
+    first, second, third = rows[:3]
+    first["tarih"] = "2026-08-16"
+    second["hg"] += 1
+    rows.append(dict(third, us_id="conflict", ev_xg=third["ev_xg"] + 1))
+    X.write_xg(rows, path)
+
+    result = X.real_xg_lookup("E0", results, path=path)
+    assert set(result) == {(r["date"], r["home"], r["away"]) for r in results[3:]}
+
+
+def test_real_xg_tracks_archive_and_fallback_sources(tmp_path, monkeypatch):
+    from quantfoot.data import open_matchday as OM
+
+    path, results = _xg_file(tmp_path)
+    first, second = results[:2]
+    original = X.read_xg(path)[0]
+    first.update(home=original["ev"], away=original["dep"])
+    X.write_xg([original], path)
+    fallback = tmp_path / "fd.csv.gz"
+    with gzip.open(fallback, "wt", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, X.FD_XG_FIELDS)
+        writer.writeheader()
+        writer.writerow(dict(tarih=second["date"], div="E0", sezon="2627", ev=second["home"], dep=second["away"],
+                             hg=second["ft_home"], ag=second["ft_away"], ev_xg=1.2, dep_xg=0.8,
+                             kaynak="football-data"))
+    monkeypatch.setattr(X, "XG_FILE", path)
+    monkeypatch.setattr(X, "FD_XG_FILE", fallback)
+    head = "date,home,away,ft_home,ft_away,home_shots,away_shots,home_target,away_target\n"
+    body = "".join(f"{r['date']},{r['home']},{r['away']},{r['ft_home']},{r['ft_away']},10,10,4,4\n"
+                   for r in (first, second, results[2]))
+    obs, _, _ = OM.parse_results_csv(head + body, league_code="E0")
+    assert [o.xg_source for o in obs] == ["understat", "football-data", "shot_proxy"]
+    assert (obs[1].home_xg, obs[1].away_xg) == (1.2, 0.8)
+
+
+def test_football_data_xg_requires_exact_identity_and_finite_values(tmp_path, monkeypatch):
+    d = "2026-10-10"
+    names = [("Alpha", "Bravo"), ("Charlie", "Delta"), ("Echo", "Foxtrot"), ("Golf", "Hotel")]
+    results = [dict(date=d, home=h, away=a, ft_home=1, ft_away=0) for h, a in names]
+    rows = [dict(tarih=d, div="T1", ev=h, dep=a, hg=1, ag=0, ev_xg=1.2, dep_xg=0.8)
+            for h, a in names]
+    rows[0]["tarih"] = "2026-10-11"
+    rows[1]["ag"] = 2
+    rows[2]["ev_xg"] = float("nan")
+    rows.append(rows[3].copy())  # A duplicate copy is not conflicting evidence.
+    monkeypatch.setattr(X, "_cached_fd_xg", lambda path: rows)
+    out = X.sourced_xg_lookup("T1", results, path=tmp_path / "empty", fd_xg_path=tmp_path / "fd")
+    assert out == {(d, "Golf", "Hotel"): (1.2, 0.8, "football-data")}
+    rows.append(dict(rows[3], dep_xg=0.9))
+    assert not X.sourced_xg_lookup("T1", results, path=tmp_path / "empty", fd_xg_path=tmp_path / "fd")
