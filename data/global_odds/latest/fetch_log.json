@@ -1,13 +1,13 @@
 {
- "started_utc": "2026-12-16T21:27:40+00:00",
+ "started_utc": "2026-12-16T21:57:40+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
   "smarkets_markets": 201,
   "smarkets_contracts": 260,
-  "smarkets_markets_illiquid": 63,
+  "smarkets_markets_illiquid": 65,
   "smarkets_references": 3,
-  "matchbook_events": 191,
+  "matchbook_events": 185,
   "matchbook_references": 0,
   "polymarket_events": 998,
   "polymarket_references": 0,
@@ -27,7 +27,7 @@
    "hidden": false,
    "id": "45502220",
    "inplay_enabled": true,
-   "modified": "2026-12-16T20:50:00.127804Z",
+   "modified": "2026-12-16T21:56:02.518519Z",
    "name": "Mineros Potosi vs Academia de Balompie Boliviano",
    "parent_id": "45502219",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -160,15 +160,11 @@
     "bids": [
      {
       "price": 4274,
-      "quantity": 227585
+      "quantity": 633720
      },
      {
       "price": 4237,
-      "quantity": 435355
-     },
-     {
-      "price": 4202,
-      "quantity": 2379819
+      "quantity": 2795515
      },
      {
       "price": 4167,
@@ -182,7 +178,7 @@
      },
      {
       "price": 4386,
-      "quantity": 11514142
+      "quantity": 11360384
      },
      {
       "price": 4425,
@@ -1020,6 +1016,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T21:27:58+00:00",
+ "finished_utc": "2026-12-16T21:57:59+00:00",
  "refresh_status": "published"
 }
