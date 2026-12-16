@@ -1,0 +1,111 @@
+{
+ "tarih": "2026-12-16",
+ "taban": "Pinnacle kapanışı (power devig)",
+ "mac_1x2": 71028,
+ "mac_ou25": 44560,
+ "isinma": 4000,
+ "1x2_genel": {
+  "0.10": {
+   "hedef_kapsama": 0.9,
+   "n": 67010,
+   "kapsama": 0.9002,
+   "ort_boy": 2.391,
+   "tek_oran": 0.1876,
+   "tek_isabet": 0.7068
+  },
+  "0.20": {
+   "hedef_kapsama": 0.8,
+   "n": 67010,
+   "kapsama": 0.7997,
+   "ort_boy": 1.979,
+   "tek_oran": 0.3738,
+   "tek_isabet": 0.632
+  },
+  "0.30": {
+   "hedef_kapsama": 0.7,
+   "n": 67010,
+   "kapsama": 0.7006,
+   "ort_boy": 1.618,
+   "tek_oran": 0.5384,
+   "tek_isabet": 0.5882
+  }
+ },
+ "1x2_lig": {
+  "0.10": {
+   "hedef_kapsama": 0.9,
+   "n": 67010,
+   "kapsama": 0.9001,
+   "ort_boy": 2.392,
+   "tek_oran": 0.1826,
+   "tek_isabet": 0.7069
+  },
+  "0.20": {
+   "hedef_kapsama": 0.8,
+   "n": 67010,
+   "kapsama": 0.7969,
+   "ort_boy": 1.965,
+   "tek_oran": 0.3836,
+   "tek_isabet": 0.6318
+  },
+  "0.30": {
+   "hedef_kapsama": 0.7,
+   "n": 67010,
+   "kapsama": 0.6988,
+   "ort_boy": 1.614,
+   "tek_oran": 0.5471,
+   "tek_isabet": 0.5857
+  }
+ },
+ "ou25_genel": {
+  "0.10": {
+   "hedef_kapsama": 0.9,
+   "n": 40546,
+   "kapsama": 0.9015,
+   "ort_boy": 1.719,
+   "tek_oran": 0.2808,
+   "tek_isabet": 0.6493
+  },
+  "0.20": {
+   "hedef_kapsama": 0.8,
+   "n": 40546,
+   "kapsama": 0.8017,
+   "ort_boy": 1.481,
+   "tek_oran": 0.5192,
+   "tek_isabet": 0.618
+  },
+  "0.30": {
+   "hedef_kapsama": 0.7,
+   "n": 40546,
+   "kapsama": 0.7014,
+   "ort_boy": 1.258,
+   "tek_oran": 0.7423,
+   "tek_isabet": 0.5978
+  }
+ },
+ "ou25_lig": {
+  "0.10": {
+   "hedef_kapsama": 0.9,
+   "n": 40546,
+   "kapsama": 0.9039,
+   "ort_boy": 1.727,
+   "tek_oran": 0.2725,
+   "tek_isabet": 0.6473
+  },
+  "0.20": {
+   "hedef_kapsama": 0.8,
+   "n": 40546,
+   "kapsama": 0.8078,
+   "ort_boy": 1.499,
+   "tek_oran": 0.5015,
+   "tek_isabet": 0.6168
+  },
+  "0.30": {
+   "hedef_kapsama": 0.7,
+   "n": 40546,
+   "kapsama": 0.7097,
+   "ort_boy": 1.275,
+   "tek_oran": 0.7251,
+   "tek_isabet": 0.5996
+  }
+ }
+}

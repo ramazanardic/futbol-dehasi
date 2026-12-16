@@ -64,6 +64,9 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `skor_tahmin_olcum.py`: skor tahmini ve beraberlik ölçümü (2019-2022 öğren, 2023+ sına); 2.5 fiyatı yokken MS fiyatından gol katsayıları (`--fit`) → `reports/research/skor_tahmini.md`.
 - `ilk11_piyasa_testi.py`: ilk 11 fiyata bilgi ekliyor mu.
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.
+- `kiyas_acik_kaynak.py`: penaltyblog modelleri (Dixon-Coles, Poisson, Negatif Binom, Bivariate) ile depodaki modeller ve Pinnacle kapanışı aynı maçlarda, haftalık yeniden eğitimle (penaltyblog ayrı ortama kurulur; depoya bağımlılık eklenmez) → `reports/research/kiyas_acik_kaynak.md`.
+- `konformal_olcum.py`: Pinnacle kapanışı üzerinde kayan pencereli konformal tahmin kümeleri (kapsama, küme boyu, tek sonuç isabeti; genel ve lig eşiği) → `reports/research/konformal_olcum.md`.
+- `lig_kalibrasyon_olcum.py`: Pinnacle kapanışının lig bazlı sıcaklık/ev/beraberlik düzeltmesi, aylık yeniden kestirim; ham, genel, lig ve küçültülmüş lig kolları → `reports/research/lig_kalibrasyon_olcum.md`.
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 - `pazar_kapsami_denetimi.py`: 20 bahis ailesi için `data/nesine_kayit` ve `MarketBook` sistem geneli pazar kapsamı denetimi (`docs/PAZAR_KAPSAMI_20_AILE.md`).

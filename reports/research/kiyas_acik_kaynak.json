@@ -1,0 +1,186 @@
+{
+ "ligler": [
+  "E0",
+  "SP1",
+  "D1",
+  "I1",
+  "F1",
+  "T1"
+ ],
+ "bas": "2023-07-01",
+ "pencere_gun": 730,
+ "xi": 0.0018,
+ "tum_mac": 7095,
+ "ortak_mac": 5222,
+ "ortak_mac_ou25": 5175,
+ "1x2": {
+  "piyasa_pinnacle_kapanis": {
+   "n": 5222,
+   "log_loss": 0.95318,
+   "brier": 0.5658,
+   "rps": 0.18921,
+   "ece": 0.02098
+  },
+  "pb_dixon_coles": {
+   "n": 5222,
+   "log_loss": 0.98911,
+   "brier": 0.58735,
+   "rps": 0.19905,
+   "ece": 0.01974
+  },
+  "pb_poisson": {
+   "n": 5222,
+   "log_loss": 0.99023,
+   "brier": 0.58771,
+   "rps": 0.19912,
+   "ece": 0.01665
+  },
+  "pb_negatif_binom": {
+   "n": 5222,
+   "log_loss": 0.98916,
+   "brier": 0.58766,
+   "rps": 0.1991,
+   "ece": 0.01651
+  },
+  "pb_bivariate": {
+   "n": 5222,
+   "log_loss": 0.99052,
+   "brier": 0.58778,
+   "rps": 0.19921,
+   "ece": 0.01846
+  },
+  "qf_dixon_coles": {
+   "n": 5222,
+   "log_loss": 0.98476,
+   "brier": 0.58682,
+   "rps": 0.1989,
+   "ece": 0.02539
+  },
+  "qf_bivariate": {
+   "n": 5222,
+   "log_loss": 0.9885,
+   "brier": 0.58749,
+   "rps": 0.19913,
+   "ece": 0.01382
+  },
+  "qf_pi": {
+   "n": 5222,
+   "log_loss": 0.98553,
+   "brier": 0.58728,
+   "rps": 0.19909,
+   "ece": 0.0341
+  }
+ },
+ "ou25": {
+  "piyasa_pinnacle_kapanis": {
+   "n": 5175,
+   "log_loss": 0.66482,
+   "brier": 0.47238,
+   "ece": 0.01418
+  },
+  "pb_dixon_coles": {
+   "n": 5175,
+   "log_loss": 0.6889,
+   "brier": 0.49256,
+   "ece": 0.03499
+  },
+  "pb_poisson": {
+   "n": 5175,
+   "log_loss": 0.68923,
+   "brier": 0.49261,
+   "ece": 0.03661
+  },
+  "pb_negatif_binom": {
+   "n": 5175,
+   "log_loss": 0.68858,
+   "brier": 0.49251,
+   "ece": 0.03684
+  },
+  "pb_bivariate": {
+   "n": 5175,
+   "log_loss": 0.68812,
+   "brier": 0.49217,
+   "ece": 0.03631
+  },
+  "qf_dixon_coles": {
+   "n": 5175,
+   "log_loss": 0.68263,
+   "brier": 0.48935,
+   "ece": 0.0247
+  },
+  "qf_bivariate": {
+   "n": 5175,
+   "log_loss": 0.68683,
+   "brier": 0.49164,
+   "ece": 0.03241
+  },
+  "qf_pi": {
+   "n": 5175,
+   "log_loss": 0.68678,
+   "brier": 0.49366,
+   "ece": 0.00519
+  }
+ },
+ "lig_1x2_logloss": {
+  "E0": {
+   "piyasa_pinnacle_kapanis": 0.94599,
+   "pb_dixon_coles": 0.96966,
+   "pb_poisson": 0.97084,
+   "pb_negatif_binom": 0.96971,
+   "pb_bivariate": 0.97037,
+   "qf_dixon_coles": 0.97074,
+   "qf_bivariate": 0.97052,
+   "qf_pi": 0.98211
+  },
+  "SP1": {
+   "piyasa_pinnacle_kapanis": 0.94631,
+   "pb_dixon_coles": 0.97019,
+   "pb_poisson": 0.97031,
+   "pb_negatif_binom": 0.96925,
+   "pb_bivariate": 0.97319,
+   "qf_dixon_coles": 0.97339,
+   "qf_bivariate": 0.97052,
+   "qf_pi": 0.97196
+  },
+  "D1": {
+   "piyasa_pinnacle_kapanis": 0.95785,
+   "pb_dixon_coles": 1.00758,
+   "pb_poisson": 1.01067,
+   "pb_negatif_binom": 1.00827,
+   "pb_bivariate": 1.01098,
+   "qf_dixon_coles": 0.99819,
+   "qf_bivariate": 1.00757,
+   "qf_pi": 0.9969
+  },
+  "I1": {
+   "piyasa_pinnacle_kapanis": 0.96321,
+   "pb_dixon_coles": 0.99385,
+   "pb_poisson": 0.99579,
+   "pb_negatif_binom": 0.99574,
+   "pb_bivariate": 0.99408,
+   "qf_dixon_coles": 0.99088,
+   "qf_bivariate": 0.99359,
+   "qf_pi": 0.99726
+  },
+  "F1": {
+   "piyasa_pinnacle_kapanis": 0.97925,
+   "pb_dixon_coles": 1.01424,
+   "pb_poisson": 1.01259,
+   "pb_negatif_binom": 1.01125,
+   "pb_bivariate": 1.01388,
+   "qf_dixon_coles": 1.00672,
+   "qf_bivariate": 1.01102,
+   "qf_pi": 1.001
+  },
+  "T1": {
+   "piyasa_pinnacle_kapanis": 0.93018,
+   "pb_dixon_coles": 0.98785,
+   "pb_poisson": 0.98983,
+   "pb_negatif_binom": 0.98911,
+   "pb_bivariate": 0.98944,
+   "qf_dixon_coles": 0.97472,
+   "qf_bivariate": 0.98592,
+   "qf_pi": 0.96729
+  }
+ }
+}
