@@ -196,3 +196,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 
 - Normal ileri koşu `calisma.jsonl` satırına araştırma amaçlı `pro_kapsam` ekler. Gelecek tekil maçları daha önce Pro kaydı var, lig kodu yok, sezon dosyası yok, lig geçmişi yetersiz, takım eşleşmedi, motor tahmin döndürmedi, maç başlamadan kayıt tamamlanmadı ve yeni kayıt olarak ayırır. Tek geçmiş takım maçı ve eşzamanlı Kapanış, yalnız yeni kayıtların alt sayılarıdır. Önceki `pro` sayısı ve tahmin politikası korunur.
 - Sabit `d600352` defterinin 13:25 UTC salt okunur denetiminde 36 gelecek maçtan 35'inde standart Pro lig kodu yoktu; birinde Pro zaten kayıtlıydı. 35 maçın 24'ünde bülten lig adı defterde vardı, 11'inde o da yoktu. Lig adı olması, o lig için eğitim verisi veya doğru eşleşme kanıtı değildir. Bu, tüm Nesine bülteni veya yeni normal koşu sayısı değildir.
+
+### Tur 30 — Standart Pro kapsama açığı ile gerçek arşiv boşluğunu ayırma
+
+- Aynı 35 maçta, karar anından önce yayımlanmış 13:11 UTC referans kesitinde tam başlama saati ve sıralı iki takım kesin eşleştiğinde desteklenen standart Pro lig kodu yok; genişletilmiş Pro'nun doğruladığı Arjantin/MLS referansı da yok. Sayısal sağlayıcı yarışma kimliği, standart sezon kodu değildir. Standart Pro'ya sessizce bir lig kodu eklenmedi.
+- Mevcut İlk Motor arşiv çözümleyicisi: 5 maçta yarışma ve her iki takımın yeterli geçmişi bulundu; 9 maçta takım kimliği çözülemedi; 6 maçta en az bir takım için dört geçmiş maç bulunmadı; 4 maç (iki Portekiz, iki Hollanda kupası) bu çözümleyicide yarışma arşiviyle bağlanmadı; 11 maçta tahmin satırı bülten lig adı taşımıyordu. Son iki grup için bütün kaynaklarda veri yok sonucu çıkarılamaz.
+- İlk Motor'un kaynakla doğrulanmış beş eşleşmesi, standart Pro'nun aynı veriyi kullandığı ya da tahmin ürettiği anlamına gelmez. Sonraki araştırma, bu beş maçın veri yolunu ayrı tutmalı; kupa maçlarına takımlarından yola çıkarak farklı bir lig atanmamalı.
