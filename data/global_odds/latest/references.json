@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T02:10:30+00:00",
+ "generated_utc": "2026-12-16T02:40:35+00:00",
  "full_utc": "2026-12-16T00:59:24+00:00",
  "references": [
   {
@@ -585,20 +585,20 @@
    "away": "Madura United FC",
    "kickoff_utc": "2026-12-16T08:30:00.000Z",
    "x12": [
-    1.3322,
-    5.9863,
-    12.1487
+    1.3423,
+    5.9847,
+    11.3778
    ],
    "ou": [
     2.5,
     [
-     1.7377,
-     2.3555
+     1.7298,
+     2.3702
     ]
    ],
-   "fetched_utc": "2026-12-16T02:10:17+00:00",
-   "x12_spread": -0.0168,
-   "ou_spread": -0.036
+   "fetched_utc": "2026-12-16T02:40:16+00:00",
+   "x12_spread": -0.0223,
+   "ou_spread": -0.0425
   },
   {
    "source": "Matchbook (borsa)",
@@ -606,9 +606,9 @@
    "away": "Kashiwa Reysol",
    "kickoff_utc": "2026-12-16T10:00:00.000Z",
    "x12": [
-    3.9055,
-    4.1261,
-    1.9937
+    3.9404,
+    4.1135,
+    1.9876
    ],
    "ou": [
     2.5,
@@ -617,8 +617,8 @@
      2.4246
     ]
    ],
-   "fetched_utc": "2026-12-16T02:10:17+00:00",
-   "x12_spread": -0.0132,
+   "fetched_utc": "2026-12-16T02:40:16+00:00",
+   "x12_spread": -0.0152,
    "ou_spread": -0.0237
   },
   {
@@ -627,20 +627,20 @@
    "away": "Machida Zelvia",
    "kickoff_utc": "2026-12-16T10:00:00.000Z",
    "x12": [
-    2.6025,
-    3.5396,
-    3.0009
+    2.6175,
+    3.536,
+    2.9838
    ],
    "ou": [
     2.5,
     [
-     2.1213,
-     1.8918
+     2.1269,
+     1.8874
     ]
    ],
-   "fetched_utc": "2026-12-16T02:10:17+00:00",
-   "x12_spread": -0.0159,
-   "ou_spread": -0.0224
+   "fetched_utc": "2026-12-16T02:40:16+00:00",
+   "x12_spread": -0.0121,
+   "ou_spread": -0.0221
   },
   {
    "source": "Matchbook (borsa)",
@@ -5141,23 +5141,23 @@
    "away": "Kashiwa Reysol",
    "kickoff_utc": "2026-12-16T10:00:00Z",
    "x12": [
-    3.9076,
-    4.1073,
-    1.9975
+    3.9207,
+    4.0955,
+    1.9969
    ],
    "ou": [
     2.5,
     [
-     1.7154,
-     2.3977
+     1.7054,
+     2.4176
     ]
    ],
-   "fetched_utc": "2026-12-16T02:10:15+00:00",
+   "fetched_utc": "2026-12-16T02:40:15+00:00",
    "x12_spread": 0.0151,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.6006,
-     "NO|No": 0.3994
+     "YES|Yes": 0.6027,
+     "NO|No": 0.3973
     },
     "Half-time/full-time": {
      "HOME_HOME|Gamba Osaka / Gamba Osaka": 0.1401,
@@ -5234,8 +5234,8 @@
      "OVER|Over 1.5 goals": 0.8029
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.6398,
-     "OVER|Over 3.5 goals": 0.3602
+     "UNDER|Under 3.5 goals": 0.6405,
+     "OVER|Over 3.5 goals": 0.3595
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8131,
@@ -5246,15 +5246,15 @@
      "OVER|Over 5.5 goals": 0.0857
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.6127,
-     "OVER|Over 1.5 goals": 0.3873
+     "UNDER|Under 1.5 goals": 0.6117,
+     "OVER|Over 1.5 goals": 0.3883
     },
     "First half over/under 2.5": {
      "UNDER|Under 2.5 goals": 0.8496,
      "OVER|Over 2.5 goals": 0.1504
     }
    },
-   "ou_spread": 0.0342
+   "ou_spread": 0.0347
   },
   {
    "source": "Smarkets (borsa)",
@@ -5263,9 +5263,9 @@
    "away": "Machida Zelvia",
    "kickoff_utc": "2026-12-16T10:00:00Z",
    "x12": [
-    2.5972,
-    3.52,
-    3.0222
+    2.5959,
+    3.5082,
+    3.0328
    ],
    "ou": [
     2.5,
@@ -5274,12 +5274,12 @@
      1.8943
     ]
    ],
-   "fetched_utc": "2026-12-16T02:10:15+00:00",
-   "x12_spread": 0.0121,
+   "fetched_utc": "2026-12-16T02:40:15+00:00",
+   "x12_spread": 0.0149,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5329,
-     "NO|No": 0.4671
+     "YES|Yes": 0.5341,
+     "NO|No": 0.4659
     },
     "Winner and both teams to score": {
      "HOME_YES|Kashima Antlers / Yes": 0.1759,
@@ -5289,53 +5289,29 @@
      "DRAW_NO|Draw / No": 0.0813,
      "AWAY_NO|Machida Zelvia / No": 0.1774
     },
-    "Odd or even score": {
-     "ODD|Odd": 0.5007,
-     "EVEN|Even": 0.4993
-    },
-    "Winner and over/under 1.5": {
-     "HOME_OVER|Kashima Antlers / over 1.5 goals": 0.2802,
-     "DRAW_OVER|Draw / over 1.5 goals": 0.1985,
-     "AWAY_OVER|Machida Zelvia / over 1.5 goals": 0.2371,
-     "HOME_UNDER|Kashima Antlers / under 1.5 goals": 0.1079,
-     "DRAW_UNDER|Draw / under 1.5 goals": 0.079,
-     "AWAY_UNDER|Machida Zelvia / under 1.5 goals": 0.0973
-    },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Kashima Antlers / over 2.5 goals": 0.2133,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0692,
-     "AWAY_OVER|Machida Zelvia / over 2.5 goals": 0.1871,
-     "HOME_UNDER|Kashima Antlers / under 2.5 goals": 0.1672,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.2133,
-     "AWAY_UNDER|Machida Zelvia / under 2.5 goals": 0.1499
+     "HOME_OVER|Kashima Antlers / over 2.5 goals": 0.2169,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0715,
+     "AWAY_OVER|Machida Zelvia / over 2.5 goals": 0.1855,
+     "HOME_UNDER|Kashima Antlers / under 2.5 goals": 0.1658,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.2136,
+     "AWAY_UNDER|Machida Zelvia / under 2.5 goals": 0.1467
     },
     "Winner and over/under 3.5": {
-     "HOME_OVER|Kashima Antlers / over 3.5 goals": 0.0975,
-     "DRAW_OVER|Draw / over 3.5 goals": 0.0685,
-     "AWAY_OVER|Machida Zelvia / over 3.5 goals": 0.0851,
-     "HOME_UNDER|Kashima Antlers / under 3.5 goals": 0.2834,
-     "DRAW_UNDER|Draw / under 3.5 goals": 0.2112,
-     "AWAY_UNDER|Machida Zelvia / under 3.5 goals": 0.2542
-    },
-    "Winner and over/under 4.5": {
-     "HOME_OVER|Kashima Antlers / over 4.5 goals": 0.0554,
-     "DRAW_OVER|Draw / over 4.5 goals": 0.0112,
-     "AWAY_OVER|Machida Zelvia / over 4.5 goals": 0.046,
-     "HOME_UNDER|Kashima Antlers / under 4.5 goals": 0.3282,
-     "DRAW_UNDER|Draw / under 4.5 goals": 0.2677,
-     "AWAY_UNDER|Machida Zelvia / under 4.5 goals": 0.2915
+     "HOME_OVER|Kashima Antlers / over 3.5 goals": 0.1089,
+     "DRAW_OVER|Draw / over 3.5 goals": 0.0739,
+     "AWAY_OVER|Machida Zelvia / over 3.5 goals": 0.0839,
+     "HOME_UNDER|Kashima Antlers / under 3.5 goals": 0.2796,
+     "DRAW_UNDER|Draw / under 3.5 goals": 0.2084,
+     "AWAY_UNDER|Machida Zelvia / under 3.5 goals": 0.2453
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0794,
-     "OVER|Over 0.5 goals": 0.9206
+     "UNDER|Under 0.5 goals": 0.082,
+     "OVER|Over 0.5 goals": 0.918
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.2804,
-     "OVER|Over 1.5 goals": 0.7196
-    },
-    "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7521,
-     "OVER|Over 3.5 goals": 0.2479
+     "UNDER|Under 1.5 goals": 0.2794,
+     "OVER|Over 1.5 goals": 0.7206
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8863,
