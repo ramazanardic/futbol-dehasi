@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "id": "7704773",
+    "question": "Kashima Antlers vs. FC Machida Zelvia: O/U 2.5",
+    "horizon": "MAC",
+    "signal_prob": 0.435,
+    "direction": -1,
+    "confidence": 66,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-16T10:00:00+00:00",
+    "recorded_at": "2026-12-16T09:56:32.857084+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7700388",
+    "question": "Will Gamba Ōsaka win on 2026-12-16?",
+    "horizon": "MAC",
+    "signal_prob": 0.265,
+    "direction": 1,
+    "confidence": 65,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-16T10:00:00+00:00",
+    "recorded_at": "2026-12-16T09:56:32.857084+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7700390",
+    "question": "Will Kashiwa Reysol win on 2026-12-16?",
+    "horizon": "MAC",
+    "signal_prob": 0.485,
+    "direction": -1,
+    "confidence": 60,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-16T10:00:00+00:00",
+    "recorded_at": "2026-12-16T09:56:32.857084+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7704761",
+    "question": "Spread: Kashima Antlers (-1.5)",
+    "horizon": "MAC",
+    "signal_prob": 0.115,
+    "direction": -1,
+    "confidence": 58,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-16T10:00:00+00:00",
+    "recorded_at": "2026-12-16T09:56:32.857084+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7818007",
+    "question": "Exact Score: Al Khaleej Saudi Club 4 - 0 Al Diraiyah Saudi Club?",
+    "horizon": "MAC",
+    "signal_prob": 0.21,
+    "direction": 1,
+    "confidence": 46,
+    "confidence_label": "Dusuk",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-18T13:00:00+00:00",
+    "recorded_at": "2026-12-16T09:56:32.857084+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  }
+]
