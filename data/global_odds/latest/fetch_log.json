@@ -1,18 +1,18 @@
 {
- "started_utc": "2026-12-16T01:40:14+00:00",
+ "started_utc": "2026-12-16T02:10:15+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 1,
-  "smarkets_markets": 84,
-  "smarkets_contracts": 111,
-  "smarkets_markets_illiquid": 34,
-  "smarkets_references": 0,
-  "matchbook_events": 152,
-  "matchbook_references": 1,
+  "smarkets_events": 5,
+  "smarkets_markets": 503,
+  "smarkets_contracts": 587,
+  "smarkets_markets_illiquid": 150,
+  "smarkets_references": 2,
+  "matchbook_events": 154,
+  "matchbook_references": 3,
   "polymarket_events": 993,
   "polymarket_references": 0,
   "references_total": 284,
-  "usable_refreshed": 1
+  "usable_refreshed": 5
  },
  "samples": {
   "smarkets_event": {
@@ -56,145 +56,137 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-12T11:13:32.575Z",
+   "created": "2026-12-12T10:00:00.896Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45498305",
+   "event_id": "45497878",
    "hidden": false,
-   "id": "185143085",
+   "id": "185131794",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": false,
+   "inplay_enabled": true,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-12T11:13:48.460Z",
+   "modified": "2026-12-13T05:14:30.061Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 1,
-   "CORRECT_SCORE | Correct score": 1,
-   "BTTS | Both teams to score": 1,
-   "OVER_UNDER | Over/under 0.5": 1,
-   "OVER_UNDER | Over/under 1.5": 1,
-   "OVER_UNDER | Over/under 2.5": 1,
-   "OVER_UNDER | Over/under 3.5": 1,
-   "OVER_UNDER | Over/under 4.5": 1,
-   "OVER_UNDER | Over/under 5.5": 1,
-   "OVER_UNDER | Over/under 6.5": 1,
-   "WINNER_AND_BTTS | Winner and both teams to score": 1,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 1,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 1,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -3.5 / Madura United FC +3.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -2.5 / Madura United FC +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -2.0 / Madura United FC +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -1.5 / Madura United FC +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -1.0 / Madura United FC +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Persija Jakarta -0.5 / Madura United FC +0.5": 1,
-   "DOUBLE_CHANCE | Double chance": 1,
-   "HALF_FULL | Half-time/full-time": 1,
-   "HANDICAP_3_WAY | Handicap Persija Jakarta -2.0 / Madura United FC +2.0 (3-way)": 1,
-   "SCORE_RANGE | Goal range": 1,
-   "WINNER_DNB | Draw No Bet": 1,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 1,
-   "EXACT_GOALS | Exact goals": 1,
-   "ODD_EVEN | Odd or even score": 1,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 1,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 1,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 1,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persija Jakarta -1.5 / Madura United FC +1.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persija Jakarta -1.0 / Madura United FC +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Persija Jakarta -0.5 / Madura United FC +0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persija Jakarta -2.0 / Madura United FC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persija Jakarta -1.0 / Madura United FC +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Persija Jakarta +1.0 / Madura United FC -1.0 (3-way)": 1,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 1,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 1,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 1,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 1,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 1,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 1,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 1,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 1,
-   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Persija Jakarta over/under 3.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Madura United FC over/under 0.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Madura United FC over/under 1.5 goals": 1,
-   "AWAY_TEAM_OVER_UNDER | Madura United FC over/under 2.5 goals": 1,
-   "WIN_BOTH_HALVES | Persija Jakarta to win both halves": 1
+   "WINNER_3_WAY | Full-time result": 5,
+   "CORRECT_SCORE | Correct score": 5,
+   "BTTS | Both teams to score": 5,
+   "OVER_UNDER | Over/under 0.5": 5,
+   "OVER_UNDER | Over/under 1.5": 5,
+   "OVER_UNDER | Over/under 2.5": 5,
+   "OVER_UNDER | Over/under 3.5": 5,
+   "OVER_UNDER | Over/under 4.5": 5,
+   "OVER_UNDER | Over/under 5.5": 5,
+   "OVER_UNDER | Over/under 6.5": 5,
+   "WINNER_AND_BTTS | Winner and both teams to score": 5,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 5,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 5,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 5,
+   "DOUBLE_CHANCE | Double chance": 5,
+   "HALF_FULL | Half-time/full-time": 5,
+   "SCORE_RANGE | Goal range": 5,
+   "WINNER_DNB | Draw No Bet": 5,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 5,
+   "EXACT_GOALS | Exact goals": 5,
+   "ODD_EVEN | Odd or even score": 5,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 5,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 5,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 5,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 5,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 5,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 5,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 5,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 5,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 5,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 5,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 5,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 5,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 5,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 5,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 5,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 2,
+   "FIRST_GOALSCORER | First goalscorer": 2,
+   "LAST_GOALSCORER | Last goalscorer": 2,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 2,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 2,
+   "WIN_MARGIN | Winning margin": 2,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 2,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 2,
+   "LAST_TEAM_TO_SCORE | Last team to score": 2,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 2,
+   "CORNERS_OVER_UNDER | Over/under 7.5 corners": 2,
+   "CORNERS_OVER_UNDER | Over/under 8.5 corners": 2,
+   "CORNERS_OVER_UNDER | Over/under 9.5 corners": 2,
+   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 2,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 2,
+   "LAST_CORNER | Team to have the last corner": 2,
+   "CORNER_RANGE | Total corners in range": 2,
+   "NEXT_CORNER | Team to have first corner": 2
   },
   "smarkets_contract": {
-   "competitor_id": 205711,
+   "competitor_id": 198215,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-12T11:13:32.781Z",
+   "created": "2026-12-12T10:00:00.940Z",
    "display_order": 0,
    "hidden": false,
-   "id": "509491298",
+   "id": "509462296",
    "info": {},
-   "market_id": "185143085",
-   "modified": "2026-12-12T11:13:32.781Z",
-   "name": "Persija Jakarta",
+   "market_id": "185131794",
+   "modified": "2026-12-12T10:00:00.940Z",
+   "name": "Gamba Osaka",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "509491298": {
+   "509462296": {
     "bids": [
      {
-      "price": 7299,
-      "quantity": 3644600
+      "price": 2532,
+      "quantity": 4386419
      },
      {
-      "price": 6757,
-      "quantity": 1331952
+      "price": 2439,
+      "quantity": 10801358
      },
      {
-      "price": 6711,
-      "quantity": 1341081
+      "price": 2381,
+      "quantity": 1049979
      },
      {
-      "price": 6329,
-      "quantity": 1422025
-     },
-     {
-      "price": 6211,
-      "quantity": 1610047
+      "price": 2326,
+      "quantity": 13773826
      }
     ],
     "offers": [
      {
-      "price": 7752,
-      "quantity": 3730000
+      "price": 2632,
+      "quantity": 647804
      },
      {
-      "price": 8197,
-      "quantity": 4991680
+      "price": 2667,
+      "quantity": 4833482
      },
      {
-      "price": 8403,
-      "quantity": 5635566
-     },
-     {
-      "price": 8547,
-      "quantity": 6882312
+      "price": 2703,
+      "quantity": 1370426
      }
     ]
    }
@@ -1011,19 +1003,19 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 7,
-   "total | Total": 5,
-   "total | 1st Half Total": 2,
-   "one_x_two | Match Odds": 1,
-   "both_to_score | Both Teams To Score": 1,
-   "correct_score | Correct Score": 1,
-   "half_time_full_time | Half Time/Full Time": 1,
-   "other | Draw No Bet": 1,
-   "other | Half-time Result": 1,
-   "other | Double Chance": 1
+   "handicap | Handicap": 51,
+   "total | Total": 29,
+   "total | 1st Half Total": 11,
+   "one_x_two | Match Odds": 4,
+   "both_to_score | Both Teams To Score": 4,
+   "correct_score | Correct Score": 4,
+   "other | Draw No Bet": 4,
+   "other | Half-time Result": 4,
+   "other | Double Chance": 4,
+   "half_time_full_time | Half Time/Full Time": 3
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T01:40:29+00:00",
+ "finished_utc": "2026-12-16T02:10:30+00:00",
  "refresh_status": "published"
 }
