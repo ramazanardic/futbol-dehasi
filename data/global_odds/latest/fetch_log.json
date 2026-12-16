@@ -1,50 +1,52 @@
 {
- "started_utc": "2026-12-16T14:56:45+00:00",
+ "started_utc": "2026-12-16T15:26:45+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 51,
-  "smarkets_markets": 4141,
+  "smarkets_markets": 4139,
   "smarkets_contracts": 4773,
   "smarkets_markets_illiquid": 967,
   "smarkets_references": 42,
-  "matchbook_events": 179,
-  "matchbook_references": 37,
+  "matchbook_events": 204,
+  "matchbook_references": 36,
   "polymarket_events": 1008,
   "polymarket_references": 0,
   "references_total": 330,
-  "usable_refreshed": 79
+  "usable_refreshed": 78
  },
  "samples": {
   "smarkets_event": {
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-09T18:18:00.086350Z",
-   "description": null,
+   "created": "2026-12-11T19:18:22.879100Z",
+   "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/egypt-premier-league/2026/12/16/15-00/al-mokawloon-al-arab-vs-modern-sport-fc",
+   "full_slug": "/sport/football/south-africa-premier-soccer-league/2026/12/16/16-00/polokwane-city-vs-golden-arrows",
    "hidden": false,
-   "id": "45493405",
-   "inplay_enabled": true,
-   "modified": "2026-12-16T14:53:38.199983Z",
-   "name": "Al-Mokawloon al-Arab vs Modern Sport FC",
-   "parent_id": "37704623",
+   "id": "45497244",
+   "inplay_enabled": false,
+   "modified": "2026-12-16T14:52:54.877695Z",
+   "name": "Polokwane City vs Golden Arrows",
+   "parent_id": "35233288",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ALM vs. MOD",
-   "slug": "al-mokawloon-al-arab-vs-modern-sport-fc",
-   "special_rules": null,
+   "short_name": "POL vs. GOL",
+   "slug": "polokwane-city-vs-golden-arrows",
+   "special_rules": "",
    "start_date": "2026-12-16",
-   "start_datetime": "2026-12-16T15:00:00Z",
+   "start_datetime": "2026-12-16T16:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 45000,
-    "city": "World",
-    "country_code": "EGY",
-    "country_name": "Egypt",
-    "name": "Arab Contractors Stadium",
+    "capacity": 5000,
+    "city": "South Africa",
+    "country_code": "ZAF",
+    "country_name": "South Africa",
+    "latitude": -23.92421,
+    "longitude": 29.46512,
+    "name": "Old Peter Mokaba Stadium",
     "neutral": false
    }
   },
@@ -121,7 +123,7 @@
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 33,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 33,
    "WINNER_AND_OVER | Winner and over/under 4.5": 32,
-   "TO_QUALIFY | To qualify": 28,
+   "TO_QUALIFY | To qualify": 29,
    "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 28,
    "METHOD_OF_QUALIFICATION | Method of qualification": 14,
    "ANYTIME_GOALSCORER | Anytime goalscorer": 13,
@@ -163,41 +165,37 @@
     "bids": [
      {
       "price": 4902,
-      "quantity": 8638960
+      "quantity": 24908633
      },
      {
       "price": 4854,
-      "quantity": 21639210
+      "quantity": 19567738
      },
      {
-      "price": 4808,
-      "quantity": 1665529
-     },
-     {
-      "price": 4717,
-      "quantity": 11860000
+      "price": 4630,
+      "quantity": 14743000
      }
     ],
     "offers": [
      {
       "price": 4950,
-      "quantity": 453029
+      "quantity": 849866
      },
      {
       "price": 5000,
-      "quantity": 76850082
+      "quantity": 77310092
      },
      {
       "price": 5025,
-      "quantity": 2420691
+      "quantity": 500710
+     },
+     {
+      "price": 5051,
+      "quantity": 1930068
      },
      {
       "price": 5076,
       "quantity": 1970055
-     },
-     {
-      "price": 5102,
-      "quantity": 12095500
      }
     ]
    }
@@ -1014,15 +1012,15 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 584,
-   "total | Total": 300,
-   "total | 1st Half Total": 111,
-   "one_x_two | Match Odds": 37,
-   "both_to_score | Both Teams To Score": 37,
-   "correct_score | Correct Score": 37,
-   "other | Draw No Bet": 37,
-   "other | Double Chance": 37,
-   "other | Half-time Result": 29,
+   "handicap | Handicap": 571,
+   "total | Total": 293,
+   "total | 1st Half Total": 108,
+   "one_x_two | Match Odds": 36,
+   "both_to_score | Both Teams To Score": 36,
+   "correct_score | Correct Score": 36,
+   "other | Double Chance": 36,
+   "other | Draw No Bet": 36,
+   "other | Half-time Result": 28,
    "other | Match Result and Total Goals": 22,
    "half_time_full_time | Half Time/Full Time": 17,
    "to_qualify | To Qualify": 15,
@@ -1035,6 +1033,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-16T14:57:03+00:00",
+ "finished_utc": "2026-12-16T15:27:06+00:00",
  "refresh_status": "published"
 }
