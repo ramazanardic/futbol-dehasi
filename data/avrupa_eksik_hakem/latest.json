@@ -1,0 +1,89 @@
+{
+  "fetched_at": "2026-12-16T19:29:47.578439+00:00",
+  "matches": [
+    {
+      "event_id": "401875016",
+      "league": "ita.1",
+      "name": "Lazio at Frosinone",
+      "kickoff": "2026-12-18T17:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401874996",
+      "league": "ita.1",
+      "name": "Internazionale at Lecce",
+      "kickoff": "2026-12-18T19:45Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401884700",
+      "league": "ger.1",
+      "name": "Werder Bremen at Bayern Munich",
+      "kickoff": "2026-12-18T19:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401888363",
+      "league": "tur.1",
+      "name": "Goztepe at Amed SFK",
+      "kickoff": "2026-12-18T17:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401888219",
+      "league": "tur.1",
+      "name": "Fenerbahce at Kasimpasa",
+      "kickoff": "2026-12-18T17:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401875503",
+      "league": "ned.1",
+      "name": "Willem II at Telstar",
+      "kickoff": "2026-12-18T19:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    }
+  ]
+}
