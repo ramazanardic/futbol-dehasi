@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-16T07:26:46+00:00.
-Maç öncesi tahmin 751, doğrulanmış sonuç 642.
+Son kayıt turu (UTC) 2026-12-16T08:26:45+00:00.
+Maç öncesi tahmin 759, doğrulanmış sonuç 642.
 
 ## Aynı maçlarda 1X2 kör testi
 
@@ -22,13 +22,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 3-3 | 41.00 | 51.00 | +24.39% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 6.35 | -23.03% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 4-2 | 86.00 | 105.00 | +22.09% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 1 + 4.5 Üst | 14.80 | 17.95 | +21.28% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | 6+ Gol | 8.88 | 10.75 | +21.06% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 5.44 | -19.76% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | Skor 4-1 | 79.00 | 94.00 | +18.99% |
-| 2026-12-16 | Gamba Osaka – Kashiwa Reysol | MS 1 + 3.5 Üst | 9.35 | 11.00 | +17.65% |
-| 2026-12-16 | Persija Jakarta – Madura United FC | Dep 0.5 Alt | 1.58 | 1.84 | +16.46% |
-| 2026-12-16 | Manila Digger FC – Buriram United | 6+ Gol | 6.98 | 8.09 | +15.90% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-0 | 67.00 | 105.00 | +56.72% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-1 | 54.00 | 80.00 | +48.15% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 4-2 | 90.00 | 125.00 | +38.89% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 4.5 Üst | 14.00 | 19.10 | +36.43% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 3-0 | 22.30 | 30.00 | +34.53% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | MS 1 + 3.5 Üst | 7.77 | 10.40 | +33.85% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | MS 2 | 8.25 | 5.58 | -32.36% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | Skor 0-4 | 94.00 | 65.00 | -30.85% |
+| 2026-12-16 | Persija Jakarta – Madura United FC | 2Y 2 | 6.78 | 4.92 | -27.43% |
+| 2026-12-16 | Kashima Antlers – Machida Zelvia | Hnd(-1) 1 | 4.40 | 5.60 | +27.27% |
