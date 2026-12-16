@@ -90,7 +90,8 @@ def test_closing_is_last_row_before_kickoff_and_fair_by_group():
 
 def test_hourly_rows_convert():
     n = [{"kayit_utc": "2026-12-12T10:00:00+00:00", "kickoff_utc": "2026-12-12T17:00:00+00:00", "nesine_kod": 5,
-          "id": "x", "oranlar": {"MS 1": 2.0, "MS X": 3.0, "MS 2": 4.0, "İY 1": 2.5, "İY X": 2.0, "İY 2": 4.5}}]
+          "id": "x", "bulten_gozlem_utc": "2026-12-12T09:59:00Z",
+          "bulten_kickoff_utc": "2026-12-12T17:00:00Z", "oranlar": {"MS 1": 2.0, "MS X": 3.0, "MS 2": 4.0, "İY 1": 2.5, "İY X": 2.0, "İY 2": 4.5}}]
     [r] = NK.saatlik_satirlar(n)
     assert r["x12"] == [2.0, 3.0, 4.0] and r["iy"] == [2.5, 2.0, 4.5] and "ou25" not in r and "iyms" not in r
 
@@ -268,8 +269,9 @@ def test_karne_uses_dense_record_for_nesine_closing(tmp_path):
                              "nesine_kod": 7},
                             {"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T08:00:00+00:00",
                              "tur": "deger", "secim": "MS 1", "oran": 2.4, "adil_p": 0.45, "nesine_kod": 7}])
-    # Saatlik kayıt: MS kapanışı 2,30 (16:00). Sık kayıt: 16:57'de 2,20 ve İY/MS.
-    led.append("nesine", [{"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T16:00:00+00:00",
+    # Saatlik kayıt: MS kapanışı 2,30 (16:45). Sık kayıt: 16:57'de 2,20 ve İY/MS.
+    led.append("nesine", [{"id": "m", "kickoff_utc": ko, "kayit_utc": "2026-12-10T16:46:00+00:00",
+                           "bulten_kickoff_utc": ko, "bulten_gozlem_utc": "2026-12-10T16:45:00Z",
                            "nesine_kod": 7, "oranlar": {"MS 1": 2.3, "MS X": 3.3, "MS 2": 3.1}}])
     mon = dt.datetime(2026, 12, 14, 3, 0, tzinfo=UTC)
     s, e = HK.gecen_hafta(mon)
@@ -466,3 +468,52 @@ def test_fallback_legacy_state_does_not_refresh_an_unseen_or_future_record(tmp_p
     (tmp_path / NK.DURUM).write_text(json.dumps({"son_tur_utc": IK.iso(tick), "yakin": [101]}), encoding="utf-8")
     assert not NK.bulten(tmp_path, tick)
     assert NK.bulten(tmp_path, tick - dt.timedelta(minutes=1)) is None
+
+
+def _closing_example():
+    pick = {"id": "a", "nesine_kod": 101, "kickoff_utc": "2026-12-12T17:00:00Z",
+            "kayit_utc": "2026-12-12T16:00:00Z", "secim": "2.5 Üst", "oran": 2.0}
+    row = {"id": "a", "kod": 101, "ko": pick["kickoff_utc"], "t": "2026-12-12T16:54:00Z",
+           "ou25": [1.9, 1.9]}
+    return pick, row
+
+
+def test_karne_cannot_revive_market_from_older_dense_or_hourly_quote():
+    pick, row = _closing_example()
+    closed = {k: v for k, v in row.items() if k != "ou25"} | {"t": "2026-12-12T16:57:00Z"}
+    [out] = HK.nesine_kapanis_ekle([pick], [row, closed], [{**row, "t": "2026-12-12T16:55:00Z"}])
+    assert "nesine_kapanis" not in out
+
+
+def test_karne_uses_exact_kickoff_despite_reused_code_and_id():
+    pick, row = _closing_example()
+    rescheduled = {**row, "ko": "2026-12-13T17:00:00Z", "t": "2026-12-13T16:57:00Z", "ou25": [1.4, 3.2]}
+    [out] = HK.nesine_kapanis_ekle([pick], [row, rescheduled], [])
+    assert out["nesine_kapanis"] == 1.9
+
+
+def test_karne_rejects_pre_pick_and_marks_distant_quote_only_as_observation():
+    pick, row = _closing_example()
+    [out] = HK.nesine_kapanis_ekle([pick], [{**row, "t": pick["kayit_utc"]}], [])
+    assert "nesine_son_gozlem_orani" not in out
+    [out] = HK.nesine_kapanis_ekle([pick], [{**row, "t": "2026-12-12T16:25:00Z"}], [])
+    assert "nesine_clv" not in out and out["nesine_son_gozlem_orani"] == 1.9
+
+
+def test_hourly_close_uses_real_board_time_and_provider_kickoff():
+    pick, row = _closing_example()
+    hourly = {"id": row["id"], "nesine_kod": row["kod"], "kickoff_utc": row["ko"],
+              "bulten_kickoff_utc": row["ko"], "kayit_utc": row["t"],
+              "bulten_gozlem_utc": "2026-12-12T15:59:00Z", "oranlar": {"2.5 Üst": 1.9, "2.5 Alt": 1.9}}
+    [out] = HK.nesine_kapanis_ekle([pick], [], NK.saatlik_satirlar([hourly]))
+    assert "nesine_kapanis" not in out
+    [out] = HK.nesine_kapanis_ekle([pick], [], NK.saatlik_satirlar([
+        {**hourly, "bulten_gozlem_utc": "2026-12-12T16:50:00Z", "bulten_kickoff_utc": "2026-12-12T17:05:00Z"}]))
+    assert "nesine_kapanis" not in out
+
+
+def test_archive_does_not_merge_compact_groups_from_earlier_snapshot():
+    _, row = _closing_example()
+    closed = {k: v for k, v in row.items() if k != "ou25"} | {"t": "2026-12-12T16:57:00Z"}
+    by_kod, _ = NK.kapanis([row, closed])
+    assert "2.5 Üst" not in NK.piyasa(by_kod[101])

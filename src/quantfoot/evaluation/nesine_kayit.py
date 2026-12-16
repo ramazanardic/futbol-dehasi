@@ -506,7 +506,14 @@ def saatlik_satirlar(nesine: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]
             vals = [o.get(k) for k in keys]
             return vals if all(vals) else None
 
-        r = {"t": n.get("kayit_utc"), "kod": n.get("nesine_kod"), "id": n.get("id"), "ko": n.get("kickoff_utc"),
+        try:
+            observed, recorded = IK.utc(n["bulten_gozlem_utc"]), IK.utc(n["kayit_utc"])
+            provider_ko = IK.utc(n["bulten_kickoff_utc"])
+            if not observed <= recorded < provider_ko or provider_ko != IK.utc(n["kickoff_utc"]):
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        r = {"t": IK.iso(observed), "kod": n.get("nesine_kod"), "id": n.get("id"), "ko": IK.iso(provider_ko),
              "x12": grp(("MS 1", "MS X", "MS 2")), "ou25": grp(("2.5 Üst", "2.5 Alt")),
              "iy": grp(("İY 1", "İY X", "İY 2")), "iyms": grp(tuple(f"İY/MS {k}" for k in HTFT_ORDER)),
              "kaynak": "saatlik"}
@@ -518,21 +525,28 @@ def saatlik_satirlar(nesine: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]
 def kapanis(rows: Iterable[Mapping[str, Any]]) -> tuple[dict[Any, dict], dict[Any, dict]]:
     """Maç başına başlamadan önceki son Nesine satırı: (koda göre, ileri kayıt kimliğine göre).
 
-    Satırlar yalnız oran değişince yazıldığından son satırın oranları başlama anına kadar geçerlidir. Her grup
-    (MS, 2,5, İY, İY/MS) kendi son değeriyle birleştirilir: son satırda olmayan grup önceki satırdan gelir. Tüm
-    pazarlar (``p``) değişiklikler üst üste konarak birleştirilir (``adlandir`` ile okunur)."""
+    Son satır son gözlemdir, başlama anına kadar geçerli olduğu varsayılmaz. Özet gruplar tam anlık
+    görüntüdür; son satırda yoksa taşınmaz. Yalnız ham ``p``/``ad`` değişiklik kaydıdır."""
     by_kod: dict[Any, dict] = {}
     by_id: dict[Any, dict] = {}
-    for r in sorted(rows, key=lambda x: str(x.get("t") or "")):
+    valid = []
+    for r in rows:
         try:
-            if IK.utc(r["t"]) >= IK.utc(r["ko"]):
+            seen, kickoff = IK.utc(r["t"]), IK.utc(r["ko"])
+            if seen >= kickoff:
                 continue
         except (KeyError, TypeError, ValueError):
             continue
+        valid.append((seen, kickoff, r))
+    for _, kickoff, r in sorted(valid, key=lambda item: item[0]):
         for key, idx in ((r.get("kod"), by_kod), (r.get("id"), by_id)):
             if key is None:
                 continue
             cur = idx.setdefault(key, {})
+            if cur and IK.utc(cur["ko"]) != kickoff:
+                cur.clear()
+            for group in GROUPS:
+                cur.pop(group, None)
             cur.update({k: v for k, v in r.items() if v is not None and k not in ("p", "ad")})
             if r.get("p"):
                 cur["p"] = _birlestir(dict(cur.get("p") or {}), r["p"])

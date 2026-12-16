@@ -131,3 +131,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Canlı bülten okunamazsa yedek, geçmiş kapanış nesnesinden eski grupları birleştirmez; aynı maç için en son tek tam satırı okur. Son turdan yeni, gelecek tarihli veya aynı anda çelişkili satır kullanılmaz.
 - Yeni durum dosyası, son başarılı turdaki değişmemiş oranları yeniden yazmadan maç kimliği, başlama ve grup vektörünü eşleştiren kanıt özeti taşır. Eski durum dosyası bu kanıtı vermiyorsa yalnız kendi gözlem saati güncel satır kabul edilir.
 - Depodaki 12:07 UTC sabit durum dosyasıyla eski yedek 81, yeni korumalı yedek 18 maç döndürdü. Kalan maçlarda önceki satırdan taşınan dört 2,5 seçim oranı artık yer almıyor. Bu yalnız erişim hatası anındaki arşiv davranışıdır; canlı bülten kapsamı veya başarı ölçümü değildir.
+
+### Tur 19 — Haftalık karnede Nesine kapanış gözlemi
+
+- Kaydedilen seçimle bülten gözlemi aynı Nesine koduna (kod yoksa defter kimliğine) ve tam başlama saatine ait olmalı. Saatlik satırda gerçek bülten gözlemi ve sağlayıcının maç saati yoksa satır ölçülmez. Gözlem seçimden sonra, başlangıçtan kesinlikle önce olmalı.
+- Sık ve saatlik kayıt arasında en yeni gözlem kullanılır. Bu görüntüde bulunmayan bir pazar eski kayıttan taşınmaz; aynı anda çelişen fiyatlar reddedilir. Son 20 dakikadan daha eski oran, kapanış göstergesi yerine son gözlem olarak ayrılır. Son 20 dakikadaki oran da son görülen fiyattır, kesin kapanış fiyatı değildir.
+- `c3957d1` arşivinde dört tekil değerli seçimin üçünde önceki karne Nesine kapanışı hesaplıyordu. Yeni kuralda üçü de ölçüm dışında; keskin referans CLV kapsamı (1 seçim) ve seçim sayısı değişmedi. Geçen tam haftada Nesine örneklemi 2 → 0. Bu bir ölçüm düzeltmesidir, model başarısında değişim değildir.

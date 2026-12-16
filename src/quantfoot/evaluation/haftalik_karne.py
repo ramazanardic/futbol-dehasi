@@ -12,10 +12,9 @@ sabahı okunmak üzere ``haftalik-karne`` iş akışı üretir.
 - CLV: alınan oran × kapanış adil olasılığı − 1. Kapanış fiyatı yalnız MS ve 2,5 için tutulur; İY ve İY/MS
   seçimlerinde CLV yoktur.
 - Hafta: maçın başlama saatine göre (TSİ). Uyarıların haftası da maç saatine göredir.
-- Nesine kapanışı: seçimin Nesine'deki başlamadan önceki son oranı. Kaynak önce Ramazan'ın bilgisayarının sık kaydı
-  (``data/nesine_kayit``, 10 dakikada bir ve başlamaya 3 dakika kala), yoksa GitHub'ın saatlik kaydı
-  (``data/ileri_kayit/*/nesine.jsonl``). Oran farkı = alınan oran / Nesine kapanış oranı − 1 (erken almak kazandırdı
-  mı); Nesine CLV = alınan oran × Nesine kapanışının marjsız olasılığı − 1. İY ve İY/MS dahil bütün pazarlarda ölçülür.
+- Nesine kapanış yaklaşımı: maç saatinden önceki son doğrulanabilen bülten gözlemi. Yalnız seçimden sonra
+  ve başlamaya en çok 20 dakika kala görülmüş açık pazar ölçülür. Daha eski gözlem kapanış sayılmaz.
+  Oran farkı = alınan oran / gözlenen Nesine oranı − 1; Nesine CLV = alınan oran × marjsız olasılık − 1.
 """
 
 from __future__ import annotations
@@ -138,24 +137,60 @@ def ozet(picks: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
 
 def nesine_kapanis_ekle(picks: Sequence[Mapping[str, Any]], sik: Iterable[Mapping[str, Any]],
                         saatlik: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Seçimlere Nesine kapanış oranı (``nesine_kapanis``), oran farkı, Nesine CLV ve kaynağı ekler."""
-    kaynaklar = [("sık kayıt", NK.kapanis(sik)), ("saatlik kayıt", NK.kapanis(saatlik))]
+    """En yeni tam görüntü kullanılır; eski kayıt kapalı pazarı geri açamaz."""
+    latest: dict[tuple[str, str, dt.datetime], tuple[dt.datetime, str, dict]] = {}
+    for ad, rows in (("sık kayıt", sik), ("saatlik kayıt", saatlik)):
+        for row in rows:
+            try:
+                seen, ko = IK.utc(row["t"]), IK.utc(row["ko"])
+                if seen >= ko:
+                    continue
+            except (KeyError, TypeError, ValueError):
+                continue
+            odds = NK.piyasa(row)
+            keys = []
+            if row.get("kod") is not None:
+                keys.append(("kod", str(row["kod"]), ko))
+            if row.get("id"):
+                keys.append(("id", str(row["id"]), ko))
+                if row.get("kod") is None:
+                    keys.append(("kodsuz", str(row["id"]), ko))
+            for key in keys:
+                previous = latest.get(key)
+                if previous is None or seen > previous[0]:
+                    latest[key] = seen, ad, odds
+                elif seen == previous[0] and previous[2] != odds:
+                    latest[key] = seen, ad, {}  # Aynı anda çelişen kanıt.
+
     out = []
     for p in picks:
         q = dict(p)
-        for ad, (by_kod, by_id) in kaynaklar:
-            row = by_kod.get(p.get("nesine_kod")) if p.get("nesine_kod") is not None else None
-            row = row or by_id.get(p.get("id"))
-            sel = IK.norm_market(p.get("secim", ""))
-            oran = NK.piyasa(row).get(sel) if row else None
-            if not oran:
-                continue
-            fair = NK.adil(row).get(sel)
-            taken = float(p["oran"])
-            q.update(nesine_kapanis=oran, nesine_fark=taken / oran - 1.0, nesine_kaynak=ad,
-                     nesine_clv=taken * fair - 1.0 if fair else None)
-            break
         out.append(q)
+        try:
+            ko, picked = IK.utc(p["kickoff_utc"]), IK.utc(p["kayit_utc"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        code, mid = p.get("nesine_kod"), p.get("id")
+        candidates = ([latest.get(("kod", str(code), ko)), latest.get(("kodsuz", str(mid), ko))]
+                      if code is not None else [latest.get(("id", str(mid), ko))])
+        present = [r for r in candidates if r is not None]
+        if not present:
+            continue
+        seen, ad, odds = max(present, key=lambda r: r[0])
+        sel = IK.norm_market(p.get("secim", ""))
+        oran = odds.get(sel)
+        if (not oran or seen <= picked
+                or any(r[0] == seen and r[2] != odds for r in present)):
+            continue
+        q.update(nesine_son_gozlem_utc=IK.iso(seen), nesine_son_gozlem_orani=oran, nesine_kaynak=ad)
+        if ko - seen > dt.timedelta(minutes=NK.UYARI_YAS_DK):
+            continue
+        keys = next(keys for _, keys in PAZAR_GRUPLARI if sel.startswith(keys))
+        family = [k for k in odds if k.startswith(keys)]
+        fair = IK.devig_power([odds[k] for k in family])
+        taken = float(p["oran"])
+        q.update(nesine_kapanis=oran, nesine_fark=taken / oran - 1.0,
+                 nesine_clv=taken * fair[family.index(sel)] - 1.0 if fair else None)
     return out
 
 
@@ -191,7 +226,7 @@ def nesine_ozet(picks: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
 def _nesine_satir(baslik: str, picks: Sequence[Mapping[str, Any]]) -> str:
     o = nesine_ozet(picks)
     if not o["n"]:
-        return f"- {baslik}: Nesine kapanış oranı bilinen değerli seçim yok."
+        return f"- {baslik}: Kapanışa yakın doğrulanmış Nesine oranı yok."
     ci = f" ±{_pct(o['clv_ci'], 2, signed=False)}" if o.get("clv_ci") is not None else ""
     return (f"- {baslik}: {o['n']} seçim; alınan oran Nesine kapanışından ortalama {_pct(o['fark'], 2)} "
             f"(kapanıştan iyi {_pct(o['iyi'], 0, signed=False)}, kötü {_pct(o['kotu'], 0, signed=False)}); "
@@ -348,7 +383,8 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
     lines.append("")
 
     # Nesine kapanışı (sık kayıt varsa onunla): İY ve İY/MS dahil
-    lines += ["## Nesine kapanışına göre (İY ve İY/MS dahil)", ""]
+    lines += ["## Nesine kapanışına göre (İY ve İY/MS dahil)", "",
+              "Yalnız seçimden sonra, maçtan önceki son 20 dakikada gözlenen açık oranlar. Bu, kapanış anının garantisi değil.", ""]
     lines.append(_nesine_satir("Bu hafta", hafta_degerli))
     for ad, prefix in PAZAR_GRUPLARI:
         grup = [p for p in hafta_degerli if str(p.get("secim", "")).startswith(prefix)]
@@ -361,8 +397,7 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
         lines.append(f"- Sık kayıt (bilgisayardan, 10 dakikada bir): bu hafta {len(sik_mac)} maç; ölçülen seçimlerin "
                      f"{o_h['sik']} tanesi bu kayıttan, kalanı saatlik kayıttan.")
     else:
-        lines.append("- Sık kayıt (bilgisayardan, 10 dakikada bir) bu hafta yok; ölçü GitHub'ın saatlik kaydıyla "
-                     "(kapanışa en çok bir saat kala oran).")
+        lines.append("- Sık kayıt (bilgisayardan, 10 dakikada bir) bu hafta yok; varsa ölçü zamanı doğrulanmış GitHub bülten kaydından.")
     lines.append("")
 
     lines += _blok("Başlangıçtan bugüne: değerli seçimler", o_tum)
