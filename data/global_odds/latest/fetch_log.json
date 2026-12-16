@@ -1,18 +1,18 @@
 {
- "started_utc": "2026-12-16T10:14:43+00:00",
+ "started_utc": "2026-12-16T10:41:16+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 9,
-  "smarkets_markets": 708,
-  "smarkets_contracts": 926,
-  "smarkets_markets_illiquid": 201,
-  "smarkets_references": 7,
-  "matchbook_events": 172,
-  "matchbook_references": 11,
+  "smarkets_events": 24,
+  "smarkets_markets": 2243,
+  "smarkets_contracts": 2657,
+  "smarkets_markets_illiquid": 548,
+  "smarkets_references": 22,
+  "matchbook_events": 171,
+  "matchbook_references": 29,
   "polymarket_events": 1008,
   "polymarket_references": 0,
   "references_total": 308,
-  "usable_refreshed": 18
+  "usable_refreshed": 51
  },
  "samples": {
   "smarkets_event": {
@@ -27,7 +27,7 @@
    "hidden": false,
    "id": "45501720",
    "inplay_enabled": true,
-   "modified": "2026-12-16T09:51:11.966130Z",
+   "modified": "2026-12-16T10:31:07.643820Z",
    "name": "Ho Chi Minh City FC vs Kuching City",
    "parent_id": "45448564",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -54,13 +54,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-10T11:45:54.100Z",
+   "created": "2026-12-07T11:08:33.361Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45494939",
+   "event_id": "45488963",
    "hidden": false,
-   "id": "184736226",
+   "id": "184088950",
    "info": {
     "reason": ""
    },
@@ -68,131 +68,123 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-10T11:48:04.783Z",
+   "modified": "2026-12-07T11:08:49.435Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 9,
-   "CORRECT_SCORE | Correct score": 9,
-   "BTTS | Both teams to score": 9,
-   "OVER_UNDER | Over/under 0.5": 9,
-   "OVER_UNDER | Over/under 1.5": 9,
-   "OVER_UNDER | Over/under 2.5": 9,
-   "OVER_UNDER | Over/under 3.5": 9,
-   "OVER_UNDER | Over/under 4.5": 9,
-   "OVER_UNDER | Over/under 5.5": 9,
-   "OVER_UNDER | Over/under 6.5": 9,
-   "WINNER_AND_BTTS | Winner and both teams to score": 9,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 9,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 9,
-   "DOUBLE_CHANCE | Double chance": 9,
-   "WINNER_DNB | Draw No Bet": 9,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 9,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 8,
-   "HALF_FULL | Half-time/full-time": 8,
-   "SCORE_RANGE | Goal range": 8,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 8,
-   "EXACT_GOALS | Exact goals": 8,
-   "ODD_EVEN | Odd or even score": 8,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 8,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 8,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 8,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 8,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 8,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 8,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 8,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 8,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 8,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 8,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 8,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 8,
-   "ASIAN_HANDICAP | Asian Handicap Odisha FC -1.5 / Sporting Club Delhi +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Odisha FC -1.0 / Sporting Club Delhi +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Odisha FC -0.5 / Sporting Club Delhi +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Odisha FC +0.5 / Sporting Club Delhi -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Odisha FC +1.0 / Sporting Club Delhi -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Odisha FC +1.5 / Sporting Club Delhi -1.5": 1,
-   "HANDICAP_3_WAY | Handicap Odisha FC -1.0 / Sporting Club Delhi +1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Odisha FC -1.0 / Sporting Club Delhi +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Odisha FC -0.5 / Sporting Club Delhi +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Odisha FC +0.5 / Sporting Club Delhi -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Odisha FC -2.0 / Sporting Club Delhi +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Odisha FC -1.0 / Sporting Club Delhi +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Odisha FC +1.0 / Sporting Club Delhi -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Odisha FC +2.0 / Sporting Club Delhi -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | Odisha FC over/under 0.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Odisha FC over/under 1.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Odisha FC over/under 2.5 goals": 1,
-   "HOME_TEAM_OVER_UNDER | Odisha FC over/under 3.5 goals": 1
+   "WINNER_3_WAY | Full-time result": 24,
+   "CORRECT_SCORE | Correct score": 24,
+   "BTTS | Both teams to score": 24,
+   "OVER_UNDER | Over/under 0.5": 24,
+   "OVER_UNDER | Over/under 1.5": 24,
+   "OVER_UNDER | Over/under 2.5": 24,
+   "OVER_UNDER | Over/under 3.5": 24,
+   "OVER_UNDER | Over/under 4.5": 24,
+   "OVER_UNDER | Over/under 5.5": 24,
+   "OVER_UNDER | Over/under 6.5": 24,
+   "WINNER_AND_BTTS | Winner and both teams to score": 24,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 24,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 24,
+   "DOUBLE_CHANCE | Double chance": 24,
+   "WINNER_DNB | Draw No Bet": 24,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 24,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 23,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 23,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 23,
+   "HALF_FULL | Half-time/full-time": 23,
+   "SCORE_RANGE | Goal range": 23,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 23,
+   "EXACT_GOALS | Exact goals": 23,
+   "ODD_EVEN | Odd or even score": 23,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 23,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 23,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 23,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 23,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 23,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 23,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 23,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 23,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 23,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 23,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 23,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 23,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 23,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 23,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 22,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 22,
+   "TO_QUALIFY | To qualify": 6,
+   "ANYTIME_GOALSCORER | Anytime goalscorer": 5,
+   "FIRST_GOALSCORER | First goalscorer": 5,
+   "LAST_GOALSCORER | Last goalscorer": 5,
+   "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 5,
+   "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 5,
+   "WIN_MARGIN | Winning margin": 5,
+   "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 5,
+   "WHICH_TEAM_TO_SCORE | Which team to score": 5,
+   "LAST_TEAM_TO_SCORE | Last team to score": 5,
+   "NEXT_TEAM_TO_SCORE | Team to score first goal": 5,
+   "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 5,
+   "METHOD_OF_QUALIFICATION | Method of qualification": 5,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 5,
+   "BTTS_AND_OVER | Both teams to score and over/under 3.5": 4,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 4,
+   "GAME_TO_GO_OVERTIME | Will there be Extra Time": 4,
+   "GAME_TO_GO_PENALTIES | Will there be a Penalty Shootout": 4
   },
   "smarkets_contract": {
-   "competitor_id": 226372,
+   "competitor_id": 198185,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-10T11:45:54.135Z",
+   "created": "2026-12-07T11:08:33.392Z",
    "display_order": 0,
    "hidden": false,
-   "id": "508393617",
+   "id": "506815862",
    "info": {},
-   "market_id": "184736226",
-   "modified": "2026-12-10T11:45:54.135Z",
-   "name": "Odisha FC",
+   "market_id": "184088950",
+   "modified": "2026-12-07T11:08:33.392Z",
+   "name": "Atromitos Athens",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "508393617": {
+   "506815862": {
     "bids": [
      {
-      "price": 3906,
-      "quantity": 2624020
+      "price": 1163,
+      "quantity": 3487344
      },
      {
-      "price": 3876,
-      "quantity": 3054165
+      "price": 1136,
+      "quantity": 18607980
      },
      {
-      "price": 3846,
-      "quantity": 2933939
-     },
-     {
-      "price": 3817,
-      "quantity": 309067
-     },
-     {
-      "price": 3788,
-      "quantity": 2639916
+      "price": 1111,
+      "quantity": 9000900
      }
     ],
     "offers": [
      {
-      "price": 4065,
-      "quantity": 406504
+      "price": 1220,
+      "quantity": 4213144
      },
      {
-      "price": 4098,
-      "quantity": 3882791
+      "price": 1250,
+      "quantity": 4742652
      },
      {
-      "price": 4167,
-      "quantity": 2204900
+      "price": 1282,
+      "quantity": 3726167
      },
      {
-      "price": 4202,
-      "quantity": 1724733
+      "price": 1316,
+      "quantity": 3277300
      }
     ]
    }
@@ -1009,20 +1001,24 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 184,
-   "total | Total": 88,
-   "total | 1st Half Total": 33,
-   "one_x_two | Match Odds": 11,
-   "both_to_score | Both Teams To Score": 11,
-   "correct_score | Correct Score": 11,
-   "other | Double Chance": 11,
-   "other | Draw No Bet": 11,
-   "other | Half-time Result": 9,
-   "other | Half Time Result": 2,
-   "to_qualify | To Qualify": 1
+   "handicap | Handicap": 454,
+   "total | Total": 231,
+   "total | 1st Half Total": 87,
+   "one_x_two | Match Odds": 29,
+   "both_to_score | Both Teams To Score": 29,
+   "correct_score | Correct Score": 29,
+   "other | Double Chance": 29,
+   "other | Draw No Bet": 29,
+   "other | Half-time Result": 23,
+   "other | Match Result and Total Goals": 8,
+   "to_qualify | To Qualify": 7,
+   "other | Half Time Result": 6,
+   "half_time_full_time | Half Time/Full Time": 5,
+   "other | Odd or Even Total": 4,
+   "other | Match Result and Both Teams To Score": 4
   }
  },
- "mode": "light (4 h)",
- "finished_utc": "2026-12-16T10:15:01+00:00",
+ "mode": "light (8 h)",
+ "finished_utc": "2026-12-16T10:41:38+00:00",
  "refresh_status": "published"
 }
