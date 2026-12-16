@@ -1,0 +1,16 @@
+# Polymarket maç önü deneyi
+
+Maç önü kayıt: 0.
+Son taramada Polymarket referansı: 0. Yeni birebir eşleşme: 0.
+
+Çizgi, takım sırası ve başlama saati eşit. İki kaynak en fazla 30 dakika aralıklı, 45 dakikadan taze. Kayıt maçtan en az 30 dakika önce. Canlı kararları değiştirmez.
+İlk iki kol: mevcut fiyat modeli ve %20 Polymarket fiyatı içeren karışım. Akış grubunda üç kol aynı maçlarda kıyaslanır. İşaret yalnız aynı 1X2 tarafındaki büyük YES işlemleri ve aynı yönlü taze fiyat hareketinden gelir; tüm para akışı değildir.
+2,5 golde yönlü işlem kanıtı kullanılmadığı için sadece fiyat kıyaslanır. Düşük log-loss daha iyi; küçük örneklemle üstünlük veya kâr çıkarılmaz.
+
+| Pazar | Maç | Mevcut | + Poly fiyatı | + Akış |
+|---|---:|---:|---:|---:|
+| 1X2 | 0 | - | - | - |
+| MS X | 0 | - | - | - |
+| 1X2 + akış | 0 | - | - | - |
+| MS X + akış | 0 | - | - | - |
+| 2.5 | 0 | - | - | - |
