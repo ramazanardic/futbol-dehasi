@@ -22,6 +22,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.sema import ANAHTARLAR, ArsivMaci, MacSatiri, satir_hatasi  # noqa: E402
 from quantfoot.data.veri_kesimi import VERI_BASLANGIC, satir_tutulur  # noqa: E402
 
 # (dosya, tarih sütunu, sezon sütunu, takım sütunları)
@@ -34,6 +35,45 @@ DOSYALAR: tuple[tuple[str, str | None, str | None, tuple[str, ...]], ...] = (
 )
 # Takımı belli olmayan maç kullanılamaz: boş ya da bir aracın NaN'ı metne çevirdiği "nan" adı.
 GECERSIZ_AD = {"", "nan", "none", "null", "<na>"}
+# Sıfır gürültü: şemadan geçmeyen satır silinir; aynı maç birden çok kez varsa skorlar uyuşuyorsa en eksiksiz kayıt
+# (İY skoru olan, sonra kaynak sırası) kalır, uyuşmuyorsa çelişkili grubun tamamı silinir.
+SEMALAR = {"data/matches.csv": MacSatiri, "data/arsiv/maclar.csv.gz": ArsivMaci}
+KAYNAK_SIRASI = {"football-data": 0, "openfootball": 1, "footballcsv": 2, "openligadb": 3, "jfjelstul/worldcup": 4,
+                 "martj42": 5, "espn": 6, "football_charts": 7, "schochastics": 8, "wikipedia": 9}
+SKOR = {MacSatiri: ("FTHome", "FTAway"), ArsivMaci: ("hg", "ag")}
+IY = {MacSatiri: ("HTHome", "HTAway"), ArsivMaci: ("iy_ev", "iy_dep")}
+
+
+def _tekillestir(header: list[str], rows: list[list[str]], model) -> tuple[list[list[str]], int, int]:
+    """(kalan, silinen_kopya, silinen_celiskili): satır sırası korunur."""
+    idx = {c: header.index(c) for c in header}
+    anahtar = ANAHTARLAR[model]
+    gruplar: dict[tuple, list[int]] = {}
+    for i, r in enumerate(rows):
+        k = tuple(r[idx[a]].strip().casefold() for a in anahtar)
+        if k[0]:
+            gruplar.setdefault(k, []).append(i)
+    sil: set[int] = set()
+    kopya = celiski = 0
+    for uyeler in gruplar.values():
+        if len(uyeler) < 2:
+            continue
+        skorlar = {tuple(rows[i][idx[c]].strip() for c in SKOR[model]) for i in uyeler}
+        if len(skorlar) > 1:
+            sil.update(uyeler)
+            celiski += len(uyeler)
+            continue
+
+        def oncelik(i: int) -> tuple:
+            r = rows[i]
+            iy_var = all(r[idx[c]].strip() for c in IY[model] if c in idx)
+            kaynak = r[idx["kaynak"]] if "kaynak" in idx else ""
+            return (not iy_var, KAYNAK_SIRASI.get(kaynak, 99), i)
+
+        tut = min(uyeler, key=oncelik)
+        sil.update(i for i in uyeler if i != tut)
+        kopya += len(uyeler) - 1
+    return [r for i, r in enumerate(rows) if i not in sil], kopya, celiski
 OZET = ROOT / "data" / "veri_kesimi.json"
 
 
@@ -74,8 +114,18 @@ def isle(rel: str, tarih_col: str | None, sezon_col: str | None, takim_cols: tup
             ad_gecersiz += 1
             continue
         kalan.append(r)
+    sema_bozuk = kopya = celiski = 0
+    if (model := SEMALAR.get(rel)) is not None:
+        gecerli = []
+        for r in kalan:
+            if satir_hatasi(model, dict(zip(header, r))) is None:
+                gecerli.append(r)
+            else:
+                sema_bozuk += 1
+        kalan, kopya, celiski = _tekillestir(header, gecerli, model)
     return {"dosya": rel, "once": len(rows), "sonra": len(kalan), "silinen": len(rows) - len(kalan),
-            "takim_adi_gecersiz": ad_gecersiz,
+            "takim_adi_gecersiz": ad_gecersiz, "sema_bozuk": sema_bozuk, "mukerrer_kopya": kopya,
+            "mukerrer_celiskili": celiski,
             "_icerik": _yaz_metin(header, kalan, terminator, bom), "_yol": path}
 
 
@@ -133,7 +183,8 @@ def main(argv: list[str] | None = None) -> int:
     sonuclar = [isle(*d) for d in DOSYALAR if (ROOT / d[0]).exists()]
     for s in sonuclar:
         print(f"{s['dosya']}: {s['once']} -> {s['sonra']} (silinecek {s['silinen']}; "
-              f"geçersiz takım adı {s['takim_adi_gecersiz']})")
+              f"geçersiz takım adı {s['takim_adi_gecersiz']}; şema dışı {s['sema_bozuk']}; "
+              f"kopya {s['mukerrer_kopya']}; çelişkili mükerrer {s['mukerrer_celiskili']})")
     toplam = sum(s["silinen"] for s in sonuclar)
     if args.kontrol:
         return 1 if toplam else 0

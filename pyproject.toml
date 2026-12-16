@@ -19,6 +19,7 @@ dependencies = [
     "requests>=2.32",
     "filelock>=3.13",
     "lxml>=5",
+    "pydantic>=2.7",
 ]
 
 [project.optional-dependencies]
