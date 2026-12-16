@@ -2,7 +2,8 @@
 
 ``/soccer/all`` taraması (scripts/arsiv_espn_tara.py) bazı ligleri eksik getiriyor (ör. por.1 2026/27: 27 maç); lig
 bazlı uç tam liste verir. Günde lig başına 1 istek, nazik hız (~3 istek/sn). Yalnız sonuç satırı saklanır; ESPN bu
-uçta İY skoru vermez, bu yüzden iy_* BOŞ kalır (uydurulmaz).
+uçta İY skoru vermez, bu yüzden iy_* BOŞ kalır (uydurulmaz). Son toplama denemesi ayrıca
+``<lig>.collection-audit.json`` dosyasında gün gün raporlanır; arşiv birleştiricisi bu dosyayı okumaz.
 
     python scripts/espn_lig_tara.py --lig por.1 rus.1 --bas 2026-07-01 --bit 2026-11-28 --cikti /workspace/arsiv_ham/espn_lig
 """
@@ -51,19 +52,35 @@ def compact(payload: dict, slug: str) -> list[dict]:
     return out
 
 
-def fetch(slug: str, day: dt.date, s: requests.Session) -> list[dict] | None:
+def fetch(slug: str, day: dt.date, s: requests.Session, *, audit: dict | None = None) -> list[dict] | None:
+    def record(status, http_status=None, raw_events=None, accepted=None):
+        if audit is not None:
+            audit.update(status=status, http_status=http_status, raw_events=raw_events,
+                         accepted_results=accepted, attempts=t + 1)
+
     for t in range(3):
         try:
             r = s.get(URL.format(slug=slug), params={"dates": day.strftime("%Y%m%d"), "limit": 200}, timeout=30)
             if r.status_code == 200:
-                payload = r.json()
+                try:
+                    payload = r.json()
+                except ValueError:
+                    record("invalid_json", 200)
+                    time.sleep(2 * (t + 1))
+                    continue
                 if isinstance(payload, dict) and isinstance(payload.get("events"), list):
-                    return compact(payload, slug)
+                    rows = compact(payload, slug)
+                    count = len(payload["events"])
+                    status = "results" if rows else "no_accepted_results" if count else "source_empty"
+                    record(status, 200, count, len(rows))
+                    return rows
+                record("invalid_schema", 200)
                 return None
+            record("http_error", r.status_code)
             if r.status_code in (400, 404):
                 return None
-        except (requests.RequestException, ValueError):
-            pass
+        except requests.RequestException:
+            record("request_error")
         time.sleep(2 * (t + 1))
     return None
 
@@ -75,9 +92,13 @@ def run(slugs: list[str], start: dt.date, end: dt.date, out: Path, gap: float = 
     res = {}
     for slug in slugs:
         rows, conflict, fail = {}, set(), 0
+        daily = []
         day = start
         while day <= end:
-            got = fetch(slug, day, s)
+            evidence = {}
+            got = fetch(slug, day, s, audit=evidence)
+            daily.append({"date": day.isoformat(), "observed_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                          **evidence})
             if got is None:
                 fail += 1
             for r in got or []:
@@ -96,6 +117,11 @@ def run(slugs: list[str], start: dt.date, end: dt.date, out: Path, gap: float = 
                     g.write(json.dumps(r, ensure_ascii=False) + "\n")
             temp.replace(path)
         res[slug] = {"mac": len(rows), "basarisiz_gun": fail, "kimlik_celiskisi": len(conflict), "yazildi": written}
+        audit_path = out / f"{slug}.collection-audit.json"
+        audit_temp = audit_path.with_suffix(".json.tmp")
+        audit_temp.write_text(json.dumps({"league": slug, "summary": res[slug], "days": daily},
+                                         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        audit_temp.replace(audit_path)
         print(slug, res[slug], flush=True)
     return res
 
