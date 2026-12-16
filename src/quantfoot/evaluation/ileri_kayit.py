@@ -507,6 +507,7 @@ def result_known_at(row, *, needs_half=False, kickoff=None):
 def verified_results(rows, predictions=None):
     """Exclude conflicting evidence regardless of input order. Keep the raw ledger intact."""
     from quantfoot.data.arsiv import espn_score_status
+    from quantfoot.data.fixture_time import fixture_time
     from quantfoot.evaluation.espn_score_cache import safe_cached_espn_score
 
     valid, blocked = {}, set()
@@ -537,6 +538,8 @@ def verified_results(rows, predictions=None):
             continue
         try:
             ko = utc(row["kickoff_utc"])
+            if "espn_kickoff_utc" in row and fixture_time(row["espn_kickoff_utc"]) != ko:
+                continue
             predicted = (predictions or {}).get(mid)
             if predicted is not None and ko != utc(predicted["kickoff_utc"]):
                 continue

@@ -720,3 +720,36 @@ def test_late_halftime_evidence_does_not_delay_known_full_time():
     assert IK.result_known_at(early, needs_half=True) is None
     assert IK.result_known_at(dict(proof, ht_verified_utc="broken"), needs_half=True) is None
     assert IK.result_known_at(dict(proof, ht_verified_utc="2026-01-01T00:00:00Z"), needs_half=True) is None
+
+
+def test_result_for_shifted_provider_kickoff_is_not_backdated_to_forecast(tmp_path):
+    ledger = IK.Ledger(tmp_path)
+    S.kaydet(ledger, _refs(_ref()), T0, None)
+    ahead = T0 + dt.timedelta(hours=12)
+    shifted = [{**_events(None)[0], "kickoff": "2026-12-12T17:15:00Z"}]
+    got = S.sonuc(ledger, ahead, day_events=lambda _: shifted, fetch_event=lambda _: _espn(), clock=lambda: ahead)
+    assert got["sonuc"] == 0 and not ledger.read("sonuclar")
+
+
+def test_result_availability_is_when_provider_response_was_observed(tmp_path):
+    ledger = IK.Ledger(tmp_path)
+    S.kaydet(ledger, _refs(_ref()), T0, None)
+    started = T0 + dt.timedelta(hours=12)
+    observed = started + dt.timedelta(minutes=4)
+    S.sonuc(ledger, started, day_events=_events, fetch_event=lambda _: _espn(), clock=lambda: observed)
+    result, = ledger.read("sonuclar")
+    assert IK.result_known_at(result) == observed
+    assert IK.utc(result["espn_kickoff_utc"]) == IK.utc(KO)
+
+
+def test_verified_results_rejects_disagreeing_explicit_provider_kickoff():
+    row = dict(id="a", kickoff_utc=KO, ft=[1, 0], espn_kickoff_utc="2026-12-12T17:10:00Z")
+    assert not IK.verified_results([row], {"a": {"kickoff_utc": KO}})
+
+
+def test_result_ignores_score_when_summary_conflicts_with_scoreboard_kickoff(tmp_path):
+    ledger = IK.Ledger(tmp_path)
+    S.kaydet(ledger, _refs(_ref()), T0, None)
+    now = T0 + dt.timedelta(hours=12)
+    assert S.sonuc(ledger, now, day_events=_events, clock=lambda: now,
+                   fetch_event=lambda _: _espn(kickoff_iso="2026-12-12T17:15:00Z"))["sonuc"] == 0

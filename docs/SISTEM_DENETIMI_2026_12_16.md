@@ -137,3 +137,9 @@ Sabit ana dal örneğinde 655 ham sonuçtan 49 gollü maçın kanıt etiketi olm
 - Kaydedilen seçimle bülten gözlemi aynı Nesine koduna (kod yoksa defter kimliğine) ve tam başlama saatine ait olmalı. Saatlik satırda gerçek bülten gözlemi ve sağlayıcının maç saati yoksa satır ölçülmez. Gözlem seçimden sonra, başlangıçtan kesinlikle önce olmalı.
 - Sık ve saatlik kayıt arasında en yeni gözlem kullanılır. Bu görüntüde bulunmayan bir pazar eski kayıttan taşınmaz; aynı anda çelişen fiyatlar reddedilir. Son 20 dakikadan daha eski oran, kapanış göstergesi yerine son gözlem olarak ayrılır. Son 20 dakikadaki oran da son görülen fiyattır, kesin kapanış fiyatı değildir.
 - `c3957d1` arşivinde dört tekil değerli seçimin üçünde önceki karne Nesine kapanışı hesaplıyordu. Yeni kuralda üçü de ölçüm dışında; keskin referans CLV kapsamı (1 seçim) ve seçim sayısı değişmedi. Geçen tam haftada Nesine örneklemi 2 → 0. Bu bir ölçüm düzeltmesidir, model başarısında değişim değildir.
+
+### Tur 20 — ESPN sonucunun maç saati ve gözlem zamanı
+
+- İleri defter sonucu için ESPN adayları tahmindeki tam başlama saatiyle süzülür. Genel takım eşleştiricisinin 20 dakikalık toleransı burada kullanılmaz. ESPN özetinde farklı bir maç saati veya olay kimliği varsa sonuç reddedilir. Yeni ESPN satırı sağlayıcı saatini ayrıca kaydeder; okuyucu bu açık kanıt tahmin saatine ters düşüyorsa sonucu ölçmez.
+- ESPN sonucu çekim turunun başlangıç saatine değil, yanıtın alındığı saate yazılır. Böylece o arada üretilen bir tahmin, sonucu önceden bilmiş sayılarak eğitilemez. Tekrar kullanılan yanıtın gözlem saati ileri alınmaz.
+- Sabit `9663b6a` arşivinde 273 kanonik ESPN sonucu önceki şemadaydı (ayrı sağlayıcı saati yok); geriye dönük olarak teyit edilmiş sayılmadı ve ham kayıtlar değiştirilmedi. Aynı defterde 645 mevcut tahmin–sonuç eşleşmesi değişmedi. Yeni kural dört regresyonla, kırmızıdan yeşile, doğrulandı.

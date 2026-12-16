@@ -49,6 +49,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 import gunun_maclari as G  # noqa: E402  (maç gruplama ve ad eşleme aynı kalsın)
 
 from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.fixture_time import fixture_time
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 
 DEFAULT_ROOT = ROOT / "data" / "ileri_kayit"
@@ -491,8 +492,8 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
           fetch_event: Callable | None = None, clock: Callable | None = None) -> dict[str, Any]:
     from quantfoot.data import espn_eslestir as SI
 
-    clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
     use_secondary = day_events is None and fetch_event is None
+    clock = clock or ((lambda: dt.datetime.now(dt.timezone.utc)) if use_secondary else (lambda: now))
     if day_events is None:
         day_events = SI.espn_day_events
     if fetch_event is None:
@@ -531,14 +532,18 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
             continue
         for ev in got:
             pool.setdefault(ev["id"], ev)
-    events = list(pool.values())
+    events_by_kickoff: dict[dt.datetime, list[dict]] = {}
+    for event in pool.values():
+        if (provider_ko := fixture_time(event.get("kickoff"))) is not None:
+            events_by_kickoff.setdefault(provider_ko, []).append(event)
     from quantfoot.data.arsiv import espn_score_status
     from quantfoot.evaluation.settlement import ESPN_TEAM_COUNTS, _pair, stats_from
 
     rows = []
-    fetched: dict[str, dict | None] = {}
+    fetched: dict[str, tuple[dict | None, dt.datetime]] = {}
     for t in todo:
-        ev = SI.match_event({"home": t["home"], "away": t["away"], "kickoff_utc": t["kickoff_utc"]}, events)
+        kickoff = IK.utc(t["kickoff_utc"])
+        ev = SI.match_event(t, events_by_kickoff.get(kickoff, []))
         if ev is None:
             stats["sonuc_eslesmedi"] += 1
             if t["id"] in targets:
@@ -563,12 +568,18 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
             continue
         if eid not in fetched:
             try:
-                fetched[eid] = fetch_event(eid)
+                response = fetch_event(eid)
             except Exception:  # noqa: BLE001 - tek maçın hatası diğerlerini durdurmaz
-                fetched[eid] = None
-        observed = fetched[eid]
+                response = None
+            fetched[eid] = response, clock()
+        observed, seen_at = fetched[eid]
         if not isinstance(observed, dict) or str(observed.get("status") or "").startswith("hata:"):
             stats["sonuc_istek_hata"] += 1
+            continue
+        if (seen_at < now or seen_at <= kickoff
+                or ("kickoff_iso" in observed and fixture_time(observed["kickoff_iso"]) != kickoff)
+                or ("espn_event_id" in observed and str(observed["espn_event_id"]) != str(eid))):
+            stats["sonuc_teyitsiz"] += 1
             continue
         got = _final_scores(observed)
         if got is None:
@@ -596,14 +607,14 @@ def sonuc(ledger: IK.Ledger, now: dt.datetime, *, day_events: Callable | None = 
             if isinstance(performance, dict) and performance and observed.get("prior_performance_event_id") == str(eid):
                 try:
                     observed_at = IK.utc(observed["prior_performance_seen_utc"])
-                    if IK.utc(t["kickoff_utc"]) < observed_at <= clock():
+                    if kickoff < observed_at <= seen_at:
                         details["gecmis_performans"] = {**performance, "kaynak": "ESPN",
                                                            "espn_event": str(eid), "gozlem_utc": IK.iso(observed_at)}
                 except (KeyError, TypeError, ValueError):
                     pass
         used_espn.add(str(eid))
-        rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"], "kayit_utc": IK.iso(now), "ft": ft, "ht": ht,
-                     "durum": status, "espn_event": ev["id"], "espn_ev": ev["home_names"][0],
+        rows.append({"id": t["id"], "kickoff_utc": t["kickoff_utc"], "kayit_utc": seen_at.isoformat(), "ft": ft, "ht": ht,
+                     "durum": status, "espn_event": ev["id"], "espn_kickoff_utc": IK.iso(kickoff), "espn_ev": ev["home_names"][0],
                      "espn_dep": ev["away_names"][0], **details})
     stats["sonuc"] = ledger.append("sonuclar", rows)
     return stats
