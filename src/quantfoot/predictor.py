@@ -186,14 +186,22 @@ def _ht_ft_from_matrix(mat: Sequence[Sequence[float]], target_1x2: Sequence[floa
         return None
     seed = ym.predict_markets(lam, mu, division=league or None)["İY/MS"]
     cells = np.array([seed[f"İY/MS {lab}"] for lab in ym.HTFT_LABELS]).reshape(3, 3)
-    rows = np.asarray(half_1x2)[:, None]
-    cols = np.asarray(target_1x2)
+    rows = np.asarray(half_1x2, dtype=float)
+    cols = np.asarray(target_1x2, dtype=float)
+    if (rows.shape != (3,) or cols.shape != (3,)
+            or not all(np.isfinite(v).all() and (v >= 0).all() and abs(v.sum() - 1.0) <= 1e-9
+                       for v in (rows, cols))):
+        return None
+    rows = rows[:, None]
     for _ in range(500):
-        cells *= rows / cells.sum(axis=1, keepdims=True)
-        cells *= cols / cells.sum(axis=0)
-        if np.max(np.abs(cells.sum(axis=1, keepdims=True) - rows)) < 1e-10:
+        row_totals = cells.sum(axis=1, keepdims=True)
+        cells *= np.divide(rows, row_totals, out=np.zeros_like(rows), where=row_totals > 0)
+        col_totals = cells.sum(axis=0)
+        cells *= np.divide(cols, col_totals, out=np.zeros_like(cols), where=col_totals > 0)
+        if (np.max(np.abs(cells.sum(axis=1, keepdims=True) - rows)) < 1e-10
+                and np.max(np.abs(cells.sum(axis=0) - cols)) < 1e-10):
             return dict(zip(HT_FT_LABELS, cells.ravel().tolist()))
-    raise ArithmeticError("HT/FT marginal fit did not converge")
+    return None
 
 
 def _grid_means(mat: Sequence[Sequence[float]]) -> tuple[float, float]:
@@ -339,8 +347,11 @@ def predict_match(
         e = elo_to_1x2(inp.home_elo, inp.away_elo, neutral=inp.neutral)
         elo_1x2_vec = [e["home"], e["draw"], e["away"]]
 
+    from quantfoot.markets.selection_policy import valid_market_odds
+
     market_1x2_vec: list[float] | None = None
-    if inp.sharp_1x2_odds is not None:
+    if (inp.market_weight > 0 and inp.sharp_1x2_odds is not None
+            and valid_market_odds(inp.sharp_1x2_odds, 3)):
         market_1x2_vec = devig_power(inp.sharp_1x2_odds)
 
     # 6. Multi-Model Logarithmic Opinion Pool (using OOS-learned weights when supplied)
@@ -443,11 +454,12 @@ def predict_match(
         bivariate_weight=inp.bivariate_weight,
     )
     target_over25: float | None = None
+    p_over25_mkt: float | None = None
     # The O/U price keeps its own weight: market_weight even when no 1X2 price exists, so a model-only
     # run (market_weight=0) no longer publishes the market's over 2.5 while its goal rates ignore it.
     w_ou = (w_mkt if market_1x2_vec is not None
             else max(0.0, min(DEFAULT_CONFIG.fusion.max_market_weight, float(inp.market_weight))))
-    if inp.sharp_ou25_odds is not None:
+    if w_ou > 0 and inp.sharp_ou25_odds is not None and valid_market_odds(inp.sharp_ou25_odds, 2):
         p_over25_mkt = devig_power(inp.sharp_ou25_odds)[0]
         lo_s, hi_s = 0.55, 1.55
         for _ in range(22):
@@ -478,7 +490,7 @@ def predict_match(
     final_dc_mat = score_matrix(final_h, final_a, rho=rho)
     final_bp_mat = bivariate_poisson_matrix(final_h, final_a, lambda3=bp_lam3, diag_inflation=bp_diag)
     final_mat = _blend_matrices(final_dc_mat, final_bp_mat, inp.bivariate_weight)
-    if inp.sharp_ou25_odds is not None:
+    if p_over25_mkt is not None:
         p_o25_model = sum(final_mat[h][a] for h in range(len(final_mat)) for a in range(len(final_mat)) if h + a >= 3)
         target_over25 = w_ou * p_over25_mkt + (1.0 - w_ou) * p_o25_model
     if inp.goal_dispersion:

@@ -40,6 +40,18 @@ import requests
 from requests.adapters import HTTPAdapter
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from quantfoot.data.fixture_scope import excluded
+from quantfoot.markets.selection_policy import MAX_BOOK_TOTAL, MIN_BOOK_TOTAL
+
+
+def _out_of_scope_exchange_event(event: dict) -> bool:
+    name = str(event.get("name") or "")
+    teams = name.split(" vs ", 1)
+    return excluded(event) or (len(teams) == 2 and excluded({"home": teams[0], "away": teams[1]}))
+
 OUT = ROOT / "data" / "global_odds" / "latest"
 UA = {"User-Agent": "Mozilla/5.0 (QuantFoot research; contact via repository)"}
 
@@ -427,7 +439,7 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
                 break
             js = r.json()
             for e in js.get("events", []):
-                if e["id"] not in seen_ids:
+                if e["id"] not in seen_ids and not _out_of_scope_exchange_event(e):
                     seen_ids.add(e["id"])
                     events.append(e)
             nxt = (js.get("pagination") or {}).get("next_page")
@@ -568,11 +580,15 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
         if kind == "1x2" and {"HOME", "DRAW", "AWAY"} <= set(probs):
             p = [probs["HOME"], probs["DRAW"], probs["AWAY"]]
             s = sum(p)
+            if not MIN_BOOK_TOTAL <= s <= MAX_BOOK_TOTAL:
+                continue
             rec["x12"] = [round(s / x, 4) for x in p]  # margin-free odds from the exchange mid
             rec["x12_spread"] = round(spreads[mid_id], 4)
         if kind == "ou25" and {"OVER", "UNDER"} <= set(probs):
             p = [probs["OVER"], probs["UNDER"]]
             s = sum(p)
+            if not MIN_BOOK_TOTAL <= s <= MAX_BOOK_TOTAL:
+                continue
             rec["ou"] = [2.5, [round(s / x, 4) for x in p]]
             rec["ou_spread"] = round(spreads[mid_id], 4)
         if kind == "direct" and len(labelled.get(mid_id, {})) == n_contracts.get(mid_id):  # every outcome quoted
@@ -601,7 +617,7 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
             break
         js = r.json()
         batch = js.get("events", [])
-        events += batch
+        events += [event for event in batch if not _out_of_scope_exchange_event(event)]
         offset += len(batch)
         if not batch or offset >= js.get("total", 0):
             break
@@ -616,7 +632,7 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
         if not backs or not lays:
             return None
         pb, pl = 1 / max(backs), 1 / min(lays)  # back = lower probability bound, lay = upper
-        return (pb + pl) / 2, pl - pb
+        return ((pb + pl) / 2, pl - pb) if 0 < pb <= pl < 1 else None
 
     out = []
     for ev in events:
@@ -637,6 +653,8 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
             if not runners or any(x is None for x in mids) or max(x[1] for x in mids) > MAX_SPREAD:
                 continue  # incomplete or illiquid book
             total = sum(x[0] for x in mids)
+            if not MIN_BOOK_TOTAL <= total <= MAX_BOOK_TOTAL:
+                continue
             if m.get("market-type") == "one_x_two" and len(runners) == 3:
                 by = {x["name"].strip(): mid[0] for x, mid in zip(runners, mids)}
                 draw = next((v for k, v in by.items() if k.lower() == "draw"), None)

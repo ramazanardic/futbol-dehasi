@@ -742,3 +742,17 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+def test_pro_with_zero_market_weight_ignores_bad_total_input():
+    from dataclasses import replace
+
+    inp = MatchForecastInput(home="A", away="B", market_weight=0)
+    base = predict_match(inp)
+    bad = predict_match(replace(inp, sharp_ou25_odds=(0.9, 1.9)))
+    assert base == bad
+
+
+def test_impossible_half_time_fit_omits_only_that_market():
+    from quantfoot.predictor import _ht_ft_from_matrix
+
+    assert _ht_ft_from_matrix([[0.2, 0.25], [0.25, 0.3]], [0.2, 0.2, 0.2], [0.2, 0.6, 0.2]) is None

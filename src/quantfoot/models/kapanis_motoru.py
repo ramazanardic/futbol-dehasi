@@ -219,6 +219,12 @@ def predict_from_odds(
     sharp_ou25_odds: Sequence[float] | None = None,
 ) -> dict[str, float]:
     """Fair probabilities for one match from its sharp (Pinnacle) 1X2 and, if known, over/under 2.5 prices."""
+    from quantfoot.markets.selection_policy import valid_market_odds
+
+    if not valid_market_odds(sharp_1x2_odds, 3):
+        raise ValueError("1X2 price has invalid odds or margin")
+    if sharp_ou25_odds is not None and not valid_market_odds(sharp_ou25_odds, 2):
+        raise ValueError("2.5 price has invalid odds or margin")
     p = devig_power_batch(np.array([sharp_1x2_odds], dtype=float))
     if not np.isfinite(p).all():
         raise ValueError("A valid 1X2 price (three decimal odds above 1) is required.")
@@ -245,14 +251,10 @@ def _pick(market: str, p: float, odds: float) -> Pick:
     return Pick(market, round(p, 4), odds, round(edge, 4), round(ham_pay(p, odds), 4))
 
 
-_EXCLUDED_MARKETS = {"1X", "12", "X2", "1-X", "1-2", "X-2", "Tek", "Çift", "İY Tek", "İY Çift", "2Y Tek", "2Y Çift"}
-
-
 def _disallowed_market(market: str) -> bool:
-    m = market.strip()
-    if m in _EXCLUDED_MARKETS or "Çifte" in m or "ÇŞ" in m or m.upper().startswith(("CS", "ÇŞ", "ÇS")):
-        return True
-    return False
+    from quantfoot.markets.selection_policy import disallowed_market
+
+    return disallowed_market(market)
 
 
 def select_picks(

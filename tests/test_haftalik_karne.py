@@ -29,7 +29,7 @@ def _ledger(tmp_path: Path) -> IK.Ledger:
          tahmin("e", "2026-12-01T18:00:00+00:00")]   # önceki hafta: yalnız toplama girer
     led.append("tahminler", t)
     # Kapanış: adil MS 1 olasılığı ~0,5 (marjsız 2.0 / 3.5 / 6.0'a yakın).
-    led.append("fiyatlar", [{"id": x["id"], "kickoff_utc": x["kickoff_utc"], "x12": [1.95, 3.6, 6.5],
+    led.append("fiyatlar", [{"id": x["id"], "kickoff_utc": x["kickoff_utc"], "x12": [1.90, 3.30, 5.80],
                              "kayit_utc": (IK.utc(x["kickoff_utc"]) - dt.timedelta(minutes=59)).isoformat(),
                              "fetched_utc": (IK.utc(x["kickoff_utc"]) - dt.timedelta(hours=1)).isoformat()}
                             for x in t])

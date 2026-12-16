@@ -196,3 +196,17 @@ def test_shared_selector_keeps_common_limits():
     assert not select_picks({"MS 1": .75}, {"MS 1": 2.0}, max_edge=.9)["degerli"]
     assert not select_picks({"İY 1": .8}, {"İY 1": 1.3}, min_edge=0)["degerli"]
     assert not select_picks({"Kart 4.5 Üst": .8}, {})["degerli"]
+
+
+@pytest.mark.parametrize("label", ["İY 1X", "İY 12", "2Y X2", "Toplam Gol Tek", "Double Chance 1X", "Odd/Even Odd"])
+def test_forbidden_market_alias_does_not_become_a_pick(label):
+    out = select_picks({label: 0.7, "İY/MS 1/2": 0.6}, {label: 1.6, "İY/MS 1/2": 1.8})
+    assert [pick.market for pick in out["degerli"]] == ["İY/MS 1/2"]
+
+
+@pytest.mark.parametrize(("x12", "ou"), [([1.01, 1.01, 1.01], None),
+                                          ([2.1, 3.4, 3.6], [0.9, 1.9]),
+                                          ([2.1, 3.4, 3.6], [1.1, 1.1])])
+def test_closing_prediction_does_not_use_invalid_market_vectors(x12, ou):
+    with pytest.raises(ValueError):
+        predict_from_odds(x12, ou)

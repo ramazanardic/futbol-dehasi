@@ -465,3 +465,17 @@ def test_odds_api_does_not_reuse_freshly_written_cache_with_stale_quotes(tmp_pat
                                                                               json=lambda: []))
     assert ss.fetch_the_odds_api_references(api_key="mock", sports=["a"], cache_dir=tmp_path, max_credits=0,
                                            now=dt.datetime.fromisoformat("2026-12-16T12:02:00+00:00")) == []
+
+
+def test_matchbook_drops_unbalanced_books_and_excluded_events(monkeypatch):
+    def event(label, prices, **meta):
+        home, away = label.split(" vs ")
+        runners = [{"name": n, "prices": [{"side": side, "decimal-odds": p} for side in ("back", "lay")]}
+                   for n, p in zip((home, "Draw", away), prices)]
+        return {"name": label, "start": KO, "markets": [{"market-type": "one_x_two", "runners": runners}], **meta}
+    events = [event("Men Home vs Men Away", (2.1, 3.4, 3.6)),
+              event("Poor Home vs Poor Away", (5.0, 5.0, 5.0)),
+              event("Excluded Home vs Excluded Away", (2.1, 3.4, 3.6), gender="women")]
+    monkeypatch.setattr(fgo, "_get", lambda *a, **k: SimpleNamespace(status_code=200,
+                                                                    json=lambda: {"events": events, "total": 3}))
+    assert [row["home"] for row in fgo.matchbook()] == ["Men Home"]

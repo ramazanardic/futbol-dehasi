@@ -21,7 +21,7 @@ kalibrasyon, kapanış oranına göre CLV ve sabit 1 birimlik bahisle sanal kâr
 from __future__ import annotations
 
 from quantfoot.data.fixture_scope import excluded
-from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
+from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H, valid_market_odds
 import datetime as dt
 import gzip
 import json
@@ -435,7 +435,7 @@ def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, s
         for field, stamp_key, source_key, record_key, size in markets:
             vec = row.get(field)
             if (not isinstance(vec, (list, tuple)) or len(vec) != size
-                    or not all(type(x) in (int, float) and math.isfinite(x) and x > 1.0 for x in vec)):
+                    or not all(type(x) in (int, float) for x in vec) or not valid_market_odds(vec, size)):
                 continue
             source_ko = field + "_kickoff_utc"
             if source_ko in row and fixture_time(row[source_ko]) != ko:
@@ -469,10 +469,10 @@ def fair_from_prices(row: Mapping[str, Any] | None) -> dict[str, float]:
     if not row:
         return out
     x12 = row.get("x12")
-    if x12 and len(x12) == 3 and (p := devig_power([float(o) for o in x12])):
+    if x12 and valid_market_odds(x12, 3) and (p := devig_power([float(o) for o in x12])):
         out.update({"MS 1": p[0], "MS X": p[1], "MS 2": p[2]})
     ou = row.get("ou25")
-    if ou and len(ou) == 2 and (p := devig_power([float(o) for o in ou])):
+    if ou and valid_market_odds(ou, 2) and (p := devig_power([float(o) for o in ou])):
         out.update({"2.5 Üst": p[0], "2.5 Alt": p[1]})
     return out
 
@@ -1013,8 +1013,8 @@ def _pick_section(picks: Sequence[Mapping[str, Any]]) -> list[str]:
 
 
 TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en güvenli tercih (Pas, oynanmaz)",
-           "motor_deger": "Motor değerli seçimi (≥ %3 avantaj)",
-           "yari_deger": "Yarı Motoru değerli seçimi (İY, İY/MS; ≥ %3 avantaj)",
+           "motor_deger": "Motor değerli seçimi (kayıt anındaki eşik)",
+           "yari_deger": "Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik)",
            "uyari": "Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4)"}
 
 

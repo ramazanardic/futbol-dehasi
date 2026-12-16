@@ -320,6 +320,12 @@ def half_markets(j: np.ndarray) -> dict[str, float]:
 def score_grid(sharp_1x2_odds: Sequence[float], sharp_ou25_odds: Sequence[float] | None = None,
                params: YariParams | None = None) -> np.ndarray:
     """Kapanış Motoru tablosu + skor hücresi düzeltmesi (1X2, 2.5 Üst, KG değişmez)."""
+    from quantfoot.markets.selection_policy import valid_market_odds
+
+    if not valid_market_odds(sharp_1x2_odds, 3):
+        raise ValueError("1X2 price has invalid odds or margin")
+    if sharp_ou25_odds is not None and not valid_market_odds(sharp_ou25_odds, 2):
+        raise ValueError("2.5 price has invalid odds or margin")
     p = devig_power_batch(np.array([sharp_1x2_odds], dtype=float))
     if not np.isfinite(p).all():
         raise ValueError("A valid 1X2 price (three decimal odds above 1) is required.")

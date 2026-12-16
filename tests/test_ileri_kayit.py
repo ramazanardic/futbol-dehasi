@@ -920,3 +920,13 @@ def test_ledger_failed_compression_keeps_both_original_files(tmp_path, monkeypat
         led.compress_old_days("kor_pazar", "2026-12-13")
     assert old.read_bytes() == before
     assert raw.read_bytes() == b'{"id":"new"}\n'
+
+
+def test_forward_clv_ignores_invalid_margin_and_keeps_last_valid_quote():
+    good = {"id": "m", "kayit_utc": "2026-12-12T15:01:00+00:00", "fetched_utc": "2026-12-12T15:00:00+00:00",
+            "x12": [2.1, 3.4, 3.6]}
+    bad = {**good, "kayit_utc": "2026-12-12T16:00:00+00:00", "fetched_utc": "2026-12-12T15:59:00+00:00",
+           "x12": [1.01, 1.01, 1.01], "ou25": [1.1, 1.1], "ou25_fetched_utc": "2026-12-12T15:59:00+00:00"}
+    row = IK.closing_prices([good, bad], {"m": KO})["m"]
+    assert row["x12"] == good["x12"] and "ou25" not in row
+    assert IK.fair_from_prices(bad) == {}
