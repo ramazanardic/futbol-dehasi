@@ -58,17 +58,11 @@ jobs:
         run: python scripts/hata_analizi.py || echo "::warning::hata analizi üretilemedi"
       - name: Nesine gün içi oran hareketleri
         run: python scripts/nesine_hareket_ozeti.py
-      - name: Yalnız ekleme denetimi
-        run: |
-          git add -N data/ileri_kayit
-          deleted=$(git diff --numstat -- data/ileri_kayit | awk '{s += $2} END {print s + 0}')
-          if [ "$deleted" -ne 0 ]; then
-            echo "::error::data/ileri_kayit içinde $deleted satır silindi ya da değişti; defter yalnız büyür."
-            git diff --stat -- data/ileri_kayit
-            exit 1
-          fi
       - name: Geçmiş günlerin kör pazar kaydını sıkıştır
         run: python scripts/ileri_kayit.py --adim sikistir
+      - name: Yalnız ekleme denetimi
+        # Sıkıştırmadan sonra çalışır ve .gz içeriğini de açıp karşılaştırır (numstat .gz silmesini göremiyordu).
+        run: python scripts/defter_ekleme_denetimi.py
       - name: Commit
         timeout-minutes: 3
         run: |

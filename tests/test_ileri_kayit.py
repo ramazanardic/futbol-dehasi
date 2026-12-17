@@ -1049,3 +1049,31 @@ def test_conflicting_espn_and_nesine_scores_block_the_match(tmp_path):
     # Aynı Nesine kodu iki maça bağlanamaz.
     twin = [{**rows[0]}, {**rows[0], "id": "n"}]
     assert IK.verified_results(twin) == {}
+
+
+def test_defter_tekrar_eden_kimlikte_ilk_satir_esas(tmp_path):
+    from quantfoot.evaluation.ileri_kayit import Ledger, first_by_id, ledger_health
+
+    led = Ledger(tmp_path)
+    base = {"id": "m1", "kickoff_utc": "2026-12-20T18:00:00+00:00", "kayit_utc": "2026-12-19T10:00:00+00:00",
+            "home": "A", "away": "B", "p": 0.5}
+    led.append("tahminler", [base, {**base, "p": 0.9, "kayit_utc": "2026-12-20T17:59:00+00:00"}])
+    dups: list[str] = []
+    rows = first_by_id(led.read("tahminler"), dups)
+    assert rows["m1"]["p"] == 0.5 and dups == ["m1"]
+    assert any("m1" in line for line in ledger_health(led))
+
+
+def test_defter_bozuk_satirlari_sayar(tmp_path):
+    from quantfoot.evaluation.ileri_kayit import Ledger, ledger_health
+
+    led = Ledger(tmp_path)
+    led.append("tahminler", [{"id": "m1", "kickoff_utc": "2026-12-20T18:00:00+00:00"}])
+    p = led.path("tahminler", "2026-12")
+    with p.open("a", encoding="utf-8") as fh:
+        fh.write('{"id": "m2", "kick\n[1, 2]\n')
+    assert [r["id"] for r in led.read("tahminler")] == ["m1"]
+    assert led.bad_lines["tahminler"] == 2
+    assert any("2 satır" in line for line in ledger_health(led))
+    led2 = Ledger(tmp_path / "bos")
+    assert ledger_health(led2) == []

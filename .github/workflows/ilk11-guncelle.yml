@@ -51,13 +51,7 @@ jobs:
           path: data/cache/espn_ilk11_canli
           key: espn-ilk11-canli-${{ github.run_id }}
       - name: Yalnız ekleme denetimi
-        run: |
-          git add -N data/ileri_kayit
-          deleted=$(git diff --numstat -- data/ileri_kayit | awk '{s += $2} END {print s + 0}')
-          if [ "$deleted" -ne 0 ]; then
-            echo "::error::data/ileri_kayit içinde $deleted satır silindi ya da değişti; defter yalnız büyür."
-            exit 1
-          fi
+        run: python scripts/defter_ekleme_denetimi.py
       - name: Commit
         timeout-minutes: 3
         run: |
