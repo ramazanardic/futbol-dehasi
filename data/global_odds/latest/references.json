@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T00:43:15+00:00",
+ "generated_utc": "2026-12-17T01:13:14+00:00",
  "full_utc": "2026-12-16T22:10:18+00:00",
  "references": [
   {
@@ -5583,16 +5583,16 @@
     4.395
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T00:43:10+00:00",
+   "fetched_utc": "2026-12-17T01:13:09+00:00",
    "x12_spread": 0.0207,
    "markets": {
     "Winner and both teams to score": {
-     "HOME_YES|PSM Makassar / Yes": 0.2471,
-     "DRAW_YES|Draw / Yes": 0.1921,
-     "AWAY_YES|Garudayaksa FC / Yes": 0.1214,
-     "HOME_NO|PSM Makassar / No": 0.2672,
-     "DRAW_NO|Draw / No": 0.0609,
-     "AWAY_NO|Garudayaksa FC / No": 0.1113
+     "HOME_YES|PSM Makassar / Yes": 0.2451,
+     "DRAW_YES|Draw / Yes": 0.1926,
+     "AWAY_YES|Garudayaksa FC / Yes": 0.1217,
+     "HOME_NO|PSM Makassar / No": 0.2679,
+     "DRAW_NO|Draw / No": 0.0611,
+     "AWAY_NO|Garudayaksa FC / No": 0.1116
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0622,
@@ -5981,30 +5981,47 @@
    "away": "Olimpia",
    "kickoff_utc": "2026-12-17T02:00:00Z",
    "x12": [
-    2.5837,
-    2.9869,
-    3.595
+    2.6596,
+    2.9479,
+    3.5114
    ],
    "ou": [
     2.5,
     [
-     2.3926,
-     1.7181
+     2.3678,
+     1.7311
     ]
    ],
-   "fetched_utc": "2026-12-17T00:43:10+00:00",
-   "x12_spread": 0.0267,
+   "fetched_utc": "2026-12-17T01:13:09+00:00",
+   "x12_spread": 0.0318,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5249,
+     "NO|No": 0.4751
+    },
+    "Half-time result": {
+     "HOME|Marathón": 0.3033,
+     "DRAW|Draw": 0.4521,
+     "AWAY|Olimpia": 0.2446
+    },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1084,
-     "OVER|Over 0.5 goals": 0.8916
+     "UNDER|Under 0.5 goals": 0.1025,
+     "OVER|Over 0.5 goals": 0.8975
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.7778,
+     "OVER|Over 3.5 goals": 0.2222
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9102,
+     "OVER|Over 4.5 goals": 0.0898
     },
     "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.345,
-     "OVER|Over 0.5 goals": 0.655
+     "UNDER|Under 0.5 goals": 0.3456,
+     "OVER|Over 0.5 goals": 0.6544
     }
    },
-   "ou_spread": 0.0316
+   "ou_spread": 0.0235
   },
   {
    "source": "Smarkets (borsa)",
