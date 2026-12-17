@@ -95,3 +95,17 @@ def test_nesine_sharp_name_aliases():
            "x12": [2.3, 3.4, 3.2], "source": "Pinnacle"}
     nes = {"home": "Kızıl Yıldız", "away": "Trabzonspor", "kickoff_utc": "2026-12-17T20:00:00Z"}
     assert match_reference(nes, [ref]) is ref
+
+
+def test_bracketless_k_suffix_pair_is_excluded_but_single_k_is_not():
+    """Nesine "(K)" parantezini kaybetmiş ad/slug: iki taraf da " K" ile bitiyorsa kadın maçıdır."""
+    from quantfoot.data.fixture_scope import excluded, is_women_match
+
+    assert is_women_match("", "Yeni Zelanda K", "Filipinler K")
+    assert excluded({"HN": "Atletico Madrid K", "AN": "Granadilla K"})
+    assert excluded({"id": "202612311900-cin-k-malavi-k"})
+    # Erkek kulüpleri: tek taraflı ya da noktalı/önek K elenmez.
+    assert not is_women_match("", "Esteghlal K.", "F. Khuzestan")
+    assert not is_women_match("", "Karpat Oulu", "K Espoo")
+    assert not excluded({"id": "202612171900-kasimpasa-konyaspor", "HN": "Kasımpaşa", "AN": "Konyaspor"})
+
