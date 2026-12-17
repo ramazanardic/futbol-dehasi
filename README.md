@@ -28,6 +28,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 - [Mimari ve Matematiksel Modeller](docs/MIMARI_VE_MODELLER.md)
 - [Pazar Tanımları](docs/markets.md)
 - [Script Kataloğu](scripts/README.md): script'ler amacına göre gruplu
+- [Lisans Notu](docs/LISANS_NOTU.md): depo açık ve ticari olmayan kullanımda; ücretli yayından önce Open Matchday ve Nesine kaynakları çıkarılmalı
 
 ## Hızlı Kullanım
 
