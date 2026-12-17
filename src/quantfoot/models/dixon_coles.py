@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import warnings
 from typing import Iterable
 
 import numpy as np
@@ -37,6 +38,7 @@ class TimeDecayedDixonColes:
         self.rho: float = -0.05
         self.intercept: float = 0.0
         self.is_fitted: bool = False
+        self.converged: bool | None = None
 
     def fit(
         self,
@@ -110,6 +112,10 @@ class TimeDecayedDixonColes:
         bounds = [(-2.5, 2.5)] * (2 * n_teams) + [(-0.5, 1.5), (-0.25, 0.25), (-1.5, 1.5)]
         res = minimize(_objective, x0, jac=True, method="L-BFGS-B", bounds=bounds, options={"maxiter": 250})
 
+        self.converged = bool(res.success)
+        if not res.success:
+            warnings.warn(f"Dixon-Coles optimizasyonu yakınsamadı ({res.message}); parametreler son adımdan.",
+                          RuntimeWarning, stacklevel=2)
         p = res.x
         self.attack = p[:n_teams] - np.mean(p[:n_teams])
         self.defense = p[n_teams : 2 * n_teams] - np.mean(p[n_teams : 2 * n_teams])

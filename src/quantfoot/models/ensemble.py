@@ -10,6 +10,7 @@ import pandas as pd
 from lightgbm import LGBMClassifier
 from scipy.optimize import minimize, minimize_scalar
 from scipy.special import softmax
+from quantfoot.models.probability_fusion import TEMPERATURE_BOUNDS
 from quantfoot.models.sklearn_compat import logistic_regression
 from sklearn.metrics import log_loss
 from sklearn.neural_network import MLPClassifier
@@ -26,7 +27,7 @@ def fit_temperature_scaling(probs: np.ndarray, y_idx: np.ndarray) -> float:
         p = softmax(log_p / temp, axis=1)
         return float(log_loss(y_idx, p, labels=[0, 1, 2]))
 
-    res = minimize_scalar(_obj, bounds=(0.3, 4.0), method="bounded")
+    res = minimize_scalar(_obj, bounds=TEMPERATURE_BOUNDS, method="bounded")
     return float(res.x)
 
 
@@ -308,6 +309,8 @@ class FundamentalEnsemble:
 
     def fit(self, cal_df: pd.DataFrame) -> "FundamentalEnsemble":
         """Fit sub-model heads, chronological 3-fold OOF simplex weights, and temperature calibration."""
+        if "MatchDate" in cal_df.columns:  # katlar kronolojik dilim; sıra varsayılmaz
+            cal_df = cal_df.sort_values("MatchDate", kind="stable").reset_index(drop=True)
         y = cal_df["y"].to_numpy(dtype=int)
         n = len(cal_df)
         sw = self._compute_sample_weights(cal_df)
@@ -345,8 +348,9 @@ class FundamentalEnsemble:
             head.fit_full(cal_df, y, sample_weight=sw)
 
         if n < 400:
-            raw_base = self._raw_blend(cal_df)
-            self.temperature = fit_temperature_scaling(raw_base, y)
+            # Ayrı doğrulama dilimi kuracak kadar veri yok; eğitim verisinde uydurulan sıcaklık kendi hatasını
+            # öğrenir (aşırı güven). Sıcaklık 1,0 kalır.
+            self.temperature = 1.0
 
         self.is_fitted = True
         return self

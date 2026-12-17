@@ -41,6 +41,7 @@ class DynamicGASPoissonModel:
     phi: float = _GAS_CFG.phi
     offseason_days: int = _GAS_CFG.offseason_days
     offseason_reversion: float = _GAS_CFG.offseason_reversion
+    offseason_ramp_days: int = 14
     xg_weight: float = _GAS_CFG.xg_weight
     goal_cap: float = _GAS_CFG.goal_cap
     rho: float = _GAS_CFG.rho
@@ -71,8 +72,15 @@ class DynamicGASPoissonModel:
         gap = max(0, (current_date - prev).days)
         if gap >= self.offseason_days:
             return self.offseason_reversion
-        # Gentle continuous mean-reversion across match gaps
-        return self.phi ** (gap / 7.0) if gap > 0 else 1.0
+        weekly = self.phi ** (gap / 7.0) if gap > 0 else 1.0
+        # Sezon arası küçülmesine son ``offseason_ramp_days`` günde log ölçeğinde doğrusal geçiş: önceden 44. günde
+        # ~0,91, 45. günde birden 0,65'ti (bir günlük fark takım gücünü %30 siliyordu).
+        start = self.offseason_days - max(0, self.offseason_ramp_days)
+        if gap <= start or self.offseason_ramp_days <= 0:
+            return weekly
+        t = (gap - start) / float(self.offseason_ramp_days)
+        at_start = self.phi ** (start / 7.0) if start > 0 else 1.0
+        return math.exp((1.0 - t) * math.log(at_start) + t * math.log(max(1e-9, self.offseason_reversion)))
 
     def _revert_for_gap(self, team: str, current_date: dt.date) -> None:
         if team not in self.last_played:

@@ -490,6 +490,17 @@ def parse_odds_fixtures_csv(csv_text: str) -> dict[tuple[str, str, str], dict[st
     return out
 
 
+def _ou25_pair(over25_odds: float | None) -> tuple[float, float] | None:
+    """Yalnız Üst oranından marjsız (Üst, Alt) çifti; Kapanış köprüsüyle aynı dönüşüm (1/oran, 0,03-0,97).
+
+    ``kapanis_site.over25_probability`` ile aynı kural, ama numpy'siz (köprünün diğer komutları yalnız standart
+    kütüphaneyle de çalışır)."""
+    if over25_odds is None or not math.isfinite(float(over25_odds)) or float(over25_odds) <= 1.0:
+        return None
+    p = min(0.97, max(0.03, 1.0 / float(over25_odds)))
+    return (1.0 / p, 1.0 / (1.0 - p))
+
+
 def parse_odds_1x2_steam_csv(csv_text: str) -> dict[str, list[float]]:
     """Compute opening-to-current devigged 1X2 probability drift (steam) per `match_id`."""
     reader = csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff")))
@@ -848,7 +859,9 @@ def forecast_from_league_data(
             away_elo=a_elo,
             elo_weight=elo_weight_val if (h_elo is not None and a_elo is not None) else 0.0,
             sharp_1x2_odds=fx.sharp_1x2_odds,
-            market_weight=market_weight if fx.sharp_1x2_odds else 0.0,
+            # O/U fiyatı tek başına da gol yoğunluğunu çeker (1X2 fiyatı olmayan maçta da).
+            sharp_ou25_odds=_ou25_pair(fx.over25_odds),
+            market_weight=market_weight if (fx.sharp_1x2_odds or fx.over25_odds) else 0.0,
             home_rest_days=h_rest,
             away_rest_days=a_rest,
             home_european_midweek=bool(h_rest is not None and h_rest <= 3.5 and h_14d >= 3),

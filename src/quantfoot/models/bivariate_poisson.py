@@ -148,7 +148,9 @@ def estimate_tempo_covariance(matches: Sequence[MatchObservation]) -> float:
     mh = sum(hs) / len(hs)
     ma = sum(as_) / len(as_)
     cov = sum((h - mh) * (a - ma) for h, a in zip(hs, as_)) / max(1, len(matches) - 1)
-    return round(max(0.04, min(0.30, cov if cov > 0.04 else 0.10)), 4)
+    # Önceden 0,04'ün altındaki kovaryans 0,10'a çekiliyordu (düşük gözlem yüksek değere dönüyordu). Bu değer
+    # yalnız olabilirlik taramasının adaylarından biri; gözlenen değer kırpılarak kullanılır.
+    return round(max(0.0, min(0.30, cov)), 4)
 
 
 @dataclass

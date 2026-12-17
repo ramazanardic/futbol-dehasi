@@ -30,6 +30,7 @@ from quantfoot.models.probability_fusion import (
     predictability_profile,
 )
 from quantfoot.models.xg_dixon_coles import (
+    DEFAULT_MAX_GOALS,
     HybridXGDixonColes,
     derive_markets_from_matrix,
     score_matrix,
@@ -165,6 +166,9 @@ def _over25(mat: Sequence[Sequence[float]]) -> float:
 
 log = logging.getLogger(__name__)
 
+# Uzlaştırma döngüleri son tabloyla aynı gol sınırında çalışır (önceden 8'de kesiliyordu, son tablo 10'da).
+GRID_MAX_GOALS = DEFAULT_MAX_GOALS
+
 HT_FT_LABELS = ("1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2")
 
 
@@ -230,14 +234,14 @@ def _reconcile_lambdas_to_1x2(
     for _ in range(26):
         mid = 0.5 * (lo + hi)
         ch, ca = total * mid, total * (1.0 - mid)
-        m_dc = score_matrix(ch, ca, rho=rho, max_goals=8)
+        m_dc = score_matrix(ch, ca, rho=rho, max_goals=GRID_MAX_GOALS)
         if bivariate_weight > 0.0:
             m_bp = bivariate_poisson_matrix(
                 ch,
                 ca,
                 lambda3=bivariate_lambda3,
                 diag_inflation=bivariate_diag_inflation,
-                max_goals=8,
+                max_goals=GRID_MAX_GOALS,
             )
             mat = _blend_matrices(m_dc, m_bp, bivariate_weight)
         else:
@@ -284,6 +288,7 @@ def predict_match(
         base_h, base_a = (1.35, 1.35) if inp.neutral else (1.50, 1.15)
         rho = float(inp.rho)
         base_source = "league_neutral_prior"
+        log.warning("%s - %s: takım modeli yok, sabit lig öncülüne (%.2f/%.2f) düşüldü.", inp.home, inp.away, base_h, base_a)
 
     # 2. Confirmed lineup, absence & rest-days fatigue multipliers
     lineup_adj = compute_lineup_adjustments(
@@ -466,8 +471,8 @@ def predict_match(
         for _ in range(22):
             mid = 0.5 * (lo_s + hi_s)
             ch, ca = final_h * mid, final_a * mid
-            m_dc = score_matrix(ch, ca, rho=rho, max_goals=8)
-            m_bp = bivariate_poisson_matrix(ch, ca, lambda3=bp_lam3, diag_inflation=bp_diag, max_goals=8)
+            m_dc = score_matrix(ch, ca, rho=rho, max_goals=GRID_MAX_GOALS)
+            m_bp = bivariate_poisson_matrix(ch, ca, lambda3=bp_lam3, diag_inflation=bp_diag, max_goals=GRID_MAX_GOALS)
             mat = _blend_matrices(m_dc, m_bp, inp.bivariate_weight)
             p_o25 = sum(mat[h][a] for h in range(len(mat)) for a in range(len(mat)) if h + a >= 3)
             if p_o25 < p_over25_mkt:
@@ -600,6 +605,7 @@ def predict_match(
         "match": f"{inp.home} - {inp.away}",
         "league": inp.league,
         "sources": sources_used,
+        "fallback_prior": base_source == "league_neutral_prior",
         "ensemble_weights_used": weights_report,
         "temperature": round(float(inp.temperature), 4),
         "unpriced_grid_correction": unpriced_corrected,
