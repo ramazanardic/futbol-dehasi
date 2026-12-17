@@ -311,5 +311,20 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7613067",
+    "question": "Will Cádiz CF win on 2026-12-17?",
+    "horizon": "MAC",
+    "signal_prob": 0.395,
+    "direction": 1,
+    "confidence": 67,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T18:00:00+00:00",
+    "recorded_at": "2026-12-17T17:15:06.120714+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
