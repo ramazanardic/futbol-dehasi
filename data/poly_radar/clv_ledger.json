@@ -213,7 +213,9 @@
     "recorded_at": "2026-12-17T12:14:38.432521+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_candidate": 0.6,
+    "closing_observed_utc": "2026-12-17T15:59:24.899960+00:00"
   },
   {
     "id": "7665120",
@@ -258,7 +260,9 @@
     "recorded_at": "2026-12-17T15:14:39.403982+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_candidate": 0.395,
+    "closing_observed_utc": "2026-12-17T15:59:24.899960+00:00"
   },
   {
     "id": "7663749",
@@ -271,6 +275,21 @@
     "kalshi_confirmed": false,
     "kickoff_utc": "2026-12-17T20:00:00+00:00",
     "recorded_at": "2026-12-17T15:14:39.403982+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7805205",
+    "question": "Spread: Al Hilal Saudi Club (-2.5)",
+    "horizon": "MAC",
+    "signal_prob": 0.585,
+    "direction": 1,
+    "confidence": 57,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T16:00:00+00:00",
+    "recorded_at": "2026-12-17T15:59:24.899960+00:00",
     "closing_prob": null,
     "clv": null,
     "closed_at": null
