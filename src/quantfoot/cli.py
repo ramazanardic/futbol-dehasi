@@ -633,8 +633,11 @@ def _run_club_slate(args: argparse.Namespace, portfolio_candidates: list[dict]) 
         )
         if div_for_model is not None:
             mat_dc = dc_by_div[div_for_model].score_matrix(fx.home_canonical, fx.away_canonical)
+            # Weibull-Frank adds nothing once Kalman and DC are blended: on 2024+ club matches (n=9,532) Kalman 0.40 /
+            # DC 0.60 beats the old 0.45/0.35/0.20 in 1X2 (-0.0010), 2.5 O/U (-0.0021) and BTTS (-0.0013) log-loss,
+            # every interval below zero; scripts/kulup_topluluk_agirligi_olcumu.py.
             sub_mats: tuple[np.ndarray, ...] = (mat_kal, mat_dc, mat_wc)
-            wts: tuple[float, ...] = (0.45, 0.35, 0.20)
+            wts: tuple[float, ...] = (0.40, 0.60, 0.0)
         else:
             sub_mats = (mat_kal, mat_wc)
             wts = (0.70, 0.30)
