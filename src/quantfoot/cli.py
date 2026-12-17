@@ -292,7 +292,7 @@ def _cmd_analyze(args: argparse.Namespace) -> None:
     fund_1x2 = np.array([p1["H"], p1["D"], p1["A"]], dtype=float)
     override_1x2 = None
     if args.sharp_odds is not None:
-        sharp_res = devig(args.sharp_odds, method=args.devig)
+        sharp_res = devig(args.sharp_odds, method=args.devig, n_outcomes=3, strict=True)
         print(f"\nSharp Market ({args.devig}, vig={sharp_res.overround*100:.2f}%): 1={sharp_res.probabilities[0]:.1%} | X={sharp_res.probabilities[1]:.1%} | 2={sharp_res.probabilities[2]:.1%}")
         if args.fund_weight > 0.0:
             override_1x2 = bayesian_log_odds_blend(sharp_res.probabilities, fund_1x2, fundamental_weight=args.fund_weight)
