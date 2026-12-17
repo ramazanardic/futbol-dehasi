@@ -355,6 +355,83 @@ def _espn_day_index(payload: dict[str, Any] | None) -> list[dict[str, Any]]:
     return out
 
 
+def _fetch_espn_summary(event_id: Any) -> dict[str, Any] | None:
+    """Tek maçın ESPN özeti (kadro, haber); ağ, kota ya da biçim sorununda sessizce ``None``."""
+    if os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("QF_WEB_RESEARCH") == "0":
+        return None
+    try:
+        from quantfoot.data.web_research import CACHE, Http
+
+        http = Http(cache_dir=CACHE, timeout=8)
+        data = http.get("ESPN özet", ESPN_SUMMARY, params={"event": str(event_id)}, ttl=1800)
+        return data if isinstance(data, dict) else None
+    except Exception:  # noqa: BLE001 - ön araştırma ek kaynağı; yoksa başlık boş kalır
+        return None
+
+
+ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary"
+HABER_GUN = 7
+HABER_EN_FAZLA = 4
+
+
+def espn_ozet_basliklari(summary: Mapping[str, Any] | None, now: dt.datetime) -> dict[str, str]:
+    """ESPN maç özetinden doğrulanabilir iki başlık: açıklanan ilk 11 ve takım etiketli haberler.
+
+    - ``muhtemel_11``: yalnız iki takımın da en az 11 ``starter`` oyuncusu varsa ("Açıklanan ilk 11"); muhtemel
+      kadro tahmini yazılmaz.
+    - ``haberler``: son ``HABER_GUN`` günde yayımlanmış, kategorisinde iki takımdan biri geçen ESPN haberleri.
+    Veri yoksa boş sözlük; hiçbir şey uydurulmaz.
+    """
+    if not isinstance(summary, Mapping):
+        return {}
+    out: dict[str, str] = {}
+    eid = ((summary.get("header") or {}).get("id")) if isinstance(summary.get("header"), Mapping) else None
+    takimlar: list[str] = []
+    satirlar = []
+    for r in summary.get("rosters") or []:
+        if not isinstance(r, Mapping):
+            continue
+        ad = str((r.get("team") or {}).get("displayName") or "").strip()
+        if ad:
+            takimlar.append(ad)
+        ilk = [p for p in r.get("roster") or [] if isinstance(p, Mapping) and p.get("starter")]
+        isimler = [str((p.get("athlete") or {}).get("displayName") or "").strip() for p in ilk]
+        isimler = [i for i in isimler if i]
+        if ad and len(isimler) >= 11:
+            dizilis = f" ({r['formation']})" if r.get("formation") else ""
+            satirlar.append(f"{ad}{dizilis}: {', '.join(isimler[:11])}")
+    if len(satirlar) == 2:
+        out["muhtemel_11"] = f"Açıklanan ilk 11 (ESPN, {now:%Y-%m-%d %H:%M} UTC kontrol): " + " | ".join(satirlar)
+    if not takimlar:
+        for c in (((summary.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []):
+            ad = str(((c or {}).get("team") or {}).get("displayName") or "").strip()
+            if ad:
+                takimlar.append(ad)
+    hedef = {t.casefold() for t in takimlar}
+    haberler = []
+    for a in ((summary.get("news") or {}).get("articles") or []):
+        if not isinstance(a, Mapping) or not hedef:
+            continue
+        etiket = {str(c.get("description") or "").casefold() for c in a.get("categories") or [] if isinstance(c, Mapping)}
+        try:
+            yayin = dt.datetime.fromisoformat(str(a.get("published")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if yayin.tzinfo is None or not (now - dt.timedelta(days=HABER_GUN) <= yayin <= now) or not (etiket & hedef):
+            continue
+        link = ((a.get("links") or {}).get("web") or {}).get("href") or ""
+        baslik = str(a.get("headline") or "").strip()
+        if baslik:
+            haberler.append((yayin, f"{yayin:%Y-%m-%d} {baslik}" + (f" ({link})" if link else "")))
+    if haberler:
+        haberler.sort(reverse=True)
+        out["haberler"] = "ESPN: " + " | ".join(t for _, t in haberler[:HABER_EN_FAZLA])
+    if out:
+        url = f"https://www.espn.com/soccer/match/_/gameId/{eid}" if eid else "https://www.espn.com/soccer/"
+        out["kaynak"] = f"ESPN maç özeti - {url} - {now:%Y-%m-%d %H:%M} UTC"
+    return out
+
+
 def _match_espn(home: str, away: str, espn_events: list[dict[str, Any]], *, kickoff) -> dict[str, Any] | None:
     expected = fixture_time(kickoff)
     if expected is None:
@@ -566,6 +643,13 @@ def build_auto_research(
                 heads["hava_saha"] = f"Stat: {espn_hit['venue']}{city} (ESPN)"
             if espn_hit.get("officials") or espn_hit.get("venue"):
                 sources.append(f"ESPN fikstür - https://www.espn.com/soccer/match/_/gameId/{espn_hit['id']} - {today_iso}")
+            if allow_network and espn_hit.get("id"):
+                ozet = espn_ozet_basliklari(_fetch_espn_summary(espn_hit["id"]), now)
+                for k, v in ozet.items():
+                    if k != "kaynak":
+                        heads.setdefault(k, v)
+                if ozet.get("kaynak"):
+                    sources.append(ozet["kaynak"])
 
         if referee := rfef_referees.for_fixture(bulletin_row, day, now):
             heads["hakem"] = f"{referee} (RFEF resmî atama)"
