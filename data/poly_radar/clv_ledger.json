@@ -402,5 +402,35 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7733224",
+    "question": "Will FC Bayern München win on 2026-12-18?",
+    "horizon": "MAC",
+    "signal_prob": 0.715,
+    "direction": 1,
+    "confidence": 61,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-18T19:30:00+00:00",
+    "recorded_at": "2026-12-17T19:31:04.363781+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7664813",
+    "question": "Spread: AS Monaco FC (-3.5)",
+    "horizon": "MAC",
+    "signal_prob": 0.565,
+    "direction": 1,
+    "confidence": 60,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T19:31:04.363781+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
