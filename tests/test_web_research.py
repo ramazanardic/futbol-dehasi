@@ -293,3 +293,29 @@ def test_api_football_absence_requires_independent_fixture_and_team_ids(tmp_path
     assert [row["name"] for row in rec["injuries"]] == ["Correct"]
     ctx.af_fixtures = [provider, dict(provider, id=21)]
     assert W.research_match(m, ctx)["takimlar"]["home"]["sakat_cezali"] == W.UNKNOWN
+
+
+def test_http_cok_eski_kopya_donmez(tmp_path):
+    """Y29: kaynak çökünce eski kopya yalnız max_stale içinde döner."""
+    saat = [1000.0]
+    ok = _http(tmp_path, _Resp(payload={"v": 1}), now=lambda: saat[0])
+    ok.get("T", "https://x.test/s", ttl=60)
+    down = _http(tmp_path, requests.ConnectionError(), now=lambda: saat[0])
+    saat[0] += 2 * 86400
+    assert down.get("T", "https://x.test/s", ttl=60) == {"v": 1}
+    assert down.log[-1]["eski"] is True
+    saat[0] += 2 * 86400  # 4 gün: varsayılan 3 günlük sınırın dışında
+    assert down.get("T", "https://x.test/s", ttl=60) is None
+    assert down.get("T", "https://x.test/s", ttl=60, max_stale=10 * 86400) == {"v": 1}
+
+
+def test_http_404_uzun_ttl_ile_kalici_olmaz(tmp_path):
+    """Y29: 400 günlük TTL'li istekte geçici 404 en çok NEG_TTL boyunca önbellekten döner."""
+    saat = [1000.0]
+    yok = _http(tmp_path, _Resp(status=404), now=lambda: saat[0])
+    assert yok.get("T", "https://x.test/e", ttl=400 * 86400) is None
+    var = _http(tmp_path, _Resp(payload={"v": 2}), now=lambda: saat[0])
+    assert var.get("T", "https://x.test/e", ttl=400 * 86400) is None  # 404 kaydı hâlâ taze
+    assert var.s.calls == []
+    saat[0] += W.Http.NEG_TTL + 1
+    assert var.get("T", "https://x.test/e", ttl=400 * 86400) == {"v": 2}

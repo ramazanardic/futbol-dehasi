@@ -77,6 +77,11 @@ def af_enabled() -> bool:
 class Http:
     """Önbellekli GET: aynı ana makineye en az ``min_gap`` sn ara, ``timeout`` sn zaman aşımı, her çağrı ``log``'a yazılır."""
 
+    # Denetim Y29: hata/404 kaydı en çok 6 saat tutulur (400 günlük TTL'li bir istekte geçici 404 kalıcı olmasın);
+    # kaynak çökünce dönülen eski kopya en çok max(3 gün, TTL) yaşında olabilir.
+    NEG_TTL = 6 * 3600.0
+    MAX_STALE = 3 * 86400.0
+
     def __init__(self, cache_dir: Path = CACHE, timeout: float = TIMEOUT_S, min_gap: float = 0.15,
                  session: requests.Session | None = None, now: Callable[[], float] = time.time):
         self.dir, self.timeout, self.min_gap, self.now = Path(cache_dir), timeout, min_gap, now
@@ -125,8 +130,13 @@ class Http:
         return True if rp is None else rp.can_fetch(UA, url)
 
     def get(self, name: str, url: str, params: dict | None = None, ttl: float = 3600, kind: str = "json",
-            check_robots: bool = False) -> Any:
-        """``kind``: 'json' | 'text'. Başarısızsa None. Önbellek TTL içindeyse ağa çıkmaz."""
+            check_robots: bool = False, max_stale: float | None = None) -> Any:
+        """``kind``: 'json' | 'text'. Başarısızsa None. Önbellek TTL içindeyse ağa çıkmaz.
+
+        Kaynak yanıt vermezse ``max_stale`` saniyeden (varsayılan max(MAX_STALE, ttl)) genç eski kopya döner;
+        daha eskisi dönmez, günlüğe ``eski`` olarak yazılır.
+        """
+        max_stale = max(self.MAX_STALE, ttl) if max_stale is None else max_stale
         f = self._path(url, params)
         t0 = self.now()
         entry = {"kaynak": name, "url": url}
@@ -134,8 +144,8 @@ class Http:
         if f.exists():
             try:
                 c = json.loads(f.read_text(encoding="utf-8"))
-                stale = c if c.get("data") is not None else None
-                if t0 - c["t"] < ttl:
+                stale = c if c.get("data") is not None and t0 - c["t"] <= max_stale else None
+                if t0 - c["t"] < (ttl if c.get("data") is not None else min(ttl, self.NEG_TTL)):
                     self.log.append({**entry, "ok": c["data"] is not None, "sn": 0.0, "onbellek": True,
                                      "zaman": _iso(c["t"])})
                     return c["data"]
