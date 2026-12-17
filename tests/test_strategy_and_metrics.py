@@ -127,3 +127,25 @@ def test_baker_mchale_shrinks_before_capping():
     assert 0.0 < small < 0.25 * (0.52 * 2.0 - 1.0) / 1.0
 
 
+
+
+def test_whole_and_quarter_line_ev_counts_the_refund():
+    # Denetim O23: on a whole line a push refunds the stake, so EV = W*(o-1) - L, not the push-excluded p*o - 1.
+    from quantfoot.markets.tail_goals import matrix_over_probability, matrix_over_split
+    from quantfoot.strategy import evaluate_multimarket_value
+
+    mat = np.zeros((6, 6))
+    mat[1, 1] = 0.30  # total 2: loss on Over 3.0 / 3.25
+    mat[2, 1] = 0.40  # total 3: push on 3.0, half push on 3.25
+    mat[2, 2] = 0.30  # total 4: win
+    p, settled = matrix_over_split(mat, 3.0)
+    assert p == pytest.approx(0.5) and settled == pytest.approx(0.6)
+    assert matrix_over_probability(mat, 3.0) == pytest.approx(0.5)
+    p_q, settled_q = matrix_over_split(mat, 3.25)  # 3.0 half: W .3 L .3 ; 3.5 half: W .3 L .7
+    assert p_q == pytest.approx(0.6 / 1.6) and settled_q == pytest.approx(0.8)
+    opps = evaluate_multimarket_value(mat, offered_alt_ou=[(3.0, [2.5, 2.5]), (3.25, [3.0, 1.5])], min_ev=-1.0,
+                                      min_odds=1.01, max_odds=10.0)
+    ev = {(o.market, o.selection): o.expected_value for o in opps}
+    assert ev[("O/U 3.0", "Over 3.0")] == pytest.approx(0.3 * 1.5 - 0.3)  # 0.15, not 0.25
+    # quarter line: half stake on 3.0 (W .3, L .3) and half on 3.5 (W .3, L .7) at odds 3.0
+    assert ev[("O/U 3.2", "Over 3.2")] == pytest.approx(0.5 * (0.3 * 2 - 0.3) + 0.5 * (0.3 * 2 - 0.7))

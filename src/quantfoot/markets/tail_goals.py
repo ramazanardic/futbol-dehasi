@@ -250,6 +250,16 @@ regime_score_matrix = negative_binomial_score_matrix
 
 def matrix_over_probability(score_matrix: np.ndarray, line: float) -> float:
     """Compute push-excluded Over probability for an arbitrary O/U goal line."""
+    return matrix_over_split(score_matrix, line)[0]
+
+
+def matrix_over_split(score_matrix: np.ndarray, line: float) -> tuple[float, float]:
+    """Push-excluded Over probability and the share of the stake that is settled (not refunded).
+
+    On a whole line (e.g. 3.0) a total of exactly 3 refunds the stake; on a quarter line (3.25) half of it.
+    The expected return per unit stake is ``settled * (p_over * odds - 1)``: using the push-excluded probability
+    alone overstates EV by ``1 / settled`` (denetim O23).
+    """
     n_h, n_a = score_matrix.shape
     h_idx, a_idx = np.indices((n_h, n_a))
     tot = h_idx + a_idx
@@ -260,7 +270,9 @@ def matrix_over_probability(score_matrix: np.ndarray, line: float) -> float:
     # already conditioned shares is biased when only one sub-line can push.
     win = sum(float(score_matrix[tot > subline + 1e-9].sum()) for subline in sublines)
     loss = sum(float(score_matrix[tot < subline - 1e-9].sum()) for subline in sublines)
-    return float(np.clip(win / max(win + loss, 1e-12), 0.0, 1.0))
+    p_over = float(np.clip(win / max(win + loss, 1e-12), 0.0, 1.0))
+    settled = float(np.clip((win + loss) / (len(sublines) * max(float(score_matrix.sum()), 1e-12)), 0.0, 1.0))
+    return p_over, settled
 
 
 def _ah_payoff_weights(n_h: int, n_a: int, ah_line: float) -> tuple[np.ndarray, np.ndarray]:
