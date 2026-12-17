@@ -19,9 +19,8 @@ class MarketConstraintError(ValueError):
     """Reference probabilities cannot be represented by a trustworthy joint."""
 
 # Regime parameters: (token, (com_nu, alpha_nb, shared_kappa))
-# Club leagues follow empirical 34,463-match holdout COM-Poisson underdispersion (nu=1.10);
-# International / youth / friendly mismatches retain Gamma-Poisson overdispersion
-# calibrated against 49,940 international matches (Var/Mean ~ 1.22-1.29).
+# Every club league uses CLUB_REGIME. International / youth / friendly competitions keep Gamma-Poisson
+# overdispersion (scripts/kuyruk_rejim_olcumu.py measures it against CLUB_REGIME on the archive).
 _DEFAULT_LEAGUE_REGIMES: tuple[tuple[str, tuple[float, float, float]], ...] = (
     ("fifa.world.u17", (1.00, 0.12, 0.09)),
     ("uefa.euro.u19", (1.00, 0.12, 0.09)),
@@ -36,20 +35,14 @@ _DEFAULT_LEAGUE_REGIMES: tuple[tuple[str, tuple[float, float, float]], ...] = (
     ("copa_del_rey", (1.00, 0.08, 0.06)),
     ("uefa.nations", (1.00, 0.06, 0.05)),
     ("caf.", (1.00, 0.07, 0.06)),
-    ("bra.1", (1.10, 0.00, 0.00)),
-    ("tur.3", (1.10, 0.00, 0.00)),
-    ("eng.trophy", (1.05, 0.00, 0.02)),
-    ("isthmian", (1.06, 0.00, 0.02)),
-    ("nonleague", (1.06, 0.00, 0.02)),
-    ("nifl", (1.05, 0.00, 0.02)),
-    ("per.1", (1.10, 0.00, 0.00)),
-    ("bol.", (1.08, 0.00, 0.01)),
-    ("col.", (1.10, 0.00, 0.00)),
-    ("ind.2", (1.08, 0.00, 0.01)),
+    # Club-league exceptions (bra.1, per.1, col., bol., ind.2 COM-Poisson nu 1.05-1.10; eng.trophy / isthmian /
+    # nonleague / nifl / tur.3) removed Dec 2026: on archive scores with walk-forward team ratings each was worse
+    # than CLUB_REGIME or untestable (per.1 -0.0056, col. -0.0046, bol. -0.0065, ind.2 -0.0070, eng.trophy -0.0064
+    # log-lik per match, 95 % CIs below zero; bra.1 -0.0028, CI spans zero). "bol." also caught the CONMEBOL cups.
+    # The international / youth overdispersion above beat CLUB_REGIME by more than the same params do on club
+    # leagues (u21 +0.037, caf +0.022 vs club control +0.007..+0.012), so it stays.
     # The v7 "Nov 19 post-mortem" regimes (uae./qat./aus./usa./afc.cup/svk.cup/svn.cup/jor.cup open-tempo and
-    # egy./alg./irn./zam. defensive, commits 7cb38ea / 141e724) were fitted and verified on the same day's matches;
-    # none of these competitions has goal prices in the archive, so they cannot be walk-forward tested -> removed,
-    # these leagues use the archive-calibrated CLUB_REGIME (docs/research/deneysel_kod.md, 22 Nov audit).
+    # egy./alg./irn./zam. defensive) were fitted and verified on the same day's matches -> removed in Nov 2026.
 )
 # Club regime re-calibrated on market-anchored FT derivative markets (calibration 2019-22, test 2022+,
 # 6,000 matches): nu=1.0 / rho=-0.03 beat the earlier nu=1.10 / rho=-0.07 on every market line
@@ -92,7 +85,7 @@ class TailGoalSummary:
 def league_tail_regime(league_slug: str | None) -> tuple[float, float, float]:
     """Return calibrated (com_nu, alpha_nb, shared_kappa) for a competition regime."""
     if not league_slug:
-        return (1.05, 0.00, 0.02)
+        return CLUB_REGIME
     slug = league_slug.lower()
     if slug in _CLUB_CODES:
         return CLUB_REGIME
