@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T01:50:25+00:00",
+ "generated_utc": "2026-12-17T02:13:16+00:00",
  "full_utc": "2026-12-16T22:10:18+00:00",
  "references": [
   {
@@ -5578,12 +5578,12 @@
    "away": "Garudayaksa FC",
    "kickoff_utc": "2026-12-17T08:30:00Z",
    "x12": [
-    1.9239,
-    3.9529,
-    4.4007
+    1.9215,
+    3.9582,
+    4.4066
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T01:43:10+00:00",
+   "fetched_utc": "2026-12-17T02:13:10+00:00",
    "x12_spread": 0.0207,
    "markets": {
     "Winner and both teams to score": {
@@ -7743,6 +7743,31 @@
    "ou": null,
    "fetched_utc": "2026-12-16T22:09:01+00:00",
    "x12_spread": 0.0338
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41615187",
+   "home": "Thanh Hóa FC",
+   "away": "Ha Noi FC",
+   "kickoff_utc": "2026-12-17T10:00:00Z",
+   "x12": [
+    6.0009,
+    4.2935,
+    1.6654
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-17T02:13:10+00:00",
+   "x12_spread": 0.0368,
+   "markets": {
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.062,
+     "OVER|Over 0.5 goals": 0.938
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.9297,
+     "OVER|Over 5.5 goals": 0.0703
+    }
+   }
   }
  ]
 }
