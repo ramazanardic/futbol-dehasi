@@ -87,3 +87,17 @@ def test_btts_calibration_uses_only_earlier_seasons():
     kg = market_probabilities(grids)["KG Var"]
     hist_rate = ((priced.FTHome > 0) & (priced.FTAway > 0))[s < 2021].mean()
     assert abs(kg[s < 2021].mean() - hist_rate) < 0.02
+
+def test_missing_pinnacle_prices_fall_back_whole_row():
+    df = pd.DataFrame({
+        "PSHome": [2.0, np.nan, 2.1, np.nan], "PSDraw": [3.4, np.nan, 3.3, np.nan],
+        "PSAway": [3.9, np.nan, 3.6, np.nan], "PSOver25": [1.9, np.nan, np.nan, np.nan],
+        "PSUnder25": [1.95, np.nan, np.nan, np.nan],
+        "OddHome": [1.9, 2.2, 2.0, 2.5], "OddDraw": [3.3, 3.2, 3.2, 3.1], "OddAway": [3.8, 3.4, 3.5, np.nan],
+        "Over25": [1.85, 1.8, 1.9, 2.0], "Under25": [1.9, 2.0, 1.85, 1.8],
+    })
+    out = pk.fill_missing_prices(df)
+    assert list(out.fiyat) == ["Pinnacle", "Yedek", "Yedek", "Yok"]
+    assert out.loc[0, "PSHome"] == 2.0  # Pinnacle varken dokunulmaz
+    assert out.loc[2, "PSHome"] == 2.0 and out.loc[2, "PSOver25"] == 1.9  # beşi birden yedekten, karışmaz
+    assert out.loc[3, pk.PS_COLS].isna().all()
