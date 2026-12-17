@@ -214,5 +214,35 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7665120",
+    "question": "PFK CSKA Sofia vs. FC Thun: O/U 3.5",
+    "horizon": "MAC",
+    "signal_prob": 0.445,
+    "direction": 1,
+    "confidence": 64,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T13:44:40.008821+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7663755",
+    "question": "Will AFC Ajax win on 2026-12-17?",
+    "horizon": "MAC",
+    "signal_prob": 0.665,
+    "direction": -1,
+    "confidence": 62,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T13:44:40.008821+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
