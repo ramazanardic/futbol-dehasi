@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T02:44:03+00:00.
-Maç öncesi tahmin 772, doğrulanmış sonuç 691.
+Son kayıt turu (UTC) 2026-12-17T03:44:07+00:00.
+Maç öncesi tahmin 775, doğrulanmış sonuç 692.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -17,7 +17,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 | Öğrenen karışım | 67 | %56.7 | 0.5326 | 0.9079 |
 | Log-Pool karışım | 67 | %53.7 | 0.5358 | 0.9143 |
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 602; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 605; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -46,7 +46,7 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-17 | Marathón – Olimpia | MS 2 | 2.64 | 2.80 | +6.06% |
 | 2026-12-17 | Marathón – Olimpia | MS X | 2.68 | 2.54 | -5.22% |
 | 2026-12-17 | Marathón – Olimpia | 2Y X | 2.13 | 2.03 | -4.69% |
+| 2026-12-17 | PSM Makassar – Garudayaksa FC | Hnd(-1) 1 | 2.74 | 2.62 | -4.38% |
 | 2026-12-17 | Marathón – Olimpia | Dep 0.5 Alt | 2.33 | 2.24 | -3.86% |
 | 2026-12-17 | Marathón – Olimpia | Ev 1.5 Üst | 2.20 | 2.12 | -3.64% |
 | 2026-12-17 | Marathón – Olimpia | 2Y 2 | 2.92 | 3.02 | +3.42% |
-| 2026-12-17 | Marathón – Olimpia | Hnd(-1) 2 | 1.28 | 1.32 | +3.12% |
