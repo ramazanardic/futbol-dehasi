@@ -169,7 +169,7 @@ class Ledger:
                             # 17 Ara 2026 öncesi MS + KG oranları yanlış sonuç adıyla yazıldı; dosya değişmez, okurken düzelir
                             from quantfoot.markets.nesine_deger import ms_kg_duzelt
 
-                            row["oranlar"] = ms_kg_duzelt(row["oranlar"])
+                            row["oranlar"] = ms_kg_duzelt(row["oranlar"], row.get("kayit_utc"))
                         out.append(row)
             except (OSError, EOFError):
                 continue

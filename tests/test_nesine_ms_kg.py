@@ -21,3 +21,44 @@ def test_old_mislabelled_ledger_row_is_corrected_and_correct_row_untouched():
     dogru = {**dict(zip(nd.MS_KG_SIRASI, KONUM)), **MS}
     assert nd.ms_kg_duzelt(dogru) == dogru
     assert nd.ms_kg_duzelt({"MS 1": 1.5}) == {"MS 1": 1.5}  # eksik veri: dokunulmaz
+
+
+ONCE, SONRA = "2026-12-16T15:58:37+00:00", "2026-12-17T13:14:58+00:00"
+
+
+def test_row_without_ms_odds_is_corrected_by_record_time():
+    # MS oranı olmayan eski satır (ör. PSG - Mamelodi, 16 Ara): yalnız kayıt zamanı karar verebilir
+    eski = dict(zip(nd._ESKI_MS_KG, KONUM))
+    duz = nd.ms_kg_duzelt(eski, ONCE)
+    assert duz["MS 1 + KG Yok"] == 1.33 and duz["MS X + KG Var"] == 16.05
+    yeni = dict(zip(nd.MS_KG_SIRASI, KONUM))
+    assert nd.ms_kg_duzelt(yeni, SONRA) == yeni  # düzeltilmiş ayrıştırıcıdan sonra: dokunulmaz
+    assert nd.ms_kg_duzelt(eski) == eski  # zaman da yoksa: dokunulmaz
+
+
+def test_ambiguous_ms_row_falls_back_to_record_time():
+    # Denk maçta iki okuma da MS ile uyumlu görünür (sapma farkı < 0,1): zaman karar verir
+    konum = [6.0, 8.0, 5.5, 8.0, 5.5, 9.5]  # 1-Yok = X-Yok, X-Var = 2-Var: iki okumanın MS toplamı aynı
+    ms = {"MS 1": 2.6, "MS X": 3.1, "MS 2": 2.7}
+    eski = {**dict(zip(nd._ESKI_MS_KG, konum)), **ms}
+    assert nd.ms_kg_duzelt(eski, ONCE) == {**dict(zip(nd.MS_KG_SIRASI, konum)), **ms}
+    assert nd.ms_kg_duzelt(eski, SONRA) == eski
+
+
+def test_clear_ms_evidence_beats_record_time():
+    # Kesim sonrasında eski kodla yazılmış satır (ör. eski sürümle çalışan ev bilgisayarı) MS ile yakalanır
+    eski = {**dict(zip(nd._ESKI_MS_KG, KONUM)), **MS}
+    assert nd.ms_kg_duzelt(eski, SONRA)["MS 1 + KG Yok"] == 1.33
+    dogru = {**dict(zip(nd.MS_KG_SIRASI, KONUM)), **MS}
+    assert nd.ms_kg_duzelt(dogru, ONCE) == dogru
+
+
+def test_ledger_read_applies_record_time(tmp_path):
+    from quantfoot.evaluation.ileri_kayit import Ledger
+
+    led = Ledger(tmp_path)
+    row = {"id": "x", "kickoff_utc": "2026-12-16T16:00:00+00:00", "kayit_utc": ONCE,
+           "oranlar": dict(zip(nd._ESKI_MS_KG, KONUM))}
+    led.append("nesine", [row])
+    got = led.read("nesine")[0]["oranlar"]
+    assert got["MS 1 + KG Yok"] == 1.33 and got["MS 2 + KG Var"] == 34.5
