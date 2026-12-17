@@ -306,3 +306,30 @@ def test_market_fit_hits_1x2_and_over_targets(nu, alpha, kappa):
     assert matrix_over_probability(mat, 2.5) == pytest.approx(0.713, abs=0.01)
     # Overdispersed regimes trade a little draw probability for the O/U fit (2 parameters, 4 targets).
     assert matrix_1x2(mat) == pytest.approx(p1x2, abs=0.03)
+
+
+def test_ah_ou_tersine_cevirme_yuksek_oranda_yakinsar(caplog):
+    """O29: 400 adımlı Nelder-Mead ve 0..14 gol ızgarası; yakınsamayan uyum loglanır."""
+    import logging
+
+    from quantfoot.markets import pricing
+
+    with caplog.at_level(logging.WARNING, logger="quantfoot.markets.pricing"):
+        lam, mu, p = invert_ah_ou_1x2(ah_line=-2.5, p_ah_home_share=0.5, p_over25=0.88)
+    assert not caplog.records
+    assert lam > 3.0 and abs(p.sum() - 1.0) < 1e-12
+    assert pricing.AH_OU_RHO == -0.09
+    # Uyum piyasaya oturur: tabloya göre 2.5 Üst ve AH payı girdiyle aynı.
+    mat = pricing._inversion_grid(np.log([lam, mu]), pricing.AH_OU_RHO)[2]
+    assert abs(float(mat[pricing._OVER25_MASK].sum()) - 0.88) < 2e-3
+
+
+def test_ah_ou_tersine_cevirme_yakinsamazsa_uyarir(monkeypatch, caplog):
+    import logging
+
+    from quantfoot.markets import pricing
+
+    monkeypatch.setattr(pricing, "AH_OU_MAXITER", 2)
+    with caplog.at_level(logging.WARNING, logger="quantfoot.markets.pricing"):
+        pricing.invert_ah_ou_1x2(ah_line=-0.5, p_ah_home_share=0.58, p_over25=0.55)
+    assert any("yakınsamadı" in r.getMessage() for r in caplog.records)

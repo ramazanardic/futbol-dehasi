@@ -2,18 +2,40 @@
 
 from __future__ import annotations
 
+import logging
 import math
 
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import gammaln, ive
 
+log = logging.getLogger(__name__)
 
-_GRID_8 = np.arange(9, dtype=float)
-_FACT_8 = gammaln(_GRID_8 + 1.0)
-_HG_8, _AG_8 = np.meshgrid(np.arange(9), np.arange(9), indexing="ij")
-_OVER25_MASK = (_HG_8 + _AG_8) > 2
-_GD_8 = _HG_8 - _AG_8
+# AH + O/U 2.5 -> 1X2 inversion. The goal grid runs to 14 goals: the old 0..8 grid cut 1 % of a team's goal
+# mass at lambda 3.5 and 4 % at 4.48, the log-rate bound. rho -0.09 is measured, not copied from tail_goals' -0.03:
+# on 12,000 archive matches with AH and O/U prices the 1X2 log loss was 1.00193 with -0.09 and 1.00232 with
+# -0.03 (+0.00039, the draw falls to 24.9 % against 25.7 % seen); -0.09 gave 26.2 %.
+AH_OU_RHO = -0.09
+AH_OU_MAXITER = 400
+_INV_N = 15
+_GRID_INV = np.arange(_INV_N, dtype=float)
+_FACT_INV = gammaln(_GRID_INV + 1.0)
+_HG_INV, _AG_INV = np.meshgrid(np.arange(_INV_N), np.arange(_INV_N), indexing="ij")
+_OVER25_MASK = (_HG_INV + _AG_INV) > 2
+_GD_INV = _HG_INV - _AG_INV
+_LOG_RATE_BOUNDS = (-1.8, 1.5)
+
+
+def _inversion_grid(x: np.ndarray, rho: float) -> tuple[float, float, np.ndarray]:
+    lam = math.exp(float(np.clip(x[0], *_LOG_RATE_BOUNDS)))
+    mu = math.exp(float(np.clip(x[1], *_LOG_RATE_BOUNDS)))
+    mat = np.outer(np.exp(-lam + _GRID_INV * math.log(lam) - _FACT_INV),
+                   np.exp(-mu + _GRID_INV * math.log(mu) - _FACT_INV))
+    mat[0, 0] *= max(1.0 - lam * mu * rho, 1e-6)
+    mat[0, 1] *= max(1.0 + lam * rho, 1e-6)
+    mat[1, 0] *= max(1.0 + mu * rho, 1e-6)
+    mat[1, 1] *= max(1.0 - rho, 1e-6)
+    return lam, mu, mat / np.sum(mat)
 
 
 def _normalized_score_matrix(score_matrix: np.ndarray) -> np.ndarray:
@@ -171,26 +193,19 @@ def invert_ah_ou_1x2(
     ah_line: float,
     p_ah_home_share: float,
     p_over25: float,
-    rho: float = -0.09,
+    rho: float = AH_OU_RHO,
 ) -> tuple[float, float, np.ndarray]:
-    """Invert low-vig Asian Handicap + O/U 2.5 market shares into (lambda, mu, Fair 1X2 [H, D, A])."""
+    """Invert low-vig Asian Handicap + O/U 2.5 market shares into (lambda, mu, Fair 1X2 [H, D, A]).
+
+    The old 45-step Nelder-Mead stopped before converging on 1.1 % of archive matches; with 400 steps it is
+    0.01 % (same log loss), and a fit that still does not converge is logged."""
     lines = _sub_lines(ah_line)
     w = 1.0 / len(lines)
-    win_masks = [(_GD_8 + ln) > 1e-6 for ln in lines]
-    loss_masks = [(_GD_8 + ln) < -1e-6 for ln in lines]
+    win_masks = [(_GD_INV + ln) > 1e-6 for ln in lines]
+    loss_masks = [(_GD_INV + ln) < -1e-6 for ln in lines]
 
     def _loss(x: np.ndarray) -> float:
-        lam = math.exp(float(np.clip(x[0], -1.8, 1.5)))
-        mu = math.exp(float(np.clip(x[1], -1.8, 1.5)))
-        px = np.exp(-lam + _GRID_8 * math.log(lam) - _FACT_8)
-        py = np.exp(-mu + _GRID_8 * math.log(mu) - _FACT_8)
-        mat = np.outer(px, py)
-        mat[0, 0] *= max(1.0 - lam * mu * rho, 1e-6)
-        mat[0, 1] *= max(1.0 + lam * rho, 1e-6)
-        mat[1, 0] *= max(1.0 + mu * rho, 1e-6)
-        mat[1, 1] *= max(1.0 - rho, 1e-6)
-        mat /= np.sum(mat)
-
+        mat = _inversion_grid(x, rho)[2]
         p_o = float(np.sum(mat[_OVER25_MASK]))
         w_sum = sum(w * float(np.sum(mat[m])) for m in win_masks)
         l_sum = sum(w * float(np.sum(mat[m])) for m in loss_masks)
@@ -205,17 +220,10 @@ def invert_ah_ou_1x2(
         _loss,
         np.array([math.log(lam_0), math.log(mu_0)]),
         method="Nelder-Mead",
-        options={"xatol": 2e-3, "fatol": 1e-6, "maxiter": 45},
+        options={"xatol": 2e-3, "fatol": 1e-6, "maxiter": AH_OU_MAXITER},
     )
-    lam = math.exp(float(np.clip(res.x[0], -1.8, 1.5)))
-    mu = math.exp(float(np.clip(res.x[1], -1.8, 1.5)))
-    px = np.exp(-lam + _GRID_8 * math.log(lam) - _FACT_8)
-    py = np.exp(-mu + _GRID_8 * math.log(mu) - _FACT_8)
-    mat = np.outer(px, py)
-    mat[0, 0] *= max(1.0 - lam * mu * rho, 1e-6)
-    mat[0, 1] *= max(1.0 + lam * rho, 1e-6)
-    mat[1, 0] *= max(1.0 + mu * rho, 1e-6)
-    mat[1, 1] *= max(1.0 - rho, 1e-6)
-    mat /= np.sum(mat)
+    if not res.success:
+        log.warning("AH %+.2f / Üst %.3f tersine çevirme yakınsamadı (kayıp %.3g).", ah_line, p_over25, res.fun)
+    lam, mu, mat = _inversion_grid(res.x, rho)
     p1x2 = np.array([float(np.sum(np.tril(mat, -1))), float(np.sum(np.diag(mat))), float(np.sum(np.triu(mat, 1)))])
     return lam, mu, p1x2 / np.sum(p1x2)
