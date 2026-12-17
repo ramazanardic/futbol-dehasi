@@ -293,6 +293,9 @@ def half_markets(j: np.ndarray) -> dict[str, float]:
     both = float(j[(_H1 > 0) & (_A1 > 0) & (_H2 > 0) & (_A2 > 0)].sum())
     out["İki Yarıda KG Var"] = both
     out["İki Yarıda KG Yok"] = 1.0 - both
+    over_both = float(j[(_H1 + _A1 > 1) & (_H2 + _A2 > 1)].sum())
+    out["İki Yarıda 1.5 Üst"] = over_both
+    out["İki Yarıda 1.5 Üst Değil"] = 1.0 - over_both
     ft = j.sum(axis=(2, 3))
     for line in (3.5, 4.5, 5.5, 6.5):
         over = float(ft[_TOT > line].sum())

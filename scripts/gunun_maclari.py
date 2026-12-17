@@ -16,7 +16,7 @@ neden eksik kaldığını yazar. Rapor yine yazılır ama komut 1 koduyla çıka
   2. mac_listesi    data/global_odds/latest/references.json -> günün başlamamış maçları (kaynaklar birleştirilir)
   3. sakatlar       Premier Lig maçlarında FPL'nin sakat/cezalı listesi (ücretsiz, canlı); öbür ligler web araştırmasından
   4. kapanis        Kapanış Motoru: tam maç pazarları
-  5. yari           Yarı Motoru: İY, İY/MS, iki yarıda KG
+  5. yari           Yarı Motoru: İY, 2Y, tüm İY/MS, yarı golleri, iki yarıda KG / 1.5 Üst, gol aralığı, skor
   6. deger          Nesine bülteni: keskin adil orana göre değerli seçimler ve maç başına tercih
      ilk_motor      açık Nesine maçlarının tümü için bağımsız arşiv tahmini ve aynı pazar kıyası
   7. oran_kaymasi   oran kayması sinyali (yalnız Bet365 fiyatı olan maçlar)
@@ -27,7 +27,7 @@ neden eksik kaldığını yazar. Rapor yine yazılır ama komut 1 koduyla çıka
  12. rapor          rapor.md + rapor.json; arastirma.json yoksa ya da yeni maç varsa şablonu yazar/tamamlar
 
 Skor tahmini (5. adımda): Yarı Motoru'nun skor tablosundan (Kapanış Motoru tablosu + skor hücresi düzeltmesi) en olası
-3 maç sonu, 2 ilk yarı ve 2 ikinci yarı skoru. 2.5 fiyatı olmayan maçta gol sayısı MS fiyatındaki beraberlik oranından
+5 maç sonu, 3 ilk yarı ve 3 ikinci yarı skoru. 2.5 fiyatı olmayan maçta gol sayısı MS fiyatındaki beraberlik oranından
 türetilir (kapanis_motoru.implied_over25); skorlar yazılır ama "düşük güven" diye işaretlenir.
 
 Tercih eleme (araştırmadan sonra): fiyatı TAZE_FIYAT_SA'dan eski maçta tercih verilmez (değer listesine de girmez);
@@ -73,12 +73,18 @@ SAME_MATCH_SIM = 0.80
 SAME_MATCH_GAP_H = MAX_GAP_MINUTES / 60
 STALE_PRICE_H = 6.0  # fiyat dosyasının tamamı bundan eskiyse Actions bozuk olabilir
 TAZE_FIYAT_SA = MAX_SHARP_AGE_H  # maçın fiyatı bundan eskiyse raporda "eski fiyat" uyarısı
-SKOR_MS_N, SKOR_YARI_N = 3, 2
+SKOR_MS_N, SKOR_YARI_N = 5, 3
 FD_CODE = re.compile(r"^(?:[A-Z]{1,3}\d{0,2}|[A-Z]{3})$")  # football-data lig kodu: E0, SP1, T1, ARG ...
 
 KAPANIS_SHOW = ("MS 1", "MS X", "MS 2", "2.5 Üst", "2.5 Alt", "3.5 Üst", "KG Var", "KG Yok", "Ev 1.5 Üst",
                 "Dep 1.5 Üst")
-YARI_SHOW = ("İY 1", "İY X", "İY 2", "2Y 1", "2Y X", "2Y 2", "İY 1.5 Üst", "2Y 1.5 Üst", "İki Yarıda KG Var")
+YARI_SHOW = ("İY 1", "İY X", "İY 2", "2Y 1", "2Y X", "2Y 2", "İY 0.5 Üst", "İY 1.5 Üst", "2Y 1.5 Üst",
+             "İki Yarıda 1.5 Üst", "İY KG Var", "2Y KG Var", "İki Yarıda KG Var")
+# Maç sonu gol pazarları Yarı Motoru'nun skor tablosundan (yarı pazarlarıyla aynı dağılım).
+GOL_SHOW = ("1.5 Üst", "2.5 Üst", "3.5 Üst", "4.5 Üst", "5.5 Üst", "0-1 Gol", "2-3 Gol", "4-5 Gol", "6+ Gol")
+KOMBINE_SHOW = ("ÇŞ 12 + 1.5 Üst", "ÇŞ 12 + 2.5 Üst", "ÇŞ 12 + KG Yok", "ÇŞ 1X + 1.5 Üst", "ÇŞ X2 + 1.5 Üst",
+                "MS 1 + 1.5 Üst", "MS 2 + 1.5 Üst", "MS 1 + 2.5 Üst", "MS 2 + 2.5 Üst", "MS 1 + KG Var", "MS 2 + KG Var",
+                "MS X + KG Var", "2.5 Üst + KG Var", "2.5 Alt + KG Yok", "3.5 Üst + KG Var")
 KORNER_SHOW = ("Korner 8.5 Üst", "Korner 9.5 Üst", "Korner 10.5 Üst", "Kart 3.5 Üst", "Kart 4.5 Üst")
 # Yapay zekânın her maç için web'de araştırdığı başlıklar (AGENTS.md). Sıra rapordaki sıradır.
 ARASTIRMA_BASLIKLARI: dict[str, tuple[str, str]] = {
@@ -494,21 +500,24 @@ def _half_joint_to_h1_h2(j):
 
 
 def priced_goal_extensions(x12, ou25, division, params, joint_fh):
-    """Keep Closing full-time selections on their own grid; retain Yari's calibrated half model."""
-    from dataclasses import replace
+    """Tek ortak dağılımdan (skor çarpanlı tablo × İY|MS) pazarlar:
+    (maç sonu pazarları, yarı pazarları, İY|MS tensörü [h1, a1, h2, a2], pazar kitabı, maç sonu skor tablosu).
 
+    Maç sonu tek ve kombine pazarlar (alt/üst, gol aralığı, MS/ÇŞ + alt/üst, + KG, alt/üst + KG, kesin skor) yarı
+    pazarlarıyla aynı tablodan gelir; böylece birbiriyle çelişmez. pazar_karnesi bu tabloyu ölçer: skor çarpanları
+    çarpansız Kapanış tablosuna göre MS skoru, 5.5 Üst, 6+ gol, MS + KG ve kombine pazarların çoğunda daha iyi;
+    1X2, 2.5 Üst ve KG iki tabloda aynıdır (çarpanlardan sonra bu üçüne geri oturtulur).
+    x12 / ou25 / params imza uyumu için kalır.
+    """
     from quantfoot.markets.market_book import build_market_book_from_joint, flatten_nesine_goals
-    from quantfoot.models import yari_motoru as ym
 
-    half_joint = _half_joint_to_h1_h2(joint_fh)
-    half_book = build_market_book_from_joint(half_joint, division=division)
     is_half = ("İY", "2Y", "İki Yarıda", "En Çok Gol")
-    half = {k: v for k, v in flatten_nesine_goals(half_book).items() if k.startswith(is_half)}
-    base_grid = ym.score_grid(x12, ou25, replace(params, score_factors=None))
-    full_joint = ym.joint(base_grid, params.table(division))
-    closing_book = build_market_book_from_joint(_half_joint_to_h1_h2(full_joint), division=division)
-    full = {k: v for k, v in flatten_nesine_goals(closing_book).items() if not k.startswith(is_half)}
-    return full, half, half_joint, half_book, base_grid
+    half_joint = _half_joint_to_h1_h2(joint_fh)
+    book = build_market_book_from_joint(half_joint, division=division)
+    flat = flatten_nesine_goals(book)
+    half = {k: v for k, v in flat.items() if k.startswith(is_half)}
+    full = {k: v for k, v in flat.items() if not k.startswith(is_half)}
+    return full, half, half_joint, book, joint_fh.sum(axis=(2, 3))
 
 
 def st_yari(ctx: Ctx) -> str:
@@ -530,15 +539,16 @@ def st_yari(ctx: Ctx) -> str:
         m.yari = _result_only(half, m.ou25)
         m.skorlar = score_predictions(grid, half, has_goal_price=m.ou25 is not None)
         if m.ou25 is not None:
-            extra_full, extra_half, j_h1, book, base_grid = priced_goal_extensions(
+            extra_full, extra_half, j_h1, book, yari_grid = priced_goal_extensions(
                 m.x12, m.ou25, m.league, params, joint_fh,
             )
             joint_map[m.key] = j_h1
             for k, v in extra_half.items():
                 m.yari.setdefault(k, v)
-            for k, v in extra_full.items():
-                m.kapanis.setdefault(k, v)
-            m.skorlar = score_predictions(base_grid, half, has_goal_price=True)
+            # Kapanış'ın maç sonu pazarları da aynı tablodan: tek ve kombine pazarlar birbiriyle çelişmez.
+            m.kapanis.update(extra_full)
+            m.yari.update({k: extra_full[k] for k in GOL_SHOW if k in extra_full})
+            m.skorlar = score_predictions(yari_grid, half, has_goal_price=True)
             m.pazar_kitabi = summarize_market_book(book)
         n += 1
         low += m.ou25 is None
@@ -565,7 +575,7 @@ def top_half_scores(half: dict[str, float], name: str, n: int) -> list[dict[str,
 
 
 def score_predictions(grid: Any, half: dict[str, float], *, has_goal_price: bool) -> dict[str, Any]:
-    """Raporun skor satırı: maç sonu (3), ilk yarı (2), ikinci yarı (2). 2.5 fiyatı yoksa gol sayısı motorun
+    """Raporun skor satırı: maç sonu (5), ilk yarı (3), ikinci yarı (3). 2.5 fiyatı yoksa gol sayısı motorun
     varsayılan ortalamasından gelir; o zaman ``dusuk_guven`` işaretlenir."""
     return {"ms": top_scores(grid, SKOR_MS_N), "iy": top_half_scores(half, "İY", SKOR_YARI_N),
             "2y": top_half_scores(half, "2Y", SKOR_YARI_N), "dusuk_guven": not has_goal_price}
@@ -1511,10 +1521,14 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         if m.kapanis:
             gol = "" if m.ou25 else " (2.5 fiyatı yok: gol pazarları gösterilmiyor)"
             lines.append(f"- Kapanış Motoru: {_market_row(m.kapanis, KAPANIS_SHOW)}{gol}")
+            if any(k in m.kapanis for k in KOMBINE_SHOW):
+                lines.append(f"- Kombine: {_market_row(m.kapanis, KOMBINE_SHOW)}")
         if m.yari:
-            top = sorted(((k, v) for k, v in m.yari.items() if k.startswith("İY/MS")), key=lambda kv: -kv[1])[:2]
-            lines.append(f"- Yarı Motoru: {_market_row(m.yari, YARI_SHOW)} · İY/MS en olası "
-                         + ", ".join(f"{k[6:]} {_pct(v)}" for k, v in top))
+            top = sorted(((k, v) for k, v in m.yari.items() if k.startswith("İY/MS")), key=lambda kv: -kv[1])
+            lines.append(f"- Yarı Motoru: {_market_row(m.yari, YARI_SHOW)}")
+            lines.append("- İY/MS: " + " · ".join(f"{k[6:]} {_pct(v)}" for k, v in top))
+            if any(k in m.yari for k in GOL_SHOW):
+                lines.append(f"- Gol (Yarı Motoru): {_market_row(m.yari, GOL_SHOW)}")
         if m.skorlar:
             lines.append(f"- Skor tahmini: {score_line(m.skorlar)}")
         if m.guven:

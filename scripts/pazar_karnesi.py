@@ -103,6 +103,23 @@ def build_markets() -> tuple[list[str], np.ndarray, dict[str, list[str]]]:
     for lab, m in zip("1X2", ms):
         add(f"MS {lab} + KG Var", m & (_FH > 0) & (_FA > 0), "MS + KG")
         add(f"MS {lab} + KG Yok", m & ~((_FH > 0) & (_FA > 0)), "MS + KG")
+    # Kombine maç sonu pazarları (Nesine adlarıyla): MS + alt/üst ve alt/üst + KG birer bölüntü; ÇŞ + ... ikili.
+    btts = (_FH > 0) & (_FA > 0)
+    for line in (1.5, 2.5, 3.5, 4.5):
+        for lab, m in zip("1X2", ms):
+            add(f"MS {lab} + {line} Üst", m & (_T > line), f"MS + {line}")
+            add(f"MS {lab} + {line} Alt", m & (_T < line), f"MS + {line}")
+    for line in (1.5, 2.5, 3.5):
+        for side, t in (("Üst", _T > line), ("Alt", _T < line)):
+            add(f"{line} {side} + KG Var", t & btts, f"{line} + KG")
+            add(f"{line} {side} + KG Yok", t & ~btts, f"{line} + KG")
+    for lab, (a, b) in (("1X", (0, 1)), ("12", (0, 2)), ("X2", (1, 2))):
+        cs = ms[a] | ms[b]
+        for line in (1.5, 2.5, 3.5):
+            add(f"ÇŞ {lab} + {line} Üst", cs & (_T > line))
+            add(f"ÇŞ {lab} + {line} Alt", cs & (_T < line))
+        add(f"ÇŞ {lab} + KG Var", cs & btts)
+        add(f"ÇŞ {lab} + KG Yok", cs & ~btts)
     for line in (1.5, 2.5, 3.5, 4.5, 5.5, 6.5):
         add(f"{line} Üst", _T > line)
     add("KG Var", (_FH > 0) & (_FA > 0))
@@ -112,6 +129,7 @@ def build_markets() -> tuple[list[str], np.ndarray, dict[str, list[str]]]:
     add("İY KG Var", (_H1 > 0) & (_A1 > 0))
     add("2Y KG Var", (_H2 > 0) & (_A2 > 0))
     add("İki yarıda KG Var", (_H1 > 0) & (_A1 > 0) & (_H2 > 0) & (_A2 > 0))
+    add("İki yarıda 1.5 Üst", (_T1 > 1.5) & (_T2 > 1.5))
     add("Her iki yarıda gol", (_T1 > 0) & (_T2 > 0))
     for side, g in (("Ev", _FH), ("Dep", _FA)):
         for line in (0.5, 1.5, 2.5):

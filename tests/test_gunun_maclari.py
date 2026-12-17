@@ -5,6 +5,9 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -181,7 +184,7 @@ def test_research_file_never_overwritten_when_corrupt(tmp_path):
 
 
 def test_score_predictions_in_report_full_and_both_halves(tmp_path):
-    """Her maçın altında en olası 3 maç sonu, 2 ilk yarı, 2 ikinci yarı skoru; motorun skor tablosuyla aynı."""
+    """Her maçın altında en olası 5 maç sonu, 3 ilk yarı, 3 ikinci yarı skoru; motorun skor tablosuyla aynı."""
     from quantfoot.models import yari_motoru as ym
 
     ctx = _ctx(tmp_path, [_ref("Heracles Almelo", "FC Volendam", "2026-12-11T19:00:00+00:00",
@@ -190,7 +193,7 @@ def test_score_predictions_in_report_full_and_both_halves(tmp_path):
                         log=lambda *_: None)
     assert done[-1].status == "tamam" and "skor tahmini 1 maç" in done[-1].note
     s = ctx.matches[0].skorlar
-    assert [len(s["ms"]), len(s["iy"]), len(s["2y"])] == [3, 2, 2] and s["dusuk_guven"] is False
+    assert [len(s["ms"]), len(s["iy"]), len(s["2y"])] == [5, 3, 3] and s["dusuk_guven"] is False
     for rows in (s["ms"], s["iy"], s["2y"]):
         probs = [r["olasilik"] for r in rows]
         assert probs == sorted(probs, reverse=True) and all(0 < p < 1 for p in probs)
@@ -212,7 +215,7 @@ def test_match_without_goal_price_still_gets_half_scores_marked_low_confidence(t
     note = G.st_yari(ctx)
     m = ctx.matches[0]
     assert "2.5 fiyatı olmayan 1 maçta düşük güven" in note
-    assert len(m.skorlar["iy"]) == 2 and len(m.skorlar["2y"]) == 2 and m.skorlar["dusuk_guven"] is True
+    assert len(m.skorlar["iy"]) == 3 and len(m.skorlar["2y"]) == 3 and m.skorlar["dusuk_guven"] is True
     assert not any("Skor" in k for k in m.yari)  # gol pazarı tercih listesine yine girmez
     assert G.score_line(m.skorlar).endswith("(2.5 fiyatı yok: gol sayısı MS fiyatından türetildi, güven düşük)")
 
@@ -642,3 +645,39 @@ def test_render_shows_likeliest_only_as_information_not_a_pick(tmp_path):
     assert "En güvenli" not in txt and "en güvenli" not in txt
     assert "beklenen değer eşiğini geçen seçim yok, Pas. Bilgi (öneri değil), en olası" in txt
     assert "Tercih (değerli)" not in txt
+
+
+def test_requested_goal_and_half_markets_come_from_one_distribution(tmp_path):
+    """İY/MS (9), yarı golleri, iki yarıda KG / 1.5 Üst, gol aralığı ve MS skoru Yarı Motoru'nun tek tablosundan."""
+    from quantfoot.models import yari_motoru as ym
+
+    x12, ou = (2.10, 3.40, 3.60), [1.95, 1.90]
+    ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00", x12=x12, ou=(2.5, ou))])
+    done = G.run_stages(ctx, [("mac_listesi", G.st_mac_listesi), ("kapanis", G.st_kapanis), ("yari", G.st_yari)],
+                        log=lambda *_: None)
+    m = ctx.matches[0]
+    params = ym.load_params()
+    j = ym.joint(ym.score_grid(list(x12), ou, params), params.table(m.league))
+    grid = j.sum(axis=(2, 3))
+    tot = np.add.outer(np.arange(ym.N), np.arange(ym.N))
+    for key, mask in (("0-1 Gol", tot <= 1), ("4-5 Gol", (tot >= 4) & (tot <= 5)), ("6+ Gol", tot >= 6),
+                      ("5.5 Üst", tot > 5.5), ("4.5 Üst", tot > 4.5)):
+        assert m.yari[key] == pytest.approx(grid[mask].sum(), abs=1e-9)
+    assert sum(m.yari[k] for k in ("0-1 Gol", "2-3 Gol", "4-5 Gol", "6+ Gol")) == pytest.approx(1.0, abs=1e-9)
+    assert m.skorlar["ms"][0]["olasilik"] == pytest.approx(grid.max(), abs=1e-4)
+    assert sum(v for k, v in m.yari.items() if k.startswith("İY/MS ")) == pytest.approx(1.0, abs=1e-9)
+    assert m.yari["İki Yarıda 1.5 Üst"] < min(m.yari["İY 1.5 Üst"], m.yari["2Y 1.5 Üst"])
+    text = G.st_rapor(ctx, done).read_text(encoding="utf-8")
+    iyms = next(x for x in text.splitlines() if x.startswith("- İY/MS: "))
+    assert iyms.count("%") == 9
+    gol = next(x for x in text.splitlines() if x.startswith("- Gol (Yarı Motoru): "))
+    assert all(k in gol for k in G.GOL_SHOW)
+    kombine = next(x for x in text.splitlines() if x.startswith("- Kombine: "))
+    assert all(k in kombine for k in G.KOMBINE_SHOW)
+    for key, mask in (("ÇŞ 12 + 1.5 Üst", (tot > 1.5) & (np.arange(ym.N)[:, None] != np.arange(ym.N))),
+                      ("2.5 Üst + KG Var", (tot > 2.5) & (np.arange(ym.N)[:, None] > 0) & (np.arange(ym.N) > 0)),
+                      ("MS 1 + 1.5 Alt", (tot < 1.5) & (np.arange(ym.N)[:, None] > np.arange(ym.N)))):
+        assert m.kapanis[key] == pytest.approx(grid[mask].sum(), abs=1e-9)
+    assert m.kapanis["0-1 Gol"] == pytest.approx(m.kapanis["1.5 Alt"], abs=1e-12)
+    yari = next(x for x in text.splitlines() if x.startswith("- Yarı Motoru: "))
+    assert all(k in yari for k in ("İY KG Var", "2Y KG Var", "İki Yarıda 1.5 Üst", "İki Yarıda KG Var"))

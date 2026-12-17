@@ -154,8 +154,8 @@ def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tu
         extra_full, extra_half, _, _, _ = G.priced_goal_extensions(x12, ou25, league, params, joint_fh)
         for k, v in extra_half.items():
             yari.setdefault(k, v)
-        for k, v in extra_full.items():
-            full.setdefault(k, v)
+        full.update(extra_full)  # maç sonu tek ve kombine pazarlar Yarı'nın skor çarpanlı tablosundan
+        yari.update({k: extra_full[k] for k in IK.GOAL_RANGE_KEYS if k in extra_full})
     return IK.slim(full, IK.KAPANIS_KEYS), yari, full
 
 
