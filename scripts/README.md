@@ -54,6 +54,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `kapanis_motoru_backtest.py`: Kapanış Motoru ileri-yürüyen ölçümü (`reports/research/kapanis_motoru.md`).
 - `beraberlik_devre_testi.py` MS X kalibrasyonu ve devre skoruyla ikinci yarı tahminini önceki sezonlarla sınar. 2026/27 borsa testi için `--borsa-2627` kullanılır.
 - `yari_motoru_backtest.py`: Yarı Motoru ölçümü ve canlı parametre dosyası (`reports/research/yari_motoru.md`).
+- `pazar_karnesi.py`: motorun tüm pazarlarda geçmiş isabeti; arşivde sızıntısız Yarı Motoru ölçümü (log-loss, Brier becerisi, AUC, kalibrasyon, sezon sapması, Bet365/en iyi oranla ROI) ve ileri kayıtta Nesine'ye karşı pazar karnesi (`reports/research/pazar_karnesi.md`). `--hizli` yalnız ileri kaydı ölçer.
 - `yuksek_oran_kalibre.py`: İlk Motor İY/MS tohumunun parametre dosyasını (`data/calibration/yuksek_oran_kalibrasyon.json`) sızıntısız walk-forward ölçümle yeniden kurar; `--yayimla` yalnız testte piyasa türevini geçerse yazar → `reports/research/yuksek_oran_kalibre.md`.
 - `nesine_deger_backtest.py`: Nesine–Pinnacle değer mantığının arşivde vekil ölçümü (`reports/research/nesine_deger.md`).
 - `oran_kaymasi.py`: oran kayması modeli; ölçüm ve canlı model dosyaları (`reports/research/oran_kaymasi.md`).

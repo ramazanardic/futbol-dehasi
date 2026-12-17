@@ -1,0 +1,574 @@
+#!/usr/bin/env python3
+"""Pazar karnesi: motorun her pazardaki isabeti, kalibrasyonu, ayırt ediciliği ve (oran varsa) getirisi.
+
+Üç bölüm (sonuç: reports/research/pazar_karnesi.json ve .md):
+
+A. Arşiv, sızıntısız ileri-yürüyen (2020/21 ve sonrası, Pinnacle 1X2 + 2.5 fiyatı olan maçlar). Her test sezonu
+   yalnız önceki sezonlarla kurulan Yarı Motoru parametreleriyle tahmin edilir (`yari_motoru_backtest` ile aynı
+   kurulum). Kapanış Motoru'nun skor tablosu × İY|MS tablosu ile tüm tam maç ve yarı pazarları. Her pazarda:
+   log-loss, Brier, saf tahmine (o ligin son 3 sezon frekansı) göre beceri, AUC (ayırt edicilik), ECE, en olası
+   seçimin isabeti; geri dönüş hücrelerinde tahmin dilimlerine göre gerçek oran.
+   Fiyat: football-data'nın PS* sütunu (toplandığı anda Pinnacle; kapanış değil).
+B. Arşivde getiri: aynı maçlarda Bet365 ve piyasanın en yüksek oranı ile MS ve 2.5 Alt/Üst (arşivde başka pazar
+   oranı yok). Motor olasılığı × oran − 1 eşiği geçen en iyi seçim; kapanış değeri (Pinnacle kapanışına göre).
+C. İleri kayıt, Nesine oranları: maç başlamadan önce kaydedilen son Nesine oranı ve aynı kayıttaki motor
+   olasılığı (`data/ileri_kayit/*/nesine.jsonl`) ile doğrulanmış sonuçlar (`sonuclar.jsonl`). Her Nesine pazarı
+   için log-loss (motor / Nesine marjsız), değer seçimlerinin getirisi.
+
+    python scripts/pazar_karnesi.py              # A + B + C
+    python scripts/pazar_karnesi.py --hizli      # yalnız C (arşivsiz, saniyeler)
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+from pathlib import Path
+import sys
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (ROOT / "src", ROOT / "scripts"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
+import yari_motoru_backtest as yb  # noqa: E402
+from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
+from quantfoot.models import yari_motoru as ym  # noqa: E402
+from quantfoot.evaluation.ileri_kayit import Ledger, outcome  # noqa: E402
+from quantfoot.markets.nesine_deger import MS_KG_SIRASI  # noqa: E402
+from quantfoot.models.kapanis_motoru import devig_power_batch  # noqa: E402
+
+N = ym.N
+_FH, _FA, _H1, _A1 = np.indices((N, N, N, N))
+_H2, _A2 = _FH - _H1, _FA - _A1
+_T, _T1, _T2 = _FH + _FA, _H1 + _A1, _H2 + _A2
+OUT_JSON = ROOT / "reports" / "research" / "pazar_karnesi.json"
+OUT_MD = ROOT / "reports" / "research" / "pazar_karnesi.md"
+SEASON_WATCH = ("İY/MS 1/0", "İY/MS 2/0", "İY/MS 2/1", "İY/MS 1/2", "İki yarıda KG Var", "5.5 Üst", "KG Var",
+                "İY 0.5 Üst", "İY KG Var", "MS X", "En çok gol 2Y")
+REVERSALS = ("2/1", "1/2", "1/0", "0/1", "2/0", "0/2")
+
+
+def _res(h, a):
+    return (np.sign(h - a) == 1), (h == a), (np.sign(h - a) == -1)
+
+
+# ------------------------------------------------------------------------------------------
+# Pazar tanımları: (FH, FA, H1, A1) ortak tablosunda maskeler
+# ------------------------------------------------------------------------------------------
+def build_markets() -> tuple[list[str], np.ndarray, dict[str, list[str]]]:
+    names: list[str] = []
+    masks: list[np.ndarray] = []
+    groups: dict[str, list[str]] = {}
+
+    def add(name: str, m: np.ndarray, group: str | None = None) -> None:
+        names.append(name)
+        masks.append(m)
+        if group:
+            groups.setdefault(group, []).append(name)
+
+    for grp, (h, a) in (("MS", (_FH, _FA)), ("İY", (_H1, _A1)), ("2Y", (_H2, _A2))):
+        for lab, m in zip("1X2", _res(h, a)):
+            add(f"{grp} {lab}", m, grp)
+    iy, ms = _res(_H1, _A1), _res(_FH, _FA)
+    code = {"1": 0, "0": 1, "2": 2}
+    for lab in ym.HTFT_LABELS:
+        a, b = lab.split("/")
+        add(f"İY/MS {lab}", iy[code[a]] & ms[code[b]], "İY/MS")
+    for grp, (h, a) in (("İY skoru", (_H1, _A1)), ("2Y skoru", (_H2, _A2))):
+        for x in range(3):
+            for y in range(3):
+                add(f"{grp} {x}-{y}", (h == x) & (a == y), grp)
+        add(f"{grp} diğer", ~((h <= 2) & (a <= 2)), grp)
+    for x in range(5):
+        for y in range(5):
+            add(f"MS skoru {x}-{y}", (_FH == x) & (_FA == y), "MS skoru")
+    add("MS skoru diğer", ~((_FH <= 4) & (_FA <= 4)), "MS skoru")
+    for lab, m in (("0-1", _T <= 1), ("2-3", (_T >= 2) & (_T <= 3)), ("4-5", (_T >= 4) & (_T <= 5)), ("6+", _T >= 6)):
+        add(f"Gol aralığı {lab}", m, "Gol aralığı")
+    for lab, m in (("1Y", _T1 > _T2), ("Eşit", _T1 == _T2), ("2Y", _T1 < _T2)):
+        add(f"En çok gol {lab}", m, "En çok gol yarı")
+    for lab, m in zip("1X2", ms):
+        add(f"MS {lab} + KG Var", m & (_FH > 0) & (_FA > 0), "MS + KG")
+        add(f"MS {lab} + KG Yok", m & ~((_FH > 0) & (_FA > 0)), "MS + KG")
+    for line in (1.5, 2.5, 3.5, 4.5, 5.5, 6.5):
+        add(f"{line} Üst", _T > line)
+    add("KG Var", (_FH > 0) & (_FA > 0))
+    for line in (0.5, 1.5, 2.5):
+        add(f"İY {line} Üst", _T1 > line)
+        add(f"2Y {line} Üst", _T2 > line)
+    add("İY KG Var", (_H1 > 0) & (_A1 > 0))
+    add("2Y KG Var", (_H2 > 0) & (_A2 > 0))
+    add("İki yarıda KG Var", (_H1 > 0) & (_A1 > 0) & (_H2 > 0) & (_A2 > 0))
+    add("Her iki yarıda gol", (_T1 > 0) & (_T2 > 0))
+    for side, g in (("Ev", _FH), ("Dep", _FA)):
+        for line in (0.5, 1.5, 2.5):
+            add(f"{side} {line} Üst", g > line)
+    ev = np.stack(masks) & ym._VALID
+    return names, ev, groups
+
+
+# ------------------------------------------------------------------------------------------
+# Ölçüler
+# ------------------------------------------------------------------------------------------
+def _auc(p: np.ndarray, y: np.ndarray) -> float | None:
+    pos = int(y.sum())
+    neg = len(y) - pos
+    if pos == 0 or neg == 0:
+        return None
+    r = pd.Series(p).rank().to_numpy()
+    return float((r[y == 1].sum() - pos * (pos + 1) / 2) / (pos * neg))
+
+
+def _ece(p: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
+    q = np.nan_to_num(pd.qcut(p, bins, labels=False, duplicates="drop"), nan=0.0)  # sabit p → tek dilim
+    tot = 0.0
+    for b in np.unique(q):
+        s = q == b
+        tot += s.sum() * abs(p[s].mean() - y[s].mean())
+    return float(tot / len(p))
+
+
+def _boot_mean(d: np.ndarray, reps: int = 400, seed: int = 11) -> tuple[float, float]:
+    rng = np.random.default_rng(seed)
+    n = len(d)
+    means = np.empty(reps)
+    for i in range(reps):
+        means[i] = d[rng.integers(0, n, n)].mean()
+    return float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
+
+
+def _ll(p: np.ndarray, y: np.ndarray) -> np.ndarray:
+    p = np.clip(p, 1e-9, 1 - 1e-9)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def binary_metrics(p: np.ndarray, y: np.ndarray, q: np.ndarray) -> dict:
+    lm, ln = _ll(p, y), _ll(q, y)
+    bm, bn = ((p - y) ** 2).mean(), ((q - y) ** 2).mean()
+    lo, hi = _boot_mean(lm - ln)
+    top = p >= np.quantile(p, 0.9)
+    pick = p >= 0.5
+    blo, bhi = _boot_mean(p - y)
+    return {"n": int(len(y)), "gercek": round(float(y.mean()), 4), "tahmin": round(float(p.mean()), 4),
+            "sapma": [round(float((p - y).mean()), 4), round(blo, 4), round(bhi, 4)],
+            "log_loss": round(float(lm.mean()), 5), "log_loss_saf": round(float(ln.mean()), 5),
+            "fark_saf": [round(float((lm - ln).mean()), 5), round(lo, 5), round(hi, 5)],
+            "brier": round(float(bm), 5), "brier_beceri": round(float(1 - bm / bn), 4) if bn > 0 else None,
+            "auc": None if (a := _auc(p, y)) is None else round(a, 4), "ece": round(_ece(p, y), 4),
+            "isabet": round(float((pick == (y == 1)).mean()), 4),
+            "isabet_saf": round(float(((q >= 0.5) == (y == 1)).mean()), 4),
+            "ust_dilim_10": {"tahmin": round(float(p[top].mean()), 4), "gercek": round(float(y[top].mean()), 4),
+                             "kaldirac": round(float(y[top].mean() / y.mean()), 3) if y.mean() > 0 else None}}
+
+
+def group_metrics(P: np.ndarray, Y: np.ndarray, Q: np.ndarray) -> dict:
+    P = P / P.sum(axis=1, keepdims=True)
+    Q = Q / Q.sum(axis=1, keepdims=True)
+    yi = Y.argmax(axis=1)
+    rows = np.arange(len(yi))
+    lm = -np.log(np.clip(P[rows, yi], 1e-9, None))
+    ln = -np.log(np.clip(Q[rows, yi], 1e-9, None))
+    lo, hi = _boot_mean(lm - ln)
+    bm, bn = ((P - Y) ** 2).sum(axis=1).mean(), ((Q - Y) ** 2).sum(axis=1).mean()
+    return {"n": int(len(yi)), "log_loss": round(float(lm.mean()), 5), "log_loss_saf": round(float(ln.mean()), 5),
+            "fark_saf": [round(float((lm - ln).mean()), 5), round(lo, 5), round(hi, 5)],
+            "brier": round(float(bm), 5), "brier_beceri": round(float(1 - bm / bn), 4),
+            "en_olasi_isabet": round(float((P.argmax(axis=1) == yi).mean()), 4),
+            "en_olasi_isabet_saf": round(float((Q.argmax(axis=1) == yi).mean()), 4),
+            "ilk3_isabet": (round(float((np.argsort(-P, axis=1)[:, :3] == yi[:, None]).any(axis=1).mean()), 4)
+                            if P.shape[1] > 3 else None)}
+
+
+def band_table(p: np.ndarray, y: np.ndarray, bins: int = 5) -> list[dict]:
+    q = pd.qcut(p, bins, labels=False, duplicates="drop")
+    out = []
+    for b in np.unique(q):
+        s = q == b
+        g = float(y[s].mean())
+        out.append({"aralik": [round(float(p[s].min()), 4), round(float(p[s].max()), 4)], "n": int(s.sum()),
+                    "tahmin": round(float(p[s].mean()), 4), "gercek": round(g, 4),
+                    "adil_oran_gercek": round(1 / g, 1) if g > 0 else None})
+    return out
+
+
+# ------------------------------------------------------------------------------------------
+# A + B: arşiv
+# ------------------------------------------------------------------------------------------
+EXTRA = ["OddHome", "OddDraw", "OddAway", "MaxHome", "MaxDraw", "MaxAway", "Over25", "Under25", "MaxOver25",
+         "MaxUnder25", "PSCHome", "PSCDraw", "PSCAway", "PSCOver25", "PSCUnder25"]
+
+
+def load_archive() -> pd.DataFrame:
+    cols = ["Division", "MatchDate", "HomeTeam", "AwayTeam", "FTHome", "FTAway", "HTHome", "HTAway",
+            "PSHome", "PSDraw", "PSAway", "PSOver25", "PSUnder25"] + EXTRA
+    df = pd.read_csv(ROOT / "data" / "matches.csv", usecols=cols, low_memory=False)
+    df["MatchDate"] = pd.to_datetime(df["MatchDate"], errors="coerce")
+    ft, ht = ["FTHome", "FTAway"], ["HTHome", "HTAway"]
+    df[ft + ht + EXTRA] = df[ft + ht + EXTRA].apply(pd.to_numeric, errors="coerce")
+    df = df.loc[df.MatchDate.notna() & valid_half_score_rows(df[ft], df[ht])].copy()
+    for c in ft + ht:
+        df[c] = df[c].astype(int)
+    df["season"] = df.MatchDate.dt.year - (df.MatchDate.dt.month < 7)
+    return df.sort_values("MatchDate").reset_index(drop=True)
+
+
+def outcome_matrix(d: pd.DataFrame, ev: np.ndarray) -> np.ndarray:
+    idx = [np.clip(d[c].to_numpy(), 0, N - 1) for c in ("FTHome", "FTAway", "HTHome", "HTAway")]
+    return ev[:, idx[0], idx[1], idx[2], idx[3]].T.astype(float)  # (n, E)
+
+
+def naive_rates(hist_y: np.ndarray, hist_div: np.ndarray, test_div: np.ndarray, k: float = 50.0) -> np.ndarray:
+    glob_rate = hist_y.mean(axis=0)
+    out = np.tile(glob_rate, (len(test_div), 1))
+    frame = pd.DataFrame(hist_y)
+    frame["d"] = hist_div
+    sums, cnt = frame.groupby("d").sum(), frame.groupby("d").size()
+    for lg in np.unique(test_div):
+        if lg in sums.index:
+            out[test_div == lg] = (sums.loc[lg].to_numpy() + k * glob_rate) / (cnt.loc[lg] + k)
+    return np.clip(out, 1e-6, 1 - 1e-6)
+
+
+def run_archive(first_test: int = 2020) -> tuple[dict, dict]:
+    names, ev, groups = build_markets()
+    evf = ev.astype(float)
+    df = load_archive()
+    y_all = outcome_matrix(df, ev)
+    priced, grids = yb.priced_grids(df)
+    P, Y, Q, tests = [], [], [], []
+    for season in sorted(s for s in priced.season.unique() if s >= first_test):
+        prm = yb.fit_upto(df, priced, grids, season)
+        m = (priced.season == season).to_numpy()
+        te = priced[m]
+        gc = ym.apply_score_factors(grids[m], prm.score_factors)
+        div = te.Division.to_numpy().astype(str)
+        pred = np.zeros((len(te), len(names)))
+        for lg in np.unique(div):
+            i = np.where(div == lg)[0]
+            cell = np.einsum("ehaxy,haxy->eha", evf, prm.table(lg))
+            pred[i] = np.einsum("nha,eha->ne", gc[i], cell)
+        hist = ((df.season < season) & (df.season >= season - 3)).to_numpy()
+        Q.append(naive_rates(y_all[hist], df.Division.to_numpy().astype(str)[hist], div))
+        P.append(pred)
+        Y.append(outcome_matrix(te, ev))
+        tests.append(te)
+        print(f"{season}/{season + 1 - 2000:02d}: {len(te)} maç", flush=True)
+    P, Y, Q, te = np.concatenate(P), np.concatenate(Y), np.concatenate(Q), pd.concat(tests).reset_index(drop=True)
+    col = {n: i for i, n in enumerate(names)}
+    rep: dict = {"mac": int(len(te)), "lig": int(te.Division.nunique()),
+                 "sezonlar": sorted(int(s) for s in te.season.unique()),
+                 "donem": [str(te.MatchDate.min().date()), str(te.MatchDate.max().date())],
+                 "gruplar": {}, "pazarlar": {}, "bantlar": {}}
+    for g, members in groups.items():
+        ix = [col[n] for n in members]
+        rep["gruplar"][g] = group_metrics(P[:, ix], Y[:, ix], Q[:, ix])
+    for n in names:
+        i = col[n]
+        rep["pazarlar"][n] = binary_metrics(np.clip(P[:, i], 1e-9, 1 - 1e-9), Y[:, i], Q[:, i])
+    for n in [f"İY/MS {r}" for r in REVERSALS] + ["İki yarıda KG Var", "5.5 Üst", "6.5 Üst", "İY skoru diğer",
+                                                  "2Y skoru diğer"]:
+        rep["bantlar"][n] = band_table(P[:, col[n]], Y[:, col[n]])
+    seas = te.season.to_numpy()
+    rep["sezon_sapma"] = {n: {f"{int(z)}/{int(z) + 1 - 2000:02d}": round(float((P[seas == z, col[n]] - Y[seas == z, col[n]]).mean()), 4)
+                              for z in np.unique(seas)} for n in SEASON_WATCH}
+    roi = archive_roi(te, P[:, [col["MS 1"], col["MS X"], col["MS 2"]]], P[:, col["2.5 Üst"]])
+    return rep, roi
+
+
+def _bets(p: np.ndarray, odds: np.ndarray, y: np.ndarray, close_p: np.ndarray, th: float) -> dict:
+    ok = np.isfinite(odds).all(axis=1) & (odds > 1).all(axis=1)
+    evv = np.where(ok[:, None], p * odds - 1, -np.inf)
+    best = evv.argmax(axis=1)
+    rows = np.arange(len(p))
+    sel = evv[rows, best] >= th
+    if not sel.any():
+        return {"bahis": 0}
+    o, hit = odds[rows, best][sel], y[rows, best][sel]
+    ret = np.where(hit == 1, o - 1, -1.0)
+    lo, hi = _boot_mean(ret)
+    cp = close_p[rows, best][sel]
+    clv = o * cp - 1
+    clv = clv[np.isfinite(clv)]
+    return {"bahis": int(sel.sum()), "isabet": round(float(hit.mean()), 4), "ort_oran": round(float(o.mean()), 2),
+            "roi": round(float(ret.mean()), 4), "roi_aralik": [round(lo, 4), round(hi, 4)],
+            "clv": round(float(clv.mean()), 4) if len(clv) else None}
+
+
+def archive_roi(te: pd.DataFrame, p1x2: np.ndarray, p_o25: np.ndarray) -> dict:
+    fh, fa = te.FTHome.to_numpy(), te.FTAway.to_numpy()
+    y1x2 = np.stack([fh > fa, fh == fa, fh < fa], axis=1).astype(float)
+    you = np.stack([(fh + fa) > 2.5, (fh + fa) < 2.5], axis=1).astype(float)
+    pou = np.stack([p_o25, 1 - p_o25], axis=1)
+    c1 = devig_power_batch(te[["PSCHome", "PSCDraw", "PSCAway"]].to_numpy(float))
+    co = devig_power_batch(te[["PSCOver25", "PSCUnder25"]].to_numpy(float))
+    out: dict = {}
+    for book, c_ms, c_ou in (("Bet365", ["OddHome", "OddDraw", "OddAway"], ["Over25", "Under25"]),
+                             ("En yüksek", ["MaxHome", "MaxDraw", "MaxAway"], ["MaxOver25", "MaxUnder25"])):
+        for th in (0.0, 0.03, 0.05, 0.10):
+            out[f"{book} | MS | EV≥{th:.2f}"] = _bets(p1x2, te[c_ms].to_numpy(float), y1x2, c1, th)
+            out[f"{book} | 2.5 A/Ü | EV≥{th:.2f}"] = _bets(pou, te[c_ou].to_numpy(float), you, co, th)
+    return out
+
+
+# ------------------------------------------------------------------------------------------
+# C: ileri kayıt + Nesine
+# ------------------------------------------------------------------------------------------
+def family(name: str) -> str:
+    rules = [(r"Skor \d+-\d+|Skor Diğer", lambda m: "Kesin skor"), (r"(İY|2Y) Skor .*", lambda m: f"{m[1]} skoru"),
+             (r"(MS|İY|2Y) [1X2]", lambda m: m[1]), (r"İY/MS .*", lambda m: "İY/MS"),
+             (r"Hnd\((.+)\) [1X2]", lambda m: f"Hnd({m[1]})"), (r"(\d+-\d+|\d+\+) Gol", lambda m: "Gol aralığı"),
+             (r"En Çok Gol .*", lambda m: "En çok gol yarı"), (r"MS [1X2] \+ KG (Var|Yok)", lambda m: "MS + KG"),
+             (r"MS [1X2] \+ (\d\.5) (Alt|Üst)", lambda m: f"MS + {m[1]}"),
+             (r"(\d\.5) (Alt|Üst) \+ KG (Var|Yok)", lambda m: f"{m[1]} + KG"),
+             (r"([^+]*?) ?(Alt|Üst)", lambda m: f"{m[1]} Alt/Üst"), (r"([^+]*?) ?KG (Var|Yok)", lambda m: f"{m[1]} KG".strip())]
+    for pat, f in rules:
+        if m := re.fullmatch(pat, name):
+            return f(m)
+    return name
+
+
+def _ts(s: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def ms_kg_audit(rows) -> dict:
+    """MS + KG oranları satırın MS 1/X/2 oranıyla tutarlı mı (düzeltici yalnız MS oranı olan satırları onarabilir)."""
+    n = tutarsiz = ms_yok = 0
+    for r in rows:
+        o = r.get("oranlar") or {}
+        if not all(k in o for k in MS_KG_SIRASI):
+            continue
+        n += 1
+        if not all(k in o for k in ("MS 1", "MS X", "MS 2")):
+            ms_yok += 1
+            continue
+        b = {k: 1 / float(o[k]) for k in MS_KG_SIRASI}
+        sb = sum(b.values())
+        ms = [1 / float(o[f"MS {s}"]) for s in "1X2"]
+        err = sum(abs((b[f"MS {s} + KG Var"] + b[f"MS {s} + KG Yok"]) / sb - m / sum(ms)) for s, m in zip("1X2", ms))
+        tutarsiz += err > 0.1
+    return {"mac": n, "ms_orani_olmayan": ms_yok, "ms_ile_tutarsiz": tutarsiz}
+
+
+def load_forward() -> tuple[pd.DataFrame, dict]:
+    """Ledger'ın kanonik okuması: kopya kimlikler birleşik, çelişen sonuçlar dışarıda, eski MS + KG adları düzeltilmiş."""
+    nesine, results = Ledger(ROOT / "data" / "ileri_kayit").read_canonical("nesine", "sonuclar")
+    res = {r["id"]: r for r in results}
+    last: dict[str, dict] = {}
+    for r in nesine:
+        if not r.get("motor_p") or not r.get("oranlar") or not r.get("kickoff_utc"):
+            continue
+        if _ts(r["kayit_utc"]) >= _ts(r["kickoff_utc"]):
+            continue
+        if r["id"] not in last or _ts(r["kayit_utc"]) > _ts(last[r["id"]]["kayit_utc"]):
+            last[r["id"]] = r
+    rows, skipped = [], set()
+    for mid, r in last.items():
+        rr = res.get(mid)
+        if rr is None:
+            continue
+        for k, o in r["oranlar"].items():
+            p = r["motor_p"].get(k)
+            try:
+                o = float(o)
+            except (TypeError, ValueError):
+                continue
+            if p is None or not o > 1:
+                continue
+            y = outcome(k, rr.get("ft"), rr.get("ht"))
+            if y is None:
+                skipped.add(k)
+                continue
+            if family(k) == "MS + KG":  # bkz. ms_kg_tutarsiz: oran adları satırda karışık olabiliyor
+                continue
+            rows.append({"id": mid, "pazar": k, "aile": family(k), "p": float(p), "oran": o, "y": int(y)})
+    meta = {"ms_kg_tutarsiz": ms_kg_audit(last.values()), "nesine_kayitli_mac": len(last), "sonuclu_mac": len({x["id"] for x in rows}),
+            "cozulemeyen_pazarlar": sorted(skipped)}
+    return pd.DataFrame(rows), meta
+
+
+def run_forward() -> dict:
+    d, meta = load_forward()
+    if d.empty:
+        return {**meta, "aileler": {}, "secimler": {}}
+    out: dict = {**meta, "aileler": {}, "secimler": {}, "oran_bantlari": {}}
+    for fam, g in d.groupby("aile"):
+        g = g.copy()
+        g["imp"] = 1 / g.oran
+        sums = g.groupby("id").agg(n=("pazar", "size"), imp=("imp", "sum"), p=("p", "sum"), y=("y", "sum"))
+        full = sums[(sums.y == 1) & (sums.imp > 0.98)].index  # tüm sonuçları listelenmiş aile
+        row: dict = {"mac": int(g.id.nunique())}
+        gf = g[g.id.isin(full)]
+        if len(full) >= 20:
+            gf = gf.merge(sums[["imp", "p"]], left_on="id", right_index=True, suffixes=("", "_top"))
+            win = gf[gf.y == 1]
+            lm = -np.log(np.clip(win.p / win.p_top, 1e-9, None))
+            ln = -np.log(np.clip(win.imp / win.imp_top, 1e-9, None))
+            lo, hi = _boot_mean((lm - ln).to_numpy())
+            row.update({"ortak_mac": int(len(win)), "log_loss_motor": round(float(lm.mean()), 4),
+                        "log_loss_nesine": round(float(ln.mean()), 4),
+                        "fark": [round(float((lm - ln).mean()), 4), round(lo, 4), round(hi, 4)],
+                        "nesine_marji": round(float(sums.loc[full, "imp"].mean() - 1), 4)})
+        evv = g.p * g.oran - 1
+        for lab, s in (("deger", evv > 0), ("deger_5", evv >= 0.05)):
+            b = g[s]
+            if len(b):
+                ret = np.where(b.y == 1, b.oran - 1, -1.0)
+                lo, hi = _boot_mean(ret) if len(ret) > 5 else (float("nan"), float("nan"))
+                row[lab] = {"bahis": int(len(b)), "tutan": int(b.y.sum()), "ort_oran": round(float(b.oran.mean()), 2),
+                            "roi": round(float(ret.mean()), 4), "roi_aralik": [round(lo, 4), round(hi, 4)]}
+        top = g.loc[g.groupby("id").p.idxmax()]
+        ret = np.where(top.y == 1, top.oran - 1, -1.0)
+        row["motorun_en_olasisi"] = {"bahis": int(len(top)), "isabet": round(float(top.y.mean()), 4),
+                                     "roi": round(float(ret.mean()), 4)}
+        out["aileler"][fam] = row
+    for k, g in d.groupby("pazar"):
+        evv = g.p * g.oran - 1
+        b = g[evv > 0]
+        ret_all = np.where(g.y == 1, g.oran - 1, -1.0)
+        row = {"n": int(len(g)), "gercek": round(float(g.y.mean()), 4), "motor": round(float(g.p.mean()), 4),
+               "nesine_ham": round(float((1 / g.oran).mean()), 4), "hepsine_roi": round(float(ret_all.mean()), 4),
+               "deger_bahis": int(len(b))}
+        if len(b):
+            r = np.where(b.y == 1, b.oran - 1, -1.0)
+            row.update({"deger_tutan": int(b.y.sum()), "deger_roi": round(float(r.mean()), 4)})
+        out["secimler"][k] = row
+    evv = d.p * d.oran - 1
+    b = d[evv > 0]
+    for lab, lo_, hi_ in (("<2", 1, 2), ("2-5", 2, 5), ("5-15", 5, 15), ("15+", 15, 1e9)):
+        s = b[(b.oran >= lo_) & (b.oran < hi_)]
+        if len(s):
+            r = np.where(s.y == 1, s.oran - 1, -1.0)
+            lo, hi = _boot_mean(r) if len(r) > 5 else (float("nan"), float("nan"))
+            out["oran_bantlari"][lab] = {"bahis": int(len(s)), "tutan": int(s.y.sum()), "roi": round(float(r.mean()), 4),
+                                         "roi_aralik": [round(lo, 4), round(hi, 4)]}
+    r = np.where(b.y == 1, b.oran - 1, -1.0)
+    out["tum_deger"] = {"bahis": int(len(b)), "tutan": int(b.y.sum()), "roi": round(float(r.mean()), 4),
+                        "roi_aralik": [round(x, 4) for x in _boot_mean(r)]}
+    return out
+
+
+# ------------------------------------------------------------------------------------------
+# Rapor
+# ------------------------------------------------------------------------------------------
+def _pct(x: float | None, d: int = 1) -> str:
+    return "—" if x is None else f"%{100 * x:.{d}f}"
+
+
+def _ci(v: list) -> str:
+    return f"{v[0]:+.4f} [{v[1]:+.4f}, {v[2]:+.4f}]"
+
+
+def render(arch: dict | None, roi: dict | None, fwd: dict) -> str:
+    L = ["# Pazar karnesi: motor hangi pazarda güçlü, hangisinde zayıf", "",
+         f"Üretim: `python scripts/pazar_karnesi.py` → `pazar_karnesi.json` ({dt.date.today()}).", ""]
+    if arch:
+        L += ["## A. Arşiv: sızıntısız ileri-yürüyen test", "",
+              f"{arch['mac']:,} maç, {arch['lig']} lig, {arch['donem'][0]} – {arch['donem'][1]}. Her sezon yalnız önceki "
+              "sezonlarla kurulan Yarı Motoru parametreleri; maç skoru tablosu Kapanış Motoru (Pinnacle 1X2 + 2.5, "
+              "football-data'nın topladığı anda). Saf tahmin: aynı ligin son 3 sezondaki frekansı (50 maçlık "
+              "genel ortalama öncülü). Beceri = 1 − Brier / saf Brier (0: saf tahmin kadar, pozitif: daha iyi). "
+              "AUC: olan maçı olmayan maçtan ayırma (0.5 yazı-tura, 1 kusursuz). ECE: ortalama kalibrasyon sapması. "
+              "Kaldıraç: motorun en yüksek %10 dilimindeki gerçek oran / genel oran.", "",
+              "### Çok seçenekli pazarlar", "",
+              "| Pazar | Maç | Log-loss | Saf | Fark (motor − saf) | Beceri | En olası tuttu | Saf en olası | İlk 3 |",
+              "|---|---:|---:|---:|---|---:|---:|---:|---:|"]
+        for g, r in arch["gruplar"].items():
+            L.append(f"| {g} | {r['n']:,} | {r['log_loss']:.4f} | {r['log_loss_saf']:.4f} | {_ci(r['fark_saf'])} | "
+                     f"{r['brier_beceri']:+.3f} | {_pct(r['en_olasi_isabet'])} | {_pct(r['en_olasi_isabet_saf'])} | "
+                     f"{_pct(r['ilk3_isabet'])} |")
+        L += ["", "### Tek tek pazarlar (evet/hayır)", "",
+              "| Pazar | Gerçek | Tahmin | Sapma (puan) [%95] | Beceri | AUC | ECE | İsabet (≥%50 tarafı) | Saf isabet | Üst %10 gerçek | Kaldıraç |",
+              "|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for n, r in arch["pazarlar"].items():
+            if n.startswith("MS skoru") or n.startswith("İY skoru") or n.startswith("2Y skoru"):
+                continue
+            t = r["ust_dilim_10"]
+            sp = r["sapma"]
+            L.append(f"| {n} | {_pct(r['gercek'])} | {_pct(r['tahmin'])} | "
+                     f"{100 * sp[0]:+.2f} [{100 * sp[1]:+.2f}, {100 * sp[2]:+.2f}] | {r['brier_beceri']:+.3f} | "
+                     f"{r['auc'] if r['auc'] is not None else '—'} | {_pct(r['ece'], 2)} | {_pct(r['isabet'])} | "
+                     f"{_pct(r['isabet_saf'])} | {_pct(t['gercek'])} | {t['kaldirac']} |")
+        L += ["", "### Yüksek oranlı pazarlar: motorun tahmin dilimine göre gerçek oran", "",
+              "Her pazarda maçlar motorun olasılığına göre 5 eşit gruba bölündü.", ""]
+        for n, bands in arch["bantlar"].items():
+            L.append(f"**{n}:** " + " · ".join(
+                f"{_pct(b['tahmin'])} tahmin → {_pct(b['gercek'])} gerçek (n={b['n']:,})" for b in bands))
+            L.append("")
+        L += ["### Sezona göre sapma (tahmin − gerçek, puan)", ""]
+        seasons = list(next(iter(arch["sezon_sapma"].values())).keys())
+        L += ["| Pazar | " + " | ".join(seasons) + " |", "|---|" + "---:|" * len(seasons)]
+        for n, v in arch["sezon_sapma"].items():
+            L.append(f"| {n} | " + " | ".join(f"{100 * v[z]:+.2f}" for z in seasons) + " |")
+        L.append("")
+    if roi:
+        L += ["## B. Arşivde getiri (MS ve 2.5 Alt/Üst)", "",
+              "Arşivde yalnız bu iki pazarın oranı var. Motor olasılığı (Pinnacle'a oturtulmuş) × oran − 1 eşiği geçen "
+              "maç başına en iyi seçim, 1 birim. Kapanış değeri (CLV): alınan oran × marjsız Pinnacle kapanış "
+              "olasılığı − 1. \"En yüksek\" piyasadaki en iyi oran; gerçekte her seferinde alınamaz.", "",
+              "| Büro / pazar / eşik | Bahis | İsabet | Ort. oran | ROI | ROI %95 aralık | CLV |",
+              "|---|---:|---:|---:|---:|---|---:|"]
+        for k, r in roi.items():
+            if not r.get("bahis"):
+                L.append(f"| {k} | 0 | — | — | — | — | — |")
+                continue
+            L.append(f"| {k} | {r['bahis']:,} | {_pct(r['isabet'])} | {r['ort_oran']} | {_pct(r['roi'])} | "
+                     f"[{_pct(r['roi_aralik'][0])}, {_pct(r['roi_aralik'][1])}] | {_pct(r['clv'])} |")
+        L.append("")
+    L += ["## C. İleri kayıt: Nesine oranlarıyla gerçek maç öncesi tahminler", "",
+          f"Nesine kaydı olan {fwd['nesine_kayitli_mac']} maçın {fwd['sonuclu_mac']}'inde sonuç ve ilk yarı skoru "
+          "doğrulanmış. Her maçta başlamadan önceki son Nesine oranı ve aynı kayıttaki motor olasılığı. Az maç var: "
+          "aralıklar geniş, sonuçlar yön gösterir, kanıt değildir.", ""]
+    if fwd.get("aileler"):
+        L += ["| Pazar ailesi | Maç | Log-loss motor / Nesine | Fark [%95] | Nesine marjı | Değer bahsi | Tutan | ROI | En olası isabet |",
+              "|---|---:|---|---|---:|---:|---:|---:|---:|"]
+        for fam, r in sorted(fwd["aileler"].items(), key=lambda kv: -kv[1]["mac"]):
+            ll = (f"{r['log_loss_motor']:.4f} / {r['log_loss_nesine']:.4f}" if "log_loss_motor" in r else "—")
+            fk = _ci(r["fark"]) if "fark" in r else "—"
+            dv = r.get("deger", {})
+            L.append(f"| {fam} | {r['mac']} | {ll} | {fk} | {_pct(r.get('nesine_marji'))} | {dv.get('bahis', 0)} | "
+                     f"{dv.get('tutan', 0)} | {_pct(dv.get('roi'))} | {_pct(r['motorun_en_olasisi']['isabet'])} |")
+        L += ["", "Değer bahsi = motor olasılığı × Nesine oranı > 1. Oran bandına göre tüm değer bahisleri:", ""]
+        for lab, r in fwd["oran_bantlari"].items():
+            L.append(f"- **{lab}:** {r['bahis']} bahis, {r['tutan']} tuttu, ROI {_pct(r['roi'])} "
+                     f"[{_pct(r['roi_aralik'][0])}, {_pct(r['roi_aralik'][1])}]")
+        t = fwd["tum_deger"]
+        L += [f"- **Toplam:** {t['bahis']} bahis, {t['tutan']} tuttu, ROI {_pct(t['roi'])} "
+              f"[{_pct(t['roi_aralik'][0])}, {_pct(t['roi_aralik'][1])}]", "",
+              "### İY/MS hücreleri (Nesine)", "", "| Hücre | Maç | Gerçek | Motor | Nesine ham | Hepsine oynansa ROI | Değer bahsi | Tutan | Değer ROI |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for lab in ym.HTFT_LABELS:
+            r = fwd["secimler"].get(f"İY/MS {lab}")
+            if r:
+                L.append(f"| {lab} | {r['n']} | {_pct(r['gercek'])} | {_pct(r['motor'])} | {_pct(r['nesine_ham'])} | "
+                         f"{_pct(r['hepsine_roi'])} | {r['deger_bahis']} | {r.get('deger_tutan', 0)} | "
+                         f"{_pct(r.get('deger_roi'))} |")
+        if fwd.get("cozulemeyen_pazarlar"):
+            L += ["", "Sonuçlandırılamayan Nesine pazarları (ölçüme girmedi): " + ", ".join(fwd["cozulemeyen_pazarlar"])]
+    return "\n".join(L) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--hizli", action="store_true", help="yalnız ileri kayıt (C)")
+    ap.add_argument("--ilk-test", type=int, default=2020)
+    args = ap.parse_args(argv)
+    arch = roi = None
+    if not args.hizli:
+        arch, roi = run_archive(args.ilk_test)
+    fwd = run_forward()
+    OUT_JSON.write_text(json.dumps({"arsiv": arch, "arsiv_getiri": roi, "ileri_kayit": fwd}, ensure_ascii=False,
+                                   indent=1) + "\n", encoding="utf-8")
+    OUT_MD.write_text(render(arch, roi, fwd), encoding="utf-8")
+    print(f"yazıldı: {OUT_JSON.relative_to(ROOT)}, {OUT_MD.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
