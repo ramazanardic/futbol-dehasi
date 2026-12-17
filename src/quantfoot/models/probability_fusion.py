@@ -16,6 +16,8 @@ import math
 from typing import Any, Mapping, Sequence
 
 EPS = 1e-12
+# Sıcaklık uydurmasının tek aralığı (ensemble.fit_temperature_scaling ve TemperatureCalibrator aynı sınırı kullanır).
+TEMPERATURE_BOUNDS = (0.25, 4.0)
 _LOG = logging.getLogger(__name__)
 
 
@@ -289,7 +291,7 @@ class TemperatureCalibrator:
     temperature: float = 1.0
 
     def transform_one(self, probs: Sequence[float]) -> list[float]:
-        t = max(0.25, min(4.0, float(self.temperature)))
+        t = max(TEMPERATURE_BOUNDS[0], min(TEMPERATURE_BOUNDS[1], float(self.temperature)))
         normed = _normalize(probs)
         logits = [math.log(p) / t for p in normed]
         m = max(logits)
@@ -314,8 +316,8 @@ class TemperatureCalibrator:
 
         best_t = 1.0
         best_ll = _eval_temp(1.0)
-        # Coarse-to-fine search over T in [0.5, 2.5]
-        lo, hi = 0.5, 2.5
+        # Coarse-to-fine search over the shared TEMPERATURE_BOUNDS (önceden 0,5-2,5, uygulamada 0,25-4).
+        lo, hi = TEMPERATURE_BOUNDS
         for _ in range(3):
             step = (hi - lo) / 40.0
             for i in range(41):
@@ -324,8 +326,8 @@ class TemperatureCalibrator:
                 if ll < best_ll:
                     best_ll = ll
                     best_t = t
-            lo = max(0.35, best_t - 2 * step)
-            hi = min(3.0, best_t + 2 * step)
+            lo = max(TEMPERATURE_BOUNDS[0], best_t - 2 * step)
+            hi = min(TEMPERATURE_BOUNDS[1], best_t + 2 * step)
         self.temperature = round(best_t, 4)
         return self
 
