@@ -233,6 +233,46 @@ def hakem_olc(ilk: int) -> dict:
     return sonuc
 
 
+def hakem_uretim_olc() -> dict:
+    """Hakem, üretimdeki piyasa bilgili kart modeline (korner_kart_piyasa) ek bilgi getiriyor mu?
+
+    Üretim modeli her sezon başında yalnız geçmişle eğitilir (korner_kart_olcum düzeni). Hakem oranı aynı maçlara
+    bağlanır; ``logit(p_üretim)`` ile ``logit(p_üretim) + hakem`` sezon bazlı walk-forward lojistikle karşılaştırılır.
+    """
+    from quantfoot.markets import korner_kart_piyasa as kk
+
+    tum = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False, parse_dates=["MatchDate"])
+    d = kk.prepare(tum.dropna(subset=["FTHome"]))
+    bas = ["2023-07-01", "2024-07-01", "2025-07-01", "2099-01-01"]
+    parca = []
+    for a, b in zip(bas, bas[1:]):
+        model = kk.train(d, a, str((pd.Timestamp(a) - pd.DateOffset(years=1)).date()))
+        p = d[(d.MatchDate >= a) & (d.MatchDate < b)]
+        if len(p):
+            parca.append(model.line_probs(p)[["Kart 3.5 Üst", "Kart 4.5 Üst"]])
+    pr = pd.concat(parca)
+    te = d.loc[pr.index, ["Division", "MatchDate", "HomeTeam", "hk", "ak"]].join(pr)
+    hk = hakemli_maclar()
+    oz = zaman_ici_ozellik(hk)
+    hk = hk.assign(hakem_log=np.log(oz.hakem_ort.clip(lower=0.1)) - np.log(oz.lig_ort.clip(lower=0.1)),
+                   hakem_n=oz.hakem_n)
+    te = te.merge(hk[["Division", "t", "HomeTeam", "hakem_log", "hakem_n"]].rename(columns={"t": "MatchDate"}),
+                  on=["Division", "MatchDate", "HomeTeam"], how="inner").dropna(subset=["hakem_log"])
+    s = _sezon(te.MatchDate)
+    sonuc = {"mac": int(len(te))}
+    for cizgi in ("3.5", "4.5"):
+        p = te[f"Kart {cizgi} Üst"].clip(1e-4, 1 - 1e-4).to_numpy()
+        y = ((te.hk + te.ak) > float(cizgi)).astype(float).to_numpy()
+        lg = np.log(p / (1 - p))[:, None]
+        hkx = np.column_stack([lg, te.hakem_log, te.hakem_log * (te.hakem_n >= 10)])
+        a = walk_forward(s, lg, y, _logit_fit, _logit_pred, 2024)
+        b = walk_forward(s, hkx, y, _logit_fit, _logit_pred, 2024)
+        g = np.isfinite(a) & np.isfinite(b)
+        sonuc[f"kart_{cizgi}"] = {**kiyas(ikili_ll(a[g], y[g]), ikili_ll(b[g], y[g])),
+                                  "uretim_ham": float(ikili_ll(p[g], y[g]).mean())}
+    return sonuc
+
+
 # ------------------------------------------------------------------------------------------------ hava
 def koordinatlar() -> dict[str, tuple[float, float]]:
     yol = CACHE / "hava" / "koordinat.json"
@@ -330,7 +370,16 @@ def rapor(s: dict) -> str:
     if "poisson_logpmf_deneyimli_hakem" in h:
         L.append(satir("Kart adedi, ≥30 önceki maçlı hakem", h["poisson_logpmf_deneyimli_hakem"]))
     L += ["", f"Hakem katsayısı (log ölçek, tam veri): {h['katsayi_hakem_log']:+.3f} "
-          "(1 = hakemin lig ortalamasına göre farkı birebir yansır).", "",
+          "(1 = hakemin lig ortalamasına göre farkı birebir yansır).", ""]
+    u = s.get("hakem_uretim")
+    if u:
+        L += [f"### Üretimdeki kart modeline ek ({u['mac']} maç; 2024/25+ test, referans = üretim olasılığının "
+              "sezonluk yeniden kalibrasyonu)", "", "| Ölçüt | Maç | Üretim (kalibre) | + hakem | Fark | t |",
+              "|---|---:|---:|---:|---:|---:|"]
+        for c in ("3.5", "4.5"):
+            L.append(satir(f"Kart {c} Üst (ham üretim {u[f'kart_{c}']['uretim_ham']:.5f})", u[f"kart_{c}"]))
+        L.append("")
+    L += [
           f"## Hava → gol ve korner ({w['mac']} maç, {w['sehir']} şehir; yağışlı ≥3 mm/3 saat "
           f"%{w['yagisli_mac_payi_3mm'] * 100:.1f}, rüzgârlı ≥35 km/s %{w['ruzgarli_mac_payi_35kmh'] * 100:.1f})", "",
           "| Ölçüt | Maç | Referans | + hava | Fark | t |", "|---|---:|---:|---:|---:|---:|",
@@ -345,7 +394,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ilk-test", type=int, default=2022, help="ilk test sezonu (başlangıç yılı)")
     args = ap.parse_args(argv)
-    s = {"hakem": hakem_olc(args.ilk_test), "hava": hava_olc(args.ilk_test)}
+    s = {"hakem": hakem_olc(args.ilk_test), "hakem_uretim": hakem_uretim_olc(), "hava": hava_olc(args.ilk_test)}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "hava_hakem_olcum.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     md = rapor(s)

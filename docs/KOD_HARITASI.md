@@ -101,7 +101,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.evaluation.yuksek_oran_backtest` | 368 | yalnız test/araştırma | Yüksek oranlı pazarlar için sızıntısız ileri-yürüyen (walk-forward) geriye dönük test. |
 | `quantfoot.evaluation.zaman_kapisi` | 72 | üretim | Zaman kapısı: eğitim ve tahmin girdilerinde geleceğe bakma (look-ahead) sızıntısını otomatik durdurur. |
 
-## markets (23 modül)
+## markets (24 modül)
 
 | Modül | Satır | Rol | Açıklama |
 |---|---:|---|---|
@@ -115,7 +115,8 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.ilk11_guncelleme` | 347 | üretim | Kesin ilk 11 açıklanınca Kapanış ve Yarı Motoru tahminlerini güncelleme. |
 | `quantfoot.markets.kadro_haber` | 153 | üretim | Eksik oyuncunun fiyata etkisi: ilk 11 güncellemesinin kullandığı hesaplar. |
 | `quantfoot.markets.kalshi_client` ⓟ | 231 | üretim | Kalshi ücretsiz açık REST API istemcisi ve Polymarket çapraz doğrulama. |
-| `quantfoot.markets.korner_kart_piyasa` | 321 | üretim | Piyasa bilgili korner ve kart modeli. |
+| `quantfoot.markets.hakem_kart` | 159 | üretim | Hakem kart çarpanı: sızıntısız hakem tablosu ve `fixtures.csv` hakem ataması. |
+| `quantfoot.markets.korner_kart_piyasa` | 326 | üretim | Piyasa bilgili korner ve kart modeli. |
 | `quantfoot.markets.league_halves` | 167 | üretim | League first-half goal share from data/lig_yari_oranlari.csv (scripts/gfi_yari_oranlari.py). |
 | `quantfoot.markets.market_book` | 227 | üretim | One call that prices all 20 market families for a match. |
 | `quantfoot.markets.nesine_deger` | 545 | üretim | Nesine oranlarını keskin piyasanın (Pinnacle / borsa) marjsız adil olasılığıyla karşılaştırır. |

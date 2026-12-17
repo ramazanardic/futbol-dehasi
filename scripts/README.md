@@ -73,6 +73,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `faz6_golge.py`: Faz 6 fiyatsız maç motoru (DC + LightGBM stacking) canlı gölge kaydı. `--adim hazirla` günlük model paketini `.cache/faz6/` altına yazar (faz6-golge iş akışı, actions/cache); `kaydet` başlamamış ve pro kaydı olan maçları `faz6_golge.jsonl`ye ekler; `ozet` → `reports/ileri_kayit/FAZ6_GOLGE.md` (DC, DC+GBM, İlk Motor, Kapanış aynı maçlarda). Deney motorudur, seçim üretmez.
 - `gbm_kiyas.py`: Faz 6 tablo modeli seçimi; LightGBM, XGBoost ve CatBoost aynı walk-forward düzeninde, tek başına ve DC ile stacking → `reports/research/gbm_kiyas.md` (XGBoost/CatBoost ayrıca kurulur, üretim bağımlılığı değildir).
 - `hava_hakem_olcum.py`: hakem (football-data `Referee`) ve hava (Open-Meteo arşivi) bilgisinin kart, gol ve korner tahminine katkısı; sızıntısız sezon bazlı walk-forward → `reports/research/hava_hakem_olcum.md`.
+- `hakem_kart_tablo.py`: hakem kart tablosu ve çarpan katsayısı; üretim kart modelinin beklentisi üzerine sızıntısız Poisson ölçümü, yalnız t ≤ −2 ise katsayı yayımlanır → `data/calibration/hakem_kart.json`, `reports/research/hakem_kart.md`.
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 - `pazar_kapsami_denetimi.py`: 20 bahis ailesi için `data/nesine_kayit` ve `MarketBook` sistem geneli pazar kapsamı denetimi (`docs/PAZAR_KAPSAMI_20_AILE.md`).

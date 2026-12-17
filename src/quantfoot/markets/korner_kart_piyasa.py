@@ -151,8 +151,13 @@ class KornerKartModel:
     def expected(self, X: pd.DataFrame) -> dict[str, np.ndarray]:
         return {t: np.asarray(self.boosters[t].predict(X[self.features])) for t in TARGETS}
 
-    def line_probs(self, X: pd.DataFrame) -> pd.DataFrame:
+    def line_probs(self, X: pd.DataFrame, kart_carpani: Any = 1.0) -> pd.DataFrame:
+        """``kart_carpani``: maç başına kart beklentisi çarpanı (hakem; ``markets.hakem_kart``), varsayılan 1."""
         mu = self.expected(X)
+        c = np.broadcast_to(np.asarray(kart_carpani, float), mu["hk"].shape)
+        if not (np.isfinite(c).all() and (c > 0).all()):
+            raise ValueError("kart çarpanı pozitif ve sonlu olmalı")
+        mu["hk"], mu["ak"] = mu["hk"] * c, mu["ak"] * c
         ph, pa = _nb_pmf(mu["hc"], self.corner_ratio), _nb_pmf(mu["ac"], self.corner_ratio)
         # toplam korner: ortalama korunur, yayılım ayrı (iki takımın kornerleri birbirine ters bağlı)
         tot = _nb_pmf(mu["hc"] + mu["ac"], self.total_corner_ratio)

@@ -96,9 +96,11 @@ def corner_card_forecaster(archive, before: dt.date):
     from functools import lru_cache
 
     from quantfoot.data.fixture_identity import fixture_similarity
+    from quantfoot.markets import hakem_kart as HK
     from quantfoot.markets import korner_kart_piyasa as kk
 
     model = kk.load()
+    hakem_tablo = HK.yukle(once=before)
     # train() persists its exclusive upper bound (MatchDate < until). The same bound is safe.
     if dt.date.fromisoformat(model.trained_until) > before:
         raise ValueError("Korner/kart modelinin eğitim kesimi tahmin tarihinden sonra")
@@ -124,12 +126,15 @@ def corner_card_forecaster(archive, before: dt.date):
             return rank[0][1]
         return None
 
-    def predict(home, away, league, x12, ou25):
+    def predict(home, away, league, x12, ou25, tarih: dt.date | None = None):
         h, a = match_team(home, league), match_team(away, league)
         if not h or not a or h == a:
             return {}
         row = kk.live_row(state, h, a, league, x12, ou25)
-        raw = model.line_probs(row).iloc[0].to_dict()
+        # Hakem çarpanı: fixtures.csv atamasından; bilinmeyen hakemde 1 (eski davranış).
+        hakem = HK.fikstur_hakemi(league, h, tarih) if hakem_tablo and tarih else ""
+        raw = model.line_probs(row, kart_carpani=HK.carpan(hakem_tablo, league, hakem) if hakem else 1.0
+                               ).iloc[0].to_dict()
         out = {k: _bounded(v) for k, v in raw.items() if not k.startswith("Beklenen") and math.isfinite(v)}
         out.update({k.removesuffix("Üst") + "Alt": _bounded(1.0 - v) for k, v in list(out.items()) if k.endswith("Üst")})
         if "Korner 1" in out and "Korner 2" in out:

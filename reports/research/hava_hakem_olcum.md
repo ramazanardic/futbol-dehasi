@@ -14,6 +14,13 @@ Sızıntısız: her test sezonu yalnız önceki sezonlarla eğitilir; hakem ve t
 
 Hakem katsayısı (log ölçek, tam veri): +0.604 (1 = hakemin lig ortalamasına göre farkı birebir yansır).
 
+### Üretimdeki kart modeline ek (9816 maç; 2024/25+ test, referans = üretim olasılığının sezonluk yeniden kalibrasyonu)
+
+| Ölçüt | Maç | Üretim (kalibre) | + hakem | Fark | t |
+|---|---:|---:|---:|---:|---:|
+| Kart 3.5 Üst (ham üretim 0.67517) | 7031 | 0.67354 | 0.66642 | -0.00712 | -6.83 |
+| Kart 4.5 Üst (ham üretim 0.65641) | 7031 | 0.65436 | 0.64861 | -0.00575 | -5.78 |
+
 ## Hava → gol ve korner (7929 maç, 58 şehir; yağışlı ≥3 mm/3 saat %3.6, rüzgârlı ≥35 km/s %2.5)
 
 | Ölçüt | Maç | Referans | + hava | Fark | t |
