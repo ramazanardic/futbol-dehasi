@@ -273,6 +273,8 @@ def parse_the_odds_api_events(
 
 #: Odds API credits are charged per market per region; the five sharp books count as one region.
 ODDS_API_MARKETS = "h2h,totals"
+#: With room in the run's budget for every due league, Pinnacle's Asian handicap line (``spreads``) is added too.
+ODDS_API_WIDE_MARKETS = "h2h,totals,spreads"
 _ODDS_API_BOOKMAKERS = "pinnacle,betfair_ex_eu,betfair_ex_uk,matchbook,smarkets"
 #: Full fetch runs per day in .github/workflows/global-odds.yml: 02, 05, 10 and 14 UTC (light runs never call the API).
 ODDS_API_RUNS_PER_DAY = 4
@@ -303,7 +305,7 @@ def fetch_the_odds_api_references(
     cache_dir: Path | None = None,
     cache_ttl_h: float = 2.0,
     timeout: int = 15,
-    markets: str = ODDS_API_MARKETS,
+    markets: str | None = None,
     horizon_h: float = 48.0,
     max_credits: int | None = None,
     now: dt.datetime | None = None,
@@ -315,7 +317,9 @@ def fetch_the_odds_api_references(
     events listing is free, so it is read first: only leagues with a kick-off inside
     ``horizon_h`` are priced, soonest first, and only while the run's credit budget lasts
     (``max_credits``; by default the share of the remaining monthly quota this run may use).
-    ``usage`` receives the credits spent, the budget and the quota left.
+    ``usage`` receives the credits spent, the budget and the quota left. With ``markets`` unset, the
+    Asian handicap market is added only when the budget covers it for every due league: on the free plan
+    1X2 and totals for more leagues are worth more than handicaps for fewer.
     """
     key = (api_key or os.environ.get("THE_ODDS_API_KEY", "")).strip()
     if not key:
@@ -323,7 +327,6 @@ def fetch_the_odds_api_references(
 
     real_clock = now is None
     now = now or dt.datetime.now(dt.timezone.utc)
-    cost = max(1, len([m for m in markets.split(",") if m.strip()]))
     all_refs: list[dict[str, Any]] = []
     due: list[tuple[tuple[int, int, int, dt.datetime, str], str]] = []
     remaining: int | None = None
@@ -369,6 +372,10 @@ def fetch_the_odds_api_references(
             due.append(((bucket, -int(sport in _PRIORITY_SPORTS), -soon_count, min_ko, sport), sport))
 
     budget = max_credits if max_credits is not None else odds_api_run_budget(remaining or 0, now)
+    if markets is None:
+        wide_cost = len(ODDS_API_WIDE_MARKETS.split(","))
+        markets = ODDS_API_WIDE_MARKETS if due and budget >= wide_cost * len(due) else ODDS_API_MARKETS
+    cost = max(1, len([m for m in markets.split(",") if m.strip()]))
     spent = 0
     for _, sport in sorted(due):
         if spent + cost > budget or (remaining is not None and remaining < cost):
@@ -406,7 +413,7 @@ def fetch_the_odds_api_references(
                 pass
         all_refs.extend(parsed)
     if usage is not None:
-        usage.update({"credits_spent": spent, "budget": budget, "remaining": remaining,
+        usage.update({"credits_spent": spent, "budget": budget, "remaining": remaining, "markets": markets,
                       "leagues_due": len(due), "leagues_priced": len({r.get("league") for r in all_refs})})
     return all_refs
 

@@ -11,6 +11,8 @@ Sources (free, no key, no quota; blocked from Turkey, hence the remote runner):
     not Pinnacle, and are not used as the sharp anchor.
   * Smarkets and Matchbook exchange public APIs — live back/lay quotes; the bid/offer mid of a
     liquid book (spread ≤ 4 percentage points) is a low-margin estimate of the market probability.
+    Besides 1X2 and O/U 2.5 they give the Asian handicap main line (``ah``; Smarkets draw no bet = AH 0) and
+    goal/half markets in ``markets`` (other O/U lines, first-half totals, half-time result, BTTS, HT/FT).
   * Optional: The Odds API v4 (Pinnacle / Betfair Exchange / Matchbook / Smarkets books) when the
     ``THE_ODDS_API_KEY`` environment variable is set; skipped with zero traffic otherwise.
 
@@ -31,6 +33,7 @@ import datetime as dt
 import io
 import json
 import math
+import re
 import sys
 from pathlib import Path
 import tempfile
@@ -484,6 +487,8 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
             return "1x2"
         if name in ("over/under 2.5", "over/under 2.5 goals", "total goals over/under 2.5") and "half" not in name:
             return "ou25"
+        if mtype == "WINNER_DNB" and _soon(m):
+            return "dnb"  # draw no bet is the Asian handicap 0 line
         if mtype in DIRECT_TYPES and _soon(m):
             return "direct"
         return None
@@ -505,7 +510,7 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
     def _order(k: str) -> tuple:
         m, kind = wanted[k]
         ev = by_event.get(str(m.get("event_id"))) or {}
-        return (kind == "direct", ev.get("start_datetime") or "")
+        return (kind in ("direct", "dnb"), ev.get("start_datetime") or "")
 
     # 100-market chunks halve HTTP requests against Smarkets' 60 req/min rate limit;
     # query /quotes/ first so chunks with zero two-sided bids/offers skip /contracts/.
@@ -591,6 +596,12 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
                 continue
             rec["ou"] = [2.5, [round(s / x, 4) for x in p]]
             rec["ou_spread"] = round(spreads[mid_id], 4)
+        if kind == "dnb" and {"HOME", "AWAY"} == set(probs) and n_contracts.get(mid_id) == 2:
+            p = [probs["HOME"], probs["AWAY"]]
+            s = sum(p)
+            if MIN_BOOK_TOTAL <= s <= MAX_BOOK_TOTAL:
+                rec["ah"] = [0.0, [round(s / x, 4) for x in p]]  # margin-free AH 0 (draw no bet) odds
+                rec["ah_spread"] = round(spreads[mid_id], 4)
         if kind == "direct" and len(labelled.get(mid_id, {})) == n_contracts.get(mid_id):  # every outcome quoted
             lab = labelled[mid_id]
             s = sum(lab.values())
@@ -598,14 +609,145 @@ def smarkets(days: int = 7, max_events: int = 3000, window_hours: float | None =
                 rec.setdefault("markets", {})[m.get("name", "")] = {k: round(v / s, 4) for k, v in lab.items()}
     out = [r for r in refs.values() if r["x12"]]
     LOG["counts"]["smarkets_references"] = len(out)
+    LOG["counts"]["smarkets_references_ah"] = sum(1 for r in out if r.get("ah"))
     return out
 
 
 MATCHBOOK = "https://api.matchbook.com/edge/rest/events"
+# Matchbook half markets stored as direct references, named like Smarkets so nesine_uyari.direct_fair reads them.
+_MB_HALF_RESULT = {"half-time result", "half time result"}
+_MB_FT_TOTAL = {"total", "total goals"}
+_MB_HT_TOTAL = {"1st half total", "first half total", "1st half total goals"}
+
+
+def _mb_mid(runner: dict) -> tuple[float, float] | None:
+    """Back/lay mid probability and spread of one Matchbook runner.
+
+    A back price is the odds a backer gets and a lay price the odds a layer gives, so in a normal book the lay odds
+    are the higher of the two: the implied probabilities are lay = lower bound, back = upper bound. The older code took
+    them the other way round and rejected every two-sided runner, so Matchbook never produced a reference.
+    """
+    backs = [p["decimal-odds"] for p in runner.get("prices", []) if p.get("side") == "back" and p.get("decimal-odds")]
+    lays = [p["decimal-odds"] for p in runner.get("prices", []) if p.get("side") == "lay" and p.get("decimal-odds")]
+    if not backs or not lays:
+        return None
+    try:
+        lo, hi = sorted((1 / float(min(lays)), 1 / float(max(backs))))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    return ((lo + hi) / 2, hi - lo) if 0 < lo <= hi < 1 else None
+
+
+def _mb_side(name: str, home: str, away: str) -> str | None:
+    low = name.strip().casefold()
+    if low in ("draw", "x", "the draw"):
+        return "DRAW"
+    h, a = home.casefold(), away.casefold()
+    hit_h, hit_a = low.startswith(h), low.startswith(a)
+    if hit_h and hit_a:  # one name is a prefix of the other ("Real" / "Real Sociedad"): take the longer
+        return "HOME" if len(h) >= len(a) else "AWAY"
+    return "HOME" if hit_h else "AWAY" if hit_a else None
+
+
+_MB_LINE = re.compile(r"([+-]?)(\d+(?:\.\d+)?)(?:/[+-]?(\d+(?:\.\d+)?))?\s*$")
+
+
+def _mb_parse_line(raw) -> float | None:
+    """A handicap as Matchbook writes it: a number, or a split Asian line such as "-0.0/0.5" (= -0.25)."""
+    if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+        return float(raw)
+    found = _MB_LINE.search(str(raw or "").strip())
+    if not found:
+        return None
+    sign, first, second = found.groups()
+    value = float(first) if second is None else (float(first) + float(second)) / 2
+    return -value if sign == "-" else value
+
+
+def _mb_line(runner: dict, market: dict) -> float | None:
+    """Handicap line of a runner: its own field, else the line at the end of its name, else the market's."""
+    for raw in (runner.get("handicap"), runner.get("name"), market.get("handicap")):
+        line = _mb_parse_line(raw)
+        if line is not None:
+            return line
+    return None
+
+
+def _mb_ou(runners: list[dict], mids: list[tuple[float, float]]) -> tuple[float, float] | None:
+    over = next((mid[0] for x, mid in zip(runners, mids) if "over" in x["name"].lower()), None)
+    under = next((mid[0] for x, mid in zip(runners, mids) if "under" in x["name"].lower()), None)
+    return (over, under) if over and under else None
+
+
+def matchbook_record(ev: dict, now: dt.datetime, names: dict[str, int] | None = None) -> dict | None:
+    """One Matchbook event as a margin-free reference: 1X2, O/U 2.5, Asian handicap and half/goal direct markets."""
+    home, away = (x.strip() for x in ev["name"].split(" vs ", 1))
+    rec = {"source": "Matchbook (borsa)", "home": home, "away": away, "kickoff_utc": ev["start"], "x12": None, "ou": None,
+           "fetched_utc": now.isoformat(timespec="seconds")}
+    direct: dict[str, dict[str, float]] = {}
+    ah_cands: list[tuple[float, float, list[float], float]] = []
+    for m in ev.get("markets", []):
+        mtype = str(m.get("market-type") or "").strip().lower()
+        mname = str(m.get("name") or "").strip().lower()
+        if names is not None:
+            key = f"{m.get('market-type')} | {m.get('name')}"
+            names[key] = names.get(key, 0) + 1
+        runners = [x for x in m.get("runners", []) if not x.get("withdrawn")]
+        mids = [_mb_mid(x) for x in runners]
+        if not runners or any(x is None for x in mids) or max(x[1] for x in mids) > MAX_SPREAD:
+            continue  # incomplete or illiquid book
+        total = sum(x[0] for x in mids)
+        if not MIN_BOOK_TOTAL <= total <= MAX_BOOK_TOTAL:
+            continue
+        spread = round(max(x[1] for x in mids), 4)
+        sides = [_mb_side(x.get("name") or "", home, away) for x in runners]
+        if mtype == "one_x_two" and len(runners) == 3 and sorted(map(str, sides)) == ["AWAY", "DRAW", "HOME"]:
+            by = dict(zip(sides, (mid[0] for mid in mids)))
+            rec["x12"] = [round(total / by[k], 4) for k in ("HOME", "DRAW", "AWAY")]
+            rec["x12_spread"] = spread
+        elif mtype == "total" and len(runners) == 2 and (mname in _MB_FT_TOTAL or mname in _MB_HT_TOTAL):
+            line, ou = _mb_line({}, m), _mb_ou(runners, mids)
+            if ou is None or line is None or abs(line % 1.0 - 0.5) > 1e-9:
+                continue
+            if mname in _MB_FT_TOTAL and abs(line - 2.5) < 1e-9:
+                # Full-time match total only: "1st Half Total" and team totals share market-type "total".
+                rec["ou"] = [2.5, [round(total / ou[0], 4), round(total / ou[1], 4)]]
+                rec["ou_spread"] = spread
+            label = f"Over/under {line:g}" if mname in _MB_FT_TOTAL else f"First half over/under {line:g}"
+            direct[label] = {"OVER|Over": round(ou[0] / total, 4), "UNDER|Under": round(ou[1] / total, 4)}
+        elif mname in _MB_HALF_RESULT and len(runners) == 3 and sorted(map(str, sides)) == ["AWAY", "DRAW", "HOME"]:
+            direct["Half-time result"] = {f"{s}|{x['name']}": round(mid[0] / total, 4) for s, x, mid in zip(sides, runners, mids)}
+        elif mtype == "both_to_score" and len(runners) == 2:
+            yn = {x["name"].strip().casefold(): mid[0] for x, mid in zip(runners, mids)}
+            if {"yes", "no"} <= set(yn):
+                direct["Both teams to score"] = {"YES|Yes": round(yn["yes"] / total, 4), "NO|No": round(yn["no"] / total, 4)}
+        elif mtype == "half_time_full_time" and len(runners) == 9:
+            lab = {}
+            for x, mid in zip(runners, mids):
+                parts = [p.strip() for p in (x.get("name") or "").split("/")]
+                halves = [_mb_side(p, home, away) for p in parts] if len(parts) == 2 else []
+                if len(halves) == 2 and None not in halves:
+                    lab[f"{halves[0]}_{halves[1]}|{x['name']}"] = round(mid[0] / total, 4)
+            if len({k.split("|", 1)[0] for k in lab}) == 9:
+                direct["Half-time/full-time"] = lab
+        elif mtype == "handicap" and len(runners) == 2 and sorted(map(str, sides)) == ["AWAY", "HOME"]:
+            by = {s: (x, mid) for s, x, mid in zip(sides, runners, mids)}
+            line_h, line_a = _mb_line(by["HOME"][0], m), _mb_line(by["AWAY"][0], {})
+            if line_h is None or (line_a is not None and abs(line_h + line_a) > 1e-9):
+                continue  # the two runners must quote the same line from opposite sides
+            odds = [round(total / by["HOME"][1][0], 4), round(total / by["AWAY"][1][0], 4)]
+            ah_cands.append((abs(odds[0] - odds[1]), line_h, odds, spread))
+    if ah_cands:  # the main line is the one closest to even money
+        _, line, odds, spread = min(ah_cands, key=lambda c: (c[0], abs(c[1])))
+        rec["ah"] = [line, odds]
+        rec["ah_spread"] = spread
+    if direct:
+        rec["markets"] = direct
+    return rec
 
 
 def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
-    """Matchbook exchange (public price feed, no account): margin-free 1X2 and O/U 2.5 from back/lay mids."""
+    """Matchbook exchange (public price feed, no account): margin-free prices from back/lay mids."""
     now = dt.datetime.now(dt.timezone.utc)
     horizon = now + dt.timedelta(hours=window_hours)
     events, offset = [], 0
@@ -625,15 +767,6 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
     if events and events[0].get("markets"):
         LOG["samples"]["matchbook_market"] = events[0]["markets"][0]
     names: dict[str, int] = {}
-
-    def _mid(runner: dict) -> tuple[float, float] | None:
-        backs = [p["decimal-odds"] for p in runner.get("prices", []) if p.get("side") == "back" and p.get("decimal-odds")]
-        lays = [p["decimal-odds"] for p in runner.get("prices", []) if p.get("side") == "lay" and p.get("decimal-odds")]
-        if not backs or not lays:
-            return None
-        pb, pl = 1 / max(backs), 1 / min(lays)  # back = lower probability bound, lay = upper
-        return ((pb + pl) / 2, pl - pb) if 0 < pb <= pl < 1 else None
-
     out = []
     for ev in events:
         try:
@@ -642,38 +775,16 @@ def matchbook(window_hours: float = 7 * 24.0) -> list[dict]:
             continue
         if not now < ko <= horizon or ev.get("in-running-flag") is True or " vs " not in ev.get("name", ""):
             continue
-        home, away = (x.strip() for x in ev["name"].split(" vs ", 1))
-        rec = {"source": "Matchbook (borsa)", "home": home, "away": away, "kickoff_utc": ev["start"], "x12": None, "ou": None,
-               "fetched_utc": now.isoformat(timespec="seconds")}
-        for m in ev.get("markets", []):
-            key = f"{m.get('market-type')} | {m.get('name')}"
-            names[key] = names.get(key, 0) + 1
-            runners = [x for x in m.get("runners", []) if not x.get("withdrawn")]
-            mids = [_mid(x) for x in runners]
-            if not runners or any(x is None for x in mids) or max(x[1] for x in mids) > MAX_SPREAD:
-                continue  # incomplete or illiquid book
-            total = sum(x[0] for x in mids)
-            if not MIN_BOOK_TOTAL <= total <= MAX_BOOK_TOTAL:
-                continue
-            if m.get("market-type") == "one_x_two" and len(runners) == 3:
-                by = {x["name"].strip(): mid[0] for x, mid in zip(runners, mids)}
-                draw = next((v for k, v in by.items() if k.lower() == "draw"), None)
-                ph, pa = by.get(home), by.get(away)
-                if None not in (draw, ph, pa):
-                    rec["x12"] = [round(total / x, 4) for x in (ph, draw, pa)]
-                    rec["x12_spread"] = round(max(x[1] for x in mids), 4)
-            # Full-time match total only: "1st Half Total" and team totals share market-type "total".
-            if (m.get("market-type") == "total" and (m.get("name") or "").strip().lower() == "total"
-                    and abs(float(m.get("handicap") or 0) - 2.5) < 1e-9 and len(runners) == 2):
-                over = next((mid[0] for x, mid in zip(runners, mids) if "over" in x["name"].lower()), None)
-                under = next((mid[0] for x, mid in zip(runners, mids) if "under" in x["name"].lower()), None)
-                if over and under:
-                    rec["ou"] = [2.5, [round(total / over, 4), round(total / under, 4)]]
-                    rec["ou_spread"] = round(max(x[1] for x in mids), 4)
-        if rec["x12"]:
+        if "matchbook_handicap_market" not in LOG["samples"]:
+            sample = next((m for m in ev.get("markets", []) if m.get("market-type") == "handicap"), None)
+            if sample:
+                LOG["samples"]["matchbook_handicap_market"] = sample
+        rec = matchbook_record(ev, now, names)
+        if rec and rec["x12"]:
             out.append(rec)
     LOG["samples"]["matchbook_market_names"] = dict(sorted(names.items(), key=lambda kv: -kv[1])[:30])
     LOG["counts"]["matchbook_references"] = len(out)
+    LOG["counts"]["matchbook_references_ah"] = sum(1 for r in out if r.get("ah"))
     return out
 
 
