@@ -1,13 +1,13 @@
 {
- "started_utc": "2026-12-17T00:27:40+00:00",
+ "started_utc": "2026-12-17T00:43:10+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 3,
-  "smarkets_markets": 275,
-  "smarkets_contracts": 327,
-  "smarkets_markets_illiquid": 53,
+  "smarkets_markets": 267,
+  "smarkets_contracts": 333,
+  "smarkets_markets_illiquid": 71,
   "smarkets_references": 2,
-  "matchbook_events": 189,
+  "matchbook_events": 192,
   "matchbook_references": 0,
   "polymarket_events": 981,
   "polymarket_references": 0,
@@ -19,32 +19,32 @@
    "bet_allowed": true,
    "bettable": true,
    "chart_time_period": null,
-   "created": "2026-12-14T01:35:03.732913Z",
+   "created": "2026-12-15T02:00:15.115499Z",
    "description": "",
    "display_order": 10,
    "end_date": null,
-   "full_slug": "/sport/football/colombia-categoria-primera-a/2026/12/17/00-30/atletico-bucaramanga-vs-santa-fe",
+   "full_slug": "/sport/football/honduras-liga-nacional-de-futbol/2026/12/17/02-00/marathon-vs-olimpia",
    "hidden": false,
-   "id": "45500750",
+   "id": "45502507",
    "inplay_enabled": true,
-   "modified": "2026-12-17T00:27:00.157397Z",
-   "name": "Atlético Bucaramanga vs Santa Fe",
-   "parent_id": "28935182",
+   "modified": "2026-12-17T00:04:07.464429Z",
+   "name": "Marathón vs Olimpia",
+   "parent_id": "41995303",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
-   "short_name": "ATL vs. SAN",
-   "slug": "atletico-bucaramanga-vs-santa-fe",
+   "short_name": "MAR vs. OLI",
+   "slug": "marathon-vs-olimpia",
    "special_rules": "",
    "start_date": "2026-12-17",
-   "start_datetime": "2026-12-17T00:30:00Z",
+   "start_datetime": "2026-12-17T02:00:00Z",
    "state": "upcoming",
    "super_sub_enabled": false,
    "type": "football_match",
    "venue": {
-    "capacity": 28000,
-    "city": "Colombia",
-    "country_code": "COL",
-    "country_name": "Colombia",
-    "name": "Estadio Alfonso López",
+    "capacity": 40000,
+    "city": "Honduras",
+    "country_code": "HND",
+    "country_name": "Honduras",
+    "name": "Estadio Olimpico Metropolitano",
     "neutral": false
    }
   },
@@ -59,21 +59,21 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-14T01:35:03.912Z",
+   "created": "2026-12-13T12:29:52.346Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45500750",
+   "event_id": "45500436",
    "hidden": false,
-   "id": "185596192",
+   "id": "185441857",
    "info": {
     "reason": ""
    },
-   "inplay_enabled": true,
+   "inplay_enabled": false,
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-16T23:53:26.143Z",
+   "modified": "2026-12-13T12:30:32.878Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
@@ -122,78 +122,86 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 3,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 3,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 3,
-   "TO_QUALIFY | To qualify": 2,
-   "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga -2.0 / Santa Fe +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga -1.5 / Santa Fe +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga -0.5 / Santa Fe +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga +0.5 / Santa Fe -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga +1.0 / Santa Fe -1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap Atlético Bucaramanga +1.5 / Santa Fe -1.5": 1,
-   "HANDICAP_3_WAY | Handicap Atlético Bucaramanga -2.0 / Santa Fe +2.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Atlético Bucaramanga +1.0 / Santa Fe -1.0 (3-way)": 1,
-   "HANDICAP_3_WAY | Handicap Atlético Bucaramanga +2.0 / Santa Fe -2.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Atlético Bucaramanga -0.5 / Santa Fe +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Atlético Bucaramanga +0.5 / Santa Fe -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga -2.0 / Santa Fe +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga -1.0 / Santa Fe +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Atlético Bucaramanga +1.0 / Santa Fe -1.0 (3-way)": 1
+   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -2.5 / Garudayaksa FC +2.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -2.0 / Garudayaksa FC +2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -1.5 / Garudayaksa FC +1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -0.5 / Garudayaksa FC +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap PSM Makassar +0.5 / Garudayaksa FC -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap PSM Makassar +1.0 / Garudayaksa FC -1.0": 1,
+   "HANDICAP_3_WAY | Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSM Makassar -0.5 / Garudayaksa FC +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSM Makassar +0.5 / Garudayaksa FC -0.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar -2.0 / Garudayaksa FC +2.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar +1.0 / Garudayaksa FC -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar +2.0 / Garudayaksa FC -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | PSM Makassar over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | PSM Makassar over/under 1.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | PSM Makassar over/under 2.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 288275,
+   "competitor_id": 329888,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-14T01:35:03.939Z",
+   "created": "2026-12-13T12:29:52.412Z",
    "display_order": 0,
    "hidden": false,
-   "id": "510807644",
+   "id": "510408623",
    "info": {},
-   "market_id": "185596192",
-   "modified": "2026-12-14T01:35:03.939Z",
-   "name": "Atlético Bucaramanga",
+   "market_id": "185441857",
+   "modified": "2026-12-13T12:29:52.412Z",
+   "name": "PSM Makassar",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "510807644": {
+   "510408623": {
     "bids": [
      {
-      "price": 4167,
-      "quantity": 8463053
+      "price": 5102,
+      "quantity": 2702875
      },
      {
-      "price": 4098,
-      "quantity": 3329670
+      "price": 5076,
+      "quantity": 3223500
      },
      {
-      "price": 4000,
-      "quantity": 17782000
+      "price": 5051,
+      "quantity": 237599
+     },
+     {
+      "price": 5000,
+      "quantity": 362327
+     },
+     {
+      "price": 4950,
+      "quantity": 2270609
      }
     ],
     "offers": [
      {
-      "price": 4202,
-      "quantity": 27472
+      "price": 5291,
+      "quantity": 229079
      },
      {
-      "price": 4237,
-      "quantity": 13668959
+      "price": 5319,
+      "quantity": 406548
      },
      {
-      "price": 4274,
-      "quantity": 14170710
+      "price": 5348,
+      "quantity": 2385300
      },
      {
-      "price": 4310,
-      "quantity": 435295
+      "price": 5376,
+      "quantity": 27074
      },
      {
-      "price": 4386,
-      "quantity": 22951400
+      "price": 5556,
+      "quantity": 2250225
      }
     ]
    }
@@ -1010,19 +1018,19 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 15,
-   "total | Total": 8,
-   "total | 1st Half Total": 3,
+   "handicap | Handicap": 6,
+   "total | Total": 5,
+   "total | 1st Half Total": 2,
    "one_x_two | Match Odds": 1,
    "both_to_score | Both Teams To Score": 1,
    "correct_score | Correct Score": 1,
-   "to_qualify | To Qualify": 1,
+   "half_time_full_time | Half Time/Full Time": 1,
    "other | Draw No Bet": 1,
-   "other | Double Chance": 1,
-   "other | Half-time Result": 1
+   "other | Half-time Result": 1,
+   "other | Double Chance": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-17T00:27:59+00:00",
+ "finished_utc": "2026-12-17T00:43:15+00:00",
  "refresh_status": "published"
 }
