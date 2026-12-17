@@ -43,6 +43,7 @@ import yari_motoru_backtest as yb  # noqa: E402
 from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.evaluation.ileri_kayit import Ledger, outcome  # noqa: E402
+from quantfoot.evaluation.metrics import bootstrap_means  # noqa: E402
 from quantfoot.markets.nesine_deger import MS_KG_SIRASI, _eski_okuma, _ms_kg_hatasi  # noqa: E402
 from quantfoot.models.kapanis_motoru import (  # noqa: E402
     calibrate_btts, devig_power_batch, market_probabilities, raise_btts,
@@ -139,12 +140,9 @@ def _ece(p: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
     return float(tot / len(p))
 
 
-def _boot_mean(d: np.ndarray, reps: int = 400, seed: int = 11) -> tuple[float, float]:
-    rng = np.random.default_rng(seed)
-    n = len(d)
-    means = np.empty(reps)
-    for i in range(reps):
-        means[i] = d[rng.integers(0, n, n)].mean()
+def _boot_mean(d: np.ndarray, kume: np.ndarray | None = None, reps: int = 2000, seed: int = 11) -> tuple[float, float]:
+    """%95 bootstrap aralığı. ``kume`` (gün ya da maç kimliği) verilirse bağımlı satırlar birlikte çekilir."""
+    means = bootstrap_means(np.asarray(d, dtype=float), groups=kume, n_boot=reps, seed=seed)
     return float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
 
 
@@ -153,13 +151,13 @@ def _ll(p: np.ndarray, y: np.ndarray) -> np.ndarray:
     return -(y * np.log(p) + (1 - y) * np.log(1 - p))
 
 
-def binary_metrics(p: np.ndarray, y: np.ndarray, q: np.ndarray) -> dict:
+def binary_metrics(p: np.ndarray, y: np.ndarray, q: np.ndarray, kume: np.ndarray | None = None) -> dict:
     lm, ln = _ll(p, y), _ll(q, y)
     bm, bn = ((p - y) ** 2).mean(), ((q - y) ** 2).mean()
-    lo, hi = _boot_mean(lm - ln)
+    lo, hi = _boot_mean(lm - ln, kume)
     top = p >= np.quantile(p, 0.9)
     pick = p >= 0.5
-    blo, bhi = _boot_mean(p - y)
+    blo, bhi = _boot_mean(p - y, kume)
     return {"n": int(len(y)), "gercek": round(float(y.mean()), 4), "tahmin": round(float(p.mean()), 4),
             "sapma": [round(float((p - y).mean()), 4), round(blo, 4), round(bhi, 4)],
             "log_loss": round(float(lm.mean()), 5), "log_loss_saf": round(float(ln.mean()), 5),
@@ -172,14 +170,14 @@ def binary_metrics(p: np.ndarray, y: np.ndarray, q: np.ndarray) -> dict:
                              "kaldirac": round(float(y[top].mean() / y.mean()), 3) if y.mean() > 0 else None}}
 
 
-def group_metrics(P: np.ndarray, Y: np.ndarray, Q: np.ndarray) -> dict:
+def group_metrics(P: np.ndarray, Y: np.ndarray, Q: np.ndarray, kume: np.ndarray | None = None) -> dict:
     P = P / P.sum(axis=1, keepdims=True)
     Q = Q / Q.sum(axis=1, keepdims=True)
     yi = Y.argmax(axis=1)
     rows = np.arange(len(yi))
     lm = -np.log(np.clip(P[rows, yi], 1e-9, None))
     ln = -np.log(np.clip(Q[rows, yi], 1e-9, None))
-    lo, hi = _boot_mean(lm - ln)
+    lo, hi = _boot_mean(lm - ln, kume)
     bm, bn = ((P - Y) ** 2).sum(axis=1).mean(), ((Q - Y) ** 2).sum(axis=1).mean()
     return {"n": int(len(yi)), "log_loss": round(float(lm.mean()), 5), "log_loss_saf": round(float(ln.mean()), 5),
             "fark_saf": [round(float((lm - ln).mean()), 5), round(lo, 5), round(hi, 5)],
@@ -333,6 +331,7 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dic
         print(f"{season}/{season + 1 - 2000:02d}: {len(te)} maç", flush=True)
     P, Y, Q, te = np.concatenate(P), np.concatenate(Y), np.concatenate(Q), pd.concat(tests).reset_index(drop=True)
     col = {n: i for i, n in enumerate(names)}
+    gun = te.MatchDate.dt.strftime("%Y-%m-%d").to_numpy()  # aynı günün maçları birlikte yeniden örneklenir
     rep: dict = {"mac": int(len(te)), "lig": int(te.Division.nunique()),
                  "sezonlar": sorted(int(s) for s in te.season.unique()),
                  "donem": [str(te.MatchDate.min().date()), str(te.MatchDate.max().date())],
@@ -340,10 +339,10 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dic
                  "kg_kalibrasyonu": {f"{z}/{z + 1 - 2000:02d}": [round(a, 4), round(b, 4)] for z, (a, b) in kg_cal.items()}}
     for g, members in groups.items():
         ix = [col[n] for n in members]
-        rep["gruplar"][g] = group_metrics(P[:, ix], Y[:, ix], Q[:, ix])
+        rep["gruplar"][g] = group_metrics(P[:, ix], Y[:, ix], Q[:, ix], gun)
     for n in names:
         i = col[n]
-        rep["pazarlar"][n] = binary_metrics(np.clip(P[:, i], 1e-9, 1 - 1e-9), Y[:, i], Q[:, i])
+        rep["pazarlar"][n] = binary_metrics(np.clip(P[:, i], 1e-9, 1 - 1e-9), Y[:, i], Q[:, i], gun)
     for n in [f"İY/MS {r}" for r in REVERSALS] + ["İki yarıda KG Var", "5.5 Üst", "6.5 Üst", "İY skoru diğer",
                                                   "2Y skoru diğer"]:
         rep["bantlar"][n] = band_table(P[:, col[n]], Y[:, col[n]])
@@ -357,7 +356,7 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dic
     for k in ("Pinnacle", "Yedek"):
         m = src == k
         if m.any():
-            rep["kaynaga_gore"][k] = {g: group_metrics(P[m][:, ix], Y[m][:, ix], Q[m][:, ix])
+            rep["kaynaga_gore"][k] = {g: group_metrics(P[m][:, ix], Y[m][:, ix], Q[m][:, ix], gun[m])
                                       for g in ("MS", "İY", "İY/MS", "MS skoru")
                                       for ix in [[col[n] for n in groups[g]]]}
     # Getiri yalnız Pinnacle fiyatlı maçlarda: yedek fiyatlı maçta motor zaten bahis oranının kendisine oturuyor
@@ -367,7 +366,8 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dic
     return rep, roi
 
 
-def _bets(p: np.ndarray, odds: np.ndarray, y: np.ndarray, close_p: np.ndarray, th: float) -> dict:
+def _bets(p: np.ndarray, odds: np.ndarray, y: np.ndarray, close_p: np.ndarray, th: float,
+          kume: np.ndarray | None = None) -> dict:
     ok = np.isfinite(odds).all(axis=1) & (odds > 1).all(axis=1)
     evv = np.where(ok[:, None], p * odds - 1, -np.inf)
     best = evv.argmax(axis=1)
@@ -377,7 +377,7 @@ def _bets(p: np.ndarray, odds: np.ndarray, y: np.ndarray, close_p: np.ndarray, t
         return {"bahis": 0}
     o, hit = odds[rows, best][sel], y[rows, best][sel]
     ret = np.where(hit == 1, o - 1, -1.0)
-    lo, hi = _boot_mean(ret)
+    lo, hi = _boot_mean(ret, None if kume is None else kume[sel])
     cp = close_p[rows, best][sel]
     clv = o * cp - 1
     clv = clv[np.isfinite(clv)]
@@ -393,12 +393,13 @@ def archive_roi(te: pd.DataFrame, p1x2: np.ndarray, p_o25: np.ndarray) -> dict:
     pou = np.stack([p_o25, 1 - p_o25], axis=1)
     c1 = devig_power_batch(te[["PSCHome", "PSCDraw", "PSCAway"]].to_numpy(float))
     co = devig_power_batch(te[["PSCOver25", "PSCUnder25"]].to_numpy(float))
+    gun = te.MatchDate.dt.strftime("%Y-%m-%d").to_numpy()
     out: dict = {}
     for book, c_ms, c_ou in (("Bet365", ["OddHome", "OddDraw", "OddAway"], ["Over25", "Under25"]),
                              ("En yüksek", ["MaxHome", "MaxDraw", "MaxAway"], ["MaxOver25", "MaxUnder25"])):
         for th in (0.0, 0.03, 0.05, 0.10):
-            out[f"{book} | MS | EV≥{th:.2f}"] = _bets(p1x2, te[c_ms].to_numpy(float), y1x2, c1, th)
-            out[f"{book} | 2.5 A/Ü | EV≥{th:.2f}"] = _bets(pou, te[c_ou].to_numpy(float), you, co, th)
+            out[f"{book} | MS | EV≥{th:.2f}"] = _bets(p1x2, te[c_ms].to_numpy(float), y1x2, c1, th, gun)
+            out[f"{book} | 2.5 A/Ü | EV≥{th:.2f}"] = _bets(pou, te[c_ou].to_numpy(float), you, co, th, gun)
     return out
 
 
@@ -500,7 +501,7 @@ def run_forward() -> dict:
             win = gf[gf.y == 1]
             lm = -np.log(np.clip(win.p / win.p_top, 1e-9, None))
             ln = -np.log(np.clip(win.imp / win.imp_top, 1e-9, None))
-            lo, hi = _boot_mean((lm - ln).to_numpy())
+            lo, hi = _boot_mean((lm - ln).to_numpy(), win.id.to_numpy())
             row.update({"ortak_mac": int(len(win)), "log_loss_motor": round(float(lm.mean()), 4),
                         "log_loss_nesine": round(float(ln.mean()), 4),
                         "fark": [round(float((lm - ln).mean()), 4), round(lo, 4), round(hi, 4)],
@@ -510,7 +511,7 @@ def run_forward() -> dict:
             b = g[s]
             if len(b):
                 ret = np.where(b.y == 1, b.oran - 1, -1.0)
-                lo, hi = _boot_mean(ret) if len(ret) > 5 else (float("nan"), float("nan"))
+                lo, hi = _boot_mean(ret, b.id.to_numpy()) if len(ret) > 5 else (float("nan"), float("nan"))
                 row[lab] = {"bahis": int(len(b)), "tutan": int(b.y.sum()), "ort_oran": round(float(b.oran.mean()), 2),
                             "roi": round(float(ret.mean()), 4), "roi_aralik": [round(lo, 4), round(hi, 4)]}
         top = g.loc[g.groupby("id").p.idxmax()]
@@ -535,12 +536,12 @@ def run_forward() -> dict:
         s = b[(b.oran >= lo_) & (b.oran < hi_)]
         if len(s):
             r = np.where(s.y == 1, s.oran - 1, -1.0)
-            lo, hi = _boot_mean(r) if len(r) > 5 else (float("nan"), float("nan"))
+            lo, hi = _boot_mean(r, s.id.to_numpy()) if len(r) > 5 else (float("nan"), float("nan"))
             out["oran_bantlari"][lab] = {"bahis": int(len(s)), "tutan": int(s.y.sum()), "roi": round(float(r.mean()), 4),
                                          "roi_aralik": [round(lo, 4), round(hi, 4)]}
     r = np.where(b.y == 1, b.oran - 1, -1.0)
     out["tum_deger"] = {"bahis": int(len(b)), "tutan": int(b.y.sum()), "roi": round(float(r.mean()), 4),
-                        "roi_aralik": [round(x, 4) for x in _boot_mean(r)]}
+                        "roi_aralik": [round(x, 4) for x in _boot_mean(r, b.id.to_numpy())]}
     return out
 
 

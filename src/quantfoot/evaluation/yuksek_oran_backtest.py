@@ -19,6 +19,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from quantfoot.evaluation.metrics import cluster_mean_se
 from quantfoot.markets import yuksek_oran_modeli as ym
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -346,11 +347,14 @@ def class_freq(p: np.ndarray, y: np.ndarray, labels: list[str]) -> list[dict[str
             for c, lab in enumerate(labels)]
 
 
-def paired_delta(ll_a: np.ndarray, ll_b: np.ndarray) -> dict[str, float]:
-    """b - a ortalama log-loss farkı ve t (negatif = b daha iyi)."""
-    d = ll_b - ll_a
-    se = d.std(ddof=1) / np.sqrt(len(d)) if len(d) > 1 else np.nan
-    return {"fark": round(float(d.mean()), 5), "t": round(float(d.mean() / se), 2) if se and se > 0 else 0.0}
+def paired_delta(ll_a: np.ndarray, ll_b: np.ndarray, kume: np.ndarray | None = None) -> dict[str, float]:
+    """b - a ortalama log-loss farkı ve t (negatif = b daha iyi).
+
+    ``kume`` (gün ya da maç kimliği) verilirse standart hata küme içi bağımlılığa dayanıklı hesaplanır.
+    """
+    d = np.asarray(ll_b - ll_a, dtype=float)
+    se = cluster_mean_se(d, kume)
+    return {"fark": round(float(d.mean()), 5), "t": round(float(d.mean() / se), 2) if np.isfinite(se) and se > 0 else 0.0}
 
 
 def per_row_ll(p: np.ndarray, y: np.ndarray) -> np.ndarray:
