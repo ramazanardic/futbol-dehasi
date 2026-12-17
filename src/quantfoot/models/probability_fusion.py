@@ -11,10 +11,12 @@ Provides bookmaker-agnostic probability engineering:
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 import math
 from typing import Any, Mapping, Sequence
 
 EPS = 1e-12
+_LOG = logging.getLogger(__name__)
 
 
 def _normalize(probs: Sequence[float]) -> list[float]:
@@ -80,6 +82,20 @@ def log_opinion_pool(
         if w_sum <= 0.0:
             raise ValueError("At least one weight must be strictly positive.")
         w = [x / w_sum for x in w_pos]
+
+    # Bozuk (NaN/inf/negatif) bir model çıktısı havuza "makul" bir olasılık gibi girmesin (denetim Y11): o kaynak
+    # havuzdan çıkarılır, ağırlıklar kalanlar arasında yeniden ölçeklenir; hiç geçerli kaynak kalmazsa hata.
+    valid = [all(math.isfinite(float(p)) and float(p) >= 0.0 for p in vec) and sum(float(p) for p in vec) > 0.0
+             for vec in prob_vectors]
+    if not all(valid):
+        dropped = [i for i, ok in enumerate(valid) if not ok]
+        _LOG.warning("log_opinion_pool: %d/%d bozuk olasılık vektörü havuzdan çıkarıldı (sıra %s)",
+                     len(dropped), len(prob_vectors), dropped)
+        kept_w = sum(x for x, ok in zip(w, valid) if ok)
+        if kept_w <= 0.0:
+            raise ValueError("No valid (finite, non-negative) probability vector with positive weight.")
+        prob_vectors = [v for v, ok in zip(prob_vectors, valid) if ok]
+        w = [x / kept_w for x, ok in zip(w, valid) if ok]
 
     log_acc = [0.0] * k
     for vec, weight in zip(prob_vectors, w):
