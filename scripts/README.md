@@ -53,6 +53,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `model_piyasa_karsilastirma.py`: modeller vs Pinnacle kapanışı, walk-forward (`reports/research/model_vs_piyasa.md`).
 - `motor_denetimi.py`: tam motor arşivde Pinnacle fiyatıyla (`reports/research/motor_denetimi.md`).
 - `kapanis_motoru_backtest.py`: Kapanış Motoru ileri-yürüyen ölçümü (`reports/research/kapanis_motoru.md`).
+- `ust_tek_taraf_olcum.py`: Panelin tek taraflı 2.5 Üst olasılığı; 1/en iyi oran ile önceki yıllardan öğrenilen kayma/ölçek karşılaştırması, gün kümeli bootstrap (`reports/research/ust_tek_taraf.md`).
 - `beraberlik_devre_testi.py` MS X kalibrasyonu ve devre skoruyla ikinci yarı tahminini önceki sezonlarla sınar. 2026/27 borsa testi için `--borsa-2627` kullanılır.
 - `yari_motoru_backtest.py`: Yarı Motoru ölçümü ve canlı parametre dosyası (`reports/research/yari_motoru.md`).
 - `pazar_karnesi.py`: motorun tüm pazarlarda geçmiş isabeti; arşivde sızıntısız Yarı Motoru ölçümü (log-loss, Brier becerisi, AUC, kalibrasyon, sezon sapması, Bet365/en iyi oranla ROI) ve ileri kayıtta Nesine'ye karşı pazar karnesi (`reports/research/pazar_karnesi.md`). `--hizli` yalnız ileri kaydı ölçer.
