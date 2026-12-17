@@ -137,5 +137,20 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7863543",
+    "question": "Shan United vs. Port FC: O/U 3.5",
+    "horizon": "MAC",
+    "signal_prob": 0.495,
+    "direction": -1,
+    "confidence": 46,
+    "confidence_label": "Dusuk",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T11:30:00+00:00",
+    "recorded_at": "2026-12-17T08:14:01.153856+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
