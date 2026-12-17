@@ -161,6 +161,7 @@ class Match:
     notlar: list[str] = field(default_factory=list)
     ou25_fetched_utc: str | None = None
     x12_quotes: list[dict[str, Any]] = field(default_factory=list)
+    guven: dict[str, Any] = field(default_factory=dict)  # güven kademesi (değer onayı değildir)
 
     @property
     def ko(self) -> dt.datetime:
@@ -974,7 +975,7 @@ def st_arastirma(ctx: Ctx) -> str:
                        "eksik": [k for k in ARASTIRMA_BASLIKLARI if k not in filled],
                        "yorum": str((e or {}).get("yorum") or "").strip(),
                        "kaynaklar": [str(x) for x in (e or {}).get("kaynaklar") or [] if _filled(x)],
-                       "celisen": celisen_secimler(e)}
+                       "celisen": celisen_secimler(e), "baglam": baglam_ozeti(e, m)}
         status = research_field_status(e)
         m.arastirma["durum"] = status
         m.arastirma["eksik"] = [k for k, state in status.items() if state != "bulundu"]
@@ -1008,7 +1009,7 @@ def research_template(ctx: Ctx, old: dict | None = None) -> dict:
             "id": m.key, "mac": f"{m.home} - {m.away}", "baslama_tsi": f"{m.ko.astimezone(TSI):%d.%m %H:%M}",
             "lig": m.nesine_lig or m.league or "", "motor": motor,
             "arastirma": dict(fields), "pazar_incelemesi": dict(families),
-            "yorum": "", "celisen_secimler": [], "kaynaklar": [],
+            "yorum": "", "celisen_secimler": [], "kaynaklar": [], "baglam": None,
         })
     return {
         "tarih": ctx.day.isoformat(),
@@ -1020,6 +1021,9 @@ def research_template(ctx: Ctx, old: dict | None = None) -> dict:
                   "Kadın maçını araştırma; kategori doğrulanamıyorsa dışarıda bırak. "
                   "Her aileyi ayrı yaz: açık/kapalı, hesaplandı, veri-model eksik veya tercih dışı. "
                   "Hesapta kullanılan motoru ve kaynağını göster. Çifte Şans ve Tek/Çift tercih dışı. "
+                  "İsteğe bağlı 'baglam': {\"faktorler\": [{\"tur\", \"etkilenen\": ev/dep/gol, \"yon\": 1/-1, "
+                  "\"siddet\": 0-3, \"kaynak_url\", \"kaynak_zamani\"}], \"risk\": dusuk/orta/yuksek, \"no_bet\"}; "
+                  "yüksek risk ya da no_bet güven kademesini PAS yapar, olasılığı değiştirmez. "
                   "Sonra komutu tekrar çalıştır; rapor araştırmayla birleşir."),
         "basliklar": {k: f"{label}: {hint}" for k, (label, hint) in ARASTIRMA_BASLIKLARI.items()},
         "pazar_aileleri": {str(i): label for i, label in enumerate(ARASTIRMA_PAZAR_AILELERI, 1)},
@@ -1033,6 +1037,73 @@ HEPSI = {"hepsi", "tümü", "tumu", "tum", "tüm", "all"}
 def _secim_anahtari(name: Any) -> str:
     """Seçim adını karşılaştırmak için sadeleştirir: "2,5 Üst" -> "2.5 üst", " ms  1 " -> "ms 1"."""
     return " ".join(str(name or "").replace(",", ".").lower().split())
+
+
+def baglam_ozeti(entry: dict | None, m: Match) -> dict[str, Any] | None:
+    """Araştırmanın ``baglam`` alanı (``llm_baglam.BaglamRaporu``): PAS bayrağı ve sınırlı düzeltmenin önizlemesi.
+
+    Düzeltme yalnız gösterilir; resmî olasılık ve tercih değişmez (AGENTS.md: kişisel yorum olasılığı değiştirmez).
+    Şemaya uymayan kayıt yok sayılır ve nedeni yazılır.
+    """
+    raw = (entry or {}).get("baglam")
+    if not isinstance(raw, dict):
+        return None
+    from pydantic import ValidationError
+
+    from quantfoot.models.llm_baglam import BaglamRaporu, sinirli_duzeltme
+
+    try:
+        rapor = BaglamRaporu(mac=f"{m.home} - {m.away}", **{k: v for k, v in raw.items() if k != "mac"})
+    except (ValidationError, TypeError) as exc:
+        return {"gecersiz": str(exc).splitlines()[0]}
+    out: dict[str, Any] = {"risk": rapor.risk, "no_bet": rapor.no_bet, "pas": rapor.no_bet or rapor.risk == "yuksek"}
+    k = m.kapanis or {}
+    if all(isinstance(k.get(s), (int, float)) for s in ("MS 1", "MS X", "MS 2")):
+        r = sinirli_duzeltme((k["MS 1"], k["MS X"], k["MS 2"]), k.get("2.5 Üst"), rapor, m.ko)
+        out["onizleme"] = {"MS 1": round(r["p1x2"][0], 4), "MS X": round(r["p1x2"][1], 4),
+                           "MS 2": round(r["p1x2"][2], 4),
+                           **({"2.5 Üst": round(r["p_ust25"], 4)} if r["p_ust25"] is not None else {}),
+                           "kullanilan_faktor": len(r["kullanilan"]), "yok_sayilan_faktor": len(r["yok_sayilan"])}
+    return out
+
+
+GUVEN_YOLU = ROOT / "data" / "calibration" / "guven_kademesi.json"
+GUVEN_PAZARLARI = (("MS", ("MS 1", "MS X", "MS 2")), ("2.5", ("2.5 Üst", "2.5 Alt")), ("KG", ("KG Var", "KG Yok")))
+
+
+def st_guven(ctx: Ctx) -> str:
+    """Kapanış Motoru olasılıklarına güven kademesi (Tier A/B/C/PAS); eşikler walk-forward ile öğrenildi."""
+    _need_matches(ctx)
+    from quantfoot.models.guven_kademesi import KademeEsikleri, kademe
+
+    path = GUVEN_YOLU
+    if not path.exists():
+        raise Skip("data/calibration/guven_kademesi.json yok (scripts/faz7_dogrulama.py üretir)")
+    cfg = json.loads(path.read_text(encoding="utf-8"))["pazarlar"]
+    n = 0
+    for m in ctx.matches:
+        if not m.kapanis:
+            continue
+        r = m.arastirma or {}
+        celisen = r.get("celisen") or []
+        pas_baglam = bool((r.get("baglam") or {}).get("pas"))
+        out: dict[str, Any] = {}
+        for pazar, secenekler in GUVEN_PAZARLARI:
+            probs = [m.kapanis.get(s) for s in secenekler]
+            if pazar not in cfg or not all(isinstance(x, (int, float)) for x in probs):
+                continue
+            c = cfg[pazar]
+            e = KademeEsikleri(*(math.inf if c.get(k) is None else float(c[k]) for k in ("A", "B", "C")))
+            i = max(range(len(probs)), key=lambda j: probs[j])
+            q = c.get("konformal_q80")
+            tekil = None if q is None else sum(1 for x in probs if x >= 1 - q) == 1
+            pas = pas_baglam or _celisiyor(secenekler[i], celisen)
+            out[pazar] = {"secim": secenekler[i], "olasilik": round(float(probs[i]), 4),
+                          "kademe": kademe(float(probs[i]), e, konformal_tekil=tekil, pas=pas),
+                          **({"neden": "araştırma/bağlam"} if pas else {})}
+        m.guven = out
+        n += bool(out)
+    return f"{n} maç (güven etiketi; değer onayı değildir)"
 
 
 def celisen_secimler(entry: dict | None) -> list[str]:
@@ -1472,6 +1543,15 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                          + ", ".join(f"{k[6:]} {_pct(v)}" for k, v in top))
         if m.skorlar:
             lines.append(f"- Skor tahmini: {score_line(m.skorlar)}")
+        if m.guven:
+            lines.append("- Güven kademesi (değer onayı değildir): " + " · ".join(
+                f"{g['secim']} {_pct(g['olasilik'])} → {g['kademe']}" for g in m.guven.values()))
+        bag = (m.arastirma or {}).get("baglam") or {}
+        if bag.get("onizleme"):
+            o = bag["onizleme"]
+            lines.append(f"- Bağlam düzeltmesi önizlemesi (deney, olasılığı değiştirmez): MS {_pct(o['MS 1'])} / "
+                         f"{_pct(o['MS X'])} / {_pct(o['MS 2'])}, risk {bag['risk']}"
+                         + (" · PAS" if bag.get("pas") else ""))
         if m.korner_kart:
             expected = ", ".join(f"{name.lower()} {m.korner_kart[name]:.1f}"
                                  for name in ("Beklenen korner", "Beklenen kart") if name in m.korner_kart)
@@ -1611,7 +1691,7 @@ STAGES: list[tuple[str, Callable[[Ctx], str]]] = [
     ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakatlar", st_sakatlar),
     ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger), ("ilk_motor", st_ilk_motor),
     ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart), ("oto_arastirma", st_oto_arastirma),
-    ("arastirma", st_arastirma), ("eleme", st_eleme), ("tam_dosya", st_tam_dosya),
+    ("arastirma", st_arastirma), ("guven", st_guven), ("eleme", st_eleme), ("tam_dosya", st_tam_dosya),
 ]
 
 

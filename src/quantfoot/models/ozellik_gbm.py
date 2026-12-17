@@ -15,7 +15,7 @@ import pandas as pd
 
 from quantfoot.evaluation.zaman_kapisi import egitim_kesimi_dogrula
 
-__all__ = ["GbmAyar", "gbm_egit", "walk_forward_gbm"]
+__all__ = ["GbmAyar", "dogrulama_arg", "gbm_egit", "walk_forward_gbm"]
 
 
 @dataclass(frozen=True)
@@ -31,6 +31,15 @@ class GbmAyar:
     n_jobs: int = 4
 
 
+def dogrulama_arg(model, X_dog, y_dog) -> dict:
+    """LightGBM ≥ 4.7 ``eval_X``/``eval_y`` ister; eski sürümler ``eval_set``."""
+    import inspect
+
+    if "eval_X" in inspect.signature(model.fit).parameters:
+        return {"eval_X": (X_dog,), "eval_y": (y_dog,)}
+    return {"eval_set": [(X_dog, y_dog)]}
+
+
 def gbm_egit(X: pd.DataFrame, y: np.ndarray, ayar: GbmAyar = GbmAyar(), seed: int = 7):
     """Zamana göre sıralı ``X`` ile eğitir; son %10 erken durdurma doğrulaması."""
     import lightgbm as lgb
@@ -43,7 +52,7 @@ def gbm_egit(X: pd.DataFrame, y: np.ndarray, ayar: GbmAyar = GbmAyar(), seed: in
         n_estimators=ayar.n_estimators, min_child_samples=ayar.min_child_samples,
         colsample_bytree=ayar.colsample_bytree, subsample=ayar.subsample, subsample_freq=1,
         reg_lambda=ayar.reg_lambda, n_jobs=ayar.n_jobs, random_state=seed, verbose=-1)
-    model.fit(X.iloc[:kes], y[:kes], eval_set=[(X.iloc[kes:], y[kes:])],
+    model.fit(X.iloc[:kes], y[:kes], **dogrulama_arg(model, X.iloc[kes:], y[kes:]),
               callbacks=[lgb.early_stopping(ayar.erken_durdurma, verbose=False)])
     return model
 
