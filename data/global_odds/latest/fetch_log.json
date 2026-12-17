@@ -1,18 +1,18 @@
 {
- "started_utc": "2026-12-17T06:58:35+00:00",
+ "started_utc": "2026-12-17T07:28:36+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 18,
-  "smarkets_markets": 1578,
-  "smarkets_contracts": 1994,
-  "smarkets_markets_illiquid": 529,
-  "smarkets_references": 14,
-  "matchbook_events": 199,
+  "smarkets_markets": 1581,
+  "smarkets_contracts": 1996,
+  "smarkets_markets_illiquid": 517,
+  "smarkets_references": 12,
+  "matchbook_events": 200,
   "matchbook_references": 0,
   "polymarket_events": 982,
   "polymarket_references": 0,
   "references_total": 233,
-  "usable_refreshed": 14
+  "usable_refreshed": 12
  },
  "samples": {
   "smarkets_event": {
@@ -118,7 +118,7 @@
    "BTTS_FIRST_HALF | Both teams to score in First Half": 18,
    "BTTS_SECOND_HALF | Both teams to score in Second Half": 18,
    "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 18,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 16,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 17,
    "TO_QUALIFY | To qualify": 2,
    "METHOD_OF_QUALIFICATION | Method of qualification": 2,
    "ASIAN_HANDICAP | Asian Handicap Al-Riyadh -0.5 / Al-Ittihad Jeddah +0.5": 1,
@@ -159,12 +159,8 @@
    "509132776": {
     "bids": [
      {
-      "price": 1562,
-      "quantity": 123150
-     },
-     {
       "price": 1471,
-      "quantity": 3193048
+      "quantity": 6672047
      },
      {
       "price": 1429,
@@ -181,10 +177,6 @@
       "quantity": 1115979
      },
      {
-      "price": 1667,
-      "quantity": 4613700
-     },
-     {
       "price": 1695,
       "quantity": 622580
      },
@@ -195,6 +187,10 @@
      {
       "price": 1786,
       "quantity": 8663300
+     },
+     {
+      "price": 1818,
+      "quantity": 1222195
      }
     ]
    }
@@ -1025,6 +1021,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-17T06:58:59+00:00",
+ "finished_utc": "2026-12-17T07:29:00+00:00",
  "refresh_status": "published"
 }
