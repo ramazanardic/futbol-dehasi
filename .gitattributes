@@ -8,3 +8,6 @@ scripts/*.ps1 text eol=crlf
 
 # The settlement verifier pins the exact bytes of this frozen forecast.
 reports/research/psl-pro-paired-2026-12-16.json text eol=lf
+
+# Tamamlama betikleri CRLF yazar; depoda LF kalsın (aksi halde her koşu tüm dosyayı değişmiş gösterir).
+data/matches.csv text eol=lf
