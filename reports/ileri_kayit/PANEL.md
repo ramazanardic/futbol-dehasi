@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T19:00:43+00:00.
+Son kayıt turu (UTC) 2026-12-17T19:31:17+00:00.
 Maç öncesi tahmin 817, doğrulanmış sonuç 743.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -16,6 +16,8 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 | Kapanış | 67 | %53.7 | 0.5364 | 0.9157 |
 | Öğrenen karışım | 67 | %56.7 | 0.5326 | 0.9079 |
 | Log-Pool karışım | 67 | %53.7 | 0.5358 | 0.9143 |
+
+Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): -0.0089, gün kümeli bootstrap 95% aralığı -0.1325 / +0.0444, 67 maç. Sonuç: örneklem küçük (en az 500 eşli maç gerekir): üstünlük iddiası yok.
 
 Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 647; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
@@ -40,11 +42,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-18 | Xelajú MC – Municipal | 2Y 2 | 3.32 | 3.44 | +3.61% |
-| 2026-12-18 | Xelajú MC – Municipal | MS 1 | 1.84 | 1.78 | -3.26% |
-| 2026-12-18 | Xelajú MC – Municipal | MS 2 | 3.15 | 3.24 | +2.86% |
-| 2026-12-18 | Xelajú MC – Municipal | MS X | 2.58 | 2.65 | +2.71% |
-| 2026-12-18 | Xelajú MC – Municipal | 2Y 1 | 2.23 | 2.18 | -2.24% |
-| 2026-12-18 | Xelajú MC – Municipal | 2.5 Üst | 2.02 | 2.06 | +1.98% |
-| 2026-12-18 | Xelajú MC – Municipal | 2.5 Alt | 1.33 | 1.31 | -1.50% |
-| 2026-12-18 | Xelajú MC – Municipal | İY Tek | 1.86 | 1.87 | +0.54% |
+| 2026-12-18 | Xelajú MC – Municipal | MS 2 | 3.15 | 3.34 | +6.03% |
+| 2026-12-18 | Xelajú MC – Municipal | Hnd(-1) 1 | 3.57 | 3.36 | -5.88% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y 2 | 3.32 | 3.51 | +5.72% |
+| 2026-12-18 | Xelajú MC – Municipal | Dep 0.5 Alt | 2.02 | 1.91 | -5.45% |
+| 2026-12-18 | Xelajú MC – Municipal | MS 1 | 1.84 | 1.75 | -4.89% |
+| 2026-12-18 | Xelajú MC – Municipal | Dep 0.5 Üst | 1.33 | 1.38 | +3.76% |
+| 2026-12-18 | Xelajú MC – Municipal | ÇŞ X2 | 1.39 | 1.44 | +3.60% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y 1 | 2.23 | 2.15 | -3.59% |
+| 2026-12-18 | Xelajú MC – Municipal | Hnd(-1) 2 | 1.41 | 1.46 | +3.55% |
+| 2026-12-18 | Xelajú MC – Municipal | KG Var | 1.74 | 1.80 | +3.45% |

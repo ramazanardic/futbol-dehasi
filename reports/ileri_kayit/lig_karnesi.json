@@ -3,7 +3,7 @@
  "kural": "kapanışlı değer seçimi ≥ 50 ve ortalama CLV'nin %95 üst sınırı < 0 ise lig dışlanır",
  "ligler": [
   {
-   "clv": -0.27225,
+   "clv": -0.24109,
    "clv_ci": null,
    "clv_n": 1,
    "dislandi": false,
