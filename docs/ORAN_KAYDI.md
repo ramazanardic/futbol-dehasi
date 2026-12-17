@@ -128,6 +128,8 @@ kaydıyla aynı commit'te GitHub'a gider. Ayrı süreç olduğu için bu betiğe
 `git pull`'dan sonra kendiliğinden çalışır; döngüyü yeniden başlatmak gerekmez. (Kendini yenileme özelliği gelmeden önce başlamış bir
 döngü için bir kez `oran_kaydi_arkaplan.ps1 -Yeniden` gerekir.) Bilgisayarda kalan durum: `tahminler/ev_toplama/durum.json`. Son turun özeti (sayılar, okunamayan günler, çökme) `data/ev_toplama/son_tur.json` dosyasıyla GitHub'a gider.
 
+Değerlendirme bu sonuçları kullanır: `scripts/ileri_kayit.py` sonuç adımı ESPN'in bulamadığı tahminleri Nesine koduyla eşleyip `kaynak: Nesine` satırı yazar. Şartlar: aynı kod için çelişen skor yok, maçın TSİ günü tutuyor, skor başlama saatinden sonra okunmuş. Sonuç bilindi anı, skorun bilgisayarda ilk okunduğu andır. 17 Aralık ölçümü: zaten değerlendirilmiş 512 maçın 511'inde Nesine skoru aynı; bekleyen 79 maçın 37'si değerlendirmeye girdi.
+
 - **Nesine sonuçları** (`data/ev_toplama/nesine_sonuc/<YYYY-AA>/<gün>.jsonl`): Nesine canlı skor sayfasının herkese
   açık sonuç akışından (`ls.nesine.com/api/v2/LiveScore/GetUnliveMatches`) biten, ertelenen ya da iptal edilen
   futbol maçları, Nesine maç koduyla (`kod`, oran kaydındaki `kod` ile aynı). `ms` 90 dakika, `iy` ilk yarı skoru,

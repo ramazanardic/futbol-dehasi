@@ -343,3 +343,36 @@ def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.date
         out["hata"] = hatalar
     sikistir(kok, now)
     return out
+
+
+# ------------------------------------------------------------------------------- değerlendirme için sonuç kanıtı
+DURUM = {"MS": "FT", "FT": "FT", "UZT": "AET", "AET": "AET", "PEN": "PEN"}
+
+
+def sonuc_kanitlari(kok: Path | str = DEFAULT_KOK) -> dict[str, dict[str, Any]]:
+    """Nesine kodu -> çelişkisiz bitmiş maç skoru (90 dk ve varsa ilk yarı).
+
+    Aynı kod için farklı skor görülürse kod tamamen dışarıda kalır. ``ilk_gorulme`` skorun bilgisayarda ilk
+    okunduğu andır; değerlendirme bu andan önce sonucu bilinmiş saymaz.
+    """
+    kanit: dict[str, dict[str, Any]] = {}
+    celiski: set[str] = set()
+    for r in satirlar(kok, SONUC):
+        ms, durum = r.get("ms"), DURUM.get(str(r.get("st") or "").strip())
+        if durum is None or not isinstance(ms, list) or excluded(r) or excluded(
+                {"home": r.get("home"), "away": r.get("away"), "league": r.get("lig")}):
+            continue
+        kod = str(r.get("kod"))
+        if not kod.isdigit() or not r.get("t") or not r.get("gun"):
+            continue
+        iy = r.get("iy") if isinstance(r.get("iy"), list) else None
+        onceki = kanit.get(kod)
+        if onceki is None:
+            kanit[kod] = {"ft": ms, "ht": iy, "durum": durum, "gun": r["gun"], "ilk_gorulme": r["t"],
+                          "ht_gorulme": r["t"] if iy else None, "home": r.get("home"), "away": r.get("away"), "lig": r.get("lig")}
+            continue
+        if onceki["ft"] != ms or onceki["gun"] != r["gun"] or (iy and onceki["ht"] and iy != onceki["ht"]):
+            celiski.add(kod)
+        elif iy and not onceki["ht"]:
+            onceki["ht"], onceki["ht_gorulme"] = iy, r["t"]
+    return {k: v for k, v in kanit.items() if k not in celiski}
