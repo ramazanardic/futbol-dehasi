@@ -1,0 +1,35 @@
+{
+ "oyuncu_tarih": [
+  "2026-07-03",
+  "2026-12-13"
+ ],
+ "takim_mac": 4325,
+ "eslesen": 551,
+ "fiyat_testleri": [
+  {
+   "fiyat": "Betfair kapanış",
+   "mac": 551,
+   "test_mac": 221,
+   "piyasa": 0.97767,
+   "sicaklik": 0.97807,
+   "kadro": 0.99101,
+   "fark_kadro_sicaklik": 0.01294,
+   "fark_kadro_sicaklik_ci": [
+    0.00098,
+    0.02564
+   ],
+   "katsayi_tum_ornek": {
+    "X": 0.0283,
+    "2": 0.0772
+   }
+  }
+ ],
+ "gol": {
+  "mac": 551,
+  "katsayi": -0.0127,
+  "se": 0.07,
+  "t": -0.18,
+  "sapma_sd": 1.016
+ },
+ "karar": "Kadro gücü fiyata ölçülebilir bir şey eklemiyor; üretime bağlanmadı. Oyuncu verisi yalnız 5 aylık, daha uzun geçmiş olmadan güçlü bir sonuç çıkmaz."
+}

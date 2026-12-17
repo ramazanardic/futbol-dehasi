@@ -51,6 +51,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 
 - `model_piyasa_karsilastirma.py`: modeller vs Pinnacle kapanışı, walk-forward (`reports/research/model_vs_piyasa.md`).
 - `motor_denetimi.py`: tam motor arşivde Pinnacle fiyatıyla (`reports/research/motor_denetimi.md`).
+- `kadro_gucu_testi.py`: araştırma; açıklanan ilk 11'in oyuncu düzeyi gücünü (ESPN oyuncu-maç kayıtları) Betfair kapanış 1X2'nin üstüne ikinci aşama olarak ekler ve gol farkı kalıntısıyla ilişkisine bakar (`reports/research/kadro_gucu.md`). Sonuç: kazanç yok, üretime alınmadı.
 - `kapanis_motoru_backtest.py`: Kapanış Motoru ileri-yürüyen ölçümü (`reports/research/kapanis_motoru.md`).
 - `beraberlik_devre_testi.py` MS X kalibrasyonu ve devre skoruyla ikinci yarı tahminini önceki sezonlarla sınar. 2026/27 borsa testi için `--borsa-2627` kullanılır.
 - `yari_motoru_backtest.py`: Yarı Motoru ölçümü ve canlı parametre dosyası (`reports/research/yari_motoru.md`).
