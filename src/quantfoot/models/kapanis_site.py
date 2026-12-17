@@ -47,8 +47,11 @@ def _valid_odds(values: Sequence[Any] | None, n: int) -> list[float] | None:
 def over25_probability(over25_odds: Any = None, under25_odds: Any = None) -> float | None:
     """2.5 Üst olasılığı: iki taraf varsa marjı atılmış (power), yalnız Üst varsa 1/oran.
 
-    Yalnız Üst oranı genellikle birçok bürodan en iyi fiyattır (open-matchday); arşivde 1/en iyi Üst oranı,
-    geçmiş yıllarda öğrenilen bir düzeltmeyle aynı sonucu verdi, bu yüzden düzeltme yok.
+    Yalnız Üst oranı genellikle birçok bürodan en iyi fiyattır (open-matchday). 1/en iyi Üst oranı ortalamada
+    gerçek Üst oranından yaklaşık 1 puan yüksek, ama önceki yıllardan öğrenilen logit kayması ya da ölçek
+    log-loss'u anlamlı biçimde iyileştirmiyor (46.497 maç, 2021-2026, fark -0.00018, gün kümeli %95 aralık
+    sıfırı içeriyor), bu yüzden düzeltme yok. Ölçüm: ``scripts/ust_tek_taraf_olcum.py``
+    (reports/research/ust_tek_taraf.md); karar değişirse buradaki dönüşüm de değişmeli.
     """
     two = _valid_odds([over25_odds, under25_odds], 2)
     if two is not None:
