@@ -31,6 +31,8 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `polymarket_takip.py`: maç önü Polymarket fiyatlarını listeler; `--steam` ve `--oi` ile fiyat hareketi ve açık pozisyonu sorgular. `--kaydet` isteğe bağlı gölge kayıt oluşturur; emir vermez.
 - `poly_kor.py` — Polymarket fiyatı ve işlem akışının maç önü karşılaştırması; yalnız araştırma, canlı seçimleri değiştirmez.
 - `poly_motivasyon.py`: Polymarket uzun vade piyasalarından (şampiyonluk, ilk 4, küme düşme, tur atlama) takım motivasyon skoru, `skor = max 4·p·(1−p)` → `data/poly_radar/motivasyon.json` (`poly-para-akisi` işinde 6 saatte bir; olasılığa karışmaz).
+- `poly_tarihce_topla.py`: kapanmış Polymarket (ve Kalshi) futbol maçlarının başlamadan önceki fiyat geçmişini salt okunur toplar (Data API `/v2/prices-history`) → `data/arsiv/polymarket_mac_oncesi.jsonl.gz`.
+- `poly_tarihce_degerlendir.py`: Polymarket maç önü fiyatlarını Pinnacle ve Betfair borsası kapanışıyla sızıntısız karşılaştırır (karışım ağırlığı zaman ayrımlı) → `reports/research/polymarket_olcum.md`.
 - `poly_para_akisi.py`: Polymarket fiyat/hacim izleme ve koşullu Kalshi karşılaştırması. Çift borsa etiketi yalnız aynı tekil pazar ve doğrulanabilir ortak başlama saatiyle verilir. CLV yalnız maç öncesi son 15 dakikada gözlenen fiyatı kullanır; eksik fiyat sonuç sayılmaz. `--kuru` dosya yazmaz; hiçbir yere mesaj göndermez, işlem emri yoktur.
 - `kalshi_tarama.py`: Kalshi futbol fiyatı kaydı; hiçbir yere mesaj göndermez.
 - `gunluk_elo_xg.py`: ClubElo güncellemesi ve isteğe bağlı Understat; `--understat-atla` ayrı xG işini tekrarlamaz.

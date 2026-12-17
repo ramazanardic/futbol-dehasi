@@ -261,10 +261,11 @@ def test_totals_only_polymarket_quotes_require_explicit_research_opt_in():
     assert quote["polymarket_meta"]["ou25_depth"]["bid_usd"] > 100
 
 
-def test_polymarket_is_not_a_sharp_source():
+def test_polymarket_ranks_with_live_exchanges_after_measurement():
     from quantfoot.markets.nesine_deger import source_rank
 
-    assert source_rank("Polymarket (borsa)") == 3
+    assert source_rank("Polymarket (borsa)") == 1
+    assert source_rank("Betfair Borsası (football-data)") == 2
     assert source_rank("Smarkets (borsa)") == 1
     assert source_rank("Pinnacle (TheOddsAPI)") == 0
 
