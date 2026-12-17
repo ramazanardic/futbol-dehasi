@@ -1,17 +1,17 @@
 {
- "started_utc": "2026-12-17T03:13:09+00:00",
+ "started_utc": "2026-12-17T03:43:10+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 8,
-  "smarkets_markets": 705,
-  "smarkets_contracts": 886,
-  "smarkets_markets_illiquid": 257,
+  "smarkets_events": 10,
+  "smarkets_markets": 871,
+  "smarkets_contracts": 1106,
+  "smarkets_markets_illiquid": 319,
   "smarkets_references": 4,
   "matchbook_events": 196,
   "matchbook_references": 0,
   "polymarket_events": 982,
   "polymarket_references": 0,
-  "references_total": 203,
+  "references_total": 204,
   "usable_refreshed": 4
  },
  "samples": {
@@ -27,7 +27,7 @@
    "hidden": false,
    "id": "45504617",
    "inplay_enabled": false,
-   "modified": "2026-12-16T23:04:56.147722Z",
+   "modified": "2026-12-17T03:38:14.362267Z",
    "name": "Kasembundit University FC vs Police Tero F.C.",
    "parent_id": "45501973",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -56,13 +56,13 @@
    "category": "winner",
    "complete": true,
    "contract_selections": null,
-   "created": "2026-12-13T12:29:52.346Z",
+   "created": "2026-12-13T11:49:27.883Z",
    "description": "",
    "display_order": 0,
    "display_type": "default",
-   "event_id": "45500436",
+   "event_id": "45500405",
    "hidden": false,
-   "id": "185441857",
+   "id": "185432637",
    "info": {
     "reason": ""
    },
@@ -70,135 +70,123 @@
    "market_type": {
     "name": "WINNER_3_WAY"
    },
-   "modified": "2026-12-13T12:30:32.878Z",
+   "modified": "2026-12-13T11:49:52.342Z",
    "name": "Full-time result",
    "slug": "winner",
    "state": "open",
    "winner_count": 1
   },
   "smarkets_market_names": {
-   "WINNER_3_WAY | Full-time result": 8,
-   "CORRECT_SCORE | Correct score": 8,
-   "BTTS | Both teams to score": 8,
-   "OVER_UNDER | Over/under 0.5": 8,
-   "OVER_UNDER | Over/under 1.5": 8,
-   "OVER_UNDER | Over/under 2.5": 8,
-   "OVER_UNDER | Over/under 3.5": 8,
-   "OVER_UNDER | Over/under 4.5": 8,
-   "OVER_UNDER | Over/under 5.5": 8,
-   "OVER_UNDER | Over/under 6.5": 8,
-   "WINNER_AND_BTTS | Winner and both teams to score": 8,
-   "WINNER_AND_OVER | Winner and over/under 1.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 2.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 3.5": 8,
-   "WINNER_AND_OVER | Winner and over/under 4.5": 8,
-   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 8,
-   "DOUBLE_CHANCE | Double chance": 8,
-   "HALF_FULL | Half-time/full-time": 8,
-   "SCORE_RANGE | Goal range": 8,
-   "WINNER_DNB | Draw No Bet": 8,
-   "HIGHEST_SCORING_HALF | Highest scoring half": 8,
-   "EXACT_GOALS | Exact goals": 8,
-   "ODD_EVEN | Odd or even score": 8,
-   "HALF_TIME_WINNER_3_WAY | Half-time result": 8,
-   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 8,
-   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 8,
-   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 8,
-   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 8,
-   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 8,
-   "FIRST_HALF_ODD_EVEN | First half odd or even score": 8,
-   "FIRST_HALF_EXACT_GOALS | First half exact goals": 8,
-   "SECOND_HALF_WINNER_3_WAY | Second half result": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 8,
-   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 8,
-   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 8,
-   "BTTS_FIRST_HALF | Both teams to score in First Half": 8,
-   "BTTS_SECOND_HALF | Both teams to score in Second Half": 8,
-   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 8,
-   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 7,
+   "WINNER_3_WAY | Full-time result": 10,
+   "CORRECT_SCORE | Correct score": 10,
+   "BTTS | Both teams to score": 10,
+   "OVER_UNDER | Over/under 0.5": 10,
+   "OVER_UNDER | Over/under 1.5": 10,
+   "OVER_UNDER | Over/under 2.5": 10,
+   "OVER_UNDER | Over/under 3.5": 10,
+   "OVER_UNDER | Over/under 4.5": 10,
+   "OVER_UNDER | Over/under 5.5": 10,
+   "OVER_UNDER | Over/under 6.5": 10,
+   "WINNER_AND_BTTS | Winner and both teams to score": 10,
+   "WINNER_AND_OVER | Winner and over/under 1.5": 10,
+   "WINNER_AND_OVER | Winner and over/under 2.5": 10,
+   "WINNER_AND_OVER | Winner and over/under 3.5": 10,
+   "WINNER_AND_OVER | Winner and over/under 4.5": 10,
+   "BTTS_AND_OVER | Both teams to score and over/under 2.5": 10,
+   "DOUBLE_CHANCE | Double chance": 10,
+   "HALF_FULL | Half-time/full-time": 10,
+   "SCORE_RANGE | Goal range": 10,
+   "WINNER_DNB | Draw No Bet": 10,
+   "HIGHEST_SCORING_HALF | Highest scoring half": 10,
+   "EXACT_GOALS | Exact goals": 10,
+   "ODD_EVEN | Odd or even score": 10,
+   "HALF_TIME_WINNER_3_WAY | Half-time result": 10,
+   "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 10,
+   "HALF_TIME_CORRECT_SCORE | Half-time correct score": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 1.5": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 2.5": 10,
+   "FIRST_HALF_WINNER_AND_BTTS | First half winner and both teams to score": 10,
+   "FIRST_HALF_WINNER_AND_OVER | First half winner and over/under 1.5": 10,
+   "FIRST_HALF_ODD_EVEN | First half odd or even score": 10,
+   "FIRST_HALF_EXACT_GOALS | First half exact goals": 10,
+   "SECOND_HALF_WINNER_3_WAY | Second half result": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 1.5": 10,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 2.5": 10,
+   "SECOND_HALF_ODD_EVEN | Second half odd or even score": 10,
+   "SECOND_HALF_EXACT_GOALS | Second half exact goals": 10,
+   "BTTS_FIRST_HALF | Both teams to score in First Half": 10,
+   "BTTS_SECOND_HALF | Both teams to score in Second Half": 10,
+   "BTTS_BOTH_HALVES | Both teams to score in first half / second half": 10,
+   "FIRST_HALF_OVER_UNDER | First half over/under 0.5": 9,
+   "SECOND_HALF_OVER_UNDER | Second half over/under 0.5": 9,
    "TO_QUALIFY | To qualify": 2,
    "METHOD_OF_QUALIFICATION | Method of qualification": 2,
-   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -2.5 / Garudayaksa FC +2.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -2.0 / Garudayaksa FC +2.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -1.5 / Garudayaksa FC +1.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSM Makassar -0.5 / Garudayaksa FC +0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSM Makassar +0.5 / Garudayaksa FC -0.5": 1,
-   "ASIAN_HANDICAP | Asian Handicap PSM Makassar +1.0 / Garudayaksa FC -1.0": 1,
-   "HANDICAP_3_WAY | Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0 (3-way)": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSM Makassar -0.5 / Garudayaksa FC +0.5": 1,
-   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap PSM Makassar +0.5 / Garudayaksa FC -0.5": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar -2.0 / Garudayaksa FC +2.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar -1.0 / Garudayaksa FC +1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar +1.0 / Garudayaksa FC -1.0 (3-way)": 1,
-   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap PSM Makassar +2.0 / Garudayaksa FC -2.0 (3-way)": 1,
-   "HOME_TEAM_OVER_UNDER | PSM Makassar over/under 0.5 goals": 1
+   "ASIAN_HANDICAP | Asian Handicap Mumbai City -0.5 / Mohun Bagan Super Giants +0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Mumbai City +0.5 / Mohun Bagan Super Giants -0.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Mumbai City +1.0 / Mohun Bagan Super Giants -1.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Mumbai City +1.5 / Mohun Bagan Super Giants -1.5": 1,
+   "ASIAN_HANDICAP | Asian Handicap Mumbai City +2.0 / Mohun Bagan Super Giants -2.0": 1,
+   "ASIAN_HANDICAP | Asian Handicap Mumbai City +2.5 / Mohun Bagan Super Giants -2.5": 1,
+   "HANDICAP_3_WAY | Handicap Mumbai City +1.0 / Mohun Bagan Super Giants -1.0 (3-way)": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Mumbai City -0.5 / Mohun Bagan Super Giants +0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Mumbai City +0.5 / Mohun Bagan Super Giants -0.5": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Mumbai City +1.0 / Mohun Bagan Super Giants -1.0": 1,
+   "FIRST_HALF_ASIAN_HANDICAP | First half Asian Handicap Mumbai City +1.5 / Mohun Bagan Super Giants -1.5": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Mumbai City -1.0 / Mohun Bagan Super Giants +1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Mumbai City +1.0 / Mohun Bagan Super Giants -1.0 (3-way)": 1,
+   "FIRST_HALF_HANDICAP_3_WAY | First half Handicap Mumbai City +2.0 / Mohun Bagan Super Giants -2.0 (3-way)": 1,
+   "HOME_TEAM_OVER_UNDER | Mumbai City over/under 0.5 goals": 1,
+   "HOME_TEAM_OVER_UNDER | Mumbai City over/under 1.5 goals": 1
   },
   "smarkets_contract": {
-   "competitor_id": 329888,
+   "competitor_id": 226260,
    "contract_type": {
     "name": "HOME"
    },
-   "created": "2026-12-13T12:29:52.412Z",
+   "created": "2026-12-13T11:49:27.910Z",
    "display_order": 0,
    "hidden": false,
-   "id": "510408623",
+   "id": "510382798",
    "info": {},
-   "market_id": "185441857",
-   "modified": "2026-12-13T12:29:52.412Z",
-   "name": "PSM Makassar",
+   "market_id": "185432637",
+   "modified": "2026-12-13T11:49:27.910Z",
+   "name": "Mumbai City",
    "outcome_timestamp": null,
    "slug": "home",
    "state_or_outcome": "open"
   },
   "smarkets_quote": {
-   "510408623": {
+   "510382798": {
     "bids": [
      {
-      "price": 5155,
-      "quantity": 2930911
+      "price": 1818,
+      "quantity": 1085301
      },
      {
-      "price": 5128,
-      "quantity": 419474
+      "price": 1754,
+      "quantity": 11129100
      },
      {
-      "price": 5102,
-      "quantity": 81144
+      "price": 1724,
+      "quantity": 3301731
      },
      {
-      "price": 5051,
-      "quantity": 2217405
-     },
-     {
-      "price": 5000,
-      "quantity": 2121000
+      "price": 1562,
+      "quantity": 6402049
      }
     ],
     "offers": [
      {
-      "price": 5291,
-      "quantity": 403077
+      "price": 2000,
+      "quantity": 3372581
      },
      {
-      "price": 5319,
-      "quantity": 474234
+      "price": 2041,
+      "quantity": 3943897
      },
      {
-      "price": 5348,
-      "quantity": 2569537
-     },
-     {
-      "price": 5376,
-      "quantity": 26878
-     },
-     {
-      "price": 5435,
-      "quantity": 2190581
+      "price": 2273,
+      "quantity": 1294163
      }
     ]
    }
@@ -1015,19 +1003,19 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 99,
-   "total | Total": 48,
-   "total | 1st Half Total": 18,
-   "one_x_two | Match Odds": 6,
-   "both_to_score | Both Teams To Score": 6,
-   "correct_score | Correct Score": 6,
-   "other | Draw No Bet": 6,
-   "other | Half-time Result": 6,
-   "other | Double Chance": 6,
+   "handicap | Handicap": 116,
+   "total | Total": 56,
+   "total | 1st Half Total": 21,
+   "one_x_two | Match Odds": 7,
+   "both_to_score | Both Teams To Score": 7,
+   "correct_score | Correct Score": 7,
+   "other | Draw No Bet": 7,
+   "other | Half-time Result": 7,
+   "other | Double Chance": 7,
    "half_time_full_time | Half Time/Full Time": 1
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-17T03:13:15+00:00",
+ "finished_utc": "2026-12-17T03:43:20+00:00",
  "refresh_status": "published"
 }
