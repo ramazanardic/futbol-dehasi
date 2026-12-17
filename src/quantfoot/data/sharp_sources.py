@@ -74,7 +74,9 @@ def _book_meta(book_key: str) -> tuple[str, int] | None:
     return None
 
 
-_ODDS_API_SOURCE_LABELS = frozenset(label.casefold() for _, label, _ in _ODDS_API_SHARP_ORDER)
+#: Source labels of rows built from The Odds API; full refreshes carry them over instead of re-buying them.
+ODDS_API_SOURCE_LABELS = frozenset(label for _, label, _ in _ODDS_API_SHARP_ORDER)
+_ODDS_API_SOURCE_LABELS = frozenset(label.casefold() for label in ODDS_API_SOURCE_LABELS)
 
 
 def _clean_2way_odds(o1: float | None, o2: float | None, max_vig: float = 0.14) -> list[float] | None:
@@ -276,7 +278,8 @@ ODDS_API_MARKETS = "h2h,totals"
 #: With room in the run's budget for every due league, Pinnacle's Asian handicap line (``spreads``) is added too.
 ODDS_API_WIDE_MARKETS = "h2h,totals,spreads"
 _ODDS_API_BOOKMAKERS = "pinnacle,betfair_ex_eu,betfair_ex_uk,matchbook,smarkets"
-#: Full fetch runs per day in .github/workflows/global-odds.yml: 02, 05, 10 and 14 UTC (light runs never call the API).
+#: Runs per day assumed by ``odds_api_run_budget`` (the horizon fetcher below). The scheduled jobs buy closing
+#: prices with ``fetch_the_odds_api_closing`` instead, paced by ``odds_api_allowance``.
 ODDS_API_RUNS_PER_DAY = 4
 
 
@@ -416,6 +419,210 @@ def fetch_the_odds_api_references(
         usage.update({"credits_spent": spent, "budget": budget, "remaining": remaining, "markets": markets,
                       "leagues_due": len(due), "leagues_priced": len({r.get("league") for r in all_refs})})
     return all_refs
+
+
+#: Credits on The Odds API free plan; the quota resets with the calendar month.
+ODDS_API_MONTHLY_QUOTA = 500
+#: Kick-offs priced by the closing fetch, in minutes from now. The oran-tazele loop runs every 30 minutes, so each
+#: match falls inside this window at least once and is priced 2-45 minutes before kick-off, its closing price.
+ODDS_API_CLOSING_WINDOW_MIN = (2.0, 45.0)
+#: The free events listing changes rarely: one read per league every two hours is enough.
+ODDS_API_EVENTS_CACHE_H = 2.0
+#: Asian handicap prices are added only with this much surplus beyond 1X2 and totals for every due league.
+ODDS_API_SPREAD_SURPLUS = 40
+#: Second tier after ``_PRIORITY_SPORTS``: leagues Nesine lists often; any other active soccer league comes last.
+_SECONDARY_ODDS_API_SPORTS = frozenset(DEFAULT_ODDS_API_SPORTS) | frozenset({
+    "soccer_spl",
+    "soccer_germany_bundesliga2",
+    "soccer_italy_serie_b",
+    "soccer_spain_segunda_division",
+    "soccer_france_ligue_two",
+    "soccer_greece_super_league",
+    "soccer_austria_bundesliga",
+    "soccer_switzerland_superleague",
+    "soccer_denmark_superliga",
+    "soccer_england_league1",
+    "soccer_fa_cup",
+    "soccer_england_efl_cup",
+})
+
+
+def odds_api_allowance(remaining: int | None, now: dt.datetime, *, quota: int = ODDS_API_MONTHLY_QUOTA) -> int:
+    """Credits that may be spent now without running ahead of an even pace through the month.
+
+    The reserve shrinks linearly to zero at the month's end, so credits saved on quiet days are spent on busy
+    match days, and a run that finds no due match spends nothing at all. Unknown quota left means no spending.
+    """
+    if remaining is None:
+        return 0
+    start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    end = (start + dt.timedelta(days=32)).replace(day=1)
+    left = max(0.0, (end - now).total_seconds() / (end - start).total_seconds())
+    reserve = int(quota * left + 0.999999)
+    return max(0, int(remaining) - reserve)
+
+
+def _odds_api_tier(sport: str) -> int:
+    return 0 if sport in _PRIORITY_SPORTS else 1 if sport in _SECONDARY_ODDS_API_SPORTS else 2
+
+
+def _odds_api_get(path: str, params: dict[str, Any], timeout: int) -> Any:
+    try:
+        return requests.get(f"{THE_ODDS_API_BASE}{path}", params=params, timeout=timeout)
+    except requests.RequestException:
+        return None
+
+
+def _active_soccer_sports(payload: Any) -> list[str]:
+    """Active men's soccer leagues with match markets, from the free ``/sports`` listing."""
+    keys = []
+    for row in payload if isinstance(payload, list) else []:
+        if not isinstance(row, dict) or str(row.get("group") or "").casefold() != "soccer":
+            continue
+        key = str(row.get("key") or "")
+        if (key.startswith("soccer_") and row.get("active", True) and not row.get("has_outrights")
+                and not key.endswith("_winner") and not excluded({"sport_key": key,
+                                                                    "sport_title": row.get("title")})):
+            keys.append(key)
+    return keys
+
+
+def _cached_events(sport: str, key: str, cache_dir: Path | None, timeout: int) -> list[dict[str, Any]] | None:
+    path = Path(cache_dir) / f"events_{sport}.json" if cache_dir is not None else None
+    if path is not None and path.exists() and time.time() - path.stat().st_mtime < ODDS_API_EVENTS_CACHE_H * 3600:
+        try:
+            cached = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(cached, list):
+                return cached
+        except (OSError, ValueError):
+            pass
+    resp = _odds_api_get(f"/sports/{sport}/events", {"apiKey": key}, timeout)
+    if resp is None or resp.status_code != 200:
+        return None
+    try:
+        events = resp.json()
+    except ValueError:
+        return None
+    events = [e for e in events if isinstance(e, dict)] if isinstance(events, list) else []
+    if path is not None:
+        try:
+            from quantfoot.paths import atomic_write_json
+            atomic_write_json(path, events)
+        except OSError:
+            pass
+    return events
+
+
+def _priced_near_close(previous: Iterable[Mapping[str, Any]], window_h: float) -> set[tuple[str, str, dt.datetime]]:
+    """Fixtures that already have an Odds API price taken inside the closing window."""
+    done = set()
+    for row in previous:
+        if not isinstance(row, Mapping) or row.get("source") not in ODDS_API_SOURCE_LABELS:
+            continue
+        kickoff, fetched = quote_time(row.get("kickoff_utc")), quote_time(row.get("fetched_utc"))
+        if kickoff is not None and fetched is not None and fetched >= kickoff - dt.timedelta(hours=window_h):
+            done.add((str(row.get("home") or ""), str(row.get("away") or ""), kickoff))
+    return done
+
+
+def fetch_the_odds_api_closing(
+    *,
+    api_key: str | None = None,
+    previous: Iterable[Mapping[str, Any]] = (),
+    sports: Iterable[str] | None = None,
+    cache_dir: Path | None = None,
+    window_min: tuple[float, float] = ODDS_API_CLOSING_WINDOW_MIN,
+    quota: int = ODDS_API_MONTHLY_QUOTA,
+    timeout: int = 15,
+    now: dt.datetime | None = None,
+    usage: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Buy sharp closing prices: each league is priced once, minutes before its matches kick off.
+
+    A sharp price is used for two hours at most, so a price bought hours ahead is mostly wasted; the closing
+    price is also the benchmark every pick is measured against. The free ``/sports`` and events listings show
+    which leagues have an unpriced kick-off inside ``window_min``; ``previous`` (the published snapshot) shows
+    which fixtures were already priced there. Leagues are priced in priority order with only those kick-offs
+    requested, while ``odds_api_allowance`` allows; a request that returns no match costs no credit.
+    Returns an empty list with no traffic when ``THE_ODDS_API_KEY`` is unset.
+    """
+    key = (api_key or os.environ.get("THE_ODDS_API_KEY", "")).strip()
+    if not key:
+        return []
+    real_clock = now is None
+    now = now or dt.datetime.now(dt.timezone.utc)
+    lo, hi = (now + dt.timedelta(minutes=m) for m in window_min)
+
+    remaining: int | None = None
+    listing = _odds_api_get("/sports", {"apiKey": key}, timeout)
+    discovered: list[str] = []
+    if listing is not None and listing.status_code == 200:
+        remaining = _credits_remaining(listing, None)
+        try:
+            discovered = _active_soccer_sports(listing.json())
+        except ValueError:
+            discovered = []
+    wanted = list(dict.fromkeys(sports)) if sports is not None else list(dict.fromkeys(
+        [*DEFAULT_ODDS_API_SPORTS, *sorted(_SECONDARY_ODDS_API_SPORTS), *discovered]))
+    if sports is None and discovered:  # skip leagues out of season instead of reading their empty listings
+        active = set(discovered)
+        wanted = [s for s in wanted if s in active]
+
+    allowance = odds_api_allowance(remaining, now, quota=quota)
+    done = _priced_near_close(previous, window_min[1] / 60.0 + 0.25)
+    due = []
+    for sport in wanted if allowance > 0 else ():  # nothing to buy: leave even the free listings alone
+        events = _cached_events(sport, key, cache_dir, timeout)
+        open_kickoffs = []
+        for ev in events or []:
+            kickoff = quote_time(ev.get("commence_time"))
+            if (kickoff is not None and lo <= kickoff <= hi and not excluded(ev)
+                    and (str(ev.get("home_team") or ""), str(ev.get("away_team") or ""), kickoff) not in done):
+                open_kickoffs.append(kickoff)
+        if open_kickoffs:
+            due.append((_odds_api_tier(sport), -len(open_kickoffs), min(open_kickoffs), sport))
+    due.sort()
+
+    base_cost = len(ODDS_API_MARKETS.split(","))
+    wide = bool(due) and allowance - base_cost * len(due) >= max(ODDS_API_SPREAD_SURPLUS, len(due))
+    spent, refs, priced_leagues = 0, [], []
+    for tier, _, _, sport in due:
+        # the main 1X2 price beats none when the pace leaves a single credit
+        options = (ODDS_API_WIDE_MARKETS, ODDS_API_MARKETS, "h2h") if wide and tier == 0 else (ODDS_API_MARKETS, "h2h")
+        markets = next((m for m in options if spent + len(m.split(",")) <= allowance), None)
+        if markets is None:
+            break
+        cost = len(markets.split(","))
+        resp = _odds_api_get(f"/sports/{sport}/odds", {
+            "apiKey": key, "markets": markets, "oddsFormat": "decimal", "bookmakers": _ODDS_API_BOOKMAKERS,
+            "commenceTimeFrom": lo.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "commenceTimeTo": hi.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }, timeout)
+        if resp is None or resp.status_code != 200:
+            continue
+        try:
+            payload = resp.json()
+        except ValueError:
+            payload = []
+        payload = payload if isinstance(payload, list) else []
+        try:
+            charged = int(float(resp.headers.get("x-requests-last", "")))
+        except (AttributeError, TypeError, ValueError):
+            charged = cost if payload else 0
+        spent += charged
+        remaining = _credits_remaining(resp, remaining)
+        received = dt.datetime.now(dt.timezone.utc) if real_clock else now
+        parsed = [r for r in parse_the_odds_api_events(payload, fetched_utc=received.isoformat())
+                  if r["kickoff"] > received]
+        if parsed:
+            priced_leagues.append(sport)
+        refs.extend(parsed)
+    if usage is not None:
+        usage.update({"mode": "closing", "credits_spent": spent, "allowance": allowance, "remaining": remaining,
+                      "markets": ODDS_API_WIDE_MARKETS if wide else ODDS_API_MARKETS, "leagues_due": len(due),
+                      "leagues_priced": len(priced_leagues), "matches_priced": len(refs),
+                      "window_min": list(window_min)})
+    return refs
 
 
 def _parse_float(raw: Any) -> float | None:

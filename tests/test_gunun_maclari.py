@@ -233,12 +233,16 @@ def test_stale_match_prices_are_flagged_in_report(tmp_path):
 
 
 def test_odds_refresh_workflow_is_a_free_self_restarting_loop():
-    """oran-tazele: cron'a güvenmez, kendini yeniden başlatır; anahtarlı API kullanmaz; yalnız fiyat değişince yazar."""
+    """oran-tazele: cron'a güvenmez, kendini yeniden başlatır; yalnız fiyat değişince yazar.
+
+    The Odds API anahtarı yalnız kapanış fiyatı için verilir: harcama aylık hıza bağlı
+    (sharp_sources.odds_api_allowance, tests/test_odds_api_kapanis.py), lig listeleri çalıştırıcıda önbellekte."""
     wf = (ROOT / ".github" / "workflows" / "oran-tazele.yml").read_text(encoding="utf-8")
     assert "workflow_dispatch:" in wf and "gh workflow run oran-tazele.yml --ref main" in wf
     assert "if: ${{ !cancelled() }}" in wf and "actions: write" in wf
     assert "group: oran-tazele" in wf and "cancel-in-progress: false" in wf
-    assert "THE_ODDS_API_KEY" not in wf  # aylık kotası olan anahtarlı kaynak bu döngüde çağrılmaz
+    assert wf.count("THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}") == 1  # yalnız fiyat adımında
+    assert "ODDS_API_CACHE_DIR: ${{ runner.temp }}/the_odds_api" in wf
     assert 'fetch_global_odds.py --light "$PENCERE_SAAT"' in wf
     job = int(wf.split("timeout-minutes: ")[1].split()[0])
     step = int(wf.split("timeout-minutes: ")[2].split()[0])

@@ -14,7 +14,8 @@ Sources (free, no key, no quota; blocked from Turkey, hence the remote runner):
     Besides 1X2 and O/U 2.5 they give the Asian handicap main line (``ah``; Smarkets draw no bet = AH 0) and
     goal/half markets in ``markets`` (other O/U lines, first-half totals, half-time result, BTTS, HT/FT).
   * Optional: The Odds API v4 (Pinnacle / Betfair Exchange / Matchbook / Smarkets books) when the
-    ``THE_ODDS_API_KEY`` environment variable is set; skipped with zero traffic otherwise.
+    ``THE_ODDS_API_KEY`` environment variable is set; skipped with zero traffic otherwise. On the free plan
+    (500 credits a month) only closing prices are bought: each league minutes before its kick-offs.
 
 Output (per run):
   data/global_odds/latest/references.json   normalised sharp reference list ({"references": [...]})
@@ -814,7 +815,8 @@ def polymarket(window_hours: float = 7 * 24.0, *, include_history: bool = False,
 
 
 def the_odds_api() -> list[dict]:
-    """Optional keyed provider; returns [] without any request when THE_ODDS_API_KEY is unset."""
+    """Optional keyed provider: sharp closing prices for kick-offs in the next minutes, bought on the free plan's
+    pace (sharp_sources.fetch_the_odds_api_closing). Returns [] without any request when THE_ODDS_API_KEY is unset."""
     import os
 
     if not os.environ.get("THE_ODDS_API_KEY", "").strip():
@@ -822,10 +824,22 @@ def the_odds_api() -> list[dict]:
     src = str(ROOT / "src")
     if src not in sys.path:
         sys.path.insert(0, src)
-    from quantfoot.data.sharp_sources import fetch_the_odds_api_references
+    from quantfoot.data.sharp_sources import fetch_the_odds_api_closing
 
     usage: dict = {}
-    refs = [{k: v for k, v in r.items() if k != "kickoff"} for r in fetch_the_odds_api_references(usage=usage)]
+    try:
+        previous = _snapshot().get("references", [])
+    except (OSError, ValueError):
+        previous = []
+    # The loop in oran-tazele keeps its runner for hours: the free league listings are read from here, not re-asked.
+    cache = Path(os.environ.get("ODDS_API_CACHE_DIR") or Path(tempfile.gettempdir()) / "the_odds_api")
+    try:
+        cache.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        cache = None
+    refs = [{k: v for k, v in r.items() if k != "kickoff"}
+            for r in fetch_the_odds_api_closing(previous=previous if isinstance(previous, list) else [],
+                                                cache_dir=cache, usage=usage)]
     LOG["counts"]["the_odds_api_references"] = len(refs)
     LOG["the_odds_api"] = usage
     return refs
@@ -976,6 +990,11 @@ def light(window_hours: float) -> bool:
     except Exception as exc:
         LOG["errors"].append(f"light polymarket: {type(exc).__name__}: {exc}")
         logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
+    try:
+        fresh += the_odds_api()
+    except Exception as exc:
+        LOG["errors"].append(f"light the_odds_api: {type(exc).__name__}: {exc}")
+        logging.getLogger(__name__).warning("%s", LOG["errors"][-1], exc_info=True)
     merged = _merge_prices(old, fresh, dt.datetime.now(dt.timezone.utc))
     return _write(merged, full_utc=full_utc, fresh=fresh)
 
@@ -1060,7 +1079,10 @@ def main() -> int:
     # Give the live providers the first use of the time budget; publish only the
     # completed collection, then update optional historical inputs separately.
     now = dt.datetime.now(dt.timezone.utc)
-    merged = _preserve_degraded_prices(refs, degraded, now)
+    from quantfoot.data.sharp_sources import ODDS_API_SOURCE_LABELS
+
+    # Closing prices bought from The Odds API are never re-bought by a full run: carry them while still usable.
+    merged = _preserve_degraded_prices(refs, degraded | ODDS_API_SOURCE_LABELS, now)
     merged = _merge_prices(merged, _snapshot().get("references", []), now, add_missing=False)
     if not _write(merged, fresh=refs, full_refresh=True):
         return 1
