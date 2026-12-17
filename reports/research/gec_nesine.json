@@ -1,0 +1,292 @@
+{
+ "kayit_araligi": [
+  "2026-12-11T22:07:26+00:00",
+  "2026-12-17T23:00:05+00:00"
+ ],
+ "nesine_gozlem": 16977,
+ "global_mac": 858,
+ "eslesen_mac": 534,
+ "olay": 24169,
+ "nesine_ortalama_ev": -19.6,
+ "kapanisa_gore_pozitif_pay": 0.48,
+ "taban": {
+  "x12": {
+   "n": 1542,
+   "mac": 514,
+   "ev_simdi": -19.9,
+   "clv": -20.2,
+   "clv_95": 0.4,
+   "clv_pozitif_pay": 0.9,
+   "sonuclu": 1452,
+   "getiri": -21.3,
+   "getiri_95": 6.6
+  },
+  "ou25": {
+   "n": 930,
+   "mac": 465,
+   "ev_simdi": -19.0,
+   "clv": -19.0,
+   "clv_95": 0.4,
+   "clv_pozitif_pay": 0.2,
+   "sonuclu": 882,
+   "getiri": -19.5,
+   "getiri_95": 5.6
+  }
+ },
+ "gec_kalan": {
+  "x12|0.02": {
+   "n": 225,
+   "mac": 185,
+   "ev_simdi": -16.6,
+   "clv": -17.1,
+   "clv_95": 1.1,
+   "clv_pozitif_pay": 2.2,
+   "sonuclu": 209,
+   "getiri": -15.5,
+   "getiri_95": 15.0
+  },
+  "ou25|0.02": {
+   "n": 163,
+   "mac": 140,
+   "ev_simdi": -16.8,
+   "clv": -17.1,
+   "clv_95": 0.8,
+   "clv_pozitif_pay": 0.0,
+   "sonuclu": 156,
+   "getiri": -14.1,
+   "getiri_95": 13.2
+  },
+  "x12|0.04": {
+   "n": 73,
+   "mac": 66,
+   "ev_simdi": -15.2,
+   "clv": -16.3,
+   "clv_95": 1.8,
+   "clv_pozitif_pay": 4.1,
+   "sonuclu": 70,
+   "getiri": -24.0,
+   "getiri_95": 22.3
+  },
+  "ou25|0.04": {
+   "n": 42,
+   "mac": 37,
+   "ev_simdi": -16.5,
+   "clv": -17.4,
+   "clv_95": 1.5,
+   "clv_pozitif_pay": 0.0,
+   "sonuclu": 39,
+   "getiri": -29.2,
+   "getiri_95": 26.0
+  },
+  "x12|0.06": {
+   "n": 24,
+   "mac": 22,
+   "ev_simdi": -12.0,
+   "clv": -13.9,
+   "clv_95": 3.3,
+   "clv_pozitif_pay": 4.2,
+   "sonuclu": 23,
+   "getiri": -25.8,
+   "getiri_95": 35.4
+  },
+  "ou25|0.06": {
+   "n": 16,
+   "mac": 14,
+   "ev_simdi": -15.1,
+   "clv": -16.5,
+   "clv_95": 2.8,
+   "clv_pozitif_pay": 0.0,
+   "sonuclu": 16,
+   "getiri": -47.1,
+   "getiri_95": 36.9
+  },
+  "x12|0.08": {
+   "n": 11,
+   "mac": 11,
+   "ev_simdi": -10.0,
+   "clv": -14.0,
+   "clv_95": 6.2,
+   "clv_pozitif_pay": 9.1,
+   "sonuclu": 10,
+   "getiri": -22.2,
+   "getiri_95": 58.3
+  },
+  "ou25|0.08": {
+   "n": 4,
+   "mac": 3,
+   "ev_simdi": -11.1,
+   "clv": -14.7,
+   "clv_95": 5.8,
+   "clv_pozitif_pay": 0.0,
+   "sonuclu": 4,
+   "getiri": -31.2,
+   "getiri_95": 79.4
+  }
+ },
+ "yas": {
+  "0-1": {
+   "n": 6485,
+   "ev_simdi": -19.3,
+   "pozitif_pay": 0.0
+  },
+  "1-6": {
+   "n": 9218,
+   "ev_simdi": -19.6,
+   "pozitif_pay": 0.0
+  },
+  "6-24": {
+   "n": 6579,
+   "ev_simdi": -20.0,
+   "pozitif_pay": 0.03
+  },
+  "24-+": {
+   "n": 1887,
+   "ev_simdi": -19.4,
+   "pozitif_pay": 0.0
+  }
+ },
+ "zaman_bolme": {
+  "kesim": "2026-12-15",
+  "secilen_esik": 0.06,
+  "tablo": {
+   "0.02|egitim": {
+    "n": 282,
+    "mac": 197,
+    "ev_simdi": -16.6,
+    "clv": -17.1,
+    "clv_95": 0.7,
+    "clv_pozitif_pay": 0.7,
+    "sonuclu": 271,
+    "getiri": -18.0,
+    "getiri_95": 11.9
+   },
+   "0.02|test": {
+    "n": 106,
+    "mac": 70,
+    "ev_simdi": -16.7,
+    "clv": -17.1,
+    "clv_95": 1.8,
+    "clv_pozitif_pay": 2.8,
+    "sonuclu": 94,
+    "getiri": -6.1,
+    "getiri_95": 20.4
+   },
+   "0.04|egitim": {
+    "n": 76,
+    "mac": 64,
+    "ev_simdi": -16.0,
+    "clv": -17.3,
+    "clv_95": 1.4,
+    "clv_pozitif_pay": 1.3,
+    "sonuclu": 73,
+    "getiri": -33.1,
+    "getiri_95": 20.5
+   },
+   "0.04|test": {
+    "n": 39,
+    "mac": 34,
+    "ev_simdi": -15.0,
+    "clv": -15.6,
+    "clv_95": 2.5,
+    "clv_pozitif_pay": 5.1,
+    "sonuclu": 36,
+    "getiri": -11.3,
+    "getiri_95": 30.1
+   },
+   "0.06|egitim": {
+    "n": 25,
+    "mac": 23,
+    "ev_simdi": -14.2,
+    "clv": -15.8,
+    "clv_95": 2.5,
+    "clv_pozitif_pay": 0.0,
+    "sonuclu": 25,
+    "getiri": -44.2,
+    "getiri_95": 29.3
+   },
+   "0.06|test": {
+    "n": 15,
+    "mac": 13,
+    "ev_simdi": -11.7,
+    "clv": -13.5,
+    "clv_95": 4.5,
+    "clv_pozitif_pay": 6.7,
+    "sonuclu": 14,
+    "getiri": -17.4,
+    "getiri_95": 48.8
+   },
+   "0.08|egitim": {
+    "n": 7,
+    "mac": 6,
+    "ev_simdi": -11.8,
+    "clv": -16.4,
+    "clv_95": 5.9,
+    "clv_pozitif_pay": 0.0,
+    "sonuclu": 7,
+    "getiri": -48.7,
+    "getiri_95": 49.0
+   },
+   "0.08|test": {
+    "n": 8,
+    "mac": 8,
+    "ev_simdi": -9.0,
+    "clv": -12.2,
+    "clv_95": 7.2,
+    "clv_pozitif_pay": 12.5,
+    "sonuclu": 7,
+    "getiri": -0.9,
+    "getiri_95": 77.1
+   }
+  },
+  "test": {
+   "n": 15,
+   "mac": 13,
+   "ev_simdi": -11.7,
+   "clv": -13.5,
+   "clv_95": 4.5,
+   "clv_pozitif_pay": 6.7,
+   "sonuclu": 14,
+   "getiri": -17.4,
+   "getiri_95": 48.8
+  }
+ },
+ "ilk11": {
+  "mac": 202,
+  "satir": 341,
+  "global_arti_0.0": {
+   "n": 172,
+   "clv": -16.0,
+   "clv_pozitif_pay": 0.0
+  },
+  "global_arti_0.02": {
+   "n": 27,
+   "clv": -13.2,
+   "clv_pozitif_pay": 0.0
+  },
+  "global_arti_0.04": {
+   "n": 6,
+   "clv": -10.2,
+   "clv_pozitif_pay": 0.0
+  },
+  "nesine_ayni_yon_pay": 97.9,
+  "nesine_ayni_yon_n": 47,
+  "nesine_degismedi": 6,
+  "nesine_ilk_degisim_medyan_dk": 6.2
+ },
+ "polymarket": {
+  "eslesen_mac": 20,
+  "fark_0.02": {
+   "n": 5,
+   "kapanis_ayni_yon": 80.0,
+   "clv": -19.8,
+   "clv_pozitif_pay": 0.0
+  },
+  "fark_0.04": {
+   "n": 1,
+   "kapanis_ayni_yon": 0.0,
+   "clv": -19.0,
+   "clv_pozitif_pay": 0.0
+  }
+ },
+ "kural_acilsin_mi": false
+}
