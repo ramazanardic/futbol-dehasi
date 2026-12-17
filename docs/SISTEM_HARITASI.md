@@ -55,7 +55,7 @@ tercih (≥ 1,25, çifte şans ve tek/çift yok) → oran kayması (Bet365 fiyat
 `arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` uygun maçlar için araştırma başlıklarıyla (form, ligdeki durum,
 lig ve oyuncu istatistikleri, sakat/cezalı, muhtemel kadro, aralarındaki maçlar, xG, hakem, motivasyon, fikstür...)
 ve 20 pazar ailesiyle yazılır; keskin fiyatı olmayan açık bülten maçları da yalnız araştırma için yer alır.
-Yapay zekâ doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Bu akış Firecrawl kullanmaz.
+Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan boş başlıkları doldurur: yerel arşivden form, iç/dış, lig durumu ve aralarındaki maçlar; FPL'den Premier Lig sakatları; ESPN'den hakem ve stat; ESPN maç özetinden açıklanan ilk 11 (yalnız iki kadro da yayımlanınca) ve son 7 günün takım etiketli haberleri. Kaynak yanıt vermezse başlık sessizce boş kalır, hata üretmez. Yapay zekâ kalan başlıkları doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Bu akış Firecrawl ya da kotalı/ücretli servis kullanmaz.
 
 ## 6. GitHub Actions
 
