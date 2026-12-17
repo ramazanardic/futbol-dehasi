@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T16:30:47+00:00.
-Maç öncesi tahmin 818, doğrulanmış sonuç 704.
+Son kayıt turu (UTC) 2026-12-17T17:30:39+00:00.
+Maç öncesi tahmin 817, doğrulanmış sonuç 741.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -17,7 +17,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 | Öğrenen karışım | 67 | %56.7 | 0.5326 | 0.9079 |
 | Log-Pool karışım | 67 | %53.7 | 0.5358 | 0.9143 |
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 648; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 647; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -40,13 +40,10 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Var | 5.37 | 11.80 | +119.74% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + 1.5 Üst | 3.97 | 8.70 | +119.14% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | 2Y 2 | 3.08 | 5.48 | +77.92% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Yok | 7.86 | 13.25 | +68.58% |
-| 2026-12-17 | Gent – SK Brann | Skor 5-0 | 63.00 | 99.00 | +57.14% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | Hnd(-1) 2 | 1.65 | 2.59 | +56.97% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X + KG Var | 3.94 | 5.79 | +46.95% |
-| 2026-12-17 | Inter Club d'Escaldes – AGF Aarhus | MS 1 + 3.5 Üst | 18.80 | 27.50 | +46.28% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X + 1.5 Üst | 3.88 | 5.63 | +45.10% |
-| 2026-12-17 | Inter Club d'Escaldes – AGF Aarhus | Skor 3-1 | 49.00 | 71.00 | +44.90% |
+| 2026-12-18 | Xelajú MC – Municipal | 2.5 Üst | 2.02 | 2.10 | +3.96% |
+| 2026-12-18 | Xelajú MC – Municipal | 2.5 Alt | 1.33 | 1.29 | -3.01% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y X | 2.01 | 1.98 | -1.49% |
+| 2026-12-18 | Xelajú MC – Municipal | İY Tek | 1.86 | 1.88 | +1.08% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y 1 | 2.23 | 2.25 | +0.90% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y 2 | 3.32 | 3.35 | +0.90% |
+| 2026-12-18 | Xelajú MC – Municipal | İY Çift | 1.41 | 1.40 | -0.71% |

@@ -8,6 +8,6 @@ Dışlanan lig: yok.
 
 | Lig | Seçim | Kapanışlı | Ort. CLV (±%95) | Sonuçlanan | Tutan | Kâr (birim) | ROI | Durum |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| UEFA Konferans Ligi | 1 | 1 | −%27.04 | 0 | 0 | +0.00 | - | örnek az (1/50) |
+| UEFA Konferans Ligi | 1 | 1 | −%27.80 | 0 | 0 | +0.00 | - | örnek az (1/50) |
 | bilinmiyor | 3 | 1 | −%29.50 | 3 | 1 | -0.95 | −%31.7 | örnek az (1/50) |
 | Uganda Premier Ligi | 1 | 0 | - | 1 | 0 | -1.00 | −%100.0 | örnek az (0/50) |
