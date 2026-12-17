@@ -91,6 +91,30 @@ KG hâlâ yaklaşık 1,4 puan düşük. Toplam gol dağılımı daraltmayla düz
 
 Yeniden üretmek için: `python scripts/motor_denetimi.py` (yeni ayar) ve `python scripts/motor_denetimi.py --goal-dispersion 0` (eski davranış).
 
+## Kapanış fiyatı canlıdan iyi bir girdi (denetim Y19)
+
+Yukarıdaki denetim motora Pinnacle **kapanış** fiyatını veriyor. Canlı tahmin ise maçtan saatler önce yapılıyor ve kapanışı hiç görmüyor. Bu yüzden `--fiyat erken` seçeneği eklendi. Bu seçenek motora Pinnacle'ın daha erken fiyatını (football-data `PS*` sütunları, genelde maçtan bir iki gün önce) veriyor. İki çalıştırma aynı maçlarda puanlanıyor (iki fiyatı da olan maçlar).
+
+2023-07-28 ile 2026-01-14 arası 18.304 maç (`--since 2023-07-01`):
+
+| Log-loss | Kapanışla | Erken fiyatla | Fark |
+|---|---|---|---|
+| 1X2 motor | 0,99675 | 0,99991 | +0,00316 |
+| 1X2 verilen fiyat (oransal devig) | 0,99699 | 1,00027 | +0,00328 |
+| 2.5 Üst | 0,67459 | 0,67707 | +0,00248 |
+| KG Var | 0,68374 | 0,68483 | +0,00109 |
+| İY beraberlik | 0,66930 | 0,66994 | +0,00064 |
+
+Diğer gol pazarları da 0,0011 ile 0,0023 arasında kötüleşiyor (`motor_denetimi_erken.json`).
+
+Ne anlama geliyor:
+
+- Kalibrasyon sonuçları değişmiyor. Ortalama tahminler iki fiyatta da gerçeğe aynı uzaklıkta: 2.5 Üst %50,9 / %51,0 (gerçek %51,7), KG %52,2 / %52,3 (gerçek %53,6). Yukarıdaki düzeltmeler erken fiyatla da geçerli.
+- Mutlak isabet ise kapanışla iyimser. Bu denetimin log-loss değerleri canlı başarının üst sınırı. Canlıda beklenen değer erken fiyatla ölçülen değere daha yakın.
+- Motor, erken fiyatla da kendisine verilen fiyattan kötü değil (0,99991 / 1,00027).
+
+Yeniden üretmek için: `python scripts/motor_denetimi.py --since 2023-07-01 --fiyat erken`.
+
 ## Dünkü 17 kupa maçı hakkında
 
 Avrupa ve Konferans Ligi maçlarında KG tahmini 17 maçın yalnızca 5'inde tuttu. Arşivde ise KG tahmini yaklaşık 1 puan içinde ayarlı: %51,3 tahmine karşı gerçek %52,3. 17 maçlık kötü sonuç şans payıyla açıklanıyor.
