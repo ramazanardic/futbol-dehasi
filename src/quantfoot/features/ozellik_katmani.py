@@ -31,6 +31,7 @@ from __future__ import annotations
 
 from bisect import bisect_left
 from collections import defaultdict, deque
+from functools import partial
 from dataclasses import dataclass, field
 import math
 from typing import Any, Iterable, Mapping
@@ -144,9 +145,14 @@ def _devig(fiyatlar: list[float]) -> list[float]:
     return [float(v) for v in devig_power_batch(arr)[0]]
 
 
+def _dort_sifir() -> list[float]:
+    return [0.0, 0.0, 0.0, 0.0]
+
+
 @dataclass
 class _Tablo:
-    puan: dict[str, list[float]] = field(default_factory=lambda: defaultdict(lambda: [0.0, 0.0, 0.0, 0.0]))
+    # fabrikalar modül düzeyinde: durum pickle ile önbelleğe yazılabilsin (Faz 6 gölge kaydı)
+    puan: dict[str, list[float]] = field(default_factory=partial(defaultdict, _dort_sifir))
 
 
 class OzellikDurumu:
@@ -161,9 +167,9 @@ class OzellikDurumu:
         self.takim_sayisi = dict(takim_sayisi or {})
         self.fikstur = dict(fikstur_takvimi or {})
         self.arsiv_adi = dict(arsiv_adi or {})
-        self.gecmis: dict[str, deque[dict[str, float]]] = defaultdict(lambda: deque(maxlen=20))
-        self.yer_gecmis: dict[tuple[str, str], deque[dict[str, float]]] = defaultdict(lambda: deque(maxlen=10))
-        self.lig_gol: dict[str, deque[float]] = defaultdict(lambda: deque(maxlen=600))
+        self.gecmis: dict[str, deque[dict[str, float]]] = defaultdict(partial(deque, maxlen=20))
+        self.yer_gecmis: dict[tuple[str, str], deque[dict[str, float]]] = defaultdict(partial(deque, maxlen=10))
+        self.lig_gol: dict[str, deque[float]] = defaultdict(partial(deque, maxlen=600))
         self.tablolar: dict[tuple[str, int], _Tablo] = defaultdict(_Tablo)
         self._bekleyen: list[tuple[Mapping[str, Any], dict[str, float]]] = []
 
