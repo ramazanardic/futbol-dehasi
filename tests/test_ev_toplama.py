@@ -99,7 +99,7 @@ def test_tur_ag_hatasi_doldurmayi_tamamlanmis_saymaz(tmp_path):
 
     yerel: dict = {}
     out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, dt.datetime(2026, 12, 17, 12, tzinfo=UTC), fetch=fetch)
-    assert out["hata"] == ["2026-12-10: ConnectionError"] and "dolduruldu" not in yerel
+    assert out["hata"] == ["2026-12-10: ConnectionError: x"] and "dolduruldu" not in yerel
 
 
 def test_eski_gunler_sikistirilir(tmp_path):
@@ -131,6 +131,17 @@ def test_betik_yerel_durumu_saklar_ve_oran_kaydi_hatada_durmaz(tmp_path, monkeyp
     assert mod.main(["--kok", str(tmp_path / "ev"), "--nesine-kayit", str(tmp_path / "nk"), "--yerel", str(yerel)]) == 0
     assert json.loads(yerel.read_text(encoding="utf-8"))["dolduruldu"]
     assert len(ET.satirlar(tmp_path / "ev", ET.SONUC)) == 3
+    ozet = json.loads((tmp_path / "ev" / "son_tur.json").read_text(encoding="utf-8"))
+    assert ozet["sonuc"] == 3 and ozet["dolduruldu"] and "hata" not in ozet
+
+    def kopuk(day):
+        raise OSError("ağ yok")
+
+    monkeypatch.setattr(ET, "fetch_results", kopuk)
+    monkeypatch.setattr(ET, "sonuc_gunleri", lambda now, durum: ["2026-12-17"])
+    assert mod.main(["--kok", str(tmp_path / "ev"), "--nesine-kayit", str(tmp_path / "nk"), "--yerel", str(yerel)]) == 0
+    ozet = json.loads((tmp_path / "ev" / "son_tur.json").read_text(encoding="utf-8"))
+    assert ozet["hata"] == ["2026-12-17: OSError: ağ yok"]
 
     spec = importlib.util.spec_from_file_location("oran_kaydi_betik", root / "scripts" / "oran_kaydi.py")
     ok = importlib.util.module_from_spec(spec)
@@ -141,3 +152,27 @@ def test_betik_yerel_durumu_saklar_ve_oran_kaydi_hatada_durmaz(tmp_path, monkeyp
 
     monkeypatch.setattr(ok.subprocess, "run", zaman_asimi)
     assert ok.ek_toplama(dt.datetime(2026, 12, 17, tzinfo=UTC)) == "ek veri: TimeoutExpired"
+
+
+def test_tur_sure_dolunca_kalan_gunleri_sonraki_tura_birakir(tmp_path):
+    now = dt.datetime(2026, 12, 17, 12, tzinfo=UTC)
+    zaman = iter(range(0, 10_000, 50))  # her sorgu 50 sn sürüyor gibi
+    yerel: dict = {}
+    out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, now, fetch=lambda day: {"d": []},
+                 saat=lambda: next(zaman), sure_sn=180)
+    assert out["ertelenen"] == 15 - 3 and "dolduruldu" not in yerel and yerel["son_sonuc"]
+    # Sonraki tur okunmuş eski günleri atlar; yarıda kalan doldurma sonunda tamamlanır.
+    sorulan: list[str] = []
+
+    def kayit(day):
+        sorulan.append(day)
+        return {"d": []}
+
+    for _ in range(6):
+        if yerel.get("dolduruldu"):
+            break
+        zaman = iter(range(0, 10_000, 50))
+        ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, now, fetch=kayit, saat=lambda: next(zaman), sure_sn=180)
+    assert yerel.get("dolduruldu") and "dolan_gunler" not in yerel
+    eski = [d for d in sorulan if d < "2026-12-16"]
+    assert len(eski) == len(set(eski)) == 13 - 3

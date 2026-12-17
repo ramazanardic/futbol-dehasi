@@ -45,6 +45,7 @@ TSI = dt.timezone(dt.timedelta(hours=3))
 BASLAMADI = {"Başlamadı.", "Başlamadı", "BAS", ""}
 SIKISTIR_GUN = 4        # bu kadar günden eski düz gün dosyası .gz olur (geç gelen sonuçlar için bekleme)
 GERIYE_GUN = 14         # ilk çalıştırmada doldurulan gün sayısı
+SURE_SN = 180.0         # bir turda sonuç sorgularına ayrılan en uzun süre (oran kaydı 300 sn sonra keser)
 
 
 def gun(t: dt.datetime) -> str:
@@ -189,7 +190,7 @@ def sonuc_yaz(kok: Path | str, rows: Iterable[Mapping[str, Any]], now: dt.dateti
     return sum(len(v) for v in by_day.values())
 
 
-def fetch_results(day: str, timeout: float = 30.0) -> dict:
+def fetch_results(day: str, timeout: float = 20.0) -> dict:
     """Bir takvim gününün (YYYY-AA-GG) Nesine sonuç akışı (ham JSON)."""
     import requests
 
@@ -280,9 +281,17 @@ def teyit_guncelle(kok: Path | str, durum_kayit: Mapping[str, Any], baslamalar: 
 
 # ------------------------------------------------------------------------------------------------ tur
 def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.datetime,
-        fetch: Callable[[str], dict] | None = None, bekle: Callable[[float], None] | None = None) -> dict[str, Any]:
-    """Bir toplama turu. ``yerel`` bilgisayarda kalan durumdur (git'e girmez); yerinde güncellenir."""
+        fetch: Callable[[str], dict] | None = None, bekle: Callable[[float], None] | None = None,
+        saat: Callable[[], float] | None = None, sure_sn: float = SURE_SN) -> dict[str, Any]:
+    """Bir toplama turu. ``yerel`` bilgisayarda kalan durumdur (git'e girmez); yerinde güncellenir.
+
+    Sonuç günleri ``sure_sn`` saniyeyi aşınca kalanlar sonraki tura bırakılır (oran kaydının süre sınırı içinde
+    kalmak için)."""
+    import time
+
     kok = Path(kok)
+    saat = saat or time.monotonic
+    basla = saat()
     fetch = fetch or fetch_results
     out: dict[str, Any] = {}
     # kapanış teyidi
@@ -294,19 +303,28 @@ def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.date
     out["teyit"] = teyit_guncelle(kok, durum_kayit, kayit_baslamalari(nesine_kayit_kok, now), gorulen, now)
     # sonuçlar
     gunler = sonuc_gunleri(now, yerel)
+    dolan = set(yerel.get("dolan_gunler") or [])
+    if not yerel.get("dolduruldu"):
+        # Yarıda kalan ilk doldurmada okunmuş eski günleri tekrar sorma; bugün ve dün her zaman sorulur.
+        yakin = {(now.astimezone(TSI).date() - dt.timedelta(days=k)).isoformat() for k in (0, 1)}
+        gunler = [d for d in gunler if d in yakin or d not in dolan]
     yazilan, hatalar = 0, []
     if gunler:
         onceki = {int(r["kod"]): _sonuc_imza(r) for r in satirlar(kok, SONUC) if r.get("kod") is not None}
         basarili = 0
         for i, d in enumerate(gunler):
+            if saat() - basla > sure_sn:
+                out["ertelenen"] = len(gunler) - i
+                break
             if i and bekle:
                 bekle(2.0)  # Nesine'ye yük olmasın
             try:
                 payload = fetch(d)
             except Exception as exc:  # noqa: BLE001 - ağ hatası turu durdurmaz
-                hatalar.append(f"{d}: {type(exc).__name__}")
+                hatalar.append(f"{d}: {type(exc).__name__}: {str(exc)[:120]}".rstrip(": "))
                 continue
             basarili += 1
+            dolan.add(d)
             yazilan += sonuc_yaz(kok, sonuc_satirlari(payload, d), now, onceki)
         if basarili:
             stamp = _iso(now)
@@ -314,6 +332,9 @@ def tur(kok: Path | str, nesine_kayit_kok: Path | str, yerel: dict, now: dt.date
                 if basarili == len(gunler):
                     yerel["dolduruldu"] = stamp
                     yerel["son_geriye"] = stamp
+                    yerel.pop("dolan_gunler", None)
+                else:
+                    yerel["dolan_gunler"] = sorted(dolan)
             elif len(gunler) > 2:
                 yerel["son_geriye"] = stamp
             yerel["son_sonuc"] = stamp
