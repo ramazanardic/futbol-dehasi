@@ -94,8 +94,17 @@ def _fetched(ref: dict) -> dt.datetime:
         return dt.datetime.min.replace(tzinfo=dt.timezone.utc)
 
 
-def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str) -> dict[str, Any]:
-    """Stamp each market with its actual provider fixture, not the merged group head."""
+BASE_PRICE_KEYS = ("x12", "fetched_utc", "kaynak", "x12_kickoff_utc", "ou25", "ou25_fetched_utc",
+                   "ou25_source", "ou25_kickoff_utc")
+# Yarı alanları yalnız fiyat bulunduğunda yazılır; eski satırların biçimi değişmez.
+PRICE_KEYS = BASE_PRICE_KEYS + IK.HALF_PRICE_KEYS
+
+
+def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str, *, half: bool = False) -> dict[str, Any]:
+    """Stamp each market with its actual provider fixture, not the merged group head.
+
+    ``half`` adds the half-time markets (İY, İY/MS, first-half totals and BTTS) used for their closing CLV.
+    """
     ko = fixture_time(kickoff)
     if ko is None:
         return {}
@@ -120,13 +129,15 @@ def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str) -> dict[st
             bands.update(quote("x12", x12, "fetched_utc", "kaynak", row) or {})
         if (ou25 := G._ou25(row)):
             bands.update(quote("ou25", ou25, "ou25_fetched_utc", "ou25_source", row) or {})
+        if half and not excluded(row) and G._trusted_source(row.get("source")):
+            # İY, İY/MS, İY alt/üst ve İY KG kapanışı: yarı seçimlerinin CLV ölçümü bunlara dayanır.
+            for field, odds in IK.half_market_odds(row.get("markets")).items():
+                bands.update(quote(field, odds, field + "_fetched_utc", field + "_source", row) or {})
         observations.append(bands)
     merged = IK.closing_prices(observations, {"fixture": kickoff}).get("fixture", {})
     if not merged:
         return {}
-    return {key: merged.get(key) for key in
-            ("x12", "fetched_utc", "kaynak", "x12_kickoff_utc", "ou25", "ou25_fetched_utc",
-             "ou25_source", "ou25_kickoff_utc")}
+    return {key: merged.get(key) for key in PRICE_KEYS if key in merged or key in BASE_PRICE_KEYS}
 
 
 def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
@@ -382,7 +393,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                         "markets": broad,
                     })
                     broad_ids.add(rec["id"])
-        snapshots = _latest_prices(group, now, rec["kickoff_utc"])
+        snapshots = _latest_prices(group, now, rec["kickoff_utc"], half=True)
         obs = {"id": rec["id"], "kickoff_utc": rec["kickoff_utc"], "kayit_utc": stamp, **snapshots}
         if (research is not None and fixture_time(rec["kickoff_utc"]) == ko
                 and fixture_key(rec) is not None and fixture_key(rec) == fixture_key(head)):
@@ -395,9 +406,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                 (_pro_league(group, head, b, now), {**obs, **verified_quotes} if verified_quotes else {})
             )
         prev = last_price.get(rec["id"]) or {}
-        if snapshots and any(prev.get(k) != snapshots.get(k) for k in
-                             ("kaynak", "fetched_utc", "x12", "x12_kickoff_utc",
-                              "ou25", "ou25_source", "ou25_fetched_utc", "ou25_kickoff_utc")):
+        if snapshots and any(prev.get(k) != snapshots.get(k) for k in PRICE_KEYS):
             new_p.append(obs)
             last_price[rec["id"]] = obs
 

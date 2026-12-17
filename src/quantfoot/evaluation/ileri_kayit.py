@@ -433,12 +433,77 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
 
 
 # ------------------------------------------------------------------------------------------------ kapanış fiyatı
+# Yarı pazarlarının kapanışı borsa kaydının "markets" alanından gelir (Smarkets, Matchbook, Polymarket).
+# (fiyat alanı, borsadaki pazar adı, sözleşme önekleri, seçim adları). Önek sırası seçim sırasıyla aynıdır;
+# İY/MS sırası HTFT ile aynıdır (1 = ev, 0 = beraberlik, 2 = deplasman).
+_HTFT_SIDE = {"1": "HOME", "0": "DRAW", "2": "AWAY"}
+HALF_PRICE_MARKETS: tuple[tuple[str, str, tuple[str, ...], tuple[str, ...]], ...] = (
+    ("iy", "half-time result", ("HOME", "DRAW", "AWAY"), ("İY 1", "İY X", "İY 2")),
+    ("iyms", "half-time/full-time",
+     tuple(f"{_HTFT_SIDE[x[0]]}_{_HTFT_SIDE[x[2]]}" for x in HTFT), tuple(f"İY/MS {x}" for x in HTFT)),
+    ("iy05", "first half over/under 0.5", ("OVER", "UNDER"), ("İY 0.5 Üst", "İY 0.5 Alt")),
+    ("iy15", "first half over/under 1.5", ("OVER", "UNDER"), ("İY 1.5 Üst", "İY 1.5 Alt")),
+    ("iy25", "first half over/under 2.5", ("OVER", "UNDER"), ("İY 2.5 Üst", "İY 2.5 Alt")),
+    ("iykg", "both teams to score in first half", ("YES", "NO"), ("İY KG Var", "İY KG Yok")),
+)
+# Borsa orta fiyatlarının toplamı 1'e yakın olmalı; uzak toplam eksik ya da bozuk sözleşme demektir.
+HALF_MIN_TOTAL, HALF_MAX_TOTAL = 0.95, 1.05
+HALF_PRICE_KEYS = tuple(k for f, *_ in HALF_PRICE_MARKETS
+                        for k in (f, f + "_fetched_utc", f + "_source", f + "_kickoff_utc"))
+# Seçim -> o pazarın fiyatının görüldüğü saat alanı (CLV yalnız seçimden sonra görülen fiyatla ölçülür).
+PRICE_STAMP = {"MS 1": "fetched_utc", "MS X": "fetched_utc", "MS 2": "fetched_utc",
+               "2.5 Üst": "ou25_fetched_utc", "2.5 Alt": "ou25_fetched_utc",
+               **{label: f + "_fetched_utc" for f, _, _, labels in HALF_PRICE_MARKETS for label in labels}}
+
+
+def half_market_odds(markets: Any) -> dict[str, list[float]]:
+    """Borsa kaydının yarı pazarlarından marjsız oran vektörleri: {"iy": [1, X, 2], "iyms": [...9], ...}.
+
+    Bir pazar yalnız tüm sözleşmeleri tam bir kez, 0 ile 1 arasında ve toplamı makulse kullanılır.
+    Büyük/küçük harf dışında aynı adı taşıyan iki pazar varsa hangisinin doğru olduğu bilinmez; o pazar atlanır.
+    """
+    if not isinstance(markets, Mapping):
+        return {}
+    named: dict[str, Any] = {}
+    for name, contracts in markets.items():
+        key = str(name).strip().casefold()
+        named[key] = None if key in named else contracts
+    out: dict[str, list[float]] = {}
+    for field, name, prefixes, _labels in HALF_PRICE_MARKETS:
+        contracts = named.get(name)
+        if not isinstance(contracts, Mapping):
+            continue
+        probs: dict[str, float] = {}
+        for label, value in contracts.items():
+            prefix = str(label).split("|", 1)[0].strip().upper()
+            try:
+                p = float(value)
+            except (TypeError, ValueError, OverflowError):
+                probs = {}
+                break
+            if prefix in probs or not math.isfinite(p) or not 0.0 < p < 1.0:
+                probs = {}
+                break
+            probs[prefix] = p
+        if set(probs) != set(prefixes):
+            continue
+        total = sum(probs.values())
+        if not HALF_MIN_TOTAL <= total <= HALF_MAX_TOTAL:
+            continue
+        vec = [round(total / probs[k], 4) for k in prefixes]
+        if valid_market_odds(vec, len(prefixes)):
+            out[field] = vec
+    return out
+
+
 def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, str]) -> dict[str, dict[str, Any]]:
     """Keep each market's last unambiguous pre-match quote for this exact fixture."""
     from quantfoot.data.fixture_time import fixture_time
 
     markets = (("x12", "fetched_utc", "kaynak", "kayit_utc", 3),
-               ("ou25", "ou25_fetched_utc", "ou25_source", "ou25_kayit_utc", 2))
+               ("ou25", "ou25_fetched_utc", "ou25_source", "ou25_kayit_utc", 2),
+               *((f, f + "_fetched_utc", f + "_source", f + "_kayit_utc", len(prefixes))
+                 for f, _, prefixes, _ in HALF_PRICE_MARKETS))
     latest = {}
     for row in prices:
         mid = row.get("id")
@@ -480,7 +545,7 @@ def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, s
 
 
 def fair_from_prices(row: Mapping[str, Any] | None) -> dict[str, float]:
-    """Fiyat satırından marjsız MS ve 2.5 olasılıkları."""
+    """Fiyat satırından marjsız MS, 2.5 ve yarı pazarı (İY, İY/MS, İY alt/üst, İY KG) olasılıkları."""
     out: dict[str, float] = {}
     if not row:
         return out
@@ -490,6 +555,11 @@ def fair_from_prices(row: Mapping[str, Any] | None) -> dict[str, float]:
     ou = row.get("ou25")
     if ou and valid_market_odds(ou, 2) and (p := devig_power([float(o) for o in ou])):
         out.update({"2.5 Üst": p[0], "2.5 Alt": p[1]})
+    for field, _, prefixes, labels in HALF_PRICE_MARKETS:
+        vec = row.get(field)
+        if (isinstance(vec, (list, tuple)) and valid_market_odds(vec, len(prefixes))
+                and (p := devig_power([float(o) for o in vec]))):
+            out.update(zip(labels, p))
     return out
 
 
@@ -734,11 +804,8 @@ def ece(cal: Sequence[Mapping[str, Any]]) -> float | None:
 
 def _seen_after(row: Mapping[str, Any], pick_utc: Any, selection: str) -> bool:
     """Seçilen pazarın fiyatı seçim kaydından sonra mı alınmış?"""
-    if selection in {"2.5 Üst", "2.5 Alt"}:
-        field = "ou25_fetched_utc"
-    elif selection in {"MS 1", "MS X", "MS 2"}:
-        field = "fetched_utc"
-    else:
+    field = PRICE_STAMP.get(selection)
+    if field is None:
         return False
     try:
         return utc(row.get(field)) > utc(pick_utc)
@@ -1127,6 +1194,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     """Haftalık dosyalar (başlama haftası, TSİ) + GENEL.md. Yalnız içerik değiştiyse yazar."""
     from quantfoot.evaluation.ileri_piyasa import render as render_piyasa
     from quantfoot.evaluation.kor_pazar import render as render_kor
+    from quantfoot.evaluation.yari_kapanis import render as render_yari_kapanis
 
     out_dir = Path(out_dir)
     t, s, f, p, c, kd, u, nes = ledger.read_canonical("tahminler", "sonuclar", "fiyatlar", "secimler", "calisma",
@@ -1155,7 +1223,8 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     head = ("Maçlar başlamadan önce kaydedilen tahminlerin gerçek sonuçlarla karşılaştırması. Kaynak: "
             "`data/ileri_kayit/`, üreten: `scripts/ileri_kayit.py` (`ileri-kayit` iş akışı). Haftalık dosyalar: "
             "`haftalik/`. Aynı anda kaydedilen oran kıyası: [PIYASA.md](PIYASA.md). "
-            "Pazar pazar kör test: [KOR_PAZAR.md](KOR_PAZAR.md).\n\n")
+            "Pazar pazar kör test: [KOR_PAZAR.md](KOR_PAZAR.md). "
+            "Yarı pazarlarında Nesine oranının kapanışa göre değeri: [YARI_KAPANIS.md](YARI_KAPANIS.md).\n\n")
     obs, = ledger.read_canonical("mac_onu")
     if obs:
         from quantfoot.markets.ilk11_guncelleme import lineup_positions_usable
@@ -1259,6 +1328,7 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     body = render("İleriye dönük kayıt: tüm dönem", t, s, f, p, c, kadro=kd)
     _write(out_dir / "GENEL.md", body.replace("\n\n", "\n\n" + head, 1))
     _write(out_dir / "PIYASA.md", render_piyasa(nes, s))
+    _write(out_dir / "YARI_KAPANIS.md", render_yari_kapanis(nes, t, f))
     broad, = ledger.read_canonical("kor_pazar")
     _write(out_dir / "KOR_PAZAR.md", render_kor(broad, s))
     return written
