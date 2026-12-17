@@ -30,6 +30,7 @@ from urllib.parse import urlparse
 import urllib.request
 
 from quantfoot.config import DEFAULT_CONFIG
+from quantfoot.data.sezon import season_code
 from quantfoot.data.elo_context import (
     fetch_clubelo_ratings,
     resolve_clubelo_rating,
@@ -585,7 +586,7 @@ def fetch_open_matchday_catalog(timeout: float = 15.0) -> dict[str, Any]:
     """Fetch `build_summary.json` (current season + all 100+ available competitions)."""
     raw = _fetch_text(OPEN_MATCHDAY_SUMMARY_URL, timeout=timeout)
     data = json.loads(raw)
-    season = validate_season(str(data.get("season") or "2627"))
+    season = validate_season(str(data.get("season") or season_code()))
     leagues = []
     for item in data.get("leagues") or []:
         folder = str(item.get("folder") or "")
@@ -640,26 +641,26 @@ def fetch_league_bundle(
     if season is None:
         try:
             catalog = fetch_open_matchday_catalog(timeout=timeout)
-            season_code = catalog["season"]
+            sezon = catalog["season"]
         except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError):
-            season_code = "2627"
+            sezon = season_code()
     else:
-        season_code = validate_season(season)
+        sezon = validate_season(season)
 
     league_base = f"{OPEN_MATCHDAY_RAW_BASE}/data/{code}"
-    results_csv = _fetch_text(f"{league_base}/results_{season_code}.csv", timeout=timeout)
+    results_csv = _fetch_text(f"{league_base}/results_{sezon}.csv", timeout=timeout)
     observations, profiles, league_avgs = parse_results_csv(results_csv, league_code=code)
 
     fixtures: list[OpenMatchdayFixture] = []
     try:
-        fixtures_csv = _fetch_text(f"{league_base}/fixtures_{season_code}.csv", timeout=timeout)
+        fixtures_csv = _fetch_text(f"{league_base}/fixtures_{sezon}.csv", timeout=timeout)
         fixtures = parse_fixtures_csv(fixtures_csv)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
         fixtures = []
 
     odds_map: dict[tuple[str, str, str], dict[str, Any]] = {}
     try:
-        odds_csv = _fetch_text(f"{league_base}/odds_fixtures_{season_code}.csv", timeout=timeout)
+        odds_csv = _fetch_text(f"{league_base}/odds_fixtures_{sezon}.csv", timeout=timeout)
         odds_map = parse_odds_fixtures_csv(odds_csv)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
         odds_map = {}
@@ -668,7 +669,7 @@ def fetch_league_bundle(
 
     steam_map: dict[str, list[float]] = {}
     try:
-        odds_1x2_csv = _fetch_text(f"{league_base}/odds_1x2_{season_code}.csv", timeout=timeout)
+        odds_1x2_csv = _fetch_text(f"{league_base}/odds_1x2_{sezon}.csv", timeout=timeout)
         steam_map = parse_odds_1x2_steam_csv(odds_1x2_csv)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
         steam_map = {}
@@ -698,7 +699,7 @@ def fetch_league_bundle(
     return {
         "league_code": code,
         "league_name": POPULAR_LEAGUES.get(code, code),
-        "season": season_code,
+        "season": sezon,
         "observations": observations,
         "profiles": profiles,
         "league_avgs": league_avgs,

@@ -13,6 +13,7 @@ from quantfoot.data.fixture_scope import excluded, is_women_match, kadin_disi
 import datetime as dt
 import gzip
 import json
+import logging
 import math
 import os
 from pathlib import Path
@@ -24,7 +25,10 @@ import pandas as pd
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
 from quantfoot.data.fixture_time import fixture_time
 from quantfoot.data.match_dossier import select_named_fixture
+from quantfoot.data.sezon import season_code, season_start
 from quantfoot.paths import REPO_ROOT
+
+log = logging.getLogger(__name__)
 
 TSI = dt.timezone(dt.timedelta(hours=3))
 UNDERSTAT_LOOKBACK_DAYS = 120
@@ -35,14 +39,7 @@ _EMPTY_COLS = (
 )
 
 
-def season_start(day: dt.date) -> dt.date:
-    year = day.year if day.month >= 7 else day.year - 1
-    return dt.date(year, 7, 1)
-
-
-def _season_code(day: dt.date) -> str:
-    s = season_start(day)
-    return f"{s.year % 100:02}{(s.year + 1) % 100:02}"
+_season_code = season_code
 
 
 def legacy_archive_day(day: dt.date, observed_at: dt.datetime | None) -> dt.date:
@@ -71,7 +68,10 @@ def load_archive_history(data_root: Path | str = REPO_ROOT / "data", before_day:
             frames.append(df)
 
     season_dir = root / "global_odds" / "latest" / f"season_{_season_code(before_day or dt.date.today())}"
-    if season_dir.is_dir():
+    if not season_dir.is_dir():
+        # Y26: güncel sezon klasörü yoksa sezon içi form sessizce eksik kalmasın.
+        log.warning("Güncel sezon klasörü yok: %s (yalnız matches.csv kullanılıyor)", season_dir)
+    else:
         rename = {
             "Div": "Division", "Date": "MatchDate", "FTHG": "FTHome", "FTAG": "FTAway", "FTR": "FTResult",
             "HS": "HomeShots", "AS": "AwayShots", "HST": "HomeTarget", "AST": "AwayTarget",
