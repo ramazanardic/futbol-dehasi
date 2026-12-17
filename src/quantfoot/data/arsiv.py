@@ -329,33 +329,66 @@ def team_key(name: str) -> str:
     return _norm_team(name)
 
 
-def dedupe(rows: Iterable[dict], rank: dict[str, int], seen_extra: set | None = None) -> tuple[list[dict], dict]:
-    """Aynı maç (±1 gün, normalize takımlar, 90 dk skoru ya da ham skor) tek satıra iner; kaynak önceliği ``rank`` (küçük = öncelikli).
-    Tarihi olmayan satırlar (sezon + takımlar + skor) anahtarıyla ayıklanır. Dönüş: (satırlar, {'tekrar': n, 'dis_tekrar': n})."""
+# Arşiv kaynak önceliği (küçük = öncelikli). ESPN en sonda: oynanmamış/hükmen maçlara 0-0 yazabiliyor.
+KAYNAK_ONCELIGI = {"football-data": 0, "openligadb": 1, "openfootball": 1, "footballcsv": 2, "jfjelstul/worldcup": 3,
+                   "martj42": 4, "football_charts": 5, "schochastics": 5, "wikipedia": 5, "espn": 6}
+
+
+def _sifir_sifir(r: dict) -> bool:
+    return r["hg"] == 0 and r["ag"] == 0
+
+
+def dedupe(rows: Iterable[dict], rank: dict[str, int], seen_extra: set | None = None,
+           celiskiler: list | None = None) -> tuple[list[dict], dict]:
+    """Aynı maç (±1 gün, normalize ev ve dep) tek satıra iner; kaynak önceliği ``rank`` (küçük = öncelikli).
+
+    Skor anahtarda değil (denetim Y24): eskiden aynı maçın iki kaynaktaki farklı skorlu kopyası ikisi de kalıyordu.
+    Skorlar çelişirse 0-0 olmayan satır 0-0 olanı yener (ESPN/OpenLigaDB'nin oynanmamış ya da hükmen maçlar için
+    yazdığı 0-0 yer tutucusu; ör. Villarreal–Qarabağ 2020, hükmen 3-0), yoksa öncelikli kaynak kalır; çelişen her
+    çift ``celiskiler`` listesine (kalan, atılan) olarak eklenir. Aynı yarışmada farklı günlerde farklı skorlu iki
+    kayıt (hazırlık maçlarında art arda oynanan iki maç) ayrı maç sayılır.
+    Tarihi olmayan satırlar (sezon + takımlar + skor) anahtarıyla ayıklanır.
+    Dönüş: (satırlar, {'tekrar': n, 'dis_tekrar': n, 'celiski': n})."""
     rows = sorted(rows, key=lambda r: (not r["tarih"], rank.get(r["kaynak"], 9), r["tarih"]))  # tarihsizler en sona: tarihli kayıt öncelikli
-    seen: dict[tuple, bool] = {}
-    out, dup, ext = [], 0, 0
+    seen: dict[tuple, int] = {}
+    undated: set[tuple] = set()
+    out: list[dict] = []
+    dup = ext = conflict = 0
     for r in rows:
         h, a = team_key(r["ev"]), team_key(r["dep"])
         sc = (r["hg"], r["ag"]) if r["hg"] is not None else (r["ham_skor"] or "")[:5]
-        if r["tarih"]:
-            d = dt.date.fromisoformat(r["tarih"])
-            keys = [((d + dt.timedelta(days=k)).isoformat(), h, a, sc) for k in (-1, 0, 1)]
-            mine = keys[1]
-        else:
-            keys = mine = (r["sezon"], h, a, sc)
-            keys = [mine]
-        if seen_extra is not None and r["tarih"] and mine in seen_extra:
+        if not r["tarih"]:
+            key = (r["sezon"], h, a, sc)
+            if key in undated:
+                dup += 1
+                continue
+            undated.add(key)
+            out.append(r)
+            continue
+        d = dt.date.fromisoformat(r["tarih"])
+        mine = (d.isoformat(), h, a)
+        if seen_extra is not None and (*mine, sc) in seen_extra:
             ext += 1
             continue
-        if any(k in seen for k in keys):
-            dup += 1
-            continue
-        seen[mine] = True
-        if r["tarih"]:
-            seen[(r["sezon"], h, a, sc)] = True  # tarihsiz (Wikipedia matrisi) satırlar aynı sezon+takım+skorla eşleşip ayıklanır
+        hit = next((seen[k] for k in (((d + dt.timedelta(days=g)).isoformat(), h, a) for g in (0, -1, 1)) if k in seen), None)
+        if hit is not None:
+            old = out[hit]
+            old_sc = (old["hg"], old["ag"]) if old["hg"] is not None else (old["ham_skor"] or "")[:5]
+            if old_sc == sc:
+                dup += 1
+                continue
+            if old["yarisma"] != r["yarisma"] or old["tarih"] == r["tarih"]:
+                conflict += 1
+                if old["hg"] is not None and r["hg"] is not None and _sifir_sifir(old) and not _sifir_sifir(r):
+                    out[hit] = r
+                    old, r = r, old
+                if celiskiler is not None:
+                    celiskiler.append((old, r))
+                continue
+        seen[mine] = len(out)
+        undated.add((r["sezon"], h, a, sc))  # tarihsiz (Wikipedia matrisi) satırlar aynı sezon+takım+skorla eşleşip ayıklanır
         out.append(r)
-    return out, {"tekrar": dup, "dis_tekrar": ext}
+    return out, {"tekrar": dup, "dis_tekrar": ext, "celiski": conflict}
 
 
 # ---------------------------------------------------------------- oyuncu düzeyi

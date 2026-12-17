@@ -141,3 +141,77 @@ def test_espn_archive_applies_shared_scope_to_competition_and_raw_teams():
     row = {"l": "base", "s": "2026-test", "d": "2026-12-16", "h": "Home", "a": "Away", "hg": 1, "ag": 0}
     rows = [row, {**row, "h": "Home (W)"}, {**row, "l": "other"}, {**row, "s": "2026-liga-femenina"}]
     assert A.espn_rows(rows, {"other": ("ger.frauenbundesliga", "Frauen-Bundesliga")}) == A.espn_rows([row])
+
+
+def test_dedupe_conflicting_scores_keep_one_row():
+    # Aynı maç iki kaynakta farklı skorla: skor anahtarda olmadığı için tek satır kalır (denetim Y24)
+    r1 = {**_row("2020-12-10", "Villarreal CF", "Qarabağ FK", 3, 0, "openfootball"), "yarisma": "champions-league/el"}
+    r2 = {**_row("2020-12-10", "Villarreal", "Qarabag", 0, 0, "espn"), "yarisma": "espn/uefa.europa"}
+    kayit: list = []
+    out, st = A.dedupe([r2, r1], {"openfootball": 1, "espn": 6}, celiskiler=kayit)
+    assert len(out) == 1 and (out[0]["hg"], out[0]["ag"]) == (3, 0) and st["celiski"] == 1
+    assert kayit[0][1]["kaynak"] == "espn"
+    # 0-0 yer tutucusu öncelikli kaynakta olsa bile gerçek skor kalır
+    r3 = {**r1, "kaynak": "espn", "hg": 3, "ag": 0}
+    r4 = {**r2, "kaynak": "openfootball", "hg": 0, "ag": 0}
+    out, _ = A.dedupe([r3, r4], {"openfootball": 1, "espn": 6})
+    assert [(r["hg"], r["ag"], r["kaynak"]) for r in out] == [(3, 0, "espn")]
+    # iki gerçek skor çelişirse öncelikli kaynak kalır
+    out, _ = A.dedupe([{**r2, "hg": 1, "ag": 0}, r1], {"openfootball": 1, "espn": 6})
+    assert [r["kaynak"] for r in out] == ["openfootball"]
+
+
+def test_dedupe_keeps_back_to_back_friendlies():
+    a = {**_row("2022-07-29", "Udinese", "Chelsea", 1, 3, "espn"), "yarisma": "espn/club.friendly"}
+    b = {**_row("2022-07-30", "Udinese", "Chelsea", 0, 2, "espn"), "yarisma": "espn/club.friendly"}
+    out, st = A.dedupe([a, b], {"espn": 6})
+    assert len(out) == 2 and st["celiski"] == 0
+
+
+def test_committed_archive_has_no_duplicate_matches():
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("arsiv_tekrar_temizle", root / "scripts" / "arsiv_tekrar_temizle.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.main(["--kontrol"]) == 0
+
+
+def test_block_that_disagrees_with_football_data_is_quarantined():
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("arsiv_tekrar_temizle", root / "scripts" / "arsiv_tekrar_temizle.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    k = mod._canonical_club_key
+    takimlar = [("Alpha Town", "Beta United"), ("Gamma City", "Delta Rovers"), ("Epsilon FC", "Zeta Athletic")]
+    referans = {("2025-11-0%d" % i, k(h), k(a)): (2, 0) for i, (h, a) in enumerate(takimlar, 1)}
+    satir = lambda kaynak, yar, i, h, a, hg: {"kaynak": kaynak, "yarisma": yar, "tarih": "2025-11-0%d" % i,  # noqa: E731
+                                              "ev": h, "dep": a, "hg": str(hg), "ag": "0"}
+    bozuk = [satir("openfootball", "x/lig", i, h, a, 1) for i, (h, a) in enumerate(takimlar, 1)]
+    saglam = [satir("espn", "espn/lig", i, h, a, 2) for i, (h, a) in enumerate(takimlar, 1)]
+    tek = [satir("espn", "espn/kupa", 1, "Alpha Town", "Beta United", 1)]  # tek uyumsuz satır blok sayılmaz
+    bloklar = mod.bozuk_bloklar(bozuk + saglam + tek, referans)
+    assert bloklar == {("openfootball", "x/lig", "2025-11"): (0, 3)}
+
+
+def test_corrupt_row_is_repaired_from_same_day_football_data_match():
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("arsiv_tekrar_temizle", root / "scripts" / "arsiv_tekrar_temizle.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    k = mod._kelimeler
+    gunluk = {"2025-11-08": [{"ev": k("Peterboro"), "dep": k("AFC Wimbledon"), "hg": 5, "ag": 0, "iy_ev": 3, "iy_dep": 0},
+                             {"ev": k("Bolton"), "dep": k("Port Vale"), "hg": 4, "ag": 0, "iy_ev": 2, "iy_dep": 0}]}
+    satir = {"tarih": "2025-11-08", "ev": "Peterborough United", "dep": "AFC Wimbledon", "hg": "3", "ag": "1",
+             "iy_ev": "2", "iy_dep": "0", "kaynak": "openfootball", "ham_skor": ""}
+    yeni = mod.onar(satir, gunluk)
+    assert (yeni["hg"], yeni["ag"], yeni["iy_ev"], yeni["kaynak"]) == ("5", "0", "3", "football-data")
+    assert mod.onar({**satir, "tarih": "2025-11-04"}, gunluk) is None

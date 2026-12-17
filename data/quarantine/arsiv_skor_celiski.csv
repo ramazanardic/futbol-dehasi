@@ -1,0 +1,81 @@
+kalan_tarih,kalan_yarisma,kalan_ev,kalan_dep,kalan_hg,kalan_ag,kalan_durum,kalan_kaynak,atilan_tarih,atilan_yarisma,atilan_ev,atilan_dep,atilan_hg,atilan_ag,atilan_durum,atilan_kaynak
+2021-08-28,deutschland/3-liga3,FC Viktoria 1889 Berlin,Waldhof Mannheim,1,0,FT,openfootball,2021-08-28,deutschland/openliga/de.3,FC Viktoria 1889 Berlin,SV Waldhof Mannheim,0,0,FT,openfootball
+2021-12-11,deutschland/3-liga3,TSV Havelse,Waldhof Mannheim,1,2,FT,openfootball,2021-12-11,deutschland/openliga/de.3,TSV Havelse,SV Waldhof Mannheim,1,1,FT,openfootball
+2022-05-14,deutschland/3-liga3,VfL Osnabrück,FC Magdeburg,1,5,FT,openfootball,2022-05-14,deutschland/openliga/de.3,VfL Osnabrück,1. FC Magdeburg,0,0,FT,openfootball
+2023-04-09,deutschland/3-liga3,FSV Zwickau,FC Saarbrücken,2,2,FT,openfootball,2023-04-09,deutschland/openliga/de.3,FSV Zwickau,1. FC Saarbrücken,0,0,FT,openfootball
+2025-02-05,deutschland/cup,Bayer Leverkusen,1. FC Köln,2,2,AET,openfootball,2025-02-05,deutschland/openliga/de.cup,Bayer 04 Leverkusen,1. FC Köln,3,2,AET,openfootball
+2025-10-29,deutschland/cup,SC Paderborn 07,Bayer Leverkusen,1,1,AET,openfootball,2025-10-29,deutschland/openliga/de.cup,SC Paderborn 07,Bayer 04 Leverkusen,2,2,AET,openfootball
+2021-02-02,world/africa/nigeria/ng1,Nasarawa United FC,Enyimba FC,2,1,FT,openfootball,2021-02-03,odc/nigeria,Nasarawa United,Enyimba,1,2,FT,schochastics
+2021-03-13,world/africa/nigeria/ng1,Kwara United FC,Heartland FC,2,1,FT,openfootball,2021-03-14,odc/nigeria,Kwara United,Heartland,0,0,FT,schochastics
+2023-04-18,south-america/colombia/co1,Once Caldas,Alianza Petrolera,1,2,FT,openfootball,2023-04-19,odc/colombia,Once Caldas,Alianza Petrolera,0,3,FT,schochastics
+2023-04-20,champions-league/el,AS Roma,Feyenoord,2,1,AET,openfootball,2023-04-20,odc/uefa-el,Roma,Feyenoord,4,1,FT,schochastics
+2023-05-18,champions-league/el,Sevilla FC,Juventus,1,1,AET,openfootball,2023-05-18,odc/uefa-el,Sevilla,Juventus FC,2,1,FT,schochastics
+2023-12-02,world/north-america/major-league-soccer/mls,FC Cincinnati,Columbus Crew,2,2,AET,openfootball,2023-12-03,odc/united-states,Fc Cincinnati,Columbus Crew,2,3,FT,schochastics
+2024-02-22,champions-league/el,SC Freiburg,RC Lens,2,2,AET,openfootball,2024-02-22,odc/uefa-el,Freiburg,Lens,3,2,FT,schochastics
+2024-02-22,champions-league/el,Qarabağ FK,Sporting Braga,0,2,AET,openfootball,2024-02-22,odc/uefa-el,Qarabağ,Sporting Braga,2,3,FT,schochastics
+2024-02-22,champions-league/conf,FK Bodø/Glimt,AFC Ajax,1,1,AET,openfootball,2024-02-22,odc/uefa-conf-l,Bodø / Glimt,Ajax,1,2,FT,schochastics
+2024-02-27,world/north-america/champions-league/concacafcl,Philadelphia Union,Deportivo Saprissa,2,3,AET,openfootball,2024-02-28,odc/concacaf-cc,Philadelphia Union,Deportivo Saprissa,3,3,FT,schochastics
+2024-03-10,south-america/colombia/co1,Patriotas FC,Deportivo Pereira,3,0,FT,openfootball,2024-03-11,odc/colombia,Patriotas FC,Deportivo Pereira,0,2,FT,schochastics
+2024-04-06,world/africa/zimbabwe/zw1,FC Platinum,CAPS United FC,3,0,FT,openfootball,2024-04-06,odc/zimbabwe,Platinum,CAPS United,1,0,FT,schochastics
+2024-04-21,europe/gibraltar/gi1,Manchester 62 FC,Lincoln Red Imps,1,10,FT,openfootball,2024-04-21,odc/gibraltar,Manchester 62,Lincoln Red Imps,1,9,FT,schochastics
+2024-04-21,odc/tanzania,Tabora United,Geita Gold,2,1,FT,schochastics,2024-04-21,world/africa/tanzania/tz1,Tabora United FC,Geita Gold FC,0,0,FT,openfootball
+2024-04-25,world/africa/zimbabwe/zw1,Chegutu Pirates FC,Dynamos FC,0,3,FT,openfootball,2024-04-25,odc/zimbabwe,Chegutu Pirates,Dynamos,0,1,FT,schochastics
+2024-04-27,world/africa/nigeria/ng1,Remo Stars FC,Niger Tornadoes FC,1,0,FT,openfootball,2024-04-26,odc/nigeria,Remo Stars,Niger Tornadoes,3,0,FT,schochastics
+2024-05-18,europe/san-marino/sm1,SS Murata,SP Tre Penne,1,1,AET,openfootball,2024-05-18,odc/san-marino,Murata,Tre Penne,2,3,FT,schochastics
+2024-07-14,world/africa/malawi/mw1,Chitipa United FC,Baka City FC,4,1,FT,openfootball,2024-07-14,odc/malawi,Chitipa United,Baka City,2,1,FT,schochastics
+2024-07-18,champions-league/confq,FK Sarajevo,FK Aktobe,1,2,PEN,openfootball,2024-07-18,odc/uefa-conf-l,Sarajevo,Aktobe,2,3,FT,schochastics
+2024-07-30,champions-league/confq,FC Flora,SS Virtus,2,2,AET,openfootball,2024-07-30,odc/uefa-conf-l,Flora,Virtus,5,2,FT,schochastics
+2024-08-01,champions-league/confq,Sabah FK,Maccabi Haifa,2,5,PEN,openfootball,2024-08-01,odc/uefa-conf-l,Sabah,Maccabi Haifa,3,6,FT,schochastics
+2024-08-13,champions-league/clq,Fenerbahçe,Lille OSC,1,0,AET,openfootball,2024-08-13,odc/uefa-cl,Fenerbahçe,Lille,1,1,FT,schochastics
+2024-08-13,champions-league/clq,PFC Ludogorets Razgrad,Qarabağ FK,2,3,AET,openfootball,2024-08-13,odc/uefa-cl,Ludogorets Razgrad,Qarabağ,2,7,FT,schochastics
+2024-08-15,champions-league/elq,FC Lugano,Partizan,1,2,AET,openfootball,2024-08-15,odc/uefa-el,Lugano,Partizan,2,2,FT,schochastics
+2024-08-15,champions-league/elq,Shamrock Rovers,NK Celje,2,1,AET,openfootball,2024-08-15,odc/uefa-el,Shamrock Rovers,Celje,3,1,FT,schochastics
+2024-08-15,champions-league/confq,Wisła Kraków,Spartak Trnava,2,0,PEN,openfootball,2024-08-15,odc/uefa-conf-l,Wisla Krakow,Spartak Trnava,3,1,FT,schochastics
+2024-09-02,south-america/colombia/co1,Deportivo Cali,Deportivo Pasto,0,3,FT,openfootball,2024-09-03,odc/colombia,Deportivo Cali,Deportivo Pasto,0,2,FT,schochastics
+2024-09-26,south-america/colombia/co1,Atlético Nacional,Atlético Junior,0,3,FT,openfootball,2024-09-27,odc/colombia,Atletico Nacional,Atletico Junior,2,0,FT,schochastics
+2024-10-30,world/africa/tanzania/tz1,Singida Black Stars FC,Young Africans SC,0,1,FT,openfootball,2024-10-30,odc/tanzania,Singida Black Stars,Young Africans,1,0,FT,schochastics
+2024-11-03,europe/gibraltar/gi1,Lincoln Red Imps,College 1975 FC,5,1,FT,openfootball,2024-11-03,odc/gibraltar,Lincoln Red Imps,College 1975,6,1,FT,schochastics
+2024-11-03,world/africa/rwanda/rw1,Gorilla FC,APR FC,3,0,FT,openfootball,2024-11-03,odc/rwanda,Gorilla,APR,0,0,FT,schochastics
+2024-11-23,world/africa/senegal/sn1,US Gorée,Jamono Fatick,2,0,FT,openfootball,2024-11-23,odc/senegal,Gorée,Jamono Fatick,1,0,FT,schochastics
+2025-02-20,champions-league/el,FK Bodø/Glimt,FC Twente,3,2,AET,openfootball,2025-02-20,odc/uefa-el,Bodø / Glimt,FC Twente,5,2,FT,schochastics
+2025-02-20,champions-league/el,AFC Ajax,Union Saint-Gilloise,0,2,AET,openfootball,2025-02-20,odc/uefa-el,Ajax,Union Saint-Gilloise,1,2,FT,schochastics
+2025-02-23,odc/tanzania,Namungo,Coastal Union,1,1,FT,schochastics,2025-02-23,world/africa/tanzania/tz1,Namungo FC,Coastal Union FC,0,0,FT,openfootball
+2025-03-13,champions-league/conf,FC Lugano,NK Celje,4,3,PEN,openfootball,2025-03-13,odc/uefa-conf-l,Lugano,Celje,5,4,FT,schochastics
+2025-03-13,champions-league/conf,Legia Warszawa,Molde FK,1,0,AET,openfootball,2025-03-13,odc/uefa-conf-l,Legia Warszawa,Molde,2,0,FT,schochastics
+2020-02-23,odc/guatemala,Deportivo Sanarate,Cobán Imperial,2,1,FT,schochastics,2020-02-23,espn/gua.1,Sanarate,Cobán Imperial,1,1,FT,espn
+2020-08-25,world/north-america/mexico/mx2expansion,Alebrijes de Oaxaca,Dorados de Sinaloa,1,3,FT,openfootball,2020-08-26,espn/mex.2,Alebrijes de Oaxaca,Dorados de Sinaloa,0,0,FT,espn
+2020-09-13,odc/uruguay,Deportivo Maldonado,CA Cerro,1,0,FT,schochastics,2020-09-13,espn/uru.1,Deportivo Maldonado,Cerro,1,1,FT,espn
+2020-10-10,odc/el-salvador,Águila,Municipal Limeño,2,1,FT,schochastics,2020-10-10,espn/slv.1,Águila,CD Municipal Limeño,3,1,FT,espn
+2020-10-30,odc/costa-rica,Guadalupe,Club Sport Cartagines,1,0,FT,schochastics,2020-10-30,espn/crc.1,Guadalupe FC,Cartaginés,1,1,FT,espn
+2020-11-13,odc/venezuela,Portuguesa FC,Deportivo Tachira,0,1,FT,schochastics,2020-11-13,espn/ven.1,Portuguesa,Deportivo Táchira,0,0,FT,espn
+2020-12-08,odc/venezuela,Zamora FC,Metropolitanos FC,1,1,FT,schochastics,2020-12-08,espn/ven.1,Zamora FC,Metropolitanos,0,0,FT,espn
+2020-12-10,champions-league/el,Villarreal CF,Qarabağ FK,3,0,FT,openfootball,2020-12-10,espn/uefa.europa,Villarreal,FK Qarabag,0,0,FT,espn
+2020-12-10,odc/venezuela,Aragua FC,Zamora FC,3,1,FT,schochastics,2020-12-10,espn/ven.1,Aragua,Zamora FC,2,1,FT,espn
+2021-07-04,odc/venezuela,Trujillanos FC,Portuguesa FC,0,2,FT,schochastics,2021-07-04,espn/ven.1,Trujillanos,Portuguesa,0,0,FT,espn
+2022-01-15,odc/belgium,OH Leuven,Mechelen,5,0,FT,schochastics,2022-01-15,espn/bel.1,OH Leuven,KV Mechelen,0,0,FT,espn
+2022-03-29,world/north-america/mexico/mx2expansion,Cimarrones de Sonora,Cancún FC,0,1,FT,openfootball,2022-03-30,espn/mex.2,Cimarrones de Sonora,Cancún FC,0,0,FT,espn
+2022-04-23,odc/venezuela,Caracas,Deportivo Tachira,2,0,FT,schochastics,2022-04-22,espn/ven.1,Caracas FC,Deportivo Táchira,0,0,FT,espn
+2022-04-28,odc/honduras,Real CD Espana,CD Marathon,3,1,FT,schochastics,2022-04-28,espn/hon.1,Real España,Club Deportivo Marathón,1,0,FT,espn
+2022-05-22,odc/el-salvador,Alianza FC,Platense,3,1,FT,schochastics,2022-05-22,espn/slv.1,Alianza FC,C.D. Platense,3,2,FT,espn
+2022-10-06,odc/bolivia,Real Tomayapo,Always Ready,0,3,FT,schochastics,2022-10-05,espn/bol.1,Real Tomayapo,Always Ready,0,0,FT,espn
+2022-11-12,world/north-america/mexico/mx2expansion,Club Celaya,Atlante,1,1,AET,openfootball,2022-11-12,espn/mex.2,Celaya,Atlante,1,3,FT,espn
+2022-12-18,odc/honduras,CD Olimpia,CD Motagua,2,0,FT,schochastics,2022-12-18,espn/hon.1,Club Deportivo Olimpia,FC Motagua,0,0,FT,espn
+2023-02-01,odc/guatemala,Mixco,Xelaju MC,0,1,FT,schochastics,2023-02-01,espn/gua.1,Deportivo Mixco,Xelajú MC,0,3,FT,espn
+2023-02-11,wiki/bolivya,Bolívar,Royal Pari,3,1,FT,wikipedia,2023-02-12,espn/bol.1,Bolívar,Royal Pari,3,0,FT,espn
+2023-03-06,odc/guatemala,Xinabajul,Antigua Gfc,3,1,FT,schochastics,2023-03-05,espn/gua.1,Xinabajul,Antigua GFC,1,3,FT,espn
+2023-04-13,world/north-america/mexico/mx2expansion,Atlético Morelia,Alebrijes de Oaxaca,2,1,FT,openfootball,2023-04-14,espn/mex.2,Club Atlético Morelia,Alebrijes de Oaxaca,0,0,FT,espn
+2023-04-23,wiki/venezuela,Monagas,Academia Puerto Cabello,3,2,FT,wikipedia,2023-04-24,espn/ven.1,Monagas SC,Academia Puerto Cabello,0,0,FT,espn
+2023-04-27,world/north-america/mexico/mx2expansion,Tepatitlán,Leones Negros,0,1,FT,openfootball,2023-04-28,espn/mex.2,Tepatitlán FC,Leones Negros,0,0,FT,espn
+2023-05-20,world/north-america/mexico/mx2expansion,Tapatío,Atlético Morelia,1,2,AET,openfootball,2023-05-21,espn/mex.2,Tapatío,Club Atlético Morelia,2,2,FT,espn
+2023-08-20,odc/guatemala,Malacateco,Xinabajul,3,1,FT,schochastics,2023-08-20,espn/gua.1,CD Malacateco,Xinabajul,4,1,FT,espn
+2023-08-20,odc/venezuela,Metropolitanos FC,Caracas,2,2,FT,schochastics,2023-08-20,espn/ven.1,Metropolitanos,Caracas FC,0,0,FT,espn
+2024-02-03,espn/gua.1,Municipal,Deportivo Mixco,0,3,FT,espn,2024-02-03,odc/guatemala,Municipal,Mixco,0,0,FT,schochastics
+2024-02-04,odc/honduras,CD Victoria,Olancho,0,1,FT,schochastics,2024-02-04,espn/hon.1,Club Deportivo Victoria,Olancho FC,1,1,FT,espn
+2024-03-08,fc/india1,Jamshedpur,Mumbai City,0,3,FT,football_charts,2024-03-08,espn/ind.1,Jamshedpur FC,Mumbai City FC,1,1,FT,espn
+2024-03-11,odc/chile,Universidad Católica,Everton,1,4,FT,schochastics,2024-03-11,espn/chi.1,Universidad Católica,Everton CD,2,4,FT,espn
+2024-03-10,south-america/colombia/co1,Patriotas FC,Deportivo Pereira,3,0,FT,openfootball,2024-03-11,espn/col.1,Patriotas,Deportivo Pereira,0,3,FT,espn
+2024-04-07,odc/bolivia,Universitario de Vinto,Always Ready,2,1,FT,schochastics,2024-04-06,espn/bol.1,Universitario de Vinto,Always Ready,1,1,FT,espn
+2024-08-30,world/central-america/costa-rica/cr1,Santa Ana,Municipal Liberia,2,1,FT,openfootball,2024-08-31,espn/crc.1,Santa Ana F.C.,Municipal Liberia,2,0,FT,espn
+2025-01-19,odc/guatemala,CD Marquense,Xinabajul,2,0,FT,schochastics,2025-01-19,espn/gua.1,Marquense,Xinabajul,0,3,FT,espn
+2025-02-17,odc/india,Aizawl,Churchill Brothers,1,1,FT,schochastics,2025-02-17,espn/ind.2,Aizawl FC,Churchill Brothers,3,0,FT,espn
+2026-05-29,fc/france1,Nice,St Etienne,4,1,FT,football_charts,2026-05-29,espn/fra.1.promotion.relegation,Nice,Saint-Étienne,0,0,FT,espn
