@@ -77,5 +77,20 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7614676",
+    "question": "Real Ávila CF vs. Real Madrid CF: O/U 4.5",
+    "horizon": "MAC",
+    "signal_prob": 0.495,
+    "direction": -1,
+    "confidence": 65,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T04:28:36.340872+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
