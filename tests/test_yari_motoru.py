@@ -142,3 +142,24 @@ def test_fit_params_girdileri_dogrular():
         fit_params(fh, fa, hh, ha, np.array([2023]), np.array(["E0", "E0"]))
     with pytest.raises(ValueError):
         fit_params(fh, fa, hh, ha, np.array(["23/24", "24/25"]), np.array(["E0", "E0"]))
+
+
+def test_full_time_score_factors_are_separate_and_round_trip():
+    """Maç sonu pazarları ayrı (daha güçlü büzülmüş) skor çarpanıyla; 1X2, 2.5 Üst, KG iki tabloda aynı."""
+    prm = _toy_params()
+    assert prm.ms_score_factors is not None and prm.ms_score_factors.shape == (ym.N_CELL_GROUPS,)
+    assert np.abs(prm.ms_score_factors - 1).max() < np.abs(prm.score_factors - 1).max()  # 150 > 100 önceli
+    back = ym.YariParams.from_json(prm.to_json())
+    assert np.allclose(back.ms_score_factors, prm.ms_score_factors, atol=1e-5)
+    half = ym.score_grid([1.80, 3.80, 4.50], [1.70, 2.20], prm)
+    full = ym.score_grid([1.80, 3.80, 4.50], [1.70, 2.20], prm, full_time=True)
+    assert not np.allclose(half, full)
+    for mask in (ym._H > ym._A, ym._H == ym._A, ym._TOT >= 3, ym._BTTS):
+        assert full[mask].sum() == pytest.approx(half[mask].sum(), abs=1e-6)
+
+
+def test_full_time_factors_fall_back_when_missing():
+    prm = _toy_params()
+    old = ym.YariParams.from_json({k: v for k, v in prm.to_json().items() if k != "skor_carpani_ms"})
+    assert old.ms_score_factors is None and np.allclose(old.full_score_factors, old.score_factors)
+    assert np.allclose(ym.score_grid([2.0, 3.4, 3.8], None, old, full_time=True), ym.score_grid([2.0, 3.4, 3.8], None, old))

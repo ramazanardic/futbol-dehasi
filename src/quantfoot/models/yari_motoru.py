@@ -7,6 +7,12 @@ Neden bu yapı (reports/research/yari_motoru.md):
   3-1/4-1'i ve 5.5 Üst'ü fazla gösteriyor (2020+ maçlarda 5.5 Üst %6.1 tahmin, %5.5 gerçek). Geçmiş sezonlardan
   öğrenilen skor hücresi çarpanları uygulanır, sonra tablo yine Pinnacle 1X2, 2.5 Üst ve kalibre KG'ye
   oturtulur; bu üç pazar Kapanış Motoru'yla birebir aynı kalır.
+* **Maç sonu ve yarı pazarlarına ayrı skor çarpanı.** Aynı çarpanlar iki ayrı sözde-maç önceliyle öğrenilir:
+  yarı pazarları (İY, 2Y, İY/MS ...) 100 ile, yalnız maç skoruna bağlı pazarlar (MS skoru, alt/üst, gol
+  aralığı, kombine) 150 ile. Arşivde (2020+, 50 bin maç) 150 maç sonu pazarlarında daha iyi (MS skoru grubu
+  log-loss -0,00009, MS + 4.5 grubu -0,00003), ama aynı tablo yarılara verilince 2Y alt/üst ve 2Y skoru
+  kötüleşiyor; ayrı çarpanla iki taraf da en iyi hâlinde kalır. 300 MS skorunda daha da iyi ama MS + 2.5 kombine
+  pazarlarında kötüleşiyor (reports/research/pazar_karnesi.md).
 * **Yarılar veriden.** Maç skoru (H, A) bilindiğinde İY skorunun dağılımı P(İY=(h1,a1) | MS=(H,A)) doğrudan
   ~190 bin İY'li maçtan sayılır ve binom bölüşüme (iki yarı bağımsız Poisson) doğru büzülür. Bu tablo
   "geride kapatan 2. yarıda daha çok atar" gibi durum etkilerini (Dixon & Robinson 1998; Heuer & Rubner 2012)
@@ -169,7 +175,13 @@ class YariParams:
     recent_share: float  # son sezonların İY payı
     league_shares: Mapping[str, float]
     htft_factors: np.ndarray  # (9,)
-    score_factors: np.ndarray | None  # (N_CELL_GROUPS,)
+    score_factors: np.ndarray | None  # (N_CELL_GROUPS,) yarı pazarları için
+    ms_score_factors: np.ndarray | None = None  # yalnız maç skoruna bağlı pazarlar için; yoksa score_factors
+
+    @property
+    def full_score_factors(self) -> np.ndarray | None:
+        """Maç sonu pazarlarının skor çarpanı (ayrı öğrenilmemişse yarılarınkiyle aynı)."""
+        return self.score_factors if self.ms_score_factors is None else self.ms_score_factors
 
     def table(self, division: str | None = None) -> np.ndarray:
         base = empirical_table(self.counts, binomial_table(self.table_share), self.kappa)
@@ -190,6 +202,8 @@ class YariParams:
                         "lig": {k: round(float(v), 5) for k, v in sorted(self.league_shares.items())}},
             "iyms_carpani": [round(float(x), 5) for x in self.htft_factors],
             "skor_carpani": None if self.score_factors is None else [round(float(x), 5) for x in self.score_factors],
+            "skor_carpani_ms": None if self.ms_score_factors is None
+            else [round(float(x), 5) for x in self.ms_score_factors],
         }
 
     @classmethod
@@ -199,10 +213,10 @@ class YariParams:
         c = np.zeros((k, k, k, k))
         for h, a, x, y, v in kt["sayimlar"]:
             c[h, a, x, y] = v
-        sf = d.get("skor_carpani")
+        sf, sm = d.get("skor_carpani"), d.get("skor_carpani_ms")
         return cls(c, float(kt["temel_pay"]), float(kt["kappa"]), float(d["iy_payi"]["son_sezonlar"]),
                    dict(d["iy_payi"].get("lig", {})), np.asarray(d["iyms_carpani"], float),
-                   None if sf is None else np.asarray(sf, float))
+                   None if sf is None else np.asarray(sf, float), None if sm is None else np.asarray(sm, float))
 
 
 def _ht_share(hh: np.ndarray, ha: np.ndarray, fh: np.ndarray, fa: np.ndarray) -> float:
@@ -237,7 +251,7 @@ def fit_params(ft_home: np.ndarray, ft_away: np.ndarray, ht_home: np.ndarray, ht
                season: np.ndarray, division: np.ndarray, *, grids: np.ndarray | None = None,
                grid_ft_home: np.ndarray | None = None, grid_ft_away: np.ndarray | None = None,
                kappa: float = 20.0, recent_seasons: int = 3, league_prior_goals: float = 3200.0,
-               htft_prior: float = 50.0, score_prior: float = 100.0) -> YariParams:
+               htft_prior: float = 50.0, score_prior: float = 100.0, ms_score_prior: float = 150.0) -> YariParams:
     """Parametreleri yalnız verilen (geçmiş) maçlardan kurar. Satırlar İY skoru olan, İY <= MS maçlar olmalı.
 
     grids / grid_ft_*: aynı dönemde Pinnacle'dan kurulmuş Kapanış tabloları ve gerçek skorları (skor çarpanı için).
@@ -267,10 +281,11 @@ def fit_params(ft_home: np.ndarray, ft_away: np.ndarray, ht_home: np.ndarray, ht
         leagues[str(lg)] = (float(hh[s].sum() + ha[s].sum()) + league_prior_goals * recent_share) / (g + league_prior_goals)
     base = tilt_share(empirical_table(counts, binomial_table(table_share), kappa), table_share, recent_share)
     htft = fit_htft_factors(base, fh[rec], fa[rec], hh[rec], ha[rec], prior=htft_prior)
-    score = None
+    score = ms_score = None
     if grids is not None and grid_ft_home is not None and grid_ft_away is not None and len(grids):
         score = fit_score_factors(grids, grid_ft_home, grid_ft_away, prior=score_prior)
-    return YariParams(counts, table_share, kappa, recent_share, leagues, htft, score)
+        ms_score = fit_score_factors(grids, grid_ft_home, grid_ft_away, prior=ms_score_prior)
+    return YariParams(counts, table_share, kappa, recent_share, leagues, htft, score, ms_score)
 
 
 def default_params() -> YariParams:
@@ -343,8 +358,11 @@ def half_markets(j: np.ndarray) -> dict[str, float]:
 
 
 def score_grid(sharp_1x2_odds: Sequence[float], sharp_ou25_odds: Sequence[float] | None = None,
-               params: YariParams | None = None) -> np.ndarray:
-    """Kapanış Motoru tablosu + skor hücresi düzeltmesi (1X2, 2.5 Üst, KG değişmez)."""
+               params: YariParams | None = None, *, full_time: bool = False) -> np.ndarray:
+    """Kapanış Motoru tablosu + skor hücresi düzeltmesi (1X2, 2.5 Üst, KG değişmez).
+
+    ``full_time=False``: yarı pazarlarının tablosu; ``True``: maç sonu pazarlarının tablosu (ayrı çarpan).
+    """
     from quantfoot.markets.selection_policy import valid_market_odds
 
     if not valid_market_odds(sharp_1x2_odds, 3):
@@ -359,7 +377,7 @@ def score_grid(sharp_1x2_odds: Sequence[float], sharp_ou25_odds: Sequence[float]
         over = devig_power_batch(np.array([sharp_ou25_odds], dtype=float))[:, 0]
     grid = score_grid_from_market(p, over)[0]
     prm = params if params is not None else load_params()
-    return apply_score_factors(grid, prm.score_factors)
+    return apply_score_factors(grid, prm.full_score_factors if full_time else prm.score_factors)
 
 
 def predict_from_grid(grid: np.ndarray, *, division: str | None = None, params: YariParams | None = None,

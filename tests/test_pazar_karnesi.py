@@ -119,3 +119,10 @@ def test_combined_markets_follow_live_names_and_settle():
     for name, hit in (("ÇŞ 12 + 1.5 Üst", 1), ("ÇŞ 12 + KG Yok", 0), ("ÇŞ X2 + 2.5 Üst", 0), ("MS 1 + 2.5 Üst", 1),
                       ("2.5 Üst + KG Var", 1), ("MS 1 + 3.5 Alt", 1), ("3.5 Alt + KG Yok", 0)):
         assert y[col[name]] == hit, name
+
+
+def test_full_time_only_markets_split_from_half_markets():
+    names, ev, _ = pk.build_markets()
+    ft = dict(zip(names, pk.full_time_only(ev)))
+    assert ft["MS skoru 1-0"] and ft["2.5 Üst"] and ft["MS 1 + 2.5 Üst"] and ft["Gol aralığı 0-1"]
+    assert not ft["İY 1"] and not ft["2Y 1.5 Üst"] and not ft["İY/MS 1/1"] and not ft["İki yarıda KG Var"]

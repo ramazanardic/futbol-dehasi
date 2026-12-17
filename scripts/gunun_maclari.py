@@ -499,7 +499,7 @@ def _half_joint_to_h1_h2(j):
     return out
 
 
-def priced_goal_extensions(x12, ou25, division, params, joint_fh):
+def priced_goal_extensions(x12, ou25, division, params, joint_fh, joint_ms=None):
     """Tek ortak dağılımdan (skor çarpanlı tablo × İY|MS) pazarlar:
     (maç sonu pazarları, yarı pazarları, İY|MS tensörü [h1, a1, h2, a2], pazar kitabı, maç sonu skor tablosu).
 
@@ -508,6 +508,10 @@ def priced_goal_extensions(x12, ou25, division, params, joint_fh):
     çarpansız Kapanış tablosuna göre MS skoru, 5.5 Üst, 6+ gol, MS + KG ve kombine pazarların çoğunda daha iyi;
     1X2, 2.5 Üst ve KG iki tabloda aynıdır (çarpanlardan sonra bu üçüne geri oturtulur).
     x12 / ou25 / params imza uyumu için kalır.
+
+    ``joint_ms``: maç sonu pazarlarının ayrı skor çarpanlı ortak dağılımı (Yarı Motoru ``full_time`` tablosu).
+    Verilirse maç sonu pazarları ve skor tablosu ondan, yarı pazarları ``joint_fh``'den gelir; arşivde maç sonu
+    pazarları kendi çarpanıyla, yarılar kendi çarpanıyla en iyi sonucu veriyor.
     """
     from quantfoot.markets.market_book import build_market_book_from_joint, flatten_nesine_goals
 
@@ -516,8 +520,10 @@ def priced_goal_extensions(x12, ou25, division, params, joint_fh):
     book = build_market_book_from_joint(half_joint, division=division)
     flat = flatten_nesine_goals(book)
     half = {k: v for k, v in flat.items() if k.startswith(is_half)}
-    full = {k: v for k, v in flat.items() if not k.startswith(is_half)}
-    return full, half, half_joint, book, joint_fh.sum(axis=(2, 3))
+    full_flat = flat if joint_ms is None else flatten_nesine_goals(
+        build_market_book_from_joint(_half_joint_to_h1_h2(joint_ms), division=division))
+    full = {k: v for k, v in full_flat.items() if not k.startswith(is_half)}
+    return full, half, half_joint, book, (joint_fh if joint_ms is None else joint_ms).sum(axis=(2, 3))
 
 
 def st_yari(ctx: Ctx) -> str:
@@ -531,16 +537,17 @@ def st_yari(ctx: Ctx) -> str:
     for m in ctx.matches:
         try:
             grid = ym.score_grid(m.x12, m.ou25, params)
+            grid_ms = ym.score_grid(m.x12, m.ou25, params, full_time=True)
             joint_fh = ym.joint(grid, params.table(m.league))
             half = ym.half_markets(joint_fh)
         except ValueError as exc:
             m.notlar.append(f"Yarı Motoru: {exc}")
             continue
         m.yari = _result_only(half, m.ou25)
-        m.skorlar = score_predictions(grid, half, has_goal_price=m.ou25 is not None)
+        m.skorlar = score_predictions(grid_ms, half, has_goal_price=m.ou25 is not None)
         if m.ou25 is not None:
             extra_full, extra_half, j_h1, book, yari_grid = priced_goal_extensions(
-                m.x12, m.ou25, m.league, params, joint_fh,
+                m.x12, m.ou25, m.league, params, joint_fh, joint_ms=ym.joint(grid_ms, params.table(m.league)),
             )
             joint_map[m.key] = j_h1
             for k, v in extra_half.items():

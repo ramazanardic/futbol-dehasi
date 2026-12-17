@@ -69,16 +69,17 @@ def test_predictor_ht_ft_comes_from_yari_motoru():
         mk["first_half"]["1x2"]["home"], abs=1e-9)
 
 
-def test_kapanis_bridge_reads_every_market_from_one_factored_grid():
+def test_kapanis_bridge_reads_full_time_and_half_markets_from_their_factored_grids():
+    """Maç sonu alt/üst maç sonu çarpanlı tablodan, İY/MS yarı çarpanlı tablodan (Yarı Motoru ile aynı)."""
     out = kapanis_site.kapanis_site_forecast((1.62, 4.2, 5.4), 1.55, division="E0")
     prm = ym.load_params()
     p1x2 = devig_power_batch(np.array([[1.62, 4.2, 5.4]]))
     raw = score_grid_from_market(p1x2, np.array([kapanis_site.over25_probability(1.55)]))[0]
-    factored = ym.apply_score_factors(raw, prm.score_factors)
-    yari = ym.predict_from_grid(factored, division="E0", params=prm)
+    full = ym.predict_from_grid(ym.apply_score_factors(raw, prm.full_score_factors), division="E0", params=prm)
+    yari = ym.predict_from_grid(ym.apply_score_factors(raw, prm.score_factors), division="E0", params=prm)
     mk = out["markets"]
     for line in ("3.5", "4.5", "5.5"):
-        assert mk["over_under"][line]["over"] == pytest.approx(yari[f"{line} Üst"], abs=1e-6)
+        assert mk["over_under"][line]["over"] == pytest.approx(full[f"{line} Üst"], abs=1e-6)
     assert mk["ht_ft"]["2/1"] == pytest.approx(yari["İY/MS 2/1"], abs=1e-12)
 
 

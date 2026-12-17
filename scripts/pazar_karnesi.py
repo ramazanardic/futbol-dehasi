@@ -350,10 +350,20 @@ def xg_shifted_grids(priced: pd.DataFrame, grids: np.ndarray) -> tuple[np.ndarra
     return out, q, info
 
 
+def full_time_only(ev: np.ndarray) -> np.ndarray:
+    """Yalnız maç skoruna bağlı pazarlar (her MS hücresinde tüm geçerli İY skorları aynı sonucu verir)."""
+    v = ym._VALID
+    hit = np.where(v, ev, False)
+    any_hit = hit.any(axis=(-2, -1))
+    all_hit = (hit | ~v).all(axis=(-2, -1))
+    return ((~any_hit) | all_hit).all(axis=(1, 2))
+
+
 def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = False,
                 save: Path | None = None) -> tuple[dict, dict]:
     names, ev, groups = build_markets()
     evf = ev.astype(float)
+    ft = full_time_only(ev)
     df = load_archive()
     y_all = outcome_matrix(df, ev)
     priced, grids = yb.priced_grids(df)
@@ -370,12 +380,14 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = Fa
         m = (priced.season == season).to_numpy()
         te = priced[m]
         gc = ym.apply_score_factors(g_season[m], prm.score_factors)
+        gm = ym.apply_score_factors(g_season[m], prm.full_score_factors)  # maç sonu pazarlarının tablosu
         div = te.Division.to_numpy().astype(str)
         pred = np.zeros((len(te), len(names)))
         for lg in np.unique(div):
             i = np.where(div == lg)[0]
             cell = np.einsum("ehaxy,haxy->eha", evf, prm.table(lg))
             pred[i] = np.einsum("nha,eha->ne", gc[i], cell)
+            pred[np.ix_(i, ft)] = np.einsum("nha,eha->ne", gm[i], cell[ft])
         hist = ((df.season < season) & (df.season >= season - 3)).to_numpy()
         Q.append(naive_rates(y_all[hist], df.Division.to_numpy().astype(str)[hist], div))
         P.append(pred)
