@@ -72,19 +72,19 @@ def test_o19_atomic_write_thread_local_session_and_corrupt_cache(tmp_path):
             s.close()
 
 
-def test_o21_kadro_karar_combo_and_negation():
+def test_o21_kadro_karar_combo_and_negation_are_notes():
     from quantfoot.data.kadro_kontrol import kadro_karar
 
     res_home_gk = {"tm_absences": {"home": {"gk1_out": True, "source": "tm"}, "away": {"gk1_out": False, "source": "tm"}}}
     res_away_gk = {"tm_absences": {"home": {"gk1_out": False, "source": "tm"}, "away": {"gk1_out": True, "source": "tm"}}}
 
-    assert kadro_karar(res_home_gk, "MS 1 & 2.5 Üst")["karar"] == "veto"
+    assert kadro_karar(res_home_gk, "MS 1 & 2.5 Üst")["karar"] == "uyari"
     assert kadro_karar(res_away_gk, "MS 1 & 2.5 Üst")["karar"] == "uyari"
 
     assert kadro_karar(res_home_gk, "DEĞİL(MS 1)")["karar"] == "uyari"
-    assert kadro_karar(res_away_gk, "DEĞİL(MS 1)")["karar"] == "veto"
+    assert kadro_karar(res_away_gk, "DEĞİL(MS 1)")["karar"] == "uyari"
 
-    assert kadro_karar(res_home_gk, "DEĞİL(2.5 Üst)")["karar"] == "veto"
+    assert kadro_karar(res_home_gk, "DEĞİL(2.5 Üst)")["karar"] == "uyari"
     assert kadro_karar(res_home_gk, "DEĞİL(2.5 Alt)")["karar"] == "uyari"
 
 

@@ -42,7 +42,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.data.fixture_time` | 119 | üretim | Fixture clocks: source timezone is not the calendar used for user-facing days. |
 | `quantfoot.data.free_absences` | 575 | üretim | Ücretsiz ve izinli kaynaklardan sakat/cezalı ve kadro bilgisi. |
 | `quantfoot.data.iki_ayak` | 149 | üretim | Kupa / iki ayaklı eşleşme bağlamı (5 Ara, Ramazan onayı). |
-| `quantfoot.data.kadro_kontrol` | 289 | üretim | Maç öncesi sakat/kadro kontrolü: veto ve uyarı notu. |
+| `quantfoot.data.kadro_kontrol` | 289 | üretim | Maç öncesi sakat/kadro kontrolü: yalnız uyarı notu. |
 | `quantfoot.data.live_espn` | 554 | üretim | Live ESPN international + club fixture/odds fetcher and match history synchronizer. |
 | `quantfoot.data.livescore_pairs` | 179 | üretim | Reviewed provider spellings. Both clubs and exact kickoff must match. |
 | `quantfoot.data.loader` | 193 | üretim | Dataset fetching, caching, and hygiene for historical football matches and odds. |

@@ -92,7 +92,7 @@ def test_steam_rho_and_lineups_are_diagnostic():
     assert detect_steam_lag(0.50, 0.56, 1.92)["steam_lag_signal"] is True
     assert detect_steam_lag(0.50, 0.51, 1.92)["steam_lag_signal"] is False
     assert detect_steam_lag(0.80, 1.10, 1.92)["steam_lag_signal"] is False
-    assert -0.18 <= dynamic_rho(1.85, "Egypt Premier League") < dynamic_rho(3.35, "England U21") <= -0.04
+    assert -0.18 <= dynamic_rho(1.85) < dynamic_rho(3.35) <= -0.04
     lh, la = adjust_lambdas_for_lineup(1.40, 1.10, home_att_delta=-0.15, away_def_delta=0.05)
     assert lh < 1.4 and la == pytest.approx(1.10)
     lh, _ = adjust_lambdas_for_lineup(1.4, 1.1, home_att_delta=-5, max_shift=0.22)

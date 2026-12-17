@@ -231,20 +231,11 @@ def detect_steam_lag(sharp_open_prob: float, sharp_close_prob: float, book_odds:
             "steam_lag_signal": book_odds > 1.0 and delta >= min_steam_delta and MIN_EDGE <= edge < MAX_EDGE}
 
 
-_LOW = ("egypt", "mısır", "misir", "south africa", "güney afrika", "guney afrika", "algeria", "cezayir",
-        "uganda", "tunisia", "tunus", "morocco", "fas", "greece", "yunanistan", "argentina", "arjantin",
-        "ligue 2", "serie b")
-_HIGH = ("u21", "u23", "u20", "u19", "primavera", "development", "youth",
-         "eredivisie", "austria", "avusturya", "switzerland", "isviçre", "bundesliga")
-
-
-def dynamic_rho(total_lambda: float, league: str | None = None) -> float:
+def dynamic_rho(total_lambda: float) -> float:
     """Bounded scenario heuristic, not an estimated or production-fitted rho."""
     if not math.isfinite(total_lambda) or total_lambda <= 0:
         return -0.11
     rho = -0.11 + 0.045 * (total_lambda - 2.60) / 0.80
-    name = (league or "").casefold()
-    rho += -0.02 if any(s in name for s in _LOW) else 0.02 if any(s in name for s in _HIGH) else 0
     return max(-0.18, min(-0.04, rho))
 
 

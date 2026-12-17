@@ -37,7 +37,7 @@ MOTORLAR: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Yarı Motoru (İY, İY/MS değerli seçim)", ("yari_deger",)),
     ("Değer listesi (Nesine > keskin adil oran)", ("deger",)),
 )
-PAS_TURLERI = ("en_guvenli",)  # "en olası ≥1,25" tercih; raporda Pas, oynanmaz, motor başarısına sayılmaz
+PAS_TURLERI = ("en_guvenli",)  # "en olası" tercih; raporda Pas, oynanmaz, motor başarısına sayılmaz
 KARAR_N = 200   # kapanışı bilinen değerli seçim bundan azsa "karar için erken"
 Z = 1.96
 
@@ -340,7 +340,7 @@ def render(v: Mapping[str, Any], start: dt.datetime, end: dt.datetime, now: dt.d
     pas = [p for p in hafta_settled if p.get("tur") in PAS_TURLERI]
     lines += ["## Pas tercihleri (bu hafta, oynanmaz)", ""]
     lines.append(f"- Maç başına en olası seçenek (bilgi): {_satir_ozet(ozet(pas))}.")
-    lines.append("- Bunlar değer değil, değerli seçimi olmayan maçta 1,25 ve üstü en olası seçenek; raporda Pas "
+    lines.append("- Bunlar değer değil, değerli seçimi olmayan maçta en olası seçenek; raporda Pas "
                  "yazar. Nesine marjıyla alındığı için CLV'si doğal olarak eksidir; yukarıdaki motor ve değerli "
                  "seçim sayılarına girmez.")
     lines.append("")

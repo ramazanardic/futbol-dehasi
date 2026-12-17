@@ -145,4 +145,4 @@ Bilgisayarda araştırma başlatmaz, tahmin/tercih üretmez ve dosya commit etme
 İlk Motor için lig, takım, en az dört maç ve arşiv güncelliği; Kapanış için piyasa eşleşmesi
 ve ayrı sonuç/gol referansı durumları denetlenir. “Girdi hazır”, isabet veya onay değildir.
 Araştırma notları ayrı tutulur; yayımlanmamış veya doğrulanamayan alanlar doldurulmuş sayılmaz.
-Ortak skor arşiviyle bulunan kısmi örneklerden resmî lig tablosu ya da kadro vetosu çıkarılmaz.
+Ortak skor arşiviyle bulunan kısmi örneklerden resmî lig tablosu ya da kadro notu çıkarılmaz.
