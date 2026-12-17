@@ -85,3 +85,18 @@ def test_pair_uses_separately_frozen_closing_when_first_snapshot_is_much_older()
     assert scores['Kapanış']['n'] == 1 and scores['Kapanış']['isabet'] == 0
     p["kap_eszamanli"]["fetched_utc"] = "2026-12-11T17:36:00Z"
     assert comparison([j], {'fixture': p})['Kapanış']['n'] == 0
+
+
+def test_kucuk_orneklemde_ustunluk_etiketi_konmaz():
+    j, p = _paired_forecasts()
+    gap = comparison([j], {'fixture': p})['Pro']['kapanisa_gore']
+    assert gap['n'] == 1 and 'karar' not in gap
+    from quantfoot.evaluation.performans_paneli import MIN_CLAIM_N, paired_gap
+
+    few = paired_gap([-0.2] * 50 + [-0.1] * 50, list(range(100)))
+    assert few['karar'].startswith('örneklem küçük') and few['ust'] < 0
+    days = [i // 5 for i in range(MIN_CLAIM_N)]
+    better = paired_gap([-0.05 + 0.01 * (i % 3) for i in range(MIN_CLAIM_N)], days)
+    assert better['karar'].startswith('Pro daha iyi') and better['alt'] < better['fark'] < better['ust'] < 0
+    mixed = paired_gap([(-1) ** i * 0.3 for i in range(MIN_CLAIM_N)], days)
+    assert mixed['karar'].startswith('fark belirsiz') and mixed['alt'] < 0 < mixed['ust']
