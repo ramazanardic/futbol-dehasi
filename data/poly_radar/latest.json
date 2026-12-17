@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-17T21:30:22.506756+00:00",
+  "fetched_at": "2026-12-17T22:00:32.643174+00:00",
   "min_volume_24h": 5000.0,
-  "markets_count": 8,
+  "markets_count": 9,
   "kalshi_confirmed_count": 0,
   "kalshi_status": "tarandi",
   "alerts_count": 0,
@@ -15,9 +15,9 @@
       "outcome": "Yes",
       "market_family": "MS",
       "prob": 0.725,
-      "volume_24h": 20454.68,
-      "volume_total": 29182.58,
-      "liquidity": 119298.24,
+      "volume_24h": 20434.05,
+      "volume_total": 29209.24,
+      "liquidity": 117376.49,
       "fresh_ratio": 0.7,
       "is_fresh_money": true,
       "confidence": 56,
@@ -28,7 +28,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T19:30:00Z",
       "kickoff_utc": "2026-12-18T19:30:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/bun-bay-wer-2026-12-18"
     },
     {
@@ -41,7 +41,7 @@
       "prob": 0.125,
       "volume_24h": 17606.73,
       "volume_total": 60272.87,
-      "liquidity": 95214.55,
+      "liquidity": 93667.95,
       "fresh_ratio": 0.29,
       "is_fresh_money": false,
       "confidence": 55,
@@ -52,7 +52,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-20T16:30:00Z",
       "kickoff_utc": "2026-12-20T16:30:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/epl-ars-mun-2026-12-20"
     },
     {
@@ -65,7 +65,7 @@
       "prob": 0.235,
       "volume_24h": 15418.93,
       "volume_total": 16296.28,
-      "liquidity": 138564.18,
+      "liquidity": 138522.69,
       "fresh_ratio": 0.95,
       "is_fresh_money": true,
       "confidence": 54,
@@ -76,7 +76,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T19:45:00Z",
       "kickoff_utc": "2026-12-19T19:45:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/sea-rom-juv-2026-12-19"
     },
     {
@@ -89,10 +89,10 @@
       "prob": 0.265,
       "volume_24h": 15577.4,
       "volume_total": 15588.11,
-      "liquidity": 71800.88,
+      "liquidity": 77398.37,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
-      "confidence": 52,
+      "confidence": 53,
       "confidence_label": "Orta",
       "horizon": "MAC",
       "kalshi_confirmed": false,
@@ -100,7 +100,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T19:45:00Z",
       "kickoff_utc": "2026-12-19T19:45:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/sea-rom-juv-2026-12-19"
     },
     {
@@ -113,7 +113,7 @@
       "prob": 0.875,
       "volume_24h": 11935.57,
       "volume_total": 33944.92,
-      "liquidity": 133758.89,
+      "liquidity": 134915.83,
       "fresh_ratio": 0.35,
       "is_fresh_money": false,
       "confidence": 52,
@@ -124,7 +124,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T20:00:00Z",
       "kickoff_utc": "2026-12-19T20:00:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/lal-bar-rso-2026-12-19"
     },
     {
@@ -137,7 +137,7 @@
       "prob": 0.525,
       "volume_24h": 15267.43,
       "volume_total": 15307.02,
-      "liquidity": 41571.22,
+      "liquidity": 41571.0,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 50,
@@ -148,7 +148,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-19T17:30:00Z",
       "kickoff_utc": "2026-12-19T17:30:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/bun-lei-dor-2026-12-19-more-markets"
     },
     {
@@ -159,10 +159,10 @@
       "outcome": "Yes",
       "market_family": "MS",
       "prob": 0.465,
-      "volume_24h": 8497.05,
-      "volume_total": 10740.07,
-      "liquidity": 161531.41,
-      "fresh_ratio": 0.79,
+      "volume_24h": 8800.66,
+      "volume_total": 11045.43,
+      "liquidity": 160467.28,
+      "fresh_ratio": 0.8,
       "is_fresh_money": true,
       "confidence": 49,
       "confidence_label": "Dusuk",
@@ -172,7 +172,7 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-18T17:30:00Z",
       "kickoff_utc": "2026-12-18T17:30:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/sea-fro-laz-2026-12-18"
     },
     {
@@ -185,7 +185,7 @@
       "prob": 0.4,
       "volume_24h": 13463.28,
       "volume_total": 13463.28,
-      "liquidity": 12244.03,
+      "liquidity": 12286.92,
       "fresh_ratio": 1.0,
       "is_fresh_money": true,
       "confidence": 43,
@@ -196,8 +196,32 @@
       "kalshi_ticker": null,
       "end_date": "2026-12-20T14:30:00Z",
       "kickoff_utc": "2026-12-20T14:30:00+00:00",
-      "observed_utc": "2026-12-17T21:30:21.624472+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
       "url": "https://polymarket.com/event/bun-fre-stu-2026-12-20-more-markets"
+    },
+    {
+      "id": "7766486",
+      "event_title": "Woking FC vs. Eastleigh FC",
+      "question": "Will Woking FC vs. Eastleigh FC end in a draw?",
+      "short_label": "Draw (Woking FC vs. Eastleigh FC)",
+      "outcome": "Yes",
+      "market_family": "MS",
+      "prob": 0.47,
+      "volume_24h": 14270.97,
+      "volume_total": 14270.97,
+      "liquidity": 9611.89,
+      "fresh_ratio": 1.0,
+      "is_fresh_money": true,
+      "confidence": 42,
+      "confidence_label": "Dusuk",
+      "horizon": "MAC",
+      "kalshi_confirmed": false,
+      "kalshi_prob": null,
+      "kalshi_ticker": null,
+      "end_date": "2026-12-19T12:30:00Z",
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "observed_utc": "2026-12-17T22:00:31.823758+00:00",
+      "url": "https://polymarket.com/event/enl-wok-eas-2026-12-19"
     }
   ]
 }
