@@ -5,7 +5,7 @@ Makefile, `server.js`, terminal ve paket komutlarından başlayan içe aktarma g
 
 - **üretim**: zamanlanmış iş akışı ya da kullanıcı komutu bu modülü çalıştırır.
 - **araştırma betiği**: yalnız `scripts/` altındaki ölçüm/yeniden üretim betikleri kullanır.
-- **yalnız test/araştırma**: üretim yolunda yok; testler ve araştırma betikleri kullanır (Faz 3'te karar verilecek).
+- **yalnız test/araştırma**: üretim yolunda yok; testler ve araştırma betikleri kullanır (ölçülmüş katkısı olmayan atıl modeller 2026-12-17 temizliğinde silindi: club_half_dna, score_calibrator, balanced_residual, polymarket_alarm).
 
 Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe aktarma grafiği betiği (AST) ile
 `git ls-files` üzerinden; ölü (hiç içe aktarılmayan) `src` modülü sayısı **0**.
@@ -101,12 +101,11 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.evaluation.yuksek_oran_backtest` | 368 | yalnız test/araştırma | Yüksek oranlı pazarlar için sızıntısız ileri-yürüyen (walk-forward) geriye dönük test. |
 | `quantfoot.evaluation.zaman_kapisi` | 72 | üretim | Zaman kapısı: eğitim ve tahmin girdilerinde geleceğe bakma (look-ahead) sızıntısını otomatik durdurur. |
 
-## markets (26 modül)
+## markets (24 modül)
 
 | Modül | Satır | Rol | Açıklama |
 |---|---:|---|---|
 | `quantfoot.markets.bet_builder` | 228 | üretim | Same-game combinations (Bet Builder / Kombine) priced from one coherent model. |
-| `quantfoot.markets.club_half_dna` | 184 | yalnız test/araştırma | Kulüp bazlı 1. yarı / 2. yarı temposu ve geri dönüş DNA katsayıları (Empirical Bayes). |
 | `quantfoot.markets.corners_cards` | 322 | üretim | Corner and card markets with team ratings calibrated on `data/matches.csv`. |
 | `quantfoot.markets.devig` | 184 | üretim | Bookmaker overround removal (devigging) solvers. |
 | `quantfoot.markets.gfi_priors` | 315 | üretim | GLOBAL FOOTBALL INTELLIGENCE türetilmiş öncülleri (data/gfi/*.csv, scripts/gfi_turet.py). |
@@ -116,7 +115,8 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.ilk11_guncelleme` | 347 | üretim | Kesin ilk 11 açıklanınca Kapanış ve Yarı Motoru tahminlerini güncelleme. |
 | `quantfoot.markets.kadro_haber` | 153 | üretim | Eksik oyuncunun fiyata etkisi: ilk 11 güncellemesinin kullandığı hesaplar. |
 | `quantfoot.markets.kalshi_client` ⓟ | 231 | üretim | Kalshi ücretsiz açık REST API istemcisi ve Polymarket çapraz doğrulama. |
-| `quantfoot.markets.korner_kart_piyasa` | 321 | üretim | Piyasa bilgili korner ve kart modeli. |
+| `quantfoot.markets.hakem_kart` | 159 | üretim | Hakem kart çarpanı: sızıntısız hakem tablosu ve `fixtures.csv` hakem ataması. |
+| `quantfoot.markets.korner_kart_piyasa` | 326 | üretim | Piyasa bilgili korner ve kart modeli. |
 | `quantfoot.markets.league_halves` | 167 | üretim | League first-half goal share from data/lig_yari_oranlari.csv (scripts/gfi_yari_oranlari.py). |
 | `quantfoot.markets.market_book` | 227 | üretim | One call that prices all 20 market families for a match. |
 | `quantfoot.markets.nesine_deger` | 545 | üretim | Nesine oranlarını keskin piyasanın (Pinnacle / borsa) marjsız adil olasılığıyla karşılaştırır. |
@@ -125,18 +125,15 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.oran_kaymasi` | 202 | üretim | Erken oran → kapanış oranı kaymasını tahmin eder ve erken giriş sinyali verir. |
 | `quantfoot.markets.player_markets` | 163 | üretim | Goalscorer and player-prop markets (golcü, asist, şut, isabetli şut, pas, kart). |
 | `quantfoot.markets.poly_para_akisi` ⓟ | 748 | üretim | Nesine'den tamamen bağımsız Polymarket + Kalshi Maç Pazarları Para Akışı Radarı (v2). |
-| `quantfoot.markets.polymarket_alarm` ⓟ | 238 | yalnız test/araştırma | Bağımsız Polymarket Maç Önü + Canlı Para Akışı / Steam Alarm Motoru. |
 | `quantfoot.markets.pricing` | 221 | üretim | Unified bivariate score-matrix pricing, Skellam goal-difference distribution, and AH settlement. |
-| `quantfoot.markets.score_calibrator` | 175 | yalnız test/araştırma | Multinomial Skor Kalibrasyonu & Akıllı Çoklu-Skor Örtme (Score Dutching). |
 | `quantfoot.markets.selection_policy` | 52 | üretim | Common selection thresholds; these never alter a motor's probabilities. |
 | `quantfoot.markets.tail_goals` | 676 | üretim | Overdispersed bivariate tail-goal pricing for high-total (5.5+ / 6+ goals) research. |
 | `quantfoot.markets.yuksek_oran_modeli` | 481 | üretim | Yüksek oranlı pazarlar için yarı-bazlı skor modeli (analiz katmanı, banko kupona GİRMEZ). |
 
-## models (23 modül)
+## models (22 modül)
 
 | Modül | Satır | Rol | Açıklama |
 |---|---:|---|---|
-| `quantfoot.models.balanced_residual` | 234 | yalnız test/araştırma | Dengeli / yüksek oranlı 1X2 maçları için piyasa-artık (Market-Residual) LightGBM modeli. |
 | `quantfoot.models.bivariate_poisson` | 414 | üretim | Bivariate Poisson & Diagonal-Inflated Football Goal Model (Karlis & Ntzoufras 2003). |
 | `quantfoot.models.consensus_engine` | 287 | üretim | Source-weighted price diagnostics, causal log-pool and model-risk diagnostics. |
 | `quantfoot.models.dixon_coles` | 272 | üretim | Vectorized Time-Decayed Dixon-Coles (1997) model with optional xG-blended likelihood. |
@@ -178,6 +175,6 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 Belgelerde ve raporlarda yeniden üretim komutu olarak anılan araştırma betikleridir; hiçbiri
 üretim tahminini değiştirmez:
 
-`scripts.arsiv_2020_tamamla`, `scripts.arsiv_2526_2627_tamamla`, `scripts.arsiv_derin_tamamla`, `scripts.arsiv_ek_kaynak`, `scripts.arsiv_espn_ligler`, `scripts.arsiv_guncelle`, `scripts.arsiv_kapsam_denetimi`, `scripts.arsiv_kur`, `scripts.arsiv_ozet`, `scripts.arsiv_wiki_tara`, `scripts.arsiv_yari_oranlari`, `scripts.backtest_htft`, `scripts.backtest_score_archive`, `scripts.espn_detay_tara`, `scripts.espn_devre_teyit`, `scripts.espn_lig_tara`, `scripts.evaluate_corner_card_models`, `scripts.fit_advanced_models`, `scripts.form_turet`, `scripts.gfi_turet`, `scripts.gfi_yari_oranlari`, `scripts.ilk11_guncelleme_dogrulama`, `scripts.ilk11_piyasa_testi`, `scripts.kapanis_motoru_backtest`, `scripts.kapanis_tahmin`, `scripts.model_piyasa_karsilastirma`, `scripts.motor_denetimi`, `scripts.nesine_deger`, `scripts.nesine_deger_backtest`, `scripts.nesine_geriye_doldur`, `scripts.oran_kaydi`, `scripts.oran_kaymasi`, `scripts.pazar_kapsami_denetimi`, `scripts.polymarket_alarm`, `scripts.polymarket_takip`, `scripts.skor_tahmin_olcum`, `scripts.takim_karantina`, `scripts.tam_analiz`, `scripts.xg_etki_olcum`, `scripts.yari_tahmin`
+`scripts.arsiv_2020_tamamla`, `scripts.arsiv_2526_2627_tamamla`, `scripts.arsiv_derin_tamamla`, `scripts.arsiv_ek_kaynak`, `scripts.arsiv_espn_ligler`, `scripts.arsiv_guncelle`, `scripts.arsiv_kapsam_denetimi`, `scripts.arsiv_kur`, `scripts.arsiv_ozet`, `scripts.arsiv_wiki_tara`, `scripts.arsiv_yari_oranlari`, `scripts.backtest_htft`, `scripts.backtest_score_archive`, `scripts.espn_detay_tara`, `scripts.espn_devre_teyit`, `scripts.espn_lig_tara`, `scripts.evaluate_corner_card_models`, `scripts.form_turet`, `scripts.gfi_turet`, `scripts.gfi_yari_oranlari`, `scripts.ilk11_guncelleme_dogrulama`, `scripts.ilk11_piyasa_testi`, `scripts.kapanis_motoru_backtest`, `scripts.kapanis_tahmin`, `scripts.model_piyasa_karsilastirma`, `scripts.motor_denetimi`, `scripts.nesine_deger`, `scripts.nesine_deger_backtest`, `scripts.nesine_geriye_doldur`, `scripts.oran_kaydi`, `scripts.oran_kaymasi`, `scripts.pazar_kapsami_denetimi`, `scripts.polymarket_takip`, `scripts.skor_tahmin_olcum`, `scripts.takim_karantina`, `scripts.tam_analiz`, `scripts.xg_etki_olcum`, `scripts.yari_tahmin`
 
 Toplam `src` satırı: 38996.

@@ -28,7 +28,6 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 
 - `fetch_global_odds.py`: keskin global fiyatlar → `data/global_odds/latest/` (`global-odds` işi).
 - `polymarket_takip.py`: maç önü Polymarket fiyatlarını listeler; `--steam` ve `--oi` ile fiyat hareketi ve açık pozisyonu sorgular. `--kaydet` isteğe bağlı gölge kayıt oluşturur; emir vermez.
-- `polymarket_alarm.py`: bağımsız Polymarket para akışı alarmı. `--tek --dry-run` ile Telegram göndermeden tek tur denenebilir.
 - `poly_kor.py` — Polymarket fiyatı ve işlem akışının maç önü karşılaştırması; yalnız araştırma, canlı seçimleri değiştirmez.
 - `poly_motivasyon.py`: Polymarket uzun vade piyasalarından (şampiyonluk, ilk 4, küme düşme, tur atlama) takım motivasyon skoru, `skor = max 4·p·(1−p)` → `data/poly_radar/motivasyon.json` (`poly-para-akisi` işinde 6 saatte bir; olasılığa karışmaz).
 - `poly_para_akisi.py`: Polymarket fiyat/hacim izleme ve koşullu Kalshi karşılaştırması. Çift borsa etiketi yalnız aynı tekil pazar ve doğrulanabilir ortak başlama saatiyle verilir. CLV yalnız maç öncesi son 15 dakikada gözlenen fiyatı kullanır; eksik fiyat sonuç sayılmaz. `--kuru` dosya yazmaz, Telegram göndermez; işlem emri yoktur.
@@ -55,6 +54,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `kapanis_motoru_backtest.py`: Kapanış Motoru ileri-yürüyen ölçümü (`reports/research/kapanis_motoru.md`).
 - `beraberlik_devre_testi.py` MS X kalibrasyonu ve devre skoruyla ikinci yarı tahminini önceki sezonlarla sınar. 2026/27 borsa testi için `--borsa-2627` kullanılır.
 - `yari_motoru_backtest.py`: Yarı Motoru ölçümü ve canlı parametre dosyası (`reports/research/yari_motoru.md`).
+- `yuksek_oran_kalibre.py`: İlk Motor İY/MS tohumunun parametre dosyasını (`data/calibration/yuksek_oran_kalibrasyon.json`) sızıntısız walk-forward ölçümle yeniden kurar; `--yayimla` yalnız testte piyasa türevini geçerse yazar → `reports/research/yuksek_oran_kalibre.md`.
 - `nesine_deger_backtest.py`: Nesine–Pinnacle değer mantığının arşivde vekil ölçümü (`reports/research/nesine_deger.md`).
 - `oran_kaymasi.py`: oran kayması modeli; ölçüm ve canlı model dosyaları (`reports/research/oran_kaymasi.md`).
 - `korner_kart_olcum.py`: piyasa bilgili korner/kart modeli; ölçüm ve canlı model dosyaları.
@@ -71,13 +71,15 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `ozellik_ablasyon.py`: özellik katmanlarının walk-forward LightGBM ile örneklem dışı katkısı ve favori yanılgısı tablosu → `reports/research/ozellik_ablasyon.md`.
 - `faz7_dogrulama.py`: Faz 6 motoru (DC + LightGBM + piyasa stacking, ortak matris pazarları, güven kademesi, korner NB) için walk-forward öncesi/sonrası doğrulama; log-loss, Brier, ECE, kademe isabeti, CLV, ROI, düşüş, lig kırılımı → `reports/research/faz7_dogrulama.md`.
 - `faz6_golge.py`: Faz 6 fiyatsız maç motoru (DC + LightGBM stacking) canlı gölge kaydı. `--adim hazirla` günlük model paketini `.cache/faz6/` altına yazar (faz6-golge iş akışı, actions/cache); `kaydet` başlamamış ve pro kaydı olan maçları `faz6_golge.jsonl`ye ekler; `ozet` → `reports/ileri_kayit/FAZ6_GOLGE.md` (DC, DC+GBM, İlk Motor, Kapanış aynı maçlarda). Deney motorudur, seçim üretmez.
+- `gbm_kiyas.py`: Faz 6 tablo modeli seçimi; LightGBM, XGBoost ve CatBoost aynı walk-forward düzeninde, tek başına ve DC ile stacking → `reports/research/gbm_kiyas.md` (XGBoost/CatBoost ayrıca kurulur, üretim bağımlılığı değildir).
+- `hava_hakem_olcum.py`: hakem (football-data `Referee`) ve hava (Open-Meteo arşivi) bilgisinin kart, gol ve korner tahminine katkısı; sızıntısız sezon bazlı walk-forward → `reports/research/hava_hakem_olcum.md`.
+- `hakem_kart_tablo.py`: hakem kart tablosu ve çarpan katsayısı; üretim kart modelinin beklentisi üzerine sızıntısız Poisson ölçümü, yalnız t ≤ −2 ise katsayı yayımlanır → `data/calibration/hakem_kart.json`, `reports/research/hakem_kart.md`.
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 - `pazar_kapsami_denetimi.py`: 20 bahis ailesi için `data/nesine_kayit` ve `MarketBook` sistem geneli pazar kapsamı denetimi (`docs/PAZAR_KAPSAMI_20_AILE.md`).
 
 ## 5. Kalibrasyon ve türetilmiş tablo üretenler (`data/` altına yazar)
 
-- `fit_advanced_models.py`: 5 ileri algoritmanın kalibrasyon dosyaları.
 - `form_turet.py`: 120 günlük takım formu taslağı.
 - `gfi_turet.py`: GFI dışa aktarımından küçük tablolar.
 - `gfi_yari_oranlari.py`: GFI arşivinden lig yarı oranları.

@@ -369,7 +369,8 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
                 if wide_half or wide_full:
                     broad = broad_forecasts(prices["x12"], prices["ou25"], league, wide_full, wide_half)
                     if stat_forecast is not None and league:
-                        context = stat_forecast(rec["home"], rec["away"], league, prices["x12"], prices["ou25"])
+                        context = stat_forecast(rec["home"], rec["away"], league, prices["x12"], prices["ou25"],
+                                                tarih=IK.utc(rec["kickoff_utc"]).date())
                         if context:
                             broad["Korner/Kart"] = context
                     new_broad.append({

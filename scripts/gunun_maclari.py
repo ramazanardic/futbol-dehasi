@@ -145,6 +145,7 @@ class Match:
     kapanis_yerel_pazarlar: list[str] = field(default_factory=list)
     yari: dict[str, float] = field(default_factory=dict)
     korner_kart: dict[str, float] = field(default_factory=dict)
+    korner_kart_hakem: dict[str, Any] = field(default_factory=dict)
     pazar_kitabi: dict[str, Any] = field(default_factory=dict)
     oran_kaymasi: dict[str, Any] = field(default_factory=dict)
     eksikler: dict[str, Any] = field(default_factory=dict)
@@ -773,6 +774,9 @@ def st_korner_kart(ctx: Ctx) -> str:
             if tc:
                 teams_by_country.setdefault(tc, {})[team] = val
     model = kk.load()
+    from quantfoot.markets import hakem_kart as HK
+
+    hakem_tablo = HK.yukle(once=ctx.day)
     joint_map = ctx.extra.get("joint_by_key") or {}
     n, unknown = 0, 0
     for m in ctx.matches:
@@ -801,8 +805,12 @@ def st_korner_kart(ctx: Ctx) -> str:
             continue
         div = m.league or last_div.get(h)
         row = kk.live_row(state, h, a, div, m.x12, m.ou25)
-        probs = model.line_probs(row).iloc[0].to_dict()
+        hakem = HK.fikstur_hakemi(div, h, ctx.day) if hakem_tablo else ""
+        carpan = HK.carpan(hakem_tablo, div, hakem) if hakem else 1.0
+        probs = model.line_probs(row, kart_carpani=carpan).iloc[0].to_dict()
         m.korner_kart = {k: float(v) for k, v in probs.items()}
+        if hakem:
+            m.korner_kart_hakem = {"hakem": hakem, "kart_carpani": round(carpan, 3)}
         if m.key in joint_map:
             book = build_market_book_from_joint(joint_map[m.key], division=m.league,
                                                 calibrated_corner_card=m.korner_kart)
@@ -1558,6 +1566,9 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
             markets = _market_row(m.korner_kart, KORNER_SHOW)
             details = " · ".join(x for x in (expected, markets) if x)
             lines.append(f"- Korner/kart (Model tahmini): {details or 'ayrıntı yok'}")
+            if m.korner_kart_hakem:
+                hk = m.korner_kart_hakem
+                lines.append(f"- Hakem: {hk['hakem']} (kart çarpanı ×{hk['kart_carpani']:.2f}, Model tahmini)")
         if m.oran_kaymasi:
             sig = ", ".join(f"{k}: {v['sinyal']}" for k, v in m.oran_kaymasi.items() if v["sinyal"] != "nötr")
             lines.append(f"- Oran kayması: {sig or 'belirgin sinyal yok'}")

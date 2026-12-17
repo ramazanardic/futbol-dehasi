@@ -1,173 +1,173 @@
 {
  "MS": {
-  "n_test": 22494,
+  "n_test": 22490,
   "sonuclar": {
    "MS 1": {
-    "r2": 0.0054,
-    "korelasyon": 0.1,
+    "r2": 0.0019,
+    "korelasyon": 0.091,
     "gercek_kayma_erken_al": [
      0.0109,
-     0.0036
+     0.0038
     ],
     "gercek_kayma_bekle": [
-     -0.0239,
-     0.0046
+     -0.0234,
+     0.0044
     ],
     "gercek_kayma_hepsi": [
-     -0.0051,
+     -0.0052,
      0.002
     ],
-    "n_erken_al": 7553,
-    "n_bekle": 5048,
+    "n_erken_al": 6397,
+    "n_bekle": 5503,
     "log_oran_kazanci_hep_erken": [
      -0.012,
      0.0011
     ],
     "log_oran_kazanci_kural": [
-     -0.0063,
+     -0.0059,
      0.0009
     ],
     "deger_clv_erken_al": [
-     0.0333,
-     0.0124
+     0.0362,
+     0.0136
     ],
     "deger_clv_diger": [
-     0.0257,
-     0.0076
+     0.0256,
+     0.0074
     ],
-    "n_deger_erken_al": 235,
-    "n_deger_diger": 867
+    "n_deger_erken_al": 186,
+    "n_deger_diger": 916
    },
    "MS X": {
-    "r2": 0.0061,
-    "korelasyon": 0.216,
+    "r2": 0.0099,
+    "korelasyon": 0.215,
     "gercek_kayma_erken_al": [
-     0.0359,
-     0.0024
+     0.0361,
+     0.0025
     ],
     "gercek_kayma_bekle": [
-     -0.0078,
+     -0.008,
      0.0022
     ],
     "gercek_kayma_hepsi": [
      0.0147,
      0.0011
     ],
-    "n_erken_al": 5385,
-    "n_bekle": 6482,
+    "n_erken_al": 5362,
+    "n_bekle": 6393,
     "log_oran_kazanci_hep_erken": [
      0.0011,
      0.0008
     ],
     "log_oran_kazanci_kural": [
-     0.005,
+     0.0049,
      0.0006
     ],
     "deger_clv_erken_al": [
-     0.0387,
-     0.031
+     0.0449,
+     0.0352
     ],
     "deger_clv_diger": [
-     0.0307,
+     0.0306,
      0.0028
     ],
     "n_deger_erken_al": 12,
     "n_deger_diger": 1482
    },
    "MS 2": {
-    "r2": -0.0007,
-    "korelasyon": 0.105,
+    "r2": -0.005,
+    "korelasyon": 0.093,
     "gercek_kayma_erken_al": [
-     0.0008,
-     0.0048
+     -0.0016,
+     0.0047
     ],
     "gercek_kayma_bekle": [
-     -0.0363,
-     0.0039
+     -0.0359,
+     0.004
     ],
     "gercek_kayma_hepsi": [
      -0.0187,
      0.0021
     ],
-    "n_erken_al": 4787,
-    "n_bekle": 7392,
+    "n_erken_al": 5058,
+    "n_bekle": 6615,
     "log_oran_kazanci_hep_erken": [
      -0.0244,
      0.0014
     ],
     "log_oran_kazanci_kural": [
-     -0.0105,
+     -0.0123,
      0.0011
     ],
     "deger_clv_erken_al": [
-     0.0194,
-     0.0193
+     0.0239,
+     0.0214
     ],
     "deger_clv_diger": [
-     0.0122,
-     0.0094
+     0.0117,
+     0.0093
     ],
-    "n_deger_erken_al": 127,
-    "n_deger_diger": 1038
+    "n_deger_erken_al": 114,
+    "n_deger_diger": 1050
    }
   }
  },
  "2,5": {
-  "n_test": 22425,
+  "n_test": 22421,
   "sonuclar": {
    "2,5 Üst": {
-    "r2": 0.0302,
-    "korelasyon": 0.188,
+    "r2": 0.0249,
+    "korelasyon": 0.181,
     "gercek_kayma_erken_al": [
-     0.0201,
-     0.0033
+     0.0192,
+     0.0032
     ],
     "gercek_kayma_bekle": [
-     -0.03,
+     -0.0254,
      0.0029
     ],
     "gercek_kayma_hepsi": [
      -0.0086,
      0.0016
     ],
-    "n_erken_al": 6736,
-    "n_bekle": 6111,
+    "n_erken_al": 6944,
+    "n_bekle": 5943,
     "log_oran_kazanci_hep_erken": [
      -0.0112,
      0.0007
     ],
     "log_oran_kazanci_kural": [
-     -0.005,
+     -0.0055,
      0.0006
     ],
     "deger_clv_erken_al": [
-     0.0361,
-     0.0139
+     0.034,
+     0.0136
     ],
     "deger_clv_diger": [
-     0.0115,
-     0.0095
+     0.0137,
+     0.0099
     ],
-    "n_deger_erken_al": 116,
-    "n_deger_diger": 175
+    "n_deger_erken_al": 109,
+    "n_deger_diger": 182
    },
    "2,5 Alt": {
-    "r2": 0.0302,
-    "korelasyon": 0.188,
+    "r2": 0.0249,
+    "korelasyon": 0.181,
     "gercek_kayma_erken_al": [
-     0.03,
+     0.0254,
      0.0029
     ],
     "gercek_kayma_bekle": [
-     -0.0201,
-     0.0033
+     -0.0192,
+     0.0032
     ],
     "gercek_kayma_hepsi": [
      0.0086,
      0.0016
     ],
-    "n_erken_al": 6111,
-    "n_bekle": 6736,
+    "n_erken_al": 5943,
+    "n_bekle": 6944,
     "log_oran_kazanci_hep_erken": [
      -0.0029,
      0.0008
@@ -177,15 +177,15 @@
      0.0006
     ],
     "deger_clv_erken_al": [
-     0.0408,
-     0.0194
+     0.0291,
+     0.0165
     ],
     "deger_clv_diger": [
-     0.0282,
-     0.0088
+     0.0309,
+     0.0091
     ],
-    "n_deger_erken_al": 74,
-    "n_deger_diger": 322
+    "n_deger_erken_al": 68,
+    "n_deger_diger": 328
    }
   }
  }
