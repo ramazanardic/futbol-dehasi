@@ -9,8 +9,10 @@ A. Arşiv, sızıntısız ileri-yürüyen (2020/21 ve sonrası, Pinnacle 1X2 + 2
    skor tablosu × İY|MS tablosu ile tüm tam maç ve yarı pazarları. Her pazarda:
    log-loss, Brier, saf tahmine (o ligin son 3 sezon frekansı) göre beceri, AUC (ayırt edicilik), ECE, en olası
    seçimin isabeti; geri dönüş hücrelerinde tahmin dilimlerine göre gerçek oran.
-   Fiyat: football-data'nın PS* sütunu (toplandığı anda Pinnacle; kapanış değil).
-B. Arşivde getiri: aynı maçlarda Bet365 ve piyasanın en yüksek oranı ile MS ve 2.5 Alt/Üst (arşivde başka pazar
+   Fiyat: football-data'nın PS* sütunu (toplandığı anda Pinnacle; kapanış değil). football-data Ekim 2025'ten
+   sonra Pinnacle toplamıyor; Pinnacle'ı eksik maçlarda arşivin genel oranı (Bet365, 2026 yazından sonra eklenen
+   satırlarda piyasa ortalaması) kullanılır ve kaynağa göre ayrıca raporlanır.
+B. Arşivde getiri (yalnız Pinnacle fiyatlı maçlar): aynı maçlarda Bet365 ve piyasanın en yüksek oranı ile MS ve 2.5 Alt/Üst (arşivde başka pazar
    oranı yok). Motor olasılığı × oran − 1 eşiği geçen en iyi seçim; kapanış değeri (Pinnacle kapanışına göre).
 C. İleri kayıt, Nesine oranları: maç başlamadan önce kaydedilen son Nesine oranı ve aynı kayıttaki motor
    olasılığı (`data/ileri_kayit/*/nesine.jsonl`) ile doğrulanmış sonuçlar (`sonuclar.jsonl`). Her Nesine pazarı
@@ -218,7 +220,30 @@ def load_archive() -> pd.DataFrame:
     for c in ft + ht:
         df[c] = df[c].astype(int)
     df["season"] = df.MatchDate.dt.year - (df.MatchDate.dt.month < 7)
+    df = fill_missing_prices(df)
     return df.sort_values("MatchDate").reset_index(drop=True)
+
+
+PS_COLS = ["PSHome", "PSDraw", "PSAway", "PSOver25", "PSUnder25"]
+YEDEK_COLS = ["OddHome", "OddDraw", "OddAway", "Over25", "Under25"]
+
+
+def fill_missing_prices(df: pd.DataFrame) -> pd.DataFrame:
+    """Pinnacle fiyatı eksik maçlara arşivin genel oranını (Bet365, 2026 yazından sonra eklenen satırlarda piyasa
+    ortalaması) koyar; ``fiyat`` sütunu kaynağı söyler. football-data Ekim 2025'ten sonra Pinnacle toplamıyor,
+    bu yüzden ölçüm Ocak 2026'da kesiliyordu. İki fiyat 2025/26'da aynı maçlarda neredeyse aynı isabette (MS
+    log-loss 1,0100 / 1,0103, 2.5 0,6820 / 0,6822). Satırda beş Pinnacle fiyatı tam değilse beşi birden yedekten
+    gelir, kaynaklar tek satırda karışmaz. Geçersiz (≤ 1) oran yok sayılır."""
+    df = df.copy()
+    ps = df[PS_COLS].apply(pd.to_numeric, errors="coerce")
+    yedek = df[YEDEK_COLS].apply(pd.to_numeric, errors="coerce")
+    ps_tam = (ps > 1).all(axis=1)
+    yedek_tam = (yedek > 1).all(axis=1)
+    doldur = ~ps_tam & yedek_tam
+    df[PS_COLS] = ps.where(ps_tam, np.nan)
+    df.loc[doldur, PS_COLS] = yedek.loc[doldur].to_numpy()
+    df["fiyat"] = np.where(ps_tam, "Pinnacle", np.where(doldur, "Yedek", "Yok"))
+    return df
 
 
 def outcome_matrix(d: pd.DataFrame, ev: np.ndarray) -> np.ndarray:
@@ -325,7 +350,20 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dic
     seas = te.season.to_numpy()
     rep["sezon_sapma"] = {n: {f"{int(z)}/{int(z) + 1 - 2000:02d}": round(float((P[seas == z, col[n]] - Y[seas == z, col[n]]).mean()), 4)
                               for z in np.unique(seas)} for n in SEASON_WATCH}
-    roi = archive_roi(te, P[:, [col["MS 1"], col["MS X"], col["MS 2"]]], P[:, col["2.5 Üst"]])
+    src = te.fiyat.to_numpy()
+    rep["fiyat_kaynagi"] = {f"{int(z)}/{int(z) + 1 - 2000:02d}": {k: int(((seas == z) & (src == k)).sum())
+                                                                  for k in ("Pinnacle", "Yedek")} for z in np.unique(seas)}
+    rep["kaynaga_gore"] = {}
+    for k in ("Pinnacle", "Yedek"):
+        m = src == k
+        if m.any():
+            rep["kaynaga_gore"][k] = {g: group_metrics(P[m][:, ix], Y[m][:, ix], Q[m][:, ix])
+                                      for g in ("MS", "İY", "İY/MS", "MS skoru")
+                                      for ix in [[col[n] for n in groups[g]]]}
+    # Getiri yalnız Pinnacle fiyatlı maçlarda: yedek fiyatlı maçta motor zaten bahis oranının kendisine oturuyor
+    pin = src == "Pinnacle"
+    roi = archive_roi(te[pin].reset_index(drop=True), P[pin][:, [col["MS 1"], col["MS X"], col["MS 2"]]],
+                      P[pin, col["2.5 Üst"]])
     return rep, roi
 
 
@@ -535,6 +573,17 @@ def render(arch: dict | None, roi: dict | None, fwd: dict) -> str:
             L.append(f"| {g} | {r['n']:,} | {r['log_loss']:.4f} | {r['log_loss_saf']:.4f} | {_ci(r['fark_saf'])} | "
                      f"{r['brier_beceri']:+.3f} | {_pct(r['en_olasi_isabet'])} | {_pct(r['en_olasi_isabet_saf'])} | "
                      f"{_pct(r['ilk3_isabet'])} |")
+        if fk := arch.get("fiyat_kaynagi"):
+            L += ["", "### Fiyat kaynağı", "",
+                  "football-data Ekim 2025'ten sonra Pinnacle toplamıyor. Pinnacle'ı eksik maçlarda arşivin genel "
+                  "oranı (Bet365; 2026 yazından sonra eklenen satırlarda piyasa ortalaması) kullanıldı.", "",
+                  "| Sezon | Pinnacle | Yedek fiyat |", "|---|---:|---:|"]
+            L += [f"| {z} | {v['Pinnacle']:,} | {v['Yedek']:,} |" for z, v in fk.items()]
+            L += ["", "| Kaynak | " + " | ".join(f"{g} log-loss (saf)" for g in next(iter(arch["kaynaga_gore"].values())))
+                  + " |", "|---|" + "---:|" * len(next(iter(arch["kaynaga_gore"].values())))]
+            for k, gs in arch["kaynaga_gore"].items():
+                L.append(f"| {k} ({next(iter(gs.values()))['n']:,} maç) | "
+                         + " | ".join(f"{r['log_loss']:.4f} ({r['log_loss_saf']:.4f})" for r in gs.values()) + " |")
         L += ["", "### Tek tek pazarlar (evet/hayır)", "",
               "| Pazar | Gerçek | Tahmin | Sapma (puan) [%95] | Beceri | AUC | ECE | İsabet (≥%50 tarafı) | Saf isabet | Üst %10 gerçek | Kaldıraç |",
               "|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
@@ -561,7 +610,8 @@ def render(arch: dict | None, roi: dict | None, fwd: dict) -> str:
         L.append("")
     if roi:
         L += ["## B. Arşivde getiri (MS ve 2.5 Alt/Üst)", "",
-              "Arşivde yalnız bu iki pazarın oranı var. Motor olasılığı (Pinnacle'a oturtulmuş) × oran − 1 eşiği geçen "
+              "Arşivde yalnız bu iki pazarın oranı var ve yalnız Pinnacle fiyatlı maçlar sayılır (yedek fiyatlı maçta "
+              "motor bahis oranının kendisine oturur). Motor olasılığı (Pinnacle'a oturtulmuş) × oran − 1 eşiği geçen "
               "maç başına en iyi seçim, 1 birim. Kapanış değeri (CLV): alınan oran × marjsız Pinnacle kapanış "
               "olasılığı − 1. \"En yüksek\" piyasadaki en iyi oran; gerçekte her seferinde alınamaz.", "",
               "| Büro / pazar / eşik | Bahis | İsabet | Ort. oran | ROI | ROI %95 aralık | CLV |",
