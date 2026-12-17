@@ -285,9 +285,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.komut == "cek":
         cek(a.lig, a.cikti, a.baslangic, a.bitis, a.bekle)
-    else:
-        birlestir(a.parcalar, a.hedef)
-    return 0
+        return 0
+    return 0 if birlestir(a.parcalar, a.hedef)["mac"] else 1
 
 
 if __name__ == "__main__":
