@@ -1123,3 +1123,15 @@ def test_new_half_and_goal_range_groups_are_stored_and_scored():
     kept = IK.slim(yari, IK.YARI_KEYS)
     assert all(k in kept for k in IK.YARI_KEYS)
     assert sum(kept[k] for k in IK.GOAL_RANGE_KEYS) == pytest.approx(1.0, abs=1e-3)
+
+
+def test_defter_tek_klasor_duzenini_zorlar(tmp_path):
+    led = IK.Ledger(tmp_path)
+    row = {"id": "a", "kickoff_utc": "2026-12-11T17:00:00+00:00"}
+    with pytest.raises(ValueError):
+        led.append("sonuclar", [row, {**row, "id": "b"}], month_of=lambda r: "2026-12" if r["id"] == "a" else "2026-12-11")
+    assert not list(tmp_path.rglob("*.jsonl"))  # karışık partide hiçbir satır yazılmaz
+    assert led.append("sonuclar", [row]) == 1 and (tmp_path / "2026-12" / "sonuclar.jsonl").exists()
+    assert led.append("kor_pazar", [row], month_of=lambda r: "2026-12-11") == 1
+    with pytest.raises(ValueError):
+        led.append("kor_pazar", [row], month_of=lambda r: "../disari")
