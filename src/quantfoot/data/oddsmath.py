@@ -301,7 +301,7 @@ def _team_sim(a: str, b: str) -> float:
         return 0.0
     if "bristol" in ra & rb and (("city" in ra and "rovers" in rb) or ("rovers" in ra and "city" in rb)):
         return 0.0
-    if "sheffield" in ra & rb and (("wednesday" in ra) != ("wednesday" in rb)):
+    if "sheffield" in ra & rb and (bool(ra & {"wednesday", "weds", "wed"}) != bool(rb & {"wednesday", "weds", "wed"})):
         return 0.0
     if "dundee" in ra & rb and ((bool(ra & {"united", "utd"})) != (bool(rb & {"united", "utd"}))):
         return 0.0
@@ -313,7 +313,70 @@ def _team_sim(a: str, b: str) -> float:
     jacc = len(ta & tb) / max(1, len(ta | tb))
     pref = 0.85 if (len(na) >= 5 and len(nb) >= 5 and na[:5] == nb[:5]) else 0.0
     sub = 0.82 if (min(len(na), len(nb)) >= 4 and (na in nb or nb in na)) else 0.0
-    return max(ratio, jacc, pref, sub)
+    return min(max(ratio, jacc, pref, sub), _distinct_token_cap(na.split(), nb.split()))
+
+
+# Denetim Y23: yalnız ortak bir genel ön ek paylaşan adlar (Real Madrid / Real Sociedad, Atletico Mineiro /
+# Atletico Madrid, West Brom / West Ham) eski ön ek kuralıyla 0,85 alıyordu.
+_GENERIC_PREFIXES = frozenset({
+    "real", "atletico", "universidad", "dinamo", "dynamo", "west", "east", "new", "inter", "racing", "sporting",
+    "deportivo", "independiente", "estudiantes", "gimnasia", "union", "olimpia", "ahli", "hapoel", "maccabi",
+})
+
+
+def _initials_of(short: list[str], other: list[str]) -> bool:
+    """Tek ve kısa (en çok 3 harf) sözcük, ötekinin baş harfleriyle başlıyorsa kısaltmadır."""
+    if len(short) != 1 or len(short[0]) > 3 or not other:
+        return False
+    tok, initials = short[0], "".join(t[0] for t in other)
+    return tok == initials or (len(tok) <= 2 and tok[0] == initials[0])
+
+
+def _distinct_token_cap(ta: list[str], tb: list[str]) -> float:
+    """Ortak sözcükleri yalnız genel ön ekler olan ve geri kalanı tamamen ayrışan iki ad farklı kulüptür: 0,40.
+
+    Kısaltma (Din. / Dinamo, MG / Mineiro) ve yakın yazım (Munich / Munchen) ayrışma sayılmaz. Şehir adı çevirileri
+    (Praha / Prague) genel ön ek paylaşmadıkça bu kurala girmez; onları eşleştirmede saat ve rakip ayırır.
+    """
+    shared = set(ta) & set(tb)
+    if not shared or not shared <= _GENERIC_PREFIXES:
+        return 1.0
+    la = [t for t in ta if t not in shared]
+    lb = [t for t in tb if t not in shared]
+    if not la or not lb:
+        return 1.0
+    if any(u.startswith(t) or t.startswith(u) for t in la for u in lb):
+        return 1.0
+    if _initials_of(la, lb) or _initials_of(lb, la):  # MG / Mineiro, CP / Clube Portugal
+        return 1.0
+    if difflib.SequenceMatcher(None, " ".join(la), " ".join(lb)).ratio() >= 0.6:
+        return 1.0
+    return 0.40
+
+
+def unique_team_match(name: str, candidates: Iterable[str], min_sim: float, margin: float = 0.10) -> str | None:
+    """Adı tek başına eşle: önce normalize tam eşleşme, yoksa en benzer aday (Y23).
+
+    En iyi adaydan ``margin`` kadar yakın ve ``min_sim`` üstünde başka bir kulüp varsa eşleşme belirsizdir ve
+    None döner (Guangzhou / Guangzhou City ile Guangzhou R&F gibi). Yanlış takımın verisi, verisizlikten kötüdür.
+    """
+    names = list(dict.fromkeys(str(c) for c in candidates))
+    key = _norm_team(name)
+    exact = [c for c in names if _norm_team(c) == key]
+    if exact:
+        return exact[0]
+    best_by_key: dict[str, tuple[float, str]] = {}
+    for c in names:
+        k = _norm_team(c)
+        sc = _team_sim(name, c)
+        if k not in best_by_key or sc > best_by_key[k][0]:
+            best_by_key[k] = (sc, c)
+    ranked = sorted(best_by_key.values(), reverse=True)
+    if not ranked or ranked[0][0] < min_sim:
+        return None
+    if len(ranked) > 1 and ranked[1][0] >= max(min_sim, ranked[0][0] - margin):
+        return None
+    return ranked[0][1]
 
 
 def is_youth_or_reserve_match(league: str, home: str, away: str) -> bool:

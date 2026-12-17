@@ -39,7 +39,7 @@ from quantfoot.data.sezon import season_codes
 from quantfoot.data import recent_form as RF
 from quantfoot.data.fixture_time import recorded_kickoff
 from quantfoot.data.match_dossier import name_similarity
-from quantfoot.data.oddsmath import _norm_team, _team_sim
+from quantfoot.data.oddsmath import _norm_team, _team_sim, unique_team_match
 from quantfoot.paths import REPO_ROOT
 
 CACHE = REPO_ROOT / "data" / "cache" / "web_research"
@@ -256,10 +256,10 @@ def table_from_pool(pool: list[dict], league: str, asof: str) -> list[dict]:
 def table_entry(rows: list[dict], team: str) -> dict | None:
     if not rows:
         return None
-    hit = next((x for x in rows if _norm_team(x["team"]) == _norm_team(team)), None) or \
-        max(rows, key=lambda x: _team_sim(team, x["team"]))
-    if _norm_team(hit["team"]) != _norm_team(team) and _team_sim(team, hit["team"]) < RF_MIN_SIM:
+    name = unique_team_match(team, (x["team"] for x in rows), RF_MIN_SIM)
+    if name is None:
         return None
+    hit = next(x for x in rows if x["team"] == name)
     played = [x["played"] for x in rows]
     return {"rank": hit["rank"], "points": hit["points"], "played": hit["played"], "wins": hit["wins"], "draws": hit["draws"],
             "losses": hit["losses"], "goal_diff": hit["goal_diff"], "size": len(rows),
@@ -371,8 +371,9 @@ def manager_changes_for(team: str, managers: list[dict], asof: str, days: int = 
     (rowspan kaymış satır) giden hocanın adı ve çıkış biçimi 'tarih belirsiz' etiketiyle tutulur, girenin adı verilmez."""
     out = []
     ref = dt.date.fromisoformat(asof)
+    name = unique_team_match(team, (r["team"] for r in managers), RF_MIN_SIM)
     for r in managers:
-        if _team_sim(team, r["team"]) < RF_MIN_SIM and _norm_team(team) != _norm_team(r["team"]):
+        if name is None or _norm_team(r["team"]) != _norm_team(name):
             continue
         d = _parse_wiki_date(r["date"])
         if d is None:
