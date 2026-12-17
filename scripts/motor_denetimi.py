@@ -7,8 +7,11 @@ engine's 1X2 against the price it was given, and the full-time / half-time goal 
     python scripts/motor_denetimi.py                 # all matches with closing prices
     python scripts/motor_denetimi.py --since 2023-07-01
     python scripts/motor_denetimi.py --goal-dispersion 0   # total-goal tail correction off
+    python scripts/motor_denetimi.py --fiyat erken   # earlier Pinnacle price (PS*), closer to live timing
 
-Writes reports/research/motor_denetimi.json (see motor_denetimi.md for the findings).
+Live forecasts are made hours before kickoff, so the closing price is information they never see.
+``--fiyat erken`` feeds the earlier Pinnacle snapshot instead (scored on the same matches) and writes
+motor_denetimi_erken.json. Writes reports/research/motor_denetimi.json (see motor_denetimi.md).
 """
 
 from __future__ import annotations
@@ -31,10 +34,20 @@ from quantfoot.models.market_ratings import implied_goal_rates  # noqa: E402
 from quantfoot.predictor import MatchForecastInput, predict_match  # noqa: E402
 
 OUT = ROOT / "reports" / "research" / "motor_denetimi.json"
-X12 = ["PSCHome", "PSCDraw", "PSCAway"]
-OU = ["PSCOver25", "PSCUnder25"]
+PRICES = {  # (1X2, 2.5 alt/üst) sütunları
+    "kapanis": (["PSCHome", "PSCDraw", "PSCAway"], ["PSCOver25", "PSCUnder25"]),
+    "erken": (["PSHome", "PSDraw", "PSAway"], ["PSOver25", "PSUnder25"]),
+}
+X12, OU = PRICES["kapanis"]
 _ROWS: pd.DataFrame | None = None
 _EXTRA: dict = {}
+
+
+def eligible(m: pd.DataFrame, since: str = "") -> pd.DataFrame:
+    """Both Pinnacle snapshots present and valid, so closing and early runs score the same matches."""
+    cols = [c for x12, ou in PRICES.values() for c in x12 + ou]
+    d = m.dropna(subset=cols + ["FTHome", "FTAway"])
+    return d[(d[cols] > 1.0).all(axis=1) & (d.MatchDate >= since)].sort_values("MatchDate").reset_index(drop=True)
 
 
 def _fair(odds: np.ndarray) -> np.ndarray:
@@ -59,18 +72,20 @@ def _logloss(p: np.ndarray, y: np.ndarray) -> float:
 
 
 def main() -> None:
-    global _ROWS, _EXTRA
+    global _ROWS, _EXTRA, X12, OU
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--since", default="")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--fiyat", choices=sorted(PRICES), default="kapanis",
+                    help="motora verilen Pinnacle fiyatı; iki seçenek de aynı maçlarda (iki fiyatı da olan) puanlanır")
     ap.add_argument("--goal-dispersion", type=float, default=None,
                     help="MatchForecastInput.goal_dispersion (default: the engine's own value)")
     args = ap.parse_args()
     if args.goal_dispersion is not None:
         _EXTRA = {"goal_dispersion": args.goal_dispersion}
     m = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False)
-    d = m.dropna(subset=X12 + OU + ["FTHome", "FTAway"])
-    d = d[(d[X12 + OU] > 1.0).all(axis=1) & (d.MatchDate >= args.since)].sort_values("MatchDate").reset_index(drop=True)
+    d = eligible(m, args.since)
+    X12, OU = PRICES[args.fiyat]
     price, pou = _fair(d[X12].to_numpy(float)), _fair(d[OU].to_numpy(float))
     d["lh"], d["la"] = implied_goal_rates(price[:, 0], price[:, 2], pou[:, 0])
     _ROWS = d
@@ -84,7 +99,8 @@ def main() -> None:
     eng = out[:, :3]
     idx = np.arange(len(d))
     disp = _EXTRA.get("goal_dispersion", MatchForecastInput(home="H", away="A").goal_dispersion)
-    result: dict = {"matches": len(d), "from": d.MatchDate.iloc[0], "to": d.MatchDate.iloc[-1], "goal_dispersion": disp}
+    result: dict = {"matches": len(d), "from": d.MatchDate.iloc[0], "to": d.MatchDate.iloc[-1], "goal_dispersion": disp,
+                    "fiyat": args.fiyat}
     result["1x2"] = {
         "engine_logloss": round(float(-np.log(eng[idx, y]).mean()), 5),
         "price_proportional_devig_logloss": round(float(-np.log(price[idx, y]).mean()), 5),
@@ -101,7 +117,8 @@ def main() -> None:
     pmf = -np.diff(np.concatenate([gt, np.zeros((len(out), 1))], axis=1), axis=1)
     result["total_goals_0_to_6plus"] = {"predicted": pmf.mean(0).round(4).tolist(),
                                        "actual": (np.bincount(np.minimum(tg, 6), minlength=7) / len(tg)).round(4).tolist()}
-    OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    out_path = OUT if args.fiyat == "kapanis" else OUT.with_name(f"motor_denetimi_{args.fiyat}.json")
+    out_path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=1, ensure_ascii=False))
 
 
