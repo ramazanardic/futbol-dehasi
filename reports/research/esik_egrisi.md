@@ -23,3 +23,19 @@ maçtan saatler önce bilinemeyen büyük piyasa hareketlerinden (kadro haberi) 
 Sonuç: eşik ve pazar değişikliği yapılmadı; ikisi de kapanışa göre %10-20 zarar demek. Genişletilmiş pazarların
 `ileri_kayit.py` değer taramasına girmemesi bu yüzden koruyucu. Maça yakın 10 dakikalık tarama `nesine_uyari.py`
 (`--ek-pazarlar`) zaten çalışıyor. Veri büyüdükçe bu ölçüm yeniden çalıştırılmalı.
+
+## Düşük eşikli ayrı liste (17 Ara, Ramazan: "Eşiği düşür")
+
+`scripts/ileri_kayit.py` artık değer listesinin yanına ayrı `dusuk_esik` türünde seçim yazar: MS, 2.5, İY ve İY/MS'de
+EV'si -%8 ile pazarın değer eşiği arasında kalanlar. Değerli seçim sayılarına, hata analizine ve motor kanıtına girmez;
+haftalık karnede ve ileri kayıt raporunda kendi satırıyla ölçülür.
+
+Eşik seçimi (bugünkü kapsam, değer eşiğinin altındakiler): -%3'te günde 1,1 öneri ve kapanışa göre -%14; -%5'te 1,8
+ve -%15; -%8'de 3,9 ve -%17 ± 2; -%10'da 7,5 ve -%16; -%15'te 96 ve -%15. Kayıp her eşikte aynı bantta, günde birkaç
+öneri veren -%8 seçildi.
+
+Fiyat kaynağı: motor olasılığı zaten global borsa fiyatlarından (Matchbook, Smarkets, varsa Pinnacle/Betfair) payı
+temizlenerek hesaplanıyor; MS ve 2,5'te motor ile doğrudan payı temizlenmiş borsa fiyatı arasındaki fark medyanda
+sıfır. Bu yüzden üç yol aynı sonucu verdi (MS ve 2,5, -%8 eşik, kapanış borsa fiyatına göre): yalnız motor günde
+2,0 öneri ve -%13 ± 3; doğrudan global fiyat farkı 1,5 ve -%11 ± 4; ikisinin ortalaması 1,5 ve -%11 ± 4. Farklar hata
+payı içinde. Zararın kaynağı fiyat kaynağı değil, Nesine'nin payı.

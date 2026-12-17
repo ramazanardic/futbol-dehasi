@@ -40,3 +40,19 @@ def test_clustered_se_counts_matches_not_picks():
     assert tek[0] == cift[0] == 0.0
     assert math.isclose(tek[1], cift[1])  # aynı maçı ikiye bölmek hata payını küçültmez
     assert math.isnan(ee._kumeli([("a", 1.0)])[1])
+
+
+def test_low_threshold_list_is_separate_from_value_list():
+    import ileri_kayit as K
+
+    probs = {"MS 1": 0.50, "MS X": 0.28, "MS 2": 0.22, "2.5 Üst": 0.50, "İY 1": 0.37, "İY/MS 1/1": 0.30,
+             "KG Var": 0.55}
+    offered = {"MS 1": 1.90,       # EV -0.05: düşük eşikli listede
+               "MS X": 3.20,       # EV -0.104: eşiğin altında
+               "MS 2": 4.80,       # EV +0.056: değer listesinde, burada yok
+               "2.5 Üst": 1.85,    # EV -0.075: dahil
+               "İY/MS 1/1": 3.40,  # EV +0.02: yarı değer eşiği %5'in altında, dahil
+               "KG Var": 1.75}     # kapsam dışı pazar
+    picks = K.dusuk_esik_secimleri(probs, offered)
+    assert [p.market for p in picks] == ["İY/MS 1/1", "MS 1", "2.5 Üst"]
+    assert all(-0.08 - 1e-9 <= p.edge < 0.05 for p in picks)

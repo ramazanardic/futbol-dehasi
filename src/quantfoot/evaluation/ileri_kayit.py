@@ -1290,7 +1290,8 @@ def _pick_section(picks: Sequence[Mapping[str, Any]]) -> list[str]:
 TUR_ADI = {"deger": "Değer listesi (Nesine > keskin adil)", "en_guvenli": "Maç başına en olası seçenek (bilgi, oynanmaz)",
            "motor_deger": "Motor değerli seçimi (kayıt anındaki eşik)",
            "yari_deger": "Yarı Motoru değerli seçimi (İY, İY/MS; kayıt anındaki eşik)",
-           "uyari": "Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4)"}
+           "uyari": "Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4)",
+           "dusuk_esik": "Düşük eşikli ayrı liste (EV ≥ -%8; değer değil, beklenen getiri eksi)"}
 
 
 def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
