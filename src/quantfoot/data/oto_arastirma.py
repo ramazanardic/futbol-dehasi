@@ -187,6 +187,12 @@ _DIV_COUNTRY = {
     "I1": "ITA", "I2": "ITA",
     "SP1": "ESP", "SP2": "ESP",
     "F1": "FRA", "F2": "FRA",
+    # Domestic cups: their clubs are rated in the country's league archives. Without these the cup code was its
+    # own "country", no club was found and corners/cards were skipped (17 Ara 2026: League Cup, Copa del Rey).
+    "england/eflcup": "ENG", "espn/eng.league_cup": "ENG", "espn/eng.fa": "ENG", "espn/eng.trophy": "ENG",
+    "espn/esp.copa_del_rey": "ESP", "espana/cup": "ESP",
+    "espn/ita.coppa_italia": "ITA", "italy/cup": "ITA",
+    "espn/ger.dfb_pokal": "GER", "espn/fra.coupe_de_france": "FRA",
 }
 
 
