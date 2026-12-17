@@ -1,0 +1,274 @@
+[
+ {
+  "slug": "lal-rea-bar-2025-10-26",
+  "ko": "2025-10-26T15:15:00+00:00",
+  "ts_f5": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f1_6h": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f720": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "all": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "1w": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "gamma_market": {
+   "status": 200,
+   "yanit": {
+    "n": 0,
+    "ilk": []
+   }
+  },
+  "cid_hata": "IndexError('list index out of range')"
+ },
+ {
+  "slug": "ucl-atm-ars-2026-04-29",
+  "ko": "2026-04-29T19:00:00+00:00",
+  "ts_f5": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f1_6h": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f720": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "all": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "1w": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "gamma_market": {
+   "status": 200,
+   "yanit": {
+    "n": 0,
+    "ilk": []
+   }
+  },
+  "cid_hata": "IndexError('list index out of range')"
+ },
+ {
+  "slug": "ucl-aek1-rma-2026-11-04",
+  "ko": "2026-11-04T17:45:00+00:00",
+  "ts_f5": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f1_6h": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f720": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "all": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "1w": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "gamma_market": {
+   "status": 200,
+   "yanit": {
+    "n": 0,
+    "ilk": []
+   }
+  },
+  "cid_hata": "IndexError('list index out of range')"
+ },
+ {
+  "slug": "epl-mun-cov-2026-12-05",
+  "ko": "2026-12-05T16:35:00+00:00",
+  "ts_f5": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "ts_f1_6h": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f60": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "max_f720": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "all": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "1w": {
+   "status": 410,
+   "yanit": {
+    "error": "CLOB price history has been retired",
+    "migration": "https://data-api.polymarket.com/v2/prices-history",
+    "docs": "https://docs.polymarket.com/market-data/prices-order-books"
+   }
+  },
+  "gamma_market": {
+   "status": 200,
+   "yanit": {
+    "n": 0,
+    "ilk": []
+   }
+  },
+  "cid_hata": "IndexError('list index out of range')"
+ }
+]
