@@ -21,7 +21,17 @@ from scipy.stats import binom
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from quantfoot.data.archive_team_aliases import archive_team_identity
-from quantfoot.markets.score_calibrator import classify_score_regime
+
+
+def classify_score_regime(p1: float, px: float, p2: float, p_over25: float | None = None) -> str:
+    """Maçı 6 makro skor rejiminden birine ayırır (eski score_calibrator kuralı, yalnız bu araştırmada)."""
+    is_open = p_over25 is not None and p_over25 >= 0.51
+    if p1 - p2 >= 0.14 and p1 >= 0.44:
+        return "strong_home_open" if is_open else "strong_home_low"
+    if p2 - p1 >= 0.12 and p2 >= 0.42:
+        return "strong_away_open" if is_open else "strong_away_low"
+    return "balanced_open" if is_open else "balanced_low"
+
 
 GRID = 17  # scores 0..16; all larger scores share the explicit Other bucket
 HALF_PRIOR = 0.44

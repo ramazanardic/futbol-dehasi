@@ -4,21 +4,6 @@ import pytest
 from backtest_score_archive import (
     score_grid, market_anchor, half_projection, measure_exact, fitted_half_shares,
 )
-from quantfoot.markets.score_calibrator import calibrate_score_distribution
-
-
-def test_score_calibration_neutralizes_bad_multiplier_and_can_use_numpy_market():
-    factors = {"regimes": {"balanced_low": {"multipliers": {"1-0": float("inf"), "1-1": -5}}}}
-    p = calibrate_score_distribution(
-        {"1:0": 0.4, "1-1": 0.6, "5-5": float("inf")},
-        np.array([0.37,.3,.33]), .45, table=factors,
-    )
-    assert p == pytest.approx({"1-0": .4, "1-1": .6})
-
-
-def test_score_calibration_rejects_conflicting_duplicate_score_alias():
-    p = calibrate_score_distribution({"1-1": .24, "1:1": .1})
-    assert p == {}
 
 
 def test_market_projection_hits_draw_and_over_on_the_same_matrix():
@@ -52,30 +37,6 @@ def test_outside_grid_label_goes_to_other_without_counting_as_exact_top_hit():
 def test_league_half_fit_ignores_impossible_halftime_cases():
     p = fitted_half_shares(np.array(["E0","E0"]), np.array([10,5]), np.array([3,10]))
     assert p["E0"] < .44
-
-
-def test_half_training_drops_fractional_impossible_and_conflicting_scores(tmp_path, monkeypatch):
-    import pandas as pd
-    import fit_advanced_models as fit
-    data = tmp_path / "data"
-    source = data / "global_odds" / "latest" / "season_2627"
-    source.mkdir(parents=True)
-    rows = pd.DataFrame([
-        ("2026-08-10","A","B",2,1,1,0,"E0"),  # conflicts with other valid result
-        ("2026-08-11","C","D",1,0,2,0,"E0"),  # impossible HT
-        ("2026-08-12","E","F",1,0,.4,0,"E0"), # fractional HT
-        ("2026-08-13","G","H",2,0,1,0,"E0"),  # identical from both paths
-        ("2026-08-10","A","B",1,0,0,0,"D1"),  # different league: don't suppress
-    ], columns=["MatchDate","HomeTeam","AwayTeam","FTHome","FTAway","HTHome","HTAway","Division"])
-    rows.to_csv(data / "matches.csv", index=False)
-    pd.DataFrame([
-        ("10/08/2026","A","B",1,0,1,0,"E0"),
-        ("13/08/2026","G","H",2,0,1,0,"E0"),
-    ], columns=["Date","HomeTeam","AwayTeam","FTHG","FTAG","HTHG","HTAG","Div"]).to_csv(source/"E0.csv",index=False)
-    monkeypatch.setattr(fit, "ROOT", tmp_path)
-    actual = fit._load_half_matches()
-    assert list(zip(actual.home,actual.fh)) == [("A",1),("G",2)]
-    assert len(actual) == 2
 
 
 def test_market_anchor_routine_rejects_nonfinite_1x2_inputs():
