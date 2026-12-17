@@ -75,3 +75,40 @@ def test_temperature_fit_uses_the_shared_bounds():
     outcomes = [1] * 50 + [0] * 50
     t = TemperatureCalibrator().fit(probs, outcomes).temperature
     assert 2.5 < t <= TEMPERATURE_BOUNDS[1]
+
+
+def test_terfi_eden_takim_ust_ligde_isaretlenir():
+    """O4: en üst ligde geçen sezon olmayan takım terfi sayılır; alt ligde ve geçen sezon verisi yokken sayılmaz."""
+    import datetime as dt
+
+    from quantfoot.data.open_matchday import is_top_tier, promoted_teams
+    from quantfoot.models.xg_dixon_coles import MatchObservation
+
+    d = dt.date(2026, 9, 1)
+    prev = [MatchObservation(f"T{i}", f"T{i + 1}", 1, 1, d) for i in range(0, 10)]
+    cur = [MatchObservation("T1", "Yeni", 1, 0, d), MatchObservation("T2", "T3", 0, 0, d)]
+    assert promoted_teams(cur, prev) == {"Yeni"}
+    assert promoted_teams(cur, prev[:2]) == set()
+    assert is_top_tier("TUR_1_super-lig") and is_top_tier("ENG_1_premier-league")
+    assert not is_top_tier("TUR_2_1-lig") and not is_top_tier("TST")
+
+
+def test_terfi_isareti_tahmine_ve_ciktiya_gecer():
+    """O4/O11: işaretli takım terfi öncülünü alır; modelde olmayan takım çıktıda ve logda görünür."""
+    import datetime as dt
+
+    from quantfoot.models.xg_dixon_coles import HybridXGDixonColes, MatchObservation
+    from quantfoot.predictor import MatchForecastInput, predict_match
+
+    base = dt.date(2026, 8, 1)
+    teams = ["A", "B", "C", "D", "Yeni"]
+    obs = [MatchObservation(h, a, (i % 3), ((i + 1) % 2), base + dt.timedelta(days=i))
+           for i, (h, a) in enumerate((h, a) for h in teams for a in teams if h != a)]
+    dc = HybridXGDixonColes(xg_weight=0.0).fit(obs, as_of=base + dt.timedelta(days=40))
+    duz = predict_match(MatchForecastInput(home="Yeni", away="A", league="Test"), dc_model=dc)
+    terfi = predict_match(MatchForecastInput(home="Yeni", away="A", league="Test", home_promoted=True), dc_model=dc)
+    assert terfi["base_xg"]["home"] < duz["base_xg"]["home"]
+    assert terfi["base_xg"]["away"] > duz["base_xg"]["away"]
+    assert duz["unknown_teams"] == []
+    yok = predict_match(MatchForecastInput(home="Bilinmeyen", away="A", league="Test"), dc_model=dc)
+    assert yok["unknown_teams"] == ["Bilinmeyen"]

@@ -270,6 +270,7 @@ def predict_match(
     if is_women_match(inp.league, inp.home, inp.away):
         raise ValueError("Karşılaşma tahmin kapsamı dışında.")
     # 1. Base expected goals from fitted Hybrid xG Dixon-Coles or explicit inputs
+    unknown_teams: list[str] = []
     if inp.home_xg is not None and inp.away_xg is not None:
         base_h, base_a = float(inp.home_xg), float(inp.away_xg)
         rho = float(inp.rho)
@@ -284,6 +285,11 @@ def predict_match(
         )
         rho = dc_model.rho
         base_source = "hybrid_xg_dixon_coles"
+        unknown_teams = [t for t in (inp.home, inp.away) if t not in getattr(dc_model, "attack", {})]
+        if unknown_teams:
+            # Denetim O11: modelde maçı olmayan takım lig ortalaması (terfi öncülü işaretliyse o) alır; sessiz kalmasın.
+            log.warning("%s - %s: modelde maçı olmayan takım %s; lig ortalaması/terfi öncülü kullanıldı.",
+                        inp.home, inp.away, ", ".join(unknown_teams))
     else:
         base_h, base_a = (1.35, 1.35) if inp.neutral else (1.50, 1.15)
         rho = float(inp.rho)
@@ -606,6 +612,7 @@ def predict_match(
         "league": inp.league,
         "sources": sources_used,
         "fallback_prior": base_source == "league_neutral_prior",
+        "unknown_teams": unknown_teams,
         "ensemble_weights_used": weights_report,
         "temperature": round(float(inp.temperature), 4),
         "unpriced_grid_correction": unpriced_corrected,
