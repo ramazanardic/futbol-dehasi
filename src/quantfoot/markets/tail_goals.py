@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 from typing import Iterable, Sequence
 
 import numpy as np
@@ -13,6 +14,7 @@ from scipy.special import gammaln
 
 # Under 0.05 percentage points; more error is not an eligible live fit.
 MARKET_RESIDUAL_LIMIT = 5e-4
+log = logging.getLogger(__name__)
 
 
 class MarketConstraintError(ValueError):
@@ -577,7 +579,7 @@ def rake_score_matrix_to_markets(
 ) -> np.ndarray:
     """Approximate minimum-KL adjustment to the supplied constraints.
 
-    If strict, raise MarketConstraintError when eligible live residual stays above 0.05 pp.
+    If strict, raise MarketConstraintError when eligible live residual stays above 0.05 pp; otherwise log a warning.
 
     A two-parameter goal model (mu_h, mu_a) cannot hit three market facts at once (1X2 has two degrees of freedom,
     each O/U line one more), so every derived market inherited the misfit — on 77,503 archive matches the joint's
@@ -658,6 +660,11 @@ def rake_score_matrix_to_markets(
                 worst = float("inf")
         if worst < tol:
             break
-    if strict and (not np.isfinite(mat).all() or not np.isfinite(worst) or worst > MARKET_RESIDUAL_LIMIT):
-        raise MarketConstraintError(f"Score market projection residual {worst:.6g} exceeds {MARKET_RESIDUAL_LIMIT:g}.")
+    if not np.isfinite(mat).all() or not np.isfinite(worst) or worst > MARKET_RESIDUAL_LIMIT:
+        if strict:
+            raise MarketConstraintError(f"Score market projection residual {worst:.6g} exceeds {MARKET_RESIDUAL_LIMIT:g}.")
+        # Conflicting quotes (e.g. two books' O/U lines that no grid can meet together): the grid is the best
+        # compromise, but the caller should know the markets were not matched.
+        log.warning("Skor tablosu piyasalara oturmadı: en büyük artık %.6g > %g (%d tur).", worst,
+                    MARKET_RESIDUAL_LIMIT, max_iter)
     return mat
