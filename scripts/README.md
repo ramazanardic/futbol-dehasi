@@ -58,6 +58,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `yari_motoru_backtest.py`: Yarı Motoru ölçümü ve canlı parametre dosyası (`reports/research/yari_motoru.md`).
 - `pazar_karnesi.py`: motorun tüm pazarlarda geçmiş isabeti; arşivde sızıntısız Yarı Motoru ölçümü (log-loss, Brier becerisi, AUC, kalibrasyon, sezon sapması, Bet365/en iyi oranla ROI) ve ileri kayıtta Nesine'ye karşı pazar karnesi (`reports/research/pazar_karnesi.md`). `--hizli` yalnız ileri kaydı ölçer.
 - `kuyruk_rejim_olcumu.py`: lig kuyruk rejimlerini (`tail_goals`) arşiv skorlarında, ileriye dönük takım güçleriyle kulüp rejimine karşı ölçer; kulüp ligleri kontrol grubudur.
+- `kulup_dc_pencere_olcumu.py`: kulüp Dixon-Coles'unda lig başına son 900 maçı daha uzun pencerelere ve 2020+ geçmişin tamamına karşı (xi taramasıyla) 2024+ ileriye dönük 1X2 log-loss ile ölçer.
 - `milli_turnuva_agirligi_olcumu.py`: milli maç modellerinde eski elle turnuva ağırlıklarını eşit ağırlığa karşı 2022+ ileriye dönük 1X2 log-loss ile ölçer.
 - `milli_dc_pencere_olcumu.py`: milli maç Dixon-Coles ve çift değişkenli Poisson için 900 günlük pencereyi 2020+ geçmişin tamamına karşı (xi taramasıyla) 2024+ ileriye dönük 1X2 log-loss ile ölçer.
 - `fiyatsiz_tablo_kalibre.py`: fiyatı olmayan maçlarda üretim İlk Motor'unu ay ay yeniden oynatır, skor tablosu düzeltmesini (2,5 Üst ve KG logit kalibrasyonu + skor çarpanları) sezon sezon ileri yürüyerek 18 pazarda ölçer (`reports/research/fiyatsiz_tablo.md`); `--fit` canlı parametreyi `data/calibration/fiyatsiz_tablo.json`'a yazar.

@@ -233,13 +233,18 @@ def _cmd_analyze(args: argparse.Namespace) -> None:
             div=args.league,
         )
 
+    # Dixon-Coles sees the league's whole 2020+ history and time decay does the weighting: against the old last-900
+    # matches, 2024+ walk-forward 1X2 log-loss improves by 0.0030 (SE 0.0007) over nine leagues,
+    # scripts/kulup_dc_pencere_olcumu.py. The bivariate Poisson keeps the 900-match window it was tuned on.
+    full = df.copy()
+    max_date = full["MatchDate"].max()
+    full_days_ago = (max_date - full["MatchDate"]).dt.days.to_numpy(dtype=float)
     recent = df.tail(min(len(df), 900)).copy()
-    max_date = recent["MatchDate"].max()
     days_ago = (max_date - recent["MatchDate"]).dt.days.to_numpy(dtype=float)
 
     dc_g = TimeDecayedDixonColes(xi=0.0020, l2_reg=0.06).fit(
-        recent["HomeTeam"], recent["AwayTeam"], recent["FTHome"], recent["FTAway"], days_ago,
-        home_xg=recent["h_xg_proxy"], away_xg=recent["a_xg_proxy"], xg_weight=0.25,
+        full["HomeTeam"], full["AwayTeam"], full["FTHome"], full["FTAway"], full_days_ago,
+        home_xg=full["h_xg_proxy"], away_xg=full["a_xg_proxy"], xg_weight=0.25,
     )
     dibp = DiagonalBivariatePoisson(xi=0.0020, l2_reg=0.08).fit(
         recent["HomeTeam"], recent["AwayTeam"], recent["FTHome"], recent["FTAway"], days_ago
@@ -583,7 +588,7 @@ def _run_club_slate(args: argparse.Namespace, portfolio_candidates: list[dict]) 
 
     dc_by_div: dict[str, TimeDecayedDixonColes] = {}
     for div_code in DEFAULT_LEAGUES:
-        sub = df[df["Division"] == div_code].tail(900)
+        sub = df[df["Division"] == div_code]  # whole 2020+ history; see the single-league fit above
         if len(sub) >= 120:
             md = sub["MatchDate"].max()
             days_ago = (md - sub["MatchDate"]).dt.days.to_numpy(dtype=float)
