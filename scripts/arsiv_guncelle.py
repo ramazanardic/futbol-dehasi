@@ -31,6 +31,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_scope import kadin_disi  # noqa: E402
 from quantfoot.data.archive_quality import read_regulation_archive
 from quantfoot.data.archive_team_aliases import TEAM_ALIASES
 from quantfoot.data.arsiv import espn_score_status
@@ -445,7 +446,7 @@ def _drop_lines(archive: Path, drop: set[int]) -> None:
 
 def update(archive: Path = ARCHIVE, seasons: Path = SEASONS, *, fill_form_cols: bool = True,
            maclar: Path = ARSIV_MACLAR, son: Path | None = ESPN_RECENT, dry_run: bool = False) -> int:
-    base = pd.read_csv(archive, low_memory=False)
+    base = kadin_disi(pd.read_csv(archive, low_memory=False))
     src = _source(base)
     is_espn = src == "espn"
     seen = set(key(base[~is_espn]))

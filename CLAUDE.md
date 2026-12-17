@@ -1,6 +1,5 @@
 # CLAUDE.md
 
-Bu repodaki tüm talimatlar araçtan bağımsız olarak `AGENTS.md` dosyasındadır; aşağıdaki satır onu yükler.
-"Bugün oynanacak tüm maçları araştır" gibi istekler için oradaki adımları izle.
+Bu repodaki tek kural ve belgelere yönlendirme `AGENTS.md` dosyasındadır; aşağıdaki satır onu yükler.
 
 @AGENTS.md

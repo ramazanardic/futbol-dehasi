@@ -23,6 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_scope import kadin_disi  # noqa: E402
 
 from quantfoot.evaluation import faz6_golge as F  # noqa: E402
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
@@ -53,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     run: dict = {"kayit_utc": IK.iso(now)}
     if "hazirla" in args.adim:
         t0 = time.time()
-        maclar = F.guncel_maclar(pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False),
+        maclar = F.guncel_maclar(kadin_disi(pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False)),
                                  ROOT / "data" / "global_odds" / "latest")
         paket = F.hazirla(maclar, meta_bas=args.meta_bas, isci=args.isci)
         F.paket_yaz(paket, args.paket)

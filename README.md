@@ -32,7 +32,7 @@ Büro ve kupon kurallarından tamamen bağımsız, saf olasılık odaklı futbol
 ## Hızlı Kullanım
 
 Günün tüm maçları tek komutla (herhangi bir yapay zekâ aracında "bugün oynanacak tüm maçları araştır" demek yeterli;
-adımlar [AGENTS.md](AGENTS.md)'de):
+adımlar [docs/GUNLUK_ARASTIRMA.md](docs/GUNLUK_ARASTIRMA.md)'de):
 
 ```bash
 python scripts/gunun_maclari.py            # → tahminler/gunluk/<tarih>/rapor.md + arastirma.json

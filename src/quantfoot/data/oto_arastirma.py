@@ -9,7 +9,7 @@ Kurallar (AGENTS.md):
 
 from __future__ import annotations
 
-from quantfoot.data.fixture_scope import excluded, is_women_match
+from quantfoot.data.fixture_scope import excluded, is_women_match, kadin_disi
 import datetime as dt
 import gzip
 import json
@@ -94,7 +94,7 @@ def load_archive_history(data_root: Path | str = REPO_ROOT / "data", before_day:
 
     if not frames:
         return pd.DataFrame(columns=list(_EMPTY_COLS))
-    out = pd.concat(frames, ignore_index=True)
+    out = kadin_disi(pd.concat(frames, ignore_index=True))
     for col in _EMPTY_COLS:
         if col not in out:
             out[col] = np.nan

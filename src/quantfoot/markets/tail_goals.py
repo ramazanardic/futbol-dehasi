@@ -31,12 +31,6 @@ _DEFAULT_LEAGUE_REGIMES: tuple[tuple[str, tuple[float, float, float]], ...] = (
     ("u21", (1.00, 0.11, 0.08)),
     ("u19", (1.00, 0.12, 0.09)),
     ("u17", (1.00, 0.12, 0.09)),
-    # Women's regimes back to their pre-v7.1 values: the 20 Nov change (141e724) was tuned on one day's results and
-    # cannot be walk-forward tested (no women's matches with goal prices in the archive). 22 Nov audit.
-    ("wchampions", (1.00, 0.11, 0.08)),
-    ("reina", (1.00, 0.11, 0.08)),
-    ("eng.w.", (1.00, 0.10, 0.08)),
-    ("women", (1.00, 0.10, 0.08)),
     ("concacaf", (1.00, 0.08, 0.07)),
     ("fifa.friendly", (1.00, 0.09, 0.07)),
     ("copa_del_rey", (1.00, 0.08, 0.06)),

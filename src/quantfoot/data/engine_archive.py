@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import pandas as pd
 from quantfoot.data import rfef_fixture_evidence as rfef
-from quantfoot.data.fixture_scope import excluded
+from quantfoot.data.fixture_scope import excluded, kadin_disi
 from quantfoot.data.fixture_identity import fixture_similarity
 from quantfoot.data.oto_arastirma import legacy_archive_day, load_archive_history
 
@@ -391,7 +391,7 @@ def history(root, day, observed_at=None):
         frames.append(q)
     frames = [f.assign(_timed=False) for f in frames]
     frames += [_verified_sample(root, day, observed_at, spec).assign(_timed=True) for spec in _VERIFIED_ARCHIVES]
-    df = pd.concat([f for f in frames if not f.empty] or frames[:1], ignore_index=True)
+    df = kadin_disi(pd.concat([f for f in frames if not f.empty] or frames[:1], ignore_index=True))
     df["MatchDate"] = pd.to_datetime(df.MatchDate, errors="coerce").dt.normalize()
     for k in FIELDS[-2:]:
         df[k] = pd.to_numeric(df[k], errors="coerce")

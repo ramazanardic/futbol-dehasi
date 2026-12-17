@@ -21,6 +21,10 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from quantfoot.data.fixture_scope import excluded  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = Path(os.environ.get("GFI_DB") or (ROOT / "data" / "gfi" / "gfi.sqlite3"))
@@ -90,6 +94,7 @@ def main() -> None:
             if isinstance(ft, list) and len(ft) == 2 and all(type(x) is int for x in ft):
                 rows.append(("fc." + league, ft[0], ft[1], {"score": {"ht": d.get("ht")}}))
         db.close()
+    rows = [r for r in rows if not excluded({"league_code": r[0]})]  # tek kural: kadın ligleri yazılmaz
     rates = league_rates(rows)
     fields = ["lig"] + list(next(iter(rates.values())).keys())
     with OUT.open("w", newline="", encoding="utf-8") as f:

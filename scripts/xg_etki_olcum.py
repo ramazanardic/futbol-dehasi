@@ -30,6 +30,7 @@ from scipy.stats import poisson
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from quantfoot.data.fixture_scope import kadin_disi  # noqa: E402
 
 from quantfoot.data.open_matchday import estimate_shot_proxy_xg  # noqa: E402
 from quantfoot.data.xg_arsiv import LEAGUES, read_xg, team_lookup  # noqa: E402
@@ -205,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
         print("data/xg/understat_maclar.csv.gz yok: önce scripts/xg_guncelle.py --hepsi")
         return 1
     xg = team_lookup(xg_rows)
-    m = pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False)
+    m = kadin_disi(pd.read_csv(ROOT / "data" / "matches.csv", low_memory=False))
     m = m[m.Division.isin(args.ligler) & (m.MatchDate >= "2015-07-01")].dropna(subset=["FTHome", "FTAway", "FTResult"])
     m = m.sort_values(["MatchDate", "MatchTime"], na_position="first", kind="stable")
     jobs = [(div, g.reset_index(drop=True), {k: v for k, v in xg.items() if k[0] == div}) for div, g in m.groupby("Division")]
