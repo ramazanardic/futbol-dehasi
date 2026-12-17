@@ -165,7 +165,8 @@ class MarketRatingsModel:
                 rows.append(replace(m, home_xg=eh, away_xg=ea))
             else:
                 rows.append(replace(m, home_xg=None, away_xg=None))
-        self.coverage = market_coverage(matches)
+        # Denetim O14: kapsama da modelin gördüğü dönemden (as_of dahil öncesi) hesaplanır.
+        self.coverage = market_coverage([m for m in matches if as_of is None or m.date <= as_of])
         self.dc = HybridXGDixonColes(xi=self.xi, xg_weight=1.0, prior_strength=self.prior_strength,
                                      rho=self.rho).fit(rows, as_of=as_of)
         return self

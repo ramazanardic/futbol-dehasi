@@ -66,6 +66,15 @@ def test_market_ratings_learn_strength_goals_cannot_show():
     assert p["home"] > 0.6 > p["away"]
 
 
+def test_market_coverage_ignores_matches_after_as_of():
+    """O14: fiyat kapsaması modelin gördüğü döneme (as_of dahil öncesi) bakar."""
+    past = _season(n_rounds=2, with_market=False)
+    future = [dataclasses.replace(m, date=m.date + dt.timedelta(days=400), market_home_rate=1.4, market_away_rate=1.0)
+              for m in _season(n_rounds=2, with_market=False)]
+    model = MarketRatingsModel().fit(past + future, as_of=past[-1].date)
+    assert model.coverage == 0.0
+
+
 def test_attach_market_rates_and_coverage():
     base = _season(with_market=False)[:4]
     out = attach_market_rates(base, [(1.5, 1.0), None, (float("nan"), 1.0), (1.2, 0.9)])
