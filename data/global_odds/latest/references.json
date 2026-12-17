@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T01:13:14+00:00",
+ "generated_utc": "2026-12-17T01:43:15+00:00",
  "full_utc": "2026-12-16T22:10:18+00:00",
  "references": [
   {
@@ -5578,12 +5578,12 @@
    "away": "Garudayaksa FC",
    "kickoff_utc": "2026-12-17T08:30:00Z",
    "x12": [
-    1.9262,
-    3.9477,
-    4.395
+    1.9239,
+    3.9529,
+    4.4007
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T01:13:09+00:00",
+   "fetched_utc": "2026-12-17T01:43:10+00:00",
    "x12_spread": 0.0207,
    "markets": {
     "Winner and both teams to score": {
@@ -5595,12 +5595,12 @@
      "AWAY_NO|Garudayaksa FC / No": 0.1116
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.0622,
-     "OVER|Over 0.5 goals": 0.9378
+     "UNDER|Under 0.5 goals": 0.0615,
+     "OVER|Over 0.5 goals": 0.9385
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8472,
-     "OVER|Over 4.5 goals": 0.1528
+     "UNDER|Under 4.5 goals": 0.8456,
+     "OVER|Over 4.5 goals": 0.1544
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9336,
@@ -5981,9 +5981,9 @@
    "away": "Olimpia",
    "kickoff_utc": "2026-12-17T02:00:00Z",
    "x12": [
-    2.6596,
-    2.9479,
-    3.5114
+    2.6176,
+    2.9603,
+    3.5693
    ],
    "ou": [
     2.5,
@@ -5992,33 +5992,25 @@
      1.7311
     ]
    ],
-   "fetched_utc": "2026-12-17T01:13:09+00:00",
-   "x12_spread": 0.0318,
+   "fetched_utc": "2026-12-17T01:43:10+00:00",
+   "x12_spread": 0.0238,
    "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.5249,
-     "NO|No": 0.4751
-    },
     "Half-time result": {
-     "HOME|Marathón": 0.3033,
-     "DRAW|Draw": 0.4521,
-     "AWAY|Olimpia": 0.2446
+     "HOME|Marathón": 0.3026,
+     "DRAW|Draw": 0.4551,
+     "AWAY|Olimpia": 0.2423
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1025,
-     "OVER|Over 0.5 goals": 0.8975
+     "UNDER|Under 0.5 goals": 0.1084,
+     "OVER|Over 0.5 goals": 0.8916
+    },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.317,
+     "OVER|Over 1.5 goals": 0.683
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7778,
-     "OVER|Over 3.5 goals": 0.2222
-    },
-    "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.9102,
-     "OVER|Over 4.5 goals": 0.0898
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.3456,
-     "OVER|Over 0.5 goals": 0.6544
+     "UNDER|Under 3.5 goals": 0.7811,
+     "OVER|Over 3.5 goals": 0.2189
     }
    },
    "ou_spread": 0.0235
