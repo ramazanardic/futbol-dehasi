@@ -126,3 +126,19 @@ def test_full_time_only_markets_split_from_half_markets():
     ft = dict(zip(names, pk.full_time_only(ev)))
     assert ft["MS skoru 1-0"] and ft["2.5 Üst"] and ft["MS 1 + 2.5 Üst"] and ft["Gol aralığı 0-1"]
     assert not ft["İY 1"] and not ft["2Y 1.5 Üst"] and not ft["İY/MS 1/1"] and not ft["İki yarıda KG Var"]
+
+
+def test_season_end_shift_is_walk_forward_and_touches_only_single_goal_markets():
+    names = ["KG Var", "2.5 Üst", "1.5 Üst", "3.5 Üst", "MS 1 + KG Var"]
+    n = 3000
+    season = np.repeat([2020, 2021, 2022], n // 3)
+    son = np.tile(np.r_[np.ones(500, bool), np.zeros(500, bool)], 3)
+    P = np.full((n, len(names)), 0.5)
+    Y = np.zeros((n, len(names)))
+    Y[son, :] = (np.arange(son.sum()) % 10 < 6)[:, None]  # sezon sonunda %60 gerçekleşiyor
+    out, info = pk.season_end_shift(P, Y, names, son, season)
+    assert info["KG Var"]["2020/21"] == 0.0  # öncesi yok: kaydırma yok
+    assert info["KG Var"]["2022/23"] > info["KG Var"]["2021/22"] > 0
+    assert (out[season == 2020] == 0.5).all()
+    assert (out[(season == 2022) & son, 0] > 0.5).all() and (out[~son] == 0.5).all()
+    assert (out[:, 4] == 0.5).all()  # kombine pazar değişmez
