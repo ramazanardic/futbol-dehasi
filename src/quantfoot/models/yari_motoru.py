@@ -225,6 +225,14 @@ def fit_htft_factors(table: np.ndarray, ft_home: np.ndarray, ft_away: np.ndarray
     return f
 
 
+def _goal_array(x: Any) -> np.ndarray:
+    """Gol sütununu tam sayı diziye çevirir; eksik, kesirli ya da negatif değer hata verir (O18)."""
+    a = np.asarray(x, dtype=float)
+    if not np.isfinite(a).all() or (a < 0).any() or (a != np.round(a)).any():
+        raise ValueError("Goal counts must be finite non-negative integers.")
+    return a.astype(int)
+
+
 def fit_params(ft_home: np.ndarray, ft_away: np.ndarray, ht_home: np.ndarray, ht_away: np.ndarray,
                season: np.ndarray, division: np.ndarray, *, grids: np.ndarray | None = None,
                grid_ft_home: np.ndarray | None = None, grid_ft_away: np.ndarray | None = None,
@@ -234,8 +242,15 @@ def fit_params(ft_home: np.ndarray, ft_away: np.ndarray, ht_home: np.ndarray, ht
 
     grids / grid_ft_*: aynı dönemde Pinnacle'dan kurulmuş Kapanış tabloları ve gerçek skorları (skor çarpanı için).
     """
-    fh, fa, hh, ha = (np.asarray(x, int) for x in (ft_home, ft_away, ht_home, ht_away))
-    season, division = np.asarray(season), np.asarray(division).astype(str)
+    fh, fa, hh, ha = (_goal_array(x) for x in (ft_home, ft_away, ht_home, ht_away))
+    if not (len(fh) == len(fa) == len(hh) == len(ha) == len(season) == len(division)):
+        raise ValueError("All input arrays must have the same length.")
+    try:
+        # Denetim O18: sezon "2024" gibi metin de gelebilir; sayıya çevrilmezse anlamlı hata ver.
+        season = np.asarray(season).astype(int)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Season must be an integer start year (e.g. 2024).") from exc
+    division = np.asarray(division).astype(str)
     if ((hh > fh) | (ha > fa)).any():
         raise ValueError("Half-time goals cannot exceed full-time goals.")
     k = TABLE_GOALS
