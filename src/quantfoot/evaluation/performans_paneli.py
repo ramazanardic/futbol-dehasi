@@ -98,6 +98,7 @@ def comparison(joined, pro):
         if a and b and k is not None and known is not None:
             events.append((decision, t["id"], known, a, b, k))
     scores = {key: ik.Score() for key in ("Pro", "Kapanış", "Öğrenen karışım", "Log-Pool karışım")}
+    gaps, days = [], []
     wf_lp = WalkForwardLogPool(min_samples=20, kappa=150.0, max_pro_weight=0.35)
     pending = []
     delta = 0.0
@@ -112,7 +113,36 @@ def comparison(joined, pro):
         for score, vector in zip(scores.values(), (a, b, mix, lp_mix)):
             score.add(vector, k)
         heappush(pending, (known, mid, math.log(max(b[k], ik.EPS) / max(a[k], ik.EPS)), b, a, k))
-    return {key: value.row() for key, value in scores.items()}
+        gaps.append(math.log(max(b[k], ik.EPS)) - math.log(max(a[k], ik.EPS)))  # Pro − Kapanış log-loss
+        days.append(decision.astimezone(ik.TSI).date().toordinal())
+    out = {key: value.row() for key, value in scores.items()}
+    out["Pro"]["kapanisa_gore"] = paired_gap(gaps, days)
+    return out
+
+
+MIN_CLAIM_N = 500  # bundan az eşli maçta "üstün" etiketi konmaz
+
+
+def paired_gap(gaps, days) -> dict:
+    """Eşli log-loss farkı (Pro − Kapanış; negatif = Pro iyi) ve gün kümeli bootstrap 95% aralığı."""
+    n = len(gaps)
+    if n < 2:
+        return {"n": n}
+    import numpy as np
+
+    from quantfoot.evaluation.metrics import bootstrap_mean_ci
+
+    lo, hi = bootstrap_mean_ci(np.asarray(gaps), groups=np.asarray(days))
+    mean = sum(gaps) / n
+    if n < MIN_CLAIM_N:
+        verdict = f"örneklem küçük (en az {MIN_CLAIM_N} eşli maç gerekir): üstünlük iddiası yok"
+    elif hi < 0:
+        verdict = "Pro daha iyi (aralık sıfırın altında)"
+    elif lo > 0:
+        verdict = "Kapanış daha iyi (aralık sıfırın üstünde)"
+    else:
+        verdict = "fark belirsiz (aralık sıfırı içeriyor)"
+    return {"n": n, "fark": mean, "alt": lo, "ust": hi, "karar": verdict}
 
 
 def goal_comparison(joined, pro):

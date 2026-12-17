@@ -1307,6 +1307,9 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     if pair_pro["n"]:
         head += (f"Ortak maçlarda log-loss (Pro / Kapanış): {pair_pro['logloss']:.4f} / "
                  f"{pair_closing['logloss']:.4f}.")
+        gap = pair_pro.get("kapanisa_gore") or {}
+        if gap.get("karar"):
+            head += f" Eşli fark: {gap['karar']}."
     head += "\n\n"
     shadow = prematch(ledger.read_canonical("pro_golge")[0])
     if shadow:
@@ -1337,6 +1340,11 @@ def write_reports(ledger: Ledger, out_dir: Path | str) -> list[Path]:
     for name, v in panel["motorlar"].items():
         if v["n"]:
             lines.append(f"| {name} | {v['n']} | %{100*v['isabet']:.1f} | {v['brier']:.4f} | {v['logloss']:.4f} |")
+    gap = (panel["motorlar"].get("Pro") or {}).get("kapanisa_gore") or {}
+    if gap.get("karar"):
+        lines += ["", f"Eşli log-loss farkı (Pro − Kapanış, negatif = Pro iyi): {gap['fark']:+.4f}, "
+                  f"gün kümeli bootstrap 95% aralığı {gap['alt']:+.4f} / {gap['ust']:+.4f}, {gap['n']} maç. "
+                  f"Sonuç: {gap['karar']}."]
     coverage = panel["eslesme_kapsami"]
     lines += ["", "Eşleşme kapsamı (sonuç bekleyenler dahil): "
               + "; ".join(f"{name} {count}" for name, count in coverage.items()) + ".",
