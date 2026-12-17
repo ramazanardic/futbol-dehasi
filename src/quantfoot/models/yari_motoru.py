@@ -228,7 +228,7 @@ def fit_htft_factors(table: np.ndarray, ft_home: np.ndarray, ft_away: np.ndarray
 def fit_params(ft_home: np.ndarray, ft_away: np.ndarray, ht_home: np.ndarray, ht_away: np.ndarray,
                season: np.ndarray, division: np.ndarray, *, grids: np.ndarray | None = None,
                grid_ft_home: np.ndarray | None = None, grid_ft_away: np.ndarray | None = None,
-               kappa: float = 20.0, recent_seasons: int = 3, league_prior_goals: float = 3200.0,
+               kappa: float = 20.0, recent_seasons: int = 3, league_prior_goals: float = 800.0,
                htft_prior: float = 50.0, score_prior: float = 100.0) -> YariParams:
     """Parametreleri yalnız verilen (geçmiş) maçlardan kurar. Satırlar İY skoru olan, İY <= MS maçlar olmalı.
 
