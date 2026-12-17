@@ -48,7 +48,7 @@ from quantfoot.markets.nesine_deger import MS_KG_SIRASI, _eski_okuma, _ms_kg_hat
 from quantfoot.markets import xg_formu as xf  # noqa: E402
 from quantfoot.models.kapanis_motoru import (  # noqa: E402
     calibrate_1x2, calibrate_btts, devig_power_batch, fit_1x2_calibration, market_probabilities, raise_btts,
-    score_grid_from_market,
+    score_grid_from_market, shift_1x2_holding_goals,
 )
 
 N = ym.N
@@ -354,27 +354,21 @@ def xg_shifted_grids(priced: pd.DataFrame, grids: np.ndarray) -> tuple[np.ndarra
 MS_WF_MIN_SEASONS = 3  # 1X2 düzeltmesi en az bu kadar geçmiş sezonla uydurulur; canlı katsayı 7 sezondan
 
 
-def ms_calibrated_grids(priced: pd.DataFrame, grids: np.ndarray, season: int, p1x2_all: np.ndarray | None = None
-                        ) -> tuple[np.ndarray, np.ndarray, tuple[float, float]]:
+def ms_target(priced: pd.DataFrame, season: int, p1x2_all: np.ndarray | None = None
+              ) -> tuple[np.ndarray | None, tuple[float, float]]:
     """Canlı motordaki MS uç olasılık düzeltmesinin (``kapanis_motoru.MS_CALIBRATION``) sızıntısız hali: katsayı
-    yalnız ``season`` öncesi maçlardan; o sezona kadarki tablolar düzeltilmiş 1X2'ye yeniden kurulur (Yarı Motoru da
-    canlıdaki gibi bu tablolarla öğrenir). Geçmişi ``MS_WF_MIN_SEASONS`` sezondan kısa sezonlarda düzeltme yoktur:
-    bir iki sezonluk uydurma kararsız (2020/21'de γ<1 çıkıp ters yöne iter). Dönüş: tablolar, düzeltilmiş 1X2 (tüm
-    satırlar), katsayı."""
+    yalnız ``season`` öncesi maçlardan uydurulur, dönüş düzeltilmiş 1X2 (tüm satırlar) ve katsayı. Tablo en son adımda
+    (skor çarpanından sonra) ``shift_1x2_holding_goals`` ile bu 1X2'ye taşınır. Geçmişi ``MS_WF_MIN_SEASONS``
+    sezondan kısa sezonlarda düzeltme yoktur: bir iki sezonluk uydurma kararsız (2020/21'de γ<1 çıkıp ters yöne
+    iter)."""
     s = priced.season.to_numpy()
-    p = p1x2_all if p1x2_all is not None else devig_power_batch(priced[["PSHome", "PSDraw", "PSAway"]].to_numpy(float))
     if len(np.unique(s[s < season])) < MS_WF_MIN_SEASONS:
-        return grids, p, (1.0, 0.0)
+        return None, (1.0, 0.0)
+    p = p1x2_all if p1x2_all is not None else devig_power_batch(priced[["PSHome", "PSDraw", "PSAway"]].to_numpy(float))
     fh, fa = priced.FTHome.to_numpy(), priced.FTAway.to_numpy()
     y = np.where(fh > fa, 0, np.where(fh == fa, 1, 2))
     w = fit_1x2_calibration(p[s < season], y[s < season])
-    over = devig_power_batch(priced[["PSOver25", "PSUnder25"]].to_numpy(float))[:, 0]
-    out = grids.copy()
-    idx = np.flatnonzero(s <= season)
-    for a in range(0, len(idx), 4000):
-        part = idx[a:a + 4000]
-        out[part] = score_grid_from_market(p[part], over[part], btts_calibration=None, ms_calibration=w)
-    return out, calibrate_1x2(p, w), w
+    return calibrate_1x2(p, w), w
 
 
 def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = False,
@@ -390,15 +384,20 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = Fa
         grids, p1x2_all, xg_info = xg_shifted_grids(priced, grids)
     P, Y, Q, tests, kg_cal, ms_cal = [], [], [], [], {}, {}
     for season in sorted(s for s in priced.season.unique() if s >= first_test):
-        g_season, p_season = grids, p1x2_all
-        if ms_wf:
-            g_season, p_season, ms_cal[int(season)] = ms_calibrated_grids(priced, grids, season, p1x2_all)
+        g_season = grids
+        # Canlı sıra: önce KG düzeltmesi ham (ya da xG formlu) 1X2 ile, en son MS uç düzeltmesi.
         if btts_wf:
-            g_season, kg_cal[int(season)] = btts_calibrated_grids(priced, g_season, season, p_season)
+            g_season, kg_cal[int(season)] = btts_calibrated_grids(priced, g_season, season, p1x2_all)
+        q_season = None
+        if ms_wf:
+            q_season, ms_cal[int(season)] = ms_target(priced, season, p1x2_all)
         prm = yb.fit_upto(df, priced, g_season, season)
         m = (priced.season == season).to_numpy()
         te = priced[m]
         gc = ym.apply_score_factors(g_season[m], prm.score_factors)
+        if q_season is not None:
+            # Canlı sıra: MS uç düzeltmesi en son, skor çarpanlı tabloda (gol dağılımları ve KG yerinde kalır).
+            gc = shift_1x2_holding_goals(gc, q_season[m], hold_over=True)
         div = te.Division.to_numpy().astype(str)
         pred = np.zeros((len(te), len(names)))
         for lg in np.unique(div):

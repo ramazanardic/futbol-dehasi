@@ -185,10 +185,10 @@ def score_grid_from_market(
     calibration is given, onto the calibrated both-teams-to-score probability.
     """
     raw = np.atleast_2d(np.asarray(p1x2, dtype=float))
-    p = calibrate_1x2(raw, ms_calibration)
+    p = raw
     n = len(p)
     over = np.full(n, np.nan) if p_over25 is None else np.asarray(p_over25, dtype=float).reshape(n)
-    if implied_total:  # IMPLIED_OVER25 was fitted on the uncorrected price
+    if implied_total:
         over = np.where(np.isfinite(over), over, implied_over25(raw))
     has_over = np.isfinite(over)
     target_sup = np.log(p[:, 0] / p[:, 2])
@@ -218,6 +218,48 @@ def score_grid_from_market(
     m = _rake(_grid(lh, total - lh, rho), p, [(_OVER25, over)], 40)
     if btts_calibration is not None:
         m = raise_btts(m, p, over, calibrate_btts(_mass(m, _BTTS), btts_calibration))
+    if ms_calibration is not None:
+        # En son: gol dağılımları ve KG olduğu gibi kalır, yalnız 1X2 düzeltilmiş fiyata taşınır.
+        m = shift_1x2_holding_goals(m, calibrate_1x2(raw, ms_calibration))
+    return m
+
+
+def shift_1x2_holding_goals(m: np.ndarray, p1x2: np.ndarray, iterations: int = 200, *,
+                            hold_over: bool = False) -> np.ndarray:
+    """Move a grid's 1X2 onto ``p1x2`` with the smallest (KL) change that keeps the home-goal, away-goal and
+    total-goal distributions and the both-teams-to-score probability. Rakes the result regions in turn with the
+    two team marginals, the both-teams-to-score split and the total-goal diagonals.
+
+    Raking the whole grid onto a corrected 1X2 instead (re-solving the goal rates) also moves team totals: a
+    smaller away-win probability then means fewer away goals, which the archive does not show (away 1.5 over
+    and both-teams-to-score got worse)."""
+    m = np.array(m, dtype=float, copy=True)
+    q = np.atleast_2d(np.asarray(p1x2, dtype=float))
+    rows, cols = m.sum(axis=2), m.sum(axis=1)
+    tot = _H + _A
+    diag = [tot == k for k in range(int(tot.max()) + 1)]
+    td = np.stack([_mass(m, d) for d in diag], axis=1)
+    halves = (_BTTS, ~_BTTS)
+    tb = np.stack([_mass(m, b) for b in halves], axis=1)
+    if hold_over:
+        # 1X2 × 2,5 Üst kesişimleri yerinde; düzeltme yalnız 2,5 Alt maçlara gider.
+        over_parts = [_mass(m, r & _OVER25) for r in (_HOME, _DRAW, _AWAY)]
+        under_tot = _mass(m, ~_OVER25)
+        tu = np.stack([np.maximum(q[:, k] - over_parts[k], 1e-9) for k in range(3)], axis=1)
+        tu = tu / tu.sum(axis=1, keepdims=True) * under_tot[:, None]
+        regions = tuple(r & ~_OVER25 for r in (_HOME, _DRAW, _AWAY)) + tuple(r & _OVER25 for r in (_HOME, _DRAW, _AWAY))
+        q = np.concatenate([tu, np.stack(over_parts, axis=1)], axis=1)
+    else:
+        regions = (_HOME, _DRAW, _AWAY)
+    for _ in range(iterations):
+        for k, mask in enumerate(regions):
+            m = np.where(mask, m * (q[:, k] / np.maximum(_mass(m, mask), 1e-300))[:, None, None], m)
+        m *= (rows / np.maximum(m.sum(axis=2), 1e-300))[:, :, None]
+        m *= (cols / np.maximum(m.sum(axis=1), 1e-300))[:, None, :]
+        for k, b in enumerate(halves):
+            m = np.where(b, m * (tb[:, k] / np.maximum(_mass(m, b), 1e-300))[:, None, None], m)
+        for k, d in enumerate(diag):
+            m = np.where(d, m * (td[:, k] / np.maximum(_mass(m, d), 1e-300))[:, None, None], m)
     return m
 
 

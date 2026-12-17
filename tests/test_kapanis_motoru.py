@@ -280,3 +280,25 @@ def test_ev_filter_uses_half_threshold_and_mismatch_ceiling():
     assert not passes_ev_filter("MS 1", 0.80, 2.0)  # +60%: mismatch, never value
     assert not passes_ev_filter("MS 1", float("nan"), 2.0)
     assert not passes_ev_filter("MS 1", 0.6, 1.0)
+
+
+def test_shift_1x2_holding_goals_keeps_goal_distributions_and_btts():
+    """MS uç düzeltmesi yalnız 1X2'yi taşır: iki takımın gol dağılımı, toplam gol ve KG olduğu gibi kalır."""
+    import numpy as np
+
+    from quantfoot.models.kapanis_motoru import (
+        _A, _BTTS, _H, calibrate_1x2, market_probabilities, score_grid_from_market, shift_1x2_holding_goals,
+    )
+
+    p = np.array([[0.62, 0.22, 0.16], [0.30, 0.30, 0.40]])
+    m = score_grid_from_market(p, np.array([0.55, 0.47]), btts_calibration=None, ms_calibration=None)
+    q = calibrate_1x2(p, (1.08, 0.05))
+    out = shift_1x2_holding_goals(m, q)
+    mp = market_probabilities(out)
+    assert np.allclose(np.stack([mp["MS 1"], mp["MS X"], mp["MS 2"]], axis=1), q, atol=1e-6)
+    assert np.allclose(out.sum(axis=2), m.sum(axis=2), atol=1e-9)
+    assert np.allclose(out.sum(axis=1), m.sum(axis=1), atol=1e-9)
+    tot = _H + _A
+    for k in range(int(tot.max()) + 1):
+        assert np.allclose((out * (tot == k)).sum(axis=(1, 2)), (m * (tot == k)).sum(axis=(1, 2)), atol=1e-9)
+    assert np.allclose((out * _BTTS).sum(axis=(1, 2)), (m * _BTTS).sum(axis=(1, 2)), atol=1e-9)
