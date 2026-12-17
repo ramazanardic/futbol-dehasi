@@ -21,12 +21,15 @@ from quantfoot.data.fixture_scope import is_women_match
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import difflib
+import logging
 import re
 from typing import Any, Iterable
 
 import requests
 from requests.adapters import HTTPAdapter
 from quantfoot.data.ad_anahtari import ascii_katla
+
+log = logging.getLogger(__name__)
 
 ODDSMATH_BASE_URL = "https://www.oddsmath.com/api/v1"
 ODDSMATH_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
@@ -494,9 +497,11 @@ def fetch_oddsmath_day(day_str: str, *, timeout: int = 20) -> list[dict[str, Any
     try:
         r = requests.get(url, headers=ODDSMATH_HEADERS, timeout=timeout)
         if r.status_code != 200:
+            log.warning("OddsMath %s günü alınamadı: HTTP %s", day_str, r.status_code)
             return []
         return parse_oddsmath_day_payload(r.json())
-    except (requests.RequestException, ValueError):
+    except (requests.RequestException, ValueError) as exc:
+        log.warning("OddsMath %s günü alınamadı: %s", day_str, exc)
         return []
 
 
@@ -517,6 +522,8 @@ def fetch_oddsmath_event_odds(
         "vig_1x2": None,
         "books_count": 0,
         "steam_1x2": None,
+        # Pazar adı -> neden alınamadı; boş sözlük her istenen pazarın sorunsuz geldiğini söyler.
+        "kaynak_durumu": {},
     }
     getter = session.get if session is not None else requests.get
     req_kw = {"timeout": timeout} if session is not None else {"headers": ODDSMATH_HEADERS, "timeout": timeout}
@@ -530,8 +537,10 @@ def fetch_oddsmath_event_odds(
         if r.status_code == 200:
             parsed = parse_oddsmath_1x2_payload(r.json())
             out.update(parsed)
-    except (requests.RequestException, ValueError):
-        pass
+        else:
+            out["kaynak_durumu"]["1x2"] = f"HTTP {r.status_code}"
+    except (requests.RequestException, ValueError) as exc:
+        out["kaynak_durumu"]["1x2"] = f"hata: {type(exc).__name__}"
 
     if include_ou:
         for line_str, cat_id in VERIFIED_OU_CATS:
@@ -542,13 +551,17 @@ def fetch_oddsmath_event_odds(
             try:
                 r = getter(url_ou, **req_kw)
                 if r.status_code != 200:
+                    out["kaynak_durumu"][f"ou{line_str}"] = f"HTTP {r.status_code}"
                     continue
                 ou_parsed = parse_oddsmath_ou_payload(r.json(), expected_total=line_str)
                 if ou_parsed is not None:
                     out["ou"][line_str] = ou_parsed
-            except (requests.RequestException, ValueError):
+            except (requests.RequestException, ValueError) as exc:
+                out["kaynak_durumu"][f"ou{line_str}"] = f"hata: {type(exc).__name__}"
                 continue
 
+    if out["kaynak_durumu"]:
+        log.warning("OddsMath maç %s: alınamayan pazarlar %s", event_id, out["kaynak_durumu"])
     return out
 
 

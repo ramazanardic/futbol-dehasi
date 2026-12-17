@@ -5,8 +5,8 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import datetime as dt
+import logging
 from pathlib import Path
-import unicodedata
 
 import pandas as pd
 import requests
@@ -16,6 +16,8 @@ from quantfoot.data.fixture_scope import espn_fixture_excluded
 from quantfoot.data.match_dossier import name_similarity
 from quantfoot.data.loader import default_data_dir, ensure_file
 from quantfoot.data.veri_kesimi import VERI_BASLANGIC, min_tarih
+
+log = logging.getLogger(__name__)
 
 INTL_RESULTS_URL = "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
@@ -359,7 +361,8 @@ def fetch_club_slate(
             resp.raise_for_status()
             evs = resp.json().get("events", [])
             return _parse_espn_events(evs, lambda n: normalize_club_team(n, known_teams), division=div_code, league=slug)
-        except requests.RequestException:
+        except (requests.RequestException, ValueError) as exc:
+            log.warning("ESPN %s fikstürü alınamadı: %s", slug, exc)
             return []
 
     out: list[LiveFixture] = []
@@ -385,6 +388,7 @@ def sync_club_recent_results(
         else {}
     )
     target_divs = [d for d in (divisions or ["E0", "E1", "SP1", "D1", "I1", "F1", "T1", "N1", "P1"]) if d in ESPN_CLUB_LEAGUES]
+    durum: dict = {"kaynak": "espn", "basarisiz_lig": [], "basarisiz_takim": {}}
 
     def _sync_div(div_code: str) -> list[dict]:
         slug = ESPN_CLUB_LEAGUES[div_code]
@@ -395,54 +399,63 @@ def sync_club_recent_results(
             t_resp.raise_for_status()
             teams = t_resp.json().get("sports", [{}])[0].get("leagues", [{}])[0].get("teams", [])
             t_ids = [t["team"]["id"] for t in teams]
-        except requests.RequestException:
+        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
+            log.warning("ESPN %s takım listesi alınamadı, lig güncellenmedi: %s", slug, exc)
+            durum["basarisiz_lig"].append(div_code)
             return rows
 
-        def _fetch_sched(tid: str) -> list[dict]:
+        def _fetch_sched(tid: str) -> list[dict] | None:
             try:
                 sr = requests.get(f"{ESPN_LEAGUE_BASE}/{slug}/teams/{tid}/schedule", timeout=10).json()
                 return sr.get("events", [])
-            except Exception:
-                return []
+            except (requests.RequestException, ValueError, AttributeError) as exc:
+                log.debug("ESPN %s takım %s fikstürü alınamadı: %s", slug, tid, exc)
+                return None
 
         with ThreadPoolExecutor(max_workers=6) as sub_pool:
-            for evs in sub_pool.map(_fetch_sched, t_ids):
-                for ev in evs:
-                    comp = (ev.get("competitions") or [{}])[0]
-                    if comp.get("status", {}).get("type", {}).get("name") != "STATUS_FULL_TIME":
-                        continue
-                    mdate = pd.Timestamp(ev["date"][:10])
-                    if mdate <= max_csv_date:
-                        continue
-                    comps = comp.get("competitors", [])
-                    if len(comps) < 2:
-                        continue
-                    hc = next((c for c in comps if c.get("homeAway") == "home"), None)
-                    ac = next((c for c in comps if c.get("homeAway") == "away"), None)
-                    if hc is None or ac is None:
-                        continue
-                    try:
-                        sc_h = hc.get("score")
-                        sc_a = ac.get("score")
-                        hg = float(sc_h.get("value", sc_h.get("displayValue")) if isinstance(sc_h, dict) else sc_h)
-                        ag = float(sc_a.get("value", sc_a.get("displayValue")) if isinstance(sc_a, dict) else sc_a)
-                    except (AttributeError, TypeError, ValueError):
-                        continue
-                    ht = normalize_club_team(hc["team"]["displayName"], known_teams)
-                    at = normalize_club_team(ac["team"]["displayName"], known_teams)
-                    res_char = "H" if hg > ag else ("D" if hg == ag else "A")
-                    rows.append(
-                        {
-                            "Division": div_code,
-                            "MatchDate": mdate,
-                            "HomeTeam": ht,
-                            "AwayTeam": at,
-                            "FTHome": hg,
-                            "FTAway": ag,
-                            "FTResult": res_char,
-                            "y": 0 if hg > ag else (1 if hg == ag else 2),
-                        }
-                    )
+            schedules = list(sub_pool.map(_fetch_sched, t_ids))
+        eksik = sum(s is None for s in schedules)
+        if eksik:
+            log.warning("ESPN %s: %d/%d takımın fikstürü alınamadı, o takımların son maçları eksik olabilir",
+                        slug, eksik, len(t_ids))
+            durum["basarisiz_takim"][div_code] = eksik
+        for evs in (s for s in schedules if s is not None):
+            for ev in evs:
+                comp = (ev.get("competitions") or [{}])[0]
+                if comp.get("status", {}).get("type", {}).get("name") != "STATUS_FULL_TIME":
+                    continue
+                mdate = pd.Timestamp(ev["date"][:10])
+                if mdate <= max_csv_date:
+                    continue
+                comps = comp.get("competitors", [])
+                if len(comps) < 2:
+                    continue
+                hc = next((c for c in comps if c.get("homeAway") == "home"), None)
+                ac = next((c for c in comps if c.get("homeAway") == "away"), None)
+                if hc is None or ac is None:
+                    continue
+                try:
+                    sc_h = hc.get("score")
+                    sc_a = ac.get("score")
+                    hg = float(sc_h.get("value", sc_h.get("displayValue")) if isinstance(sc_h, dict) else sc_h)
+                    ag = float(sc_a.get("value", sc_a.get("displayValue")) if isinstance(sc_a, dict) else sc_a)
+                except (AttributeError, TypeError, ValueError):
+                    continue
+                ht = normalize_club_team(hc["team"]["displayName"], known_teams)
+                at = normalize_club_team(ac["team"]["displayName"], known_teams)
+                res_char = "H" if hg > ag else ("D" if hg == ag else "A")
+                rows.append(
+                    {
+                        "Division": div_code,
+                        "MatchDate": mdate,
+                        "HomeTeam": ht,
+                        "AwayTeam": at,
+                        "FTHome": hg,
+                        "FTAway": ag,
+                        "FTResult": res_char,
+                        "y": 0 if hg > ag else (1 if hg == ag else 2),
+                    }
+                )
         return rows
 
     extra: list[dict] = []
@@ -450,13 +463,17 @@ def sync_club_recent_results(
         for batch in pool.map(_sync_div, target_divs):
             extra.extend(batch)
 
+    durum["tamam"] = not durum["basarisiz_lig"] and not durum["basarisiz_takim"]
     if not extra:
-        return hist_df
-
-    ext_df = pd.DataFrame(extra).drop_duplicates(subset=["Division", "MatchDate", "HomeTeam", "AwayTeam"], keep="last")
-    combined = pd.concat([hist_df, ext_df], ignore_index=True)
-    combined = combined.drop_duplicates(subset=["MatchDate", "HomeTeam", "AwayTeam"], keep="first")
-    return combined.sort_values(["MatchDate", "Division"]).reset_index(drop=True)
+        out = hist_df.copy(deep=False)
+    else:
+        ext_df = pd.DataFrame(extra).drop_duplicates(subset=["Division", "MatchDate", "HomeTeam", "AwayTeam"],
+                                                     keep="last")
+        combined = pd.concat([hist_df, ext_df], ignore_index=True)
+        combined = combined.drop_duplicates(subset=["MatchDate", "HomeTeam", "AwayTeam"], keep="first")
+        out = combined.sort_values(["MatchDate", "Division"]).reset_index(drop=True)
+    out.attrs["kaynak_durumu"] = durum
+    return out
 
 
 def load_international_history(
@@ -482,6 +499,7 @@ def load_international_history(
 
     last_date = df["date"].max().date()
     end_date = dt.date.fromisoformat(sync_through_date) if sync_through_date else dt.date.today()
+    sync_durumu: dict = {"kaynak": "espn", "istenen_gun": 0, "basarisiz_gun": [], "tamam": True}
 
     if end_date >= last_date:
         date_strs = [
@@ -491,51 +509,60 @@ def load_international_history(
         if date_strs:
             extra_rows = []
 
-            def _safe_fetch_day(d_str: str) -> list[dict]:
+            def _safe_fetch_day(d_str: str) -> list[dict] | None:
                 try:
                     return _fetch_espn_day(d_str)
-                except Exception:  # noqa: BLE001
-                    return []
+                except Exception as exc:  # noqa: BLE001
+                    log.debug("ESPN %s günü alınamadı: %s", d_str, exc)
+                    return None
 
             with ThreadPoolExecutor(max_workers=8) as pool:
-                for day_events in pool.map(_safe_fetch_day, date_strs):
-                    for ev in day_events:
-                        if ev["status"]["type"]["name"] != "STATUS_FULL_TIME":
-                            continue
-                        comp = ev["competitions"][0]
-                        teams = comp["competitors"]
-                        hc = next(t for t in teams if t["homeAway"] == "home")
-                        ac = next(t for t in teams if t["homeAway"] == "away")
-                        raw_home, raw_away = hc["team"]["displayName"], ac["team"]["displayName"]
-                        if espn_fixture_excluded(ev, raw_home, raw_away, senior_only=True):
-                            continue
-                        ht = normalize_international_team(raw_home)
-                        at = normalize_international_team(raw_away)
-                        if ht not in known_teams or at not in known_teams:
-                            continue
-                        try:
-                            hg = int(hc["score"])
-                            ag = int(ac["score"])
-                        except (TypeError, ValueError):
-                            continue
-                        extra_rows.append(
-                            {
-                                "date": pd.Timestamp(ev["date"][:10]),
-                                "home_team": ht,
-                                "away_team": at,
-                                "home_score": hg,
-                                "away_score": ag,
-                                "tournament": (ev.get("season") or {}).get("slug", "ESPN Sync"),
-                                # ESPN tarafsız sahayı competitions[].neutralSite ile verir; milli maçların
-                                # ~%35'i tarafsız sahada (2022+), ev avantajı bu maçlarda yok sayılmalı.
-                                "neutral": bool(comp.get("neutralSite")),
-                            }
-                        )
+                gunler = list(pool.map(_safe_fetch_day, date_strs))
+            eksik_gun = [d for d, g in zip(date_strs, gunler) if g is None]
+            if eksik_gun:
+                log.warning("ESPN milli maç senkronu: %d/%d gün alınamadı (%s), o günlerin sonuçları eksik",
+                            len(eksik_gun), len(date_strs), ", ".join(eksik_gun[:5]))
+            sync_durumu = {"kaynak": "espn", "istenen_gun": len(date_strs), "basarisiz_gun": eksik_gun,
+                           "tamam": not eksik_gun}
+            for day_events in (g for g in gunler if g is not None):
+                for ev in day_events:
+                    if ev["status"]["type"]["name"] != "STATUS_FULL_TIME":
+                        continue
+                    comp = ev["competitions"][0]
+                    teams = comp["competitors"]
+                    hc = next(t for t in teams if t["homeAway"] == "home")
+                    ac = next(t for t in teams if t["homeAway"] == "away")
+                    raw_home, raw_away = hc["team"]["displayName"], ac["team"]["displayName"]
+                    if espn_fixture_excluded(ev, raw_home, raw_away, senior_only=True):
+                        continue
+                    ht = normalize_international_team(raw_home)
+                    at = normalize_international_team(raw_away)
+                    if ht not in known_teams or at not in known_teams:
+                        continue
+                    try:
+                        hg = int(hc["score"])
+                        ag = int(ac["score"])
+                    except (TypeError, ValueError):
+                        continue
+                    extra_rows.append(
+                        {
+                            "date": pd.Timestamp(ev["date"][:10]),
+                            "home_team": ht,
+                            "away_team": at,
+                            "home_score": hg,
+                            "away_score": ag,
+                            "tournament": (ev.get("season") or {}).get("slug", "ESPN Sync"),
+                            # ESPN tarafsız sahayı competitions[].neutralSite ile verir; milli maçların
+                            # ~%35'i tarafsız sahada (2022+), ev avantajı bu maçlarda yok sayılmalı.
+                            "neutral": bool(comp.get("neutralSite")),
+                        }
+                    )
             if extra_rows:
                 df = pd.concat([df, pd.DataFrame(extra_rows)], ignore_index=True)
                 df = df.drop_duplicates(subset=["date", "home_team", "away_team"], keep="last")
 
     df = df[df["date"] >= pd.Timestamp(min_tarih(min_date))].sort_values("date").reset_index(drop=True)
+    df.attrs["kaynak_durumu"] = sync_durumu
     return df
 
 
