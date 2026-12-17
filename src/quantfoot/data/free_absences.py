@@ -28,7 +28,7 @@ from typing import Any
 
 import requests
 
-from quantfoot.data.oddsmath import _norm_team, _team_sim
+from quantfoot.data.oddsmath import _norm_team, _team_sim, unique_team_match
 from quantfoot.paths import REPO_ROOT
 
 CACHE = REPO_ROOT / "data" / "cache" / "free_absences"
@@ -443,13 +443,7 @@ def lineup_record(name: str, xi: list[dict], reg: dict[str, dict]) -> dict[str, 
 def _match_key(name: str, names: dict[str, Any]) -> str | None:
     if name in names:
         return name
-    k = _norm_team(name)
-    best, sc = None, 0.0
-    for n in names:
-        s = 1.0 if _norm_team(n) == k else _team_sim(name, n)
-        if s > sc:
-            best, sc = n, s
-    return best if sc >= MIN_TEAM_SIM else None
+    return unique_team_match(name, names, MIN_TEAM_SIM)
 
 
 def merge_records(*sources: dict[str, dict]) -> dict[str, Any] | None:

@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from quantfoot.data.oddsmath import _norm_team, _team_sim
+from quantfoot.data.oddsmath import _norm_team, unique_team_match
 from quantfoot.markets import league_halves as lh
 
 DIR = Path(__file__).resolve().parents[3] / "data" / "gfi"
@@ -199,12 +199,11 @@ def first_half_share(nesine_league: str | None, minutes: dict | None = None, tab
 
 def _find_team(name: str, rows: list[dict]) -> dict | None:
     key = _norm_team(name)
-    best, score = None, 0.0
-    for r in rows:
-        s = 1.0 if r["anahtar"] == key else _team_sim(name, r["takim"])
-        if s > score:
-            best, score = r, s
-    return best if score >= 0.62 else None
+    exact = next((r for r in rows if r["anahtar"] == key), None)
+    if exact is not None:
+        return exact
+    hit = unique_team_match(name, (r["takim"] for r in rows), 0.62)
+    return next((r for r in rows if r["takim"] == hit), None) if hit else None
 
 
 def team_lambdas(home: str, away: str, nesine_league: str | None, asof: str | None = None,
