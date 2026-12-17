@@ -1,4 +1,4 @@
-"""Anlık Nesine gecikme uyarısı: taze fiyat şartı, iki borsa kuralı, eşik, pencere, tek bildirim, lig dışlama."""
+"""Anlık Nesine gecikme taraması: taze fiyat şartı, iki borsa kuralı, eşik, pencere, tek kayıt, lig dışlama."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def test_alerts_only_above_threshold_with_kelly_amount():
     r = rows[0]
     assert r["ev"] >= NU.ESIK and r["nesine_odds"] == 2.40 and 0 < r["miktar_pay"] <= 0.02
     assert r["code"] == 101 and r["sharp_n"] == 1
-    # Eşik %4: %2-%4 arası fark uyarı değildir (değer listesine girer ama telefona gitmez).
+    # Eşik %4: %2-%4 arası fark uyarı değildir (değer listesine girer ama uyarı defterine yazılmaz).
     fair = nd.devig_power([2.10, 3.60, 3.70])[0]
     odds = round(1.03 / fair, 2)
     assert NU.adaylar(_bulten(ms=(odds, 3.40, 3.00)), [_ref()], NOW) == []
@@ -76,14 +76,13 @@ def test_day_cap_counts_earlier_alerts():
     assert r["miktar_pay"] == 0.0
 
 
-def test_message_has_all_fields_and_hidden_marker():
+def test_message_has_all_fields_and_no_mention():
     [r] = NU.adaylar(_bulten(), [_ref()], NOW)
-    text = NU.mesaj(r, NOW, "ramazanardic")
-    for part in ("@ramazanardic", "Galatasaray - Fenerbahçe", "Süper Lig", "MS 1", "Nesine oranı: 2,40",
+    text = NU.mesaj(r, NOW)
+    for part in ("Galatasaray - Fenerbahçe", "Süper Lig", "MS 1", "Nesine oranı: 2,40",
                  "Adil oran", "Fark: %", "Önerilen miktar: kasanın %", "20:00 TSİ"):
         assert part in text, part
-    assert NU.gonderilmis([text]) == {NU.anahtar(r)}
-    assert "<!--" not in NU.mesaj(r, NOW, markdown=False)
+    assert "@" not in text and "<!--" not in text
 
 
 def test_key_is_stable_when_odds_change():
@@ -92,68 +91,39 @@ def test_key_is_stable_when_odds_change():
     assert NU.anahtar(a) == NU.anahtar(b)
 
 
-class FakeGH:
-    def __init__(self, state="open", comments=()):
-        self.state, self.comments, self.posted = state, list(comments), []
-
-    def konu(self, bahset):
-        return {"number": 7, "state": self.state}
-
-    def yorumlar(self, number):
-        return list(self.comments)
-
-    def yorum(self, number, body):
-        self.posted.append(body)
-        self.comments.append(body)
-
-
-def _run(tmp_path, monkeypatch, gh, bulten=None):
+def _run(tmp_path, monkeypatch, bulten=None):
     tmp_path.mkdir(parents=True, exist_ok=True)
     b = tmp_path / "b.json"
     b.write_text(json.dumps(bulten or _payload()), encoding="utf-8")
     r = tmp_path / "r.json"
     r.write_text(json.dumps({"references": [_ref()]}), encoding="utf-8")
-    monkeypatch.setenv("GH_TOKEN", "x")
-    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
-    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
-    monkeypatch.setattr(S, "GitHub", lambda repo, token: gh)
     args = S.build_parser().parse_args(["--bulten", str(b), "--referans", str(r), "--kok", str(tmp_path / "led"),
-                                        "--rapor", str(tmp_path / "rap"), "--bahset", "ramazanardic"])
+                                        "--rapor", str(tmp_path / "rap")])
     return S.tur(args, NOW)
 
 
-def test_one_notification_per_opportunity_and_ledger_row(tmp_path, monkeypatch):
-    gh = FakeGH()
-    out = _run(tmp_path, monkeypatch, gh)
-    assert out["yeni_uyari"] == 1 and len(gh.posted) == 1 and "@ramazanardic" in gh.posted[0]
+def test_one_ledger_row_per_opportunity_and_nothing_sent(tmp_path, monkeypatch):
+    import requests
+
+    def no_network(*args, **kwargs):
+        raise AssertionError("tarama hiçbir yere mesaj göndermemeli")
+
+    monkeypatch.setattr(requests, "post", no_network)
+    monkeypatch.setattr(requests.Session, "post", no_network)
+    out = _run(tmp_path, monkeypatch)
+    assert out["yeni_uyari"] == 1 and out["kayit"] == 1 and "hata" not in out
     [row] = IK.Ledger(tmp_path / "led").read("uyari")
-    assert row["tur"] == "uyari" and row["secim"] == "MS 1" and row["bildirim"] == ["github"]
+    assert row["tur"] == "uyari" and row["secim"] == "MS 1" and "bildirim" not in row
     assert row["lig_adi"] == "Süper Lig" and row["anahtar"] == NU.anahtar({**row, "code": 101, "selection": "MS 1"})
-    # Oran biraz değişti: aynı fırsat, ikinci bildirim yok (defter ve konu işareti).
-    out = _run(tmp_path, monkeypatch, gh, _payload(ms=(2.50, 3.40, 2.90)))
-    assert out["yeni_uyari"] == 0 and len(gh.posted) == 1
-    # Defter silinse bile konudaki işaret tekrarı önler.
-    other = FakeGH(comments=gh.posted)
-    assert _run(tmp_path / "x", monkeypatch, other)["yeni_uyari"] == 0
+    # Oran biraz değişti: aynı fırsat, defterdeki anahtar ikinci kaydı önler.
+    out = _run(tmp_path, monkeypatch, _payload(ms=(2.50, 3.40, 2.90)))
+    assert out["yeni_uyari"] == 0 and len(IK.Ledger(tmp_path / "led").read("uyari")) == 1
 
 
-def test_closed_issue_stops_notifications_but_keeps_ledger(tmp_path, monkeypatch):
-    gh = FakeGH(state="closed")
-    out = _run(tmp_path, monkeypatch, gh)
-    assert gh.posted == [] and out["kayit"] == 1
-    [row] = IK.Ledger(tmp_path / "led").read("uyari")
-    assert row["bildirim"] == ["github: konu kapalı"]
-
-
-def test_failed_post_is_retried_next_round(tmp_path, monkeypatch):
-    class Boom(FakeGH):
-        def yorum(self, number, body):
-            raise RuntimeError("HTTP 502")
-
-    out = _run(tmp_path, monkeypatch, Boom())
-    assert out["kayit"] == 0 and out["hata"]
-    gh = FakeGH()
-    assert _run(tmp_path, monkeypatch, gh)["yeni_uyari"] == 1 and len(gh.posted) == 1
+def test_parser_has_no_notification_options():
+    opts = {a for act in S.build_parser()._actions for a in act.option_strings}
+    assert "--bahset" not in opts and not any("telegram" in o for o in opts)
+    assert not hasattr(S, "GitHub") and not hasattr(S, "telegram")
 
 
 def test_live_round_reads_clock_after_fetching_prices(tmp_path, monkeypatch, freeze_module_clock):
@@ -286,15 +256,9 @@ def test_cli_flags_coklu_kaynak_and_onceki_referans(tmp_path, monkeypatch):
     r_curr = tmp_path / "curr.json"
     r_curr.write_text(json.dumps({"references": [_ref(), _ref(source="Matchbook (borsa)", x12=(2.12, 3.60, 3.65))]}),
                       encoding="utf-8")
-    monkeypatch.setenv("GH_TOKEN", "x")
-    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
-    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
-    gh = FakeGH()
-    monkeypatch.setattr(S, "GitHub", lambda repo, token: gh)
     args = S.build_parser().parse_args([
         "--bulten", str(b), "--referans", str(r_curr), "--onceki-referans", str(r_prev),
         "--coklu-kaynak", "--kok", str(tmp_path / "led"), "--rapor", str(tmp_path / "rap"),
-        "--bahset", "ramazanardic",
     ])
     out = S.tur(args, NOW)
     assert out["yeni_uyari"] == 1
@@ -379,6 +343,6 @@ def test_alert_ledger_keeps_reference_evidence():
     b = {"home": "Galatasaray", "away": "Fenerbahce", "kickoff_utc": KO, "selection": "MS 1",
          "nesine_odds": 2.3, "fair_prob": .48, "ev": .104, "sharp_source": "Pinnacle",
          "sharp_fetched_utc": IK.iso(NOW), "sharp_evidence": [{"t": IK.iso(NOW), "ko": KO}]}
-    r = S.kayit_satiri(b, NOW, "m", [])
+    r = S.kayit_satiri(b, NOW, "m")
     assert r["referans_utc"] == IK.iso(NOW)
     assert r["keskin_kanit"] == b["sharp_evidence"]

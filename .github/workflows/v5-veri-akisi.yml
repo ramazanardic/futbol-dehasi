@@ -3,7 +3,7 @@ name: v5-veri-akisi
 # 0 TL günlük otomatik veri akışı (mevcut xg-guncelle ve poly-para-akisi ile çakışmaz):
 #   1) ClubElo CSV günlük güncelleme (scripts/gunluk_elo_xg.py --understat-atla)
 #   2) Avrupa geneli sakat/cezalı + hakem kart defteri (scripts/avrupa_eksik_hakem.py)
-#   3) Kalshi açık REST API veri kaydı; bu iş akışı Telegram bildirimi göndermez.
+#   3) Kalshi açık REST API veri kaydı; bu iş akışı hiçbir yere mesaj göndermez.
 
 on:
   schedule:
