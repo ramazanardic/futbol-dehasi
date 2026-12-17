@@ -37,7 +37,7 @@ TSI = dt.timezone(dt.timedelta(hours=3))
 RESULT_WAIT_MINUTES = 90
 RESULT_LOOKBACK_DAYS = 10
 KINDS = ("meta_golge", "pro", "pro_golge", "pro_xg", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
-         "nesine", "uyari", "mac_onu", "kor_pazar")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
+         "nesine", "uyari", "mac_onu", "kor_pazar", "faz6_golge")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 _RETRY_LEDGER_KEYS = {

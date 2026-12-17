@@ -36,6 +36,7 @@ def test_main_dispatches_only_stale_workflows():
     calls = []
     runs = {"global-odds.yml": [{"run_started_at": "2026-12-11T10:00:00Z", "conclusion": "success"}],
             "xg-guncelle.yml": [{"run_started_at": "2026-12-11T18:54:04Z", "conclusion": "success"}],
+            "faz6-golge.yml": [{"run_started_at": "2026-12-11T03:17:00Z", "conclusion": "success"}],
             "haftalik-karne.yml": [{"run_started_at": "2026-12-07T02:41:00Z", "conclusion": "success"}]}
 
     def gh(args):

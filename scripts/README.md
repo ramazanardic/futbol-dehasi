@@ -70,6 +70,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `ozellik_uret.py`: Faz 5 zamana sadık özellik tablosu (6 katman, gün kapanışlı) → `reports/research/ozellik_cache/ozellikler.pkl` (depoya girmez) ve kapsama raporu `reports/research/ozellik_katmani.md`.
 - `ozellik_ablasyon.py`: özellik katmanlarının walk-forward LightGBM ile örneklem dışı katkısı ve favori yanılgısı tablosu → `reports/research/ozellik_ablasyon.md`.
 - `faz7_dogrulama.py`: Faz 6 motoru (DC + LightGBM + piyasa stacking, ortak matris pazarları, güven kademesi, korner NB) için walk-forward öncesi/sonrası doğrulama; log-loss, Brier, ECE, kademe isabeti, CLV, ROI, düşüş, lig kırılımı → `reports/research/faz7_dogrulama.md`.
+- `faz6_golge.py`: Faz 6 fiyatsız maç motoru (DC + LightGBM stacking) canlı gölge kaydı. `--adim hazirla` günlük model paketini `.cache/faz6/` altına yazar (faz6-golge iş akışı, actions/cache); `kaydet` başlamamış ve pro kaydı olan maçları `faz6_golge.jsonl`ye ekler; `ozet` → `reports/ileri_kayit/FAZ6_GOLGE.md` (DC, DC+GBM, İlk Motor, Kapanış aynı maçlarda). Deney motorudur, seçim üretmez.
 - `xg_etki_olcum.py`: gerçek xG, şut tahminine göre ilk motoru iyileştiriyor mu (walk-forward) → `reports/research/xg_etki.md`.
 - `evaluate_corner_card_models.py`: takım korner/kart reytingleri lig ortalamasını geçiyor mu.
 - `pazar_kapsami_denetimi.py`: 20 bahis ailesi için `data/nesine_kayit` ve `MarketBook` sistem geneli pazar kapsamı denetimi (`docs/PAZAR_KAPSAMI_20_AILE.md`).
