@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T00:44:01+00:00.
+Son kayıt turu (UTC) 2026-12-17T01:44:14+00:00.
 Maç öncesi tahmin 771, doğrulanmış sonuç 691.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -42,11 +42,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 |---|---|---|---:|---:|---:|
 | 2026-12-17 | Marathón – Olimpia | 2.5 Üst | 1.72 | 1.92 | +11.63% |
 | 2026-12-17 | Marathón – Olimpia | 2.5 Alt | 1.50 | 1.38 | -8.00% |
-| 2026-12-17 | Marathón – Olimpia | 2Y 1 | 2.30 | 2.45 | +6.52% |
 | 2026-12-17 | Marathón – Olimpia | MS X | 2.68 | 2.54 | -5.22% |
-| 2026-12-17 | Marathón – Olimpia | MS 1 | 2.02 | 2.12 | +4.95% |
 | 2026-12-17 | Marathón – Olimpia | 2Y X | 2.13 | 2.03 | -4.69% |
+| 2026-12-17 | Marathón – Olimpia | Hnd(-1) 1 | 4.25 | 4.06 | -4.47% |
+| 2026-12-17 | Marathón – Olimpia | 2Y 1 | 2.30 | 2.40 | +4.35% |
+| 2026-12-17 | Marathón – Olimpia | MS 2 | 2.64 | 2.73 | +3.41% |
 | 2026-12-17 | PSM Makassar – Garudayaksa FC | MS X | 3.07 | 2.97 | -3.26% |
+| 2026-12-17 | Marathón – Olimpia | Dep 0.5 Alt | 2.33 | 2.27 | -2.58% |
 | 2026-12-17 | PSM Makassar – Garudayaksa FC | MS 1 | 1.60 | 1.64 | +2.50% |
-| 2026-12-17 | PSM Makassar – Garudayaksa FC | 2Y 1 | 1.92 | 1.96 | +2.08% |
-| 2026-12-17 | Marathón – Olimpia | 2Y 2 | 2.92 | 2.87 | -1.71% |
