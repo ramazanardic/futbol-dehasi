@@ -684,3 +684,19 @@ def test_requested_goal_and_half_markets_come_from_one_distribution(tmp_path):
     assert m.kapanis["0-1 Gol"] == pytest.approx(m.kapanis["1.5 Alt"], abs=1e-12)
     yari = next(x for x in text.splitlines() if x.startswith("- Yarı Motoru: "))
     assert all(k in yari for k in ("İY KG Var", "2Y KG Var", "İki Yarıda 1.5 Üst", "İki Yarıda KG Var"))
+
+
+def test_beraberlik_kademesi_adimi(tmp_path, monkeypatch):
+    cfg = {"kademeler": [{"ad": "aday", "dilim": 0.4, "esik": 0.27, "gecmis_gercek": 0.30},
+                         {"ad": "güçlü aday", "dilim": 0.2, "esik": 0.29, "gecmis_gercek": 0.32},
+                         {"ad": "en güçlü aday", "dilim": 0.1, "esik": 0.30, "gecmis_gercek": 0.33}]}
+    path = tmp_path / "beraberlik.json"
+    path.write_text(json.dumps(cfg), encoding="utf-8")
+    monkeypatch.setattr(G, "BERABERLIK_YOLU", path)
+    ctx = _ctx(tmp_path, [])
+    a, b, c = _guven_maci(**{"MS X": 0.31}), _guven_maci(**{"MS X": 0.28}), _guven_maci()
+    ctx.matches = [a, b, c]
+    assert "2 beraberlik adayı" in G.st_beraberlik(ctx)
+    assert a.beraberlik["kademe"] == "en güçlü aday" and a.beraberlik["gecmis_gercek"] == 0.33
+    assert b.beraberlik["kademe"] == "aday" and c.beraberlik == {}
+    assert G.beraberlik_kademesi(0.29, cfg)["kademe"] == "güçlü aday"
