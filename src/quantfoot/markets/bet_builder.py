@@ -14,9 +14,12 @@ price here is a marginal of a single joint distribution:
   allocation of the team's goals, so "MS 1 & Kane: Gol Atar" is coherent.
 * Assist legs are thinned conditionally on team goals, independently of the scorer legs
   (approximation).  Shots / passes / player-card legs are treated as independent of goals.
-* Corner legs and card legs are each exact ANDs inside their own joint distributions and
-  independent of goals and of each other: in `data/matches.csv` (2018+) corr(total corners,
-  goals) = -0.01, corr(total yellows, goals) = -0.04 and corr(corners, yellows) = -0.04.
+* Corner legs and card legs are each exact ANDs inside their own joint distributions.
+  Corners follow the game state: a trailing side wins more corners, so each team's corners are
+  tilted by the final goal difference (`OYUN_DURUMU_KORNER`) while the corner distribution summed
+  over goal differences stays exactly the book's.  Card legs stay independent of goals and of corners
+  (corr(total yellows, goals) = -0.04, corr(corners, yellows) = -0.04 in 2018+; conditioning cards on
+  the result did not improve out-of-sample combos, audit O33).
 """
 
 from __future__ import annotations
@@ -34,6 +37,54 @@ from quantfoot.markets.goal_timing import GoalTimingModel
 from quantfoot.markets.player_markets import PlayerProfile, on_pitch_fraction, price_player_markets
 
 _SCORER_MIN = {"Gol Atar": 1, "2+ Gol": 2, "Hat-trick": 3}
+
+# Final goal difference (home - away, clipped to -3..+3) -> mean multiplier of (home, away) corners against
+# the pre-match expectation (same league, same 1X2 strength bin). Estimated on matches.csv 2018-07..2023-06
+# (25.471 matches); the 2023-07+ test reproduces it (home at -1: 1.068 vs 1.096, at +2: 0.920 vs 0.915).
+# Out of sample (2023-07+, 6.000 matches) seven of eight result x corner combinations improve,
+# e.g. "MS 1 & Korner 1" log-loss -0.00155 [-0.00277, -0.00033], "MS 2 & Dep Korner 4.5 Üst" -0.00194.
+OYUN_DURUMU_KORNER = (
+    (1.005, 1.068, 1.070, 1.036, 0.945, 0.920, 0.929),
+    (0.930, 0.917, 0.949, 1.000, 1.059, 1.057, 1.002),
+)
+_GD_MIN, _GD_MAX = -3, 3
+
+
+def _egik(log_pmf: np.ndarray, ch: np.ndarray, ca: np.ndarray, hedef_h: float, hedef_a: float) -> np.ndarray:
+    """Exponential tilt of a (home, away) pmf so the means become ``hedef_h`` and ``hedef_a``."""
+    th = ta = 0.0
+    for _ in range(60):
+        z = log_pmf + th * ch + ta * ca
+        w = np.exp(z - z.max())
+        w /= w.sum()
+        eh, ea = float((w * ch).sum()), float((w * ca).sum())
+        if abs(eh - hedef_h) < 1e-9 and abs(ea - hedef_a) < 1e-9:
+            break
+        th = float(np.clip(th + 0.7 * np.log(hedef_h / max(eh, 1e-12)), -1.0, 1.0))
+        ta = float(np.clip(ta + 0.7 * np.log(hedef_a / max(ea, 1e-12)), -1.0, 1.0))
+    return w
+
+
+def oyun_durumu_korner(pmf: np.ndarray, p_gd: np.ndarray) -> np.ndarray:
+    """Corner pmf conditional on each final goal difference -3..+3, shape (7, H, A).
+
+    ``p_gd`` is the match's probability of each goal difference. The tilted tables are raked so that
+    ``sum_v p_gd[v] * out[v]`` equals ``pmf`` exactly: a corner leg alone keeps the book's price."""
+    p_gd = np.asarray(p_gd, float)
+    ch, ca = np.indices(pmf.shape)
+    log_pmf = np.log(np.maximum(pmf, 1e-300))
+    mh, ma = (np.asarray(m, float) for m in OYUN_DURUMU_KORNER)
+    eh0, ea0 = float((pmf * ch).sum()), float((pmf * ca).sum())
+    mh, ma = mh / float(p_gd @ mh), ma / float(p_gd @ ma)  # the mixture keeps the expected corners
+    out = np.stack([_egik(log_pmf, ch, ca, eh0 * mh[v], ea0 * ma[v]) for v in range(len(p_gd))])
+    var = p_gd > 0
+    for _ in range(50):
+        mix = np.tensordot(p_gd, out, axes=1)
+        out *= np.divide(pmf, mix, out=np.zeros_like(pmf), where=mix > 0)[None]
+        out[var] /= out[var].sum(axis=(1, 2), keepdims=True)
+        if np.abs(np.tensordot(p_gd, out, axes=1) - pmf).max() < 1e-12:
+            break
+    return out
 
 
 @dataclass(frozen=True)
@@ -204,12 +255,15 @@ def price_bet_builder(
                     table[k] *= 1.0 - (1.0 - qa) ** k
             weight = weight * table[goals]
 
-    prob = float(weight.sum()) * indep_factor
     if corner_legs:
         mask = np.ones_like(corners.pmf, dtype=bool)
         for leg in corner_legs:
             mask &= corners.event_mask(leg)
-        prob *= float(corners.pmf[mask].sum())
+        gd = np.clip(g.fh - g.fa, _GD_MIN, _GD_MAX) - _GD_MIN
+        p_gd = np.bincount(gd.ravel(), g.p.ravel(), minlength=_GD_MAX - _GD_MIN + 1)
+        by_gd = oyun_durumu_korner(corners.pmf, p_gd)[:, mask].sum(axis=1)
+        weight = weight * by_gd[gd]
+    prob = float(weight.sum()) * indep_factor
     if card_legs:
         mask = np.ones_like(cards.pmf, dtype=bool)
         for leg in card_legs:
