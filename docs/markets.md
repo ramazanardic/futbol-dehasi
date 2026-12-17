@@ -24,10 +24,12 @@ Python'dan: `quantfoot.markets.build_market_book(...)` ve `quantfoot.markets.pri
 Bütün gol pazarları tek bir 4 boyutlu dağılımdan türetilir:
 `J[h1, a1, h2, a2]` = ev/deplasman golleri, ilk ve ikinci yarı ayrı.
 
-1. İlk yarı skor matrisi (COM-Poisson + FGM bağımlılığı) ve ilk yarı skoruna göre ikinci
-   yarı matrisleri (oyun durumu çarpanları) çarpılarak J kurulur.
-2. J, **iteratif oransal uydurma (IPF)** ile hem maç sonu skor matrisine (15×15, kuyruk-gol
-   rejimi) hem ilk yarı skor matrisine tam olarak hizalanır (`rake_joint_to_margins`).
+1. Maç sonu skor matrisi (15×15, kuyruk-gol rejimi ya da verilen tablo) Yarı Motoru'nun
+   koşullu tablosuyla P(İY skoru | MS skoru) çarpılarak J kurulur (`yari_motoru.half_joint`;
+   ~190 bin İY'li maçtan sayım, binom bölüşüme büzülmüş, son sezon ve lig İY payına taşınmış).
+2. J'nin maç sonu marjı verilen tablonun kendisidir; İY/MS, yarı skorları ve yarı KG panelde,
+   günlük raporda ve Kapanış köprüsünde gösterilenle aynıdır (Aralık 2026 öncesindeki elle konmuş
+   oyun durumu çarpanları kaldırıldı).
 3. Her seçim J üzerinde bir olaydır; kombineler olayların kesişimidir. Böylece bütün
    pazarlar birbiriyle tutarlıdır: ör. İY/MS satırları İY sonucuna, sütunları MS'ye eşit;
    İY + 2Y gol beklentisi = MS gol beklentisi; "Ev gol yemeden kazanır" = "MS 1 & Dep 0.5 Alt".
@@ -47,7 +49,7 @@ Bu, kombine fiyatlarının tek bir tutarlı dağılımın marjinalleri olması i
 | 4 | Alt/Üst 0.5–5.5 | `goal_markets` | J; ayrıca Asya alt/üst 1.50–4.50 (çeyrek çizgiler) | Kulüplerde COM-Poisson ν=1.10, milli/genç maçlarda Gamma-Poisson (bkz. `tail_goals.py`; Zhang ve ark. 2026, arXiv:2607.18009; Florez ve ark. 2024, arXiv:2409.17129) |
 | 5 | Toplam Gol Aralığı | `goal_markets` | 0-1, 2-3, 4-5, 6+ (ayrıca 2-4, 3-5) | — |
 | 6 | Tek/Çift | `goal_markets` | MS ve İY | — |
-| 7 | Karşılıklı Gol | `goal_markets` | MS, İY, 2Y, iki yarıda KG | Devre içi FGM bağımlılığı `halves_btts` ile aynı parametrizasyon |
+| 7 | Karşılıklı Gol | `goal_markets` | MS, İY, 2Y, iki yarıda KG | Yarı KG Yarı Motoru ortak dağılımından (`halves_btts` artık fiyatlamada kullanılmıyor) |
 | 8 | Avrupa Handikabı | `goal_markets` | `Hnd(-1) 1/0/2` … ±3 | Test: Hnd(−1) 1 = Asya −1.5 |
 | 9 | Asya Handikabı | `goal_markets.asian_handicap` | Tam / yarım / çeyrek çizgi; kazan, yarım kazan, iade, yarım kayıp | Test: adil oranda EV = 0 |
 | 10 | Doğru Skor | `goal_markets` | 0-0…6-6 + "Diğer" | Kuyruk 15×15 matristen |

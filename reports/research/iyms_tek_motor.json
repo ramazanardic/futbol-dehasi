@@ -1,0 +1,188 @@
+{
+ "mac": 41989,
+ "sezonlar": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "eski_ref": "77a41e9",
+ "pazarlar": {
+  "iyms": {
+   "log_loss": {
+    "yari_motoru": 1.88272,
+    "predictor_eski": 1.88247,
+    "omni_eski": 1.88333
+   },
+   "yari_eksi_predictor_eski": [
+    0.00025,
+    -9e-05,
+    0.00059
+   ],
+   "yari_eksi_omni_eski": [
+    -0.00061,
+    -0.00098,
+    -0.00026
+   ],
+   "hucreler": {
+    "1/1": {
+     "gercek": 0.2559,
+     "yari_motoru": 0.2584,
+     "predictor_eski": 0.2576,
+     "omni_eski": 0.2606
+    },
+    "1/0": {
+     "gercek": 0.0541,
+     "yari_motoru": 0.0514,
+     "predictor_eski": 0.0503,
+     "omni_eski": 0.0484
+    },
+    "1/2": {
+     "gercek": 0.0232,
+     "yari_motoru": 0.0225,
+     "predictor_eski": 0.0229,
+     "omni_eski": 0.0208
+    },
+    "0/1": {
+     "gercek": 0.1454,
+     "yari_motoru": 0.1482,
+     "predictor_eski": 0.1463,
+     "omni_eski": 0.1467
+    },
+    "0/0": {
+     "gercek": 0.1555,
+     "yari_motoru": 0.1576,
+     "predictor_eski": 0.1582,
+     "omni_eski": 0.1624
+    },
+    "0/2": {
+     "gercek": 0.1099,
+     "yari_motoru": 0.1097,
+     "predictor_eski": 0.1115,
+     "omni_eski": 0.1132
+    },
+    "2/1": {
+     "gercek": 0.0266,
+     "yari_motoru": 0.0257,
+     "predictor_eski": 0.0284,
+     "omni_eski": 0.0251
+    },
+    "2/0": {
+     "gercek": 0.0521,
+     "yari_motoru": 0.0485,
+     "predictor_eski": 0.049,
+     "omni_eski": 0.0467
+    },
+    "2/2": {
+     "gercek": 0.1773,
+     "yari_motoru": 0.1779,
+     "predictor_eski": 0.1758,
+     "omni_eski": 0.1762
+    }
+   }
+  },
+  "iy_1x2": {
+   "log_loss": {
+    "yari_motoru": 1.041,
+    "predictor_eski": 1.04097,
+    "omni_eski": 1.0412
+   },
+   "yari_eksi_predictor_eski": [
+    3e-05,
+    -0.00015,
+    0.00021
+   ],
+   "yari_eksi_omni_eski": [
+    -0.0002,
+    -0.00044,
+    4e-05
+   ]
+  },
+  "iy_skor": {
+   "log_loss": {
+    "yari_motoru": 1.89733,
+    "omni_eski": 1.89756
+   },
+   "yari_eksi_omni_eski": [
+    -0.00023,
+    -0.00066,
+    0.00019
+   ]
+  },
+  "iy_05_ust": {
+   "log_loss": {
+    "yari_motoru": 0.60331,
+    "predictor_eski": 0.60344,
+    "omni_eski": 0.60362
+   },
+   "yari_eksi_predictor_eski": [
+    -0.00013,
+    -0.00035,
+    7e-05
+   ],
+   "yari_eksi_omni_eski": [
+    -0.00031,
+    -0.00055,
+    -9e-05
+   ]
+  },
+  "iki_yari_kg": {
+   "log_loss": {
+    "yari_motoru": 0.19876,
+    "omni_eski": 0.19869,
+    "halves_btts_eski": 0.19872
+   },
+   "yari_eksi_omni_eski": [
+    7e-05,
+    -4e-05,
+    0.00018
+   ],
+   "yari_eksi_halves_btts_eski": [
+    5e-05,
+    -0.00013,
+    0.00023
+   ]
+  },
+  "3.5_ust": {
+   "log_loss": {
+    "yari_motoru": 0.57815,
+    "kapanis_site_eski": 0.57812
+   },
+   "yari_eksi_kapanis_site_eski": [
+    3e-05,
+    -0.00019,
+    0.00023
+   ]
+  },
+  "4.5_ust": {
+   "log_loss": {
+    "yari_motoru": 0.38433,
+    "kapanis_site_eski": 0.38419
+   },
+   "yari_eksi_kapanis_site_eski": [
+    0.00013,
+    -0.00016,
+    0.00042
+   ]
+  },
+  "5.5_ust": {
+   "log_loss": {
+    "yari_motoru": 0.2046,
+    "kapanis_site_eski": 0.20484
+   },
+   "yari_eksi_kapanis_site_eski": [
+    -0.00024,
+    -0.00053,
+    2e-05
+   ]
+  }
+ },
+ "goreli_fark_ortalama": {
+  "predictor_eski 2/1": 0.117,
+  "predictor_eski 1/2": 0.0508,
+  "omni_eski 2/1": 0.0376,
+  "omni_eski 1/2": 0.0698
+ }
+}

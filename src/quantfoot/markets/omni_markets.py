@@ -5,13 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import numpy as np
 
-from quantfoot.markets.halves_btts import half_model_params
 from quantfoot.markets.tail_goals import (
     DEFAULT_RHO,
     MARKET_RESIDUAL_LIMIT,
     MarketConstraintError,
-    _apply_dixon_coles_low_scores,
-    com_poisson_pmf,
     league_tail_regime,
     regime_score_matrix,
 )
@@ -81,103 +78,39 @@ class OmniMarketBundle:
         return out
 
 
-def rake_joint_to_margins(
-    joint: np.ndarray,
-    target_ft: np.ndarray,
-    target_ht: np.ndarray,
-    max_iter: int = 300,
-    tol: float = 1e-10,
-) -> np.ndarray:
-    """Iterative proportional fitting of J[h1, a1, h2, a2] to a full-time and a half-time score margin.
-
-    The FT margin is the distribution of (h1 + h2, a1 + a2); the HT margin is (h1, a1).
-    `target_ft` must be (2G-1) x (2G-1) for a G x G x G x G joint.
-    """
-    g = joint.shape[0]
-    n = 2 * g - 1
-    if target_ft.shape != (n, n):
-        raise ValueError(f"target_ft must have shape {(n, n)}, got {target_ft.shape}")
-    i1, j1, i2, j2 = np.indices(joint.shape)
-    ft_idx = ((i1 + i2) * n + (j1 + j2)).ravel()
-    ht_idx = (i1 * g + j1).ravel()
-    tgt_ft = (target_ft / target_ft.sum()).ravel()
-    tgt_ht = (target_ht / target_ht.sum()).ravel()
-    flat = joint.ravel().astype(float).copy()
-    flat /= flat.sum()
-    for _ in range(max_iter):
-        cur_ft = np.bincount(ft_idx, flat, minlength=n * n)
-        flat *= np.divide(tgt_ft, cur_ft, out=np.zeros_like(tgt_ft), where=cur_ft > 0)[ft_idx]
-        cur_ht = np.bincount(ht_idx, flat, minlength=g * g)
-        flat *= np.divide(tgt_ht, cur_ht, out=np.zeros_like(tgt_ht), where=cur_ht > 0)[ht_idx]
-        if np.max(np.abs(np.bincount(ft_idx, flat, minlength=n * n) - tgt_ft)) < tol:
-            break
-    flat /= flat.sum()
-    return flat.reshape(joint.shape)
-
-
-# Second-half scoring multipliers (home, away) by half-time state; rescaled to conserve the 2H mean.
-GAME_STATE_MULTS: dict[str, tuple[float, float]] = {
-    "00": (0.965, 0.955),       # 0-0 at HT reflects tighter defensive lock
-    "tied_g": (1.025, 1.025),   # 1-1+ at HT reflects open transition tempo
-    "h_plus1": (0.960, 1.095),  # Home +1 at HT -> Away pushes harder in 2H (1/0, 1/2)
-    "a_plus1": (1.105, 0.955),  # Away +1 at HT -> Home pushes harder in 2H (2/0, 2/1)
-    "h_plus2": (1.030, 0.990),
-    "a_plus2": (0.990, 1.040),
-}
-
-
-def game_state_mults(z: float, g: float, l1: float, t1: float, l2: float, t2: float) -> dict[str, tuple[float, float]]:
-    """Symmetric game-state multipliers: z = 0-0, g = level with goals, l/t = leader/trailer at +1 and +2."""
-    return {"00": (z, z), "tied_g": (g, g), "h_plus1": (l1, t1), "a_plus1": (t1, l1), "h_plus2": (l2, t2), "a_plus2": (t2, l2)}
-
-
 def compute_omni_markets(
     mu_home: float,
     mu_away: float,
     league: str | None = None,
     ft_matrix: np.ndarray | None = None,
-    first_half_share: float | None = None,
-    home_1h_urgency_shift: float = 0.0,
-    away_1h_urgency_shift: float = 0.0,
-    max_half_goals: int = 7,
     max_ft_goals: int = 14,
-    state_mults: dict[str, tuple[float, float]] | None = None,
     *,
     strict: bool = False,
     high_total_rho_taper: bool | None = None,
 ) -> OmniMarketBundle:
     """Compute unified probabilities across all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets.
 
-    Uses empirically calibrated (184,276 matches) first-half goal shares, mean-conserving
-    second-half game-state elasticity (trailing team urgency & 0-0 tactical lock), and
-    15x15 tail-preserving full-time matrices. In strict mode, incompatible
-    half-/full-time input targets raise MarketConstraintError instead of pricing.
+    The full-time score matrix is the given ``ft_matrix`` or the league tail-regime matrix for (mu_home, mu_away).
+    Half-time goals come from the Yarı Motoru conditional table P(HT score | FT score) (~190k matches with
+    half-time scores, shrunk to the binomial split, tilted to the recent and league first-half share), so İY/MS,
+    half scores and half BTTS here are the same numbers the panel, the daily report and the Kapanış bridge show.
+    (Until Dec 2026 this module had its own hand-set game-state multipliers that inflated 1/2 by ~15 %.)
+    In strict mode a full-time matrix whose mass beyond 10 goals exceeds the residual limit raises
+    MarketConstraintError instead of being truncated.
     """
+    from quantfoot.models import yari_motoru as ym
+
     mu_h = float(max(0.05, mu_home))
     mu_a = float(max(0.05, mu_away))
 
-    a1_base, _match_kappa, _half_alpha, fgm_1h, _fgm_2h = half_model_params(league)
-    com_nu, alpha_nb, shared_kappa = league_tail_regime(league)
-
-    if first_half_share is not None:
-        a1_base = float(np.clip(first_half_share, 0.30, 0.55))
-
-    # Empirical home vs away 1H split (+0.0023 home / -0.0023 away around a1_base) + urgency shifts
-    a1_h = float(np.clip(a1_base + 0.0023 + home_1h_urgency_shift, 0.28, 0.58))
-    a1_a = float(np.clip(a1_base - 0.0023 + away_1h_urgency_shift, 0.28, 0.58))
-
-    lam1_h = max(0.02, mu_h * a1_h)
-    lam1_a = max(0.02, mu_a * a1_a)
-    lam2_h_base = max(0.02, mu_h * (1.0 - a1_h))
-    lam2_a_base = max(0.02, mu_a * (1.0 - a1_a))
-
-    # 1. Full-Time 15x15 score matrix (preserving tail goals 0..14 and Dixon-Coles low-score rho)
+    # 1. Full-Time score matrix (given, or tail-preserving 15x15 league regime matrix)
     if ft_matrix is not None:
         mat_ft = np.asarray(ft_matrix, dtype=float)
         if mat_ft.ndim != 2 or np.any(mat_ft < 0) or not np.isfinite(mat_ft).all() or mat_ft.sum() <= 0:
             raise MarketConstraintError("Invalid full-time matrix for joint projection.")
         mat_ft = mat_ft / mat_ft.sum()
     else:
+        com_nu, alpha_nb, shared_kappa = league_tail_regime(league)
         mat_ft = regime_score_matrix(
             mu_h,
             mu_a,
@@ -188,93 +121,23 @@ def compute_omni_markets(
             max_goals=max_ft_goals,
             high_total_rho_taper=high_total_rho_taper,
         )
+    tail = float(1.0 - mat_ft[: ym.N, : ym.N].sum())
+    if strict and tail > MARKET_RESIDUAL_LIMIT:
+        raise MarketConstraintError(f"Full-time mass beyond {ym.N - 1} goals {tail:.6g} exceeds the residual limit.")
 
-    # 2. First-Half score matrix (0..max_half_goals)
-    nu_half = com_nu if com_nu is not None else 1.0
-    p1_h = com_poisson_pmf(lam1_h, nu_half, max_half_goals)
-    p1_a = com_poisson_pmf(lam1_a, nu_half, max_half_goals)
-    mat_1h = np.outer(p1_h, p1_a)
-    if abs(fgm_1h) > 1e-6:
-        # Binary FGM scores matching halves_btts: P(both score) = ph*pa*(1 + fgm*p0_h*p0_a)
-        s1_h = np.where(np.arange(max_half_goals + 1) == 0, -(1.0 - p1_h[0]), p1_h[0])
-        s1_a = np.where(np.arange(max_half_goals + 1) == 0, -(1.0 - p1_a[0]), p1_a[0])
-        cop1 = np.clip(1.0 + fgm_1h * np.outer(s1_h, s1_a), 0.25, 2.5)
-        mat_1h = mat_1h * cop1
-    mat_1h /= mat_1h.sum()
-
-    # 3. Mean-conserving game-state conditional 2H matrices for 9-way HT/FT & 2H markets
-    raw_mults = state_mults if state_mults is not None else GAME_STATE_MULTS
-
-    G = max_half_goals + 1
-    state_probs = {k: 0.0 for k in raw_mults}
-    for i1 in range(G):
-        for j1 in range(G):
-            if i1 == 0 and j1 == 0:
-                sk = "00"
-            elif i1 == j1:
-                sk = "tied_g"
-            elif i1 - j1 == 1:
-                sk = "h_plus1"
-            elif j1 - i1 == 1:
-                sk = "a_plus1"
-            elif i1 - j1 >= 2:
-                sk = "h_plus2"
-            else:
-                sk = "a_plus2"
-            state_probs[sk] += float(mat_1h[i1, j1])
-
-    norm_h = 1.0 / max(sum(state_probs[k] * raw_mults[k][0] for k in raw_mults), 1e-6)
-    norm_a = 1.0 / max(sum(state_probs[k] * raw_mults[k][1] for k in raw_mults), 1e-6)
-
-    mats_2h: dict[str, np.ndarray] = {}
-    dc_2h = -0.04
-    for sk, (mh, ma) in raw_mults.items():
-        l2h = lam2_h_base * mh * norm_h
-        l2a = lam2_a_base * ma * norm_a
-        p2h = com_poisson_pmf(l2h, nu_half, max_half_goals)
-        p2a = com_poisson_pmf(l2a, nu_half, max_half_goals)
-        # Dixon-Coles: tau(1,0) = 1 + mu_away*rho, tau(0,1) = 1 + mu_home*rho (shared implementation)
-        m2 = _apply_dixon_coles_low_scores(np.outer(p2h, p2a), l2h, l2a, dc_2h)
-        m2 /= m2.sum()
-        mats_2h[sk] = m2
-
-    # Joint J[h1, a1, h2, a2] = P(1H score) * P(2H score | 1H game state)
-    joint = np.zeros((G, G, G, G), dtype=float)
-    for i1 in range(G):
-        for j1 in range(G):
-            if i1 == 0 and j1 == 0:
-                sk = "00"
-            elif i1 == j1:
-                sk = "tied_g"
-            elif i1 - j1 == 1:
-                sk = "h_plus1"
-            elif j1 - i1 == 1:
-                sk = "a_plus1"
-            elif i1 - j1 >= 2:
-                sk = "h_plus2"
-            else:
-                sk = "a_plus2"
-            joint[i1, j1] = float(mat_1h[i1, j1]) * mats_2h[sk]
-
-    # Rake the joint so its FT score margin equals mat_ft and its 1H margin equals mat_1h.
-    n_ft = 2 * G - 1
-    target_ft = np.zeros((n_ft, n_ft), dtype=float)
-    k_ft = min(n_ft, mat_ft.shape[0], mat_ft.shape[1])
-    target_ft[:k_ft, :k_ft] = mat_ft[:k_ft, :k_ft]
-    joint = rake_joint_to_margins(joint, target_ft, mat_1h)
+    # 2. Joint J[h1, a1, h2, a2] from the single Yarı Motoru table; its FT margin is mat_ft itself.
+    prm = ym.load_params()
+    joint = ym.half_joint(mat_ft, division=ym.resolve_division(league, prm), params=prm)
 
     if not np.isfinite(joint).all() or joint.sum() <= 0:
         raise MarketConstraintError("Joint projection does not have finite positive mass.")
     mat_2h = joint.sum(axis=(0, 1))
+    G = joint.shape[0]
+    n_ft = 2 * G - 1
     i1g, j1g, i2g, j2g = np.indices(joint.shape)
     ft_idx = ((i1g + i2g) * n_ft + j1g + j2g).ravel()
     mat_ft = np.bincount(ft_idx, weights=joint.ravel(), minlength=n_ft * n_ft).reshape(n_ft, n_ft)
-    actual_ht = joint.sum(axis=(2, 3))
-    residual = max(float(np.max(np.abs(mat_ft - target_ft / target_ft.sum()))),
-                   float(np.max(np.abs(actual_ht - mat_1h))))
-    if strict and residual > MARKET_RESIDUAL_LIMIT:
-        raise MarketConstraintError(f"HT/FT joint projection residual {residual:.6g} exceeds {MARKET_RESIDUAL_LIMIT:g}.")
-    mat_1h = actual_ht
+    mat_1h = joint.sum(axis=(2, 3))
     ht_code = np.sign(i1g - j1g)
     ft_code = np.sign((i1g + i2g) - (j1g + j2g))
     order = (1, 0, -1)  # rows/cols: '1', '0', '2'

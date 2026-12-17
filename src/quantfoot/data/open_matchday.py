@@ -856,7 +856,8 @@ def forecast_from_league_data(
             # where only the standard library is installed.
             from quantfoot.models.kapanis_site import kapanis_site_forecast
 
-            kap = kapanis_site_forecast(fx.sharp_1x2_odds, fx.over25_odds)
+            # Lig kodu Yarı Motoru'nun lig İY payını seçer (bilinmeyen lig genel payı alır).
+            kap = kapanis_site_forecast(fx.sharp_1x2_odds, fx.over25_odds, division=league_code)
         if kap is not None:
             kapanis_count += 1
             mk = kap["markets"]
@@ -893,6 +894,7 @@ def forecast_from_league_data(
                 "asian_handicap_home": pred["markets"]["asian_handicap_home"],
                 "top_scores": pred["markets"]["top_scores"][:5],
                 "matrix_5x5": pred["markets"]["matrix_5x5"],
+                "first_half": pred["markets"].get("first_half"),
                 "ht_ft": pred["markets"].get("ht_ft"),
             }
 
@@ -928,7 +930,8 @@ def forecast_from_league_data(
                     **shown,
                     "engine_sources": {
                         "1x2": shown["engine"],
-                        "ht_ft": "Yarı Motoru" if kap is not None else FIRST_ENGINE_NAME,
+                        # İlk Motor maçlarında da İY/MS Yarı Motoru'ndan (İlk Motor'un skor tablosuyla).
+                        "ht_ft": "Yarı Motoru" if shown.get("ht_ft") else FIRST_ENGINE_NAME,
                         "model_components": FIRST_ENGINE_NAME,
                         "uncertainty": FIRST_ENGINE_NAME,
                     },

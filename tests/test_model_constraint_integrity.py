@@ -29,12 +29,20 @@ def test_strict_score_rake_accepts_compatible_anchors():
     assert tail_goals.matrix_over_probability(result, 2.5) == pytest.approx(.4, abs=1e-8)
 
 
-def test_omni_outputs_actual_joint_margins_even_when_input_targets_conflict():
+def test_omni_joint_keeps_the_given_full_time_matrix_and_reads_markets_from_it():
     ft = np.zeros((15, 15))
     ft[0, 0], ft[1, 0] = .8, .2
-    market = compute_omni_markets(1.6, 1.1, ft_matrix=ft)
+    market = compute_omni_markets(1.6, 1.1, ft_matrix=ft, strict=True)
+    assert market.ft_1x2["1"] == pytest.approx(.2, abs=1e-4)
     assert market.ft_1x2["1"] == pytest.approx(goal_probability("MS 1", market.joint), abs=.00005)
     assert market.ht_ou["İY 0.5 Üst"] == pytest.approx(goal_probability("İY 0.5 Üst", market.joint), abs=.00005)
+    # A 1-0 can only be 0-0 or 1-0 at half time, so İY 0.5 Üst <= MS 1.
+    assert 0.0 < market.ht_ou["İY 0.5 Üst"] < .2
+
+
+def test_omni_strict_rejects_mass_the_half_table_cannot_hold():
+    ft = np.zeros((15, 15))
+    ft[0, 0], ft[12, 0] = .9, .1
     with pytest.raises(ValueError, match="residual"):
         compute_omni_markets(1.6, 1.1, ft_matrix=ft, strict=True)
 

@@ -277,21 +277,21 @@ def test_omni_htft_matches_both_ht_and_ft_marginals(mu_h, mu_a, league):
         assert col == pytest.approx(b.ft_1x2[code], abs=2e-3)
 
 
-def test_omni_first_half_fgm_matches_halves_btts_parametrization():
-    from quantfoot.markets.halves_btts import half_model_params
+def test_omni_half_markets_are_the_yari_motoru_numbers():
+    import numpy as np
+
     from quantfoot.markets.omni_markets import compute_omni_markets
-    from quantfoot.markets.tail_goals import com_poisson_pmf, league_tail_regime
+    from quantfoot.markets.tail_goals import DEFAULT_RHO, league_tail_regime, regime_score_matrix
+    from quantfoot.models import yari_motoru as ym
 
-    mu_h, mu_a = 1.6, 1.1
-    a1, _, _, fgm_1h, _ = half_model_params("e0")
-    p_h = com_poisson_pmf(mu_h * (a1 + 0.0023), league_tail_regime("e0")[0], 7)
-    p_a = com_poisson_pmf(mu_a * (a1 - 0.0023), league_tail_regime("e0")[0], 7)
-    ph, pa = 1.0 - p_h[0], 1.0 - p_a[0]
-    # Same binary FGM as halves_btts: P(0-0) = p0_h*p0_a*(1 + fgm*ph*pa), marginals preserved.
-    expected_1h_00 = p_h[0] * p_a[0] * (1.0 + fgm_1h * ph * pa)
-
-    b = compute_omni_markets(mu_h, mu_a, league="e0")
-    assert b.ht_ou["İY 0.5 Alt"] == pytest.approx(expected_1h_00, abs=1e-3)
+    nu, alpha, kappa = league_tail_regime("e0")
+    ft = regime_score_matrix(1.6, 1.1, alpha_nb=alpha, rho=DEFAULT_RHO, shared_kappa=kappa, com_nu=nu, max_goals=14)
+    b = compute_omni_markets(1.6, 1.1, league="e0", ft_matrix=ft)
+    y = ym.predict_from_grid(ym.fit_to_engine_grid(np.asarray(ft)), division="E0")
+    for lab in ym.HTFT_LABELS:
+        assert b.ht_ft[lab] == pytest.approx(y[f"İY/MS {lab}"], abs=1e-4)
+    assert b.ht_ou["İY 0.5 Alt"] == pytest.approx(y["İY Skor 0-0"], abs=1e-4)
+    assert b.btts["1Y ve 2Y KG Var"] == pytest.approx(y["İki Yarıda KG Var"], abs=1e-4)
 
 
 @pytest.mark.parametrize("nu,alpha,kappa", [(1.0, 0.0, 0.0), (1.05, 0.0, 0.02), (1.10, 0.0, 0.0), (1.0, 0.09, 0.07)])

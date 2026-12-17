@@ -8,7 +8,6 @@ import numpy as np
 from scipy.special import softmax
 
 from quantfoot.markets.devig import DevigMethod, devig
-from quantfoot.markets.halves_btts import compute_halves_btts, half_model_params
 from quantfoot.markets.pricing import expected_ah_ev, price_all_markets
 from quantfoot.markets.tail_goals import matrix_over_probability
 from quantfoot.strategy.kelly import baker_mchale_kelly_fraction, kelly_fraction
@@ -320,21 +319,16 @@ def evaluate_halves_btts_value(
     prob_std: float = 0.015,
 ) -> list[BetOpportunity]:
     """Identify +EV opportunities across 1H BTTS, 2H BTTS, and Both-Halves BTTS."""
-    a1, kappa, h_alpha, fgm1, fgm2 = half_model_params(league_slug)
-    hb = compute_halves_btts(
-        mu_home,
-        mu_away,
-        first_half_share=a1,
-        match_kappa=kappa,
-        half_alpha=h_alpha,
-        fgm_1h=fgm1,
-        fgm_2h=fgm2,
-    )
+    # Yarı KG olasılıkları omni pazar motorunun ortak dağılımından, o da Yarı Motoru'nun koşullu tablosundan
+    # gelir; önceden ayrı bir Gamma-Poisson modeli (halves_btts) iki yarı KG'yi omni'den farklı veriyordu.
+    from quantfoot.markets.omni_markets import compute_omni_markets
+
+    kg = compute_omni_markets(mu_home, mu_away, league=league_slug).btts
     opps: list[BetOpportunity] = []
     specs = (
-        ("1H BTTS", "1H BTTS Yes", "1H BTTS No", hb.p_1h_kg, offered_1h_btts),
-        ("2H BTTS", "2H BTTS Yes", "2H BTTS No", hb.p_2h_kg, offered_2h_btts),
-        ("Both-Halves BTTS", "Both Halves Yes", "Both Halves No", hb.p_both_halves_kg, offered_both_halves),
+        ("1H BTTS", "1H BTTS Yes", "1H BTTS No", kg["1. Yarı KG Var"], offered_1h_btts),
+        ("2H BTTS", "2H BTTS Yes", "2H BTTS No", kg["2. Yarı KG Var"], offered_2h_btts),
+        ("Both-Halves BTTS", "Both Halves Yes", "Both Halves No", kg["1Y ve 2Y KG Var"], offered_both_halves),
     )
     for mkt, y_lbl, n_lbl, p_yes, pair in specs:
         if pair is not None and len(pair) == 2:
