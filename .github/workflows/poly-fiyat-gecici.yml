@@ -1,0 +1,27 @@
+name: poly-fiyat-gecici
+on:
+  push:
+    branches: [arastirma/poly-tarihce]
+    paths: [".github/workflows/poly-fiyat-gecici.yml", "scripts/poly_fiyat_yeniden.py"]
+permissions:
+  contents: write
+jobs:
+  fiyat:
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/poly_fiyat_yeniden.py --girdi arastirma_cikti/polymarket.jsonl.gz --cikti arastirma_cikti/pm_fiyat_${{ matrix.parca }}.jsonl.gz --parca ${{ matrix.parca }} --parca-sayisi 4
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f arastirma_cikti/pm_fiyat_${{ matrix.parca }}.jsonl.gz; git commit -q -m "arastirma: v2 fiyat parça ${{ matrix.parca }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin arastirma/poly-tarihce && git push -q && exit 0; sleep $((RANDOM % 20 + 5)); done
+          exit 1
