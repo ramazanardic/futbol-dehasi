@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T08:59:39+00:00.
+Son kayıt turu (UTC) 2026-12-17T09:59:47+00:00.
 Maç öncesi tahmin 819, doğrulanmış sonuç 693.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -40,7 +40,6 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-17 | Shan United – Port FC | 2Y 1 | 11.85 | 8.75 | -26.16% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Yok | 7.86 | 9.48 | +20.61% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | 2Y 2 | 3.08 | 3.71 | +20.45% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + 1.5 Üst | 3.97 | 4.77 | +20.15% |
@@ -50,3 +49,4 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | 2.5 Üst + KG Yok | 7.11 | 6.09 | -14.35% |
 | 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | Hnd(-1) 1 | 2.45 | 2.11 | -13.88% |
 | 2026-12-17 | PSM Makassar – Garudayaksa FC | Hnd(-1) 1 | 2.74 | 2.36 | -13.87% |
+| 2026-12-17 | PSM Makassar – Garudayaksa FC | Dep 0.5 Alt | 2.42 | 2.09 | -13.64% |
