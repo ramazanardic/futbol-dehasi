@@ -62,3 +62,21 @@ def test_ledger_read_applies_record_time(tmp_path):
     led.append("nesine", [row])
     got = led.read("nesine")[0]["oranlar"]
     assert got["MS 1 + KG Yok"] == 1.33 and got["MS 2 + KG Var"] == 34.5
+
+
+def test_ledger_read_recomputes_ev_of_corrected_odds(tmp_path):
+    # motor_p doğru adla yazıldı; ev ise yanlış adlı orandan hesaplandı → okurken düzelen oranla yeniden kurulur
+    from quantfoot.evaluation.ileri_kayit import Ledger
+
+    eski = dict(zip(nd._ESKI_MS_KG, KONUM))
+    mp = {k: 0.1 for k in nd.MS_KG_SIRASI} | {"MS 1 + KG Yok": 0.7, "2.5 Üst": 0.5}
+    ev = {k: round(eski[k] * mp[k] - 1, 4) for k in nd.MS_KG_SIRASI} | {"2.5 Üst": 0.05}
+    row = {"id": "x", "kickoff_utc": "2026-12-16T16:00:00+00:00", "kayit_utc": ONCE,
+           "oranlar": eski | {"2.5 Üst": 2.1}, "motor_p": mp, "ev": ev}
+    led = Ledger(tmp_path)
+    led.append("nesine", [row])
+    got = led.read("nesine")[0]
+    for k in nd.MS_KG_SIRASI:
+        assert got["ev"][k] == round(got["oranlar"][k] * mp[k] - 1, 4)
+    assert got["ev"]["MS 1 + KG Yok"] == round(1.33 * 0.7 - 1, 4)
+    assert got["ev"]["2.5 Üst"] == 0.05  # düzelmeyen pazara dokunulmaz

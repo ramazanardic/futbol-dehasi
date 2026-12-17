@@ -169,7 +169,15 @@ class Ledger:
                             # 17 Ara 2026 öncesi MS + KG oranları yanlış sonuç adıyla yazıldı; dosya değişmez, okurken düzelir
                             from quantfoot.markets.nesine_deger import ms_kg_duzelt
 
-                            row["oranlar"] = ms_kg_duzelt(row["oranlar"], row.get("kayit_utc"))
+                            duz = ms_kg_duzelt(row["oranlar"], row.get("kayit_utc"))
+                            # ``ev`` kayıt anında yanlış adlı orandan hesaplandı; motor_p doğru adla yazıldığı için
+                            # düzelen her oranın ev'i aynı formülle (oran × motor_p − 1) yeniden kurulur
+                            ev, mp = row.get("ev"), row.get("motor_p")
+                            if isinstance(ev, dict) and isinstance(mp, dict):
+                                for k, o in duz.items():
+                                    if o != row["oranlar"].get(k) and k in ev and isinstance(mp.get(k), (int, float)):
+                                        ev[k] = round(float(o) * float(mp[k]) - 1.0, 4)
+                            row["oranlar"] = duz
                         out.append(row)
             except (OSError, EOFError):
                 continue
