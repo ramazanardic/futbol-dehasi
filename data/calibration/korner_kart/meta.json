@@ -1,7 +1,13 @@
 {
- "corner_ratio": 1.407,
- "total_corner_ratio": 1.149,
- "trained_until": "2026-12-14",
+ "corner_ratio": 1.423,
+ "total_corner_ratio": 1.16,
+ "trees": {
+  "hc": 216,
+  "ac": 229,
+  "hk": 205,
+  "ak": 171
+ },
+ "trained_until": "2026-12-18",
  "features": [
   "p_h",
   "p_d",
@@ -33,11 +39,5 @@
   "lg_c",
   "lg_y",
   "lg_fl"
- ],
- "trees": {
-  "hc": 291,
-  "ac": 215,
-  "hk": 247,
-  "ak": 197
- }
+ ]
 }
