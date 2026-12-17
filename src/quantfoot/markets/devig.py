@@ -23,6 +23,37 @@ class DevigResult:
     parameter: float | None = None
 
 
+# Denetim Y9: geçerli bülten toplamı (1/oran) aralığı. Arşivdeki 83.942 1X2 satırında toplam 0,99-1,20
+# arasında (binde 999'u 1,123'ün altında); 0,90 altı ya da 1,30 üstü bir bülten eksik, kaymış ya da yanlış
+# eşlenmiş fiyattır. 1'in hemen altı (borsa ya da en iyi oran derlemesi) geçerlidir ve orantılı ölçeklenir.
+BOOK_SUM_BOUNDS: tuple[float, float] = (0.90, 1.30)
+
+
+def book_problem(
+    odds: np.ndarray | list[float] | tuple[float, ...] | None,
+    n_outcomes: int | None = None,
+    bounds: tuple[float, float] = BOOK_SUM_BOUNDS,
+) -> str | None:
+    """Bülten kullanılamazsa nedenini, kullanılabilirse None döndürür."""
+    if odds is None:
+        return "bülten yok"
+    try:
+        arr = np.asarray(odds, dtype=float).ravel()
+    except (TypeError, ValueError):
+        return "sayı olmayan oran"
+    if n_outcomes is not None and arr.size != n_outcomes:
+        return f"{n_outcomes} sonuç bekleniyordu, {arr.size} oran geldi"
+    if arr.size < 2:
+        return "en az iki oran gerekir"
+    if not np.isfinite(arr).all() or np.any(arr <= 1.0):
+        return "oranlar 1'den büyük olmalı"
+    total = float(np.sum(1.0 / arr))
+    lo, hi = bounds
+    if not lo <= total <= hi:
+        return f"bülten toplamı {total:.3f}, geçerli aralık {lo:.2f}-{hi:.2f}"
+    return None
+
+
 def book_overround(odds: np.ndarray | list[float]) -> float:
     """Compute bookmaker overround (vig), e.g. 0.05 for a 105% book."""
     arr = np.asarray(odds, dtype=float)
@@ -114,11 +145,23 @@ def _solve_ensemble(inv: np.ndarray) -> tuple[np.ndarray, float]:
     return probs / float(np.sum(probs)), float(step)
 
 
-def devig(odds: np.ndarray | list[float], method: DevigMethod = "power") -> DevigResult:
-    """Strip bookmaker margin from decimal odds using the requested method."""
+def devig(
+    odds: np.ndarray | list[float],
+    method: DevigMethod = "power",
+    n_outcomes: int | None = None,
+    strict: bool = False,
+) -> DevigResult:
+    """Strip bookmaker margin from decimal odds using the requested method.
+
+    ``n_outcomes`` verilirse oran sayısı denetlenir; ``strict`` bülten toplamını da BOOK_SUM_BOUNDS ile sınar.
+    """
     arr = np.asarray(odds, dtype=float)
     if not np.isfinite(arr).all() or np.any(arr <= 1.0):
         raise ValueError(f"All decimal odds must exceed 1.0, got {arr}.")
+    if n_outcomes is not None or strict:
+        problem = book_problem(arr, n_outcomes=n_outcomes, bounds=BOOK_SUM_BOUNDS if strict else (0.0, np.inf))
+        if problem:
+            raise ValueError(f"Geçersiz bülten {arr.tolist()}: {problem}.")
 
     inv = 1.0 / arr
     s = float(np.sum(inv))

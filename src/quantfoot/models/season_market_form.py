@@ -23,10 +23,10 @@ class SeasonMarketForm:
         return decay * surprise, decay * count
 
     def predict(self, home, away, day, avg_odds, exchange_odds=None):
-        market = devig(avg_odds, method="power").probabilities
+        market = devig(avg_odds, method="power", n_outcomes=3).probabilities
         anchor = market
         if exchange_odds is not None:
-            exchange = devig(exchange_odds, method="power").probabilities
+            exchange = devig(exchange_odds, method="power", n_outcomes=3).probabilities
             anchor = np.sqrt(market * exchange)
             anchor /= anchor.sum()
         adjustment = []

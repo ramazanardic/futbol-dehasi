@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.special import softmax
 
-from quantfoot.markets.devig import DevigMethod, devig
+from quantfoot.markets.devig import DevigMethod, book_problem, devig
 from quantfoot.markets.pricing import expected_ah_ev, price_all_markets
 from quantfoot.markets.tail_goals import matrix_over_probability
 from quantfoot.strategy.kelly import baker_mchale_kelly_fraction, kelly_fraction
@@ -135,7 +135,8 @@ def evaluate_multimarket_value(
     opps: list[BetOpportunity] = []
 
     if offered_1x2 is not None and len(offered_1x2) == 3:
-        if sharp_1x2 is not None and len(sharp_1x2) == 3:
+        # Y9: eksik ya da toplamı bozuk keskin bülten referans olmaz; model referansına düşülür.
+        if sharp_1x2 is not None and book_problem(sharp_1x2, n_outcomes=3) is None:
             p_ref = devig(sharp_1x2, method=devig_method).probabilities
         elif fundamental_1x2_override is not None:
             p_ref = np.asarray(fundamental_1x2_override, dtype=float)

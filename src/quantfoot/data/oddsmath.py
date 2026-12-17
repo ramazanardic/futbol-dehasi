@@ -359,6 +359,13 @@ def parse_oddsmath_day_payload(payload: dict[str, Any], *, feed_tz: dt.tzinfo = 
     return out
 
 
+def _opening_ok(vals: list[float]) -> bool:
+    """Y9: açılış bülteni de canlı bülten gibi toplam denetiminden geçmeli; yoksa sahte oran kayması çıkar."""
+    from quantfoot.markets.devig import book_problem
+
+    return book_problem(vals, n_outcomes=3) is None
+
+
 def parse_oddsmath_1x2_payload(payload: dict[str, Any], *, max_vig: float = 0.16) -> dict[str, Any]:
     """Parse OddsMath ``cat_id=0`` (1X2) payload with strict schema validation and steam computation."""
     res: dict[str, Any] = {
@@ -396,7 +403,7 @@ def parse_oddsmath_1x2_payload(payload: dict[str, Any], *, max_vig: float = 0.16
         if isinstance(first, dict):
             try:
                 fv = [float(first.get("1")), float(first.get("X")), float(first.get("2"))]
-                if min(fv) > 1.01:
+                if min(fv) > 1.01 and _opening_ok(fv):
                     fvals = fv
             except (TypeError, ValueError):
                 pass
@@ -407,7 +414,7 @@ def parse_oddsmath_1x2_payload(payload: dict[str, Any], *, max_vig: float = 0.16
                     continue
                 try:
                     fv = [float(entry.get("1")), float(entry.get("X")), float(entry.get("2"))]
-                    if min(fv) > 1.01:
+                    if min(fv) > 1.01 and _opening_ok(fv):
                         fvals = fv
                         break
                 except (TypeError, ValueError):
