@@ -52,7 +52,9 @@ def multiclass_log_loss(probs: np.ndarray, y_idx: np.ndarray) -> float:
 
 
 def ranked_probability_score(probs: np.ndarray, y_idx: np.ndarray) -> float:
-    """Compute Ranked Probability Score (Constantinou & Fenton, 2012) for ordinal outcomes."""
+    """Compute Ranked Probability Score (Constantinou & Fenton, 2012) for ordinal outcomes.
+
+    Scaled by ``1 / (K - 1)`` so the score stays in [0, 1] for any number of ordered outcomes (``0.5`` for 1X2)."""
     probs = _normalize_probs(probs)
     n, k = probs.shape
     y = _validate_targets(y_idx, n, k)
@@ -60,7 +62,9 @@ def ranked_probability_score(probs: np.ndarray, y_idx: np.ndarray) -> float:
     y_oh[np.arange(n), y] = 1.0
     cum_p = np.cumsum(probs, axis=1)[:, :-1]
     cum_y = np.cumsum(y_oh, axis=1)[:, :-1]
-    return float(np.mean(0.5 * np.sum((cum_p - cum_y) ** 2, axis=1)))
+    if k < 2:
+        return 0.0
+    return float(np.mean(np.sum((cum_p - cum_y) ** 2, axis=1) / (k - 1)))
 
 
 def multiclass_brier(probs: np.ndarray, y_idx: np.ndarray) -> float:
