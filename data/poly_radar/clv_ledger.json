@@ -244,5 +244,35 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7805217",
+    "question": "Al Hilal Saudi Club vs. Abha Saudi Club: O/U 4.5",
+    "horizon": "MAC",
+    "signal_prob": 0.365,
+    "direction": -1,
+    "confidence": 57,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T16:00:00+00:00",
+    "recorded_at": "2026-12-17T15:14:39.403982+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7663749",
+    "question": "Will FC Midtjylland win on 2026-12-17?",
+    "horizon": "MAC",
+    "signal_prob": 0.645,
+    "direction": -1,
+    "confidence": 53,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T15:14:39.403982+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
