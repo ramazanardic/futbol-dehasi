@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
-"""Anlık Nesine gecikme uyarısı: bir tur (bülten + taze borsa fiyatı → aday → bildirim → deftere kayıt).
+"""Anlık Nesine gecikme taraması: bir tur (bülten + taze borsa fiyatı → aday → deftere kayıt).
 
-    python scripts/nesine_uyari.py                 # canlı: Nesine + Smarkets + Matchbook, bildirim gönderir
-    python scripts/nesine_uyari.py --kuru          # bildirim ve kayıt yok, adayları yazar
+    python scripts/nesine_uyari.py                 # canlı: Nesine + Smarkets + Matchbook, adayları deftere yazar
+    python scripts/nesine_uyari.py --kuru          # kayıt yok, adayları yazar
     python scripts/nesine_uyari.py --bulten b.json --referans r.json --kuru   # kayıtlı dosyalarla
     python scripts/nesine_uyari.py --coklu-kaynak --ek-pazarlar               # çoklu kaynak kapısı + İY/KG/3.5
 
 ``nesine-uyari`` iş akışı bunu 10 dakikada bir çalıştırır. Kural ve eşik: ``src/quantfoot/markets/nesine_uyari.py``.
 
-Bildirim yolları (ikisi de ücretsiz):
-- GitHub: ``GH_TOKEN`` (ya da ``GITHUB_TOKEN``) ve ``GITHUB_REPOSITORY`` varsa repodaki "Nesine gecikme uyarıları"
-  konusuna (issue) yorum yazılır, repo sahibi etiketlenir; GitHub mobil uygulaması bildirim gönderir. Konu yoksa
-  açılır. Konu kapatılırsa bildirim durur (uyarılar deftere yazılmaya devam eder); yeniden açılınca sürer.
-- Telegram (isteğe bağlı): ``TELEGRAM_BOT_TOKEN`` ve ``TELEGRAM_CHAT_ID`` tanımlıysa aynı uyarı oraya da gider
-  (kurulum: ``docs/NESINE_UYARI.md``).
-
-Aynı maç ve seçim bir kez bildirilir: defterdeki ``uyari.jsonl`` ve konudaki gizli işaretler birlikte kontrol edilir.
+Hiçbir yere mesaj ya da bildirim gönderilmez (Telegram, GitHub konusu, telefon yok). Bulunan adaylar iş akışı günlüğüne
+yazılır ve ``data/ileri_kayit/<ay>/uyari.jsonl`` defterine kaydedilir; lig karnesi ve haftalık karne bunu ölçer.
+Aynı maç ve seçim bir kez kaydedilir (defterdeki ``anahtar``).
 
 Nesine bülteni okunamazsa Ramazan'ın bilgisayarının GitHub'a gönderdiği sık kayıt (``data/nesine_kayit``, son tur en çok
 20 dakika önce) yedek olarak kullanılır; o da yoksa tur eskisi gibi hata verir.
@@ -27,7 +22,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -42,67 +36,6 @@ from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
 from quantfoot.evaluation import nesine_kayit as NK  # noqa: E402
 from quantfoot.markets import nesine_deger as nd  # noqa: E402
 from quantfoot.markets import nesine_uyari as NU  # noqa: E402
-
-KONU = "Nesine gecikme uyarıları"
-API = "https://api.github.com"
-KONU_GOVDE = (
-    "Bu konu otomatik açıldı. `nesine-uyari` iş akışı 10 dakikada bir Nesine oranlarını borsa (Smarkets, Matchbook) "
-    "adil oranıyla karşılaştırır; Nesine oranı adil oranı %4 ya da daha fazla geçince buraya yorum yazar.\n\n"
-    "- Aynı maç ve seçim bir kez bildirilir.\n- Bildirimleri durdurmak için bu konuyu kapat; açınca yeniden başlar.\n"
-    "- Kural ve gerekçe: `docs/NESINE_UYARI.md`. Bahis tavsiyesi değildir; hiçbir seçim garanti değildir.")
-
-
-# ------------------------------------------------------------------------------------------------ GitHub
-class GitHub:
-    def __init__(self, repo: str, token: str, session=None):
-        import requests
-
-        self.repo, self.s = repo, session or requests.Session()
-        self.s.headers.update({"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-                               "X-GitHub-Api-Version": "2022-11-28"})
-
-    def _get(self, path: str, **params) -> Any:
-        r = self.s.get(f"{API}{path}", params=params, timeout=30)
-        r.raise_for_status()
-        return r.json()
-
-    def konu(self, bahset: str | None) -> dict:
-        """"Nesine gecikme uyarıları" konusu (açık ya da kapalı); yoksa açar."""
-        for page in range(1, 6):
-            got = self._get(f"/repos/{self.repo}/issues", state="all", per_page=100, page=page,
-                            sort="created", direction="asc")
-            for it in got:
-                if it.get("title") == KONU and "pull_request" not in it:
-                    return it
-            if len(got) < 100:
-                break
-        body = (f"@{bahset} " if bahset else "") + KONU_GOVDE
-        r = self.s.post(f"{API}/repos/{self.repo}/issues", json={"title": KONU, "body": body}, timeout=30)
-        r.raise_for_status()
-        return r.json()
-
-    def yorumlar(self, number: int) -> list[str]:
-        out: list[str] = []
-        for page in range(1, 21):
-            got = self._get(f"/repos/{self.repo}/issues/{number}/comments", per_page=100, page=page)
-            out += [str(c.get("body") or "") for c in got]
-            if len(got) < 100:
-                break
-        return out
-
-    def yorum(self, number: int, body: str) -> None:
-        r = self.s.post(f"{API}/repos/{self.repo}/issues/{number}/comments", json={"body": body}, timeout=30)
-        r.raise_for_status()
-
-
-def telegram(text: str, token: str, chat_id: str, session=None) -> None:
-    import requests
-
-    s = session or requests
-    r = s.post(f"https://api.telegram.org/bot{token}/sendMessage", json={"chat_id": chat_id, "text": text},
-               timeout=30)
-    r.raise_for_status()
-
 
 # ------------------------------------------------------------------------------------------------ veri
 def taze_fiyatlar(pencere_h: float, *, direct_hours: float = 0.0) -> tuple[list[dict], list[str]]:
@@ -148,14 +81,14 @@ def _gun_kullanilan(rows: list[dict]) -> dict[str, float]:
     return out
 
 
-def kayit_satiri(row: dict, now: dt.datetime, mid: str | None, bildirim: list[str]) -> dict[str, Any]:
+def kayit_satiri(row: dict, now: dt.datetime, mid: str | None) -> dict[str, Any]:
     ko = NU._utc(row.get("kickoff_utc"))
     satir: dict[str, Any] = {
         "id": mid, "kickoff_utc": IK.iso(ko) if ko else row.get("kickoff_utc"), "kayit_utc": now.isoformat(),
         "tur": "uyari", "secim": IK.norm_market(row["selection"]), "oran": float(row["nesine_odds"]),
         "adil_p": row["fair_prob"], "ev": row["ev"], "keskin": row["sharp_source"], "lig_adi": row.get("league"),
         "nesine_kod": row.get("code"), "home": row.get("home"), "away": row.get("away"),
-        "miktar_pay": row.get("miktar_pay"), "anahtar": NU.anahtar(row), "bildirim": bildirim,
+        "miktar_pay": row.get("miktar_pay"), "anahtar": NU.anahtar(row),
     }
     if row.get("sharp_fetched_utc") is not None:
         satir["referans_utc"] = row["sharp_fetched_utc"]
@@ -225,18 +158,6 @@ def tur(args, now: dt.datetime, *, clock=None) -> dict[str, Any]:
     decision = clock() if clock is not None else now
     run.update(nesine_mac=len(bulten), keskin=len(refs), aday=len(rows), dislanan_lig=sorted(dislanan))
 
-    gh = None
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    repo = os.environ.get("GITHUB_REPOSITORY")
-    bahset = args.bahset or os.environ.get("GITHUB_REPOSITORY_OWNER")
-    tg = (os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip())
-    konu = None
-    if not args.kuru and token and repo and rows:
-        gh = GitHub(repo, token)
-        konu = gh.konu(bahset)
-        sent |= NU.gonderilmis(gh.yorumlar(int(konu["number"])))
-        run["konu"] = {"numara": konu["number"], "durum": konu.get("state")}
-
     new, yeni_satir = [], []
     tahminler = None  # defter bir kez okunur
     for r in rows:
@@ -245,32 +166,14 @@ def tur(args, now: dt.datetime, *, clock=None) -> dict[str, Any]:
             continue
         sent.add(key)
         new.append(r)
+        print(NU.mesaj(r, now), "\n")
         if args.kuru:
-            print(NU.mesaj(r, now, bahset), "\n")
             continue
-        bildirim: list[str] = []
-        if gh is not None and konu is not None:
-            if konu.get("state") == "open":
-                try:
-                    gh.yorum(int(konu["number"]), NU.mesaj(r, now, bahset))
-                    bildirim.append("github")
-                except Exception as exc:  # noqa: BLE001
-                    run.setdefault("hata", []).append(f"github: {str(exc)[:150]}")
-                    sent.discard(key)
-                    continue  # gönderilemedi: deftere yazma, bir sonraki turda yeniden dene
-            else:
-                bildirim.append("github: konu kapalı")
-        if all(tg):
-            try:
-                telegram(NU.mesaj(r, now, markdown=False), *tg)
-                bildirim.append("telegram")
-            except Exception as exc:  # noqa: BLE001
-                run.setdefault("hata", []).append(f"telegram: {type(exc).__name__}")
         if tahminler is None:
             (tahminler,) = ledger.read_canonical("tahminler")
         evidence = r.get("bulten_gozlem_utc") or bulten_gozlem
         recorded = {**r, "bulten_gozlem_utc": evidence} if evidence is not None else r
-        yeni_satir.append(kayit_satiri(recorded, decision, _ledger_id(r, tahminler), bildirim))
+        yeni_satir.append(kayit_satiri(recorded, decision, _ledger_id(r, tahminler)))
     if yeni_satir:
         ledger.append("uyari", yeni_satir)
     run.update(yeni_uyari=len(new), kayit=len(yeni_satir))
@@ -292,14 +195,13 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--kayit-kok", type=Path, default=NK.DEFAULT_ROOT,
                     help="bülten okunamazsa kullanılacak sık Nesine kaydı (scripts/oran_kaydi.py --git-push)")
     ap.add_argument("--rapor", type=Path, default=ROOT / "reports" / "ileri_kayit", help="lig karnesi klasörü")
-    ap.add_argument("--bahset", help="bildirimde etiketlenecek GitHub kullanıcısı (varsayılan repo sahibi)")
-    ap.add_argument("--kuru", action="store_true", help="bildirim ve kayıt yok; adayları yazdır")
+    ap.add_argument("--kuru", action="store_true", help="kayıt yok; adayları yazdır")
     ap.add_argument("--simdi", help="ISO saat (test için)")
     return ap
 
 
 def tur_sorunlari(run: dict[str, Any]) -> list[str]:
-    """Turun işini yapamadığı durumlar: bildirim gönderilemedi ya da hiç borsa fiyatı alınamadı (uyarı çıkamaz)."""
+    """Turun işini yapamadığı durumlar: turda hata kaydedildi ya da hiç borsa fiyatı alınamadı (aday çıkamaz)."""
     out = [str(h) for h in run.get("hata") or []]
     if run.get("keskin_hata") and not run.get("keskin"):
         out.append("borsa fiyatı alınamadı: " + "; ".join(run["keskin_hata"]))

@@ -120,7 +120,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.league_halves` | 167 | üretim | League first-half goal share from data/lig_yari_oranlari.csv (scripts/gfi_yari_oranlari.py). |
 | `quantfoot.markets.market_book` | 227 | üretim | One call that prices all 20 market families for a match. |
 | `quantfoot.markets.nesine_deger` | 545 | üretim | Nesine oranlarını keskin piyasanın (Pinnacle / borsa) marjsız adil olasılığıyla karşılaştırır. |
-| `quantfoot.markets.nesine_uyari` | 479 | üretim | Anlık Nesine gecikme uyarısı: Nesine oranı, taze borsa fiyatının adil oranını belirgin geçince bildirim. |
+| `quantfoot.markets.nesine_uyari` | 479 | üretim | Anlık Nesine gecikme taraması: Nesine oranı, taze borsa fiyatının adil oranını belirgin geçince deftere kayıt. |
 | `quantfoot.markets.omni_markets` | 330 | üretim | Omni-market probability engine covering all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets (yarılar Yarı Motoru tablosundan). |
 | `quantfoot.markets.oran_kaymasi` | 202 | üretim | Erken oran → kapanış oranı kaymasını tahmin eder ve erken giriş sinyali verir. |
 | `quantfoot.markets.player_markets` | 163 | üretim | Goalscorer and player-prop markets (golcü, asist, şut, isabetli şut, pas, kart). |

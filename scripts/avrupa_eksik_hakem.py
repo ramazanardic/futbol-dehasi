@@ -5,10 +5,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
 from pathlib import Path
-
-import requests
 
 from quantfoot.data.avrupa_eksik_hakem import EUROPE_LEAGUES, scan_europe_leagues
 
@@ -16,22 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER_PATH = ROOT / "data" / "hakem_kart_defteri.json"
 OUT_PATH = ROOT / "data" / "avrupa_eksik_hakem" / "latest.json"
 REPORT_PATH = ROOT / "reports" / "avrupa_eksik_hakem.md"
-
-
-def _send_telegram(text: str) -> bool:
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        return False
-    try:
-        r = requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": text},
-            timeout=15,
-        )
-        return r.ok
-    except Exception:
-        return False
 
 
 def _render_md(rows: list[dict]) -> str:
@@ -58,7 +39,6 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Avrupa sakat/cezalı ve hakem kart tarayıcı")
     ap.add_argument("--days-back", type=int, default=1, help="Hakem kart biriktirme için geriye gün")
     ap.add_argument("--days-ahead", type=int, default=2, help="Yaklaşan maç tarama penceresi (gün)")
-    ap.add_argument("--telegram", action="store_true", help="Kritik eksik/kart sinyallerini Telegram'a at")
     args = ap.parse_args()
 
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -84,18 +64,6 @@ def main() -> int:
     REPORT_PATH.write_text(_render_md(upcoming), encoding="utf-8")
     print(f"Avrupa tarama: {len(upcoming)} yaklaşan maç | Hakem defteri: {len(new_ledger.get('referees') or {})}")
 
-    if args.telegram:
-        alerts = [
-            r for r in upcoming
-            if (r.get("signals") or {}).get("card_signal") == "YUKSEK_KART"
-            or (r.get("signals") or {}).get("injury_signal") == "KRITIK_EKSIK"
-        ]
-        if alerts:
-            msg = ["Avrupa Eksik & Hakem Kart Sinyali:"]
-            for a in alerts[:8]:
-                s = a["signals"]
-                msg.append(f"- {a['name']} | Hakem: {a.get('referee') or '-'} ({s['card_signal']}) | Eksik: {s['max_team_absences']}")
-            _send_telegram("\n".join(msg))
     return 0
 
 

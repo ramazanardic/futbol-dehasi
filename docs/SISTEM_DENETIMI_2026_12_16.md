@@ -23,7 +23,7 @@ Tekrar ölçüm: 7.391 uygun zaman sıralı MS fiyat satırının 514'ü kayıt 
 | Geçmiş veri ve özellikler | Gün öncesi arşiv ve sağlayıcı kaynak izleri | Geniş maç/lig örneğinde her özelliğin yayın anını yeniden oynatan veri testi |
 | Olasılıklar ve kalibrasyon | Kapanış/Yarı motoru ve Power marj arındırma karşılaştırması | Kalibrasyon katsayılarının eğitim bitişini dondurarak dönem dışı doğrulama |
 | Model kararı | Ortak 1,25 tabanı ve tazelik tavanı korundu | İlk/Kapanış/Nesine üçlüsünde daha geniş eşlenik ileri örnek; isabet tek başına yeterli değil |
-| Polymarket, Kalshi ve Telegram | Kesin pazar tarafı/zamanı ve yalnız maç önü CLV korumaları; anlık hareket penceresi | Kaynak hatası ile uygun pazar yok durumunu ayrı göstermek, kısmi Telegram teslimlerini görünür kılmak |
+| Polymarket ve Kalshi | Kesin pazar tarafı/zamanı ve yalnız maç önü CLV korumaları; anlık hareket penceresi | Kaynak hatası ile uygun pazar yok durumunu ayrı göstermek |
 | İleri kayıt ve değerlendirme | Tekrar saati, 1X2/2,5 tazeliği; üçlü kıyas akışı | Üçlü piyasa kıyasında kapsama ve gün bazlı belirsizlik; eski raporları otomatik yeniden üretmek |
 | Actions, CI ve test | 16 iş akışının envanteri; önceki CI'da proje kapsamı %73,4; Kapanış %98,7, Yarı %94,7, Radar %79,2 | İş akışı kotası ve hata görünürlüğü; birim testi olmayan kaynak/teslim dallarını sırayla tamamlamak |
 
@@ -41,10 +41,10 @@ Marj düzeltmesi sondajı: 308 güncel referans ve 7.391 ileri kayıt fiyat üç
 - Örneklem değişmedi: skor ölçümü 18.381, Yarı Motoru 41.995 maç. İki JSON raporu da canlı KG katsayısının kullanılmadığını açıkça kaydediyor.
 - Fiyatlı skor tablosunun log-loss değeri 2,8687 → 2,8688. Yarı Motoru, İY/MS ölçümünde bağımsız referansa karşı 1,88256 ve 1,88438 log-loss verdi (düşük daha iyi). Bu fark geçmiş örnekleme aittir; canlı performans veya kârlılık kanıtı değildir.
 
-## Tur 3 · radar ve bildirim görünürlüğü
+## Tur 3 · radar kaynak görünürlüğü
 
 - Polymarket kaynak istek hatası, geçersiz cevap ve başarıyla gelen boş veri artık aynı sonuç değil. Bir sayfa okunamadığında tarama eksik veriyi tam saymaz, önceki kaydı korur ve Actions hata gösterir. Başarılı taramada uygun pazar çıkmazsa önceki kayıt yine korunur, koşu hata sayılmaz.
-- Telegram'da HTTP başarısı tek başına kabul sayılmaz. Radar, API'nin kabul ettiği parça sayısını toplamla birlikte yazar ve eksik kabulü Actions uyarısına dönüştürür. Bu, telefona teslim veya okunma garantisi değildir. Tekrar gönderim, alarm eşikleri, karar mantığı ve zamanlama değişmedi.
+- Telegram ve telefon bildirimleri 17 Aralık 2026'da depodan tümüyle kaldırıldı; radar sonuçları yalnız iş akışı günlüğüne ve radar kayıtlarına gider.
 - Kalshi kaynak durumunun ayrıca izlenmesi açık; bu tur Polymarket kaynağını kapsıyor.
 
 ## Tur 4 · ileri fiyat kıyası ve Kalshi taraması

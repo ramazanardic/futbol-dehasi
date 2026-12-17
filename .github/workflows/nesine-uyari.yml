@@ -1,14 +1,13 @@
 name: nesine-uyari
 
-# Anlık Nesine gecikme uyarısı (scripts/nesine_uyari.py): ARALIK_DK'da bir, başlamasına PENCERE_SAAT'ten az kalan maçlar
+# Anlık Nesine gecikme taraması (scripts/nesine_uyari.py): ARALIK_DK'da bir, başlamasına PENCERE_SAAT'ten az kalan maçlar
 # için Nesine bülteni ve Smarkets + Matchbook borsa fiyatı aynı anda okunur. Nesine oranı taze adil oranı %4 ya da daha
-# fazla geçince repodaki "Nesine gecikme uyarıları" konusuna (issue) yorum yazılır ve repo sahibi etiketlenir: GitHub
-# GitHub mobil uygulaması telefona bildirim gönderir. Telegram gönderimi kapalıdır.
-# Aynı maç ve seçim bir kez bildirilir.
+# fazla geçince seçim yalnız deftere yazılır. Hiçbir yere mesaj ya da bildirim gönderilmez (Telegram, GitHub konusu,
+# telefon yok). Aynı maç ve seçim bir kez kaydedilir.
 #
 # oran-tazele gibi cron'a güvenmez: tek çalıştırma SURE_DK boyunca döner, sonunda kendini workflow_dispatch ile yeniden
-# başlatır; zincir koparsa 3 saatte bir cron yeniden başlatır. Durdurmak için: Actions > nesine-uyari > Disable
-# workflow (yalnız bildirimi durdurmak için konuyu kapatmak yeter).
+# başlatır; zincir koparsa 6 saatte bir cron yeniden başlatır. Durdurmak için: Actions > nesine-uyari > Disable
+# workflow.
 #
 # Nesine'ye yük: 10 dakikada bir tek bülten isteği (saatte 6). Borsalara: Smarkets yalnız MS ve 2,5 pazarları, Matchbook
 # tek liste; anahtarsız ve kotasız açık API'ler. Maliyet: repo herkese açık, standart çalıştırıcı dakikaları ücretsiz
@@ -23,7 +22,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
   actions: write
 
 concurrency:
@@ -38,7 +36,7 @@ jobs:
       PENCERE_SAAT: "8"
       ARALIK_DK: "10"
       SURE_DK: "320"
-      # Bu kadar tur başarısız olursa (Nesine okunamadı, borsa fiyatı yok, bildirim gitmedi) iş kırmızı biter.
+      # Bu kadar tur başarısız olursa (Nesine okunamadı, borsa fiyatı yok, defter gönderilemedi) iş kırmızı biter.
       # Döngü yine sonuna kadar sürer ve zincir yeniden başlar; tek tük geçici hata yeşil bırakır.
       HATA_ESIK: "3"
     steps:
@@ -51,8 +49,6 @@ jobs:
         run: pip install -c requirements-lock.txt requests numpy scipy pandas filelock
       - name: Uyarı döngüsü
         timeout-minutes: 335
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "nesine-uyari-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -79,7 +75,7 @@ jobs:
               git commit -q -m "data(nesine-uyari): $(date -u +%Y-%m-%dT%H:%MZ)"
               if git push -q; then gonderildi=1; break; fi
               [ "$i" -lt 4 ] || break
-              # Bildirimi yeniden göndermeden sadece bekleyen defter satırlarını kurtar.
+              # Taramayı yinelemeden sadece bekleyen defter satırlarını kurtar.
               git fetch -q --depth=1 origin main && git reset -q --hard origin/main
               PYTHONPATH=src python scripts/reconcile_ledger.py restore uyari "$bekleyen"
               sleep 5

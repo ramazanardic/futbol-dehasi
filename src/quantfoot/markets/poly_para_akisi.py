@@ -651,27 +651,6 @@ def summarize_clv_report(
     return "\n".join(lines)
 
 
-def split_telegram_chunks(text: str, max_len: int = 3900) -> list[str]:
-    """Uzun Telegram mesajlarını satır bütünlüğünü bozmadan 4096 karakter sınırı altında böler."""
-    if not text:
-        return []
-    chunks: list[str] = []
-    buf: list[str] = []
-    cur = 0
-    for line in text.splitlines():
-        add_len = len(line) + (1 if buf else 0)
-        if buf and cur + add_len > max_len:
-            chunks.append("\n".join(buf))
-            buf = [line]
-            cur = len(line)
-        else:
-            buf.append(line)
-            cur += add_len
-    if buf:
-        chunks.append("\n".join(buf))
-    return chunks
-
-
 def _badges(row: Mapping[str, Any]) -> str:
     parts: list[str] = []
     if row.get("is_fresh_money"):
@@ -705,13 +684,13 @@ def _tr_number(value: float) -> str:
     return f"{value:.1f}".replace(".", ",")
 
 
-def format_telegram_message(
+def format_radar_message(
     alerts: list[dict[str, Any]],
     all_markets: list[dict[str, Any]],
     include_digest: bool = False,
     clv_report: str | None = None,
 ) -> str | None:
-    """Telegram'da her maçı başlık, her pazarı ayrı satır olarak gösterir."""
+    """İş akışı günlüğü için her maçı başlık, her pazarı ayrı satır olarak gösterir."""
     sections: list[str] = []
     if alerts:
         blocks = [f"Polymarket • Anlık hareketler ({len(alerts)} pazar)"]

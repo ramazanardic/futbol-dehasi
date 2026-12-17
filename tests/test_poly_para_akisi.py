@@ -12,9 +12,8 @@ from quantfoot.markets.poly_para_akisi import (
     compute_confidence,
     detect_money_flow,
     enrich_with_kalshi,
-    format_telegram_message,
+    format_radar_message,
     parse_gamma_events,
-    split_telegram_chunks,
     summarize_clv_report,
     update_clv_ledger,
 )
@@ -119,13 +118,10 @@ def test_kalshi_dual_confirmation_unlimited_output_and_chunks():
     score, label = compute_confidence(45000.0, 25000.0, 0.07, 135000.0, kalshi_confirmed=True)
     assert score >= 85 and label == "Yuksek"
 
-    msg = format_telegram_message(alerts, current, include_digest=True)
+    msg = format_radar_message(alerts, current, include_digest=True)
     assert msg is not None
     assert "CIFT BORSA ONAYI" in msg
     assert "(8 maç, 8 pazar)" in msg
-    chunks = split_telegram_chunks(msg, max_len=350)
-    assert len(chunks) > 1
-    assert all(len(c) <= 350 for c in chunks)
 
 
 def test_clv_ledger_and_weekly_report():
@@ -330,14 +326,13 @@ def test_grouped_output_kalshi_and_cooldown():
     alerts_re, _ = detect_money_flow(current_big, state, min_delta_prob=0.03, min_volume_24h=5000.0, now=t1)
     assert len(alerts_re) == 1
 
-    msg = format_telegram_message(alerts, current, include_digest=True)
+    msg = format_radar_message(alerts, current, include_digest=True)
     assert msg is not None
     assert "(1 maç, 2 pazar)" in msg
     assert "TAZE PARA" in msg
     assert "CIFT BORSA ONAYI" in msg
     assert "[MS]" in msg and "[GOL]" in msg
     assert compute_confidence(45000.0, 25000.0, 0.07, 60000.0, kalshi_confirmed=True)[0] >= 85
-    assert len(split_telegram_chunks(msg, max_len=200)) >= 2
 
 
 def test_v2_needs_verified_future_kickoff_and_per_market_24h_volume():
@@ -369,7 +364,7 @@ def test_v2_needs_verified_future_kickoff_and_per_market_24h_volume():
     assert alerts == []
 
 
-def test_telegram_shows_each_market_on_its_own_line_under_match():
+def test_radar_message_shows_each_market_on_its_own_line_under_match():
     common = {
         "event_title": "Arsenal – Chelsea", "outcome": "Yes", "confidence": 70,
         "confidence_label": "Orta", "volume_24h": 5500, "prev_prob": 0.55,
@@ -380,7 +375,7 @@ def test_telegram_shows_each_market_on_its_own_line_under_match():
         dict(common, question="2,5 üst", market_family="GOL"),
         dict(common, event_title="Inter – Milan", question="Karşılıklı gol", market_family="KG"),
     ]
-    digest = format_telegram_message([], markets, include_digest=True)
+    digest = format_radar_message([], markets, include_digest=True)
     digest_lines = digest.splitlines()
     assert digest_lines.count("Arsenal – Chelsea") == 1
     arsenal_index = digest_lines.index("Arsenal – Chelsea")
@@ -388,7 +383,7 @@ def test_telegram_shows_each_market_on_its_own_line_under_match():
     assert digest_lines[arsenal_index + 2].startswith("• [GOL] 2,5 üst")
     assert "\n\nInter – Milan\n• [KG] Karşılıklı gol" in digest
 
-    alerts = format_telegram_message(markets[:2], [])
+    alerts = format_radar_message(markets[:2], [])
     alert_lines = alerts.splitlines()
     arsenal_index = alert_lines.index("Arsenal – Chelsea")
     assert alert_lines[arsenal_index + 1].startswith("• [MS] Arsenal kazanır")
@@ -447,24 +442,6 @@ def test_cli_distinguishes_polymarket_outage_from_empty_feed(monkeypatch, capsys
     assert cli.main() == 0
     assert "pazari bulunamadi" in capsys.readouterr().out
     assert cli.STATE_PATH.read_text(encoding="utf-8") == "{}"
-
-
-def test_telegram_counts_acknowledged_chunks_not_http_status(monkeypatch):
-    from types import SimpleNamespace
-
-    cli = _radar_cli()
-
-    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "offline-test")
-    monkeypatch.setenv("TELEGRAM_CHAT_ID", "offline-test")
-    monkeypatch.setattr(cli, "split_telegram_chunks", lambda text: ["a", "b", "c"])
-    results = iter([(True, True), (True, False), (False, True)])
-
-    def post(*args, **kwargs):
-        http_ok, api_ok = next(results)
-        return SimpleNamespace(ok=http_ok, json=lambda: {"ok": api_ok})
-
-    monkeypatch.setattr(cli.requests, "post", post)
-    assert cli._send_telegram("test") == (1, 3)
 
 
 def test_kalshi_radar_keeps_explicit_match_time_across_pages():

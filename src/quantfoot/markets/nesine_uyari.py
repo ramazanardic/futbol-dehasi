@@ -1,13 +1,13 @@
-"""Anlık Nesine gecikme uyarısı: Nesine oranı, taze borsa fiyatının adil oranını belirgin geçince bildirim.
+"""Anlık Nesine gecikme taraması: Nesine oranı, taze borsa fiyatının adil oranını belirgin geçince deftere kayıt.
 
 Nesine oranlarını keskin piyasadan geç günceller. ``nesine-uyari`` iş akışı 10 dakikada bir, başlamasına 8 saatten az
 kalmış maçlar için Nesine bültenini ve Smarkets + Matchbook borsa fiyatlarını aynı anda okur; Nesine oranı × adil
-olasılık − 1 eşiği geçen seçimi bildirir (``scripts/nesine_uyari.py``).
+olasılık − 1 eşiği geçen seçimi deftere yazar (``scripts/nesine_uyari.py``). Hiçbir yere mesaj gönderilmez.
 
 Tek borsa kaynağında uyarı eşiği en az %6. Diğer uygun kaynaklarda eşik tam maç pazarlarında %4 (``ESIK``), yarı bağımlı pazarlarda %5 (``selection_policy.value_threshold``). Gerekçe
 (``reports/research/nesine_deger.md``, football-data 2023+ dokunulmamış test): yumuşak oranın Pinnacle adil oranını %2
 geçtiği seçimlerde kapanışa göre kazanç (CLV) Bet365'te +%0,6 (±2,3, sıfırdan ayrılmıyor), piyasanın en yüksek oranında
-+%2,4; %4'te Bet365 +%2,5, en yüksek oranda +%3,6 (±0,7). Bildirim telefona gittiği için seyrek ve daha sağlam olanı
++%2,4; %4'te Bet365 +%2,5, en yüksek oranda +%3,6 (±0,7). Seyrek ve daha sağlam olanı
 seçildi: %4 eşiği seçim sayısını yarıdan fazla azaltıp CLV'yi yükseltiyor.
 
 Taze fiyat şartı: keskin fiyat aynı turda çekilir ve ``TAZE_DK``'dan eskiyse kullanılmaz; borsa defterinin alış-satış
@@ -15,7 +15,7 @@ aralığı %4'ten genişse (``fetch_global_odds.MAX_SPREAD``) fiyat zaten alınm
 ikisine göre hesaplanır ve küçüğü alınır: biri eskimiş ya da ince defterse yanlış uyarı çıkmasın.
 Kaynak kalitesi ``consensus_engine`` ile etiketlenir (``keskin_taze``, ``coklu_borsa_konsensus``, ``tek_borsa_fiyati``);
 önceki keskin referans verilirse ``detect_steam_lag`` ile keskin piyasa hareketi (steam) ve Nesine gecikmesi ölçülür.
-Aynı maç ve seçim için bir kez bildirilir. Lig karnesinin dışladığı ligler uyarılmaz. Bahis tavsiyesi değildir.
+Aynı maç ve seçim için bir kez kaydedilir. Lig karnesinin dışladığı ligler uyarılmaz. Bahis tavsiyesi değildir.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from quantfoot.markets import nesine_deger as nd
 from quantfoot.markets.selection_policy import MAX_EDGE, MIN_ODDS, value_threshold
 from quantfoot.models.consensus_engine import SourceQuote, _provider, detect_steam_lag, liquidity_weighted_consensus
 
-ESIK = 0.04          # bildirim eşiği (yukarıdaki gerekçe)
+ESIK = 0.04          # uyarı eşiği (yukarıdaki gerekçe)
 ESIK_TEK_BORSA = 0.06  # tek borsa kaynağında gürültüye karşı daha sıkı eşik
 SUPHE_EV = 0.25      # üstünde "eşleşmeyi kontrol et" notu (yanlış eşleşme / askıya alınmamış eski oran olabilir)
 PENCERE_H = 8.0      # başlamasına bundan az kalan maçlar
@@ -425,20 +425,17 @@ def _oran(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
-def mesaj(row: Mapping[str, Any], now: dt.datetime, bahset: str | None = None, *, markdown: bool = True) -> str:
-    """Bildirim metni (GitHub yorumu için Markdown; Telegram için düz)."""
+def mesaj(row: Mapping[str, Any], now: dt.datetime) -> str:
+    """İş akışı günlüğüne yazılan düz uyarı metni."""
     ko = _utc(row.get("kickoff_utc"))
     ko_s = ko.astimezone(TSI).strftime("%d.%m %H:%M") if ko else "?"
     pay = float(row.get("miktar_pay") or 0.0)
     miktar = (f"kasanın %{100 * pay:.2f}'i (çeyrek Kelly; seçim ve maç başına %2, gün başına %10 tavan)".replace(".", ",")
               if pay > 0 else "Pas (çeyrek Kelly payı kasanın %0,25'inden az)")
-    b = "**" if markdown else ""
-    lines = []
-    if bahset and markdown:
-        lines.append(f"@{bahset}")
+    lines: list[str] = []
     lig = f" ({row['league']})" if row.get("league") else ""
     kod = f", Nesine kodu {row['code']}" if row.get("code") not in (None, "") else ""
-    lines += [f"{b}Nesine gecikme uyarısı: {row.get('home')} - {row.get('away')}{b}{lig}",
+    lines += [f"Nesine gecikme uyarısı: {row.get('home')} - {row.get('away')}{lig}",
               f"Başlama {ko_s} TSİ{kod}",
               f"- Pazar: {nd_norm(row.get('selection'))}",
               f"- Nesine oranı: {_oran(float(row['nesine_odds']))}",
@@ -463,17 +460,4 @@ def mesaj(row: Mapping[str, Any], now: dt.datetime, bahset: str | None = None, *
                      "oranı kontrol et.")
     lines.append(f"Kontrol: {now.astimezone(TSI):%H:%M} TSİ. Oran bu arada değişmiş olabilir, oynamadan önce Nesine'de "
                  "bak. Nesine'de tek maç oynanamıyorsa (MBS) miktar geçerli değildir. Bahis tavsiyesi değildir.")
-    if markdown:
-        lines.append(f"<!-- uyari:{anahtar(row)} -->")
     return "\n".join(lines)
-
-
-ISARET = re.compile(r"<!-- uyari:([^>]+?) -->")
-
-
-def gonderilmis(yorumlar: Iterable[str]) -> set[str]:
-    """GitHub yorumlarındaki gizli işaretlerden daha önce bildirilmiş anahtarlar."""
-    out: set[str] = set()
-    for body in yorumlar:
-        out.update(m.strip() for m in ISARET.findall(str(body or "")))
-    return out

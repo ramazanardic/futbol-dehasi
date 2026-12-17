@@ -5,10 +5,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import os
 from pathlib import Path
-
-import requests
 
 from quantfoot.markets.poly_para_akisi import (
     RadarSourceError,
@@ -16,8 +13,7 @@ from quantfoot.markets.poly_para_akisi import (
     enrich_with_kalshi,
     fetch_kalshi_for_radar,
     fetch_polymarket_soccer,
-    format_telegram_message,
-    split_telegram_chunks,
+    format_radar_message,
     summarize_clv_report,
     update_clv_ledger,
 )
@@ -27,29 +23,6 @@ STATE_PATH = ROOT / "data" / "poly_radar" / "state.json"
 LATEST_PATH = ROOT / "data" / "poly_radar" / "latest.json"
 STATUS_PATH = LATEST_PATH.with_name("status.json")
 CLV_PATH = ROOT / "data" / "poly_radar" / "clv_ledger.json"
-
-
-def _send_telegram(text: str) -> tuple[int, int]:
-    chunks = split_telegram_chunks(text)
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        return 0, len(chunks)
-    accepted = 0
-    for chunk in chunks:
-        try:
-            r = requests.post(
-                f"https://api.telegram.org/bot{token}/sendMessage",
-                json={"chat_id": chat_id, "text": chunk, "disable_web_page_preview": True},
-                timeout=15,
-            )
-            if r.ok:
-                payload = r.json()
-                if isinstance(payload, dict) and payload.get("ok") is True:
-                    accepted += 1
-        except (requests.RequestException, ValueError):
-            continue
-    return accepted, len(chunks)
 
 
 def _health(status: str, count: int, *, dry: bool):
@@ -76,8 +49,7 @@ def main() -> int:
     ap.add_argument("--ozet", action="store_true", help="Gerçek para akan tüm maç pazarlarını maç bazında gruplu dök")
     ap.add_argument("--karne", action="store_true", help="Son 7 günlük CLV performans karnesini mesaja ekle")
     ap.add_argument("--kalshi-kapali", action="store_true", help="Kalshi çift borsa doğrulamasını atla")
-    ap.add_argument("--telegram", action="store_true", help="Telegram bildirimi gönder")
-    ap.add_argument("--kuru", action="store_true", help="Dosya yazma ve Telegram gönderme, yalnız ekrana bas")
+    ap.add_argument("--kuru", action="store_true", help="Dosya yazma, yalnız ekrana bas")
     args = ap.parse_args()
 
     try:
@@ -118,7 +90,7 @@ def main() -> int:
     new_ledger = update_clv_ledger(prev_ledger, alerts, markets)
     clv_report = summarize_clv_report(new_ledger, days=7) if args.karne else None
 
-    msg = format_telegram_message(alerts, markets, include_digest=args.ozet, clv_report=clv_report)
+    msg = format_radar_message(alerts, markets, include_digest=args.ozet, clv_report=clv_report)
     print(
         f"Polymarket mac pazarlari: {len(markets)} pazar | Kalshi onayli: {kalshi_matched} | "
         f"Kalshi durum: {kalshi_status} | Hareket: {len(alerts)} | CLV kayit: {len(new_ledger)}"
@@ -150,11 +122,6 @@ def main() -> int:
         encoding="utf-8",
     )
     _health("ok", len(markets), dry=args.kuru)
-    if args.telegram and msg:
-        accepted, total = _send_telegram(msg)
-        print(f"Telegram API kabul etti: {accepted}/{total} parca.")
-        if accepted < total:
-            print("::warning::Telegram bildirimi eksik veya kabul edilmedi.")
     return 0
 
 

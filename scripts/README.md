@@ -15,7 +15,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `kapanis_tahmin.py`: Kapanış Motoru ile tek maç; Pinnacle fiyatından tüm varsayılan pazarlar.
 - `yari_tahmin.py`: Yarı Motoru; İY/MS, iki yarıda KG, 5.5 Üst, İY ve 2. yarı skoru (tek maç ya da bülten).
 - `nesine_deger.py`: günlük değer listesi; Nesine oranı keskin piyasanın adil oranından yüksek mi; önerilen miktar (`--kasa` ile TL).
-- `nesine_uyari.py`: anlık Nesine gecikme uyarısı; Nesine oranı taze borsa adil oranını %4 geçince GitHub konusuna (isteğe bağlı Telegram) bildirim → `data/ileri_kayit/*/uyari.jsonl` (`nesine-uyari` işi, 10 dakikada bir; `docs/NESINE_UYARI.md`). Nesine ya da borsa fiyatı okunamayan, bildirimi gitmeyen tur 1 döner; bir çalıştırmada 3 tur böyle olursa iş kırmızı biter.
+- `nesine_uyari.py`: anlık Nesine gecikme taraması; Nesine oranı taze borsa adil oranını %4 geçince yalnız deftere kayıt, hiçbir yere mesaj gönderilmez → `data/ileri_kayit/*/uyari.jsonl` (`nesine-uyari` işi, 10 dakikada bir; `docs/NESINE_UYARI.md`). Nesine ya da borsa fiyatı okunamayan tur 1 döner; bir çalıştırmada 3 tur böyle olursa iş kırmızı biter.
 - `nesine_geriye_doldur.py`: kayıt başlamadan önceki günlerin Nesine MS ve 2,5 oranı, açık iddaa arşivinin (`alibingul-dev/iddaa-scanner`) git geçmişinden → `data/ileri_kayit/*/nesine_geriye.jsonl` (`docs/ORAN_KAYDI.md`).
 - `nesine_hareket_ozeti.py` günün maçlarında ilk, son, en düşük ve en yüksek Nesine oranları ile yön değişimlerini raporlar.
 - `oran_kaydi.py`: yerel Nesine oran kaydı; birkaç dakikada bir, yalnız değişen oranlar → `tahminler/oran_kaydi/`, `--git-push` ile `data/nesine_kayit/` (`docs/ORAN_KAYDI.md`).
@@ -30,8 +30,8 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `polymarket_takip.py`: maç önü Polymarket fiyatlarını listeler; `--steam` ve `--oi` ile fiyat hareketi ve açık pozisyonu sorgular. `--kaydet` isteğe bağlı gölge kayıt oluşturur; emir vermez.
 - `poly_kor.py` — Polymarket fiyatı ve işlem akışının maç önü karşılaştırması; yalnız araştırma, canlı seçimleri değiştirmez.
 - `poly_motivasyon.py`: Polymarket uzun vade piyasalarından (şampiyonluk, ilk 4, küme düşme, tur atlama) takım motivasyon skoru, `skor = max 4·p·(1−p)` → `data/poly_radar/motivasyon.json` (`poly-para-akisi` işinde 6 saatte bir; olasılığa karışmaz).
-- `poly_para_akisi.py`: Polymarket fiyat/hacim izleme ve koşullu Kalshi karşılaştırması. Çift borsa etiketi yalnız aynı tekil pazar ve doğrulanabilir ortak başlama saatiyle verilir. CLV yalnız maç öncesi son 15 dakikada gözlenen fiyatı kullanır; eksik fiyat sonuç sayılmaz. `--kuru` dosya yazmaz, Telegram göndermez; işlem emri yoktur.
-- `kalshi_tarama.py`: Kalshi futbol fiyatı kaydı; günlük iş akışında Telegram tetiklemez.
+- `poly_para_akisi.py`: Polymarket fiyat/hacim izleme ve koşullu Kalshi karşılaştırması. Çift borsa etiketi yalnız aynı tekil pazar ve doğrulanabilir ortak başlama saatiyle verilir. CLV yalnız maç öncesi son 15 dakikada gözlenen fiyatı kullanır; eksik fiyat sonuç sayılmaz. `--kuru` dosya yazmaz; hiçbir yere mesaj göndermez, işlem emri yoktur.
+- `kalshi_tarama.py`: Kalshi futbol fiyatı kaydı; hiçbir yere mesaj göndermez.
 - `gunluk_elo_xg.py`: ClubElo güncellemesi ve isteğe bağlı Understat; `--understat-atla` ayrı xG işini tekrarlamaz.
 - `avrupa_eksik_hakem.py`: ESPN üzerinden Avrupa kadro eksiği ve hakem kart kayıtlarını toplar.
 - `elo_yerel_guncelle.py`: yerel kulüp Elo'sunu (`data/clubelo_fallback.json`) ESPN sonuçlarıyla günlük ilerletir (bir gün, ABD'deki son maçları bitince, ertesi gün 09:00 UTC'den sonra okunur); Tahminler bu yerel Elo'yu kullanır.
