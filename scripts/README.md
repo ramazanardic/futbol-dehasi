@@ -77,6 +77,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `iyms_motor_kiyasi.py`: Yarı Motoru ile eski İY/MS yollarının (İlk Motor IPF, omni pazar ağacı, yarı KG, Kapanış köprüsü) aynı maçlarda ileri yürüyen log-loss ve hücre kalibrasyon kıyası (`reports/research/iyms_tek_motor.md`).
 - `yuksek_oran_kalibre.py`: (araştırma; İY/MS artık Yarı Motoru'ndan) eski İlk Motor İY/MS tohumunun parametre dosyasını (`data/calibration/yuksek_oran_kalibrasyon.json`) sızıntısız walk-forward ölçümle yeniden kurar; `--yayimla` yalnız testte piyasa türevini geçerse yazar → `reports/research/yuksek_oran_kalibre.md`.
 - `nesine_deger_backtest.py`: Nesine–Pinnacle değer mantığının arşivde vekil ölçümü (`reports/research/nesine_deger.md`).
+- `gec_fiyat_olcum.py`: geç kalan Nesine fiyatı; global piyasa oynadığı halde Nesine eski fiyattayken oynamanın CLV ve getirisi, ilk 11 sonrası Nesine tepkisi, Polymarket yön sinyali (`reports/research/gec_nesine.md`). Kayıtlar biriktikçe yeniden çalıştırılır.
 - `oran_kaymasi.py`: oran kayması modeli; ölçüm ve canlı model dosyaları (`reports/research/oran_kaymasi.md`).
 - `korner_kart_olcum.py`: piyasa bilgili korner/kart modeli; ölçüm ve canlı model dosyaları.
 - `backtest_karsilastir.py`: modellerin kronolojik walk-forward kıyası (`make backtest`).
