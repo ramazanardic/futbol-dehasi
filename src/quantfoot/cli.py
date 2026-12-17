@@ -26,6 +26,7 @@ from quantfoot.evaluation.backtest import run_pinnacle_soft_backtest, run_walk_f
 from quantfoot.evaluation.reporting import generate_backtest_charts
 from quantfoot.markets.devig import book_overround, devig
 from quantfoot.markets.pricing import expected_ah_ev, over_under_probability, price_all_markets
+from quantfoot.models.baslangic_durumu import milli_baslangic_yukle
 from quantfoot.models.bivariate_poisson import DiagonalBivariatePoisson
 from quantfoot.models.dixon_coles import TimeDecayedDixonColes
 from quantfoot.models.gap_ratings import WheatcroftGAPRatings
@@ -497,6 +498,9 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
     glicko = FootballGlicko2(offseason_days=60, offseason_reversion=0.90)
     kalman = KalmanPoissonModel(mu0=0.10, home_adv=0.22, offseason_days=60, reversion=0.85)
     gas = GASPoissonModel(mu0=0.10, home_adv=0.22, persist=0.985, k_att=0.06, k_def=0.06, offseason_days=60, offseason_reversion=0.82)
+    # GAS and Kalman start from their 2020-01-01 state computed from the pre-cut history (model state only, no
+    # pre-2020 match rows): scripts/milli_baslangic_2020.py.
+    milli_baslangic_yukle(gas, kalman)
     for _, row in hist.iterrows():
         hg, ag = float(row["home_score"]), float(row["away_score"])
         is_neut = bool(row["is_neutral"])
