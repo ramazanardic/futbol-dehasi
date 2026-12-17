@@ -115,9 +115,10 @@ def _goals() -> dict[str, tuple[int, float, float]]:
 
 # GFI half-family replay (2023-25, ~25,500 source-local evaluations, docs/HALF_FAMILY_REPLAY.md in the user's GLOBAL
 # FOOTBALL INTELLIGENCE project): for both-halves BTTS and the highest-scoring half the empirical league rate scored a
-# lower Brier than the team model, while the team model won the other half families. So these selections are blended
-# toward the league rate. MODEL_WEIGHT is a prior choice, not fitted: our model starts from sharp prices, so it keeps
-# the larger share.
+# lower Brier than the team model, while the team model won the other half families. MODEL_WEIGHT (prior choice, not
+# fitted) is used by gfi_priors; LEAGUE_BLEND names the archive columns scripts/arsiv_yari_oranlari.py fills. The old
+# per-selection blend was never wired into a forecast and was removed (audit O38): blending single selections would
+# leave the İY/MS family not summing to 1.
 LEAGUE_BLEND = {"İki Yarıda KG Var": "kg_iki_yari", "En Çok Gol 1Y": "en_cok_1y", "En Çok Gol 2Y": "en_cok_2y",
                 "En Çok Gol Eşit": "en_cok_esit"}
 MODEL_WEIGHT = 0.6
@@ -130,13 +131,6 @@ def league_rate(nesine_league: str | None, column: str) -> float | None:
     if n < MIN_MATCHES:
         return None
     return sum(int(r["n"]) * float(r[column]) for r in rows) / n
-
-
-def blend_with_league(name: str, p_model: float, nesine_league: str | None) -> float:
-    """Model probability blended toward the league rate for LEAGUE_BLEND selections; others unchanged."""
-    col = LEAGUE_BLEND.get(name)
-    rate = league_rate(nesine_league, col) if col else None
-    return p_model if rate is None else MODEL_WEIGHT * p_model + (1.0 - MODEL_WEIGHT) * rate
 
 
 def league_first_half_share(nesine_league: str | None) -> float | None:

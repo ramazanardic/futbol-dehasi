@@ -122,3 +122,23 @@ def test_both_halves_over_15_is_a_proper_subset_market():
     assert p["İki Yarıda 1.5 Üst"] + p["İki Yarıda 1.5 Üst Değil"] == pytest.approx(1.0)
     assert 0 < p["İki Yarıda 1.5 Üst"] < min(p["İY 1.5 Üst"], p["2Y 1.5 Üst"])
     assert p["İki Yarıda 1.5 Üst"] < p["3.5 Üst"]  # iki yarıda en az 2 gol ⇒ en az 4 gol
+
+
+def test_fit_params_girdileri_dogrular():
+    """O18: negatif/kesirli gol, uzunluk farkı ve sayıya çevrilemeyen sezon anlamlı hata verir; metin sezon kabul."""
+    import numpy as np
+    import pytest
+
+    from quantfoot.models.yari_motoru import fit_params
+
+    fh, fa, hh, ha = np.array([2, 1]), np.array([1, 0]), np.array([1, 0]), np.array([0, 0])
+    prm = fit_params(fh, fa, hh, ha, np.array(["2023", "2024"]), np.array(["E0", "E0"]))
+    assert prm.recent_share > 0
+    with pytest.raises(ValueError):
+        fit_params(np.array([2, -1]), fa, hh, ha, np.array([2023, 2024]), np.array(["E0", "E0"]))
+    with pytest.raises(ValueError):
+        fit_params(np.array([2.5, 1]), fa, hh, ha, np.array([2023, 2024]), np.array(["E0", "E0"]))
+    with pytest.raises(ValueError):
+        fit_params(fh, fa, hh, ha, np.array([2023]), np.array(["E0", "E0"]))
+    with pytest.raises(ValueError):
+        fit_params(fh, fa, hh, ha, np.array(["23/24", "24/25"]), np.array(["E0", "E0"]))
