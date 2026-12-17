@@ -42,6 +42,7 @@ from quantfoot.data.weather import evaluate_hourly_weather
 from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.markets.selection_policy import valid_market_odds
 from quantfoot.paths import REPO_ROOT, atomic_write_json
+from quantfoot.data.sezon import season_code  # noqa: F401  (eski içe aktarımlar için)
 from quantfoot.data.disabled_sources import is_fotmob
 from quantfoot.data.ad_anahtari import ascii_katla
 
@@ -593,11 +594,6 @@ def table_flags(d: dict[str, Any], espn: dict[str, Any]) -> list[str]:
         elif played and size and int(played) >= 2 * (size - 1) - 3 and 6 < rank < size - 5:
             flags.append(f"{d[side]}: sezon sonu, ortada ({rank}./{size}) — motivasyon düşük olabilir")
     return flags
-
-
-def season_code(day: dt.date) -> str:
-    y = day.year if day.month >= 7 else day.year - 1
-    return f"{y % 100:02d}{(y + 1) % 100:02d}"
 
 
 # ---------------------------------------------------------------- toplayıcı

@@ -35,6 +35,7 @@ from typing import Any
 import requests
 
 from quantfoot.data import free_absences as FA
+from quantfoot.data.sezon import season_codes
 from quantfoot.data import recent_form as RF
 from quantfoot.data.fixture_time import recorded_kickoff
 from quantfoot.data.match_dossier import name_similarity
@@ -212,9 +213,15 @@ def refresh_pool(asof: str, http: Http, window: int = RF.WINDOW_DAYS, max_new_da
             rows += part
     idx = http.get("Open Matchday dizin", "https://api.github.com/repos/oladeeayo/open-matchday/contents/data", ttl=21600) or []
     folders = [x["name"] for x in idx if isinstance(x, dict) and x.get("type") == "dir"]
+    # Y26: pencere sezon başını aşınca (Temmuz-Kasım) önceki sezonun sonuçları da gerekir.
+    codes = season_codes(days)
+
     def _om(folder: str):
-        t = http.get("Open Matchday", f"{OM_RAW}/data/{folder}/results_2627.csv", ttl=21600, kind="text")
-        return RF.parse_openmatchday(t, folder) if t else []
+        out: list[dict] = []
+        for code in codes:
+            t = http.get("Open Matchday", f"{OM_RAW}/data/{folder}/results_{code}.csv", ttl=21600, kind="text")
+            out += RF.parse_openmatchday(t, folder) if t else []
+        return out
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for part in ex.map(_om, folders):
             if part:
