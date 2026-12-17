@@ -12,7 +12,11 @@ name: oran-tazele
 #
 # Maliyet: repo herkese açık; standart GitHub çalıştırıcı dakikaları ücretsiz ve sınırsız (repo özel olursa bu iş
 # ayda ~43.000 dakika harcar, 2.000'lik ücretsiz kotayı aşar: o zaman kapat). Smarkets ve Matchbook açık API'leri
-# anahtarsız ve aylık kotasız; The Odds API anahtarı bu işe verilmez, o kota harcanmaz.
+# anahtarsız ve aylık kotasız. The Odds API (ücretsiz plan, ayda 500 kredi) Pinnacle kapanış fiyatı için burada da
+# kullanılır: her lig maçlarına 2-45 dakika kala bir kez fiyatlanır, kredi ay boyunca eşit hızla harcanır
+# (sharp_sources.fetch_the_odds_api_closing). Lig listeleri ücretsizdir ve çalıştırıcıda 2 saat önbellekte tutulur.
+# Yeni bir kapanış fiyatı alındıysa ileri-kayit saatlik turu beklemeden (en az KESKIN_KAYIT_DK arayla) başlatılır,
+# yoksa fiyat maç başlamadan deftere girmeyebilir.
 # Yalnız başarılı bir fiyat turu commit edilir. Çekim başarısızsa önceki fiyat korunur ve uyarı yazılır.
 # Push çakışırsa eldeki fiyatlar saatlerine göre birleştirilir; aynı borsaya tekrar istek atılmaz.
 #
@@ -51,6 +55,7 @@ jobs:
       KAYIT_DK: "60"
       YEDEK_DK: "60"
       SURE_DK: "320"
+      KESKIN_KAYIT_DK: "15"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -63,6 +68,8 @@ jobs:
         timeout-minutes: 335
         env:
           GH_TOKEN: ${{ github.token }}
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          ODDS_API_CACHE_DIR: ${{ runner.temp }}/the_odds_api
         run: |
           git config user.name "global-odds-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -81,7 +88,9 @@ jobs:
               git fetch -q --depth=1 origin main
               git reset -q --hard origin/main
               PYTHONPATH=src python scripts/reconcile_ledger.py restore polymarket_golge "$backup"
+              keskin=0
               if python scripts/fetch_global_odds.py --light "$PENCERE_SAAT"; then
+                keskin=$(python -c 'import json; print(int((json.load(open("data/global_odds/latest/fetch_log.json")).get("counts") or {}).get("the_odds_api_references") or 0))' 2>/dev/null || echo 0)
                 PYTHONPATH=src python scripts/reconcile_ledger.py snapshot polymarket_golge "$backup"
                 cp data/global_odds/latest/{references,fetch_log}.json "$backup/"
                 gonderildi=0
@@ -112,8 +121,11 @@ jobs:
               else
                 echo "::warning::Kullanılabilir taze borsa oranı alınamadı; önceki oran kaydı korundu."
               fi
-              # Saatlik ileri kayıt; 5 dk pay, döngü turları birkaç saniye kayabilir.
-              if [ $(( $(date +%s) - son_kayit )) -ge $(( KAYIT_DK * 60 - 300 )) ]; then
+              # Saatlik ileri kayıt; 5 dk pay, döngü turları birkaç saniye kayabilir. Yeni keskin kapanış fiyatı
+              # geldiyse beklemeden (maç başlamadan deftere girsin).
+              gecen=$(( $(date +%s) - son_kayit ))
+              if [ "$gecen" -ge $(( KAYIT_DK * 60 - 300 )) ] \
+                 || { [ "${keskin:-0}" -gt 0 ] && [ "$gecen" -ge $(( KESKIN_KAYIT_DK * 60 )) ]; }; then
                 gh workflow run ileri-kayit.yml --ref main --repo "$GITHUB_REPOSITORY" \
                   && son_kayit=$(date +%s) || echo "ileri-kayit başlatılamadı"
               fi
