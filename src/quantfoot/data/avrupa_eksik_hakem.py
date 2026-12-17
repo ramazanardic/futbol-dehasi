@@ -41,7 +41,10 @@ def extract_official_and_injuries(summary: Mapping[str, Any]) -> dict[str, Any]:
     referee = espn_head_referee(game_info.get("officials"))
 
     injuries_by_team: dict[str, list[dict[str, str]]] = {}
-    for block in summary.get("injuries") or []:
+    blocks = summary.get("injuries")
+    # ESPN takım blokları gönderdiyse (boş olsalar bile) eksik bilgisi var demektir; hiç blok yoksa bilinmiyor.
+    injuries_reported = isinstance(blocks, list) and any(isinstance(b, Mapping) and b.get("team") for b in blocks)
+    for block in blocks or []:
         team_name = str(((block.get("team") or {}).get("displayName")) or "").strip()
         if not team_name:
             continue
@@ -68,6 +71,7 @@ def extract_official_and_injuries(summary: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "referee": referee,
         "injuries": injuries_by_team,
+        "injuries_reported": injuries_reported,
         "yellow_cards": yellow_cards,
         "red_cards": red_cards,
     }
@@ -109,8 +113,13 @@ def classify_card_and_injury_signal(
     ref_stats: Mapping[str, Any] | None,
     injuries: Mapping[str, list[dict[str, str]]],
     min_ref_matches: int = 3,
+    injuries_reported: bool | None = None,
 ) -> dict[str, Any]:
-    """Hakem kart ortalaması ve takım eksik sayısından Kart/Yarı pazar sinyali üretir."""
+    """Hakem kart ortalaması ve takım eksik sayısından Kart/Yarı pazar sinyali üretir.
+
+    Kaynak eksik listesi vermediyse sinyal ``NORMAL`` değil ``VERI_YOK`` olur: eksik bilgisinin yokluğu,
+    eksik oyuncunun yokluğu değildir. ``injuries_reported`` verilmezse boş liste de veri yok sayılır.
+    """
     card_signal = "VERI_YOK"
     avg_cards = None
     if ref_stats and int(ref_stats.get("matches") or 0) >= min_ref_matches:
@@ -122,8 +131,13 @@ def classify_card_and_injury_signal(
         else:
             card_signal = "ORTA_KART"
 
+    if injuries_reported is None:
+        injuries_reported = bool(injuries)
     max_absences = max((len(v) for v in injuries.values()), default=0)
-    injury_signal = "KRITIK_EKSIK" if max_absences >= 4 else ("DIKKAT" if max_absences >= 2 else "NORMAL")
+    if not injuries_reported and max_absences == 0:
+        injury_signal = "VERI_YOK"
+    else:
+        injury_signal = "KRITIK_EKSIK" if max_absences >= 4 else ("DIKKAT" if max_absences >= 2 else "NORMAL")
     return {
         "card_signal": card_signal,
         "ref_avg_cards": avg_cards,
@@ -212,6 +226,7 @@ def scan_europe_leagues(
                             "kickoff": ev.get("date"),
                             "referee": info["referee"],
                             "injuries": info["injuries"],
+                            "injuries_reported": info.get("injuries_reported", False),
                         }
                     )
 
@@ -221,5 +236,7 @@ def scan_europe_leagues(
     ref_map = new_ledger.get("referees") or {}
     for row in upcoming:
         rstats = ref_map.get(row["referee"]) if row.get("referee") else None
-        row["signals"] = classify_card_and_injury_signal(rstats, row.get("injuries") or {})
+        row["signals"] = classify_card_and_injury_signal(
+            rstats, row.get("injuries") or {}, injuries_reported=row.get("injuries_reported")
+        )
     return upcoming, new_ledger
