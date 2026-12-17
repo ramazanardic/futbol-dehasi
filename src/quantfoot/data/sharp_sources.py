@@ -447,19 +447,101 @@ _SECONDARY_ODDS_API_SPORTS = frozenset(DEFAULT_ODDS_API_SPORTS) | frozenset({
 })
 
 
-def odds_api_allowance(remaining: int | None, now: dt.datetime, *, quota: int = ODDS_API_MONTHLY_QUOTA) -> int:
-    """Credits that may be spent now without running ahead of an even pace through the month.
+def odds_api_allowance(remaining: int | None, now: dt.datetime, *, quota: int = ODDS_API_MONTHLY_QUOTA,
+                       period: tuple[dt.datetime, dt.datetime] | None = None) -> int:
+    """Credits that may be spent now without running ahead of an even pace through the quota period.
 
-    The reserve shrinks linearly to zero at the month's end, so credits saved on quiet days are spent on busy
-    match days, and a run that finds no due match spends nothing at all. Unknown quota left means no spending.
+    The reserve shrinks linearly to zero at the period's end, so credits saved on quiet days are spent on busy
+    match days, and a run that finds no due match spends nothing at all. ``period`` is the quota period learnt
+    by ``odds_api_period``; without it the calendar month is assumed. Unknown quota left means no spending.
     """
     if remaining is None:
         return 0
-    start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-    end = (start + dt.timedelta(days=32)).replace(day=1)
-    left = max(0.0, (end - now).total_seconds() / (end - start).total_seconds())
+    start, end = period or _calendar_month(now)
+    span = (end - start).total_seconds()
+    left = min(1.0, max(0.0, (end - now).total_seconds() / span)) if span > 0 else 0.0
     reserve = int(quota * left + 0.999999)
     return max(0, int(remaining) - reserve)
+
+
+def _calendar_month(now: dt.datetime) -> tuple[dt.datetime, dt.datetime]:
+    start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    return start, (start + dt.timedelta(days=32)).replace(day=1)
+
+
+def _add_months(anchor: dt.datetime, months: int) -> dt.datetime:
+    """The same day and time ``months`` later; a day the month lacks (the 31st) becomes its last day."""
+    total = anchor.year * 12 + anchor.month - 1 + months
+    year, month = divmod(total, 12)
+    first_next = dt.date(year + (month + 1) // 12, (month + 1) % 12 + 1, 1)
+    last_day = (first_next - dt.timedelta(days=1)).day
+    return anchor.replace(year=year, month=month + 1, day=min(anchor.day, last_day))
+
+
+# A reset is learnt only when two readings of the quota bracket it this closely: a wider gap gives no reset day.
+ODDS_API_RESET_MAX_GAP_H = 48.0
+
+
+def odds_api_period(state: Mapping[str, Any] | None, now: dt.datetime) -> tuple[dt.datetime, dt.datetime]:
+    """The quota period around ``now``: monthly from the last reset that was seen, else the calendar month.
+
+    The Odds API does not document when the free quota resets; a plan's month may run from its sign-up day.
+    ``record_odds_api_quota`` notes the moment the used count fell, and each later period starts on the same
+    day and time of a later month. The noted moment is the first reading after the reset, so the learnt end is
+    never earlier than the real one: pacing may leave a few credits unspent, never spend the next period's.
+    """
+    reset = _timestamp((state or {}).get("reset_utc"))
+    if reset is None or reset > now:
+        return _calendar_month(now)
+    months = (now.year - reset.year) * 12 + now.month - reset.month
+    if _add_months(reset, months) > now:
+        months -= 1
+    # both ends from the reset itself, so a reset on the 31st comes back on the 31st after a short month
+    return _add_months(reset, months), _add_months(reset, months + 1)
+
+
+def record_odds_api_quota(state: dict[str, Any], *, remaining: int | None, used: int | None,
+                          now: dt.datetime) -> dict[str, Any]:
+    """Update ``state`` in place with one reading of the quota headers; notes a reset when the count fell.
+
+    Within a period the used count only rises and the remaining count only falls, so a lower used count (or a
+    higher remaining count when the used one is missing) than the last reading means the quota was reset in
+    between. The plan's size is taken from the headers too (used + remaining).
+    """
+    if remaining is None and used is None:
+        return state
+    last_seen = _timestamp(state.get("last_seen_utc"))
+    last_used, last_remaining = state.get("last_used"), state.get("last_remaining")
+    if used is not None and isinstance(last_used, int):
+        fell = used < last_used
+    else:
+        fell = remaining is not None and isinstance(last_remaining, int) and remaining > last_remaining
+    if fell and last_seen is not None and now - last_seen <= dt.timedelta(hours=ODDS_API_RESET_MAX_GAP_H):
+        state["reset_utc"] = now.isoformat(timespec="seconds")
+        state["reset_after_utc"] = last_seen.isoformat(timespec="seconds")
+    if used is not None and remaining is not None and used + remaining > 0:
+        state["quota"] = int(used + remaining)
+    state["last_seen_utc"] = now.isoformat(timespec="seconds")
+    state["last_used"] = None if used is None else int(used)
+    state["last_remaining"] = None if remaining is None else int(remaining)
+    return state
+
+
+def _credits_used(resp: Any, previous: int | None) -> int | None:
+    try:
+        return int(float(resp.headers.get("x-requests-used", "")))
+    except (AttributeError, TypeError, ValueError):
+        return previous
+
+
+def _timestamp(raw: Any) -> dt.datetime | None:
+    if not raw:
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=dt.timezone.utc)
 
 
 def _odds_api_tier(sport: str) -> int:
@@ -536,6 +618,7 @@ def fetch_the_odds_api_closing(
     timeout: int = 15,
     now: dt.datetime | None = None,
     usage: dict[str, Any] | None = None,
+    quota_state: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Buy sharp closing prices: each league is priced once, minutes before its matches kick off.
 
@@ -544,6 +627,8 @@ def fetch_the_odds_api_closing(
     which leagues have an unpriced kick-off inside ``window_min``; ``previous`` (the published snapshot) shows
     which fixtures were already priced there. Leagues are priced in priority order with only those kick-offs
     requested, while ``odds_api_allowance`` allows; a request that returns no match costs no credit.
+    ``quota_state`` (carried between runs) is updated with each quota reading and paces the spending over the
+    quota period it has learnt (``odds_api_period``); the plan's size it saw replaces ``quota``.
     Returns an empty list with no traffic when ``THE_ODDS_API_KEY`` is unset.
     """
     key = (api_key or os.environ.get("THE_ODDS_API_KEY", "")).strip()
@@ -554,10 +639,12 @@ def fetch_the_odds_api_closing(
     lo, hi = (now + dt.timedelta(minutes=m) for m in window_min)
 
     remaining: int | None = None
+    used: int | None = None
     listing = _odds_api_get("/sports", {"apiKey": key}, timeout)
     discovered: list[str] = []
     if listing is not None and listing.status_code == 200:
         remaining = _credits_remaining(listing, None)
+        used = _credits_used(listing, None)
         try:
             discovered = _active_soccer_sports(listing.json())
         except ValueError:
@@ -568,7 +655,13 @@ def fetch_the_odds_api_closing(
         active = set(discovered)
         wanted = [s for s in wanted if s in active]
 
-    allowance = odds_api_allowance(remaining, now, quota=quota)
+    period = None
+    if quota_state is not None:
+        record_odds_api_quota(quota_state, remaining=remaining, used=used, now=now)
+        period = odds_api_period(quota_state, now)
+        if isinstance(quota_state.get("quota"), int) and quota_state["quota"] > 0:
+            quota = quota_state["quota"]
+    allowance = odds_api_allowance(remaining, now, quota=quota, period=period)
     done = _priced_near_close(previous, window_min[1] / 60.0 + 0.25)
     due = []
     for sport in wanted if allowance > 0 else ():  # nothing to buy: leave even the free listings alone
@@ -611,17 +704,24 @@ def fetch_the_odds_api_closing(
             charged = cost if payload else 0
         spent += charged
         remaining = _credits_remaining(resp, remaining)
+        used = _credits_used(resp, used)
         received = dt.datetime.now(dt.timezone.utc) if real_clock else now
         parsed = [r for r in parse_the_odds_api_events(payload, fetched_utc=received.isoformat())
                   if r["kickoff"] > received]
         if parsed:
             priced_leagues.append(sport)
         refs.extend(parsed)
+    if quota_state is not None and spent:
+        record_odds_api_quota(quota_state, remaining=remaining, used=used,
+                              now=dt.datetime.now(dt.timezone.utc) if real_clock else now)
     if usage is not None:
         usage.update({"mode": "closing", "credits_spent": spent, "allowance": allowance, "remaining": remaining,
                       "markets": ODDS_API_WIDE_MARKETS if wide else ODDS_API_MARKETS, "leagues_due": len(due),
                       "leagues_priced": len(priced_leagues), "matches_priced": len(refs),
                       "window_min": list(window_min)})
+        if period is not None:
+            usage.update({"quota": quota, "period_start_utc": period[0].isoformat(timespec="seconds"),
+                          "period_end_utc": period[1].isoformat(timespec="seconds")})
     return refs
 
 
