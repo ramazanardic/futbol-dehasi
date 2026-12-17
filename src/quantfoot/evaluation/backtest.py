@@ -18,6 +18,7 @@ from quantfoot.evaluation.metrics import (
     multiclass_brier,
     multiclass_log_loss,
     ranked_probability_score,
+    simulate_fraction_equity,
     simulate_kelly_equity,
 )
 from quantfoot.markets.devig import DevigMethod, devig_batch
@@ -35,6 +36,11 @@ from quantfoot.strategy.kelly import baker_mchale_kelly_fraction
 from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
 
+PAYOUT_SINGLE = "tek büro (Bet365)"
+PAYOUT_MAX = "en yüksek oran (üst sınır; tek hesapla alınamaz)"
+PAYOUT_BEST_SOFT = "en iyi yumuşak büro (üst sınır; çok hesap gerekir)"
+
+
 def _evaluate_selection_strategy(
     probs_mat: np.ndarray,
     odds_mat: np.ndarray,
@@ -44,7 +50,12 @@ def _evaluate_selection_strategy(
     max_odds: float,
     kelly_mult: float = 0.25,
     max_stake: float = SECIM_TAVAN,
+    groups: np.ndarray | None = None,
 ) -> dict[str, object]:
+    """Her maçta en yüksek EV'li sonucu seç; düz getiri ve kesirli Kelly kasası.
+
+    ``groups`` (maç günü) verilirse aynı günün bahisleri aynı kasadan boyutlanır (eşzamanlı bahis).
+    """
     ev_mat = probs_mat * odds_mat - 1.0
     best_c = np.argmax(ev_mat, axis=1)
     best_ev = ev_mat[np.arange(len(ev_mat)), best_c]
@@ -61,6 +72,7 @@ def _evaluate_selection_strategy(
         won,
         kelly_mult=kelly_mult,
         max_stake=max_stake,
+        groups=None if groups is None else np.asarray(groups)[mask],
     )
     return {
         "metrics": betting_metrics(flat_returns, taken_odds[mask]),
@@ -82,6 +94,7 @@ def _evaluate_masked_bm_kelly(
     kelly_mult: float = 0.25,
     max_stake: float = SECIM_TAVAN,
     initial_bankroll: float = 1000.0,
+    groups: np.ndarray | None = None,
 ) -> dict[str, object]:
     sel_won = won[mask]
     sel_odds = odds[mask]
@@ -89,31 +102,25 @@ def _evaluate_masked_bm_kelly(
     flat_returns = np.where(sel_won, sel_odds - 1.0, -1.0)
     stds = np.full(len(sel_odds), prob_std) if np.ndim(prob_std) == 0 else np.asarray(prob_std)[mask]
 
-    bank = float(initial_bankroll)
-    peak = bank
-    max_dd = 0.0
-    curve = [bank]
-    for p, o, w, sd in zip(sel_probs, sel_odds, sel_won, stds):
-        f = baker_mchale_kelly_fraction(float(p), float(o), prob_std=float(sd), multiplier=kelly_mult, max_stake=max_stake)
-        if f <= 0.0:
-            continue
-        stake = bank * f
-        bank += stake * (float(o) - 1.0) if bool(w) else -stake
-        peak = max(peak, bank)
-        dd = (peak - bank) / peak if peak > 0 else 0.0
-        max_dd = max(max_dd, dd)
-        curve.append(bank)
+    fractions = np.array(
+        [
+            baker_mchale_kelly_fraction(float(p), float(o), prob_std=float(sd), multiplier=kelly_mult, max_stake=max_stake)
+            for p, o, sd in zip(sel_probs, sel_odds, stds)
+        ],
+        dtype=float,
+    )
+    kelly = simulate_fraction_equity(
+        fractions,
+        sel_odds,
+        sel_won,
+        groups=None if groups is None else np.asarray(groups)[mask],
+        initial_bankroll=initial_bankroll,
+    )
 
     return {
         "metrics": betting_metrics(flat_returns, sel_odds),
         "flat_curve": np.concatenate([[0.0], np.cumsum(flat_returns)]) if len(flat_returns) else np.array([0.0]),
-        "kelly": {
-            "initial_bankroll": initial_bankroll,
-            "final_bankroll": float(bank),
-            "total_return_pct": float((bank / initial_bankroll - 1.0) * 100.0),
-            "max_drawdown_pct": float(max_dd * 100.0),
-            "curve": np.asarray(curve, dtype=float),
-        },
+        "kelly": kelly,
         "mask": mask,
         "selected_probs": sel_probs,
         "taken_odds": sel_odds,
@@ -151,20 +158,25 @@ def _evaluate_joint_portfolio(
     same_match_corr_damp: float = 0.85,
     prob_std: float = 0.01,
     initial_bankroll: float = 1000.0,
+    groups: np.ndarray | None = None,
 ) -> dict[str, object]:
-    """Simulate a joint 1X2 + O/U 2.5 portfolio with Baker-McHale Kelly & same-match correlation dampening."""
+    """Simulate a joint 1X2 + O/U 2.5 portfolio with Baker-McHale Kelly & same-match correlation dampening.
+
+    Aynı maçın 1X2 ve Alt/Üst bahisleri bağımsız sayılmaz: t istatistiği maç düzeyinde kümelenir. ``groups``
+    (maç günü) verilirse o günün bütün bahisleri aynı kasadan boyutlanır; yoksa her maç kendi dilimidir.
+    """
     ev_1x2, odd_1x2, prob_1x2, won_1x2 = _best_market_candidates(p_1x2, odds_1x2, y_1x2)
     ev_ou, odd_ou, prob_ou, won_ou = _best_market_candidates(p_ou, odds_ou, y_ou)
 
-    bank = float(initial_bankroll)
-    peak = bank
-    max_dd = 0.0
-    curve = [bank]
     flat_returns: list[float] = []
     taken_odds_list: list[float] = []
     sel_probs_list: list[float] = []
     won_list: list[bool] = []
+    frac_list: list[float] = []
+    match_list: list[int] = []
+    slot_list: list[object] = []
     mask = np.zeros(len(y_1x2), dtype=bool)
+    slots = np.arange(len(y_1x2)) if groups is None else np.asarray(groups)
 
     for i in range(len(y_1x2)):
         take_1 = (ev_1x2[i] >= min_ev_1x2) and (min_odds <= odd_1x2[i] <= max_odds_1x2)
@@ -174,47 +186,38 @@ def _evaluate_joint_portfolio(
 
         mask[i] = True
         damp = same_match_corr_damp if (take_1 and take_2) else 1.0
-        pnl = 0.0
-        if take_1:
-            f1 = baker_mchale_kelly_fraction(
-                float(prob_1x2[i]), float(odd_1x2[i]), prob_std=prob_std, multiplier=kelly_mult, max_stake=max_stake
-            ) * damp
-            s1 = bank * f1
-            pnl += s1 * (float(odd_1x2[i]) - 1.0) if bool(won_1x2[i]) else -s1
-            flat_returns.append(float(odd_1x2[i]) - 1.0 if bool(won_1x2[i]) else -1.0)
-            taken_odds_list.append(float(odd_1x2[i]))
-            sel_probs_list.append(float(prob_1x2[i]))
-            won_list.append(bool(won_1x2[i]))
-
-        if take_2:
-            f2 = baker_mchale_kelly_fraction(
-                float(prob_ou[i]), float(odd_ou[i]), prob_std=prob_std, multiplier=kelly_mult, max_stake=max_stake
-            ) * damp
-            s2 = bank * f2
-            pnl += s2 * (float(odd_ou[i]) - 1.0) if bool(won_ou[i]) else -s2
-            flat_returns.append(float(odd_ou[i]) - 1.0 if bool(won_ou[i]) else -1.0)
-            taken_odds_list.append(float(odd_ou[i]))
-            sel_probs_list.append(float(prob_ou[i]))
-            won_list.append(bool(won_ou[i]))
-
-        bank += pnl
-        peak = max(peak, bank)
-        dd = (peak - bank) / peak if peak > 0 else 0.0
-        max_dd = max(max_dd, dd)
-        curve.append(bank)
+        for take, prob, odd, won_i in (
+            (take_1, prob_1x2[i], odd_1x2[i], won_1x2[i]),
+            (take_2, prob_ou[i], odd_ou[i], won_ou[i]),
+        ):
+            if not take:
+                continue
+            frac_list.append(
+                baker_mchale_kelly_fraction(
+                    float(prob), float(odd), prob_std=prob_std, multiplier=kelly_mult, max_stake=max_stake
+                )
+                * damp
+            )
+            flat_returns.append(float(odd) - 1.0 if bool(won_i) else -1.0)
+            taken_odds_list.append(float(odd))
+            sel_probs_list.append(float(prob))
+            won_list.append(bool(won_i))
+            match_list.append(i)
+            slot_list.append(slots[i])
 
     flat_arr = np.asarray(flat_returns, dtype=float)
     odds_arr = np.asarray(taken_odds_list, dtype=float)
+    kelly = simulate_fraction_equity(
+        np.asarray(frac_list, dtype=float),
+        odds_arr,
+        np.asarray(won_list, dtype=bool),
+        groups=np.asarray(slot_list) if slot_list else None,
+        initial_bankroll=initial_bankroll,
+    )
     return {
-        "metrics": betting_metrics(flat_arr, odds_arr),
+        "metrics": betting_metrics(flat_arr, odds_arr, groups=np.asarray(match_list) if match_list else None),
         "flat_curve": np.concatenate([[0.0], np.cumsum(flat_arr)]) if len(flat_arr) else np.array([0.0]),
-        "kelly": {
-            "initial_bankroll": initial_bankroll,
-            "final_bankroll": float(bank),
-            "total_return_pct": float((bank / initial_bankroll - 1.0) * 100.0),
-            "max_drawdown_pct": float(max_dd * 100.0),
-            "curve": np.asarray(curve, dtype=float),
-        },
+        "kelly": kelly,
         "mask": mask,
         "selected_probs": np.asarray(sel_probs_list, dtype=float),
         "taken_odds": odds_arr,
@@ -590,15 +593,23 @@ def run_walk_forward_backtest(
     max_odds_mat = test_df[["MaxHome", "MaxDraw", "MaxAway"]].to_numpy(dtype=float)
     b365_odds_mat = test_df[["OddHome", "OddDraw", "OddAway"]].to_numpy(dtype=float)
 
-    pure_vs_b365 = _evaluate_selection_strategy(
-        comps["calibrated_ensemble"], b365_odds_mat, y_test, min_ev=0.03, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
-    )
-    sharp_vs_max = _evaluate_selection_strategy(
-        p_b365_devig, max_odds_mat, y_test, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
-    )
-    cross_mkt_vs_max = _evaluate_selection_strategy(
-        p_mkt_blend, max_odds_mat, y_test, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
-    )
+    # Aynı günün maçları eşzamanlı: Kelly kasası gün başındaki bakiyeden boyutlanır.
+    match_day = pd.to_datetime(test_df["MatchDate"]).dt.strftime("%Y-%m-%d").to_numpy()
+    sel = {"min_odds": 1.0, "max_odds": max_odds, "kelly_mult": kelly_mult, "groups": match_day}
+    pure_vs_b365 = _evaluate_selection_strategy(comps["calibrated_ensemble"], b365_odds_mat, y_test, min_ev=0.03, **sel)
+    # Tek büroda (Bet365) uygulanabilir getiri; en yüksek oranlı sürüm yalnız üst sınırdır.
+    sharp_vs_b365 = _evaluate_selection_strategy(p_b365_devig, b365_odds_mat, y_test, min_ev=min_ev, **sel)
+    sharp_vs_max = _evaluate_selection_strategy(p_b365_devig, max_odds_mat, y_test, min_ev=min_ev, **sel)
+    cross_mkt_vs_b365 = _evaluate_selection_strategy(p_mkt_blend, b365_odds_mat, y_test, min_ev=min_ev, **sel)
+    cross_mkt_vs_max = _evaluate_selection_strategy(p_mkt_blend, max_odds_mat, y_test, min_ev=min_ev, **sel)
+    for strat, payout in (
+        (pure_vs_b365, PAYOUT_SINGLE),
+        (sharp_vs_b365, PAYOUT_SINGLE),
+        (cross_mkt_vs_b365, PAYOUT_SINGLE),
+        (sharp_vs_max, PAYOUT_MAX),
+        (cross_mkt_vs_max, PAYOUT_MAX),
+    ):
+        strat["payout"] = payout
 
     ou_ok = (
         test_df[["Over25", "Under25", "MaxOver25", "MaxUnder25"]].notna().all(axis=1)
@@ -612,9 +623,12 @@ def run_walk_forward_backtest(
     y_ou_full = (test_df["FTHome"] + test_df["FTAway"] > 2).to_numpy(dtype=int)
     max_ou_full = test_df[["MaxUnder25", "MaxOver25"]].fillna(1.0).to_numpy(dtype=float)
 
-    ou_vs_max = _evaluate_selection_strategy(
-        p_ou_full[ou_ok], max_ou_full[ou_ok], y_ou_full[ou_ok], min_ev=0.01, min_odds=1.0, max_odds=3.00, kelly_mult=kelly_mult
-    )
+    b365_ou_full = test_df[["Under25", "Over25"]].fillna(1.0).to_numpy(dtype=float)
+    ou_sel = {**sel, "max_odds": 3.00, "groups": match_day[ou_ok]}
+    ou_vs_b365 = _evaluate_selection_strategy(p_ou_full[ou_ok], b365_ou_full[ou_ok], y_ou_full[ou_ok], min_ev=0.01, **ou_sel)
+    ou_vs_max = _evaluate_selection_strategy(p_ou_full[ou_ok], max_ou_full[ou_ok], y_ou_full[ou_ok], min_ev=0.01, **ou_sel)
+    ou_vs_b365["payout"] = PAYOUT_SINGLE
+    ou_vs_max["payout"] = PAYOUT_MAX
     joint_portfolio = _evaluate_joint_portfolio(
         p_1x2=p_b365_devig,
         odds_1x2=max_odds_mat,
@@ -626,7 +640,9 @@ def run_walk_forward_backtest(
         min_ev_1x2=min_ev,
         max_odds_1x2=max_odds,
         kelly_mult=kelly_mult,
+        groups=match_day,
     )
+    joint_portfolio["payout"] = PAYOUT_MAX
 
     return {
         "n_cal": int(len(cal_df)),
@@ -640,10 +656,13 @@ def run_walk_forward_backtest(
         "model_scores": model_scores,
         "strategies": {
             "Pure Fundamental vs Bet365 (EV>=3%)": pure_vs_b365,
-            f"Market-{devig_method.title()} vs MaxBook (EV>={min_ev:.1%}, O<={max_odds:.1f})": sharp_vs_max,
-            f"Cross-Mkt (70% 1X2+30% AH/OU) vs MaxBook (EV>={min_ev:.1%})": cross_mkt_vs_max,
-            f"O/U 2.5 Market-{devig_method.title()} vs MaxBook (EV>=1%)": ou_vs_max,
-            "Joint Multi-Market Portfolio (1X2 + O/U 2.5)": joint_portfolio,
+            f"Market-{devig_method.title()} vs Bet365 (EV>={min_ev:.1%}, O<={max_odds:.1f})": sharp_vs_b365,
+            f"Market-{devig_method.title()} vs MaxBook [üst sınır] (EV>={min_ev:.1%}, O<={max_odds:.1f})": sharp_vs_max,
+            f"Cross-Mkt (70% 1X2+30% AH/OU) vs Bet365 (EV>={min_ev:.1%})": cross_mkt_vs_b365,
+            f"Cross-Mkt (70% 1X2+30% AH/OU) vs MaxBook [üst sınır] (EV>={min_ev:.1%})": cross_mkt_vs_max,
+            f"O/U 2.5 Market-{devig_method.title()} vs Bet365 (EV>=1%)": ou_vs_b365,
+            f"O/U 2.5 Market-{devig_method.title()} vs MaxBook [üst sınır] (EV>=1%)": ou_vs_max,
+            "Joint Multi-Market Portfolio (1X2 + O/U 2.5) [üst sınır]": joint_portfolio,
         },
     }
 
@@ -666,12 +685,15 @@ def run_pinnacle_soft_backtest(
     p_open = devig_batch(pin_open_odds, method=devig_method)
     p_close = devig_batch(pin_close_odds, method=devig_method)
 
-    open_strat = _evaluate_selection_strategy(
-        p_open, soft_odds, y, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
-    )
-    close_strat = _evaluate_selection_strategy(
-        p_close, soft_odds, y, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
-    )
+    kick_day = pd.to_datetime(ta["kickoff_utc"], utc=True, errors="coerce").dt.strftime("%Y-%m-%d").fillna("?").to_numpy()
+    sel = {"min_odds": 1.0, "max_odds": max_odds, "kelly_mult": kelly_mult, "groups": kick_day}
+    open_strat = _evaluate_selection_strategy(p_open, soft_odds, y, min_ev=min_ev, **sel)
+    open_strat["payout"] = PAYOUT_BEST_SOFT
+    # Kapanış fiyatı bahis anında bilinmez: bu satır uygulanabilir bir strateji değil, yalnız karşılaştırma tavanı.
+    close_strat = _evaluate_selection_strategy(p_close, soft_odds, y, min_ev=min_ev, **sel)
+    close_strat["payout"] = PAYOUT_BEST_SOFT
+    close_strat["uygulanabilir"] = False
+    close_strat["not"] = "Seçim kapanış fiyatıyla yapılıyor; bahis anında bilinmez, gerçek getiri değildir."
 
     rows = np.arange(len(ta))
     ev_mat = p_open * soft_odds - 1.0
@@ -691,7 +713,9 @@ def run_pinnacle_soft_backtest(
     # High-Liquidity soft-book filter (books >= 12, O <= 3.50, Baker-McHale Kelly shrinkage)
     hl_mask = (best_ev >= min_ev) & (odd_sel > 1.0) & (odd_sel <= 3.50) & (books_n >= 12.0)
     hl_bm_std = np.maximum(0.012, 0.5 * vig_open)
-    pin_open_high_liq = _evaluate_masked_bm_kelly(p_sel, odd_sel, won, hl_mask, prob_std=hl_bm_std, kelly_mult=kelly_mult)
+    pin_open_high_liq = _evaluate_masked_bm_kelly(
+        p_sel, odd_sel, won, hl_mask, prob_std=hl_bm_std, kelly_mult=kelly_mult, groups=kick_day
+    )
     hl_clv_pct = float(np.mean(clv_ev[hl_mask]) * 100.0) if np.any(hl_mask) else 0.0
 
     # Strict Causal Walk-Forward CLV Preservation ML Filter (refit every 600 matches after warmup=900)
@@ -719,7 +743,9 @@ def run_pinnacle_soft_backtest(
 
     wf_clv_mask = (np.arange(len(ta)) >= warmup) & (best_ev >= min_ev) & (odd_sel > 1.0) & (odd_sel <= 3.50) & (p_hold >= 0.70)
     wf_std = np.maximum(0.012, 0.5 * vig_open + 0.02 * (1.0 - np.nan_to_num(p_hold, nan=0.5)))
-    pin_open_wf_clv = _evaluate_masked_bm_kelly(p_sel, odd_sel, won, wf_clv_mask, prob_std=wf_std, kelly_mult=kelly_mult)
+    pin_open_wf_clv = _evaluate_masked_bm_kelly(
+        p_sel, odd_sel, won, wf_clv_mask, prob_std=wf_std, kelly_mult=kelly_mult, groups=kick_day
+    )
     wf_clv_pct = float(np.mean(clv_ev[wf_clv_mask]) * 100.0) if np.any(wf_clv_mask) else 0.0
 
     return {

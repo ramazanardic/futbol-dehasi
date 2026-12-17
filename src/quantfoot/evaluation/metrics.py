@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import math
-
 import numpy as np
 from scipy.stats import t as student_t
 from sklearn.metrics import log_loss
@@ -188,17 +186,26 @@ def cluster_mean_se(values: np.ndarray, groups: np.ndarray | None = None) -> flo
     return float(np.sqrt(n_groups / (n_groups - 1) * np.sum(resid**2)) / arr.size)
 
 
-def betting_metrics(returns: np.ndarray, odds_taken: np.ndarray | None = None) -> dict[str, float]:
-    """Compute ROI, hit rate, t-statistic, one-sided p-value, and per-bet Sharpe."""
+def betting_metrics(
+    returns: np.ndarray, odds_taken: np.ndarray | None = None, groups: np.ndarray | None = None
+) -> dict[str, float]:
+    """Compute ROI, hit rate, t-statistic, one-sided p-value, and per-bet Sharpe.
+
+    ``groups`` (ör. maç kimliği) verilirse aynı maçtaki bahisler bağımsız sayılmaz: t istatistiği küme-dayanıklı
+    standart hatayla ve grup sayısı - 1 serbestlik derecesiyle hesaplanır.
+    """
+    returns = np.asarray(returns, dtype=float)
     n = len(returns)
     if n == 0:
         return {"bets": 0, "win_rate": 0.0, "avg_odds": 0.0, "roi": 0.0, "t_stat": 0.0, "p_value": 1.0, "sharpe_per_bet": 0.0}
 
     roi = float(np.mean(returns))
     std = float(np.std(returns, ddof=1)) if n > 1 else 0.0
-    if n > 1 and std > 1e-12:
-        t_stat = roi / (std / math.sqrt(n))
-        p_val = float(student_t.sf(t_stat, df=n - 1))
+    se = cluster_mean_se(returns, groups)
+    dof = (len(np.unique(groups)) if groups is not None else n) - 1
+    if n > 1 and std > 1e-12 and np.isfinite(se) and se > 1e-12 and dof > 0:
+        t_stat = roi / se
+        p_val = float(student_t.sf(t_stat, df=dof))
     else:
         t_stat = 0.0
         p_val = 1.0
@@ -216,31 +223,45 @@ def betting_metrics(returns: np.ndarray, odds_taken: np.ndarray | None = None) -
     }
 
 
-def simulate_kelly_equity(
-    probs: np.ndarray,
+def simulate_fraction_equity(
+    fractions: np.ndarray,
     odds: np.ndarray,
     won: np.ndarray,
+    groups: np.ndarray | None = None,
     initial_bankroll: float = 1000.0,
-    kelly_mult: float = 0.25,
-    max_stake: float = SECIM_TAVAN,
 ) -> dict[str, object]:
-    """Simulate chronological fractional Kelly bankroll trajectory and max drawdown."""
+    """Kasa eğrisi: her bahsin payı ``fractions``; aynı ``groups`` değerindeki ardışık bahisler eşzamanlıdır.
+
+    Eşzamanlı bahisler (aynı gün ya da aynı maç) dilimin başındaki aynı kasadan boyutlanır, sonuçları birlikte
+    yazılır; toplam pay 1'i aşarsa orantılı küçültülür (kasadan fazlası yatırılamaz). ``groups`` yoksa her bahis
+    ayrı dilimdir. Bahisler kronolojik sırada verilmelidir.
+    """
+    f = np.asarray(fractions, dtype=float)
+    o = np.asarray(odds, dtype=float)
+    w = np.asarray(won, dtype=bool)
     bank = float(initial_bankroll)
     peak = bank
     max_dd = 0.0
     curve = [bank]
-
-    for p, o, w in zip(probs, odds, won):
-        f = kelly_fraction(float(p), float(o), multiplier=kelly_mult, max_stake=max_stake)
-        if f <= 0.0:
-            continue
-        stake = bank * f
-        bank += stake * (float(o) - 1.0) if bool(w) else -stake
-        peak = max(peak, bank)
-        dd = (peak - bank) / peak if peak > 0 else 0.0
-        max_dd = max(max_dd, dd)
-        curve.append(bank)
-
+    if f.size:
+        if groups is None:
+            starts = np.arange(f.size)
+        else:
+            g = np.asarray(groups)
+            starts = np.flatnonzero(np.r_[True, g[1:] != g[:-1]])
+        for a, b in zip(starts, np.r_[starts[1:], f.size]):
+            fs = np.clip(f[a:b], 0.0, None)
+            total = fs.sum()
+            if total <= 0.0:
+                continue
+            if total > 1.0:
+                fs = fs / total
+            stakes = bank * fs
+            bank += float(np.sum(np.where(w[a:b], stakes * (o[a:b] - 1.0), -stakes)))
+            peak = max(peak, bank)
+            dd = (peak - bank) / peak if peak > 0 else 0.0
+            max_dd = max(max_dd, dd)
+            curve.append(bank)
     return {
         "initial_bankroll": initial_bankroll,
         "final_bankroll": float(bank),
@@ -248,3 +269,23 @@ def simulate_kelly_equity(
         "max_drawdown_pct": float(max_dd * 100.0),
         "curve": np.asarray(curve, dtype=float),
     }
+
+
+def simulate_kelly_equity(
+    probs: np.ndarray,
+    odds: np.ndarray,
+    won: np.ndarray,
+    initial_bankroll: float = 1000.0,
+    kelly_mult: float = 0.25,
+    max_stake: float = SECIM_TAVAN,
+    groups: np.ndarray | None = None,
+) -> dict[str, object]:
+    """Simulate chronological fractional Kelly bankroll trajectory and max drawdown.
+
+    ``groups`` (ör. maç günü) verilirse aynı dilimdeki bahisler aynı kasadan boyutlanır; sırayla bileşiklenmez.
+    """
+    fr = np.array(
+        [kelly_fraction(float(p), float(o), multiplier=kelly_mult, max_stake=max_stake) for p, o in zip(probs, odds)],
+        dtype=float,
+    )
+    return simulate_fraction_equity(fr, odds, won, groups=groups, initial_bankroll=initial_bankroll)
