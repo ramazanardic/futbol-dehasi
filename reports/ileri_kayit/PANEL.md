@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T05:44:06+00:00.
-Maç öncesi tahmin 787, doğrulanmış sonuç 693.
+Son kayıt turu (UTC) 2026-12-17T05:59:33+00:00.
+Maç öncesi tahmin 789, doğrulanmış sonuç 693.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -17,7 +17,7 @@ Her iki tahmin de maçtan en az 60 dakika önce ve en fazla 5 dakika arayla kayd
 | Öğrenen karışım | 67 | %56.7 | 0.5326 | 0.9079 |
 | Log-Pool karışım | 67 | %53.7 | 0.5358 | 0.9143 |
 
-Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 617; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
+Eşleşme kapsamı (sonuç bekleyenler dahil): Pro kaydı yok 619; eşit pencere dışında 103; ilk kapanış kaydı 67; eşzamanlı araştırma kaydı 0.
 Eşzamanlı araştırma kaydı varsa ilk Kapanış tahmini değişmez; kıyasta o turda hesaplanan ve Pro ile birlikte arşivlenen Kapanış tahmini kullanılır.
 
 ## Aynı karar penceresinde ortak gol pazarları
@@ -40,13 +40,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 | 4.54 | 3.41 | -24.89% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 1 | 1.29 | 1.50 | +16.28% |
 | 2026-12-17 | Marathón – Olimpia | 2.5 Üst | 1.72 | 1.92 | +11.63% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X | 3.90 | 3.48 | -10.77% |
+| 2026-12-17 | PSM Makassar – Garudayaksa FC | MS 2 | 3.37 | 3.67 | +8.90% |
 | 2026-12-17 | Marathón – Olimpia | 2.5 Alt | 1.50 | 1.38 | -8.00% |
+| 2026-12-17 | PSM Makassar – Garudayaksa FC | Hnd(-1) 1 | 2.74 | 2.53 | -7.66% |
 | 2026-12-17 | Marathón – Olimpia | Hnd(-1) 1 | 4.25 | 3.94 | -7.29% |
-| 2026-12-17 | PSM Makassar – Garudayaksa FC | Dep 0.5 Alt | 2.42 | 2.26 | -6.61% |
-| 2026-12-17 | PSM Makassar – Garudayaksa FC | Hnd(-1) 1 | 2.74 | 2.56 | -6.57% |
-| 2026-12-17 | Marathón – Olimpia | MS 2 | 2.64 | 2.80 | +6.06% |
-| 2026-12-17 | PSM Makassar – Garudayaksa FC | MS 2 | 3.37 | 3.56 | +5.64% |
-| 2026-12-17 | Marathón – Olimpia | MS X | 2.68 | 2.54 | -5.22% |
-| 2026-12-17 | PSM Makassar – Garudayaksa FC | Hnd(-1) 2 | 1.57 | 1.65 | +5.10% |
-| 2026-12-17 | PSM Makassar – Garudayaksa FC | 2Y 2 | 3.34 | 3.51 | +5.09% |
+| 2026-12-17 | PSM Makassar – Garudayaksa FC | Dep 0.5 Alt | 2.42 | 2.25 | -7.02% |
+| 2026-12-17 | PSM Makassar – Garudayaksa FC | 2Y 2 | 3.34 | 3.57 | +6.89% |
