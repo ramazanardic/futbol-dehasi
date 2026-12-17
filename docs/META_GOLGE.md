@@ -23,8 +23,8 @@ aylık meta_golge.jsonl dosyasında saklanır. Atlanan maç kimlikleri calisma.j
 İlk Motor, oran kullanmadan günlük arşiv motoruyla ve aynı gözlem anında hesaplanır.
 Belirsiz takım eşleşmesi veya 90 günü aşan takım geçmişinde İlk Motor boş bırakılır.
 İlk Motor ölçüme girer; meta ağırlıklarını ya da canlı seçimleri değiştirmez.
-1,25 ve üstünde doğru, yanlış ve kapsama ayrı görünür. İlk ve Pro kıyasında, her iki motorun
-en olası tercihi 1,25 ve üstündeyse aynı maçlar kullanılır; alttaki tercih başka seçenekle ikame edilmez.
+Gerçek Nesine oranı olan tercihlerde doğru, yanlış ve kapsama ayrı görünür. İlk ve Pro kıyasında, her iki motorun
+en olası tercihinin gerçek oranı varsa aynı maçlar kullanılır; oranı olmayan tercih başka seçenekle ikame edilmez.
 
 ## Öğrenme ve bağımsız ölçüm
 
@@ -42,7 +42,7 @@ Bu ayarlar ilk deneyin varsayımlarıdır. Yöntem değişirse model sürümü d
 
 Aynı pazar ve aynı Pro grubunda en az 1.000 sonuç ve en az 30 ayrı maç günü aranır.
 Günleri bütün olarak yeniden örnekleyen 2.000 tekrarlı %95 aralığın üst ucu her referansa karşı sıfırdan küçük olmalı.
-Ayrıca Brier düşmeli ve kalibrasyon hatası artmamalı. 1,25+ olan en az 1.000 ortak,
+Ayrıca Brier düşmeli ve kalibrasyon hatası artmamalı. gerçek oranı olan en az 1.000 ortak,
 30 farklı maç gününe yayılan örnekte isabet artmalı ve oran eşiğindeki kapsama referansın
 altına düşmemeli. Geçenler yalnız elle inceleme adayıdır.
 Pazarlar arasında çoklu deneme, lig yoğunlaşması, sezon değişimi ve yeni bağımsız zaman dilimi ayrıca incelenmeli.

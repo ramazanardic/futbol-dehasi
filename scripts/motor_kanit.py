@@ -6,7 +6,7 @@ import yari_motoru_backtest as bt
 from korner_kart_olcum import LINES
 from quantfoot.markets import korner_kart_piyasa as kk
 from quantfoot.data.fixture_scope import is_women_match
-from quantfoot.models.kapanis_motoru import MIN_ODDS
+ORAN_TABANI = 1.01  # gerçek ondalık oranın en küçüğü; sabit alt oran kuralı yok
 from quantfoot.models.yari_motoru import default_params, apply_score_factors
 
 CUT = pd.Timestamp("2026-07-01")
@@ -223,9 +223,9 @@ def audit(data, df, path):
     print(result.to_string(index=False))
 
 
-ODDS_BANDS_BINS = [MIN_ODDS, 1.50, 1.70, 2.00, 2.50, 3.00, np.inf]
+ODDS_BANDS_BINS = [ORAN_TABANI, 1.50, 1.70, 2.00, 2.50, 3.00, np.inf]
 ODDS_BANDS_LABELS = [
-    f"A ({MIN_ODDS:.2f}-1.49)",
+    f"A ({ORAN_TABANI:.2f}-1.49)",
     "B (1.50-1.69)",
     "C (1.70-1.99)",
     "D (2.00-2.49)",
@@ -438,7 +438,7 @@ def evaluate_detailed_metrics(data, df, cache=None, halves_26=None):
             continue
         for engine, col in [("İlk Motor", "ilk"), ("Kapanış Motoru", "piyasa")]:
             m_all = compute_metrics_block(ds.sonuc, ds[col], ds.oran)
-            records.append(dict(motor=engine, sezon=s_label, pazar=f"Tümü (1X2+2.5 ≥{MIN_ODDS:.2f})", **m_all))
+            records.append(dict(motor=engine, sezon=s_label, pazar="Tümü (1X2+2.5)", **m_all))
             for pazar, g in ds.groupby("pazar"):
                 m_p = compute_metrics_block(g.sonuc, g[col], g.oran)
                 records.append(dict(motor=engine, sezon=s_label, pazar=pazar, **m_p))
@@ -649,7 +649,7 @@ def forward(snapshots, results, errors=None):
             first[index] = (stamp, prices, p / p.sum(), y)
     records = []
     for (code, ko, market), (_, odds, p, y) in first.items():
-        valid = odds >= MIN_ODDS
+        valid = odds >= ORAN_TABANI
         if not valid.any():
             continue
         for method, weights in [("motor", p), ("düşük oran", 1 / odds)]:
@@ -684,7 +684,7 @@ def nesine_check(path):
                         errors.append({"kaynak": name, "dosya": file.name, "neden": "bozuk_json"})
 
     df = forward(read("nesine"), read("sonuclar"), errors=errors)
-    df.to_csv(path / f"nesine_{round(MIN_ODDS * 100)}.csv", index=False)
+    df.to_csv(path / "nesine_tum.csv", index=False)
     (path / "nesine_hatalar.json").write_text(
         json.dumps({"bozuk_kayit_sayisi": len(errors), "kayitlar": errors[:200]}, ensure_ascii=False, indent=2),
         encoding="utf-8",

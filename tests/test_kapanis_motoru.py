@@ -70,13 +70,15 @@ def test_default_engine_raises_btts_above_raw_grid():
     assert cal["KG Var"][0] > raw["KG Var"][0]
 
 
-def test_picks_need_real_odds_of_at_least_130_and_skip_double_chance():
+def test_picks_need_real_odds_without_fixed_floor_and_skip_double_chance():
     probs = predict_from_odds((2.1, 3.4, 3.6), (1.95, 1.9))
     probs = {**probs, "Çifte Şans 1X": 0.73}
     out = select_picks(probs, {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.35, "KG Var": 1.70, "Yok": 3.0})
-    assert out["en_olasi"].market == "KG Var"
+    # Sabit alt oran yok: 1,20'lik 1.5 Üst aday olur, ama değeri yoksa önerilmez.
+    assert out["en_olasi"].market == "1.5 Üst"
     assert [c.market for c in out["degerli"]] == ["MS 1"]
-    assert select_picks(probs, {"1.5 Üst": 1.20})["en_olasi"] is None
+    assert select_picks(probs, {"1.5 Üst": 1.20})["degerli"] == []
+    assert select_picks(probs, {"1.5 Üst": 1.0})["en_olasi"] is None
 
 
 def test_predict_from_odds_requires_valid_price():
@@ -192,7 +194,7 @@ def test_selection_threshold_depends_on_market_not_engine():
 def test_shared_selector_keeps_common_limits():
     from quantfoot.models.kapanis_motoru import select_picks
 
-    assert not select_picks({"MS 1": .90}, {"MS 1": 1.24})["degerli"]
+    assert select_picks({"MS 1": .90}, {"MS 1": 1.24})["degerli"]  # sabit alt oran yok
     assert not select_picks({"MS 1": .75}, {"MS 1": 2.0}, max_edge=.9)["degerli"]
     assert not select_picks({"İY 1": .8}, {"İY 1": 1.3}, min_edge=0)["degerli"]
     assert not select_picks({"Kart 4.5 Üst": .8}, {})["degerli"]

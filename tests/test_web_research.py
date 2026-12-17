@@ -76,8 +76,11 @@ def test_candidate_filter():
     assert W.is_candidate(base)
     assert not W.is_candidate({**base, "price_tier": "ozel_bahis"})
     assert not W.is_candidate({**base, "status": "global referans bulunamadı — fiyatlanmadı"})
-    assert not W.is_candidate({**base, "selections": [{"fair_prob": 0.50, "odds": 2.0}]})
-    assert not W.is_candidate({**base, "selections": [{"fair_prob": 0.9, "odds": 1.05}]})
+    # Sabit olasılık ya da oran eşiği yok: düşük olasılıklı ve düşük oranlı seçimler de aday olur.
+    assert W.is_candidate({**base, "selections": [{"fair_prob": 0.50, "odds": 2.0}]})
+    assert W.is_candidate({**base, "selections": [{"fair_prob": 0.9, "odds": 1.05}]})
+    assert not W.is_candidate({**base, "selections": [{"fair_prob": None, "odds": 1.5}]})
+    assert not W.is_candidate({**base, "selections": []})
 
 
 def _row(day, h, a, hg, ag, league="XXX_1_lig", src="openmatchday", **kw):

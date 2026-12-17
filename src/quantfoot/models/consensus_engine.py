@@ -8,7 +8,7 @@ from typing import Sequence
 
 import numpy as np
 
-from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, MIN_ODDS, value_threshold
+from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, value_threshold
 
 EPS = 1e-9
 SOURCE_WEIGHTS = {"pinnacle": 1.0, "betfair": 0.7, "smarkets": 0.55, "matchbook": 0.5, "polymarket": 0.4}
@@ -216,7 +216,7 @@ def quarter_kelly_stake(market: str, fair_prob: float, book_odds: float, *, frac
         return 0.0
     if not all(math.isfinite(x) for x in (fair_prob, book_odds, fraction, max_stake, min_edge, max_edge)):
         return 0.0
-    if book_odds < MIN_ODDS or not 0 < fair_prob < 1 or not 0 <= fraction <= 1 or not 0 <= max_stake <= 1:
+    if book_odds <= 1.0 or not 0 < fair_prob < 1 or not 0 <= fraction <= 1 or not 0 <= max_stake <= 1:
         return 0.0
     edge = fair_prob * book_odds - 1
     if not value_threshold(market, minimum=min_edge) - 1e-12 <= edge < min(MAX_EDGE, max_edge):
@@ -232,7 +232,7 @@ def detect_steam_lag(sharp_open_prob: float, sharp_close_prob: float, book_odds:
     delta = sharp_close_prob - sharp_open_prob
     edge = sharp_close_prob * book_odds - 1
     return {"steam_delta": round(delta, 4), "edge": round(edge, 4),
-            "steam_lag_signal": book_odds >= MIN_ODDS and delta >= min_steam_delta and MIN_EDGE <= edge < MAX_EDGE}
+            "steam_lag_signal": book_odds > 1.0 and delta >= min_steam_delta and MIN_EDGE <= edge < MAX_EDGE}
 
 
 _LOW = ("egypt", "mısır", "misir", "south africa", "güney afrika", "guney afrika", "algeria", "cezayir",

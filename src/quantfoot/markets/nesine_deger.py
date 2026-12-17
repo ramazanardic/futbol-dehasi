@@ -36,7 +36,6 @@ REFERENCES_PATH = Path(__file__).resolve().parents[3] / "data" / "global_odds" /
 
 from quantfoot.models.kapanis_motoru import MAX_EDGE as MAX_EV  # noqa: E402  bunun üstü çoğunlukla yanlış eşleşme
 from quantfoot.models.kapanis_motoru import MIN_EDGE as MIN_EV  # noqa: E402  %4: CLV'nin gürültüden ayrıştığı eşik
-from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  sahibin kuralı: her seçim en az 1,25
 # Keskin fiyatın makul marj aralığı (Σ 1/oran). Borsa orta fiyatı 1,00, Pinnacle ~1,03–1,05, football-data'nın Betfair
 # geri fiyatı 1,00–1,09. 11 Ara dosyasında 232 football-data satırının 7'si 1,13–2,97 (ör. FCSB–Sepsi 1,37/5,30/1,39;
 # Otelul–Petrolul 1,01/1,01/1,01): ince piyasanın bozuk fiyatı. Aralık dışı fiyat keskin referans sayılmaz.
@@ -550,7 +549,7 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
 
 
 def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], *, min_ev: float = MIN_EV,
-               min_odds: float = MIN_ODDS, max_ev: float = MAX_EV, now: dt.datetime | None = None,
+               min_odds: float = 1.0, max_ev: float = MAX_EV, now: dt.datetime | None = None,
                max_age_h: float = MAX_SHARP_AGE_H, clock_skew_minutes: float = 0, dislanan: Iterable[str] | None = None) -> list[dict[str, Any]]:
     """Nesine oranı × keskin adil olasılık − 1 ≥ ``min_ev`` olan seçimler, EV'ye göre azalan.
 
@@ -559,7 +558,6 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     listeye ve miktar tavanlarına girmez.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
-    min_odds = max(MIN_ODDS, min_odds)
     if not math.isfinite(max_age_h) or max_age_h < 0:
         return []
     max_age_h = min(max_age_h, MAX_SHARP_AGE_H)

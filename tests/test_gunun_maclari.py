@@ -89,7 +89,7 @@ def test_failed_stage_does_not_stop_the_rest_and_is_reported(tmp_path):
     assert json.loads((path.parent / "rapor.json").read_text(encoding="utf-8"))["maclar"][0]["home"] == "Elche CF"
 
 
-def test_value_stage_uses_saved_bulletin_and_never_picks_below_min_odds(tmp_path):
+def test_value_stage_uses_saved_bulletin_and_low_price_still_needs_value(tmp_path):
     ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00", source="Pinnacle (TheOddsAPI)",
                                x12=(1.25, 6.0, 12.0), ou=(2.5, [1.9, 1.95]))])
     G.st_mac_listesi(ctx)
@@ -104,8 +104,9 @@ def test_value_stage_uses_saved_bulletin_and_never_picks_below_min_odds(tmp_path
     G.st_deger(ctx)
     m = ctx.matches[0]
     assert m.nesine["MS 1"] == 1.20
-    picks = [m.tercih.get("en_olasi")] + list(m.tercih.get("degerli") or [])
-    assert all(p is None or (p["odds"] >= G.MIN_ODDS and p["market"] != "MS 1") for p in picks)
+    # Sabit alt oran yok: 1,20'lik MS 1 aday olur, ama beklenen değeri negatif olduğu için önerilmez.
+    assert m.tercih["en_olasi"]["market"] == "MS 1"
+    assert all(p["market"] != "MS 1" for p in m.tercih.get("degerli") or [])
 
 
 def test_match_without_goal_price_gets_no_goal_markets_or_goal_picks(tmp_path):
@@ -401,16 +402,16 @@ def test_report_excludes_pas_comparisons(tmp_path):
     assert row["tercih"]["en_olasi"] and row["karar"] == "PAS" and not row["onayli_secimler"]
 
 
-def test_daily_minimum_odds_is_125_without_reopening_excluded_markets(tmp_path):
+def test_low_odds_need_no_fixed_floor_and_excluded_markets_stay_closed(tmp_path):
     from quantfoot.models.kapanis_motoru import select_picks
 
-    assert select_picks({"MS 1": .95}, {"MS 1": 1.24}, min_odds=1.0)["degerli"] == []
+    assert [p.market for p in select_picks({"MS 1": .95}, {"MS 1": 1.24})["degerli"]] == ["MS 1"]
     ctx, match = _priced_match(tmp_path)
     match.tercih = {"degerli": [
         {"market": key, "odds": odds, "edge": .06}
         for key, odds in (("MS 1", 1.25), ("MS X", 1.24), ("1X", 1.25), ("İY Tek", 1.25))
     ]}
-    assert [p["market"] for p in G.report_match(match, ctx.now)["onayli_secimler"]] == ["MS 1"]
+    assert [p["market"] for p in G.report_match(match, ctx.now)["onayli_secimler"]] == ["MS 1", "MS X"]
 
 
 def test_research_template_adds_new_topics_and_all_market_families_to_existing_match(tmp_path):
@@ -517,27 +518,28 @@ def test_two_motor_comparison_excludes_half_and_derived_fallback(tmp_path):
     assert G.comparable_two_motors(ctx) == []
 
 
-def test_strongest_shared_matches_requires_both_60_and_never_fills():
+def test_strongest_shared_matches_rank_every_fixture_without_fixed_floor():
     def row(home, market, first, closing, approved=True):
         return dict(home=home, away="X", kickoff_utc="2026-12-11T20:00:00Z", market=market,
                     onayli=approved, edge=.1, olasiliklar={"ilk": first, "kapanis": closing})
     picks = [row("A", "MS 1", .91, .60), row("A", "2.5 Alt", .89, .71), row("B", "MS 1", .70, .70),
-             row("C", "MS 1", .599999, .90), row("D", "MS 1", .95, .90, False)]
-    assert [(r["home"], r["market"]) for r in G.strongest_shared_matches(picks)] == [("A", "2.5 Alt"), ("B", "MS 1")]
-    assert G.strongest_shared_matches(picks[3:]) == []
-    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60, .65) for i in range(8)])) == 6
+             row("C", "MS 1", .40, .90), row("D", "MS 1", .95, .90, False)]
+    assert [(r["home"], r["market"]) for r in G.strongest_shared_matches(picks)] == [
+        ("A", "2.5 Alt"), ("B", "MS 1"), ("C", "MS 1")]
+    assert [r["home"] for r in G.strongest_shared_matches(picks[3:])] == ["C"]
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .30, .65) for i in range(8)])) == 8
 
 
-def test_shared_model_shortlist_separates_approval_and_caps_unique_fixtures():
+def test_shared_model_shortlist_separates_approval_and_keeps_unique_fixtures():
     def row(home, market, p, approved=False):
         return dict(home=home, away="X", kickoff_utc="2026-12-11T20:00:00Z", market=market,
                     onayli=approved, edge=.1 if approved else None, olasiliklar={"ilk": p, "kapanis": .95})
     rows = [row("Onaylı", "MS 1", .95, True), row("A", "MS 1", .60),
             row("A", "2.5 Alt", .61), row("B", "MS X", .599999)]
     shortlist = G.strongest_shared_matches(rows, approved=False)
-    assert [(r["home"], r["market"]) for r in shortlist] == [("A", "2.5 Alt")]
+    assert [(r["home"], r["market"]) for r in shortlist] == [("A", "2.5 Alt"), ("B", "MS X")]
     assert [r["home"] for r in G.strongest_shared_matches(rows)] == ["Onaylı"]
-    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60) for i in range(9)], approved=False)) == 6
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60) for i in range(9)], approved=False)) == 9
     assert G.strongest_shared_matches(rows[:1], approved=False) == []
 
 

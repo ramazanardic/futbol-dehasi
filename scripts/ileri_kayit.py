@@ -474,13 +474,13 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             last_nes[rec["id"]] = row
         if not fresh:
             continue
-        picks = select_picks(full, offered, min_odds=G.MIN_ODDS)
+        picks = select_picks(full, offered)
         # "en_guvenli" kayıt türü artık en olası seçeneği (bilgi, oynanmaz) izler; geçmiş satırlarla süreklilik için
         # tür adı korunur. Öneri değildir: önerilen seçimler yalnız beklenen değer filtresinden geçen motor_deger'dir.
         chosen = ([("en_guvenli", picks["en_olasi"])] if picks["en_olasi"] else [])
         chosen += [("motor_deger", p) for p in picks["degerli"]]
         if yari_offered:
-            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered, min_odds=G.MIN_ODDS)["degerli"]]
+            chosen += [("yari_deger", p) for p in select_picks(yari, yari_offered)["degerli"]]
         for tur, p in chosen:
             sel = IK.norm_market(p.market)
             if (rec["id"], tur, sel) in have_pick:

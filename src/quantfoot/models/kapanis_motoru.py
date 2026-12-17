@@ -26,7 +26,7 @@ from typing import Mapping, Sequence
 
 import numpy as np
 
-from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, MIN_ODDS, value_threshold
+from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, value_threshold
 
 GRID_GOALS = 11
 DEFAULT_RHO = -0.06
@@ -264,11 +264,13 @@ def select_picks(
     probabilities: Mapping[str, float],
     offered_odds: Mapping[str, float],
     *,
-    min_odds: float = MIN_ODDS,
+    min_odds: float = 1.0,
     min_edge: float = MIN_EDGE,
     max_edge: float = MAX_EDGE,
 ) -> dict[str, object]:
-    """Expected-value-filtered picks among markets with a real offered price of at least ``min_odds``.
+    """Expected-value-filtered picks among markets with a real offered price.
+
+    There is no fixed minimum price: the expected-value filter decides. ``min_odds`` is an optional caller filter.
 
     * ``degerli``: every market whose expected value ``p * odds - 1`` reaches the market's threshold
       (``value_threshold``) and stays below ``max_edge``, best expected value first.
@@ -279,7 +281,6 @@ def select_picks(
     ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
     model's fair price is never used in its place. Double chance and odd/even are never picked.
     """
-    min_odds = max(MIN_ODDS, min_odds)
     max_edge = min(MAX_EDGE, max_edge)
     candidates: list[tuple[str, float, float]] = []
     for market, odds in offered_odds.items():
