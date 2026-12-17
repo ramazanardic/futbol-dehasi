@@ -41,3 +41,49 @@ def test_family_groups_nesine_names():
     assert pk.family("Hnd(+1) X") == "Hnd(+1)"
     assert pk.family("Skor 2-1") == "Kesin skor"
     assert pk.family("2Y KG Yok") == "2Y KG"
+
+
+def test_btts_fit_is_shift_only_on_short_history():
+    rng = np.random.default_rng(1)
+    p = rng.uniform(0.3, 0.7, 1000)
+    y = (rng.uniform(size=p.size) < p).astype(float)
+    a, _ = pk.fit_btts_calibration(p, y)
+    assert a == 1.0  # az geçmişte eğim oynak, yalnız kayma
+    p = rng.uniform(0.3, 0.7, pk.KG_EGIM_EN_AZ + 2000)
+    z = np.log(p / (1 - p))
+    q = 1 / (1 + np.exp(-(0.8 * z + 0.1)))
+    y = (rng.uniform(size=p.size) < q).astype(float)
+    a, b = pk.fit_btts_calibration(p, y)
+    assert abs(a - 0.8) < 0.15 and abs(b - 0.1) < 0.05
+
+
+def test_btts_calibration_uses_only_earlier_seasons():
+    from quantfoot.models.kapanis_motoru import market_probabilities, score_grid_from_market
+
+    rng = np.random.default_rng(2)
+    n = 600
+    priced = pd.DataFrame({
+        "season": np.repeat([2020, 2021, 2022], n // 3),
+        "PSHome": rng.uniform(1.6, 3.2, n), "PSDraw": rng.uniform(3.1, 3.8, n), "PSAway": rng.uniform(2.2, 5.0, n),
+        "PSOver25": rng.uniform(1.7, 2.3, n), "PSUnder25": rng.uniform(1.6, 2.2, n),
+    })
+    p1 = 1 / priced[["PSHome", "PSDraw", "PSAway"]].to_numpy()
+    p1 /= p1.sum(axis=1, keepdims=True)
+    raw = score_grid_from_market(p1, btts_calibration=None)
+    goals = rng.integers(0, 3, (n, 2))
+    priced["FTHome"], priced["FTAway"] = goals[:, 0], goals[:, 1]
+    grids, w = pk.btts_calibrated_grids(priced, raw, 2021)
+    # 2021 ve sonrası sonuçları değiştirmek katsayıyı değiştirmemeli (sızıntı yok)
+    later = priced.copy()
+    later.loc[later.season >= 2021, ["FTHome", "FTAway"]] = 0
+    _, w2 = pk.btts_calibrated_grids(later, raw, 2021)
+    assert w == w2
+    assert w[0] == 1.0  # 200 maçlık geçmiş: yalnız kayma
+    # test sezonu düzeltilir, sonraki sezona dokunulmaz, tablolar olasılık olarak kalır
+    s = priced.season.to_numpy()
+    assert np.allclose(grids[s == 2022], raw[s == 2022])
+    assert not np.allclose(grids[s == 2021], raw[s == 2021])
+    assert np.allclose(grids.sum(axis=(1, 2)), 1, atol=1e-6)
+    kg = market_probabilities(grids)["KG Var"]
+    hist_rate = ((priced.FTHome > 0) & (priced.FTAway > 0))[s < 2021].mean()
+    assert abs(kg[s < 2021].mean() - hist_rate) < 0.02

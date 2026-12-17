@@ -5,7 +5,8 @@
 
 A. Arşiv, sızıntısız ileri-yürüyen (2020/21 ve sonrası, Pinnacle 1X2 + 2.5 fiyatı olan maçlar). Her test sezonu
    yalnız önceki sezonlarla kurulan Yarı Motoru parametreleriyle tahmin edilir (`yari_motoru_backtest` ile aynı
-   kurulum). Kapanış Motoru'nun skor tablosu × İY|MS tablosu ile tüm tam maç ve yarı pazarları. Her pazarda:
+   kurulum). Canlı motordaki KG düzeltmesi de her sezon yalnız önceki sezonlardan uydurulur. Kapanış Motoru'nun
+   skor tablosu × İY|MS tablosu ile tüm tam maç ve yarı pazarları. Her pazarda:
    log-loss, Brier, saf tahmine (o ligin son 3 sezon frekansı) göre beceri, AUC (ayırt edicilik), ECE, en olası
    seçimin isabeti; geri dönüş hücrelerinde tahmin dilimlerine göre gerçek oran.
    Fiyat: football-data'nın PS* sütunu (toplandığı anda Pinnacle; kapanış değil).
@@ -41,7 +42,9 @@ from quantfoot.data.archive_quality import valid_half_score_rows  # noqa: E402
 from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.evaluation.ileri_kayit import Ledger, outcome  # noqa: E402
 from quantfoot.markets.nesine_deger import MS_KG_SIRASI, _eski_okuma, _ms_kg_hatasi  # noqa: E402
-from quantfoot.models.kapanis_motoru import devig_power_batch  # noqa: E402
+from quantfoot.models.kapanis_motoru import (  # noqa: E402
+    calibrate_btts, devig_power_batch, market_probabilities, raise_btts,
+)
 
 N = ym.N
 _FH, _FA, _H1, _A1 = np.indices((N, N, N, N))
@@ -235,18 +238,62 @@ def naive_rates(hist_y: np.ndarray, hist_div: np.ndarray, test_div: np.ndarray, 
     return np.clip(out, 1e-6, 1 - 1e-6)
 
 
-def run_archive(first_test: int = 2020) -> tuple[dict, dict]:
+KG_EGIM_EN_AZ = 5000  # bundan az geçmişte eğim oynak: 2019'un 2.388 maçıyla uydurulan eğim (0,49) 2020/21'i bozuyor
+
+
+def fit_btts_calibration(p_grid: np.ndarray, y: np.ndarray) -> tuple[float, float]:
+    """logit(KG) = a·logit(KG_tablo) + b; Kapanış Motoru'nun canlı ``BTTS_CALIBRATION``'ı ile aynı biçim.
+    Geçmiş ``KG_EGIM_EN_AZ`` maçtan azsa yalnız kayma (a = 1) uydurulur."""
+    from scipy.optimize import minimize
+
+    z = np.log(np.clip(p_grid, 1e-6, 1 - 1e-6) / (1 - np.clip(p_grid, 1e-6, 1 - 1e-6)))
+
+    def loss(w: np.ndarray) -> float:
+        q = np.clip(1 / (1 + np.exp(-(w[0] * z + w[1]))), 1e-9, 1 - 1e-9)
+        return float(-(y * np.log(q) + (1 - y) * np.log(1 - q)).mean())
+
+    if len(y) < KG_EGIM_EN_AZ:
+        b = minimize(lambda v: loss(np.array([1.0, v[0]])), np.array([0.0]), method="L-BFGS-B").x
+        return 1.0, float(b[0])
+    w = minimize(loss, np.array([1.0, 0.0]), method="L-BFGS-B").x
+    return float(w[0]), float(w[1])
+
+
+def btts_calibrated_grids(priced: pd.DataFrame, raw: np.ndarray, season: int) -> tuple[np.ndarray, tuple[float, float]]:
+    """Canlı motordaki KG düzeltmesinin sızıntısız hali (denetim K3): katsayı yalnız ``season`` öncesi maçlardan,
+    o sezona kadarki tüm tablolar bu katsayıyla KG'ye çekilir (Yarı Motoru da canlıdaki gibi düzeltilmiş tabloyla
+    kurulur). Canlı ``BTTS_CALIBRATION`` tüm sezonlardan uydurulduğu için geçmiş ölçümde kullanılamaz."""
+    s = priced.season.to_numpy()
+    hist = s < season
+    y = ((priced.FTHome.to_numpy() > 0) & (priced.FTAway.to_numpy() > 0)).astype(float)
+    kg = market_probabilities(raw)["KG Var"]
+    w = fit_btts_calibration(kg[hist], y[hist])
+    use = s <= season
+    p1x2 = devig_power_batch(priced[["PSHome", "PSDraw", "PSAway"]].to_numpy(float)[use])
+    over = devig_power_batch(priced[["PSOver25", "PSUnder25"]].to_numpy(float)[use])[:, 0]
+    out = raw.copy()
+    idx = np.flatnonzero(use)
+    for a in range(0, len(idx), 4000):
+        part = idx[a:a + 4000]
+        out[part] = raise_btts(raw[part], p1x2[a:a + 4000], over[a:a + 4000], calibrate_btts(kg[part], w))
+    return out, w
+
+
+def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dict]:
     names, ev, groups = build_markets()
     evf = ev.astype(float)
     df = load_archive()
     y_all = outcome_matrix(df, ev)
     priced, grids = yb.priced_grids(df)
-    P, Y, Q, tests = [], [], [], []
+    P, Y, Q, tests, kg_cal = [], [], [], [], {}
     for season in sorted(s for s in priced.season.unique() if s >= first_test):
-        prm = yb.fit_upto(df, priced, grids, season)
+        g_season = grids
+        if btts_wf:
+            g_season, kg_cal[int(season)] = btts_calibrated_grids(priced, grids, season)
+        prm = yb.fit_upto(df, priced, g_season, season)
         m = (priced.season == season).to_numpy()
         te = priced[m]
-        gc = ym.apply_score_factors(grids[m], prm.score_factors)
+        gc = ym.apply_score_factors(g_season[m], prm.score_factors)
         div = te.Division.to_numpy().astype(str)
         pred = np.zeros((len(te), len(names)))
         for lg in np.unique(div):
@@ -264,7 +311,8 @@ def run_archive(first_test: int = 2020) -> tuple[dict, dict]:
     rep: dict = {"mac": int(len(te)), "lig": int(te.Division.nunique()),
                  "sezonlar": sorted(int(s) for s in te.season.unique()),
                  "donem": [str(te.MatchDate.min().date()), str(te.MatchDate.max().date())],
-                 "gruplar": {}, "pazarlar": {}, "bantlar": {}}
+                 "gruplar": {}, "pazarlar": {}, "bantlar": {},
+                 "kg_kalibrasyonu": {f"{z}/{z + 1 - 2000:02d}": [round(a, 4), round(b, 4)] for z, (a, b) in kg_cal.items()}}
     for g, members in groups.items():
         ix = [col[n] for n in members]
         rep["gruplar"][g] = group_metrics(P[:, ix], Y[:, ix], Q[:, ix])
