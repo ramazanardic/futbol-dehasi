@@ -124,3 +124,18 @@ def test_bracketless_k_suffix_pair_is_excluded_from_tables_too():
     })
     assert list(kadin_maskesi(df)) == [True, False, True, False, False]
     assert list(kadin_disi(df)["id"]) == ["202612171900-kasimpasa-konyaspor", "y", "z"]
+
+
+def test_match_reference_prefers_sharper_source_over_slightly_better_name_match():
+    """Pinnacle referansı, adı biraz daha iyi eşleşen football-data satırına tercih edilmeli (O34)."""
+    from quantfoot.data.fixture_identity import fixture_similarity
+    from quantfoot.markets.nesine_deger import match_reference
+
+    nes = {"home": "Galatasaray", "away": "Trabzonspor", "kickoff_utc": "2026-12-17T20:00:00Z"}
+    pin = {"home": "Galatasaray Istanbul", "away": "Trabzonspor", "kickoff_utc": "2026-12-17T20:00:00Z",
+           "x12": [1.7, 3.9, 4.8], "source": "Pinnacle"}
+    fd = {"home": "Galatasaray", "away": "Trabzonspor", "kickoff_utc": "2026-12-17T20:00:00Z",
+          "x12": [1.6, 4.0, 5.0], "source": "football-data"}
+    assert fixture_similarity(fd["home"], nes["home"]) > fixture_similarity(pin["home"], nes["home"]) >= 0.8
+    assert match_reference(nes, [fd, pin]) is pin
+    assert match_reference(nes, [pin, fd]) is pin

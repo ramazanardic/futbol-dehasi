@@ -565,7 +565,8 @@ _source_rank = source_rank
 
 def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
                     min_score: float = MIN_NAME_SCORE) -> Mapping[str, Any] | None:
-    """Ad benzerliği + başlama saati ile en iyi keskin referans (Pinnacle önce)."""
+    """Ad benzerliği eşiği + başlama saati ile eşleşen keskin referanslardan kaynak önceliği en yüksek olanı
+    (Pinnacle önce); aynı kaynakta ad benzerliği yüksek olan."""
     from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
 
     if excluded(match):
@@ -584,7 +585,9 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
             continue
         if not sharp_fair(r):
             continue
-        key = (-(sh + sa), _source_rank(str(r.get("source"))))
+        # Eşik (0,80) aynı maçı zaten garanti ediyor; eşiği geçenler arasında kaynak önceliği ad benzerliğinden önce
+        # gelir. Önceden ad yazımı biraz daha benzeyen zayıf kaynak (football-data dosyası) Pinnacle'ın önüne geçiyordu.
+        key = (_source_rank(str(r.get("source"))), -(sh + sa))
         if best_key is None or key < best_key:
             best, best_key = r, key
     return best
