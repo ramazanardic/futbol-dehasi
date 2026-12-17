@@ -45,6 +45,11 @@ _FIXTURE_NAME_ALIASES = {
     "admira": "admira wacker",
     "accrington": "accrington stanley",
     "paris sg": "paris saint germain",
+    # ESPN adları (ileri kayıt sonuç eşleşmesi, 17 Ara 2026 denetimi)
+    "atletico clube portugal": "atletico cp",
+    "academia balompie boliviano": "abb",
+    "al feiha": "al fayha",
+    "hyderabad": "sporting club delhi",  # 2025'te Sporting Club Delhi adını aldı; ESPN aynı saatte bu adla yazıyor
 }
 
 
