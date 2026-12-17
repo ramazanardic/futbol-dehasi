@@ -59,13 +59,15 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     now = dt.datetime.now(dt.timezone.utc)
     yerel = yerel_oku(args.yerel)
+    # Tur yarıda kesilirse (zaman aşımı) GitHub'da "basladi" olarak kalır.
+    son_tur_yaz(args.kok, {"tur_utc": ET._iso(now), "durum": "basladi"})
     try:
         out = ET.tur(args.kok, args.nesine_kayit, yerel, now, bekle=time.sleep)
     except Exception as exc:  # noqa: BLE001 - çökme de GitHub'dan görülsün
         son_tur_yaz(args.kok, {"tur_utc": ET._iso(now), "cokme": f"{type(exc).__name__}: {exc}"[:300]})
         raise
     yerel_yaz(args.yerel, yerel)
-    son_tur_yaz(args.kok, {"tur_utc": ET._iso(now), **out, "dolduruldu": yerel.get("dolduruldu"),
+    son_tur_yaz(args.kok, {"tur_utc": ET._iso(now), "durum": "bitti", **out, "dolduruldu": yerel.get("dolduruldu"),
                            "son_sonuc": yerel.get("son_sonuc")})
     msg = f"teyit {out['teyit']}, sonuç {out['sonuc']} satır ({out['sonuc_gun']} gün soruldu)"
     if out.get("hata"):
