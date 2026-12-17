@@ -3,7 +3,8 @@
 Kural (Ramazan, 17 Ara 2026): hiçbir pazar şans payını aşacak kadar kötüleşmez, toplam kazanç anlamlıdır.
 Her pazar için maç maç log-loss farkı (B − A) alınır; standart hata aynı günün maçlarını birlikte sayar (gün
 kümeli). Bir pazar fark − 2·SH > 0 ise "kötüleşti", fark + 2·SH < 0 ise "iyileşti" sayılır. Toplam: her maçta
-bütün pazar gruplarının (MS, İY/MS, skorlar...) log-loss farklarının toplamı; kazanç anlamlıysa toplam + 2·SH < 0.
+bütün pazar gruplarının (MS, İY/MS, skorlar...) ve grubu olmayan tekil pazarların (KG Var, 2.5 Üst...) log-loss
+farklarının toplamı; kazanç anlamlıysa toplam + 2·SH < 0.
 
 Kullanım:
     python scripts/pazar_karnesi.py --tahmin-kaydet /tmp/a.npz     # eski sürüm
@@ -68,14 +69,17 @@ def compare(a: dict, b: dict) -> dict:
     col = {n: i for i, n in enumerate(a["names"])}
     gun = a["gun"]
     out: dict = {"mac": int(len(gun)), "pazarlar": {}, "gruplar": {}}
+    grouped = {n for members in a["gruplar"].values() for n in members}
+    total = np.zeros(len(gun))
     for n, i in col.items():
         d = binary_ll(b["P"][:, i], a["Y"][:, i]) - binary_ll(a["P"][:, i], a["Y"][:, i])
         d[np.abs(d) < NOISE] = 0.0  # yeniden tartılan pazarlarda 1e-12 düzeyi tartım artığı değişiklik sayılmaz
         if not d.any():
             continue
+        if n not in grouped:  # grubu olmayan tekil pazar (KG Var, 2.5 Üst...) toplama kendi log-loss'uyla girer
+            total += d
         m, se = clustered_mean(d, gun)
         out["pazarlar"][n] = {"fark": m, "sh": se, "karar": verdict(m, se)}
-    total = np.zeros(len(gun))
     for g, members in a["gruplar"].items():
         ix = [col[n] for n in members]
         d = group_ll(b["P"][:, ix], a["Y"][:, ix]) - group_ll(a["P"][:, ix], a["Y"][:, ix])

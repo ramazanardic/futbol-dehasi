@@ -169,6 +169,7 @@ class Match:
     x12_quotes: list[dict[str, Any]] = field(default_factory=list)
     guven: dict[str, Any] = field(default_factory=dict)  # güven kademesi (değer onayı değildir)
     beraberlik: dict[str, Any] = field(default_factory=dict)  # beraberlik kademesi (sıralama etiketi)
+    sezon_sonu: dict[str, Any] = field(default_factory=dict)  # ligin son üç haftası: tek gol pazarı kaydırması
 
     @property
     def ko(self) -> dt.datetime:
@@ -562,6 +563,68 @@ def st_yari(ctx: Ctx) -> str:
         low += m.ou25 is None
     note = f"{n} maç; skor tahmini {n} maç"
     return note + (f" (2.5 fiyatı olmayan {low} maçta düşük güven)" if low else "")
+
+
+SEZON_SONU_YOLU = ROOT / "data" / "calibration" / "sezon_sonu.json"
+_SEZON_ONBELLEK: dict[str, Any] = {}
+
+
+def sezon_sonu_kaydirmasi(league: str | None, gun: str, home: str, away: str) -> tuple[int, dict] | None:
+    """Maç ligin son üç haftasındaysa (kalan maç, tek gol pazarı kaydırmaları), değilse None.
+
+    Arşiv ve kaydırma dosyası bir kez okunur; dosya yoksa ya da lig bilinmiyorsa None (motor değişmez)."""
+    import numpy as np
+    import pandas as pd
+
+    from quantfoot.features import sezon_sonu as ss
+
+    if not league or not SEZON_SONU_YOLU.exists():
+        return None
+    if "arsiv" not in _SEZON_ONBELLEK:
+        a = pd.read_csv(ROOT / "data" / "matches.csv", usecols=["Division", "MatchDate", "HomeTeam", "AwayTeam",
+                                                                "FTHome"], low_memory=False)
+        _SEZON_ONBELLEK["arsiv"] = a[a.FTHome.notna()]
+        _SEZON_ONBELLEK["kaydirma"] = json.loads(SEZON_SONU_YOLU.read_text(encoding="utf-8"))["kaydirma"]
+    from quantfoot.data.engine_archive import identify
+
+    a = _SEZON_ONBELLEK["arsiv"]
+    a = a[(a.Division.astype(str) == str(league)) & (a.MatchDate.astype(str) >= str(int(gun[:4]) - 1))]
+    pool = set(a.HomeTeam.astype(str)) | set(a.AwayTeam.astype(str))
+    h, d = identify(home, pool, str(league)), identify(away, pool, str(league))
+    if not h or not d or h == d:  # arşivde eşlenemeyen takım: kalan maç bilinmez, motor değişmez
+        return None
+    kalan = ss.fikstur_kalan(a, str(league), gun, h, d)
+    if not ss.sezon_sonu_mu(np.array([kalan]))[0]:
+        return None
+    return int(kalan), _SEZON_ONBELLEK["kaydirma"]
+
+
+def st_sezon_sonu(ctx: Ctx) -> str:
+    """Ligin son üç haftası: piyasa golü az fiyatlıyor (quantfoot.features.sezon_sonu). Bu maçlarda yalnız tek gol
+    pazarları (KG Var/Yok, 1.5/2.5/3.5 Alt/Üst) arşivden öğrenilen miktarla kaydırılır; skor tablosu ve kombine
+    pazarlar değişmez. Kaydırma dosyası yoksa adım atlanır: pazar karnesinde dört pazar da iyileşti ama toplam
+    kazanç henüz anlamlı değil, bu yüzden dosya depoda yok (reports/research/sezon_sonu.md)."""
+    _need_matches(ctx)
+    from quantfoot.features import sezon_sonu as ss
+
+    if not SEZON_SONU_YOLU.exists():
+        raise Skip("data/calibration/sezon_sonu.json yok (scripts/pazar_karnesi.py --sezon-sonu-kaydet üretir)")
+    n = 0
+    for m in ctx.matches:
+        if not (m.league and m.kapanis and any(k in m.kapanis for k in ss.PAZARLAR)):
+            continue
+        r = sezon_sonu_kaydirmasi(m.league, ctx.day.isoformat(), m.home, m.away)
+        if r is None:
+            continue
+        kalan, kaydirma = r
+        once = {k: m.kapanis[k] for k in ss.PAZARLAR if k in m.kapanis}
+        m.kapanis = ss.kaydir_pazarlar(m.kapanis, kaydirma)
+        if m.yari:
+            m.yari = ss.kaydir_pazarlar(m.yari, kaydirma)
+        m.sezon_sonu = {"kalan": kalan, "once": {k: round(v, 4) for k, v in once.items()},
+                        "sonra": {k: round(m.kapanis[k], 4) for k in once}}
+        n += 1
+    return f"{n} maç ligin son üç haftasında (tek gol pazarları kaydırıldı)"
 
 
 def top_scores(grid: Any, n: int) -> list[dict[str, Any]]:
@@ -1571,6 +1634,10 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
         if m.guven:
             lines.append("- Güven kademesi (değer onayı değildir): " + " · ".join(
                 f"{g['secim']} {_pct(g['olasilik'])} → {g['kademe']}" for g in m.guven.values()))
+        if m.sezon_sonu:
+            z = m.sezon_sonu
+            lines.append(f"- Sezon sonu (ligde en çok {z['kalan']} maç kaldı; piyasa bu maçlarda golü az fiyatlıyor): "
+                         + " · ".join(f"{k} {_pct(z['once'][k])} → {_pct(z['sonra'][k])}" for k in z["once"]))
         if m.beraberlik:
             b = m.beraberlik
             lines.append(f"- Beraberlik kademesi: {b['kademe']} (MS X {_pct(b['olasilik'])}; geçmiş maçlarda en yüksek "
@@ -1722,7 +1789,8 @@ def st_rapor(ctx: Ctx, stages: list[Stage]) -> Path:
 
 STAGES: list[tuple[str, Callable[[Ctx], str]]] = [
     ("guncelle", st_guncelle), ("mac_listesi", st_mac_listesi), ("sakatlar", st_sakatlar),
-    ("kapanis", st_kapanis), ("yari", st_yari), ("deger", st_deger), ("ilk_motor", st_ilk_motor),
+    ("kapanis", st_kapanis), ("yari", st_yari), ("sezon_sonu", st_sezon_sonu),
+    ("deger", st_deger), ("ilk_motor", st_ilk_motor),
     ("oran_kaymasi", st_oran_kaymasi), ("korner_kart", st_korner_kart), ("oto_arastirma", st_oto_arastirma),
     ("arastirma", st_arastirma), ("guven", st_guven), ("beraberlik", st_beraberlik), ("eleme", st_eleme), ("tam_dosya", st_tam_dosya),
 ]

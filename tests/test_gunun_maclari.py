@@ -700,3 +700,31 @@ def test_beraberlik_kademesi_adimi(tmp_path, monkeypatch):
     assert a.beraberlik["kademe"] == "en güçlü aday" and a.beraberlik["gecmis_gercek"] == 0.33
     assert b.beraberlik["kademe"] == "aday" and c.beraberlik == {}
     assert G.beraberlik_kademesi(0.29, cfg)["kademe"] == "güçlü aday"
+
+
+def test_sezon_sonu_adimi_yalniz_tek_gol_pazarlarini_kaydirir(tmp_path, monkeypatch):
+    import pandas as pd
+
+    t = ["Elche CF", "Sevilla", "Getafe", "Osasuna"]
+    pairs = [(a, b) for a in t for b in t if a != b and (a, b) != ("Elche CF", "Sevilla")]
+    days = pd.date_range("2026-09-01", periods=len(pairs), freq="7D").strftime("%Y-%m-%d")
+    arsiv = pd.DataFrame({"Division": "SP1", "MatchDate": days, "HomeTeam": [p[0] for p in pairs],
+                          "AwayTeam": [p[1] for p in pairs], "FTHome": 1})
+    path = tmp_path / "sezon_sonu.json"
+    path.write_text(json.dumps({"kaydirma": {"KG Var": 0.2, "2.5 Üst": 0.1}}), encoding="utf-8")
+    monkeypatch.setattr(G, "SEZON_SONU_YOLU", path)
+    from quantfoot.features import sezon_sonu as ss
+
+    monkeypatch.setattr(ss, "EN_AZ_OYNANAN", 3)
+    monkeypatch.setattr(G, "_SEZON_ONBELLEK", {"arsiv": arsiv, "kaydirma": {"KG Var": 0.2, "2.5 Üst": 0.1}})
+    ctx = _ctx(tmp_path, [])
+    son = _guven_maci(**{"MS 1 + KG Var": 0.3})
+    erken = G.Match("Getafe", "Osasuna", "2026-12-11T20:00:00Z", "E0", "Pinnacle", [2.0, 3.4, 3.8], [1.9, 1.95])
+    erken.kapanis = dict(son.kapanis)
+    ctx.matches = [son, erken]
+    assert "1 maç" in G.st_sezon_sonu(ctx)
+    assert son.sezon_sonu["kalan"] == 1 and son.kapanis["KG Var"] > 0.45
+    assert abs(son.kapanis["KG Var"] + son.kapanis["KG Yok"] - 1) < 1e-12 and son.kapanis["2.5 Üst"] > 0.5
+    assert son.kapanis["MS 1 + KG Var"] == 0.3 and son.kapanis["MS 1"] == 0.62  # kombine ve MS aynı
+    assert erken.sezon_sonu == {} and erken.kapanis["KG Var"] == 0.45  # başka lig: eşlenmedi, değişmedi
+    assert G.sezon_sonu_kaydirmasi("SP1", "2026-09-01", "Getafe", "Osasuna") is None  # sezon başı

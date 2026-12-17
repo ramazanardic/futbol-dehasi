@@ -57,6 +57,7 @@ _H2, _A2 = _FH - _H1, _FA - _A1
 _T, _T1, _T2 = _FH + _FA, _H1 + _A1, _H2 + _A2
 OUT_JSON = ROOT / "reports" / "research" / "pazar_karnesi.json"
 OUT_MD = ROOT / "reports" / "research" / "pazar_karnesi.md"
+SEZON_SONU_YOLU = ROOT / "data" / "calibration" / "sezon_sonu.json"
 SEASON_WATCH = ("İY/MS 1/0", "İY/MS 2/0", "İY/MS 2/1", "İY/MS 1/2", "İki yarıda KG Var", "5.5 Üst", "KG Var",
                 "İY 0.5 Üst", "İY KG Var", "MS X", "En çok gol 2Y")
 REVERSALS = ("2/1", "1/2", "1/0", "0/1", "2/0", "0/2")
@@ -303,14 +304,11 @@ def fit_btts_calibration(p_grid: np.ndarray, y: np.ndarray) -> tuple[float, floa
 
 
 def btts_calibrated_grids(priced: pd.DataFrame, raw: np.ndarray, season: int,
-                          p1x2_all: np.ndarray | None = None,
-                          son: np.ndarray | None = None) -> tuple[np.ndarray, tuple[float, ...]]:
+                          p1x2_all: np.ndarray | None = None) -> tuple[np.ndarray, tuple[float, ...]]:
     """Canlı motordaki KG düzeltmesinin sızıntısız hali (denetim K3): katsayı yalnız ``season`` öncesi maçlardan,
     o sezona kadarki tüm tablolar bu katsayıyla KG'ye çekilir (Yarı Motoru da canlıdaki gibi düzeltilmiş tabloyla
     kurulur). Canlı ``BTTS_CALIBRATION`` tüm sezonlardan uydurulduğu için geçmiş ölçümde kullanılamaz.
-    ``p1x2_all``: tabloların oturtulduğu 1X2 (xG formuyla kaydırılmışsa o); verilmezse Pinnacle fiyatı.
-    ``son``: ligin son üç haftasındaki satırlar; verilirse bu maçlarda düzeltilmiş KG ayrıca logit ölçeğinde
-    kaydırılır, kaydırma yalnız ``season`` öncesi sezon sonu maçlarından öğrenilir (dönüşün üçüncü öğesi)."""
+    ``p1x2_all``: tabloların oturtulduğu 1X2 (xG formuyla kaydırılmışsa o); verilmezse Pinnacle fiyatı."""
     s = priced.season.to_numpy()
     hist = s < season
     y = ((priced.FTHome.to_numpy() > 0) & (priced.FTAway.to_numpy() > 0)).astype(float)
@@ -322,10 +320,6 @@ def btts_calibrated_grids(priced: pd.DataFrame, raw: np.ndarray, season: int,
     p1x2 = p1x2_all[use]
     over = devig_power_batch(priced[["PSOver25", "PSUnder25"]].to_numpy(float)[use])[:, 0]
     target = calibrate_btts(kg, w)
-    if son is not None:
-        kay = ss.ogren(target[hist & son], y[hist & son])
-        target = np.where(son, ss.kaydir(target, kay), target)
-        w = (*w, kay)
     out = raw.copy()
     idx = np.flatnonzero(use)
     for a in range(0, len(idx), 4000):
@@ -370,6 +364,23 @@ def season_end_mask(df: pd.DataFrame, priced: pd.DataFrame) -> np.ndarray:
     return ss.sezon_sonu_mu(key.reindex(pkey).to_numpy())
 
 
+def season_end_shift(P: np.ndarray, Y: np.ndarray, names: list[str], son: np.ndarray,
+                     season: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Canlı motordaki sezon sonu kaydırmasının sızıntısız hali: ligin son üç haftasında yalnız tek gol pazarları
+    (``sezon_sonu.PAZARLAR``) logit ölçeğinde kaydırılır; her sezonun miktarı yalnız önceki sezonların sezon sonu
+    maçlarından öğrenilir. Skor ve kombine pazarlar değişmez (tabloyu kaydırmak onları bozuyordu)."""
+    out, info = P.copy(), {}
+    col = {n: i for i, n in enumerate(names)}
+    for n in ss.PAZARLAR:
+        j = col[n]
+        for z in np.unique(season):
+            h, t = son & (season < z), son & (season == z)
+            a = ss.ogren(P[h, j], Y[h, j]) if h.any() else 0.0
+            out[t, j] = ss.kaydir(P[t, j], a)
+            info.setdefault(n, {})[f"{int(z)}/{int(z) + 1 - 2000:02d}"] = round(a, 4)
+    return out, info
+
+
 def full_time_only(ev: np.ndarray) -> np.ndarray:
     """Yalnız maç skoruna bağlı pazarlar (her MS hücresinde tüm geçerli İY skorları aynı sonucu verir)."""
     v = ym._VALID
@@ -380,7 +391,8 @@ def full_time_only(ev: np.ndarray) -> np.ndarray:
 
 
 def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = False,
-                save: Path | None = None, season_end: bool = False) -> tuple[dict, dict]:
+                save: Path | None = None, season_end: bool = False,
+                save_season_end: Path | None = None) -> tuple[dict, dict]:
     names, ev, groups = build_markets()
     evf = ev.astype(float)
     ft = full_time_only(ev)
@@ -391,12 +403,11 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = Fa
     p1x2_all = None
     if xg_form:
         grids, p1x2_all, xg_info = xg_shifted_grids(priced, grids)
-    son = season_end_mask(df, priced) if season_end else None
     P, Y, Q, tests, kg_cal = [], [], [], [], {}
     for season in sorted(s for s in priced.season.unique() if s >= first_test):
         g_season = grids
         if btts_wf:
-            g_season, kg_cal[int(season)] = btts_calibrated_grids(priced, grids, season, p1x2_all, son)
+            g_season, kg_cal[int(season)] = btts_calibrated_grids(priced, grids, season, p1x2_all)
         prm = yb.fit_upto(df, priced, g_season, season)
         m = (priced.season == season).to_numpy()
         te = priced[m]
@@ -418,6 +429,20 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = Fa
     P, Y, Q, te = np.concatenate(P), np.concatenate(Y), np.concatenate(Q), pd.concat(tests).reset_index(drop=True)
     col = {n: i for i, n in enumerate(names)}
     gun = te.MatchDate.dt.strftime("%Y-%m-%d").to_numpy()  # aynı günün maçları birlikte yeniden örneklenir
+    ss_info: dict = {}
+    if season_end:
+        son = season_end_mask(df, te)
+        ham = P
+        P, ss_info = season_end_shift(ham, Y, names, son, te.season.to_numpy())
+        ss_info = {"mac": int(son.sum()), "kaydirma": ss_info}
+        if save_season_end is not None:  # canlı motorun kaydırması: tüm sezonların sezon sonu maçlarından
+            tum = {n: round(ss.ogren(ham[son, col[n]], Y[son, col[n]]), 4) for n in ss.PAZARLAR}
+            save_season_end.write_text(json.dumps({
+                "aciklama": "Ligin son üç haftasında tek gol pazarlarının logit kaydırması (quantfoot.features."
+                            "sezon_sonu); pazar_karnesi.py --sezon-sonu-kaydet üretir.",
+                "kalan_esik": ss.KALAN_ESIK, "mac": int(son.sum()), "donem": [str(te.MatchDate.min().date()),
+                                                                            str(te.MatchDate.max().date())],
+                "kaydirma": tum}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if save is not None:  # maç maç tahminler: iki sürümü karne_kiyas.py eşli karşılaştırır
         mac = (gun + "|" + te.HomeTeam.astype(str).to_numpy() + "|" + te.AwayTeam.astype(str).to_numpy()).astype(str)
         np.savez_compressed(save, P=P, Y=Y.astype(np.int8), gun=gun.astype(str), mac=mac, names=np.array(names),
@@ -426,7 +451,7 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = Fa
                  "sezonlar": sorted(int(s) for s in te.season.unique()),
                  "donem": [str(te.MatchDate.min().date()), str(te.MatchDate.max().date())],
                  "gruplar": {}, "pazarlar": {}, "bantlar": {},
-                 "xg_formu": xg_info,
+                 "xg_formu": xg_info, "sezon_sonu": ss_info,
                  "kg_kalibrasyonu": {f"{z}/{z + 1 - 2000:02d}": [round(v, 4) for v in w] for z, w in kg_cal.items()}}
     for g, members in groups.items():
         ix = [col[n] for n in members]
@@ -759,14 +784,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--xg-formu", action="store_true",
                     help="arşiv tablolarına sızıntısız xG formu kaydırması uygula; sonuç *_xg dosyalarına yazılır")
     ap.add_argument("--sezon-sonu", action="store_true",
-                    help="ligin son üç haftasında KG Var'ı sızıntısız kaydır (quantfoot.features.sezon_sonu)")
+                    help="ligin son üç haftasında tek gol pazarlarını sızıntısız kaydır (canlı motorda kapalı; "
+                         "reports/research/sezon_sonu.md)")
+    ap.add_argument("--sezon-sonu-kaydet", action="store_true",
+                    help="--sezon-sonu ile: canlı adımın kaydırmasını data/calibration/sezon_sonu.json'a yaz "
+                         "(dosya varsa günlük rapor ve ileri kayıt kaydırmayı uygular)")
     ap.add_argument("--tahmin-kaydet", type=Path, default=None,
                     help="arşivin maç maç tahminlerini .npz'ye yaz (scripts/karne_kiyas.py ile eşli karşılaştırma için)")
     args = ap.parse_args(argv)
     arch = roi = None
     if not args.hizli:
         arch, roi = run_archive(args.ilk_test, xg_form=args.xg_formu, save=args.tahmin_kaydet,
-                                season_end=args.sezon_sonu)
+                                season_end=args.sezon_sonu,
+                                save_season_end=SEZON_SONU_YOLU if args.sezon_sonu_kaydet else None)
     fwd = run_forward()
     out_json, out_md = OUT_JSON, OUT_MD
     if args.xg_formu:

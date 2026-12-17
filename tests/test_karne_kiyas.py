@@ -75,3 +75,16 @@ def test_float_residue_on_a_reweighted_market_is_not_a_worsening(tmp_path):
     _save(tmp_path / "b.npz", q, Y, gun, names, groups)
     res = kk.compare(kk.load(tmp_path / "a.npz"), kk.load(tmp_path / "b.npz"))
     assert res["kotulesen"] == [] and res["pazarlar"] == {}
+
+
+def test_grubu_olmayan_tek_pazar_toplama_girer(tmp_path):
+    rng = np.random.default_rng(5)
+    n = 8000
+    p = rng.uniform(0.3, 0.7, n)
+    y = (rng.uniform(size=n) < p).astype(float)
+    gun = np.array([f"2025-02-{1 + i % 28:02d}" for i in range(n)])
+    names, groups = ["KG Var"], {}
+    _save(tmp_path / "a.npz", np.full((n, 1), 0.5), y[:, None], gun, names, groups)
+    _save(tmp_path / "b.npz", p[:, None], y[:, None], gun, names, groups)
+    res = kk.compare(kk.load(tmp_path / "a.npz"), kk.load(tmp_path / "b.npz"))
+    assert res["toplam"]["karar"] == "iyileşti" and res["gecti"]

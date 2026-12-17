@@ -170,8 +170,12 @@ def dusuk_esik_secimleri(probs: dict, offered: dict, esik: float = DUSUK_ESIK) -
     return [_pick(*c) for c in sorted(out, key=lambda c: c[1] * c[2], reverse=True)]
 
 
-def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tuple[dict, dict, dict]:
-    """(saklanacak Kapanış, tam Yarı, seçim için tam Kapanış) olasılıkları."""
+def _probs(x12: list[float], ou25: list[float] | None, league: str | None,
+           mac: tuple[str, str, str] | None = None) -> tuple[dict, dict, dict]:
+    """(saklanacak Kapanış, tam Yarı, seçim için tam Kapanış) olasılıkları.
+
+    ``mac`` (gün, ev, deplasman) verilirse ve maç ligin son üç haftasındaysa tek gol pazarları günlük rapordaki
+    gibi kaydırılır (``gunun_maclari.st_sezon_sonu``)."""
     from quantfoot.models import yari_motoru as ym
     from quantfoot.models.kapanis_motoru import predict_from_odds
 
@@ -188,7 +192,18 @@ def _probs(x12: list[float], ou25: list[float] | None, league: str | None) -> tu
             yari.setdefault(k, v)
         full.update(extra_full)  # maç sonu tek ve kombine pazarlar Yarı'nın maç sonu skor çarpanlı tablosundan
         yari.update({k: extra_full[k] for k in IK.GOAL_RANGE_KEYS if k in extra_full})
+    if mac is not None and ou25 is not None:
+        r = G.sezon_sonu_kaydirmasi(league, *mac)
+        if r is not None:
+            from quantfoot.features import sezon_sonu as ss
+
+            full, yari = ss.kaydir_pazarlar(full, r[1]), ss.kaydir_pazarlar(yari, r[1])
     return IK.slim(full, IK.KAPANIS_KEYS), yari, full
+
+
+def _mac(head: dict, ko: dt.datetime) -> tuple[str, str, str]:
+    """Sezon sonu kaydırması için (TSİ gün, ev, deplasman)."""
+    return ko.astimezone(G.TSI).date().isoformat(), str(head["home"]), str(head["away"])
 
 
 def _find_record(group: list[dict], candidates: list[dict]) -> dict | None:
@@ -381,7 +396,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             if ko > horizon or not fresh:
                 continue
             try:
-                kap, yari, _ = _probs(prices["x12"], prices["ou25"], league)
+                kap, yari, _ = _probs(prices["x12"], prices["ou25"], league, _mac(head, ko))
             except ValueError:
                 continue
             mid = _match_id(head)
@@ -406,7 +421,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             if prices["ou25"] is None or (goal_seen and dt.timedelta(0) <= now - IK.utc(goal_seen)
                                            <= dt.timedelta(hours=G.TAZE_FIYAT_SA)):
                 try:
-                    _, wide_half, wide_full = _probs(prices["x12"], prices["ou25"], league)
+                    _, wide_half, wide_full = _probs(prices["x12"], prices["ou25"], league, _mac(head, ko))
                 except ValueError:
                     wide_half, wide_full = {}, {}
                 if wide_half or wide_full:
@@ -477,7 +492,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         if not offered and not yari_offered:
             continue
         try:
-            _k, yari, full = _probs(prices["x12"], prices["ou25"], league)
+            _k, yari, full = _probs(prices["x12"], prices["ou25"], league, _mac(head, ko))
         except ValueError:
             continue
         ek_offered = {IK.norm_market(k): float(v) for k, v in (b.get("ek_odds") or {}).items()
