@@ -14,8 +14,8 @@ Kayıtlı maç: 771, sonucu doğrulanan: 691, sonuç bekleyen ya da doğrulanama
 LiveScore üzerinden doğrulanan sonuç: 366.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 678/691 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 155; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-16T23:28:44+00:00): 76 arandı, 0 eklendi; 76 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Çalışma: 156; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-17T00:28:45+00:00): 76 arandı, 0 eklendi; 76 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
 Son tur saatine göre açık kayıtlar: 3 başlamamış, 1 ilk 90 dakikada, 76 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
