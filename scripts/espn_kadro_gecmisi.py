@@ -51,8 +51,11 @@ LIGLER = (
 OYUNCU_COLS = [
     "tarih", "sezon", "yarisma", "takim", "rakip", "ev_dep", "oyuncu", "mevki", "ilk11", "sure_var", "gol", "asist",
     "sut", "isabetli_sut", "faul_yapan", "faul_alan", "sari", "kirmizi", "kurtaris", "kaynak", "olay",
+    "oyuncu_id", "takim_id", "oyuna_girdi", "oyundan_cikti",
 ]
-DIZILIM_COLS = ["olay", "tarih", "sezon", "yarisma", "takim", "rakip", "ev_dep", "dizilim", "ilk11_sayisi"]
+DIZILIM_COLS = [
+    "olay", "tarih", "sezon", "yarisma", "takim", "rakip", "ev_dep", "dizilim", "ilk11_sayisi", "takim_id", "hg", "ag",
+]
 
 
 def sezon_of(day: str) -> str:
@@ -91,6 +94,7 @@ def kadro_satirlari(summary: dict, *, olay: str, day: str, comp: str, home: str,
         team, opp = (home, away) if ha == "home" else (away, home)
         ev_dep = "E" if ha == "home" else "D"
         ilk11 = 0
+        tid = str((tm.get("team") or {}).get("id") or "")
         for p in tm.get("roster") or []:
             if not isinstance(p, dict):
                 continue
@@ -113,11 +117,14 @@ def kadro_satirlari(summary: dict, *, olay: str, day: str, comp: str, home: str,
                 "faul_yapan": _int_str(st.get("foulsCommitted")), "faul_alan": _int_str(st.get("foulsSuffered")),
                 "sari": _int_str(st.get("yellowCards")) or "0", "kirmizi": _int_str(st.get("redCards")) or "0",
                 "kurtaris": _int_str(st.get("saves")), "kaynak": "espn", "olay": olay,
+                "oyuncu_id": str((p.get("athlete") or {}).get("id") or ""), "takim_id": tid,
+                "oyuna_girdi": "1" if p.get("subbedIn") else "0", "oyundan_cikti": "1" if p.get("subbedOut") else "0",
             })
         form = str(tm.get("formation") or "").strip()
         if form or ilk11:
             dizilim.append({"olay": olay, "tarih": day, "sezon": sezon, "yarisma": comp, "takim": team,
-                            "rakip": opp, "ev_dep": ev_dep, "dizilim": form, "ilk11_sayisi": str(ilk11)})
+                            "rakip": opp, "ev_dep": ev_dep, "dizilim": form, "ilk11_sayisi": str(ilk11),
+                            "takim_id": tid})
     return oyuncular, dizilim
 
 
@@ -247,7 +254,9 @@ def birlestir(parcalar: list[Path], hedef: Path = KADRO_DIR) -> dict:
                 gorulen.add(rec["olay"])
                 for r in rows:
                     oyuncu[r["sezon"]].append(r)
-                dizilim.extend(rec.get("dizilim") or [])
+                for d in rec.get("dizilim") or []:
+                    d["hg"], d["ag"] = rec.get("hg"), rec.get("ag")
+                    dizilim.append(d)
     sayim = {}
     for sezon, rows in sorted(oyuncu.items()):
         rows.sort(key=lambda r: (r["tarih"], r["yarisma"], r["olay"], r["ev_dep"], r["ilk11"] != "1", r["oyuncu"]))
