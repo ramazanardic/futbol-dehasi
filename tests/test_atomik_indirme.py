@@ -44,6 +44,15 @@ def test_good_download_replaces_file_and_records_hash(tmp_path, monkeypatch):
     assert not (tmp_path / "m.csv.part").exists() and resp.closed
 
 
+def test_linked_etag_on_redirect_is_checked(tmp_path, monkeypatch):
+    resp = _Resp(b"govde", {})
+    resp.history = [_Resp(b"", {"X-Linked-Etag": '"' + "1" * 64 + '"'})]
+    _kur(monkeypatch, resp)
+    with pytest.raises(L.IndirmeHatasi, match="sha256"):
+        L.ensure_file(tmp_path / "m.csv", "u")
+    assert not (tmp_path / "m.csv").exists()
+
+
 @pytest.mark.parametrize("resp", [
     _Resp(b"a,b\n1,2\n", {"Content-Length": "999"}),
     _Resp(b"a,b\n1,2\n", {"X-Linked-Etag": '"' + "0" * 64 + '"'}),
@@ -61,9 +70,9 @@ def test_bad_download_keeps_old_file(tmp_path, monkeypatch, resp):
     assert not (tmp_path / "m.csv.part").exists()
 
 
-def test_expected_sha_overrides_and_weak_or_md5_etag_ignored(tmp_path, monkeypatch):
+def test_plain_etag_is_not_a_checksum_but_expected_sha_is(tmp_path, monkeypatch):
     body = b"veri"
-    _kur(monkeypatch, _Resp(body, {"ETag": 'W/"' + "a" * 64 + '"'}))
+    _kur(monkeypatch, _Resp(body, {"ETag": '"' + "a" * 64 + '"'}))
     p = tmp_path / "x.csv"
     L.ensure_file(p, "u")
     assert p.read_bytes() == body

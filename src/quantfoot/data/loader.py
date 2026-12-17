@@ -45,12 +45,11 @@ class IndirmeHatasi(RuntimeError):
     """A download was cut short or did not match its checksum; the previous file, if any, is left untouched."""
 
 
-def _sunucu_sha256(headers) -> str | None:
-    """Hugging Face sends the LFS object's sha256 as the (linked) ETag; other hosts send none we can trust."""
-    for key in ("X-Linked-Etag", "ETag"):
-        tag = str(headers.get(key) or "").strip().strip('"').lower()
-        if tag.startswith("w/"):
-            continue
+def _sunucu_sha256(resp) -> str | None:
+    """Hugging Face's ``X-Linked-Etag`` is the LFS object's sha256 (sent on the resolve redirect, so the history is
+    searched too). A plain ETag is an opaque version tag on other hosts and is never treated as a checksum."""
+    for r in [resp, *(getattr(resp, "history", None) or [])]:
+        tag = str(r.headers.get("X-Linked-Etag") or "").strip().strip('"').lower()
         if len(tag) == 64 and all(c in "0123456789abcdef" for c in tag):
             return tag
     return None
@@ -86,7 +85,7 @@ def ensure_file(path: Path, url: str, refresh: bool = False, timeout: int = 60,
         if size == 0:
             raise IndirmeHatasi(f"{url}: boş cevap")
         hesap = digest.hexdigest()
-        beklenen = (expected_sha256 or "").lower() or _sunucu_sha256(resp.headers)
+        beklenen = (expected_sha256 or "").lower() or _sunucu_sha256(resp)
         if beklenen and hesap != beklenen:
             raise IndirmeHatasi(f"{url}: sha256 {hesap} != beklenen {beklenen}")
         os.replace(part, path)
