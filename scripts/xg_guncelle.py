@@ -56,7 +56,7 @@ def bakimda_mi(durum: dict[str, str]) -> bool:
     understat = [v for k, v in durum.items() if not k.endswith("/arsiv")]
     if not understat or any(v.startswith("tamam") for v in understat):
         return False
-    imzalar = ("/css/errors.css", "HTTP 502", "HTTP 503", "HTTP 504")
+    imzalar = ("/css/errors.css", "HTTP 502", "HTTP 503", "HTTP 504", "[bakım sayfası]")
     return all(any(imza in v for imza in imzalar) for v in understat)
 
 

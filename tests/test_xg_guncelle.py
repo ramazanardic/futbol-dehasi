@@ -39,3 +39,17 @@ def test_maintenance_warning_exits_zero_only_when_requested_and_archive_exists(m
     assert XG.main(["--sezon", "2025"]) == 1
     arsiv.unlink()
     assert XG.main(["--bakimda-uyar", "--sezon", "2025"]) == 1
+
+
+def test_understat_bakim_sayfasi_hata_degil_uyari():
+    import importlib.util
+    from pathlib import Path
+
+    yol = Path(__file__).resolve().parents[1] / "scripts" / "xg_guncelle.py"
+    spec = importlib.util.spec_from_file_location("xg_guncelle_t", yol)
+    xg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(xg)
+    bakim = "sayfa HTTP 200; getLeagueData HTTP 200 ama JSON değil [bakım sayfası] (text/html, 26719 bayt): '<!DOCTYPE'"
+    assert xg.bakimda_mi({"EPL/2026": bakim, "La_liga/2026": bakim})
+    assert not xg.bakimda_mi({"EPL/2026": "sayfa HTTP 200; getLeagueData HTTP 200 ama JSON değil (text/html)"})
+    assert not xg.bakimda_mi({"EPL/2026": bakim, "La_liga/2026": "tamam"})

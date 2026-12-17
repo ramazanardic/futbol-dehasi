@@ -82,3 +82,4 @@ def test_line_probs_kart_carpani():
     assert arti.loc[1, "Korner 9.5 Üst"] == pytest.approx(taban.loc[1, "Korner 9.5 Üst"])
     with pytest.raises(ValueError):
         m.line_probs(X, kart_carpani=0.0)
+

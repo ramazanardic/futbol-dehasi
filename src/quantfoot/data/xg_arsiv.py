@@ -121,7 +121,8 @@ def fetch_league_season(session, league: str, season: int, *, timeout: float = 3
                 rows = parse_dates(data["dates"], league, season)
                 return rows, "tamam" if rows else "getLeagueData: doğrulanmış biten maç yok"
             snippet = re.sub(r"\s+", " ", r.text[:160])
-            return [], (f"{page_status}; getLeagueData HTTP 200 ama JSON değil "
+            bakim = " [bakım sayfası]" if re.search(r"come back soon|maintenance", r.text, re.I) else ""
+            return [], (f"{page_status}; getLeagueData HTTP 200 ama JSON değil{bakim} "
                         f"({r.headers.get('Content-Type', '?')}, {len(r.text)} bayt): {snippet!r}")
         return [], f"{page_status}; getLeagueData HTTP {r.status_code}, veri yok"
     except requests.RequestException as exc:

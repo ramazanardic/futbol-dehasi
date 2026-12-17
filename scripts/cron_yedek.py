@@ -39,6 +39,7 @@ YEDEK: dict[str, float] = {
     "global-odds.yml": 6.0,   # tam çekim: yeni maç satırları, Pinnacle, yerel Elo
     "xg-guncelle.yml": 26.0,  # günlük Understat xG
     "faz6-golge.yml": 26.0,   # günlük Faz 6 gölge motor paketi (saatlik ileri-kayit önbellekten okur)
+    "arsiv-guncelle.yml": 26.0,  # günlük oynanan maçlar -> data/matches.csv (modellerin eğitim arşivi)
 }
 
 # iş akışı dosyası -> (haftanın günü: pazartesi 0, UTC saat, dakika): bu andan sonra o hafta bir kez çalışmalı
