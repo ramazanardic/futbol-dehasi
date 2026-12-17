@@ -351,3 +351,34 @@ def test_halftime_sub_event_merges_and_props_events_are_not_matches():
                                    now=dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc))
     assert rec is not None and rec["x12"] is not None
     assert set(rec["markets"]["Half-Time Result"]) == {"HOME|Arsenal FC", "DRAW|Draw", "AWAY|Chelsea FC"}
+
+
+def test_price_history_uses_data_api_v2_and_reads_new_shape(monkeypatch):
+    import datetime as dt
+    from quantfoot.data import polymarket as pm
+    now = dt.datetime(2026, 12, 17, 18, 0, tzinfo=dt.timezone.utc)
+    t = int(now.timestamp())
+    seen = {}
+
+    def fake(session, method, url, params=None, **kw):
+        seen["url"], seen["params"] = url, params
+        return {"data": [
+            {"timestamp": t - 24 * 3600, "price": 0.40, "resolution_seconds": 300},
+            {"timestamp": t - 6 * 3600, "price": 0.45, "resolution_seconds": 300},
+            {"timestamp": t - 3600, "price": 0.48, "resolution_seconds": 300},
+            {"timestamp": t - 60, "price": 0.50, "resolution_seconds": 0},
+        ], "pagination": {"has_more": False, "next_cursor": None}}
+
+    monkeypatch.setattr(pm, "_request_json", fake)
+    out = pm.fetch_price_history_deltas(object(), "123", now=now)
+    assert seen["url"].endswith("data-api.polymarket.com/v2/prices-history")
+    assert seen["params"]["token_id"] == "123" and "market" not in seen["params"]
+    assert out["delta_1h"] == 0.02 and out["delta_6h"] == 0.05 and out["delta_24h"] == 0.10
+
+
+def test_price_history_parser_drops_settlement_and_out_of_window_points():
+    from quantfoot.data.polymarket import parse_price_history
+    data = {"data": [{"timestamp": 100, "price": 0.3}, {"timestamp": 200, "price": 0.6},
+                     {"timestamp": 300, "price": 1.0}, {"timestamp": 50, "price": 0.2}]}
+    assert parse_price_history(data, start_ts=90, end_ts=400) == [(100.0, 0.3), (200.0, 0.6)]
+    assert parse_price_history({"history": []}) == []

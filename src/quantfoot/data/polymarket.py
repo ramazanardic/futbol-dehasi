@@ -2,8 +2,8 @@
 
 Ücretsiz, anahtarsız ve kotasız herkese açık uç noktalar:
   * Gamma API (gamma-api.polymarket.com): aktif futbol ligleri (/sports) ve sayfalı maç etkinlikleri (/events)
-  * CLOB API  (clob.polymarket.com): toplu alış/satış emir defteri (/books), 1s/6s fiyat geçmişi (/prices-history)
-  * Data API  (data-api.polymarket.com): açık pozisyon / open interest (/oi)
+  * CLOB API  (clob.polymarket.com): toplu alış/satış emir defteri (/books)
+  * Data API  (data-api.polymarket.com): açık pozisyon (/oi), işlemler ve fiyat geçmişi (/v2/prices-history)
 
 Çıktı, ``fetch_global_odds.py`` (``references.json``) ve ``nesine_uyari.py`` (``direct_fair``) ile birebir
 uyumlu referans satırları üretir. Kupa "turu geçer (To Advance / Qualify)" ve kadın futbolu piyasaları
@@ -473,6 +473,23 @@ def fetch_whale_trades(
     }
 
 
+def parse_price_history(data: Any, *, start_ts: float | None = None, end_ts: float | None = None) -> list[tuple[float, float]]:
+    """/v2/prices-history yanıtını (zaman, fiyat) listesine çevirir; uzlaşma noktası (0/1) ve pencere dışı atılır."""
+    rows = data.get("data") if isinstance(data, Mapping) else None
+    pts: list[tuple[float, float]] = []
+    for pt in rows if isinstance(rows, list) else []:
+        if not isinstance(pt, Mapping):
+            continue
+        ts, pr = _as_float(pt.get("timestamp")), _as_float(pt.get("price"))
+        if ts is None or pr is None or not 0.0 < pr < 1.0:
+            continue
+        if (start_ts is not None and ts < start_ts) or (end_ts is not None and ts > end_ts):
+            continue
+        pts.append((ts, pr))
+    pts.sort(key=lambda x: x[0])
+    return pts
+
+
 def fetch_price_history_deltas(
     session: requests.Session,
     token_id: str,
@@ -481,25 +498,21 @@ def fetch_price_history_deltas(
     deadline: float | None = None,
     live: bool = False,
 ) -> dict[str, float]:
-    """CLOB /prices-history üzerinden olasılık kaymasını (canlıda 5/15/60 dk, maç önünde 1/6/24 saat) hesaplar."""
+    """Data API /v2/prices-history üzerinden olasılık kaymasını (canlıda 5/15/60 dk, maç önünde 1/6/24 saat) hesaplar.
+
+    CLOB ``/prices-history`` 410 ile emekliye ayrıldı; yeni uç ``token_id``/``start``/``end`` alır ve
+    ``{"data": [{"timestamp", "price", "resolution_seconds"}]}`` döndürür.
+    """
     ref_now = now or dt.datetime.now(dt.timezone.utc)
     end_ts = int(ref_now.timestamp())
     start_ts = end_ts - (3600 if live else 24 * 3600)
-    fidelity = 1 if live else 10
     data = _request_json(
-        session, "GET", f"{CLOB_API}/prices-history",
-        params={"market": token_id, "startTs": start_ts, "endTs": end_ts, "fidelity": fidelity},
+        session, "GET", f"{DATA_API}/v2/prices-history",
+        params={"token_id": token_id, "start": start_ts, "end": end_ts + 1,
+                "bucket_seconds": 60 if live else 300},
         timeout=(5.0, 8.0), retries=0, deadline=deadline,
     )
-    hist = (data or {}).get("history") if isinstance(data, Mapping) else None
-    if not isinstance(hist, list):
-        return {}
-    pts: list[tuple[float, float]] = []
-    for pt in hist:
-        if isinstance(pt, Mapping):
-            ts, pr = _as_float(pt.get("t")), _as_float(pt.get("p"))
-            if ts is not None and start_ts <= ts <= end_ts and pr is not None and 0.0 < pr < 1.0:
-                pts.append((ts, pr))
+    pts = parse_price_history(data, start_ts=start_ts, end_ts=end_ts)
     if len(pts) < 2:
         return {}
     pts.sort(key=lambda x: x[0])
