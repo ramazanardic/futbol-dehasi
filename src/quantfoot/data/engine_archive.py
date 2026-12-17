@@ -545,8 +545,6 @@ def estimate_with_halves(group, home, away, day, elo, division=None):
 
 
 def _compare_groups(first, closing, odds, groups_keys):
-    from quantfoot.models.kapanis_motoru import MIN_ODDS
-
     out = {}
     for keys in groups_keys:
         if not all(k in first and k in closing and k in odds for k in keys):
@@ -561,7 +559,7 @@ def _compare_groups(first, closing, odds, groups_keys):
                     "ilk": round(first[k], 5),
                     "kapanis": round(closing[k], 5),
                     "oran": odds[k],
-                    "oran_uygun": odds[k] >= MIN_ODDS,
+                    "oran_uygun": odds[k] > 1.0,
                 }
                 for k in keys
             },

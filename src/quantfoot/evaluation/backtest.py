@@ -144,7 +144,7 @@ def _evaluate_joint_portfolio(
     max_odds_1x2: float,
     min_ev_ou: float = 0.010,
     max_odds_ou: float = 3.00,
-    min_odds: float = 1.25,
+    min_odds: float = 1.0,
     kelly_mult: float = 0.25,
     max_stake: float = SECIM_TAVAN,
     same_match_corr_damp: float = 0.85,
@@ -574,13 +574,13 @@ def run_walk_forward_backtest(
     b365_odds_mat = test_df[["OddHome", "OddDraw", "OddAway"]].to_numpy(dtype=float)
 
     pure_vs_b365 = _evaluate_selection_strategy(
-        comps["calibrated_ensemble"], b365_odds_mat, y_test, min_ev=0.03, min_odds=1.25, max_odds=max_odds, kelly_mult=kelly_mult
+        comps["calibrated_ensemble"], b365_odds_mat, y_test, min_ev=0.03, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
     )
     sharp_vs_max = _evaluate_selection_strategy(
-        p_b365_devig, max_odds_mat, y_test, min_ev=min_ev, min_odds=1.25, max_odds=max_odds, kelly_mult=kelly_mult
+        p_b365_devig, max_odds_mat, y_test, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
     )
     cross_mkt_vs_max = _evaluate_selection_strategy(
-        p_mkt_blend, max_odds_mat, y_test, min_ev=min_ev, min_odds=1.25, max_odds=max_odds, kelly_mult=kelly_mult
+        p_mkt_blend, max_odds_mat, y_test, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
     )
 
     ou_ok = (
@@ -596,7 +596,7 @@ def run_walk_forward_backtest(
     max_ou_full = test_df[["MaxUnder25", "MaxOver25"]].fillna(1.0).to_numpy(dtype=float)
 
     ou_vs_max = _evaluate_selection_strategy(
-        p_ou_full[ou_ok], max_ou_full[ou_ok], y_ou_full[ou_ok], min_ev=0.01, min_odds=1.25, max_odds=3.00, kelly_mult=kelly_mult
+        p_ou_full[ou_ok], max_ou_full[ou_ok], y_ou_full[ou_ok], min_ev=0.01, min_odds=1.0, max_odds=3.00, kelly_mult=kelly_mult
     )
     joint_portfolio = _evaluate_joint_portfolio(
         p_1x2=p_b365_devig,
@@ -649,10 +649,10 @@ def run_pinnacle_soft_backtest(
     p_close = devig_batch(pin_close_odds, method=devig_method)
 
     open_strat = _evaluate_selection_strategy(
-        p_open, soft_odds, y, min_ev=min_ev, min_odds=1.25, max_odds=max_odds, kelly_mult=kelly_mult
+        p_open, soft_odds, y, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
     )
     close_strat = _evaluate_selection_strategy(
-        p_close, soft_odds, y, min_ev=min_ev, min_odds=1.25, max_odds=max_odds, kelly_mult=kelly_mult
+        p_close, soft_odds, y, min_ev=min_ev, min_odds=1.0, max_odds=max_odds, kelly_mult=kelly_mult
     )
 
     rows = np.arange(len(ta))
@@ -671,7 +671,7 @@ def run_pinnacle_soft_backtest(
     clv_pct = float(np.mean(clv_ev[mask]) * 100.0) if np.any(mask) else 0.0
 
     # High-Liquidity soft-book filter (books >= 12, O <= 3.50, Baker-McHale Kelly shrinkage)
-    hl_mask = (best_ev >= min_ev) & (odd_sel >= 1.25) & (odd_sel <= 3.50) & (books_n >= 12.0)
+    hl_mask = (best_ev >= min_ev) & (odd_sel > 1.0) & (odd_sel <= 3.50) & (books_n >= 12.0)
     hl_bm_std = np.maximum(0.012, 0.5 * vig_open)
     pin_open_high_liq = _evaluate_masked_bm_kelly(p_sel, odd_sel, won, hl_mask, prob_std=hl_bm_std, kelly_mult=kelly_mult)
     hl_clv_pct = float(np.mean(clv_ev[hl_mask]) * 100.0) if np.any(hl_mask) else 0.0
@@ -699,7 +699,7 @@ def run_pinnacle_soft_backtest(
         clv_flt = CLVPreservationFilter(min_train_ev=0.015).fit(clv_df.iloc[:start], clv_pos[:start])
         p_hold[start:end] = clv_flt.predict_hold_proba(clv_df.iloc[start:end])
 
-    wf_clv_mask = (np.arange(len(ta)) >= warmup) & (best_ev >= min_ev) & (odd_sel >= 1.25) & (odd_sel <= 3.50) & (p_hold >= 0.70)
+    wf_clv_mask = (np.arange(len(ta)) >= warmup) & (best_ev >= min_ev) & (odd_sel > 1.0) & (odd_sel <= 3.50) & (p_hold >= 0.70)
     wf_std = np.maximum(0.012, 0.5 * vig_open + 0.02 * (1.0 - np.nan_to_num(p_hold, nan=0.5)))
     pin_open_wf_clv = _evaluate_masked_bm_kelly(p_sel, odd_sel, won, wf_clv_mask, prob_std=wf_std, kelly_mult=kelly_mult)
     wf_clv_pct = float(np.mean(clv_ev[wf_clv_mask]) * 100.0) if np.any(wf_clv_mask) else 0.0

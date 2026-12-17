@@ -27,7 +27,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from quantfoot.models.kapanis_motoru import (  # noqa: E402
-    MIN_ODDS,
     calibrate_btts,
     devig_power_batch,
     market_probabilities,
@@ -254,7 +253,7 @@ def section_goals(d: pd.DataFrame, px: dict[str, np.ndarray], year: np.ndarray, 
 
 # ---------------------------------------------------------------- picks
 def section_picks(d: pd.DataFrame, px: dict[str, np.ndarray], y: np.ndarray, year: np.ndarray, goals: dict) -> dict:
-    """Safest pick among 1X2 and 2.5 goals offered by Bet365 at or above MIN_ODDS; value picks against Bet365 with CLV."""
+    """Safest pick among 1X2 and 2.5 goals offered by Bet365 (no fixed minimum price); value picks against Bet365 with CLV."""
     idx = goals["idx"]
     mk = goals["markets"]
     fh, fa = d["FTHome"].to_numpy(float)[idx], d["FTAway"].to_numpy(float)[idx]
@@ -263,7 +262,7 @@ def section_picks(d: pd.DataFrame, px: dict[str, np.ndarray], y: np.ndarray, yea
     odds = np.column_stack([d[c].to_numpy(float)[idx] for c in ("OddHome", "OddDraw", "OddAway", "Over25", "Under25")])
     won = np.column_stack([y[idx] == 0, y[idx] == 1, y[idx] == 2, fh + fa >= 3, fh + fa < 3])
     close = np.column_stack([px["PSC"][idx], px["PSC_O25"][idx], 1 - px["PSC_O25"][idx]])
-    avail = np.isfinite(odds) & (odds >= MIN_ODDS)
+    avail = np.isfinite(odds) & (odds > 1.0)
     rows_all = np.arange(len(idx))
     pick = np.where(avail, prob, -1).argmax(1)
     has = avail.any(1)
@@ -379,7 +378,7 @@ def render(res: dict) -> str:
             lines.append(f"| {market} | {r['actual']:.3f} | {r['mevcut_motor']:.3f} | {r['kapanis_motoru']:.3f} | "
                          f"{dlt[0]:+.5f} [{dlt[1]:+.5f}, {dlt[2]:+.5f}] |")
     lines += ["", "## 3. Tercihler", "",
-              f"{picks['matches']:,} maç; adaylar Bet365'in en az {MIN_ODDS:.2f} verdiği MS 1/X/2 ve 2,5 Alt/Üst.", "",
+              f"{picks['matches']:,} maç; adaylar Bet365'in fiyat verdiği MS 1/X/2 ve 2,5 Alt/Üst.", "",
               "**En güvenli tercih** (en yüksek olasılıklı aday): tahmin edilen ve gerçekleşen isabet.", "",
               "| Olasılık bandı | Maç | Tahmin | Gerçek | Bet365 getirisi |", "|---|---:|---:|---:|---:|"]
     for r in picks["safest"]:

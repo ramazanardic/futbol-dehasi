@@ -9,12 +9,11 @@ from statistics import fmean
 from quantfoot.evaluation import ileri_kayit as ik
 from quantfoot.evaluation.ileri_piyasa import MARKETS, _values, offered_odds, verified_at
 from quantfoot.evaluation.settlement import needs_halftime_score
-from quantfoot.markets.selection_policy import MIN_ODDS
 
 VERSION = "meta-v1"
 MIN_TRAIN = 50
 MIN_REVIEW = 1000
-BANDS = (1, MIN_ODDS, 1.3, 1.5, 1.8, 2.2, 3, 5, 10, math.inf)
+BANDS = (1, 1.25, 1.3, 1.5, 1.8, 2.2, 3, 5, 10, math.inf)
 
 
 def _normalize(xs):
@@ -335,7 +334,7 @@ def evaluate(ledger):
 def _top_price_index(data, field):
     p = data[field]
     selected = max(range(len(p)), key=p.__getitem__)
-    return selected if data["oranlar"][selected] >= MIN_ODDS else None
+    return selected if data["oranlar"][selected] > 1.0 else None
 
 
 def odds_accuracy(sample, field):
@@ -400,7 +399,7 @@ def _three_way_report(samples):
              "Bu tablo kârlılık veya kaynak bağımsızlığı kanıtı değildir.", "",
              "| Pazar | Ortak/taze | İlk doğru | Kapanış doğru | Nesine doğru | Log-loss (İ/K/N) | Brier (İ/K/N) |",
              "|---|---:|---:|---:|---:|---:|---:|"]
-    priced = ["", f"### Üçünün de en olası seçimi ≥ {MIN_ODDS:g} olan ortak maçlar", "",
+    priced = ["", "### Üçünün de en olası seçimine gerçek Nesine oranı olan ortak maçlar", "",
               "| Pazar | Ortak maç | İlk doğru | Kapanış doğru | Nesine doğru |",
               "|---|---:|---:|---:|---:|"]
     if not all_counts:
@@ -464,15 +463,15 @@ def report(ledger):
         label = f"{low:g}+" if math.isinf(high) else f"{low:g}–{high:g}"
         lines.append(f"| {market} | {state} | {'Evet' if pro else 'Hayır'} | {label} | "
                      f"{len(sample)} | {m['isabet']:.1%} | {m['ece']:.4f} |")
-    lines.extend(["", f"## Gerçek Nesine oranı ≥ {MIN_ODDS:g}: doğru, yanlış ve kapsama", "",
-                  "Her motorun en olası sonucu alınır; bu sonuç eşik altındaysa alternatif seçilmez. "
-                  "İlk ve Pro karşılaştırmaları, her iki tahmin de mevcut ve her iki tercihin fiyatı eşik üstündeyken "
+    lines.extend(["", "## Gerçek Nesine oranı olan seçimler: doğru, yanlış ve kapsama", "",
+                  "Her motorun en olası sonucu alınır; bu sonucun gerçek oranı yoksa alternatif seçilmez. "
+                  "İlk ve Pro karşılaştırmaları, her iki tahmin de mevcut ve her iki tercihin gerçek fiyatı varken "
                   "aynı maçlarda yapılır. Kapsama, ilgili sonuçlanmış gruptaki paydır. Bu tablo onay veya getiri değildir.", "",
                   "| Pazar | Motor | Maç | Doğru | Yanlış | İsabet | Kapsama |",
                   "|---|---|---:|---:|---:|---:|---:|"])
     lines.extend(_accuracy_rows(samples))
     lines.extend(["", "## Üretim değerlendirmesi", "",
-                  "Kalibrasyon ve olasılık kalitesine ek olarak, 1,25+ ortak örnekte isabet artmalı ve kapsama düşmemeli.", ""])
+                  "Kalibrasyon ve olasılık kalitesine ek olarak, fiyatlı ortak örnekte isabet artmalı ve kapsama düşmemeli.", ""])
     eligible = []
     for (market, state, pro), sample in sorted(samples.items()):
         if state != "deneysel" or len(sample) < MIN_REVIEW:

@@ -451,7 +451,7 @@ def _score_live_fixture(
             (f"Under {fx.ou_line}", float(p_ou_post[1]), fx.ou_odds[1]),
         ):
             ev = (1.0 - p_push) * (p_val * o_val - 1.0)  # a push refunds the stake
-            if 1.25 <= o_val <= args.max_odds and ev >= args.min_ev:
+            if 1.0 < o_val <= args.max_odds and ev >= args.min_ev:
                 p_kelly = max(0.0, min(1.0, (ev + 1.0) / o_val))
                 match_opps.append((f"O/U {fx.ou_line}", label, p_kelly, o_val, float(ev), ou_std * (1.0 - p_push), False))
 
@@ -461,7 +461,7 @@ def _score_live_fixture(
             (0, True, f"Home AH ({fx.ah_line:+.2f})", fx.ah_odds[0]),
             (1, False, f"Away AH ({-fx.ah_line:+.2f})", fx.ah_odds[1]),
         ):
-            if 1.25 <= o_val <= args.max_odds:
+            if 1.0 < o_val <= args.max_odds:
                 ev_mkt = float(p_mkt_ah[idx_side] * o_val - 1.0)
                 ev_fund = expected_ah_ev(mat, fx.ah_line, o_val, is_home=is_home)
                 ev = (1.0 - args.fund_weight) * ev_mkt + args.fund_weight * ev_fund

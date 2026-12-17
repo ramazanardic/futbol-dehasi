@@ -28,7 +28,7 @@ from typing import Any, Iterable, Mapping
 
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.markets import nesine_deger as nd
-from quantfoot.markets.selection_policy import MAX_EDGE, MIN_ODDS, value_threshold
+from quantfoot.markets.selection_policy import MAX_EDGE, value_threshold
 from quantfoot.models.consensus_engine import SourceQuote, _provider, detect_steam_lag, liquidity_weighted_consensus
 
 ESIK = 0.04          # uyarı eşiği (yukarıdaki gerekçe)
@@ -298,7 +298,7 @@ def _ek_aday_satirlari(near: list[Mapping[str, Any]], fresh: list[Mapping[str, A
                     price = float(o)
                 except (TypeError, ValueError):
                     continue
-                if not _yasak_mi(sel) and math.isfinite(price) and price >= MIN_ODDS:
+                if not _yasak_mi(sel) and math.isfinite(price) and price > 1.0:
                     extra_odds[str(sel)] = price
         if not extra_odds:
             continue
@@ -354,7 +354,7 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
         if _yasak_mi(sel):
             continue
         odds = float(r["nesine_odds"])
-        if not math.isfinite(odds) or odds < MIN_ODDS:
+        if not math.isfinite(odds) or odds <= 1.0:
             continue
         b = by_key.get((r.get("home"), r.get("away"), r.get("kickoff_utc"))) or {}
         fairs = _all_fair(r, sel, fresh, include_direct=ek_pazarlar)

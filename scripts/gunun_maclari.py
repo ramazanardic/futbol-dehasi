@@ -64,7 +64,6 @@ if str(ROOT / "src") not in sys.path:
 
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_identity import MAX_GAP_MINUTES, fixture_similarity
-from quantfoot.models.kapanis_motoru import MIN_ODDS
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
 
 TSI = dt.timezone(dt.timedelta(hours=3))
@@ -633,11 +632,11 @@ def st_deger(ctx: Ctx) -> str:
                 book = build_market_book_from_joint(ctx.extra["joint_by_key"][m.key], division=m.league)
                 m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all)
         if m.kapanis and m.nesine:
-            picks = select_picks(m.kapanis, m.nesine, min_odds=MIN_ODDS)
+            picks = select_picks(m.kapanis, m.nesine)
             m.tercih = {"en_olasi": asdict(picks["en_olasi"]) if picks["en_olasi"] else None,
                         "degerli": [asdict(p) for p in picks["degerli"]]}
         if m.yari and m.nesine_yari:
-            ypicks = select_picks(m.yari, m.nesine_yari, min_odds=MIN_ODDS)
+            ypicks = select_picks(m.yari, m.nesine_yari)
             if ypicks["degerli"]:
                 degerli = list(m.tercih.get("degerli") or []) + [asdict(p) for p in ypicks["degerli"]]
                 degerli.sort(key=lambda r: -r["edge"])
@@ -650,7 +649,7 @@ def st_deger(ctx: Ctx) -> str:
         if m.nesine_ek and (m.kapanis or m.yari):
             # Türetilmiş/kombine pazarlarda çoklu keskin büro doğrulaması olmadığından "Model tahmini" adayıdır.
             birlesik = {**(m.yari or {}), **(m.kapanis or {})}
-            epicks = select_picks(birlesik, m.nesine_ek, min_odds=MIN_ODDS)
+            epicks = select_picks(birlesik, m.nesine_ek)
             if epicks["degerli"]:
                 m.model_adaylari = [asdict(p) for p in epicks["degerli"][:4]]
                 model_cand_count += len(m.model_adaylari)
@@ -818,7 +817,7 @@ def st_korner_kart(ctx: Ctx) -> str:
             nes_all = {**m.nesine, **m.nesine_yari, **m.nesine_ek}
             m.pazar_kitabi = summarize_market_book(book, nesine_odds=nes_all or None)
         if m.nesine_ek:
-            kpicks = select_picks(m.korner_kart, m.nesine_ek, min_odds=MIN_ODDS)
+            kpicks = select_picks(m.korner_kart, m.nesine_ek)
             if kpicks["degerli"]:
                 seen = {c["market"] for c in m.model_adaylari}
                 m.model_adaylari = (m.model_adaylari + [asdict(p) for p in kpicks["degerli"] if p.market not in seen])[:6]
@@ -1295,7 +1294,7 @@ def report_match(match, now):
         "bagimsiz_piyasa_oyu": int(not main_issue and match.ko > now),
     }
     approved = [p for p in row["tercih"].get("degerli", [])
-                if not main_issue and match.ko > now and p["odds"] >= MIN_ODDS
+                if not main_issue and match.ko > now and p["odds"] > 1.0
                 and (not goal_issue or p["market"] in {"MS 1", "MS X", "MS 2"})
                 and not _disallowed_market(p["market"])
                 and market_min_edge(p["market"]) <= p["edge"] < MAX_EDGE]
@@ -1378,7 +1377,7 @@ def confidence_rankings(matches, now):
             for pick in picks:
                 market, odds, prob = pick["market"], pick["odds"], pick.get("probability")
                 if (prob is None or not math.isfinite(prob) or not 0 <= prob <= 1
-                        or not math.isfinite(odds) or odds < MIN_ODDS or _disallowed_market(market)
+                        or not math.isfinite(odds) or odds <= 1.0 or _disallowed_market(market)
                         or not any(offers.get(market) == odds for offers in
                                    (match.nesine, match.nesine_yari, match.nesine_ek))):
                     continue
@@ -1418,7 +1417,7 @@ def comparable_two_motors(ctx):
                     or ("2.5" in issues and market not in {"MS 1", "MS X", "MS 2"})):
                 continue
             odds = offered.get(market)
-            if odds is None or not math.isfinite(odds) or odds < MIN_ODDS:
+            if odds is None or not math.isfinite(odds) or odds <= 1.0:
                 continue
             probs = {"ilk": first["olasiliklar"].get(market), "kapanis": match.kapanis.get(market)}
             if any(p is None or not math.isfinite(p) or not 0 <= p <= 1 for p in probs.values()):
@@ -1431,15 +1430,18 @@ def comparable_two_motors(ctx):
     return sorted(out, key=lambda p: (-p["dusuk_olasilik"], p["kickoff_utc"], p["home"], p["market"]))
 
 
-def strongest_shared_matches(rows, *, minimum=0.60, limit=6, approved=True):
-    """Select one exact target per fixture, never mixing approval statuses."""
-    eligible = [r for r in rows if r["onayli"] is approved and min(r["olasiliklar"].values()) >= minimum]
+def strongest_shared_matches(rows, *, approved=True):
+    """One exact target per fixture, ranked by the weaker engine's probability; never mixes approval statuses.
+
+    No fixed probability floor or list length: every shared fixture is ranked.
+    """
+    eligible = [r for r in rows if r["onayli"] is approved]
     eligible.sort(key=lambda r: (-min(r["olasiliklar"].values()), -max(r["olasiliklar"].values()),
                                  -(r.get("edge") or 0.0), r["kickoff_utc"], r["home"], r["away"], r["market"]))
     chosen = {}
     for row in eligible:
         chosen.setdefault((row["kickoff_utc"], row["home"], row["away"]), row)
-    return list(chosen.values())[:limit]
+    return list(chosen.values())
 
 
 def render(ctx: Ctx, stages: list[Stage]) -> str:
@@ -1507,13 +1509,13 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
               "Aynı maç ve hedef; iki olasılıktan düşük olanına göre sıralı. Yarı Motoru kullanılmaz."]
     comparable = comparable_two_motors(ctx)
     strongest = strongest_shared_matches(comparable)
-    lines += ["", "### En güçlü 6 ortak onaylı maç (iki motor da ≥%60)", ""]
+    lines += ["", "### Ortak onaylı maçlar (iki motorun düşük olasılığına göre sıralı)", ""]
     for row in strongest:
         ps = row["olasiliklar"]
         lines.append(f"- {row['home']} - {row['away']}: {row['market']} @ {row['odds']:.2f}; "
                      f"İlk %{100 * ps['ilk']:.2f} / Kapanış %{100 * ps['kapanis']:.2f}")
     if not strongest:
-        lines.append("- Eşikleri geçen ortak onaylı seçim yok: Pas.")
+        lines.append("- Ortak onaylı seçim yok: Pas.")
     model_shortlist = strongest_shared_matches(comparable, approved=False)
     if model_shortlist:
         lines += ["", "### En güçlü ortak model tahminleri (onay değil)", ""]
@@ -1626,10 +1628,10 @@ def render(ctx: Ctx, stages: list[Stage]) -> str:
                 lines.append("- Tercih: Pas (fiyat kontrolü).")
             elif likeliest:
                 lines.append(f"- Tercih: beklenen değer eşiğini geçen seçim yok, Pas. Bilgi (öneri değil), en olası "
-                             f"≥{MIN_ODDS:.2f}: {likeliest['market']} @ {likeliest['odds']:.2f} "
+                             f"seçenek: {likeliest['market']} @ {likeliest['odds']:.2f} "
                              f"({_pct(likeliest['probability'])}, beklenen getiri %{100 * likeliest['edge']:.1f})")
             else:
-                lines.append(f"- Tercih: {MIN_ODDS:.2f} ve üstü oranla seçenek yok, Pas.")
+                lines.append("- Tercih: gerçek oranla seçenek yok, Pas.")
         else:
             lines.append("- Tercih: bülten oranı yok, öneri yok.")
         if m.model_adaylari:

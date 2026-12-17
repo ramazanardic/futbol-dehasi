@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.models.kapanis_motoru import MIN_EDGE, MIN_ODDS, predict_from_odds, select_picks  # noqa: E402
+from quantfoot.models.kapanis_motoru import MIN_EDGE, predict_from_odds, select_picks  # noqa: E402
 
 
 def _parse_offer(raw: str) -> tuple[str, float]:
@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pinnacle", nargs=3, type=float, required=True, metavar=("EV", "BER", "DEP"))
     ap.add_argument("--pinnacle-ou25", nargs=2, type=float, metavar=("UST", "ALT"))
     ap.add_argument("--oran", action="append", type=_parse_offer, default=[], help="'Pazar=oran', tekrarlanabilir")
-    ap.add_argument("--min-oran", type=float, default=MIN_ODDS)
+    ap.add_argument("--min-oran", type=float, default=1.0)
     ap.add_argument("--min-avantaj", type=float, default=MIN_EDGE, help="değerli tercih için olasılık×oran−1 eşiği")
     args = ap.parse_args(argv)
 
@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Öneri: {oneri.market} @ {oneri.odds:.2f} — olasılık %{100 * oneri.probability:.1f}, "
               f"beklenen getiri {oneri.edge:+.1%}")
     if likeliest is None:
-        print(f"Bilgi: en az {max(MIN_ODDS, args.min_oran):.2f} oranla verilen pazar yok")
+        print(f"Bilgi: en az {args.min_oran:.2f} oranla verilen pazar yok")
     else:
         print(f"Bilgi (öneri değil): en olası {likeliest.market} @ {likeliest.odds:.2f} — olasılık "
               f"%{100 * likeliest.probability:.1f}, beklenen getiri {likeliest.edge:+.1%}")

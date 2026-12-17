@@ -47,7 +47,7 @@ def test_forward_filters_and_deduplicates():
         bulten_gozlem_utc="2026-12-12T16:01:00Z",
         kiyas_utc="2026-12-12T16:02:00Z",
         kayit_utc="2026-12-12T16:02:00Z",
-        motor_p={"MS 1": 0.5, "MS X": 0.2, "MS 2": 0.3},
+        motor_p={"MS 1": 0.1, "MS X": 0.2, "MS 2": 0.7},
         oranlar={"MS 1": 1.24, "MS X": 1.25, "MS 2": 3.0},
     )
     newer = dict(sample, kiyas_utc="2026-12-12T16:04:00Z", kayit_utc="2026-12-12T16:04:00Z", motor_p={"MS 1": 0.2, "MS X": 0.6, "MS 2": 0.2})
@@ -138,7 +138,7 @@ def test_detailed_metrics_and_af_bands():
         )
     )
     bands = mk.evaluate_odds_bands(df_odds)
-    assert set(bands["oran_grubu"]) == {"A (1.25-1.49)", "F (3.00+)"}
+    assert set(bands["oran_grubu"]) == {"A (1.01-1.49)", "F (3.00+)"}
 
 
 def test_live_evidence_uses_verified_results_and_market_specific_closing_time(tmp_path, monkeypatch):

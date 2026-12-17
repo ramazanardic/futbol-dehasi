@@ -30,7 +30,7 @@ from quantfoot.data.fixture_time import fixture_time
 from quantfoot.data.sharp_sources import filter_fresh_references
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H, MIN_EDGE, value_threshold
 from quantfoot.models import yari_motoru as ym  # noqa: E402
-from quantfoot.models.kapanis_motoru import MIN_ODDS, select_picks  # noqa: E402
+from quantfoot.models.kapanis_motoru import select_picks  # noqa: E402
 
 FOCUS = ("İY/MS 2/1", "İY/MS 1/2", "İY/MS 1/0", "İY/MS 0/1", "İY/MS 2/0", "İY/MS 0/2", "İki Yarıda KG Var", "5.5 Üst")
 
@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bulten", action="store_true", help="references.json'daki başlamamış maçlar")
     ap.add_argument("--referans", default=str(ROOT / "data" / "global_odds" / "latest" / "references.json"))
     ap.add_argument("--en-fazla", type=int, default=40)
-    ap.add_argument("--min-oran", type=float, default=MIN_ODDS)
+    ap.add_argument("--min-oran", type=float, default=1.0)
     ap.add_argument("--min-avantaj", type=float, default=MIN_EDGE, help="değerli tercih için olasılık×oran−1 eşiği")
     args = ap.parse_args(argv)
     if any(excluded({"league": name}) for name in args.lig or []):

@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bulten", type=Path, help="kayıtlı Nesine bülten JSON'u (verilmezse indirilir)")
     ap.add_argument("--referans", type=Path, default=nd.REFERENCES_PATH)
     ap.add_argument("--min-ev", type=float, default=nd.MIN_EV)
-    ap.add_argument("--min-oran", type=float, default=nd.MIN_ODDS)
+    ap.add_argument("--min-oran", type=float, default=1.0)
     ap.add_argument("--kasa", type=float, help="kasa (TL); verilirse önerilen miktar TL olarak da yazılır")
     ap.add_argument("--json", action="store_true", help="sonucu JSON yaz")
     args = ap.parse_args(argv)
