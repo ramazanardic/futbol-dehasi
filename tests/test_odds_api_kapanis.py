@@ -43,8 +43,8 @@ class Api:
     """Fake The Odds API: events per sport, a quota and a log of the calls made."""
 
     def __init__(self, monkeypatch, events: dict[str, list[dict]], *, remaining: int = 400,
-                 sports: list[dict] | None = None):
-        self.events, self.remaining, self.calls = events, remaining, []
+                 sports: list[dict] | None = None, used: int | None = None):
+        self.events, self.remaining, self.used, self.calls = events, remaining, used, []
         self.sports = sports if sports is not None else [
             {"key": k, "group": "Soccer", "title": k, "active": True, "has_outrights": False} for k in events]
         monkeypatch.setattr(ss.requests, "get", self.get)
@@ -65,7 +65,11 @@ class Api:
                         if lo <= dt.datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= hi]
                 last = len(params["markets"].split(",")) if body else 0  # no match returned, no credit charged
                 self.remaining -= last
+                if self.used is not None:
+                    self.used += last
         headers = {"x-requests-remaining": str(self.remaining), "x-requests-last": str(last)}
+        if self.used is not None:
+            headers["x-requests-used"] = str(self.used)
         return SimpleNamespace(status_code=200, headers=headers, json=lambda: body)
 
     def odds_calls(self) -> list[tuple[str, str]]:
@@ -200,6 +204,61 @@ def test_empty_odds_answer_costs_nothing(monkeypatch):
     assert usage["credits_spent"] == 0 and usage["leagues_priced"] == 0
 
 
+def _utc(*args) -> dt.datetime:
+    return dt.datetime(*args, tzinfo=dt.timezone.utc)
+
+
+def test_reset_is_learnt_when_the_used_count_falls():
+    state: dict = {}
+    ss.record_odds_api_quota(state, remaining=20, used=480, now=NOW - dt.timedelta(minutes=30))
+    assert "reset_utc" not in state and state["quota"] == 500
+    ss.record_odds_api_quota(state, remaining=498, used=2, now=NOW)
+    assert state["reset_utc"] == NOW.isoformat(timespec="seconds")
+    assert state["reset_after_utc"] == (NOW - dt.timedelta(minutes=30)).isoformat(timespec="seconds")
+    ss.record_odds_api_quota(state, remaining=490, used=10, now=NOW + dt.timedelta(hours=1))
+    assert state["reset_utc"] == NOW.isoformat(timespec="seconds")  # spending inside the period is no reset
+
+
+def test_reset_from_the_remaining_count_when_used_is_missing_and_never_across_a_long_gap():
+    state: dict = {}
+    ss.record_odds_api_quota(state, remaining=20, used=None, now=NOW - dt.timedelta(hours=1))
+    ss.record_odds_api_quota(state, remaining=500, used=None, now=NOW)
+    assert state["reset_utc"] == NOW.isoformat(timespec="seconds")
+    vague: dict = {}
+    ss.record_odds_api_quota(vague, remaining=20, used=480, now=NOW - dt.timedelta(days=5))
+    ss.record_odds_api_quota(vague, remaining=500, used=0, now=NOW)
+    assert "reset_utc" not in vague  # five quiet days could hide the reset anywhere: no day is learnt
+
+
+def test_period_runs_monthly_from_the_learnt_reset():
+    assert ss.odds_api_period({}, NOW) == (_utc(2026, 12, 1), _utc(2027, 1, 1))  # nothing learnt: calendar
+    nov20 = {"reset_utc": "2026-11-20T10:00:00+00:00"}
+    assert ss.odds_api_period(nov20, NOW) == (_utc(2026, 11, 20, 10), _utc(2026, 12, 20, 10))
+    assert ss.odds_api_period(nov20, _utc(2026, 12, 25)) == (_utc(2026, 12, 20, 10), _utc(2027, 1, 20, 10))
+    jan31 = {"reset_utc": "2027-01-31T12:00:00+00:00"}
+    assert ss.odds_api_period(jan31, _utc(2027, 3, 1)) == (_utc(2027, 2, 28, 12), _utc(2027, 3, 31, 12))
+    assert ss.odds_api_period(jan31, _utc(2027, 12, 31, 13)) == (_utc(2027, 12, 31, 12), _utc(2028, 1, 31, 12))
+
+
+def test_spending_follows_the_learnt_period_not_the_calendar(monkeypatch):
+    kickoff = NOW + dt.timedelta(minutes=30)
+    events = {"soccer_epl": [_event("soccer_epl", "Late", kickoff)]}
+    # 100 credits left on Dec 17: far behind the calendar pace, but the plan resets on the 20th
+    Api(monkeypatch, events, remaining=100, used=400)
+    usage: dict = {}
+    assert ss.fetch_the_odds_api_closing(api_key="k", now=NOW, usage=usage) == []
+    assert usage["allowance"] == 0
+    state = {"reset_utc": "2026-11-20T10:00:00+00:00", "last_used": 399, "last_remaining": 101,
+             "last_seen_utc": (NOW - dt.timedelta(minutes=30)).isoformat()}
+    api = Api(monkeypatch, events, remaining=100, used=400)
+    usage = {}
+    refs = ss.fetch_the_odds_api_closing(api_key="k", now=NOW, usage=usage, quota_state=state)
+    assert [r["home"] for r in refs] == ["Late"] and usage["allowance"] == 55  # 2 days 16 h of 30 left
+    assert usage["period_end_utc"] == "2026-12-20T10:00:00+00:00" and usage["quota"] == 500
+    assert state["last_used"] == api.used == 403 and state["last_remaining"] == 97  # read after the purchase
+    assert state["reset_utc"] == "2026-11-20T10:00:00+00:00"
+
+
 # --- scripts/fetch_global_odds.py ---------------------------------------------------------------------------------
 
 @pytest.fixture(autouse=True)
@@ -252,3 +311,19 @@ def test_full_refresh_keeps_closing_prices_instead_of_buying_them_again(isolated
     assert fgo.main() == 0
     snap = json.loads((isolated / "references.json").read_text())
     assert [r["home"] for r in snap["references"]] == ["Other", "Kept"]
+
+
+def test_quota_readings_ride_along_in_the_fetch_log(isolated, monkeypatch, freeze_module_clock):
+    freeze_module_clock(ss, NOW)
+    state = {"last_used": 480, "last_remaining": 20, "quota": 500,
+             "last_seen_utc": (NOW - dt.timedelta(minutes=30)).isoformat()}
+    (isolated / "fetch_log.json").write_text(json.dumps({"the_odds_api_quota": state}))
+    monkeypatch.delenv("THE_ODDS_API_KEY", raising=False)
+    fgo.the_odds_api()
+    assert fgo.LOG["the_odds_api_quota"] == state  # a run without the key keeps what was learnt
+    monkeypatch.setenv("THE_ODDS_API_KEY", "k")
+    Api(monkeypatch, {"soccer_epl": []}, remaining=500, used=0)
+    fgo.the_odds_api()
+    learnt = fgo.LOG["the_odds_api_quota"]
+    assert learnt["reset_utc"] == NOW.isoformat(timespec="seconds") and learnt["last_used"] == 0
+    assert fgo.LOG["the_odds_api"]["period_end_utc"] == "2027-01-17T18:00:00+00:00"

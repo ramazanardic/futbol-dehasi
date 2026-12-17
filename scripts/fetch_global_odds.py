@@ -819,6 +819,14 @@ def the_odds_api() -> list[dict]:
     pace (sharp_sources.fetch_the_odds_api_closing). Returns [] without any request when THE_ODDS_API_KEY is unset."""
     import os
 
+    # The quota readings (and the reset moment learnt from them) ride along in fetch_log.json from run to run.
+    try:
+        quota_state = json.loads((OUT / "fetch_log.json").read_text(encoding="utf-8")).get("the_odds_api_quota")
+    except (OSError, ValueError, AttributeError):
+        quota_state = None
+    quota_state = dict(quota_state) if isinstance(quota_state, dict) else {}
+    if quota_state:
+        LOG["the_odds_api_quota"] = quota_state
     if not os.environ.get("THE_ODDS_API_KEY", "").strip():
         return []
     src = str(ROOT / "src")
@@ -839,9 +847,11 @@ def the_odds_api() -> list[dict]:
         cache = None
     refs = [{k: v for k, v in r.items() if k != "kickoff"}
             for r in fetch_the_odds_api_closing(previous=previous if isinstance(previous, list) else [],
-                                                cache_dir=cache, usage=usage)]
+                                                cache_dir=cache, usage=usage, quota_state=quota_state)]
     LOG["counts"]["the_odds_api_references"] = len(refs)
     LOG["the_odds_api"] = usage
+    if quota_state:
+        LOG["the_odds_api_quota"] = quota_state
     return refs
 
 
