@@ -1,18 +1,18 @@
 {
- "started_utc": "2026-12-17T02:13:10+00:00",
+ "started_utc": "2026-12-17T02:43:10+00:00",
  "errors": [],
  "counts": {
   "smarkets_events": 5,
   "smarkets_markets": 441,
   "smarkets_contracts": 555,
-  "smarkets_markets_illiquid": 159,
-  "smarkets_references": 2,
-  "matchbook_events": 196,
+  "smarkets_markets_illiquid": 160,
+  "smarkets_references": 1,
+  "matchbook_events": 197,
   "matchbook_references": 0,
   "polymarket_events": 982,
   "polymarket_references": 0,
   "references_total": 201,
-  "usable_refreshed": 2
+  "usable_refreshed": 1
  },
  "samples": {
   "smarkets_event": {
@@ -160,19 +160,19 @@
     "bids": [
      {
       "price": 5155,
-      "quantity": 2957839
+      "quantity": 3085423
      },
      {
       "price": 5128,
-      "quantity": 452235
+      "quantity": 513352
      },
      {
-      "price": 5076,
-      "quantity": 50236
+      "price": 5102,
+      "quantity": 81144
      },
      {
       "price": 5051,
-      "quantity": 237599
+      "quantity": 2217405
      },
      {
       "price": 4950,
@@ -182,23 +182,23 @@
     "offers": [
      {
       "price": 5291,
-      "quantity": 175786
+      "quantity": 403077
      },
      {
       "price": 5319,
-      "quantity": 380499
+      "quantity": 474234
      },
      {
       "price": 5348,
-      "quantity": 2385300
+      "quantity": 2569537
      },
      {
       "price": 5376,
       "quantity": 26878
      },
      {
-      "price": 5587,
-      "quantity": 2266032
+      "price": 5435,
+      "quantity": 2190581
      }
     ]
    }
@@ -1015,9 +1015,9 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 57,
-   "total | Total": 29,
-   "total | 1st Half Total": 11,
+   "handicap | Handicap": 64,
+   "total | Total": 32,
+   "total | 1st Half Total": 12,
    "one_x_two | Match Odds": 4,
    "both_to_score | Both Teams To Score": 4,
    "correct_score | Correct Score": 4,
@@ -1028,6 +1028,6 @@
   }
  },
  "mode": "light (8 h)",
- "finished_utc": "2026-12-17T02:13:16+00:00",
+ "finished_utc": "2026-12-17T02:43:16+00:00",
  "refresh_status": "published"
 }
