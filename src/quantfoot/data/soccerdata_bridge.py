@@ -1599,12 +1599,22 @@ class SoccerDataClient:
         season: str | int | None = None,
         date: str | dt.datetime | None = None,
         sources: Iterable[str] = ("clubelo", "understat", "espn"),
-        force_cache: bool = True,
+        force_cache: bool | None = None,
     ) -> SoccerDataMatchContext:
-        """Combine available soccerdata signals (ClubElo, Understat xG/players, ESPN fixture) for a matchup."""
+        """Combine available soccerdata signals (ClubElo, Understat xG/players, ESPN fixture) for a matchup.
+
+        With ``date`` the season defaults to the one that contains ``date`` (not today's), and the cache may be
+        reused (``force_cache`` defaults to True): a past match's data no longer changes. Without ``date`` the
+        cache is refreshed by default so an upcoming match is not enriched from an old snapshot."""
         sd_league = to_soccerdata_league(league)
         div = to_quantfoot_division(sd_league)
-        season_code = normalize_season(season)
+        ref_day = None
+        if date is not None:
+            ts = pd.Timestamp(date)
+            ref_day = ts.date() if not pd.isna(ts) else None
+        if force_cache is None:
+            force_cache = ref_day is not None
+        season_code = normalize_season(season, today=ref_day)
         ctx = SoccerDataMatchContext(
             home=home,
             away=away,
