@@ -357,5 +357,50 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7663725",
+    "question": "Will KAA Gent win on 2026-12-17?",
+    "horizon": "MAC",
+    "signal_prob": 0.505,
+    "direction": 1,
+    "confidence": 66,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T19:00:30.705658+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7664735",
+    "question": "AFC Ajax vs. Getafe CF: O/U 2.5",
+    "horizon": "MAC",
+    "signal_prob": 0.635,
+    "direction": -1,
+    "confidence": 65,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T19:00:30.705658+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7665337",
+    "question": "Spread: FK Crvena zvezda (-1.5)",
+    "horizon": "MAC",
+    "signal_prob": 0.255,
+    "direction": 1,
+    "confidence": 53,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T19:00:30.705658+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
