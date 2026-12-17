@@ -14,6 +14,7 @@ rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 | Geniş arşiv (`scripts/arsiv_*.py`) | 826 bin+ ayrık maç | `data/arsiv/` | Elle |
 | Open-Matchday CSV'leri | 100+ lig fikstür, sonuç ve 20 büro oranı | Bellek (anlık indirilir) | `open_matchday_tahmin.py` |
 | ESPN | Canlı fikstürler ve sonuçlar | `data/ileri_kayit/` (sonuç) | `ileri-kayit`, `ilk11-guncelle`, canlı modüller |
+| ESPN maç özeti (`scripts/espn_istatistik.py`) | `matches.csv` dışındakiler dahil ESPN'deki tüm erkek liglerinin skor, ilk yarı, şut, isabetli şut, korner, kart, faul (2025-07'den) | `data/arsiv/espn_istatistik.csv.gz` | `arsiv-guncelle` (son 7 gün) |
 
 ## 2. Motorlar ve beslediği pazarlar
 
@@ -55,7 +56,7 @@ tercih (≥ 1,25, çifte şans ve tek/çift yok) → oran kayması (Bet365 fiyat
 `arastirma.json` (git'e girmez). İlk çalıştırmada `arastirma.json` uygun maçlar için araştırma başlıklarıyla (form, ligdeki durum,
 lig ve oyuncu istatistikleri, sakat/cezalı, muhtemel kadro, aralarındaki maçlar, xG, hakem, motivasyon, fikstür...)
 ve 20 pazar ailesiyle yazılır; keskin fiyatı olmayan açık bülten maçları da yalnız araştırma için yer alır.
-Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan boş başlıkları doldurur: yerel arşivden form, iç/dış, lig durumu ve aralarındaki maçlar; FPL'den Premier Lig sakatları; ESPN'den hakem ve stat; ESPN maç özetinden açıklanan ilk 11 (yalnız iki kadro da yayımlanınca) ve son 7 günün takım etiketli haberleri. Kaynak yanıt vermezse başlık sessizce boş kalır, hata üretmez. Yapay zekâ kalan başlıkları doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Bu akış Firecrawl ya da kotalı/ücretli servis kullanmaz.
+Yapay zekâ araştırmadan önce `oto_arastirma` adımı ücretsiz kaynaklardan boş başlıkları doldurur: yerel arşivden form, iç/dış, lig durumu ve aralarındaki maçlar; FPL'den Premier Lig sakatları; ESPN'den hakem ve stat; ESPN maç özetinden açıklanan ilk 11 (yalnız iki kadro da yayımlanınca) ve son 7 günün takım etiketli haberleri. `matches.csv`'de olmayan liglerde (Şampiyonlar Ligi, Suudi, Güney Amerika, Afrika, kupalar...) korner/kart/faul ve lig istatistiği başlıkları ESPN maç özeti arşivinden, yalnız maç gününden önceki maçlarla doldurulur. Kaynak yanıt vermezse başlık sessizce boş kalır, hata üretmez. Yapay zekâ kalan başlıkları doldurup komutu tekrar çalıştırınca rapor doğrulanabilen bulguları birleştirir. Bu akış Firecrawl ya da kotalı/ücretli servis kullanmaz.
 
 ## 6. GitHub Actions
 

@@ -3,6 +3,8 @@ name: arsiv-guncelle
 # Oynanan maçları modellerin eğitim arşivine (data/matches.csv) ekler: football-data sezon dosyaları
 # (global-odds tam çekimi indirir) + son 7 günün ESPN skorları. Yeni satırlar şema kapısından geçer; bozuk
 # fiyat boşaltılır, maç korunur. 17 Ara 2026'ya kadar bu betik hiçbir zamanlanmış işte yoktu, arşiv elle güncelleniyordu.
+# Aynı iş ESPN maç özeti arşivini (data/arsiv/espn_istatistik.csv.gz) de günceller: matches.csv dışındaki erkek
+# liglerinin şut/korner/kart/faul verisi; araştırma adımı bu ligler için oradan okur.
 # Kaynak geçici olarak okunamazsa iş kırmızıya dönmez; uyarı yazar, eski arşiv aynen kalır.
 
 on:
@@ -38,12 +40,20 @@ jobs:
           else
             echo "::warning title=arsiv-guncelle::Kaynak okunamadı; arşiv bu turda değişmedi"
           fi
+      - name: ESPN istatistik arşivi
+        id: espn
+        run: |
+          if python scripts/espn_istatistik.py --gun 7; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=espn-istatistik::ESPN okunamadı; istatistik arşivi bu turda değişmedi"
+          fi
       - name: Commit data
-        if: steps.guncelle.outputs.ok == '1'
+        if: steps.guncelle.outputs.ok == '1' || steps.espn.outputs.ok == '1'
         run: |
           git config user.name "arsiv-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/matches.csv
+          git add data/matches.csv data/arsiv/espn_istatistik.csv.gz
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "data(arsiv): $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done

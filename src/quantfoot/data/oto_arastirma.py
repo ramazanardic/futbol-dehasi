@@ -475,6 +475,11 @@ def build_auto_research(
     if allow_network:
         espn_events = _espn_day_index(_fetch_espn_scoreboard(day))
 
+    from quantfoot.data import espn_istatistik
+
+    espn_yol = root / "arsiv" / espn_istatistik.DOSYA.name
+    espn_arsiv = espn_istatistik.Arsiv.yukle(espn_yol) if espn_yol.is_file() else None
+
     season_df_cache: dict[str, pd.DataFrame] = {}
     table_cache: dict[str, list[dict[str, Any]]] = {}
 
@@ -650,6 +655,14 @@ def build_auto_research(
                         heads.setdefault(k, v)
                 if ozet.get("kaynak"):
                     sources.append(ozet["kaynak"])
+
+        # matches.csv dışındaki ligler (ve korner/kart/faul) için ESPN maç özeti arşivi; yalnız maç gününden önceki maçlar
+        if espn_arsiv is not None and ("korner_kart_faul" not in heads or "lig_istatistik" not in heads):
+            ek = espn_istatistik.arastirma_basliklari(espn_arsiv, m.home, m.away, archive_day)
+            for k, v in ek.items():
+                heads.setdefault(k, v)
+            if ek:
+                sources.append(f"{espn_istatistik.KAYNAK} arşivi - data/arsiv/{espn_yol.name} - {today_iso}")
 
         if referee := rfef_referees.for_fixture(bulletin_row, day, now):
             heads["hakem"] = f"{referee} (RFEF resmî atama)"

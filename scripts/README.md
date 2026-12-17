@@ -95,6 +95,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `arsiv_ek_kaynak.py`: arşive ek kaynakları tekrarsız ekler.
 - `arsiv_espn_tara.py`: ESPN scoreboard'dan geçmiş günler.
 - `arsiv_espn_ligler.py`: ESPN lig kimliği tablosu.
+- `espn_istatistik.py`: ESPN maç özeti arşivi (matches.csv dışındakiler dahil tüm erkek ligleri; skor, ilk yarı, şut, korner, kart, faul) → `data/arsiv/espn_istatistik.csv.gz`; `arsiv-guncelle` her gün son 7 günü ekler.
 - `espn_lig_tara.py`: ESPN lig scoreboard'undan biten maçlar.
 - `espn_detay_tara.py`: ESPN maç özetinden İY skoru ve istatistikler.
 - `espn_devre_teyit.py`: Eski ESPN devre skorlarını tekrar doğrular. Varsayılan deneme hiçbir dosyaya yazmaz. `--yaz` yalnız doğrulanan devre kanıtını deftere ekler; ham maç sonu satırını değiştirmez.
