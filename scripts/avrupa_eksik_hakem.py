@@ -15,8 +15,29 @@ OUT_PATH = ROOT / "data" / "avrupa_eksik_hakem" / "latest.json"
 REPORT_PATH = ROOT / "reports" / "avrupa_eksik_hakem.md"
 
 
-def _render_md(rows: list[dict]) -> str:
+def veri_durumu(rows: list[dict], ledger: dict) -> dict:
+    """Taramanın gerçekte ne kadar veri bulduğu: sinyaller boşsa nedenini rapor söylesin."""
+    return {
+        "mac": len(rows),
+        "hakemi_bilinen": sum(1 for r in rows if r.get("referee")),
+        "eksik_verisi_olan": sum(1 for r in rows if r.get("injuries_reported")),
+        "defterdeki_hakem": len(ledger.get("referees") or {}),
+        "defterdeki_mac": len(ledger.get("seen_event_ids") or []),
+    }
+
+
+def _render_md(rows: list[dict], durum: dict | None = None) -> str:
     lines = ["# Avrupa Sakat/Cezalı ve Hakem Kart Raporu", ""]
+    if durum is not None:
+        lines.append(
+            f"Veri durumu: hakemi bilinen `{durum['hakemi_bilinen']}/{durum['mac']}` | "
+            f"eksik listesi gelen `{durum['eksik_verisi_olan']}/{durum['mac']}` | "
+            f"hakem defteri `{durum['defterdeki_hakem']}` hakem, `{durum['defterdeki_mac']}` maç"
+        )
+        if durum["mac"] and (durum["hakemi_bilinen"] == 0 or durum["eksik_verisi_olan"] == 0):
+            lines.append("")
+            lines.append("**Uyarı:** kaynak bu taramada hakem ya da eksik bilgisi vermedi; sinyaller `VERI_YOK`.")
+        lines.append("")
     flagged = [
         r
         for r in rows
@@ -54,15 +75,26 @@ def main() -> int:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(
         json.dumps(
-            {"fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(), "matches": upcoming},
+            {
+                "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "veri_durumu": veri_durumu(upcoming, new_ledger),
+                "matches": upcoming,
+            },
             ensure_ascii=False,
             indent=2,
         ),
         encoding="utf-8",
     )
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text(_render_md(upcoming), encoding="utf-8")
-    print(f"Avrupa tarama: {len(upcoming)} yaklaşan maç | Hakem defteri: {len(new_ledger.get('referees') or {})}")
+    durum = veri_durumu(upcoming, new_ledger)
+    REPORT_PATH.write_text(_render_md(upcoming, durum), encoding="utf-8")
+    print(
+        f"Avrupa tarama: {durum['mac']} yaklaşan maç | hakemi bilinen {durum['hakemi_bilinen']} | "
+        f"eksik listesi gelen {durum['eksik_verisi_olan']} | hakem defteri {durum['defterdeki_hakem']}"
+    )
+    if durum["mac"] and (durum["hakemi_bilinen"] == 0 or durum["eksik_verisi_olan"] == 0):
+        # İş akışı günlüğünde görünür uyarı; veri işini durdurmaz.
+        print("::warning::ESPN bu taramada hakem ya da eksik bilgisi vermedi; sinyaller VERI_YOK.")
 
     return 0
 
