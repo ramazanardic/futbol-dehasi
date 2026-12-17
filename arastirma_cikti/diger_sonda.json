@@ -1,0 +1,1444 @@
+{
+ "manifold": {
+  "premier league": {
+   "status": 200,
+   "n": 100,
+   "ornek": [
+    {
+     "q": "Will Manchester City win the 2023/24 Premier League?",
+     "vol": 162594.329512806,
+     "bettors": 321,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1716137993047
+    },
+    {
+     "q": "Who will win the 2025-2026 Premier League?",
+     "vol": 470056.34384073585,
+     "bettors": 252,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1779318543305
+    },
+    {
+     "q": "Who will win the Premier League 2023-2024?",
+     "vol": 93704.57657407218,
+     "bettors": 159,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1716139558872
+    },
+    {
+     "q": "Who will win the 2024-2025 Premier League?",
+     "vol": 545285.8470751556,
+     "bettors": 144,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1745800664846
+    },
+    {
+     "q": "Which team will win the Premier League 2025/26 season?",
+     "vol": 131944.29980009072,
+     "bettors": 140,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1779616948327
+    },
+    {
+     "q": "Will Arsenal win the Premier League this season?",
+     "vol": 112502.81914654405,
+     "bettors": 119,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1684656553577
+    },
+    {
+     "q": "Premier League 2023/4 - Will Spurs finish in the top 4?",
+     "vol": 49714.79827941382,
+     "bettors": 98,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1716041640611
+    },
+    {
+     "q": "Which team will win the 2024/25 Premier League?",
+     "vol": 68173.54528009471,
+     "bettors": 90,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1745797581170
+    },
+    {
+     "q": "Will Liverpool win the 2023/24 Premier League?",
+     "vol": 45600.254031092154,
+     "bettors": 85,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1715954080303
+    },
+    {
+     "q": "Will Manchester City win the Premier League?",
+     "vol": 181665.72603408954,
+     "bettors": 84,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1684948406625
+    },
+    {
+     "q": "Which team will win the Premier League 2026/27 season?",
+     "vol": 76475.15935681367,
+     "bettors": 83,
+     "closed": false,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1811635140000
+    },
+    {
+     "q": "Will Manchester City win the Premier League this season?",
+     "vol": 281728.8726669156,
+     "bettors": 83,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1684948369049
+    },
+    {
+     "q": "Will Liverpool win the 2024/25 Premier League",
+     "vol": 15080.874421153916,
+     "bettors": 81,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1745867141210
+    },
+    {
+     "q": "Will Arsenal win the 2023/24 Premier League?",
+     "vol": 29640.87032014538,
+     "bettors": 79,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1716138013342
+    },
+    {
+     "q": "Will Manchester City win the 2024/25 Premier League?",
+     "vol": 59778.267858514635,
+     "bettors": 76,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1745797520189
+    }
+   ]
+  },
+  "champions league": {
+   "status": 200,
+   "n": 100,
+   "ornek": [
+    {
+     "q": "Will Borussia Dortmund beat Real Madrid? ⚽|🏆 Champions League Final",
+     "vol": 885855.9756473614,
+     "bettors": 400,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1717275451353
+    },
+    {
+     "q": "Which team will win the 2025/26 UEFA Champions League?",
+     "vol": 329324.8413624621,
+     "bettors": 224,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1780193098613
+    },
+    {
+     "q": "Who will win the UEFA Champions League 2023-24?",
+     "vol": 121037.2404191296,
+     "bettors": 166,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1717275860192
+    },
+    {
+     "q": "Arsenal vs PSG, Champions League Grand Final",
+     "vol": 98727.48372071963,
+     "bettors": 165,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1780167769064
+    },
+    {
+     "q": "Borussia Dortmund vs. Real Madrid ⚽|🏆 Champions League Final Prop Bets",
+     "vol": 83602.20281023398,
+     "bettors": 156,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1717275803144
+    },
+    {
+     "q": "Champions League 2023/4 - Who will qualify from Group A (Bayern Munich, Man Utd, Copenhagen, Galatasaray)?",
+     "vol": 58728.93362220166,
+     "bettors": 154,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1702420852926
+    },
+    {
+     "q": "Champions League ⚽🏆 Semi-Final Matches",
+     "vol": 452490.14361295715,
+     "bettors": 153,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1717275646794
+    },
+    {
+     "q": "Champions League 2025/26 winner",
+     "vol": 136447.04786874852,
+     "bettors": 137,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1780275840000
+    },
+    {
+     "q": "UEFA Champions League 2025/2026 Semi-Finalist (Top 4)",
+     "vol": 46950.12177844023,
+     "bettors": 130,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1776286688973
+    },
+    {
+     "q": "Will PSG beat Inter Milan? ⚽|🏆 Champions League Final",
+     "vol": 343210.3376912613,
+     "bettors": 129,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1748736780000
+    },
+    {
+     "q": "Champions League 2023/4 - Who will qualify from Group F (PSG, Newcastle, AC Milan, Dortmund)",
+     "vol": 51292.38646797251,
+     "bettors": 118,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1702505567347
+    },
+    {
+     "q": "Which team will win the Champions League 2024/25",
+     "vol": 37287.06866955171,
+     "bettors": 115,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1748699940000
+    },
+    {
+     "q": "UEFA Champions League | Semi-Final",
+     "vol": 38974.63414795397,
+     "bettors": 113,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1746651435370
+    },
+    {
+     "q": "Will Man City make it to the semifinals in the 23/24 UEFA Champions League",
+     "vol": 14983.385307752842,
+     "bettors": 112,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1713499140000
+    },
+    {
+     "q": "Champions League Final Prop Bets ⚽|🏆 PSG vs INTER",
+     "vol": 96971.17586169761,
+     "bettors": 101,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1748740646288
+    }
+   ]
+  },
+  "la liga": {
+   "status": 200,
+   "n": 100,
+   "ornek": [
+    {
+     "q": "Which team will win the 2025-26 La Liga?",
+     "vol": 65409.97047696109,
+     "bettors": 61,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1778963037336
+    },
+    {
+     "q": "Will Barcelona win the 2024/25 La Liga?",
+     "vol": 19309.95796706004,
+     "bettors": 56,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1747108740000
+    },
+    {
+     "q": "Will Barcelona win La Liga 2025–26?",
+     "vol": 19623.403105633897,
+     "bettors": 39,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1779511675121
+    },
+    {
+     "q": "El Clásico 2023-2024 (La Liga): FC Barcelona vs Real Madrid",
+     "vol": 49671.13627878649,
+     "bettors": 37,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1713776781366
+    },
+    {
+     "q": "Which teams from La Liga will be relegated to La Liga 2? (2025-2026)",
+     "vol": 89299.11986542583,
+     "bettors": 33,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1779682280556
+    },
+    {
+     "q": "Will Barcelona win the 2023/24 La Liga?",
+     "vol": 11064.05664605975,
+     "bettors": 30,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1714913027374
+    },
+    {
+     "q": "Who will win the Golden Boot (top scorer) in the La Liga 2024/5?",
+     "vol": 9445.540249178635,
+     "bettors": 29,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1748266964783
+    },
+    {
+     "q": "Which team will win the La Liga 2024/25",
+     "vol": 5032.319048871322,
+     "bettors": 29,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1747404191336
+    },
+    {
+     "q": "Will Girona win the 2023/24 La Liga?",
+     "vol": 19470.101334551902,
+     "bettors": 29,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1714913112198
+    },
+    {
+     "q": "Will Real Madrid win the 2023/24 La Liga?",
+     "vol": 13253.08945754895,
+     "bettors": 28,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1714913215898
+    },
+    {
+     "q": "Will Real Madrid beat Mallorca during regular time on Wed, Jan 3, 2024? - La Liga",
+     "vol": 39509.40165669566,
+     "bettors": 26,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1704316500000
+    },
+    {
+     "q": "Will Real Madrid win the 2024/25 La Liga?",
+     "vol": 4049.1952128717794,
+     "bettors": 26,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1747367940000
+    },
+    {
+     "q": "Lamine Yamal scores 15+ La Liga goals in 2025/26 season?",
+     "vol": 1951.2348368015314,
+     "bettors": 23,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1776022485557
+    },
+    {
+     "q": "Will a La Liga regular season match be played in the United States this year?",
+     "vol": 10740.15228590849,
+     "bettors": 22,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1735772340000
+    },
+    {
+     "q": "Which teams from La Liga will be relegated to La Liga 2? (2023-2024)",
+     "vol": 6944.687757323399,
+     "bettors": 22,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1716940740000
+    }
+   ]
+  },
+  "serie a": {
+   "status": 200,
+   "n": 100,
+   "ornek": [
+    {
+     "q": "Will we raise a Series A in 2023?",
+     "vol": 42643.247419535925,
+     "bettors": 110,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1704095940000
+    },
+    {
+     "q": "Will the sixth novel in the A Song Of Ice And Fire series be released before the death of George R. R. Martin?",
+     "vol": 6477.3163808090685,
+     "bettors": 95,
+     "closed": false,
+     "type": "BINARY",
+     "close": 2515705200000
+    },
+    {
+     "q": "Will we have a [decent] end to end AI generated anime series by the end of 2029?",
+     "vol": 12639.006604884275,
+     "bettors": 82,
+     "closed": false,
+     "type": "BINARY",
+     "close": 1893455940000
+    },
+    {
+     "q": "Will George R.R. Martin die before delivering the final book in the “A Song of Ice and Fire” series?",
+     "vol": 6565.714029365928,
+     "bettors": 60,
+     "closed": false,
+     "type": "BINARY",
+     "close": 1798721940000
+    },
+    {
+     "q": "Will a movie or TV series based on a book by Brandon Sanderson be released prior to 2027?",
+     "vol": 11886.610249403304,
+     "bettors": 55,
+     "closed": false,
+     "type": "BINARY",
+     "close": 1798840740000
+    },
+    {
+     "q": "Will Inter Milan win the 2024/25 Serie A?",
+     "vol": 65440.03192098079,
+     "bettors": 55,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1748176092316
+    },
+    {
+     "q": "Will any model in the GPT series draw me a donut consistently in ASCII by 2028?",
+     "vol": 9371.546251967571,
+     "bettors": 46,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1754602646646
+    },
+    {
+     "q": "Will any model in the GPT series draw me a donut consistently in ASCII by 2025?",
+     "vol": 13914.803357030558,
+     "bettors": 43,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1735709700000
+    },
+    {
+     "q": "Will a new Animal Crossing main series title be announced before 2025?",
+     "vol": 12683.211752457048,
+     "bettors": 41,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1735685940000
+    },
+    {
+     "q": "Will Napoli win the 2024/25 Serie A?",
+     "vol": 9792.353525629607,
+     "bettors": 40,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1748176098231
+    },
+    {
+     "q": "Was Sam Altman's firing a sudden development due to major drama, or a foreseeable conclusion to a long series of events?",
+     "vol": 2999.5276420438063,
+     "bettors": 39,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1709366340000
+    },
+    {
+     "q": "Which team will win the Serie A match between Inter and Lazio on February 25, 2025?",
+     "vol": 7229.237222299411,
+     "bettors": 38,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1740437940000
+    },
+    {
+     "q": "Who will win Serie A ‘24-‘25",
+     "vol": 25731.836895956298,
+     "bettors": 36,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1748199886013
+    },
+    {
+     "q": "Lusopp remains a fraud till the end of the series",
+     "vol": 3485.2045309266737,
+     "bettors": 36,
+     "closed": false,
+     "type": "STONK",
+     "close": 33242392740000
+    },
+    {
+     "q": "Will a mainstream movie or TV series depict Muhammad or Allah in an entertaining way before 2035?",
+     "vol": 1180.4192140433336,
+     "bettors": 34,
+     "closed": false,
+     "type": "BINARY",
+     "close": 2051218740000
+    }
+   ]
+  },
+  "bundesliga": {
+   "status": 200,
+   "n": 100,
+   "ornek": [
+    {
+     "q": "Will Bayer Leverkusen complete the 2023-24 Bundesliga season unbeaten?",
+     "vol": 24273.62902124896,
+     "bettors": 67,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1716045832227
+    },
+    {
+     "q": "Will Bayern Munich win the 2024/25 Bundesliga?",
+     "vol": 22988.532246252136,
+     "bettors": 50,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1746460817536
+    },
+    {
+     "q": "Who will win Bundesliga 2024/2025?",
+     "vol": 15109.548258199467,
+     "bettors": 46,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1746554342067
+    },
+    {
+     "q": "Will Bayern Munich win the 2023-2024 Bundesliga... again?",
+     "vol": 7432.30670637285,
+     "bettors": 39,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1714581856603
+    },
+    {
+     "q": "Bundesliga '23: Which football/soccer team will win the German Bundesliga 2022/2023?",
+     "vol": 60769.042528133585,
+     "bettors": 38,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1685201907521
+    },
+    {
+     "q": "Will Bayer Leverkusen win the 2024/25 Bundesliga?",
+     "vol": 18691.139477280933,
+     "bettors": 36,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1746459397602
+    },
+    {
+     "q": "soccer: will Bayern Munich win the Bundesliga 22/23",
+     "vol": 7163.811734039552,
+     "bettors": 33,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1685195940000
+    },
+    {
+     "q": "⚽ Will Harry Kane break Lewandowski's record (41 Bundesliga goals) this season?",
+     "vol": 6762.346121054894,
+     "bettors": 32,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1716131239895
+    },
+    {
+     "q": "Which team will win the Bundesliga season 2023/2024?",
+     "vol": 33021.507815139616,
+     "bettors": 31,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1713159091551
+    },
+    {
+     "q": "Which team will win the 2025/2026 Bundesliga season?",
+     "vol": 30619.209784795312,
+     "bettors": 31,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1780589460000
+    },
+    {
+     "q": "Bundesliga '24: Which football/soccer team will win the German Bundesliga 2023/2024?",
+     "vol": 91268.90574499646,
+     "bettors": 31,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1714484009760
+    },
+    {
+     "q": "Bundesliga — 2025-26 Matchday 16 Fixtures",
+     "vol": 41516.31282933168,
+     "bettors": 29,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1768157100000
+    },
+    {
+     "q": "⚽ Will Bayern Munich beat Borussia Dortmund during regular time on Sat, Mar 30, 2024? Bundesliga 🇩🇪",
+     "vol": 12171.621345405367,
+     "bettors": 24,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1711830600000
+    },
+    {
+     "q": "Will Borussia Dortmund Win the Bundesliga?",
+     "vol": 26242.40784480433,
+     "bettors": 24,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1685201914345
+    },
+    {
+     "q": "Who will win the 2. Bundesliga 2023/2024",
+     "vol": 27698.889725304853,
+     "bettors": 24,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1716136700668
+    }
+   ]
+  },
+  "super lig": {
+   "status": 200,
+   "n": 4,
+   "ornek": [
+    {
+     "q": "Bud Light will be the top-rated Super Bowl beer commercial",
+     "vol": 213,
+     "bettors": 13,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1707800340000
+    },
+    {
+     "q": "Which team will win the Turkish Süper Lig in 2023/2024? 🇹🇷",
+     "vol": 6180.4931489394,
+     "bettors": 8,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1716749113773
+    },
+    {
+     "q": "Europa League game, Fenerbahce vs Nottingham",
+     "vol": 26.79009680355655,
+     "bettors": 3,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1771522200000
+    },
+    {
+     "q": "Europa League game, Fenerbahce vs Nottingham, what do you think the result will be?",
+     "vol": 0,
+     "bettors": 2,
+     "closed": true,
+     "type": "POLL",
+     "close": 1771522200000
+    }
+   ]
+  },
+  "vs": {
+   "status": 200,
+   "n": 100,
+   "ornek": [
+    {
+     "q": "Whales vs. Minnows: Will traders hold at least 10000x as many YES shares as there are traders holding NO shares?",
+     "vol": 6341376.13896605,
+     "bettors": 1366,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1682808292433
+    },
+    {
+     "q": "PEPE vs YEE Stock (Permanent)",
+     "vol": 550843.9404320908,
+     "bettors": 770,
+     "closed": false,
+     "type": "STONK",
+     "close": 33217163036428
+    },
+    {
+     "q": "Jake Paul vs. Mike Tyson 🥊|📺 Who will win the live Netflix boxing event?",
+     "vol": 1335992.0816600185,
+     "bettors": 699,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1731735226844
+    },
+    {
+     "q": "Outcomes of the Anthropic vs. US government feud?",
+     "vol": 368877.35078904993,
+     "bettors": 596,
+     "closed": false,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1782940800000
+    },
+    {
+     "q": "Biden vs Trump Polling Average - When will Biden retake the lead?",
+     "vol": 284668.9990164256,
+     "bettors": 544,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1721745637579
+    },
+    {
+     "q": "Iran vs US (props)",
+     "vol": 138932.4813390798,
+     "bettors": 536,
+     "closed": false,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1804416932719
+    },
+    {
+     "q": "🇳🇴NOR vs 🇬🇧ENG",
+     "vol": 494416.1029886472,
+     "bettors": 499,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1783813800601
+    },
+    {
+     "q": "Will P vs NP be resolved by Nov 20, 2027?",
+     "vol": 356167.4502176658,
+     "bettors": 459,
+     "closed": false,
+     "type": "BINARY",
+     "close": 1826668740000
+    },
+    {
+     "q": "🇫🇷FRA vs 🇪🇸ESP",
+     "vol": 370085.9900430649,
+     "bettors": 455,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1784062770480
+    },
+    {
+     "q": "Trump vs Biden Odds: Will Republicans lead in the Election Betting Odds party average on June 15th?",
+     "vol": 534252.6438052813,
+     "bettors": 441,
+     "closed": true,
+     "type": "BINARY",
+     "close": 1718434740000
+    },
+    {
+     "q": "New York Times vs. OpenAI: Will the NYT win the Copyright Lawsuit on any count?",
+     "vol": 39859.645921174524,
+     "bettors": 414,
+     "closed": false,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1798779540000
+    },
+    {
+     "q": "🏴󠁧󠁢󠁥󠁮󠁧󠁿ENG vs 🇦🇷ARG",
+     "vol": 441147.9003417566,
+     "bettors": 405,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1784149510524
+    },
+    {
+     "q": "🇺🇸USA vs 🇧🇪BEL",
+     "vol": 254329.04056086112,
+     "bettors": 373,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1783389671384
+    },
+    {
+     "q": "🇪🇸ESP vs 🇦🇷ARG",
+     "vol": 610416.0072789371,
+     "bettors": 341,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1784498540440
+    },
+    {
+     "q": "🇫🇷FRA vs 🇲🇦MAR",
+     "vol": 239046.2957016497,
+     "bettors": 310,
+     "closed": true,
+     "type": "MULTIPLE_CHOICE",
+     "close": 1783634463836
+    }
+   ]
+  },
+  "grup_soccer": {
+   "status": 200
+  },
+  "grup_football-soccer": {
+   "status": 404
+  },
+  "grup_premier-league": {
+   "status": 404
+  },
+  "grup_english-premier-league": {
+   "status": 200
+  }
+ },
+ "sxbet": {
+  "/sports": {
+   "status": 200,
+   "yanit": "{\"status\": \"success\", \"data\": [{\"sportId\": 1, \"label\": \"Basketball\"}, {\"sportId\": 2, \"label\": \"Hockey\"}, {\"sportId\": 3, \"label\": \"Baseball\"}, {\"sportId\": 4, \"label\": \"Golf\"}, {\"sportId\": 5, \"label\": \"Soccer\"}, {\"sportId\": 6, \"label\": \"Tennis\"}, {\"sportId\": 7, \"label\": \"Mixed Martial Arts\"}, {\"sportId\": 8, \"label\": \"Football\"}, {\"sportId\": 9, \"label\": \"E Sports\"}, {\"sportId\": 10, \"label\": \"Novelty Markets\"}, {\"sportId\": 11, \"label\": \"Rugby Union\"}, {\"sportId\": 12, \"label\": \"Racing\"}, {\"sportId\": 13, \"label\": \"Boxing\"}, {\"sportId\": 14, \"label\": \"Crypto\"}, {\"sportId\": 15, \"label\": \"Cricket\"}, {\"sportId\": 16, \"label\": \"Economics\"}, {\"sportId\": 17, \"label\": \"Politics\"}, {\"sportId\": 18, \"label\": \"Entertainment\"}, {\"sportId\": 19, \"label\": \"Medicinal\"}, {\"sportId\": 20, \"label\": \"Rugby League\"}, {\"sportId\": 21, \"label\": \"Olympics\"}, {\"sportId\": 22, \"label\": \"Athletics\"}, {\"sportId\": 23, \"label\": \"NFTs\"}, {\"sportId\": 24, \"label\": \"Horse Racing\"}, {\"sportId\": 25, \"label\": \"Daily Parlays\"}, {\"sportId\": 27, \"label\": \"Degen Crypto\"}, {\"sportId\": 28, \"label\": \"InplayLIVE\"}, {\"sportId\": 29, \"label\": \"Sailing\"}, {\"sportId\": 26, \"label\": \"AFL\"}, {\"sportId\": 30, \"label\": \"Darts\"}]}"
+  },
+  "/leagues/active": {
+   "status": 200,
+   "yanit": "{\"status\": \"success\", \"data\": [{\"leagueId\": 1114, \"label\": \"La Liga\", \"sportId\": 5, \"popularity\": 1457626.52902, \"eventsByType\": {\"1X2\": 10, \"game-lines\": 10}}, {\"leagueId\": 29, \"label\": \"English Premier League\", \"sportId\": 5, \"popularity\": 1352808.288486, \"eventsByType\": {\"1X2\": 10, \"game-lines\": 10, \"outright-winner\": 20}}, {\"leagueId\": 1113, \"label\": \"Serie A\", \"sportId\": 5, \"popularity\": 1148373.744933, \"eventsByType\": {\"1X2\": 10, \"game-lines\": 10}}, {\"leagueId\": 244, \"label\": \"German Bundesliga\", \"sportId\": 5, \"popularity\": 886077.848535, \"eventsByType\": {\"1X2\": 9, \"game-lines\": 9}, \"extra\": \"{ \\\"sidebarGroup\\\": \\\"Germany\\\" }\"}, {\"leagueId\": 1815, \"label\": \"Saudi Arabia Professional League\", \"sportId\": 5, \"popularity\": 492787.335743, \"eventsByType\": {\"1X2\": 4, \"game-lines\": 4}, \"extra\": \"{ \\\"sidebarGroup\\\": \\\"Saudi Arabia\\\" }\"}, {\"leagueId\": 1313, \"label\": \"The Championship\", \"sportId\": 5, \"popularity\": 445467.964411, \"eventsByType\": {\"1X2\": 12, \"game-lines\": 12}}, {\"leagueId\": 1574, \"label\": \"Copa Del Rey\", \"sportId\": 5, \"popularity\": 401697.791453, \"eventsByType\": {\"1X2\": 4, \"game-lines\": 4}, \"extra\": \"\"}, {\"leagueId\": 1318, \"label\": \"EFL Cup\", \"sportId\": 5, \"popularity\": 282803.403419, \"eventsByType\": {\"1X2\": 1, \"game-lines\": 1}}, {\"leagueId\": 1331, \"label\": \"Super Lig\", \"sportId\": 5, \"popularity\": 266908.274565, \"eventsByType\": {\"1X2\": 9, \"game-lines\": 9}, \"extra\": \"\"}, {\"leagueId\": 1234, \"label\": \"Japan J-League\", \"sportId\": 5, \"popularity\": 262902.900099, \"eventsBy"
+  },
+  "/markets/active": {
+   "status": 200,
+   "yanit": "{\"status\": \"success\", \"data\": {\"markets\": [{\"status\": \"ACTIVE\", \"marketHash\": \"0xda6b72f6850f0913618144a418700d1f3526a1c6fe34a61599db588eae6ccc6d\", \"outcomeOneName\": \"USM Alger -1.5\", \"outcomeTwoName\": \"CS Sfaxien +1.5\", \"outcomeVoidName\": \"NO_GAME_OR_EVEN\", \"teamOneName\": \"USM Alger\", \"teamTwoName\": \"CS Sfaxien\", \"type\": 3, \"gameTime\": 1797793200, \"line\": -1.5, \"sportXeventId\": \"L21175178\", \"liveEnabled\": false, \"sportLabel\": \"Soccer\", \"sportId\": 5, \"tradingModes\": [\"CLOB\"], \"leagueId\": 1859, \"leagueLabel\": \"CAF Confederations Cup\", \"group1\": \"CAF Confederations Cup\", \"chainVersion\": \"SXR\", \"isQuarterLineMarket\": false, \"hasVolume\": false, \"binaryOnly\": false, \"participantOneId\": 208217, \"participantTwoId\": 254260, \"mainLine\": false, \"__type\": \"Market\"}, {\"status\": \"ACTIVE\", \"marketHash\": \"0xcfa9f050e6d4bd032b9ca23f885d0700abe81c8e7d21bb5360a67af72f86800b\", \"outcomeOneName\": \"USM Alger -1\", \"outcomeTwoName\": \"CS Sfaxien +1\", \"outcomeVoidName\": \"NO_GAME_OR_EVEN\", \"teamOneName\": \"USM Alger\", \"teamTwoName\": \"CS Sfaxien\", \"type\": 3, \"gameTime\": 1797793200, \"line\": -1, \"sportXeventId\": \"L21175178\", \"liveEnabled\": false, \"sportLabel\": \"Soccer\", \"sportId\": 5, \"tradingModes\": [\"CLOB\"], \"leagueId\": 1859, \"leagueLabel\": \"CAF Confederations Cup\", \"group1\": \"CAF Confederations Cup\", \"chainVersion\": \"SXR\", \"isQuarterLineMarket\": false, \"hasVolume\": false, \"binaryOnly\": false, \"participantOneId\": 208217, \"participantTwoId\": 254260, \"mainLine\": true, \"__type\": \"Market\"}, {\"status\": \"ACTIVE"
+  },
+  "/trades": {
+   "status": 404,
+   "yanit": "{\"message\": \"Not Found\", \"statusCode\": 404}"
+  },
+  "/summary/sport": {
+   "status": 404,
+   "yanit": "{\"message\": \"Cannot GET /summary/sport\", \"error\": \"Not Found\", \"statusCode\": 404}"
+  },
+  "futbol_market_sayisi": 100,
+  "ligler": [
+   "CAF Confederations Cup",
+   "UEFA Champions League Winner"
+  ],
+  "emir_ornek": "{\"message\": \"OrderBook V2 is no longer supported\", \"error\": \"Bad Request\", \"statusCode\": 400}"
+ },
+ "kalshi": {
+  "status": 200,
+  "spor_seri": 4474,
+  "futbol": [
+   [
+    "KXLALIGACORNERS",
+    "Total Corners"
+   ],
+   [
+    "KXSERIEATOTAL",
+    "Serie A Total"
+   ],
+   [
+    "KXINTERCUP1HTOTAL",
+    "FIFA Intercontinental Cup 1st Half Total"
+   ],
+   [
+    "KXINTLFRIENDLYFGW",
+    "First Goal Win"
+   ],
+   [
+    "KXINTERCUP1HBTTS",
+    "FIFA Intercontinental Cup 1st Half BTTS"
+   ],
+   [
+    "KXMLSTOTAL",
+    "MLS Total"
+   ],
+   [
+    "KXWCGOALSALLOWED",
+    "World Cup Goals Allowed"
+   ],
+   [
+    "KXBRASILEIROCTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXUEFAGAME",
+    "UEFA Soccer Games"
+   ],
+   [
+    "KXUEL16RSOFCM",
+    "Europa League round of 16 - RSO FCM"
+   ],
+   [
+    "KXKXNCAAFTOPCFPPOLL",
+    "College Football CFP Poll"
+   ],
+   [
+    "KXUCLBOTTOM",
+    "UCL League Phase Bottom of Table"
+   ],
+   [
+    "KXDFBPOKALFTTS",
+    "First Team to Score"
+   ],
+   [
+    "KXNCAAF1HFT",
+    "College Football 1st Half Fulltime Result"
+   ],
+   [
+    "KXWCREGIONKO",
+    "World Cup Region Teams to Reach Knockout Stage"
+   ],
+   [
+    "KXFACUP2HSPREAD",
+    "2nd Half Spread"
+   ],
+   [
+    "KXKLEAGUE1H",
+    "1st Half Winner"
+   ],
+   [
+    "KXNFL4DCONV",
+    "Pro Football 4th Down Conversions"
+   ],
+   [
+    "KXBRASILEIRO",
+    "Brasileiro Winner"
+   ],
+   [
+    "KXNFLEXACTWINSSEA",
+    "Pro football exact wins Seattle"
+   ],
+   [
+    "KXWCCAREERGOALS",
+    "World Cup Career Goals"
+   ],
+   [
+    "KXCONMEBOLLIB",
+    "CONMEBOL Libertadores"
+   ],
+   [
+    "KXMLSGOAL",
+    "Goalscorer"
+   ],
+   [
+    "KXTACAPORT",
+    "Taca de Portugal Winner"
+   ],
+   [
+    "KXHUNNB1ADVANCE",
+    "To Advance"
+   ],
+   [
+    "KXNCAAFAAC",
+    "American Athletic Conference Champion"
+   ],
+   [
+    "KXWCSCOREET",
+    "Correct Score after Extra Time"
+   ],
+   [
+    "KXENGCS1H",
+    "1st Half Winner"
+   ],
+   [
+    "KXFINYLSPREAD",
+    "Spread"
+   ],
+   [
+    "KXBRASILEIROC1HSPREAD",
+    "1st Half Spread"
+   ],
+   [
+    "KXNCAAMBBIGEASTQUAL",
+    "Men's College Basketball Big East Championship Qualifiers"
+   ],
+   [
+    "KXUSLTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXFROCUPGAME",
+    "Faroe Islands Cup Game"
+   ],
+   [
+    "KXLALIGAADVANCE",
+    "To Advance"
+   ],
+   [
+    "KXLIGAMXBTTS",
+    "Liga MX BTTS"
+   ],
+   [
+    "KXUECLTEAMTOTAL",
+    "Team Total"
+   ],
+   [
+    "KXUEL",
+    "Europa Leauge champion"
+   ],
+   [
+    "KXUSLSLWBTTS",
+    "BTTS"
+   ],
+   [
+    "KXEFLCHAMPIONSHIP",
+    "EFL Championship League Winner"
+   ],
+   [
+    "KXNWSLTOTAL",
+    "NWSL Total"
+   ],
+   [
+    "KXCONMEBOLLIBBTTS",
+    "BTTS"
+   ],
+   [
+    "KXSERIEATEAMTOTAL",
+    "Team Total"
+   ],
+   [
+    "KXSERIEBTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXCOLLEGEGAMEDAY",
+    "College GameDay Location"
+   ],
+   [
+    "KXNCAAFTEAMRSHTD",
+    "College Football Team Rushing Touchdowns"
+   ],
+   [
+    "KXTTELITEMATCH",
+    "TT Elite Series Match"
+   ],
+   [
+    "KXSERIEAFTTS",
+    "First Team to Score"
+   ],
+   [
+    "KXF1EXACTFINISH",
+    "F1 Driver Championship Exact Finish"
+   ],
+   [
+    "KXNCAAFTEAMFG",
+    "College Football Team Total Field Goals"
+   ],
+   [
+    "KXESPSUPERCUPTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXLEAGUESCUPTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXSAUDIPL1H",
+    "1st Half Winner"
+   ],
+   [
+    "KXSUPERLIGBTTS",
+    "BTTS"
+   ],
+   [
+    "KXWCTOTAL",
+    "World Cup Total"
+   ],
+   [
+    "KXNFLSBMVP",
+    "Pro Football Championship MVP"
+   ],
+   [
+    "KXFIFASPREAD",
+    "Fifa Spread"
+   ],
+   [
+    "KXCOUPEDEFRANCEBTTS",
+    "BTTS"
+   ],
+   [
+    "KXNCAAFBIGTENREGTOP",
+    "College Football Big Ten Regular Season Top Finishers"
+   ],
+   [
+    "KXTHISISMORETHAN17LETTERS",
+    "test"
+   ],
+   [
+    "KXNFLDROTY",
+    "AP Pro Football Defensive Rookie of the Year"
+   ],
+   [
+    "KXAFCONSPREAD",
+    "Spread"
+   ],
+   [
+    "KXWCHOSTKO",
+    "World Cup All Host Nations to Reach Knockout Round"
+   ],
+   [
+    "KXNFLENDSTREAK",
+    "When will team end streak"
+   ],
+   [
+    "KXNFLTEAMTO",
+    "Pro Football Forced Turnovers"
+   ],
+   [
+    "KXAFCACTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXEREDIVISIEADVANCE",
+    "To Advance"
+   ],
+   [
+    "KXEFLCUPMOF",
+    "Method of Finish"
+   ],
+   [
+    "KXROML1GAME",
+    "Romanian Liga I Game"
+   ],
+   [
+    "KXMLBAL",
+    "MLB American League Championship"
+   ],
+   [
+    "KXCITYCHAMPS",
+    "City Major Sports Championships"
+   ],
+   [
+    "KXWCWINMARGIN",
+    "World Cup Winning Margin"
+   ],
+   [
+    "KXARGCUPTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXLALIGAGOAL",
+    "Goalscorer"
+   ],
+   [
+    "KXUCLRO4",
+    "UCL Advance to Round of 4"
+   ],
+   [
+    "KXFINALISSIMABTTS",
+    "BTTS"
+   ],
+   [
+    "KXNFLLADDERREC",
+    "Receptions Ladder"
+   ],
+   [
+    "KXURYPDADVANCE",
+    "To Advance"
+   ],
+   [
+    "KXFIFAWSPREAD",
+    "Spread"
+   ],
+   [
+    "KXCOPPAITALIA1HBTTS",
+    "1st Half BTTS"
+   ],
+   [
+    "KXNFLAFCCHAMP",
+    "American Football Conference Champion"
+   ],
+   [
+    "KXEFLL2GAME",
+    "EFL League Two Game"
+   ],
+   [
+    "KXNFLTEAM1STDOWNS",
+    "Pro Football Team 1st Downs"
+   ],
+   [
+    "KXINTLFRIENDLY1HSPREAD",
+    "1st Half Spread"
+   ],
+   [
+    "KXDIMAYORSPREAD",
+    "Spread"
+   ],
+   [
+    "KXNFLWINS-BAL",
+    "Pro football wins Baltimore"
+   ],
+   [
+    "KXFINALISSIMATEAMTOTAL",
+    "Team Total"
+   ],
+   [
+    "KXENGCSTCORNERS",
+    "Team Corners"
+   ],
+   [
+    "KXLIGUE1TOTAL",
+    "Ligue 1 Total"
+   ],
+   [
+    "KXSORONDO",
+    "Rajon Rondo Summer Olympics Flag Football"
+   ],
+   [
+    "KXNFLLASTPICKPOS",
+    "NFL Last Pick of the Draft Position"
+   ],
+   [
+    "KXBRASILEIROB1HTOTAL",
+    "1st Half Total"
+   ],
+   [
+    "KXLEADERNFLSACKS",
+    "NFL Sacks Leader"
+   ],
+   [
+    "KXWCOLIMPICO",
+    "World Cup Olimpico Goal"
+   ],
+   [
+    "KXSWISSLEAGUEGAME",
+    "Swiss Super League Game"
+   ],
+   [
+    "KXALEAGUEWSPREAD",
+    "Spread"
+   ],
+   [
+    "KXNBASERIESROADWINS",
+    "Pro Basketball Series Total Road Wins"
+   ],
+   [
+    "KXCHNL1BTTS",
+    "BTTS"
+   ],
+   [
+    "KXMLBSERIES",
+    "Pro Baseball Series Winner"
+   ],
+   [
+    "KXITASUPERCUPTEAMTOTAL",
+    "Team Total"
+   ],
+   [
+    "KXBOTOLAADVANCE",
+    "Advance"
+   ],
+   [
+    "KXNFLMOSTRSHYDS",
+    "Pro Football Most Rushing Yards"
+   ],
+   [
+    "KXNBASERIESSPREAD",
+    "NBA Series Game Spread"
+   ],
+   [
+    "KXLIGUE1BTTS",
+    "Ligue 1 BTTS"
+   ],
+   [
+    "KXJLEAGUE1HSPREAD",
+    "1st Half Spread"
+   ],
+   [
+    "KXUFASEMI",
+    "Ultimate Frisbee Association Championship Qualifiers"
+   ],
+   [
+    "KXCOACHOUTNCAAFB",
+    "NCAAFB Coaches Out"
+   ],
+   [
+    "KXNFLFFPTSLADDER",
+    "Fantasy Ladder"
+   ],
+   [
+    "KXNCAAFTEAMTOTAL",
+    "College Football Team Total Points"
+   ],
+   [
+    "KXELITESERIENADVANCE",
+    "To Advance"
+   ],
+   [
+    "KXWNBASERIESSPREAD",
+    "WNBA Series Game Spread"
+   ],
+   [
+    "KXUCL1H",
+    "Champions League First Hal Winner"
+   ],
+   [
+    "KXNFLROLE",
+    "Pro Football Role at Event"
+   ],
+   [
+    "KXBUNDESLIGA1HBTTS",
+    "1st Half BTTS"
+   ],
+   [
+    "KXEFLCUPGAME",
+    "EFL Cup Game"
+   ],
+   [
+    "KXNFLWINS-ATL",
+    "Pro football wins Atlanta"
+   ],
+   [
+    "KXNCAAFSBELTQUAL",
+    "College Football Sun Belt Championship Qualifiers"
+   ],
+   [
+    "KXWCBESTHOST",
+    "World Cup Best Performing Host Nation"
+   ],
+   [
+    "KXWDBBLGAME",
+    "Women's Bundesliga Basketball Game"
+   ],
+   [
+    "KXRANKLISTFFTE",
+    "TOP FANTASY FOOTBALL TE"
+   ],
+   [
+    "KXNFL1QTOTAL",
+    "Pro Football 1st Quarter Total"
+   ],
+   [
+    "KXSUPERETTANTOTAL",
+    "Total"
+   ],
+   [
+    "KXNFLTEAMDPTS",
+    "Who will allow the least/most points this season"
+   ],
+   [
+    "KXMLSCORNERS",
+    "Total Corners"
+   ],
+   [
+    "KXUEFASC1HSCORE",
+    "World Cup 1st Half Score"
+   ],
+   [
+    "KXCLUBWCBTTS",
+    "BTTS"
+   ],
+   [
+    "KXLIGUE1TOP",
+    "Ligue 1 Top Finishers"
+   ],
+   [
+    "KXNFLDRAFTEDGE",
+    "Pro Football Edge Drafted"
+   ],
+   [
+    "KXNFLGAMETO",
+    "Pro Football Turnovers"
+   ],
+   [
+    "KXNFLSPREAD",
+    "Pro Football Spread"
+   ],
+   [
+    "KXLIGAPORTUGAL",
+    "Liga Portugal Winner"
+   ],
+   [
+    "KXAPFDDH",
+    "APF Division de Honor"
+   ],
+   [
+    "KXLIGAPORTUGAL1HBTTS",
+    "1st Half BTTS"
+   ],
+   [
+    "KXMANCITYBAN",
+    "Manchester City transfer ban"
+   ],
+   [
+    "KXSERIEABTTS",
+    "Serie A BTTS"
+   ],
+   [
+    "KXCOLCUPTOTAL",
+    "Point Total"
+   ],
+   [
+    "KXJOINMBAPPE",
+    "Kylian Mbappe next team"
+   ],
+   [
+    "KXCLUBCHANGEMBAPPE",
+    "Club Change Mbappe"
+   ],
+   [
+    "KXJOINNEYMARMIAMI",
+    "Inter Miami Neymar"
+   ],
+   [
+    "KXNFL1HTD",
+    "1st Half Touchdown"
+   ],
+   [
+    "KXCLUBWCMOV",
+    "Method of Victory"
+   ],
+   [
+    "KXESPSUPERCUP1H",
+    "1st Half Winner"
+   ],
+   [
+    "KXDFBPOKALTEAMTOTAL",
+    "Team Total"
+   ],
+   [
+    "KXSVNCUPGAME",
+    "Slovenian Cup Game"
+   ],
+   [
+    "KXFRASUPERCUPSPREAD",
+    "Spread"
+   ],
+   [
+    "KXALEAGUETOTAL",
+    "Australia A League Total"
+   ],
+   [
+    "KXBUNDESLIGAWGAME",
+    "German Women's Bundesliga Game"
+   ],
+   [
+    "KXCPL",
+    "Caribbean Premier League Champion"
+   ],
+   [
+    "KXAFCACGAME",
+    "AFC Asia Cup Game"
+   ],
+   [
+    "KXCOPPAITALIASPREAD",
+    "Copa Italia Spread"
+   ],
+   [
+    "KXUCL2HBTTS",
+    "2nd Half BTTS"
+   ]
+  ]
+ }
+}
