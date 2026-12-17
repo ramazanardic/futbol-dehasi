@@ -1,6 +1,132 @@
 {
-  "fetched_at": "2026-12-16T19:29:47.578439+00:00",
+  "fetched_at": "2026-12-17T01:48:34.559887+00:00",
   "matches": [
+    {
+      "event_id": "401879203",
+      "league": "eng.1",
+      "name": "Newcastle United at Brentford",
+      "kickoff": "2026-12-19T12:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401878740",
+      "league": "eng.1",
+      "name": "Coventry City at AFC Bournemouth",
+      "kickoff": "2026-12-19T15:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401879201",
+      "league": "eng.1",
+      "name": "Fulham at Leeds United",
+      "kickoff": "2026-12-19T15:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401879199",
+      "league": "eng.1",
+      "name": "Hull City at Manchester City",
+      "kickoff": "2026-12-19T15:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401879200",
+      "league": "eng.1",
+      "name": "Tottenham Hotspur at Liverpool",
+      "kickoff": "2026-12-19T17:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401882758",
+      "league": "esp.1",
+      "name": "Racing Santander at Sevilla",
+      "kickoff": "2026-12-19T13:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401882757",
+      "league": "esp.1",
+      "name": "Espanyol at Valencia",
+      "kickoff": "2026-12-19T15:15Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401882760",
+      "league": "esp.1",
+      "name": "Villarreal at Osasuna",
+      "kickoff": "2026-12-19T17:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401882762",
+      "league": "esp.1",
+      "name": "Real Sociedad at Barcelona",
+      "kickoff": "2026-12-19T20:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
     {
       "event_id": "401875016",
       "league": "ita.1",
@@ -30,10 +156,122 @@
       }
     },
     {
+      "event_id": "401874973",
+      "league": "ita.1",
+      "name": "Parma at Sassuolo",
+      "kickoff": "2026-12-19T14:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401875044",
+      "league": "ita.1",
+      "name": "Como at AC Milan",
+      "kickoff": "2026-12-19T17:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401874813",
+      "league": "ita.1",
+      "name": "Juventus at AS Roma",
+      "kickoff": "2026-12-19T19:45Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
       "event_id": "401884700",
       "league": "ger.1",
       "name": "Werder Bremen at Bayern Munich",
       "kickoff": "2026-12-18T19:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401884698",
+      "league": "ger.1",
+      "name": "Eintracht Frankfurt at Bayer Leverkusen",
+      "kickoff": "2026-12-19T14:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401884696",
+      "league": "ger.1",
+      "name": "SC Paderborn 07 at FC Augsburg",
+      "kickoff": "2026-12-19T14:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401884695",
+      "league": "ger.1",
+      "name": "FC Cologne at Mainz",
+      "kickoff": "2026-12-19T14:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401884692",
+      "league": "ger.1",
+      "name": "Hamburg SV at SV Elversberg",
+      "kickoff": "2026-12-19T14:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401884699",
+      "league": "ger.1",
+      "name": "Borussia Dortmund at RB Leipzig",
+      "kickoff": "2026-12-19T17:30Z",
       "referee": null,
       "injuries": {},
       "signals": {
@@ -72,10 +310,122 @@
       }
     },
     {
+      "event_id": "401888217",
+      "league": "tur.1",
+      "name": "Eyupspor at Konyaspor",
+      "kickoff": "2026-12-19T10:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401888218",
+      "league": "tur.1",
+      "name": "Erzurum BB at Istanbul Basaksehir",
+      "kickoff": "2026-12-19T13:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401888216",
+      "league": "tur.1",
+      "name": "Alanyaspor at Galatasaray",
+      "kickoff": "2026-12-19T16:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
       "event_id": "401875503",
       "league": "ned.1",
       "name": "Willem II at Telstar",
       "kickoff": "2026-12-18T19:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401875511",
+      "league": "ned.1",
+      "name": "AZ Alkmaar at Excelsior",
+      "kickoff": "2026-12-19T15:30Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401875508",
+      "league": "ned.1",
+      "name": "Sparta Rotterdam at Fortuna Sittard",
+      "kickoff": "2026-12-19T17:45Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401875510",
+      "league": "ned.1",
+      "name": "Heerenveen at FC Utrecht",
+      "kickoff": "2026-12-19T20:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401885366",
+      "league": "por.1",
+      "name": "Gil Vicente at Alverca",
+      "kickoff": "2026-12-19T18:00Z",
+      "referee": null,
+      "injuries": {},
+      "signals": {
+        "card_signal": "VERI_YOK",
+        "ref_avg_cards": null,
+        "injury_signal": "NORMAL",
+        "max_team_absences": 0
+      }
+    },
+    {
+      "event_id": "401885364",
+      "league": "por.1",
+      "name": "Casa Pia at Arouca",
+      "kickoff": "2026-12-19T20:30Z",
       "referee": null,
       "injuries": {},
       "signals": {

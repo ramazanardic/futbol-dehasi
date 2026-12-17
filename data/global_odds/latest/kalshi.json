@@ -1,21 +1,7 @@
 {
-  "fetched_at": "2026-12-16T19:29:48.143736+00:00",
-  "kalshi_soccer_count": 1,
+  "fetched_at": "2026-12-17T01:48:35.532737+00:00",
+  "kalshi_soccer_count": 0,
   "confirmed_count": 0,
-  "markets": [
-    {
-      "source": "kalshi",
-      "ticker": "KXMVECROSSCATEGORY-S202636KOAHPKONFWZQH5-LMGHGYLZC",
-      "event_ticker": "KXMVECROSSCATEGORY-S202636KOAHPKONFWZQH5",
-      "title": "yes Enppi,yes El Mahallah,yes Dallas,yes Houston,yes Detroit,yes Oklahoma City,yes Toronto,yes Boston,yes Brandin Podziemski: 10+,yes Pascal Siakam: 15+,no Charlotte wins by over 19.5 points,yes Alabama,yes UCF,yes Texas,yes West Virginia,yes Georgetown,yes UCLA,yes USC,yes Colorado,yes Anaheim,no Over 9.5 goals scored,no Over 9.5 goals scored,no Over 9.5 goals scored",
-      "yes_bid": 0.0034,
-      "yes_ask": 1.0,
-      "prob": 0.5017,
-      "spread": 0.9966,
-      "volume": 0.0,
-      "close_time": "2026-12-19T03:00:00Z",
-      "kickoff_utc": null
-    }
-  ],
+  "markets": [],
   "cross_confirmed": []
 }
