@@ -730,8 +730,12 @@ def build_local_elo_from_archive(
     since_date: str | None = None,
     min_matches: int = 12,
     output_path: Path | None = None,
+    start_ratings: Mapping[str, float] | None = None,
 ) -> dict[str, float]:
     """Compute cross-league club Elo ratings from local ``data/arsiv/maclar.csv.gz``.
+
+    ``start_ratings`` seeds clubs before the first archive match (``load_elo_start_ratings``: the 2020-01-01 ratings
+    computed from the pre-cut archive, scripts/elo_baslangic_2020.py); unseeded clubs start at 1500.
 
     By default every dated result in the archive is used (it starts in 2020). Starting in 2023-07 left clubs only
     a season or two to move away from 1500: on the same 75,374 matches from 2025 on, the full history lowers the
@@ -761,7 +765,7 @@ def build_local_elo_from_archive(
             rows.append((d, str(row.get("yarisma") or ""), hk, ak, hg, ag))
 
     rows = _drop_cross_source_duplicates(rows)
-    elo: dict[str, float] = {}
+    elo: dict[str, float] = {str(k): float(v) for k, v in (start_ratings or {}).items()}
     counts: dict[str, int] = {}
     for _, comp, hk, ak, hg, ag in rows:
         _elo_step(elo, comp, hk, ak, hg, ag)
@@ -776,11 +780,27 @@ def build_local_elo_from_archive(
             "since_date": since_date or (rows[0][0] if rows else None),
             "through_date": rows[-1][0] if rows else since_date,
             "matches_processed": len(rows),
+            **({"start_ratings": len(start_ratings)} if start_ratings else {}),
             "clubs": len(filtered),
             "ratings": dict(sorted(filtered.items(), key=lambda kv: kv[1], reverse=True)),
         }
         output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     return filtered
+
+
+def load_elo_start_ratings(path: Path | None = None) -> dict[str, float]:
+    """2020-01-01 club Elo seeds (``data/elo_baslangic_2020.json``): ratings only, no pre-2020 match rows.
+
+    Seeding the local Elo with them lowers the pre-match expected-score Brier on 2025+ archive matches by about
+    0.0004 against starting every club at 1500 (scripts/elo_baslangic_2020.py olc)."""
+    fp = path if path is not None else Path(__file__).resolve().parents[3] / "data" / "elo_baslangic_2020.json"
+    try:
+        ratings = json.loads(fp.read_text(encoding="utf-8")).get("ratings")
+    except (OSError, ValueError, AttributeError):
+        return {}
+    if not isinstance(ratings, dict):
+        return {}
+    return {str(k): float(v) for k, v in ratings.items() if isinstance(v, (int, float))}
 
 
 def fetch_clubelo_ratings(
