@@ -21,6 +21,22 @@ HTFT_OUTCOMES: tuple[str, ...] = (
 
 
 
+def _fold_tail(mat: np.ndarray, n: int) -> np.ndarray:
+    """Moves the mass beyond ``n - 1`` goals onto the ``n - 1`` row / column instead of dropping it.
+
+    The Yarı Motoru table is 0..10 goals and used to cut a bigger full-time grid there and rescale the rest,
+    which moved the cut mass onto every other score: for 4.0 v 0.5 goals the omni 4.5 Üst came out 0.15 pp
+    under its own input grid. Folding keeps 1X2 and every goal line up to 9.5 exactly (only a score with both
+    sides above 10, ~1e-12, changes result)."""
+    if mat.shape[0] <= n and mat.shape[1] <= n:
+        return mat
+    rows = np.minimum(np.arange(mat.shape[0]), n - 1)
+    cols = np.minimum(np.arange(mat.shape[1]), n - 1)
+    out = np.zeros((n, n))
+    np.add.at(out, (rows[:, None], cols[None, :]), mat)
+    return out
+
+
 def _safe_fair_odds(prob: float) -> float:
     return round(float(1.0 / prob), 2) if prob > 1e-6 else 9999.0
 
@@ -95,8 +111,8 @@ def compute_omni_markets(
     half-time scores, shrunk to the binomial split, tilted to the recent and league first-half share), so İY/MS,
     half scores and half BTTS here are the same numbers the panel, the daily report and the Kapanış bridge show.
     (Until Dec 2026 this module had its own hand-set game-state multipliers that inflated 1/2 by ~15 %.)
-    In strict mode a full-time matrix whose mass beyond 10 goals exceeds the residual limit raises
-    MarketConstraintError instead of being truncated.
+    Mass beyond 10 goals is folded onto the 10-goal row / column. In strict mode a full-time matrix whose mass
+    beyond 10 goals exceeds the residual limit raises MarketConstraintError instead.
     """
     from quantfoot.models import yari_motoru as ym
 
@@ -127,7 +143,7 @@ def compute_omni_markets(
 
     # 2. Joint J[h1, a1, h2, a2] from the single Yarı Motoru table; its FT margin is mat_ft itself.
     prm = ym.load_params()
-    joint = ym.half_joint(mat_ft, division=ym.resolve_division(league, prm), params=prm)
+    joint = ym.half_joint(_fold_tail(mat_ft, ym.N), division=ym.resolve_division(league, prm), params=prm)
 
     if not np.isfinite(joint).all() or joint.sum() <= 0:
         raise MarketConstraintError("Joint projection does not have finite positive mass.")
