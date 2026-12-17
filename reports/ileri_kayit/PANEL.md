@@ -2,8 +2,8 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T18:30:25+00:00.
-Maç öncesi tahmin 817, doğrulanmış sonuç 742.
+Son kayıt turu (UTC) 2026-12-17T19:00:43+00:00.
+Maç öncesi tahmin 817, doğrulanmış sonuç 743.
 
 ## Aynı karar penceresinde 1X2 kör testi
 
@@ -40,10 +40,11 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-18 | Xelajú MC – Municipal | 2.5 Üst | 2.02 | 2.14 | +5.94% |
-| 2026-12-18 | Xelajú MC – Municipal | 2.5 Alt | 1.33 | 1.29 | -3.01% |
-| 2026-12-18 | Xelajú MC – Municipal | 2Y X | 2.01 | 1.97 | -1.99% |
-| 2026-12-18 | Xelajú MC – Municipal | İY Tek | 1.86 | 1.89 | +1.61% |
-| 2026-12-18 | Xelajú MC – Municipal | 2Y 2 | 3.32 | 3.37 | +1.51% |
-| 2026-12-18 | Xelajú MC – Municipal | 2Y 1 | 2.23 | 2.25 | +0.90% |
-| 2026-12-18 | Xelajú MC – Municipal | İY Çift | 1.41 | 1.40 | -0.71% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y 2 | 3.32 | 3.44 | +3.61% |
+| 2026-12-18 | Xelajú MC – Municipal | MS 1 | 1.84 | 1.78 | -3.26% |
+| 2026-12-18 | Xelajú MC – Municipal | MS 2 | 3.15 | 3.24 | +2.86% |
+| 2026-12-18 | Xelajú MC – Municipal | MS X | 2.58 | 2.65 | +2.71% |
+| 2026-12-18 | Xelajú MC – Municipal | 2Y 1 | 2.23 | 2.18 | -2.24% |
+| 2026-12-18 | Xelajú MC – Municipal | 2.5 Üst | 2.02 | 2.06 | +1.98% |
+| 2026-12-18 | Xelajú MC – Municipal | 2.5 Alt | 1.33 | 1.31 | -1.50% |
+| 2026-12-18 | Xelajú MC – Municipal | İY Tek | 1.86 | 1.87 | +0.54% |
