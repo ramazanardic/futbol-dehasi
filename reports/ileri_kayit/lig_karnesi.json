@@ -3,18 +3,6 @@
  "kural": "kapanışlı değer seçimi ≥ 50 ve ortalama CLV'nin %95 üst sınırı < 0 ise lig dışlanır",
  "ligler": [
   {
-   "clv": -0.27802,
-   "clv_ci": null,
-   "clv_n": 1,
-   "dislandi": false,
-   "kar": 0,
-   "lig": "UEFA Konferans Ligi",
-   "roi": null,
-   "secim": 1,
-   "sonuclanan": 0,
-   "tutan": 0
-  },
-  {
    "clv": -0.29497,
    "clv_ci": null,
    "clv_n": 1,
@@ -25,6 +13,18 @@
    "secim": 3,
    "sonuclanan": 3,
    "tutan": 1
+  },
+  {
+   "clv": -0.30092,
+   "clv_ci": null,
+   "clv_n": 1,
+   "dislandi": false,
+   "kar": 0,
+   "lig": "UEFA Konferans Ligi",
+   "roi": null,
+   "secim": 1,
+   "sonuclanan": 0,
+   "tutan": 0
   },
   {
    "clv": null,
