@@ -13,15 +13,37 @@ Families 1-14 and the goal part of 20 come from the coherent joint goal tensor
 
 from __future__ import annotations
 
+import math
 from typing import Any, Mapping
 
 import numpy as np
 
-from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution, league_baseline
+from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution, corner_joint_pmf, league_baseline
 from quantfoot.markets.goal_markets import price_asian_markets, price_goal_markets
 from quantfoot.markets.goal_timing import GoalTimingModel
 from quantfoot.markets.omni_markets import OmniMarketBundle, compute_omni_markets
 from quantfoot.markets.player_markets import PlayerProfile, price_player_markets
+
+
+def _complete_calibrated(mkts: dict[str, float], calibrated: Mapping[str, float]) -> None:
+    """Kalibre modelin verdiği seçeneğin tümleyenlerini aynı olasılıktan türet (denetim K5).
+
+    Kalibre model yalnız bazı seçenekleri veriyor; geri kalanı başka dağılımdan kalırsa Alt+Üst 1 etmez ve aynı
+    maçta hem Alt hem Üst değerli görünebilir. Alt = 1 − Üst, eşitlik = 1 − ev − dep, ±0,5 handikap = taraf
+    olasılığı.
+    """
+    given = {k: float(v) for k, v in calibrated.items() if isinstance(v, (int, float)) and not k.startswith("Beklenen")}
+    for k, v in given.items():
+        if k.endswith(" Üst") and k in mkts:
+            alt = k.removesuffix("Üst") + "Alt"
+            if alt in mkts:
+                mkts[alt] = 1.0 - mkts[k]
+    if "Korner 1" in given and "Korner 2" in given and "Korner 1" in mkts:
+        p1, p2 = mkts["Korner 1"], mkts["Korner 2"]
+        mkts.pop("Korner X", None)  # kitapta eşitlik "Korner 0"
+        derived = {"Korner 0": max(0.0, 1.0 - p1 - p2), "Korner Hnd Ev -0.5": p1, "Korner Hnd Dep -0.5": p2,
+                   "Korner Hnd Ev +0.5": 1.0 - p2, "Korner Hnd Dep +0.5": 1.0 - p1}
+        mkts.update({k: v for k, v in derived.items() if k in mkts})
 
 
 def _assemble_book(
@@ -40,18 +62,29 @@ def _assemble_book(
     t_mk = timing.markets()
 
     base = league_baseline(division)
+    cal = {k: float(v) for k, v in (calibrated_corner_card or {}).items()
+           if isinstance(v, (int, float)) and math.isfinite(float(v))}
+    total_var, team_var = base[2], base[3]
     if corners is not None:
         c_h, c_a = corners
-    elif calibrated_corner_card and calibrated_corner_card.get("Beklenen korner") is not None:
-        tot_c = float(calibrated_corner_card["Beklenen korner"])
+    elif "Beklenen ev korner" in cal and "Beklenen dep korner" in cal:
+        # kalibre modelin kendi ev/dep beklentisi ve yayılımı: ezilmeyen seçenekler (handikap, tek/çift, İY,
+        # kombine) ezilen Üst/Alt ile aynı dağılımdan gelsin (denetim K5)
+        c_h, c_a = cal["Beklenen ev korner"], cal["Beklenen dep korner"]
+        total_var = cal.get("Beklenen korner yayılımı", total_var)
+        team_var = cal.get("Beklenen takım korner yayılımı", team_var)
+    elif cal.get("Beklenen korner") is not None:
+        tot_c = cal["Beklenen korner"]
         share_h = base[0] / max(1e-6, base[0] + base[1])
         c_h, c_a = tot_c * share_h, tot_c * (1.0 - share_h)
     else:
         c_h, c_a = base[0], base[1]
-    corner_dist = CornerDistribution.from_expectations(c_h, c_a, division)
+    corner_dist = CornerDistribution(corner_joint_pmf(c_h, c_a, total_var, team_var))
 
     if yellows is not None:
         y_h, y_a = yellows
+    elif "Beklenen ev kart" in cal and "Beklenen dep kart" in cal:
+        y_h, y_a = cal["Beklenen ev kart"], cal["Beklenen dep kart"]
     elif calibrated_corner_card and calibrated_corner_card.get("Beklenen kart") is not None:
         tot_y = float(calibrated_corner_card["Beklenen kart"])
         share_y = base[4] / max(1e-6, base[4] + base[5])
@@ -72,6 +105,8 @@ def _assemble_book(
                 corner_mkts[k] = float(v)
             elif k.startswith(("Kart", "Ev Kart", "Dep Kart")):
                 card_mkts[k] = float(v)
+        _complete_calibrated(corner_mkts, calibrated_corner_card)
+        _complete_calibrated(card_mkts, calibrated_corner_card)
 
     first_half = {k: v for k, v in goals["İlk Yarı"].items()}
     book: dict[str, Any] = {

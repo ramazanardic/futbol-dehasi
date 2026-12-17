@@ -163,7 +163,12 @@ class KornerKartModel:
         tot = _nb_pmf(mu["hc"] + mu["ac"], self.total_corner_ratio)
         kh, ka = poisson.pmf(K[None, :], mu["hk"][:, None]), poisson.pmf(K[None, :], mu["ak"][:, None])
         kt = _convolve(kh, ka)
-        out = {"Beklenen korner": mu["hc"] + mu["ac"], "Beklenen kart": mu["hk"] + mu["ak"]}
+        out = {"Beklenen korner": mu["hc"] + mu["ac"], "Beklenen kart": mu["hk"] + mu["ak"],
+               # pazar kitabı tüm korner/kart ailesini aynı beklenti ve yayılımla kursun diye (denetim K5)
+               "Beklenen ev korner": mu["hc"], "Beklenen dep korner": mu["ac"],
+               "Beklenen ev kart": mu["hk"], "Beklenen dep kart": mu["ak"],
+               "Beklenen korner yayılımı": np.full_like(mu["hc"], self.total_corner_ratio, dtype=float),
+               "Beklenen takım korner yayılımı": np.full_like(mu["hc"], self.corner_ratio, dtype=float)}
         for line in (7.5, 8.5, 9.5, 10.5, 11.5, 12.5):
             out[f"Korner {line} Üst"] = tot[:, int(line) + 1:].sum(1)
         for line in (3.5, 4.5, 5.5):
@@ -176,6 +181,10 @@ class KornerKartModel:
         for line in (0.5, 1.5, 2.5):
             out[f"Ev Kart {line} Üst"] = kh[:, int(line) + 1:].sum(1)
             out[f"Dep Kart {line} Üst"] = ka[:, int(line) + 1:].sum(1)
+        # Alt ve eşitlik aynı dağılımdan: ayrı modelden gelirse Alt+Üst 1 etmez, ikisi birden "değerli" görünür.
+        for k in [k for k in out if k.endswith(" Üst")]:
+            out[k.removesuffix("Üst") + "Alt"] = 1.0 - out[k]
+        out["Korner X"] = np.clip(1.0 - out["Korner 1"] - out["Korner 2"], 0.0, 1.0)
         return pd.DataFrame(out, index=X.index)
 
     def save(self, directory: Path = MODEL_DIR) -> None:
