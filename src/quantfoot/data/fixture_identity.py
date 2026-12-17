@@ -49,6 +49,21 @@ _FIXTURE_NAME_ALIASES = {
     "atletico clube portugal": "atletico cp",
     "academia balompie boliviano": "abb",
     "al feiha": "al fayha",
+    # Nesine ↔ keskin fiyat adları (17 Ara 2026: bu farklar yüzünden 13 maçta Nesine değer kontrolü yapılamadı)
+    "atletico kolkata": "mohun bagan", "atk mohun bagan": "mohun bagan", "mohun bagan super giant": "mohun bagan",
+    "svay rieng": "preah khan reach svay rieng", "preah khan r s": "preah khan reach svay rieng",
+    "preah khan svay rieng": "preah khan reach svay rieng", "lion c sailors": "lion city sailors",
+    "mardin buyuksehir belediyespor": "mardin 1969", "sariyer g k": "sariyer",
+    "s gijon": "sporting gijon", "ath bilbao": "athletic club", "athletic bilbao": "athletic club",
+    "ks egnatia rrogozhine": "egnatia", "kf egnatia r": "egnatia", "kf egnatia": "egnatia", "ks egnatia": "egnatia",
+    "un craiova": "universitatea craiova", "cs universitatea craiova": "universitatea craiova",
+    "kopenhag": "copenhagen", "saburtalo tbilisi": "iberia 1999", "saburtalo": "iberia 1999",
+    "kuopion": "kups", "kups kuopio": "kups", "k almaty": "kairat", "kairat almaty": "kairat",
+    "twente enschede": "twente", "zalgiris kaunas": "kauno zalgiris", "pafos": "paphos",
+    "kizil yildiz": "red star belgrade", "crvena zvezda": "red star belgrade",
+    "cska sofya": "cska sofia", "pfc cska sofia": "cska sofia",
+    "phu dong": "ninh binh", "ninh binh football": "ninh binh", "hong linh": "hong linh ha tinh",
+    "cong an nhan dan": "cong an ha noi",
     "hyderabad": "sporting club delhi",  # 2025'te Sporting Club Delhi adını aldı; ESPN aynı saatte bu adla yazıyor
 }
 

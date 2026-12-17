@@ -74,3 +74,24 @@ def test_espn_result_name_aliases():
                        ("Al Feiha", "Al Fayha"), ("Hyderabad FC", "Sporting Club Delhi")):
         assert fixture_similarity(ours, espn) == 1.0
     assert fixture_similarity("Hyderabad FC", "Odisha FC") < 0.8
+
+
+def test_nesine_sharp_name_aliases():
+    """Nesine'nin Türkçe/kısaltılmış adları keskin fiyat satırıyla eşleşmeli; yoksa değer kontrolü atlanır."""
+    from quantfoot.data.fixture_identity import fixture_similarity
+    from quantfoot.markets.nesine_deger import match_reference
+
+    for sharp, nesine in (("Red Star Belgrade", "Kızıl Yıldız"), ("FC Copenhagen", "Kopenhag"),
+                          ("CS Universitatea Craiova", "Un. Craiova"), ("Paphos FC", "Pafos"),
+                          ("KuPS Kuopio", "Kuopion"), ("FC Kairat", "K. Almaty"),
+                          ("FC Saburtalo Tbilisi", "Iberia 1999"), ("FK Kauno Žalgiris", "Zalgiris Kaunas"),
+                          ("KS Egnatia Rrogozhinë", "KF Egnatia R."), ("PFC CSKA Sofia", "CSKA Sofya"),
+                          ("Athletic Club", "Ath Bilbao"), ("Real Sporting de Gijón", "S. Gijon"),
+                          ("Atlético de Kolkata", "Mohun Bagan"), ("Svay Rieng F.C.", "Preah Khan R. S."),
+                          ("Mardin Buyuksehir Belediyespor", "Mardin 1969"), ("Cong An Ha Noi", "Cong An Nhan Dan")):
+        assert fixture_similarity(sharp, nesine) == 1.0, (sharp, nesine)
+    assert fixture_similarity("Red Star Belgrade", "Trabzonspor") < 0.8
+    ref = {"home": "Red Star Belgrade", "away": "Trabzonspor", "kickoff_utc": "2026-12-17T20:00:00Z",
+           "x12": [2.3, 3.4, 3.2], "source": "Pinnacle"}
+    nes = {"home": "Kızıl Yıldız", "away": "Trabzonspor", "kickoff_utc": "2026-12-17T20:00:00Z"}
+    assert match_reference(nes, [ref]) is ref
