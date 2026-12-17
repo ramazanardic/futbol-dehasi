@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/oyuncu-gecmisi]
-    paths: [.github/workflows/kadro-gecmisi.yml]
+    paths: [.github/workflows/kadro-gecmisi.yml, scripts/espn_kadro_gecmisi.py]
 
 permissions:
   contents: write
