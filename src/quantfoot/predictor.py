@@ -189,6 +189,22 @@ def _half_markets_from_grid(mat: Sequence[Sequence[float]], league: str = "") ->
         return None
 
 
+def _unpriced_grid_correction(mat: Sequence[Sequence[float]]) -> list[list[float]] | None:
+    """Fiyatsız maçta skor tablosunun geçmişten öğrenilmiş düzeltmesi (``quantfoot.models.fiyatsiz_tablo``).
+
+    Parametre dosyası yoksa ya da numpy yüklenemezse ``None``; tablo olduğu gibi kalır.
+    """
+    try:
+        from quantfoot.models import fiyatsiz_tablo
+    except ImportError:
+        return None
+    try:
+        return fiyatsiz_tablo.correct(mat)
+    except ValueError as exc:
+        log.warning("Fiyatsız tablo düzeltmesi atlandı: %s", exc)
+        return None
+
+
 def _grid_means(mat: Sequence[Sequence[float]]) -> tuple[float, float]:
     """Expected home and away goals of a score grid."""
     n = len(mat)
@@ -483,6 +499,12 @@ def predict_match(
             target_over25 = _over25(_rake_matrix(final_mat, cal_1x2))
         final_mat = _tilt_total_goals(final_mat, inp.goal_dispersion)
     final_mat = _rake_matrix(final_mat, cal_1x2, target_over25)
+    # Fiyatsız maç: 2,5 Üst / KG kalibrasyonu ve skor hücresi çarpanı (geçmişten öğrenildi; 1X2 aynı kalır).
+    unpriced_corrected = False
+    if market_1x2_vec is None and p_over25_mkt is None:
+        corrected = _unpriced_grid_correction(final_mat)
+        if corrected is not None:
+            final_mat, unpriced_corrected = corrected, True
     # xG and the first-half markets follow the raked grid, not the pre-rake rates (they differed by up to
     # ~0.03 goals once the price had moved the grid).
     final_markets = derive_markets_from_matrix(final_mat, *_grid_means(final_mat), rho=rho)
@@ -580,6 +602,7 @@ def predict_match(
         "sources": sources_used,
         "ensemble_weights_used": weights_report,
         "temperature": round(float(inp.temperature), 4),
+        "unpriced_grid_correction": unpriced_corrected,
         "base_xg": {"home": round(base_h, 4), "away": round(base_a, 4)},
         "lineup_adjustment": lineup_adj,
         "final_xg": final_markets["expected_goals"],

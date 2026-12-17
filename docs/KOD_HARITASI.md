@@ -130,7 +130,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.tail_goals` | 676 | üretim | Overdispersed bivariate tail-goal pricing for high-total (5.5+ / 6+ goals) research. |
 | `quantfoot.markets.yuksek_oran_modeli` | 484 | yalnız test/araştırma | Yüksek oranlı pazarlar için yarı-bazlı skor modeli (İY/MS fiyatlamada artık kullanılmıyor; araştırma/kıyas). |
 
-## models (22 modül)
+## models (23 modül)
 
 | Modül | Satır | Rol | Açıklama |
 |---|---:|---|---|
@@ -139,6 +139,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.models.dixon_coles` | 272 | üretim | Vectorized Time-Decayed Dixon-Coles (1997) model with optional xG-blended likelihood. |
 | `quantfoot.models.dynamic_gas_poisson` | 196 | üretim | Pure-Python Score-Driven Dynamic GAS-Poisson Football Model (Koopman & Lit 2019). |
 | `quantfoot.models.ensemble` | 393 | üretim | Probability calibration (Temperature & Dirichlet ODIR) and v4 Pyramid Super-Ensemble. |
+| `quantfoot.models.fiyatsiz_tablo` | 125 | üretim | Fiyatı olmayan maçta İlk Motor skor tablosunun 2,5 Üst/KG kalibrasyonu ve skor çarpanları. |
 | `quantfoot.models.gap_ratings` | 79 | üretim | Edward Wheatcroft (2020) Generalised Attacking Performance (GAP) Ratings. |
 | `quantfoot.models.gas_poisson` | 160 | üretim | Koopman & Lit (2015, 2019) Dual-Signal Score-Driven (GAS) Poisson State-Space Goal Model. |
 | `quantfoot.models.glicko2` | 137 | üretim | Adaptive Glicko-2 rating system for association football with off-season RD inflation. |
