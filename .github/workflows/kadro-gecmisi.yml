@@ -1,6 +1,6 @@
 name: kadro-gecmisi
 
-# Tek seferlik geçmiş doldurma: ESPN maç kadroları ve oyuncu istatistikleri, 2020-01-01 → 2026-07-02,
+# Tek seferlik geçmiş doldurma (gün gün skor tablosu + maç özeti): ESPN maç kadroları ve oyuncu istatistikleri, 2020-01-01 → 2026-07-02,
 # data/matches.csv'nin 31 erkek ligi (scripts/espn_kadro_gecmisi.py). Lig başına paralel çeker, sonra
 # data/arsiv/kadro/ altına sezon dosyalarını yazıp çalıştığı dala commit eder. Kadın futbolu alınmaz.
 
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   cek:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -37,7 +37,7 @@ jobs:
       - name: Install
         run: pip install -c requirements-lock.txt -e .
       - name: Çek
-        timeout-minutes: 140
+        timeout-minutes: 290
         run: python scripts/espn_kadro_gecmisi.py cek --lig ${{ matrix.lig }} --cikti out/${{ matrix.lig }}.jsonl.gz
       - uses: actions/upload-artifact@v4
         if: always()

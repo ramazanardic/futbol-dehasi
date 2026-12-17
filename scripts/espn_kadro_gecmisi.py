@@ -169,9 +169,8 @@ def cek(slug: str, cikti: Path, bas: dt.date, bit: dt.date, pause: float) -> dic
     gorulen: set[str] = set()
     cikti.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(cikti, "wt", encoding="utf-8") as out:
-        for d0, d1 in _pencereler(bas, bit, 10):
-            sb = get(ESPN_BASE.format(slug=slug, what="scoreboard"),
-                     {"dates": f"{d0:%Y%m%d}-{d1:%Y%m%d}", "limit": 500})
+        for d0, _d1 in _pencereler(bas, bit, 1):
+            sb = get(ESPN_BASE.format(slug=slug, what="scoreboard"), {"dates": f"{d0:%Y%m%d}", "limit": 200})
             if sb is None:
                 sayac["pencere_okunamadi"] += 1
                 continue
@@ -270,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--cikti", type=Path, required=True)
     c.add_argument("--baslangic", type=dt.date.fromisoformat, default=BASLANGIC)
     c.add_argument("--bitis", type=dt.date.fromisoformat, default=BITIS)
-    c.add_argument("--bekle", type=float, default=0.15, help="istekler arası saniye")
+    c.add_argument("--bekle", type=float, default=0.1, help="istekler arası saniye")
     b = sub.add_parser("birlestir")
     b.add_argument("parcalar", nargs="+", type=Path)
     b.add_argument("--hedef", type=Path, default=KADRO_DIR)
