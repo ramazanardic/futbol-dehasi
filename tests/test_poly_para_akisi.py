@@ -33,7 +33,7 @@ def test_horizon_split_excludes_women_and_nfl():
                     "id": "m1",
                     "question": "Will Arsenal win vs Chelsea?",
                     "outcomes": '["Yes", "No"]',
-                    "outcomePrices": '["0.62", "0.38"]',
+                    "outcomePrices": '["0.62", "0.38"]', "bestBid": 0.61, "bestAsk": 0.63,
                     "volume24hr": 45000,
                     "volumeNum": 120000,
                     "liquidityNum": 30000,
@@ -51,7 +51,7 @@ def test_horizon_split_excludes_women_and_nfl():
                     "id": "m_fut",
                     "question": "Will Arsenal win Premier League?",
                     "outcomes": '["Yes", "No"]',
-                    "outcomePrices": '["0.41", "0.59"]',
+                    "outcomePrices": '["0.41", "0.59"]', "bestBid": 0.40, "bestAsk": 0.42,
                     "volume24hr": 180000,
                     "volumeNum": 900000,
                     "liquidityNum": 120000,
@@ -62,14 +62,14 @@ def test_horizon_split_excludes_women_and_nfl():
             "title": "Women's Super League: Arsenal Women vs Chelsea Women",
             "slug": "wsl-ars-che",
             "markets": [
-                {"id": "m2", "question": "Arsenal Women win?", "outcomePrices": '["0.55", "0.45"]', "volume24hr": 50000}
+                {"id": "m2", "question": "Arsenal Women win?", "outcomePrices": '["0.55", "0.45"]', "bestBid": 0.54, "bestAsk": 0.56, "volume24hr": 50000}
             ],
         },
         {
             "title": "NFL Super Bowl Winner",
             "slug": "nfl-sb",
             "markets": [
-                {"id": "m3", "question": "Chiefs win?", "outcomePrices": '["0.30", "0.70"]', "volume24hr": 90000}
+                {"id": "m3", "question": "Chiefs win?", "outcomePrices": '["0.30", "0.70"]', "bestBid": 0.29, "bestAsk": 0.31, "volume24hr": 90000}
             ],
         },
     ]
@@ -197,7 +197,7 @@ def test_only_matches_real_money_and_all_market_families():
                     "question": "Will Arsenal win vs Chelsea?",
                     "groupItemTitle": "Arsenal",
                     "outcomes": '["Yes", "No"]',
-                    "outcomePrices": '["0.62", "0.38"]',
+                    "outcomePrices": '["0.62", "0.38"]', "bestBid": 0.61, "bestAsk": 0.63,
                     "volume24hr": 45000,
                     "volumeNum": 60000,
                     "liquidityNum": 30000,
@@ -207,7 +207,7 @@ def test_only_matches_real_money_and_all_market_families():
                     "question": "Exact Score: Arsenal 2-1 Chelsea?",
                     "groupItemTitle": "2-1",
                     "outcomes": '["Yes", "No"]',
-                    "outcomePrices": '["0.12", "0.88"]',
+                    "outcomePrices": '["0.12", "0.88"]', "bestBid": 0.11, "bestAsk": 0.13,
                     "volume24hr": 8000,
                     "volumeNum": 10000,
                     "liquidityNum": 5000,
@@ -216,7 +216,7 @@ def test_only_matches_real_money_and_all_market_families():
                     "id": "m_dead",
                     "question": "Will Chelsea win?",
                     "outcomes": '["Yes", "No"]',
-                    "outcomePrices": '["0.20", "0.80"]',
+                    "outcomePrices": '["0.20", "0.80"]', "bestBid": 0.19, "bestAsk": 0.21,
                     "volume24hr": 200,
                     "volumeNum": 500,
                 },
@@ -224,7 +224,7 @@ def test_only_matches_real_money_and_all_market_families():
                     "id": "m_dc",
                     "question": "Arsenal or Draw (Double Chance)?",
                     "outcomes": '["Yes", "No"]',
-                    "outcomePrices": '["0.80", "0.20"]',
+                    "outcomePrices": '["0.80", "0.20"]', "bestBid": 0.79, "bestAsk": 0.81,
                     "volume24hr": 20000,
                     "volumeNum": 30000,
                 },
@@ -239,7 +239,7 @@ def test_only_matches_real_money_and_all_market_families():
                     "id": "m_fut",
                     "question": "Will Arsenal win Premier League?",
                     "outcomes": '["Yes", "No"]',
-                    "outcomePrices": '["0.41", "0.59"]',
+                    "outcomePrices": '["0.41", "0.59"]', "bestBid": 0.40, "bestAsk": 0.42,
                     "volume24hr": 180000,
                     "volumeNum": 900000,
                 }
@@ -348,7 +348,7 @@ def test_v2_needs_verified_future_kickoff_and_per_market_24h_volume():
     }
     market = {
         "id": "good", "question": "Will Arsenal win vs Chelsea?", "volume24hr": 5000,
-        "outcomes": ["Yes", "No"], "outcomePrices": [0.62, 0.38],
+        "outcomes": ["Yes", "No"], "outcomePrices": [0.62, 0.38], "bestBid": 0.61, "bestAsk": 0.63,
     }
     rows = parse_gamma_events([
         {**event, "markets": [market, {**market, "id": "no_market_volume", "volume24hr": None}]},
@@ -532,3 +532,27 @@ def test_radar_empty_cycle_keeps_prior_snapshot_but_updates_health(monkeypatch, 
     assert status["status"] == "no_eligible_markets"
     assert status["last_nonempty_utc"] == "2026-12-16T08:30:00Z"
     assert json.loads(latest.read_text(encoding="utf-8"))["fetched_at"] == status["last_nonempty_utc"]
+
+
+def test_wide_book_midpoint_is_not_money_flow():
+    """Canlı hata: boş defterde 0,001–0,25 orta noktası '5-0 skoru %12,5' gibi saçma olasılık üretiyordu."""
+    now = dt.datetime(2026, 12, 16, 10, 0, tzinfo=dt.timezone.utc)
+    base = {"outcomes": '["Yes", "No"]', "volume24hr": 9000, "volumeNum": 10000, "liquidityNum": 5000}
+    ev = {"title": "Wolfsburg vs Bielefeld", "slug": "w-b", "gameStartTime": "2026-12-17T20:00:00Z",
+          "endDate": "2026-12-17T20:00:00Z", "tags": [{"slug": "soccer"}],
+          "markets": [{**base, "id": "genis", "question": "Exact Score: Wolfsburg 5-0 Bielefeld?",
+                       "outcomePrices": '["0.125", "0.875"]', "bestBid": 0.001, "bestAsk": 0.25},
+                      {**base, "id": "dar", "question": "Will Wolfsburg win?",
+                       "outcomePrices": '["0.60", "0.40"]', "bestBid": 0.59, "bestAsk": 0.61}]}
+    rows = parse_gamma_events([ev], now=now, min_volume_24h=5000)
+    assert [r["id"] for r in rows] == ["dar"]
+    assert rows[0]["prob"] == 0.6
+
+
+def test_date_in_question_is_not_exact_score():
+    from quantfoot.markets.poly_para_akisi import classify_market_family
+
+    assert classify_market_family("Will Real Madrid CF win on 2026-12-17?") == "MS"
+    assert classify_market_family("Will the match end in a draw on 2026-12-20?") == "MS"
+    assert classify_market_family("Exact Score: Arsenal 2-1 Chelsea?") == "SKOR"
+    assert classify_market_family("Wolfsburg 1 - 4 Bielefeld") == "SKOR"

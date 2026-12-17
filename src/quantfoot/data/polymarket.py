@@ -52,6 +52,24 @@ _BTTS_RE = re.compile(r"\b(?:both teams to score|btts)\b", re.I)
 _FIRST_HALF_RE = re.compile(r"\b(?:1st half|first half|1h|half[- ]?time)\b", re.I)
 _SECOND_HALF_RE = re.compile(r"\b(?:2nd half|second half|2h)\b", re.I)
 _OU_RE = re.compile(r"\b(?:o/u|over/under|total goals?)\s*(\d+(?:\.\d+)?)\b", re.I)
+_HALF_WORDS_RE = re.compile(r"\b(?:1st|2nd|first|second)\s+half\b|\b(?:1h|2h|half[- ]?time)\b", re.I)
+
+
+def _is_team_total(qtext: str, ou_match: re.Match[str]) -> bool:
+    """``Maç: Takım O/U 2.5`` takım toplamıdır; maç toplamı ``Maç: O/U 2.5`` ya da ``1st Half O/U 1.5`` olur.
+
+    O/U ifadesinden önceki parçada (son ``:``'dan sonrası) yarı adları çıkınca kelime kalıyorsa ve bu parça
+    ``A vs B`` başlığı değilse satır tek takımın golleridir; maç toplamı yerine yazılmamalıdır.
+    """
+    head = qtext[: ou_match.start()]
+    seg = head.rsplit(":", 1)[-1]
+    if re.search(r"\bvs\.?\b|\bv\b", seg, re.I):
+        return False
+    seg = _HALF_WORDS_RE.sub(" ", seg)
+    seg = re.sub(r"\b(?:will|the|be|match|game|total|goals?|in)\b", " ", seg, flags=re.I)
+    return bool(re.search(r"[^\W\d_]", seg))
+
+
 _CORNER_CARD_RE = re.compile(r"\b(?:corner|card|booking|yellow|red|shot|assist|scorer|goalscorer)\b", re.I)
 _SOCCER_SPORT_HINTS = (
     "soccer", "football", "epl", "premier", "ucl", "champions", "europa", "conference",
@@ -532,6 +550,8 @@ def parse_event_to_reference(
         is_2h = bool(_SECOND_HALF_RE.search(qtext))
         ou_match = _OU_RE.search(qtext)
 
+        if ou_match and _is_team_total(qtext, ou_match):
+            continue  # takım golü pazarı: maç toplamı yerine yazılmaz
         if ou_match and not is_2h:
             line_str = f"{float(ou_match.group(1)):g}"
             parsed = _parse_binary_quote(m, books_by_token, eff_spread, ("over", "under"))

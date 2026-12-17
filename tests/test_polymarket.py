@@ -85,6 +85,27 @@ def test_parse_event_extracts_1x2_ou25_and_direct_fair_markets():
     assert abs(df["KG Var"] - 0.55) < 0.01
 
 
+def test_team_total_lines_do_not_overwrite_match_totals():
+    """Canlı hata (Bayern–Werder): takım toplamı satırları sonradan gelip maç 2,5 / 3,5 fiyatını eziyordu."""
+    now = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
+    ev, books = _sample_event()
+    ev["markets"] += [
+        {"question": "Arsenal vs Chelsea: Chelsea O/U 2.5", "outcomes": '["Over","Under"]',
+         "clobTokenIds": '["tok-t25-o","tok-t25-u"]', "volume": 20_000},
+        {"question": "Arsenal vs Chelsea: Arsenal O/U 3.5", "outcomes": '["Over","Under"]',
+         "clobTokenIds": '["tok-t35-o","tok-t35-u"]', "volume": 20_000},
+    ]
+    books.update({
+        "tok-t25-o": {"bids": [{"price": "0.09", "size": "3000"}], "asks": [{"price": "0.11", "size": "3000"}]},
+        "tok-t25-u": {"bids": [{"price": "0.89", "size": "3000"}], "asks": [{"price": "0.91", "size": "3000"}]},
+        "tok-t35-o": {"bids": [{"price": "0.05", "size": "3000"}], "asks": [{"price": "0.07", "size": "3000"}]},
+        "tok-t35-u": {"bids": [{"price": "0.93", "size": "3000"}], "asks": [{"price": "0.95", "size": "3000"}]},
+    })
+    ref = parse_event_to_reference(ev, books, now=now)
+    assert abs(1.0 / ref["ou"][1][0] - 0.58) < 0.01
+    assert abs(direct_fair(ref)["3.5 Üst"] - 0.34) < 0.01
+
+
 def test_rejects_womens_illiquid_and_wide_spread():
     now = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
     ev_w, books = _sample_event(title="Arsenal Women vs Chelsea Women")
@@ -238,3 +259,11 @@ def test_totals_only_polymarket_quotes_require_explicit_research_opt_in():
     quote = parse_event_to_reference(event, books, now=now, allow_totals_only=True)
     assert quote["x12"] is None and quote["ou"][0] == 2.5
     assert quote["polymarket_meta"]["ou25_depth"]["bid_usd"] > 100
+
+
+def test_polymarket_is_not_a_sharp_source():
+    from quantfoot.markets.nesine_deger import source_rank
+
+    assert source_rank("Polymarket (borsa)") == 3
+    assert source_rank("Smarkets (borsa)") == 1
+    assert source_rank("Pinnacle (TheOddsAPI)") == 0
