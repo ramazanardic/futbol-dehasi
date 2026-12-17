@@ -35,7 +35,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from quantfoot.evaluation.market_benchmark import log_pool, pooling_test  # noqa: E402
+from quantfoot.evaluation.market_benchmark import bh_adjust, log_pool, pooling_test  # noqa: E402
 from quantfoot.evaluation.walk_forward import (  # noqa: E402
     _collect_oos_predictions,
     _shrink_weights,
@@ -226,9 +226,12 @@ def build(results: list[dict], args) -> dict:
             "market_rps": float(mk.mean()), "best_model_rps": float(bp.mean()),
             "delta_rps": paired_ci(bp - mk, n_boot=1000),
             "per_model_rps": {m: float(rps_rows(r["probs"][m], y).mean()) for m in models},
-            "pool_weight": pt.weight, "pool_ci": [pt.ci_low, pt.ci_high],
+            "pool_weight": pt.weight, "pool_ci": [pt.ci_low, pt.ci_high], "pool_p": pt.p_value,
             "final_learned_weights": r["final_learned_weights"],
         })
+    # 22 leagues are 22 tests: a single league with an interval above 0 is expected by chance alone.
+    for lg, q in zip(leagues, bh_adjust([lg["pool_p"] for lg in leagues])):
+        lg["pool_p_bh"] = float(q)
     leagues.sort(key=lambda x: x["delta_rps"][0])
 
     # Calibration of the best model and market: 10 equal-count bins over all three outcomes.
@@ -250,7 +253,8 @@ def build(results: list[dict], args) -> dict:
         "overall": overall,
         "pooling_test": {"model": best, "weight": pool.weight, "ci": [pool.ci_low, pool.ci_high],
                          "logloss_market": pool.logloss_market, "logloss_model": pool.logloss_model,
-                         "logloss_pool": pool.logloss_pool,
+                         "logloss_pool": pool.logloss_pool, "logloss_pool_oos": pool.logloss_pool_oos,
+                         "p_value": pool.p_value,
                          "rps_pool": float(rps_rows(pooled_probs, y_all).mean()) if pooled_probs is not None else None},
         "calibration": {"market": calib(p_all["market"]), best: calib(p_all[best])},
         "fusion_vs_opening": fusion,
@@ -290,6 +294,9 @@ def to_markdown(rep: dict) -> str:
         f"- **w = {pt['weight']:.2f}**, bootstrap %95 aralığı [{pt['ci'][0]:.2f}, {pt['ci'][1]:.2f}]",
         f"- Log-loss: piyasa {pt['logloss_market']:.4f} · model {pt['logloss_model']:.4f} · havuz {pt['logloss_pool']:.4f}",
     ]
+    if pt.get("logloss_pool_oos") is not None:
+        lines.append(f"- Havuz örnek dışı (w başka bloklarda seçildi): {pt['logloss_pool_oos']:.4f} · "
+                     f"w > 0 için tek yönlü p = {pt['p_value']:.3f}")
     if pt["rps_pool"] is not None:
         lines.append(f"- Havuz RPS: {pt['rps_pool']:.4f} (piyasa {ov['market']['rps']:.4f})")
     if pt["ci"][0] > 0:
@@ -316,10 +323,15 @@ def to_markdown(rep: dict) -> str:
         lines += ["", f"Havuzlama testi (açılışa karşı, {MODEL_LABELS[best]}): w = {ot['weight']:.2f} "
                       f"[{ot['ci_low']:.2f}, {ot['ci_high']:.2f}].", ""]
     lines += ["## Lig bazında (en iyi model vs piyasa)", "",
-              "| Lig | Maç | Piyasa RPS | Model RPS | ΔRPS [%95 GA] | Havuz w [GA] |", "|---|---:|---:|---:|---:|---:|"]
+              f"{len(rep['leagues'])} ayrı test: tek bir ligin aralığının 0'ı dışlaması şansla beklenir. Son sütun "
+              "w > 0 için Benjamini-Hochberg düzeltilmiş p; yalnız 0,05'in altı bilgi işaretidir.", "",
+              "| Lig | Maç | Piyasa RPS | Model RPS | ΔRPS [%95 GA] | Havuz w [GA] | BH p |",
+              "|---|---:|---:|---:|---:|---:|---:|"]
     for lg in rep["leagues"]:
+        bh = f"{lg['pool_p_bh']:.2f}" if lg.get("pool_p_bh") is not None else "—"
         lines.append(f"| {lg['name']} ({lg['league']}) | {lg['n']} | {lg['market_rps']:.4f} | {lg['best_model_rps']:.4f} | "
-                     f"{_fmt_ci(lg['delta_rps'])} | {lg['pool_weight']:.2f} [{lg['pool_ci'][0]:.2f}, {lg['pool_ci'][1]:.2f}] |")
+                     f"{_fmt_ci(lg['delta_rps'])} | {lg['pool_weight']:.2f} [{lg['pool_ci'][0]:.2f}, {lg['pool_ci'][1]:.2f}] "
+                     f"| {bh} |")
     lines += [
         "", "## Değerlendirme", "",
         f"- En iyi model **{MODEL_LABELS[best]}**; piyasadan RPS olarak %{gap:.1f} geride "
