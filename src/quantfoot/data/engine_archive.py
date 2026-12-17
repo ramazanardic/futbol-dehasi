@@ -406,8 +406,103 @@ def history(root, day, observed_at=None):
     return {k: g.sort_values("MatchDate", kind="stable") for k, g in df.groupby("Division")}
 
 
+CANON_MIN_VOTES = 2
+CANON_SHARE = 0.75
+CANON_NAME_SIM = 0.5
+CANON_SAME_SIDE = 0.88
+CANON_STRONG_VOTES = 5
+CANON_STRONG_SHARE = 0.9
+
+
+def _canonical_parts(parts):
+    """Rename teams onto one spelling per club, from fixtures that two sources share.
+
+    Several archives cover the same competition under different spellings ("Munich 1860" / "TSV 1860 München",
+    "Homeboyz" / "Kakamega Homeboyz FC"); a source may even switch spelling between seasons. Left alone the same
+    match is kept twice and one club's games are split between two names. A spelling is mapped only when the
+    sources agree on the date and full-time score of at least ``CANON_MIN_VOTES`` fixtures, at least
+    ``CANON_SHARE`` of its votes point to one other name, and the names look alike (or the fixtures alone are
+    overwhelming, as for a renamed club). A fixture votes only when its other side already agrees by name. A club spelled the same in both sources votes for itself and stays; coincidental same-day
+    same-score pairs scatter their votes and stay unmapped.
+    """
+    from collections import Counter, defaultdict
+
+    keys = ["MatchDate", "FTHome", "FTAway"]
+    parts = list(parts)
+    for i in range(1, len(parts)):
+        pool = pd.concat(parts[:i], ignore_index=True)
+        joined = parts[i][keys + ["HomeTeam", "AwayTeam"]].merge(
+            pool[keys + ["HomeTeam", "AwayTeam"]], on=keys, suffixes=("_b", "_a"))
+        # Same date and score alone pairs many different 1-0 and 0-0 games; a row counts as the same match
+        # only when at least one side already agrees by name.
+        alike = {}
+
+        def agrees(b, a):
+            if (b, a) not in alike:
+                alike[(b, a)] = b == a or fixture_similarity(b, a) >= CANON_SAME_SIDE
+            return alike[(b, a)]
+
+        votes = defaultdict(Counter)
+        for hb, ha, ab, aa in zip(joined.HomeTeam_b, joined.HomeTeam_a, joined.AwayTeam_b, joined.AwayTeam_a):
+            if agrees(hb, ha) or agrees(ab, aa):
+                votes[hb][ha] += 1
+                votes[ab][aa] += 1
+        mapping = {}
+        for b, counter in votes.items():
+            a, n = counter.most_common(1)[0]
+            share = n / sum(counter.values())
+            if a == b or n < CANON_MIN_VOTES or share < CANON_SHARE:
+                continue
+            if fixture_similarity(b, a) >= CANON_NAME_SIM or (n >= CANON_STRONG_VOTES and share >= CANON_STRONG_SHARE):
+                mapping[b] = a
+        # A chain (x -> b, b -> a) resolves to a; a cycle is dropped rather than guessed.
+        for b in list(mapping):
+            seen, a = {b}, mapping[b]
+            while a in mapping and a not in seen:
+                seen.add(a)
+                a = mapping[a]
+            if a in seen:
+                del mapping[b]
+            else:
+                mapping[b] = a
+        if mapping:
+            parts = [p.assign(HomeTeam=p.HomeTeam.replace(mapping), AwayTeam=p.AwayTeam.replace(mapping))
+                     for p in parts]
+    pool = pd.concat(parts, ignore_index=True)
+    return [_merge_same_names(part, pool) for part in parts]
+
+
+def _merge_same_names(part, pool):
+    """One spelling per club: names equal after normalisation and aliases ("Cádiz" / "Cádiz CF", "Athletic
+    Bilbao" / "Athletic Club") take the pool's most used spelling. Squad tags (U19, reserve) survive the
+    normalisation, so different squads never merge."""
+    from quantfoot.data.fixture_identity import _fixture_name
+    from quantfoot.data.match_dossier import _norm
+
+    def norm_key(name):
+        return _norm(_fixture_name(str(name)))
+
+    counts = pd.concat([pool.HomeTeam, pool.AwayTeam]).value_counts()
+    best = {}
+    for name, n in counts.items():
+        key = norm_key(name)
+        if key:
+            best.setdefault(key, name)  # value_counts is sorted: the first is the most used
+    mapping = {}
+    for name in set(part.HomeTeam) | set(part.AwayTeam):
+        key = norm_key(name)
+        if key and best.get(key, name) != name:
+            mapping[name] = best[key]
+    if not mapping:
+        return part
+    return part.assign(HomeTeam=part.HomeTeam.replace(mapping), AwayTeam=part.AwayTeam.replace(mapping))
+
+
 def blocked(team):
     return excluded({"home": team})
+
+
+IDENTIFY_MIN = 0.88
 
 
 def identify(name, pool, div):
@@ -417,7 +512,9 @@ def identify(name, pool, div):
     if query in pool:
         return query
     scores = sorted(((fixture_similarity(query, t), t) for t in pool), reverse=True)
-    if scores and scores[0][0] >= 0.90 and (len(scores) == 1 or scores[0][0] - scores[1][0] >= 0.05):
+    # 0.88 is name_similarity's whole-token short name ("Crewe" in "Crewe Alexandra"): accepted only as the
+    # clear leader of this competition's pool, so "Manchester" never picks between City and United.
+    if scores and scores[0][0] >= IDENTIFY_MIN and (len(scores) == 1 or scores[0][0] - scores[1][0] >= 0.05):
         return scores[0][1]
     return None
 
@@ -446,7 +543,7 @@ def resolve(b, groups, *, rfef_index=None):
             # The configured competition is already fixed; Division is the
             # source's archive code here, not part of a fixture identity.
             identity = ["MatchDate", "HomeTeam", "AwayTeam"]
-            combined = pd.concat(parts, ignore_index=True)
+            combined = pd.concat(_canonical_parts(parts), ignore_index=True)
             g = (combined.drop_duplicates(identity + ["FTHome", "FTAway"])
                  .drop_duplicates(identity, keep=False)
                  .sort_values("MatchDate", kind="stable"))

@@ -57,3 +57,55 @@ def test_archive_keeps_timed_evidence_but_not_legacy_same_utc_day(tmp_path, monk
     monkeypatch.setattr(archive, "_verified_sample", lambda *args: checked)
     assert list(archive.history(tmp_path, report_day, now)["E0"].FTHome) == [1, 1]
     assert list(archive.history(tmp_path, report_day, now)["E0"].HomeTeam) == ["Alpha", "Gamma"]
+
+
+def _rows(rows):
+    import pandas as pd
+
+    df = pd.DataFrame(rows, columns=["MatchDate", "Division", "HomeTeam", "AwayTeam", "FTHome", "FTAway"])
+    df["MatchDate"] = pd.to_datetime(df.MatchDate)
+    return df
+
+
+def test_sources_with_different_spellings_merge_into_one_history():
+    """17 Ara 2026: aynı maç iki kaynaktan farklı adla geldi; maç iki kez sayıldı, kulübün geçmişi ikiye bölündü."""
+    from quantfoot.data import engine_archive as ea
+
+    opp = ["Aue", "Ulm", "Essen", "Verl", "Ingolstadt"]
+    a = _rows([(f"2025-08-{d + 1:02d}", "A", "Munich 1860", o, 1, 0) for d, o in enumerate(opp)])
+    b = _rows([(f"2025-08-{d + 1:02d}", "B", "TSV 1860 München", o, 1, 0) for d, o in enumerate(opp)])
+    # Names that do not look alike need overwhelming fixture evidence: three shared games are not enough.
+    few = ea._canonical_parts([a.head(3), b.head(3)])
+    assert "TSV 1860 München" in set(few[1].HomeTeam)
+    out = ea._canonical_parts([a, b])
+    assert set(out[1].HomeTeam) == {"Munich 1860"}
+    # A look-alike spelling needs only two shared games.
+    c = _rows([(f"2025-08-{d + 1:02d}", "C", "Crewe Alexandra", o, 1, 0) for d, o in enumerate(opp[:2])])
+    d = _rows([(f"2025-08-{d + 1:02d}", "D", "Crewe", o, 1, 0) for d, o in enumerate(opp[:2])])
+    assert set(ea._canonical_parts([c, d])[1].HomeTeam) == {"Crewe Alexandra"}
+
+
+def test_coincidental_same_score_does_not_merge_two_clubs():
+    """Aynı gün aynı skorla biten iki farklı maç (diğer taraf da farklı) eşleme oyu vermez."""
+    from quantfoot.data import engine_archive as ea
+
+    a = _rows([(f"2025-08-{d:02d}", "A", "Barcelona B", f"X{d}", 1, 0) for d in range(1, 9)])
+    b = _rows([(f"2025-08-{d:02d}", "B", "Granada CF B", f"Y{d}", 1, 0) for d in range(1, 9)])
+    out = ea._canonical_parts([a, b])
+    assert "Granada CF B" in set(out[1].HomeTeam)
+
+
+def test_squads_never_merge_by_normalised_name():
+    from quantfoot.data import engine_archive as ea
+
+    a = _rows([("2025-08-01", "A", "Barcelona B", "Verona U19", 1, 0)])
+    b = _rows([("2025-09-01", "B", "Barcelona", "Verona U20", 1, 0), ("2025-09-08", "B", "Cádiz CF", "Cádiz", 0, 0)])
+    pool = ea._canonical_parts([a, b])
+    assert {"Barcelona", "Verona U20"} <= set(pool[1].HomeTeam) | set(pool[1].AwayTeam)
+
+
+def test_identify_accepts_a_clear_whole_token_short_name_only():
+    from quantfoot.data import engine_archive as ea
+
+    assert ea.identify("Crewe Alexandra", {"Crewe", "Crawley Town", "Salford"}, "E3") == "Crewe"
+    assert ea.identify("Manchester", {"Manchester City", "Manchester United"}, "E0") is None

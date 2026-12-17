@@ -64,6 +64,9 @@ _FIXTURE_NAME_ALIASES = {
     "cska sofya": "cska sofia", "pfc cska sofia": "cska sofia",
     "phu dong": "ninh binh", "ninh binh football": "ninh binh", "hong linh": "hong linh ha tinh",
     "cong an nhan dan": "cong an ha noi",
+    # Nesine adları ↔ arşiv (17 Ara 2026 denetimi: İlk motor bu yazımlar yüzünden maçı atlıyordu)
+    "hearts": "heart of midlothian", "agf aarhus": "agf", "aarhus": "agf",
+    "kopenhagen": "copenhagen", "kobenhavn": "copenhagen", "kbenhavn": "copenhagen", "karabag": "qarabag",
     "hyderabad": "sporting club delhi",  # 2025'te Sporting Club Delhi adını aldı; ESPN aynı saatte bu adla yazıyor
 }
 
