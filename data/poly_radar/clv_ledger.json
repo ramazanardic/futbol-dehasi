@@ -92,5 +92,50 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7846041",
+    "question": "Charles De Ketelaere: 3+ goals",
+    "horizon": "MAC",
+    "signal_prob": 0.25,
+    "direction": -1,
+    "confidence": 54,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T07:43:59.092372+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7846055",
+    "question": "Aleksandr Golovin: 3+ goals",
+    "horizon": "MAC",
+    "signal_prob": 0.26,
+    "direction": -1,
+    "confidence": 53,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T07:43:59.092372+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
+  },
+  {
+    "id": "7846059",
+    "question": "Paris Brunner: 3+ goals",
+    "horizon": "MAC",
+    "signal_prob": 0.26,
+    "direction": -1,
+    "confidence": 50,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T07:43:59.092372+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
