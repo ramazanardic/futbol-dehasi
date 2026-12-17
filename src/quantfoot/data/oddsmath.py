@@ -23,10 +23,10 @@ import datetime as dt
 import difflib
 import re
 from typing import Any, Iterable
-import unicodedata
 
 import requests
 from requests.adapters import HTTPAdapter
+from quantfoot.data.ad_anahtari import ascii_katla
 
 ODDSMATH_BASE_URL = "https://www.oddsmath.com/api/v1"
 ODDSMATH_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
@@ -237,7 +237,7 @@ _SQUAD_TOKEN = re.compile(r"\b(?:women|reserve|u\d{2})\b")
 
 
 def _norm_team(name: str) -> str:
-    s = unicodedata.normalize("NFKD", str(name).replace("ı", "i")).encode("ascii", "ignore").decode("ascii").lower()
+    s = ascii_katla(name)
     s = _RESERVE_END.sub(" reserve", s)
     s = re.sub(r"\((?:k|kol|w)\)|\b(?:women'?s?|ladies|frauen|damen|vrouwen|kadinlar)\b", " women ", s)
     s = re.sub(r"\bu[\s-]*(\d{2})\b", r"u\1", s)

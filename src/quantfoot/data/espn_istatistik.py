@@ -25,6 +25,7 @@ from typing import Any, Callable, Iterable, Mapping
 
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.paths import REPO_ROOT
+from quantfoot.data.ad_anahtari import ascii_katla
 
 DOSYA = REPO_ROOT / "data" / "arsiv" / "espn_istatistik.csv.gz"
 SKOR_TABLOSU = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
@@ -197,9 +198,7 @@ def guncelle(baslangic: dt.date, bitis: dt.date, *, yol: Path = DOSYA, get: Call
 
 
 def _kelimeler(ad: str) -> set[str]:
-    import unicodedata
-
-    duz = unicodedata.normalize("NFKD", ad).encode("ascii", "ignore").decode().lower()
+    duz = ascii_katla(ad)
     return {k[:3] for k in re.findall(r"[a-z0-9]+", duz) if len(k) >= 3 and k not in {"club", "the", "united", "city"}}
 
 

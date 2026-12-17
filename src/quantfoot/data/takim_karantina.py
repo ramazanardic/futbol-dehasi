@@ -7,9 +7,9 @@ dosyada varsa yeniden yazılmaz.
 from __future__ import annotations
 
 import json
-import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
+from quantfoot.data.ad_anahtari import ascii_katla
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PATH = ROOT / "data" / "quarantine" / "takim_eslesme.jsonl"
@@ -17,9 +17,7 @@ DEFAULT_PATH = ROOT / "data" / "quarantine" / "takim_eslesme.jsonl"
 
 def anahtar(name: str) -> str:
     """Karşılaştırma anahtarı: ASCII, küçük harf, noktalama yok."""
-    raw = unicodedata.normalize("NFKD", str(name or ""))
-    ascii_ = raw.encode("ascii", "ignore").decode("ascii")
-    cleaned = "".join(ch if ch.isalnum() else " " for ch in ascii_.lower())
+    cleaned = "".join(ch if ch.isalnum() else " " for ch in ascii_katla(name))
     return " ".join(cleaned.split())
 
 

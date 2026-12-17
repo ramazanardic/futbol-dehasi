@@ -43,6 +43,7 @@ from quantfoot.evaluation.forecast_timing import aware_timestamp
 from quantfoot.markets.selection_policy import valid_market_odds
 from quantfoot.paths import REPO_ROOT, atomic_write_json
 from quantfoot.data.disabled_sources import is_fotmob
+from quantfoot.data.ad_anahtari import ascii_katla
 
 AF_BASE = "https://v3.football.api-sports.io"
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
@@ -76,7 +77,7 @@ _GENERIC_CLUB_TOKENS = frozenset({
 
 
 def _norm(name: str) -> str:
-    s = unicodedata.normalize("NFKD", str(name or "").replace("ı", "i")).encode("ascii", "ignore").decode().lower()
+    s = ascii_katla(name)
     s = re.sub(r"\b([sfa])\s*\.\s*([kcf])\s*\.", r"\1\2", s)
     s = re.sub(r"\((?:w|k)\)|\b(?:women'?s?|woman|ladies|frauen|damen|vrouwen|kadinlar?)\b", " women ", s)
     s = re.sub(r"\bu[\s-]*(\d{2})\b", r"u\1", s)
