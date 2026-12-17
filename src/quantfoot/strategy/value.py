@@ -9,7 +9,7 @@ from scipy.special import softmax
 
 from quantfoot.markets.devig import DevigMethod, book_problem, devig
 from quantfoot.markets.pricing import expected_ah_ev, price_all_markets
-from quantfoot.markets.tail_goals import matrix_over_probability
+from quantfoot.markets.tail_goals import matrix_over_split
 from quantfoot.strategy.kelly import baker_mchale_kelly_fraction, kelly_fraction
 from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
@@ -86,14 +86,19 @@ def _append_binary_opportunities(
     kelly_mult: float,
     max_stake: float,
     prob_std: float = 0.0,
+    settled: float = 1.0,
 ) -> None:
-    """Append qualifying +EV binary market legs using shared EV & Kelly sizing."""
+    """Append qualifying +EV binary market legs using shared EV & Kelly sizing.
+
+    ``p_val`` is the push-excluded win probability; ``settled`` is the share of the stake that is not refunded, so
+    EV per unit stake is ``settled * (p * o - 1)``. Kelly on the push-excluded probability is already exact.
+    """
     for sel, p_val, o_val in sides:
         o = float(o_val)
         p = float(p_val)
         if not (min_odds <= o <= max_odds) or o <= 1.0:
             continue
-        ev = p * o - 1.0
+        ev = settled * (p * o - 1.0)
         if ev < min_ev:
             continue
         stake = (
@@ -174,7 +179,7 @@ def evaluate_multimarket_value(
         for line, pair in offered_alt_ou:
             if len(pair) != 2:
                 continue
-            p_over = matrix_over_probability(score_matrix, float(line))
+            p_over, settled = matrix_over_split(score_matrix, float(line))
             _append_binary_opportunities(
                 opps,
                 market=f"O/U {float(line):.1f}",
@@ -187,6 +192,7 @@ def evaluate_multimarket_value(
                 max_odds=max_odds,
                 kelly_mult=kelly_mult,
                 max_stake=max_stake,
+                settled=settled,
             )
 
     if offered_btts is not None and len(offered_btts) == 2:
