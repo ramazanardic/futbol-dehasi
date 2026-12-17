@@ -10,13 +10,13 @@ Pro Motoru maç öncesi 1X2 kaydı: 170. Aynı karar penceresinde sonuçlanan or
 
 [Günlük karneler](gunluk/) · [Haftalık karneler](haftalik/) · [Aylık karneler](aylik/) · [Motor ve oran paneli](PANEL.md)
 
-Kayıtlı maç: 771, sonucu doğrulanan: 691, sonuç bekleyen ya da doğrulanamayan: 80. Seçim: 692.
+Kayıtlı maç: 772, sonucu doğrulanan: 691, sonuç bekleyen ya da doğrulanamayan: 81. Seçim: 694.
 LiveScore üzerinden doğrulanan sonuç: 366.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 678/691 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 159; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-17T01:57:05+00:00): 77 arandı, 0 eklendi; 77 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 2 başlamamış, 1 ilk 90 dakikada, 77 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
+Çalışma: 160; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-17T02:44:03+00:00): 78 arandı, 0 eklendi; 78 bitmiş ESPN maçına eşleşmedi, 0 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 2 başlamamış, 1 ilk 90 dakikada, 78 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -86,7 +86,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 685 | 625 | 315 | 1.75 | -129.65 | −%20.7 ±6.7 | −%18.42 ±0.50 (n 601) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 687 | 625 | 315 | 1.75 | -129.65 | −%20.7 ±6.7 | −%18.42 ±0.50 (n 601) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 
