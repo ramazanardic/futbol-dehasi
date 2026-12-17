@@ -368,3 +368,13 @@ def test_ledger_match_usage_sums_selections_of_the_same_match():
     rows = [{"anahtar": "2026-12-12|101|MS 1", "miktar_pay": 0.01}, {"anahtar": "2026-12-12|101|2.5 Üst", "miktar_pay": 0.0075},
             {"anahtar": "2026-12-12|202|MS 2", "miktar_pay": 0.02}, {"miktar_pay": 0.5}]
     assert S._mac_kullanilan(rows) == {"2026-12-12|101": 0.0175, "2026-12-12|202": 0.02}
+
+
+def test_genc_lig_izleme_etiketi():
+    from quantfoot.markets.nesine_uyari import genc_lig_mi
+    assert genc_lig_mi({"league": "İngiltere Profesyonel Gelişim Ligi"})
+    assert genc_lig_mi({"league": "İngiltere Premier Lig 2, 1. Grup"})
+    assert genc_lig_mi({"home": "Millwall U21", "away": "Charlton U21"})
+    assert genc_lig_mi({"home": "Bayern Münih II", "away": "Unterhaching"})
+    assert not genc_lig_mi({"league": "İngiltere Premier Lig", "home": "Arsenal", "away": "Chelsea"})
+    assert not genc_lig_mi({"league": "İspanya Kral Kupası", "home": "Granada", "away": "Athletic Bilbao"})
