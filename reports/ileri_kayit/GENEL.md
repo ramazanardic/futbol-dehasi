@@ -14,9 +14,9 @@ Kayıtlı maç: 817, sonucu doğrulanan: 696, sonuç bekleyen ya da doğrulanama
 LiveScore üzerinden doğrulanan sonuç: 367.
 İki kaynak bağlantısıyla elle doğrulanan sonuç: 28.
 İlk yarı skoru doğrulanan: 682/696 (İY, İY/MS ve yarı seçimleri yalnız bunlarda sonuçlanır).
-Çalışma: 171; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
-Son sonuç turu (2026-12-17T10:59:54+00:00): 76 arandı, 3 eklendi; 73 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
-Son tur saatine göre açık kayıtlar: 46 başlamamış, 2 ilk 90 dakikada, 73 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
+Çalışma: 172; Nesine erişilemeyen: 0; ESPN günü okunamayan: 0.
+Son sonuç turu (2026-12-17T11:15:05+00:00): 73 arandı, 0 eklendi; 72 bitmiş ESPN maçına eşleşmedi, 1 skor teyidi yok, 0 özet erişim hatası.
+Son tur saatine göre açık kayıtlar: 44 başlamamış, 4 ilk 90 dakikada, 73 arama penceresinde ama doğrulanmamış, 0 arama penceresinden eski.
 
 ## Pazar bazında isabet ve kalibrasyon
 
@@ -86,7 +86,7 @@ CLV: alınan oran × kapanış adil olasılığı − 1 (pozitif = kapanıştan 
 | Tür | Seçim | Sonuçlanan | Tutan | Ort. oran | Kâr (birim) | ROI | Ort. CLV |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Değer listesi (Nesine > keskin adil) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
-| Maç başına en güvenli tercih (Pas, oynanmaz) | 714 | 631 | 317 | 1.75 | -132.79 | −%21.0 ±6.6 | −%18.43 ±0.49 (n 613) |
+| Maç başına en güvenli tercih (Pas, oynanmaz) | 714 | 631 | 317 | 1.75 | -132.79 | −%21.0 ±6.6 | −%18.41 ±0.49 (n 616) |
 | Motor değerli seçimi (kayıt anındaki eşik) | 3 | 3 | 1 | 2.34 | -0.95 | −%31.7 ±133.9 | −%29.50 (n 1) |
 | Anlık Nesine gecikme uyarısı (taze borsa fiyatına göre ≥ %4) | 1 | 1 | 0 | 2.55 | -1.00 | −%100.0 ±0.0 | - (n 0) |
 

@@ -2,7 +2,7 @@
 
 [Etkileşimli paneli indir](https://raw.githubusercontent.com/ramazanardic/futbol-dehasi/main/reports/ileri_kayit/panel.html). İndirilen HTML dosyasını tarayıcıda açınca veriler dakikada bir yenilenir.
 
-Son kayıt turu (UTC) 2026-12-17T10:59:54+00:00.
+Son kayıt turu (UTC) 2026-12-17T11:15:05+00:00.
 Maç öncesi tahmin 817, doğrulanmış sonuç 696.
 
 ## Aynı karar penceresinde 1X2 kör testi
@@ -40,13 +40,13 @@ Başlama gününe göre son veri bulunan günde, maç öncesi ilk ve son kayıt 
 
 | Gün (TSİ) | Maç | Pazar | İlk | Son | Değişim |
 |---|---|---|---:|---:|---:|
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X + KG Yok | 5.37 | 8.20 | +52.70% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + 1.5 Üst | 3.97 | 6.05 | +52.39% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | 2Y 2 | 3.08 | 4.30 | +39.61% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Yok | 7.86 | 10.25 | +30.41% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X + KG Var | 3.29 | 2.41 | -26.75% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | Hnd(-1) 2 | 1.65 | 2.08 | +26.06% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | 2.5 Üst + KG Yok | 7.11 | 5.33 | -25.04% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Var | 3.94 | 4.78 | +21.32% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | Hnd(-1) 1 | 2.45 | 1.93 | -21.22% |
-| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X + 1.5 Üst | 3.88 | 4.68 | +20.62% |
+| 2026-12-17 | Al-Hilal Riyadh – Abha | MS X + KG Var | 1.37 | 16.05 | +1071.53% |
+| 2026-12-17 | Al-Hilal Riyadh – Abha | MS 2 + KG Var | 15.20 | 34.50 | +126.97% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Var | 5.37 | 11.80 | +119.74% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + 1.5 Üst | 3.97 | 8.70 | +119.14% |
+| 2026-12-17 | Al-Hilal Riyadh – Abha | MS 1 + KG Yok | 34.50 | 1.33 | -96.14% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | 2Y 2 | 3.08 | 5.48 | +77.92% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS 2 + KG Yok | 7.86 | 13.25 | +68.58% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | Hnd(-1) 2 | 1.65 | 2.59 | +56.97% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X + KG Var | 3.94 | 5.79 | +46.95% |
+| 2026-12-17 | Persib Bandung – Johor Darul Ta'zim | MS X + 1.5 Üst | 3.88 | 5.63 | +45.10% |
