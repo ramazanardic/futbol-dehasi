@@ -38,6 +38,9 @@ RESULT_WAIT_MINUTES = 90
 RESULT_LOOKBACK_DAYS = 10
 KINDS = ("meta_golge", "pro", "pro_golge", "pro_xg", "tahminler", "fiyatlar", "secimler", "sonuclar", "calisma", "kadro",  # kadro: scripts/ilk11_guncelle.py
          "nesine", "uyari", "mac_onu", "kor_pazar", "faz6_golge")  # uyari: scripts/nesine_uyari.py (anlık Nesine gecikme uyarıları)
+DAILY_KINDS = frozenset({"kor_pazar"})  # günlük klasöre yazılabilen tek tür; diğerleri yalnız YYYY-AA
+FOLDER_MONTH = re.compile(r"\d{4}-\d{2}")
+FOLDER_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 HTFT = ("1/1", "1/0", "1/2", "0/1", "0/0", "0/2", "2/1", "2/0", "2/2")
 
 _RETRY_LEDGER_KEYS = {
@@ -143,6 +146,10 @@ class Ledger:
         by_month: dict[str, list[str]] = defaultdict(list)
         for r in rows:
             by_month[month_of(r)].append(json.dumps(r, ensure_ascii=False, sort_keys=True))
+        allowed = FOLDER_DAY if kind in DAILY_KINDS else FOLDER_MONTH
+        wrong = sorted(m for m in by_month if not (FOLDER_MONTH.fullmatch(m) or allowed.fullmatch(m)))
+        if wrong:  # tek kanonik düzen: ay klasörü; günlük klasör yalnız DAILY_KINDS için (hiçbir satır yazılmaz)
+            raise ValueError(f"{kind} için geçersiz klasör: {', '.join(wrong)}")
         n = 0
         for month, lines in sorted(by_month.items()):
             p = self.path(kind, month)
