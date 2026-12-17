@@ -34,34 +34,34 @@ def _rec(**kw):
 
 # ---------------------------------------------------------------- 1. kâra göre seçim
 # ---------------------------------------------------------------- 2. sabah kadro riski
-def test_doubtful_keeper_vetoes_dependent_side_only():
+def test_doubtful_keeper_is_a_note_for_dependent_side():
     research = {"tm_absences": {"home": _rec(injuries=[{"name": "Kaleci", "importance": "GK1+CORE", "state": "doubt"}])}}
     v = kadro_karar(research, "MS 1")
-    assert v["karar"] == "veto" and "kaleci şüpheli" in v["gerekce"]
+    assert v["karar"] == "uyari" and "kaleci şüpheli" in v["gerekce"]
     assert kadro_karar(research, "MS 2")["karar"] == "uyari"
 
 
-def test_doubtful_key_player_vetoes_and_overs_depend_on_both_sides():
+def test_doubtful_key_player_note_and_overs_depend_on_both_sides():
     research = {"tm_absences": {"away": _rec(injuries=[{"name": "Forvet", "importance": "TOP_SCORER(9G)+CORE", "state": "doubt"}])}}
-    assert kadro_karar(research, "2.5 Üst")["karar"] == "veto"
-    assert kadro_karar(research, "MS 2")["karar"] == "veto"
+    assert kadro_karar(research, "2.5 Üst")["karar"] == "uyari"
+    assert kadro_karar(research, "MS 2")["karar"] == "uyari"
     assert kadro_karar(research, "MS 1")["karar"] == "uyari"
     bench = {"tm_absences": {"away": _rec(injuries=[{"name": "Yedek", "importance": "BENCH", "state": "doubt"}])}}
     assert kadro_karar(bench, "MS 2")["karar"] == "onay"
 
 
-def test_note_doubts_and_rotation_veto_without_absence_feed():
+def test_note_doubts_and_rotation_note_without_absence_feed():
     note = {"takimlar": {"ev": {"supheli": [{"oyuncu": "X", "rol": "MID", "onem": 2}]}, "dep": {}}}
     v = kadro_karar(None, "MS 1", note=note)
-    assert v["karar"] == "veto" and "önemli oyuncu şüpheli" in v["gerekce"]
+    assert v["karar"] == "uyari" and "önemli oyuncu şüpheli" in v["gerekce"]
     rot = {"takimlar": {"ev": {}, "dep": {"rotasyon": {"avrupa_maci": "UEFA Avrupa Ligi", "dinlenme_gun": 3}}}}
-    assert kadro_karar(None, "MS 2", note=rot)["karar"] == "veto"
+    assert kadro_karar(None, "MS 2", note=rot)["karar"] == "uyari"
     assert kadro_karar(None, "MS 1", note=rot)["karar"] == "veri_yok"  # rakibin rotasyonu MS 1'i elemez
 
 
 def test_rotation_from_espn_rest_days_and_competition():
     euro = {"teams": {"home": {"rest_days": 3.0, "last_competition": "UEFA Champions League"}}}
-    assert kadro_karar(euro, "MS 1")["karar"] == "veto"
+    assert kadro_karar(euro, "MS 1")["karar"] == "uyari"
     unknown = {"teams": {"home": {"rest_days": 3.0}}}
     u = kadro_karar(unknown, "MS 1")
     assert u["karar"] == "uyari" and "bilinmiyor" in u["gerekce"]
@@ -71,7 +71,7 @@ def test_rotation_from_espn_rest_days_and_competition():
     assert kadro_karar(rested, "MS 1")["karar"] == "veri_yok"
 
 
-def test_conflicting_predicted_lineups_veto_and_official_xi_skips_morning_checks():
+def test_conflicting_predicted_lineups_note_and_official_xi_skips_morning_checks():
     xi = [f"Oyuncu {c}" for c in "ABCDEFGHIJK"]
     other = xi[:7] + ["Yeni W", "Yeni X", "Yeni Y", "Yeni Z"]
     note_conflict = {"takimlar": {"ev": {"muhtemel_11": {
@@ -79,7 +79,7 @@ def test_conflicting_predicted_lineups_veto_and_official_xi_skips_morning_checks
         "kaynaklar": [{"kaynak": "kaynak_b", "oyuncular": other}],
     }}, "dep": {}}}
     v = kadro_karar({}, "MS 1", note=note_conflict)
-    assert v["karar"] == "veto" and "çelişkili" in v["gerekce"]
+    assert v["karar"] == "uyari" and "çelişkili" in v["gerekce"]
     note_same = {"takimlar": {"ev": {"muhtemel_11": {
         "durum": "tahmini", "kaynak": "kaynak_a", "oyuncular": xi,
         "kaynaklar": [{"kaynak": "kaynak_b", "oyuncular": xi}],
@@ -90,7 +90,7 @@ def test_conflicting_predicted_lineups_veto_and_official_xi_skips_morning_checks
     research_fm = {"fotmob": {"lineup_type": "predicted", "home_lineup": {"starters": other}}}
     assert kadro_karar(research_fm, "MS 1", note=note_single)["karar"] == "veri_yok"
     flagged = {"takimlar": {"ev": {"muhtemel_11": {"durum": "tahmini", "celiski": "iki kaynak farklı kaleci"}}, "dep": {}}}
-    assert kadro_karar(None, "MS 1", note=flagged)["karar"] == "veto"
+    assert kadro_karar(None, "MS 1", note=flagged)["karar"] == "uyari"
     confirmed = {"tm_absences": {"home": _rec(lineup_confirmed=True, start_xi=["K", *xi[:10]],
                                               injuries=[{"name": "K", "importance": "GK1", "state": "doubt"}])}}
     assert kadro_karar(confirmed, "MS 1")["karar"] == "onay"
@@ -108,12 +108,12 @@ def test_weighted_absence_index_uses_minutes_and_value():
     assert weighted_absence_index(rec) == pytest.approx(0.8 * 1.15 + 0.3)
 
 
-def test_weighted_index_gate_vetoes_depleted_side_and_count_rule_is_kept():
+def test_weighted_index_flags_depleted_side_and_count_rule_is_kept():
     core = [{"name": f"P{i}", "min_pct": 80, "importance": "CORE"} for i in range(4)]
     research = {"tm_absences": {"home": _rec(injuries=core)}}
     assert weighted_absence_index(research["tm_absences"]["home"]) >= ABSENCE_INDEX_VETO
     v = kadro_karar(research, "MS 1")
-    assert v["karar"] == "veto" and "ağırlıklı eksik endeksi" in v["gerekce"]
+    assert v["karar"] == "uyari" and "ağırlıklı eksik endeksi" in v["gerekce"]
     assert kadro_karar(research, "MS 2")["karar"] == "uyari"
     # sayı bazlı uyarılar sürer (ek kapı, gevşetme yok)
     two_def = {"tm_absences": {"home": _rec(def_core_out=2)}}
@@ -143,11 +143,11 @@ def test_first_leg_is_read_from_the_home_teams_perspective():
                                  season=2026, round_name="Round of 16", kickoff=KO) is None
 
 
-def test_second_leg_veto_for_leader_and_overs_only():
+def test_second_leg_lead_is_a_note_not_a_veto():
     res = {"iki_ayak": {"durum": "rovans", "ev_toplam": 3, "dep_toplam": 0, "fark": 3}}
-    assert IA.iki_ayak_karar(res, "MS 1")["karar"] == "veto"
-    assert IA.iki_ayak_karar(res, "2.5 Üst")["karar"] == "veto"
-    assert IA.iki_ayak_karar(res, "KG Var")["karar"] == "veto"
+    assert IA.iki_ayak_karar(res, "MS 1")["karar"] == "uyari"
+    assert IA.iki_ayak_karar(res, "2.5 Üst")["karar"] == "uyari"
+    assert IA.iki_ayak_karar(res, "KG Var")["karar"] == "uyari"
     assert IA.iki_ayak_karar(res, "MS 2")["karar"] == "uyari"
     assert IA.iki_ayak_karar(res, "2.5 Alt")["karar"] == "uyari"
     close = {"iki_ayak": {"durum": "rovans", "fark": -1}}
@@ -185,6 +185,6 @@ def test_confirmed_lineup_only_clears_doubt_for_players_actually_named():
     present = FA.merge_records(doubtful, lineup("Alisson Becker"))
     conflicted = FA.merge_records(doubtful, lineup("Alisson Becker"), lineup("Caoimhín Kelleher"))
     for record in (missing, conflicted, _rec(lineup_confirmed=True, injuries=doubtful["injuries"])):
-        assert kadro_karar({"tm_absences": {"home": record}}, "MS 1")["karar"] == "veto"
+        assert kadro_karar({"tm_absences": {"home": record}}, "MS 1")["karar"] == "uyari"
     assert present["start_xi"] == ["Alisson Becker", *teammates]
     assert kadro_karar({"tm_absences": {"home": present}}, "MS 1")["karar"] == "onay"

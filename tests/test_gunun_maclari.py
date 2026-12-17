@@ -387,15 +387,18 @@ def test_st_deger_picks_yari_value_and_labels_extended_model_candidates(tmp_path
     assert "Ek pazar adayları (Model tahmini, çoklu büro doğrulaması yok)" in txt
 
 
-def test_st_eleme_drops_pick_on_gk1_veto_and_keeps_warning_note(tmp_path):
+def test_st_eleme_keeps_pick_on_gk1_absence_and_adds_warning_note(tmp_path):
+    # Keskin kapanış fiyatı kadro haberini içerir; eksik kaleci seçimi elemez, yalnız not düşer.
     ctx, m = _priced_match(tmp_path)
+    picks, rows = list(m.tercih["degerli"]), list(ctx.value_rows)
     ctx.extra["kadro_research"] = {
         m.key: {"tm_absences": {"home": {"source": "fpl", "gk1_out": True}}, "teams": {}},
     }
-    note = G.st_eleme(ctx)
-    assert "kadro vetosu 1" in note
-    assert m.tercih["degerli"] == [] and ctx.value_rows == []
-    assert any("1. kaleci eksik" in e["neden"] for e in m.elenen)
+    G.st_eleme(ctx)
+    assert m.tercih["degerli"] == picks and picks
+    assert [r["selection"] for r in ctx.value_rows] == [r["selection"] for r in rows]
+    assert not m.elenen
+    assert any("1. kaleci eksik" in n for n in m.notlar)
 
 
 def test_report_excludes_pas_comparisons(tmp_path):

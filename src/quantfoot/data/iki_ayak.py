@@ -17,18 +17,12 @@ from typing import Any
 import requests
 
 from quantfoot.data import free_absences as FA
-from quantfoot.data.kadro_kontrol import _is_cup, _sides_for
+from quantfoot.data.kadro_kontrol import _is_cup
 
 AF_H2H = "https://v3.football.api-sports.io/fixtures/headtohead"
-SECOND_LEG_AGG_VETO = 3   # rövanş öncesi toplamda ≥ 3 gol önde: öndeki taraf / Üst bacakları veto
 SECOND_LEG_AGG_WARN = 2   # 2 gol önde: uyarı
 FIRST_LEG_MAX_DAYS = 60   # ilk ayak en çok bu kadar gün önce oynanmış olmalı
 _FINISHED = {"FT", "AET", "PEN"}
-
-
-def _over_like(name: str) -> bool:
-    n = (name or "").strip()
-    return n == "KG Var" or ("Üst" in n and "Alt" not in n and not n.startswith("DEĞİL("))
 
 
 def first_leg_from_h2h(payload: Any, *, home_id: int, away_id: int, league_id: int | None, season: int | None,
@@ -125,7 +119,7 @@ def attach_second_legs(matches: list[dict], fixtures: list[dict], *, budget=None
 
 
 def iki_ayak_karar(research: dict | None, selection: str = "") -> dict[str, Any]:
-    """``{"karar": "veto"|"uyari"|"onay"|"veri_yok"|"yok", "gerekce": str|None}`` (``yok``: kupa bağlamı yok)."""
+    """``{"karar": "uyari"|"onay"|"veri_yok"|"yok", "gerekce": str|None}`` (``yok``: kupa bağlamı yok); elemez."""
     ctx = (research or {}).get("iki_ayak")
     if not isinstance(ctx, dict):
         return {"karar": "yok", "gerekce": None}
@@ -143,7 +137,4 @@ def iki_ayak_karar(research: dict | None, selection: str = "") -> dict[str, Any]
     leader = "home" if fark > 0 else "away"
     lab = {"home": "Ev", "away": "Dep"}[leader]
     why = f"rövanş: {lab} ilk ayaktan toplamda {lead} gol önde ({ctx.get('ev_toplam')}-{ctx.get('dep_toplam')})"
-    hits_leader = _sides_for(selection) == {leader} and "Alt" not in selection
-    if lead >= SECOND_LEG_AGG_VETO and (_over_like(selection) or hits_leader):
-        return {"karar": "veto", "gerekce": why + " — öndeki taraf/Üst temkini"}
     return {"karar": "uyari", "gerekce": why}

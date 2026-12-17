@@ -1,8 +1,9 @@
-"""Maç öncesi sakat/kadro kontrolü: veto ve uyarı notu.
+"""Maç öncesi sakat/kadro kontrolü: yalnız uyarı notu.
 
 API-Football / FPL / ESPN kadro verisi ``research["tm_absences"]`` (ve varsa ``research["web"]``) üzerinden okunur.
-Not olasılığı, oranı veya eşiği değiştirmez; yalnız eleyebilir (veto) veya işaretleyebilir (uyarı).
-Veri yoksa bacak elenmez (kota/anahtar/önbellek boş olabilir).
+Not olasılığı, oranı veya eşiği değiştirmez ve hiçbir seçimi elemez. Ölçüm (``data/ileri_kayit``, 234 sonuçlanmış maç):
+eksik farkı keskin kapanış fiyatının üstüne bilgi eklemiyor (korelasyon 0,03); fiyat kadro haberini zaten içeriyor.
+``sabah_kadro_riski`` riskleri güçlü (``veto`` listesi, eski adıyla) ve hafif (``uyari``) diye ayırır; ikisi de nottur.
 """
 
 from __future__ import annotations
@@ -254,7 +255,7 @@ def sabah_kadro_riski(research: dict | None, selection: str = "", note: dict | N
 
 
 def kadro_karar(research: dict | None, selection: str = "", note: dict | None = None) -> dict[str, Any]:
-    """``{"karar": "veto"|"uyari"|"onay"|"veri_yok", "gerekce": str|None, "kaynak": str|None}``.
+    """``{"karar": "uyari"|"onay"|"veri_yok", "gerekce": str|None, "kaynak": str|None}`` (hiçbir seçimi elemez).
 
     ``note``: aynı maçın doğrulanmış araştırma notu (şüpheli/rotasyon/tahmini ilk 11); sabah kadro riski buradan da okunur."""
     sides = _absences(research)
@@ -282,8 +283,6 @@ def kadro_karar(research: dict | None, selection: str = "", note: dict | None = 
         crit = rec.get("critical_absences") or []
         if len(crit) >= 3 and not rec.get("gk1_out"):
             warn_bits.append(f"{lab}: {len(crit)} kritik eksik")
-    if veto_bits:
-        return {"karar": "veto", "gerekce": "; ".join(veto_bits) + " — banko değil", "kaynak": kaynak}
-    if warn_bits:
-        return {"karar": "uyari", "gerekce": "; ".join(warn_bits), "kaynak": kaynak}
+    if veto_bits or warn_bits:
+        return {"karar": "uyari", "gerekce": "; ".join(veto_bits + warn_bits), "kaynak": kaynak}
     return {"karar": "onay", "gerekce": None, "kaynak": kaynak}

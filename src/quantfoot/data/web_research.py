@@ -14,7 +14,7 @@ Understat bu adımda yok (bot koruması nedeniyle buradan erişilemiyordu); eri�
 araştırma bu kaynakları kullanabilir — sitenin kullanım koşullarına ve hız sınırına uyulur.
 
 Çıktı ``research["web"]`` altına yazılır; ``research["teams"][taraf]`` içinde eksik alanlar (form, last5, table) doldurulur
-(mevcut ESPN değerlerinin üzerine YAZILMAZ). Sakatlık kalkanı ve kadro veto/uyarı notu ``settings.FREE_ABSENCES_ENABLED`` (varsayılan açık) ile bağlanır; P değişmez.
+(mevcut ESPN değerlerinin üzerine YAZILMAZ). Sakatlık kalkanı ve kadro uyarı notu ``settings.FREE_ABSENCES_ENABLED`` (varsayılan açık) ile bağlanır; P değişmez.
 """
 
 from __future__ import annotations
@@ -648,7 +648,7 @@ def normalize_into(rec: dict, web: dict, *, shield: bool) -> None:
     res = rec.setdefault("research", {"teams": {}, "flags": [], "motivation": {}})
     res["web"] = web
     if isinstance(web.get("iki_ayak"), dict):
-        res["iki_ayak"] = web["iki_ayak"]  # rövanş vetosu (iki_ayak.iki_ayak_karar) buradan okur
+        res["iki_ayak"] = web["iki_ayak"]  # rövanş notu (iki_ayak.iki_ayak_karar) buradan okur
     for side in ("home", "away"):  # yalnız var olan ESPN takım kaydı tamamlanır; yeni kayıt AÇILMAZ (teams varlığı
         w = web["takimlar"].get(side) or {}  # kupon uygunluğunu belirler -> web verisi tek başına bunu değiştirmemeli)
         t = (res.get("teams") or {}).get(side)

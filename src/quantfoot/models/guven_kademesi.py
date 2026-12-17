@@ -1,7 +1,7 @@
 """Güven kademesi (Faz 6): Tier A / B / C / PAS — ölçülmüş isabete dayalı.
 
-Kademe bir **güven** etiketidir, değer onayı değildir. Resmî kasa onayı ``AGENTS.md`` kuralları (taze keskin fiyat,
-pazara bağlı en az %4 / %5 avantaj, en az 1,25 oran) ile ayrıca verilir; kademe bu kuralları gevşetmez.
+Kademe bir **güven** etiketidir, değer onayı değildir. Değer onayı beklenen değer filtresiyle (taze keskin fiyat,
+pazara bağlı en az %4 / %5 avantaj) ayrıca verilir; kademe bu filtreyi gevşetmez.
 
 Eşikler geçmiş örneklem dışı tahminlerden öğrenilir: isabetin olasılığa göre izotonik eğrisinin hedefi geçtiği
 en küçük olasılık (A %75, B %65, C %55); üstteki seçimlerin toplu isabetinin Wilson alt sınırı da hedefi geçmeli.

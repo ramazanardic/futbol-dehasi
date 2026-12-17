@@ -1126,14 +1126,14 @@ def _celisiyor(market: Any, celisen: list[str]) -> bool:
 
 
 def st_eleme(ctx: Ctx) -> str:
-    """Fiyatı eski maçın tercihini, araştırmanın ve kadro/fikstür kapısının veto ettiği seçimleri çıkarır."""
+    """Fiyatı eski maçın tercihini ve araştırmanın çeliştiği seçimleri çıkarır; kadro/fikstür riski yalnız nottur."""
     _need_matches(ctx)
     from quantfoot.data.kadro_kontrol import kadro_karar
 
     stale = {id(m) for m in stale_matches(ctx)}
     kadro_map = ctx.extra.get("kadro_research") or {}
     fpl_raw = ctx.extra.get("fpl_raw") or {}
-    n_stale = n_celiski = n_kadro = 0
+    n_stale = n_celiski = 0
     for m in ctx.matches:
         celisen = (m.arastirma or {}).get("celisen") or []
         kadro_res = kadro_map.get(m.key)
@@ -1161,31 +1161,9 @@ def st_eleme(ctx: Ctx) -> str:
                     m.elenen += [{"secim": g, "neden": "araştırma motorla çelişiyor"} for g in dict.fromkeys(gone)]
                     n_celiski += 1
                 m.tercih = {"en_olasi": likeliest, "degerli": keep}
-            if kadro_res and m.tercih:
-                likeliest, value = m.tercih.get("en_olasi"), m.tercih.get("degerli") or []
-                keep, vetoed = [], []
-                for p in value:
-                    karar = kadro_karar(kadro_res, p["market"])
-                    if karar["karar"] == "veto":
-                        vetoed.append((p["market"], karar["gerekce"] or "kadro riski"))
-                    else:
-                        keep.append(p)
-                        if karar["karar"] == "uyari" and karar["gerekce"]:
-                            note = f"Kadro/fikstür uyarısı: {karar['gerekce']}"
-                            if note not in m.notlar:
-                                m.notlar.append(note)
-                if likeliest:
-                    karar_s = kadro_karar(kadro_res, likeliest["market"])
-                    if karar_s["karar"] == "veto":
-                        vetoed.append((likeliest["market"], karar_s["gerekce"] or "kadro riski"))
-                        likeliest = None
-                if vetoed:
-                    m.elenen += [{"secim": s, "neden": g} for s, g in vetoed]
-                    n_kadro += 1
-                m.tercih = {"en_olasi": likeliest, "degerli": keep}
-            elif kadro_res:
+            if kadro_res:
                 karar = kadro_karar(kadro_res, "")
-                if karar["karar"] in ("veto", "uyari") and karar["gerekce"]:
+                if karar["karar"] == "uyari" and karar["gerekce"]:
                     note = f"Kadro/fikstür uyarısı: {karar['gerekce']}"
                     if note not in m.notlar:
                         m.notlar.append(note)
@@ -1193,19 +1171,15 @@ def st_eleme(ctx: Ctx) -> str:
                 m.model_adaylari = [
                     p for p in m.model_adaylari
                     if not _celisiyor(p["market"], celisen)
-                    and not (kadro_res and kadro_karar(kadro_res, p["market"])["karar"] == "veto")
                 ]
-        if (celisen or kadro_res) and m.nesine_ad:
+        if celisen and m.nesine_ad:
             before = len(ctx.value_rows)
             kept_rows = []
-            removed_cel = removed_kad = False
+            removed_cel = False
             for r in ctx.value_rows:
                 same = [str(r.get("home")), str(r.get("away"))] == m.nesine_ad
                 if same and celisen and _celisiyor(r.get("selection"), celisen):
                     removed_cel = True
-                    continue
-                if same and kadro_res and kadro_karar(kadro_res, str(r.get("selection") or ""))["karar"] == "veto":
-                    removed_kad = True
                     continue
                 kept_rows.append(r)
             ctx.value_rows = kept_rows
@@ -1213,16 +1187,12 @@ def st_eleme(ctx: Ctx) -> str:
                 if removed_cel and not any(e["neden"].startswith("araştırma") for e in m.elenen):
                     m.elenen.append({"secim": "değer listesi", "neden": "araştırma motorla çelişiyor"})
                     n_celiski += 1
-                if removed_kad and not any("kadro" in e["neden"] or "eksik" in e["neden"] or "rotasyon" in e["neden"]
-                                           for e in m.elenen):
-                    n_kadro += 1
     # Miktar tavanları (maç %2, gün %10) yalnız listede kalan seçimlere göre: çıkarılan seçim günün tavanını
     # paylaşmasın (önceden miktar elemeden önce hesaplanıyor, kalan seçimler gereksiz küçülüyordu).
     from quantfoot.strategy.bahis_miktari import miktar_ekle
 
     ctx.value_rows = miktar_ekle(ctx.value_rows)
-    return (f"eski fiyatlı {n_stale} maçın tercihi, araştırmayla çelişen {n_celiski} maçın seçimi, "
-            f"kadro vetosu {n_kadro} maç elendi")
+    return f"eski fiyatlı {n_stale} maçın tercihi, araştırmayla çelişen {n_celiski} maçın seçimi elendi"
 
 
 def st_tam_dosya(ctx: Ctx) -> str:
@@ -1340,7 +1310,7 @@ def report_match(match, now):
     over = (match.kapanis or {}).get("2.5 Üst")
     if not main_issue and not goal_issue and isinstance(over, (float, int)) and 0 < over < 1:
         # Scenario heuristic, not a calibrated estimate used by the closing engine.
-        gate["dinamik_rho"] = round(dynamic_rho(1.6 + 2.2 * over, match.league or match.nesine_lig), 4)
+        gate["dinamik_rho"] = round(dynamic_rho(1.6 + 2.2 * over), 4)
     row["konsensus_kapisi"] = gate
     row["onayli_secimler"] = approved
     row["karar"] = "DEĞER" if approved else "PAS"

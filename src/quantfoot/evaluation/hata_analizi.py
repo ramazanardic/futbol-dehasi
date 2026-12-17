@@ -33,7 +33,7 @@ MIN_N = 30            # kalıp işaretlemek için en az sonuçlanmış seçim
 Z_ESIK = -1.96        # tutan sayısı beklenenden bu kadar standart sapma aşağıdaysa kalıp
 ESKI_FIYAT_SAAT = 2.0
 UZUN_ORAN_P = 0.40
-PAS_TURLERI = ("en_guvenli",)  # değer değil, "en olası ≥1,25"; oynanmaz, hata analizine girmez
+PAS_TURLERI = ("en_guvenli",)  # değer değil, "en olası"; oynanmaz, hata analizine girmez
 
 NEDEN_ACIKLAMA = {
     "negatif_ev": "seçim anında keskin fiyata göre değersizdi (EV < 0)",
@@ -324,7 +324,7 @@ def render(a: Mapping[str, Any]) -> str:
     pas_satir = []
     if pas.get("secim"):
         pas_satir = ["## Pas tercihleri (oynanmaz)", "",
-                     "Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta 1,25 ve üstü en olası "
+                     "Maç başına en güvenli tercih değer değil, değerli seçimi olmayan maçta en olası "
                      "seçenek; raporda Pas yazar. Yukarıdaki nedenlere ve kalıplara girmez.", "",
                      f"Kayıtlı {pas['secim']}, sonuçlanan {pas['sonuclanan']}, tutan {pas['tutan']} (beklenen "
                      f"{pas.get('beklenen_tutan', '–')}). Oynansaydı kâr/zarar {pas['kar']:+.2f} birim, kapanışa "
