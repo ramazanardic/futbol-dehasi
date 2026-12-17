@@ -146,8 +146,11 @@ def test_bet_builder_agrees_with_single_markets(bundle, goals):
     assert price_bet_builder(["MS 1", "A: Gol Atar"], j, players=pl).correlation_ratio > 1
     assert price_bet_builder(["MS 2", "A: Gol Atar"], j, players=pl).correlation_ratio < 1
     c = CornerDistribution.from_expectations(5.5, 4.5)
-    cross = price_bet_builder(["MS 1", "Korner 9.5 Üst"], j, corners=c)
-    assert cross.probability == pytest.approx(goals["Maç Sonucu"]["MS 1"] * c.prob("Korner 9.5 Üst"))
+    # Corners follow the game state (audit O33): alone a corner leg keeps the book price, and summed over
+    # the three results the combination gives the single corner market back.
+    assert price_bet_builder(["Korner 9.5 Üst"], j, corners=c).probability == pytest.approx(c.prob("Korner 9.5 Üst"))
+    by_result = [price_bet_builder([r, "Korner 9.5 Üst"], j, corners=c).probability for r in ("MS 1", "MS X", "MS 2")]
+    assert sum(by_result) == pytest.approx(c.prob("Korner 9.5 Üst"), abs=1e-9)
     with pytest.raises(KeyError):
         price_bet_builder(["Uydurma Pazar"], j)
 
