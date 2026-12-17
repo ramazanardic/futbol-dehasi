@@ -267,3 +267,118 @@ def test_polymarket_is_not_a_sharp_source():
     assert source_rank("Polymarket (borsa)") == 3
     assert source_rank("Smarkets (borsa)") == 1
     assert source_rank("Pinnacle (TheOddsAPI)") == 0
+
+
+def _three_way_event(home: str, away: str, slug: str = "cdr-rea-rma-2026-12-16") -> tuple[dict, dict]:
+    ko = dt.datetime(2026, 12, 16, 19, 0, tzinfo=dt.timezone.utc).isoformat()
+    ev = {
+        "id": "ev-x", "slug": slug, "title": f"{home} vs. {away}", "seriesSlug": "copa-del-rey",
+        "gameStartTime": ko, "volume": 150_000.0, "liquidity": 60_000.0,
+        "markets": [
+            {"question": f"Will {home} win on 2026-12-16?", "groupItemTitle": home, "conditionId": "c-h",
+             "outcomes": '["Yes","No"]', "clobTokenIds": '["h-y","h-n"]', "volume": 50_000},
+            {"question": f"Will {home} vs. {away} end in a draw?", "groupItemTitle": f"Draw ({home} vs. {away})",
+             "conditionId": "c-d", "outcomes": '["Yes","No"]', "clobTokenIds": '["d-y","d-n"]', "volume": 20_000},
+            {"question": f"Will {away} win on 2026-12-16?", "groupItemTitle": away, "conditionId": "c-a",
+             "outcomes": '["Yes","No"]', "clobTokenIds": '["a-y","a-n"]', "volume": 80_000},
+        ],
+    }
+    books = {
+        "h-y": {"bids": [{"price": "0.06", "size": "9000"}], "asks": [{"price": "0.07", "size": "9000"}]},
+        "d-y": {"bids": [{"price": "0.10", "size": "9000"}], "asks": [{"price": "0.11", "size": "9000"}]},
+        "a-y": {"bids": [{"price": "0.83", "size": "9000"}], "asks": [{"price": "0.84", "size": "9000"}]},
+    }
+    return ev, books
+
+
+def test_teams_sharing_a_word_still_get_a_full_1x2_board():
+    now = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
+    for home, away in (("Real Ávila CF", "Real Madrid CF"), ("Manchester United FC", "Manchester City FC"),
+                       ("Sporting CP", "Sporting de Gijón")):
+        ev, books = _three_way_event(home, away)
+        rec = parse_event_to_reference(ev, books, now=now)
+        assert rec is not None, (home, away)
+        assert rec["x12"][2] < rec["x12"][1] < rec["x12"][0]  # deplasman favori; ev ve deplasman karışmadı
+
+
+def test_soccer_tags_come_from_tag_ids_and_are_queried_as_tag_id():
+    from quantfoot.data import polymarket as pm
+
+    class _Sess:
+        def get(self, url, params=None, timeout=None):
+            class R:
+                status_code = 200
+
+                @staticmethod
+                def json():
+                    return [
+                        {"sport": "epl", "tags": "1,100639,100350,82,306", "primaryTagId": 306},
+                        {"sport": "cricpakt20cup", "name": "National T20 Cup", "tags": "1,100639,517,104074"},
+                        {"sport": "nba", "tags": "1,100639,28,745"},
+                    ]
+            return R()
+
+    tags = pm.fetch_sports_tags(_Sess())
+    assert tags[0] == pm.SOCCER_TAG_ID
+    assert {"82", "306"} <= set(tags)
+    assert not {"1", "100639", "517", "104074", "28", "745"} & set(tags)
+    assert pm.tag_params("306") == {"tag_id": "306"}
+    assert pm.tag_params("soccer") == {"tag_slug": "soccer"}
+
+
+def test_halftime_sub_event_merges_and_props_events_are_not_matches():
+    from quantfoot.data.polymarket import merge_sub_events
+
+    ev, books = _three_way_event("Arsenal FC", "Chelsea FC", slug="epl-ars-che-2026-12-16")
+    ht = {"id": "ht", "slug": "epl-ars-che-2026-12-16-halftime-result", "title": "Arsenal FC vs. Chelsea FC - Halftime Result",
+          "markets": [
+              {"question": "Arsenal FC leading at halftime?", "groupItemTitle": "Arsenal FC",
+               "outcomes": '["Yes","No"]', "clobTokenIds": '["ht-h","ht-hn"]', "volume": 9000},
+              {"question": "Arsenal FC vs. Chelsea FC: Draw at halftime?", "groupItemTitle": "Draw",
+               "outcomes": '["Yes","No"]', "clobTokenIds": '["ht-d","ht-dn"]', "volume": 9000},
+              {"question": "Chelsea FC leading at halftime?", "groupItemTitle": "Chelsea FC",
+               "outcomes": '["Yes","No"]', "clobTokenIds": '["ht-a","ht-an"]', "volume": 9000}]}
+    first = {"id": "fs", "slug": "epl-ars-che-2026-12-16-first-team-to-score",
+             "title": "Arsenal FC vs. Chelsea FC - First Team to Score", "markets": []}
+    merged = merge_sub_events([ev, ht, first])
+    assert list(merged) == ["epl-ars-che-2026-12-16"]
+    books.update({
+        "ht-h": {"bids": [{"price": "0.05", "size": "5000"}], "asks": [{"price": "0.06", "size": "5000"}]},
+        "ht-d": {"bids": [{"price": "0.40", "size": "5000"}], "asks": [{"price": "0.41", "size": "5000"}]},
+        "ht-a": {"bids": [{"price": "0.53", "size": "5000"}], "asks": [{"price": "0.54", "size": "5000"}]},
+    })
+    rec = parse_event_to_reference(merged["epl-ars-che-2026-12-16"], books,
+                                   now=dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc))
+    assert rec is not None and rec["x12"] is not None
+    assert set(rec["markets"]["Half-Time Result"]) == {"HOME|Arsenal FC", "DRAW|Draw", "AWAY|Chelsea FC"}
+
+
+def test_price_history_uses_data_api_v2_and_reads_new_shape(monkeypatch):
+    import datetime as dt
+    from quantfoot.data import polymarket as pm
+    now = dt.datetime(2026, 12, 17, 18, 0, tzinfo=dt.timezone.utc)
+    t = int(now.timestamp())
+    seen = {}
+
+    def fake(session, method, url, params=None, **kw):
+        seen["url"], seen["params"] = url, params
+        return {"data": [
+            {"timestamp": t - 24 * 3600, "price": 0.40, "resolution_seconds": 300},
+            {"timestamp": t - 6 * 3600, "price": 0.45, "resolution_seconds": 300},
+            {"timestamp": t - 3600, "price": 0.48, "resolution_seconds": 300},
+            {"timestamp": t - 60, "price": 0.50, "resolution_seconds": 0},
+        ], "pagination": {"has_more": False, "next_cursor": None}}
+
+    monkeypatch.setattr(pm, "_request_json", fake)
+    out = pm.fetch_price_history_deltas(object(), "123", now=now)
+    assert seen["url"].endswith("data-api.polymarket.com/v2/prices-history")
+    assert seen["params"]["token_id"] == "123" and "market" not in seen["params"]
+    assert out["delta_1h"] == 0.02 and out["delta_6h"] == 0.05 and out["delta_24h"] == 0.10
+
+
+def test_price_history_parser_drops_settlement_and_out_of_window_points():
+    from quantfoot.data.polymarket import parse_price_history
+    data = {"data": [{"timestamp": 100, "price": 0.3}, {"timestamp": 200, "price": 0.6},
+                     {"timestamp": 300, "price": 1.0}, {"timestamp": 50, "price": 0.2}]}
+    assert parse_price_history(data, start_ts=90, end_ts=400) == [(100.0, 0.3), (200.0, 0.6)]
+    assert parse_price_history({"history": []}) == []

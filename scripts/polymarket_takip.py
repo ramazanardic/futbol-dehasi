@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pencere", type=float, default=48.0, help="Saat cinsinden maç penceresi (varsayılan 48)")
     ap.add_argument("--min-hacim", type=float, default=MIN_VOLUME_USD, help="Minimum toplam hacim USD")
     ap.add_argument("--max-spread", type=float, default=MAX_SPREAD, help="Maksimum bid-ask spread (ör. 0.04)")
-    ap.add_argument("--steam", action="store_true", help="1s/6s fiyat kayması (CLOB prices-history) çek")
+    ap.add_argument("--steam", action="store_true", help="1s/6s fiyat kayması (Data API v2 prices-history) çek")
     ap.add_argument("--oi", action="store_true", help="Data API açık pozisyon (open interest USD) çek")
     ap.add_argument("--kaydet", action="store_true", help="data/ileri_kayit/&lt;ay&gt;/polymarket_golge.jsonl'a kaydet")
     ap.add_argument("--json", action="store_true", dest="as_json", help="Ham JSON çıktı ver")
