@@ -45,8 +45,9 @@ from quantfoot.models import yari_motoru as ym  # noqa: E402
 from quantfoot.evaluation.ileri_kayit import Ledger, outcome  # noqa: E402
 from quantfoot.evaluation.metrics import bootstrap_means  # noqa: E402
 from quantfoot.markets.nesine_deger import MS_KG_SIRASI, _eski_okuma, _ms_kg_hatasi  # noqa: E402
+from quantfoot.markets import xg_formu as xf  # noqa: E402
 from quantfoot.models.kapanis_motoru import (  # noqa: E402
-    calibrate_btts, devig_power_batch, market_probabilities, raise_btts,
+    calibrate_btts, devig_power_batch, market_probabilities, raise_btts, score_grid_from_market,
 )
 
 N = ym.N
@@ -282,17 +283,21 @@ def fit_btts_calibration(p_grid: np.ndarray, y: np.ndarray) -> tuple[float, floa
     return float(w[0]), float(w[1])
 
 
-def btts_calibrated_grids(priced: pd.DataFrame, raw: np.ndarray, season: int) -> tuple[np.ndarray, tuple[float, float]]:
+def btts_calibrated_grids(priced: pd.DataFrame, raw: np.ndarray, season: int,
+                          p1x2_all: np.ndarray | None = None) -> tuple[np.ndarray, tuple[float, float]]:
     """Canlı motordaki KG düzeltmesinin sızıntısız hali (denetim K3): katsayı yalnız ``season`` öncesi maçlardan,
     o sezona kadarki tüm tablolar bu katsayıyla KG'ye çekilir (Yarı Motoru da canlıdaki gibi düzeltilmiş tabloyla
-    kurulur). Canlı ``BTTS_CALIBRATION`` tüm sezonlardan uydurulduğu için geçmiş ölçümde kullanılamaz."""
+    kurulur). Canlı ``BTTS_CALIBRATION`` tüm sezonlardan uydurulduğu için geçmiş ölçümde kullanılamaz.
+    ``p1x2_all``: tabloların oturtulduğu 1X2 (xG formuyla kaydırılmışsa o); verilmezse Pinnacle fiyatı."""
     s = priced.season.to_numpy()
     hist = s < season
     y = ((priced.FTHome.to_numpy() > 0) & (priced.FTAway.to_numpy() > 0)).astype(float)
     kg = market_probabilities(raw)["KG Var"]
     w = fit_btts_calibration(kg[hist], y[hist])
     use = s <= season
-    p1x2 = devig_power_batch(priced[["PSHome", "PSDraw", "PSAway"]].to_numpy(float)[use])
+    if p1x2_all is None:
+        p1x2_all = devig_power_batch(priced[["PSHome", "PSDraw", "PSAway"]].to_numpy(float))
+    p1x2 = p1x2_all[use]
     over = devig_power_batch(priced[["PSOver25", "PSUnder25"]].to_numpy(float)[use])[:, 0]
     out = raw.copy()
     idx = np.flatnonzero(use)
@@ -302,17 +307,46 @@ def btts_calibrated_grids(priced: pd.DataFrame, raw: np.ndarray, season: int) ->
     return out, w
 
 
-def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dict]:
+def xg_shifted_grids(priced: pd.DataFrame, grids: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict]:
+    """Canlı motordaki xG formu kaydırması (``quantfoot.markets.xg_formu``), sızıntısız: her sezonun katsayısı
+    yalnız önceki sezonlardan öğrenilir, form yalnız maç gününden önceki xG maçlarından. Formu olmayan maçın tablosu
+    değişmez."""
+    p = devig_power_batch(priced[["PSHome", "PSDraw", "PSAway"]].to_numpy(float))
+    over = devig_power_batch(priced[["PSOver25", "PSUnder25"]].to_numpy(float))[:, 0]
+    fark = xf.form_farklari(priced.Division.to_numpy(), priced.HomeTeam.to_numpy(), priced.AwayTeam.to_numpy(),
+                            priced.MatchDate.dt.strftime("%Y-%m-%d").to_numpy())
+    y = np.sign(priced.FTAway.to_numpy() - priced.FTHome.to_numpy()) + 1  # 0 ev, 1 beraberlik, 2 deplasman
+    has = np.isfinite(fark)
+    season = priced.season.to_numpy()
+    q, info = p.copy(), {}
+    for z in np.unique(season[has]):
+        tr, te = has & (season < z), has & (season == z)
+        k = xf.katsayi_ogren(p[tr], fark[tr], y[tr]) if tr.any() else 0.0
+        q[te] = xf.kaydir(p[te], fark[te], k)
+        info[f"{int(z)}/{int(z) + 1 - 2000:02d}"] = {"mac": int(te.sum()), "katsayi": round(k, 4)}
+    out = grids.copy()
+    ch = np.where(np.abs(q - p).max(axis=1) > 1e-12)[0]
+    for i in range(0, len(ch), 4000):
+        j = ch[i:i + 4000]
+        out[j] = score_grid_from_market(q[j], over[j], btts_calibration=None)
+    return out, q, info
+
+
+def run_archive(first_test: int = 2020, btts_wf: bool = True, xg_form: bool = False) -> tuple[dict, dict]:
     names, ev, groups = build_markets()
     evf = ev.astype(float)
     df = load_archive()
     y_all = outcome_matrix(df, ev)
     priced, grids = yb.priced_grids(df)
+    xg_info: dict = {}
+    p1x2_all = None
+    if xg_form:
+        grids, p1x2_all, xg_info = xg_shifted_grids(priced, grids)
     P, Y, Q, tests, kg_cal = [], [], [], [], {}
     for season in sorted(s for s in priced.season.unique() if s >= first_test):
         g_season = grids
         if btts_wf:
-            g_season, kg_cal[int(season)] = btts_calibrated_grids(priced, grids, season)
+            g_season, kg_cal[int(season)] = btts_calibrated_grids(priced, grids, season, p1x2_all)
         prm = yb.fit_upto(df, priced, g_season, season)
         m = (priced.season == season).to_numpy()
         te = priced[m]
@@ -336,6 +370,7 @@ def run_archive(first_test: int = 2020, btts_wf: bool = True) -> tuple[dict, dic
                  "sezonlar": sorted(int(s) for s in te.season.unique()),
                  "donem": [str(te.MatchDate.min().date()), str(te.MatchDate.max().date())],
                  "gruplar": {}, "pazarlar": {}, "bantlar": {},
+                 "xg_formu": xg_info,
                  "kg_kalibrasyonu": {f"{z}/{z + 1 - 2000:02d}": [round(a, 4), round(b, 4)] for z, (a, b) in kg_cal.items()}}
     for g, members in groups.items():
         ix = [col[n] for n in members]
@@ -665,15 +700,20 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--hizli", action="store_true", help="yalnız ileri kayıt (C)")
     ap.add_argument("--ilk-test", type=int, default=2020)
+    ap.add_argument("--xg-formu", action="store_true",
+                    help="arşiv tablolarına sızıntısız xG formu kaydırması uygula; sonuç *_xg dosyalarına yazılır")
     args = ap.parse_args(argv)
     arch = roi = None
     if not args.hizli:
-        arch, roi = run_archive(args.ilk_test)
+        arch, roi = run_archive(args.ilk_test, xg_form=args.xg_formu)
     fwd = run_forward()
-    OUT_JSON.write_text(json.dumps({"arsiv": arch, "arsiv_getiri": roi, "ileri_kayit": fwd}, ensure_ascii=False,
+    out_json, out_md = OUT_JSON, OUT_MD
+    if args.xg_formu:
+        out_json, out_md = (p.with_name(p.stem + "_xg" + p.suffix) for p in (OUT_JSON, OUT_MD))
+    out_json.write_text(json.dumps({"arsiv": arch, "arsiv_getiri": roi, "ileri_kayit": fwd}, ensure_ascii=False,
                                    indent=1) + "\n", encoding="utf-8")
-    OUT_MD.write_text(render(arch, roi, fwd), encoding="utf-8")
-    print(f"yazıldı: {OUT_JSON.relative_to(ROOT)}, {OUT_MD.relative_to(ROOT)}")
+    out_md.write_text(render(arch, roi, fwd), encoding="utf-8")
+    print(f"yazıldı: {out_json.relative_to(ROOT)}, {out_md.relative_to(ROOT)}")
     return 0
 
 

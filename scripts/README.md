@@ -72,6 +72,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `ilk11_piyasa_testi.py`: ilk 11 fiyata bilgi ekliyor mu.
 - `espn_kadro_gecmisi.py`: ESPN maç kadrosu ve oyuncu istatistiği geçmişi (31 lig, 2020+) → `data/arsiv/kadro/` (Actions: `kadro-gecmisi`).
 - `kadro_gecmisi_testi.py`: kadro rotasyonu, oyuncu kalitesi ve xG formu Pinnacle açılış/kapanışına bilgi ekliyor mu → `reports/research/kadro_gecmisi.md`.
+- `xg_formu_olcum.py`: canlı xG formu kaydırmasının (`quantfoot.markets.xg_formu`) ileri yürüyen ölçümü; `--fit` canlı katsayıyı verir → `reports/research/xg_formu.md`.
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.
 - `kiyas_acik_kaynak.py`: penaltyblog modelleri (Dixon-Coles, Poisson, Negatif Binom, Bivariate) ile depodaki modeller ve Pinnacle kapanışı aynı maçlarda, haftalık yeniden eğitimle (penaltyblog ayrı ortama kurulur; depoya bağımlılık eklenmez) → `reports/research/kiyas_acik_kaynak.md`.
 - `konformal_olcum.py`: Pinnacle kapanışı üzerinde kayan pencereli konformal tahmin kümeleri (kapsama, küme boyu, tek sonuç isabeti; genel ve lig eşiği) → `reports/research/konformal_olcum.md`.
