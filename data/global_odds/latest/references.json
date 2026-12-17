@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T02:43:16+00:00",
+ "generated_utc": "2026-12-17T03:13:15+00:00",
  "full_utc": "2026-12-16T22:10:18+00:00",
  "references": [
   {
@@ -5582,19 +5582,13 @@
     3.9678,
     4.4404
    ],
-   "ou": [
-    2.5,
-    [
-     1.8742,
-     2.1439
-    ]
-   ],
-   "fetched_utc": "2026-12-17T02:43:10+00:00",
+   "ou": null,
+   "fetched_utc": "2026-12-17T03:13:09+00:00",
    "x12_spread": 0.0158,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5636,
-     "NO|No": 0.4364
+     "YES|Yes": 0.5622,
+     "NO|No": 0.4378
     },
     "Winner and both teams to score": {
      "HOME_YES|PSM Makassar / Yes": 0.2471,
@@ -5609,8 +5603,8 @@
      "OVER|Over 0.5 goals": 0.9385
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.687,
-     "OVER|Over 3.5 goals": 0.313
+     "UNDER|Under 3.5 goals": 0.6878,
+     "OVER|Over 3.5 goals": 0.3122
     },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8456,
@@ -5620,8 +5614,7 @@
      "UNDER|Under 5.5 goals": 0.9336,
      "OVER|Over 5.5 goals": 0.0664
     }
-   },
-   "ou_spread": 0.0349
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -7766,13 +7759,13 @@
    "away": "Ha Noi FC",
    "kickoff_utc": "2026-12-17T10:00:00Z",
    "x12": [
-    6.0009,
-    4.2935,
-    1.6654
+    6.0541,
+    4.3315,
+    1.6558
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T02:13:10+00:00",
-   "x12_spread": 0.0368,
+   "fetched_utc": "2026-12-17T03:13:09+00:00",
+   "x12_spread": 0.0358,
    "markets": {
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.062,
@@ -7781,6 +7774,48 @@
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9297,
      "OVER|Over 5.5 goals": 0.0703
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "43234999",
+   "home": "Sabah FC",
+   "away": "FK Sumgayit",
+   "kickoff_utc": "2026-12-17T11:00:00Z",
+   "x12": [
+    1.2523,
+    7.4811,
+    14.7476
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-17T03:13:09+00:00",
+   "x12_spread": 0.0256,
+   "markets": {
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9241,
+     "OVER|Over 6.5 goals": 0.0759
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "41615187",
+   "home": "Hong Linh Ha Tinh",
+   "away": "Ninh Binh Football Club",
+   "kickoff_utc": "2026-12-17T11:00:00Z",
+   "x12": [
+    4.5174,
+    3.7551,
+    1.9519
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-17T03:13:09+00:00",
+   "x12_spread": 0.0243,
+   "markets": {
+    "Over/under 0.5": {
+     "UNDER|Under 0.5 goals": 0.0854,
+     "OVER|Over 0.5 goals": 0.9146
     }
    }
   }
