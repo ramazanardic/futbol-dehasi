@@ -69,6 +69,8 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `backtest_score_archive.py`: İY ve MS kesin skor kıyası.
 - `skor_tahmin_olcum.py`: skor tahmini ve beraberlik ölçümü (2019-2022 öğren, 2023+ sına); 2.5 fiyatı yokken MS fiyatından gol katsayıları (`--fit`) → `reports/research/skor_tahmini.md`.
 - `ilk11_piyasa_testi.py`: ilk 11 fiyata bilgi ekliyor mu.
+- `espn_kadro_gecmisi.py`: ESPN maç kadrosu ve oyuncu istatistiği geçmişi (31 lig, 2020+) → `data/arsiv/kadro/` (Actions: `kadro-gecmisi`).
+- `kadro_gecmisi_testi.py`: kadro rotasyonu, oyuncu kalitesi ve xG formu Pinnacle açılış/kapanışına bilgi ekliyor mu → `reports/research/kadro_gecmisi.md`.
 - `ilk11_guncelleme_dogrulama.py`: ilk 11 güncellemesinin üretim koduyla geçmiş testi (etkiler 2022 öncesinde öğrenilir) → `reports/research/ilk11_guncelleme.md`.
 - `kiyas_acik_kaynak.py`: penaltyblog modelleri (Dixon-Coles, Poisson, Negatif Binom, Bivariate) ile depodaki modeller ve Pinnacle kapanışı aynı maçlarda, haftalık yeniden eğitimle (penaltyblog ayrı ortama kurulur; depoya bağımlılık eklenmez) → `reports/research/kiyas_acik_kaynak.md`.
 - `konformal_olcum.py`: Pinnacle kapanışı üzerinde kayan pencereli konformal tahmin kümeleri (kapsama, küme boyu, tek sonuç isabeti; genel ve lig eşiği) → `reports/research/konformal_olcum.md`.

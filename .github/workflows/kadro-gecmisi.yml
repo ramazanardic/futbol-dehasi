@@ -1,14 +1,11 @@
 name: kadro-gecmisi
 
-# Tek seferlik geçmiş doldurma (gün gün skor tablosu + maç özeti): ESPN maç kadroları ve oyuncu istatistikleri, 2020-01-01 → 2026-07-02,
+# Elle tetiklenen geçmiş doldurma (gün gün skor tablosu + maç özeti): ESPN maç kadroları ve oyuncu istatistikleri, 2020-01-01 → 2026-07-02,
 # data/matches.csv'nin 31 erkek ligi (scripts/espn_kadro_gecmisi.py). Lig başına paralel çeker, sonra
 # data/arsiv/kadro/ altına sezon dosyalarını yazıp çalıştığı dala commit eder. Kadın futbolu alınmaz.
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/oyuncu-gecmisi]
-    paths: [.github/workflows/kadro-gecmisi.yml, scripts/espn_kadro_gecmisi.py]
 
 permissions:
   contents: write
