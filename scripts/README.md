@@ -20,6 +20,7 @@ Komut satırı araçlarını çalıştırmadan önce aşağıdaki kullanım notl
 - `nesine_hareket_ozeti.py` günün maçlarında ilk, son, en düşük ve en yüksek Nesine oranları ile yön değişimlerini raporlar.
 - `oran_kaydi.py`: yerel Nesine oran kaydı; birkaç dakikada bir, yalnız değişen oranlar → `tahminler/oran_kaydi/`, `--git-push` ile `data/nesine_kayit/` (`docs/ORAN_KAYDI.md`).
 - `reconcile_ledger.py`: Git push çakışmasında bekleyen Polymarket ve Nesine satırlarını silmeden yeniden uygular.
+- `ev_toplama.py`: oran kaydının her turunda çalışan ek veri toplama (Nesine sonuçları, kapanış teyidi) → `data/ev_toplama/` (`docs/ORAN_KAYDI.md`).
 - `oran_kaydi_arkaplan.ps1`: oran kaydını Windows'ta pencere açmadan arka planda kurar / durdurur / kaldırır.
 - `tam_analiz.py`: oran dışı tam maç dosyası (eksikler, yoğunluk, form, karşılaşma geçmişi, keskin piyasa).
 - `open_matchday_tahmin.py`: Open-Matchday 100+ ligden birini eğitip fikstür tahmini veya backtest (`make open-matchday`).
