@@ -111,7 +111,7 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.gfi_priors` | 315 | üretim | GLOBAL FOOTBALL INTELLIGENCE türetilmiş öncülleri (data/gfi/*.csv, scripts/gfi_turet.py). |
 | `quantfoot.markets.goal_markets` | 310 | üretim | Every goal-based betting market priced exactly from one coherent joint distribution. |
 | `quantfoot.markets.goal_timing` | 158 | üretim | Goal-timing markets (İlk gol, son gol, gol dakikası aralığı) from a non-homogeneous Poisson model. |
-| `quantfoot.markets.halves_btts` | 197 | üretim | Correlated Gamma-Poisson half-split pricing for 1H BTTS, 2H BTTS, and Both-Halves BTTS. |
+| `quantfoot.markets.halves_btts` | 201 | yalnız test/araştırma | Correlated Gamma-Poisson half-split pricing for 1H BTTS, 2H BTTS, and Both-Halves BTTS (fiyatlamada kullanılmıyor; yarı KG Yarı Motoru ortak dağılımından). |
 | `quantfoot.markets.ilk11_guncelleme` | 347 | üretim | Kesin ilk 11 açıklanınca Kapanış ve Yarı Motoru tahminlerini güncelleme. |
 | `quantfoot.markets.kadro_haber` | 153 | üretim | Eksik oyuncunun fiyata etkisi: ilk 11 güncellemesinin kullandığı hesaplar. |
 | `quantfoot.markets.kalshi_client` ⓟ | 231 | üretim | Kalshi ücretsiz açık REST API istemcisi ve Polymarket çapraz doğrulama. |
@@ -121,14 +121,14 @@ Polymarket/Kalshi modülleri ⓟ ile işaretlidir. Yeniden üretmek için: içe 
 | `quantfoot.markets.market_book` | 227 | üretim | One call that prices all 20 market families for a match. |
 | `quantfoot.markets.nesine_deger` | 545 | üretim | Nesine oranlarını keskin piyasanın (Pinnacle / borsa) marjsız adil olasılığıyla karşılaştırır. |
 | `quantfoot.markets.nesine_uyari` | 479 | üretim | Anlık Nesine gecikme uyarısı: Nesine oranı, taze borsa fiyatının adil oranını belirgin geçince bildirim. |
-| `quantfoot.markets.omni_markets` | 467 | üretim | Omni-market probability engine covering all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets. |
+| `quantfoot.markets.omni_markets` | 330 | üretim | Omni-market probability engine covering all FT, 1H, 2H, HT/FT, Goal Band, BTTS, and Exact Score markets (yarılar Yarı Motoru tablosundan). |
 | `quantfoot.markets.oran_kaymasi` | 202 | üretim | Erken oran → kapanış oranı kaymasını tahmin eder ve erken giriş sinyali verir. |
 | `quantfoot.markets.player_markets` | 163 | üretim | Goalscorer and player-prop markets (golcü, asist, şut, isabetli şut, pas, kart). |
 | `quantfoot.markets.poly_para_akisi` ⓟ | 748 | üretim | Nesine'den tamamen bağımsız Polymarket + Kalshi Maç Pazarları Para Akışı Radarı (v2). |
 | `quantfoot.markets.pricing` | 221 | üretim | Unified bivariate score-matrix pricing, Skellam goal-difference distribution, and AH settlement. |
 | `quantfoot.markets.selection_policy` | 52 | üretim | Common selection thresholds; these never alter a motor's probabilities. |
 | `quantfoot.markets.tail_goals` | 676 | üretim | Overdispersed bivariate tail-goal pricing for high-total (5.5+ / 6+ goals) research. |
-| `quantfoot.markets.yuksek_oran_modeli` | 481 | üretim | Yüksek oranlı pazarlar için yarı-bazlı skor modeli (analiz katmanı, banko kupona GİRMEZ). |
+| `quantfoot.markets.yuksek_oran_modeli` | 484 | yalnız test/araştırma | Yüksek oranlı pazarlar için yarı-bazlı skor modeli (İY/MS fiyatlamada artık kullanılmıyor; araştırma/kıyas). |
 
 ## models (22 modül)
 

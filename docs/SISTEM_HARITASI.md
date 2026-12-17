@@ -20,9 +20,9 @@ rapor neyi gösterir, GitHub Actions ne zaman ne yapar. Ayrıntı için: [REHBER
 
 | Motor | Dosya | Girdi | Pazarlar | Nerede kullanılır |
 | --- | --- | --- | --- | --- |
-| **İlk motor** (Pro Engine) | `src/quantfoot/predictor.py` (`predict_match`) | Takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, GAS, Pi, piyasa-türevli reyting, Elo) + varsa keskin fiyat, füzyon ve kalibrasyon | Tüm aileler: MS, gol Alt/Üst, KG, takım golü, İY, İY/MS (`markets/yuksek_oran_modeli.py`), skor, korner/kart beklentisi | `mac_tahmin.py`, canlı maç modülleri, Open-Matchday'de fiyatı olmayan maçlar, `quantfoot` CLI |
+| **İlk motor** (Pro Engine) | `src/quantfoot/predictor.py` (`predict_match`) | Takım gücü modelleri (xG Dixon-Coles, Bivariate Poisson, GAS, Pi, piyasa-türevli reyting, Elo) + varsa keskin fiyat, füzyon ve kalibrasyon | Tüm aileler: MS, gol Alt/Üst, KG, takım golü, İY, İY/MS (Yarı Motoru, İlk Motor’un skor tablosuyla), skor, korner/kart beklentisi | `mac_tahmin.py`, canlı maç modülleri, Open-Matchday'de fiyatı olmayan maçlar, `quantfoot` CLI |
 | **Kapanış Motoru** | `src/quantfoot/models/kapanis_motoru.py` | Yalnızca fiyat: 1X2 + 2.5 Alt/Üst | Tam maç pazarlarının hepsi (fiyata oturtulmuş skor tablosundan) | `kapanis_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; Open-Matchday'de 1X2 **ve** 2.5 fiyatı olan maçlar (`models/kapanis_site.py`) |
-| **Yarı Motoru** | `src/quantfoot/models/yari_motoru.py` | Kapanış Motoru'nun skor tablosu | İY/MS, İY skoru, 2. yarı skoru, iki yarıda KG, 5.5 Üst | `yari_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; Kapanış Motoru'nun kullandığı maçlarda İY ve İY/MS |
+| **Yarı Motoru** | `src/quantfoot/models/yari_motoru.py` | Kapanış Motoru'nun skor tablosu | İY/MS, İY skoru, 2. yarı skoru, iki yarıda KG, 5.5 Üst | `yari_tahmin.py`, `gunun_maclari.py`, `ileri_kayit.py`; panel, İlk Motor, omni pazar ağacı ve değer taramasında da İY, İY/MS ve yarı KG’nin tek kaynağı |
 
 Kural: aynı maç için tek motor kullanılır. Keskin 1X2 fiyatı varsa Kapanış + Yarı Motoru (2.5 fiyatı yoksa gol
 pazarları "güven düşük"), yoksa ilk motor. Rapor her maçta hangi motorun kullanıldığını yazar.

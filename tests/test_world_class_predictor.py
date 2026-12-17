@@ -752,7 +752,8 @@ def test_pro_with_zero_market_weight_ignores_bad_total_input():
     assert base == bad
 
 
-def test_impossible_half_time_fit_omits_only_that_market():
-    from quantfoot.predictor import _ht_ft_from_matrix
+def test_empty_grid_omits_only_the_half_markets():
+    from quantfoot.predictor import _half_markets_from_grid
 
-    assert _ht_ft_from_matrix([[0.2, 0.25], [0.25, 0.3]], [0.2, 0.2, 0.2], [0.2, 0.6, 0.2]) is None
+    assert _half_markets_from_grid([[0.0, 0.0], [0.0, 0.0]]) is None
+    assert _half_markets_from_grid([[0.2, 0.25], [0.25, 0.3]]) is not None

@@ -25,8 +25,6 @@ from quantfoot.models.kapanis_motoru import DEFAULT_RHO, devig_power_batch, scor
 from quantfoot.models.xg_dixon_coles import derive_markets_from_matrix
 
 ENGINE_NAME = "Kapanış Motoru"
-# Yarı Motoru İY/MS etiketleri 0 = beraberlik kullanır; ilk motor X kullanır.
-_HTFT_SITE = {lab: lab.replace("0", "X") for lab in ym.HTFT_LABELS}
 
 
 def _valid_odds(values: Sequence[Any] | None, n: int) -> list[float] | None:
@@ -80,21 +78,20 @@ def kapanis_site_forecast(
     p1x2 = devig_power_batch(np.array([odds]))
     if not np.isfinite(p1x2).all():
         return None
-    grid = score_grid_from_market(p1x2, np.array([p_over]))[0]
+    prm = params if params is not None else ym.load_params()
+    # Tek tablo: skor çarpanları uygulanmış ve 1X2 / 2.5 Üst / KG'ye geri oturtulmuş tablo. Tam maç pazarları
+    # (3.5, 5.5 Üst, skorlar) ile İY ve İY/MS aynı tablodan çıkar; önceden tam maç çarpansız tablodan geliyordu
+    # ve aynı maçta 5.5 Üst iki farklı değer alıyordu.
+    grid = ym.apply_score_factors(score_grid_from_market(p1x2, np.array([p_over]))[0], prm.score_factors)
     n = grid.shape[0]
     lam_h = float((grid.sum(axis=1) * np.arange(n)).sum())
     lam_a = float((grid.sum(axis=0) * np.arange(n)).sum())
     markets = derive_markets_from_matrix(grid.tolist(), lam_h, lam_a, rho=DEFAULT_RHO)
     markets.pop("matrix", None)
 
-    prm = params if params is not None else ym.load_params()
-    halves = ym.half_markets(ym.joint(ym.apply_score_factors(grid, prm.score_factors), prm.table(division)))
-    markets["first_half"] = {
-        "1x2": {"home": halves["İY 1"], "draw": halves["İY X"], "away": halves["İY 2"]},
-        "over_0_5": 1.0 - halves["İY Skor 0-0"],
-        "over_1_5": halves["İY 1.5 Üst"],
-    }
-    markets["ht_ft"] = {_HTFT_SITE[lab]: halves[f"İY/MS {lab}"] for lab in ym.HTFT_LABELS}
+    halves = ym.site_half_markets(grid, division=ym.resolve_division(division, prm), params=prm)
+    markets["first_half"] = halves["first_half"]
+    markets["ht_ft"] = halves["ht_ft"]
 
     p = p1x2[0]
     return {

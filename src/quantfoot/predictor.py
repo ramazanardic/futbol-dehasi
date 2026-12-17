@@ -14,6 +14,7 @@ from __future__ import annotations
 from quantfoot.data.fixture_scope import is_women_match
 from dataclasses import dataclass, field
 import datetime as dt
+import logging
 import math
 from typing import Any, Mapping, Sequence
 
@@ -162,46 +163,30 @@ def _over25(mat: Sequence[Sequence[float]]) -> float:
     return sum(mat[h][a] for h in range(n) for a in range(n) if h + a >= 3) / (sum(map(sum, mat)) or 1.0)
 
 
+log = logging.getLogger(__name__)
+
 HT_FT_LABELS = ("1/1", "1/X", "1/2", "X/1", "X/X", "X/2", "2/1", "2/X", "2/2")
 
 
-def _ht_ft_from_matrix(mat: Sequence[Sequence[float]], target_1x2: Sequence[float],
-                       half_1x2: Sequence[float], league: str = "") -> dict[str, float] | None:
-    """İY/MS (9 hücre) from the final score grid, consistent with its full-time 1X2.
+def _half_markets_from_grid(mat: Sequence[Sequence[float]], league: str = "") -> dict[str, Any] | None:
+    """İY satırları ve İY/MS (9 hücre) Yarı Motoru'ndan, bu maçın son skor tablosuyla.
 
-    Second-half scoring depends on the half-time state (`yuksek_oran_modeli`: the side trailing at the
-    break scores ~8-10% more after it, the leading side ~4-5% less) and the cells carry the archive
-    calibration. Iterative proportional fitting preserves cell associations while
-    matching the published half-time rows and full-time columns. Returns None without numpy/scipy.
+    Önceden İY 1X2 sabit 0.44 paylı bağımsız Poisson'dan, İY/MS ise ``yuksek_oran_modeli`` tohumu + IPF'den
+    geliyordu; aynı skor tablosunda 2/1 Yarı Motoru'ndan %14 farklı çıkıyordu. Artık panel, günlük rapor ve
+    Kapanış köprüsü aynı koşullu tabloyu (P(İY | MS), 190 bin maç) kullanır; maç sonu 1X2 birebir korunur.
+    numpy yoksa ``None`` (yalnız bu pazarlar düşer).
     """
     try:
-        import numpy as np
-        from quantfoot.markets import yuksek_oran_modeli as ym
+        from quantfoot.models import yari_motoru as ym
     except ImportError:
+        log.warning("Yarı Motoru yüklenemedi (numpy yok); İY/MS ve İY pazarları atlandı.")
         return None
-    n = len(mat)
-    lam = sum(h * mat[h][a] for h in range(n) for a in range(n))
-    mu = sum(a * mat[h][a] for h in range(n) for a in range(n))
-    if not (lam > 0.0 and mu > 0.0):
+    try:
+        prm = ym.load_params()
+        return ym.site_half_markets(mat, division=ym.resolve_division(league, prm), params=prm)
+    except ValueError as exc:
+        log.warning("İY/MS hesaplanamadı: %s", exc)
         return None
-    seed = ym.predict_markets(lam, mu, division=league or None)["İY/MS"]
-    cells = np.array([seed[f"İY/MS {lab}"] for lab in ym.HTFT_LABELS]).reshape(3, 3)
-    rows = np.asarray(half_1x2, dtype=float)
-    cols = np.asarray(target_1x2, dtype=float)
-    if (rows.shape != (3,) or cols.shape != (3,)
-            or not all(np.isfinite(v).all() and (v >= 0).all() and abs(v.sum() - 1.0) <= 1e-9
-                       for v in (rows, cols))):
-        return None
-    rows = rows[:, None]
-    for _ in range(500):
-        row_totals = cells.sum(axis=1, keepdims=True)
-        cells *= np.divide(rows, row_totals, out=np.zeros_like(rows), where=row_totals > 0)
-        col_totals = cells.sum(axis=0)
-        cells *= np.divide(cols, col_totals, out=np.zeros_like(cols), where=col_totals > 0)
-        if (np.max(np.abs(cells.sum(axis=1, keepdims=True) - rows)) < 1e-10
-                and np.max(np.abs(cells.sum(axis=0) - cols)) < 1e-10):
-            return dict(zip(HT_FT_LABELS, cells.ravel().tolist()))
-    return None
 
 
 def _grid_means(mat: Sequence[Sequence[float]]) -> tuple[float, float]:
@@ -502,10 +487,10 @@ def predict_match(
     # ~0.03 goals once the price had moved the grid).
     final_markets = derive_markets_from_matrix(final_mat, *_grid_means(final_mat), rho=rho)
     final_1x2 = [final_markets["1x2"]["home"], final_markets["1x2"]["draw"], final_markets["1x2"]["away"]]
-    half_1x2 = [final_markets["first_half"]["1x2"][k] for k in ("home", "draw", "away")]
-    ht_ft = _ht_ft_from_matrix(final_mat, final_1x2, half_1x2, inp.league)
-    if ht_ft is not None:
-        final_markets["ht_ft"] = ht_ft
+    halves = _half_markets_from_grid(final_mat, inp.league)
+    if halves is not None:
+        final_markets["first_half"] = halves["first_half"]
+        final_markets["ht_ft"] = halves["ht_ft"]
 
     # 9. Uncertainty / Confidence profile + Cross-model Ensemble Agreement + Market Edge
     uncertainty = predictability_profile(final_1x2, market_1x2=market_1x2_vec)

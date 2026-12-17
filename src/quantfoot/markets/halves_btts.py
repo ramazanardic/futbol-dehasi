@@ -1,4 +1,8 @@
-"""Correlated Gamma-Poisson half-split pricing for 1H BTTS, 2H BTTS, and Both-Halves BTTS."""
+"""Correlated Gamma-Poisson half-split pricing for 1H BTTS, 2H BTTS, and Both-Halves BTTS.
+
+Not a pricing source any more: half BTTS in the panel, omni markets and the value scan come from the Yarı Motoru
+joint (`models/yari_motoru.py`). Kept as a parametric reference model for research scripts and tests.
+"""
 
 from __future__ import annotations
 

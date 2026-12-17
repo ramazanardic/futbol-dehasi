@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """İlk Motor İY/MS tohumunun parametre dosyasını (``data/calibration/yuksek_oran_kalibrasyon.json``) yeniden kurar.
 
-İlk Motor (``predictor._ht_ft_from_matrix``) İY/MS hücrelerini ``markets/yuksek_oran_modeli`` tohumundan başlatıp
+Aralık 2026'dan beri İlk Motor İY/MS'i Yarı Motoru'ndan okur (``predictor._half_markets_from_grid``); bu betik ve
+tohum yalnız araştırma/kıyas için duruyor. Aşağıdaki açıklama eski yolu anlatır.
+
+Eski İlk Motor (``predictor._ht_ft_from_matrix``) İY/MS hücrelerini ``markets/yuksek_oran_modeli`` tohumundan başlatıp
 yayımlanan İY ve MS marjinallerine oturtur. Tohumun parametreleri: lig İY gol payı, devre arası durum çarpanları
 (öndeki/eşit/geride takımın 2Y gol hızı), yarı ömür, piyasa ağırlığı ve İY/MS hücre kalibrasyonu.
 

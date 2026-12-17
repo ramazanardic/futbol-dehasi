@@ -351,6 +351,99 @@ def predict_from_grid(grid: np.ndarray, *, division: str | None = None, params: 
     return half_markets(joint(g, prm.table(division)))
 
 
+def fit_to_engine_grid(grid: Sequence[Sequence[float]] | np.ndarray) -> np.ndarray:
+    """Herhangi boyuttaki maç sonu skor tablosunu motorun (N, N) tablosuna taşır.
+
+    Küçük tablo sıfırla doldurulur; büyük tablonun 10 golü aşan kuyruğu (ihmal edilir, 1e-5 düzeyi) atılır ve
+    tablo yeniden 1'e ölçeklenir. Böylece İlk Motor (11×11), omni (15×15) ve Kapanış (11×11) aynı girişi verir.
+    """
+    g = np.asarray(grid, dtype=float)
+    if g.ndim != 2 or g.size == 0 or not np.isfinite(g).all() or (g < 0).any():
+        raise ValueError("Score grid must be a finite, non-negative 2-D matrix.")
+    out = np.zeros((N, N))
+    r, c = min(N, g.shape[0]), min(N, g.shape[1])
+    out[:r, :c] = g[:r, :c]
+    total = out.sum()
+    if total <= 0:
+        raise ValueError("Score grid has no mass.")
+    return out / total
+
+
+# Lig adı → football-data kodu. Open-Matchday kodları (panel) ve sık kullanılan adlar; geri kalanı
+# soccerdata / Nesine eşlemesinden. Bilinmeyen lig son sezonların genel İY payını alır.
+_LEAGUE_ALIASES: dict[str, str] = {
+    "TUR_1_super-lig": "T1", "ENG_1_premier-league": "E0", "ENG_2_championship": "E1",
+    "ESP_1_la-liga": "SP1", "ITA_1_serie-a": "I1", "GER_1_bundesliga": "D1", "FRA_1_ligue-1": "F1",
+    "NED_1_eredivisie": "N1", "POR_1_primeira-liga": "P1", "BEL_1_pro-league": "B1",
+    "SCO_1_premiership": "SC0", "BRA_1_serie-a": "BRA",
+    "Türkiye Süper Lig": "T1", "Premier League": "E0", "Championship": "E1", "La Liga": "SP1",
+    "Serie A": "I1", "Bundesliga": "D1", "Ligue 1": "F1", "Eredivisie": "N1", "Primeira Liga": "P1",
+    "Belçika Pro League": "B1", "İskoçya Premiership": "SC0", "Brezilya Serie A": "BRA",
+    "bra.1": "BRA", "arg.1": "ARG", "usa.1": "USA", "mex.1": "MEX", "jpn.1": "JAP", "chn.1": "CHN",
+    "aut.1": "AUT", "den.1": "DEN", "fin.1": "FIN", "irl.1": "IRL", "nor.1": "NOR", "pol.1": "POL",
+    "rou.1": "ROM", "rus.1": "RUS", "sui.1": "SUI", "swe.1": "SWE",
+}
+
+
+def resolve_division(league: str | None, params: YariParams | None = None) -> str | None:
+    """Herhangi bir lig gösterimini (E0, eng.1, Open-Matchday kodu, Nesine adı) Yarı Motoru lig koduna çevirir.
+
+    Kod Yarı Motoru'nun lig payları arasında değilse ``None`` (genel pay). Eşleme tablosu yoksa ya da yüklenemezse
+    de ``None``; bu yalnız lig İY payını etkiler, olasılıklar yine tutarlıdır.
+    """
+    if not league:
+        return None
+    known = (params if params is not None else load_params()).league_shares
+    key = str(league).strip()
+    candidates = [key, key.upper(), _LEAGUE_ALIASES.get(key), _LEAGUE_ALIASES.get(key.lower())]
+    try:  # geç içe aktarma: veri katmanı pandas ister, motorun kendisi istemez
+        from quantfoot.data.soccerdata_bridge import to_quantfoot_division
+
+        candidates.append(to_quantfoot_division(key))
+    except Exception:  # eşleme isteğe bağlı
+        pass
+    try:
+        from quantfoot.data.engine_archive import primary_division
+
+        candidates.append(primary_division(key))
+    except Exception:
+        pass
+    for code in candidates:
+        if code and code in known:
+            return code
+    return None
+
+
+def half_joint(grid: Sequence[Sequence[float]] | np.ndarray, *, division: str | None = None,
+               params: YariParams | None = None) -> np.ndarray:
+    """Yarı gol ortak dağılımı J[h1, a1, h2, a2] (her eksen 0..N-1); maç sonu marjı ``grid``'in kendisi.
+
+    omni pazar motoru ve iki yarı KG gibi her yarı pazarı bu tek dağılımdan okunur.
+    """
+    prm = params if params is not None else load_params()
+    j = joint(fit_to_engine_grid(grid), prm.table(division)) * _VALID
+    j = j / j.sum()
+    out = np.zeros((N, N, N, N))
+    v = _VALID
+    np.add.at(out, (_H1[v], _A1[v], _H2[v], _A2[v]), j[v])
+    return out
+
+
+def site_half_markets(grid: Sequence[Sequence[float]] | np.ndarray, *, division: str | None = None,
+                      params: YariParams | None = None) -> dict[str, Any]:
+    """Panel / İlk Motor biçimi: ``first_half`` satırları ve ``ht_ft`` (X = beraberlik) Yarı Motoru'ndan."""
+    halves = predict_from_grid(fit_to_engine_grid(grid), division=division, params=params)
+    return {
+        "first_half": {
+            "1x2": {"home": halves["İY 1"], "draw": halves["İY X"], "away": halves["İY 2"]},
+            "over_0_5": 1.0 - halves["İY Skor 0-0"],
+            "over_1_5": halves["İY 1.5 Üst"],
+        },
+        "ht_ft": {lab.replace("0", "X"): halves[f"İY/MS {lab}"] for lab in HTFT_LABELS},
+        "halves": halves,
+    }
+
+
 def predict_from_odds(sharp_1x2_odds: Sequence[float], sharp_ou25_odds: Sequence[float] | None = None, *,
                       division: str | None = None, params: YariParams | None = None) -> dict[str, float]:
     """Tek maç: keskin (Pinnacle) 1X2 ve varsa 2.5 Alt/Üst fiyatından tüm yarı pazarlarının adil olasılıkları.

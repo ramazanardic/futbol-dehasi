@@ -23,7 +23,10 @@ def test_expected_goals_match_final_grid(monkeypatch):
     gh, ga = P._grid_means(seen["mat"])
     assert abs(res["final_xg"]["home"] - gh) < 1e-3
     assert abs(res["final_xg"]["away"] - ga) < 1e-3
-    half = P.derive_markets_from_matrix(seen["mat"], gh, ga)["first_half"]["1x2"]
+    # İY satırları Yarı Motoru'ndan, aynı son skor tablosuyla ve lig İY payıyla.
+    from quantfoot.models import yari_motoru as ym
+
+    half = ym.site_half_markets(seen["mat"], division="E0")["first_half"]["1x2"]
     for k, v in half.items():
         assert abs(res["markets"]["first_half"]["1x2"][k] - v) < 1e-9
 
