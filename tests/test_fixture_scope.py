@@ -65,3 +65,12 @@ def test_legacy_id_only_prices_remain_excluded_after_archive_cleanup(tmp_path):
     [prices] = ledger.read_canonical("fiyatlar")
     assert [row["id"] for row in prices] == ["senior-match"]
     assert len(ledger.read("fiyatlar")) == 2
+
+
+def test_espn_result_name_aliases():
+    from quantfoot.data.fixture_identity import fixture_similarity
+
+    for ours, espn in (("Atlético Clube de Portugal", "Atlético CP"), ("Academia de Balompie Boliviano", "ABB"),
+                       ("Al Feiha", "Al Fayha"), ("Hyderabad FC", "Sporting Club Delhi")):
+        assert fixture_similarity(ours, espn) == 1.0
+    assert fixture_similarity("Hyderabad FC", "Odisha FC") < 0.8
