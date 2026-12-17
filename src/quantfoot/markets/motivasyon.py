@@ -131,7 +131,7 @@ def fetch_uzun_vade(*, session: Any = None, en_fazla_sayfa: int = 3, sure_s: flo
     """Gamma ``/events`` (futbol lig etiketleri) üzerinden açık uzun vade sözleşmelerini çeker; anahtarsız, ücretsiz."""
     import time
 
-    from quantfoot.data.polymarket import GAMMA_API, _build_session, _request_json, fetch_sports_tags
+    from quantfoot.data.polymarket import GAMMA_API, _build_session, _request_json, fetch_sports_tags, tag_params
 
     sess = session or _build_session()
     bitis = time.monotonic() + max(5.0, sure_s)
@@ -143,7 +143,7 @@ def fetch_uzun_vade(*, session: Any = None, en_fazla_sayfa: int = 3, sure_s: flo
         log["etiket"] += 1
         for sayfa in range(en_fazla_sayfa):
             batch = _request_json(sess, "GET", f"{GAMMA_API}/events",
-                                  params={"active": "true", "closed": "false", "tag_slug": etiket, "limit": 100,
+                                  params={"active": "true", "closed": "false", **tag_params(etiket), "limit": 100,
                                           "offset": sayfa * 100},
                                   timeout=(6.0, 12.0), retries=1, deadline=bitis)
             log["sayfa"] += 1

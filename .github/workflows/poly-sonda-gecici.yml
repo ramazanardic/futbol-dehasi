@@ -2,17 +2,26 @@ name: poly-sonda-gecici
 on:
   push:
     branches: [arastirma/poly-tarihce]
-    paths: [".github/workflows/poly-sonda-gecici.yml", "scripts/poly_sonda_gecici.py"]
+    paths: [".github/workflows/poly-sonda-gecici.yml", "scripts/poly_sonda_gecici.py", "src/quantfoot/data/polymarket.py"]
 permissions:
   contents: write
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests && mkdir -p arastirma_cikti && python scripts/poly_sonda_gecici.py arastirma_cikti/sonda.json.gz
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -c requirements-lock.txt requests numpy scipy filelock
+      - run: |
+          mkdir -p arastirma_cikti
+          python scripts/polymarket_takip.py --pencere 168 --json > arastirma_cikti/takip_168.json
+          python scripts/polymarket_takip.py --pencere 168 | head -80
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f arastirma_cikti/sonda.json.gz; git commit -q -m "arastirma: sonda"
+          git add -f arastirma_cikti/takip_168.json; git commit -q -m "arastirma: düzeltilmiş çekici sonda"
           for i in 1 2 3 4 5; do git pull -q --rebase origin arastirma/poly-tarihce && git push -q && exit 0; sleep 5; done
