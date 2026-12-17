@@ -35,7 +35,8 @@ UA = {"User-Agent": "Mozilla/5.0 (QuantFoot research; contact via repository)"}
 MAX_SPREAD = 0.04            # alış-satış aralığı en çok %4 (Smarkets/Matchbook ile aynı kapı)
 MIN_VOLUME_USD = 5_000.0     # sığ/yanıltıcı piyasaları elemek için taban toplam hacim (USD)
 MIN_LIQUIDITY_USD = 1_500.0  # emir defteri taban likiditesi (USD)
-MAX_PAGES_PER_TAG = 5        # yoğun haftalarda soccer etiketi 100 etkinliği geçerse sayfalama sınırı
+MAX_PAGES_PER_TAG = 5        # lig etiketi başına sayfa sınırı (eski ad; geriye uyumluluk)
+MAX_PAGES_SOCCER = 40        # genel futbol etiketi: maç başına ~7 alt etkinlik olduğundan 7 günlük pencere ~2.000 etkinlik
 DEFAULT_FALLBACK_TAGS: tuple[str, ...] = (
     "soccer", "epl", "ucl", "laliga", "serie-a", "bundesliga", "ligue-1",
     "mls", "europa-league", "conference-league", "fa-cup", "copa-del-rey",
@@ -195,16 +196,48 @@ def _norm_tok(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (text or "").casefold()).strip()
 
 
+_TEAM_STOP = {"fc", "sc", "cf", "ac", "afc", "club", "will", "win", "the", "on", "de", "of"}
+
+
+def _team_tokens(text: str) -> set[str]:
+    return {t for t in _norm_tok(text).split() if len(t) >= 3 and t not in _TEAM_STOP and not t.isdigit()}
+
+
 def _team_matches(label: str, team: str) -> bool:
     a, b = _norm_tok(label), _norm_tok(team)
     if not a or not b:
         return False
     if b in a or a in b:
         return True
-    stop = {"fc", "sc", "cf", "ac", "afc", "club", "will", "win", "the"}
-    ta = {t for t in a.split() if len(t) >= 3 and t not in stop}
-    tb = {t for t in b.split() if len(t) >= 3 and t not in stop}
+    ta, tb = _team_tokens(a), _team_tokens(b)
     return bool(ta and tb and len(ta & tb) >= max(1, min(len(ta), len(tb)) - 1))
+
+
+def _side_for_label(label: str, home: str, away: str) -> str | None:
+    """Bir YES etiketinin ev mi deplasman mı olduğunu bulur; iki takımın ortak kelimeleri karar vermez.
+
+    "Real Ávila CF - Real Madrid CF" ya da "Manchester United - Manchester City" gibi maçlarda ortak kelime
+    ("real", "manchester") etiketi iki takıma birden eşleştirip 1X2 tahtasını düşürüyordu.
+    """
+    a = _norm_tok(re.sub(r"\bwin\b.*$", "", label, flags=re.I).removeprefix("Will ").removeprefix("will "))
+    nh, na = _norm_tok(home), _norm_tok(away)
+    if a and a == nh and a != na:
+        return "HOME"
+    if a and a == na and a != nh:
+        return "AWAY"
+    ta = _team_tokens(a)
+    th, tw = _team_tokens(home), _team_tokens(away)
+    common = th & tw
+    uh, uw = (ta & th) - common, (ta & tw) - common
+    if uh and not uw:
+        return "HOME"
+    if uw and not uh:
+        return "AWAY"
+    if not common:
+        hm, am = _team_matches(label, home), _team_matches(label, away)
+        if hm != am:
+            return "HOME" if hm else "AWAY"
+    return None
 
 
 def _book_quote(
@@ -282,23 +315,41 @@ def _parse_binary_quote(
     return mid0, 1.0 - mid0, sp0, bd0, ad0, tok0
 
 
+SOCCER_TAG_ID = "100350"          # Gamma "Soccer" etiketi; lig etiketleri /sports satırlarında bunun yanında gelir
+_GENERIC_TAG_IDS = {"1", "100639"}  # "Sports" ve "Games": tüm sporlar, futbol değil
+# Ana maçla birleşen alt etkinlikler (slug sonekleri). "First Team to Score" ve "Exact Score" gibi alt etkinlikler
+# 1X2'ye benzeyen evet/hayır soruları taşır ve ayrı maç sanılmamalıdır; okunmazlar.
+_MERGE_SUFFIXES = ("-more-markets", "-halftime-result")
+_SKIP_SUFFIXES = ("-total-corners", "-player-props", "-exact-score", "-first-team-to-score", "-second-half-result")
+
+
+def tag_params(tag: str) -> dict[str, str]:
+    """Gamma /events filtresi: sayısal etiket kimliği ``tag_id``, metin etiket ``tag_slug`` ile sorgulanır."""
+    tag = str(tag).strip()
+    return {"tag_id": tag} if tag.isdigit() else {"tag_slug": tag}
+
+
 def fetch_sports_tags(session: requests.Session, *, deadline: float | None = None) -> list[str]:
-    """Gamma /sports uç noktasından aktif tüm futbol lig etiketlerini dinamik olarak keşfeder."""
-    tags: list[str] = []
+    """Gamma /sports satırlarından futbol liglerinin etiketlerini bulur (önce genel futbol etiketi).
+
+    /sports her ligi ``tags="1,100639,<spor>,<lig>"`` biçiminde sayısal kimliklerle verir. Futbol satırı
+    ``100350`` (Soccer) etiketini taşır; ad ipucuyla seçmek kriket "Cup" liglerini de alıyordu.
+    Sayısal kimlikler :func:`tag_params` ile ``tag_id`` olarak sorgulanmalıdır.
+    """
+    tags: list[str] = [SOCCER_TAG_ID]
     payload = _request_json(session, "GET", f"{GAMMA_API}/sports", timeout=(6.0, 12.0), retries=1, deadline=deadline)
     rows = payload if isinstance(payload, list) else payload.get("data", []) if isinstance(payload, dict) else []
     for row in rows:
         if not isinstance(row, Mapping):
             continue
-        sport = str(row.get("sport") or row.get("slug") or row.get("name") or "").casefold()
-        if any(h in sport for h in _SOCCER_SPORT_HINTS) and "american" not in sport and "nfl" not in sport:
-            raw_tags = row.get("tags")
-            if isinstance(raw_tags, str):
-                tags.extend(t.strip() for t in raw_tags.split(",") if t.strip())
-            elif isinstance(raw_tags, list):
-                tags.extend(str(t).strip() for t in raw_tags if str(t).strip())
-            if row.get("slug"):
-                tags.append(str(row["slug"]).strip())
+        raw_tags = row.get("tags")
+        ids = [t.strip() for t in raw_tags.split(",")] if isinstance(raw_tags, str) else \
+            [str(t).strip() for t in raw_tags] if isinstance(raw_tags, list) else []
+        if SOCCER_TAG_ID not in ids:
+            continue
+        tags.extend(t for t in ids if t and t not in _GENERIC_TAG_IDS and t != SOCCER_TAG_ID)
+        if row.get("primaryTagId") is not None:
+            tags.append(str(row["primaryTagId"]))
     seen: set[str] = set()
     out: list[str] = []
     for t in (*tags, *DEFAULT_FALLBACK_TAGS):
@@ -589,12 +640,10 @@ def parse_event_to_reference(
         target = ht_probs if is_1h else x12_probs
         if _DRAW_RE.search(label_src):
             slot = "DRAW"
-        elif _team_matches(label_src, home) and not _team_matches(label_src, away):
-            slot = "HOME"
-        elif _team_matches(label_src, away) and not _team_matches(label_src, home):
-            slot = "AWAY"
         else:
-            continue
+            slot = _side_for_label(label_src, home, away)
+            if slot is None:
+                continue
         slot_key = (is_1h, slot)
         condition = str(m.get("conditionId") or "")
         signature = (condition, *parsed)
@@ -679,6 +728,26 @@ def parse_event_to_reference(
     return rec
 
 
+def merge_sub_events(events: Sequence[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Alt etkinlikleri (``-more-markets``, ``-halftime-result``) ana maça ekler, ayrı maç sayılmasını engeller."""
+    by_base: dict[str, dict[str, Any]] = {}
+    extras: list[tuple[str, Mapping[str, Any]]] = []
+    for ev in events:
+        slug = str(ev.get("slug") or "")
+        if not slug or slug.endswith(_SKIP_SUFFIXES):
+            continue
+        suffix = next((sfx for sfx in _MERGE_SUFFIXES if slug.endswith(sfx)), None)
+        if suffix:
+            extras.append((slug[: -len(suffix)], ev))
+        else:
+            by_base[slug] = dict(ev)
+    for base_slug, extra_ev in extras:
+        parent = by_base.get(base_slug)
+        if parent is not None:
+            parent["markets"] = list(parent.get("markets") or []) + list(extra_ev.get("markets") or [])
+    return by_base
+
+
 def fetch_polymarket_references(
     *,
     window_hours: float = 7 * 24.0,
@@ -702,18 +771,24 @@ def fetch_polymarket_references(
     meta_log: dict[str, Any] = {"tags_checked": 0, "pages_fetched": 0, "events_raw": 0, "references": 0, "errors": []}
 
     tags = fetch_sports_tags(sess, deadline=deadline - 12.0)
+    # Maç etkinliğinin endDate'i başlama saatidir; pencere filtresi uzun vadeli ve eski etkinlikleri sayfalamadan eler.
+    date_window = {
+        "end_date_min": (ref_now - dt.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "end_date_max": (ref_now + dt.timedelta(hours=window_hours + 1)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
     events_by_id: dict[str, dict[str, Any]] = {}
     for tag in tags:
         if time.monotonic() >= deadline - 10.0:
             break
         meta_log["tags_checked"] += 1
-        max_pages = MAX_PAGES_PER_TAG if tag.casefold() == "soccer" else 2
+        max_pages = MAX_PAGES_SOCCER if tag in {SOCCER_TAG_ID, "soccer"} else 2
         for page in range(max_pages):
             if time.monotonic() >= deadline - 10.0:
                 break
             batch = _request_json(
                 sess, "GET", f"{GAMMA_API}/events",
-                params={"active": "true", "closed": "false", "tag_slug": tag, "limit": 100, "offset": page * 100},
+                params={"active": "true", "closed": "false", **tag_params(tag), **date_window,
+                        "limit": 100, "offset": page * 100},
                 timeout=(6.0, 12.0), retries=1, deadline=deadline - 10.0,
             )
             meta_log["pages_fetched"] += 1
@@ -727,21 +802,7 @@ def fetch_polymarket_references(
 
     events = list(events_by_id.values())
     meta_log["events_raw"] = len(events)
-
-    by_base_slug: dict[str, dict[str, Any]] = {}
-    extras: list[tuple[str, dict[str, Any]]] = []
-    for ev in events:
-        slug = str(ev.get("slug") or "")
-        if slug.endswith("-more-markets"):
-            extras.append((slug[: -len("-more-markets")], ev))
-        elif slug:
-            by_base_slug[slug] = ev
-    for base_slug, extra_ev in extras:
-        parent = by_base_slug.get(base_slug)
-        if parent is not None:
-            parent_mkts = list(parent.get("markets") or [])
-            parent_mkts.extend(extra_ev.get("markets") or [])
-            parent["markets"] = parent_mkts
+    by_base_slug = merge_sub_events(events)
 
     candidate_events: list[dict[str, Any]] = []
     token_ids: list[str] = []
