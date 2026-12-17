@@ -152,5 +152,20 @@
     "closing_prob": null,
     "clv": null,
     "closed_at": null
+  },
+  {
+    "id": "7664736",
+    "question": "AFC Ajax vs. Getafe CF: O/U 3.5",
+    "horizon": "MAC",
+    "signal_prob": 0.415,
+    "direction": 1,
+    "confidence": 50,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T11:14:03.278300+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null
   }
 ]
