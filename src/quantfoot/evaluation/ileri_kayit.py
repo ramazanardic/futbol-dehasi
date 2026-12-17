@@ -87,9 +87,11 @@ SHARED_GOAL_KEYS = ("1.5 Üst", "2.5 Üst", "3.5 Üst", "4.5 Üst", "KG Var", "E
 KAPANIS_KEYS = ("MS 1", "MS X", "MS 2", *SHARED_GOAL_KEYS)
 # İY ve 2Y skoru: 0..3 her taraf + "Diğer" (Yarı Motoru'nun yazdığı 17 hücre; tümü olmadan ölçülmez).
 HALF_SCORE_CELLS = tuple(f"{x}-{y}" for x in range(4) for y in range(4)) + ("Diğer",)
+GOAL_RANGE_KEYS = ("0-1 Gol", "2-3 Gol", "4-5 Gol", "6+ Gol")
 YARI_KEYS = ("2Y 1", "2Y X", "2Y 2", "İY 1", "İY X", "İY 2", *(f"İY/MS {x}" for x in HTFT), "İY 1.5 Üst", "2Y 1.5 Üst",
              "İki Yarıda KG Var", "5.5 Üst", "6.5 Üst", *(f"İY Skor {c}" for c in HALF_SCORE_CELLS),
-             *(f"2Y Skor {c}" for c in HALF_SCORE_CELLS))
+             *(f"2Y Skor {c}" for c in HALF_SCORE_CELLS), "İY 0.5 Üst", "İY KG Var", "2Y KG Var", "İki Yarıda 1.5 Üst",
+             *GOAL_RANGE_KEYS)
 
 # Ölçüm grupları: (ad, motor alanı, seçimler). Tek seçimli grup ikili pazardır (olur / olmaz).
 GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
@@ -108,6 +110,11 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("İki Yarıda KG", "yari", ("İki Yarıda KG Var",)),
     ("5.5 Alt/Üst", "yari", ("5.5 Üst",)),
     ("6.5 Alt/Üst", "yari", ("6.5 Üst",)),
+    ("İY 0.5 Üst", "yari", ("İY 0.5 Üst",)),
+    ("İY KG", "yari", ("İY KG Var",)),
+    ("2Y KG", "yari", ("2Y KG Var",)),
+    ("İki Yarıda 1.5 Üst", "yari", ("İki Yarıda 1.5 Üst",)),
+    ("Gol aralığı", "yari", GOAL_RANGE_KEYS),
     ("İY skoru", "yari", tuple(f"İY Skor {c}" for c in HALF_SCORE_CELLS)),
     ("2Y skoru", "yari", tuple(f"2Y Skor {c}" for c in HALF_SCORE_CELLS)),
 )
@@ -469,6 +476,8 @@ def outcome(market: str, ft: Sequence[int] | None, ht: Sequence[int] | None) -> 
     if m in ("İki Yarıda KG Var", "İki Yarıda KG Yok"):
         both = h1 > 0 and a1 > 0 and h2 > 0 and a2 > 0
         return both == m.endswith("Var")
+    if m in ("İki Yarıda 1.5 Üst", "İki Yarıda 1.5 Üst Değil"):
+        return (h1 + a1 > 1 and h2 + a2 > 1) == (m == "İki Yarıda 1.5 Üst")
     if m in ("En Çok Gol 1Y", "En Çok Gol Eşit", "En Çok Gol 2Y"):
         g1, g2 = h1 + a1, h2 + a2
         return (g1 > g2 if m.endswith("1Y") else g1 == g2 if m.endswith("Eşit") else g2 > g1)

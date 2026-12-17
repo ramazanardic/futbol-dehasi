@@ -206,6 +206,9 @@ def test_espn_day_failure_is_reported(tmp_path):
     ("İY 1", (2, 1), (1, 0), True), ("İY/MS 0/1", (2, 1), (1, 1), True), ("İY/MS 1/1", (2, 1), (1, 1), False),
     ("İY 1.5 Üst", (3, 1), (1, 0), False), ("2Y 1.5 Üst", (3, 1), (1, 0), True),
     ("İki Yarıda KG Var", (2, 2), (1, 1), True), ("İki Yarıda KG Var", (2, 2), (2, 1), False),
+    ("İki Yarıda 1.5 Üst", (4, 1), (1, 1), True), ("İki Yarıda 1.5 Üst", (4, 1), (1, 0), False),
+    ("İki Yarıda 1.5 Üst Değil", (4, 1), (1, 0), True), ("4-5 Gol", (4, 1), None, True), ("0-1 Gol", (1, 0), None, True),
+    ("İY KG Var", (2, 2), (1, 1), True), ("2Y KG Var", (2, 2), (1, 1), True), ("İY 0.5 Üst", (1, 0), (0, 0), False),
     ("İY 1", (2, 1), None, None),
 ])
 def test_outcome(market, ft, ht, expected):
@@ -1109,3 +1112,14 @@ def test_wilson_araligi_dusuk_bantta_sapmayi_gosterir():
     assert wilson_interval(0, 0) == (0.0, 1.0)
     lo, hi = wilson_interval(50, 100)
     assert abs((lo + hi) / 2 - 0.5) < 1e-9
+
+
+def test_new_half_and_goal_range_groups_are_stored_and_scored():
+    """Kayıt defteri istenen pazarları saklar ve ölçer: İY 0.5 Üst, İY/2Y KG, iki yarıda 1.5 Üst, gol aralığı."""
+    groups = {name: keys for name, field, keys in IK.GROUPS if field == "yari"}
+    for name in ("İY 0.5 Üst", "İY KG", "2Y KG", "İki Yarıda 1.5 Üst", "Gol aralığı"):
+        assert name in groups and all(k in IK.YARI_KEYS for k in groups[name])
+    _, yari, _ = S._probs([2.1, 3.4, 3.6], [1.95, 1.90], "E0")
+    kept = IK.slim(yari, IK.YARI_KEYS)
+    assert all(k in kept for k in IK.YARI_KEYS)
+    assert sum(kept[k] for k in IK.GOAL_RANGE_KEYS) == pytest.approx(1.0, abs=1e-3)

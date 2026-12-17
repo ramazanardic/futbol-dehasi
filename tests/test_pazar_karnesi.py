@@ -101,3 +101,21 @@ def test_missing_pinnacle_prices_fall_back_whole_row():
     assert out.loc[0, "PSHome"] == 2.0  # Pinnacle varken dokunulmaz
     assert out.loc[2, "PSHome"] == 2.0 and out.loc[2, "PSOver25"] == 1.9  # beşi birden yedekten, karışmaz
     assert out.loc[3, pk.PS_COLS].isna().all()
+
+
+def test_both_halves_over_15_market_is_scored():
+    names, ev, _ = pk.build_markets()
+    col = {n: i for i, n in enumerate(names)}
+    i = col["İki yarıda 1.5 Üst"]
+    assert ev[i, 2, 2, 1, 1] and not ev[i, 3, 1, 3, 0] and not ev[i, 1, 1, 0, 0]
+
+
+def test_combined_markets_follow_live_names_and_settle():
+    names, ev, groups = pk.build_markets()
+    col = {n: i for i, n in enumerate(names)}
+    for g in ("MS + 1.5", "MS + 2.5", "MS + 3.5", "MS + 4.5", "1.5 + KG", "2.5 + KG", "3.5 + KG"):
+        assert g in groups
+    y = pk.outcome_matrix(pd.DataFrame({"FTHome": [2], "FTAway": [1], "HTHome": [1], "HTAway": [0]}), ev)[0]
+    for name, hit in (("ÇŞ 12 + 1.5 Üst", 1), ("ÇŞ 12 + KG Yok", 0), ("ÇŞ X2 + 2.5 Üst", 0), ("MS 1 + 2.5 Üst", 1),
+                      ("2.5 Üst + KG Var", 1), ("MS 1 + 3.5 Alt", 1), ("3.5 Alt + KG Yok", 0)):
+        assert y[col[name]] == hit, name

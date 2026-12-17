@@ -113,3 +113,12 @@ def test_halftime_forecast_uses_only_remaining_goals():
         assert sum(actual.values()) == pytest.approx(1)
     with pytest.raises(ValueError):
         ym.second_half_at_break(odds, total, (-1, 0))
+
+
+def test_both_halves_over_15_is_a_proper_subset_market():
+    from quantfoot.models import yari_motoru as ym
+
+    p = ym.predict_from_odds([2.1, 3.4, 3.6], [1.95, 1.90])
+    assert p["İki Yarıda 1.5 Üst"] + p["İki Yarıda 1.5 Üst Değil"] == pytest.approx(1.0)
+    assert 0 < p["İki Yarıda 1.5 Üst"] < min(p["İY 1.5 Üst"], p["2Y 1.5 Üst"])
+    assert p["İki Yarıda 1.5 Üst"] < p["3.5 Üst"]  # iki yarıda en az 2 gol ⇒ en az 4 gol
