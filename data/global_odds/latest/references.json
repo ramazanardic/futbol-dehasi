@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T03:43:20+00:00",
+ "generated_utc": "2026-12-17T04:13:18+00:00",
  "full_utc": "2026-12-16T22:10:18+00:00",
  "references": [
   {
@@ -5578,38 +5578,54 @@
    "away": "Garudayaksa FC",
    "kickoff_utc": "2026-12-17T08:30:00Z",
    "x12": [
-    1.8849,
-    3.951,
-    4.6218
+    1.8803,
+    3.9619,
+    4.6346
    ],
    "ou": [
     2.5,
     [
-     1.8811,
-     2.1349
+     1.8739,
+     2.1443
     ]
    ],
-   "fetched_utc": "2026-12-17T03:43:10+00:00",
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
    "x12_spread": 0.0158,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.5622,
-     "NO|No": 0.4378
+     "YES|Yes": 0.5611,
+     "NO|No": 0.4389
+    },
+    "Winner and both teams to score": {
+     "HOME_YES|PSM Makassar / Yes": 0.2557,
+     "DRAW_YES|Draw / Yes": 0.1861,
+     "AWAY_YES|Garudayaksa FC / Yes": 0.1158,
+     "HOME_NO|PSM Makassar / No": 0.2767,
+     "DRAW_NO|Draw / No": 0.061,
+     "AWAY_NO|Garudayaksa FC / No": 0.1048
     },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0615,
      "OVER|Over 0.5 goals": 0.9385
     },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2235,
+     "OVER|Over 1.5 goals": 0.7765
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6855,
+     "OVER|Over 3.5 goals": 0.3145
+    },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.8456,
-     "OVER|Over 4.5 goals": 0.1544
+     "UNDER|Under 4.5 goals": 0.8467,
+     "OVER|Over 4.5 goals": 0.1533
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9336,
      "OVER|Over 5.5 goals": 0.0664
     }
    },
-   "ou_spread": 0.0397
+   "ou_spread": 0.0287
   },
   {
    "source": "Smarkets (borsa)",
@@ -7754,17 +7770,21 @@
    "away": "Ha Noi FC",
    "kickoff_utc": "2026-12-17T10:00:00Z",
    "x12": [
-    6.0894,
-    4.3568,
-    1.6495
+    6.0076,
+    4.3583,
+    1.6554
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T03:43:10+00:00",
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
    "x12_spread": 0.0358,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5336,
+     "NO|No": 0.4664
+    },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.062,
-     "OVER|Over 0.5 goals": 0.938
+     "UNDER|Under 0.5 goals": 0.0632,
+     "OVER|Over 0.5 goals": 0.9368
     },
     "Over/under 5.5": {
      "UNDER|Under 5.5 goals": 0.9297,
@@ -7779,14 +7799,18 @@
    "away": "FK Sumgayit",
    "kickoff_utc": "2026-12-17T11:00:00Z",
    "x12": [
-    1.2523,
-    7.4811,
-    14.7476
+    1.2533,
+    7.4569,
+    14.6998
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T03:43:10+00:00",
-   "x12_spread": 0.0256,
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
+   "x12_spread": 0.0191,
    "markets": {
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.4964,
+     "OVER|Over 3.5 goals": 0.5036
+    },
     "Over/under 6.5": {
      "UNDER|Under 6.5 goals": 0.9241,
      "OVER|Over 6.5 goals": 0.0759
@@ -7800,14 +7824,18 @@
    "away": "Ninh Binh Football Club",
    "kickoff_utc": "2026-12-17T11:00:00Z",
    "x12": [
-    4.5174,
-    3.7551,
-    1.9519
+    4.5242,
+    3.7841,
+    1.9429
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T03:13:09+00:00",
-   "x12_spread": 0.0243,
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
+   "x12_spread": 0.0298,
    "markets": {
+    "Both teams to score": {
+     "YES|Yes": 0.5199,
+     "NO|No": 0.4801
+    },
     "Over/under 0.5": {
      "UNDER|Under 0.5 goals": 0.0854,
      "OVER|Over 0.5 goals": 0.9146
@@ -7821,18 +7849,14 @@
    "away": "Atlético de Kolkata",
    "kickoff_utc": "2026-12-17T11:30:00Z",
    "x12": [
-    5.2651,
-    4.0651,
-    1.7728
+    5.2911,
+    4.051,
+    1.7726
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T03:43:10+00:00",
-   "x12_spread": 0.0289,
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
+   "x12_spread": 0.0214,
    "markets": {
-    "Both teams to score": {
-     "YES|Yes": 0.5323,
-     "NO|No": 0.4677
-    },
     "Winner and over/under 2.5": {
      "HOME_OVER|Mumbai City / over 2.5 goals": 0.1048,
      "DRAW_OVER|Draw / over 2.5 goals": 0.0668,
@@ -7845,6 +7869,14 @@
      "UNDER|Under 0.5 goals": 0.0643,
      "OVER|Over 0.5 goals": 0.9357
     },
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.2341,
+     "OVER|Over 1.5 goals": 0.7659
+    },
+    "Over/under 3.5": {
+     "UNDER|Under 3.5 goals": 0.6941,
+     "OVER|Over 3.5 goals": 0.3059
+    },
     "Over/under 4.5": {
      "UNDER|Under 4.5 goals": 0.8517,
      "OVER|Over 4.5 goals": 0.1483
@@ -7854,6 +7886,65 @@
      "OVER|Over 5.5 goals": 0.0604
     }
    }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "44550616",
+   "home": "Dewa United",
+   "away": "Isenmulang Kalteng F.C.",
+   "kickoff_utc": "2026-12-17T12:00:00Z",
+   "x12": [
+    1.2063,
+    8.3702,
+    19.4089
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
+   "x12_spread": 0.0345,
+   "markets": {
+    "Over/under 1.5": {
+     "UNDER|Under 1.5 goals": 0.1511,
+     "OVER|Over 1.5 goals": 0.8489
+    },
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8801,
+     "OVER|Over 5.5 goals": 0.1199
+    },
+    "Over/under 6.5": {
+     "UNDER|Under 6.5 goals": 0.9506,
+     "OVER|Over 6.5 goals": 0.0494
+    }
+   }
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45448564",
+   "home": "Svay Rieng F.C.",
+   "away": "Lion City Sailors FC",
+   "kickoff_utc": "2026-12-17T12:00:00Z",
+   "x12": [
+    2.6085,
+    3.7309,
+    2.8686
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
+   "x12_spread": 0.0356
+  },
+  {
+   "source": "Smarkets (borsa)",
+   "league": "45493699",
+   "home": "FK Zaqatala",
+   "away": "FK Karvan",
+   "kickoff_utc": "2026-12-17T10:00:00Z",
+   "x12": [
+    11.4844,
+    6.133,
+    1.3336
+   ],
+   "ou": null,
+   "fetched_utc": "2026-12-17T04:13:09+00:00",
+   "x12_spread": 0.0389
   }
  ]
 }
