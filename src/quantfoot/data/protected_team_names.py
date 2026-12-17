@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-import unicodedata
+from quantfoot.data.ad_anahtari import ascii_katla
 
 _MADRID = re.compile(r"^(atletico|atl|ath|real|r) madrid(?: (.+))?$")
 _SQUADS = {
@@ -17,8 +17,7 @@ def madrid_team_identity(name: str) -> tuple[str, str] | None:
 
     Unknown suffixes are kept distinct rather than discarded.
     """
-    folded = unicodedata.normalize("NFKD", (name or "").casefold())
-    ascii_name = folded.encode("ascii", "ignore").decode()
+    ascii_name = ascii_katla((name or "").casefold())
     normalized = re.sub(r"[^a-z0-9]+", " ", ascii_name)
     tokens = [t for t in normalized.split() if t not in {"club", "cf", "fc", "de", "sad"}]
     key = " ".join(tokens)
@@ -41,8 +40,7 @@ _MILAN_SQUADS = {
 
 def milan_team_identity(name: str) -> tuple[str, str] | None:
     """Inter Milan, AC Milan ve Brezilya SC Internacional kimliklerini ayırır."""
-    folded = unicodedata.normalize("NFKD", (name or "").casefold())
-    ascii_name = folded.encode("ascii", "ignore").decode()
+    ascii_name = ascii_katla((name or "").casefold())
     normalized = re.sub(r"[^a-z0-9]+", " ", ascii_name)
     tokens = [t for t in normalized.split() if t not in {"club", "cf", "fc", "ac", "sc", "sport", "de", "sad", "calcio", "associazione"}]
     if not tokens:
@@ -77,8 +75,7 @@ def milan_team_identity(name: str) -> tuple[str, str] | None:
 def _has_cross_region_collision(a: str, b: str) -> bool:
     """Farklı ülkelerin/şehirlerin adaş kulüpleri için çarpışma engeli."""
     la, lb = (a or "").casefold(), (b or "").casefold()
-    na = unicodedata.normalize("NFKD", la).encode("ascii", "ignore").decode()
-    nb = unicodedata.normalize("NFKD", lb).encode("ascii", "ignore").decode()
+    na, nb = ascii_katla(la), ascii_katla(lb)
     ta = set(re.sub(r"[^a-z0-9]+", " ", na).split())
     tb = set(re.sub(r"[^a-z0-9]+", " ", nb).split())
 
