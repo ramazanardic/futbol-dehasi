@@ -357,15 +357,6 @@ def _cmd_portfolio(args: argparse.Namespace) -> None:
     print(f"Total Exposure: {np.sum(res['fractions'])*100:.2f}% | Expected Log Growth: {res['expected_log_growth']:.6f}")
 
 
-def _intl_comp_weight(tournament: str) -> float:
-    t = str(tournament).lower()
-    if "friendly" in t:
-        return 0.45
-    if any(k in t for k in ("world cup", "euro", "copa américa", "copa america", "african cup")):
-        return 1.25
-    return 1.0
-
-
 def _blend_score_matrices(
     matrices: tuple[np.ndarray, ...], weights: tuple[float, ...]
 ) -> np.ndarray:
@@ -492,7 +483,9 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
     print(f"Syncing international match history through {today_utc.isoformat()} ...")
     hist = load_international_history(sync_through_date=today_utc.isoformat(), min_date="2016-01-01")
     hist["is_neutral"] = hist["neutral"].fillna(False).astype(bool) if "neutral" in hist.columns else False
-    hist["comp_w"] = hist["tournament"].map(_intl_comp_weight) if "tournament" in hist.columns else 1.0
+    # Every international match counts equally. The old hand weights (friendly 0.45, World Cup / Euro / Copa / AFCON
+    # 1.25) did not improve walk-forward 1X2 log-loss on 2022+ (GAS -0.0003, Kalman +0.0009, Dixon-Coles +0.0002,
+    # all 95 % CIs span zero): scripts/milli_turnuva_agirligi_olcumu.py.
     known_teams = set(hist["home_team"]).union(set(hist["away_team"]))
 
     rating = CausalRatingEngine()
@@ -502,9 +495,8 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
     for _, row in hist.iterrows():
         hg, ag = float(row["home_score"]), float(row["away_score"])
         is_neut = bool(row["is_neutral"])
-        cw = float(row["comp_w"])
-        gas.update(row["home_team"], row["away_team"], min(hg, 5.0), min(ag, 5.0), neutral=is_neut, match_date=row["date"], comp_weight=cw)
-        kalman.update(row["home_team"], row["away_team"], min(hg, 5.0), min(ag, 5.0), match_date=row["date"], neutral=is_neut, comp_weight=cw)
+        gas.update(row["home_team"], row["away_team"], min(hg, 5.0), min(ag, 5.0), neutral=is_neut, match_date=row["date"])
+        kalman.update(row["home_team"], row["away_team"], min(hg, 5.0), min(ag, 5.0), match_date=row["date"], neutral=is_neut)
         glicko.update(row["home_team"], row["away_team"], min(hg, 5.0), min(ag, 5.0), row["date"], neutral=is_neut)
         rating.update(row["home_team"], row["away_team"], hg, ag, hg, ag, 4.0, 4.0, 12.0, 12.0, row["date"], neutral=is_neut)
 
@@ -514,7 +506,7 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
 
     dc = TimeDecayedDixonColes(xi=0.0018, l2_reg=0.15).fit(
         recent["home_team"], recent["away_team"], recent["home_score"], recent["away_score"], days_ago,
-        neutral_venue=recent["is_neutral"], sample_weights=recent["comp_w"], goal_cap=5.0,
+        neutral_venue=recent["is_neutral"], goal_cap=5.0,
     )
     dibp = DiagonalBivariatePoisson(xi=0.0018, l2_reg=0.18).fit(
         recent["home_team"], recent["away_team"], np.minimum(recent["home_score"], 5.0), np.minimum(recent["away_score"], 5.0), days_ago,
