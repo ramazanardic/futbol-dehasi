@@ -211,11 +211,12 @@
     "kalshi_confirmed": false,
     "kickoff_utc": "2026-12-17T16:00:00+00:00",
     "recorded_at": "2026-12-17T12:14:38.432521+00:00",
-    "closing_prob": null,
-    "clv": null,
-    "closed_at": null,
+    "closing_prob": 0.6,
+    "clv": 0.025,
+    "closed_at": "2026-12-17T16:30:29.926807+00:00",
     "closing_candidate": 0.6,
-    "closing_observed_utc": "2026-12-17T15:59:24.899960+00:00"
+    "closing_observed_utc": "2026-12-17T15:59:24.899960+00:00",
+    "closing_status": "prematch_snapshot"
   },
   {
     "id": "7665120",
@@ -258,11 +259,12 @@
     "kalshi_confirmed": false,
     "kickoff_utc": "2026-12-17T16:00:00+00:00",
     "recorded_at": "2026-12-17T15:14:39.403982+00:00",
-    "closing_prob": null,
-    "clv": null,
-    "closed_at": null,
+    "closing_prob": 0.395,
+    "clv": -0.03,
+    "closed_at": "2026-12-17T16:30:29.926807+00:00",
     "closing_candidate": 0.395,
-    "closing_observed_utc": "2026-12-17T15:59:24.899960+00:00"
+    "closing_observed_utc": "2026-12-17T15:59:24.899960+00:00",
+    "closing_status": "prematch_snapshot"
   },
   {
     "id": "7663749",
@@ -290,6 +292,22 @@
     "kalshi_confirmed": false,
     "kickoff_utc": "2026-12-17T16:00:00+00:00",
     "recorded_at": "2026-12-17T15:59:24.899960+00:00",
+    "closing_prob": null,
+    "clv": null,
+    "closed_at": null,
+    "closing_status": "unverified"
+  },
+  {
+    "id": "7664829",
+    "question": "AS Monaco FC vs. Lincoln Red Imps FC: O/U 4.5",
+    "horizon": "MAC",
+    "signal_prob": 0.515,
+    "direction": 1,
+    "confidence": 65,
+    "confidence_label": "Orta",
+    "kalshi_confirmed": false,
+    "kickoff_utc": "2026-12-17T20:00:00+00:00",
+    "recorded_at": "2026-12-17T16:30:29.120822+00:00",
     "closing_prob": null,
     "clv": null,
     "closed_at": null
