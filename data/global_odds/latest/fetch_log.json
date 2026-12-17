@@ -1,21 +1,21 @@
 {
- "started_utc": "2026-12-17T19:29:27+00:00",
+ "started_utc": "2026-12-17T19:59:27+00:00",
  "errors": [],
  "counts": {
-  "smarkets_events": 27,
-  "smarkets_markets": 3305,
-  "smarkets_contracts": 3168,
-  "smarkets_markets_illiquid": 482,
-  "smarkets_references": 24,
-  "smarkets_references_ah": 15,
-  "matchbook_events": 229,
-  "matchbook_references": 24,
-  "matchbook_references_ah": 24,
-  "polymarket_events": 151,
-  "polymarket_references": 23,
-  "the_odds_api_references": 22,
+  "smarkets_events": 24,
+  "smarkets_markets": 3249,
+  "smarkets_contracts": 3162,
+  "smarkets_markets_illiquid": 487,
+  "smarkets_references": 23,
+  "smarkets_references_ah": 12,
+  "matchbook_events": 226,
+  "matchbook_references": 22,
+  "matchbook_references_ah": 22,
+  "polymarket_events": 152,
+  "polymarket_references": 20,
+  "the_odds_api_references": 0,
   "references_total": 402,
-  "usable_refreshed": 93
+  "usable_refreshed": 6
  },
  "samples": {
   "smarkets_event": {
@@ -30,7 +30,7 @@
    "hidden": false,
    "id": "45438943",
    "inplay_enabled": true,
-   "modified": "2026-12-17T19:29:09.220115Z",
+   "modified": "2026-12-17T19:59:27.506569Z",
    "name": "Fleetwood Town vs Everton",
    "parent_id": "33055504",
    "seo_description": "Bet on {{ contracts.home.name }} vs {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}.\r\n\r\nWith the Smarkets exchange, you can back or lay your bets on the clash between {{ contracts.home.name }} and {{ contracts.away.name }} on {{ event.start_datetime | date \"eeee, d MMMM\" }}. This game has {{ markets.length }} markets available to bet on. The most popular market so far is {{ markets.0.name }}.\r\n\r\nThe favourites to win the game between {{ contracts.home.name }} and {{ contracts.away.name }} as of publication are {{ contracts.fav.name }} who are priced at odds of {{ contracts.fav.anyPrice | odds }}. The odds of a draw are {{ contracts.draw.anyPrice | odds }} while the odds for {{ contracts.other.name }} to win are {{ contracts.other.anyPrice | odds }}.\r\n\r\nA {{ 10 | money }} back bet on {{ contracts.fav.name }} to win returns {{ contracts.fav.buyPrice | payout 10 }}, whereas a {{ 10 | money }} back bet on {{ contracts.other.name }} to win are {{ contracts.other.buyPrice | payout 10 }}. If you think neither side will come away with the victory, betting the same amount in a back bet on the draw would win you {{ contracts.draw.buyPrice | payout 10 }}.\r\n\r\nAs Smarkets is an exchange, you can also place lay bets on all outcomes for {{ contracts.home.name }} vs {{ contracts.away.name }}.\r\nYou can also use the bet calculator to help you calculate potential winnings.",
@@ -123,14 +123,12 @@
    "PLAYER_CARDED | Player to be carded": 22,
    "FIRST_GOALSCORER | First goalscorer": 22,
    "LAST_GOALSCORER | Last goalscorer": 22,
-   "PLAYER_SENT_OFF | Player to be sent off": 22,
    "PLAYER_AT_LEAST_GOALS | Player to score at least 2 goals": 22,
    "PLAYER_AT_LEAST_GOALS | Player to score a hat-trick": 22,
    "WINNER_AND_OVER | Winner and over/under 1.5": 22,
    "WINNER_AND_OVER | Winner and over/under 3.5": 22,
    "WINNER_AND_OVER | Winner and over/under 4.5": 22,
    "BTTS_AND_OVER | Both teams to score and over/under 3.5": 22,
-   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 22,
    "WIN_MARGIN | Winning margin": 22,
    "HALF_TIME_DOUBLE_CHANCE | Half-time double chance": 22,
    "TIME_OF_NEXT_GOAL | Goal 1 time bracket": 22,
@@ -143,8 +141,10 @@
    "CORNERS_OVER_UNDER | Over/under 9.5 corners": 22,
    "CORNER_RANGE | Total corners in range": 22,
    "WINNER_3_WAY_TIME_BRACKET | Winner in 1 minute to 10 minute time bracket": 22,
+   "BTTS_AND_OVER | Both teams to score and over/under 4.5": 21,
    "CORNERS_OVER_UNDER | Over/under 8.5 corners": 21,
-   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 21
+   "CORNERS_OVER_UNDER | Over/under 10.5 corners": 21,
+   "CORNERS_WINNER_THREE_WAY | Most corners": 21
   },
   "smarkets_contract": {
    "competitor_id": 189544,
@@ -167,30 +167,34 @@
    "491237937": {
     "bids": [
      {
-      "price": 714,
-      "quantity": 25684842
-     },
-     {
       "price": 667,
-      "quantity": 3839600
+      "quantity": 7566719
      },
      {
       "price": 645,
-      "quantity": 18261000
+      "quantity": 3009296
+     },
+     {
+      "price": 625,
+      "quantity": 13187838
+     },
+     {
+      "price": 571,
+      "quantity": 17447100
      }
     ],
     "offers": [
      {
-      "price": 741,
-      "quantity": 1080030
+      "price": 714,
+      "quantity": 3081232
      },
      {
-      "price": 769,
-      "quantity": 19194750
+      "price": 741,
+      "quantity": 36411450
      },
      {
       "price": 800,
-      "quantity": 7738100
+      "quantity": 7764000
      },
      {
       "price": 833,
@@ -1028,33 +1032,33 @@
    "in-running-flag": false,
    "allow-live-betting": false,
    "volume": 1177.6212899999998,
-   "back-overround": 101.33092,
-   "lay-overround": 98.91481,
+   "back-overround": 100.87459,
+   "lay-overround": 99.15965,
    "number-of-winners": 1,
    "runners": [
     {
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 9.40267,
+       "available-amount": 229.90565,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.74,
-       "decimal-odds": 1.74,
+       "odds": 1.72,
+       "decimal-odds": 1.72,
        "side": "back",
        "exchange-type": "back-lay"
       },
       {
-       "available-amount": 2.55507,
+       "available-amount": 257.47491,
        "currency": "USD",
        "odds-type": "DECIMAL",
-       "odds": 1.78,
-       "decimal-odds": 1.78,
+       "odds": 1.75,
+       "decimal-odds": 1.75,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-17T19:29:32.436Z",
+     "last-price-update-time": "2026-12-17T19:59:32.500Z",
      "event-id": 35101200711800002,
      "id": 35101201362601002,
      "market-id": 35101201361100002,
@@ -1068,25 +1072,25 @@
      "withdrawn": false,
      "prices": [
       {
-       "available-amount": 129.90002,
-       "currency": "USD",
-       "odds-type": "DECIMAL",
-       "odds": 2.26,
-       "decimal-odds": 2.26,
-       "side": "back",
-       "exchange-type": "back-lay"
-      },
-      {
-       "available-amount": 5.11015,
+       "available-amount": 103.48054,
        "currency": "USD",
        "odds-type": "DECIMAL",
        "odds": 2.34,
        "decimal-odds": 2.34,
+       "side": "back",
+       "exchange-type": "back-lay"
+      },
+      {
+       "available-amount": 117.53345,
+       "currency": "USD",
+       "odds-type": "DECIMAL",
+       "odds": 2.38,
+       "decimal-odds": 2.38,
        "side": "lay",
        "exchange-type": "back-lay"
       }
      ],
-     "last-price-update-time": "2026-12-17T19:29:32.436Z",
+     "last-price-update-time": "2026-12-17T19:59:32.500Z",
      "event-id": 35101200711800002,
      "id": 35101201363000002,
      "market-id": 35101201361100002,
@@ -1099,7 +1103,7 @@
    ]
   },
   "matchbook_market_names": {
-   "handicap | Handicap": 377,
+   "handicap | Handicap": 382,
    "total | Total": 197,
    "total | 1st Half Total": 72,
    "total | Away Team Total Goals": 57,
@@ -1121,19 +1125,19 @@
  "mode": "light (8 h)",
  "the_odds_api_quota": {
   "quota": 500,
-  "last_seen_utc": "2026-12-17T19:30:20+00:00",
+  "last_seen_utc": "2026-12-17T20:00:20+00:00",
   "last_used": 165,
   "last_remaining": 335
  },
  "the_odds_api": {
   "mode": "closing",
-  "credits_spent": 9,
-  "allowance": 115,
+  "credits_spent": 0,
+  "allowance": 106,
   "remaining": 335,
-  "markets": "h2h,totals,spreads",
-  "leagues_due": 4,
-  "leagues_priced": 4,
-  "matches_priced": 22,
+  "markets": "h2h,totals",
+  "leagues_due": 0,
+  "leagues_priced": 0,
+  "matches_priced": 0,
   "window_min": [
    2.0,
    45.0
@@ -1142,6 +1146,6 @@
   "period_start_utc": "2026-12-01T00:00:00+00:00",
   "period_end_utc": "2027-01-01T00:00:00+00:00"
  },
- "finished_utc": "2026-12-17T19:30:20+00:00",
+ "finished_utc": "2026-12-17T20:00:20+00:00",
  "refresh_status": "published"
 }

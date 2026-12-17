@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T19:30:20+00:00",
+ "generated_utc": "2026-12-17T20:00:20+00:00",
  "full_utc": "2026-12-17T18:55:45+00:00",
  "references": [
   {
@@ -2686,81 +2686,81 @@
    "away": "Tondela",
    "kickoff_utc": "2026-12-17T20:45:00.000Z",
    "x12": [
-    1.1229,
-    12.6826,
-    32.6672
+    1.1243,
+    12.4721,
+    32.9488
    ],
    "ou": [
     2.5,
     [
-     1.3415,
-     3.9282
+     1.3327,
+     4.0058
     ]
    ],
-   "fetched_utc": "2026-12-17T19:29:33+00:00",
-   "x12_spread": 0.0093,
-   "ou_spread": 0.0111,
+   "fetched_utc": "2026-12-17T19:59:33+00:00",
+   "x12_spread": 0.0079,
+   "ou_spread": 0.0125,
    "ah": [
     -2.5,
     [
-     1.8918,
-     2.1213
+     1.9028,
+     2.1076
     ]
    ],
-   "ah_spread": 0.0267,
+   "ah_spread": 0.0248,
    "markets": {
     "Over/under 1.5": {
-     "OVER|Over": 0.9004,
-     "UNDER|Under": 0.0996
+     "OVER|Over": 0.9042,
+     "UNDER|Under": 0.0958
     },
     "Over/under 2.5": {
-     "OVER|Over": 0.7454,
-     "UNDER|Under": 0.2546
+     "OVER|Over": 0.7504,
+     "UNDER|Under": 0.2496
     },
     "Over/under 3.5": {
-     "OVER|Over": 0.5409,
-     "UNDER|Under": 0.4591
+     "OVER|Over": 0.5452,
+     "UNDER|Under": 0.4548
     },
     "Over/under 4.5": {
-     "OVER|Over": 0.3368,
-     "UNDER|Under": 0.6632
+     "OVER|Over": 0.3408,
+     "UNDER|Under": 0.6592
     },
     "Over/under 5.5": {
-     "OVER|Over": 0.1847,
-     "UNDER|Under": 0.8153
+     "OVER|Over": 0.194,
+     "UNDER|Under": 0.806
     },
     "First half over/under 0.5": {
      "OVER|Over": 0.8365,
      "UNDER|Under": 0.1635
     },
     "First half over/under 1.5": {
-     "OVER|Over": 0.5273,
-     "UNDER|Under": 0.4727
+     "OVER|Over": 0.5268,
+     "UNDER|Under": 0.4732
     },
     "First half over/under 2.5": {
-     "OVER|Over": 0.2494,
-     "UNDER|Under": 0.7506
+     "OVER|Over": 0.2516,
+     "UNDER|Under": 0.7484
     },
     "Over/under 0.5": {
-     "OVER|Over": 0.9841,
-     "UNDER|Under": 0.0159
+     "OVER|Over": 0.9824,
+     "UNDER|Under": 0.0176
     },
     "Over/under 6.5": {
-     "OVER|Over": 0.0879,
-     "UNDER|Under": 0.9121
+     "OVER|Over": 0.0965,
+     "UNDER|Under": 0.9035
     },
     "Over/under 7.5": {
      "OVER|Over": 0.0443,
      "UNDER|Under": 0.9557
     },
     "Both teams to score": {
-     "YES|Yes": 0.4031,
-     "NO|No": 0.5969
+     "YES|Yes": 0.4082,
+     "NO|No": 0.5918
     },
     "Half-time result": {
-     "HOME|Benfica": 0.7117,
-     "AWAY|Tondela": 0.0553,
-     "DRAW|Draw": 0.233
+     "HOME|Benfica": 0.708,
+     "AWAY|Tondela": 0.0568,
+     "DRAW|Draw": 0.2352
     }
    }
   },
@@ -2770,20 +2770,13 @@
    "away": "Municipal",
    "kickoff_utc": "2026-12-17T21:00:00.000Z",
    "x12": [
-    2.2005,
-    3.2405,
-    4.22
+    2.2062,
+    3.2335,
+    4.2109
    ],
-   "ou": [
-    2.5,
-    [
-     2.6326,
-     1.6125
-    ]
-   ],
-   "fetched_utc": "2026-12-17T19:29:33+00:00",
-   "x12_spread": 0.0209,
-   "ou_spread": 0.0345,
+   "ou": null,
+   "fetched_utc": "2026-12-17T19:59:33+00:00",
+   "x12_spread": 0.0165,
    "ah": [
     1.5,
     [
@@ -2797,10 +2790,6 @@
      "OVER|Over": 0.0769,
      "UNDER|Under": 0.9231
     },
-    "Over/under 2.5": {
-     "OVER|Over": 0.3799,
-     "UNDER|Under": 0.6201
-    },
     "Over/under 3.5": {
      "OVER|Over": 0.1867,
      "UNDER|Under": 0.8133
@@ -2812,11 +2801,6 @@
     "First half over/under 2.5": {
      "OVER|Over": 0.078,
      "UNDER|Under": 0.922
-    },
-    "Half-time result": {
-     "HOME|Xelajú MC": 0.3276,
-     "AWAY|Municipal": 0.1997,
-     "DRAW|Draw": 0.4726
     }
    }
   },
@@ -15507,84 +15491,64 @@
    "ou": [
     2.5,
     [
-     1.332,
-     4.0119
+     1.3237,
+     4.0893
     ]
    ],
-   "fetched_utc": "2026-12-17T19:29:27+00:00",
+   "fetched_utc": "2026-12-17T19:59:27+00:00",
    "x12_spread": 0.0101,
-   "ou_spread": 0.0335,
+   "ou_spread": 0.0339,
    "markets": {
     "Both teams to score": {
-     "YES|Yes": 0.4025,
-     "NO|No": 0.5975
+     "YES|Yes": 0.4068,
+     "NO|No": 0.5932
     },
     "Half-time result": {
-     "HOME|Benfica": 0.7059,
-     "DRAW|Draw": 0.2381,
-     "AWAY|Tondela": 0.056
+     "HOME|Benfica": 0.7094,
+     "DRAW|Draw": 0.2361,
+     "AWAY|Tondela": 0.0545
     },
     "Winner and both teams to score": {
-     "HOME_YES|Benfica / Yes": 0.3296,
-     "DRAW_YES|Draw / Yes": 0.0582,
-     "AWAY_YES|Tondela / Yes": 0.0157,
-     "HOME_NO|Benfica / No": 0.563,
-     "DRAW_NO|Draw / No": 0.0202,
-     "AWAY_NO|Tondela / No": 0.0132
-    },
-    "Odd or even score": {
-     "ODD|Odd": 0.5061,
-     "EVEN|Even": 0.4939
+     "HOME_YES|Benfica / Yes": 0.3298,
+     "DRAW_YES|Draw / Yes": 0.0599,
+     "AWAY_YES|Tondela / Yes": 0.017,
+     "HOME_NO|Benfica / No": 0.5557,
+     "DRAW_NO|Draw / No": 0.019,
+     "AWAY_NO|Tondela / No": 0.0186
     },
     "Winner and over/under 2.5": {
-     "HOME_OVER|Benfica / over 2.5 goals": 0.7069,
-     "DRAW_OVER|Draw / over 2.5 goals": 0.0215,
-     "AWAY_OVER|Tondela / over 2.5 goals": 0.0171,
-     "HOME_UNDER|Benfica / under 2.5 goals": 0.187,
-     "DRAW_UNDER|Draw / under 2.5 goals": 0.0548,
-     "AWAY_UNDER|Tondela / under 2.5 goals": 0.0127
-    },
-    "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.1014,
-     "OVER|Over 1.5 goals": 0.8986
+     "HOME_OVER|Benfica / over 2.5 goals": 0.7027,
+     "DRAW_OVER|Draw / over 2.5 goals": 0.0245,
+     "AWAY_OVER|Tondela / over 2.5 goals": 0.0179,
+     "HOME_UNDER|Benfica / under 2.5 goals": 0.184,
+     "DRAW_UNDER|Draw / under 2.5 goals": 0.0564,
+     "AWAY_UNDER|Tondela / under 2.5 goals": 0.0145
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.4616,
-     "OVER|Over 3.5 goals": 0.5384
+     "UNDER|Under 3.5 goals": 0.4554,
+     "OVER|Over 3.5 goals": 0.5446
     },
     "Over/under 4.5": {
-     "UNDER|Under 4.5 goals": 0.6603,
-     "OVER|Over 4.5 goals": 0.3397
+     "UNDER|Under 4.5 goals": 0.6538,
+     "OVER|Over 4.5 goals": 0.3462
     },
-    "Over/under 6.5": {
-     "UNDER|Under 6.5 goals": 0.9121,
-     "OVER|Over 6.5 goals": 0.0879
-    },
-    "First half over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1705,
-     "OVER|Over 0.5 goals": 0.8295
+    "Over/under 5.5": {
+     "UNDER|Under 5.5 goals": 0.8115,
+     "OVER|Over 5.5 goals": 0.1885
     },
     "First half over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.4757,
-     "OVER|Over 1.5 goals": 0.5243
+     "UNDER|Under 1.5 goals": 0.4744,
+     "OVER|Over 1.5 goals": 0.5256
     },
     "First half over/under 2.5": {
-     "UNDER|Under 2.5 goals": 0.7535,
-     "OVER|Over 2.5 goals": 0.2465
+     "UNDER|Under 2.5 goals": 0.7493,
+     "OVER|Over 2.5 goals": 0.2507
     },
-    "Both teams to score in First Half": {
-     "YES|Yes": 0.1686,
-     "NO|No": 0.8314
+    "Both teams to score in Second Half": {
+     "YES|Yes": 0.2189,
+     "NO|No": 0.7811
     }
-   },
-   "ah": [
-    0.0,
-    [
-     1.0324,
-     31.831
-    ]
-   ],
-   "ah_spread": 0.0286
+   }
   },
   {
    "source": "Smarkets (borsa)",
@@ -15643,17 +15607,17 @@
     4.2197
    ],
    "ou": null,
-   "fetched_utc": "2026-12-17T19:29:27+00:00",
+   "fetched_utc": "2026-12-17T19:59:27+00:00",
    "x12_spread": 0.0209,
    "markets": {
     "Half-time result": {
-     "HOME|Xelajú MC": 0.3298,
-     "DRAW|Draw": 0.468,
-     "AWAY|Municipal": 0.2022
+     "HOME|Xelajú MC": 0.3322,
+     "DRAW|Draw": 0.4679,
+     "AWAY|Municipal": 0.1999
     },
     "Over/under 1.5": {
-     "UNDER|Under 1.5 goals": 0.351,
-     "OVER|Over 1.5 goals": 0.649
+     "UNDER|Under 1.5 goals": 0.3503,
+     "OVER|Over 1.5 goals": 0.6497
     }
    }
   },
@@ -20713,9 +20677,9 @@
    "away": "CD Tondela",
    "kickoff_utc": "2026-12-17T20:45:00+00:00",
    "x12": [
-    1.1294,
-    11.7588,
-    33.8814
+    1.1328,
+    11.7941,
+    30.8462
    ],
    "x12_spread": 0.01,
    "ou": [
@@ -20725,30 +20689,30 @@
      3.9216
     ]
    ],
-   "fetched_utc": "2026-12-17T19:29:34+00:00",
+   "fetched_utc": "2026-12-17T19:59:35+00:00",
    "polymarket_meta": {
     "event_slug": "ptc-ben-ton-2026-12-17",
     "url": "https://polymarket.com/event/ptc-ben-ton-2026-12-17",
-    "volume_usd": 3586.15,
-    "volume_24h_usd": 3514.99,
-    "liquidity_usd": 117109.04,
-    "bid_depth_usd": 4035.26,
-    "ask_depth_usd": 14724.63,
+    "volume_usd": 3875.69,
+    "volume_24h_usd": 3803.51,
+    "liquidity_usd": 122060.09,
+    "bid_depth_usd": 5807.96,
+    "ask_depth_usd": 20112.54,
     "side_depth": {
      "HOME": {
-      "bid_usd": 3283.23,
-      "ask_usd": 10922.76,
-      "imbalance": -0.538
+      "bid_usd": 4899.01,
+      "ask_usd": 16436.87,
+      "imbalance": -0.541
      },
      "DRAW": {
-      "bid_usd": 529.03,
-      "ask_usd": 1109.92,
-      "imbalance": -0.354
+      "bid_usd": 762.71,
+      "ask_usd": 1351.06,
+      "imbalance": -0.278
      },
      "AWAY": {
-      "bid_usd": 223.0,
-      "ask_usd": 2691.95,
-      "imbalance": -0.847
+      "bid_usd": 146.24,
+      "ask_usd": 2324.61,
+      "imbalance": -0.882
      }
     },
     "is_live": false,
@@ -20780,47 +20744,54 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 3428.11,
-     "ask_usd": 2594.44
+     "bid_usd": 4141.38,
+     "ask_usd": 4307.01
     },
     "steam": {
      "HOME": {
       "delta_1h": 0.0,
       "delta_6h": 0.02,
       "delta_24h": 0.015
+     },
+     "DRAW": {
+      "delta_1h": 0.0,
+      "delta_6h": 0.0,
+      "delta_24h": -0.005,
+      "stale_history": 1.0
+     },
+     "AWAY": {
+      "delta_1h": 0.003,
+      "delta_6h": -0.0015,
+      "delta_24h": -0.0045
      }
     }
    },
    "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.9,
-     "UNDER|Under": 0.1
+     "OVER|Over": 0.905,
+     "UNDER|Under": 0.095
     },
     "Over/Under 3.5": {
-     "OVER|Over": 0.54,
-     "UNDER|Under": 0.46
+     "OVER|Over": 0.545,
+     "UNDER|Under": 0.455
     },
     "Over/Under 4.5": {
-     "OVER|Over": 0.335,
-     "UNDER|Under": 0.665
+     "OVER|Over": 0.345,
+     "UNDER|Under": 0.655
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.405,
-     "NO|No": 0.595
+     "YES|Yes": 0.41,
+     "NO|No": 0.59
     },
     "First Half Over/Under 1.5": {
-     "OVER|Over": 0.52,
-     "UNDER|Under": 0.48
-    },
-    "First Half Over/Under 2.5": {
-     "OVER|Over": 0.255,
-     "UNDER|Under": 0.745
+     "OVER|Over": 0.525,
+     "UNDER|Under": 0.475
     },
     "Half-Time Result": {
-     "HOME|Sport Lisboa e Benfica": 0.7121,
+     "HOME|Sport Lisboa e Benfica": 0.7071,
      "DRAW|Draw": 0.2374,
-     "AWAY|CD Tondela": 0.0505
+     "AWAY|CD Tondela": 0.0556
     }
    }
   },
@@ -21073,30 +21044,30 @@
      1.626
     ]
    ],
-   "fetched_utc": "2026-12-17T19:29:34+00:00",
+   "fetched_utc": "2026-12-17T19:59:35+00:00",
    "polymarket_meta": {
     "event_slug": "gtm-xel-mun-2026-12-17",
     "url": "https://polymarket.com/event/gtm-xel-mun-2026-12-17",
     "volume_usd": 516.07,
     "volume_24h_usd": 516.07,
-    "liquidity_usd": 20252.58,
-    "bid_depth_usd": 1302.59,
-    "ask_depth_usd": 2970.11,
+    "liquidity_usd": 21526.42,
+    "bid_depth_usd": 1039.26,
+    "ask_depth_usd": 2074.67,
     "side_depth": {
      "HOME": {
-      "bid_usd": 465.59,
-      "ask_usd": 895.87,
-      "imbalance": -0.316
+      "bid_usd": 324.75,
+      "ask_usd": 608.14,
+      "imbalance": -0.304
      },
      "DRAW": {
-      "bid_usd": 667.54,
-      "ask_usd": 1317.66,
-      "imbalance": -0.327
+      "bid_usd": 558.16,
+      "ask_usd": 1001.46,
+      "imbalance": -0.284
      },
      "AWAY": {
-      "bid_usd": 169.46,
-      "ask_usd": 756.58,
-      "imbalance": -0.634
+      "bid_usd": 156.35,
+      "ask_usd": 465.07,
+      "imbalance": -0.497
      }
     },
     "is_live": false,
@@ -21128,15 +21099,15 @@
      }
     },
     "ou25_depth": {
-     "bid_usd": 2290.42,
-     "ask_usd": 1373.23
+     "bid_usd": 2173.02,
+     "ask_usd": 1079.97
     }
    },
    "ou_spread": 0.01,
    "markets": {
     "Over/Under 1.5": {
-     "OVER|Over": 0.645,
-     "UNDER|Under": 0.355
+     "OVER|Over": 0.65,
+     "UNDER|Under": 0.35
     },
     "Over/Under 3.5": {
      "OVER|Over": 0.18,
@@ -21147,8 +21118,8 @@
      "UNDER|Under": 0.93
     },
     "Both Teams to Score": {
-     "YES|Yes": 0.45,
-     "NO|No": 0.55
+     "YES|Yes": 0.455,
+     "NO|No": 0.545
     },
     "Half-Time Result": {
      "HOME|CSD Xelajú MC": 0.3317,
