@@ -15,6 +15,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 from enum import Enum
+import logging
 import math
 import re
 from pathlib import Path
@@ -29,6 +30,8 @@ from quantfoot.data.espn_goal_timeline import check_half_score
 from quantfoot.data.fixture_time import LONDON, fixture_time, football_data_kickoff, recorded_kickoff, result_matches_fixture
 from quantfoot.markets.corners_cards import CardDistribution, CornerDistribution
 from quantfoot.markets.goal_markets import goal_probability
+
+log = logging.getLogger(__name__)
 
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
 ROOT = Path(__file__).resolve().parents[3]
@@ -660,8 +663,8 @@ def enrich_results_stats(
                 source = fetch_espn(str(info["espn_id"]))
                 if compatible(info, rec, source):
                     merge_stats(rec, source)
-            except (OSError, ValueError, TypeError, RuntimeError, requests.RequestException):
-                pass
+            except (OSError, ValueError, TypeError, RuntimeError, requests.RequestException) as exc:
+                log.warning("%s korner/kart istatistiği ESPN'den alınamadı: %s", code, exc)
         if any(_pair(rec.get(k)) is None for k in stats_fields) and all(info.get(k) for k in ("home", "away", "date")):
             try:
                 kickoff = recorded_kickoff(info)
@@ -669,7 +672,7 @@ def enrich_results_stats(
                 source = fd_lookup(info["home"], info["away"], lookup_day)
                 if compatible(info, rec, source):
                     merge_stats(rec, source)
-            except (OSError, ValueError, TypeError, RuntimeError):
-                pass
+            except (OSError, ValueError, TypeError, RuntimeError) as exc:
+                log.warning("%s korner/kart istatistiği football-data'dan alınamadı: %s", code, exc)
         filled += tuple(_pair(rec.get(k)) for k in stats_fields) != before
     return filled
