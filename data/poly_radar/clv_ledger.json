@@ -91,7 +91,8 @@
     "recorded_at": "2026-12-17T04:28:36.340872+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7846041",
@@ -106,7 +107,8 @@
     "recorded_at": "2026-12-17T07:43:59.092372+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7846055",
@@ -121,7 +123,8 @@
     "recorded_at": "2026-12-17T07:43:59.092372+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7846059",
@@ -136,7 +139,8 @@
     "recorded_at": "2026-12-17T07:43:59.092372+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7863543",
@@ -167,7 +171,8 @@
     "recorded_at": "2026-12-17T11:14:03.278300+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7663728",
@@ -182,7 +187,8 @@
     "recorded_at": "2026-12-17T11:44:39.065298+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7862949",
@@ -231,7 +237,8 @@
     "recorded_at": "2026-12-17T13:44:40.008821+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7663755",
@@ -246,7 +253,8 @@
     "recorded_at": "2026-12-17T13:44:40.008821+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7805217",
@@ -279,7 +287,8 @@
     "recorded_at": "2026-12-17T15:14:39.403982+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7805205",
@@ -310,7 +319,8 @@
     "recorded_at": "2026-12-17T16:30:29.120822+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7613067",
@@ -341,7 +351,8 @@
     "recorded_at": "2026-12-17T17:44:58.692072+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7664811",
@@ -356,7 +367,8 @@
     "recorded_at": "2026-12-17T17:44:58.692072+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7663725",
@@ -371,7 +383,8 @@
     "recorded_at": "2026-12-17T19:00:30.705658+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7664735",
@@ -386,7 +399,8 @@
     "recorded_at": "2026-12-17T19:00:30.705658+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7665337",
@@ -401,7 +415,8 @@
     "recorded_at": "2026-12-17T19:00:30.705658+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   },
   {
     "id": "7733224",
@@ -431,6 +446,7 @@
     "recorded_at": "2026-12-17T19:31:04.363781+00:00",
     "closing_prob": null,
     "clv": null,
-    "closed_at": null
+    "closed_at": null,
+    "closing_status": "unverified"
   }
 ]
