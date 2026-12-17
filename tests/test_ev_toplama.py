@@ -1,0 +1,143 @@
+import datetime as dt
+import gzip
+import json
+
+from quantfoot.data import ev_toplama as ET
+
+UTC = dt.timezone.utc
+
+
+def _payload():
+    return {"d": [
+        {"C": 101, "ST": "MS", "D": "20261216", "HT": "Ev", "AT": "Dep", "L": "Türkiye Süper Lig", "X": 1,
+         "ES": [{"T": 1, "H": 2, "A": 1}, {"T": 2, "H": 1, "A": 0}, {"T": 3, "H": 2, "A": 1}]},
+        {"C": 102, "ST": "Başlamadı.", "D": "20261216", "HT": "A", "AT": "B", "L": "Lig", "ES": []},
+        {"C": 103, "ST": "Ert.", "D": "20261216", "HT": "C", "AT": "D", "L": "Lig", "ES": []},
+        {"C": 104, "ST": "MS", "D": "20261216", "HT": "Arsenal W", "AT": "Chelsea W", "L": "WSL",
+         "ES": [{"T": 2, "H": 0, "A": 0}, {"T": 3, "H": 1, "A": 0}]},
+        {"C": 105, "ST": "MS", "D": "20261216", "HT": "E", "AT": "F", "L": "Kadınlar Süper Ligi",
+         "ES": [{"T": 2, "H": 0, "A": 0}, {"T": 3, "H": 1, "A": 0}]},
+        {"C": 106, "ST": "UZT", "D": "20261216", "HT": "G", "AT": "H", "L": "Kupa",
+         "ES": [{"T": 1, "H": 2, "A": 1}, {"T": 2, "H": 0, "A": 1}, {"T": 3, "H": 1, "A": 1}]},
+    ]}
+
+
+def test_sonuc_satirlari_90_dakika_ilk_yari_ve_kadin_futbolu_disi():
+    rows = {r["kod"]: r for r in ET.sonuc_satirlari(_payload(), "2026-12-16")}
+    assert set(rows) == {101, 103, 106}  # başlamamış ve kadın maçları yok
+    assert rows[101]["ms"] == [2, 1] and rows[101]["iy"] == [1, 0] and rows[101]["ham"] == {"D": "20261216", "X": 1}
+    assert rows[103]["st"] == "Ert." and "ms" not in rows[103]
+    assert rows[106]["ms"] == [1, 1]  # uzatma skoru değil 90 dakika
+    assert rows[101]["gun"] == "2026-12-16"
+
+
+def test_sonuc_yalniz_yeni_ya_da_degisen_yazilir(tmp_path):
+    now = dt.datetime(2026, 12, 17, 12, tzinfo=UTC)
+    rows = ET.sonuc_satirlari(_payload(), "2026-12-16")
+    assert ET.sonuc_yaz(tmp_path, rows, now) == 3
+    assert ET.sonuc_yaz(tmp_path, rows, now) == 0
+    p = _payload()
+    p["d"][2]["ST"] = "İpt."
+    assert ET.sonuc_yaz(tmp_path, ET.sonuc_satirlari(p, "2026-12-16"), now) == 1
+    saved = ET.satirlar(tmp_path, ET.SONUC)
+    assert [r["kod"] for r in saved] == [101, 103, 106, 103] and saved[-1]["st"] == "İpt."
+    assert (tmp_path / "nesine_sonuc" / "2026-12" / "2026-12-16.jsonl").exists()
+
+
+def test_sonuc_gunleri_ilk_doldurma_sonra_seyrek():
+    now = dt.datetime(2026, 12, 17, 12, tzinfo=UTC)
+    ilk = ET.sonuc_gunleri(now, {})
+    assert ilk[0] == "2026-12-03" and ilk[-1] == "2026-12-17" and len(ilk) == 15
+    yerel = {"dolduruldu": "x", "son_sonuc": "2026-12-17T11:50:00Z", "son_geriye": "2026-12-17T10:00:00Z"}
+    assert ET.sonuc_gunleri(now, yerel) == []
+    yerel["son_sonuc"] = "2026-12-17T11:00:00Z"
+    assert ET.sonuc_gunleri(now, yerel) == ["2026-12-16", "2026-12-17"]
+    yerel["son_geriye"] = "2026-12-17T05:00:00Z"
+    assert ET.sonuc_gunleri(now, yerel) == ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"]
+
+
+def _kayit(kok, rows, durum):
+    (kok / "2026-12").mkdir(parents=True, exist_ok=True)
+    with (kok / "2026-12" / "2026-12-17.jsonl").open("w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+    (kok / "durum.json").write_text(json.dumps(durum), encoding="utf-8")
+
+
+def test_tur_kapanis_teyidi_ve_sonuc(tmp_path):
+    nk = tmp_path / "nesine_kayit"
+    kok = tmp_path / "ev"
+    ko = "2026-12-17T15:00:00Z"
+    _kayit(nk, [{"t": "2026-12-17T10:00:00Z", "kod": 7, "ko": ko, "home": "A", "away": "B", "lig": "Lig",
+                 "x12": [2.0, 3.2, 3.5]}], {"son_tur_utc": "2026-12-17T14:57:00Z", "yakin": [7]})
+    calls = []
+
+    def fetch(day):
+        calls.append(day)
+        return _payload()
+
+    yerel: dict = {}
+    t1 = dt.datetime(2026, 12, 17, 14, 58, tzinfo=UTC)
+    out = ET.tur(kok, nk, yerel, t1, fetch=fetch)
+    assert out["teyit"] == 0 and out["sonuc"] == 3 and len(calls) == 15 and yerel["dolduruldu"]
+    assert yerel["gorulen"]["7"]["son"] == "2026-12-17T14:57:00Z"
+    # maç başladı: tek teyit satırı
+    t2 = dt.datetime(2026, 12, 17, 15, 10, tzinfo=UTC)
+    (nk / "durum.json").write_text(json.dumps({"son_tur_utc": "2026-12-17T15:07:00Z", "yakin": []}))
+    out = ET.tur(kok, nk, yerel, t2, fetch=fetch)
+    assert out["teyit"] == 1 and out["sonuc_gun"] == 0
+    assert ET.tur(kok, nk, yerel, t2, fetch=fetch)["teyit"] == 0
+    teyit = ET.satirlar(kok, ET.TEYIT)
+    assert teyit == [{"kod": 7, "ko": ko, "son_gorulme": "2026-12-17T14:57:00Z", "dk": 3.0}]
+
+
+def test_tur_ag_hatasi_doldurmayi_tamamlanmis_saymaz(tmp_path):
+    def fetch(day):
+        if day == "2026-12-10":
+            raise ConnectionError("x")
+        return {"d": []}
+
+    yerel: dict = {}
+    out = ET.tur(tmp_path / "ev", tmp_path / "nk", yerel, dt.datetime(2026, 12, 17, 12, tzinfo=UTC), fetch=fetch)
+    assert out["hata"] == ["2026-12-10: ConnectionError"] and "dolduruldu" not in yerel
+
+
+def test_eski_gunler_sikistirilir(tmp_path):
+    now = dt.datetime(2026, 12, 17, 12, tzinfo=UTC)
+    ET.sonuc_yaz(tmp_path, ET.sonuc_satirlari(_payload(), "2026-12-10"), now)
+    p = _payload()
+    for m in p["d"]:
+        m["D"], m["C"] = "20261210", m["C"] + 1000
+    ET.sonuc_yaz(tmp_path, ET.sonuc_satirlari(p, "2026-12-10"), now)
+    ET.sikistir(tmp_path, now)
+    gz = tmp_path / "nesine_sonuc" / "2026-12" / "2026-12-10.jsonl.gz"
+    assert gz.exists() and (tmp_path / "nesine_sonuc" / "2026-12" / "2026-12-16.jsonl").exists()
+    with gzip.open(gz, "rt", encoding="utf-8") as fh:
+        assert len(fh.read().splitlines()) == 3
+
+
+def test_betik_yerel_durumu_saklar_ve_oran_kaydi_hatada_durmaz(tmp_path, monkeypatch):
+    import importlib.util
+    import subprocess
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("ev_toplama_betik", root / "scripts" / "ev_toplama.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.setattr(ET, "fetch_results", lambda day: _payload())
+    monkeypatch.setattr(mod.time, "sleep", lambda s: None)
+    yerel = tmp_path / "yerel" / "durum.json"
+    assert mod.main(["--kok", str(tmp_path / "ev"), "--nesine-kayit", str(tmp_path / "nk"), "--yerel", str(yerel)]) == 0
+    assert json.loads(yerel.read_text(encoding="utf-8"))["dolduruldu"]
+    assert len(ET.satirlar(tmp_path / "ev", ET.SONUC)) == 3
+
+    spec = importlib.util.spec_from_file_location("oran_kaydi_betik", root / "scripts" / "oran_kaydi.py")
+    ok = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ok)
+
+    def zaman_asimi(*a, **k):
+        raise subprocess.TimeoutExpired("x", 1)
+
+    monkeypatch.setattr(ok.subprocess, "run", zaman_asimi)
+    assert ok.ek_toplama(dt.datetime(2026, 12, 17, tzinfo=UTC)) == "ek veri: TimeoutExpired"

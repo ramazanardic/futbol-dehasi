@@ -63,6 +63,9 @@ UFUK_H = 168         # başlamasına bundan çok kalan maç yazılmaz (bültenin
 KAPANIS_DK = 3       # maç başlamasına bu kadar dakika kala ek tur (0 = kapalı)
 EN_AZ_ARA_DK = 2     # iki tur arası en az (Nesine'ye yük)
 GIT_DIR = "data/nesine_kayit"
+EK_DIR = "data/ev_toplama"       # scripts/ev_toplama.py'nin yazdığı ek veriler (sonuçlar, kapanış teyidi)
+GIT_DIRS = (GIT_DIR, EK_DIR)
+EK_TIMEOUT = 300
 GIT_TIMEOUT = 120
 # Windows'ta pythonw (pencere yok) altında git her çağrıldığında konsol penceresi açılmasın.
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
@@ -210,19 +213,20 @@ def git_pull(push: bool) -> str | None:
 
 
 def git_gonder(now: dt.datetime, deneme: int = 3) -> str:
-    """``data/nesine_kayit``'ı commit edip GitHub'a gönderir. Sonuç: "gönderildi", "değişiklik yok" ya da hata."""
+    """``data/nesine_kayit`` ve ``data/ev_toplama``'yı commit edip GitHub'a gönderir. Sonuç: "gönderildi", "değişiklik yok" ya da hata."""
     try:
         branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
         if branch != "main":
             return f"gönderilmedi: depo '{branch}' dalında (main olmalı)"
-        _git("add", "-A", "--", GIT_DIR)
-        if _git("diff", "--cached", "--quiet", "--", GIT_DIR).returncode != 0:
+        dirs = [d for d in GIT_DIRS if (ROOT / d).exists()]
+        _git("add", "-A", "--", *dirs)
+        if _git("diff", "--cached", "--quiet", "--", *dirs).returncode != 0:
             ident = []
             if not _git("config", "user.email").stdout.strip():
                 ident = ["-c", "user.name=oran-kaydi", "-c", "user.email=oran-kaydi@users.noreply.github.com"]
             # [skip ci]: her 10 dakikadaki veri commit'i testleri (ci-tests) boşuna çalıştırmasın.
             msg = f"data(nesine-kayit): {now:%Y-%m-%dT%H:%MZ} [skip ci]"
-            c = _git(*ident, "commit", "-q", "-m", msg, "--", GIT_DIR)
+            c = _git(*ident, "commit", "-q", "-m", msg, "--", *dirs)
             if c.returncode != 0:
                 return "commit başarısız: " + (c.stderr or c.stdout).strip()[:200]
         ahead = _git("rev-list", "--count", "origin/main..HEAD").stdout.strip()
@@ -235,7 +239,7 @@ def git_gonder(now: dt.datetime, deneme: int = 3) -> str:
             if p.returncode == 0:
                 return "gönderildi"
             err = (p.stderr or p.stdout).strip()
-            # Araya GitHub işleri commit attı: en yeni main'in üstüne al (yalnız data/nesine_kayit'a dokunduğumuz
+            # Araya GitHub işleri commit attı: en yeni main'in üstüne al (yalnız kendi klasörlerimize dokunduğumuz
             # için çakışma olmaz) ve yeniden dene.
             if git_pull(push=True):
                 break
@@ -328,11 +332,26 @@ def run_once(args, rec: Recorder, now: dt.datetime | None = None, payload: dict 
                   + ", ".join(out["adsiz"]), file=sys.stderr)
         ayna.arsivle(now)
         if push:
+            print(ek_toplama(now), flush=True)
             out["git"] = git_gonder(now)
             ek = f"; GitHub: {out['git_satir']} satır, {out['git']}"
     print(f"{now.astimezone(IK.TSI):%H:%M} TSİ: Nesine {len(nes)} maç, değişen {n} satır yazıldı"
           + (f"; keskin {k} satır" if args.keskin else "") + ek + f" ({args.kok}).", flush=True)
     return out
+
+
+def ek_toplama(now: dt.datetime) -> str:
+    """``scripts/ev_toplama.py``'yi ayrı süreçle çalıştırır (her turda güncel kodla; döngüyü yeniden başlatmak
+    gerekmez). Hata ya da zaman aşımı oran kaydını durdurmaz."""
+    try:
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "ev_toplama.py")], capture_output=True, text=True,
+                           timeout=EK_TIMEOUT, cwd=str(ROOT), creationflags=NO_WINDOW, check=False,
+                           encoding="utf-8", errors="replace")
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return f"ek veri: {type(exc).__name__}"
+    lines = (r.stdout or "").strip().splitlines() or (r.stderr or "").strip().splitlines()
+    son = lines[-1][:300] if lines else ""
+    return son if r.returncode == 0 else f"ek veri hata ({r.returncode}): {son}"
 
 
 def bekleme_sn(now: dt.datetime, baslamalar: list[str], aralik_dk: float, kapanis_dk: float = KAPANIS_DK,

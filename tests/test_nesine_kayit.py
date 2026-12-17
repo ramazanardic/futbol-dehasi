@@ -226,6 +226,13 @@ def test_git_push_commits_only_record_and_survives_race(tmp_path, monkeypatch):
     assert log[0].startswith("data(nesine-kayit)") and log[1] == "github işi"
     assert (work / "yerel.txt").exists() and "yerel.txt" not in _git(origin, "ls-tree", "-r", "--name-only", "main")
 
+    # Ek veri klasörü (data/ev_toplama) aynı commit'e girer.
+    (work / "data" / "ev_toplama" / "nesine_sonuc" / "2026-12").mkdir(parents=True)
+    (work / "data" / "ev_toplama" / "nesine_sonuc" / "2026-12" / "2026-12-12.jsonl").write_text("{}\n")
+    assert mod.git_gonder(NOW) == "gönderildi"
+    assert _git(origin, "show", "--name-only", "--format=", "main") == \
+        "data/ev_toplama/nesine_sonuc/2026-12/2026-12-12.jsonl"
+
     # Başka dalda: göndermez.
     _git(work, "checkout", "-q", "-b", "deneme")
     assert mod.git_gonder(NOW).startswith("gönderilmedi")
@@ -237,6 +244,7 @@ def test_run_once_with_push_writes_mirror_and_status(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(mod, "git_pull", lambda push: calls.append(push))
     monkeypatch.setattr(mod, "git_gonder", lambda now: "gönderildi")
+    monkeypatch.setattr(mod, "ek_toplama", lambda now: "ek veri: test")
     payload = {"sg": {"EA": [{"TYPE": 1, "C": 101, "HN": "Galatasaray", "AN": "Fenerbahçe", "LN": "Süper Lig",
                               "ESD": "2026-12-12T20:00:00",
                               "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.3}, {"N": 2, "O": 3.4},
@@ -298,7 +306,7 @@ def test_karne_uses_dense_record_for_nesine_closing(tmp_path):
 
 def test_ci_skips_record_pushes_and_gitattributes():
     wf = (ROOT / ".github" / "workflows" / "ci-tests.yml").read_text(encoding="utf-8")
-    assert "paths-ignore" in wf and "data/nesine_kayit/**" in wf
+    assert "paths-ignore" in wf and "data/nesine_kayit/**" in wf and "data/ev_toplama/**" in wf
     attrs = (ROOT / ".gitattributes").read_text(encoding="utf-8")
     assert "data/nesine_kayit/** -text" in attrs or "data/nesine_kayit/**/*.jsonl text eol=lf" in attrs
 
@@ -350,6 +358,7 @@ def test_run_once_records_all_markets_unless_main_only(tmp_path, monkeypatch):
     mod = _mod()
     monkeypatch.setattr(mod, "git_pull", lambda push: None)
     monkeypatch.setattr(mod, "git_gonder", lambda now: "gönderildi")
+    monkeypatch.setattr(mod, "ek_toplama", lambda now: "ek veri: test")
     yalniz_skor = {**_ea(kod=303), "HN": "Alanya", "AN": "Rize",
                    "MA": [{"MTID": 205, "MS": 1, "OCA": [{"N": 1, "O": 6.5}]}]}  # MS/2,5 yok: yine kaydedilir
     payload = {"sg": {"EA": [{**_ea(), "MA": _ea()["MA"] + [

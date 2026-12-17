@@ -121,6 +121,26 @@ Normal aralık 10 dakika. Bir maçın başlamasına 10 dakikadan az kalmışsa, 
 fazladan bir tur atılır; böylece kapanış oranı en fazla birkaç dakika eskidir. Her tur bültenin tamamını tek istekle
 okur; ek turlarla birlikte saatte en çok 6–10 istek olur.
 
+## Ek veriler: Nesine sonuçları ve kapanış teyidi (`data/ev_toplama/`)
+
+`--git-push` açıkken her turun sonunda `scripts/ev_toplama.py` ayrı süreç olarak çalışır; yazdıkları Nesine oran
+kaydıyla aynı commit'te GitHub'a gider. Ayrı süreç olduğu için bu betiğe sonradan eklenen işler bir sonraki
+`git pull`'dan sonra kendiliğinden çalışır; döngüyü yeniden başlatmak gerekmez. (Bu bağlantının kendisi ilk kez
+geldiğinde bir kez `oran_kaydi_arkaplan.ps1 -Yeniden` gerekir.) Bilgisayarda kalan durum: `tahminler/ev_toplama/durum.json`.
+
+- **Nesine sonuçları** (`data/ev_toplama/nesine_sonuc/<YYYY-AA>/<gün>.jsonl`): Nesine canlı skor sayfasının herkese
+  açık sonuç akışından (`ls.nesine.com/api/v2/LiveScore/GetUnliveMatches`) biten, ertelenen ya da iptal edilen
+  futbol maçları, Nesine maç koduyla (`kod`, oran kaydındaki `kod` ile aynı). `ms` 90 dakika, `iy` ilk yarı skoru,
+  `st` Nesine durumu, `es` ham skor listesi, `ham` akıştaki diğer alanlar. Yalnız yeni ya da değişen maç yazılır.
+  Akış ~14 gün geriye döner; ilk tur son 14 günü bir kez doldurur, sonra 30 dakikada bir bugün ve dün, 6 saatte bir
+  2–3 gün öncesi sorulur (her istek arası 2 saniye).
+- **Kapanış teyidi** (`data/ev_toplama/kapanis_teyit/<YYYY-AA>/<gün>.jsonl`): oran kaydı yalnız değişeni yazdığı
+  için maçın başlamadan önceki son satırı saatler öncesine ait olabilir. Maç başlayınca bir satır yazılır:
+  `son_gorulme` maçın bültende görüldüğü son tur, `dk` başlamaya kaç dakika kala. O andaki oran, oran kaydında
+  `son_gorulme`'den önceki son satırdır; böylece kapanış oranının gerçekten kapanışta geçerli olduğu kanıtlanır.
+- Kadın futbolu hiçbir dosyaya yazılmaz. Bugünden 4 gün eski gün dosyaları `.jsonl.gz` olur. Tahmini boyut:
+  sonuçlar günde birkaç yüz KB düz, sıkıştırılmış gün ~50–100 KB.
+
 ## Sınırlar
 
 - **Model/değer analizi kapsamı** ham kayıt kapsamından ayrıdır: MS, 2,5 Alt/Üst, İY ve İY/MS okunur (`markets/nesine_deger.parse_prebulten`). İY ve İY/MS, Nesine pazar

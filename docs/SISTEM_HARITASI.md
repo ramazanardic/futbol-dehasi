@@ -132,6 +132,8 @@ alınmışsa tahmin değişmez. Satır `kadro.jsonl`'e maç başına bir kez ekl
 **Yerel oran kaydı** (`scripts/oran_kaydi.py`, kendi bilgisayarında): Nesine MS, 2,5, İY ve İY/MS oranlarını birkaç dakikada bir
 okur, yalnız değişeni aynı defter biçiminde `tahminler/oran_kaydi/` altına yazar; `--git-push` ile kısa biçimini
 `data/nesine_kayit/` altına GitHub'a da gönderir (haftalık karne ve Nesine uyarısı kullanır). Kurulum: `docs/ORAN_KAYDI.md`.
+Her turda `scripts/ev_toplama.py` de çalışır: Nesine'nin kendi sonuç akışından maç sonu ve ilk yarı skorları ile
+kapanış teyidi (maçın bültende son görüldüğü an) `data/ev_toplama/` altına yazılıp aynı commit'le gönderilir.
 
 [14 Aralık 2026 sonuç denetimi ve araştırma dalları](SONUC_DENETIMI_2026_12_14.md)
 
