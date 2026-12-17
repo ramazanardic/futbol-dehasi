@@ -24,13 +24,13 @@ import json
 import math
 import re
 from statistics import median
-from typing import Any, Sequence
+from typing import Any, Collection, Sequence
 import urllib.error
 from urllib.parse import urlparse
 import urllib.request
 
 from quantfoot.config import DEFAULT_CONFIG
-from quantfoot.data.sezon import season_code
+from quantfoot.data.sezon import season_code, season_start_from_code
 from quantfoot.data.elo_context import (
     fetch_clubelo_ratings,
     resolve_clubelo_rating,
@@ -679,6 +679,17 @@ def fetch_league_bundle(
     results_csv = _fetch_text(f"{league_base}/results_{sezon}.csv", timeout=timeout)
     observations, profiles, league_avgs = parse_results_csv(results_csv, league_code=code)
 
+    # Terfi eden takımlar (O4): en üst ligde geçen sezon oynamamış takımlar terfi öncülünü alır.
+    promoted: set[str] = set()
+    if is_top_tier(code):
+        prev_season = season_code(season_start_from_code(sezon) - dt.timedelta(days=1))
+        try:
+            prev_csv = _fetch_text(f"{league_base}/results_{prev_season}.csv", timeout=timeout)
+            prev_obs, _, _ = parse_results_csv(prev_csv, league_code=code)
+            promoted = promoted_teams(observations, prev_obs)
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError, csv.Error):
+            promoted = set()
+
     fixtures: list[OpenMatchdayFixture] = []
     try:
         fixtures_csv = _fetch_text(f"{league_base}/fixtures_{sezon}.csv", timeout=timeout)
@@ -733,7 +744,26 @@ def fetch_league_bundle(
         "league_avgs": league_avgs,
         "fixtures": enriched_fixtures,
         "steam_map": steam_map,
+        "promoted_teams": sorted(promoted),
     }
+
+
+def is_top_tier(league_code: str) -> bool:
+    """Lig kodu ``ÜLKE_1_ad`` biçimindeyse en üst lig: oradaki yeni takım yalnız alttan çıkmış olabilir."""
+    parts = str(league_code or "").split("_")
+    return len(parts) >= 3 and parts[1] == "1"
+
+
+def promoted_teams(current: Sequence[MatchObservation], previous: Sequence[MatchObservation]) -> set[str]:
+    """Bu sezon oynayıp geçen sezon aynı ligde hiç oynamamış takımlar (denetim O4).
+
+    Yalnız en üst ligde terfi demektir; alt liglerde yeni takım küme düşen de olabileceği için çağıran
+    ``is_top_tier`` ile sınırlar. Geçen sezon verisi yoksa ya da çok azsa boş döner (yanlış işaretlemesin).
+    """
+    prev = {t for m in previous for t in (m.home, m.away)}
+    if len(prev) < 8:
+        return set()
+    return {t for m in current for t in (m.home, m.away)} - prev
 
 
 def forecast_from_league_data(
@@ -751,6 +781,7 @@ def forecast_from_league_data(
     auto_calibrate: bool = True,
     clubelo_ratings: dict[str, float] | None = None,
     use_kapanis: bool = True,
+    promoted: Collection[str] = (),
 ) -> dict[str, Any]:
     """Pure offline-testable trainer + forecaster for an open-matchday league bundle.
 
@@ -765,6 +796,7 @@ def forecast_from_league_data(
         raise ValueError(f"Need at least 10 played matches to train league models (got {len(observations)})")
 
     latest_date = max(m.date for m in observations)
+    promoted_set = set(promoted)
     has_proxy_xg = any(m.home_xg is not None and m.away_xg is not None for m in observations)
     dc = HybridXGDixonColes(
         xg_weight=0.50 if has_proxy_xg else 0.0,
@@ -868,6 +900,8 @@ def forecast_from_league_data(
             away_european_midweek=bool(a_rest is not None and a_rest <= 3.5 and a_14d >= 3),
             temperature=float(calibration["temperature"]),
             match_date=_fixture_day(fx.date),
+            home_promoted=fx.home in promoted_set,
+            away_promoted=fx.away in promoted_set,
         )
         pred = predict_match(
             inp,
@@ -995,6 +1029,7 @@ def forecast_from_league_data(
         "league_averages": league_avgs,
         "count": len(out_fixtures),
         "kapanis_count": kapanis_count,
+        "promoted_teams": sorted(promoted_set),
         "fixtures": out_fixtures,
     }
 
@@ -1025,6 +1060,7 @@ def forecast_open_matchday_league(
         market_weight=market_weight,
         auto_calibrate=auto_calibrate,
         clubelo_ratings=elo_map,
+        promoted=bundle.get("promoted_teams", ()),
     )
 
 

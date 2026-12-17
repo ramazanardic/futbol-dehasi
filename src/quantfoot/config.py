@@ -20,6 +20,11 @@ class DixonColesConfig:
     xg_weight: float = 0.60
     prior_strength: float = 4.0
     max_goal_credit: float = 4.5
+    # Terfi eden takım öncülü (yalnız en üst ligde, geçen sezon ligde olmayan takıma; open_matchday işaretler).
+    # Ölçüm: 11 üst lig, 2021/22-2024/25, ilk 12 haftada terfi eden takımın maçı (1002 maç), yalnız o sezonun
+    # maçlarıyla kurulan model: 1X2 log kaybı işaretsiz 1,0200 -> işaretli 1,0119 (fark -0,0080 ± 0,0034).
+    # Sezon ortalaması (-0,13/+0,05) öncül olarak denendi, daha az kazandırdı (-0,0047): büzülme öncülü kısmen
+    # uyguladığından daha güçlü öncül daha iyi oturuyor (scripts/terfi_oncul_olcum.py).
     promoted_attack_prior: float = -0.18
     promoted_defense_prior: float = 0.18
     home_adv: float = 0.24
