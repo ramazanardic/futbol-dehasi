@@ -146,7 +146,7 @@ def audit(ctx, bulletin, *, allow_network=True):
         fresh = m.price_age_h(ctx.now)
         price_state = ("piyasa_eslesmesi_belirsiz" if id(m) in ambiguous else
                        "piyasa_eslesmedi" if m.source == "Nesine" else
-                       "referans_eski_veya_damgasiz" if fresh is None or not 0 <= fresh <= G.TAZE_FIYAT_SA else
+                       "referans_eski_veya_damgasiz" if fresh is None or fresh < 0 or not G.sharp_age_ok(fresh) else
                        "gol_referansi_yok" if not m.ou25 else "gol_referansi_eski_veya_damgasiz"
                        if (age := G._age_h({"fetched_utc": m.ou25_fetched_utc}, ctx.now)) is None
                        or not 0 <= age <= G.TAZE_FIYAT_SA else "sonuc_ve_gol_referansi_var")

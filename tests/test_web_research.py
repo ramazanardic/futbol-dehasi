@@ -74,10 +74,12 @@ def test_http_respects_robots(tmp_path):
 def test_candidate_filter():
     base = {"status": "fiyatlandı", "price_tier": "keskin", "selections": [{"fair_prob": 0.72, "odds": 1.4}]}
     assert W.is_candidate(base)
-    assert not W.is_candidate({**base, "price_tier": "ozel_bahis"})
+    # Kural dosyası nötr: olasılık/oran alt sınırı ve özel bahis dışlaması yok; yalnız fiyatsız kayıt aday değil.
+    assert W.is_candidate({**base, "price_tier": "ozel_bahis"})
     assert not W.is_candidate({**base, "status": "global referans bulunamadı — fiyatlanmadı"})
-    assert not W.is_candidate({**base, "selections": [{"fair_prob": 0.50, "odds": 2.0}]})
-    assert not W.is_candidate({**base, "selections": [{"fair_prob": 0.9, "odds": 1.05}]})
+    assert W.is_candidate({**base, "selections": [{"fair_prob": 0.50, "odds": 2.0}]})
+    assert W.is_candidate({**base, "selections": [{"fair_prob": 0.9, "odds": 1.05}]})
+    assert not W.is_candidate({**base, "selections": []})
 
 
 def _row(day, h, a, hg, ag, league="XXX_1_lig", src="openmatchday", **kw):

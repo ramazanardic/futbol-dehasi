@@ -21,7 +21,7 @@ kalibrasyon, kapanış oranına göre CLV ve sabit 1 birimlik bahisle sanal kâr
 from __future__ import annotations
 
 from quantfoot.data.fixture_scope import excluded
-from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H, valid_market_odds
+from quantfoot.markets.selection_policy import sharp_age_ok, valid_market_odds
 import datetime as dt
 import gzip
 import json
@@ -449,7 +449,7 @@ def closing_prices(prices: Iterable[Mapping[str, Any]], kickoffs: Mapping[str, s
             if source_ko in row and fixture_time(row[source_ko]) != ko:
                 continue
             seen = fixture_time(row.get(stamp_key))
-            if seen is None or not dt.timedelta(0) <= recorded - seen <= dt.timedelta(hours=MAX_SHARP_AGE_H):
+            if seen is None or not (dt.timedelta(0) <= recorded - seen and sharp_age_ok(recorded - seen)):
                 continue
             key = (mid, field)
             sample = {field: list(vec), stamp_key: row[stamp_key], record_key: row["kayit_utc"],
@@ -982,7 +982,7 @@ def kadro_trial_valid(row: dict) -> bool:
     for price_key, ledger_key, source in markets:
         quoted, filed = fixture_time(shadow.get(price_key)), fixture_time(shadow.get(ledger_key))
         if (not quoted or not filed or not shadow.get(source) or str(shadow[source]).casefold() == "nesine"
-                or not recorded - dt.timedelta(hours=MAX_SHARP_AGE_H) <= quoted < cutoff
+                or not (sharp_age_ok(recorded - quoted) and quoted < cutoff)
                 or not quoted <= filed <= seen):
             return False
     return shadow.get("once") != shadow.get("sonra")

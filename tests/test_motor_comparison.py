@@ -75,7 +75,7 @@ def test_daily_all_and_limit(monkeypatch, tmp_path):
     assert row["kod"] == 30 and row["karsilastirma"]["MS"]["durum"] == "farklı"
     m.fetched_utc = "2026-12-14T01:00:00Z"
     G.st_ilk_motor(ctx)
-    assert not ctx.extra["ilk_motor_maclar"][0]["karsilastirma"]
+    assert ctx.extra["ilk_motor_maclar"][0]["karsilastirma"]  # fiyat yaşı sınırı yok (kural dosyası nötr)
     args.en_fazla = 1
     G.st_ilk_motor(ctx)
     assert len(ctx.extra["ilk_motor_atlanan"]) + len(ctx.extra["ilk_motor_maclar"]) == 1

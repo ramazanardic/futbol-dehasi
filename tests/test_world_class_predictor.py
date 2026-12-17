@@ -686,7 +686,7 @@ class TestBivariatePoissonPiRatingsAndWalkForward(unittest.TestCase):
         for side in ("home", "draw", "away"):
             self.assertIn("edge_pp", edge[side])
             self.assertIn("ev", edge[side])
-            self.assertTrue(0.0 <= edge[side]["quarter_kelly"] <= 0.05)
+            self.assertTrue(0.0 <= edge[side]["quarter_kelly"] <= 1.0)
 
         # 3. Open-Matchday schedule_context (rest days & congestion) + finishing_delta + matrix_5x5
         rows = [

@@ -1,4 +1,4 @@
-"""Anlık Nesine gecikme uyarısı: taze fiyat şartı, iki borsa kuralı, eşik, pencere, tek bildirim, lig dışlama."""
+"""Anlık Nesine gecikme uyarısı: kural dosyası nötr (eşik/yaş/tavan yok); iki kaynakta küçük fark, pencere, tek bildirim."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ NOW = dt.datetime(2026, 12, 12, 14, 0, tzinfo=dt.timezone.utc)
 KO = "2026-12-12T17:00:00+00:00"
 
 
-def _payload(ms=(2.40, 3.40, 3.00), ou=(1.80, 1.95), ko="2026-12-12T20:00:00", league="Süper Lig", code=101):
+def _payload(ms=(2.40, 3.40, 3.00), ou=(1.70, 1.80), ko="2026-12-12T20:00:00", league="Süper Lig", code=101):
     return {"sg": {"EA": [{"TYPE": 1, "C": code, "HN": "Galatasaray", "AN": "Fenerbahçe", "LN": league,
                            "ESD": ko,
                            "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": i + 1, "O": o} for i, o in enumerate(ms)]},
@@ -41,17 +41,20 @@ def test_alerts_only_above_threshold_with_kelly_amount():
     rows = NU.adaylar(_bulten(), [_ref()], NOW)
     assert [r["selection"] for r in rows] == ["MS 1"]   # 2.40 × ~0.46 − 1 ≈ %10
     r = rows[0]
-    assert r["ev"] >= NU.ESIK and r["nesine_odds"] == 2.40 and 0 < r["miktar_pay"] <= 0.02
+    assert r["ev"] >= NU.ESIK and r["nesine_odds"] == 2.40 and 0 < r["miktar_pay"]
     assert r["code"] == 101 and r["sharp_n"] == 1
-    # Eşik %4: %2-%4 arası fark uyarı değildir (değer listesine girer ama telefona gitmez).
+    # Kural dosyası nötr: %3'lük fark da uyarıdır; eşik çağıranca verilebilir, avantajsız seçim hiç uyarı değildir.
     fair = nd.devig_power([2.10, 3.60, 3.70])[0]
     odds = round(1.03 / fair, 2)
-    assert NU.adaylar(_bulten(ms=(odds, 3.40, 3.00)), [_ref()], NOW) == []
+    assert [x["selection"] for x in NU.adaylar(_bulten(ms=(odds, 3.40, 3.00)), [_ref()], NOW)] == ["MS 1"]
+    assert NU.adaylar(_bulten(ms=(odds, 3.40, 3.00)), [_ref()], NOW, esik=0.04) == []
+    assert NU.adaylar(_bulten(ms=(round(0.99 / fair, 2), 3.40, 3.00)), [_ref()], NOW) == []
 
 
-def test_stale_sharp_price_never_alerts():
+def test_price_age_limit_only_when_given():
     old = _ref(fetched="2026-12-12T13:20:00+00:00")  # 40 dk önce
-    assert NU.adaylar(_bulten(), [old], NOW) == []
+    assert NU.adaylar(_bulten(), [old], NOW)  # yaş sınırı yok (kural dosyası nötr)
+    assert NU.adaylar(_bulten(), [old], NOW, taze_dk=20) == []
 
 
 def test_both_exchanges_must_confirm_the_edge():
@@ -66,14 +69,17 @@ def test_both_exchanges_must_confirm_the_edge():
 def test_window_and_last_minutes_and_excluded_league():
     far = NOW - dt.timedelta(hours=9)  # maç 9 saat sonra: pencere dışı
     assert NU.adaylar(_bulten(), [_ref()], far, pencere_h=8) == []
-    soon = dt.datetime(2026, 12, 12, 16, 57, tzinfo=dt.timezone.utc)  # başlamaya 3 dk
-    assert NU.adaylar(_bulten(), [_ref(fetched="2026-12-12T16:55:00+00:00")], soon) == []
+    soon = dt.datetime(2026, 12, 12, 16, 57, tzinfo=dt.timezone.utc)  # başlamaya 3 dk: son dakika kuralı yok
+    assert NU.adaylar(_bulten(), [_ref(fetched="2026-12-12T16:55:00+00:00")], soon)
+    started = dt.datetime(2026, 12, 12, 17, 1, tzinfo=dt.timezone.utc)  # başlamış maç taranmaz
+    assert NU.adaylar(_bulten(), [_ref(fetched="2026-12-12T16:55:00+00:00")], started) == []
     assert NU.adaylar(_bulten(), [_ref()], NOW, dislanan={"Süper Lig"}) == []
 
 
-def test_day_cap_counts_earlier_alerts():
+def test_no_day_cap_by_default():
+    [base] = NU.adaylar(_bulten(), [_ref()], NOW)
     [r] = NU.adaylar(_bulten(), [_ref()], NOW, gun_kullanilan={"2026-12-12": 0.10})
-    assert r["miktar_pay"] == 0.0
+    assert r["miktar_pay"] == base["miktar_pay"] > 0
 
 
 def test_message_has_all_fields_and_hidden_marker():
@@ -202,10 +208,9 @@ def test_already_sent_alert_does_not_eat_the_day_cap_twice():
     assert len(rows) == 2
     sent_key = NU.anahtar(rows[0])
     used = {"2026-12-12": 0.085}  # gönderilen uyarı dahil o güne yazılmış pay
-    # Gönderilen uyarı aday listesinde kalırsa kalan %1,5'i yeni uyarıyla paylaşır ve yeni miktar yarıya iner.
     [new] = NU.adaylar(bulten, refs, NOW, gun_kullanilan=used, haric={sent_key})
     assert NU.anahtar(new) != sent_key
-    assert new["miktar_pay"] == min(rows[1]["miktar_pay"], 0.015)
+    assert new["miktar_pay"] == rows[1]["miktar_pay"]  # gün tavanı yok (kural dosyası nötr)
 
 
 def test_round_problems_make_the_step_fail():
@@ -251,7 +256,7 @@ def test_steam_lag_detection_in_adaylar_and_mesaj():
     assert "Piyasa hareketi (steam)" in NU.mesaj(row, NOW)
 
 
-def test_secondary_and_half_markets_enforce_five_percent_threshold():
+def test_secondary_and_half_markets_use_the_same_neutral_threshold():
     # Nesine bülteni + ek pazarlar (KG Var, 3.5 Üst) ve İY 1
     b = _bulten(ms=(2.00, 3.40, 3.60), ou=(1.85, 1.85))
     b[0]["ek_odds"] = {"KG Var": 2.00, "KG Yok": 1.75, "3.5 Üst": 3.10, "3.5 Alt": 1.30, "1X": 1.80, "Tek/Çift": 2.20}
@@ -268,12 +273,9 @@ def test_secondary_and_half_markets_enforce_five_percent_threshold():
     rows = NU.adaylar(b, [ref], NOW, ek_pazarlar=True)
     sels = {r["selection"] for r in rows}
     assert "KG Var" in sels and "3.5 Üst" in sels
-    assert "İY 1" not in sels  # %4.4 yarı pazar eşiği (%5) altında
-    assert "1X" not in sels and "Tek/Çift" not in sels
-    # İY 1 oranı 2.70'e çıkınca (+%8.0 >= %5) geçer
-    b[0]["yari_odds"]["İY 1"] = 2.70
-    rows2 = NU.adaylar(b, [ref], NOW, ek_pazarlar=True)
-    assert "İY 1" in {r["selection"] for r in rows2}
+    assert "İY 1" in sels  # %4.4: devre pazarına ayrı eşik yok
+    assert "1X" not in sels and "Tek/Çift" not in sels  # keskin adil fiyatı yok, yasak değil
+    assert "İY 1" not in {r["selection"] for r in NU.adaylar(b, [ref], NOW, ek_pazarlar=True, esik=0.05)}
 
 
 def test_cli_flags_coklu_kaynak_and_onceki_referans(tmp_path, monkeypatch):
@@ -332,7 +334,8 @@ def test_extra_markets_do_not_admit_women_bad_prices_or_unverified_combos():
             "HOME_NO|D": .2, "DRAW_NO|E": .1, "AWAY_NO|F": .2,
         },
     }}
-    assert NU.adaylar([row], [ref], NOW, ek_pazarlar=True) == []
+    # Bozuk oranlar elenir; tek borsalı kombine artık elenmez (kural dosyası nötr).
+    assert [r["selection"] for r in NU.adaylar([row], [ref], NOW, ek_pazarlar=True)] == ["MS 1 + KG Var"]
     row["ek_odds"] = {"KG Var": 2.0}
     assert NU.adaylar([{**row, "league": "Kadın Süper Lig"}], [ref], NOW, ek_pazarlar=True) == []
     assert NU.adaylar([row], [{**ref, "isWomen": True}], NOW, ek_pazarlar=True) == []
@@ -345,14 +348,13 @@ def test_direct_market_rejects_duplicate_or_extra_outcomes():
     assert not NU.direct_fair(ref)
 
 
-def test_single_exchange_requires_six_percent_edge_while_consensus_keeps_four():
+def test_single_exchange_has_no_stricter_threshold():
     # MS 1 adil olasılık ~0.46; oran = round(1.05 / fair, 2) -> %5 EV
     fair = nd.devig_power([2.10, 3.60, 3.70])[0]
     odds_5pct = round(1.05 / fair, 2)
     b = _bulten(ms=(odds_5pct, 3.40, 3.00))
-    # Tek borsa %5 EV'de elenir (%6 altı)
-    assert NU.adaylar(b, [_ref()], NOW) == []
-    # İki uyumlu borsa veya Pinnacle %5 EV'de geçer (%4 üstü)
+    [single] = NU.adaylar(b, [_ref()], NOW)
+    assert single["kaynak_kalite"] == "tek_borsa_fiyati"
     both = [_ref(), _ref(source="Matchbook (borsa)", x12=(2.10, 3.60, 3.70))]
     [row] = NU.adaylar(b, both, NOW)
     assert row["kaynak_kalite"] == "coklu_borsa_konsensus"

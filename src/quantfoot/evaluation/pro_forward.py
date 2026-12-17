@@ -90,7 +90,7 @@ def _closing_snapshot(rows, kickoff, observed):
             provider_ko = fixture_time(row.get(key + "_kickoff_utc"))
             quote_time = fixture_time(row.get(time_key))
             if (provider_ko != fixture_time(kickoff) or quote_time is None
-                    or not dt.timedelta(0) <= observed - quote_time <= dt.timedelta(hours=ik.MAX_SHARP_AGE_H)):
+                    or not (dt.timedelta(0) <= observed - quote_time and ik.sharp_age_ok(observed - quote_time))):
                 clean.pop(key, None)
         stamped.append(clean)
     if not stamped:

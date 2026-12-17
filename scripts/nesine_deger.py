@@ -9,7 +9,7 @@
 
 Keskin referans: data/global_odds/latest/references.json (GitHub Actions global-odds işi günceller).
 Bu liste garanti değildir; değerin tek ölçüsü uzun vadede kapanış oranına göre kazançtır (CLV).
-Miktar kuralı (çeyrek Kelly, seçim ve maç başına kasanın %2'si, gün başına %10): src/quantfoot/strategy/bahis_miktari.py
+Miktar: Kelly payı, katsayı ve tavanlar src/quantfoot/markets/selection_policy.py dosyasından (şu an ham Kelly).
 """
 
 from __future__ import annotations

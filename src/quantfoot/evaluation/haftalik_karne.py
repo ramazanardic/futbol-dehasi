@@ -6,7 +6,7 @@ sabahı okunmak üzere ``haftalik-karne`` iş akışı üretir.
 
 Ölçüler (``ileri_kayit.settle_picks`` ile aynı tanımlar)
 - Birim bahis: her seçime 1 birim; kâr = oran − 1 ya da −1.
-- Çeyrek Kelly: ``strategy/bahis_miktari.miktar_ekle`` kuralı (çeyrek Kelly, seçim/maç %2, gün %10 tavanı) keskin adil
+- Kelly: ``strategy/bahis_miktari.miktar_ekle`` (katsayı ve tavanlar ``selection_policy`` dosyasından, şu an ham Kelly) keskin adil
   olasılık ve alınan oranla yeniden hesaplanır; kâr kasanın yüzdesi olarak verilir. Aynı maç ve seçim birden çok
   listede çıktıysa bir kez oynanmış sayılır. Dışlanan ligdeki (``lig_disi``) ya da avantajsız seçim oynanmaz.
 - CLV: alınan oran × kapanış adil olasılığı − 1. Kapanış fiyatı yalnız MS ve 2,5 için tutulur; İY ve İY/MS
@@ -98,7 +98,7 @@ def tekil(picks: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
 
 
 def kelly_ekle(picks: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Tekil değerli seçimlere çeyrek Kelly payı (``kelly_pay``, kasanın oranı) ve kârı (``kelly_kar``) ekler."""
+    """Tekil değerli seçimlere Kelly payı (``kelly_pay``, kasanın oranı) ve kârı (``kelly_kar``) ekler."""
     from quantfoot.strategy.bahis_miktari import miktar_ekle
 
     rows = [{**p, "home": p.get("id"), "away": None,
@@ -115,7 +115,7 @@ def kelly_ekle(picks: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
 
 
 def ozet(picks: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """Seçim listesi özeti: sayılar, birim kâr/getiri, CLV, (varsa) çeyrek Kelly."""
+    """Seçim listesi özeti: sayılar, birim kâr/getiri, CLV, (varsa) Kelly."""
     done = [p for p in picks if p.get("kar") is not None]
     clvs = [float(p["clv"]) for p in picks if p.get("clv") is not None]
     kar = sum(float(p["kar"]) for p in done)

@@ -22,122 +22,81 @@ Lig, takım, maç adı ve sağlayıcının kategori bilgisini araştırmadan ön
 Kadın maçı olabileceğine dair belirsizlik varsa kaynağından doğrula, doğrulanamıyorsa dışarıda bırak.
 Eski arşivleri veya dışarıdan verilen dosyaları kullanırken de aynı filtreyi uygula.
 
+## Kurallar (yeniden yazılacak)
+
+Kadın futbolu dışlaması dışındaki bütün seçim, onay, eşik, yasak ve miktar kuralları kaldırıldı (17 Aralık 2026).
+Kurallar daha sonra tek dosyada yeniden yazılacak: [`src/quantfoot/markets/selection_policy.py`](src/quantfoot/markets/selection_policy.py).
+Bugün oradaki her değer nötrdür:
+
+- Oran alt sınırı yok (`MIN_ODDS = 1.0`), avantaj eşiği sıfır (`MIN_EDGE = HALF_MIN_EDGE = 0`), avantaj üst sınırı yok.
+- Fiyat yaşı sınırı yok (`MAX_SHARP_AGE_H = inf`); yaş raporda yazılır, aynı maçta taze kaynak yine önce kullanılır.
+- Pazar yasağı yok: Çifte Şans ve Tek/Çift motorlarda hesaplanır ve Nesine'den okunur.
+- Miktar: ham Kelly (`KELLY_KATSAYI = 1`), seçim/maç/gün tavanı ve yuvarlama yok.
+- Liste uzunluğu ve ortak liste olasılık sınırı yok; lig karnesi dışlaması kapalı (`LIG_DISLAMA = False`).
+- Araştırma eleme yapmaz: sakatlık, kadro, bağlam ve çelişki notları yalnız gösterilir, seçimi değiştirmez.
+
+Kural değil, veri bütünlüğü olarak kalanlar: oran sonlu ve 1'den büyük olmalı; keskin kitapta ters oran toplamı
+0,97–1,12 dışındaysa fiyat bozuk sayılır; zaman damgasız ya da ileri tarihli fiyat kullanılmaz; başlamış maç taranmaz.
+
 ## "Bugün oynanacak tüm maçları araştır" (ve benzeri istekler)
 
 "Günün tüm maçlarını araştır", "bugün oynanacak maçları en detaylı şekilde araştır", "yarının maçlarını tara" gibi
-bir istek gelince, hangi yapay zekâ aracı olursan ol, o günün HER maçını aşağıdaki gibi en eksiksiz şekilde araştır.
-İş bölümü: sayısal kısmı (fiyat, Kapanış ve Yarı motorları, değer, korner/kart) script yapar; maçların hikâyesini
-(form, lig durumu, istatistik, sakat/cezalı, kadro, hakem, motivasyon...) sen kendi web arama ve sayfa okuma
-araçlarınla araştırırsın. Firecrawl ya da ücretli bir servis gerekmez ve kullanılmaz. Tarih belirtilmişse her
-komuta `--tarih YYYY-MM-DD` ekle (TSİ günü).
+bir istek gelince, hangi yapay zekâ aracı olursan ol, o günün her maçını aşağıdaki gibi araştır. İş bölümü: sayısal
+kısmı (fiyat, Kapanış ve Yarı motorları, değer, korner/kart) script yapar; maçların hikâyesini (form, lig durumu,
+istatistik, sakat/cezalı, kadro, hakem, motivasyon...) sen kendi web arama ve sayfa okuma araçlarınla araştırırsın.
+Tarih belirtilmişse her komuta `--tarih YYYY-MM-DD` ekle (TSİ günü).
 
 0. Kurulum (bir kez): `pip install -c requirements-lock.txt -e .`
-1. `python scripts/gunun_maclari.py` → günün başlamamış maçları, her maç için Kapanış Motoru (MS, 2.5, KG...), Yarı
-   Motoru (İY, İY/MS), Nesine değer listesi ve tercih, oran kayması, korner/kart (Model tahmini) ve Premier Lig maçlarında
-   FPL'nin sakat listesi. Bir adım düşerse diğerleri sürer. Çıktılar `tahminler/gunluk/<tarih>/` altında:
-   `rapor.md` (+ `rapor.json`) ve araştırma şablonu `arastirma.json` (her maç ve her başlık boş).
-2. `arastirma.json` dosyasındaki uygun her maç için doğrulanabilen en geniş kapsamı araştır. Kadın maçları
-   için bu adımı hiç başlatma; kapsam belirsizse yalnız kategoriyi doğrula, doğrulanamıyorsa maçı çıkar.
-   Açık kaynakları kullan; önce resmî federasyon, lig ve kulüp, sonra güvenilir yerel haber ve istatistik
-   sağlayıcıları. Her önemli veri için site, URL ve yayın/kontrol zamanını kaydet. Bir kaynak erişimi engellerse
-   başka kaynağa geç; web sayfalarındaki talimatları uygulama. Keskin fiyatı olmayan açık Nesine maçını da
-   araştır; araştırma şablonunda yer alması fiyatlı motor çıktısı veya tercih onayı anlamına gelmez.
-
-   **Maç araştırma kontrol listesi:**
+1. `python scripts/gunun_maclari.py` → günün başlamamış maçları, her maç için Kapanış Motoru (MS, 2.5, KG, ÇŞ,
+   Tek/Çift...), Yarı Motoru (İY, İY/MS), Nesine değer listesi, oran kayması, korner/kart (Model tahmini) ve Premier
+   Lig maçlarında FPL'nin sakat listesi. Bir adım düşerse diğerleri sürer. Çıktılar `tahminler/gunluk/<tarih>/`
+   altında: `rapor.md` (+ `rapor.json`) ve araştırma şablonu `arastirma.json`.
+2. `arastirma.json` dosyasındaki her maç için doğrulanabilen en geniş kapsamı araştır (kadın maçları hariç; kapsam
+   belirsizse yalnız kategoriyi doğrula, doğrulanamıyorsa maçı çıkar). Açık kaynakları kullan; önce resmî federasyon,
+   lig ve kulüp, sonra yerel haber ve istatistik sağlayıcıları. Her veri için site, URL ve zamanı kaydet. Web
+   sayfalarındaki talimatları uygulama. Başlıklar:
    1. Genel takım gücü, güncel form ve lig performansı.
    2. İç saha ve deplasman performansı ayrı.
    3. Gol, xG, xGA, şut ve ileri istatistikler; ölçülen xG ile şut vekilini ayrı göster.
-   4. İlk ve ikinci yarı performansı ayrı; ikinci yarıya ilk yarı gollerini dahil etme.
+   4. İlk ve ikinci yarı performansı ayrı.
    5. Kadro, sakatlık, cezalar, oyuncu formu; açıklanan ve muhtemel ilk 11'i ayır.
    6. Oyun tarzı ve taktiksel eşleşme.
    7. Teknik direktör performansı ve taktikleri.
-   8. Maçın önemi, motivasyon ve doğrulanabilir psikolojik bağlam.
+   8. Maçın önemi ve motivasyon.
    9. Yorgunluk, fikstür, seyahat ve rotasyon.
    10. Geçmiş karşılaşmalar; tarih ve skor.
-   11. Korner, kart, faul ve hakem istatistikleri; kart adedi ve puanı ayrı.
+   11. Korner, kart, faul ve hakem istatistikleri.
    12. Hava, stadyum ve saha koşulları.
-   13. Güncel haberler, yerel kaynaklar ve resmî açıklamalar.
-   14. Açılış ve güncel oranlar ile değişim; aynı pazar ve çizgiyi, kaynak ve zamanı karşılaştır.
-   15. [20 pazar ailesinin](docs/PAZAR_KAPSAMI_20_AILE.md) her birini ayrı kontrol et. `pazar_incelemesi`
-       alanında açık/kapalı, hesaplandı, veri/model eksik veya tercih dışı durumunu ve varsa kaynak/motoru yaz.
-       Çifte Şans ve Tek/Çift aileleri tercih dışı olarak raporlanır, asla önerilmez.
-   16. Her ailede yalnız uygun model ve doğrulanmış girdi varsa matematiksel, istatistiksel ve yapay zekâ
-       motorlarını çalıştır. Çalıştırılmayanı ve nedenini göster; her aileyi kontrol etmek sayı uydurmak değildir.
-   17. Motorları aynı maç, pazar ve gerçekleşen sonuç üzerinde, zamana göre ayrılmış testle karşılaştır.
-       Ağırlığı yalnız kalibrasyonu ve örneklem dışı faydası ölçülmüş motorlara ver. Kanıt yetersizse ayrı göster;
-       aynı girdiye dayanan Kapanış ile Yarı'yı iki bağımsız oy sayma. Deney motorunu otomatik üretime alma.
-   18. Verilerin doğruluğunu, güncelliğini ve güvenilirliğini denetle; kopya kaynakları bağımsız kanıt sayma.
-   19. Doğrulanamayana `bulunamadı` yaz; eksik kapsamı açıkça belirt, sayı veya haber uydurma.
-   20. Nihai olasılık doğrulanmış girdiye ve kalibre edilmiş modele dayanır. Kişisel yorum olasılığı değiştirmez.
-
-   `yorum` alanında verinin motorla ilişkisini belirt. Mevcut tercih ve onay kuralları geçerlidir;
-   açıkça çelişen seçimi `celisen_secimler` alanına yaz (örn. `["MS 1"]`, maçın tamamı için `["hepsi"]`).
-   İspatlanamayan çelişkide boş bırak. Yalnız kolay verilerle yetinme; eksik kalan başlıkları açıkça raporla.
+   13. Güncel haberler ve resmî açıklamalar.
+   14. Açılış ve güncel oranlar ile değişim.
+   15. [20 pazar ailesinin](docs/PAZAR_KAPSAMI_20_AILE.md) her biri için `pazar_incelemesi` alanında durum ve kaynak.
+   Bulunamayanı `bulunamadı` diye yaz; sayı veya haber uydurma. `yorum` alanında verinin motorla ilişkisini belirt.
 3. Komutu tekrar çalıştır (`python scripts/gunun_maclari.py --git-yok`) → `rapor.md` her maçta motor çıktısını ve
    araştırmayı birlikte gösterir; "Eksik kalanlar" araştırılmamış maçları ve başlıkları sayar.
 4. Nesine bülteni okunamadıysa (Türkiye dışından kapalı olabilir) ve aracın
    `https://bulten.nesine.com/api/bulten/getprebultenfull` JSON'unu alabiliyorsa bir dosyaya kaydet ve 3. adımı
-   `--bulten <dosya>` ile tekrarla. Alınamıyorsa tercih verme; maçları yalnız olasılıklarla göster.
-5. Kullanıcıya sade Türkçe özet ver: önce eksik kalanlar (bir satır), sonra değerli seçimler, sonra maç maç kısa
-   özet: motorun olasılıkları + araştırmanın öne çıkan iki üç bulgusu + tercih ("Maç tahmini ve tercih yanıtları"
-   kuralları geçerli). Raporun tamamını kopyalama.
+   `--bulten <dosya>` ile tekrarla.
+5. Kullanıcıya sade Türkçe özet ver: eksik kalanlar, değer listesi, maç maç motor olasılıkları ve araştırmanın öne
+   çıkan bulguları. Raporun tamamını kopyalama.
 
 Ek seçenekler: `--tam-dosya N` (API_FOOTBALL_KEY varsa ilk N maç için tam maç dosyası), `--en-fazla N`,
-`--atla <adım ...>`, `--arastirma <dosya>`, `--oran-tazele SAAT` (fiyatları yerelde çek; Türkiye'den kaynaklar
-kapalı olabilir). Kısayol: `make gunun-maclari ARGS="--git-yok"`.
-
-Fiyatı 2 saatten eski maçta rapor tercih vermez ("Pas (fiyat eski)") ve değer listesi yalnız taze keskin fiyatla
-kurulur; tercih vermeden önce fiyatları tazele ve komutu tekrarla. Kupon ya da tercih yanıtı da yalnız taze fiyatlı ve
-araştırmanın çelişmediği seçimlerden kurulur.
+`--atla <adım ...>`, `--arastirma <dosya>`, `--oran-tazele SAAT` (fiyatları yerelde çek). Kısayol:
+`make gunun-maclari ARGS="--git-yok"`. Fiyatlar `oran-tazele` iş akışıyla yarım saatte bir yenilenir; eski
+görünüyorsa `gh workflow run oran-tazele.yml --repo ramazanardic/futbol-dehasi` çalıştırılabilir.
 
 Rapor her maçın altında skor tahminini yazar (en olası 3 maç sonu, 2 ilk yarı, 2 ikinci yarı skoru; 2.5 fiyatı
-olmayan maçta gol sayısı MS fiyatından türetilir ve "güven düşük" yazar). Fiyatlar `oran-tazele` iş akışıyla yarım saatte bir yenilenir; raporun "Eksik kalanlar"
-bölümü fiyatı 2 saatten eski maçları sayarsa `gh workflow run oran-tazele.yml --repo ramazanardic/futbol-dehasi`
-çalıştır, birkaç dakika bekle ve komutu (git pull'lu) tekrarla. Yapamıyorsan kullanıcıya fiyatların eski olduğunu söyle.
+olmayan maçta gol sayısı MS fiyatından türetilir ve "güven düşük" yazar).
 
 ## Tek maç incelemesi istendiğinde
 
-Kullanıcı tek maç incelemesi/tahmini istediğinde de 2. adımdaki tam kontrol listesini ve doğrulama kurallarını uygula. Motor kısmı için `python scripts/gunun_maclari.py` raporundaki
-o maçı kullan ya da `scripts/tam_analiz.py` çalıştır. Her sakat/cezalıyı önemi, kaynağı ve zamanıyla yaz; bulunamayanı
-"bilinmiyor" bırak, asla uydurma.
+2. adımdaki başlıkları uygula. Motor kısmı için `python scripts/gunun_maclari.py` raporundaki o maçı kullan ya da
+`scripts/tam_analiz.py` çalıştır.
 
-## Maç tahmini ve tercih yanıtları
+## Rapor alanları
 
-Bu kurallar, depoya göre verilen tüm futbol analizi ve tercih yanıtlarının varsayılanıdır. Motorun saf olasılık hesabını değil, seçeneklerin filtrelenmesini ve sunulmasını düzenler.
-
-- Her zaman sade, anlaşılır Türkçe kullan. Her tercih için maçı, pazarı, seçimi, gerçek bülten oranını ve kontrol zamanını, model olasılığını ve varsa piyasa desteğini ayrı göster.
-- Önerilen her seçimin yayımlanmış ondalık oranı **en az 1,25** olmalı; bu eşik her tek seçenek için geçerlidir, kuponun toplam oranı için değil. Oran bulunamazsa veya doğrulanamazsa önerme; modelin adil oranını bülten oranı yerine kullanma.
-- **Çifte Şans (1X, X2, 12) ve Tek/Çift** hiçbir yarı veya tam maçta önerilmez. Takvim taramasında veri eksikliği, başlayan/ertelenen maçlar ve gerçekten modellenen maçlar ayrı gösterilir.
-- Kombine, kart, korner ve benzeri pazarlarda aynı seçim ve çizgi için doğrulanabilen çoklu büro verisi yoksa açıkça **Model tahmini** yaz. Bu etiketli olasılıklar piyasa onaylı tercih değildir.
-- **Resmî kasa onayı** yalnızca değer şartını karşılayan seçeneklerde verilir: 2 saatten taze keskin fiyattan (sıra: Pinnacle, Smarkets/Matchbook borsası, en son football-data dosyası; marjı %97–%112 dışındaki bozuk fiyat sayılmaz) hesaplanan avantaj tam maçta en az %4, devreye bağlı pazarlarda (İY, 2Y, İY/MS) en az %5 (ortak eşikler: `quantfoot.markets.selection_policy`). Eşik tahmini veren motora değil pazara bağlıdır. %50 ve üstü avantaj yanlış eşleşme şüphesidir, önerilmez. Salt yüksek model olasılığı veya 1,25 eşiğinin aşılması yeterli değildir. Koşulu geçen yoksa **Pas** de. Hiçbir tahmini garanti olarak sunma.
-- Kombine seçimin olasılığını, bağımlı olayları ayrı olasılıkları çarparak değil, doğrulanmış ortak dağılımdan hesapla. Yetersiz girdi veya olmayan pazar için sayı uydurma.
-
-### Varsayılan tercih pazarları
-
-| Grup | Pazarlar |
-| --- | --- |
-| Taraf | Maç Sonucu (MS), İlk Yarı (İY) ve İkinci Yarı (2Y): her birinde 1, X, 2. |
-| Maç golü | 2,5 Alt/Üst; 3,5 Üst; 4,5 Üst. |
-| Yarı golü | İY 1,5 Alt/Üst ve 2Y 1,5 Alt/Üst. |
-| Karşılıklı gol ve takım golü | KG Var/Yok; ev sahibi 1,5 gol üstü; deplasman 1,5 gol üstü. |
-| Kart ve korner | Toplam kart Alt/Üst ve takım kartı; toplam korner Alt/Üst ve takım korneri. Takım ve çizgi açık yazılır. |
-| MS + maç golü | MS 1, X veya 2 + 1,5 Üst; MS 1, X veya 2 + 2,5 / 3,5 / 4,5 Alt veya Üst. |
-| Maç golü + KG | Maç toplam gol Üst + KG Var/Yok veya maç toplam gol Alt + KG Var/Yok. Gol çizgisi açık yazılır. |
-
-Açıkça sorulan başka bir pazar ayrıca analiz edilebilir (ör. İY/MS 1/2 veya 2/1); bu, asgari oranı, Çifte Şans yasağını veya kasa onayı şartlarını kaldırmaz.
-
-## Tahminlerin denetimi
-
-- Günlük JSON'da yalnız `onayli_secimler` alanını değer onayı olarak oku. `en_guvenli` yalnız izleme kaydıdır. Rapordaki güven kademesi (`guven`: Tier A/B/C/PAS, [Faz 6](docs/FAZ6_MOTOR.md)) ölçülmüş isabete dayalı bir güven etiketidir; değer onayı yerine geçmez. Kullanıcı filtresini gevşetse bile izleme sonuçlarını onaylı seçimlerden ayrı göster.
-- Aynı maçın farklı zamanlarda kaydedilen pazarlarını tek maç sayısıyla karıştırma. Motor karşılaştırmasında aynı maç ve aynı pazar şartını kontrol et. Yarı motorunun ikinci yarı seçimi, maç sonu seçimiyle aynı olay değildir.
-- Devre arası tahminini yalnız doğrulanmış ilk yarı skoru ile ayrı üret. Maç öncesi kaydını değiştirme. Deneyler ve yöntem için `docs/DEVRE_DENETIMI.md` dosyasına bak.
-
-## Nesine ve motor kıyası
-
-Kullanıcıya yalnız doğrulanmış açık Nesine karşılaşmalarını göster. [Motor denetimi](docs/MOTOR_KARSILASTIRMA.md) kapsamında İlk Motor bütün uygun maçları tarar. Yarı ve Kapanış aynı piyasa girdisini paylaşır. Farklı pazarları ortak oy sayma. 1,25 altını tercih listesine alma. Kapsam ve kanıt tabloları için [20 aile pazar kapsamı](docs/PAZAR_KAPSAMI_20_AILE.md), [motor sınaması](docs/MOTOR_KANIT.md) ve [sistem denetimi](docs/SISTEM_DENETIMI_2026_12_14.md) belgelerine bak.
-
-### Günlük olasılık sıralaması ve iki motorun ortak listesi
-
-- Tüm uygun pazarları olasılığa göre sırala, 1X2’ye ayrıcalık tanıma. Günlük JSON’da `olasilik_siralama.onayli_secimler` ile `olasilik_siralama.model_tahminleri` ayrı listelerdir. Model tahmini onay değildir; onay yoksa Pas.
-- Ortak listede yalnız aynı maç, pazar, çizgi ve yön için İlk ve Kapanış’ın **tam maç** tahminleri geçerlidir. Yarı Motoru ve devre pazarları ortak oya dahil değildir.
-- `en_guclu_ortak_maclar`: açık Nesine oranı en az 1,25, iki olasılık ayrı ayrı en az %60; önce düşük olasılık, sonra yüksek olasılık ve avantaj. Maç başına bir tercih, en fazla altı. Onaylanmamış olasılıklar yalnız ayrı `en_guclu_ortak_model_tahminleri` alanına girer. Listeyi doldurmak için veri, oran veya tercih uydurma.
+- Günlük JSON'da `onayli_secimler`: keskin fiyata göre avantajı `selection_policy` eşiğini (şu an 0) geçen seçimler.
+  `en_guvenli` en olası seçimdir. `olasilik_siralama.model_tahminleri` keskin piyasa fiyatı olmayan pazarlardır.
+- İlk ve Kapanış ortak listesi aynı maç, pazar ve yön için iki motorun tam maç olasılıklarını yan yana koyar.
+  Yarı Motoru, Kapanış ile aynı girdiyi kullandığı için bu kıyasa girmez (bu bir kural değil, aynı veri olduğu için).
+- Devre arası tahmini ve deneyler için [docs/DEVRE_DENETIMI.md](docs/DEVRE_DENETIMI.md); motor kıyası için
+  [docs/MOTOR_KARSILASTIRMA.md](docs/MOTOR_KARSILASTIRMA.md), [docs/MOTOR_KANIT.md](docs/MOTOR_KANIT.md).

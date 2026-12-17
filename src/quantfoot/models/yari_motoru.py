@@ -308,6 +308,12 @@ def half_markets(j: np.ndarray) -> dict[str, float]:
         out[f"{name} 1"] = float(m[_H > _A].sum())
         out[f"{name} X"] = float(m[_H == _A].sum())
         out[f"{name} 2"] = float(m[_H < _A].sum())
+        out[f"{name} ÇŞ 1-X"] = out[f"{name} 1"] + out[f"{name} X"]
+        out[f"{name} ÇŞ 1-2"] = out[f"{name} 1"] + out[f"{name} 2"]
+        out[f"{name} ÇŞ X-2"] = out[f"{name} X"] + out[f"{name} 2"]
+        tek = float(m[(_TOT % 2) == 1].sum())
+        out[f"{name} Tek"] = tek
+        out[f"{name} Çift"] = 1.0 - tek
         for line in (0.5, 1.5):
             under = float(m[_TOT < line].sum())
             out[f"{name} {line} Alt"] = under

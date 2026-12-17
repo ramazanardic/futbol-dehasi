@@ -1,5 +1,7 @@
 # 20 Bahis Ailesi – Sistem Geneli Pazar ve Seçenek Kapsamı
 
+> **Not (17 Aralık 2026):** Kadın futbolu dışlaması dışındaki seçim kuralları (1,25 oran alt sınırı, %4/%5 eşik, 2 saat fiyat yaşı, Çifte Şans/Tek-Çift yasağı, Pas, çeyrek Kelly ve tavanlar) kaldırıldı. Bu belgede geçen kurallar geçmiş kayıttır; güncel değerler [`selection_policy.py`](../src/quantfoot/markets/selection_policy.py) dosyasındadır (şu an nötr).
+
 - Taranan benzersiz erkek Nesine karşılaşması: **1042**
 - Açık görülen benzersiz Nesine pazar anahtarı: **184** (**127** farklı `MTID`)
 - Toplam Nesine seçenek gözlemi (maç × açık seçenek): **148,482**

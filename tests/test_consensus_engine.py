@@ -78,14 +78,16 @@ def test_log_pool_blend_symmetry_and_validation():
         log_pool_blend((0.2, -0.2), (0.5, 0.5), 0.5)
 
 
-def test_quarter_kelly_preserves_shared_policy_and_advantage_limits():
+def test_kelly_stake_follows_neutral_policy_and_explicit_limits():
+    # Kural dosyası nötr: pazar yasağı, oran alt sınırı ve eşik yok; pay = katsayı × Kelly.
     for market in ("Çifte Şans 1X", "Tek/Çift Tek", "12", "x2"):
-        assert quarter_kelly_stake(market, 0.84, 1.6) == 0
-    assert quarter_kelly_stake("MS 1", 0.90, 1.20) == 0
-    assert quarter_kelly_stake("İY 1", 0.52, 2) == 0
-    base = quarter_kelly_stake("İY 1", 0.53, 2)
-    assert 0 < quarter_kelly_stake("İY 1", 0.53, 2, correlated_bets_same_slate=3) < base <= 0.02
-    assert quarter_kelly_stake("MS 1", 0.8, 2, max_edge=2) == 0
+        assert quarter_kelly_stake(market, 0.84, 1.6) == pytest.approx(0.344 / 0.6)
+    assert quarter_kelly_stake("MS 1", 0.90, 1.20) > 0
+    assert quarter_kelly_stake("MS 1", 0.40, 2) == 0  # avantaj yok
+    base = quarter_kelly_stake("İY 1", 0.53, 2, fraction=0.25, max_stake=0.02)
+    assert 0 < quarter_kelly_stake("İY 1", 0.53, 2, fraction=0.25, max_stake=0.02,
+                                   correlated_bets_same_slate=3) < base <= 0.02
+    assert quarter_kelly_stake("MS 1", 0.8, 2, max_edge=0.5) == 0
 
 
 def test_steam_rho_and_lineups_are_diagnostic():
@@ -145,7 +147,7 @@ def test_daily_report_keeps_approval_separate_from_consensus(monkeypatch):
     monkeypatch.setitem(sys.modules, spec.name, daily)
     spec.loader.exec_module(daily)
     now = dt.datetime(2026, 12, 15, 13, tzinfo=dt.timezone.utc)
-    match = daily.Match("Alpha", "Beta", "2026-12-15T14:00:00Z", "E0",
+    match = daily.Match("Alpha", "Beta", "2026-12-15T20:00:00Z", "E0",
                         "Pinnacle", [1.90, 3.50, 4.20], None)
     match.fetched_utc = now.isoformat()
     match.tercih = {"degerli": [{"market": "MS 1", "odds": 1.9, "edge": 0.08}]}
@@ -153,6 +155,5 @@ def test_daily_report_keeps_approval_separate_from_consensus(monkeypatch):
     assert row["konsensus_kapisi"]["kullanilabilir"]
     assert row["onayli_secimler"][0]["ceyrek_kelly"] > 0
     assert "ceyrek_kelly" not in match.tercih["degerli"][0]
-    row = daily.report_match(match, now + dt.timedelta(hours=3))
-    assert row["konsensus_kapisi"]["neden"] == "eski_fiyat"
-    assert not row["onayli_secimler"] and row["karar"] == "PAS"
+    row = daily.report_match(match, now + dt.timedelta(hours=3))  # fiyat yaşı sınırı yok (kural dosyası nötr)
+    assert row["konsensus_kapisi"]["neden"] == "keskin_taze" and row["onayli_secimler"]

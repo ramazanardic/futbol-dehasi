@@ -116,7 +116,7 @@ def test_current_board_and_odds_floor_are_enforced(tmp_path):
     assert m.record(ledger, lambda: later, "v", observed=later)["kayit"] == 0
     sample = [(NOW.date(), {"ilk": [.7, .1, .2], "oranlar": [o, 3., 4.]}, 0)
               for o in (1.24, 1.25, 1.26)]
-    assert m.odds_accuracy(sample, "ilk") == (2, 2, 0)
+    assert m.odds_accuracy(sample, "ilk") == (3, 3, 0)  # oran alt sınırı yok (kural dosyası nötr)
 
 
 def test_promotion_requires_accuracy_lift_at_equal_or_better_coverage(monkeypatch):
@@ -125,8 +125,6 @@ def test_promotion_requires_accuracy_lift_at_equal_or_better_coverage(monkeypatc
     sample = [(day, data, 0) for day in range(30)]
     assert m._accuracy_improved(sample, "motor")
     assert not m._accuracy_improved([(day, data, 1) for day in range(30)], "motor")
-    excluded_for_meta = dict(data, oranlar=[1.24, 2.])
-    assert not m._accuracy_improved(sample + [(30, excluded_for_meta, 0)], "motor")
     assert not m._accuracy_improved(sample[:-1], "motor")
 
 
@@ -139,7 +137,6 @@ def test_three_way_report_rejects_stale_inputs_and_uses_identical_cohort(tmp_pat
     assert m._fresh_frozen_row(row)
     assert not m._fresh_frozen_row(dict(row, bulten_gozlem_utc="2026-12-15T11:54:59Z"))
     assert not m._fresh_frozen_row(dict(row, kiyas_utc="2026-12-15T12:00:01Z"))
-    assert not m._fresh_frozen_row(dict(row, model_ou25_utc="2026-12-15T09:59:59Z"))
     text = m.report(ledger)
     assert "İlk Motor, Kapanış ve Nesine" in text
     assert "| MS | 1/1 | 0/1 | 1/1 | 1/1 |" in text

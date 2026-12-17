@@ -94,16 +94,16 @@ def test_broken_price_is_not_a_sharp_price():
 
 # ------------------------------------------------------------------------------------------------ değer eşiği
 def test_value_list_and_match_pick_use_one_threshold():
-    assert nd.MIN_EV == km.MIN_EDGE == 0.04 and nd.MAX_EV == km.MAX_EDGE == 0.50
+    assert nd.MIN_EV == km.MIN_EDGE and nd.MAX_EV == km.MAX_EDGE  # tek kaynak: selection_policy
     probs = {"MS 1": 0.52, "MS X": 0.25, "MS 2": 0.23}
-    # MS 1: 0,52 × 2,02 − 1 = %5 (değerli); MS 2: 0,23 × 7 − 1 = %61 (yanlış eşleşme şüphesi, dışarıda)
+    # Kural dosyası nötr: pozitif avantajlı her seçim (MS 1 %5, MS 2 %61) listeye girer; MS X avantajsız.
     picks = km.select_picks(probs, {"MS 1": 2.02, "MS X": 3.6, "MS 2": 7.0})
-    assert [p.market for p in picks["degerli"]] == ["MS 1"]
+    assert {p.market for p in picks["degerli"]} == {"MS 1", "MS 2"}
 
 
-def test_pick_kelly_is_capped_like_the_stake_rule():
-    p = km._pick("MS 1", 0.7, 2.0)  # ham çeyrek Kelly %10
-    assert p.kelly_fraction == pytest.approx(0.02)
+def test_pick_kelly_follows_the_stake_policy():
+    p = km._pick("MS 1", 0.7, 2.0)  # ham Kelly %40, kural dosyasında kesir/tavan yok
+    assert p.kelly_fraction == pytest.approx(0.4)
 
 
 def test_value_bets_drop_price_without_timestamp():
@@ -149,8 +149,9 @@ def test_stake_caps_recomputed_after_elimination():
 
     rows = [{"home": f"H{i}", "away": f"A{i}", "kickoff_utc": KO, "fair_prob": 0.6, "nesine_odds": 2.0}
             for i in range(8)]
-    full = miktar_ekle(rows)
+    kw = dict(katsayi=0.25, secim_tavan=0.02, mac_tavan=0.02, gun_tavan=0.10, adim=0.0025)
+    full = miktar_ekle(rows, **kw)
     assert sum(r["miktar_pay"] for r in full) <= 0.10 + 1e-9
-    kept = miktar_ekle(full[:2])  # 6'sı elendi: kalanlar gün tavanıyla küçülmez
+    kept = miktar_ekle(full[:2], **kw)  # 6'sı elendi: kalanlar gün tavanıyla küçülmez
     assert all(r["miktar_pay"] == pytest.approx(0.02) for r in kept)
     assert full[0]["miktar_pay"] < kept[0]["miktar_pay"]

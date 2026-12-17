@@ -17,7 +17,8 @@ def kelly_fraction(
     multiplier: float = 0.25,
     max_stake: float = SECIM_TAVAN,
 ) -> float:
-    """Compute capped fractional Kelly stake fraction for a single binary bet."""
+    """Compute capped fractional Kelly stake fraction for a single binary bet (no cap when ``max_stake`` is inf)."""
+    max_stake = min(max_stake, 1.0)
     if not (all(math.isfinite(x) for x in (prob, decimal_odds, multiplier, max_stake))
             and 0 < prob <= 1 and decimal_odds > 1 and 0 <= multiplier <= 1 and 0 <= max_stake <= 1):
         return 0.0
@@ -33,6 +34,7 @@ def baker_mchale_kelly_fraction(
     max_stake: float = SECIM_TAVAN,
 ) -> float:
     """Compute Baker & McHale (2013) parameter-uncertainty shrunken fractional Kelly stake."""
+    max_stake = min(max_stake, 1.0)
     if not (math.isfinite(prob_std) and 0 <= prob_std <= 1
             and math.isfinite(max_stake) and 0 <= max_stake <= 1):
         return 0.0
@@ -199,6 +201,7 @@ def adaptive_kelly_stake(
       3. Applies Baker-McHale parameter-uncertainty shrinkage (``prob_std``) and enforces
          remaining daily exposure budget ``max_daily_exposure - daily_exposure``.
     """
+    max_per_bet = min(max_per_bet, 1.0)  # policy default may be inf (no cap)
     values = (prob, decimal_odds, bankroll, daily_pnl, weekly_pnl, daily_exposure, prob_std,
               base_multiplier, max_per_bet, max_daily_exposure, daily_loss_limit,
               weekly_loss_limit, drawdown_halt, min_drawdown_scale)

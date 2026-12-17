@@ -70,23 +70,29 @@ def test_value_bets_lists_only_edges_above_threshold():
     assert rows == sorted(rows, key=lambda r: -r["ev"])
 
 
-def test_stale_wrong_time_or_wrong_team_reference_is_ignored():
+def test_wrong_time_or_wrong_team_reference_is_ignored():
     m = nd.parse_prebulten(_payload())
-    assert nd.value_bets(m, [_ref(fetched_utc="2026-12-11T08:00:00+00:00")], now=NOW) == []
+    # Yaş sınırı yok (kural dosyası nötr): eski fiyat kullanılır, yaşı satırda yazılır; çağıran sınır verebilir.
+    old = nd.value_bets(m, [_ref(fetched_utc="2026-12-11T08:00:00+00:00")], now=NOW)
+    assert old and all(r["sharp_age_h"] > 20 for r in old)
+    assert nd.value_bets(m, [_ref(fetched_utc="2026-12-11T08:00:00+00:00")], now=NOW, max_age_h=2.0) == []
     assert nd.value_bets(m, [_ref(kickoff_utc="2026-12-13T17:00:00+00:00")], now=NOW) == []
     assert nd.value_bets(m, [_ref(home="Besiktas")], now=NOW) == []
 
 
-def test_min_odds_and_implausible_edges_are_dropped():
+def test_odds_floor_and_edge_cap_are_optional_arguments():
     m = [{"home": "Galatasaray", "away": "Fenerbahçe", "kickoff_utc": "2026-12-12T17:00:00+00:00",
           "odds": {"MS 1": 1.25, "MS 2": 9.0}}]
     low = nd.value_bets(m, [_ref(x12=[1.20, 6.0, 15.0])], now=NOW, min_ev=-1.0)
     assert any(r["selection"] == "MS 1" for r in low)  # sınır dahil
     m[0]["odds"]["MS 1"] = 1.24
-    below = nd.value_bets(m, [_ref(x12=[1.20, 6.0, 15.0])], now=NOW, min_ev=-1.0, min_odds=1.0)
-    assert all(r["selection"] != "MS 1" for r in below)
+    below = nd.value_bets(m, [_ref(x12=[1.20, 6.0, 15.0])], now=NOW, min_ev=-1.0)
+    assert any(r["selection"] == "MS 1" for r in below)  # alt sınır yok (kural dosyası nötr)
+    assert all(r["selection"] != "MS 1" for r in nd.value_bets(m, [_ref(x12=[1.20, 6.0, 15.0])], now=NOW,
+                                                                min_ev=-1.0, min_odds=1.25))
     big = nd.value_bets(m, [_ref(x12=[1.5, 4.0, 5.0])], now=NOW, min_ev=0.0)
-    assert all(r["ev"] < nd.MAX_EV for r in big)
+    assert any(r["ev"] >= 0.4 for r in big)  # üst sınır yok
+    assert all(r["ev"] < 0.4 for r in nd.value_bets(m, [_ref(x12=[1.5, 4.0, 5.0])], now=NOW, min_ev=0.0, max_ev=0.4))
 
 
 def test_pinnacle_preferred_over_exchange():
@@ -121,7 +127,7 @@ def test_fetch_reports_http_error(monkeypatch):
         raise AssertionError("hata bekleniyordu")
 
 
-def test_parse_prebulten_extracts_extended_markets_and_excludes_double_chance():
+def test_parse_prebulten_extracts_extended_markets_including_double_chance():
     pay = _payload()
     pay["sg"]["EA"][0]["MA"].extend([
         {"MTID": 3, "MS": 1, "OCA": [{"N": 1, "O": 1.35}, {"N": 2, "O": 1.25}, {"N": 3, "O": 1.50}]},  # Çifte Şans
@@ -138,15 +144,15 @@ def test_parse_prebulten_extracts_extended_markets_and_excludes_double_chance():
     assert ek["KG Var"] == 1.72 and ek["KG Yok"] == 1.98
     assert ek["2Y 1"] == 2.45 and ek["3.5 Üst"] == 2.85 and ek["Ev 1.5 Üst"] == 2.05
     assert ek["MS 1 + 2.5 Üst"] == 3.30 and ek["2.5 Üst + KG Var"] == 2.25
-    assert not any("1-X" in k or "Çifte" in k for k in ek)
+    assert ek["ÇŞ 1-X"] == 1.35 and ek["ÇŞ 1-2"] == 1.25 and ek["ÇŞ X-2"] == 1.50
 
 
-def test_live_value_floor_never_accepts_reference_older_than_two_hours():
+def test_caller_age_limit_is_respected_when_given():
     matches = nd.parse_prebulten(_payload())
     just_old = _ref(fetched_utc=(NOW - dt.timedelta(hours=2, seconds=1)).isoformat())
     assert nd.value_bets(matches, [_ref()], now=NOW)
-    assert nd.value_bets(matches, [just_old], now=NOW) == []
-    assert nd.value_bets(matches, [just_old], now=NOW, max_age_h=12.0) == []
+    assert nd.value_bets(matches, [just_old], now=NOW)  # kural dosyasında yaş sınırı yok
+    assert nd.value_bets(matches, [just_old], now=NOW, max_age_h=2.0) == []
 
 
 def test_value_list_does_not_return_started_matches():

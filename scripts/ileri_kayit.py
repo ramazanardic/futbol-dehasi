@@ -52,6 +52,7 @@ from quantfoot.data.fixture_identity import fixture_key
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.data.fixture_time import fixture_time
 from quantfoot.evaluation import ileri_kayit as IK  # noqa: E402
+from quantfoot.markets.selection_policy import sharp_age_ok  # noqa: E402
 
 DEFAULT_ROOT = ROOT / "data" / "ileri_kayit"
 DEFAULT_REPORTS = ROOT / "reports" / "ileri_kayit"
@@ -94,6 +95,11 @@ def _fetched(ref: dict) -> dt.datetime:
         return dt.datetime.min.replace(tzinfo=dt.timezone.utc)
 
 
+def _age_ok(age: dt.timedelta) -> bool:
+    """Gözlem geleceğe ait değil ve yaş sınırı içinde (sınır ``selection_policy`` dosyasından)."""
+    return age >= dt.timedelta(0) and sharp_age_ok(age)
+
+
 def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str) -> dict[str, Any]:
     """Stamp each market with its actual provider fixture, not the merged group head."""
     ko = fixture_time(kickoff)
@@ -102,7 +108,7 @@ def _latest_prices(group: list[dict], now: dt.datetime, kickoff: str) -> dict[st
 
     def quote(field, prices, stamp, source, row):
         observed = fixture_time(row.get("fetched_utc"))
-        if observed is None or not dt.timedelta(0) <= now - observed <= dt.timedelta(hours=IK.MAX_SHARP_AGE_H):
+        if observed is None or not _age_ok(now - observed):
             return None
         return {field: prices, stamp: observed.isoformat(), source: row.get("source"),
                 field + "_kickoff_utc": ko.isoformat()}
@@ -321,7 +327,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         # Kayıt, raporla aynı fiyatı kullanır: taze satır önce (G.head_of). Önceden grubun ilk satırı (kaynak sırası)
         # alınıyordu; sabahki Pinnacle ya da football-data fiyatı taze borsa fiyatının yerine seçim üretiyordu.
         head = G.head_of(group, now)
-        fresh = (G._age_h(head, now) is not None and G._age_h(head, now) <= G.TAZE_FIYAT_SA)
+        fresh = G._age_h(head, now) is not None and sharp_age_ok(G._age_h(head, now))
         ko = IK.utc(head["kickoff_utc"])
         code = str(b["code"]) if b is not None else None
         owner = by_id.get(owners.get(code))
@@ -360,8 +366,7 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
         if (clock is not None and fresh and rec["id"] not in broad_ids
                 and ko <= horizon and abs(IK.utc(rec["kickoff_utc"]) - ko) <= dt.timedelta(minutes=5)):
             goal_seen = prices.get("ou25_fetched_utc")
-            if prices["ou25"] is None or (goal_seen and dt.timedelta(0) <= now - IK.utc(goal_seen)
-                                           <= dt.timedelta(hours=G.TAZE_FIYAT_SA)):
+            if prices["ou25"] is None or (goal_seen and _age_ok(now - IK.utc(goal_seen))):
                 try:
                     _, wide_half, wide_full = _probs(prices["x12"], prices["ou25"], league)
                 except ValueError:
@@ -486,21 +491,21 @@ def kaydet(ledger: IK.Ledger, refs_data: dict, now: dt.datetime, bulten: list[di
             for row in batch:
                 row["kayit_utc"] = IK.iso(finished)
         expired = {r["id"] for r in new_t if any(
-            finished - IK.utc(r[k]) > dt.timedelta(hours=G.TAZE_FIYAT_SA)
+            not sharp_age_ok(finished - IK.utc(r[k]))
             for k in ("fetched_utc", "ou25_fetched_utc") if r.get(k))}
         for batch in (new_t, new_s, new_n, new_p, new_broad):
             batch[:] = [r for r in batch if r["id"] not in expired]
         for batch in (new_t, new_s):
             batch[:] = [r for r in batch if all(
-                dt.timedelta(0) <= finished - IK.utc(r[key]) <= dt.timedelta(hours=G.TAZE_FIYAT_SA)
+                _age_ok(finished - IK.utc(r[key]))
                 for key in ("fetched_utc", "ou25_fetched_utc", "referans_utc", "gol_referans_utc") if r.get(key))]
         new_broad[:] = [row for row in new_broad
-                        if all(dt.timedelta(0) <= finished - IK.utc(row[key]) <= dt.timedelta(hours=2)
+                        if all(_age_ok(finished - IK.utc(row[key]))
                                for key in ("fetched_utc", "ou25_fetched_utc") if row.get(key))]
     # Keep actual bulletin changes even when model inputs have expired.
     for row in new_n:
         observed = IK.utc(row["kayit_utc"])
-        if any(not dt.timedelta(0) <= observed - IK.utc(row[k]) <= dt.timedelta(hours=G.TAZE_FIYAT_SA)
+        if any(not _age_ok(observed - IK.utc(row[k]))
                for k in ("referans_utc", "gol_referans_utc") if row.get(k)):
             row.update(motor_p={}, adil_oran={}, ev={}, fiyat_eski=True)
     ledger.append("tahminler", new_t)

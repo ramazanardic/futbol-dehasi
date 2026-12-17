@@ -10,9 +10,9 @@ Why this design (reports/research/kapanis_motoru.md):
   distribution. A grid fitted to 1X2 and 2.5 goals prices "both teams score" about 1.5 points too low on
   every season since 2019 (the first with Pinnacle goal prices); a two-parameter logistic correction learned
   on past seasons removes most of it, and the grid is raked to the corrected value so combinations stay consistent.
-* Picks: the "safest" pick is the highest calibrated probability among markets offered at the minimum odds
-  or more (default 1.25, double chance never offered). A "value" pick needs the offered price to beat the
-  sharp fair price by a margin. Neither is a guarantee.
+* Picks: the "safest" pick is the highest calibrated probability among markets with a real offered price; a
+  "value" pick is one whose offered price beats the sharp fair price. The thresholds (if any) live in
+  ``quantfoot.markets.selection_policy``; today they are neutral. Neither is a guarantee.
 """
 
 from __future__ import annotations
@@ -187,12 +187,17 @@ def implied_over25(p1x2: np.ndarray, coefficients: Sequence[float] = IMPLIED_OVE
 
 
 def market_probabilities(grids: np.ndarray) -> dict[str, np.ndarray]:
-    """Every default market of AGENTS.md (full time; double chance deliberately absent) from score grids."""
+    """Every full-time market the score grid prices (1X2, double chance, odd/even, goals, BTTS, combinations)."""
     m = np.asarray(grids, dtype=float)
     if m.ndim == 2:
         m = m[None]
     total = _H + _A
     out: dict[str, np.ndarray] = {"MS 1": _mass(m, _HOME), "MS X": _mass(m, _DRAW), "MS 2": _mass(m, _AWAY)}
+    out["ÇŞ 1-X"] = out["MS 1"] + out["MS X"]
+    out["ÇŞ 1-2"] = out["MS 1"] + out["MS 2"]
+    out["ÇŞ X-2"] = out["MS X"] + out["MS 2"]
+    out["Tek"] = _mass(m, (total % 2) == 1)
+    out["Çift"] = 1.0 - out["Tek"]
     for line in (1.5, 2.5, 3.5, 4.5):
         under = _mass(m, total < line)
         out[f"{line} Alt"] = under
@@ -241,7 +246,7 @@ class Pick:
     probability: float
     odds: float
     edge: float  # p * odds - 1
-    kelly_fraction: float  # çeyrek Kelly, seçim tavanı %2 (strategy/bahis_miktari.ham_pay); avantaj yoksa 0
+    kelly_fraction: float  # Kelly payı (strategy/bahis_miktari.ham_pay, ayarlar selection_policy); avantaj yoksa 0
 
 
 def _pick(market: str, p: float, odds: float) -> Pick:
@@ -268,7 +273,7 @@ def select_picks(
     """The safest pick and the value picks among markets with a real offered price of at least ``min_odds``.
 
     ``offered_odds`` must hold real bookmaker prices (e.g. Nesine); a market without one is never picked and the
-    model's fair price is never used in its place. Double chance and odd/even are never picked.
+    model's fair price is never used in its place. Thresholds come from ``selection_policy`` (neutral today).
     """
     min_odds = max(MIN_ODDS, min_odds)
     max_edge = min(MAX_EDGE, max_edge)

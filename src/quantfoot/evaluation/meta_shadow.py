@@ -14,7 +14,7 @@ from quantfoot.markets.selection_policy import MIN_ODDS
 VERSION = "meta-v1"
 MIN_TRAIN = 50
 MIN_REVIEW = 1000
-BANDS = (1, MIN_ODDS, 1.3, 1.5, 1.8, 2.2, 3, 5, 10, math.inf)
+BANDS = tuple(sorted({1.0, float(MIN_ODDS), 1.3, 1.5, 1.8, 2.2, 3.0, 5.0, 10.0, math.inf}))
 
 
 def _normalize(xs):

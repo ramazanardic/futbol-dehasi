@@ -70,7 +70,8 @@ def test_kelly_counts_each_match_selection_once_and_skips_no_edge():
              {"id": "z", "secim": "MS 1", "oran": 2.3, "adil_p": 0.55, "kickoff_utc": "2026-12-08T18:00:00+00:00",
               "kar": -1.0, "tuttu": False, "lig_disi": True}]
     out = HK.kelly_ekle(picks)
-    assert out[0]["kelly_pay"] == 0.02 and abs(out[0]["kelly_kar"] - 0.026) < 1e-9  # tavan %2
+    full = (0.55 * 2.3 - 1) / 1.3  # ham Kelly, tavan yok (kural dosyası nötr)
+    assert abs(out[0]["kelly_pay"] - full) < 1e-3 and abs(out[0]["kelly_kar"] - out[0]["kelly_pay"] * 1.3) < 1e-9
     assert out[1]["kelly_pay"] == 0.0 and out[1]["kelly_kar"] == 0.0
     assert out[2]["kelly_pay"] == 0.0  # dışlanan lig oynanmaz
     o = HK.ozet(out)

@@ -142,7 +142,7 @@ def test_half_value_picks_settle_with_first_half_score(tmp_path, ht, tuttu):
     S.kaydet(led, _refs(), T0, nd.parse_prebulten(_value_payload()))
     yari = [p for p in led.read("secimler") if p["tur"] == "yari_deger"]
     assert any(p["secim"] == "İY/MS 2/1" for p in yari)
-    assert all(p["secim"].startswith("İY") and 0.05 <= p["ev"] < 0.5 for p in yari)
+    assert all(p["secim"].startswith("İY") and p["ev"] >= 0 for p in yari)
 
     def espn(_e):
         return {"completed": True, "status": "FT", "ft90": [2, 1], "ht": list(ht) if ht else None,

@@ -39,12 +39,13 @@ from quantfoot.data.fixture_time import recorded_kickoff
 from quantfoot.data.match_dossier import name_similarity
 from quantfoot.data.oddsmath import _norm_team, _team_sim
 from quantfoot.paths import REPO_ROOT
+from quantfoot.markets.selection_policy import MIN_ODDS, ORTAK_MIN_OLASILIK
 
 CACHE = REPO_ROOT / "data" / "cache" / "web_research"
 UA = "QuantFoot/3.0 (kisisel futbol arastirmasi; dusuk hizli okuma; github.com/ramazanardic/futbol-dehasi)"
 UNKNOWN = "bilinmiyor"
-CANDIDATE_MIN_P = 0.62
-CANDIDATE_MIN_ODDS = 1.20
+CANDIDATE_MIN_P = ORTAK_MIN_OLASILIK  # kural dosyasından (şu an sınır yok)
+CANDIDATE_MIN_ODDS = MIN_ODDS
 TIMEOUT_S = 12
 OM_RAW = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master"
 ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
@@ -181,8 +182,8 @@ def _iso(t: float) -> str:
 
 # ---------------------------------------------------------------------------- aday seçimi
 def is_candidate(rec: dict, min_p: float = CANDIDATE_MIN_P, min_odds: float = CANDIDATE_MIN_ODDS) -> bool:
-    """Kupona aday: fiyatlanmış, özel bahis değil, en az bir seçimi P >= ``min_p`` ve oran >= ``min_odds``."""
-    if rec.get("status") != "fiyatlandı" or rec.get("price_tier") == "ozel_bahis":
+    """Araştırma adayı: fiyatlanmış, en az bir seçimi P >= ``min_p`` ve oran >= ``min_odds`` (sınırlar kural dosyasından)."""
+    if rec.get("status") != "fiyatlandı":
         return False
     return any((s.get("fair_prob") or 0) >= min_p and (s.get("odds") or 0) >= min_odds for s in rec.get("selections") or [])
 

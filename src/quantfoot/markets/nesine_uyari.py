@@ -4,18 +4,13 @@ Nesine oranlarını keskin piyasadan geç günceller. ``nesine-uyari`` iş akı�
 kalmış maçlar için Nesine bültenini ve Smarkets + Matchbook borsa fiyatlarını aynı anda okur; Nesine oranı × adil
 olasılık − 1 eşiği geçen seçimi bildirir (``scripts/nesine_uyari.py``).
 
-Tek borsa kaynağında uyarı eşiği en az %6. Diğer uygun kaynaklarda eşik tam maç pazarlarında %4 (``ESIK``), yarı bağımlı pazarlarda %5 (``selection_policy.value_threshold``). Gerekçe
-(``reports/research/nesine_deger.md``, football-data 2023+ dokunulmamış test): yumuşak oranın Pinnacle adil oranını %2
-geçtiği seçimlerde kapanışa göre kazanç (CLV) Bet365'te +%0,6 (±2,3, sıfırdan ayrılmıyor), piyasanın en yüksek oranında
-+%2,4; %4'te Bet365 +%2,5, en yüksek oranda +%3,6 (±0,7). Bildirim telefona gittiği için seyrek ve daha sağlam olanı
-seçildi: %4 eşiği seçim sayısını yarıdan fazla azaltıp CLV'yi yükseltiyor.
+Kurallar: eşik, fiyat yaşı sınırı, oran alt sınırı ve pazar yasağı ``quantfoot.markets.selection_policy`` dosyasından
+gelir; orada hepsi nötr (sınır yok), kurallar daha sonra o dosyada yeniden yazılacak. Kadın futbolu her zaman dışarıda.
 
-Taze fiyat şartı: keskin fiyat aynı turda çekilir ve ``TAZE_DK``'dan eskiyse kullanılmaz; borsa defterinin alış-satış
-aralığı %4'ten genişse (``fetch_global_odds.MAX_SPREAD``) fiyat zaten alınmaz. Maç iki borsada da varsa fark her
-ikisine göre hesaplanır ve küçüğü alınır: biri eskimiş ya da ince defterse yanlış uyarı çıkmasın.
-Kaynak kalitesi ``consensus_engine`` ile etiketlenir (``keskin_taze``, ``coklu_borsa_konsensus``, ``tek_borsa_fiyati``);
-önceki keskin referans verilirse ``detect_steam_lag`` ile keskin piyasa hareketi (steam) ve Nesine gecikmesi ölçülür.
-Aynı maç ve seçim için bir kez bildirilir. Lig karnesinin dışladığı ligler uyarılmaz. Bahis tavsiyesi değildir.
+Maç birden çok kaynakta varsa fark her birine göre hesaplanır ve küçüğü alınır. Kaynak kalitesi ``consensus_engine``
+ile etiketlenir (``keskin_taze``, ``coklu_borsa_konsensus``, ``tek_borsa_fiyati``); önceki keskin referans verilirse
+``detect_steam_lag`` ile keskin piyasa hareketi (steam) ve Nesine gecikmesi ölçülür. Aynı maç ve seçim için bir kez
+bildirilir. Bahis tavsiyesi değildir.
 """
 
 from __future__ import annotations
@@ -28,19 +23,18 @@ from typing import Any, Iterable, Mapping
 
 from quantfoot.data.fixture_scope import excluded
 from quantfoot.markets import nesine_deger as nd
-from quantfoot.markets.selection_policy import MAX_EDGE, MIN_ODDS, value_threshold
+from quantfoot.markets.selection_policy import (MAX_EDGE, MAX_SHARP_AGE_H, MIN_EDGE, MIN_ODDS, disallowed_market,
+                                                value_threshold)
 from quantfoot.models.consensus_engine import SourceQuote, _provider, detect_steam_lag, liquidity_weighted_consensus
 
-ESIK = 0.04          # bildirim eşiği (yukarıdaki gerekçe)
-ESIK_TEK_BORSA = 0.06  # tek borsa kaynağında gürültüye karşı daha sıkı eşik
-SUPHE_EV = 0.25      # üstünde "eşleşmeyi kontrol et" notu (yanlış eşleşme / askıya alınmamış eski oran olabilir)
-PENCERE_H = 8.0      # başlamasına bundan az kalan maçlar
-EN_YAKIN_DK = 5.0    # başlamasına bundan az kalan maç uyarılmaz (oynamaya vakit yok, oran kapanıyor)
-TAZE_DK = 20.0       # keskin fiyat bundan eskiyse kullanılmaz
+ESIK = MIN_EDGE      # bildirim eşiği (kural dosyasından)
+SUPHE_EV = 0.25      # üstünde yalnız "eşleşmeyi kontrol et" notu yazılır (eleme yapmaz)
+PENCERE_H = 8.0      # taranan zaman penceresi: başlamasına bundan az kalan maçlar
+EN_YAKIN_DK = 0.0    # başlamış maç taranmaz
+TAZE_DK = MAX_SHARP_AGE_H * 60.0  # fiyat yaşı sınırı (kural dosyasından; şu an yok)
 SAAT_KAYMA_DK = 2.0  # fiyat saatinin turun saatinden bu kadar ileride olması saat farkı sayılır, fiyat atılmaz
 TSI = dt.timezone(dt.timedelta(hours=3))
 _TR = str.maketrans("çğıöşüâîûÇĞİÖŞÜ", "cgiosuaiucgiosu")
-_YASAK_PAZAR = ("çifte şans", "cifte sans", "tek/çift", "tek/cift")
 
 _DIRECT_BINARY = {
     "both teams to score": ("KG Var", "KG Yok"),
@@ -88,8 +82,7 @@ def _utc(value: Any) -> dt.datetime | None:
 
 
 def _yasak_mi(sel: Any) -> bool:
-    low = str(sel or "").casefold().strip()
-    return low.replace(" ", "") in {"1x", "x2", "12"} or any(tok in low for tok in _YASAK_PAZAR)
+    return disallowed_market(str(sel or ""))
 
 
 def anahtar(row: Mapping[str, Any]) -> str:
@@ -105,7 +98,7 @@ def nd_norm(sel: Any) -> str:
 
 
 def taze(refs: Iterable[Mapping[str, Any]], now: dt.datetime, taze_dk: float = TAZE_DK) -> list[Mapping[str, Any]]:
-    """Yalnız ``taze_dk`` dakikadan yeni fiyatlar (``SAAT_KAYMA_DK``'dan fazla ileri tarihli olanlar da atılır)."""
+    """``taze_dk`` dakikadan yeni fiyatlar (sonsuzsa yaş sınırı yok); ``SAAT_KAYMA_DK``'dan fazla ileri tarihli olanlar atılır."""
     from quantfoot.data.sharp_sources import checked_reference
 
     out = []
@@ -114,7 +107,10 @@ def taze(refs: Iterable[Mapping[str, Any]], now: dt.datetime, taze_dk: float = T
         if r is None:
             continue
         f = _utc(r.get("fetched_utc"))
-        if excluded(r) or f is None or not -dt.timedelta(minutes=SAAT_KAYMA_DK) <= now - f <= dt.timedelta(minutes=taze_dk):
+        if excluded(r) or f is None:
+            continue
+        age_min = (now - f).total_seconds() / 60.0
+        if not -SAAT_KAYMA_DK <= age_min <= taze_dk:
             continue
         out.append(r)
     return out
@@ -330,7 +326,7 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
             onceki_refs: list[Mapping[str, Any]] | None = None, ek_pazarlar: bool = False) -> list[dict[str, Any]]:
     """Uyarı adayları: eşiği her taze borsaya göre geçen seçimler, EV'ye göre azalan, miktarlı.
 
-    ``gun_kullanilan``: TSİ günü → o gün daha önce bildirilen uyarıların toplam payı (gün tavanı %10 için).
+    ``gun_kullanilan``: TSİ günü → o gün daha önce bildirilen uyarıların toplam payı (gün tavanı için, kural dosyasından).
     ``haric``: daha önce bildirilmiş anahtarlar (``anahtar``); miktar hesabından önce çıkarılır, yoksa payları
     ``gun_kullanilan`` içinde ve aday olarak iki kez sayılır ve yeni uyarıların miktarı gereksiz küçülür.
     ``coklu_kaynak_zorunlu``: True ise yalnız Pinnacle ya da 2+ uyumlu borsa (``coklu_borsa_konsensus``) geçer.
@@ -366,10 +362,10 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
         if ev < min_edge or ev >= MAX_EDGE:
             continue  # bir borsa farkı doğrulamıyor ya da politika eşiği altında
         kalite = _kaynak_kalitesi(sel, fairs, now, taze_dk)
-        if kalite not in {"keskin_taze", "coklu_borsa_konsensus"}:
-            if (kalite != "tek_borsa_fiyati" or coklu_kaynak_zorunlu or " + " in sel
-                    or ev + 1e-12 < max(min_edge, ESIK_TEK_BORSA)):
-                continue
+        if kalite == "gecersiz_kaynak":
+            continue
+        if coklu_kaynak_zorunlu and kalite not in {"keskin_taze", "coklu_borsa_konsensus"}:
+            continue
         row = {**r, "code": b.get("code")}
         if b.get("gozlem_utc") is not None:
             row["bulten_gozlem_utc"] = b["gozlem_utc"]
@@ -430,8 +426,8 @@ def mesaj(row: Mapping[str, Any], now: dt.datetime, bahset: str | None = None, *
     ko = _utc(row.get("kickoff_utc"))
     ko_s = ko.astimezone(TSI).strftime("%d.%m %H:%M") if ko else "?"
     pay = float(row.get("miktar_pay") or 0.0)
-    miktar = (f"kasanın %{100 * pay:.2f}'i (çeyrek Kelly; seçim ve maç başına %2, gün başına %10 tavan)".replace(".", ",")
-              if pay > 0 else "Pas (çeyrek Kelly payı kasanın %0,25'inden az)")
+    miktar = (f"kasanın %{100 * pay:.2f}'i (Kelly; katsayı ve tavanlar kural dosyasından)".replace(".", ",")
+              if pay > 0 else "0 (avantaj yok)")
     b = "**" if markdown else ""
     lines = []
     if bahset and markdown:

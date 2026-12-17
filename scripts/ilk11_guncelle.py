@@ -231,7 +231,7 @@ def latest_price(rec: dict, fiyatlar: list[dict], refs: list[dict] | None, now: 
     if not best:
         return {}
     goals = [row for row in rows if row.get("ou25") and
-             now - dt.timedelta(hours=IK.MAX_SHARP_AGE_H) <= IK.utc(row["ou25_fetched_utc"])]
+             IK.sharp_age_ok(now - IK.utc(row["ou25_fetched_utc"]))]
     goal = _last_undisputed(goals, "ou25", "ou25_fetched_utc")
     return {**best, "fetched_utc": best["fiyat_utc"], "ou25": goal.get("ou25"),
             "ou25_source": goal.get("ou25_source"), "ou25_fetched_utc": goal.get("ou25_fetched_utc")}
@@ -242,14 +242,13 @@ def early_lineup_price(rec: dict, prices: list[dict], seen: dt.datetime) -> dict
     cutoff = fixture_time(M.lineup_time(seen, rec["kickoff_utc"]))
     if cutoff is None:
         return {}
-    oldest = seen - dt.timedelta(hours=IK.MAX_SHARP_AGE_H)
     rows = _observed_prices(rec, prices, seen, require_proof=True)
-    best = _last_undisputed([r for r in rows if r.get("x12") and oldest <= IK.utc(r["fiyat_utc"]) < cutoff],
+    best = _last_undisputed([r for r in rows if r.get("x12") and IK.sharp_age_ok(seen - IK.utc(r["fiyat_utc"])) and IK.utc(r["fiyat_utc"]) < cutoff],
                             "x12", "fiyat_utc")
     if not best:
         return {}
     goal = _last_undisputed(
-        [r for r in rows if r.get("ou25") and oldest <= IK.utc(r["ou25_fetched_utc"]) < cutoff],
+        [r for r in rows if r.get("ou25") and IK.sharp_age_ok(seen - IK.utc(r["ou25_fetched_utc"])) and IK.utc(r["ou25_fetched_utc"]) < cutoff],
         "ou25", "ou25_fetched_utc",
     )
     return {"x12": best["x12"], "fiyat_utc": best["fiyat_utc"], "kaynak": best["kaynak"],

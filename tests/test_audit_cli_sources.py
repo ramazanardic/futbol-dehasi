@@ -21,7 +21,7 @@ def test_unseen_league_baseline_does_not_look_at_test_scores():
     assert list(K.league_baseline(train, test.assign(hc=99), rule)) == list(base)
 
 
-def test_bulletin_rejects_stale_prices_and_deduplicates_by_trusted_source():
+def test_bulletin_keeps_aged_prices_and_deduplicates_by_trusted_source():
     now = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
     base = {"source": "Matchbook (borsa)", "league": "E0", "home": "Chelsea", "away": "Liverpool",
             "kickoff_utc": "2026-12-16T15:00:00Z", "fetched_utc": "2026-12-16T11:45:00Z",
@@ -31,8 +31,10 @@ def test_bulletin_rejects_stale_prices_and_deduplicates_by_trusted_source():
     rejected = odds_api | {"home": "Brighton", "quote_members": [{"at": "2026-12-16T08:00:00Z"}]}
     pinnacle = odds_api | {"quote_members": [{"at": "2026-12-16T11:40:00Z"}]}
     rows = Y.bulletin_references([base, stale, rejected, pinnacle], now, ["E0"])
-    assert len(rows) == 1
-    _, ref, totals = rows[0]
+    # Fiyat yaşı sınırı yok (kural dosyası nötr): eski fiyatlar da girer; aynı maçta en taze kaynak seçilir.
+    by_home = {ref["home"]: (ref, totals) for _, ref, totals in rows}
+    assert set(by_home) == {"Chelsea", "Everton", "Brighton"}
+    ref, totals = by_home["Chelsea"]
     assert ref["source"] == pinnacle["source"] and totals == [1.90, 2.00]
 
 

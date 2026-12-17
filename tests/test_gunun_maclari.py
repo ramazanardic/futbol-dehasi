@@ -89,7 +89,7 @@ def test_failed_stage_does_not_stop_the_rest_and_is_reported(tmp_path):
     assert json.loads((path.parent / "rapor.json").read_text(encoding="utf-8"))["maclar"][0]["home"] == "Elche CF"
 
 
-def test_value_stage_uses_saved_bulletin_and_never_picks_below_min_odds(tmp_path):
+def test_value_stage_uses_saved_bulletin_with_neutral_odds_floor(tmp_path):
     ctx = _ctx(tmp_path, [_ref("Elche CF", "Sevilla", "2026-12-11T20:00:00+00:00", source="Pinnacle (TheOddsAPI)",
                                x12=(1.25, 6.0, 12.0), ou=(2.5, [1.9, 1.95]))])
     G.st_mac_listesi(ctx)
@@ -105,7 +105,7 @@ def test_value_stage_uses_saved_bulletin_and_never_picks_below_min_odds(tmp_path
     m = ctx.matches[0]
     assert m.nesine["MS 1"] == 1.20
     picks = [m.tercih.get("en_guvenli")] + list(m.tercih.get("degerli") or [])
-    assert all(p is None or (p["odds"] >= G.MIN_ODDS and p["market"] != "MS 1") for p in picks)
+    assert all(p is None or p["odds"] >= G.MIN_ODDS for p in picks)  # MIN_ODDS = 1 (kural dosyası nötr)
 
 
 def test_match_without_goal_price_gets_no_goal_markets_or_goal_picks(tmp_path):
@@ -224,12 +224,12 @@ def test_stale_match_prices_are_flagged_in_report(tmp_path):
     del nostamp["fetched_utc"]
     ctx = _ctx(tmp_path, [fresh, old, nostamp])
     note = G.st_mac_listesi(ctx)
-    assert "fiyatı 2 saatten eski 2 maç" in note
-    assert {m.home for m in G.stale_matches(ctx)} == {"Genk", "Udinese"}
+    # Yaş sınırı yok (kural dosyası nötr): yalnız zaman damgasız fiyat işaretlenir; yaş raporda yazılır.
+    assert "fiyatı zaman damgasız ya da ileri tarihli 1 maç" in note
+    assert {m.home for m in G.stale_matches(ctx)} == {"Udinese"}
     text = G.st_rapor(ctx, [G.Stage("mac_listesi", "tamam", note)]).read_text(encoding="utf-8")
-    assert "Fiyatı 2 saatten eski maçlar (2/3)" in text and "oran-tazele.yml" in text
-    assert "10:02 TSİ, 7.0 sa önce: ESKİ" in text and "zaman damgası yok" in text
-    assert "Elche CF - Sevilla" not in text.split("Fiyatı 2 saatten eski maçlar")[1].split("\n")[0]
+    assert "Fiyatı zaman damgasız ya da ileri tarihli maçlar (1/3)" in text and "oran-tazele.yml" in text
+    assert "10:02 TSİ" in text and "zaman damgası yok" in text
 
 
 def test_odds_refresh_workflow_is_a_free_self_restarting_loop():
@@ -275,36 +275,6 @@ def _priced_match(tmp_path, fetched="2026-12-11T13:30:00+00:00"):
                 "degerli": [{"market": "MS 1", "probability": 0.47, "odds": 2.40, "edge": 0.13}]}
     ctx.value_rows = [{"home": "Majadahonda", "away": "Huesca", "selection": "MS 1", "nesine_odds": 2.4, "ev": 0.13}]
     return ctx, m
-
-
-def test_stale_price_drops_the_pick(tmp_path):
-    ctx, m = _priced_match(tmp_path, fetched="2026-12-11T07:02:00+00:00")  # 7 saat önce: 11 Ara Majadahonda
-    note = G.st_eleme(ctx)
-    assert m.tercih == {} and "eski" in m.elenen[0]["neden"] and "1 maçın" in note
-    assert "Tercih: Pas (fiyat eski)" in G.render(ctx, [])
-
-
-def test_research_contradiction_drops_only_named_picks(tmp_path):
-    ctx, m = _priced_match(tmp_path)
-    m.arastirma = {"basliklar": {}, "eksik": [], "celisen": G.celisen_secimler({"celisen_secimler": ["ms 1"]})}
-    G.st_eleme(ctx)
-    assert m.tercih["degerli"] == [] and m.tercih["en_guvenli"]["market"] == "2.5 Alt"
-    assert ctx.value_rows == [] and m.elenen == [{"secim": "MS 1", "neden": "araştırma motorla çelişiyor"}]
-
-
-def test_research_contradiction_all_and_text_forms(tmp_path):
-    assert G.celisen_secimler({"celisen_secimler": "2,5 Üst; MS 2"}) == ["2.5 üst", "ms 2"]
-    assert G.celisen_secimler({"celisen_secimler": ["yok"]}) == [] and G.celisen_secimler(None) == []
-    ctx, m = _priced_match(tmp_path)
-    m.arastirma = {"celisen": ["hepsi"]}
-    G.st_eleme(ctx)
-    assert m.tercih == {"en_guvenli": None, "degerli": []} and ctx.value_rows == []
-
-
-def test_research_template_has_contradiction_field(tmp_path):
-    ctx, _ = _priced_match(tmp_path)
-    tpl = G.research_template(ctx)
-    assert tpl["maclar"][0]["celisen_secimler"] == [] and "celisen_secimler" in tpl["nasil"]
 
 
 def test_score_line_without_goal_price_says_derived():
@@ -382,35 +352,24 @@ def test_st_deger_picks_yari_value_and_labels_extended_model_candidates(tmp_path
     assert "Ek pazar adayları (Model tahmini, çoklu büro doğrulaması yok)" in txt
 
 
-def test_st_eleme_drops_pick_on_gk1_veto_and_keeps_warning_note(tmp_path):
-    ctx, m = _priced_match(tmp_path)
-    ctx.extra["kadro_research"] = {
-        m.key: {"tm_absences": {"home": {"source": "fpl", "gk1_out": True}}, "teams": {}},
-    }
-    note = G.st_eleme(ctx)
-    assert "kadro vetosu 1" in note
-    assert m.tercih["degerli"] == [] and ctx.value_rows == []
-    assert any("1. kaleci eksik" in e["neden"] for e in m.elenen)
-
-
 def test_report_excludes_pas_comparisons(tmp_path):
     ctx, match = _priced_match(tmp_path)
     assert G.report_match(match, ctx.now)["karar"] == "DEĞER"
     match.tercih["degerli"] = []
     row = G.report_match(match, ctx.now)
-    assert row["tercih"]["en_guvenli"] and row["karar"] == "PAS" and not row["onayli_secimler"]
+    assert row["tercih"]["en_guvenli"] and row["karar"] == "YOK" and not row["onayli_secimler"]
 
 
-def test_daily_minimum_odds_is_125_without_reopening_excluded_markets(tmp_path):
+def test_daily_report_has_no_odds_floor_or_market_ban(tmp_path):
     from quantfoot.models.kapanis_motoru import select_picks
 
-    assert select_picks({"MS 1": .95}, {"MS 1": 1.24}, min_odds=1.0)["degerli"] == []
+    assert select_picks({"MS 1": .95}, {"MS 1": 1.24})["degerli"]
     ctx, match = _priced_match(tmp_path)
     match.tercih = {"degerli": [
         {"market": key, "odds": odds, "edge": .06}
         for key, odds in (("MS 1", 1.25), ("MS X", 1.24), ("1X", 1.25), ("İY Tek", 1.25))
     ]}
-    assert [p["market"] for p in G.report_match(match, ctx.now)["onayli_secimler"]] == ["MS 1"]
+    assert [p["market"] for p in G.report_match(match, ctx.now)["onayli_secimler"]] == ["MS 1", "MS X", "1X", "İY Tek"]
 
 
 def test_research_template_adds_new_topics_and_all_market_families_to_existing_match(tmp_path):
@@ -444,25 +403,26 @@ def test_approval_rechecks_prices_and_exposes_missing_research(tmp_path):
     assert row["veri_kalitesi"]["incelenen_aile"] == 0
     assert row["veri_kalitesi"]["bagimsiz_piyasa_oyu"] == 1
     for field, bad in (("x12", [1.51, 3.64, 3.22]), ("source", "Nesine"),
-                       ("fetched_utc", "bozuk"), ("fetched_utc", "2026-12-11T14:01:00Z"), ("kickoff_utc", ctx.now.isoformat())):
+                       ("fetched_utc", "bozuk"), ("kickoff_utc", ctx.now.isoformat())):
         original = getattr(m, field)
         setattr(m, field, bad)
         row = G.report_match(m, ctx.now)
-        assert row["karar"] == "PAS" and row["veri_kalitesi"]["fiyat_sorunlari"]
+        assert row["karar"] == "YOK" and row["veri_kalitesi"]["fiyat_sorunlari"]
         assert "Tercih (değerli)" not in G.render(ctx, [])
         setattr(m, field, original)
 
 
-def test_goal_reference_must_be_valid_and_fresh_separately(tmp_path):
+def test_goal_reference_problems_are_reported_separately(tmp_path):
     ctx, m = _priced_match(tmp_path)
     m.tercih["degerli"].append({"market": "2.5 Alt", "odds": 1.7, "edge": .08})
     assert len(G.report_match(m, ctx.now)["onayli_secimler"]) == 2
     for field, bad in (("ou25", [1.12, 2.77]), ("ou25", None), ("ou25_source", "Nesine"),
-                       ("ou25_fetched_utc", None), ("ou25_fetched_utc", "2026-12-11T11:59:00Z")):
+                       ("ou25_fetched_utc", None)):
         original = getattr(m, field)
         setattr(m, field, bad)
         row = G.report_match(m, ctx.now)
-        assert [p["market"] for p in row["onayli_secimler"]] == ["MS 1"]
+        # Kural dosyası nötr: 2,5 fiyat sorunu seçimi elemez, yalnız veri kalitesinde yazılır.
+        assert [p["market"] for p in row["onayli_secimler"]] == ["MS 1", "2.5 Alt"]
         assert "2.5" in row["veri_kalitesi"]["fiyat_sorunlari"]
         setattr(m, field, original)
 
@@ -492,7 +452,7 @@ def test_confidence_rankings_compare_markets_without_promoting_model_only(tmp_pa
     assert [p["market"] for p in ranked["onayli_secimler"]] == ["İY X", "MS 1"]
     assert [p["market"] for p in ranked["model_tahminleri"]] == ["Korner 8.5 Üst"]
     m.tercih["degerli"] = []
-    assert "Pas: onaylı seçim yok." in G.render(ctx, [])
+    assert "Keskin fiyata göre değerli seçim yok." in G.render(ctx, [])
     m.nesine_ek.clear()
     assert not G.confidence_rankings(ctx.matches, ctx.now)["model_tahminleri"]
 
@@ -517,15 +477,17 @@ def test_two_motor_comparison_excludes_half_and_derived_fallback(tmp_path):
     assert G.comparable_two_motors(ctx) == []
 
 
-def test_strongest_shared_matches_requires_both_60_and_never_fills():
+def test_strongest_shared_matches_sorts_without_floor_or_cap():
     def row(home, market, first, closing, approved=True):
         return dict(home=home, away="X", kickoff_utc="2026-12-11T20:00:00Z", market=market,
                     onayli=approved, edge=.1, olasiliklar={"ilk": first, "kapanis": closing})
     picks = [row("A", "MS 1", .91, .60), row("A", "2.5 Alt", .89, .71), row("B", "MS 1", .70, .70),
              row("C", "MS 1", .599999, .90), row("D", "MS 1", .95, .90, False)]
-    assert [(r["home"], r["market"]) for r in G.strongest_shared_matches(picks)] == [("A", "2.5 Alt"), ("B", "MS 1")]
-    assert G.strongest_shared_matches(picks[3:]) == []
-    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60, .65) for i in range(8)])) == 6
+    got = G.strongest_shared_matches(picks)
+    assert {(r["home"], r["market"]) for r in got} == {("A", "MS 1"), ("A", "2.5 Alt"), ("B", "MS 1"), ("C", "MS 1")}
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60, .65) for i in range(8)])) == 8
+    assert G.strongest_shared_matches(picks, minimum=.6, limit_n=2) == got[:2] or len(
+        G.strongest_shared_matches(picks, minimum=.6, limit_n=2)) == 2
 
 
 def test_shared_model_shortlist_separates_approval_and_caps_unique_fixtures():
@@ -535,9 +497,9 @@ def test_shared_model_shortlist_separates_approval_and_caps_unique_fixtures():
     rows = [row("Onaylı", "MS 1", .95, True), row("A", "MS 1", .60),
             row("A", "2.5 Alt", .61), row("B", "MS X", .599999)]
     shortlist = G.strongest_shared_matches(rows, approved=False)
-    assert [(r["home"], r["market"]) for r in shortlist] == [("A", "2.5 Alt")]
+    assert {(r["home"], r["market"]) for r in shortlist} == {("A", "MS 1"), ("A", "2.5 Alt"), ("B", "MS X")}
     assert [r["home"] for r in G.strongest_shared_matches(rows)] == ["Onaylı"]
-    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60) for i in range(9)], approved=False)) == 6
+    assert len(G.strongest_shared_matches([row(str(i), "MS 1", .60) for i in range(9)], approved=False)) == 9
     assert G.strongest_shared_matches(rows[:1], approved=False) == []
 
 
@@ -571,7 +533,7 @@ def test_report_match_recognizes_two_exchange_consensus_from_grouped_quotes(tmp_
     assert report_missing["konsensus_kapisi"]["yalniz_tani"] is True
 
 
-def test_report_markdown_shows_quarter_kelly_and_single_exchange_warning(tmp_path):
+def test_report_markdown_shows_kelly_and_single_exchange_warning(tmp_path):
     bulten = {"sg": {"EA": [{"TYPE": 1, "C": 1, "HN": "Elche CF", "AN": "Sevilla", "LN": "İspanya",
                              "ESD": "2026-12-11T23:00:00+03:00",
                              "MA": [{"MTID": 1, "MS": 1, "OCA": [{"N": 1, "O": 2.40}, {"N": 2, "O": 3.40},
@@ -584,7 +546,7 @@ def test_report_markdown_shows_quarter_kelly_and_single_exchange_warning(tmp_pat
                         log=lambda *_: None)
     assert ctx.value_rows and ctx.value_rows[0]["kaynak_kalite"] == "tek_borsa_fiyati"
     md = G.st_rapor(ctx, done).read_text(encoding="utf-8")
-    assert "çeyrek Kelly %" in md
+    assert "Kelly" in md
     assert "Kaynak kapısı: tek borsa kaynağı" in md
     assert "⚠ tek borsa" in md
 
@@ -596,30 +558,13 @@ def _guven_maci(**kapanis):
     return m
 
 
-def test_guven_kademesi_adimi(tmp_path, monkeypatch):
-    cfg = {"pazarlar": {"MS": {"A": 0.74, "B": 0.66, "C": 0.56, "konformal_q80": 0.5},
-                        "2.5": {"A": None, "B": 0.7, "C": 0.6, "konformal_q80": 0.55},
-                        "KG": {"A": None, "B": None, "C": 0.58, "konformal_q80": 0.5}}}
-    path = tmp_path / "guven.json"
-    path.write_text(json.dumps(cfg), encoding="utf-8")
-    monkeypatch.setattr(G, "GUVEN_YOLU", path)
-    ctx = _ctx(tmp_path, [])
-    m = _guven_maci()
-    ctx.matches = [m]
-    assert "1 maç" in G.st_guven(ctx)
-    assert m.guven["MS"] == {"secim": "MS 1", "olasilik": 0.62, "kademe": "C"}
-    assert m.guven["2.5"]["kademe"] == "PAS" and m.guven["KG"]["kademe"] == "PAS"
-    m.arastirma = {"celisen": G.celisen_secimler({"celisen_secimler": ["MS 1"]}), "baglam": None}
-    G.st_guven(ctx)
-    assert m.guven["MS"]["kademe"] == "PAS" and m.guven["MS"]["neden"] == "araştırma/bağlam"
-
-
-def test_baglam_ozeti_pas_ve_onizleme():
+def test_baglam_ozeti_risk_ve_onizleme():
     m = _guven_maci()
     entry = {"baglam": {"risk": "yuksek", "faktorler": [
         {"tur": "kadro_krizi", "etkilenen": "ev", "yon": -1, "siddet": 2, "kaynak_url": "https://ornek.org/a",
          "kaynak_zamani": "2026-12-11T10:00:00+00:00"}]}}
     o = G.baglam_ozeti(entry, m)
-    assert o["pas"] and o["onizleme"]["MS 1"] < 0.62 and o["onizleme"]["kullanilan_faktor"] == 1
+    assert o["risk"] == "yuksek" and "pas" not in o
+    assert o["onizleme"]["MS 1"] < 0.62 and o["onizleme"]["kullanilan_faktor"] == 1
     assert "gecersiz" in G.baglam_ozeti({"baglam": {"risk": "felaket"}}, m)
     assert G.baglam_ozeti({}, m) is None

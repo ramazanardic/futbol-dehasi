@@ -1,5 +1,7 @@
 # İlk Motor ve piyasa karşılaştırması
 
+> **Not (17 Aralık 2026):** Kadın futbolu dışlaması dışındaki seçim kuralları (1,25 oran alt sınırı, %4/%5 eşik, 2 saat fiyat yaşı, Çifte Şans/Tek-Çift yasağı, Pas, çeyrek Kelly ve tavanlar) kaldırıldı. Bu belgede geçen kurallar geçmiş kayıttır; güncel değerler [`selection_policy.py`](../src/quantfoot/markets/selection_policy.py) dosyasındadır (şu an nötr).
+
 Günlük tarama için `python scripts/gunun_maclari.py --git-yok --tarih 2026-12-14` çalıştırılır. Tarihi güncel bültene göre değiştirin. Geçmiş bülteni yeniden oynatırken ilgili tarihe ait fiyat dosyasını ve karar saatini kullanın. Mevcut saatten önce başlamış maçlar atlanır.
 
 ## Eşleştirme

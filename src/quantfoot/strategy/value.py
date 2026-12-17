@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -12,6 +13,7 @@ from quantfoot.markets.halves_btts import compute_halves_btts, half_model_params
 from quantfoot.markets.pricing import expected_ah_ev, price_all_markets
 from quantfoot.markets.tail_goals import matrix_over_probability
 from quantfoot.strategy.kelly import baker_mchale_kelly_fraction, kelly_fraction
+from quantfoot.markets.selection_policy import KELLY_KATSAYI, MIN_EDGE, MIN_ODDS
 from quantfoot.strategy.bahis_miktari import SECIM_TAVAN
 
 
@@ -43,10 +45,10 @@ def bayesian_log_odds_blend(
 def evaluate_1x2_value(
     fair_probs: np.ndarray | list[float],
     offered_odds: np.ndarray | list[float],
-    min_ev: float = 0.015,
-    min_odds: float = 1.25,
-    max_odds: float = 3.50,
-    kelly_mult: float = 0.25,
+    min_ev: float = MIN_EDGE,
+    min_odds: float = MIN_ODDS,
+    max_odds: float = math.inf,
+    kelly_mult: float = KELLY_KATSAYI,
     max_stake: float = SECIM_TAVAN,
 ) -> BetOpportunity | None:
     """Pick the single highest-+EV 1X2 side passing odds bounds (avoiding longshot bias)."""
@@ -124,10 +126,10 @@ def evaluate_multimarket_value(
     offered_btts: list[float] | None = None,
     offered_alt_ou: list[tuple[float, list[float]]] | None = None,
     devig_method: DevigMethod = "power",
-    min_ev: float = 0.02,
-    min_odds: float = 1.25,
-    max_odds: float = 3.50,
-    kelly_mult: float = 0.25,
+    min_ev: float = MIN_EDGE,
+    min_odds: float = MIN_ODDS,
+    max_odds: float = math.inf,
+    kelly_mult: float = KELLY_KATSAYI,
     max_stake: float = SECIM_TAVAN,
     fundamental_1x2_override: np.ndarray | None = None,
 ) -> list[BetOpportunity]:
@@ -312,10 +314,10 @@ def evaluate_halves_btts_value(
     offered_1h_btts: list[float] | None = None,
     offered_2h_btts: list[float] | None = None,
     offered_both_halves: list[float] | None = None,
-    min_ev: float = 0.02,
-    min_odds: float = 1.25,
-    max_odds: float = 15.0,
-    kelly_mult: float = 0.25,
+    min_ev: float = MIN_EDGE,
+    min_odds: float = MIN_ODDS,
+    max_odds: float = math.inf,
+    kelly_mult: float = KELLY_KATSAYI,
     max_stake: float = SECIM_TAVAN,
     prob_std: float = 0.015,
 ) -> list[BetOpportunity]:

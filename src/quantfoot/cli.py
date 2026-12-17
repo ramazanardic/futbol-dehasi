@@ -45,6 +45,7 @@ from quantfoot.strategy.kelly import (
     optimize_correlated_kelly,
 )
 from quantfoot.strategy.value import bayesian_log_odds_blend, evaluate_1x2_value, evaluate_multimarket_value
+from quantfoot.markets.selection_policy import KELLY_KATSAYI, MIN_EDGE, MIN_ODDS
 from quantfoot.strategy.bahis_miktari import GUN_TAVAN, SECIM_TAVAN
 
 
@@ -96,8 +97,8 @@ def _cmd_backtest(args: argparse.Namespace) -> None:
     )
     pin = run_pinnacle_soft_backtest(
         devig_method=args.devig,
-        min_ev=max(args.min_ev, 0.025),
-        max_odds=max(args.max_odds, 4.0),
+        min_ev=args.min_ev,
+        max_odds=args.max_odds,
         kelly_mult=args.kelly_mult,
     )
 
@@ -451,7 +452,7 @@ def _score_live_fixture(
             (f"Under {fx.ou_line}", float(p_ou_post[1]), fx.ou_odds[1]),
         ):
             ev = (1.0 - p_push) * (p_val * o_val - 1.0)  # a push refunds the stake
-            if 1.25 <= o_val <= args.max_odds and ev >= args.min_ev:
+            if MIN_ODDS <= o_val <= args.max_odds and ev >= args.min_ev:
                 p_kelly = max(0.0, min(1.0, (ev + 1.0) / o_val))
                 match_opps.append((f"O/U {fx.ou_line}", label, p_kelly, o_val, float(ev), ou_std * (1.0 - p_push), False))
 
@@ -461,7 +462,7 @@ def _score_live_fixture(
             (0, True, f"Home AH ({fx.ah_line:+.2f})", fx.ah_odds[0]),
             (1, False, f"Away AH ({-fx.ah_line:+.2f})", fx.ah_odds[1]),
         ):
-            if 1.25 <= o_val <= args.max_odds:
+            if MIN_ODDS <= o_val <= args.max_odds:
                 ev_mkt = float(p_mkt_ah[idx_side] * o_val - 1.0)
                 ev_fund = expected_ah_ev(mat, fx.ah_line, o_val, is_home=is_home)
                 ev = (1.0 - args.fund_weight) * ev_mkt + args.fund_weight * ev_fund
@@ -889,9 +890,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_bt = sub.add_parser("backtest", help="Run zero-leakage walk-forward backtest and generate charts")
     p_bt.add_argument("--leagues", nargs="+", default=None, help="League codes (e.g. E0 SP1 D1 I1 F1 T1)")
     p_bt.add_argument("--devig", choices=["power", "shin", "odds_ratio", "multiplicative"], default="power")
-    p_bt.add_argument("--min-ev", type=float, default=0.015)
-    p_bt.add_argument("--max-odds", type=float, default=3.50)
-    p_bt.add_argument("--kelly-mult", type=float, default=0.25)
+    p_bt.add_argument("--min-ev", type=float, default=MIN_EDGE)
+    p_bt.add_argument("--max-odds", type=float, default=math.inf)
+    p_bt.add_argument("--kelly-mult", type=float, default=KELLY_KATSAYI)
     p_bt.add_argument("--report-dir", default="reports")
     p_bt.set_defaults(func=_cmd_backtest)
 
@@ -905,16 +906,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_an.add_argument("--ah", nargs=3, type=float, default=None, metavar=("LINE", "HOME", "AWAY"), help="Home AH line and odds")
     p_an.add_argument("--devig", choices=["power", "shin", "odds_ratio", "multiplicative"], default="power")
     p_an.add_argument("--fund-weight", type=float, default=0.0, help="Bayesian fundamental log-odds weight when sharp odds given")
-    p_an.add_argument("--min-ev", type=float, default=0.02)
-    p_an.add_argument("--max-odds", type=float, default=3.50)
-    p_an.add_argument("--kelly-mult", type=float, default=0.25)
+    p_an.add_argument("--min-ev", type=float, default=MIN_EDGE)
+    p_an.add_argument("--max-odds", type=float, default=math.inf)
+    p_an.add_argument("--kelly-mult", type=float, default=KELLY_KATSAYI)
     p_an.add_argument("--bankroll", type=float, default=1000.0)
     p_an.add_argument("--no-sync", action="store_true", help="Skip live ESPN 2026-27 result sync")
     p_an.set_defaults(func=_cmd_analyze)
 
     p_pf = sub.add_parser("portfolio", help="Optimize simultaneous correlated Kelly stakes from JSON")
     p_pf.add_argument("--bets-json", required=True, help="Path to JSON file with bets and correlation_matrix")
-    p_pf.add_argument("--kelly-mult", type=float, default=0.25)
+    p_pf.add_argument("--kelly-mult", type=float, default=KELLY_KATSAYI)
     p_pf.add_argument("--max-stake", type=float, default=SECIM_TAVAN)
     p_pf.add_argument("--max-total", type=float, default=GUN_TAVAN)
     p_pf.add_argument("--bankroll", type=float, default=1000.0)
@@ -926,9 +927,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_sl.add_argument("--no-sync", action="store_true", help="Skip live ESPN 2026-27 club result sync")
     p_sl.add_argument("--devig", choices=["power", "shin", "odds_ratio", "multiplicative"], default="power")
     p_sl.add_argument("--fund-weight", type=float, default=0.25, help="Bayesian fundamental log-odds weight [0..1]")
-    p_sl.add_argument("--min-ev", type=float, default=0.02)
-    p_sl.add_argument("--max-odds", type=float, default=3.50)
-    p_sl.add_argument("--kelly-mult", type=float, default=0.25)
+    p_sl.add_argument("--min-ev", type=float, default=MIN_EDGE)
+    p_sl.add_argument("--max-odds", type=float, default=math.inf)
+    p_sl.add_argument("--kelly-mult", type=float, default=KELLY_KATSAYI)
     p_sl.add_argument("--bankroll", type=float, default=1000.0)
     p_sl.set_defaults(func=_cmd_slate)
 

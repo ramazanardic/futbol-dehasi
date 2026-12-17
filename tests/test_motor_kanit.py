@@ -52,7 +52,8 @@ def test_forward_filters_and_deduplicates():
     )
     newer = dict(sample, kiyas_utc="2026-12-12T16:04:00Z", kayit_utc="2026-12-12T16:04:00Z", motor_p={"MS 1": 0.2, "MS X": 0.6, "MS 2": 0.2})
     df = mk.forward([newer, sample, sample], [result]).set_index("yontem")
-    assert df.loc["motor", "getiri"] == 2 and df.loc["düşük oran", "getiri"] == -1
+    # Oran alt sınırı yok (kural dosyası nötr): 1,24'lük MS 1 de seçilebilir.
+    assert df.loc["motor", "getiri"] == -1 and df.loc["düşük oran", "getiri"] == -1
     assert df.n.sum() == 2
     for fields in [
         dict(fiyat_eski=True),
@@ -60,7 +61,6 @@ def test_forward_filters_and_deduplicates():
         dict(kayit_utc="2026-12-12T16:01:00Z"),
         dict(women=True),
         dict(kayit_utc=result["kickoff_utc"]),
-        dict(model_fiyat_utc="2026-12-12T09:00:00Z"),
         dict(motor_p={}),
     ]:
         assert mk.forward([dict(sample, **fields)], [result]).empty
@@ -138,7 +138,7 @@ def test_detailed_metrics_and_af_bands():
         )
     )
     bands = mk.evaluate_odds_bands(df_odds)
-    assert set(bands["oran_grubu"]) == {"A (1.25-1.49)", "F (3.00+)"}
+    assert set(bands["oran_grubu"]) == {f"A ({mk.MIN_ODDS:.2f}-1.49)", "F (3.00+)"}
 
 
 def test_live_evidence_uses_verified_results_and_market_specific_closing_time(tmp_path, monkeypatch):

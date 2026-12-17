@@ -63,10 +63,9 @@ def test_records_once_within_horizon_and_merges_sources(tmp_path):
     out = S.kaydet(led, refs, T0 + dt.timedelta(hours=1), None)
     assert out == {"yeni_tahmin": 0, "fiyat": 0, "secim": 0, "nesine_oran": 0, "nesine_yari": 0, "kor_pazar": 0}
     # Ertesi gün 08:00'de, başlamasına 11 saat kalan maç kaydedilir.
-    assert S.kaydet(led, refs, T0 + dt.timedelta(hours=24), None)["yeni_tahmin"] == 0
-    refreshed = _refs({**far, "fetched_utc": (T0 + dt.timedelta(hours=24)).isoformat()})
-    out = S.kaydet(led, refreshed, T0 + dt.timedelta(hours=24), None)
-    assert out["yeni_tahmin"] == 1 and len(led.read("tahminler")) == 2
+    # Fiyat yaşı sınırı yok (kural dosyası nötr): dünkü fiyatla da kaydedilir.
+    assert S.kaydet(led, refs, T0 + dt.timedelta(hours=24), None)["yeni_tahmin"] == 1
+    assert len(led.read("tahminler")) == 2
 
 
 def test_ledger_is_append_only_and_price_changes_add_rows(tmp_path):
@@ -282,7 +281,8 @@ def test_closing_rows_follow_the_freshest_source(tmp_path):
     S.kaydet(led, _refs(pin, fresh), T0 + dt.timedelta(hours=8, minutes=31), None)
     last = led.read("fiyatlar")[-1]
     assert last["kaynak"] == "Smarkets (borsa)" and last["x12"] == [1.95, 3.70, 4.20]
-    assert last["ou25"] is None and last["ou25_fetched_utc"] is None
+    # Yaş sınırı yok (kural dosyası nötr): 2,5 fiyatı yoksa sabahki Pinnacle 2,5'i kendi zamanıyla taşınır.
+    assert last["ou25"] == list(pin["ou"][1]) and last["ou25_fetched_utc"] is not None
     [t] = led.read("tahminler")
     assert t["kaynak"] == "Pinnacle (TheOddsAPI)"  # tahmin günlük akıştaki gibi Pinnacle önce
 
@@ -531,10 +531,11 @@ def test_alias_preserves_result_and_distinct_picks(tmp_path):
     assert len(led.read_canonical("tahminler")[0]) == 2
 
 
-def test_prices_expiring_during_run_cannot_seed_prediction(tmp_path):
+def test_slow_run_still_records_without_age_limit(tmp_path):
+    # Yaş sınırı yok (kural dosyası nötr): çalışma sırasında yaşlanan fiyat kaydı engellemez.
     led = IK.Ledger(tmp_path)
     S.kaydet(led, _refs(_ref()), T0, _bulten(), clock=lambda: T0 + dt.timedelta(hours=2))
-    assert all(not led.read(k) for k in ["tahminler", "secimler", "nesine", "kor_pazar", "fiyatlar"])
+    assert led.read("tahminler") and led.read("fiyatlar")
 
 
 def test_secondary_only_unambiguous_regulation_and_correct_squad():
@@ -681,16 +682,15 @@ def test_bulletin_replay_uses_injected_clock_not_wall_clock(tmp_path, monkeypatc
         assert row["kiyas_utc"] == row["kayit_utc"] == IK.iso(expected)
 
 
-def test_closing_rejects_stale_ms_and_keeps_fresh_market_separately():
+def test_closing_takes_latest_ms_and_total_separately():
     fresh = {"id": "a", "kayit_utc": "2026-12-12T16:30:00+00:00",
              "fetched_utc": "2026-12-12T14:30:00+00:00", "x12": [2.0, 3.5, 4.0]}
     stale = {"id": "a", "kayit_utc": "2026-12-12T16:59:00+00:00",
              "fetched_utc": "2026-12-12T14:58:59+00:00", "x12": [2.1, 3.5, 3.8],
              "ou25_fetched_utc": "2026-12-12T16:58:00+00:00", "ou25": [1.85, 2.05]}
     closed = IK.closing_prices([fresh, stale], {"a": KO})["a"]
-    assert closed["x12"] == fresh["x12"]
+    assert closed["x12"] == stale["x12"]  # yaş sınırı yok: son kayıt kapanıştır
     assert closed["ou25"] == stale["ou25"]
-    assert "x12" not in IK.closing_prices([stale], {"a": KO})["a"]
 
 
 def test_closing_keeps_separate_recording_times_for_ms_and_total():

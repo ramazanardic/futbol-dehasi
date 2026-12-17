@@ -47,10 +47,12 @@ def test_unknown_league_never_excluded_and_value_plus_alert_counted_once():
     assert LK.ozet(both)[0]["secim"] == 3
 
 
-def test_json_roundtrip_and_value_bets_filter(tmp_path):
+def test_json_roundtrip_and_value_bets_filter(tmp_path, monkeypatch):
     rows = LK.ozet(_picks("Kötü", 80, -0.05))
     path = tmp_path / "lig_karnesi.json"
     path.write_text(LK.karne_json(rows), encoding="utf-8")
+    assert LK.dislanan_ligler(path) == set()  # LIG_DISLAMA kapalı: karne yazılır ama lig dışlanmaz
+    monkeypatch.setattr("quantfoot.markets.selection_policy.LIG_DISLAMA", True)
     assert LK.dislanan_ligler(path) == {"Kötü"}
     assert LK.dislanan_ligler(tmp_path / "yok.json") == set()
     payload = {"sg": {"EA": [{"TYPE": 1, "C": 1, "HN": "Galatasaray", "AN": "Fenerbahçe", "LN": "Kötü",

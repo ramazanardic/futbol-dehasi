@@ -126,7 +126,13 @@ def render(rows: Sequence[Mapping[str, Any]], min_n: int = MIN_N) -> str:
 
 
 def dislanan_ligler(path: Path | str = KARNE_PATH) -> set[str]:
-    """Son karnedeki dışlanan ligler. Dosya yoksa ya da bozuksa boş küme (hiçbir lig dışlanmaz)."""
+    """Son karnedeki dışlanan ligler; ``selection_policy.LIG_DISLAMA`` kapalıysa (şu an) boş küme.
+
+    Dosya yoksa ya da bozuksa da boş küme (hiçbir lig dışlanmaz)."""
+    from quantfoot.markets.selection_policy import LIG_DISLAMA
+
+    if not LIG_DISLAMA:
+        return set()
     try:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         return {str(x) for x in data.get("dislanan") or []}

@@ -70,13 +70,16 @@ def test_default_engine_raises_btts_above_raw_grid():
     assert cal["KG Var"][0] > raw["KG Var"][0]
 
 
-def test_picks_need_real_odds_of_at_least_130_and_skip_double_chance():
+def test_picks_need_real_odds_and_policy_is_neutral():
     probs = predict_from_odds((2.1, 3.4, 3.6), (1.95, 1.9))
     probs = {**probs, "Çifte Şans 1X": 0.73}
-    out = select_picks(probs, {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.35, "KG Var": 1.70, "Yok": 3.0})
-    assert out["en_guvenli"].market == "KG Var"
-    assert [c.market for c in out["degerli"]] == ["MS 1"]
-    assert select_picks(probs, {"1.5 Üst": 1.20})["en_guvenli"] is None
+    offered = {"1.5 Üst": 1.20, "Çifte Şans 1X": 1.45, "MS 1": 2.35, "KG Var": 1.70, "Yok": 3.0}
+    out = select_picks(probs, offered)
+    # Kural dosyası nötr: oran alt sınırı ve Çifte Şans yasağı yok; fiyatı olmayan pazar ("Yok") yine seçilmez.
+    assert out["en_guvenli"].market == "1.5 Üst"
+    assert {c.market for c in out["degerli"]} >= {"MS 1", "Çifte Şans 1X"}
+    assert all(c.edge >= 0 for c in out["degerli"])
+    assert select_picks(probs, offered, min_odds=1.30)["en_guvenli"].market == "Çifte Şans 1X"
 
 
 def test_predict_from_odds_requires_valid_price():
@@ -169,9 +172,9 @@ def test_pick_ranks_and_filters_before_display_rounding():
     p = {"MS 1": 0.51998, "MS X": 0.51999}
     picks = select_picks(p, {"MS 1": 2.0, "MS X": 2.0})
     assert picks["en_guvenli"].market == "MS X"
-    assert picks["degerli"] == []
+    assert select_picks(p, {"MS 1": 2.0, "MS X": 2.0}, min_edge=0.04)["degerli"] == []
     p = {"MS 1": 0.74999}
-    picks = select_picks(p, {"MS 1": 2.0})
+    picks = select_picks(p, {"MS 1": 2.0}, max_edge=0.5)
     assert [x.market for x in picks["degerli"]] == ["MS 1"]
 
 def test_selection_threshold_depends_on_market_not_engine():
@@ -181,27 +184,24 @@ def test_selection_threshold_depends_on_market_not_engine():
              "2Y 1": 0.8, "Ev İY 1.5 Alt": 0.8, "İki Yarıda KG Var": 0.8,
              "İY/MS 1/1": 0.8, "1X": 0.8}
     near = {market: 1.30 for market in probs}  # %4 avantaj
-    value = select_picks(probs, near)["degerli"]
-    assert {pick.market for pick in value} == {"2.5 Üst", "Korner 9.5 Üst"}
-
-    above = {market: 1.32 for market in probs}  # %5,6 avantaj
-    value = select_picks(probs, above)["degerli"]
-    assert {pick.market for pick in value} == set(probs) - {"1X"}
+    # Kural dosyası nötr: tam maç ve devre pazarları için aynı (sıfır) eşik, pazar yasağı yok.
+    assert {pick.market for pick in select_picks(probs, near)["degerli"]} == set(probs)
+    assert {pick.market for pick in select_picks(probs, near, min_edge=0.05)["degerli"]} == set()
 
 
-def test_shared_selector_keeps_common_limits():
+def test_shared_selector_takes_explicit_limits():
     from quantfoot.models.kapanis_motoru import select_picks
 
-    assert not select_picks({"MS 1": .90}, {"MS 1": 1.24})["degerli"]
-    assert not select_picks({"MS 1": .75}, {"MS 1": 2.0}, max_edge=.9)["degerli"]
-    assert not select_picks({"İY 1": .8}, {"İY 1": 1.3}, min_edge=0)["degerli"]
+    assert select_picks({"MS 1": .90}, {"MS 1": 1.24})["degerli"]
+    assert not select_picks({"MS 1": .90}, {"MS 1": 1.24}, min_odds=1.25)["degerli"]
+    assert not select_picks({"MS 1": .75}, {"MS 1": 2.0}, max_edge=.4)["degerli"]
     assert not select_picks({"Kart 4.5 Üst": .8}, {})["degerli"]
 
 
 @pytest.mark.parametrize("label", ["İY 1X", "İY 12", "2Y X2", "Toplam Gol Tek", "Double Chance 1X", "Odd/Even Odd"])
-def test_forbidden_market_alias_does_not_become_a_pick(label):
+def test_double_chance_and_parity_are_no_longer_banned(label):
     out = select_picks({label: 0.7, "İY/MS 1/2": 0.6}, {label: 1.6, "İY/MS 1/2": 1.8})
-    assert [pick.market for pick in out["degerli"]] == ["İY/MS 1/2"]
+    assert {pick.market for pick in out["degerli"]} == {label, "İY/MS 1/2"}
 
 
 @pytest.mark.parametrize(("x12", "ou"), [([1.01, 1.01, 1.01], None),

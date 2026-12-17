@@ -121,7 +121,9 @@ def test_baker_mchale_shrinks_before_capping():
     from quantfoot.strategy.kelly import baker_mchale_kelly_fraction
 
     # Uncapped quarter-Kelly 0.0833 shrunk by ~0.94 is still above the 2% cap.
-    assert baker_mchale_kelly_fraction(0.6, 2.5, prob_std=0.05) == pytest.approx(0.02)
+    assert baker_mchale_kelly_fraction(0.6, 2.5, prob_std=0.05, max_stake=0.02) == pytest.approx(0.02)
+    # Policy default has no cap.
+    assert baker_mchale_kelly_fraction(0.6, 2.5, prob_std=0.05) > 0.02
     # Below the cap the shrinkage still applies.
     small = baker_mchale_kelly_fraction(0.52, 2.0, prob_std=0.05, max_stake=1.0)
     assert 0.0 < small < 0.25 * (0.52 * 2.0 - 1.0) / 1.0

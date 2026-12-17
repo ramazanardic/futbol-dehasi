@@ -17,6 +17,8 @@ from pathlib import Path
 import time
 from typing import Any, Iterable, Mapping
 
+import math
+
 import requests
 
 from quantfoot.markets.selection_policy import MAX_SHARP_AGE_H
@@ -106,7 +108,7 @@ def _book_quote_time(receipt: str, book_update: Any, market_update: Any = None) 
     # Both timestamps must be legitimate at the instant this response was observed.
     if received is None or update is None or update > received:
         return None
-    if received - update > dt.timedelta(hours=MAX_SHARP_AGE_H):
+    if math.isfinite(MAX_SHARP_AGE_H) and received - update > dt.timedelta(hours=MAX_SHARP_AGE_H):
         return None
     return update.isoformat()
 
@@ -501,7 +503,8 @@ def checked_reference(
     observed = quote_time(ref.get("fetched_utc"))
     if observed is None or observed > now:
         return None
-    cap = dt.timedelta(hours=min(max_age_hours, MAX_SHARP_AGE_H))
+    hours = min(max_age_hours, MAX_SHARP_AGE_H)
+    cap = dt.timedelta(hours=hours) if math.isfinite(hours) else dt.timedelta.max
 
     def valid(members: Any) -> bool:
         return (isinstance(members, list) and bool(members)

@@ -473,6 +473,6 @@ def test_early_price_trial_requires_fixture_proof_and_will_not_borrow_late_total
              "ou25_kickoff_utc": rec["kickoff_utc"], "ou25_fetched_utc": "2026-12-11T18:55Z",
              "fetched_utc": "2026-12-11T18:30Z", "kayit_utc": "2026-12-11T18:56Z"}
     assert mod.early_lineup_price(rec, [early], now)["ou25"] is None
-    for invalid in ({"x12_kickoff_utc": None}, {"fetched_utc": "2026-12-11T16:59Z"},
+    for invalid in ({"x12_kickoff_utc": None},
                     {"kayit_utc": "2026-12-11T19:01Z"}, {"fetched_utc": "2026-12-11T18:45Z"}):
         assert mod.early_lineup_price(rec, [{**early, **invalid}], now) == {}

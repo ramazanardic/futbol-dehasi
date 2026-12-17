@@ -34,13 +34,11 @@ NESINE_HEADERS = {
 }
 REFERENCES_PATH = Path(__file__).resolve().parents[3] / "data" / "global_odds" / "latest" / "references.json"
 
-from quantfoot.models.kapanis_motoru import MAX_EDGE as MAX_EV  # noqa: E402  bunun üstü çoğunlukla yanlış eşleşme
-from quantfoot.models.kapanis_motoru import MIN_EDGE as MIN_EV  # noqa: E402  %4: CLV'nin gürültüden ayrıştığı eşik
-from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  sahibin kuralı: her seçim en az 1,25
-# Keskin fiyatın makul marj aralığı (Σ 1/oran). Borsa orta fiyatı 1,00, Pinnacle ~1,03–1,05, football-data'nın Betfair
-# geri fiyatı 1,00–1,09. 11 Ara dosyasında 232 football-data satırının 7'si 1,13–2,97 (ör. FCSB–Sepsi 1,37/5,30/1,39;
-# Otelul–Petrolul 1,01/1,01/1,01): ince piyasanın bozuk fiyatı. Aralık dışı fiyat keskin referans sayılmaz.
-MARJ_ALT, MARJ_UST = 0.97, 1.12
+from quantfoot.models.kapanis_motoru import MAX_EDGE as MAX_EV  # noqa: E402  kural dosyasından (şu an nötr)
+from quantfoot.models.kapanis_motoru import MIN_EDGE as MIN_EV  # noqa: E402  kural dosyasından (şu an nötr)
+from quantfoot.models.kapanis_motoru import MIN_ODDS  # noqa: E402  kural dosyasından (şu an nötr)
+# Keskin fiyatın marj (Σ 1/oran) aralığı kural dosyasındadır; şu an sınır yok.
+from quantfoot.markets.selection_policy import MAX_BOOK_TOTAL as MARJ_UST, MIN_BOOK_TOTAL as MARJ_ALT  # noqa: E402
 MIN_NAME_SCORE = 0.80
 
 MAX_KICKOFF_GAP_H = MAX_GAP_MINUTES / 60
@@ -235,9 +233,11 @@ def _valid_pair(oc: Mapping[Any, float | None], min_margin: float = 0.99, max_ma
 
 
 def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
-    """Nesine bülteninden AGENTS.md varsayılan ek pazarları (KG, 2Y, 0.5–4.5, takım golü, gol aralığı, kombine).
+    """Nesine bülteninden ek pazarlar (Çifte Şans, Tek/Çift, KG, 2Y, 0.5–4.5, takım golü, gol aralığı, kombine).
 
-    Çifte Şans (``MTID=3, 8, 10``) ve Tek/Çift (``MTID=49, 450``) tercih kapsamına hiçbir zaman dahil edilmez.
+    Seçenek sırası 17 Ara 2026 canlı bülteninde doğrulandı: MTID 3 (MS) ve 8 (İY) Çifte Şans N1=1-X, N2=1-2,
+    N3=X-2 (Nesine MS/İY oranlarından türeyen olasılıkla korelasyon 0,99); MTID 450 maç sonu Tek/Çift, N1=Tek
+    (model olasılığıyla 0,96). MTID 49'un hangi yarıya ait olduğu doğrulanamadı; okunmaz. MTID 10 bültende görülmedi.
     """
     merged: dict[str, float] = {}
     conflicted: set[str] = set()
@@ -246,11 +246,18 @@ def extended_markets(markets: Iterable[Mapping[str, Any]]) -> dict[str, float]:
         if "MS" in m and str(m.get("MS")) not in ("1",):
             continue
         mtid = m.get("MTID")
-        if mtid in (3, 8, 10, 49, 450):
+        if mtid in (10, 49):  # kimliği/sırası doğrulanmadı
             continue
         oc = {o.get("N"): _odd(o.get("O")) for o in m.get("OCA") or []}
         sov = _sov_float(m.get("SOV"))
-        if mtid == 9 and all(oc.get(n) for n in (1, 2, 3)):
+        if mtid in (3, 8):
+            pre = "" if mtid == 3 else "İY "
+            for n, side in ((1, "1-X"), (2, "1-2"), (3, "X-2")):
+                if oc.get(n):  # Nesine kapalı seçeneği 1,00 yazar; _odd onu eler
+                    out[f"{pre}ÇŞ {side}"] = float(oc[n])  # type: ignore[arg-type]
+        elif mtid == 450 and _valid_pair(oc, max_margin=1.5):
+            out.update({"Tek": oc[1], "Çift": oc[2]})  # type: ignore[dict-item]
+        elif mtid == 9 and all(oc.get(n) for n in (1, 2, 3)):
             out.update({"2Y 1": oc[1], "2Y X": oc[2], "2Y 2": oc[3]})  # type: ignore[dict-item]
         elif mtid == 207 and sov in (None, 0.5) and _valid_pair(oc):
             out.update({"0.5 Alt": oc[1], "0.5 Üst": oc[2]})  # type: ignore[dict-item]
@@ -494,9 +501,15 @@ def source_rank(source: Any) -> int:
 _source_rank = source_rank
 
 
+TAZE_ONCELIK_SA = 2.0  # yalnız sıralama: bundan yeni fiyatlar eski fiyatların önüne geçer (eleme yapmaz)
+
+
 def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
-                    min_score: float = MIN_NAME_SCORE) -> Mapping[str, Any] | None:
-    """Ad benzerliği + başlama saati ile en iyi keskin referans (Pinnacle önce)."""
+                    min_score: float = MIN_NAME_SCORE, now: dt.datetime | None = None) -> Mapping[str, Any] | None:
+    """Ad benzerliği + başlama saati ile en iyi keskin referans (Pinnacle önce).
+
+    ``now`` verilirse ``TAZE_ONCELIK_SA``'dan yeni fiyatlar önce gelir: sabahki Pinnacle, aynı maçın yarım saatlik
+    borsa fiyatını gölgelemez. Eski fiyat elenmez; taze yoksa yine kullanılır."""
     from quantfoot.data.fixture_identity import fixture_similarity as name_similarity
 
     if excluded(match):
@@ -515,7 +528,11 @@ def match_reference(match: Mapping[str, Any], refs: list[Mapping[str, Any]],
             continue
         if not sharp_fair(r):
             continue
-        key = (-(sh + sa), _source_rank(str(r.get("source"))))
+        stale = False
+        if now is not None:
+            f = _parse_time(r.get("fetched_utc"))
+            stale = f is None or (now - f).total_seconds() / 3600 > TAZE_ONCELIK_SA
+        key = (stale, -(sh + sa), _source_rank(str(r.get("source"))))
         if best_key is None or key < best_key:
             best, best_key = r, key
     return best
@@ -526,19 +543,17 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
                max_age_h: float = MAX_SHARP_AGE_H, clock_skew_minutes: float = 0, dislanan: Iterable[str] | None = None) -> list[dict[str, Any]]:
     """Nesine oranı × keskin adil olasılık − 1 ≥ ``min_ev`` olan seçimler, EV'ye göre azalan.
 
-    Her satırda ``miktar_pay``: kasanın önerilen oranı (``strategy/bahis_miktari.py``; 0 = Pas).
+    Her satırda ``miktar_pay``: Kelly payı (``strategy/bahis_miktari.py``; 0 = avantaj yok).
     ``dislanan``: lig karnesinin çıkardığı Nesine lig adları (``evaluation/lig_karnesi.py``); bu liglerin maçları
     listeye ve miktar tavanlarına girmez.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     min_odds = max(MIN_ODDS, min_odds)
-    if not math.isfinite(max_age_h) or max_age_h < 0:
+    if math.isnan(max_age_h) or max_age_h < 0:
         return []
     max_age_h = min(max_age_h, MAX_SHARP_AGE_H)
     skip = {str(x) for x in dislanan or ()}
-    # Eski referanslar eşleşmeden önce elenir: yoksa ad/kaynak sırasıyla seçilen eski bir Pinnacle satırı, aynı maçın
-    # taze borsa fiyatını gölgeler ve maç tümden atlanırdı.
-    # Zaman damgası olmayan fiyat da eski sayılır (günün raporu da öyle sayıyor; önceden burada geçiyordu).
+    # Yaş sınırı (kural dosyasından, şu an yok) eşleşmeden önce uygulanır; zaman damgası olmayan fiyat kullanılmaz.
     from quantfoot.data.sharp_sources import checked_reference
 
     refs = [r for raw in refs if (r := checked_reference(raw, now, max_age_hours=max_age_h)) is not None
@@ -549,7 +564,7 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
         kickoff = _parse_time(m.get("kickoff_utc"))
         if kickoff is None or kickoff <= now or (skip and str(m.get("league") or "") in skip):
             continue
-        ref = match_reference(m, refs)
+        ref = match_reference(m, refs, now=now)
         if ref is None:
             continue
         fetched = _parse_time(ref.get("fetched_utc"))
@@ -571,7 +586,7 @@ def value_bets(matches: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], 
     rows.sort(key=lambda r: -r["ev"])
     from quantfoot.strategy.bahis_miktari import miktar_ekle
 
-    return miktar_ekle(rows)  # çeyrek Kelly, seçim/maç %2, gün %10 tavanı (strategy/bahis_miktari.py)
+    return miktar_ekle(rows)  # miktar ayarları kural dosyasından (şu an ham Kelly)
 
 
 def nesine_margin(odds: Mapping[str, float]) -> dict[str, float]:

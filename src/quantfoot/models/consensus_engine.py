@@ -8,12 +8,12 @@ from typing import Sequence
 
 import numpy as np
 
-from quantfoot.markets.selection_policy import MAX_EDGE, MIN_EDGE, MIN_ODDS, value_threshold
+from quantfoot.markets.selection_policy import (KELLY_KATSAYI, MAX_EDGE, MIN_EDGE, MIN_ODDS, SECIM_TAVAN,
+                                                disallowed_market, value_threshold)
 
 EPS = 1e-9
 SOURCE_WEIGHTS = {"pinnacle": 1.0, "betfair": 0.7, "smarkets": 0.55, "matchbook": 0.5, "polymarket": 0.4}
 _EXCHANGES = frozenset(SOURCE_WEIGHTS) - {"pinnacle"}
-_DISALLOWED = ("çifte şans", "cifte sans", "tek/çift", "tek/cift")
 
 
 def _provider(source: str) -> str | None:
@@ -96,8 +96,8 @@ def liquidity_weighted_consensus(
     methods = {"shin": shin_devig, "odds_ratio": odds_ratio_devig}
     if not quotes or method not in methods:
         raise ValueError("Need quotes and a recognized de-vig method")
-    if not all(math.isfinite(x) and x >= 0 for x in (max_age_hours, max_overround, max_exchange_spread)):
-        raise ValueError("Price thresholds must be finite and non-negative")
+    if not all(not math.isnan(x) and x >= 0 for x in (max_age_hours, max_overround, max_exchange_spread)):
+        raise ValueError("Price thresholds must be non-negative numbers")
     if len({len(q.odds) for q in quotes}) != 1 or len(quotes[0].odds) not in (2, 3):
         raise ValueError("Quotes must describe the same two- or three-way market")
     valid = {}
@@ -207,16 +207,18 @@ class WalkForwardLogPool:
                 self._weight = 0.0
 
 
-def quarter_kelly_stake(market: str, fair_prob: float, book_odds: float, *, fraction: float = 0.25,
-                       max_stake: float = 0.02, correlated_bets_same_slate: int = 0,
+def quarter_kelly_stake(market: str, fair_prob: float, book_odds: float, *, fraction: float = KELLY_KATSAYI,
+                       max_stake: float = SECIM_TAVAN, correlated_bets_same_slate: int = 0,
                        min_edge: float = MIN_EDGE, max_edge: float = MAX_EDGE) -> float:
-    """Simulated stake fraction, not an order or an estimate of actual correlation."""
-    low = market.casefold().strip()
-    if low.replace(" ", "") in {"1x", "x2", "12"} or any(tok in low for tok in _DISALLOWED):
+    """Simulated stake fraction, not an order or an estimate of actual correlation.
+
+    Defaults come from ``selection_policy`` (currently full Kelly, no cap)."""
+    if disallowed_market(market):
         return 0.0
-    if not all(math.isfinite(x) for x in (fair_prob, book_odds, fraction, max_stake, min_edge, max_edge)):
+    if not all(math.isfinite(x) for x in (fair_prob, book_odds, fraction, min_edge)) or math.isnan(max_stake) \
+            or math.isnan(max_edge):
         return 0.0
-    if book_odds < MIN_ODDS or not 0 < fair_prob < 1 or not 0 <= fraction <= 1 or not 0 <= max_stake <= 1:
+    if book_odds <= 1 or book_odds < MIN_ODDS or not 0 < fair_prob < 1 or not 0 <= fraction <= 1 or max_stake < 0:
         return 0.0
     edge = fair_prob * book_odds - 1
     if not value_threshold(market, minimum=min_edge) - 1e-12 <= edge < min(MAX_EDGE, max_edge):
