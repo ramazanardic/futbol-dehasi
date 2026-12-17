@@ -16,6 +16,11 @@ ikisine göre hesaplanır ve küçüğü alınır: biri eskimiş ya da ince deft
 Kaynak kalitesi ``consensus_engine`` ile etiketlenir (``keskin_taze``, ``coklu_borsa_konsensus``, ``tek_borsa_fiyati``);
 önceki keskin referans verilirse ``detect_steam_lag`` ile keskin piyasa hareketi (steam) ve Nesine gecikmesi ölçülür.
 Aynı maç ve seçim için bir kez kaydedilir. Lig karnesinin dışladığı ligler uyarılmaz. Bahis tavsiyesi değildir.
+
+İzleme etiketi: genç takım ve rezerv liglerindeki (U21, U23, Premier Lig 2, Profesyonel Gelişim Ligi) adaylar
+``izleme="genc_lig"`` ile işaretlenir, eşik değişmez. Gerekçe (``reports/research/gec_nesine.md``, 11-17 Aralık
+2026): Nesine fiyatının kapanış adil fiyatını geçtiği anların payı bu liglerde %8,2, diğer liglerde %0,23; iki zaman
+parçasında da yüksek. Örnek küçük (20 maç, 5'inde görüldü), bu yüzden kural değil, ayrı izlenecek bir etiket.
 """
 
 from __future__ import annotations
@@ -37,6 +42,7 @@ SUPHE_EV = 0.25      # üstünde "eşleşmeyi kontrol et" notu (yanlış eşleş
 PENCERE_H = 8.0      # başlamasına bundan az kalan maçlar
 EN_YAKIN_DK = 5.0    # başlamasına bundan az kalan maç uyarılmaz (oynamaya vakit yok, oran kapanıyor)
 TAZE_DK = 20.0       # keskin fiyat bundan eskiyse kullanılmaz
+GENC_LIG = re.compile(r"\bu-?(19|21|23)\b|premier lig 2|gelişim ligi|gelisim ligi|rezerv|reserve|\bii\b", re.I)
 SAAT_KAYMA_DK = 2.0  # fiyat saatinin turun saatinden bu kadar ileride olması saat farkı sayılır, fiyat atılmaz
 TSI = dt.timezone(dt.timedelta(hours=3))
 _TR = str.maketrans("çğıöşüâîûÇĞİÖŞÜ", "cgiosuaiucgiosu")
@@ -97,6 +103,11 @@ def anahtar(row: Mapping[str, Any]) -> str:
 def mac_anahtari(key: str) -> str:
     """``anahtar`` değerinden maç kimliği (gün + maç); seçim kısmı atılır."""
     return "|".join(str(key).split("|", 2)[:2])
+
+
+def genc_lig_mi(row: Mapping[str, Any]) -> bool:
+    """Genç takım ya da rezerv ligi maçı mı (lig adı ya da takım adlarından)."""
+    return any(GENC_LIG.search(str(row.get(k) or "")) for k in ("league", "home", "away"))
 
 
 def nd_norm(sel: Any) -> str:
@@ -388,6 +399,8 @@ def adaylar(bulten: list[Mapping[str, Any]], refs: list[Mapping[str, Any]], now:
             "sharp_age_h": (now - _utc(worst_ref["fetched_utc"])).total_seconds() / 3600,
             "kaynak_kalite": kalite,
         }
+        if genc_lig_mi({**b, **row}):
+            item["izleme"] = "genc_lig"
         steam = _steam_bilgisi(r, sel, fairs, odds, onceki_refs, now, include_direct=ek_pazarlar)
         if steam:
             item["steam_delta"] = steam["steam_delta"]
