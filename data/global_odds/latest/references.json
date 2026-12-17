@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-17T01:43:15+00:00",
+ "generated_utc": "2026-12-17T01:50:25+00:00",
  "full_utc": "2026-12-16T22:10:18+00:00",
  "references": [
   {
@@ -5981,39 +5981,42 @@
    "away": "Olimpia",
    "kickoff_utc": "2026-12-17T02:00:00Z",
    "x12": [
-    2.6176,
-    2.9603,
-    3.5693
+    2.6031,
+    2.9576,
+    3.6006
    ],
    "ou": [
     2.5,
     [
-     2.3678,
-     1.7311
+     2.4018,
+     1.7134
     ]
    ],
-   "fetched_utc": "2026-12-17T01:43:10+00:00",
-   "x12_spread": 0.0238,
+   "fetched_utc": "2026-12-17T01:50:11+00:00",
+   "x12_spread": 0.0237,
    "markets": {
-    "Half-time result": {
-     "HOME|Marathón": 0.3026,
-     "DRAW|Draw": 0.4551,
-     "AWAY|Olimpia": 0.2423
+    "Both teams to score": {
+     "YES|Yes": 0.5237,
+     "NO|No": 0.4763
     },
     "Over/under 0.5": {
-     "UNDER|Under 0.5 goals": 0.1084,
-     "OVER|Over 0.5 goals": 0.8916
+     "UNDER|Under 0.5 goals": 0.1059,
+     "OVER|Over 0.5 goals": 0.8941
     },
     "Over/under 1.5": {
      "UNDER|Under 1.5 goals": 0.317,
      "OVER|Over 1.5 goals": 0.683
     },
     "Over/under 3.5": {
-     "UNDER|Under 3.5 goals": 0.7811,
-     "OVER|Over 3.5 goals": 0.2189
+     "UNDER|Under 3.5 goals": 0.7868,
+     "OVER|Over 3.5 goals": 0.2132
+    },
+    "Over/under 4.5": {
+     "UNDER|Under 4.5 goals": 0.9099,
+     "OVER|Over 4.5 goals": 0.0901
     }
    },
-   "ou_spread": 0.0235
+   "ou_spread": 0.0348
   },
   {
    "source": "Smarkets (borsa)",
