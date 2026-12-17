@@ -500,15 +500,19 @@ def _run_intl_slate(args: argparse.Namespace, dates: list[str], today_utc: dt.da
         glicko.update(row["home_team"], row["away_team"], min(hg, 5.0), min(ag, 5.0), row["date"], neutral=is_neut)
         rating.update(row["home_team"], row["away_team"], hg, ag, hg, ag, 4.0, 4.0, 12.0, 12.0, row["date"], neutral=is_neut)
 
-    recent = hist[hist["date"] >= (hist["date"].max() - pd.Timedelta(days=900))].copy()
+    # Dixon-Coles and the bivariate Poisson see the whole 2020+ history; time decay does the weighting. The old fixed
+    # 900-day window with xi=0.0018 lost information: on 2024+ walk-forward 1X2 log-loss, the full history with
+    # xi=0.0012 is better by 0.0131 for Dixon-Coles [-0.0204, -0.0065] and 0.0070 for the bivariate Poisson
+    # [-0.0126, -0.0013]: scripts/milli_dc_pencere_olcumu.py.
+    recent = hist.copy()
     max_d = recent["date"].max()
     days_ago = (max_d - recent["date"]).dt.days.to_numpy(dtype=float)
 
-    dc = TimeDecayedDixonColes(xi=0.0018, l2_reg=0.15).fit(
+    dc = TimeDecayedDixonColes(xi=0.0012, l2_reg=0.15).fit(
         recent["home_team"], recent["away_team"], recent["home_score"], recent["away_score"], days_ago,
         neutral_venue=recent["is_neutral"], goal_cap=5.0,
     )
-    dibp = DiagonalBivariatePoisson(xi=0.0018, l2_reg=0.18).fit(
+    dibp = DiagonalBivariatePoisson(xi=0.0012, l2_reg=0.18).fit(
         recent["home_team"], recent["away_team"], np.minimum(recent["home_score"], 5.0), np.minimum(recent["away_score"], 5.0), days_ago,
     )
     alpha_w = weibull_alpha_table(1.06, max_n=8)
