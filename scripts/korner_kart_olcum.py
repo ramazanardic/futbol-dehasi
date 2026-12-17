@@ -29,6 +29,7 @@ TEST_FROM, VALID_FROM = "2023-07-01", "2022-07-01"
 LINES = {"Korner 8.5 Üst": lambda d: d.hc + d.ac > 8.5, "Korner 9.5 Üst": lambda d: d.hc + d.ac > 9.5,
          "Korner 10.5 Üst": lambda d: d.hc + d.ac > 10.5, "Ev Korner 4.5 Üst": lambda d: d.hc > 4.5,
          "Dep Korner 4.5 Üst": lambda d: d.ac > 4.5, "Korner 1": lambda d: d.hc > d.ac,
+         "Korner X": lambda d: d.hc == d.ac, "Korner 2": lambda d: d.hc < d.ac,
          "Kart 3.5 Üst": lambda d: d.hk + d.ak > 3.5, "Kart 4.5 Üst": lambda d: d.hk + d.ak > 4.5,
          "Ev Kart 1.5 Üst": lambda d: d.hk > 1.5}
 
