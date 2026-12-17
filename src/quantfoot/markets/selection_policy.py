@@ -37,6 +37,7 @@ def disallowed_market(market: str) -> bool:
 
 _HALF = re.compile(
     r"(?<!\w)(?:İY|IY|1Y|2Y)(?!\w)|"
+    r"(?:ilk|ikinci|İlk|İkinci|Ilk|Ikinci) yar[ıi]|"
     r"iki yarıda|yarıyı kazanır|en çok gol (?:1Y|2Y|eşit)",
     re.IGNORECASE,
 )
