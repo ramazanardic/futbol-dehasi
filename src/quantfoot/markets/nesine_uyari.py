@@ -18,7 +18,7 @@ Kaynak kalitesi ``consensus_engine`` ile etiketlenir (``keskin_taze``, ``coklu_b
 Aynı maç ve seçim için bir kez kaydedilir. Lig karnesinin dışladığı ligler uyarılmaz. Bahis tavsiyesi değildir.
 
 İzleme etiketi: genç takım ve rezerv liglerindeki (U21, U23, Premier Lig 2, Profesyonel Gelişim Ligi) adaylar
-``izleme="genc_lig"`` ile işaretlenir, eşik değişmez. Gerekçe (``reports/research/gec_nesine.md``, 11-17 Aralık
+``izleme="genc_lig"`` ile işaretlenir, eşik değişmez. Gerekçe (``reports/research/nesine_marj.md``, 11-17 Aralık
 2026): Nesine fiyatının kapanış adil fiyatını geçtiği anların payı bu liglerde %8,2, diğer liglerde %0,23; iki zaman
 parçasında da yüksek. Örnek küçük (20 maç, 5'inde görüldü), bu yüzden kural değil, ayrı izlenecek bir etiket.
 """
